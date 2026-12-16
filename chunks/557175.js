@@ -11,17 +11,17 @@ var l = n(858899),
     p = n(771871),
     f = n(95477),
     v = n(834730),
-    m = n(192308);
-function g(e) {
+    g = n(192308);
+function m(e) {
     let { options: t, onDone: n, transitionState: l, onClose: r } = e,
-        [o, m] = i.useState(t.selected_destination_id),
-        [g, h] = i.useState(""),
+        [o, g] = i.useState(t.selected_destination_id),
+        [m, h] = i.useState(""),
         y = u.intl.string(a.default.lJrOGW),
-        C = t.destinations.find((e) => {
+        A = t.destinations.find((e) => {
             let { id: t } = e;
             return t === o;
         }),
-        A = C?.needs_app_name === !0;
+        C = A?.needs_app_name === !0;
     return (0, s.jsx)(d.a, {
         transitionState: l,
         onClose: r,
@@ -32,9 +32,9 @@ function g(e) {
             {
                 text: u.intl.string(a.default.zh1Izp),
                 variant: "primary",
-                disabled: A && "" === g.trim(),
+                disabled: C && "" === m.trim(),
                 onClick: () => {
-                    (n(A ? { destinationId: o, externalAppName: g.trim() } : { destinationId: o }), r());
+                    (n(C ? { destinationId: o, externalAppName: m.trim() } : { destinationId: o }), r());
                 },
             },
         ],
@@ -48,24 +48,24 @@ function g(e) {
                         return { name: n, value: t };
                     }),
                     value: o,
-                    onChange: m,
+                    onChange: g,
                 }),
-                A
+                C
                     ? (0, s.jsxs)(c.B, {
                           gap: 8,
                           children: [
                               (0, s.jsx)(f.k, {
-                                  label: C?.app_name_label ?? u.intl.string(a.default.tufeL9),
-                                  value: g,
+                                  label: A?.app_name_label ?? u.intl.string(a.default.tufeL9),
+                                  value: m,
                                   onChange: h,
-                                  placeholder: C?.app_name_placeholder ?? "my-app",
+                                  placeholder: A?.app_name_placeholder ?? "my-app",
                                   maxLength: 343,
                                   autoFocus: !0,
                               }),
                               (0, s.jsx)(v.E, {
                                   variant: "body-sm/normal",
                                   color: "text-muted",
-                                  children: C?.app_name_hint ?? u.intl.string(a.default.sQiF4T),
+                                  children: A?.app_name_hint ?? u.intl.string(a.default.sQiF4T),
                               }),
                           ],
                       })
@@ -76,10 +76,10 @@ function g(e) {
 }
 var h = n(962998),
     y = n(855986),
-    C = n(722701);
-function A(e) {
+    A = n(722701);
+function C(e) {
     let { projectId: t, ...n } = e,
-        l = (0, y.bG)([C.A], () => C.A.getSafetyRecheck(t), [t]),
+        l = (0, y.bG)([A.A], () => A.A.getSafetyRecheck(t), [t]),
         i = (function (e) {
             switch (e?.status) {
                 case void 0:
@@ -129,14 +129,14 @@ function A(e) {
 let _ = {
     showPublishBlocked: o.A,
     showSafetyHold: function (e) {
-        ((0, h.$N)(e), (0, m.qf)((t) => (0, s.jsx)(A, { ...t, projectId: e })));
+        ((0, h.$N)(e), (0, g.qf)((t) => (0, s.jsx)(C, { ...t, projectId: e })));
     },
     promptPublishDestination: function (e) {
         return new Promise((t) => {
             let n = null;
-            (0, m.qf)(
+            (0, g.qf)(
                 (t) =>
-                    (0, s.jsx)(g, {
+                    (0, s.jsx)(m, {
                         ...t,
                         options: e,
                         onDone: (e) => {

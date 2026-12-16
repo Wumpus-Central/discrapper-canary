@@ -9,10 +9,10 @@ var l = n(477900),
     p = n(641436),
     c = n(498470),
     b = n(92551),
-    _ = n(637706),
-    I = n(788883),
-    m = n(635995),
-    A = n(652215),
+    m = n(637706),
+    _ = n(788883),
+    A = n(635995),
+    I = n(652215),
     E = n(49999),
     N = n(146587);
 n.d(
@@ -35,7 +35,7 @@ n.d(
                     [f],
                 ),
                 g = o.useCallback(() => {
-                    (u.default.track(A.HAw.APP_NOTICE_CLOSED, { notice_type: A.kqX.PREMIUM_MARKETING_NAGBAR }),
+                    (u.default.track(I.HAw.APP_NOTICE_CLOSED, { notice_type: I.kqX.PREMIUM_MARKETING_NAGBAR }),
                         T(E.i.USER_DISMISS));
                 }, [T]),
                 S = o.useRef(null);
@@ -60,67 +60,67 @@ n.d(
                         T(E.i.TAKE_ACTION);
                     },
                 }),
-                O = (0, _.C)(t.helpArticle, ""),
-                { icon: R, iconPosition: P } = (0, c.xh)({ buttonAction: t.ctaAction }),
+                O = (0, m.C)(t.helpArticle, ""),
+                { icon: M, iconPosition: P } = (0, c.xh)({ buttonAction: t.ctaAction }),
                 C = e.getFormatVariableValues(N.intl.currentLocale),
-                M = (0, b.d)(t.body, C);
-            if (!M.ok) return null;
-            let v = (0, b.n)(t.ctaLabel, C);
-            if (!v.ok) return null;
-            let h = (0, l.jsxs)(m.T0, {
+                R = (0, b.d)(t.body, C);
+            if (!R.ok) return null;
+            let h = (0, b.n)(t.ctaLabel, C);
+            if (!h.ok) return null;
+            let v = (0, l.jsxs)(A.T0, {
                     onClick: g,
                     children: [
-                        (0, l.jsxs)(m.In, {
+                        (0, l.jsxs)(A.In, {
                             children: [
-                                M.content,
+                                R.content,
                                 null != O &&
                                     (0, l.jsxs)(l.Fragment, {
                                         children: [
                                             "\xa0",
                                             (0, l.jsx)(i.Anchor, {
                                                 href: O.url,
-                                                onClick: () => (0, s.Ux)(A.kqX.PREMIUM_MARKETING_NAGBAR, O.url),
+                                                onClick: () => (0, s.Ux)(I.kqX.PREMIUM_MARKETING_NAGBAR, O.url),
                                                 children: O.linkText,
                                             }),
                                         ],
                                     }),
                             ],
                         }),
-                        "" !== v.content &&
-                            (0, l.jsx)(m.fY, {
-                                text: v.content,
+                        "" !== h.content &&
+                            (0, l.jsx)(A.fY, {
+                                text: h.content,
                                 onClick: function () {
-                                    (u.default.track(A.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
-                                        notice_type: A.kqX.PREMIUM_MARKETING_NAGBAR,
+                                    (u.default.track(I.HAw.APP_NOTICE_PRIMARY_CTA_OPENED, {
+                                        notice_type: I.kqX.PREMIUM_MARKETING_NAGBAR,
                                     }),
                                         y());
                                 },
-                                icon: R,
+                                icon: M,
                                 iconPosition: P,
                             }),
                     ],
                 }),
-                D =
+                L =
                     null == O
                         ? void 0
                         : { text: O.linkText, href: O.url, target: "_blank", rel: "noreferrer noopener" };
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(I.A, {
+                    (0, l.jsx)(_.A, {
                         componentType: e.componentType,
                         componentId: n,
                         promotionId: f,
                         dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_NAGBAR_UPSELL,
                     }),
                     (0, l.jsx)(s.qg, {
-                        noticeType: A.kqX.PREMIUM_MARKETING_NAGBAR,
+                        noticeType: I.kqX.PREMIUM_MARKETING_NAGBAR,
                         variant: "promotion",
                         type: "nitro",
-                        message: M.content,
-                        link: D,
-                        primaryAction: "" !== v.content ? { text: v.content, icon: R, onClick: y } : void 0,
+                        message: R.content,
+                        link: L,
+                        primaryAction: "" !== h.content ? { text: h.content, icon: M, onClick: y } : void 0,
                         onDismiss: () => T(E.i.USER_DISMISS),
-                        legacy: h,
+                        legacy: v,
                     }),
                 ],
             });

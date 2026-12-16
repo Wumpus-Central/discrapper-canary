@@ -17,10 +17,10 @@ var n = r(477900),
 let p = i.memo(function (e) {
     let { width: t, height: r, src: l, gifSrc: p, url: S, format: y, className: R } = e,
         [G, F] = i.useState(!1),
-        [A, C] = i.useState(!1),
-        T = (0, d.km)((0, f.xo)(S), A),
-        v = T ? E.intl.string(E.t["5/NS74"]) : E.intl.string(E.t.nIH0v8),
-        w = T ? a.StarIcon : s.StarOutlineIcon;
+        [C, A] = i.useState(!1),
+        T = (0, d.km)((0, f.xo)(S), C),
+        w = T ? E.intl.string(E.t["5/NS74"]) : E.intl.string(E.t.nIH0v8),
+        v = T ? a.StarIcon : s.StarOutlineIcon;
     function D(e) {
         (e.preventDefault(),
             e.stopPropagation(),
@@ -31,7 +31,7 @@ let p = i.memo(function (e) {
                   I._.dispatch(_.jej.FAVORITE_GIF)));
     }
     function N() {
-        ((0, g.cE)(), C(!0));
+        ((0, g.cE)(), A(!0));
     }
     return (
         i.useEffect(() => {
@@ -42,9 +42,9 @@ let p = i.memo(function (e) {
             return () => clearTimeout(e);
         }, [G]),
         (0, n.jsx)(u.m, {
-            text: v,
+            text: w,
             children: (0, n.jsx)(c.D, {
-                "aria-label": v,
+                "aria-label": w,
                 ignoreKeyPress: !0,
                 className: o()(R, m.jj, { [m.wH]: T, [m.TV]: G }),
                 onMouseDown: (e) => e.preventDefault(),
@@ -55,7 +55,7 @@ let p = i.memo(function (e) {
                     (e.key === h.dh.ENTER || e.key === h.dh.SPACE) && D(e);
                 },
                 onDoubleClick: (e) => e.preventDefault(),
-                children: (0, n.jsx)(w, {
+                children: (0, n.jsx)(v, {
                     color: "currentColor",
                     className: m.Kk,
                     size: "custom",

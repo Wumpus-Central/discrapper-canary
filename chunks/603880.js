@@ -8,26 +8,26 @@ var l = n(477900),
     u = n(939249),
     d = n(194261),
     h = n(653523),
-    g = n(350972),
-    m = n(677056),
+    m = n(350972),
+    g = n(677056),
     x = n(236814),
     f = n(652215),
     y = n(146587),
-    A = n(997328);
-function v(e) {
+    v = n(997328);
+function A(e) {
     let {
             id: t,
             className: n,
             style: i,
             onSelect: a,
-            isSelected: m = !1,
-            tabIndex: v,
+            isSelected: g = !1,
+            tabIndex: A,
             children: p,
             locked: j = !1,
             disabled: S = !1,
         } = e,
         [E, N] = r.useState((0, x.gG)(t).name),
-        b = t === g.Ic.PIRATE;
+        b = t === m.Ic.PIRATE;
     return (0, l.jsx)(c.m, {
         text: E,
         onTooltipShow: () =>
@@ -42,24 +42,24 @@ function v(e) {
                 ]) ?? y.intl.string(y.t["EgWTY+"]),
             ),
         children: (0, l.jsxs)("div", {
-            className: A.Co,
+            className: v.Co,
             style: i,
             children: [
                 (0, l.jsx)(u.D, {
                     role: "radio",
                     "aria-label": E,
-                    "aria-checked": m,
+                    "aria-checked": g,
                     "aria-disabled": S,
-                    tabIndex: v ?? (m ? 0 : -1),
-                    className: s()(A.Ni, { [A.wH]: m }, n),
-                    onClick: m ? f.tEg : () => a?.(t),
+                    tabIndex: A ?? (g ? 0 : -1),
+                    className: s()(v.Ni, { [v.wH]: g }, n),
+                    onClick: g ? f.tEg : () => a?.(t),
                     children: p,
                 }),
-                m && (0, l.jsx)(h.H$, {}),
+                g && (0, l.jsx)(h.H$, {}),
                 j &&
                     (0, l.jsx)("div", {
-                        className: A.RK,
-                        children: (0, l.jsx)(d.LockIcon, { className: A.AA, color: "currentColor" }),
+                        className: v.RK,
+                        children: (0, l.jsx)(d.LockIcon, { className: v.AA, color: "currentColor" }),
                     }),
             ],
         }),
@@ -80,16 +80,16 @@ n.d(
                     locked: c,
                 } = e,
                 u = r.useMemo(() => ({ "--custom-in-app-icon-selection-size": `${t}px` }), [t]);
-            return (0, l.jsx)(v, {
+            return (0, l.jsx)(A, {
                 style: u,
                 onSelect: s ? void 0 : o,
                 isSelected: i,
                 id: n.id,
-                className: s ? A.r9 : void 0,
+                className: s ? v.r9 : void 0,
                 tabIndex: a,
                 locked: c,
                 disabled: s,
-                children: (0, l.jsx)(m.A, { id: n.id, size: t }),
+                children: (0, l.jsx)(g.A, { id: n.id, size: t }),
             });
         },
     },

@@ -9,10 +9,10 @@ var l = n(477900),
     p = n(498470),
     c = n(807098),
     b = n(92551),
-    _ = n(637706),
-    I = n(788883),
-    m = n(49999),
-    A = n(146587);
+    m = n(637706),
+    _ = n(788883),
+    A = n(49999),
+    I = n(146587);
 n.d(
     t,
     {},
@@ -24,42 +24,42 @@ n.d(
                 T = o.useMemo(() => null != f && (0, s.r1)(f), [f]);
             if (null == N) return t;
             let { surface: g, id: S, promotionId: y, componentType: O } = N,
-                R = N.getFormatVariableValues(A.intl.currentLocale),
-                P = (0, b.n)(g.header, R);
+                M = N.getFormatVariableValues(I.intl.currentLocale),
+                P = (0, b.n)(g.header, M);
             if (!P.ok) return t;
-            let C = (0, b.d)(g.body, R);
+            let C = (0, b.d)(g.body, M);
             if (!C.ok) return t;
-            let M = (0, b.n)(g.button?.copy ?? "", R);
-            if (!M.ok) return t;
-            let v = (0, l.jsx)(I.A, {
+            let R = (0, b.n)(g.button?.copy ?? "", M);
+            if (!R.ok) return t;
+            let h = (0, l.jsx)(_.A, {
                     componentType: O,
                     componentId: S,
                     promotionId: y,
                     dismissibleContent: r.M.PREMIUM_MARKETING_MOMENT_REMINDER_UPSELL,
                 }),
-                { icon: h, iconPosition: D, variant: L } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
-            function G() {
-                return E(m.i.USER_DISMISS);
+                { icon: v, iconPosition: L, variant: D } = (0, p.xh)({ buttonAction: g.button?.buttonAction });
+            function U() {
+                return E(A.i.USER_DISMISS);
             }
-            let U =
+            let x =
                     null != g.button
                         ? {
-                              text: M.content,
-                              variant: L ?? "expressive",
+                              text: R.content,
+                              variant: D ?? "expressive",
                               onClick: (0, p.h3)({
                                   buttonAction: g.button.buttonAction,
                                   deeplinkSection: g.button.deeplinkSection,
                                   applicationId: g.button.navigableStorefrontApplicationId?.value,
                                   shopCollectionId: g.button.shopCollectionId?.value,
                                   giftModalDestination: g.button.giftModalDestination,
-                                  onClose: G,
+                                  onClose: U,
                               }),
-                              icon: h,
-                              iconPosition: D,
+                              icon: v,
+                              iconPosition: L,
                           }
                         : void 0,
-                x = (0, _.C)(g.helpArticle, g.helpArticleId),
-                B = null != x ? { text: x.linkText, link: x.url } : void 0,
+                G = (0, m.C)(g.helpArticle, g.helpArticleId),
+                B = null != G ? { text: G.linkText, link: G.url } : void 0,
                 F = {
                     targetElementRef: n,
                     title: P.content,
@@ -69,23 +69,23 @@ n.d(
                     alignmentStrategy: "edge",
                     align: "top",
                     caretConfig: { align: "start" },
-                    onRequestClose: G,
+                    onRequestClose: U,
                 };
             if (T) {
-                let e = { ...F, assetUrl: f ?? "", action: U, disableMediaViewer: !0 };
+                let e = { ...F, assetUrl: f ?? "", action: x, disableMediaViewer: !0 };
                 return (0, l.jsxs)(l.Fragment, {
-                    children: [v, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
+                    children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(i.H, { ...e })],
                 });
             }
             let k = {
                 ...F,
                 graphic: null != f ? { type: "image", src: f, aspectRatio: "16/9" } : void 0,
                 size: "md",
-                actions: null != U ? [U] : void 0,
+                actions: null != x ? [x] : void 0,
                 gradientColor: "nitro-pink",
             };
             return (0, l.jsxs)(l.Fragment, {
-                children: [v, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...k })],
+                children: [h, (0, l.jsx)("div", { children: t }), (0, l.jsx)(d.A, { ...k })],
             });
         },
     },

@@ -2,8 +2,8 @@ var r = n(477900),
     l = n(582128),
     a = n(477262),
     i = n(432017),
-    s = n(81369),
-    o = n(265872),
+    o = n(81369),
+    s = n(265872),
     u = n(165862),
     c = n(477782),
     d = n(717400),
@@ -24,7 +24,7 @@ let g = [
         icon: i.MusicIcon,
         accept: "audio/*,.mp3,.wav,.ogg,.oga,.opus,.m4a,.aac,.flac,.weba,.webm,.aif,.aiff,.mid,.midi",
     },
-    { id: "add-other-files", label: p.default.aotDee, icon: s.FileUpIcon, accept: "" },
+    { id: "add-other-files", label: p.default.aotDee, icon: o.FileUpIcon, accept: "" },
 ];
 n.d(
     t,
@@ -36,7 +36,7 @@ n.d(
                     disabled: n,
                     buttonClassName: a,
                     iconClassName: i,
-                    onAddFiles: s,
+                    onAddFiles: o,
                     onImport: x,
                     onSendToOtherProjects: v,
                 } = e,
@@ -49,9 +49,9 @@ n.d(
                 }, []),
                 C = l.useCallback(
                     (e) => {
-                        (s(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
+                        (o(Array.from(e.currentTarget.files ?? [])), (e.currentTarget.value = ""));
                     },
-                    [s],
+                    [o],
                 );
             return (0, r.jsxs)(r.Fragment, {
                 children: [
@@ -64,11 +64,11 @@ n.d(
                         tabIndex: -1,
                         "aria-hidden": !0,
                     }),
-                    (0, r.jsx)(o.Y, {
+                    (0, r.jsx)(s.Y, {
                         targetElementRef: y,
                         position: "top",
                         align: "left",
-                        animation: o.Y.Animation.NONE,
+                        animation: s.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: n } = e;
                             return (0, r.jsx)(u.W, {

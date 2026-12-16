@@ -1,4 +1,4 @@
-n.d(t, { A: () => P });
+n.d(t, { A: () => _ });
 var l = n(477900);
 n(582128);
 var r = n(855986),
@@ -10,13 +10,13 @@ var r = n(855986),
     u = n(688810),
     d = n(350972),
     h = n(535229),
-    g = n(526162),
-    m = n(603880),
+    m = n(526162),
+    g = n(603880),
     x = n(793943),
     f = n(915089),
     y = n(506988),
-    A = n(830543),
-    v = n(332560),
+    v = n(830543),
+    A = n(332560),
     p = n(145359),
     j = n(967535),
     S = n(336044),
@@ -25,26 +25,26 @@ var r = n(855986),
     b = n(471865),
     C = n(211824),
     I = n(236814),
-    _ = n(464066),
-    k = n(146587);
-function P(e) {
-    let { type: t, iconSize: n = I.N8.SIZE_48, className: P } = e,
+    k = n(464066),
+    P = n(146587);
+function _(e) {
+    let { type: t, iconSize: n = I.N8.SIZE_48, className: _ } = e,
         { analyticsLocations: T } = (0, u.Ay)(c.A.APP_ICON_SELECTOR),
-        w = (0, p.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
-        R = (0, r.bG)([g.A], () => (0, j.z9)(g.A.getCurrentDesktopIcon())),
-        M = (0, S.i)(),
-        D = w === C.S9.HIDDEN,
-        B = w === C.S9.LOCKED,
+        R = (0, p.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
+        M = (0, r.bG)([m.A], () => (0, j.z9)(m.A.getCurrentDesktopIcon())),
+        D = (0, S.i)(),
+        w = R === C.S9.HIDDEN,
+        B = R === C.S9.LOCKED,
         O = "settings" === t,
         L = (0, f.GV)(),
         { ref: F, ...G } = (0, i._u)({ orientation: "horizontal", labelledBy: L });
-    return ((0, v.UF)(y.uF.APP_ICON_SETTINGS, v.rl.APP_ICON_PICKER, !D), D)
+    return ((0, A.UF)(y.uF.APP_ICON_SETTINGS, A.rl.APP_ICON_PICKER, !w), w)
         ? null
         : (0, l.jsxs)(a.B, {
               as: "section",
               gap: 32,
               fullWidth: !1,
-              className: P,
+              className: _,
               children: [
                   (0, l.jsxs)(a.B, {
                       gap: O ? 4 : 8,
@@ -58,7 +58,7 @@ function P(e) {
                                       id: L,
                                       variant: "body-md/medium",
                                       color: O ? "text-default" : "text-strong",
-                                      children: k.intl.string(_.default.EWenaG),
+                                      children: P.intl.string(k.default.EWenaG),
                                   }),
                                   O && !B && (0, l.jsx)(E.A, { perk: C.vB.APP_ICON }),
                               ],
@@ -69,18 +69,18 @@ function P(e) {
                   (0, l.jsx)("div", {
                       ...G,
                       ref: F,
-                      children: (0, l.jsx)(m.A, {
+                      children: (0, l.jsx)(g.A, {
                           icon: (0, I.gG)(d.aS.HEXAGON),
                           size: n,
-                          isSelected: R,
+                          isSelected: M,
                           onSelect: function () {
                               B
-                                  ? ((0, h.C)(d.aS.HEXAGON), O && ((0, x.nf)(x.HP.APP_ICON), (0, A.default)()))
+                                  ? ((0, h.C)(d.aS.HEXAGON), O && ((0, x.nf)(x.HP.APP_ICON), (0, v.default)()))
                                   : (async function () {
                                         !1 ===
                                             (await (async function () {
                                                 if ((0, S.rs)()) return null;
-                                                let e = g.A.getCommittedDesktopIcon(),
+                                                let e = m.A.getCommittedDesktopIcon(),
                                                     t = (0, j.z9)(e);
                                                 (0, S.Rj)(!0);
                                                 try {
@@ -90,10 +90,10 @@ function P(e) {
                                                         (0, h.C)(d.aS.HEXAGON),
                                                         (0, b.VN)(C.vB.APP_ICON),
                                                         t ||
-                                                            (0, v.Cy)({
+                                                            (0, A.Cy)({
                                                                 perks: [C.vB.APP_ICON],
                                                                 content: y.uF.APP_ICON_SETTINGS,
-                                                                contentSurface: v.rl.APP_ICON_PICKER,
+                                                                contentSurface: A.rl.APP_ICON_PICKER,
                                                             }),
                                                         !0
                                                     );
@@ -101,10 +101,10 @@ function P(e) {
                                                     (0, S.Rj)(!1);
                                                 }
                                             })()) &&
-                                            (0, s.P0)({ text: k.intl.string(k.t.F8FvUy), variant: "critical" });
+                                            (0, s.P0)({ text: P.intl.string(P.t.F8FvUy), variant: "critical" });
                                     })();
                           },
-                          disabled: M,
+                          disabled: D,
                           tabIndex: 0,
                       }),
                   }),

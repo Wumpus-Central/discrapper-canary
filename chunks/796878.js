@@ -18,13 +18,13 @@ n.d(
                 c = (0, i.T)(p?.asset);
             if (null == p || null == n) return t;
             let b = n.getFormatVariableValues(s.intl.currentLocale),
-                _ = (0, d.d)(p.body, b);
-            if (!_.ok) return t;
-            let I = (0, d.d)(p.header, b);
-            return I.ok
+                m = (0, d.d)(p.body, b);
+            if (!m.ok) return t;
+            let _ = (0, d.d)(p.header, b);
+            return _.ok
                 ? (0, l.jsx)(a.u, {
-                      title: I.content,
-                      body: _.content,
+                      title: _.content,
+                      body: m.content,
                       asset: null != c ? (0, l.jsx)("img", { src: c, className: u.L, alt: "" }) : void 0,
                       assetSize: 80,
                       padding: "lg",
