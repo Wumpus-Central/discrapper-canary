@@ -39,12 +39,13 @@ t.d(
                 [t, n],
             );
         },
-        b0: function (e) {
-            let n = (0, r.bG)([i.default], () => i.default.getId() === e),
-                { showSelfConnectingUI: t } = a.A.useConfig({ location: "useIsSelfDisconnectedUIVisible" }),
-                u = (0, r.bG)([f.A], () => f.A.getState()),
-                l = (0, r.bG)([f.A], () => f.A.getWasEverRtcConnected());
-            return n && l && u !== o.S7L.RTC_CONNECTED && t;
+        b0: function (e, n) {
+            let t = (0, r.bG)([i.default], () => i.default.getId() === n),
+                { showSelfConnectingUI: u } = a.A.useConfig({ location: "useIsSelfDisconnectedUIVisible" }),
+                l = (0, r.bG)([f.A], () => f.A.getChannelId() === e),
+                s = (0, r.bG)([f.A], () => f.A.getState()),
+                c = (0, r.bG)([f.A], () => f.A.getWasEverRtcConnected());
+            return t && l && c && s !== o.S7L.RTC_CONNECTED && u;
         },
         uy: function (e, n) {
             let t = (0, r.bG)([i.default], () => i.default.getId() === n),

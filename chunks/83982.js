@@ -127,7 +127,7 @@ n.d(
         s: function (e) {
             let { channelId: t, participant: n } = e,
                 i = (0, _.uy)(t, n.id),
-                r = (0, _.b0)(n.id),
+                r = (0, _.b0)(t, n.id),
                 o = (0, s.bG)([N.default], () => N.default.getId()),
                 p = (0, s.bG)([y.A], () => y.A.videoBackgroundUnavailable);
             return r
