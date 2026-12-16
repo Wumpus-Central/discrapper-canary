@@ -7,7 +7,7 @@ n.d(
     {
         A: function (e) {
             let { legacyAssetId: t, skuId: n, size: a = r._3.SIZE_80, canAnimate: s } = e;
-            return (0, i.F_)({ avatarDecoration: { asset: t, skuId: n }, size: (0, l.Te)(a), canAnimate: s });
+            return (0, i.F_)({ avatarDecoration: { asset: t, skuId: n }, size: (0, l.T)(a), canAnimate: s });
         },
     },
 );

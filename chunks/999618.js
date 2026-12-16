@@ -53,7 +53,7 @@ function G(e) {
                         let l = (0, j.F_)({
                             avatarDecoration: { asset: e.asset, skuId: e.skuId },
                             canAnimate: !0,
-                            size: (0, g.Te)(n),
+                            size: (0, g.T)(n),
                         });
                         null != l && (0, N.NN)(l).catch(() => {});
                     },

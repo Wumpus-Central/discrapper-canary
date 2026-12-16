@@ -40,7 +40,7 @@ n.d(
                     user: f,
                     guildId: n,
                     avatarDecorationOverride: A,
-                    size: (0, s.Te)(c),
+                    size: (0, s.T)(c),
                     onlyAnimateOnHoverOrFocus: _,
                 });
             return {

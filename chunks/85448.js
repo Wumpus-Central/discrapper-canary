@@ -84,7 +84,7 @@ function g(s) {
                             ? (T.X7[s] ?? T.hW.AVATAR_DECORATION_CALL_STATUS_80)
                             : (T.aM[s] ?? T.hW.AVATAR_DECORATION_CALL_80);
                 })(e, { hasIcon: n, hasStatus: h }),
-                C = (0, d.Te)(t);
+                C = (0, d.T)(t);
             return (0, l.jsxs)("div", {
                 className: L.lN,
                 children: [

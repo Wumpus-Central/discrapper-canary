@@ -25,7 +25,7 @@ r.d(
                     avatarSrcOverride: g,
                     className: h,
                 } = a,
-                m = (0, c.Te)(l),
+                m = (0, c.T)(l),
                 {
                     avatarDecorationSrc: b,
                     eventHandlers: x,

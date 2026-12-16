@@ -783,7 +783,7 @@ let ng = eG._3.SIZE_80,
 function nf(e) {
     let { guild: n, user: i } = e,
         { avatarSrc: t, eventHandlers: s, isAvatarAnimating: d } = (0, ez.A)({ user: i, guildId: n.id, size: 120 }),
-        { avatarDecorationSrc: o } = (0, eq.A)({ user: i, size: (0, eF.Te)(ng), onlyAnimateOnHoverOrFocus: !d }),
+        { avatarDecorationSrc: o } = (0, eq.A)({ user: i, size: (0, eF.T)(ng), onlyAnimateOnHoverOrFocus: !d }),
         c = (0, r.bG)([eJ.Ay], () => eJ.Ay.getSelfMember(n.id)),
         u = (0, r.yK)([eJ.Ay], () => eJ.Ay.getMemberRoleWithPendingUpdates(n.id, i.id)),
         h = (0, r.bG)([eQ.A], () => eQ.A.getSortedRoles(n.id)),

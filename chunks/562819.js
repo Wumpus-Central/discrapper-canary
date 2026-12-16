@@ -2,8 +2,7 @@ var i = n(477900);
 n(582128);
 var r = n(778712),
     a = n(192308);
-(n(515718),
-    n(190460),
+(n(190460),
     n.d(
         t,
         {},
@@ -53,7 +52,7 @@ var r = n(778712),
                     { stackingBehavior: o },
                 );
             },
-            Te: function (e) {
+            T: function (e) {
                 return "number" != typeof e ? 1.2 * (0, r.FT)(e) : 1.2 * e;
             },
         },

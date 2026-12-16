@@ -33,7 +33,7 @@ var n = i(477900),
     k = i(842385),
     M = i(864449);
 let G = I._3.SIZE_152,
-    w = (0, O.Te)(G);
+    w = (0, O.T)(G);
 function F(t) {
     let { responsive: e } = t;
     return !0 !== e;

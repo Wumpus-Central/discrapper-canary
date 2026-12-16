@@ -382,7 +382,7 @@ function tl(e) {
                 : (0, eL.aK)(n)),
         { avatarDecorationSrc: g } = (0, eq.A)({
             user: i,
-            size: (0, eV.Te)(eQ._3.SIZE_40),
+            size: (0, eV.T)(eQ._3.SIZE_40),
             onlyAnimateOnHoverOrFocus: !0,
         });
     return (0, l.jsxs)(l.Fragment, {

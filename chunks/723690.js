@@ -35,7 +35,7 @@ s.d(
                 {
                     avatarDecorationSrc: G,
                     eventHandlers: { onMouseEnter: S, onMouseLeave: L },
-                } = (0, d.A)({ user: t, guildId: C, size: (0, h.Te)(o._3.SIZE_32), onlyAnimateOnHoverOrFocus: !0 });
+                } = (0, d.A)({ user: t, guildId: C, size: (0, h.T)(o._3.SIZE_32), onlyAnimateOnHoverOrFocus: !0 });
             n.useEffect(() => {
                 s ? S() : L();
             }, [s, S, L]);
