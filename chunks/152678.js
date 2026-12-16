@@ -1083,6 +1083,9 @@ function tO(e) {
                                                     onClick: function (e) {
                                                         (e.stopPropagation(), (0, tC.vz)(o.id, !c));
                                                     },
+                                                    onMouseDown: function (e) {
+                                                        e.preventDefault();
+                                                    },
                                                     children: (0, l.jsxs)(eF.E, {
                                                         variant: "body-sm/semibold",
                                                         color: c ? "text-link" : "text-muted",
