@@ -47,6 +47,7 @@ function b(e, t, n, i, r) {
     return null != (n || i ? void 0 : e) ? a : null == t ? null : D(t, c.default.getCurrentUser());
 }
 function D(e, t) {
+    if (429 === e.status) return p.intl.string(p.t.GX91jv);
     switch (e.code) {
         case h.t02.INVALID_GIFT_SELF_REDEMPTION:
         case h.t02.INVALID_GIFT_SUBSCRIPTION_SELF_REDEMPTION:
