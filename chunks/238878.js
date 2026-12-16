@@ -41,35 +41,34 @@ var I = l(112614),
     G = l(146587),
     z = l(491456);
 function P(e) {
-    let { game: n, gameOrganization: l, application: i, channelLinkChoices: r, displayNoun: s } = e,
-        { roles: u, channels: d } = l,
-        c = (0, E.yK)(
-            [_.A, k.default, L.A],
-            () =>
-                d.map((e) => {
-                    let n = r[e.lobbyId];
-                    if (null == n) return null;
-                    if (n.type === p.TW.NEW) return n.new_channel_name;
-                    let l = _.A.getChannel(n.existing_channel_id);
-                    return null != l ? (0, A.m1)(l, k.default, L.A) : "";
-                }),
-            [d, r],
-        ),
-        m = (0, a.useMemo)(() => {
-            let e = [];
-            return (
-                d.forEach((n, l) => {
-                    let t = c[l];
-                    null != t && e.push({ id: n.lobbyId, channelName: t, chatName: n.name });
-                }),
-                e
-            );
-        }, [d, c]);
+    let n,
+        l,
+        { game: a, gameOrganization: i, application: r, channelLinkChoices: s, displayNoun: u } = e,
+        { roles: d, channels: c } = i,
+        m =
+            ((n = (0, E.yK)(
+                [_.A, k.default, L.A],
+                () =>
+                    c.map((e) => {
+                        let n = s[e.lobbyId];
+                        if (null == n) return null;
+                        if (n.type === p.TW.NEW) return n.new_channel_name;
+                        let l = _.A.getChannel(n.existing_channel_id);
+                        return null != l ? (0, A.m1)(l, k.default, L.A) : "";
+                    }),
+                [c, s],
+            )),
+            (l = []),
+            c.forEach((e, t) => {
+                let a = n[t];
+                null != a && l.push({ id: e.lobbyId, channelName: a, chatName: e.name });
+            }),
+            l);
     return (0, t.jsxs)("div", {
         className: z.NQ,
         children: [
-            (0, t.jsx)(w.A, { gameOrganization: l, application: i, game: n }),
-            u.length > 0
+            (0, t.jsx)(w.A, { gameOrganization: i, application: r, game: a }),
+            d.length > 0
                 ? (0, t.jsxs)("div", {
                       className: z.uW,
                       children: [
@@ -84,12 +83,12 @@ function P(e) {
                                   (0, t.jsx)(o.E, {
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
-                                      children: G.intl.format(h.default.rIarAg, { displayNoun: s, gameName: n.name }),
+                                      children: G.intl.format(h.default.rIarAg, { displayNoun: u, gameName: a.name }),
                                   }),
                               ],
                           }),
                           (0, t.jsx)(O.A, {
-                              children: u.map((e) => {
+                              children: d.map((e) => {
                                   let { id: n, name: l } = e;
                                   return (0, t.jsx)(O.r, { role: { name: l } }, n);
                               }),
@@ -113,8 +112,8 @@ function P(e) {
                                       variant: "body-sm/normal",
                                       color: "text-subtle",
                                       children: G.intl.format(h.default["0asS+9"], {
-                                          displayNoun: s,
-                                          gameName: n.name,
+                                          displayNoun: u,
+                                          gameName: a.name,
                                       }),
                                   }),
                               ],

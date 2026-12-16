@@ -308,8 +308,8 @@ function eO(e, t) {
                 n.e(82721),
                 n.e(376146),
                 n.e(514843),
-                n.e(855210),
-            ]).then(n.bind(n, 82737));
+                n.e(714323),
+            ]).then(n.bind(n, 238878));
             return (n) => (0, p.jsx)(i, { ...n, game: e, guildId: t });
         },
         { modalKey: eS.kd },
