@@ -508,12 +508,12 @@
 
 .controlBar_ajKoHp {
     flex: none;
-    flex-direction: column
+    flex-direction: column;
+    z-index: 2
 }
 
 .stage_ajKoHp:has([data-conjure-preview-placeholder]) .controlBar_ajKoHp {
-    position: absolute;
-    z-index: 2
+    position: absolute
 }
 
 .stage_ajKoHp:has([data-conjure-preview-placeholder])>.controlBar_ajKoHp {
@@ -526,6 +526,8 @@
 
 .canvas_ajKoHp {
     --custom-conjure-canvas-background: var(--background-gradient-chat, var(--background-base-lower));
+    --custom-conjure-canvas-grid-tile: var(--space-40);
+    --custom-conjure-plan-fade: 400ms;
     box-sizing: border-box;
     display: flex;
     flex: 1;
@@ -558,10 +560,114 @@
 }
 
 .canvasGrid_ajKoHp {
-    --custom-conjure-canvas-grid-tile: var(--space-40);
     background-image: radial-gradient(circle, var(--border-subtle) 1.5px, transparent 1.5px);
     background-position: 0 var(--space-4);
     background-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile)
+}
+
+.canvasLoader_ajKoHp {
+    container-type: size;
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.canvas_ajKoHp:not(:has([data-conjure-preview-loading], [data-conjure-preview-placeholder])) .canvasLoader_ajKoHp {
+    display: none;
+    opacity: 0;
+    transition-delay: 0s;
+    z-index: 1
+}
+
+.canvasGridRipple_ajKoHp {
+    display: grid;
+    grid-template: minmax(0, 1fr) /minmax(0, 1fr);
+    inset: 0;
+    -webkit-mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
+    mask-image: radial-gradient(circle, var(--background-base-lower) 2.25px, transparent 3px);
+    -webkit-mask-position: 0 var(--space-4);
+    mask-position: 0 var(--space-4);
+    -webkit-mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
+    mask-size: var(--custom-conjure-canvas-grid-tile) var(--custom-conjure-canvas-grid-tile);
+    opacity: .16;
+    overflow: hidden;
+    place-items: center;
+    position: absolute
+}
+
+.canvas_ajKoHp:has([data-conjure-preview-placeholder]) :is(.canvasGrid_ajKoHp, .canvasLoader_ajKoHp) {
+    -webkit-mask-image: radial-gradient(ellipse 260px 140px, transparent 50%, var(--background-base-lower));
+    mask-image: radial-gradient(ellipse 260px 140px, transparent 50%, var(--background-base-lower))
+}
+
+.canvasGridRipple_ajKoHp:before {
+    background: var(--text-subtle);
+    content: "";
+    height: 100%;
+    width: 100%
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .canvasGridRipple_ajKoHp:before {
+        animation: conjure-canvas-grid-ripple-spread_ajKoHp 2.4s cubic-bezier(.25, .5, .45, 1) infinite, conjure-canvas-grid-ripple-fade_ajKoHp 2.4s linear infinite;
+        background: radial-gradient(closest-side circle, transparent 8%, var(--text-subtle) 20%, var(--text-subtle) 30%, transparent 44%, transparent 50%, var(--text-subtle) 66%, var(--text-subtle) 84%, transparent 100%);
+        height: 160cqmax;
+        width: 160cqmax;
+        will-change: transform, opacity
+    }
+}
+
+@keyframes conjure-canvas-grid-ripple-spread_ajKoHp {
+    0% {
+        transform: scale(0)
+    }
+
+    to {
+        transform: scale(1)
+    }
+}
+
+@keyframes conjure-canvas-grid-ripple-fade_ajKoHp {
+
+    0%,
+    to {
+        opacity: 0
+    }
+
+    8% {
+        opacity: 1
+    }
+
+    60% {
+        opacity: .9
+    }
+
+    85% {
+        opacity: .5
+    }
+}
+
+.canvas_ajKoHp:has([data-conjure-preview-plan]) :is(.canvasGrid_ajKoHp, .canvasGridRipple_ajKoHp) {
+    opacity: 0
+}
+
+.canvas_ajKoHp:has([data-conjure-preview-plan]) .canvasGridRipple_ajKoHp:before {
+    animation-play-state: paused
+}
+
+@media (prefers-reduced-motion:no-preference) {
+    .full-motion .canvasLoader_ajKoHp {
+        transition: opacity .15s ease-in-out 60ms, display allow-discrete .15s;
+
+        @starting-style {
+            opacity: 0
+        }
+    }
+
+    .full-motion .canvasGrid_ajKoHp,
+    .full-motion .canvasGridRipple_ajKoHp {
+        transition: opacity var(--custom-conjure-plan-fade) ease-in-out
+    }
 }
 
 .canvasBody_ajKoHp {
@@ -634,4 +740,4 @@
     display: none
 }
 
-/*# sourceMappingURL=0ddc42c38747f81b.css.map*/
+/*# sourceMappingURL=83182c31e5c5b2fb.css.map*/

@@ -1,4 +1,4 @@
-e.exports = {
+a.exports = {
     cL: "builder_ajKoHp",
     LB: "channelView_ajKoHp",
     Mh: "channelViewMain_ajKoHp",
@@ -10,6 +10,8 @@ e.exports = {
     g3: "canvasFullBleed_ajKoHp",
     qj: "canvasGround_ajKoHp",
     p0: "canvasGrid_ajKoHp",
+    q3: "canvasLoader_ajKoHp",
+    RB: "canvasGridRipple_ajKoHp",
     jN: "canvasBody_ajKoHp",
     fm: "channelViewPreview_ajKoHp",
     cO: "agentChatPanel_ajKoHp",
