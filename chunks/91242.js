@@ -233,7 +233,11 @@ let O = new C(r.h, {
         return g(
             t,
             (e) => e.iframeId === n && !e.pageLoaded,
-            (e) => ({ ...e, pageLoaded: !0 }),
+            (e) => ({
+                ...e,
+                pageLoaded: !0,
+                launch: e.launch.waitForPreviewContent ? { ...e.launch, waitForPreviewContent: !1 } : e.launch,
+            }),
         );
     },
     FRAME_IFRAME_MOUNT: function (e) {
