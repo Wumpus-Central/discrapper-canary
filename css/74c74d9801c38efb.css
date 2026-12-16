@@ -302,7 +302,7 @@
         margin-inline: 0
     }
 
-    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .trail_ve0N80>:not(.trailButton_ve0N80) {
+    .tabActive_ve0N80:not(.tabPinned_ve0N80):has(.trailButton_ve0N80) .trail_ve0N80>:is(.unreadIndicator_ve0N80, .typingIndicator_ve0N80, .trailMention_ve0N80, .trailDuration_ve0N80) {
         display: none
     }
 
@@ -415,4 +415,4 @@
     -webkit-app-region: no-drag
 }
 
-/*# sourceMappingURL=12bf6b8d83c9afda.css.map*/
+/*# sourceMappingURL=74c74d9801c38efb.css.map*/

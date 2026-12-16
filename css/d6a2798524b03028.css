@@ -12,7 +12,7 @@
     color: var(--interactive-text-hover)
 }
 
-.gameSearchCombobox_LAQe11 [role=option]:has(.gameOption_LAQe11)>:last-child:empty {
+.gameSearchCombobox_LAQe11 [role=option]>.gameOption_LAQe11+:last-child:empty {
     display: none
 }
 
@@ -57,4 +57,4 @@
     width: 20px
 }
 
-/*# sourceMappingURL=1a48d214029acc33.css.map*/
+/*# sourceMappingURL=d6a2798524b03028.css.map*/
