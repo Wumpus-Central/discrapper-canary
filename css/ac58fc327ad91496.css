@@ -1,0 +1,63 @@
+.options_dsG74T {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
+}
+
+.option_dsG74T {
+    align-items: flex-start;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    cursor: pointer;
+    display: flex;
+    gap: var(--space-12);
+    padding: var(--space-12) var(--space-16);
+    position: relative
+}
+
+.option_dsG74T[data-selected] {
+    background: var(--background-mod-subtle);
+    border-color: var(--background-brand);
+    box-shadow: inset 0 0 0 1px var(--background-brand)
+}
+
+.option_dsG74T[data-disabled] {
+    cursor: not-allowed
+}
+
+.input_dsG74T {
+    cursor: inherit;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute
+}
+
+.indicator_dsG74T {
+    flex-shrink: 0
+}
+
+.text_dsG74T {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+    overflow-wrap: anywhere
+}
+
+.enable-forced-colors .option_dsG74T[data-selected] {
+    border-color: Highlight;
+    outline: 1px solid Highlight;
+    outline-offset: -2px
+}
+
+.enable-forced-colors .option_dsG74T[data-disabled]:not([data-selected]) {
+    border-color: GrayText
+}
+
+.enable-forced-colors .option_dsG74T[data-disabled] .text_dsG74T>* {
+    color: GrayText
+}
+
+/*# sourceMappingURL=ac58fc327ad91496.css.map*/
