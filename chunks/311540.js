@@ -1,7 +1,7 @@
 var n = r(659813),
     s = r(667931);
 function a(e, t) {
-    let r = (0, s.W7)(e),
+    let r = (0, s.W7)(e, t.sharedTime),
         n = new Map();
     for (let a of e.spans) {
         let { service: e } = (0, s.N5)(a),

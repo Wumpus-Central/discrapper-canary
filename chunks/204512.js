@@ -30,6 +30,7 @@ r.d(
             ],
             colorSlots: [0, 7, 2, 4, 1, 6, 3, 5, 9],
             categorize: (e) => e.category ?? "unattributed",
+            sharedTime: { within: (e) => "request.wait" === e.name, rank: (e) => +("app" === e.category) },
             summary: null,
         },
     },

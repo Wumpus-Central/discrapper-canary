@@ -189,16 +189,43 @@ n.d(
                 }
             );
         },
-        W7: function (e) {
-            let t = h(e),
-                n = e.ended_at ?? 1 / 0;
-            return new Map(
-                e.spans.map((r) => {
-                    let l = Math.min(r.start, n),
-                        s = Math.min(f(e, r), n);
-                    return [r.id, s - l - E(e, t.get(r.id) ?? [], l, s)];
+        W7: function (e, t) {
+            let n = h(e),
+                r = e.ended_at ?? 1 / 0;
+            function l(t) {
+                return [Math.min(t.start, r), Math.min(f(e, t), r)];
+            }
+            let s = new Map(
+                e.spans.map((t) => {
+                    let [r, s] = l(t);
+                    return [t.id, s - r - E(e, n.get(t.id) ?? [], r, s)];
                 }),
             );
+            if (null != t)
+                for (let e of n.get(null) ?? [])
+                    !(function e(r) {
+                        if (t?.within(r) === !0)
+                            return void (function (e, t) {
+                                let r = (function e(t) {
+                                    return [t, ...(n.get(t.id) ?? []).flatMap(e)];
+                                })(e);
+                                for (let e of r) s.set(e.id, 0);
+                                let i = [...new Set(r.flatMap(l))].sort((e, t) => e - t);
+                                for (let e = 0; e + 1 < i.length; e++) {
+                                    let n = r.filter((t) => {
+                                            let [n, r] = l(t);
+                                            return n <= i[e] && r >= i[e + 1];
+                                        }),
+                                        a = new Set(n.map((e) => e.parent)),
+                                        o = n
+                                            .filter((e) => !a.has(e.id))
+                                            .reduce((e, n) => (null == e || t(n) < t(e) ? n : e), null);
+                                    null != o && s.set(o.id, (s.get(o.id) ?? 0) + i[e + 1] - i[e]);
+                                }
+                            })(r, t.rank ?? (() => 0));
+                        for (let t of n.get(r.id) ?? []) e(t);
+                    })(e);
+            return s;
         },
         _0: function (e, t, n) {
             let r = [...a(t).collapsed].filter((e) => !n.has(e));
