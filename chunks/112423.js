@@ -133,7 +133,7 @@ var ec = t(310784),
     eu = t.n(ec),
     ed = t(775602),
     em = t(654107),
-    ex = t(188040),
+    ex = t(976397),
     eh = t(619517),
     ep = t(383055),
     eb = t(549100);
@@ -638,7 +638,7 @@ function ez(e) {
         let l = setTimeout(e, Math.max(0, eQ.current - Date.now()));
         return () => clearTimeout(l);
     }, [ek, e0, e1, ed, A, c, d, Q, eh?.amount, Z]);
-    let e4 = s.useCallback(
+    let e3 = s.useCallback(
         (e) => {
             (eT(e), eK(ew.Jq.CAROUSEL_ITEM));
         },
@@ -647,7 +647,7 @@ function ez(e) {
     s.useEffect(() => {
         null == c || U.A.isFetching(c) || (0, Y.Pp)(d, c);
     }, [d, c]);
-    let e3 = s.useCallback(() => {
+    let e4 = s.useCallback(() => {
             null != eu &&
                 (eK(ew.Jq.FORWARD_BUTTON),
                 (0, X.d)({
@@ -658,16 +658,16 @@ function ez(e) {
                     analyticsContext: A,
                 }));
         }, [eu, Q, eK, Z, A]),
-        e5 = s.useCallback(() => {
+        e9 = s.useCallback(() => {
             eK(ew.Jq.WISHLIST_BUTTON);
         }, [eK]),
-        e8 = s.useCallback(() => {
+        e5 = s.useCallback(() => {
             (0, J.G)({ applicationId: d });
         }, [d]),
-        e9 = s.useCallback(() => {
+        e7 = s.useCallback(() => {
             (eK(ew.Jq.VISIT_SHOP), (0, j.s7)(), null != l ? l() : (0, J.default)({ applicationId: d }));
         }, [d, eK, l]),
-        e7 = s.useCallback(() => {
+        e8 = s.useCallback(() => {
             (ec(!eo), eK(ew.Jq.MUTE_BUTTON));
         }, [eo, eK]),
         e2 = eu?.tenantMetadata?.socialLayer;
@@ -683,8 +683,8 @@ function ez(e) {
             children: [
                 !m &&
                     (0, n.jsxs)(eW, {
-                        onClick: e9,
-                        onMouseDown: e8,
+                        onClick: e7,
+                        onMouseDown: e5,
                         ariaLabel: ee.intl.string(ee.t["+v/1Dk"]),
                         className: eG.gW,
                         children: [
@@ -704,18 +704,18 @@ function ez(e) {
                                 sku: eu,
                                 isCardHovered: !0,
                                 className: a()(eG.jU, eG.ij),
-                                trackButtonClick: e5,
+                                trackButtonClick: e9,
                                 variant: K ? "secondary" : "overlay-secondary",
                                 location: "social_layer_storefront_product_details_modal",
                             }),
                         (0, n.jsx)(eW, {
-                            onClick: e3,
+                            onClick: e4,
                             ariaLabel: ee.intl.string(ee.t.Ej3B3Y),
                             children: (0, n.jsx)(T.A, { size: "refresh_sm", color: "currentColor" }),
                         }),
                         eX &&
                             (0, n.jsx)(eW, {
-                                onClick: e7,
+                                onClick: e8,
                                 ariaLabel: eo ? ee.intl.string(ee.t.YqAjXy) : ee.intl.string(ee.t.w4m945),
                                 children: eo
                                     ? (0, n.jsx)(N.VoiceXIcon, { size: "refresh_sm", color: "currentColor" })
@@ -838,7 +838,7 @@ function ez(e) {
                                                                   mediaItems: eO,
                                                                   labels: eS.map((e) => e.label),
                                                                   selectedIndex: ez,
-                                                                  onSelectIndex: e4,
+                                                                  onSelectIndex: e3,
                                                               }),
                                                           }),
                                                           (0, n.jsx)(e$, {

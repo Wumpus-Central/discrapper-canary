@@ -372,7 +372,7 @@ let j = "playground-announcement-modal",
                                     n.e(888782),
                                     n.e(365074),
                                     n.e(877745),
-                                    n.e(114033),
+                                    n.e(287358),
                                     n.e(217876),
                                     n.e(963333),
                                     n.e(74855),
@@ -1056,9 +1056,9 @@ let e2 = "playground-premium-tab-popover",
         },
     };
 var e7 = n(796878);
-let e3 = "playground-premium-tab-tooltip";
+let e6 = "playground-premium-tab-tooltip";
 n(321073);
-var e6 = n(896170),
+var e3 = n(896170),
     e8 = n(890497),
     e5 = n(620632);
 let e4 = [
@@ -1306,11 +1306,11 @@ let ta = {
                                         body: t.body,
                                         asset: k(t.assetUrl, u?.asset),
                                     }),
-                                    (l = B(e3, {
+                                    (l = B(e6, {
                                         oneofKind: "premiumTabTooltip",
                                         premiumTabTooltip: null != u ? { ...u, ...n } : n,
                                     })),
-                                    F(e3, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
+                                    F(e6, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
                                 ),
                                 (0, d.jsx)(eJ, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(e7.A, { children: e }) })
                             );
@@ -1894,7 +1894,7 @@ let ta = {
                     );
                 }, []);
                 let o = a.useMemo(() => e9(t), [t]),
-                    r = a.useCallback((e, n) => e9((0, e6.Ht)(t, n, { keys: ["name"] })), [t]);
+                    r = a.useCallback((e, n) => e9((0, e3.Ht)(t, n, { keys: ["name"] })), [t]);
                 return 0 === t.length
                     ? null
                     : (0, d.jsx)("div", {

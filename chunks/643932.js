@@ -495,7 +495,7 @@ var eD = l(82293),
     eO = l(403362),
     ek = l(939249),
     eU = l(693942),
-    ew = l(188040),
+    ew = l(976397),
     eM = l(451988),
     eG = l(408278),
     eV = l(921853),
@@ -721,11 +721,11 @@ var eq = l(619517),
     e8 = l(910915),
     e4 = l(516521),
     e7 = l(532197),
-    e5 = l(837344);
-let e6 = { CENTER: e5.Hu, LEFT: e5.Vl };
+    e6 = l(837344);
+let e5 = { CENTER: e6.Hu, LEFT: e6.Vl };
 class e2 extends n.PureComponent {
-    static Align = e6;
-    static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e6.CENTER };
+    static Align = e5;
+    static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e5.CENTER };
     _scrollerRef = null;
     _paginationItemRefs = [];
     componentDidUpdate(e) {
@@ -747,7 +747,7 @@ class e2 extends n.PureComponent {
     };
     render() {
         let { renderItem: e, items: t, vertical: l, paginationContainerClass: s, align: r } = this.props,
-            o = l ? e5.XA : e5.BU;
+            o = l ? e6.XA : e6.BU;
         return (0, i.jsx)(e4.Gt, {
             orientation: l ? "vertical" : "horizontal",
             className: a()(o, s, r),
@@ -773,9 +773,9 @@ class e3 extends n.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, i.jsx)(ek.D, {
-            className: a()(e5.t1, e),
+            className: a()(e6.t1, e),
             onClick: this.handlePrevClick,
-            children: (0, i.jsx)(e7.A, { className: e5.UE, direction: e7.A.Directions.LEFT }),
+            children: (0, i.jsx)(e7.A, { className: e6.UE, direction: e7.A.Directions.LEFT }),
         });
     }
 }
@@ -788,9 +788,9 @@ class e9 extends n.PureComponent {
     render() {
         let { className: e } = this.props;
         return (0, i.jsx)(ek.D, {
-            className: a()(e5.XS, e),
+            className: a()(e6.XS, e),
             onClick: this.handleNextClick,
-            children: (0, i.jsx)(e7.A, { className: e5.UE, direction: e7.A.Directions.RIGHT }),
+            children: (0, i.jsx)(e7.A, { className: e6.UE, direction: e7.A.Directions.RIGHT }),
         });
     }
 }
@@ -1608,8 +1608,8 @@ function t1(e) {
 var t8 = l(449054),
     t4 = l(664343),
     t7 = l(950305),
-    t5 = l(573435),
-    t6 = l(714991),
+    t6 = l(573435),
+    t5 = l(714991),
     t2 = l(776231),
     t3 = l(537975),
     t9 = l(882553),
@@ -1643,8 +1643,8 @@ function ll(e) {
                     (0, i.jsx)("img", { src: c, alt: "", className: t9.j0 }),
                     (0, i.jsx)("div", {
                         className: t9.$f,
-                        children: (0, i.jsx)(t5.Ay, {
-                            mask: t5.Ay.Masks.AVATAR_DEFAULT,
+                        children: (0, i.jsx)(t6.Ay, {
+                            mask: t6.Ay.Masks.AVATAR_DEFAULT,
                             width: 58,
                             height: 58,
                             children: (0, i.jsx)("div", {
@@ -1666,7 +1666,7 @@ function ll(e) {
                     (0, i.jsxs)("div", {
                         className: t9.Y_,
                         children: [
-                            (0, i.jsx)(t6.A, { className: t9.n2, guild: t, tooltipColor: t4.ST.Colors.PRIMARY }),
+                            (0, i.jsx)(t5.A, { className: t9.n2, guild: t, tooltipColor: t4.ST.Colors.PRIMARY }),
                             (0, i.jsx)(m.D, { variant: "heading-sm/semibold", className: t9.J5, children: t.name }),
                         ],
                     }),
@@ -2061,8 +2061,8 @@ var lU = l(607399),
     l8 = l(327891),
     l4 = l(957565),
     l7 = l(692848),
-    l5 = l(108861);
-let l6 = "start_application_install",
+    l6 = l(108861);
+let l5 = "start_application_install",
     l2 = "launch_activity";
 function l3(e) {
     let { renderDropdown: t, size: l } = e,
@@ -2110,8 +2110,8 @@ function l9(e) {
             }, [t])),
             n.useEffect(() => {
                 let e = new URL(location.href);
-                if (l && "true" === e.searchParams.get(l6)) {
-                    e.searchParams.delete(l6);
+                if (l && "true" === e.searchParams.get(l5)) {
+                    e.searchParams.delete(l5);
                     let t = e.pathname + e.search;
                     ((0, N.bG)(t), s && a());
                 }
@@ -2140,7 +2140,7 @@ function l9(e) {
                             source: "product_page",
                             device_platform: lU.Fr ? "mobile_web" : "desktop_web",
                         }),
-                            w({ [l6]: "true" }));
+                            w({ [l5]: "true" }));
                     }
                 }, [t, a, l]),
                 canInstall: s,
@@ -2273,7 +2273,7 @@ let it = function (e) {
         ref: o,
         children: [
             (0, i.jsxs)("div", {
-                className: a()(l5.Ik, l5.U),
+                className: a()(l6.Ik, l6.U),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "normal", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "normal", variant: j }),
@@ -2290,7 +2290,7 @@ let it = function (e) {
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: a()(l5.Ik, l5.EX),
+                className: a()(l6.Ik, l6.EX),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "small", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "small", variant: j }),
@@ -2298,7 +2298,7 @@ let it = function (e) {
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: a()(l5.Ik, l5.nU),
+                className: a()(l6.Ik, l6.nU),
                 children: [
                     v && (0, i.jsx)(ie, { size: r, contentWidth: "icon", onClick: g, isSubmitting: x }),
                     A && (0, i.jsx)(l9, { application: s, size: r, contentWidth: "icon", variant: j }),
