@@ -23,54 +23,52 @@ function a(e, t) {
     };
 }
 function s(e) {
-    var t;
-    let n,
-        s = a(e.role, e.content, { ts: e.ts, id: e.id, userId: e.user_id, attachments: e.attachments }),
-        o =
-            ((t = e.id),
-            null != (n = t?.startsWith(l) === !0 ? t.slice(l.length) : t) && i.default.isProbablyAValidSnowflake(n)
-                ? i.default.extractTimestamp(n)
-                : null);
+    let t = a(e.role, e.content, { ts: e.ts, id: e.id, userId: e.user_id, attachments: e.attachments }),
+        n = d(e.id);
     if (
-        (null != o && ("assistant" === e.role || null == e.ts) && (s.created_at = o),
+        (null != n && ("assistant" === e.role || null == e.ts) && (t.created_at = n),
         "assistant" === e.role && null != e.ts)
     ) {
-        let t = Date.parse(e.ts);
-        Number.isFinite(t) && (s.settled_at = t);
+        let n = Date.parse(e.ts);
+        Number.isFinite(n) && (t.settled_at = n);
     }
-    for (let t of (null != e.kind && "context_boundary" !== e.kind && (s.kind = e.kind),
-    "interrupted" === e.kind && ((s.interrupted = !0), (s.content = ""), (s.finished = !0)),
-    null != e.proposal && (s.proposal = e.proposal),
-    null != e.ideas && e.ideas.length > 0 && (s.ideas = e.ideas),
-    null != e.publish_cta && (s.publishCta = e.publish_cta),
-    null != e.publish_notice && (s.publishNotice = e.publish_notice),
-    null != e.project_event && (s.projectEvent = e.project_event),
-    null != e.clarification && e.clarification.questions.length > 0 && (s.clarification = e.clarification),
-    null != e.restore_proposal && (s.restoreProposal = e.restore_proposal),
-    null != e.publish_schedule_proposal && (s.publishScheduleProposal = e.publish_schedule_proposal),
-    null != e.app_build_request && (s.appBuildRequest = e.app_build_request),
-    null != e.server_change && (s.serverChange = e.server_change),
-    null != e.discord_access_request && (s.discordAccessRequest = e.discord_access_request),
-    null != e.source_sha && (s.sourceSha = e.source_sha),
-    null == e.steps && null == e.events && null != e.todos && e.todos.length > 0 && (s.todos = e.todos),
+    for (let n of (null != e.kind && "context_boundary" !== e.kind && (t.kind = e.kind),
+    "interrupted" === e.kind && ((t.interrupted = !0), (t.content = ""), (t.finished = !0)),
+    null != e.proposal && (t.proposal = e.proposal),
+    null != e.ideas && e.ideas.length > 0 && (t.ideas = e.ideas),
+    null != e.publish_cta && (t.publishCta = e.publish_cta),
+    null != e.publish_notice && (t.publishNotice = e.publish_notice),
+    null != e.project_event && (t.projectEvent = e.project_event),
+    null != e.clarification && e.clarification.questions.length > 0 && (t.clarification = e.clarification),
+    null != e.restore_proposal && (t.restoreProposal = e.restore_proposal),
+    null != e.publish_schedule_proposal && (t.publishScheduleProposal = e.publish_schedule_proposal),
+    null != e.app_build_request && (t.appBuildRequest = e.app_build_request),
+    null != e.server_change && (t.serverChange = e.server_change),
+    null != e.discord_access_request && (t.discordAccessRequest = e.discord_access_request),
+    null != e.source_sha && (t.sourceSha = e.source_sha),
+    null == e.steps && null == e.events && null != e.todos && e.todos.length > 0 && (t.todos = e.todos),
     null != e.steps
-        ? (s.steps = (0, r.Zu)(e.steps))
+        ? (t.steps = (0, r.Zu)(e.steps))
         : null != e.events &&
-          (s.steps = e.events.flatMap((e) =>
+          (t.steps = e.events.flatMap((e) =>
               "todos" === e.type ? [{ type: "step", kind: "todos", items: e.items }] : [],
           )),
-    null != e.secret_request && e.secret_request.fields.length > 0 && (s.secretRequest = e.secret_request),
-    null != e.settings_request && (s.settingsRequest = e.settings_request),
-    null != e.intake && e.intake.questions.length > 0 && (s.intake = e.intake),
+    null != e.secret_request && e.secret_request.fields.length > 0 && (t.secretRequest = e.secret_request),
+    null != e.settings_request && (t.settingsRequest = e.settings_request),
+    null != e.intake && e.intake.questions.length > 0 && (t.intake = e.intake),
     e.steps ?? []))
-        ("publish_schedule_proposal" === t.kind &&
-            null != t.publish_schedule_proposal &&
-            (s.publishScheduleProposal = t.publish_schedule_proposal),
-            "awaiting_user" === t.kind && "secrets" === t.action && (s.awaitingUser = { action: t.action }));
-    return s;
+        ("publish_schedule_proposal" === n.kind &&
+            null != n.publish_schedule_proposal &&
+            (t.publishScheduleProposal = n.publish_schedule_proposal),
+            "awaiting_user" === n.kind && "secrets" === n.action && (t.awaitingUser = { action: n.action }));
+    return t;
 }
 let l = "turn:",
     o = 0;
+function d(e) {
+    let t = e?.startsWith(l) === !0 ? e.slice(l.length) : e;
+    return null != t && i.default.isProbablyAValidSnowflake(t) ? i.default.extractTimestamp(t) : null;
+}
 n.d(
     t,
     {},
@@ -80,29 +78,51 @@ n.d(
                 n = t.map(s),
                 i = new Map(),
                 a = [];
-            for (let [e, s] of n.entries()) {
-                var o;
-                let d =
-                    ((o = t[e]),
-                    "publish_notice" === o.kind
-                        ? null != o.ts
-                            ? s.created_at
-                            : null
-                        : "user" === o.role
-                          ? (o.steered_at ?? null)
-                          : null);
-                if (null != d) {
-                    a.push({ index: e, at: d });
+            for (let e = 0; e < n.length; e++) {
+                let s = t[e],
+                    o = n[e];
+                if ("side_reply" === s.kind) {
+                    let i = e;
+                    for (; i > 0 && "user" === t[i - 1].role && null == t[i - 1].steered_at;) i--;
+                    let r = [];
+                    for (let t = i; t <= e; t++) r.push(t);
+                    let s = n[i].created_at;
+                    Number.isFinite(s) && a.push({ indices: r, at: s });
                     continue;
                 }
-                if (!s.id.startsWith(l)) continue;
-                let c = s.settled_at ?? -1 / 0,
-                    u = a.filter((e) => s.created_at < e.at && e.at < c);
+                let c =
+                    "publish_notice" === s.kind
+                        ? null != s.ts
+                            ? o.created_at
+                            : null
+                        : "user" === s.role
+                          ? (s.steered_at ?? null)
+                          : null;
+                if (null != c) {
+                    a.push({ indices: [e], at: c });
+                    continue;
+                }
+                let u = o.id.startsWith(l),
+                    _ =
+                        u || "assistant" !== s.role || null != s.ts || null != s.kind
+                            ? void 0
+                            : s.steps?.find((e) => null != e.turn_id)?.turn_id;
+                if (!u && null == _) continue;
+                let E = _ ?? o.id.slice(l.length),
+                    A = null != _ ? (d(_) ?? s.steps?.[0]?.ts ?? o.created_at) : o.created_at,
+                    f = null != _ ? 1 / 0 : (o.settled_at ?? -1 / 0),
+                    h = a
+                        .map((e) => {
+                            if (e.indices.length <= 1) return e;
+                            let t = e.indices.filter((t) => t === e.indices.at(-1) || n[t].created_at > A);
+                            return 0 === t.length ? e : { indices: t, at: n[t[0]].created_at };
+                        })
+                        .filter((e) => A < e.at && e.at < f);
                 a = [];
-                let _ = [...u].sort((e, t) => e.at - t.at),
-                    E = _.map((e) => e.at),
-                    A =
-                        0 === _.length
+                let I = [...h].sort((e, t) => e.at - t.at),
+                    p = I.map((e) => e.at),
+                    m =
+                        0 === I.length
                             ? null
                             : (function (e, t) {
                                   if (null == e) return null;
@@ -114,26 +134,29 @@ n.d(
                                       n[i].push(r);
                                   }
                                   return n;
-                              })(t[e].steps, E);
-                if (null == A || A.slice(0, -1).every((e) => 0 === e.length)) continue;
-                let f = s.id.slice(l.length),
-                    h = s.created_at;
-                for (let [e, t] of _.entries()) {
-                    let a = `${s.id}:${e}`,
-                        l = {
+                              })(s.steps, p),
+                    g = h.every((e, t) => e === I[t]);
+                if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) continue;
+                let T = A;
+                for (let [e, t] of I.entries()) {
+                    let a = `${u ? o.id : `${l}${E}`}:${e}`,
+                        s = {
                             id: a,
                             render_id: a,
                             role: "assistant",
                             content: "",
-                            turn_id: f,
-                            steps: (0, r.Zu)(A[e]),
-                            created_at: h,
+                            turn_id: E,
+                            steps: (0, r.Zu)(m[e]),
+                            created_at: T,
                             continued: !0,
                             finished_at: t.at,
-                        };
-                    (i.set(u[e].index, A[e].length > 0 ? [l, n[t.index]] : [n[t.index]]), (h = t.at));
+                        },
+                        d = h[e].indices,
+                        c = t.indices.map((e) => n[e]);
+                    for (let t of (i.set(d[0], m[e].length > 0 ? [s, ...c] : c), d.slice(1))) i.set(t, []);
+                    T = t.at;
                 }
-                n[e] = { ...s, turn_id: f, steps: (0, r.Zu)(A[_.length]), created_at: h };
+                n[e] = { ...o, turn_id: E, steps: (0, r.Zu)(m[I.length]), created_at: T };
             }
             return 0 === i.size ? n : n.flatMap((e, t) => i.get(t) ?? [e]);
         },
