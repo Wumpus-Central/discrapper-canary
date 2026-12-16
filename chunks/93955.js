@@ -11,17 +11,17 @@ var l = n(477900),
     m = n(866665),
     g = n(408278),
     h = n(885574),
-    E = n(975807),
-    f = n(688810),
+    f = n(975807),
+    E = n(688810),
     p = n(812095),
     x = n(288106),
-    C = n(604913),
-    A = n(65238),
-    v = n(773669),
-    L = n(975571),
-    _ = n(304210),
-    y = n(324157),
-    b = n(258369),
+    A = n(604913),
+    v = n(65238),
+    C = n(773669),
+    b = n(975571),
+    y = n(304210),
+    L = n(324157),
+    _ = n(258369),
     S = n(727142);
 let I = function (e) {
     let { text: t, icon: n, indicatorColor: r } = e;
@@ -41,13 +41,13 @@ let I = function (e) {
     });
 };
 var N = n(262056),
-    j = n(775602),
-    k = n(135996),
+    k = n(775602),
+    j = n(135996),
     O = n(295986);
 let T = function (e) {
     let { assetPath: t, progress: n, progressText: r, progressColor: s } = e,
-        a = (0, i.bG)([j.Ay], () => j.Ay.useReducedMotion)
-            ? (0, l.jsx)(k.A, { src: t, className: O.C, width: 120, height: 120 })
+        a = (0, i.bG)([k.Ay], () => k.Ay.useReducedMotion)
+            ? (0, l.jsx)(j.A, { src: t, className: O.C, width: 120, height: 120 })
             : (0, l.jsx)("img", { src: t, alt: "", className: O.C, width: 120, height: 120 });
     return null == n
         ? a
@@ -63,13 +63,13 @@ let T = function (e) {
 };
 var R = n(43990),
     D = n(450481),
-    P = n(146587),
-    M = n(634293);
-function B(e) {
+    w = n(146587),
+    P = n(634293);
+function M(e) {
     let { product: t, onUseNowClick: n, useNowButtonVariant: r = "overlay-secondary" } = e,
         { handleUseNow: s, isApplying: a } = (0, D.p)({ product: t });
     return (0, l.jsx)("div", {
-        className: M.l,
+        className: P.l,
         children: (0, l.jsx)(R.$, {
             variant: r,
             onClick: () => {
@@ -79,11 +79,11 @@ function B(e) {
             fullWidth: !0,
             minWidth: 96,
             loading: a,
-            text: P.intl.string(P.t.MAS7uK),
+            text: w.intl.string(w.t.MAS7uK),
         }),
     });
 }
-let w = function (e) {
+let B = function (e) {
     let {
         promotionRewardStatus: t,
         rewardProduct: n,
@@ -94,12 +94,12 @@ let w = function (e) {
         onUseNowClick: o,
     } = e;
     return t === x.GM.CONSUMED && null != n
-        ? (0, l.jsx)(B, { product: n, onUseNowClick: o, useNowButtonVariant: s })
+        ? (0, l.jsx)(M, { product: n, onUseNowClick: o, useNowButtonVariant: s })
         : t === x.GM.EARNED
           ? (0, l.jsx)("div", {
-                className: M.l,
+                className: P.l,
                 children: (0, l.jsx)(R.$, {
-                    text: P.intl.string(P.t.pVBlCH),
+                    text: w.intl.string(w.t.pVBlCH),
                     variant: r,
                     fullWidth: !0,
                     minWidth: 96,
@@ -114,18 +114,18 @@ var H = n(436733),
     G = n(61750),
     F = n(602051),
     $ = n(119739);
-let V = { [C.RB.LIGHT]: "theme-light", [C.RB.DARK]: "theme-dark" },
-    K = { [C.RB.LIGHT]: "overlay-secondary", [C.RB.DARK]: "overlay-primary" },
-    W = C.RB.DARK;
+let V = { [A.RB.LIGHT]: "theme-light", [A.RB.DARK]: "theme-dark" },
+    K = { [A.RB.LIGHT]: "overlay-secondary", [A.RB.DARK]: "overlay-primary" },
+    W = A.RB.DARK;
 function z(e, t, n) {
-    let l = r.useCallback((n) => (0, b.h)(n, e, t), [e, t]);
+    let l = r.useCallback((n) => (0, _.h)(n, e, t), [e, t]);
     return {
         handleInlineHelpTextClick: l,
         handleClaim: r.useCallback(() => {
-            ((0, b.l)(e, t, F.Z.CLAIM_BUTTON_CLICKED), n());
+            ((0, _.l)(e, t, F.Z.CLAIM_BUTTON_CLICKED), n());
         }, [e, t, n]),
         handleUseNowClick: r.useCallback(() => {
-            (0, b.l)(e, t, F.Z.USE_NOW_BUTTON_CLICKED);
+            (0, _.l)(e, t, F.Z.USE_NOW_BUTTON_CLICKED);
         }, [e, t]),
     };
 }
@@ -141,12 +141,12 @@ function Y(e) {
             timeLeftText: m,
             contentThemeClassName: g,
             rewardProduct: h,
-            claimRewardButtonVariant: E,
-            isClaiming: f,
+            claimRewardButtonVariant: f,
+            isClaiming: E,
             onClaim: x,
         } = e,
-        C = null != s ? d : i,
-        { handleInlineHelpTextClick: A, handleClaim: v, handleUseNowClick: L } = z(t, n, x);
+        A = null != s ? d : i,
+        { handleInlineHelpTextClick: v, handleClaim: C, handleUseNowClick: b } = z(t, n, x);
     return (0, l.jsxs)(o.B, {
         direction: "horizontal",
         gap: 16,
@@ -159,19 +159,19 @@ function Y(e) {
                 gap: 8,
                 align: "start",
                 className: $._,
-                onClick: A,
+                onClick: v,
                 children: [
-                    null != C &&
-                        (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(C) }),
+                    null != A &&
+                        (0, l.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: (0, p.U)(A) }),
                     null != m && (0, l.jsx)(I, { icon: c.ClockIcon, text: m }),
-                    (0, l.jsx)(w, {
+                    (0, l.jsx)(B, {
                         promotionRewardStatus: t.rewardStatus,
                         rewardProduct: h,
-                        claimRewardButtonVariant: E,
-                        useNowButtonVariant: E,
-                        isClaiming: f,
-                        onClaim: v,
-                        onUseNowClick: L,
+                        claimRewardButtonVariant: f,
+                        useNowButtonVariant: f,
+                        isClaiming: E,
+                        onClaim: C,
+                        onUseNowClick: b,
                     }),
                 ],
             }),
@@ -184,24 +184,24 @@ function q(e) {
             surface: n,
             assetPath: s,
             progress: i,
-            progressColor: f,
-            backgroundUrl: C,
-            title: A,
-            description: v,
-            progressText: _,
-            timeLeftText: y,
+            progressColor: E,
+            backgroundUrl: A,
+            title: v,
+            description: C,
+            progressText: y,
+            timeLeftText: L,
             contentThemeClassName: S,
-            rewardProduct: j,
-            claimRewardButtonVariant: k,
+            rewardProduct: k,
+            claimRewardButtonVariant: j,
             helpCenterId: O,
             isClaiming: R,
             onClaim: D,
         } = e,
-        M = null != O && "" !== O ? L.A.getArticleURL(O) : null,
-        { handleInlineHelpTextClick: B, handleClaim: H, handleUseNowClick: U } = z(t, n, D),
+        P = null != O && "" !== O ? b.A.getArticleURL(O) : null,
+        { handleInlineHelpTextClick: M, handleClaim: H, handleUseNowClick: U } = z(t, n, D),
         G = r.useCallback(() => {
-            null != M && ((0, b.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, E.A)(M));
-        }, [t, n, M]);
+            null != P && ((0, _.l)(t, n, F.Z.INFO_BUTTON_CLICKED), (0, f.A)(P));
+        }, [t, n, P]);
     return (0, l.jsxs)(o.B, {
         direction: "horizontal",
         gap: 16,
@@ -209,15 +209,15 @@ function q(e) {
         align: "center",
         justify: "space-between",
         className: a()($.N, S),
-        style: { backgroundImage: `url(${C})` },
+        style: { backgroundImage: `url(${A})` },
         children: [
-            (0, l.jsx)(T, { assetPath: s, progress: i, progressText: _, progressColor: f }),
+            (0, l.jsx)(T, { assetPath: s, progress: i, progressText: y, progressColor: E }),
             (0, l.jsxs)(o.B, {
                 direction: "vertical",
                 gap: 10,
                 align: "start",
                 className: $._,
-                onClick: B,
+                onClick: M,
                 children: [
                     (0, l.jsxs)(o.B, {
                         direction: "vertical",
@@ -227,13 +227,13 @@ function q(e) {
                             (0, l.jsx)(d.D, {
                                 variant: "heading-lg/semibold",
                                 color: "text-strong",
-                                children: (0, p.U)(A),
+                                children: (0, p.U)(v),
                             }),
-                            null != v &&
+                            null != C &&
                                 (0, l.jsx)(u.E, {
                                     variant: "body-sm/medium",
                                     color: "text-subtle",
-                                    children: (0, p.U)(v),
+                                    children: (0, p.U)(C),
                                 }),
                         ],
                     }),
@@ -243,8 +243,8 @@ function q(e) {
                         align: "center",
                         wrap: !0,
                         children: [
-                            null != _ && (0, l.jsx)(I, { text: _, indicatorColor: f ?? N.W }),
-                            null != y && (0, l.jsx)(I, { icon: c.ClockIcon, text: y }),
+                            null != y && (0, l.jsx)(I, { text: y, indicatorColor: E ?? N.W }),
+                            null != L && (0, l.jsx)(I, { icon: c.ClockIcon, text: L }),
                         ],
                     }),
                 ],
@@ -255,21 +255,21 @@ function q(e) {
                 align: "center",
                 fullWidth: !1,
                 children: [
-                    (0, l.jsx)(w, {
+                    (0, l.jsx)(B, {
                         promotionRewardStatus: t.rewardStatus,
-                        rewardProduct: j,
-                        claimRewardButtonVariant: k,
+                        rewardProduct: k,
+                        claimRewardButtonVariant: j,
                         isClaiming: R,
                         onClaim: H,
                         onUseNowClick: U,
                     }),
                     t.rewardStatus !== x.GM.EARNED &&
-                        null != M &&
+                        null != P &&
                         (0, l.jsx)(m.m, {
-                            text: P.intl.string(P.t.FdGl5A),
+                            text: w.intl.string(w.t.FdGl5A),
                             ariaHidden: !0,
                             children: (0, l.jsx)(g.K, {
-                                "aria-label": P.intl.string(P.t.FdGl5A),
+                                "aria-label": w.intl.string(w.t.FdGl5A),
                                 icon: h.CircleInformationIcon,
                                 variant: "overlay-secondary",
                                 size: "md",
@@ -283,14 +283,14 @@ function q(e) {
 }
 function X(e) {
     let { variant: t, surface: n, promotion: s, collectAndClaim: a, rewardProduct: o, isClaiming: u, onClaim: c } = e,
-        d = (0, i.bG)([v.default], () => v.default.locale);
+        d = (0, i.bG)([C.default], () => C.default.locale);
     r.useEffect(() => {
-        (0, b.l)(s, n, F.Z.PROMO_VIEWED);
+        (0, _.l)(s, n, F.Z.PROMO_VIEWED);
     }, [s.id, n]);
     let { shared: m } = a,
         { assets: g, style: h } = m.progressIndicator,
-        E = m.helpCenter?.id,
-        f = h?.contentTheme ?? W,
+        f = m.helpCenter?.id,
+        E = h?.contentTheme ?? W,
         p = (function (e, t) {
             let { hiddenUrl: n, revealedUrl: l } = t;
             switch (e.rewardStatus) {
@@ -304,54 +304,54 @@ function X(e) {
                     return null;
             }
         })(s, g.rewardPreview),
-        C = (0, U.A)(p?.timeLeftDate);
+        A = (0, U.A)(p?.timeLeftDate);
     if (null == p) return null;
-    let { progress: A } = s;
+    let { progress: v } = s;
     if (
-        (null == A &&
+        (null == v &&
             (s.rewardStatus === x.GM.EARNED || s.rewardStatus === x.GM.CONSUMED) &&
-            (A = { current: 4, target: 4, label: "collected" }),
-        p.showProgressRing && null == A)
+            (v = { current: 4, target: 4, label: "collected" }),
+        p.showProgressRing && null == v)
     )
         return null;
-    let L = p.showProgressRing && null != A,
+    let b = p.showProgressRing && null != v,
         {
-            title: _,
+            title: y,
             description: S,
             progressText: I,
             timeLeftText: N,
-        } = (0, y.MZ)({
+        } = (0, L.MZ)({
             promotion: s,
-            promotionProgress: A,
+            promotionProgress: v,
             progressIndicator: m.progressIndicator,
-            helpCenterId: E,
-            daysRemaining: C,
+            helpCenterId: f,
+            daysRemaining: A,
             locale: d,
         }),
-        j = {
+        k = {
             promotion: s,
             surface: n,
             assetPath: p.assetPath,
-            progress: L ? A : null,
+            progress: b ? v : null,
             progressColor: h?.progressColor,
             backgroundUrl: g.backgroundUrl,
-            title: _,
+            title: y,
             description: S,
             progressText: I,
             timeLeftText: N,
-            contentThemeClassName: V[f],
+            contentThemeClassName: V[E],
             rewardProduct: o,
-            claimRewardButtonVariant: K[f],
-            helpCenterId: E,
+            claimRewardButtonVariant: K[E],
+            helpCenterId: f,
             isClaiming: u,
             onClaim: c,
         };
-    return "condensed" === t ? (0, l.jsx)(Y, { ...j }) : (0, l.jsx)(q, { ...j });
+    return "condensed" === t ? (0, l.jsx)(Y, { ...k }) : (0, l.jsx)(q, { ...k });
 }
 let Q = function (e) {
     let { variant: t, surface: n, collectionId: s } = e,
-        a = (0, _.ST)(),
-        { analyticsLocations: i } = (0, f.Ay)(),
+        a = (0, y.ST)(),
+        { analyticsLocations: i } = (0, E.Ay)(),
         o = r.useCallback(
             (e) => {
                 (0, G.A)({ product: e, analyticsLocations: i });
@@ -359,7 +359,7 @@ let Q = function (e) {
             [i],
         ),
         { onClaim: u, isClaiming: c, rewardProduct: d } = (0, H.G)(a, o),
-        m = (0, A.XF)(a);
+        m = (0, v.XF)(a);
     return null == a || null == m || null == s || m.collectionId !== s
         ? null
         : (0, l.jsx)(X, {

@@ -18,19 +18,19 @@ n.d(
             let g,
                 h = u(e, t);
             if (null == e || null == h) return t;
-            let E = (0, o.Q7)(h, n),
-                f = {
+            let f = (0, o.Q7)(h, n),
+                E = {
                     locale: s,
                     endsAt: e.endsAt,
                     redemptionEndsAt: e.redemptionEndsAt,
                     helpCenterId: h.shared.helpCenter?.id,
                 },
-                p = E?.title != null && "" !== E.title ? (0, l.U)((0, a.wJ)(E.title, f)) : t.title,
-                x = E?.description != null && "" !== E.description ? (0, l.U)((0, a.wJ)(E.description, f)) : t.summary;
+                p = f?.title != null && "" !== f.title ? (0, l.U)((0, a.wJ)(f.title, E)) : t.title,
+                x = f?.description != null && "" !== f.description ? (0, l.U)((0, a.wJ)(f.description, E)) : t.summary;
             if (h.subtype === r.h5.BASIC) return { ...t, title: p, summary: x };
-            let C =
-                E?.rewardStates != null
-                    ? ((c = E.rewardStates),
+            let A =
+                f?.rewardStates != null
+                    ? ((c = f.rewardStates),
                       (d = e.rewardStatus),
                       (m = e.progress?.current ?? 0),
                       null != (g = (0, i.x)(c, d, m)?.heroUrl) && "" !== g ? g : void 0)
@@ -39,7 +39,7 @@ n.d(
                 ...t,
                 title: p,
                 summary: x,
-                heroBannerUrl: C ?? t.heroBannerUrl,
+                heroBannerUrl: A ?? t.heroBannerUrl,
                 heroBannerAnimatedUrl: void 0,
                 heroRiveUrl: void 0,
             };

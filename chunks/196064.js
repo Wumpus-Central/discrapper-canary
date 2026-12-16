@@ -1,4 +1,4 @@
-e.exports = {
+d.exports = {
     YB: "centeredSection_Zw-dUC",
     kL: "container_Zw-dUC",
     Qw: "art_Zw-dUC",

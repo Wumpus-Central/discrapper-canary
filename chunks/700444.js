@@ -18,30 +18,30 @@ n.d(
             let {
                     applicationId: t,
                     headerText: n,
-                    subheaderText: E,
-                    gradientColors: f,
+                    subheaderText: f,
+                    gradientColors: E,
                     gradientAngle: p,
                     skuIds: x,
-                    resolvedSkuIds: C,
-                    isLoading: A,
-                    tab: v,
-                    endTime: L,
-                    ctaType: _ = "storefront",
-                    logoUrl: y,
-                    termsUrl: b,
+                    resolvedSkuIds: A,
+                    isLoading: v,
+                    tab: C,
+                    endTime: b,
+                    ctaType: y = "storefront",
+                    logoUrl: L,
+                    termsUrl: _,
                     backgroundImageUrl: S,
                 } = e,
-                I = (0, c.ur)(L) ?? void 0,
+                I = (0, c.ur)(b) ?? void 0,
                 N = (0, o.W8)(),
-                j = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
-                k = r.useMemo(() => {
-                    if ("none" !== _)
-                        return "nitro" !== _ || N
+                k = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
+                j = r.useMemo(() => {
+                    if ("none" !== y)
+                        return "nitro" !== y || N
                             ? {
                                   kind: "button",
                                   text:
-                                      null != j
-                                          ? g.intl.formatToPlainString(h.default["8OFeFD"], { applicationName: j })
+                                      null != k
+                                          ? g.intl.formatToPlainString(h.default["8OFeFD"], { applicationName: k })
                                           : g.intl.string(g.t.apFNLU),
                                   onClick: () => (0, u.default)({ applicationId: t }),
                                   onMouseDown: () => (0, u.G)({ applicationId: t }),
@@ -55,24 +55,24 @@ n.d(
                                       buttonTextOverride: g.intl.string(g.t.pj0XBN),
                                   }),
                               };
-                }, [_, t, j, N]);
+                }, [y, t, k, N]);
             return (0, l.jsx)(d.A, {
                 skuIds: x,
-                resolvedSkuIds: C,
-                isLoading: A,
-                tab: v,
+                resolvedSkuIds: A,
+                isLoading: v,
+                tab: C,
                 applicationId: t,
                 headerText: n,
-                subheaderText: E,
-                logoUrl: y,
-                cta: k,
+                subheaderText: f,
+                logoUrl: L,
+                cta: j,
                 timeLeftText: I,
-                termsUrl: b,
+                termsUrl: _,
                 backgroundImageUrl: S,
                 analyticsSection: "slayer-storefront-promotional-banner",
                 analyticsTileType: "SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER",
                 analyticsImpressionType: "social_layer_storefront_promotional_banner",
-                backgroundGradient: f.length > 0 ? `linear-gradient(${p}deg, ${f.join(", ")})` : void 0,
+                backgroundGradient: E.length > 0 ? `linear-gradient(${p}deg, ${E.join(", ")})` : void 0,
             });
         },
     },

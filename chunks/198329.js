@@ -16,14 +16,14 @@ let c = { [s.G.SMALL_SQUARE]: "UP", [s.G.WIDE]: "UP", [s.G.TALL]: "UP", [s.G.LAR
         [s.G.WIDE]: { columns: 2, rows: 1 },
         [s.G.LARGE_SQUARE]: { columns: 2, rows: 2 },
     };
-function E(e, t) {
+function f(e, t) {
     let { row: n, column: l } = e,
         r = [];
     for (let e = n; e < n + t.rows; e++) for (let n = l; n < l + t.columns; n++) r.push(`${e},${n}`);
     return r;
 }
-function f(e, t, n) {
-    return E(t, n).every((t) => !e.has(t));
+function E(e, t, n) {
+    return f(t, n).every((t) => !e.has(t));
 }
 n.d(
     t,
@@ -87,9 +87,9 @@ n.d(
                     (o = 1),
                     l.forEach((t, n) => {
                         let u = n === l.length - 1;
-                        for (; (u && i + t.rows - 1 < a) || o + t.columns - 1 > r || !f(e, { row: i, column: o }, t);)
+                        for (; (u && i + t.rows - 1 < a) || o + t.columns - 1 > r || !E(e, { row: i, column: o }, t);)
                             ++o > r && ((o = 1), i++);
-                        (E({ row: i, column: o }, t).forEach((t) => e.add(t)),
+                        (f({ row: i, column: o }, t).forEach((t) => e.add(t)),
                             s.push({ row: i, column: o }),
                             (a = Math.max(a, i + t.rows - 1)));
                     }),
@@ -101,15 +101,15 @@ n.d(
                 let l = (function (e, t, n) {
                     let l = e[e.length - 1],
                         r = { row: n - l.rows + 1, column: 3 === t ? 1 : t - l.columns + 1 },
-                        s = new Set(E(r, l)),
+                        s = new Set(f(r, l)),
                         a = [];
                     for (let l of e.slice(0, -1)) {
                         let e = null;
                         for (let r = 1; r + l.rows - 1 <= n && null == e; r++)
                             for (let n = 1; n + l.columns - 1 <= t && null == e; n++)
-                                f(s, { row: r, column: n }, l) && (e = { row: r, column: n });
+                                E(s, { row: r, column: n }, l) && (e = { row: r, column: n });
                         if (null == e) return null;
-                        (E(e, l).forEach((e) => s.add(e)), a.push(e));
+                        (f(e, l).forEach((e) => s.add(e)), a.push(e));
                     }
                     return [...a, r];
                 })(n, t, e);

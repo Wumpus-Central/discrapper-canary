@@ -13,8 +13,8 @@ var a = l(477900),
     b = l(793574),
     h = l(688810),
     x = l(95337),
-    y = l(412314),
-    f = l(456459),
+    f = l(412314),
+    y = l(456459),
     v = l(916974),
     g = l(347378),
     E = l(606423),
@@ -35,8 +35,8 @@ function C(e) {
             setActiveStep: m,
             activeStep: x,
         } = e,
-        { analyticsLocations: y } = (0, h.Ay)(b.A.USER_SETTINGS),
-        [f, g] = n.useState(T(x));
+        { analyticsLocations: f } = (0, h.Ay)(b.A.USER_SETTINGS),
+        [y, g] = n.useState(T(x));
     (0, n.useEffect)(() => {
         g(T(x));
     }, [x]);
@@ -47,7 +47,7 @@ function C(e) {
             onClose: l,
             transitionState: t,
             premiumSubscription: i,
-            analyticsLocations: y,
+            analyticsLocations: f,
             analyticsLocation: j.ThZ.USER_SETTINGS,
             confettiCanvas: null,
             churnUserDiscountOffer: o,
@@ -74,16 +74,16 @@ function C(e) {
             pauseDuration: null,
             setPauseDuration: () => {},
         }),
-        [m, r, l, t, i, y, o, s, u, d, c, p],
+        [m, r, l, t, i, f, o, s, u, d, c, p],
     );
-    return (0, a.jsx)(v.CancellationContext.Provider, { value: E, children: f });
+    return (0, a.jsx)(v.CancellationContext.Provider, { value: E, children: y });
 }
 function T(e) {
     switch (e) {
         case d.g.DISCOUNT_APPLIED:
-            return (0, a.jsx)(f.V, {});
+            return (0, a.jsx)(y.V, {});
         case d.g.CONFIRM_DISCOUNT:
-            return (0, a.jsx)(y.M, {});
+            return (0, a.jsx)(f.M, {});
         case d.g.CONFIRM:
             return (0, a.jsx)(x.r, {});
         case d.g.PREVIEW:
@@ -94,62 +94,62 @@ function T(e) {
     }
 }
 var A = l(601107),
-    k = l(682901),
-    I = l(818348);
+    I = l(682901),
+    k = l(818348);
 let P = () => {
-    let [e, t] = n.useState(k.PremiumTypes.TIER_0),
+    let [e, t] = n.useState(I.PremiumTypes.TIER_0),
         [l, p] = n.useState(d.g.WHAT_YOU_LOSE),
         [b, h] = n.useState(null),
-        [x, y] = n.useState(k.gD.PREMIUM_MONTH_TIER_0),
-        [f, v] = n.useState([]),
+        [x, f] = n.useState(I.gD.PREMIUM_MONTH_TIER_0),
+        [y, v] = n.useState([]),
         [g, E] = n.useState(() => {
             let e = new Date();
             return (e.setMonth(e.getMonth() + 1), e);
         }),
         [S, T] = n.useState(null),
         [P, _] = n.useState(!1),
-        [R, N] = n.useState(!1),
-        [D, O] = n.useState(!1);
+        [N, R] = n.useState(!1),
+        [O, D] = n.useState(!1);
     ((0, n.useEffect)(() => {
         (0, u.zS)();
     }, []),
         (0, n.useEffect)(() => {
             let e = new Date();
             switch (x) {
-                case k.gD.PREMIUM_MONTH_TIER_0:
-                case k.gD.PREMIUM_MONTH_TIER_1:
-                case k.gD.PREMIUM_MONTH_TIER_2:
+                case I.gD.PREMIUM_MONTH_TIER_0:
+                case I.gD.PREMIUM_MONTH_TIER_1:
+                case I.gD.PREMIUM_MONTH_TIER_2:
                     e.setMonth(e.getMonth() + 1);
                     break;
-                case k.gD.PREMIUM_YEAR_TIER_0:
-                case k.gD.PREMIUM_YEAR_TIER_1:
-                case k.gD.PREMIUM_YEAR_TIER_2:
+                case I.gD.PREMIUM_YEAR_TIER_0:
+                case I.gD.PREMIUM_YEAR_TIER_1:
+                case I.gD.PREMIUM_YEAR_TIER_2:
                     e.setFullYear(e.getFullYear() + 1);
             }
             E(e);
         }, [x]),
         (0, n.useEffect)(() => {
             switch (e) {
-                case k.PremiumTypes.TIER_0:
+                case I.PremiumTypes.TIER_0:
                     (v([
-                        { label: "Nitro Basic Monthly", value: k.gD.PREMIUM_MONTH_TIER_0 },
-                        { label: "Nitro Basic Yearly", value: k.gD.PREMIUM_YEAR_TIER_0 },
+                        { label: "Nitro Basic Monthly", value: I.gD.PREMIUM_MONTH_TIER_0 },
+                        { label: "Nitro Basic Yearly", value: I.gD.PREMIUM_YEAR_TIER_0 },
                     ]),
-                        y(k.gD.PREMIUM_MONTH_TIER_0));
+                        f(I.gD.PREMIUM_MONTH_TIER_0));
                     break;
-                case k.PremiumTypes.TIER_1:
+                case I.PremiumTypes.TIER_1:
                     (v([
-                        { label: "Nitro Classic Monthly", value: k.gD.PREMIUM_MONTH_TIER_1 },
-                        { label: "Nitro Classic Yearly", value: k.gD.PREMIUM_YEAR_TIER_1 },
+                        { label: "Nitro Classic Monthly", value: I.gD.PREMIUM_MONTH_TIER_1 },
+                        { label: "Nitro Classic Yearly", value: I.gD.PREMIUM_YEAR_TIER_1 },
                     ]),
-                        y(k.gD.PREMIUM_MONTH_TIER_1));
+                        f(I.gD.PREMIUM_MONTH_TIER_1));
                     break;
-                case k.PremiumTypes.TIER_2:
+                case I.PremiumTypes.TIER_2:
                     (v([
-                        { label: "Nitro Monthly", value: k.gD.PREMIUM_MONTH_TIER_2 },
-                        { label: "Nitro Yearly", value: k.gD.PREMIUM_YEAR_TIER_2 },
+                        { label: "Nitro Monthly", value: I.gD.PREMIUM_MONTH_TIER_2 },
+                        { label: "Nitro Yearly", value: I.gD.PREMIUM_YEAR_TIER_2 },
                     ]),
-                        y(k.gD.PREMIUM_MONTH_TIER_2));
+                        f(I.gD.PREMIUM_MONTH_TIER_2));
             }
         }, [e]),
         (0, n.useEffect)(() => {
@@ -170,7 +170,7 @@ let P = () => {
                                 },
                                 {
                                     id: "",
-                                    subscriptionPlanId: k.gD.PREMIUM_MONTH_GUILD,
+                                    subscriptionPlanId: I.gD.PREMIUM_MONTH_GUILD,
                                     subscriptionPlanPrice: 400,
                                     amount: 100,
                                     quantity: 1,
@@ -178,7 +178,7 @@ let P = () => {
                                 },
                             ],
                             total: 200,
-                            currency: I.Yr.USD,
+                            currency: k.Yr.USD,
                             tax: 0,
                             taxInclusive: !0,
                             subscriptionPeriodStart: new Date(),
@@ -189,21 +189,21 @@ let P = () => {
                 l !== d.g.PREVIEW && null !== S && T(null));
         }, [l, b, g, x, S]));
     let L = n.useCallback(async () => {
-        (O(!0),
+        (D(!0),
             await (0, i.mM)(
                 async () => (t) =>
                     (0, a.jsx)(C, {
                         ...t,
                         onClose: () => {
-                            (t.onClose(), O(!1));
+                            (t.onClose(), D(!1));
                         },
                         premiumType: e,
                         churnDiscount: b,
                         planId: x,
                         renewalInvoice: S,
-                        renewalInvoiceDetails: { intervalType: k.WT.MONTH, intervalCount: 1 },
+                        renewalInvoiceDetails: { intervalType: I.WT.MONTH, intervalCount: 1 },
                         errorOnCancel: P,
-                        errorOnRedeem: R,
+                        errorOnRedeem: N,
                         setActiveStep: (e) => {
                             (p(e), t.onClose());
                         },
@@ -211,7 +211,7 @@ let P = () => {
                         premiumSubscription: {
                             id: "",
                             planId: x,
-                            type: I.rz.PREMIUM,
+                            type: k.rz.PREMIUM,
                             items: [],
                             createdAt: new Date(),
                             canceledAt: null,
@@ -226,17 +226,17 @@ let P = () => {
                             trialEndsAt: null,
                             renewalMutations: null,
                             streakStartedAt: null,
-                            currency: I.Yr.USD,
+                            currency: k.Yr.USD,
                             pauseEndsAt: null,
                             pauseReason: A.qf.UNKNOWN,
                         },
                     }),
             ));
-    }, [e, b, x, S, P, R, l, g]);
+    }, [e, b, x, S, P, N, l, g]);
     return (
         (0, n.useEffect)(() => {
-            D && L();
-        }, [l, D, L]),
+            O && L();
+        }, [l, O, L]),
         (0, a.jsxs)(c.LB, {
             children: [
                 (0, a.jsx)(c.MG, {
@@ -246,26 +246,26 @@ let P = () => {
                         onSelectionChange: t,
                         value: e,
                         options: [
-                            { id: "basic", label: "Nitro Basic", value: k.PremiumTypes.TIER_0 },
-                            { id: "classic", label: "Nitro Classic", value: k.PremiumTypes.TIER_1 },
-                            { id: "default", label: "Nitro", value: k.PremiumTypes.TIER_2 },
+                            { id: "basic", label: "Nitro Basic", value: I.PremiumTypes.TIER_0 },
+                            { id: "classic", label: "Nitro Classic", value: I.PremiumTypes.TIER_1 },
+                            { id: "default", label: "Nitro", value: I.PremiumTypes.TIER_2 },
                         ],
                         selectionMode: "single",
                         fullWidth: !0,
                     }),
                 }),
-                f.length > 0 &&
+                y.length > 0 &&
                     (0, a.jsx)(c.MG, {
                         children: (0, a.jsx)(r.l, {
                             label: "Subscription Interval",
                             placeholder: "Premium Type",
-                            onSelectionChange: y,
+                            onSelectionChange: f,
                             formatOption: (e) => {
                                 let { label: t, value: l } = e;
                                 return { id: l, label: t, value: l };
                             },
                             value: x,
-                            options: f,
+                            options: y,
                             selectionMode: "single",
                             fullWidth: !0,
                         }),
@@ -298,9 +298,9 @@ let P = () => {
                 }),
                 (0, a.jsx)(c.MG, {
                     children: (0, a.jsx)(o.S, {
-                        checked: R,
+                        checked: N,
                         onChange: () => {
-                            N(!R);
+                            R(!N);
                         },
                         label: "Error on Redeem Offer",
                     }),
@@ -317,7 +317,7 @@ let P = () => {
                 (0, a.jsx)(c.nB, {}),
                 (0, a.jsx)(s.$, {
                     onClick: () => {
-                        O(!0);
+                        D(!0);
                     },
                     variant: "primary",
                     size: "md",
@@ -336,7 +336,7 @@ function M() {
             id: "",
             plan_ids: [],
             user_usage_limit: 3,
-            user_usage_limit_interval: k.Ff.MONTH,
+            user_usage_limit_interval: I.Ff.MONTH,
             user_usage_limit_interval_count: 3,
             amount: "40",
         },

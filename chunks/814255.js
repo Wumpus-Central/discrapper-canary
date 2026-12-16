@@ -1,4 +1,4 @@
-n.d(t, { A: () => E });
+n.d(t, { A: () => x });
 var i = n(477900);
 n(582128);
 var l = n(855986),
@@ -69,7 +69,7 @@ let C = [
                 }),
         },
     ],
-    E = function (e) {
+    x = function (e) {
         let { guild: t, channel: n } = e,
             s = (0, l.bG)([h.Ay], () => null != n && h.Ay.getChannelId() === n.id),
             r = (0, l.bG)(

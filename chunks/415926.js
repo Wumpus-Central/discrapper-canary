@@ -31,8 +31,8 @@ n.d(
                 m,
                 { analyticsSource: g } = (0, i.lC)(t),
                 h = (0, r.I)(d, 5e3, [], { trailing: !0 }),
-                E = (0, a.uM)(),
-                f = E?.sessionId,
+                f = (0, a.uM)(),
+                E = f?.sessionId,
                 p =
                     ((n = l.useRef(0)),
                     (s = l.useRef(!1)),
@@ -87,14 +87,14 @@ n.d(
                     if (p() && null != e.current) {
                         let t = e.current.getScrollerNode();
                         null != t &&
-                            h(o.HAw.COLLECTIBLES_SHOP_SCROLLED, null != f ? f : "", g, {
+                            h(o.HAw.COLLECTIBLES_SHOP_SCROLLED, null != E ? E : "", g, {
                                 scrollTop: t.scrollTop,
                                 scrollOffset: t.offsetHeight,
                                 scrollHeight: t.scrollHeight,
                                 scrollWidth: t.scrollWidth,
                             });
                     }
-                }, [h, g, f, e, p]),
+                }, [h, g, E, e, p]),
             };
         },
     },

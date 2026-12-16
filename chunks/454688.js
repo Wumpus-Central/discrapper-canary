@@ -21,13 +21,13 @@ n.d(
                     ctaText: a,
                     "aria-label": m,
                     onButtonClick: h,
-                    onBlockClick: E,
-                    badge: f,
+                    onBlockClick: f,
+                    badge: E,
                     innerRef: p,
                     listItemProps: x,
                 } = e,
-                C = s.useId(),
-                A = s.useCallback(
+                A = s.useId(),
+                v = s.useCallback(
                     (e) => {
                         (e.stopPropagation(), h());
                     },
@@ -39,16 +39,16 @@ n.d(
                 innerRef: p,
                 style: null != n ? { backgroundImage: `url(${n})` } : void 0,
                 "aria-label": m ?? a,
-                "aria-describedby": null != l ? C : void 0,
-                onClick: E,
+                "aria-describedby": null != l ? A : void 0,
+                onClick: f,
                 children: [
-                    (0, r.jsx)("div", { className: d.LI, children: f }),
+                    (0, r.jsx)("div", { className: d.LI, children: E }),
                     (0, r.jsx)("div", {
                         className: d.P4,
                         children:
                             null != l &&
                             (0, r.jsx)(u.D, {
-                                id: C,
+                                id: A,
                                 lineClamp: 4,
                                 className: l.className,
                                 color: "text-overlay-light",
@@ -62,7 +62,7 @@ n.d(
                         text: a,
                         tabIndex: -1,
                         "aria-hidden": !0,
-                        onClick: A,
+                        onClick: v,
                     }),
                 ],
             });

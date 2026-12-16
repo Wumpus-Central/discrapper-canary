@@ -24,15 +24,15 @@ n.d(
                     background: f,
                     showUnread: p = !1,
                     ref: C,
-                    "aria-label": E,
-                    ...x
+                    "aria-label": x,
+                    ...E
                 } = e,
                 N = (0, r.rm)(t),
-                I = E ?? (0, a.O)(m) ?? "";
+                I = x ?? (0, a.O)(m) ?? "";
             return (0, i.jsx)("li", {
                 ref: C,
                 children: (0, i.jsxs)(o.s, {
-                    ...x,
+                    ...E,
                     buttonProps: { ...N, id: t, role: "button" },
                     "data-list-item-id": N["data-list-item-id"],
                     onFocus: N.onFocus,
@@ -40,8 +40,8 @@ n.d(
                     "aria-label": I,
                     focusProps: { offset: { top: 1, bottom: 1, right: 4 } },
                     onContextMenu:
-                        null != x.onContextMenu
-                            ? x.onContextMenu
+                        null != E.onContextMenu
+                            ? E.onContextMenu
                             : (e) => {
                                   e.stopPropagation();
                               },

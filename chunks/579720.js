@@ -19,7 +19,7 @@ function g() {
 function h() {
     if (c.default.isAuthenticated()) return !1;
 }
-class E extends s.Ay.Store {
+class f extends s.Ay.Store {
     static displayName = "CollectiblesSequencedOfferRevealStore";
     initialize() {
         this.waitFor(c.default);
@@ -28,7 +28,7 @@ class E extends s.Ay.Store {
         return g().includes(m(e, t, n));
     }
 }
-let f = new E(u.h, {
+let E = new f(u.h, {
     COLLECTIBLES_SEQUENCED_OFFER_REVEAL: function (e) {
         let { userId: t, collectionId: n, position: l } = e,
             r = m(t, n, l),
@@ -52,7 +52,7 @@ function x(e, t, n) {
     let o = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
         { collectionId: u, promotions: c, startsAt: d } = e,
         m = (0, s.bG)([a.default], () => a.default.getCurrentUser()?.id),
-        g = (0, s.bG)([f], () => null != m && null != u && null != n && f.isDayRevealed(m, u, n)),
+        g = (0, s.bG)([E], () => null != m && null != u && null != n && E.isDayRevealed(m, u, n)),
         h = l.useCallback(() => {
             null != u && null != n && (0, i.cb)(u, n);
         }, [u, n]);

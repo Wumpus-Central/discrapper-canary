@@ -1,7 +1,7 @@
 n.d(t, {
     K8: () => q,
-    YX: () => Z,
-    Gw: () => $,
+    YX: () => $,
+    Gw: () => Z,
     jz: () => Y,
     mn: () => X,
     HW: () => F,
@@ -25,8 +25,8 @@ var i = n(477900),
     f = n(948134),
     p = n(892740),
     C = n(611293),
-    E = n(987144),
-    x = n(976860),
+    x = n(987144),
+    E = n(976860),
     N = n(71393),
     I = n(379229),
     S = n(990208),
@@ -302,7 +302,7 @@ function X(e) {
                 text: H.intl.string(H.t.RzWDqY),
                 variant: "primary",
                 onClick: () => {
-                    (n(P.i.TAKE_ACTION), (0, x.pX)(D.BVt.CHANNEL(t, O.VV.GAME_SERVERS)));
+                    (n(P.i.TAKE_ACTION), (0, E.pX)(D.BVt.CHANNEL(t, O.VV.GAME_SERVERS)));
                 },
             },
         ],
@@ -345,7 +345,7 @@ function q(e) {
         markAsDismissed: n,
     });
 }
-function Z(e) {
+function $(e) {
     let { guildId: t, markAsDismissed: n, channelRowRef: l, ...s } = e,
         r = (0, b.A)(t);
     return (0, i.jsx)(J, {
@@ -378,7 +378,7 @@ function Z(e) {
         markAsDismissed: n,
     });
 }
-function $(e) {
+function Z(e) {
     let { guildId: t, powerup: n, channelRowRef: s, markAsDismissed: r, ...a } = e,
         { available: o } = (0, _.A)(t),
         d = n.cost - o,
@@ -404,7 +404,7 @@ function $(e) {
                     let e = N.A.getGuild(t);
                     if (null == e) return;
                     let i = { page: D.liQ.GUILD_CHANNEL, section: D.JJy.GUILD_HEADER };
-                    (await (0, E.g)({
+                    (await (0, x.g)({
                         guild: e,
                         numberOfBoostsToAdd: d,
                         analyticsLocation: i,

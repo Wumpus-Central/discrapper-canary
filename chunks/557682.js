@@ -1,4 +1,4 @@
-e.exports = {
+t.exports = {
     kL: "container_YRgiYF",
     E6: "unfocusedMessage_YRgiYF",
     fC: "badgeContainer_YRgiYF",

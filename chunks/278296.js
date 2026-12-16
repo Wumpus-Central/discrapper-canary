@@ -1,51 +1,51 @@
-var i = n(478437),
-    s = n(488926),
-    r = n(22464),
-    a = n(279116),
-    o = n(652215);
-let l = Object.freeze({
-        [r.y.CHANNEL_SUMMARIES]: {
-            key: r.y.CHANNEL_SUMMARIES,
-            guildFeature: a.d.SWP_CHANNEL_SUMMARIES_DISABLED,
-            channelFlag: a.D.SWP_CHANNEL_SUMMARIES_EXCLUDED,
+var n = S(478437),
+    _ = S(488926),
+    u = S(22464),
+    l = S(279116),
+    t = S(652215);
+let N = Object.freeze({
+        [u.y.CHANNEL_SUMMARIES]: {
+            key: u.y.CHANNEL_SUMMARIES,
+            guildFeature: l.d.SWP_CHANNEL_SUMMARIES_DISABLED,
+            channelFlag: l.D.SWP_CHANNEL_SUMMARIES_EXCLUDED,
         },
-        [r.y.CHANNEL_MESSAGES]: {
-            key: r.y.CHANNEL_MESSAGES,
-            guildFeature: a.d.SWP_CHANNEL_MESSAGES_DISABLED,
-            channelFlag: a.D.SWP_CHANNEL_MESSAGES_EXCLUDED,
+        [u.y.CHANNEL_MESSAGES]: {
+            key: u.y.CHANNEL_MESSAGES,
+            guildFeature: l.d.SWP_CHANNEL_MESSAGES_DISABLED,
+            channelFlag: l.D.SWP_CHANNEL_MESSAGES_EXCLUDED,
         },
     }),
-    c = new Set([i.r.GUILD_TEXT, i.r.GUILD_ANNOUNCEMENT, i.r.GUILD_FORUM]);
-function d(e) {
-    return s.MJ(o.xBc.VIEW_CHANNEL, e) && s.MJ(o.xBc.READ_MESSAGE_HISTORY, e);
+    A = new Set([n.r.GUILD_TEXT, n.r.GUILD_ANNOUNCEMENT, n.r.GUILD_FORUM]);
+function a(E) {
+    return _.MJ(t.xBc.VIEW_CHANNEL, E) && _.MJ(t.xBc.READ_MESSAGE_HISTORY, E);
 }
-function u(e, t) {
-    return !e.features.has(t.guildFeature);
+function r(E, e) {
+    return !E.features.has(e.guildFeature);
 }
-n.d(
-    t,
+S.d(
+    e,
     {},
     {
-        Ml: u,
-        Wz: d,
-        lo: c,
-        pY: function (e, t) {
+        Ml: r,
+        Wz: a,
+        lo: A,
+        pY: function (E, e) {
             return (
+                null != E &&
                 null != e &&
-                null != t &&
-                Object.values(l).some((n) =>
-                    (function (e, t, n) {
+                Object.values(N).some((S) =>
+                    (function (E, e, S) {
                         return (
-                            t.guild_id === e.id &&
-                            !!u(e, n) &&
+                            e.guild_id === E.id &&
+                            !!r(E, S) &&
                             null ==
-                                (c.has(t.type) ? (t.isNSFW() ? "nsfw" : d(t) ? null : "not_public") : "channel_type") &&
-                            !t.hasFlag(n.channelFlag)
+                                (A.has(e.type) ? (e.isNSFW() ? "nsfw" : a(e) ? null : "not_public") : "channel_type") &&
+                            !e.hasFlag(S.channelFlag)
                         );
-                    })(e, t, n),
+                    })(E, e, S),
                 )
             );
         },
-        tR: l,
+        tR: N,
     },
 );

@@ -10,7 +10,7 @@ var l = n(477900),
     m = n(975807),
     g = n(975571),
     h = n(707296);
-let E = {
+let f = {
         "eligible-items": {
             headingVariant: "heading-lg/semibold",
             headingColor: void 0,
@@ -30,7 +30,7 @@ let E = {
             fullWidth: !1,
         },
     },
-    f = (e) => {
+    E = (e) => {
         let { helpArticle: t } = e,
             { id: n, label: s } = t,
             a = r.useCallback(() => {
@@ -61,25 +61,25 @@ n.d(
                     headingColor: g,
                     titleClassName: p,
                     buttonVariant: x,
-                    buttonSize: C,
-                    align: A,
-                    fullWidth: v,
-                } = E[n];
+                    buttonSize: A,
+                    align: v,
+                    fullWidth: C,
+                } = f[n];
             return (0, l.jsxs)(u.B, {
                 direction: "horizontal",
                 justify: "space-between",
-                align: A,
-                fullWidth: v,
+                align: v,
+                fullWidth: C,
                 className: o,
                 children: [
                     (0, l.jsxs)("div", {
                         className: a()(h.DD, p),
                         children: [
                             (0, l.jsx)(c.D, { variant: m, color: g, children: t }),
-                            null != r && (0, l.jsx)(f, { helpArticle: r }),
+                            null != r && (0, l.jsx)(E, { helpArticle: r }),
                         ],
                     }),
-                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: C, onClick: i, text: s }),
+                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: A, onClick: i, text: s }),
                 ],
             });
         },

@@ -1,4 +1,4 @@
-e.exports = {
+n.exports = {
     Dz: "recentChannelsMenu_NNQ_IR",
     qs: "recentChannelsMenuHeader_NNQ_IR",
     Ko: "guildIconWrapper_NNQ_IR",

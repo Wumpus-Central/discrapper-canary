@@ -1,5 +1,5 @@
 (n.d(t, {
-    e0: () => eE,
+    e0: () => eC,
     Oz: () => ey,
     Q_: () => eg,
     l9: () => eu,
@@ -9,7 +9,7 @@
     zg: () => ef,
     q$: () => em,
     Zc: () => ea,
-    Fy: () => eC,
+    Fy: () => eE,
     FS: () => er,
     _x: () => J,
     Ne: () => Z,
@@ -40,8 +40,8 @@ var u = n(192308),
     m = n(687966),
     f = n(646270),
     p = n(847374),
-    C = n(509434),
-    E = n(157559),
+    E = n(509434),
+    C = n(157559),
     y = n(574332),
     g = n(438457),
     h = n(144779),
@@ -532,7 +532,7 @@ function ec(e) {
         skipEnrollmentCheck: c = !1,
         videoSessionId: d = (0, s.A)(),
     } = e;
-    if ((0, D.K$)(t)) return void eC(t);
+    if ((0, D.K$)(t)) return void eE(t);
     if (Q.A.isQuestAccessSuspended && t.userStatus?.completedAt == null) return void er();
     c ||
         t.userStatus?.enrolledAt != null ||
@@ -541,16 +541,16 @@ function ec(e) {
             (0, q.Oy)(t.id, { questContent: n, questContentCTA: j.Cy.ACCEPT_QUEST, sourceQuestContent: r }),
         el(t.id, r, a, d));
     let { muted: m, volume: f } = L.Ay.getState(),
-        { enabled: p, variant: C } = O.Ig.getConfig({ location: F.rE.VIDEO_MODAL });
-    m && p && C === O.sy.AUTO_UNMUTE && (L.Ay.getState().setMuted(!1), 0 === f && L.Ay.getState().setVolume(0.3));
-    let E = performance.now();
+        { enabled: p, variant: E } = O.Ig.getConfig({ location: F.rE.VIDEO_MODAL });
+    m && p && E === O.sy.AUTO_UNMUTE && (L.Ay.getState().setMuted(!1), 0 === f && L.Ay.getState().setVolume(0.3));
+    let C = performance.now();
     (0, u.mM)(
         async () => {
             let { default: e } = await eu();
             return (n) =>
                 (0, i.jsx)(e, {
                     ...n,
-                    openStartClockTime: E,
+                    openStartClockTime: C,
                     questId: t.id,
                     autoplay: o,
                     videoSessionId: d,
@@ -649,7 +649,7 @@ function ep(e, t, s) {
         return (n) => (0, i.jsx)(r, { ...n, multiplier: e, orbMultiplierEligibility: t, ...s });
     });
 }
-function eC(e) {
+function eE(e) {
     (0, u.mM)(async () => {
         let { default: t } = await Promise.all([
             n.e(562255),
@@ -662,7 +662,7 @@ function eC(e) {
         return (n) => (0, i.jsx)(t, { ...n, questId: e.id });
     });
 }
-async function eE(e, t) {
+async function eC(e, t) {
     let n = await (0, q.Oy)(e.id, {
         questContent: t.questContent,
         questContentCTA: t.questContentCTA,
@@ -684,7 +684,7 @@ async function eE(e, t) {
             break;
         }
         case q.WM.UNKNOWN_ERROR:
-            E.A.show({ title: R.intl.string(R.t.R0RpRX), body: R.intl.string(R.t.OXD41D) });
+            C.A.show({ title: R.intl.string(R.t.R0RpRX), body: R.intl.string(R.t.OXD41D) });
         case q.WM.PREVIOUS_IN_FLIGHT_REQUEST:
     }
 }
@@ -706,6 +706,6 @@ function eg(e) {
           : t.length > 0 && !(0, D.I6)(e)
             ? { icon: p.ChevronSmallDownIcon, iconPosition: "end" }
             : (0, D.no)(e)
-              ? { icon: C.LinkExternalSmallIcon, iconPosition: "end" }
+              ? { icon: E.LinkExternalSmallIcon, iconPosition: "end" }
               : { icon: void 0, iconPosition: void 0 };
 }

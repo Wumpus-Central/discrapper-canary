@@ -24,7 +24,7 @@ let S = "GUILD_THEME_NUX_MODAL",
 function T(e) {
     let { guildId: t, markAsDismissed: n, transitionState: A, onClose: E } = e,
         [S, T] = s.useState(g),
-        [f, M] = s.useState(null),
+        [M, f] = s.useState(null),
         [b, L] = s.useState("init"),
         x = S === c.tI.PERSONAL,
         D = (0, l.bG)([h.A], () => h.A.getGuildId()),
@@ -41,19 +41,19 @@ function T(e) {
         D !== t && E();
     }, [t, E, D]);
     let O = s.useCallback((e) => {
-            (M(null), T(e));
+            (f(null), T(e));
         }, []),
         U = s.useCallback(async () => {
             if ("init" === b) {
                 if (D !== t) return void (await E());
-                (L("submitting"), M(null));
+                (L("submitting"), f(null));
                 try {
                     await (async function (e, t) {
                         let n = t ? c.tI.PERSONAL : c.tI.GUILD;
                         (await (0, m.JM)(n), await (0, m.Sh)(e));
                     })(t, x);
                 } catch (e) {
-                    (p.error("Failed to save guild theme NUX preference", e), M(N.intl.string(N.t.fEptJP)), L("init"));
+                    (p.error("Failed to save guild theme NUX preference", e), f(N.intl.string(N.t.fEptJP)), L("init"));
                     return;
                 }
                 (L("submitted"), n(C.i.TAKE_ACTION), await E());
@@ -69,7 +69,7 @@ function T(e) {
             ],
             [],
         ),
-        v = x ? N.intl.string(N.t.cvoikF) : N.intl.string(N.t["cY+Oob"]);
+        P = x ? N.intl.string(N.t.cvoikF) : N.intl.string(N.t["cY+Oob"]);
     return (0, i.jsx)(r.k, {
         size: "md",
         transitionState: A,
@@ -85,7 +85,7 @@ function T(e) {
         subtitle: N.intl.string(N.t.XLpBLj),
         actions: [
             {
-                text: v,
+                text: P,
                 variant: x ? "secondary" : "primary",
                 loading: "submitting" === b,
                 disabled: "submitting" === b,
@@ -107,7 +107,7 @@ function T(e) {
                     hideLabel: !0,
                 }),
                 x && (0, i.jsx)(u.w, { type: "warning", message: N.intl.string(N.t.tTHQAy), role: "status" }),
-                null != f && (0, i.jsx)(u.w, { type: "critical", message: f, role: "alert" }),
+                null != M && (0, i.jsx)(u.w, { type: "critical", message: M, role: "alert" }),
             ],
         }),
     });
