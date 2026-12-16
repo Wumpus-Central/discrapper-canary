@@ -831,6 +831,10 @@ img[alt] {
     }
 }
 
+:where(:root) {
+    --floating-ui-scrollbar-width: 0px
+}
+
 :root {
     --custom-guild-list-padding: var(--space-md);
     --custom-guild-list-width: calc(var(--guildbar-avatar-size) + var(--custom-guild-list-padding)*2);
@@ -942,4 +946,4 @@ html.enable-forced-colors:not(.platform-web).theme-light.app-focused body:before
     --shadow-border: 0 0 0 1px var(--border-strong) !important
 }
 
-/*# sourceMappingURL=419070.8ea992ea8347e7c0.css.map*/
+/*# sourceMappingURL=419070.4cfdbd1894875761.css.map*/
