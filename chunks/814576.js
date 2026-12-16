@@ -145,7 +145,7 @@ function Z(e) {
     }
     return (0, l.jsxs)(u.B, {
         gap: 24,
-        padding: { bottom: 12 },
+        padding: { bottom: 8 },
         children: [
             (0, l.jsx)(M.D, {
                 label: U.intl.string(D.default.UWycjR),

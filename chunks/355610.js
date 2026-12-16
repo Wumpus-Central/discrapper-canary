@@ -4990,14 +4990,11 @@ function r3(e) {
         D = null;
     O
         ? (D = N
-              ? (0, s.jsx)("div", {
-                    className: te()(r1.RC, r1.oq, r1.lz),
-                    children: (0, s.jsx)(rM, { className: r1.j2 }),
-                })
-              : (0, s.jsx)(rM, {}))
+              ? (0, s.jsx)("div", { className: te()(r1.RC, r1.oq), children: (0, s.jsx)(rM, {}) })
+              : (0, s.jsx)(rM, { className: r1.kM }))
         : w &&
           (D = (0, s.jsx)("div", {
-              className: te()(r1.RC, r1.lz),
+              className: te()(r1.RC, { [r1.lz]: !N }),
               children: (0, s.jsx)(lH.A, {
                   giftsToNextTier: k,
                   nextTierName: L.name ?? "",
