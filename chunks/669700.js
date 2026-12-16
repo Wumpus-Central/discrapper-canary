@@ -12,6 +12,7 @@ let i = {
     hangout_window_set: 100,
     populated_clip_gallery_closed: 25,
     clips_opt_out: 100,
+    spatial_audio_opt_out: 100,
     topical_navigation_multiple_impressions: 100,
     guild_room_joined: 100,
     youtube_3pp_modal_dismissed: 100,
