@@ -84,6 +84,16 @@ t.d(
             return e.filter((e) => !h.has(e.icon));
         },
         N: r,
+        Qg: function (e, n, t) {
+            return (
+                "guild" === e &&
+                null != n &&
+                (0, a.lE)(n.publishState) &&
+                !1 === t &&
+                null != n.views &&
+                !n.views.placed
+            );
+        },
         a1: function (e, n, t) {
             return null == n || !0 === n.safetyHold
                 ? null
