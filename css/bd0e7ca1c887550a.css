@@ -61,6 +61,13 @@
     width: 100%
 }
 
+.guildIconImage_Onlfe1 {
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
 .footer_Onlfe1 {
     padding-top: var(--space-12);
     position: relative
@@ -268,4 +275,4 @@
     padding-block: var(--space-8)
 }
 
-/*# sourceMappingURL=0fd447a05736d222.css.map*/
+/*# sourceMappingURL=bd0e7ca1c887550a.css.map*/
