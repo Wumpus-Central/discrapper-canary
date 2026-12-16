@@ -11,7 +11,7 @@ var n = l(477900),
     m = l(923531),
     x = l(17372),
     h = l(369053),
-    g = l(592774),
+    g = l(124321),
     p = l(2110),
     v = l(826059),
     _ = l(765178),
@@ -803,7 +803,7 @@ let e0 = (e) => {
 var e3 = l(682163),
     e4 = l(71393),
     e8 = l(458068);
-let e9 = (e) => {
+let e2 = (e) => {
     let { entry: t } = e,
         l = en.A.getChannel(t.channelId);
     if (null == l) return null;
@@ -838,12 +838,12 @@ let e9 = (e) => {
               ],
           });
 };
-var e2 = l(486020),
+var e9 = l(486020),
     e7 = l(695451);
 let e5 = (e) => {
     let { entry: t } = e,
         { id: l, icon: i, name: a } = t,
-        s = e2.Ay.getGuildIconURL({ id: l, icon: i, size: 32 }) ?? void 0;
+        s = e9.Ay.getGuildIconURL({ id: l, icon: i, size: 32 }) ?? void 0;
     return (0, n.jsxs)("div", {
         className: e7.kL,
         children: [
@@ -1476,27 +1476,27 @@ let t8 = (e) => {
         onButtonPress: s,
     });
 };
-var t9 = l(737973);
-let t2 = (e) => {
+var t2 = l(737973);
+let t9 = (e) => {
     let { stageInstance: t } = e,
         l = e4.A.getGuild(t.guild_id);
     return null == l
         ? null
         : (0, n.jsxs)("div", {
-              className: t9.kL,
+              className: t2.kL,
               children: [
                   (0, n.jsx)(b.D, {
-                      className: t9.wx,
+                      className: t2.wx,
                       variant: "heading-xs/medium",
                       children: D.intl.string(D.t.InbJ8x),
                   }),
                   (0, n.jsxs)("div", {
-                      className: t9.bo,
+                      className: t2.bo,
                       children: [
                           (0, n.jsxs)("div", {
-                              className: t9.OA,
+                              className: t2.OA,
                               children: [
-                                  (0, n.jsx)(e3.Ay, { guild: l, size: e3.Ay.Sizes.MINI, className: t9.$f }),
+                                  (0, n.jsx)(e3.Ay, { guild: l, size: e3.Ay.Sizes.MINI, className: t2.$f }),
                                   (0, n.jsx)(A.E, {
                                       color: "text-default",
                                       variant: "body-sm/normal",
@@ -2097,13 +2097,13 @@ let lj = (e) => {
                         }),
                     null != lv(t, "channel_preview") &&
                         "stage_channel" === l.name &&
-                        (0, n.jsx)(t2, { stageInstance: l.record }),
+                        (0, n.jsx)(t9, { stageInstance: l.record }),
                     null != lv(t, "guild_scheduled_event_preview") &&
                         "guild_scheduled_event" === l.name &&
                         (0, n.jsx)(tl, { event: l.record }),
                     null != lv(t, "guild_directory_entry_preview") &&
                         "guild_directory_entry" === l.name &&
-                        (0, n.jsx)(e9, { entry: l.record }),
+                        (0, n.jsx)(e2, { entry: l.record }),
                     null != lv(t, "guild_discovery_preview") &&
                         "guild_discovery" === l.name &&
                         (0, n.jsx)(e5, { entry: l.record }),
@@ -2168,7 +2168,7 @@ let lf = (e) => {
     let {
             reportType: t,
             menu: l,
-            voiceCallSession: p,
+            voiceCallMediaSessionId: p,
             initialReportId: v,
             modalProps: _,
             onSubmit: b,
@@ -2217,7 +2217,7 @@ let lf = (e) => {
     async function z(e) {
         let n = f ? await (0, h.zC)(l, t, [...L, e]) : await (0, h.bo)(l, t, [...L, e], A),
             i = n?.body?.report_id;
-        (null != i && (P(i), (0, g.h)(p, i)), V(y[e.nodeRef].report_type), b?.(i));
+        (null != i && (P(i), (0, g.hi)(p, i)), V(y[e.nodeRef].report_type), b?.(i));
     }
     function K() {
         if (L.length < 1) return;

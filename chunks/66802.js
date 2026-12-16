@@ -6,7 +6,7 @@ var l = n(2110),
     r = n(149468),
     a = n(17372),
     o = n(369053),
-    u = n(592774),
+    u = n(124321),
     c = n(146587),
     d = n(652215);
 async function h(e, t, h) {
@@ -21,8 +21,8 @@ async function h(e, t, h) {
         } = h,
         A = (0, s.lx)();
     try {
-        let h = e.name === a.t0.VOICE_CALL ? (0, u.$)(e.record.id) : void 0,
-            N = h?.reportId;
+        let h = e.name === a.t0.VOICE_CALL ? (0, u.O1)(e.record.id) : void 0,
+            N = u.Ay.getReportId(h);
         null != N &&
             e.name === a.t0.VOICE_CALL &&
             r.Ay.trackWithMetadata(d.HAw.IN_APP_REPORT_REPEAT_ATTEMPT, {
@@ -357,7 +357,7 @@ async function h(e, t, h) {
                 return (n) =>
                     (0, i.jsx)(t, {
                         menu: v,
-                        voiceCallSession: h,
+                        voiceCallMediaSessionId: h,
                         initialReportId: N,
                         reportType: e,
                         modalProps: n,
