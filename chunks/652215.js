@@ -6117,6 +6117,7 @@ var iQ = (((e4 = {}).COMPLETE = "complete"), (e4.TRANSITION = "transition"), e4)
     re =
         (((td = {}).TRENDING_GIFS = "Trending"),
         (td.FAVORITES = "Favorites"),
+        (td.FREQUENTLY_USED = "Frequently Used"),
         (td.TRENDING_CATEGORY = "Category"),
         (td.SEARCH = "Search"),
         (td.SEARCH_SUGGESTION = "Search Suggestion"),

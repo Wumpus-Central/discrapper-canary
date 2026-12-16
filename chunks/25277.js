@@ -45,7 +45,7 @@ class i extends s.Component {
             null != l?.[0]?.[0] &&
             (this.setState({ focusedColumn: 0, focusedRow: 0 }, () => {
                 let e = this.calculateFocusedItem();
-                null != e && t?.(e);
+                null != e && t?.(e, { isInitial: !0 });
             }),
             !0)
         );

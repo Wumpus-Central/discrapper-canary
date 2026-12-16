@@ -265,9 +265,22 @@
     inset: 0 0 calc(var(--space-8)*-1);
     -webkit-mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
     mask-image: linear-gradient(180deg, currentColor 60%, 85%, transparent);
+    opacity: 0;
     pointer-events: none;
     position: absolute;
     z-index: -1
+}
+
+.stickyHeader_rV69ht[data-expression-section-heading-pinned]:before {
+    opacity: 1
+}
+
+.full-motion .stickyHeader_rV69ht[data-expression-section-heading-pin-ready]:before {
+    transition: opacity .15s cubic-bezier(.22, 1, .36, 1)
+}
+
+.stickyHeader_rV69ht:not(:has(~:not([data-expression-section-footer], :empty))) {
+    position: relative
 }
 
 .sectionGuildIcon_rV69ht {
@@ -396,7 +409,7 @@
     mask-composite: intersect;
     -webkit-mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset)));
     mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset)));
-    opacity: var(--custom-expression-picker-nitro-glow-opacity);
+    opacity: 0;
     pointer-events: none;
     position: absolute;
     z-index: -1
@@ -404,6 +417,14 @@
 
 .sectionNitroLocked_re8xnR.sectionNitroLockedFirst_re8xnR>.sectionHeader_re8xnR:after {
     --custom-nitro-glow-heading-offset: calc(var(--space-40) + var(--space-4))
+}
+
+.sectionNitroLocked_re8xnR>.sectionHeader_re8xnR[data-expression-section-heading-pinned]:after {
+    opacity: var(--custom-expression-picker-nitro-glow-opacity)
+}
+
+.full-motion .sectionNitroLocked_re8xnR>.sectionHeader_re8xnR[data-expression-section-heading-pin-ready]:after {
+    transition: opacity .15s cubic-bezier(.22, 1, .36, 1)
 }
 
 .sectionNitroLocked_re8xnR:before {
@@ -1099,10 +1120,14 @@
     mask-composite: intersect;
     -webkit-mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(-1 * var(--custom-nitro-glow-heading-offset, calc(var(--space-40) + var(--space-4)))), currentColor calc(100px - var(--custom-nitro-glow-heading-offset, calc(var(--space-40) + var(--space-4)))));
     mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(-1 * var(--custom-nitro-glow-heading-offset, calc(var(--space-40) + var(--space-4)))), currentColor calc(100px - var(--custom-nitro-glow-heading-offset, calc(var(--space-40) + var(--space-4)))));
-    opacity: var(--custom-expression-picker-nitro-glow-opacity);
+    opacity: 0;
     pointer-events: none;
     position: absolute;
     z-index: -1
+}
+
+.nitroHeaderPinned_QkVRhi.nitroHeaderPinned_QkVRhi[data-expression-section-heading-pinned]:after {
+    opacity: var(--custom-expression-picker-nitro-glow-opacity)
 }
 
 .nitroGlowUnder_QkVRhi.nitroGlowUnder_QkVRhi:after,
@@ -1118,10 +1143,19 @@
     mask-composite: intersect;
     -webkit-mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset, 0px)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset, 0px))), linear-gradient(to bottom, currentColor calc(var(--custom-nitro-glow-heading-end, 100000px) - 100px), transparent var(--custom-nitro-glow-heading-end, 100000px));
     mask-image: linear-gradient(to bottom, currentColor 60%, 85%, transparent 100%), linear-gradient(to bottom, transparent calc(var(--custom-nitro-glow-heading-offset, 0px)*-1), currentColor calc(100px - var(--custom-nitro-glow-heading-offset, 0px))), linear-gradient(to bottom, currentColor calc(var(--custom-nitro-glow-heading-end, 100000px) - 100px), transparent var(--custom-nitro-glow-heading-end, 100000px));
-    opacity: var(--custom-expression-picker-nitro-glow-opacity);
+    opacity: 0;
     pointer-events: none;
     position: absolute;
     z-index: -1
+}
+
+.nitroGlowUnder_QkVRhi[data-expression-section-heading-pinned]:after {
+    opacity: var(--custom-expression-picker-nitro-glow-opacity)
+}
+
+.full-motion .nitroGlowUnder_QkVRhi[data-expression-section-heading-pin-ready]:after,
+.full-motion .nitroHeaderPinned_QkVRhi[data-expression-section-heading-pin-ready]:after {
+    transition: opacity .15s cubic-bezier(.22, 1, .36, 1)
 }
 
 .inspector_QkVRhi {
@@ -1289,4 +1323,4 @@
     top: 0
 }
 
-/*# sourceMappingURL=523753.9db40077b65e482c.css.map*/
+/*# sourceMappingURL=523753.996d64553be798e0.css.map*/

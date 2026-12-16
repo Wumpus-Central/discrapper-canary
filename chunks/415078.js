@@ -33,7 +33,7 @@ n.d(
                     let [i, s] = l.useState(null);
                     return (
                         l.useEffect(() => {
-                            let i = e?.closest(`[${a.y}]`) ?? e?.parentElement;
+                            let i = e?.closest(`[${a.y3}]`) ?? e?.parentElement;
                             if (null == e || null == i) return;
                             let l = "rtl" === getComputedStyle(e).direction,
                                 r = null,
