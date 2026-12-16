@@ -1,9 +1,9 @@
-n.d(t, { A: () => w });
+n.d(t, { A: () => w, Q: () => G });
 var i = n(121197),
     r = n(374710),
     a = n(976860),
     s = n(345942),
-    l = n(162199),
+    l = n(431725),
     o = n(734057),
     d = n(376943),
     c = n(308528),
@@ -31,11 +31,17 @@ var i = n(121197),
     P = n(652215),
     M = n(746080),
     U = n(9588);
-async function w(e, t) {
-    let n = (0, d.FM)(e);
-    if (null != n) {
-        let { guildId: e, channelId: r, diceCount: s, diceSides: l } = n;
-        ((0, i.t)(r, s, l), (0, a.pX)(P.BVt.CHANNEL(e, r), t));
+function w(e, t) {
+    return x(e, t, l.j0);
+}
+function G(e, t) {
+    return x(e, t, (e) => (0, l.Ne)(e, "safeTransitionToForDirectNavigation"));
+}
+async function x(e, t, n) {
+    let l = (0, d.FM)(e);
+    if (null != l) {
+        let { guildId: e, channelId: n, diceCount: r, diceSides: s } = l;
+        ((0, i.t)(n, r, s), (0, a.pX)(P.BVt.CHANNEL(e, n), t));
         return;
     }
     let w = (0, d.vu)(e);
@@ -112,13 +118,13 @@ async function w(e, t) {
     )
         return void (0, U.showInaccessibleLinkModal)({ kind: "channel" });
     if (null == w) return void (0, a.pX)(e, t);
-    let G = (function (e) {
+    let G = (function (e, t) {
         if (null == e.channelId) return e;
-        let t = o.A.getChannel(e.channelId);
-        if (null == t) return e;
-        let n = (0, l.j)(t);
-        return { ...e, guildId: n ?? P.ME };
-    })(w);
+        let n = o.A.getChannel(e.channelId);
+        if (null == n) return e;
+        let i = t(n);
+        return { ...e, guildId: i ?? P.ME };
+    })(w, n);
     null == G.channelId
         ? (0, s.u)(G.guildId)
         : (0, r.C$)(G.channelId) && (0, r.C$)(G.threadId)

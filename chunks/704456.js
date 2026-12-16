@@ -39,7 +39,7 @@ t.d(
                     if (null == n.recipients || n.recipients.length > 1) return;
                     await r.A.ensurePrivateChannel(n.recipients.map((e) => e.id));
                 } catch (e) {}
-            (0, s.A)(p.BVt.CHANNEL(n?.getGuildId(), e.saveData.channelId, e.saveData.messageId), {
+            (0, s.Q)(p.BVt.CHANNEL(n?.getGuildId(), e.saveData.channelId, e.saveData.messageId), {
                 openChannel: !0,
                 navigationReplace: !!(0, c.uj)() && void 0,
             });

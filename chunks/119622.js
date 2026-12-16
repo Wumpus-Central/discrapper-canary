@@ -160,7 +160,7 @@ if (o.A?.features.supports("notifications")) {
                         } catch (e) {}
                         return null;
                     })(r);
-                    null != e && (0, u.A)(e);
+                    null != e && (0, u.Q)(e);
                 }
             }
         }),

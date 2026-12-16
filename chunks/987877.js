@@ -29,7 +29,7 @@ n.d(
             }
             let E = new URLSearchParams();
             (null != _ && d.default.isProbablyAValidSnowflake(_) && E.append(u.Nl, _),
-                (0, a.A)(c.BVt.CHANNEL(e, t, n), { search: E.toString() }));
+                (0, a.Q)(c.BVt.CHANNEL(e, t, n), { search: E.toString() }));
         },
     },
 );

@@ -10,7 +10,7 @@ var i = n(284009),
     _ = n(374710),
     E = n(976860),
     A = n(378570),
-    f = n(162199),
+    f = n(431725),
     h = n(940382),
     I = n(253932),
     p = n(799704),
@@ -39,7 +39,7 @@ function O(e, t, n) {
     let l = g.Ay.getChannelId();
     (e.parent_id === l || (0, C.mP)(l) || (0, A.iN)(e.parent_id),
         (0, E.pX)(
-            (0, d.V1)(N.BVt.CHANNEL_THREAD_VIEW((0, f.j)(e), (0, C.mP)(l) ? C.VV.GUILD_HOME : e.parent_id, e.id)),
+            (0, d.V1)(N.BVt.CHANNEL_THREAD_VIEW((0, f.j0)(e), (0, C.mP)(l) ? C.VV.GUILD_HOME : e.parent_id, e.id)),
             e.isForumPost() ? { source: S.H9.FORUM } : void 0,
         ),
         setTimeout(() => {

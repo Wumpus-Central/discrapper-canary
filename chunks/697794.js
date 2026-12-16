@@ -296,7 +296,7 @@ function K(e) {
     if (null != Q && ee && V.A.isAppRoute(Q)) {
         let e = { navigationReplace: !1, openChannel: !0 };
         return (
-            null != J && (e.search = J), null != Z && (e.hash = Z), (t) => (t?.preventDefault(), (0, C.A)(Q, e), !0)
+            null != J && (e.search = J), null != Z && (e.hash = Z), (t) => (t?.preventDefault(), (0, C.Q)(Q, e), !0)
         );
     }
     if (ee && Q?.startsWith("/users/")) {

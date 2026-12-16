@@ -4470,6 +4470,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-10-open-in-favorites-guild",
+    "defaultConfig": {
+      "openInFavoritesGuild": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "openInFavoritesGuild": true
+      }
+    }
+  },
+  {
     "name": "2026-10-orb-void",
     "kind": "user",
     "defaultConfig": {
