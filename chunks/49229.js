@@ -28,20 +28,29 @@ var y =
     (((i = {})[(i.SHOW_ALWAYS = 0)] = "SHOW_ALWAYS"),
     (i[(i.SHOW_ONLY_IF_ACTION_NEEDED = 1)] = "SHOW_ONLY_IF_ACTION_NEEDED"),
     i);
-function L(e, t, n) {
-    let { status: i, body: r } = e,
-        a = r && r.code;
-    switch (i) {
+function L(e, t, n, i) {
+    let { status: r, body: a } = e,
+        s = a && a.code,
+        l = i === T.eA$.BLOCKED;
+    switch (r) {
         case 429:
             0 === t &&
-                R({
-                    title: C.intl.string(C.t["3D5eox"]),
-                    body: C.intl.string(C.t.TuJriJ),
-                    confirmText: C.intl.string(C.t.DppXIx),
-                });
+                R(
+                    l
+                        ? {
+                              title: C.intl.string(C.t.Whhv4w),
+                              body: C.intl.string(C.t.GX91jv),
+                              confirmText: C.intl.string(C.t.BddRzS),
+                          }
+                        : {
+                              title: C.intl.string(C.t["3D5eox"]),
+                              body: C.intl.string(C.t.TuJriJ),
+                              confirmText: C.intl.string(C.t.DppXIx),
+                          },
+                );
             break;
         case 403:
-            if (a === T.t02.EMAIL_VERIFICATION_REQUIRED) {
+            if (s === T.t02.EMAIL_VERIFICATION_REQUIRED) {
                 R({
                     title: C.intl.string(C.t.Gqf33E),
                     body: C.intl.string(C.t.GHOBdx),
@@ -53,12 +62,18 @@ function L(e, t, n) {
                 break;
             }
         default:
-            if (a === T.t02.USER_QUARANTINED) ((0, g.Z_)(), (0, u.default)());
-            else if ((0, A.O)(i, a)) break;
-            else if (a === T.t02.RELATIONSHIP_INVALID_NO_CONFIRMATION) break;
+            if (s === T.t02.USER_QUARANTINED) ((0, g.Z_)(), (0, u.default)());
+            else if ((0, A.O)(r, s)) break;
+            else if (s === T.t02.RELATIONSHIP_INVALID_NO_CONFIRMATION) break;
             else if (0 === t) {
-                let t = (0, d.A)(e) ?? (null != n ? (0, I.vU)(a || 0, n) : C.intl.string(C.t.paDJBM));
-                R({ title: C.intl.string(C.t["6moJ8s"]), body: t, confirmText: C.intl.string(C.t.BddRzS) });
+                let t = null != n ? (0, I.vU)(s || 0, n) : C.intl.string(C.t.paDJBM),
+                    i = s === T.t02.TOO_MANY_BLOCKED_USERS ? C.intl.string(C.t.sIGo1i) : C.intl.string(C.t.fEptJP),
+                    r = (0, d.A)(e) ?? (l ? i : t);
+                R({
+                    title: l ? C.intl.string(C.t.R0RpRX) : C.intl.string(C.t["6moJ8s"]),
+                    body: r,
+                    confirmText: C.intl.string(C.t.BddRzS),
+                });
             }
     }
     throw e;
@@ -112,7 +127,7 @@ let D = {
                     : (null == s || s === T.eA$.FRIEND) && b(E),
                     t?.());
             })
-            .catch((e) => (L(e, u, p.Ay.getUserTag(_)), Promise.reject(e)));
+            .catch((e) => (L(e, u, p.Ay.getUserTag(_), s), Promise.reject(e)));
     },
     acceptFriendRequest: (e) =>
         D.addRelationship(e, function () {
