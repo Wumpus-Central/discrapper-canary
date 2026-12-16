@@ -196,7 +196,7 @@ function U(e) {
                 let c = t.uniqueName ?? t.name,
                     E = D(s);
                 l.Ay.trackWithMetadata(C.HAw.SEARCH_RESULT_SELECTED, {
-                    ...(0, _.v9)(),
+                    ...(0, _.nC)(),
                     search_type: E,
                     location: a,
                     expression_guild_id: t.guildId,

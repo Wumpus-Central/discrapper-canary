@@ -15,6 +15,7 @@ function u(e) {
         tab: e,
         tabsVisited: new Set([e]),
         didSearch: !1,
+        searchOriginTab: null,
         numSelections: 0,
         lastSelectionAt: null,
         closeReason: null,
@@ -23,7 +24,7 @@ function u(e) {
     }).id;
 }
 function _() {
-    null != c && (c.didSearch = !0);
+    null != c && ((c.didSearch = !0), (c.searchOriginTab ??= c.tab));
 }
 function E() {
     if (null == c) return;
@@ -65,7 +66,7 @@ n.d(
                     o.current = !0;
                     return;
                 }
-                n && _();
+                n ? _() : null != c && (c.searchOriginTab = null);
             }, [n]);
         },
         Kh: function () {
@@ -75,6 +76,14 @@ n.d(
         S6: _,
         U4: u,
         il: E,
+        nC: function () {
+            return null == c
+                ? {}
+                : {
+                      search_session_id: c.id,
+                      ...(null != c.searchOriginTab && { search_origin_tab: c.searchOriginTab }),
+                  };
+        },
         nZ: o,
         v9: function () {
             return null == c ? {} : { search_session_id: c.id };

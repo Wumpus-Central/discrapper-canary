@@ -51,7 +51,7 @@ n.d(
             let { sticker: a } = e;
             (a.type === r.NL.GUILD && (s = a.guild_id),
                 i.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_SELECTED, {
-                    ...(0, l.v9)(),
+                    ...(0, l.nC)(),
                     load_id: a.id,
                     search_type: o.I4_.STICKER,
                     source_object: "Sticker Picker",

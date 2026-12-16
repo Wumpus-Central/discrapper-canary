@@ -83,7 +83,7 @@ n.d(
                             ((0, m.Ak)(e, t?.id ?? "", r, i),
                                 j &&
                                     d.default.track(S.HAw.SEARCH_RESULT_SELECTED, {
-                                        ...(0, o.v9)(),
+                                        ...(0, o.nC)(),
                                         search_type: S.I4_.SOUNDBOARD,
                                         channel_id: t?.id,
                                         query: _,
