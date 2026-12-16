@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "697431",
-        r = "5df18d3358c27c4e8ff729c419aa634e07ca053b".substring(0, 7),
+        n = "697436",
+        r = "24dc9f7922810219c8abd42269d1f1e34151deff".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797460510550", !1) : null,
+        u = null != c ? (0, eQ.A)("1797460657900", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e5(e) {
+function e1(e) {
     let { onClose: t } = e;
     return (0, l.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e5(e) {
         }),
     });
 }
-function e1() {
+function e5() {
     let e = r.useRef(null);
     return (0, l.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e1() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, l.jsx)(e5, { onClose: t });
+                            return (0, l.jsx)(e1, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, l.jsx)(eF.Anchor, {
@@ -1096,9 +1096,9 @@ function e1() {
         ],
     });
 }
-var e8 = n(402651),
+var e2 = n(402651),
     e6 = n(669067),
-    e2 = n(830543),
+    e8 = n(830543),
     e3 = n(953056);
 let e4 = new Set([ew.X.PROFILE_PANEL, ew.X.SUBSCRIPTIONS_PANEL, ew.X.FAMILY_CENTER_PANEL, ew.X.POGGERMODE_PANEL]),
     e7 = new Map([[ew.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
@@ -1111,12 +1111,12 @@ function e9(e) {
         [m, g] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (g(!0), (0, e2.default)());
+            null == eM.default.getCurrentUser() && (g(!0), (0, e8.default)());
         }
         return (
             eR.default.addChangeListener(e),
             () => {
-                (eR.default.removeChangeListener(e), e8.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (eR.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1126,7 +1126,7 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e1,
+              sidebarFooter: e5,
               onViewChange: function (e) {
                   e4.has(e) || (0, e6._)(e);
                   let t = e7.get(e);
@@ -1134,9 +1134,9 @@ function e9(e) {
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e8.A.getField("source") },
+                          properties: { source: e2.A.getField("source") },
                       }),
-                      e8.A.setState({ source: void 0 }));
+                      e2.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: ew.X.ACCOUNT_PANEL,
