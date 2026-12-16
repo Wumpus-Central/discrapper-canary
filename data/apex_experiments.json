@@ -6559,6 +6559,24 @@
     }
   },
   {
+    "name": "2026-12-waterwheels-discover-content-types",
+    "kind": "user",
+    "defaultConfig": {
+      "contentTypes": []
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "contentTypes": [
+          null
+        ]
+      }
+    }
+  },
+  {
     "name": "2026-12-word-count-upsell-brand-refresh",
     "kind": "user",
     "defaultConfig": false,

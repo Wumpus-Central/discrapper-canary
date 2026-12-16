@@ -7,77 +7,79 @@ var i = n(158390),
     o = n(253932),
     d = n(841643),
     c = n(202512),
-    u = n(113384),
-    _ = n(46653),
-    E = n(287809),
-    A = n(856383),
-    f = n(434561),
-    h = n(417692),
-    I = n(983253),
-    p = n(335934),
-    m = n(522606),
-    g = n(652215);
-let T = Promise.resolve(),
-    S = null,
-    N = 0,
-    C = 0,
+    u = n(238002),
+    _ = n(562815),
+    E = n(113384),
+    A = n(46653),
+    f = n(287809),
+    h = n(856383),
+    I = n(434561),
+    p = n(417692),
+    m = n(983253),
+    g = n(335934),
+    T = n(522606),
+    S = n(652215);
+let N = Promise.resolve(),
+    C = null,
     O = 0,
     R = 0,
     y = 0,
     L = 0,
     b = 0,
-    D = new i.A(1e3, 6e4),
-    v = new Set(),
-    P = {},
-    M = null,
-    U = _.default.isAuthenticated() ? (_.default.getId() ?? null) : null,
-    w = null != U ? (_.default.getAuthSessionIdHash() ?? null) : null,
-    G = {};
-function x() {
-    for (let e of v) e();
+    D = 0,
+    v = 0,
+    P = new i.A(1e3, 6e4),
+    M = new Set(),
+    U = {},
+    w = null,
+    G = A.default.isAuthenticated() ? (A.default.getId() ?? null) : null,
+    x = null != G ? (A.default.getAuthSessionIdHash() ?? null) : null,
+    k = {};
+function F() {
+    for (let e of M) e();
 }
-function k() {
-    ((M = null),
-        (P = {}),
-        (C = 0),
-        (O = 0),
+function B() {
+    ((w = null),
+        (U = {}),
         (R = 0),
         (y = 0),
         (L = 0),
         (b = 0),
-        D.succeed(),
-        S?.abort(),
-        (G = {}),
-        I.C2.resetSession());
+        (D = 0),
+        (v = 0),
+        P.succeed(),
+        C?.abort(),
+        (k = {}),
+        m.C2.resetSession());
 }
-function F(e) {
-    U !== e && (k(), (U = e), (w = null));
+function V(e) {
+    G !== e && (B(), (G = e), (x = null));
 }
-function B(e) {
-    null != e && (null != w && w !== e && k(), (w = e));
+function H(e) {
+    null != e && (null != x && x !== e && B(), (x = e));
 }
-function V() {
-    (k(), (U = null), (w = null));
+function j() {
+    (B(), (G = null), (x = null));
 }
-(s.h.subscribe("LOGOUT", V),
-    s.h.subscribe("LOGIN_SUCCESS", V),
+(s.h.subscribe("LOGOUT", j),
+    s.h.subscribe("LOGIN_SUCCESS", j),
     s.h.subscribe("LOGIN_RESET", (e) => {
         let { isMultiAccount: t } = e;
-        t || V();
+        t || j();
     }),
-    s.h.subscribe("AGE_GATE_LOGOUT_UNDERAGE_NEW_USER", V),
-    s.h.subscribe("CLOSE_SUSPENDED_USER", V),
+    s.h.subscribe("AGE_GATE_LOGOUT_UNDERAGE_NEW_USER", j),
+    s.h.subscribe("CLOSE_SUSPENDED_USER", j),
     s.h.subscribe("CONNECTION_CLOSED", (e) => {
         let { code: t } = e;
-        4004 === t && V();
+        4004 === t && j();
     }),
     s.h.subscribe("CONNECTION_OPEN", (e) => {
         let { user: t, authSessionIdHash: n } = e;
-        (F(t.id), B(n));
+        (V(t.id), H(n));
     }),
     s.h.subscribe("AUTH_SESSION_CHANGE", (e) => {
         let { authSessionIdHash: t } = e;
-        B(t);
+        H(t);
     }),
     n.d(
         t,
@@ -88,7 +90,7 @@ function V() {
                     try {
                         let { guilds: n } = (
                             await a.Bo.post({
-                                url: g.Rsh.GRAVITY_TOPIC_GUILDS,
+                                url: S.Rsh.GRAVITY_TOPIC_GUILDS,
                                 body: { category_ids: e, offset: t },
                                 rejectWithError: !1,
                             })
@@ -98,36 +100,36 @@ function V() {
                             !0
                         );
                     } catch (e) {
-                        A.A.captureException(e);
+                        h.A.captureException(e);
                     }
                     return !1;
                 },
                 subscribeDiscoverRequests: (e) => (
-                    v.add(e),
+                    M.add(e),
                     () => {
-                        v.delete(e);
+                        M.delete(e);
                     }
                 ),
-                hasDiscoverRequestInFlight: () => N > 0,
-                canAutoRetryDiscover: () => Date.now() >= b,
+                hasDiscoverRequestInFlight: () => O > 0,
+                canAutoRetryDiscover: () => Date.now() >= v,
                 recordDiscoverJoin() {
-                    R++;
+                    L++;
                 },
-                hasDiscoverJoinSinceLoad: () => R !== y,
-                shouldSkipDiscoverPullRefresh: () => O > 0 && R === y && Date.now() - O < 6e4,
+                hasDiscoverJoinSinceLoad: () => L !== b,
+                shouldSkipDiscoverPullRefresh: () => y > 0 && L === b && Date.now() - y < 6e4,
                 async fetchDehydrated() {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                         { isInitialLoad: t, isReloading: n, forceRefresh: i } = e;
                     if (
-                        (F(E.default.getCurrentUser()?.id ?? null),
-                        B(_.default.getAuthSessionIdHash()),
+                        (V(f.default.getCurrentUser()?.id ?? null),
+                        H(A.default.getAuthSessionIdHash()),
                         e.isDiscoverPickerCommit &&
-                            null != U &&
-                            (S?.abort(),
-                            (P = {}),
-                            (M = { picks: u.A.getPicks() }),
-                            I.C2.observeGate((0, d.SL)("fetchDehydrated")),
-                            I.C2.commitPicker(),
+                            null != G &&
+                            (C?.abort(),
+                            (U = {}),
+                            (w = { picks: E.A.getPicks() }),
+                            m.C2.observeGate((0, d.SL)("fetchDehydrated")),
+                            m.C2.commitPicker(),
                             !(async function (e, t) {
                                 try {
                                     await s.h.dispatch({
@@ -136,108 +138,109 @@ function V() {
                                         clearSnapshot: t,
                                     });
                                 } catch (e) {
-                                    A.A.captureException(e);
+                                    h.A.captureException(e);
                                 }
                             })(
-                                I.C2.capture(U, _.default.getAuthSessionIdHash() ?? null),
+                                m.C2.capture(G, A.default.getAuthSessionIdHash() ?? null),
                                 e.clearDiscoverSnapshot ?? !1,
                             )),
-                        (0, p.Lg)("fetchDehydrated"))
+                        (0, g.Lg)("fetchDehydrated"))
                     ) {
                         if ((0, d.SL)("fetchDehydrated")) {
-                            if (e.isDiscoverBackground && (N > 0 || Math.max(0, C + 6e4 - Date.now()) > 0)) return;
+                            if (e.isDiscoverBackground && (O > 0 || Math.max(0, R + 6e4 - Date.now()) > 0)) return;
                             return (function (e) {
                                 let t,
                                     {
                                         isInitialLoad: n,
                                         isReloading: i,
                                         isDiscoverPickerCommit: o,
-                                        forceRefresh: p,
-                                        isDiscoverPullRefresh: m,
+                                        forceRefresh: g,
+                                        isDiscoverPullRefresh: T,
                                     } = e,
-                                    v = E.default.getCurrentUser()?.id,
-                                    U = o ? M : null,
-                                    w = P,
-                                    k = G;
-                                I.C2.observeGate((0, d.SL)("fetchDehydrated"));
-                                let F = I.C2.capture(v ?? null, _.default.getAuthSessionIdHash() ?? null),
-                                    B = !1,
-                                    V = null,
-                                    H = null,
-                                    j = null;
-                                function W() {
+                                    M = f.default.getCurrentUser()?.id,
+                                    G = o ? w : null,
+                                    x = U,
+                                    B = k;
+                                m.C2.observeGate((0, d.SL)("fetchDehydrated"));
+                                let V = m.C2.capture(M ?? null, A.default.getAuthSessionIdHash() ?? null),
+                                    H = !1,
+                                    j = null,
+                                    W = null,
+                                    Y = null;
+                                function K() {
                                     return (
-                                        k === G &&
-                                        null != v &&
-                                        _.default.isAuthenticated() &&
-                                        _.default.getId() === v &&
-                                        E.default.getCurrentUser()?.id === v &&
-                                        (_.default.getAuthSessionIdHash() ?? null) === F.authSessionIdHash
+                                        B === k &&
+                                        null != M &&
+                                        A.default.isAuthenticated() &&
+                                        A.default.getId() === M &&
+                                        f.default.getCurrentUser()?.id === M &&
+                                        (A.default.getAuthSessionIdHash() ?? null) === V.authSessionIdHash
                                     );
                                 }
-                                function Y() {
-                                    return W() && I.C2.canRun(F, (0, d.SL)("fetchDehydrated"));
+                                function $() {
+                                    return K() && m.C2.canRun(V, (0, d.SL)("fetchDehydrated"));
                                 }
-                                function K() {
-                                    return Y() && w === P && I.C2.matches(F);
+                                function z() {
+                                    return $() && x === U && m.C2.matches(V);
                                 }
-                                let $ = T;
-                                N++;
-                                let z = (async function () {
+                                let X = N;
+                                O++;
+                                let q = (async function () {
                                     try {
                                         await (async function () {
-                                            if ((await $, !Y() || (!o && w !== P) || (m && u.A.isPickerOpen()))) return;
-                                            let e = U ?? M,
-                                                r = R;
+                                            if ((await X, !$() || (!o && x !== U) || (T && E.A.isPickerOpen()))) return;
+                                            let e = G ?? w,
+                                                r = L;
                                             if (
-                                                (K() &&
+                                                (z() &&
                                                     (await s.h.dispatch({
                                                         type: "DISCOVER_REQUEST_STARTED",
-                                                        identity: F,
+                                                        identity: V,
                                                     }),
-                                                    (B = !0)),
-                                                Y() && (o || w === P))
+                                                    (H = !0)),
+                                                $() && (o || x === U))
                                             ) {
                                                 i && s.h.dispatch({ type: "ICYMI_SET_REFRESHING", refreshing: !0 });
                                                 try {
                                                     let l, o;
-                                                    if (Date.now() < L)
+                                                    if (Date.now() < D)
                                                         throw (
-                                                            (V = L),
-                                                            (j = "rate_limited_local"),
+                                                            (j = D),
+                                                            (Y = "rate_limited_local"),
                                                             (t = Error("Discover is rate limited"))
                                                         );
-                                                    let d = new URLSearchParams();
-                                                    for (let e of c.FM) d.append("supported_item_types", e);
-                                                    for (let t of e?.picks ?? u.A.getPicks()) d.append("game_ids", t);
-                                                    (p || (m && r !== y)) && d.append("refresh", "true");
-                                                    let _ = Date.now();
-                                                    ((C = _), (S = H = new AbortController()));
-                                                    let E = H.signal,
-                                                        A = !1;
+                                                    let d = (0, _.GG)("fetchDehydrated"),
+                                                        A = new URLSearchParams();
+                                                    for (let e of c.FM) A.append("supported_item_types", e);
+                                                    for (let t of e?.picks ?? E.A.getPicks()) A.append("game_ids", t);
+                                                    (g || (T && r !== b)) && A.append("refresh", "true");
+                                                    let f = Date.now();
+                                                    ((R = f), (C = W = new AbortController()));
+                                                    let h = W.signal,
+                                                        m = !1;
                                                     try {
-                                                        l = await (0, h.D)(H, () =>
+                                                        l = await (0, p.D)(W, () =>
                                                             a.Bo.get({
-                                                                url: g.Rsh.GRAVITY_ITEMS_DEHYDRATED,
-                                                                query: d.toString(),
+                                                                url: S.Rsh.GRAVITY_ITEMS_DEHYDRATED,
+                                                                query: A.toString(),
                                                                 rejectWithError: !1,
                                                                 failImmediatelyWhenRateLimited: !0,
                                                                 onRequestCreated: () => {
-                                                                    A = !0;
+                                                                    m = !0;
                                                                 },
-                                                                signal: E,
+                                                                signal: h,
                                                                 timeout: { deadline: 3e4 },
                                                             }),
                                                         );
                                                     } catch (e) {
                                                         throw (
                                                             (t = e),
-                                                            (j = (0, f.C)(e, A)),
-                                                            E.aborted && "deadline" !== j && (j = null),
+                                                            (Y = (0, I.C)(e, m)),
+                                                            h.aborted && "deadline" !== Y && (Y = null),
                                                             e
                                                         );
                                                     }
-                                                    if (!K()) return;
+                                                    if (!z()) return;
                                                     try {
                                                         o =
                                                             ("broker_error" === l.body.error_code ||
@@ -245,30 +248,38 @@ function V() {
                                                                 "persist_error" === l.body.error_code) &&
                                                             0 === l.body.items.length;
                                                     } catch (e) {
-                                                        throw ((t = e), (j = "parse"), e);
+                                                        throw ((t = e), (Y = "parse"), e);
                                                     }
-                                                    if (o) throw ((j = "empty"), (t = Error("Discover feed failed")));
+                                                    if (o) throw ((Y = "empty"), (t = Error("Discover feed failed")));
+                                                    let N = (0, _.GG)("fetchDehydrated"),
+                                                        O = d && N ? (0, u.m)(l.body.announcement) : null,
+                                                        L =
+                                                            !0 === l.body.announcement_eligible &&
+                                                            d === N &&
+                                                            (N ? null != O : null == l.body.announcement);
                                                     (await s.h.dispatch({
                                                         type: "LOAD_ICYMI_DEHYDRATED",
                                                         items: l.body.items,
                                                         loadId: l.body.load_id,
-                                                        startTime: _,
+                                                        startTime: f,
                                                         isReloading: i,
                                                         isInitialLoad: null != e || n,
-                                                        discoverRequest: F,
+                                                        discoverRequest: V,
+                                                        announcement: O,
+                                                        announcement_eligible: L,
                                                     }),
-                                                        K() && (D.succeed(), (b = 0), (O = Date.now()), (y = r)),
-                                                        K() &&
+                                                        z() && (P.succeed(), (v = 0), (y = Date.now()), (b = r)),
+                                                        z() &&
                                                             (null == l.body.error_code ||
                                                                 "empty_feed" === l.body.error_code ||
                                                                 ("persist_error" === l.body.error_code &&
                                                                     l.body.items.length > 0)) &&
-                                                            M === e &&
-                                                            (M = null));
+                                                            w === e &&
+                                                            (w = null));
                                                 } finally {
-                                                    (S === H && (S = null),
+                                                    (C === W && (C = null),
                                                         i &&
-                                                            W() &&
+                                                            K() &&
                                                             s.h.dispatch({
                                                                 type: "ICYMI_SET_REFRESHING",
                                                                 refreshing: !1,
@@ -277,17 +288,17 @@ function V() {
                                             }
                                         })();
                                     } catch (e) {
-                                        if (B && K()) {
-                                            if (null != j && e === t)
+                                        if (H && z()) {
+                                            if (null != Y && e === t)
                                                 try {
                                                     l.A.increment({
                                                         name: r.K.DISCOVER_FETCH_FAILED,
-                                                        tags: [`reason:${j}`],
+                                                        tags: [`reason:${Y}`],
                                                     });
                                                 } catch {}
-                                            if (null == V) {
-                                                let e = D.fail();
-                                                b = Date.now() + e + (e === D.max ? Math.random() * e : 0);
+                                            if (null == j) {
+                                                let e = P.fail();
+                                                v = Date.now() + e + (e === P.max ? Math.random() * e : 0);
                                             }
                                             if (
                                                 null != e &&
@@ -300,23 +311,23 @@ function V() {
                                                         "number" == typeof t && Number.isFinite(t) && t >= 0
                                                             ? Math.max(1, t)
                                                             : 5;
-                                                V = L = Math.max(L, Date.now() + 1e3 * n);
+                                                j = D = Math.max(D, Date.now() + 1e3 * n);
                                             }
                                             try {
                                                 await s.h.dispatch({
                                                     type: "DISCOVER_REQUEST_FAILED",
-                                                    identity: F,
-                                                    retryAfterAt: V,
+                                                    identity: V,
+                                                    retryAfterAt: j,
                                                 });
                                             } catch (e) {
-                                                A.A.captureException(e);
+                                                h.A.captureException(e);
                                             }
                                         }
                                     } finally {
-                                        (N--, x());
+                                        (O--, F());
                                     }
                                 })();
-                                return ((T = z), x(), z);
+                                return ((N = q), F(), q);
                             })(e);
                         }
                         if (!e.isDiscoverPickerCommit) {
@@ -324,7 +335,7 @@ function V() {
                             try {
                                 let e = Date.now(),
                                     r = await a.Bo.get({
-                                        url: g.Rsh.GRAVITY_ITEMS_DEHYDRATED,
+                                        url: S.Rsh.GRAVITY_ITEMS_DEHYDRATED,
                                         query: { refresh: i },
                                         rejectWithError: !1,
                                     });
@@ -337,31 +348,31 @@ function V() {
                                     isInitialLoad: t,
                                 });
                             } catch (e) {
-                                A.A.captureException(e);
+                                h.A.captureException(e);
                             }
                         }
                     }
                 },
                 async gravityJoinGuild(e, t) {
-                    if ((0, p.Lg)("gravityJoinGuild") && 0 !== e.length)
+                    if ((0, g.Lg)("gravityJoinGuild") && 0 !== e.length)
                         try {
                             return (
                                 await a.Bo.post({
-                                    url: g.Rsh.GRAVITY_JOIN_GUILD,
+                                    url: S.Rsh.GRAVITY_JOIN_GUILD,
                                     body: { guild_ids: e, location: t },
                                     rejectWithError: !1,
                                 }),
                                 !0
                             );
                         } catch (e) {
-                            return (A.A.captureException(e), !1);
+                            return (h.A.captureException(e), !1);
                         }
                 },
                 async fetchForNotification(e, t) {
-                    if ((0, p.Lg)("fetchInitial"))
+                    if ((0, g.Lg)("fetchInitial"))
                         try {
                             let n = await a.Bo.post({
-                                url: g.Rsh.GRAVITY_ITEMS_HYDRATE,
+                                url: S.Rsh.GRAVITY_ITEMS_HYDRATE,
                                 body: { message_items: [{ channel_id: e, message_id: t }], activity_items: [] },
                                 rejectWithError: !1,
                             });
@@ -371,15 +382,15 @@ function V() {
                                 messageItem: n.body.message_items[0],
                             });
                         } catch (e) {
-                            A.A.captureException(e);
+                            h.A.captureException(e);
                         }
                 },
                 fetchForStatusNotification(e) {
-                    (0, p.Lg)("fetchInitialStatus") &&
+                    (0, g.Lg)("fetchInitialStatus") &&
                         s.h.dispatch({ type: "LOAD_ICYMI_FROM_NOTIFICATION", customStatusItem: e });
                 },
                 async fetchHydrated(e, t, n) {
-                    if (!(0, p.Lg)("fetchHydrated")) return;
+                    if (!(0, g.Lg)("fetchHydrated")) return;
                     let { messageItems: i, activityItems: r } = n;
                     if (0 === i.length && 0 === r.length)
                         return void s.h.dispatch({
@@ -393,7 +404,7 @@ function V() {
                         });
                     try {
                         let n = await a.Bo.post({
-                            url: g.Rsh.GRAVITY_ITEMS_HYDRATE,
+                            url: S.Rsh.GRAVITY_ITEMS_HYDRATE,
                             body: { message_items: i, activity_items: r },
                             rejectWithError: !1,
                         });
@@ -407,42 +418,42 @@ function V() {
                             endingIndex: t,
                         });
                     } catch (i) {
-                        A.A.captureException(i);
-                        let n = (0, m.V)(e, t);
+                        h.A.captureException(i);
+                        let n = (0, T.V)(e, t);
                         s.h.dispatch({ type: "LOAD_ICYMI_HYDRATED_FAILED", hydrationId: n });
                     }
                 },
                 async getGuildChannelScores() {
-                    if ((0, p.Lg)("guildChannelScores"))
+                    if ((0, g.Lg)("guildChannelScores"))
                         try {
-                            let e = await a.Bo.get({ url: g.Rsh.GRAVITY_CUSTOM_SCORES, rejectWithError: !1 });
+                            let e = await a.Bo.get({ url: S.Rsh.GRAVITY_CUSTOM_SCORES, rejectWithError: !1 });
                             s.h.dispatch({ type: "LOAD_ICYMI_CUSTOM_SCORES", scores: e.body });
                         } catch (e) {
-                            A.A.captureException(e);
+                            h.A.captureException(e);
                         }
                 },
                 async getRecommendedGuilds() {
-                    if ((0, p.Lg)("recommendedGuilds"))
+                    if ((0, g.Lg)("recommendedGuilds"))
                         try {
-                            let e = await a.Bo.get({ url: g.Rsh.GRAVITY_RECOMMENDED_GUILDS, rejectWithError: !1 });
+                            let e = await a.Bo.get({ url: S.Rsh.GRAVITY_RECOMMENDED_GUILDS, rejectWithError: !1 });
                             s.h.dispatch({ type: "LOAD_ICYMI_RECOMMENDED_GUILDS", guilds: e.body.guilds });
                         } catch (e) {
-                            A.A.captureException(e);
+                            h.A.captureException(e);
                         }
                 },
                 async getMediaForCurrentStatus() {
-                    if (!(0, p.Lg)("mediaForCurrentStatus")) return;
+                    if (!(0, g.Lg)("mediaForCurrentStatus")) return;
                     let e = o.G2.getSetting();
                     if (null != e && null != e.createdAtMs)
                         try {
-                            let t = await a.Bo.get({ url: g.Rsh.GRAVITY_ATTACHMENTS, rejectWithError: !1 });
+                            let t = await a.Bo.get({ url: S.Rsh.GRAVITY_ATTACHMENTS, rejectWithError: !1 });
                             s.h.dispatch({
                                 type: "LOAD_ICYMI_CURRENT_STATUS_MEDIA",
                                 attachments: t.body.attachments,
                                 createdAtMs: Number(e.createdAtMs),
                             });
                         } catch (e) {
-                            A.A.captureException(e);
+                            h.A.captureException(e);
                         }
                 },
                 reloadICYMITab() {
