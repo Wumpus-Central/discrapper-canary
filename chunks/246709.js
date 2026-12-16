@@ -1,0 +1,129 @@
+var i = n(582128);
+function r(e, t, n) {
+    return t >= e.left && t < e.right && n >= e.top && n < e.bottom;
+}
+n.d(
+    t,
+    {},
+    {
+        A: function (e, t) {
+            let [n, a] = i.useState(null),
+                [s, l] = i.useState(null),
+                [o, d] = i.useState(null),
+                c = i.useRef(null),
+                u = i.useRef(null),
+                _ = i.useCallback((e, t) => {
+                    a((n) => (t ? e : n === e ? null : n));
+                }, []),
+                E = i.useCallback(
+                    (n, i, a) => {
+                        let s = t?.current,
+                            l = s?.ownerDocument.defaultView;
+                        if (null != s && null != l) {
+                            let { width: t, height: o } = s.getBoundingClientRect(),
+                                d = Math.max(0, Math.min(n.left, l.innerWidth - t)),
+                                c = n.top - e;
+                            return r(n, i, a) || r({ left: d, top: c, right: d + t, bottom: c + o }, i, a);
+                        }
+                        return r({ left: n.left, top: n.top - e, right: n.right, bottom: n.bottom }, i, a);
+                    },
+                    [e, t],
+                ),
+                A = i.useCallback(() => {
+                    (c.current?.removeListeners(), (c.current = null), l(null));
+                }, []),
+                f = i.useCallback(() => {
+                    (u.current?.removeListeners(), (u.current = null), d(null));
+                }, []),
+                h = i.useCallback(
+                    (e, t) => {
+                        u.current?.frameId !== e && _(e, t);
+                    },
+                    [_],
+                ),
+                I = i.useCallback(
+                    (e, t, n, i) => {
+                        (A(), f());
+                        let r = t.ownerDocument.defaultView;
+                        if (0 !== n.button || null == r) return;
+                        let a = { frameId: e, pressed: !0, dragged: !1, view: r, removeListeners: () => {} };
+                        function s() {
+                            a.dragged || A();
+                        }
+                        function o(e) {
+                            a.pressed && (1 & e.buttons) == 0 && s();
+                        }
+                        function d(e) {
+                            0 === e.button && a.pressed && ((a.pressed = !1), s());
+                        }
+                        let u = "pointerdown" === n.type ? "pointermove" : "mousemove",
+                            _ = "pointerdown" === n.type ? "pointerup" : "mouseup";
+                        (r.addEventListener(u, o),
+                            r.addEventListener(_, d),
+                            r.addEventListener("pointercancel", A),
+                            r.addEventListener("blur", s),
+                            (a.removeListeners = () => {
+                                (r.removeEventListener(u, o),
+                                    r.removeEventListener(_, d),
+                                    r.removeEventListener("pointercancel", A),
+                                    r.removeEventListener("blur", s));
+                            }),
+                            (c.current = a),
+                            i && l(e));
+                    },
+                    [A, f],
+                ),
+                p = i.useCallback(() => {
+                    c.current?.pressed === !0 && (c.current.dragged = !0);
+                }, []),
+                m = i.useCallback(
+                    (e, t, n) => {
+                        let i = c.current;
+                        if ((A(), f(), null == i || i.frameId !== e || null == n)) return;
+                        let { frameId: r, view: a } = i;
+                        _(r, E(n, t.x, t.y));
+                        let s = { frameId: r, rect: n, x: t.x, y: t.y, removeListeners: () => {} };
+                        function l(e) {
+                            ((s.x = e.clientX), (s.y = e.clientY), _(r, E(s.rect, s.x, s.y)));
+                        }
+                        (a.addEventListener("mousemove", l),
+                            (s.removeListeners = () => a.removeEventListener("mousemove", l)),
+                            (u.current = s),
+                            d(r));
+                    },
+                    [A, f, E, _],
+                ),
+                g = i.useCallback(
+                    (e, t) => {
+                        let n = u.current;
+                        null != n && n.frameId === e && (f(), null != t && _(n.frameId, E(t, n.x, n.y)));
+                    },
+                    [f, E, _],
+                ),
+                T = i.useCallback(
+                    (e) => {
+                        (c.current?.frameId === e && A(), u.current?.frameId === e && f());
+                    },
+                    [A, f],
+                );
+            return (
+                i.useEffect(
+                    () => () => {
+                        (c.current?.removeListeners(), u.current?.removeListeners());
+                    },
+                    [],
+                ),
+                {
+                    isToolbarShown: i.useCallback((e) => n === e || s === e, [n, s]),
+                    isSnapping: i.useCallback((e) => o === e, [o]),
+                    handleHoverChange: h,
+                    handlePress: I,
+                    handleDragStart: p,
+                    handleDragRelease: m,
+                    handleDragSettle: g,
+                    releaseFrame: T,
+                }
+            );
+        },
+    },
+);

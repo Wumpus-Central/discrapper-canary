@@ -13,144 +13,163 @@ var i = n(477900),
     f = n(365951),
     h = n(693755),
     I = n(663121),
-    p = n(699426),
-    m = n(348279),
+    p = n(699426);
+n(131872);
+var m = n(348279),
     g = n(889429),
-    T = n(315674),
-    S = n(652215),
-    N = n(132977);
-function C(e) {
+    T = n(246709),
+    S = n(315674),
+    N = n(652215),
+    C = n(132977);
+function O(e) {
     (e.preventDefault(), e.stopPropagation());
 }
-function O(e) {
+function R(e) {
     let { session: t } = e,
-        { id: n, target: d, width: p, height: m, playing: O, node: R } = t,
-        y = "iframe" === t.kind,
-        [L, b] = r.useState(null),
-        D = r.useRef(new Set()),
-        v = r.useCallback((e) => {
+        { id: n, target: d, width: p, height: m, playing: R, node: y } = t,
+        L = "iframe" === t.kind,
+        b = r.useRef(null),
+        D = (0, T.A)(40, b),
+        { handleHoverChange: v, releaseFrame: P } = D;
+    r.useEffect(() => () => P(n), [n, P]);
+    let [M, U] = r.useState(null),
+        w = r.useRef(new Set()),
+        G = r.useCallback((e) => {
             function t() {
-                let e = [...D.current];
-                b(e.find((t) => !e.some((e) => e !== t && e.contains(t))) ?? null);
+                let e = [...w.current];
+                U(e.find((t) => !e.some((e) => e !== t && e.contains(t))) ?? null);
             }
             return (
-                D.current.add(e),
+                w.current.add(e),
                 t(),
                 () => {
-                    (D.current.delete(e), t());
+                    (w.current.delete(e), t());
                 }
             );
         }, []),
-        P = "iframe" !== t.kind && null != t.media && !(0, s.vq)(t.media, HTMLVideoElement),
-        M = (0, A.AB)(R.element),
-        U = (0, g.A)(t, L, !P, M.frozen),
-        w = (0, l.bG)([f.A], () => f.A.settings),
-        G = (0, l.bG)([o.A], () => o.A.pipWindow?.position),
-        x = w.position === G ? (G === S.CUs.TOP_LEFT ? S.CUs.BOTTOM_LEFT : S.CUs.TOP_LEFT) : w.position,
-        [k, F] = r.useState(null != p && null != m ? p / m : 16 / 9),
-        { ref: B, width: V, height: H } = (0, a.Ay)(),
-        j = r.useCallback((e) => {
+        x = "iframe" !== t.kind && null != t.media && !(0, s.vq)(t.media, HTMLVideoElement),
+        k = (0, A.AB)(y.element),
+        F = (0, g.A)(t, M, !x, k.frozen),
+        B = (0, l.bG)([f.A], () => f.A.settings),
+        V = (0, l.bG)([o.A], () => o.A.pipWindow?.position),
+        H = B.position === V ? (V === N.CUs.TOP_LEFT ? N.CUs.BOTTOM_LEFT : N.CUs.TOP_LEFT) : B.position,
+        [j, W] = r.useState(null != p && null != m ? p / m : 16 / 9),
+        { ref: Y, width: K, height: $ } = (0, a.Ay)(),
+        z = r.useCallback((e) => {
             "videoWidth" in e &&
                 (0, s.vq)(e, HTMLVideoElement) &&
                 e.videoWidth > 0 &&
                 e.videoHeight > 0 &&
-                F(e.videoWidth / e.videoHeight);
+                W(e.videoWidth / e.videoHeight);
         }, []),
-        W = r.useRef(null),
-        { start: Y, cancel: K } = (0, T.A)(() => (0, c.Ly)(n)),
-        $ = r.useCallback(() => {
-            (K(), null != W.current ? W.current.pause() : _.A.getSession(n)?.media?.pause());
-        }, [n, K]),
-        z = r.useMemo(
+        X = r.useRef(null),
+        { start: q, cancel: Q } = (0, S.A)(() => (0, c.Ly)(n)),
+        J = r.useCallback(() => {
+            (Q(), null != X.current ? X.current.pause() : _.A.getSession(n)?.media?.pause());
+        }, [n, Q]),
+        Z = r.useMemo(
             () => ({
-                registerRoot: v,
+                registerRoot: G,
                 register: (e) => (
-                    (W.current = e),
+                    (X.current = e),
                     () => {
-                        W.current === e && (W.current = null);
+                        X.current === e && (X.current = null);
                     }
                 ),
                 playback(e, t) {
-                    if (!t && W.current?.isSeeking()) return;
-                    t && j(e);
+                    if (!t && X.current?.isSeeking()) return;
+                    t && z(e);
                     let i = _.A.getSession(n)?.playing,
                         r = t && !e.paused && !e.ended;
-                    ((0, c.iD)(n, e, r), r && !1 === i && Y());
+                    ((0, c.iD)(n, e, r), r && !1 === i && q());
                 },
             }),
-            [n, j, v, Y],
+            [n, z, G, q],
         );
     r.useEffect(() => {
-        (0, c.jE)(n, $);
-    }, [n, $]);
-    let X = !U && (O || !0 === t.retained),
-        q = (0, h.HC)(k, window.innerWidth, window.innerHeight),
-        Q = y ? { ...q, minWidth: Math.min(q.maxWidth, 200 * k) } : q,
-        J = (0, h.ce)(w.size, Q),
-        Z = Math.max(48, t.layout?.height ?? 48),
-        ee = r.useMemo(
+        (0, c.jE)(n, J);
+    }, [n, J]);
+    let ee = !F && (R || !0 === t.retained);
+    r.useEffect(() => {
+        ee || v(n, !1);
+    }, [ee, n, v]);
+    let et = (0, h.HC)(j, window.innerWidth, window.innerHeight),
+        en = L ? { ...et, minWidth: Math.min(et.maxWidth, 200 * j) } : et,
+        ei = (0, h.ce)(B.size, en),
+        er = Math.max(48, t.layout?.height ?? 48),
+        ea = r.useMemo(
             () =>
-                X && !M.active
-                    ? { width: null != V && V > 0 ? V : J, height: null != H && H > 0 ? H : P ? Z : J / k }
+                ee && !k.active
+                    ? { width: null != K && K > 0 ? K : ei, height: null != $ && $ > 0 ? $ : x ? er : ei / j }
                     : null,
-            [X, M.active, V, H, J, P, Z, k],
+            [ee, k.active, K, $, ei, x, er, j],
         ),
-        et = r.useRef(!1);
-    function en(e, t) {
+        es = r.useRef(!1);
+    function el(e, t) {
         let i = e.target;
         !(0, s.vq)(i, HTMLMediaElement) ||
-            (W.current?.reportsPlayback &&
+            (X.current?.reportsPlayback &&
                 ("playing" === e.type || "pause" === e.type || i !== _.A.getSession(n)?.media)) ||
-            z.playback(i, t);
+            Z.playback(i, t);
     }
     return (
         r.useEffect(() => {
-            (et.current && !M.active && W.current?.onFullscreenExit?.(), (et.current = M.active));
-        }, [M.frozen, M.active]),
+            (es.current && !k.active && X.current?.onFullscreenExit?.(), (es.current = k.active));
+        }, [k.frozen, k.active]),
         r.useLayoutEffect(() => {
-            !M.frozen && (X && !t.retained && (0, c.ob)(n), U && null != d && t.retained && (0, c.Z0)(n));
-        }, [X, U, n, t.retained, M.frozen, d]),
+            !k.frozen && (ee && !t.retained && (0, c.ob)(n), F && null != d && t.retained && (0, c.Z0)(n));
+        }, [ee, F, n, t.retained, k.frozen, d]),
         (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)(I.A, {
                     id: n,
                     channelId: t.channelId,
                     messageId: t.messageId,
-                    floating: X,
-                    frozen: M.frozen,
-                    position: x,
-                    width: J,
-                    aspectRatio: P ? void 0 : k,
-                    fixedHeight: P ? Z : void 0,
-                    sizeBounds: Q,
-                    mountRef: B,
+                    floating: ee,
+                    frozen: k.frozen,
+                    position: H,
+                    width: ei,
+                    aspectRatio: x ? void 0 : j,
+                    fixedHeight: x ? er : void 0,
+                    sizeBounds: en,
+                    mountRef: Y,
+                    toolbar: D,
+                    toolbarElementRef: b,
                 }),
                 (0, i.jsx)(E.A, {
-                    node: R,
+                    node: y,
                     target: d,
-                    floating: X,
-                    floatingTarget: B,
-                    frozen: M.frozen,
+                    floating: ee,
+                    floatingTarget: Y,
+                    frozen: k.frozen,
                     children: (0, i.jsx)("div", {
-                        className: X && !M.active ? N.Is : N.BW,
+                        className: ee && !k.active ? C.Is : C.BW,
+                        onMouseEnter: ee ? () => D.handleHoverChange(n, !0) : void 0,
+                        onMouseLeave: ee
+                            ? (e) => {
+                                  let t = e.currentTarget.closest("[data-media-pip-window]");
+                                  ((0, s.vq)(e.relatedTarget, Element) && t?.contains(e.relatedTarget) === !0) ||
+                                      D.handleHoverChange(n, !1);
+                              }
+                            : void 0,
                         children: (0, i.jsx)("div", {
-                            className: N.PG,
-                            onContextMenuCapture: X ? C : void 0,
+                            className: C.PG,
+                            onContextMenuCapture: ee ? O : void 0,
                             onContextMenu: t.onContextMenu,
                             onLoadedMetadataCapture: (e) => {
-                                !W.current?.reportsPlayback && (0, s.vq)(e.target, HTMLMediaElement) && j(e.target);
+                                !X.current?.reportsPlayback && (0, s.vq)(e.target, HTMLMediaElement) && z(e.target);
                             },
-                            onPlayingCapture: (e) => en(e, !0),
-                            onPauseCapture: (e) => en(e, !1),
-                            onEndedCapture: (e) => en(e, !1),
-                            onErrorCapture: (e) => en(e, !1),
+                            onPlayingCapture: (e) => el(e, !0),
+                            onPauseCapture: (e) => el(e, !1),
+                            onEndedCapture: (e) => el(e, !1),
+                            onErrorCapture: (e) => el(e, !1),
                             children: (0, i.jsx)(u.zR.Provider, {
-                                value: z,
+                                value: Z,
                                 children: (0, i.jsx)(u.wH.Provider, {
-                                    value: X && !M.active,
+                                    value: ee && !k.active,
                                     children: (0, i.jsx)(u.oH.Provider, {
-                                        value: X && !M.active,
-                                        children: (0, i.jsx)(u.nK.Provider, { value: ee, children: t.content }),
+                                        value: ee && !k.active,
+                                        children: (0, i.jsx)(u.nK.Provider, { value: ea, children: t.content }),
                                     }),
                                 }),
                             }),
@@ -161,10 +180,10 @@ function O(e) {
         })
     );
 }
-function R(e) {
+function y(e) {
     let { id: t } = e,
         n = (0, l.bG)([_.A], () => _.A.getSession(t), [t]);
-    return null == n ? null : (0, i.jsx)(O, { session: n });
+    return null == n ? null : (0, i.jsx)(R, { session: n });
 }
 n.d(
     t,
@@ -180,7 +199,7 @@ n.d(
             let t = (0, l.yK)([_.A], () => _.A.getSessionIds());
             return e
                 ? (0, i.jsx)(p.Ay, {
-                      children: (0, i.jsx)("div", { children: t.map((e) => (0, i.jsx)(R, { id: e }, e)) }),
+                      children: (0, i.jsx)("div", { children: t.map((e) => (0, i.jsx)(y, { id: e }, e)) }),
                   })
                 : null;
         },

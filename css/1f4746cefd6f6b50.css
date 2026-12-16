@@ -7,41 +7,6 @@
     width: 320px
 }
 
-.toolbarClip_SX_Cl2 {
-    border-start-end-radius: var(--radius-md);
-    border-start-start-radius: var(--radius-md);
-    inset-inline: 0;
-    bottom: calc(100% - var(--radius-md));
-    height: calc(40px + var(--radius-md));
-    overflow: clip;
-    pointer-events: none;
-    position: absolute
-}
-
-.toolbar_SX_Cl2 {
-    align-items: center;
-    background-color: var(--background-surface-high);
-    display: flex;
-    gap: var(--space-8);
-    height: 40px;
-    padding-inline: var(--space-8) var(--space-4);
-    padding-bottom: var(--radius-md);
-    transform: translateY(100%)
-}
-
-.full-motion .toolbar_SX_Cl2 {
-    transition: transform .15s ease-out
-}
-
-.snapping_SX_Cl2 .toolbar_SX_Cl2 {
-    transition: none
-}
-
-.hovered_SX_Cl2 .toolbar_SX_Cl2 {
-    pointer-events: auto;
-    transform: translateY(0)
-}
-
 .guildIcon_SX_Cl2 {
     border-radius: var(--radius-xs);
     flex-shrink: 0
@@ -50,12 +15,6 @@
 .appName_SX_Cl2 {
     flex: 1;
     min-width: 0
-}
-
-.toolbarButtons_SX_Cl2 {
-    align-items: center;
-    display: flex;
-    gap: var(--space-4)
 }
 
 .preview_SX_Cl2 {
@@ -105,4 +64,4 @@
     width: 320px
 }
 
-/*# sourceMappingURL=bb21156f36704747.css.map*/
+/*# sourceMappingURL=1f4746cefd6f6b50.css.map*/

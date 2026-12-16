@@ -6,6 +6,7 @@ e.exports = {
     Vq: "borderRadius_69M0s9",
     R: "hidden_69M0s9",
     Di: "resizeHandle_69M0s9",
+    nq: "resizeHandleBelowToolbar_69M0s9",
     En: "resizeHandleTopRight_69M0s9",
     rG: "resizeHandleTopLeft_69M0s9",
     Ue: "resizeHandleBottomRight_69M0s9",

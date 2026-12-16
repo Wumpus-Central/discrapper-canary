@@ -1,4 +1,4 @@
-e.exports = {
+a.exports = {
     PG: "contents_zP64Qk",
     BW: "inlinePlayer_zP64Qk",
     rH: "node_zP64Qk",
@@ -8,5 +8,4 @@ e.exports = {
     BU: "dragHandle_zP64Qk",
     uC: "floatingMount_zP64Qk",
     Is: "floatingPlayer_zP64Qk",
-    VN: "close_zP64Qk",
 };

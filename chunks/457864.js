@@ -188,8 +188,16 @@ function T(e, t) {
     return (0, l.clamp)(n, t.minWidth, t.maxWidth);
 }
 function S(e) {
-    let { resizableNode: t, onResizeStart: n, onResize: a, onResizeEnd: l, resizeConfig: d, position: c } = e,
-        u = (0, o.A)({
+    let {
+            resizableNode: t,
+            onResizeStart: n,
+            onResize: a,
+            onResizeEnd: l,
+            resizeConfig: d,
+            position: c,
+            hasToolbarAbove: u,
+        } = e,
+        _ = (0, o.A)({
             minDimension: d.minWidth,
             maxDimension: d.maxWidth + 20 * (!1 !== d.allowOvershoot),
             resizableDomNodeRef: t,
@@ -198,18 +206,21 @@ function S(e) {
             orientation: g[c],
             usePointerEvents: !0,
         }),
-        _ = r.useCallback(
+        A = r.useCallback(
             (e) => {
                 0 === e.button &&
                     (e.preventDefault(),
                     e.stopPropagation(),
                     e.currentTarget.setPointerCapture?.(e.pointerId),
                     n(),
-                    u(e));
+                    _(e));
             },
-            [u, n],
+            [_, n],
         );
-    return (0, i.jsx)("div", { onPointerDown: _, className: s()(I.Di, m[c]) });
+    return (0, i.jsx)("div", {
+        onPointerDown: A,
+        className: s()(I.Di, m[c], { [I.nq]: u && (c === E.CUs.BOTTOM_LEFT || c === E.CUs.BOTTOM_RIGHT) }),
+    });
 }
 class N extends r.PureComponent {
     static defaultProps = { hidden: !1, roundCorners: !0 };
@@ -233,7 +244,7 @@ class N extends r.PureComponent {
     }
     componentDidUpdate(e) {
         if (
-            (null == this.props.controlsInset ||
+            (!0 !== this.props.isMediaPip ||
                 e.position === this.props.position ||
                 this._isSnapping ||
                 this.animateToPosition(this.props.position),
@@ -296,16 +307,11 @@ class N extends r.PureComponent {
     }
     animateToPosition(e, t) {
         let { x: n, y: i } = this.getPosition(e);
-        if (null != this.props.controlsInset && d.Ay.useReducedMotion) {
+        if (!0 === this.props.isMediaPip && d.Ay.useReducedMotion) {
             (this._draggable?.setPosition(n, i), t?.());
             return;
         }
-        this._draggable?.animateToPosition(
-            n,
-            i,
-            null != this.props.controlsInset ? { tension: 170, friction: 26 } : {},
-            t,
-        );
+        this._draggable?.animateToPosition(n, i, !0 === this.props.isMediaPip ? { tension: 170, friction: 26 } : {}, t);
     }
     getSettledRect(e) {
         let t = this._innerDivRef.current?.getBoundingClientRect();
@@ -365,7 +371,7 @@ class N extends r.PureComponent {
             ((this._resizeObserver = new t.ResizeObserver(this.handleInnerResize)), this._resizeObserver?.observe(e));
     };
     handleInnerResize = () => {
-        (null != this.props.controlsInset && (this._isDragging || this._isSnapping)) || this.ensureIsInPosition();
+        (!0 === this.props.isMediaPip && (this._isDragging || this._isSnapping)) || this.ensureIsInPosition();
         let { id: e, onHeightChange: t } = this.props;
         null != t &&
             null != this._innerDivRef.current &&
@@ -438,13 +444,16 @@ class N extends r.PureComponent {
             let { id: e, onMove: t } = this.props;
             t?.(e, n);
         }
-        (this.animateToPosition(n, () => {
-            d === this._snapGeneration &&
-                ((this._isSnapping = !1),
-                this.setPosition(n),
-                this.props.onDragSettle?.(this.props.id, this._innerDivRef.current?.getBoundingClientRect() ?? null));
-        }),
-            this.props.onDragRelease?.(this.props.id, { x: e, y: t }, o));
+        (this.props.onDragRelease?.(this.props.id, { x: e, y: t }, o),
+            this.animateToPosition(n, () => {
+                d === this._snapGeneration &&
+                    ((this._isSnapping = !1),
+                    this.setPosition(n),
+                    this.props.onDragSettle?.(
+                        this.props.id,
+                        this._innerDivRef.current?.getBoundingClientRect() ?? null,
+                    ));
+            }));
     };
     render() {
         let {
@@ -467,7 +476,7 @@ class N extends r.PureComponent {
                   (E = {
                       width: _,
                       transition:
-                          this.state.isResizing || (null != this.props.controlsInset && d.Ay.useReducedMotion)
+                          this.state.isResizing || (!0 === this.props.isMediaPip && d.Ay.useReducedMotion)
                               ? "none"
                               : "width 0.2s ease-in-out",
                   }),
@@ -479,7 +488,7 @@ class N extends r.PureComponent {
                     height: this.props.fixedHeight,
                     maxWidth: u?.maxWidth,
                 }),
-            null != this.props.controlsInset &&
+            !0 === this.props.isMediaPip &&
                 (E = {
                     ...E,
                     height: void 0,
@@ -493,10 +502,9 @@ class N extends r.PureComponent {
                 usePointerEvents: null != this.props.dragHandleSelector,
                 ref: this.handleSetDraggableRef,
                 className: s()(I.GE, o, { [I.R]: a, [I.w4]: this.state.isResizing, [I.Vq]: l }),
-                maxX: e - (this.props.controlsInset ?? 0),
-                maxY: t - (this.props.controlsInset ?? 0),
-                minX: this.props.controlsInset ?? 0,
-                minY: Math.max(n ?? 0, this.props.controlsInset ?? 0),
+                maxX: e,
+                maxY: t,
+                minY: n ?? 0,
                 disabled: null != r,
                 onDragStart: this.handleDragStart,
                 onDrag: this.handleDrag,
@@ -511,6 +519,7 @@ class N extends r.PureComponent {
                               resizableNode: this._innerDivRef,
                               resizeConfig: u,
                               position: c,
+                              hasToolbarAbove: (n ?? 0) > 0,
                           })
                         : null,
                 ],
