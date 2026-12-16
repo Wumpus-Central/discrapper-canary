@@ -150,13 +150,11 @@ function ec(e) {
         i = "" === x ? void 0 : (x ?? void 0);
     if ("" === t || t === i) return !1;
     let r = p();
-    {
-        if (null != n && !r) return !1;
-        let e = r ? o.w.get(b) : void 0;
-        if (null != e && "" !== e && e !== n) return e !== i && ((x = e), void er());
-        if ((i ?? (null != n ? ee({ migrateLegacy: !1 }) : null) ?? void 0) !== n) return !1;
-    }
-    ((x = t), r && o.w.set(b, t));
+    if (null != n && !r) return !1;
+    let a = r ? o.w.get(b) : void 0;
+    return null != a && "" !== a && a !== n
+        ? a !== i && ((x = a), void er())
+        : (i ?? (null != n ? ee({ migrateLegacy: !1 }) : null) ?? void 0) === n && void ((x = t), r && o.w.set(b, t));
 }
 function eu(e) {
     let { apexExperiments: t, previousInstallation: n } = e;
@@ -314,7 +312,7 @@ let ef = new eA(
                 o.w.set(D, t.id),
                 eu({ apexExperiments: l, previousInstallation: d }));
         },
-        CONNECTION_OPEN_STATE_UPDATE: (e) => eu(e),
+        CONNECTION_OPEN_STATE_UPDATE: eu,
         OVERLAY_INITIALIZE: function (e) {
             let { user: t, sessionId: n, analyticsToken: i, token: r } = e;
             (S.A.setUser(t.id, t.username, t.email ?? void 0, (0, m.A)(t)),
