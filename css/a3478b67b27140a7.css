@@ -35,6 +35,7 @@
 }
 
 .server_Onlfe1 .banner_Onlfe1 {
+    border-radius: calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0;
     display: block;
     height: 80px;
     position: absolute;
@@ -275,4 +276,4 @@
     padding-block: var(--space-8)
 }
 
-/*# sourceMappingURL=bd0e7ca1c887550a.css.map*/
+/*# sourceMappingURL=a3478b67b27140a7.css.map*/
