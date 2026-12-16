@@ -1,21 +1,26 @@
-var u = e(855986),
-    r = e(782068);
-function l(t) {
-    return (0, u.bG)([r.A], () => (null == t ? null : r.A.getCopy(t)), [t]);
+var o = t(855986),
+    i = t(782068);
+function c(n) {
+    return (0, o.bG)([i.A], () => (null == n ? null : i.A.getCopy(n)), [n]);
 }
-e.d(
-    n,
+t.d(
+    e,
     {},
     {
-        AJ: function (t) {
-            return null != l(t);
+        AJ: function (n) {
+            return null != c(n);
         },
-        Ay: l,
-        GB: function (t) {
-            return (0, u.bG)([r.A], () => r.A.getDownstreamUpdates(t), [t]);
+        Ay: c,
+        GB: function (n) {
+            return (0, o.bG)([i.A], () => i.A.getDownstreamUpdates(n), [n]);
         },
-        cg: function (t) {
-            return (0, u.bG)([r.A], () => r.A.getLastSync(t), [t]);
+        cg: function (n) {
+            let e = (0, o.bG)([i.A], () => i.A.getLastSync(n), [n]),
+                t =
+                    e?.status === "failed" &&
+                    "Publish this app from the builder. This destination requires owner approval for each publish." ===
+                        e.message;
+            return { lastSync: e, manualPublish: t };
         },
     },
 );
