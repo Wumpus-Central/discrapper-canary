@@ -227,6 +227,9 @@ n.d(
             let { API_ENDPOINT: t, CDN_HOST: n } = window.GLOBAL_ENV;
             return null != n ? `https://${n}/badge-icons/${e}.png` : `${location.protocol}${t}${A.Rsh.BADGE_ICON(e)}`;
         },
+        LT: function (e) {
+            return `widget-${e}`;
+        },
         Mq: T,
         R7: I,
         RP: f,

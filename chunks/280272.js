@@ -1,23 +1,27 @@
-var l = n(855986),
-    i = n(945810),
-    r = n(598476),
-    u = n(287809);
-let a = { enabled: !1 },
-    s = { 0: a, 1: { enabled: !0 } },
-    o = (0, i.mj)({ name: "2026-12-profile-widget-read-state", kind: "user", defaultConfig: a, variations: s });
-function d() {
-    let e = u.default.getCurrentUser()?.id;
+var n = i(855986),
+    l = i(945810),
+    s = i(598476),
+    a = i(287809);
+let r = { enabled: !1 },
+    d = { 0: r, 1: { enabled: !0 } },
+    o = (0, l.mj)({ name: "2026-12-profile-widget-read-state", kind: "user", defaultConfig: r, variations: d });
+function u() {
+    let e = a.default.getCurrentUser()?.id;
     if (null == e) return null;
-    let t = r.A.getAssignment("user", e, o.definition.name);
-    return t?.variantId == null || t.useAsEligibility ? null : (s[t.variantId] ?? null);
+    let t = s.A.getAssignment("user", e, o.definition.name);
+    return t?.variantId == null || t.useAsEligibility ? null : (d[t.variantId] ?? null);
 }
-n.d(
+i.d(
     t,
     {},
     {
-        Y$: d,
+        EY: function (e) {
+            let { location: t } = e;
+            return (o.useConfig({ location: t }), null);
+        },
+        Y$: u,
         jq: function () {
-            return (0, l.bG)([u.default, r.A], d);
+            return (0, n.bG)([a.default, s.A], u);
         },
     },
 );
