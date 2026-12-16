@@ -18,6 +18,9 @@ n.d(
     t,
     {},
     {
+        D2: function () {
+            return d(s.A.analyticsEntrypoint);
+        },
         Qe: function (e) {
             let t = d(s.A.analyticsEntrypoint);
             switch (e) {

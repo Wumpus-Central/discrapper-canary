@@ -1,84 +1,93 @@
-var l = i(477900),
-    a = i(582128),
-    d = i(503698),
-    n = i.n(d),
-    s = i(404938),
-    r = i(834730),
-    c = i(150934),
-    u = i(991104),
-    o = i(146587),
-    f = i(163513);
-let x = [
-    { id: "destruction", title: u.default.WRZREO, body: u.default["sIkt+O"] },
-    { id: "reward", title: u.default["S2I8X+"], body: u.default.orr21w },
-    { id: "experience", title: u.default.E6Rlal, body: u.default.EUxqRb },
+var n = a(477900),
+    r = a(582128),
+    l = a(404938),
+    u = a(331322),
+    o = a(834730),
+    s = a(991104),
+    i = a(146587);
+let c = [
+    {
+        name: "welcome",
+        title: s.default.lQTMTN,
+        paragraphs: [s.default["7WBlDR"], s.default.nTk7yd],
+        button: s.default["0HeB+i"],
+    },
+    {
+        name: "mostly_nothing",
+        title: s.default["unG+Ki"],
+        paragraphs: [s.default.N3LCvc, s.default["7pN4MZ"]],
+        button: s.default.eGxDpc,
+    },
+    { name: "yes", title: s.default["xD/Zvs"], paragraphs: [s.default["w7R0o+"]], button: s.default.WyljTh },
+    {
+        name: "probably_not",
+        title: s.default.X3fJHg,
+        paragraphs: [s.default["OHGz/d"], s.default.Ch8oI5],
+        button: s.default.FHMsJh,
+    },
+    {
+        name: "access_granted",
+        title: s.default["+aS1XU"],
+        paragraphs: [s.default["8PN7Jp"]],
+        button: s.default["wsnhK/"],
+    },
 ];
-i.d(
+a.d(
     e,
     {},
     {
         default: function (t) {
-            let { onAccept: e, onClose: i, ...d } = t,
-                [b, h] = a.useState(!1);
-            return (0, l.jsx)(s.a, {
-                ...d,
-                onClose: i,
-                title: o.intl.string(u.default["a0/9Sv"]),
-                subtitle: o.intl.string(u.default["v/5AWU"]),
-                actions: [
-                    {
-                        text: o.intl.string(u.default["4HBu2F"]),
-                        variant: "secondary",
-                        onClick: function () {
-                            i();
-                        },
+            let { onAccept: e, onClose: a, analytics: s, onGuardStart: f, ...d } = t,
+                [p, h] = r.useState(0),
+                m = r.useRef(null),
+                g = r.useRef(!1),
+                b = r.useRef(0),
+                y = c[p];
+            return (
+                r.useLayoutEffect(() => {
+                    s.viewStep(p + 1, y.name);
+                }, [s, p, y.name]),
+                r.useLayoutEffect(() => {
+                    if (p > 0) {
+                        let t = performance.now() + 350;
+                        ((b.current = t), f(t));
+                    }
+                    let t = m.current?.closest('[role="dialog"]')?.querySelector("h1");
+                    null != t && ((t.tabIndex = -1), t.focus());
+                }, [f, p]),
+                (0, n.jsx)(l.a, {
+                    ...d,
+                    onClose: function () {
+                        return (s.dismiss("close_button"), a());
                     },
-                    {
-                        text: o.intl.string(u.default.OivnRZ),
-                        variant: "primary",
-                        onClick: function () {
-                            (e(), i());
+                    title: i.intl.string(y.title),
+                    actions: [
+                        {
+                            text: i.intl.string(y.button),
+                            variant: "primary",
+                            onClick: function () {
+                                let t = performance.now();
+                                if (g.current || t < b.current) return;
+                                ((b.current = t + 350), f(b.current));
+                                let n = p === c.length - 1;
+                                (n && (g.current = !0), s.clickStep(), n) ? (s.complete(), e(), a()) : h(p + 1);
+                            },
+                            onKeyDown: function (t) {
+                                t.repeat && ("Enter" === t.key || " " === t.key) && t.preventDefault();
+                            },
+                            autoFocus: !1,
                         },
-                        disabled: !b,
-                    },
-                ],
-                children: (0, l.jsxs)("div", {
-                    className: f.Qs,
-                    children: [
-                        (0, l.jsx)("ol", {
-                            className: n()(f.Nr, f.a_),
-                            children: x.map((t) =>
-                                (0, l.jsxs)(
-                                    r.E,
-                                    {
-                                        tag: "li",
-                                        variant: "body-sm/medium",
-                                        color: "text-default",
-                                        children: [
-                                            o.intl.string(t.title),
-                                            (0, l.jsx)(r.E, {
-                                                variant: "body-xs/medium",
-                                                color: "text-subtle",
-                                                className: f.Xk,
-                                                children: o.intl.string(t.body),
-                                            }),
-                                        ],
-                                    },
-                                    t.id,
-                                ),
-                            ),
-                        }),
-                        (0, l.jsx)("div", {
-                            className: f.Nr,
-                            children: (0, l.jsx)(c.S, {
-                                checked: b,
-                                onChange: h,
-                                label: o.intl.string(u.default.I8csLM),
-                            }),
-                        }),
                     ],
-                }),
-            });
+                    children: (0, n.jsx)(u.B, {
+                        ref: m,
+                        gap: 16,
+                        children: y.paragraphs.map((t) => {
+                            let e = i.intl.string(t);
+                            return (0, n.jsx)(o.E, { tag: "p", variant: "body-md/normal", children: e }, e);
+                        }),
+                    }),
+                })
+            );
         },
     },
 );
