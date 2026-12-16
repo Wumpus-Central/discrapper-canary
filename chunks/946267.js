@@ -1,4 +1,4 @@
-n.d(t, { A: () => C });
+n.d(t, { A: () => O });
 var i = n(858899),
     r = n(73153),
     a = n(574172),
@@ -13,24 +13,25 @@ var i = n(858899),
     A = n(91242),
     f = n(936235),
     h = n(457827),
-    I = n(652215);
-class p extends d.A {
+    I = n(957959),
+    p = n(652215);
+class m extends d.A {
     static displayName = "FramesManager";
     actions = {
         RPC_APP_DISCONNECTED: (e) => {
             this.handleRPCDisconnect(e);
         },
         FRAME_LAUNCH: (e) => {
-            let { applicationId: t, analyticsContext: n } = e;
-            (0, c.Pd)(t, n);
+            let { applicationId: t, analyticsContext: n, surface: i } = e;
+            (0, I.A)(i) || (0, c.Pd)(t, n);
         },
         FRAME_LAUNCH_FAIL: (e) => {
-            let { applicationId: t, error: n, analyticsContext: i } = e;
-            (0, c.ms)(t, n, i);
+            let { applicationId: t, error: n, analyticsContext: i, surface: r } = e;
+            (0, I.A)(r) || (0, c.ms)(t, n, i);
         },
         FRAME_STOP: (e) => {
-            let { applicationId: t } = e;
-            (0, c.iG)(t);
+            let { applicationId: t, surface: n } = e;
+            (0, I.A)(n) || (0, c.iG)(t);
         },
         VOICE_CHANNEL_SELECT: (e) => {
             this.handleVoiceChannelSelect(e);
@@ -68,8 +69,8 @@ class p extends d.A {
         null != n &&
             ((0, f.A)(n.id),
             (0, h.r)(n.id),
-            t.code !== I.YI$.CLOSE_NORMAL &&
-                (E.default.track(I.HAw.ACTIVITY_CLOSED_RPC_ERROR, {
+            t.code !== p.YI$.CLOSE_NORMAL &&
+                (E.default.track(p.HAw.ACTIVITY_CLOSED_RPC_ERROR, {
                     rpc_close_code: t.code,
                     rpc_message: t.message,
                     application_id: n.applicationId,
@@ -77,12 +78,12 @@ class p extends d.A {
                 this.showRPCDisconnectErrorUI(t)));
     };
 }
-var m = n(165610),
-    g = n(392164),
-    T = n(146587);
-let S = !1,
-    N = !1,
-    C = new (class extends p {
+var g = n(165610),
+    T = n(392164),
+    S = n(146587);
+let N = !1,
+    C = !1,
+    O = new (class extends m {
         static displayName = "FramesWebManager";
         _initialize() {
             (super._initialize(),
@@ -102,29 +103,29 @@ let S = !1,
         }
         handlePopoutWindowOpen = (e) => {
             let { key: t } = e;
-            t === I.MLl.ACTIVITY_POPOUT && (N = !1);
+            t === p.MLl.ACTIVITY_POPOUT && (C = !1);
         };
         handlePopoutWindowUpdate = () => {
-            let e = S,
-                t = s.A.getWindowOpen(I.MLl.ACTIVITY_POPOUT);
-            if ((!e || t || N || l.A.clearMainFrameSlot(), (S = t), !s.A.getWindowOpen(g.f)))
-                for (let e of A.A.getFramesForSurface(m.ZN)) (0, m.zB)(e) === g.f && (0, h.r)(e.id);
+            let e = N,
+                t = s.A.getWindowOpen(p.MLl.ACTIVITY_POPOUT);
+            if ((!e || t || C || l.A.clearMainFrameSlot(), (N = t), !s.A.getWindowOpen(T.f)))
+                for (let e of A.A.getFramesForSurface(g.ZN)) (0, g.zB)(e) === T.f && (0, h.r)(e.id);
         };
         handleLogout = () => {
-            for (let e of A.A.getFramesForSurface(m.ZN)) (0, h.r)(e.id);
+            for (let e of A.A.getFramesForSurface(g.ZN)) (0, h.r)(e.id);
         };
         handleFrameLaunch = (e) => {
             let { frameId: t, hostWindowKey: n } = e;
-            n !== g.f || s.A.getWindowOpen(g.f) || (0, h.r)(t);
+            n !== T.f || s.A.getWindowOpen(T.f) || (0, h.r)(t);
         };
         handlePopInFrame = () => {
-            ((N = !0), a.close(I.MLl.ACTIVITY_POPOUT));
+            ((C = !0), a.close(p.MLl.ACTIVITY_POPOUT));
             let e = A.A.getMainFrame();
-            null != e && (e.intent === m.sV.MAIN ? l.A.resetFrameLayoutModes(e.id) : l.A.clearMainFrameSlot());
+            null != e && (e.intent === g.sV.MAIN ? l.A.resetFrameLayoutModes(e.id) : l.A.clearMainFrameSlot());
         };
         showRPCDisconnectErrorUI(e) {
             let { code: t, message: n } = e,
-                r = `${T.intl.formatToPlainString(T.t.hbiAO6, { code: t })}: ${n}`;
+                r = `${S.intl.formatToPlainString(S.t.hbiAO6, { code: t })}: ${n}`;
             (0, i.P0)({ text: r, variant: "critical" });
         }
     })();

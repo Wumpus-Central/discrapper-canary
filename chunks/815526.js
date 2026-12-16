@@ -61,7 +61,7 @@ var H = l(641655),
     ei = l(34011),
     et = l(631030),
     es = l(827656),
-    er = l(464680),
+    er = l(261493),
     ec = l(407431);
 l(951178);
 var eo = l(104299),
@@ -925,7 +925,7 @@ function e2(e) {
 var e7 = l(315629),
     e8 = l(516521),
     e6 = l(99235);
-function e4(e) {
+function e9(e) {
     let { handleRef: n, children: l } = e,
         t = i.useRef(null);
     i.useImperativeHandle(n, () => ({ scrollToTop: () => t.current?.scrollToTop() }), []);
@@ -981,7 +981,7 @@ function e4(e) {
         })
     );
 }
-var e9 = l(787032);
+var e4 = l(787032);
 function ne(e) {
     let { projectId: n, publishOptions: l, entryPoint: t, savingRef: s, transitionState: c, onClose: o } = e,
         d = (0, T.Ay)(n, l),
@@ -1160,10 +1160,10 @@ function nn(e) {
         size: "md",
         "aria-label": e1(en, ee.personal),
         children: (0, a.jsxs)("div", {
-            className: e9.gY,
+            className: e4.gY,
             children: [
                 (0, a.jsx)("div", {
-                    className: e9.AS,
+                    className: e4.AS,
                     children: (0, a.jsx)(h.m, {
                         text: A.intl.string(A.t.cpT0Cq),
                         children: (0, a.jsx)(x.K, {
@@ -1176,20 +1176,20 @@ function nn(e) {
                         }),
                     }),
                 }),
-                (0, a.jsx)(e4, {
+                (0, a.jsx)(e9, {
                     handleRef: et,
                     children: (0, a.jsxs)("div", {
-                        className: e9.S8,
+                        className: e4.S8,
                         children: [
                             (0, a.jsx)(e5, { step: en, personal: ee.personal }),
                             (0, a.jsx)("div", {
-                                className: e9.hP,
+                                className: e4.hP,
                                 children: (0, a.jsxs)(v.t, {
                                     activeSlide: en,
                                     width: "100%",
                                     centered: !1,
                                     shouldUseMediaQueriesForSizing: !0,
-                                    slideWrapperClassName: e9.M6,
+                                    slideWrapperClassName: e4.M6,
                                     onSlideReady: ei,
                                     children: [
                                         (0, a.jsx)(v.q, {
@@ -1212,10 +1212,10 @@ function nn(e) {
                 eh,
                 (0, a.jsx)(u.H, {
                     leading: (0, a.jsxs)("div", {
-                        className: s()(e9.wu, { [e9.JY]: "settings" === en }),
+                        className: s()(e4.wu, { [e4.JY]: "settings" === en }),
                         children: [
                             (0, a.jsx)("div", {
-                                className: e9.G4,
+                                className: e4.G4,
                                 children: (0, a.jsx)(f.$, {
                                     variant: "secondary",
                                     text: A.intl.string(A.t["ETE/oC"]),

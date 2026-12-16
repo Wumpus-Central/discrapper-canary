@@ -27,6 +27,7 @@ function u(e, t) {
                     let t = String(e.type);
                     switch (e.type) {
                         case o.U.MAIN:
+                        case o.U.DEMO:
                         case o.U.OVERLAY:
                             return { surface: t };
                         case o.U.APP_CHANNEL:

@@ -7,7 +7,8 @@ n.d(
     {
         r: function (e) {
             let t = r.A.getFrame(e);
-            null != t && i.h.dispatch({ type: "FRAME_STOP", applicationId: t.applicationId, frameId: t.id });
+            null != t &&
+                i.h.dispatch({ type: "FRAME_STOP", surface: t.surface, applicationId: t.applicationId, frameId: t.id });
         },
     },
 );

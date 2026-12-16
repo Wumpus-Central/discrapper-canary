@@ -1,71 +1,71 @@
-var i = n(477900),
-    l = n(582128);
-if (221552 == n.j) var r = n(265872);
-if (221552 == n.j) var s = n(165862);
-if (221552 == n.j) var a = n(477782);
-if (221552 == n.j) var o = n(534890);
-if (221552 == n.j) var u = n(625903);
-if (221552 == n.j) var d = n(939249);
-if (221552 == n.j) var c = n(365199);
-var _ = n(442433),
-    f = n(793574),
-    S = n(363487),
-    g = n(421682),
-    h = n(981381),
-    A = n(144977),
-    C = n(628049),
-    E = n(53776),
-    m = n(146587),
-    I = n(784420);
-let v = { steps: { [C.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
-n.d(
-    t,
+var i = t(477900),
+    r = t(582128),
+    s = t(265872),
+    l = t(165862),
+    a = t(477782),
+    o = t(534890),
+    c = t(625903),
+    d = t(939249),
+    u = t(365199),
+    p = t(442433),
+    g = t(793574),
+    v = t(363487),
+    h = t(421682),
+    m = t(981381),
+    x = t(144977),
+    f = t(628049),
+    j = t(53776),
+    b = t(146587),
+    y = t(784420);
+let A = { steps: { [f.HS.SERVER_SETTINGS]: { onBack: { type: "close" }, onNext: { type: "save" } } } };
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { guildId: t, instance: n } = e,
-                C = l.useRef(null),
-                p = (0, h.A)(n.providerType, n.gameServerPanelUrl);
-            return (0, S.A)(t)
-                ? (0, i.jsx)(r.Y, {
-                      targetElementRef: C,
+            let { guildId: n, instance: t } = e,
+                f = r.useRef(null),
+                I = (0, m.A)(t.providerType, t.gameServerPanelUrl);
+            return (0, v.A)(n)
+                ? (0, i.jsx)(s.Y, {
+                      targetElementRef: f,
                       align: "top",
                       position: "right",
                       animationPosition: "bottom",
                       disablePointerEvents: !1,
                       renderPopout: (e) => {
-                          let { closePopout: l } = e;
-                          return (0, i.jsx)(s.W, {
+                          let { closePopout: r } = e;
+                          return (0, i.jsx)(l.W, {
                               "data-menu-migrated": !0,
                               navId: "game_server-popout-context-menu",
                               onClose: () => {
-                                  ((0, _.Z_)(), l());
+                                  ((0, p.Z_)(), r());
                               },
-                              "aria-label": m.intl.string(E.default["yb+ork"]),
+                              "aria-label": b.intl.string(j.default["yb+ork"]),
                               onSelect: void 0,
                               children: (0, i.jsxs)(a.rX, {
                                   children: [
-                                      null != p &&
+                                      null != I &&
                                           (0, i.jsx)(a.Dr, {
                                               id: "get-support",
                                               icon: o.ChatIcon,
                                               leadingAccessory: { type: "icon", icon: o.ChatIcon },
-                                              label: m.intl.string(E.default.bBkeMs),
+                                              label: b.intl.string(j.default.bBkeMs),
                                               action: () => {
-                                                  (0, g.h)({ href: p });
+                                                  (0, h.h)({ href: I });
                                               },
                                           }),
                                       (0, i.jsx)(a.Dr, {
                                           id: "settings",
-                                          icon: u.SettingsIcon,
-                                          leadingAccessory: { type: "icon", icon: u.SettingsIcon },
-                                          label: m.intl.string(E.default["feUiM/"]),
+                                          icon: c.SettingsIcon,
+                                          leadingAccessory: { type: "icon", icon: c.SettingsIcon },
+                                          label: b.intl.string(j.default["feUiM/"]),
                                           action: () => {
-                                              (0, A.A)({
-                                                  guildId: t,
-                                                  stepConfig: v,
-                                                  initialGameServerInstance: n,
-                                                  analyticsLocation: f.A.GAME_SERVER_PAGE,
+                                              (0, x.A)({
+                                                  guildId: n,
+                                                  stepConfig: A,
+                                                  initialGameServerInstance: t,
+                                                  analyticsLocation: g.A.GAME_SERVER_PAGE,
                                               });
                                           },
                                       }),
@@ -75,11 +75,11 @@ n.d(
                       },
                       children: (e) =>
                           (0, i.jsx)(d.D, {
-                              "aria-label": m.intl.string(m.t["UKOtz+"]),
-                              className: I.v,
+                              "aria-label": b.intl.string(b.t["UKOtz+"]),
+                              className: y.v,
                               ...e,
-                              innerRef: C,
-                              children: (0, i.jsx)(c.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
+                              innerRef: f,
+                              children: (0, i.jsx)(u.MoreHorizontalIcon, { color: "currentColor", size: "sm" }),
                           }),
                   })
                 : null;

@@ -1,18 +1,19 @@
 var i = n(991690),
-    r = n(439372);
-class a extends r.A {
-    actions = { FRAME_LAUNCH_START: s };
+    r = n(439372),
+    a = n(957959);
+class s extends r.A {
+    actions = { FRAME_LAUNCH_START: l };
 }
-async function s(e) {
-    let { applicationId: t, frameId: r, surface: a } = e;
-    if (a.type !== i.U.MAIN) return;
-    let { closeBackgroundedConjureAppFrames: s } = await Promise.all([
+async function l(e) {
+    let { applicationId: t, frameId: r, surface: s } = e;
+    if (s.type !== i.U.MAIN || (0, a.A)(s)) return;
+    let { closeBackgroundedConjureAppFrames: l } = await Promise.all([
+        n.e(966021),
         n.e(891559),
         n.e(116694),
-        n.e(966021),
         n.e(109475),
     ]).then(n.bind(n, 240666));
-    s(t, r);
+    l(t, r);
 }
-let l = new a();
-n.d(t, {}, { A: l });
+let o = new s();
+n.d(t, {}, { A: o });

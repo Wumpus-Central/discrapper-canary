@@ -32,6 +32,7 @@ function _(e, t) {
                       return t;
                   case i.U.MAIN:
                       return n ? t : null;
+                  case i.U.DEMO:
                   case i.U.INTERACTION_MODAL:
                       return null;
                   default:

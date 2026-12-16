@@ -1,0 +1,130 @@
+.frame_R7QFNr {
+    border-radius: calc(var(--custom-border-radius) - 1px);
+    display: flex;
+    height: 84vh;
+    margin-block: calc(var(--custom-modal-padding-top)*-1) calc(var(--custom-modal-padding-bottom)*-1);
+    min-height: 0;
+    overflow: hidden;
+    position: relative
+}
+
+.close_R7QFNr {
+    inset-block-start: var(--space-12);
+    inset-inline-end: var(--space-12);
+    position: absolute;
+    z-index: 1
+}
+
+.notice_R7QFNr,
+.stage_R7QFNr {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.stage_R7QFNr {
+    background: var(--background-base-lowest);
+    flex: 1;
+    min-height: 0;
+    min-width: 0
+}
+
+.target_R7QFNr {
+    height: 100%;
+    width: 100%
+}
+
+.notice_R7QFNr {
+    gap: var(--space-12);
+    padding: var(--space-24);
+    text-align: center
+}
+
+.notice_R7QFNr,
+.sidebar_R7QFNr {
+    flex-direction: column
+}
+
+.sidebar_R7QFNr {
+    background: var(--background-surface-high);
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--space-48);
+    width: clamp(320px, 26vw, 360px)
+}
+
+.scroller_R7QFNr {
+    min-height: 0
+}
+
+.details_R7QFNr,
+.includes_R7QFNr {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
+}
+
+.details_R7QFNr {
+    overflow-wrap: anywhere;
+    padding: var(--space-20)
+}
+
+.icon_R7QFNr {
+    --custom-conjure-app-icon-tile-size: var(--space-48);
+    border-radius: var(--radius-sm);
+    height: var(--space-48);
+    margin-bottom: var(--space-4);
+    width: var(--space-48)
+}
+
+.description_R7QFNr {
+    white-space: pre-wrap
+}
+
+.includes_R7QFNr {
+    margin-block: var(--space-12)
+}
+
+.rows_R7QFNr {
+    background: var(--background-mod-subtle);
+    border-radius: var(--radius-sm);
+    padding-inline: var(--space-12)
+}
+
+.row_R7QFNr {
+    align-items: center;
+    color: var(--icon-subtle);
+    display: flex;
+    gap: var(--space-8);
+    padding-block: var(--space-12)
+}
+
+.creator_R7QFNr:not(:empty),
+.row_R7QFNr+.row_R7QFNr {
+    border-top: 1px solid var(--border-subtle)
+}
+
+.hint_R7QFNr {
+    flex-shrink: 0;
+    margin-inline-start: auto
+}
+
+.creator_R7QFNr:not(:empty) {
+    padding: var(--space-16) var(--space-20)
+}
+
+@media (max-width:760px) {
+    .frame_R7QFNr {
+        flex-direction: column;
+        height: 100vh;
+        padding-top: var(--space-48)
+    }
+
+    .sidebar_R7QFNr {
+        max-height: 48%;
+        padding-top: 0;
+        width: 100%
+    }
+}
+
+/*# sourceMappingURL=2b4f0b2836de35f1.css.map*/

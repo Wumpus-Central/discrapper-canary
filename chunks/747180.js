@@ -11,6 +11,7 @@ n.d(
                     case i.U.VOICE_CHANNEL:
                     case i.U.INTERACTION_MODAL:
                         return e.guildId;
+                    case i.U.DEMO:
                     case i.U.OVERLAY:
                     default:
                         return;

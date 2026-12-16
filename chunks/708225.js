@@ -1,0 +1,17 @@
+r.exports = {
+    Gt: "frame_R7QFNr",
+    VN: "close_R7QFNr",
+    lm: "notice_R7QFNr",
+    dw: "stage_R7QFNr",
+    aC: "target_R7QFNr",
+    pz: "sidebar_R7QFNr",
+    XG: "scroller_R7QFNr",
+    zH: "details_R7QFNr",
+    mK: "includes_R7QFNr",
+    Kk: "icon_R7QFNr",
+    h_: "description_R7QFNr",
+    Ge: "rows_R7QFNr",
+    nM: "row_R7QFNr",
+    xL: "creator_R7QFNr",
+    aK: "hint_R7QFNr",
+};

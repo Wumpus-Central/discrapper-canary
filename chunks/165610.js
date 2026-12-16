@@ -31,9 +31,11 @@ n.d(
         VA: function (e, t) {
             switch (t.type) {
                 case l.U.MAIN:
-                    return `main:${e}`;
+                    return E(`main:${e}`, t.shareModalId);
+                case l.U.DEMO:
+                    return E(`demo:${e}`, t.instanceKey);
                 case l.U.APP_CHANNEL:
-                    return E(`app-channel:${e}:${t.channelId}`, t.instanceKey);
+                    return E(`app-channel:${e}:${t.channelId}`, t.shareModalId ?? t.instanceKey);
                 case l.U.VOICE_CHANNEL:
                     return E(`voice-channel:${e}:${t.channelId}`, t.instanceKey);
                 case l.U.OVERLAY:
@@ -48,7 +50,8 @@ n.d(
         Yf: function (e) {
             switch (e.type) {
                 case l.U.MAIN:
-                    return 0;
+                    return +(null != e.shareModalId);
+                case l.U.DEMO:
                 case l.U.APP_CHANNEL:
                 case l.U.VOICE_CHANNEL:
                 case l.U.OVERLAY:

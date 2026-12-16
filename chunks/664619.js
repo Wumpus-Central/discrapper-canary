@@ -10,16 +10,18 @@ var l = n(51906),
     p = n(517244),
     d = n(513845),
     E = n(233470),
-    A = n(260498),
+    h = n(260498),
+    A = n(951178),
     R = n(694233),
-    h = n(385081),
-    w = n(722701),
-    I = n(652215);
-async function f(t, e) {
+    w = n(369851),
+    I = n(385081),
+    f = n(722701),
+    k = n(652215);
+async function v(t, e) {
     let { guildId: n, alsoRemovePreviewBot: l, deleteChannels: _ } = e;
     try {
         return await i.Bo.post({
-            url: I.Rsh.CONJURE_PROJECT_UNPUBLISH(t),
+            url: k.Rsh.CONJURE_PROJECT_UNPUBLISH(t),
             body: { guild_id: n, also_remove_preview_bot: l, delete_channels: _ },
             rejectWithError: !1,
         });
@@ -27,7 +29,7 @@ async function f(t, e) {
         (0, E.GO)(t);
     }
 }
-async function v(t, e, n) {
+async function U(t, e, n) {
     (_.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_APPLICATION_STALE", applicationId: t }),
         await Promise.all([(0, E.$N)(t), (0, a.un)(t, { force: !0 }).catch(() => {})]),
         n && (e ? (0, p.k)(t) : (0, d.R2)(t, { refresh: !0 })));
@@ -45,24 +47,24 @@ n.d(
     {},
     {
         Is: function (t, e, n) {
-            (0, h.Hy)(t, {
+            (0, I.Hy)(t, {
                 location: "publish",
-                code: h.xf.PUBLISH_FAILED,
+                code: I.xf.PUBLISH_FAILED,
                 message: `publish${n ? "-preview" : ""} failed`,
                 details: e,
                 isPreview: n,
             });
         },
-        YI: f,
+        YI: v,
         _b: function (t) {
-            return v(t, !0, !1);
+            return U(t, !0, !1);
         },
         qt: async function (t) {
             let e = t.id,
                 n = "guild" === t.install_scope ? { alsoRemovePreviewBot: !1 } : {},
-                l = await f(e, n).catch(() => null);
+                l = await v(e, n).catch(() => null);
             if (l?.ok !== !0) return !1;
-            let i = w.A.getPublishStatus(e);
+            let i = f.A.getPublishStatus(e);
             null != i &&
                 _.h.dispatch({
                     type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
@@ -86,17 +88,24 @@ n.d(
         },
         tZ: async function (t, e) {
             let { isPreview: n } = e,
-                i = A.Ay.getProject(t),
+                i = h.Ay.getProject(t),
                 _ = null == i ? null : n ? i.preview_application_id : i.application_id,
                 u = !n || r.A.getAllFrames().some((t) => t.applicationId === _),
-                a = null != _ ? v(_, n, u) : null;
+                a = null != _ ? U(_, n, u) : null;
             (0, l.yO)(a);
             let o = await (0, R.i)(t, () => (0, E.U1)(t)),
-                s = n ? o.body.project.preview_application_id : o.body.project.application_id;
-            if (null != s)
-                if (s !== _ || null == a) {
-                    let t = !n || r.A.getAllFrames().some((t) => t.applicationId === s);
-                    await v(s, n, t);
+                { project: s, share_links_enabled: c } = o.body;
+            o.ok &&
+                (0, A.O8)(s) &&
+                !(0, A.Um)(s) &&
+                ((0, A.XE)(s) || !0 === c) &&
+                (!n || !(0, A._7)(s) || (s.supported_surfaces?.length ?? 0) === 0) &&
+                (0, w.g)(t);
+            let p = n ? s.preview_application_id : s.application_id;
+            if (null != p)
+                if (p !== _ || null == a) {
+                    let t = !n || r.A.getAllFrames().some((t) => t.applicationId === p);
+                    await U(p, n, t);
                 } else await a;
         },
     },

@@ -1,49 +1,54 @@
-var r = n(991690),
-    s = n(51906),
-    i = n(855986),
-    t = n(173912),
-    a = n(366430),
-    o = n(260509),
-    u = n(734057),
+var t = n(991690),
+    r = n(51906),
+    o = n(855986),
+    i = n(173912),
+    u = n(366430),
+    a = n(260509),
+    s = n(734057),
     d = n(71393),
     c = n(576705),
     p = n(951178),
-    A = n(533835),
-    v = n(693241);
+    v = n(533835),
+    m = n(693241);
+function f(e, l, n) {
+    let r = (0, v.A)(e),
+        i = l.id,
+        f = "guild" === e.install_scope ? e.guild_id : null,
+        g = (0, o.bG)(
+            [d.A],
+            () => {
+                let e = d.A.getGuild(f);
+                return null != e && !(0, a.DG)(e);
+            },
+            [f],
+        ),
+        A = (0, u.It)(l),
+        h = e.supported_surfaces?.includes(p.q7.ACTIVITY) && A.has(t.U.MAIN),
+        j = !h && e.supported_surfaces?.includes(p.q7.APP_CHANNEL) && A.has(t.U.APP_CHANNEL),
+        x = (0, o.bG)(
+            [s.A, c.A],
+            () => (j && g && null != f ? ((0, m.A)(f, i, n.channelId)?.channelId ?? null) : null),
+            [j, g, f, i, n.channelId],
+        );
+    return r && g && null != f && e.application_id === i && (h || null != x) ? { guildId: f, channelId: x } : null;
+}
 n.d(
-    e,
+    l,
     {},
     {
-        A: function (l, e, n) {
-            let m = (0, A.A)(l),
-                h = e.id,
-                x = "guild" === l.install_scope ? l.guild_id : null,
-                I = (0, i.bG)(
-                    [d.A],
-                    () => {
-                        let l = d.A.getGuild(x);
-                        return null != l && !(0, o.DG)(l);
-                    },
-                    [x],
-                ),
-                f = (0, a.It)(e),
-                j = l.supported_surfaces?.includes(p.q7.ACTIVITY) && f.has(r.U.MAIN),
-                g = !j && l.supported_surfaces?.includes(p.q7.APP_CHANNEL) && f.has(r.U.APP_CHANNEL),
-                N = (0, i.bG)(
-                    [u.A, c.A],
-                    () => (g && I && null != x ? ((0, v.A)(x, h, n.channelId)?.channelId ?? null) : null),
-                    [g, I, x, h, n.channelId],
-                );
-            return m && I && null != x && l.application_id === h && (j || null != N)
-                ? () => {
-                      let { launched: l } = (0, t.A)({
-                          applicationId: h,
-                          channel: null == N ? null : { guildId: x, channelId: N },
-                          launch: { entry: "share", sourceChannelId: n.channelId ?? void 0, sourceGuildId: n.guildId },
-                      });
-                      (0, s.yO)(l);
-                  }
-                : null;
+        A: function (e, l, n) {
+            let t = f(e, l, n);
+            if (null == t) return null;
+            let { channelId: o, guildId: u } = t;
+            return () => {
+                let { launched: e } = (0, i.A)({
+                    applicationId: l.id,
+                    channel: null == o ? null : { guildId: u, channelId: o },
+                    launch: { entry: "share", sourceChannelId: n.channelId ?? void 0, sourceGuildId: n.guildId },
+                });
+                (0, r.yO)(e);
+            };
         },
+        C: f,
     },
 );

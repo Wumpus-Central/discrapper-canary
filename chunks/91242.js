@@ -229,13 +229,14 @@ let O = new C(r.h, {
         return N(t, (e) => ({ ...e, ...E }));
     },
     FRAME_PAGE_LOADED: function (e) {
-        let { frameId: t, iframeId: n } = e;
+        let { frameId: t, iframeId: n, demoStatus: i } = e;
         return g(
             t,
-            (e) => e.iframeId === n && !e.pageLoaded,
+            (e) => e.iframeId === n && (!e.pageLoaded || (null != i && null == e.demoStatus)),
             (e) => ({
                 ...e,
                 pageLoaded: !0,
+                demoStatus: i,
                 launch: e.launch.waitForPreviewContent ? { ...e.launch, waitForPreviewContent: !1 } : e.launch,
             }),
         );
@@ -245,7 +246,7 @@ let O = new C(r.h, {
         return g(
             t,
             (e) => e.iframeId !== n,
-            (e) => ({ ...e, iframeId: n, pageLoaded: !1, pictureInPictureInteractive: !1, ...E }),
+            (e) => ({ ...e, iframeId: n, demoStatus: void 0, pageLoaded: !1, pictureInPictureInteractive: !1, ...E }),
         );
     },
     FRAME_IFRAME_UNMOUNT: function (e) {
