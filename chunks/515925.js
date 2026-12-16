@@ -34,6 +34,9 @@ n.d(
                 return null;
             }
         },
+        w2: function () {
+            return (0, i.Ay)().ApexLaunchLatch;
+        },
         xy: function (e) {
             return (0, i.Ay)().generateLaunchSignature(e);
         },

@@ -28,7 +28,7 @@ var E = n(306173),
     f = n(652215);
 let h = class {
     static isBlockedDomain(e) {
-        let t = (0, E.xd)() ? (0, E.tR)(e) : null;
+        let t = (0, E.isLibdiscoreInitialized)() ? (0, E.tR)(e) : null;
         return ("" !== t && null !== t && A.default.track(f.HAw.LINK_SECURITY_CHECK_BLOCKED, { blocked_domain: t }), t);
     }
 };

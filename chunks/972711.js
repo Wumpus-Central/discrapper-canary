@@ -10,11 +10,13 @@ n.d(
             return 0 === t ? 0 : Math.min(Math.floor((e / t) * 100), 100);
         },
         gd: function (e) {
-            return e.platform === a.x.REACT_NATIVE && null != e.uri && (0, s.a$)(e.uri) && (0, r.xd)();
+            return (
+                e.platform === a.x.REACT_NATIVE && null != e.uri && (0, s.a$)(e.uri) && (0, r.isLibdiscoreInitialized)()
+            );
         },
         gp: class {
             constructor() {
-                if (!(0, r.xd)()) throw Error("Libdiscore is not loaded");
+                if (!(0, r.isLibdiscoreInitialized)()) throw Error("Libdiscore is not loaded");
             }
             doUpload(e, t) {
                 let n,

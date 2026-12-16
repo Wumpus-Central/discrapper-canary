@@ -1,6 +1,6 @@
 var i = a(855986),
     l = a(945810),
-    d = a(340344);
+    d = a(598476);
 let t = (0, l.mj)({
         name: "2026-10-pinot-admin",
         kind: "guild",

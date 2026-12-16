@@ -1,6 +1,6 @@
 {
   "libdiscore": {
-    "asset": "4e382ce920233ca7.module.wasm",
+    "asset": "6b8598a30326ba84.module.wasm",
     "toolchain": [
       "Rust",
       "rustc 1.102.0-nightly (739adecd4 2026-11-24)",
@@ -8,6 +8,7 @@
       "wasm-bindgen 0.2.100 (2405ec2b4)"
     ],
     "exports": [
+      "apexlaunchlatch_command",
       "blockeddomainsstore_isBlockedDomain",
       "blockeddomainsstore_startFetchingBlockedDomains",
       "crash",
@@ -25,6 +26,7 @@
       "installLogCallback"
     ],
     "models": [
+      "Assignment",
       "BackgroundSync",
       "BackgroundSyncFullGuild",
       "BackgroundSyncGuild::Unavailable",
@@ -34,10 +36,15 @@
       "CacheableExperimentConfig",
       "CachedEmojisLoaded",
       "CachedStickersLoaded",
+      "Command::DrainReceipts",
+      "Command::Read",
+      "Command::RecordReceipt",
+      "Command::Save",
       "ConnectionOpen",
       "ConnectionOpenGuild",
       "DatabaseInfo",
       "DeltaResponse",
+      "Evaluation",
       "GuildCreate",
       "GuildCreateGuild",
       "GuildDelete",
@@ -60,10 +67,12 @@
       "GuildStickersUpdate",
       "GuildUpdate",
       "GuildUpdateGuild",
+      "LatchStore",
       "LibdiscoreReset",
       "LinkedGameOrganization",
       "Logout",
       "ModeratorReporting",
+      "Receipt",
       "ResetSocket",
       "SerializedGuild",
       "SerializedRole",
@@ -74,6 +83,7 @@
       "SimulateCrash",
       "SimulateStoreError",
       "StoreConnection",
+      "Units",
       "User",
       "UserNoteLoadStart",
       "UserNoteUpdate"
@@ -126,6 +136,10 @@
       "integration_id",
       "is_guild_product_role",
       "joined_at",
+      "latch_account_switched",
+      "latch_no_record",
+      "latch_no_unit",
+      "latch_unit_mismatch",
       "latest_onboarding_question_id",
       "linked_game_organization",
       "max_members",

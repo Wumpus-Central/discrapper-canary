@@ -4,7 +4,7 @@ var i = n(306173),
 class s extends r.A {
     intervalID;
     _initialize() {
-        if (!(0, a.iT)() && (0, i.xd)()) {
+        if (!(0, a.iT)() && (0, i.isLibdiscoreInitialized)()) {
             let e = `https:${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/bad-hash-delta`;
             (0, i.kk)(e);
             return;

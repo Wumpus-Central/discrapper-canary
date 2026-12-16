@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697140, Version Hash: 6f2a91f32eb349639d452e0f6b6e54b14f88e38a`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697151, Version Hash: ff7944e0e695772bafb9182c270cd72e4cc0420e`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697140";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697151";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -16171,7 +16171,7 @@ var hL = n(914313),
     hD = n(683760),
     hv = n(236056),
     hP = n(881489),
-    hM = n(340344);
+    hM = n(598476);
 let hU = (0, B.mj)({
     name: "2026-10-nitro-tab-remove-account-age-restriction",
     kind: "user",
@@ -18061,7 +18061,7 @@ let pU = "isHideDevBanner",
                     className: t_()(pM.Wz, pM.mr),
                     children: [
                         (0, D.jsx)(pP, { className: pM.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697140" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697151" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })

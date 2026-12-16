@@ -44,7 +44,7 @@ var _ = n(111162),
 let m = i.createContext({ location: {} }),
     g = {},
     T = performance.now(),
-    S = (0, l.xd)() ? (0, l.xy)((0, s.V)()) : null;
+    S = (0, l.isLibdiscoreInitialized)() ? (0, l.xy)((0, s.V)()) : null;
 a.extendSuperProperties({ launch_signature: S });
 let N = [];
 function C(e) {

@@ -2,11 +2,11 @@ var i = n(306173),
     r = n(52133),
     a = n(439372),
     s = n(945810),
-    l = n(340344),
+    l = n(598476),
     o = n(826406);
 let d = null;
 function c() {
-    if (!(0, i.xd)() || (0, o.hw)()) return;
+    if (!(0, i.isLibdiscoreInitialized)() || (0, o.hw)()) return;
     let e = {};
     for (let t of o.ML) {
         let n = t.getCurrentConfig({ autoTrackExposure: !1 });

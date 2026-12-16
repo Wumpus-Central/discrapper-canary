@@ -1,6 +1,6 @@
 var l = n(855986),
     i = n(945810),
-    r = n(340344),
+    r = n(598476),
     u = n(46653);
 let a = (0, i.mj)({
     name: "2026-11-wishlist-countdown",

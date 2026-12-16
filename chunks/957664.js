@@ -1629,7 +1629,10 @@ function se(e) {
                                 children: (0, r.jsx)(ef.D, {
                                     variant: "heading-lg/semibold",
                                     color: "text-strong",
-                                    children: eG.intl.format(eG.t.YUUS6I, { count: s.totalCount }),
+                                    children:
+                                        s.totalCount <= 2
+                                            ? eG.intl.string(eG.t.gsBH1Z)
+                                            : eG.intl.format(eG.t.YUUS6I, { count: s.totalCount }),
                                 }),
                             }),
                             (0, r.jsx)(t5, {

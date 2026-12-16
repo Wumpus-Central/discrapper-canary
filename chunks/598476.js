@@ -1,4 +1,4 @@
-n.d(t, { A: () => V });
+n.d(t, { A: () => j });
 var i = n(181370),
     r = n.n(i),
     a = n(855986),
@@ -421,7 +421,7 @@ var O = n(73153),
     L = n(129230);
 n(321073);
 var b = n(319771);
-let D = { writer: !0, reads: !1, exposures: !1, suppressions: !1 },
+let D = { writer: !0, reads: !1, exposures: !1, suppressions: !1, libdiscoreBackend: !1 },
     v = {
         kind: "installation",
         name: "2026-11-apex-launch-latch",
@@ -433,45 +433,88 @@ let D = { writer: !0, reads: !1, exposures: !1, suppressions: !1 },
             3: { ...D, reads: !0, exposures: !0 },
             4: { ...D, reads: !0, exposures: !0, suppressions: !0 },
             5: { ...D, suppressions: !0 },
+            6: { ...D, libdiscoreBackend: !0 },
+            7: { ...D, libdiscoreBackend: !0, reads: !0, exposures: !0, suppressions: !0 },
+            8: { ...D, libdiscoreBackend: !0, reads: !0 },
+            9: { ...D, libdiscoreBackend: !0, reads: !0, exposures: !0 },
         },
     },
-    P = "apexLaunchLatch",
-    M = new s.Vy("ApexLaunchLatch");
-function U(e) {
+    P = new s.Vy("LibdiscoreLaunchLatchBackend");
+class M {
+    binding;
+    failedOperations = new Set();
+    constructor(e) {
+        this.binding = e;
+    }
+    get hasLoadFailure() {
+        return this.failedOperations.has("load") || this.failedOperations.has("loadPending");
+    }
+    command(e) {
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
+        try {
+            return JSON.parse(this.binding.command(JSON.stringify({ op: e, ...t })));
+        } catch (t) {
+            this.failedOperations.has(e) ||
+                (this.failedOperations.add(e), P.error(`Unable to ${e} libdiscore launch latch`, t));
+            return;
+        }
+    }
+    load() {
+        return this.command("load");
+    }
+    loadPending() {
+        return this.command("loadPending");
+    }
+    save(e) {
+        this.command("save", { record: e });
+    }
+    recordReceipt(e) {
+        this.command("recordReceipt", { receipt: e });
+    }
+    drainReceipts(e) {
+        return this.command("drainReceipts", { kind: e }) ?? [];
+    }
+    read(e, t, n, i, r) {
+        return this.command("read", { kind: e, unitId: t, name: n, applied: i, location: r });
+    }
+}
+let U = "apexLaunchLatch",
+    w = new s.Vy("ApexLaunchLatch");
+function G(e) {
     return JSON.parse(JSON.stringify(e));
 }
-function w(e) {
+function x(e) {
     return JSON.stringify([e.kind, e.unitId, e.experimentName]);
 }
-function G(e, t) {
+function k(e, t) {
     let n = !1;
     for (let i of (t.applied && !e.applied && ((e.applied = !0), (n = !0)), t.locations))
         e.locations.includes(i) || (e.locations.push(i), (n = !0));
     return n;
 }
-class x {
+class F {
     receipts = [];
     recordedReceipts = new Map();
     load() {
         try {
-            let e = l.w.get(P);
+            let e = l.w.get(U);
             if (e?.schemaVersion === 1 && e.units?.user != null && e.units?.installation != null) return e;
         } catch (e) {
-            M.error("Unable to load launch latch", e);
+            w.error("Unable to load launch latch", e);
         }
     }
     save(e) {
         try {
-            l.w.set(P, e);
+            l.w.set(U, e);
         } catch (e) {
-            M.error("Unable to save launch latch", e);
+            w.error("Unable to save launch latch", e);
         }
     }
     recordReceipt(e) {
-        let t = w(e),
+        let t = x(e),
             n = this.recordedReceipts.get(t);
-        if (null == n) ((n = U(e)), this.recordedReceipts.set(t, n));
-        else if (!G(n, e)) return;
+        if (null == n) ((n = G(e)), this.recordedReceipts.set(t, n));
+        else if (!k(n, e)) return;
         this.receipts.includes(n) || this.receipts.push(n);
     }
     drainReceipts(e) {
@@ -479,22 +522,22 @@ class x {
         return ((this.receipts = this.receipts.filter((t) => t.kind !== e)), t);
     }
 }
-class k {
+class B {
     backend;
     active;
     pending;
     frozen = new Map();
     launchUserId;
     launchUserEvaluation;
-    constructor(e = new x()) {
+    constructor(e = new F()) {
         ((this.backend = e),
-            (this.pending = U(
+            (this.active = G(
                 e.load() ?? { schemaVersion: 1, activeUserId: null, units: { user: {}, installation: {} } },
             )),
-            (this.active = U(this.pending)),
+            (this.pending = G(e.loadPending?.() ?? this.active)),
             (this.launchUserId = this.active.activeUserId));
         let t = null == this.launchUserId ? void 0 : this.active.units.user[this.launchUserId];
-        this.launchUserEvaluation = null == t ? void 0 : U(t);
+        this.launchUserEvaluation = null == t ? void 0 : G(t);
     }
     write(e, t, n, i) {
         if ("user" === e && (null == i || t !== i)) return;
@@ -510,16 +553,16 @@ class k {
             activeUserId: i,
             units: {
                 ...this.pending.units,
-                [e]: { ...this.pending.units[e], [t]: U({ evaluationId: a, assignments: r }) },
+                [e]: { ...this.pending.units[e], [t]: G({ evaluationId: a, assignments: r }) },
             },
         }),
-            this.backend.save(U(this.pending)));
+            this.backend.save(G(this.pending)));
     }
     logout(e) {
         let t = { ...this.pending.units.user };
         (e || null == this.pending.activeUserId || delete t[this.pending.activeUserId],
             (this.pending = { ...this.pending, activeUserId: null, units: { ...this.pending.units, user: t } }),
-            this.backend.save(U(this.pending)));
+            this.backend.save(G(this.pending)));
     }
     hasAssignment(e, t, n) {
         let i = "user" === e ? this.launchUserEvaluation : this.active.units.installation[t];
@@ -530,6 +573,21 @@ class k {
             l = `${e}:${n}`,
             o = this.frozen.get(l),
             d = !1;
+        if (null == o && null != this.backend.read) {
+            if (null == (o = this.backend.read(e, t, n, !1))) {
+                let i = "user" === e ? this.launchUserId : t;
+                ((o = {
+                    kind: e,
+                    unitId: i,
+                    experimentName: n,
+                    locations: [],
+                    applied: !1,
+                    suppression: null == i || "" === i ? "latch_no_unit" : "latch_no_record",
+                }),
+                    (d = !0));
+            }
+            this.frozen.set(l, o);
+        }
         if (null == o) {
             let a = "user" === e ? this.launchUserId : t,
                 c = "user" === e ? this.launchUserEvaluation : null == a ? void 0 : this.active.units.installation[a],
@@ -563,7 +621,7 @@ class k {
         return this.backend.drainReceipts(e);
     }
 }
-class F {
+class V {
     host;
     track;
     getLaunchLatchFlags;
@@ -578,8 +636,8 @@ class F {
     constructor(
         e,
         t,
-        n,
-        i = () =>
+        i,
+        r = () =>
             (function (e) {
                 let t = (0, b.c)("installation", { location: "apex_launch_latch_flags" });
                 if ("" === t) return v.defaultConfig;
@@ -588,7 +646,32 @@ class F {
                 return null != i && "function" != typeof i ? i : v.defaultConfig;
             })(e),
     ) {
-        ((this.host = e), (this.track = t), (this.getLaunchLatchFlags = i), (this.latch = new k(n)));
+        if (
+            ((this.host = e),
+            (this.track = t),
+            (this.getLaunchLatchFlags = r),
+            null == i && this.getLaunchLatchFlags().libdiscoreBackend)
+        )
+            try {
+                let { getApexLaunchLatch: e, isLibdiscoreInitialized: t } = n(306173),
+                    i = t() ? e() : void 0;
+                if (null != i) {
+                    let e = new M(i),
+                        t = new B(e);
+                    if (!e.hasLoadFailure) {
+                        this.latch = t;
+                        try {
+                            l.w.remove(U);
+                        } catch (e) {
+                            w.error("Unable to clear the Storage launch latch", e);
+                        }
+                        return;
+                    }
+                }
+            } catch (e) {
+                w.error("Unable to initialize libdiscore launch latch", e);
+            }
+        this.latch = new B(i);
     }
     updateUnits() {
         let e = (0, b.c)("installation", { location: "apex_launch_latch" });
@@ -617,11 +700,11 @@ class F {
         let t = this.getLaunchLatchFlags(),
             n = new Map();
         for (let t of this.latch.drainReceipts(e)) {
-            let e = w(t),
+            let e = x(t),
                 i = this.receiptStates.get(e);
             (null == i
-                ? ((i = { receipt: U(t), exposedLocations: new Set() }), this.receiptStates.set(e, i))
-                : G(i.receipt, t),
+                ? ((i = { receipt: G(t), exposedLocations: new Set() }), this.receiptStates.set(e, i))
+                : k(i.receipt, t),
                 n.set(e, i));
         }
         for (let i of n.values()) {
@@ -756,8 +839,8 @@ class F {
         }
     }
 }
-var B = n(652215);
-let V = new (class extends C {
+var H = n(652215);
+let j = new (class extends C {
     launchLatch;
     lastEmittedDebugVariantId;
     constructor() {
@@ -820,14 +903,14 @@ let V = new (class extends C {
         }
         n !== this.lastEmittedDebugVariantId &&
             ((this.lastEmittedDebugVariantId = n),
-            L.default.track(B.HAw.EXPERIMENT_APEX_DEBUGGING_EVENT, {
+            L.default.track(H.HAw.EXPERIMENT_APEX_DEBUGGING_EVENT, {
                 experiment: "2026-03-debug-experiment",
                 apex_debug_variant: n,
                 experiment_location: "apex_assignments_received",
             }));
     }
     initializeLaunchLatch() {
-        this.launchLatch = new F(this, this.track);
+        this.launchLatch = new V(this, this.track);
     }
     updateLaunchLatchUnits() {
         this.launchLatch?.updateUnits();

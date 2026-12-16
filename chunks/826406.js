@@ -21,7 +21,9 @@ class u {
     getCachedConfig() {
         return (
             this.cachedConfig === c &&
-                ((0, a.xd)() ? (this.cachedConfig = (0, a.Ih)().getConfig(this.id)) : (this.cachedConfig = void 0)),
+                ((0, a.isLibdiscoreInitialized)()
+                    ? (this.cachedConfig = (0, a.Ih)().getConfig(this.id))
+                    : (this.cachedConfig = void 0)),
             this.cachedConfig
         );
     }
@@ -156,6 +158,6 @@ function I() {
     return h;
 }
 function p() {
-    (0, a.xd)() &&
+    (0, a.isLibdiscoreInitialized)() &&
         (o.info("Clearing libdiscore experiment cache and disabling sync"), (h = !0), (0, a.Ih)().clearCache());
 }
