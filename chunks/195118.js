@@ -21,7 +21,7 @@ var n = r(477900),
 let k = a.createContext(null),
     C = j.FX;
 function w(e, t) {
-    return null != e.aspectRatio || (0, i.qY)(e) ? e : { ...e, aspectRatio: "sm" === t ? "2/1" : "16/9" };
+    return null != e.aspectRatio || null != (0, i.OZ)(e) ? e : { ...e, aspectRatio: "sm" === t ? "2/1" : "16/9" };
 }
 function N(e) {
     let {
@@ -42,35 +42,35 @@ function N(e) {
             trackTargetPosition: P = !0,
             modal: B = !1,
             returnRef: S,
-            experimental_ignoreModalClicks: G = !0,
-            closeOnClickOutside: Z = !1,
+            experimental_ignoreModalClicks: Z = !0,
+            closeOnClickOutside: G = !1,
         } = e,
         { transitionState: _ } = a.useContext(y.CP),
-        q = null != _ && _ !== y.ip.ENTERED,
-        [D, F] = a.useState(o),
-        [z, I] = a.useState(j),
-        O = a.useRef(j),
+        D = null != _ && _ !== y.ip.ENTERED,
+        [F, O] = a.useState(o),
+        [q, z] = a.useState(j),
+        I = a.useRef(j),
         T = a.useRef(0),
         { ref: U, width: W, height: K } = (0, p.Ay)(),
         V = (0, d.bG)([m.A], () => m.A.getLayers()),
         X = V[V.length - 1] ?? "base",
-        Y = a.useRef($);
+        H = a.useRef($);
     a.useEffect(() => {
-        Y.current = $;
+        H.current = $;
     }, [$]);
-    let H = a.useCallback((e) => {
-            null != e && e !== O.current && ((O.current = e), I(e), Y.current?.(e));
+    let J = a.useCallback((e) => {
+            null != e && e !== I.current && ((I.current = e), z(e), H.current?.(e));
         }, []),
-        J = a.useMemo(
+        Y = a.useMemo(
             () => null == r.current || (r.current.closest("[data-layer]")?.getAttribute("data-layer") ?? "base") === X,
             [r, X],
         );
     (a.useEffect(() => {
-        q ? F(!1) : J && o ? F(!0) : J || F(!1);
-    }, [J, o, q]),
+        D ? O(!1) : Y && o ? O(!0) : Y || O(!1);
+    }, [Y, o, D]),
         a.useEffect(() => {
-            H(j);
-        }, [j, H]));
+            J(j);
+        }, [j, J]));
     let ee = (function (e) {
             let { shouldShow: t, caretPosition: r, onExitComplete: n } = e,
                 { reducedMotion: o } = a.useContext(x.C),
@@ -116,22 +116,22 @@ function N(e) {
                 "animate-always",
             );
         })({
-            shouldShow: o && !q,
-            caretPosition: (0, h.g)(z),
+            shouldShow: o && !D,
+            caretPosition: (0, h.g)(q),
             onExitComplete: function () {
-                F(!1);
+                O(!1);
             },
         }),
         et = a.useMemo(() => {
             if ("edge" === N && null != w) {
-                let e = "top" === z || "bottom" === z,
-                    t = "left" === z || "right" === z;
+                let e = "top" === q || "bottom" === q,
+                    t = "left" === q || "right" === q;
                 if (e) {
                     if ("left" === w || "center" === w || "right" === w) return w;
                 } else if (t && ("top" === w || "center" === w || "bottom" === w)) return w;
             }
             return "center";
-        }, [N, w, z]),
+        }, [N, w, q]),
         er = a.useMemo(() => {
             if ("edge" !== N)
                 return (function () {
@@ -152,31 +152,31 @@ function N(e) {
                         default:
                             return 0;
                     }
-                })(L?.align ?? "center", z, W, K);
-        }, [N, L, z, W, K]),
-        en = a.useMemo(() => ({ position: z, caretConfig: L ?? { align: "center" } }), [z, L]);
+                })(L?.align ?? "center", q, W, K);
+        }, [N, L, q, W, K]),
+        en = a.useMemo(() => ({ position: q, caretConfig: L ?? { align: "center" } }), [q, L]);
     return (0, n.jsx)(f.$, {
         targetElementRef: r,
-        shouldShow: D && !q,
+        shouldShow: F && !D,
         onRequestClose: i,
-        position: z,
+        position: q,
         align: et,
         spacing: 14,
         offset: er,
         layerContext: void 0,
-        positionKey: null != er ? `${z}-${er}` : void 0,
+        positionKey: null != er ? `${q}-${er}` : void 0,
         popoutKey: void 0,
         fixed: !1,
         trackTargetPosition: P,
         autoInvert: !0,
-        nudgeAlignIntoViewport: "top" === z || "bottom" === z,
-        closeOnClickOutside: Z,
-        ignoreModalClicks: G,
+        nudgeAlignIntoViewport: "top" === q || "bottom" === q,
+        closeOnClickOutside: G,
+        ignoreModalClicks: Z,
         scrollBehavior: Q,
         renderPopout: function (e) {
             let { setPopoutRef: r, position: a, nudge: o, ...i } = e;
             return (
-                H(a),
+                J(a),
                 o !== T.current && ((T.current = o), A?.(o)),
                 ee((e, a) => {
                     if (!a) return null;

@@ -1,4 +1,4 @@
-n.d(t, { v: () => m });
+n.d(t, { v: () => T });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -8,21 +8,22 @@ var i = n(477900),
     d = n(844222),
     c = n(604121),
     u = n(116711),
-    _ = n(978495),
-    E = n(234978);
-function A(e) {
-    let { src: t } = e;
-    return (0, i.jsx)("img", { className: E.image, src: t, alt: "", draggable: !1 });
-}
+    _ = n(649050),
+    E = n(978495),
+    A = n(234978);
 function f(e) {
-    let { lottie: t, props: n } = e,
-        { reducedMotion: a } = r.useContext(d.C);
-    return (0, i.jsx)(c.a, { className: E.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
+    let { src: t } = e;
+    return (0, i.jsx)("img", { className: A.image, src: t, alt: "", draggable: !1 });
 }
 function h(e) {
+    let { lottie: t, props: n } = e,
+        { reducedMotion: a } = r.useContext(d.C);
+    return (0, i.jsx)(c.a, { className: A.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
+}
+function I(e) {
     let { rive: t, props: n } = e;
     return (0, i.jsx)(t, {
-        className: E.rive,
+        className: A.rive,
         withReducedMotion: "short-loop",
         autoplay: !0,
         fit: "contain",
@@ -30,13 +31,13 @@ function h(e) {
         ...n,
     });
 }
-function I(e) {
+function p(e) {
     let { ref: t, src: n, fallbackImageSrc: a, loop: s, loopAt: o = 0, playbackRate: c, isWindowFocused: u } = e,
         { reducedMotion: _ } = r.useContext(d.C),
-        f = r.useRef(null);
-    return (r.useImperativeHandle(t, () => f.current),
+        E = r.useRef(null);
+    return (r.useImperativeHandle(t, () => E.current),
     r.useEffect(() => {
-        let e = f.current;
+        let e = E.current;
         if (null != e)
             return (
                 null != c && (e.playbackRate = c),
@@ -51,13 +52,13 @@ function I(e) {
         }
     }, [s, o, c]),
     r.useEffect(() => {
-        null != f.current && (!_.enabled && u ? (0, l.yO)(f.current?.play()) : f.current?.pause());
+        null != E.current && (!_.enabled && u ? (0, l.yO)(E.current?.play()) : E.current?.pause());
     }, [u, _.enabled]),
     _.enabled && null != a)
-        ? (0, i.jsx)(A, { type: "image", src: a })
+        ? (0, i.jsx)(f, { type: "image", src: a })
         : (0, i.jsx)("video", {
-              className: E.video,
-              ref: f,
+              className: A.video,
+              ref: E,
               src: n,
               autoPlay: !_.enabled && u,
               muted: !0,
@@ -66,10 +67,10 @@ function I(e) {
               preload: "metadata",
           });
 }
-function p(e) {
+function m(e) {
     let { animation: t, fit: n = "pad", anchor: r, padColor: a, loop: s } = e;
     return (0, i.jsx)("div", {
-        className: E.animatedAsset,
+        className: A.animatedAsset,
         children: (0, i.jsx)(t, {
             width: "100%",
             height: "100%",
@@ -81,25 +82,37 @@ function p(e) {
         }),
     });
 }
-function m(e) {
-    var t;
-    let { aspectRatio: n, ...a } = e,
-        l = (0, u.G9)(),
-        d = (0, o.Rs)(),
-        c = l.isWindowFocused?.() ?? d;
-    if (null == a) return null;
-    let m = null == n && (0, _.qY)(a) ? (t = a.animation).asset.width / t.asset.height : void 0;
+function g(e) {
+    let { illustration: t, fit: n = "pad", size: r = 64 } = e;
+    return (0, _.Ak)(t)
+        ? (0, i.jsx)(t, { alt: "", ariaHidden: !0, size: r })
+        : (0, i.jsx)(t, {
+              alt: "",
+              ariaHidden: !0,
+              width: "100%",
+              height: "100%",
+              className: s()(A.illustration, "crop" === n ? A.illustrationCrop : A.illustrationPad),
+          });
+}
+function T(e) {
+    let { aspectRatio: t, ...n } = e,
+        a = (0, u.G9)(),
+        l = (0, o.Rs)(),
+        d = a.isWindowFocused?.() ?? l;
+    if (null == n) return null;
+    let c = null == t ? (0, E.OZ)(n) : void 0;
     return (0, i.jsx)("div", {
-        className: s()(E.container, null == m && E[`aspect-ratio-${n ?? "16/9"}`]),
-        style: null != m ? { aspectRatio: m } : void 0,
+        className: s()(A.container, null == c && A[`aspect-ratio-${t ?? "16/9"}`]),
+        style: null != c ? { aspectRatio: c } : void 0,
         children: (function () {
-            if ((0, _.wu)(a)) return (0, i.jsx)(A, { ...a });
-            if ((0, _.al)(a)) return (0, i.jsx)(f, { ...a });
-            if ((0, _.$P)(a)) return (0, i.jsx)(h, { ...a });
-            if ((0, _.cZ)(a)) return (0, i.jsx)(I, { ...a, isWindowFocused: c });
-            if ((0, _.qY)(a)) return (0, i.jsx)(p, { ...a });
-            else if ((0, _.Kh)(a))
-                return null == l.dynamicGraphicComponents
+            if ((0, E.wu)(n)) return (0, i.jsx)(f, { ...n });
+            if ((0, E.al)(n)) return (0, i.jsx)(h, { ...n });
+            if ((0, E.$P)(n)) return (0, i.jsx)(I, { ...n });
+            if ((0, E.cZ)(n)) return (0, i.jsx)(p, { ...n, isWindowFocused: d });
+            if ((0, E.qY)(n)) return (0, i.jsx)(m, { ...n });
+            else if ((0, E.rm)(n)) return (0, i.jsx)(g, { ...n });
+            else if ((0, E.Kh)(n))
+                return null == a.dynamicGraphicComponents
                     ? (console.warn("Dynamic graphic used but no dynamicGraphicComponents provided in ManaContext"),
                       null)
                     : (function (e) {
@@ -108,7 +121,7 @@ function m(e) {
                           return null == s
                               ? (console.warn("No component found for dynamic graphic:", t), null)
                               : (0, i.jsx)(r.Suspense, { fallback: null, children: (0, i.jsx)(s, { ...n }) });
-                      })({ component: a.component, props: a.props, componentMap: l.dynamicGraphicComponents });
+                      })({ component: n.component, props: n.props, componentMap: a.dynamicGraphicComponents });
             return null;
         })(),
     });
