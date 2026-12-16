@@ -5417,7 +5417,7 @@ function an(e, t) {
         return {
             status: "received" === l ? "saved" : l,
             presentation: "button",
-            needed: "open" !== l ? 0 : i > 0 ? i : n.fields.length,
+            needed: "open" === l ? i : 0,
             form: { kind: "keys", request: n },
         };
     }
