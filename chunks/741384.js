@@ -1983,7 +1983,7 @@ class eP extends l.G {
             { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => b },
             { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => y },
             { no: 32, name: "shop_coachmark", kind: "message", oneof: "properties", T: () => O.I },
-            { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => C.p },
+            { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => C.p2 },
             { no: 34, name: "collection_page_marketing_block", kind: "message", oneof: "properties", T: () => N },
             { no: 35, name: "game_exit_panel", kind: "message", oneof: "properties", T: () => T },
             { no: 36, name: "announcement_modal_video_led", kind: "message", oneof: "properties", T: () => p.R },
@@ -2264,7 +2264,7 @@ class eP extends l.G {
                 case 33:
                     a.properties = {
                         oneofKind: "nitroPerkCard",
-                        nitroPerkCard: C.p.internalBinaryRead(e, e.uint32(), n, a.properties.nitroPerkCard),
+                        nitroPerkCard: C.p2.internalBinaryRead(e, e.uint32(), n, a.properties.nitroPerkCard),
                     };
                     break;
                 case 34:
@@ -2493,7 +2493,7 @@ class eP extends l.G {
             "shopCoachmark" === e.properties.oneofKind &&
                 O.I.internalBinaryWrite(e.properties.shopCoachmark, t.tag(32, r.O0.LengthDelimited).fork(), n).join(),
             "nitroPerkCard" === e.properties.oneofKind &&
-                C.p.internalBinaryWrite(e.properties.nitroPerkCard, t.tag(33, r.O0.LengthDelimited).fork(), n).join(),
+                C.p2.internalBinaryWrite(e.properties.nitroPerkCard, t.tag(33, r.O0.LengthDelimited).fork(), n).join(),
             "collectionPageMarketingBlock" === e.properties.oneofKind &&
                 N.internalBinaryWrite(
                     e.properties.collectionPageMarketingBlock,

@@ -1423,7 +1423,7 @@ function tQ() {
             return (
                 (e = c.filter((e) => {
                     let { surface: t } = e;
-                    return "" !== t.header.trim() && t.placements.includes(tz.U.NITRO_HOME);
+                    return "" !== t.header.trim() && t.placements.includes(tz.Un.NITRO_HOME);
                 })),
                 (0, tW.sortBy)(e, (e) => {
                     let { surface: t } = e;
