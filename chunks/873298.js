@@ -3514,10 +3514,11 @@ class to extends v.G {
             { no: 2, name: "volume", kind: "scalar", T: 2 },
             { no: 3, name: "modified_at", kind: "scalar", T: 6 },
             { no: 4, name: "soundboard_muted", kind: "scalar", T: 8 },
+            { no: 5, name: "soundboard_muted_until_ms", kind: "scalar", T: 6 },
         ]);
     }
     create(e) {
-        let t = { muted: !1, volume: 0, modifiedAt: "0", soundboardMuted: !1 };
+        let t = { muted: !1, volume: 0, modifiedAt: "0", soundboardMuted: !1, soundboardMutedUntilMs: "0" };
         return (
             globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, b.x)(this, t, e),
@@ -3542,6 +3543,9 @@ class to extends v.G {
                 case 4:
                     r.soundboardMuted = e.bool();
                     break;
+                case 5:
+                    r.soundboardMutedUntilMs = e.fixed64().toString();
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -3556,7 +3560,8 @@ class to extends v.G {
         (!1 !== e.muted && t.tag(1, L.O0.Varint).bool(e.muted),
             0 !== e.volume && t.tag(2, L.O0.Bit32).float(e.volume),
             "0" !== e.modifiedAt && t.tag(3, L.O0.Bit64).fixed64(e.modifiedAt),
-            !1 !== e.soundboardMuted && t.tag(4, L.O0.Varint).bool(e.soundboardMuted));
+            !1 !== e.soundboardMuted && t.tag(4, L.O0.Varint).bool(e.soundboardMuted),
+            "0" !== e.soundboardMutedUntilMs && t.tag(5, L.O0.Bit64).fixed64(e.soundboardMutedUntilMs));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }

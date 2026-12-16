@@ -29,7 +29,13 @@ function T() {
                         s = String(Date.now()),
                         l = {};
                     for (let [e, t] of Object.entries(i.localMutes))
-                        l[e] = { muted: t, volume: g(n), modifiedAt: s, soundboardMuted: !1 };
+                        l[e] = {
+                            muted: t,
+                            volume: g(n),
+                            modifiedAt: s,
+                            soundboardMuted: !1,
+                            soundboardMutedUntilMs: "0",
+                        };
                     for (let [e, t] of Object.entries(i.localVolumes)) {
                         let i = l[e];
                         l[e] = { ...(i ?? { muted: !1, modifiedAt: s }), volume: (0, I.z)(t, n) };
