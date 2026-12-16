@@ -1,4 +1,4 @@
-n.d(t, { A: () => b });
+n.d(t, { A: () => I });
 var l = n(477900);
 n(582128);
 var i = n(503698),
@@ -25,8 +25,8 @@ var v = n(232198),
     E = n(652215),
     C = n(753070),
     j = n(146587),
-    I = n(890054);
-function b(e) {
+    b = n(890054);
+function I(e) {
     let { streamerId: t, guildId: n, idle: i } = e,
         r = (0, a.bG)([g.default], () => g.default.getUser(t) ?? null, [t]),
         s = (0, a.bG)([p.A], () => (null != n ? (p.A.getGuild(n)?.premiumTier ?? null) : null), [n]),
@@ -43,7 +43,7 @@ function y(e) {
     let { recipient: t, idle: i } = e,
         { analyticsLocations: a } = (0, d.Ay)(c.A.HD_STREAMING_CONTEXTUAL_UPSELL);
     return (0, l.jsx)("div", {
-        className: r()(I.x, { [I.N]: i }),
+        className: r()(b.x, { [b.N]: i }),
         children: (0, l.jsx)(o.$, {
             variant: "overlay-primary",
             size: "sm",

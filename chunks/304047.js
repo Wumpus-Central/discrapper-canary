@@ -28,7 +28,7 @@ n.d(
                 h = i.useRef(null),
                 x = i.useCallback(() => f(!0), []),
                 v = i.useCallback(() => f(!1), []),
-                I = C.intl.string(C.t["wg/30i"]);
+                b = C.intl.string(C.t["wg/30i"]);
             return (0, l.jsx)(c.Y, {
                 targetElementRef: h,
                 shouldShow: g,
@@ -47,7 +47,7 @@ n.d(
                     (0, l.jsx)("div", {
                         ref: h,
                         children: (0, l.jsx)(s.m, {
-                            text: I,
+                            text: b,
                             shouldShow: !g && void 0,
                             children: (0, l.jsx)("div", {
                                 className: a()(j.V7, { [j.kl]: o, [j.N7]: u }),
@@ -57,7 +57,7 @@ n.d(
                                     onClick: (e) => {
                                         (e.stopPropagation(), x());
                                     },
-                                    "aria-label": I,
+                                    "aria-label": b,
                                     icon: p.GiftIcon,
                                 }),
                             }),

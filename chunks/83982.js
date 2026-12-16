@@ -18,17 +18,17 @@ var l = n(477900),
     E = n(550946),
     C = n(697682),
     j = n(259264),
-    I = n(869146),
-    b = n(718734),
+    b = n(869146),
+    I = n(718734),
     S = n(854627),
     y = n(912630),
-    _ = n(530804),
-    N = n(46653),
+    N = n(530804),
+    _ = n(46653),
     w = n(24898),
-    R = n(531685),
-    k = n(562153),
-    T = n(51082),
-    D = n(566566),
+    k = n(531685),
+    R = n(562153),
+    D = n(51082),
+    T = n(566566),
     L = n(289552),
     M = n(652215),
     P = n(731854),
@@ -51,25 +51,25 @@ n.d(
                     fit: d,
                     onVideoResize: m,
                     blocked: y,
-                    ignored: _,
+                    ignored: N,
                     noVideoRender: L = !1,
                     pulseSpeakingIndicator: H = !1,
                     paused: U = !1,
                 } = e,
-                z = w.Ay.getVideoComponent(),
-                W = (0, s.bG)([N.default], () => N.default.getId()),
-                { user: $, streamId: K, speaking: B } = t,
-                Y = $.id === W,
-                Z = (0, T.Ay)(t),
-                X = (0, s.bG)([R.A], () => R.A.isFocused()),
-                Q = (0, s.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
+                W = w.Ay.getVideoComponent(),
+                z = (0, s.bG)([_.default], () => _.default.getId()),
+                { user: $, streamId: B, speaking: K } = t,
+                Y = $.id === z,
+                Z = (0, D.Ay)(t),
+                X = (0, s.bG)([k.A], () => k.A.isFocused()),
+                Q = (0, s.bG)([b.A], () => b.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
                 q = (0, s.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
                     $.id,
                     t.type,
                 ]),
                 J = (0, E.A)(n.guild_id, $.id),
-                ee = k.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${O.intl.string(O.t["pFO/Ph"])}` : ""),
-                et = B && (Q || X),
+                ee = R.Ay.getName(n.getGuildId(), n.id, $) + (J ? ` ${O.intl.string(O.t["pFO/Ph"])}` : ""),
+                et = K && (Q || X),
                 en = o < 124 ? F : V,
                 { avatarSrc: el, avatarDecorationSrc: ei } = (0, S.A)({
                     userId: $.id,
@@ -80,7 +80,7 @@ n.d(
                 er = (0, s.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
                 ea = (0, v.A)(P.x.DEFAULT, t.user.id),
                 es = (0, x.A)(t.user.id),
-                eo = (0, b.e)(n, "UserTile"),
+                eo = (0, I.e)(n, "UserTile"),
                 eu = { channel: n, selectedParticipant: er, user: $, isStageUnifiedCall: eo },
                 ec = i.useRef(eu);
             return (i.useEffect(() => {
@@ -90,9 +90,9 @@ n.d(
                 let { channel: e, selectedParticipant: t, user: n, isStageUnifiedCall: l } = ec.current;
                 !l && e.isGuildStageVoice() && !Z && t?.id === n.id && p.A.selectParticipant(e.id, null);
             }, [Z]),
-            r && !q && !L && Z && !u && null != z && w.Ay.supports(P.O5.VIDEO))
+            r && !q && !L && Z && !u && null != W && w.Ay.supports(P.O5.VIDEO))
                 ? null != ea && null == es
-                    ? (0, l.jsx)(D.A, { avError: ea, userId: t.id, width: o, selected: u })
+                    ? (0, l.jsx)(T.A, { avError: ea, userId: t.id, width: o, selected: u })
                     : (0, l.jsx)(
                           j.A,
                           {
@@ -100,17 +100,17 @@ n.d(
                               wrapperClassName: c !== A.N.CALL_TILE ? G.tN : void 0,
                               className: G.Qs,
                               mirror: Y,
-                              streamId: K,
-                              videoComponent: z,
+                              streamId: B,
+                              videoComponent: W,
                               fit: d,
-                              videoSpinnerContext: $.id === W ? g.u.SELF_VIDEO : g.u.REMOTE_VIDEO,
+                              videoSpinnerContext: $.id === z ? g.u.SELF_VIDEO : g.u.REMOTE_VIDEO,
                               paused: U,
                               userId: $.id,
                           },
-                          K,
+                          B,
                       )
                 : (0, l.jsx)("div", {
-                      className: a()(G.Qs, { [G.Kx]: y || _ }),
+                      className: a()(G.Qs, { [G.Kx]: y || N }),
                       children: (0, l.jsx)(C.A, {
                           "aria-label": ee,
                           avatarDecoration: ei,
@@ -118,7 +118,7 @@ n.d(
                           guildId: n.guild_id,
                           pulseSpeakingIndicator: H,
                           size: en,
-                          speaking: B,
+                          speaking: K,
                           src: el,
                           userId: $.id,
                       }),
@@ -126,9 +126,9 @@ n.d(
         },
         s: function (e) {
             let { channelId: t, participant: n } = e,
-                i = (0, _.uy)(t, n.id),
-                r = (0, _.b0)(t, n.id),
-                o = (0, s.bG)([N.default], () => N.default.getId()),
+                i = (0, N.uy)(t, n.id),
+                r = (0, N.b0)(t, n.id),
+                o = (0, s.bG)([_.default], () => _.default.getId()),
                 p = (0, s.bG)([y.A], () => y.A.videoBackgroundUnavailable);
             return r
                 ? (0, l.jsx)(u.m, {

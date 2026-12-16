@@ -53,26 +53,26 @@ let p = { x: 0, y: 0 },
             [A, x] = i.useState(!1),
             [v, E] = i.useState(!1),
             [C, j] = i.useState(!1),
-            [I, b] = i.useState(16 / 9),
+            [b, I] = i.useState(16 / 9),
             [S, y] = i.useState({ x: 0, y: 0 }),
-            _ = i.useRef(null),
-            N = i.useRef(null);
+            N = i.useRef(null),
+            _ = i.useRef(null);
         (0, s.l0)(() => {
-            N.current?.stop();
+            _.current?.stop();
         });
         let w = i.useCallback(
                 (e, t) => {
-                    if (null == _.current) return p;
+                    if (null == N.current) return p;
                     let n = t ?? c,
-                        l = _.current.clientWidth,
-                        i = _.current.clientHeight,
+                        l = N.current.clientWidth,
+                        i = N.current.clientHeight,
                         a = (l * (n - 1)) / 2,
                         s = (i * (n - 1)) / 2;
                     return { x: (0, r.clamp)(e.x, -a, a), y: (0, r.clamp)(e.y, -s, s) };
                 },
                 [c],
             ),
-            R = i.useCallback(
+            k = i.useCallback(
                 (e, l, i) => {
                     let s = (0, r.clamp)(e, n, o);
                     if (null == l || s === c) return;
@@ -81,14 +81,14 @@ let p = { x: 0, y: 0 },
                     (y((e) => w({ x: (e.x - l.x) * u + l.x, y: (e.y - l.y) * u + l.y }, s)),
                         d(s),
                         f(s, i, t),
-                        null == N.current && (N.current = new a.Ep()),
-                        N.current.start(2e3, () => {
+                        null == _.current && (_.current = new a.Ep()),
+                        _.current.start(2e3, () => {
                             h(!1);
                         }));
                 },
                 [w, o, n, t, c],
             ),
-            k = i.useMemo(
+            R = i.useMemo(
                 () => ({
                     enabled: !0,
                     zoomLevel: c,
@@ -103,17 +103,17 @@ let p = { x: 0, y: 0 },
                     setIsWheeling: E,
                     isSlidering: C,
                     setIsSlidering: j,
-                    videoAspectRatio: I,
-                    setVideoAspectRatio: b,
-                    doZoom: R,
+                    videoAspectRatio: b,
+                    setVideoAspectRatio: I,
+                    doZoom: k,
                     panOffset: S,
                     setPanOffset: y,
-                    wrapperRef: _,
+                    wrapperRef: N,
                     clampPanOffset: w,
                 }),
-                [w, R, A, C, v, m, o, n, S, I, c],
+                [w, k, A, C, v, m, o, n, S, b, c],
             );
-        return (0, l.jsx)(g.Provider, { value: k, children: u });
+        return (0, l.jsx)(g.Provider, { value: R, children: u });
     });
 n.d(
     t,

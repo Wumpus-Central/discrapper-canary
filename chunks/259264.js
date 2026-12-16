@@ -27,23 +27,23 @@ let v = r.memo(function (e) {
             paused: E = !1,
             hidden: C = !1,
             children: j,
-            onVideoElement: I,
-            streamPreviewURL: b,
+            onVideoElement: b,
+            streamPreviewURL: I,
             videoSpinnerContext: S,
             userId: y,
-            streamKey: _,
-            emptyPreviewAspectRatio: N = "16 / 9",
+            streamKey: N,
+            emptyPreviewAspectRatio: _ = "16 / 9",
         } = e,
-        [w, R] = r.useState(!0),
-        [k, T] = r.useState(null),
-        D = r.useCallback(
+        [w, k] = r.useState(!0),
+        [R, D] = r.useState(null),
+        T = r.useCallback(
             (e) => {
-                ("cover-landscape" === x && T((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
+                ("cover-landscape" === x && D((t) => (t?.width === e.width && t?.height === e.height ? t : e)), n?.(e));
             },
             [x, n],
         ),
         L = x;
-    ("cover-landscape" === x && ((L = "cover"), null != k && k.width < k.height && (L = "contain")),
+    ("cover-landscape" === x && ((L = "cover"), null != R && R.width < R.height && (L = "contain")),
         (function (e) {
             let { location: t, videoSpinnerContext: n, userId: l, streamId: i, loading: a, paused: s = !1 } = e,
                 [o] = r.useState(() => new d.M(t));
@@ -74,9 +74,9 @@ let v = r.memo(function (e) {
                     }, [n, p]),
                 }
             );
-        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: S, streamKey: _, paused: E }),
+        })({ streamId: t, userId: y, loading: w, videoSpinnerContext: S, streamKey: N, paused: E }),
         P = r.useCallback(() => {
-            (R(!1), M());
+            (k(!1), M());
         }, [M]);
     return (0, i.jsxs)("div", {
         hidden: C,
@@ -86,9 +86,9 @@ let v = r.memo(function (e) {
                 (0, i.jsx)(a, {
                     className: s()(A.video, (0, h.t)(A, "video", L), { [A.mirror]: v }, p),
                     streamId: t,
-                    onResize: D,
+                    onResize: T,
                     onReady: P,
-                    onVideoElement: I,
+                    onVideoElement: b,
                     paused: E,
                 }),
             j,
@@ -100,11 +100,11 @@ let v = r.memo(function (e) {
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
-                                  null != b
-                                      ? (0, i.jsx)("img", { src: b, alt: "", className: A.previewImage })
+                                  null != I
+                                      ? (0, i.jsx)("img", { src: I, alt: "", className: A.previewImage })
                                       : (0, i.jsx)("div", {
                                             className: A.emptyPreviewWrapper,
-                                            style: { aspectRatio: N },
+                                            style: { aspectRatio: _ },
                                             children: (0, i.jsx)("div", { className: A.emptyPreview }),
                                         }),
                                   (0, i.jsx)(o.y, { className: A.spinner }),
