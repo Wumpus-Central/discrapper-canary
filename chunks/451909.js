@@ -1,4 +1,4 @@
-n(321073);
+(n(321073), n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162));
 var i = n(435558),
     r = n.n(i),
     a = n(478676),
@@ -33,76 +33,92 @@ var i = n(435558),
 n(827669);
 var U = n(307731),
     w = n(146587);
-function G(e, t, n, i) {
+let G = new WeakMap(),
+    x = new WeakMap();
+function k(e, t, n, i) {
+    let r;
     if (t[0] !== e) return;
-    let r = t.substring(e.length);
-    return n
-        .sortBy((e) => {
-            let { text: t } = e;
-            return -t.length;
-        })
-        .filter((e) => {
-            let { text: n } = e;
-            return 1 === t.toLowerCase().indexOf(n.toLowerCase());
-        })
-        .sortBy((e) => {
-            let { text: t } = e;
-            return +(t !== r);
-        })
-        .map((t) => {
-            let { id: n, text: r } = t;
-            return [e + r, n, i];
-        })
-        .first();
+    let a = t.substring(e.length),
+        s = (function (e) {
+            let t = G.get(e);
+            if (null != t) return t;
+            let n = { children: new Map(), entries: [] };
+            return (
+                e.forEach((e) => {
+                    let t = n;
+                    for (let n of e.text.toLowerCase()) {
+                        let e = t.children.get(n);
+                        (null == e && ((e = { children: new Map(), entries: [] }), t.children.set(n, e)), (t = e));
+                    }
+                    t.entries.push(e);
+                }),
+                G.set(e, n),
+                n
+            );
+        })(n);
+    for (let e of a.toLowerCase()) {
+        if (null == (s = s.children.get(e))) break;
+        for (let e of s.entries)
+            (null == r || (e.text === a && r.text !== a) || (r.text !== a && e.text.length > r.text.length)) && (r = e);
+    }
+    return null != r ? [e + r.text, r.id, i] : void 0;
 }
-function x(e) {
+function F(e) {
     return { order: e.order, match: e.match, parse: (t) => ({ type: e.type, content: t[0] }) };
 }
-function k(e) {
+function B(e) {
     return { match: s().anyScopeRegex(e), parse: (e) => ({ type: "text", content: e[0] }) };
 }
-let F = E.Ay.RULES,
-    B = A.Ay,
-    V = /^<@!?(\d+)>/,
-    H = /^<@&(\d+)>/,
-    j = /^<#(\d+)>/,
-    W = /^<a?:(\w+):(\d+)>/,
-    Y = /(@everyone|@here|@Clyde)\b/,
-    K = /^[^\s]+@[^\s]+\.[^\s.]+/,
-    $ = {
-        link: x(s().defaultRules.link),
-        autolink: x(s().defaultRules.autolink),
-        url: x(s().defaultRules.url),
-        inlineCode: x(F.inlineCode),
-        codeBlock: x(F.codeBlock),
-        rawUserMention: k(V),
-        rawRoleMention: k(H),
-        rawChannelMention: k(j),
-        rawEmoji: k(W),
+let V = E.Ay.RULES,
+    H = A.Ay,
+    j = /^<@!?(\d+)>/,
+    W = /^<@&(\d+)>/,
+    Y = /^<#(\d+)>/,
+    K = /^<a?:(\w+):(\d+)>/,
+    $ = /(@everyone|@here|@Clyde)\b/,
+    z = {
+        link: F(s().defaultRules.link),
+        autolink: F(s().defaultRules.autolink),
+        url: F(s().defaultRules.url),
+        inlineCode: F(V.inlineCode),
+        codeBlock: F(V.codeBlock),
+        rawUserMention: B(j),
+        rawRoleMention: B(W),
+        rawChannelMention: B(Y),
+        rawEmoji: B(K),
         mention: {
             match(e, t, n) {
+                if ("@" !== e[0] && "$" !== e[0]) return null;
                 let i = n.split(" ").pop() + e,
                     r = n[n.length - 1];
-                if ((null == r || !d._j.has(r)) && K.test(i)) return null;
-                let a = G("$", e, t.games, "gameMention");
                 if (
-                    null != a ||
-                    null != (a = G("@", e, t.users, "mention")) ||
-                    null != (a = G("@", e, t.mentionableRoles, "roleMention"))
-                )
-                    return a;
-                if (
-                    null ==
-                    (a = G(
-                        "@",
-                        e,
-                        t.users.map((e) => ({ ...e, text: e.text.split("#")[0] })),
-                        "mention",
-                    ))
+                    (null == r || !d._j.has(r)) &&
+                    (function (e) {
+                        let t = e.search(/\s/),
+                            n = -1 === t ? e : e.slice(0, t),
+                            i = n.indexOf("@", 1);
+                        if (-1 === i) return !1;
+                        let r = /\.[^.]/g;
+                        return ((r.lastIndex = i + 2), r.test(n));
+                    })(i)
                 )
                     return null;
-                let s = Y.exec(e);
-                if (null != s && a[0].length <= s[0].length) return null;
+                let a = k("$", e, t.games, "gameMention");
+                if (null != a) return a;
+                if ("@" !== e[0]) return null;
+                if (
+                    null != (a = k("@", e, t.users, "mention")) ||
+                    null != (a = k("@", e, t.mentionableRoles, "roleMention"))
+                )
+                    return a;
+                let s = x.get(t.users);
+                if (
+                    (null == s && ((s = t.users.map((e) => ({ ...e, text: e.text.split("#")[0] }))), x.set(t.users, s)),
+                    null == (a = k("@", e, s, "mention")))
+                )
+                    return null;
+                let l = $.exec(e);
+                if (null != l && a[0].length <= l[0].length) return null;
                 if ("" === n) {
                     let t = h.U1.exec(e);
                     if (null != t && a[0].length <= t[0].length) return null;
@@ -120,7 +136,7 @@ let F = E.Ay.RULES,
             match: (e, t) =>
                 (function (e, t) {
                     if ("#" !== e[0]) return;
-                    if ('"' !== e[1]) return G("#", e, t, "channel");
+                    if ('"' !== e[1]) return k("#", e, t, "channel");
                     let n = 2;
                     for (; n < e.length; n++) {
                         if ("\\" === e[n]) {
@@ -130,21 +146,12 @@ let F = E.Ay.RULES,
                         if ('"' === e[n]) break;
                     }
                     let i = e.substring(0, n + 1),
-                        r = (0, o.LG)(e.substring(2, n));
-                    return t
-                        .sortBy((e) => {
-                            let { text: t } = e;
-                            return -t.length;
-                        })
-                        .filter((e) => {
+                        r = (0, o.LG)(e.substring(2, n)),
+                        a = t.find((e) => {
                             let { text: t } = e;
                             return r === t;
-                        })
-                        .map((e) => {
-                            let { id: t } = e;
-                            return [i, t, "channel"];
-                        })
-                        .first();
+                        });
+                    return null != a ? [i, a.id, "channel"] : void 0;
                 })(e, t.channels) ?? null,
             parse: (e) => ({ type: "text", content: `<#${e[1]}>` }),
         },
@@ -159,7 +166,7 @@ let F = E.Ay.RULES,
             parse: (e) => ({ type: "emoticon", content: u.Ay.convertShortcutToName(e[1]), isShortcut: !0 }),
         },
         emoji: {
-            order: F.emoji.order,
+            order: V.emoji.order,
             match: (e) => u.Ay.EMOJI_NAME_RE.exec(e),
             parse(e, t, n) {
                 let [i, r] = e,
@@ -190,20 +197,20 @@ let F = E.Ay.RULES,
             },
         },
         text: {
-            ...B,
+            ...H,
             match: (e, t) =>
                 "string" == typeof t.textExclusions && "" !== t.textExclusions
                     ? (0, A.VC)(t.textExclusions).exec(e)
-                    : null != B.match
-                      ? B.match(e, t, "")
+                    : null != H.match
+                      ? H.match(e, t, "")
                       : null,
         },
     },
-    z = {
-        inlineCode: x(F.inlineCode),
-        codeBlock: x(F.codeBlock),
+    X = {
+        inlineCode: F(V.inlineCode),
+        codeBlock: F(V.codeBlock),
         mention: {
-            match: s().anyScopeRegex(V),
+            match: s().anyScopeRegex(j),
             parse(e, t, n) {
                 let { isNotification: i, guild: a, channelId: s } = n,
                     l = y.default.getUser(e[1]);
@@ -227,7 +234,7 @@ let F = E.Ay.RULES,
             },
         },
         roleMention: {
-            match: s().anyScopeRegex(H),
+            match: s().anyScopeRegex(W),
             parse(e, t, n) {
                 let { guild: i } = n;
                 if (null != i) {
@@ -238,14 +245,14 @@ let F = E.Ay.RULES,
             },
         },
         channel: {
-            match: s().anyScopeRegex(j),
+            match: s().anyScopeRegex(Y),
             parse(e) {
                 let t = m.A.getChannel(e[1]);
                 return { content: null == t ? e[0] : (0, o.m1)(t, y.default, O.A, !0, !0) };
             },
         },
         emoji: {
-            match: s().anyScopeRegex(W),
+            match: s().anyScopeRegex(K),
             parse(e, t, n) {
                 let [i, r, a] = e,
                     { guild: s } = n,
@@ -275,23 +282,30 @@ let F = E.Ay.RULES,
         },
         staticRouteLink: { match: s().anyScopeRegex(M.P0V), parse: (e) => ({ content: `<id:${e[1]}>` }) },
         timestamp: {
-            ...F.timestamp,
+            ...V.timestamp,
             parse() {
                 for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                let i = F.timestamp.parse(...t);
+                let i = V.timestamp.parse(...t);
                 return "text" === i.type ? { content: i.content } : { content: i.formatted };
             },
         },
-        text: { ...B },
+        text: { ...H },
     };
-[$, z].forEach((e) => {
+[z, X].forEach((e) => {
     Object.keys(e).forEach((t, n) => {
         e[t].order = n;
     });
 });
-let X = s().parserFor($),
-    q = /(?:<a?:\w+:(\d+)>)|:(?:([^\s:]+?)(?:::skin-tone-\d)?:)/g;
-function Q(e, t, n, i) {
+let q = s().parserFor(z);
+s().parserFor(
+    r().mapValues(z, (e, t) => ({
+        ...e,
+        match: "text" === t ? (e, t) => t.matchText(e) : e.match,
+        parse: (t, n, i) => ({ ...e.parse(t, n, i), source: t[0] }),
+    })),
+);
+let Q = /(?:<a?:\w+:(\d+)>)|:(?:([^\s:]+?)(?:::skin-tone-\d)?:)/g;
+function J(e, t, n, i) {
     let r = "",
         a = [];
     return (
@@ -302,7 +316,7 @@ function Q(e, t, n, i) {
             ) {
                 let n,
                     r = u.Ay.translateSurrogatesToInlineEmoji(e.content);
-                for (; null !== (n = q.exec(r));) {
+                for (; null !== (n = Q.exec(r));) {
                     let r;
                     (null != n[1] && "" !== n[1]
                         ? t.emojiContext && (r = t.emojiContext.getById(n[1]))
@@ -327,7 +341,7 @@ function Q(e, t, n, i) {
                         r += n(e.content);
                 }
             else if (e.content.constructor === Array) {
-                let { content: s, emoji: l } = Q(e.content, t, n, i);
+                let { content: s, emoji: l } = J(e.content, t, n, i);
                 for (let e of l) a.push({ position: r.length + e.position, length: e.length, id: e.id });
                 r += s;
             } else console.warn("Unknown message item type: ", e);
@@ -335,7 +349,7 @@ function Q(e, t, n, i) {
         { content: r, emoji: a }
     );
 }
-function J(e, t) {
+function Z(e, t) {
     let n,
         i = e?.getGuildId(),
         a = null != i ? N.A.getGuild(i) : null,
@@ -411,18 +425,18 @@ function J(e, t) {
         isNotification: !1,
     };
 }
-function Z(e) {
+function ee(e) {
     return e;
 }
-function ee(e, t, n) {
+function et(e, t, n) {
     let i = m.A.getChannel(t),
         a = null != i ? i.getGuildId() : null,
         l = null != a ? N.A.getGuild(a) : null,
-        o = n ? z : r().omit(z, ["spoiler", "timestamp", "unicodeEmoji"]),
-        d = n ? Z : u.Ay.translateSurrogatesToInlineEmoji,
+        o = n ? X : r().omit(X, ["spoiler", "timestamp", "unicodeEmoji"]),
+        d = n ? ee : u.Ay.translateSurrogatesToInlineEmoji,
         c = s().parserFor(o),
         _ = { inline: !0, guild: l, channelId: t, isNotification: n };
-    return Q(c(e, _), _, d);
+    return J(c(e, _), _, d);
 }
 n.d(
     t,
@@ -433,7 +447,7 @@ n.d(
                 var n, i;
                 let r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : void 0,
                     a = arguments.length > 3 ? arguments[3] : void 0,
-                    s = r ?? J(e, a),
+                    s = r ?? Z(e, a),
                     l = { content: t, tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] };
                 return (
                     (n = l.content),
@@ -442,13 +456,13 @@ n.d(
                             ? l.invalidEmojis.push(t)
                             : n || l.validNonShortcutEmojis.push(t);
                     }),
-                    (l.content = Q(X(n, s), s, u.Ay.translateInlineEmojiToSurrogates, i).content),
+                    (l.content = J(q(n, s), s, u.Ay.translateInlineEmojiToSurrogates, i).content),
                     l
                 );
             },
-            parsePreprocessor: (e, t) => X(t, J(e)),
-            unparse: (e, t, n) => ee(e, t, n).content,
-            unparseWithMeta: ee,
+            parsePreprocessor: (e, t) => q(t, Z(e)),
+            unparse: (e, t, n) => et(e, t, n).content,
+            unparseWithMeta: et,
         },
     },
 );

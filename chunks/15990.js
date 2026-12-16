@@ -33,8 +33,8 @@ var j = n(826745),
     R = n(442433),
     O = n(721768),
     P = n(555424),
-    L = n(723702),
-    w = n(677134),
+    w = n(723702),
+    L = n(677134),
     D = n(652215),
     M = n(650583);
 let U = /(\t|\s)/;
@@ -235,12 +235,12 @@ class V extends i.PureComponent {
         this.props.maybeShowAutocomplete();
     };
     handleContextMenu = (e) => {
-        L.isPlatformEmbedded &&
+        w.isPlatformEmbedded &&
             (0, R.L3)(
                 e,
                 async () => {
                     let { default: e } = await Promise.all([n.e(431917), n.e(342312)]).then(n.bind(n, 216603));
-                    return (t) => (0, l.jsx)(e, { ...t, text: (0, w.u)() });
+                    return (t) => (0, l.jsx)(e, { ...t, text: (0, L.u)() });
                 },
                 { align: "bottom", enableSpellCheck: !0 },
             );
@@ -330,7 +330,7 @@ var es = n(203982),
     ec = n(323350),
     ed = n(35277),
     eh = n(339200),
-    ef = n(741441);
+    ef = n(305890);
 let em = [];
 var ep = n(702483),
     eg = n(490682),
@@ -367,8 +367,8 @@ function eR(e) {
 }
 var eO = n(870748),
     eP = n(855986),
-    eL = n(31717);
-let ew = (e) => {
+    ew = n(31717);
+let eL = (e) => {
     let t,
         { channelId: n, element: r, attributes: a, children: o } = e,
         u = (0, $.f7)(),
@@ -382,7 +382,7 @@ let ew = (e) => {
             }),
             [n, r.optionName],
         ),
-        g = (0, eP.bG)([S.A], () => S.A.getUpload(n, r.optionName, eL.C.SlashCommand), [n, r.optionName]),
+        g = (0, eP.bG)([S.A], () => S.A.getUpload(n, r.optionName, ew.C.SlashCommand), [n, r.optionName]),
         x = s()(H.S0, H.xP, { [H.t$]: c && u, [H.$2]: (!c || !u) && p }),
         E = i.useCallback(() => {
             eh.VW.isVoid(d, r) || ed.b.selectCommandOption(d, r.optionName, !0);
@@ -481,8 +481,8 @@ function eV(e) {
             onFocus: j,
             onBlur: R,
             onKeyDown: O,
-            onKeyUp: L,
-            onTab: w,
+            onKeyUp: w,
+            onTab: L,
             onEnter: U,
             onSpace: V,
             onSubmit: Z,
@@ -495,7 +495,7 @@ function eV(e) {
             disableAutoFocus: eA,
             disableEnterToSubmit: e_,
             allowNewLines: eP,
-            highlightOverflowAfter: eL,
+            highlightOverflowAfter: ew,
             "aria-owns": eV,
             "aria-expanded": eW,
             "aria-haspopup": eF,
@@ -869,8 +869,8 @@ function eV(e) {
             channel: g,
             disableEnterToSubmit: e_,
             onKeyDown: O,
-            onKeyUp: L,
-            onTab: w,
+            onKeyUp: w,
+            onTab: L,
             onEnter: U,
             onSpace: V,
             allowNewLines: eP,
@@ -929,14 +929,14 @@ function eV(e) {
                 let [, t] = e;
                 if (null == t) return [];
                 0 === t.length &&
-                    (null == e5.composition || null == eL) &&
+                    (null == e5.composition || null == ew) &&
                     (ti.current =
                         (function (e, t, n) {
                             let [, l] = t;
                             if (null == n || 0 !== l.length) return em;
                             let i = (0, ef.W)(e, n);
                             return null == i ? em : [{ ...i, characterLimitOverflow: !0 }];
-                        })(e5, e, eL)[0]?.anchor ?? null);
+                        })(e5, e, ew)[0]?.anchor ?? null);
                 let n = ti.current,
                     l =
                         0 === t.length && null != n && n.offset >= 0 && eh.Ot.isValid(e5, { anchor: n, focus: n })
@@ -976,7 +976,7 @@ function eV(e) {
                     ...l,
                 ];
             },
-            [e5, g, tn, tl, eL],
+            [e5, g, tn, tl, ew],
         ),
         ts = i.useCallback(
             (e) => {
@@ -1004,7 +1004,7 @@ function eV(e) {
                             }
                             return (0, l.jsx)("div", { className: H.uB, ...i, ...c, children: r });
                         case "applicationCommandOption":
-                            return (0, l.jsx)(ew, { attributes: i, channelId: n, element: s, children: r });
+                            return (0, l.jsx)(eL, { attributes: i, channelId: n, element: s, children: r });
                         default:
                             return null;
                     }
@@ -1107,7 +1107,7 @@ function eV(e) {
                         onPaste: e7,
                         onKeyDown: e6,
                         onKeyUp: e4,
-                        onCompositionEnd: null != eL ? tu : void 0,
+                        onCompositionEnd: null != ew ? tu : void 0,
                         decorate: tr,
                         renderExtraElement: ts,
                         renderExtraLeaf: ta,
