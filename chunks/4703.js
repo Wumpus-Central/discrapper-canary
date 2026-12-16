@@ -21,8 +21,8 @@ var i = n(477900),
     _ = n(650583),
     j = n(146587),
     C = n(683829);
-let N = (0, I.Ld)(),
-    S = d.A.convert.fromCodePoint("1f44f"),
+let S = (0, I.Ld)(),
+    N = d.A.convert.fromCodePoint("1f44f"),
     v = (0, x.xI)(m.A.EMOJI_PICKER_CONSTANTS_DIVERSITY_EMOJI_SIZE);
 function b(e) {
     switch (d.A.convert.toCodePoint(e)) {
@@ -43,7 +43,7 @@ function b(e) {
 let R = (e) => {
     let { fade: t, surrogate: n, onClick: l, delay: s, index: r } = e,
         o = (0, u.rm)(`item-${r}`),
-        a = y.Ay.getURL(S + n),
+        a = y.Ay.getURL(N + n),
         d = (0, f.z)({ opacity: 1, from: { opacity: +!t }, delay: s }, "animate-always");
     return (0, i.jsx)(h.D, {
         ...o,
@@ -97,7 +97,7 @@ n.d(
     {
         A: function (e) {
             let { searchBarRef: t, selectedSurrogate: n, className: s } = e,
-                o = y.Ay.getURL(S + n),
+                o = y.Ay.getURL(N + n),
                 [a, c] = l.useState(!1),
                 u = (0, E.A)(null, () => c(!1)),
                 d = l.useRef(null);
@@ -114,7 +114,7 @@ n.d(
                         "aria-label": j.intl.formatToPlainString(j.t["2SfnMp"], { skinTone: b(n) }),
                         "aria-haspopup": !0,
                         "aria-expanded": a,
-                        "aria-controls": N,
+                        "aria-controls": S,
                         tabIndex: a ? -1 : 0,
                         children: (0, i.jsx)("div", { className: C.g4, style: { backgroundImage: `url("${o}")` } }),
                     }),
@@ -126,7 +126,7 @@ n.d(
                                       : "Tab" === e.key && c(!1);
                               },
                               children: (0, i.jsx)(O, {
-                                  id: N,
+                                  id: S,
                                   selectedSurrogate: n,
                                   onClick: function (e) {
                                       ((0, g.dK)(e, "picker_header"), c(!1), t.current?.focus());

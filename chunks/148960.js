@@ -21,8 +21,8 @@ var i = n(477900),
     _ = n(531685),
     j = n(486020),
     C = n(690521),
-    N = n(400041),
-    S = n(974504),
+    S = n(400041),
+    N = n(974504),
     v = n(377912),
     b = n(750506),
     R = n(865703),
@@ -41,14 +41,14 @@ function L(e) {
         A = o && d && !u,
         [x, _] = l.useState(A);
     x !== A && (_(A), A || (E(null), I(!1)));
-    let { id: j, name: N, animated: S } = (0, T.jq)(t);
+    let { id: j, name: S, animated: N } = (0, T.jq)(t);
     (l.useEffect(() => {
         if (!A) return;
         let e = !0;
         return (
             !(async function () {
                 try {
-                    let t = await (0, C.D_)({ id: j, name: N });
+                    let t = await (0, C.D_)({ id: j, name: S });
                     e && Array.isArray(t) && t.length > 0 && h(t[0]);
                 } catch {
                     return;
@@ -58,7 +58,7 @@ function L(e) {
                 e = !1;
             }
         );
-    }, [A, j, N]),
+    }, [A, j, S]),
         l.useEffect(() => {
             if (!A || null == f) return;
             let e = setTimeout(() => {
@@ -66,15 +66,15 @@ function L(e) {
                 null == e ||
                     E({
                         effect: {
-                            ...(0, O.e)({ id: j, name: N, animated: S }, f, n, { emojiSize: R.x.LARGE, messageId: r }),
-                            cacheKey: `expression-picker-preview:${n}:${r}:${j ?? N}:${f}`,
+                            ...(0, O.e)({ id: j, name: S, animated: N }, f, n, { emojiSize: R.x.LARGE, messageId: r }),
+                            cacheKey: `expression-picker-preview:${n}:${r}:${j ?? S}:${f}`,
                         },
                         left: e.left + e.width / 2 - 20,
                         top: e.top + e.height / 2 - 40 - w / 2,
                     });
             }, 200);
             return () => clearTimeout(e);
-        }, [A, f, j, N, S, n, r]),
+        }, [A, f, j, S, N, n, r]),
         l.useEffect(() => {
             if (null == g || p) return;
             let e = setTimeout(() => E(null), 1500);
@@ -208,13 +208,13 @@ let H = l.memo(function (e) {
     let Z = (0, P.A)(T?.type === m.bm.EMOJI ? T.emoji : null);
     if (null == t) return null;
     let X = J(t, { allowAnimatedEmoji: V, sectionsExpandedFromThreeRows: B, theme: A.A.theme }),
-        q = null != w ? (0, i.jsx)(N.A, { guild: w, size: 32, shouldAnimate: !H && G }) : null,
+        q = null != w ? (0, i.jsx)(S.A, { guild: w, size: 32, shouldAnimate: !H && G }) : null,
         Y =
             "EXPAND_OR_COLLAPSE_EMOJI" === t.type
                 ? D.intl.string(B.has(t.guildId) ? D.t["/K2RDH"] : D.t.NZI2Zk)
                 : (0, C.N)(t),
         Q = K({ inspectedEmoji: t, channel: j, guildId: o, intention: a, guild: w, pack: U });
-    return (0, i.jsx)(S.A, {
+    return (0, i.jsx)(N.A, {
         isClosing: k,
         className: n,
         graphicPrimary:

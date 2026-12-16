@@ -21,8 +21,8 @@ var i = n(477900),
     _ = n(474090),
     j = n(186280),
     C = n(156880),
-    N = n(956396),
-    S = n(118057),
+    S = n(956396),
+    N = n(118057),
     v = n(834730),
     b = n(847374),
     R = n(320448),
@@ -55,10 +55,10 @@ let F = l.memo(function (e) {
         j = l.useMemo(() => [_.length], [_.length]),
         C = (0, P.GV)(),
         {
-            getContainerProps: N,
+            getContainerProps: S,
             getItemProps: F,
             getRowProps: K,
-        } = (0, S.A)({
+        } = (0, N.A)({
             navId: C,
             columnCounts: j,
             onSelect: (e, n, i) => {
@@ -66,7 +66,7 @@ let F = l.memo(function (e) {
                 null != l && t.available && g(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
-        J = N(),
+        J = S(),
         H = (function (e) {
             let [t, n] = l.useState(null),
                 [i, s] = l.useState({ before: !1, after: !1 }),
@@ -208,12 +208,12 @@ let F = l.memo(function (e) {
 var K = n(682901),
     J = n(429800);
 function H(e) {
-    let { onBack: t, onSelectEmoji: n, listClassName: s, headerClassName: S } = e,
+    let { onBack: t, onSelectEmoji: n, listClassName: s, headerClassName: N } = e,
         v = U.intl.string(D.default.Nwj3fK),
         b = l.useRef(null),
         R = l.useRef(null),
         O = (0, I.RQ)((e) => e.showSelectedEmojiPackId),
-        T = (0, o.bG)([N.A], () => N.A.getPacks()),
+        T = (0, o.bG)([S.A], () => S.A.getPacks()),
         k = null != O && T.some((e) => e.id === O),
         w = (0, o.bG)([x.default], () => x.default.getCurrentUser()),
         L = (0, _.ki)(w, K.PremiumTypes.TIER_2),
@@ -239,7 +239,7 @@ function H(e) {
         children: [
             (0, i.jsx)("div", { "aria-hidden": !0, className: J.Tp }),
             (0, i.jsx)("div", {
-                className: r()(J.wx, S),
+                className: r()(J.wx, N),
                 children: (0, i.jsxs)(a.B, {
                     align: "center",
                     direction: "horizontal",

@@ -20,8 +20,8 @@ var i = n(477900),
     _ = n(682901),
     j = n(146587),
     C = n(506150);
-let N = "premiumRetentionEmojiPickerNotice",
-    S = a.w.get(N);
+let S = "premiumRetentionEmojiPickerNotice",
+    N = a.w.get(S);
 n.d(
     t,
     {},
@@ -42,7 +42,7 @@ n.d(
                 return null;
             let O = b.status === x.Dmq.PAST_DUE ? (0, A.ji)(b).expiresDate : r()(b.currentPeriodStart).add(30),
                 T = `${b.id}:${O.toISOString()}`;
-            if (S === T) return null;
+            if (N === T) return null;
             let k =
                 A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
@@ -77,7 +77,7 @@ n.d(
                     }),
                     (0, i.jsx)(m.D, {
                         onClick: () => {
-                            (a.w.set(N, T), (S = T), v(!0));
+                            (a.w.set(S, T), (N = T), v(!0));
                         },
                         children: (0, i.jsx)(f.XSmallIcon, { size: "md", color: "currentColor", className: C.YF }),
                     }),

@@ -21,8 +21,8 @@ var i = n(477900),
     _ = n(694080),
     j = n(82498),
     C = n(77528),
-    N = n(369805),
-    S = n(792656),
+    S = n(369805),
+    N = n(792656),
     v = n(682901),
     b = n(652215),
     R = n(146587),
@@ -52,7 +52,7 @@ function k(e) {
     }, [P, w]);
     let K = (0, C.V)(),
         J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
-        H = (0, N.A)(v.pe.TIER_2);
+        H = (0, S.A)(v.pe.TIER_2);
     return (
         (t = D
             ? (0, y.TM)()
@@ -122,7 +122,7 @@ function k(e) {
                                             text: R.intl.string(R.t.ZnqyZ2),
                                             fullWidth: !0,
                                         }),
-                                        (0, i.jsx)(S.A, {
+                                        (0, i.jsx)(N.A, {
                                             premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {

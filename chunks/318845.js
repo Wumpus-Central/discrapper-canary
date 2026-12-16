@@ -49,8 +49,8 @@ let I = function (e) {
             listPadding: _,
             rowCount: j,
             getScrollOffsetForIndex: C,
-            getScrollOffsetForCategory: N,
-            categoryHeight: S,
+            getScrollOffsetForCategory: S,
+            categoryHeight: N,
             onScroll: v,
             renderCategoryListItem: b,
             rowCountBySection: R,
@@ -136,20 +136,20 @@ let I = function (e) {
                     let e = f(s) ?? E.current;
                     null == e || e >= r - 1 || x(e + 1, !0);
                 }, [x, s, r]),
-                N = l.useCallback(() => {
+                S = l.useCallback(() => {
                     let e = f(s) ?? E.current;
                     null == e || e <= 0 || x(e - 1, !1);
                 }, [x, s]),
-                S = (0, c.Ay)({
+                N = (0, c.Ay)({
                     id: t,
                     isEnabled: I,
                     setFocus: y,
                     scrollToStart: _,
                     scrollToEnd: j,
                     onNavigateNextAtEnd: C,
-                    onNavigatePreviousAtStart: N,
+                    onNavigatePreviousAtStart: S,
                 }),
-                v = S.setFocus;
+                v = N.setFocus;
             return (
                 l.useEffect(() => {
                     if (!u || o < 0 || o >= r) return;
@@ -165,7 +165,7 @@ let I = function (e) {
                         (cancelAnimationFrame(l), cancelAnimationFrame(t));
                     };
                 }, [o, n, u, i, v, r]),
-                S
+                N
             );
         })({
             navId: T ?? "expression-picker-categories-disabled",
@@ -193,9 +193,9 @@ let I = function (e) {
                 })));
         }, [t, n, i]);
     })({ activeIndex: w, categoryListRef: t, getScrollOffsetForIndex: C });
-    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: N }),
+    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: S }),
         G = l.useCallback((e) => b(s[e], e, () => U(e), w === e), [w, s, U, b]),
-        F = l.useMemo(() => ("function" == typeof S ? (e) => S(s[e], e) : S), [s, S]),
+        F = l.useMemo(() => ("function" == typeof N ? (e) => N(s[e], e) : N), [s, N]),
         K = (0, i.jsx)(a.A, {
             listPadding: _,
             onScroll: v,

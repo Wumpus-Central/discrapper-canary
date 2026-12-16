@@ -72,7 +72,7 @@ let g = r().memoize(
                 children: (0, i.jsx)(o.A, { children: x }),
             });
         }
-        let N = null == s.id ? s.url : d.Ay.getEmojiURL({ id: s.id, animated: y && s.animated, size: 48 });
-        return null == N ? null : (0, i.jsx)(u.A, { "aria-label": x, src: N, size: r, alt: (0, m.N)(s) ?? "" }, N);
+        let S = null == s.id ? s.url : d.Ay.getEmojiURL({ id: s.id, animated: y && s.animated, size: 48 });
+        return null == S ? null : (0, i.jsx)(u.A, { "aria-label": x, src: S, size: r, alt: (0, m.N)(s) ?? "" }, S);
     });
 n.d(t, {}, { A: y });

@@ -21,8 +21,8 @@ var i = n(477900),
     _ = n(554375),
     j = n(817281),
     C = n(4703),
-    N = n(121681),
-    S = n(7584),
+    S = n(121681),
+    N = n(7584),
     v = n(690521),
     b = n(627167),
     R = n(652215),
@@ -52,7 +52,7 @@ function G(e) {
     let { onClose: t, options: n } = e,
         l = "sticker" === n.type || n.showSortOptions,
         s = "emoji" === n.type,
-        r = (0, m.bG)([N.Ay], () => N.Ay.diversitySurrogate),
+        r = (0, m.bG)([S.Ay], () => S.Ay.diversitySurrogate),
         { location: o } = (0, c.p)(),
         a = U(n),
         f = (0, m.bG)([d.Ay], () => d.Ay.emojiPickerSortOrder);
@@ -100,7 +100,7 @@ function G(e) {
                           label: k.intl.string(T.default.Qaxl2i),
                           icon: (0, i.jsx)(D, { surrogate: r }),
                           leadingAccessory: { type: "emoji", src: M(r) },
-                          children: ["", ...S.W$].map((e) =>
+                          children: ["", ...N.W$].map((e) =>
                               (0, i.jsx)(
                                   y.iD,
                                   {

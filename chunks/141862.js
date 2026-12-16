@@ -26,10 +26,10 @@ function g(e) {
         _ = A.slice(0, x),
         j = null != I ? s.Ay.getGuildEmoji(I) : [],
         C = s.Ay.getDisambiguatedEmojiContext(p?.getGuildId()).getCustomEmoji(),
-        { topEmojis: N, newlyAddedEmojis: S } = (0, d.b)({ guildId: p?.getGuildId(), pickerIntention: t }),
+        { topEmojis: S, newlyAddedEmojis: N } = (0, d.b)({ guildId: p?.getGuildId(), pickerIntention: t }),
         { visibleTopEmojis: v, visibleNewlyAddedEmojis: b } = (0, u.W)({
-            topEmojis: N,
-            newlyAddedEmojis: S,
+            topEmojis: S,
+            newlyAddedEmojis: N,
             rowSize: i,
         });
     l.Ay.trackWithMetadata(

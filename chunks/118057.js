@@ -36,8 +36,8 @@ n.d(
                     [p],
                 ),
                 [x, _] = i.useReducer(y, { focusedX: u, focusedY: d, columnCounts: n }),
-                { columnCounts: j, focusedX: C, focusedY: N } = x,
-                [S] = i.useState(() => (0, r.nF)(_, 16));
+                { columnCounts: j, focusedX: C, focusedY: S } = x,
+                [N] = i.useState(() => (0, r.nF)(_, 16));
             return (
                 i.useEffect(() => {
                     _({ type: l.n.UPDATE_COLUMN_COUNTS, columnCounts: n });
@@ -60,8 +60,8 @@ n.d(
                         y = i.useRef(p),
                         x = c(a(t, u, d)),
                         [_, j] = i.useState(!1),
-                        [C, N] = i.useState(!1),
-                        [S, v] = i.useState(!1),
+                        [C, S] = i.useState(!1),
+                        [N, v] = i.useState(!1),
                         [b] = i.useState(
                             () =>
                                 new r.Lp((e) => {
@@ -84,7 +84,7 @@ n.d(
                                 let i = a(t, e, n);
                                 (null != f ? f(e, n, i) : Promise.resolve()).then(() => {
                                     let e = c(i);
-                                    null != e ? (R(e), N(!1)) : requestAnimationFrame(() => N(!0));
+                                    null != e ? (R(e), S(!1)) : requestAnimationFrame(() => S(!0));
                                 });
                             },
                             [t, f, R],
@@ -114,10 +114,10 @@ n.d(
                         y.current && null == e && w(!0);
                     }, []);
                     (i.useEffect(() => {
-                        _ && C && null != x && (R(x), N(!1));
+                        _ && C && null != x && (R(x), S(!1));
                     }, [C, x]),
                         i.useEffect(() => {
-                            _ && (S || O(u, d), v(!1));
+                            _ && (N || O(u, d), v(!1));
                         }, [u, d]));
                     let P = i.useCallback(
                             (e) => {
@@ -227,8 +227,8 @@ n.d(
                     navId: t,
                     columnCounts: j,
                     focusedX: C,
-                    focusedY: N,
-                    dispatch: S,
+                    focusedY: S,
+                    dispatch: N,
                     onSelect: m,
                     prepareFocus: f,
                     getNewFocusPosition: h,

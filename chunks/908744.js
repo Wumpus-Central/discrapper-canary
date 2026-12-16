@@ -24,11 +24,11 @@ function E(e) {
     for (let n of h.values()) e(n) && (c(n.id), (t = !0));
     return t;
 }
-function p(e) {
+function f(e) {
     let { channel: t } = e;
     return E((e) => e.channelId === t.id || e.parentId === t.id);
 }
-class f extends i.Ay.Store {
+class p extends i.Ay.Store {
     initialize() {
         this.waitFor(r.A);
     }
@@ -40,7 +40,7 @@ class f extends i.Ay.Store {
         return [...h.keys()];
     }
 }
-let S = new f(s.h, {
+let S = new p(s.h, {
     MEDIA_PIP_SESSION_REGISTER: function (e) {
         let { session: t } = e,
             n = h.get(t.id),
@@ -139,8 +139,8 @@ let S = new f(s.h, {
                 })(e.source, t),
         );
     },
-    CHANNEL_DELETE: p,
-    THREAD_DELETE: p,
+    CHANNEL_DELETE: f,
+    THREAD_DELETE: f,
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
         return (!("unavailable" in t) || !0 !== t.unavailable) && E((e) => e.guildId === t.id);
