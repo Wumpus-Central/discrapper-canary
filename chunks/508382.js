@@ -48,12 +48,13 @@ function p(e) {
             trigger: B = "click",
             hoverDelay: V = 100,
             autoUpdate: H = !1,
+            positionKey: j,
         } = e,
-        j = r.useRef(_ ?? null);
+        W = r.useRef(_ ?? null);
     r.useLayoutEffect(() => {
-        j.current = _ ?? null;
+        W.current = _ ?? null;
     }, [_]);
-    let W = r.useMemo(() => {
+    let Y = r.useMemo(() => {
             let e = [(0, a.cY)({ mainAxis: y, alignmentAxis: L })];
             return (
                 b && e.push((0, a.UU)({ crossAxis: D, padding: x, boundary: m.body })),
@@ -74,21 +75,21 @@ function p(e) {
                 e
             );
         }, [y, L, b, v, x, k, D, m, F]),
-        Y = (0, s.fI)(),
+        K = (0, s.fI)(),
         {
-            refs: K,
-            floatingStyles: $,
-            placement: z,
-            middlewareData: X,
-            update: q,
-            context: Q,
+            refs: $,
+            floatingStyles: z,
+            placement: X,
+            middlewareData: q,
+            update: Q,
+            context: J,
         } = (0, s.we)({
-            nodeId: Y,
+            nodeId: K,
             placement: R,
             open: g,
             onOpenChange: T,
             strategy: P,
-            middleware: W,
+            middleware: Y,
             whileElementsMounted: H
                 ? (e, t, n) =>
                       (0, l.ll)(e, t, n, {
@@ -98,22 +99,30 @@ function p(e) {
                       })
                 : void 0,
         });
-    r.useLayoutEffect(() => {
-        null != O ? K.setPositionReference({ getBoundingClientRect: () => O }) : null != C && K.setReference(C);
-    }, [K, O, C]);
-    let J = (0, s.s9)(Q, { escapeKey: p }),
-        Z = (0, s.Mk)(Q, { restMs: V, delay: { open: V, close: 0 }, enabled: "hover" === B, handleClose: (0, s.iB)() }),
-        { getReferenceProps: ee, getFloatingProps: et } = (0, s.bv)([J, Z]),
-        en = X.hide?.referenceHidden ? "hidden" : "visible",
-        ei = (0, c.wR)(),
-        er = ei !== c.PQ,
-        ea = r.useContext(E.N),
-        es = r.useMemo(() => ({ focus: o }), [o]);
+    (r.useLayoutEffect(() => {
+        g && null != j && Q();
+    }, [g, j, Q]),
+        r.useLayoutEffect(() => {
+            null != O ? $.setPositionReference({ getBoundingClientRect: () => O }) : null != C && $.setReference(C);
+        }, [$, O, C]));
+    let Z = (0, s.s9)(J, { escapeKey: p }),
+        ee = (0, s.Mk)(J, {
+            restMs: V,
+            delay: { open: V, close: 0 },
+            enabled: "hover" === B,
+            handleClose: (0, s.iB)(),
+        }),
+        { getReferenceProps: et, getFloatingProps: en } = (0, s.bv)([Z, ee]),
+        ei = q.hide?.referenceHidden ? "hidden" : "visible",
+        er = (0, c.wR)(),
+        ea = er !== c.PQ,
+        es = r.useContext(E.N),
+        el = r.useMemo(() => ({ focus: o }), [o]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            w({ ref: K.setReference, props: ee() }),
+            w({ ref: $.setReference, props: et() }),
             (0, i.jsx)(s.$c, {
-                id: Y,
+                id: K,
                 children:
                     g &&
                     (0, i.jsxs)(I, {
@@ -126,30 +135,30 @@ function p(e) {
                                     id: S,
                                     className: d()(N, e, A.q),
                                     [f]: !0,
-                                    style: { ...$, visibility: en },
-                                    ref: K.setFloating,
-                                    ...et(),
+                                    style: { ...z, visibility: ei },
+                                    ref: $.setFloating,
+                                    ...en(),
                                     children: (0, i.jsx)(h.Provider, {
-                                        value: es,
+                                        value: el,
                                         children: G({
-                                            placement: z,
-                                            update: q,
-                                            hidden: "hidden" === en,
-                                            shift: X.shift,
+                                            placement: X,
+                                            update: Q,
+                                            hidden: "hidden" === ei,
+                                            shift: q.shift,
                                         }),
                                     }),
                                 })),
-                            (n = er
+                            (n = ea
                                 ? (0, i.jsx)(u.N, {
-                                      theme: ea ?? void 0,
-                                      disableAdaptiveTheme: ei.disableAdaptiveTheme,
-                                      reduceAdaptiveTheme: ei.reduceAdaptiveTheme,
+                                      theme: es ?? void 0,
+                                      disableAdaptiveTheme: er.disableAdaptiveTheme,
+                                      reduceAdaptiveTheme: er.reduceAdaptiveTheme,
                                       children: t,
                                   })
                                 : t()),
                             "none" === o
                                 ? n
-                                : (0, i.jsx)(s.s3, { context: Q, modal: "modal" === o, returnFocus: j, children: n })),
+                                : (0, i.jsx)(s.s3, { context: J, modal: "modal" === o, returnFocus: W, children: n })),
                         ],
                     }),
             }),
