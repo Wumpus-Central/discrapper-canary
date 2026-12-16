@@ -1,230 +1,230 @@
-r.d(t, { A: () => D });
+r.d(t, { A: () => U });
 var n = r(582128),
-    l = r(949757),
-    a = r(858899),
+    a = r(949757),
+    l = r(858899),
     s = r(381991),
     i = r(447590),
     o = r(347111),
-    d = r(120234),
-    c = r(596556),
-    u = r(233470),
+    c = r(120234),
+    u = r(596556),
+    d = r(233470),
     m = r(639519),
-    f = r(63248),
-    h = r(258576),
+    h = r(63248),
+    f = r(258576),
     g = r(146587);
 class v extends Error {}
-var x = r(16619);
-let p = "conjure-home";
-var j = r(89310),
-    b = r(855986),
-    y = r(89222),
-    A = r(73153);
+var p = r(16619);
+let x = "conjure-home";
+var b = r(89310),
+    y = r(855986),
+    j = r(89222),
+    w = r(73153);
 (r(323874), r(14289), r(35956));
-var w = r(839214),
-    N = r(666476),
-    S = r(287111),
-    C = r(989145),
-    I = r(466280);
-let P = 1;
-function k(e) {
-    let t = (0, I.Ft)(e),
-        r = { localId: P++, name: e.name, contentType: t };
-    if ("too-large" === (0, I.R9)(e, t)) return { file: e, draft: { ...r, status: "error", errorText: (0, S.iW)(t) } };
-    let n = N.XB.has(t) ? URL.createObjectURL(e) : void 0;
+var N = r(839214),
+    A = r(666476),
+    C = r(287111),
+    S = r(989145),
+    E = r(466280);
+let I = 1;
+function R(e) {
+    let t = (0, E.Ft)(e),
+        r = { localId: I++, name: e.name, contentType: t };
+    if ("too-large" === (0, E.R9)(e, t)) return { file: e, draft: { ...r, status: "error", errorText: (0, C.iW)(t) } };
+    let n = A.XB.has(t) ? URL.createObjectURL(e) : void 0;
     return { file: e, draft: { ...r, status: "ready", previewUrl: n } };
 }
-function R(e) {
+function k(e) {
     null != e.draft.previewUrl && URL.revokeObjectURL(e.draft.previewUrl);
 }
-let E = (0, w.D)(() => ({ attachments: [] }));
-function O(e) {
-    E.setState({ attachments: e });
+let O = (0, N.D)(() => ({ attachments: [] }));
+function T(e) {
+    O.setState({ attachments: e });
 }
 function L(e) {
-    0 !== e.length && O([...E.getState().attachments, ...e.map(k)]);
+    0 !== e.length && T([...O.getState().attachments, ...e.map(R)]);
 }
-function _(e) {
-    let { attachments: t } = E.getState(),
+function F(e) {
+    let { attachments: t } = O.getState(),
         r = t.find((t) => t.draft.localId === e);
-    null != r && (R(r), O(t.filter((e) => e !== r)));
+    null != r && (k(r), T(t.filter((e) => e !== r)));
 }
 function G(e) {
-    e.forEach(R);
+    e.forEach(k);
 }
-A.h.subscribe("LOGOUT", function () {
-    (E.getState().attachments.forEach(R), O([]));
+w.h.subscribe("LOGOUT", function () {
+    (O.getState().attachments.forEach(k), T([]));
 });
-let T = 0;
-function D(e) {
-    let t,
-        r,
-        A,
-        w = (0, b.bG)([y.A], () => y.A.getDraft(p));
-    (0, d.N$)(w);
-    let [N, S] = n.useState(!1),
-        [P, k] = n.useState(null),
-        [R, D] = n.useState(null),
+let P = 0;
+function U(e, t) {
+    let r,
+        w,
+        N,
+        A = (0, y.bG)([j.A], () => j.A.getDraft(x));
+    (0, c.N$)(A);
+    let [C, I] = n.useState(!1),
+        [R, k] = n.useState(null),
+        [U, _] = n.useState(null),
         M = n.useRef(null),
-        U =
-            ((t = E.useField("attachments")),
-            (r = (0, I.sm)(L)),
+        H =
+            ((r = O.useField("attachments")),
+            (w = (0, E.sm)(L)),
             {
-                attachments: (A = n.useMemo(
+                attachments: (N = n.useMemo(
                     () =>
                         (function (e) {
                             if (e.length <= 10) return e;
-                            let t = (0, I.XV)();
+                            let t = (0, E.XV)();
                             return e.map((e, r) =>
                                 r < 10 || "error" === e.draft.status
                                     ? e
                                     : { ...e, draft: { ...e.draft, status: "error", errorText: t } },
                             );
-                        })(t),
-                    [t],
+                        })(r),
+                    [r],
                 )),
                 addFiles: L,
-                pasteFiles: r,
-                removeAttachment: _,
-                hasErrors: A.some((e) => "error" === e.draft.status),
+                pasteFiles: w,
+                removeAttachment: F,
+                hasErrors: N.some((e) => "error" === e.draft.status),
             }),
-        { attachments: H, addFiles: F } = U,
-        z = (0, x.z9)("ConjureHomePage"),
-        q = null == e || z.some((t) => t.id === e),
-        B = (function (e) {
-            let { guildId: t, modelSettings: r } = e,
-                [o, d] = n.useState(!1),
-                c = n.useRef(!1);
+        { attachments: z, addFiles: D } = H,
+        q = (0, p.z9)("ConjureHomePage"),
+        B = null == e || q.some((t) => t.id === e),
+        X = (function (e) {
+            let { guildId: t, modelSettings: r, onOpenProject: o } = e,
+                [c, u] = n.useState(!1),
+                d = n.useRef(!1);
             return {
-                importing: o,
+                importing: c,
                 importArchive: n.useCallback(
                     async (e) => {
-                        if (c.current) return;
-                        let n = (0, l.vt)(e);
-                        if (null != n) return void (0, a.P0)({ text: n, variant: "critical" });
-                        ((c.current = !0), d(!0));
+                        if (d.current) return;
+                        let n = (0, a.vt)(e);
+                        if (null != n) return void (0, l.P0)({ text: n, variant: "critical" });
+                        ((d.current = !0), u(!0));
                         try {
                             let n = await (0, i.A)({ guildId: t, modelSettings: r, archive: e, fileName: e.name });
-                            (0, s.A)(n, "create");
+                            (o?.(), (0, s.A)(n, "create"));
                         } catch (e) {
-                            (0, a.P0)({ text: (0, i.y)(e), variant: "critical" });
+                            (0, l.P0)({ text: (0, i.y)(e), variant: "critical" });
                         } finally {
-                            ((c.current = !1), d(!1));
+                            ((d.current = !1), u(!1));
                         }
                     },
-                    [t, r],
+                    [t, r, o],
                 ),
             };
-        })({ guildId: e, modelSettings: R }),
-        X = N || B.importing,
-        K = "" !== w.trim() || H.length > 0,
-        J = X || !K || U.hasErrors,
-        V = (0, l.yN)(B.importArchive),
-        Q = n.useCallback((e) => F(Array.from(e)), [F]);
-    (0, j.p)(M);
-    let W = n.useCallback((e) => {
-            ((0, o.I)(p, e), k(null));
+        })({ guildId: e, modelSettings: U, onOpenProject: t }),
+        K = C || X.importing,
+        Q = "" !== A.trim() || z.length > 0,
+        V = K || !Q || H.hasErrors,
+        W = (0, a.yN)(X.importArchive),
+        $ = n.useCallback((e) => D(Array.from(e)), [D]);
+    (0, b.p)(M);
+    let J = n.useCallback((e) => {
+            ((0, o.I)(x, e), k(null));
         }, []),
-        Z = n.useCallback(
+        Y = n.useCallback(
             (e, t) => {
-                W(e);
+                J(e);
                 let r = M.current;
                 null != r && (r.focus(t), r.setSelectionRange(e.length, e.length));
             },
-            [W],
+            [J],
         ),
-        $ = n.useRef(!1),
-        Y = n.useCallback(async () => {
-            let t = w.trim();
-            if (("" !== t || 0 !== H.length) && !$.current) {
-                (($.current = !0), S(!0), k(null));
+        Z = n.useRef(!1),
+        ee = n.useCallback(async () => {
+            let r = A.trim();
+            if (("" !== r || 0 !== z.length) && !Z.current) {
+                ((Z.current = !0), I(!0), k(null));
                 try {
-                    let r = await (async function (e, t) {
+                    let n = await (async function (e, t) {
                         let r = (function () {
-                            let { attachments: e } = E.getState();
-                            return (O([]), e);
+                            let { attachments: e } = O.getState();
+                            return (T([]), e);
                         })();
-                        (0, o.I)(p, "");
-                        let n = T;
+                        (0, o.I)(x, "");
+                        let n = P;
                         try {
                             let e = await t(r);
                             return (G(r), e);
                         } catch (t) {
                             throw (
-                                T !== n
+                                P !== n
                                     ? G(r)
-                                    : ("" === y.A.getDraft(p) && (0, o.I)(p, e),
-                                      O([...r, ...E.getState().attachments])),
+                                    : ("" === j.A.getDraft(x) && (0, o.I)(x, e),
+                                      T([...r, ...O.getState().attachments])),
                                 t
                             );
                         }
-                    })(w, (r) =>
+                    })(A, (t) =>
                         (function (e) {
-                            let { guildId: t, modelSettings: r, prompt: n, upload: l } = e;
-                            return (0, f.A)({
+                            let { guildId: t, modelSettings: r, prompt: n, upload: a } = e;
+                            return (0, h.A)({
                                 guildId: t,
                                 modelSettings: r,
                                 start: async (e) => {
                                     let t = [];
-                                    if (null != l)
+                                    if (null != a)
                                         try {
-                                            t = await l(e);
+                                            t = await a(e);
                                         } catch {
                                             try {
-                                                await (0, u.xx)(e);
+                                                await (0, d.xx)(e);
                                             } catch {}
                                             throw new v();
                                         }
-                                    (0, c.dv)(e, n, t);
+                                    (0, u.dv)(e, n, t);
                                 },
                             });
                         })({
                             guildId: e,
-                            modelSettings: R,
-                            prompt: t,
+                            modelSettings: U,
+                            prompt: r,
                             upload:
-                                r.length > 0
+                                t.length > 0
                                     ? (e) =>
                                           Promise.all(
-                                              r.map((t) => {
+                                              t.map((t) => {
                                                   let { file: r } = t;
                                                   return (async function (e, t) {
-                                                      if ("fits" === (0, I.R9)(t, (0, I.Ft)(t))) return (0, C.vX)(e, t);
-                                                      let r = await (0, I.th)(t);
+                                                      if ("fits" === (0, E.R9)(t, (0, E.Ft)(t))) return (0, S.vX)(e, t);
+                                                      let r = await (0, E.th)(t);
                                                       if (null == r) throw Error("attachment over its size limit");
-                                                      return (0, C.vX)(e, r);
+                                                      return (0, S.vX)(e, r);
                                                   })(e, r);
                                               }),
                                           )
                                     : void 0,
                         }),
                     );
-                    (($.current = !1), S(!1), (0, s.A)(r, "create"));
+                    ((Z.current = !1), I(!1), t?.(), (0, s.A)(n, "create"));
                 } catch (e) {
-                    (k(e instanceof v ? g.intl.string(h.default["903H7m"]) : (0, m.mG)(e)), ($.current = !1), S(!1));
+                    (k(e instanceof v ? g.intl.string(f.default["903H7m"]) : (0, m.mG)(e)), (Z.current = !1), I(!1));
                 }
             }
-        }, [w, R, e, H]);
+        }, [A, U, e, z, t]);
     return {
-        canCreate: q,
-        busy: X,
+        canCreate: B,
+        busy: K,
         promptBoxProps: {
-            idea: w,
+            idea: A,
             inputRef: M,
-            onIdeaChange: W,
-            onSubmit: Y,
-            submitting: X,
-            submitDisabled: J,
-            error: P,
-            modelSettings: R,
-            onModelSettingsChange: D,
-            attachments: U,
-            onImport: V.open,
+            onIdeaChange: J,
+            onSubmit: ee,
+            submitting: K,
+            submitDisabled: V,
+            error: R,
+            modelSettings: U,
+            onModelSettingsChange: _,
+            attachments: H,
+            onImport: W.open,
         },
-        importInput: V.input,
-        addDroppedFiles: Q,
-        copyPrompt: Z,
+        importInput: W.input,
+        addDroppedFiles: $,
+        copyPrompt: Y,
     };
 }
-A.h.subscribe("LOGOUT", () => {
-    T += 1;
+w.h.subscribe("LOGOUT", () => {
+    P += 1;
 });

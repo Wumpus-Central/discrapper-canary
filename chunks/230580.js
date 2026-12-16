@@ -1,98 +1,98 @@
-r.d(t, { A: () => _ });
+r.d(t, { A: () => F });
 var n = r(477900),
-    l = r(582128),
-    a = r(503698),
-    s = r.n(a),
+    a = r(582128),
+    l = r(503698),
+    s = r.n(l),
     i = r(855986),
     o = r(834730),
-    d = r(559106),
-    c = r(783977),
-    u = r(775602),
+    c = r(559106),
+    u = r(783977),
+    d = r(775602),
     m = r(531685),
-    f = r(957071),
-    h = r(50583),
+    h = r(957071),
+    f = r(50583),
     g = r(34595),
     v = r(391712),
-    x = r(620632),
-    p = r(73153),
-    j = r(287809),
-    b = r(557744),
-    y = r(652215);
-let A = { tiers: v.lO, choices: (0, v.Pu)() },
-    w = null,
-    N = 0;
-p.h.subscribe("LOGOUT", () => {
-    ((N += 1), (w = null));
+    p = r(620632),
+    x = r(73153),
+    b = r(287809),
+    y = r(557744),
+    j = r(652215);
+let w = { tiers: v.lO, choices: (0, v.Pu)() },
+    N = null,
+    A = 0;
+x.h.subscribe("LOGOUT", () => {
+    ((A += 1), (N = null));
 });
-var S = r(950189),
-    C = r(591138),
-    I = r(258576),
-    P = r(146587),
-    k = r(200160),
-    R = r(465410);
-function E(e) {
+var C = r(950189),
+    S = r(591138),
+    E = r(258576),
+    I = r(146587),
+    R = r(200160),
+    k = r(465410);
+function O(e) {
     let { prompts: t, paused: r } = e,
-        { index: a, length: s } = (function (e, t) {
-            let [r, n] = l.useState(() =>
+        { index: l, length: s } = (function (e, t) {
+            let [r, n] = a.useState(() =>
                     t ? { index: 0, length: e[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
-                [a, s] = l.useState(t);
-            t !== a && (s(t), t && n((t) => ({ ...t, length: e[t.index].length, phase: "holding" })));
-            let i = l.useRef(r.length);
-            l.useLayoutEffect(() => {
+                [l, s] = a.useState(t);
+            t !== l && (s(t), t && n((t) => ({ ...t, length: e[t.index].length, phase: "holding" })));
+            let i = a.useRef(r.length);
+            a.useLayoutEffect(() => {
                 i.current = r.length;
             });
-            let { index: o, phase: d } = r;
+            let { index: o, phase: c } = r;
             return (
-                l.useEffect(() => {
+                a.useEffect(() => {
                     if (t) return;
                     let r = e[o].length;
-                    if ("holding" === d) {
+                    if ("holding" === c) {
                         let e = window.setTimeout(() => n((e) => ({ ...e, phase: "deleting" })), 2800);
                         return () => window.clearTimeout(e);
                     }
-                    let l = "typing" === d,
-                        a = i.current,
+                    let a = "typing" === c,
+                        l = i.current,
                         s = null,
-                        c = a,
-                        u = 0,
+                        u = l,
+                        d = 0,
                         m = 0;
                     return (
-                        (u = requestAnimationFrame(function t(i) {
+                        (d = requestAnimationFrame(function t(i) {
                             s ??= i;
-                            let d = Math.floor((i - s) / (l ? 14 : 4)),
-                                f = l ? Math.min(r, a + d) : Math.max(0, a - d);
-                            (f !== c && ((c = f), n((e) => ({ ...e, length: f }))),
-                                l && f === r
-                                    ? n((e) => ({ ...e, length: f, phase: "holding" }))
-                                    : l || 0 !== f
-                                      ? (u = requestAnimationFrame(t))
+                            let c = Math.floor((i - s) / (a ? 14 : 4)),
+                                h = a ? Math.min(r, l + c) : Math.max(0, l - c);
+                            (h !== u && ((u = h), n((e) => ({ ...e, length: h }))),
+                                a && h === r
+                                    ? n((e) => ({ ...e, length: h, phase: "holding" }))
+                                    : a || 0 !== h
+                                      ? (d = requestAnimationFrame(t))
                                       : (m = window.setTimeout(
                                             () => n({ index: (o + 1) % e.length, length: 0, phase: "typing" }),
                                             250,
                                         )));
                         })),
                         () => {
-                            (cancelAnimationFrame(u), window.clearTimeout(m));
+                            (cancelAnimationFrame(d), window.clearTimeout(m));
                         }
                     );
-                }, [e, t, o, d]),
+                }, [e, t, o, c]),
                 r
             );
         })(t, r);
     return (0, n.jsx)(o.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: k.RC,
-        children: t[a].slice(0, s),
+        className: R.RC,
+        children: t[l].slice(0, s),
     });
 }
-function O(e) {
+function T(e) {
     let { prompts: t, paused: r } = e,
-        a = (function (e, t) {
-            let [r, n] = l.useState(0);
+        l = (function (e, t) {
+            let [r, n] = a.useState(0);
             return (
-                l.useEffect(() => {
+                a.useEffect(() => {
                     if (t || e < 2) return;
                     let r = window.setInterval(() => n((t) => (t + 1) % e), 4e3);
                     return () => window.clearInterval(r);
@@ -100,168 +100,184 @@ function O(e) {
                 r
             );
         })(t.length, r);
-    return (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: k.RC, children: t[a] });
+    return (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: R.RC, children: t[l] });
 }
 function L(e) {
     let { boxFocused: t } = e,
-        r = l.useMemo(
+        r = a.useMemo(
             () =>
-                (0, C.cH)().map((e) => {
+                (0, S.cH)().map((e) => {
                     let { shortPrompt: t } = e;
                     return t;
                 }),
             [],
         ),
-        a = (0, i.bG)([u.Ay], () => u.Ay.useReducedMotion),
+        l = (0, i.bG)([d.Ay], () => d.Ay.useReducedMotion),
         s = (0, i.bG)([m.A], () => m.A.isFocused()),
         o = t || !s;
     return (0, n.jsx)("div", {
-        className: k.qf,
+        className: R.qf,
         "aria-hidden": !0,
-        children: a ? (0, n.jsx)(O, { prompts: r, paused: o }) : (0, n.jsx)(E, { prompts: r, paused: o }),
+        children: l ? (0, n.jsx)(T, { prompts: r, paused: o }) : (0, n.jsx)(O, { prompts: r, paused: o }),
     });
 }
-function _(e) {
+function F(e) {
     let t,
         r,
         {
-            idea: a,
-            inputRef: u,
+            idea: l,
+            inputRef: d,
             onIdeaChange: m,
-            onSubmit: C,
-            submitting: E,
-            submitDisabled: O,
-            error: _,
+            onSubmit: S,
+            submitting: O,
+            submitDisabled: T,
+            error: F,
             modelSettings: G,
-            onModelSettingsChange: T,
-            attachments: D,
-            onImport: M,
-            variant: U = "home",
+            onModelSettingsChange: P,
+            attachments: U,
+            onImport: _,
+            variant: M = "home",
+            placeholder: H,
+            autoFocus: z,
         } = e,
-        [H, F] = l.useState(!1),
-        z = l.useRef(null),
-        q = l.useId(),
-        B = "" !== a,
-        X =
-            ((t = (0, i.bG)([j.default], () => {
-                let e = j.default.getCurrentUser();
+        [D, q] = a.useState(!1),
+        B = a.useRef(null),
+        X = a.useId(),
+        K = "" !== l,
+        Q =
+            ((t = (0, i.bG)([b.default], () => {
+                let e = b.default.getCurrentUser();
                 return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
             })),
-            (r = (0, i.bG)([b.A], () => b.A.getLandingCatalog())),
-            l.useEffect(() => {
+            (r = (0, i.bG)([y.A], () => y.A.getLandingCatalog())),
+            a.useEffect(() => {
                 t &&
                     null == r &&
-                    null == b.A.getLandingCatalog() &&
-                    null == w &&
-                    (w = (async function (e) {
+                    null == y.A.getLandingCatalog() &&
+                    null == N &&
+                    (N = (async function (e) {
                         try {
-                            let { body: t } = await x.Bo.get({
-                                url: y.Rsh.CONJURE_MODEL_SETTINGS,
+                            let { body: t } = await p.Bo.get({
+                                url: j.Rsh.CONJURE_MODEL_SETTINGS,
                                 rejectWithError: !0,
                             });
-                            if (N !== e) return;
-                            p.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: t });
+                            if (A !== e) return;
+                            x.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: t });
                         } catch {
                         } finally {
-                            N === e && (w = null);
+                            A === e && (N = null);
                         }
-                    })(N));
+                    })(A));
             }, [t, r]),
-            t && null != r ? r : A),
-        { addFiles: K, pasteFiles: J, removeAttachment: V } = D;
-    l.useLayoutEffect(() => {
-        let e = u.current;
+            t && null != r ? r : w),
+        { addFiles: V, pasteFiles: W, removeAttachment: $ } = U;
+    a.useLayoutEffect(() => {
+        let e = d.current;
         null != e &&
             (e.scrollHeight <= e.clientHeight && (e.style.height = "auto"), (e.style.height = `${e.scrollHeight}px`));
-    }, [a, u]);
-    let Q = l.useCallback(
+    }, [l, d]);
+    let J = a.useCallback(
         (e) => {
-            "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), O || C());
+            "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), T || S());
         },
-        [O, C],
+        [T, S],
     );
     return (0, n.jsxs)("div", {
-        className: k.kL,
+        className: R.kL,
         children: [
             (0, n.jsxs)("div", {
-                ref: z,
-                className: s()(k.yk, { [k._m]: "serverHome" === U, [k.Sl]: null != _ }),
+                ref: B,
+                className: s()(R.yk, { [R._m]: "serverHome" === M, [R.Sl]: null != F }),
                 children: [
                     (0, n.jsxs)(o.E, {
                         variant: "body-md/normal",
                         color: "text-default",
-                        className: k.Ox,
+                        className: R.Ox,
                         children: [
-                            (0, n.jsx)(d.vN, {
-                                ringTarget: z,
-                                ringClassName: k.Rg,
+                            (0, n.jsx)(c.vN, {
+                                ringTarget: B,
+                                ringClassName: R.Rg,
                                 children: (0, n.jsx)("textarea", {
-                                    ref: u,
-                                    className: s()(k.hF, R.yL),
+                                    ref: d,
+                                    className: s()(R.hF, k.yL),
                                     rows: 3,
-                                    value: a,
-                                    "aria-label": P.intl.string(I.default.cwrS1O),
-                                    "aria-invalid": null != _,
-                                    "aria-describedby": null != _ ? q : void 0,
+                                    value: l,
+                                    autoFocus: z,
+                                    "aria-label": I.intl.string(E.default.cwrS1O),
+                                    "aria-invalid": null != F,
+                                    "aria-describedby": null != F ? X : void 0,
                                     onChange: (e) => m(e.currentTarget.value),
-                                    onKeyDown: Q,
-                                    onPaste: (e) => J(e),
-                                    onFocus: () => F(!0),
-                                    onBlur: () => F(!1),
+                                    onKeyDown: J,
+                                    onPaste: (e) => W(e),
+                                    onFocus: () => q(!0),
+                                    onBlur: () => q(!1),
                                 }),
                             }),
-                            B ? null : (0, n.jsx)(L, { boxFocused: H }),
+                            K
+                                ? null
+                                : null != H
+                                  ? (0, n.jsx)("div", {
+                                        className: R.qf,
+                                        "aria-hidden": !0,
+                                        children: (0, n.jsx)(o.E, {
+                                            variant: "body-md/normal",
+                                            color: "text-muted",
+                                            className: R.RC,
+                                            children: H,
+                                        }),
+                                    })
+                                  : (0, n.jsx)(L, { boxFocused: D }),
                         ],
                     }),
-                    D.attachments.length > 0
+                    U.attachments.length > 0
                         ? (0, n.jsx)("div", {
-                              className: k.ZO,
-                              children: D.attachments.map((e) => {
+                              className: R.ZO,
+                              children: U.attachments.map((e) => {
                                   let { draft: t } = e;
-                                  return (0, n.jsx)(g.Nl, { draft: t, onRemove: V }, t.localId);
+                                  return (0, n.jsx)(g.Nl, { draft: t, onRemove: $ }, t.localId);
                               }),
                           })
                         : null,
                     (0, n.jsxs)("div", {
-                        className: k.KE,
+                        className: R.KE,
                         children: [
-                            (0, n.jsx)(f.A, {
+                            (0, n.jsx)(h.A, {
                                 navId: "conjure-home-attach",
-                                disabled: E,
-                                buttonClassName: k.gb,
-                                iconClassName: k.Xv,
-                                onAddFiles: K,
-                                onImport: M,
+                                disabled: O,
+                                buttonClassName: R.gb,
+                                iconClassName: R.Xv,
+                                onAddFiles: V,
+                                onImport: _,
                             }),
                             (0, n.jsxs)("div", {
-                                className: k.Rc,
+                                className: R.Rc,
                                 children: [
-                                    (0, n.jsx)(S.A, {
+                                    (0, n.jsx)(C.A, {
                                         settings: G ?? v.A4,
-                                        tiers: X.tiers,
-                                        choices: X.choices,
-                                        disabled: E,
-                                        onChange: T,
-                                        className: k.gb,
-                                        icon: (0, n.jsx)(c.FiltersHorizontalIcon, {
+                                        tiers: Q.tiers,
+                                        choices: Q.choices,
+                                        disabled: O,
+                                        onChange: P,
+                                        className: R.gb,
+                                        icon: (0, n.jsx)(u.FiltersHorizontalIcon, {
                                             size: "refresh_sm",
                                             color: "currentColor",
                                         }),
                                     }),
-                                    (0, n.jsx)(h.A, { disabled: O, loading: E, onClick: C }),
+                                    (0, n.jsx)(f.A, { disabled: T, loading: O, onClick: S }),
                                 ],
                             }),
                         ],
                     }),
                 ],
             }),
-            null != _
+            null != F
                 ? (0, n.jsx)(o.E, {
-                      id: q,
+                      id: X,
                       variant: "body-sm/normal",
                       color: "text-feedback-critical",
                       role: "alert",
-                      children: _,
+                      children: F,
                   })
                 : null,
         ],

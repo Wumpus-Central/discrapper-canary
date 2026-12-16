@@ -1,0 +1,59 @@
+.composer_aUm9qh {
+    background: var(--background-base-lower);
+    border-radius: calc(var(--custom-border-radius, var(--radius-md)) - 1px);
+    display: flex;
+    flex: 0 1 800px;
+    flex-direction: column;
+    margin-block: calc(var(--space-8)*-1) calc(var(--space-16)*-1);
+    min-height: 0;
+    overflow: hidden;
+    position: relative
+}
+
+.gradient_aUm9qh {
+    height: 398px;
+    inset: 0 0 auto;
+    pointer-events: none;
+    position: absolute
+}
+
+.topBar_aUm9qh {
+    align-items: flex-start;
+    box-sizing: border-box;
+    display: flex;
+    flex: 0 0 auto;
+    height: var(--space-64);
+    justify-content: flex-end;
+    padding: var(--space-16);
+    position: relative
+}
+
+.scroller_aUm9qh {
+    flex: 1;
+    min-height: 0;
+    position: relative
+}
+
+.content_aUm9qh {
+    gap: var(--space-40);
+    padding: 0 var(--space-40) var(--space-40)
+}
+
+.content_aUm9qh,
+.header_aUm9qh {
+    display: flex;
+    flex-direction: column
+}
+
+.header_aUm9qh {
+    gap: var(--space-16);
+    padding-inline: var(--space-16)
+}
+
+.title_aUm9qh {
+    white-space: pre-line
+}
+
+.description_aUm9qh {}
+
+/*# sourceMappingURL=663f564bc539290a.css.map*/

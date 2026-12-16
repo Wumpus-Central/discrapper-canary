@@ -12,7 +12,7 @@ async function o(t, a, n, e) {
     if (!o.ok) throw Error(`attachment upload failed (${o.status})`);
     return await o.json();
 }
-class i extends (221552 == n.j ? Error : null) {}
+class i extends Error {}
 async function s(t, a) {
     let { download: n = !1 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         { ticket: r, baseUrl: o } = await (0, e.BK)(t),

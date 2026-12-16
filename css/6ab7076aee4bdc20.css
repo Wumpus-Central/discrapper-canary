@@ -1,0 +1,18 @@
+.section_RKZKkU {
+    flex-direction: column;
+    min-width: 0
+}
+
+.header_RKZKkU,
+.section_RKZKkU {
+    display: flex;
+    gap: var(--space-8)
+}
+
+.header_RKZKkU {
+    align-items: center;
+    justify-content: space-between;
+    padding-inline: var(--space-12)
+}
+
+/*# sourceMappingURL=6ab7076aee4bdc20.css.map*/

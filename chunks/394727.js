@@ -14,7 +14,7 @@ var n = l(477900),
     f = l(881116),
     h = l(260498),
     I = l(95264),
-    p = l(872587),
+    p = l(998194),
     j = l(325137),
     E = l(964349),
     b = l(258576),
@@ -699,12 +699,12 @@ function e2(e) {
 }
 var e3 = l(409626),
     e7 = l(692969),
-    e4 = l(207803),
-    e9 = l(485745),
+    e9 = l(207803),
+    e4 = l(485745),
     te = l(308766);
 function tt(e) {
     let { gameId: t, game: l, userId: i, className: a } = e,
-        r = (0, e9.A)(),
+        r = (0, e4.A)(),
         c = (0, e7.A)({
             location: "WidgetClipGameIcon",
             applicationId: t,
@@ -714,7 +714,7 @@ function tt(e) {
         o = s.useCallback(
             (e) => {
                 if (r) {
-                    (e.preventDefault(), e.stopPropagation(), (0, e4.VQ)());
+                    (e.preventDefault(), e.stopPropagation(), (0, e9.VQ)());
                     return;
                 }
                 c?.(e);
@@ -938,11 +938,11 @@ function to(e) {
         e6 = G?.status === "saved" || G?.status === "pending",
         e3 = e6 ? G.gameId : null,
         e7 = eH?.status === "saved" || eH?.status === "pending" ? eH : null,
-        { gameRecord: e4 } = (0, z.Ay)(null != e7 ? e7.gameId : null),
-        { gameId: e9, gameRecord: te, isLoading: to } = (0, z.Ay)(e3),
+        { gameRecord: e9 } = (0, z.Ay)(null != e7 ? e7.gameId : null),
+        { gameId: e4, gameRecord: te, isLoading: to } = (0, z.Ay)(e3),
         tu = (0, i.bG)([a.A], () => null != e3 && a.A.isFetchingApplication(e3), [e3]),
         tm = e6 && null != G.title && "" !== G.title.trim(),
-        tg = e6 && (ee || tm || null != te || (null != e9 ? to : tu)),
+        tg = e6 && (ee || tm || null != te || (null != e4 ? to : tu)),
         tx = eQ >= 0,
         tf = eQ >= 0 && !b && I,
         th = (tf || f) && !C && !y,
@@ -1263,10 +1263,10 @@ function to(e) {
                                                                       "aria-hidden": !0,
                                                                       inert: !0,
                                                                       children: [
-                                                                          null != e4 &&
+                                                                          null != e9 &&
                                                                               (0, n.jsx)(tt, {
                                                                                   gameId: e7.gameId,
-                                                                                  game: e4,
+                                                                                  game: e9,
                                                                                   userId: u.id,
                                                                                   className: R()(ta.AT, {
                                                                                       [ta.lz]: eB,
@@ -1275,7 +1275,7 @@ function to(e) {
                                                                           (0, n.jsx)(eT, {
                                                                               clipId: e7.key,
                                                                               title: e7.title,
-                                                                              gameName: e4?.name,
+                                                                              gameName: e9?.name,
                                                                               allowEditing: ee,
                                                                               onEditingChange: ti.tE,
                                                                           }),
@@ -1923,8 +1923,8 @@ function t7(e) {
         }),
     });
 }
-var t4 = l(870961);
-function t9(e) {
+var t9 = l(870961);
+function t4(e) {
     let { widget: t, ...l } = e;
     switch (t.type) {
         case P.x.FAVORITE_GAMES:
@@ -1959,7 +1959,7 @@ function le(e) {
         x = (0, W.FM)(t, { showEditingControls: u }),
         f = (0, W.uA)(t),
         h = 1 === (0, W.cv)(t.type);
-    return (0, n.jsx)(t9, {
+    return (0, n.jsx)(t4, {
         widget: t,
         user: l,
         allowEditing: i,
@@ -1976,7 +1976,7 @@ function le(e) {
                       ),
                   ]
                 : void 0,
-        trailingContent: m && (0, n.jsx)(t7, { userId: l.id, widgetType: t.type, onDismiss: o, className: t4.r }),
+        trailingContent: m && (0, n.jsx)(t7, { userId: l.id, widgetType: t.type, onDismiss: o, className: t9.r }),
         ...r,
     });
 }
