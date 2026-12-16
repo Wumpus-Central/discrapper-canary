@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "696839",
-        r = "0db828a9878085500f82e4b058050f382a93bb31".substring(0, 7),
+        n = "696844",
+        r = "9322c4dd7b301ecd3c8984bfe91609ce3e9c60bf".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797406639367", !1) : null,
+        u = null != c ? (0, eQ.A)("1797407993805", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e5(e) {
+function e1(e) {
     let { onClose: t } = e;
     return (0, l.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e5(e) {
         }),
     });
 }
-function e1() {
+function e5() {
     let e = r.useRef(null);
     return (0, l.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e1() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, l.jsx)(e5, { onClose: t });
+                            return (0, l.jsx)(e1, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, l.jsx)(eF.Anchor, {
@@ -1126,7 +1126,7 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e1,
+              sidebarFooter: e5,
               onViewChange: function (e) {
                   e4.has(e) || (0, e6._)(e);
                   let t = e7.get(e);
