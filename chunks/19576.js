@@ -1,4 +1,4 @@
-l.d(t, { layoutSystemConfig: () => tQ });
+l.d(t, { layoutSystemConfig: () => tq });
 var n,
     r,
     a = l(477900),
@@ -2111,24 +2111,24 @@ let eZ = {
             },
         ],
     };
-var e5 = l(441136),
-    e7 = l(160862);
+var e7 = l(441136),
+    e5 = l(160862);
 function e2(e) {
     let { value: t, onChange: l } = e,
         n = s.useRef(null),
         r = t.match(/\n*$/)?.[0] ?? "",
         i = t.slice(0, t.length - r.length);
     return (0, a.jsxs)("div", {
-        className: e7.t,
+        className: e5.t,
         children: [
             (0, a.jsxs)("pre", {
-                className: e7.c5,
+                className: e5.c5,
                 "aria-hidden": "true",
-                children: [(0, a.jsx)(e5.E, { code: i, lang: "json", className: "hljs" }), r],
+                children: [(0, a.jsx)(e7.E, { code: i, lang: "json", className: "hljs" }), r],
             }),
             (0, a.jsx)("textarea", {
                 ref: n,
-                className: e7.mW,
+                className: e5.mW,
                 value: t,
                 onChange: function (e) {
                     l(e.target.value);
@@ -2383,7 +2383,7 @@ let ty = new tj(tr.h, {
     },
     LAYOUT_SYSTEM_FETCH_FAILURE: function (e) {
         let { tenantId: t, layoutId: l, apiError: n } = e;
-        ((tb[tu(t, l)] = n), tm.delete(tu(t, l)));
+        ((tb[tu(t, l)] = n), 403 === n.status && delete th[t]?.[l], tm.delete(tu(t, l)));
     },
     LAYOUT_SYSTEM_TEMPLATE_FETCH: function (e) {
         let { tenantId: t, templateId: l, requestParams: n } = e;
@@ -2397,7 +2397,7 @@ let ty = new tj(tr.h, {
     LAYOUT_SYSTEM_TEMPLATE_FETCH_FAILURE: function (e) {
         let { tenantId: t, templateId: l, requestParams: n, apiError: r } = e,
             a = tg(l, n);
-        ((tf[tu(t, a)] = r), tp.delete(tu(t, a)));
+        ((tf[tu(t, a)] = r), 403 === r.status && delete tx[t]?.[a], tp.delete(tu(t, a)));
     },
     LOGOUT: function () {
         ((th = {}), (tm = new Set()), (tb = {}), (tx = {}), (tp = new Set()), (tf = {}));
@@ -2420,98 +2420,101 @@ function tS(e) {
         : e;
 }
 let tE = function (e, t) {
-        let l = (0, ej.bG)([tl.A], () => tl.A.hasLoadedExperiments),
-            [n, r, a] = (0, ej.yK)([ty], () => [ty.getLayout(e, t), ty.isFetchingLayout(e, t), ty.getFetchError(e, t)]),
-            i = null == n && null != t && l && !r && null == a;
-        return (
-            s.useEffect(() => {
-                i &&
-                    (async function (e) {
-                        let { tenantId: t, layoutId: l, abortSignal: n } = e;
-                        if (!ty.isFetchingLayout(t, l))
-                            try {
-                                tr.h.dispatch({ type: "LAYOUT_SYSTEM_FETCH", tenantId: t, layoutId: l });
-                                let e = await tn.Bo.get({
-                                    url: tv.Rsh.LAYOUT_SYSTEM(t, l),
-                                    rejectWithError: !0,
-                                    signal: n,
-                                });
-                                tr.h.dispatch({ type: "LAYOUT_SYSTEM_FETCH_SUCCESS", tenantId: t, layout: tS(e.body) });
-                            } catch (n) {
-                                let e = new ta.LG(n);
-                                throw (
-                                    tr.h.dispatch({
-                                        type: "LAYOUT_SYSTEM_FETCH_FAILURE",
-                                        tenantId: t,
-                                        layoutId: l,
-                                        apiError: e,
-                                    }),
-                                    e
-                                );
-                            }
-                    })({ tenantId: e, layoutId: t }).catch(() => {});
-            }, [i, e, t]),
-            { layout: n, loading: r, error: a }
-        );
-    },
-    tC = function (e, t, l) {
-        let n = (0, ej.bG)([tl.A], () => tl.A.hasLoadedExperiments),
-            [r, a, i] = (0, ej.yK)([ty], () => [
-                ty.getTemplateLayout(e, t, l),
-                ty.isFetchingTemplate(e, t, l),
-                ty.getTemplateFetchError(e, t, l),
-            ]),
-            o = null == r && null != t && n && !a && null == i;
-        return (
-            s.useEffect(() => {
-                o &&
-                    (async function (e) {
-                        let { tenantId: t, templateId: l, abortSignal: n, requestParams: r } = e;
-                        if (!ty.isFetchingTemplate(t, l, r))
-                            try {
+    let l = (0, ej.bG)([tl.A], () => tl.A.hasLoadedExperiments),
+        [n, r, a] = (0, ej.yK)([ty], () => [ty.getLayout(e, t), ty.isFetchingLayout(e, t), ty.getFetchError(e, t)]),
+        i = null != t && l && null == a;
+    return (
+        s.useEffect(() => {
+            i &&
+                (async function (e) {
+                    let { tenantId: t, layoutId: l, abortSignal: n } = e;
+                    if (!ty.isFetchingLayout(t, l))
+                        try {
+                            tr.h.dispatch({ type: "LAYOUT_SYSTEM_FETCH", tenantId: t, layoutId: l });
+                            let e = await tn.Bo.get({
+                                url: tv.Rsh.LAYOUT_SYSTEM(t, l),
+                                rejectWithError: !0,
+                                signal: n,
+                            });
+                            tr.h.dispatch({ type: "LAYOUT_SYSTEM_FETCH_SUCCESS", tenantId: t, layout: tS(e.body) });
+                        } catch (n) {
+                            let e = new ta.LG(n);
+                            throw (
                                 tr.h.dispatch({
-                                    type: "LAYOUT_SYSTEM_TEMPLATE_FETCH",
+                                    type: "LAYOUT_SYSTEM_FETCH_FAILURE",
+                                    tenantId: t,
+                                    layoutId: l,
+                                    apiError: e,
+                                }),
+                                e
+                            );
+                        }
+                })({ tenantId: e, layoutId: t }).catch(() => {});
+        }, [i, e, t]),
+        { layout: n, loading: r, error: null == n ? a : null }
+    );
+};
+var tC = l(476231);
+let tT = function (e, t, l) {
+    let n = (0, ej.bG)([tl.A], () => tl.A.hasLoadedExperiments),
+        [r, a, i] = (0, ej.yK)([ty], () => [
+            ty.getTemplateLayout(e, t, l),
+            ty.isFetchingTemplate(e, t, l),
+            ty.getTemplateFetchError(e, t, l),
+        ]),
+        o = tg(t, l),
+        c = (0, tC.A)(() => l, [o]),
+        d = null != t && n && null == i;
+    return (
+        s.useEffect(() => {
+            d &&
+                (async function (e) {
+                    let { tenantId: t, templateId: l, abortSignal: n, requestParams: r } = e;
+                    if (!ty.isFetchingTemplate(t, l, r))
+                        try {
+                            tr.h.dispatch({
+                                type: "LAYOUT_SYSTEM_TEMPLATE_FETCH",
+                                tenantId: t,
+                                templateId: l,
+                                requestParams: r,
+                            });
+                            let e = await tn.Bo.get({
+                                url: tv.Rsh.LAYOUT_SYSTEM_TEMPLATE(t, l),
+                                rejectWithError: !0,
+                                signal: n,
+                                query: r,
+                            });
+                            tr.h.dispatch({
+                                type: "LAYOUT_SYSTEM_TEMPLATE_FETCH_SUCCESS",
+                                tenantId: t,
+                                templateId: l,
+                                requestParams: r,
+                                layout: tS(e.body),
+                            });
+                        } catch (n) {
+                            let e = new ta.LG(n);
+                            throw (
+                                tr.h.dispatch({
+                                    type: "LAYOUT_SYSTEM_TEMPLATE_FETCH_FAILURE",
                                     tenantId: t,
                                     templateId: l,
                                     requestParams: r,
-                                });
-                                let e = await tn.Bo.get({
-                                    url: tv.Rsh.LAYOUT_SYSTEM_TEMPLATE(t, l),
-                                    rejectWithError: !0,
-                                    signal: n,
-                                    query: r,
-                                });
-                                tr.h.dispatch({
-                                    type: "LAYOUT_SYSTEM_TEMPLATE_FETCH_SUCCESS",
-                                    tenantId: t,
-                                    templateId: l,
-                                    requestParams: r,
-                                    layout: tS(e.body),
-                                });
-                            } catch (n) {
-                                let e = new ta.LG(n);
-                                throw (
-                                    tr.h.dispatch({
-                                        type: "LAYOUT_SYSTEM_TEMPLATE_FETCH_FAILURE",
-                                        tenantId: t,
-                                        templateId: l,
-                                        requestParams: r,
-                                        apiError: e,
-                                    }),
-                                    e
-                                );
-                            }
-                    })({ tenantId: e, templateId: t, requestParams: l }).catch(() => {});
-            }, [o, e, t, l]),
-            { layout: r, loading: a, error: i }
-        );
-    };
-var tT = l(575593);
+                                    apiError: e,
+                                }),
+                                e
+                            );
+                        }
+                })({ tenantId: e, templateId: t, requestParams: c }).catch(() => {});
+        }, [d, e, t, c]),
+        { layout: r, loading: a, error: null == r ? i : null }
+    );
+};
+var tI = l(575593);
 l(673033);
-let tI = function () {
+let tL = function () {
         return null;
     },
-    tL = {
+    tw = {
         ContainedHero: eK,
         FullHero: eJ,
         NarrowContent: eG,
@@ -2548,7 +2551,7 @@ let tI = function () {
                     [o, c, d, u],
                 );
             if (null == i) return null;
-            if (i.type === tT.R.BUNDLE) {
+            if (i.type === tI.R.BUNDLE) {
                 let e = l ? 2 : n,
                     s = l ? 1 : r,
                     i = `${e}/${s}`;
@@ -2561,7 +2564,7 @@ let tI = function () {
                     }),
                 });
             }
-            if (i.type === tT.R.PROFILE_EFFECT) {
+            if (i.type === tI.R.PROFILE_EFFECT) {
                 let e = l ? 1 : n,
                     s = l ? 2 : r,
                     i = `${e}/${s}`;
@@ -2589,7 +2592,7 @@ let tI = function () {
         SubLayout: function (e) {
             let { layoutId: t, tenantId: l, skeleton: n, componentMap: r, renderLayout: a } = e,
                 { layout: s, loading: i } = tE(l, t);
-            return i && null != n
+            return i && null == s && null != n
                 ? a({ overrides: r, layout: { id: "skeleton", children: n } })
                 : null == s
                   ? null
@@ -2597,8 +2600,8 @@ let tI = function () {
         },
         SubTemplate: function (e) {
             let { templateId: t, tenantId: l, skeleton: n, requestParams: r, componentMap: a, renderLayout: s } = e,
-                { layout: i, loading: o } = tC(l, t, r);
-            return o && null != n
+                { layout: i, loading: o } = tT(l, t, r);
+            return o && null == i && null != n
                 ? s({ overrides: a, layout: { id: "skeleton", children: n } })
                 : null == i
                   ? null
@@ -2610,17 +2613,17 @@ let tI = function () {
         Text: g,
         Tooltip: y,
         Image: et,
-        Any: tI,
+        Any: tL,
     };
-function tw() {
+function tA() {
     let { overrides: e } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
     return s.useMemo(() => {
-        let t = (0, B.cloneDeep)(tL);
+        let t = (0, B.cloneDeep)(tw);
         if (null != e) for (let [l, n] of Object.entries(e)) null != n && (t[l] = n);
         return t;
     }, [e]);
 }
-function tA(e, t) {
+function tV(e, t) {
     return e.children.map((e) =>
         (function e(t, l) {
             if ("string" == typeof t) return t;
@@ -2635,12 +2638,12 @@ function tA(e, t) {
                     }
                     return null;
                 })(),
-                c = I.has(r) ? { ...s, componentMap: l, renderLayout: tP } : s;
+                c = I.has(r) ? { ...s, componentMap: l, renderLayout: tO } : s;
             return (0, a.jsx)(i, { ...c, children: o }, (0, e6.A)());
         })(e, t),
     );
 }
-class tV extends s.Component {
+class tM extends s.Component {
     state = { hasError: !1 };
     static getDerivedStateFromError() {
         return { hasError: !0 };
@@ -2652,35 +2655,35 @@ class tV extends s.Component {
         return this.state.hasError ? null : this.props.children;
     }
 }
-function tM(e) {
-    let { layout: t, Components: l } = e;
-    return s.useMemo(() => tA(t, l), [t, l]);
-}
 function t_(e) {
+    let { layout: t, Components: l } = e;
+    return s.useMemo(() => tV(t, l), [t, l]);
+}
+function tP(e) {
     let { layout: t, overrides: l, onError: n, onEmptyLayout: r } = e,
-        i = tw({ overrides: l });
+        i = tA({ overrides: l });
     return (
         s.useEffect(() => {
             0 === t.children.length && r?.();
         }, [t, r]),
-        (0, a.jsx)(tV, { onError: n, children: (0, a.jsx)(tM, { layout: t, Components: i }) })
+        (0, a.jsx)(tM, { onError: n, children: (0, a.jsx)(t_, { layout: t, Components: i }) })
     );
 }
-function tP(e) {
-    return (0, a.jsx)(t_, { ...e });
+function tO(e) {
+    return (0, a.jsx)(tP, { ...e });
 }
-var tO = l(758836),
-    tN = l(145031);
-let tB = { prioritizedCurrency: tO.Hi.ORBS };
-var tF = l(993077);
-function tR(e) {
+var tN = l(758836),
+    tB = l(145031);
+let tF = { prioritizedCurrency: tN.Hi.ORBS };
+var tR = l(993077);
+function tH(e) {
     let { color: t, children: l } = e;
-    return (0, a.jsx)(tF.Z, {
+    return (0, a.jsx)(tR.Z, {
         style: { backgroundColor: t, padding: "16px", minWidth: "100px", minHeight: "100px" },
         children: (0, a.jsx)(i.E, { variant: "body-md/semibold", children: l }),
     });
 }
-let tH = {
+let tD = {
     title: "Mana",
     stories: [
         {
@@ -2800,9 +2803,9 @@ let tH = {
                             children: (0, a.jsxs)(f, {
                                 ...e,
                                 children: [
-                                    (0, a.jsx)(tR, { color: "#5865F2", children: "Item 1" }),
-                                    (0, a.jsx)(tR, { color: "#57F287", children: "Item 2" }),
-                                    (0, a.jsx)(tR, { color: "#FEE75C", children: "Item 3" }),
+                                    (0, a.jsx)(tH, { color: "#5865F2", children: "Item 1" }),
+                                    (0, a.jsx)(tH, { color: "#57F287", children: "Item 2" }),
+                                    (0, a.jsx)(tH, { color: "#FEE75C", children: "Item 3" }),
                                 ],
                             }),
                         }),
@@ -2814,9 +2817,9 @@ let tH = {
                                 ...e,
                                 direction: "horizontal",
                                 children: [
-                                    (0, a.jsx)(tR, { color: "#5865F2", children: "Item 1" }),
-                                    (0, a.jsx)(tR, { color: "#57F287", children: "Item 2" }),
-                                    (0, a.jsx)(tR, { color: "#FEE75C", children: "Item 3" }),
+                                    (0, a.jsx)(tH, { color: "#5865F2", children: "Item 1" }),
+                                    (0, a.jsx)(tH, { color: "#57F287", children: "Item 2" }),
+                                    (0, a.jsx)(tH, { color: "#FEE75C", children: "Item 3" }),
                                 ],
                             }),
                         }),
@@ -2827,9 +2830,9 @@ let tH = {
                                 ...e,
                                 direction: "vertical",
                                 children: [
-                                    (0, a.jsx)(tR, { color: "#5865F2", children: "Item 1" }),
-                                    (0, a.jsx)(tR, { color: "#57F287", children: "Item 2" }),
-                                    (0, a.jsx)(tR, { color: "#FEE75C", children: "Item 3" }),
+                                    (0, a.jsx)(tH, { color: "#5865F2", children: "Item 1" }),
+                                    (0, a.jsx)(tH, { color: "#57F287", children: "Item 2" }),
+                                    (0, a.jsx)(tH, { color: "#FEE75C", children: "Item 3" }),
                                 ],
                             }),
                         }),
@@ -2946,8 +2949,8 @@ let tH = {
         },
     ],
 };
-var tD = l(206845);
-let tG = {
+var tG = l(206845);
+let tU = {
         id: "dummy-show-of-skeletons",
         children: [
             {
@@ -3008,7 +3011,7 @@ let tG = {
             },
         ],
     },
-    tU = {
+    tY = {
         title: "Recursive",
         stories: [
             {
@@ -3016,7 +3019,7 @@ let tG = {
                 id: "skulist",
                 component: function (e) {
                     let { skuIds: t, sortPurchased: l, eagerLoad: n, showSkeleton: r } = e,
-                        s = tw();
+                        s = tA();
                     return (0, a.jsxs)("div", {
                         children: [
                             (0, a.jsx)(o.D, {
@@ -3051,7 +3054,7 @@ let tG = {
                                 direction: "horizontal",
                                 children: [
                                     (0, a.jsx)(i.E, { variant: "body-sm/semibold", children: "Avatar Decoration" }),
-                                    (0, a.jsx)(tD.A, {
+                                    (0, a.jsx)(tG.A, {
                                         text: u.intl.string(u.t.OpuAlK),
                                         delay: 0,
                                         "aria-label": !1,
@@ -3072,7 +3075,7 @@ let tG = {
                                 direction: "horizontal",
                                 children: [
                                     (0, a.jsx)(i.E, { variant: "body-sm/semibold", children: "Profile Effect" }),
-                                    (0, a.jsx)(tD.A, {
+                                    (0, a.jsx)(tG.A, {
                                         text: u.intl.string(u.t.OpuAlK),
                                         delay: 0,
                                         "aria-label": !1,
@@ -3093,7 +3096,7 @@ let tG = {
                                 direction: "horizontal",
                                 children: [
                                     (0, a.jsx)(i.E, { variant: "body-sm/semibold", children: "Nameplate" }),
-                                    (0, a.jsx)(tD.A, {
+                                    (0, a.jsx)(tG.A, {
                                         text: u.intl.string(u.t.OpuAlK),
                                         delay: 0,
                                         "aria-label": !1,
@@ -3147,7 +3150,7 @@ let tG = {
                             (0, a.jsx)("br", {}),
                             (0, a.jsx)("hr", {}),
                             (0, a.jsx)("br", {}),
-                            (0, a.jsx)(t_, { layout: e1 }),
+                            (0, a.jsx)(tP, { layout: e1 }),
                         ],
                     });
                 },
@@ -3172,7 +3175,7 @@ let tG = {
                             (0, a.jsx)("br", {}),
                             (0, a.jsx)("hr", {}),
                             (0, a.jsx)("br", {}),
-                            (0, a.jsx)(t_, { layout: tG }),
+                            (0, a.jsx)(tP, { layout: tU }),
                         ],
                     });
                 },
@@ -3180,30 +3183,30 @@ let tG = {
             },
         ],
     };
-var tY = l(88686),
-    t$ = l(780898),
-    tW = l(118555),
-    tz = l(486020);
-let tK = function (e) {
+var t$ = l(88686),
+    tW = l(780898),
+    tz = l(118555),
+    tK = l(486020);
+let tQ = function (e) {
         let { skuId: t, size: l = 128, animated: n = !1 } = e,
             { product: r } = (0, eV.q)(t, !0),
             s = r?.items[0];
         if (null == s) return null;
-        if (s.type === tT.R.AVATAR_DECORATION) {
-            let e = tz.Ay.getAvatarDecorationURL({ avatarDecoration: s, size: l, canAnimate: n });
+        if (s.type === tI.R.AVATAR_DECORATION) {
+            let e = tK.Ay.getAvatarDecorationURL({ avatarDecoration: s, size: l, canAnimate: n });
             return null != e ? (0, a.jsx)("img", { src: e, alt: s.label }) : null;
         }
-        if (s.type === tT.R.PROFILE_EFFECT) {
+        if (s.type === tI.R.PROFILE_EFFECT) {
             let e = s.thumbnailPreviewSrc;
             return (0, a.jsx)("img", { src: e, alt: s.accessibilityLabel });
         }
-        if (s.type === tT.R.NAMEPLATE) {
-            let e = (0, t$.WK)(s);
-            return (0, a.jsx)(tW.A, { nameplate: e, placement: tY.u.PREVIEW });
+        if (s.type === tI.R.NAMEPLATE) {
+            let e = (0, tW.WK)(s);
+            return (0, a.jsx)(tz.A, { nameplate: e, placement: t$.u.PREVIEW });
         }
         return null;
     },
-    tQ = {
+    tq = {
         collections: [
             {
                 id: "layout-system",
@@ -3225,9 +3228,9 @@ let tK = function (e) {
                                                     let t =
                                                         arguments.length > 1 && void 0 !== arguments[1]
                                                             ? arguments[1]
-                                                            : tL;
+                                                            : tw;
                                                     try {
-                                                        return (tA(e, t), !0);
+                                                        return (tV(e, t), !0);
                                                     } catch (e) {
                                                         return !1;
                                                     }
@@ -3238,7 +3241,7 @@ let tK = function (e) {
                                             children: [
                                                 (0, a.jsx)(e2, { value: e, onChange: (e) => t(e) }),
                                                 (0, a.jsx)("hr", {}),
-                                                (0, a.jsx)(t_, { layout: JSON.parse(l) }),
+                                                (0, a.jsx)(tP, { layout: JSON.parse(l) }),
                                             ],
                                         })
                                     );
@@ -3372,10 +3375,10 @@ let tK = function (e) {
                                                 },
                                             }),
                                             (0, a.jsx)(e_.v3.Provider, {
-                                                value: tB,
+                                                value: tF,
                                                 children: (0, a.jsx)("div", {
                                                     style: { position: "relative" },
-                                                    children: (0, a.jsx)(t_, { layout: e }),
+                                                    children: (0, a.jsx)(tP, { layout: e }),
                                                 }),
                                             }),
                                         ],
@@ -3421,7 +3424,7 @@ let tK = function (e) {
                                                 },
                                             ],
                                         };
-                                    return (0, a.jsx)(t_, { layout: n });
+                                    return (0, a.jsx)(tP, { layout: n });
                                 },
                                 controls: {
                                     lightAsset: {
@@ -3443,7 +3446,7 @@ let tK = function (e) {
                                 id: "layout-system-string",
                                 component: function (e) {
                                     let { text: t } = e;
-                                    (0, u.useSyncMessages)(tN.c);
+                                    (0, u.useSyncMessages)(tB.c);
                                     let l = m(t);
                                     return (0, a.jsxs)("div", {
                                         children: [
@@ -3482,7 +3485,7 @@ let tK = function (e) {
                             },
                         ],
                     },
-                    tH,
+                    tD,
                     eF,
                     {
                         title: "Content Wrappers",
@@ -3753,7 +3756,7 @@ let tK = function (e) {
                         ],
                     },
                     eZ,
-                    tU,
+                    tY,
                     {
                         title: "Sku",
                         stories: [
@@ -3775,7 +3778,7 @@ let tK = function (e) {
                                     let { skuId: t } = e;
                                     return (0, a.jsxs)("div", {
                                         children: [
-                                            (0, a.jsx)(tK, { skuId: t }),
+                                            (0, a.jsx)(tQ, { skuId: t }),
                                             (0, a.jsx)("hr", {}),
                                             (0, a.jsx)(i.E, { variant: "body-md/semibold", children: "Sample Skus:" }),
                                             (0, a.jsxs)(p.B, {
@@ -3785,7 +3788,7 @@ let tK = function (e) {
                                                         variant: "body-sm/semibold",
                                                         children: "Avatar Decoration",
                                                     }),
-                                                    (0, a.jsx)(tD.A, {
+                                                    (0, a.jsx)(tG.A, {
                                                         text: u.intl.string(u.t.OpuAlK),
                                                         delay: 0,
                                                         "aria-label": !1,
@@ -3809,7 +3812,7 @@ let tK = function (e) {
                                                         variant: "body-sm/semibold",
                                                         children: "Profile Effect",
                                                     }),
-                                                    (0, a.jsx)(tD.A, {
+                                                    (0, a.jsx)(tG.A, {
                                                         text: u.intl.string(u.t.OpuAlK),
                                                         delay: 0,
                                                         "aria-label": !1,
@@ -3833,7 +3836,7 @@ let tK = function (e) {
                                                         variant: "body-sm/semibold",
                                                         children: "Nameplate",
                                                     }),
-                                                    (0, a.jsx)(tD.A, {
+                                                    (0, a.jsx)(tG.A, {
                                                         text: u.intl.string(u.t.OpuAlK),
                                                         delay: 0,
                                                         "aria-label": !1,
@@ -3878,7 +3881,7 @@ let tK = function (e) {
                                                 children:
                                                     "It's ONLY use is to be overriden by another block in `useComponentRegistry`",
                                             }),
-                                            (0, a.jsx)(O, { children: (0, a.jsx)(tI, {}) }),
+                                            (0, a.jsx)(O, { children: (0, a.jsx)(tL, {}) }),
                                         ],
                                     });
                                 },
