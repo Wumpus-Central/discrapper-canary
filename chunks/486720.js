@@ -1,0 +1,15 @@
+t.exports = {
+    uW: "section_thjc4W",
+    wx: "header_thjc4W",
+    h5: "status_thjc4W",
+    uP: "statusMessage_thjc4W",
+    hN: "searchAction_thjc4W",
+    z: "summary_thjc4W",
+    cK: "matches_thjc4W",
+    YW: "match_thjc4W",
+    my: "avatar_thjc4W",
+    D_: "identity_thjc4W",
+    bZ: "discordIdentity_thjc4W",
+    Pv: "steamIdentity_thjc4W",
+    XI: "action_thjc4W",
+};
