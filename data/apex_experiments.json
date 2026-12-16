@@ -5807,7 +5807,8 @@
     "name": "2026-11-reaction-menu-redesign",
     "kind": "user",
     "defaultConfig": {
-      "enabled": false
+      "enabled": false,
+      "unifiedSearch": true
     },
     "variations": {
       "0": {
@@ -5815,7 +5816,12 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
+        "enabled": true,
+        "unifiedSearch": true
+      },
+      "2": {
+        "enabled": true,
+        "unifiedSearch": false
       }
     }
   },

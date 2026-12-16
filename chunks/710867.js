@@ -1,4 +1,4 @@
-n.d(t, { A: () => iA });
+n.d(t, { A: () => iE });
 var l = n(477900),
     i = n(582128),
     r = n(503698),
@@ -2864,7 +2864,7 @@ class lu extends i.PureComponent {
         });
     }
     renderContent() {
-        let { hideFavorites: e, favorites: t, combinedSearch: n } = this.props,
+        let { hideFavorites: e, favorites: t, searchConfig: n } = this.props,
             { view: i } = this.state;
         return "search" === i.kind
             ? (0, l.jsx)(n_.Ay, {
@@ -3848,7 +3848,7 @@ function ih(e) {
             channel: n,
             onSelectSticker: r,
             closePopout: s,
-            combinedSearch: a,
+            searchConfig: a,
             defaultSearchPlaceholder: o,
             ref: u,
         } = e,
@@ -3859,7 +3859,7 @@ function ih(e) {
         p = i.useRef(null),
         g = (0, Q.P)((e) => e.showPremiumUpsell),
         [x, S] = (0, B.RQ)((e) => [e.searchQuery, e.isSearchSuggestion], w.x),
-        E = i.useRef(""),
+        E = i.useRef(x),
         A = (0, R.pD)(n),
         y = (0, d.bG)([H.default], () => H.default.getCurrentUser()),
         C = eV(A, y, n),
@@ -4101,8 +4101,7 @@ let ix = i.memo(function (e) {
             }),
         });
     }),
-    iS = { onSelectEmoji: () => {}, stickers: null, gifs: null },
-    iE = i.memo(function (e) {
+    iS = i.memo(function (e) {
         let t,
             n,
             r,
@@ -4210,8 +4209,9 @@ let ix = i.memo(function (e) {
             eA = eE && eo,
             ey = (0, B.RQ)((e) => "" !== e.searchQuery);
         (0, t3.Ib)({ tab: ee, hasSearchQuery: ey, location: t3.nZ });
-        let eC = !0 === ex && ey && !eA && ee !== eh.kx.SOUNDBOARD,
-            eI =
+        let eC = (0, nl.T)("expression_picker"),
+            eI = eC && !0 === ex && ey && !eA && ee !== eh.kx.SOUNDBOARD,
+            eb =
                 ((t = (0, d.bG)([lx.Ay], () => lx.Ay.useReducedMotion, [])),
                 (n = i.useRef(null)),
                 (r = i.useRef(null)),
@@ -4231,10 +4231,10 @@ let ix = i.memo(function (e) {
                         (a.current = e.animate([{ transform: `translateY(${s + o}px)` }, { transform: "none" }], {
                             duration: 250,
                             easing: "cubic-bezier(0.22, 1, 0.36, 1)",
-                            delay: 50 * !!eC,
+                            delay: 50 * !!eI,
                             fill: "backwards",
                         })));
-                }, [eC, t]),
+                }, [eI, t]),
                 i.useEffect(
                     () => () => {
                         a.current?.cancel();
@@ -4242,14 +4242,14 @@ let ix = i.memo(function (e) {
                     [],
                 ),
                 m),
-            eb = null != M.guild_id && eS !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
-            eN =
+            eN = null != M.guild_id && eS !== t7.EmojiIntention.NO_CUSTOM_EMOJI,
+            ev =
                 ee === eh.kx.EMOJI
                     ? { type: "emoji", showSortOptions: (0, nb.M)(eS, M.guild_id) }
                     : ee === eh.kx.STICKER && eg
                       ? { type: "sticker" }
                       : null,
-            ev = i.useCallback(
+            eT = i.useCallback(
                 (e) => {
                     if ((!ec && (0, f.ue)()) || (ec && !(em && G)) || eu || e.defaultPrevented) return;
                     let { target: t } = e;
@@ -4278,44 +4278,54 @@ let ix = i.memo(function (e) {
                 },
                 [G, em, ec, eu],
             ),
-            eT = i.useCallback(() => {
+            ek = i.useCallback(() => {
                 (0, B.v8)();
             }, []),
-            ek = i.useCallback(() => {
+            e_ = i.useCallback(() => {
                 (0, B.v8)(void 0, void 0, "escape");
             }, []),
-            e_ = i.useMemo(() => (!0 === eg && null != w ? { onSelect: w } : null), [eg, w]),
-            ej = i.useMemo(() => (!0 === ep && null != P ? { onSelect: P } : null), [ep, P]),
-            eR = i.useMemo(() => (ex ? { onSelectEmoji: L, stickers: e_, gifs: ej } : void 0), [ex, L, e_, ej]),
-            eP = ex ? ef.intl.string(nS.default["5x+7Jv"]) : void 0;
+            ej = i.useMemo(() => (!0 === eg && null != w ? { onSelect: w } : null), [eg, w]),
+            eR = i.useMemo(() => (!0 === ep && null != P ? { onSelect: P } : null), [ep, P]),
+            eP = i.useMemo(() => ({ onSelect: L }), [L]),
+            eL = i.useMemo(
+                () => (eC && ex ? { emoji: eP, stickers: ej, gifs: eR, isTabScoped: !1 } : void 0),
+                [eC, ex, eP, ej, eR],
+            ),
+            ew = i.useMemo(
+                () => eL ?? (ex ? { emoji: eP, stickers: null, gifs: null, isTabScoped: !0 } : void 0),
+                [eL, ex, eP],
+            ),
+            eD = i.useMemo(() => eL ?? { emoji: null, stickers: ej, gifs: null, isTabScoped: !0 }, [eL, ej]),
+            eM = i.useMemo(() => eL ?? { emoji: null, stickers: null, gifs: eR, isTabScoped: !0 }, [eL, eR]),
+            eU = null != eL ? ef.intl.string(nS.default["5x+7Jv"]) : void 0;
         (i.useLayoutEffect(() => {
             function e() {
                 ee === eh.kx.GIF && (0, B.v8)();
             }
             return (
-                Y.addEventListener("mousedown", ev),
-                Y.addEventListener("contextmenu", ev),
-                J.subscribe(ed.jej.POPOUT_CLOSE, ek),
+                Y.addEventListener("mousedown", eT),
+                Y.addEventListener("contextmenu", eT),
+                J.subscribe(ed.jej.POPOUT_CLOSE, e_),
                 t8._.subscribe(ed.jej.CLOSE_GIF_PICKER, e),
                 () => {
-                    (Y.removeEventListener("mousedown", ev),
-                        Y.removeEventListener("contextmenu", ev),
-                        J.unsubscribe(ed.jej.POPOUT_CLOSE, ek),
+                    (Y.removeEventListener("mousedown", eT),
+                        Y.removeEventListener("contextmenu", eT),
+                        J.unsubscribe(ed.jej.POPOUT_CLOSE, e_),
                         t8._.unsubscribe(ed.jej.CLOSE_GIF_PICKER, e));
                 }
             );
-        }, [ee, ek, ev, Y, J]),
+        }, [ee, e_, eT, Y, J]),
             (0, p.tj)(z, { returnRef: C }));
-        let [eL, ew] = (0, y.kn)(es ? [h.M.SOUNDMOJI_BADGE] : []),
-            [eD, eM] = i.useState(!1);
+        let [eV, eW] = (0, y.kn)(es ? [h.M.SOUNDMOJI_BADGE] : []),
+            [eF, eB] = i.useState(!1);
         (i.useEffect(() => {
-            ee === eh.kx.SOUNDBOARD && eM(!0);
+            ee === eh.kx.SOUNDBOARD && eB(!0);
         }, [ee]),
             i.useEffect(
                 () => () => {
-                    eD && ew(t6.i.TAKE_ACTION);
+                    eF && eW(t6.i.TAKE_ACTION);
                 },
-                [eD, ew],
+                [eF, eW],
             ),
             i.useEffect(
                 () => (
@@ -4329,37 +4339,37 @@ let ix = i.memo(function (e) {
             i.useEffect(() => {
                 ((!ec && (0, f.ue)()) || (ec && !em)) && (0, B.v8)(void 0, void 0, "modal");
             }, [em, ec]));
-        let eU = V.soundmoji?.allowSending === !0 && null != D,
-            eV = ex ? 1 + +!!eg + +!!ep + (es && eU ? 1 : 0) : 1,
-            eW = (0, B.RQ)((e) => e.activeViewType?.analyticsName),
-            eF = (0, d.bG)([t2.Ay], () => t2.Ay.emojiPickerSortOrder),
-            eB = i.useMemo(
-                () => ({ height: et, max_height: en, sort_order: eF, num_tabs_visible: eV, entrypoint: eW }),
-                [et, en, eF, eV, eW],
+        let eK = V.soundmoji?.allowSending === !0 && null != D,
+            eG = ex ? 1 + +!!eg + +!!ep + (es && eK ? 1 : 0) : 1,
+            eH = (0, B.RQ)((e) => e.activeViewType?.analyticsName),
+            ez = (0, d.bG)([t2.Ay], () => t2.Ay.emojiPickerSortOrder),
+            eq = i.useMemo(
+                () => ({ height: et, max_height: en, sort_order: ez, num_tabs_visible: eG, entrypoint: eH }),
+                [et, en, ez, eG, eH],
             );
         i.useEffect(() => {
             null != $.current &&
                 !q.current &&
                 (ee === eh.kx.EMOJI
-                    ? Q?.current?.onPickerOpen != null && (Q?.current?.onPickerOpen(eB), (q.current = !0))
+                    ? Q?.current?.onPickerOpen != null && (Q?.current?.onPickerOpen(eq), (q.current = !0))
                     : ee === eh.kx.STICKER
-                      ? Q?.current?.onPickerOpen == null || er || (Q?.current?.onPickerOpen(eB), (q.current = !0))
+                      ? Q?.current?.onPickerOpen == null || er || (Q?.current?.onPickerOpen(eq), (q.current = !0))
                       : (A.Ay.trackWithMetadata(ed.HAw.EXPRESSION_PICKER_OPENED, {
                             width: $.current.offsetWidth,
                             tab: ee,
                             badged: !1,
-                            ...eB,
+                            ...eq,
                         }),
                         (q.current = !0)));
         });
-        let eK = i.useCallback(
+        let eQ = i.useCallback(
                 (e, t) => {
                     ((0, t3.Kh)(), D?.(e, "soundboard_picker", t));
                 },
                 [D],
             ),
-            eG = null != K ? K : "left" === F ? ig.sj : ig.Jg,
-            eH = ep
+            e$ = null != K ? K : "left" === F ? ig.sj : ig.Jg,
+            eZ = ep
                 ? (0, l.jsx)(ix, {
                       id: t4.g9,
                       "aria-controls": t4.ni,
@@ -4367,11 +4377,11 @@ let ix = i.memo(function (e) {
                       isActive: ee === eh.kx.GIF,
                       viewType: eh.kx.GIF,
                       activeViewType: ee,
-                      numTabsVisible: eV,
+                      numTabsVisible: eG,
                       children: ef.intl.string(ef.t["6gUTsS"]),
                   })
                 : null,
-            ez = eg
+            eX = eg
                 ? (0, l.jsx)(ix, {
                       id: eO.LD,
                       "aria-controls": eO.GX,
@@ -4380,24 +4390,24 @@ let ix = i.memo(function (e) {
                       autoFocus: !ei,
                       viewType: eh.kx.STICKER,
                       activeViewType: ee,
-                      numTabsVisible: eV,
+                      numTabsVisible: eG,
                       children: ef.intl.string(ef.t.nf1s3u),
                   })
                 : null,
-            eq = (0, l.jsx)(ix, {
+            eY = (0, l.jsx)(ix, {
                 id: t4.k1,
                 "aria-controls": t4.Do,
                 "aria-selected": ee === eh.kx.EMOJI,
                 isActive: ee === eh.kx.EMOJI,
                 viewType: eh.kx.EMOJI,
                 activeViewType: ee,
-                numTabsVisible: eV,
+                numTabsVisible: eG,
                 children: ef.intl.string(ef.t.Xu3wE3),
             });
         return (0, l.jsx)(S.A, {
             section: ed.JJy.EXPRESSION_PICKER,
             children: (0, l.jsx)(T.nE, {
-                className: s()(ig.T8, eG),
+                className: s()(ig.T8, e$),
                 targetRef: v,
                 position: W,
                 align: F,
@@ -4419,7 +4429,7 @@ let ix = i.memo(function (e) {
                                   ref: $,
                                   children: (0, l.jsxs)("div", {
                                       ref: X,
-                                      className: s()(ig.FG, { [ig.Tm]: eC }),
+                                      className: s()(ig.FG, { [ig.Tm]: eI }),
                                       children: [
                                           (0, l.jsx)("div", {
                                               className: ig.iT,
@@ -4429,18 +4439,18 @@ let ix = i.memo(function (e) {
                                           ex
                                               ? (0, l.jsxs)("nav", {
                                                     className: ig.C$,
-                                                    ref: eI,
+                                                    ref: eb,
                                                     children: [
                                                         (0, l.jsxs)("div", {
                                                             className: ig.CT,
                                                             role: "tablist",
                                                             "aria-label": ef.intl.string(ef.t["2j4Vgd"]),
                                                             children: [
-                                                                eq,
-                                                                ez,
-                                                                eH,
+                                                                eY,
+                                                                eX,
+                                                                eZ,
                                                                 es &&
-                                                                    eU &&
+                                                                    eK &&
                                                                     (0, l.jsx)(ix, {
                                                                         id: t4.N6,
                                                                         "aria-controls": t4.AA,
@@ -4448,12 +4458,12 @@ let ix = i.memo(function (e) {
                                                                         isActive: ee === eh.kx.SOUNDBOARD,
                                                                         viewType: eh.kx.SOUNDBOARD,
                                                                         activeViewType: ee,
-                                                                        numTabsVisible: eV,
+                                                                        numTabsVisible: eG,
                                                                         children: (0, l.jsxs)("div", {
                                                                             className: ig.sd,
                                                                             children: [
                                                                                 ef.intl.string(nS.default.BYt55g),
-                                                                                null != eL &&
+                                                                                null != eV &&
                                                                                     (0, l.jsx)(g.E, {
                                                                                         type: "new",
                                                                                         variant: "primary",
@@ -4463,18 +4473,18 @@ let ix = i.memo(function (e) {
                                                                     }),
                                                             ],
                                                         }),
-                                                        eb || null != eN
+                                                        eN || null != ev
                                                             ? (0, l.jsxs)("div", {
                                                                   className: ig.hE,
                                                                   children: [
-                                                                      null != eN
-                                                                          ? (0, l.jsx)(nC.A, { options: eN })
+                                                                      null != ev
+                                                                          ? (0, l.jsx)(nC.A, { options: ev })
                                                                           : null,
-                                                                      eb
+                                                                      eN
                                                                           ? (0, l.jsx)(ny, {
                                                                                 channel: M,
                                                                                 canAddStickers: !0 === eg,
-                                                                                closePopout: eT,
+                                                                                closePopout: ek,
                                                                             })
                                                                           : null,
                                                                   ],
@@ -4489,9 +4499,9 @@ let ix = i.memo(function (e) {
                                                     channel: M,
                                                     containerWidth: 544,
                                                     onSelectSticker: w,
-                                                    closePopout: eT,
-                                                    combinedSearch: eR,
-                                                    defaultSearchPlaceholder: eP,
+                                                    closePopout: ek,
+                                                    searchConfig: eD,
+                                                    defaultSearchPlaceholder: eU,
                                                     ref: (e) => {
                                                         Q.current = e;
                                                     },
@@ -4502,9 +4512,9 @@ let ix = i.memo(function (e) {
                                                     onSelectGIF: P,
                                                     hideFavorites: j,
                                                     channel: M,
-                                                    combinedSearch: eR ?? iS,
-                                                    defaultSearchPlaceholder: eP ?? (0, ns.w)(),
-                                                    closePopout: eT,
+                                                    searchConfig: eM,
+                                                    defaultSearchPlaceholder: eU ?? (0, ns.w)(),
+                                                    closePopout: ek,
                                                 })
                                               : null,
                                           ee === eh.kx.EMOJI || V.expressionPicker?.onlyEmojis === !0
@@ -4515,17 +4525,17 @@ let ix = i.memo(function (e) {
                                                     channel: M,
                                                     containerWidth: 544,
                                                     pickerIntention: eS,
-                                                    showAddEmojiButton: !ex && eb,
+                                                    showAddEmojiButton: !ex && eN,
                                                     showOptionsButton: !ex,
-                                                    closePopout: eT,
+                                                    closePopout: ek,
                                                     onSelectEmoji: L,
                                                     ref: (e) => {
                                                         Q.current = e;
                                                     },
                                                     isViewingEmojiPacks: eA,
                                                     onViewEmojiPacksChange: eE ? B.ke : void 0,
-                                                    combinedSearch: eR,
-                                                    defaultSearchPlaceholder: eP,
+                                                    searchConfig: ew,
+                                                    defaultSearchPlaceholder: eU,
                                                 })
                                               : null,
                                           ee === eh.kx.SOUNDBOARD
@@ -4533,8 +4543,8 @@ let ix = i.memo(function (e) {
                                                     guildId: M.guild_id,
                                                     channel: M,
                                                     containerWidth: 544,
-                                                    onClose: eT,
-                                                    onSelect: eK,
+                                                    onClose: ek,
+                                                    onSelect: eQ,
                                                     analyticsSource: "expression-picker",
                                                 })
                                               : null,
@@ -4547,6 +4557,6 @@ let ix = i.memo(function (e) {
             }),
         });
     });
-function iA(e) {
-    return (0, nl.G)("expression_picker") ? (0, l.jsx)(iE, { ...e }) : (0, l.jsx)(nn, { ...e });
+function iE(e) {
+    return (0, nl.G)("expression_picker") ? (0, l.jsx)(iS, { ...e }) : (0, l.jsx)(nn, { ...e });
 }
