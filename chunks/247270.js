@@ -330,7 +330,7 @@ function Z(t) {
                                 children: e,
                             }),
                         }),
-                        (0, n.jsx)(o.B, { direction: "horizontal", gap: 8, align: "center", children: s }),
+                        (0, n.jsx)(o.B, { direction: "horizontal", gap: 8, align: "center", wrap: !0, children: s }),
                     ],
                 }),
             }),

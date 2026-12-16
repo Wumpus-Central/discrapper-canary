@@ -207,7 +207,9 @@ let B = Object.assign(
                         children: [
                             null != x
                                 ? (0, i.jsx)("img", { className: U.Z2, src: x, width: 16, height: 16, alt: "" })
-                                : (0, i.jsx)("span", { className: U.qP }),
+                                : null == m
+                                  ? (0, i.jsx)("span", { className: U.qP })
+                                  : null,
                             (0, i.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 children: m?.name != null ? m.name : (0, i.jsx)("div", { className: U.jC }),

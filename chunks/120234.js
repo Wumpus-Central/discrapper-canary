@@ -3,11 +3,47 @@ var r = n(582128),
     l = n(36491),
     s = n(998218);
 let i = new Map(),
-    a = new Set();
-function o(e) {
+    a = new Set(),
+    o = new Set([".", ",", ";", ":", "'", '"']),
+    d = { ")": "(", "]": "[", "}": "{" };
+function u(e) {
     return e.includes("http")
-        ? [...new Set((e.match(s.A.URL_REGEX) ?? []).filter((e) => /^https?:\/\//i.test(e)))].slice(0, 4)
+        ? [
+              ...new Set(
+                  (
+                      e
+                          .replace(/```[\s\S]*?```/g, " ")
+                          .replace(/\\`|``[^`\n]*``|`[^`\n]*`/g, " ")
+                          .replace(/[<>`]/g, " ")
+                          .match(s.A.URL_REGEX) ?? []
+                  )
+                      .filter((e) => /^https?:\/\//i.test(e))
+                      .map(c),
+              ),
+          ].slice(0, 4)
         : [];
+}
+function c(e) {
+    let t = { "(": 0, ")": 0, "[": 0, "]": 0, "{": 0, "}": 0 };
+    for (let n = 0; n < e.length; n++) {
+        let r = e[n];
+        r in t && t[r]++;
+    }
+    let n = e.length;
+    for (; n > 0;) {
+        let r = e[n - 1];
+        if (o.has(r)) {
+            n--;
+            continue;
+        }
+        let l = d[r];
+        if (null != l && t[r] > t[l]) {
+            (t[r]--, n--);
+            continue;
+        }
+        break;
+    }
+    return n === e.length ? e : e.slice(0, n);
 }
 n.d(
     t,
@@ -15,10 +51,10 @@ n.d(
     {
         N$: function (e) {
             r.useEffect(() => {
-                if (0 === o(e).length) return;
+                if (0 === u(e).length) return;
                 let t = setTimeout(async () => {
                     await (async function (e) {
-                        let t = o(e),
+                        let t = u(e),
                             n = t.join(" ");
                         if (!(0 === t.length || i.has(n) || a.has(n))) {
                             a.add(n);
@@ -71,7 +107,7 @@ n.d(
             }, [e]);
         },
         aN: function (e) {
-            let t = i.get(o(e).join(" "));
+            let t = i.get(u(e).join(" "));
             return null != t && t.length > 0 ? t : void 0;
         },
     },

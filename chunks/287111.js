@@ -79,7 +79,7 @@ function w(e, t) {
                         arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                     l = h(e, "chat"),
                     i = l.length > 0 && l.every((e) => "ready" === e.status) ? w(e, "chat") : [];
-                (0, a.dv)(e, t, [...r, ...i], { clarificationAnswers: n });
+                (0, a.dv)(e, t, [...r, ...i], { queueBehindTurn: !0, clarificationAnswers: n });
             },
             XR: function (e, t, n) {
                 let r = h(e, t),

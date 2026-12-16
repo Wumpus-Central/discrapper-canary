@@ -48,6 +48,13 @@ n.d(
                 c = null == s || "" === s.value ? "\u2013" : "number" == typeof s.value ? n.format(s.value) : s.value;
             return { status: "value", text: `${d}${c}`, icon: o?.media ?? null };
         },
+        Mn: function (e, t, n) {
+            let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3],
+                a = e?.fields[t];
+            if (null == a) return i ? { status: "skeleton" } : { status: "hidden" };
+            let s = n(a, [r.o.STRING]);
+            return null == s ? { status: "skeleton" } : { status: "value", text: s.value };
+        },
         eq: function (e, t) {
             return null == e ? 0 : null == t ? a(e.value) : 0 === t.value ? 0 : a(e.value / t.value);
         },

@@ -1,8 +1,8 @@
 l.d(t, { A: () => z });
 var n = l(477900),
     i = l(582128),
-    a = l(855986),
-    r = l(858899),
+    r = l(855986),
+    a = l(858899),
     s = l(691885),
     u = l(150934),
     o = l(103557),
@@ -45,19 +45,19 @@ let G = ["label", "description"];
 function F(e) {
     let t,
         l,
-        r,
+        a,
         { value: s, onChange: u, maxOptionsVisible: o = 6, ...d } = e,
         { allOptions: c, runningIds: f } =
             (i.useEffect(() => {
                 q.A.getDetectableGames();
             }, []),
-            (t = (0, a.bG)([U.A], () => U.A.games)),
-            (l = (0, a.bG)([R.Ay], () =>
+            (t = (0, r.bG)([U.A], () => U.A.games)),
+            (l = (0, r.bG)([R.Ay], () =>
                 R.Ay.getRunningGames()
                     .flatMap((e) => (null != e.id ? [e.id] : []))
                     .join(","),
             )),
-            (r = i.useMemo(() => {
+            (a = i.useMemo(() => {
                 let e = new Set(),
                     l = [];
                 for (let n of t)
@@ -71,7 +71,7 @@ function F(e) {
                         }));
                 return l;
             }, [t])),
-            i.useMemo(() => ({ allOptions: r, runningIds: l.split(",") }), [r, l])),
+            i.useMemo(() => ({ allOptions: a, runningIds: l.split(",") }), [a, l])),
         [p, m] = i.useState(""),
         g = i.useMemo(() => {
             let e, t, l, n;
@@ -111,15 +111,15 @@ function B(e) {
     let {
             def: t,
             heading: l,
-            hint: a,
-            value: r,
+            hint: r,
+            value: a,
             pickingEmpty: s,
             disabled: o,
             onChange: d,
             onPickingEmptyChange: f,
         } = e,
-        p = i.useMemo(() => (Array.isArray(r) ? r : []), [r]),
-        m = Array.isArray(r) && 0 === r.length && !s,
+        p = i.useMemo(() => (Array.isArray(a) ? a : []), [a]),
+        m = Array.isArray(a) && 0 === a.length && !s,
         h = i.useId(),
         g = t.key === $.B;
     return (0, n.jsxs)(D.B, {
@@ -164,7 +164,7 @@ function B(e) {
                     (f(!e), d([]));
                 },
             }),
-            g || null == a ? null : (0, n.jsx)(A.A, { text: a, variant: "body-xs/normal", color: "text-muted" }),
+            g || null == r ? null : (0, n.jsx)(A.A, { text: r, variant: "body-xs/normal", color: "text-muted" }),
         ],
     });
 }
@@ -182,7 +182,7 @@ function z(e) {
             saveTimeoutMs: $,
             children: O,
         } = e,
-        q = (0, a.bG)([w.A], () => w.A.getSettings(t)),
+        q = (0, r.bG)([w.A], () => w.A.getSettings(t)),
         [R, U] = i.useState(W),
         G = JSON.stringify(q?.values ?? null),
         [F, H] = i.useState({ storedKey: G, settings: q });
@@ -202,8 +202,8 @@ function z(e) {
         [Q, ee] = i.useState(!1),
         et = i.useRef(0),
         [el, en] = i.useState(!1),
-        [ei, ea] = i.useState(null),
-        er = i.useId(),
+        [ei, er] = i.useState(null),
+        ea = i.useId(),
         es = i.useId(),
         [eu, eo] = i.useState({}),
         ed = i.useCallback((e, t) => {
@@ -212,7 +212,7 @@ function z(e) {
         ec = i.useCallback(
             (e, t) => {
                 (ee(!1),
-                    ea((t) => (t === e ? null : t)),
+                    er((t) => (t === e ? null : t)),
                     U((l) => {
                         if (!(0, _.OD)(q, e, t)) return { ...l, values: { ...l.values, [e]: t } };
                         let { [e]: n, ...i } = l.values;
@@ -262,7 +262,7 @@ function z(e) {
         eI = (null != ek.values || null != ek.secrets || eC) && !eP,
         eT = i.useCallback(async () => {
             if (eP) return !1;
-            if (null != eE) return (en(!0), ea(eE), document.getElementById(`${er}-${eE}`)?.focus(), !1);
+            if (null != eE) return (en(!0), er(eE), document.getElementById(`${ea}-${eE}`)?.focus(), !1);
             if (!eI || V) return !0;
             (Y(!0), ee(!1));
             let e = ++et.current,
@@ -271,11 +271,11 @@ function z(e) {
                 (!(function (e, t) {
                     let { rebuildRequired: l, notifyAgent: n, incomplete: i = !1 } = t;
                     n || P.A.hasPendingSettingsRequest(e)
-                        ? i || (0, I.dv)(e, N.intl.string(T.default["08bsJL"]))
+                        ? i || (0, I.dv)(e, N.intl.string(T.default["08bsJL"]), void 0, { queueBehindTurn: !0 })
                         : l && (0, S.ss)(e);
                 })(t, { rebuildRequired: e, notifyAgent: g, incomplete: l }),
                     l
-                        ? (0, r.P0)({
+                        ? (0, a.P0)({
                               text: N.intl.formatToPlainString(T.default["xfz7+k"], { items: ew }),
                               variant: "success",
                           })
@@ -322,7 +322,7 @@ function z(e) {
             } finally {
                 Y(!1);
             }
-        }, [eI, eE, R, er, eP, g, b, t, $, V, ew, ek]);
+        }, [eI, eE, R, ea, eP, g, b, t, $, V, ew, ek]);
     function eN(e) {
         let t = [
             e?.hint != null && "" !== e.hint ? e.hint : void 0,
@@ -340,7 +340,7 @@ function z(e) {
         let l = (function (e) {
                 if (ex)
                     return (0, n.jsx)(k.A, {
-                        fieldId: `${er}-${e.key}`,
+                        fieldId: `${ea}-${e.key}`,
                         label: e.label,
                         help: e.hint,
                         labelsInput: !1,
@@ -348,8 +348,8 @@ function z(e) {
                     });
             })(e),
             i = eN(e),
-            a = null == l ? i : eL(e),
-            r = e.key;
+            r = null == l ? i : eL(e),
+            a = e.key;
         if ("select" === e.type) {
             let t = eh(e),
                 i = (e.options ?? []).map((e) => ({ id: e.value, label: e.label, value: e.value }));
@@ -365,7 +365,7 @@ function z(e) {
                                   hideLabel: null != l,
                                   options: i,
                                   value: Array.isArray(t) ? t : [],
-                                  onSelectionChange: (e) => ec(r, e),
+                                  onSelectionChange: (e) => ec(a, e),
                                   selectionMode: "multiple",
                                   wrapTags: !0,
                                   disabled: J,
@@ -376,15 +376,15 @@ function z(e) {
                                   hideLabel: null != l,
                                   options: i,
                                   value: "string" == typeof t ? t : void 0,
-                                  onSelectionChange: (e) => ec(r, e),
+                                  onSelectionChange: (e) => ec(a, e),
                                   selectionMode: "single",
                                   disabled: J,
                                   fullWidth: !0,
                               }),
-                        null != a ? (0, n.jsx)(A.A, { text: a, variant: "body-xs/normal", color: "text-muted" }) : null,
+                        null != r ? (0, n.jsx)(A.A, { text: r, variant: "body-xs/normal", color: "text-muted" }) : null,
                     ],
                 },
-                r,
+                a,
             );
         }
         return "checkbox" === e.type
@@ -396,7 +396,7 @@ function z(e) {
                           (0, n.jsx)(u.S, {
                               label: e.label,
                               checked: !0 === eh(e),
-                              onChange: (e) => ec(r, e),
+                              onChange: (e) => ec(a, e),
                               disabled: J,
                           }),
                           null != i
@@ -409,7 +409,7 @@ function z(e) {
                               : null,
                       ],
                   },
-                  r,
+                  a,
               )
             : "game" === e.type
               ? (0, n.jsx)(
@@ -417,7 +417,7 @@ function z(e) {
                     {
                         def: e,
                         heading: l,
-                        hint: a,
+                        hint: r,
                         value: eh(e),
                         pickingEmpty: !0 === eu[e.key],
                         disabled: J,
@@ -435,13 +435,13 @@ function z(e) {
                           guildId: em,
                           def: e,
                           heading: l,
-                          hint: a,
+                          hint: r,
                           value: eh(e),
                           disabled: J,
-                          onChange: (e) => ec(r, e),
+                          onChange: (e) => ec(a, e),
                           fallback: eD(e, i),
                       },
-                      r,
+                      a,
                   )
                 : eD(e, i);
     }
@@ -449,15 +449,15 @@ function z(e) {
         let l = e.key,
             i = eh(e);
         if (ex) {
-            let t = `${er}-${l}`,
-                a = C(e),
-                r = null != e.hint && "" !== e.hint,
+            let t = `${ea}-${l}`,
+                r = C(e),
+                a = null != e.hint && "" !== e.hint,
                 { markId: s, helpId: u } = (0, k.x)(t),
-                c = [a ? null : s, r ? u : null].filter((e) => null != e).join(" "),
+                c = [r ? null : s, a ? u : null].filter((e) => null != e).join(" "),
                 f = {
                     id: t,
                     name: e.key,
-                    required: a,
+                    required: r,
                     "aria-describedby": "" === c ? void 0 : c,
                     helperText: eL(e),
                     onChange: (e) => ec(l, e),
@@ -468,7 +468,7 @@ function z(e) {
                 {
                     className: K.qs,
                     children: [
-                        (0, n.jsx)(k.A, { fieldId: t, label: e.label, help: e.hint, optional: !a }),
+                        (0, n.jsx)(k.A, { fieldId: t, label: e.label, help: e.hint, optional: !r }),
                         !0 === e.multiline
                             ? (0, n.jsx)(o.f, {
                                   ...f,
@@ -538,7 +538,7 @@ function z(e) {
             return (0, n.jsx)(
                 y.A,
                 {
-                    fieldId: `${er}-${e.name}`,
+                    fieldId: `${ea}-${e.name}`,
                     name: e.name,
                     label: t,
                     help: e.def?.hint,
@@ -717,8 +717,8 @@ function Z(e) {
             def: t,
             heading: l,
             hint: i,
-            value: a,
-            disabled: r,
+            value: r,
+            disabled: a,
             onChange: s,
             options: u,
             placeholder: o,
@@ -726,8 +726,8 @@ function Z(e) {
             onQueryChange: f,
             matchSorterOptions: p,
         } = e,
-        m = (0, M.TN)(a),
-        g = (0, M.Sj)(u, a, (e) => ({ id: e, value: e, label: e })),
+        m = (0, M.TN)(r),
+        g = (0, M.Sj)(u, r, (e) => ({ id: e, value: e, label: e })),
         v = {
             label: t.label,
             hideLabel: null != l,
@@ -735,7 +735,7 @@ function Z(e) {
             placeholder: o,
             onQueryChange: f,
             matchSorterOptions: p,
-            disabled: r,
+            disabled: a,
             fullWidth: !0,
             clearable: !0,
         };
@@ -760,12 +760,12 @@ function Z(e) {
     });
 }
 function V(e) {
-    let { projectId: t, isPreview: l, guildId: a, fallback: r, ...s } = e,
-        u = (0, g.A)(a, s.def.channel_filter),
+    let { projectId: t, isPreview: l, guildId: r, fallback: a, ...s } = e,
+        u = (0, g.A)(r, s.def.channel_filter),
         o = i.useMemo(() => (0, M.TN)(s.value), [s.value]),
-        d = (0, M.Q_)(t, a, l, o);
+        d = (0, M.Q_)(t, r, l, o);
     return null == u
-        ? r
+        ? a
         : (0, n.jsx)(Z, {
               ...s,
               options: u,
@@ -779,18 +779,18 @@ function Y(e) {
 }
 function J(e) {
     let { guildId: t, ...l } = e,
-        { options: i, onQueryChange: a, matchSorterOptions: r } = (0, v.A)(t, (0, M.TN)(l.value));
-    return (0, n.jsx)(Z, { ...l, options: i, onQueryChange: a, matchSorterOptions: r });
+        { options: i, onQueryChange: r, matchSorterOptions: a } = (0, v.A)(t, (0, M.TN)(l.value));
+    return (0, n.jsx)(Z, { ...l, options: i, onQueryChange: r, matchSorterOptions: a });
 }
 function X(e) {
-    let { projectId: t, isPreview: l, guildId: i, fallback: a, ...r } = e;
-    if (null == i) return a;
-    switch (r.def.type) {
+    let { projectId: t, isPreview: l, guildId: i, fallback: r, ...a } = e;
+    if (null == i) return r;
+    switch (a.def.type) {
         case "channel":
-            return (0, n.jsx)(V, { ...r, projectId: t, isPreview: l, guildId: i, fallback: a });
+            return (0, n.jsx)(V, { ...a, projectId: t, isPreview: l, guildId: i, fallback: r });
         case "role":
-            return (0, n.jsx)(Y, { ...r, guildId: i });
+            return (0, n.jsx)(Y, { ...a, guildId: i });
         default:
-            return (0, n.jsx)(J, { ...r, guildId: i });
+            return (0, n.jsx)(J, { ...a, guildId: i });
     }
 }

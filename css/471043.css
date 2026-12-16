@@ -6,15 +6,8 @@
     background: var(--user-profile-overlay-background-hover)
 }
 
-.applicationIcon_p5e8gn,
-.applicationIconPlaceholder_p5e8gn {
+.applicationIcon_p5e8gn {
     border-radius: 2px
 }
 
-.applicationIconPlaceholder_p5e8gn {
-    background-color: var(--background-mod-subtle);
-    height: 16px;
-    width: 16px
-}
-
-/*# sourceMappingURL=471043.5e830b8fbbcaf2d1.css.map*/
+/*# sourceMappingURL=471043.fda98e6649ffdfb4.css.map*/

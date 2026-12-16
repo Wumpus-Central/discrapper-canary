@@ -243,7 +243,7 @@ function j(e) {
     let { resolveFieldValue: t } = u(),
         n = t(e.componentConfig?.fields.image, [R.o.MEDIA]),
         i = t(e.componentConfig?.fields.name, [R.o.STRING]),
-        a = t(e.componentConfig?.fields.description, [R.o.STRING]);
+        a = (0, f.Mn)(e.componentConfig, "description", t, !1);
     return (0, r.jsxs)("div", {
         className: H.E4,
         children: [
@@ -256,14 +256,16 @@ function j(e) {
                     null != i
                         ? (0, r.jsx)(A.E, { variant: "body-sm/medium", lineClamp: 2, children: i.value })
                         : (0, r.jsx)(m, { variant: "body-sm/medium", width: "6ch" }),
-                    null != a
+                    "value" === a.status
                         ? (0, r.jsx)(A.E, {
                               variant: "body-xs/medium",
                               color: "text-subtle",
                               lineClamp: 2,
-                              children: a.value,
+                              children: a.text,
                           })
-                        : (0, r.jsx)(m, { variant: "body-xs/medium", width: "10ch" }),
+                        : "skeleton" === a.status
+                          ? (0, r.jsx)(m, { variant: "body-xs/medium", width: "10ch" })
+                          : null,
                 ],
             }),
         ],
@@ -287,7 +289,7 @@ function K() {
         n = a.useId(),
         i = t(e.components.objective?.fields.image, [R.o.MEDIA]),
         s = t(e.components.objective?.fields.name, [R.o.STRING]),
-        l = t(e.components.objective?.fields.description, [R.o.STRING]),
+        l = (0, f.Mn)(e.components.objective, "description", t, !1),
         o = t(e.components.progress?.fields.current, [R.o.NUMBER]),
         d = t(e.components.progress?.fields.max, [R.o.NUMBER]),
         c = (0, f.eq)(o, d);
@@ -324,14 +326,16 @@ function K() {
                                               children: s.value,
                                           })
                                         : (0, r.jsx)(m, { variant: "heading-xs/medium" }),
-                                    null != l
+                                    "value" === l.status
                                         ? (0, r.jsx)(A.E, {
                                               variant: "body-xs/medium",
                                               color: "text-subtle",
                                               lineClamp: 2,
-                                              children: l.value,
+                                              children: l.text,
                                           })
-                                        : (0, r.jsx)(m, { variant: "body-xs/medium" }),
+                                        : "skeleton" === l.status
+                                          ? (0, r.jsx)(m, { variant: "body-xs/medium" })
+                                          : null,
                                 ],
                             }),
                             null != o

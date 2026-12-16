@@ -635,7 +635,7 @@ class E extends r.A {
             !(function (e) {
                 var t, n;
                 let r = a.Ay.getIFrameModal();
-                if (null == r || !(0, s.A)(e)) return;
+                if (null == e.reason || null == r || !(0, s.A)(e)) return;
                 let { context: l } = e;
                 l.surface.type === i.U.INTERACTION_MODAL &&
                     l.launch?.interactionId === r.interactionId &&

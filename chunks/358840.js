@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697345, Version Hash: 6a0a7fa8c5631e8c3c39065cfc28be21ce121a07`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697352, Version Hash: 9d777ffdc1426a419d766bce1c4ee20b63ee94ab`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697345";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697352";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -18062,7 +18062,7 @@ let pU = "isHideDevBanner",
                     className: t_()(pM.Wz, pM.mr),
                     children: [
                         (0, D.jsx)(pP, { className: pM.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697345" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697352" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -42782,6 +42782,7 @@ class Pz extends el.EventEmitter {
     onFrameHandled;
     handshakeFailureTimeoutId;
     pendingTicketRefreshes = new Set();
+    pendingHandshakes = new Map();
     constructor(e, t, n, i) {
         (super(),
             nC._.subscribe(V.jej.IFRAME_MOUNT, this.handleIFrameMount),
@@ -42818,19 +42819,35 @@ class Pz extends el.EventEmitter {
     };
     handleIFrameUnmount = (e) => {
         let { id: t } = e;
-        (PY.delete(t), PK.delete(t));
+        (PY.delete(t), PK.delete(t), this.pendingHandshakes.delete(t));
         let n = PW.get(t);
         null != n && this.disconnectSocket(n, { code: V.YI$.CLOSE_NORMAL, message: "iFrame gone" }, !0);
     };
-    handleMessage = (e, t, n) => {
-        let i = PW.get(t.iframeId);
+    handleRouteError(e, t, n, i) {
+        let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
+        if (e instanceof yd.A && e.errorCode === V.Lw6.INVALID_PAYLOAD) {
+            if (!i) throw e;
+            return;
+        }
+        let a = { code: e.code ?? V.YI$.CLOSE_ABNORMAL, message: e.message ?? "Unknown" },
+            s = PW.get(t.iframeId);
+        null != s ? (this.disconnectSocket(s, a, !0), r && P$(t, a, n)) : P$(t, a, n);
+    }
+    async awaitRouteEvent(e, t, n, i) {
         try {
-            this.routeEvent(i, t, e, n);
+            await e;
         } catch (e) {
-            if (e instanceof yd.A && e.errorCode === V.Lw6.INVALID_PAYLOAD) throw e;
-            null != i
-                ? this.disconnectSocket(i, { code: e.code, message: e.message }, !0)
-                : P$(t, { code: e.code, message: e.message }, n);
+            this.handleRouteError(e, t, n, !0, i);
+        }
+    }
+    handleMessage = (e, t, n) => {
+        let i = PW.get(t.iframeId),
+            r = Array.isArray(e) && e[0] === PH.A.HANDSHAKE;
+        try {
+            let a = this.routeEvent(i, t, e, n);
+            a instanceof Promise && this.awaitRouteEvent(a, t, n, r);
+        } catch (e) {
+            this.handleRouteError(e, t, n, !1);
         }
     };
     routeEvent(e, t, n, i) {
@@ -42839,10 +42856,11 @@ class Pz extends el.EventEmitter {
         if ("string" == typeof a && a.length > SG.JI) return this.rejectOversizedMessage(t, i);
         switch (r) {
             case PH.A.HANDSHAKE: {
-                let n = a?.sdk_version ?? null;
-                if (((0, PB.Ww)(t.iframeId)?.event({ step: PV.aY.HANDSHAKE, sdkVersion: n }), null != e))
-                    throw new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, "Already connected");
-                return this.handleHandshake(t, a, i);
+                let e = a?.sdk_version ?? null;
+                return (
+                    (0, PB.Ww)(t.iframeId)?.event({ step: PV.aY.HANDSHAKE, sdkVersion: e }),
+                    this.handleHandshake(t, a, i)
+                );
             }
             case PH.A.FRAME:
                 if (this.handleFrameTicketRefresh(e, t, a, i)) return;
@@ -42858,7 +42876,7 @@ class Pz extends el.EventEmitter {
     rejectOversizedMessage = (e, t) => {
         this.logger.warn(`Closing iframe ${e.iframeId}: message over ${SG.JI} characters`);
         let n = { code: V.YI$.CLOSE_UNSUPPORTED, message: "Payload too large" };
-        PY.delete(e.iframeId);
+        (PY.delete(e.iframeId), this.pendingHandshakes.delete(e.iframeId));
         let i = PW.get(e.iframeId);
         null != i ? this.disconnectSocket(i, n) : P$(e, n, t);
     };
@@ -42953,60 +42971,78 @@ class Pz extends el.EventEmitter {
     handleHandshake = async (e, t, i) => {
         let r;
         null != this.handshakeFailureTimeoutId && clearTimeout(this.handshakeFailureTimeoutId);
-        let a = (await n.e(734188).then(n.t.bind(n, 88137, 23))).default;
+        let a = PY.get(e.iframeId);
+        if (null == a)
+            throw (
+                this.logger.error(`Unrecognized iframe ID: ${e.iframeId}`),
+                new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Unrecognized iframe ID ${e.iframeId}`)
+            );
+        let s = (await n.e(734188).then(n.t.bind(n, 88137, 23))).default;
+        if (PY.get(e.iframeId) !== a) return;
         try {
-            a.assert(
+            s.assert(
                 t,
-                LK(a)
+                LK(s)
                     .required()
                     .keys({
-                        v: a.number().min(1).max(1).required(),
-                        encoding: a.string().equal("json").optional(),
-                        client_id: a.string().required(),
-                        frame_id: a.string().required(),
-                        sdk_version: a.string().optional(),
+                        v: s.number().min(1).max(1).required(),
+                        encoding: s.string().equal("json").optional(),
+                        client_id: s.string().required(),
+                        frame_id: s.string().required(),
+                        sdk_version: s.string().optional(),
                     }),
             );
         } catch (e) {
             throw new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, e.message);
         }
-        let s = t.frame_id,
-            l = PY.get(e.iframeId);
-        if (s !== e.iframeId || null == l)
+        let l = t.frame_id;
+        if (l !== e.iframeId)
             throw (
-                this.logger.error(`Unrecognized iframe ID: reported ${s}, expected ${e.iframeId}`),
-                new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Unrecognized iframe ID ${s}`)
+                this.logger.error(`Unrecognized iframe ID: reported ${l}, expected ${e.iframeId}`),
+                new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Unrecognized iframe ID ${l}`)
             );
-        let o = PF(l.contextSource);
-        if (null == o)
+        let o = this.pendingHandshakes.get(e.iframeId);
+        if (null != o && o.origin === e.origin && o.clientId === t.client_id) {
+            o.send = i;
+            return;
+        }
+        let d = PF(a.contextSource);
+        if (null == d)
             throw (
                 this.logger.error(`Could not resolve embedded context for iframe ID ${e.iframeId}`),
-                new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Failed to build embedded context for iframe ID ${s}`)
+                new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Failed to build embedded context for iframe ID ${l}`)
             );
         null != t.sdk_version &&
             K.default.track(V.HAw.ACTIVITY_HANDSHAKE, { application_id: t.client_id, sdk_version: t.sdk_version });
+        let c = { origin: e.origin, clientId: t.client_id, send: i };
+        this.pendingHandshakes.set(e.iframeId, c);
         try {
             r = this.createPostMessageProxySocket({
                 source: e,
-                context: o,
-                postMessageToRPCClient: i,
+                context: d,
+                postMessageToRPCClient: (e, t) => c.send(e, t),
                 version: Number(t.v),
                 logger: this.logger,
                 postClose: P$,
                 encoding: t.encoding ?? "json",
             });
-        } catch (e) {
-            throw (this.logger.error(`Error opening window socket ${e}`), e);
+        } catch (t) {
+            throw (
+                this.pendingHandshakes.get(e.iframeId) === c && this.pendingHandshakes.delete(e.iframeId),
+                this.logger.error(`Error opening window socket ${t}`),
+                t
+            );
         }
         this.logger.info(`Socket Opened: ${r.id}`);
         try {
-            if ((await this.validateSocketClient(r, e.origin, t.client_id), !PY.has(e.iframeId)))
-                throw (
-                    this.logger.error(`Iframe ID ${e.iframeId} no longer exists`),
-                    new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, `Unrecognized iframe ID ${e.iframeId}`)
-                );
-            (PW.set(e.iframeId, r),
-                PY.delete(e.iframeId),
+            if (
+                (await this.validateSocketClient(r, e.origin, t.client_id),
+                PY.get(e.iframeId) !== a || this.pendingHandshakes.get(e.iframeId) !== c)
+            )
+                return;
+            let n = PW.get(e.iframeId);
+            (null != n && this.disconnectSocket(n, { code: V.YI$.CLOSE_NORMAL, message: "Reconnected" }, !0),
+                PW.set(e.iframeId, r),
                 r.authorization.scopes.add(SG.W_),
                 (function (e) {
                     let t = (0, bh.A)(e.context.surface),
@@ -43029,10 +43065,13 @@ class Pz extends el.EventEmitter {
                         r());
                 })(r),
                 this.emit("connect", r),
+                this.pendingHandshakes.delete(e.iframeId),
                 (0, PB.Ww)(e.iframeId)?.event({ step: PV.aY.SDK_READY }),
                 this.logger.info(`Socket Validated: ${r.id}`));
-        } catch (e) {
-            throw (this.logger.info(`Socket Closed: ${r.id}, ${e.message}`), e);
+        } catch (n) {
+            let t = this.pendingHandshakes.get(e.iframeId) === c;
+            if ((t && this.pendingHandshakes.delete(e.iframeId), !t || PY.get(e.iframeId) !== a)) return;
+            throw (this.logger.info(`Socket Closed: ${r.id}, ${n.message}`), n);
         }
     };
     handleClose = async (e, t) => {
@@ -43047,7 +43086,7 @@ class Pz extends el.EventEmitter {
         } catch (e) {
             throw new yd.A({ closeCode: V.YI$.CLOSE_UNSUPPORTED }, e.message);
         }
-        this.disconnectSocket(e, t);
+        PW.get(e.source.iframeId) !== e || this.disconnectSocket(e, t);
     };
 }
 var PX = n(313731);

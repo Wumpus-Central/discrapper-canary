@@ -3,7 +3,7 @@
     Ay: () => ey,
     ensureConnection: () => ed,
     fu: () => e_,
-    P6: () => eE,
+    P6: () => eg,
     y5: () => eS,
     dv: () => eu,
     Wx: () => ec,
@@ -25,8 +25,8 @@ var r = n(158390),
     _ = n(207438),
     h = n(772461),
     f = n(788493),
-    E = n(821759),
-    g = n(223347),
+    g = n(821759),
+    E = n(223347),
     T = n(378749),
     S = n(392739),
     C = n(463660),
@@ -91,7 +91,7 @@ class I {
 var P = n(736553),
     D = n(382541);
 n(205816);
-let J = {
+let k = {
     app_build_request: !0,
     app_profile_updated: !0,
     assistant_delta: !0,
@@ -143,7 +143,7 @@ let J = {
     turn_result: !0,
     usage: !0,
 };
-var k = n(649121),
+var J = n(649121),
     M = n(975189),
     H = n(77729),
     L = n(209489),
@@ -202,8 +202,8 @@ let V = {
         ..._.eI,
         ...h.x9,
         ...f.U,
-        ...E.jn,
-        ...g.p,
+        ...g.jn,
+        ...E.p,
         ...C.VY,
         ...O.qy,
         ...U.Wh,
@@ -291,7 +291,7 @@ function en(e) {
     if (null == t) {
         var n;
         let l = new P.u();
-        ((eg ??= setInterval(eR, 6e4)),
+        ((eE ??= setInterval(eR, 6e4)),
             (t = {
                 lastUsedAt: Date.now(),
                 ws: l,
@@ -425,6 +425,7 @@ function en(e) {
                                                     {
                                                         remix: e.remix,
                                                         copy: e.copy,
+                                                        queueBehindTurn: e.queueBehindTurn,
                                                         clarificationAnswers: e.clarificationAnswers,
                                                         linkEmbeds: e.linkEmbeds,
                                                     },
@@ -485,7 +486,7 @@ function en(e) {
                                                 return;
                                             }
                                             let l = Q[e.kind];
-                                            null != l ? l(e, t) : Object.hasOwn(J, e.kind) && (0, u.OA)(r, e);
+                                            null != l ? l(e, t) : Object.hasOwn(k, e.kind) && (0, u.OA)(r, e);
                                         })(r, l, n.turnReleaseSupported);
                                         let e = r.turn_id;
                                         if (
@@ -598,37 +599,40 @@ function eu(e, t, n) {
     let {
             remix: r,
             copy: l,
-            clarificationAnswers: s,
-            nonce: a,
+            queueBehindTurn: s,
+            clarificationAnswers: a,
+            nonce: o,
         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        o = t.trim(),
-        d = null != n && n.length > 0 ? n : void 0;
-    if ("" === o && null == d && !0 !== l) return !1;
-    let p = (0, c.aN)(o),
-        _ = {
-            content: o,
-            nonce: a ?? (0, i.m)(),
-            attachments: d,
+        d = t.trim(),
+        p = null != n && n.length > 0 ? n : void 0;
+    if ("" === d && null == p && !0 !== l) return !1;
+    let _ = (0, c.aN)(d),
+        h = {
+            content: d,
+            nonce: o ?? (0, i.m)(),
+            attachments: p,
             remix: r,
             copy: l,
-            ...(null != s ? { clarificationAnswers: s } : {}),
-            ...(null != p ? { linkEmbeds: p } : {}),
+            queueBehindTurn: s,
+            ...(null != a ? { clarificationAnswers: a } : {}),
+            ...(null != _ ? { linkEmbeds: _ } : {}),
         },
-        h = j.get(e);
-    if (null != h && ("connecting" === B.get(e) || h.reconnectPending)) return (h.pendingSends.push(_), !0);
-    z(e, _);
+        f = j.get(e);
+    if (null != f && ("connecting" === B.get(e) || f.reconnectPending)) return (f.pendingSends.push(h), !0);
+    z(e, h);
     try {
-        if (null == h) throw Error("Not connected");
+        if (null == f) throw Error("Not connected");
         return (
-            h.ws.sendUserMessage(
-                _.content,
-                _.nonce,
-                _.attachments?.map((e) => e.id),
+            f.ws.sendUserMessage(
+                h.content,
+                h.nonce,
+                h.attachments?.map((e) => e.id),
                 {
-                    remix: _.remix,
-                    copy: _.copy,
-                    clarificationAnswers: _.clarificationAnswers,
-                    linkEmbeds: _.linkEmbeds,
+                    remix: h.remix,
+                    copy: h.copy,
+                    queueBehindTurn: h.queueBehindTurn,
+                    clarificationAnswers: h.clarificationAnswers,
+                    linkEmbeds: h.linkEmbeds,
                 },
             ),
             !0
@@ -636,7 +640,7 @@ function eu(e, t, n) {
     } catch (n) {
         console.error("[conjure] send failed", n);
         let t = n instanceof Error ? n.message : "send failed";
-        return (null == a && (0, u.Gu)(e, t), !1);
+        return (null == o && (0, u.Gu)(e, t), !1);
     }
 }
 function ec(e, t, n) {
@@ -666,14 +670,14 @@ function eh(e, t) {
         : (n.pendingModelSettings = t);
 }
 let ef = new Map();
-function eE(e) {
+function eg(e) {
     let t = (0, d.b)(e);
     if (null == t) return !1;
     if (ef.get(e) === t) return !0;
     let n = j.get(e);
     return null != n && "open" === B.get(e) && (ef.set(e, t), n.ws.sendLoadHistory(t), !0);
 }
-let eg = null,
+let eE = null,
     eT = new Map();
 function eS(e) {
     (eT.set(e, (eT.get(e) ?? 0) + 1), ed(e));
@@ -716,7 +720,7 @@ function eR() {
         eT.has(t) || null != n.runningTurnId || n.pendingSends.length > 0 || (0, O.JP)(t) || d.A.isThinking(t)
             ? (n.lastUsedAt = e)
             : e - n.lastUsedAt >= 6e5 && ea(t);
-    0 === j.size && null != eg && (clearInterval(eg), (eg = null));
+    0 === j.size && null != eE && (clearInterval(eE), (eE = null));
 }
 function eA(e) {
     ea(e);
@@ -766,9 +770,9 @@ let eU = new eO(s.h, {
             if (!l) return !1;
         },
         LOGOUT: function () {
-            if (((0, k.j_)(), 0 === j.size)) return !1;
+            if (((0, J.j_)(), 0 === j.size)) return !1;
             for (let e of Array.from(j.keys())) ea(e);
-            (K.clear(), (0, k.j_)());
+            (K.clear(), (0, J.j_)());
         },
     }),
     ey = eU;

@@ -58,7 +58,11 @@
 }
 
 .rowText_dCcwgH {
-    flex: 1;
+    flex: 1
+}
+
+.historyCard_dCcwgH,
+.rowText_dCcwgH {
     min-width: 0;
     overflow-wrap: anywhere
 }
@@ -70,4 +74,4 @@
     padding: var(--space-16)
 }
 
-/*# sourceMappingURL=b49fd9262d240d63.css.map*/
+/*# sourceMappingURL=941a8f5612fdd0e2.css.map*/

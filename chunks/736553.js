@@ -1,6 +1,6 @@
 (s(323874), s(14289), s(35956));
 var o = s(462887),
-    i = s(413599);
+    n = s(413599);
 s.d(
     t,
     {},
@@ -9,30 +9,30 @@ s.d(
             socket = null;
             supportsPublishOptions = !1;
             open(e) {
-                let { url: t, ticket: s, builder: o = !1, onEvent: i, onPong: n, onClose: r, onError: c } = e;
+                let { url: t, ticket: s, builder: o = !1, onEvent: n, onPong: i, onClose: r, onError: c } = e;
                 this.close();
                 let h = t.replace(/^https:/i, "wss:").replace(/^http:/i, "ws:"),
                     a = new URLSearchParams({ ticket: s, debug: "on_demand", builder: o ? "1" : "0" }),
-                    k = new WebSocket(`${h}/agent/ws?${a}`);
-                ((this.socket = k),
-                    k.addEventListener("message", (e) => {
+                    d = new WebSocket(`${h}/agent/ws?${a}`);
+                ((this.socket = d),
+                    d.addEventListener("message", (e) => {
                         let t;
-                        if (this.socket === k) {
-                            if ("pong" === e.data) return void n?.();
+                        if (this.socket === d) {
+                            if ("pong" === e.data) return void i?.();
                             try {
                                 t = JSON.parse(e.data);
                             } catch (e) {
                                 console.error("[conjure] ws frame parse failed", e);
                                 return;
                             }
-                            ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), i(t));
+                            ("hello" === t.type && (this.supportsPublishOptions = !0 === t.publish_options), n(t));
                         }
                     }),
-                    k.addEventListener("error", (e) => {
-                        this.socket === k && c?.(e);
+                    d.addEventListener("error", (e) => {
+                        this.socket === d && c?.(e);
                     }),
-                    k.addEventListener("close", () => {
-                        this.socket === k && r?.();
+                    d.addEventListener("close", () => {
+                        this.socket === d && r?.();
                     }));
             }
             sendPublishScheduleMessage(e) {
@@ -45,10 +45,11 @@ s.d(
             }
             sendUserMessage(e, t, s) {
                 let {
-                    remix: n,
+                    remix: i,
                     copy: r,
-                    clarificationAnswers: c,
-                    linkEmbeds: h,
+                    queueBehindTurn: c,
+                    clarificationAnswers: h,
+                    linkEmbeds: a,
                 } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(
@@ -57,11 +58,12 @@ s.d(
                         content: e,
                         nonce: t,
                         attachment_ids: s,
-                        remix: n,
+                        remix: i,
                         copy: r,
-                        clarification_answers: c,
-                        link_embeds: h,
-                        theme: (0, o.M)(i.A.theme) ? "dark" : "light",
+                        queue_behind_turn: c,
+                        clarification_answers: h,
+                        link_embeds: a,
+                        theme: (0, o.M)(n.A.theme) ? "dark" : "light",
                     }),
                 );
             }
