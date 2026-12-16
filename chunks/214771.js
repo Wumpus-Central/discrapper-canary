@@ -2,22 +2,23 @@ var i = n(435558),
     r = n.n(i),
     a = n(937724),
     s = n(626584),
-    l = n(967198),
-    o = n(927813),
-    d = n(723176);
-let c = new s.A("NonGuildVersions"),
-    u = new (class {
+    l = n(463347),
+    o = n(967198),
+    d = n(927813),
+    c = n(723176);
+let u = new s.A("NonGuildVersions"),
+    _ = new (class {
         constructor() {
             if (!(0, a.O)()) return;
-            l.A.addChangeListener(
+            o.A.addChangeListener(
                 r().throttle(() => {
-                    d.A.database()?.transaction((e) => {
-                        let t = l.A.getGuildId();
-                        null == t || isNaN(Number(t))
-                            ? d.A.nonGuildVersionsTransaction(e).delete("initial_guild_id")
-                            : d.A.nonGuildVersionsTransaction(e).put({ id: "initial_guild_id", versionString: t });
+                    c.A.database()?.transaction((e) => {
+                        let t = o.A.getGuildId();
+                        null == t || (0, l.tZ)(t) || isNaN(Number(t))
+                            ? c.A.nonGuildVersionsTransaction(e).delete("initial_guild_id")
+                            : c.A.nonGuildVersionsTransaction(e).put({ id: "initial_guild_id", versionString: t });
                     });
-                }, 10 * o.A.Millis.SECOND),
+                }, 10 * d.A.Millis.SECOND),
             );
         }
         actions = {
@@ -26,18 +27,18 @@ let c = new s.A("NonGuildVersions"),
         };
         async getCommittedVersions() {
             try {
-                let e = d.A.nonGuildVersions();
+                let e = c.A.nonGuildVersions();
                 if (null == e) return {};
                 let t = (await e.getMany()).map((e) => [e.id, "version" in e ? e.version : e.versionString]);
                 return Object.fromEntries(t ?? []);
             } catch (e) {
-                return (c.warn("couldn't load guild versions", e), {});
+                return (u.warn("couldn't load guild versions", e), {});
             }
         }
         handleConnectionOpen(e, t) {
             null != e.apiCodeVersion &&
-                d.A.nonGuildVersionsTransaction(t).put({ id: "api_code_version", version: e.apiCodeVersion });
+                c.A.nonGuildVersionsTransaction(t).put({ id: "api_code_version", version: e.apiCodeVersion });
         }
         resetInMemoryState() {}
     })();
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: _ });

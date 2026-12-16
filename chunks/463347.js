@@ -4,7 +4,7 @@ var i = n(648787),
     s = n(302495);
 let l = /^\d+$/;
 function o(e) {
-    return r.Cr.includes(e);
+    return r.Cr.includes(e) || (0, i.s8)(e);
 }
 n.d(
     t,
