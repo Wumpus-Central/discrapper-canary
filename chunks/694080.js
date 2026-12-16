@@ -42,18 +42,21 @@ n.d(
                     null != e && u.default.track(f.HAw.FETCH_USER_OFFER_STARTED, { call_location: e });
                     let { offerId: t } = n,
                         I = h(),
-                        p = await i.Bo.post({
-                            url: f.Rsh.USER_OFFER,
-                            body:
-                                null != I || null != t
-                                    ? { payment_gateway: I, offer_id: t, allow_triggers: !0 }
-                                    : { allow_triggers: !0 },
-                            rejectWithError: !0,
-                            retries: null != c ? c.retries : void 0,
-                        }),
-                        m = p.body.user_trial_offer ?? null,
-                        g = p.body.user_discount_offer ?? null,
-                        T = p.body.available_nudge;
+                        p =
+                            (
+                                await i.Bo.post({
+                                    url: f.Rsh.USER_OFFER,
+                                    body:
+                                        null != I || null != t
+                                            ? { payment_gateway: I, offer_id: t, allow_triggers: !0 }
+                                            : { allow_triggers: !0 },
+                                    rejectWithError: !0,
+                                    retries: null != c ? c.retries : void 0,
+                                })
+                            ).body ?? {},
+                        m = p.user_trial_offer ?? null,
+                        g = p.user_discount_offer ?? null,
+                        T = p.available_nudge;
                     if (null != t && null != g && g.discount_id !== t) {
                         let e = Error("Returned user discount offer does not match offer ID request parameter");
                         throw (E.A.captureException(e, { extra: { offer_id: t, user_discount_offer: g }, ..._ }), e);
@@ -66,8 +69,8 @@ n.d(
                             type: "BILLING_USER_OFFER_FETCH_SUCCESS",
                             userTrialOffer: null == m ? null : o.A.createFromServer(m),
                             userDiscountOffer: null != g ? l.A.createFromServer(g) : null,
-                            shouldTriggerOffer: p.body.should_trigger_offer ?? null,
-                            offerCreated: !0 === p.body.offer_created,
+                            shouldTriggerOffer: p.should_trigger_offer ?? null,
+                            offerCreated: !0 === p.offer_created,
                             availableNudge: T === A.M4.LARGE_FILE_UPLOADS || T === A.M4.CROSS_SERVER_EMOJI ? T : null,
                         }),
                         !0
