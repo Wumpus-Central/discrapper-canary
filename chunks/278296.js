@@ -3,7 +3,7 @@ var n = S(478437),
     u = S(22464),
     l = S(279116),
     t = S(652215);
-let N = Object.freeze({
+let A = Object.freeze({
         [u.y.CHANNEL_SUMMARIES]: {
             key: u.y.CHANNEL_SUMMARIES,
             guildFeature: l.d.SWP_CHANNEL_SUMMARIES_DISABLED,
@@ -15,7 +15,7 @@ let N = Object.freeze({
             channelFlag: l.D.SWP_CHANNEL_MESSAGES_EXCLUDED,
         },
     }),
-    A = new Set([n.r.GUILD_TEXT, n.r.GUILD_ANNOUNCEMENT, n.r.GUILD_FORUM]);
+    N = new Set([n.r.GUILD_TEXT, n.r.GUILD_ANNOUNCEMENT, n.r.GUILD_FORUM, n.r.GUILD_MEDIA]);
 function a(E) {
     return _.MJ(t.xBc.VIEW_CHANNEL, E) && _.MJ(t.xBc.READ_MESSAGE_HISTORY, E);
 }
@@ -28,24 +28,24 @@ S.d(
     {
         Ml: r,
         Wz: a,
-        lo: A,
+        lo: N,
         pY: function (E, e) {
             return (
                 null != E &&
                 null != e &&
-                Object.values(N).some((S) =>
+                Object.values(A).some((S) =>
                     (function (E, e, S) {
                         return (
                             e.guild_id === E.id &&
                             !!r(E, S) &&
                             null ==
-                                (A.has(e.type) ? (e.isNSFW() ? "nsfw" : a(e) ? null : "not_public") : "channel_type") &&
+                                (N.has(e.type) ? (e.isNSFW() ? "nsfw" : a(e) ? null : "not_public") : "channel_type") &&
                             !e.hasFlag(S.channelFlag)
                         );
                     })(E, e, S),
                 )
             );
         },
-        tR: N,
+        tR: A,
     },
 );
