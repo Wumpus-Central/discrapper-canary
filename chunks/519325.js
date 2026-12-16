@@ -1,4 +1,4 @@
-n.d(t, { A: () => $ });
+n.d(t, { A: () => z });
 var i = n(264686),
     r = n(625180),
     a = n(91242),
@@ -55,17 +55,18 @@ function g() {
 var T = n(853555);
 (n(323874), n(14289), n(35956));
 var S = n(539197),
-    N = n(873715);
-let C = null,
-    O = null,
-    R = new Map(),
-    y = null,
-    L = 0;
-function b() {
+    N = n(873715),
+    C = n(580342);
+let O = null,
+    R = null,
+    y = new Map(),
+    L = null,
+    b = 0;
+function D() {
     return window.DiscordNative?.frameDebugger ?? null;
 }
-async function D(e, t) {
-    let n = b(),
+async function v(e, t) {
+    let n = D(),
         i = (function (e) {
             try {
                 return new URL(e.src, window.location.href).origin;
@@ -74,9 +75,9 @@ async function D(e, t) {
             }
         })(t);
     if (null == n || null == i || t.ownerDocument !== document) return null;
-    if (C?.projectId === e && C.origin === i) return C;
-    if (null != O) {
-        let t = O,
+    if (O?.projectId === e && O.origin === i) return O;
+    if (null != R) {
+        let t = R,
             n = await t.result;
         return t.projectId === e && t.origin === i ? n : null;
     }
@@ -92,23 +93,23 @@ async function D(e, t) {
             return null;
         }
         if (
-            (y !== n &&
-                ((y = n),
+            (L !== n &&
+                ((L = n),
                 n.onDetached((e) => {
-                    C?.id === e && ((0, S.nI)(C.projectId), (C = null));
+                    O?.id === e && ((0, S.nI)(O.projectId), (O = null));
                 }),
                 n.onInput?.((e, t) => {
-                    C?.id === e && (0, S.NL)(C.projectId, t);
+                    O?.id === e && (0, S.NL)(O.projectId, t);
                 })),
             a())
         )
             return (n.detach().catch(() => {}), "cancelled");
         let s = { id: r, projectId: e, origin: i, earlierEvents: [] };
         return (
-            (C = s),
+            (O = s),
             (s.earlierEvents = await (async function (e) {
                 let t = await Promise.race([
-                    (0, N.J)(e, `native-cdp-${Date.now()}-${++L}`, {
+                    (0, N.J)(e, `native-cdp-${Date.now()}-${++b}`, {
                         steps: [{ action: "cdp", calls: [{ method: "Runtime.releaseObjectGroup", params: {} }] }],
                         passive: !0,
                     }),
@@ -121,47 +122,47 @@ async function D(e, t) {
             a() ? "cancelled" : s
         );
     })()),
-        (O = r));
+        (R = r));
     try {
         return await r.result;
     } finally {
-        O === r && (O = null);
+        R === r && (R = null);
     }
 }
-function v(e, t) {
+function P(e, t) {
     return { status: "completed", response: { ok: e.ok, results: [e], ...("" === t ? {} : { build: t }) } };
 }
-function P(e) {
-    let t = b(),
-        n = R.get(e);
-    (null != n && ((n.cancelled = !0), R.delete(e)),
-        O?.projectId === e && (O.cancelled = !0),
+function M(e) {
+    let t = D(),
+        n = y.get(e);
+    (null != n && ((n.cancelled = !0), y.delete(e)),
+        R?.projectId === e && (R.cancelled = !0),
         (0, S.nI)(e),
-        null != t && C?.projectId === e && ((C = null), t.detach().catch(() => {})));
+        null != t && O?.projectId === e && ((O = null), t.detach().catch(() => {})));
 }
-var M = n(965528),
-    U = n(485845),
-    w = n(179771),
-    G = n(136722),
-    x = n(803306);
-let k = [w.F.BOT, w.F.APPLICATIONS_COMMANDS],
-    F = new WeakMap();
-function B(e) {
+var U = n(965528),
+    w = n(485845),
+    G = n(179771),
+    x = n(136722),
+    k = n(803306);
+let F = [G.F.BOT, G.F.APPLICATIONS_COMMANDS],
+    B = new WeakMap();
+function V(e) {
     return new Promise((t) => setTimeout(t, e));
 }
-function V(e, t) {
+function H(e, t) {
     return e.width === t.width && e.height === t.height;
 }
-function H(e, t, n) {
+function j(e, t, n) {
     let i = t.width - e.width,
         r = t.height - e.height;
     return i >= -2 && r >= -2 && i <= n && r <= n;
 }
-async function j(e, t) {
+async function W(e, t) {
     let n = t,
-        i = F.get(n),
+        i = B.get(n),
         r = null;
-    for (let t = Date.now() + 1500; Date.now() < t; await B(50)) {
+    for (let t = Date.now() + 1500; Date.now() < t; await V(50)) {
         var a, s;
         let t =
             (a = n = (0, T.UJ)(e) ?? n).isConnected && a.getClientRects().length > 0 && a.clientWidth > 0
@@ -177,24 +178,24 @@ async function j(e, t) {
             () => null,
         ));
         if (null == l) {
-            await B(150);
+            await V(150);
             break;
         }
         let o = l.width > 0 && l.height > 0,
-            d = null != i && V(i.viewport, l),
-            c = d && null != i && V(i.box, t),
-            u = !d && null != r && V(r, l) && H(l, t, 32);
-        if (c || (o && (H(l, t, 2) || u))) {
-            F.set(n, { box: t, viewport: l });
+            d = null != i && H(i.viewport, l),
+            c = d && null != i && H(i.box, t),
+            u = !d && null != r && H(r, l) && j(l, t, 32);
+        if (c || (o && (j(l, t, 2) || u))) {
+            B.set(n, { box: t, viewport: l });
             break;
         }
         r = l;
     }
     return n;
 }
-var W = n(652215),
-    Y = n(165610);
-let K = (function (e) {
+var Y = n(652215),
+    K = n(165610);
+let $ = (function (e) {
     let t = new Map();
     function n(e) {
         let n = t.get(e);
@@ -232,10 +233,10 @@ let K = (function (e) {
     let t = (0, T.UJ)(e);
     return null == t
         ? null
-        : { identity: (0, M.B0)(t), dismiss: () => (0, M.op)(t), open: () => (0, M._q)(t, { beneathBatches: !0 }) };
+        : { identity: (0, U.B0)(t), dismiss: () => (0, U.op)(t), open: () => (0, U._q)(t, { beneathBatches: !0 }) };
 });
 (0, c.h2)((e) => {
-    (P(e), g());
+    (M(e), g());
     let t = (0, T.UJ)(e);
     null != t &&
         (0, A.W)(
@@ -245,21 +246,21 @@ let K = (function (e) {
             { timeoutMs: 2e3, retryMs: 400, sourceMatch: "origin", label: "control end" },
         ).catch(() => {});
 });
-let $ = {
+let z = {
     openConjureAppInstallModal: async function (e) {
         let { onClose: t, ...i } = e,
             { openOAuth2Modal: r } = await Promise.resolve().then(n.bind(n, 610056)),
             a = (function (e) {
                 let { applicationId: t, application: n, guildId: i } = e,
-                    r = n?.integrationTypesConfig?.[U.b.GUILD_INSTALL]?.oauth2InstallParams ?? n?.installParams;
+                    r = n?.integrationTypesConfig?.[w.b.GUILD_INSTALL]?.oauth2InstallParams ?? n?.installParams;
                 return {
                     clientId: t,
                     guildId: i,
                     disableGuildSelect: !0,
-                    integrationType: U.b.GUILD_INSTALL,
-                    scopes: r?.scopes ?? k,
-                    permissions: r?.permissions != null ? G.iu(r.permissions) : void 0,
-                    callback: () => ((0, x.eO)(t, { withMutualGuilds: !0 }), !0),
+                    integrationType: w.b.GUILD_INSTALL,
+                    scopes: r?.scopes ?? F,
+                    permissions: r?.permissions != null ? x.iu(r.permissions) : void 0,
+                    callback: () => ((0, k.eO)(t, { withMutualGuilds: !0 }), !0),
                 };
             })(i),
             s = !1;
@@ -269,7 +270,7 @@ let $ = {
         return l.A.isFocused();
     },
     areTurnNotificationsDisabled: function () {
-        return s.A.getDesktopType() === W.nRU.NEVER;
+        return s.A.getDesktopType() === Y.nRU.NEVER;
     },
     presentTurnNotification: function (e) {
         let { projectId: t, title: r, body: a, route: s, sound: l, volume: c } = e;
@@ -349,16 +350,39 @@ let $ = {
             if (null == n) return { status: "unavailable" };
             let i = null == l ? { uploadToken: void 0 } : await l();
             if (null == i) return { status: "unavailable" };
-            let r = await j(e, n),
-                d = (0, _.WI)(r, { captureId: t, spec: a, build: s, uploadToken: i.uploadToken, resolveUploadUrl: o });
-            function u(e) {
-                return Promise.race([d, new Promise((t) => setTimeout(() => t(null), e))]);
+            let r = await W(e, n),
+                d = new AbortController(),
+                c = { uploadStarted: !1 },
+                A = (0, _.WI)(r, {
+                    captureId: t,
+                    spec: a,
+                    build: s,
+                    uploadToken: i.uploadToken,
+                    resolveUploadUrl: o,
+                    signal: d.signal,
+                    onUploadStart: () => {
+                        c.uploadStarted = !0;
+                    },
+                });
+            async function u(e) {
+                let t;
+                try {
+                    return await Promise.race([
+                        A,
+                        new Promise((n) => {
+                            t = setTimeout(() => n(null), e);
+                        }),
+                    ]);
+                } finally {
+                    void 0 !== t && clearTimeout(t);
+                }
             }
-            let c = await u(3e3);
-            if (null != c) return c;
-            let A = await (0, E.iU)(r, t, a, i.uploadToken);
-            if ("accepted" === A.status) return A;
-            return (await u(3e3)) ?? A;
+            let f = await u(3e3);
+            if (null != f) return f;
+            c.uploadStarted || d.abort();
+            let h = await (0, E.iU)(r, t, a, i.uploadToken);
+            if ("accepted" === h.status || !c.uploadStarted) return h;
+            return (await u(3e3)) ?? h;
         } finally {
             d();
         }
@@ -371,8 +395,8 @@ let $ = {
             if (null == r) return { status: "unavailable" };
             let a = await i?.();
             if (!1 === a) return { status: "unavailable" };
-            let s = await j(e, r),
-                l = (0, M._q)(s);
+            let s = await W(e, r),
+                l = (0, U._q)(s);
             try {
                 let i = !1,
                     r = await (async function (e, t) {
@@ -425,7 +449,7 @@ let $ = {
                         async () => {
                             let r = await (async function (e, t, n) {
                                 let i,
-                                    r = b(),
+                                    r = D(),
                                     a = (function (e) {
                                         if (!0 === e.passive || !0 === e.snapshot || 1 !== e.steps.length) return null;
                                         let t = e.steps[0],
@@ -438,10 +462,10 @@ let $ = {
                                             : n;
                                     })(n);
                                 if (null == r || null == a) return null;
-                                let s = await D(e, t);
+                                let s = await v(e, t);
                                 if (null == s) return null;
                                 if ("cancelled" === s)
-                                    return v(
+                                    return P(
                                         {
                                             action: "cdp",
                                             ok: !1,
@@ -454,16 +478,25 @@ let $ = {
                                 let l = Date.now(),
                                     o = null != r.onInput;
                                 o && (0, S.W8)(e, t);
-                                let d = new Promise((e) => {
-                                    i = setTimeout(() => e("timeout"), 1e4);
-                                });
+                                let d = a.some(
+                                        (e) =>
+                                            null != e &&
+                                            "object" == typeof e &&
+                                            "string" == typeof e.method &&
+                                            e.method.startsWith("Accessibility."),
+                                    )
+                                        ? (0, C.t)(t)
+                                        : null,
+                                    c = new Promise((e) => {
+                                        i = setTimeout(() => e("timeout"), 1e4);
+                                    });
                                 try {
-                                    let t = await Promise.race([r.runBatch(a), d]),
+                                    let t = await Promise.race([r.runBatch(a), c]),
                                         n = Date.now() - l;
                                     if ("timeout" === t)
                                         return (
-                                            P(e),
-                                            v(
+                                            M(e),
+                                            P(
                                                 {
                                                     action: "cdp",
                                                     ok: !1,
@@ -475,7 +508,7 @@ let $ = {
                                             )
                                         );
                                     if (t.stopped)
-                                        return v(
+                                        return P(
                                             {
                                                 action: "cdp",
                                                 ok: !1,
@@ -493,17 +526,17 @@ let $ = {
                                             doc: t.doc,
                                             ...(i.length > 0 ? { events: i } : {}),
                                         };
-                                    return v({ action: "cdp", ok: !0, value: o, ms: n }, t.build);
+                                    return P({ action: "cdp", ok: !0, value: o, ms: n }, t.build);
                                 } catch (t) {
                                     return (
-                                        P(e),
+                                        M(e),
                                         {
                                             status: "failed",
                                             message: t instanceof Error ? t.message : "the preview debugger failed",
                                         }
                                     );
                                 } finally {
-                                    (clearTimeout(i), o && (0, S.bq)(e));
+                                    (clearTimeout(i), d?.(), o && (0, S.bq)(e));
                                 }
                             })(e, s, n);
                             return null != r ? r : ((i = !0), await (0, N.J)(s, t, n));
@@ -514,7 +547,7 @@ let $ = {
                                 : null,
                     );
                 if ("completed" !== r.status) return r;
-                let a = [...K.drain(e), ...l.drain()];
+                let a = [...$.drain(e), ...l.drain()];
                 if (0 === a.length) return r;
                 return { ...r, response: { ...r.response, native: a } };
             } finally {
@@ -525,7 +558,7 @@ let $ = {
         }
     },
     abortPreviewControl: function (e) {
-        (P(e), g());
+        (M(e), g());
         let t = (0, T.UJ)(e);
         null != t &&
             (0, A.W)(
@@ -536,21 +569,21 @@ let $ = {
             ).catch(() => {});
     },
     beginPreviewOperation: function (e) {
-        (K.begin(e),
+        ($.begin(e),
             (function (e) {
-                if (null == b() || R.has(e)) return;
+                if (null == D() || y.has(e)) return;
                 let t = { cancelled: !1 };
-                (R.set(e, t),
+                (y.set(e, t),
                     (0, T.o$)(e, 6e3)
-                        .then((n) => (null == n || t.cancelled ? null : D(e, n)))
+                        .then((n) => (null == n || t.cancelled ? null : v(e, n)))
                         .catch(() => {})
                         .finally(() => {
-                            R.get(e) === t && R.delete(e);
+                            y.get(e) === t && y.delete(e);
                         }));
             })(e));
     },
     endPreviewOperation: function (e) {
-        (K.end(e), P(e), g());
+        ($.end(e), M(e), g());
     },
     releasePreviewControl: function (e) {
         (0, c.GU)(e);
@@ -558,7 +591,7 @@ let $ = {
     reloadAppFrames: function (e, t) {
         if (null != e)
             for (let n of a.A.getAllFrames())
-                (0, Y.x1)(n) &&
+                (0, K.x1)(n) &&
                     n.applicationId === e &&
                     !n.data.proxyTicketRefreshing &&
                     r.A.refreshProxyTicket(n.id, t);

@@ -1,4 +1,4 @@
-(n.d(t, { qM: () => M, fs: () => U, wn: () => v, WI: () => w }),
+(n.d(t, { qM: () => U, fs: () => w, wn: () => P, WI: () => G }),
     n(393431),
     n(532706),
     n(42231),
@@ -79,10 +79,13 @@ let m = new r.Vy("ConjureNativeCapture");
 function g(e, t) {
     return (m.verbose(`native capture not used: ${e}`, t ?? {}), null);
 }
-function T() {
+function T(e) {
+    return e?.aborted === !0;
+}
+function S() {
     return window.DiscordNative?.activityCapture ?? null;
 }
-function S(e) {
+function N(e) {
     let t = e.getBoundingClientRect();
     return t.width < 40 ||
         t.height < 40 ||
@@ -93,37 +96,40 @@ function S(e) {
         ? null
         : t;
 }
-function N(e) {
+function C(e) {
     return e.resolveUploadUrl().catch(() => null);
 }
-function C(e, t, n, i) {
-    return (0, o.e)(e, n, { captureId: t.captureId, meta: i, build: t.build, uploadToken: t.uploadToken });
+function O(e, t, n, i) {
+    return (
+        t.onUploadStart?.(),
+        (0, o.e)(e, n, { captureId: t.captureId, meta: i, build: t.build, uploadToken: t.uploadToken })
+    );
 }
-function O(e, t, n) {
+function R(e, t, n) {
     return (0, d.W)(e, "capture-prepare", null == n ? {} : { spec: n }, { id: t, timeoutMs: 1e3 });
 }
-function R(e, t) {
+function y(e, t) {
     (0, d.W)(e, "capture-release", { prepareId: t }, { timeoutMs: 1e3 }).catch(() => {});
 }
-function y(e) {
+function L(e) {
     let { bounds: t, scale: n } = e;
     return { width: Math.max(1, Math.round(t.width * n)), height: Math.max(1, Math.round(t.height * n)) };
 }
-function L(e, t, n) {
-    let i = T();
+function b(e, t, n) {
+    let i = S();
     return null == i
         ? Promise.reject(Error("activityCapture unavailable"))
         : i.captureImage({
               frameId: e,
               rect: t.bounds,
               viewportSize: t.viewport,
-              outputSize: y(t),
+              outputSize: L(t),
               format: n?.format ?? "webp",
               quality: n?.quality ?? 92,
               timeoutMs: 1500,
           });
 }
-async function b(e, t, n) {
+async function D(e, t, n) {
     let i = performance.now(),
         r = i,
         a = {};
@@ -135,33 +141,35 @@ async function b(e, t, n) {
         return g(e, { ...t, ...a, totalMs: Math.round(performance.now() - i) });
     }
     try {
-        let o,
-            d,
-            c = e.getBoundingClientRect();
+        let o, d;
+        if (T(t.signal)) return l("aborted");
+        let c = e.getBoundingClientRect();
         if (c.width < 40 || c.height < 40) return l("frame too small");
-        let u = N(t);
+        let u = C(t);
         r = performance.now();
         let _ = `capture-prepare-${t.captureId}`;
         try {
-            o = await O(e, _, t.spec);
+            o = await R(e, _, t.spec);
         } catch (t) {
-            return (s("prepare"), R(e, _), l("frame did not prepare", { err: t }));
+            return (s("prepare"), y(e, _), l("frame did not prepare", { err: t }));
         }
         if ((s("prepare"), "ready" !== o.phase)) return l("frame refused", { code: o.code, error: o.error });
         let E = o;
         try {
+            if (T(t.signal)) return l("aborted");
             d = await n(E);
         } catch (e) {
             return (s("image"), l("host capture failed", { err: e }));
         } finally {
-            R(e, _);
+            y(e, _);
         }
         if ((s("image"), d.data.byteLength > 5242880))
             return l("encoded capture too large", { bytes: d.data.byteLength });
         let A = await u;
+        if (T(t.signal)) return l("aborted");
         if (null == A) return l("no upload url");
         let f = new Blob([d.data], { type: d.mimeType }),
-            h = await C(
+            h = await O(
                 A,
                 t,
                 f,
@@ -192,29 +200,29 @@ async function b(e, t, n) {
         return l("threw", { err: e });
     }
 }
-let D = 0;
-async function v(e) {
-    if (null == T()) return g("frame surface capture unavailable");
+let v = 0;
+async function P(e) {
+    if (null == S()) return g("frame surface capture unavailable");
     let t = (0, c.B0)(e);
     if (null == t) return g("frame identity unknown");
-    let n = `capture-prepare-sketch-${++D}`;
+    let n = `capture-prepare-sketch-${++v}`;
     try {
-        let i = await O(e, n, void 0);
+        let i = await R(e, n, void 0);
         if ("ready" !== i.phase) return g("frame refused", { code: i.code, error: i.error });
-        let r = await L(t, i, void 0);
+        let r = await b(t, i, void 0);
         return new Blob([r.data], { type: r.mimeType });
     } catch (e) {
         return g("frame surface capture failed", { err: e });
     } finally {
-        R(e, n);
+        y(e, n);
     }
 }
-async function P(e, t) {
+async function M(e, t) {
     let n,
         { skipWindowPreview: r = !1, onStill: a } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     if (null == window.DiscordNative) return g("not the desktop app");
     if ("visible" !== document.visibilityState) return g("window not visible");
-    let o = S(e);
+    let o = N(e);
     if (null == o) return g("frame not fully on screen");
     if (I(e, o)) return g("frame is covered by Discord UI");
     let d = {
@@ -267,7 +275,7 @@ async function P(e, t) {
         (c?.(), a?.());
     }
     if (null == n) return null;
-    let u = S(e);
+    let u = N(e);
     if (
         null == u ||
         Math.abs(u.left - o.left) > 1 ||
@@ -333,7 +341,7 @@ async function P(e, t) {
     })(n, o, d, t);
     return null == _ ? null : { ..._, rect: o };
 }
-function M() {
+function U() {
     let e = window.DiscordNative;
     return (
         null != e &&
@@ -342,28 +350,30 @@ function M() {
             l.Ay.getMediaEngine().supports(p.O5.WINDOW_PREVIEWS))
     );
 }
-async function U(e, t) {
+async function w(e, t) {
     try {
-        let n = await P(e, void 0, { skipWindowPreview: !0, onStill: t });
+        let n = await M(e, void 0, { skipWindowPreview: !0, onStill: t });
         return n?.blob ?? null;
     } catch (e) {
         return g("threw", { err: e });
     }
 }
-async function w(e, t) {
+async function G(e, t) {
+    if (T(t.signal)) return g("aborted");
     let n = (0, c.B0)(e);
-    if ((null == n && g("frame identity unknown"), null != T() && null != n)) {
-        let i = await b(e, t, (e) => L(n, e, t.spec));
+    if ((null == n && g("frame identity unknown"), null != S() && null != n)) {
+        let i = await D(e, t, (e) => b(n, e, t.spec));
         if (null != i) return i;
+        if (T(t.signal)) return g("aborted");
     }
     if ((0, a.t8)(e)) {
-        let n = await b(e, t, (n) =>
+        let n = await D(e, t, (n) =>
             (async function (e, t, n) {
                 let i = n?.format ?? "webp",
                     r = n?.quality ?? 92,
                     s = (0, a.oe)(e, {
                         rect: t.bounds,
-                        outputSize: y(t),
+                        outputSize: L(t),
                         format: "jpeg" === i ? "jpeg" : "png",
                         quality: r,
                     });
@@ -394,12 +404,14 @@ async function w(e, t) {
             })(e, n, t.spec),
         );
         if (null != n) return n;
+        if (T(t.signal)) return g("aborted");
     }
     return e.ownerDocument !== document
         ? g("frame in another window")
         : (async function (e, t) {
               try {
                   var n, i, r;
+                  if (T(t.signal)) return g("aborted");
                   if (null == window.DiscordNative) return g("not the desktop app");
                   if (
                       ((n = t.spec),
@@ -414,11 +426,12 @@ async function w(e, t) {
                                         : "viewport")))
                   )
                       return g("targeted capture needs the frame DOM", { spec: t.spec });
-                  let a = N(t),
-                      s = await P(e, t.spec);
+                  let a = C(t),
+                      s = await M(e, t.spec);
                   if (null == s) return null;
                   let { rect: l } = s,
                       o = await a;
+                  if (T(t.signal)) return g("aborted");
                   if (null == o) return g("no upload url");
                   let d = {
                           mode: "viewport",
@@ -430,7 +443,7 @@ async function w(e, t) {
                           ...(null == t.build ? {} : { build: t.build }),
                           source: "native",
                       },
-                      c = await C(o, t, s.blob, encodeURIComponent(JSON.stringify(d)));
+                      c = await O(o, t, s.blob, encodeURIComponent(JSON.stringify(d)));
                   if (!c.ok) return g("upload refused", { status: c.status });
                   return (
                       m.verbose("native capture uploaded", { id: t.captureId, bytes: s.blob.size, scale: d.scale }),
