@@ -2799,8 +2799,9 @@ class er extends d.A {
     handleNativeScreenSharePickerError = (e) => {
         this.emit(_.b.NativeScreenSharePickerError, e);
     };
-    handleAudioDeviceModuleErrorCallback = (e, t) => {
-        -100 !== e && this.emit(_.b.AudioDeviceModuleError, "RustAudioDeviceModule", e, t);
+    handleAudioDeviceModuleErrorCallback = (e, t, n) => {
+        -100 !== e &&
+            this.emit(_.b.AudioDeviceModuleError, "RustAudioDeviceModule", e, t, null != n && "" !== n ? n : null);
     };
     handleVideoCodecErrorCallback = (e) => {
         this.emit(_.b.VideoCodecError, e);

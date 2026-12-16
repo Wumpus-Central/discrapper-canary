@@ -1273,8 +1273,13 @@ class nG extends L.Ay.Store {
             e9.on(b.bg.NativeScreenSharePickerError, (e) => {
                 P.h.dispatch({ type: "NATIVE_SCREEN_SHARE_PICKER_ERROR", error: e });
             }),
-            e9.on(b.bg.AudioDeviceModuleError, (e, t, n) => {
-                eL.default.track(eb.HAw.AUDIO_DEVICE_MODULE_ERROR, { audio_device_module: e, code: t, device_name: n });
+            e9.on(b.bg.AudioDeviceModuleError, (e, t, n, i) => {
+                eL.default.track(eb.HAw.AUDIO_DEVICE_MODULE_ERROR, {
+                    audio_device_module: e,
+                    code: t,
+                    device_name: n,
+                    device_flow: i,
+                });
             }),
             e9.on(b.bg.VideoCodecError, (e) => {
                 let t = "encode" === e.mode ? F.iy.VIDEO_ENCODE_ERROR : F.iy.VIDEO_DECODE_ERROR,
