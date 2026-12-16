@@ -1,4 +1,4 @@
-n.d(t, { playgroundConfig: () => ta });
+n.d(t, { playgroundConfig: () => tA });
 var l,
     o,
     a = n(582128),
@@ -10,10 +10,10 @@ var l,
     p = n(308588),
     c = n(43990),
     b = n(192308),
-    _ = n(273185),
-    I = n(661191),
-    m = n(331322),
-    A = n(691885),
+    m = n(273185),
+    _ = n(661191),
+    A = n(331322),
+    I = n(691885),
     E = n(839214),
     N = n(693369),
     f = n(365977),
@@ -93,7 +93,7 @@ function O(e, t, n) {
         r = null == n ? "Any" : g.j[n];
     return { id: `CUSTOM:${e ?? "any"}:${t ?? "any"}:${n ?? "any"}`, label: `${o} / ${a} / ${r}` };
 }
-let R = (0, E.D)(() => ({
+let M = (0, E.D)(() => ({
     selected: null,
     componentRowsByKind: null,
     availableLocales: [],
@@ -101,9 +101,9 @@ let R = (0, E.D)(() => ({
     localeOverride: null,
 }));
 function P(e) {
-    let t = R.useField("componentRowsByKind"),
-        n = R.useField("userStateByKind"),
-        l = R.useField("localeOverride"),
+    let t = M.useField("componentRowsByKind"),
+        n = M.useField("userStateByKind"),
+        l = M.useField("localeOverride"),
         o = s.bt[e];
     return a.useMemo(
         () =>
@@ -131,33 +131,33 @@ function P(e) {
     );
 }
 function C() {
-    let e = R.useField("selected"),
+    let e = M.useField("selected"),
         [t] = a.useState(() => new Date(Date.now() + 6048e5));
     return e?.endDate ?? t;
 }
-function M(e) {
+function R(e) {
     return null == e ? "" : "" !== e.darkUrl ? e.darkUrl : e.lightUrl;
 }
-let v = "__default__";
-var h = n(146587),
-    D = n(771207);
-function L(e) {
+let h = "__default__";
+var v = n(146587),
+    L = n(771207);
+function D(e) {
     let { label: t, value: n, disabled: l } = e;
     return { id: n, value: n, label: t, disabled: l };
 }
-function G(e) {
+function U(e) {
     let t,
         n,
         { componentType: l } = e,
         o = s.bt[l],
-        r = R.useField("selected"),
-        i = R.useField("componentRowsByKind"),
-        u = R.useField("userStateByKind"),
-        p = R.useField("localeOverride"),
-        c = R.useField("availableLocales"),
+        r = M.useField("selected"),
+        i = M.useField("componentRowsByKind"),
+        u = M.useField("userStateByKind"),
+        p = M.useField("localeOverride"),
+        c = M.useField("availableLocales"),
         b =
             ((t = s.bt[l]),
-            (n = R.useField("componentRowsByKind")),
+            (n = M.useField("componentRowsByKind")),
             a.useMemo(() => {
                 let e = n?.get(t) ?? [],
                     l = new Map();
@@ -168,62 +168,60 @@ function G(e) {
                 }
                 return [...l.values()];
             }, [n, t])),
-        _ = a.useMemo(
+        m = a.useMemo(
             () =>
-                (0, h.getLanguages)()
+                (0, v.getLanguages)()
                     .filter((e) => e.enabled && "en-US" !== e.code)
                     .map((e) => ({ label: e.name, value: e.code }))
                     .sort((e, t) => e.label.localeCompare(t.label)),
             [],
         ),
-        I = a.useMemo(() => {
+        _ = a.useMemo(() => {
             let e;
             return (
                 (e = new Set(c)),
                 [
-                    { label: "Default (en-US)", value: v },
-                    ..._.filter((e) => "en-US" !== e.value).map((t) => ({
-                        label: t.label,
-                        value: t.value,
-                        disabled: !e.has(t.value),
-                    })),
+                    { label: "Default (en-US)", value: h },
+                    ...m
+                        .filter((e) => "en-US" !== e.value)
+                        .map((t) => ({ label: t.label, value: t.value, disabled: !e.has(t.value) })),
                 ]
             );
-        }, [c, _]),
+        }, [c, m]),
         E = (i?.get(o)?.length ?? 0) > 0;
     if (null == r || !E) return null;
     let f = b.length >= 1,
-        T = [{ label: "Default", value: v }, ...b.map((e) => ({ label: e.label, value: e.id }))];
+        T = [{ label: "Default", value: h }, ...b.map((e) => ({ label: e.label, value: e.id }))];
     return (0, d.jsx)("div", {
-        className: D.k,
-        children: (0, d.jsxs)(m.B, {
+        className: L.k,
+        children: (0, d.jsxs)(A.B, {
             gap: 16,
             children: [
                 f &&
-                    (0, d.jsx)(A.l, {
+                    (0, d.jsx)(I.l, {
                         label: "User State",
-                        value: u.get(o) ?? v,
+                        value: u.get(o) ?? h,
                         onSelectionChange: (e) =>
                             (function (e, t) {
                                 if (!(0, N.Uy)(e)) return;
                                 let n = s.bt[e],
-                                    l = new Map(R.getState().userStateByKind);
-                                (null == t ? l.delete(n) : l.set(n, t), R.setState({ userStateByKind: l }));
-                            })(l, e === v ? null : e),
+                                    l = new Map(M.getState().userStateByKind);
+                                (null == t ? l.delete(n) : l.set(n, t), M.setState({ userStateByKind: l }));
+                            })(l, e === h ? null : e),
                         options: T,
-                        formatOption: L,
+                        formatOption: D,
                         selectionMode: "single",
                         fullWidth: !0,
                     }),
-                (0, d.jsx)(A.l, {
+                (0, d.jsx)(I.l, {
                     label: "Locale",
-                    value: p ?? v,
+                    value: p ?? h,
                     onSelectionChange: (e) => {
                         var t;
-                        return ((t = e === v ? null : e), void R.setState({ localeOverride: t }));
+                        return ((t = e === h ? null : e), void M.setState({ localeOverride: t }));
                     },
-                    options: I,
-                    formatOption: L,
+                    options: _,
+                    formatOption: D,
                     selectionMode: "single",
                     fullWidth: !0,
                 }),
@@ -231,28 +229,30 @@ function G(e) {
         }),
     });
 }
-var U = n(576310),
-    x = n(767589);
+var x = n(741384),
+    G = n(767589);
 function B(e, t) {
-    return U.m.create({ contentIdentifier: e, properties: t });
+    return x.m.create({ contentIdentifier: e, properties: t });
 }
 function F(e, t, n, l) {
-    return { id: e, component_type: t, promotion_id: n, properties: (0, x.ob)(U.m, l) };
+    return { id: e, component_type: t, promotion_id: n, properties: (0, G.ob)(x.m, l) };
 }
 function k(e, t) {
-    return e === M(t) ? t : "" !== e ? { lightUrl: e, darkUrl: e, lightStaticUrl: e, darkStaticUrl: e } : void 0;
+    return e === R(t) ? t : "" !== e ? { lightUrl: e, darkUrl: e, lightStaticUrl: e, darkStaticUrl: e } : void 0;
 }
-var W = n(117513);
-let j = "playground-announcement-modal",
-    V = I.default.fromTimestamp(Date.UTC(2016, 0, 1)),
-    K = {
+var V = n(117513);
+let W =
+        "https://cdn.discordapp.com/assets/content/2c74e3655641888bfb9bbf8070c30b8230551754fd0a22f660d8cb3cae5c9679.svg",
+    j = "playground-announcement-modal",
+    K = _.default.fromTimestamp(Date.UTC(2016, 0, 1)),
+    w = {
         name: "Announcement Modal",
         id: "announcement-modal",
         component: function (e) {
             let t = P(s.oW.ANNOUNCEMENT_MODAL_VARIANT_1),
                 l = t?.properties.announcementModalVariant1 ?? null;
             return (0, d.jsx)("div", {
-                className: W.MT,
+                className: V.MT,
                 children: (0, d.jsx)(c.$, {
                     variant: "expressive",
                     size: "md",
@@ -263,7 +263,7 @@ let j = "playground-announcement-modal",
                             a,
                             r =
                                 ((t = e.heroAssetUrl),
-                                (o = (0, _.r1)(t)),
+                                (o = (0, m.r1)(t)),
                                 (a = {
                                     modalTopPill: e.modalTopPill,
                                     header: e.header,
@@ -383,7 +383,7 @@ let j = "playground-announcement-modal",
                                     (0, d.jsx)(e, {
                                         renderModalProps: t,
                                         componentId: j,
-                                        promotionId: V,
+                                        promotionId: K,
                                         properties: r,
                                     });
                             },
@@ -393,7 +393,7 @@ let j = "playground-announcement-modal",
                 }),
             });
         },
-        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.ANNOUNCEMENT_MODAL_VARIANT_1 }),
+        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.ANNOUNCEMENT_MODAL_VARIANT_1 }),
         useDefaultOverrides: () => {
             let e = P(s.oW.ANNOUNCEMENT_MODAL_VARIANT_1),
                 t = e?.properties.announcementModalVariant1 ?? null;
@@ -423,12 +423,7 @@ let j = "playground-announcement-modal",
                 type: "text",
                 defaultValue: "Bigger uploads, HD video, custom emoji everywhere, and more.",
             },
-            heroAssetUrl: {
-                label: "Hero Asset URL (image or video)",
-                type: "text",
-                defaultValue:
-                    "https://cdn.discordapp.com/assets/content/2c74e3655641888bfb9bbf8070c30b8230551754fd0a22f660d8cb3cae5c9679.svg",
-            },
+            heroAssetUrl: { label: "Hero Asset URL (image or video)", type: "text", defaultValue: W },
             buttonCopy: { label: "Button Copy", type: "text", defaultValue: "Get Nitro" },
             buttonAction: {
                 label: "Button Action",
@@ -466,11 +461,31 @@ let j = "playground-announcement-modal",
             },
         },
     };
-var z = n(520361),
-    H = n(822571),
-    w = n(662367);
-let Y = "playground-billing-settings-banner",
-    $ = {
+var z = n(613054);
+let H = "playground-announcement-modal-two-panel",
+    Y = _.default.fromTimestamp(Date.UTC(2016, 0, 1)),
+    $ = Array.from({ length: 3 }, () => ({
+        asset: { lightUrl: W, darkUrl: W, lightStaticUrl: W, darkStaticUrl: W },
+        title: "Title Slot One",
+        body: "Gorgeous bit of Nitro copy over two lines like so.",
+    }));
+function X(e) {
+    return !0 !== e.longCopy;
+}
+var q = n(85042),
+    J = n(547692);
+let Z = "playground-announcement-modal-video-led",
+    Q = _.default.fromTimestamp(Date.UTC(2016, 0, 1)),
+    ee = [
+        { icon: q.M8.XBOX, title: "", body: "Play 50+ games with Xbox Game Pass." },
+        { icon: q.M8.GAME_CONTROLLER, title: "", body: "Save on Logitech G, SteelSeries & more." },
+        { icon: q.M8.ORBS, title: "", body: "Earn monthly Orbs with a Quest Multiplier." },
+    ];
+var et = n(520361),
+    en = n(822571),
+    el = n(662367);
+let eo = "playground-billing-settings-banner",
+    ea = {
         name: "Nitro Settings Banner",
         id: "billing-settings-banner",
         component: function (e) {
@@ -479,14 +494,14 @@ let Y = "playground-billing-settings-banner",
                 l,
                 o = P(s.oW.BILLING_SETTINGS_BANNER),
                 a = o?.properties.billingSettingsBanner ?? null,
-                r = R.useField("selected"),
+                r = M.useField("selected"),
                 i = C(),
-                u = H.A.createFromServer(
+                u = en.A.createFromServer(
                     F(
-                        Y,
+                        eo,
                         s.oW.BILLING_SETTINGS_BANNER,
                         r?.id ?? "",
-                        B(Y, {
+                        B(eo, {
                             oneofKind: "billingSettingsBanner",
                             billingSettingsBanner:
                                 ((t = e.showButton
@@ -520,13 +535,13 @@ let Y = "playground-billing-settings-banner",
                                     button: t,
                                     helpArticle: n,
                                 }),
-                                null != a ? { ...a, ...l } : z.h.create(l)),
+                                null != a ? { ...a, ...l } : et.h.create(l)),
                         }),
                     ),
                 );
-            return (0, d.jsx)("div", { className: W.MT, children: (0, d.jsx)(w.I, { component: u, endDate: i }) });
+            return (0, d.jsx)("div", { className: V.MT, children: (0, d.jsx)(el.I, { component: u, endDate: i }) });
         },
-        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.BILLING_SETTINGS_BANNER }),
+        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.BILLING_SETTINGS_BANNER }),
         useDefaultOverrides: () => {
             let e = P(s.oW.BILLING_SETTINGS_BANNER),
                 t = e?.properties.billingSettingsBanner ?? null;
@@ -535,7 +550,7 @@ let Y = "playground-billing-settings-banner",
                 : {
                       header: t.header,
                       body: t.body,
-                      assetUrl: M(t.asset),
+                      assetUrl: R(t.asset),
                       showButton: null != t.button,
                       buttonCopy: t.button?.copy ?? "",
                       buttonAction: t.button?.buttonAction ?? p.dz.UNSPECIFIED,
@@ -598,9 +613,9 @@ let Y = "playground-billing-settings-banner",
             helpArticleLinkText: { label: "Help Article Link Text", type: "text", defaultValue: "Terms apply." },
         },
     };
-var q = n(959129),
-    X = n(106512),
-    Z =
+var er = n(959129),
+    ei = n(106512),
+    ed =
         (((o = {}).SEASONAL_GIFTING_2024_BALLOONS_REWARD_SKU_ID = "1301993378484850769"),
         (o.SEASONAL_GIFTING_2024_CAT_EARS_REWARD_SKU_ID = "1301993378484850771"),
         (o.SEASONAL_GIFTING_2024_SNOWFLAKES_REWARD_SKU_ID = "1301993378484850773"),
@@ -632,24 +647,24 @@ var q = n(959129),
         (o.SEASONAL_GIFTING_2026_CANDY_COTTAGE_SKU_ID = "1578490705100406967"),
         (o.SEASONAL_GIFTING_2026_SWEET_ESCAPE_SKU_ID = "1578503474772189184"),
         o),
-    J = n(67948),
-    Q = n(73153),
-    ee = n(793574),
-    et = n(688810),
-    en = n(778705),
-    el = n(852218),
-    eo = n(682901);
-let ea = "playground-gift-customization-banner",
-    er = "playground-gift-customization-banner-promotion",
-    ei = Z.VALENTINES_GIFTING_2026_FULL_HEARTS_SKU_ID;
-var ed = n(605433),
-    es = n(95701);
-function eu(e) {
+    es = n(67948),
+    eu = n(73153),
+    ep = n(793574),
+    ec = n(688810),
+    eb = n(778705),
+    em = n(852218),
+    e_ = n(682901);
+let eA = "playground-gift-customization-banner",
+    eI = "playground-gift-customization-banner-promotion",
+    eE = ed.VALENTINES_GIFTING_2026_FULL_HEARTS_SKU_ID;
+var eN = n(605433),
+    ef = n(95701);
+function eT(e) {
     let { id: t, component_type: n, promotion_id: l, properties: o } = e,
         r = C().getTime();
     a.useEffect(() => {
         ((0, i.Ak)(),
-            Q.h.dispatch({
+            eu.h.dispatch({
                 type: "PREMIUM_MARKETING_PREVIEW",
                 data: {
                     id: t,
@@ -660,7 +675,7 @@ function eu(e) {
                         id: l,
                         start_date: new Date(0).toISOString(),
                         end_date: new Date(r).toISOString(),
-                        promotion_type: el.pt.MARKETING_MOMENT,
+                        promotion_type: em.pt.MARKETING_MOMENT,
                         flags: 0,
                         partner_id: null,
                     },
@@ -668,23 +683,23 @@ function eu(e) {
             }));
     }, [t, n, l, o, r]);
 }
-var ep = n(652215);
-let ec = "playground-gift-icon",
-    eb = (0, es.createChannelRecord)({ id: "1", guild_id: "1", type: ep.rbe.GUILD_TEXT, name: "playground" });
-var e_ = n(720119),
-    eI = n(40493);
-function em() {}
-let eA = (0, es.createChannelRecord)({ id: "1", guild_id: "1", type: ep.rbe.GUILD_TEXT, name: "playground" });
-var eE = n(978656);
-let eN = "playground-gift-plan-selection-card-banner",
-    ef = "playground-gift-plan-selection-card-banner-promotion",
-    eT = Z.VALENTINES_GIFTING_2026_FULL_HEARTS_SKU_ID;
-var eg = n(823901);
-function eS() {}
-let ey = "playground-gift-reminder-nagbar";
-var eO = n(670474),
-    eR = n(371764);
-let eP = {
+var eg = n(652215);
+let eS = "playground-gift-icon",
+    ey = (0, ef.createChannelRecord)({ id: "1", guild_id: "1", type: eg.rbe.GUILD_TEXT, name: "playground" });
+var eO = n(720119),
+    eM = n(40493);
+function eP() {}
+let eC = (0, ef.createChannelRecord)({ id: "1", guild_id: "1", type: eg.rbe.GUILD_TEXT, name: "playground" });
+var eR = n(978656);
+let eh = "playground-gift-plan-selection-card-banner",
+    ev = "playground-gift-plan-selection-card-banner-promotion",
+    eL = ed.VALENTINES_GIFTING_2026_FULL_HEARTS_SKU_ID;
+var eD = n(823901);
+function eU() {}
+let ex = "playground-gift-reminder-nagbar";
+var eG = n(670474),
+    eB = n(371764);
+let eF = {
     name: "Marketing Page Banner",
     id: "marketing-page-banner",
     component: function (e) {
@@ -714,10 +729,10 @@ let eP = {
                       }
                     : void 0),
                 (n = { assetUrl: e.assetUrl, header: e.header, body: e.body, button: t }),
-                null != o ? { ...o, ...n } : { helpArticleId: "", buttonVariant: eO.F.UNSPECIFIED, ...n });
+                null != o ? { ...o, ...n } : { helpArticleId: "", buttonVariant: eG.F.UNSPECIFIED, ...n });
         return (0, d.jsx)("div", {
-            className: W.MT,
-            children: (0, d.jsx)(eR.x, {
+            className: V.MT,
+            children: (0, d.jsx)(eB.x, {
                 componentId: "playground-marketing-page-banner",
                 componentType: s.oW.MARKETING_PAGE_BANNER,
                 promotionId: "playground-marketing-page-banner-promotion",
@@ -725,7 +740,7 @@ let eP = {
             }),
         });
     },
-    ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.MARKETING_PAGE_BANNER }),
+    ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.MARKETING_PAGE_BANNER }),
     useDefaultOverrides: () => {
         let e = P(s.oW.MARKETING_PAGE_BANNER),
             t = e?.properties.marketingPageBanner ?? null;
@@ -793,45 +808,45 @@ let eP = {
         },
     },
 };
-var eC = n(754804);
-let eM = "playground-nagbar",
-    ev = I.default.fromTimestamp(Date.UTC(2016, 0, 1));
-var eh = n(834730),
-    eD = n(709870),
-    eL = n(37126),
-    eG = n(297204);
-let eU =
+var ek = n(754804);
+let eV = "playground-nagbar",
+    eW = _.default.fromTimestamp(Date.UTC(2016, 0, 1));
+var ej = n(834730),
+    eK = n(709870),
+    ew = n(37126),
+    ez = n(297204);
+let eH =
         "https://cdn.discordapp.com/assets/content/ce3500be6abe18b64c923af6d520c74cc915387831c4cdd5e4240d175417a87a.svg",
-    ex = "playground-payment-modal-banner",
-    eB = {
+    eY = "playground-payment-modal-banner",
+    e$ = {
         name: "Payment Modal Banner",
         id: "payment-modal-banner",
         component: function (e) {
             let { body: t, assetUrl: n, gradient: l } = e,
                 o = P(s.oW.PAYMENT_MODAL_BANNER);
-            eu(
+            eT(
                 (function (e, t) {
                     let { body: n, assetUrl: l, gradient: o } = e,
                         a = { assetUrl: l, body: n, gradient: o },
-                        r = B(ex, {
+                        r = B(eY, {
                             oneofKind: "paymentModalBanner",
                             paymentModalBanner: null != t ? { ...t, ...a } : { header: "", ...a },
                         });
-                    return F(ex, s.oW.PAYMENT_MODAL_BANNER, "playground-payment-modal-banner-promotion", r);
+                    return F(eY, s.oW.PAYMENT_MODAL_BANNER, "playground-payment-modal-banner-promotion", r);
                 })({ body: t, assetUrl: n, gradient: l }, o?.properties.paymentModalBanner ?? null),
             );
-            let { analyticsLocations: a } = (0, et.Ay)(ee.A.PAYMENT_FLOW_TEST_PAGE);
+            let { analyticsLocations: a } = (0, ec.Ay)(ep.A.PAYMENT_FLOW_TEST_PAGE);
             return (0, d.jsx)("div", {
-                className: W.MT,
+                className: V.MT,
                 children: (0, d.jsx)(c.$, {
                     variant: "expressive",
                     size: "md",
                     text: "Open Payment Modal",
-                    onClick: () => (0, en.A)({ subscriptionTier: eo.pe.TIER_2, analyticsLocations: a }),
+                    onClick: () => (0, eb.A)({ subscriptionTier: e_.pe.TIER_2, analyticsLocations: a }),
                 }),
             });
         },
-        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.PAYMENT_MODAL_BANNER }),
+        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PAYMENT_MODAL_BANNER }),
         useDefaultOverrides: () => {
             let e = P(s.oW.PAYMENT_MODAL_BANNER),
                 t = e?.properties.paymentModalBanner ?? null;
@@ -843,60 +858,60 @@ let eU =
                 type: "text",
                 defaultValue: "Your Nitro offer is waiting - subscribe now to claim it.",
             },
-            assetUrl: { label: "Asset URL", type: "text", defaultValue: eU },
+            assetUrl: { label: "Asset URL", type: "text", defaultValue: eH },
             gradient: {
                 label: "Background Gradient",
                 type: "select",
-                defaultValue: eG.y.UNSPECIFIED,
+                defaultValue: ez.y.UNSPECIFIED,
                 options: [
-                    { label: "Unspecified (blurple)", value: eG.y.UNSPECIFIED },
-                    { label: "Blurple", value: eG.y.BLURPLE },
-                    { label: "Nitro pink", value: eG.y.NITRO_PINK },
+                    { label: "Unspecified (blurple)", value: ez.y.UNSPECIFIED },
+                    { label: "Blurple", value: ez.y.BLURPLE },
+                    { label: "Nitro pink", value: ez.y.NITRO_PINK },
                 ],
             },
         },
     },
-    eF = "playground-plan-select-card-banner";
-var ek = n(964661),
-    eW = n(503698),
-    ej = n.n(eW),
-    eV = n(612324),
-    eK = n(403581),
-    ez = n(214947),
-    eH = n(34188),
-    ew = n(577473),
-    eY = n(564785),
-    e$ = n(765671),
-    eq = n(573999);
-function eX() {}
-function eZ(e) {
+    eX = "playground-plan-select-card-banner";
+var eq = n(964661),
+    eJ = n(503698),
+    eZ = n.n(eJ),
+    eQ = n(612324),
+    e0 = n(403581),
+    e2 = n(214947),
+    e1 = n(34188),
+    e3 = n(577473),
+    e7 = n(564785),
+    e6 = n(765671),
+    e8 = n(573999);
+function e4() {}
+function e5(e) {
     let { icon: t, label: n, selected: l = !1, decoration: o, showHoverGradient: a = !1, ref: r } = e,
-        { width: i, ref: s } = (0, e$.Ay)(),
-        u = (0, eV.A)(r, s);
+        { width: i, ref: s } = (0, e6.Ay)(),
+        u = (0, eQ.A)(r, s);
     return (0, d.jsxs)("button", {
         ref: u,
         type: "button",
-        className: ej()(eq.pc, { [eq.EV]: l }),
-        onClick: eX,
+        className: eZ()(e8.pc, { [e8.EV]: l }),
+        onClick: e4,
         children: [
-            a && (0, d.jsx)(eY.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
+            a && (0, d.jsx)(e7.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
             (0, d.jsxs)("span", {
-                className: eq.Hq,
+                className: e8.Hq,
                 children: [
                     (0, d.jsx)(t, { size: "md", color: "currentColor" }),
-                    (0, d.jsx)(eh.E, {
+                    (0, d.jsx)(ej.E, {
                         variant: "body-md/medium",
                         color: "text-strong",
-                        className: eq.We,
+                        className: e8.We,
                         children: n,
                     }),
-                    null != o && (0, d.jsx)("div", { className: eq.UT, children: o }),
+                    null != o && (0, d.jsx)("div", { className: e8.UT, children: o }),
                 ],
             }),
         ],
     });
 }
-function eJ(e) {
+function e9(e) {
     let {
             tabLabel: t = "Nitro",
             selected: n = !1,
@@ -905,28 +920,28 @@ function eJ(e) {
             nitroRowRef: a,
             wrapNitroRow: r,
         } = e,
-        i = (0, d.jsx)(eZ, {
+        i = (0, d.jsx)(e5, {
             ref: a,
-            icon: eK.NitroWheelIcon,
+            icon: e0.NitroWheelIcon,
             label: t,
             selected: n,
             decoration: l,
             showHoverGradient: o,
         });
     return (0, d.jsxs)("nav", {
-        className: eq.C$,
+        className: e8.C$,
         children: [
-            (0, d.jsx)(eZ, { icon: ez.FriendsIcon, label: "Friends" }),
+            (0, d.jsx)(e5, { icon: e2.FriendsIcon, label: "Friends" }),
             null != r ? r(i) : i,
-            (0, d.jsx)(eZ, { icon: eH.ShopIcon, label: "Shop" }),
-            (0, d.jsx)(eZ, { icon: ew.QuestsIcon, label: "Quests" }),
+            (0, d.jsx)(e5, { icon: e1.ShopIcon, label: "Shop" }),
+            (0, d.jsx)(e5, { icon: e3.QuestsIcon, label: "Quests" }),
         ],
     });
 }
-var eQ = n(52416);
-function e0() {}
-let e2 = "playground-premium-tab-popover",
-    e1 = {
+var te = n(52416);
+function tt() {}
+let tn = "playground-premium-tab-popover",
+    tl = {
         name: "Premium Tab Popover",
         id: "premium-tab-popover",
         component: function (e) {
@@ -940,11 +955,11 @@ let e2 = "playground-premium-tab-popover",
                     buttonAction: u,
                     navigableStorefrontApplicationId: c,
                     giftModalDestination: b,
-                    assetUrl: _,
+                    assetUrl: m,
                 } = e,
-                I = P(s.oW.PREMIUM_TAB_POPOVER),
-                m = I?.properties.premiumTabPopover ?? null;
-            eu(
+                _ = P(s.oW.PREMIUM_TAB_POPOVER),
+                A = _?.properties.premiumTabPopover ?? null;
+            eT(
                 ((n = {
                     header: (t = {
                         header: o,
@@ -953,43 +968,43 @@ let e2 = "playground-premium-tab-popover",
                         buttonAction: u,
                         navigableStorefrontApplicationId: c,
                         giftModalDestination: b,
-                        assetUrl: _,
+                        assetUrl: m,
                     }).header,
                     body: t.body,
                     button: {
-                        ...m?.button,
+                        ...A?.button,
                         copy: t.buttonCopy,
                         buttonAction:
                             t.buttonAction !== p.dz.UNSPECIFIED
                                 ? t.buttonAction
-                                : (m?.button?.buttonAction ?? p.dz.OPEN_TIER_2_PAYMENT_MODAL),
-                        deeplinkSection: m?.button?.deeplinkSection ?? "",
+                                : (A?.button?.buttonAction ?? p.dz.OPEN_TIER_2_PAYMENT_MODAL),
+                        deeplinkSection: A?.button?.deeplinkSection ?? "",
                         navigableStorefrontApplicationId:
-                            m?.button?.navigableStorefrontApplicationId ??
+                            A?.button?.navigableStorefrontApplicationId ??
                             ("" !== t.navigableStorefrontApplicationId
                                 ? { value: t.navigableStorefrontApplicationId }
                                 : void 0),
                         giftModalDestination:
                             t.giftModalDestination !== p.We.UNSPECIFIED
                                 ? t.giftModalDestination
-                                : (m?.button?.giftModalDestination ?? p.We.UNSPECIFIED),
+                                : (A?.button?.giftModalDestination ?? p.We.UNSPECIFIED),
                     },
-                    asset: k(t.assetUrl, m?.asset),
+                    asset: k(t.assetUrl, A?.asset),
                 }),
-                (l = B(e2, {
+                (l = B(tn, {
                     oneofKind: "premiumTabPopover",
-                    premiumTabPopover: null != m ? { ...m, ...n } : { helpArticleId: "", ...n },
+                    premiumTabPopover: null != A ? { ...A, ...n } : { helpArticleId: "", ...n },
                 })),
-                F(e2, s.oW.PREMIUM_TAB_POPOVER, "playground-premium-tab-popover-promotion", l)),
+                F(tn, s.oW.PREMIUM_TAB_POPOVER, "playground-premium-tab-popover-promotion", l)),
             );
-            let A = a.useRef(null);
-            return (0, d.jsx)(eJ, {
+            let I = a.useRef(null);
+            return (0, d.jsx)(e9, {
                 selected: !0,
-                nitroRowRef: A,
-                wrapNitroRow: (e) => (0, d.jsx)(eQ.A, { targetElementRef: A, dismissPopover: e0, children: e }),
+                nitroRowRef: I,
+                wrapNitroRow: (e) => (0, d.jsx)(te.A, { targetElementRef: I, dismissPopover: tt, children: e }),
             });
         },
-        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.PREMIUM_TAB_POPOVER }),
+        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PREMIUM_TAB_POPOVER }),
         useDefaultOverrides: () => {
             let e = P(s.oW.PREMIUM_TAB_POPOVER),
                 t = e?.properties.premiumTabPopover ?? null;
@@ -1002,7 +1017,7 @@ let e2 = "playground-premium-tab-popover",
                       buttonAction: t.button?.buttonAction ?? p.dz.UNSPECIFIED,
                       navigableStorefrontApplicationId: t.button?.navigableStorefrontApplicationId?.value ?? "",
                       giftModalDestination: t.button?.giftModalDestination ?? p.We.UNSPECIFIED,
-                      assetUrl: M(t.asset),
+                      assetUrl: R(t.asset),
                   };
         },
         controls: {
@@ -1055,19 +1070,19 @@ let e2 = "playground-premium-tab-popover",
             },
         },
     };
-var e7 = n(796878);
-let e6 = "playground-premium-tab-tooltip";
+var to = n(796878);
+let ta = "playground-premium-tab-tooltip";
 n(321073);
-var e3 = n(896170),
-    e8 = n(890497),
-    e5 = n(620632);
-let e4 = [
+var tr = n(896170),
+    ti = n(890497),
+    td = n(620632);
+let ts = [
     { type: "marketing_moment", label: "Marketing Moments" },
     { type: "gift", label: "Gift Promotions" },
 ];
-function e9(e) {
+function tu(e) {
     let t = [];
-    for (let n of e4) {
+    for (let n of ts) {
         let l = e.filter((e) => e.type === n.type);
         if (0 !== l.length)
             for (let e of (t.push({ id: `header-${n.type}`, value: `header-${n.type}`, label: n.label, disabled: !0 }),
@@ -1076,24 +1091,401 @@ function e9(e) {
     }
     return t;
 }
-var te = n(391175),
-    tt = n(641436),
-    tn = n(758836);
-let tl = "playground-shop-nagbar";
-function to(e, t) {
+var tp = n(391175),
+    tc = n(641436),
+    tb = n(758836);
+let tm = "playground-shop-nagbar";
+function t_(e, t) {
     return { title: e, stories: [...t].sort((e, t) => e.name.localeCompare(t.name)) };
 }
-let ta = {
+let tA = {
     playgroundBaseUrl: "marketing",
     collections: [
         {
             id: "marketing",
             name: "Marketing",
             groups: [
-                to("Premium Surfaces", [
-                    K,
-                    $,
-                    eP,
+                t_("Premium Surfaces", [
+                    w,
+                    {
+                        name: "Announcement Modal (Two Panel)",
+                        id: "announcement-modal-two-panel",
+                        component: (e) => {
+                            let {
+                                    heroAssetUrl: t,
+                                    title: l,
+                                    body: o,
+                                    longCopy: r,
+                                    legalese: i,
+                                    termsUrl: u,
+                                    perkTitle: m,
+                                    buttonCopy: _,
+                                } = e,
+                                A = P(s.oW.ANNOUNCEMENT_MODAL_TWO_PANEL),
+                                I = A?.properties.announcementModalTwoPanel ?? null,
+                                E = a.useCallback(() => {
+                                    var e;
+                                    let a,
+                                        s =
+                                            ((a = {
+                                                asset: k(
+                                                    (e = {
+                                                        heroAssetUrl: t,
+                                                        title: l,
+                                                        body: o,
+                                                        longCopy: r,
+                                                        legalese: i,
+                                                        termsUrl: u,
+                                                        perkTitle: m,
+                                                        buttonCopy: _,
+                                                    }).heroAssetUrl,
+                                                    I?.asset,
+                                                ),
+                                                title: e.longCopy ? "Nitro ipsum deluxeus premi boostus" : e.title,
+                                                body: e.longCopy
+                                                    ? "Nitro ipsum boosus maximus deluxeus. Boosticus orbium fantastico premiumus. Emojius extraordinarius, subscribus nitronius magnificus."
+                                                    : e.body,
+                                                legalese: e.legalese,
+                                                termsUrl: e.termsUrl,
+                                                perkTitle: e.perkTitle,
+                                                perkCards: null != I && I.perkCards.length > 0 ? I.perkCards : $,
+                                                button: p.$J.create({
+                                                    ...I?.button,
+                                                    copy: e.buttonCopy,
+                                                    buttonAction:
+                                                        I?.button?.buttonAction ?? p.dz.OPEN_TIER_2_PAYMENT_MODAL,
+                                                }),
+                                            }),
+                                            B(H, {
+                                                oneofKind: "announcementModalTwoPanel",
+                                                announcementModalTwoPanel: null != I ? { ...I, ...a } : z.J.create(a),
+                                            }));
+                                    (0, b.mM)(
+                                        async () => {
+                                            let { default: e } = await Promise.all([
+                                                n.e(692909),
+                                                n.e(275363),
+                                                n.e(198496),
+                                                n.e(964458),
+                                                n.e(570385),
+                                                n.e(491899),
+                                                n.e(50466),
+                                                n.e(999272),
+                                                n.e(560570),
+                                                n.e(797845),
+                                                n.e(759760),
+                                                n.e(174394),
+                                                n.e(267526),
+                                                n.e(441674),
+                                                n.e(669174),
+                                                n.e(490514),
+                                                n.e(967062),
+                                                n.e(408734),
+                                                n.e(306968),
+                                                n.e(635014),
+                                                n.e(123141),
+                                                n.e(166336),
+                                                n.e(653383),
+                                                n.e(707523),
+                                                n.e(424199),
+                                                n.e(125729),
+                                                n.e(927719),
+                                                n.e(893928),
+                                                n.e(480156),
+                                                n.e(170653),
+                                                n.e(958428),
+                                                n.e(398793),
+                                                n.e(53374),
+                                                n.e(834386),
+                                                n.e(56021),
+                                                n.e(784103),
+                                                n.e(146733),
+                                                n.e(346102),
+                                                n.e(614784),
+                                                n.e(693832),
+                                                n.e(187856),
+                                                n.e(130674),
+                                                n.e(68904),
+                                                n.e(86721),
+                                                n.e(826240),
+                                                n.e(919307),
+                                                n.e(280371),
+                                                n.e(409843),
+                                                n.e(455924),
+                                                n.e(59413),
+                                                n.e(421658),
+                                                n.e(250478),
+                                                n.e(329004),
+                                                n.e(830221),
+                                                n.e(260218),
+                                                n.e(28852),
+                                                n.e(356296),
+                                                n.e(562168),
+                                                n.e(401518),
+                                                n.e(698547),
+                                                n.e(427527),
+                                                n.e(24889),
+                                                n.e(213924),
+                                                n.e(902938),
+                                                n.e(702813),
+                                                n.e(720590),
+                                                n.e(68532),
+                                                n.e(179745),
+                                                n.e(529570),
+                                                n.e(93286),
+                                                n.e(431714),
+                                                n.e(888782),
+                                                n.e(365074),
+                                                n.e(877745),
+                                                n.e(287358),
+                                                n.e(217876),
+                                                n.e(963333),
+                                                n.e(74855),
+                                                n.e(733795),
+                                                n.e(333867),
+                                            ]).then(n.bind(n, 482534));
+                                            return (t) =>
+                                                (0, d.jsx)(e, {
+                                                    renderModalProps: t,
+                                                    componentId: H,
+                                                    promotionId: Y,
+                                                    properties: s,
+                                                });
+                                        },
+                                        { modalKey: "playground-announcement-modal-two-panel" },
+                                    );
+                                }, [t, l, o, r, i, u, m, _, I]);
+                            return (0, d.jsx)("div", {
+                                className: V.MT,
+                                children: (0, d.jsx)(c.$, {
+                                    variant: "expressive",
+                                    size: "md",
+                                    text: "Open Two Panel Announcement Modal",
+                                    onClick: E,
+                                }),
+                            });
+                        },
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.ANNOUNCEMENT_MODAL_TWO_PANEL }),
+                        useDefaultOverrides: () => {
+                            let e = P(s.oW.ANNOUNCEMENT_MODAL_TWO_PANEL),
+                                t = e?.properties.announcementModalTwoPanel ?? null;
+                            return null == t
+                                ? null
+                                : {
+                                      heroAssetUrl: R(t.asset),
+                                      title: t.title,
+                                      body: t.body,
+                                      legalese: t.legalese,
+                                      termsUrl: t.termsUrl,
+                                      perkTitle: t.perkTitle,
+                                      buttonCopy: t.button?.copy ?? "",
+                                  };
+                        },
+                        controls: {
+                            heroAssetUrl: { label: "Hero Asset URL (image or video)", type: "text", defaultValue: W },
+                            title: {
+                                label: "Title",
+                                type: "text",
+                                defaultValue: "Nitro ipsum deluxeus premi",
+                                isVisible: X,
+                            },
+                            body: {
+                                label: "Body",
+                                type: "text",
+                                defaultValue: "Nitro ipsum boosus maximus deluxeus. Boosticus orbium fantastico.",
+                                isVisible: X,
+                            },
+                            longCopy: {
+                                label: "Long Copy",
+                                hint: "Uses a 3-line title and a 4-line body.",
+                                type: "boolean",
+                                defaultValue: !1,
+                            },
+                            legalese: { label: "Legalese", type: "text", defaultValue: "Legalese line at the end." },
+                            termsUrl: { label: "Terms URL", type: "text", defaultValue: "https://discord.com/terms" },
+                            perkTitle: { label: "Perk Title", type: "text", defaultValue: "" },
+                            buttonCopy: { label: "Button Copy", type: "text", defaultValue: "Subscribe" },
+                        },
+                    },
+                    {
+                        name: "Announcement Modal (Video Led)",
+                        id: "announcement-modal-video-led",
+                        component: (e) => {
+                            let { heroAssetUrl: t, title: l, body: o, legalese: r, termsUrl: i, buttonCopy: u } = e,
+                                m = P(s.oW.ANNOUNCEMENT_MODAL_VIDEO_LED),
+                                _ = m?.properties.announcementModalVideoLed ?? null,
+                                A = a.useCallback(() => {
+                                    var e;
+                                    let a,
+                                        s =
+                                            ((a = {
+                                                asset: k(
+                                                    (e = {
+                                                        heroAssetUrl: t,
+                                                        title: l,
+                                                        body: o,
+                                                        legalese: r,
+                                                        termsUrl: i,
+                                                        buttonCopy: u,
+                                                    }).heroAssetUrl,
+                                                    _?.asset,
+                                                ),
+                                                title: e.title,
+                                                body: e.body,
+                                                legalese: e.legalese,
+                                                termsUrl: e.termsUrl,
+                                                perkCards: null != _ && _.perkCards.length > 0 ? _.perkCards : ee,
+                                                button: p.$J.create({
+                                                    ..._?.button,
+                                                    copy: e.buttonCopy,
+                                                    buttonAction:
+                                                        _?.button?.buttonAction ?? p.dz.OPEN_TIER_2_PAYMENT_MODAL,
+                                                }),
+                                            }),
+                                            B(Z, {
+                                                oneofKind: "announcementModalVideoLed",
+                                                announcementModalVideoLed: null != _ ? { ..._, ...a } : J.R.create(a),
+                                            }));
+                                    (0, b.mM)(
+                                        async () => {
+                                            let { default: e } = await Promise.all([
+                                                n.e(692909),
+                                                n.e(275363),
+                                                n.e(198496),
+                                                n.e(964458),
+                                                n.e(570385),
+                                                n.e(491899),
+                                                n.e(50466),
+                                                n.e(999272),
+                                                n.e(560570),
+                                                n.e(797845),
+                                                n.e(759760),
+                                                n.e(174394),
+                                                n.e(267526),
+                                                n.e(441674),
+                                                n.e(669174),
+                                                n.e(490514),
+                                                n.e(967062),
+                                                n.e(408734),
+                                                n.e(306968),
+                                                n.e(635014),
+                                                n.e(123141),
+                                                n.e(166336),
+                                                n.e(653383),
+                                                n.e(707523),
+                                                n.e(424199),
+                                                n.e(125729),
+                                                n.e(927719),
+                                                n.e(893928),
+                                                n.e(480156),
+                                                n.e(170653),
+                                                n.e(958428),
+                                                n.e(398793),
+                                                n.e(53374),
+                                                n.e(834386),
+                                                n.e(56021),
+                                                n.e(784103),
+                                                n.e(146733),
+                                                n.e(346102),
+                                                n.e(614784),
+                                                n.e(693832),
+                                                n.e(187856),
+                                                n.e(130674),
+                                                n.e(68904),
+                                                n.e(86721),
+                                                n.e(826240),
+                                                n.e(919307),
+                                                n.e(280371),
+                                                n.e(409843),
+                                                n.e(455924),
+                                                n.e(59413),
+                                                n.e(421658),
+                                                n.e(250478),
+                                                n.e(329004),
+                                                n.e(830221),
+                                                n.e(260218),
+                                                n.e(28852),
+                                                n.e(356296),
+                                                n.e(562168),
+                                                n.e(401518),
+                                                n.e(698547),
+                                                n.e(427527),
+                                                n.e(24889),
+                                                n.e(213924),
+                                                n.e(902938),
+                                                n.e(702813),
+                                                n.e(720590),
+                                                n.e(68532),
+                                                n.e(179745),
+                                                n.e(529570),
+                                                n.e(93286),
+                                                n.e(431714),
+                                                n.e(888782),
+                                                n.e(365074),
+                                                n.e(877745),
+                                                n.e(287358),
+                                                n.e(217876),
+                                                n.e(963333),
+                                                n.e(74855),
+                                                n.e(733795),
+                                                n.e(333867),
+                                            ]).then(n.bind(n, 482534));
+                                            return (t) =>
+                                                (0, d.jsx)(e, {
+                                                    renderModalProps: t,
+                                                    componentId: Z,
+                                                    promotionId: Q,
+                                                    properties: s,
+                                                });
+                                        },
+                                        { modalKey: "playground-announcement-modal-video-led" },
+                                    );
+                                }, [t, l, o, r, i, u, _]);
+                            return (0, d.jsx)("div", {
+                                className: V.MT,
+                                children: (0, d.jsx)(c.$, {
+                                    variant: "expressive",
+                                    size: "md",
+                                    text: "Open Video Led Announcement Modal",
+                                    onClick: A,
+                                }),
+                            });
+                        },
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.ANNOUNCEMENT_MODAL_VIDEO_LED }),
+                        useDefaultOverrides: () => {
+                            let e = P(s.oW.ANNOUNCEMENT_MODAL_VIDEO_LED),
+                                t = e?.properties.announcementModalVideoLed ?? null;
+                            return null == t
+                                ? null
+                                : {
+                                      heroAssetUrl: R(t.asset),
+                                      title: t.title,
+                                      body: t.body,
+                                      legalese: t.legalese,
+                                      termsUrl: t.termsUrl,
+                                      buttonCopy: t.button?.copy ?? "",
+                                  };
+                        },
+                        controls: {
+                            heroAssetUrl: { label: "Hero Asset URL (image or video)", type: "text", defaultValue: W },
+                            title: {
+                                label: "Title",
+                                type: "text",
+                                defaultValue: "Nitro ipsum boostus maximus deluxeus",
+                            },
+                            body: {
+                                label: "Body",
+                                type: "text",
+                                defaultValue:
+                                    "Nitro ipsum boosus maximus deluxeus, boosticus orbium fantastico premiumus. Emojius extraordinarius, subscribus nitronius magnificus.",
+                            },
+                            legalese: { label: "Legalese", type: "text", defaultValue: "Legalese line at the end." },
+                            termsUrl: { label: "Terms URL", type: "text", defaultValue: "https://discord.com/terms" },
+                            buttonCopy: { label: "Button Copy", type: "text", defaultValue: "Subscribe" },
+                        },
+                    },
+                    ea,
+                    eF,
                     {
                         name: "Nagbar",
                         id: "nagbar",
@@ -1105,7 +1497,7 @@ let ta = {
                                 i = P(s.oW.NAGBAR),
                                 u = i?.properties.nagbar ?? null;
                             return (
-                                eu(
+                                eT(
                                     ((n = {
                                         body: (t = { body: o, ctaLabel: a, helpArticleId: r }).body,
                                         ctaLabel: t.ctaLabel,
@@ -1118,7 +1510,7 @@ let ta = {
                                                   }
                                                 : void 0,
                                     }),
-                                    (l = B(eM, {
+                                    (l = B(eV, {
                                         oneofKind: "nagbar",
                                         nagbar:
                                             null != u
@@ -1130,12 +1522,12 @@ let ta = {
                                                       ...n,
                                                   },
                                     })),
-                                    F(eM, s.oW.NAGBAR, ev, l)),
+                                    F(eV, s.oW.NAGBAR, eW, l)),
                                 ),
-                                (0, d.jsx)("div", { className: W.MT, children: (0, d.jsx)(eC.A, {}) })
+                                (0, d.jsx)("div", { className: V.MT, children: (0, d.jsx)(ek.A, {}) })
                             );
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.NAGBAR }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.NAGBAR }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.NAGBAR),
                                 t = e?.properties.nagbar ?? null;
@@ -1158,12 +1550,12 @@ let ta = {
                         id: "nitro-orbs-bonus-modal",
                         component: function (e) {
                             let { orbsAmount: t } = e;
-                            return (0, d.jsxs)(m.B, {
+                            return (0, d.jsxs)(A.B, {
                                 direction: "vertical",
                                 gap: 16,
                                 align: "start",
                                 children: [
-                                    (0, d.jsx)(eh.E, {
+                                    (0, d.jsx)(ej.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
                                         children:
@@ -1171,7 +1563,7 @@ let ta = {
                                     }),
                                     (0, d.jsx)(c.$, {
                                         text: "Open Orbs delivered modal",
-                                        onClick: () => (0, eD.$)({ orbsAmount: t }),
+                                        onClick: () => (0, eK.$)({ orbsAmount: t }),
                                     }),
                                 ],
                             });
@@ -1184,60 +1576,60 @@ let ta = {
                         name: "Shop Reward Modal",
                         id: "nitro-shop-reward-modal",
                         component: function () {
-                            return (0, d.jsxs)(m.B, {
+                            return (0, d.jsxs)(A.B, {
                                 direction: "vertical",
                                 gap: 16,
                                 align: "start",
                                 children: [
-                                    (0, d.jsx)(eh.E, {
+                                    (0, d.jsx)(ej.E, {
                                         variant: "body-sm/normal",
                                         color: "text-muted",
                                         children:
                                             "The \u201CYour free Shop item is ready for you\u201D reward modal. Open it to preview.",
                                     }),
-                                    (0, d.jsx)(c.$, { text: "Open Shop reward modal", onClick: () => (0, eL.tu)() }),
+                                    (0, d.jsx)(c.$, { text: "Open Shop reward modal", onClick: () => (0, ew.tu)() }),
                                 ],
                             });
                         },
                     },
-                    eB,
+                    e$,
                     {
                         name: "Plan Select Card Banner",
                         id: "plan-select-card-banner",
                         component: function (e) {
                             let { body: t, assetUrl: n } = e,
                                 l = P(s.oW.PLAN_SELECT_CARD_BANNER);
-                            eu(
+                            eT(
                                 (function (e, t) {
                                     let { body: n, assetUrl: l } = e,
-                                        o = B(eF, {
+                                        o = B(eX, {
                                             oneofKind: "planSelectCardBanner",
                                             planSelectCardBanner: { ...t, body: n, asset: k(l, t?.asset) },
                                         });
                                     return F(
-                                        eF,
+                                        eX,
                                         s.oW.PLAN_SELECT_CARD_BANNER,
                                         "playground-plan-select-card-banner-promotion",
                                         o,
                                     );
                                 })({ body: t, assetUrl: n }, l?.properties.planSelectCardBanner ?? null),
                             );
-                            let { analyticsLocations: o } = (0, et.Ay)(ee.A.PAYMENT_FLOW_TEST_PAGE);
+                            let { analyticsLocations: o } = (0, ec.Ay)(ep.A.PAYMENT_FLOW_TEST_PAGE);
                             return (0, d.jsx)("div", {
-                                className: W.MT,
+                                className: V.MT,
                                 children: (0, d.jsx)(c.$, {
                                     variant: "expressive",
                                     size: "md",
                                     text: "Open Select Plan",
-                                    onClick: () => (0, en.A)({ analyticsLocations: o }),
+                                    onClick: () => (0, eb.A)({ analyticsLocations: o }),
                                 }),
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.PLAN_SELECT_CARD_BANNER }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PLAN_SELECT_CARD_BANNER }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.PLAN_SELECT_CARD_BANNER),
                                 t = e?.properties.planSelectCardBanner ?? null;
-                            return null == t ? null : { body: t.body, assetUrl: M(t.asset) };
+                            return null == t ? null : { body: t.body, assetUrl: R(t.asset) };
                         },
                         controls: {
                             body: {
@@ -1245,14 +1637,14 @@ let ta = {
                                 type: "text",
                                 defaultValue: "Join Nitro today and get your second month free! Limited time offer.",
                             },
-                            assetUrl: { label: "Asset URL", type: "text", defaultValue: eU },
+                            assetUrl: { label: "Asset URL", type: "text", defaultValue: eH },
                         },
                     },
                     {
                         name: "Premium Tab Badge",
                         id: "premium-tab-badge",
                         component: function (e) {
-                            let t = (0, d.jsx)(ek.A, {
+                            let t = (0, d.jsx)(eq.A, {
                                 componentId: "playground-premium-tab-badge",
                                 componentType: s.oW.PREMIUM_TAB,
                                 promotionId: "playground-premium-tab-badge-promotion",
@@ -1260,14 +1652,14 @@ let ta = {
                                 acknowledgedBadgeCopy: e.acknowledgedBadgeCopy,
                                 isDismissed: e.isDismissed,
                             });
-                            return (0, d.jsx)(eJ, {
+                            return (0, d.jsx)(e9, {
                                 tabLabel: e.tabLabel,
                                 selected: e.selected,
                                 decoration: t,
                                 showHoverGradient: e.showHoverGradient,
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.PREMIUM_TAB }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PREMIUM_TAB }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.PREMIUM_TAB),
                                 t = e?.properties.premiumTab ?? null;
@@ -1288,7 +1680,7 @@ let ta = {
                             showHoverGradient: { label: "Show hover gradient", type: "boolean", defaultValue: !1 },
                         },
                     },
-                    e1,
+                    tl,
                     {
                         name: "Premium Tab Tooltip",
                         id: "premium-tab-tooltip",
@@ -1300,26 +1692,26 @@ let ta = {
                                 i = P(s.oW.PREMIUM_TAB_TOOLTIP),
                                 u = i?.properties.premiumTabTooltip ?? null;
                             return (
-                                eu(
+                                eT(
                                     ((n = {
                                         header: (t = { header: o, body: a, assetUrl: r }).header,
                                         body: t.body,
                                         asset: k(t.assetUrl, u?.asset),
                                     }),
-                                    (l = B(e6, {
+                                    (l = B(ta, {
                                         oneofKind: "premiumTabTooltip",
                                         premiumTabTooltip: null != u ? { ...u, ...n } : n,
                                     })),
-                                    F(e6, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
+                                    F(ta, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
                                 ),
-                                (0, d.jsx)(eJ, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(e7.A, { children: e }) })
+                                (0, d.jsx)(e9, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(to.A, { children: e }) })
                             );
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.PREMIUM_TAB_TOOLTIP }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PREMIUM_TAB_TOOLTIP }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.PREMIUM_TAB_TOOLTIP),
                                 t = e?.properties.premiumTabTooltip ?? null;
-                            return null == t ? null : { header: t.header, body: t.body, assetUrl: M(t.asset) };
+                            return null == t ? null : { header: t.header, body: t.body, assetUrl: R(t.asset) };
                         },
                         controls: {
                             header: { label: "Header", type: "text", defaultValue: "Get Nitro" },
@@ -1346,7 +1738,7 @@ let ta = {
                                 { body: o, ctaLabel: a, helpArticleId: r } = e,
                                 i = P(s.oW.SHOP_NAGBAR),
                                 u = i?.properties.shopNagbar ?? null;
-                            eu(
+                            eT(
                                 ((n = {
                                     body: (t = { body: o, ctaLabel: a, helpArticleId: r }).body,
                                     ctaLabel: t.ctaLabel,
@@ -1359,7 +1751,7 @@ let ta = {
                                               }
                                             : void 0,
                                 }),
-                                (l = B(tl, {
+                                (l = B(tm, {
                                     oneofKind: "shopNagbar",
                                     shopNagbar:
                                         null != u
@@ -1371,9 +1763,9 @@ let ta = {
                                                   ...n,
                                               },
                                 })),
-                                F(tl, s.oW.SHOP_NAGBAR, "playground-shop-nagbar-promotion", l)),
+                                F(tm, s.oW.SHOP_NAGBAR, "playground-shop-nagbar-promotion", l)),
                             );
-                            let c = (0, tt.uF)(s.oW.SHOP_NAGBAR),
+                            let c = (0, tc.uF)(s.oW.SHOP_NAGBAR),
                                 b =
                                     null != c
                                         ? {
@@ -1384,20 +1776,20 @@ let ta = {
                                           }
                                         : null;
                             return (0, d.jsx)("div", {
-                                className: W.MT,
+                                className: V.MT,
                                 children:
                                     null != b &&
-                                    (0, d.jsx)(te.A, {
+                                    (0, d.jsx)(tp.A, {
                                         shopNagbar: b.shopNagbar,
                                         componentId: b.componentId,
                                         componentType: b.componentType,
                                         promotionId: b.promotionId,
-                                        tab: tn.G2.HOME,
+                                        tab: tb.G2.HOME,
                                         onDismiss: () => {},
                                     }),
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.SHOP_NAGBAR }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.SHOP_NAGBAR }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.SHOP_NAGBAR),
                                 t = e?.properties.shopNagbar ?? null;
@@ -1416,7 +1808,7 @@ let ta = {
                         },
                     },
                 ]),
-                to("Gifting Surfaces", [
+                t_("Gifting Surfaces", [
                     {
                         name: "Billing Settings Gift Banner",
                         id: "billing-settings-nitro-gift-banner",
@@ -1425,8 +1817,8 @@ let ta = {
                                 n = P(s.oW.BILLING_SETTINGS_NITRO_GIFT_BANNER),
                                 l = n?.properties.billingSettingsNitroGiftBanner ?? null;
                             return (0, d.jsx)("div", {
-                                className: W.MT,
-                                children: (0, d.jsx)(X.m, {
+                                className: V.MT,
+                                children: (0, d.jsx)(ei.m, {
                                     config:
                                         ((t = {
                                             header: e.header,
@@ -1440,12 +1832,12 @@ let ta = {
                                                 angle: e.gradientAngle,
                                             },
                                         }),
-                                        null != l ? { ...l, ...t } : q.v.create(t)),
+                                        null != l ? { ...l, ...t } : er.v.create(t)),
                                 }),
                             });
                         },
                         ControlsExtension: () =>
-                            (0, d.jsx)(G, { componentType: s.oW.BILLING_SETTINGS_NITRO_GIFT_BANNER }),
+                            (0, d.jsx)(U, { componentType: s.oW.BILLING_SETTINGS_NITRO_GIFT_BANNER }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.BILLING_SETTINGS_NITRO_GIFT_BANNER),
                                 t = e?.properties.billingSettingsNitroGiftBanner ?? null;
@@ -1455,8 +1847,8 @@ let ta = {
                                 header: t.header,
                                 body: t.body,
                                 additionalTerms: t.additionalTerms,
-                                assetUrl: M(t.asset),
-                                backgroundAssetUrl: M(t.backgroundAsset),
+                                assetUrl: R(t.asset),
+                                backgroundAssetUrl: R(t.backgroundAsset),
                                 gradientStartColor: n[0] ?? "",
                                 gradientEndColor: n[1] ?? "",
                                 gradientAngle: t.gradient?.angle ?? 0,
@@ -1500,11 +1892,11 @@ let ta = {
                         name: "Gift Customization Banner",
                         id: "gift-customization-banner",
                         component: function (e) {
-                            let { analyticsLocations: t } = (0, et.Ay)(ee.A.PAYMENT_FLOW_TEST_PAGE),
+                            let { analyticsLocations: t } = (0, ec.Ay)(ep.A.PAYMENT_FLOW_TEST_PAGE),
                                 n = P(s.oW.GIFT_CUSTOMIZATION_BANNER),
                                 l = n?.properties.giftCustomizationBanner ?? null;
                             return (0, d.jsx)("div", {
-                                className: W.MT,
+                                className: V.MT,
                                 children: (0, d.jsx)(c.$, {
                                     variant: "expressive",
                                     size: "md",
@@ -1512,9 +1904,9 @@ let ta = {
                                     onClick: () => {
                                         let n, o, a, r, i;
                                         ((r = {
-                                            id: ea,
+                                            id: eA,
                                             component_type: s.oW.GIFT_CUSTOMIZATION_BANNER,
-                                            promotion_id: er,
+                                            promotion_id: eI,
                                             properties:
                                                 ((n = {
                                                     asset: k(e.assetUrl, l?.asset),
@@ -1532,55 +1924,55 @@ let ta = {
                                                               desktopBody: "",
                                                               mobileBody: "",
                                                               backgroundAssetUrl: "",
-                                                              assetVariant: J.u.NORMAL,
+                                                              assetVariant: es.u.NORMAL,
                                                               ...n,
                                                           }),
-                                                (a = U.m.create({
-                                                    contentIdentifier: ea,
+                                                (a = x.m.create({
+                                                    contentIdentifier: eA,
                                                     properties: {
                                                         oneofKind: "giftCustomizationBanner",
                                                         giftCustomizationBanner: o,
                                                     },
                                                 })),
-                                                (0, x.ob)(U.m, a)),
+                                                (0, G.ob)(x.m, a)),
                                         }),
                                             (i = {
-                                                id: er,
+                                                id: eI,
                                                 start_date: new Date(0).toISOString(),
                                                 end_date: new Date("2099-01-01").toISOString(),
-                                                promotion_type: el.pt.GIFT_PROMOTION,
+                                                promotion_type: em.pt.GIFT_PROMOTION,
                                                 flags: 0,
                                                 partner_id: null,
                                                 marketing_components: [r],
-                                                metadata: { gift_promotion: { reward_sku_ids: [ei] } },
+                                                metadata: { gift_promotion: { reward_sku_ids: [eE] } },
                                             }),
-                                            Q.h.dispatch({
+                                            eu.h.dispatch({
                                                 type: "ACTIVE_PROMOTIONS_FETCH_SUCCESS",
                                                 promotions: [i],
                                                 consumedInboundPromotionId: null,
                                             }),
-                                            Q.h.dispatch({
+                                            eu.h.dispatch({
                                                 type: "COLLECTIBLES_PURCHASES_FETCH_SUCCESS",
                                                 purchases: [],
                                             }),
-                                            (0, en.A)({
+                                            (0, eb.A)({
                                                 isGift: !0,
-                                                subscriptionTier: eo.pe.TIER_2,
+                                                subscriptionTier: e_.pe.TIER_2,
                                                 analyticsLocations: t,
                                             }));
                                     },
                                 }),
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.GIFT_CUSTOMIZATION_BANNER }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.GIFT_CUSTOMIZATION_BANNER }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.GIFT_CUSTOMIZATION_BANNER),
                                 t = e?.properties.giftCustomizationBanner ?? null;
                             if (null == t) return null;
                             let n = t.gradient?.colors ?? [];
                             return {
-                                assetUrl: M(t.asset),
-                                backgroundAssetUrl: M(t.backgroundAsset),
+                                assetUrl: R(t.asset),
+                                backgroundAssetUrl: R(t.backgroundAsset),
                                 gradientStartColor: n[0] ?? "",
                                 gradientEndColor: n[1] ?? "",
                                 gradientAngle: t.gradient?.angle ?? 0,
@@ -1619,7 +2011,7 @@ let ta = {
                                 l = P(s.oW.GIFT_ICON),
                                 o = l?.properties.giftIcon ?? null;
                             return (
-                                eu(
+                                eT(
                                     ((t = {
                                         boxAnimationUrl: "",
                                         trinketAnimationUrl:
@@ -1632,13 +2024,13 @@ let ta = {
                                             angle: e.gradientAngle,
                                         },
                                     }),
-                                    (n = B(ec, { oneofKind: "giftIcon", giftIcon: null != o ? { ...o, ...t } : t })),
-                                    F(ec, s.oW.GIFT_ICON, "playground-gift-icon-promotion", n)),
+                                    (n = B(eS, { oneofKind: "giftIcon", giftIcon: null != o ? { ...o, ...t } : t })),
+                                    F(eS, s.oW.GIFT_ICON, "playground-gift-icon-promotion", n)),
                                 ),
-                                (0, d.jsx)("div", { className: W.WG, children: (0, d.jsx)(ed.A, { channel: eb }) })
+                                (0, d.jsx)("div", { className: V.WG, children: (0, d.jsx)(eN.A, { channel: ey }) })
                             );
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.GIFT_ICON }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.GIFT_ICON }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.GIFT_ICON),
                                 t = e?.properties.giftIcon ?? null;
@@ -1669,23 +2061,23 @@ let ta = {
                             let t = P(s.oW.GIFT_ICON_COACHMARK),
                                 n = t?.properties.giftIconCoachmark ?? null,
                                 l = { header: e.header, body: e.body, asset: k(e.assetUrl, n?.asset) },
-                                o = null != n ? { ...n, ...l } : e_.l.create(l);
+                                o = null != n ? { ...n, ...l } : eO.l.create(l);
                             return (0, d.jsx)("div", {
-                                className: W.WG,
-                                children: (0, d.jsx)(eI.A, {
+                                className: V.WG,
+                                children: (0, d.jsx)(eM.A, {
                                     coachmarkConfig: o,
-                                    onComplete: em,
-                                    onCheckItOutClick: em,
-                                    markAsDismissed: em,
-                                    children: (0, d.jsx)(ed.A, { channel: eA }),
+                                    onComplete: eP,
+                                    onCheckItOutClick: eP,
+                                    markAsDismissed: eP,
+                                    children: (0, d.jsx)(eN.A, { channel: eC }),
                                 }),
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.GIFT_ICON_COACHMARK }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.GIFT_ICON_COACHMARK }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.GIFT_ICON_COACHMARK),
                                 t = e?.properties.giftIconCoachmark ?? null;
-                            return null == t ? null : { header: t.header, body: t.body, assetUrl: M(t.asset) };
+                            return null == t ? null : { header: t.header, body: t.body, assetUrl: R(t.asset) };
                         },
                         controls: {
                             header: { label: "Header", type: "text", defaultValue: "Gift Nitro" },
@@ -1706,11 +2098,11 @@ let ta = {
                         name: "Gift Plan Selection Card Banner",
                         id: "gift-plan-selection-card-banner",
                         component: function (e) {
-                            let { analyticsLocations: t } = (0, et.Ay)(ee.A.PAYMENT_FLOW_TEST_PAGE),
+                            let { analyticsLocations: t } = (0, ec.Ay)(ep.A.PAYMENT_FLOW_TEST_PAGE),
                                 n = P(s.oW.GIFT_PLAN_SELECTION_CARD_BANNER),
                                 l = n?.properties.giftPlanSelectionCardBanner ?? null;
                             return (0, d.jsx)("div", {
-                                className: W.MT,
+                                className: V.MT,
                                 children: (0, d.jsx)(c.$, {
                                     variant: "expressive",
                                     size: "md",
@@ -1718,9 +2110,9 @@ let ta = {
                                     onClick: () => {
                                         let n, o, a, r, i;
                                         ((r = {
-                                            id: eN,
+                                            id: eh,
                                             component_type: s.oW.GIFT_PLAN_SELECTION_CARD_BANNER,
-                                            promotion_id: ef,
+                                            promotion_id: ev,
                                             properties:
                                                 ((n = {
                                                     avatarAsset: k(e.avatarUrl, l?.avatarAsset),
@@ -1738,53 +2130,53 @@ let ta = {
                                                               desktopBody: "",
                                                               mobileBody: "",
                                                               bannerAssetUrl: "",
-                                                              assetVariant: eE.Y.NORMAL,
+                                                              assetVariant: eR.Y.NORMAL,
                                                               backgroundAssetUrl: "",
                                                               cardAssetUrl: "",
                                                               ...n,
                                                           }),
-                                                (a = U.m.create({
-                                                    contentIdentifier: eN,
+                                                (a = x.m.create({
+                                                    contentIdentifier: eh,
                                                     properties: {
                                                         oneofKind: "giftPlanSelectionCardBanner",
                                                         giftPlanSelectionCardBanner: o,
                                                     },
                                                 })),
-                                                (0, x.ob)(U.m, a)),
+                                                (0, G.ob)(x.m, a)),
                                         }),
                                             (i = {
-                                                id: ef,
+                                                id: ev,
                                                 start_date: new Date(0).toISOString(),
                                                 end_date: new Date("2099-01-01").toISOString(),
-                                                promotion_type: el.pt.GIFT_PROMOTION,
+                                                promotion_type: em.pt.GIFT_PROMOTION,
                                                 flags: 0,
                                                 partner_id: null,
                                                 marketing_components: [r],
-                                                metadata: { gift_promotion: { reward_sku_ids: [eT] } },
+                                                metadata: { gift_promotion: { reward_sku_ids: [eL] } },
                                             }),
-                                            Q.h.dispatch({
+                                            eu.h.dispatch({
                                                 type: "ACTIVE_PROMOTIONS_FETCH_SUCCESS",
                                                 promotions: [i],
                                                 consumedInboundPromotionId: null,
                                             }),
-                                            Q.h.dispatch({
+                                            eu.h.dispatch({
                                                 type: "COLLECTIBLES_PURCHASES_FETCH_SUCCESS",
                                                 purchases: [],
                                             }),
-                                            (0, en.A)({ isGift: !0, analyticsLocations: t }));
+                                            (0, eb.A)({ isGift: !0, analyticsLocations: t }));
                                     },
                                 }),
                             });
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.GIFT_PLAN_SELECTION_CARD_BANNER }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.GIFT_PLAN_SELECTION_CARD_BANNER }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.GIFT_PLAN_SELECTION_CARD_BANNER),
                                 t = e?.properties.giftPlanSelectionCardBanner ?? null;
                             if (null == t) return null;
                             let n = t.gradient?.colors ?? [];
                             return {
-                                avatarUrl: M(t.avatarAsset),
-                                bannerUrl: M(t.bannerAsset),
+                                avatarUrl: R(t.avatarAsset),
+                                bannerUrl: R(t.bannerAsset),
                                 gradientStartColor: n[0] ?? "",
                                 gradientEndColor: n[1] ?? "",
                                 gradientAngle: t.gradient?.angle ?? 0,
@@ -1824,21 +2216,21 @@ let ta = {
                                 o = P(s.oW.GIFT_REMINDER_NAGBAR),
                                 a = o?.properties.giftReminderNagbar ?? null;
                             return (
-                                eu(
+                                eT(
                                     ((t = { body: { body: l }.body }),
-                                    (n = B(ey, {
+                                    (n = B(ex, {
                                         oneofKind: "giftReminderNagbar",
                                         giftReminderNagbar: null != a ? { ...a, ...t } : t,
                                     })),
-                                    F(ey, s.oW.GIFT_REMINDER_NAGBAR, "playground-gift-reminder-nagbar-promotion", n)),
+                                    F(ex, s.oW.GIFT_REMINDER_NAGBAR, "playground-gift-reminder-nagbar-promotion", n)),
                                 ),
                                 (0, d.jsx)("div", {
-                                    className: W.MT,
-                                    children: (0, d.jsx)(eg.y, { markAsDismissed: eS, className: W.gO }),
+                                    className: V.MT,
+                                    children: (0, d.jsx)(eD.y, { markAsDismissed: eU, className: V.gO }),
                                 })
                             );
                         },
-                        ControlsExtension: () => (0, d.jsx)(G, { componentType: s.oW.GIFT_REMINDER_NAGBAR }),
+                        ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.GIFT_REMINDER_NAGBAR }),
                         useDefaultOverrides: () => {
                             let e = P(s.oW.GIFT_REMINDER_NAGBAR),
                                 t = e?.properties.giftReminderNagbar ?? null;
@@ -1870,7 +2262,7 @@ let ta = {
                 );
             },
             HeaderControl: function () {
-                let e = R.useField("selected"),
+                let e = M.useField("selected"),
                     [t, n] = a.useState([]),
                     l = a.useRef(null);
                 a.useEffect(() => {
@@ -1878,7 +2270,7 @@ let ta = {
                     return (
                         (async function () {
                             return (
-                                await e5.Bo.get({ url: "/premium-marketing/promotions", rejectWithError: !0 })
+                                await td.Bo.get({ url: "/premium-marketing/promotions", rejectWithError: !0 })
                             ).body.map((e) => {
                                 let { id: t, name: n, type: l, end_date: o } = e;
                                 return { id: t, name: n, type: l, endDate: null != o ? new Date(o) : void 0 };
@@ -1893,13 +2285,13 @@ let ta = {
                         }
                     );
                 }, []);
-                let o = a.useMemo(() => e9(t), [t]),
-                    r = a.useCallback((e, n) => e9((0, e3.Ht)(t, n, { keys: ["name"] })), [t]);
+                let o = a.useMemo(() => tu(t), [t]),
+                    r = a.useCallback((e, n) => tu((0, tr.Ht)(t, n, { keys: ["name"] })), [t]);
                 return 0 === t.length
                     ? null
                     : (0, d.jsx)("div", {
-                          className: W.$K,
-                          children: (0, d.jsx)(e8.Z, {
+                          className: V.$K,
+                          children: (0, d.jsx)(ti.Z, {
                               clearable: !0,
                               selectionMode: "single",
                               placeholder: "Load Promo Data",
@@ -1908,7 +2300,7 @@ let ta = {
                               customMatchSorter: r,
                               onSelectionChange: function (e) {
                                   if (((l.current = e), null == e))
-                                      return void R.setState({
+                                      return void M.setState({
                                           selected: null,
                                           componentRowsByKind: null,
                                           availableLocales: [],
@@ -1918,13 +2310,13 @@ let ta = {
                                   let n = t.find((t) => t.id === e);
                                   null != n &&
                                       (async function (e) {
-                                          let t = await e5.Bo.get({
+                                          let t = await td.Bo.get({
                                                   url: `/premium-marketing/promotions/${e}/components`,
                                                   rejectWithError: !0,
                                               }),
                                               n = new Map();
                                           for (let e of t.body) {
-                                              let t = (0, x.ii)(U.m, e.properties),
+                                              let t = (0, G.ii)(x.m, e.properties),
                                                   l = t.properties.oneofKind;
                                               if (null == l) continue;
                                               let o = n.get(l) ?? [];
@@ -1946,7 +2338,7 @@ let ta = {
                                                       let n = new Set();
                                                       for (let e of t.values())
                                                           for (let t of e) (0, f.x)(t.properties, n);
-                                                      R.setState({
+                                                      M.setState({
                                                           selected: e,
                                                           componentRowsByKind: t,
                                                           availableLocales: [...n].sort(),
