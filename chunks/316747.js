@@ -1,17 +1,17 @@
 let i;
 (n.d(t, {
-    Au: () => X,
-    Ir: () => z,
-    wH: () => Y,
-    do: () => $,
-    fh: () => J,
-    CZ: () => Q,
-    Ak: () => q,
-    Dv: () => ee,
-    ND: () => ei,
-    Ni: () => er,
-    un: () => et,
-    VE: () => Z,
+    Au: () => Q,
+    Ir: () => q,
+    wH: () => $,
+    do: () => X,
+    fh: () => ee,
+    CZ: () => Z,
+    Ak: () => J,
+    Dv: () => en,
+    ND: () => ea,
+    Ni: () => es,
+    un: () => ei,
+    VE: () => et,
 }),
     n(321073));
 var r = n(164636),
@@ -100,42 +100,44 @@ function U(e) {
     return { abortController: t, onRequestProgress: n };
 }
 var w = n(95701),
-    G = n(576705),
-    x = n(287809),
-    k = n(927578),
-    F = n(427262),
-    B = n(796774),
-    V = n(123973),
-    H = n(246042),
-    j = n(984813),
-    W = n(698279);
-function Y() {
+    G = n(46653),
+    x = n(24898),
+    k = n(576705),
+    F = n(287809),
+    B = n(927578),
+    V = n(427262),
+    H = n(796774),
+    j = n(123973),
+    W = n(246042),
+    Y = n(984813),
+    K = n(698279);
+function $() {
     let e = d.dG.getSetting();
     return e?.volume ?? 100;
 }
-function K(e, t) {
+function z(e, t) {
     return (
-        t?.guild_id == null || G.A.can(O.xBc.USE_EXTERNAL_SOUNDS, t) || "0" === e.guildId || e.guildId === t?.guild_id
+        t?.guild_id == null || k.A.can(O.xBc.USE_EXTERNAL_SOUNDS, t) || "0" === e.guildId || e.guildId === t?.guild_id
     );
 }
-function $(e, t) {
-    return (0, N.LS)(t) && (!k.Ay.canUseSoundboardEverywhere(e) || !t.available);
+function X(e, t) {
+    return (0, N.LS)(t) && (!B.Ay.canUseSoundboardEverywhere(e) || !t.available);
 }
-function z(e, t, n) {
+function q(e, t, n) {
     let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3];
     return (
-        !$(e, t) &&
-        (k.Ay.canUseSoundboardEverywhere(e) || t.guildId === n?.guild_id || "0" === t.guildId) &&
-        K(t, n) &&
+        !X(e, t) &&
+        (B.Ay.canUseSoundboardEverywhere(e) || t.guildId === n?.guild_id || "0" === t.guildId) &&
+        z(t, n) &&
         (!i || t.available)
     );
 }
-function X(e) {
+function Q(e) {
     let { mute: t, suppress: n } = (0, _.k)({ channel: e });
     return !t && !n;
 }
-function q(e, t, n, i) {
-    ((0, B.qP)(t, e),
+function J(e, t, n, i) {
+    ((0, H.qP)(t, e),
         (function (e, t, n, i, r) {
             let a = null != t.emojiId ? h.Ay.getCustomEmojiById(t.emojiId) : null,
                 { abortController: s, onRequestProgress: l } = U(e),
@@ -154,8 +156,8 @@ function q(e, t, n, i) {
         })(t, e, __OVERLAY__, n, i),
         s.h.dispatch({ type: "SOUNDBOARD_TRACK_USAGE", soundId: e.soundId }));
 }
-function Q(e, t, n) {
-    ((0, B.qP)(t, e),
+function Z(e, t, n) {
+    ((0, H.qP)(t, e),
         (function (e, t, n, i) {
             let { abortController: r, onRequestProgress: a } = U(e),
                 s = { sound_id: t.soundId, source_guild_id: t.guildId };
@@ -172,19 +174,26 @@ function Q(e, t, n) {
         })(t, e, __OVERLAY__, n),
         s.h.dispatch({ type: "SOUNDBOARD_TRACK_USAGE", soundId: e.soundId }));
 }
-async function J(e) {
-    let t = x.default.getCurrentUser(),
+async function ee(e) {
+    let t = F.default.getCurrentUser(),
         n = (0, o.A)(),
-        i = (0, j.z0)(e);
-    if (null == n || w.Do.has(n.type) || null == i || !k.Ay.canUseCustomCallSounds(t) || !(0, V.lI)()) return;
-    await (0, B.E7)();
+        i = (0, Y.z0)(e);
+    if (null == n || w.Do.has(n.type) || null == i || !B.Ay.canUseCustomCallSounds(t) || !(0, j.lI)()) return;
+    await (0, H.E7)();
     let r = i.soundId,
         a = "0" === i.guildId ? C.A.getSoundById(r) : C.A.getSound(i.guildId, r);
     if (null != a) {
         var s;
-        if (!K(a, n) || !z(t, a, n, !0) || !X(n)) return null;
+        let e;
+        if (
+            !z(a, n) ||
+            !q(t, a, n, !0) ||
+            !Q(n) ||
+            ((e = L.A.getVoiceState(n.getGuildId(), G.default.getId())), x.Ay.isDeaf() || e?.isVoiceDeafened() === !0)
+        )
+            return null;
         ((s = n.id),
-            (0, B.qP)(s, a),
+            (0, H.qP)(s, a),
             (function (e, t, n) {
                 let { abortController: i, onRequestProgress: r } = U(e),
                     a = P.getState().animationType ?? D.B.BASIC,
@@ -202,26 +211,26 @@ async function J(e) {
             })(s, a, __OVERLAY__));
     }
 }
-function Z(e) {
+function et(e) {
     let { isSoundboardButtonDisabled: t = !1 } = e,
-        n = (0, r.bG)([x.default], () => x.default.getCurrentUser()),
+        n = (0, r.bG)([F.default], () => F.default.getCurrentUser()),
         i = [];
     if (!t && !Object.values(u.A.settings.guilds?.guilds ?? {}).some((e) => null != e.joinSound)) {
-        let e = (0, F.G2)(n);
-        (k.Ay.canUseCustomCallSounds(n) || e) && i.push(a.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL);
+        let e = (0, V.G2)(n);
+        (B.Ay.canUseCustomCallSounds(n) || e) && i.push(a.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL);
     }
     return i;
 }
-function ee(e, t) {
+function en(e, t) {
     (0, c.TG)(
         e,
         (n) => {
-            ((n.joinSound = void 0), en({ guildId: e, changeType: I.Vr.REMOVED, soundType: I.ib.ENTRY, location: t }));
+            ((n.joinSound = void 0), er({ guildId: e, changeType: I.Vr.REMOVED, soundType: I.ib.ENTRY, location: t }));
         },
         c.Sb.INFREQUENT_USER_ACTION,
     );
 }
-function et(e, t, n) {
+function ei(e, t, n) {
     (0, c.TG)(
         e,
         (i) => {
@@ -229,12 +238,12 @@ function et(e, t, n) {
                 a = r ? I.FH.DEFAULT : I.FH.CUSTOM,
                 s = null != i.joinSound ? I.Vr.UPDATED : I.Vr.ADDED;
             ((i.joinSound = { soundId: t.soundId, guildId: r ? "0" : t.guildId }),
-                en({ guildId: e, changeType: s, soundSource: a, soundType: I.ib.ENTRY, location: n }));
+                er({ guildId: e, changeType: s, soundSource: a, soundType: I.ib.ENTRY, location: n }));
         },
         c.Sb.INFREQUENT_USER_ACTION,
     );
 }
-function en(e) {
+function er(e) {
     let { guildId: t, changeType: n, soundType: i, soundSource: r, location: a } = e;
     S.default.track(O.HAw.USER_CUSTOM_CALL_SOUND_SETTING_UPDATED, {
         location_stack: a,
@@ -244,18 +253,18 @@ function en(e) {
         sound_source: r,
     });
 }
-function ei(e) {
+function ea(e) {
     let { location: t } = e;
     S.default.track(O.HAw.USER_CUSTOM_CALL_SOUND_SETTING_GUILD_REMOVED, { location_stack: t });
 }
-function er(e) {
+function es(e) {
     let { sound: t, location: n, section: i } = e;
     l.Ay.trackWithMetadata(O.HAw.EXPRESSION_FAVORITED, {
         location: n,
-        expression_type: W.kx.SOUNDBOARD,
+        expression_type: K.kx.SOUNDBOARD,
         expression_id: t.soundId,
         expression_name: t.name,
         expression_guild_id: t.guildId,
-        expression_picker_section: null != i ? (0, H.A)(i) : void 0,
+        expression_picker_section: null != i ? (0, W.A)(i) : void 0,
     });
 }
