@@ -36179,6 +36179,7 @@
   "qt/+EX": "Something went wrong",
   "fWZFoB": "{displayNoun, select, ALLIANCE {Sync your alliance and character to Discord, and unlock social features from your game}CLAN {Sync your clan and character to Discord, and unlock social features from your game}other {Sync your guild and character to Discord, and unlock social features from your game}}",
   "9m3V15": "Existing channels",
+  "I53Adw": "Server channel limit reached",
   "phi7L5": "Channel name for {chatName}",
   "mWRWZh": "new-channel",
   "1GilEt": "New text channel",
