@@ -1,35 +1,36 @@
-var r = t(582128),
-    u = t(444927),
-    l = t(662090);
+var i = t(582128),
+    r = t(444927),
+    a = t(662090);
 t.d(
     s,
     {},
     {
         A: function (e) {
             let { searchOptions: s } = e,
-                [t, i] = r.useState({ results: [], query: "" }),
-                a = (0, u.A)(() => {
-                    let e = new l.Ay((e, s) => {
-                        i({ results: e, query: s });
+                [t, n] = i.useState({ results: [], query: "", isSearching: !1 }),
+                c = (0, r.A)(() => {
+                    let e = new a.Ay((s, t) => {
+                        n({ results: s, query: t, isSearching: e.isSearching });
                     });
                     return (e.setLimit(20), e.search(""), e);
                 });
             return (
-                r.useEffect(() => () => a.destroy(), [a]),
-                r.useEffect(() => {
-                    null != s && s !== a.options && a.setOptions(s);
-                }, [a, s]),
+                i.useEffect(() => () => c.destroy(), [c]),
+                i.useEffect(() => {
+                    null != s && s !== c.options && c.setOptions(s);
+                }, [c, s]),
                 {
-                    search: r.useCallback(
+                    search: i.useCallback(
                         (e) => {
                             var s;
-                            let { query: t, resultTypes: r } = e;
-                            ((null != a.resultTypes &&
-                                ((s = a.resultTypes), r.length === s.size && r.every((e) => s.has(e)))) ||
-                                (a.setResultTypes(r), a.setLimit(1 === r.length ? 50 : 20)),
-                                a.search("" === t.trim() ? "" : t));
+                            let { query: t, resultTypes: i } = e;
+                            ((null != c.resultTypes &&
+                                ((s = c.resultTypes), i.length === s.size && i.every((e) => s.has(e)))) ||
+                                (c.setResultTypes(i), c.setLimit(1 === i.length ? 50 : 20)),
+                                c.search("" === t.trim() ? "" : t),
+                                n((e) => (e.isSearching === c.isSearching ? e : { ...e, isSearching: c.isSearching })));
                         },
-                        [a],
+                        [c],
                     ),
                     ...t,
                 }

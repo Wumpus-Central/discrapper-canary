@@ -34,43 +34,44 @@ u.d(
                     }),
                     [k],
                 ),
-                { search: A, query: C, results: F } = (0, d.A)(y),
-                [g, w] = r.useState(h("")),
-                G = r.useCallback((e) => w(h(e)), [w]),
-                { queryMode: L } = g,
-                M = r.useRef(null),
-                R = r.useRef(u),
-                m = C !== M.current ? u : R.current;
+                { search: A, query: C, results: F, isSearching: g } = (0, d.A)(y),
+                [w, G] = r.useState(h("")),
+                L = r.useCallback((e) => G(h(e)), [G]),
+                { queryMode: M } = w,
+                R = r.useRef(null),
+                m = r.useRef(u),
+                q = C !== R.current ? u : m.current;
             (r.useEffect(() => {
-                (C !== M.current && (R.current = u), (M.current = C));
+                (C !== R.current && (m.current = u), (R.current = C));
             }, [C, u]),
                 r.useLayoutEffect(() => {
-                    let { query: e, resultTypes: t } = g;
+                    let { query: e, resultTypes: t } = w;
                     A({ query: e, resultTypes: t });
-                }, [A, g]),
+                }, [A, w]),
                 (0, l.k)(b));
-            let q = (0, s.bG)([a.A], () => a.A.getFrequentlyWithoutFetchingLatest()),
-                D = (0, s.bG)([n.A], () => n.A.isConnected()),
-                E = "" !== C;
+            let D = (0, s.bG)([a.A], () => a.A.getFrequentlyWithoutFetchingLatest()),
+                E = (0, s.bG)([n.A], () => n.A.isConnected()),
+                S = "" !== C;
             return {
                 results: r.useMemo(
                     () =>
                         (0, o.Ay)({
                             results: F,
-                            hasQuery: E,
-                            queryMode: L,
+                            hasQuery: S,
+                            queryMode: M,
                             targetDestination: t,
-                            frequentChannels: q,
+                            frequentChannels: D,
                             selectedDestinations: u,
-                            pinnedDestinations: m,
+                            pinnedDestinations: q,
                             originDestination: c,
                             channelFilter: f,
                             includeMissingDMs: p,
-                            isConnected: D,
+                            isConnected: E,
                         }),
-                    [F, E, L, t, q, u, m, c, f, p, D],
+                    [F, S, M, t, D, u, q, c, f, p, E],
                 ),
-                updateSearchText: G,
+                isSearching: g,
+                updateSearchText: L,
             };
         },
     },

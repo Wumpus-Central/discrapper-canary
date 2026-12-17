@@ -133,6 +133,9 @@ class C {
                 this._subscribed &&
                 this._worker.postMessage({ uuid: this._uuid, type: "QUERY_CLEAR" }));
     }
+    hasQueuedQuery() {
+        return null != this._nextQuery;
+    }
     setQuery(e) {
         let { query: t, filters: n, blacklist: i, boosters: r, boosterFallback: a } = e;
         ((this._nextQuery = {
