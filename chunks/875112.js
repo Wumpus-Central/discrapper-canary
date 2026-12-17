@@ -1,4 +1,4 @@
-(n.d(t, { A: () => G }), n(205816));
+(n.d(t, { A: () => x }), n(205816));
 var i = n(435558),
     r = n.n(i),
     a = n(855986),
@@ -26,16 +26,17 @@ var E = n(742299);
 function A() {
     return (0, E._)("shouldIncludeGenericTrialOffers");
 }
-var f = n(446935),
-    h = n(959165),
-    I = n(287809),
-    p = n(469778),
-    m = n(927578),
-    g = n(166403),
-    T = n(682901),
-    S = n(818348);
-let N = performance.now(),
-    C = {
+var f = n(77397),
+    h = n(446935),
+    I = n(959165),
+    p = n(287809),
+    m = n(469778),
+    g = n(927578),
+    T = n(166403),
+    S = n(682901),
+    N = n(818348);
+let C = performance.now(),
+    O = {
         userOffersLastFetchedAtDate: void 0,
         userTrialOffers: {},
         userDiscountOffers: {},
@@ -43,80 +44,82 @@ let N = performance.now(),
         isFetching: !1,
         shouldTriggerOffer: !1,
         cooldownExpirationTimestamps: {
-            [S.U7.CHANNEL_OPENED]: 0,
-            [S.U7.JOIN_VOICE_CHANNEL]: 0,
-            [S.U7.PREMIUM_UPSELL_VIEWED]: 0,
-            [S.U7.USER_PROFILE_ACTION]: 0,
-            [S.U7.VIDEO_STREAM_ENDED]: 0,
+            [N.U7.CHANNEL_OPENED]: 0,
+            [N.U7.JOIN_VOICE_CHANNEL]: 0,
+            [N.U7.PREMIUM_UPSELL_VIEWED]: 0,
+            [N.U7.USER_PROFILE_ACTION]: 0,
+            [N.U7.VIDEO_STREAM_ENDED]: 0,
         },
         availableNudge: null,
     },
-    O = C,
-    R = !1;
-function y() {
-    return c.getConfig({ location: "UserOfferStore.isFetching" }) ? R : (O.isFetching ?? !1);
-}
-function L(e) {
-    ((O.isFetching = e), (R = e));
+    R = O,
+    y = !1;
+function L() {
+    return c.getConfig({ location: "UserOfferStore.isFetching" }) ? y : (R.isFetching ?? !1);
 }
 function b(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-    (null == t && (t = 3600 * (1 + Math.random())), (O.cooldownExpirationTimestamps[e] = Date.now() + 1e3 * t));
+    ((R.isFetching = e), (y = e));
 }
-function D() {
-    let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
-    ((O.userTrialOffers = {}),
-        (O.userDiscountOffers = {}),
-        (O.userOffersLastFetchedAtDate = void 0),
-        L(!1),
-        (O.availableNudge = null),
-        e &&
-            ((O.shouldTriggerOffer = !1),
-            (O.cooldownExpirationTimestamps = {
-                [S.U7.CHANNEL_OPENED]: 0,
-                [S.U7.JOIN_VOICE_CHANNEL]: 0,
-                [S.U7.PREMIUM_UPSELL_VIEWED]: 0,
-                [S.U7.USER_PROFILE_ACTION]: 0,
-                [S.U7.VIDEO_STREAM_ENDED]: 0,
-            })));
+function D(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
+    (null == t && (t = 3600 * (1 + Math.random())), (R.cooldownExpirationTimestamps[e] = Date.now() + 1e3 * t));
 }
 function v() {
+    let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
+    ((R.userTrialOffers = {}),
+        (R.userDiscountOffers = {}),
+        (R.userOffersLastFetchedAtDate = void 0),
+        b(!1),
+        (R.availableNudge = null),
+        e &&
+            ((R.shouldTriggerOffer = !1),
+            (R.cooldownExpirationTimestamps = {
+                [N.U7.CHANNEL_OPENED]: 0,
+                [N.U7.JOIN_VOICE_CHANNEL]: 0,
+                [N.U7.PREMIUM_UPSELL_VIEWED]: 0,
+                [N.U7.USER_PROFILE_ACTION]: 0,
+                [N.U7.VIDEO_STREAM_ENDED]: 0,
+            })));
+}
+function P() {
     return !0;
 }
-function P(e) {
+function M(e) {
     var t;
-    return e instanceof f.A
+    return e instanceof h.A
         ? e
         : "discount_id" in e
-          ? f.A.createFromServer(e)
-          : new f.A({
+          ? h.A.createFromServer(e)
+          : new h.A({
                 ...e,
                 discount: null == (t = e.discount) || t instanceof l.A ? (t ?? null) : new l.A(t),
                 appliedAt: null != e.appliedAt ? new Date(e.appliedAt) : null,
                 deletedAt: null != e.deletedAt ? new Date(e.deletedAt) : null,
                 expiresAt: null != e.expiresAt ? new Date(e.expiresAt) : null,
+                acknowledgedAt: (0, f._)(e.acknowledgedAt),
+                offerExpiresAt: (0, f._)(e.offerExpiresAt),
             });
 }
-function M() {
+function U() {
     return (
-        null != g.A.getPremiumTypeSubscription() &&
-        ((O.userDiscountOffers = r().pick(O.userDiscountOffers, T.i_)),
-        (O.userTrialOffers = {}),
-        (O.availableNudge = null),
+        null != T.A.getPremiumTypeSubscription() &&
+        ((R.userDiscountOffers = r().pick(R.userDiscountOffers, S.i_)),
+        (R.userTrialOffers = {}),
+        (R.availableNudge = null),
         !0)
     );
 }
-function U() {
-    let e = I.default.getCurrentUser()?.id;
+function w() {
+    let e = p.default.getCurrentUser()?.id;
     if (null == e) return !1;
     let t = d.A.getAllRelevantReferralTrialOffers().filter((t) => t.userId === e);
     if (t.length > 0) {
         let e = t[0];
-        return ((O.userTrialOffers[e.trialId] = e), (O.availableNudge = null), !0);
+        return ((R.userTrialOffers[e.trialId] = e), (R.availableNudge = null), !0);
     }
     return !1;
 }
-class w extends a.Ay.PersistedStore {
+class G extends a.Ay.PersistedStore {
     static displayName = "UserOfferStore";
     static persistKey = "UserOfferStore";
     static migrations = [
@@ -140,7 +143,7 @@ class w extends a.Ay.PersistedStore {
                     userDiscountOffers: Object.fromEntries(
                         Object.entries(e.userDiscountOffers).map((e) => {
                             let [t, n] = e;
-                            return [t, P(n)];
+                            return [t, M(n)];
                         }),
                     ),
                 };
@@ -151,11 +154,11 @@ class w extends a.Ay.PersistedStore {
                     ...e,
                     shouldTriggerOffer: !1,
                     cooldownExpirationTimestamps: {
-                        [S.U7.CHANNEL_OPENED]: 0,
-                        [S.U7.JOIN_VOICE_CHANNEL]: 0,
-                        [S.U7.PREMIUM_UPSELL_VIEWED]: 0,
-                        [S.U7.USER_PROFILE_ACTION]: 0,
-                        [S.U7.VIDEO_STREAM_ENDED]: 0,
+                        [N.U7.CHANNEL_OPENED]: 0,
+                        [N.U7.JOIN_VOICE_CHANNEL]: 0,
+                        [N.U7.PREMIUM_UPSELL_VIEWED]: 0,
+                        [N.U7.USER_PROFILE_ACTION]: 0,
+                        [N.U7.VIDEO_STREAM_ENDED]: 0,
                     },
                 };
         },
@@ -165,7 +168,7 @@ class w extends a.Ay.PersistedStore {
         },
     ];
     initialize(e) {
-        ((O =
+        ((R =
             null != e
                 ? {
                       ...e,
@@ -174,13 +177,15 @@ class w extends a.Ay.PersistedStore {
                               let [t, n] = e;
                               return [
                                   t,
-                                  n instanceof h.A
+                                  n instanceof I.A
                                       ? n
                                       : "trial_id" in n
-                                        ? h.A.createFromServer(n)
-                                        : new h.A({
+                                        ? I.A.createFromServer(n)
+                                        : new I.A({
                                               ...n,
                                               expiresAt: null != n.expiresAt ? new Date(n.expiresAt) : null,
+                                              acknowledgedAt: (0, f._)(n.acknowledgedAt),
+                                              offerExpiresAt: (0, f._)(n.offerExpiresAt),
                                               redeemedAt: null != n.redeemedAt ? new Date(n.redeemedAt) : null,
                                           }),
                               ];
@@ -189,197 +194,197 @@ class w extends a.Ay.PersistedStore {
                       userDiscountOffers: Object.fromEntries(
                           Object.entries(e.userDiscountOffers ?? {}).map((e) => {
                               let [t, n] = e;
-                              return [t, P(n)];
+                              return [t, M(n)];
                           }),
                       ),
                       availableNudge: null,
                   }
-                : C),
-            (R = !1),
-            this.waitFor(o.Bt, p.A, d.A, g.A, I.default),
-            this.syncWith([I.default, o.Bt], v),
-            this.syncWith([g.A], M),
-            this.syncWith([d.A], U));
+                : O),
+            (y = !1),
+            this.waitFor(o.Bt, m.A, d.A, T.A, p.default),
+            this.syncWith([p.default, o.Bt], P),
+            this.syncWith([T.A], U),
+            this.syncWith([d.A], w));
     }
     getUserTrialOffer(e) {
-        if (null !== e) return O.userTrialOffers[e];
+        if (null !== e) return R.userTrialOffers[e];
     }
     getUserDiscountOffer(e) {
-        if (null !== e) return O.userDiscountOffers[e];
+        if (null !== e) return R.userDiscountOffers[e];
     }
     getAnyOfUserTrialOfferId(e) {
-        for (let t of e) if (null != O.userTrialOffers[t]) return t;
+        for (let t of e) if (null != R.userTrialOffers[t]) return t;
         return null;
     }
     getGenericUserTrialOfferId() {
-        let e = Object.values(O.userTrialOffers).filter((e) => e.isGeneric && !e.hasExpired && !e.isRedeemed);
+        let e = Object.values(R.userTrialOffers).filter((e) => e.isGeneric && !e.hasExpired && !e.isRedeemed);
         return r().minBy(e, (e) => e.expiresAt?.getTime() ?? 1 / 0)?.trialId ?? null;
     }
     getGenericUserDiscountOfferId(e) {
-        let t = Object.values(O.userDiscountOffers).filter(
+        let t = Object.values(R.userDiscountOffers).filter(
             (t) => t.isGeneric && !t.hasExpired() && !t.isApplied() && t.discount?.planIds?.includes(e) === !0,
         );
         return r().minBy(t, (e) => e.expiresAt?.getTime() ?? 1 / 0)?.discountId ?? null;
     }
     isFetchingOffer() {
-        return y();
+        return L();
     }
     hasFetchedOffer() {
-        return null != O.userOffersLastFetchedAtDate;
+        return null != R.userOffersLastFetchedAtDate;
     }
     shouldFetchReferralOffer(e) {
-        let t = O.userOffersLastFetchedAtDate,
-            n = y();
+        let t = R.userOffersLastFetchedAtDate,
+            n = L();
         if (null == t) return !n;
         let i = Date.now() - 6e5 > t;
         return !n && (i || (e ?? 0) > t);
     }
     shouldShowTrialOfferReminder(e) {
-        return !T.Pn.includes(e.trialId) || _({ location: "user_offer_store" });
+        return !S.Pn.includes(e.trialId) || _({ location: "user_offer_store" });
     }
     getAlmostExpiringTrialOffersForReminder(e) {
-        let t = Object.values(T.kb).map((e) => e.id),
-            n = I.default.getCurrentUser();
-        return (0, m.TW)(n) && !this.canFractionalPremiumUserUseOffer()
+        let t = Object.values(S.kb).map((e) => e.id),
+            n = p.default.getCurrentUser();
+        return (0, g.TW)(n) && !this.canFractionalPremiumUserUseOffer()
             ? []
-            : Object.values(O.userTrialOffers).filter(
+            : Object.values(R.userTrialOffers).filter(
                   (n) =>
                       null != n.expiresAt &&
                       null != n.subscriptionTrial &&
                       e.includes(n.subscriptionTrial.skuId) &&
-                      n.expiresAt.getTime() < Date.now() + (0, m.e1)(n) &&
+                      n.expiresAt.getTime() < Date.now() + (0, g.e1)(n) &&
                       (t.includes(n.trialId) || (n.isGeneric && A())) &&
                       this.shouldShowTrialOfferReminder(n),
               );
     }
     shouldShowDiscountOfferReminder(e) {
-        return !T.ON.includes(e.discountId) || _({ location: "user_offer_store" });
+        return !S.ON.includes(e.discountId) || _({ location: "user_offer_store" });
     }
     getAlmostExpiringDiscountOffersForReminder(e) {
-        let t = I.default.getCurrentUser();
-        return (0, m.TW)(t) && !this.canFractionalPremiumUserUseOffer()
+        let t = p.default.getCurrentUser();
+        return (0, g.TW)(t) && !this.canFractionalPremiumUserUseOffer()
             ? []
-            : Object.values(O.userDiscountOffers).filter(
+            : Object.values(R.userDiscountOffers).filter(
                   (t) =>
                       null != t.expiresAt &&
                       null != t.discount &&
-                      t.discount.planIds.some((t) => e.includes(T.hd[t].skuId)) &&
-                      t.expiresAt.getTime() < Date.now() + (0, m.e1)(t) &&
+                      t.discount.planIds.some((t) => e.includes(S.hd[t].skuId)) &&
+                      t.expiresAt.getTime() < Date.now() + (0, g.e1)(t) &&
                       this.shouldShowDiscountOfferReminder(t),
               );
     }
     getAvailableNudge() {
-        return (0, m.TW)(I.default.getCurrentUser()) ? null : O.availableNudge;
+        return (0, g.TW)(p.default.getCurrentUser()) ? null : R.availableNudge;
     }
     getAcknowledgedOffers(e) {
-        let t = I.default.getCurrentUser();
-        return (0, m.TW)(t) && !this.canFractionalPremiumUserUseOffer()
+        let t = p.default.getCurrentUser();
+        return (0, g.TW)(t) && !this.canFractionalPremiumUserUseOffer()
             ? []
-            : Object.values(O.userTrialOffers).filter((t) => e.includes(t.trialId) && null != t.expiresAt);
+            : Object.values(R.userTrialOffers).filter((t) => e.includes(t.trialId) && null != t.expiresAt);
     }
     getUnacknowledgedDiscountOffers() {
-        let e = I.default.getCurrentUser();
-        return (0, m.TW)(e) && !this.canFractionalPremiumUserUseOffer()
+        let e = p.default.getCurrentUser();
+        return (0, g.TW)(e) && !this.canFractionalPremiumUserUseOffer()
             ? []
-            : Object.values(O.userDiscountOffers ?? {}).filter(
-                  (e) => !e.hasAcknowledged() && !T.ly.includes(e.discountId),
+            : Object.values(R.userDiscountOffers ?? {}).filter(
+                  (e) => !e.hasAcknowledged() && !S.ly.includes(e.discountId),
               );
     }
     getUnacknowledgedOffers(e) {
-        let t = I.default.getCurrentUser();
-        return (0, m.TW)(t) && !this.canFractionalPremiumUserUseOffer()
+        let t = p.default.getCurrentUser();
+        return (0, g.TW)(t) && !this.canFractionalPremiumUserUseOffer()
             ? []
-            : Object.values(O.userTrialOffers).filter(
+            : Object.values(R.userTrialOffers).filter(
                   (t) => null == t.expiresAt && (e.includes(t.trialId) || (t.isGeneric && A())),
               );
     }
     hasAnyUnexpiredOffer() {
-        return Object.values(O.userTrialOffers).some((e) => !e.hasExpired);
+        return Object.values(R.userTrialOffers).some((e) => !e.hasExpired);
     }
     hasAnyUnexpiredDiscountOffer() {
-        return Object.values(O.userDiscountOffers).some((e) => !e.hasExpired());
+        return Object.values(R.userDiscountOffers).some((e) => !e.hasExpired());
     }
     canFractionalPremiumUserUseOffer() {
-        return p.A.isFractionalPremiumActive({ excludeReverseTrial: !0 }) && null == g.A.getPremiumTypeSubscription();
+        return m.A.isFractionalPremiumActive({ excludeReverseTrial: !0 }) && null == T.A.getPremiumTypeSubscription();
     }
     getReferrer(e) {
-        return null == e ? null : O.userTrialOffers[e]?.referrer;
+        return null == e ? null : R.userTrialOffers[e]?.referrer;
     }
     getState() {
-        return O;
+        return R;
     }
     forceReset() {
-        D();
+        v();
     }
     canTriggerUserOffer(e) {
-        return O.shouldTriggerOffer && O.cooldownExpirationTimestamps[e] < Date.now();
+        return R.shouldTriggerOffer && R.cooldownExpirationTimestamps[e] < Date.now();
     }
     getUptimeForTrigger() {
-        return Math.floor((performance.now() - N) / 1e3);
+        return Math.floor((performance.now() - C) / 1e3);
     }
 }
-let G = new w(s.h, {
+let x = new G(s.h, {
     BILLING_USER_OFFER_FETCH_START: function () {
-        L(!0);
+        b(!0);
     },
     BILLING_USER_TRIAL_OFFER_ACKNOWLEDGED_SUCCESS: function (e) {
         let { userTrialOffer: t } = e;
-        (null != t ? (O.userTrialOffers[t.trialId] = t) : (O.userTrialOffers = {}),
-            (O.userOffersLastFetchedAtDate = Date.now()));
+        (null != t ? (R.userTrialOffers[t.trialId] = t) : (R.userTrialOffers = {}),
+            (R.userOffersLastFetchedAtDate = Date.now()));
     },
     BILLING_USER_OFFER_FETCH_SUCCESS: function (e) {
         let { userTrialOffer: t, userDiscountOffer: n, shouldTriggerOffer: i, availableNudge: r } = e;
-        (null == t && null == n && D(!i),
+        (null == t && null == n && v(!i),
             null != t
-                ? ((O.userTrialOffers[t.trialId] = t), (O.userDiscountOffers = {}))
-                : null != n && ((O.userDiscountOffers[n.discountId] = n), (O.userTrialOffers = {})),
-            (O.userOffersLastFetchedAtDate = Date.now()),
-            L(!1),
-            (O.shouldTriggerOffer = i ?? !1),
-            (O.availableNudge = r ?? null));
+                ? ((R.userTrialOffers[t.trialId] = t), (R.userDiscountOffers = {}))
+                : null != n && ((R.userDiscountOffers[n.discountId] = n), (R.userTrialOffers = {})),
+            (R.userOffersLastFetchedAtDate = Date.now()),
+            b(!1),
+            (R.shouldTriggerOffer = i ?? !1),
+            (R.availableNudge = r ?? null));
     },
     BILLING_USER_OFFER_ACKNOWLEDGED_SUCCESS: function (e) {
         let { userTrialOffer: t, userDiscount: n, userDiscountOffer: i } = e;
-        (null != t ? (O.userTrialOffers[t.trialId] = t) : (O.userTrialOffers = {}),
+        (null != t ? (R.userTrialOffers[t.trialId] = t) : (R.userTrialOffers = {}),
             null != n
-                ? (O.userDiscountOffers[n.discountId] = n)
+                ? (R.userDiscountOffers[n.discountId] = n)
                 : null != i
-                  ? (O.userDiscountOffers[i.discountId] = i)
-                  : (O.userDiscountOffers = {}),
-            (O.userOffersLastFetchedAtDate = Date.now()));
+                  ? (R.userDiscountOffers[i.discountId] = i)
+                  : (R.userDiscountOffers = {}),
+            (R.userOffersLastFetchedAtDate = Date.now()));
     },
     BILLING_USER_OFFER_FETCH_FAIL: function () {
-        (D(), (O.userOffersLastFetchedAtDate = Date.now()), L(!1));
+        (v(), (R.userOffersLastFetchedAtDate = Date.now()), b(!1));
     },
     BILLING_USER_OFFER_REDEEMED: function (e) {
         let { offerId: t } = e,
-            n = Object.keys(O.userDiscountOffers).find((e) => O.userDiscountOffers[e].id === t);
-        null != n && delete O.userDiscountOffers[n];
-        let i = Object.keys(O.userTrialOffers).find((e) => O.userTrialOffers[e].id === t);
-        return (null != i && delete O.userTrialOffers[i], !0);
+            n = Object.keys(R.userDiscountOffers).find((e) => R.userDiscountOffers[e].id === t);
+        null != n && delete R.userDiscountOffers[n];
+        let i = Object.keys(R.userTrialOffers).find((e) => R.userTrialOffers[e].id === t);
+        return (null != i && delete R.userTrialOffers[i], !0);
     },
     BILLING_USER_OFFER_TRIGGER_ATTEMPT: function (e) {
         let { triggerType: t } = e;
-        b(t);
+        D(t);
     },
     BILLING_USER_OFFER_TRIGGER_SUCCESS: function (e) {
         let { triggerType: t, retryAfter: n, triggerSuccess: i, userTrialOffer: r, userDiscountOffer: a } = e;
-        (b(t, n),
+        (D(t, n),
             null != r
-                ? ((O.userTrialOffers[r.trialId] = r),
-                  (O.userDiscountOffers = {}),
-                  (O.shouldTriggerOffer = !1),
-                  (O.availableNudge = null))
+                ? ((R.userTrialOffers[r.trialId] = r),
+                  (R.userDiscountOffers = {}),
+                  (R.shouldTriggerOffer = !1),
+                  (R.availableNudge = null))
                 : null != a
-                  ? ((O.userDiscountOffers[a.discountId] = a),
-                    (O.userTrialOffers = {}),
-                    (O.shouldTriggerOffer = !1),
-                    (O.availableNudge = null))
-                  : !0 === i && (O.shouldTriggerOffer = !1),
-            (O.userOffersLastFetchedAtDate = Date.now()),
-            L(!1));
+                  ? ((R.userDiscountOffers[a.discountId] = a),
+                    (R.userTrialOffers = {}),
+                    (R.shouldTriggerOffer = !1),
+                    (R.availableNudge = null))
+                  : !0 === i && (R.shouldTriggerOffer = !1),
+            (R.userOffersLastFetchedAtDate = Date.now()),
+            b(!1));
     },
     LOGOUT: function () {
-        D();
+        v();
     },
 });

@@ -1,6 +1,7 @@
 var i = n(315069),
-    r = n(511963);
-class a extends i.A {
+    r = n(511963),
+    a = n(77397);
+class s extends i.A {
     id;
     discountId;
     discount;
@@ -8,9 +9,11 @@ class a extends i.A {
     appliedAt;
     deletedAt;
     expiresAt;
+    acknowledgedAt;
+    offerExpiresAt;
     isGeneric;
     static createFromServer(e) {
-        return new a({
+        return new s({
             id: e.id,
             discountId: e.discount_id,
             discount: r.A.createFromServer(e.discount),
@@ -18,6 +21,8 @@ class a extends i.A {
             appliedAt: null != e.applied_at ? new Date(e.applied_at) : null,
             deletedAt: null != e.deleted_at ? new Date(e.deleted_at) : null,
             expiresAt: null != e.expires_at ? new Date(e.expires_at) : null,
+            acknowledgedAt: (0, a._)(e.acknowledged_at),
+            offerExpiresAt: (0, a._)(e.offer_expires_at),
             isGeneric: e.is_generic ?? !1,
         });
     }
@@ -30,6 +35,8 @@ class a extends i.A {
             (this.appliedAt = e.appliedAt ?? null),
             (this.deletedAt = e.deletedAt ?? null),
             (this.expiresAt = e.expiresAt ?? null),
+            (this.acknowledgedAt = e.acknowledgedAt),
+            (this.offerExpiresAt = e.offerExpiresAt),
             (this.isGeneric = e.isGeneric ?? !1));
     }
     hasExpired() {
@@ -45,4 +52,4 @@ class a extends i.A {
         return null != this.expiresAt;
     }
 }
-n.d(t, {}, { A: a });
+n.d(t, {}, { A: s });
