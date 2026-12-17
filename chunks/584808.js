@@ -93,8 +93,8 @@ function G(e) {
             query: { cache: e },
             rejectWithError: !0,
         }).then((e) => {
-            if (null != e.body && "914b4e4f022b37dab1a0dc90524b1104583d566c" !== e.body.hash) {
-                let e = new Date("1797532054783"),
+            if (null != e.body && "fb71280c972e2f72d24c6e9f1d04e5bc9c223bf6" !== e.body.hash) {
+                let e = new Date("1797532319388"),
                     t = new Date(),
                     n = (0, P.Tf)(t, e);
                 n.hours > 6 && eR(n.hours);

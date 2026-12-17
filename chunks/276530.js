@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "697975",
-        r = "914b4e4f022b37dab1a0dc90524b1104583d566c".substring(0, 7),
+        n = "697980",
+        r = "fb71280c972e2f72d24c6e9f1d04e5bc9c223bf6".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797532054783", !1) : null,
+        u = null != c ? (0, eQ.A)("1797532319388", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e5(e) {
+function e1(e) {
     let { onClose: t } = e;
     return (0, l.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e5(e) {
         }),
     });
 }
-function e1() {
+function e5() {
     let e = r.useRef(null);
     return (0, l.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e1() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, l.jsx)(e5, { onClose: t });
+                            return (0, l.jsx)(e1, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, l.jsx)(eF.Anchor, {
@@ -1097,8 +1097,8 @@ function e1() {
     });
 }
 var e2 = n(402651),
-    e6 = n(669067),
-    e8 = n(830543),
+    e8 = n(669067),
+    e6 = n(830543),
     e3 = n(953056);
 let e4 = new Set([ew.X.PROFILE_PANEL, ew.X.SUBSCRIPTIONS_PANEL, ew.X.FAMILY_CENTER_PANEL, ew.X.POGGERMODE_PANEL]),
     e7 = new Map([[ew.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
@@ -1111,7 +1111,7 @@ function e9(e) {
         [m, g] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (g(!0), (0, e8.default)());
+            null == eM.default.getCurrentUser() && (g(!0), (0, e6.default)());
         }
         return (
             eR.default.addChangeListener(e),
@@ -1126,9 +1126,9 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e1,
+              sidebarFooter: e5,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e6._)(e);
+                  e4.has(e) || (0, e8._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({

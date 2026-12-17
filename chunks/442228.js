@@ -76,7 +76,8 @@ let m = r.memo(function (e) {
                 let { width: t, height: n } = e.contentRect,
                     l = I.current;
                 (null == l || l.width !== t || l.height !== n) &&
-                    ((I.current = { width: t, height: n }), null != P.current && _(P.current));
+                    null != P.current &&
+                    ((I.current = { width: t, height: n }), _(P.current));
             },
             [_],
         ),
