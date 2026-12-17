@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(762644),
     T = n(221486),
     N = n(768349),
-    j = n(902435),
-    S = n(146587);
+    S = n(902435),
+    j = n(146587);
 function b(e) {
     let { currentUserId: t, message: l, application: a, channel: r, analyticsLocations: o, onView: c } = e,
         { staticBannerSrc: d, videoBannerSrc: b, bannerAspectRatio: _ } = (0, h.f)(a),
@@ -35,18 +35,18 @@ function b(e) {
         M = (0, i.jsx)(i.Fragment, { children: (0, m.uk)(l, r, t) }),
         { analyticsLocations: U } = (0, g.Ay)(o, p.A.REQUEST_TO_STREAM_INVITE_EMBED),
         D = (0, E.W)({ location: "RequestToStreamInviteEmbed" }),
-        G = D ? S.intl.string(j.default.K0spYL) : S.intl.string(j.default["5+172e"]),
+        G = D ? j.intl.string(S.default.K0spYL) : j.intl.string(S.default["5+172e"]),
         B = !1;
     return (
         P
-            ? ((G = S.intl.string(j.default.u4QmWl)), (B = !0))
+            ? ((G = j.intl.string(S.default.u4QmWl)), (B = !0))
             : null != O
-              ? ((G = S.intl.string(j.default.P0wwmM)), (B = !0))
+              ? ((G = j.intl.string(S.default.P0wwmM)), (B = !0))
               : L !== r.id
-                ? ((G = S.intl.string(j.default.qRXats)), (B = !0))
-                : null == k && ((G = S.intl.string(j.default["43zohO"])), (B = !0)),
+                ? ((G = j.intl.string(S.default.qRXats)), (B = !0))
+                : null == k && ((G = j.intl.string(S.default["43zohO"])), (B = !0)),
         (0, i.jsx)(A.h, {
-            header: S.intl.string(j.default.nAyuPp),
+            header: j.intl.string(S.default.nAyuPp),
             title: a.name,
             staticBannerSrc: d,
             videoBannerSrc: b,
@@ -125,8 +125,8 @@ var _ = n(666176),
     W = n(928550),
     F = n(913659),
     q = n(659051),
-    X = n(359549),
-    $ = n(835517),
+    $ = n(359549),
+    X = n(835517),
     Z = n(73153),
     K = n(635377);
 let Q = new (n.n(K)())({ max: 500 });
@@ -167,7 +167,7 @@ function ec(e) {
                 variant: "body-xs/semibold",
                 color: "none",
                 className: es.xn,
-                children: S.intl.string(S.t.pkq6Vq),
+                children: j.intl.string(j.t.pkq6Vq),
             }),
             (0, i.jsxs)("div", {
                 className: es.fi,
@@ -181,7 +181,7 @@ function ec(e) {
                                 variant: "body-xs/normal",
                                 color: "none",
                                 className: es.Jl,
-                                children: S.intl.string(S.t["Sq/E1I"]),
+                                children: j.intl.string(j.t["Sq/E1I"]),
                             }),
                         ],
                     }),
@@ -215,7 +215,7 @@ function ed(e) {
             return (null != u
                 ? (l = [
                       {
-                          label: S.intl.string(S.t["s+J8Dl"]),
+                          label: j.intl.string(j.t["s+J8Dl"]),
                           trackingArea: I.kY.PLAY,
                           isDeadEnd: !0,
                           onClick: () => {
@@ -239,8 +239,8 @@ function ed(e) {
                 ? []
                 : l;
         }, [u, p, C, v, n.id, t.id]),
-        j = T.some((e) => e.trackingArea === I.kY.CLOUD_PLAY);
-    (0, eo.A)(j, E);
+        S = T.some((e) => e.trackingArea === I.kY.CLOUD_PLAY);
+    (0, eo.A)(S, E);
     let b = T.length > 0,
         _ = l.useMemo(
             () =>
@@ -318,7 +318,7 @@ function em(e) {
                                 let { messageId: t, presenceActivity: n, application: i } = e,
                                     l = et.getCoverImageURL({ messageId: t });
                                 if (null === l) return { cachedImageURL: null, imageURL: null };
-                                let a = 600 * (0, $.A)(),
+                                let a = 600 * (0, X.A)(),
                                     r =
                                         (n?.assets?.invite_cover_image != null
                                             ? (0, F.uD)(n.application_id, n.assets.invite_cover_image, a)
@@ -345,7 +345,7 @@ function em(e) {
                     r
                 );
             })({ messageId: A.id, presenceActivity: y, application: o }) ?? void 0,
-        { openGameProfileModal: N, launchableAppId: j } =
+        { openGameProfileModal: N, launchableAppId: S } =
             ((t = o.id),
             (n = A.author.id),
             (a = (0, W.dB)(t)),
@@ -359,11 +359,11 @@ function em(e) {
                 }),
                 launchableAppId: a,
             }),
-        b = (0, X.Ay)({ application: o, analyticsLocations: r }),
+        b = (0, $.Ay)({ application: o, analyticsLocations: r }),
         _ = l.useMemo(() => {
             if (null != b)
                 return {
-                    label: S.intl.string(S.t["jaYS/h"]),
+                    label: j.intl.string(j.t["jaYS/h"]),
                     icon: V.CloudIcon,
                     trackingArea: I.kY.CLOUD_PLAY,
                     onClick: b,
@@ -383,7 +383,7 @@ function em(e) {
               channel: c,
               header: D,
               currentUserId: d,
-              launchableAppId: j,
+              launchableAppId: S,
               tryWithGdnAction: _,
               staticBannerSrc: T,
               hideBanner: g,
@@ -426,7 +426,7 @@ function eg(e) {
                     className: es.h_,
                     color: "none",
                     lineClamp: 1,
-                    children: S.intl.string(S.t["84qx9r"]),
+                    children: j.intl.string(j.t["84qx9r"]),
                 }),
             [],
         );
@@ -474,7 +474,7 @@ function ey(e) {
             return (
                 h ||
                     e.push({
-                        label: f.label ?? S.intl.string(S.t.VJlc0S),
+                        label: f.label ?? j.intl.string(j.t.VJlc0S),
                         trackingArea: I.kY.SYNC,
                         onClick: () => {
                             f.onClick();
@@ -487,7 +487,7 @@ function ey(e) {
         }, [h, f]),
         x =
             null != o && null != o.details && null != o.state
-                ? S.intl.formatToPlainString(S.t.JCvHtx, { track: o.details, artist: o.state })
+                ? j.intl.formatToPlainString(j.t.JCvHtx, { track: o.details, artist: o.state })
                 : n.name,
         v = o?.timestamps?.start ?? o?.created_at,
         E = l.useMemo(

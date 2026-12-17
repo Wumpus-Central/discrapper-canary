@@ -15,28 +15,28 @@ var l = n(477900),
     E = n(129230),
     p = n(857512),
     x = n(993408),
-    A = n(212407),
-    v = n(775602),
+    v = n(212407),
+    A = n(775602),
     C = n(620632),
-    b = n(403362);
-let y = "https://cdn.discordapp.com/";
+    y = n(403362);
+let b = "https://cdn.discordapp.com/";
 function L(e) {
-    return null != e && e.startsWith(y) && ((0, b.iT)() || null != (0, b.fb)())
-        ? `${(0, C.TP)()}/_cdn_storage/${e.slice(y.length)}`
+    return null != e && e.startsWith(b) && ((0, y.iT)() || null != (0, y.fb)())
+        ? `${(0, C.TP)()}/_cdn_storage/${e.slice(b.length)}`
         : e;
 }
 var _ = n(815280),
-    S = n(665414),
-    I = n(43990),
-    N = n(313217),
-    k = n(172218),
+    I = n(665414),
+    S = n(43990),
+    k = n(313217),
+    N = n(172218),
     j = n(140735),
     O = n(598047),
     T = n(396583),
     R = n(568631),
     D = n(146587),
     w = n(868102);
-let P = r.memo((e) => {
+let M = r.memo((e) => {
         let { endsAt: t, onCountdownEnd: n } = e,
             s = (0, O.A)(),
             [a, i] = r.useState(!0),
@@ -45,7 +45,7 @@ let P = r.memo((e) => {
             c = r.useCallback((e) => {
                 i(e);
             }, []),
-            m = (0, k.K)(c, 0),
+            m = (0, N.K)(c, 0),
             g = (0, R.Ty)(t),
             h = (0, R.lF)(g);
         return (
@@ -93,7 +93,7 @@ let P = r.memo((e) => {
             })
         );
     }),
-    M = r.memo((e) => {
+    P = r.memo((e) => {
         let {
                 collectionName: t,
                 collectionPromotion: n,
@@ -116,19 +116,19 @@ let P = r.memo((e) => {
                     default:
                         return { text: null, ctaText: D.intl.string(D.t["5GoOlx"]) };
                 }
-            })(n, t, (0, N.s)("collection_promotion_countdown_banner"));
+            })(n, t, (0, k.s)("collection_promotion_countdown_banner"));
         return (0, l.jsxs)("div", {
             className: a()(
                 w.kL,
                 (function (e) {
                     switch (e) {
-                        case S.i.LIGHT:
+                        case I.i.LIGHT:
                             return w.BB;
-                        case S.i.DARK:
+                        case I.i.DARK:
                             return w.XT;
-                        case S.i.GRADIENT_V1:
+                        case I.i.GRADIENT_V1:
                             return w.eg;
-                        case S.i.TRANSPARENT:
+                        case I.i.TRANSPARENT:
                             return w.JO;
                         default:
                             return w.XT;
@@ -137,13 +137,13 @@ let P = r.memo((e) => {
                 { [w.CT]: n.countdownPosition === i.l.LEFT },
             ),
             children: [
-                (0, l.jsx)(P, { endsAt: n.endsAt, onCountdownEnd: o }, n.endsAt.getTime()),
+                (0, l.jsx)(M, { endsAt: n.endsAt, onCountdownEnd: o }, n.endsAt.getTime()),
                 (0, l.jsx)(d.E, { variant: "body-md/semibold", color: "currentColor", className: w.fn, children: u }),
                 n.showCountdownCta &&
                     !r &&
                     (0, l.jsx)("div", {
                         className: w.lO,
-                        children: (0, l.jsx)(I.$, { variant: "overlay-primary", fullWidth: !0, onClick: s, text: c }),
+                        children: (0, l.jsx)(S.$, { variant: "overlay-primary", fullWidth: !0, onClick: s, text: c }),
                     }),
             ],
         });
@@ -243,18 +243,18 @@ let z = (e) => {
             collectionPromotion: n,
             handleTransition: s,
             tab: C,
-            onPromotionEnd: b,
-            hideCards: y = !1,
-            forceHideCountdownCta: S = !1,
+            onPromotionEnd: y,
+            hideCards: b = !1,
+            forceHideCountdownCta: I = !1,
         } = e,
-        I = r.useRef(null),
-        N = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
-        k = (0, p.uM)(),
+        S = r.useRef(null),
+        k = (0, o.bG)([f.default], () => f.default.getCurrentUser()),
+        N = (0, p.uM)(),
         { analyticsLocations: j } = (0, g.Ay)(m.A.COLLECTIBLES_SHOP_HERO),
-        O = (0, A.Kk)(t),
+        O = (0, v.Kk)(t),
         { bannerDisplayConfig: T, logoDisplayConfig: R } = O,
         w = L(O.heroLogo),
-        P = L(O.heroBannerStatic),
+        M = L(O.heroBannerStatic),
         H = L(O.heroBannerAnimated),
         U = L(O.heroBannerRive),
         {
@@ -263,7 +263,7 @@ let z = (e) => {
             handleRiveLoad: z,
         } = (function (e) {
             let { heroBannerRive: t, promotionType: n } = e,
-                l = (0, o.bG)([v.Ay], () => v.Ay.useReducedMotion),
+                l = (0, o.bG)([A.Ay], () => A.Ay.useReducedMotion),
                 s = null != t && n === h.hE.COLLECTION_SEQUENCED_OFFER && !l,
                 [a, i] = r.useState(null);
             s || null == a || i(null);
@@ -290,35 +290,35 @@ let z = (e) => {
         Z = r.useCallback(() => {
             (s({ sourceButton: X, categorySkuId: t.categorySkuId, isInternalShopDeeplink: !0 }),
                 E.default.track(K.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
-                    collectibles_shop_session_id: k?.sessionId,
+                    collectibles_shop_session_id: N?.sessionId,
                     sku_id: t.categorySkuId,
                     page_type: C,
-                    page_section: k?.pageSection,
-                    page_category: k?.pageCategory,
+                    page_section: N?.pageSection,
+                    page_category: N?.pageCategory,
                     cta_name: Q,
                 }));
-        }, [s, X, t.categorySkuId, k, C, Q]);
-    if (null == N) return null;
+        }, [s, X, t.categorySkuId, N, C, Q]);
+    if (null == k) return null;
     let J = n.countdownPosition === i.l.LEFT,
-        ee = (0, l.jsx)(M, {
+        ee = (0, l.jsx)(P, {
             collectionName: t.name,
             collectionPromotion: n,
-            forceHideCountdownCta: S,
+            forceHideCountdownCta: I,
             onShopSale: Z,
-            onCountdownEnd: b,
+            onCountdownEnd: y,
         });
     return (0, l.jsx)(g.f5, {
         value: j,
         children: (0, l.jsxs)("div", {
-            ref: I,
+            ref: S,
             className: W.os,
             children: [
                 (0, l.jsxs)("div", {
                     className: a()(W.vK, { [W.cN]: F, [W.no]: Y }),
                     style: null != q ? { background: q } : void 0,
                     children: [
-                        !F && null != P && (0, l.jsx)(_.A, { bannerStatic: P, bannerAnimated: H, isResponsive: Y }),
-                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: I, onFirstFrame: z }),
+                        !F && null != M && (0, l.jsx)(_.A, { bannerStatic: M, bannerAnimated: H, isResponsive: Y }),
+                        G && null != U && (0, l.jsx)($, { src: U, isVisible: F, eventTargetRef: S, onFirstFrame: z }),
                     ],
                 }),
                 (0, l.jsxs)("div", {
@@ -374,7 +374,7 @@ let z = (e) => {
                                 !J && (0, l.jsx)("div", { className: W.pv, children: ee }),
                             ],
                         }),
-                        !y &&
+                        !b &&
                             (0, l.jsx)(B.A, {
                                 heroBlockRecord: t,
                                 tab: C,

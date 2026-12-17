@@ -12,7 +12,7 @@ var l = n(582128),
     p = n(391820),
     f = n(652215);
 let g = 30 * h.A.Millis.SECOND;
-async function C(e) {
+async function x(e) {
     let t, n;
     if (!p.A.shouldFetch(e)) return;
     let l = Date.now();
@@ -33,7 +33,7 @@ async function C(e) {
             receivedAt: Date.now(),
         }));
 }
-function x(e, t) {
+function C(e, t) {
     o.h.dispatch({ type: "SET_HIGHLIGHTED_SUMMARY", channelId: e, summaryId: t ?? null });
 }
 function A(e, t) {
@@ -127,8 +127,8 @@ let N =
                   setSummaryFeedback: j,
                   updateVisibleMessages: E,
                   setSelectedSummary: A,
-                  setHighlightedSummary: x,
-                  fetchSummaries: C,
+                  setHighlightedSummary: C,
+                  fetchSummaries: x,
                   fetchSummariesBulk: _,
                   useChannelSummaries: function (e) {
                       let { channelIds: t = [] } = e;
@@ -179,9 +179,9 @@ n.d(
     t,
     {},
     {
-        $T: C,
+        $T: x,
         Ay: I,
-        C6: x,
+        C6: C,
         C7: j,
         O$: v,
         Oz: function () {

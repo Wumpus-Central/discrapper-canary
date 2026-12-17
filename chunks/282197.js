@@ -27,8 +27,8 @@ e.d(
     {
         A: function (t) {
             let { user: n, activity: e, className: m } = t,
-                f = (0, o.A)({ activity: e, user: n }),
-                g = (0, c.Cy)(e)
+                g = (0, o.A)({ activity: e, user: n }),
+                f = (0, c.Cy)(e)
                     ? []
                     : e.type === a.$.PLAYING
                       ? [u.cy, u.QA]
@@ -39,14 +39,14 @@ e.d(
                           : e.type === a.$.COMPETING
                             ? [u.QA]
                             : [];
-            return 0 === g.length
+            return 0 === f.length
                 ? null
                 : (0, l.jsxs)(s.mG, {
                       location: s.N5.USER_PROFILE,
                       className: m,
                       children: [
-                          g.map((t, n) => (0, l.jsx)(t, { activity: e }, `activity-${n}`)),
-                          (0, i.YW)(f)
+                          f.map((t, n) => (0, l.jsx)(t, { activity: e }, `activity-${n}`)),
+                          (0, i.YW)(g)
                               .when(r.qQ, (t) => (0, l.jsx)(d, { entry: t }))
                               .when(r.UQ, (t) => (0, l.jsx)(A, { entry: t }))
                               .when(r.p6, (t) => (0, l.jsx)(x, { entry: t }))

@@ -11,14 +11,14 @@ var l = e(582128),
     A = e(462887),
     x = e(736653),
     m = e(646514),
-    f = e(895253);
-function g(t) {
-    let n = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><mask id="wand"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff"/><g transform="translate(6 6) scale(0.5)" fill="#000"><path d="${f.fy}"/><path d="${f.tW}"/><path d="${f.tE}"/></g></mask><rect x="2" y="2" width="20" height="20" rx="3" fill="${t}" mask="url(#wand)"/></svg>`;
+    g = e(895253);
+function f(t) {
+    let n = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><mask id="wand"><rect x="2" y="2" width="20" height="20" rx="3" fill="#fff"/><g transform="translate(6 6) scale(0.5)" fill="#000"><path d="${g.fy}"/><path d="${g.tW}"/><path d="${g.tE}"/></g></mask><rect x="2" y="2" width="20" height="20" rx="3" fill="${t}" mask="url(#wand)"/></svg>`;
     return `data:image/svg+xml,${encodeURIComponent(n)}`;
 }
 let p = {
-    light: g(m.A.unsafe_rawColors.BLACK.resolve({ saturation: 1 }).hex()),
-    dark: g(m.A.unsafe_rawColors.WHITE.resolve({ saturation: 1 }).hex()),
+    light: f(m.A.unsafe_rawColors.BLACK.resolve({ saturation: 1 }).hex()),
+    dark: f(m.A.unsafe_rawColors.WHITE.resolve({ saturation: 1 }).hex()),
 };
 var _ = e(454908),
     I = e(82149),
@@ -52,7 +52,7 @@ function O(t) {
         A = o?.getCanonicalGameId(),
         { data: x } = (0, _.I)(A),
         m = x?.getCoverURL(),
-        f =
+        g =
             (0, C.Tq)(e) && e.extra.entries.length > 0
                 ? { src: e.extra.entries[0].media.image_url }
                 : (0, C.Lf)(e)
@@ -67,8 +67,8 @@ function O(t) {
         (n =
             null != c
                 ? { largeImage: c, smallImage: u }
-                : null != f
-                  ? { largeImage: f, smallImage: void 0 }
+                : null != g
+                  ? { largeImage: g, smallImage: void 0 }
                   : null != m && l
                     ? { largeImage: { src: m }, smallImage: void 0 }
                     : { largeImage: d, smallImage: void 0 }),
@@ -122,8 +122,8 @@ function L(t) {
         A = null == s || null != o || d,
         x = null != o || null != e,
         m = null == a,
-        f = n?.name,
-        g = n?.type,
+        g = n?.name,
+        f = n?.type,
         p = n?.session_id,
         _ = n?.assets?.large_image != null || n?.assets?.small_image != null,
         I = null != n;
@@ -134,13 +134,13 @@ function L(t) {
             E.default.track(v.HAw.ACTIVITY_DEFAULT_ICON_SHOWN, {
                 source: r,
                 application_id: s,
-                activity_name: f,
-                activity_type: g,
+                activity_name: g,
+                activity_type: f,
                 activity_session_id: p,
                 application_found: x,
                 has_rich_assets: _,
             });
-    }, [r, I, A, m, s, f, g, p, x, _]);
+    }, [r, I, A, m, s, g, f, p, x, _]);
 }
 function b(t, n) {
     let e = (0, u.h)(t?.application_id),

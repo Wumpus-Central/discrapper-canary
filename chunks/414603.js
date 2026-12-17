@@ -23,22 +23,22 @@ let g = r().memoize(
     y = l.memo(function (e) {
         let t,
             { emoji: s, size: r, surrogateCodePoint: c, allowAnimatedEmoji: y, "aria-label": x } = e,
-            _ = s.type === a.i.UNICODE && !0 === s.useSpriteSheet ? s : null,
-            C =
-                null == _
+            C = s.type === a.i.UNICODE && !0 === s.useSpriteSheet ? s : null,
+            _ =
+                null == C
                     ? null
-                    : _.hasDiversity
+                    : C.hasDiversity
                       ? n(12303)(`./spritesheet-${c}-${r}.png.js`).default
                       : n(145519)(`./spritesheet-emoji-${r}.png.js`).default,
             j =
                 ((t = l.useCallback(
                     (e) =>
-                        null == C
+                        null == _
                             ? () => {}
                             : (A.add(e),
-                              p.has(C) ||
-                                  I.has(C) ||
-                                  (I.add(C),
+                              p.has(_) ||
+                                  I.has(_) ||
+                                  (I.add(_),
                                   !(async function (e) {
                                       let t = new Image();
                                       ((t.src = e),
@@ -46,25 +46,25 @@ let g = r().memoize(
                                           I.delete(e),
                                           p.add(e),
                                           A.forEach((e) => e()));
-                                  })(C)),
+                                  })(_)),
                               () => {
                                   A.delete(e);
                               }),
-                    [C],
+                    [_],
                 )),
-                l.useSyncExternalStore(t, () => null == C || p.has(C)));
-        if (null != _ && null != C) {
+                l.useSyncExternalStore(t, () => null == _ || p.has(_)));
+        if (null != C && null != _) {
             let e, t, n, l;
             return (0, i.jsx)("div", {
                 className: h.x,
                 style:
-                    ((e = _.index ?? 0),
-                    (n = (-e % (t = _.hasDiversity ? f.he.DiversityPerRow : f.he.NonDiversityPerRow)) * r),
+                    ((e = C.index ?? 0),
+                    (n = (-e % (t = C.hasDiversity ? f.he.DiversityPerRow : f.he.NonDiversityPerRow)) * r),
                     (l = -Math.floor(e / t) * r),
                     {
-                        backgroundImage: `url('${C}')`,
+                        backgroundImage: `url('${_}')`,
                         backgroundPosition: `${n}px ${l}px`,
-                        backgroundSize: _.hasDiversity ? E(r) : g(r),
+                        backgroundSize: C.hasDiversity ? E(r) : g(r),
                         height: r,
                         width: r,
                     }),

@@ -13,11 +13,11 @@ var l = t(477900),
     x = t(915089),
     h = t(94343),
     p = t(716804),
-    A = t(161185);
-let b = Object.fromEntries(Object.keys(d.A.colors).map((e) => [o()(e), e]));
+    b = t(161185);
+let A = Object.fromEntries(Object.keys(d.A.colors).map((e) => [o()(e), e]));
 function v(e) {
     let { icon: n, size: t = "xxs", tooltip: a } = e,
-        r = (0, l.jsx)(n, { size: t, color: "currentColor", className: A.yK, "aria-hidden": !0 });
+        r = (0, l.jsx)(n, { size: t, color: "currentColor", className: b.yK, "aria-hidden": !0 });
     return null == a ? r : (0, l.jsx)(u.m, { text: a, asContainer: !0, children: r });
 }
 t.d(
@@ -45,17 +45,17 @@ t.d(
             let R = "function" == typeof u ? { icon: u } : u;
             return (0, l.jsxs)("section", {
                 ref: S ? C : void 0,
-                className: i()(A.uW, N),
+                className: i()(b.uW, N),
                 "aria-labelledby": _,
                 children: [
                     y
                         ? (0, l.jsx)(c.A, { children: (0, l.jsx)(m.H, { id: _, children: t }) })
                         : (0, l.jsxs)("div", {
-                              className: A.so,
+                              className: b.so,
                               children: [
                                   (0, l.jsxs)("div", {
-                                      className: A.wx,
-                                      style: { color: d.A.colors[b[o]]?.css },
+                                      className: b.wx,
+                                      style: { color: d.A.colors[A[o]]?.css },
                                       children: [
                                           (0, l.jsx)(g.D, {
                                               variant: s,

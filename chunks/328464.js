@@ -15,8 +15,8 @@ var a = t(503698),
     x = t(710778),
     h = t(140735),
     p = t(260981),
-    A = t(540418),
-    b = t(907085),
+    b = t(540418),
+    A = t(907085),
     v = t(179820),
     y = t(146587),
     j = t(381134);
@@ -27,9 +27,9 @@ function N(e) {
                 case i.x.COMMON:
                     return { Icon: p.ExperimentalCommonIcon, className: j.e8, label: y.intl.string(y.t.L0K5ci) };
                 case i.x.RARE:
-                    return { Icon: A.ExperimentalRareIcon, className: j.D3, label: y.intl.string(y.t["sTx/5z"]) };
+                    return { Icon: b.ExperimentalRareIcon, className: j.D3, label: y.intl.string(y.t["sTx/5z"]) };
                 case i.x.EPIC:
-                    return { Icon: b.ExperimentalEpicIcon, className: j.mk, label: y.intl.string(y.t.RD8RiN) };
+                    return { Icon: A.ExperimentalEpicIcon, className: j.mk, label: y.intl.string(y.t.RD8RiN) };
                 case i.x.MYTHIC:
                     return { Icon: v.ExperimentalMythicIcon, className: j.nM, label: y.intl.string(y.t.vqc1ol) };
                 default:
@@ -54,8 +54,8 @@ function C(e) {
             title: t,
             eyebrow: a,
             body: p,
-            screenReaderBody: A = p,
-            variant: b = "default",
+            screenReaderBody: b = p,
+            variant: A = "default",
             badgeImage: v,
             badgeName: y,
             progressCircle: j,
@@ -115,7 +115,7 @@ function C(e) {
                             (0, l.jsx)(u.D, {
                                 variant: "display-sm",
                                 color: "text-strong",
-                                className: r()(_.DD, { [_.x$]: "nitro" === b }, U),
+                                className: r()(_.DD, { [_.x$]: "nitro" === A }, U),
                                 children: t,
                             }),
                             null != p &&
@@ -152,7 +152,7 @@ function C(e) {
             },
             S?.id,
         ),
-        H = null != A ? `${y}. ${A}` : y,
+        H = null != b ? `${y}. ${b}` : y,
         V = (0, m.j)({ shouldShow: k })((e, n) =>
             n
                 ? (0, l.jsx)(g.Bc, {

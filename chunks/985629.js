@@ -14,18 +14,18 @@ e.d(
     {
         A: function (t) {
             let { application: n, analyticsLocations: e, onAction: x, onClose: m } = t,
-                { themeType: f } = (0, c.E)(),
-                g = (0, s.Ay)({ application: n, analyticsLocations: e });
+                { themeType: g } = (0, c.E)(),
+                f = (0, s.Ay)({ application: n, analyticsLocations: e });
             return ((0, o.A)(
                 {
                     name: i.ImpressionNames.CLOUD_PLAY_CTA,
                     type: i.ImpressionTypes.VIEW,
                     properties: { location_stack: e },
                 },
-                { disableTrack: null == g },
-                [g],
+                { disableTrack: null == f },
+                [f],
             ),
-            null == g)
+            null == f)
                 ? null
                 : (0, l.jsx)(a.m, {
                       text: A.intl.string(A.t.JVwWva),
@@ -35,9 +35,9 @@ e.d(
                           text: A.intl.string(A.t["jaYS/h"]),
                           size: "sm",
                           onClick: (t) => {
-                              (t.stopPropagation(), x?.({ action: "PRESS_CLOUD_PLAY_BUTTON" }), g(), m?.());
+                              (t.stopPropagation(), x?.({ action: "PRESS_CLOUD_PLAY_BUTTON" }), f(), m?.());
                           },
-                          fullWidth: f !== d.d.MODAL_V2,
+                          fullWidth: g !== d.d.MODAL_V2,
                       }),
                   });
         },

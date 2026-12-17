@@ -23,8 +23,8 @@ function g(e) {
             t === f.EmojiIntention.REACTION
                 ? s.Ay.emojiReactionFrecencyWithoutFetchingLatest.numFrequentlyItems
                 : s.Ay.emojiFrecencyWithoutFetchingLatest.numFrequentlyItems,
-        _ = A.slice(0, x),
-        C = null != I ? s.Ay.getGuildEmoji(I) : [],
+        C = A.slice(0, x),
+        _ = null != I ? s.Ay.getGuildEmoji(I) : [],
         j = s.Ay.getDisambiguatedEmojiContext(p?.getGuildId()).getCustomEmoji(),
         { topEmojis: S, newlyAddedEmojis: N } = (0, d.b)({ guildId: p?.getGuildId(), pickerIntention: t }),
         { visibleTopEmojis: v, visibleNewlyAddedEmojis: b } = (0, u.W)({
@@ -42,11 +42,11 @@ function g(e) {
             num_animated_expressions_favorites: y.filter((e) => e?.animated).length,
             num_custom_expressions_favorites: y.filter(c.Ay.isCustomEmoji).length,
             num_standard_expressions_favorites: y.filter((e) => null == e.id).length,
-            num_expressions_frecent: _.length,
-            num_animated_expressions_frecent: _.filter((e) => e?.animated).length,
-            num_custom_expressions_frecent: _.filter(c.Ay.isCustomEmoji).length,
-            num_standard_expressions_frecent: _.filter((e) => null == e.id).length,
-            num_current_guild_expressions: C.length,
+            num_expressions_frecent: C.length,
+            num_animated_expressions_frecent: C.filter((e) => e?.animated).length,
+            num_custom_expressions_frecent: C.filter(c.Ay.isCustomEmoji).length,
+            num_standard_expressions_frecent: C.filter((e) => null == e.id).length,
+            num_current_guild_expressions: _.length,
             num_custom_expressions_total: j.size,
             num_expressions_top_server: v.length,
             num_animated_expressions_top_server: v.filter((e) => e.animated).length,

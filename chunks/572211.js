@@ -39,8 +39,8 @@ n.d(
                 hideBanner: C = !1,
                 bannerAspectRatio: T = 0,
                 iconSrc: N,
-                actions: j = [],
-                primaryActionFirst: S = !1,
+                actions: S = [],
+                primaryActionFirst: j = !1,
                 trackingConfig: b,
                 onClickContent: _,
                 onClickBanner: R,
@@ -160,10 +160,10 @@ n.d(
                                             }),
                                         ],
                                     }),
-                                    j.length > 0 &&
+                                    S.length > 0 &&
                                         (0, l.jsx)("div", {
-                                            className: o()(x.AC, S ? x.ad : null),
-                                            children: j.map((e, t) => {
+                                            className: o()(x.AC, j ? x.ad : null),
+                                            children: S.map((e, t) => {
                                                 let {
                                                         label: n,
                                                         icon: i,

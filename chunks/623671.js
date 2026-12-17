@@ -11,8 +11,8 @@ var a = e(503698),
     A = e(146587),
     x = e(978253);
 let m = { none: void 0, default: x.cH, crunchyroll: r()(x.cH, x.sl) };
-var f = (((l = {}).SIZE_60 = "size-60"), (l.SIZE_72 = "size-72"), (l.SIZE_100 = "size-100"), l);
-let g = {
+var g = (((l = {}).SIZE_60 = "size-60"), (l.SIZE_72 = "size-72"), (l.SIZE_100 = "size-100"), l);
+let f = {
     "size-60": { imageSize: 60, smallImageSize: 24, mask: c.hW.CONTENT_IMAGE_60 },
     "size-72": { imageSize: 72, smallImageSize: 32, mask: c.hW.CONTENT_IMAGE_72 },
     "size-100": { imageSize: 100, smallImageSize: 32, mask: c.hW.CONTENT_IMAGE_100 },
@@ -26,14 +26,14 @@ e.d(
     {},
     {
         d: function (t) {
-            let { image: n, smallImage: e, aspectRatio: l, onClick: a, size: s, className: f } = t,
-                { imageSize: _, smallImageSize: I, mask: E } = g[s];
+            let { image: n, smallImage: e, aspectRatio: l, onClick: a, size: s, className: g } = t,
+                { imageSize: _, smallImageSize: I, mask: E } = f[s];
             if (null == n)
                 return (0, i.jsx)(u.V, {
                     src: void 0,
                     alt: A.intl.string(A.t["2B/phM"]),
                     size: _,
-                    className: r()(x.fO, m[l ?? "default"], f),
+                    className: r()(x.fO, m[l ?? "default"], g),
                     constrain: "width",
                 });
             let T = (0, i.jsx)(u.V, {
@@ -44,7 +44,7 @@ e.d(
                 constrain: "width",
             });
             return (0, i.jsxs)("div", {
-                className: r()(x.B_, f),
+                className: r()(x.B_, g),
                 children: [
                     (0, i.jsx)(p, {
                         onClick: a,
@@ -91,6 +91,6 @@ e.d(
                 ],
             });
         },
-        w: f,
+        w: g,
     },
 );

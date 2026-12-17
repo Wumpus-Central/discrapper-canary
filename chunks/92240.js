@@ -10,14 +10,14 @@ e.d(
     {
         A: function (t) {
             let { user: n, display: e, activity: c, entry: u, stream: d, voiceChannelId: A, analyticsLocations: x } = t,
-                { context: m, trackUserProfileAction: f } = (0, s.NJ)(),
-                { analyticsLocations: g } = (0, a.Ay)(),
-                p = x ?? g,
+                { context: m, trackUserProfileAction: g } = (0, s.NJ)(),
+                { analyticsLocations: f } = (0, a.Ay)(),
+                p = x ?? f,
                 _ = (0, i.bG)([r.A], () => r.A.getUserOutbox(n.id));
             return (0, l.useCallback)(
                 (t) => {
                     let { action: n } = t;
-                    (f({ action: n, analyticsLocations: p }),
+                    (g({ action: n, analyticsLocations: p }),
                         (0, o.Tu)({
                             action: n,
                             display: e,
@@ -30,7 +30,7 @@ e.d(
                             ...m,
                         }));
                 },
-                [f, m, e, c, d, u, _, A, p],
+                [g, m, e, c, d, u, _, A, p],
             );
         },
     },

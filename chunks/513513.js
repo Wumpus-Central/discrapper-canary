@@ -117,9 +117,9 @@ function w(e) {
         $ = (0, O.Ay)(),
         q = B && !U && "" === h,
         Z = !(0, o.bG)([v.Ay], () => v.Ay.useReducedMotion),
-        X = M.intl.string(M.t.arz34K),
-        Q = u[d],
-        J = "" === h ? (Z ? Q : X) : null;
+        Q = M.intl.string(M.t.arz34K),
+        X = u[d],
+        J = "" === h ? (Z ? X : Q) : null;
     (s.useEffect(() => {
         f(g);
     }, [g]),
@@ -220,7 +220,7 @@ function w(e) {
         ed = (0, l.jsx)(c.D, {
             className: P.qc,
             onClick: ei,
-            "aria-label": X,
+            "aria-label": Q,
             children: (0, l.jsx)(_.MagnifyingGlassIcon, { size: "xs", color: "currentColor" }),
         }),
         em = (0, l.jsxs)("div", {
@@ -244,10 +244,10 @@ function w(e) {
                         "aria-activedescendant": q && V >= 0 ? `${G}-${V}` : void 0,
                         onClick: er,
                     },
-                    placeholder: Z ? "" : X,
-                    "aria-label": X,
+                    placeholder: Z ? "" : Q,
+                    "aria-label": Q,
                 }),
-                Z && "" === h ? (0, l.jsx)(H, { option: Q, optionKey: d, isFocused: B, isResumed: Y }) : null,
+                Z && "" === h ? (0, l.jsx)(H, { option: X, optionKey: d, isFocused: B, isResumed: Y }) : null,
             ],
         }),
         eg = { "--custom-search-bar-width": "256px" };
@@ -283,8 +283,8 @@ var z = n(278416),
     $ = n(65238),
     q = n(758461),
     Z = n(812729),
-    X = n.n(Z),
-    Q = n(627363),
+    Q = n.n(Z),
+    X = n(627363),
     J = n(587895),
     ee = n(733391),
     et = n(832163),
@@ -362,7 +362,7 @@ function eu(e) {
                     }, []),
                     s.useEffect(() => {
                         n.length > 0 &&
-                            Q.Ay.fetchApplications(
+                            X.Ay.fetchApplications(
                                 n.map((e) => e.applicationId),
                                 !1,
                             );
@@ -405,7 +405,7 @@ function eu(e) {
                                       ];
                             }),
                         [n],
-                        X(),
+                        Q(),
                     )),
                     {
                         gameShops: s.useMemo(

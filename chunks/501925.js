@@ -34,8 +34,8 @@ function x() {
 }
 var h = t(311016),
     p = t(692051),
-    A = t(713804),
-    b = t(967198),
+    b = t(713804),
+    A = t(967198),
     v = t(900179),
     y = t(165668),
     j = t(165648);
@@ -51,7 +51,7 @@ function N(e) {
             userId: g,
             guildId: f,
         } = e,
-        v = (0, s.bG)([b.A], () => b.A.getGuildId()),
+        v = (0, s.bG)([A.A], () => A.A.getGuildId()),
         N = f ?? v,
         I = a.useMemo(
             () =>
@@ -59,7 +59,7 @@ function N(e) {
                     ? (0, l.jsx)(x, {})
                     : null == n || "" === n
                       ? null
-                      : (0, A.parseBioReact)(n, void 0, { guildId: N }),
+                      : (0, b.parseBioReact)(n, void 0, { guildId: N }),
             [g, n, N],
         ),
         _ = r && !d,

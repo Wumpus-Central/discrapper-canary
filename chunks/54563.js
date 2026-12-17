@@ -90,10 +90,10 @@ function K(e) {
         K = (0, u.bG)([j.A], () => j.A.getMessage(r, s), [r, s]),
         q = (0, u.bG)([D.A], () => D.A.getChannel(r), [r]),
         Q = (0, u.bG)([D.A], () => D.A.getChannel(m), [m]),
-        { enableMediaComments: X } = G.useConfig({ location: "ClipEmbedMediaMentionBar" }),
-        { activeLayer: $, videoRef: Z } = (0, p.X$)(),
+        { enableMediaComments: $ } = G.useConfig({ location: "ClipEmbedMediaMentionBar" }),
+        { activeLayer: X, videoRef: Z } = (0, p.X$)(),
         J = (0, h.Lt)(n.flags ?? 0, R.sbO.HAS_TIMELINE_COMMENTS),
-        { data: ee } = O(n, r, o, K?.author.id, X && J),
+        { data: ee } = O(n, r, o, K?.author.id, $ && J),
         et = i.useRef(null);
     function en(e, t) {
         (e?.stopPropagation(),
@@ -118,7 +118,7 @@ function K(e) {
             })(t));
     }
     let el = ee?.length ?? 0;
-    if (!X || null == q || null == s) return null;
+    if (!$ || null == q || null == s) return null;
     let ei = H.intl.formatToPlainString(V.default.OYDyt2, { count: el });
     return (0, l.jsxs)(g.animated.div, {
         className: a()(W.M0, { [W.pd]: c }),
@@ -158,7 +158,7 @@ function K(e) {
             }),
             (0, l.jsx)(Y, {}),
             (0, l.jsx)(C.Y, {
-                layerContext: $,
+                layerContext: X,
                 targetElementRef: et,
                 renderPopout: (e) => {
                     let { closePopout: t } = e;
@@ -242,8 +242,8 @@ function Y() {
 }
 var q = n(555115),
     Q = n(717421),
-    X = n(534890),
-    $ = n(646514),
+    $ = n(534890),
+    X = n(646514),
     Z = n(97808),
     J = n(778712),
     ee = n(7584);
@@ -367,9 +367,9 @@ function es(e) {
                           surrogate: s.surrogate,
                           className: el.Zg,
                       })
-                    : (0, l.jsx)(X.ChatIcon, {
+                    : (0, l.jsx)($.ChatIcon, {
                           colorClass: el.Or,
-                          color: $.A.colors.ICON_OVERLAY_LIGHT,
+                          color: X.A.colors.ICON_OVERLAY_LIGHT,
                           size: "custom",
                           width: "100%",
                           height: "100%",
@@ -430,7 +430,7 @@ function ev(e) {
             size: t = "md",
             width: n,
             height: i,
-            color: r = $.A.colors.INTERACTIVE_ICON_DEFAULT,
+            color: r = X.A.colors.INTERACTIVE_ICON_DEFAULT,
             colorClass: a = "",
             ...s
         } = e,
@@ -525,7 +525,7 @@ function eT(e) {
               className: a()(e_.eZ, { [e_.vu]: s, [e_.jn]: !o }),
               onClick: g,
               children: [
-                  (0, l.jsx)(ev, { size: "refresh_sm", color: $.A.colors.WHITE }),
+                  (0, l.jsx)(ev, { size: "refresh_sm", color: X.A.colors.WHITE }),
                   (0, l.jsx)(_.E, {
                       variant: "body-xs/semibold",
                       color: "text-overlay-light",

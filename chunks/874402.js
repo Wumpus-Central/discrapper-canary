@@ -22,8 +22,8 @@ t.d(
                     labelId: r,
                     noticeText: h,
                     primaryAction: p,
-                    secondaryAction: A,
-                    isEmphasized: b = !1,
+                    secondaryAction: b,
+                    isEmphasized: A = !1,
                     a11yAnnounceOnShow: v,
                     a11yAnnounceOnHide: y,
                 } = e,
@@ -56,7 +56,7 @@ t.d(
                               style: e,
                               children: (0, l.jsxs)("footer", {
                                   ...(!0 === n ? { [x]: "" } : null),
-                                  className: i()(f.Qs, { [f.hO]: b }),
+                                  className: i()(f.Qs, { [f.hO]: A }),
                                   "aria-labelledby": r,
                                   children: [
                                       (0, l.jsx)(c.E, {
@@ -69,7 +69,7 @@ t.d(
                                       (0, l.jsxs)("div", {
                                           className: f.o1,
                                           children: [
-                                              (0, l.jsx)(m.$, { variant: "secondary", size: "sm", ...A }),
+                                              (0, l.jsx)(m.$, { variant: "secondary", size: "sm", ...b }),
                                               (0, l.jsx)(m.$, { variant: "primary", size: "sm", ...p }),
                                           ],
                                       }),

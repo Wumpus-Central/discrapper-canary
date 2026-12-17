@@ -12,11 +12,11 @@ var n = i(477900),
     p = i(71393),
     y = i(24898),
     m = i(576705),
-    I = i(309010),
-    g = i(287809),
+    g = i(309010),
+    I = i(287809),
     E = i(753070),
-    _ = i(146587);
-async function S(t) {
+    S = i(146587);
+async function _(t) {
     let {
         pid: e,
         voiceChannelId: l,
@@ -27,9 +27,9 @@ async function S(t) {
         allowOneClickGoLive: p,
         onBeforeShowModal: y,
         onModalStreamStart: m,
-        onOneClickGoLive: I,
-        appContext: g,
-        selectSource: S = !1,
+        onOneClickGoLive: g,
+        appContext: I,
+        selectSource: _ = !1,
     } = t;
     if (u && c) {
         if (p && null !== l) {
@@ -39,10 +39,10 @@ async function S(t) {
                 t = e ? E.jQ.PRESET_AUTO : E.jQ.PRESET_VIDEO;
             }
             let [i] = await (0, d.A)(e, { preset: t, analyticsLocations: f });
-            if (i) return void I?.();
+            if (i) return void g?.();
         }
         if (null == a)
-            return void (0, r.P0)({ text: _.intl.string(_.t.OKnWyb), variant: "critical", surface: "overlay" });
+            return void (0, r.P0)({ text: S.intl.string(S.t.OKnWyb), variant: "critical", surface: "overlay" });
         (y?.(),
             (0, s.mM)(
                 async () => {
@@ -68,9 +68,9 @@ async function S(t) {
                         i.e(190088),
                     ]).then(i.bind(i, 235233));
                     return (i) =>
-                        (0, n.jsx)(t, { ...i, sourcePID: e, selectSource: S, onStreamStart: m, analyticsLocations: f });
+                        (0, n.jsx)(t, { ...i, sourcePID: e, selectSource: _, onStreamStart: m, analyticsLocations: f });
                 },
-                { contextKey: null != g ? (0, s.TI)(g) : void 0 },
+                { contextKey: null != I ? (0, s.TI)(I) : void 0 },
             ));
     }
 }
@@ -89,17 +89,17 @@ i.d(
                     appContext: s,
                     selectSource: o = !1,
                 } = t,
-                d = I.Ay.getVoiceChannelId(),
+                d = g.Ay.getVoiceChannelId(),
                 A = f.A.getChannel(d),
-                E = g.default.getCurrentUser(),
-                _ = null != A && (0, u.vz)(A, p.A, m.A),
+                E = I.default.getCurrentUser(),
+                S = null != A && (0, u.vz)(A, p.A, m.A),
                 N = (0, c.A)(y.Ay);
-            await S({
+            await _({
                 pid: e,
                 voiceChannelId: d,
                 user: E,
                 canGoLive: N,
-                canStream: _,
+                canStream: S,
                 analyticsLocations: i,
                 allowOneClickGoLive: n,
                 onBeforeShowModal: l,
@@ -111,24 +111,24 @@ i.d(
         },
         y: function (t) {
             let { pid: e, allowOneClickGoLive: i = !1, onBeforeShowModal: n, onOneClickGoLive: r, appContext: s } = t,
-                o = (0, a.bG)([I.Ay], () => I.Ay.getVoiceChannelId()),
+                o = (0, a.bG)([g.Ay], () => g.Ay.getVoiceChannelId()),
                 d = (0, a.bG)([f.A], () => f.A.getChannel(o), [o]),
-                A = (0, a.bG)([g.default], () => g.default.getCurrentUser()),
+                A = (0, a.bG)([I.default], () => I.default.getCurrentUser()),
                 E = (0, a.bG)([y.Ay], () => (0, c.A)(y.Ay)),
-                _ = (0, a.bG)([p.A, m.A], () => null != d && (0, u.vz)(d, p.A, m.A));
+                S = (0, a.bG)([p.A, m.A], () => null != d && (0, u.vz)(d, p.A, m.A));
             return l.useCallback(async () => {
-                await S({
+                await _({
                     pid: e,
                     voiceChannelId: o,
                     user: A,
                     canGoLive: E,
-                    canStream: _,
+                    canStream: S,
                     allowOneClickGoLive: i,
                     onBeforeShowModal: n,
                     onOneClickGoLive: r,
                     appContext: s,
                 });
-            }, [e, o, A, E, _, i, n, r, s]);
+            }, [e, o, A, E, S, i, n, r, s]);
         },
     },
 );

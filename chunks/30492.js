@@ -22,8 +22,8 @@ var i = n(477900),
     C = n(717421),
     T = n(21161),
     N = n(750506),
-    j = n(147421),
-    S = n(486020),
+    S = n(147421),
+    j = n(486020),
     b = n(690521),
     _ = n(77183),
     R = n(889355);
@@ -38,7 +38,7 @@ function O(e) {
         I = l.useMemo(
             () => [
                 {
-                    src: null == n.id ? b.Ay.getURL(n.name) : S.Ay.getEmojiURL({ id: n.id, animated: !1, size: 22 }),
+                    src: null == n.id ? b.Ay.getURL(n.name) : j.Ay.getEmojiURL({ id: n.id, animated: !1, size: 22 }),
                     colorize: !1,
                 },
             ],
@@ -60,7 +60,7 @@ function O(e) {
             to: { x: h, scale: 0.5, opacity: 0.4 },
             config: { duration: 450, easing: E.A.Easing.in(E.A.Easing.ease) },
             onRest: () => {
-                (0, j.p)(t, n.name, n.id);
+                (0, S.p)(t, n.name, n.id);
             },
             onChange: (e) => {
                 let { x: t } = e;
@@ -130,8 +130,8 @@ function H(e) {
 var W = n(694080),
     F = n(82498),
     q = n(983067),
-    X = n(649963),
-    $ = n(815807),
+    $ = n(649963),
+    X = n(815807),
     Z = n(834730),
     K = n(403581),
     Q = n(505527),
@@ -208,8 +208,8 @@ function ey(e) {
         [x, v] = l.useState(null),
         [E, C] = l.useState(!1),
         [T, N] = l.useState(!1),
-        j = null != u,
-        S = p?.isDiscoverable() ?? !1,
+        S = null != u,
+        j = p?.isDiscoverable() ?? !1,
         b = eg.A.getGuildId(),
         _ = null != b && (b === p?.id || b === u?.id),
         R = et.default.getCurrentUser(),
@@ -218,8 +218,8 @@ function ey(e) {
             sourceType: f,
             expressionSourceApplication: I ?? null,
             isPremium: en.Ay.isPremium(R),
-            hasJoinedEmojiSourceGuild: j,
-            isDiscoverable: S,
+            hasJoinedEmojiSourceGuild: S,
+            isDiscoverable: j,
             emojiComesFromCurrentGuild: _,
             isUnusableRoleSubscriptionEmoji: !1,
             userIsRoleSubscriber: !1,
@@ -229,7 +229,7 @@ function ey(e) {
     l.useEffect(() => {
         !s ||
             T ||
-            j ||
+            S ||
             (async function () {
                 C(!0);
                 let e = null != n ? await (0, es.g_)(n) : null;
@@ -247,9 +247,9 @@ function ey(e) {
                 else A(null);
                 (C(!1), N(!0));
             })();
-    }, [n, s, T, j]);
+    }, [n, s, T, S]);
     let L = s && T;
-    return j
+    return S
         ? null
         : L && d && f === es.rV.PACK && null != x
           ? (0, i.jsx)(eo.A, { pack: x, isNitroTier2: k, surface: "reaction_emoji_popout", onClose: a })
@@ -294,7 +294,7 @@ function ey(e) {
                           (0, i.jsx)(ef, {
                               emojiId: n,
                               expressionSourceGuild: p,
-                              hasJoinedExpressionSourceGuild: j,
+                              hasJoinedExpressionSourceGuild: S,
                               onClose: a,
                               popoutData: O,
                               currentGuildId: b,
@@ -336,8 +336,8 @@ function eE(e) {
             : (0, i.jsx)(Z.E, { variant: "body-sm/normal", className: ev.Of, "aria-label": c, children: s });
     }
     let N = (0, m.bG)([et.default], () => et.default.getCurrentUser()),
-        j = (0, en.TW)(N);
-    function S() {
+        S = (0, en.TW)(N);
+    function j() {
         return (
             null != t.id &&
             (0, i.jsx)(ey, { emojiId: t.id, onClose: u, nonce: f, showingMoreEmojis: y, setShowingMoreEmojis: x })
@@ -370,7 +370,7 @@ function eE(e) {
                     ? (0, i.jsxs)("div", {
                           className: r()(ev.h7, ev.j9),
                           children: [
-                              j &&
+                              S &&
                                   (0, i.jsx)(K.NitroWheelIcon, { size: "md", className: ev.eH, color: "currentColor" }),
                               (0, i.jsx)(Z.E, {
                                   variant: "body-sm/normal",
@@ -379,7 +379,7 @@ function eE(e) {
                               }),
                           ],
                       })
-                    : j
+                    : S
                       ? (0, i.jsxs)("div", {
                             className: r()(ev.h7, ev.j9, ev.rL),
                             children: [
@@ -420,7 +420,7 @@ function eE(e) {
                                   ],
                               }),
                           }),
-                S(),
+                j(),
             ],
         });
     let b = (0, i.jsxs)("div", {
@@ -434,14 +434,14 @@ function eE(e) {
         className: ev.xQ,
         onMouseEnter: d,
         onMouseLeave: u,
-        children: [v ? b : (0, i.jsx)(g.D, { onClick: E, children: b }), S()],
+        children: [v ? b : (0, i.jsx)(g.D, { onClick: E, children: b }), j()],
     });
 }
 var eC = n(253932),
     eT = n(734057),
     eN = n(956703),
-    ej = n(129230),
-    eS = n(900210),
+    eS = n(129230),
+    ej = n(900210),
     eb = n(994500),
     e_ = n(562153);
 let eR = {
@@ -488,7 +488,7 @@ function ek(e, t) {
     if (0 === c.length) return "";
     let d = s ? eR.burst : eR.standard,
         u = Math.max(0, ((s ? o?.burst_count : o?.count) ?? 0) - c.length),
-        m = (0, $.b3)(t);
+        m = (0, X.b3)(t);
     if (1 === c.length)
         if (!(u > 0)) return eI.intl.formatToPlainString(d.reactionTooltip1, { a: c[0], emojiName: m });
         else if (null != i)
@@ -524,7 +524,7 @@ var eO = n(865703),
     eD = n(608437);
 let eG = l.memo(function (e) {
     let { channelId: t, messageId: n, emoji: a, useChatFontScaling: r, color: o, count: s, emojiSize: c } = e,
-        d = (0, m.bG)([eS.A], () => eS.A.getEffectForEmojiId(t, n, a)),
+        d = (0, m.bG)([ej.A], () => ej.A.getEffectForEmojiId(t, n, a)),
         u = l.useMemo(() => (0, eM.e)(a, o, t, { key: d, messageId: n }), [o, d, a, t, n]),
         [p, g] = l.useState(!1),
         A = (0, m.bG)([h.Ay], () => h.Ay.useReducedMotion),
@@ -537,7 +537,7 @@ let eG = l.memo(function (e) {
             if (p) return;
             let e = (0, eP.H)(`${Date.now()}${t}${n}${a.name}`) % 10;
             (e += s > 4 ? 4 : s - 1) > 7 &&
-                (g(!0), (0, X.on)({ channelId: t, messageId: n, emoji: a, key: eS.W.RANDOM }));
+                (g(!0), (0, $.on)({ channelId: t, messageId: n, emoji: a, key: ej.W.RANDOM }));
         }
         if (p || (A && !I) || !I) return;
         e();
@@ -565,8 +565,8 @@ let eJ = l.memo(function (e) {
             count: C,
             burst_count: T,
             burst_colors: N,
-            hideCount: j,
-            isLurking: S,
+            hideCount: S,
+            isLurking: j,
             emojiSize: b,
             emojiSizeTooltip: _ = "jumbo",
             isPendingMember: R,
@@ -577,15 +577,15 @@ let eJ = l.memo(function (e) {
             showTooltipWhenReadOnly: B = !1,
         } = e,
         V = G === Q.v6.BURST,
-        w = (0, $.IN)(a, o, G),
+        w = (0, X.IN)(a, o, G),
         J = E.getChannelId(),
         Y = (0, L.g)(V && null != N ? N : []),
-        z = (0, m.bG)([eS.A], () => void 0 !== eS.A.getEffectForEmojiId(J, E.id, v)),
+        z = (0, m.bG)([ej.A], () => void 0 !== ej.A.getEffectForEmojiId(J, E.id, v)),
         Z = (0, m.bG)([h.Ay], () => h.Ay.useReducedMotion),
         K = eC.Sf.useSetting(),
         ee = et.default.getCurrentUser(),
         ei = (0, en.TW)(ee),
-        el = (0, m.bG)([eS.A], () => eS.A.getReactionPickerAnimation(E.id, v.name, v.id)),
+        el = (0, m.bG)([ej.A], () => ej.A.getReactionPickerAnimation(E.id, v.name, v.id)),
         ea = V && (z || null != el),
         [er, eo] = l.useState(null),
         [es, ec] = l.useState(null),
@@ -614,11 +614,11 @@ let eJ = l.memo(function (e) {
                 V &&
                     null != e &&
                     !ei &&
-                    (ej.default.track(eB.HAw.PREMIUM_UPSELL_VIEWED, {
+                    (eS.default.track(eB.HAw.PREMIUM_UPSELL_VIEWED, {
                         type: eA.e.BURST_REACTION_UPSELL,
                         location: {
                             page: e?.getGuildId() != null ? eB.liQ.GUILD_CHANNEL : eB.liQ.DM_CHANNEL,
-                            section: (0, $.sn)(e),
+                            section: (0, X.sn)(e),
                             object: eB.ZSU.EMOJI_REACTION_TOOLTIP_UPSELL,
                         },
                     }),
@@ -628,20 +628,20 @@ let eJ = l.memo(function (e) {
         let { closePopout: t } = e,
             n = eT.A.getChannel(E.getChannelId()),
             l = ep.A.getGuild(n?.getGuildId());
-        return S && null != l
+        return j && null != l
             ? (0, i.jsx)(M.A, { ctaRef: em, type: M.w.REACTIONS, guild: l, closePopout: t })
             : (0, i.jsx)(i.Fragment, {});
     }
     function eb(e) {
         e.stopPropagation();
         let t = eT.A.getChannel(E.getChannelId());
-        if (S) return void em.current?.focus();
+        if (j) return void em.current?.focus();
         if (V && !ei)
             return void (0, q.z)({
                 analytics: {
                     type: eA.e.BURST_REACTION_UPSELL,
                     page: t?.getGuildId() != null ? eB.liQ.GUILD_CHANNEL : eB.liQ.DM_CHANNEL,
-                    section: null != t ? (0, $.sn)(t) : void 0,
+                    section: null != t ? (0, X.sn)(t) : void 0,
                     object: eB.ZSU.EMOJI_REACTION_UPSELL,
                 },
             });
@@ -654,11 +654,11 @@ let eJ = l.memo(function (e) {
                 null != t && (0, P.Ze)(t);
             })();
         if (x) return;
-        let n = k ? X.qN.FORUM_TOOLBAR : X.qN.MESSAGE_INLINE_BUTTON,
+        let n = k ? $.qN.FORUM_TOOLBAR : $.qN.MESSAGE_INLINE_BUTTON,
             i = { burst: V };
         w
-            ? (0, X.et)({ channelId: J, messageId: E.id, emoji: v, location: n, options: i })
-            : (0, X.BB)(J, E.id, v, n, i);
+            ? (0, $.et)({ channelId: J, messageId: E.id, emoji: v, location: n, options: i })
+            : (0, $.BB)(J, E.id, v, n, i);
     }
     let e_ = (0, I.A)(() => {
             let e = ek(E, v, G),
@@ -670,7 +670,7 @@ let eJ = l.memo(function (e) {
                 ec(null),
                 eu(!1),
                 eN.A.removeChangeListener(e_),
-                ef.current && ej.default.track(eB.HAw.CLOSE_POPOUT, { nonce: ey }));
+                ef.current && eS.default.track(eB.HAw.CLOSE_POPOUT, { nonce: ey }));
         }, [ey, e_]),
         eL = l.useRef(null);
     l.useEffect(
@@ -684,7 +684,7 @@ let eJ = l.memo(function (e) {
     }, [e_]);
     function eM(e) {
         let t = G === Q.v6.BURST;
-        (t && !Z && K && (0, X.on)({ channelId: E.getChannelId(), messageId: E.id, emoji: v, key: eS.W.HOVER }),
+        (t && !Z && K && (0, $.on)({ channelId: E.getChannelId(), messageId: E.id, emoji: v, key: ej.W.HOVER }),
             (eh.current = "focus" === e.type),
             clearTimeout(eL.current),
             (!x || B) &&
@@ -751,7 +751,7 @@ let eJ = l.memo(function (e) {
                 children: (0, i.jsx)("div", {
                     className: r()(eD.reaction, U, {
                         [eD.reactionMe]: w,
-                        [eD.reactionReadOnly]: x && !S && !R,
+                        [eD.reactionReadOnly]: x && !j && !R,
                         [eD.shakeReaction]: ea && null == el,
                     }),
                     style: eJ,
@@ -766,7 +766,7 @@ let eJ = l.memo(function (e) {
                                 className: eD.reactionInner,
                                 onClick: eb,
                                 "aria-disabled": x,
-                                "aria-label": (0, $.mb)(w, eY, v, V),
+                                "aria-label": (0, X.mb)(w, eY, v, V),
                                 "aria-pressed": w,
                                 children: [
                                     (0, i.jsx)("div", {
@@ -807,7 +807,7 @@ let eJ = l.memo(function (e) {
                                             }),
                                         ],
                                     }),
-                                    j
+                                    S
                                         ? null
                                         : (0, i.jsx)(f.A, {
                                               className: eD.reactionCount,

@@ -17,8 +17,8 @@ var i = n(477900),
     A = n(218394),
     y = n(256449),
     x = n(832628),
-    _ = n(378058),
-    C = n(146587),
+    C = n(378058),
+    _ = n(146587),
     j = n(193833);
 function S(e) {
     return e.preventDefault();
@@ -35,7 +35,7 @@ function b(e, t) {
 }
 function R(e) {
     let t = "description" in e && null != e.description ? `${e.name}, ${e.description}` : e.name;
-    return C.intl.formatToPlainString(C.t.rk6pOw, { stickerName: t });
+    return _.intl.formatToPlainString(_.t.rk6pOw, { stickerName: t });
 }
 function O(e) {
     let { children: t, hasError: n, isLoading: l, maskAsset: s, size: o, withLoadingIndicator: a = !0 } = e,
@@ -60,7 +60,7 @@ function O(e) {
                                   className: j.kc,
                                   color: "text-default",
                                   variant: "body-sm/normal",
-                                  children: C.intl.string(C.t["tWYWJ+"]),
+                                  children: _.intl.string(_.t["tWYWJ+"]),
                               }),
                       ],
                   })
@@ -89,7 +89,7 @@ function T(e) {
         [x, S] = l.useState(!1),
         N = l.useRef(!1);
     N.current = t && u;
-    let v = null == o ? (0, _.zg)(r) : o;
+    let v = null == o ? (0, C.zg)(r) : o;
     return (a()(null != v, `Unable to determine sticker asset URL. Sticker ID: ${r.id}`),
     l.useEffect(() => {
         if (null == E.current || null == v) return;
@@ -129,7 +129,7 @@ function T(e) {
         : (0, i.jsx)("div", {
               role: "img",
               className: d,
-              "aria-label": x ? C.intl.string(C.t.yEvsK9) : R(r),
+              "aria-label": x ? _.intl.string(_.t.yEvsK9) : R(r),
               ref: f,
               children: (0, i.jsx)(O, {
                   hasError: x,
@@ -158,7 +158,7 @@ let k = (e) => {
             [I, A] = l.useState(!1),
             y = l.useRef(null),
             x = l.useRef(null),
-            C = f ?? (0, _.zg)(n, { isPreview: !t || !h || !s, size: o }),
+            _ = f ?? (0, C.zg)(n, { isPreview: !t || !h || !s, size: o }),
             N = l.useCallback(() => {
                 p(!1);
             }, []),
@@ -174,7 +174,7 @@ let k = (e) => {
         l.useLayoutEffect(() => {
             x.current?.complete === !0 && p(!1);
         }, []),
-        null == C)
+        null == _)
             ? null
             : (0, i.jsx)(d.L, {
                   innerRef: u,
@@ -194,7 +194,7 @@ let k = (e) => {
                               (0, i.jsx)("img", {
                                   className: j.r3,
                                   alt: R(n),
-                                  src: C,
+                                  src: _,
                                   draggable: !1,
                                   onError: v,
                                   onLoad: N,
@@ -222,7 +222,7 @@ let k = (e) => {
             A = { transform: `scale(${m ? 1 : 1 / n})`, opacity: 0 },
             y = (0, h.p)(r, { ref: p, from: A, enter: { transform: "scale(1)", opacity: 1 }, leave: A, config: N }),
             x = l.useRef(null),
-            _ = (0, g.z)(
+            C = (0, g.z)(
                 { ref: x, transform: r || m ? "translateY(0)" : "translateY(-25px)", opacity: +!!r, config: v },
                 "animate-always",
             );
@@ -258,7 +258,7 @@ let k = (e) => {
                                     s &&
                                         (0, i.jsx)(c.animated.div, {
                                             className: j.av,
-                                            style: _,
+                                            style: C,
                                             children: (0, i.jsx)(f.E, {
                                                 variant: "body-sm/medium",
                                                 className: j.FZ,
@@ -291,12 +291,12 @@ function w(e) {
         p = (0, y.Th)(t) && !n,
         I = l.useRef(null);
     if (null == u) return null;
-    let _ = u.format_type === x.TG.LOTTIE ? T : k;
+    let C = u.format_type === x.TG.LOTTIE ? T : k;
     return (0, i.jsxs)(
         l.Fragment,
         {
             children: [
-                (0, i.jsx)(_, {
+                (0, i.jsx)(C, {
                     shouldAnimate: p,
                     isFocused: E,
                     size: c,

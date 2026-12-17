@@ -61,14 +61,14 @@ n.d(
                     headingColor: g,
                     titleClassName: p,
                     buttonVariant: x,
-                    buttonSize: A,
-                    align: v,
+                    buttonSize: v,
+                    align: A,
                     fullWidth: C,
                 } = f[n];
             return (0, l.jsxs)(u.B, {
                 direction: "horizontal",
                 justify: "space-between",
-                align: v,
+                align: A,
                 fullWidth: C,
                 className: o,
                 children: [
@@ -79,7 +79,7 @@ n.d(
                             null != r && (0, l.jsx)(E, { helpArticle: r }),
                         ],
                     }),
-                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: A, onClick: i, text: s }),
+                    null != s && null != i && (0, l.jsx)(d.$, { variant: x, size: v, onClick: i, text: s }),
                 ],
             });
         },

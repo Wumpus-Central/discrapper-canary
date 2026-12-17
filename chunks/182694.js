@@ -31,8 +31,8 @@ n.d(
                 A = i.useRef(new Map()),
                 y = i.useRef(new Set()),
                 x = i.useRef(null),
-                _ = i.useRef(new Map()),
-                C = i.useRef(null),
+                C = i.useRef(new Map()),
+                _ = i.useRef(null),
                 j = i.useRef(n);
             i.useLayoutEffect(() => {
                 j.current = n;
@@ -120,8 +120,8 @@ n.d(
                             CSS.registerProperty({ name: c, syntax: "<length>", inherits: !0, initialValue: "0px" });
                         } catch {}
                     }
-                    (C.current?.cancel(),
-                        (C.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
+                    (_.current?.cancel(),
+                        (_.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
                             duration: p,
                             easing: I,
                             fill: "backwards",
@@ -130,8 +130,8 @@ n.d(
                 for (let e of ((n = i.sectionIndex),
                 [...(g(s, n)?.querySelectorAll(`:scope > [${a}]`) ?? []), ...h(s, n)])) {
                     let t = m(e);
-                    (_.current.get(e)?.cancel(),
-                        _.current.set(
+                    (C.current.get(e)?.cancel(),
+                        C.current.set(
                             e,
                             e.animate([{ transform: `translateY(${E + t}px)` }, { transform: "none" }], {
                                 duration: p,
@@ -143,13 +143,13 @@ n.d(
             }, [n, t]),
                 i.useEffect(() => {
                     let e = A.current,
-                        t = _.current,
+                        t = C.current,
                         n = y.current;
                     return () => {
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
                             t.forEach((e) => e.cancel()),
-                            C.current?.cancel(),
+                            _.current?.cancel(),
                             n.size > 0 && (o(new Set([...j.current, ...n])), n.clear()));
                     };
                 }, [o]));

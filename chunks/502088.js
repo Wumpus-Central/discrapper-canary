@@ -409,7 +409,7 @@ function J() {
         t = $({ includeVcProbability: !0 });
     (H.rebuildSortedIndexIfDirty((t) => q(t, e)), B.rebuildSortedIndexIfDirty((e) => q(e, t)));
 }
-function X() {
+function Z() {
     return {
         mentionCount: 0,
         lastDirectMentionAtMs: null,
@@ -425,9 +425,9 @@ function X() {
         unreadOrMentionAgeMs: null,
     };
 }
-function Z() {
+function X() {
     return {
-        ...X(),
+        ...Z(),
         voiceUsersWithJoinTimestampMs: new Map(),
         lastVoiceJoinAtMs: null,
         lastUnmuteActivityAtMs: new Map(),
@@ -508,7 +508,7 @@ function ei() {
                     if (null == e) continue;
                     let n = m.default.extractTimestamp(e);
                     if (n < t || null != H.getChannel(i)) continue;
-                    let l = X();
+                    let l = Z();
                     ((l.lastMessageAtMs = n),
                         (l.unread = f.Ay.hasUnread(i)),
                         (l.mentionCount = f.Ay.getMentionCount(i)),
@@ -522,7 +522,7 @@ function ei() {
                     if (0 === t.length) continue;
                     let n = new Map();
                     for (let [i] of t) n.set(i, e);
-                    et(i, { ...Z(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, l);
+                    et(i, { ...X(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, l);
                 }
             }
         }
@@ -644,7 +644,7 @@ let ea = new el(
                       })
                   )
                       return !1;
-                  let a = ee(e.channelId, X(), l);
+                  let a = ee(e.channelId, Z(), l);
                   if (null == a) return !1;
                   let d = (e.message?.mentions ?? []).some((e) => e?.id === t),
                       c = e.message?.mention_roles,
@@ -708,7 +708,7 @@ let ea = new el(
                       })
                   )
                       return !1;
-                  let s = ee(e.channelId, X(), r);
+                  let s = ee(e.channelId, Z(), r);
                   if (null == s) return !1;
                   let a = new Map(s.prepareForUpdate(i).typingUserIdsWithTimestampMs);
                   a.set(e.userId, i);
@@ -777,7 +777,7 @@ let ea = new el(
                                       })
                                   )
                                       continue;
-                                  let d = et(l, Z(), n);
+                                  let d = et(l, X(), n);
                                   if (null == d) continue;
                                   let c = d.prepareForUpdate(t),
                                       h = null == s || s !== l,

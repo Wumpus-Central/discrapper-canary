@@ -18,8 +18,8 @@ var l = n(613412),
     A = n(985242),
     y = n(652215),
     x = n(746080),
-    _ = n(146587),
-    C = n(196404);
+    C = n(146587),
+    _ = n(196404);
 n.d(
     t,
     {},
@@ -36,39 +36,39 @@ n.d(
             });
             let R = (0, s.bG)([p.A], () => p.A.getGuild(S)),
                 O = (0, s.bG)([I.A], () => null != S && I.A.getUserSubscriptionRoles(S).size > 0),
-                T = O ? _.intl.string(_.t.GoLM9z) : _.intl.formatToPlainString(_.t["h0u/Hi"], { serverName: R?.name }),
-                k = O ? _.intl.string(_.t.PjZ7Db) : _.intl.string(_.t.p8FG1D);
+                T = O ? C.intl.string(C.t.GoLM9z) : C.intl.formatToPlainString(C.t["h0u/Hi"], { serverName: R?.name }),
+                k = O ? C.intl.string(C.t.PjZ7Db) : C.intl.string(C.t.p8FG1D);
             return (0, i.jsxs)("div", {
-                className: C.kL,
+                className: _.kL,
                 children: [
-                    (0, i.jsx)("div", { className: C.Tp }),
+                    (0, i.jsx)("div", { className: _.Tp }),
                     (0, i.jsxs)("div", {
-                        className: C.Qs,
+                        className: _.Qs,
                         children: [
                             (0, i.jsx)(o.D, {
-                                className: C.b,
-                                "aria-label": _.intl.string(_.t.cpT0Cq),
+                                className: _.b,
+                                "aria-label": C.intl.string(C.t.cpT0Cq),
                                 onClick: j,
                                 children: (0, i.jsx)(a.XSmallIcon, {
                                     size: "xs",
                                     color: "currentColor",
-                                    "aria-label": _.intl.string(_.t.cpT0Cq),
-                                    className: C.yP,
+                                    "aria-label": C.intl.string(C.t.cpT0Cq),
+                                    className: _.yP,
                                 }),
                             }),
-                            (0, i.jsx)("img", { alt: "", src: v, className: C.Tn }),
+                            (0, i.jsx)("img", { alt: "", src: v, className: _.Tn }),
                             (0, i.jsx)(c.h, { size: 22 }),
                             (0, i.jsx)(u.D, {
                                 color: "text-strong",
                                 variant: "heading-lg/semibold",
-                                className: C.wx,
-                                children: _.intl.string(_.t.cBjkcx),
+                                className: _.wx,
+                                children: C.intl.string(C.t.cBjkcx),
                             }),
                             (0, i.jsx)(c.h, { size: 4 }),
                             (0, i.jsx)(d.E, {
                                 color: "text-default",
                                 variant: "body-md/normal",
-                                className: C.h_,
+                                className: _.h_,
                                 children: T,
                             }),
                             (0, i.jsx)(c.h, { size: 24 }),

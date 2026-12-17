@@ -11,8 +11,8 @@ var i = e(855986),
     A = e(778712),
     x = e(597798),
     m = e(963027),
-    f = e(47167),
-    g = e(682163),
+    g = e(47167),
+    f = e(682163),
     p = e(378570),
     _ = e(345942),
     I = e(576705),
@@ -32,7 +32,7 @@ e.d(
             let { user: n, guild: e, channel: j, onAction: O, onClose: P } = t,
                 { themeType: R } = (0, N.E)(),
                 L = (0, E.A)(j),
-                b = (0, f.Ay)(j),
+                b = (0, g.Ay)(j),
                 { canViewChannel: U, canConnect: M } = (0, i.cf)([I.A], () => ({
                     canViewChannel: I.A.can(h.xBc.VIEW_CHANNEL, j),
                     canConnect: j.isPrivate() || I.A.can(h.xBc.CONNECT, j),
@@ -49,9 +49,9 @@ e.d(
                                 asContainer: !0,
                                 text: e.name,
                                 "aria-label": !1,
-                                children: (0, l.jsx)(g.Ay, {
+                                children: (0, l.jsx)(f.Ay, {
                                     guild: e,
-                                    size: g.Ay.Sizes.SMOL,
+                                    size: f.Ay.Sizes.SMOL,
                                     className: S.$f,
                                     onClick: (t) => {
                                         (t.stopPropagation(),

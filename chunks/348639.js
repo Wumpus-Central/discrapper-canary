@@ -13,11 +13,11 @@ var n = i(284009),
     p = i(432005),
     y = i(411238),
     m = i(208284),
-    I = i(253932),
-    g = i(616356),
+    g = i(253932),
+    I = i(616356),
     E = i(46653),
-    _ = i(734057),
-    S = i(596344),
+    S = i(734057),
+    _ = i(596344),
     N = i(803224),
     C = i(783592),
     h = i(290863),
@@ -45,8 +45,8 @@ var n = i(284009),
     B = i(486020),
     $ = i(652215),
     z = i(477900),
-    X = i(582128),
-    W = i(176781),
+    W = i(582128),
+    X = i(176781),
     q = i(458977),
     Q = i(341923),
     Z = i(532624),
@@ -55,7 +55,7 @@ var n = i(284009),
 function ti(t) {
     let { trackView: e, trackClick: i } = (0, Y.Y9)(t, { notif_type: t });
     return {
-        icon: (0, z.jsx)(W.ClipsIcon, { size: "lg", color: "currentColor" }),
+        icon: (0, z.jsx)(X.ClipsIcon, { size: "lg", color: "currentColor" }),
         onNotificationShow: () => e(),
         onDismissClick: () => i("dismiss"),
     };
@@ -72,7 +72,7 @@ function ts(t) {
     let { trackView: e, trackClick: i } = (0, Y.Y9)(H.KS.ClipsNotification, { notif_type: H.KS.ClipsNotification });
     return {
         title: t,
-        icon: (0, z.jsx)(W.ClipsIcon, { size: "lg", color: "currentColor" }),
+        icon: (0, z.jsx)(X.ClipsIcon, { size: "lg", color: "currentColor" }),
         onNotificationShow: () => {
             e();
         },
@@ -90,11 +90,11 @@ var to = i(387755),
     tp = i(778712),
     ty = i(834730),
     tm = i(966327),
-    tI = i(769015),
-    tg = i(562153),
+    tg = i(769015),
+    tI = i(562153),
     tE = i(41984),
-    t_ = i(222506),
-    tS = i(145567),
+    tS = i(222506),
+    t_ = i(145567),
     tN = i(34773),
     tC = i(308368),
     th = i(334738),
@@ -106,7 +106,7 @@ var to = i(387755),
     tx = i(46282),
     tD = i(902435);
 function tR(t, e, i, n, l) {
-    if (P.A.isNotificationDisabled(H.KS.RequestToStream) || null != g.A.getCurrentUserActiveStream()) return null;
+    if (P.A.isNotificationDisabled(H.KS.RequestToStream) || null != I.A.getCurrentUserActiveStream()) return null;
     let a = i.username,
         r =
             null != n
@@ -175,8 +175,8 @@ var tk = i(941971),
     tB = i(480870),
     t$ = i(355622),
     tz = i(408018),
-    tX = i(152678),
-    tW = i(451909),
+    tW = i(152678),
+    tX = i(451909),
     tq = i(135621),
     tQ = i(381941),
     tZ = i(158602);
@@ -184,11 +184,11 @@ function t0(t) {
     let { id: e, replyToMessageId: i, channel: n, onSend: l } = t,
         a = (0, tq.A)(),
         { placeholder: r, accessibilityLabel: s } = (0, tB.A)({ channel: n }),
-        [o, c] = X.useState(() => (0, tz.N3)()),
+        [o, c] = W.useState(() => (0, tz.N3)()),
         { textValue: d, richValue: A } = o,
-        [f, p] = X.useState(!1),
-        y = X.useCallback(() => p(!0), []),
-        m = X.useCallback(() => p(!1), []);
+        [f, p] = W.useState(!1),
+        y = W.useCallback(() => p(!0), []),
+        m = W.useCallback(() => p(!1), []);
     (0, tJ.Ay)(() => {
         (0, th.I_)(
             n.id,
@@ -198,19 +198,19 @@ function t0(t) {
             i,
         );
     });
-    let I = X.useCallback((t, e, i) => {
+    let g = W.useCallback((t, e, i) => {
             c({ textValue: e, richValue: i });
         }, []),
-        g = X.useCallback(
+        I = W.useCallback(
             (t) => {
                 "Escape" === t.key && u.A.updateNotificationStatus(e, $.yFH.ACTIVE);
             },
             [e],
         ),
-        E = X.useCallback(
+        E = W.useCallback(
             () => (
                 d.length > a ||
-                    (tH.A.sendMessage(n.id, tW.Ay.parse(n, d), !1, { location: tQ.Hx.OVERLAY }),
+                    (tH.A.sendMessage(n.id, tX.Ay.parse(n, d), !1, { location: tQ.Hx.OVERLAY }),
                     u.A.setInputLocked(!0, w.A.getTargetPID()),
                     u.A.updateNotificationStatus(e, $.yFH.DISMISSED),
                     l?.(d)),
@@ -220,9 +220,9 @@ function t0(t) {
         );
     return (0, z.jsx)("div", {
         className: tZ.k,
-        children: (0, z.jsx)(tX.Ay, {
+        children: (0, z.jsx)(tW.Ay, {
             innerClassName: tZ.T,
-            onChange: I,
+            onChange: g,
             placeholder: r,
             accessibilityLabel: s,
             channel: n,
@@ -234,7 +234,7 @@ function t0(t) {
             onFocus: y,
             focused: f,
             onSubmit: E,
-            onKeyDown: g,
+            onKeyDown: I,
             autoCompletePosition: "bottom",
             disableThemedBackground: !0,
         }),
@@ -285,17 +285,17 @@ let eo = 5 * U.A.Millis.SECOND,
     ep = !1,
     ey = [],
     em = {};
-function eI(t, e, i) {
+function eg(t, e, i) {
     (null == em[t] && (em[t] = {}), (em[t][e] = i));
 }
-let eg = 30 * U.A.Millis.MINUTE,
+let eI = 30 * U.A.Millis.MINUTE,
     eE = 2 * U.A.Millis.MINUTE;
-function e_() {
+function eS() {
     if (ep && null == ef.find((t) => t.status === $.yFH.FOCUSED))
         for (let t of ((ep = !1), (ef = [...ef, ...ey]), (ey = []), ef.length > 40 && (ef.length = 40), ef))
             t.timer.start();
 }
-function eS() {
+function e_() {
     let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 3;
     ef.filter((t) => t.type === K.zb.TEXT && t.status === $.yFH.TIMED_OUT)
         .sort((t, e) => e.timestamp - t.timestamp)
@@ -322,7 +322,7 @@ function eC(t) {
         ((t = { ...t, status: e }), ef.unshift(t), (ep = !0));
         return;
     }
-    (e === $.yFH.DISMISSED ? ef.splice(i, 1) : (ef[i] = { ...n, status: e }), e_());
+    (e === $.yFH.DISMISSED ? ef.splice(i, 1) : (ef[i] = { ...n, status: e }), eS());
 }
 function eh(t) {
     let e = ef.find((e) => e.type === K.zb.INCOMING_CALL && e.channelId === t);
@@ -423,18 +423,18 @@ function eO() {
                 return (
                     (!m || (!!o && !d)) &&
                     (!!(R.A.hasApplicationStatistic(a) || f.Ay.isGameSeen(a)) || !m) &&
-                    (null == (n = em[a]?.[t]?.lastSentTimestamp) || Date.now() - n > eg
+                    (null == (n = em[a]?.[t]?.lastSentTimestamp) || Date.now() - n > eI
                         ? (null !=
                               (l = (function (t, e, i) {
                                   if (P.A.isNotificationDisabled(H.KS.NowPlayingNotification)) return null;
                                   let n = x.default.getUser(t);
                                   if (null == n) return null;
                                   let l = O.Ay.getCurrentlySelectedChannelId(),
-                                      a = _.A.getChannel(l),
+                                      a = S.A.getChannel(l),
                                       r = c.A.getApplication(e),
                                       s = f.Ay.getRunningGames().find((t) => t.id === e),
                                       o = s?.name ?? r?.name ?? i.name,
-                                      d = (0, tg.mG)(a?.guild_id, a?.id, n);
+                                      d = (0, tI.mG)(a?.guild_id, a?.id, n);
                                   if (null == o || 0 === o.trim().length) return null;
                                   let A = (0, z.jsxs)("div", {
                                           className: tN.Ql,
@@ -458,10 +458,10 @@ function eO() {
                                                           gameName: o,
                                                           gameIcon: () =>
                                                               null != r || null != s
-                                                                  ? (0, z.jsx)(tI.A, {
+                                                                  ? (0, z.jsx)(tg.A, {
                                                                         game: r,
                                                                         pid: s?.pid,
-                                                                        size: tI.M.XSMALL,
+                                                                        size: tg.M.XSMALL,
                                                                         className: tN.Gt,
                                                                     })
                                                                   : null,
@@ -492,9 +492,9 @@ function eO() {
                                           m &&
                                               (async () => {
                                                   try {
-                                                      await (0, tS.D$)({
+                                                      await (0, t_.D$)({
                                                           target: {
-                                                              kind: tS.bB.DM_USER,
+                                                              kind: t_.bB.DM_USER,
                                                               userId: n.id,
                                                               messageId: null,
                                                           },
@@ -502,7 +502,7 @@ function eO() {
                                                           widgetType: $.uss.NOTIFICATIONS,
                                                       });
                                                       let t = w.A.getTargetPID();
-                                                      (t_.A.isInputLocked(t)
+                                                      (tS.A.isInputLocked(t)
                                                           ? (y("unlock"), u.A.setInputLocked(!1, t))
                                                           : y("jump"),
                                                           u.A.updateNotificationStatus(e, $.yFH.DISMISSED));
@@ -514,10 +514,10 @@ function eO() {
                                       },
                                   };
                               })(t, a, s)) &&
-                              (eI(a, t, { userId: t, gameId: a, lastSentTimestamp: Date.now() }),
+                              (eg(a, t, { userId: t, gameId: a, lastSentTimestamp: Date.now() }),
                               eT(l, { type: K.zb.GENERIC, priority: K.In.NORMAL })),
                           !0)
-                        : (eI(a, t, { userId: t, gameId: a, lastSentTimestamp: Date.now() }), !1))
+                        : (eg(a, t, { userId: t, gameId: a, lastSentTimestamp: Date.now() }), !1))
                 );
             })(i, l)),
             e.add(i));
@@ -547,8 +547,8 @@ function eb(t) {
         n = eh(e);
     if (!Object.keys(i).includes(E.default.getId())) return eC(n);
     if (null != n) return !1;
-    let l = _.A.getChannel(e);
-    if (null == l || !l.isRingable() || b.A.getStatus() === $.clD.DND || I.NO.getSetting()) return !1;
+    let l = S.A.getChannel(e);
+    if (null == l || !l.isRingable() || b.A.getStatus() === $.clD.DND || g.NO.getSetting()) return !1;
     let a = ef.find((t) => t.type === K.zb.TEXT && t.channelId === e && t.messageType === $.lAJ.CALL);
     (null != a && eC(a.id),
         eT(
@@ -603,13 +603,13 @@ class eL extends s.Ay.Store {
     initialize() {
         (this.waitFor(
             c.A,
-            g.A,
+            I.A,
             E.default,
             d.A,
-            _.A,
+            S.A,
             A.Ay,
             R.A,
-            S.A,
+            _.A,
             N.A,
             C.A,
             j.default,
@@ -648,7 +648,7 @@ let ex = new eL(o.h, {
     },
     OVERLAY_MOUNTED: function (t) {
         let { nudges: e } = t;
-        eS(0);
+        e_(0);
         let n = w.A.getFocusedPID() ?? -1;
         if (j.default.hasChangedRenderMode(n)) return;
         let l = (function (t, e) {
@@ -743,7 +743,7 @@ let ex = new eL(o.h, {
             for (let t of ef) t.status === $.yFH.FOCUSED && eC(t.id, $.yFH.ACTIVE);
             return !0;
         }
-        for (let t of (eS(), ef))
+        for (let t of (e_(), ef))
             t.type === K.zb.NUDGE
                 ? eC(t.id, $.yFH.DISMISSED)
                 : t.status !== $.yFH.ACTIVE ||
@@ -757,7 +757,7 @@ let ex = new eL(o.h, {
     },
     MESSAGE_CREATE: function (t) {
         let { channelId: e, message: i } = t,
-            n = _.A.getChannel(e),
+            n = S.A.getChannel(e),
             a = x.default.getUser(i.author?.id);
         if (null == n || null == a) return !1;
         if ([$.xL.JOIN, $.xL.JOIN_REQUEST, $.xL.STREAM_REQUEST].includes(i.activity?.type)) {
@@ -950,9 +950,9 @@ let ex = new eL(o.h, {
                             ),
                             l)
                         ) {
-                            ((0, tS.D$)({
+                            ((0, t_.D$)({
                                 target: {
-                                    kind: tS.bB.CHANNEL,
+                                    kind: t_.bB.CHANNEL,
                                     channelId: t.id,
                                     guildId: t.guild_id ?? null,
                                     messageId: e.id,
@@ -960,14 +960,14 @@ let ex = new eL(o.h, {
                                 source: tE.B9.NOTIFICATION_CLICK,
                                 widgetType: $.uss.TEXT_CHAT_V3,
                             }),
-                                t_.A.isInputLocked(a) ? (c("unlock"), u.A.setInputLocked(!1, a)) : c("jump"),
+                                tS.A.isInputLocked(a) ? (c("unlock"), u.A.setInputLocked(!1, a)) : c("jump"),
                                 requestAnimationFrame(() => {
                                     tK._.dispatchToLastSubscribed($.jej.TEXTAREA_FOCUS, { channelId: t.id });
                                 }),
                                 u.A.updateNotificationStatus(n, $.yFH.DISMISSED));
                             return;
                         }
-                        t_.A.isInputLocked(a) && !(0, tY.$)()
+                        tS.A.isInputLocked(a) && !(0, tY.$)()
                             ? (c("unlock"), u.A.setInputLocked(!1, a))
                             : (c("jump"),
                               (0, tP.pX)($.BVt.CHANNEL(t.guild_id, t.id, e.id)),
@@ -977,9 +977,9 @@ let ex = new eL(o.h, {
                         c("dismiss");
                     },
                 };
-            })(n, S.A.getMessage(e, i.id) ?? (0, p.rh)(i), a, r);
+            })(n, _.A.getMessage(e, i.id) ?? (0, p.rh)(i), a, r);
         if (null == s) return !1;
-        (eT(s, { type: K.zb.TEXT, channelId: n.id, expirationExternallyManaged: !0, messageType: i.type }), eS());
+        (eT(s, { type: K.zb.TEXT, channelId: n.id, expirationExternallyManaged: !0, messageType: i.type }), e_());
     },
     CHANNEL_SELECT: function (t) {
         let e,
@@ -988,7 +988,7 @@ let ex = new eL(o.h, {
         return (
             null != n &&
             ((e = ef.length),
-            (i = (ef = ef.filter((t) => t.type !== K.zb.TEXT || t.channelId !== n)).length !== e) && e_(),
+            (i = (ef = ef.filter((t) => t.type !== K.zb.TEXT || t.channelId !== n)).length !== e) && eS(),
             i)
         );
     },
@@ -1200,7 +1200,7 @@ let ex = new eL(o.h, {
                     keybind: l,
                     keybindHook: (t, e) => (0, z.jsx)(tr.b, { keybind: l.split("+") }, e),
                 }),
-                icon: (0, z.jsx)(W.ClipsIcon, { size: "lg", color: "currentColor" }),
+                icon: (0, z.jsx)(X.ClipsIcon, { size: "lg", color: "currentColor" }),
                 onNotificationShow: () => {
                     t();
                 },

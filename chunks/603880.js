@@ -1,5 +1,5 @@
-var l = n(477900),
-    r = n(582128),
+var r = n(477900),
+    l = n(582128),
     i = n(503698),
     s = n.n(i),
     a = n(435558),
@@ -8,8 +8,8 @@ var l = n(477900),
     u = n(939249),
     d = n(194261),
     h = n(653523),
-    m = n(350972),
-    g = n(677056),
+    g = n(350972),
+    m = n(677056),
     x = n(236814),
     f = n(652215),
     y = n(146587),
@@ -20,15 +20,15 @@ function A(e) {
             className: n,
             style: i,
             onSelect: a,
-            isSelected: g = !1,
+            isSelected: m = !1,
             tabIndex: A,
             children: p,
             locked: j = !1,
             disabled: S = !1,
         } = e,
-        [E, N] = r.useState((0, x.gG)(t).name),
-        b = t === m.Ic.PIRATE;
-    return (0, l.jsx)(c.m, {
+        [E, N] = l.useState((0, x.gG)(t).name),
+        b = t === g.Ic.PIRATE;
+    return (0, r.jsx)(c.m, {
         text: E,
         onTooltipShow: () =>
             b &&
@@ -41,25 +41,25 @@ function A(e) {
                     y.intl.string(y.t.RnMLvl),
                 ]) ?? y.intl.string(y.t["EgWTY+"]),
             ),
-        children: (0, l.jsxs)("div", {
+        children: (0, r.jsxs)("div", {
             className: v.Co,
             style: i,
             children: [
-                (0, l.jsx)(u.D, {
+                (0, r.jsx)(u.D, {
                     role: "radio",
                     "aria-label": E,
-                    "aria-checked": g,
+                    "aria-checked": m,
                     "aria-disabled": S,
-                    tabIndex: A ?? (g ? 0 : -1),
-                    className: s()(v.Ni, { [v.wH]: g }, n),
-                    onClick: g ? f.tEg : () => a?.(t),
+                    tabIndex: A ?? (m ? 0 : -1),
+                    className: s()(v.Ni, { [v.wH]: m }, n),
+                    onClick: m ? f.tEg : () => a?.(t),
                     children: p,
                 }),
-                g && (0, l.jsx)(h.H$, {}),
+                m && (0, r.jsx)(h.H$, {}),
                 j &&
-                    (0, l.jsx)("div", {
+                    (0, r.jsx)("div", {
                         className: v.RK,
-                        children: (0, l.jsx)(d.LockIcon, { className: v.AA, color: "currentColor" }),
+                        children: (0, r.jsx)(d.LockIcon, { className: v.AA, color: "currentColor" }),
                     }),
             ],
         }),
@@ -79,8 +79,8 @@ n.d(
                     onSelect: o,
                     locked: c,
                 } = e,
-                u = r.useMemo(() => ({ "--custom-in-app-icon-selection-size": `${t}px` }), [t]);
-            return (0, l.jsx)(A, {
+                u = l.useMemo(() => ({ "--custom-in-app-icon-selection-size": `${t}px` }), [t]);
+            return (0, r.jsx)(A, {
                 style: u,
                 onSelect: s ? void 0 : o,
                 isSelected: i,
@@ -89,7 +89,7 @@ n.d(
                 tabIndex: a,
                 locked: c,
                 disabled: s,
-                children: (0, l.jsx)(g.A, { id: n.id, size: t }),
+                children: (0, r.jsx)(m.A, { id: n.id, size: t }),
             });
         },
     },

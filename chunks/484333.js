@@ -18,8 +18,8 @@ var i,
     A = n(711014),
     y = n(287809),
     x = n(690521),
-    _ = n(474090),
-    C = n(822123),
+    C = n(474090),
+    _ = n(822123),
     j = n(818645),
     S = n(316884),
     N = n(732139),
@@ -110,15 +110,15 @@ n.d(
                 M = (0, c.bG)([I.A], () => I.A.getGuild(t?.getGuildId()), [t]),
                 D = t?.getGuildId() ?? n,
                 U = (0, c.bG)([d.Ay], () => d.Ay.getDisambiguatedEmojiContext(D), [D]),
-                G = (0, C.XI)(D),
-                F = (0, C.Fj)(D),
-                K = (0, C.QZ)(D),
+                G = (0, _.XI)(D),
+                F = (0, _.Fj)(D),
+                K = (0, _.QZ)(D),
                 { topEmojis: J, newlyAddedEmojis: H } = (0, S.A)(D, l),
                 V = (0, c.yK)([A.Ay], () => A.Ay.getFlattenedGuildIds(), []),
                 $ = (0, c.bG)([d.Ay], () => d.Ay.expandedSectionsByGuildIds),
                 B = (0, c.bG)([y.default], () => y.default.getCurrentUser()),
-                z = (0, _.ki)(B),
-                W = (0, _.ki)(B, b.PremiumTypes.TIER_2),
+                W = (0, C.ki)(B),
+                z = (0, C.ki)(B, b.PremiumTypes.TIER_2),
                 Z = (0, E.k0)(),
                 X = U.getGroupedCustomEmoji();
             return s.useMemo(() => {
@@ -129,8 +129,8 @@ n.d(
                     d = 0,
                     E = 0;
                 if (null != U && null != m) {
-                    let _ = Math.floor(m / (g + 2 * h)),
-                        S = 3 * _;
+                    let C = Math.floor(m / (g + 2 * h)),
+                        S = 3 * C;
                     function A(a, u) {
                         let m = L?.(a, u) ?? a,
                             f = new Map(),
@@ -149,11 +149,11 @@ n.d(
                             j = A.length > S && null != y && u.isNitroLocked,
                             v = j && !$.has(y.id);
                         v && A.splice(S - 1);
-                        let b = Math.ceil((j ? A.length + 1 : A.length) / _),
+                        let b = Math.ceil((j ? A.length + 1 : A.length) / C),
                             O = [];
                         for (let e = 0; e < b; e++) {
-                            let t = e * _,
-                                n = t + _,
+                            let t = e * C,
+                                n = t + C,
                                 i = A.slice(t, n).map((e, t) => ({
                                     type: 0,
                                     emoji: e,
@@ -165,7 +165,7 @@ n.d(
                                     category: u.type,
                                     subCategory:
                                         u.sectionId === N.s.TOP_GUILD_EMOJI
-                                            ? (0, C.DA)(J, H, e.id ?? e.uniqueName ?? e.name)
+                                            ? (0, _.DA)(J, H, e.id ?? e.uniqueName ?? e.name)
                                             : N.tm.NONE,
                                 }));
                             if ((O.push(i), !h)) {
@@ -203,7 +203,7 @@ n.d(
                                     categoryId: N.R2.PREMIUM_UPSELL,
                                     sectionId: N.s.PREMIUM_UPSELL,
                                     count: u.locked.length,
-                                    isNitroLocked: !z,
+                                    isNitroLocked: !W,
                                 }));
                     else {
                         let e = P.includes(N.R2.CUSTOM) ? N.R2.CUSTOM : f.Ay.getCategories()[0];
@@ -221,7 +221,7 @@ n.d(
                                         pack: e,
                                         sectionId: `pack:${e.id}`,
                                         count: t.length,
-                                        isNitroLocked: !r && !W,
+                                        isNitroLocked: !r && !z,
                                     });
                                 }
                             if (n === N.R2.CUSTOM) {
@@ -243,7 +243,7 @@ n.d(
                                         c =
                                             !r &&
                                             (Z ||
-                                                (!z &&
+                                                (!W &&
                                                     x.Ay.isEmojiCategoryNitroLocked({
                                                         categoryEmojis: s,
                                                         channel: t,
@@ -309,7 +309,7 @@ n.d(
                     }
                 }
                 return { columnCounts: c, emojiGrid: s, rowCountBySection: e, sectionDescriptors: n };
-            }, [U, m, g, h, u, i, X, $, t, l, r, J, H, z, W, P, M, V, O, K, F, G, Z, L]);
+            }, [U, m, g, h, u, i, X, $, t, l, r, J, H, W, z, P, M, V, O, K, F, G, Z, L]);
         },
     },
 );

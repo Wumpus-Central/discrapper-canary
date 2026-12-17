@@ -13,8 +13,8 @@ var l = t(477900),
     x = t(531685),
     h = t(486020),
     p = t(837529),
-    A = t(686189),
-    b = t(714719),
+    b = t(686189),
+    A = t(714719),
     v = t(859161),
     y = t(207634),
     j = t(565890);
@@ -39,7 +39,7 @@ function N(e) {
         U = (0, o.bG)([x.A], () => x.A.isFocused()),
         w = f.kt.getSetting(),
         k = (0, p.Nx)(),
-        { bannerSrc: G, status: M } = (0, A.A)({
+        { bannerSrc: G, status: M } = (0, b.A)({
             displayProfile: t,
             pendingBanner: y,
             size: S,
@@ -51,7 +51,7 @@ function N(e) {
         V = (0, s.LX)((0, m.Ay)(H, L, !1)),
         F = (0, g.A)(B ?? t?.primaryColor ?? V).hex,
         z = { align: "start", insetStart: C - O, insetBottom: E + O, radius: (0, v.A)(_) };
-    return (0, l.jsx)(b.A, {
+    return (0, l.jsx)(A.A, {
         fillClassName: i()(j.v, I),
         bannerSrc: $,
         backgroundColor: "COMPLETE" === M || k ? F : d.A.unsafe_rawColors.PRIMARY_800.css,

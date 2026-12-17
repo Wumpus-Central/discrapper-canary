@@ -83,8 +83,8 @@ function L(e) {
         $ = (0, I.A)(H),
         q = (0, E.A)(H),
         J = a.x.DEFAULT,
-        X = S.Ay.isSelfDeaf(J),
-        Z = (0, p.Ay)("AudioDeviceMenu"),
+        Z = S.Ay.isSelfDeaf(J),
+        X = (0, p.Ay)("AudioDeviceMenu"),
         Q = (0, s.bG)([A.A], () => A.A.isSpatialAudioEnabled()),
         ee = (0, s.bG)([S.Ay], () => S.Ay.getMode()),
         et = ee === v.TBI.VOICE_ACTIVITY ? v.TBI.PUSH_TO_TALK : v.TBI.VOICE_ACTIVITY,
@@ -148,24 +148,24 @@ function L(e) {
                                     id: "deafen",
                                     label: R.intl.string(R.t.wjcRFX),
                                     action: () => d.default.toggleSelfDeaf({ context: J, location: "AudioDeviceMenu" }),
-                                    checked: X,
+                                    checked: Z,
                                 },
                                 "self-deafen",
                             ),
                         V &&
-                            Z !== p.L3.HIDDEN &&
+                            X !== p.L3.HIDDEN &&
                             (0, i.jsx)(u.sL, {
                                 id: "spatial-audio",
                                 label: R.intl.string(O.default.EWQJcc),
                                 checked: Q,
-                                disabled: (0, p.Xt)(Z),
+                                disabled: (0, p.Xt)(X),
                                 subtext: (function (e) {
                                     if ((0, p.Xt)(e))
                                         return R.intl.format(
                                             e === p.L3.BLOCKED_MONO_OUTPUT ? O.default.rOXfEw : O.default.O7Aa3Y,
                                             {},
                                         );
-                                })(Z),
+                                })(X),
                                 action: () => d.default.setSpatialAudio(!Q, H),
                             }),
                         k && B,

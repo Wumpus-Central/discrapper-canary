@@ -1,5 +1,5 @@
-var l = n(613412),
-    r = n(620632),
+var r = n(613412),
+    l = n(620632),
     i = n(933681),
     s = n(73153),
     a = n(274184),
@@ -18,10 +18,10 @@ n.d(
                     c.A.post({
                         url: u.Rsh.USER_SURVEY_SEEN(e),
                         trackedActionData: {
-                            event: l.NetworkActionNames.USER_SURVEY_SEEN,
+                            event: r.NetworkActionNames.USER_SURVEY_SEEN,
                             properties: (t) => (0, i.e0)({ key: e }),
                         },
-                        rejectWithError: (0, r.fT)(),
+                        rejectWithError: (0, l.fT)(),
                     })
                 );
         },

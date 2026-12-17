@@ -18,8 +18,8 @@ var i = n(477900),
     A = n(465794),
     y = n(683973),
     x = n(287809),
-    _ = n(474090),
-    C = n(186280),
+    C = n(474090),
+    _ = n(186280),
     j = n(156880),
     S = n(956396),
     N = n(118057),
@@ -51,8 +51,8 @@ let F = l.memo(function (e) {
         [I, A] = l.useState(s),
         y = U.intl.string(I ? U.t.iTcuma : U.t.dcl9MQ),
         x = U.intl.string(d ? D.default["2zxYCx"] : D.default.Tvdb5N),
-        _ = l.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
-        C = l.useMemo(() => [_.length], [_.length]),
+        C = l.useMemo(() => t.emojis.filter((e) => e.available), [t.emojis]),
+        _ = l.useMemo(() => [C.length], [C.length]),
         j = (0, P.GV)(),
         {
             getContainerProps: S,
@@ -60,9 +60,9 @@ let F = l.memo(function (e) {
             getRowProps: K,
         } = (0, N.A)({
             navId: j,
-            columnCounts: C,
+            columnCounts: _,
             onSelect: (e, n, i) => {
-                let l = _[e];
+                let l = C[e];
                 null != l && t.available && g(l, e, { isFinalSelection: !i.shiftKey, toggleFavorite: i.altKey });
             },
         }),
@@ -111,7 +111,7 @@ let F = l.memo(function (e) {
                             (0, i.jsx)(v.E, {
                                 color: "text-subtle",
                                 variant: "body-sm/medium",
-                                children: U.intl.format(D.default.UA8cNe, { count: _.length }),
+                                children: U.intl.format(D.default.UA8cNe, { count: C.length }),
                             }),
                             (0, i.jsx)(c.m, {
                                 text: y,
@@ -150,11 +150,11 @@ let F = l.memo(function (e) {
                 "data-overflow-after": H.overflow.after || void 0,
                 "aria-label": t.name,
                 className: r()(G.gm, { [G.jE]: I }),
-                tabIndex: t.available && _.length > 0 ? J.tabIndex : -1,
+                tabIndex: t.available && C.length > 0 ? J.tabIndex : -1,
                 children: (0, i.jsx)("div", {
                     className: G.nI,
                     ...K(0),
-                    children: _.map((e, l) => {
+                    children: C.map((e, l) => {
                         let { ref: s, ...r } = F(l, 0);
                         return (0, i.jsx)(
                             c.m,
@@ -216,7 +216,7 @@ function H(e) {
         T = (0, o.bG)([S.A], () => S.A.getPacks()),
         k = null != O && T.some((e) => e.id === O),
         L = (0, o.bG)([x.default], () => x.default.getCurrentUser()),
-        w = (0, _.ki)(L, K.PremiumTypes.TIER_2),
+        w = (0, C.ki)(L, K.PremiumTypes.TIER_2),
         P = null != t;
     (l.useLayoutEffect(() => {
         k
@@ -224,8 +224,8 @@ function H(e) {
               R.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 }))
             : P || b.current?.querySelector("button[aria-expanded]")?.focus({ preventScroll: !0 });
     }, [k, O, P]),
-        (0, C.i3)(w),
-        (0, C.$W)("emoji_picker", w));
+        (0, _.i3)(w),
+        (0, _.$W)("emoji_picker", w));
     let M = (0, y.k)().pinnedEmojiPacks?.packIds,
         G = l.useCallback((e) => {
             (0, j.Ls)(e.id);
@@ -294,7 +294,7 @@ function H(e) {
                         w
                             ? null
                             : (0, i.jsx)(p.Y, {
-                                  newLocations: [C.Vg.emoji_picker.location],
+                                  newLocations: [_.Vg.emoji_picker.location],
                                   children: (0, i.jsx)(A.A, {
                                       buttonTextOverride: U.intl.string(U.t.hIVbiP),
                                       size: "sm",

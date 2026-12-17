@@ -23,7 +23,7 @@ let m = "data-expression-section-heading",
                 onClick: y,
                 "aria-label": x,
             } = e,
-            [_, C] = l.useState(null),
+            [C, _] = l.useState(null),
             { isPinned: j, isReady: S } = (function (e) {
                 let [t, n] = l.useState(!1),
                     [i, s] = l.useState(!1);
@@ -73,9 +73,9 @@ let m = "data-expression-section-heading",
                     }, [e]),
                     { isPinned: t, isReady: i }
                 );
-            })(_);
+            })(C);
         return (0, i.jsxs)("div", {
-            ref: C,
+            ref: _,
             className: r()(d.iE, E),
             style: p,
             [m]: !0,

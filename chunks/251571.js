@@ -23,47 +23,47 @@ function x(e) {
             return;
         }
 }
-var A = n(70283),
-    v = n(682618),
+var v = n(70283),
+    A = n(682618),
     C = n(982240),
-    b = n(287809),
-    y = n(856383),
+    y = n(287809),
+    b = n(856383),
     L = n(442928),
     _ = n(21974),
-    S = n(224689),
-    I = n(422533),
-    N = n(602674),
-    k = n(24898),
+    I = n(224689),
+    S = n(422533),
+    k = n(602674),
+    N = n(24898),
     j = n(531685),
     O = n(901573),
     T = n(980376),
     R = n(537023),
     D = n(198399),
     w = n(652215),
-    P = n(125090);
-function M() {
+    M = n(125090);
+function P() {
     return { clicks: 0, opening: !1, heard: !1, configRead: !1, enabled: !1, preview: null };
 }
 function B(e) {
     let { responsive: t } = e,
-        n = (0, c.bG)([b.default], () => b.default.getCurrentUser()?.id),
+        n = (0, c.bG)([y.default], () => y.default.getCurrentUser()?.id),
         s = (0, c.bG)(
-            [C.Ay, I.A],
+            [C.Ay, S.A],
             () =>
                 null != n &&
                 C.Ay.hasCatalogFor(n) &&
-                C.Ay.getBadgeById(A.$.ORB_VOID, n)?.owned != null &&
-                !I.A.isModalOpen,
+                C.Ay.getBadgeById(v.$.ORB_VOID, n)?.owned != null &&
+                !S.A.isModalOpen,
             [n],
         ),
         a = r.useRef(null),
         i = r.useRef(null),
-        o = r.useRef(M());
+        o = r.useRef(P());
     return (r.useEffect(() => {
-        null == n || C.Ay.hasCatalogFor(n) || (0, v.RS)(n, { isAutomatic: !0 });
+        null == n || C.Ay.hasCatalogFor(n) || (0, A.RS)(n, { isAutomatic: !0 });
     }, [n]),
     r.useEffect(() => {
-        let e = M();
+        let e = P();
         return ((o.current = e), () => e.preview?.stop());
     }, [s, n]),
     r.useLayoutEffect(() => {
@@ -100,12 +100,12 @@ function B(e) {
     s)
         ? (0, l.jsx)("div", {
               ref: a,
-              className: P.q,
+              className: M.q,
               "aria-hidden": !0,
               children: (0, l.jsx)("button", {
                   ref: i,
                   type: "button",
-                  className: P.k,
+                  className: M.k,
                   "aria-hidden": !0,
                   tabIndex: -1,
                   onMouseDown: (e) => e.preventDefault(),
@@ -114,17 +114,17 @@ function B(e) {
                       if (
                           0 === e.button &&
                           !t.opening &&
-                          !I.A.isModalOpen &&
+                          !S.A.isModalOpen &&
                           i.current?.hidden === !1 &&
                           s &&
                           null != n &&
-                          b.default.getCurrentUser()?.id === n &&
+                          y.default.getCurrentUser()?.id === n &&
                           C.Ay.hasCatalogFor(n) &&
-                          C.Ay.getBadgeById(A.$.ORB_VOID, n)?.owned != null
+                          C.Ay.getBadgeById(v.$.ORB_VOID, n)?.owned != null
                       ) {
                           if (
                               (t.configRead ||
-                                  ((t.enabled = S.T.getConfig(
+                                  ((t.enabled = I.T.getConfig(
                                       { location: "orb_shop_void_hotspot" },
                                       { autoTrackExposure: !0 },
                                   ).enabled),
@@ -134,10 +134,10 @@ function B(e) {
                               if (((t.clicks += 1), t.clicks < 5)) {
                                   (null != t.preview && t.preview.extend()) ||
                                       (t.preview = (function (e) {
-                                          if ((0, R.IU)() || 0 >= (0, R.u)() || 0 >= k.Ay.getOutputVolume())
+                                          if ((0, R.IU)() || 0 >= (0, R.u)() || 0 >= N.Ay.getOutputVolume())
                                               return null;
-                                          let t = (0, N.v)();
-                                          if (null == t || I.A.isModalOpen) return null;
+                                          let t = (0, k.v)();
+                                          if (null == t || S.A.isModalOpen) return null;
                                           let n = (0, T.u4)(),
                                               l = t.createGain(),
                                               r = t.createGain();
@@ -149,7 +149,7 @@ function B(e) {
                                               u = 0,
                                               c = 0,
                                               d = 0,
-                                              m = [I.A, k.Ay, j.A, ...R.W4];
+                                              m = [S.A, N.Ay, j.A, ...R.W4];
                                           function g() {
                                               if (!s) {
                                                   for (let e of ((s = !0), m)) e.removeChangeListener(f);
@@ -168,10 +168,10 @@ function B(e) {
                                                   !j.A.isFocused() ||
                                                   document.hidden
                                                   ? 0
-                                                  : 0.24 * 0.7 * (0, R.u)() * (k.Ay.getOutputVolume() / 100);
+                                                  : 0.24 * 0.7 * (0, R.u)() * (N.Ay.getOutputVolume() / 100);
                                           }
                                           function f() {
-                                              I.A.isModalOpen
+                                              S.A.isModalOpen
                                                   ? g()
                                                   : !s &&
                                                     (r.gain.setTargetAtTime(h(), t.currentTime, 0.03),
@@ -211,7 +211,7 @@ function B(e) {
                                                   try {
                                                       let [n] = await Promise.all([(0, T.H7)(t, O._), (0, T.ky)(t)]);
                                                       if (s) return;
-                                                      if (!(0, T.zt)(t) || 0 >= h() || I.A.isModalOpen) return void g();
+                                                      if (!(0, T.zt)(t) || 0 >= h() || S.A.isModalOpen) return void g();
                                                       ((o = (i = t.currentTime) + 15),
                                                           (c = i),
                                                           (d = i + 3),
@@ -241,7 +241,7 @@ function B(e) {
                                       },
                                   });
                               } catch (e) {
-                                  ((0, L.sY)(), y.A.captureException(e));
+                                  ((0, L.sY)(), b.A.captureException(e));
                               } finally {
                                   ((t.opening = !1), (t.heard = !1), (t.configRead = !1));
                               }
@@ -317,60 +317,60 @@ let eg = (e) => {
             {
                 isLoading: n,
                 handleTransition: s,
-                category: A,
-                heroBlock: v,
+                category: v,
+                heroBlock: A,
                 tab: C,
-                onVisibilityChange: y,
+                onVisibilityChange: b,
                 badge: L,
                 hideButton: _ = !1,
-                hideCards: S = !1,
-                foreground: I,
+                hideCards: I = !1,
+                foreground: S,
             } = e,
-            N = (0, i.K)(
+            k = (0, i.K)(
                 (e) => {
-                    y?.(e);
+                    b?.(e);
                 },
                 0.1,
-                null != y,
+                null != b,
             ),
-            k = r.useRef(null),
+            N = r.useRef(null),
             j = (0, ee.yB)("HeroBlock"),
-            O = (0, c.bG)([b.default], () => b.default.getCurrentUser()),
+            O = (0, c.bG)([y.default], () => y.default.getCurrentUser()),
             T = (0, c.bG)([G.default], () => G.default.locale),
             R = (0, V.uM)(),
             { analyticsLocations: D } = (0, p.Ay)(E.A.COLLECTIBLES_SHOP_HERO),
-            P = (0, z.ST)(),
-            M = r.useMemo(
+            M = (0, z.ST)(),
+            P = r.useMemo(
                 () =>
-                    null != v
-                        ? v
-                        : null == A
+                    null != A
+                        ? A
+                        : null == v
                           ? ed
                           : {
-                                rankedSkuIds: A.heroRanking ?? [],
-                                name: A.name,
-                                unpublishedAt: A.unpublishedAt,
-                                categorySkuId: A.skuId,
-                                summary: A.summary,
+                                rankedSkuIds: v.heroRanking ?? [],
+                                name: v.name,
+                                unpublishedAt: v.unpublishedAt,
+                                categorySkuId: v.skuId,
+                                summary: v.summary,
                                 type: u.g.HERO,
-                                categoryStoreListingId: A.storeListingId,
-                                bannerDisplayConfig: A.heroBannerDisplayConfig,
-                                logoDisplayConfig: A.heroLogoDisplayConfig,
-                                heroLogoUrl: A.heroLogoUrl,
-                                heroBannerUrl: A.heroBannerUrl,
-                                heroBannerAnimatedUrl: A.heroBannerAnimatedUrl,
+                                categoryStoreListingId: v.storeListingId,
+                                bannerDisplayConfig: v.heroBannerDisplayConfig,
+                                logoDisplayConfig: v.heroLogoDisplayConfig,
+                                heroLogoUrl: v.heroLogoUrl,
+                                heroBannerUrl: v.heroBannerUrl,
+                                heroBannerAnimatedUrl: v.heroBannerAnimatedUrl,
                             },
-                [v, A],
+                [A, v],
             ),
-            W = r.useMemo(() => (0, Y.HF)(P, M), [P, M]),
+            W = r.useMemo(() => (0, Y.HF)(M, P), [M, P]),
             J = W?.subtype === U.h5.TAKEOVER,
             el = W?.subtype === U.h5.BASIC,
-            er = J && P?.endsAt != null && null == (0, X.X)(P.endsAt) && C === eo.G2.HOME,
+            er = J && M?.endsAt != null && null == (0, X.X)(M.endsAt) && C === eo.G2.HOME,
             es = J && !er,
             ea = (es || el) && C === eo.G2.COLLECTION_INDEX,
             eg = r.useMemo(
-                () => (null != M.foregroundBlock || null == P || er ? M : (0, Y.O8)(P, M, C, T)),
-                [P, M, er, C, T],
+                () => (null != P.foregroundBlock || null == M || er ? P : (0, Y.O8)(M, P, C, T)),
+                [M, P, er, C, T],
             ),
             {
                 bannerDisplayConfig: eh,
@@ -378,15 +378,15 @@ let eg = (e) => {
                 heroLogo: eE,
                 heroBannerStatic: ep,
                 heroBannerAnimated: ex,
-                heroBannerRive: eA,
+                heroBannerRive: ev,
             } = (0, Z.Kk)(eg),
-            ev = eh?.responsive ?? !1,
+            eA = eh?.responsive ?? !1,
             eC = eh?.backgroundStyle,
-            eb = C === eo.G2.ORBS,
-            ey =
-                eb &&
+            ey = C === eo.G2.ORBS,
+            eb =
+                ey &&
                 !n &&
-                null == I &&
+                null == S &&
                 !es &&
                 null != (t = x(ep)) &&
                 t ===
@@ -398,11 +398,11 @@ let eg = (e) => {
                         x(
                             "https://cdn.discordapp.com/assets/content/036a2a2052128642bed9dd7babcfec3d7e5a42d3d294ef000b40350ecca12bc0.webm",
                         )),
-            eL = null != A && A.isOrbsExclusive,
+            eL = null != v && v.isOrbsExclusive,
             e_ = C === eo.G2.COLLECTION_INDEX ? ei.S.COLLECTION_INDEX : ei.S.HOME,
-            eS = eb ? eu.intl.string(eu.t["1CdL8d"]) : eu.intl.string(eu.t.xYKa1T);
-        function eI() {
-            eb
+            eI = ey ? eu.intl.string(eu.t["1CdL8d"]) : eu.intl.string(eu.t.xYKa1T);
+        function eS() {
+            ey
                 ? ((0, F.Y)({
                       pageType: w.liQ.SHOP_ORBS_TAB,
                       sectionType: w.JJy.ORBS_SHOP_HERO_BLOCK,
@@ -425,49 +425,49 @@ let eg = (e) => {
                   }));
         }
         if (null == O || (!n && eg === ed)) return null;
-        function eN() {
-            return n || _ ? null : (0, l.jsx)(f.$, { variant: "overlay-primary", onClick: eI, text: eS });
+        function ek() {
+            return n || _ ? null : (0, l.jsx)(f.$, { variant: "overlay-primary", onClick: eS, text: eI });
         }
-        let ek =
+        let eN =
                 null != ep &&
                 (0, l.jsx)(et.A, {
                     bannerStatic: ep,
                     bannerAnimated: ex,
                     bannerRive: void 0,
-                    isResponsive: ev,
-                    eventTargetRef: k,
+                    isResponsive: eA,
+                    eventTargetRef: N,
                 }),
             ej = null != eC ? { background: eC } : void 0;
         return (0, l.jsx)(p.f5, {
             value: D,
             children: (0, l.jsxs)("div", {
-                ref: N,
+                ref: k,
                 className: a()(ec.os, {
-                    [ec.hz]: null != I || (null != eg.foregroundBlock && 0 === eg.rankedSkuIds.length),
-                    [ec.MW]: null == I && null != eg.foregroundBlock && 0 === eg.rankedSkuIds.length,
+                    [ec.hz]: null != S || (null != eg.foregroundBlock && 0 === eg.rankedSkuIds.length),
+                    [ec.MW]: null == S && null != eg.foregroundBlock && 0 === eg.rankedSkuIds.length,
                 }),
                 children: [
                     null,
                     (0, l.jsx)("div", {
-                        className: a()(ec.vK, { [ec.cN]: !1, [ec.no]: ev, [ec.sO]: ey }),
-                        style: ey ? void 0 : ej,
-                        children: ey
+                        className: a()(ec.vK, { [ec.cN]: !1, [ec.no]: eA, [ec.sO]: eb }),
+                        style: eb ? void 0 : ej,
+                        children: eb
                             ? (0, l.jsxs)(l.Fragment, {
                                   children: [
-                                      (0, l.jsx)("div", { className: ec.h6, style: ej, children: ek }),
-                                      (0, l.jsx)(B, { responsive: ev }),
+                                      (0, l.jsx)("div", { className: ec.h6, style: ej, children: eN }),
+                                      (0, l.jsx)(B, { responsive: eA }),
                                   ],
                               })
-                            : ek,
+                            : eN,
                     }),
                     (0, l.jsx)("div", {
-                        className: a()(ec.xX, { [ec.RJ]: ey, [ec.ub]: ea, [ec._H]: null != I }),
+                        className: a()(ec.xX, { [ec.RJ]: eb, [ec.ub]: ea, [ec._H]: null != S }),
                         children:
-                            I ??
+                            S ??
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     (0, l.jsxs)("div", {
-                                        className: a()(ec.uZ, { [ec.no]: ev, [ec.RD]: ea }),
+                                        className: a()(ec.uZ, { [ec.no]: eA, [ec.RD]: ea }),
                                         children: [
                                             n
                                                 ? (0, l.jsx)("div", { className: ec.Hw })
@@ -501,7 +501,7 @@ let eg = (e) => {
                                                                   null != eg.title &&
                                                                       (0, l.jsx)(m.D, {
                                                                           variant: "heading-xxl/semibold",
-                                                                          className: eb ? ec.DD : void 0,
+                                                                          className: ey ? ec.DD : void 0,
                                                                           color: "text-strong",
                                                                           children: eg.title,
                                                                       }),
@@ -509,14 +509,14 @@ let eg = (e) => {
                                                                       "" !== eg.summary &&
                                                                       (0, l.jsx)(g.B, {
                                                                           onClick:
-                                                                              null != P && es
-                                                                                  ? (e) => (0, q.h)(e, P, e_)
+                                                                              null != M && es
+                                                                                  ? (e) => (0, q.h)(e, M, e_)
                                                                                   : void 0,
                                                                           children: (0, l.jsx)(h.E, {
                                                                               variant: es
                                                                                   ? "body-sm/normal"
                                                                                   : "body-md/normal",
-                                                                              className: a()(eb ? ec.h4 : ec.Tm, {
+                                                                              className: a()(ey ? ec.h4 : ec.Tm, {
                                                                                   [ec.vd]: es || el,
                                                                               }),
                                                                               style: {
@@ -527,7 +527,7 @@ let eg = (e) => {
                                                                       }),
                                                               ],
                                                           }),
-                                                          null != P &&
+                                                          null != M &&
                                                               ea &&
                                                               (0, l.jsx)("div", {
                                                                   className: ec.Zz,
@@ -539,10 +539,10 @@ let eg = (e) => {
                                                               }),
                                                       ],
                                                   }),
-                                            !_ && !n && (0, l.jsx)("div", { className: ec.pv, children: eN() }),
+                                            !_ && !n && (0, l.jsx)("div", { className: ec.pv, children: ek() }),
                                         ],
                                     }),
-                                    !S &&
+                                    !I &&
                                         (C === eo.G2.ORBS
                                             ? (0, l.jsx)(em, { heroBlockRecord: eg, isBlockLoading: n })
                                             : (0, l.jsx)(en.A, {
@@ -550,7 +550,7 @@ let eg = (e) => {
                                                   tab: C,
                                                   isBlockLoading: n,
                                                   layout: C === eo.G2.HOME ? "hscroll" : "feed",
-                                                  onViewAll: eI,
+                                                  onViewAll: eS,
                                               })),
                                 ],
                             }),

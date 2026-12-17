@@ -26,8 +26,8 @@ var r,
     N = n(418200),
     _ = n(810498),
     S = n(298305),
-    C = n(420754);
-function b() {
+    b = n(420754);
+function C() {
     let e = (0, o.bG)([y.Ay], () => y.Ay.useReducedMotion),
         { claimableRewards: t } = (0, N.Pv)(),
         n;
@@ -35,11 +35,11 @@ function b() {
     let r = (0, _.gc)(n.getBannerImageUrl?.()),
         l = (0, _.K5)(n.gradientConfig, { defaultAngle: 180 });
     return (0, i.jsxs)("div", {
-        className: C.us,
+        className: b.us,
         style: r ?? l,
         children: [
             (0, i.jsxs)("div", {
-                className: C.ZR,
+                className: b.ZR,
                 children: [
                     (0, i.jsx)(u.E, {
                         variant: "body-sm/semibold",
@@ -55,7 +55,7 @@ function b() {
                 ],
             }),
             (0, i.jsx)("div", {
-                className: C.my,
+                className: b.my,
                 children: (0, i.jsx)(S.A, {
                     maxRewardImageSrc: n.getImageUrl(!0, e),
                     claimableRewards: t,
@@ -472,7 +472,7 @@ function eR(e) {
         N = (0, R.ar)(),
         _ = (0, U.O)(),
         S = (0, R.k5)(),
-        C = null != j || null != y ? ee.Vk.PREMIUM_TRIAL : null != _ || S ? ee.Vk.PREMIUM_DISCOUNT : null,
+        b = null != j || null != y ? ee.Vk.PREMIUM_TRIAL : null != _ || S ? ee.Vk.PREMIUM_DISCOUNT : null,
         M = !u && N,
         k,
         G = k?.getBackgroundImageUrl?.(),
@@ -517,7 +517,7 @@ function eR(e) {
                             (0, i.jsx)(eg.A, {
                                 isGift: u,
                                 premiumTier: ee.PremiumTypes.TIER_2,
-                                offerType: C,
+                                offerType: b,
                                 offerTierMatchesCard: j === ee.pe.TIER_2 || (0, O.U9)(_, ee.pe.TIER_2),
                                 showYearlyPrice: r,
                                 priceOptions: T,
@@ -531,7 +531,7 @@ function eR(e) {
             }),
             u || (j !== ee.pe.TIER_2 && null == _) ? null : (0, i.jsx)(D.Wy, { tier: ee.PremiumTypes.TIER_2 }),
             n,
-            f && (0, i.jsx)(b, {}),
+            f && (0, i.jsx)(C, {}),
         ],
     });
 }

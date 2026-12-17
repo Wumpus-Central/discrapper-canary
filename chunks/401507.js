@@ -18,8 +18,8 @@ var i = n(477900),
     A = n(129230),
     y = n(676279),
     x = n(927578),
-    _ = n(694080),
-    C = n(82498),
+    C = n(694080),
+    _ = n(82498),
     j = n(77528),
     S = n(369805),
     N = n(792656),
@@ -45,8 +45,8 @@ function k(e) {
         } = e;
     l.useEffect(() => {
         (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
-            (0, _.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
-                (0, C.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
+            (0, C.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
+                (0, _.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
             ),
             P?.());
     }, [P, L]);

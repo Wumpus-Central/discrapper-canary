@@ -14,32 +14,32 @@ var l = n(477900),
     E = n(251256),
     p = n(505774),
     x = n(561769),
-    A = n(484469),
-    v = n(127329),
+    v = n(484469),
+    A = n(127329),
     C = n(579720),
-    b = n(504820),
-    y = n(758836),
+    y = n(504820),
+    b = n(758836),
     L = n(146587),
     _ = n(105499);
-let S = { flattenProductVariants: !1 };
-function I(e) {
+let I = { flattenProductVariants: !1 };
+function S(e) {
     return String(e);
 }
-function N(e) {
+function k(e) {
     return e.skuId;
 }
-function k(e) {
+function N(e) {
     let { isLoading: t, products: n, tab: r } = e,
         s = (0, x.Mk)(r);
     return t
         ? (0, l.jsx)("div", {
               className: _.hm,
-              children: [void 0, void 0, void 0, void 0].map((e, t) => (0, l.jsx)(A.A, {}, t)),
+              children: [void 0, void 0, void 0, void 0].map((e, t) => (0, l.jsx)(v.A, {}, t)),
           })
         : (0, l.jsx)("div", {
               className: _.hm,
               children: (0, l.jsx)(x.v3.Provider, {
-                  value: S,
+                  value: I,
                   children: n.map((e, t) => (0, l.jsx)(D, { item: e, index: t, prioritizedCurrency: s }, e.skuId)),
               }),
           });
@@ -54,17 +54,17 @@ function j(e) {
             gap: "xl",
             "aria-label": i,
             items: e,
-            getItemKey: I,
-            renderItem: (e) => (0, l.jsx)(A.A, {}, e),
+            getItemKey: S,
+            renderItem: (e) => (0, l.jsx)(v.A, {}, e),
         });
     }
     return (0, l.jsx)(x.v3.Provider, {
-        value: S,
+        value: I,
         children: (0, l.jsx)(a.A, {
             gap: "xl",
             "aria-label": i,
             items: n,
-            getItemKey: N,
+            getItemKey: k,
             maintainFocusOnReorder: !0,
             renderItem: (e, t, n) =>
                 (0, l.jsx)(D, { item: e, index: n, prioritizedCurrency: s, listItemProps: t }, e.skuId),
@@ -77,7 +77,7 @@ function O(e) {
 }
 function T(e, t) {
     let { tileProps: n } = e;
-    return (0, l.jsx)(v.A, { ...n, surface: b.L.HOME, aspectRatio: "auto", tag: "div", listItemProps: t });
+    return (0, l.jsx)(A.A, { ...n, surface: y.L.HOME, aspectRatio: "auto", tag: "div", listItemProps: t });
 }
 function R(e) {
     let { collectionId: t, sequencedOffers: n, products: s, onViewAll: o } = e,
@@ -103,7 +103,7 @@ function R(e) {
                     className: _.NF,
                 }),
                 (0, l.jsx)(x.v3.Provider, {
-                    value: S,
+                    value: I,
                     children: (0, l.jsx)(a.A, {
                         gap: "xl",
                         "aria-label": L.intl.string(L.t.HP8LNG),
@@ -136,42 +136,42 @@ n.d(
                 n,
                 a,
                 { heroBlockRecord: i, layout: m, tab: E, isBlockLoading: p = !1, onViewAll: x } = e,
-                { products: A } =
+                { products: v } =
                     ((t = (0, g.A)()),
                     (n = (0, d.p)()),
                     (a = r.useMemo(() => (p ? [] : n(t(i.rankedSkuIds))), [p, t, i.rankedSkuIds, n])),
                     { products: (0, h.X)(a) }),
-                v = i.categorySkuId,
-                C = (0, f.A)(v),
-                b = (0, c.A)(),
-                L = (0, s.bG)([o.A], () => (null != v ? o.A.getCategory(v)?.products : void 0)),
+                A = i.categorySkuId,
+                C = (0, f.A)(A),
+                y = (0, c.A)(),
+                L = (0, s.bG)([o.A], () => (null != A ? o.A.getCategory(A)?.products : void 0)),
                 _ = r.useMemo(
                     () =>
                         !p &&
                         0 !== i.rankedSkuIds.length &&
-                        !(A.length > 0) &&
+                        !(v.length > 0) &&
                         i.rankedSkuIds.every((e) => o.A.getProduct(e)?.variantGroupStoreListingId != null),
-                    [p, i.rankedSkuIds, A.length],
+                    [p, i.rankedSkuIds, v.length],
                 ),
-                S = p || _,
-                I = r.useMemo(() => A.filter((e) => null != o.A.getCategoryForProduct(e.skuId)), [A]),
-                N =
+                I = p || _,
+                S = r.useMemo(() => v.filter((e) => null != o.A.getCategoryForProduct(e.skuId)), [v]),
+                k =
                     "hscroll" === m &&
-                    E === y.G2.HOME &&
-                    !S &&
-                    null != v &&
+                    E === b.G2.HOME &&
+                    !I &&
+                    null != A &&
                     null != C &&
                     C.promotions.length > 0 &&
                     null != L,
-                O = (0, u.t)("shop_home_carousel", { autoTrackExposure: N }).enabled,
-                T = "hscroll" === m && E === y.G2.HOME && null != v && O && !b;
+                O = (0, u.t)("shop_home_carousel", { autoTrackExposure: k }).enabled,
+                T = "hscroll" === m && E === b.G2.HOME && null != A && O && !y;
             switch (m) {
                 case "feed":
-                    return (0, l.jsx)(k, { isLoading: S, products: I, tab: E });
+                    return (0, l.jsx)(N, { isLoading: I, products: S, tab: E });
                 case "hscroll":
-                    if (N && O)
-                        return (0, l.jsx)(R, { collectionId: v, sequencedOffers: C, products: L, onViewAll: x });
-                    return (0, l.jsx)(j, { isLoading: S || T, products: I, tab: E });
+                    if (k && O)
+                        return (0, l.jsx)(R, { collectionId: A, sequencedOffers: C, products: L, onViewAll: x });
+                    return (0, l.jsx)(j, { isLoading: I || T, products: S, tab: E });
             }
         },
     },

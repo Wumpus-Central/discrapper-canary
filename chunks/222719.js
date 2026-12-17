@@ -36,32 +36,32 @@ n.d(
                     enablePremiumBrandRefresh: N,
                     headerClassName: _,
                     headingVariant: S = "heading-sm/medium",
-                    headingColor: C,
+                    headingColor: b,
                 } = e,
-                b = (0, o.bG)([d.A], () => d.A.getPremiumTypeSubscription()),
+                C = (0, o.bG)([d.A], () => d.A.getPremiumTypeSubscription()),
                 M = (0, o.bG)([m.default], () => m.default.getCurrentUser()),
                 U = (0, u.A)(),
                 { discountInfo: L, showsActiveDiscount: k } = (0, I.k)(),
                 O = n === h.PremiumTypes.TIER_0 ? h.pe.TIER_0 : h.pe.TIER_2,
-                w = b?.hasActiveTrial ? M?.premiumType : k ? h.PremiumTypes.TIER_2 : null,
+                w = C?.hasActiveTrial ? M?.premiumType : k ? h.PremiumTypes.TIER_2 : null,
                 D = (0, T.V)(),
                 G = (0, x.O)(),
                 F = n === h.PremiumTypes.TIER_0 ? h.gD.PREMIUM_MONTH_TIER_0 : h.gD.PREMIUM_MONTH_TIER_2,
                 B = (0, f.N1)(F),
                 H = null != G && (0, f.YJ)(G) === F,
                 V = D?.subscriptionTrial;
-            if (!y && !t && null != w && n === w && null != b && null != b.planIdFromItems) {
-                let e = null != b.trialEndsAt ? s()(b?.trialEndsAt).diff(s()(), "d") : 0,
-                    t = h.hd[b.planIdFromItems],
+            if (!y && !t && null != w && n === w && null != C && null != C.planIdFromItems) {
+                let e = null != C.trialEndsAt ? s()(C?.trialEndsAt).diff(s()(), "d") : 0,
+                    t = h.hd[C.planIdFromItems],
                     n = g.Ay.formatPriceString(g.Ay.getDefaultPrice(t.id), t.interval),
                     i = a === h.Vk.PREMIUM_TRIAL,
-                    o = b.planIdFromItems === h.gD.PREMIUM_YEAR_TIER_2;
+                    o = C.planIdFromItems === h.gD.PREMIUM_YEAR_TIER_2;
                 return (0, r.jsx)(c.D, {
                     variant: S,
-                    color: C,
+                    color: b,
                     className: l()((i || !o) && A.K, _),
                     children:
-                        null == b
+                        null == C
                             ? null
                             : i
                               ? E.intl.format(E.t["2CGBri"], { remainingTime: e, price: n })
@@ -69,7 +69,7 @@ n.d(
                                 ? E.intl.format(E.t.z2oQtA, {
                                       percent: L?.percentage ?? 20,
                                       regularPrice: n,
-                                      renewalDate: g.Ay.getExpectedRenewalDate(b, U),
+                                      renewalDate: g.Ay.getExpectedRenewalDate(C, U),
                                   })
                                 : E.intl.formatToPlainString(E.t["3ZiutU"], {
                                       percent: L?.percentage ?? 30,
@@ -88,7 +88,7 @@ n.d(
                 if (a === h.Vk.PREMIUM_TRIAL)
                     return (0, r.jsx)(c.D, {
                         variant: S,
-                        color: C,
+                        color: b,
                         className: l()(A.K, _),
                         children: E.intl.format(E.t["9vyovu"], {
                             planName: (0, g.RH)(h.En[V?.skuId ?? h.pe.NONE] ?? h.gD.PREMIUM_MONTH_TIER_2),
@@ -103,7 +103,7 @@ n.d(
                 if (null != G && null != B && H)
                     return (0, r.jsx)(c.D, {
                         variant: S,
-                        color: C,
+                        color: b,
                         className: l()(A.K, _),
                         children: E.intl.format(E.t.sJTwHQ, {
                             numMonths: G.discount.intervalCount ?? 1,

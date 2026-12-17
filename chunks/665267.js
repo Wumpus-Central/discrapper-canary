@@ -1,25 +1,25 @@
 var i = n(477900),
-    l = n(582128),
-    s = n(855986),
+    s = n(582128),
+    l = n(855986),
     r = n(43990),
     a = n(38021),
     o = n(366010),
     u = n(315629),
     c = n(331322),
     d = n(793574),
-    m = n(688810),
-    g = n(47671),
+    g = n(688810),
+    m = n(47671),
     A = n(292413),
     E = n(270746),
-    h = n(793943),
-    f = n(340479),
-    p = n(248797),
-    S = n(694080),
-    T = n(82498),
-    x = n(620295),
-    I = n(423814),
-    _ = n(77528),
-    b = n(792656),
+    S = n(793943),
+    h = n(340479),
+    f = n(248797),
+    p = n(694080),
+    b = n(82498),
+    T = n(620295),
+    x = n(423814),
+    I = n(77528),
+    _ = n(792656),
     y = n(511484),
     N = n(811611),
     C = n(129230),
@@ -30,38 +30,38 @@ var i = n(477900),
     D = n(682901),
     R = n(146587),
     L = n(510081);
-function G() {
-    ((0, h.nf)(h.HP.CLIENT_THEMES), (0, v.default)());
+function U() {
+    ((0, S.nf)(S.HP.CLIENT_THEMES), (0, v.default)());
 }
-function M() {
-    let e = x.R.useConfig({ location: "appearance_theme_trial_cta" }),
-        t = (0, I.O)(),
+function G() {
+    let e = T.R.useConfig({ location: "appearance_theme_trial_cta" }),
+        t = (0, x.O)(),
         n = (0, y.U9)(t, D.pe.TIER_2)
             ? R.intl.formatToPlainString(R.t.bkQ4bH, { percent: t?.discount.amount })
             : R.intl.string(R.t.mr4K7D);
     return e
         ? (0, i.jsx)(A.P, { premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY } })
-        : (0, i.jsx)(b.A, {
+        : (0, i.jsx)(_.A, {
               subscriptionTier: D.pe.TIER_2,
               defaultTextOverride: n,
               premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY },
               fullWidth: !0,
           });
 }
-function U() {
-    let e = x.R.useConfig({ location: "appearance_theme_trial_actions" }),
-        t = (0, s.bG)([g.A], () => g.A.isPreview),
-        n = (0, _.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
+function M() {
+    let e = T.R.useConfig({ location: "appearance_theme_trial_actions" }),
+        t = (0, l.bG)([m.A], () => m.A.isPreview),
+        n = (0, I.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
     return t
         ? e
-            ? (0, i.jsx)("div", { className: L.gY, children: (0, i.jsx)(M, {}) })
+            ? (0, i.jsx)("div", { className: L.gY, children: (0, i.jsx)(G, {}) })
             : n
               ? null
               : (0, i.jsxs)("div", {
                     className: L.gY,
                     children: [
-                        (0, i.jsx)(r.$, { variant: "secondary", text: R.intl.string(R.t["E+COuA"]), onClick: G }),
-                        (0, i.jsx)(M, {}),
+                        (0, i.jsx)(r.$, { variant: "secondary", text: R.intl.string(R.t["E+COuA"]), onClick: U }),
+                        (0, i.jsx)(G, {}),
                     ],
                 })
         : null;
@@ -69,16 +69,16 @@ function U() {
 function V(e) {
     let { children: t } = e,
         { theme: n } = (0, a.wR)(),
-        r = x.R.useConfig({ location: "appearance_theme_trial_container" }),
-        c = (0, s.bG)([g.A], () => g.A.isPreview),
-        { analyticsLocations: A } = (0, m.Ay)(d.A.USER_SETTINGS);
-    return (l.useEffect(() => {
+        r = T.R.useConfig({ location: "appearance_theme_trial_container" }),
+        c = (0, l.bG)([m.A], () => m.A.isPreview),
+        { analyticsLocations: A } = (0, g.Ay)(d.A.USER_SETTINGS);
+    return (s.useEffect(() => {
         c &&
             (C.default.track(j.HAw.PREMIUM_UPSELL_VIEWED, {
                 type: D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
                 location_stack: A,
             }),
-            (0, S.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, T.uq)(D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
+            (0, p.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, b.uq)(D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
     }, [c, A]),
     c && r)
         ? (0, o.q)(n)
@@ -89,9 +89,9 @@ function V(e) {
           : t;
 }
 function w() {
-    let e = x.R.useConfig({ location: "appearance_theme_trial_upsell" }),
-        t = (0, s.bG)([g.A], () => g.A.isPreview),
-        n = (0, _.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
+    let e = T.R.useConfig({ location: "appearance_theme_trial_upsell" }),
+        t = (0, l.bG)([m.A], () => m.A.isPreview),
+        n = (0, I.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
     return t && n && !e
         ? (0, i.jsxs)("div", {
               children: [
@@ -101,7 +101,7 @@ function w() {
                           variant: "secondary",
                           fullWidth: !0,
                           text: R.intl.string(R.t["E+COuA"]),
-                          onClick: () => G(),
+                          onClick: () => U(),
                       }),
                   }),
                   (0, i.jsx)("div", { className: L.BU }),
@@ -111,15 +111,15 @@ function w() {
         : null;
 }
 function k() {
-    return (0, p.R)() !== P.S9.LOCKED
+    return (0, f.R)() !== P.S9.LOCKED
         ? null
-        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(f.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
+        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(h.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
 }
 n.d(
     t,
     {},
     {
-        J3: G,
+        J3: U,
         sB: function () {
             return (0, i.jsx)(E.Ay, {
                 type: E.v0.SETTINGS,
@@ -127,7 +127,7 @@ n.d(
                     children: [
                         (0, i.jsx)(E.ew, {
                             isCoachmark: !1,
-                            renderCTAButtons: () => (0, i.jsx)(U, {}),
+                            renderCTAButtons: () => (0, i.jsx)(M, {}),
                             headingClassName: L.EK,
                             titleTextVariant: "body-md/semibold",
                             titleClassName: L.cI,

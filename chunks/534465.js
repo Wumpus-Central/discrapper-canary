@@ -26,7 +26,7 @@ e.d(
         Ay: function (t) {
             let { user: n, activity: e, entry: i, onAction: a, isMenuOpen: s, appContext: o } = t,
                 { applicationId: x, sourceUserId: m } = A({ activity: e, entry: i, user: n }),
-                f = (0, u.A)({
+                g = (0, u.A)({
                     location: "UserProfileActivityContextMenu",
                     source: c.GameProfileSources.UserProfileCardContextMenu,
                     trackEntryPointImpression: s,
@@ -34,13 +34,13 @@ e.d(
                     sourceUserId: m,
                     appContext: o,
                 });
-            return null == f
+            return null == g
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "game-profile",
                       label: d.intl.string(d.t.ajHoOr),
                       action: (t) => {
-                          (a?.({ action: "PRESS_VIEW_GAME_PROFILE_MENU_ITEM" }), f(t));
+                          (a?.({ action: "PRESS_VIEW_GAME_PROFILE_MENU_ITEM" }), g(t));
                       },
                   });
         },

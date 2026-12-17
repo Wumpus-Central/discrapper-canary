@@ -15,8 +15,8 @@ var a = t(503698),
     h = t(534400);
 t(518477);
 var p = t(146587),
-    A = t(956495);
-let b = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
+    b = t(956495);
+let A = { sm: "heading-lg/semibold", lg: "heading-xl/semibold" };
 function v(e) {
     let {
             user: n,
@@ -29,7 +29,7 @@ function v(e) {
             className: c,
         } = e,
         m = (0, g.A)({ userId: n.id, guildId: t, pendingDisplayNameStyles: o }),
-        h = b[s];
+        h = A[s];
     return null != m
         ? (0, l.jsx)(i.E, {
               variant: h,
@@ -38,7 +38,7 @@ function v(e) {
                   userName: a,
                   displayNameStyles: m,
                   effectDisplayType: f.G.ANIMATED,
-                  textClassName: A.QC,
+                  textClassName: b.QC,
                   shouldWrap: !0,
                   loop: !0,
                   inProfile: !0,
@@ -46,7 +46,7 @@ function v(e) {
                   appendedInlineContent: null != u ? (0, l.jsxs)(l.Fragment, { children: [" ", u] }) : null,
               }),
           })
-        : (0, l.jsxs)(i.E, { className: r()(A.QC, A.O2, c), variant: h, children: [a, " ", u] });
+        : (0, l.jsxs)(i.E, { className: r()(b.QC, b.O2, c), variant: h, children: [a, " ", u] });
 }
 function y(e) {
     let {
@@ -59,7 +59,7 @@ function y(e) {
             onClickDisplayName: u,
         } = e,
         g = (0, c.r)(n),
-        f = null != g ? (0, l.jsx)(m.A, { type: g, verified: n.isVerifiedBot(), className: A.AO }) : null,
+        f = null != g ? (0, l.jsx)(m.A, { type: g, verified: n.isVerifiedBot(), className: b.AO }) : null,
         x = (0, l.jsx)(v, {
             user: n,
             guildId: t,
@@ -70,17 +70,17 @@ function y(e) {
             displayNameTrailing: f,
         });
     return (0, l.jsxs)("div", {
-        className: r()(A.K$, "lg" === o && A.lg),
+        className: r()(b.K$, "lg" === o && b.lg),
         children: [
-            null != u ? (0, l.jsx)(s.D, { onClick: u, className: A.vk, children: x }) : x,
-            null != i && !1 !== i && (0, l.jsx)("div", { className: A.MU, children: i }),
+            null != u ? (0, l.jsx)(s.D, { onClick: u, className: b.vk, children: x }) : x,
+            null != i && !1 !== i && (0, l.jsx)("div", { className: b.MU, children: i }),
         ],
     });
 }
 function j(e) {
     let { pronouns: n, className: t } = e;
     return (0, l.jsxs)(i.E, {
-        className: r()(A.hI, t),
+        className: r()(b.hI, t),
         variant: "body-sm/normal",
         color: "text-strong",
         children: [
@@ -90,7 +90,7 @@ function j(e) {
     });
 }
 function N() {
-    return (0, l.jsx)("div", { "aria-hidden": "true", className: A.SC });
+    return (0, l.jsx)("div", { "aria-hidden": "true", className: b.SC });
 }
 function I(e) {
     let {
@@ -104,7 +104,7 @@ function I(e) {
             onClose: f,
             onCreateTag: x,
         } = e,
-        b = null != i && i.length > 0,
+        A = null != i && i.length > 0,
         v = (0, c.r)(n),
         y = n.isProvisional
             ? null
@@ -112,16 +112,16 @@ function I(e) {
                   user: n,
                   usernameIcon: t,
                   forceUsername: !0,
-                  className: A.a1,
-                  usernameClass: A.eb,
-                  discriminatorClass: A.sw,
+                  className: b.a1,
+                  usernameClass: b.eb,
+                  discriminatorClass: b.sw,
                   hideBotTag: !0,
               });
     return (0, l.jsxs)("div", {
-        className: r()(A.AK, { [A.j6]: b, [A.w2]: null != v }),
+        className: r()(b.AK, { [b.j6]: A, [b.w2]: null != v }),
         children: [
-            null != y && null != a ? (0, l.jsx)(s.D, { onClick: a, className: r()(A.qp, A.vk), children: y }) : y,
-            b &&
+            null != y && null != a ? (0, l.jsx)(s.D, { onClick: a, className: r()(b.qp, b.vk), children: y }) : y,
+            A &&
                 (0, l.jsxs)(l.Fragment, {
                     children: [
                         (0, l.jsx)(N, {}),
@@ -129,7 +129,7 @@ function I(e) {
                             text: p.intl.string(p.t.GI2A8C),
                             delay: 300,
                             ariaHidden: !0,
-                            children: (0, l.jsx)("span", { className: A.Ez, children: (0, l.jsx)(j, { pronouns: i }) }),
+                            children: (0, l.jsx)("span", { className: b.Ez, children: (0, l.jsx)(j, { pronouns: i }) }),
                         }),
                     ],
                 }),
@@ -140,7 +140,7 @@ function I(e) {
                 onClose: f,
                 onCreateTag: x,
                 textVariant: "body-xs/normal",
-                className: A.Bb,
+                className: b.Bb,
             }),
             g,
         ],
@@ -196,7 +196,7 @@ t.d(
         },
         Ce: N,
         c$: v,
-        gU: b,
+        gU: A,
         n2: j,
     },
 );

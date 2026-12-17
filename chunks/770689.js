@@ -11,8 +11,8 @@ var l = e(350835),
     A = e(287743),
     x = e(652215);
 let m = new Set([x.fg2.LEAGUE_OF_LEGENDS, x.fg2.ROBLOX, x.fg2.TWITCH, x.fg2.YOUTUBE]);
-var f = e(190915),
-    g = e(146587);
+var g = e(190915),
+    f = e(146587);
 function p(t) {
     let n = (0, A.A)(t.session_id),
         e = (function (t) {
@@ -33,91 +33,91 @@ function p(t) {
         _ = e?.name ?? "";
     if (t.type === l.$.PLAYING && e?.type === x.fg2.XBOX)
         return {
-            text: g.intl.formatToPlainString(g.t.A17aM8, { platform: g.intl.string(g.t.Nfvo72) }),
+            text: f.intl.formatToPlainString(f.t.A17aM8, { platform: f.intl.string(f.t.Nfvo72) }),
             platformIcon: p,
             platformLabel: _,
         };
     if (t.type === l.$.PLAYING && e?.type === x.fg2.PLAYSTATION)
         return {
-            text: g.intl.formatToPlainString(g.t.A17aM8, { platform: g.intl.string(g.t.fFl4jo) }),
+            text: f.intl.formatToPlainString(f.t.A17aM8, { platform: f.intl.string(f.t.fFl4jo) }),
             platformIcon: p,
             platformLabel: _,
         };
     if (t.type === l.$.PLAYING && e?.type === x.fg2.META_QUEST_OR_HORIZON)
         return {
-            text: g.intl.formatToPlainString(g.t.A17aM8, {
-                platform: (0, i.A)(t) ? g.intl.string(g.t.BrHQaq) : g.intl.string(g.t.p6vL0e),
+            text: f.intl.formatToPlainString(f.t.A17aM8, {
+                platform: (0, i.A)(t) ? f.intl.string(f.t.BrHQaq) : f.intl.string(f.t.p6vL0e),
             }),
             platformIcon: p,
             platformLabel: _,
         };
     if (t.type === l.$.WATCHING && e?.type === x.fg2.META_QUEST_OR_HORIZON)
         return {
-            text: g.intl.formatToPlainString(g.t.ENbTKQ, {
-                platform: (0, i.A)(t) ? g.intl.string(g.t.BrHQaq) : g.intl.string(g.t.p6vL0e),
+            text: f.intl.formatToPlainString(f.t.ENbTKQ, {
+                platform: (0, i.A)(t) ? f.intl.string(f.t.BrHQaq) : f.intl.string(f.t.p6vL0e),
             }),
             platformIcon: p,
             platformLabel: _,
         };
     if (t.type === l.$.STREAMING && e?.type === x.fg2.TWITCH)
         return {
-            text: g.intl.formatToPlainString(g.t["4CQq9Q"], { name: g.intl.string(g.t.q4pBG3) }),
+            text: f.intl.formatToPlainString(f.t["4CQq9Q"], { name: f.intl.string(f.t.q4pBG3) }),
             platformIcon: p,
             platformLabel: _,
         };
     if (t.type === l.$.STREAMING && e?.type === x.fg2.YOUTUBE)
         return {
-            text: g.intl.formatToPlainString(g.t["4CQq9Q"], { name: g.intl.string(g.t.aS6cK4) }),
+            text: f.intl.formatToPlainString(f.t["4CQq9Q"], { name: f.intl.string(f.t.aS6cK4) }),
             platformIcon: p,
             platformLabel: _,
         };
     if (null != n) {
         let e,
-            i = (0, f.A)(n, t);
+            i = (0, g.A)(n, t);
         switch (t.type) {
             case l.$.PLAYING:
-                e = g.t.A17aM8;
+                e = f.t.A17aM8;
                 break;
             case l.$.WATCHING:
-                e = g.t.ENbTKQ;
+                e = f.t.ENbTKQ;
                 break;
             case l.$.LISTENING:
-                e = g.t.EcHzWI;
+                e = f.t.EcHzWI;
                 break;
             case l.$.COMPETING:
-                e = g.t.ikpHeS;
+                e = f.t.ikpHeS;
                 break;
             case l.$.STREAMING:
-                e = g.t.Dzgz4u;
+                e = f.t.Dzgz4u;
         }
         if (void 0 !== e)
-            return { text: g.intl.formatToPlainString(e, { platform: i }), platformIcon: p, platformLabel: _ };
+            return { text: f.intl.formatToPlainString(e, { platform: i }), platformIcon: p, platformLabel: _ };
     }
     return t.type === l.$.PLAYING
-        ? { text: g.intl.string(g.t.BMTj28), platformIcon: p, platformLabel: _ }
+        ? { text: f.intl.string(f.t.BMTj28), platformIcon: p, platformLabel: _ }
         : t.type === l.$.STREAMING
-          ? { text: g.intl.string(g.t["Jpkr/q"]), platformIcon: p, platformLabel: _ }
+          ? { text: f.intl.string(f.t["Jpkr/q"]), platformIcon: p, platformLabel: _ }
           : (0, a.Cy)(t)
-            ? { text: g.intl.formatToPlainString(g.t.pW3Ip3, { name: t.name }) }
+            ? { text: f.intl.formatToPlainString(f.t.pW3Ip3, { name: t.name }) }
             : t.type === l.$.LISTENING && null != t.details
-              ? { text: g.intl.formatToPlainString(g.t["b+lA5+"], { name: t.name }), platformIcon: p, platformLabel: _ }
+              ? { text: f.intl.formatToPlainString(f.t["b+lA5+"], { name: t.name }), platformIcon: p, platformLabel: _ }
               : t.type === l.$.LISTENING
-                ? { text: g.intl.string(g.t.dBISa6), platformIcon: p, platformLabel: _ }
+                ? { text: f.intl.string(f.t.dBISa6), platformIcon: p, platformLabel: _ }
                 : t.type === l.$.WATCHING && null != t.details
                   ? {
-                        text: g.intl.formatToPlainString(g.t.mqdfDc, { name: t.name }),
+                        text: f.intl.formatToPlainString(f.t.mqdfDc, { name: t.name }),
                         platformIcon: p,
                         platformLabel: _,
                     }
                   : t.type === l.$.WATCHING
-                    ? { text: g.intl.string(g.t.GpNXjC), platformIcon: p, platformLabel: _ }
+                    ? { text: f.intl.string(f.t.GpNXjC), platformIcon: p, platformLabel: _ }
                     : t.type === l.$.COMPETING && null != t.details
                       ? {
-                            text: g.intl.formatToPlainString(g.t.oHF7Ch, { name: t.name }),
+                            text: f.intl.formatToPlainString(f.t.oHF7Ch, { name: t.name }),
                             platformIcon: p,
                             platformLabel: _,
                         }
                       : t.type === l.$.COMPETING
-                        ? { text: g.intl.string(g.t.OzCsIA), platformIcon: p, platformLabel: _ }
+                        ? { text: f.intl.string(f.t.OzCsIA), platformIcon: p, platformLabel: _ }
                         : { text: void 0, platformIcon: p, platformLabel: _ };
 }

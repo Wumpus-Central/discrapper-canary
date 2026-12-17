@@ -11,8 +11,8 @@ var l = e(477900),
     A = e(541806),
     x = e(765379),
     m = e(672979),
-    f = e(960076),
-    g = e(793574),
+    g = e(960076),
+    f = e(793574),
     p = e(688810),
     _ = e(47167),
     I = e(325158),
@@ -157,8 +157,8 @@ var td = e(323384),
     tA = e(866665),
     tx = e(808666),
     tm = e(687966),
-    tf = e(273626),
-    tg = e(429913),
+    tg = e(273626),
+    tf = e(429913),
     tp = e(860204),
     t_ = e(366430),
     tI = e(928550),
@@ -170,7 +170,7 @@ function tN(t) {
         s = (0, tT.A)({ applicationId: e?.application_id, onClose: a }),
         o = (0, tE.l)({ activity: e ?? void 0, embeddedActivity: void 0, user: n, onClose: a }),
         c = (0, tI.dB)(e?.application_id),
-        u = (0, tg.h)(e?.application_id);
+        u = (0, tf.h)(e?.application_id);
     if (null == o && null != e && (0, x.A)(e))
         return (0, l.jsx)(X.FD, {
             icon: td.AppsIcon,
@@ -183,22 +183,22 @@ function tN(t) {
                           a?.(),
                           (0, tp.A)({ application: u, userId: n.id, activity: e }))
                         : null != c
-                          ? tf.A.launchGame({ applicationId: c })
+                          ? tg.A.launchGame({ applicationId: c })
                           : (i?.({ action: "PRESS_PLAY_BUTTON" }), s()));
             },
         });
     if (null == o) return null;
-    let { isJoining: d, handleJoinRequest: A, buttonCTA: m, tooltip: f, isEnabled: g, isEmbedded: p } = o,
+    let { isJoining: d, handleJoinRequest: A, buttonCTA: m, tooltip: g, isEnabled: f, isEmbedded: p } = o,
         _ = r !== ts.d.MODAL_V2;
     return (0, l.jsx)("div", {
         className: _ ? to.Ij : void 0,
         children: (0, l.jsx)(tA.m, {
-            text: f,
-            asContainer: !g,
+            text: g,
+            asContainer: !f,
             children: (0, l.jsx)(X.FD, {
                 icon: p ? tx.DoorEnterIcon : tm.GameControllerIcon,
                 text: m,
-                disabled: !g,
+                disabled: !f,
                 loading: d,
                 fullWidth: _,
                 onClick: (t) => {
@@ -306,7 +306,7 @@ function tw(t) {
         { themeType: i } = (0, L.E)(),
         a = i === ts.d.MODAL_V2,
         r = (0, tY.A)(n);
-    return (0, f.A)(n) && null != r
+    return (0, g.A)(n) && null != r
         ? (0, l.jsx)(X.FD, {
               text: Z.intl.string(Z.t.I6JG46),
               fullWidth: !a,
@@ -321,7 +321,7 @@ function tW(t) {
         u = (0, U.bG)([Q.default], () => Q.default.getId() === n.id),
         d = (0, k.JC)(r),
         A = (0, tn.o)(e?.application_id ?? r?.id) || (0, M.A)(e, ty.jUm.SUPPORTS_JOIN_URL),
-        { analyticsLocations: m } = (0, p.Ay)(g.A.USER_PROFILE_ACTIVITY_BUTTONS),
+        { analyticsLocations: m } = (0, p.Ay)(f.A.USER_PROFILE_ACTIVITY_BUTTONS),
         _ = (0, w.A)(e?.application_id),
         { fetched: I, canStartAuthorization: E, hasAlreadyLinked: T, startAuthorization: N } = (0, tt.RD)(r),
         C = c === ts.d.MODAL_V2,
@@ -375,7 +375,7 @@ function tW(t) {
                         onAction: i,
                     });
             }
-            return (0, f.A)(e)
+            return (0, g.A)(e)
                 ? (0, l.jsx)(tw, { activity: e, onAction: i })
                 : (0, D.Ay)(e)
                   ? (0, l.jsx)(tN, { user: n, activity: e, onAction: i, onClose: a })
@@ -413,7 +413,7 @@ function t6(t) {
         } = t,
         Y = (0, C.GV)(),
         w = (0, C.GV)(),
-        { analyticsLocations: k } = (0, p.Ay)(g.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
+        { analyticsLocations: k } = (0, p.Ay)(f.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
         { themeType: W } = (0, L.E)(),
         z = (0, N.A)({ activity: i, user: n }),
         B = (0, S.A)({ display: "live", user: n, activity: i, entry: z, analyticsLocations: k }),
@@ -449,7 +449,7 @@ function t6(t) {
             onClose: D,
         });
     function tt() {
-        return (0, f.A)(i) && null != M
+        return (0, g.A)(i) && null != M
             ? (0, l.jsxs)("div", {
                   className: to.FH,
                   children: [
@@ -469,7 +469,7 @@ function t6(t) {
     function tn() {
         return i.type === s.$.HANG_STATUS
             ? null
-            : (0, f.A)(i) && null != U
+            : (0, g.A)(i) && null != U
               ? (0, l.jsx)(tF.A, {
                     variant: "body-xs/normal",
                     text: Z.intl.formatToPlainString(Z.t["hq/Qze"], { guildName: U.name }),

@@ -28,7 +28,7 @@ n.d(
                 E && !T && y();
             }, [E, T, y]);
             let N = null,
-                j = h.intl.string(h.t.d7b1p6);
+                S = h.intl.string(h.t.d7b1p6);
             switch (t) {
                 case 0:
                     N = h.intl.string(h.t.Xiwf1Q);
@@ -50,7 +50,7 @@ n.d(
                               className: f.Qs,
                               children: [
                                   (0, l.jsx)(c.D, { variant: "heading-sm/semibold", id: v, children: N }),
-                                  (0, l.jsx)(d.E, { color: "text-default", variant: "body-sm/normal", children: j }),
+                                  (0, l.jsx)(d.E, { color: "text-default", variant: "body-sm/normal", children: S }),
                                   (0, l.jsxs)("div", {
                                       className: f.UD,
                                       children: [

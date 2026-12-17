@@ -13,11 +13,11 @@ var n = i(477900),
     p = i(559647),
     y = i(866665),
     m = i(408278),
-    I = i(297152),
-    g = i(834730),
+    g = i(297152),
+    I = i(834730),
     E = i(43990),
-    _ = i(308368),
-    S = i(298990),
+    S = i(308368),
+    _ = i(298990),
     N = i(308528),
     C = i(730134),
     h = i(964486),
@@ -72,8 +72,8 @@ var F = i(474397),
     B = i(802880),
     $ = i(616356),
     z = i(734057),
-    X = i(290863),
-    W = i(994500),
+    W = i(290863),
+    X = i(994500),
     q = i(287809),
     Q = i(943577),
     Z = i(373954),
@@ -89,26 +89,26 @@ function to(t) {
     let e,
         { entry: i, currentUserActivity: a, idx: s, variant: o } = t,
         u = (0, c.bG)([q.default], () => q.default.getUser(i.author_id)),
-        [I, g] = l.useState("unsent"),
-        [E, S] = l.useState(!1);
+        [g, I] = l.useState("unsent"),
+        [E, _] = l.useState(!1);
     l.useEffect(() => {
-        if ("sent" === I) {
-            let t = setTimeout(() => S(!0), 2e3);
+        if ("sent" === g) {
+            let t = setTimeout(() => _(!0), 2e3);
             return () => clearTimeout(t);
         }
-    }, [I]);
+    }, [g]);
     let C = (0, tn.JH)(a?.application_id ?? i.extra.application_id),
         h = null != C,
         T = h ? tr.intl.string(tr.t["3fRySx"]) : tr.intl.string(tr.t.XHxDIV);
     return (
-        (e = "sent" === I ? (E ? d.ChatIcon : A.CheckmarkSmallBoldIcon) : h ? f.GroupPlusIcon : p.SendMessageIcon),
+        (e = "sent" === g ? (E ? d.ChatIcon : A.CheckmarkSmallBoldIcon) : h ? f.GroupPlusIcon : p.SendMessageIcon),
         (0, n.jsx)(y.m, {
             text: T,
             "aria-label": T,
             children: (0, n.jsx)(m.K, {
                 icon: e,
                 "aria-label": T,
-                loading: "sending" === I,
+                loading: "sending" === g,
                 onClick: E
                     ? async function () {
                           if (null == u) return;
@@ -120,11 +120,11 @@ function to(t) {
                               (0, te.YX)(tl.uss.ACTIVITY, { type: te.Z5.REDIRECT, value: te.IP.CHAT, userId: u.id }));
                       }
                     : async function (t) {
-                          if (null != u && "unsent" === I) {
+                          if (null != u && "unsent" === g) {
                               t.stopPropagation();
                               try {
-                                  if ((g("sending"), h && null != C))
-                                      await _.A.sendActivityInviteUser({
+                                  if ((I("sending"), h && null != C))
+                                      await S.A.sendActivityInviteUser({
                                           type: tl.xL.JOIN,
                                           userId: u.id,
                                           activity: C,
@@ -165,9 +165,9 @@ function to(t) {
                                           value: te.IP.INVITE_SENT,
                                           userId: u.id,
                                       }),
-                                      g("sent"));
+                                      I("sent"));
                               } catch (t) {
-                                  g("unsent");
+                                  I("unsent");
                               }
                           }
                       },
@@ -181,7 +181,7 @@ function tu(t) {
     let { entry: e, currentUserActivity: i, variant: a } = t,
         r = (0, c.bG)([q.default], () => q.default.getUser(e.author_id)),
         s = i?.application_id ?? e.extra.application_id,
-        o = (0, c.bG)([X.A], () => (null != r ? X.A.getApplicationActivity(r.id, s) : null), [s, r]),
+        o = (0, c.bG)([W.A], () => (null != r ? W.A.getApplicationActivity(r.id, s) : null), [s, r]),
         [u, d] = l.useState("unsent");
     if (!(null != o && (0, T.A)(o, tl.jUm.JOIN)) || (!(0, T.A)(o, tl.jUm.EMBEDDED) && !(0, v.Ay)(o))) return null;
     let f = tr.intl.string(tr.t.OKsSCR);
@@ -189,7 +189,7 @@ function tu(t) {
         text: f,
         "aria-label": f,
         children: (0, n.jsx)(m.K, {
-            icon: "sent" === u ? A.CheckmarkSmallBoldIcon : I.HandRequestSpeakIcon,
+            icon: "sent" === u ? A.CheckmarkSmallBoldIcon : g.HandRequestSpeakIcon,
             "aria-label": f,
             loading: "sending" === u,
             onClick: async function (t) {
@@ -197,7 +197,7 @@ function tu(t) {
                     t.stopPropagation();
                     try {
                         (d("sending"),
-                            await _.A.sendActivityInviteUser({
+                            await S.A.sendActivityInviteUser({
                                 type: tl.xL.JOIN_REQUEST,
                                 userId: r.id,
                                 activity: o,
@@ -228,14 +228,14 @@ function tc(t) {
             isVROnline: u,
             status: d,
         } = (0, c.cf)(
-            [X.A],
+            [W.A],
             () =>
                 null == r
                     ? { isMobileOnline: void 0, isVROnline: void 0, status: void 0 }
                     : {
-                          isMobileOnline: X.A.isMobileOnline(r.id),
-                          isVROnline: X.A.isVROnline(r.id),
-                          status: X.A.getStatus(r.id),
+                          isMobileOnline: W.A.isMobileOnline(r.id),
+                          isVROnline: W.A.isVROnline(r.id),
+                          status: W.A.getStatus(r.id),
                       },
             [r],
         );
@@ -251,7 +251,7 @@ function tc(t) {
                           (0, n.jsxs)("div", {
                               className: ts.Yn,
                               children: [
-                                  (0, n.jsx)(g.E, {
+                                  (0, n.jsx)(I.E, {
                                       className: ts.Xh,
                                       variant: "body-md/medium",
                                       color: "text-strong",
@@ -322,7 +322,7 @@ function tA(t) {
                   !r &&
                       (0, n.jsx)("div", {
                           className: ts.v4,
-                          children: (0, n.jsx)(g.E, {
+                          children: (0, n.jsx)(I.E, {
                               variant: "body-xs/medium",
                               color: "subtle" === s ? "text-subtle" : "text-default",
                               tag: "div",
@@ -341,7 +341,7 @@ function tf(t) {
     });
     let r = (0, tn.xl)(e),
         d = (0, c.yK)(
-            [Q.A, W.A, k.A],
+            [Q.A, X.A, k.A],
             () => {
                 if (null == e) return [];
                 let t = Q.A.nowPlayingCards,
@@ -358,7 +358,7 @@ function tf(t) {
                     }, [])
                     .filter((t) => {
                         let e = t.activityUser.id,
-                            n = W.A.isFriend(e);
+                            n = X.A.isFriend(e);
                         return (function (t, e, i) {
                             let { v2: n } = i;
                             if (null == t) return e;
@@ -444,7 +444,7 @@ function ty(t) {
                                 size: "sm",
                                 variant: "secondary",
                                 onClick: () => {
-                                    ((0, S.qf)(a, !1, tl.BRT.POPOUT),
+                                    ((0, _.qf)(a, !1, tl.BRT.POPOUT),
                                         (0, te.YX)(tl.uss.ACTIVITY, { type: te.Z5.INVITE, value: te.IP.PANEL_OPENED }));
                                 },
                             }),

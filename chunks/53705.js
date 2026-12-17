@@ -1,7 +1,7 @@
 var i = n(73153),
-    l = n(154323);
-function s(e, t) {
-    let n = "boolean" == typeof t ? t : !l.A.get(e);
+    s = n(154323);
+function l(e, t) {
+    let n = "boolean" == typeof t ? t : !s.A.get(e);
     i.h.dispatch({ type: "DEV_TOOLS_DESIGN_TOGGLE_WEB_SET", toggle: e, value: n });
 }
 n.d(
@@ -9,8 +9,8 @@ n.d(
     {},
     {
         $: function () {
-            for (let e in l.A.enabled()) s(e, !1);
+            for (let e in s.A.enabled()) l(e, !1);
         },
-        L: s,
+        L: l,
     },
 );

@@ -13,11 +13,11 @@ var l = n(477900),
     p = n(834730),
     f = n(73153),
     g = n(31717),
-    C = n(399263);
-let x = {
+    x = n(399263);
+let C = {
     cancel(e, t) {
         f.h.dispatch({ type: "UPLOAD_CANCEL_REQUEST", channelId: e, file: t });
-        let n = C.A.getMessageForFile(t.id);
+        let n = x.A.getMessageForFile(t.id);
         null == n ||
             ("" === g.A.getDraft(n.channel_id, g.C.ChannelMessage) &&
                 f.h.dispatch({
@@ -47,7 +47,7 @@ function I(e) {
 }
 function y(e) {
     let { channelId: t, file: n } = e,
-        a = (0, c.bG)([C.A], () => C.A.getMessageForFile(n.id)?.content),
+        a = (0, c.bG)([x.A], () => x.A.getMessageForFile(n.id)?.content),
         i = s.useMemo(() => {
             let e = n.items;
             return null == e
@@ -57,7 +57,7 @@ function y(e) {
                   : _.intl.formatToPlainString(_.t.D0noUt, { count: e.length });
         }, [n.items]),
         r = s.useCallback(() => {
-            x.cancel(t, n);
+            C.cancel(t, n);
         }, [t, n]),
         h = !0 === n.isPreparing || 100 === n.progress,
         p = !h && n.currentSize > 0,

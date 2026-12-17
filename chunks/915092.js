@@ -22,8 +22,8 @@ var i,
     C = n(729937),
     T = n(572211),
     N = n(354287),
-    j = n(693879),
-    S = n(583846),
+    S = n(693879),
+    j = n(583846),
     b = n(366430),
     _ = n(205184),
     R = n(928550),
@@ -46,9 +46,9 @@ var G = n(665260),
     W = n(659051),
     F = n(702631),
     q = n(146587),
-    X = n(946255);
+    $ = n(946255);
 n(321073);
-var $ =
+var X =
     (((i = {}).DESKTOP = "desktop"),
     (i.MOBILE = "mobile"),
     (i.ANDROID = "android"),
@@ -121,19 +121,19 @@ function en(e) {
                 r
                     .map((e) => {
                         switch (e) {
-                            case $.MOBILE:
+                            case X.MOBILE:
                                 return (0, l.jsx)(m.MobilePhoneIcon, { size: "xxs", color: "currentColor" }, e);
-                            case $.ANDROID:
+                            case X.ANDROID:
                                 return (0, l.jsx)(K, { width: p.E.xxs, height: p.E.xxs, color: "currentColor" }, e);
-                            case $.IOS:
+                            case X.IOS:
                                 return (0, l.jsx)(g.AppleNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case $.PLAYSTATION:
+                            case X.PLAYSTATION:
                                 return (0, l.jsx)(A.PlaystationNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case $.XBOX:
+                            case X.XBOX:
                                 return (0, l.jsx)(I.XboxNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case $.VR:
+                            case X.VR:
                                 return (0, l.jsx)(d.VrHeadsetIcon, { size: "xxs", color: "currentColor" }, e);
-                            case $.DESKTOP:
+                            case X.DESKTOP:
                                 return (0, l.jsx)(h.ScreenIcon, { size: "xxs", color: "currentColor" }, e);
                             default:
                                 return null;
@@ -183,7 +183,7 @@ function ei(e) {
               className: o()(et.Ym, n),
               children: [
                   (0, l.jsx)(y.GameControllerIcon, { size: "xxs", color: "currentColor" }),
-                  (0, l.jsx)(j.z, {
+                  (0, l.jsx)(S.z, {
                       entry: { start: i, end: t?.timestamps?.end },
                       textColor: "currentColor",
                       textTabularNumbers: !1,
@@ -206,9 +206,9 @@ function el(e) {
             iconSrc: I,
             onView: h,
             presenceActivity: y,
-            currentUserPresenceActivity: j,
+            currentUserPresenceActivity: S,
             hideParty: O,
-            hideBanner: $ = !1,
+            hideBanner: X = !1,
             partyStatusElement: Z,
             analyticsLocations: K,
             canPromptAuth: el,
@@ -218,7 +218,7 @@ function el(e) {
         eo = (0, _.s)(n.id),
         es = a.useMemo(
             () =>
-                eo.some((e) => (0, S.CZ)(e) === c.m.GLOBAL)
+                eo.some((e) => (0, j.CZ)(e) === c.m.GLOBAL)
                     ? (0, l.jsxs)(l.Fragment, {
                           children: [
                               (0, l.jsx)(x.FireIcon, { size: "xxs", color: "currentColor" }),
@@ -294,7 +294,7 @@ function el(e) {
                 : { canJoin: !1, remoteJoinPlatform: null };
         })({
             presenceActivity: y,
-            currentUserPresenceActivity: j,
+            currentUserPresenceActivity: S,
             currentUserId: d,
             message: t,
             application: n,
@@ -307,7 +307,7 @@ function el(e) {
             !(0, W.A)(y, t, n.id) ||
             !(0, z.A)(y, Y.jUm.SYNC) ||
             !P.isPlatformEmbedded ||
-            (0, U.w)(j, y)
+            (0, U.w)(S, y)
         ),
         eh = (function (e, t, n, i) {
             if (
@@ -320,7 +320,7 @@ function el(e) {
             let l = (0, D._)(e);
             return !(!(0, H.A)(l) || (0, F.U)(l));
         })(y, t, n, d),
-        ef = (0, U.w)(j, y),
+        ef = (0, U.w)(S, y),
         ey = null != y && (0, z.A)(y, Y.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
         ex = (0, u.bG)(
             [k.A],
@@ -346,7 +346,7 @@ function el(e) {
                                   embedded: (0, z.A)(y, Y.jUm.EMBEDDED),
                                   remotePartyId: null != eA ? y.party?.id : void 0,
                               }),
-                                  (0, X.A)({
+                                  (0, $.A)({
                                       type: Y.UqL.JOIN,
                                       source: Y.ThZ.MESSAGE_EMBED,
                                       userId: t.author.id,
@@ -413,7 +413,7 @@ function el(e) {
         header: o,
         title: i,
         staticBannerSrc: g,
-        hideBanner: $,
+        hideBanner: X,
         onClickBanner: A,
         bannerAspectRatio: T.u.ACTIVITY,
         iconSrc: I ?? void 0,

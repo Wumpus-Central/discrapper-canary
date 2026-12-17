@@ -102,8 +102,8 @@ var z = n(509434),
     Y = n(234103),
     q = n(921853),
     Q = n(20742),
-    X = n(696208),
-    $ = n(695515),
+    $ = n(696208),
+    X = n(695515),
     Z = n(491815),
     J = n(10005),
     ee = n(453322),
@@ -157,7 +157,7 @@ function eh(e) {
         h = g !== p,
         A = f?.avatar ?? n.parent_avatar,
         { isConnected: C, isResolved: E } = (function (e) {
-            let t = (0, O.bG)([$.A], () => $.A.getLinkedUsers()[e]?.link_status),
+            let t = (0, O.bG)([X.A], () => X.A.getLinkedUsers()[e]?.link_status),
                 [n, l] = a.useState(() =>
                     t === er.Ef.ACTIVE ? "connected" : null == t || t === er.Ef.PENDING ? null : "declined",
                 ),
@@ -438,11 +438,11 @@ let e_ = {
                 }, [i]),
                 A = (0, et.VT)(),
                 C = (0, et.Du)(),
-                E = (0, O.bG)([$.A], () => $.A.getLinkedUsers()),
-                _ = (0, O.bG)([$.A], () => $.A.getAreLinkedUsersProcessed()),
+                E = (0, O.bG)([X.A], () => X.A.getLinkedUsers()),
+                _ = (0, O.bG)([X.A], () => X.A.getAreLinkedUsersProcessed()),
                 T =
                     ((t = h.pending_requests),
-                    (n = (0, O.bG)([$.A], () => $.A.getLinkedUsers())),
+                    (n = (0, O.bG)([X.A], () => X.A.getLinkedUsers())),
                     (l = (0, O.bG)([L.default], () => L.default.getCurrentUser()?.id)),
                     a.useMemo(() => {
                         if (!_) return t;
@@ -463,8 +463,8 @@ let e_ = {
                     }, [_, n, l, t])),
                 b = _ ? Object.values(E).some((e) => null != e) : h.pending_requests.length > 0,
                 y = _ ? A : h.pending_requests.length,
-                I = (0, O.bG)([$.A], () => $.A.getLinkCode()),
-                N = (0, O.bG)([$.A], () => $.A.getLinkCodeExpiresAt()),
+                I = (0, O.bG)([X.A], () => X.A.getLinkCode()),
+                N = (0, O.bG)([X.A], () => X.A.getLinkCodeExpiresAt()),
                 j = I ?? h.link_code,
                 M = N ?? Date.parse(h.link_code_expires_at),
                 P = a.useCallback(async () => {
@@ -519,7 +519,7 @@ let e_ = {
                             }),
                         ],
                     }),
-                    (0, r.jsx)(X.H, {
+                    (0, r.jsx)($.H, {
                         actionsFullWidth: !0,
                         actions:
                             k && !U

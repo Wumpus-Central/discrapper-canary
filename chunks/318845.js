@@ -46,8 +46,8 @@ let I = function (e) {
             renderListHeader: A,
             listHeaderHeight: y,
             className: x,
-            listPadding: _,
-            rowCount: C,
+            listPadding: C,
+            rowCount: _,
             getScrollOffsetForIndex: j,
             getScrollOffsetForCategory: S,
             categoryHeight: N,
@@ -111,7 +111,7 @@ let I = function (e) {
                     },
                     [i, t, A],
                 ),
-                _ = l.useCallback(
+                C = l.useCallback(
                     () =>
                         new Promise((e) => {
                             (n.current?.scrollTo(0),
@@ -121,7 +121,7 @@ let I = function (e) {
                         }),
                     [n],
                 ),
-                C = l.useCallback(
+                _ = l.useCallback(
                     () =>
                         new Promise((e) => {
                             let t = n.current?.getListDimensions().totalHeight ?? Number.MAX_SAFE_INTEGER;
@@ -144,8 +144,8 @@ let I = function (e) {
                     id: t,
                     isEnabled: I,
                     setFocus: y,
-                    scrollToStart: _,
-                    scrollToEnd: C,
+                    scrollToStart: C,
+                    scrollToEnd: _,
                     onNavigateNextAtEnd: j,
                     onNavigatePreviousAtStart: S,
                 }),
@@ -172,7 +172,7 @@ let I = function (e) {
             categoryListRef: t,
             itemIdForIndex: P,
             parseIndex: M,
-            rowCount: C,
+            rowCount: _,
             activeIndex: L,
             getScrollOffsetForIndex: j,
             enabled: w,
@@ -197,13 +197,13 @@ let I = function (e) {
         G = l.useCallback((e) => b(s[e], e, () => U(e), L === e), [L, s, U, b]),
         F = l.useMemo(() => ("function" == typeof N ? (e) => N(s[e], e) : N), [s, N]),
         K = (0, i.jsx)(a.A, {
-            listPadding: _,
+            listPadding: C,
             onScroll: v,
             ref: t,
             renderListHeader: A,
             listHeaderHeight: y,
             renderRow: G,
-            rowCount: C,
+            rowCount: _,
             rowHeight: F,
             hideScrollbar: !0,
             rowCountBySection: R,

@@ -1,4 +1,4 @@
-e.exports = {
+m.exports = {
     qV: "inspector_VJxm5P",
     NO: "inspectorClosing_VJxm5P",
     FZ: "graphicPrimary_VJxm5P",

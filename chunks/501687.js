@@ -203,9 +203,9 @@ function R(e) {
         [H, W] = i.useState(R.id),
         [z, K] = i.useState(0),
         [Y, q] = i.useState(!1),
-        [Q, X] = i.useState(1),
+        [Q, $] = i.useState(1),
         {
-            freezeCanvasRef: $,
+            freezeCanvasRef: X,
             freezeObjectFit: Z,
             isFreezeFrameHidden: J,
             captureFreezeFrame: ee,
@@ -558,7 +558,7 @@ function R(e) {
                                 onTimeUpdate: function (e) {
                                     let t = D.current;
                                     if (null != t && null == ec.current && null == ed.current) {
-                                        X(t.playbackRate);
+                                        $(t.playbackRate);
                                         let e = Math.max(0, el.startSec + t.currentTime);
                                         (K(e), el.id !== R.id && e >= el.startSec + el.durationSec - 0.12 && eE(e));
                                     }
@@ -603,7 +603,7 @@ function R(e) {
                                 children: [S, (0, l.jsx)("source", { onError: p, src: el.url })],
                             }),
                             (0, l.jsx)("canvas", {
-                                ref: $,
+                                ref: X,
                                 className: j.bQ,
                                 style: { objectFit: Z },
                                 hidden: J,

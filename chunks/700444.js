@@ -22,26 +22,26 @@ n.d(
                     gradientColors: E,
                     gradientAngle: p,
                     skuIds: x,
-                    resolvedSkuIds: A,
-                    isLoading: v,
+                    resolvedSkuIds: v,
+                    isLoading: A,
                     tab: C,
-                    endTime: b,
-                    ctaType: y = "storefront",
+                    endTime: y,
+                    ctaType: b = "storefront",
                     logoUrl: L,
                     termsUrl: _,
-                    backgroundImageUrl: S,
+                    backgroundImageUrl: I,
                 } = e,
-                I = (0, c.ur)(b) ?? void 0,
-                N = (0, o.W8)(),
-                k = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
+                S = (0, c.ur)(y) ?? void 0,
+                k = (0, o.W8)(),
+                N = (0, s.bG)([a.A], () => a.A.getApplication(t)?.name, [t]),
                 j = r.useMemo(() => {
-                    if ("none" !== y)
-                        return "nitro" !== y || N
+                    if ("none" !== b)
+                        return "nitro" !== b || k
                             ? {
                                   kind: "button",
                                   text:
-                                      null != k
-                                          ? g.intl.formatToPlainString(h.default["8OFeFD"], { applicationName: k })
+                                      null != N
+                                          ? g.intl.formatToPlainString(h.default["8OFeFD"], { applicationName: N })
                                           : g.intl.string(g.t.apFNLU),
                                   onClick: () => (0, u.default)({ applicationId: t }),
                                   onMouseDown: () => (0, u.G)({ applicationId: t }),
@@ -55,20 +55,20 @@ n.d(
                                       buttonTextOverride: g.intl.string(g.t.pj0XBN),
                                   }),
                               };
-                }, [y, t, k, N]);
+                }, [b, t, N, k]);
             return (0, l.jsx)(d.A, {
                 skuIds: x,
-                resolvedSkuIds: A,
-                isLoading: v,
+                resolvedSkuIds: v,
+                isLoading: A,
                 tab: C,
                 applicationId: t,
                 headerText: n,
                 subheaderText: f,
                 logoUrl: L,
                 cta: j,
-                timeLeftText: I,
+                timeLeftText: S,
                 termsUrl: _,
-                backgroundImageUrl: S,
+                backgroundImageUrl: I,
                 analyticsSection: "slayer-storefront-promotional-banner",
                 analyticsTileType: "SOCIAL_LAYER_STOREFRONT_PROMOTIONAL_BANNER",
                 analyticsImpressionType: "social_layer_storefront_promotional_banner",

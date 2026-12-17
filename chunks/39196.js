@@ -28,7 +28,7 @@ n.d(
                 p = f?.title != null && "" !== f.title ? (0, l.U)((0, a.wJ)(f.title, E)) : t.title,
                 x = f?.description != null && "" !== f.description ? (0, l.U)((0, a.wJ)(f.description, E)) : t.summary;
             if (h.subtype === r.h5.BASIC) return { ...t, title: p, summary: x };
-            let A =
+            let v =
                 f?.rewardStates != null
                     ? ((c = f.rewardStates),
                       (d = e.rewardStatus),
@@ -39,7 +39,7 @@ n.d(
                 ...t,
                 title: p,
                 summary: x,
-                heroBannerUrl: A ?? t.heroBannerUrl,
+                heroBannerUrl: v ?? t.heroBannerUrl,
                 heroBannerAnimatedUrl: void 0,
                 heroRiveUrl: void 0,
             };

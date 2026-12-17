@@ -10,8 +10,8 @@ var r = n(435558),
     p = n(174768),
     f = n(734057),
     g = n(71393),
-    C = n(217366),
-    x = n(309010),
+    x = n(217366),
+    C = n(309010),
     A = n(543465),
     E = n(287809),
     j = n(927813),
@@ -53,7 +53,7 @@ class O extends c.Ay.PersistedStore {
     }
     initialize(e) {
         ((l = e?.shouldShowTopicsBar ?? !0),
-            this.waitFor(f.A, h.A, g.A, p.A, C.Ay, x.Ay, A.Ay, E.default),
+            this.waitFor(f.A, h.A, g.A, p.A, x.Ay, C.Ay, A.Ay, E.default),
             this.syncWith([p.A], D));
     }
     allSummaries() {
@@ -126,7 +126,7 @@ class O extends c.Ay.PersistedStore {
             l &&
                 (a = a.filter((e) => {
                     let t = f.A.getChannel(e);
-                    return null != t && !A.Ay.isChannelMuted(t.guild_id, e) && C.Ay.hasUnread(e);
+                    return null != t && !A.Ay.isChannelMuted(t.guild_id, e) && x.Ay.hasUnread(e);
                 })),
             (a = a.filter((e) => {
                 let t = f.A.getChannel(e);
@@ -192,7 +192,7 @@ let P = new O(u.h, {
         }
     },
     UPDATE_VISIBLE_MESSAGES(e) {
-        let t = x.Ay.getChannelId();
+        let t = C.Ay.getChannelId();
         if (t !== e.channelId) return !1;
         if (null != t)
             if (((S = e.topVisibleMessage), null != s && s.channelId === t && null != s.summaryId)) {

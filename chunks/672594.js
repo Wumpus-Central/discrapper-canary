@@ -21,8 +21,8 @@ let m = l.memo(function (e) {
         } = e,
         I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [y, x, _] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        C = l.useCallback(
+        [y, x, C] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        _ = l.useCallback(
             (e) => {
                 (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     a.Om.setInspectedExpressionPosition(0, 0),
@@ -33,8 +33,8 @@ let m = l.memo(function (e) {
             [t],
         ),
         j = l.useCallback(() => {
-            C("");
-        }, [C]);
+            _("");
+        }, [_]);
     return (
         l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
         (0, i.jsx)(o.I, {
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: C,
+            onChange: _,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
@@ -64,7 +64,7 @@ let m = l.memo(function (e) {
                 "aria-expanded": !0,
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
-                    : _
+                    : C
                       ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
                       : void 0),
             },

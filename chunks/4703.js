@@ -18,8 +18,8 @@ var i = n(477900),
     A = n(7584),
     y = n(690521),
     x = n(240248),
-    _ = n(650583),
-    C = n(146587),
+    C = n(650583),
+    _ = n(146587),
     j = n(683829);
 let S = (0, I.Ld)(),
     N = d.A.convert.fromCodePoint("1f44f"),
@@ -27,17 +27,17 @@ let S = (0, I.Ld)(),
 function b(e) {
     switch (d.A.convert.toCodePoint(e)) {
         case "1f3fb":
-            return C.intl.string(C.t["BVK5b/"]);
+            return _.intl.string(_.t["BVK5b/"]);
         case "1f3fc":
-            return C.intl.string(C.t.xJWOK8);
+            return _.intl.string(_.t.xJWOK8);
         case "1f3fd":
-            return C.intl.string(C.t["MB+T5g"]);
+            return _.intl.string(_.t["MB+T5g"]);
         case "1f3fe":
-            return C.intl.string(C.t.MODud2);
+            return _.intl.string(_.t.MODud2);
         case "1f3ff":
-            return C.intl.string(C.t["0uzqsc"]);
+            return _.intl.string(_.t["0uzqsc"]);
         default:
-            return C.intl.string(C.t.bGN1ow);
+            return _.intl.string(_.t.bGN1ow);
     }
 }
 let R = (e) => {
@@ -111,7 +111,7 @@ n.d(
                         onClick: function () {
                             c(!0);
                         },
-                        "aria-label": C.intl.formatToPlainString(C.t["2SfnMp"], { skinTone: b(n) }),
+                        "aria-label": _.intl.formatToPlainString(_.t["2SfnMp"], { skinTone: b(n) }),
                         "aria-haspopup": !0,
                         "aria-expanded": a,
                         "aria-controls": S,
@@ -121,7 +121,7 @@ n.d(
                     a
                         ? (0, i.jsx)("div", {
                               onKeyDown: function (e) {
-                                  e.key === _.dh.ESCAPE
+                                  e.key === C.dh.ESCAPE
                                       ? (e.stopPropagation(), c(!1), null != d.current && d.current.focus())
                                       : "Tab" === e.key && c(!1);
                               },
