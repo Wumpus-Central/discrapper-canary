@@ -228,6 +228,13 @@ n.d(
                             type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_SUCCESS",
                             config: {
                                 promotionalSkuIds: e.promotional_sku_ids,
+                                gameShopTemplate:
+                                    null != e.game_shop_template
+                                        ? {
+                                              tenantId: e.game_shop_template.tenant_id,
+                                              templateId: e.game_shop_template.template_id,
+                                          }
+                                        : null,
                                 storefronts: t,
                                 announcementModalConfig: n,
                             },

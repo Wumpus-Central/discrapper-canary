@@ -6385,6 +6385,22 @@
     }
   },
   {
+    "name": "2026-12-game-shop-layout-system",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-gift-nitro-expiration-winback",
     "kind": "user",
     "defaultConfig": {

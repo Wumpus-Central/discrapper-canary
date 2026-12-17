@@ -14,10 +14,7 @@ n.d(
         Ay: function (e) {
             let t = (0, c.Ay)(e);
             if (!(0, l.A)(t.frame.applicationId))
-                throw new d.A(
-                    { errorCode: u.Lw6.UNAUTHORIZED_FOR_APPLICATION },
-                    "Only a Conjuring app can use this API",
-                );
+                throw new d.A({ errorCode: u.Lw6.UNAUTHORIZED_FOR_APPLICATION }, "Only a Conjure app can use this API");
             return t;
         },
         OQ: function (e) {

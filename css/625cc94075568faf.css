@@ -1,0 +1,67 @@
+.image_idUpiM {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.collection_pz5eUz {
+    container-type: inline-size;
+    flex-grow: 1;
+    padding-top: 12px;
+    position: relative
+}
+
+.noBackground_pz5eUz {
+    padding: var(--space-24)
+}
+
+.body_pz5eUz {
+    border-radius: inherit;
+    cursor: pointer;
+    height: 224px
+}
+
+.logo_pz5eUz img,
+.logo_pz5eUz video {
+    height: auto;
+    max-width: 120px;
+    -o-object-fit: contain;
+    object-fit: contain;
+    width: auto
+}
+
+.supplemental_pz5eUz {
+    bottom: 0;
+    height: 100%;
+    inset-inline-end: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0
+}
+
+.left_pz5eUz {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1
+}
+
+@container (min-width: 460px) {
+    .supplemental_pz5eUz {
+        opacity: 1
+    }
+
+    .left_pz5eUz {
+        align-items: flex-start;
+        justify-content: flex-end
+    }
+}
+
+/*# sourceMappingURL=625cc94075568faf.css.map*/

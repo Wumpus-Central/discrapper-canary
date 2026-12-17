@@ -23352,7 +23352,7 @@ function by() {
             }),
             e.push({
                 id: "conjure",
-                name: "Conjuring",
+                name: "Conjure",
                 group: ng.fu.AUDIO_VIDEO,
                 tags: ["conjure", "capture", "screenshot", "png", "game"],
                 render: () => (0, r.jsx)(py, {}),

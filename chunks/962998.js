@@ -313,7 +313,7 @@ n.d(
                 if (null == i) return n(Error("Not connected"));
                 if (!i.supportsPublishOptions)
                     return void t({
-                        destinations: [{ id: "conjuring", label: "Conjuring" }],
+                        destinations: [{ id: "conjuring", label: "Conjure" }],
                         selected_destination_id: "conjuring",
                     });
                 w(e, "Replaced by a newer request");

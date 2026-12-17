@@ -78,6 +78,9 @@ class v extends r.Ay.Store {
     getConfig() {
         return "success" === g.state || "loading" === g.state ? g.config : null;
     }
+    getGameShopTemplate() {
+        return this.getConfig()?.gameShopTemplate ?? null;
+    }
     getConfigForApplicationId(e) {
         return O[e];
     }

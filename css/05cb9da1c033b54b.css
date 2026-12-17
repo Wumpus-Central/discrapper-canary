@@ -100,4 +100,41 @@
     }
 }
 
-/*# sourceMappingURL=6f14b7f87068ea13.css.map*/
+.container_94s6cv {
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    height: 100%;
+    min-height: inherit;
+    position: relative;
+    width: 100%
+}
+
+.videoBanner_94s6cv {
+    border-radius: inherit;
+    height: 100%;
+    inset: 0;
+    -o-object-fit: cover;
+    object-fit: cover;
+    position: absolute;
+    width: 100%;
+    z-index: 0
+}
+
+.card_GWwbVP {
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    flex-grow: 1;
+    overflow: hidden;
+    position: relative;
+    transition: filter .15s ease-in-out
+}
+
+.card_GWwbVP:hover {
+    filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .14))
+}
+
+.overflowable_GWwbVP {
+    overflow: visible
+}
+
+/*# sourceMappingURL=05cb9da1c033b54b.css.map*/

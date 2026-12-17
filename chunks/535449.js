@@ -5,14 +5,14 @@ var a = l(34188),
     r = l(331322),
     i = l(834730),
     s = l(43990),
-    d = l(231723),
-    u = l(971690),
+    u = l(231723),
+    d = l(971690),
     c = l(536637),
     p = l.n(c),
     m = l(122817),
     b = l(136722),
-    f = l(855986),
-    g = l(73153),
+    g = l(855986),
+    f = l(73153),
     y = l(288106),
     h = l(95701),
     S = l(46653),
@@ -31,12 +31,12 @@ function _(e, t, l) {
             salePercentage: r,
             exclusive: i,
             orbsReward: s,
-            daysUntilExpiry: d,
-            isEligible: u,
+            daysUntilExpiry: u,
+            isEligible: d,
         } = t,
         c = `playground-pricing-result-${e}`,
         b = `playground-reward-result-${e}`,
-        f = null != d ? p()().add(d, "days").toISOString() : void 0,
+        g = null != u ? p()().add(u, "days").toISOString() : void 0,
         h = {
             id: e,
             type: E.Puh.DURABLE_PRIMARY,
@@ -65,9 +65,9 @@ function _(e, t, l) {
             bundled_sku_ids: [],
             orbs_reward: s ?? 0,
             eligible_offers: [],
-            tenant_metadata: { social_layer: { carousel_items: [], expires_at: f } },
+            tenant_metadata: { social_layer: { carousel_items: [], expires_at: g } },
         };
-    if ((g.h.dispatch({ type: "SKU_FETCH_SUCCESS", sku: h }), null != n && null != r)) {
+    if ((f.h.dispatch({ type: "SKU_FETCH_SUCCESS", sku: h }), null != n && null != r)) {
         let t = {
             skuPriceMap: {
                 [e]: { pricingResultId: c, storefrontPromotionIds: [C], rewardResultIds: [b], offerResultIds: [] },
@@ -108,9 +108,9 @@ function _(e, t, l) {
             },
             offerResultIdMap: {},
         };
-        g.h.dispatch({ type: "SKUS_PRICING_FETCH_SUCCESS", priceId: { type: "skus", skuIds: [e] }, data: t });
+        f.h.dispatch({ type: "SKUS_PRICING_FETCH_SUCCESS", priceId: { type: "skus", skuIds: [e] }, data: t });
     } else
-        g.h.dispatch({
+        f.h.dispatch({
             type: "SKUS_PRICING_FETCH_SUCCESS",
             priceId: { type: "skus", skuIds: [e] },
             data: {
@@ -149,17 +149,17 @@ function _(e, t, l) {
                 offerResultIdMap: {},
             },
         });
-    g.h.dispatch({
+    f.h.dispatch({
         type: "SOCIAL_LAYER_SKU_PURCHASE_ELIGIBILITY_RESPONSE",
         interactionId: "playground-interaction",
         applicationId: x,
         skuId: e,
         recipientId: l,
-        eligible: u,
+        eligible: d,
     });
 }
 function P(e) {
-    let t = (0, f.bG)([S.default], () => S.default.getId()),
+    let t = (0, g.bG)([S.default], () => S.default.getId()),
         {
             name: l,
             price: a,
@@ -167,12 +167,12 @@ function P(e) {
             salePercentage: r,
             exclusive: i,
             orbsReward: s,
-            daysUntilExpiry: d,
-            isEligible: u,
+            daysUntilExpiry: u,
+            isEligible: d,
         } = e;
     n.useEffect(() => {
         _(v, e, t);
-    }, [l, a, o, r, i, s, d, u, t]);
+    }, [l, a, o, r, i, s, u, d, t]);
 }
 let T = [
         {
@@ -259,15 +259,16 @@ function V() {
             flags: b.pG(32, E.gfo.SOCIAL_LAYER_INTEGRATION),
             flags_new: E.gfo.SOCIAL_LAYER_INTEGRATION.toString(),
         };
-        g.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: e });
+        f.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: e });
     }, []);
 }
 function N() {
     n.useEffect(() => {
-        (g.h.dispatch({
+        (f.h.dispatch({
             type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_SUCCESS",
             config: {
                 promotionalSkuIds: [],
+                gameShopTemplate: null,
                 storefronts: [
                     {
                         guildId: R,
@@ -281,7 +282,7 @@ function N() {
                 announcementModalConfig: null,
             },
         }),
-            g.h.dispatch({
+            f.h.dispatch({
                 type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS",
                 guildOrApplicationId: { type: "guild", guildId: R },
                 storefront: {
@@ -313,26 +314,26 @@ let D = {
                 hasDiscount: r,
                 discountPercent: i,
                 isExclusive: s,
-                hasOrbsReward: d,
-                orbsRewardAmount: u,
+                hasOrbsReward: u,
+                orbsRewardAmount: d,
                 hasExpiry: c,
                 daysUntilExpiry: p,
                 isEligible: m,
             } = e,
             b = r ? String(i) : null,
-            f = r ? Math.round(a * (1 - i / 100)) : null;
+            g = r ? Math.round(a * (1 - i / 100)) : null;
         (P({
             name: l,
             price: a,
-            salePrice: f,
+            salePrice: g,
             salePercentage: b,
             exclusive: s,
-            orbsReward: d ? u : null,
+            orbsReward: u ? d : null,
             daysUntilExpiry: c ? p : null,
             isEligible: m,
         }),
             V());
-        let g = n.useCallback((e) => {
+        let f = n.useCallback((e) => {
             e.preventDefault();
         }, []);
         return t === w.s6.EMBEDDED
@@ -342,7 +343,7 @@ let D = {
               })
             : (0, o.jsx)("div", {
                   style: { maxWidth: t === w.s6.SMALL ? 220 : 300, padding: 16 },
-                  children: (0, o.jsx)(w.Ay, { skuId: v, variant: t, onClick: g }),
+                  children: (0, o.jsx)(w.Ay, { skuId: v, variant: t, onClick: f }),
               });
     },
     controls: {
@@ -393,12 +394,12 @@ let $ = {
     docs: "The guild-sidebar storefront promo popover. Switch the graphic between the video slot (a VideoPopover, backed by `video_asset_fully_qualified_url`) and the static image slot (the standard Popover graphic) to compare.",
     component: function (e) {
         let { graphicKind: t, videoUrl: l, imageUrl: a, title: r, body: i, actionLabel: s } = e,
-            d = n.useRef(null);
+            u = n.useRef(null);
         return (0, o.jsxs)(o.Fragment, {
             children: [
-                (0, o.jsx)("div", { ref: d }),
+                (0, o.jsx)("div", { ref: u }),
                 (0, o.jsx)(X.A, {
-                    targetElementRef: d,
+                    targetElementRef: u,
                     onRequestClose: z,
                     onActionClick: z,
                     position: "bottom",
@@ -464,16 +465,16 @@ let en = {
                                         name: t,
                                         price: l,
                                         hasDiscount: a,
-                                        discountPercent: u,
+                                        discountPercent: d,
                                         isExclusive: c,
                                         hasOrbsReward: p,
                                         orbsRewardAmount: m,
                                         hasExpiry: b,
-                                        daysUntilExpiry: f,
-                                        isEligible: g,
+                                        daysUntilExpiry: g,
+                                        isEligible: f,
                                     } = e,
-                                    y = a ? String(u) : null,
-                                    h = a ? Math.round(l * (1 - u / 100)) : null,
+                                    y = a ? String(d) : null,
+                                    h = a ? Math.round(l * (1 - d / 100)) : null,
                                     [S, E] = n.useState(!1),
                                     I = n.useRef(null);
                                 return (P({
@@ -483,13 +484,13 @@ let en = {
                                     salePercentage: y,
                                     exclusive: c,
                                     orbsReward: p ? m : null,
-                                    daysUntilExpiry: b ? f : null,
-                                    isEligible: g,
+                                    daysUntilExpiry: b ? g : null,
+                                    isEligible: f,
                                 }),
                                 N(),
                                 S)
                                     ? (0, o.jsx)(k.default, {
-                                          transitionState: d.ip.ENTERED,
+                                          transitionState: u.ip.ENTERED,
                                           returnRef: I,
                                           skuId: v,
                                           applicationId: x,
@@ -559,16 +560,16 @@ let en = {
                                     feature1Subtitle: p,
                                     feature2Title: m,
                                     feature2Subtitle: b,
-                                    buttonText: f,
+                                    buttonText: g,
                                 } = e;
                                 N();
-                                let [g, y] = n.useState(!1),
+                                let [f, y] = n.useState(!1),
                                     h = n.useRef(null),
                                     S = [t, l].filter((e) => "" !== e);
-                                return g
-                                    ? (0, o.jsx)(u.A, {
+                                return f
+                                    ? (0, o.jsx)(d.A, {
                                           version: 0,
-                                          transitionState: d.ip.ENTERED,
+                                          transitionState: u.ip.ENTERED,
                                           returnRef: h,
                                           applicationId: x,
                                           logo: "https://cdn.discordapp.com/app-assets/1346069614634864772/store/1461676971728572478.webp?size=128",
@@ -580,7 +581,7 @@ let en = {
                                               { assetUrl: L, title: c, subtitle: p },
                                               { assetUrl: L, title: m, subtitle: b },
                                           ],
-                                          buttonText: f,
+                                          buttonText: g,
                                           onClose: () => Promise.resolve(y(!1)),
                                       })
                                     : (0, o.jsxs)(r.B, {
@@ -727,8 +728,8 @@ let en = {
                                         headerText: a,
                                         subheaderText: r,
                                         ctaPreset: i,
-                                        showLogo: d,
-                                        showTimeLeft: u,
+                                        showLogo: u,
+                                        showTimeLeft: d,
                                         timeLeftText: c,
                                         showOrbsOnly: p,
                                         cardCount: m,
@@ -737,7 +738,7 @@ let en = {
                                         backgroundImageUrl: h,
                                     } = e,
                                     E =
-                                        ((t = (0, f.bG)([S.default], () => S.default.getId())),
+                                        ((t = (0, g.bG)([S.default], () => S.default.getId())),
                                         (l = n.useMemo(
                                             () =>
                                                 T.slice(0, m).map((e) => {
@@ -748,10 +749,11 @@ let en = {
                                         )),
                                         n.useEffect(() => {
                                             for (let { id: e, params: l } of T.slice(0, m)) _(e, l, t);
-                                            (g.h.dispatch({
+                                            (f.h.dispatch({
                                                 type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_SUCCESS",
                                                 config: {
                                                     promotionalSkuIds: l,
+                                                    gameShopTemplate: null,
                                                     storefronts: [
                                                         {
                                                             guildId: R,
@@ -765,7 +767,7 @@ let en = {
                                                     announcementModalConfig: null,
                                                 },
                                             }),
-                                                g.h.dispatch({
+                                                f.h.dispatch({
                                                     type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS",
                                                     guildOrApplicationId: { type: "guild", guildId: R },
                                                     storefront: {
@@ -813,11 +815,11 @@ let en = {
                                     applicationId: x,
                                     headerText: a,
                                     subheaderText: "" !== r ? r : void 0,
-                                    logoUrl: d
+                                    logoUrl: u
                                         ? "https://cdn.discordapp.com/app-assets/1346069614634864772/store/1461676971728572478.webp?size=128"
                                         : void 0,
                                     cta: I,
-                                    timeLeftText: u && null != c && "" !== c ? c : void 0,
+                                    timeLeftText: d && null != c && "" !== c ? c : void 0,
                                     termsUrl: "" !== y ? y : void 0,
                                     backgroundImageUrl: "" !== h ? h : void 0,
                                     analyticsSection: "playground",
@@ -883,12 +885,12 @@ let en = {
                                     isOnQualifyingPlan: s,
                                 } = e;
                                 V();
-                                let d = (0, J.i)((e) => e.setOverrideNitroEligibilityForSocialLayerStorefront),
-                                    u = (0, J.i)((e) => e.setIsNitroEligibleForSocialLayerStorefront),
+                                let u = (0, J.i)((e) => e.setOverrideNitroEligibilityForSocialLayerStorefront),
+                                    d = (0, J.i)((e) => e.setIsNitroEligibleForSocialLayerStorefront),
                                     c = (0, J.i)((e) => e.setOverrideCurrentPremiumPlanId),
                                     m = (0, J.i)((e) => e.setCurrentPremiumPlanId);
                                 return (
-                                    n.useEffect(() => (d(!0), u(a), () => d(!1)), [d, u, a]),
+                                    n.useEffect(() => (u(!0), d(a), () => u(!1)), [u, d, a]),
                                     n.useEffect(
                                         () => (
                                             c(!0),
@@ -898,10 +900,11 @@ let en = {
                                         [c, m, s],
                                     ),
                                     n.useEffect(() => {
-                                        (g.h.dispatch({
+                                        (f.h.dispatch({
                                             type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_SUCCESS",
                                             config: {
                                                 promotionalSkuIds: [],
+                                                gameShopTemplate: null,
                                                 storefronts: [
                                                     {
                                                         guildId: R,
@@ -915,7 +918,7 @@ let en = {
                                                 announcementModalConfig: null,
                                             },
                                         }),
-                                            g.h.dispatch({
+                                            f.h.dispatch({
                                                 type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS",
                                                 guildOrApplicationId: { type: "guild", guildId: R },
                                                 storefront: {
@@ -1001,11 +1004,11 @@ let en = {
                                         requiresAnnualPlan: i,
                                         isOnQualifyingPlan: s,
                                     } = e,
-                                    d = (0, J.i)((e) => e.setOverrideNitroEligibilityForSocialLayerStorefront),
-                                    u = (0, J.i)((e) => e.setIsNitroEligibleForSocialLayerStorefront),
+                                    u = (0, J.i)((e) => e.setOverrideNitroEligibilityForSocialLayerStorefront),
+                                    d = (0, J.i)((e) => e.setIsNitroEligibleForSocialLayerStorefront),
                                     c = (0, J.i)((e) => e.setOverrideCurrentPremiumPlanId),
                                     m = (0, J.i)((e) => e.setCurrentPremiumPlanId);
-                                (n.useEffect(() => (d(!0), u(a), () => d(!1)), [d, u, a]),
+                                (n.useEffect(() => (u(!0), d(a), () => u(!1)), [u, d, a]),
                                     n.useEffect(
                                         () => (
                                             c(!0),
@@ -1091,10 +1094,11 @@ let en = {
                                 }),
                                     V(),
                                     n.useEffect(() => {
-                                        (g.h.dispatch({
+                                        (f.h.dispatch({
                                             type: "SOCIAL_LAYER_STOREFRONT_CONFIG_FETCH_SUCCESS",
                                             config: {
                                                 promotionalSkuIds: [],
+                                                gameShopTemplate: null,
                                                 storefronts: [
                                                     {
                                                         guildId: R,
@@ -1108,7 +1112,7 @@ let en = {
                                                 announcementModalConfig: null,
                                             },
                                         }),
-                                            g.h.dispatch({
+                                            f.h.dispatch({
                                                 type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS",
                                                 guildOrApplicationId: { type: "guild", guildId: R },
                                                 storefront: {
