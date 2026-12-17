@@ -561,13 +561,15 @@ function eR(e) {
         g = t.useCallback(() => {
             (0, f.mM)(async () => {
                 let { default: e } = await Promise.all([
+                    i.e(977581),
                     i.e(778799),
                     i.e(507775),
                     i.e(637038),
+                    i.e(851359),
                     i.e(524521),
                     i.e(358608),
-                    i.e(640317),
-                ]).then(i.bind(i, 410380));
+                    i.e(227418),
+                ]).then(i.bind(i, 98593));
                 return (i) => (0, l.jsx)(e, { ...i, channelType: null, guildId: n });
             });
         }, [n]),
@@ -638,8 +640,8 @@ var eD = i(202776),
     e4 = i(427262),
     e5 = i(253400),
     e6 = i(669953),
-    e3 = i(817818),
-    e9 = i(591552),
+    e9 = i(817818),
+    e3 = i(591552),
     e2 = i(961973),
     e7 = i(435558),
     e8 = i.n(e7),
@@ -650,7 +652,7 @@ function ni(e) {
 }
 let nl = {};
 function nt(e) {
-    let n = (0, r.bG)([e9.A], () => e9.A.getPendingResponseOptions(e) ?? nl, [e]);
+    let n = (0, r.bG)([e3.A], () => e3.A.getPendingResponseOptions(e) ?? nl, [e]);
     return (
         t.useEffect(() => (ni(e), () => ni(e)), [e]),
         t.useEffect(() => {
@@ -659,7 +661,7 @@ function nt(e) {
         {
             handleSelectOption: t.useCallback(
                 (n, i, l) => {
-                    let t = e9.A.getOnboardingResponses(e),
+                    let t = e3.A.getOnboardingResponses(e),
                         { addedRoleIds: s, removedRoleIds: a } = (function (e, n, i, l) {
                             let t = [],
                                 s = [];
@@ -706,7 +708,7 @@ function nt(e) {
                                 ((a = []), (r = e8().difference(t, d)));
                             }
                             return (
-                                (0, el.cE)(n) && a.push(...e9.A.getDefaultChannelIds(n)),
+                                (0, el.cE)(n) && a.push(...e3.A.getDefaultChannelIds(n)),
                                 { addedChannelIds: a, removedChannelIds: r }
                             );
                         })({ guildId: e, prompt: n, option: i, selected: l, responses: t }),
@@ -876,7 +878,7 @@ function np(e) {
         h = n?.options?.filter((e) => o.has(e.id)),
         m = (0, e2.a)(h),
         x = (0, e2.vV)(h),
-        C = (0, r.yK)([e9.A], () => e9.A.getOnboardingResponsesForPrompt(i.id, n.id)),
+        C = (0, r.yK)([e3.A], () => e3.A.getOnboardingResponsesForPrompt(i.id, n.id)),
         { helpText: g, helpTextAdditional: A } = (0, ns.W)({
             guild: i,
             prompt: n,
@@ -935,7 +937,7 @@ function np(e) {
 }
 function nN(e) {
     let { guild: n } = e,
-        i = (0, r.bG)([e9.A], () => e9.A.getConnections(n.id));
+        i = (0, r.bG)([e3.A], () => e3.A.getConnections(n.id));
     return 0 === i.length
         ? null
         : (0, l.jsxs)("div", {
@@ -967,7 +969,7 @@ function nj(e) {
         h = n?.options?.filter((e) => o.has(e.id)),
         m = (0, e2.a)(h),
         x = (0, e2.vV)(h),
-        C = (0, r.yK)([e9.A], () => e9.A.getOnboardingResponsesForPrompt(i.id, n.id)),
+        C = (0, r.yK)([e3.A], () => e3.A.getOnboardingResponsesForPrompt(i.id, n.id)),
         { helpText: g, helpTextAdditional: A } = (0, ns.W)({
             guild: i,
             prompt: n,
@@ -1045,7 +1047,7 @@ function nE(e) {
             onboardingPromptsWithNewAnswers: A,
             newAnswersCount: f,
             onboardingPrompts: p,
-        } = ((n = (0, na.yK)([e9.A], () => e9.A.getEnabledOnboardingPrompts(i))),
+        } = ((n = (0, na.yK)([e3.A], () => e3.A.getEnabledOnboardingPrompts(i))),
         t.useMemo(() => {
             let e = 0,
                 i = [],
@@ -1071,12 +1073,12 @@ function nE(e) {
             };
         }, [n]));
     (t.useEffect(() => {
-        o?.id == null || (!eW.A.isFullServerPreview(o.id) && (e9.A.shouldFetchPrompts(o.id) || m) && (0, e3.jx)(o.id));
+        o?.id == null || (!eW.A.isFullServerPreview(o.id) && (e3.A.shouldFetchPrompts(o.id) || m) && (0, e9.jx)(o.id));
     }, [o?.id, m, x]),
         t.useEffect(() => {
             if (o?.id != null && !eW.A.isFullServerPreview(o.id))
                 return () => {
-                    ((0, ek.hK)(o.id, nm.P.GUILD_ONBOARDING_QUESTION, e9.A.ackIdForGuild(o.id)),
+                    ((0, ek.hK)(o.id, nm.P.GUILD_ONBOARDING_QUESTION, e3.A.ackIdForGuild(o.id)),
                         e6.A.updateOnboardingResponses(o.id));
                 };
         }, [o?.id]));

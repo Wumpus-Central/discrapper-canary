@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698013",
-        l = "1c7fad0e21969b36b0ef403ef7297f4bee336aa9".substring(0, 7),
+        n = "698023",
+        l = "b78ee304bc53ad903ffb476732c8ca3d8281f5f8".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797533468866", !1) : null,
+        u = null != c ? (0, eQ.A)("1797533939524", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e1(e) {
+function e5(e) {
     let { onClose: t } = e;
     return (0, r.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e1(e) {
         }),
     });
 }
-function e5() {
+function e1() {
     let e = l.useRef(null);
     return (0, r.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e5() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, r.jsx)(e1, { onClose: t });
+                            return (0, r.jsx)(e5, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, r.jsx)(eF.Anchor, {
@@ -1096,10 +1096,10 @@ function e5() {
         ],
     });
 }
-var e6 = n(402651),
-    e3 = n(669067),
-    e8 = n(830543),
-    e2 = n(953056);
+var e3 = n(402651),
+    e8 = n(669067),
+    e2 = n(830543),
+    e6 = n(953056);
 let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
@@ -1116,12 +1116,12 @@ function e9(e) {
         [g, m] = l.useState(!1);
     return (l.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (m(!0), (0, e8.default)());
+            null == eM.default.getCurrentUser() && (m(!0), (0, e2.default)());
         }
         return (
             eR.default.addChangeListener(e),
             () => {
-                (eR.default.removeChangeListener(e), e6.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (eR.default.removeChangeListener(e), e3.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1131,17 +1131,17 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e5,
+              sidebarFooter: e1,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e3._)(e);
+                  e4.has(e) || (0, e8._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e6.A.getField("source") },
+                          properties: { source: e3.A.getField("source") },
                       }),
-                      e6.A.setState({ source: void 0 }));
+                      e3.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: ew.WebUserSettings.ACCOUNT_PANEL,
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e2.P,
+            className: e6.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e2.t,
+        className: e6.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
