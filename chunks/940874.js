@@ -283,7 +283,6 @@ n.d(
                         patch: {
                             secretRequest: {
                                 request_id: e.request_id,
-                                over_mcp: e.over_mcp,
                                 fields: l,
                                 note: e.note,
                                 copy_values: e.copy_values,

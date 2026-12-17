@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697598, Version Hash: e913b2a4e14b4dc77f9195ec9ab761752201e151`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697605, Version Hash: a1e27266cf853d0a95aad8146e6cd0cb58b298f6`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697598";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697605";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -3344,13 +3344,12 @@ let ry = (0, rn.Fe)({
                 n.e(914454),
                 n.e(907758),
                 n.e(507746),
-                n.e(370036),
+                n.e(123978),
                 n.e(938058),
                 n.e(815341),
                 n.e(490960),
                 n.e(164623),
                 n.e(944047),
-                n.e(898991),
                 n.e(645715),
                 n.e(35728),
                 n.e(334391),
@@ -3360,7 +3359,7 @@ let ry = (0, rn.Fe)({
                 n.e(948312),
                 n.e(864905),
                 n.e(82240),
-                n.e(926226),
+                n.e(238433),
                 n.e(962092),
                 n.e(177119),
                 n.e(12613),
@@ -4027,12 +4026,11 @@ let ry = (0, rn.Fe)({
                 n.e(914454),
                 n.e(907758),
                 n.e(507746),
-                n.e(370036),
+                n.e(123978),
                 n.e(815341),
                 n.e(490960),
                 n.e(164623),
                 n.e(944047),
-                n.e(898991),
                 n.e(645715),
                 n.e(35728),
                 n.e(334391),
@@ -4041,7 +4039,7 @@ let ry = (0, rn.Fe)({
                 n.e(300857),
                 n.e(864905),
                 n.e(82240),
-                n.e(926226),
+                n.e(238433),
                 n.e(526354),
             ]).then(n.bind(n, 334123)),
         webpackId: 334123,
@@ -18385,7 +18383,7 @@ let pY = "isHideDevBanner",
                     className: t_()(pW.Wz, pW.mr),
                     children: [
                         (0, D.jsx)(pj, { className: pW.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697598" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697605" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -23095,12 +23093,11 @@ let SX = (0, t$.Fe)({
                 n.e(914454),
                 n.e(907758),
                 n.e(507746),
-                n.e(370036),
+                n.e(123978),
                 n.e(815341),
                 n.e(490960),
                 n.e(164623),
                 n.e(944047),
-                n.e(898991),
                 n.e(645715),
                 n.e(35728),
                 n.e(334391),
@@ -23109,7 +23106,7 @@ let SX = (0, t$.Fe)({
                 n.e(300857),
                 n.e(864905),
                 n.e(82240),
-                n.e(926226),
+                n.e(238433),
                 n.e(104438),
                 n.e(203379),
             ]).then(n.bind(n, 703465)),
@@ -24898,8 +24895,7 @@ let SX = (0, t$.Fe)({
             Promise.all([
                 n.e(546957),
                 n.e(28420),
-                n.e(176604),
-                n.e(935881),
+                n.e(151091),
                 n.e(63146),
                 n.e(892912),
                 n.e(461815),
@@ -51017,7 +51013,7 @@ let kF = (0, rn.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(249169),
-                n.e(176604),
+                n.e(151091),
                 n.e(832817),
                 n.e(416143),
                 n.e(106943),
