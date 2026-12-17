@@ -12,14 +12,15 @@ var i = n(115560),
     A = n(894768),
     f = n(287809),
     h = n(732752),
-    I = n(696016),
-    p = n(146587);
-function m() {
+    I = n(121862),
+    p = n(696016),
+    m = n(146587);
+function g() {
     let e = d.A.getStreamerActiveStreamMetadata(),
         t = e?.pid,
         n = e?.sourceName,
         i = (() => {
-            if (null == e) return l.Ay.getVisibleGame();
+            if (null == e) return (0, I.av)();
             {
                 let e = null != t ? l.Ay.getGameForPID(t) : null,
                     i = null != n ? l.Ay.getGameForName(n) : null;
@@ -29,21 +30,21 @@ function m() {
         a = e?.id ?? i?.id,
         c = e?.sourceName ?? i?.name,
         h = _.A.getChannelId(),
-        I = null == c && null != h;
-    if (I) {
+        p = null == c && null != h;
+    if (p) {
         let e = null != h ? u.A.getChannel(h) : null;
         c = null != e ? (0, s.m1)(e, f.default, E.A) : "";
     }
-    let m = (0, o.A)(a),
-        g = A.A.getUnfilteredActivities(!0).filter(function (e) {
-            return e.type === r.$.PLAYING && null != e.application_id && m.has(e.application_id);
+    let g = (0, o.A)(a),
+        T = A.A.getUnfilteredActivities(!0).filter(function (e) {
+            return e.type === r.$.PLAYING && null != e.application_id && g.has(e.application_id);
         }),
-        T =
-            g.find(function (e) {
+        S =
+            T.find(function (e) {
                 return (null != e.state && "" !== e.state) || (null != e.details && "" !== e.details);
-            }) ?? g[0];
+            }) ?? T[0];
     return {
-        sourceName: c ?? p.intl.string(p.t.qtSJxb),
+        sourceName: c ?? m.intl.string(m.t.qtSJxb),
         sourceApplicationId: a,
         activity: (function (e) {
             if (null != e)
@@ -53,8 +54,8 @@ function m() {
                     timestamps: e.timestamps,
                     party: null != e.party ? { id: e.party.id, size: e.party.size } : void 0,
                 };
-        })(T),
-        isVoiceOnly: I,
+        })(S),
+        isVoiceOnly: p,
     };
 }
 n.d(
@@ -63,11 +64,11 @@ n.d(
     {
         A: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "manual",
-                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : I.nQ.CLIP,
+                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : p.nQ.CLIP,
                 n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
                 r = arguments.length > 3 ? arguments[3] : void 0,
                 s = arguments.length > 4 ? arguments[4] : void 0,
-                { sourceName: l, sourceApplicationId: o, activity: d, isVoiceOnly: u } = m(),
+                { sourceName: l, sourceApplicationId: o, activity: d, isVoiceOnly: u } = g(),
                 E = _.A.getChannelId(),
                 A = _.A.getGuildId();
             n = n.flatMap((e) => {
@@ -79,13 +80,13 @@ n.d(
                 let { signal: t } = e;
                 "userId" in t && null != t.userId && f.add(t.userId);
             });
-            let p = u && t === I.nQ.CLIP ? I.nQ.VOICE_CLIP : t,
-                g = Date.now(),
+            let I = u && t === p.nQ.CLIP ? p.nQ.VOICE_CLIP : t,
+                m = Date.now(),
                 T = a.A.ntpClock?.getSyncInfo(),
-                S = T?.synced === !0 ? g + T.offsetMs : void 0;
+                S = T?.synced === !0 ? m + T.offsetMs : void 0;
             return {
                 id: (0, i.A)(),
-                createdAt: g,
+                createdAt: m,
                 syncTimestamp: S,
                 version: 6,
                 applicationName: l,
@@ -94,18 +95,18 @@ n.d(
                 users: Array.from(f),
                 clipMethod: e,
                 isPosted: !1,
-                ...(r?.signal.type === I.Gy.MANUAL && r.signal.isConjureClip ? { isConjureClip: !0 } : {}),
+                ...(r?.signal.type === p.Gy.MANUAL && r.signal.isConjureClip ? { isConjureClip: !0 } : {}),
                 guildId: A ?? void 0,
                 channelId: E ?? void 0,
                 timeline: n,
                 decision: r,
                 clipsSessionId: s,
-                remoteClipId: r?.signal?.type === I.Gy.DISTRIBUTED ? r.signal.remoteTriggerClipId : void 0,
+                remoteClipId: r?.signal?.type === p.Gy.DISTRIBUTED ? r.signal.remoteTriggerClipId : void 0,
                 length: 0,
                 thumbnail: "",
-                type: p,
+                type: I,
             };
         },
-        e: m,
+        e: g,
     },
 );

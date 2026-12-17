@@ -1,10 +1,10 @@
 n.d(t, { A: () => m });
 var i = n(439372),
-    r = n(787763),
-    a = n(287809),
-    s = n(977997),
-    l = n(572164),
-    o = n(415132),
+    r = n(287809),
+    a = n(977997),
+    s = n(572164),
+    l = n(415132),
+    o = n(121862),
     d = n(507868),
     c = n(419490),
     u = n(458977),
@@ -14,7 +14,7 @@ var i = n(439372),
     f = n(876474),
     h = n(190443);
 function I(e, t) {
-    return !!c.Ay.getEnableAutoclipping() && d.A.hasCapability(t ?? r.Ay.getVisibleGame()?.id, e);
+    return !!c.Ay.getEnableAutoclipping() && d.A.hasCapability(t ?? (0, o.av)()?.id, e);
 }
 class p extends i.A {
     registrations = new Map();
@@ -44,7 +44,7 @@ class p extends i.A {
                     name: "distributed-clipping",
                     isEnabled: () =>
                         !!c.Ay.getEnableAutoclipping() &&
-                        d.A.isGameAllowed(void 0 ?? r.Ay.getVisibleGame()?.id) &&
+                        d.A.isGameAllowed(void 0 ?? (0, o.av)()?.id) &&
                         u.A.getConfig({ location: "Clip signal handler registration" }).enableDistributedClips,
                     importHandler: () => n.e(878045).then(n.bind(n, 359788)),
                 },
@@ -92,20 +92,20 @@ class p extends i.A {
         this.registrations.set(e, { type: "voiceChannel", name: e, isEnabled: n, importHandler: t });
     }
     isUserInVoiceChannel() {
-        let e = a.default.getCurrentUser();
+        let e = r.default.getCurrentUser();
         if (null == e) return !1;
-        let t = s.A.getVoiceStateForUser(e.id);
+        let t = a.A.getVoiceStateForUser(e.id);
         return t?.channelId != null;
     }
     async updateActiveHandlers() {
-        if ((this.ensureInitialized(), !(0, l.T)())) return void this.stopAllHandlers();
+        if ((this.ensureInitialized(), !(0, s.T)())) return void this.stopAllHandlers();
         let e = this.terminatedCount;
         for (let [t, n] of this.registrations) {
             let i = () => {
-                    if (!(0, l.T)() || (null != n.isEnabled && !n.isEnabled())) return !1;
+                    if (!(0, s.T)() || (null != n.isEnabled && !n.isEnabled())) return !1;
                     switch (n.type) {
                         case "application": {
-                            let e = new Set(r.Ay.getRunningGames().map((e) => e.id));
+                            let e = new Set((0, o.IR)().map((e) => e.id));
                             if (null == n.applicationId) return e.size > 0;
                             return e.has(n.applicationId);
                         }
@@ -115,18 +115,18 @@ class p extends i.A {
                             return !1;
                     }
                 },
-                a = () => this.activeHandlers.has(t),
-                s = i(),
-                o = a();
-            if (s && !o) {
-                let r = (await n.importHandler()).default;
+                r = () => this.activeHandlers.has(t),
+                a = i(),
+                l = r();
+            if (a && !l) {
+                let a = (await n.importHandler()).default;
                 if (this.terminatedCount !== e) return;
-                i() && !a() && this.startHandler(t, n, r);
-            } else !s && o && this.stopHandler(t);
+                i() && !r() && this.startHandler(t, n, a);
+            } else !a && l && this.stopHandler(t);
         }
     }
     startHandler(e, t, n) {
-        let i = n(o.Ts);
+        let i = n(l.Ts);
         (i.start(), this.activeHandlers.set(e, { handler: i, registration: t }));
     }
     stopHandler(e) {

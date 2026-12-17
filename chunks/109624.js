@@ -1,9 +1,9 @@
 var i = n(439372),
-    r = n(787763),
-    a = n(616356),
-    s = n(46653),
-    l = n(458977),
-    o = n(572164),
+    r = n(616356),
+    a = n(46653),
+    s = n(458977),
+    l = n(572164),
+    o = n(121862),
     d = n(696016);
 class c extends i.A {
     callback = null;
@@ -16,12 +16,12 @@ class c extends i.A {
     }
     handleRemoteClipTrigger(e) {
         let { userId: t, applicationId: n, partyId: i, remoteClipId: c } = e;
-        !l.A.getConfig({ location: "maybeSendRemoteClipTrigger" }).enableDistributedClips ||
-            t === s.default.getId() ||
+        !s.A.getConfig({ location: "maybeSendRemoteClipTrigger" }).enableDistributedClips ||
+            t === a.default.getId() ||
             (d.GU.info("Received remote clip trigger", { userId: t, applicationId: n, partyId: i }),
-            null != r.Ay.getVisibleRunningGames().find((e) => e.id === n) &&
-                (0, o.T)() &&
-                (null == a.A.getCurrentUserActiveStream() || a.A.getStreamerActiveStreamMetadata()?.id === n) &&
+            null != (0, o.Ys)().find((e) => e.id === n) &&
+                (0, l.T)() &&
+                (null == r.A.getCurrentUserActiveStream() || r.A.getStreamerActiveStreamMetadata()?.id === n) &&
                 this.callback?.(t, c));
     }
 }
