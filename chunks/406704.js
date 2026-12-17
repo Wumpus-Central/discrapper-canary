@@ -98,11 +98,6 @@ function v(e) {
         [n] = t;
     return null != e && n.can(m.xBc.MANAGE_THREADS, e);
 }
-function P(e) {
-    let t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e)),
-        n = b(e);
-    return t && n;
-}
 n.d(
     t,
     {},
@@ -155,14 +150,15 @@ n.d(
             return e.isArchivedLockedThread() && !t;
         },
         _M: function (e) {
-            let t = (0, c.A)(),
-                n = P(e),
-                i = g.useExperiment({ guildId: e.guild_id, location: "e791ea_1" }, { autoTrackExposure: !1 }).enabled,
-                r = (0, u.YG)(e),
-                a = (0, o.a)() && (0, l.UK)(e.id);
-            return !t && e.isVocalThread() && (i || r) && n && !a;
+            let t,
+                n,
+                i = (0, c.A)(),
+                r = ((t = (0, s.bG)([h.A], () => h.A.can(m.xBc.CONNECT, e))), (n = b(e)), t && n),
+                a = g.useExperiment({ guildId: e.guild_id, location: "e791ea_1" }, { autoTrackExposure: !1 }).enabled,
+                d = (0, u.YG)(e),
+                _ = (0, o.a)() && (0, l.UK)(e.id);
+            return !i && e.isVocalThread() && (a || d) && r && !_;
         },
-        gZ: P,
         io: g,
         jr: function (e) {
             return (
