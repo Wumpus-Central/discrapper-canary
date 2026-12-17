@@ -1,4 +1,4 @@
-n.d(t, { D: () => DU });
+n.d(t, { D: () => DG });
 var i,
     s,
     l,
@@ -25746,107 +25746,110 @@ let Dd = {
         useDisabledMessage: () => ((0, Dc.kB)() ? V.intl.string(V.t.cIRG0s) : void 0),
     },
     Dg = { useTitle: () => V.intl.string(V.t.XBrJT6), sound: "call_ringing" },
-    Dm = (0, S.zD)(h.WebUserSettings.SELECTED_CHANNEL_NOTIFICATIONS, {
+    Dm = uO(Dd),
+    DA = (0, S.zD)(h.WebUserSettings.SELECTED_CHANNEL_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.TzjwV9),
         useSubtitle: () => V.intl.format(V.t.OOiGCM, { onClick: () => uj("message3") }),
-        useValue: () =>
-            (0, x.bG)([uT.A], () => uT.A.getNotifyMessagesInSelectedChannel() && !uT.A.getDisableAllSounds()),
+        useValue: () => {
+            let e = Dm.useValue();
+            return (0, x.bG)([uT.A], () => uT.A.getNotifyMessagesInSelectedChannel()) && e;
+        },
         setValue: (e) => uN.default.setNotifyMessagesInSelectedChannel(e),
-        useDisabled: () => (0, x.bG)([uT.A], () => uT.A.getDisableAllSounds()),
+        useDisabled: () => !Dm.useValue(),
     }),
-    DA = (0, S.zD)(h.WebUserSettings.DISABLE_ALL_NOTIFICATION_SOUNDS, {
+    DE = (0, S.zD)(h.WebUserSettings.DISABLE_ALL_NOTIFICATION_SOUNDS, {
         useTitle: () => V.intl.string(V.t["2ZhCOd"]),
         useSubtitle: () => V.intl.string(V.t.EAKdPr),
         useValue: () => (0, x.bG)([uT.A], () => uT.A.getDisableAllSounds()),
         setValue: (e) => uN.default.toggleDisableAllSounds(e),
     }),
-    DE = (0, S.D1)(h.WebUserSettings.NOTIFICATION_SOUNDS_LIST, {
+    DS = (0, S.D1)(h.WebUserSettings.NOTIFICATION_SOUNDS_LIST, {
         initialize: function () {
             return () => {
                 uv();
             };
         },
-        buildLayout: () => [uO(Dd), Dm, uO(Dg), DA],
+        buildLayout: () => [Dm, DA, uO(Dg), DE],
     }),
-    DS = (0, S.AK)(h.WebUserSettings.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
+    Dh = (0, S.AK)(h.WebUserSettings.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
         useSubtitle: () => V.intl.string(V.t["MMy+lm"]),
         useSearchTerms: () => [V.intl.string(V.t["MMy+lm"])],
         destinationKey: h.WebUserSettings.SOUNDS_CATEGORY,
         useDisplayTitle: () => (0, eA.c8)(V.intl.string(eE.default["+1fmVi"])),
     }),
-    Dh = (0, S.gN)(h.WebUserSettings.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [DS] }),
-    Df = (0, S.zZ)(h.WebUserSettings.NOTIFICATIONS_SOUNDS_CATEGORY, {
+    Df = (0, S.gN)(h.WebUserSettings.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [Dh] }),
+    Dp = (0, S.zZ)(h.WebUserSettings.NOTIFICATIONS_SOUNDS_CATEGORY, {
         useTitle: () => V.intl.string(V.t.LweOYy),
-        buildLayout: () => [Du, DE, Dh],
+        buildLayout: () => [Du, DS, Df],
     }),
-    Dp = (0, S.t_)(h.WebUserSettings.NOTIFICATIONS_PANEL, {
+    Db = (0, S.t_)(h.WebUserSettings.NOTIFICATIONS_PANEL, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
         initialize: () => {
             null != PD.A.getAgeGroup() || PD.A.isLoading() || (PD.A.canRefetch() && PP.Ay.initialPageLoad());
         },
-        buildLayout: () => [Dl, Df, PW, PX, PV],
+        buildLayout: () => [Dl, Dp, PW, PX, PV],
     }),
-    Db = (0, S.i4)(h.WebUserSettings.NOTIFICATIONS_SIDEBAR_ITEM, {
+    DT = (0, S.i4)(h.WebUserSettings.NOTIFICATIONS_SIDEBAR_ITEM, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
         icon: PO.BellIcon,
-        buildLayout: () => [Dp],
+        buildLayout: () => [Db],
     }),
-    DT = (0, S.WI)(h.WebUserSettings.USER_SECTION, {
+    Dx = (0, S.WI)(h.WebUserSettings.USER_SECTION, {
         useTitle: () => V.intl.string(V.t.ShSTDe),
         hideTitle: !0,
-        buildLayout: () => [v4, Oc, Pj, Db],
+        buildLayout: () => [v4, Oc, Pj, DT],
     });
-var Dx = n(387758),
-    DI = n(271866),
-    D_ = n(147964),
-    Dy = n(868511);
-let DN = (0, S.zD)(h.WebUserSettings.APPLICATION_TEST_MODE, {
+var DI = n(387758),
+    D_ = n(271866),
+    Dy = n(147964),
+    DN = n(868511);
+let DC = (0, S.zD)(h.WebUserSettings.APPLICATION_TEST_MODE, {
         useTitle: () => V.intl.string(V.t.erOqlh),
         useSubtitle: () => V.intl.string(V.t["52hMnD"]),
         usePredicate: M.Q_.useSetting,
-        useValue: () => (0, x.bG)([D_.A], () => null != D_.A.testModeApplicationId),
+        useValue: () => (0, x.bG)([Dy.A], () => null != Dy.A.testModeApplicationId),
         setValue: (e) => {
-            e ? (0, rr.qf)((e) => (0, b.jsx)(Dy.A, { ...e })) : DI.cL();
+            e ? (0, rr.qf)((e) => (0, b.jsx)(DN.A, { ...e })) : D_.cL();
         },
     }),
-    DC = (0, S.zD)(h.WebUserSettings.DEVELOPER_MODE, {
+    Dv = (0, S.zD)(h.WebUserSettings.DEVELOPER_MODE, {
         useTitle: () => V.intl.string(V.t.ObIb1Q),
         useSubtitle: () => V.intl.format(V.t["CY6q/Q"], { apiDocsUrl: I.X7G.API_DOCS }),
         useValue: M.Q_.useSetting,
         setValue: M.Q_.updateSetting,
         usePredicate: () => dj.p5,
     }),
-    Dv = (0, S.zZ)(h.WebUserSettings.DEVELOPER_CATEGORY, { buildLayout: () => [DC, DN] }),
-    Dj = (0, S.t_)(h.WebUserSettings.DEVELOPER_PANEL, {
-        useTitle: () => V.intl.string(V.t["0BRxRp"]),
-        buildLayout: () => [Dv],
-    }),
-    DO = (0, S.i4)(h.WebUserSettings.DEVELOPER_SIDEBAR_ITEM, {
-        icon: Dx.AngleBracketsIcon,
+    Dj = (0, S.zZ)(h.WebUserSettings.DEVELOPER_CATEGORY, { buildLayout: () => [Dv, DC] }),
+    DO = (0, S.t_)(h.WebUserSettings.DEVELOPER_PANEL, {
         useTitle: () => V.intl.string(V.t["0BRxRp"]),
         buildLayout: () => [Dj],
+    }),
+    DP = (0, S.i4)(h.WebUserSettings.DEVELOPER_SIDEBAR_ITEM, {
+        icon: DI.AngleBracketsIcon,
+        useTitle: () => V.intl.string(V.t["0BRxRp"]),
+        buildLayout: () => [DO],
     });
-var DP = n(70688),
-    DD = n(830215);
-let DR = (0, S.i4)(h.WebUserSettings.LOGOUT_SIDEBAR_ITEM, {
+var DD = n(70688),
+    DR = n(830215);
+let DL = (0, S.i4)(h.WebUserSettings.LOGOUT_SIDEBAR_ITEM, {
         variant: "destructive",
         useTitle: () => V.intl.string(V.t["2jxGer"]),
-        icon: DP.DoorExitIcon,
+        icon: DD.DoorExitIcon,
         onClick: () => {
             (0, sJ.A)({
                 title: V.intl.string(V.t["2jxGer"]),
                 subtitle: V.intl.string(V.t.SUnWBB),
                 confirmText: V.intl.string(V.t["2jxGer"]),
                 onConfirm: () => {
-                    DD.A.logout("settings");
+                    DR.A.logout("settings");
                 },
             });
         },
         buildLayout: () => [],
     }),
-    DL = (0, S.WI)(h.WebUserSettings.UTILITY_SECTION, {
+    DU = (0, S.WI)(h.WebUserSettings.UTILITY_SECTION, {
         useTitle: () => V.intl.string(V.t["2kOEFe"]),
         hideTitle: !0,
-        buildLayout: () => [DO, DR],
+        buildLayout: () => [DP, DL],
     }),
-    DU = (0, S.Hr)({ buildLayout: () => [NM, DT, fB, ce, _d, bl, DL], analyticsKey: "user_settings" });
+    DG = (0, S.Hr)({ buildLayout: () => [NM, Dx, fB, ce, _d, bl, DU], analyticsKey: "user_settings" });
