@@ -69,10 +69,10 @@ n.d(
                     o.Ay.fetchClaimedOutboundPromotionCodes();
                 }, []));
             let h = i.useMemo(() => (0, s.eN)(E), [E]),
-                C = c({ includeClaimedPromotions: !0 }),
-                f = i.useMemo(() => {
+                f = c({ includeClaimedPromotions: !0 }),
+                C = i.useMemo(() => {
                     let e = new Set(
-                        C.map((e) => {
+                        f.map((e) => {
                             let { id: t } = e;
                             return t;
                         }),
@@ -86,11 +86,11 @@ n.d(
                             (0, s.OP)(n)
                         );
                     });
-                }, [C, E]);
+                }, [f, E]);
             return {
                 promotionsLoaded: _ && (!S || null != e),
-                activeOutboundPromotions: C,
-                claimedEndedOutboundPromotions: f,
+                activeOutboundPromotions: f,
+                claimedEndedOutboundPromotions: C,
                 claimedOutboundPromotionCodeMap: h,
             };
         },

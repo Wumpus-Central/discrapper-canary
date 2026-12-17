@@ -9,13 +9,13 @@ t.d(
     {
         K: l,
         R: function (e, n) {
-            let { location: r, contextKey: s, onClose: E, ...c } = e,
-                o = c.items[c.startingIndex ?? 0]?.sourceMetadata?.message;
+            let { location: r, contextKey: s, onClose: c, ...E } = e,
+                o = E.items[E.startingIndex ?? 0]?.sourceMetadata?.message;
             (i.l.markSessionStarted({
                 channelId: o?.channel_id,
-                numMediaItems: c.items.length,
+                numMediaItems: E.items.length,
                 source: r,
-                hasMediaOptions: !c.shouldHideMediaOptions,
+                hasMediaOptions: !E.shouldHideMediaOptions,
             }),
                 (0, _.mM)(
                     async () => {
@@ -220,9 +220,9 @@ t.d(
                         return function (n) {
                             return (0, a.jsx)(e, {
                                 ...n,
-                                ...c,
+                                ...E,
                                 onClose: function () {
-                                    (E?.(), n.onClose());
+                                    (c?.(), n.onClose());
                                 },
                             });
                         };

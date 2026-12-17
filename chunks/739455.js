@@ -12,8 +12,8 @@ var i = n(582128),
     E = n(74399),
     _ = n(652215),
     h = n(746080);
-let C = {};
-function f(e) {
+let f = {};
+function C(e) {
     let t = c.y.getState().editStateIdsForGroup[e],
         n = c.y.getState().listings,
         i = new Set();
@@ -39,7 +39,7 @@ n.d(
     {},
     {
         Fx: function (e) {
-            (C[e] ?? f(e)).forEach((e) => {
+            (f[e] ?? C(e)).forEach((e) => {
                 a.h.dispatch({ type: "CHANNEL_DELETE", channel: e });
             });
         },
@@ -75,8 +75,8 @@ n.d(
             return { templateCategory: r.category, hasChangeFromTemplate: !1 };
         },
         SY: function (e) {
-            let t = f(e);
-            ((C[e] = t),
+            let t = C(e);
+            ((f[e] = t),
                 t.forEach((e) => {
                     let t = e.set("flags", h.lx.IS_ROLE_SUBSCRIPTION_TEMPLATE_PREVIEW_CHANNEL);
                     a.h.dispatch({ type: "CHANNEL_CREATE", channel: t });
