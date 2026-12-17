@@ -3,15 +3,20 @@ var i,
     r = n(852015),
     a = n(144367),
     s = n(428420),
-    l = n(505816);
-class o extends l.G {
+    l = n(505816),
+    o = n(991023),
+    d = n(414525);
+class c extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.ShopGiftIcon", [
             { no: 1, name: "trinket_animation", kind: "scalar", T: 9 },
+            { no: 2, name: "gradient", kind: "message", T: () => d.H },
+            { no: 3, name: "tooltip_text", kind: "scalar", T: 9 },
+            { no: 4, name: "tooltip_text_localized", kind: "message", T: () => o.X },
         ]);
     }
     create(e) {
-        let t = { trinketAnimation: "" };
+        let t = { trinketAnimation: "", tooltipText: "" };
         return (
             globalThis.Object.defineProperty(t, s.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, a.x)(this, t, e),
@@ -23,33 +28,48 @@ class o extends l.G {
             s = e.pos + t;
         for (; e.pos < s;) {
             let [t, i] = e.tag();
-            if (1 === t) a.trinketAnimation = e.string();
-            else {
-                let s = n.readUnknownField;
-                if ("throw" === s)
-                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
-                let l = e.skip(i);
-                !1 !== s && (!0 === s ? r.f$.onRead : s)(this.typeName, a, t, i, l);
+            switch (t) {
+                case 1:
+                    a.trinketAnimation = e.string();
+                    break;
+                case 2:
+                    a.gradient = d.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
+                    break;
+                case 3:
+                    a.tooltipText = e.string();
+                    break;
+                case 4:
+                    a.tooltipTextLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.tooltipTextLocalized);
+                    break;
+                default:
+                    let s = n.readUnknownField;
+                    if ("throw" === s)
+                        throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                    let l = e.skip(i);
+                    !1 !== s && (!0 === s ? r.f$.onRead : s)(this.typeName, a, t, i, l);
             }
         }
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        "" !== e.trinketAnimation && t.tag(1, r.O0.LengthDelimited).string(e.trinketAnimation);
+        ("" !== e.trinketAnimation && t.tag(1, r.O0.LengthDelimited).string(e.trinketAnimation),
+            e.gradient && d.H.internalBinaryWrite(e.gradient, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            "" !== e.tooltipText && t.tag(3, r.O0.LengthDelimited).string(e.tooltipText),
+            e.tooltipTextLocalized &&
+                o.X.internalBinaryWrite(e.tooltipTextLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let d = new o();
-var c = n(991023),
-    u = n(453360);
-class _ extends l.G {
+let u = new c();
+var _ = n(453360);
+class E extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OrbsConfirmationModal", [
-            { no: 1, name: "art", kind: "message", T: () => u.i },
-            { no: 2, name: "header_localized", kind: "message", T: () => c.X },
+            { no: 1, name: "art", kind: "message", T: () => _.i },
+            { no: 2, name: "header_localized", kind: "message", T: () => o.X },
             { no: 3, name: "header", kind: "scalar", T: 9 },
-            { no: 4, name: "subheader_localized", kind: "message", T: () => c.X },
+            { no: 4, name: "subheader_localized", kind: "message", T: () => o.X },
             { no: 5, name: "subheader", kind: "scalar", T: 9 },
         ]);
     }
@@ -68,16 +88,16 @@ class _ extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.art = u.i.internalBinaryRead(e, e.uint32(), n, a.art);
+                    a.art = _.i.internalBinaryRead(e, e.uint32(), n, a.art);
                     break;
                 case 2:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 3:
                     a.header = e.string();
                     break;
                 case 4:
-                    a.subheaderLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.subheaderLocalized);
+                    a.subheaderLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.subheaderLocalized);
                     break;
                 case 5:
                     a.subheader = e.string();
@@ -93,27 +113,27 @@ class _ extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.art && u.i.internalBinaryWrite(e.art, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.art && _.i.internalBinaryWrite(e.art, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(3, r.O0.LengthDelimited).string(e.header),
             e.subheaderLocalized &&
-                c.X.internalBinaryWrite(e.subheaderLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.subheaderLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.subheader && t.tag(5, r.O0.LengthDelimited).string(e.subheader));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let E = new _();
-var A = n(330287);
-class f extends l.G {
+let A = new E();
+var f = n(330287);
+class h extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.NitroHomeSectionHeader", [
-            { no: 1, name: "header_localized", kind: "message", T: () => c.X },
+            { no: 1, name: "header_localized", kind: "message", T: () => o.X },
             { no: 2, name: "header", kind: "scalar", T: 9 },
-            { no: 3, name: "subheader_localized", kind: "message", T: () => c.X },
+            { no: 3, name: "subheader_localized", kind: "message", T: () => o.X },
             { no: 4, name: "subheader", kind: "scalar", T: 9 },
-            { no: 5, name: "help_article", kind: "message", T: () => A.O },
+            { no: 5, name: "help_article", kind: "message", T: () => f.O },
         ]);
     }
     create(e) {
@@ -131,19 +151,19 @@ class f extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 2:
                     a.header = e.string();
                     break;
                 case 3:
-                    a.subheaderLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.subheaderLocalized);
+                    a.subheaderLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.subheaderLocalized);
                     break;
                 case 4:
                     a.subheader = e.string();
                     break;
                 case 5:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -157,28 +177,28 @@ class f extends l.G {
     }
     internalBinaryWrite(e, t, n) {
         (e.headerLocalized &&
-            c.X.internalBinaryWrite(e.headerLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            o.X.internalBinaryWrite(e.headerLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(2, r.O0.LengthDelimited).string(e.header),
             e.subheaderLocalized &&
-                c.X.internalBinaryWrite(e.subheaderLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.subheaderLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.subheader && t.tag(4, r.O0.LengthDelimited).string(e.subheader),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let h = new f();
-var I = n(613054),
-    p = n(547692),
-    m = n(308588);
-class g extends l.G {
+let I = new h();
+var p = n(613054),
+    m = n(547692),
+    g = n(308588);
+class T extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GameExitPanel", [
             { no: 6, name: "trigger_application_id", kind: "scalar", T: 9 },
-            { no: 2, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 2, name: "body_localized", kind: "message", T: () => o.X },
             { no: 3, name: "body", kind: "scalar", T: 9 },
-            { no: 4, name: "cta", kind: "message", T: () => m.$J },
-            { no: 5, name: "image", kind: "message", T: () => u.i },
+            { no: 4, name: "cta", kind: "message", T: () => g.$J },
+            { no: 5, name: "image", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -199,16 +219,16 @@ class g extends l.G {
                     a.triggerApplicationId = e.string();
                     break;
                 case 2:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 3:
                     a.body = e.string();
                     break;
                 case 4:
-                    a.cta = m.$J.internalBinaryRead(e, e.uint32(), n, a.cta);
+                    a.cta = g.$J.internalBinaryRead(e, e.uint32(), n, a.cta);
                     break;
                 case 5:
-                    a.image = u.i.internalBinaryRead(e, e.uint32(), n, a.image);
+                    a.image = _.i.internalBinaryRead(e, e.uint32(), n, a.image);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -223,22 +243,22 @@ class g extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.triggerApplicationId && t.tag(6, r.O0.LengthDelimited).string(e.triggerApplicationId),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.body && t.tag(3, r.O0.LengthDelimited).string(e.body),
-            e.cta && m.$J.internalBinaryWrite(e.cta, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
-            e.image && u.i.internalBinaryWrite(e.image, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
+            e.cta && g.$J.internalBinaryWrite(e.cta, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.image && _.i.internalBinaryWrite(e.image, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let T = new g();
-class S extends l.G {
+let S = new T();
+class N extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.CollectionPageMarketingBlock", [
-            { no: 1, name: "title_localized", kind: "message", T: () => c.X },
+            { no: 1, name: "title_localized", kind: "message", T: () => o.X },
             { no: 2, name: "title", kind: "scalar", T: 9 },
-            { no: 3, name: "art", kind: "message", T: () => u.i },
-            { no: 4, name: "button", kind: "message", T: () => m.$J },
+            { no: 3, name: "art", kind: "message", T: () => _.i },
+            { no: 4, name: "button", kind: "message", T: () => g.$J },
         ]);
     }
     create(e) {
@@ -256,16 +276,16 @@ class S extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.titleLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.titleLocalized);
+                    a.titleLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.titleLocalized);
                     break;
                 case 2:
                     a.title = e.string();
                     break;
                 case 3:
-                    a.art = u.i.internalBinaryRead(e, e.uint32(), n, a.art);
+                    a.art = _.i.internalBinaryRead(e, e.uint32(), n, a.art);
                     break;
                 case 4:
-                    a.button = m.$J.internalBinaryRead(e, e.uint32(), n, a.button);
+                    a.button = g.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -278,21 +298,21 @@ class S extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.titleLocalized && c.X.internalBinaryWrite(e.titleLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.titleLocalized && o.X.internalBinaryWrite(e.titleLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.title && t.tag(2, r.O0.LengthDelimited).string(e.title),
-            e.art && u.i.internalBinaryWrite(e.art, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.button && m.$J.internalBinaryWrite(e.button, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
+            e.art && _.i.internalBinaryWrite(e.art, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.button && g.$J.internalBinaryWrite(e.button, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let N = new S();
-var C = n(24197),
-    O = n(174929);
-class R extends l.G {
+let C = new N();
+var O = n(24197),
+    R = n(174929);
+class y extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OutboundPromotionClaimModalCard", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -308,7 +328,7 @@ class R extends l.G {
             s = e.pos + t;
         for (; e.pos < s;) {
             let [t, i] = e.tag();
-            if (1 === t) a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+            if (1 === t) a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
             else {
                 let s = n.readUnknownField;
                 if ("throw" === s)
@@ -320,16 +340,16 @@ class R extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
+        e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let y = new R();
-class L extends l.G {
+let L = new y();
+class b extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.OutboundPromotionPopover", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -345,7 +365,7 @@ class L extends l.G {
             s = e.pos + t;
         for (; e.pos < s;) {
             let [t, i] = e.tag();
-            if (1 === t) a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+            if (1 === t) a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
             else {
                 let s = n.readUnknownField;
                 if ("throw" === s)
@@ -357,16 +377,16 @@ class L extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
+        e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let b = new L();
-class D extends l.G {
+let D = new b();
+class v extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.MarketingPageBentoBox", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -382,7 +402,7 @@ class D extends l.G {
             s = e.pos + t;
         for (; e.pos < s;) {
             let [t, i] = e.tag();
-            if (1 === t) a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+            if (1 === t) a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
             else {
                 let s = n.readUnknownField;
                 if ("throw" === s)
@@ -394,16 +414,16 @@ class D extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
+        e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let v = new D();
-class P extends l.G {
+let P = new v();
+class M extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PremiumHomePerkCard", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -419,7 +439,7 @@ class P extends l.G {
             s = e.pos + t;
         for (; e.pos < s;) {
             let [t, i] = e.tag();
-            if (1 === t) a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+            if (1 === t) a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
             else {
                 let s = n.readUnknownField;
                 if ("throw" === s)
@@ -431,26 +451,26 @@ class P extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
+        e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let M = new P();
-class U extends l.G {
+let U = new M();
+class w extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.ShopTabTooltip", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "body", kind: "scalar", T: 9 },
-            { no: 3, name: "asset", kind: "message", T: () => u.i },
-            { no: 4, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 5, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 3, name: "asset", kind: "message", T: () => _.i },
+            { no: 4, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 5, name: "body_localized", kind: "message", T: () => o.X },
             { no: 6, name: "badge_text", kind: "scalar", T: 9 },
-            { no: 7, name: "badge_text_localized", kind: "message", T: () => c.X },
+            { no: 7, name: "badge_text_localized", kind: "message", T: () => o.X },
             { no: 8, name: "badge_icon", kind: "scalar", T: 9 },
             { no: 9, name: "badge_countdown_ends_at", kind: "scalar", T: 9 },
             { no: 10, name: "show_hover_gradient", kind: "scalar", T: 8 },
-            { no: 11, name: "hover_background", kind: "message", T: () => u.i },
+            { no: 11, name: "hover_background", kind: "message", T: () => _.i },
         ]);
     }
     create(e) {
@@ -474,19 +494,19 @@ class U extends l.G {
                     a.body = e.string();
                     break;
                 case 3:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 4:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 5:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 6:
                     a.badgeText = e.string();
                     break;
                 case 7:
-                    a.badgeTextLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.badgeTextLocalized);
+                    a.badgeTextLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.badgeTextLocalized);
                     break;
                 case 8:
                     a.badgeIcon = e.string();
@@ -498,7 +518,7 @@ class U extends l.G {
                     a.showHoverGradient = e.bool();
                     break;
                 case 11:
-                    a.hoverBackground = u.i.internalBinaryRead(e, e.uint32(), n, a.hoverBackground);
+                    a.hoverBackground = _.i.internalBinaryRead(e, e.uint32(), n, a.hoverBackground);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -513,31 +533,31 @@ class U extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.header && t.tag(1, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(2, r.O0.LengthDelimited).string(e.body),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.asset && _.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.badgeText && t.tag(6, r.O0.LengthDelimited).string(e.badgeText),
             e.badgeTextLocalized &&
-                c.X.internalBinaryWrite(e.badgeTextLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.badgeTextLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.badgeIcon && t.tag(8, r.O0.LengthDelimited).string(e.badgeIcon),
             "" !== e.badgeCountdownEndsAt && t.tag(9, r.O0.LengthDelimited).string(e.badgeCountdownEndsAt),
             !1 !== e.showHoverGradient && t.tag(10, r.O0.Varint).bool(e.showHoverGradient),
             e.hoverBackground &&
-                u.i.internalBinaryWrite(e.hoverBackground, t.tag(11, r.O0.LengthDelimited).fork(), n).join());
+                _.i.internalBinaryWrite(e.hoverBackground, t.tag(11, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let w = new U();
-class G extends l.G {
+let G = new w();
+class x extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GuildBoostTabBanner", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
-            { no: 2, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 3, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 4, name: "help_article", kind: "message", T: () => A.O },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
+            { no: 2, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 3, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 4, name: "help_article", kind: "message", T: () => f.O },
             { no: 5, name: "header", kind: "scalar", T: 9 },
             { no: 6, name: "body", kind: "scalar", T: 9 },
         ]);
@@ -557,16 +577,16 @@ class G extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 3:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 4:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 5:
                     a.header = e.string();
@@ -585,26 +605,26 @@ class G extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(5, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(6, r.O0.LengthDelimited).string(e.body));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let x = new G();
-class k extends l.G {
+let k = new x();
+class F extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GuildBoostMarketingPageBanner", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
-            { no: 2, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 3, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 4, name: "help_article", kind: "message", T: () => A.O },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
+            { no: 2, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 3, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 4, name: "help_article", kind: "message", T: () => f.O },
             { no: 5, name: "header", kind: "scalar", T: 9 },
             { no: 6, name: "body", kind: "scalar", T: 9 },
         ]);
@@ -624,16 +644,16 @@ class k extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 3:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 4:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 5:
                     a.header = e.string();
@@ -652,26 +672,26 @@ class k extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(5, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(6, r.O0.LengthDelimited).string(e.body));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let F = new k();
-class B extends l.G {
+let B = new F();
+class V extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GuildBoostCheckoutBanner", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
-            { no: 2, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 3, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 4, name: "help_article", kind: "message", T: () => A.O },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
+            { no: 2, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 3, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 4, name: "help_article", kind: "message", T: () => f.O },
             { no: 5, name: "header", kind: "scalar", T: 9 },
             { no: 6, name: "body", kind: "scalar", T: 9 },
         ]);
@@ -691,16 +711,16 @@ class B extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 3:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 4:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 5:
                     a.header = e.string();
@@ -719,27 +739,27 @@ class B extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(5, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(6, r.O0.LengthDelimited).string(e.body));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let V = new B();
-class H extends l.G {
+let H = new V();
+class j extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GuildHeaderCoachmark", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
-            { no: 2, name: "button", kind: "message", T: () => m.$J },
-            { no: 3, name: "help_article", kind: "message", T: () => A.O },
-            { no: 4, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 5, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
+            { no: 2, name: "button", kind: "message", T: () => g.$J },
+            { no: 3, name: "help_article", kind: "message", T: () => f.O },
+            { no: 4, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 5, name: "body_localized", kind: "message", T: () => o.X },
             { no: 6, name: "header", kind: "scalar", T: 9 },
             { no: 7, name: "body", kind: "scalar", T: 9 },
         ]);
@@ -759,19 +779,19 @@ class H extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
-                    a.button = m.$J.internalBinaryRead(e, e.uint32(), n, a.button);
+                    a.button = g.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
                 case 3:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 4:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 5:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 6:
                     a.header = e.string();
@@ -790,22 +810,22 @@ class H extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
-            e.button && m.$J.internalBinaryWrite(e.button, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            e.button && g.$J.internalBinaryWrite(e.button, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.header && t.tag(6, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(7, r.O0.LengthDelimited).string(e.body));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let j = new H();
+let W = new j();
 n(321073);
-class W extends l.G {
+class Y extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PaletteColor", [
             { no: 1, name: "palette_color", kind: "scalar", T: 9 },
@@ -849,14 +869,14 @@ class W extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let Y = new W();
-class K extends l.G {
+let K = new Y();
+class $ extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.ThemedPaletteColor", [
-            { no: 1, name: "light", kind: "message", T: () => Y },
-            { no: 2, name: "ash", kind: "message", T: () => Y },
-            { no: 3, name: "dark", kind: "message", T: () => Y },
-            { no: 4, name: "onyx", kind: "message", T: () => Y },
+            { no: 1, name: "light", kind: "message", T: () => K },
+            { no: 2, name: "ash", kind: "message", T: () => K },
+            { no: 3, name: "dark", kind: "message", T: () => K },
+            { no: 4, name: "onyx", kind: "message", T: () => K },
         ]);
     }
     create(e) {
@@ -874,16 +894,16 @@ class K extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.light = Y.internalBinaryRead(e, e.uint32(), n, a.light);
+                    a.light = K.internalBinaryRead(e, e.uint32(), n, a.light);
                     break;
                 case 2:
-                    a.ash = Y.internalBinaryRead(e, e.uint32(), n, a.ash);
+                    a.ash = K.internalBinaryRead(e, e.uint32(), n, a.ash);
                     break;
                 case 3:
-                    a.dark = Y.internalBinaryRead(e, e.uint32(), n, a.dark);
+                    a.dark = K.internalBinaryRead(e, e.uint32(), n, a.dark);
                     break;
                 case 4:
-                    a.onyx = Y.internalBinaryRead(e, e.uint32(), n, a.onyx);
+                    a.onyx = K.internalBinaryRead(e, e.uint32(), n, a.onyx);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -896,21 +916,21 @@ class K extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.light && Y.internalBinaryWrite(e.light, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
-            e.ash && Y.internalBinaryWrite(e.ash, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
-            e.dark && Y.internalBinaryWrite(e.dark, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.onyx && Y.internalBinaryWrite(e.onyx, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
+        (e.light && K.internalBinaryWrite(e.light, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            e.ash && K.internalBinaryWrite(e.ash, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.dark && K.internalBinaryWrite(e.dark, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.onyx && K.internalBinaryWrite(e.onyx, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let $ = new K();
-class z extends l.G {
+let z = new $();
+class X extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.TabGradientColors", [
-            { no: 1, name: "center", kind: "message", T: () => $ },
-            { no: 2, name: "inner_ring", kind: "message", T: () => $ },
-            { no: 3, name: "outer_ring", kind: "message", T: () => $ },
+            { no: 1, name: "center", kind: "message", T: () => z },
+            { no: 2, name: "inner_ring", kind: "message", T: () => z },
+            { no: 3, name: "outer_ring", kind: "message", T: () => z },
         ]);
     }
     create(e) {
@@ -928,13 +948,13 @@ class z extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.center = $.internalBinaryRead(e, e.uint32(), n, a.center);
+                    a.center = z.internalBinaryRead(e, e.uint32(), n, a.center);
                     break;
                 case 2:
-                    a.innerRing = $.internalBinaryRead(e, e.uint32(), n, a.innerRing);
+                    a.innerRing = z.internalBinaryRead(e, e.uint32(), n, a.innerRing);
                     break;
                 case 3:
-                    a.outerRing = $.internalBinaryRead(e, e.uint32(), n, a.outerRing);
+                    a.outerRing = z.internalBinaryRead(e, e.uint32(), n, a.outerRing);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -947,33 +967,29 @@ class z extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.center && $.internalBinaryWrite(e.center, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
-            e.innerRing && $.internalBinaryWrite(e.innerRing, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
-            e.outerRing && $.internalBinaryWrite(e.outerRing, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
+        (e.center && z.internalBinaryWrite(e.center, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            e.innerRing && z.internalBinaryWrite(e.innerRing, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.outerRing && z.internalBinaryWrite(e.outerRing, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let X = new z();
-var q = n(414525),
-    Q =
-        (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (i[(i.FIRST = 1)] = "FIRST"),
-        (i[(i.SECOND = 2)] = "SECOND"),
-        i);
+let q = new X();
+var Q =
+    (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"), (i[(i.FIRST = 1)] = "FIRST"), (i[(i.SECOND = 2)] = "SECOND"), i);
 class J extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.AdminEditorTestComponent", [
             { no: 1, name: "deprecated_field", kind: "scalar", T: 9 },
-            { no: 2, name: "localized_text_field", kind: "message", T: () => c.X },
+            { no: 2, name: "localized_text_field", kind: "message", T: () => o.X },
             { no: 3, name: "plain_text_field", kind: "scalar", T: 9 },
-            { no: 4, name: "textarea_field", kind: "message", T: () => c.X },
+            { no: 4, name: "textarea_field", kind: "message", T: () => o.X },
             { no: 5, name: "checkbox_field", kind: "scalar", T: 8 },
             { no: 6, name: "asset_field", kind: "scalar", T: 9 },
-            { no: 7, name: "themed_asset_field", kind: "message", T: () => u.i },
-            { no: 8, name: "help_article_field", kind: "message", T: () => A.O },
-            { no: 9, name: "cta_field", kind: "message", T: () => m.$J },
-            { no: 10, name: "gradient_field", kind: "message", T: () => q.H },
+            { no: 7, name: "themed_asset_field", kind: "message", T: () => _.i },
+            { no: 8, name: "help_article_field", kind: "message", T: () => f.O },
+            { no: 9, name: "cta_field", kind: "message", T: () => g.$J },
+            { no: 10, name: "gradient_field", kind: "message", T: () => d.H },
             {
                 no: 11,
                 name: "select_field",
@@ -996,9 +1012,9 @@ class J extends l.G {
                 ],
             },
             { no: 13, name: "list_field", kind: "message", repeat: 1, T: () => et },
-            { no: 14, name: "tab_gradient_colors_field", kind: "message", T: () => X },
+            { no: 14, name: "tab_gradient_colors_field", kind: "message", T: () => q },
             { no: 15, name: "shown_when_checkbox_field", kind: "scalar", T: 8 },
-            { no: 16, name: "shown_when_field", kind: "message", T: () => X },
+            { no: 16, name: "shown_when_field", kind: "message", T: () => q },
         ]);
     }
     create(e) {
@@ -1028,13 +1044,13 @@ class J extends l.G {
                     a.deprecatedField = e.string();
                     break;
                 case 2:
-                    a.localizedTextField = c.X.internalBinaryRead(e, e.uint32(), n, a.localizedTextField);
+                    a.localizedTextField = o.X.internalBinaryRead(e, e.uint32(), n, a.localizedTextField);
                     break;
                 case 3:
                     a.plainTextField = e.string();
                     break;
                 case 4:
-                    a.textareaField = c.X.internalBinaryRead(e, e.uint32(), n, a.textareaField);
+                    a.textareaField = o.X.internalBinaryRead(e, e.uint32(), n, a.textareaField);
                     break;
                 case 5:
                     a.checkboxField = e.bool();
@@ -1043,16 +1059,16 @@ class J extends l.G {
                     a.assetField = e.string();
                     break;
                 case 7:
-                    a.themedAssetField = u.i.internalBinaryRead(e, e.uint32(), n, a.themedAssetField);
+                    a.themedAssetField = _.i.internalBinaryRead(e, e.uint32(), n, a.themedAssetField);
                     break;
                 case 8:
-                    a.helpArticleField = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticleField);
+                    a.helpArticleField = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticleField);
                     break;
                 case 9:
-                    a.ctaField = m.$J.internalBinaryRead(e, e.uint32(), n, a.ctaField);
+                    a.ctaField = g.$J.internalBinaryRead(e, e.uint32(), n, a.ctaField);
                     break;
                 case 10:
-                    a.gradientField = q.H.internalBinaryRead(e, e.uint32(), n, a.gradientField);
+                    a.gradientField = d.H.internalBinaryRead(e, e.uint32(), n, a.gradientField);
                     break;
                 case 11:
                     a.selectField = e.int32();
@@ -1066,13 +1082,13 @@ class J extends l.G {
                     a.listField.push(et.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 14:
-                    a.tabGradientColorsField = X.internalBinaryRead(e, e.uint32(), n, a.tabGradientColorsField);
+                    a.tabGradientColorsField = q.internalBinaryRead(e, e.uint32(), n, a.tabGradientColorsField);
                     break;
                 case 15:
                     a.shownWhenCheckboxField = e.bool();
                     break;
                 case 16:
-                    a.shownWhenField = X.internalBinaryRead(e, e.uint32(), n, a.shownWhenField);
+                    a.shownWhenField = q.internalBinaryRead(e, e.uint32(), n, a.shownWhenField);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1088,19 +1104,19 @@ class J extends l.G {
         if (
             ("" !== e.deprecatedField && t.tag(1, r.O0.LengthDelimited).string(e.deprecatedField),
             e.localizedTextField &&
-                c.X.internalBinaryWrite(e.localizedTextField, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.localizedTextField, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.plainTextField && t.tag(3, r.O0.LengthDelimited).string(e.plainTextField),
             e.textareaField &&
-                c.X.internalBinaryWrite(e.textareaField, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.textareaField, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.checkboxField && t.tag(5, r.O0.Varint).bool(e.checkboxField),
             "" !== e.assetField && t.tag(6, r.O0.LengthDelimited).string(e.assetField),
             e.themedAssetField &&
-                u.i.internalBinaryWrite(e.themedAssetField, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                _.i.internalBinaryWrite(e.themedAssetField, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.helpArticleField &&
-                A.O.internalBinaryWrite(e.helpArticleField, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
-            e.ctaField && m.$J.internalBinaryWrite(e.ctaField, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
+                f.O.internalBinaryWrite(e.helpArticleField, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
+            e.ctaField && g.$J.internalBinaryWrite(e.ctaField, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
             e.gradientField &&
-                q.H.internalBinaryWrite(e.gradientField, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
+                d.H.internalBinaryWrite(e.gradientField, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
             0 !== e.selectField && t.tag(11, r.O0.Varint).int32(e.selectField),
             e.multiSelectField.length)
         ) {
@@ -1111,10 +1127,10 @@ class J extends l.G {
         for (let i = 0; i < e.listField.length; i++)
             et.internalBinaryWrite(e.listField[i], t.tag(13, r.O0.LengthDelimited).fork(), n).join();
         (e.tabGradientColorsField &&
-            X.internalBinaryWrite(e.tabGradientColorsField, t.tag(14, r.O0.LengthDelimited).fork(), n).join(),
+            q.internalBinaryWrite(e.tabGradientColorsField, t.tag(14, r.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.shownWhenCheckboxField && t.tag(15, r.O0.Varint).bool(e.shownWhenCheckboxField),
             e.shownWhenField &&
-                X.internalBinaryWrite(e.shownWhenField, t.tag(16, r.O0.LengthDelimited).fork(), n).join());
+                q.internalBinaryWrite(e.shownWhenField, t.tag(16, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1123,8 +1139,8 @@ let Z = new J();
 class ee extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.AdminEditorTestListItem", [
-            { no: 1, name: "text_localized", kind: "message", T: () => c.X },
-            { no: 2, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "text_localized", kind: "message", T: () => o.X },
+            { no: 2, name: "asset", kind: "message", T: () => _.i },
             { no: 3, name: "text", kind: "scalar", T: 9 },
         ]);
     }
@@ -1143,10 +1159,10 @@ class ee extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.textLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.textLocalized);
+                    a.textLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.textLocalized);
                     break;
                 case 2:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 3:
                     a.text = e.string();
@@ -1162,8 +1178,8 @@ class ee extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.textLocalized && c.X.internalBinaryWrite(e.textLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+        (e.textLocalized && o.X.internalBinaryWrite(e.textLocalized, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+            e.asset && _.i.internalBinaryWrite(e.asset, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.text && t.tag(3, r.O0.LengthDelimited).string(e.text));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
@@ -1180,19 +1196,19 @@ class ei extends l.G {
                 no: 3,
                 name: "cta_action",
                 kind: "enum",
-                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", m.dz, "BUTTON_ACTION_"],
+                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", g.dz, "BUTTON_ACTION_"],
             },
             { no: 4, name: "deeplink_section", kind: "scalar", T: 9 },
-            { no: 5, name: "help_article", kind: "message", T: () => A.O },
-            { no: 6, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 7, name: "cta_label_localized", kind: "message", T: () => c.X },
+            { no: 5, name: "help_article", kind: "message", T: () => f.O },
+            { no: 6, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 7, name: "cta_label_localized", kind: "message", T: () => o.X },
             { no: 8, name: "navigable_storefront_application_id", kind: "message", T: () => en.ol },
             { no: 9, name: "shop_collection_id", kind: "message", T: () => en.ol },
             {
                 no: 10,
                 name: "gift_modal_destination",
                 kind: "enum",
-                T: () => ["discord_protos.premium_marketing.v1.GiftModalDestination", m.We, "GIFT_MODAL_DESTINATION_"],
+                T: () => ["discord_protos.premium_marketing.v1.GiftModalDestination", g.We, "GIFT_MODAL_DESTINATION_"],
             },
         ]);
     }
@@ -1223,13 +1239,13 @@ class ei extends l.G {
                     a.deeplinkSection = e.string();
                     break;
                 case 5:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 6:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 7:
-                    a.ctaLabelLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.ctaLabelLocalized);
+                    a.ctaLabelLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.ctaLabelLocalized);
                     break;
                 case 8:
                     a.navigableStorefrontApplicationId = en.ol.internalBinaryRead(
@@ -1260,11 +1276,11 @@ class ei extends l.G {
             "" !== e.ctaLabel && t.tag(2, r.O0.LengthDelimited).string(e.ctaLabel),
             0 !== e.ctaAction && t.tag(3, r.O0.Varint).int32(e.ctaAction),
             "" !== e.deeplinkSection && t.tag(4, r.O0.LengthDelimited).string(e.deeplinkSection),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.ctaLabelLocalized &&
-                c.X.internalBinaryWrite(e.ctaLabelLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.ctaLabelLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.navigableStorefrontApplicationId &&
                 en.ol
                     .internalBinaryWrite(e.navigableStorefrontApplicationId, t.tag(8, r.O0.LengthDelimited).fork(), n)
@@ -1281,10 +1297,10 @@ var ea = n(520361);
 class es extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PlanSelectCardBanner", [
-            { no: 1, name: "asset", kind: "message", T: () => u.i },
+            { no: 1, name: "asset", kind: "message", T: () => _.i },
             { no: 2, name: "body", kind: "scalar", T: 9 },
-            { no: 3, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 4, name: "help_article", kind: "message", T: () => A.O },
+            { no: 3, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 4, name: "help_article", kind: "message", T: () => f.O },
         ]);
     }
     create(e) {
@@ -1302,16 +1318,16 @@ class es extends l.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
                     a.body = e.string();
                     break;
                 case 3:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 4:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1324,11 +1340,11 @@ class es extends l.G {
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && _.i.internalBinaryWrite(e.asset, t.tag(1, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.body && t.tag(2, r.O0.LengthDelimited).string(e.body),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(4, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1343,19 +1359,19 @@ class eo extends l.G {
                 no: 3,
                 name: "cta_action",
                 kind: "enum",
-                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", m.dz, "BUTTON_ACTION_"],
+                T: () => ["discord_protos.premium_marketing.v1.ButtonAction", g.dz, "BUTTON_ACTION_"],
             },
             { no: 4, name: "deeplink_section", kind: "scalar", T: 9 },
-            { no: 5, name: "help_article", kind: "message", T: () => A.O },
-            { no: 6, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 7, name: "cta_label_localized", kind: "message", T: () => c.X },
+            { no: 5, name: "help_article", kind: "message", T: () => f.O },
+            { no: 6, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 7, name: "cta_label_localized", kind: "message", T: () => o.X },
             { no: 8, name: "navigable_storefront_application_id", kind: "message", T: () => en.ol },
             { no: 9, name: "shop_collection_id", kind: "message", T: () => en.ol },
             {
                 no: 10,
                 name: "gift_modal_destination",
                 kind: "enum",
-                T: () => ["discord_protos.premium_marketing.v1.GiftModalDestination", m.We, "GIFT_MODAL_DESTINATION_"],
+                T: () => ["discord_protos.premium_marketing.v1.GiftModalDestination", g.We, "GIFT_MODAL_DESTINATION_"],
             },
         ]);
     }
@@ -1386,13 +1402,13 @@ class eo extends l.G {
                     a.deeplinkSection = e.string();
                     break;
                 case 5:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 6:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 7:
-                    a.ctaLabelLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.ctaLabelLocalized);
+                    a.ctaLabelLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.ctaLabelLocalized);
                     break;
                 case 8:
                     a.navigableStorefrontApplicationId = en.ol.internalBinaryRead(
@@ -1423,11 +1439,11 @@ class eo extends l.G {
             "" !== e.ctaLabel && t.tag(2, r.O0.LengthDelimited).string(e.ctaLabel),
             0 !== e.ctaAction && t.tag(3, r.O0.Varint).int32(e.ctaAction),
             "" !== e.deeplinkSection && t.tag(4, r.O0.LengthDelimited).string(e.deeplinkSection),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.ctaLabelLocalized &&
-                c.X.internalBinaryWrite(e.ctaLabelLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.ctaLabelLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.navigableStorefrontApplicationId &&
                 en.ol
                     .internalBinaryWrite(e.navigableStorefrontApplicationId, t.tag(8, r.O0.LengthDelimited).fork(), n)
@@ -1445,12 +1461,12 @@ class ec extends l.G {
         super("discord_protos.premium_marketing.v1.PremiumTabPopover", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "body", kind: "scalar", T: 9 },
-            { no: 3, name: "asset", kind: "message", T: () => u.i },
-            { no: 4, name: "button", kind: "message", T: () => m.$J },
+            { no: 3, name: "asset", kind: "message", T: () => _.i },
+            { no: 4, name: "button", kind: "message", T: () => g.$J },
             { no: 5, name: "help_article_id", kind: "scalar", T: 9 },
-            { no: 6, name: "help_article", kind: "message", T: () => A.O },
-            { no: 7, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 8, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 6, name: "help_article", kind: "message", T: () => f.O },
+            { no: 7, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 8, name: "body_localized", kind: "message", T: () => o.X },
         ]);
     }
     create(e) {
@@ -1474,22 +1490,22 @@ class ec extends l.G {
                     a.body = e.string();
                     break;
                 case 3:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 4:
-                    a.button = m.$J.internalBinaryRead(e, e.uint32(), n, a.button);
+                    a.button = g.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
                 case 5:
                     a.helpArticleId = e.string();
                     break;
                 case 6:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 7:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 8:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1504,14 +1520,14 @@ class ec extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.header && t.tag(1, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(2, r.O0.LengthDelimited).string(e.body),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
-            e.button && m.$J.internalBinaryWrite(e.button, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.asset && _.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.button && g.$J.internalBinaryWrite(e.button, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.helpArticleId && t.tag(5, r.O0.LengthDelimited).string(e.helpArticleId),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1522,9 +1538,9 @@ class e_ extends l.G {
         super("discord_protos.premium_marketing.v1.PremiumTabTooltip", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "body", kind: "scalar", T: 9 },
-            { no: 3, name: "asset", kind: "message", T: () => u.i },
-            { no: 4, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 5, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 3, name: "asset", kind: "message", T: () => _.i },
+            { no: 4, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 5, name: "body_localized", kind: "message", T: () => o.X },
         ]);
     }
     create(e) {
@@ -1548,13 +1564,13 @@ class e_ extends l.G {
                     a.body = e.string();
                     break;
                 case 3:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 4:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 5:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1569,11 +1585,11 @@ class e_ extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.header && t.tag(1, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(2, r.O0.LengthDelimited).string(e.body),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
+            e.asset && _.i.internalBinaryWrite(e.asset, t.tag(3, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1585,10 +1601,10 @@ class eA extends l.G {
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "body", kind: "scalar", T: 9 },
             { no: 3, name: "asset_url", kind: "scalar", T: 9 },
-            { no: 4, name: "asset", kind: "message", T: () => u.i },
-            { no: 5, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 6, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 7, name: "help_article", kind: "message", T: () => A.O },
+            { no: 4, name: "asset", kind: "message", T: () => _.i },
+            { no: 5, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 6, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 7, name: "help_article", kind: "message", T: () => f.O },
         ]);
     }
     create(e) {
@@ -1615,16 +1631,16 @@ class eA extends l.G {
                     a.assetUrl = e.string();
                     break;
                 case 4:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = _.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 5:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 6:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 7:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1640,12 +1656,12 @@ class eA extends l.G {
         ("" !== e.header && t.tag(1, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(2, r.O0.LengthDelimited).string(e.body),
             "" !== e.assetUrl && t.tag(3, r.O0.LengthDelimited).string(e.assetUrl),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.asset && _.i.internalBinaryWrite(e.asset, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(7, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(7, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1655,8 +1671,8 @@ class eh extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.GiftReminderNagbar", [
             { no: 1, name: "body", kind: "scalar", T: 9 },
-            { no: 2, name: "body_localized", kind: "message", T: () => c.X },
-            { no: 3, name: "help_article", kind: "message", T: () => A.O },
+            { no: 2, name: "body_localized", kind: "message", T: () => o.X },
+            { no: 3, name: "help_article", kind: "message", T: () => f.O },
         ]);
     }
     create(e) {
@@ -1677,10 +1693,10 @@ class eh extends l.G {
                     a.body = e.string();
                     break;
                 case 2:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 case 3:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1695,8 +1711,8 @@ class eh extends l.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.body && t.tag(1, r.O0.LengthDelimited).string(e.body),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(2, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(3, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1712,7 +1728,7 @@ class eS extends l.G {
             { no: 1, name: "box_animation_url", kind: "scalar", T: 9 },
             { no: 2, name: "trinket_animation_url", kind: "scalar", T: 9 },
             { no: 3, name: "trinket_glow_animation_url", kind: "scalar", T: 9 },
-            { no: 4, name: "gradient", kind: "message", T: () => q.H },
+            { no: 4, name: "gradient", kind: "message", T: () => d.H },
             { no: 5, name: "trinket_rive_animation_url", kind: "scalar", T: 9 },
         ]);
     }
@@ -1745,7 +1761,7 @@ class eS extends l.G {
                     a.trinketGlowAnimationUrl = e.string();
                     break;
                 case 4:
-                    a.gradient = q.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
+                    a.gradient = d.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
                     break;
                 case 5:
                     a.trinketRiveAnimationUrl = e.string();
@@ -1764,7 +1780,7 @@ class eS extends l.G {
         ("" !== e.boxAnimationUrl && t.tag(1, r.O0.LengthDelimited).string(e.boxAnimationUrl),
             "" !== e.trinketAnimationUrl && t.tag(2, r.O0.LengthDelimited).string(e.trinketAnimationUrl),
             "" !== e.trinketGlowAnimationUrl && t.tag(3, r.O0.LengthDelimited).string(e.trinketGlowAnimationUrl),
-            e.gradient && q.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.gradient && d.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.trinketRiveAnimationUrl && t.tag(5, r.O0.LengthDelimited).string(e.trinketRiveAnimationUrl));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
@@ -1779,16 +1795,16 @@ class eO extends l.G {
             { no: 2, name: "header", kind: "scalar", T: 9 },
             { no: 3, name: "body", kind: "scalar", T: 9 },
             { no: 4, name: "help_article_id", kind: "scalar", T: 9 },
-            { no: 5, name: "button", kind: "message", T: () => m.$J },
+            { no: 5, name: "button", kind: "message", T: () => g.$J },
             {
                 no: 6,
                 name: "dismissible_content",
                 kind: "enum",
                 T: () => ["discord_protos.discord_users.v1.DismissibleContent", eC.M],
             },
-            { no: 7, name: "help_article", kind: "message", T: () => A.O },
-            { no: 8, name: "header_localized", kind: "message", T: () => c.X },
-            { no: 9, name: "body_localized", kind: "message", T: () => c.X },
+            { no: 7, name: "help_article", kind: "message", T: () => f.O },
+            { no: 8, name: "header_localized", kind: "message", T: () => o.X },
+            { no: 9, name: "body_localized", kind: "message", T: () => o.X },
         ]);
     }
     create(e) {
@@ -1818,19 +1834,19 @@ class eO extends l.G {
                     a.helpArticleId = e.string();
                     break;
                 case 5:
-                    a.button = m.$J.internalBinaryRead(e, e.uint32(), n, a.button);
+                    a.button = g.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
                 case 6:
                     a.dismissibleContent = e.int32();
                     break;
                 case 7:
-                    a.helpArticle = A.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
+                    a.helpArticle = f.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
                     break;
                 case 8:
-                    a.headerLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
+                    a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
                     break;
                 case 9:
-                    a.bodyLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
+                    a.bodyLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.bodyLocalized);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1847,13 +1863,13 @@ class eO extends l.G {
             "" !== e.header && t.tag(2, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(3, r.O0.LengthDelimited).string(e.body),
             "" !== e.helpArticleId && t.tag(4, r.O0.LengthDelimited).string(e.helpArticleId),
-            e.button && m.$J.internalBinaryWrite(e.button, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+            e.button && g.$J.internalBinaryWrite(e.button, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             0 !== e.dismissibleContent && t.tag(6, r.O0.Varint).int32(e.dismissibleContent),
-            e.helpArticle && A.O.internalBinaryWrite(e.helpArticle, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+            e.helpArticle && f.O.internalBinaryWrite(e.helpArticle, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
-                c.X.internalBinaryWrite(e.headerLocalized, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.headerLocalized, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
-                c.X.internalBinaryWrite(e.bodyLocalized, t.tag(9, r.O0.LengthDelimited).fork(), n).join());
+                o.X.internalBinaryWrite(e.bodyLocalized, t.tag(9, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1868,10 +1884,10 @@ class eb extends l.G {
             { no: 2, name: "acknowledged_badge_label", kind: "scalar", T: 9 },
             { no: 3, name: "show_hover_gradient", kind: "scalar", T: 8 },
             { no: 4, name: "deeplink_section", kind: "scalar", T: 9 },
-            { no: 5, name: "badge_label_localized", kind: "message", T: () => c.X },
-            { no: 6, name: "acknowledged_badge_label_localized", kind: "message", T: () => c.X },
-            { no: 7, name: "background_image", kind: "message", T: () => u.i },
-            { no: 8, name: "hover_gradient_colors", kind: "message", T: () => X },
+            { no: 5, name: "badge_label_localized", kind: "message", T: () => o.X },
+            { no: 6, name: "acknowledged_badge_label_localized", kind: "message", T: () => o.X },
+            { no: 7, name: "background_image", kind: "message", T: () => _.i },
+            { no: 8, name: "hover_gradient_colors", kind: "message", T: () => q },
         ]);
     }
     create(e) {
@@ -1901,10 +1917,10 @@ class eb extends l.G {
                     a.deeplinkSection = e.string();
                     break;
                 case 5:
-                    a.badgeLabelLocalized = c.X.internalBinaryRead(e, e.uint32(), n, a.badgeLabelLocalized);
+                    a.badgeLabelLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.badgeLabelLocalized);
                     break;
                 case 6:
-                    a.acknowledgedBadgeLabelLocalized = c.X.internalBinaryRead(
+                    a.acknowledgedBadgeLabelLocalized = o.X.internalBinaryRead(
                         e,
                         e.uint32(),
                         n,
@@ -1912,10 +1928,10 @@ class eb extends l.G {
                     );
                     break;
                 case 7:
-                    a.backgroundImage = u.i.internalBinaryRead(e, e.uint32(), n, a.backgroundImage);
+                    a.backgroundImage = _.i.internalBinaryRead(e, e.uint32(), n, a.backgroundImage);
                     break;
                 case 8:
-                    a.hoverGradientColors = X.internalBinaryRead(e, e.uint32(), n, a.hoverGradientColors);
+                    a.hoverGradientColors = q.internalBinaryRead(e, e.uint32(), n, a.hoverGradientColors);
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -1933,17 +1949,17 @@ class eb extends l.G {
             !1 !== e.showHoverGradient && t.tag(3, r.O0.Varint).bool(e.showHoverGradient),
             "" !== e.deeplinkSection && t.tag(4, r.O0.LengthDelimited).string(e.deeplinkSection),
             e.badgeLabelLocalized &&
-                c.X.internalBinaryWrite(e.badgeLabelLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+                o.X.internalBinaryWrite(e.badgeLabelLocalized, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.acknowledgedBadgeLabelLocalized &&
-                c.X.internalBinaryWrite(
+                o.X.internalBinaryWrite(
                     e.acknowledgedBadgeLabelLocalized,
                     t.tag(6, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             e.backgroundImage &&
-                u.i.internalBinaryWrite(e.backgroundImage, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
+                _.i.internalBinaryWrite(e.backgroundImage, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
             e.hoverGradientColors &&
-                X.internalBinaryWrite(e.hoverGradientColors, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
+                q.internalBinaryWrite(e.hoverGradientColors, t.tag(8, r.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -1973,24 +1989,24 @@ class eP extends l.G {
             { no: 20, name: "billing_settings_banner", kind: "message", oneof: "properties", T: () => ea.h },
             { no: 21, name: "shop_nagbar", kind: "message", oneof: "properties", T: () => er },
             { no: 22, name: "admin_editor_test_component", kind: "message", oneof: "properties", T: () => Z },
-            { no: 23, name: "guild_header_coachmark", kind: "message", oneof: "properties", T: () => j },
-            { no: 24, name: "guild_boost_checkout_banner", kind: "message", oneof: "properties", T: () => V },
-            { no: 25, name: "guild_boost_marketing_page_banner", kind: "message", oneof: "properties", T: () => F },
-            { no: 26, name: "guild_boost_tab_banner", kind: "message", oneof: "properties", T: () => x },
-            { no: 27, name: "shop_tab_tooltip", kind: "message", oneof: "properties", T: () => w },
-            { no: 28, name: "premium_home_rewards_perk_card", kind: "message", oneof: "properties", T: () => M },
-            { no: 29, name: "marketing_page_rewards_bento_box", kind: "message", oneof: "properties", T: () => v },
-            { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => b },
-            { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => y },
-            { no: 32, name: "shop_coachmark", kind: "message", oneof: "properties", T: () => O.I },
-            { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => C.p2 },
-            { no: 34, name: "collection_page_marketing_block", kind: "message", oneof: "properties", T: () => N },
-            { no: 35, name: "game_exit_panel", kind: "message", oneof: "properties", T: () => T },
-            { no: 36, name: "announcement_modal_video_led", kind: "message", oneof: "properties", T: () => p.R },
-            { no: 37, name: "announcement_modal_two_panel", kind: "message", oneof: "properties", T: () => I.J },
-            { no: 38, name: "nitro_home_section_header", kind: "message", oneof: "properties", T: () => h },
-            { no: 39, name: "orbs_confirmation_modal", kind: "message", oneof: "properties", T: () => E },
-            { no: 40, name: "shop_gift_icon", kind: "message", oneof: "properties", T: () => d },
+            { no: 23, name: "guild_header_coachmark", kind: "message", oneof: "properties", T: () => W },
+            { no: 24, name: "guild_boost_checkout_banner", kind: "message", oneof: "properties", T: () => H },
+            { no: 25, name: "guild_boost_marketing_page_banner", kind: "message", oneof: "properties", T: () => B },
+            { no: 26, name: "guild_boost_tab_banner", kind: "message", oneof: "properties", T: () => k },
+            { no: 27, name: "shop_tab_tooltip", kind: "message", oneof: "properties", T: () => G },
+            { no: 28, name: "premium_home_rewards_perk_card", kind: "message", oneof: "properties", T: () => U },
+            { no: 29, name: "marketing_page_rewards_bento_box", kind: "message", oneof: "properties", T: () => P },
+            { no: 30, name: "outbound_promotion_popover", kind: "message", oneof: "properties", T: () => D },
+            { no: 31, name: "outbound_promotion_claim_modal_card", kind: "message", oneof: "properties", T: () => L },
+            { no: 32, name: "shop_coachmark", kind: "message", oneof: "properties", T: () => R.I },
+            { no: 33, name: "nitro_perk_card", kind: "message", oneof: "properties", T: () => O.p2 },
+            { no: 34, name: "collection_page_marketing_block", kind: "message", oneof: "properties", T: () => C },
+            { no: 35, name: "game_exit_panel", kind: "message", oneof: "properties", T: () => S },
+            { no: 36, name: "announcement_modal_video_led", kind: "message", oneof: "properties", T: () => m.R },
+            { no: 37, name: "announcement_modal_two_panel", kind: "message", oneof: "properties", T: () => p.J },
+            { no: 38, name: "nitro_home_section_header", kind: "message", oneof: "properties", T: () => I },
+            { no: 39, name: "orbs_confirmation_modal", kind: "message", oneof: "properties", T: () => A },
+            { no: 40, name: "shop_gift_icon", kind: "message", oneof: "properties", T: () => u },
             { no: 3, name: "content_identifier", kind: "scalar", T: 9 },
             { no: 18, name: "is_default_base", kind: "scalar", T: 8 },
         ]);
@@ -2174,13 +2190,13 @@ class eP extends l.G {
                 case 23:
                     a.properties = {
                         oneofKind: "guildHeaderCoachmark",
-                        guildHeaderCoachmark: j.internalBinaryRead(e, e.uint32(), n, a.properties.guildHeaderCoachmark),
+                        guildHeaderCoachmark: W.internalBinaryRead(e, e.uint32(), n, a.properties.guildHeaderCoachmark),
                     };
                     break;
                 case 24:
                     a.properties = {
                         oneofKind: "guildBoostCheckoutBanner",
-                        guildBoostCheckoutBanner: V.internalBinaryRead(
+                        guildBoostCheckoutBanner: H.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2191,7 +2207,7 @@ class eP extends l.G {
                 case 25:
                     a.properties = {
                         oneofKind: "guildBoostMarketingPageBanner",
-                        guildBoostMarketingPageBanner: F.internalBinaryRead(
+                        guildBoostMarketingPageBanner: B.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2202,19 +2218,19 @@ class eP extends l.G {
                 case 26:
                     a.properties = {
                         oneofKind: "guildBoostTabBanner",
-                        guildBoostTabBanner: x.internalBinaryRead(e, e.uint32(), n, a.properties.guildBoostTabBanner),
+                        guildBoostTabBanner: k.internalBinaryRead(e, e.uint32(), n, a.properties.guildBoostTabBanner),
                     };
                     break;
                 case 27:
                     a.properties = {
                         oneofKind: "shopTabTooltip",
-                        shopTabTooltip: w.internalBinaryRead(e, e.uint32(), n, a.properties.shopTabTooltip),
+                        shopTabTooltip: G.internalBinaryRead(e, e.uint32(), n, a.properties.shopTabTooltip),
                     };
                     break;
                 case 28:
                     a.properties = {
                         oneofKind: "premiumHomeRewardsPerkCard",
-                        premiumHomeRewardsPerkCard: M.internalBinaryRead(
+                        premiumHomeRewardsPerkCard: U.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2225,7 +2241,7 @@ class eP extends l.G {
                 case 29:
                     a.properties = {
                         oneofKind: "marketingPageRewardsBentoBox",
-                        marketingPageRewardsBentoBox: v.internalBinaryRead(
+                        marketingPageRewardsBentoBox: P.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2236,7 +2252,7 @@ class eP extends l.G {
                 case 30:
                     a.properties = {
                         oneofKind: "outboundPromotionPopover",
-                        outboundPromotionPopover: b.internalBinaryRead(
+                        outboundPromotionPopover: D.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2247,7 +2263,7 @@ class eP extends l.G {
                 case 31:
                     a.properties = {
                         oneofKind: "outboundPromotionClaimModalCard",
-                        outboundPromotionClaimModalCard: y.internalBinaryRead(
+                        outboundPromotionClaimModalCard: L.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2258,19 +2274,19 @@ class eP extends l.G {
                 case 32:
                     a.properties = {
                         oneofKind: "shopCoachmark",
-                        shopCoachmark: O.I.internalBinaryRead(e, e.uint32(), n, a.properties.shopCoachmark),
+                        shopCoachmark: R.I.internalBinaryRead(e, e.uint32(), n, a.properties.shopCoachmark),
                     };
                     break;
                 case 33:
                     a.properties = {
                         oneofKind: "nitroPerkCard",
-                        nitroPerkCard: C.p2.internalBinaryRead(e, e.uint32(), n, a.properties.nitroPerkCard),
+                        nitroPerkCard: O.p2.internalBinaryRead(e, e.uint32(), n, a.properties.nitroPerkCard),
                     };
                     break;
                 case 34:
                     a.properties = {
                         oneofKind: "collectionPageMarketingBlock",
-                        collectionPageMarketingBlock: N.internalBinaryRead(
+                        collectionPageMarketingBlock: C.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2281,13 +2297,13 @@ class eP extends l.G {
                 case 35:
                     a.properties = {
                         oneofKind: "gameExitPanel",
-                        gameExitPanel: T.internalBinaryRead(e, e.uint32(), n, a.properties.gameExitPanel),
+                        gameExitPanel: S.internalBinaryRead(e, e.uint32(), n, a.properties.gameExitPanel),
                     };
                     break;
                 case 36:
                     a.properties = {
                         oneofKind: "announcementModalVideoLed",
-                        announcementModalVideoLed: p.R.internalBinaryRead(
+                        announcementModalVideoLed: m.R.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2298,7 +2314,7 @@ class eP extends l.G {
                 case 37:
                     a.properties = {
                         oneofKind: "announcementModalTwoPanel",
-                        announcementModalTwoPanel: I.J.internalBinaryRead(
+                        announcementModalTwoPanel: p.J.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2309,7 +2325,7 @@ class eP extends l.G {
                 case 38:
                     a.properties = {
                         oneofKind: "nitroHomeSectionHeader",
-                        nitroHomeSectionHeader: h.internalBinaryRead(
+                        nitroHomeSectionHeader: I.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2320,7 +2336,7 @@ class eP extends l.G {
                 case 39:
                     a.properties = {
                         oneofKind: "orbsConfirmationModal",
-                        orbsConfirmationModal: E.internalBinaryRead(
+                        orbsConfirmationModal: A.internalBinaryRead(
                             e,
                             e.uint32(),
                             n,
@@ -2331,7 +2347,7 @@ class eP extends l.G {
                 case 40:
                     a.properties = {
                         oneofKind: "shopGiftIcon",
-                        shopGiftIcon: d.internalBinaryRead(e, e.uint32(), n, a.properties.shopGiftIcon),
+                        shopGiftIcon: u.internalBinaryRead(e, e.uint32(), n, a.properties.shopGiftIcon),
                     };
                     break;
                 case 3:
@@ -2439,93 +2455,91 @@ class eP extends l.G {
                     n,
                 ).join(),
             "guildHeaderCoachmark" === e.properties.oneofKind &&
-                j
-                    .internalBinaryWrite(e.properties.guildHeaderCoachmark, t.tag(23, r.O0.LengthDelimited).fork(), n)
-                    .join(),
+                W.internalBinaryWrite(
+                    e.properties.guildHeaderCoachmark,
+                    t.tag(23, r.O0.LengthDelimited).fork(),
+                    n,
+                ).join(),
             "guildBoostCheckoutBanner" === e.properties.oneofKind &&
-                V.internalBinaryWrite(
+                H.internalBinaryWrite(
                     e.properties.guildBoostCheckoutBanner,
                     t.tag(24, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "guildBoostMarketingPageBanner" === e.properties.oneofKind &&
-                F.internalBinaryWrite(
+                B.internalBinaryWrite(
                     e.properties.guildBoostMarketingPageBanner,
                     t.tag(25, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "guildBoostTabBanner" === e.properties.oneofKind &&
-                x
+                k
                     .internalBinaryWrite(e.properties.guildBoostTabBanner, t.tag(26, r.O0.LengthDelimited).fork(), n)
                     .join(),
             "shopTabTooltip" === e.properties.oneofKind &&
-                w.internalBinaryWrite(e.properties.shopTabTooltip, t.tag(27, r.O0.LengthDelimited).fork(), n).join(),
+                G.internalBinaryWrite(e.properties.shopTabTooltip, t.tag(27, r.O0.LengthDelimited).fork(), n).join(),
             "premiumHomeRewardsPerkCard" === e.properties.oneofKind &&
-                M.internalBinaryWrite(
+                U.internalBinaryWrite(
                     e.properties.premiumHomeRewardsPerkCard,
                     t.tag(28, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "marketingPageRewardsBentoBox" === e.properties.oneofKind &&
-                v
-                    .internalBinaryWrite(
-                        e.properties.marketingPageRewardsBentoBox,
-                        t.tag(29, r.O0.LengthDelimited).fork(),
-                        n,
-                    )
-                    .join(),
+                P.internalBinaryWrite(
+                    e.properties.marketingPageRewardsBentoBox,
+                    t.tag(29, r.O0.LengthDelimited).fork(),
+                    n,
+                ).join(),
             "outboundPromotionPopover" === e.properties.oneofKind &&
-                b
-                    .internalBinaryWrite(
-                        e.properties.outboundPromotionPopover,
-                        t.tag(30, r.O0.LengthDelimited).fork(),
-                        n,
-                    )
-                    .join(),
+                D.internalBinaryWrite(
+                    e.properties.outboundPromotionPopover,
+                    t.tag(30, r.O0.LengthDelimited).fork(),
+                    n,
+                ).join(),
             "outboundPromotionClaimModalCard" === e.properties.oneofKind &&
-                y
-                    .internalBinaryWrite(
-                        e.properties.outboundPromotionClaimModalCard,
-                        t.tag(31, r.O0.LengthDelimited).fork(),
-                        n,
-                    )
-                    .join(),
+                L.internalBinaryWrite(
+                    e.properties.outboundPromotionClaimModalCard,
+                    t.tag(31, r.O0.LengthDelimited).fork(),
+                    n,
+                ).join(),
             "shopCoachmark" === e.properties.oneofKind &&
-                O.I.internalBinaryWrite(e.properties.shopCoachmark, t.tag(32, r.O0.LengthDelimited).fork(), n).join(),
+                R.I.internalBinaryWrite(e.properties.shopCoachmark, t.tag(32, r.O0.LengthDelimited).fork(), n).join(),
             "nitroPerkCard" === e.properties.oneofKind &&
-                C.p2.internalBinaryWrite(e.properties.nitroPerkCard, t.tag(33, r.O0.LengthDelimited).fork(), n).join(),
+                O.p2.internalBinaryWrite(e.properties.nitroPerkCard, t.tag(33, r.O0.LengthDelimited).fork(), n).join(),
             "collectionPageMarketingBlock" === e.properties.oneofKind &&
-                N.internalBinaryWrite(
+                C.internalBinaryWrite(
                     e.properties.collectionPageMarketingBlock,
                     t.tag(34, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "gameExitPanel" === e.properties.oneofKind &&
-                T.internalBinaryWrite(e.properties.gameExitPanel, t.tag(35, r.O0.LengthDelimited).fork(), n).join(),
+                S.internalBinaryWrite(e.properties.gameExitPanel, t.tag(35, r.O0.LengthDelimited).fork(), n).join(),
             "announcementModalVideoLed" === e.properties.oneofKind &&
-                p.R.internalBinaryWrite(
+                m.R.internalBinaryWrite(
                     e.properties.announcementModalVideoLed,
                     t.tag(36, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "announcementModalTwoPanel" === e.properties.oneofKind &&
-                I.J.internalBinaryWrite(
+                p.J.internalBinaryWrite(
                     e.properties.announcementModalTwoPanel,
                     t.tag(37, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "nitroHomeSectionHeader" === e.properties.oneofKind &&
-                h
-                    .internalBinaryWrite(e.properties.nitroHomeSectionHeader, t.tag(38, r.O0.LengthDelimited).fork(), n)
-                    .join(),
+                I.internalBinaryWrite(
+                    e.properties.nitroHomeSectionHeader,
+                    t.tag(38, r.O0.LengthDelimited).fork(),
+                    n,
+                ).join(),
             "orbsConfirmationModal" === e.properties.oneofKind &&
-                E.internalBinaryWrite(
+                A.internalBinaryWrite(
                     e.properties.orbsConfirmationModal,
                     t.tag(39, r.O0.LengthDelimited).fork(),
                     n,
                 ).join(),
             "shopGiftIcon" === e.properties.oneofKind &&
-                d.internalBinaryWrite(e.properties.shopGiftIcon, t.tag(40, r.O0.LengthDelimited).fork(), n).join(),
+                u.internalBinaryWrite(e.properties.shopGiftIcon, t.tag(40, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.contentIdentifier && t.tag(3, r.O0.LengthDelimited).string(e.contentIdentifier),
             !1 !== e.isDefaultBase && t.tag(18, r.O0.Varint).bool(e.isDefaultBase));
         let i = n.writeUnknownFields;
