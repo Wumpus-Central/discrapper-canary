@@ -1,9 +1,10 @@
-var i = n(683760),
-    r = n(92684),
-    a = n(219882),
-    s = n(474090),
-    l = n(652215),
-    o = n(682901);
+var i = n(409481),
+    r = n(683760),
+    a = n(92684),
+    s = n(219882),
+    l = n(474090),
+    o = n(652215),
+    d = n(682901);
 n.d(
     t,
     {},
@@ -11,22 +12,25 @@ n.d(
         Db: function (e, t) {
             return (
                 null != e &&
-                !!(0, s.YE)(e, o.PremiumTypes.TIER_0) &&
-                r.S.getConfig({ location: t }, { autoTrackExposure: !1 }).enabled
+                !!(0, l.YE)(e, d.PremiumTypes.TIER_0) &&
+                a.S.getConfig({ location: t }, { autoTrackExposure: !1 }).enabled
             );
+        },
+        WA: function (e) {
+            e.some((e) => e > i.t) && a.S.getConfig({ location: "uploadFileOver20MB" });
         },
         fJ: function (e) {
             return null == e
-                ? l.TbF
-                : e.isStaff() && !i.A.hasPremiumTypeOverride(e)
-                  ? l.mu
-                  : null != e.premiumType && (0, s.ki)(e)
-                    ? e.premiumType === o.PremiumTypes.TIER_2
-                        ? (0, a.ew)({ location: "getUserMaxFileSize" })
-                        : e.premiumType === o.PremiumTypes.TIER_0 && (0, r.g)("getUserMaxFileSize")
-                          ? o.ks
-                          : o.f5[e.premiumType].fileSize
-                    : l.TbF;
+                ? o.TbF
+                : e.isStaff() && !r.A.hasPremiumTypeOverride(e)
+                  ? o.mu
+                  : null != e.premiumType && (0, l.ki)(e)
+                    ? e.premiumType === d.PremiumTypes.TIER_2
+                        ? (0, s.ew)({ location: "getUserMaxFileSize" })
+                        : e.premiumType === d.PremiumTypes.TIER_0 && (0, a.g)("getUserMaxFileSize")
+                          ? d.ks
+                          : d.f5[e.premiumType].fileSize
+                    : o.TbF;
         },
     },
 );
