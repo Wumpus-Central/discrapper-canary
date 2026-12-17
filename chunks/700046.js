@@ -1037,26 +1037,25 @@ function e0(e) {
             showEchoes: T = !1,
             opensAtNitroSoundsSection: k,
             canShowNitroSoundsCarousel: _,
-            entryAnalyticsLocation: j,
         } = e,
-        { fetching: R, maybeFetchData: O } = (0, f.A)(),
-        { analyticsLocations: P } = (0, c.Ay)(null != j ? [j, u.A.SOUNDBOARD_POPOUT] : u.A.SOUNDBOARD_POPOUT),
-        w = A ? void 0 : { height: 520 };
+        { fetching: j, maybeFetchData: R } = (0, f.A)(),
+        { analyticsLocations: O } = (0, c.Ay)(u.A.SOUNDBOARD_POPOUT),
+        P = A ? void 0 : { height: 520 };
     return (
         i.useEffect(() => {
-            O();
-        }, [O]),
+            R();
+        }, [R]),
         i.useEffect(() => {
             A || (0, d.Ri)("");
         }, [A]),
         (0, l.jsx)(c.f5, {
-            value: P,
+            value: O,
             children: (0, l.jsxs)(a.l, {
-                style: w,
-                className: s()(eJ.Nz, { [eJ.Bg]: R, [eJ.yV]: A }),
+                style: P,
+                className: s()(eJ.Nz, { [eJ.Bg]: j, [eJ.yV]: A }),
                 children: [
                     T && null != t && n?.id != null ? (0, l.jsx)(h.A, { guildId: t, channelId: n.id }) : null,
-                    R
+                    j
                         ? (0, l.jsx)(o.y, {})
                         : (0, l.jsx)(eY, {
                               guildId: t,
