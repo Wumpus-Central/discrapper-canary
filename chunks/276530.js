@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "697678",
-        r = "7b3f40d859224bb65c6cb1c502d6bb4868e85791".substring(0, 7),
+        n = "697704",
+        r = "1b18f0f66ee54ce15db75425207222c5f8aec824".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797476564806", !1) : null,
+        u = null != c ? (0, eQ.A)("1797481062700", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1096,9 +1096,9 @@ function e1() {
         ],
     });
 }
-var e6 = n(402651),
+var e2 = n(402651),
     e8 = n(669067),
-    e2 = n(830543),
+    e6 = n(830543),
     e4 = n(953056);
 let e3 = new Set([ew.X.PROFILE_PANEL, ew.X.SUBSCRIPTIONS_PANEL, ew.X.FAMILY_CENTER_PANEL, ew.X.POGGERMODE_PANEL]),
     e7 = new Map([[ew.X.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
@@ -1111,12 +1111,12 @@ function e9(e) {
         [m, g] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (g(!0), (0, e2.default)());
+            null == eM.default.getCurrentUser() && (g(!0), (0, e6.default)());
         }
         return (
             eR.default.addChangeListener(e),
             () => {
-                (eR.default.removeChangeListener(e), e6.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (eR.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1134,9 +1134,9 @@ function e9(e) {
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e6.A.getField("source") },
+                          properties: { source: e2.A.getField("source") },
                       }),
-                      e6.A.setState({ source: void 0 }));
+                      e2.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: ew.X.ACCOUNT_PANEL,

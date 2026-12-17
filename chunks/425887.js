@@ -454,19 +454,18 @@ function ef(e) {
                 null != e.previewQuest
                     ? e.previewQuest
                     : (function (e, t, s) {
-                          for (let l of e) {
+                          for (let l of e)
                               if (l.type === eT.lp.STREAM) {
                                   let e = (0, I.nr)(l.stream, s) ?? null,
                                       n = (0, P.nq)(t, e);
                                   if (null != n && n.userStatus?.claimedAt == null) return n;
                               }
-                              for (let l of e)
-                                  if (!(0, eT.PJ)(l))
-                                      for (let e of s.getActivities(l.user.id)) {
-                                          let s = (0, P.nq)(t, e);
-                                          if (null != s && s.userStatus?.claimedAt == null) return s;
-                                      }
-                          }
+                          for (let l of e)
+                              if (!(0, eT.PJ)(l))
+                                  for (let e of s.getActivities(l.user.id)) {
+                                      let s = (0, P.nq)(t, e);
+                                      if (null != s && s.userStatus?.claimedAt == null) return s;
+                                  }
                           return null;
                       })(a, i, N.A),
             [a, i, u, e.previewQuest],
