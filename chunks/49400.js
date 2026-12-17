@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => ea }));
+(n.r(t), n.d(t, { default: () => ei }));
 var l = n(477900),
     r = n(582128),
     i = n(333007),
@@ -28,8 +28,8 @@ var l = n(477900),
     T = n(608299),
     _ = n(522602),
     j = n(859708),
-    P = n(928152),
-    N = n(472587),
+    N = n(928152),
+    P = n(472587),
     I = n(188538),
     k = n(492428);
 let O = /^capture-([1-9]\d*)\.png$/;
@@ -41,23 +41,23 @@ function R(e) {
 }
 let F = new Map(),
     D = 0;
-function U(e) {
+function H(e) {
     let t = R(e);
     t.length > 0 ? F.set(e, t) : F.delete(e);
 }
-function z(e) {
-    (null == e.draftType || e.draftType === C.C.ChannelMessage) && U(e.channelId);
+function U(e) {
+    (null == e.draftType || e.draftType === C.C.ChannelMessage) && H(e.channelId);
 }
-function H(e) {
+function z(e) {
     if (e.draftType !== C.C.ChannelMessage) return;
     let { channelId: t } = e,
         n = F.get(t) ?? [];
-    U(t);
+    H(t);
     let l = new Set(R(t).map((e) => e.number)),
         r = new Set(n.filter((e) => !l.has(e.number)).map((e) => e.number));
     0 !== r.size &&
         (0, k.R)() &&
-        (0, P.d6)(t, (e) =>
+        (0, N.d6)(t, (e) =>
             [...r].reduce(
                 (e, t) =>
                     (function (e, t) {
@@ -67,7 +67,7 @@ function H(e) {
                         for (let e = 0; e < n.length - 1; e++) {
                             if (
                                 !/^```(?:capture)?$/.test(n[e]) ||
-                                !N.bI.test(n[e + 1]) ||
+                                !P.bI.test(n[e + 1]) ||
                                 n[e + 2]?.startsWith(l) !== !0
                             )
                                 continue;
@@ -86,18 +86,18 @@ function H(e) {
             ),
         );
 }
-function B(e) {
+function V(e) {
     if (e.draftType !== C.C.ChannelMessage) return;
     let t = (0, j.a$)(e.channelId);
     null != t &&
         (function (e, t, n) {
-            if (!(0, k.R)() || !t.includes(N.Az)) return;
+            if (!(0, k.R)() || !t.includes(P.Az)) return;
             let l = (0, I.$B)(n),
                 r = [...(0, I.$B)(t).keys()].filter((e) => !l.has(e));
             if (0 !== r.length) for (let t of R(e)) r.includes(t.number) && T.A.remove(e, t.id, C.C.ChannelMessage);
         })(e.channelId, t, e.draft);
 }
-let V = [
+let B = [
     "UPLOAD_ATTACHMENT_ADD_FILES",
     "UPLOAD_ATTACHMENT_UPDATE_FILE",
     "UPLOAD_ATTACHMENT_SET_UPLOADS",
@@ -180,72 +180,33 @@ function Z(e) {
 function Q(e) {
     return null != e && Z(v.A.getChannel(e.channelId));
 }
-async function ee(e) {
-    let t = e;
-    for (; null != t && "http://www.w3.org/1999/xhtml" !== t.namespaceURI;) t = t.parentElement;
-    if (null == t) throw Error("No renderable element");
-    if (null != t.closest("[inert]")) throw Error("Element is hidden");
-    let l = t,
-        { snapdom: r } = await n.e(763632).then(n.bind(n, 588339));
-    await document.fonts.ready;
-    let i = e.getBoundingClientRect(),
-        a = Math.max(0, i.left - 4),
-        o = Math.max(0, i.top - 4),
-        s = {
-            x: a,
-            y: o,
-            width: Math.min(innerWidth, i.right + 4) - a,
-            height: Math.min(innerHeight, i.bottom + 4) - o,
-        };
-    if (!e.isConnected || s.width <= 0 || s.height <= 0) throw Error("Element is not visible");
-    return r.toBlob(l, {
-        format: "png",
-        clip: s,
-        dpr: Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (s.width * s.height))),
-        backgroundColor: (function (e) {
-            for (let t = e; null != t; t = t.parentElement) {
-                let e = getComputedStyle(t).backgroundColor;
-                if (
-                    (function (e) {
-                        if ("" === e || "transparent" === e) return !1;
-                        let t = /^rgba\((?:[^,]+,){3}\s*([\d.]+)\s*\)$/.exec(e) ?? /\/\s*([\d.]+)(%?)\s*\)$/.exec(e);
-                        return null == t || parseFloat(t[1]) / ("%" === t[2] ? 100 : 1) >= 1;
-                    })(e)
-                )
-                    return e;
-            }
-            return null;
-        })(l),
-        exclude: ["[data-cap-capture-ui]", "[inert]"],
-    });
-}
-var et = n(160676),
-    en = n(146587),
-    el = n(379003);
-function er(e) {
+var ee = n(160676),
+    et = n(146587),
+    en = n(379003);
+function el(e) {
     let { children: t } = e;
-    return (0, l.jsx)("div", { className: el._V, children: t });
+    return (0, l.jsx)("div", { className: en._V, children: t });
 }
-let ei = "cap-capture-screenshot";
-function ea() {
+let er = "cap-capture-screenshot";
+function ei() {
     let e = (0, k.y)();
     r.useEffect(
         () =>
             e
                 ? (function () {
                       if (0 == D++) {
-                          for (let e of (0, j.g3)()) U(e);
-                          for (let e of V) L.h.subscribe(e, z);
-                          (L.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", H),
-                              L.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", H),
-                              L.h.subscribe("DRAFT_CHANGE", B));
+                          for (let e of (0, j.g3)()) H(e);
+                          for (let e of B) L.h.subscribe(e, U);
+                          (L.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", z),
+                              L.h.subscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", z),
+                              L.h.subscribe("DRAFT_CHANGE", V));
                       }
                       return () => {
                           if (0 == --D) {
-                              for (let e of V) L.h.unsubscribe(e, z);
-                              (L.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", H),
-                                  L.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", H),
-                                  L.h.unsubscribe("DRAFT_CHANGE", B),
+                              for (let e of B) L.h.unsubscribe(e, U);
+                              (L.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILE", z),
+                                  L.h.unsubscribe("UPLOAD_ATTACHMENT_REMOVE_FILES", z),
+                                  L.h.unsubscribe("DRAFT_CHANGE", V),
                                   F.clear());
                           }
                       };
@@ -294,25 +255,25 @@ function ea() {
             );
         }, [n, u]),
         e && null != n && i
-            ? (0, l.jsx)(eo, { origin: t, userId: n, captureAvailable: u }, `${n}:${t?.channelId ?? "copy"}`)
+            ? (0, l.jsx)(ea, { origin: t, userId: n, captureAvailable: u }, `${n}:${t?.channelId ?? "copy"}`)
             : null
     );
 }
-function eo(e) {
-    let { origin: t, userId: n, captureAvailable: E } = e,
-        x = (0, X.M)((e) => e.detailsModalOpen),
-        $ = (0, X.h)(
+function ea(e) {
+    let { origin: t, userId: E, captureAvailable: x } = e,
+        $ = (0, X.M)((e) => e.detailsModalOpen),
+        L = (0, X.h)(
             (0, X.M)((e) => e.mode),
-            E,
+            x,
         ),
-        [L, T] = r.useState(0),
-        _ = r.useRef(0),
-        j = (0, X.M)((e) => e.instructionsPosition),
-        N = (0, o.bG)([S.A], () => S.A.windowSize()),
-        [O] = r.useState(() => {
+        [T, _] = r.useState(0),
+        j = r.useRef(0),
+        P = (0, X.M)((e) => e.instructionsPosition),
+        O = (0, o.bG)([S.A], () => S.A.windowSize()),
+        [F] = r.useState(() => {
             let e;
             return (
-                j ?? {
+                P ?? {
                     top:
                         (Number.isFinite(
                             (e = parseFloat(
@@ -327,18 +288,18 @@ function eo(e) {
                 }
             );
         }),
-        F = (0, o.bG)([C.A], () => (null == t ? 0 : (0, I.Cw)(C.A.getDraft(t.channelId, C.C.ChannelMessage))), [t]),
-        [D, U] = r.useState(null),
+        D = (0, o.bG)([C.A], () => (null == t ? 0 : (0, I.Cw)(C.A.getDraft(t.channelId, C.C.ChannelMessage))), [t]),
+        [H, U] = r.useState(null),
         z = (0, o.bG)([y.Ay], () => y.Ay.useReducedMotion),
-        H = r.useRef(null);
+        V = r.useRef(null);
     return (
         r.useEffect(() => {
             u.O.announce(
-                "copy" === $
-                    ? `${en.intl.string(et.default["3JRCAt"])}. ${en.intl.string(et.default.Frd4Ct)}`
-                    : `${en.intl.string(et.default.rqCZ5j)}. ${en.intl.string(et.default["5EIAVV"])}`,
+                "copy" === L
+                    ? `${et.intl.string(ee.default["3JRCAt"])}. ${et.intl.string(ee.default.Frd4Ct)}`
+                    : `${et.intl.string(ee.default.rqCZ5j)}. ${et.intl.string(ee.default["5EIAVV"])}`,
             );
-        }, [$]),
+        }, [L]),
         r.useEffect(() => {
             let e = X.M.getState().generation,
                 l = 0,
@@ -353,7 +314,7 @@ function eo(e) {
             function f() {
                 l = 0;
                 let e = document.elementFromPoint(r.x, r.y),
-                    t = H.current;
+                    t = V.current;
                 if (null == t) return;
                 if (null == e || d(e) || X.M.getState().detailsModalOpen) {
                     ((t.hidden = !0), U(null));
@@ -379,25 +340,26 @@ function eo(e) {
                 ((r = { x: e.clientX, y: e.clientY }), p());
             }
             function h() {
-                let l = X.M.getState();
+                let n = X.M.getState();
                 return (
-                    l.generation === e &&
-                    l.userId === n &&
-                    !l.detailsModalOpen &&
+                    n.generation === e &&
+                    n.userId === E &&
+                    !n.detailsModalOpen &&
                     (0, k.R)() &&
-                    M.default.getCurrentUser()?.id === n &&
+                    M.default.getCurrentUser()?.id === E &&
                     (null == t || null != v.A.getChannel(t.channelId))
                 );
             }
             function b(e) {
                 let t =
                     "limit" === e
-                        ? en.intl.formatToPlainString(et.default.Ds45OZ, { limit: 5 })
-                        : en.intl.string(et.default.T6QgSo);
-                (0, c.P0)({ text: t, variant: "critical", toastKey: ei });
+                        ? et.intl.formatToPlainString(ee.default.Ds45OZ, { limit: 5 })
+                        : et.intl.string(ee.default.T6QgSo);
+                (0, c.P0)({ text: t, variant: "critical", toastKey: er });
             }
             async function y(e) {
-                let n, l;
+                var l, r, i, f;
+                let p, g;
                 if (
                     !h() ||
                     !e.shiftKey ||
@@ -407,82 +369,124 @@ function eo(e) {
                     (e.preventDefault(), e.stopImmediatePropagation(), "click" !== e.type || !h())
                 )
                     return;
-                let r = e.target,
-                    i = (0, I.xY)(r),
-                    f = crypto.randomUUID();
-                if ("copy" === (0, X.h)(X.M.getState().mode, (n = X.M.getState()).captureAvailable || Q(n.origin))) {
+                let m = e.target,
+                    y = (0, I.xY)(m),
+                    A = crypto.randomUUID();
+                if ("copy" === (0, X.h)(X.M.getState().mode, (p = X.M.getState()).captureAvailable || Q(p.origin))) {
                     if (s) return;
                     s = !0;
-                    let e = _.current + 1;
+                    let e = j.current + 1;
                     try {
-                        let t = await (async function (e, t) {
-                            if (
-                                (Promise.allSettled([t]),
-                                "u" > typeof ClipboardItem && "function" == typeof navigator.clipboard?.write)
-                            )
-                                try {
-                                    return (
-                                        await navigator.clipboard.write([
-                                            new ClipboardItem({
-                                                "text/plain": new Blob([e], { type: "text/plain" }),
-                                                "image/png": t,
-                                            }),
-                                        ]),
-                                        "image"
-                                    );
-                                } catch {}
-                            return (await new Promise((t, n) => (0, W.C)(e, t, n)), "text");
-                        })((0, I.Hb)(i, e, f), ee(r));
-                        if (!h()) return;
-                        ((_.current = e), T(e));
-                        let n = en.intl.string("image" === t ? et.default["017b/O"] : et.default.rakaBr);
-                        (0, c.P0)({ text: n, variant: "success", toastKey: ei });
+                        let t;
+                        if (
+                            (await ((l = (0, w.a)()),
+                            (r = (0, I.Hb)(y, e, A)),
+                            (f =
+                                (t = `
+${r}
+`).length <= l
+                                    ? t
+                                    : ((i = (0, I.Hb)((0, I.XV)(y), e, A)),
+                                      `
+${i}
+`)),
+                            new Promise((e, t) => (0, W.C)(f, e, t))),
+                            !h())
+                        )
+                            return;
+                        ((j.current = e),
+                            _(e),
+                            (0, c.P0)({
+                                text: et.intl.string(ee.default["017b/O"]),
+                                variant: "success",
+                                toastKey: er,
+                            }));
                     } catch {
                         if (!h()) return;
-                        (0, c.P0)({ text: en.intl.string(et.default.VPnMde), variant: "critical", toastKey: ei });
+                        (0, c.P0)({ text: et.intl.string(ee.default.VPnMde), variant: "critical", toastKey: er });
                     } finally {
                         s = !1;
                     }
                     return;
                 }
                 if (null == t) return;
-                let p = t.channelId;
-                if ((0, I.Cw)(C.A.getDraft(p, C.C.ChannelMessage)) >= 5) return void b("limit");
-                let g = ee(r);
-                (Promise.allSettled([g]),
-                    (l = u),
+                let E = t.channelId;
+                if ((0, I.Cw)(C.A.getDraft(E, C.C.ChannelMessage)) >= 5) return void b("limit");
+                let x = (async function (e) {
+                    let t = e;
+                    for (; null != t && "http://www.w3.org/1999/xhtml" !== t.namespaceURI;) t = t.parentElement;
+                    if (null == t) throw Error("No renderable element");
+                    if (null != t.closest("[inert]")) throw Error("Element is hidden");
+                    let l = t,
+                        { snapdom: r } = await n.e(763632).then(n.bind(n, 588339));
+                    await document.fonts.ready;
+                    let i = e.getBoundingClientRect(),
+                        a = Math.max(0, i.left - 4),
+                        o = Math.max(0, i.top - 4),
+                        s = {
+                            x: a,
+                            y: o,
+                            width: Math.min(innerWidth, i.right + 4) - a,
+                            height: Math.min(innerHeight, i.bottom + 4) - o,
+                        };
+                    if (!e.isConnected || s.width <= 0 || s.height <= 0) throw Error("Element is not visible");
+                    return r.toBlob(l, {
+                        format: "png",
+                        clip: s,
+                        dpr: Math.min(devicePixelRatio, 2, Math.sqrt(4e6 / (s.width * s.height))),
+                        backgroundColor: (function (e) {
+                            for (let t = e; null != t; t = t.parentElement) {
+                                let e = getComputedStyle(t).backgroundColor;
+                                if (
+                                    (function (e) {
+                                        if ("" === e || "transparent" === e) return !1;
+                                        let t =
+                                            /^rgba\((?:[^,]+,){3}\s*([\d.]+)\s*\)$/.exec(e) ??
+                                            /\/\s*([\d.]+)(%?)\s*\)$/.exec(e);
+                                        return null == t || parseFloat(t[1]) / ("%" === t[2] ? 100 : 1) >= 1;
+                                    })(e)
+                                )
+                                    return e;
+                            }
+                            return null;
+                        })(l),
+                        exclude: ["[data-cap-capture-ui]", "[inert]"],
+                    });
+                })(m);
+                (Promise.allSettled([x]),
+                    (g = u),
                     (u = (async () => {
                         try {
-                            await l;
+                            await g;
                         } catch {}
                         try {
                             await (async () => {
                                 if (!h()) return;
                                 let e = { limitReached: !1 };
-                                if (((0, P.d6)(p, (t) => ((e.limitReached = (0, I.Cw)(t) >= 5), t)), e.limitReached))
+                                if (((0, N.d6)(E, (t) => ((e.limitReached = (0, I.Cw)(t) >= 5), t)), e.limitReached))
                                     return void b("limit");
                                 function t() {
                                     let e =
                                             Math.max(
                                                 o,
-                                                ...(0, I.$B)(C.A.getDraft(p, C.C.ChannelMessage)).keys(),
-                                                ...R(p).map((e) => e.number),
+                                                ...(0, I.$B)(C.A.getDraft(E, C.C.ChannelMessage)).keys(),
+                                                ...R(E).map((e) => e.number),
                                             ) + 1,
-                                        t = (0, P.r6)(p, (0, I.Hb)(i, e, f), (0, I.Hb)((0, I.XV)(i), e, f), (0, w.a)());
+                                        t = (0, N.r6)(E, (0, I.Hb)(y, e, A), (0, I.Hb)((0, I.XV)(y), e, A), (0, w.a)());
                                     return "inserted" !== t ? t : ((o = e), e);
                                 }
                                 let n = !1;
                                 try {
-                                    let e = await g;
+                                    let e = await x;
                                     if (!h()) return;
                                     let l = t();
                                     if ("number" != typeof l) return void b(l);
                                     ((n = !0),
-                                        (0, P.a5)(p, e, l),
+                                        (0, N.a5)(E, e, l),
                                         (0, c.P0)({
-                                            text: en.intl.string(et.default["+E7F7e"]),
+                                            text: et.intl.string(ee.default["+E7F7e"]),
                                             variant: "success",
-                                            toastKey: ei,
+                                            toastKey: er,
                                         }));
                                 } catch {
                                     if (!h()) return;
@@ -491,23 +495,23 @@ function eo(e) {
                                         if ("number" != typeof e) return void b(e);
                                     }
                                     (0, c.P0)({
-                                        text: en.intl.string(et.default["PEzSO+"]),
+                                        text: et.intl.string(ee.default["PEzSO+"]),
                                         variant: "critical",
-                                        toastKey: ei,
+                                        toastKey: er,
                                     });
                                 }
                             })();
                         } catch {
                             h() &&
                                 (0, c.P0)({
-                                    text: en.intl.string(et.default["PEzSO+"]),
+                                    text: et.intl.string(ee.default["PEzSO+"]),
                                     variant: "critical",
-                                    toastKey: ei,
+                                    toastKey: er,
                                 });
                         }
                     })()));
             }
-            function E(e) {
+            function x(e) {
                 "Escape" !== e.key ||
                     e.defaultPrevented ||
                     e.isComposing ||
@@ -523,7 +527,7 @@ function eo(e) {
                     e.stopImmediatePropagation(),
                     X.M.getState().stop(),
                     null != t &&
-                        M.default.getCurrentUser()?.id === n &&
+                        M.default.getCurrentUser()?.id === E &&
                         null != v.A.getChannel(t.channelId) &&
                         (0, A.pX)(`/channels/${t.guildId ?? "@me"}/${t.channelId}`));
             }
@@ -531,7 +535,7 @@ function eo(e) {
                 window.addEventListener("pointermove", m, !0),
                 window.addEventListener("scroll", p, !0),
                 window.addEventListener("resize", g),
-                window.addEventListener("keydown", E, !0),
+                window.addEventListener("keydown", x, !0),
                 window.addEventListener("pointerdown", y, !0),
                 window.addEventListener("pointerup", y, !0),
                 window.addEventListener("mousedown", y, !0),
@@ -542,7 +546,7 @@ function eo(e) {
                         window.removeEventListener("pointermove", m, !0),
                         window.removeEventListener("scroll", p, !0),
                         window.removeEventListener("resize", g),
-                        window.removeEventListener("keydown", E, !0),
+                        window.removeEventListener("keydown", x, !0),
                         window.removeEventListener("pointerdown", y, !0),
                         window.removeEventListener("pointerup", y, !0),
                         window.removeEventListener("mousedown", y, !0),
@@ -550,78 +554,78 @@ function eo(e) {
                         window.removeEventListener("click", y, !0));
                 }
             );
-        }, [t, n]),
+        }, [t, E]),
         (0, i.createPortal)(
             (0, l.jsxs)("div", {
-                className: x ? `${el.zr} ${el.IU}` : el.zr,
+                className: $ ? `${en.zr} ${en.IU}` : en.zr,
                 "data-cap-capture-ui": !0,
                 children: [
-                    (0, l.jsx)("div", { className: el.Zt, ref: H, hidden: !0 }),
+                    (0, l.jsx)("div", { className: en.Zt, ref: V, hidden: !0 }),
                     (0, l.jsx)(b.A, {
-                        className: el.TJ,
-                        initialPosition: O,
-                        maxX: N.width,
-                        maxY: N.height,
-                        selector: `.${CSS.escape(el.wx)}, .${CSS.escape(el.ay)}`,
+                        className: en.TJ,
+                        initialPosition: F,
+                        maxX: O.width,
+                        maxY: O.height,
+                        selector: `.${CSS.escape(en.wx)}, .${CSS.escape(en.ay)}`,
                         snapOrientation: !0,
                         onDragEnd: (e) => X.M.getState().setInstructionsPosition(e),
-                        children: (0, l.jsx)(er, {
+                        children: (0, l.jsx)(el, {
                             children: (0, l.jsxs)(d.B, {
                                 gap: 8,
                                 padding: 12,
-                                className: el.GA,
+                                className: en.GA,
                                 children: [
                                     (0, l.jsxs)(d.B, {
                                         direction: "horizontal",
                                         align: "center",
                                         wrap: !0,
                                         gap: 8,
-                                        className: el.wx,
+                                        className: en.wx,
                                         children: [
                                             (0, l.jsx)(f.E, {
                                                 variant: "body-md/semibold",
-                                                children: en.intl.string(
-                                                    "copy" === $ ? et.default["3JRCAt"] : et.default.rqCZ5j,
+                                                children: et.intl.string(
+                                                    "copy" === L ? ee.default["3JRCAt"] : ee.default.rqCZ5j,
                                                 ),
                                             }),
-                                            ("copy" === $ ? L : F) > 0 &&
+                                            ("copy" === L ? T : D) > 0 &&
                                                 (0, l.jsx)("span", {
-                                                    className: el.U9,
+                                                    className: en.U9,
                                                     children: (0, l.jsx)(
                                                         "span",
                                                         {
-                                                            className: z ? void 0 : el.r1,
+                                                            className: z ? void 0 : en.r1,
                                                             children: (0, l.jsx)(p.v, {
-                                                                text: en.intl.formatToPlainString(
-                                                                    "copy" === $
-                                                                        ? et.default.Pa7EPV
-                                                                        : et.default.VmZmz4,
-                                                                    { count: "copy" === $ ? L : F, limit: 5 },
+                                                                text: et.intl.formatToPlainString(
+                                                                    "copy" === L
+                                                                        ? ee.default.Pa7EPV
+                                                                        : ee.default.VmZmz4,
+                                                                    { count: "copy" === L ? T : D, limit: 5 },
                                                                 ),
                                                                 variant: "blurpleLight",
                                                             }),
                                                         },
-                                                        `${$}:${"copy" === $ ? L : F}`,
+                                                        `${L}:${"copy" === L ? T : D}`,
                                                     ),
                                                 }),
                                         ],
                                     }),
-                                    E
+                                    x
                                         ? (0, l.jsx)(g.l, {
                                               selectionMode: "single",
-                                              label: en.intl.string(et.default["/tVANr"]),
+                                              label: et.intl.string(ee.default["/tVANr"]),
                                               hideLabel: !0,
-                                              value: $,
+                                              value: L,
                                               options: [
                                                   {
                                                       id: "capture",
                                                       value: "capture",
-                                                      label: en.intl.string(et.default.sAGd6q),
+                                                      label: et.intl.string(ee.default.sAGd6q),
                                                   },
                                                   {
                                                       id: "copy",
                                                       value: "copy",
-                                                      label: en.intl.string(et.default.IYvgFp),
+                                                      label: et.intl.string(ee.default.IYvgFp),
                                                   },
                                               ],
                                               onSelectionChange: (e) => X.M.getState().setMode(e),
@@ -629,11 +633,11 @@ function eo(e) {
                                         : (0, l.jsx)(f.E, {
                                               variant: "body-xs/normal",
                                               color: "text-subtle",
-                                              children: en.intl.string(et.default.xOVu1x),
+                                              children: et.intl.string(ee.default.xOVu1x),
                                           }),
                                     (0, l.jsxs)(d.B, {
                                         gap: 6,
-                                        className: el.ay,
+                                        className: en.ay,
                                         children: [
                                             (0, l.jsxs)(d.B, {
                                                 direction: "horizontal",
@@ -641,7 +645,7 @@ function eo(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, l.jsx)("span", {
-                                                        className: el.Eb,
+                                                        className: en.Eb,
                                                         children: (0, l.jsx)(m.MagnifyingGlassIcon, {
                                                             size: "sm",
                                                             color: s.A.colors.ICON_DEFAULT,
@@ -649,7 +653,7 @@ function eo(e) {
                                                     }),
                                                     (0, l.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: en.intl.string(et.default.gHOWuP),
+                                                        children: et.intl.string(ee.default.gHOWuP),
                                                     }),
                                                 ],
                                             }),
@@ -659,15 +663,15 @@ function eo(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, l.jsx)("span", {
-                                                        className: el.Eb,
+                                                        className: en.Eb,
                                                         children: (0, l.jsx)(h.e, {
-                                                            shortcut: ["shift", en.intl.string(et.default.u2rQd3)],
+                                                            shortcut: ["shift", et.intl.string(ee.default.u2rQd3)],
                                                         }),
                                                     }),
                                                     (0, l.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: en.intl.string(
-                                                            "copy" === $ ? et.default.GoY1h0 : et.default.RUYdcC,
+                                                        children: et.intl.string(
+                                                            "copy" === L ? ee.default.GoY1h0 : ee.default.RUYdcC,
                                                         ),
                                                     }),
                                                 ],
@@ -678,12 +682,12 @@ function eo(e) {
                                                 gap: 8,
                                                 children: [
                                                     (0, l.jsx)("span", {
-                                                        className: el.Eb,
+                                                        className: en.Eb,
                                                         children: (0, l.jsx)(h.e, { shortcut: "esc" }),
                                                     }),
                                                     (0, l.jsx)(f.E, {
                                                         variant: "body-sm/medium",
-                                                        children: en.intl.string(et.default.xzUfkM),
+                                                        children: et.intl.string(ee.default.xzUfkM),
                                                     }),
                                                 ],
                                             }),
@@ -693,7 +697,7 @@ function eo(e) {
                             }),
                         }),
                     }),
-                    null != D && (0, l.jsx)(q, { target: D.element, reference: D.reference, point: D.point }),
+                    null != H && (0, l.jsx)(q, { target: H.element, reference: H.reference, point: H.point }),
                 ],
             }),
             document.body,
