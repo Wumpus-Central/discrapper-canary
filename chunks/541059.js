@@ -307,7 +307,7 @@ let W =
                                     n.e(50466),
                                     n.e(999272),
                                     n.e(560570),
-                                    n.e(797845),
+                                    n.e(221933),
                                     n.e(759760),
                                     n.e(174394),
                                     n.e(267526),
@@ -880,13 +880,13 @@ var eq = n(964661),
     e2 = n(214947),
     e1 = n(34188),
     e3 = n(577473),
-    e7 = n(564785),
-    e6 = n(765671),
+    e6 = n(564785),
+    e7 = n(765671),
     e8 = n(573999);
 function e4() {}
 function e5(e) {
     let { icon: t, label: n, selected: l = !1, decoration: o, showHoverGradient: a = !1, ref: r } = e,
-        { width: i, ref: s } = (0, e6.Ay)(),
+        { width: i, ref: s } = (0, e7.Ay)(),
         u = (0, eQ.A)(r, s);
     return (0, d.jsxs)("button", {
         ref: u,
@@ -894,7 +894,7 @@ function e5(e) {
         className: eZ()(e8.pc, { [e8.EV]: l }),
         onClick: e4,
         children: [
-            a && (0, d.jsx)(e7.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
+            a && (0, d.jsx)(e6.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
             (0, d.jsxs)("span", {
                 className: e8.Hq,
                 children: [
@@ -1172,7 +1172,7 @@ let tA = {
                                                 n.e(50466),
                                                 n.e(999272),
                                                 n.e(560570),
-                                                n.e(797845),
+                                                n.e(221933),
                                                 n.e(759760),
                                                 n.e(174394),
                                                 n.e(267526),
@@ -1358,7 +1358,7 @@ let tA = {
                                                 n.e(50466),
                                                 n.e(999272),
                                                 n.e(560570),
-                                                n.e(797845),
+                                                n.e(221933),
                                                 n.e(759760),
                                                 n.e(174394),
                                                 n.e(267526),

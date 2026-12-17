@@ -2,15 +2,17 @@ var a = n(284009),
     s = n.n(a),
     l = n(196765),
     r = n(371444),
-    h = n(392421),
-    i = n(602137),
+    i = n(392421),
+    h = n(602137),
     g = n(121894),
     u = n(855986),
-    S = n(734057),
-    o = n(679804);
-let C = new Set(),
-    T = { layoutType: r.C.LIST, sortOrder: i.T.CREATION_DATE, tagFilter: C, tagSetting: h.n.MATCH_SOME };
-class d {
+    S = n(847490),
+    o = n(734057),
+    C = n(167093),
+    T = n(679804);
+let d = new Set(),
+    c = { layoutType: r.C.LIST, sortOrder: h.T.CREATION_DATE, tagFilter: d, tagSetting: i.n.MATCH_SOME };
+class p {
     set;
     get;
     channelStates = {};
@@ -21,19 +23,19 @@ class d {
         let n = this.get(),
             a = this.getChannelState(t),
             s = { ...n.channelStates };
-        ((s[t] = { ...a, ...e }), (0, g.r)(() => this.set({ channelStates: s })));
+        ((s[t] = { ...a, ...e }), T.A.setLayout(t, s[t].layoutType), (0, g.r)(() => this.set({ channelStates: s })));
     };
     getChannelState = (t) => {
-        if (null == t) return T;
+        if (null == t) return c;
         let { channelStates: e } = this.get(),
             n = e[t];
         if (null == n) {
-            let e = S.A.getChannel(t);
+            let e = o.A.getChannel(t);
             (s()(null != e, "[Forum Channel Store] The channel should not be missing."),
                 (n = {
-                    layoutType: e.getDefaultLayout(),
+                    layoutType: (0, C.A)(e),
                     sortOrder: e.getDefaultSortOrder(),
-                    tagFilter: C,
+                    tagFilter: d,
                     tagSetting: e.getDefaultTagSetting(),
                 }));
         }
@@ -44,29 +46,33 @@ class d {
         (n.has(e) ? n.delete(e) : n.add(e), this.setTagFilter(t, n));
     };
     setTagFilter = (t, e) => {
-        (this.setChannelState(t, { tagFilter: e }), o.A.setFilterTagIds(e));
+        (this.setChannelState(t, { tagFilter: e }), T.A.setFilterTagIds(e));
     };
     setSortOrder = (t, e) => {
-        (this.setChannelState(t, { sortOrder: e }), o.A.setSortOrder(e));
+        (this.setChannelState(t, { sortOrder: e }), T.A.setSortOrder(e));
     };
     setLayoutType = (t, e) => {
-        (this.setChannelState(t, { layoutType: e }), o.A.setLayout(e));
+        this.setChannelState(t, { layoutType: e });
     };
     setTagSetting = (t, e) => {
-        (this.setChannelState(t, { tagSetting: e }), o.A.setTagSetting(e));
+        (this.setChannelState(t, { tagSetting: e }), T.A.setTagSetting(e));
     };
 }
-let c = (0, l.v)((t, e) => new d(t, e));
+let A = (0, l.v)((t, e) => new p(t, e));
 n.d(
     e,
     {},
     {
         R: function (t) {
-            let e = c();
-            return null == (0, u.bG)([S.A], () => S.A.getChannel(t)) ? T : e.getChannelState(t);
+            let e = A(),
+                n = (0, S.A)(),
+                a = (0, u.bG)([o.A], () => o.A.getChannel(t));
+            if (null == a) return c;
+            let s = e.getChannelState(t);
+            return a.isGameInvitesChannel() && !n ? { ...s, layoutType: r.C.GRID } : s;
         },
         p: function () {
-            return c;
+            return A;
         },
     },
 );

@@ -6385,6 +6385,22 @@
     }
   },
   {
+    "kind": "user",
+    "name": "2026-12-game-invites-channels-list-view",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-game-shop-layout-system",
     "kind": "user",
     "defaultConfig": {

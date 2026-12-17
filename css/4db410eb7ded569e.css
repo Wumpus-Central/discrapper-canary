@@ -124,6 +124,78 @@
     min-width: 0
 }
 
+.gameInviteAccessory_SOY5H6 {
+    align-self: center;
+    flex: 0 1 48%;
+    margin-inline-start: var(--space-12);
+    max-width: 312px;
+    min-width: 0;
+    width: 320px
+}
+
+@container lfg-list (max-width: 689px) {
+    .gameInviteAccessory_SOY5H6 {
+        flex-basis: 144px
+    }
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 {
+    align-items: stretch;
+    border-width: 0;
+    flex-direction: column;
+    gap: var(--space-12);
+    padding: var(--space-16)
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6:after {
+    border: 1px solid;
+    border-color: inherit;
+    border-radius: inherit;
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 .focusTarget_SOY5H6 {
+    position: absolute
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 .left_SOY5H6 {
+    align-self: stretch;
+    display: flex;
+    flex-basis: 0;
+    flex-direction: column;
+    gap: var(--space-12);
+    min-width: 0
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 .gameInviteAccessory_SOY5H6 {
+    margin-inline-start: var(--space-0)
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 .messageCountBox_SOY5H6 {
+    height: auto;
+    padding-top: var(--space-0)
+}
+
+.gameInvitePost_SOY5H6.gameInvitePost_SOY5H6 .messageCountIcon_SOY5H6 {
+    height: auto;
+    margin-top: var(--space-0)
+}
+
+.gameInviteMain_SOY5H6 {
+    align-items: center;
+    display: flex;
+    gap: var(--space-24);
+    min-width: 0
+}
+
+.gameInviteFooter_SOY5H6 {
+    display: flex;
+    flex-direction: column
+}
+
 .body_SOY5H6 {
     display: flex;
     flex: 1;
@@ -388,12 +460,6 @@
     top: 2px
 }
 
-.forumPost_R_sXJc {
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    pointer-events: none
-}
-
 .container_ijgixz {
     align-items: center;
     align-self: center;
@@ -459,23 +525,6 @@
 .header_R5EalT {
     margin-bottom: 4px;
     margin-top: 8px
-}
-
-.forumPost_MbQa-U {
-    background-color: var(--background-base-low);
-    border-radius: 0;
-    margin: 0 0 2px
-}
-
-.forumPost_MbQa-U:hover {
-    box-shadow: none;
-    transform: none
-}
-
-.container_MbQa-U .forumPost_MbQa-U:last-of-type {
-    border-end-end-radius: var(--radius-sm);
-    border-end-start-radius: var(--radius-sm);
-    margin-bottom: 0
 }
 
 .container_d5S8Xh {
@@ -759,4 +808,4 @@
     }
 }
 
-/*# sourceMappingURL=5aa4942e5de32d82.css.map*/
+/*# sourceMappingURL=4db410eb7ded569e.css.map*/

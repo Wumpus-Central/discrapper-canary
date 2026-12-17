@@ -10,9 +10,9 @@ var s = n(435558),
     N = n(620632),
     h = n(73153),
     I = n(7584),
-    f = n(815807),
+    C = n(815807),
     m = n(95701),
-    C = n(671759),
+    f = n(671759),
     A = n(619019),
     p = n(537975),
     L = n(734057),
@@ -23,8 +23,8 @@ let v = g.XlH.CLOSED,
     H = {},
     O = !1,
     R = !1,
-    U = null,
-    G = [
+    G = null,
+    U = [
         "name",
         "type",
         "topic_",
@@ -49,7 +49,7 @@ let v = g.XlH.CLOSED,
         "themeColor",
         "application_id",
     ];
-function j(e, t, n) {
+function j(e, t, n, r) {
     switch (e) {
         case "topic_":
             return t ?? "";
@@ -59,16 +59,16 @@ function j(e, t, n) {
             return t ?? T.T.LATEST_ACTIVITY;
         case "defaultForumLayout":
             if (n === g.rbe.GUILD_MEDIA) return c.C.GRID;
-            if (null == t || t === c.C.DEFAULT) return c.C.LIST;
+            if (null == t || t === c.C.DEFAULT) return r ? c.C.GRID : c.C.LIST;
             return t;
         case "rateLimitPerUser_":
         case "defaultThreadRateLimitPerUser":
             return t ?? 0;
         case "defaultReactionEmoji":
             if (null == t) return null;
-            if ((0, f.is)(t.emojiId)) return { emojiId: t.emojiId };
-            let r = t.emojiName;
-            return null == r || "" === r ? null : { emojiName: I.Ay.translateInlineEmojiToSurrogates(r) };
+            if ((0, C.is)(t.emojiId)) return { emojiId: t.emojiId };
+            let i = t.emojiName;
+            return null == i || "" === i ? null : { emojiName: I.Ay.translateInlineEmojiToSurrogates(i) };
         default:
             return t;
     }
@@ -93,19 +93,20 @@ let M = d().debounce(() => {
     if (null == a || null == l) return !1;
     let e = a.toJS(),
         t = l.toJS(),
-        n = e.type;
-    G.every((r) => {
-        let i = e[r],
-            l = t[r],
-            a = j(r, i, n),
-            u = j(r, l, n);
-        return d().isEqual(a, u);
+        n = e.type,
+        r = a.isGameInvitesChannel();
+    U.every((i) => {
+        let l = e[i],
+            a = t[i],
+            u = j(i, l, n, r),
+            o = j(i, a, n, r);
+        return d().isEqual(u, o);
     }) &&
         a !== l &&
         ((a = l), F.emitChange());
 }, 500);
 function P(e) {
-    return new C.A({
+    return new f.A({
         code: e.code,
         temporary: e.temporary,
         revoked: e.revoked,
@@ -187,7 +188,7 @@ class B extends S.Ay.Store {
             invites: H,
             selectedOverwriteId: o,
             hasChanges: this.hasChanges(),
-            analyticsLocation: U,
+            analyticsLocation: G,
         };
     }
 }
@@ -197,7 +198,7 @@ let F = new B(h.h, {
             if (null == t) return b();
             ((v = g.XlH.OPEN),
                 (a = l = t),
-                (U = "location" in e && null != e.location ? e.location : null),
+                (G = "location" in e && null != e.location ? e.location : null),
                 (i = "subsection" in e ? e.subsection : null),
                 null != a && (a = a.set("nsfw", a.isNSFW())),
                 (u = L.A.getChannel(a.parent_id)),
@@ -244,9 +245,9 @@ let F = new B(h.h, {
                 defaultReactionEmoji: N,
                 rtcRegion: h,
                 videoQualityMode: I,
-                availableTags: f,
+                availableTags: C,
                 defaultSortOrder: m,
-                defaultForumLayout: C,
+                defaultForumLayout: f,
                 defaultTagSetting: A,
                 iconEmoji: p,
                 themeColor: L,
@@ -270,10 +271,10 @@ let F = new B(h.h, {
                 void 0 !== h && (a = a.set("rtcRegion", h)),
                 null != I && (a = a.set("videoQualityMode", I)),
                 void 0 !== N && (a = a.set("defaultReactionEmoji", N)),
-                null != f && (a = a.set("availableTags", f)),
+                null != C && (a = a.set("availableTags", C)),
                 null != m && (a = a.set("defaultSortOrder", m)),
                 null != A && (a = a.set("defaultTagSetting", A)),
-                null != C && (a = a.set("defaultForumLayout", C)),
+                null != f && (a = a.set("defaultForumLayout", f)),
                 void 0 !== p && (a = a.set("iconEmoji", p)),
                 null != L && (a = a.set("themeColor", L)),
                 void 0 !== g && (a = a.set("application_id", g)),

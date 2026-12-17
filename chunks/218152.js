@@ -59,7 +59,12 @@ class C {
     };
     setCardHeight = (e, t) => {
         let { listViewCardHeights: s, cardHeightVersion: i } = this.get();
-        s[e] !== t && ((s[e] = t), this.set({ cardHeightVersion: i + 1 }));
+        s[e] !== t &&
+            ((s[e] = t),
+            this.set({
+                listViewCardHeights: u.A.getChannel(this.channelId)?.isGameInvitesChannel() ? { ...s } : s,
+                cardHeightVersion: i + 1,
+            }));
     };
     setNameError = (e) => {
         this.set({ nameError: e });
@@ -120,7 +125,7 @@ class C {
             p.A.clearForumSearch(this.channelId));
     };
 }
-let F = n.createContext(null);
+let A = n.createContext(null);
 s.d(
     t,
     {},
@@ -128,14 +133,14 @@ s.d(
         Cp: function (e) {
             let { children: t, channel: s } = e,
                 r = n.useMemo(() => (0, h.h)((e, t) => new C(s.id, e, t)), [s]);
-            return (0, i.jsx)(F.Provider, { value: r, children: t });
+            return (0, i.jsx)(A.Provider, { value: r, children: t });
         },
         ST: function () {
-            let e = n.useContext(F);
+            let e = n.useContext(A);
             return (a()(null != e, "[useForumPostComposerStore] Context should not be null"), e);
         },
         kU: function (e, t) {
-            let s = n.useContext(F);
+            let s = n.useContext(A);
             return (a()(null != s, "[useForumPostComposerStore] Context should not be null"), s(e, t));
         },
     },

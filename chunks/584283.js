@@ -1,69 +1,71 @@
-(n.d(t, { P0: () => eC, em: () => ev }), n(321073));
+(n.d(t, { P0: () => eT, em: () => eC }), n(321073));
 var i = n(477900),
     l = n(582128),
-    s = n(350835),
-    r = n(855986),
-    a = n(834730),
-    o = n(138175),
-    d = n(192308),
-    c = n(456060),
-    u = n(793574),
-    m = n(688810),
-    h = n(572211),
-    g = n(354287),
-    p = n(112150),
-    A = n(616356),
-    f = n(495867),
+    a = n(503698),
+    r = n.n(a),
+    o = n(350835),
+    s = n(855986),
+    c = n(834730),
+    d = n(138175),
+    u = n(192308),
+    m = n(456060),
+    p = n(793574),
+    g = n(688810),
+    A = n(572211),
+    I = n(354287),
+    h = n(112150),
+    f = n(616356),
+    y = n(495867),
     x = n(486020),
-    I = n(723702),
+    v = n(723702),
     E = n(485045),
-    v = n(762644),
-    C = n(221486),
-    _ = n(768349),
+    C = n(762644),
+    T = n(221486),
+    N = n(768349),
     j = n(902435),
-    N = n(146587);
-function y(e) {
-    let { currentUserId: t, message: l, application: s, channel: a, analyticsLocations: o, onView: y } = e,
-        { staticBannerSrc: b, videoBannerSrc: T, bannerAspectRatio: S } = (0, p.f)(s),
-        k = x.Ay.getApplicationIconURL({ id: s.id, icon: s.icon }),
-        R = (0, C.i)(s),
-        L = (0, r.bG)([A.A], () => A.A.getCurrentUserActiveStream()),
-        M = (0, r.bG)([f.A], () => f.A.getChannelId()),
-        P = (0, v.A)(l.id),
-        O = (0, i.jsx)(i.Fragment, { children: (0, c.uk)(l, a, t) }),
-        { analyticsLocations: D } = (0, m.Ay)(o, u.A.REQUEST_TO_STREAM_INVITE_EMBED),
-        G = (0, E.W)({ location: "RequestToStreamInviteEmbed" }),
-        U = G ? N.intl.string(j.default.K0spYL) : N.intl.string(j.default["5+172e"]),
-        w = !1;
+    S = n(146587);
+function b(e) {
+    let { currentUserId: t, message: l, application: a, channel: r, analyticsLocations: o, onView: c } = e,
+        { staticBannerSrc: d, videoBannerSrc: b, bannerAspectRatio: _ } = (0, h.f)(a),
+        R = x.Ay.getApplicationIconURL({ id: a.id, icon: a.icon }),
+        k = (0, T.i)(a),
+        O = (0, s.bG)([f.A], () => f.A.getCurrentUserActiveStream()),
+        L = (0, s.bG)([y.A], () => y.A.getChannelId()),
+        P = (0, C.A)(l.id),
+        M = (0, i.jsx)(i.Fragment, { children: (0, m.uk)(l, r, t) }),
+        { analyticsLocations: U } = (0, g.Ay)(o, p.A.REQUEST_TO_STREAM_INVITE_EMBED),
+        D = (0, E.W)({ location: "RequestToStreamInviteEmbed" }),
+        G = D ? S.intl.string(j.default.K0spYL) : S.intl.string(j.default["5+172e"]),
+        B = !1;
     return (
         P
-            ? ((U = N.intl.string(j.default.u4QmWl)), (w = !0))
-            : null != L
-              ? ((U = N.intl.string(j.default.P0wwmM)), (w = !0))
-              : M !== a.id
-                ? ((U = N.intl.string(j.default.qRXats)), (w = !0))
-                : null == R && ((U = N.intl.string(j.default["43zohO"])), (w = !0)),
-        (0, i.jsx)(h.h, {
-            header: N.intl.string(j.default.nAyuPp),
-            title: s.name,
-            staticBannerSrc: b,
-            videoBannerSrc: T,
-            bannerAspectRatio: S,
-            iconSrc: k ?? void 0,
-            info: O,
+            ? ((G = S.intl.string(j.default.u4QmWl)), (B = !0))
+            : null != O
+              ? ((G = S.intl.string(j.default.P0wwmM)), (B = !0))
+              : L !== r.id
+                ? ((G = S.intl.string(j.default.qRXats)), (B = !0))
+                : null == k && ((G = S.intl.string(j.default["43zohO"])), (B = !0)),
+        (0, i.jsx)(A.h, {
+            header: S.intl.string(j.default.nAyuPp),
+            title: a.name,
+            staticBannerSrc: d,
+            videoBannerSrc: b,
+            bannerAspectRatio: _,
+            iconSrc: R ?? void 0,
+            info: M,
             actions:
                 l.author.id === t
                     ? []
                     : [
                           {
-                              label: U,
-                              trackingArea: g.kY.STREAM,
-                              disabled: w,
+                              label: G,
+                              trackingArea: I.kY.STREAM,
+                              disabled: B,
                               onClick: () => {
-                                  null != R &&
-                                      ((0, I.uF)() && !G
-                                          ? (0, C.X)(R, D)
-                                          : (0, d.mM)(async () => {
+                                  null != k &&
+                                      ((0, v.uF)() && !D
+                                          ? (0, T.X)(k, U)
+                                          : (0, u.mM)(async () => {
                                                 let { default: e } = await Promise.all([
                                                     n.e(249169),
                                                     n.e(329391),
@@ -85,101 +87,101 @@ function y(e) {
                                                     n.e(190088),
                                                 ]).then(n.bind(n, 235233));
                                                 return (t) =>
-                                                    (0, i.jsx)(e, { ...t, sourcePID: R?.pid, analyticsLocations: D });
+                                                    (0, i.jsx)(e, { ...t, sourcePID: k?.pid, analyticsLocations: U });
                                             }));
                               },
                           },
                       ],
             trackingConfig: {
-                id: s.id,
-                linkType: _.J.REQUEST_TO_STREAM,
-                guildId: a.guild_id,
-                channelId: a.id,
+                id: a.id,
+                linkType: N.J.REQUEST_TO_STREAM,
+                guildId: r.guild_id,
+                channelId: r.id,
                 messageId: l.id,
-                onView: y,
+                onView: c,
                 isDeadEnd: P,
-                analyticsLocations: D,
+                analyticsLocations: U,
             },
         })
     );
 }
-var b = n(666176),
-    T = n(46653),
-    S = n(629016),
-    k = n(491009),
-    R = n(290863),
-    L = n(894768),
+var _ = n(666176),
+    R = n(46653),
+    k = n(629016),
+    O = n(491009),
+    L = n(290863),
+    P = n(894768),
     M = n(287809),
-    P = n(454292),
-    O = n(628289),
-    D = n(125017),
-    G = n(104171),
-    U = n(414499),
+    U = n(454292),
+    D = n(628289),
+    G = n(125017),
+    B = n(104171),
+    V = n(414499),
     w = n(359800),
-    B = n(660298),
-    H = n(574660),
-    V = n(409626),
-    F = n(692969),
-    Y = n(928550),
-    z = n(913659),
-    K = n(659051),
-    W = n(359549),
-    J = n(835517),
+    J = n(660298),
+    Y = n(574660),
+    z = n(409626),
+    H = n(692969),
+    W = n(928550),
+    F = n(913659),
+    q = n(659051),
+    X = n(359549),
+    $ = n(835517),
     Z = n(73153),
-    X = n(635377);
-let q = new (n.n(X)())({ max: 500 });
-class $ extends r.Ay.Store {
+    K = n(635377);
+let Q = new (n.n(K)())({ max: 500 });
+class ee extends s.Ay.Store {
     static displayName = "MessageActivityInviteCoverImageStore";
     getCoverImageURL(e) {
         let { messageId: t } = e;
-        return q.get(t);
+        return Q.get(t);
     }
 }
-let Q = new $(Z.h, {
+let et = new ee(Z.h, {
     SET_MESSAGE_ACTIVITY_INVITE_COVER_IMAGE_URL: function (e) {
         let { messageId: t, coverImageURL: n } = e;
-        if (q.get(t) === n) return !1;
-        q.set(t, n);
+        if (Q.get(t) === n) return !1;
+        Q.set(t, n);
     },
 });
-var ee = n(939249),
-    et = n(273626),
-    en = n(823545),
-    ei = n(596344),
-    el = n(652215),
-    es = n(878831),
-    er = n(657167);
-function ea(e) {
-    let { applicationName: t, iconSrc: n, viewAction: l, trackingConfig: s } = e,
-        { primaryColor: r, secondaryColor: o } = (0, en.A)(n),
-        d = `linear-gradient(45deg, ${r}, ${o})`,
-        c = (0, g.DC)(s),
-        u = (0, i.jsx)(a.E, { variant: "body-sm/semibold", color: "none", children: t }),
-        m = null == l ? u : (0, i.jsx)(ee.D, { onClick: l, className: er.Qi, children: u });
+var en = n(939249),
+    ei = n(273626),
+    el = n(823545),
+    ea = n(596344),
+    er = n(652215),
+    eo = n(878831),
+    es = n(657167);
+function ec(e) {
+    let { applicationName: t, iconSrc: n, viewAction: l, trackingConfig: a } = e,
+        { primaryColor: r, secondaryColor: o } = (0, el.A)(n),
+        s = `linear-gradient(45deg, ${r}, ${o})`,
+        d = (0, I.DC)(a),
+        u = (0, i.jsx)(c.E, { variant: "body-sm/semibold", color: "none", children: t }),
+        m = null == l ? u : (0, i.jsx)(en.D, { onClick: l, className: es.Qi, children: u });
     return (0, i.jsxs)("div", {
-        ref: c,
-        className: er.Xy,
-        style: { background: d },
+        ref: d,
+        className: es.Xy,
+        style: { background: s },
         children: [
-            (0, i.jsx)(a.E, {
+            (0, i.jsx)(c.E, {
                 variant: "body-xs/semibold",
                 color: "none",
-                className: er.xn,
-                children: N.intl.string(N.t.pkq6Vq),
+                className: es.xn,
+                children: S.intl.string(S.t.pkq6Vq),
             }),
             (0, i.jsxs)("div", {
-                className: er.fi,
+                className: es.fi,
                 children: [
-                    null != n ? (0, i.jsx)("img", { className: er.V$, src: n, alt: "" }) : null,
+                    null != n ? (0, i.jsx)("img", { className: es.V$, src: n, alt: "" }) : null,
                     (0, i.jsxs)("div", {
-                        className: er.Cr,
+                        className: es.Cr,
                         children: [
                             m,
-                            (0, i.jsx)(a.E, {
+                            (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
                                 color: "none",
-                                className: er.Jl,
-                                children: N.intl.string(N.t["Sq/E1I"]),
+                                className: es.Jl,
+                                children: S.intl.string(S.t["Sq/E1I"]),
                             }),
                         ],
                     }),
@@ -188,36 +190,36 @@ function ea(e) {
         ],
     });
 }
-function eo(e) {
+function ed(e) {
     let {
             message: t,
             application: n,
-            applicationName: s,
-            channel: o,
-            header: d,
-            currentUserId: u,
-            launchableAppId: m,
+            applicationName: a,
+            channel: r,
+            header: o,
+            currentUserId: d,
+            launchableAppId: u,
             tryWithGdnAction: p,
-            staticBannerSrc: A,
-            hideBanner: f = !1,
-            onClickContent: x,
-            iconSrc: I,
-            onView: E,
+            staticBannerSrc: g,
+            hideBanner: h = !1,
+            onClickContent: f,
+            iconSrc: y,
+            onView: x,
             presenceActivity: v,
-            analyticsLocations: C,
+            analyticsLocations: E,
         } = e,
-        j = (0, r.bG)([ei.A], () => ei.A.getMessages(o.id)),
-        y = l.useMemo(() => {
+        C = (0, s.bG)([ea.A], () => ea.A.getMessages(r.id)),
+        T = l.useMemo(() => {
             var e, i;
             let l = [];
-            return (null != m
+            return (null != u
                 ? (l = [
                       {
-                          label: N.intl.string(N.t["s+J8Dl"]),
-                          trackingArea: g.kY.PLAY,
+                          label: S.intl.string(S.t["s+J8Dl"]),
+                          trackingArea: I.kY.PLAY,
                           isDeadEnd: !0,
                           onClick: () => {
-                              et.A.launch({ applicationId: m });
+                              ei.A.launch({ applicationId: u });
                           },
                       },
                   ])
@@ -225,104 +227,104 @@ function eo(e) {
             l.length > 0 &&
                 ((e = t.id),
                 (i = n.id),
-                j.hasAnyAfter(
+                C.hasAnyAfter(
                     e,
                     (e) =>
                         null != e.activity &&
                         e.application?.id === i &&
-                        e.activity.type === el.xL.JOIN &&
-                        !(0, K.A)(v, e, i),
+                        e.activity.type === er.xL.JOIN &&
+                        !(0, q.A)(v, e, i),
                     25,
                 )))
                 ? []
                 : l;
-        }, [m, p, j, v, n.id, t.id]),
-        b = y.some((e) => e.trackingArea === g.kY.CLOUD_PLAY);
-    (0, es.A)(b, C);
-    let T = y.length > 0,
-        S = l.useMemo(
+        }, [u, p, C, v, n.id, t.id]),
+        j = T.some((e) => e.trackingArea === I.kY.CLOUD_PLAY);
+    (0, eo.A)(j, E);
+    let b = T.length > 0,
+        _ = l.useMemo(
             () =>
-                (0, i.jsx)(a.E, {
+                (0, i.jsx)(c.E, {
                     variant: "body-xs/medium",
-                    className: er.h_,
+                    className: es.h_,
                     color: "none",
                     lineClamp: 3,
-                    children: (0, c.BE)(t, s, o, u, T),
+                    children: (0, m.BE)(t, a, r, d, b),
                 }),
-            [t, s, o, u, T],
+            [t, a, r, d, b],
         ),
-        k = {
+        R = {
             id: n.id,
-            linkType: _.J.RICH_PRESENCE_INVITE,
-            onView: E,
+            linkType: N.J.RICH_PRESENCE_INVITE,
+            onView: x,
             referrerId: t.author.id,
-            guildId: o.guild_id,
+            guildId: r.guild_id,
             channelId: t.channel_id,
             messageId: t.id,
             isDeadEnd: !0,
-            appEmbedState: _.f.DEAD,
+            appEmbedState: N.f.DEAD,
         };
-    return 0 === y.length
-        ? (0, i.jsx)(ea, { applicationName: s, iconSrc: I, viewAction: x, trackingConfig: k })
-        : (0, i.jsx)(h.h, {
-              header: d,
-              title: s,
-              staticBannerSrc: A,
-              hideBanner: f,
-              onClickBanner: x,
-              bannerAspectRatio: h.u.ACTIVITY,
-              iconSrc: I ?? void 0,
-              info: S,
-              actions: y,
+    return 0 === T.length
+        ? (0, i.jsx)(ec, { applicationName: a, iconSrc: y, viewAction: f, trackingConfig: R })
+        : (0, i.jsx)(A.h, {
+              header: o,
+              title: a,
+              staticBannerSrc: g,
+              hideBanner: h,
+              onClickBanner: f,
+              bannerAspectRatio: A.u.ACTIVITY,
+              iconSrc: y ?? void 0,
+              info: _,
+              actions: T,
               primaryActionFirst: !0,
-              onClickContent: x,
-              trackingConfig: k,
+              onClickContent: f,
+              trackingConfig: R,
           });
 }
-var ed = n(915092);
-function ec(e) {
+var eu = n(915092);
+function em(e) {
     var t, n;
-    let s,
+    let a,
         {
-            analyticsLocations: a,
+            analyticsLocations: r,
             application: o,
-            channel: d,
-            currentUserId: u,
-            currentUserPresenceActivity: m,
-            hideParty: h,
-            hideBanner: p,
+            channel: c,
+            currentUserId: d,
+            currentUserPresenceActivity: u,
+            hideParty: p,
+            hideBanner: g,
             message: A,
-            onView: f,
-            partyStatusElement: I,
-            presenceActivity: E,
+            onView: h,
+            partyStatusElement: f,
+            presenceActivity: y,
         } = e,
         v = o.isEmbedded,
-        { iconSrc: C, name: _ } = (function (e, t) {
+        { iconSrc: E, name: C } = (function (e, t) {
             let { bot: n } = t;
             return {
                 iconSrc:
-                    (e.activity?.icon_override != null ? (0, z.uD)(t.id, e.activity?.icon_override) : null) ??
+                    (e.activity?.icon_override != null ? (0, F.uD)(t.id, e.activity?.icon_override) : null) ??
                     x.Ay.getApplicationIconURL({ id: t.id, icon: t.icon, bot: n }),
                 name: e.activity?.name_override ?? t.name,
             };
         })(A, o),
-        j =
+        T =
             ((e) => {
                 let { messageId: t, presenceActivity: n, application: i } = e,
-                    { cachedImageURL: s, imageURL: a } = (0, r.cf)(
-                        [Q],
+                    { cachedImageURL: a, imageURL: r } = (0, s.cf)(
+                        [et],
                         () =>
                             (function (e) {
                                 let { messageId: t, presenceActivity: n, application: i } = e,
-                                    l = Q.getCoverImageURL({ messageId: t });
+                                    l = et.getCoverImageURL({ messageId: t });
                                 if (null === l) return { cachedImageURL: null, imageURL: null };
-                                let s = 600 * (0, J.A)(),
+                                let a = 600 * (0, $.A)(),
                                     r =
                                         (n?.assets?.invite_cover_image != null
-                                            ? (0, z.uD)(n.application_id, n.assets.invite_cover_image, s)
+                                            ? (0, F.uD)(n.application_id, n.assets.invite_cover_image, a)
                                             : null) ??
                                         l ??
-                                        i.getCoverImageURL(s) ??
+                                        i.getCoverImageURL(a) ??
                                         null;
                                 return { cachedImageURL: l, imageURL: r };
                             })({ messageId: t, presenceActivity: n, application: i }),
@@ -330,7 +332,7 @@ function ec(e) {
                     );
                 return (
                     l.useEffect(() => {
-                        s !== a &&
+                        a !== r &&
                             (function (e) {
                                 let { messageId: t, coverImageURL: n } = e;
                                 Z.h.dispatch({
@@ -338,164 +340,164 @@ function ec(e) {
                                     messageId: t,
                                     coverImageURL: n,
                                 });
-                            })({ messageId: t, coverImageURL: a });
-                    }, [s, a, t]),
-                    a
+                            })({ messageId: t, coverImageURL: r });
+                    }, [a, r, t]),
+                    r
                 );
-            })({ messageId: A.id, presenceActivity: E, application: o }) ?? void 0,
-        { openGameProfileModal: y, launchableAppId: b } =
+            })({ messageId: A.id, presenceActivity: y, application: o }) ?? void 0,
+        { openGameProfileModal: N, launchableAppId: j } =
             ((t = o.id),
             (n = A.author.id),
-            (s = (0, Y.dB)(t)),
+            (a = (0, W.dB)(t)),
             {
-                openGameProfileModal: (0, F.A)({
+                openGameProfileModal: (0, H.A)({
                     location: "Rich Presence Activity Invite Embed",
                     applicationId: t,
-                    source: V.GameProfileSources.Embed,
+                    source: z.GameProfileSources.Embed,
                     trackEntryPointImpression: !0,
                     sourceUserId: n,
                 }),
-                launchableAppId: s,
+                launchableAppId: a,
             }),
-        T = (0, W.Ay)({ application: o, analyticsLocations: a }),
-        S = l.useMemo(() => {
-            if (null != T)
+        b = (0, X.Ay)({ application: o, analyticsLocations: r }),
+        _ = l.useMemo(() => {
+            if (null != b)
                 return {
-                    label: N.intl.string(N.t["jaYS/h"]),
-                    icon: U.CloudIcon,
-                    trackingArea: g.kY.CLOUD_PLAY,
-                    onClick: T,
+                    label: S.intl.string(S.t["jaYS/h"]),
+                    icon: V.CloudIcon,
+                    trackingArea: I.kY.CLOUD_PLAY,
+                    onClick: b,
                 };
-        }, [T]),
-        k = (0, H.F)(o),
-        R = l.useMemo(() => (null != y ? y : null != k && v ? k : void 0), [v, y, k]),
-        { canStartAuthorization: L, hasAlreadyLinked: M, startAuthorization: P } = (0, B.RD)(o),
-        O = (0, w.z)(P, M),
-        D = !(0, K.A)(E, A, o.id),
-        G = (0, c.n$)(_, A.activity?.type, D);
-    return D
-        ? (0, i.jsx)(eo, {
+        }, [b]),
+        R = (0, Y.F)(o),
+        k = l.useMemo(() => (null != N ? N : null != R && v ? R : void 0), [v, N, R]),
+        { canStartAuthorization: O, hasAlreadyLinked: L, startAuthorization: P } = (0, J.RD)(o),
+        M = (0, w.z)(P, L),
+        U = !(0, q.A)(y, A, o.id),
+        D = (0, m.n$)(C, A.activity?.type, U);
+    return U
+        ? (0, i.jsx)(ed, {
               message: A,
               application: o,
-              applicationName: _,
-              channel: d,
-              header: G,
-              currentUserId: u,
-              launchableAppId: b,
-              tryWithGdnAction: S,
-              staticBannerSrc: j,
-              hideBanner: p,
-              onClickContent: R,
-              iconSrc: C,
-              onView: f,
-              presenceActivity: E,
-              analyticsLocations: a,
+              applicationName: C,
+              channel: c,
+              header: D,
+              currentUserId: d,
+              launchableAppId: j,
+              tryWithGdnAction: _,
+              staticBannerSrc: T,
+              hideBanner: g,
+              onClickContent: k,
+              iconSrc: E,
+              onView: h,
+              presenceActivity: y,
+              analyticsLocations: r,
           })
-        : (0, i.jsx)(ed.A, {
+        : (0, i.jsx)(eu.A, {
               message: A,
               application: o,
-              applicationName: _,
-              channel: d,
-              header: G,
-              currentUserId: u,
+              applicationName: C,
+              channel: c,
+              header: D,
+              currentUserId: d,
               isEmbeddedApplication: v,
-              tryWithGdnAction: S,
-              staticBannerSrc: j,
-              hideBanner: p,
-              onClickContent: R,
-              iconSrc: C,
-              onView: f,
-              presenceActivity: E,
-              currentUserPresenceActivity: m,
-              hideParty: h,
-              partyStatusElement: I,
-              analyticsLocations: a,
-              canPromptAuth: L && !M,
-              startAuthorization: O,
+              tryWithGdnAction: _,
+              staticBannerSrc: T,
+              hideBanner: g,
+              onClickContent: k,
+              iconSrc: E,
+              onView: h,
+              presenceActivity: y,
+              currentUserPresenceActivity: u,
+              hideParty: p,
+              partyStatusElement: f,
+              analyticsLocations: r,
+              canPromptAuth: O && !L,
+              startAuthorization: M,
           });
 }
-var eu = n(172710);
-function em(e) {
-    let { application: t, message: n, header: s, onClickContent: r, onView: o, guildId: d } = e,
-        c = l.useMemo(
+var ep = n(172710);
+function eg(e) {
+    let { application: t, message: n, header: a, onClickContent: r, onView: o, guildId: s } = e,
+        d = l.useMemo(
             () =>
-                (0, i.jsx)(a.E, {
+                (0, i.jsx)(c.E, {
                     variant: "body-xs/medium",
-                    className: er.h_,
+                    className: es.h_,
                     color: "none",
                     lineClamp: 1,
-                    children: N.intl.string(N.t["84qx9r"]),
+                    children: S.intl.string(S.t["84qx9r"]),
                 }),
             [],
         );
-    return (0, i.jsx)(h.h, {
-        header: s,
+    return (0, i.jsx)(A.h, {
+        header: a,
         title: t.name,
-        iconSrc: b.HT.getWhiteIconURL(),
-        info: c,
+        iconSrc: _.HT.getWhiteIconURL(),
+        info: d,
         onClickContent: r,
         trackingConfig: {
             id: t.id,
-            linkType: _.J.RICH_PRESENCE_INVITE,
+            linkType: N.J.RICH_PRESENCE_INVITE,
             onView: o,
             referrerId: n.author.id,
-            guildId: d,
+            guildId: s,
             channelId: n.channel_id,
             messageId: n.id,
             isDeadEnd: !0,
         },
     });
 }
-var eh = n(432017),
-    eg = n(693879),
-    ep = n(353411);
+var eA = n(432017),
+    eI = n(693879),
+    eh = n(353411);
 n(487887);
-var eA = n(206589);
-function ef(e) {
+var ef = n(206589);
+function ey(e) {
     var t;
     let {
             application: n,
-            message: s,
+            message: a,
             header: r,
             presenceActivity: o,
-            hideParty: d,
-            partyStatusElement: c,
+            hideParty: s,
+            partyStatusElement: d,
             currentUserPresenceActivity: u,
             onClickContent: m,
             onView: p,
-            guildId: A,
+            guildId: g,
         } = e,
-        f = (0, eA.w)(u, o),
-        x = (0, ep.Gq)(o, s.author, "Invite Embed"),
-        I = l.useMemo(() => {
+        h = (0, ef.w)(u, o),
+        f = (0, eh.Gq)(o, a.author, "Invite Embed"),
+        y = l.useMemo(() => {
             let e = [];
             return (
-                f ||
+                h ||
                     e.push({
-                        label: x.label ?? N.intl.string(N.t.VJlc0S),
-                        trackingArea: g.kY.SYNC,
+                        label: f.label ?? S.intl.string(S.t.VJlc0S),
+                        trackingArea: I.kY.SYNC,
                         onClick: () => {
-                            x.onClick();
+                            f.onClick();
                         },
-                        disabled: x.disabled,
-                        disabledReason: x.disabled ? x.tooltip : void 0,
+                        disabled: f.disabled,
+                        disabledReason: f.disabled ? f.tooltip : void 0,
                     }),
                 e
             );
-        }, [f, x]),
-        E =
+        }, [h, f]),
+        x =
             null != o && null != o.details && null != o.state
-                ? N.intl.formatToPlainString(N.t.JCvHtx, { track: o.details, artist: o.state })
+                ? S.intl.formatToPlainString(S.t.JCvHtx, { track: o.details, artist: o.state })
                 : n.name,
         v = o?.timestamps?.start ?? o?.created_at,
-        C = l.useMemo(
+        E = l.useMemo(
             () =>
                 null != v
                     ? (0, i.jsxs)("div", {
-                          className: er.Ym,
+                          className: es.Ym,
                           children: [
-                              (0, i.jsx)(eh.MusicIcon, { size: "xxs", color: "currentColor" }),
-                              (0, i.jsx)(eg.z, {
+                              (0, i.jsx)(eA.MusicIcon, { size: "xxs", color: "currentColor" }),
+                              (0, i.jsx)(eI.z, {
                                   entry: { start: v, end: o?.timestamps?.end },
                                   textColor: "currentColor",
                                   textTabularNumbers: !1,
@@ -505,42 +507,42 @@ function ef(e) {
                     : null,
             [v, o?.timestamps?.end],
         ),
-        j = l.useMemo(
+        C = l.useMemo(
             () =>
                 (0, i.jsxs)("div", {
-                    className: er.pq,
+                    className: es.pq,
                     children: [
-                        (0, i.jsx)(a.E, {
+                        (0, i.jsx)(c.E, {
                             variant: "body-xs/normal",
-                            className: er.dS,
+                            className: es.dS,
                             color: "none",
                             lineClamp: 1,
-                            children: C,
+                            children: E,
                         }),
-                        d ? null : c,
+                        s ? null : d,
                     ],
                 }),
-            [C, d, c],
+            [E, s, d],
         );
-    return (0, i.jsx)(h.h, {
+    return (0, i.jsx)(A.h, {
         header: r,
-        title: E,
+        title: x,
         iconSrc:
             ((t = n.id),
             (null == o || null == o.assets || null == o.assets.large_image
                 ? null
-                : (0, z.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
-        info: j,
-        actions: I,
+                : (0, F.uD)(t, o.assets.large_image, [160, 160])) ?? void 0),
+        info: C,
+        actions: y,
         onClickContent: m,
         trackingConfig: {
             id: n.id,
-            linkType: _.J.RICH_PRESENCE_INVITE,
+            linkType: N.J.RICH_PRESENCE_INVITE,
             onView: p,
-            referrerId: s.author.id,
-            guildId: A,
-            channelId: s.channel_id,
-            messageId: s.id,
+            referrerId: a.author.id,
+            guildId: g,
+            channelId: a.channel_id,
+            messageId: a.id,
         },
     });
 }
@@ -548,127 +550,140 @@ function ex(e) {
     let {
             application: t,
             currentUserPresenceActivity: n,
-            hideParty: s,
+            hideParty: a,
             message: r,
-            onView: a,
-            partyStatusElement: o,
-            presenceActivity: d,
-            guildId: u,
+            onView: o,
+            partyStatusElement: s,
+            presenceActivity: c,
+            guildId: d,
         } = e,
-        m = !(0, K.A)(d, r, t.id),
-        h = (0, c.n$)(t.name, r.activity?.type, m),
+        u = !(0, q.A)(c, r, t.id),
+        p = (0, m.n$)(t.name, r.activity?.type, u),
         g = l.useMemo(() => {
-            if (null != d) return () => (0, eu.Mp)(d);
-        }, [d]);
-    return m
-        ? (0, i.jsx)(em, { application: t, message: r, header: h, onClickContent: g, onView: a, guildId: u })
-        : (0, i.jsx)(ef, {
+            if (null != c) return () => (0, ep.Mp)(c);
+        }, [c]);
+    return u
+        ? (0, i.jsx)(eg, { application: t, message: r, header: p, onClickContent: g, onView: o, guildId: d })
+        : (0, i.jsx)(ey, {
               application: t,
               message: r,
-              header: h,
-              presenceActivity: d,
-              hideParty: s,
-              partyStatusElement: o,
+              header: p,
+              presenceActivity: c,
+              hideParty: a,
+              partyStatusElement: s,
               currentUserPresenceActivity: n,
               onClickContent: g,
-              onView: a,
-              guildId: u,
+              onView: o,
+              guildId: d,
           });
 }
-var eI = n(272984);
+var ev = n(272984);
 function eE(e) {
-    let { partyMembers: t, partySize: n, maxPartySize: l, guildId: s, activityActionType: r } = e,
-        o = Math.max(n, t.length),
-        d = (0, c.SJ)({ maxPartySize: l, partySize: o, activityActionType: r }),
-        u = [...t];
-    for (; u.length < n && u.length < 8;) u.push(G.mt);
-    for (; u.length < l && u.length < 8;) u.push(null);
+    let {
+            partyMembers: t,
+            partySize: n,
+            maxPartySize: l,
+            guildId: a,
+            activityActionType: o,
+            maxAvatars: s = 8,
+            className: d,
+            textLineClamp: u,
+        } = e,
+        p = Math.max(n, t.length),
+        g = (0, m.SJ)({ maxPartySize: l, partySize: p, activityActionType: o }),
+        A = [...t],
+        I = s < 8;
+    for (; A.length < n && (I || A.length < 8);) A.push(B.mt);
+    for (; !I && A.length < l && A.length < 8;) A.push(null);
     return (0, i.jsxs)("div", {
-        className: er.UF,
+        className: r()(es.UF, d),
         children: [
-            u.length > 0 &&
-                (0, i.jsx)(G.Ay, {
-                    guildId: s,
-                    users: u,
-                    max: l > 0 ? Math.min(l, 8) : 8,
-                    size: G.DN.SIZE_16,
+            A.length > 0 &&
+                (0, i.jsx)(B.Ay, {
+                    guildId: a,
+                    users: A,
+                    max: l > 0 ? Math.min(l, s) : s,
+                    size: B.DN.SIZE_16,
                     dimEmptyUsers: !0,
                     avatarBackground: !0,
                 }),
-            (0, i.jsx)(a.E, { variant: "body-xs/medium", color: "none", children: d }),
+            (0, i.jsx)(c.E, { variant: "body-xs/medium", color: "none", lineClamp: u, children: g }),
         ],
     });
 }
-function ev(e) {
-    let { presenceActivity: t, channel: n, activityActionType: s } = e,
-        a = (0, r.yK)([S.A], () => (null == t || null == t.party ? [] : Array.from(S.A.getParty(t.party.id) ?? [])), [
+function eC(e) {
+    let { presenceActivity: t, channel: n, activityActionType: a, maxAvatars: r, className: o, textLineClamp: c } = e,
+        d = (0, s.yK)([k.A], () => (null == t || null == t.party ? [] : Array.from(k.A.getParty(t.party.id) ?? [])), [
             t,
         ]),
-        { partySize: o, maxPartySize: d } = (0, D._)(t),
-        c = l.useMemo(
+        { partySize: u, maxPartySize: m } = (0, G._)(t),
+        p = l.useMemo(
             () =>
-                a.map((e) => {
+                d.map((e) => {
                     let t = M.default.getUser(e);
-                    return null != t ? t : G.mt;
+                    return null != t ? t : B.mt;
                 }),
-            [a],
+            [d],
         );
     return l.useMemo(
         () =>
             (0, i.jsx)(eE, {
-                partyMembers: c,
-                partySize: o,
-                maxPartySize: d,
+                partyMembers: p,
+                partySize: u,
+                maxPartySize: m,
                 guildId: n.guild_id,
-                activityActionType: s,
+                activityActionType: a,
+                maxAvatars: r,
+                className: o,
+                textLineClamp: c,
             }),
-        [c, o, d, n.guild_id, s],
+        [p, u, m, n.guild_id, a, r, o, c],
     );
 }
-function eC(e) {
-    let { analyticsLocations: t, app: n, channel: l, message: a, hideParty: d, hideBanner: c, onView: u } = e,
-        m = (0, o.b)(n),
-        h = (0, r.bG)([T.default], () => T.default.getId()),
-        g = (0, r.bG)(
-            [R.A],
+function eT(e) {
+    let { analyticsLocations: t, app: n, channel: l, message: a, hideParty: r, hideBanner: c, onView: u } = e,
+        m = (0, d.b)(n),
+        p = (0, s.bG)([R.default], () => R.default.getId()),
+        g = (0, s.bG)(
+            [L.A],
             () => {
-                if (null == a.application) return R.A.findActivity(a.author.id, (e) => e.type === s.$.LISTENING);
+                if (null == a.application) return L.A.findActivity(a.author.id, (e) => e.type === o.$.LISTENING);
                 {
                     let e = a.author.id;
                     return (
-                        (0, O.v)(a) && (e = e === h && l.isPrivate() ? l.getRecipientId() : h),
-                        R.A.getApplicationActivity(e, a.application.id)
+                        (0, D.v)(a) && (e = e === p && l.isPrivate() ? l.getRecipientId() : p),
+                        L.A.getApplicationActivity(e, a.application.id)
                     );
                 }
             },
-            [a, l, h],
+            [a, l, p],
         ),
-        p = (0, r.bG)([k.A, L.A], () => (0, P.A)(k.A, L.A, m.id), [m.id]),
-        A = ev({ presenceActivity: g, channel: l, activityActionType: a.activity?.type });
-    return (0, eI.pH)(g?.party?.id) || m.id === b.HT.id
+        A = (0, s.bG)([O.A, P.A], () => (0, U.A)(O.A, P.A, m.id), [m.id]),
+        I = eC({ presenceActivity: g, channel: l, activityActionType: a.activity?.type });
+    return (0, ev.pH)(g?.party?.id) || m.id === _.HT.id
         ? (0, i.jsx)(ex, {
               application: m,
-              currentUserPresenceActivity: p,
-              hideParty: d,
+              currentUserPresenceActivity: A,
+              hideParty: r,
               message: a,
               onView: u,
-              partyStatusElement: A,
+              partyStatusElement: I,
               presenceActivity: g,
               guildId: l.guild_id,
           })
-        : a.activity?.type === el.xL.STREAM_REQUEST
-          ? (0, i.jsx)(y, { analyticsLocations: t, application: m, channel: l, currentUserId: h, message: a })
-          : (0, i.jsx)(ec, {
+        : a.activity?.type === er.xL.STREAM_REQUEST
+          ? (0, i.jsx)(b, { analyticsLocations: t, application: m, channel: l, currentUserId: p, message: a })
+          : (0, i.jsx)(em, {
                 analyticsLocations: t,
                 application: m,
                 channel: l,
-                currentUserId: h,
-                currentUserPresenceActivity: p,
-                hideParty: d,
+                currentUserId: p,
+                currentUserPresenceActivity: A,
+                hideParty: r,
                 hideBanner: c,
                 message: a,
                 onView: u,
-                partyStatusElement: A,
+                partyStatusElement: I,
                 presenceActivity: g,
             });
 }

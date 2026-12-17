@@ -1,3 +1,64 @@
+.container_7O1vgc {
+    border-radius: var(--radius-xs);
+    display: flex;
+    justify-content: space-between;
+    padding: 2px 4px
+}
+
+.container_7O1vgc.canceled_7O1vgc {
+    cursor: auto
+}
+
+.container_7O1vgc:hover:not(.canceled_7O1vgc) {
+    background-color: var(--background-mod-subtle)
+}
+
+.container_7O1vgc.active_7O1vgc,
+.container_7O1vgc:hover.active_7O1vgc {
+    background-color: var(--background-mod-normal)
+}
+
+.timeStatus_7O1vgc {
+    width: 100%
+}
+
+.canceledStatus_7O1vgc {
+    margin-inline-end: 8px
+}
+
+.clickable_7O1vgc:hover {
+    cursor: pointer
+}
+
+.recurrences_CtY5AU {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) var(--space-12) var(--space-12)
+}
+
+.heading_CtY5AU {
+    margin-bottom: 8px;
+    margin-inline-start: 4px
+}
+
+.scroller_CtY5AU {
+    display: flex;
+    flex-direction: column
+}
+
+.showScroller_CtY5AU {
+    height: calc(140px + var(--space-4)*2);
+    margin: calc(var(--space-4)*-1);
+    padding: var(--space-4);
+    scroll-padding-block: var(--space-4)
+}
+
+.buttonContainer_CtY5AU {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--space-8)
+}
+
 .grid_CJ15TW {
     display: grid;
     gap: 8px;
@@ -160,4 +221,4 @@
     margin-top: var(--space-16)
 }
 
-/*# sourceMappingURL=640c89d3b8f14e0f.css.map*/
+/*# sourceMappingURL=739a534039cb48f6.css.map*/

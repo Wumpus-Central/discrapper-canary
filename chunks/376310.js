@@ -132,9 +132,9 @@ function S(e) {
             Ay: S,
             cq: I,
             q6: function (e) {
-                let { tags: l, count: i, size: n = 1, useManaTagGroup: s = !1 } = e,
-                    t = 0 === n,
-                    r = I(l);
+                let { tags: l, count: i, size: n = 1, useManaTagGroup: s = !1, className: t } = e,
+                    r = 0 === n,
+                    d = I(l);
                 return (0, a.jsx)(j.m, {
                     "aria-label": M.intl.string(M.t["P/y+sj"]),
                     __unsupportedReactNodeAsText: s
@@ -142,7 +142,7 @@ function S(e) {
                               variant: "filter",
                               size: "xs",
                               label: M.intl.string(M.t["P/y+sj"]),
-                              items: r,
+                              items: d,
                           })
                         : (0, a.jsx)(a.Fragment, {
                               children: l.map((e) =>
@@ -150,9 +150,9 @@ function S(e) {
                               ),
                           }),
                     children: (0, a.jsx)("div", {
-                        className: o()(N.pill, { [N.small]: t, [N.manaFilterTag]: s }),
+                        className: o()(N.pill, t, { [N.small]: r, [N.manaFilterTag]: s }),
                         children: (0, a.jsxs)(c.E, {
-                            variant: s ? "body-xs/normal" : t ? "body-xs/semibold" : "body-sm/semibold",
+                            variant: s ? "body-xs/normal" : r ? "body-xs/semibold" : "body-sm/semibold",
                             children: ["+", i],
                         }),
                     }),

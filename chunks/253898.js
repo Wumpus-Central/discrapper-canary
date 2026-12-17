@@ -25,7 +25,7 @@ var t = {
     headerWithMatchingPosts: "headerWithMatchingPosts_BkGrJJ",
     noForm: "noForm_BkGrJJ",
     sortContainer: "sortContainer_BkGrJJ",
-    sort: "sort_BkGrJJ " + e(736541)["body-sm/medium"],
+    sort: "sort_BkGrJJ " + o(736541)["body-sm/medium"],
     sortPopout: "sortPopout_BkGrJJ",
     archivedDividerRow: "archivedDividerRow_BkGrJJ",
     archivedDivider: "archivedDivider_BkGrJJ",
@@ -61,5 +61,6 @@ var t = {
     countContainer: "countContainer_BkGrJJ",
     countText: "countText_BkGrJJ",
     headerNotice: "headerNotice_BkGrJJ",
+    gameInvitesList: "gameInvitesList_BkGrJJ",
 };
-e.r((r.exports = t));
+o.r((r.exports = t));

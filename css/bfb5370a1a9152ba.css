@@ -527,6 +527,12 @@
     width: 100%
 }
 
+.gameInvitesList_BkGrJJ {
+    container-name: lfg-list;
+    container-type: inline-size;
+    overflow-anchor: none
+}
+
 .container_uKEb-Y {
     box-sizing: border-box;
     height: clamp(256px, 75vh, 440px)
@@ -843,4 +849,4 @@
     visibility: hidden
 }
 
-/*# sourceMappingURL=29c2632a1792507e.css.map*/
+/*# sourceMappingURL=bfb5370a1a9152ba.css.map*/
