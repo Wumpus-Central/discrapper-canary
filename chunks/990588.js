@@ -35,8 +35,6 @@ let S = new Set([
         "mod+u",
         "mod+g",
         "mod+return",
-        "alt+left",
-        "alt+right",
         ..._.J.binds,
         ...I.hH.binds,
     ]),
