@@ -127,13 +127,17 @@ let y = new R(r.h, {
             s = [],
             _ = o.default.getId();
         (t.forEach((e) => {
+            var t, n;
             if (e.user_id !== _) return;
-            let t = l.h.createFromServer(e);
-            ((i[t.id] = t),
-                C(t) &&
-                    ((r[t.id] = t),
-                    t.type === d.rzx.GUILD && t.status !== d.Dmq.ENDED && a.push(t),
-                    t.type === d.rzx.APPLICATION && t.status !== d.Dmq.ENDED && s.push(t)));
+            let o =
+                ((t = l.h.createFromServer(e)),
+                (n = c?.[e.id]),
+                void 0 !== t.pause || null == n ? t : t.set("pause", n.pause));
+            ((i[o.id] = o),
+                C(o) &&
+                    ((r[o.id] = o),
+                    o.type === d.rzx.GUILD && o.status !== d.Dmq.ENDED && a.push(o),
+                    o.type === d.rzx.APPLICATION && o.status !== d.Dmq.ENDED && s.push(o)));
         }),
             (c = i),
             (u = r),

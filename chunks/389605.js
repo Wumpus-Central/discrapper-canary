@@ -129,6 +129,7 @@ class I extends a.A {
     eligiblePaymentGateways;
     priceChange;
     giftSubscription;
+    pause;
     static createFromServer(e) {
         var t;
         return new I({
@@ -176,6 +177,7 @@ class I extends a.A {
                           initialGiftCode: t.initial_gift_code,
                           initialEntitlementId: t.initial_entitlement_id,
                       },
+            pause: e.pause,
         });
     }
     constructor(e) {
@@ -207,7 +209,8 @@ class I extends a.A {
             (this.streakStartedAt = e.streakStartedAt),
             (this.eligiblePaymentGateways = e.eligiblePaymentGateways),
             (this.priceChange = e.priceChange),
-            (this.giftSubscription = e.giftSubscription));
+            (this.giftSubscription = e.giftSubscription),
+            (this.pause = e.pause));
         let t = this.renewalMutations,
             n = e.items[0].planId,
             i = null;
