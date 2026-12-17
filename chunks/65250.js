@@ -12,7 +12,7 @@ var l,
     f = n(39623),
     m = n(22231),
     p = n(241326),
-    g = n(608299),
+    g = n(732276),
     x = n(478531),
     S = n(607470),
     E = n(274652),
@@ -307,6 +307,7 @@ function U(e) {
                       y.default.track(A.HAw.MEDIA_DRAFT_ACTIONS_OPENED, {
                           mime_type: "" === s.mimeType ? void 0 : s.mimeType,
                           source: e,
+                          location: void 0,
                       }),
                       (e) =>
                           (0, i.jsx)(r, {
