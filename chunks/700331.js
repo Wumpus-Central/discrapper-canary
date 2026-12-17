@@ -1,9 +1,10 @@
 var a,
     _ = t(196765),
     d = t(734057),
-    i = t(129230),
-    l = t(652215),
-    r =
+    i = t(544180),
+    l = t(129230),
+    r = t(652215),
+    s =
         (((a = {}).VIEWER_SWIPE = "number_viewer_swipes"),
         (a.THUMBNAIL_SWIPE = "number_thumbnail_swipes"),
         (a.SELECTED_ITEM_CHANGE = "number_selected_item_changes"),
@@ -19,36 +20,36 @@ var a,
         (a.COPY_LINK_PRESSED = "number_copy_link_more_menu_pressed"),
         (a.CONTEXT_MENU_OPENED = "number_context_menu_opened"),
         a);
-let s = {
+let c = {
         guildId: void 0,
         channelId: void 0,
         channelType: void 0,
         numMediaItems: 0,
         hasMediaOptions: void 0,
         source: void 0,
-        incrementableActions: Object.fromEntries(Object.values(r).map((e) => [e, 0])),
+        incrementableActions: Object.fromEntries(Object.values(s).map((e) => [e, 0])),
     },
-    E = (0, _.v)(() => s);
+    E = (0, _.v)(() => c);
 t.d(
     n,
     {},
     {
-        N: r,
+        N: s,
         l: {
             markSessionStarted: (e) => {
                 let n = d.A.getChannel(e.channelId);
-                (i.default.track(l.HAw.OPEN_MODAL, {
-                    type: l.JJy.MEDIA_VIEWER,
+                (l.default.track(r.HAw.OPEN_MODAL, {
+                    type: r.JJy.MEDIA_VIEWER,
                     source: e.source,
                     channel_id: e.channelId,
                     channel_type: n?.type,
                     guild_id: n?.guild_id,
                 }),
-                    E.setState({ ...s, ...e, channelId: e.channelId, channelType: n?.type, guildId: n?.guild_id }));
+                    E.setState({ ...c, ...e, channelId: e.channelId, channelType: n?.type, guildId: n?.guild_id }));
             },
             markSessionCompleted: () => {
                 let e = E.getState();
-                (i.default.track(l.HAw.MEDIA_VIEWER_SESSION_COMPLETED, {
+                (l.default.track(r.HAw.MEDIA_VIEWER_SESSION_COMPLETED, {
                     source: e.source,
                     guild_id: e.guildId,
                     channel_id: e.channelId,
@@ -57,7 +58,7 @@ t.d(
                     has_media_options: e.hasMediaOptions,
                     ...e.incrementableActions,
                 }),
-                    E.setState({ ...s }));
+                    E.setState({ ...c }));
             },
             markActionPerformed: (e) => {
                 E.setState((n) => ({
@@ -67,42 +68,50 @@ t.d(
             trackMediaViewerImageSaved: (e) => {
                 let { url: n, success: t } = e,
                     a = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_IMAGE_SAVED, { url: n, success: t, channel_id: a.channelId });
+                l.default.track(r.HAw.MEDIA_VIEWER_IMAGE_SAVED, { url: n, success: t, channel_id: a.channelId });
             },
             trackMediaViewerImageCopied: (e) => {
                 let { url: n, success: t } = e,
                     a = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_IMAGE_COPIED, { url: n, success: t, channel_id: a.channelId });
+                l.default.track(r.HAw.MEDIA_VIEWER_IMAGE_COPIED, { url: n, success: t, channel_id: a.channelId });
             },
             trackMediaViewerLinkCopied: (e) => {
                 let { href: n, success: t } = e,
                     a = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_LINK_COPIED, { href: n, success: t, channel_id: a.channelId });
+                l.default.track(r.HAw.MEDIA_VIEWER_LINK_COPIED, { href: n, success: t, channel_id: a.channelId });
             },
             trackMediaViewerLinkOpened: (e) => {
                 let { href: n } = e,
                     t = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_LINK_OPENED, { href: n, channel_id: t.channelId });
+                l.default.track(r.HAw.MEDIA_VIEWER_LINK_OPENED, { href: n, channel_id: t.channelId });
             },
-            trackMediaViewerDownloadButtonTapped: () => {
-                let e = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_DOWNLOAD_BUTTON_TAPPED, {
-                    guild_id: e.guildId,
-                    channel_id: e.channelId,
-                    channel_type: e.channelType,
+            trackMediaViewerDownloadButtonTapped: (e) => {
+                let { fileSize: n, mimeType: t } = e,
+                    a = E.getState();
+                l.default.track(r.HAw.MEDIA_VIEWER_DOWNLOAD_BUTTON_TAPPED, {
+                    guild_id: a.guildId,
+                    channel_id: a.channelId,
+                    channel_type: a.channelType,
+                    file_size: n,
+                    mime_type: t,
+                    connection_type: i.A.getType(),
                 });
             },
-            trackMediaViewerShareButtonTapped: () => {
-                let e = E.getState();
-                i.default.track(l.HAw.MEDIA_VIEWER_SHARE_BUTTON_TAPPED, {
-                    guild_id: e.guildId,
-                    channel_id: e.channelId,
-                    channel_type: e.channelType,
+            trackMediaViewerShareButtonTapped: (e) => {
+                let { fileSize: n, mimeType: t } = e,
+                    a = E.getState();
+                l.default.track(r.HAw.MEDIA_VIEWER_SHARE_BUTTON_TAPPED, {
+                    guild_id: a.guildId,
+                    channel_id: a.channelId,
+                    channel_type: a.channelType,
+                    file_size: n,
+                    mime_type: t,
+                    connection_type: i.A.getType(),
                 });
             },
             trackMessageEmbedsActionCompleted: (e) => {
                 let { platform: n, action: t, error: a } = e;
-                i.default.track(l.HAw.MESSAGE_EMBEDS_ACTION_COMPLETED, { platform: n, error: a, action: t });
+                l.default.track(r.HAw.MESSAGE_EMBEDS_ACTION_COMPLETED, { platform: n, error: a, action: t });
             },
         },
     },
