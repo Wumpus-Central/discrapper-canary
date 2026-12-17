@@ -1,18 +1,23 @@
-var s = u(477900),
-    c = u(582128),
-    r = u(855986),
-    a = u(747653),
-    d = u(279293),
-    n = u(918723);
-u.d(
-    t,
+var t = c(477900),
+    u = c(582128),
+    a = c(855986),
+    d = c(747653),
+    s = c(279293),
+    n = c(575759),
+    o = c(918723);
+c.d(
+    r,
     {},
     {
         default: function (e) {
-            let { launchId: t, ...u } = e,
-                p = (0, r.bG)([a.A], () => a.A.getRecord(t), [t]),
-                i = c.useMemo(() => (null == p ? null : (0, d.x)(p)), [p]);
-            return (0, s.jsx)(n.P, { ...u, trace: i });
+            let { launchId: r, ...c } = e,
+                i = (0, a.bG)([d.A], () => d.A.getRecord(r), [r]),
+                l = u.useMemo(() => (null == i ? null : (0, s.x)(i)), [i]);
+            return (0, t.jsx)(o.ConjurePerfTraceModalView, {
+                ...c,
+                trace: l,
+                headerAction: (0, t.jsx)(n.A, { record: i }),
+            });
         },
     },
 );

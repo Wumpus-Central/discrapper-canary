@@ -1,10 +1,10 @@
-t.d(l, { P: () => L, default: () => W });
+t.d(l, { ConjurePerfTraceModalView: () => L, default: () => W });
 var n = t(477900),
     a = t(582128),
     r = t(855986),
     s = t(683063),
-    i = t(834730),
-    o = t(320448),
+    o = t(834730),
+    i = t(320448),
     d = t(847374),
     c = t(939249),
     u = t(738188),
@@ -23,10 +23,10 @@ var n = t(477900),
 let $ = { collapsed: new Set(), revealed: new Set() };
 var w = t(296032),
     E = t(258576),
-    S = t(146587),
-    C = t(872892);
+    C = t(146587),
+    S = t(872892);
 function T(e) {
-    return e.endMark ? C.xl : w.d[e.colorSlot];
+    return e.endMark ? S.xl : w.d[e.colorSlot];
 }
 function M(e) {
     return `conjure-perf-trace-${e}`;
@@ -46,18 +46,18 @@ function K(e, l, t, n) {
     ];
 }
 function R(e) {
-    let { start: l, end: t, extent: a, barClass: r, requestTiming: o, duration: d } = e,
+    let { start: l, end: t, extent: a, barClass: r, requestTiming: i, duration: d } = e,
         c = (l / a) * 100,
         u = ((t - l) / a) * 100,
         x = { "--custom-conjure-perf-trace-left": String(c), "--custom-conjure-perf-trace-width": String(u) },
         m = null == r ? null : (0, n.jsx)("div", { className: r });
-    if (o?.phases != null && t > l) {
-        let { connectMs: e, waitMs: a, downloadMs: r } = o.phases,
-            i = (e) => `${(e / (t - l)) * 100}%`;
-        ((x["--custom-conjure-perf-trace-connect"] = i(e)),
-            (x["--custom-conjure-perf-trace-wait"] = i(a)),
-            (x["--custom-conjure-perf-trace-download"] = i(r)));
-        let d = K(o.phases, o.waitCategory),
+    if (i?.phases != null && t > l) {
+        let { connectMs: e, waitMs: a, downloadMs: r } = i.phases,
+            o = (e) => `${(e / (t - l)) * 100}%`;
+        ((x["--custom-conjure-perf-trace-connect"] = o(e)),
+            (x["--custom-conjure-perf-trace-wait"] = o(a)),
+            (x["--custom-conjure-perf-trace-download"] = o(r)));
+        let d = K(i.phases, i.waitCategory),
             c = d
                 .map((e) => {
                     let { label: l, value: t } = e;
@@ -67,7 +67,7 @@ function R(e) {
         m = (0, n.jsx)(s.u, {
             body: c,
             children: (0, n.jsx)("div", {
-                className: `${C.M0} ${C.Nd}`,
+                className: `${S.M0} ${S.Nd}`,
                 children: d.map((e) => {
                     let { label: l, color: t } = e;
                     return (0, n.jsx)("span", { className: t }, l);
@@ -76,15 +76,15 @@ function R(e) {
         });
     }
     return (0, n.jsxs)("div", {
-        className: C.c1,
+        className: S.c1,
         style: x,
         children: [
             m,
-            (0, n.jsx)(i.E, {
+            (0, n.jsx)(o.E, {
                 variant: "body-xs/normal",
                 color: "text-muted",
                 tabularNumbers: !0,
-                className: `${C.p0} ${c + u > 85 ? C.EU : C.jh}`,
+                className: `${S.p0} ${c + u > 85 ? S.EU : S.jh}`,
                 children: d,
             }),
         ],
@@ -93,7 +93,7 @@ function R(e) {
 function F(e) {
     let { node: l, extent: t, collapsed: r, selected: s, onSelect: x, onToggle: m, onExpandSubtree: h } = e,
         b = l.children.length > 0,
-        j = r ? o.ChevronSmallRightIcon : d.ChevronSmallDownIcon,
+        j = r ? i.ChevronSmallRightIcon : d.ChevronSmallDownIcon,
         f = a.useCallback(
             (e) => {
                 (e.shiftKey && h(l.key), x(l.key));
@@ -114,11 +114,11 @@ function F(e) {
         "aria-level": l.depth + 1,
         "aria-expanded": b ? !r : void 0,
         "aria-selected": s,
-        className: `${C.$y} ${s ? C.wQ : ""}`,
+        className: `${S.$y} ${s ? S.wQ : ""}`,
         onClick: f,
         children: [
             (0, n.jsxs)("div", {
-                className: C.So,
+                className: S.So,
                 style: { "--custom-conjure-perf-trace-depth": String(l.depth) },
                 children: [
                     b
@@ -126,40 +126,40 @@ function F(e) {
                               tag: "span",
                               "aria-hidden": !0,
                               tabIndex: -1,
-                              className: C.ai,
+                              className: S.ai,
                               onClick: y,
                               children: (0, n.jsx)(j, { size: "xs", color: "currentColor" }),
                           })
-                        : (0, n.jsx)("span", { className: C.YJ }),
-                    (0, n.jsx)(i.E, {
+                        : (0, n.jsx)("span", { className: S.YJ }),
+                    (0, n.jsx)(o.E, {
                         variant: "body-xs/normal",
                         color: "text-muted",
                         tabularNumbers: !0,
-                        className: C.U9,
+                        className: S.U9,
                         children: l.descendants > 0 ? l.descendants : "",
                     }),
-                    (0, n.jsx)("span", { className: `${C.nf} ${T(l)}` }),
-                    (0, n.jsx)(i.E, {
+                    (0, n.jsx)("span", { className: `${S.nf} ${T(l)}` }),
+                    (0, n.jsx)(o.E, {
                         variant: "body-sm/semibold",
                         color: "text-strong",
-                        className: C.eu,
+                        className: S.eu,
                         children: l.service,
                     }),
-                    (0, n.jsx)(i.E, {
+                    (0, n.jsx)(o.E, {
                         variant: "body-sm/normal",
                         color: "text-default",
-                        className: C.MQ,
+                        className: S.MQ,
                         children: l.operation,
                     }),
                     l.count > 1
-                        ? (0, n.jsx)(i.E, {
+                        ? (0, n.jsx)(o.E, {
                               variant: "body-xs/semibold",
                               color: "text-default",
-                              className: C.qS,
+                              className: S.qS,
                               children: `\xd7${l.count}`,
                           })
                         : null,
-                    l.failed ? (0, n.jsx)(u.WarningIcon, { size: "xs", color: "currentColor", className: C.ik }) : null,
+                    l.failed ? (0, n.jsx)(u.WarningIcon, { size: "xs", color: "currentColor", className: S.ik }) : null,
                 ],
             }),
             (0, n.jsx)(R, {
@@ -168,8 +168,8 @@ function F(e) {
                 extent: t,
                 barClass: (function (e) {
                     if (e.endMark) return null;
-                    let l = e.marker ? `${C.M0} ${C.Mx}` : C.M0;
-                    return e.failed ? `${l} ${C.Nh}` : e.running ? `${l} ${C.rF}` : `${l} ${w.d[e.colorSlot]}`;
+                    let l = e.marker ? `${S.M0} ${S.Mx}` : S.M0;
+                    return e.failed ? `${l} ${S.Nh}` : e.running ? `${l} ${S.rF}` : `${l} ${w.d[e.colorSlot]}`;
                 })(l),
                 requestTiming: l.span.requestTiming,
                 duration: (0, p.n2)(l),
@@ -187,23 +187,23 @@ function Q(e) {
         "aria-level": l.depth + 1,
         "aria-expanded": !1,
         "aria-selected": a,
-        className: `${C.$y} ${a ? C.wQ : ""}`,
+        className: `${S.$y} ${a ? S.wQ : ""}`,
         onClick: () => r(l.parentKey),
         children: [
             (0, n.jsxs)("div", {
-                className: C.So,
+                className: S.So,
                 style: { "--custom-conjure-perf-trace-depth": String(l.depth) },
                 children: [
                     (0, n.jsx)("span", {
-                        className: C.ai,
-                        children: (0, n.jsx)(o.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
+                        className: S.ai,
+                        children: (0, n.jsx)(i.ChevronSmallRightIcon, { size: "xs", color: "currentColor" }),
                     }),
-                    (0, n.jsx)("span", { className: C.U9 }),
-                    (0, n.jsx)("span", { className: `${C.nf} ${C.dL}` }),
-                    (0, n.jsx)(i.E, {
+                    (0, n.jsx)("span", { className: S.U9 }),
+                    (0, n.jsx)("span", { className: `${S.nf} ${S.dL}` }),
+                    (0, n.jsx)(o.E, {
                         variant: "body-sm/normal",
                         color: "text-muted",
-                        className: C.MQ,
+                        className: S.MQ,
                         children: (0, p.oX)(l),
                     }),
                 ],
@@ -212,7 +212,7 @@ function Q(e) {
                 start: l.start,
                 end: l.end,
                 extent: t,
-                barClass: `${C.M0} ${C.ab} ${C.dL}`,
+                barClass: `${S.M0} ${S.ab} ${S.dL}`,
                 duration: (0, p.Zy)(l.totalMs),
             }),
         ],
@@ -221,7 +221,7 @@ function Q(e) {
 function z(e) {
     let { timing: l, hasChildren: t } = e,
         { phases: r, waitCategory: s } = l,
-        o =
+        i =
             v.s.categories.find((e) => {
                 let { id: l } = e;
                 return l === s;
@@ -229,19 +229,19 @@ function z(e) {
     if (null == r)
         return (0, n.jsxs)(n.Fragment, {
             children: [
-                (0, n.jsx)(i.E, { variant: "body-xs/semibold", color: "text-muted", children: "Wait" }),
-                (0, n.jsx)(i.E, {
+                (0, n.jsx)(o.E, { variant: "body-xs/semibold", color: "text-muted", children: "Wait" }),
+                (0, n.jsx)(o.E, {
                     variant: "body-xs/normal",
                     selectable: !0,
-                    children: `Browser timing unavailable. The full request counts toward ${o}.`,
+                    children: `Browser timing unavailable. The full request counts toward ${i}.`,
                 }),
             ],
         });
     let d = t
-            ? `Includes child calls. The remaining wait counts toward ${o}.`
+            ? `Includes child calls. The remaining wait counts toward ${i}.`
             : s === v.C.NETWORK
               ? "The wait counts toward Network."
-              : `No server breakdown. The wait counts toward ${o}.`,
+              : `No server breakdown. The wait counts toward ${i}.`,
         { queueMs: c, dnsMs: u, tcpMs: x, tlsMs: m } = r,
         h = `Queue ${I(c)} \xb7 DNS ${I(u)} \xb7 TCP ${I(x)} \xb7 TLS ${I(m)}`;
     return (0, n.jsx)(n.Fragment, {
@@ -251,22 +251,22 @@ function z(e) {
                 a.Fragment,
                 {
                     children: [
-                        (0, n.jsxs)(i.E, {
+                        (0, n.jsxs)(o.E, {
                             variant: "body-xs/semibold",
                             color: "text-muted",
-                            className: C.fI,
-                            children: [(0, n.jsx)("span", { className: `${C.nf} ${r}` }), l],
+                            className: S.fI,
+                            children: [(0, n.jsx)("span", { className: `${S.nf} ${r}` }), l],
                         }),
                         (0, n.jsxs)("div", {
                             children: [
-                                (0, n.jsx)(i.E, {
+                                (0, n.jsx)(o.E, {
                                     variant: "body-xs/normal",
                                     tabularNumbers: !0,
                                     selectable: !0,
                                     children: t,
                                 }),
                                 null != s
-                                    ? (0, n.jsx)(i.E, {
+                                    ? (0, n.jsx)(o.E, {
                                           variant: "body-xs/normal",
                                           color: "text-subtle",
                                           tabularNumbers: !0,
@@ -286,20 +286,20 @@ function z(e) {
 function D(e) {
     let { node: l } = e;
     return null == l
-        ? (0, n.jsx)(i.E, {
+        ? (0, n.jsx)(o.E, {
               variant: "body-sm/normal",
               color: "text-muted",
               children: "Select a span to see its details.",
           })
         : (0, n.jsxs)("div", {
-              className: C._0,
+              className: S._0,
               children: [
                   (0, n.jsxs)("div", {
-                      className: C.kc,
+                      className: S.kc,
                       children: [
-                          (0, n.jsx)("span", { className: `${C.nf} ${T(l)}` }),
-                          (0, n.jsx)(i.E, { variant: "body-sm/semibold", color: "text-strong", children: l.service }),
-                          (0, n.jsx)(i.E, { variant: "body-sm/normal", color: "text-default", children: l.operation }),
+                          (0, n.jsx)("span", { className: `${S.nf} ${T(l)}` }),
+                          (0, n.jsx)(o.E, { variant: "body-sm/semibold", color: "text-strong", children: l.service }),
+                          (0, n.jsx)(o.E, { variant: "body-sm/normal", color: "text-default", children: l.operation }),
                       ],
                   }),
                   null == l.span.requestTiming
@@ -313,10 +313,10 @@ function D(e) {
                               children: [
                                   null == l
                                       ? null
-                                      : (0, n.jsx)(i.E, {
+                                      : (0, n.jsx)(o.E, {
                                             variant: "body-xs/semibold",
                                             color: "text-strong",
-                                            className: C.xd,
+                                            className: S.xd,
                                             children: l,
                                         }),
                                   t.map((e) => {
@@ -325,20 +325,20 @@ function D(e) {
                                           a.Fragment,
                                           {
                                               children: [
-                                                  (0, n.jsx)(i.E, {
+                                                  (0, n.jsx)(o.E, {
                                                       variant: "body-xs/semibold",
                                                       color: "text-muted",
                                                       children: l,
                                                   }),
                                                   r
-                                                      ? (0, n.jsx)(i.E, {
+                                                      ? (0, n.jsx)(o.E, {
                                                             variant: "mono-md/bold",
                                                             color: "text-default",
                                                             selectable: !0,
-                                                            className: C.vl,
+                                                            className: S.vl,
                                                             children: t,
                                                         })
-                                                      : (0, n.jsx)(i.E, {
+                                                      : (0, n.jsx)(o.E, {
                                                             variant: "body-xs/normal",
                                                             color: "text-default",
                                                             tabularNumbers: !0,
@@ -369,13 +369,13 @@ function q(e) {
             let l = a.useMemo(() => (null == e ? null : (0, k.TK)(e, (0, N.p)(e))), [e]),
                 [t, n] = a.useState(() => (null == l ? $ : (0, k.hB)(l))),
                 [r, s] = a.useState(null),
-                i = a.useRef(null == l ? new Set() : (0, k.x7)(l));
+                o = a.useRef(null == l ? new Set() : (0, k.x7)(l));
             a.useEffect(() => {
                 if (null == l) return;
-                let e = i.current;
-                ((i.current = (0, k.x7)(l)), n((t) => (0, k._0)(t, l, e)));
+                let e = o.current;
+                ((o.current = (0, k.x7)(l)), n((t) => (0, k._0)(t, l, e)));
             }, [l]);
-            let o = a.useMemo(() => (null == l ? [] : (0, k.wu)(l, t)), [l, t]),
+            let i = a.useMemo(() => (null == l ? [] : (0, k.wu)(l, t)), [l, t]),
                 d = a.useCallback(
                     (e) => {
                         let t = null == l ? null : (0, k.IE)(l, e);
@@ -402,9 +402,9 @@ function q(e) {
                 h = a.useCallback(() => {
                     null != l && n((0, k.hB)(l));
                 }, [l]),
-                b = o.find((e) => e.key === r);
+                b = i.find((e) => e.key === r);
             return {
-                rows: o,
+                rows: i,
                 collapsed: t.collapsed,
                 selectedKey: r,
                 selected: b?.kind === "node" ? b.node : null,
@@ -417,15 +417,15 @@ function q(e) {
                 reset: h,
             };
         })(l),
-        { rows: r, collapsed: s, selected: o, selectedKey: d, select: c, toggle: u, reveal: b, expandSubtree: j } = t,
+        { rows: r, collapsed: s, selected: i, selectedKey: d, select: c, toggle: u, reveal: b, expandSubtree: j } = t,
         f = (0, k.dj)(l),
         y = a.useMemo(() => (0, k.nF)(f), [f]),
         v = y.length > 1 ? ((y[1] - y[0]) / f) * 100 : 100,
-        g = C.Zu,
+        g = S.Zu,
         w = { "--custom-conjure-perf-trace-step": String(v) };
     if (null != l.ended_at) {
         let e = (l.ended_at / f) * 100;
-        ((g = `${C.Zu} ${C.d3}`), (w["--custom-conjure-perf-trace-ended"] = String(e)));
+        ((g = `${S.Zu} ${S.d3}`), (w["--custom-conjure-perf-trace-ended"] = String(e)));
     }
     let T = a.useCallback(
         (e) => {
@@ -452,64 +452,72 @@ function q(e) {
             (0, n.jsxs)(x.c, {
                 children: [
                     (0, n.jsxs)("div", {
-                        className: C.z,
+                        className: S.z,
                         children: [
-                            (0, n.jsx)(i.E, {
+                            (0, n.jsx)(o.E, {
                                 variant: "body-md/semibold",
                                 color: "text-strong",
                                 tabularNumbers: !0,
                                 children: (0, p.LK)(l),
                             }),
-                            (0, n.jsx)(i.E, {
+                            (0, n.jsx)(o.E, {
                                 variant: "body-sm/normal",
                                 color: "text-muted",
                                 tabularNumbers: !0,
                                 children: (0, p.Tl)(l),
                             }),
+                            null == l.launchInfo
+                                ? null
+                                : (0, n.jsx)(o.E, {
+                                      variant: "body-sm/normal",
+                                      color: "text-subtle",
+                                      selectable: !0,
+                                      children: l.launchInfo,
+                                  }),
                             null == l.started_by
                                 ? null
-                                : (0, n.jsx)(i.E, {
+                                : (0, n.jsx)(o.E, {
                                       variant: "body-sm/normal",
                                       color: "text-muted",
-                                      children: S.intl.formatToPlainString(E.default.qrxxEn, {
+                                      children: C.intl.formatToPlainString(E.default.qrxxEn, {
                                           name: l.started_by.trace_name,
                                       }),
                                   }),
                             0 === l.dropped
                                 ? null
-                                : (0, n.jsx)(i.E, {
+                                : (0, n.jsx)(o.E, {
                                       variant: "body-sm/normal",
                                       color: "text-feedback-warning",
-                                      children: S.intl.formatToPlainString(E.default.k816xe, { count: l.dropped }),
+                                      children: C.intl.formatToPlainString(E.default.k816xe, { count: l.dropped }),
                                   }),
                         ],
                     }),
                     (0, n.jsx)(_, { trace: l }),
                     (0, n.jsxs)("div", {
-                        className: C.KE,
+                        className: S.KE,
                         children: [
                             (0, n.jsx)(m.$, {
                                 size: "sm",
                                 variant: "secondary",
-                                text: S.intl.string(E.default["lXKLs/"]),
+                                text: C.intl.string(E.default["lXKLs/"]),
                                 onClick: t.reset,
                             }),
                             (0, n.jsx)(m.$, {
                                 size: "sm",
                                 variant: "secondary",
-                                text: S.intl.string(E.default["TcW+PW"]),
+                                text: C.intl.string(E.default["TcW+PW"]),
                                 onClick: t.expandAll,
                             }),
                             (0, n.jsx)(m.$, {
                                 size: "sm",
                                 variant: "secondary",
-                                text: S.intl.string(E.default.gdNkw5),
+                                text: C.intl.string(E.default.gdNkw5),
                                 onClick: t.collapseAll,
                             }),
-                            (0, n.jsx)(i.E, {
+                            (0, n.jsx)(o.E, {
                                 variant: "body-xs/normal",
                                 color: "text-muted",
-                                children: S.intl.string(E.default.QUfY2T),
+                                children: C.intl.string(E.default.QUfY2T),
                             }),
                         ],
                     }),
@@ -524,27 +532,27 @@ function q(e) {
                         onKeyDown: T,
                         children: [
                             (0, n.jsxs)("div", {
-                                className: C.t7,
+                                className: S.t7,
                                 "aria-hidden": !0,
                                 children: [
                                     (0, n.jsx)("div", {
-                                        className: C.So,
-                                        children: (0, n.jsx)(i.E, {
+                                        className: S.So,
+                                        children: (0, n.jsx)(o.E, {
                                             variant: "body-xs/semibold",
                                             color: "text-muted",
                                             children: "Span",
                                         }),
                                     }),
                                     (0, n.jsx)("div", {
-                                        className: C.c1,
+                                        className: S.c1,
                                         children: y.map((e) =>
                                             (0, n.jsx)(
-                                                i.E,
+                                                o.E,
                                                 {
                                                     variant: "body-xs/normal",
                                                     color: "text-muted",
                                                     tabularNumbers: !0,
-                                                    className: `${C.io} ${(e / f) * 100 > 85 ? C.L5 : ""}`,
+                                                    className: `${S.io} ${(e / f) * 100 > 85 ? S.L5 : ""}`,
                                                     style: {
                                                         "--custom-conjure-perf-trace-left": String((e / f) * 100),
                                                     },
@@ -577,13 +585,13 @@ function q(e) {
                     }),
                 ],
             }),
-            (0, n.jsx)(h.j, { children: (0, n.jsx)(D, { node: o }) }),
+            (0, n.jsx)(h.j, { children: (0, n.jsx)(D, { node: i }) }),
         ],
     });
 }
 function L(e) {
-    let { transitionState: l, onClose: t, returnRef: a, trace: r, emptyMessage: s, headerAction: o } = e,
-        d = r?.name ?? S.intl.string(E.default.X5yRea);
+    let { transitionState: l, onClose: t, returnRef: a, trace: r, emptyMessage: s, headerAction: i } = e,
+        d = r?.name ?? C.intl.string(E.default.X5yRea);
     return (0, n.jsxs)(b.d, {
         transitionState: l,
         onClose: t,
@@ -592,14 +600,14 @@ function L(e) {
         maxHeight: "viewport",
         "aria-label": d,
         children: [
-            (0, n.jsx)(j.rQ, { title: d, trailing: o }),
+            (0, n.jsx)(j.rQ, { title: d, trailing: i }),
             null == r
                 ? (0, n.jsx)(x.c, {
-                      children: (0, n.jsx)(i.E, {
+                      children: (0, n.jsx)(o.E, {
                           variant: "body-sm/normal",
                           color: "text-muted",
                           role: "status",
-                          children: s ?? S.intl.string(E.default.nUFNQz),
+                          children: s ?? C.intl.string(E.default.nUFNQz),
                       }),
                   })
                 : (0, n.jsx)(q, { trace: r }, r.id),
