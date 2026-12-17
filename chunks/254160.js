@@ -55,9 +55,10 @@ class s extends i.A {
 let l = new r.A("codedLinkQueue"),
     o = new s(),
     d = new s();
-(o.on("add", () => {
-    o.size > 0 && l.warn("Message link fetch queue backlog:", o.size);
-}),
+(new s(),
+    o.on("add", () => {
+        o.size > 0 && l.warn("Message link fetch queue backlog:", o.size);
+    }),
     n.d(
         t,
         {},
