@@ -23,8 +23,8 @@ e.d(
                             client: {
                                 platform: (0, a.uo)().toLowerCase(),
                                 channel: window.GLOBAL_ENV?.RELEASE_CHANNEL,
-                                build: "698224",
-                                commit: "bfeab2d8f8ac622c9718b8ecd441ebfd2720a2ce",
+                                build: "698225",
+                                commit: "0f2d3fdc7bd9f569acb10e98a764b3f6d5766997",
                             },
                         };
                     })(t),
