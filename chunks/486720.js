@@ -1,9 +1,12 @@
 t.exports = {
     uW: "section_thjc4W",
     wx: "header_thjc4W",
+    gL: "connectHeader_thjc4W header_thjc4W",
     h5: "status_thjc4W",
     uP: "statusMessage_thjc4W",
     hN: "searchAction_thjc4W",
+    lP: "connectAction_thjc4W searchAction_thjc4W",
+    fm: "syncOption_thjc4W",
     z: "summary_thjc4W",
     cK: "matches_thjc4W",
     YW: "match_thjc4W",

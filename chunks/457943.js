@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697919, Version Hash: 0d15422060b67a1cb85aa0344430448dabe6a57b`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697926, Version Hash: d37ed37c9057f8222c5bbae1fb64893abc146c32`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697919";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697926";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -14088,66 +14088,114 @@ function As(e) {
           });
 }
 function Al(e) {
-    let { connected: t } = e,
-        [n, i] = em.useState({ status: "not_connected", friend_suggestions: [], searchId: 0 }),
-        [r, a] = em.useState("idle"),
-        [s, l] = em.useState(null),
-        o = em.useRef({ active: !1, requestId: 0, awaitingLink: !1 }),
-        d = em.useId();
+    let { connection: t, pendingSync: n } = e,
+        i = null != t,
+        [r, a] = em.useState(!0),
+        [s, l] = em.useState(!1),
+        o = em.useRef(i && n.current),
+        [d, c] = em.useState({ status: "not_connected", friend_suggestions: [], searchId: 0 }),
+        [u, _] = em.useState("idle"),
+        [E, A] = em.useState(null),
+        f = em.useRef({ active: !1, requestId: 0, awaitingLink: !1 }),
+        h = em.useId(),
+        I = t?.id,
+        p = em.useCallback(async () => {
+            let e = ++f.current.requestId;
+            function t() {
+                return f.current.active && e === f.current.requestId;
+            }
+            if ((_("loading"), A(null), o.current && null != I))
+                try {
+                    let e = cb.A.getAccounts().find((e) => e.id === I && e.type === V.fg2.STEAM);
+                    if ((e?.friendSync || (await E9.A.setFriendSync(V.fg2.STEAM, I, !0)), !t())) return;
+                    o.current = !1;
+                } catch {
+                    t() && _("sync_failed");
+                    return;
+                }
+            try {
+                let n = await w.Bo.post({
+                    url: "/users/@me/connections/steam/friend-matches",
+                    oldFormErrors: !0,
+                    rejectWithError: !0,
+                });
+                if (!t()) return;
+                let i = n.body;
+                (c({ ...i, searchId: e }),
+                    _("not_connected" === i.status ? "reconnect" : i.status),
+                    "not_connected" === i.status && E9.A.fetch());
+            } catch (e) {
+                t() &&
+                    _(
+                        null != e && "object" == typeof e && "status" in e && 429 === e.status
+                            ? "rate_limited"
+                            : "failed",
+                    );
+            }
+        }, [I]);
     em.useEffect(() => {
-        let e = o.current;
+        let e = f.current;
         e.active = !0;
         let t = cb.A.getAccounts();
-        function n() {
-            let n = cb.A.getAccounts();
-            n === t ||
-                ((t = n),
+        function r() {
+            let r = cb.A.getAccounts();
+            r === t ||
+                ((t = r),
                 e.active &&
                     e.awaitingLink &&
-                    n.some((e) => e.type === V.fg2.STEAM && !e.revoked) &&
-                    ((e.awaitingLink = !1), e.requestId++, l(null), a("idle")));
+                    r.some((e) => e.type === V.fg2.STEAM && !e.revoked) &&
+                    ((e.awaitingLink = !1),
+                    e.requestId++,
+                    A(null),
+                    i && n.current ? ((n.current = !1), (o.current = !0), p()) : _("idle")));
         }
-        function i() {
+        function a() {
             E9.A.fetch();
         }
         return (
-            cb.A.addChangeListener(n),
-            i(),
-            window.addEventListener("focus", i),
+            cb.A.addChangeListener(r),
+            a(),
+            queueMicrotask(() => {
+                e.active && o.current && n.current && ((n.current = !1), p());
+            }),
+            window.addEventListener("focus", a),
             () => {
-                ((e.active = !1), window.removeEventListener("focus", i), cb.A.removeChangeListener(n), e.requestId++);
+                ((e.active = !1), window.removeEventListener("focus", a), cb.A.removeChangeListener(r), e.requestId++);
             }
         );
-    }, []);
-    let c = {
+    }, [i, p, n]);
+    let m = {
             private: Ar.default.qQpO9G,
             rate_limited: Ar.default.DFGY2A,
             failed: Ar.default.tYsYUY,
             loading: Ar.default["4rR1sH"],
             reconnect: Ar.default.UctapC,
+            linking: Ar.default.rj5OyB,
+            link_failed: Ar.default.I8GvNC,
+            sync_failed: Ar.default.c8M8qT,
         },
-        u = !t || "reconnect" === r,
-        _ = "ok" === r && (0 === n.friend_suggestions.length || !0 === n.truncated),
-        E = u || "ok" !== r || _,
-        A = u
+        g = !i || "reconnect" === u || "linking" === u || "link_failed" === u,
+        T = "ok" === u && (0 === d.friend_suggestions.length || !0 === d.truncated),
+        S = g || "ok" !== u || T,
+        N = g
             ? Ar.default.mJZBMU
-            : "idle" === r || "loading" === r
+            : "idle" === u || "loading" === u
               ? Ar.default["5Mt/U5"]
-              : _
+              : T
                 ? Ar.default.z8daJ8
                 : Ar.default.lzulc3;
     return (0, D.jsxs)("section", {
         className: Aa.uW,
-        "aria-labelledby": d,
+        "aria-labelledby": h,
         children: [
             (0, D.jsxs)("div", {
-                className: Aa.wx,
+                className: g ? Aa.gL : Aa.wx,
                 children: [
                     (0, D.jsxs)("div", {
                         className: Aa.z,
                         children: [
                             (0, D.jsx)(li.D, {
-                                id: d,
+                                id: h,
                                 variant: "heading-lg/semibold",
                                 color: "text-strong",
                                 children: tR.intl.string(Ar.default["58irhM"]),
@@ -14161,30 +14209,30 @@ function Al(e) {
                                         color: "text-muted",
                                         className: Aa.uP,
                                         children:
-                                            null == s
-                                                ? "ok" === r
+                                            null == E
+                                                ? "ok" === u
                                                     ? tR.intl.format(
-                                                          n.truncated ? Ar.default["7aUUwm"] : Ar.default["2r/xkl"],
-                                                          { count: n.friend_suggestions.length },
+                                                          d.truncated ? Ar.default["7aUUwm"] : Ar.default["2r/xkl"],
+                                                          { count: d.friend_suggestions.length },
                                                       )
-                                                    : tR.intl.string("idle" === r ? Ar.default.LHwPNM : c[r])
+                                                    : tR.intl.string("idle" === u ? Ar.default.LHwPNM : m[u])
                                                 : null,
                                     }),
                                     (0, D.jsx)(r1.E, {
                                         role: "status",
                                         variant: "body-md/normal",
-                                        color: s?.failed ? "text-feedback-critical" : "text-muted",
+                                        color: E?.failed ? "text-feedback-critical" : "text-muted",
                                         className: Aa.uP,
                                         children:
-                                            null != s
+                                            null != E
                                                 ? (0, D.jsx)(
                                                       "span",
                                                       {
-                                                          children: s.failed
+                                                          children: E.failed
                                                               ? tR.intl.string(Ar.default.pbv3st)
-                                                              : tR.intl.format(Ar.default["4COMor"], { name: s.name }),
+                                                              : tR.intl.format(Ar.default["4COMor"], { name: E.name }),
                                                       },
-                                                      s.announcementId,
+                                                      E.announcementId,
                                                   )
                                                 : null,
                                     }),
@@ -14192,64 +14240,61 @@ function Al(e) {
                             }),
                         ],
                     }),
-                    (0, D.jsx)("div", {
-                        className: Aa.hN,
-                        "aria-hidden": !E || void 0,
-                        children: E
-                            ? (0, D.jsx)(td.$, {
-                                  variant: "secondary",
-                                  size: "sm",
-                                  text: tR.intl.string(A),
-                                  loading: "loading" === r,
-                                  disabled: "loading" === r,
-                                  onClick: u
-                                      ? async function () {
-                                            o.current.awaitingLink = !1;
-                                            try {
-                                                let e = await (0, At.d)(V.fg2.STEAM, {
-                                                    location: "add_friend_steam_card",
-                                                });
-                                                o.current.active && null != e && (o.current.awaitingLink = !0);
-                                            } catch {
-                                                o.current.active && a("failed");
+                    (0, D.jsxs)("div", {
+                        className: g ? Aa.lP : Aa.hN,
+                        "aria-hidden": !S || void 0,
+                        children: [
+                            S
+                                ? (0, D.jsx)(td.$, {
+                                      variant: g ? "primary" : "secondary",
+                                      size: "sm",
+                                      text: tR.intl.string(N),
+                                      loading: "loading" === u || s,
+                                      disabled: "loading" === u || s,
+                                      onClick: g
+                                          ? async function () {
+                                                if (!s) {
+                                                    ((f.current.awaitingLink = !1),
+                                                        (n.current = r),
+                                                        l(!0),
+                                                        _("linking"));
+                                                    try {
+                                                        let e = await (0, At.d)(V.fg2.STEAM, {
+                                                            location: "add_friend_steam_card",
+                                                        });
+                                                        f.current.active && null != e && (f.current.awaitingLink = !0);
+                                                    } catch {
+                                                        ((n.current = !1), f.current.active && _("link_failed"));
+                                                    } finally {
+                                                        f.current.active && l(!1);
+                                                    }
+                                                }
                                             }
-                                        }
-                                      : async function () {
-                                            let e = ++o.current.requestId;
-                                            (l(null), a("loading"));
-                                            try {
-                                                let t = await w.Bo.post({
-                                                    url: "/users/@me/connections/steam/friend-matches",
-                                                    oldFormErrors: !0,
-                                                    rejectWithError: !0,
-                                                });
-                                                if (!o.current.active || e !== o.current.requestId) return;
-                                                let n = t.body;
-                                                (i({ ...n, searchId: e }),
-                                                    a("not_connected" === n.status ? "reconnect" : n.status),
-                                                    "not_connected" === n.status && E9.A.fetch());
-                                            } catch (t) {
-                                                o.current.active &&
-                                                    e === o.current.requestId &&
-                                                    a(
-                                                        null != t &&
-                                                            "object" == typeof t &&
-                                                            "status" in t &&
-                                                            429 === t.status
-                                                            ? "rate_limited"
-                                                            : "failed",
-                                                    );
-                                            }
-                                        },
-                              })
-                            : null,
+                                          : p,
+                                  })
+                                : null,
+                            g
+                                ? (0, D.jsx)("div", {
+                                      className: Aa.fm,
+                                      children: (0, D.jsx)(d2.S, {
+                                          label: tR.intl.string(Ar.default.sZqDsh),
+                                          description: tR.intl.string(Ar.default.QMF0hj),
+                                          checked: r,
+                                          disabled: s,
+                                          onChange: (e) => {
+                                              (a(e), "linking" === u && (n.current = e));
+                                          },
+                                      }),
+                                  })
+                                : null,
+                        ],
                     }),
                 ],
             }),
-            t && "ok" === r && n.friend_suggestions.length > 0
+            i && "ok" === u && d.friend_suggestions.length > 0
                 ? (0, D.jsx)("ul", {
                       className: Aa.cK,
-                      children: n.friend_suggestions.map((e) =>
+                      children: d.friend_suggestions.map((e) =>
                           (0, D.jsx)(
                               As,
                               {
@@ -14257,15 +14302,15 @@ function Al(e) {
                                   onRequestOutcome: (e) => {
                                       var t;
                                       return (
-                                          (t = n.searchId),
+                                          (t = d.searchId),
                                           void (
-                                              o.current.active &&
-                                              t === o.current.requestId &&
-                                              l((t) => ({ ...e, announcementId: (t?.announcementId ?? 0) + 1 }))
+                                              f.current.active &&
+                                              t === f.current.requestId &&
+                                              A((t) => ({ ...e, announcementId: (t?.announcementId ?? 0) + 1 }))
                                           )
                                       );
                                   },
-                                  steamMatch: n.steam_matches?.find((t) => t.suggested_user_id === e.suggested_user.id),
+                                  steamMatch: d.steam_matches?.find((t) => t.suggested_user_id === e.suggested_user.id),
                               },
                               e.suggested_user.id,
                           ),
@@ -14276,17 +14321,14 @@ function Al(e) {
     });
 }
 function Ao() {
-    let e = (0, ef.bG)([cb.A], () =>
-        cb.A.getAccounts()
-            .filter((e) => e.type === V.fg2.STEAM && !e.revoked)
-            .map((e) => e.id)
-            .sort()
-            .join(","),
-    );
-    return (0, D.jsx)(Al, { connected: e.length > 0 }, e);
+    let e = em.useRef(!1),
+        t = (0, ef.bG)([cb.A], () => cb.A.getAccounts().find((e) => e.type === V.fg2.STEAM && !e.revoked));
+    return (0, D.jsx)(Al, { connection: t, pendingSync: e }, t?.id ?? "unlinked");
 }
 function Ad() {
-    return Ai.useConfig({ location: "add_friend_steam_card" }).enabled ? (0, D.jsx)(Ao, {}) : null;
+    let e = Ai.useConfig({ location: "add_friend_steam_card" }).enabled,
+        t = (0, ef.bG)([eV.default], () => eV.default.getCurrentUser()?.id);
+    return e ? (0, D.jsx)(Ao, {}, t) : null;
 }
 var Ac = n(540078);
 function Au() {
@@ -18392,7 +18434,7 @@ let pY = "isHideDevBanner",
                     className: t_()(pW.Wz, pW.mr),
                     children: [
                         (0, D.jsx)(pj, { className: pW.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697919" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697926" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
