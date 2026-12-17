@@ -1,5 +1,5 @@
-var E = i(477900),
-    e = i(582128),
+var e = i(477900),
+    E = i(582128),
     _ = i(404938),
     I = i(192308),
     r = i(975807),
@@ -11,93 +11,94 @@ var E = i(477900),
     C = i(766075),
     c = i(975571),
     L = i(390248),
-    R = i(652215),
-    M = i(146587),
-    g = i(508420);
+    R = i(788322),
+    M = i(652215),
+    g = i(146587),
+    u = i(508420);
 i.d(
     n,
     {},
     {
         default: function (t) {
-            let { channelId: n, messageId: u, transitionState: T, onClose: N } = t,
-                d = (0, a.A)(),
+            let { channelId: n, messageId: T, transitionState: d, onClose: k } = t,
+                N = (0, a.A)(),
                 D = (0, s.yM)(),
                 S = (0, L._R)(),
-                k = e.useMemo(() => D && S, [D, S]),
-                O = e.useCallback(
+                O = (0, R.ek)(n, T),
+                f = E.useMemo(() => D && S, [D, S]),
+                P = E.useCallback(
                     (t) => {
-                        (0, L.hv)({ action: t, channelId: n, messageId: u });
+                        (0, L.hv)({ action: t, channelId: n, messageId: T });
                     },
-                    [n, u],
+                    [n, T],
                 );
-            function f() {
-                (O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_LEARN_MORE),
-                    (0, r.A)(c.A.getArticleURL(R.MVz.EXPLICIT_MEDIA_REDACTION)));
+            function h() {
+                (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_LEARN_MORE),
+                    (0, r.A)(c.A.getArticleURL(M.MVz.EXPLICIT_MEDIA_REDACTION)));
             }
-            let h = e.useCallback(() => {
-                (N(),
-                    O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_FALSE_POSITIVE),
+            function Y() {
+                (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_DISMISS), k());
+            }
+            let V = E.useCallback(() => {
+                (k(),
+                    P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_FALSE_POSITIVE),
                     (0, I.mM)(async () => {
-                        let { default: t } = await i(544135);
-                        return (i) => (0, E.jsx)(t, { channelId: n, messageId: u, ...i });
+                        let { default: t } = await i(652442);
+                        return (i) => (0, e.jsx)(t, { channelId: n, messageId: T, ...i });
                     }));
-            }, [n, u, N, O]);
+            }, [n, T, k, P]);
             return (
-                e.useEffect(() => {
-                    (0, L.hv)({ action: L.rY.EXPLICIT_MEDIA_LEARN_MORE_VIEWED, channelId: n, messageId: u });
-                }, [n, u]),
-                (0, E.jsx)(_.a, {
-                    title: S ? M.intl.string(M.t["2t3DCx"]) : M.intl.string(M.t.sGW77l),
-                    subtitle: k
-                        ? M.intl.format(M.t["24JQP1"], {
+                E.useEffect(() => {
+                    (0, L.hv)({ action: L.rY.EXPLICIT_MEDIA_LEARN_MORE_VIEWED, channelId: n, messageId: T });
+                }, [n, T]),
+                (0, e.jsx)(_.a, {
+                    title: S ? g.intl.string(g.t["2t3DCx"]) : g.intl.string(g.t.sGW77l),
+                    subtitle: f
+                        ? g.intl.format(g.t["24JQP1"], {
                               handleOnTeenAgeGroupHook: function () {
-                                  (O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_AGE_VERIFY_LEARN_MORE),
-                                      l.A.openUrl(c.A.getArticleURL(M.intl.string(g.default.agiNYw))));
+                                  (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_AGE_VERIFY_LEARN_MORE),
+                                      l.A.openUrl(c.A.getArticleURL(g.intl.string(u.default.agiNYw))));
                               },
                           })
                         : S
-                          ? M.intl.string(M.t["3y2fov"])
-                          : !0 === d
-                            ? M.intl.format(M.t.kIEcIY, { handleOnHelpCenterHook: f })
-                            : M.intl.string(M.t["E/oQYL"]),
+                          ? g.intl.string(g.t["3y2fov"])
+                          : !0 === N
+                            ? g.intl.format(g.t.kIEcIY, { handleOnHelpCenterHook: h })
+                            : g.intl.string(g.t["E/oQYL"]),
                     actions: [
-                        k
-                            ? {
-                                  text: M.intl.string(M.t.bmbHPA),
-                                  onClick: function () {
-                                      (O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_DISMISS), N());
-                                  },
-                                  variant: "secondary",
-                              }
+                        f
+                            ? { text: g.intl.string(g.t.bmbHPA), onClick: Y, variant: "secondary" }
                             : S
-                              ? { text: M.intl.string(M.t.hvVgAZ), onClick: f, variant: "secondary" }
-                              : { text: M.intl.string(M.t.GMeoVu), onClick: h, variant: "secondary" },
-                        k
-                            ? { text: M.intl.string(M.t.hvVgAZ), onClick: f }
+                              ? { text: g.intl.string(g.t.hvVgAZ), onClick: h, variant: "secondary" }
+                              : O
+                                ? { text: g.intl.string(g.t.GMeoVu), onClick: V, variant: "secondary" }
+                                : { text: g.intl.string(g.t.bmbHPA), onClick: Y, variant: "secondary" },
+                        f
+                            ? { text: g.intl.string(g.t.hvVgAZ), onClick: h }
                             : S
                               ? {
-                                    text: M.intl.string(M.t.DVywUB),
+                                    text: g.intl.string(g.t.DVywUB),
                                     onClick: function () {
-                                        (O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_AGE_VERIFY_REVERIFY),
-                                            N(),
+                                        (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_AGE_VERIFY_REVERIFY),
+                                            k(),
                                             l.A.showAgeVerificationGetStartedModal({
                                                 entryPoint: o.q1.SENSITIVE_MEDIA_LEARN_MORE,
                                             }));
                                     },
                                 }
-                              : !0 === d
+                              : !0 === N
                                 ? {
-                                      text: M.intl.string(M.t["9D+zGX"]),
+                                      text: g.intl.string(g.t["9D+zGX"]),
                                       onClick: function () {
-                                          (O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_SETTINGS),
+                                          (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_SETTINGS),
                                               (0, C.openUserSettings)(A.X.CONTENT_FILTERS_SETTING),
-                                              N());
+                                              k());
                                       },
                                   }
-                                : { text: M.intl.string(M.t.hvVgAZ), onClick: f },
+                                : { text: g.intl.string(g.t.hvVgAZ), onClick: h },
                     ],
-                    onClose: () => (N(), O(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_DISMISS), Promise.resolve()),
-                    transitionState: T,
+                    onClose: () => (k(), P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_DISMISS), Promise.resolve()),
+                    transitionState: d,
                 })
             );
         },

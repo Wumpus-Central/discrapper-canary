@@ -91,6 +91,7 @@ n.d(
                         ? { version: (t = e.content_scan_metadata).version, flags: t.flags }
                         : void 0,
                 flags: e.flags ?? 0,
+                attachmentId: e.attachment_id,
             };
         },
         aG: A,

@@ -1671,7 +1671,7 @@ function ix(e) {
     return (0, s.jsxs)(eL.D, {
         onClick: function () {
             (0, h.mM)(async () => {
-                let { default: e } = await Promise.all([n.e(377804), n.e(486381), n.e(635270)]).then(n.bind(n, 743461));
+                let { default: e } = await Promise.all([n.e(675367), n.e(486381), n.e(635270)]).then(n.bind(n, 743461));
                 return (n) => (0, s.jsx)(e, { channelId: t.channel_id, messageId: t.id, ...n });
             });
         },
@@ -8466,7 +8466,7 @@ class c6 extends r.Component {
             : null;
     }
     renderMediaObscureNotice(e) {
-        return (0 !== e.attachments.length || 0 !== e.embeds.length) && (0, ih.KM)(e)
+        return (0 !== e.attachments.length || 0 !== e.embeds.length || 0 !== e.components.length) && (0, ih.KM)(e)
             ? (0, s.jsx)(ix, { message: e })
             : null;
     }
@@ -8545,10 +8545,11 @@ class c6 extends r.Component {
             N = this.renderSafetyPolicyNotice(t),
             y = this.renderSafetySystemNotification(t),
             b = this.renderMediaObscureNotice(t),
-            T = this.renderPoll(t, n),
-            S = this.renderForwardedMessage(t),
-            k = this.renderReportedMessage(t),
-            R = this.renderShareClientTheme(t);
+            T = 0 === t.attachments.length && 0 === t.embeds.length,
+            S = this.renderPoll(t, n),
+            k = this.renderForwardedMessage(t),
+            R = this.renderReportedMessage(t),
+            L = this.renderShareClientTheme(t);
         return null == d &&
             null == u &&
             null == h &&
@@ -8565,30 +8566,31 @@ class c6 extends r.Component {
             null == j &&
             null == N &&
             null != _ &&
-            null == T &&
             null == S &&
             null == k &&
-            null == R
+            null == R &&
+            null == L
             ? null
             : (0, s.jsxs)("div", {
                   id: (0, cP.XL)(t),
                   className: o()(e, c$.kL),
                   children: [
-                      k,
-                      S,
-                      v,
-                      T,
                       R,
+                      k,
+                      v,
+                      S,
+                      L,
                       d,
                       c,
                       j,
                       u,
                       m,
                       h,
-                      b,
+                      !T && b,
                       g,
                       x,
                       E,
+                      T && b,
                       C,
                       _,
                       a,

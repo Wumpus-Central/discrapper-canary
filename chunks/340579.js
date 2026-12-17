@@ -167,12 +167,12 @@ var eJ = t(110384),
     eQ = t(138134),
     e0 = t(964486),
     e1 = t(865116),
-    e8 = t(263775),
-    e2 = t(928658),
+    e2 = t(263775),
+    e8 = t(928658),
     e6 = t(400528),
     e3 = t(374710),
-    e5 = t(715757),
-    e7 = t(967198),
+    e7 = t(715757),
+    e5 = t(967198),
     e9 = t(287809),
     e4 = t(628691),
     ne = t(49999),
@@ -313,12 +313,12 @@ function nF(e) {
         {
             message: n0,
             channel: n1,
-            mediaItem: n8,
-            textSelection: n2,
+            mediaItem: n2,
+            textSelection: n8,
             favoriteableType: n6,
             favoriteableId: n3,
-            favoriteableName: n5,
-            itemHref: n7,
+            favoriteableName: n7,
+            itemHref: n5,
             itemSrc: n9,
             itemVideoSrc: n4,
             itemSafeSrc: te,
@@ -394,8 +394,8 @@ function nF(e) {
                       ),
                   })
                 : null),
-        tA = (0, m.A)(n2),
-        tm = (0, y.A)(n2),
+        tA = (0, m.A)(n8),
+        tm = (0, y.A)(n8),
         tf = (function (e, n) {
             let { reducedMotion: t } = a.useContext(z.C),
                 i = (0, en.Id)(n),
@@ -890,13 +890,13 @@ function nF(e) {
                   })),
         tk = (0, ep.A)(n0, n1),
         tU =
-            ((nq = (0, E.bG)([e7.A], () => e7.A.getGuildId())),
-            (nK = (0, e5.Qo)(nq)),
+            ((nq = (0, E.bG)([e5.A], () => e5.A.getGuildId())),
+            (nK = (0, e7.Qo)(nq)),
             (0, e4.ul)(n0)
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nK ? j.intl.string(j.t.n5EBAJ) : j.intl.string(j.t.GwbdGe),
-                      action: () => (0, e2.V2)(n0, "web_message_context_menu"),
+                      action: () => (0, e8.V2)(n0, "web_message_context_menu"),
                       icon: nK ? eY.ClydeIcon : eQ.FlagIcon,
                       leadingAccessory: { type: "icon", icon: nK ? eY.ClydeIcon : eQ.FlagIcon },
                       color: "danger",
@@ -909,7 +909,7 @@ function nF(e) {
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e2.Rj)(n0, "web_message_context_menu"),
+                      action: () => (0, e8.Rj)(n0, "web_message_context_menu"),
                       icon: eQ.FlagIcon,
                       leadingAccessory: { type: "icon", icon: eQ.FlagIcon },
                       color: "danger",
@@ -919,7 +919,7 @@ function nF(e) {
             let n = (0, E.bG)([e6.A], () => e6.A.hasReportedMessage(e.channel_id, e.id)),
                 t = (0, e3.KB)(e),
                 i = t ? [e$.M.REPORT_TO_MOD_NEW_TAG] : [],
-                [a, o] = (0, e8.kn)(i);
+                [a, o] = (0, e2.kn)(i);
             return ((0, e0.l0)(() => {
                 t && o(ne.i.AUTO_DISMISS);
             }),
@@ -928,7 +928,7 @@ function nF(e) {
                       id: "report-to-mod",
                       label: n ? j.intl.string(nn.default["8wsdng"]) : j.intl.string(nn.default["1D+vqy"]),
                       action: () => {
-                          (o(ne.i.USER_DISMISS), (0, e2.dy)(e));
+                          (o(ne.i.USER_DISMISS), (0, e8.dy)(e));
                       },
                       icon: eQ.FlagIcon,
                       disabled: n,
@@ -938,7 +938,7 @@ function nF(e) {
                   })
                 : null;
         })(n0),
-        tX = (0, eC.A)({ type: n6, id: n3, name: n5 }),
+        tX = (0, eC.A)({ type: n6, id: n3, name: n7 }),
         tF = (function (e, n, t, i) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "",
                 o = a.useMemo(
@@ -947,7 +947,7 @@ function nF(e) {
                 ),
                 r = null != o && (0, eM.q)("MessageContextMenu");
             return (0, eD.A)(r ? o : null);
-        })(n8, n0, n4 ?? n9, n7, n2),
+        })(n2, n0, n4 ?? n9, n5, n8),
         tH = (function (e, n) {
             let { perGuildMaxCount: t } = N.i$[F],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, R.S)(),
@@ -1061,30 +1061,30 @@ function nF(e) {
                     children: S,
                 })
             );
-        })(n2, n1.getGuildId()),
+        })(n8, n1.getGuildId()),
         tq = (0, f.A)(te, n0, {
             shouldHideMediaOptions: tc,
-            contentType: n8?.contentType,
-            originalContentType: n8?.originalContentType,
+            contentType: n2?.contentType,
+            originalContentType: n2?.originalContentType,
         }),
         tK =
             ((nJ = (0, nR.Fg)(n0)),
-            (nW = null != n8 && (0, nR.qo)({ type: nN.D.GenericMedia, media: n8 }, nJ)),
-            null != n8 && nW
+            (nW = null != n2 && (0, nR.qo)({ type: nN.D.GenericMedia, media: n2 }, nJ)),
+            null != n2 && nW
                 ? (0, l.jsx)(
                       r.Dr,
                       {
                           id: "report-image-false-positive",
                           label: j.intl.string(j.t.ZH7P2h),
                           action: function () {
-                              null != n8 &&
+                              null != n2 &&
                                   (0, eF.mM)(async () => {
-                                      let { default: e } = await t(544135);
+                                      let { default: e } = await t(652442);
                                       return (n) =>
                                           (0, l.jsx)(e, {
                                               channelId: n0.channel_id,
                                               messageId: n0.id,
-                                              mediaItemUrl: n8.url,
+                                              mediaItemUrl: n2.url,
                                               ...n,
                                           });
                                   });
@@ -1111,12 +1111,12 @@ function nF(e) {
                 : null),
         tV =
             ((n = { shouldHideMediaOptions: tc }),
-            (n$ = n8?.url ?? ""),
+            (n$ = n2?.url ?? ""),
             (nY = (0, E.bG)([nU.Ay], () => nU.Ay.isVideoStatsEnabled(n$))),
             (nQ = a.useCallback(() => {
                 "" !== n$ && (0, nU.FM)(n$);
             }, [n$])),
-            null != n8 && (0, nP.XB)(n8.contentType) && n?.shouldHideMediaOptions !== !0
+            null != n2 && (0, nP.XB)(n2.contentType) && n?.shouldHideMediaOptions !== !0
                 ? (0, l.jsx)(r.sL, {
                       id: "video-stats-for-nerds",
                       label: "Stats for Nerds",
@@ -1125,7 +1125,7 @@ function nF(e) {
                       action: nQ,
                   })
                 : null),
-        tJ = (0, p.A)(n7 ?? n9, tn, n0, { shouldHideMediaOptions: tc }),
+        tJ = (0, p.A)(n5 ?? n9, tn, n0, { shouldHideMediaOptions: tc }),
         tW = (0, A.A)({ id: n0.id, label: j.intl.string(j.t.zBoHlf), shiftId: `${n0.channel_id}-${n0.id}` }),
         tZ = (0, A.A)({ id: tt, label: j.intl.string(nB.default["nm/zuU"]) }),
         t$ = (function (e) {
@@ -1197,7 +1197,7 @@ function nF(e) {
         children: [
             (0, l.jsx)(r.rX, { children: tA }),
             (0, l.jsx)(r.rX, { children: tm }),
-            (0, l.jsxs)(r.rX, { children: ["" === n2 ? tg : null, tf, tL] }),
+            (0, l.jsxs)(r.rX, { children: ["" === n8 ? tg : null, tf, tL] }),
             (0, l.jsxs)(r.rX, { children: [tp, ty, th, tI] }),
             (0, l.jsxs)(r.rX, { children: [tE, tb, t_, tS, tj, tx, tM, tD, tv, tC, tT, tG, tN, tR] }),
             (0, l.jsxs)(r.rX, { children: [tw, tO, tk, ti && tU, ti && tP, tB] }),
