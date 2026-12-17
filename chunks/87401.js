@@ -1,36 +1,36 @@
 var i = t(855986),
     l = t(73153),
     s = t(988794);
-let r = {};
-class a extends i.Ay.PersistedStore {
+let a = {};
+class r extends i.Ay.PersistedStore {
     static displayName = "EventBannerStore";
     static persistKey = "EventBanner";
     initialize(e) {
-        null != e && (r = e.dismissedEventIds ?? {});
+        null != e && (a = e.dismissedEventIds ?? {});
     }
     isEventDismissed(e) {
-        return null != r[e];
+        return null != a[e];
     }
     getState() {
-        return { dismissedEventIds: r };
+        return { dismissedEventIds: a };
     }
 }
-let o = new a(l.h, {
+let o = new r(l.h, {
     EVENT_BANNER_DISMISS: function (e) {
         let { eventId: n } = e;
-        r = { ...r, [n]: !0 };
+        a = { ...a, [n]: !0 };
     },
     GUILD_SCHEDULED_EVENT_UPDATE: function (e) {
         let { guildScheduledEvent: n } = e;
-        if ((n.status !== s.XG.CANCELED && n.status !== s.XG.COMPLETED) || null == r[n.id]) return !1;
-        let t = { ...r };
-        (delete t[n.id], (r = t));
+        if ((n.status !== s.XG.CANCELED && n.status !== s.XG.COMPLETED) || null == a[n.id]) return !1;
+        let t = { ...a };
+        (delete t[n.id], (a = t));
     },
     GUILD_SCHEDULED_EVENT_DELETE: function (e) {
         let { guildScheduledEvent: n } = e;
-        if (null == r[n.id]) return !1;
-        let t = { ...r };
-        (delete t[n.id], (r = t));
+        if (null == a[n.id]) return !1;
+        let t = { ...a };
+        (delete t[n.id], (a = t));
     },
 });
 t.d(n, {}, { A: o });

@@ -1,5 +1,6 @@
 !(function () {
     var e = function (t) {
+        "use strict";
         t = t || {};
         var e,
             n,
@@ -9,11 +10,11 @@
             a,
             s,
             l,
+            c,
             u,
             h,
-            c,
-            p,
             f,
+            p,
             d,
             g,
             m,
@@ -29,23 +30,23 @@
                 dataUrl: !1,
                 win: window,
             };
-        (((f = {}).ff = "u" > typeof InstallTrigger),
-            (f.chrome = !!window.chrome),
-            (f.opera = !!window.opera || navigator.userAgent.indexOf("Opera") >= 0),
-            (f.ie = !1),
-            (f.safari = Object.prototype.toString.call(window.HTMLElement).indexOf("Constructor") > 0),
-            (f.supported = f.chrome || f.ff || f.opera));
+        (((p = {}).ff = "u" > typeof InstallTrigger),
+            (p.chrome = !!window.chrome),
+            (p.opera = !!window.opera || navigator.userAgent.indexOf("Opera") >= 0),
+            (p.ie = !1),
+            (p.safari = Object.prototype.toString.call(window.HTMLElement).indexOf("Constructor") > 0),
+            (p.supported = p.chrome || p.ff || p.opera));
         var y = [];
-        ((c = function () {}), (l = p = !1));
+        ((h = function () {}), (l = f = !1));
         var b = {};
         ((b.ready = function () {
-            ((l = !0), b.reset(), c());
+            ((l = !0), b.reset(), h());
         }),
             (b.reset = function () {
                 l &&
                     ((y = []),
+                    (c = !1),
                     (u = !1),
-                    (h = !1),
                     a.clearRect(0, 0, r, i),
                     a.drawImage(s, 0, 0, r, i),
                     E.setIcon(o),
@@ -53,19 +54,19 @@
                     window.clearTimeout(g));
             }),
             (b.start = function () {
-                if (l && !h) {
+                if (l && !u) {
                     var t = function () {
-                        ((u = y[0]), (h = !1), y.length > 0 && (y.shift(), b.start()));
+                        ((c = y[0]), (u = !1), y.length > 0 && (y.shift(), b.start()));
                     };
                     if (y.length > 0) {
-                        h = !0;
+                        u = !0;
                         var n = function () {
                             (["type", "animation", "bgColor", "textColor", "fontFamily", "fontStyle"].forEach(
                                 function (t) {
                                     t in y[0].options && (e[t] = y[0].options[t]);
                                 },
                             ),
-                                C.run(
+                                T.run(
                                     y[0].options,
                                     function () {
                                         t();
@@ -73,9 +74,9 @@
                                     !1,
                                 ));
                         };
-                        u
-                            ? C.run(
-                                  u.options,
+                        c
+                            ? T.run(
+                                  c.options,
                                   function () {
                                       n();
                                   },
@@ -86,7 +87,7 @@
                 }
             }));
         var x = {},
-            _ = function (t) {
+            w = function (t) {
                 return (
                     (t.n = "number" == typeof t.n ? Math.abs(0 | t.n) : t.n),
                     (t.x = r * t.x),
@@ -97,18 +98,18 @@
                     t
                 );
             };
-        function w(t) {
-            if (t.paused || t.ended || p) return !1;
+        function _(t) {
+            if (t.paused || t.ended || f) return !1;
             try {
                 (a.clearRect(0, 0, r, i), a.drawImage(t, 0, 0, r, i));
             } catch (t) {}
             ((g = setTimeout(function () {
-                w(t);
-            }, C.duration)),
+                _(t);
+            }, T.duration)),
                 E.setIcon(o));
         }
         ((x.circle = function (t) {
-            t = _(t);
+            t = w(t);
             var n = !1;
             (2 === t.len
                 ? ((t.x = t.x - 0.4 * t.w), (t.w = 1.4 * t.w), (n = !0))
@@ -145,7 +146,7 @@
                 a.closePath());
         }),
             (x.rectangle = function (t) {
-                (2 === (t = _(t)).len
+                (2 === (t = w(t)).len
                     ? ((t.x = t.x - 0.4 * t.w), (t.w = 1.4 * t.w))
                     : t.len >= 3 && ((t.x = t.x - 0.65 * t.w), (t.w = 1.65 * t.w)),
                     a.clearRect(0, 0, r, i),
@@ -174,7 +175,7 @@
             var e = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(t);
             return !!e && { r: parseInt(e[1], 16), g: parseInt(e[2], 16), b: parseInt(e[3], 16) };
         }
-        function T(t, e) {
+        function C(t, e) {
             var n,
                 i = {};
             for (n in t) i[n] = t[n];
@@ -213,10 +214,10 @@
                 else if (e.elementId) {
                     var r = m.getElementById(e.elementId);
                     (r.setAttribute("href", i), r.setAttribute("src", i));
-                } else if (f.ff || f.opera) {
+                } else if (p.ff || p.opera) {
                     var o = n;
                     ((n = m.createElement("link")),
-                        f.opera && n.setAttribute("rel", "icon"),
+                        p.opera && n.setAttribute("rel", "icon"),
                         n.setAttribute("rel", "icon"),
                         n.setAttribute("type", "image/png"),
                         m.getElementsByTagName("head")[0].appendChild(n),
@@ -224,10 +225,10 @@
                         o.parentNode && o.parentNode.removeChild(o));
                 } else n.setAttribute("href", i);
             }));
-        var C = {};
-        ((C.duration = 40),
-            (C.types = {}),
-            (C.types.fade = [
+        var T = {};
+        ((T.duration = 40),
+            (T.types = {}),
+            (T.types.fade = [
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 0 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 0.1 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 0.2 },
@@ -240,8 +241,8 @@
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 0.9 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 },
             ]),
-            (C.types.none = [{ x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 }]),
-            (C.types.pop = [
+            (T.types.none = [{ x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 }]),
+            (T.types.pop = [
                 { x: 1, y: 1, w: 0, h: 0, o: 1 },
                 { x: 0.9, y: 0.9, w: 0.1, h: 0.1, o: 1 },
                 { x: 0.8, y: 0.8, w: 0.2, h: 0.2, o: 1 },
@@ -250,7 +251,7 @@
                 { x: 0.5, y: 0.5, w: 0.5, h: 0.5, o: 1 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 },
             ]),
-            (C.types.popFade = [
+            (T.types.popFade = [
                 { x: 0.75, y: 0.75, w: 0, h: 0, o: 0 },
                 { x: 0.65, y: 0.65, w: 0.1, h: 0.1, o: 0.2 },
                 { x: 0.6, y: 0.6, w: 0.2, h: 0.2, o: 0.4 },
@@ -259,7 +260,7 @@
                 { x: 0.45, y: 0.45, w: 0.5, h: 0.5, o: 0.9 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 },
             ]),
-            (C.types.slide = [
+            (T.types.slide = [
                 { x: 0.4, y: 1, w: 0.6, h: 0.6, o: 1 },
                 { x: 0.4, y: 0.9, w: 0.6, h: 0.6, o: 1 },
                 { x: 0.4, y: 0.9, w: 0.6, h: 0.6, o: 1 },
@@ -269,31 +270,31 @@
                 { x: 0.4, y: 0.5, w: 0.6, h: 0.6, o: 1 },
                 { x: 0.4, y: 0.4, w: 0.6, h: 0.6, o: 1 },
             ]),
-            (C.run = function (t, n, i, r) {
-                var a = C.types[m.hidden || m.msHidden || m.webkitHidden || m.mozHidden ? "none" : e.animation];
+            (T.run = function (t, n, i, r) {
+                var a = T.types[m.hidden || m.msHidden || m.webkitHidden || m.mozHidden ? "none" : e.animation];
                 ((r = !0 === i ? (void 0 !== r ? r : a.length - 1) : void 0 !== r ? r : 0),
                 (n = n || function () {}),
                 r < a.length && r >= 0)
-                    ? (x[e.type](T(t, a[r])),
+                    ? (x[e.type](C(t, a[r])),
                       (d = setTimeout(function () {
-                          (i ? (r -= 1) : (r += 1), C.run(t, n, i, r));
-                      }, C.duration)),
+                          (i ? (r -= 1) : (r += 1), T.run(t, n, i, r));
+                      }, T.duration)),
                       E.setIcon(o))
                     : n();
             }),
-            ((e = T(v, t)).bgColor = S(e.bgColor)),
+            ((e = C(v, t)).bgColor = S(e.bgColor)),
             (e.textColor = S(e.textColor)),
             (e.position = e.position.toLowerCase()),
-            (e.animation = C.types["" + e.animation] ? e.animation : v.animation),
+            (e.animation = T.types["" + e.animation] ? e.animation : v.animation),
             (m = e.win.document));
         var R = e.position.indexOf("up") > -1,
             A = e.position.indexOf("left") > -1;
         if (R || A)
-            for (var M = 0; M < C.types["" + e.animation].length; M++) {
-                var P = C.types["" + e.animation][M];
-                (R && (P.y < 0.6 ? (P.y = P.y - 0.4) : (P.y = P.y - 2 * P.y + (1 - P.w))),
-                    A && (P.x < 0.6 ? (P.x = P.x - 0.4) : (P.x = P.x - 2 * P.x + (1 - P.h))),
-                    (C.types["" + e.animation][M] = P));
+            for (var M = 0; M < T.types["" + e.animation].length; M++) {
+                var k = T.types["" + e.animation][M];
+                (R && (k.y < 0.6 ? (k.y = k.y - 0.4) : (k.y = k.y - 2 * k.y + (1 - k.w))),
+                    A && (k.x < 0.6 ? (k.x = k.x - 0.4) : (k.x = k.x - 2 * k.x + (1 - k.h))),
+                    (T.types["" + e.animation][M] = k));
             }
         return (
             (e.type = x["" + e.type] ? e.type : v.type),
@@ -325,13 +326,13 @@
             {
                 badge: function (t, e) {
                     ((e = ("string" == typeof e ? { animation: e } : e) || {}),
-                        (c = function () {
+                        (h = function () {
                             try {
                                 if ("number" == typeof t ? t > 0 : "" !== t) {
                                     var n = { type: "badge", options: { n: t } };
                                     if (
                                         ("animation" in e &&
-                                            C.types["" + e.animation] &&
+                                            T.types["" + e.animation] &&
                                             (n.options.animation = "" + e.animation),
                                         "type" in e && x["" + e.type] && (n.options.type = "" + e.type),
                                         ["bgColor", "textColor"].forEach(function (t) {
@@ -350,19 +351,19 @@
                                 throw Error("Error setting badge. Message: " + t.message);
                             }
                         }),
-                        l && c());
+                        l && h());
                 },
                 video: function (t) {
-                    ((c = function () {
+                    ((h = function () {
                         try {
                             if ("stop" === t) {
-                                ((p = !0), b.reset(), (p = !1));
+                                ((f = !0), b.reset(), (f = !1));
                                 return;
                             }
                             t.addEventListener(
                                 "play",
                                 function () {
-                                    w(this);
+                                    _(this);
                                 },
                                 !1,
                             );
@@ -370,10 +371,10 @@
                             throw Error("Error setting video. Message: " + t.message);
                         }
                     }),
-                        l && c());
+                        l && h());
                 },
                 image: function (t) {
-                    ((c = function () {
+                    ((h = function () {
                         try {
                             var e = t.width,
                                 n = t.height,
@@ -390,7 +391,7 @@
                             throw Error("Error setting image. Message: " + t.message);
                         }
                     }),
-                        l && c());
+                        l && h());
                 },
                 webcam: function (t) {
                     if (
@@ -399,7 +400,7 @@
                             (window.URL.createObjectURL = function (t) {
                                 return t;
                             })),
-                        f.supported)
+                        p.supported)
                     ) {
                         var e = !1;
                         ((navigator.getUserMedia =
@@ -408,10 +409,10 @@
                             navigator.msGetUserMedia ||
                             navigator.mozGetUserMedia ||
                             navigator.webkitGetUserMedia),
-                            (c = function () {
+                            (h = function () {
                                 try {
                                     if ("stop" === t) {
-                                        ((p = !0), b.reset(), (p = !1));
+                                        ((f = !0), b.reset(), (f = !1));
                                         return;
                                     }
                                     (((e = document.createElement("video")).width = r),
@@ -419,7 +420,7 @@
                                         navigator.getUserMedia(
                                             { video: !0, audio: !1 },
                                             function (t) {
-                                                ((e.src = URL.createObjectURL(t)), e.play(), w(e));
+                                                ((e.src = URL.createObjectURL(t)), e.play(), _(e));
                                             },
                                             function () {},
                                         ));
@@ -427,11 +428,11 @@
                                     throw Error("Error setting webcam. Message: " + t.message);
                                 }
                             }),
-                            l && c());
+                            l && h());
                     }
                 },
                 reset: b.reset,
-                browser: { supported: f.supported },
+                browser: { supported: p.supported },
             }
         );
     };

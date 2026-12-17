@@ -54,8 +54,8 @@ function S() {
         iconColor: _.A.unsafe_rawColors.PRIMARY_330.css,
     });
 }
-var k = n(818348),
-    R = n(402805);
+var R = n(818348),
+    k = n(402805);
 function L(e) {
     let {
         showEditProduct: t,
@@ -74,7 +74,7 @@ function L(e) {
         onSelect: E,
     } = e;
     return (0, i.jsx)("div", {
-        className: R.li,
+        className: k.li,
         children: (0, i.jsxs)(a.W, {
             "data-menu-migrated": !0,
             navId: "guild-product-context",
@@ -195,11 +195,11 @@ function M(e) {
                     "aria-label": N.intl.formatToPlainString(N.t.RtqjeB, { productName: t.name }),
                     "aria-haspopup": "listbox",
                     "aria-expanded": l,
-                    className: R.hC,
+                    className: k.hC,
                     children: (0, i.jsx)(g.MoreVerticalIcon, {
                         size: "md",
                         color: "currentColor",
-                        className: R.Su,
+                        className: k.Su,
                         "aria-hidden": !0,
                     }),
                 });
@@ -219,11 +219,11 @@ function P(e) {
             disabled: c = !1,
         } = e,
         u = (0, E.R)(t, 600),
-        m = null !== t.price_tier ? (0, v.$g)(t.price_tier, k.Yr.USD) : void 0,
+        m = null !== t.price_tier ? (0, v.$g)(t.price_tier, R.Yr.USD) : void 0,
         h = (0, C.z)(t);
     return (0, i.jsxs)(p.s, {
         tag: "article",
-        className: r()(R.gc, R.Um, { [R.r9]: c }),
+        className: r()(k.gc, k.Um, { [k.r9]: c }),
         onClick: c ? void 0 : l,
         onContextMenu: function (e) {
             (0, I.L3)(e, () =>
@@ -251,28 +251,28 @@ function P(e) {
         },
         "aria-label": N.intl.formatToPlainString(N.t["X/yAKs"], { productName: t.name }),
         children: [
-            (0, i.jsx)("img", { alt: "", src: u, className: R.K_ }),
+            (0, i.jsx)("img", { alt: "", src: u, className: k.K_ }),
             (0, i.jsxs)("div", {
-                className: R.aG,
+                className: k.aG,
                 children: [
                     (0, i.jsxs)("div", {
-                        className: R.jb,
+                        className: k.jb,
                         children: [
                             (0, i.jsx)(A.D, {
                                 variant: "body-md/semibold",
                                 color: "text-strong",
-                                className: R.tZ,
+                                className: k.tZ,
                                 children: t.name,
                             }),
                             (0, i.jsx)(f.h, { size: 8 }),
                             (0, i.jsxs)("div", {
-                                className: R.MS,
+                                className: k.MS,
                                 children: [
                                     (0, i.jsx)(x.E, { variant: "body-md/normal", color: "text-default", children: m }),
                                     null != h
                                         ? (0, i.jsxs)(i.Fragment, {
                                               children: [
-                                                  (0, i.jsx)("div", { className: R.zk }),
+                                                  (0, i.jsx)("div", { className: k.zk }),
                                                   (0, i.jsx)(x.E, {
                                                       variant: "body-md/normal",
                                                       color: "text-default",

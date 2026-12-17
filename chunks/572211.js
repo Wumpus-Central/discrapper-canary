@@ -1,27 +1,27 @@
 (n(323874), n(14289), n(35956));
 var i,
     l = n(477900),
-    s = n(582128),
+    a = n(582128),
     r = n(503698),
-    a = n.n(r),
-    o = n(299619),
-    d = n(855986),
-    c = n(939249),
+    o = n.n(r),
+    s = n(299619),
+    c = n(855986),
+    d = n(939249),
     u = n(834730),
     m = n(866665),
-    h = n(408278),
+    p = n(408278),
     g = n(43990),
-    p = n(775602),
-    A = n(823545),
-    f = n(354287),
-    x = n(878369),
-    I = n(838541),
-    E = n(201281),
+    A = n(775602),
+    I = n(823545),
+    h = n(354287),
+    f = n(878369),
+    y = n(838541),
+    x = n(201281),
     v = (((i = {})[(i.BOT = 0)] = "BOT"), (i[(i.ACTIVITY = 1)] = "ACTIVITY"), i);
-function C(e) {
+function E(e) {
     let { onClick: t, children: n, className: i } = e;
     return null != t
-        ? (0, l.jsx)(c.D, { onClick: t, className: a()({ [E.or]: null != t }, i), children: n })
+        ? (0, l.jsx)(d.D, { onClick: t, className: o()({ [x.or]: null != t }, i), children: n })
         : (0, l.jsx)("div", { className: i, children: n });
 }
 n.d(
@@ -34,174 +34,174 @@ n.d(
                 header: n,
                 footer: i,
                 info: r,
-                staticBannerSrc: c,
+                staticBannerSrc: d,
                 videoBannerSrc: v,
-                hideBanner: _ = !1,
-                bannerAspectRatio: j = 0,
+                hideBanner: C = !1,
+                bannerAspectRatio: T = 0,
                 iconSrc: N,
-                actions: y = [],
-                primaryActionFirst: b = !1,
-                trackingConfig: T,
-                onClickContent: S,
-                onClickBanner: k,
+                actions: j = [],
+                primaryActionFirst: S = !1,
+                trackingConfig: b,
+                onClickContent: _,
+                onClickBanner: R,
             } = e;
-            T = (0, x.Q)(T);
-            let { primaryColor: R, secondaryColor: L } = (0, A.A)(N ?? c),
-                M = `linear-gradient(45deg, ${R}, ${L})`,
-                P = (0, d.bG)([p.Ay], () => p.Ay.useReducedMotion),
-                O = (0, f.DC)(T),
-                D = null != c && !_,
-                G = null != v && !1 === P && !_,
-                U = D || G,
-                w = 0 === j ? E.pv : E.$g,
-                B = s.useRef(null),
-                H = s.useCallback(() => {
-                    let e = B.current;
+            b = (0, f.Q)(b);
+            let { primaryColor: k, secondaryColor: O } = (0, I.A)(N ?? d),
+                L = `linear-gradient(45deg, ${k}, ${O})`,
+                P = (0, c.bG)([A.Ay], () => A.Ay.useReducedMotion),
+                M = (0, h.DC)(b),
+                U = null != d && !C,
+                D = null != v && !1 === P && !C,
+                G = U || D,
+                B = 0 === T ? x.pv : x.$g,
+                V = a.useRef(null),
+                w = a.useCallback(() => {
+                    let e = V.current;
                     null == e || ("hidden" === getComputedStyle(e).visibility ? e.pause() : e.play());
                 }, []),
-                V = s.useMemo(() => !!G && new URL(v).pathname.endsWith(".gif"), [G, v]),
-                F = s.useMemo(() => {
-                    if (null != S)
+                J = a.useMemo(() => !!D && new URL(v).pathname.endsWith(".gif"), [D, v]),
+                Y = a.useMemo(() => {
+                    if (null != _)
                         return (e) => {
-                            (S(e),
-                                (0, f.gx)({
-                                    applicationId: T.id,
-                                    linkType: T.linkType,
-                                    area: f.kY.CONTENT,
-                                    referrerId: T.referrerId,
-                                    customId: T.activityCustomId,
-                                    isDeadEnd: T.isDeadEnd,
-                                    messageId: T.messageId,
-                                    analyticsLocations: T.analyticsLocations,
+                            (_(e),
+                                (0, h.gx)({
+                                    applicationId: b.id,
+                                    linkType: b.linkType,
+                                    area: h.kY.CONTENT,
+                                    referrerId: b.referrerId,
+                                    customId: b.activityCustomId,
+                                    isDeadEnd: b.isDeadEnd,
+                                    messageId: b.messageId,
+                                    analyticsLocations: b.analyticsLocations,
                                 }));
                         };
-                }, [S, T]),
-                Y = s.useMemo(() => {
-                    if (null != k)
+                }, [_, b]),
+                z = a.useMemo(() => {
+                    if (null != R)
                         return (e) => {
-                            (k(e),
-                                (0, f.gx)({
-                                    applicationId: T.id,
-                                    linkType: T.linkType,
-                                    area: f.kY.BANNER,
-                                    referrerId: T.referrerId,
-                                    customId: T.activityCustomId,
-                                    isDeadEnd: T.isDeadEnd,
-                                    messageId: T.messageId,
-                                    analyticsLocations: T.analyticsLocations,
+                            (R(e),
+                                (0, h.gx)({
+                                    applicationId: b.id,
+                                    linkType: b.linkType,
+                                    area: h.kY.BANNER,
+                                    referrerId: b.referrerId,
+                                    customId: b.activityCustomId,
+                                    isDeadEnd: b.isDeadEnd,
+                                    messageId: b.messageId,
+                                    analyticsLocations: b.analyticsLocations,
                                 }));
                         };
-                }, [k, T]);
+                }, [R, b]);
             return (0, l.jsxs)("div", {
-                ref: O,
-                className: E.E6,
-                style: { background: M },
+                ref: M,
+                className: x.E6,
+                style: { background: L },
                 children: [
-                    U &&
-                        (0, l.jsxs)(C, {
-                            onClick: Y,
-                            className: a()(E.cy, w, { [E.wk]: G }),
+                    G &&
+                        (0, l.jsxs)(E, {
+                            onClick: z,
+                            className: o()(x.cy, B, { [x.wk]: D }),
                             children: [
-                                G &&
-                                    (V
+                                D &&
+                                    (J
                                         ? (0, l.jsx)("div", {
-                                              className: E.O9,
+                                              className: x.O9,
                                               style: { backgroundImage: `url(${v})` },
                                           })
-                                        : (0, l.jsx)(o.A, {
-                                              ref: B,
+                                        : (0, l.jsx)(s.A, {
+                                              ref: V,
                                               src: v,
-                                              mediaLayoutType: I.d.MOSAIC,
+                                              mediaLayoutType: y.d.MOSAIC,
                                               loop: !0,
                                               muted: !0,
-                                              className: E.O9,
+                                              className: x.O9,
                                           })),
-                                D &&
+                                U &&
                                     (0, l.jsx)("div", {
-                                        className: E.LR,
-                                        style: { backgroundImage: `url(${c})` },
-                                        onTransitionEnd: H,
+                                        className: x.LR,
+                                        style: { backgroundImage: `url(${d})` },
+                                        onTransitionEnd: w,
                                     }),
                             ],
                         }),
                     (0, l.jsxs)("div", {
                         children: [
                             (0, l.jsxs)("div", {
-                                className: E.hQ,
+                                className: x.hQ,
                                 children: [
                                     null != n &&
                                         (0, l.jsx)(u.E, {
                                             variant: "body-sm/semibold",
                                             color: "none",
-                                            className: E.wx,
+                                            className: x.wx,
                                             children: n,
                                         }),
-                                    (0, l.jsxs)(C, {
-                                        onClick: F,
-                                        className: a()(E.FG, { [E.ry]: null != F }),
+                                    (0, l.jsxs)(E, {
+                                        onClick: Y,
+                                        className: o()(x.FG, { [x.ry]: null != Y }),
                                         children: [
                                             null != N &&
                                                 (0, l.jsx)("div", {
-                                                    className: E._8,
+                                                    className: x._8,
                                                     style: { backgroundImage: `url(${N})` },
                                                 }),
                                             (0, l.jsxs)("div", {
-                                                className: E.Qs,
+                                                className: x.Qs,
                                                 children: [
                                                     (0, l.jsx)(u.E, {
                                                         variant: "body-md/semibold",
                                                         color: "none",
                                                         lineClamp: 1,
-                                                        className: E.eu,
+                                                        className: x.eu,
                                                         children: t,
                                                     }),
-                                                    (0, l.jsx)("div", { className: E.rj, children: r }),
+                                                    (0, l.jsx)("div", { className: x.rj, children: r }),
                                                 ],
                                             }),
                                         ],
                                     }),
-                                    y.length > 0 &&
+                                    j.length > 0 &&
                                         (0, l.jsx)("div", {
-                                            className: a()(E.AC, b ? E.ad : null),
-                                            children: y.map((e, t) => {
+                                            className: o()(x.AC, S ? x.ad : null),
+                                            children: j.map((e, t) => {
                                                 let {
                                                         label: n,
                                                         icon: i,
-                                                        onClick: s,
+                                                        onClick: a,
                                                         disabled: r,
-                                                        disabledReason: a,
-                                                        submitting: o,
-                                                        trackingArea: d,
-                                                        isDeadEnd: c,
-                                                        iconButton: p,
-                                                        buttonRef: A,
-                                                        variant: x,
+                                                        disabledReason: o,
+                                                        submitting: s,
+                                                        trackingArea: c,
+                                                        isDeadEnd: d,
+                                                        iconButton: A,
+                                                        buttonRef: I,
+                                                        variant: f,
                                                     } = e,
-                                                    I = 0 === t;
-                                                return p
+                                                    y = 0 === t;
+                                                return A
                                                     ? (0, l.jsx)(
                                                           m.m,
                                                           {
                                                               text: n,
-                                                              targetElementRef: A,
-                                                              children: (0, l.jsx)(h.K, {
-                                                                  variant: I ? "overlay-primary" : "overlay-secondary",
-                                                                  disabled: r || null != a,
-                                                                  loading: o,
+                                                              targetElementRef: I,
+                                                              children: (0, l.jsx)(p.K, {
+                                                                  variant: y ? "overlay-primary" : "overlay-secondary",
+                                                                  disabled: r || null != o,
+                                                                  loading: s,
                                                                   icon: i,
                                                                   "aria-label": n,
-                                                                  buttonRef: A,
+                                                                  buttonRef: I,
                                                                   onClick: (e) => {
-                                                                      (s(e),
-                                                                          (0, f.gx)({
-                                                                              applicationId: T.id,
-                                                                              linkType: T.linkType,
-                                                                              area: d,
-                                                                              referrerId: T.referrerId,
-                                                                              customId: T.activityCustomId,
-                                                                              isDeadEnd: c,
-                                                                              messageId: T.messageId,
-                                                                              analyticsLocations: T.analyticsLocations,
+                                                                      (a(e),
+                                                                          (0, h.gx)({
+                                                                              applicationId: b.id,
+                                                                              linkType: b.linkType,
+                                                                              area: c,
+                                                                              referrerId: b.referrerId,
+                                                                              customId: b.activityCustomId,
+                                                                              isDeadEnd: d,
+                                                                              messageId: b.messageId,
+                                                                              analyticsLocations: b.analyticsLocations,
                                                                           }));
                                                                   },
                                                               }),
@@ -211,39 +211,39 @@ n.d(
                                                     : (0, l.jsxs)(
                                                           "div",
                                                           {
-                                                              className: E.uc,
+                                                              className: x.uc,
                                                               children: [
                                                                   (0, l.jsx)(g.$, {
                                                                       variant:
-                                                                          x ??
-                                                                          (I ? "overlay-primary" : "overlay-secondary"),
-                                                                      disabled: r || null != a,
-                                                                      loading: o,
+                                                                          f ??
+                                                                          (y ? "overlay-primary" : "overlay-secondary"),
+                                                                      disabled: r || null != o,
+                                                                      loading: s,
                                                                       icon: i,
                                                                       text: n,
-                                                                      buttonRef: A,
+                                                                      buttonRef: I,
                                                                       onClick: (e) => {
-                                                                          (s(e),
-                                                                              (0, f.gx)({
-                                                                                  applicationId: T.id,
-                                                                                  linkType: T.linkType,
-                                                                                  area: d,
-                                                                                  referrerId: T.referrerId,
-                                                                                  customId: T.activityCustomId,
-                                                                                  isDeadEnd: c,
-                                                                                  messageId: T.messageId,
+                                                                          (a(e),
+                                                                              (0, h.gx)({
+                                                                                  applicationId: b.id,
+                                                                                  linkType: b.linkType,
+                                                                                  area: c,
+                                                                                  referrerId: b.referrerId,
+                                                                                  customId: b.activityCustomId,
+                                                                                  isDeadEnd: d,
+                                                                                  messageId: b.messageId,
                                                                                   analyticsLocations:
-                                                                                      T.analyticsLocations,
+                                                                                      b.analyticsLocations,
                                                                               }));
                                                                       },
                                                                       fullWidth: !0,
                                                                   }),
-                                                                  null != a &&
+                                                                  null != o &&
                                                                       (0, l.jsx)(u.E, {
                                                                           variant: "body-xs/medium",
                                                                           color: "none",
-                                                                          className: E.H$,
-                                                                          children: a,
+                                                                          className: x.H$,
+                                                                          children: o,
                                                                       }),
                                                               ],
                                                           },

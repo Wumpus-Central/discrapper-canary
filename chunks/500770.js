@@ -87,18 +87,18 @@ n.d(
                     hideRoleTag: b = !1,
                     lineClamp: T = 1,
                     cardWidth: S = 332,
-                    cardHeight: k,
-                    thumbnailHeight: R = 187,
+                    cardHeight: R,
+                    thumbnailHeight: k = 187,
                     descriptionTextVariant: L = "body-sm/normal",
                     isDraft: M = !1,
                 } = e,
                 P = (0, g.Ld)(),
-                O = (0, i.jsxs)(i.Fragment, {
+                D = (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(E, {
                             showDraftBadge: M,
                             hidePurchaseToUnlockBadge: !0,
-                            children: (0, i.jsx)("img", { alt: "", src: t, className: I.K_, style: { height: R } }),
+                            children: (0, i.jsx)("img", { alt: "", src: t, className: I.K_, style: { height: k } }),
                         }),
                         (0, i.jsxs)("div", {
                             className: I.MS,
@@ -162,15 +162,15 @@ n.d(
                     ],
                 });
             return null == j
-                ? (0, i.jsx)("article", { className: s()(I.Um, y ? I.sG : I.Wi), "aria-labelledby": P, children: O })
+                ? (0, i.jsx)("article", { className: s()(I.Um, y ? I.sG : I.Wi), "aria-labelledby": P, children: D })
                 : (0, i.jsx)("div", {
-                      style: { width: S, height: k },
+                      style: { width: S, height: R },
                       children: (0, i.jsx)(h.s, {
                           tag: "article",
                           "aria-label": x.intl.formatToPlainString(x.t["e+TmJa"], { productName: n }),
                           className: s()(I.Um, y ? I.sG : I.Wi, I.GA),
                           onClick: j,
-                          children: O,
+                          children: D,
                       }),
                   });
         },

@@ -1,278 +1,278 @@
 var i = n(477900),
     s = n(582128),
-    l = n(323889),
-    a = n(855986),
+    o = n(323889),
+    l = n(855986),
     r = n(858899),
-    o = n(477782),
+    a = n(477782),
     u = n(165862),
     c = n(743368),
     d = n(173936),
     E = n(577473),
     _ = n(265872),
-    f = n(442433),
-    C = n(181658),
-    g = n(438457),
-    p = n(144779),
-    m = n(976860),
-    A = n(246356),
-    T = n(957565),
-    h = n(449010),
-    I = n(122760),
+    C = n(442433),
+    p = n(181658),
+    f = n(438457),
+    g = n(144779),
+    A = n(976860),
+    m = n(246356),
+    I = n(957565),
+    T = n(449010),
+    h = n(122760),
     v = n(506988),
-    S = n(859799),
-    N = n(590202),
-    x = n(971649),
+    N = n(859799),
+    S = n(590202),
+    M = n(971649),
     R = n(651892),
-    w = n(710969),
-    M = n(792620),
-    L = n(814793),
-    P = n(201805),
-    q = n(321538),
-    b = n(577090),
-    y = n(652215),
-    O = n(818348),
-    j = n(146587);
-function D(t) {
-    let e = (0, a.bG)([I.A], () => I.A.getQuestPreviewOverride(v.uF.QUEST_BAR_V2), []),
-        n = (0, a.bG)([I.A], () => I.A.getQuestPreviewOverride(v.uF.ACTIVITY_PANEL), []),
-        _ = (0, a.bG)([I.A], () => I.A.getQuestPreviewOverride(v.uF.QUEST_LIVE_STREAM), []),
-        A = (0, a.bG)([I.A], () => I.A.getQuestPreviewOverride(v.uF.MEMBERS_LIST), []),
-        D = (0, w.vy)(t.questContent),
-        U = [v.uF.QUEST_BAR_V2, v.uF.QUEST_BAR].includes(t.questContent),
-        k = (0, x.wW)(),
-        G = (0, R.wr)(t.quest),
-        V = !0 === t.showShareLink && (0, L.E0)(t.quest.config),
+    q = n(710969),
+    x = n(792620),
+    w = n(814793),
+    b = n(201805),
+    P = n(321538),
+    L = n(577090),
+    O = n(652215),
+    j = n(818348),
+    y = n(146587);
+function D(e) {
+    let t = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(v.uF.QUEST_BAR_V2), []),
+        n = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(v.uF.ACTIVITY_PANEL), []),
+        _ = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(v.uF.QUEST_LIVE_STREAM), []),
+        m = (0, l.bG)([h.A], () => h.A.getQuestPreviewOverride(v.uF.MEMBERS_LIST), []),
+        D = (0, q.vy)(e.questContent),
+        k = [v.uF.QUEST_BAR_V2, v.uF.QUEST_BAR].includes(e.questContent),
+        U = (0, M.wW)(),
+        F = (0, R.wr)(e.quest),
+        V = !0 === e.showShareLink && (0, w.E0)(e.quest.config),
         {
-            handleComplete: F,
-            handleProgress: H,
-            handleResetDismissibilityClick: Q,
-            handleResetStatusClick: B,
-            handleOverridePreviewClick: Z,
-        } = (0, S.j$)(t.quest.id),
-        K = (0, S.do)({
-            quest: t.quest,
-            content: t.questContent,
-            position: t.questContentPosition,
-            ctaContent: N.Cy.CONTEXT_MENU_OPEN_GAME_LINK,
-            sourceQuestContent: t.sourceQuestContent,
+            handleComplete: G,
+            handleProgress: Q,
+            handleResetDismissibilityClick: H,
+            handleResetStatusClick: Z,
+            handleOverridePreviewClick: B,
+        } = (0, N.j$)(e.quest.id),
+        K = (0, N.do)({
+            quest: e.quest,
+            content: e.questContent,
+            position: e.questContentPosition,
+            ctaContent: S.Cy.CONTEXT_MENU_OPEN_GAME_LINK,
+            sourceQuestContent: e.sourceQuestContent,
         }),
-        W = (0, P.Lk)({
+        W = (0, b.Lk)({
             isShareable: V,
-            questId: t.quest.id,
+            questId: e.quest.id,
             trackingCtx: s.useMemo(
                 () => ({
-                    content: t.questContent,
-                    position: t.questContentPosition,
-                    ctaContent: N.Cy.CONTEXT_MENU_COPY_LINK,
-                    sourceQuestContent: t.sourceQuestContent,
+                    content: e.questContent,
+                    position: e.questContentPosition,
+                    ctaContent: S.Cy.CONTEXT_MENU_COPY_LINK,
+                    sourceQuestContent: e.sourceQuestContent,
                 }),
-                [t.questContent, t.questContentPosition, t.sourceQuestContent],
+                [e.questContent, e.questContentPosition, e.sourceQuestContent],
             ),
         });
-    function X(t) {
-        return (0, r.P0)({ text: new C.A(t, t.status).message, variant: "critical" });
+    function X(e) {
+        return (0, r.P0)({ text: new p.A(e, e.status).message, variant: "critical" });
     }
-    function J() {
-        return (0, h.CV)(t.quest.id).catch(X);
+    function Y() {
+        return (0, T.CV)(e.quest.id).catch(X);
     }
-    let Y = (0, S.Ns)(t.quest),
+    let J = (0, N.Ns)(e.quest),
         z = s.useMemo(
             () =>
-                (0, i.jsx)(o.sL, {
+                (0, i.jsx)(a.sL, {
                     id: "delivery",
-                    label: j.intl.string(j.t.UW1Eqt),
-                    checked: e?.id === t.quest.id,
-                    action: () => Z(v.uF.QUEST_BAR_V2),
+                    label: y.intl.string(y.t.UW1Eqt),
+                    checked: t?.id === e.quest.id,
+                    action: () => B(v.uF.QUEST_BAR_V2),
                 }),
-            [Z, t.quest.id, e?.id],
+            [B, e.quest.id, t?.id],
         ),
         $ = s.useMemo(
             () =>
-                (0, i.jsx)(o.sL, {
+                (0, i.jsx)(a.sL, {
                     id: "activity-panel",
-                    label: j.intl.string(j.t.WkhwPC),
-                    checked: n?.id === t.quest.id,
-                    action: () => Z(v.uF.ACTIVITY_PANEL),
+                    label: y.intl.string(y.t.WkhwPC),
+                    checked: n?.id === e.quest.id,
+                    action: () => B(v.uF.ACTIVITY_PANEL),
                 }),
-            [Z, t.quest.id, n?.id],
+            [B, e.quest.id, n?.id],
         ),
-        tt = s.useMemo(
+        ee = s.useMemo(
             () =>
-                (0, i.jsx)(o.sL, {
+                (0, i.jsx)(a.sL, {
                     id: "channel-call-header",
-                    label: j.intl.string(j.t.bg0AOx),
-                    checked: _?.id === t.quest.id,
-                    action: () => Z(v.uF.QUEST_LIVE_STREAM),
+                    label: y.intl.string(y.t.bg0AOx),
+                    checked: _?.id === e.quest.id,
+                    action: () => B(v.uF.QUEST_LIVE_STREAM),
                 }),
-            [Z, t.quest.id, _?.id],
+            [B, e.quest.id, _?.id],
         ),
-        te = s.useMemo(
+        et = s.useMemo(
             () =>
-                (0, i.jsx)(o.sL, {
+                (0, i.jsx)(a.sL, {
                     id: "members-list",
-                    label: j.intl.string(j.t.smWHul),
-                    checked: A?.id === t.quest.id,
-                    action: () => Z(v.uF.MEMBERS_LIST),
+                    label: y.intl.string(y.t.smWHul),
+                    checked: m?.id === e.quest.id,
+                    action: () => B(v.uF.MEMBERS_LIST),
                 }),
-            [Z, t.quest.id, A?.id],
+            [B, e.quest.id, m?.id],
         ),
-        tn = s.useCallback(() => {
-            (0, m.pX)(y.BVt.QUEST_PREVIEW_TOOL_2(t.quest.id));
-        }, [t.quest.id]),
-        ti = t.shouldShowDisclosure && t.quest.id !== b.Fw;
+        en = s.useCallback(() => {
+            (0, A.pX)(O.BVt.QUEST_PREVIEW_TOOL_2(e.quest.id));
+        }, [e.quest.id]),
+        ei = e.shouldShowDisclosure && e.quest.id !== L.Fw;
     return (0, i.jsxs)(u.W, {
         "data-menu-migrated": !0,
         variant: "fixed",
         onSelect: function () {
-            null != t.onSelect ? t.onSelect() : (0, f.Z_)();
+            null != e.onSelect ? e.onSelect() : (0, C.Z_)();
         },
         navId: "quests-entry",
-        "aria-label": j.intl.string(j.t.ogxXGq),
-        onClose: t?.onClose ?? O.tE,
+        "aria-label": y.intl.string(y.t.ogxXGq),
+        onClose: e?.onClose ?? j.tE,
         children: [
             (0, i.jsxs)(
-                o.rX,
+                a.rX,
                 {
                     children: [
-                        (0, i.jsx)(o.Dr, {
+                        (0, i.jsx)(a.Dr, {
                             id: "play-game",
-                            label: G,
+                            label: F,
                             action: K,
                             icon: c.LinkExternalMediumIcon,
                             leadingAccessory: { type: "icon", icon: c.LinkExternalMediumIcon },
                         }),
                         V &&
-                            (0, i.jsx)(o.Dr, {
+                            (0, i.jsx)(a.Dr, {
                                 id: "share-link",
-                                label: j.intl.string(j.t.RDE0Sc),
+                                label: y.intl.string(y.t.RDE0Sc),
                                 action: W,
                                 icon: d.LinkIcon,
                                 leadingAccessory: { type: "icon", icon: d.LinkIcon },
                             }),
-                        Y && z,
-                        Y && $,
-                        Y && tt,
-                        Y && te,
+                        J && z,
+                        J && $,
+                        J && ee,
+                        J && et,
                     ],
                 },
                 "major-actions",
             ),
             (0, i.jsxs)(
-                o.rX,
+                a.rX,
                 {
                     children: [
-                        !t.hideLearnMore &&
-                            (0, i.jsx)(o.Dr, {
+                        !e.hideLearnMore &&
+                            (0, i.jsx)(a.Dr, {
                                 id: "learn-more",
-                                label: j.intl.string(j.t["Ws2Bl+"]),
+                                label: y.intl.string(y.t["Ws2Bl+"]),
                                 action: function () {
-                                    ((0, g.r)({
-                                        type: p.F.CLICK_INTERNAL,
-                                        adCreativeType: l.p.QUEST,
-                                        adCreativeId: t.quest.id,
-                                        questContentCTA: N.Cy.CONTEXT_MENU_LEARN_MORE,
-                                        surfaceId: t.questContent,
-                                        sourceQuestContent: t.sourceQuestContent,
-                                        impressionId: k(),
-                                        questContentPosition: t.questContentPosition,
+                                    ((0, f.r)({
+                                        type: g.F.CLICK_INTERNAL,
+                                        adCreativeType: o.p.QUEST,
+                                        adCreativeId: e.quest.id,
+                                        questContentCTA: S.Cy.CONTEXT_MENU_LEARN_MORE,
+                                        surfaceId: e.questContent,
+                                        sourceQuestContent: e.sourceQuestContent,
+                                        impressionId: U(),
+                                        questContentPosition: e.questContentPosition,
                                     }),
-                                        (0, q.mA)({ fromContent: t.questContent, questId: t.quest.id }));
+                                        (0, P.mA)({ fromContent: e.questContent, questId: e.quest.id }));
                                 },
                                 icon: E.QuestsIcon,
                                 leadingAccessory: { type: "icon", icon: E.QuestsIcon },
                             }),
-                        ti &&
-                            (0, i.jsx)(o.Dr, {
+                        ei &&
+                            (0, i.jsx)(a.Dr, {
                                 id: "display-disclosure",
-                                label: j.intl.string(j.t.GcsZKJ),
+                                label: y.intl.string(y.t.GcsZKJ),
                                 action: function () {
-                                    (0, q.Zc)(
-                                        { type: l.p.QUEST, quest: t.quest },
+                                    (0, P.Zc)(
+                                        { type: o.p.QUEST, quest: e.quest },
                                         {
-                                            content: t.questContent,
-                                            position: t.questContentPosition,
-                                            ctaContent: N.Cy.CONTEXT_MENU_OPEN_DISCLOSURE,
-                                            impressionId: k(),
-                                            sourceQuestContent: t.sourceQuestContent,
+                                            content: e.questContent,
+                                            position: e.questContentPosition,
+                                            ctaContent: S.Cy.CONTEXT_MENU_OPEN_DISCLOSURE,
+                                            impressionId: U(),
+                                            sourceQuestContent: e.sourceQuestContent,
                                         },
-                                        t.returnRef,
+                                        e.returnRef,
                                     );
                                 },
                             }),
                         D &&
-                            (0, i.jsx)(o.Dr, {
+                            (0, i.jsx)(a.Dr, {
                                 id: "hide-entrypoint",
-                                label: j.intl.string(j.t.NN79E9),
+                                label: y.intl.string(y.t.NN79E9),
                                 action: function () {
-                                    ((0, g.r)({
-                                        type: p.F.CLICK_INTERNAL,
-                                        adCreativeType: l.p.QUEST,
-                                        adCreativeId: t.quest.id,
-                                        questContentCTA: N.Cy.CONTEXT_MENU_HIDE_CONTENT,
-                                        surfaceId: t.questContent,
-                                        sourceQuestContent: t.sourceQuestContent,
-                                        impressionId: k(),
-                                        questContentPosition: t.questContentPosition,
+                                    ((0, f.r)({
+                                        type: g.F.CLICK_INTERNAL,
+                                        adCreativeType: o.p.QUEST,
+                                        adCreativeId: e.quest.id,
+                                        questContentCTA: S.Cy.CONTEXT_MENU_HIDE_CONTENT,
+                                        surfaceId: e.questContent,
+                                        sourceQuestContent: e.sourceQuestContent,
+                                        impressionId: U(),
+                                        questContentPosition: e.questContentPosition,
                                     }),
-                                        (0, w.vy)(t.questContent) &&
-                                            ((0, h.g5)(t.quest.id, t.questContent), U && (0, q.z6)(t.quest)));
+                                        (0, q.vy)(e.questContent) &&
+                                            ((0, T.g5)(e.quest.id, e.questContent), k && (0, P.z6)(e.quest)));
                                 },
-                                subtext: j.intl.string(j.t.RK9gxo),
+                                subtext: y.intl.string(y.t.RK9gxo),
                             }),
                     ],
                 },
                 "minor-actions",
             ),
-            t.quest.preview &&
+            e.quest.preview &&
                 (0, i.jsxs)(
-                    o.rX,
+                    a.rX,
                     {
-                        label: j.intl.string(j.t["Ape+mm"]),
+                        label: y.intl.string(y.t["Ape+mm"]),
                         children: [
-                            (0, i.jsx)(o.Dr, { id: "dismiss", label: j.intl.string(j.t.JF6W66), action: Q }),
-                            (0, i.jsx)(o.Dr, {
+                            (0, i.jsx)(a.Dr, { id: "dismiss", label: y.intl.string(y.t.JF6W66), action: H }),
+                            (0, i.jsx)(a.Dr, {
                                 id: "enrollment",
-                                label: j.intl.string(j.t.taqkwK),
+                                label: y.intl.string(y.t.taqkwK),
                                 action: function () {
-                                    (B(), J());
+                                    (Z(), Y());
                                 },
                             }),
-                            (0, i.jsx)(o.Dr, {
+                            (0, i.jsx)(a.Dr, {
                                 id: "progress",
-                                label: j.intl.string(j.t.cKSLr4),
+                                label: y.intl.string(y.t.cKSLr4),
                                 action: function () {
-                                    H(0.9 * Math.random() + 0.03);
+                                    Q(0.9 * Math.random() + 0.03);
                                 },
                             }),
-                            (0, i.jsx)(o.Dr, { id: "complete", label: j.intl.string(j.t.jQEfRT), action: F }),
-                            (0, M.g5)(t.quest) &&
-                                (0, i.jsxs)(o.Dr, {
+                            (0, i.jsx)(a.Dr, { id: "complete", label: y.intl.string(y.t.jQEfRT), action: G }),
+                            (0, x.g5)(e.quest) &&
+                                (0, i.jsxs)(a.Dr, {
                                     id: "console",
-                                    label: j.intl.string(j.t.YNxR98),
+                                    label: y.intl.string(y.t.YNxR98),
                                     children: [
-                                        (0, i.jsx)(o.Dr, {
+                                        (0, i.jsx)(a.Dr, {
                                             disabled: !0,
                                             id: "status",
-                                            label: j.intl.string((0, M.YL)(t.quest) ? j.t["+cobPu"] : j.t["pSn/VW"]),
+                                            label: y.intl.string((0, x.YL)(e.quest) ? y.t["+cobPu"] : y.t["pSn/VW"]),
                                         }),
-                                        (0, i.jsx)(o.Dr, {
+                                        (0, i.jsx)(a.Dr, {
                                             id: "start",
-                                            label: j.intl.string(j.t["vbpZ+M"]),
+                                            label: y.intl.string(y.t["vbpZ+M"]),
                                             action: function () {
-                                                return (0, h.vD)(t.quest.id, !0).catch(X);
+                                                return (0, T.vD)(e.quest.id, !0).catch(X);
                                             },
                                         }),
-                                        (0, i.jsx)(o.Dr, { id: "stop", label: j.intl.string(j.t.fhamSZ), action: J }),
+                                        (0, i.jsx)(a.Dr, { id: "stop", label: y.intl.string(y.t.fhamSZ), action: Y }),
                                     ],
                                 }),
-                            (0, i.jsx)(o.Dr, {
+                            (0, i.jsx)(a.Dr, {
                                 id: "copy-quest-id",
-                                label: j.intl.string(j.t.oisrFi),
+                                label: y.intl.string(y.t.oisrFi),
                                 action: () => {
-                                    (0, T.C)(t.quest.id);
+                                    (0, I.C)(e.quest.id);
                                 },
                             }),
-                            (0, i.jsx)(o.Dr, { id: "preview", label: j.intl.string(j.t.tx5Ax5), action: tn }),
+                            (0, i.jsx)(a.Dr, { id: "preview", label: y.intl.string(y.t.tx5Ax5), action: en }),
                         ],
                     },
                     "preview-controls",
@@ -281,64 +281,64 @@ function D(t) {
     });
 }
 n.d(
-    e,
+    t,
     {},
     {
-        C: function (t) {
+        C: function (e) {
             let {
-                    children: e,
+                    children: t,
                     onOpen: n,
-                    onClose: a,
+                    onClose: l,
                     preventIdle: r,
-                    quest: o,
+                    quest: a,
                     questContent: u,
                     questContentPosition: c,
                     sourceQuestContent: d,
                     ...E
-                } = t,
-                f = (0, x.wW)(),
-                C = s.useRef(null),
-                m = s.useCallback(() => {
-                    ((0, g.r)({
-                        type: p.F.CLICK_INTERNAL,
-                        adCreativeType: l.p.QUEST,
-                        adCreativeId: o.id,
-                        questContentCTA: N.Cy.OPEN_CONTEXT_MENU,
+                } = e,
+                C = (0, M.wW)(),
+                p = s.useRef(null),
+                A = s.useCallback(() => {
+                    ((0, f.r)({
+                        type: g.F.CLICK_INTERNAL,
+                        adCreativeType: o.p.QUEST,
+                        adCreativeId: a.id,
+                        questContentCTA: S.Cy.OPEN_CONTEXT_MENU,
                         surfaceId: u,
                         sourceQuestContent: d,
-                        impressionId: f(),
+                        impressionId: C(),
                         questContentPosition: c,
                     }),
                         null != n && n());
-                }, [n, o.id, u, c, d, f]);
+                }, [n, a.id, u, c, d, C]);
             return (0, i.jsx)(_.Y, {
-                targetElementRef: C,
-                onRequestOpen: m,
-                onRequestClose: a,
-                renderPopout: (t) => {
-                    let { closePopout: e } = t;
+                targetElementRef: p,
+                onRequestOpen: A,
+                onRequestClose: l,
+                renderPopout: (e) => {
+                    let { closePopout: t } = e;
                     return r
-                        ? (0, i.jsx)(A.A, {
+                        ? (0, i.jsx)(m.A, {
                               children: (0, i.jsx)(D, {
                                   ...E,
-                                  quest: o,
+                                  quest: a,
                                   questContent: u,
                                   questContentPosition: c,
-                                  onClose: e,
+                                  onClose: t,
                                   sourceQuestContent: d,
                               }),
                           })
                         : (0, i.jsx)(D, {
                               ...E,
-                              quest: o,
+                              quest: a,
                               questContent: u,
                               questContentPosition: c,
-                              onClose: e,
+                              onClose: t,
                               sourceQuestContent: d,
                           });
                 },
                 animation: _.Y.Animation.NONE,
-                children: (t) => (0, i.jsx)("div", { ref: C, children: e(t) }),
+                children: (e) => (0, i.jsx)("div", { ref: p, children: t(e) }),
             });
         },
     },

@@ -10,9 +10,9 @@ r.d(
             if (e.length > 64) return null;
             let r = Date.parse(e);
             if (Number.isNaN(r)) return null;
-            let s = new Date(r),
-                a = `${n(s.getHours(), 2)}:${n(s.getMinutes(), 2)}:${n(s.getSeconds(), 2)}`;
-            return "millis" === t ? `${a}.${n(s.getMilliseconds(), 3)}` : a;
+            let a = new Date(r),
+                s = `${n(a.getHours(), 2)}:${n(a.getMinutes(), 2)}:${n(a.getSeconds(), 2)}`;
+            return "millis" === t ? `${s}.${n(a.getMilliseconds(), 3)}` : s;
         },
     },
 );

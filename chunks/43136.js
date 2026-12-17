@@ -36,7 +36,7 @@ function S(e) {
         ],
     });
 }
-function k(e) {
+function R(e) {
     let { coverImageAsset: t, isPreview: n = !1 } = e,
         l = f.kt.useSetting(),
         s = (0, C.j)() && l,
@@ -80,11 +80,11 @@ n.d(
                 ),
                 { isTruncated: A, ExpandableTextContainer: f } = (0, _.e)(),
                 E = (n?.description?.trim().length ?? 0) > 0,
-                [C, R] = l.useState(1),
+                [C, k] = l.useState(1),
                 L = (0, m.A)("(max-width: 1439px)"),
                 { selectedTab: M, isPhantomPreview: P } = (0, j.k)(),
-                O = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
-                D = E
+                D = M === N.B.GUILD_PRODUCTS_PREVIEW ? b.intl.string(b.t["LvXy/H"]) : b.intl.string(b.t.XyqKh8),
+                O = E
                     ? (0, i.jsxs)(i.Fragment, {
                           children: [
                               (0, i.jsx)(f, {
@@ -111,7 +111,7 @@ n.d(
                     : (0, i.jsx)(d.E, {
                           variant: "body-sm/normal",
                           color: "text-default",
-                          children: P ? O : b.intl.string(b.t["NY/FIW"]),
+                          children: P ? D : b.intl.string(b.t["NY/FIW"]),
                       });
             return (0, i.jsxs)("div", {
                 className: T.kL,
@@ -134,7 +134,7 @@ n.d(
                                 children: [
                                     (0, i.jsx)("div", {
                                         ref: (e) => {
-                                            null != e && e.clientHeight > 30 && R(2);
+                                            null != e && e.clientHeight > 30 && k(2);
                                         },
                                         children: (0, i.jsx)(u.D, {
                                             variant: "heading-xl/semibold",
@@ -157,15 +157,15 @@ n.d(
                                         }),
                                     }),
                                     (0, i.jsx)(c.h, { size: 9 }),
-                                    D,
+                                    O,
                                 ],
                             }),
                         ],
                     }),
-                    (0, i.jsx)(k, { coverImageAsset: n?.cover_image_asset, isPreview: P }),
+                    (0, i.jsx)(R, { coverImageAsset: n?.cover_image_asset, isPreview: P }),
                 ],
             });
         },
-        C: k,
+        C: R,
     },
 );

@@ -41,21 +41,21 @@ let _ = l.memo(function (e) {
             b = (0, I.IN)(d, c, j),
             T = (0, x.g)(y && null != h ? h : []),
             S = l ? C : v,
-            k = y ? m : o,
-            R = (0, f.x)(k, 12),
+            R = y ? m : o,
+            k = (0, f.x)(R, 12),
             L = {};
         if (y && null != T) {
             let { accentColor: e, backgroundColor: i, opacity: l } = T,
                 s = (0, p.xp)(i ?? "", l) ?? "";
             (b && (L.borderColor = i), (L.background = s), (t = e), (n = e));
         }
-        let M = { minWidth: R, color: t, borderColor: n };
+        let M = { minWidth: k, color: t, borderColor: n };
         return (0, i.jsxs)("div", {
             className: r()(S.reaction, S.reactionInner, a, { [S.reactionMe]: b, [S.reactionReadOnly]: g && !E && !_ }),
             style: L,
             children: [
                 (0, i.jsx)(A.A, { emojiId: s.id, emojiName: s.name, size: N, animated: y && s.animated }),
-                (0, i.jsx)("div", { className: S.reactionCount, style: M, children: k }),
+                (0, i.jsx)("div", { className: S.reactionCount, style: M, children: R }),
             ],
         });
     }),

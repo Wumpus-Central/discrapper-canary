@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(834730),
-    a = t(43990),
+    a = t(834730),
+    r = t(43990),
     o = t(367513),
     c = t(611293),
     u = t(71393),
@@ -71,39 +71,39 @@ t.d(
             let { channel: n } = e,
                 t = (0, h.uy)(n.id),
                 N = (0, h.zy)(n.id, m.ip.AUDIENCE),
-                j = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
-                v = j?.maxStageVideoChannelUsers ?? 0,
+                v = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
+                j = v?.maxStageVideoChannelUsers ?? 0,
                 _ =
-                    null != j && j.features.has(x.GuildFeatures.COMMUNITY)
-                        ? v < 1e4
-                        : j?.premiumTier !== x.TVA.TIER_3 && v <= 150,
-                T = (0, C.A)(n),
-                S = (0, s.bG)([d.A], () => d.A.can(g.QY, n));
+                    null != v && v.features.has(x.GuildFeatures.COMMUNITY)
+                        ? j < 1e4
+                        : v?.premiumTier !== x.TVA.TIER_3 && j <= 150,
+                S = (0, C.A)(n),
+                T = (0, s.bG)([d.A], () => d.A.can(g.QY, n));
             function b() {
                 (o.A.updateStageVideoLimitBoostUpsellDismissed(n.id, !0),
                     A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                         guild_id: n.guild_id,
                         type: f.e.VIDEO_STAGE_LIMIT,
-                        is_moderator: S,
+                        is_moderator: T,
                         action: f.pd.DISMISS,
                     }));
             }
-            let O = { canModerate: S, audienceCount: N, channel: n, speakerCount: t },
+            let O = { canModerate: T, audienceCount: N, channel: n, speakerCount: t },
                 y = l.useRef(O);
             return (l.useEffect(() => {
                 y.current = O;
             }),
             l.useEffect(() => {
                 let { canModerate: e, audienceCount: n, channel: t, speakerCount: i } = y.current;
-                T &&
+                S &&
                     A.default.track(x.HAw.BOOSTING_UPSELL_VIEWED, {
                         guild_id: t.guild_id,
                         type: f.e.VIDEO_STAGE_LIMIT,
                         is_moderator: e,
                         listener_count: i + n,
                     });
-            }, [T]),
-            T)
+            }, [S]),
+            S)
                 ? (0, i.jsxs)("div", {
                       className: E.bp,
                       children: [
@@ -111,12 +111,12 @@ t.d(
                           (0, i.jsxs)("div", {
                               className: E.Qq,
                               children: [
-                                  (0, i.jsx)(r.E, {
+                                  (0, i.jsx)(a.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
                                       children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
                                   }),
-                                  (0, i.jsx)(r.E, {
+                                  (0, i.jsx)(a.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
                                       children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
@@ -128,13 +128,13 @@ t.d(
                               children: _
                                   ? (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)(a.$, {
+                                            (0, i.jsx)(r.$, {
                                                 onClick: b,
                                                 size: "sm",
                                                 variant: "secondary",
                                                 text: p.intl.string(p.t.L5eIZ2),
                                             }),
-                                            (0, i.jsx)(a.$, {
+                                            (0, i.jsx)(r.$, {
                                                 variant: "expressive",
                                                 onClick: function () {
                                                     ((0, c.K4)({
@@ -144,7 +144,7 @@ t.d(
                                                         A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                                                             guild_id: n.guild_id,
                                                             type: f.e.VIDEO_STAGE_LIMIT,
-                                                            is_moderator: S,
+                                                            is_moderator: T,
                                                             action: f.pd.BOOST,
                                                         }));
                                                 },
@@ -153,7 +153,7 @@ t.d(
                                             }),
                                         ],
                                     })
-                                  : (0, i.jsx)(a.$, {
+                                  : (0, i.jsx)(r.$, {
                                         variant: "primary",
                                         onClick: b,
                                         size: "sm",

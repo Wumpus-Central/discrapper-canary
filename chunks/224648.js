@@ -2,8 +2,8 @@ t(321073);
 var i = t(582128),
     l = t(435558),
     s = t(855986),
-    r = t(59520),
-    a = t(628983),
+    a = t(59520),
+    r = t(628983),
     o = t(996439),
     c = t(63995),
     u = t(113783),
@@ -28,33 +28,33 @@ t.d(
                 h = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
                 m =
                     ((u = (0, s.bG)([c.A], () => [e, c.A.getParticipantsVersion(e)], [e], o.D)),
-                    (A = (0, s.bG)([a.A], () => a.A.getSelectedParticipantId(e), [e])),
+                    (A = (0, s.bG)([r.A], () => r.A.getSelectedParticipantId(e), [e])),
                     i.useMemo(() => {
                         let t = [],
                             i = [],
                             s = -1,
-                            r = [];
+                            a = [];
                         if (h)
                             for (let n of c.A.getMutableParticipants(e, d.ip.SPEAKER))
-                                if (n.type === d.wY.STREAM) (n.id !== A && r.push(n), s++);
+                                if (n.type === d.wY.STREAM) (n.id !== A && a.push(n), s++);
                                 else break;
-                        function a(e, n, r) {
-                            let a = r ? e.filter((e, n) => e.id !== A && n > s) : e,
-                                o = (0, l.chunk)(a, n);
+                        function r(e, n, a) {
+                            let r = a ? e.filter((e, n) => e.id !== A && n > s) : e,
+                                o = (0, l.chunk)(r, n);
                             (i.push(o), t.push(o.length));
                         }
                         let o = null != A ? c.A.getParticipant(e, A) : null;
                         return (
-                            o?.speaker ? a([o], 1, !1) : a([], 1, !1),
+                            o?.speaker ? r([o], 1, !1) : r([], 1, !1),
                             [d.ip.SPEAKER, d.ip.AUDIENCE].forEach((e) => {
-                                a(c.A.getMutableParticipants(u[0], e), n[e], e === d.ip.SPEAKER);
+                                r(c.A.getMutableParticipants(u[0], e), n[e], e === d.ip.SPEAKER);
                             }),
-                            a(r, 1, !1),
+                            r(a, 1, !1),
                             [t, i]
                         );
                     }, [u, n, A, h, e])),
                 [g, C] = m,
-                [x, f] = (0, r.J)(m, t, [n[d.ip.AUDIENCE]]);
+                [x, f] = (0, a.J)(m, t, [n[d.ip.AUDIENCE]]);
             return [
                 [g[3 * !!h], g[1], x[2]],
                 [C[3 * !!h], C[1], f[2]],
@@ -64,7 +64,7 @@ t.d(
         wB: function (e) {
             let n = (0, s.bG)([c.A], () => [e, c.A.getParticipantsVersion(e)], [e], o.D),
                 t = i.useMemo(() => [...c.A.getMutableParticipants(n[0], d.ip.AUDIENCE)], [n]);
-            return (0, r.J)(t, A(e));
+            return (0, a.J)(t, A(e));
         },
     },
 );

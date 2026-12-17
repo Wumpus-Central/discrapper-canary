@@ -2,8 +2,8 @@ t(321073);
 var i = t(477900),
     l = t(582128),
     s = t(503698),
-    r = t.n(s),
-    a = t(435558),
+    a = t.n(s),
+    r = t(435558),
     o = t(855986),
     c = t(367513),
     u = t(688810),
@@ -19,7 +19,7 @@ var i = t(477900),
     E = t(652215),
     I = t(146587);
 function N(e) {
-    let n = (0, o.bG)([g.A], () => !(0, a.isEmpty)(g.A.getTypingUsers(e)), [e]),
+    let n = (0, o.bG)([g.A], () => !(0, r.isEmpty)(g.A.getTypingUsers(e)), [e]),
         t = (0, o.bG)([m.Ay], () => m.Ay.getVoiceChannelId() === e, [e]),
         { unreadCount: i, mentionCount: l } = (0, o.cf)(
             [h.Ay],
@@ -28,10 +28,10 @@ function N(e) {
         );
     return { unreadCount: i, mentionCount: l, voiceChannelIsSelected: t, isTyping: n };
 }
-function j(e) {
+function v(e) {
     let { className: n, channelId: t } = e,
-        { unreadCount: l, mentionCount: s, isTyping: r, voiceChannelIsSelected: a } = N(t);
-    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: r, canBadge: a });
+        { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = N(t);
+    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
 }
 t.d(
     n,
@@ -42,16 +42,16 @@ t.d(
                 {
                     channelId: t,
                     className: s,
-                    showingClassName: a,
+                    showingClassName: r,
                     onClick: h,
                     inPopout: m,
                     showRequestToSpeakSidebar: g,
                     toggleRequestToSpeakSidebar: f,
-                    ...v
+                    ...j
                 } = e,
                 { parentAnalyticsLocation: _ } = (0, u.Ay)(),
-                { disabled: T } = v,
-                S = l.useRef(null),
+                { disabled: S } = j,
+                T = l.useRef(null),
                 b = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
                     isShowing: O,
@@ -59,15 +59,15 @@ t.d(
                     mentionCount: R,
                 } = (function (e) {
                     let { unreadCount: n, mentionCount: t, isTyping: i } = N(e),
-                        [s, r] = l.useState(!1);
+                        [s, a] = l.useState(!1);
                     return (
                         l.useEffect(() => {
-                            r(n > 0);
+                            a(n > 0);
                             let e = setTimeout(() => {
-                                r(!1);
+                                a(!1);
                             }, x.R);
                             return () => {
-                                (clearTimeout(e), r(!1));
+                                (clearTimeout(e), a(!1));
                             };
                         }, [n]),
                         { isShowing: s || t > 0 || i, unreadCount: n, mentionCount: t }
@@ -79,14 +79,14 @@ t.d(
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
-                        return (0, i.jsx)(j, { className: n, channelId: t });
+                        return (0, i.jsx)(v, { className: n, channelId: t });
                     },
                     [t],
                 ),
                 P = l.useCallback(() => {
-                    S.current?.focus();
+                    T.current?.focus();
                 }, []);
-            (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: T ? null : P });
+            (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: S ? null : P });
             let [L, G] = l.useState(!1),
                 U = l.useCallback(() => {
                     m && G(!0);
@@ -105,21 +105,21 @@ t.d(
                     );
                 }, [L]));
             let k = [
-                (n = m && T ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
+                (n = m && S ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
                 R > 0 && k.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
                 y > 0 && k.push(I.intl.string(I.t.x5zAGZ)),
                 (0, i.jsx)(p.A, {
-                    buttonRef: S,
+                    buttonRef: T,
                     onClick: D,
                     label: n,
                     "aria-label": k.join(", "),
                     iconComponent: M,
                     tooltipPosition: "bottom",
-                    wrapperClassName: r()(s, null != a && { [a]: O }),
+                    wrapperClassName: a()(s, null != r && { [r]: O }),
                     forceTooltipOpen: L,
-                    ...v,
+                    ...j,
                 })
             );
         },

@@ -26,30 +26,30 @@ function u(t) {
 }
 function c(t, e, r, n) {
     var s = r.value;
-    (d(t, s) && (y(t, r), h(t, "allowStale") || (s = void 0)), s && e.call(n, s.value, s.key, t));
+    (p(t, s) && (x(t, r), h(t, "allowStale") || (s = void 0)), s && e.call(n, s.value, s.key, t));
 }
 function f(t, e, r) {
     var n = h(t, "cache").get(e);
     if (n) {
         var s = n.value;
-        (d(t, s) ? (y(t, n), h(t, "allowStale") || (s = void 0)) : r && h(t, "lruList").unshiftNode(n),
+        (p(t, s) ? (x(t, n), h(t, "allowStale") || (s = void 0)) : r && h(t, "lruList").unshiftNode(n),
             s && (s = s.value));
     }
     return s;
 }
-function d(t, e) {
+function p(t, e) {
     if (!e || (!e.maxAge && !h(t, "maxAge"))) return !1;
     var r = Date.now() - e.now;
     return e.maxAge ? r > e.maxAge : h(t, "maxAge") && r > h(t, "maxAge");
 }
-function p(t) {
+function d(t) {
     if (h(t, "length") > h(t, "max"))
         for (var e = h(t, "lruList").tail; h(t, "length") > h(t, "max") && null !== e;) {
             var r = e.prev;
-            (y(t, e), (e = r));
+            (x(t, e), (e = r));
         }
 }
-function y(t, e) {
+function x(t, e) {
     if (e) {
         var r = e.value;
         (h(t, "dispose") && h(t, "dispose").call(this, r.key, r.value),
@@ -58,7 +58,7 @@ function y(t, e) {
             h(t, "lruList").removeNode(e));
     }
 }
-function g(t, e, r, n, s) {
+function y(t, e, r, n, s) {
     ((this.key = t), (this.value = e), (this.length = r), (this.now = n), (this.maxAge = s || 0));
 }
 ((n =
@@ -71,7 +71,7 @@ function g(t, e, r, n, s) {
           }),
     Object.defineProperty(u.prototype, "max", {
         set: function (t) {
-            ((!t || "number" != typeof t || t <= 0) && (t = 1 / 0), h(this, "max", t), p(this));
+            ((!t || "number" != typeof t || t <= 0) && (t = 1 / 0), h(this, "max", t), d(this));
         },
         get: function () {
             return h(this, "max");
@@ -89,7 +89,7 @@ function g(t, e, r, n, s) {
     }),
     Object.defineProperty(u.prototype, "maxAge", {
         set: function (t) {
-            ((!t || "number" != typeof t || t < 0) && (t = 0), h(this, "maxAge", t), p(this));
+            ((!t || "number" != typeof t || t < 0) && (t = 0), h(this, "maxAge", t), d(this));
         },
         get: function () {
             return h(this, "maxAge");
@@ -106,7 +106,7 @@ function g(t, e, r, n, s) {
                         ((t.length = h(this, "lengthCalculator").call(this, t.value, t.key)),
                             h(this, "length", h(this, "length") + t.length));
                     }, this)),
-                p(this));
+                d(this));
         },
         get: function () {
             return h(this, "lengthCalculator");
@@ -167,7 +167,7 @@ function g(t, e, r, n, s) {
     (u.prototype.dump = function () {
         return h(this, "lruList")
             .map(function (t) {
-                if (!d(this, t)) return { k: t.key, v: t.value, e: t.now + (t.maxAge || 0) };
+                if (!p(this, t)) return { k: t.key, v: t.value, e: t.now + (t.maxAge || 0) };
             }, this)
             .toArray()
             .filter(function (t) {
@@ -195,7 +195,7 @@ function g(t, e, r, n, s) {
                     h = { value: t.value };
                 (t.maxAge !== o && (h.maxAge = t.maxAge),
                     a !== l && (h.length = t.length),
-                    d(this, t) && (h.stale = !0),
+                    p(this, t) && (h.stale = !0),
                     (h = i.inspect(h, e).split("\n").join("\n  ")),
                     (r += s + " => " + h));
             }),
@@ -207,7 +207,7 @@ function g(t, e, r, n, s) {
         var n = (r = r || h(this, "maxAge")) ? Date.now() : 0,
             s = h(this, "lengthCalculator").call(this, e, t);
         if (h(this, "cache").has(t)) {
-            if (s > h(this, "max")) return (y(this, h(this, "cache").get(t)), !1);
+            if (s > h(this, "max")) return (x(this, h(this, "cache").get(t)), !1);
             var i = h(this, "cache").get(t).value;
             return (
                 h(this, "dispose") && h(this, "dispose").call(this, t, i.value),
@@ -217,21 +217,21 @@ function g(t, e, r, n, s) {
                 h(this, "length", h(this, "length") + (s - i.length)),
                 (i.length = s),
                 this.get(t),
-                p(this),
+                d(this),
                 !0
             );
         }
-        var o = new g(t, e, s, n, r);
+        var o = new y(t, e, s, n, r);
         return o.length > h(this, "max")
             ? (h(this, "dispose") && h(this, "dispose").call(this, t, e), !1)
             : (h(this, "length", h(this, "length") + o.length),
               h(this, "lruList").unshift(o),
               h(this, "cache").set(t, h(this, "lruList").head),
-              p(this),
+              d(this),
               !0);
     }),
     (u.prototype.has = function (t) {
-        return !(!h(this, "cache").has(t) || d(this, h(this, "cache").get(t).value));
+        return !(!h(this, "cache").has(t) || p(this, h(this, "cache").get(t).value));
     }),
     (u.prototype.get = function (t) {
         return f(this, t, !0);
@@ -241,10 +241,10 @@ function g(t, e, r, n, s) {
     }),
     (u.prototype.pop = function () {
         var t = h(this, "lruList").tail;
-        return t ? (y(this, t), t.value) : null;
+        return t ? (x(this, t), t.value) : null;
     }),
     (u.prototype.del = function (t) {
-        y(this, h(this, "cache").get(t));
+        x(this, h(this, "cache").get(t));
     }),
     (u.prototype.load = function (t) {
         this.reset();

@@ -1,20 +1,20 @@
-var i = n(855986),
-    a = n(587895),
-    l = n(212534),
-    o = n(851767);
-n.d(
+var e = i(855986),
+    r = i(587895),
+    o = i(212534),
+    p = i(851767);
+i.d(
     t,
     {},
     {
-        G: function (e) {
-            return (0, i.bG)(
-                [a.A, o.A, l.A],
+        G: function (a) {
+            return (0, e.bG)(
+                [r.A, p.A, o.A],
                 () =>
-                    a.A.getApplication(e)?.storefront_available ??
-                    o.A.getUserProfile(e)?.application?.storefront_available ??
-                    l.A.getApplication(e)?.storefront_available ??
+                    r.A.getApplication(a)?.storefront_available ??
+                    p.A.getUserProfile(a)?.application?.storefront_available ??
+                    o.A.getApplication(a)?.storefront_available ??
                     !1,
-                [e],
+                [a],
             );
         },
     },

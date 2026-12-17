@@ -1,13 +1,13 @@
 var i = n(582128),
     s = n(447404);
 n.d(
-    e,
+    t,
     {},
     {
-        A: function (t) {
-            let { children: e } = t,
-                { preventIdle: n, allowIdle: l } = (0, s.o)("popup");
-            return (i.useEffect(() => (n(), () => l()), [l, n]), e);
+        A: function (e) {
+            let { children: t } = e,
+                { preventIdle: n, allowIdle: o } = (0, s.o)("popup");
+            return (i.useEffect(() => (n(), () => o()), [o, n]), t);
         },
     },
 );

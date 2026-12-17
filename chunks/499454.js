@@ -1,26 +1,26 @@
 var i = n(477900);
 n(582128);
 var s = n(192308),
-    l = n(287809),
-    a = n(166403),
+    o = n(287809),
+    l = n(166403),
     r = n(203982),
-    o = n(927578),
+    a = n(927578),
     u = n(598653),
     c = n(682901),
     d = n(652215);
 n.d(
-    e,
+    t,
     {},
     {
-        h: function (t) {
-            let { processedCode: e, channelContext: E, customGiftMessage: _, giftInfo: f } = t,
-                C = !1,
-                g = null,
-                p = l.default.getCurrentUser(),
-                m = (0, o.CC)(p?.premiumType, c.PremiumTypes.TIER_0);
+        h: function (e) {
+            let { processedCode: t, channelContext: E, customGiftMessage: _, giftInfo: C } = e,
+                p = !1,
+                f = null,
+                g = o.default.getCurrentUser(),
+                A = (0, a.CC)(g?.premiumType, c.PremiumTypes.TIER_0);
             (0, s.mM)(
                 async () => {
-                    let { default: t } = await Promise.all([
+                    let { default: e } = await Promise.all([
                         n.e(489020),
                         n.e(419121),
                         n.e(919789),
@@ -36,28 +36,28 @@ n.d(
                         n.e(162730),
                     ]).then(n.bind(n, 935263));
                     return (n) =>
-                        (0, i.jsx)(t, {
-                            code: e,
+                        (0, i.jsx)(e, {
+                            code: t,
                             channelContext: E,
                             customGiftMessage: _,
-                            emojiName: f?.emoji?.name,
-                            soundId: f?.sound?.id,
-                            onComplete: (t, e) => {
-                                ((g = t),
-                                    e &&
-                                        ((C = e),
-                                        t.isSubscription && null == a.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
+                            emojiName: C?.emoji?.name,
+                            soundId: C?.sound?.id,
+                            onComplete: (e, t) => {
+                                ((f = e),
+                                    t &&
+                                        ((p = t),
+                                        e.isSubscription && null == l.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
                             },
                             ...n,
                         });
                 },
                 {
                     onCloseCallback: () => {
-                        C &&
-                            null != g &&
-                            !m &&
-                            g.isSubscription &&
-                            g?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
+                        p &&
+                            null != f &&
+                            !A &&
+                            f.isSubscription &&
+                            f?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
                             r._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);
                     },
                 },

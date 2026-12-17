@@ -31,8 +31,8 @@ n.d(
                 { analyticsLocations: T } = (0, a.Ay)(),
                 {
                     guildScheduledEvent: S,
-                    guild: k,
-                    channel: R,
+                    guild: R,
+                    channel: k,
                     isMember: L,
                 } = (0, s.cf)(
                     [x.Ay, p.A, h.A, g.Ay, A.default],
@@ -71,8 +71,8 @@ n.d(
             }, [N, n, S?.id, b, y]),
             b)
                 ? (0, i.jsx)(C.Ay, {
-                      guild: k,
-                      channel: R,
+                      guild: R,
+                      channel: k,
                       guildScheduledEvent: S,
                       isMember: L,
                       onAcceptInstantInvite: function () {
@@ -84,15 +84,15 @@ n.d(
                                             (0, u.showInaccessibleLinkModal)({ kind: "channel" });
                                     });
                           }
-                          (0, c.g0)({ guildId: n, guild: k, isMember: L, analyticsLocations: T, onGateConfirm: e }) ===
+                          (0, c.g0)({ guildId: n, guild: R, isMember: L, analyticsLocations: T, onGateConfirm: e }) ===
                               c.Wx.PROCEED && e();
                       },
                       onTransitionToInviteChannel: function () {
                           (0, d.V)(n)
                               ? (0, o.Ze)(n)
-                              : R?.isGuildStageVoice()
-                                ? (0, m.av)(R)
-                                : R?.isGuildVoice() && I.default.joinVoiceEvent(R.guild_id, R.id);
+                              : k?.isGuildStageVoice()
+                                ? (0, m.av)(k)
+                                : k?.isGuildVoice() && I.default.joinVoiceEvent(k.guild_id, k.id);
                       },
                       recurrenceId: y,
                   })

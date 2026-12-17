@@ -1,28 +1,28 @@
-n.d(t, { hg: () => w, SD: () => T, Ch: () => L, dn: () => g });
-var i = n(582128),
-    a = n(435558),
-    l = n.n(a),
-    o = n(855986),
-    c = n(826059),
-    r = n(212245),
-    p = n(849269),
-    u = n(149468),
-    d = n(392054),
-    s = n(862316),
-    A = n(605275),
-    _ = n(551965),
-    E = n(203982),
-    m = n(211401),
-    f = n(989837),
-    y = n(500049),
-    h = n(652215),
-    v = n(146587);
-let I = {
+t.d(n, { hg: () => w, SD: () => b, Ch: () => g, dn: () => L });
+var i = t(582128),
+    a = t(435558),
+    l = t.n(a),
+    o = t(855986),
+    c = t(826059),
+    r = t(212245),
+    u = t(849269),
+    d = t(149468),
+    p = t(392054),
+    s = t(862316),
+    A = t(605275),
+    E = t(551965),
+    _ = t(203982),
+    m = t(211401),
+    y = t(989837),
+    f = t(500049),
+    h = t(652215),
+    I = t(146587);
+let v = {
         ...A.Ay.RULES.commandMention,
-        parse: (e, t, n) => ({ content: A.Ay.RULES.commandMention.parse(e, t, n).content }),
+        parse: (e, n, t) => ({ content: A.Ay.RULES.commandMention.parse(e, n, t).content }),
     },
-    b = l().pick(
-        (0, _.A)([A.Ay.RULES, { commandMention: I }, (0, s.Ay)({ enableBuildOverrides: !1, enableEmojiClick: !1 })]),
+    T = l().pick(
+        (0, E.A)([A.Ay.RULES, { commandMention: v }, (0, s.Ay)({ enableBuildOverrides: !1, enableEmojiClick: !1 })]),
         [
             "commandMention",
             "customEmoji",
@@ -40,73 +40,73 @@ let I = {
             "spoiler",
         ],
     ),
-    T = c.aV(b);
-function g(e) {
+    b = c.aV(T);
+function L(e) {
     let {
-            context: t,
-            application: n,
+            context: n,
+            application: t,
             location: a,
             sectionName: l,
             commandName: c,
             autoDismissOnClick: s = !0,
             launchingComponentId: A,
-            submitting: _ = !1,
-            fetchesApplication: E = !0,
-            onConfirmActivityLaunchChecksAlertOpen: I,
+            submitting: E = !1,
+            fetchesApplication: _ = !0,
+            onConfirmActivityLaunchChecksAlertOpen: v,
         } = e,
-        b = (0, r.p)(),
-        T = (function (e) {
-            let [t, n] = i.useState(e);
+        T = (0, r.p)(),
+        b = (function (e) {
+            let [n, t] = i.useState(e);
             return (
                 i.useLayoutEffect(() => {
-                    if (e === p.o6.LEAVE) {
-                        let t = setTimeout(() => n(e), 100);
-                        return () => clearTimeout(t);
+                    if (e === u.o6.LEAVE) {
+                        let n = setTimeout(() => t(e), 100);
+                        return () => clearTimeout(n);
                     }
-                    n(e);
+                    t(e);
                 }, [e]),
-                t
+                n
             );
-        })((0, p.Hq)({ context: t, applicationId: n.id, fetchesApplication: E })),
-        g = (0, o.bG)([f.A], () => f.A.entrypoint()),
-        L = (0, p.wK)({
-            application: n,
-            context: t,
-            locationObject: b.location,
+        })((0, u.Hq)({ context: n, applicationId: t.id, fetchesApplication: _ })),
+        L = (0, o.bG)([y.A], () => y.A.entrypoint()),
+        g = (0, u.wK)({
+            application: t,
+            context: n,
+            locationObject: T.location,
             onActivityItemSelectedProp: (e) => {
-                let { applicationId: t } = e;
-                (s && m.k(y.Se.ACTIVITY),
-                    (0, u.zV)(h.HAw.APP_LAUNCHER_ACTIVITY_ITEM_SELECTED, {
+                let { applicationId: n } = e;
+                (s && m.k(f.Se.ACTIVITY),
+                    (0, d.zV)(h.HAw.APP_LAUNCHER_ACTIVITY_ITEM_SELECTED, {
                         location: a,
-                        application_id: t,
+                        application_id: n,
                         section_name: l,
-                        action: T,
-                        source: g,
+                        action: b,
+                        source: L,
                     }));
             },
             launchingComponentId: A,
-            commandOrigin: d.iw.APPLICATION_LAUNCHER,
+            commandOrigin: p.iw.APPLICATION_LAUNCHER,
             sectionName: l,
-            source: g,
-            fetchesApplication: E,
-            onConfirmActivityLaunchChecksAlertOpen: I,
+            source: L,
+            fetchesApplication: _,
+            onConfirmActivityLaunchChecksAlertOpen: v,
         }),
         w = "primary",
-        C = c ?? v.intl.string(v.t.zKX8Nu);
+        C = c ?? I.intl.string(I.t.zKX8Nu);
     return (
-        T === p.o6.JOIN
-            ? ((w = "active"), (C = v.intl.string(v.t.d9PsMj)))
-            : T !== p.o6.LEAVE || _ || ((w = "critical-primary"), (C = v.intl.string(v.t["Hi1/aQ"]))),
-        { onActivityItemSelected: L, activityAction: T, buttonVariant: w, buttonText: C }
+        b === u.o6.JOIN
+            ? ((w = "active"), (C = I.intl.string(I.t.d9PsMj)))
+            : b !== u.o6.LEAVE || E || ((w = "critical-primary"), (C = I.intl.string(I.t["Hi1/aQ"]))),
+        { onActivityItemSelected: g, activityAction: b, buttonVariant: w, buttonText: C }
     );
 }
-function L(e, t) {
-    let n = f.A.entrypoint(),
+function g(e, n) {
+    let t = y.A.entrypoint(),
         l = i.useMemo(
             () =>
                 (0, a.debounce)(
-                    (e, t) => {
-                        (0, u.zV)(h.HAw.APP_LAUNCHER_EMPTY_STATE_ENCOUNTERED, { type: e, source: t });
+                    (e, n) => {
+                        (0, d.zV)(h.HAw.APP_LAUNCHER_EMPTY_STATE_ENCOUNTERED, { type: e, source: n });
                     },
                     400,
                     { leading: !1, trailing: !0 },
@@ -114,9 +114,9 @@ function L(e, t) {
             [],
         );
     i.useEffect(() => {
-        null != e && l(e, n);
-    }, [e, t, n, l]);
+        null != e && l(e, t);
+    }, [e, n, t, l]);
 }
 function w(e) {
-    E._.dispatchToLastSubscribed(h.jej.OPEN_APP_LAUNCHER, { applicationId: e });
+    _._.dispatchToLastSubscribed(h.jej.OPEN_APP_LAUNCHER, { applicationId: e });
 }

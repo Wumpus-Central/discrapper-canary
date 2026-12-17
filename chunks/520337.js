@@ -24,8 +24,8 @@ var l,
     _ = n(263775),
     v = n(287809),
     j = n(92684),
-    T = n(682901),
-    N = (((l = {}).SUBSCRIBER = "subscriber"), (l.UPSELL = "upsell"), l),
+    N = n(682901),
+    T = (((l = {}).SUBSCRIBER = "subscriber"), (l.UPSELL = "upsell"), l),
     M = n(43105),
     R = n(403581),
     D = n(688810),
@@ -52,11 +52,11 @@ function F(e) {
         d = a.useCallback(() => {
             ((0, L.Dr)(b.M.ECLAIR_ANNOUNCEMENT),
                 i(G.i.TAKE_ACTION),
-                (0, k.A)({ subscriptionTier: T.pe.TIER_0, analyticsLocations: r }));
+                (0, k.A)({ subscriptionTier: N.pe.TIER_0, analyticsLocations: r }));
         }, [i, r]),
         { title: u, body: h } =
-            ((t = (0, P.Xq)(T.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
-            n === N.SUBSCRIBER
+            ((t = (0, P.Xq)(N.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
+            n === T.SUBSCRIBER
                 ? {
                       title: U.intl.formatToPlainString(O.default.BZm6pe, { maxSize: t }),
                       body: U.intl.formatToPlainString(O.default.IEqWmf, { maxSize: t }),
@@ -66,7 +66,7 @@ function F(e) {
                       body: U.intl.formatToPlainString(O.default.Z8GK4c, { maxSize: t }),
                   }),
         m =
-            n === N.SUBSCRIBER
+            n === T.SUBSCRIBER
                 ? { text: U.intl.string(U.t["NX+WJN"]), onClick: o }
                 : { text: U.intl.string(U.t["9CM5v9"]), variant: "expressive", icon: R.NitroWheelIcon, onClick: d };
     return (0, s.jsx)(M.A, {
@@ -108,8 +108,8 @@ var z = n(406704),
     W = n(253932),
     q = n(951260),
     $ = n(74477),
-    Z = n(87207),
-    J = n(629016),
+    J = n(87207),
+    Z = n(629016),
     X = n(576705),
     Y = n(894768),
     Q = n(203982),
@@ -142,8 +142,8 @@ var ex = n(350835),
     e_ = n(642846),
     ev = n(323384),
     ej = n(111219),
-    eT = n(835723),
-    eN = n(39623),
+    eN = n(835723),
+    eT = n(39623),
     eM = n(365809),
     eR = n(831544),
     eD = n(152367),
@@ -482,8 +482,8 @@ let eK = a.memo(function (e) {
         el = (0, E.E)(),
         ei = (0, c.yK)([C.Ay], () => C.Ay.getNewClipIds()),
         es = (0, c.yK)(
-            [J.A],
-            () => (l.type === eO.rbe.DM ? K.filter((e) => !J.A.getParty(e.party?.id)?.has(l.getRecipientId())) : K),
+            [Z.A],
+            () => (l.type === eO.rbe.DM ? K.filter((e) => !Z.A.getParty(e.party?.id)?.has(l.getRecipientId())) : K),
             [K, l],
         ),
         { onShareClick: ea } = (0, I.A)(l.id),
@@ -569,7 +569,7 @@ let eK = a.memo(function (e) {
         eC = (0, y.I7)(l ?? void 0),
         eE = (0, B.vK)(l),
         eU = (0, p.b)(),
-        eG = (0, Z.A)(l, D),
+        eG = (0, J.A)(l, D),
         { enabled: ew } = $.A.useConfig({ location: $.R }),
         eK = (function (e) {
             let {
@@ -632,7 +632,7 @@ let eK = a.memo(function (e) {
                             (0, ek.A)(e, eO.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_LISTEN",
-                                icon: eT.UserPlayIcon,
+                                icon: eN.UserPlayIcon,
                                 display: U.intl.formatToPlainString(U.t.I479px, {
                                     channel: (0, eL.m1)(a, v.default, eP.A, !0),
                                     name: null != e ? e.name : "",
@@ -643,7 +643,7 @@ let eK = a.memo(function (e) {
                             (0, ek.A)(e, eO.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_WATCH",
-                                icon: eN.EyeIcon,
+                                icon: eT.EyeIcon,
                                 display: U.intl.formatToPlainString(U.t["EvCP/g"], {
                                     channel: (0, eL.m1)(a, v.default, eP.A, !0),
                                     name: null != e ? e.name : "",
@@ -693,20 +693,20 @@ let eK = a.memo(function (e) {
             let { isEligible: t, location: n } = e,
                 l = (0, c.bG)([v.default], () => {
                     var e;
-                    return null == (e = v.default.getCurrentUser()) || e.premiumType === T.PremiumTypes.TIER_2
+                    return null == (e = v.default.getCurrentUser()) || e.premiumType === N.PremiumTypes.TIER_2
                         ? null
-                        : e.premiumType === T.PremiumTypes.TIER_0
+                        : e.premiumType === N.PremiumTypes.TIER_0
                           ? "subscriber"
                           : "upsell";
                 }),
-                i = null != l ? (l === N.SUBSCRIBER ? b.M.ECLAIR_ANNOUNCEMENT : b.M.ECLAIR_UPSELL) : null,
+                i = null != l ? (l === T.SUBSCRIBER ? b.M.ECLAIR_ANNOUNCEMENT : b.M.ECLAIR_UPSELL) : null,
                 { enabled: s } = j.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
                 [a, r] = (0, _.kn)(s && t && null != i ? [i] : []);
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
         })({ isEligible: eh && !eV, location: "ChannelAttachButton" });
     if (0 === eK.length) return null;
     let e$ = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eB.dW }),
-        eZ = (0, s.jsx)(h.Y, {
+        eJ = (0, s.jsx)(h.Y, {
             targetElementRef: w,
             shouldShow: null != eo,
             animation: h.Y.Animation.NONE,
@@ -768,7 +768,7 @@ let eK = a.memo(function (e) {
                     "aria-hidden": !0,
                 }),
             }),
-            (0, s.jsx)("div", { className: eB.Jd, children: eZ }),
+            (0, s.jsx)("div", { className: eB.Jd, children: eJ }),
             eV && (0, s.jsx)(V, { targetElementRef: w, onDismiss: ez }),
             null != eW && (0, s.jsx)(F, { variant: eW, targetElementRef: w, onDismiss: eq }),
         ],

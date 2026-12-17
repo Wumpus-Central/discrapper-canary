@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(534514),
-    a = t(834730),
+    a = t(534514),
+    r = t(834730),
     o = t(43990),
     c = t(597798),
     u = t(628983),
@@ -23,17 +23,17 @@ t.d(
     {},
     {
         A: function (e) {
-            let { participants: n, channel: t, hasConnectPermission: j } = e,
-                v = (0, m.H)(t.guild_id),
+            let { participants: n, channel: t, hasConnectPermission: v } = e,
+                j = (0, m.H)(t.guild_id),
                 _ = l.useCallback(() => {
-                    v
+                    j
                         ? (0, h.Ze)(t.guild_id, () => c.default.selectVoiceChannel(t.id))
                         : c.default.selectVoiceChannel(t.id);
-                }, [t.id, t.guild_id, v]),
-                T = n.filter((e) => e.type === f.wY.VOICE),
-                S = (0, A.Ay)(t),
-                b = 4 === T.length ? 2 : 3,
-                O = (0, s.yK)([u.A], () => T.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, T]);
+                }, [t.id, t.guild_id, j]),
+                S = n.filter((e) => e.type === f.wY.VOICE),
+                T = (0, A.Ay)(t),
+                b = 4 === S.length ? 2 : 3,
+                O = (0, s.yK)([u.A], () => S.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, S]);
             return (0, i.jsxs)("div", {
                 className: N.kL,
                 children: [
@@ -57,14 +57,14 @@ t.d(
                             ),
                         ),
                     }),
-                    (0, i.jsx)(r.D, { className: N.HA, variant: "heading-xxl/medium", children: S }),
+                    (0, i.jsx)(a.D, { className: N.HA, variant: "heading-xxl/medium", children: T }),
                     (0, i.jsx)("div", {
                         className: N.Nu,
-                        children: (0, i.jsx)(a.E, {
+                        children: (0, i.jsx)(r.E, {
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",
-                            children: (0, p.DO)(t, T),
+                            children: (0, p.DO)(t, S),
                         }),
                     }),
                     (0, i.jsxs)("div", {
@@ -74,9 +74,9 @@ t.d(
                                 className: N.PD,
                                 children: (0, i.jsx)(o.$, {
                                     variant: "overlay-primary",
-                                    text: j ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
+                                    text: v ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
                                     onClick: _,
-                                    disabled: !j,
+                                    disabled: !v,
                                 }),
                             }),
                             (0, i.jsx)(E.l, { channel: t }),

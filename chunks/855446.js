@@ -1,8 +1,8 @@
 var i,
     l = t(477900),
     s = t(582128),
-    r = t(503698),
-    a = t.n(r),
+    a = t(503698),
+    r = t.n(a),
     o = t(156150),
     c = t(696292),
     u = t(834730),
@@ -18,16 +18,16 @@ var i,
     E = t(441386);
 let I = ["embedded_cover"],
     N = { tension: 800, friction: 24 };
-var j =
-    (((i = j || {})[(i.THIRTEEN_BY_ELEVEN = 0)] = "THIRTEEN_BY_ELEVEN"),
+var v =
+    (((i = v || {})[(i.THIRTEEN_BY_ELEVEN = 0)] = "THIRTEEN_BY_ELEVEN"),
     (i[(i.SIXTEEN_BY_NINE = 1)] = "SIXTEEN_BY_NINE"),
     i);
-function v(e) {
-    let { context: n, activityItem: t, onClick: i, aspectRatio: r = 0, animatedDivClass: j, commandOrigin: v } = e,
+function j(e) {
+    let { context: n, activityItem: t, onClick: i, aspectRatio: a = 0, animatedDivClass: v, commandOrigin: j } = e,
         {
             onActivityItemSelected: _,
-            imageBackground: T,
-            activityAction: S,
+            imageBackground: S,
+            activityAction: T,
             labelType: b,
         } = (0, g.Ay)({
             context: n,
@@ -36,7 +36,7 @@ function v(e) {
             locationObject: {},
             onActivityItemSelected: i,
             assetNames: I,
-            commandOrigin: v,
+            commandOrigin: j,
         }),
         [O, y] = s.useState(!1),
         R = s.useCallback(() => {
@@ -54,7 +54,7 @@ function v(e) {
             [b],
         ),
         P = s.useMemo(() => {
-            switch (S) {
+            switch (T) {
                 case g.o6.JOIN:
                     return (0, l.jsx)("div", {
                         className: E.m9,
@@ -71,7 +71,7 @@ function v(e) {
                     return (0, l.jsx)("div", {
                         className: E.m9,
                         children: (0, l.jsx)("div", {
-                            className: a()(E.aF, E.pS),
+                            className: r()(E.aF, E.pS),
                             children: (0, l.jsx)(u.E, {
                                 variant: "body-sm/medium",
                                 color: "text-overlay-light",
@@ -83,7 +83,7 @@ function v(e) {
                 default:
                     return null;
             }
-        }, [S]);
+        }, [T]);
     return (0, l.jsx)(d.D, {
         onClick: _,
         onFocus: R,
@@ -106,11 +106,11 @@ function v(e) {
                             children: (i) =>
                                 (0, l.jsxs)(o.animated.div, {
                                     ref: i,
-                                    className: a()(e, E.LM, j, { [E.$g]: 0 === r, [E.J3]: 1 === r }),
+                                    className: r()(e, E.LM, v, { [E.$g]: 0 === a, [E.J3]: 1 === a }),
                                     style: { transform: n.to([0, 1], [1, 1.05]).to((e) => `scale(${e})`) },
                                     children: [
                                         (0, l.jsx)(C.A, {
-                                            imageBackground: T,
+                                            imageBackground: S,
                                             applicationName: t.application.name,
                                             imageClassName: E.jj,
                                             imageNotFoundClassName: E.v_,
@@ -125,4 +125,4 @@ function v(e) {
         }),
     });
 }
-((v.AspectRatio = j), t.d(n, {}, { C: v }));
+((j.AspectRatio = v), t.d(n, {}, { C: j }));

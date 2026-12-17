@@ -1,50 +1,50 @@
-var i = n(477900),
-    r = n(582128),
-    l = n(192308),
-    u = n(858899),
-    a = n(475743),
-    s = n(942370),
-    o = n(124105),
-    c = n(146587);
-let f = "in-game-auth-check-modal";
-n.d(
+var n = i(477900),
+    a = i(582128),
+    s = i(192308),
+    u = i(858899),
+    c = i(475743),
+    l = i(942370),
+    r = i(124105),
+    d = i(146587);
+let o = "in-game-auth-check-modal";
+i.d(
     e,
     {},
     {
         z: function (t, e) {
-            let { showInGameModal: g = !0, showToastOnSuccess: m = !0 } =
+            let { showInGameModal: v = !0, showToastOnSuccess: h = !0 } =
                     arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                [d, A] = r.useState(!1),
-                I = r.useCallback(
+                [b, f] = a.useState(!1),
+                m = a.useCallback(
                     function () {
-                        for (var e = arguments.length, r = Array(e), u = 0; u < e; u++) r[u] = arguments[u];
-                        A(!0);
-                        let a = t(...r);
+                        for (var e = arguments.length, a = Array(e), u = 0; u < e; u++) a[u] = arguments[u];
+                        f(!0);
+                        let c = t(...a);
                         return (
-                            a === s._M.RPC &&
-                                g &&
-                                (0, l.mM)(
+                            c === l._M.RPC &&
+                                v &&
+                                (0, s.mM)(
                                     async () => {
-                                        let { default: t } = await n.e(630724).then(n.bind(n, 272047));
-                                        return (e) => (0, i.jsx)(t, { ...e });
+                                        let { default: t } = await i.e(630724).then(i.bind(i, 272047));
+                                        return (e) => (0, n.jsx)(t, { ...e });
                                     },
-                                    { modalKey: f },
+                                    { modalKey: o },
                                 ),
-                            a
+                            c
                         );
                     },
-                    [t, A, g],
+                    [t, f, v],
                 ),
-                E = (0, a.Ay)(e);
+                y = (0, c.Ay)(e);
             return (
-                r.useEffect(() => {
-                    if (d && !1 === E && !0 === e) {
+                a.useEffect(() => {
+                    if (b && !1 === y && !0 === e) {
                         function t() {
-                            (0, u.P0)({ text: c.intl.string(o.default.uG6teD), variant: "success" });
+                            (0, u.P0)({ text: d.intl.string(r.default.uG6teD), variant: "success" });
                         }
-                        ((0, l.Oo)(f),
-                            A(!1),
-                            m &&
+                        ((0, s.Oo)(o),
+                            f(!1),
+                            h &&
                                 ("visible" === document.visibilityState
                                     ? t()
                                     : document.addEventListener("visibilitychange", function e() {
@@ -52,8 +52,8 @@ n.d(
                                               (t(), document.removeEventListener("visibilitychange", e));
                                       })));
                     }
-                }, [d, e, E, m]),
-                I
+                }, [b, e, y, h]),
+                m
             );
         },
     },

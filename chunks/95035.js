@@ -1,43 +1,43 @@
 var i = n(477900),
     s = n(582128),
-    l = n(559106),
-    a = n(976860),
+    o = n(559106),
+    l = n(976860),
     r = n(650583);
 n.d(
-    e,
+    t,
     {},
     {
-        A: function (t) {
+        A: function (e) {
             let {
-                    href: e,
+                    href: t,
                     children: n,
-                    onClick: o,
+                    onClick: a,
                     onKeyPress: u,
                     focusProps: c,
                     transitionExtras: d,
                     ref: E,
                     ..._
-                } = t,
-                f = s.useCallback(
-                    (t) => {
-                        t.repeat ||
-                            ((t.key === r.dh.SPACE || t.key === r.dh.ENTER) &&
-                                (t.preventDefault(), null != e && (0, a.pX)(e, d), o?.()),
-                            u?.(t));
-                    },
-                    [e, u, o, d],
-                ),
+                } = e,
                 C = s.useCallback(
-                    (t) => {
-                        t.metaKey ||
-                            t.shiftKey ||
-                            0 !== t.button ||
-                            (t.preventDefault(), t.stopPropagation(), null != e && (0, a.pX)(e, d), o?.());
+                    (e) => {
+                        e.repeat ||
+                            ((e.key === r.dh.SPACE || e.key === r.dh.ENTER) &&
+                                (e.preventDefault(), null != t && (0, l.pX)(t, d), a?.()),
+                            u?.(e));
                     },
-                    [e, o, d],
+                    [t, u, a, d],
                 ),
-                g = (0, i.jsx)("a", { ref: E, href: e, onClick: C, onKeyPress: f, ..._, children: n });
-            return (0, i.jsx)(l.vN, { ...c, children: g });
+                p = s.useCallback(
+                    (e) => {
+                        e.metaKey ||
+                            e.shiftKey ||
+                            0 !== e.button ||
+                            (e.preventDefault(), e.stopPropagation(), null != t && (0, l.pX)(t, d), a?.());
+                    },
+                    [t, a, d],
+                ),
+                f = (0, i.jsx)("a", { ref: E, href: t, onClick: p, onKeyPress: C, ..._, children: n });
+            return (0, i.jsx)(o.vN, { ...c, children: f });
         },
     },
 );

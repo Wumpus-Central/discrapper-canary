@@ -1,54 +1,54 @@
 n.d(t, { V: () => ei, A: () => el });
 var i,
     l = n(477900),
-    s = n(582128),
+    a = n(582128),
     r = n(503698),
-    a = n.n(r),
-    o = n(570138),
-    d = n(379834),
-    c = n(738678),
+    o = n.n(r),
+    s = n(570138),
+    c = n(379834),
+    d = n(738678),
     u = n(855986),
     m = n(646270),
-    h = n(27989),
+    p = n(27989),
     g = n(610509),
-    p = n(22363),
-    A = n(802516),
-    f = n(31300),
-    x = n(834730),
-    I = n(687966),
-    E = n(825860),
+    A = n(22363),
+    I = n(802516),
+    h = n(31300),
+    f = n(834730),
+    y = n(687966),
+    x = n(825860),
     v = n(308368),
-    C = n(273626),
-    _ = n(729937),
-    j = n(572211),
+    E = n(273626),
+    C = n(729937),
+    T = n(572211),
     N = n(354287),
-    y = n(693879),
-    b = n(583846),
-    T = n(366430),
-    S = n(205184),
-    k = n(928550),
-    R = n(689168),
-    L = n(403362),
-    M = n(456060),
+    j = n(693879),
+    S = n(583846),
+    b = n(366430),
+    _ = n(205184),
+    R = n(928550),
+    k = n(689168),
+    O = n(403362),
+    L = n(456060),
     P = n(723702),
-    O = n(628289),
-    D = n(206589),
-    G = n(125017);
+    M = n(628289),
+    U = n(206589),
+    D = n(125017);
 n(938796);
-var U = n(665260),
-    w = n(574381),
-    B = n(134861),
-    H = n(528767),
-    V = n(182892),
-    F = n(652215),
-    Y = n(55730),
-    z = n(287613),
-    K = n(659051),
-    W = n(702631),
-    J = n(146587),
-    Z = n(946255);
+var G = n(665260),
+    B = n(574381),
+    V = n(134861),
+    w = n(528767),
+    J = n(182892),
+    Y = n(652215),
+    z = n(55730),
+    H = n(287613),
+    W = n(659051),
+    F = n(702631),
+    q = n(146587),
+    X = n(946255);
 n(321073);
-var X =
+var $ =
     (((i = {}).DESKTOP = "desktop"),
     (i.MOBILE = "mobile"),
     (i.ANDROID = "android"),
@@ -57,17 +57,17 @@ var X =
     (i.XBOX = "xbox"),
     (i.VR = "vr"),
     i);
-(o.y.DESKTOP,
-    o.y.ANDROID,
-    o.y.IOS,
-    o.y.XBOX,
-    o.y.PLAYSTATION_4,
-    o.y.PLAYSTATION_5,
-    o.y.SAMSUNG,
-    o.y.EMBEDDED,
-    o.y.META_QUEST);
-let q = [];
-function $(e) {
+(s.y.DESKTOP,
+    s.y.ANDROID,
+    s.y.IOS,
+    s.y.XBOX,
+    s.y.PLAYSTATION_4,
+    s.y.PLAYSTATION_5,
+    s.y.SAMSUNG,
+    s.y.EMBEDDED,
+    s.y.META_QUEST);
+let Z = [];
+function K(e) {
     let { width: t, height: n, color: i } = e;
     return (0, l.jsxs)("svg", {
         xmlns: "http://www.w3.org/2000/svg",
@@ -94,83 +94,83 @@ function en(e) {
     let { presenceActivity: t, remoteJoinPlatform: n, isGameLaunchable: i } = e,
         r = (function (e) {
             let { platforms: t, currentPlatform: n, isGameLaunchable: i } = e;
-            return s.useMemo(
+            return a.useMemo(
                 () =>
                     (function (e) {
                         let { platforms: t, currentPlatform: n, isGameLaunchable: i } = e,
                             l = new Set(t),
-                            s = [];
+                            a = [];
                         return null == t || 0 === t.length || (null != n && l.has(n) && i)
-                            ? q
-                            : (l.has(o.y.ANDROID) && l.has(o.y.IOS)
-                                  ? s.push("mobile")
-                                  : l.has(o.y.ANDROID)
-                                    ? s.push("android")
-                                    : l.has(o.y.IOS) && s.push("ios"),
-                              (l.has(o.y.PLAYSTATION_4) || l.has(o.y.PLAYSTATION_5)) && s.push("playstation"),
-                              l.has(o.y.XBOX) && s.push("xbox"),
-                              l.has(o.y.DESKTOP) && s.push("desktop"),
-                              l.has(o.y.META_QUEST) && s.push("vr"),
-                              s);
+                            ? Z
+                            : (l.has(s.y.ANDROID) && l.has(s.y.IOS)
+                                  ? a.push("mobile")
+                                  : l.has(s.y.ANDROID)
+                                    ? a.push("android")
+                                    : l.has(s.y.IOS) && a.push("ios"),
+                              (l.has(s.y.PLAYSTATION_4) || l.has(s.y.PLAYSTATION_5)) && a.push("playstation"),
+                              l.has(s.y.XBOX) && a.push("xbox"),
+                              l.has(s.y.DESKTOP) && a.push("desktop"),
+                              l.has(s.y.META_QUEST) && a.push("vr"),
+                              a);
                     })({ platforms: t, currentPlatform: n, isGameLaunchable: i }),
                 [n, t, i],
             );
-        })({ platforms: t?.supported_platforms, currentPlatform: o.y.DESKTOP, isGameLaunchable: i }),
-        a = s.useMemo(
+        })({ platforms: t?.supported_platforms, currentPlatform: s.y.DESKTOP, isGameLaunchable: i }),
+        o = a.useMemo(
             () =>
                 r
                     .map((e) => {
                         switch (e) {
-                            case X.MOBILE:
+                            case $.MOBILE:
                                 return (0, l.jsx)(m.MobilePhoneIcon, { size: "xxs", color: "currentColor" }, e);
-                            case X.ANDROID:
-                                return (0, l.jsx)($, { width: h.E.xxs, height: h.E.xxs, color: "currentColor" }, e);
-                            case X.IOS:
+                            case $.ANDROID:
+                                return (0, l.jsx)(K, { width: p.E.xxs, height: p.E.xxs, color: "currentColor" }, e);
+                            case $.IOS:
                                 return (0, l.jsx)(g.AppleNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case X.PLAYSTATION:
-                                return (0, l.jsx)(p.PlaystationNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case X.XBOX:
-                                return (0, l.jsx)(A.XboxNeutralIcon, { size: "xxs", color: "currentColor" }, e);
-                            case X.VR:
-                                return (0, l.jsx)(c.VrHeadsetIcon, { size: "xxs", color: "currentColor" }, e);
-                            case X.DESKTOP:
-                                return (0, l.jsx)(f.ScreenIcon, { size: "xxs", color: "currentColor" }, e);
+                            case $.PLAYSTATION:
+                                return (0, l.jsx)(A.PlaystationNeutralIcon, { size: "xxs", color: "currentColor" }, e);
+                            case $.XBOX:
+                                return (0, l.jsx)(I.XboxNeutralIcon, { size: "xxs", color: "currentColor" }, e);
+                            case $.VR:
+                                return (0, l.jsx)(d.VrHeadsetIcon, { size: "xxs", color: "currentColor" }, e);
+                            case $.DESKTOP:
+                                return (0, l.jsx)(h.ScreenIcon, { size: "xxs", color: "currentColor" }, e);
                             default:
                                 return null;
                         }
                     })
-                    .filter(L.Vq),
+                    .filter(O.Vq),
             [r],
         );
-    if (!(null != n || a.length > 0)) return null;
-    let d =
+    if (!(null != n || o.length > 0)) return null;
+    let c =
         null != n
             ? (function (e) {
                   switch (e) {
-                      case o.y.DESKTOP:
-                          return J.intl.string(J.t.aqN8U9);
-                      case o.y.IOS:
-                          return J.intl.string(J.t.CyQ5ia);
-                      case o.y.ANDROID:
-                          return J.intl.string(J.t.fMs6uW);
-                      case o.y.XBOX:
-                          return J.intl.string(J.t.o0hjdt);
-                      case o.y.PLAYSTATION_4:
-                      case o.y.PLAYSTATION_5:
-                          return J.intl.string(J.t["R/1GpG"]);
+                      case s.y.DESKTOP:
+                          return q.intl.string(q.t.aqN8U9);
+                      case s.y.IOS:
+                          return q.intl.string(q.t.CyQ5ia);
+                      case s.y.ANDROID:
+                          return q.intl.string(q.t.fMs6uW);
+                      case s.y.XBOX:
+                          return q.intl.string(q.t.o0hjdt);
+                      case s.y.PLAYSTATION_4:
+                      case s.y.PLAYSTATION_5:
+                          return q.intl.string(q.t["R/1GpG"]);
                       default:
                           return;
                   }
               })(n)
-            : J.intl.string(J.t["4dGUP0"]);
+            : q.intl.string(q.t["4dGUP0"]);
     return (0, l.jsxs)("div", {
         className: et.qr,
         children: [
             (0, l.jsx)("div", {
                 className: et.E6,
-                children: a.map((e, t) => (0, l.jsx)("div", { className: et.F2, children: e }, t)),
+                children: o.map((e, t) => (0, l.jsx)("div", { className: et.F2, children: e }, t)),
             }),
-            (0, l.jsx)(x.E, { variant: "body-sm/medium", color: "currentColor", className: et.kB, children: d }),
+            (0, l.jsx)(f.E, { variant: "body-sm/medium", color: "currentColor", className: et.kB, children: c }),
         ],
     });
 }
@@ -180,10 +180,10 @@ function ei(e) {
     return null == i
         ? null
         : (0, l.jsxs)("div", {
-              className: a()(et.Ym, n),
+              className: o()(et.Ym, n),
               children: [
-                  (0, l.jsx)(I.GameControllerIcon, { size: "xxs", color: "currentColor" }),
-                  (0, l.jsx)(y.z, {
+                  (0, l.jsx)(y.GameControllerIcon, { size: "xxs", color: "currentColor" }),
+                  (0, l.jsx)(j.z, {
                       entry: { start: i, end: t?.timestamps?.end },
                       textColor: "currentColor",
                       textTabularNumbers: !1,
@@ -197,240 +197,240 @@ function el(e) {
             application: n,
             applicationName: i,
             channel: r,
-            header: a,
-            currentUserId: c,
+            header: o,
+            currentUserId: d,
             isEmbeddedApplication: m,
-            tryWithGdnAction: h,
+            tryWithGdnAction: p,
             staticBannerSrc: g,
-            onClickContent: p,
-            iconSrc: A,
-            onView: f,
-            presenceActivity: I,
-            currentUserPresenceActivity: y,
-            hideParty: L,
-            hideBanner: X = !1,
-            partyStatusElement: q,
-            analyticsLocations: $,
+            onClickContent: A,
+            iconSrc: I,
+            onView: h,
+            presenceActivity: y,
+            currentUserPresenceActivity: j,
+            hideParty: O,
+            hideBanner: $ = !1,
+            partyStatusElement: Z,
+            analyticsLocations: K,
             canPromptAuth: el,
-            startAuthorization: es,
+            startAuthorization: ea,
         } = e,
-        er = (0, O.v)(t),
-        ea = (0, S.s)(n.id),
-        eo = s.useMemo(
+        er = (0, M.v)(t),
+        eo = (0, _.s)(n.id),
+        es = a.useMemo(
             () =>
-                ea.some((e) => (0, b.CZ)(e) === d.m.GLOBAL)
+                eo.some((e) => (0, S.CZ)(e) === c.m.GLOBAL)
                     ? (0, l.jsxs)(l.Fragment, {
                           children: [
-                              (0, l.jsx)(E.FireIcon, { size: "xxs", color: "currentColor" }),
-                              J.intl.string(J.t.TsWCdW),
+                              (0, l.jsx)(x.FireIcon, { size: "xxs", color: "currentColor" }),
+                              q.intl.string(q.t.TsWCdW),
                           ],
                       })
                     : null,
-            [ea],
+            [eo],
         ),
-        ed = s.useMemo(
+        ec = a.useMemo(
             () =>
-                (0, l.jsxs)(x.E, {
+                (0, l.jsxs)(f.E, {
                     variant: "body-xs/normal",
                     className: et.dS,
                     color: "none",
                     lineClamp: 2,
-                    children: [er ? (0, M.YC)(t, i, r, c, !1) : (0, l.jsx)(ei, { activity: I }), er ? null : eo],
+                    children: [er ? (0, L.YC)(t, i, r, d, !1) : (0, l.jsx)(ei, { activity: y }), er ? null : es],
                 }),
-            [er, t, i, r, c, I, eo],
+            [er, t, i, r, d, y, es],
         ),
-        ec = s.useMemo(() => {
-            let e = I?.details;
+        ed = a.useMemo(() => {
+            let e = y?.details;
             return null == e || "" === e
                 ? null
-                : (0, l.jsx)(x.E, { variant: "body-xs/normal", color: "none", lineClamp: 1, children: e });
-        }, [I?.details]),
-        eu = s.useMemo(
-            () => (0, l.jsxs)("div", { className: et.pq, children: [ec, ed, L || er ? null : q] }),
-            [ed, L, er, q, ec],
+                : (0, l.jsx)(f.E, { variant: "body-xs/normal", color: "none", lineClamp: 1, children: e });
+        }, [y?.details]),
+        eu = a.useMemo(
+            () => (0, l.jsxs)("div", { className: et.pq, children: [ed, ec, O || er ? null : Z] }),
+            [ec, O, er, Z, ed],
         ),
-        em = !!(0, k.au)(n.id),
-        eh = (0, T.VS)(n),
-        { canJoin: eg, remoteJoinPlatform: ep } = (function (e) {
+        em = !!(0, R.au)(n.id),
+        ep = (0, b.VS)(n),
+        { canJoin: eg, remoteJoinPlatform: eA } = (function (e) {
             let {
                 presenceActivity: t,
                 currentUserPresenceActivity: n,
                 currentUserId: i,
                 message: l,
-                application: s,
+                application: a,
                 isEmbeddedApplication: r,
-                isFrameApplication: a,
-                isGameLaunchable: d,
+                isFrameApplication: o,
+                isGameLaunchable: c,
             } = e;
-            if (l.author.id === i || !(0, K.A)(t, l, s.id)) return { canJoin: !1, remoteJoinPlatform: null };
-            let c = (0, G._)(t);
-            if (!(0, z.A)(c) || (0, W.U)(c) || (0, D.w)(n, t) || (0, O.v)(l))
+            if (l.author.id === i || !(0, W.A)(t, l, a.id)) return { canJoin: !1, remoteJoinPlatform: null };
+            let d = (0, D._)(t);
+            if (!(0, H.A)(d) || (0, F.U)(d) || (0, U.w)(n, t) || (0, M.v)(l))
                 return { canJoin: !1, remoteJoinPlatform: null };
-            if (r && a) return { canJoin: !0, remoteJoinPlatform: null };
-            if (l.activity?.type === F.xL.JOIN && null != t) {
+            if (r && o) return { canJoin: !0, remoteJoinPlatform: null };
+            if (l.activity?.type === Y.xL.JOIN && null != t) {
                 let e = (function (e) {
                     if (null == e) return null;
                     let t = e.application_id;
-                    if (null == t || !(0, U.Lt)(e.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)) return null;
-                    let n = H.A.getRemoteApplicationActivity(t);
+                    if (null == t || !(0, G.Lt)(e.flags ?? 0, Y.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)) return null;
+                    let n = w.A.getRemoteApplicationActivity(t);
                     return null == n ||
-                        (0, V.e)(n) ||
+                        (0, J.e)(n) ||
                         (null != n.application_id &&
-                            (B.A.isConnected(n.application_id) ||
+                            (V.A.isConnected(n.application_id) ||
                                 (function (e) {
                                     let { platform: t } = e;
-                                    return (0, w.m0)() ? t === o.y.ANDROID : !!(0, w.un)() && t === o.y.IOS;
+                                    return (0, B.m0)() ? t === s.y.ANDROID : !!(0, B.un)() && t === s.y.IOS;
                                 })(n)))
                         ? null
-                        : (0, U.Lt)(n.flags ?? 0, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)
+                        : (0, G.Lt)(n.flags ?? 0, Y.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN)
                           ? (n.platform ?? null)
                           : null;
                 })(t);
                 if (null != e) return { canJoin: !0, remoteJoinPlatform: e };
-                if ((0, Y.A)(t, F.jUm.SUPPORTS_JOIN_URL)) return { canJoin: !0, remoteJoinPlatform: null };
+                if ((0, z.A)(t, Y.jUm.SUPPORTS_JOIN_URL)) return { canJoin: !0, remoteJoinPlatform: null };
             }
-            return (0, P.Ls)() && d
+            return (0, P.Ls)() && c
                 ? { canJoin: !0, remoteJoinPlatform: null }
                 : { canJoin: !1, remoteJoinPlatform: null };
         })({
-            presenceActivity: I,
-            currentUserPresenceActivity: y,
-            currentUserId: c,
+            presenceActivity: y,
+            currentUserPresenceActivity: j,
+            currentUserId: d,
             message: t,
             application: n,
             isEmbeddedApplication: m,
-            isFrameApplication: eh,
+            isFrameApplication: ep,
             isGameLaunchable: em,
         }),
-        eA = !(
-            null == I ||
-            !(0, K.A)(I, t, n.id) ||
-            !(0, Y.A)(I, F.jUm.SYNC) ||
+        eI = !(
+            null == y ||
+            !(0, W.A)(y, t, n.id) ||
+            !(0, z.A)(y, Y.jUm.SYNC) ||
             !P.isPlatformEmbedded ||
-            (0, D.w)(y, I)
+            (0, U.w)(j, y)
         ),
-        ef = (function (e, t, n, i) {
+        eh = (function (e, t, n, i) {
             if (
                 t.author.id === i ||
-                !(0, K.A)(e, t, n.id) ||
-                t.activity?.type !== F.xL.JOIN_REQUEST ||
-                !(0, Y.A)(e, F.jUm.JOIN)
+                !(0, W.A)(e, t, n.id) ||
+                t.activity?.type !== Y.xL.JOIN_REQUEST ||
+                !(0, z.A)(e, Y.jUm.JOIN)
             )
                 return !1;
-            let l = (0, G._)(e);
-            return !(!(0, z.A)(l) || (0, W.U)(l));
-        })(I, t, n, c),
-        ex = (0, D.w)(y, I),
-        eI = null != I && (0, Y.A)(I, F.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
-        eE = (0, u.bG)(
-            [R.A],
-            () => null != I && null != I.application_id && R.A.getState(I.application_id, F.xL.JOIN) === F.eAD.LOADING,
+            let l = (0, D._)(e);
+            return !(!(0, H.A)(l) || (0, F.U)(l));
+        })(y, t, n, d),
+        ef = (0, U.w)(j, y),
+        ey = null != y && (0, z.A)(y, Y.jUm.SUPPORTS_REMOTE_ACTIVITY_ACTION_JOIN),
+        ex = (0, u.bG)(
+            [k.A],
+            () => null != y && null != y.application_id && k.A.getState(y.application_id, Y.xL.JOIN) === Y.eAD.LOADING,
         ),
-        ev = s.useMemo(() => {
+        ev = a.useMemo(() => {
             let e = null;
             return (
                 eg
                     ? (e = {
-                          label: J.intl.string(J.t.VJlc0S),
+                          label: q.intl.string(q.t.VJlc0S),
                           trackingArea: N.kY.JOIN,
-                          submitting: eE,
+                          submitting: ex,
                           onClick: () => {
-                              (C.A.join({
+                              (E.A.join({
                                   userId: t.author.id,
-                                  sessionId: I.session_id,
-                                  applicationId: I.application_id,
+                                  sessionId: y.session_id,
+                                  applicationId: y.application_id,
                                   channelId: r.id,
                                   messageId: t.id,
-                                  source: F.ThZ.MESSAGE_EMBED,
-                                  analyticsLocations: $,
-                                  embedded: (0, Y.A)(I, F.jUm.EMBEDDED),
-                                  remotePartyId: null != ep ? I.party?.id : void 0,
+                                  source: Y.ThZ.MESSAGE_EMBED,
+                                  analyticsLocations: K,
+                                  embedded: (0, z.A)(y, Y.jUm.EMBEDDED),
+                                  remotePartyId: null != eA ? y.party?.id : void 0,
                               }),
-                                  (0, Z.A)({
-                                      type: F.UqL.JOIN,
-                                      source: F.ThZ.MESSAGE_EMBED,
+                                  (0, X.A)({
+                                      type: Y.UqL.JOIN,
+                                      source: Y.ThZ.MESSAGE_EMBED,
                                       userId: t.author.id,
                                       guildId: r.guild_id,
                                       channelId: r.id,
-                                      applicationId: I.application_id,
-                                      partyId: I.party?.id,
+                                      applicationId: y.application_id,
+                                      partyId: y.party?.id,
                                       messageId: t.id,
-                                      analyticsLocations: $,
-                                      remoteJoinPlatform: ep,
+                                      analyticsLocations: K,
+                                      remoteJoinPlatform: eA,
                                   }));
                           },
                       })
-                    : eI && el
+                    : ey && el
                       ? (e = {
-                            label: J.intl.string(J.t.lw71Nf),
+                            label: q.intl.string(q.t.lw71Nf),
                             trackingArea: N.kY.CONNECT_ACCOUNT,
                             onClick: () => {
-                                es({ analyticsLocations: $ });
+                                ea({ analyticsLocations: K });
                             },
                         })
-                      : eA
+                      : eI
                         ? (e = {
-                              label: J.intl.string(J.t.VJlc0S),
+                              label: q.intl.string(q.t.VJlc0S),
                               trackingArea: N.kY.SYNC,
                               onClick: () => {
-                                  null != I && _.OH(I, t.author.id);
+                                  null != y && C.OH(y, t.author.id);
                               },
                           })
-                        : ef
+                        : eh
                           ? (e = {
-                                label: J.intl.string(J.t["hC/Zey"]),
+                                label: q.intl.string(q.t["hC/Zey"]),
                                 trackingArea: N.kY.INVITE,
                                 onClick: () => {
-                                    null != I &&
+                                    null != y &&
                                         v.A.sendActivityInvite({
-                                            type: F.xL.JOIN,
+                                            type: Y.xL.JOIN,
                                             channelId: r.id,
-                                            activity: I,
-                                            location: F.ThZ.MESSAGE_EMBED,
+                                            activity: y,
+                                            location: Y.ThZ.MESSAGE_EMBED,
                                         });
                                 },
-                                disabled: t.author.id === c,
-                                disabledReason: t.author.id === c ? J.intl.string(J.t.IBl8ID) : void 0,
+                                disabled: t.author.id === d,
+                                disabledReason: t.author.id === d ? q.intl.string(q.t.IBl8ID) : void 0,
                             })
-                          : ex
+                          : ef
                             ? (e = {
-                                  label: J.intl.string(J.t.KC26NR),
+                                  label: q.intl.string(q.t.KC26NR),
                                   trackingArea: N.kY.PLAY,
                                   onClick: () => {},
                                   disabled: !0,
                               })
-                            : null != h && (e = h),
+                            : null != p && (e = p),
                 null != e ? [e] : []
             );
-        }, [eg, eA, ef, ex, h, t.author.id, t.id, I, r.id, r.guild_id, $, ep, c, eE, es, el, eI]),
-        eC = ev.some((e) => e.trackingArea === N.kY.CLOUD_PLAY);
-    (0, Q.A)(eC, $);
-    let e_ = s.useMemo(
-        () => (ex ? null : (0, l.jsx)(en, { presenceActivity: I, remoteJoinPlatform: ep, isGameLaunchable: em })),
-        [ex, I, ep, em],
+        }, [eg, eI, eh, ef, p, t.author.id, t.id, y, r.id, r.guild_id, K, eA, d, ex, ea, el, ey]),
+        eE = ev.some((e) => e.trackingArea === N.kY.CLOUD_PLAY);
+    (0, Q.A)(eE, K);
+    let eC = a.useMemo(
+        () => (ef ? null : (0, l.jsx)(en, { presenceActivity: y, remoteJoinPlatform: eA, isGameLaunchable: em })),
+        [ef, y, eA, em],
     );
-    return (0, l.jsx)(j.h, {
-        header: a,
+    return (0, l.jsx)(T.h, {
+        header: o,
         title: i,
         staticBannerSrc: g,
-        hideBanner: X,
-        onClickBanner: p,
-        bannerAspectRatio: j.u.ACTIVITY,
-        iconSrc: A ?? void 0,
+        hideBanner: $,
+        onClickBanner: A,
+        bannerAspectRatio: T.u.ACTIVITY,
+        iconSrc: I ?? void 0,
         info: eu,
         actions: ev,
         primaryActionFirst: !0,
-        onClickContent: p,
+        onClickContent: A,
         trackingConfig: {
             id: n.id,
             linkType: ee.J.RICH_PRESENCE_INVITE,
-            onView: f,
+            onView: h,
             referrerId: t.author.id,
             guildId: r.guild_id,
             channelId: t.channel_id,
             messageId: t.id,
             appEmbedState: ee.f.ACTIVE,
         },
-        footer: e_,
+        footer: eC,
     });
 }

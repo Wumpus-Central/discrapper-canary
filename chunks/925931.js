@@ -1,7 +1,7 @@
 var i = t(927813),
     l = t(427262),
     s = t(146587);
-let r = +i.A.Millis.DAY;
+let a = +i.A.Millis.DAY;
 t.d(
     n,
     {},
@@ -13,7 +13,7 @@ t.d(
                 ? s.intl.string(s.t.CQmzib)
                 : null != e.member && e.member.roles.length > 0
                   ? (e.role?.name ?? s.intl.string(s.t["97/NdO"]))
-                  : new Date().getTime() - Date.parse(n) < r
+                  : new Date().getTime() - Date.parse(n) < a
                     ? s.intl.string(s.t.IKE48n)
                     : s.intl.string(s.t.u0gUWt);
         },

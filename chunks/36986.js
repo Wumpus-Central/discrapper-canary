@@ -1,5 +1,5 @@
 var n = r(488412);
-let s = {
+let a = {
     op: "op",
     ws: "op",
     turn: "op",
@@ -37,7 +37,7 @@ let s = {
     remix: "setup",
     repo: "setup",
 };
-function a(e, t) {
+function s(e, t) {
     let r = e.attrs?.[t];
     return "number" == typeof r ? r : 0;
 }
@@ -50,11 +50,11 @@ function l(e) {
                 return -1 === t ? e.name : e.name.slice(0, t);
             })(r) &&
             ((t.calls += 1),
-            (t.input += a(r, "in")),
-            (t.output += a(r, "out")),
-            (t.cacheRead += a(r, "cache_read")),
-            (t.cacheWrite += a(r, "cache_write")),
-            (t.costUsd += a(r, "cost_usd")));
+            (t.input += s(r, "in")),
+            (t.output += s(r, "out")),
+            (t.cacheRead += s(r, "cache_read")),
+            (t.cacheWrite += s(r, "cache_write")),
+            (t.costUsd += s(r, "cost_usd")));
     return t;
 }
 r.d(
@@ -73,7 +73,7 @@ r.d(
                 { id: "platform", label: "Platform" },
                 { id: "other", label: "Other" },
             ],
-            categorize: (e, t) => s[t] ?? "other",
+            categorize: (e, t) => a[t] ?? "other",
             summary: function (e) {
                 let t = (function (e) {
                     let t = e.map(l);

@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(554146),
-    a = t(265872),
+    a = t(554146),
+    r = t(265872),
     o = t(866665),
     c = t(155718),
     u = t(933958),
@@ -18,15 +18,15 @@ var i = t(477900),
     E = t(421773),
     I = t(168754),
     N = t(376086),
-    j = t(652215),
-    v = t(49999),
+    v = t(652215),
+    j = t(49999),
     _ = t(146587);
 t.d(
     n,
     {},
     {
         K: function (e) {
-            let { channel: n, idle: t, whichPopoutIsOpen: T, setWhichPopoutIsOpen: S } = e,
+            let { channel: n, idle: t, whichPopoutIsOpen: S, setWhichPopoutIsOpen: T } = e,
                 b = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
                 O = (0, A.et)(n.id),
                 y = (0, A.dL)(O),
@@ -44,7 +44,7 @@ t.d(
                     },
                     [P],
                 ),
-                B = (0, p.Us)() === j.BRT.POPOUT,
+                B = (0, p.Us)() === v.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
                 K = l.useCallback(() => {
                     ((0, x.XJ)(w, x.OP.ACTIVITY),
@@ -54,28 +54,28 @@ t.d(
                             analyticsLocation: H,
                         }));
                 }, [n, B, H, w]),
-                F = R ? [] : [r.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
+                F = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
                 Y = l.useRef(!1),
                 X = l.useRef(null);
             return (0, i.jsx)(f.Ay, {
                 contentTypes: F,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
-                        c = l === r.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
+                        c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
-                        Y.current && !c && s(v.i.AUTO_DISMISS),
+                        Y.current && !c && s(j.i.AUTO_DISMISS),
                         Y.current !== c && (Y.current = c),
-                        (0, i.jsx)(a.Y, {
+                        (0, i.jsx)(r.Y, {
                             targetElementRef: X,
                             fixed: !0,
-                            shouldShow: D && (T === N.P.ACTIVITY || null == T),
-                            animation: a.Y.Animation.FADE,
+                            shouldShow: D && (S === N.P.ACTIVITY || null == S),
+                            animation: r.Y.Animation.FADE,
                             animationPosition: "top",
                             position: "top",
                             align: "center",
                             spacing: 16,
                             onRequestClose: () => {
-                                (M(!1), S?.(void 0));
+                                (M(!1), T?.(void 0));
                             },
                             renderPopout: (e) => {
                                 let { closePopout: t, setPopoutRef: l } = e;
@@ -89,13 +89,13 @@ t.d(
                                           onMouseEnter: P,
                                           onMouseLeave: L,
                                           isHovered: D,
-                                          onClick: () => s(v.i.UNKNOWN),
+                                          onClick: () => s(j.i.UNKNOWN),
                                       })
                                     : (0, i.jsx)(i.Fragment, {});
                             },
                             children: () =>
                                 (0, i.jsx)(f.GY, {
-                                    contentType: r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
+                                    contentType: a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
                                     latestVersion: G,
                                     children: (e) => {
                                         let { visibleContent: n, markAsDismissed: t } = e;
@@ -115,18 +115,18 @@ t.d(
                                                             onClick: () => {
                                                                 (K(),
                                                                     l ===
-                                                                        r.M
+                                                                        a.M
                                                                             .VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP &&
-                                                                        s(v.i.TAKE_ACTION),
-                                                                    n === r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
-                                                                        t(v.i.TAKE_ACTION));
+                                                                        s(j.i.TAKE_ACTION),
+                                                                    n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
+                                                                        t(j.i.TAKE_ACTION));
                                                             },
                                                             onMouseEnter: V,
                                                             onMouseLeave: L,
                                                         }),
                                                     }),
                                                 }),
-                                                n === r.M.ACTIVITIES_VOICE_LAUNCHER_BADGE
+                                                n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE
                                                     ? (0, i.jsx)(m.a, { top: 2, right: 2, size: 6 })
                                                     : null,
                                             ],

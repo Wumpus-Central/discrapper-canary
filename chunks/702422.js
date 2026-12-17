@@ -26,20 +26,20 @@ var i = n(477900),
     b = n(312381),
     T = n(501193),
     S = n(946356),
-    k = n(465829),
-    R = n(804329),
+    R = n(465829),
+    k = n(804329),
     L = n(317097),
     M = n(646514),
     P = n(602853),
-    O = n(654107),
-    D = n(450373),
+    D = n(654107),
+    O = n(450373),
     G = n(531685),
     U = n(486020),
     w = n(837529),
     B = n(686189),
     H = n(714719),
-    V = n(859161);
-function F(e) {
+    F = n(859161);
+function V(e) {
     let { user: t, displayProfile: n, guildId: s, bannerHeight: o, avatarSize: d, avatarInsetStart: c } = e,
         [u, m] = l.useState(!1),
         h = (0, r.bG)([G.A], () => G.A.isFocused()),
@@ -50,10 +50,10 @@ function F(e) {
         E = (0, P.r)(M.A.unsafe_rawColors.PRIMARY_800).hex(),
         v = null != n ? n.guildId : s,
         C = t.getAvatarURL(v ?? void 0, (0, a.FT)(d)),
-        _ = (0, L.LX)((0, O.Ay)(C, E, !1)),
-        j = (0, D.A)(n?.primaryColor ?? _).hex,
+        _ = (0, L.LX)((0, D.Ay)(C, E, !1)),
+        j = (0, O.A)(n?.primaryColor ?? _).hex,
         { size: N, stroke: y } = (0, a.Kj)(d),
-        b = (0, V.A)(d);
+        b = (0, F.A)(d);
     return (0, i.jsx)(H.A, {
         bannerSrc: I,
         backgroundColor: x === B.D.COMPLETE || A ? j : M.A.unsafe_rawColors.PRIMARY_800.css,
@@ -64,28 +64,28 @@ function F(e) {
         onInteractionEnd: () => m(!1),
     });
 }
-var Y = n(46653),
+var K = n(46653),
     z = n(200035),
-    K = n(603131),
-    W = n(587168),
-    J = n(193738),
-    Z = n(706482);
-function X(e) {
-    let { user: t, guildId: n } = e;
-    return t.isNonUserBot()
-        ? (0, i.jsx)(K.C, { user: t })
-        : t.bot
-          ? (0, i.jsx)(z.$, { user: t, guildId: n })
-          : (0, i.jsx)(Z.yo, { user: t, guildId: n });
-}
+    W = n(603131),
+    Y = n(587168),
+    Z = n(193738),
+    X = n(706482);
 function q(e) {
     let { user: t, guildId: n } = e;
-    return (0, r.bG)([Y.default], () => Y.default.getId() === t.id)
+    return t.isNonUserBot()
+        ? (0, i.jsx)(W.C, { user: t })
+        : t.bot
+          ? (0, i.jsx)(z.$, { user: t, guildId: n })
+          : (0, i.jsx)(X.yo, { user: t, guildId: n });
+}
+function J(e) {
+    let { user: t, guildId: n } = e;
+    return (0, r.bG)([K.default], () => K.default.getId() === t.id)
         ? null
-        : (0, i.jsxs)(W.A, {
+        : (0, i.jsxs)(Y.A, {
               children: [
-                  !t.isNonUserBot() && (0, i.jsx)(J.A, { user: t }),
-                  (0, i.jsx)(X, { user: t, guildId: n ?? void 0 }),
+                  !t.isNonUserBot() && (0, i.jsx)(Z.A, { user: t }),
+                  (0, i.jsx)(q, { user: t, guildId: n ?? void 0 }),
               ],
           });
 }
@@ -140,18 +140,18 @@ function ed(e) {
         L = null != y ? y.guildId : n,
         M = f.Ay.useName(L, a, t),
         { analyticsLocations: P } = (0, c.Ay)(d.A.USER_PROFILE_EMBED),
-        O = (0, x.pb)({ layout: "EMBED", userId: t.id, guildId: n, channelId: a, messageId: A }),
-        D = (0, m.A)(y?.profileFrame?.skuId),
+        D = (0, x.pb)({ layout: "EMBED", userId: t.id, guildId: n, channelId: a, messageId: A }),
+        O = (0, m.A)(y?.profileFrame?.skuId),
         G = y?.private === !0,
         U = (0, l.useRef)(null),
         [w, B] = (0, v.A)(),
         H = (0, s.A)(U, B),
-        { isHovering: V } = (0, g.A)(U),
-        Y = p.kt.useSetting(),
+        { isHovering: F } = (0, g.A)(U),
+        K = p.kt.useSetting(),
         z = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
-        K = y?.profileEffect?.skuId,
-        W = !Y && !z;
-    function J() {
+        W = y?.profileEffect?.skuId,
+        Y = !K && !z;
+    function Z() {
         (0, C.openUserProfileModal)({
             userId: t.id,
             guildId: n,
@@ -163,7 +163,7 @@ function ed(e) {
     return (0, i.jsx)(c.f5, {
         value: P,
         children: (0, i.jsx)(x.of, {
-            value: O,
+            value: D,
             fetchStartedAt: y?.fetchStartedAt,
             fetchEndedAt: y?.fetchEndedAt,
             isLoaded: y?.isLoaded === !0 && w,
@@ -176,11 +176,11 @@ function ed(e) {
                 headingRef: E,
                 headingText: ee.intl.formatToPlainString(ee.t["8yRya1"], { name: M }),
                 profileEffect:
-                    null != K ? (0, i.jsx)(u.A, { skuId: K, autoPlay: Y, isHovering: V, useOpacityOnHover: !W }) : null,
-                profileFrame: null != D ? (0, i.jsx)(h.A, { frame: D, fadeIn: !1 }) : null,
+                    null != W ? (0, i.jsx)(u.A, { skuId: W, autoPlay: K, isHovering: F, useOpacityOnHover: !Y }) : null,
+                profileFrame: null != O ? (0, i.jsx)(h.A, { frame: O, fadeIn: !1 }) : null,
                 children: [
                     G && (0, i.jsx)(b.A, { className: el.i9 }),
-                    (0, i.jsx)(F, {
+                    (0, i.jsx)(V, {
                         user: t,
                         displayProfile: y,
                         guildId: n,
@@ -188,7 +188,7 @@ function ed(e) {
                         avatarSize: es,
                         avatarInsetStart: 16,
                     }),
-                    (0, i.jsx)(q, { user: t, guildId: n }),
+                    (0, i.jsx)(J, { user: t, guildId: n }),
                     (0, i.jsx)(_.A, {
                         user: t,
                         displayProfile: y,
@@ -196,9 +196,9 @@ function ed(e) {
                         channelId: a,
                         avatarSize: es,
                         className: el.H,
-                        onOpenProfile: J,
+                        onOpenProfile: Z,
                     }),
-                    (0, i.jsx)(R.A, {
+                    (0, i.jsx)(k.A, {
                         user: t,
                         guildId: L ?? void 0,
                         channelId: a ?? void 0,
@@ -208,19 +208,19 @@ function ed(e) {
                         disableToolbar: !0,
                     }),
                     (0, i.jsx)(N.A, { userId: t.id, className: el.Fd }),
-                    (0, i.jsx)(k.Ay, {
+                    (0, i.jsx)(R.Ay, {
                         user: t,
                         guildId: L ?? void 0,
                         contextGuildId: n ?? void 0,
                         displayName: M,
-                        onClickName: J,
+                        onClickName: Z,
                         pronouns: y?.pronouns,
                         className: el.eF,
                         trailing: (0, i.jsx)(j.A, { displayProfile: y, themeType: ei.d.EMBED }),
                     }),
                     (0, i.jsx)(eo, { user: t, guildId: n, channelId: a }),
                     G && (0, i.jsx)(S.A.Overlay, { className: el.In, children: (0, i.jsx)(T.A, { username: M }) }),
-                    (0, i.jsx)(en, { onOpenProfile: J }),
+                    (0, i.jsx)(en, { onOpenProfile: Z }),
                 ],
             }),
         }),

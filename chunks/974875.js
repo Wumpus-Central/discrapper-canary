@@ -1,7 +1,7 @@
 var i = e(477900);
 e(582128);
-var a = e(192308),
-    l = e(579872),
+var l = e(192308),
+    a = e(579872),
     s = e(104217),
     r = e(390248),
     o = e(705833),
@@ -19,7 +19,7 @@ e.d(
                 }),
                 !o.A.canSubmitFpReport(n))
             ) {
-                (l.A.show({
+                (a.A.show({
                     title: c.intl.string(c.t["iS/eFN"]),
                     body: c.intl.string(c.t.YrjcgR),
                     confirmText: c.intl.string(c.t.BddRzS),
@@ -27,9 +27,9 @@ e.d(
                     s.A.disableFalsePositiveButton(t, n));
                 return;
             }
-            (0, a.mM)(async () => {
-                let { default: a } = await e(287002);
-                return (e) => (0, i.jsx)(a, { channelId: t, messageId: n, ...e });
+            (0, l.mM)(async () => {
+                let { default: l } = await e(287002);
+                return (e) => (0, i.jsx)(l, { channelId: t, messageId: n, ...e });
             });
         },
     },

@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(416696),
-    r = t(797394),
-    a = t(693409),
+    a = t(797394),
+    r = t(693409),
     o = t(146587);
 t.d(
     n,
@@ -23,7 +23,7 @@ t.d(
                     buttonRef: x,
                     ...f
                 } = e,
-                p = h ? a.l : a.A;
+                p = h ? r.l : r.A;
             t = A
                 ? o.intl.string(o.t.GFr0GR)
                 : u
@@ -34,7 +34,7 @@ t.d(
                     ? o.intl.string(o.t.fjBNo1)
                     : o.intl.string(o.t.uQn9B8);
             let { Component: E, events: I, play: N } = (0, s.c)(u ? "disable" : "enable"),
-                j = A ? r.ScreenDenyIcon : E;
+                v = A ? a.ScreenDenyIcon : E;
             return (
                 l.useEffect(() => () => N(), [u, N]),
                 (0, i.jsx)(p, {
@@ -42,7 +42,7 @@ t.d(
                     isTrayButton: !0,
                     label: t,
                     disabled: !c,
-                    iconComponent: j,
+                    iconComponent: v,
                     isActive: u,
                     color: (C ? (n = "premiumGradient") : u && (n = "green"), n),
                     onMouseEnter: (e) => {

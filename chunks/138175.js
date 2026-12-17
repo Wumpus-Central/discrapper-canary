@@ -1,24 +1,24 @@
 var i = n(582128),
     l = n(855986),
-    s = n(503406),
+    a = n(503406),
     r = n(212534),
-    a = n(327891);
+    o = n(327891);
 n.d(
     t,
     {},
     {
         b: function (e) {
             let { id: t, isDiscoverable: n } = e,
-                [o, d, c] = (0, l.yK)(
+                [s, c, d] = (0, l.yK)(
                     [r.A],
                     () => [r.A.getApplication(t), r.A.isInvalidApplication(t), r.A.getApplicationFetchState(t)],
                     [t],
                 );
             return (
                 i.useEffect(() => {
-                    !1 === n || d || c === r.e.FETCHED || c === r.e.FETCHING || (0, s.eP)(t);
-                }, [t, c, n, d]),
-                i.useMemo(() => (null != o ? e.mergeFromApplicationUpdate(a.Ay.createFromServer(o)) : e), [e, o])
+                    !1 === n || c || d === r.e.FETCHED || d === r.e.FETCHING || (0, a.eP)(t);
+                }, [t, d, n, c]),
+                i.useMemo(() => (null != s ? e.mergeFromApplicationUpdate(o.Ay.createFromServer(s)) : e), [e, s])
             );
         },
     },

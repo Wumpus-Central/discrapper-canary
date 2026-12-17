@@ -1,103 +1,103 @@
 var i = n(582128),
     l = n(855986),
-    s = n(735991),
+    a = n(735991),
     r = n(212613),
-    a = n(837057),
-    o = n(310419),
-    d = n(734057),
-    c = n(576705),
+    o = n(837057),
+    s = n(310419),
+    c = n(734057),
+    d = n(576705),
     u = n(309010),
     m = n(967198),
-    h = n(692848),
+    p = n(692848),
     g = n(48726),
-    p = n(354287),
-    A = n(652215),
-    f = n(488995),
-    x = n(146587);
-function I(e) {
+    A = n(354287),
+    I = n(652215),
+    h = n(488995),
+    f = n(146587);
+function y(e) {
     let { isDiscoverable: t, customInstallUrl: n, installParams: i, integrationTypesConfig: r } = e,
-        a = (0, g.A)(e),
-        o = (0, l.bG)([m.A], () => m.A.getGuildId() ?? void 0),
-        h = (0, l.bG)(
-            [d.A, c.A, u.Ay],
+        o = (0, g.A)(e),
+        s = (0, l.bG)([m.A], () => m.A.getGuildId() ?? void 0),
+        p = (0, l.bG)(
+            [c.A, d.A, u.Ay],
             () => {
-                let e = d.A.getChannel(u.Ay.getChannelId());
-                return null != e && (e.isPrivate() || c.A.can(A.xBc.SEND_MESSAGES, e));
+                let e = c.A.getChannel(u.Ay.getChannelId());
+                return null != e && (e.isPrivate() || d.A.can(I.xBc.SEND_MESSAGES, e));
             },
             [],
         ),
-        p = (0, s.V1)(e, o) && h;
+        A = (0, a.V1)(e, s) && p;
     return {
         isDiscoverable: t,
         customInstallUrl: n,
         installParams: i,
         integrationTypesConfig: r,
-        canViewApp: t || p,
-        canOpenAppLauncher: p,
-        isInstallable: a,
-        selectedGuildId: o,
+        canViewApp: t || A,
+        canOpenAppLauncher: A,
+        isInstallable: o,
+        selectedGuildId: s,
     };
 }
-function E(e, t) {
+function x(e, t) {
     let {
         canViewApp: n,
         canOpenAppLauncher: l,
-        isInstallable: s,
-        customInstallUrl: d,
-        installParams: c,
+        isInstallable: a,
+        customInstallUrl: c,
+        installParams: d,
         integrationTypesConfig: u,
         selectedGuildId: m,
-    } = I(e);
+    } = y(e);
     return i.useMemo(
         () =>
             n
                 ? () => {
                       (t?.(), l)
                           ? (0, r.hg)(e.id)
-                          : (0, a.transitionToGlobalDiscovery)({
-                                tab: f.GlobalDiscoveryTab.APPS,
+                          : (0, o.transitionToGlobalDiscovery)({
+                                tab: h.GlobalDiscoveryTab.APPS,
                                 applicationId: e.id,
-                                newSessionState: { entrypoint: { name: o.sW.APPLICATION_MESSAGE_EMBED } },
+                                newSessionState: { entrypoint: { name: s.sW.APPLICATION_MESSAGE_EMBED } },
                             });
                   }
-                : s
+                : a
                   ? () => {
                         (t?.(),
-                            (0, h.o)({
+                            (0, p.o)({
                                 applicationId: e.id,
-                                customInstallUrl: d,
-                                installParams: c,
+                                customInstallUrl: c,
+                                installParams: d,
                                 integrationTypesConfig: u,
                                 guildId: m,
                                 source: "app_message_embed",
                             }));
                     }
                   : void 0,
-        [e.id, l, n, d, c, u, s, t, m],
+        [e.id, l, n, c, d, u, a, t, m],
     );
 }
 n.d(
     t,
     {},
     {
-        F: E,
+        F: x,
         t: function (e) {
-            let { canViewApp: t, isInstallable: n } = I(e),
-                l = E(e);
+            let { canViewApp: t, isInstallable: n } = y(e),
+                l = x(e);
             return i.useMemo(
                 () =>
                     t && null != l
                         ? {
-                              label: x.intl.string(x.t.hvVgAZ),
-                              trackingArea: p.kY.VIEW,
+                              label: f.intl.string(f.t.hvVgAZ),
+                              trackingArea: A.kY.VIEW,
                               onClick() {
                                   l();
                               },
                           }
                         : n && null != l
                           ? {
-                                label: x.intl.string(x.t.NgXl3C),
-                                trackingArea: p.kY.ADD_APP,
+                                label: f.intl.string(f.t.NgXl3C),
+                                trackingArea: A.kY.ADD_APP,
                                 onClick() {
                                     l();
                                 },

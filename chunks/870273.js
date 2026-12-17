@@ -1,12 +1,12 @@
-n.d(e, { XR: () => Y, Jf: () => Q, NA: () => V, tH: () => b, VX: () => q, A9: () => x, mU: () => U });
+n.d(e, { XR: () => Q, Jf: () => b, NA: () => Y, tH: () => y, VX: () => V, A9: () => x, mU: () => q });
 var i = n(582128),
     r = n(731355),
     l = n(118751),
     u = n(855986);
 n(166352);
-var a = n(409626),
-    s = n(692969),
-    o = n(773669),
+var s = n(409626),
+    o = n(692969),
+    a = n(773669),
     c = n(287809),
     f = n(975571),
     g = n(474090),
@@ -14,49 +14,49 @@ var a = n(409626),
     d = n(477900),
     A = n(939249),
     I = n(834730),
-    E = n(73142),
-    T = n(398889),
-    C = n(590202),
-    v = n(284846),
-    S = n(500180),
-    _ = n(651892),
-    p = n(574112),
-    N = n(417404),
-    G = n(792620),
-    R = n(814793),
-    L = n(859799),
-    h = n(577090),
-    D = n(652215),
+    T = n(73142),
+    C = n(398889),
+    E = n(590202),
+    p = n(284846),
+    _ = n(500180),
+    N = n(651892),
+    S = n(574112),
+    G = n(417404),
+    R = n(792620),
+    L = n(814793),
+    v = n(859799),
+    D = n(577090),
+    O = n(652215),
     P = n(682901),
-    O = n(146587);
-function k(t, e, n) {
-    return n ? O.intl.formatToPlainString(t, e) : O.intl.format(t, e);
-}
-function w(t) {
-    let { hasRewardDuration: e, shouldShowGameProfileLink: n } = t;
-    return e ? (n ? O.t["/4XT0b"] : O.t["0hwcvM"]) : n ? O.t.tQoqXX : O.t["eb/Sna"];
-}
-function y(t) {
-    return t ? O.t.klYWbT : O.t.ziB0HF;
+    h = n(146587);
+function w(t, e, n) {
+    return n ? h.intl.formatToPlainString(t, e) : h.intl.format(t, e);
 }
 function X(t) {
-    return t ? O.t["4JS2QJ"] : O.t.AwuMRS;
+    let { hasRewardDuration: e, shouldShowGameProfileLink: n } = t;
+    return e ? (n ? h.t["/4XT0b"] : h.t["0hwcvM"]) : n ? h.t.tQoqXX : h.t["eb/Sna"];
+}
+function k(t) {
+    return t ? h.t.klYWbT : h.t.ziB0HF;
 }
 function M(t) {
-    return t ? O.t.GFdaUK : O.t.NIimTt;
+    return t ? h.t["4JS2QJ"] : h.t.AwuMRS;
 }
 function U(t) {
+    return t ? h.t.GFdaUK : h.t.NIimTt;
+}
+function q(t) {
     let { quest: e, gameProfileSource: n, withoutMarkdown: i = !1 } = t,
         r = (0, u.bG)([c.default], () => c.default.getCurrentUser()),
-        l = (0, L.I3)(e),
-        o = !1 === (0, v.U)(e).hasAlreadyLinked,
-        m = (0, G.I6)(e) ? (0, G.xc)(e) : (0, G._3)(e)?.[0],
-        C = (0, s.A)({
+        l = (0, v.I3)(e),
+        a = !1 === (0, p.U)(e).hasAlreadyLinked,
+        m = (0, R.I6)(e) ? (0, R.xc)(e) : (0, R._3)(e)?.[0],
+        E = (0, o.A)({
             applicationId: m,
-            location: h.rE.QUEST_INSTRUCTIONS,
-            source: n ?? a.GameProfileSources.QuestHome,
+            location: D.rE.QUEST_INSTRUCTIONS,
+            source: n ?? s.GameProfileSources.QuestHome,
         }),
-        S = !i;
+        _ = !i;
     return (function (t) {
         let {
                 quest: e,
@@ -65,20 +65,20 @@ function U(t) {
                 sourceQuestContent: r,
                 withoutMarkdown: l,
                 currentUser: u,
-                popoutTargetElementRef: a,
-                onGameSheetOpened: s,
-                onGameSheetClosed: o,
+                popoutTargetElementRef: s,
+                onGameSheetOpened: o,
+                onGameSheetClosed: a,
                 onGameTitleClick: c,
                 needsToConnect: m,
             } = t,
-            C = (0, g.ki)(u, P.PremiumTypes.TIER_2),
-            v = (0, N.k5)(e.config),
-            S = (0, G.g5)(e) && (0, G.xZ)(e),
-            _ = (0, R.ui)(e),
-            p = (0, N.mH)(e.config, u);
-        if ((0, G.Hi)(e))
-            return k(O.t.QamCXx, { serverName: e.config.messages.gameTitle, rewardNameWithArticle: p }, l);
-        if (_)
+            E = (0, g.ki)(u, P.PremiumTypes.TIER_2),
+            p = (0, G.k5)(e.config),
+            _ = (0, R.g5)(e) && (0, R.xZ)(e),
+            N = (0, L.ui)(e),
+            S = (0, G.mH)(e.config, u);
+        if ((0, R.Hi)(e))
+            return w(h.t.QamCXx, { serverName: e.config.messages.gameTitle, rewardNameWithArticle: S }, l);
+        if (N)
             return (function (t) {
                 let {
                         quest: e,
@@ -87,11 +87,11 @@ function U(t) {
                         withoutMarkdown: r,
                         popoutTargetElementRef: l,
                         onGameSheetOpened: u,
-                        onGameSheetClosed: a,
-                        rewardNameWithArticle: s,
+                        onGameSheetClosed: s,
+                        rewardNameWithArticle: o,
                     } = t,
-                    { targetMinutes: o, applications: c } = n;
-                if (r) return O.intl.formatToPlainString(O.t["1votF6"], { rewardNameWithArticle: s, targetMinutes: o });
+                    { targetMinutes: a, applications: c } = n;
+                if (r) return h.intl.formatToPlainString(h.t["1votF6"], { rewardNameWithArticle: o, targetMinutes: a });
                 let f = (function (t) {
                     let {
                         quest: e,
@@ -103,7 +103,7 @@ function U(t) {
                     } = t;
                     return (t) =>
                         (0, d.jsx)(
-                            E.A,
+                            T.A,
                             {
                                 quest: e,
                                 sourceQuestContent: n,
@@ -119,7 +119,7 @@ function U(t) {
                                         children: (0, d.jsx)(I.E, {
                                             variant: "body-xs/normal",
                                             color: "text-link",
-                                            className: T.s3,
+                                            className: C.s3,
                                             children: t,
                                         }),
                                     }),
@@ -132,34 +132,34 @@ function U(t) {
                     applications: c ?? [],
                     popoutTargetElementRef: l,
                     onGameSheetOpened: u,
-                    onGameSheetClosed: a,
+                    onGameSheetClosed: s,
                 });
                 return (function (t) {
                     let { quest: e, gameSheetHook: n, rewardNameWithArticle: i, targetMinutes: r } = t,
                         l = {
-                            [h.Li.PACKAGE_ACTION_ADVENTURE]: O.t.H485IA,
-                            [h.Li.PACKAGE_RPG_MMO]: O.t["3XS8Ni"],
-                            [h.Li.PACKAGE_RACING_SPORTS]: O.t["X+UCju"],
-                            [h.Li.PACKAGE_SANDBOX_CREATIVE]: O.t["6o4n1Q"],
-                            [h.Li.PACKAGE_FAMILY_FRIENDLY]: O.t.DUsNmf,
-                            [h.Li.PACKAGE_HOLIDAY_SEASON]: O.t["cWP8/Z"],
-                            [h.Li.PACKAGE_NEW_YEARS]: O.t["8+sIJz"],
+                            [D.Li.PACKAGE_ACTION_ADVENTURE]: h.t.H485IA,
+                            [D.Li.PACKAGE_RPG_MMO]: h.t["3XS8Ni"],
+                            [D.Li.PACKAGE_RACING_SPORTS]: h.t["X+UCju"],
+                            [D.Li.PACKAGE_SANDBOX_CREATIVE]: h.t["6o4n1Q"],
+                            [D.Li.PACKAGE_FAMILY_FRIENDLY]: h.t.DUsNmf,
+                            [D.Li.PACKAGE_HOLIDAY_SEASON]: h.t["cWP8/Z"],
+                            [D.Li.PACKAGE_NEW_YEARS]: h.t["8+sIJz"],
                         },
                         u = e.config.features.find((t) => t in l),
-                        a = (null != u ? l[u] : null) ?? O.t.CDeHul;
-                    return O.intl.format(a, { rewardNameWithArticle: i, targetMinutes: r, gameSheetHook: n });
-                })({ quest: e, rewardNameWithArticle: s, targetMinutes: o, gameSheetHook: f });
+                        s = (null != u ? l[u] : null) ?? h.t.CDeHul;
+                    return h.intl.format(s, { rewardNameWithArticle: i, targetMinutes: r, gameSheetHook: n });
+                })({ quest: e, rewardNameWithArticle: o, targetMinutes: a, gameSheetHook: f });
             })({
                 quest: e,
                 taskDetails: n,
                 sourceQuestContent: r,
                 withoutMarkdown: l,
-                popoutTargetElementRef: a,
-                onGameSheetOpened: s,
-                onGameSheetClosed: o,
-                rewardNameWithArticle: p,
+                popoutTargetElementRef: s,
+                onGameSheetOpened: o,
+                onGameSheetClosed: a,
+                rewardNameWithArticle: S,
             });
-        if (S)
+        if (_)
             return (function (t) {
                 let {
                         quest: e,
@@ -168,38 +168,38 @@ function U(t) {
                         hasNitro: r,
                         collectibleRewardDuration: l,
                         onGameTitleClick: u,
-                        rewardNameWithArticle: a,
+                        rewardNameWithArticle: s,
                     } = t,
-                    { targetMinutes: s } = n,
-                    o = e.config.messages.gameTitle,
-                    c = (0, N.JX)(e.config),
-                    f = (0, N.Y7)(e.config),
-                    g = e.config.features.includes(h.Li.NON_GAMING_PLAY_QUEST),
+                    { targetMinutes: o } = n,
+                    a = e.config.messages.gameTitle,
+                    c = (0, G.JX)(e.config),
+                    f = (0, G.Y7)(e.config),
+                    g = e.config.features.includes(D.Li.NON_GAMING_PLAY_QUEST),
                     m = null != u;
-                return k(
+                return w(
                     r && c
                         ? f
                             ? g
                                 ? null != l
-                                    ? O.t.u5QXpw
-                                    : O.t.ztXW8V
-                                : w({ hasRewardDuration: null != l, shouldShowGameProfileLink: m })
+                                    ? h.t.u5QXpw
+                                    : h.t.ztXW8V
+                                : X({ hasRewardDuration: null != l, shouldShowGameProfileLink: m })
                             : g
-                              ? O.t["1AcTqm"]
-                              : y(m)
+                              ? h.t["1AcTqm"]
+                              : k(m)
                         : c || null != l
                           ? g
-                              ? O.t.enQ3jU
-                              : X(m)
+                              ? h.t.enQ3jU
+                              : M(m)
                           : g
-                            ? O.t["e+K3xJ"]
-                            : M(m),
+                            ? h.t["e+K3xJ"]
+                            : U(m),
                     {
-                        gameTitle: o,
-                        streamingDurationRequirement: s,
-                        rewardNameWithArticle: a,
+                        gameTitle: a,
+                        streamingDurationRequirement: o,
+                        rewardNameWithArticle: s,
                         duration: l,
-                        targetMinutes: s,
+                        targetMinutes: o,
                         onGameTitleClick: u,
                     },
                     i,
@@ -208,12 +208,12 @@ function U(t) {
                 quest: e,
                 taskDetails: n,
                 withoutMarkdown: l,
-                hasNitro: C,
-                collectibleRewardDuration: v,
+                hasNitro: E,
+                collectibleRewardDuration: p,
                 onGameTitleClick: c,
-                rewardNameWithArticle: p,
+                rewardNameWithArticle: S,
             });
-        if ((0, G.g5)(e))
+        if ((0, R.g5)(e))
             return (function (t) {
                 let {
                         quest: e,
@@ -222,27 +222,27 @@ function U(t) {
                         hasNitro: r,
                         collectibleRewardDuration: l,
                         onGameTitleClick: u,
-                        rewardNameWithArticle: a,
+                        rewardNameWithArticle: s,
                     } = t,
-                    { targetMinutes: s } = n,
-                    o = e.config.messages.gameTitle,
-                    c = (0, N.JX)(e.config),
-                    f = (0, N.Y7)(e.config),
+                    { targetMinutes: o } = n,
+                    a = e.config.messages.gameTitle,
+                    c = (0, G.JX)(e.config),
+                    f = (0, G.Y7)(e.config),
                     g = null != u;
-                return k(
+                return w(
                     r && c
                         ? f
-                            ? w({ hasRewardDuration: null != l, shouldShowGameProfileLink: g })
-                            : y(g)
+                            ? X({ hasRewardDuration: null != l, shouldShowGameProfileLink: g })
+                            : k(g)
                         : c || null != l
-                          ? X(g)
-                          : M(g),
+                          ? M(g)
+                          : U(g),
                     {
-                        gameTitle: o,
-                        targetMinutes: s,
-                        rewardNameWithArticle: a,
+                        gameTitle: a,
+                        targetMinutes: o,
+                        rewardNameWithArticle: s,
                         duration: l,
-                        streamingDurationRequirement: s,
+                        streamingDurationRequirement: o,
                         onGameTitleClick: u,
                     },
                     i,
@@ -251,12 +251,12 @@ function U(t) {
                 quest: e,
                 taskDetails: n,
                 withoutMarkdown: l,
-                hasNitro: C,
-                collectibleRewardDuration: v,
+                hasNitro: E,
+                collectibleRewardDuration: p,
                 onGameTitleClick: c,
-                rewardNameWithArticle: p,
+                rewardNameWithArticle: S,
             });
-        if ((0, G.xZ)(e))
+        if ((0, R.xZ)(e))
             return (function (t) {
                 let e,
                     {
@@ -265,43 +265,43 @@ function U(t) {
                         withoutMarkdown: r,
                         hasNitro: l,
                         collectibleRewardDuration: u,
-                        onGameTitleClick: a,
-                        rewardNameWithArticle: s,
+                        onGameTitleClick: s,
+                        rewardNameWithArticle: o,
                     } = t,
-                    { targetMinutes: o } = i,
+                    { targetMinutes: a } = i,
                     c = n.config.messages.gameTitle,
-                    f = (0, N.JX)(n.config),
-                    g = (0, N.Y7)(n.config),
-                    m = n.config.features.includes(h.Li.NON_GAMING_PLAY_QUEST),
-                    d = null != a;
-                return k(
+                    f = (0, G.JX)(n.config),
+                    g = (0, G.Y7)(n.config),
+                    m = n.config.features.includes(D.Li.NON_GAMING_PLAY_QUEST),
+                    d = null != s;
+                return w(
                     (e =
                         l && f
                             ? g
                                 ? m
                                     ? null != u
-                                        ? O.t.u5QXpw
-                                        : O.t.ztXW8V
-                                    : w({ hasRewardDuration: null != u, shouldShowGameProfileLink: d })
+                                        ? h.t.u5QXpw
+                                        : h.t.ztXW8V
+                                    : X({ hasRewardDuration: null != u, shouldShowGameProfileLink: d })
                                 : m
-                                  ? O.t["1AcTqm"]
-                                  : y(d)
+                                  ? h.t["1AcTqm"]
+                                  : k(d)
                             : f || null != u
                               ? m
-                                  ? O.t.enQ3jU
-                                  : X(d)
+                                  ? h.t.enQ3jU
+                                  : M(d)
                               : m
-                                ? O.t["03VJqu"]
+                                ? h.t["03VJqu"]
                                 : d
-                                  ? O.t.NrD2h8
-                                  : O.t.FZL5Q5),
+                                  ? h.t.NrD2h8
+                                  : h.t.FZL5Q5),
                     {
                         gameTitle: c,
-                        streamingDurationRequirement: o,
-                        rewardNameWithArticle: s,
+                        streamingDurationRequirement: a,
+                        rewardNameWithArticle: o,
                         duration: u,
-                        questReward: s,
-                        onGameTitleClick: a,
+                        questReward: o,
+                        onGameTitleClick: s,
                     },
                     r,
                 );
@@ -309,23 +309,23 @@ function U(t) {
                 quest: e,
                 taskDetails: n,
                 withoutMarkdown: l,
-                hasNitro: C,
-                collectibleRewardDuration: v,
+                hasNitro: E,
+                collectibleRewardDuration: p,
                 onGameTitleClick: c,
-                rewardNameWithArticle: p,
+                rewardNameWithArticle: S,
             });
-        if ((0, N.kr)({ quest: e }))
+        if ((0, G.kr)({ quest: e }))
             return (function (t) {
                 let { quest: e, taskDetails: n, withoutMarkdown: i, onGameTitleClick: r } = t,
                     { targetMinutes: l } = n,
                     u = e.config.messages.gameTitle;
-                return k(
-                    null != r ? O.t.HHVg4i : O.t["a/ia7F"],
+                return w(
+                    null != r ? h.t.HHVg4i : h.t["a/ia7F"],
                     { gameTitle: u, streamingDurationRequirement: l, onGameTitleClick: r },
                     i,
                 );
             })({ quest: e, taskDetails: n, withoutMarkdown: l, onGameTitleClick: c });
-        else if ((0, G.vv)(e))
+        else if ((0, R.vv)(e))
             return (function (t) {
                 let {
                         quest: e,
@@ -334,47 +334,47 @@ function U(t) {
                         withoutMarkdown: r,
                         rewardNameWithArticle: l,
                     } = t,
-                    u = (0, G.Xi)(e.config),
-                    a = u?.messages.videoTitle ?? "video",
-                    s = (0, N.JX)(e.config),
-                    o = (0, N.Y7)(e.config);
-                return k(
-                    s && i
-                        ? o
+                    u = (0, R.Xi)(e.config),
+                    s = u?.messages.videoTitle ?? "video",
+                    o = (0, G.JX)(e.config),
+                    a = (0, G.Y7)(e.config);
+                return w(
+                    o && i
+                        ? a
                             ? null != n
-                                ? O.t.tXwfJT
-                                : O.t["xqX+r5"]
-                            : O.t["vs/xBu"]
-                        : s || null != n
-                          ? O.t["W/HkLO"]
-                          : e.id === h.Fw
-                            ? O.t.Rsd5bL
-                            : O.t["g+InPC"],
-                    { videoTitle: a, rewardNameWithArticle: l, duration: n },
+                                ? h.t.tXwfJT
+                                : h.t["xqX+r5"]
+                            : h.t["vs/xBu"]
+                        : o || null != n
+                          ? h.t["W/HkLO"]
+                          : e.id === D.Fw
+                            ? h.t.Rsd5bL
+                            : h.t["g+InPC"],
+                    { videoTitle: s, rewardNameWithArticle: l, duration: n },
                     r,
                 );
-            })({ quest: e, collectibleRewardDuration: v, hasNitro: C, withoutMarkdown: l, rewardNameWithArticle: p });
-        else if ((0, G.vl)(e))
+            })({ quest: e, collectibleRewardDuration: p, hasNitro: E, withoutMarkdown: l, rewardNameWithArticle: S });
+        else if ((0, R.vl)(e))
             return (function (t) {
                 let { quest: e, taskDetails: n, withoutMarkdown: i, rewardNameWithArticle: r } = t,
                     l = n.targetMinutes;
-                return (0, R._e)(e)
-                    ? k(O.t.VYwSSu, { streamingDurationRequirement: l, questReward: r }, i)
-                    : e.config.features.includes(h.Li.CLOUD_GAMING_ACTIVITY) &&
-                        e.config.features.includes(h.Li.CLOUD_GAMING_PROVIDER_NVIDIA)
-                      ? k(
-                            O.t["0NNM3l"],
+                return (0, L._e)(e)
+                    ? w(h.t.VYwSSu, { streamingDurationRequirement: l, questReward: r }, i)
+                    : e.config.features.includes(D.Li.CLOUD_GAMING_ACTIVITY) &&
+                        e.config.features.includes(D.Li.CLOUD_GAMING_PROVIDER_NVIDIA)
+                      ? w(
+                            h.t["0NNM3l"],
                             {
                                 activityName: e.config.messages.gameTitle,
                                 providerName: "NVIDIA GeForce NOW",
-                                providerLink: f.A.getArticleURL(D.MVz.NVIDIA_GEFORCE_CLOUD_GAMING_QUEST),
+                                providerLink: f.A.getArticleURL(O.MVz.NVIDIA_GEFORCE_CLOUD_GAMING_QUEST),
                                 streamingDurationRequirement: l,
                                 questReward: r,
                             },
                             i,
                         )
-                      : k(
-                            O.t.UuzHh8,
+                      : w(
+                            h.t.UuzHh8,
                             {
                                 activityName: e.config.messages.gameTitle,
                                 streamingDurationRequirement: l,
@@ -382,8 +382,8 @@ function U(t) {
                             },
                             i,
                         );
-            })({ quest: e, taskDetails: n, withoutMarkdown: l, rewardNameWithArticle: p });
-        else if ((0, G.I6)(e) && null != i)
+            })({ quest: e, taskDetails: n, withoutMarkdown: l, rewardNameWithArticle: S });
+        else if ((0, R.I6)(e) && null != i)
             return (function (t) {
                 let {
                         quest: e,
@@ -392,52 +392,52 @@ function U(t) {
                         hasNitro: r,
                         collectibleRewardDuration: l,
                         onGameTitleClick: u,
-                        rewardNameWithArticle: a,
-                        needsToConnect: s,
+                        rewardNameWithArticle: s,
+                        needsToConnect: o,
                     } = t,
-                    o = e.config.messages.gameTitle,
-                    c = (0, N.JX)(e.config),
-                    f = (0, N.Y7)(e.config),
+                    a = e.config.messages.gameTitle,
+                    c = (0, G.JX)(e.config),
+                    f = (0, G.Y7)(e.config),
                     g = null != u;
-                return k(
-                    s
+                return w(
+                    o
                         ? g
-                            ? O.t["0SLl/G"]
-                            : O.t.BlfaHK
+                            ? h.t["0SLl/G"]
+                            : h.t.BlfaHK
                         : r && c
                           ? f
                               ? null != l
                                   ? g
-                                      ? O.t.uLVYG5
-                                      : O.t.NdXW5c
+                                      ? h.t.uLVYG5
+                                      : h.t.NdXW5c
                                   : g
-                                    ? O.t["2Ctf1d"]
-                                    : O.t["8066TK"]
+                                    ? h.t["2Ctf1d"]
+                                    : h.t["8066TK"]
                               : null != l
                                 ? g
-                                    ? O.t.yMEn77
-                                    : O.t["6FOKAX"]
+                                    ? h.t.yMEn77
+                                    : h.t["6FOKAX"]
                                 : g
-                                  ? O.t.bxN0nx
-                                  : O.t.thO6iA
+                                  ? h.t.bxN0nx
+                                  : h.t.thO6iA
                           : c || null != l
                             ? g
-                                ? O.t.ojhBxZ
-                                : O.t["IACEB/"]
+                                ? h.t.ojhBxZ
+                                : h.t["IACEB/"]
                             : g
-                              ? O.t.bxN0nx
-                              : O.t.thO6iA,
-                    { gameTitle: o, objective: n.description, duration: l, questReward: a, onGameTitleClick: u },
+                              ? h.t.bxN0nx
+                              : h.t.thO6iA,
+                    { gameTitle: a, objective: n.description, duration: l, questReward: s, onGameTitleClick: u },
                     i,
                 );
             })({
                 quest: e,
                 thirdPartyTaskDetails: i,
                 withoutMarkdown: l,
-                hasNitro: C,
-                collectibleRewardDuration: v,
+                hasNitro: E,
+                collectibleRewardDuration: p,
                 onGameTitleClick: c,
-                rewardNameWithArticle: p,
+                rewardNameWithArticle: S,
                 needsToConnect: m,
             });
         return null != i
@@ -450,38 +450,38 @@ function U(t) {
                           hasNitro: r,
                           collectibleRewardDuration: l,
                           onGameTitleClick: u,
-                          rewardNameWithArticle: a,
+                          rewardNameWithArticle: s,
                       } = t,
-                      { targetMinutes: s } = n,
-                      o = e.config.messages.gameTitle,
-                      c = (0, N.JX)(e.config),
-                      f = (0, N.Y7)(e.config),
+                      { targetMinutes: o } = n,
+                      a = e.config.messages.gameTitle,
+                      c = (0, G.JX)(e.config),
+                      f = (0, G.Y7)(e.config),
                       g = null != u;
-                  return k(
+                  return w(
                       r && c
                           ? f
                               ? null != l
                                   ? g
-                                      ? O.t["3RwRv8"]
-                                      : O.t.TmKqHw
+                                      ? h.t["3RwRv8"]
+                                      : h.t.TmKqHw
                                   : g
-                                    ? O.t.l9yxDa
-                                    : O.t["X8Yt/1"]
+                                    ? h.t.l9yxDa
+                                    : h.t["X8Yt/1"]
                               : g
-                                ? O.t.eEuma3
-                                : O.t.smG9ql
+                                ? h.t.eEuma3
+                                : h.t.smG9ql
                           : c || null != l
                             ? g
-                                ? O.t.Cko4a4
-                                : O.t.BLyDvO
+                                ? h.t.Cko4a4
+                                : h.t.BLyDvO
                             : g
-                              ? O.t.ER9rII
-                              : O.t["hkJ+Gs"],
+                              ? h.t.ER9rII
+                              : h.t["hkJ+Gs"],
                       {
-                          gameTitle: o,
-                          streamingDurationRequirement: s,
+                          gameTitle: a,
+                          streamingDurationRequirement: o,
                           duration: l,
-                          questReward: a,
+                          questReward: s,
                           onGameTitleClick: u,
                       },
                       i,
@@ -490,23 +490,23 @@ function U(t) {
                   quest: e,
                   taskDetails: n,
                   withoutMarkdown: l,
-                  hasNitro: C,
-                  collectibleRewardDuration: v,
+                  hasNitro: E,
+                  collectibleRewardDuration: p,
                   onGameTitleClick: c,
-                  rewardNameWithArticle: p,
+                  rewardNameWithArticle: S,
               });
     })({
         ...t,
         currentUser: r,
         withoutMarkdown: i,
         thirdPartyTaskDetails: l ?? void 0,
-        onGameTitleClick: S ? C : void 0,
-        needsToConnect: o,
+        onGameTitleClick: _ ? E : void 0,
+        needsToConnect: a,
     });
 }
 function x(t, e, n, i, r) {
-    let l = (0, L.fc)(t),
-        u = U({
+    let l = (0, v.fc)(t),
+        u = q({
             quest: t,
             taskDetails: l,
             location: n,
@@ -514,149 +514,149 @@ function x(t, e, n, i, r) {
             popoutTargetElementRef: r,
             gameProfileSource: i,
         }),
-        a = t.userStatus?.claimedAt != null,
-        s = (0, L.S5)(t.userStatus?.claimedAt);
-    return a ? O.intl.formatToPlainString(O.t.lOVr0O, { claimDate: s }) : u;
+        s = t.userStatus?.claimedAt != null,
+        o = (0, v.S5)(t.userStatus?.claimedAt);
+    return s ? h.intl.formatToPlainString(h.t.lOVr0O, { claimDate: o }) : u;
 }
-function b(t) {
+function y(t) {
     let {
             quest: e,
             isExpanded: n,
             sourceQuestContent: i,
             activeScreen: r,
             popoutTargetElementRef: l,
-            onGameSheetOpened: s,
-            onGameSheetClosed: o,
+            onGameSheetOpened: o,
+            onGameSheetClosed: a,
             hasAlreadyLinked: f,
             onClickGameTitle: g,
         } = t,
         m = e.config.rewardsConfig.rewardsExpireAt,
-        d = (0, L.S5)(m),
-        A = (0, L.fc)(e),
-        I = (0, L.I3)(e);
+        d = (0, v.S5)(m),
+        A = (0, v.fc)(e),
+        I = (0, v.I3)(e);
     (0, u.bG)([c.default], () => c.default.getCurrentUser());
-    let E = e.userStatus?.completedAt != null;
+    let T = e.userStatus?.completedAt != null;
     (e.userStatus?.enrolledAt, A.percentComplete);
-    let T = (0, L.Vn)(e),
-        C = U({
+    let C = (0, v.Vn)(e),
+        E = q({
             quest: e,
-            location: h.rE.QUESTS_BAR,
+            location: D.rE.QUESTS_BAR,
             taskDetails: A,
             sourceQuestContent: i,
             popoutTargetElementRef: l,
-            onGameSheetOpened: s,
-            onGameSheetClosed: o,
-            gameProfileSource: a.GameProfileSources.QuestBar,
+            onGameSheetOpened: o,
+            onGameSheetClosed: a,
+            gameProfileSource: s.GameProfileSources.QuestBar,
         }),
-        v = null != I ? I.percentComplete : A.percentComplete;
-    if (E) return O.intl.formatToPlainString(O.t.APddvF, { expirationDate: d });
-    if ((0, G.I6)(e) && !1 === f) return O.intl.string(O.t.mAdqf7);
+        p = null != I ? I.percentComplete : A.percentComplete;
+    if (T) return h.intl.formatToPlainString(h.t.APddvF, { expirationDate: d });
+    if ((0, R.I6)(e) && !1 === f) return h.intl.string(h.t.mAdqf7);
     if (n) {
-        if ((0, G.I6)(e) && !0 === f) {
+        if ((0, R.I6)(e) && !0 === f) {
             let t = e.config.messages.gameTitle;
             return null != g
-                ? O.intl.format(O.t.X8hBDz, { gameTitle: t, onClickGameTitle: g })
-                : O.intl.format(O.t.u3mdpP, { gameTitle: t });
+                ? h.intl.format(h.t.X8hBDz, { gameTitle: t, onClickGameTitle: g })
+                : h.intl.format(h.t.u3mdpP, { gameTitle: t });
         }
-        return C;
+        return E;
     }
-    return (0, G.vv)(e)
-        ? O.intl.string(O.t["o+e9yh"])
-        : v > 0
-          ? (0, G.I6)(e) && !0 === f
-              ? O.intl.string(O.t.JkyCIO)
-              : T
-                ? (0, _.YT)({ quest: e, taskDetails: A, thirdPartyTaskDetails: I ?? void 0 })
-                : O.intl.string(O.t.mOrpXG)
-          : O.intl.string(O.t.S6UUc5);
+    return (0, R.vv)(e)
+        ? h.intl.string(h.t["o+e9yh"])
+        : p > 0
+          ? (0, R.I6)(e) && !0 === f
+              ? h.intl.string(h.t.JkyCIO)
+              : C
+                ? (0, N.YT)({ quest: e, taskDetails: A, thirdPartyTaskDetails: I ?? void 0 })
+                : h.intl.string(h.t.mOrpXG)
+          : h.intl.string(h.t.S6UUc5);
 }
-function q(t, e) {
-    let n = (0, u.bG)([o.default], () => o.default.locale),
-        i = (0, L.fc)(t),
-        [r] = (0, L.Qo)(t, i),
-        a = (0, L.I3)(t),
-        s = t.userStatus?.completedAt != null,
-        c = null != a ? a.percentComplete : i.percentComplete;
-    if (s) return O.intl.string(O.t["ij5E/5"]);
-    if ((0, G.I6)(t) && !1 === e) return O.intl.string(O.t.s9r2a1);
-    if ((0, G.I6)(t) && !0 === e && 0 === c) return O.intl.string(O.t["2+opCy"]);
+function V(t, e) {
+    let n = (0, u.bG)([a.default], () => a.default.locale),
+        i = (0, v.fc)(t),
+        [r] = (0, v.Qo)(t, i),
+        s = (0, v.I3)(t),
+        o = t.userStatus?.completedAt != null,
+        c = null != s ? s.percentComplete : i.percentComplete;
+    if (o) return h.intl.string(h.t["ij5E/5"]);
+    if ((0, R.I6)(t) && !1 === e) return h.intl.string(h.t.s9r2a1);
+    if ((0, R.I6)(t) && !0 === e && 0 === c) return h.intl.string(h.t["2+opCy"]);
     if (t.userStatus?.enrolledAt != null && c > 0) {
         let t = (0, l.l9)(n, c, { roundingMode: "floor" });
-        return O.intl.formatToPlainString(O.t.lVZaXD, { percent: t });
+        return h.intl.formatToPlainString(h.t.lVZaXD, { percent: t });
     }
     return r === m.X0.SELECT
-        ? O.intl.string(O.t.EMrUHQ)
-        : (0, G.g5)(t)
-          ? O.intl.string(O.t.mOrpXG)
-          : O.intl.string(O.t["7e5k7L"]);
+        ? h.intl.string(h.t.EMrUHQ)
+        : (0, R.g5)(t)
+          ? h.intl.string(h.t.mOrpXG)
+          : h.intl.string(h.t["7e5k7L"]);
 }
-function V(t) {
+function Y(t) {
     let { quest: e, application: n, shortText: r = !1 } = t,
         l = i.useMemo(
             () =>
                 (function (t) {
-                    return (0, G.g5)(t) || (0, G.vl)(t)
+                    return (0, R.g5)(t) || (0, R.vl)(t)
                         ? 0
-                        : (0, G.fE)({ quest: t })
+                        : (0, R.fE)({ quest: t })
                           ? 1
-                          : (0, G.IO)(t)
+                          : (0, R.IO)(t)
                             ? 2
-                            : 3 * !!(0, G.Cr)(t);
+                            : 3 * !!(0, R.Cr)(t);
                 })(e),
             [e],
         ),
-        u = (0, L.fc)(e);
-    if ((0, G.Hi)(e)) return O.intl.string(O.t.bnuYkB);
+        u = (0, v.fc)(e);
+    if ((0, R.Hi)(e)) return h.intl.string(h.t.bnuYkB);
     switch (l) {
         case 0:
-            if (e.config.features.includes(h.Li.CLOUD_GAMING_ACTIVITY)) return O.intl.string(O.t["+qoymD"]);
-            if ((0, R.vA)(e)) return O.intl.string(r ? O.t.E4kW5O : O.t["Ie9++s"]);
-            return O.intl.string(O.t.l7E81v);
+            if (e.config.features.includes(D.Li.CLOUD_GAMING_ACTIVITY)) return h.intl.string(h.t["+qoymD"]);
+            if ((0, L.vA)(e)) return h.intl.string(r ? h.t.E4kW5O : h.t["Ie9++s"]);
+            return h.intl.string(h.t.l7E81v);
         case 1:
-            return O.intl.string(O.t.l7E81v);
+            return h.intl.string(h.t.l7E81v);
         case 2:
-            return (0, S.WM)(u);
+            return (0, _.WM)(u);
         case 3:
-            return (0, R.vA)(e) && 1 ? O.intl.string(r ? O.t.CkUzLd : O.t["hRIVy+"]) : O.intl.string(O.t.l7E81v);
+            return (0, L.vA)(e) && 1 ? h.intl.string(r ? h.t.CkUzLd : h.t["hRIVy+"]) : h.intl.string(h.t.l7E81v);
     }
 }
-function Y(t) {
-    let { quest: e, rewardCode: n } = t,
-        i = (0, N.kr)({ quest: e }),
-        r = n?.platform ?? m.pY.CROSS_PLATFORM,
-        l = i ? (0, N.cg)({ quest: e, idx: n?.tier ?? e.userStatus?.claimedTier }) : null,
-        u = (0, _.xv)(e.config),
-        a = l?.messages?.redemptionInstructionsByPlatform ?? u.messages.redemptionInstructionsByPlatform;
-    return null != r ? a[r] : void 0;
-}
 function Q(t) {
-    let { quest: e, questContent: n, preCtaClick: l, getImpressionId: u, sourceQuestContent: a } = t,
-        s = i.useMemo(() => {
+    let { quest: e, rewardCode: n } = t,
+        i = (0, G.kr)({ quest: e }),
+        r = n?.platform ?? m.pY.CROSS_PLATFORM,
+        l = i ? (0, G.cg)({ quest: e, idx: n?.tier ?? e.userStatus?.claimedTier }) : null,
+        u = (0, N.xv)(e.config),
+        s = l?.messages?.redemptionInstructionsByPlatform ?? u.messages.redemptionInstructionsByPlatform;
+    return null != r ? s[r] : void 0;
+}
+function b(t) {
+    let { quest: e, questContent: n, preCtaClick: l, getImpressionId: u, sourceQuestContent: s } = t,
+        o = i.useMemo(() => {
             let t = e.config.ctaConfig?.subtitle;
             return null != t
                 ? t
-                : (0, G.I6)(e)
+                : (0, R.I6)(e)
                   ? e.config.taskConfigV2.tasks.ACHIEVEMENT_IN_GAME.messages.taskTitle
-                  : (0, R.pv)(e.config) !== r.Z.GAMEPLAY ||
-                      e.config.features.includes(h.Li.NON_GAMING_PLAY_QUEST) ||
-                      (0, R.ui)(e)
-                    ? O.intl.string(O.t.y8Xf3k)
-                    : O.intl.string(O.t["wirwN+"]);
+                  : (0, L.pv)(e.config) !== r.Z.GAMEPLAY ||
+                      e.config.features.includes(D.Li.NON_GAMING_PLAY_QUEST) ||
+                      (0, L.ui)(e)
+                    ? h.intl.string(h.t.y8Xf3k)
+                    : h.intl.string(h.t["wirwN+"]);
         }, [e]);
     return {
-        ctaText: (0, _.wr)(e),
+        ctaText: (0, N.wr)(e),
         ctaVariant: "secondary",
         onClickCta: async function () {
             (await l?.(),
-                (0, p.pu)(e, {
+                (0, S.pu)(e, {
                     content: n,
-                    ctaContent: C.Cy.OPEN_GAME_LINK,
+                    ctaContent: E.Cy.OPEN_GAME_LINK,
                     impressionId: u?.(),
-                    sourceQuestContent: a,
+                    sourceQuestContent: s,
                 }));
         },
         title: e.config.messages.gameTitle,
-        subtitle: s,
+        subtitle: o,
         ctaIconPosition: "end",
     };
 }

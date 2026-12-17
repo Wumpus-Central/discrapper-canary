@@ -1,6 +1,6 @@
 r(41797);
 var n,
-    s =
+    a =
         (((n = {}).CLIENT = "client"),
         (n.API = "api"),
         (n.APPLICATION_ROUTER = "application_router"),
@@ -15,7 +15,7 @@ r.d(
     t,
     {},
     {
-        C: s,
+        C: a,
         s: {
             categories: [
                 { id: "client", label: "Discord client" },

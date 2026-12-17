@@ -1,8 +1,8 @@
 var i = n(310784),
-    o = n.n(i),
-    l = n(325335),
+    l = n.n(i),
+    a = n(325335),
     r = n(998304),
-    a = n(673375);
+    o = n(673375);
 let s = "#ffffff",
     c = "#36393e";
 n.d(
@@ -13,62 +13,62 @@ n.d(
             if (null == e || e.length < 1) return null;
             let i = (function (e) {
                     let { colors: t, saturationFactor: n = 1, shouldProcessMobileColors: i = !1 } = e,
-                        u = (function (e) {
+                        d = (function (e) {
                             let { colors: t, saturationFactor: n = 1 } = e;
                             if (null == t || t.length < 1) return null;
                             let i = (0, r.h6)(t),
-                                a = l.A.parseString(i);
-                            if (null == a) return null;
-                            let u = (0, r.IB)(a.red, a.blue, a.green),
-                                d =
+                                o = a.A.parseString(i);
+                            if (null == o) return null;
+                            let d = (0, r.IB)(o.red, o.blue, o.green),
+                                u =
                                     (0, r.lZ)({
-                                        foreground: o()((0, r.fE)(a, 0.6, !0).toHexString()),
-                                        background: o()(s),
+                                        foreground: l()((0, r.fE)(o, 0.6, !0).toHexString()),
+                                        background: l()(s),
                                         ratio: 3,
                                         saturationFactor: n,
-                                    }) ?? a,
+                                    }) ?? o,
                                 m =
                                     (0, r.lZ)({
-                                        foreground: o()((0, r.fE)(a, 0.6, !1).toHexString()),
-                                        background: o()(c),
+                                        foreground: l()((0, r.fE)(o, 0.6, !1).toHexString()),
+                                        background: l()(c),
                                         ratio: 5,
                                         saturationFactor: n,
-                                    }) ?? a,
-                                g = (0, r.lZ)({
-                                    foreground: o()(i),
-                                    background: o()(s),
+                                    }) ?? o,
+                                p = (0, r.lZ)({
+                                    foreground: l()(i),
+                                    background: l()(s),
                                     ratio: 7,
                                     saturationFactor: n,
                                 }),
-                                f = (0, r.lZ)({
-                                    foreground: o()(i),
-                                    background: o()(c),
+                                g = (0, r.lZ)({
+                                    foreground: l()(i),
+                                    background: l()(c),
                                     ratio: 7,
                                     saturationFactor: n,
                                 });
                             return {
                                 LIGHT: {
-                                    accentColor: g?.hex(),
-                                    backgroundColor: (0, r.WN)({ colorRGB: d, saturationFactor: n }),
-                                    highlightColor: a?.toHexString(),
-                                    opacity: u?.saturation < 0.1 ? 0.35 : 0.1,
+                                    accentColor: p?.hex(),
+                                    backgroundColor: (0, r.WN)({ colorRGB: u, saturationFactor: n }),
+                                    highlightColor: o?.toHexString(),
+                                    opacity: d?.saturation < 0.1 ? 0.35 : 0.1,
                                 },
                                 DARK: {
-                                    accentColor: f?.hex(),
+                                    accentColor: g?.hex(),
                                     backgroundColor: (0, r.WN)({ colorRGB: m, saturationFactor: n }),
-                                    highlightColor: a?.toHexString(),
-                                    opacity: u?.saturation < 0.1 ? 0.5 : 0.2,
+                                    highlightColor: o?.toHexString(),
+                                    opacity: d?.saturation < 0.1 ? 0.5 : 0.2,
                                 },
                             };
                         })({ colors: t, saturationFactor: n });
-                    return a.A.applyPlatformToThemedEmojiColorPalette({ palette: u, shouldProcessMobileColors: i });
+                    return o.A.applyPlatformToThemedEmojiColorPalette({ palette: d, shouldProcessMobileColors: i });
                 })({ colors: e, saturationFactor: t }),
-                u = n ? i?.DARK : i?.LIGHT;
+                d = n ? i?.DARK : i?.LIGHT;
             return {
-                backgroundColor: u?.backgroundColor,
-                accentColor: u?.accentColor,
-                highlightColor: u?.highlightColor,
-                opacity: u?.opacity ?? 0.15,
+                backgroundColor: d?.backgroundColor,
+                accentColor: d?.accentColor,
+                highlightColor: d?.highlightColor,
+                opacity: d?.opacity ?? 0.15,
             };
         },
     },

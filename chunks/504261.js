@@ -1,20 +1,20 @@
-var s = t(582128);
-t.d(
-    n,
+var t = n(582128);
+n.d(
+    s,
     {},
     {
         A: function (e) {
-            let [n, t] = s.useState(!1);
+            let [s, n] = t.useState(!1);
             return {
-                isFocused: n,
-                handleFocus: s.useCallback(
-                    (n) => {
-                        (e(n), t(!0));
+                isFocused: s,
+                handleFocus: t.useCallback(
+                    (s) => {
+                        (e(s), n(!0));
                     },
-                    [e, t],
+                    [e, n],
                 ),
                 handleBlur: function () {
-                    t(!1);
+                    n(!1);
                 },
             };
         },

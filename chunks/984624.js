@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(855986),
-    r = t(265872),
-    a = t(165862),
+    a = t(265872),
+    r = t(165862),
     o = t(477782),
     c = t(285796),
     u = t(267102),
@@ -24,23 +24,23 @@ t.d(
                 E = (0, u.Us)(),
                 I = (0, f.Qs)(n),
                 N = (0, s.bG)([m.A], () => m.A.getChannel(n), [n]),
-                { canManageGuildEvent: j } = (0, d.nr)(N),
-                v = j(I),
+                { canManageGuildEvent: v } = (0, d.nr)(N),
+                j = v(I),
                 _ = l.useRef(null);
             if (null == I) return null;
-            function T() {
+            function S() {
                 null != N && (0, x.A)(N) ? (0, g.Py)(N, E) : t();
             }
-            function S() {
+            function T() {
                 null != I && C.default.endEvent(I.id, I.guild_id);
             }
-            return v
-                ? (0, i.jsx)(r.Y, {
+            return j
+                ? (0, i.jsx)(a.Y, {
                       targetElementRef: _,
                       renderPopout: (e) => {
                           let { closePopout: n } = e;
                           return (0, i.jsx)(A.A, {
-                              children: (0, i.jsx)(a.W, {
+                              children: (0, i.jsx)(r.W, {
                                   "data-menu-migrated": !0,
                                   navId: "exit-options",
                                   onSelect: () => {},
@@ -49,7 +49,7 @@ t.d(
                                   children: (0, i.jsx)(o.Dr, {
                                       id: "end-voice-event",
                                       color: "danger",
-                                      action: S,
+                                      action: T,
                                       label: p.intl.string(p.t.qaYzPA),
                                       leadingAccessory: { type: "icon", icon: c.CircleXIcon },
                                       icon: c.CircleXIcon,
@@ -59,13 +59,13 @@ t.d(
                       },
                       align: "center",
                       position: "top",
-                      animation: r.Y.Animation.FADE,
+                      animation: a.Y.Animation.FADE,
                       children: (e) => {
                           let { onClick: n } = e;
                           return (0, i.jsx)(h.A, {
                               buttonRef: _,
                               label: p.intl.string(p.t["6vrfgt"]),
-                              onClick: T,
+                              onClick: S,
                               onPopoutClick: n,
                           });
                       },

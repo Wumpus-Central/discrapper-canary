@@ -1,8 +1,8 @@
 var i = t(477900),
     l = t(582128),
     s = t(554146),
-    r = t(789645),
-    a = t(534890),
+    a = t(789645),
+    r = t(534890),
     o = t(367513),
     c = t(738876),
     u = t(47167),
@@ -23,19 +23,19 @@ t.d(
     {},
     {
         A: function (e) {
-            let { channel: n, guild: t, maxWidth: j, minWidth: v, canFloat: _ } = e,
-                T = (0, u.Ay)(n);
+            let { channel: n, guild: t, maxWidth: v, minWidth: j, canFloat: _ } = e,
+                S = (0, u.Ay)(n);
             l.useEffect(() => {
                 (0, m.Dr)(s.M.CALL_CHAT_BUTTON_TEXT_IN_VOICE_COACH_MARK, { dismissAction: E.i.AUTO });
             }, []);
-            let S = l.useCallback(() => {
+            let T = l.useCallback(() => {
                     (o.A.updateChatOpen(n.id, !1), x._.safeDispatch(p.jej.FOCUS_CHAT_BUTTON));
                 }, [n.id]),
-                b = (0, i.jsx)(g.Ay.Icon, { icon: r.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: S });
+                b = (0, i.jsx)(g.Ay.Icon, { icon: a.XSmallIcon, tooltip: I.intl.string(I.t.cpT0Cq), onClick: T });
             return (0, i.jsxs)(A.A, {
                 sidebarType: A.X.CallChatSidebar,
-                maxWidth: j,
-                minWidth: v,
+                maxWidth: v,
+                minWidth: j,
                 canFloat: _,
                 floatingLayer: f.Ay,
                 children: [
@@ -44,8 +44,8 @@ t.d(
                         toolbar: b,
                         "aria-label": I.intl.string(I.t.BIYAqa),
                         children: [
-                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: a.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
-                            (0, i.jsx)(g.Ay.Title, { children: T }),
+                            (0, i.jsx)(g.Ay.ChannelIcon, { icon: r.ChatIcon, "aria-label": I.intl.string(I.t.Kx5kCN) }),
+                            (0, i.jsx)(g.Ay.Title, { children: S }),
                         ],
                     }),
                     (0, i.jsx)("div", {

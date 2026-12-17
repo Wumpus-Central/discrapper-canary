@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(855986),
     s = t(646514),
-    r = t(192308),
-    a = t(81466),
+    a = t(192308),
+    r = t(81466),
     o = t(931991),
     c = t(734057),
     u = t(87401),
@@ -24,36 +24,36 @@ t.d(
                 E = (0, l.bG)([c.A], () => c.A.getChannel(n), [n]),
                 I = (0, m.RO)(n),
                 N = null != (0, m.Qs)(n),
-                { canManageGuildEvent: j } = (0, o.nr)(E),
-                v = (0, l.bG)([u.A], () => I.filter((e) => !u.A.isEventDismissed(e.id)), [I]),
+                { canManageGuildEvent: v } = (0, o.nr)(E),
+                j = (0, l.bG)([u.A], () => I.filter((e) => !u.A.isEventDismissed(e.id)), [I]),
                 _ = (0, l.cf)(
                     [A.Ay],
-                    () => v.reduce((e, n) => ((e[n.id] = A.Ay.getUserCount(n.id, (0, g.G3)(n))), e), {}),
-                    [v],
+                    () => j.reduce((e, n) => ((e[n.id] = A.Ay.getUserCount(n.id, (0, g.G3)(n))), e), {}),
+                    [j],
                 );
-            return v.length < 1 || N
+            return j.length < 1 || N
                 ? null
                 : (0, i.jsx)(i.Fragment, {
-                      children: v.map((e) =>
+                      children: j.map((e) =>
                           (0, i.jsx)(
                               C.A,
                               {
-                                  icon: (0, i.jsx)(a.CalendarIcon, {
+                                  icon: (0, i.jsx)(r.CalendarIcon, {
                                       size: "custom",
                                       color: "currentColor",
                                       height: 20,
                                       width: 20,
                                   }),
                                   color: s.A.unsafe_rawColors.GREEN_360.css,
-                                  title: x.intl.formatToPlainString(j(e) ? x.t["1vGXqM"] : x.t.xMJyla, {
+                                  title: x.intl.formatToPlainString(v(e) ? x.t["1vGXqM"] : x.t.xMJyla, {
                                       eventName: e.name,
                                   }),
                                   description: x.intl.formatToPlainString(x.t.PTebCR, {
                                       startTime: (0, g.CC)(e.scheduled_start_time).startDateTimeString,
                                   }),
                                   onClick: () => {
-                                      j(e)
-                                          ? (0, r.mM)(async () => {
+                                      v(e)
+                                          ? (0, a.mM)(async () => {
                                                 let { default: n } = await Promise.all([
                                                     t.e(896368),
                                                     t.e(107427),

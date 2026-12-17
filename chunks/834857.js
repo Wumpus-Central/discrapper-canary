@@ -2,8 +2,8 @@ var i = t(477900);
 t(582128);
 var l = t(477782),
     s = t(241541),
-    r = t(283973),
-    a = t(267102),
+    a = t(283973),
+    r = t(267102),
     o = t(520006),
     c = t(576705),
     u = t(652215),
@@ -13,7 +13,7 @@ t.d(
     {},
     {
         A: function (e, n, t, A) {
-            let h = { streamUserId: t, channel: e, applicationId: A, appContext: (0, a.Us)() };
+            let h = { streamUserId: t, channel: e, applicationId: A, appContext: (0, r.Us)() };
             function m() {
                 null != n &&
                     e.type === u.rbe.GUILD_VOICE &&
@@ -32,8 +32,8 @@ t.d(
                         id: "invite-friends",
                         label: d.intl.string(d.t["EE+P0H"]),
                         action: m,
-                        icon: r.UserPlusIcon,
-                        leadingAccessory: { type: "icon", icon: r.UserPlusIcon },
+                        icon: a.UserPlusIcon,
+                        leadingAccessory: { type: "icon", icon: a.UserPlusIcon },
                     })
                   : null;
         },

@@ -54,9 +54,9 @@ var S = n(51906),
     _ = n(383669),
     v = n(793574),
     j = n(149468),
-    T = n(143133),
-    N = n(435558),
-    M = n.n(N),
+    N = n(143133),
+    T = n(435558),
+    M = n.n(T),
     R = n(855687),
     D = n(143413),
     k = n(734057),
@@ -75,8 +75,8 @@ var S = n(51906),
     W = n(378570),
     q = n(309010),
     $ = n(287809),
-    Z = n(203982),
-    J = n(403362),
+    J = n(203982),
+    Z = n(403362),
     X = n(723702),
     Y = n(936649),
     Q = n(146587),
@@ -91,7 +91,7 @@ function en(e) {
         E = (0, o.bG)([h.default], () => C?.ownerId === h.default.getId(), [C]),
         {
             steps: S,
-            shouldAnimate: N,
+            shouldAnimate: T,
             isOldGuild: en,
         } = (function (e, t) {
             var s;
@@ -123,7 +123,7 @@ function en(e) {
                     }),
                     [t, e],
                 ),
-                N = (0, o.bG)(
+                T = (0, o.bG)(
                     [$.default],
                     () => $.default.getCurrentUser()?.desktop === !0 || $.default.getCurrentUser()?.mobile === !0,
                 ),
@@ -223,7 +223,7 @@ function en(e) {
                     }),
                         null != e &&
                             (q.Ay.getChannelId(t?.id) === e.id
-                                ? Z._.dispatch(F.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
+                                ? J._.dispatch(F.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
                                 : (0, W.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {
@@ -294,7 +294,7 @@ function en(e) {
                     }
                 );
             }, [ep, I]);
-            let ef = !(N || en || el || ei || es),
+            let ef = !(T || en || el || ei || es),
                 eC = [];
             if (!E) {
                 (x &&
@@ -326,7 +326,7 @@ function en(e) {
                             key: "download",
                             iconUrl: "/assets/eea7561d0cfcff41.svg",
                             title: Q.intl.string(Q.t.pGVNI9),
-                            completed: N,
+                            completed: T,
                             onClick: ed,
                         }));
                 let e = I
@@ -337,12 +337,12 @@ function en(e) {
                               key: "boost",
                               iconUrl:
                                   "https://cdn.discordapp.com/assets/content/bc3217e772906510d881b75ebefea754b9c3ba903ddf6f994e46e5c5a85770a3.svg",
-                              title: Q.intl.string((0, T.dU)(Q.t["6Qbqxw"], ee.default.ueg72Y)),
+                              title: Q.intl.string((0, N.dU)(Q.t["6Qbqxw"], ee.default.ueg72Y)),
                               completed: es,
                               onClick: eh,
                           }
                         : null;
-                eC.push(...[e, t].filter(J.Vq));
+                eC.push(...[e, t].filter(Z.Vq));
             }
             return { steps: eC, shouldAnimate: ef, isOldGuild: E };
         })(f, C),
@@ -370,7 +370,7 @@ function en(e) {
                 ]).start();
             }, [s, t, A]),
             {
-                titleAnimatedStyle: N
+                titleAnimatedStyle: T
                     ? {
                           transform: [
                               { translateY: t.interpolate({ inputRange: [0, 1], outputRange: ["-20px", "0px"] }) },
@@ -386,7 +386,7 @@ function en(e) {
                 r.A.div,
                 {
                     className: x.cW,
-                    style: N ? { opacity: ei[t] } : {},
+                    style: T ? { opacity: ei[t] } : {},
                     children: (0, l.jsx)(I, {
                         iconUrl: e.iconUrl,
                         header: e.title,

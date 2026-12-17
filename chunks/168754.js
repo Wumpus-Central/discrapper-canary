@@ -7,7 +7,7 @@ t.d(
     {},
     {
         A: function (e) {
-            let { isActivityActive: n, onMouseEnter: t, onMouseLeave: r, onClick: a, ...o } = e,
+            let { isActivityActive: n, onMouseEnter: t, onMouseLeave: a, onClick: r, ...o } = e,
                 { Component: c, events: u, play: d } = (0, l.c)();
             return (0, i.jsx)(s.l, {
                 isTrayButton: !0,
@@ -18,10 +18,10 @@ t.d(
                     (t?.(e), u.onMouseEnter());
                 },
                 onMouseLeave: (e) => {
-                    (r?.(e), u.onMouseLeave());
+                    (a?.(e), u.onMouseLeave());
                 },
                 onClick: (e) => {
-                    (a?.(e), d());
+                    (r?.(e), d());
                 },
                 ...o,
             });

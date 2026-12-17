@@ -23,9 +23,9 @@ t.d(
                     ...g
                 } = e,
                 v = r.useId(),
-                C = r.useId(),
-                j = x ?? v,
-                I = null != p ? C : void 0,
+                j = r.useId(),
+                C = x ?? v,
+                I = null != p ? j : void 0,
                 [y, N] = r.useState(void 0),
                 [A, E] = r.useState(void 0),
                 b = void 0 !== A;
@@ -35,7 +35,7 @@ t.d(
                 style: m ?? void 0,
                 children: (0, l.jsx)(i.hN, {
                     "data-migration-pending": !0,
-                    titleId: j,
+                    titleId: C,
                     errorId: I,
                     error: p ?? void 0,
                     isFocused: y,
@@ -53,7 +53,7 @@ t.d(
                                       required: d,
                                       error: p,
                                       className: u,
-                                      id: j,
+                                      id: C,
                                       errorId: I,
                                       ...g,
                                       children: h,
