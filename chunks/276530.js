@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698026",
-        l = "126564e4c949e11b8e4d8f35befce1e76abe7c20".substring(0, 7),
+        n = "698036",
+        l = "9939b8478807d2b7f1603924c2002b2f6c15e99a".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797534019947", !1) : null,
+        u = null != c ? (0, eQ.A)("1797534480138", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1097,10 +1097,10 @@ function e5() {
     });
 }
 var e6 = n(402651),
-    e2 = n(669067),
-    e8 = n(830543),
-    e4 = n(953056);
-let e3 = new Set([
+    e8 = n(669067),
+    e2 = n(830543),
+    e3 = n(953056);
+let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
@@ -1116,7 +1116,7 @@ function e9(e) {
         [g, m] = l.useState(!1);
     return (l.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (m(!0), (0, e8.default)());
+            null == eM.default.getCurrentUser() && (m(!0), (0, e2.default)());
         }
         return (
             eR.default.addChangeListener(e),
@@ -1133,7 +1133,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e5,
               onViewChange: function (e) {
-                  e3.has(e) || (0, e2._)(e);
+                  e4.has(e) || (0, e8._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e4.P,
+            className: e3.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e4.t,
+        className: e3.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
