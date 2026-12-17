@@ -4952,6 +4952,7 @@ var ih =
         (eP.OFFICIAL_MESSAGE_VIEWED = "official_message_viewed"),
         (eP.REDESIGN_NAV_BAR_CLICKED = "redesign_nav_bar_clicked"),
         (eP.REDESIGN_NAV_BAR_RENDERED = "redesign_nav_bar_rendered"),
+        (eP.NAV_BUTTON_CLICKED = "nav_button_clicked"),
         (eP.CHANNEL_BACK_NAVIGATED = "channel_back_navigated"),
         (eP.MEDIA_VIDEO_CAPABILITIES_DETECTED = "media_video_capabilities_detected"),
         (eP.MEDIA_ATTACHMENT_PLAYBACK_STARTED = "media_attachment_playback_started"),
