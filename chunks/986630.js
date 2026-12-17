@@ -137,7 +137,7 @@ class c extends l.A {
                                   storeListingId: t.id,
                                   skuId: t.id,
                                   name: t.name,
-                                  summary: t.summary,
+                                  summary: e.summary?.trim(),
                                   styles: void 0,
                                   type: n.type,
                                   premiumType: 0 === n.premiumType ? null : n.premiumType,
