@@ -6077,9 +6077,8 @@ function aR(e) {
         let t = U < 0 ? null : _[Math.min(U, _.length - 1)];
         null != e && e.known && K && U > e.rankIndex ? M.earnTier(t, M.clock.now()) : M.setPalette(t);
     }, [M, U, K]);
-    let J = D <= 0,
-        ee = j ? (H ? (J ? aA.intl.string(ab.default.sVAKxG) : null) : aA.intl.string(ab.default["qf3+h9"])) : null,
-        ea = u.useCallback(() => {
+    let J = j && !H ? aA.intl.string(ab.default["qf3+h9"]) : null,
+        ee = u.useCallback(() => {
             let e;
             return (
                 !!Y() &&
@@ -6105,8 +6104,8 @@ function aR(e) {
                 !0)
             );
         }, [Y, O]),
-        ei = null != N ? N.threshold.toLocaleString() : null,
-        el = (0, s.jsxs)("div", {
+        ea = null != N ? N.threshold.toLocaleString() : null,
+        ei = (0, s.jsxs)("div", {
             className: aS.W0,
             children: [
                 (0, s.jsx)(g.E, {
@@ -6130,7 +6129,7 @@ function aR(e) {
                 }),
             ],
         }),
-        eo = (0, s.jsxs)("div", {
+        el = (0, s.jsxs)("div", {
             className: aS.__,
             children: [
                 (0, s.jsx)(g.E, {
@@ -6149,7 +6148,7 @@ function aR(e) {
                 (0, s.jsx)(p.OrbsIcon, { size: "sm", color: w.A.colors.ICON_OVERLAY_LIGHT, "aria-hidden": !0 }),
             ],
         }),
-        ew =
+        eo =
             null != N &&
             (0, s.jsxs)("div", {
                 className: aS.zg,
@@ -6163,7 +6162,7 @@ function aR(e) {
                     null != N.icon && (0, s.jsx)("img", { className: aS.Qe, src: N.icon, alt: "", "aria-hidden": !0 }),
                 ],
             }),
-        ev = (0, s.jsxs)("div", {
+        ew = (0, s.jsxs)("div", {
             className: aS.oO,
             children: [
                 (0, s.jsxs)("div", {
@@ -6185,17 +6184,17 @@ function aR(e) {
                                           color: "text-muted",
                                           children: aA.intl.string(ab.default["0VlVju"]),
                                       }),
-                                      null != ei &&
+                                      null != ea &&
                                           (0, s.jsx)(g.E, {
                                               tag: "span",
                                               variant: "heading-xs/semibold",
                                               color: "text-default",
                                               className: aS.Se,
-                                              children: ei,
+                                              children: ea,
                                           }),
                                   ],
                               }),
-                        ew,
+                        eo,
                     ],
                 }),
                 (0, s.jsxs)("div", {
@@ -6233,8 +6232,8 @@ function aR(e) {
                             still: "still" === o,
                             view: W,
                             onDegrade: c,
-                            onToss: ea,
-                            label: ee ?? aA.intl.string(ab.default.CrvXky),
+                            onToss: ee,
+                            label: J ?? aA.intl.string(ab.default.CrvXky),
                             ringTarget: I,
                         }),
                     }),
@@ -6247,7 +6246,7 @@ function aR(e) {
                                 className: aS.DD,
                                 children: aA.intl.string(ab.default.hUfeUJ),
                             }),
-                            eo,
+                            el,
                         ],
                     }),
                     (0, s.jsxs)("div", {
@@ -6270,18 +6269,18 @@ function aR(e) {
                         ],
                     }),
                     null != z && (0, s.jsx)(eQ, { title: z.title, note: z.note, icon: z.icon, onDone: $ }, z.key),
-                    null != ee &&
+                    null != J &&
                         (0, s.jsx)(g.E, {
                             variant: "body-sm/medium",
                             color: "text-strong",
                             className: aS.oj,
-                            children: ee,
+                            children: J,
                         }),
                 ],
             }),
             (0, s.jsxs)("div", {
                 className: aS.qr,
-                children: [el, (0, s.jsx)("div", { className: aS.FK, children: ev })],
+                children: [ei, (0, s.jsx)("div", { className: aS.FK, children: ew })],
             }),
         ],
     });
