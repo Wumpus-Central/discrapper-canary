@@ -1,21 +1,21 @@
 (n.r(t),
     n.d(t, {
-        attachFrameHostWindow: () => M,
-        attachFrameIframe: () => v,
-        clearMainFrameSlot: () => T,
-        demoteMainFrame: () => S,
-        detachFrameHostWindow: () => U,
-        detachFrameIframe: () => P,
-        launchFrame: () => g,
-        promoteFrame: () => N,
-        refreshProxyTicket: () => w,
-        resetFrameGuestClaims: () => y,
-        resetFrameLayoutModes: () => D,
-        setFramePictureInPictureInteractive: () => R,
-        setFrameRunsInBackground: () => O,
-        setFrameUserMuted: () => L,
-        updateFrameLayoutMode: () => C,
-        updateFramePanelMode: () => b,
+        attachFrameHostWindow: () => U,
+        attachFrameIframe: () => P,
+        clearMainFrameSlot: () => S,
+        demoteMainFrame: () => N,
+        detachFrameHostWindow: () => w,
+        detachFrameIframe: () => M,
+        launchFrame: () => T,
+        promoteFrame: () => C,
+        refreshProxyTicket: () => G,
+        resetFrameGuestClaims: () => L,
+        resetFrameLayoutModes: () => v,
+        setFramePictureInPictureInteractive: () => y,
+        setFrameRunsInBackground: () => R,
+        setFrameUserMuted: () => b,
+        updateFrameLayoutMode: () => O,
+        updateFramePanelMode: () => D,
     }));
 var i = n(991690),
     r = n(73153),
@@ -28,78 +28,80 @@ function d() {
     null != e && (0, o.d)({ location: e.location, applicationId: e.applicationId, showFeedback: !1 });
 }
 var c = n(85982),
-    u = n(197184),
-    _ = n(91242),
-    E = n(457827),
-    A = n(731640),
-    f = n(182025),
-    h = n(534645),
-    I = n(165610),
-    p = n(5867);
-let m = 0;
-async function g(e) {
+    u = n(627363),
+    _ = n(197184),
+    E = n(91242),
+    A = n(457827),
+    f = n(731640),
+    h = n(182025),
+    I = n(534645),
+    p = n(165610),
+    m = n(5867);
+let g = 0;
+async function T(e) {
     let {
             applicationId: t,
             surface: n,
             launch: l,
             analyticsContext: o,
-            hostWindowKey: E,
-            shareTicket: p,
-            showErrorModal: g = !0,
-            invite: S,
+            hostWindowKey: A,
+            shareTicket: m,
+            showErrorModal: T = !0,
+            invite: N,
         } = e,
-        O = (0, I.VA)(t, n),
-        R = _.A.getFrame(O);
-    if (null != R) {
-        let e = (0, A.zN)(O);
+        R = (0, p.VA)(t, n),
+        y = E.A.getFrame(R);
+    if (null != y) {
+        let e = (0, f.zN)(R);
         return (
-            null == e && (e = (0, A.U)(f.cu.LAUNCH_FRAME, O, t, n)),
-            e.finish({ type: f.Vj.REUSED }),
-            R.intent === I.sV.MAIN && (N(O), C({ frameId: O, layoutMode: I.y0.FOCUSED })),
-            O
+            null == e && (e = (0, f.U)(h.cu.LAUNCH_FRAME, R, t, n)),
+            e.finish({ type: h.Vj.REUSED }),
+            y.intent === p.sV.MAIN && (C(R), O({ frameId: R, layoutMode: p.y0.FOCUSED })),
+            R
         );
     }
-    (0, I.Yf)(n) === I.sV.MAIN && (d(), T());
-    let y = (0, A.U)(f.cu.LAUNCH_FRAME, O, t, n),
-        L = ++m;
+    (0, p.Yf)(n) === p.sV.MAIN && (d(), S());
+    let L = (0, f.U)(h.cu.LAUNCH_FRAME, R, t, n),
+        b = ++g;
     r.h.dispatch({
         type: "FRAME_LAUNCH_START",
         applicationId: t,
-        frameId: O,
+        frameId: R,
         surface: n,
-        hostWindowKey: E,
+        hostWindowKey: A,
         launch: l,
-        invite: S,
-        launchRequestId: L,
+        invite: N,
+        launchRequestId: b,
     });
     try {
-        let e = y.span(f.aY.PROXY_TICKET, async (e) => {
-                let r = (0, u.V)(n),
+        u.YY.fetchMany([t]);
+        let e = L.span(h.aY.PROXY_TICKET, async (e) => {
+                let r = (0, _.V)(n),
                     s =
                         n.type === i.U.DEMO
-                            ? await (0, a.Gt)(t, void 0, n.type, void 0, p)
-                            : await (0, a.Gt)(t, r, n.type, S);
-                return (s.prefetched && e.setStatus(f.xo.PREFETCHED), s.ticket);
+                            ? await (0, a.Gt)(t, void 0, n.type, void 0, m)
+                            : await (0, a.Gt)(t, r, n.type, N);
+                return (s.prefetched && e.setStatus(h.xo.PREFETCHED), s.ticket);
             }),
-            s = (0, h.U)(y, t),
+            s = (0, I.U)(L, t),
             [d] = await Promise.all([e, s]);
         return (
             r.h.dispatch({
                 type: "FRAME_LAUNCH",
                 applicationId: t,
-                frameId: O,
+                frameId: R,
                 surface: n,
                 proxyTicket: d,
                 analyticsContext: o,
                 launch: l ?? {},
-                invite: S,
-                hostWindowKey: E,
-                launchRequestId: L,
+                invite: N,
+                hostWindowKey: A,
+                launchRequestId: b,
             }),
-            O
+            R
         );
     } catch (e) {
-        if (g) {
+        if (T) {
             let n = await (0, s.f)(e, t);
             (0, c.A)(n.message);
         }
@@ -108,8 +110,8 @@ async function g(e) {
                 type: "FRAME_LAUNCH_FAIL",
                 surface: n,
                 applicationId: t,
-                frameId: O,
-                launchRequestId: L,
+                frameId: R,
+                launchRequestId: b,
                 error: e,
                 analyticsContext: o,
             }),
@@ -117,64 +119,64 @@ async function g(e) {
         );
     }
 }
-function T() {
-    let e = _.A.getMainFrame();
-    null != e && (e.intent === I.sV.MAIN ? (0, E.r)(e.id) : S(e.id));
-}
-function S(e) {
-    _.A.getMainFrame()?.id === e && (D(e), r.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
+function S() {
+    let e = E.A.getMainFrame();
+    null != e && (e.intent === p.sV.MAIN ? (0, A.r)(e.id) : N(e.id));
 }
 function N(e) {
-    null != _.A.getFrame(e) &&
-        _.A.getMainFrame()?.id !== e &&
-        (d(), T(), r.h.dispatch({ type: "FRAME_PROMOTE", frameId: e }));
+    E.A.getMainFrame()?.id === e && (v(e), r.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
 }
 function C(e) {
+    null != E.A.getFrame(e) &&
+        E.A.getMainFrame()?.id !== e &&
+        (d(), S(), r.h.dispatch({ type: "FRAME_PROMOTE", frameId: e }));
+}
+function O(e) {
     let { frameId: t, layoutMode: n } = e,
-        i = _.A.getFrame(t);
+        i = E.A.getFrame(t);
     null != i &&
         r.h.dispatch({ type: "FRAME_UPDATE_LAYOUT_MODE", applicationId: i.applicationId, frameId: t, layoutMode: n });
 }
-function O(e, t) {
+function R(e, t) {
     r.h.dispatch({ type: "FRAME_SET_RUNS_IN_BACKGROUND", frameId: e, enabled: t });
 }
-function R(e, t) {
+function y(e, t) {
     r.h.dispatch({ type: "FRAME_SET_PICTURE_IN_PICTURE_INTERACTIVE", frameId: e, enabled: t });
 }
-function y(e) {
-    R(e, !1);
-}
-function L(e, t) {
-    r.h.dispatch({ type: "FRAME_SET_USER_MUTED", frameId: e, muted: t });
+function L(e) {
+    y(e, !1);
 }
 function b(e, t) {
+    r.h.dispatch({ type: "FRAME_SET_USER_MUTED", frameId: e, muted: t });
+}
+function D(e, t) {
     r.h.dispatch({ type: "FRAME_SET_PANEL_MODE", frameId: e, activityPanelMode: t });
 }
-function D(e) {
-    (C({ frameId: e, layoutMode: I.y0.FOCUSED }), b(e, p.Gd.PANEL));
-}
-function v(e, t) {
-    r.h.dispatch({ type: "FRAME_IFRAME_MOUNT", frameId: e, iframeId: t });
+function v(e) {
+    (O({ frameId: e, layoutMode: p.y0.FOCUSED }), D(e, m.Gd.PANEL));
 }
 function P(e, t) {
-    r.h.dispatch({ type: "FRAME_IFRAME_UNMOUNT", frameId: e, iframeId: t });
+    r.h.dispatch({ type: "FRAME_IFRAME_MOUNT", frameId: e, iframeId: t });
 }
 function M(e, t) {
-    r.h.dispatch({ type: "FRAME_HOST_WINDOW_MOUNT", frameId: e, windowKey: t });
+    r.h.dispatch({ type: "FRAME_IFRAME_UNMOUNT", frameId: e, iframeId: t });
 }
 function U(e, t) {
+    r.h.dispatch({ type: "FRAME_HOST_WINDOW_MOUNT", frameId: e, windowKey: t });
+}
+function w(e, t) {
     r.h.dispatch({ type: "FRAME_HOST_WINDOW_UNMOUNT", frameId: e, windowKey: t });
 }
-async function w(e) {
+async function G(e) {
     let { refresh: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-        n = _.A.getFrame(e);
+        n = E.A.getFrame(e);
     if (null == n) return !1;
     let { applicationId: l, surface: o } = n;
     if (o.type === i.U.DEMO) return !1;
-    let d = (0, I.x1)(n) ? n.data.invite : n.invite;
+    let d = (0, p.x1)(n) ? n.data.invite : n.invite;
     r.h.dispatch({ type: "FRAME_SET_PROXY_TICKET_REFRESHING", applicationId: l, frameId: e, refreshing: !0 });
     try {
-        let n = await (0, a.D2)(l, (0, u.V)(o), o.type, d);
+        let n = await (0, a.D2)(l, (0, _.V)(o), o.type, d);
         r.h.dispatch({ type: "FRAME_UPDATE_PROXY_TICKET", applicationId: l, frameId: e, proxyTicket: n, refresh: t });
     } catch (t) {
         let e = await (0, s.f)(t, l);

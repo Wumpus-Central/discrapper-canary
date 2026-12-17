@@ -1,4 +1,4 @@
-t.d(l, { ConjurePerfTraceModalView: () => L, default: () => W });
+t.d(l, { ConjurePerfTraceModalView: () => q, default: () => W });
 var n = t(477900),
     a = t(582128),
     r = t(855986),
@@ -8,8 +8,8 @@ var n = t(477900),
     d = t(847374),
     c = t(939249),
     u = t(738188),
-    x = t(430993),
-    m = t(43990),
+    m = t(430993),
+    x = t(43990),
     h = t(364840),
     b = t(234103),
     j = t(20742),
@@ -49,14 +49,14 @@ function R(e) {
     let { start: l, end: t, extent: a, barClass: r, requestTiming: i, duration: d } = e,
         c = (l / a) * 100,
         u = ((t - l) / a) * 100,
-        x = { "--custom-conjure-perf-trace-left": String(c), "--custom-conjure-perf-trace-width": String(u) },
-        m = null == r ? null : (0, n.jsx)("div", { className: r });
+        m = { "--custom-conjure-perf-trace-left": String(c), "--custom-conjure-perf-trace-width": String(u) },
+        x = null == r ? null : (0, n.jsx)("div", { className: r });
     if (i?.phases != null && t > l) {
         let { connectMs: e, waitMs: a, downloadMs: r } = i.phases,
             o = (e) => `${(e / (t - l)) * 100}%`;
-        ((x["--custom-conjure-perf-trace-connect"] = o(e)),
-            (x["--custom-conjure-perf-trace-wait"] = o(a)),
-            (x["--custom-conjure-perf-trace-download"] = o(r)));
+        ((m["--custom-conjure-perf-trace-connect"] = o(e)),
+            (m["--custom-conjure-perf-trace-wait"] = o(a)),
+            (m["--custom-conjure-perf-trace-download"] = o(r)));
         let d = K(i.phases, i.waitCategory),
             c = d
                 .map((e) => {
@@ -64,7 +64,7 @@ function R(e) {
                     return `${l} ${t}`.replaceAll(" ", "\xa0");
                 })
                 .join(" ");
-        m = (0, n.jsx)(s.u, {
+        x = (0, n.jsx)(s.u, {
             body: c,
             children: (0, n.jsx)("div", {
                 className: `${S.M0} ${S.Nd}`,
@@ -77,9 +77,9 @@ function R(e) {
     }
     return (0, n.jsxs)("div", {
         className: S.c1,
-        style: x,
+        style: m,
         children: [
-            m,
+            x,
             (0, n.jsx)(o.E, {
                 variant: "body-xs/normal",
                 color: "text-muted",
@@ -91,20 +91,20 @@ function R(e) {
     });
 }
 function F(e) {
-    let { node: l, extent: t, collapsed: r, selected: s, onSelect: x, onToggle: m, onExpandSubtree: h } = e,
+    let { node: l, extent: t, collapsed: r, selected: s, onSelect: m, onToggle: x, onExpandSubtree: h } = e,
         b = l.children.length > 0,
         j = r ? i.ChevronSmallRightIcon : d.ChevronSmallDownIcon,
         f = a.useCallback(
             (e) => {
-                (e.shiftKey && h(l.key), x(l.key));
+                (e.shiftKey && h(l.key), m(l.key));
             },
-            [l.key, h, x],
+            [l.key, h, m],
         ),
         y = a.useCallback(
             (e) => {
-                (e.stopPropagation(), e.shiftKey ? h(l.key) : m(l.key));
+                (e.stopPropagation(), e.shiftKey ? h(l.key) : x(l.key));
             },
-            [l.key, h, m],
+            [l.key, h, x],
         );
     return (0, n.jsxs)(c.D, {
         tag: "div",
@@ -233,7 +233,7 @@ function z(e) {
                 (0, n.jsx)(o.E, {
                     variant: "body-xs/normal",
                     selectable: !0,
-                    children: `Browser timing unavailable. The full request counts toward ${i}.`,
+                    children: `Browser timing unavailable. The time shown counts toward ${i}.`,
                 }),
             ],
         });
@@ -242,8 +242,8 @@ function z(e) {
             : s === v.C.NETWORK
               ? "The wait counts toward Network."
               : `No server breakdown. The wait counts toward ${i}.`,
-        { queueMs: c, dnsMs: u, tcpMs: x, tlsMs: m } = r,
-        h = `Queue ${I(c)} \xb7 DNS ${I(u)} \xb7 TCP ${I(x)} \xb7 TLS ${I(m)}`;
+        { queueMs: c, dnsMs: u, tcpMs: m, tlsMs: x } = r,
+        h = `Queue ${I(c)} \xb7 DNS ${I(u)} \xb7 TCP ${I(m)} \xb7 TLS ${I(x)}`;
     return (0, n.jsx)(n.Fragment, {
         children: K(r, s, h, d).map((e) => {
             let { label: l, value: t, color: r, details: s } = e;
@@ -363,7 +363,7 @@ function _(e) {
         t = a.useMemo(() => (0, g.k)(l), [l]);
     return (0, n.jsx)(w.A, { stats: t });
 }
-function q(e) {
+function L(e) {
     let { trace: l } = e,
         t = (function (e) {
             let l = a.useMemo(() => (null == e ? null : (0, k.TK)(e, (0, N.p)(e))), [e]),
@@ -393,10 +393,10 @@ function q(e) {
                     },
                     [l],
                 ),
-                x = a.useCallback(() => {
+                m = a.useCallback(() => {
                     null != l && n((0, k.vH)(l));
                 }, [l]),
-                m = a.useCallback(() => {
+                x = a.useCallback(() => {
                     null != l && n((0, k.rQ)(l));
                 }, [l]),
                 h = a.useCallback(() => {
@@ -412,8 +412,8 @@ function q(e) {
                 reveal: c,
                 expandSubtree: u,
                 select: s,
-                expandAll: x,
-                collapseAll: m,
+                expandAll: m,
+                collapseAll: x,
                 reset: h,
             };
         })(l),
@@ -449,7 +449,7 @@ function q(e) {
     );
     return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, n.jsxs)(x.c, {
+            (0, n.jsxs)(m.c, {
                 children: [
                     (0, n.jsxs)("div", {
                         className: S.z,
@@ -496,19 +496,19 @@ function q(e) {
                     (0, n.jsxs)("div", {
                         className: S.KE,
                         children: [
-                            (0, n.jsx)(m.$, {
+                            (0, n.jsx)(x.$, {
                                 size: "sm",
                                 variant: "secondary",
                                 text: C.intl.string(E.default["lXKLs/"]),
                                 onClick: t.reset,
                             }),
-                            (0, n.jsx)(m.$, {
+                            (0, n.jsx)(x.$, {
                                 size: "sm",
                                 variant: "secondary",
                                 text: C.intl.string(E.default["TcW+PW"]),
                                 onClick: t.expandAll,
                             }),
-                            (0, n.jsx)(m.$, {
+                            (0, n.jsx)(x.$, {
                                 size: "sm",
                                 variant: "secondary",
                                 text: C.intl.string(E.default.gdNkw5),
@@ -589,7 +589,7 @@ function q(e) {
         ],
     });
 }
-function L(e) {
+function q(e) {
     let { transitionState: l, onClose: t, returnRef: a, trace: r, emptyMessage: s, headerAction: i } = e,
         d = r?.name ?? C.intl.string(E.default.X5yRea);
     return (0, n.jsxs)(b.d, {
@@ -602,7 +602,7 @@ function L(e) {
         children: [
             (0, n.jsx)(j.rQ, { title: d, trailing: i }),
             null == r
-                ? (0, n.jsx)(x.c, {
+                ? (0, n.jsx)(m.c, {
                       children: (0, n.jsx)(o.E, {
                           variant: "body-sm/normal",
                           color: "text-muted",
@@ -610,12 +610,12 @@ function L(e) {
                           children: s ?? C.intl.string(E.default.nUFNQz),
                       }),
                   })
-                : (0, n.jsx)(q, { trace: r }, r.id),
+                : (0, n.jsx)(L, { trace: r }, r.id),
         ],
     });
 }
 function W(e) {
     let { projectId: l, traceId: t, ...a } = e,
         s = (0, r.bG)([f.A], () => f.A.getTimingTrace(l, t), [l, t]);
-    return (0, n.jsx)(L, { ...a, trace: s });
+    return (0, n.jsx)(q, { ...a, trace: s });
 }

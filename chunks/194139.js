@@ -1,5 +1,6 @@
 function i(e, t) {
-    return null == e || null == t || e <= 0 || t < e ? 0 : r(t - e);
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 0;
+    return null == e || null == t || e <= 0 || t < e ? 0 : r(Math.max(0, t - Math.max(e, n)));
 }
 function r(e) {
     return Math.round(10 * e) / 10;
@@ -15,21 +16,22 @@ n.d(
             return 0 === i(n, r) && !a && n <= e.fetchStart;
         },
         K: function (e) {
-            let t = i(e.domainLookupStart, e.domainLookupEnd),
-                n = i(e.connectStart, e.connectEnd),
-                a = 0;
-            e.requestStart > 0 && (a = r(Math.max(0, e.requestStart - e.startTime - t - n)));
-            let s = 0;
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : e.startTime,
+                n = i(e.domainLookupStart, e.domainLookupEnd, t),
+                a = i(e.connectStart, e.connectEnd, t),
+                s = 0;
+            e.requestStart > 0 && (s = r(Math.max(0, e.requestStart - t - n - a)));
+            let l = 0;
             return (
-                e.responseStart > 0 && (s = r(Math.max(0, e.responseStart - e.startTime))),
+                e.responseStart > 0 && (l = r(Math.max(0, e.responseStart - t))),
                 {
-                    queue: a,
-                    dns: t,
-                    connect: n,
-                    tls: i(e.secureConnectionStart, e.connectEnd),
-                    request: i(e.requestStart, e.responseStart),
-                    ttfb: s,
-                    download: i(e.responseStart, e.responseEnd),
+                    queue: s,
+                    dns: n,
+                    connect: a,
+                    tls: i(e.secureConnectionStart, e.connectEnd, t),
+                    request: i(e.requestStart, e.responseStart, t),
+                    ttfb: l,
+                    download: i(e.responseStart, e.responseEnd, t),
                 }
             );
         },

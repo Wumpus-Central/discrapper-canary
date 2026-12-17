@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => er, zN: () => V, Ww: () => H, U: () => B }), n(321073));
+(n.d(t, { Ay: () => es, zN: () => H, Ww: () => j, U: () => V }), n(321073));
 var i,
     r = n(620632),
     a = n(73153),
@@ -19,8 +19,10 @@ var f = n(115560),
     m = n(418644);
 (n(323874), n(14289), n(35956));
 var g = n(807880),
-    T = n(194139);
-function S(e) {
+    T = n(194139),
+    S = n(652215);
+let N = "iframe";
+function C(e) {
     try {
         let t = new URL(e, location.href);
         return t.origin + t.pathname;
@@ -28,11 +30,11 @@ function S(e) {
         return null;
     }
 }
-function N(e) {
+function O(e) {
     return Math.round(10 * e) / 10;
 }
-var C = n(700224);
-let O = new Set([
+var R = n(700224);
+let y = new Set([
         p.xo.CACHED,
         p.xo.SKIPPED,
         p.xo.PREFETCHED,
@@ -40,7 +42,7 @@ let O = new Set([
         p.xo.HOVER_PREFETCHED,
         p.xo.HOVER_IN_FLIGHT,
     ]),
-    R = {
+    L = {
         [p.Vj.SETTLED]: p.nW.READY,
         [p.Vj.CAPPED]: p.nW.READY,
         [p.Vj.FAILED]: p.nW.FAILED,
@@ -50,8 +52,8 @@ let O = new Set([
         [p.Vj.REUSED]: p.nW.REUSED,
         [p.Vj.ABANDONED]: p.nW.ABANDONED,
     };
-var y = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
-class L {
+var b = (((i = {}).STARTED = "started"), (i.LAUNCHED = "launched"), (i.CLOSED = "closed"), i);
+class D {
     launchId = (0, f.A)();
     frameId;
     startTime = performance.now();
@@ -84,7 +86,7 @@ class L {
     constructor(e) {
         ((this.options = e),
             (this.frameId = e.frameId),
-            (this.isPlaced = v(e.poolVisibility)),
+            (this.isPlaced = M(e.poolVisibility)),
             (this.pageWindow = e.mainWindow),
             (this.isPageHidden = e.isPageHidden(this.pageWindow)),
             (this.wasBackgrounded = this.isPageHidden),
@@ -106,7 +108,8 @@ class L {
         return this.steps.some((t) => t.step === e);
     }
     span(e, t) {
-        if ("closed" === this.currentPhase) return t(C.U);
+        if ("closed" === this.currentPhase) return t(R.U);
+        if (e === p.aY.APPLICATION) return (this.startApplicationStep(), t(R.U));
         let n = this.startSpan(e);
         return this.runSpan(n, t);
     }
@@ -140,7 +143,7 @@ class L {
         if ("started" !== this.currentPhase) return;
         ((this.currentPhase = "launched"), (this.launchRequestId = e ?? null));
         let t = this.addStep(p.aY.LAUNCH_STARTED, p.xo.OK);
-        ((this.launchStartedAt = t.start), this.setTimer(3e4, p.Vj.TIMEOUT));
+        ((this.launchStartedAt = t.start), this.startApplicationStep(), this.setTimer(3e4, p.Vj.TIMEOUT));
     }
     markDispatched() {
         "closed" !== this.currentPhase && this.addStep(p.aY.DISPATCHED, p.xo.OK);
@@ -149,7 +152,7 @@ class L {
         if ("closed" === this.currentPhase) return;
         "visible" !== e || this.hasStep(p.aY.FRAME_PLACED) || this.addStep(p.aY.FRAME_PLACED, p.xo.OK);
         let t = this.isPlaced;
-        ((this.isPlaced = v(e)), this.isPlaced && !t && this.watchForVisible());
+        ((this.isPlaced = M(e)), this.isPlaced && !t && this.watchForVisible());
     }
     updatePageVisibility() {
         if ("closed" === this.currentPhase) return;
@@ -172,6 +175,11 @@ class L {
         ((this.currentPhase = "closed"), clearTimeout(this.timer), this.options.resourceMatcher.flush());
         let n = this.buildRecord(e, t);
         (this.options.onClose(this, n), this.releaseClaims());
+    }
+    startApplicationStep() {
+        if (this.hasStep(p.aY.APPLICATION)) return;
+        let e = this.startSpan(p.aY.APPLICATION);
+        this.options.watchApplication(this, (t) => this.endStep(e, t));
     }
     startSpan(e) {
         let t = this.addStep(e, null);
@@ -302,7 +310,7 @@ class L {
             r,
             a,
             { applicationId: s, surface: l, trigger: o, detailCollected: d, traceGrant: c } = this.options;
-        r = null != this.readyAt ? p.nW.READY : R[e.type];
+        r = null != this.readyAt ? p.nW.READY : L[e.type];
         let u = null;
         e.type === p.Vj.FAILED &&
             (u = (function (e) {
@@ -334,24 +342,24 @@ class L {
         let T = this.steps.map((e) => this.buildStepRecord(e)),
             S =
                 ((n = T.find((e) => e.step === p.aY.IFRAME_CREATED)),
-                null == (i = n?.resources.find((e) => e.kind === p.tP.IFRAME)) ? null : b(i.startMs + i.durationMs)),
+                null == (i = n?.resources.find((e) => e.kind === p.tP.IFRAME)) ? null : v(i.startMs + i.durationMs)),
             N = null,
             C = null;
         if (null != this.frameReport) {
             let e = (0, m.YK)(this.frameReport);
-            D(e, _) && (S = e);
+            P(e, _) && (S = e);
             let t = (0, m.DA)(this.frameReport);
-            D(t, _) && (N = t);
+            P(t, _) && (N = t);
             let n = (0, m.PO)(this.frameReport);
-            D(n, _) && ((f = n), (g = p.d1.SHIM));
+            P(n, _) && ((f = n), (g = p.d1.SHIM));
             let i = (0, m.gw)(this.frameReport);
-            D(i, _) && (C = i);
+            P(i, _) && (C = i);
         }
         let O = this.relative(this.visibleAt),
-            y = null,
-            L = null;
+            R = null,
+            y = null;
         return (
-            null != O && ((y = O), (L = p.EP.REVEALED), null != C && C > O && ((y = C), (L = p.EP.APP_FIRST_PAINT))),
+            null != O && ((R = O), (y = p.EP.REVEALED), null != C && C > O && ((R = C), (y = p.EP.APP_FIRST_PAINT))),
             (a =
                 "not_sent" === this.frameReportRequest
                     ? p.Lz.NOT_REQUESTED
@@ -377,8 +385,8 @@ class L {
                 appDomReadyMs: N,
                 appFirstPaintMs: C,
                 revealedMs: O,
-                visibleMs: y,
-                visibleSource: L,
+                visibleMs: R,
+                visibleSource: y,
                 outcome: r,
                 closedBy: e.type,
                 error: u,
@@ -395,18 +403,21 @@ class L {
     }
     buildStepRecord(e) {
         let t = null;
-        null != e.end && (t = b(e.end - e.start));
+        null != e.end && (t = v(e.end - e.start));
         let n = [];
         for (let { kind: t, entry: i } of e.claims)
             null != i &&
                 n.push(
                     (function (e, t, n) {
-                        let i = (0, g.O)(t),
-                            r = [];
+                        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : n,
+                            r = e === p.tP.APPLICATION ? Math.max(i, t.startTime) : t.startTime,
+                            a = r - t.startTime,
+                            s = (0, g.O)(t),
+                            l = [];
                         return (
-                            i ||
+                            s ||
                                 null == t.serverTiming ||
-                                (r = t.serverTiming.map((e) => {
+                                (l = t.serverTiming.map((e) => {
                                     let { name: t, duration: n, description: i } = e;
                                     return { name: t, duration: n, description: i };
                                 })),
@@ -419,17 +430,18 @@ class L {
                                         return "";
                                     }
                                 })(t.name),
-                                fromBrowserCache: i,
-                                startMs: N(t.startTime - n),
-                                durationMs: N(t.duration),
-                                phases: (0, T.K)(t),
-                                connectionReused: (0, T.D)(t, i),
+                                fromBrowserCache: s,
+                                startMs: O(r - n),
+                                durationMs: O(t.duration - a),
+                                ...(a > 0 ? { startedBeforeStepMs: O(a) } : {}),
+                                phases: (0, T.K)(t, r),
+                                connectionReused: (0, T.D)(t, s),
                                 transferSize: t.transferSize,
                                 protocol: t.nextHopProtocol,
-                                serverTiming: r,
+                                serverTiming: l,
                             }
                         );
-                    })(t, i, this.startTime),
+                    })(t, i, this.startTime, e.start),
                 );
         return {
             step: e.step,
@@ -444,12 +456,14 @@ class L {
         return (this.steps.push(n), n);
     }
     endStep(e, t) {
-        "closed" !== this.currentPhase &&
-            ((e.end = performance.now()), (e.status ??= t), O.has(e.status) && this.releaseStepClaims(e));
+        if ("closed" !== this.currentPhase) {
+            for (let n of ((e.end = performance.now()), (e.status ??= t), e.claims)) n.endTime = e.end;
+            y.has(e.status) && this.releaseStepClaims(e);
+        }
     }
     claim(e, t, n) {
         let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : e.start,
-            r = { kind: t, key: n, startTime: i, entry: null };
+            r = { kind: t, key: n, startTime: i, endTime: null, entry: null };
         (e.claims.push(r), this.options.resourceMatcher.addClaim(r));
     }
     setTimer(e, t) {
@@ -458,29 +472,28 @@ class L {
             (this.timer = setTimeout(() => this.finish({ type: t }), e)));
     }
     relative(e) {
-        return null == e ? null : b(e - this.startTime);
+        return null == e ? null : v(e - this.startTime);
     }
 }
-function b(e) {
+function v(e) {
     return Math.round(10 * e) / 10;
 }
-function D(e, t) {
+function P(e, t) {
     return null != e && e >= 0 && e <= t;
 }
-function v(e) {
+function M(e) {
     return "hidden" !== e;
 }
-function P(e, t) {
+function U(e, t) {
     e.requestAnimationFrame(() => {
         e.setTimeout(t, 0);
     });
 }
-let M = [];
-var U = n(938822),
-    w = n(165610),
-    G = n(652215);
-let x = new Map(),
-    k = new (class {
+let w = [];
+var G = n(938822),
+    x = n(165610);
+let k = new Map(),
+    F = new (class {
         claimsByKey = new Map();
         observer = null;
         addClaim(e) {
@@ -517,90 +530,113 @@ let x = new Map(),
         matchEntries(e) {
             for (let t of e) {
                 let e;
-                e =
-                    "iframe" === t.initiatorType
-                        ? t.name
-                        : (function (e) {
-                              let t = e.search(/[?#]/);
-                              return -1 === t ? e : e.slice(0, t);
-                          })(t.name);
-                let n = this.claimsByKey.get(e);
-                null != n &&
-                    (function (e, t) {
-                        let n = null;
-                        for (let i of e) {
-                            let e = null == i.entry,
-                                r = i.startTime <= t.startTime,
-                                a = null != n ? n.startTime : -1;
-                            e && r && i.startTime >= a && (n = i);
-                        }
-                        null != n && (n.entry = t);
-                    })(n, t);
+                if (
+                    (e =
+                        t.initiatorType === N
+                            ? t.name
+                            : (function (e) {
+                                  let t = e.search(/[?#]/);
+                                  return -1 === t ? e : e.slice(0, t);
+                              })(t.name)).endsWith(S.Rsh.APPLICATIONS_PUBLIC) &&
+                    t.initiatorType !== N
+                ) {
+                    let n = e.slice(0, -S.Rsh.APPLICATIONS_PUBLIC.length);
+                    for (let i of new URLSearchParams(t.name.slice(e.length)).getAll("application_ids"))
+                        this.matchEntry(n + S.Rsh.APPLICATION_PUBLIC(i), t);
+                } else this.matchEntry(e, t);
             }
         }
+        matchEntry(e, t) {
+            let n = this.claimsByKey.get(e);
+            null != n &&
+                (function (e, t) {
+                    let n = null;
+                    for (let i of e) {
+                        if (i.kind === p.tP.APPLICATION) {
+                            if (
+                                t.responseEnd <= i.startTime ||
+                                t.responseStatus >= 400 ||
+                                (null != i.endTime && t.responseEnd > i.endTime)
+                            )
+                                continue;
+                            let e = i.entry;
+                            (null == e ||
+                                (0 === e.responseStatus && (t.responseStatus > 0 || t.responseEnd > e.responseEnd))) &&
+                                (i.entry = t);
+                            continue;
+                        }
+                        let e = null == i.entry,
+                            r = i.startTime <= t.startTime,
+                            a = null != n ? n.startTime : -1;
+                        e && r && i.startTime >= a && (n = i);
+                    }
+                    null != n && (n.entry = t);
+                })(n, t);
+        }
     })(),
-    F = new Set([p.cu.SIDEBAR_MOUSEDOWN, p.cu.NAVIGATION]);
-function B(e, t, n, i) {
+    B = new Set([p.cu.SIDEBAR_MOUSEDOWN, p.cu.NAVIGATION]);
+function V(e, t, n, i) {
     var a;
     let s,
-        o = x.get(t);
+        o = k.get(t);
     switch (o?.phase) {
         case void 0:
-        case y.CLOSED:
+        case b.CLOSED:
             break;
-        case y.STARTED:
+        case b.STARTED:
             return o;
-        case y.LAUNCHED:
+        case b.LAUNCHED:
             o.finish({ type: p.Vj.SUPERSEDED });
     }
-    let d = new L({
+    let d = new D({
         frameId: t,
         applicationId: n,
         surface: i,
         trigger: e,
-        detailCollected: (0, U.L)(),
-        requestFrameReport: j,
+        detailCollected: (0, G.L)(),
+        requestFrameReport: W,
+        watchApplication: z,
         mainWindow: window,
-        afterNextPaint: P,
-        isPageHidden: q,
-        watchPageVisibility: J,
-        poolVisibility: ((a = t), (s = E.A.getFrame(a)), (0, w.x1)(s) ? s.data.poolVisibility : "unpooled"),
-        traceGrant: null != (0, U.f)(),
+        afterNextPaint: U,
+        isPageHidden: J,
+        watchPageVisibility: ee,
+        poolVisibility: ((a = t), (s = E.A.getFrame(a)), (0, x.x1)(s) ? s.data.poolVisibility : "unpooled"),
+        traceGrant: null != (0, G.f)(),
         resources: (function (e) {
             let t = [],
-                n = S((0, l.SR)(e));
+                n = C((0, l.SR)(e));
             null != n && t.push({ kind: p.tP.PROXY_TICKET, key: n });
             let i = (0, l.ah)(e);
             if (null != i) {
-                let e = S(i);
+                let e = C(i);
                 null != e && t.push({ kind: p.tP.PREWARM, key: e });
             }
             let a = [],
                 s = (0, u.pl)(e);
             if (null != s) {
-                let e = S(s);
+                let e = C(s);
                 null != e && a.push({ kind: p.tP.CSP, key: e });
             }
             let o = [],
-                d = S((0, r.TP)() + G.Rsh.APPLICATION_PUBLIC(e));
+                d = C((0, r.TP)() + S.Rsh.APPLICATION_PUBLIC(e));
             return (
                 null != d && o.push({ kind: p.tP.APPLICATION, key: d }),
                 { [p.aY.PROXY_TICKET]: t, [p.aY.CSP]: a, [p.aY.APPLICATION]: o }
             );
         })(n),
-        resourceMatcher: k,
-        onClose: W,
+        resourceMatcher: F,
+        onClose: Y,
     });
-    return (x.set(t, d), J(window), d);
-}
-function V(e) {
-    return x.get(e) ?? null;
+    return (k.set(t, d), ee(window), d);
 }
 function H(e) {
-    let t = E.A.getFrameByIframeId(e);
-    return null == t ? null : V(t.id);
+    return k.get(e) ?? null;
 }
-function j(e, t) {
+function j(e) {
+    let t = E.A.getFrameByIframeId(e);
+    return null == t ? null : H(t.id);
+}
+function W(e, t) {
     let { iframeId: n, requestNumber: i } = t;
     a.h.dispatch({
         type: "FRAME_LAUNCH_REPORT_REQUEST",
@@ -611,8 +647,8 @@ function j(e, t) {
         requestNumber: i,
     });
 }
-function W(e, t) {
-    (x.get(e.frameId) === e && x.delete(e.frameId),
+function Y(e, t) {
+    (k.get(e.frameId) === e && k.delete(e.frameId),
         a.h.dispatch({ type: "FRAME_LAUNCH_TIMING_CLOSED", record: t }),
         t.detailCollected &&
             (function (e, t) {
@@ -637,91 +673,80 @@ function W(e, t) {
                         (performance.mark(r, { startTime: t + e.visibleMs }), i.marks.push(r));
                     }
                 } catch {}
-                for (M.push(i); M.length > 20;) {
-                    let e = M.shift();
+                for (w.push(i); w.length > 20;) {
+                    let e = w.shift();
                     for (let t of e.measures) performance.clearMeasures(t);
                     for (let t of e.marks) performance.clearMarks(t);
                 }
             })(t, e.startTime));
 }
-function Y(e, t) {
-    let n = x.get(e);
+function K(e, t) {
+    let n = k.get(e);
     return null != n && n.isLaunch(t) ? n : null;
-}
-function K(e) {
-    let { frameId: t, applicationId: n, launchRequestId: i } = e,
-        r = x.get(t);
-    null == r ||
-        r.phase !== y.STARTED ||
-        (r.markLaunchStarted(i),
-        r.hasStep(p.aY.APPLICATION) ||
-            r.span(p.aY.APPLICATION, (e) => {
-                var t, i;
-                return c.A.isHydrated(n)
-                    ? (e.setStatus(p.xo.CACHED), Promise.resolve())
-                    : ((t = r),
-                      (i = n),
-                      new Promise((e) => {
-                          c.A.addConditionalChangeListener(
-                              () => t.phase !== y.CLOSED && (!c.A.isHydrated(i) || (e(), !1)),
-                              !1,
-                          );
-                      }));
-            }));
 }
 function $(e) {
     let { frameId: t, launchRequestId: n } = e;
-    Y(t, n)?.markDispatched();
+    k.get(t)?.markLaunchStarted(n);
 }
-function z(e) {
-    let { frameId: t, launchRequestId: n, error: i } = e;
-    Y(t, n)?.finish({ type: p.Vj.FAILED, error: i });
+function z(e, t) {
+    let { applicationId: n } = e;
+    c.A.isHydrated(n)
+        ? t(p.xo.CACHED)
+        : c.A.addConditionalChangeListener(() => e.phase !== b.CLOSED && (!c.A.isHydrated(n) || (t(p.xo.OK), !1)), !1);
 }
 function X(e) {
-    let { frameId: t, poolVisibility: n } = e;
-    x.get(t)?.markPoolVisibility(n);
+    let { frameId: t, launchRequestId: n } = e;
+    K(t, n)?.markDispatched();
 }
 function q(e) {
+    let { frameId: t, launchRequestId: n, error: i } = e;
+    K(t, n)?.finish({ type: p.Vj.FAILED, error: i });
+}
+function Q(e) {
+    let { frameId: t, poolVisibility: n } = e;
+    k.get(t)?.markPoolVisibility(n);
+}
+function J(e) {
     return "hidden" === e.document.visibilityState;
 }
-let Q = new WeakSet();
-function J(e) {
-    Q.has(e) || (Q.add(e), e.document.addEventListener("visibilitychange", Z));
-}
-function Z() {
-    for (let e of x.values()) e.updatePageVisibility();
-}
+let Z = new WeakSet();
 function ee(e) {
-    let { frameId: t } = e;
-    x.get(t)?.finish({ type: p.Vj.STOPPED });
+    Z.has(e) || (Z.add(e), e.document.addEventListener("visibilitychange", et));
 }
 function et() {
-    for (let e of x.values()) e.drop();
-    x.clear();
+    for (let e of k.values()) e.updatePageVisibility();
 }
 function en(e) {
+    let { frameId: t } = e;
+    k.get(t)?.finish({ type: p.Vj.STOPPED });
+}
+function ei() {
+    for (let e of k.values()) e.drop();
+    k.clear();
+}
+function er(e) {
     let { channelId: t } = e,
         n = null;
-    for (let e of (null != t && (n = (0, A.A)(t)), [...x.values()])) {
+    for (let e of (null != t && (n = (0, A.A)(t)), [...k.values()])) {
         let t = null != n && e.frameId === n.frameId,
-            i = e.phase === y.STARTED;
-        !t && i && F.has(e.trigger) && e.finish({ type: p.Vj.ABANDONED });
+            i = e.phase === b.STARTED;
+        !t && i && B.has(e.trigger) && e.finish({ type: p.Vj.ABANDONED });
     }
     if (null == n || null != E.A.getFrame(n.frameId)) return;
     let i = (0, _.JK)().location.state;
     if ((0, o.rm)() || i?.appChannelClosed === !0 || (0, d.z)(n.frameId)) return;
     let { frameId: r, applicationId: a, surface: s } = n;
-    B(p.cu.NAVIGATION, r, a, s);
+    V(p.cu.NAVIGATION, r, a, s);
 }
-class ei extends s.A {
+class ea extends s.A {
     actions = {
-        FRAME_LAUNCH_START: K,
-        FRAME_LAUNCH: $,
-        FRAME_LAUNCH_FAIL: z,
-        FRAME_POOL_VISIBILITY_UPDATE: X,
-        FRAME_STOP: ee,
-        LOGOUT: et,
-        CHANNEL_SELECT: en,
+        FRAME_LAUNCH_START: $,
+        FRAME_LAUNCH: X,
+        FRAME_LAUNCH_FAIL: q,
+        FRAME_POOL_VISIBILITY_UPDATE: Q,
+        FRAME_STOP: en,
+        LOGOUT: ei,
+        CHANNEL_SELECT: er,
     };
 }
-let er = new ei();
+let es = new ea();
