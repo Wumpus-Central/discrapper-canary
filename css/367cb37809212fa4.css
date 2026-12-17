@@ -121,7 +121,9 @@
 }
 
 .scroller_5rJzHy {
-    gap: 24px
+    gap: 24px;
+    margin-inline-start: calc(var(--space-4)*-1);
+    padding-inline-start: var(--space-4)
 }
 
 .cards_5rJzHy {
@@ -349,4 +351,4 @@
     overflow: hidden
 }
 
-/*# sourceMappingURL=69eabefb74023548.css.map*/
+/*# sourceMappingURL=367cb37809212fa4.css.map*/
