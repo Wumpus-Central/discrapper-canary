@@ -9,8 +9,8 @@ var n = r(477900),
     c = r(408278),
     p = r(32880),
     h = r(564218),
-    m = r(258576),
-    f = r(146587);
+    f = r(258576),
+    m = r(146587);
 function _() {
     let e = a.useRef(null),
         t = a.useRef(null),
@@ -35,7 +35,7 @@ function _() {
                     buttonRef: t,
                     variant: "secondary",
                     size: "sm",
-                    text: f.intl.string(m.default.YOqDDO),
+                    text: m.intl.string(f.default.YOqDDO),
                     loading: d,
                     onClick: function () {
                         (i?.(!0), window.addEventListener("focus", p, { once: !0 }), e.current?.click());
@@ -88,7 +88,7 @@ r.d(
     {
         A: function (e) {
             let { record: t, children: a } = e,
-                s = f.intl.string(m.default.PS0IEO);
+                s = m.intl.string(f.default.PS0IEO);
             return (0, n.jsxs)(i.B, {
                 direction: "horizontal",
                 align: "center",

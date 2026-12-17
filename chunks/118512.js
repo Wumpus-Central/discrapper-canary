@@ -8,7 +8,7 @@ let a = new Map();
 function u() {
     i.setState({ request: null });
 }
-function s(e) {
+function o(e) {
     return i.getState().request?.projectId === e;
 }
 n.d(
@@ -18,7 +18,7 @@ n.d(
         B0: function (e) {
             i.setState({ request: e });
         },
-        EC: s,
+        EC: o,
         GC: u,
         Lm: function (e) {
             return i.getState().startingProjectIds.has(e);
@@ -42,7 +42,7 @@ n.d(
                         a.set(e, (a.get(e) ?? 0) + 1),
                         () => {
                             let t = (a.get(e) ?? 1) - 1;
-                            t > 0 ? a.set(e, t) : (a.delete(e), s(e) && u());
+                            t > 0 ? a.set(e, t) : (a.delete(e), o(e) && u());
                         }
                     ),
                     [e],

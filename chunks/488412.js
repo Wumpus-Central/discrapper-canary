@@ -20,7 +20,7 @@ let c = new Set(["queue_ms", "dns_ms", "connect_ms", "tls_ms", "request_ms", "do
 function h(e, t) {
     return { label: e, value: t, block: t.length > 80 || t.includes("\n") };
 }
-function m(e) {
+function f(e) {
     return `$${e.toFixed(e < 1 ? 3 : 2)}`;
 }
 r.d(
@@ -42,7 +42,7 @@ r.d(
                 .filter((e) => "" !== e)
                 .join(" \xb7 ");
         },
-        UK: m,
+        UK: f,
         Zy: o,
         _y: function (e) {
             if (e < 1e3) return String(e);
@@ -90,7 +90,7 @@ r.d(
                               : "model" === s.service
                                 ? "Usage"
                                 : "Details"),
-                    u = "cost_usd" === t ? m(Number(r)) : String(r);
+                    u = "cost_usd" === t ? f(Number(r)) : String(r);
                 a.set(n, [...(a.get(n) ?? []), h(t.replace(/_/g, " "), u)]);
             }
             return [

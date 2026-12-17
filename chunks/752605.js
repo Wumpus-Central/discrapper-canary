@@ -4,8 +4,8 @@ var l = n(582128),
     r = n(260498),
     a = n(426035),
     u = n(959508),
-    s = n(505807),
-    o = n(29790),
+    o = n(505807),
+    s = n(29790),
     c = n(722701),
     d = n(984782),
     p = n(381991),
@@ -75,8 +75,8 @@ function P(e, t, P) {
                                 return (
                                     null != (0, d.a1)(n, l, p) ||
                                     (l?.safetyHold !== !0 &&
-                                        ((0, o.oH)(l?.views) ||
-                                            (0, s.T)(l?.views, u.A.getPending(e), {
+                                        ((0, s.oH)(l?.views) ||
+                                            (0, o.T)(l?.views, u.A.getPending(e), {
                                                 personal: "user" === n.install_scope,
                                             })))
                                 );

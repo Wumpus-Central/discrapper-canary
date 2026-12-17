@@ -15,8 +15,8 @@ l.d(
         A: function (e, t) {
             let l = (0, r.bG)([o.A], () => o.A.hidePersonalInformation),
                 p = (0, c.B5)(e),
-                m = (0, r.cf)([u.A], () => Object.fromEntries(p.map((e) => [e.id, u.A.getStatus(e.id)])), [p]),
-                h = i.useMemo(
+                h = (0, r.cf)([u.A], () => Object.fromEntries(p.map((e) => [e.id, u.A.getStatus(e.id)])), [p]),
+                m = i.useMemo(
                     () =>
                         p.map((t) => ({
                             id: t.id,
@@ -26,15 +26,15 @@ l.d(
                                 size: s._3.SIZE_24,
                                 src: t.getAvatarURL(e, 24),
                                 "aria-hidden": !0,
-                                status: m[t.id],
+                                status: h[t.id],
                             }),
                             description: (0, c.hY)(t, l),
                         })),
-                    [e, l, m, p],
+                    [e, l, h, p],
                 ),
                 g = (0, c.S6)(e, t);
             return {
-                options: h,
+                options: m,
                 onQueryChange: i.useCallback((e) => g(e.currentTarget.value), [g]),
                 matchSorterOptions: f,
             };

@@ -14,7 +14,7 @@ l.d(
     {
         A: function (e) {
             let { fieldId: t, label: l, help: d, labelsInput: c = !0, optional: f = !1, status: p } = e,
-                { labelId: m, markId: h, helpId: g } = o(t);
+                { labelId: h, markId: m, helpId: g } = o(t);
             return (0, n.jsxs)("div", {
                 className: u.R_,
                 children: [
@@ -24,7 +24,7 @@ l.d(
                             (0, n.jsx)(i.E, {
                                 tag: c ? "label" : "span",
                                 htmlFor: c ? t : void 0,
-                                id: m,
+                                id: h,
                                 variant: "body-sm/semibold",
                                 color: "text-strong",
                                 children: l,
@@ -32,7 +32,7 @@ l.d(
                             f
                                 ? (0, n.jsx)(i.E, {
                                       tag: "span",
-                                      id: h,
+                                      id: m,
                                       variant: "body-xs/normal",
                                       color: "text-muted",
                                       children: s.intl.string(a.default["3q5CYS"]),

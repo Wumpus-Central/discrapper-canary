@@ -18,8 +18,8 @@ l.d(
             let {
                     fieldId: t,
                     name: l,
-                    label: m,
-                    help: h,
+                    label: h,
+                    help: m,
                     hosts: g,
                     stored: v,
                     replacing: b,
@@ -32,7 +32,7 @@ l.d(
                 w = v && !b && "" === j,
                 { labelId: _, helpId: S } = (0, d.x)(t),
                 E = `${t}-hosts`,
-                C = null != h && "" !== h,
+                C = null != m && "" !== m,
                 P = null != g && g.length > 0,
                 I = [C ? S : null, P ? E : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
@@ -42,8 +42,8 @@ l.d(
                 children: [
                     (0, n.jsx)(d.A, {
                         fieldId: t,
-                        label: m,
-                        help: h,
+                        label: h,
+                        help: m,
                         labelsInput: !w,
                         status: v
                             ? (0, n.jsxs)("span", {
@@ -80,7 +80,7 @@ l.d(
                                       variant: "secondary",
                                       size: "sm",
                                       text: f.intl.string(c.default.du47JY),
-                                      "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: m }),
+                                      "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: h }),
                                       disabled: A,
                                       onClick: y,
                                   }),

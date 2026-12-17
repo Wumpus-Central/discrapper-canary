@@ -10,8 +10,8 @@ var n = l(477900),
     c = l(503698),
     f = l.n(c),
     p = l(855986),
-    m = l(939249),
-    h = l(47167),
+    h = l(939249),
+    m = l(47167),
     g = l(734057),
     v = l(52133),
     b = l(71393),
@@ -44,7 +44,7 @@ var T = l(129223);
 function N(e) {
     let { channelId: t, label: l } = e,
         n = (0, p.bG)([g.A], () => g.A.getChannel(t), [t]);
-    return (0, h.Ay)(n, !0) ?? l;
+    return (0, m.Ay)(n, !0) ?? l;
 }
 function L(e) {
     var t;
@@ -170,7 +170,7 @@ function L(e) {
     if ("hidden" === o.status) return null;
     if ("unavailable" === o.status) return u;
     let c = "app_channel" === s.type && u.startsWith("#") ? (0, n.jsx)(N, { channelId: s.channelId, label: u }) : u;
-    return (0, n.jsx)(m.D, {
+    return (0, n.jsx)(h.D, {
         tag: "a",
         role: "link",
         className: f()(T.n, { [T.o]: !0 === o.muted }),

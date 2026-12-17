@@ -20,8 +20,8 @@ function d(e) {
 let c = /(`[^`]*`|\[[^\]]*\]\((?:[^()]|\([^()]*\))*\)|<[^>\s]+>)/g,
     f = /\bhttps?:\/\/[^\s<]+/gi,
     p = /[.,!?;:"'\]]$/,
-    m = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
-    h = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
+    h = /^(?:[^()\s\\]|\([^()\s\\]*\))+$/,
+    m = /^https?:\/\/(?:www\.)?([^/?#:]+)/i;
 function g(e, t) {
     return e.split(t).length - 1;
 }
@@ -45,8 +45,8 @@ function v(e) {
                                                 t = t.slice(0, -1);
                                             return t;
                                         })(e),
-                                        l = h.exec(t)?.[1];
-                                    return null != l && m.test(t) ? `[${l}](${t})${e.slice(t.length)}` : e;
+                                        l = m.exec(t)?.[1];
+                                    return null != l && h.test(t) ? `[${l}](${t})${e.slice(t.length)}` : e;
                                 }),
                       )
                       .join("")
