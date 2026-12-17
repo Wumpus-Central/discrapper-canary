@@ -1025,8 +1025,9 @@ function nS(e) {
     let { targetElementRef: t } = e,
         { value: n } = (0, tM.U)(),
         i = (0, E.bG)([ta.default], () => (0, n_.qj)(ta.default.getCurrentUser())),
-        a = "off" === n;
-    return !__OVERLAY__ && ("auto" === n || (a && i)) ? (0, r.jsx)(nN, { targetElementRef: t, isOff: a }) : null;
+        a = "off" === n,
+        { isQuestBarEmpty: s } = (0, M.c9)();
+    return s && !__OVERLAY__ && ("auto" === n || (a && i)) ? (0, r.jsx)(nN, { targetElementRef: t, isOff: a }) : null;
 }
 function nN(e) {
     let { targetElementRef: t, isOff: n } = e,
