@@ -7,21 +7,25 @@ let a = (0, i.mj)({
     variations: { 1: { enabled: !0 } },
 });
 function s() {
-    return (0, r.uF)() && window.DiscordNative?.os.arch === "arm64";
+    return (0, r.uF)() && window.DiscordNative?.os?.arch === "arm64";
 }
 n.d(
     t,
     {},
     {
-        D: function (e) {
+        Ds: function (e) {
             let { location: t } = e,
                 { enabled: n } = a.useConfig({ location: t }, { autoTrackExposure: !1 });
-            return !s() && n;
+            return (!s() || "function" == typeof window.DiscordNative?.app?.getPhoenixVersion) && n;
         },
-        I: function (e) {
+        IJ: function (e) {
             let { location: t } = e,
                 { autoTrackExposure: n = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return !s() && a.getConfig({ location: t }, { autoTrackExposure: n }).enabled;
+            return (
+                (!s() || "function" == typeof window.DiscordNative?.app?.getPhoenixVersion) &&
+                a.getConfig({ location: t }, { autoTrackExposure: n }).enabled
+            );
         },
+        ki: s,
     },
 );

@@ -11,8 +11,8 @@ var l = n(477900),
     h = n(324593),
     m = n(855986),
     g = n(521489),
-    f = n(568602),
-    x = n(775602),
+    x = n(568602),
+    f = n(775602),
     y = n(531685),
     v = n(203982),
     A = n(140735),
@@ -189,7 +189,7 @@ var es = n(284009),
     eh = n(253932),
     em = n(480423);
 let eg = "refresh_sm";
-function ef(e) {
+function ex(e) {
     let { category: t, onClick: n, active: i, dismissibleBadge: s } = e,
         { useTitle: o, useSubnavLabel: c, key: u, usePersistentBadge: d } = t,
         h = d?.(),
@@ -205,9 +205,9 @@ function ef(e) {
             [i, s, h],
         ),
         g = o?.(),
-        f = c?.() ?? g;
+        x = c?.() ?? g;
     return (
-        ea()(null != f, "[SettingsSubnavigationCategory] Category must have a title"),
+        ea()(null != x, "[SettingsSubnavigationCategory] Category must have a title"),
         (0, l.jsx)(q.tG, {
             id: u,
             children: (e) =>
@@ -221,7 +221,7 @@ function ef(e) {
                             ...e,
                             role: "link",
                             "aria-current": i ? "location" : void 0,
-                            children: [(0, l.jsx)(a.E, { variant: "body-md/normal", color: "none", children: f }), m],
+                            children: [(0, l.jsx)(a.E, { variant: "body-md/normal", color: "none", children: x }), m],
                         },
                         u,
                     ),
@@ -229,7 +229,7 @@ function ef(e) {
         })
     );
 }
-function ex(e) {
+function ef(e) {
     let t,
         n,
         i,
@@ -240,10 +240,10 @@ function ex(e) {
     r.useLayoutEffect(() => {
         a && g(!0);
     }, [a]);
-    let f = r.useMemo(() => c.findIndex((e) => e.key === h), [c, h]);
+    let x = r.useMemo(() => c.findIndex((e) => e.key === h), [c, h]);
     r.useEffect(() => {
         if (!a) {
-            let e = x.current;
+            let e = f.current;
             null != e &&
                 ((e.style.height = `${e.scrollHeight}px`),
                 window.getComputedStyle(e).height,
@@ -253,7 +253,7 @@ function ex(e) {
                 }));
         }
     }, [a]);
-    let x = r.useRef(null),
+    let f = r.useRef(null),
         [y, v] = r.useState(a ? "auto" : "0");
     return (
         (t = r.useRef(null)),
@@ -324,17 +324,17 @@ function ex(e) {
         (0, l.jsx)("div", {
             className: em.lK,
             style: { height: y, opacity: +!!a },
-            ref: x,
+            ref: f,
             children:
                 m &&
                 (0, l.jsx)(ey, {
-                    index: f,
+                    index: x,
                     activeKey: h,
                     categories: c,
                     visibleContent: u,
                     dismissibleBadges: d,
                     onMount: function () {
-                        let e = x.current;
+                        let e = f.current;
                         null != e &&
                             ((e.style.height = `${e.scrollHeight}px`),
                             Promise.all(e.getAnimations().map((e) => e.finished))
@@ -372,10 +372,10 @@ function ey(e) {
                         let [d, h] = [n.current.getBoundingClientRect(), i.current.getBoundingClientRect()],
                             m = d.width / 2,
                             g = (h.y - d.y) / m,
-                            f = h.height / m;
-                        (s.current || r || x.Ay.useReducedMotion || -1 === o.current
-                            ? (c.y.set(g), c.height.set(f))
-                            : u({ y: g, height: f }),
+                            x = h.height / m;
+                        (s.current || r || f.Ay.useReducedMotion || -1 === o.current
+                            ? (c.y.set(g), c.height.set(x))
+                            : u({ y: g, height: x }),
                             (s.current = !1),
                             (a.current = t),
                             (o.current = e));
@@ -421,7 +421,7 @@ function ey(e) {
             i.map((e) => {
                 let t = et(e.key, s, a);
                 return (0, l.jsx)(
-                    ef,
+                    ex,
                     {
                         onClick: () => {
                             var t;
@@ -453,10 +453,10 @@ function eA(e) {
             icon: h,
             StronglyDiscouragedCustomComponent: m,
             usePersistentBadge: g,
-            useTitle: f,
-            variant: x = "default",
+            useTitle: x,
+            variant: f = "default",
         } = s,
-        y = f?.(),
+        y = x?.(),
         v = (function (e) {
             switch (e) {
                 case "default":
@@ -464,7 +464,7 @@ function eA(e) {
                 case "destructive":
                     return "text-feedback-critical";
             }
-        })(x),
+        })(f),
         A = (function (e) {
             switch (e) {
                 case "default":
@@ -472,7 +472,7 @@ function eA(e) {
                 case "destructive":
                     return en.A.colors.ICON_FEEDBACK_CRITICAL;
             }
-        })(x),
+        })(f),
         p = g?.(n),
         j = r.useMemo(
             () =>
@@ -494,7 +494,7 @@ function eA(e) {
                 role: "link",
                 "aria-current": n ? "page" : void 0,
                 "aria-expanded": i,
-                className: N()(ev.AS, { [ev.vu]: n, [ev.RD]: "destructive" === x }),
+                className: N()(ev.AS, { [ev.vu]: n, [ev.RD]: "destructive" === f }),
                 onClick: t,
                 children: [
                     null != m
@@ -537,10 +537,10 @@ function ep(e) {
                   }
                 : t.onClick,
         g = null != o,
-        f = r.useMemo(
+        x = r.useMemo(
             () =>
                 null != h && g
-                    ? (0, l.jsx)(ex, {
+                    ? (0, l.jsx)(ef, {
                           active: d,
                           isTopLevelPanelVisible: u,
                           visibleCategories: h,
@@ -550,7 +550,7 @@ function ep(e) {
                     : null,
             [h, g, d, u, n, i],
         ),
-        x = r.useMemo(() => et(t.key, n, i), [t.key, n, i]);
+        f = r.useMemo(() => et(t.key, n, i), [t.key, n, i]);
     return s
         ? (0, l.jsx)(eA, {
               panelKey: a?.key,
@@ -558,8 +558,8 @@ function ep(e) {
               active: d,
               "aria-expanded": null != h ? d : void 0,
               node: t,
-              dismissibleBadge: x,
-              children: f,
+              dismissibleBadge: f,
+              children: x,
           })
         : (0, l.jsx)(q.tG, {
               id: a?.key ?? t.key,
@@ -570,9 +570,9 @@ function ep(e) {
                       active: d,
                       "aria-expanded": null != h ? d : void 0,
                       node: t,
-                      dismissibleBadge: x,
+                      dismissibleBadge: f,
                       listItemProps: e,
-                      children: f,
+                      children: x,
                   }),
           });
 }
@@ -628,7 +628,7 @@ function eS(e) {
     r.useEffect(() => {
         J.A.registerBadges(m, g);
     }, [m, g]);
-    let [f, x] = r.useMemo(() => {
+    let [x, f] = r.useMemo(() => {
             let e = [],
                 t = [];
             return (
@@ -677,7 +677,7 @@ function eS(e) {
                                             }),
                                         }),
                                     (0, l.jsx)("div", {
-                                        children: f.map((e) =>
+                                        children: x.map((e) =>
                                             (0, l.jsx)(
                                                 eE,
                                                 { section: e, visibleContent: g, dismissibleBadges: m },
@@ -686,7 +686,7 @@ function eS(e) {
                                         ),
                                     }),
                                     null != o && (0, l.jsx)(o, {}),
-                                    null != a && 0 === x.length && (0, l.jsx)(a, {}),
+                                    null != a && 0 === f.length && (0, l.jsx)(a, {}),
                                 ],
                             }),
                             (0, l.jsx)("nav", {
@@ -709,7 +709,7 @@ function eS(e) {
                                                         className: ej.jV,
                                                         ...n,
                                                         ref: t,
-                                                        children: x.map((e) =>
+                                                        children: f.map((e) =>
                                                             (0, l.jsx)(
                                                                 eN,
                                                                 { section: e, visibleContent: g, dismissibleBadges: m },
@@ -788,24 +788,24 @@ function ek(e) {
             clearSearchQuery: h,
         } = e,
         m = D.A.useField("currentPanelKey"),
-        { node: g, visibleDirectory: f, accessibleDirectory: x } = (0, eC.Ay)(t, d ?? ""),
-        y = null != n && f.entry(n)?.parentPanelKey != null ? n : i,
+        { node: g, visibleDirectory: x, accessibleDirectory: f } = (0, eC.Ay)(t, d ?? ""),
+        y = null != n && x.entry(n)?.parentPanelKey != null ? n : i,
         v = r.useMemo(() => {
-            let e = x.entry(m ?? y)?.parentPanelKey;
-            if (null != e) return x.getPanelOrThrow(e);
-        }, [m, x, y]),
+            let e = f.entry(m ?? y)?.parentPanelKey;
+            if (null != e) return f.getPanelOrThrow(e);
+        }, [m, f, y]),
         { navigateWithValidation: E } = (0, eb.L_)(),
         N = r.useMemo(() => () => E(s), [E, s]);
     r.useEffect(() => {
         w.A.init({
-            accessibleDirectory: x,
+            accessibleDirectory: f,
             onViewChange: c,
             navigateWithValidation: (e, t) => {
-                (null == f.entry(e) && h?.(), E(t));
+                (null == x.entry(e) && h?.(), E(t));
             },
             closeWithValidation: N,
         });
-    }, [x, E, c, h, f, N]);
+    }, [f, E, c, h, x, N]);
     let [b, C] = r.useState(!0);
     (0, S.Ay)(
         () => (
@@ -816,8 +816,8 @@ function ek(e) {
             }
         ),
     );
-    let I = r.useMemo(() => ({ visibleDirectory: f, accessibleDirectory: x }), [f, x]),
-        k = null != m ? f.get(m) : void 0,
+    let I = r.useMemo(() => ({ visibleDirectory: x, accessibleDirectory: f }), [x, f]),
+        k = null != m ? x.get(m) : void 0,
         P = b ? void 0 : (k ?? v),
         _ = P?.useTitle() ?? F.intl.string(F.t["3D5yo/"]);
     return (0, l.jsx)(Z.x.Provider, {
@@ -863,7 +863,7 @@ function eT(e) {
         [A, p] = r.useState(!1),
         [j, S] = r.useState(1.4),
         E = r.useRef(null),
-        N = (0, m.bG)([x.Ay], () => x.Ay.useReducedMotion),
+        N = (0, m.bG)([f.Ay], () => f.Ay.useReducedMotion),
         b = (0, m.bG)([y.A], () => y.A.isFocused());
     return (
         r.useEffect(() => {
@@ -880,7 +880,7 @@ function eT(e) {
                 }
             );
         }, [N, b]),
-        (0, l.jsx)(f.b, {
+        (0, l.jsx)(x.b, {
             isShaking: A,
             intensity: j,
             children: (0, l.jsx)(g.N, {
@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eY.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "697543",
-        r = "abd1e2f2fbb9c786f9bb3ffff9abb51c773359e5".substring(0, 7),
+        n = "697544",
+        r = "649e797f26615ac939fa74a0583da40f72531c05".substring(0, 7),
         i = eU.A?.app.getVersion(),
         s = eU.A?.app.getBuildNumber(),
         o = eU.A?.app.getAppArch(),
         c = eq.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797466154763", !1) : null,
+        u = null != c ? (0, eQ.A)("1797466169960", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
