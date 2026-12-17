@@ -3307,6 +3307,7 @@ function rb(e, t, n, l) {
 let rj = {
     [tr.rbe.GUILD_TEXT]: "text",
     [tr.rbe.GUILD_VOICE]: "voice",
+    [tr.rbe.GUILD_CATEGORY]: "category",
     [tr.rbe.GUILD_ANNOUNCEMENT]: "announcement",
     [tr.rbe.GUILD_STAGE_VOICE]: "stage",
     [tr.rbe.GUILD_FORUM]: "forum",
@@ -3338,8 +3339,10 @@ let rw = { channel: "#", role: "@", user: "@", project: "", server: "" },
         project: [em.default.twlOb6, em.default.twlOb6],
         server: [em.default.ZWXDeI, em.default.ZWXDeI],
     };
-function rA(e, t) {
-    return eh.intl.string(rk[e][+!!t]);
+function rA(e, t, n) {
+    return "channel" === e && "category" === n
+        ? eh.intl.string(t ? em.default.PGwenO : em.default["8sgO6Y"])
+        : eh.intl.string(rk[e][+!!t]);
 }
 var rI = n(658675),
     rS = n(22231),
@@ -3571,7 +3574,12 @@ function r7(e) {
     })({ projectId: t, guildId: n, ...r }),
     null == i)
         ? l
-        : (0, u.jsx)(r4, { ...r, guildId: n, options: i, placeholder: rA("channel", !0 === r.question.multi_select) });
+        : (0, u.jsx)(r4, {
+              ...r,
+              guildId: n,
+              options: i,
+              placeholder: rA("channel", !0 === r.question.multi_select, r.question.channel_filter),
+          });
 }
 function r8(e) {
     let { guildId: t, ...n } = e,
@@ -4584,7 +4592,10 @@ function iw(e) {
                       ...(null == t ? {} : { guildId: t }),
                       ...("" === n ? {} : { custom: n }),
                       text: [
-                          ...eI.map((t) => (t.name.startsWith(rw[e]) ? t.name : `${rw[e]}${t.name}`)),
+                          ...eI.map((t) => {
+                              let n = "channel" === e && "category" === t.channel_type ? "" : rw[e];
+                              return t.name.startsWith(n) ? t.name : `${n}${t.name}`;
+                          }),
                           ...("" === n ? [] : [n]),
                       ].join(", "),
                   })
@@ -5425,11 +5436,13 @@ function al(e, t, n) {
                                                                       .join(", ");
                                                               case "channel":
                                                                   return l
-                                                                      .map((e) => {
-                                                                          let t = n(e);
-                                                                          return null != t
-                                                                              ? `#${t}`
-                                                                              : eh.intl.string(em.default.Fw9G9A);
+                                                                      .map((t) => {
+                                                                          let l = n(t);
+                                                                          return null == l
+                                                                              ? eh.intl.string(em.default.Fw9G9A)
+                                                                              : "category" === e.channel_filter
+                                                                                ? l
+                                                                                : `#${l}`;
                                                                       })
                                                                       .join(", ");
                                                               case "game":

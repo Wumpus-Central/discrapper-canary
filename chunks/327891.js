@@ -231,7 +231,7 @@ class I extends h {
         return new I({
             id: e.id ?? this.id,
             name: e.name ?? this.name,
-            icon: e.icon ?? this.icon,
+            icon: void 0 !== e.icon ? e.icon : this.icon,
             splash: e.splash ?? this.splash,
             overlay: e.overlay ?? this.overlay,
             overlayWarn: e.overlayWarn ?? this.overlayWarn,

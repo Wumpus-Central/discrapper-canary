@@ -4,8 +4,8 @@ var l = n(582128),
     r = n(855986),
     a = n(587895),
     u = n(47167),
-    s = n(734057),
-    o = n(317525),
+    o = n(734057),
+    s = n(317525),
     c = n(71393),
     d = n(576705),
     p = n(994500),
@@ -104,7 +104,7 @@ n.d(
                     previewCoverImage: R,
                     removedBotPermissions: G,
                 } = (0, r.cf)(
-                    [g.Ay, _.A, a.A, c.A, o.A, d.A],
+                    [g.Ay, _.A, a.A, c.A, s.A, d.A],
                     () =>
                         (function (e) {
                             let t = null == e ? null : g.Ay.getProject(e);
@@ -138,11 +138,11 @@ n.d(
                 ),
                 V = (0, r.bG)([y.A], () => (null == e ? null : y.A.getPending(e)), [e]),
                 $ = (0, r.bG)(
-                    [s.A, d.A, f.default, p.A],
+                    [o.A, d.A, f.default, p.A],
                     () => {
                         var e, t, l, i;
                         return (
-                            (e = s.A),
+                            (e = o.A),
                             (t = d.A),
                             (l = f.default),
                             (i = p.A),
@@ -177,10 +177,10 @@ n.d(
                                       n,
                                       l,
                                       { project: i, status: r, pendingBotPermissions: a, removedBotPermissions: u } = e,
-                                      s = q(i, r, e.pendingPlacement),
-                                      o = r?.newAppChannels ?? [],
+                                      o = q(i, r, e.pendingPlacement),
+                                      s = r?.newAppChannels ?? [],
                                       c = j.intl.string(S.default.xI4N6Q),
-                                      d = o.map((e) => ({
+                                      d = s.map((e) => ({
                                           key: `added:channel:${e}`,
                                           group: "added",
                                           icon: "app_channel",
@@ -245,11 +245,24 @@ n.d(
                                           let { project: t, liveApplication: n, previewApplication: l } = e;
                                           if (null == n || null == l || !(0, m._7)(t)) return [];
                                           let i = [];
+                                          if (
+                                              (n.name !== t.name && i.push(T("name", j.intl.string(S.default.knevPu))),
+                                              (l.icon ?? null) !== (n.icon ?? null))
+                                          ) {
+                                              let e = j.intl.string(S.default.H14A8i);
+                                              i.push(
+                                                  null == l.icon
+                                                      ? {
+                                                            key: "removed:icon",
+                                                            group: "removed",
+                                                            icon: "icon",
+                                                            label: e,
+                                                            detail: null,
+                                                        }
+                                                      : T("icon", e),
+                                              );
+                                          }
                                           return (
-                                              n.name !== t.name && i.push(T("name", j.intl.string(S.default.knevPu))),
-                                              null != l.icon &&
-                                                  l.icon !== n.icon &&
-                                                  i.push(T("icon", j.intl.string(S.default.H14A8i))),
                                               Array.from((l.description ?? "").trim())
                                                   .slice(0, 400)
                                                   .join("")
@@ -261,11 +274,11 @@ n.d(
                                       ...A.filter((e) => "modified" === e.group),
                                       ...v,
                                       ...y,
-                                      ...(null == (n = r?.views?.mounts) || null == s
+                                      ...(null == (n = r?.views?.mounts) || null == o
                                           ? []
                                           : [
-                                                [m.q7.ACTIVITY, n.activity, s.activity],
-                                                [m.q7.VOICE_CHANNEL, n.voiceChannel, s.voiceChannel],
+                                                [m.q7.ACTIVITY, n.activity, o.activity],
+                                                [m.q7.VOICE_CHANNEL, n.voiceChannel, o.voiceChannel],
                                             ].flatMap((e) => {
                                                 let [t, n, l] = e;
                                                 return void 0 === l
@@ -299,7 +312,7 @@ n.d(
                                               ),
                                               ...k(i, "removed"),
                                           ];
-                                      })(r, e.removedAppChannels, s),
+                                      })(r, e.removedAppChannels, o),
                                       ...k(
                                           ((l = i.preview_supported_surfaces),
                                           r?.publishState === "live_outdated" && null != l && (0, m._7)(i)
@@ -354,8 +367,8 @@ n.d(
                                     buildAppChannels: t.previewAppChannels,
                                 }),
                                 u = i ?? (0, C.aO)(l ? a : (0, C.mT)(a, t.views)),
-                                { activity: s = u.activity, voiceChannel: o = u.voice_channel } = r;
-                            return { ...u, activity: s, voice_channel: o };
+                                { activity: o = u.activity, voiceChannel: s = u.voice_channel } = r;
+                            return { ...u, activity: o, voice_channel: s };
                         })(t, n, V),
                     [t, n, V],
                 ),

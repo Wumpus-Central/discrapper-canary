@@ -22,6 +22,22 @@ n.d(
     {},
     {
         Lp: function (e, t) {
+            if ("category" === t) {
+                let t = new Set(
+                    [...e[a.I], ...e.VOCAL]
+                        .map((e) => {
+                            let { channel: t } = e;
+                            return t.parent_id;
+                        })
+                        .filter((e) => null != e),
+                );
+                return (e[u.rbe.GUILD_CATEGORY] ?? [])
+                    .map((e) => {
+                        let { channel: t } = e;
+                        return t;
+                    })
+                    .filter((e) => "null" !== e.id && (t.has(e.id) || l.A.can(u.xBc.VIEW_CHANNEL, e)));
+            }
             let n = "voice" === t ? [] : e[a.I],
                 i = "text" === t ? [] : e.VOCAL;
             return [...n, ...i]
