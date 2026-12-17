@@ -36223,6 +36223,7 @@
   "NouFcC": "{displayNoun, select, ALLIANCE {Alliance members in the server who linked their accounts will automatically access these channels based on their synced role permissions.}CLAN {Clan members in the server who linked their accounts will automatically access these channels based on their synced role permissions.}other {Guild members in the server who linked their accounts will automatically access these channels based on their synced role permissions.}}",
   "KHLp70": "Keep conversation going anywhere. With a linked channel, messages will flow between the game chat and Discord.",
   "z/blIz": "{displayNoun, select, ALLIANCE {Link your alliance chat to a channel}CLAN {Link your clan chat to a channel}other {Link your guild chat to a channel}}",
+  "jlrwIu": "Back to Settings",
   "kD0uzP": "{displayNoun, select, ALLIANCE {Roles now sync with alliance rank, chat connects across {gameName} and Discord, and members with permission can send alliance invites.}CLAN {Roles now sync with clan rank, chat connects across {gameName} and Discord, and members with permission can send clan invites.}other {Roles now sync with guild rank, chat connects across {gameName} and Discord, and members with permission can send guild invites.}}",
   "LicF4i": "{gameOrganizationName} is linked to this server",
   "SwOlOR": "Linked Guild",
