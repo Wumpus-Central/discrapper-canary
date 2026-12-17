@@ -20111,30 +20111,35 @@ function xr(e) {
     let { project: t, button: n } = e,
         { publishOptions: l, publish: r, state: i, variant: a, text: s, hint: c } = n,
         f = (0, uG.A)(t.id, r, l),
-        m = (function (e, t) {
-            let { changes: n, listed: l } = (0, pJ._k)(e);
-            return l && n.some((e) => "cant_add" !== e.group) ? "primary" : t;
-        })(t.id, a),
-        h = (0, p4.sB)(t.id),
-        g = (0, p4.ZJ)(t.id),
-        p = (0, pd.UC)(t.id),
-        x = o.useRef(null),
-        v = h || "publishing" === i,
-        j = c ?? ("up_to_date" === i ? eh.intl.string(em.default.fkonYz) : null),
-        y = null != r && !("guild" !== t.install_scope && "secondary" === m && !v && !g),
-        [w] = o.useState(y);
-    return y
+        m = r?.isUpdate === !0 && r.status?.safetyHold !== !0,
+        h = (function (e, t, n) {
+            let { changes: l, listed: r, summaryItems: i } = (0, pJ._k)(e);
+            return r && (i.length > 0 || l.some((e) => "cant_add" !== e.group))
+                ? "primary"
+                : n && !(0, tn.t8)(e)
+                  ? "secondary"
+                  : t;
+        })(t.id, a, m),
+        g = (0, p4.sB)(t.id),
+        p = (0, p4.ZJ)(t.id),
+        x = (0, pd.UC)(t.id),
+        v = o.useRef(null),
+        j = g || "publishing" === i,
+        y = c ?? ("up_to_date" === i ? eh.intl.string(em.default.fkonYz) : null),
+        w = null != r && ("guild" === t.install_scope || "primary" === a || "primary" === h || j || p),
+        [k] = o.useState(w);
+    return w
         ? (0, u.jsx)("div", {
               "data-conjure-entrance": !0,
-              className: d()(xn.As, { [t7.CI]: !w }),
+              className: d()(xn.As, { [t7.CI]: !k }),
               onMouseDown:
-                  r.disabled || v
+                  r.disabled || j
                       ? void 0
                       : (e) => {
                             0 === e.button && (0, pV.dx)(t.id);
                         },
               onContextMenu:
-                  null == p
+                  null == x
                       ? void 0
                       : (e) => {
                             (0, d3.jA)(e, () =>
@@ -20148,33 +20153,33 @@ function xr(e) {
                                         id: "unpublish-from-server",
                                         label: eh.intl.string(em.default.mS61Dm),
                                         color: "danger",
-                                        action: () => (0, pm.A)({ project: t, target: p, action: "remove" }),
+                                        action: () => (0, pm.A)({ project: t, target: x, action: "remove" }),
                                     }),
                                 }),
                             );
                         },
               children: (0, u.jsx)(xt, {
                   projectId: t.id,
-                  buttonRef: x,
+                  buttonRef: v,
                   children: (e) =>
                       (0, u.jsx)(ex.m, {
-                          text: e ? null : j,
-                          targetElementRef: x,
+                          text: e ? null : y,
+                          targetElementRef: v,
                           children: (0, u.jsx)(b.$, {
-                              buttonRef: x,
+                              buttonRef: v,
                               size: "sm",
-                              variant: v ? "primary" : m,
-                              icon: v ? xl : void 0,
+                              variant: j ? "primary" : h,
+                              icon: j ? xl : void 0,
                               text:
-                                  h && "publishing" !== i
+                                  g && "publishing" !== i
                                       ? eh.intl.string(em.default.Rhx0rn)
                                       : "secondary" === a
                                         ? eh.intl.string(em.default["120EFN"])
                                         : s,
                               "aria-expanded": !!e || void 0,
-                              "aria-busy": !!v || void 0,
-                              "aria-disabled": !!v || void 0,
-                              onClick: v ? void 0 : () => f("header"),
+                              "aria-busy": !!j || void 0,
+                              "aria-disabled": !!j || void 0,
+                              onClick: j ? void 0 : () => f("header"),
                           }),
                       }),
               }),
