@@ -4,10 +4,10 @@ var l = n(582128),
     r = n(260498),
     a = n(426035),
     u = n(959508),
-    o = n(505807),
-    s = n(29790),
-    d = n(722701),
-    c = n(984782),
+    s = n(505807),
+    o = n(29790),
+    c = n(722701),
+    d = n(984782),
     p = n(381991),
     f = n(134431),
     v = n(962998),
@@ -20,31 +20,31 @@ var y = n(477900),
     A = n(192308);
 let C = "conjure-publish";
 function _(e, t) {
-    return !0 === t.busy || (0, g.t8)(e) || d.A.isProjectPublishing(e);
+    return !0 === t.busy || (0, g.t8)(e) || c.A.isProjectPublishing(e);
 }
 function P(e, t, P) {
-    let b = l.useContext(g.bI),
-        w = P ?? b;
+    let w = l.useContext(g.bI),
+        b = P ?? w;
     return l.useCallback(
         (l) => {
             null == e ||
                 null == t ||
-                null == w ||
+                null == b ||
                 t.disabled ||
                 (async function (e, t, l) {
                     let P = { projectId: e, publishOptions: l, entryPoint: t },
-                        b = _(e, l)
+                        w = _(e, l)
                             ? "not_listed"
                             : await (async function (e) {
                                   let { projectId: t } = e;
                                   if ((0, m.EC)(t)) return ((0, m.GC)(), "shown");
                                   if (h(t)) return "cancelled";
                                   let n = r.Ay.getProject(t),
-                                      l = d.A.getPublishStatus(t);
+                                      l = c.A.getPublishStatus(t);
                                   if (
                                       null == n ||
                                       !(0, f.SB)(l) ||
-                                      (0, c.Qg)(n.install_scope, l, (0, a.AS)(n, n.guild_id ?? null))
+                                      (0, d.Qg)(n.install_scope, l, (0, a.AS)(n, n.guild_id ?? null))
                                   )
                                       return "not_listed";
                                   l?.publishState === "live_outdated" &&
@@ -61,22 +61,22 @@ function P(e, t, P) {
                                       (0, m.Rr)(t, !1);
                                   }
                               })(P);
-                    if ("shown" !== b && "cancelled" !== b) {
+                    if ("shown" !== w && "cancelled" !== w) {
                         if (
                             (function (e, t) {
                                 let n = r.Ay.getProject(e);
                                 if (null == n || _(e, t)) return !1;
-                                let l = d.A.getPublishStatus(e),
+                                let l = c.A.getPublishStatus(e),
                                     p = (0, a.P8)(
                                         n,
                                         null == n.guild_id ? null : i.A.getGuild(n.guild_id),
                                         r.Ay.getIntegrationStatus(e),
                                     );
                                 return (
-                                    null != (0, c.a1)(n, l, p) ||
+                                    null != (0, d.a1)(n, l, p) ||
                                     (l?.safetyHold !== !0 &&
-                                        ((0, s.oH)(l?.views) ||
-                                            (0, o.T)(l?.views, u.A.getPending(e), {
+                                        ((0, o.oH)(l?.views) ||
+                                            (0, s.T)(l?.views, u.A.getPending(e), {
                                                 personal: "user" === n.install_scope,
                                             })))
                                 );
@@ -123,8 +123,8 @@ function P(e, t, P) {
                             }
                         })(e, t, l);
                     }
-                })(e, l, w);
+                })(e, l, b);
         },
-        [e, t, w],
+        [e, t, b],
     );
 }

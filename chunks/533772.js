@@ -1,45 +1,45 @@
-var t = l(477900),
-    r = l(503698),
-    i = l.n(r),
-    a = l(834730),
-    o = l(318254),
-    s = l(804280),
-    c = l(146587),
-    u = l(919700);
+var t = n(477900),
+    r = n(503698),
+    i = n.n(r),
+    a = n(834730),
+    s = n(318254),
+    o = n(804280),
+    c = n(146587),
+    u = n(919700);
 function d(e) {
-    let { variant: n, color: l = "text-default", className: r, orbPrice: i } = e;
+    let { variant: l, color: n = "text-default", className: r, orbPrice: i } = e;
     return (0, t.jsx)(a.E, {
         className: r,
-        variant: n,
-        color: l,
+        variant: l,
+        color: n,
         lineClamp: 1,
-        children: c.intl.format(s.default["0oZGvW"], {
+        children: c.intl.format(o.default["0oZGvW"], {
             orbPrice: i,
             orbIconHook: () =>
-                (0, t.jsx)(o.OrbsIcon, { className: u.f, size: "xs", color: "currentColor" }, "orbs-icon"),
+                (0, t.jsx)(s.OrbsIcon, { className: u.f, size: "xs", color: "currentColor" }, "orbs-icon"),
         }),
     });
 }
-l.d(
-    n,
+n.d(
+    l,
     {},
     {
         A: function (e) {
-            let { orbsGate: n, className: l, orbPrice: r, fiatPrice: o, textDefaultColor: m = "text-default" } = e;
-            return "HIDDEN" === n
+            let { orbsGate: l, className: n, orbPrice: r, fiatPrice: s, textDefaultColor: m = "text-default" } = e;
+            return "HIDDEN" === l
                 ? null
                 : (0, t.jsx)(a.E, {
-                      className: i()(u.Q, l),
+                      className: i()(u.Q, n),
                       variant: "body-md/medium",
                       color: "text-muted",
                       lineClamp: 1,
-                      children: c.intl.format(s.default.Kkah9a, {
+                      children: c.intl.format(o.default.Kkah9a, {
                           price1Hook: () =>
                               (0, t.jsx)(d, { variant: "body-md/semibold", color: m, orbPrice: r }, "orbs-price"),
                           price2Hook: () =>
                               (0, t.jsx)(
                                   a.E,
-                                  { variant: "body-md/semibold", color: m, lineClamp: 1, children: o },
+                                  { variant: "body-md/semibold", color: m, lineClamp: 1, children: s },
                                   "fiat-price",
                               ),
                       }),

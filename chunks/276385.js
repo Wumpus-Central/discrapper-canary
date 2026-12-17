@@ -19,7 +19,7 @@ e.d(
                 b = (0, s.vF)(e, p),
                 g = (0, l.bG)([u.A], () => (t ? u.A.getPromotionIdsForSkuId(e) : void 0)),
                 h = (0, l.bG)([r.A], () => r.A.getPromotionsForApplication(f.FYj)),
-                G = (0, l.bG)([i.default], () => o.Ay.canUseShopDiscounts(i.default.getCurrentUser()));
+                T = (0, l.bG)([i.default], () => o.Ay.canUseShopDiscounts(i.default.getCurrentUser()));
             return t && null != n
                 ? (function (n) {
                       let {
@@ -44,7 +44,7 @@ e.d(
                                         return i || o;
                                     })({ product: t, promotion: n, hasShopDiscount: e, storefrontPrices: l }),
                             ) ?? null);
-                  })({ product: n, hasShopDiscount: G, storefrontPrices: b, pricingPromotionIds: g, promotions: h })
+                  })({ product: n, hasShopDiscount: T, storefrontPrices: b, pricingPromotionIds: g, promotions: h })
                 : null;
         },
     },

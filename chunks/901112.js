@@ -1,5 +1,5 @@
-var r = n(708146),
-    i = n(752266);
+var n = r(708146),
+    i = r(752266);
 class a extends Error {
     name = "NextActionInstructionsMissing";
     constructor() {
@@ -19,17 +19,17 @@ class o extends Error {
     }
 }
 async function s(e, t) {
-    let { client_secret: n, instructions_url: r } = e;
-    if (null == n)
+    let { client_secret: r, instructions_url: n } = e;
+    if (null == r)
         return void (function (e) {
             if (null == e) throw new a();
             window.open(e);
-        })(r);
+        })(n);
     let l = await (0, i.h)(t),
-        { error: s } = await l.handleNextAction({ clientSecret: n });
+        { error: s } = await l.handleNextAction({ clientSecret: r });
     if (null != s) throw new o(s.message);
 }
-n.d(
+r.d(
     t,
     {},
     {
@@ -38,7 +38,7 @@ n.d(
                 if (null == e.client_secret) throw new l();
                 await s(e, t);
             } catch (e) {
-                r.r.report({ site: "order_signing_reopen_next_action" }, e);
+                n.r.report({ site: "order_signing_reopen_next_action" }, e);
             }
         },
         Z: s,

@@ -4,10 +4,10 @@ var l = n(582128),
     r = n(855986),
     a = n(587895),
     u = n(47167),
-    o = n(734057),
-    s = n(317525),
-    d = n(71393),
-    c = n(576705),
+    s = n(734057),
+    o = n(317525),
+    c = n(71393),
+    d = n(576705),
     p = n(994500),
     f = n(287809),
     v = n(233470),
@@ -20,11 +20,11 @@ var A = n(505807),
     C = n(29790),
     _ = n(722701),
     P = n(811587),
-    b = n(814662),
-    w = n(984782),
-    j = n(652215),
-    I = n(258576),
-    S = n(146587);
+    w = n(814662),
+    b = n(984782),
+    I = n(652215),
+    S = n(258576),
+    j = n(146587);
 let E = new Set([m.q7.APP_CHANNEL, m.q7.VOICE_CHANNEL, m.q7.ACTIVITY]),
     N = new Set([m.q7.BOT, m.q7.AUTOMOD, m.q7.OVERLAY]),
     x = new Set([m.q7.ACTIVITY, m.q7.VOICE_CHANNEL]);
@@ -35,17 +35,17 @@ function k(e, t) {
                       key: `${t}:surface:${m.q7.APP_CHANNEL}`,
                       group: t,
                       icon: "app_channel",
-                      label: S.intl.string(I.default.xI4N6Q),
+                      label: j.intl.string(S.default.xI4N6Q),
                       detail: null,
                   },
               ]
             : [],
-        l = w.N.filter((t) => {
+        l = b.N.filter((t) => {
             let [n] = t;
             return e.includes(n);
         }).map((e) => {
             let [n, l] = e;
-            return { key: `${t}:surface:${n}`, group: t, icon: n, label: S.intl.string(l), detail: null };
+            return { key: `${t}:surface:${n}`, group: t, icon: n, label: j.intl.string(l), detail: null };
         });
     return [...n, ...l];
 }
@@ -104,7 +104,7 @@ n.d(
                     previewCoverImage: R,
                     removedBotPermissions: G,
                 } = (0, r.cf)(
-                    [g.Ay, _.A, a.A, d.A, s.A, c.A],
+                    [g.Ay, _.A, a.A, c.A, o.A, d.A],
                     () =>
                         (function (e) {
                             let t = null == e ? null : g.Ay.getProject(e);
@@ -117,7 +117,7 @@ n.d(
                                 previewApplication: L(t.preview_application_id),
                                 pendingBotPermissions:
                                     "guild" === t.install_scope
-                                        ? (0, h.P8)(t, null == t.guild_id ? null : d.A.getGuild(t.guild_id), n)
+                                        ? (0, h.P8)(t, null == t.guild_id ? null : c.A.getGuild(t.guild_id), n)
                                         : null,
                                 liveCoverImage: n?.cover_image,
                                 previewCoverImage: n?.preview_cover_image,
@@ -136,14 +136,14 @@ n.d(
                         },
                     [e],
                 ),
-                M = (0, r.bG)([y.A], () => (null == e ? null : y.A.getPending(e)), [e]),
-                V = (0, r.bG)(
-                    [o.A, c.A, f.default, p.A],
+                V = (0, r.bG)([y.A], () => (null == e ? null : y.A.getPending(e)), [e]),
+                $ = (0, r.bG)(
+                    [s.A, d.A, f.default, p.A],
                     () => {
                         var e, t, l, i;
                         return (
-                            (e = o.A),
-                            (t = c.A),
+                            (e = s.A),
+                            (t = d.A),
                             (l = f.default),
                             (i = p.A),
                             Object.fromEntries(
@@ -157,7 +157,7 @@ n.d(
                                                   r,
                                                   {
                                                       name: (0, u.m1)(a, l, i),
-                                                      deletable: t.can(j.xBc.MANAGE_CHANNELS, a),
+                                                      deletable: t.can(I.xBc.MANAGE_CHANNELS, a),
                                                   },
                                               ],
                                           ];
@@ -168,7 +168,7 @@ n.d(
                     [n],
                     i.isEqual,
                 ),
-                $ = l.useMemo(
+                M = l.useMemo(
                     () =>
                         null == t
                             ? []
@@ -177,31 +177,31 @@ n.d(
                                       n,
                                       l,
                                       { project: i, status: r, pendingBotPermissions: a, removedBotPermissions: u } = e,
-                                      o = q(i, r, e.pendingPlacement),
-                                      s = r?.newAppChannels ?? [],
-                                      d = S.intl.string(I.default.xI4N6Q),
-                                      c = s.map((e) => ({
+                                      s = q(i, r, e.pendingPlacement),
+                                      o = r?.newAppChannels ?? [],
+                                      c = j.intl.string(S.default.xI4N6Q),
+                                      d = o.map((e) => ({
                                           key: `added:channel:${e}`,
                                           group: "added",
                                           icon: "app_channel",
                                           label: e,
-                                          detail: d,
+                                          detail: c,
                                       })),
                                       p = k(
-                                          ((t = (0, w.DO)(i)), r?.views == null ? t : t.filter((e) => !E.has(e))),
+                                          ((t = (0, b.DO)(i)), r?.views == null ? t : t.filter((e) => !E.has(e))),
                                           "added",
-                                      ).filter((e) => 0 === c.length || "app_channel" !== e.icon),
-                                      f = S.intl.string(I.default.wf2TdZ),
-                                      v = (null == a ? [] : (0, b.PR)(a)).map((e) => ({
+                                      ).filter((e) => 0 === d.length || "app_channel" !== e.icon),
+                                      f = j.intl.string(S.default.wf2TdZ),
+                                      v = (null == a ? [] : (0, w.PR)(a)).map((e) => ({
                                           key: `modified:permission:${e}`,
                                           group: "modified",
                                           icon: "permission",
                                           label: e,
                                           detail: f,
                                       })),
-                                      g = S.intl.string(I.default.TRWWIX),
-                                      h = null == u ? null : (0, b.sx)(u, a),
-                                      y = (null == h ? [] : (0, b.PR)(h)).map((e) => ({
+                                      g = j.intl.string(S.default.TRWWIX),
+                                      h = null == u ? null : (0, w.sx)(u, a),
+                                      y = (null == h ? [] : (0, w.PR)(h)).map((e) => ({
                                           key: `modified:permission-removed:${e}`,
                                           group: "modified",
                                           icon: "permission",
@@ -217,7 +217,7 @@ n.d(
                                               previewApplication: r,
                                           } = e;
                                           if (!(0, m._7)(t)) return [];
-                                          let a = S.intl.string(I.default.cNoEi9);
+                                          let a = j.intl.string(S.default.cNoEi9);
                                           return void 0 === n || void 0 === l
                                               ? null == i || null == r
                                                   ? []
@@ -239,33 +239,33 @@ n.d(
                                                   : [T("cover", a)];
                                       })(e);
                                   return [
-                                      ...c,
+                                      ...d,
                                       ...p,
                                       ...(function (e) {
                                           let { project: t, liveApplication: n, previewApplication: l } = e;
                                           if (null == n || null == l || !(0, m._7)(t)) return [];
                                           let i = [];
                                           return (
-                                              n.name !== t.name && i.push(T("name", S.intl.string(I.default.knevPu))),
+                                              n.name !== t.name && i.push(T("name", j.intl.string(S.default.knevPu))),
                                               null != l.icon &&
                                                   l.icon !== n.icon &&
-                                                  i.push(T("icon", S.intl.string(I.default.H14A8i))),
+                                                  i.push(T("icon", j.intl.string(S.default.H14A8i))),
                                               Array.from((l.description ?? "").trim())
                                                   .slice(0, 400)
                                                   .join("")
                                                   .trim() !== (n.description ?? "") &&
-                                                  i.push(T("description", S.intl.string(I.default.ynaGa1))),
+                                                  i.push(T("description", j.intl.string(S.default.ynaGa1))),
                                               i
                                           );
                                       })(e),
                                       ...A.filter((e) => "modified" === e.group),
                                       ...v,
                                       ...y,
-                                      ...(null == (n = r?.views?.mounts) || null == o
+                                      ...(null == (n = r?.views?.mounts) || null == s
                                           ? []
                                           : [
-                                                [m.q7.ACTIVITY, n.activity, o.activity],
-                                                [m.q7.VOICE_CHANNEL, n.voiceChannel, o.voiceChannel],
+                                                [m.q7.ACTIVITY, n.activity, s.activity],
+                                                [m.q7.VOICE_CHANNEL, n.voiceChannel, s.voiceChannel],
                                             ].flatMap((e) => {
                                                 let [t, n, l] = e;
                                                 return void 0 === l
@@ -289,8 +289,8 @@ n.d(
                                                           key: `removed:channel:${n}`,
                                                           group: "removed",
                                                           icon: "app_channel",
-                                                          label: S.intl.formatToPlainString(
-                                                              t?.deletable === !0 ? I.default.KinYZh : I.default.kHmH4q,
+                                                          label: j.intl.formatToPlainString(
+                                                              t?.deletable === !0 ? S.default.KinYZh : S.default.kHmH4q,
                                                               { channel: t?.name ?? l },
                                                           ),
                                                           detail: null,
@@ -299,7 +299,7 @@ n.d(
                                               ),
                                               ...k(i, "removed"),
                                           ];
-                                      })(r, e.removedAppChannels, o),
+                                      })(r, e.removedAppChannels, s),
                                       ...k(
                                           ((l = i.preview_supported_surfaces),
                                           r?.publishState === "live_outdated" && null != l && (0, m._7)(i)
@@ -316,7 +316,7 @@ n.d(
                                           group: "cant_add",
                                           icon: "app_channel",
                                           label: r?.views?.views.find((t) => t.id === e)?.name ?? e,
-                                          detail: d,
+                                          detail: c,
                                       })),
                                   ];
                               })({
@@ -328,10 +328,10 @@ n.d(
                                   liveCoverImage: O,
                                   previewCoverImage: R,
                                   removedBotPermissions: G,
-                                  pendingPlacement: M,
-                                  removedAppChannels: V,
+                                  pendingPlacement: V,
+                                  removedAppChannels: $,
                               }),
-                    [t, n, v, A, P, O, R, G, M, V],
+                    [t, n, v, A, P, O, R, G, V, $],
                 ),
                 U = l.useMemo(
                     () =>
@@ -354,10 +354,10 @@ n.d(
                                     buildAppChannels: t.previewAppChannels,
                                 }),
                                 u = i ?? (0, C.aO)(l ? a : (0, C.mT)(a, t.views)),
-                                { activity: o = u.activity, voiceChannel: s = u.voice_channel } = r;
-                            return { ...u, activity: o, voice_channel: s };
-                        })(t, n, M),
-                    [t, n, M],
+                                { activity: s = u.activity, voiceChannel: o = u.voice_channel } = r;
+                            return { ...u, activity: s, voice_channel: o };
+                        })(t, n, V),
+                    [t, n, V],
                 ),
                 Y =
                     null != t &&
@@ -372,11 +372,11 @@ n.d(
             let K =
                     0 === (n?.views?.viewsWithoutAppChannel ?? []).length
                         ? null
-                        : S.intl.formatToPlainString(I.default.ksmlIO, { used: 5, limit: 5 }),
+                        : j.intl.formatToPlainString(S.default.ksmlIO, { used: 5, limit: 5 }),
                 F = n?.pendingChangesSummary ?? z,
                 J = n?.pendingChangesSummaryLoading === !0 && 0 === F.length;
             return {
-                changes: $,
+                changes: M,
                 summaryItems: F,
                 summaryLoading: J,
                 listed: D,

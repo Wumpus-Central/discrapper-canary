@@ -1,7 +1,7 @@
 (n.d(t, { i: () => R }), n(582128));
 var l = n(73153),
-    i = n(157559),
-    r = n(870801),
+    r = n(157559),
+    i = n(870801),
     a = n(101392),
     o = n(287809),
     s = n(129230),
@@ -53,13 +53,13 @@ let E = [
             if (!n || null == t.getGuildId()) return !1;
             let l = g(e, t);
             if (null == l || !m(l, t)) return !1;
-            let i = T(l, t),
-                r = Math.pow(10, Math.floor(Math.log10(i))),
+            let r = T(l, t),
+                i = Math.pow(10, Math.floor(Math.log10(r))),
                 a = x.t["47E5Rz"];
             return (
                 t.isForumPost() ? (a = x.t.sYW2cy) : t.isThread() && (a = x.t["2YaiQ1"]),
                 {
-                    body: x.intl.formatToPlainString(a, { role: l, count: (Math.trunc(i / r) * r).toLocaleString() }),
+                    body: x.intl.formatToPlainString(a, { role: l, count: (Math.trunc(r / i) * i).toLocaleString() }),
                     footer: x.intl.string(x.t.mVyrtu),
                 }
             );
@@ -108,7 +108,7 @@ function R(e) {
                 if (f || null == u) {
                     var p;
                     ((p = o.length),
-                        i.A.show({
+                        r.A.show({
                             title: x.intl.string(x.t.l8rYLt),
                             body: x.intl.formatToPlainString(x.t.FfjF15, { currentLength: p, maxLength: g }),
                             confirmText: x.intl.string(x.t.BddRzS),
@@ -126,20 +126,20 @@ function R(e) {
                     return void m({ valid: !1, failureReason: A.X8x.SLOWMODE_COOLDOWN });
                 if (null != t)
                     for (let { check: e, analyticsType: n, animation: l } of E) {
-                        let i = e(o, u, c);
-                        if (!1 !== i)
+                        let r = e(o, u, c);
+                        if (!1 !== r)
                             return void t({
                                 analyticsType: n,
                                 channel: u,
                                 onCancel: () => m({ valid: !1, failureReason: A.X8x.SHOUTING_CANCELLED }),
                                 onConfirm: () => m({ valid: !0 }),
-                                popoutText: i,
+                                popoutText: r,
                                 animation: l,
                             });
                     }
             }
-            if (r.Ay.isFull()) {
-                (i.A.show({
+            if (i.Ay.isFull()) {
+                (r.A.show({
                     title: x.intl.string(x.t["7Q4eo2"]),
                     body: x.intl.string(x.t.gi6XHp),
                     confirmText: x.intl.string(x.t["Z4U1g/"]),

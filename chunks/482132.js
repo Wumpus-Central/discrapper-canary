@@ -1,5 +1,5 @@
-var r = n(477900),
-    l = n(582128),
+var l = n(477900),
+    r = n(582128),
     i = n(503698),
     a = n.n(i),
     s = n(333007),
@@ -23,8 +23,8 @@ n.d(
                     disableDefaultSlideTransformStyling: n,
                     stepProps: i,
                 } = (function (e) {
-                    let { header: t, disableDefaultSlideTransformStyling: n, ...r } = e;
-                    return { header: t, disableDefaultSlideTransformStyling: n, stepProps: r };
+                    let { header: t, disableDefaultSlideTransformStyling: n, ...l } = e;
+                    return { header: t, disableDefaultSlideTransformStyling: n, stepProps: l };
                 })(e),
                 { step: s, stepConfigs: E } = (0, p.Ay)(),
                 { setBodyNode: _, setFooterNode: g, setModalOverlayNode: S } = (0, h.Gm)(),
@@ -35,7 +35,7 @@ n.d(
                 })),
                 P = E.find((e) => e.key === s);
             if (
-                (l.useEffect(() => {
+                (r.useEffect(() => {
                     S(null);
                 }, [s, S]),
                 null == P)
@@ -48,24 +48,24 @@ n.d(
                 R = P?.options?.hideDefaultModalBody ?? !1,
                 T = P?.options?.sliderBodyClassName,
                 b = s === C.pn.REVIEW,
-                M = l.useCallback(
+                M = r.useCallback(
                     (e, t) => {
                         t === s && _(e);
                     },
                     [s, _],
                 );
-            return (0, r.jsxs)(r.Fragment, {
+            return (0, l.jsxs)(l.Fragment, {
                 children: [
                     (P?.options?.renderHeader ?? !0) ? t : null,
                     P.renderStep(i),
                     null == s || v
                         ? null
-                        : (0, r.jsxs)(r.Fragment, {
+                        : (0, l.jsxs)(l.Fragment, {
                               children: [
                                   R
                                       ? null
-                                      : (0, r.jsx)(o.c, {
-                                            children: (0, r.jsx)(c.t, {
+                                      : (0, l.jsx)(o.c, {
+                                            children: (0, l.jsx)(c.t, {
                                                 shouldUseMediaQueriesForSizing: !0,
                                                 activeSlide: s,
                                                 centered: !1,
@@ -74,11 +74,11 @@ n.d(
                                                 disableDefaultTransformStyling: b || n,
                                                 overflow: I ? "visible" : void 0,
                                                 children: E.filter((e) => null != e.key).map((e) =>
-                                                    (0, r.jsx)(
+                                                    (0, l.jsx)(
                                                         c.q,
                                                         {
                                                             id: e.key,
-                                                            children: (0, r.jsx)("form", {
+                                                            children: (0, l.jsx)("form", {
                                                                 className: a()(y.OO, { [y.Wq]: b }, T),
                                                                 ref: (t) => M(t, e.key),
                                                                 onSubmit: (e) => e.preventDefault(),
@@ -89,8 +89,8 @@ n.d(
                                                 ),
                                             }),
                                         }),
-                                  (0, r.jsx)("div", { ref: (e) => g(e) }),
-                                  (0, r.jsx)("div", {
+                                  (0, l.jsx)("div", { ref: (e) => g(e) }),
+                                  (0, l.jsx)("div", {
                                       ref: (e) => {
                                           S(e);
                                       },

@@ -5,7 +5,7 @@ var r = i(409481),
     o = i(453771),
     a = i(927578),
     s = i(682901),
-    d = i(146587);
+    p = i(146587);
 i.d(
     t,
     {},
@@ -16,10 +16,10 @@ i.d(
         WQ: function (e, t, i) {
             let r = o.Hb(i ?? o.o2(t));
             return a.Ay.isPremium(e, s.PremiumTypes.TIER_2)
-                ? d.intl.formatToPlainString(d.t.fxEKdS, { maxSize: r })
+                ? p.intl.formatToPlainString(p.t.fxEKdS, { maxSize: r })
                 : a.Ay.isPremium(e, s.PremiumTypes.TIER_1)
-                  ? d.intl.formatToPlainString(d.t["Nr+LsZ"], { maxSize: r })
-                  : d.intl.formatToPlainString(d.t.fxEKdS, { maxSize: r });
+                  ? p.intl.formatToPlainString(p.t["Nr+LsZ"], { maxSize: r })
+                  : p.intl.formatToPlainString(p.t.fxEKdS, { maxSize: r });
         },
         fJ: function (e) {
             let { files: t, guildId: i, canDeferSizeChecks: n = !0 } = e;

@@ -1,4 +1,4 @@
-var s = t(429635),
+var a = t(429635),
     n = t(156454);
 t.d(
     l,
@@ -6,11 +6,11 @@ t.d(
     {
         A: function (e) {
             let { applicationId: l, guildId: t } = e,
-                a = (0, s.A)({ applicationId: l, guildId: t }),
+                s = (0, a.A)({ applicationId: l, guildId: t }),
                 { effectiveStorefront: i, isTestMode: r } = (0, n.A)({ applicationId: l });
             return {
-                storefront: null != l ? (i ?? a?.storefront ?? null) : null,
-                storefrontState: a?.state,
+                storefront: null != l ? (i ?? s?.storefront ?? null) : null,
+                storefrontState: s?.state,
                 isTestMode: r,
             };
         },

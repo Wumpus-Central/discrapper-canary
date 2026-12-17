@@ -1,8 +1,8 @@
 n.r(t);
 var l = n(477900);
 n(582128);
-var i = n(646514),
-    r = n(996682),
+var r = n(646514),
+    i = n(996682),
     a = n(27989);
 n.d(
     t,
@@ -15,7 +15,7 @@ n.d(
                     height: o,
                     secondaryColor: s = "transparent",
                     secondaryColorClass: u = "",
-                    color: c = i.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    color: c = r.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: d = "",
                     ...f
                 } = e,
@@ -23,7 +23,7 @@ n.d(
                 A = h?.width ?? n,
                 S = h?.height ?? o;
             return (0, l.jsxs)("svg", {
-                ...(0, r.A)(f),
+                ...(0, i.A)(f),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: A,
                 height: S,

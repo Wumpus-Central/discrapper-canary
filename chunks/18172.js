@@ -1,5 +1,5 @@
-var r = n(492462),
-    l = n(806163);
+var l = n(492462),
+    r = n(806163);
 (n(809733), n(856383));
 var i = n(26279),
     a = n(652215);
@@ -14,13 +14,13 @@ n.d(
     {},
     {
         $w: function () {
-            let { search: e, pathname: t } = (0, l.zy)(),
-                { deep_link_type: n, flow_type: i } = (0, r.qg)(e);
+            let { search: e, pathname: t } = (0, r.zy)(),
+                { deep_link_type: n, flow_type: i } = (0, l.qg)(e);
             return s(t, n, i);
         },
         uM: function () {
             let e = window.location.pathname,
-                { deep_link_type: t, flow_type: n } = (0, r.qg)(window.location.search);
+                { deep_link_type: t, flow_type: n } = (0, l.qg)(window.location.search);
             return s(e, t, n);
         },
     },

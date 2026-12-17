@@ -1,14 +1,14 @@
-var n = e(492462),
-    t = e(806163),
-    u = e(758836);
-e.d(
-    a,
+var n = _(492462),
+    o = _(806163),
+    r = _(758836);
+_.d(
+    e,
     {},
     {
         A: function () {
-            let s = (0, t.zy)(),
-                { tab: a } = (0, n.qg)(s.search);
-            if (Object.values(u.G2).includes(a)) return a;
+            let t = (0, o.zy)(),
+                { tab: e } = (0, n.qg)(t.search);
+            if (Object.values(r.G2).includes(e)) return e;
         },
     },
 );

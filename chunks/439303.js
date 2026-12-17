@@ -1,35 +1,35 @@
-var t,
-    r = l(477900),
-    i = l(582128),
-    a = l(812729),
-    o = l.n(a),
-    s =
-        (((t = {}).COLLECTIBLES_SHOP = "collectibles_shop"),
-        (t.COLLECTIBLES_SHOP_BANNER = "collectibles_shop_banner"),
-        (t.SLAYER_SERVER_SHOP = "slayer_server_shop"),
-        (t.GAME_PROFILE = "game_profile"),
-        (t.GAME_PROFILE_GAME_SHOP = "game_profile_game_shop"),
-        (t.EMBED = "embed"),
-        (t.MULTI_SKU_EMBED = "multi_sku_embed"),
-        t);
-let c = i.createContext({});
-function u() {
-    return i.useContext(c);
+var o,
+    n = r(477900),
+    i = r(582128),
+    l = r(812729),
+    s = r.n(l),
+    u =
+        (((o = {}).COLLECTIBLES_SHOP = "collectibles_shop"),
+        (o.COLLECTIBLES_SHOP_BANNER = "collectibles_shop_banner"),
+        (o.SLAYER_SERVER_SHOP = "slayer_server_shop"),
+        (o.GAME_PROFILE = "game_profile"),
+        (o.GAME_PROFILE_GAME_SHOP = "game_profile_game_shop"),
+        (o.EMBED = "embed"),
+        (o.MULTI_SKU_EMBED = "multi_sku_embed"),
+        o);
+let _ = i.createContext({});
+function a() {
+    return i.useContext(_);
 }
-l.d(
-    n,
+r.d(
+    t,
     {},
     {
         E9: function (e) {
-            let { newValue: n, children: l } = e,
-                t = u(),
-                a = i.useMemo(() => {
-                    let e = { ...t, ...n };
-                    return o()(t, e) ? (t ?? e) : e;
-                }, [t, n]);
-            return (0, r.jsx)(c.Provider, { value: a, children: l });
+            let { newValue: t, children: r } = e,
+                o = a(),
+                l = i.useMemo(() => {
+                    let e = { ...o, ...t };
+                    return s()(o, e) ? (o ?? e) : e;
+                }, [o, t]);
+            return (0, n.jsx)(_.Provider, { value: l, children: r });
         },
-        Ye: s,
-        jM: u,
+        Ye: u,
+        jM: a,
     },
 );

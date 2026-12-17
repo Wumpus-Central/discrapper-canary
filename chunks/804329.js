@@ -1,8 +1,8 @@
 n.d(t, { A: () => eN });
 var l = n(477900),
-    i = n(582128),
-    r = n(503698),
-    a = n.n(r),
+    r = n(582128),
+    i = n(503698),
+    a = n.n(i),
     o = n(156150),
     s = n(855986),
     u = n(451988),
@@ -57,14 +57,14 @@ function q(e) {
     let {
             user: t,
             sourceType: n,
-            isVisible: r,
+            isVisible: i,
             isExpandable: o,
             interactionSourceId: u,
             targetRef: c,
             onAction: d,
             renderMoreButtonPopout: f,
         } = e,
-        h = i.useRef(null),
+        h = r.useRef(null),
         A = (0, s.bG)([v.default], () => v.default.getId() === t.id),
         S = (0, F.A)(t.id),
         { onInteraction: T, onInteractionPopoutTargetRefChange: m } = (0, P.Pq)();
@@ -72,7 +72,7 @@ function q(e) {
         ? null
         : (0, l.jsxs)(Y.Ay, {
               className: a()(Q.oO, {
-                  [Q.RK]: r,
+                  [Q.RK]: i,
                   [Q.lu]: o,
                   [Q.U7]: n === G.dS.STATUS,
                   [Q.nL]: n === G.dS.AVATAR,
@@ -82,7 +82,7 @@ function q(e) {
                   (0, l.jsx)(k.m, {
                       asContainer: !0,
                       text: B.intl.string(B.t.nhaI4b),
-                      shouldShow: r,
+                      shouldShow: i,
                       delay: 0,
                       ariaHidden: !0,
                       children: (0, l.jsx)(Y.$n, {
@@ -104,7 +104,7 @@ function q(e) {
                   (0, l.jsx)(k.m, {
                       asContainer: !0,
                       text: B.intl.string(B.t.RmDYKK),
-                      shouldShow: r,
+                      shouldShow: i,
                       delay: 0,
                       ariaHidden: !0,
                       children: (0, l.jsx)(Y.$n, {
@@ -127,7 +127,7 @@ function q(e) {
                       (0, l.jsx)(k.m, {
                           asContainer: !0,
                           text: B.intl.string(B.t["UKOtz+"]),
-                          shouldShow: r,
+                          shouldShow: i,
                           delay: 0,
                           ariaHidden: !0,
                           children: (0, l.jsx)(Y.$n, {
@@ -154,7 +154,7 @@ function et(e) {
     let {
             user: t,
             guildId: n,
-            entry: r,
+            entry: i,
             sourceType: a,
             sourceDetails: o,
             setPopoutRef: u,
@@ -165,12 +165,12 @@ function et(e) {
         { theme: A } = (0, W.E)(),
         S = (0, s.bG)([U.A], () => U.A.theme),
         T = (0, L.M)(S) ? !(0, L.M)(A) : (0, L.M)(A),
-        m = i.useRef(null);
+        m = r.useRef(null);
     return (
-        i.useEffect(() => {
+        r.useEffect(() => {
             u?.(m?.current);
         }, [m, u]),
-        i.useEffect(() => {
+        r.useEffect(() => {
             function e(e) {
                 e.key === Z.dh.ESCAPE && (e.stopPropagation(), f());
             }
@@ -196,31 +196,31 @@ function et(e) {
                           ? c({ action: "SEND_REACT_CUSTOM_STATUS" })
                           : c({ action: "SEND_REACT_ACTIVITY" });
                     let n = (function (e) {
-                        let { emoji: t, username: n, sourceType: l, sourceDetails: i } = e,
-                            r = `:${t.name}:`;
+                        let { emoji: t, username: n, sourceType: l, sourceDetails: r } = e,
+                            i = `:${t.name}:`;
                         switch (l) {
                             case G.dS.ACTIVITY:
                                 let a = B.intl.formatToPlainString(B.t.EUFEJt, { username: n }),
                                     o = `
-> ${i}`;
-                                return null != i
+> ${r}`;
+                                return null != r
                                     ? `> -# *${a}*${o}
-${r}`
+${i}`
                                     : `> -# *${a}*
-${r}`;
+${i}`;
                             case G.dS.AVATAR:
                                 let s = B.intl.formatToPlainString(B.t.E6H15q, { username: n });
                                 return `> -# *${s}*
-${r}`;
+${i}`;
                             case G.dS.STATUS:
                                 let u = B.intl.formatToPlainString(B.t.XPQgL2, { username: n }),
                                     c = `
-> ${i}`;
-                                return null != i
+> ${r}`;
+                                return null != r
                                     ? `> -# *${u}*${c}
-${r}`
+${i}`
                                     : `> -# *${u}*
-${r}`;
+${i}`;
                             default:
                                 (0, w.xb)(l);
                         }
@@ -233,7 +233,7 @@ ${r}`;
                             location: "UserProfileReactPopout",
                             openChannel: !1,
                             whenReady: !1,
-                            entry: r,
+                            entry: i,
                         });
                     } catch (e) {}
                     h(G.AQ.REACT);
@@ -246,8 +246,8 @@ ${r}`;
 }
 var en = n(478437),
     el = n(305866),
-    ei = n(355622),
-    er = n(408018),
+    er = n(355622),
+    ei = n(408018),
     ea = n(152678),
     eo = n(95701),
     es = n(767523);
@@ -256,7 +256,7 @@ function ec(e) {
     let {
             user: t,
             guildId: n,
-            channelId: r,
+            channelId: i,
             sourceType: o,
             sourceDetails: s,
             setPopoutRef: u,
@@ -267,17 +267,17 @@ function ec(e) {
         } = e,
         { resetInteraction: A, setInteractionToast: S } = (0, P.Pq)(),
         { primaryColor: T } = (0, W.E)(),
-        [m, g] = i.useState(""),
-        [x, E] = i.useState((0, er.x7)(m)),
-        p = i.useRef(!1),
-        R = i.useRef(null),
-        C = i.useCallback(
+        [m, g] = r.useState(""),
+        [x, E] = r.useState((0, ei.x7)(m)),
+        p = r.useRef(!1),
+        R = r.useRef(null),
+        C = r.useCallback(
             (e) => {
                 e.key === Z.dh.ESCAPE && (e.stopPropagation(), A());
             },
             [A],
         );
-    i.useEffect(() => {
+    r.useEffect(() => {
         u?.(R?.current);
     }, [R, u]);
     let y = { [es.h5]: o === G.dS.STATUS, [es.my]: o === G.dS.AVATAR, [es.Eb]: o === G.dS.ACTIVITY };
@@ -292,7 +292,7 @@ function ec(e) {
                 className: es.hF,
                 innerClassName: es.rn,
                 editorClassName: es.EN,
-                type: ei.oU.USER_PROFILE_REPLY,
+                type: er.oU.USER_PROFILE_REPLY,
                 placeholder: B.intl.formatToPlainString(
                     (function (e) {
                         switch (e) {
@@ -306,7 +306,7 @@ function ec(e) {
                                 (0, w.xb)(e);
                         }
                     })(o),
-                    { username: j.Ay.getName(n, r, t) },
+                    { username: j.Ay.getName(n, i, t) },
                 ),
                 channel: eu,
                 textValue: m,
@@ -332,16 +332,16 @@ function ec(e) {
                                       ? d({ action: "SEND_REPLY_CUSTOM_STATUS" })
                                       : d({ action: "SEND_REPLY_ACTIVITY" });
                                 let n = (function (e) {
-                                    let { input: t, username: n, sourceType: l, sourceDetails: i } = e;
+                                    let { input: t, username: n, sourceType: l, sourceDetails: r } = e;
                                     switch (l) {
                                         case G.dS.ACTIVITY:
-                                            let r = B.intl.formatToPlainString(B.t.WmvMCo, { username: n }),
+                                            let i = B.intl.formatToPlainString(B.t.WmvMCo, { username: n }),
                                                 a = `
-> ${i}`;
-                                            return null != i
-                                                ? `> -# *${r}*${a}
+> ${r}`;
+                                            return null != r
+                                                ? `> -# *${i}*${a}
 ${t}`
-                                                : `> -# *${r}*
+                                                : `> -# *${i}*
 ${t}`;
                                         case G.dS.AVATAR:
                                             let o = B.intl.formatToPlainString(B.t.lpaBsB, { username: n });
@@ -350,8 +350,8 @@ ${t}`;
                                         case G.dS.STATUS:
                                             let s = B.intl.formatToPlainString(B.t.lFXgFV, { username: n }),
                                                 u = `
-> ${i}`;
-                                            return null != i
+> ${r}`;
+                                            return null != r
                                                 ? `> -# *${s}*${u}
 ${t}`
                                                 : `> -# *${s}*
@@ -387,7 +387,7 @@ ${t}`;
 }
 var ed = n(996988);
 function ef(e) {
-    let { user: t, guildId: n, channelId: i, themeType: r, onClose: a, children: o, ...s } = e,
+    let { user: t, guildId: n, channelId: r, themeType: i, onClose: a, children: o, ...s } = e,
         {
             interactionType: u,
             interactionSource: c,
@@ -395,7 +395,7 @@ function ef(e) {
             interactionSourceId: f,
             interactionPopoutTargetRef: h,
         } = (0, P.Pq)(),
-        A = r === ed.d.MODAL_V2 ? (0, _.n1)(t.id, n) : void 0,
+        A = i === ed.d.MODAL_V2 ? (0, _.n1)(t.id, n) : void 0,
         S = c === s.sourceType && u === G.AQ.REACT,
         T = c === s.sourceType && u === G.AQ.REPLY,
         m = (S || T) && f === s.sourceId;
@@ -408,8 +408,8 @@ function ef(e) {
                 return (0, l.jsx)(S ? et : ec, {
                     user: t,
                     guildId: n,
-                    channelId: i,
-                    themeType: r,
+                    channelId: r,
+                    themeType: i,
                     onClose: a,
                     modalKey: A,
                     setPopoutRef: o,
@@ -427,7 +427,7 @@ function ef(e) {
                     : l === ed.d.MODAL_V2 || n === G.dS.ACTIVITY
                       ? { position: "bottom", align: "center", animationPosition: "top", spacing: 6 }
                       : { position: "bottom", align: "left", animationPosition: "top", spacing: 6 };
-            })({ interactionType: u, interactionSource: c, themeType: r }),
+            })({ interactionType: u, interactionSource: c, themeType: i }),
             children: o,
         }),
     });
@@ -440,8 +440,8 @@ function em(e) {
     let {
             className: t,
             ref: n,
-            tooltipText: i,
-            onClick: r,
+            tooltipText: r,
+            onClick: i,
             shouldDelayTooltip: o,
             disabled: u,
             "aria-label": c,
@@ -457,18 +457,18 @@ function em(e) {
         E = (0, s.bG)([m.Ay], () => (!o || m.Ay.useReducedMotion || m.Ay.keyboardModeEnabled ? 0 : 300));
     return (0, l.jsx)(k.m, {
         asContainer: !0,
-        text: i,
+        text: r,
         delay: E,
         ariaHidden: !0,
         children: (0, l.jsx)(Y.$n, {
             ref: n,
             className: a()(eT.button, eT[S], t),
             disabled: u,
-            "aria-label": c ?? i,
+            "aria-label": c ?? r,
             "aria-haspopup": d,
             "aria-expanded": f,
             "aria-controls": h,
-            onClick: r,
+            onClick: i,
             onMouseDown: T,
             onMouseEnter: g,
             onKeyDown: x,
@@ -482,23 +482,23 @@ function eg(e) {
 }
 var ex = n(777357);
 function eE(e) {
-    let { isVisible: t, isExpandable: r, onCloseProfile: o, editButtonRef: s } = e,
+    let { isVisible: t, isExpandable: i, onCloseProfile: o, editButtonRef: s } = e,
         { analyticsLocations: u } = (0, E.Ay)(),
         { trackUserProfileAction: d } = (0, N.NJ)(),
-        f = i.useRef(null),
+        f = r.useRef(null),
         { themeType: h } = (0, W.E)();
     return (0, l.jsxs)(eg, {
-        className: a()(ex.oO, { [ex.RK]: t, [ex.lu]: r }),
+        className: a()(ex.oO, { [ex.RK]: t, [ex.lu]: i }),
         children: [
             (0, l.jsx)(em, {
                 variant: "custom-status",
                 ref: s,
                 tooltipText: B.intl.string(B.t.bt75uw),
-                shouldDelayTooltip: r,
+                shouldDelayTooltip: i,
                 onClick: function () {
                     (d({ action: "PRESS_EDIT_CUSTOM_STATUS" }),
                         (function (e) {
-                            let { analyticsLocations: t, stackingBehavior: i, returnRef: r } = e;
+                            let { analyticsLocations: t, stackingBehavior: r, returnRef: i } = e;
                             (0, c.mM)(
                                 async () => {
                                     let { default: e } = await Promise.all([
@@ -520,9 +520,9 @@ function eE(e) {
                                         n.e(772163),
                                         n.e(748370),
                                     ]).then(n.bind(n, 431273));
-                                    return (n) => (0, l.jsx)(e, { ...n, sourceAnalyticsLocations: t, returnRef: r });
+                                    return (n) => (0, l.jsx)(e, { ...n, sourceAnalyticsLocations: t, returnRef: i });
                                 },
-                                null != i ? { stackingBehavior: i } : void 0,
+                                null != r ? { stackingBehavior: r } : void 0,
                             );
                         })({
                             analyticsLocations: u,
@@ -539,7 +539,7 @@ function eE(e) {
                 variant: "custom-status",
                 ref: f,
                 tooltipText: B.intl.string(B.t.VkKicb),
-                shouldDelayTooltip: r,
+                shouldDelayTooltip: i,
                 onClick: function () {
                     (d({ action: "PRESS_CLEAR_CUSTOM_STATUS" }),
                         eS.G2.updateSetting(void 0),
@@ -563,17 +563,17 @@ function eR(e) {
     });
 }
 function eC(e) {
-    let { onCloseProfile: t, prompt: i, addButtonRef: r, ref: o } = e,
+    let { onCloseProfile: t, prompt: r, addButtonRef: i, ref: o } = e,
         s = (0, p.GV)(),
         { analyticsLocations: u } = (0, E.Ay)(),
         { trackUserProfileAction: S } = (0, N.NJ)(),
         { themeType: T } = (0, W.E)(),
-        m = null != i ? i.label() : B.intl.string(B.t.evw0oz),
+        m = null != r ? r.label() : B.intl.string(B.t.evw0oz),
         g = (0, l.jsxs)("div", {
             className: ep.Qs,
             children: [
                 (0, l.jsx)(d.CirclePlusIcon, { size: "xs", className: ep.Tw, colorClass: ep.qv }),
-                (0, l.jsx)(f.E, { variant: "body-sm/normal", className: a()(ep.ch, null != i && ep.R9), children: m }),
+                (0, l.jsx)(f.E, { variant: "body-sm/normal", className: a()(ep.ch, null != r && ep.R9), children: m }),
             ],
         });
     return (0, l.jsxs)(l.Fragment, {
@@ -583,7 +583,7 @@ function eC(e) {
                 className: a()(ep.kL, ep.LL),
                 ref: o,
                 children: (0, l.jsx)(h.D, {
-                    innerRef: r,
+                    innerRef: i,
                     className: ep.A7,
                     "aria-label": B.intl.string(B.t["zrpF/b"]),
                     "aria-describedby": s,
@@ -612,7 +612,7 @@ function eC(e) {
                                         n.e(748370),
                                     ]).then(n.bind(n, 431273));
                                     return (t) =>
-                                        (0, l.jsx)(e, { ...t, sourceAnalyticsLocations: u, prompt: i, returnRef: r });
+                                        (0, l.jsx)(e, { ...t, sourceAnalyticsLocations: u, prompt: r, returnRef: i });
                                 },
                                 T === ed.d.MODAL_V2 ? { stackingBehavior: "stack" } : void 0,
                             ));
@@ -625,7 +625,7 @@ function eC(e) {
                             (0, l.jsxs)(A.A, { id: s, children: [B.intl.string(B.t.EVV6uZ), ": ", m] }),
                             (0, l.jsx)(f.E, {
                                 variant: "body-sm/normal",
-                                className: a()(ep.ch, null != i && ep.R9),
+                                className: a()(ep.ch, null != r && ep.R9),
                                 "aria-hidden": "true",
                                 children: m,
                             }),
@@ -640,7 +640,7 @@ function ey(e) {
     let {
             emoji: t,
             text: n,
-            statusLabel: r,
+            statusLabel: i,
             themeType: c,
             animate: d,
             className: x,
@@ -656,24 +656,24 @@ function ey(e) {
         _ = 1.25 * (null != t),
         L = 36 + _,
         M = 144 + _,
-        U = i.useRef(null),
-        w = i.useRef(null),
-        O = i.useRef(null),
+        U = r.useRef(null),
+        w = r.useRef(null),
+        O = r.useRef(null),
         V = (0, p.GV)(),
-        k = i.useRef(L),
-        $ = i.useRef(L),
+        k = r.useRef(L),
+        $ = r.useRef(L),
         D = null != t && null == n,
-        [H, Y] = i.useState(!1),
-        [F, G] = i.useState(!0),
-        [Q, z] = i.useState(!D && v),
-        [K, q] = i.useState(!1),
+        [H, Y] = r.useState(!1),
+        [F, G] = r.useState(!0),
+        [Q, z] = r.useState(!D && v),
+        [K, q] = r.useState(!1),
         W = v && H,
         X = c === ed.d.MODAL_V2,
-        J = i.useCallback((e) => (X ? e : Math.min(e, M)), [M, X]),
+        J = r.useCallback((e) => (X ? e : Math.min(e, M)), [M, X]),
         Z = (0, s.bG)([m.Ay], () => m.Ay.useReducedMotion),
-        [ee] = i.useState(() => new u.Ep());
-    (i.useEffect(() => () => ee.stop(), [ee]),
-        i.useEffect(() => {
+        [ee] = r.useState(() => new u.Ep());
+    (r.useEffect(() => () => ee.stop(), [ee]),
+        r.useEffect(() => {
             b?.onInteractionPopoutTargetRefChange(U);
         }, [b]));
     let [et, en] = (0, S.z)(() => ({ maxHeight: `${k.current}px`, config: { clamp: !0, duration: 150 } }));
@@ -685,18 +685,18 @@ function ey(e) {
                 : en({ maxHeight: `${Math.min(k.current, L)}px`, delay: 0 }),
             Z ? G(!e) : ee.start(e ? 300 : 150, () => G(!e)));
     }
-    i.useLayoutEffect(() => {
+    r.useLayoutEffect(() => {
         if ((Y(!0), null == w.current || null == O.current || !W)) return;
         let e = w.current.getBoundingClientRect().height,
             t = O.current.getBoundingClientRect().height,
             n = J(t);
         (z(n > e), (k.current = e), ($.current = t), en({ maxHeight: `${F ? Math.min(k.current, L) : n}px` }));
     }, [W, n, t, en, F, L, J]);
-    let ei =
+    let er =
             null != t
                 ? (0, l.jsx)(g.A, { emoji: t, animate: d, hideTooltip: !1, tooltipDelay: 300, className: ep.H0 })
                 : null,
-        er = null != n ? (0, l.jsx)(f.E, { variant: "body-sm/normal", className: ep.qS, children: n }) : null,
+        ei = null != n ? (0, l.jsx)(f.E, { variant: "body-sm/normal", className: ep.qS, children: n }) : null,
         ea =
             void 0 !== y && null == t
                 ? (0, l.jsx)(f.E, {
@@ -707,10 +707,10 @@ function ey(e) {
                       children: y ?? "",
                   })
                 : null,
-        eo = null == er || "" === n ? ea : er,
-        es = (0, l.jsxs)("div", { className: ep.Qs, children: [ei, eo] }),
-        eu = (0, l.jsxs)("div", { ref: w, className: a()(ep.Qs, ep.mj), children: [ei, eo] }),
-        ec = (0, l.jsxs)("div", { ref: O, className: a()(ep.Qs, ep.m2, ep.mj), children: [ei, eo] }),
+        eo = null == ei || "" === n ? ea : ei,
+        es = (0, l.jsxs)("div", { className: ep.Qs, children: [er, eo] }),
+        eu = (0, l.jsxs)("div", { ref: w, className: a()(ep.Qs, ep.mj), children: [er, eo] }),
+        ec = (0, l.jsxs)("div", { ref: O, className: a()(ep.Qs, ep.m2, ep.mj), children: [er, eo] }),
         ef = B.intl.string(K ? B.t.fFaN1b : B.t.xPkLPy),
         eh = Q
             ? (0, l.jsx)(A.A, {
@@ -734,14 +734,14 @@ function ey(e) {
             ref: j,
             className: ep.A7,
             role: "group",
-            "aria-label": r,
+            "aria-label": i,
             children: (0, l.jsx)("span", {
                 className: ep.vW,
                 children: (0, l.jsxs)(o.animated.div, {
                     id: V,
                     style: et,
                     className: a()(ep.Qs, { [ep.m2]: !F && X, [ep.p$]: !F && !X }),
-                    children: [ei, eo],
+                    children: [er, eo],
                 }),
             }),
         }),
@@ -787,8 +787,8 @@ function ey(e) {
           });
 }
 function ev(e) {
-    let { emoji: t, text: n, onCloseProfile: r, editButtonRef: o, className: s, ref: u, ...c } = e,
-        [d, f] = i.useState(!1);
+    let { emoji: t, text: n, onCloseProfile: i, editButtonRef: o, className: s, ref: u, ...c } = e,
+        [d, f] = r.useState(!1);
     return (0, l.jsx)(ey, {
         ...c,
         ref: u,
@@ -796,25 +796,25 @@ function ev(e) {
         text: n,
         className: a()(ep.LL, s),
         onShowToolbar: f,
-        renderToolbar: (e) => (0, l.jsx)(eE, { isVisible: d, isExpandable: e, onCloseProfile: r, editButtonRef: o }),
+        renderToolbar: (e) => (0, l.jsx)(eE, { isVisible: d, isExpandable: e, onCloseProfile: i, editButtonRef: o }),
     });
 }
 function ej(e) {
     let t,
-        { emoji: n, text: r, user: o, guildId: s, channelId: u, themeType: c, className: d, ...f } = e,
+        { emoji: n, text: i, user: o, guildId: s, channelId: u, themeType: c, className: d, ...f } = e,
         { trackUserProfileAction: h } = (0, N.NJ)(),
         { interactionType: A, interactionSource: S, resetInteraction: T } = (0, P.Pq)(),
         m = S === G.dS.STATUS && A === G.AQ.REACT,
         g = S === G.dS.STATUS && A === G.AQ.REPLY,
         x = m || g,
-        E = i.useRef(null),
-        p = i.useRef(n),
-        R = i.useRef(r);
-    i.useEffect(() => {
-        S === G.dS.STATUS && ((p.current !== n || R.current !== r) && T(), (p.current = n), (R.current = r));
-    }, [S, T, n, r]);
-    let [y, v] = i.useState(!1),
-        j = i.useCallback(
+        E = r.useRef(null),
+        p = r.useRef(n),
+        R = r.useRef(i);
+    r.useEffect(() => {
+        S === G.dS.STATUS && ((p.current !== n || R.current !== i) && T(), (p.current = n), (R.current = i));
+    }, [S, T, n, i]);
+    let [y, v] = r.useState(!1),
+        j = r.useCallback(
             (e) => {
                 (e || !x) && v(e);
             },
@@ -827,7 +827,7 @@ function ej(e) {
         themeType: c,
         sourceDetails:
             ((t = null == n ? null : null != n.id ? `\`:${n.name}:\`` : C.Ay.translateSurrogatesToInlineEmoji(n.name)),
-            null == r ? t : null == t ? r : `${t} ${r}`),
+            null == i ? t : null == t ? i : `${t} ${i}`),
         sourceType: G.dS.STATUS,
         onAction: h,
         onClose: () => v(!1),
@@ -836,7 +836,7 @@ function ej(e) {
                 ...f,
                 ref: E,
                 emoji: n,
-                text: r,
+                text: i,
                 themeType: c,
                 className: a()(d, { [ep.zf]: x }),
                 onShowToolbar: j,
@@ -855,7 +855,7 @@ function ej(e) {
 let eN = function (e) {
     let { ref: t, ...n } = e,
         {
-            user: r,
+            user: i,
             guildId: a,
             channelId: o,
             onCloseProfile: u,
@@ -866,16 +866,16 @@ let eN = function (e) {
             disableToolbar: A = !1,
             ...S
         } = n,
-        T = (0, R.A)(r.id),
+        T = (0, R.A)(i.id),
         { analyticsLocations: m } = (0, E.Ay)(x.A.USER_PROFILE_CUSTOM_STATUS_BUBBLE),
-        g = i.useRef(null),
+        g = r.useRef(null),
         p = null != c || null != d,
         C = (0, y.G)(p ? c : T?.state),
-        N = (0, s.bG)([v.default], () => v.default.getId() === r.id),
+        N = (0, s.bG)([v.default], () => v.default.getId() === i.id),
         P = N && !A,
-        b = j.Ay.useName(a, o, r),
+        b = j.Ay.useName(a, o, i),
         I = N ? B.intl.string(B.t.SlKMnR) : B.intl.formatToPlainString(B.t["91lTRe"], { name: b }),
-        _ = !N && !r.bot && !A;
+        _ = !N && !i.bot && !A;
     if (p) {
         let e = null != C && "" !== C ? C : null;
         return (0, l.jsx)(E.f5, {
@@ -895,7 +895,7 @@ let eN = function (e) {
               ? (0, l.jsx)(E.f5, {
                     value: m,
                     children: (0, l.jsx)(ej, {
-                        user: r,
+                        user: i,
                         guildId: a,
                         channelId: o,
                         emoji: L,

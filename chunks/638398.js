@@ -1,6 +1,6 @@
 n.d(t, { rV: () => v, _5: () => x });
-var r = n(477900),
-    l = n(582128),
+var l = n(477900),
+    r = n(582128),
     i = n(20742),
     a = n(430993),
     s = n(331322),
@@ -19,14 +19,14 @@ var r = n(477900),
 let g = new Set([y.C.COLLECTIBLES_CHECKOUT, y.C.SLAYER_STOREFRONT_CHECKOUT]);
 var S = n(169797),
     I = n(146587);
-let A = l.createContext({ order: null, isOrderCreationEnabled: !1 });
+let A = r.createContext({ order: null, isOrderCreationEnabled: !1 });
 function x() {
-    return l.useContext(A);
+    return r.useContext(A);
 }
 function P(e) {
     let { renderModalProps: t, children: n } = e,
-        l = (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(i.rQ, {}), (0, r.jsx)(a.c, { children: n })] });
-    return null != t ? (0, r.jsx)(S.Jg, { ...t, children: l }) : l;
+        r = (0, l.jsxs)(l.Fragment, { children: [(0, l.jsx)(i.rQ, {}), (0, l.jsx)(a.c, { children: n })] });
+    return null != t ? (0, l.jsx)(S.Jg, { ...t, children: r }) : r;
 }
 function v(e) {
     let {
@@ -51,7 +51,7 @@ function v(e) {
             let t,
                 {
                     skuIDs: n,
-                    applicationId: r,
+                    applicationId: l,
                     paymentGateway: i,
                     checkoutFlow: a,
                     isGift: s,
@@ -63,16 +63,16 @@ function v(e) {
                 S = null != a && g.has(a),
                 I = (t = !!y || (!!S && !0 !== s && c)),
                 A = null != n ? n[0] : void 0,
-                [x, P] = (0, l.useState)(null),
-                [v, R] = (0, l.useState)(null),
-                [T, b] = (0, l.useState)(I),
-                M = (0, l.useRef)(!1),
-                k = (0, l.useCallback)(
+                [x, P] = (0, r.useState)(null),
+                [v, R] = (0, r.useState)(null),
+                [T, b] = (0, r.useState)(I),
+                M = (0, r.useRef)(!1),
+                k = (0, r.useCallback)(
                     async (e) => {
                         let { skuId: t } = e;
                         (b(!0), R(null));
                         try {
-                            let e = null != r && (0, p.Fs)(r),
+                            let e = null != l && (0, p.Fs)(l),
                                 n = await (0, h.fS)({
                                     skuId: t,
                                     paymentGateway: i,
@@ -99,13 +99,13 @@ function v(e) {
                             b(!1);
                         }
                     },
-                    [r, i, a, u, o],
+                    [l, i, a, u, o],
                 ),
-                L = (0, l.useCallback)(() => {
+                L = (0, r.useCallback)(() => {
                     null != A && k({ skuId: A });
                 }, [A, k]);
             return (
-                (0, l.useEffect)(() => {
+                (0, r.useEffect)(() => {
                     t && null != A && (null != x || null != v || M.current || ((M.current = !0), k({ skuId: A })));
                 }, [A, t, x, k, v]),
                 {
@@ -126,21 +126,21 @@ function v(e) {
             loadId: t,
             onOrderCreated: x,
         }),
-        j = l.useMemo(() => ({ order: T, isOrderCreationEnabled: N }), [T, N]);
+        j = r.useMemo(() => ({ order: T, isOrderCreationEnabled: N }), [T, N]);
     if (L) {
-        if (b) return (0, r.jsx)(P, { renderModalProps: v, children: (0, r.jsx)(c.A, {}) });
+        if (b) return (0, l.jsx)(P, { renderModalProps: v, children: (0, l.jsx)(c.A, {}) });
         else if (null != M)
-            return (0, r.jsx)(P, {
+            return (0, l.jsx)(P, {
                 renderModalProps: v,
-                children: (0, r.jsxs)(s.B, {
+                children: (0, l.jsxs)(s.B, {
                     gap: 16,
                     align: "start",
                     children: [
-                        (0, r.jsx)(u.E, { variant: "body-md/normal", children: M.getUserFacingMessage() }),
-                        (0, r.jsx)(o.$, { text: I.intl.string(I.t["7NqTJn"]), onClick: k }),
+                        (0, l.jsx)(u.E, { variant: "body-md/normal", children: M.getUserFacingMessage() }),
+                        (0, l.jsx)(o.$, { text: I.intl.string(I.t["7NqTJn"]), onClick: k }),
                     ],
                 }),
             });
     }
-    return (0, r.jsx)(A.Provider, { value: j, children: R });
+    return (0, l.jsx)(A.Provider, { value: j, children: R });
 }

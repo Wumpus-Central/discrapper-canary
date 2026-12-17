@@ -1,14 +1,14 @@
-n.d(t, { W0: () => r.W, rQ: () => s, Qr: () => u.Q });
-var r = n(309954),
-    i = n(582128),
-    a = n(855986),
-    l = n(786953),
-    o = n(505274);
+r.d(t, { W0: () => n.W, rQ: () => s, Qr: () => u.Q });
+var n = r(309954),
+    i = r(582128),
+    a = r(855986),
+    l = r(786953),
+    o = r(505274);
 function s(e) {
     let {
         totalRedeemed: t,
-        isFetching: n,
-        error: r,
+        isFetching: r,
+        error: n,
     } = (0, a.cf)([o.A], () => ({
         totalRedeemed: o.A.totalRedeemed,
         isFetching: o.A.isFetchingTotalRedeemed,
@@ -16,9 +16,9 @@ function s(e) {
     }));
     return (
         (0, i.useEffect)(() => {
-            e?.disableFetch === !0 || n || null != t || null != r || (0, l.Ce)();
-        }, [t, n, r, e?.disableFetch]),
-        { totalRedeemed: t, isFetching: n, error: r }
+            e?.disableFetch === !0 || r || null != t || null != n || (0, l.Ce)();
+        }, [t, r, n, e?.disableFetch]),
+        { totalRedeemed: t, isFetching: r, error: n }
     );
 }
-var u = n(715054);
+var u = r(715054);

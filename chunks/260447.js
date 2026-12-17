@@ -1,12 +1,12 @@
-var r = n(582128),
-    l = n(139033),
+var l = n(582128),
+    r = n(139033),
     i = n(192308),
     a = n(626584),
     s = n(856383),
     u = n(794400),
     o = n(146587);
 let c = new a.A("RevenueErrorBoundary.tsx");
-class d extends r.PureComponent {
+class d extends l.PureComponent {
     state = { error: null, info: null };
     getSentryTags(e, t) {
         return { app_context: this.getSentryAppContext(), ...(t ? { crashed: "true" } : {}) };
@@ -17,7 +17,7 @@ class d extends r.PureComponent {
     onErrorCaught(e, t, n) {}
     closeAndShowAlert() {
         ((0, i.s7)(),
-            (0, l.A)({
+            (0, r.A)({
                 title: o.intl.string(o.t.iufib1),
                 subtitle: o.intl.string(o.t.ZUEGFn),
                 confirmText: o.intl.string(o.t.TyCVIq),
@@ -31,12 +31,12 @@ class d extends r.PureComponent {
     }
     emitSentryException(e, t) {
         let n,
-            { additionalAnalyticsData: r } = this.props,
-            l = this.getCrashedFlag(e),
+            { additionalAnalyticsData: l } = this.props,
+            r = this.getCrashedFlag(e),
             i = this.getSentryExtras(e),
             a = {
-                tags: this.getSentryTags(e, l),
-                extra: { ...i, ...(r ?? {}), ...(null != t ? { reactErrorInfo: t } : {}) },
+                tags: this.getSentryTags(e, r),
+                extra: { ...i, ...(l ?? {}), ...(null != t ? { reactErrorInfo: t } : {}) },
             };
         return (
             (e instanceof u.v && e.skipReportingToSentry) || (n = s.A.captureException(e, a)),
@@ -45,9 +45,9 @@ class d extends r.PureComponent {
         );
     }
     componentDidCatch(e, t) {
-        let { sentryErrorOptions: n, sentryEventId: r } = this.emitSentryException(e, t);
+        let { sentryErrorOptions: n, sentryEventId: l } = this.emitSentryException(e, t);
         if (
-            (this.onErrorCaught(e, t, r),
+            (this.onErrorCaught(e, t, l),
             this.setState({ error: e, info: t }),
             null != this.props.onErrorReported && this.props.onErrorReported(e, t, n),
             "rethrow" === this.getErrorHandlingBehavior(e))

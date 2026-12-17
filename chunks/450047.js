@@ -1,5 +1,5 @@
-var r = n(582128),
-    l = n(575593),
+var l = n(582128),
+    r = n(575593),
     i = n(164636),
     a = n(67480),
     s = n(969935),
@@ -15,16 +15,16 @@ n.d(
                 d = (0, i.yK)([u.A], () => e.map((e) => u.A.getProductFetch(e))),
                 p = (0, i.yK)([u.A], () => e.map((e) => u.A.isProductFetchBackedOff(e)));
             return (
-                (0, r.useEffect)(() => {
-                    for (let [r, i] of e.entries()) {
-                        let e = n[r],
-                            a = c[r],
-                            u = d[r],
-                            h = !0 === t && a?.type === l.R.BUNDLE && 0 === a.items.length;
+                (0, l.useEffect)(() => {
+                    for (let [l, i] of e.entries()) {
+                        let e = n[l],
+                            a = c[l],
+                            u = d[l],
+                            h = !0 === t && a?.type === r.R.BUNDLE && 0 === a.items.length;
                         (null == a || h) &&
                             (null == e || e.productLine === o.EZt.COLLECTIBLES) &&
                             u?.state !== "fetching" &&
-                            !p[r] &&
+                            !p[l] &&
                             (0, s.Jp)(i, { includeBundles: t });
                     }
                 }, [e, n, d, c, t, p]),

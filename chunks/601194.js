@@ -1,5 +1,5 @@
-var r = n(477900),
-    l = n(582128),
+var l = n(477900),
+    r = n(582128),
     i = n(786300),
     a = n(195269);
 let [s, u, o] = (0, i.A)();
@@ -11,10 +11,10 @@ n.d(
         yv: function (e) {
             let { children: t } = e,
                 { purchaseErrorBlockRef: n } = (0, a.L)(),
-                [i, u] = l.useState(null),
-                [o, c] = l.useState(null),
-                [d, p] = l.useState(null),
-                h = l.useMemo(
+                [i, u] = r.useState(null),
+                [o, c] = r.useState(null),
+                [d, p] = r.useState(null),
+                h = r.useMemo(
                     () => ({
                         purchaseErrorBlockRef: n,
                         bodyNode: i,
@@ -26,7 +26,7 @@ n.d(
                     }),
                     [n, i, o, d],
                 );
-            return (0, r.jsx)(s, { value: h, children: t });
+            return (0, l.jsx)(s, { value: h, children: t });
         },
     },
 );

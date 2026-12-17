@@ -1,16 +1,16 @@
-var i = n(477900),
-    r = n(805251),
-    o = n(111159),
-    _ = n(146587);
-n.d(
-    e,
+var n = i(477900),
+    r = i(805251),
+    a = i(111159),
+    s = i(146587);
+i.d(
+    t,
     {},
     {
         I: function () {
-            return (0, i.jsx)(r.E, {
-                type: { text: _.intl.string(_.t.RiDMFz) },
+            return (0, n.jsx)(r.E, {
+                type: { text: s.intl.string(s.t.RiDMFz) },
                 variant: "primary",
-                icon: o.ClydeIcon,
+                icon: a.ClydeIcon,
             });
         },
     },

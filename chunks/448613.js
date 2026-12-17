@@ -1,6 +1,6 @@
 var l = n(308528),
-    i = n(138399),
-    r = n(355622),
+    r = n(138399),
+    i = n(355622),
     a = n(428249),
     o = n(451909),
     s = n(138298),
@@ -15,7 +15,7 @@ n.d(
     {
         p: async function (e) {
             let { userId: t, content: n, location: A, openChannel: S = !0, whenReady: T = !1, entry: m, nonce: g } = e,
-                { valid: x, failureReason: E } = await (0, f.i)({ type: r.oU.NORMAL, content: n, channel: null });
+                { valid: x, failureReason: E } = await (0, f.i)({ type: i.oU.NORMAL, content: n, channel: null });
             if (!x) throw Error(E);
             let p = S
                     ? await l.A.openPrivateChannel({ recipientIds: t, location: A })
@@ -37,7 +37,7 @@ n.d(
                 });
             else {
                 let e = o.Ay.parse(R, n);
-                return i.A.sendMessage(R.id, e, T, { location: h.Hx.USER_PROFILE, nonce: g });
+                return r.A.sendMessage(R.id, e, T, { location: h.Hx.USER_PROFILE, nonce: g });
             }
         },
     },

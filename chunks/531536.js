@@ -1,7 +1,7 @@
-var r = n(477900);
+var l = n(477900);
 n(582128);
-var l = n(503698),
-    i = n.n(l),
+var r = n(503698),
+    i = n.n(r),
     a = n(575593),
     s = n(855986),
     u = n(194261),
@@ -11,16 +11,16 @@ var l = n(503698),
     p = n(287809),
     h = n(137504);
 function f(e) {
-    let { title: t, body: n, image: l, badge: a, className: s, textGroupClassName: u } = e;
-    return (0, r.jsxs)("div", {
+    let { title: t, body: n, image: r, badge: a, className: s, textGroupClassName: u } = e;
+    return (0, l.jsxs)("div", {
         className: i()(h.kL, s),
         children: [
-            null != l && (0, r.jsx)("div", { className: h.Sl, children: l }),
-            (0, r.jsxs)("div", {
+            null != r && (0, l.jsx)("div", { className: h.Sl, children: r }),
+            (0, l.jsxs)("div", {
                 className: h.Qs,
                 children: [
-                    null != a && (0, r.jsx)("div", { className: h.oL, children: a }),
-                    (0, r.jsxs)("div", { className: i()(h.Z, u), children: [t, n] }),
+                    null != a && (0, l.jsx)("div", { className: h.oL, children: a }),
+                    (0, l.jsxs)("div", { className: i()(h.Z, u), children: [t, n] }),
                 ],
             }),
         ],
@@ -32,18 +32,18 @@ n.d(
     {
         W: f,
         v: function (e) {
-            let { className: t, product: n, title: l, subtitle: m, badge: C, isLocked: y = !1, isCompact: E = !1 } = e,
+            let { className: t, product: n, title: r, subtitle: m, badge: C, isLocked: y = !1, isCompact: E = !1 } = e,
                 _ = (0, s.bG)([p.default], () => p.default.getCurrentUser()),
                 g = (0, c.tP)(n);
             return null == g
                 ? null
-                : (0, r.jsx)(f, {
+                : (0, l.jsx)(f, {
                       className: t,
                       textGroupClassName: E ? h.W5 : void 0,
-                      image: (0, r.jsxs)("div", {
+                      image: (0, l.jsxs)("div", {
                           className: i()(h.yn, { [h.hf]: E }),
                           children: [
-                              (0, r.jsx)("div", {
+                              (0, l.jsx)("div", {
                                   className: i()(h.ML, {
                                       [h.M]: n?.type === a.R.AVATAR_DECORATION,
                                       [h.Hm]: n?.type === a.R.PROFILE_EFFECT,
@@ -51,7 +51,7 @@ n.d(
                                       [h.qF]: n?.type === a.R.NAMEPLATE,
                                       [h.l2]: n?.type === a.R.BUNDLE,
                                   }),
-                                  children: (0, r.jsx)(d.pL, {
+                                  children: (0, l.jsx)(d.pL, {
                                       collectiblesItem: g,
                                       user: _,
                                       nameplatePreviewStyle: h.M4,
@@ -59,9 +59,9 @@ n.d(
                                   }),
                               }),
                               y &&
-                                  (0, r.jsx)("div", {
+                                  (0, l.jsx)("div", {
                                       className: h.Xt,
-                                      children: (0, r.jsx)(u.LockIcon, {
+                                      children: (0, l.jsx)(u.LockIcon, {
                                           size: "xs",
                                           color: "var(--icon-overlay-light)",
                                       }),
@@ -70,14 +70,14 @@ n.d(
                       }),
                       badge: C,
                       title:
-                          null != l &&
-                          (0, r.jsx)(o.E, {
+                          null != r &&
+                          (0, l.jsx)(o.E, {
                               variant: E ? "body-sm/semibold" : "body-md/medium",
                               color: "text-default",
-                              children: l,
+                              children: r,
                           }),
                       body:
-                          null != m && (0, r.jsx)(o.E, { variant: "body-sm/medium", color: "text-muted", children: m }),
+                          null != m && (0, l.jsx)(o.E, { variant: "body-sm/medium", color: "text-muted", children: m }),
                   });
         },
     },

@@ -1,10 +1,10 @@
-var r = n(716722),
-    l = n(41793),
+var l = n(716722),
+    r = n(41793),
     i = n(682689);
 let a = "useIsOneButtonOneCheckoutOrder";
 function s() {
-    let { enabled: e } = l.A.useConfig({ location: a }, { autoTrackExposure: !1 }),
-        { enabled: t } = (0, r.J)({ location: a }, { autoTrackExposure: !1 });
+    let { enabled: e } = r.A.useConfig({ location: a }, { autoTrackExposure: !1 }),
+        { enabled: t } = (0, l.J)({ location: a }, { autoTrackExposure: !1 });
     return e && t;
 }
 n.d(
