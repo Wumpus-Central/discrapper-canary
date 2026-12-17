@@ -406,6 +406,12 @@
     color: var(--text-feedback-critical)
 }
 
+.orbsIcon_tHiYcT {
+    display: flex;
+    justify-content: center;
+    width: var(--space-32)
+}
+
 .paymentPane_VuWkDZ {
     background-color: var(--background-surface-high);
     border: 1px solid var(--border-subtle);
@@ -484,4 +490,4 @@
     padding-inline-start: 2px
 }
 
-/*# sourceMappingURL=f3c3ea8297388fcb.css.map*/
+/*# sourceMappingURL=734e75f7d5b01e55.css.map*/
