@@ -138,7 +138,7 @@ function X(e) {
 }
 function q(e) {
     let t = R[e.parent_id];
-    ((D[e.id] = e.merge({ nsfw: t?.nsfw === !0, parentChannelThreadType: t?.type })),
+    ((D[e.id] = e.merge({ nsfw: t?.isNSFW() === !0, parentChannelThreadType: t?.type })),
         e.isScheduledForDeletion() && l.h.dispatch({ type: "THREAD_DELETE", channel: e }));
 }
 function Q(e) {
@@ -371,7 +371,7 @@ let ed = new el(l.h, {
     CHANNEL_UPDATES: function (e) {
         let t = e.channels.some((e) => {
             let t = $(e.id);
-            return e.nsfw !== t?.nsfw || e.type !== t?.type;
+            return e.isNSFW() !== t?.isNSFW() || e.type !== t?.type;
         });
         for (let t of e.channels) z(t);
         t && Object.values(D).forEach((e) => z(e));

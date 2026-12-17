@@ -197,10 +197,9 @@ let F = new B(h.h, {
             let t = L.A.getChannel(e.channelId);
             if (null == t) return b();
             ((v = g.XlH.OPEN),
-                (a = l = t),
+                (a = l = t.set("nsfw", t.isNSFW())),
                 (G = "location" in e && null != e.location ? e.location : null),
                 (i = "subsection" in e ? e.subsection : null),
-                null != a && (a = a.set("nsfw", a.isNSFW())),
                 (u = L.A.getChannel(a.parent_id)),
                 (o = a.getGuildId()));
             let n = a.isModeratorReportChannel() ? g.p_A.PERMISSIONS : g.p_A.OVERVIEW;
