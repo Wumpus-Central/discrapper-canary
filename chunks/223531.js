@@ -64,8 +64,8 @@ var v = l(503698),
     k = l.n(v),
     S = l(123292),
     E = l(770178),
-    C = (((n = {}).PAGE = "page"), (n.ITEM = "item"), n),
-    T = (((r = {}).PAGINATE = "paginate"), (r.TRUNCATE = "truncate"), r);
+    C = (((n = {}).PAGINATE = "paginate"), (n.TRUNCATE = "truncate"), n),
+    T = (((r = {}).PAGE = "page"), (r.ITEM = "item"), r);
 let I = new Set(["SkuList", "SubLayout", "SubTemplate"]);
 var L = l(15447);
 function w(e) {
@@ -157,12 +157,12 @@ function M(e, t, l, n) {
 }
 function _(e, t, l) {
     let {
-            paginationStrategy: n = T.PAGINATE,
+            paginationStrategy: n = C.PAGINATE,
             perPage: r,
             paginationPosition: a = "bottom",
             scrollToTop: i = !0,
         } = t ?? {},
-        o = n === T.TRUNCATE,
+        o = n === C.TRUNCATE,
         [c, d] = s.useState(0),
         [u, h] = s.useState(r),
         [m, b] = s.useState(e),
@@ -384,7 +384,18 @@ let et = function (e) {
 var el = l(948111);
 let en = function (e) {
     let { backgroundImage: t, logoSrc: l, supplementalImage: n, href: r, ctaText: s } = e,
-        i = null != r;
+        i = null != r,
+        o = (0, a.jsx)("div", {
+            className: el.rf,
+            children: (0, a.jsxs)("div", {
+                className: el.kb,
+                children: [
+                    (0, a.jsx)("div", {}),
+                    null != l && (0, a.jsx)("div", { className: el.wm, children: (0, a.jsx)(et, { src: l }) }),
+                    null != s && (0, a.jsx)(b, { ctaText: s, variant: "overlay-primary", href: r }),
+                ],
+            }),
+        });
     return (0, a.jsxs)(Z.D, {
         className: el.rJ,
         onClick: i
@@ -395,23 +406,10 @@ let en = function (e) {
         children: [
             (0, a.jsx)(J, {
                 overflowable: !0,
-                children: (0, a.jsx)(Q, {
-                    backgroundImage: t,
-                    backgroundPosition: "left",
-                    padding: 24,
-                    children: (0, a.jsx)("div", {
-                        className: el.rf,
-                        children: (0, a.jsxs)("div", {
-                            className: el.kb,
-                            children: [
-                                (0, a.jsx)("div", {}),
-                                null != l &&
-                                    (0, a.jsx)("div", { className: el.wm, children: (0, a.jsx)(et, { src: l }) }),
-                                null != s && (0, a.jsx)(b, { ctaText: s, variant: "overlay-primary", href: r }),
-                            ],
-                        }),
-                    }),
-                }),
+                children:
+                    null != t
+                        ? (0, a.jsx)(Q, { backgroundImage: t, backgroundPosition: "left", padding: 24, children: o })
+                        : (0, a.jsx)("div", { className: el._$, children: o }),
             }),
             null != n && (0, a.jsx)("div", { className: el.hP, children: (0, a.jsx)(et, { src: n }) }),
         ],
@@ -621,10 +619,10 @@ let eb = {
         paginationStrategy: {
             label: "Pagination Strategy",
             type: "select",
-            defaultValue: T.PAGINATE,
+            defaultValue: C.PAGINATE,
             options: [
-                { label: "Paginate", value: T.PAGINATE },
-                { label: "Truncate", value: T.TRUNCATE },
+                { label: "Paginate", value: C.PAGINATE },
+                { label: "Truncate", value: C.TRUNCATE },
             ],
         },
         perPage: { label: "Grid Items per Page (default, all)", type: "number", defaultValue: 3 },
@@ -663,7 +661,7 @@ let eI = function (e) {
             hideActionsWhenDisabled: r = !0,
             className: i,
             iconButtonSize: o,
-            scrollBehavior: c = C.PAGE,
+            scrollBehavior: c = T.PAGE,
             "aria-label": d,
             gridContainerProps: h,
             gridRowProps: m,
@@ -676,7 +674,7 @@ let eI = function (e) {
         y = s.useRef(!1),
         v = s.useRef(!1),
         S = s.useRef(null),
-        T = s.useRef(null),
+        C = s.useRef(null),
         I = (0, ej.bG)([eE.Ay], () => eE.Ay.keyboardModeEnabled),
         L = (0, ej.bG)([eE.Ay], () => eE.Ay.useReducedMotion),
         w = s.useMemo(
@@ -753,10 +751,10 @@ let eI = function (e) {
                 Array.from(e.children).forEach((e) => {
                     t.observe(e);
                 }),
-                null != T.current && T.current >= e.childElementCount && (T.current = null));
+                null != C.current && C.current >= e.childElementCount && (C.current = null));
         });
         function n() {
-            null != e && (c === C.ITEM && (j.current = e.scrollLeft), F());
+            null != e && (c === T.ITEM && (j.current = e.scrollLeft), F());
         }
         return (
             l.observe(e, { childList: !0 }),
@@ -782,7 +780,7 @@ let eI = function (e) {
                         F());
                     return;
                 }
-                if (c === C.ITEM && null != t.firstElementChild) {
+                if (c === T.ITEM && null != t.firstElementChild) {
                     let r = S.current ?? B() ?? 0,
                         a = Math.max(0, Math.min(t.childElementCount - 1, r + ("right" === e ? 1 : -1))),
                         s = t.children[a];
@@ -793,14 +791,14 @@ let eI = function (e) {
                             t.addEventListener(
                                 "scrollend",
                                 () => {
-                                    ((y.current = !1), (S.current = a), (T.current = a));
+                                    ((y.current = !1), (S.current = a), (C.current = a));
                                 },
                                 { once: !0 },
                             ),
                             t.scrollTo({ left: e, behavior: l }),
                             F(),
                             (S.current = a),
-                            (T.current = a));
+                            (C.current = a));
                     }
                     return;
                 }
@@ -812,7 +810,7 @@ let eI = function (e) {
                     t.scrollTo({ left: a, behavior: l }),
                     F());
                 let s = B();
-                null != s && (T.current = s);
+                null != s && (C.current = s);
             },
             [x, c, L, F, B],
         ),
@@ -916,7 +914,7 @@ let eI = function (e) {
                                   (null == S.current || S.current >= t.childElementCount) && B(),
                                   -1 !== t.tabIndex)
                               ) {
-                                  let e = T.current,
+                                  let e = C.current,
                                       l = (null != e && e < t.childElementCount ? e : null) ?? 0,
                                       n = t.children[l];
                                   null != n && (n.focus(), n.setAttribute("tabIndex", "0"), (S.current = l), R());
@@ -961,7 +959,7 @@ let eI = function (e) {
                                           ),
                                           t.scrollTo({ left: l, behavior: L ? "auto" : "smooth" })),
                                       (S.current = n),
-                                      (T.current = n),
+                                      (C.current = n),
                                       R());
                               } else (t.setAttribute("tabIndex", "0"), B());
                       },
@@ -2111,24 +2109,24 @@ let eZ = {
             },
         ],
     };
-var e7 = l(441136),
-    e5 = l(160862);
+var e5 = l(441136),
+    e7 = l(160862);
 function e2(e) {
     let { value: t, onChange: l } = e,
         n = s.useRef(null),
         r = t.match(/\n*$/)?.[0] ?? "",
         i = t.slice(0, t.length - r.length);
     return (0, a.jsxs)("div", {
-        className: e5.t,
+        className: e7.t,
         children: [
             (0, a.jsxs)("pre", {
-                className: e5.c5,
+                className: e7.c5,
                 "aria-hidden": "true",
-                children: [(0, a.jsx)(e7.E, { code: i, lang: "json", className: "hljs" }), r],
+                children: [(0, a.jsx)(e5.E, { code: i, lang: "json", className: "hljs" }), r],
             }),
             (0, a.jsx)("textarea", {
                 ref: n,
-                className: e5.mW,
+                className: e7.mW,
                 value: t,
                 onChange: function (e) {
                     l(e.target.value);

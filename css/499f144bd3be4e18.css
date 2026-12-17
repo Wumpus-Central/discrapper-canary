@@ -211,6 +211,10 @@
     position: relative
 }
 
+.noBackground_pz5eUz {
+    padding: var(--space-24)
+}
+
 .body_pz5eUz {
     border-radius: inherit;
     cursor: pointer;
@@ -312,4 +316,4 @@
     width: 100%
 }
 
-/*# sourceMappingURL=1ae864ba736f4321.css.map*/
+/*# sourceMappingURL=499f144bd3be4e18.css.map*/
