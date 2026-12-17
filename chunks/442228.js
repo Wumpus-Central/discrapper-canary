@@ -1,8 +1,8 @@
 n(321073);
 var l = n(477900),
-    i = n(582128),
-    r = n(503698),
-    a = n.n(r),
+    r = n(582128),
+    i = n(503698),
+    a = n.n(i),
     o = n(621466),
     s = n(123292),
     u = n(770178),
@@ -13,11 +13,11 @@ var l = n(477900),
     A = n(900179),
     S = n(146587),
     T = n(975316);
-let m = i.memo(function (e) {
+let m = r.memo(function (e) {
     let {
             userId: t,
             userBio: n,
-            onClose: r,
+            onClose: i,
             animateOnHoverOrFocusOnly: m = !1,
             isHoveringOrFocusing: g = !1,
             hidePersonalInformation: x = !1,
@@ -26,15 +26,17 @@ let m = i.memo(function (e) {
         } = e,
         { context: R } = (0, d.NJ)(),
         { analyticsLocations: C } = (0, c.Ay)(),
-        [y, v] = i.useState(!1),
-        [j, N] = i.useState(null),
-        P = i.useRef(null),
-        b = i.useRef(null),
-        I = i.useRef(null),
-        _ = i.useCallback((e) => {
-            let t = "" !== e.style.maxHeight,
-                n =
-                    t || e.getBoundingClientRect().height > 57.75
+        [y, v] = r.useState(!1),
+        [j, N] = r.useState(null),
+        P = r.useRef(null),
+        b = r.useRef(null),
+        I = r.useRef(null),
+        _ = r.useCallback((e) => {
+            let t = e.style.maxHeight,
+                { scrollTop: n } = e;
+            e.style.maxHeight = "";
+            let l =
+                    e.getBoundingClientRect().height > 57.75
                         ? (function (e) {
                               let t = [],
                                   n = e.ownerDocument.createRange(),
@@ -47,23 +49,29 @@ let m = i.memo(function (e) {
                                       ? (n.selectNodeContents(e), t.push(...Array.from(n.getClientRects())))
                                       : (0, o.vq)(e, HTMLImageElement) && t.push(e.getBoundingClientRect());
                               t.sort((e, t) => e.top - t.top);
-                              let i = 0,
-                                  r = -1 / 0;
+                              let r = 0,
+                                  i = -1 / 0;
                               for (let n of t)
                                   if (0 !== n.height) {
-                                      if (n.top < r - 1) {
-                                          r = Math.max(r, n.bottom);
+                                      if (n.top < i - 1) {
+                                          i = Math.max(i, n.bottom);
                                           continue;
                                       }
-                                      if (3 === i) return n.top - e.getBoundingClientRect().top + e.scrollTop;
-                                      (i++, (r = n.bottom));
+                                      if (3 === r) return n.top - e.getBoundingClientRect().top + e.scrollTop;
+                                      (r++, (i = n.bottom));
                                   }
                               return null;
                           })(e)
-                        : null;
-            (N(n), v(!t && null == n && e.scrollHeight - e.clientHeight > 1));
+                        : null,
+                r = null == l && e.scrollHeight - e.clientHeight > 1;
+            ((e.style.maxHeight = t), (e.scrollTop = n), N(l), v(r));
         }, []),
-        L = i.useCallback(
+        L = r.useCallback((e) => {
+            P.current = e;
+            let t = e?.firstElementChild;
+            ((b.current = (0, o.vq)(t, HTMLElement) ? t : null), null == e && (I.current = null));
+        }, []),
+        M = r.useCallback(
             (e) => {
                 let { width: t, height: n } = e.contentRect,
                     l = I.current;
@@ -71,20 +79,24 @@ let m = i.memo(function (e) {
                     ((I.current = { width: t, height: n }), null != P.current && _(P.current));
             },
             [_],
-        );
-    if (((0, u.g)(b, L, [!x && null != n && "" !== n]), x || null == n || "" === n)) return null;
-    let M = y || null != j;
+        ),
+        U = !x && null != n && "" !== n;
+    if (
+        ((0, u.g)(b, M, [U]),
+        r.useLayoutEffect(() => {
+            null != P.current && _(P.current);
+        }, [_, n, U]),
+        x || null == n || "" === n)
+    )
+        return null;
+    let w = y || null != j;
     return (0, l.jsxs)(A.A, {
         heading: S.intl.string(S.t.ZzAR2Y),
         hideHeading: !0,
         children: [
             (0, l.jsx)("div", {
-                ref: (e) => {
-                    P.current = e;
-                    let t = e?.firstElementChild;
-                    ((b.current = (0, o.vq)(t, HTMLElement) ? t : null), null != e && _(e));
-                },
-                className: a()(T.mA, M && T.ps),
+                ref: L,
+                className: a()(T.mA, w && T.ps),
                 style: null != j ? { maxHeight: j } : void 0,
                 onBlur: function (e) {
                     null == P.current ||
@@ -102,7 +114,7 @@ let m = i.memo(function (e) {
                     isHoveringOrFocusing: g,
                 }),
             }),
-            M &&
+            w &&
                 (0, l.jsx)("div", {
                     className: T.HV,
                     children: (0, l.jsx)(s.Q, {
@@ -111,7 +123,7 @@ let m = i.memo(function (e) {
                         variant: "secondary",
                         text: S.intl.string(S.t.YDiPq8),
                         onClick: function () {
-                            (r?.(),
+                            (i?.(),
                                 (0, f.openUserProfileModal)({
                                     ...R,
                                     userId: t,
