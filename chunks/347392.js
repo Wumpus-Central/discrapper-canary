@@ -728,6 +728,8 @@ function eV(e) {
                     badge: p,
                     displayedUserId: c,
                     isSociallyNavigated: r,
+                    source: "directory",
+                    surface: "badge_details",
                 }),
                 i(),
                 M.A.popAll(),
@@ -949,46 +951,50 @@ function eY(e) {
             targetUserId: T,
             targetUsername: U,
             viewingCurrentUserBadges: S,
+            onCloseAnalyticsContextChange: w,
         } = e,
-        w = (0, s.bG)([_.default], () => _.default.getCurrentUser()?.id),
-        O = null == T || T === w,
-        B = !O && null != T && !0 !== S,
-        R = B ? T : w,
-        D = null != R ? `viewed_user:${B ? "other" : "self"}` : void 0,
-        [M, k] = n.useState(j ?? null),
-        G = (0, s.yK)([y.Ay], () => (null != R ? y.Ay.getBadges(R) : []), [R]),
-        L = (0, s.bG)([y.Ay], () => null != R && y.Ay.hasCatalogFor(R), [R]),
-        $ = (0, s.bG)([y.Ay], () => y.Ay.hasCatalogFetchErrorFor(R), [R]),
-        P = (0, s.bG)([y.Ay], () => null != R && !y.Ay.isCatalogStaleFor(R), [R]),
-        F = !B && G.some((e) => e.owned && !0 === e.has_updates),
-        V = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: F }),
-        Y = p({ location: "BadgeDirectoryModal", autoTrackExposure: !1 });
+        O = (0, s.bG)([_.default], () => _.default.getCurrentUser()?.id),
+        B = null == T || T === O,
+        R = !B && null != T && !0 !== S,
+        D = R ? T : O,
+        M = null != D ? `viewed_user:${R ? "other" : "self"}` : void 0,
+        [k, G] = n.useState(j ?? null),
+        L = (0, s.yK)([y.Ay], () => (null != D ? y.Ay.getBadges(D) : []), [D]),
+        $ = (0, s.bG)([y.Ay], () => null != D && y.Ay.hasCatalogFor(D), [D]),
+        P = (0, s.bG)([y.Ay], () => y.Ay.hasCatalogFetchErrorFor(D), [D]),
+        F = (0, s.bG)([y.Ay], () => null != D && !y.Ay.isCatalogStaleFor(D), [D]),
+        V = !R && L.some((e) => e.owned && !0 === e.has_updates),
+        Y = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: V }),
+        H = p({ location: "BadgeDirectoryModal", autoTrackExposure: !1 });
     (n.useEffect(() => {
-        null != R && (!y.Ay.hasCatalogFor(R) || y.Ay.isCatalogStaleFor(R)) && (0, v.RS)(R, { isAutomatic: !0 });
-        let e = B ? w : T;
-        !O && null != e && (!y.Ay.hasCatalogFor(e) || y.Ay.isCatalogStaleFor(e)) && (0, v.RS)(e, { isAutomatic: !0 });
-    }, [R, O, B, w, T]),
+        null != D && (!y.Ay.hasCatalogFor(D) || y.Ay.isCatalogStaleFor(D)) && (0, v.RS)(D, { isAutomatic: !0 });
+        let e = R ? O : T;
+        !B && null != e && (!y.Ay.hasCatalogFor(e) || y.Ay.isCatalogStaleFor(e)) && (0, v.RS)(e, { isAutomatic: !0 });
+    }, [D, B, R, O, T]),
         n.useEffect(() => {
-            null != D && b.A.increment({ name: i.K.BADGE_DIRECTORY_MODAL_OPEN, tags: [D] });
-        }, [D]));
-    let H = n.useMemo(() => {
-            let { earnable: e, owned: a } = (0, E.in)(G);
-            if (B) return a[0]?.badge_id ?? null;
-            let t = V ? a.find((e) => !0 === e.has_updates) : void 0;
+            null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_MODAL_OPEN, tags: [M] });
+        }, [M]));
+    let K = n.useMemo(() => {
+            let { earnable: e, owned: a } = (0, E.in)(L);
+            if (R) return a[0]?.badge_id ?? null;
+            let t = Y ? a.find((e) => !0 === e.has_updates) : void 0;
             return t?.badge_id ?? a[0]?.badge_id ?? e[0]?.badge_id ?? null;
-        }, [G, V, B]),
-        K = null != M && null != R ? y.Ay.getBadgeById(M, R) : void 0,
-        Z = null != H && null != R ? y.Ay.getBadgeById(H, R) : void 0,
-        J = K ?? Z,
-        q = !L && !$,
-        Q = !L && $,
-        W = !B;
+        }, [L, Y, R]),
+        Z = null != k && null != D ? y.Ay.getBadgeById(k, D) : void 0,
+        J = null != K && null != D ? y.Ay.getBadgeById(K, D) : void 0,
+        q = Z ?? J;
+    n.useLayoutEffect(() => {
+        w({ badge: q, displayedUserId: D, isSociallyNavigated: R });
+    }, [D, R, w, q]);
+    let Q = !$ && !P,
+        W = !$ && P,
+        X = !R;
     n.useEffect(() => {
-        Q && null != D && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [D] });
-    }, [Q, D]);
-    let X = (0, s.bG)([y.Ay], () => (null != w && null != J ? y.Ay.getBadgeById(J.badge_id, w) : void 0), [J, w]),
-        ee = X?.owned ?? !1,
-        ea = n.useCallback(
+        W && null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [M] });
+    }, [W, M]);
+    let ee = (0, s.bG)([y.Ay], () => (null != O && null != q ? y.Ay.getBadgeById(q.badge_id, O) : void 0), [q, O]),
+        ea = ee?.owned ?? !1,
+        et = n.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                 (0, ez.openBadgeDirectoryModal)({ ...e, stackingBehavior: "replace" }).then(() => {
@@ -997,77 +1003,71 @@ function eY(e) {
             },
             [t],
         ),
-        et = n.useCallback(() => {
-            null != w &&
+        el = n.useCallback(() => {
+            null != O &&
                 null != T &&
                 ((0, A.default)({
                     actionName: "view_your_badges_pressed",
-                    badge: J,
-                    displayedUserId: R,
-                    isSociallyNavigated: B,
+                    badge: q,
+                    displayedUserId: D,
+                    isSociallyNavigated: R,
                 }),
-                ea({ targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
-        }, [w, R, B, J, ea, T, U]),
-        el = n.useCallback(() => {
+                et({ targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
+        }, [O, D, R, q, et, T, U]),
+        en = n.useCallback(() => {
             null != T &&
-                null != J &&
+                null != q &&
                 ((0, A.default)({
                     actionName: "view_your_badges_pressed",
-                    badge: J,
-                    displayedUserId: R,
-                    isSociallyNavigated: B,
+                    badge: q,
+                    displayedUserId: D,
+                    isSociallyNavigated: R,
                 }),
-                ea({ initialBadgeId: J.badge_id, targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
-        }, [R, B, J, ea, T, U]),
-        en = n.useCallback(() => {
-            null != R && (0, v.RS)(R, { isRetry: !0 });
-        }, [R]),
+                et({ initialBadgeId: q.badge_id, targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
+        }, [D, R, q, et, T, U]),
         ei = n.useCallback(() => {
-            ((0, A.default)({
-                actionName: "badge_directory_closed",
-                badge: J,
-                displayedUserId: R,
-                isSociallyNavigated: B,
-            }),
-                t());
-        }, [R, B, t, J]),
+            null != D && (0, v.RS)(D, { isRetry: !0 });
+        }, [D]),
         es = n.useCallback(() => {
-            null != w &&
+            t();
+        }, [t]),
+        er = n.useCallback(() => {
+            null != O &&
                 ((0, A.default)({
                     actionName: "customize_your_badges_pressed",
-                    badge: J,
-                    displayedUserId: R,
-                    isSociallyNavigated: B,
+                    badge: q,
+                    displayedUserId: D,
+                    isSociallyNavigated: R,
                 }),
-                ei(),
+                es(),
                 I.A.setState({ isOpen: !0 }),
-                (0, h.kN)(w) || (0, x.openUserProfileModal)({ userId: w }));
-        }, [w, R, ei, B, J]),
-        er = J?.badge_id;
-    (0, C.G5)({ badgeId: er, enabled: W });
-    let ed = V && !B && J?.has_updates === !0,
-        eo = (0, s.bG)([f.A], () => W && null != er && (0, C.Ce)(er) && !f.A.getSeenBadgeIndicators().has(er), [er, W]),
-        [ec, eu] = n.useState(null);
-    ec?.badgeId !== er && eu({ badgeId: er, hadNewIndicator: eo });
-    let eg = null != ec && ec.badgeId === er && ec.hadNewIndicator,
-        em = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: eg }) && eg,
-        eb = a === d.ip.ENTERED && (P || $),
-        [eh, e_] = n.useState(null);
+                (0, h.kN)(O) || (0, x.openUserProfileModal)({ userId: O }));
+        }, [O, D, es, R, q]),
+        ed = q?.badge_id;
+    (0, C.G5)({ badgeId: ed, enabled: X });
+    let eo = Y && !R && q?.has_updates === !0,
+        ec = (0, s.bG)([f.A], () => X && null != ed && (0, C.Ce)(ed) && !f.A.getSeenBadgeIndicators().has(ed), [ed, X]),
+        [eu, eg] = n.useState(null);
+    eu?.badgeId !== ed && eg({ badgeId: ed, hadNewIndicator: ec });
+    let em = null != eu && eu.badgeId === ed && eu.hadNewIndicator,
+        eb = (0, N.e)({ location: "BadgeDirectoryModal", hasUnread: em }) && em,
+        eh = a === d.ip.ENTERED && (F || P),
+        [e_, ev] = n.useState(null);
     return (
-        null != eh && eh.badge_id !== er ? e_(null) : null == eh && ed && eb && null != J && e_({ ...J }),
+        null != e_ && e_.badge_id !== ed ? ev(null) : null == e_ && eo && eh && null != q && ev({ ...q }),
         n.useEffect(() => {
-            null != eh && (k(eh.badge_id), (0, v.zd)(eh.badge_id));
-        }, [eh]),
+            null != e_ && (G(e_.badge_id), (0, v.zd)(e_.badge_id));
+        }, [e_]),
         n.useEffect(() => {
-            null != J &&
+            null != q &&
                 (0, A.default)({
                     actionName: "badge_detail_viewed",
-                    badge: J,
-                    displayedUserId: R,
-                    isSociallyNavigated: B,
-                    hasUnreadIndicator: ed,
+                    badge: q,
+                    displayedUserId: D,
+                    isSociallyNavigated: R,
+                    hasUnreadIndicator: eo,
                 });
-        }, [er, R, B]),
+        }, [ed, D, R]),
         (0, l.jsx)(r.EO, {
             "data-migration-pending": !0,
             parentComponent: "BadgeDirectoryModal",
@@ -1081,11 +1081,11 @@ function eY(e) {
                 scrollbarType: "none",
                 className: ex.jE,
                 children: [
-                    (q || Q || null == J) &&
-                        (0, l.jsx)("div", { className: ex.b, children: (0, l.jsx)(o.J, { onClick: ei, size: "sm" }) }),
-                    q
+                    (Q || W || null == q) &&
+                        (0, l.jsx)("div", { className: ex.b, children: (0, l.jsx)(o.J, { onClick: es, size: "sm" }) }),
+                    Q
                         ? (0, l.jsx)("div", { className: ex.Lq, children: (0, l.jsx)(c.y, {}) })
-                        : Q
+                        : W
                           ? (0, l.jsxs)("div", {
                                 className: ex.IU,
                                 children: [
@@ -1103,7 +1103,7 @@ function eY(e) {
                                     (0, l.jsx)(m.$, {
                                         variant: "primary",
                                         size: "sm",
-                                        onClick: en,
+                                        onClick: ei,
                                         text: z.intl.string(z.t["7NqTJn"]),
                                     }),
                                 ],
@@ -1111,30 +1111,30 @@ function eY(e) {
                           : (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     (0, l.jsx)(ef, {
-                                        selectedBadgeId: J?.badge_id ?? null,
-                                        onSelectBadge: k,
-                                        displayedUserId: R,
-                                        isViewingOtherUser: B,
+                                        selectedBadgeId: q?.badge_id ?? null,
+                                        onSelectBadge: G,
+                                        displayedUserId: D,
+                                        isViewingOtherUser: R,
                                         targetUsername: U,
-                                        onViewOwnCatalog: et,
-                                        onCustomizeBadges: es,
-                                        showBadgeIndicators: W,
+                                        onViewOwnCatalog: el,
+                                        onCustomizeBadges: er,
+                                        showBadgeIndicators: X,
                                     }),
-                                    null != J &&
+                                    null != q &&
                                         (0, l.jsx)(eV, {
-                                            badge: J,
-                                            viewerBadge: X,
-                                            onClose: ei,
-                                            isViewingOtherUser: B,
+                                            badge: q,
+                                            viewerBadge: ee,
+                                            onClose: es,
+                                            isViewingOtherUser: R,
                                             targetUsername: U,
-                                            displayedUserId: R,
-                                            viewerOwnsBadge: ee,
-                                            isSocialComparisonEnabled: Y,
-                                            onViewOwnBadge: el,
-                                            onViewOwnCatalog: et,
-                                            isUnread: ed,
-                                            unlock: eh,
-                                            showNewTag: em,
+                                            displayedUserId: D,
+                                            viewerOwnsBadge: ea,
+                                            isSocialComparisonEnabled: H,
+                                            onViewOwnBadge: en,
+                                            onViewOwnCatalog: el,
+                                            isUnread: eo,
+                                            unlock: e_,
+                                            showNewTag: eb,
                                         }),
                                 ],
                             }),

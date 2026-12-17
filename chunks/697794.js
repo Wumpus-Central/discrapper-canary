@@ -379,7 +379,10 @@ function K(e) {
     if (ee && Q === j.BVt.FEATURE("badges"))
         return (e) => (
             e?.preventDefault(),
-            Promise.all([n.e(644816).then(n.bind(n, 470739)), n.e(920481).then(n.bind(n, 861304))]).then((e) => {
+            Promise.all([
+                Promise.all([n.e(920481), n.e(644816)]).then(n.bind(n, 470739)),
+                n.e(920481).then(n.bind(n, 861304)),
+            ]).then((e) => {
                 let [{ openBadgeDirectoryModal: t }, { trackOwnBadgeDirectoryOpened: n }] = e;
                 (n("link"), t({ viewingCurrentUserBadges: !0 }));
             }),
