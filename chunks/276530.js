@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698048",
-        l = "8e598f4e0e35f16e60ef9dff33cf7555b215b9b4".substring(0, 7),
+        n = "698054",
+        l = "1e9902a7916762f06ecb23f3bee2f1f26c7a5a53".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797534932741", !1) : null,
+        u = null != c ? (0, eQ.A)("1797535177611", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e5(e) {
+function e1(e) {
     let { onClose: t } = e;
     return (0, r.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e5(e) {
         }),
     });
 }
-function e1() {
+function e5() {
     let e = l.useRef(null);
     return (0, r.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e1() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, r.jsx)(e5, { onClose: t });
+                            return (0, r.jsx)(e1, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, r.jsx)(eF.Anchor, {
@@ -1097,9 +1097,9 @@ function e1() {
     });
 }
 var e6 = n(402651),
-    e8 = n(669067),
-    e2 = n(830543),
-    e3 = n(953056);
+    e2 = n(669067),
+    e3 = n(830543),
+    e8 = n(953056);
 let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
@@ -1116,7 +1116,7 @@ function e9(e) {
         [g, m] = l.useState(!1);
     return (l.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (m(!0), (0, e2.default)());
+            null == eM.default.getCurrentUser() && (m(!0), (0, e3.default)());
         }
         return (
             eR.default.addChangeListener(e),
@@ -1131,9 +1131,9 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e1,
+              sidebarFooter: e5,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e8._)(e);
+                  e4.has(e) || (0, e2._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e3.P,
+            className: e8.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e3.t,
+        className: e8.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
