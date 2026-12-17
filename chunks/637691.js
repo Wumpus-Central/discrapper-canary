@@ -1,7 +1,7 @@
 var a = i(477900),
     l = i(582128),
-    r = i(503698),
-    n = i.n(r),
+    n = i(503698),
+    r = i.n(n),
     t = i(866665),
     d = i(939249),
     c = i(534514),
@@ -19,7 +19,7 @@ i.d(
             let {
                     prefix: e,
                     title: i,
-                    subtitle: r,
+                    subtitle: n,
                     subtitleCta: j,
                     subtitlePrefixIcon: N,
                     isFlush: p = !1,
@@ -31,11 +31,11 @@ i.d(
             return (0, a.jsx)(t.m, {
                 text: v.intl.string(v.t.EuHF34),
                 children: (0, a.jsx)(d.D, {
+                    innerRef: g,
                     onClick: C,
                     className: u.vk,
                     children: (0, a.jsxs)("div", {
-                        ref: g,
-                        className: n()(u.lO, { [u.zN]: p }),
+                        className: r()(u.lO, { [u.zN]: p }),
                         children: [
                             e,
                             (0, a.jsxs)("div", {
@@ -46,17 +46,17 @@ i.d(
                                         children: (0, a.jsx)(c.D, {
                                             variant: "heading-sm/medium",
                                             color: "text-strong",
-                                            className: n()(u.Fv, { [u.am]: f }),
+                                            className: r()(u.Fv, { [u.am]: f }),
                                             lineClamp: f ? void 0 : 1,
                                             children: i,
                                         }),
                                     }),
                                     (0, a.jsxs)("div", {
-                                        className: n()(u.nM, { [u.wT]: f }),
+                                        className: r()(u.nM, { [u.wT]: f }),
                                         children: [
                                             null != N
                                                 ? (0, a.jsx)("div", {
-                                                      className: n()(u.CF, { [u.BW]: f }),
+                                                      className: r()(u.CF, { [u.BW]: f }),
                                                       children: (0, a.jsx)(N, {
                                                           size: "xs",
                                                           color: D
@@ -67,10 +67,10 @@ i.d(
                                                 : null,
                                             (0, a.jsx)(c.D, {
                                                 variant: "heading-xs/medium",
-                                                className: n()(u.CF, { [u.BW]: f }),
+                                                className: r()(u.CF, { [u.BW]: f }),
                                                 color: D ? "text-strong" : "text-subtle",
                                                 lineClamp: 1,
-                                                children: r,
+                                                children: n,
                                             }),
                                             (0, m.uJ)(j)
                                                 ? null
@@ -78,10 +78,10 @@ i.d(
                                                       children: [
                                                           (0, a.jsx)("div", {
                                                               "aria-hidden": "true",
-                                                              className: n()(u.SC, { [u.b2]: f }),
+                                                              className: r()(u.SC, { [u.b2]: f }),
                                                           }),
                                                           (0, a.jsx)(c.D, {
-                                                              className: n()(u.Fv, { [u.am]: f }),
+                                                              className: r()(u.Fv, { [u.am]: f }),
                                                               variant: "heading-xs/medium",
                                                               lineClamp: f ? void 0 : 1,
                                                               color: D ? "text-strong" : "text-subtle",
