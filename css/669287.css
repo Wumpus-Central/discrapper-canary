@@ -1,4 +1,6 @@
 .iconHost_dDMJKI {
+    --togglebutton-icon-only-icon-default: var(--control-icon-only-icon-default);
+    --togglebutton-icon-only-icon-hover: var(--control-icon-only-icon-hover);
     position: relative
 }
 
@@ -34,6 +36,10 @@
     --custom-emoji-picker-header-height: calc(var(--space-40) + var(--custom-emoji-picker-gutter)*2);
     --custom-emoji-picker-standalone-height: calc(var(--custom-emoji-picker-rail-row)*7 + var(--space-40) + var(--custom-emoji-picker-gutter));
     position: relative
+}
+
+.wrapper_vhuLMo.wrapperWithoutRail_vhuLMo {
+    --custom-emoji-picker-rail-width: 0px
 }
 
 .full-motion .wrapper_vhuLMo {
@@ -115,6 +121,52 @@
     align-items: center;
     display: flex;
     gap: var(--space-12)
+}
+
+.headerFoldingActions_vhuLMo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.full-motion .headerFoldingActions_vhuLMo {
+    transition: grid-template-columns .35s cubic-bezier(.22, 1, .36, 1), margin-inline-start .35s cubic-bezier(.22, 1, .36, 1)
+}
+
+.headerFoldingActionsInner_vhuLMo {
+    align-items: center;
+    display: flex;
+    gap: var(--space-12);
+    min-width: 0
+}
+
+.headerFoldingActionsInner_vhuLMo>* {
+    transform-origin: center
+}
+
+.full-motion .headerFoldingActionsInner_vhuLMo>* {
+    transition: opacity .12s cubic-bezier(.22, 1, .36, 1) .11s, scale .12s cubic-bezier(.22, 1, .36, 1) .11s
+}
+
+.headerFoldingActionsInner_vhuLMo>:not(:first-child) {
+    transition-delay: .13s
+}
+
+.headerFoldingActionsFolded_vhuLMo {
+    grid-template-columns: minmax(0, 0fr);
+    margin-inline-start: calc(var(--space-12)*-1)
+}
+
+.headerFoldingActionsFolded_vhuLMo .headerFoldingActionsInner_vhuLMo>* {
+    opacity: 0;
+    scale: .5
+}
+
+.full-motion .headerFoldingActionsFolded_vhuLMo .headerFoldingActionsInner_vhuLMo>* {
+    transition: opacity 80ms ease-out, scale 80ms ease-out
+}
+
+.headerFoldingActionsFolded_vhuLMo .headerFoldingActionsInner_vhuLMo>:not(:last-child) {
+    transition-delay: 20ms
 }
 
 .wrapperWithHeaderLead_vhuLMo {
@@ -236,6 +288,8 @@
     --custom-burst-glow-height: 160px;
     --custom-burst-glow-opacity: 0.35;
     --custom-expression-picker-sticky-header-background: transparent;
+    --custom-expression-search-rail-background: transparent;
+    --custom-expression-search-background: transparent;
     isolation: isolate
 }
 
@@ -1018,4 +1072,4 @@
     padding-bottom: 0
 }
 
-/*# sourceMappingURL=669287.5d672a1aad1e8f3a.css.map*/
+/*# sourceMappingURL=669287.785ea27524f4a28b.css.map*/

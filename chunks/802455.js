@@ -67,7 +67,7 @@ n.d(
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     (0, i.jsx)("div", {
-                        className: h.F,
+                        className: h.FW,
                         children: (0, i.jsx)(s.m, {
                             text: d,
                             position: "top",

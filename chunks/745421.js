@@ -41,7 +41,7 @@ let y = l.memo(function (e) {
         x = (0, E.A)(y);
     if (null == f) return null;
     if (f.type === c.op.CREATE_STICKER)
-        return (0, i.jsx)(h.A, {
+        return (0, i.jsx)(h.Ay, {
             className: a,
             isClosing: p,
             graphicPrimary: (0, i.jsx)("div", {
@@ -51,15 +51,15 @@ let y = l.memo(function (e) {
             titlePrimary: f.name,
         });
     if (null == y) return null;
-    let { graphic: _, title: C } = A(y),
+    let { graphic: C, title: _ } = A(y),
         j = (0, o.W$)(y, l, n) !== o.Ux.SENDABLE;
-    return (0, i.jsx)(h.A, {
+    return (0, i.jsx)(h.Ay, {
         className: a,
         isClosing: p,
         graphicPrimary: (0, i.jsx)(d.A, { isInteracting: !0, size: 40, sticker: y, disableAnimation: !0 }),
-        graphicSecondary: _,
+        graphicSecondary: C,
         titlePrimary: y.name,
-        titleSecondary: C,
+        titleSecondary: _,
         isLocked: j,
         glowColors: x,
     });

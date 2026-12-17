@@ -722,7 +722,7 @@ function th(e) {
         a = (0, u.bG)([q.Ay], () => q.Ay.useReducedMotion, []),
         o = (0, u.bG)([J.A], () => J.A.isFocused()),
         c = null != t.emojiId || null != t.emojiName;
-    return (0, l.jsx)(tu.A, {
+    return (0, l.jsx)(tu.Ay, {
         className: n,
         isClosing: i,
         graphicPrimary: c
