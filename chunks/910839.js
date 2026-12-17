@@ -1019,7 +1019,7 @@ class eo extends r.PureComponent {
                                 n.e(248804),
                                 n.e(730504),
                                 n.e(638114),
-                                n.e(122574),
+                                n.e(617571),
                                 n.e(611036),
                             ]).then(n.bind(n, 823255));
                             return (t) => (0, i.jsx)(e, { ...t, channel: r, guild: a, onSelect: o.jD });

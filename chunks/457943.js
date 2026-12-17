@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697730, Version Hash: fa424fb3d0619d5712da97c9e38b1d7346c1f695`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697734, Version Hash: e3001c12b4790dafffe456b69604b643745e2258`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697730";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697734";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -18383,7 +18383,7 @@ let pY = "isHideDevBanner",
                     className: t_()(pW.Wz, pW.mr),
                     children: [
                         (0, D.jsx)(pj, { className: pW.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697730" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697734" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -27255,7 +27255,7 @@ let SX = (0, t$.Fe)({
                     n.e(807521),
                     n.e(318035),
                     n.e(258528),
-                    n.e(122574),
+                    n.e(617571),
                     n.e(701485),
                     n.e(941348),
                     n.e(619777),
@@ -27281,10 +27281,10 @@ let SX = (0, t$.Fe)({
                     n.e(510630),
                     n.e(153035),
                     n.e(192461),
-                ]).then(n.bind(n, 389440));
+                ]).then(n.bind(n, 913077));
             return (await e, t);
         },
-        webpackId: 389440,
+        webpackId: 913077,
         name: "Channel",
         renderLoader: ri.l3,
     }),
@@ -52360,7 +52360,7 @@ let Ft = (0, rn.Fe)({
                 n.e(807521),
                 n.e(318035),
                 n.e(258528),
-                n.e(122574),
+                n.e(617571),
                 n.e(701485),
                 n.e(956641),
                 n.e(972257),
