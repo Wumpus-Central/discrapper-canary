@@ -3845,10 +3845,19 @@ class td extends O.G {
             { no: 3, name: "country_override", kind: "message", T: () => R.hU },
             { no: 4, name: "override_set_at", kind: "message", T: () => y.D },
             { no: 5, name: "country_scores", kind: "map", K: 9, V: { kind: "scalar", T: 2 } },
+            { no: 6, name: "calculated_subdivision", kind: "scalar", T: 9 },
+            { no: 7, name: "subdivision_override", kind: "scalar", T: 9 },
+            { no: 8, name: "subdivision_scores", kind: "map", K: 9, V: { kind: "scalar", T: 2 } },
         ]);
     }
     create(e) {
-        let t = { calculatedCountry: "", countryScores: {} };
+        let t = {
+            calculatedCountry: "",
+            countryScores: {},
+            calculatedSubdivision: "",
+            subdivisionOverride: "",
+            subdivisionScores: {},
+        };
         return (
             globalThis.Object.defineProperty(t, C.$, { enumerable: !1, value: this }),
             void 0 !== e && (0, N.x)(this, t, e),
@@ -3875,6 +3884,15 @@ class td extends O.G {
                     break;
                 case 5:
                     this.binaryReadMap5(r.countryScores, e, n);
+                    break;
+                case 6:
+                    r.calculatedSubdivision = e.string();
+                    break;
+                case 7:
+                    r.subdivisionOverride = e.string();
+                    break;
+                case 8:
+                    this.binaryReadMap8(r.subdivisionScores, e, n);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -3908,6 +3926,28 @@ class td extends O.G {
         }
         e[a ?? ""] = s ?? 0;
     }
+    binaryReadMap8(e, t, n) {
+        let i = t.uint32(),
+            r = t.pos + i,
+            a,
+            s;
+        for (; t.pos < r;) {
+            let [e, n] = t.tag();
+            switch (e) {
+                case 1:
+                    a = t.string();
+                    break;
+                case 2:
+                    s = t.float();
+                    break;
+                default:
+                    throw new globalThis.Error(
+                        "unknown map entry field for field discord_protos.users.v1.UserCountryData.subdivision_scores",
+                    );
+            }
+        }
+        e[a ?? ""] = s ?? 0;
+    }
     internalBinaryWrite(e, t, n) {
         for (let i of ("" !== e.calculatedCountry && t.tag(1, S.O0.LengthDelimited).string(e.calculatedCountry),
         e.lastCalculatedAt &&
@@ -3922,6 +3962,16 @@ class td extends O.G {
                 .string(i)
                 .tag(2, S.O0.Bit32)
                 .float(e.countryScores[i])
+                .join();
+        for (let n of ("" !== e.calculatedSubdivision && t.tag(6, S.O0.LengthDelimited).string(e.calculatedSubdivision),
+        "" !== e.subdivisionOverride && t.tag(7, S.O0.LengthDelimited).string(e.subdivisionOverride),
+        Object.keys(e.subdivisionScores)))
+            t.tag(8, S.O0.LengthDelimited)
+                .fork()
+                .tag(1, S.O0.LengthDelimited)
+                .string(n)
+                .tag(2, S.O0.Bit32)
+                .float(e.subdivisionScores[n])
                 .join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
