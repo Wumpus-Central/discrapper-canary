@@ -4,33 +4,34 @@ var i = n(582128),
     s = n(287809),
     l = n(875112),
     o = n(927578),
-    d = n(682901);
+    d = n(682901),
+    c = n(652215);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
             let n = (0, r.bG)([l.A], () => l.A.getUserDiscountOffer(e)),
-                [c, u] = i.useState(n?.hasExpired() === !0 ? e : null),
-                _ = null != e && c === e,
-                E = (0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())),
-                A = null != e && d.i_.includes(e);
+                [u, _] = i.useState(n?.hasExpired() === !0 ? e : null),
+                E = null != e && u === e,
+                A = (0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())),
+                f = null != e && d.i_.includes(e);
             return (
                 i.useEffect(() => {
-                    if (!n?.hasAcknowledged()) return;
+                    if (E || !n?.hasAcknowledged()) return;
                     let e = new a.Ep();
                     return (
                         !(function t() {
                             if (!n?.hasAcknowledged()) return;
                             let i = null != n.expiresAt ? n.expiresAt.getTime() - Date.now() : 0;
-                            e?.start(i, () => {
-                                !_ && n.hasExpired() ? u(n.discountId) : t();
+                            e?.start(Math.min(i, c.mnr), () => {
+                                n.hasExpired() ? _(n.discountId) : t();
                             });
                         })(),
                         () => e.stop()
                     );
-                }, [_, n]),
-                !_ && (!E || t || A) ? n : null
+                }, [E, n]),
+                !E && (!A || t || f) ? n : null
             );
         },
     },
