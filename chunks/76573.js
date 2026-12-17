@@ -1613,6 +1613,7 @@ var j =
         (g[(g.PREMIUM_TENURE_BADGE = 36)] = "PREMIUM_TENURE_BADGE"),
         (g[(g.SCHEDULED_MESSAGES = 37)] = "SCHEDULED_MESSAGES"),
         (g[(g.INCREASED_GROUP_DM_SIZE_LIMIT = 38)] = "INCREASED_GROUP_DM_SIZE_LIMIT"),
+        (g[(g.CLOUD_CLIPS = 39)] = "CLOUD_CLIPS"),
         g),
     er =
         (((T = {})[(T.SOURCE_UNSPECIFIED = 0)] = "SOURCE_UNSPECIFIED"),
@@ -1691,7 +1692,7 @@ class el extends O.G {
             { no: 11, name: "collectibles", kind: "message", T: () => eg },
             { no: 12, name: "safety_state", kind: "message", T: () => H },
             { no: 13, name: "display_name_styles", kind: "message", T: () => eA },
-            { no: 14, name: "vad_colors", kind: "message", T: () => t_ },
+            { no: 14, name: "vad_colors", kind: "message", T: () => tA },
         ]);
     }
     create(e) {
@@ -1745,7 +1746,7 @@ class el extends O.G {
                     r.displayNameStyles = eA.internalBinaryRead(e, e.uint32(), n, r.displayNameStyles);
                     break;
                 case 14:
-                    r.vadColors = t_.internalBinaryRead(e, e.uint32(), n, r.vadColors);
+                    r.vadColors = tA.internalBinaryRead(e, e.uint32(), n, r.vadColors);
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -1772,7 +1773,7 @@ class el extends O.G {
             e.safetyState && H.internalBinaryWrite(e.safetyState, t.tag(12, S.O0.LengthDelimited).fork(), n).join(),
             e.displayNameStyles &&
                 eA.internalBinaryWrite(e.displayNameStyles, t.tag(13, S.O0.LengthDelimited).fork(), n).join(),
-            e.vadColors && t_.internalBinaryWrite(e.vadColors, t.tag(14, S.O0.LengthDelimited).fork(), n).join());
+            e.vadColors && tA.internalBinaryWrite(e.vadColors, t.tag(14, S.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -2638,14 +2639,14 @@ class eF extends O.G {
             { no: 11, name: "store_country", kind: "message", T: () => e6 },
             { no: 12, name: "restricted_schedule", kind: "message", T: () => eR },
             { no: 13, name: "age_assurance_data", kind: "message", T: () => eV },
-            { no: 14, name: "perks", kind: "message", T: () => to },
+            { no: 14, name: "perks", kind: "message", T: () => tc },
             { no: 15, name: "badges", kind: "message", T: () => eG },
-            { no: 16, name: "country_data", kind: "message", T: () => tc },
+            { no: 16, name: "country_data", kind: "message", T: () => t_ },
             { no: 17, name: "is_pending_required_action", kind: "scalar", T: 8 },
             { no: 18, name: "anonymization_info", kind: "message", T: () => ek },
             { no: 19, name: "typing_indicator_style", kind: "message", T: () => eh },
             { no: 20, name: "disable_staff_discount", kind: "scalar", T: 8 },
-            { no: 21, name: "vad_colors", kind: "message", T: () => t_ },
+            { no: 21, name: "vad_colors", kind: "message", T: () => tA },
             { no: 22, name: "hidden_flags", kind: "scalar", T: 4 },
             { no: 23, name: "play_install_ids", kind: "scalar", repeat: 2, T: 9 },
             { no: 24, name: "labs", kind: "map", K: 9, V: { kind: "message", T: () => eQ } },
@@ -2714,13 +2715,13 @@ class eF extends O.G {
                     r.ageAssuranceData = eV.internalBinaryRead(e, e.uint32(), n, r.ageAssuranceData);
                     break;
                 case 14:
-                    r.perks = to.internalBinaryRead(e, e.uint32(), n, r.perks);
+                    r.perks = tc.internalBinaryRead(e, e.uint32(), n, r.perks);
                     break;
                 case 15:
                     r.badges = eG.internalBinaryRead(e, e.uint32(), n, r.badges);
                     break;
                 case 16:
-                    r.countryData = tc.internalBinaryRead(e, e.uint32(), n, r.countryData);
+                    r.countryData = t_.internalBinaryRead(e, e.uint32(), n, r.countryData);
                     break;
                 case 17:
                     r.isPendingRequiredAction = e.bool();
@@ -2735,7 +2736,7 @@ class eF extends O.G {
                     r.disableStaffDiscount = e.bool();
                     break;
                 case 21:
-                    r.vadColors = t_.internalBinaryRead(e, e.uint32(), n, r.vadColors);
+                    r.vadColors = tA.internalBinaryRead(e, e.uint32(), n, r.vadColors);
                     break;
                 case 22:
                     r.hiddenFlags = e.uint64().toString();
@@ -2874,16 +2875,16 @@ class eF extends O.G {
                 eR.internalBinaryWrite(e.restrictedSchedule, t.tag(12, S.O0.LengthDelimited).fork(), n).join(),
             e.ageAssuranceData &&
                 eV.internalBinaryWrite(e.ageAssuranceData, t.tag(13, S.O0.LengthDelimited).fork(), n).join(),
-            e.perks && to.internalBinaryWrite(e.perks, t.tag(14, S.O0.LengthDelimited).fork(), n).join(),
+            e.perks && tc.internalBinaryWrite(e.perks, t.tag(14, S.O0.LengthDelimited).fork(), n).join(),
             e.badges && eG.internalBinaryWrite(e.badges, t.tag(15, S.O0.LengthDelimited).fork(), n).join(),
-            e.countryData && tc.internalBinaryWrite(e.countryData, t.tag(16, S.O0.LengthDelimited).fork(), n).join(),
+            e.countryData && t_.internalBinaryWrite(e.countryData, t.tag(16, S.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.isPendingRequiredAction && t.tag(17, S.O0.Varint).bool(e.isPendingRequiredAction),
             e.anonymizationInfo &&
                 ek.internalBinaryWrite(e.anonymizationInfo, t.tag(18, S.O0.LengthDelimited).fork(), n).join(),
             e.typingIndicatorStyle &&
                 eh.internalBinaryWrite(e.typingIndicatorStyle, t.tag(19, S.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.disableStaffDiscount && t.tag(20, S.O0.Varint).bool(e.disableStaffDiscount),
-            e.vadColors && t_.internalBinaryWrite(e.vadColors, t.tag(21, S.O0.LengthDelimited).fork(), n).join(),
+            e.vadColors && tA.internalBinaryWrite(e.vadColors, t.tag(21, S.O0.LengthDelimited).fork(), n).join(),
             "0" !== e.hiddenFlags && t.tag(22, S.O0.Varint).uint64(e.hiddenFlags));
         for (let n = 0; n < e.playInstallIds.length; n++) t.tag(23, S.O0.LengthDelimited).string(e.playInstallIds[n]);
         for (let i of Object.keys(e.labs))
@@ -3445,6 +3446,7 @@ class e5 extends O.G {
             { no: 4, name: "display_name_styles", kind: "message", oneof: "kind", T: () => tn },
             { no: 5, name: "client_themes", kind: "message", oneof: "kind", T: () => tr },
             { no: 6, name: "app_icons", kind: "message", oneof: "kind", T: () => ts },
+            { no: 7, name: "cloud_clips", kind: "message", oneof: "kind", T: () => to },
         ]);
     }
     create(e) {
@@ -3501,6 +3503,12 @@ class e5 extends O.G {
                         appIcons: ts.internalBinaryRead(e, e.uint32(), n, r.kind.appIcons),
                     };
                     break;
+                case 7:
+                    r.kind = {
+                        oneofKind: "cloudClips",
+                        cloudClips: to.internalBinaryRead(e, e.uint32(), n, r.kind.cloudClips),
+                    };
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -3526,7 +3534,9 @@ class e5 extends O.G {
             "clientThemes" === e.kind.oneofKind &&
                 tr.internalBinaryWrite(e.kind.clientThemes, t.tag(5, S.O0.LengthDelimited).fork(), n).join(),
             "appIcons" === e.kind.oneofKind &&
-                ts.internalBinaryWrite(e.kind.appIcons, t.tag(6, S.O0.LengthDelimited).fork(), n).join());
+                ts.internalBinaryWrite(e.kind.appIcons, t.tag(6, S.O0.LengthDelimited).fork(), n).join(),
+            "cloudClips" === e.kind.oneofKind &&
+                to.internalBinaryWrite(e.kind.cloudClips, t.tag(7, S.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -3752,6 +3762,41 @@ class ta extends O.G {
 let ts = new ta();
 class tl extends O.G {
     constructor() {
+        super("discord_protos.users.v1.PerkConfigCloudClips", [{ no: 1, name: "quota_bytes", kind: "scalar", T: 4 }]);
+    }
+    create(e) {
+        let t = { quotaBytes: "0" };
+        return (
+            globalThis.Object.defineProperty(t, C.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, N.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            a = e.pos + t;
+        for (; e.pos < a;) {
+            let [t, i] = e.tag();
+            if (1 === t) r.quotaBytes = e.uint64().toString();
+            else {
+                let a = n.readUnknownField;
+                if ("throw" === a)
+                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                let s = e.skip(i);
+                !1 !== a && (!0 === a ? S.f$.onRead : a)(this.typeName, r, t, i, s);
+            }
+        }
+        return r;
+    }
+    internalBinaryWrite(e, t, n) {
+        "0" !== e.quotaBytes && t.tag(1, S.O0.Varint).uint64(e.quotaBytes);
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let to = new tl();
+class td extends O.G {
+    constructor() {
         super("discord_protos.users.v1.Perks", [
             { no: 1, name: "active_perks_bitmask", kind: "scalar", repeat: 1, T: 4 },
             { no: 2, name: "config_by_perk", kind: "map", K: 13, V: { kind: "message", T: () => e4 } },
@@ -3836,8 +3881,8 @@ class tl extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let to = new tl();
-class td extends O.G {
+let tc = new td();
+class tu extends O.G {
     constructor() {
         super("discord_protos.users.v1.UserCountryData", [
             { no: 1, name: "calculated_country", kind: "scalar", T: 9 },
@@ -3977,8 +4022,8 @@ class td extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tc = new td();
-class tu extends O.G {
+let t_ = new tu();
+class tE extends O.G {
     constructor() {
         super("discord_protos.users.v1.VadColors", [{ no: 1, name: "colors", kind: "scalar", repeat: 1, T: 13 }]);
     }
@@ -4018,8 +4063,8 @@ class tu extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t_ = new tu();
-class tE extends O.G {
+let tA = new tE();
+class tf extends O.G {
     constructor() {
         super("discord_protos.users.v1.AgreementAcceptance", [
             { no: 1, name: "accepted_at", kind: "message", T: () => y.D },
@@ -4063,12 +4108,12 @@ class tE extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tA = new tE();
-class tf extends O.G {
+let th = new tf();
+class tI extends O.G {
     constructor() {
         super("discord_protos.users.v1.AgreementsHistory", [
-            { no: 1, name: "terms", kind: "message", repeat: 1, T: () => tA },
-            { no: 2, name: "privacy", kind: "message", repeat: 1, T: () => tA },
+            { no: 1, name: "terms", kind: "message", repeat: 1, T: () => th },
+            { no: 2, name: "privacy", kind: "message", repeat: 1, T: () => th },
         ]);
     }
     create(e) {
@@ -4086,10 +4131,10 @@ class tf extends O.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.terms.push(tA.internalBinaryRead(e, e.uint32(), n));
+                    r.terms.push(th.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
-                    r.privacy.push(tA.internalBinaryRead(e, e.uint32(), n));
+                    r.privacy.push(th.internalBinaryRead(e, e.uint32(), n));
                     break;
                 default:
                     let a = n.readUnknownField;
@@ -4103,11 +4148,11 @@ class tf extends O.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.terms.length; i++)
-            tA.internalBinaryWrite(e.terms[i], t.tag(1, S.O0.LengthDelimited).fork(), n).join();
+            th.internalBinaryWrite(e.terms[i], t.tag(1, S.O0.LengthDelimited).fork(), n).join();
         for (let i = 0; i < e.privacy.length; i++)
-            tA.internalBinaryWrite(e.privacy[i], t.tag(2, S.O0.LengthDelimited).fork(), n).join();
+            th.internalBinaryWrite(e.privacy[i], t.tag(2, S.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new tf();
+new tI();
