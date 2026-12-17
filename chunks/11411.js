@@ -1,26 +1,26 @@
-a.d(t, { A: () => i });
-var l = a(477900),
-    s = a(582128),
-    n = a(333007),
-    r = a(944100);
-function i(e) {
-    let { frameId: t, level: a, className: i, overlay: d } = e,
-        o = s.useRef(null);
-    s.useLayoutEffect(() => {
-        let e = o.current;
+t.d(r, { A: () => a });
+var n = t(477900),
+    l = t(582128),
+    s = t(333007),
+    u = t(944100);
+function a(e) {
+    let { frameId: r, level: t, className: a, overlay: c } = e,
+        i = l.useRef(null);
+    l.useLayoutEffect(() => {
+        let e = i.current;
         if (null != e)
             return (
-                r.A.registerFrameTarget(t, e, a, void 0),
+                u.A.registerFrameTarget(r, e, t, void 0),
                 () => {
-                    r.A.removeFrameTarget(t, e);
+                    u.A.removeFrameTarget(r, e);
                 }
             );
-    }, [t, a]);
-    let u = s.useSyncExternalStore(r.A.subscribe, () => r.A.getFrameEntry(t)?.overlay ?? null);
-    return (0, l.jsxs)(l.Fragment, {
+    }, [r, t]);
+    let o = l.useSyncExternalStore(u.A.subscribe, () => u.A.getFrameEntry(r)?.overlay ?? null);
+    return (0, n.jsxs)(n.Fragment, {
         children: [
-            (0, l.jsx)("div", { ref: o, className: i, style: { pointerEvents: "none" } }),
-            null != d && null != u ? (0, n.createPortal)(d, u) : null,
+            (0, n.jsx)("div", { ref: i, className: a, style: { pointerEvents: "none" } }),
+            null != c && null != o ? (0, s.createPortal)(c, o) : null,
         ],
     });
 }

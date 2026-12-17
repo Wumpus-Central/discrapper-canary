@@ -1,34 +1,34 @@
-var i = n(582128),
-    l = n(858899),
-    r = n(957565),
-    s = n(927813),
-    a = n(907878),
-    o = n(146587);
+var r = n(582128),
+    u = n(858899),
+    l = n(957565),
+    a = n(927813),
+    i = n(907878),
+    s = n(146587);
 n.d(
     t,
     {},
     {
-        A: function (e, t, n, u) {
-            let d = i.useRef(null),
-                [c, _] = i.useState(!1);
+        A: function (e, t, n, c) {
+            let d = r.useRef(null),
+                [o, p] = r.useState(!1);
             return {
-                handleCopyServerIp: i.useCallback(
+                handleCopyServerIp: r.useCallback(
                     () => (
                         null != d.current && clearTimeout(d.current),
-                        (0, a.ed)(e, t, n),
-                        (0, r.C)(u ?? ""),
-                        (0, l.P0)({ text: o.intl.string(o.t["+5kSoW"]), variant: "success" }),
-                        _(!0),
+                        (0, i.ed)(e, t, n),
+                        (0, l.C)(c ?? ""),
+                        (0, u.P0)({ text: s.intl.string(s.t["+5kSoW"]), variant: "success" }),
+                        p(!0),
                         (d.current = setTimeout(() => {
-                            _(!1);
-                        }, 2 * s.A.Millis.SECOND)),
+                            p(!1);
+                        }, 2 * a.A.Millis.SECOND)),
                         () => {
                             null != d.current && clearTimeout(d.current);
                         }
                     ),
-                    [e, t, n, u],
+                    [e, t, n, c],
                 ),
-                animateCopyIcon: c,
+                animateCopyIcon: o,
             };
         },
     },

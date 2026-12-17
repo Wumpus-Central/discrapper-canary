@@ -1,15 +1,15 @@
-i.exports = {
+t.exports = {
     fc: "addFriendInputWrapper_jF-DiS",
     kX: "success_jF-DiS",
     _f: "errorWithBg_jF-DiS",
     qe: "addFriendUsernameRow_jF-DiS",
     hF: "input_jF-DiS",
     QR: "addFriendWumpusWrapper_jF-DiS",
-    QP: "addFriendInput_jF-DiS inputText_jF-DiS " + d(736541)["body-md/medium"],
-    dQ: "addFriendHint_jF-DiS inputText_jF-DiS " + d(736541)["body-md/medium"],
+    QP: "addFriendInput_jF-DiS inputText_jF-DiS " + i(736541)["body-md/medium"],
+    dQ: "addFriendHint_jF-DiS inputText_jF-DiS " + i(736541)["body-md/medium"],
     FY: "addFriendHintPrefix_jF-DiS",
     hN: "ring_jF-DiS",
     v7: "friendNoteTextContainer_jF-DiS",
-    xh: "friendNoteTextArea_jF-DiS inputText_jF-DiS " + d(736541)["body-md/medium"],
+    xh: "friendNoteTextArea_jF-DiS inputText_jF-DiS " + i(736541)["body-md/medium"],
     Dq: "characterCount_jF-DiS",
 };

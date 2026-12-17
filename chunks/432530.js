@@ -1,4 +1,4 @@
-i.exports = {
+t.exports = {
     wx: "header_OlkxSE",
     Vg: "grid_OlkxSE",
     kL: "container_OlkxSE",

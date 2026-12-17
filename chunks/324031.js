@@ -1,11 +1,11 @@
-a.d(t, { playgroundConfig: () => X });
-var l = a(477900),
-    s = a(582128),
-    n = a(503698),
-    r = a.n(n),
-    i = a(834730),
-    d = a(872188),
-    o = a(450284);
+t.d(a, { playgroundConfig: () => X });
+var l = t(477900),
+    s = t(582128),
+    n = t(503698),
+    r = t.n(n),
+    i = t(834730),
+    d = t(872188),
+    o = t(450284);
 let u = {
     title: "Server Hub Publishing",
     stories: [
@@ -14,12 +14,12 @@ let u = {
             id: "guild-space-draft-notice",
             docs: "The admin-only bar shown while a hub is unpublished; members can't reach a draft hub at all. Publishing is what reveals the tab to the rest of the server, and it unmounts the notice \u2014 the success case swaps in a placeholder because the real page stops rendering it. Success also fires a screen-reader announcement, since a bar disappearing is otherwise silent. No control triggers a real request.",
             component: function (e) {
-                let { width: t, outcome: a } = e,
+                let { width: a, outcome: t } = e,
                     [n, u] = s.useState(!1),
-                    [c, m] = s.useState(a);
-                c !== a && (m(a), u(!1));
+                    [c, m] = s.useState(t);
+                c !== t && (m(t), u(!1));
                 let _ = s.useCallback(() => {
-                    switch (a) {
+                    switch (t) {
                         case "success":
                             return (u(!0), Promise.resolve());
                         case "failure":
@@ -27,9 +27,9 @@ let u = {
                         case "pending":
                             return new Promise(() => {});
                     }
-                }, [a]);
+                }, [t]);
                 return (0, l.jsx)("div", {
-                    className: r()(o.frame, o[t]),
+                    className: r()(o.frame, o[a]),
                     children: n
                         ? (0, l.jsx)(i.E, {
                               variant: "body-sm/normal",
@@ -64,19 +64,19 @@ let u = {
         },
     ],
 };
-a(321073);
-var c = a(855986),
-    m = a(331322),
-    _ = a(994500),
-    p = a(711014),
-    g = a(287809),
-    h = a(927813),
-    b = a(427262),
-    A = a(593673),
-    x = a(518782),
-    f = a(761395),
-    v = a(904109),
-    y = a(282435);
+t(321073);
+var c = t(855986),
+    m = t(331322),
+    _ = t(994500),
+    p = t(711014),
+    g = t(287809),
+    h = t(927813),
+    b = t(427262),
+    x = t(593673),
+    A = t(518782),
+    f = t(761395),
+    v = t(904109),
+    y = t(282435);
 let S = [...y.sx.slice(0, 2), "1442738138211553383", ...y.sx.slice(2, 9)],
     E = [
         { days: 7, totalSeconds: 7 * h.A.Seconds.DAY - 60, gameIndexes: [0, 1, 2, 3, 4, 5, 6, 7] },
@@ -100,61 +100,61 @@ let S = [...y.sx.slice(0, 2), "1442738138211553383", ...y.sx.slice(2, 9)],
         { days: 1, totalSeconds: 1440, gameIndexes: [6] },
         { days: 1, totalSeconds: 660, gameIndexes: [9] },
     ];
-function w(e, t, a, l) {
+function w(e, a, t, l) {
     let s = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {};
     return {
         id: e,
-        type: t,
+        type: a,
         default_title: null,
-        position: { column: a, order: l },
-        config: { type: t, ...s },
-        requires_hydration: t === A.a.LEADERBOARD,
+        position: { column: t, order: l },
+        config: { type: a, ...s },
+        requires_hydration: a === x.a.LEADERBOARD,
         locked: !1,
     };
 }
-var I = a(546184);
-let D = w("leaderboard", A.a.LEADERBOARD, 0, 0),
+var I = t(546184);
+let D = w("leaderboard", x.a.LEADERBOARD, 0, 0),
     k = {
-        winningStat: x.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED,
+        winningStat: A.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED,
         winningStreak: 1,
         winningValue: 40 * h.A.Millis.HOUR + 33 * h.A.Millis.MINUTE,
     },
     R = { ...k, winningStreak: 3 },
-    j = { currentLeaderStat: x.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED };
-function N(e) {
-    let { label: t, className: a, children: s } = e;
+    j = { currentLeaderStat: A.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED };
+function G(e) {
+    let { label: a, className: t, children: s } = e;
     return (0, l.jsxs)("div", {
-        className: r()(I.Gt, a),
-        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: t }), s],
+        className: r()(I.Gt, t),
+        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: a }), s],
     });
 }
-let G = {
+let N = {
     name: "Gaming Leaderboard",
     id: "guild-space-gaming-leaderboard",
     component: function (e) {
-        let t,
-            a,
+        let a,
+            t,
             { state: n, stat: r, currentUserPlacement: d } = e,
             o = (0, c.bG)([g.default], () => g.default.getCurrentUser()?.id),
             u = (0, c.bG)([p.Ay], () => p.Ay.getFlattenedGuildIds()[0]),
-            A =
-                ((t = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
+            x =
+                ((a = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
                 s.useMemo(
                     () =>
-                        t
+                        a
                             .flatMap((e) => {
-                                let t = g.default.getUser(e);
-                                return null == t ? [] : [{ id: e, name: b.Ay.getName(t) }];
+                                let a = g.default.getUser(e);
+                                return null == a ? [] : [{ id: e, name: b.Ay.getName(a) }];
                             })
-                            .sort((e, t) => e.name.localeCompare(t.name))
+                            .sort((e, a) => e.name.localeCompare(a.name))
                             .slice(0, 30)
                             .map((e) => {
-                                let { id: t } = e;
-                                return t;
+                                let { id: a } = e;
+                                return a;
                             }),
-                    [t],
+                    [a],
                 ));
-        if (null == u || 0 === A.length)
+        if (null == u || 0 === x.length)
             return (0, l.jsx)(i.E, {
                 variant: "body-sm/normal",
                 color: "text-muted",
@@ -162,44 +162,44 @@ let G = {
             });
         let y = (function (e) {
                 let {
-                        memberIds: t,
-                        gameIds: a = S,
-                        stat: l = x.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED,
+                        memberIds: a,
+                        gameIds: t = S,
+                        stat: l = A.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED,
                         entryCount: s = E.length,
                         ended: n = !1,
                     } = e,
-                    r = 0 === t.length ? [] : E.slice(0, s),
+                    r = 0 === a.length ? [] : E.slice(0, s),
                     i = Math.floor(Date.now() / 1e3),
                     d = (i - (n ? 8 : 3) * h.A.Seconds.DAY) * h.A.Millis.SECOND,
                     o = Math.floor(d / h.A.Millis.DAY) * h.A.Millis.DAY;
                 return {
                     stat: l,
                     week_start_ts: d / h.A.Millis.SECOND,
-                    next_stat: x.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED,
+                    next_stat: A.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED,
                     computed_at: new Date((i - h.A.Seconds.DAY) * 1e3).toISOString(),
                     day_pt: new Date(o + 6 * !!n * h.A.Millis.DAY).toISOString(),
                     entries: r.map((e, s) => ({
-                        user_id: t[s % t.length],
-                        value: (function (e, t) {
-                            switch (t) {
-                                case x.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED:
+                        user_id: a[s % a.length],
+                        value: (function (e, a) {
+                            switch (a) {
+                                case A.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED:
                                     return e.days;
-                                case x.RE.GAMING_LEADERBOARD_STAT_UNIQUE_GAMES_PLAYED:
+                                case A.RE.GAMING_LEADERBOARD_STAT_UNIQUE_GAMES_PLAYED:
                                     return e.gameIndexes.length;
                                 default:
                                     return 1e3 * e.totalSeconds;
                             }
                         })(e, l),
                         rank: s + 1,
-                        application_ids: e.gameIndexes.flatMap((e) => a[e % a.length] ?? []).slice(0, 3),
+                        application_ids: e.gameIndexes.flatMap((e) => t[e % t.length] ?? []).slice(0, 3),
                         application_count: e.gameIndexes.length,
                         time_played_seconds: e.totalSeconds,
                     })),
                 };
-            })({ memberIds: A, stat: r, entryCount: "empty" === n ? 2 : 20, ended: "ended" === n }),
+            })({ memberIds: x, stat: r, entryCount: "empty" === n ? 2 : 20, ended: "ended" === n }),
             w = "on-podium" === d ? 2 : 12,
-            G = "absent" !== d && "outside-list" !== d && null != o,
-            M = { ...y, entries: G ? y.entries.map((e) => (e.rank === w ? { ...e, user_id: o } : e)) : y.entries };
+            N = "absent" !== d && "outside-list" !== d && null != o,
+            M = { ...y, entries: N ? y.entries.map((e) => (e.rank === w ? { ...e, user_id: o } : e)) : y.entries };
         ("outside-list" === d &&
             null != o &&
             M.entries.push({
@@ -210,20 +210,20 @@ let G = {
                 application_count: y.entries[y.entries.length - 1].application_count,
                 time_played_seconds: y.entries[y.entries.length - 1].time_played_seconds,
             }),
-            (a =
+            (t =
                 "loading" === n
                     ? { status: "loading" }
                     : "error" === n
                       ? { status: "error" }
                       : { status: "success", data: M }));
-        let P = (0, l.jsx)(v.P, { guildId: u, widget: D, guildSpaceMode: "view", hydration: a });
+        let P = (0, l.jsx)(v.P, { guildId: u, widget: D, guildSpaceMode: "view", hydration: t });
         return (0, l.jsxs)("div", {
             className: I.Zp,
             children: [
-                (0, l.jsx)(N, { label: "Narrow column (380px)", className: I.sc, children: P }),
-                (0, l.jsx)(N, { label: "Wide column (685px)", className: I.U, children: P }),
+                (0, l.jsx)(G, { label: "Narrow column (380px)", className: I.sc, children: P }),
+                (0, l.jsx)(G, { label: "Wide column (685px)", className: I.U, children: P }),
                 null != o
-                    ? (0, l.jsx)(N, {
+                    ? (0, l.jsx)(G, {
                           label: "Badges",
                           children: (0, l.jsxs)(m.B, {
                               gap: 16,
@@ -281,11 +281,11 @@ let G = {
         stat: {
             label: "Stat",
             type: "select",
-            defaultValue: x.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED,
+            defaultValue: A.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED,
             options: [
-                { label: "Most Game Days", value: x.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED },
-                { label: "Most Game Time", value: x.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED },
-                { label: "Most Unique Games", value: x.RE.GAMING_LEADERBOARD_STAT_UNIQUE_GAMES_PLAYED },
+                { label: "Most Game Days", value: A.RE.GAMING_LEADERBOARD_STAT_DAYS_PLAYED },
+                { label: "Most Game Time", value: A.RE.GAMING_LEADERBOARD_STAT_HOURS_PLAYED },
+                { label: "Most Unique Games", value: A.RE.GAMING_LEADERBOARD_STAT_UNIQUE_GAMES_PLAYED },
             ],
         },
         currentUserPlacement: {
@@ -301,29 +301,29 @@ let G = {
         },
     },
 };
-a(347661);
+t(347661);
 let M = y.sx.slice(0, 5),
     P = [8, 6, 5, 4, 3];
-function L(e) {
-    let { memberIds: t, gameIds: a = M, entryCount: l = P.length, totalUsers: s = 42, totalGames: n = 89 } = e,
-        r = (0 === t.length ? [] : P.slice(0, l)).map((e, l) => ({
-            application_id: a[l % a.length],
+function U(e) {
+    let { memberIds: a, gameIds: t = M, entryCount: l = P.length, totalUsers: s = 42, totalGames: n = 89 } = e,
+        r = (0 === a.length ? [] : P.slice(0, l)).map((e, l) => ({
+            application_id: t[l % t.length],
             total_users: e,
-            user_ids: t.slice(0, 5),
+            user_ids: a.slice(0, 5),
         }));
     return {
         games: r,
-        user_ids: 0 === r.length ? [] : t.slice(0, 6),
+        user_ids: 0 === r.length ? [] : a.slice(0, 6),
         total_users: 0 === r.length ? 0 : s,
         total_games: 0 === r.length ? 0 : n,
     };
 }
-let U = w("popular-games", A.a.POPULAR_GAMES, 0, 0);
+let L = w("popular-games", x.a.POPULAR_GAMES, 0, 0);
 function O(e) {
-    let { label: t, className: a, children: s } = e;
+    let { label: a, className: t, children: s } = e;
     return (0, l.jsxs)("div", {
-        className: `${I.Gt} ${a}`,
-        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: t }), s],
+        className: `${I.Gt} ${t}`,
+        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: a }), s],
     });
 }
 let C = {
@@ -333,26 +333,26 @@ let C = {
             name: "Popular Games",
             id: "guild-space-popular-games",
             component: function (e) {
-                let t,
-                    a,
+                let a,
+                    t,
                     { state: n } = e,
                     r = (0, c.bG)([p.Ay], () => p.Ay.getFlattenedGuildIds()[0]),
                     d =
-                        ((t = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
+                        ((a = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
                         s.useMemo(
                             () =>
-                                t
+                                a
                                     .flatMap((e) => {
-                                        let t = g.default.getUser(e);
-                                        return null == t ? [] : [{ id: e, name: b.Ay.getName(t) }];
+                                        let a = g.default.getUser(e);
+                                        return null == a ? [] : [{ id: e, name: b.Ay.getName(a) }];
                                     })
-                                    .sort((e, t) => e.name.localeCompare(t.name))
+                                    .sort((e, a) => e.name.localeCompare(a.name))
                                     .slice(0, 12)
                                     .map((e) => {
-                                        let { id: t } = e;
-                                        return t;
+                                        let { id: a } = e;
+                                        return a;
                                     }),
-                            [t],
+                            [a],
                         ));
                 if (null == r || 0 === d.length)
                     return (0, l.jsx)(i.E, {
@@ -360,22 +360,22 @@ let C = {
                         color: "text-muted",
                         children: "Waiting for the client to load a guild and your friends list\u2026",
                     });
-                a =
+                t =
                     "few" === n
-                        ? L({ memberIds: d, entryCount: 2, totalUsers: 6, totalGames: 2 })
+                        ? U({ memberIds: d, entryCount: 2, totalUsers: 6, totalGames: 2 })
                         : "empty" === n
-                          ? L({ memberIds: d, entryCount: 2, totalUsers: 2 })
-                          : L({ memberIds: d, entryCount: 5 });
+                          ? U({ memberIds: d, entryCount: 2, totalUsers: 2 })
+                          : U({ memberIds: d, entryCount: 5 });
                 let o = (0, l.jsx)(v.P, {
                     guildId: r,
-                    widget: U,
+                    widget: L,
                     guildSpaceMode: "view",
                     hydration:
                         "loading" === n
                             ? { status: "loading" }
                             : "error" === n
                               ? { status: "error" }
-                              : { status: "success", data: a },
+                              : { status: "success", data: t },
                 });
                 return (0, l.jsxs)("div", {
                     className: I.Zp,
@@ -402,8 +402,8 @@ let C = {
         },
     ],
 };
-var T = a(343508);
-let H = w("popular-music", A.a.POPULAR_MUSIC, 0, 0),
+var H = t(343508);
+let T = w("popular-music", x.a.POPULAR_MUSIC, 0, 0),
     B = {
         ranked_songs: [
             {
@@ -491,19 +491,19 @@ let H = w("popular-music", A.a.POPULAR_MUSIC, 0, 0),
         computed_at: null,
     },
     W = { ranked_songs: [], ranked_artists: [], top_listeners: [], computed_at: null };
-function V(e, t, a) {
+function V(e, a, t) {
     return {
         ...e,
-        top_listeners: t.map((e, t) => {
+        top_listeners: a.map((e, a) => {
             let l;
-            return a
-                ? ((l = B.ranked_songs[t % B.ranked_songs.length]),
+            return t
+                ? ((l = B.ranked_songs[a % B.ranked_songs.length]),
                   {
                       user_id: e,
-                      latest_track_external_id: 3 === t ? null : l.track_external_id,
-                      latest_track_title: 3 === t ? null : l.track_title,
-                      latest_artist_name: 3 === t ? null : l.artist_name,
-                      latest_cover_art_hash: 3 === t ? null : l.cover_art_hash,
+                      latest_track_external_id: 3 === a ? null : l.track_external_id,
+                      latest_track_title: 3 === a ? null : l.track_title,
+                      latest_artist_name: 3 === a ? null : l.artist_name,
+                      latest_cover_art_hash: 3 === a ? null : l.cover_art_hash,
                       tracks: (function (e) {
                           switch (e) {
                               case 2:
@@ -514,7 +514,7 @@ function V(e, t, a) {
                               default:
                                   return B.ranked_songs.slice(0, 3);
                           }
-                      })(t),
+                      })(a),
                   })
                 : {
                       user_id: e,
@@ -528,36 +528,36 @@ function V(e, t, a) {
     };
 }
 function F(e) {
-    let { label: t, className: a, children: s } = e;
+    let { label: a, className: t, children: s } = e;
     return (0, l.jsxs)("div", {
-        className: `${T.Gt} ${a}`,
-        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: t }), s],
+        className: `${H.Gt} ${t}`,
+        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: a }), s],
     });
 }
 function K(e) {
-    let { label: t, className: a, children: s } = e;
+    let { label: a, className: t, children: s } = e;
     return (0, l.jsxs)("div", {
-        className: `${I.Gt} ${a}`,
-        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: t }), s],
+        className: `${I.Gt} ${t}`,
+        children: [(0, l.jsx)(i.E, { variant: "body-xs/medium", color: "text-muted", children: a }), s],
     });
 }
 function Q(e) {
-    let { mode: t, hydration: a, type: n, initialConfig: r, successData: i } = e,
+    let { mode: a, hydration: t, type: n, initialConfig: r, successData: i } = e,
         [d, o] = s.useState(r),
         u = (0, l.jsx)(v.P, {
             guildId: "widget-slot-story-guild",
             widget: { id: "1", type: n, config: d },
-            guildSpaceMode: t,
-            hydration: (function (e, t) {
+            guildSpaceMode: a,
+            hydration: (function (e, a) {
                 switch (e) {
                     case "none":
                         return;
                     case "success":
-                        return { status: "success", data: t };
+                        return { status: "success", data: a };
                     default:
                         return { status: e };
                 }
-            })(a, i),
+            })(t, i),
             onRemove: () => {},
             onCommitConfig: o,
         });
@@ -591,7 +591,7 @@ let Z = {
                                 component: function (e) {
                                     return (0, l.jsx)(Q, {
                                         ...e,
-                                        type: A.a.IMAGE_TEXT,
+                                        type: x.a.IMAGE_TEXT,
                                         title: "Image + Text",
                                         initialConfig: Z,
                                         successData: void 0,
@@ -623,7 +623,7 @@ let Z = {
                             },
                         ],
                     },
-                    { title: "Server Hub Gaming Leaderboard", stories: [G] },
+                    { title: "Server Hub Gaming Leaderboard", stories: [N] },
                     {
                         title: "Server Hub Popular Music",
                         stories: [
@@ -632,16 +632,16 @@ let Z = {
                                 id: "guild-space-popular-music",
                                 docs: "Shows the Popular Music widget at wide, narrow, and minimum widths across populated, minimal, empty, loading, and error states.",
                                 component: function (e) {
-                                    let t,
-                                        a,
+                                    let a,
+                                        t,
                                         { state: n, mode: r, viewerPlacement: i } = e,
                                         d = (0, c.bG)([p.Ay], () => p.Ay.getFlattenedGuildIds()[0]),
-                                        o = (function (e, t) {
+                                        o = (function (e, a) {
                                             switch (e) {
                                                 case "populated":
-                                                    return { status: "success", data: V(B, t, !0) };
+                                                    return { status: "success", data: V(B, a, !0) };
                                                 case "minimal":
-                                                    return { status: "success", data: V(Y, t, !1) };
+                                                    return { status: "success", data: V(Y, a, !1) };
                                                 case "empty":
                                                     return { status: "success", data: W };
                                                 case "loading":
@@ -651,19 +651,19 @@ let Z = {
                                             }
                                         })(
                                             n,
-                                            ((t = (0, c.bG)([g.default], () => g.default.getCurrentUser()?.id)),
-                                            (a = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
+                                            ((a = (0, c.bG)([g.default], () => g.default.getCurrentUser()?.id)),
+                                            (t = (0, c.yK)([_.A], () => _.A.getFriendIDs())),
                                             s.useMemo(() => {
-                                                let e = a.filter((e) => null != g.default.getUser(e)).slice(0, 5);
-                                                return ("listed" === i && null != t && e.splice(1, 1, t), e);
-                                            }, [a, t, i])),
+                                                let e = t.filter((e) => null != g.default.getUser(e)).slice(0, 5);
+                                                return ("listed" === i && null != a && e.splice(1, 1, a), e);
+                                            }, [t, a, i])),
                                         );
                                     function u(e) {
                                         return (0, l.jsx)(
                                             v.P,
                                             {
                                                 guildId: d ?? "popular-music-story-guild",
-                                                widget: { ...H, id: `${H.id}-${e}` },
+                                                widget: { ...T, id: `${T.id}-${e}` },
                                                 guildSpaceMode: r,
                                                 hydration: o,
                                                 onRemove: () => {},
@@ -672,21 +672,21 @@ let Z = {
                                         );
                                     }
                                     return (0, l.jsxs)("div", {
-                                        className: T.Zp,
+                                        className: H.Zp,
                                         children: [
                                             (0, l.jsx)(F, {
                                                 label: "Wide column (685px)",
-                                                className: T.U,
+                                                className: H.U,
                                                 children: u("wide"),
                                             }),
                                             (0, l.jsx)(F, {
                                                 label: "Narrow column (380px)",
-                                                className: T.sc,
+                                                className: H.sc,
                                                 children: u("narrow"),
                                             }),
                                             (0, l.jsx)(F, {
                                                 label: "Minimum width (320px)",
-                                                className: T.Bp,
+                                                className: H.Bp,
                                                 children: u("minimum"),
                                             }),
                                         ],

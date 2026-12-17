@@ -1,22 +1,22 @@
-var i = n(477900),
-    l = n(676091);
-n.d(
-    t,
+var i = t(477900),
+    r = t(676091);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let { children: t, actions: n } = e;
+            let { children: n, actions: t } = e;
             return (0, i.jsx)("div", {
-                className: l.Nr,
+                className: r.Nr,
                 children: (0, i.jsxs)("div", {
-                    className: l.FG,
+                    className: r.FG,
                     children: [
-                        t,
-                        null != n &&
+                        n,
+                        null != t &&
                             (0, i.jsxs)(i.Fragment, {
                                 children: [
-                                    (0, i.jsx)("div", { className: l.yF }),
-                                    (0, i.jsx)("div", { className: l.fH, children: n }),
+                                    (0, i.jsx)("div", { className: r.yF }),
+                                    (0, i.jsx)("div", { className: r.fH, children: t }),
                                 ],
                             }),
                     ],

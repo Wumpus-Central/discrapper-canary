@@ -1,8 +1,8 @@
-var i = n(477900),
-    l = n(582128);
-let r = l.createContext(void 0);
-function s() {
-    let e = l.useContext(r);
+var l = n(477900),
+    i = n(582128);
+let s = i.createContext(void 0);
+function r() {
+    let e = i.useContext(s);
     if (null == e) throw Error("No PollContextProvider found");
     return e;
 }
@@ -11,21 +11,21 @@ n.d(
     {},
     {
         Tu: function () {
-            let { message: e } = s(),
+            let { message: e } = r(),
                 t = e.getChannelId();
-            return l.useMemo(() => ({ channelId: t, messageId: e.id }), [e.id, t]);
+            return i.useMemo(() => ({ channelId: t, messageId: e.id }), [e.id, t]);
         },
         hd: function (e) {
             return (function () {
-                let { poll: e } = s();
+                let { poll: e } = r();
                 return e.resources;
             })().styles[e];
         },
-        y0: s,
+        y0: r,
         y5: function (e) {
-            let { children: t, message: n, poll: s } = e,
-                a = l.useMemo(() => ({ message: n, poll: s }), [n, s]);
-            return (0, i.jsx)(r.Provider, { value: a, children: t });
+            let { children: t, message: n, poll: r } = e,
+                o = i.useMemo(() => ({ message: n, poll: r }), [n, r]);
+            return (0, l.jsx)(s.Provider, { value: o, children: t });
         },
     },
 );

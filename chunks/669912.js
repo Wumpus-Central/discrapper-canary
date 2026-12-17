@@ -1,7 +1,7 @@
 var a = i(477900),
     l = i(582128),
-    r = i(503698),
-    n = i.n(r),
+    n = i(503698),
+    r = i.n(n),
     t = i(935462),
     d = i(770178),
     c = i(765548),
@@ -13,7 +13,7 @@ i.d(
     {},
     {
         A: function (s) {
-            let { transitionState: e, orientation: i, impressionRef: r, ariaLabel: h, video: v, footer: u } = s,
+            let { transitionState: e, orientation: i, impressionRef: n, ariaLabel: h, video: v, footer: u } = s,
                 j = "portrait" === i,
                 [N, p] = l.useState(142),
                 C = (0, c.A)((s) => {
@@ -29,15 +29,15 @@ i.d(
                         "data-migration-pending": !0,
                         transitionState: e,
                         size: t.rI.DYNAMIC,
-                        className: n()(m.CR, { [m.VX]: "landscape" === i, [m.Zy]: j }),
+                        className: r()(m.CR, { [m.VX]: "landscape" === i, [m.Zy]: j }),
                         "aria-label": h,
                         fullscreenOnMobile: !1,
                         parentComponent: "Modal",
                         children: (0, a.jsx)("div", {
-                            ref: r,
+                            ref: n,
                             className: m.NE,
                             children: (0, a.jsx)("div", {
-                                className: n()(m.S3, x.S),
+                                className: r()(m.S3, x.S),
                                 children: (0, a.jsxs)("div", { className: m.jE, children: [v, u] }),
                             }),
                         }),

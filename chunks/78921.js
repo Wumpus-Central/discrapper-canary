@@ -1,18 +1,18 @@
-var o = t(323384),
-    i = t(430392),
-    c = t(794083),
-    r = t(983851),
-    s = t(715641),
-    a = t(231483),
-    u = t(757789),
-    p = t(951178);
-let l = {
-    app_channel: o.AppsIcon,
-    [p.q7.BOT]: i.RobotIcon,
-    [p.q7.ACTIVITY]: c.ActivitiesIcon,
-    [p.q7.VOICE_CHANNEL]: r.VoiceNormalIcon,
-    [p.q7.PROFILE_WIDGET]: s.BadgeIcon,
-    [p.q7.AUTOMOD]: a.ShieldIcon,
-    [p.q7.OVERLAY]: u.WindowTopIcon,
+var p = n(323384),
+    I = n(430392),
+    i = n(794083),
+    a = n(983851),
+    e = n(715641),
+    s = n(231483),
+    d = n(757789),
+    t = n(951178);
+let h = {
+    app_channel: p.AppsIcon,
+    [t.q7.BOT]: I.RobotIcon,
+    [t.q7.ACTIVITY]: i.ActivitiesIcon,
+    [t.q7.VOICE_CHANNEL]: a.VoiceNormalIcon,
+    [t.q7.PROFILE_WIDGET]: e.BadgeIcon,
+    [t.q7.AUTOMOD]: s.ShieldIcon,
+    [t.q7.OVERLAY]: d.WindowTopIcon,
 };
-t.d(e, {}, { P: l });
+n.d(o, {}, { P: h });

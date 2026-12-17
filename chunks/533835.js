@@ -1,14 +1,14 @@
-var s = l(855986),
-    e = l(722701),
-    n = l(811587);
-l.d(
-    t,
+var t = n(855986),
+    r = n(722701),
+    o = n(811587);
+n.d(
+    l,
     {},
     {
-        A: function (u) {
-            let t = u?.id,
-                l = (0, s.bG)([e.A], () => (null == t ? null : (e.A.getPublishStatus(t)?.publishState ?? null)), [t]);
-            return null != l ? (0, n.lE)(l) : (u?.supported_surfaces?.length ?? 0) > 0;
+        A: function (e) {
+            let l = e?.id,
+                n = (0, t.bG)([r.A], () => (null == l ? null : (r.A.getPublishStatus(l)?.publishState ?? null)), [l]);
+            return null != n ? (0, o.lE)(n) : (e?.supported_surfaces?.length ?? 0) > 0;
         },
     },
 );

@@ -1,48 +1,48 @@
-var i = n(477900),
-    l = n(582128),
-    r = n(403362);
-let s = l.createContext(void 0);
-function a(e) {
-    let { children: t, actionButtonRef: n, pollAnswerRef: r, manageFocusOnAction: a } = e,
-        o = l.useMemo(() => ({ actionButtonRef: n, pollAnswerRef: r, manageFocusOnAction: a }), [n, r, a]);
-    return (0, i.jsx)(s.Provider, { value: o, children: t });
+var l = n(477900),
+    i = n(582128),
+    s = n(403362);
+let r = i.createContext(void 0);
+function o(e) {
+    let { children: t, actionButtonRef: n, pollAnswerRef: s, manageFocusOnAction: o } = e,
+        a = i.useMemo(() => ({ actionButtonRef: n, pollAnswerRef: s, manageFocusOnAction: o }), [n, s, o]);
+    return (0, l.jsx)(r.Provider, { value: a, children: t });
 }
 n.d(
     t,
     {},
     {
         Mg: function () {
-            let e = l.useContext(s);
+            let e = i.useContext(r);
             if (null == e) throw Error("No PollFocusContextProvider found");
             return e;
         },
         RZ: function (e) {
             let { children: t } = e,
-                [n, s] = l.useState(),
-                o = l.useRef(null),
-                u = l.useRef(null);
+                [n, r] = i.useState(),
+                a = i.useRef(null),
+                u = i.useRef(null);
             return (
-                l.useEffect(() => {
+                i.useEffect(() => {
                     ("POLL_ANSWERS" === n && null != u.current && u.current?.ref?.focus(),
-                        "ACTION_BUTTON" === n && null != o.current && o.current?.focus());
+                        "ACTION_BUTTON" === n && null != a.current && a.current?.focus());
                 }, [n]),
-                (0, i.jsx)(a, {
+                (0, l.jsx)(o, {
                     pollAnswerRef: u,
-                    actionButtonRef: o,
+                    actionButtonRef: a,
                     manageFocusOnAction: function (e) {
                         switch (e) {
                             case "submit":
                             case "cancel":
-                                s("ACTION_BUTTON");
+                                r("ACTION_BUTTON");
                                 break;
                             case "remove":
                             case "showVotes":
-                                s("POLL_ANSWERS");
+                                r("POLL_ANSWERS");
                                 break;
                             case "showVoterDetails":
                                 break;
                             default:
-                                (0, r.xb)(e);
+                                (0, s.xb)(e);
                         }
                     },
                     children: t,
