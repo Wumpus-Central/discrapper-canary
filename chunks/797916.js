@@ -1,5 +1,5 @@
 var i = n(841873);
-e.exports = n.v(t, "6b8598a30326ba84.module.wasm", {
+e.exports = n.v(t, "b3ca9dcc8b7c860a.module.wasm", {
     "./libdiscore_wasm_bg.js": {
         __wbindgen_is_undefined: i.vU,
         __wbindgen_string_new: i.yc,

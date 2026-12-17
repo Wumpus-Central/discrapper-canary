@@ -2980,19 +2980,21 @@ function lJ(e) {
     u.useEffect(() => {
         x !== t && (h(t), p());
     }, [t, x, h, p]);
-    let { stripePaymentElementProps: f, stripeAddressElementProps: y } = (0, lw.wD)({
+    let [f, y] = u.useState(!1),
+        v = u.useCallback((e, t, l) => y(l), []),
+        { stripePaymentElementProps: g, stripeAddressElementProps: E } = (0, lw.wD)({
             step: m.pn.PAYMENT_ELEMENT,
             handleStepChange: N.tEg,
-            onBillingAddressChange: N.tEg,
+            onBillingAddressChange: v,
             logger: lY,
             shouldLogOnChangeEvents: !0,
             continueSessionToInitialStep: void 0,
         }),
         {
-            elementsOptions: v,
-            isLoading: g,
-            setupError: E,
-            customPaymentMethodIdsToSourceTypes: S,
+            elementsOptions: S,
+            isLoading: j,
+            setupError: C,
+            customPaymentMethodIdsToSourceTypes: T,
         } = (0, lR.p)({
             onSetupError: (e) => {
                 lY.info("Stripe Payment Element options setup error: ", e);
@@ -3007,7 +3009,7 @@ function lJ(e) {
                 compact: "accordion" === l,
             },
         });
-    return g || null != E || null == b
+    return j || null != C || null == b
         ? (0, s.jsx)(lw.eR, {})
         : (0, s.jsxs)("div", {
               children: [
@@ -3030,36 +3032,45 @@ function lJ(e) {
                                   className: D()(lF.o6, "joined-payment-address-elements" === c ? lF.fF : lF.u1),
                                   children: (0, s.jsxs)(lS.Elements, {
                                       stripe: b,
-                                      options: v,
+                                      options: S,
                                       children: [
                                           "stripe-address-element" === c
                                               ? (0, s.jsx)("div", {
                                                     className: q.R,
                                                     children: (0, s.jsx)(lO.Wf, {
-                                                        ...f,
-                                                        customPaymentMethodIdsToSourceTypes: S,
+                                                        ...g,
+                                                        customPaymentMethodIdsToSourceTypes: T,
                                                         step: m.pn.PAYMENT_ELEMENT,
                                                     }),
                                                 })
                                               : (0, s.jsx)(lO.Wf, {
-                                                    ...f,
-                                                    customPaymentMethodIdsToSourceTypes: S,
+                                                    ...g,
+                                                    customPaymentMethodIdsToSourceTypes: T,
                                                     step: m.pn.PAYMENT_ELEMENT,
                                                     layout: "accordion" === l ? lN.AK : void 0,
                                                 }),
                                           ("joined-payment-address-elements" === c || "stripe-address-element" === c) &&
-                                              (0, s.jsx)(lO.KS, {
-                                                  ...y,
-                                                  billingAddressInfo: {
-                                                      email: "",
-                                                      name: "",
-                                                      country: "",
-                                                      line1: "",
-                                                      line2: "",
-                                                      city: "",
-                                                      postalCode: "",
-                                                      state: "",
-                                                  },
+                                              (0, s.jsxs)(s.Fragment, {
+                                                  children: [
+                                                      (0, s.jsx)("div", {
+                                                          children: f
+                                                              ? "Stripe Address Element Complete"
+                                                              : "Stripe Address Element Incomplete",
+                                                      }),
+                                                      (0, s.jsx)(lO.KS, {
+                                                          ...E,
+                                                          billingAddressInfo: {
+                                                              email: "",
+                                                              name: "",
+                                                              country: "",
+                                                              line1: "",
+                                                              line2: "",
+                                                              city: "",
+                                                              postalCode: "",
+                                                              state: "",
+                                                          },
+                                                      }),
+                                                  ],
                                               }),
                                       ],
                                   }),

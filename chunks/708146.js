@@ -97,7 +97,7 @@ class O extends Error {
     cause;
     constructor(e, t) {
         let n = O.classify(t);
-        (super(O.getMessage(n)),
+        (super(O.getSentryMessage(n)),
             (this.classification = n),
             (this.source = e),
             (this.key = O.getKeyFor(this.classification)),
@@ -106,8 +106,9 @@ class O extends Error {
             (this.name = `${_[e.site]}Error[${this.key}]`));
     }
     static report(e, t, n) {
-        let i = new O(e, t),
-            r = i.getSentryOptions(n),
+        let i = new O(e, t);
+        "function" == typeof Error.captureStackTrace && Error.captureStackTrace(i, O.report);
+        let r = i.getSentryOptions(n),
             a = { fingerprint: r.fingerprint, tags: r.tags, ...(u ? { extra: r.extra } : {}) };
         return (
             i.shouldReport
@@ -138,13 +139,14 @@ class O extends Error {
             .filter((e) => "_misc" !== e)
             .sort();
     }
-    static getMessage(e) {
+    static getSentryMessage(e) {
         switch (e.shape) {
             case "string":
                 return e.error;
             case "stripe_error": {
-                let { type: t, code: n } = e.error;
-                return null != n ? `Stripe ${t} (${n})` : `Stripe ${t}`;
+                let { type: t, code: n, message: i } = e.error,
+                    r = null != n ? `Stripe ${t} (${n})` : `Stripe ${t}`;
+                return null != i && "" !== i ? `${r}: ${i}` : r;
             }
             case "billing_error": {
                 let { code: t, status: n } = e.error,
@@ -316,19 +318,21 @@ class O extends Error {
                     : {};
         }
     }
-    getUserFacingApiError() {
+    getUserFacingBillingError() {
         let { returnFallbackBillingError: e = !1 } =
                 arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-            t = this.getApiError();
-        return t?.status != null && t.status < 500 && (t.code > 0 || 429 === t.status)
-            ? t
+            { customerMessage: t } = this.source;
+        if (null != t) return new r.Ay(t);
+        if ("billing_error" === this.classification.shape) return this.classification.error;
+        let n = this.getApiError();
+        return n?.status != null && n.status < 500 && (n.code > 0 || 429 === n.status)
+            ? n
             : e
               ? new r.Ay(d.intl.string(d.t["5mlOCW"]))
               : null;
     }
     getUserFacingMessage() {
-        let e = this.getUserFacingApiError();
-        return null != e ? e.message : d.intl.string(d.t["5mlOCW"]);
+        return this.getUserFacingBillingError({ returnFallbackBillingError: !0 }).message;
     }
     getSentryOptions(e) {
         let { site: t, selectedElementType: n, tags: i, extra: r } = this.source;
