@@ -162,7 +162,7 @@ let b = new L(E.h, {
         let t = {
             creative: null != e.questHomeHero ? { type: c.p.QUEST_HOME_HERO, questHomeHero: e.questHomeHero } : null,
             fetchedAt: e.fetchedAt,
-            ttlMillis: (0, h.Ce)(e.responseTtlSeconds),
+            ttlMillis: Math.min((0, h.Ce)(e.responseTtlSeconds), (0, h.Ce)(e.batchTtlSeconds)),
             adDecisionData: e.adDecisionData,
             adContext: e.adContext,
             metadataSealed: e.metadataSealed,

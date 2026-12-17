@@ -760,13 +760,14 @@ async function ey() {
         (t?.uuid != null && r.append("client_heartbeat_session_id", t.uuid),
             null != i.uuid && r.append("client_ad_session_id", i.uuid));
         let s = (
-                await l.Bo.get({
-                    url: `${M.Rsh.QUESTS_GET_DECISIONS}?${r.toString()}`,
-                    rejectWithError: !1,
-                    context: { connection_type: O.A.getType() },
-                })
-            ).body,
-            d = s.decisions?.[0] ?? null,
+            await l.Bo.get({
+                url: `${M.Rsh.QUESTS_GET_DECISIONS}?${r.toString()}`,
+                rejectWithError: !1,
+                context: { connection_type: O.A.getType() },
+            })
+        ).body;
+        s.batch_ttl_seconds;
+        let d = s.decisions?.[0] ?? null,
             c = d?.creative ?? null,
             u = null;
         (null != c && c.creative_type === a.p.QUEST_HOME_HERO && (u = V(c)),
@@ -787,6 +788,7 @@ async function ey() {
                 provenanceMetadataSealed: d?.provenance_metadata_sealed,
                 adContext: d?.ad_context,
                 responseTtlSeconds: d?.response_ttl_seconds,
+                batchTtlSeconds: s.batch_ttl_seconds,
                 placement: e,
                 fetchedAt: n,
             }));
