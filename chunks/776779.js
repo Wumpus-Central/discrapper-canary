@@ -1,45 +1,48 @@
-var r = n(477900),
-    a = n(855986),
-    e = n(192308),
-    s = n(617020),
-    l = n(454153),
-    o = n(775602),
-    d = n(976860),
-    u = n(475489),
-    c = n(652215),
-    p = n(991104),
-    h = n(146587);
-n.d(
-    i,
+var n = i(477900);
+i(582128);
+var r = i(855986),
+    a = i(192308),
+    o = i(617020),
+    s = i(454153),
+    l = i(775602),
+    u = i(976860),
+    d = i(475489),
+    p = i(652215),
+    c = i(991104),
+    h = i(146587);
+i.d(
+    e,
     {},
     {
         default: function (t) {
-            let { onClose: i, ...n } = t,
-                b = (0, a.bG)([o.Ay], () => o.Ay.useReducedMotion);
-            function f() {
-                (i(), (0, e.Oo)(u.jK));
-            }
-            return (0, r.jsx)(s.k, {
-                ...n,
-                onClose: i,
-                gradientColor: "blue",
-                title: h.intl.string(p.default.hasoQT),
-                subtitle: h.intl.string(p.default.cR0S28),
-                graphic: {
-                    type: "rive",
-                    rive: l.E,
-                    props: { artboard: "Torbs_Multiply", dataBinding: { reducedMotion: b } },
+            let { onClose: e, ...i } = t,
+                k = (0, r.bG)([l.Ay], () => l.Ay.useReducedMotion);
+            return (0, n.jsx)("div", {
+                onKeyDownCapture: function (t) {
+                    t.repeat && ("Enter" === t.key || " " === t.key) && t.preventDefault();
                 },
-                actions: [
-                    {
-                        text: h.intl.string(p.default["0h5Qiv"]),
-                        variant: "secondary",
-                        onClick: () => {
-                            (f(), (0, d.pX)(c.BVt.QUEST_HOME));
-                        },
+                children: (0, n.jsx)(o.k, {
+                    ...i,
+                    onClose: e,
+                    gradientColor: "blue",
+                    title: h.intl.string(c.default.hasoQT),
+                    subtitle: h.intl.string(c.default.cR0S28),
+                    graphic: {
+                        type: "rive",
+                        rive: s.E,
+                        props: { artboard: "Torbs_Multiply", dataBinding: { reducedMotion: k } },
                     },
-                    { text: h.intl.string(p.default["KnrYP/"]), variant: "primary", onClick: f },
-                ],
+                    actions: [
+                        {
+                            text: h.intl.string(c.default["0h5Qiv"]),
+                            variant: "secondary",
+                            onClick: () => {
+                                (e(), (0, a.Oo)(d.jK), (0, u.pX)(p.BVt.QUEST_HOME));
+                            },
+                        },
+                        { text: h.intl.string(c.default.NhQXzj), variant: "primary", onClick: e, autoFocus: !1 },
+                    ],
+                }),
             });
         },
     },
