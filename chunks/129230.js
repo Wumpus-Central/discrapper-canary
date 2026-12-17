@@ -117,6 +117,7 @@ let O = {
         [f.HAw.GUILD_TOOLTIP_SHOWN]: { throttlePeriod: 9e5, throttleKeys: (e) => [e.guild_id] },
         [f.HAw.ACK_COMMUNITY_MESSAGES]: { throttlePeriod: 9e5, throttleKeys: (e) => [e.channel_id] },
         [f.HAw.REDESIGN_NAV_BAR_CLICKED]: { throttlePeriod: 9e5, throttleKeys: (e) => [e.tab] },
+        [f.HAw.NAV_BUTTON_CLICKED]: { throttlePeriod: 9e5, throttleKeys: (e) => [e.button, e.gesture] },
         [f.HAw.CHANNEL_LIST_END_REACHED]: { throttlePeriod: 9e5, throttleKeys: (e) => [e.guild_id] },
         [f.HAw.EXPLICIT_MEDIA_REDACTABLE_MESSAGES_LOADED]: {
             throttlePeriod: 6e4,
