@@ -24,14 +24,14 @@ var t = n(477900),
     T = n(847374),
     _ = n(646514),
     b = n(320448),
-    y = n(43990),
-    S = n(707554),
+    S = n(43990),
+    y = n(707554),
     P = n(683438),
     R = n(289873),
     D = n(331322),
-    k = n(933958),
-    G = n(988534),
-    U = n(224750),
+    U = n(933958),
+    k = n(988534),
+    G = n(224750),
     O = n(875444),
     F = n(62447),
     L = n(235986),
@@ -40,10 +40,10 @@ var t = n(477900),
     M = n(733110),
     X = n(647053),
     B = n(327891),
-    Y = n(734057),
-    K = n(309010),
-    V = n(486020),
-    W = n(421682),
+    W = n(734057),
+    Y = n(309010),
+    K = n(486020),
+    V = n(421682),
     q = n(661191),
     Q = n(773669),
     Z = n(413599),
@@ -199,7 +199,7 @@ function ev(e) {
                       ? (0, t.jsxs)(I.Anchor, {
                             onClick: function () {
                                 null != l.terms_of_service_url &&
-                                    (0, W.h)({ href: l.terms_of_service_url, shouldConfirm: !0 });
+                                    (0, V.h)({ href: l.terms_of_service_url, shouldConfirm: !0 });
                             },
                             tabIndex: n ? 0 : -1,
                             className: eh.Dt,
@@ -225,7 +225,7 @@ function ev(e) {
                                 (0, t.jsxs)(I.Anchor, {
                                     onClick: function () {
                                         null != l.privacy_policy_url &&
-                                            (0, W.h)({ href: l.privacy_policy_url, shouldConfirm: !0 });
+                                            (0, V.h)({ href: l.privacy_policy_url, shouldConfirm: !0 });
                                     },
                                     className: eh.Fb,
                                     tabIndex: n ? 0 : -1,
@@ -277,14 +277,14 @@ function ef(e) {
                     children: (0, z.parseBioReact)(u.description),
                 });
         }, [u.description]),
-        k = el(u.id),
-        G = (0, F.A)(u);
+        U = el(u.id),
+        k = (0, F.A)(u);
     return (0, t.jsx)("div", {
         className: eh.Zy,
-        children: (0, t.jsx)(S.F, {
+        children: (0, t.jsx)(y.F, {
             component:
                 ((n =
-                    null != (l = V.Ay.getApplicationIconURL({ id: u.id, icon: u.icon }))
+                    null != (l = K.Ay.getApplicationIconURL({ id: u.id, icon: u.icon }))
                         ? (0, t.jsx)(L.A.Child, {
                               className: eh.zN,
                               grow: 0,
@@ -380,7 +380,7 @@ function ef(e) {
                                             ),
                                         ),
                                         x?.map((l, n) => {
-                                            let i = (0, U.wI)(l);
+                                            let i = (0, G.wI)(l);
                                             return null != i
                                                 ? (0, t.jsxs)(
                                                       "li",
@@ -441,23 +441,24 @@ function ef(e) {
                     (0, t.jsxs)("div", {
                         className: eh.qr,
                         children: [
-                            G
+                            k
                                 ? (0, t.jsx)(eN, {
                                       className: eh.UW,
                                       text: ec.intl.format(ec.t.j4B7EW, { applicationName: u.name }),
                                   })
-                                : k
+                                : U
                                   ? (0, t.jsx)(eN, {
                                         className: eh.UW,
                                         text: ec.intl.format(ec.t.jUhnwb, {
                                             applicationName: u.name,
-                                            onConnectionPress: () => (0, $.openUserSettings)(H.X.CONNECTIONS_CATEGORY),
+                                            onConnectionPress: () =>
+                                                (0, $.openUserSettings)(H.WebUserSettings.CONNECTIONS_CATEGORY),
                                         }),
                                     })
                                   : null,
                             (0, t.jsx)("div", {
                                 className: eh.hU,
-                                children: (0, t.jsx)(y.$, {
+                                children: (0, t.jsx)(S.$, {
                                     variant: "critical-secondary",
                                     size: "sm",
                                     text: ec.intl.string(ec.t.xUqheM),
@@ -478,8 +479,8 @@ let eC = (0, c.v)(() => ({ searchQuery: "" })),
                 appAuthTokens: M.A.getNewestTokensForNonChildrenApplications(),
             })),
             n = (0, u.bG)([Q.default], () => Q.default.locale),
-            s = (0, u.bG)([k.Ay], () => k.Ay.getSelfEmbeddedActivities()),
-            r = (0, u.bG)([Y.A, K.Ay], () => Y.A.getChannel(K.Ay.getChannelId())),
+            s = (0, u.bG)([U.Ay], () => U.Ay.getSelfEmbeddedActivities()),
+            r = (0, u.bG)([W.A, Y.Ay], () => W.A.getChannel(Y.Ay.getChannelId())),
             a = r?.getGuildId(),
             c = eC((e) => e.searchQuery);
         function d(e) {
@@ -515,7 +516,7 @@ let eC = (0, c.v)(() => ({ searchQuery: "" })),
                   : l.filter((l) => l.application.name.toLowerCase().includes(e));
         }, [l, c]);
         return (0, t.jsx)(D.B, {
-            children: (0, t.jsx)(S.F, {
+            children: (0, t.jsx)(y.F, {
                 children:
                     null == l || null == A || e !== M.FetchState.FETCHED
                         ? (0, t.jsx)(R.y, { className: eh.p$, type: R.y.Type.SPINNING_CIRCLE })
@@ -537,7 +538,7 @@ let eC = (0, c.v)(() => ({ searchQuery: "" })),
                                                           w.A.delete(l);
                                                           let t = s.get(n.id);
                                                           null != t &&
-                                                              (0, G.d)({
+                                                              (0, k.d)({
                                                                   location: t.location,
                                                                   applicationId: n.id,
                                                                   showFeedback: !1,

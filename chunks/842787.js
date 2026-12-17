@@ -3357,7 +3357,7 @@ function lP(e) {
             g(!1);
         }, []),
         N = a.useCallback(() => {
-            ((0, l_.O9)({ settingsVisible: !0 }), (0, lC.openUserSettings)(lp.X.POGGERMODE_PANEL), g(!1));
+            ((0, l_.O9)({ settingsVisible: !0 }), (0, lC.openUserSettings)(lp.WebUserSettings.POGGERMODE_PANEL), g(!1));
         }, []),
         T = a.useCallback(
             (e, t) => {

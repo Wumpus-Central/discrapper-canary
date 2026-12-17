@@ -42,7 +42,7 @@ n.d(
                     if ((e.preventDefault(), null == L))
                         return void (0, o.pX)(h.BVt.LOGIN, { source: "premium_subscribe_button" });
                     if ((t?.(e), b?.status === h.Dmq.ACCOUNT_HOLD)) {
-                        ((0, l.xf)(), (0, c.openUserSettings)(d.X.NITRO_PANEL), m?.(!1));
+                        ((0, l.xf)(), (0, c.openUserSettings)(d.WebUserSettings.NITRO_PANEL), m?.(!1));
                         return;
                     }
                     if (!L.isClaimed())

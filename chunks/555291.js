@@ -1861,7 +1861,7 @@ function nQ() {
     let e = (0, M.vx)(),
         t = (0, Y.y3)();
     function n() {
-        (0, ny.openUserSettings)(nN.X.MESSAGING_PERMISSIONS_PANEL);
+        (0, ny.openUserSettings)(nN.WebUserSettings.MESSAGING_PERMISSIONS_PANEL);
     }
     return (0, l.jsxs)(o.B, {
         direction: "vertical",

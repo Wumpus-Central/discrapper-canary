@@ -6,26 +6,26 @@ var e = u(855986),
     f = u(975571),
     l = u(780964),
     A = u(972737),
-    T = u(652215),
-    s = u(146587);
-let a = (0, o.zD)(l.X.DATA_USAGE_PERSONALIZATION_SETTING, {
-    useTitle: () => s.intl.string(s.t.MNKzyg),
+    s = u(652215),
+    T = u(146587);
+let a = (0, o.zD)(l.WebUserSettings.DATA_USAGE_PERSONALIZATION_SETTING, {
+    useTitle: () => T.intl.string(T.t.MNKzyg),
     useSubtitle: () =>
-        s.intl.format(s.t["2SiYln"], { helpdeskArticle: f.A.getArticleURL(T.MVz.DATA_USED_FOR_RECOMMENDED) }),
+        T.intl.format(T.t["2SiYln"], { helpdeskArticle: f.A.getArticleURL(s.MVz.DATA_USED_FOR_RECOMMENDED) }),
     useValue: function () {
-        return (0, e.bG)([c.A], () => c.A.hasConsented(T.YAq.PERSONALIZATION));
+        return (0, e.bG)([c.A], () => c.A.hasConsented(s.YAq.PERSONALIZATION));
     },
     setValue: function (t) {
         t
-            ? (0, r.U)([T.YAq.PERSONALIZATION], []).catch(A.i)
+            ? (0, r.U)([s.YAq.PERSONALIZATION], []).catch(A.i)
             : (0, A.O)({
-                  header: s.intl.string(s.t["9SNpzv"]),
-                  confirmText: s.intl.string(s.t["9g5UGw"]),
-                  cancelText: s.intl.string(s.t["+ZLPw9"]),
+                  header: T.intl.string(T.t["9SNpzv"]),
+                  confirmText: T.intl.string(T.t["9g5UGw"]),
+                  cancelText: T.intl.string(T.t["+ZLPw9"]),
                   onConfirm: () => {
-                      (0, r.U)([], [T.YAq.PERSONALIZATION]).catch(A.i);
+                      (0, r.U)([], [s.YAq.PERSONALIZATION]).catch(A.i);
                   },
-                  body: s.intl.string(s.t.gJvDDh),
+                  body: T.intl.string(T.t.gJvDDh),
               });
     },
     useDisabled: i.uM,

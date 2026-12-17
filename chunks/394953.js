@@ -75,7 +75,7 @@ n.d(
         tZ: function (e) {
             {
                 let { openUserSettings: t } = n(766075);
-                t(l.X.NOTIFICATIONS_PANEL, { analyticsLocations: e });
+                t(l.WebUserSettings.NOTIFICATIONS_PANEL, { analyticsLocations: e });
             }
         },
     },

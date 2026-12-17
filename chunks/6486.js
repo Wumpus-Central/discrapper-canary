@@ -2877,7 +2877,7 @@ function nc(e) {
                   icon: ns.SettingsIcon,
                   text: C.intl.string(C.t["3D5yo/"]),
                   onClick: () => {
-                      (t(), (0, nr.openUserSettings)(na.X.CONNECTIONS_CONNECTED_ACCOUNTS_SETTING));
+                      (t(), (0, nr.openUserSettings)(na.WebUserSettings.CONNECTIONS_CONNECTED_ACCOUNTS_SETTING));
                   },
               }),
     });

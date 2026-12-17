@@ -4301,10 +4301,10 @@ function sz() {
 function sY(e) {
     let { onClose: t } = e,
         n = l.useCallback(() => {
-            (t?.(), (0, sL.openUserSettings)(s_.X.CONNECTIONS_CATEGORY));
+            (t?.(), (0, sL.openUserSettings)(s_.WebUserSettings.CONNECTIONS_CATEGORY));
         }, [t]),
         r = l.useCallback(() => {
-            (t?.(), (0, sL.openUserSettings)(s_.X.CONNECTED_GAMES_CATEGORY));
+            (t?.(), (0, sL.openUserSettings)(s_.WebUserSettings.CONNECTED_GAMES_CATEGORY));
         }, [t]);
     return (0, i.jsxs)(sF, {
         heading: eB.intl.string(eB.t.VB6LWY),

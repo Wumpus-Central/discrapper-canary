@@ -28,7 +28,7 @@ function O(t) {
             onClick: () => {
                 {
                     let { openUserSettings: t } = E(766075);
-                    t(T.X.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
+                    t(T.WebUserSettings.SYSTEM_CUSTOM_KEYBINDS_CATEGORY);
                 }
             },
         }),

@@ -59,8 +59,8 @@ var K = t(153488),
     Z = t(652215),
     J = t(837381),
     q = t(116903),
-    Q = t(741918),
-    W = t(70283),
+    W = t(741918),
+    Q = t(70283),
     X = t(939249),
     ee = t(97808),
     ea = t(486020),
@@ -75,33 +75,33 @@ var K = t(153488),
     ec = t(758836),
     eu = t(682901);
 let eg = {
-        [W.$.STAFF]: {
+        [Q.$.STAFF]: {
             ctaLabel: () => z.intl.string(z.t.q7A8hP),
             ctaAction: () => (0, el.A)("https://discord.com/careers"),
         },
-        [W.$.PREMIUM_TENURE]: {
+        [Q.$.PREMIUM_TENURE]: {
             ctaLabel: (e) => {
                 let { owned: a, isViewerOnUpgradeableNitro: t } = e;
                 return !0 === t ? z.intl.string(z.t.uKFeS1) : a ? z.intl.string(z.t.xGjjkd) : z.intl.string(z.t.BTxm69);
             },
             ctaAction: () => (0, eo.pX)(Z.BVt.NITRO_HOME),
         },
-        [W.$.GUILD_BOOSTER]: {
+        [Q.$.GUILD_BOOSTER]: {
             ctaLabel: (e) => {
                 let { owned: a } = e;
                 return a ? z.intl.string(z.t.VMvz3m) : z.intl.string(z.t.xFVZeU);
             },
-            ctaAction: () => (0, $.openUserSettings)(L.X.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
+            ctaAction: () => (0, $.openUserSettings)(L.WebUserSettings.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
         },
-        [W.$.ORB_PROFILE]: {
+        [Q.$.ORB_PROFILE]: {
             ctaLabel: () => z.intl.string(z.t.fG3RIg),
             ctaAction: () => (0, eo.pX)(Z.BVt.COLLECTIBLES_SHOP_WITH_TAB(ec.G2.ORBS)),
         },
-        [W.$.QUEST_COMPLETED]: {
+        [Q.$.QUEST_COMPLETED]: {
             ctaLabel: () => z.intl.string(z.t.swICIT),
             ctaAction: () => (0, ed.m)({ fromContent: et.u.QUEST_BADGE }),
         },
-        [W.$.ORB_VOID]: {
+        [Q.$.ORB_VOID]: {
             ctaLabel: () => z.intl.string(z.t.IKc5D7),
             ctaAction: () => {
                 (0, es.i)({
@@ -115,7 +115,7 @@ let eg = {
             },
             ctaButtonProps: { variant: "expressive", size: "md", fullWidth: !0 },
         },
-        [W.$.GIFTING]: {
+        [Q.$.GIFTING]: {
             ctaLabel: () => z.intl.string(z.t["nUA/JW"]),
             ctaAction: () => (0, er.A)({ giftingOrigin: eu.vQ.BADGE_DIRECTORY }),
         },
@@ -137,7 +137,7 @@ function e_(e) {
                       return a === o;
                   })
                 : void 0,
-        u = a.badge_id === W.$.PREMIUM_TENURE ? (c?.name ?? c?.key) : c?.name,
+        u = a.badge_id === Q.$.PREMIUM_TENURE ? (c?.name ?? c?.key) : c?.name,
         g = null != u ? `${a.name}, ${u}` : a.name,
         m = r ? `${g}, ${z.intl.string(z.t.y2b7CA)}` : g,
         b = n.useRef(null);
@@ -172,7 +172,7 @@ function ev(e) {
         d = (0, q.Ay)({
             id: t,
             isEnabled: !0,
-            orientation: Q.Gl.HORIZONTAL,
+            orientation: W.Gl.HORIZONTAL,
             scrollToStart: () => Promise.resolve(),
             scrollToEnd: () => Promise.resolve(),
         });
@@ -362,12 +362,12 @@ function ep(e) {
 var eN = t(824114),
     eE = t(725859);
 function eA(e) {
-    return e === W.$.GAME_VARIETY || e === W.$.STREAMING || e === W.$.GAME_TIME;
+    return e === Q.$.GAME_VARIETY || e === Q.$.STREAMING || e === Q.$.GAME_TIME;
 }
 function eI(e) {
-    if (e.badge_id === W.$.PREMIUM_TENURE || e.badge_id === W.$.GUILD_BOOSTER)
+    if (e.badge_id === Q.$.PREMIUM_TENURE || e.badge_id === Q.$.GUILD_BOOSTER)
         return (function (e) {
-            if ((e.badge_id !== W.$.PREMIUM_TENURE && e.badge_id !== W.$.GUILD_BOOSTER) || null == e.obtained_at)
+            if ((e.badge_id !== Q.$.PREMIUM_TENURE && e.badge_id !== Q.$.GUILD_BOOSTER) || null == e.obtained_at)
                 return;
             let a = new Date(e.obtained_at);
             if (Number.isNaN(a.getTime())) return;
@@ -390,11 +390,11 @@ function eI(e) {
     if (eA(e.badge_id)) {
         let a = (function (e) {
             if (!eA(e.badge_id)) return;
-            let a = e.badge_id === W.$.GAME_VARIETY ? eN.m.GAMES : eN.m.HOURS;
+            let a = e.badge_id === Q.$.GAME_VARIETY ? eN.m.GAMES : eN.m.HOURS;
             return e.stats?.find((e) => e.unit === a)?.value;
         })(e);
         if (null == a) return;
-        return e.badge_id === W.$.GAME_VARIETY
+        return e.badge_id === Q.$.GAME_VARIETY
             ? z.intl.formatToPlainString(z.t["r/EUap"], { count: a })
             : z.intl.formatToPlainString(z.t.xCjYxK, { hours: a });
     }
@@ -626,7 +626,7 @@ function eV(e) {
         Y = null != y && T?.unlock === y,
         J = Y && T?.isMotionSkipped === !0,
         q = n.useCallback((e) => G(null != y ? { unlock: y, isMotionSkipped: e } : null), [y]),
-        Q = !C && (null != y ? !Y : f),
+        W = !C && (null != y ? !Y : f),
         X = !C && Y,
         ee = n.useMemo(
             () =>
@@ -681,7 +681,7 @@ function eV(e) {
                 }
             })(el) ?? void 0,
         es = (function (e) {
-            if (e !== W.$.ORB_VOID || ei.T.getConfig({ location: "badge_directory_enter_void_cta" }).enabled)
+            if (e !== Q.$.ORB_VOID || ei.T.getConfig({ location: "badge_directory_enter_void_cta" }).enabled)
                 return eg[e];
         })(p.badge_id),
         { isNitro: er, eyebrow: ed, displayName: eo } = (0, V.iC)(p, I),
@@ -777,7 +777,7 @@ function eV(e) {
             children: [
                 (0, l.jsx)("div", { className: e$.Gw, children: (0, l.jsx)(o.J, { onClick: i, size: "sm" }) }),
                 (0, l.jsxs)(R.d_, {
-                    className: U()(e$.C9, Q && e$.uT, X && e$.CY),
+                    className: U()(e$.C9, W && e$.uT, X && e$.CY),
                     children: [
                         (0, l.jsx)("div", {
                             className: U()(e$.Rm, eB && e$._c),
@@ -864,7 +864,9 @@ function eV(e) {
                                                 type: "info",
                                                 message: z.intl.format(z.t.Zh44ni, {
                                                     onGoToSettings: () =>
-                                                        (0, $.openUserSettings)(L.X.DATA_USAGE_PERSONALIZATION_SETTING),
+                                                        (0, $.openUserSettings)(
+                                                            L.WebUserSettings.DATA_USAGE_PERSONALIZATION_SETTING,
+                                                        ),
                                                 }),
                                                 role: "none",
                                             }),
@@ -986,12 +988,12 @@ function eY(e) {
     n.useLayoutEffect(() => {
         w({ badge: q, displayedUserId: D, isSociallyNavigated: R });
     }, [D, R, w, q]);
-    let Q = !$ && !P,
-        W = !$ && P,
+    let W = !$ && !P,
+        Q = !$ && P,
         X = !R;
     n.useEffect(() => {
-        W && null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [M] });
-    }, [W, M]);
+        Q && null != M && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [M] });
+    }, [Q, M]);
     let ee = (0, s.bG)([y.Ay], () => (null != O && null != q ? y.Ay.getBadgeById(q.badge_id, O) : void 0), [q, O]),
         ea = ee?.owned ?? !1,
         et = n.useCallback(
@@ -1081,11 +1083,11 @@ function eY(e) {
                 scrollbarType: "none",
                 className: ex.jE,
                 children: [
-                    (Q || W || null == q) &&
+                    (W || Q || null == q) &&
                         (0, l.jsx)("div", { className: ex.b, children: (0, l.jsx)(o.J, { onClick: es, size: "sm" }) }),
-                    Q
+                    W
                         ? (0, l.jsx)("div", { className: ex.Lq, children: (0, l.jsx)(c.y, {}) })
-                        : W
+                        : Q
                           ? (0, l.jsxs)("div", {
                                 className: ex.IU,
                                 children: [

@@ -29,8 +29,8 @@ var t = e(477900),
     b = e(259960),
     U = e(239093),
     D = e(146587),
-    G = e(52111);
-function S() {
+    S = e(52111);
+function G() {
     return (0, t.jsx)(j.E, { variant: "body-md/normal", color: "text-muted", children: D.intl.string(D.t["I2H0/E"]) });
 }
 function O(i) {
@@ -49,7 +49,7 @@ function O(i) {
 }
 function w() {
     return (0, t.jsxs)("div", {
-        className: G.Jx,
+        className: S.Jx,
         children: [
             (0, t.jsx)(j.E, { variant: "body-md/medium", color: "text-default", children: D.intl.string(D.t.PHriyz) }),
             (0, t.jsx)(j.E, { variant: "body-sm/normal", color: "text-muted", children: D.intl.string(D.t.YsxY1D) }),
@@ -58,9 +58,9 @@ function w() {
 }
 function R(i) {
     return (0, t.jsx)("div", {
-        className: G.OW,
+        className: S.OW,
         children: i.hasBeenAppealed
-            ? (0, t.jsx)(S, {})
+            ? (0, t.jsx)(G, {})
             : i.isAppealWindowExpired
               ? (0, t.jsx)(w, {})
               : (0, t.jsx)(O, {
@@ -101,14 +101,14 @@ function M(i) {
               children: [
                   (0, t.jsx)($, { plain: l, children: D.intl.string(D.t["O2nYk+"]) }),
                   (0, t.jsxs)("ul", {
-                      className: G.nq,
+                      className: S.nq,
                       children: [
-                          n.map((i) => (0, t.jsx)(P, { action: i }, i.id)),
+                          n.map((i) => (0, t.jsx)(W, { action: i }, i.id)),
                           null != e
                               ? (0, t.jsx)(
                                     "li",
                                     {
-                                        className: G.DJ,
+                                        className: S.DJ,
                                         children: (0, t.jsx)(j.E, {
                                             tag: "span",
                                             variant: "heading-sm/medium",
@@ -131,9 +131,9 @@ function B() {
         children: [
             (0, t.jsx)($, { plain: !0, children: D.intl.string(D.t["O2nYk+"]) }),
             (0, t.jsx)("ul", {
-                className: G.nq,
+                className: S.nq,
                 children: (0, t.jsx)("li", {
-                    className: G.DJ,
+                    className: S.DJ,
                     children: (0, t.jsx)(j.E, {
                         tag: "span",
                         variant: "heading-sm/medium",
@@ -145,14 +145,14 @@ function B() {
         ],
     });
 }
-function P(i) {
+function W(i) {
     let { action: n } = i;
     return (0, t.jsx)(t.Fragment, {
         children: n.descriptions.map((i, n) =>
             (0, t.jsx)(
                 "li",
                 {
-                    className: G.DJ,
+                    className: S.DJ,
                     children: (0, t.jsx)(j.E, {
                         tag: "span",
                         variant: "heading-sm/medium",
@@ -165,26 +165,26 @@ function P(i) {
         ),
     });
 }
-function W(i) {
+function P(i) {
     let { classificationTypeText: n, policyExplainerLink: e } = i;
     return (0, t.jsxs)(E.Anchor, {
         href: e,
-        className: G.F8,
+        className: S.F8,
         useDefaultUnderlineStyles: !1,
         children: [
             (0, t.jsx)("div", {
-                className: G.yi,
+                className: S.yi,
                 children: (0, t.jsx)(f.ShieldIcon, { size: "md", color: p.A.colors.BORDER_FOCUS }),
             }),
             (0, t.jsx)("div", {
-                className: G.wC,
+                className: S.wC,
                 children: (0, t.jsx)(j.E, {
                     variant: "body-md/normal",
                     children: D.intl.format(D.t.zxUdpj, { classificationDescription: n }),
                 }),
             }),
             (0, t.jsx)("div", {
-                className: G.g_,
+                className: S.g_,
                 children: (0, t.jsx)(g.ChevronSmallRightIcon, {
                     size: "md",
                     color: p.A.colors.INTERACTIVE_TEXT_DEFAULT,
@@ -196,11 +196,11 @@ function W(i) {
 function J(i) {
     let { tosLink: n, communityGuidelinesLink: e, onLetUsKnowClick: l } = i;
     return (0, t.jsxs)("div", {
-        className: G.vq,
+        className: S.vq,
         children: [
             (0, t.jsx)($, { plain: !0, children: D.intl.string(D.t.RVEiD0) }),
             (0, t.jsxs)(_.D, {
-                className: G._m,
+                className: S._m,
                 onClick: l,
                 children: [
                     (0, t.jsx)(j.E, {
@@ -214,7 +214,7 @@ function J(i) {
             (0, t.jsx)(j.E, {
                 variant: "body-sm/normal",
                 color: "text-muted",
-                className: G.$L,
+                className: S.$L,
                 children: D.intl.format(D.t["1Z/+aA"], { tosLink: n, communityGuidelinesLink: e }),
             }),
         ],
@@ -225,7 +225,7 @@ function z(i) {
     return (0, t.jsx)(j.E, {
         variant: "body-sm/normal",
         color: "text-muted",
-        className: G.yC,
+        className: S.yC,
         children: D.intl.format(Y.default.vPOpia, { tosLink: n, communityGuidelinesLink: e }),
     });
 }
@@ -234,9 +234,9 @@ function Z() {
         children: [
             (0, t.jsx)($, { plain: !0, children: D.intl.string(D.t["977iei"]) }),
             (0, t.jsx)("ul", {
-                className: G.nq,
+                className: S.nq,
                 children: (0, t.jsx)("li", {
-                    className: G.DJ,
+                    className: S.DJ,
                     children: (0, t.jsx)(j.E, {
                         tag: "span",
                         variant: "heading-sm/medium",
@@ -260,11 +260,11 @@ function q(i) {
         children: [
             (0, t.jsx)(j.E, { variant: "body-sm/medium", color: "text-muted", children: D.intl.string(D.t["977iei"]) }),
             (0, t.jsx)(j.E, {
-                className: G.t8,
+                className: S.t8,
                 variant: "body-sm/normal",
                 children: D.intl.format(D.t["1Z/+aA"], { tosLink: n, communityGuidelinesLink: e }),
             }),
-            (0, t.jsx)(W, { classificationTypeText: l, policyExplainerLink: s }),
+            (0, t.jsx)(P, { classificationTypeText: l, policyExplainerLink: s }),
             a,
         ],
     });
@@ -295,7 +295,7 @@ let Q = (i) => {
         _ = !!r?.is_coppa && h.includes(k.RH.AGE_VERIFY_GLOBAL_ELIGIBLE),
         A = (0, N.bG)([y.A], () => y.A.getIsManualReviewDecidedUnderage()),
         D = !!r?.is_coppa && A,
-        S = {
+        G = {
             accountStanding: j,
             classificationId: n,
             hasFlaggedContent: E,
@@ -303,7 +303,7 @@ let Q = (i) => {
             source: e,
             violationType: p,
         },
-        O = l.useRef(S);
+        O = l.useRef(G);
     function w() {
         (L.default.track(K.HAw.SAFETY_HUB_ACTION, {
             action: U.ZU.ClickLetUsKnow,
@@ -317,7 +317,7 @@ let Q = (i) => {
             _ ? I.A.openV2(n, a) : d && (v.A.increment({ name: x.K.APPEAL_INGESTION_VIEW }), F.A.open(n)));
     }
     return (l.useEffect(() => {
-        O.current = S;
+        O.current = G;
     }),
     l.useEffect(() => {
         let {
@@ -344,17 +344,17 @@ let Q = (i) => {
         : null == r
           ? null
           : (0, t.jsxs)("div", {
-                className: G.ch,
+                className: S.ch,
                 children: [
                     (0, t.jsx)("div", {
-                        className: G.uW,
+                        className: S.uW,
                         children: (0, t.jsx)(V, {
                             classificationTypeText: r.description,
                             guildMetadata: r?.guild_metadata,
                         }),
                     }),
                     (0, t.jsxs)("div", {
-                        className: u()(G.rf, G.uW),
+                        className: u()(S.rf, S.uW),
                         children: [
                             (0, t.jsx)(H.U, { flaggedContent: r.flagged_content ?? [] }),
                             D
@@ -397,7 +397,7 @@ let ie = function (i) {
         u = (0, d.A)(),
         x = (0, o.W$)();
     function p() {
-        (e(), x || (0, c.openUserSettings)(r.X.ACCOUNT_STANDING_CATEGORY));
+        (e(), x || (0, c.openUserSettings)(r.WebUserSettings.ACCOUNT_STANDING_CATEGORY));
     }
     return (0, t.jsxs)(s.EO, {
         className: ii.CR,

@@ -1,9 +1,9 @@
 var i = n(159001),
     u = n(780964),
-    l = n(287809),
+    s = n(287809),
     r = n(729934);
 n(652215);
-var s = n(355097);
+var l = n(355097);
 (n(836602),
     n.d(
         t,
@@ -12,7 +12,7 @@ var s = n(355097);
             B: function (e) {
                 let { guild: t, scrollPosition: d, initialTab: a, analyticsLocations: o, isWYSIWYGEnabled: c } = e;
                 if (c) {
-                    let e = l.default.getCurrentUser();
+                    let e = s.default.getCurrentUser();
                     if (null != e) {
                         let { openUserProfileModal: i } = n(100663);
                         i({ userId: e.id, guildId: t?.id, sourceAnalyticsLocations: o });
@@ -20,10 +20,10 @@ var s = n(355097);
                     }
                 }
                 (null != t && (0, i.V2)(t.id),
-                    r.A.setState({ subsection: null != t ? s.Eq.GUILD : s.Eq.USER_PROFILE, scrollPosition: d }));
+                    r.A.setState({ subsection: null != t ? l.Eq.GUILD : l.Eq.USER_PROFILE, scrollPosition: d }));
                 {
                     let { openUserSettings: e } = n(766075);
-                    e(u.X.PROFILE_PANEL, { analyticsLocations: o });
+                    e(u.WebUserSettings.PROFILE_PANEL, { analyticsLocations: o });
                 }
             },
         },

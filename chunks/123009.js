@@ -1308,7 +1308,7 @@ function tZ(e) {
                                   type: "info",
                                   message: e_.intl.format(e_.t.Xz1O0W, {
                                       onClick: function () {
-                                          (0, eq.openUserSettings)(eK.X.ACCOUNT_PANEL);
+                                          (0, eq.openUserSettings)(eK.WebUserSettings.ACCOUNT_PANEL);
                                       },
                                   }),
                                   role: "none",
@@ -13698,7 +13698,9 @@ function mN(e) {
     if (!l) return null;
     d ||
         (t = r
-            ? e_.intl.format(e_.t.nFwNyR, { settingsHook: () => (0, eq.openUserSettings)(eK.X.ACCOUNT_PANEL) })
+            ? e_.intl.format(e_.t.nFwNyR, {
+                  settingsHook: () => (0, eq.openUserSettings)(eK.WebUserSettings.ACCOUNT_PANEL),
+              })
             : e_.intl.string(e_.t["9Ghu40"]));
     let u = n.features.has(eu.GuildFeatures.DISCOVERABLE);
     return (0, p.jsxs)("div", {

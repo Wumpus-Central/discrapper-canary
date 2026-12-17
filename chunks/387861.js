@@ -1034,7 +1034,7 @@ function nN(e) {
         [a, s] = (0, eR.kn)(i ? ng : nT, { bypassAutoDismiss: !0 });
     if (null == a) return null;
     function l() {
-        (s(ed.i.INDIRECT_ACTION), (0, nI.openUserSettings)(nh.X.CLIPS_PANEL));
+        (s(ed.i.INDIRECT_ACTION), (0, nI.openUserSettings)(nh.WebUserSettings.CLIPS_PANEL));
     }
     let o = n
         ? {

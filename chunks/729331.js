@@ -17,15 +17,15 @@ var i = e(477900),
     j = e(176781),
     C = e(650684),
     N = e(123292),
-    p = e(687966),
-    b = e(43990),
+    b = e(687966),
+    p = e(43990),
     y = e(793574),
     A = e(143133),
     E = e(87719),
     _ = e(780964),
     k = e(766075),
-    I = e(532624),
-    S = e(975571),
+    S = e(532624),
+    I = e(975571),
     L = e(350535),
     O = e(805573),
     w = e(818349),
@@ -40,13 +40,13 @@ var V = e(652215),
     z = e(682901),
     R = e(636107),
     q = e(146587),
-    H = e(290782),
-    Q = e(698292),
-    W = e(763180);
+    W = e(290782),
+    H = e(698292),
+    Q = e(763180);
 function F() {
     return (0, w.r)((0, T.T)(), P.Ay.getEnableAutoclipping());
 }
-function X(t) {
+function Y(t) {
     let { variant: n, source: e, onClose: r } = t,
         [s, a] = l.useState(F),
         [o, c] = l.useState(!1),
@@ -82,21 +82,21 @@ function X(t) {
             return { markActedOn: a, logUpsellAction: o };
         })(n, e);
     async function v() {
-        (h(), await r(), (0, k.openUserSettings)(_.X.CLIPS_PANEL));
+        (h(), await r(), (0, k.openUserSettings)(_.WebUserSettings.CLIPS_PANEL));
     }
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(Y, {
+            (0, i.jsx)(Z, {
                 onPlay: function () {
                     g("watch_video");
                 },
             }),
             (0, i.jsxs)("div", {
-                className: u()(Q.Qs, { [Q.SI]: m }),
+                className: u()(H.Qs, { [H.SI]: m }),
                 children: [
-                    (0, i.jsx)(Z, { variant: n }),
+                    (0, i.jsx)(B, { variant: n }),
                     m
-                        ? (0, i.jsx)(B, {
+                        ? (0, i.jsx)(X, {
                               mode: s,
                               saving: o,
                               saveError: d,
@@ -127,46 +127,46 @@ function X(t) {
         ],
     });
 }
-function Y(t) {
+function Z(t) {
     let { onPlay: n } = t;
     return (0, i.jsxs)(m.D, {
-        className: Q.Qw,
+        className: H.Qw,
         focusProps: { offset: 8 },
         "aria-label": q.intl.string(R.default["2axqmn"]),
         onClick: () => {
             (n(), (0, G.z)("ClipsEAAnnouncementModal"));
         },
         children: [
-            (0, i.jsx)("img", { className: Q.d3, src: W.A, alt: "", loading: "lazy", decoding: "async" }),
+            (0, i.jsx)("img", { className: H.d3, src: Q.A, alt: "", loading: "lazy", decoding: "async" }),
             (0, i.jsx)("div", {
-                className: Q.Ow,
+                className: H.Ow,
                 "aria-hidden": !0,
                 children: (0, i.jsx)(f.PlayIcon, { size: "custom", width: 32, height: 32, color: "currentColor" }),
             }),
         ],
     });
 }
-function Z(t) {
+function B(t) {
     let { variant: n } = t,
         e = "mode_picker" === n ? R.default.BtyRCT : "expressive_non_nitro" === n ? R.default.kWigdu : R.default.M8rOjI;
     return (0, i.jsxs)("div", {
-        className: Q.Lv,
+        className: H.Lv,
         children: [
-            (0, i.jsx)(h.D, { variant: "nitro-md", className: Q.DD, children: q.intl.string(R.default.O9OeEg) }),
+            (0, i.jsx)(h.D, { variant: "nitro-md", className: H.DD, children: q.intl.string(R.default.O9OeEg) }),
             (0, i.jsx)(g.E, { variant: "body-md/normal", color: "text-subtle", children: q.intl.string(e) }),
         ],
     });
 }
-function B(t) {
+function X(t) {
     let { mode: n, saving: e, saveError: r, onChange: s, onSettings: a } = t,
-        o = (0, x.bG)([I.Ay], () =>
-            (0, L.dI)(I.Ay.getKeybindForAction(V.hCu.SAVE_CLIP, !0)?.shortcut ?? (0, L.OH)("alt+c"), !0),
+        o = (0, x.bG)([S.Ay], () =>
+            (0, L.dI)(S.Ay.getKeybindForAction(V.hCu.SAVE_CLIP, !0)?.shortcut ?? (0, L.OH)("alt+c"), !0),
         ),
         c = l.useMemo(
             () => [
                 {
                     value: "off",
-                    title: q.intl.string((0, A.dU)(R.default["uO/2T5"], H.default.OqGR0D)),
+                    title: q.intl.string((0, A.dU)(R.default["uO/2T5"], W.default.OqGR0D)),
                     icon: v.DenyIcon,
                 },
                 {
@@ -189,10 +189,10 @@ function B(t) {
             [o],
         );
     return (0, i.jsxs)("div", {
-        className: Q.Nz,
+        className: H.Nz,
         children: [
             (0, i.jsxs)("div", {
-                className: Q.f6,
+                className: H.f6,
                 children: [
                     (0, i.jsx)(g.E, {
                         variant: "body-md/medium",
@@ -238,7 +238,7 @@ function B(t) {
                     (0, i.jsx)(N.Q, {
                         textVariant: "body-xs/normal",
                         text: q.intl.string(q.t.hvVgAZ),
-                        onClick: () => window.open(S.A.getArticleURL(V.MVz.CLIPS), "_blank", "noopener,noreferrer"),
+                        onClick: () => window.open(I.A.getArticleURL(V.MVz.CLIPS), "_blank", "noopener,noreferrer"),
                     }),
                 ],
             }),
@@ -247,10 +247,10 @@ function B(t) {
 }
 function K() {
     return (0, i.jsxs)("div", {
-        className: Q.kR,
+        className: H.kR,
         children: [
             (0, i.jsxs)("div", {
-                className: Q.Nr,
+                className: H.Nr,
                 children: [
                     (0, i.jsx)(C.ClipsAutoIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
                     (0, i.jsx)(g.E, { variant: "body-md/medium", children: q.intl.string(R.default.pGoNG5) }),
@@ -262,9 +262,9 @@ function K() {
                 ],
             }),
             (0, i.jsxs)("div", {
-                className: Q.Nr,
+                className: H.Nr,
                 children: [
-                    (0, i.jsx)(p.GameControllerIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
+                    (0, i.jsx)(b.GameControllerIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
                     (0, i.jsx)(g.E, { variant: "body-md/medium", children: q.intl.string(R.default.L0RzNn) }),
                     (0, i.jsx)(g.E, {
                         variant: "body-sm/normal",
@@ -287,16 +287,16 @@ function J(t) {
                 : (0, i.jsx)(g.E, {
                       variant: "body-xs/normal",
                       color: "text-subtle",
-                      className: Q.N4,
+                      className: H.N4,
                       children: q.intl.format(R.default.oguG2t, {
                           settingsHook: (t, n) =>
                               (0, i.jsx)(N.Q, { textVariant: "body-xs/normal", text: t, onClick: r }, n),
                       }),
                   }),
             (0, i.jsxs)("div", {
-                className: Q.o1,
+                className: H.o1,
                 children: [
-                    (0, i.jsx)(b.$, {
+                    (0, i.jsx)(p.$, {
                         fullWidth: !0,
                         variant: a ? "expressive" : "primary",
                         text: q.intl.string(s ? R.default.liWTC0 : a ? R.default.cXDBee : R.default.n9r54F),
@@ -321,17 +321,17 @@ function $(t) {
         size: "lg",
         "aria-label": q.intl.string(R.default.Ggh4C0),
         children: (0, i.jsxs)("div", {
-            className: Q.Gt,
+            className: H.Gt,
             children: [
                 (0, i.jsx)(s.Ch, {
-                    className: Q.W2,
+                    className: H.W2,
                     overflow: "auto",
                     scrollbarGutter: !1,
                     fade: !0,
-                    children: (0, i.jsx)(X, { variant: n, source: e, onClose: l.onClose }),
+                    children: (0, i.jsx)(Y, { variant: n, source: e, onClose: l.onClose }),
                 }),
                 (0, i.jsx)("div", {
-                    className: Q.VN,
+                    className: H.VN,
                     children: (0, i.jsx)(a.m, {
                         text: q.intl.string(q.t.cpT0Cq),
                         children: (0, i.jsx)(o.K, {

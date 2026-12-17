@@ -154,8 +154,8 @@ let H = (e) => {
         })
     );
 };
-var F = l(855986),
-    W = l(692617),
+var W = l(855986),
+    F = l(692617),
     z = l(573435),
     K = l(973172),
     Q = l(712440),
@@ -167,7 +167,7 @@ var F = l(855986),
 let X = (e) => {
     let { entry: t } = e,
         { name: l } = t,
-        a = (0, F.bG)([$.A], () => $.A.getNewestTokenForApplication(t.id)),
+        a = (0, W.bG)([$.A], () => $.A.getNewestTokenForApplication(t.id)),
         s = t.getIconURL(40) ?? J,
         r = (0, K.A)({ application: t }),
         d = i.useRef(!1);
@@ -203,7 +203,7 @@ let X = (e) => {
                                                   variant: "body-md/normal",
                                                   children: (0, q.A)(r.length),
                                               }),
-                                              (0, n.jsx)(W.A, { className: Z.uM, guilds: r, maxGuilds: 6 }),
+                                              (0, n.jsx)(F.A, { className: Z.uM, guilds: r, maxGuilds: 6 }),
                                           ],
                                       })
                                     : (0, n.jsxs)(n.Fragment, {
@@ -240,8 +240,8 @@ var ee = l(49229),
     es = l(652215);
 let er = (e) => {
     let { user: t, channelId: l, reportId: a, reportType: s } = e,
-        r = (0, F.bG)([ei.A], () => ei.A.isBlocked(t.id), [t.id]),
-        d = (0, F.bG)([en.A], () => en.A.getChannel(l), [l]),
+        r = (0, W.bG)([ei.A], () => ei.A.isBlocked(t.id), [t.id]),
+        d = (0, W.bG)([en.A], () => en.A.getChannel(l), [l]),
         u = i.useMemo(() => ea.Ay.getName(d?.guild_id, d?.id, t), [d, t]),
         c = i.useCallback(() => {
             (o.Ay.trackWithMetadata(es.HAw.IAR_BLOCK_USER_BUTTON_CLICKED, { other_user_id: t.id, report_id: a }),
@@ -307,7 +307,7 @@ var ec = l(503698),
 let e_ = (e) => {
         let { child: t, onClick: l, nodeMap: i } = e,
             [a, s] = t,
-            r = (0, F.bG)([eh.Ay], () => eh.Ay.get("iar_show_report_sub_type_labels")),
+            r = (0, W.bG)([eh.Ay], () => eh.Ay.get("iar_show_report_sub_type_labels")),
             d = i[s],
             o = d?.report_type;
         return (0, n.jsxs)(ex.D, {
@@ -545,7 +545,7 @@ var eU = l(933958),
 let eB = (e) => {
     let { application: t, reportId: l } = e,
         [a, s] = i.useState(!1),
-        r = (0, F.bG)([$.A], () => $.A.getNewestTokenForApplication(t.id));
+        r = (0, W.bG)([$.A], () => $.A.getNewestTokenForApplication(t.id));
     i.useEffect(() => {
         null != r && s(!0);
     }, [r]);
@@ -553,7 +553,7 @@ let eB = (e) => {
     i.useEffect(() => {
         d.current || (Q.A.fetch(), (d.current = !0));
     }, []);
-    let u = (0, F.bG)([eU.Ay], () => eU.Ay.getSelfEmbeddedActivities()),
+    let u = (0, W.bG)([eU.Ay], () => eU.Ay.getSelfEmbeddedActivities()),
         c = i.useCallback(() => {
             if (
                 (s(!1),
@@ -581,11 +581,11 @@ let eB = (e) => {
 };
 var eV = l(138399),
     eH = l(596344),
-    eF = l(576705);
-let eW = (e) => {
+    eW = l(576705);
+let eF = (e) => {
     let { message: t, reportId: l } = e,
         [a, s] = i.useState(!1),
-        r = (0, F.bG)([eH.A], () => null != eH.A.getMessage(t.getChannelId(), t.id), [t]),
+        r = (0, W.bG)([eH.A], () => null != eH.A.getMessage(t.getChannelId(), t.id), [t]),
         [d] = i.useState(r),
         u = a || (d && !r),
         c = i.useCallback(() => {
@@ -599,7 +599,7 @@ let eW = (e) => {
                 null != e &&
                 e.type !== es.rbe.DM &&
                 e.type !== es.rbe.GROUP_DM &&
-                eF.A.canWithPartialContext(es.xBc.MANAGE_MESSAGES, { channelId: e.id })
+                eW.A.canWithPartialContext(es.xBc.MANAGE_MESSAGES, { channelId: e.id })
             );
         }, [t]);
     return null != t && m
@@ -899,7 +899,7 @@ let te = (e) => {
 var tt = l(285496);
 let tl = (e) => {
     let { event: t } = e,
-        l = (0, F.bG)([e4.A], () => e4.A.getGuild(t.guild_id));
+        l = (0, W.bG)([e4.A], () => e4.A.getGuild(t.guild_id));
     return null == l
         ? null
         : (0, n.jsxs)("div", {
@@ -965,12 +965,12 @@ let ti = (e) => {
     },
     ta = (e) => {
         let { user: t, channelId: l, reportId: a } = e,
-            { isIgnored: s, isBlocked: r } = (0, F.cf)(
+            { isIgnored: s, isBlocked: r } = (0, W.cf)(
                 [ei.A],
                 () => ({ isIgnored: ei.A.isIgnored(t.id), isBlocked: ei.A.isBlocked(t.id) }),
                 [t],
             ),
-            d = (0, F.bG)([en.A], () => en.A.getChannel(l), [l]),
+            d = (0, W.bG)([en.A], () => en.A.getChannel(l), [l]),
             u = i.useMemo(() => ea.Ay.getName(d?.guild_id, d?.id, t), [d, t]),
             c = i.useCallback(() => {
                 (o.Ay.trackWithMetadata(es.HAw.IAR_IGNORE_USER_BUTTON_CLICKED, { other_user_id: t.id, report_id: a }),
@@ -1104,7 +1104,7 @@ function tN(e) {
     let { channel: t, reportId: l } = e,
         a = (0, tA.Ay)(t),
         [s, r] = i.useState(!1),
-        d = (0, F.bG)([tf.Ay], () => tf.Ay.getVoiceChannelId() === t.id),
+        d = (0, W.bG)([tf.Ay], () => tf.Ay.getVoiceChannelId() === t.id),
         u = s || !d;
     return (0, n.jsx)(el.PQ, {
         title: D.intl.string(D.t["UHz/AS"]),
@@ -1139,7 +1139,7 @@ var tD = l(660845);
 let tR = (e) => {
     let { message: t } = e,
         l = (0, tE.Ay)(t),
-        a = (0, F.bG)([en.A], () => en.A.getChannel(t.channel_id)),
+        a = (0, W.bG)([en.A], () => en.A.getChannel(t.channel_id)),
         s = i.useMemo(() => (0, tS.A)(t), [t]),
         { content: r } = (0, tM.A)(s, { hideSimpleEmbedContent: !1 }),
         d = M.hH.useSetting(),
@@ -1221,9 +1221,9 @@ var tU = l(832712),
 let tV = (e) => {
     let { user: t, channelId: l, reportId: a } = e,
         s = en.A.getDMFromUserId(t.id),
-        r = (0, F.bG)([en.A], () => en.A.getChannel(l), [l]),
+        r = (0, W.bG)([en.A], () => en.A.getChannel(l), [l]),
         d = i.useMemo(() => ea.Ay.getName(r?.guild_id, r?.id, t), [r, t]),
-        u = (0, F.bG)([tP.Ay], () => (null == s ? null : tP.Ay.isChannelMuted(null, s))),
+        u = (0, W.bG)([tP.Ay], () => (null == s ? null : tP.Ay.isChannelMuted(null, s))),
         [c, m] = i.useState(u ?? !1),
         x = i.useCallback(() => {
             null != s &&
@@ -1246,8 +1246,8 @@ let tV = (e) => {
     });
 };
 var tH = l(771871),
-    tF = l(580652);
-let tW = (e) => {
+    tW = l(580652);
+let tF = (e) => {
     let { element: t, onChange: l, state: a } = e,
         s = t.name,
         { title: r, options: d } = t.data,
@@ -1268,8 +1268,8 @@ let tW = (e) => {
             (0, n.jsxs)(A.E, {
                 variant: "body-md/medium",
                 color: "text-strong",
-                className: tF.P,
-                children: [r, t.should_submit_data && (0, n.jsx)("span", { className: tF.m, children: "*" })],
+                className: tW.P,
+                children: [r, t.should_submit_data && (0, n.jsx)("span", { className: tW.m, children: "*" })],
             }),
             (0, n.jsx)(tH.z, { value: u, onChange: x, options: m }),
         ],
@@ -1296,7 +1296,7 @@ let tq = (e) => {
     let { application: t, reportId: l } = e,
         [a, s] = i.useState(!1),
         [r, d] = i.useState(!1),
-        u = (0, F.bG)([tf.Ay, en.A], () => en.A.getChannel(tf.Ay.getChannelId())?.guild_id),
+        u = (0, W.bG)([tf.Ay, en.A], () => en.A.getChannel(tf.Ay.getChannelId())?.guild_id),
         [c, m] = i.useState(null);
     (i.useEffect(() => {
         null != c && (s(!0), d(!0));
@@ -1332,11 +1332,11 @@ let tq = (e) => {
                         tQ.A.show({ title: D.intl.string(D.t.wYqMmI), body: D.intl.string(D.t.A4Mnst) });
                     }));
         }, [t.id, u, c, l]),
-        h = (0, F.bG)([eF.A, e4.A], () => {
+        h = (0, W.bG)([eW.A, e4.A], () => {
             let e = e4.A.getGuild(u);
             if (null == e) return !1;
-            let l = eF.A.can(es.xBc.MANAGE_GUILD, e),
-                n = null == t.bot || eF.A.canManageUser(es.xBc.MANAGE_GUILD, t.bot.id, e);
+            let l = eW.A.can(es.xBc.MANAGE_GUILD, e),
+                n = null == t.bot || eW.A.canManageUser(es.xBc.MANAGE_GUILD, t.bot.id, e);
             return l && n;
         });
     return null != t && null != u && a && h
@@ -1375,7 +1375,7 @@ function t0(e) {
 function t1(e) {
     var t;
     let { settingsUpsells: l, channelId: a, onModalClose: s, reportId: r, reportType: d, reportSubType: u } = e,
-        c = (0, F.bG)([en.A], () => en.A.getChannel(a)),
+        c = (0, W.bG)([en.A], () => en.A.getChannel(a)),
         m =
             ((t = c?.type),
             i.useMemo(
@@ -1425,7 +1425,7 @@ function t1(e) {
                   (0, n.jsx)(tY.Q, {
                       text: D.intl.string(D.t.olebGx),
                       onClick: () => {
-                          ((0, tJ.openUserSettings)(tZ.X.MESSAGING_PERMISSIONS_PANEL),
+                          ((0, tJ.openUserSettings)(tZ.WebUserSettings.MESSAGING_PERMISSIONS_PANEL),
                               s(),
                               o.Ay.trackWithMetadata(es.HAw.IAR_SETTINGS_UPSELLS_ACTION, {
                                   report_id: r,
@@ -1635,7 +1635,7 @@ var lo = l(333233);
 function lu(e) {
     let { channel: t } = e,
         l = (0, tA.Ay)(t),
-        i = (0, F.bG)([e4.A], () => e4.A.getGuild(t.guild_id));
+        i = (0, W.bG)([e4.A], () => e4.A.getGuild(t.guild_id));
     return null == i
         ? null
         : (0, n.jsxs)("div", {
@@ -1687,7 +1687,7 @@ var lc = l(394727),
     lx = l(818972);
 let lh = (e) => {
         let { widget: t, userId: l } = e,
-            i = (0, F.bG)([lm.default], () => lm.default.getUser(l));
+            i = (0, W.bG)([lm.default], () => lm.default.getUser(l));
         return null == i
             ? null
             : (0, n.jsxs)("div", {
@@ -1753,8 +1753,8 @@ let lj = (e) => {
         G = lb(t, "dropdown"),
         P = lv(t, "country_select"),
         B = lv(t, "inline_notice"),
-        F = lb(t, "radio_group"),
-        W = lv(t, "text"),
+        W = lb(t, "radio_group"),
+        F = lv(t, "text"),
         z = lv(t, "content_url_input"),
         K = lv(t, "info_rows"),
         Q = p.x.REPORT_TO_MOD.has(l.name),
@@ -1773,10 +1773,10 @@ let lj = (e) => {
             (e) => ({
                 nodeRef: t.id,
                 destination: e,
-                textInput: null != L || null != G || null != P || F.length > 0 || null != z ? ea : void 0,
+                textInput: null != L || null != G || null != P || W.length > 0 || null != z ? ea : void 0,
                 multiSelect: null != R ? { name: R.name, state: en } : void 0,
             }),
-            [t, L, G, P, F, z, R, en, ea],
+            [t, L, G, P, W, z, R, en, ea],
         ),
         eg = i.useMemo(
             () =>
@@ -1785,13 +1785,13 @@ let lj = (e) => {
                         freeTextElements: L,
                         dropdownElements: G,
                         countrySelectElement: P,
-                        radioGroupElements: F,
+                        radioGroupElements: W,
                         multiSelectElement: R,
                         contentUrlInputElement: z,
                     },
                     { textInput: ea, multiSelect: en },
                 ),
-            [L, G, P, F, R, z, ea, en],
+            [L, G, P, W, R, z, ea, en],
         ),
         ev = i.useCallback(
             (e, t) => {
@@ -1987,7 +1987,7 @@ let lj = (e) => {
                 children: [
                     null != ek && (0, n.jsx)("div", { className: ep.lM, children: eM }),
                     null != O && (0, n.jsx)(li, { element: O }),
-                    null != W && !q && (0, n.jsx)(lt, { element: W }),
+                    null != F && !q && (0, n.jsx)(lt, { element: F }),
                     null != lv(t, "message_preview") &&
                         ("message" === l.name || "first_dm" === l.name || "report_to_mod_message" === l.name) &&
                         (0, n.jsx)(tR, { message: l.record }),
@@ -1999,11 +1999,11 @@ let lj = (e) => {
                     null != lv(t, "channel_preview") &&
                         "voice_call" === l.name &&
                         (0, n.jsx)(lu, { channel: l.record }),
-                    null != W &&
+                    null != F &&
                         q &&
                         (0, n.jsx)("div", {
                             className: ep.qF,
-                            children: (0, n.jsx)(lt, { element: W, bodyVariant: "body-sm/normal" }),
+                            children: (0, n.jsx)(lt, { element: F, bodyVariant: "body-sm/normal" }),
                         }),
                     null != K && (0, n.jsx)(tx, { element: K }),
                     null != lv(t, "breadcrumbs") && (0, n.jsx)(eu, { isModeratorReport: Q, history: r }),
@@ -2061,7 +2061,7 @@ let lj = (e) => {
                                     }),
                                 null != lv(t, "delete_message") &&
                                     ("message" === l.name || "report_to_mod_message" === l.name) &&
-                                    (0, n.jsx)(eW, { message: l.record, reportId: g }),
+                                    (0, n.jsx)(eF, { message: l.record, reportId: g }),
                                 null != lv(t, "leave_voice_call") &&
                                     "voice_call" === l.name &&
                                     (0, n.jsx)(tN, { channel: l.record, reportId: g }),
@@ -2114,7 +2114,7 @@ let lj = (e) => {
                         null != G &&
                         G.length > 0 &&
                         (0, n.jsx)("div", { children: (0, n.jsx)(eQ, { elements: G, onChange: e_, state: ea }) }),
-                    F.map((e) => (0, n.jsx)(tW, { element: e, onChange: e_, state: ea }, e.name)),
+                    W.map((e) => (0, n.jsx)(tF, { element: e, onChange: e_, state: ea }, e.name)),
                     null != B &&
                         (function (e, t, l) {
                             let { visible_when: n } = e.data;
@@ -2185,17 +2185,17 @@ let lf = (e) => {
         [L, G] = i.useState([]),
         [U, P] = i.useState(v),
         [B, V] = i.useState(void 0),
-        [H, F] = i.useState(void 0);
+        [H, W] = i.useState(void 0);
     (0, d.Ay)(() => {
         (0, m.VE)();
     });
-    let W = (e) => {
+    let F = (e) => {
         let { destination: l } = e,
             [, n] = l,
             i = y[n];
         if (void 0 === i) return void c.A.increment({ name: a.K.IN_APP_REPORT_NAVIGATE_TO_NONEXISTENT_NODE });
         if (i.elements.some((e) => "skip" === e.type) && i.button?.type === "next")
-            return W({ ...e, destination: ["", i.button.target] });
+            return F({ ...e, destination: ["", i.button.target] });
         if (
             (G([...L, e]),
             null != i.key && j?.(i.key),
@@ -2253,12 +2253,12 @@ let lf = (e) => {
                     t = L[n];
                 (w(t?.textInput), R(t?.multiSelect?.state), G(e));
             } else (G([]), w(void 0), R(void 0));
-            (F(t), C(l.id));
+            (W(t), C(l.id));
         },
         [y, L],
     );
     i.useEffect(() => {
-        null != H && F(void 0);
+        null != H && W(void 0);
     }, [H]);
     let $ = i.useMemo(() => {
         let e = [],
@@ -2302,7 +2302,7 @@ let lf = (e) => {
                                 reportSubType: B,
                                 history: L,
                                 onModalClose: _.onClose,
-                                onSelectChild: W,
+                                onSelectChild: F,
                                 onNavigateBack: K,
                                 onNavigateToNode: Q,
                                 multiSelect: D,

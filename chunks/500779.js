@@ -32,9 +32,9 @@ var s,
     R = n(413599),
     H = n(780964),
     D = n(843010),
-    L = n(766075),
-    P = n(129230),
-    U = n(467135),
+    U = n(766075),
+    L = n(129230),
+    P = n(467135),
     G = n(823459),
     J = n(935444),
     V = n(462887),
@@ -42,8 +42,8 @@ var s,
     w = n(74396),
     W = n(385803),
     K = n(818348),
-    X = (((s = {}).RESET_BUTTON = "reset_button"), (s.EDITOR_CLOSE = "editor_close"), s);
-function F(e) {
+    F = (((s = {}).RESET_BUTTON = "reset_button"), (s.EDITOR_CLOSE = "editor_close"), s);
+function X(e) {
     return (0, V.M)(e) ? K.NJ.DARK : K.NJ.LIGHT;
 }
 function z(e) {
@@ -55,7 +55,7 @@ function z(e) {
     ((0, O.GQ)(e), n && (0, G.S8)());
 }
 function Q() {
-    let e = F(R.A.theme);
+    let e = X(R.A.theme);
     e !== R.A.theme && z(e);
 }
 function Y(e, t, n) {
@@ -64,7 +64,7 @@ function Y(e, t, n) {
 function B(e, t) {
     let n = $.eh.getSetting().customUserThemeSettings,
         s = w.A.getSavedCustomTheme(),
-        l = "reset_button" === e ? [U.O] : [],
+        l = "reset_button" === e ? [P.O] : [],
         i = 0,
         a = 74,
         r = t;
@@ -190,7 +190,7 @@ function ef(e) {
                         value: h.toUpperCase(),
                         onChange: (e) => g(e.target.value),
                         maxLength: 7,
-                        placeholder: U.O,
+                        placeholder: P.O,
                         type: "text",
                     }),
                     (0, l.jsxs)("div", {
@@ -541,11 +541,11 @@ function eD(e) {
     let { markAsDismissed: t, isCoachmark: n } = e;
     return (0, b.HX)(c.M.CUSTOM_THEME_COACHMARK)
         ? n
-            ? (0, l.jsx)(eL, { markAsDismissed: t })
+            ? (0, l.jsx)(eU, { markAsDismissed: t })
             : (0, l.jsx)(eH, {})
-        : (0, l.jsx)(eL, { markAsDismissed: () => (0, b.Dr)(c.M.CUSTOM_THEME_COACHMARK) });
+        : (0, l.jsx)(eU, { markAsDismissed: () => (0, b.Dr)(c.M.CUSTOM_THEME_COACHMARK) });
 }
-function eL(e) {
+function eU(e) {
     let { markAsDismissed: t } = e,
         n = (0, y.L)(ek.PremiumTypes.TIER_2);
     return (0, l.jsxs)("div", {
@@ -567,7 +567,7 @@ function eL(e) {
         ],
     });
 }
-function eP(e) {
+function eL(e) {
     let { gradientAngle: t, setGradientAngle: n } = e,
         { key: s, handleInternalChange: a } = eO(t),
         [o, c] = i.useState(`${Math.round(t)}\xb0`);
@@ -639,7 +639,7 @@ function eP(e) {
         })
     );
 }
-function eU(e) {
+function eP(e) {
     let { chassisMixAmount: t, setChassisMixAmount: n } = e,
         { key: s, handleInternalChange: a } = eO(t),
         r = i.useId(),
@@ -706,11 +706,11 @@ function eG(e) {
         h = i.useCallback(() => {
             (0, q.y4)();
             let e = (0, J.mf)();
-            U.k
+            P.k
                 .getState()
                 .setAll({
                     colors: e.colors,
-                    gradientAngle: e.angle ?? U.k.getState().gradientAngle,
+                    gradientAngle: e.angle ?? P.k.getState().gradientAngle,
                     chassisMixAmount: e.intensity,
                 });
         }, []);
@@ -809,7 +809,7 @@ function e$(e) {
             (0, q.uk)(),
             (0, b.Dr)(c.M.CUSTOM_THEME_COACHMARK),
             s?.from === N.xv.SETTING
-                ? ((0, L.openUserSettings)(H.X.APPEARANCE_THEME_CATEGORY), (0, N.Jp)())
+                ? ((0, U.openUserSettings)(H.WebUserSettings.APPEARANCE_THEME_CATEGORY), (0, N.Jp)())
                 : s?.from === N.xv.CLIENT_THEMES_EDITOR
                   ? (0, N.nf)(N.HP.CLIENT_THEMES)
                   : (0, N.Jp)());
@@ -835,7 +835,7 @@ function e$(e) {
                       (0, l.jsx)(eJ, {
                           disabled: !n,
                           onApply: () => {
-                              (a && P.default.track(e_.HAw.CUSTOM_THEME_SHARE_APPLIED, {}), t());
+                              (a && L.default.track(e_.HAw.CUSTOM_THEME_SHARE_APPLIED, {}), t());
                           },
                       }),
                   ],
@@ -875,8 +875,8 @@ function ew(e) {
                         resetChassisMixAmount: l,
                         resetBaseTheme: i,
                     } = B(t, e);
-                    (U.k.getState().setAll({ colors: n, gradientAngle: s, chassisMixAmount: l }),
-                        "reset_button" === t ? z(F(i ?? R.A.theme)) : (0, O.XG)());
+                    (P.k.getState().setAll({ colors: n, gradientAngle: s, chassisMixAmount: l }),
+                        "reset_button" === t ? z(X(i ?? R.A.theme)) : (0, O.XG)());
                     let a = $.eh.getSetting().backgroundGradientPresetId;
                     null != a && (0, G.bc)(a);
                 },
@@ -884,7 +884,7 @@ function ew(e) {
             );
         })(),
         u = (function () {
-            let { colors: e, chassisMixAmount: t, gradientAngle: n } = (0, U.k)(),
+            let { colors: e, chassisMixAmount: t, gradientAngle: n } = (0, P.k)(),
                 s = (0, o.bG)([R.A], () => R.A.theme),
                 [l] = i.useState(() => R.A.theme),
                 {
@@ -903,16 +903,16 @@ function ew(e) {
             setColors: E,
             setChassisMixAmount: T,
             setGradientAngle: j,
-        } = (0, U.k)(),
-        [S, _] = i.useState(x[0] ?? U.O),
+        } = (0, P.k)(),
+        [S, _] = i.useState(x[0] ?? P.O),
         y = (0, o.bG)([R.A], () => R.A.theme),
         k = (0, b.HX)(c.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
         { analyticsLocations: I } = (0, M.Ay)(v.A.CUSTOM_THEMES_EDITOR),
         H = (0, o.bG)([w.A], () => w.A.getSavedCustomTheme());
-    async function L() {
+    async function U() {
         ((h.current = !0),
             await (0, A.u_)({
-                theme: F(y),
+                theme: X(y),
                 customUserThemeSettings: { colors: x, gradientColorStops: [], gradientAngle: f, baseMix: g },
             }),
             (0, q.Yl)(x, g, f, y, I),
@@ -921,15 +921,15 @@ function ew(e) {
             (0, N.Jp)(),
             (0, O.XG)());
     }
-    let P = x.length > 0;
+    let L = x.length > 0;
     i.useEffect(
         () => () => {
-            h.current || r(X.EDITOR_CLOSE);
+            h.current || r(F.EDITOR_CLOSE);
         },
         [r],
     );
     let J = (0, D.G)(),
-        V = F(y);
+        V = X(y);
     return (
         i.useEffect(() => {
             J ? (0, O.XG)() : y !== V && z(V);
@@ -939,7 +939,7 @@ function ew(e) {
                 let e = (x?.length ?? 0) > 0,
                     t = null != H;
                 !e && t
-                    ? (U.k
+                    ? (P.k
                           .getState()
                           .setAll({ colors: H.colors, gradientAngle: H.gradient_angle, chassisMixAmount: H.base_mix }),
                       z(H.base_theme))
@@ -993,8 +993,8 @@ function ew(e) {
                                         color: "text-subtle",
                                         children: ed.intl.string(eu.default.F1t0c8),
                                     }),
-                                    x.length > 1 && (0, l.jsx)(eP, { gradientAngle: f, setGradientAngle: j }),
-                                    (0, l.jsx)(eU, {
+                                    x.length > 1 && (0, l.jsx)(eL, { gradientAngle: f, setGradientAngle: j }),
+                                    (0, l.jsx)(eP, {
                                         chassisMixAmount: g,
                                         setChassisMixAmount: (e) => {
                                             (T(e), 0 === x.length && Y(x, S, E));
@@ -1009,7 +1009,7 @@ function ew(e) {
                                     (0, l.jsx)(d.$, {
                                         variant: "secondary",
                                         onClick: function () {
-                                            (r(X.RESET_BUTTON), (0, q.G_)());
+                                            (r(F.RESET_BUTTON), (0, q.G_)());
                                         },
                                         disabled: u,
                                         text: ed.intl.string(ed.t.yBZMsQ),
@@ -1021,8 +1021,8 @@ function ew(e) {
                     }),
                 }),
                 s
-                    ? (0, l.jsx)(eV, { onSaveTheme: L, canApply: P })
-                    : (0, l.jsx)(e$, { onSaveTheme: L, canApply: P, metadata: t }),
+                    ? (0, l.jsx)(eV, { onSaveTheme: U, canApply: L })
+                    : (0, l.jsx)(e$, { onSaveTheme: U, canApply: L, metadata: t }),
             ],
         })
     );

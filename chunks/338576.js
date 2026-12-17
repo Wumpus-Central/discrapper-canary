@@ -33,8 +33,8 @@ var i = t(477900),
     k = t(780964),
     H = t(141343),
     L = t(766075),
-    O = t(186111),
-    U = t(287809),
+    U = t(186111),
+    O = t(287809),
     w = t(129230),
     G = t(927578),
     V = t(823459),
@@ -163,7 +163,7 @@ function em(e) {
 function eT(e) {
     let { onSubscribeSuccess: s, markAsDismissed: t } = e,
         { analyticsLocations: n } = (0, x.Ay)(f.A.CLIENT_THEMES_EDITOR),
-        [r, a] = (0, c.yK)([U.default, W.A], () => [W.A.gradientPreset, G.Ay.isPremium(U.default.getCurrentUser())]),
+        [r, a] = (0, c.yK)([O.default, W.A], () => [W.A.gradientPreset, G.Ay.isPremium(O.default.getCurrentUser())]),
         l = (0, H.V)(),
         d = (0, y.V)(),
         E = P.R.useConfig({ location: "theme_preview_trial_cta" }),
@@ -245,7 +245,7 @@ function e_(e) {
                     (null != s && s(ec.i.DISMISS),
                         u($.HAw.CLIENT_THEME_PREVIEW_CLOSED),
                         (0, Y.DS)(),
-                        t || (0, L.openUserSettings)(k.X.APPEARANCE_THEME_CATEGORY));
+                        t || (0, L.openUserSettings)(k.WebUserSettings.APPEARANCE_THEME_CATEGORY));
                 },
                 variant: "secondary",
                 text: m,
@@ -256,7 +256,7 @@ function e_(e) {
 function eA(e) {
     let { markAsDismissed: s, showClientThemesCoachmark: t, iconSize: r = el.ni.SIZE_60 } = e,
         { analyticsLocations: l } = (0, x.Ay)(f.A.CLIENT_THEMES_EDITOR),
-        o = (0, c.bG)([O.A], () => O.A.hasLayers()),
+        o = (0, c.bG)([U.A], () => U.A.hasLayers()),
         { isPreview: d, shouldEditorAnimate: u } = (0, c.cf)([W.A, S.Ay], () => ({
             isPreview: W.A.isPreview,
             shouldEditorAnimate: t && !S.Ay.useReducedMotion,

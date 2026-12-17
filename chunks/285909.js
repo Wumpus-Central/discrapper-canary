@@ -11,8 +11,8 @@ var l = e(477900),
     A = e(793574),
     x = e(688810),
     m = e(315246),
-    f = e(92240),
-    g = e(679492),
+    g = e(92240),
+    f = e(679492),
     p = e(243949),
     _ = e(939496),
     I = e(855986),
@@ -53,8 +53,8 @@ function z(t) {
         } = t,
         [$, F] = i.useState(!1),
         { analyticsLocations: X } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
-        Q = (0, f.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: X }),
-        J = (0, g.NR)(),
+        Q = (0, g.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: X }),
+        J = (0, f.NR)(),
         Z = i.useRef(null),
         q = J?.interactionPopoutTargetRef ?? Z,
         K = (function (t) {
@@ -79,7 +79,7 @@ function z(t) {
                             label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: Y.HD }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_SPOTIFY_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(h.X.CONNECTIONS_CATEGORY),
+                                    (0, v.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
@@ -124,7 +124,7 @@ function z(t) {
                             }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_CRUNCHYROLL_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(h.X.CONNECTIONS_CATEGORY),
+                                    (0, v.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });

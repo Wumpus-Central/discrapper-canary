@@ -22851,13 +22851,13 @@ function bd() {
     });
 }
 var bc = a(780964);
-let bu = (0, xk.D)(() => ({ setting: bc.X.ACCOUNT_PANEL }));
+let bu = (0, xk.D)(() => ({ setting: bc.WebUserSettings.ACCOUNT_PANEL }));
 function bm() {
     let e = bu.useField("setting"),
         t = o.useCallback(() => {
             (0, bi.openUserSettings)(e);
         }, [e]),
-        a = o.useMemo(() => Object.values(bc.X).map((e) => ({ id: e, label: e, value: e })), []);
+        a = o.useMemo(() => Object.values(bc.WebUserSettings).map((e) => ({ id: e, label: e, value: e })), []);
     return (0, r.jsxs)(u.n, {
         label: "Settings Navigation Tool",
         children: [

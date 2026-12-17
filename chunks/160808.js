@@ -25,7 +25,7 @@ function T(e) {
             (t(_.i.TAKE_ACTION), u.A.openUrl(d.A.getArticleURL(E.MVz.AGE_VERIFICATION_LEARN_MORE)));
         }, [t]),
         m = l.useCallback(() => {
-            (t(_.i.TAKE_ACTION), (0, c.openUserSettings)(o.X.ACCOUNT_STANDING_CATEGORY));
+            (t(_.i.TAKE_ACTION), (0, c.openUserSettings)(o.WebUserSettings.ACCOUNT_STANDING_CATEGORY));
         }, [t]),
         f = l.useCallback(() => {
             t(_.i.USER_DISMISS);

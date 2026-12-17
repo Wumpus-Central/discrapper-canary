@@ -1,57 +1,57 @@
-var e = i(477900),
-    a = i(582128),
-    l = i(404938),
-    r = i(28863),
-    c = i(834730),
-    s = i(181658),
-    o = i(976860),
-    d = i(253932),
-    u = i(780964),
-    p = i(830543),
-    f = i(766075),
-    h = i(652215),
-    k = i(564382),
-    C = i(146587);
-i.d(
+var i = e(477900),
+    a = e(582128),
+    r = e(404938),
+    l = e(28863),
+    s = e(834730),
+    c = e(181658),
+    o = e(976860),
+    d = e(253932),
+    u = e(780964),
+    p = e(830543),
+    f = e(766075),
+    h = e(652215),
+    g = e(564382),
+    k = e(146587);
+e.d(
     n,
     {},
     {
         default: function (t) {
-            let { transitionState: n, onClose: i } = t,
-                [g, x] = a.useState(!1),
-                [E, S] = a.useState(null);
-            function y() {
-                ((0, f.openUserSettings)(u.X.FAMILY_CENTER_PANEL), i());
+            let { transitionState: n, onClose: e } = t,
+                [C, S] = a.useState(!1),
+                [x, E] = a.useState(null);
+            function b() {
+                ((0, f.openUserSettings)(u.WebUserSettings.FAMILY_CENTER_PANEL), e());
             }
-            return (0, e.jsx)(l.a, {
+            return (0, i.jsx)(r.a, {
                 transitionState: n,
-                onClose: i,
-                title: C.intl.string(k.default.VGB30H),
-                subtitle: C.intl.format(k.default["CrZZ+p"], {
-                    openSettingsHook: (t, n) => (0, e.jsx)(r.Anchor, { onClick: y, children: t }, n),
+                onClose: e,
+                title: k.intl.string(g.default.VGB30H),
+                subtitle: k.intl.format(g.default["CrZZ+p"], {
+                    openSettingsHook: (t, n) => (0, i.jsx)(l.Anchor, { onClick: b, children: t }, n),
                 }),
                 actions: [
-                    { variant: "secondary", text: C.intl.string(C.t["ETE/oC"]), onClick: i },
+                    { variant: "secondary", text: k.intl.string(k.t["ETE/oC"]), onClick: e },
                     {
-                        text: C.intl.string(k.default.cSb7U0),
+                        text: k.intl.string(g.default.cSb7U0),
                         onClick: async function () {
-                            (S(null), x(!0));
+                            (E(null), S(!0));
                             try {
-                                (await d.dm.updateSetting(!1), (0, o.pX)(h.BVt.FRIENDS), (0, p.default)(), i());
+                                (await d.dm.updateSetting(!1), (0, o.pX)(h.BVt.FRIENDS), (0, p.default)(), e());
                             } catch (t) {
-                                S(new s.A(t).getAnyErrorMessage());
+                                E(new c.A(t).getAnyErrorMessage());
                             } finally {
-                                x(!1);
+                                S(!1);
                             }
                         },
-                        loading: g,
+                        loading: C,
                         variant: "critical-primary",
                     },
                 ],
-                children: (0, e.jsx)("div", {
+                children: (0, i.jsx)("div", {
                     children:
-                        null != E &&
-                        (0, e.jsx)(c.E, { variant: "body-xs/normal", color: "text-feedback-critical", children: E }),
+                        null != x &&
+                        (0, i.jsx)(s.E, { variant: "body-xs/normal", color: "text-feedback-critical", children: x }),
                 }),
             });
         },

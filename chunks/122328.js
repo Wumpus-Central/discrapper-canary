@@ -396,7 +396,7 @@ function eg(e) {
         description: t === et.PremiumTypes.TIER_1 ? ec.intl.format(ec.t.K4Hv69, {}) : ec.intl.format(ec.t.wRxEDW, {}),
         onLearnMore: function () {
             (s(),
-                (0, W.openUserSettings)(k.X.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
+                (0, W.openUserSettings)(k.WebUserSettings.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL),
                 X.default.track(em.HAw.PREMIUM_UNCANCEL_WINBACK_CTA_CLICKED, { action: "boosts" }));
         },
         renderVisual: () =>

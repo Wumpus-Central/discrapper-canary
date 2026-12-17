@@ -9,7 +9,7 @@ n.d(
         e: function () {
             {
                 let { openUserSettings: e } = n(766075);
-                e(a.X.NITRO_PANEL);
+                e(a.WebUserSettings.NITRO_PANEL);
             }
         },
         x: function (e) {

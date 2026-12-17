@@ -1033,7 +1033,7 @@ function tl(e) {
                 sourceQuestContent: r,
                 impressionId: o(),
             }),
-                (0, tr.openUserSettings)(ts.X.CONNECTIONS_CATEGORY));
+                (0, tr.openUserSettings)(ts.WebUserSettings.CONNECTIONS_CATEGORY));
         },
         children: (0, s.jsx)(eg.E, { "aria-label": t, color: "none", variant: "footnote/normal", children: t }),
     });

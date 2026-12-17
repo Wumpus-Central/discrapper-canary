@@ -1,41 +1,41 @@
-var n = e(477900),
-    s = e(855986);
-if (221552 == e.j) var r = e(939249);
-if (221552 == e.j) var l = e(320448);
-if (221552 == e.j) var a = e(646514);
-if (221552 == e.j) var c = e(834730);
-var d = e(253932),
-    o = e(780964),
-    u = e(766075),
-    h = e(711014),
-    f = e(115063),
-    j = e(365258),
-    v = e(926418),
-    x = e(478566),
-    C = e(146587),
-    g = e(599583);
+var n = i(477900),
+    s = i(855986);
+if (221552 == i.j) var r = i(939249);
+if (221552 == i.j) var l = i(320448);
+if (221552 == i.j) var a = i(646514);
+if (221552 == i.j) var c = i(834730);
+var d = i(253932),
+    o = i(780964),
+    u = i(766075),
+    h = i(711014),
+    f = i(115063),
+    j = i(365258),
+    v = i(926418),
+    g = i(478566),
+    x = i(146587),
+    C = i(599583);
 function p() {
-    (0, u.openUserSettings)(o.X.ACTIVITY_PRIVACY_PANEL);
+    (0, u.openUserSettings)(o.WebUserSettings.ACTIVITY_PRIVACY_PANEL);
 }
 function m(t) {
-    let { children: i, onClick: e } = t;
+    let { children: e, onClick: i } = t;
     return (0, n.jsxs)(r.D, {
-        className: g.E1,
-        onClick: e,
+        className: C.E1,
+        onClick: i,
         children: [
-            (0, n.jsx)("div", { className: g.j3, children: i }),
+            (0, n.jsx)("div", { className: C.j3, children: e }),
             (0, n.jsx)(l.ChevronSmallRightIcon, { color: a.A.colors.TEXT_SUBTLE, size: "xs" }),
         ],
     });
 }
-e.d(
-    i,
+i.d(
+    e,
     {},
     {
         L7: p,
         qA: function (t) {
-            let { onClosePopout: i } = t,
-                e = d.tz.useSetting(),
+            let { onClosePopout: e } = t,
+                i = d.tz.useSetting(),
                 r = (0, s.bG)([h.Ay], () => h.Ay.getFlattenedGuildIds()),
                 l = (0, f.Kk)(),
                 a = r.filter((t) => !l.has(t)),
@@ -44,12 +44,12 @@ e.d(
                 ? null
                 : (0, n.jsxs)(m, {
                       onClick: () => {
-                          (i(), p());
+                          (e(), p());
                       },
                       children: [
                           (0, n.jsx)(c.E, {
                               variant: "body-sm/semibold",
-                              children: C.intl.string(e ? x.default["3GrhnF"] : x.default["54ycKJ"]),
+                              children: x.intl.string(i ? g.default["3GrhnF"] : g.default["54ycKJ"]),
                           }),
                           (0, n.jsx)(v.l, { guildIds: o, prioritizeSelectedGuild: !0 }),
                       ],

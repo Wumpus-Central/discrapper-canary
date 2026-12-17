@@ -131,7 +131,8 @@ function ei(e) {
         });
     }
     function I() {
-        (a(), (0, X.openUserSettings)(K.X.APPEARANCE_TYPING_INDICATOR_CATEGORY, { analyticsLocations: c }));
+        (a(),
+            (0, X.openUserSettings)(K.WebUserSettings.APPEARANCE_TYPING_INDICATOR_CATEGORY, { analyticsLocations: c }));
     }
     return (
         (0, Z.Ay)(() => {

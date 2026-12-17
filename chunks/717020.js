@@ -1,6 +1,6 @@
-var a = i(477900);
+var e = i(477900);
 i(582128);
-var e = i(404938),
+var a = i(404938),
     o = i(28863),
     s = i(253932),
     r = i(780964),
@@ -15,14 +15,14 @@ i.d(
         default: function (t) {
             let { onClose: n, transitionState: i } = t;
             function u() {
-                (n(), (0, l.openUserSettings)(r.X.ENABLE_LEGACY_CHAT_INPUT));
+                (n(), (0, l.openUserSettings)(r.WebUserSettings.ENABLE_LEGACY_CHAT_INPUT));
             }
-            return (0, a.jsx)(e.a, {
+            return (0, e.jsx)(a.a, {
                 size: "md",
                 transitionState: i,
                 title: p.intl.string(p.t.G9HG5O),
                 subtitle: p.intl.format(p.t.ZtUieE, {
-                    openSettingsHook: (t, n) => (0, a.jsx)(o.Anchor, { onClick: u, children: t }, n),
+                    openSettingsHook: (t, n) => (0, e.jsx)(o.Anchor, { onClick: u, children: t }, n),
                 }),
                 onClose: n,
                 actions: [

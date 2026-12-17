@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 697997, Version Hash: 9ae1a7ada9425c2c04a06482c0a3756eeeba2b13`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698006, Version Hash: 17762fcc1d3ac14fcd5af18636d6b9cf51cc3296`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "697997";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698006";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -6808,7 +6808,7 @@ function oI(e) {
                                         location_section: V.JJy.NOTIFICATION_BAR,
                                         location_object: V.ZSU.BUTTON_CTA,
                                     }),
-                                        (0, o_.openUserSettings)(oc.X.NITRO_PANEL));
+                                        (0, o_.openUserSettings)(oc.WebUserSettings.NITRO_PANEL));
                                 },
                                 children: tR.intl.string(tR.t["8JC5e/"]),
                             }),
@@ -6839,7 +6839,7 @@ function oI(e) {
                             (0, D.jsx)(lB.Z_, {
                                 noticeType: i,
                                 onClick: () => {
-                                    (r(rg.i.TAKE_ACTION), (0, o_.openUserSettings)(oc.X.NITRO_PANEL));
+                                    (r(rg.i.TAKE_ACTION), (0, o_.openUserSettings)(oc.WebUserSettings.NITRO_PANEL));
                                 },
                                 children: tR.intl.string(tR.t.pyYSiO),
                             }),
@@ -6853,7 +6853,7 @@ function oI(e) {
                         primaryAction: {
                             text: tR.intl.string(tR.t.pyYSiO),
                             onClick: () => {
-                                (r(rg.i.TAKE_ACTION), (0, o_.openUserSettings)(oc.X.NITRO_PANEL));
+                                (r(rg.i.TAKE_ACTION), (0, o_.openUserSettings)(oc.WebUserSettings.NITRO_PANEL));
                             },
                         },
                         onDismiss: () => r(rg.i.USER_DISMISS),
@@ -7021,7 +7021,7 @@ function oM(e) {
         i = (0, ef.bG)([eV.default], () => !oi.Ay.isPremium(eV.default.getCurrentUser())),
         r = em.useCallback(() => {
             (K.default.track(V.HAw.OUTBOUND_PROMOTION_NOTICE_CLICKED),
-                (0, o_.openUserSettings)(oc.X.GIFT_PANEL),
+                (0, o_.openUserSettings)(oc.WebUserSettings.GIFT_PANEL),
                 ov.Ay.dismissOutboundPromotionNotice());
         }, []);
     return null == n
@@ -7546,7 +7546,7 @@ function dO() {
         t = tR.intl.string(tR.t.fnfz1u),
         n = tR.intl.string(tR.t.fC7aQW);
     function i() {
-        (0, o_.openUserSettings)(oc.X.VOICE_AND_VIDEO_PANEL);
+        (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_AND_VIDEO_PANEL);
     }
     let r = (0, D.jsxs)(lB.$T, {
         color: lB.Hv.WARNING,
@@ -7578,7 +7578,7 @@ function db(e) {
     let n = em.useCallback(() => {
             (K.default.track(V.HAw.PARENTAL_CONSENT_WARNING_BANNER_TAPPED, { days_remaining: t }),
                 ie.Ay.selectTab(dR.u9.REQUESTS),
-                (0, o_.openUserSettings)(oc.X.FAMILY_CENTER_PANEL));
+                (0, o_.openUserSettings)(oc.WebUserSettings.FAMILY_CENTER_PANEL));
         }, [t]),
         i = (0, D.jsx)(lB.$T, {
             color: lB.Hv.CUSTOM,
@@ -7832,7 +7832,7 @@ function d0() {
 }
 function d1() {
     function e() {
-        (0, o_.openUserSettings)(oc.X.VOICE_PUSH_TO_TALK_KEYBIND_SETTING);
+        (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_PUSH_TO_TALK_KEYBIND_SETTING);
     }
     let t = (0, D.jsxs)(lB.$T, {
         color: lB.Hv.DANGER,
@@ -9102,7 +9102,7 @@ function uS(e) {
                 tR.intl.string(tR.t.Up0ApK),
                 (0, D.jsx)(ug, { error: oH.iy.VIDEO_BACKGROUND_UNAVAILABLE }),
                 (0, D.jsx)(lB.Z_, {
-                    onClick: () => (0, o_.openUserSettings)(oc.X.CAMERA_CATEGORY),
+                    onClick: () => (0, o_.openUserSettings)(oc.WebUserSettings.CAMERA_CATEGORY),
                     noticeType: t,
                     children: tR.intl.string(tR.t.kRwxfi),
                 }),
@@ -9123,7 +9123,7 @@ function uS(e) {
         },
         primaryAction: {
             text: tR.intl.string(tR.t.kRwxfi),
-            onClick: () => (0, o_.openUserSettings)(oc.X.CAMERA_CATEGORY),
+            onClick: () => (0, o_.openUserSettings)(oc.WebUserSettings.CAMERA_CATEGORY),
         },
         onDismiss: () => (0, oU.w)(),
         legacy: n,
@@ -9158,7 +9158,7 @@ function uC(e) {
               (c = !0),
               (n = (0, D.jsx)(lB.Z_, {
                   onClick: () => {
-                      (0, o_.openUserSettings)(oc.X.VOICE_AND_VIDEO_PANEL);
+                      (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_AND_VIDEO_PANEL);
                   },
                   noticeType: a,
                   children: tR.intl.string(tR.t.I6YlB4),
@@ -9175,7 +9175,7 @@ function uC(e) {
             : c &&
               (r = {
                   text: tR.intl.string(tR.t.I6YlB4),
-                  onClick: () => (0, o_.openUserSettings)(oc.X.VOICE_AND_VIDEO_PANEL),
+                  onClick: () => (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_AND_VIDEO_PANEL),
               }));
     let u = (0, D.jsxs)(lB.$T, {
         color: lB.Hv.DANGER,
@@ -9533,7 +9533,7 @@ let uR = (0, t$.Fe)({
                             }),
                             tR.intl.string(tR.t.D8Cp76),
                             (0, D.jsx)(lB.Z_, {
-                                onClick: () => (0, o_.openUserSettings)(oc.X.VOICE_AND_VIDEO_PANEL),
+                                onClick: () => (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_AND_VIDEO_PANEL),
                                 noticeType: i.type,
                                 children: tR.intl.string(tR.t.NiTd0e),
                             }),
@@ -9559,7 +9559,7 @@ let uR = (0, t$.Fe)({
                     },
                     primaryAction: {
                         text: tR.intl.string(tR.t.NiTd0e),
-                        onClick: () => (0, o_.openUserSettings)(oc.X.VOICE_AND_VIDEO_PANEL),
+                        onClick: () => (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_AND_VIDEO_PANEL),
                     },
                     onDismiss: () => (0, oU.w)(),
                     legacy: w,
@@ -10634,7 +10634,7 @@ let uR = (0, t$.Fe)({
                                 noticeType: V.kqX.PREMIUM_PAST_DUE_ONE_TIME_PAYMENT,
                                 analyticsLocation: nE.A.PAST_DUE_ONE_TIME_PAYMENT_NOTICE,
                                 onFallback: () => {
-                                    ((0, oU.w)(el), (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    ((0, oU.w)(el), (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                                 },
                                 children: tR.intl.string(tR.t.q8rxeS),
                             }),
@@ -10650,7 +10650,7 @@ let uR = (0, t$.Fe)({
                         loading: d.loading,
                         onClick: () =>
                             d.open([...r, nE.A.PAST_DUE_ONE_TIME_PAYMENT_NOTICE], () => {
-                                ((0, oU.w)(el), (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                ((0, oU.w)(el), (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             }),
                     },
                     onDismiss: () => (0, oU.w)(el),
@@ -10672,7 +10672,7 @@ let uR = (0, t$.Fe)({
                             analyticsLocation: nE.A.PAST_DUE_INVALID_PAYMENT_NOTICE,
                             onFallback: () => {
                                 ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                    (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             },
                             children: tR.intl.string(tR.t["Zpd+Yq"]),
                         }),
@@ -10689,7 +10689,7 @@ let uR = (0, t$.Fe)({
                         onClick: () =>
                             d.open([...r, nE.A.PAST_DUE_INVALID_PAYMENT_NOTICE], () => {
                                 ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                    (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             }),
                     },
                     onDismiss: () => (0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
@@ -10711,7 +10711,7 @@ let uR = (0, t$.Fe)({
                             analyticsLocation: nE.A.PAST_DUE_MISSING_PAYMENT_NOTICE,
                             onFallback: () => {
                                 ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                    (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             },
                             children: tR.intl.string(tR.t.U5pKWA),
                         }),
@@ -10728,7 +10728,7 @@ let uR = (0, t$.Fe)({
                         onClick: () =>
                             d.open([...r, nE.A.PAST_DUE_MISSING_PAYMENT_NOTICE], () => {
                                 ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                    (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             }),
                     },
                     onDismiss: () => (0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
@@ -10753,7 +10753,7 @@ let uR = (0, t$.Fe)({
                             noticeType: V.kqX.PREMIUM_MISSING_PAYMENT,
                             onClick: () => {
                                 ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                    (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                    (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                             },
                             children:
                                 A === ol.PremiumTypes.TIER_1
@@ -10783,7 +10783,7 @@ let uR = (0, t$.Fe)({
                                   : tR.intl.string(tR.t["P/VvGb"]),
                         onClick: () => {
                             ((0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
-                                (0, o_.openUserSettings)(oc.X.SUBSCRIPTIONS_PANEL));
+                                (0, o_.openUserSettings)(oc.WebUserSettings.SUBSCRIPTIONS_PANEL));
                         },
                     },
                     onDismiss: () => (0, oU.w)(i.metadata?.premiumSubscription?.currentPeriodEnd),
@@ -11033,7 +11033,7 @@ function uK(e) {
                 variant: "body-sm/normal",
                 children: tR.intl.format(tR.t.NkFrzN, {
                     onPrivacyClick: () => {
-                        (0, o_.openUserSettings)(oc.X.DATA_AND_PRIVACY_PANEL);
+                        (0, o_.openUserSettings)(oc.WebUserSettings.DATA_AND_PRIVACY_PANEL);
                     },
                 }),
             }),
@@ -12396,7 +12396,7 @@ function EP(e) {
                         ? null
                         : (0, D.jsx)(aT.Dr, {
                               id: "xbox-connect",
-                              action: () => (0, o_.openUserSettings)(oc.X.CONNECTIONS_CATEGORY),
+                              action: () => (0, o_.openUserSettings)(oc.WebUserSettings.CONNECTIONS_CATEGORY),
                               label: tR.intl.formatToPlainString(tR.t.XWSHTb, { platform: EI }),
                           });
                 })(e),
@@ -15211,7 +15211,7 @@ function fo() {
         ? (0, D.jsx)(fs.e, {
               label: tR.t.zqv4nV,
               labelHook: function () {
-                  (0, o_.openUserSettings)(oc.X.RESTRICTED_USERS_CATEGORY);
+                  (0, o_.openUserSettings)(oc.WebUserSettings.RESTRICTED_USERS_CATEGORY);
               },
               dismissNotice: () => t(rg.i.USER_DISMISS),
               className: fl._,
@@ -18434,7 +18434,7 @@ let pY = "isHideDevBanner",
                     className: t_()(pW.Wz, pW.mr),
                     children: [
                         (0, D.jsx)(pj, { className: pW.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "697997" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698006" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -30944,7 +30944,7 @@ eH.isPlatformEmbedded &&
     (ej.Ay.on("SYSTEM_TRAY_TOGGLE_MUTE", () => iS.default.toggleSelfMute({ location: "System Tray" })),
     ej.Ay.on("SYSTEM_TRAY_TOGGLE_DEAFEN", () => iS.default.toggleSelfDeaf()),
     ej.Ay.on("SYSTEM_TRAY_OPEN_VOICE_SETTINGS", () => {
-        (0, o_.openUserSettings)(oc.X.VOICE_CATEGORY);
+        (0, o_.openUserSettings)(oc.WebUserSettings.VOICE_CATEGORY);
     }));
 let OO = null;
 class OR extends n_.A {
@@ -37704,7 +37704,7 @@ let bj = {
                 bs(t);
                 {
                     let { openUserSettings: e } = n(766075);
-                    e(oc.X.CONNECTIONS_CATEGORY);
+                    e(oc.WebUserSettings.CONNECTIONS_CATEGORY);
                 }
             },
         },
@@ -47474,7 +47474,8 @@ let GJ = [
         path: [V.BVt.APPLICATION_LIBRARY_INVENTORY],
         render: function () {
             return (
-                (0, s7.B)(() => (0, o_.openUserSettings)(oc.X.GIFT_PANEL)), (0, D.jsx)(tB.rd, { to: pF.A.defaultRoute })
+                (0, s7.B)(() => (0, o_.openUserSettings)(oc.WebUserSettings.GIFT_PANEL)),
+                (0, D.jsx)(tB.rd, { to: pF.A.defaultRoute })
             );
         },
     },
@@ -51055,7 +51056,7 @@ function kG(e) {
                     (n?.(rg.i.DISMISS),
                         (0, lJ.Jp)(),
                         (0, kD.U)(),
-                        t || (0, o_.openUserSettings)(oc.X.APPEARANCE_IN_APP_ICON_CATEGORY));
+                        t || (0, o_.openUserSettings)(oc.WebUserSettings.APPEARANCE_IN_APP_ICON_CATEGORY));
                 },
                 variant: "secondary",
                 fullWidth: !0,

@@ -54,7 +54,7 @@ function p(e) {
                     (n = g.intl.format(d.default.BHxlIR, {
                         premiumGroupProductName: I,
                         onClick: () => {
-                            (0, l.openUserSettings)(i.X.SUBSCRIPTIONS_PANEL);
+                            (0, l.openUserSettings)(i.WebUserSettings.SUBSCRIPTIONS_PANEL);
                         },
                     })));
                 break;

@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { baseRules: () => S, customRules: () => U }));
+(n.r(t), n.d(t, { baseRules: () => U, customRules: () => G }));
 var l = n(477900),
     s = n(582128),
     a = n(503698),
@@ -10,15 +10,15 @@ let i = "media.discordapp.net",
     c = /^\/attachments\/\d+\/\d+\/[^/]+$/,
     p = /\.gif$/i,
     d = /^(\d{1,5})x(\d{1,5})$/;
-function m(e) {
+function g(e) {
     try {
         return new URL(e);
     } catch {
         return null;
     }
 }
-function g(e) {
-    let t = m(e);
+function m(e) {
+    let t = g(e);
     return (
         null != t && "https:" === t.protocol && ("cdn.discordapp.com" === t.host || t.host === i) && c.test(t.pathname)
     );
@@ -41,7 +41,7 @@ function N(e) {
         c = x.kt.useSetting(),
         [h, f] = s.useState(!1),
         [R, b] = s.useState(!1),
-        k = g(r),
+        k = m(r),
         N = k
             ? r
             : (function (e) {
@@ -68,9 +68,9 @@ function N(e) {
                   { width: Math.max(1, Math.round(C.width * t)), height: Math.max(1, Math.round(C.height * t)) })
                 : null,
         w =
-            k && !c && null != (a = m(N)) && p.test(a.pathname)
+            k && !c && null != (a = g(N)) && p.test(a.pathname)
                 ? (function (e) {
-                      if (!g(e)) return null;
+                      if (!m(e)) return null;
                       let t = new URL(e);
                       return ((t.host = i), t.searchParams.set("format", "webp"), t.toString());
                   })(N)
@@ -114,15 +114,15 @@ var C = n(46054),
     M = n(559868),
     O = n(736541);
 let D = u().defaultRules.link,
-    T = { section: L.JJy.SETTINGS_CHANGELOG };
-function G(e) {
+    S = { section: L.JJy.SETTINGS_CHANGELOG };
+function T(e) {
     let { level: t, children: n, className: l } = e,
         a = (0, f.$)(),
         r = parseInt(t, 10),
         o = isNaN(r) ? 1 : r;
     return s.createElement(`h${a + o - 1}`, { className: l }, n);
 }
-let S = (function () {
+let U = (function () {
         if (null == C.A) return null;
         let { emoji: e, customEmoji: t } = C.A.createReactRules({
             enableBuildOverrides: !0,
@@ -131,7 +131,7 @@ let S = (function () {
         });
         return (0, j.A)([C.A.defaultRules, { emoji: e, customEmoji: t }]);
     })(),
-    U = {
+    G = {
         link: {
             parse(e, t, n) {
                 let l,
@@ -141,8 +141,8 @@ let S = (function () {
                 return (
                     (l = a
                         ? (e) => {
-                              (I.default.track(L.HAw.PREMIUM_PROMOTION_OPENED, { location: T }),
-                                  (0, _.openUserSettings)(E.X.NITRO_PANEL),
+                              (I.default.track(L.HAw.PREMIUM_PROMOTION_OPENED, { location: S }),
+                                  (0, _.openUserSettings)(E.WebUserSettings.NITRO_PANEL),
                                   n.changeLog.track(L.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "nitro" }),
                                   (0, R.Oo)(M.lb),
                                   e.preventDefault());
@@ -186,7 +186,7 @@ let S = (function () {
             react: (t, n, s) => {
                 var a;
                 return (0, l.jsx)(
-                    G,
+                    T,
                     {
                         level: t.level,
                         className: r()(
@@ -202,7 +202,7 @@ let S = (function () {
         heading: {
             react: (e, t, n) =>
                 (0, l.jsx)(
-                    G,
+                    T,
                     { level: e.level, className: O["heading-sm/semibold"], children: t(e.content, n) },
                     n.key,
                 ),
@@ -213,7 +213,7 @@ let S = (function () {
                     ? null
                     : (0, l.jsx)(N, { target: e.target, alt: e.alt, title: e.title }, n.key),
         },
-        blockQuote: { react: (e, t, n) => S?.blockQuote.react(e, t, { ...n, changelogImagesDisabled: !0 }) },
+        blockQuote: { react: (e, t, n) => U?.blockQuote.react(e, t, { ...n, changelogImagesDisabled: !0 }) },
         list: (e) => ({
             react(t, n, s) {
                 let a = t.ordered ? "ol" : "ul",

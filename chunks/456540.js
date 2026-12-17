@@ -25,7 +25,7 @@ e.d(
                                 ctaMessage: h.intl.string(h.t.RXsxqb),
                                 onClick: function () {
                                     (a.A.setState({ subsection: d.nR }),
-                                        (0, u.openUserSettings)(l.X.SUBSCRIPTIONS_PANEL));
+                                        (0, u.openUserSettings)(l.WebUserSettings.SUBSCRIPTIONS_PANEL));
                                 },
                             }),
                         ],

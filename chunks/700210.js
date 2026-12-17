@@ -34,8 +34,8 @@ n.d(
                     [N, l?.id, E.result, T.result],
                 ),
                 b = l?.bot === !0 || null != N,
-                { token: y } = (0, o.U)(b ? _ : null),
-                { isUserApp: S, isGuildApp: P } = i.useMemo(() => {
+                { token: S } = (0, o.U)(b ? _ : null),
+                { isUserApp: y, isGuildApp: P } = i.useMemo(() => {
                     if (null == _) return { isGuildApp: !1, isUserApp: !1 };
                     let e = Object.values(E.result?.sections ?? {}),
                         l = Object.values(T.result?.sections ?? {});
@@ -51,34 +51,34 @@ n.d(
                     f?.id != null && (d.A.open(f.id, j.BEX.INTEGRATIONS), a.A.setSection(j.wLn.APPLICATION, _), v?.());
                 }, [_, f?.id, v]),
                 D = i.useCallback(() => {
-                    (0, p.openUserSettings)(u.X.AUTHORIZED_APPS_CATEGORY);
+                    (0, p.openUserSettings)(u.WebUserSettings.AUTHORIZED_APPS_CATEGORY);
                     let e = "";
                     (null != N ? (e = N.name) : null != l && (e = l.username),
                         "" !== e && m.iU.setState({ searchQuery: e }),
                         v?.());
                 }, [N, v, l]);
             if (I === j.BRT.POPOUT) return null;
-            let k = [];
+            let U = [];
             return (
                 P &&
                     C &&
-                    k.push(
+                    U.push(
                         (0, t.jsx)(
                             r.Dr,
                             { id: "manage-server-integration", label: A.intl.string(A.t.IuSJT8), action: R },
                             "manage-server-integration",
                         ),
                     ),
-                S &&
-                    null != y &&
-                    k.push(
+                y &&
+                    null != S &&
+                    U.push(
                         (0, t.jsx)(
                             r.Dr,
                             { id: "manage-authorized-app", label: A.intl.string(A.t.V8ruvz), action: D },
                             "manage-authorized-app",
                         ),
                     ),
-                k
+                U
             );
         },
     },

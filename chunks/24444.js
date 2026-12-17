@@ -26,8 +26,8 @@ var i = n(477900),
     x = n(976860),
     D = n(46653),
     p = n(967198),
-    L = n(183555),
-    U = n(38145);
+    U = n(183555),
+    L = n(38145);
 let j = (0, n(945810).mj)({
     name: "2026-12-amp-up-your-profile-negative-test",
     kind: "user",
@@ -41,9 +41,9 @@ var k = n(873298),
     y = n(840387),
     b = n(253932),
     V = n(780964),
-    G = n(766075),
-    H = n(49999),
-    W = n(146587),
+    W = n(766075),
+    G = n(49999),
+    H = n(146587),
     Y = n(547522);
 function w() {
     let e = (0, y.Z)(),
@@ -59,12 +59,12 @@ function q(e) {
     let d = (function (e) {
         switch (e) {
             case k.KP.FRIENDS_ONLY:
-                return W.t["0UBDvq"];
+                return H.t["0UBDvq"];
             case k.KP.FRIENDS_AND_SMALL_GUILDS:
-                return W.t["9AvQO/"];
+                return H.t["9AvQO/"];
             case k.KP.FRIENDS_AND_ALL_GUILDS:
             default:
-                return W.t.dqQ7AN;
+                return H.t.dqQ7AN;
         }
     })(c);
     return (0, i.jsxs)("div", {
@@ -73,18 +73,21 @@ function q(e) {
             (0, i.jsx)(g.E, {
                 variant: "body-sm/normal",
                 className: Y.Qq,
-                children: W.intl.format(d, {
+                children: H.intl.format(d, {
                     privacySettingsLink: (e, t) =>
                         (0, i.jsx)(
                             F.Anchor,
-                            { onClick: () => (0, G.openUserSettings)(V.X.PROFILE_PRIVACY_CATEGORY), children: e },
+                            {
+                                onClick: () => (0, W.openUserSettings)(V.WebUserSettings.PROFILE_PRIVACY_CATEGORY),
+                                children: e,
+                            },
                             t,
                         ),
                 }),
             }),
             (0, i.jsx)(o.D, {
-                "aria-label": W.intl.string(W.t.WAI6xu),
-                onClick: () => s(H.i.USER_DISMISS),
+                "aria-label": H.intl.string(H.t.WAI6xu),
+                onClick: () => s(G.i.USER_DISMISS),
                 className: Y.b,
                 children: (0, i.jsx)(u.XSmallIcon, { size: "sm", color: "currentColor" }),
             }),
@@ -94,27 +97,27 @@ function q(e) {
 var z = n(939496),
     K = n(993401),
     Z = n(518477),
-    X = n(652215),
-    J = n(682901),
-    Q = n(932454);
+    J = n(652215),
+    Q = n(682901),
+    X = n(932454);
 function B(e) {
     let { onClose: t } = e;
     return (0, i.jsx)(o.D, {
-        "aria-label": W.intl.string(W.t.WAI6xu),
+        "aria-label": H.intl.string(H.t.WAI6xu),
         onClick: t,
-        className: Q.Sc,
-        children: (0, i.jsx)(u.XSmallIcon, { size: "xs", className: Q.Nk, color: "currentColor" }),
+        className: X.Sc,
+        children: (0, i.jsx)(u.XSmallIcon, { size: "xs", className: X.Nk, color: "currentColor" }),
     });
 }
 function $(e) {
     let { isPremiumUser: t, onInteraction: n } = e,
         { analyticsLocations: r, newestAnalyticsLocation: s } = (0, m.Ay)(),
-        { trackUserProfileAction: l } = (0, L.NJ)();
+        { trackUserProfileAction: l } = (0, U.NJ)();
     return (0, i.jsxs)("div", {
-        className: Q.JO,
+        className: X.JO,
         children: [
             (0, i.jsx)("div", {
-                className: Q.xB,
+                className: X.xB,
                 children: t
                     ? (0, i.jsx)(K.FD, {
                           action: Z.pt.VIEW_PREMIUM_PERKS,
@@ -122,30 +125,30 @@ function $(e) {
                           size: "sm",
                           variant: "secondary",
                           icon: d.NitroWheelIcon,
-                          text: W.intl.string(W.t["0Q61kF"]),
+                          text: H.intl.string(H.t["0Q61kF"]),
                           onClick: () => {
-                              ((0, _.s7)(), (0, x.pX)(X.BVt.APPLICATION_STORE), (0, U.M)(), n?.());
+                              ((0, _.s7)(), (0, x.pX)(J.BVt.APPLICATION_STORE), (0, L.M)(), n?.());
                           },
                       })
                     : (0, i.jsx)(M.A, {
                           onClick: () => {
                               (l({ action: Z.pt.GET_PREMIUM }), n?.());
                           },
-                          buttonTextOverride: W.intl.string(W.t.x6rkDp),
-                          subscriptionTier: J.pe.TIER_2,
-                          premiumModalAnalyticsLocation: { section: X.JJy.USER_PROFILE },
+                          buttonTextOverride: H.intl.string(H.t.x6rkDp),
+                          subscriptionTier: Q.pe.TIER_2,
+                          premiumModalAnalyticsLocation: { section: J.JJy.USER_PROFILE },
                           size: "sm",
                           variantOverride: "secondary",
                           fullWidth: !0,
                       }),
             }),
             (0, i.jsx)("div", {
-                className: Q.xB,
+                className: X.xB,
                 children: (0, i.jsx)(K.FD, {
                     action: Z.pt.VISIT_SHOP,
                     fullWidth: !0,
                     icon: I.ShopIcon,
-                    text: W.intl.string(W.t.b2d0N0),
+                    text: H.intl.string(H.t.b2d0N0),
                     size: "sm",
                     variant: "secondary",
                     onClick: () => {
@@ -190,7 +193,7 @@ function et(e) {
             l &&
             !d.current &&
             P.A.lastDismissed?.content !== a.M.USER_PROFILE_PREMIUM_AND_SHOP_ENTRY_POINTS &&
-            I(H.i.AUTO_DISMISS);
+            I(G.i.AUTO_DISMISS);
     });
     return (r.useEffect(
         () => (
@@ -224,24 +227,24 @@ function en(e) {
         o = (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsxs)("div", {
-                    className: Q.$P,
+                    className: X.$P,
                     children: [
-                        (0, i.jsx)(E.D, { variant: "body-sm/normal", id: c, children: W.intl.string(W.t.EIYbj6) }),
-                        (0, i.jsx)("div", { children: (0, i.jsx)(B, { onClose: () => s(H.i.USER_DISMISS) }) }),
+                        (0, i.jsx)(E.D, { variant: "body-sm/normal", id: c, children: H.intl.string(H.t.EIYbj6) }),
+                        (0, i.jsx)("div", { children: (0, i.jsx)(B, { onClose: () => s(G.i.USER_DISMISS) }) }),
                     ],
                 }),
                 (0, i.jsx)($, { isPremiumUser: t, onInteraction: n }),
             ],
         });
     return (0, i.jsx)("aside", {
-        className: l()(Q.Zj, r),
+        className: l()(X.Zj, r),
         "aria-labelledby": c,
         children: (0, i.jsx)(f.Z, {
             type: f.Z.Types.CUSTOM,
-            className: Q.HZ,
+            className: X.HZ,
             children: t
-                ? (0, i.jsx)("div", { className: Q.Zd, children: o })
-                : (0, i.jsx)(N.h, { color: "nitro-pink", className: l()(Q.Zd, (0, S.q)(a) && Q.s1), children: o }),
+                ? (0, i.jsx)("div", { className: X.Zd, children: o })
+                : (0, i.jsx)(N.h, { color: "nitro-pink", className: l()(X.Zd, (0, S.q)(a) && X.s1), children: o }),
         }),
     });
 }

@@ -48,28 +48,28 @@ function j(t) {
         [I, f] = i.useState(A.intl.string(A.t["I/sJtJ"])),
         [w, z] = i.useState(v),
         [M, T] = i.useState(""),
-        [K, U] = i.useState(null),
+        [U, K] = i.useState(null),
         [F, J] = i.useState(!1),
-        H = i.useCallback(async () => {
-            (U(null), J(!0));
+        W = i.useCallback(async () => {
+            (K(null), J(!0));
             let t =
                 C.isPlatformEmbedded && y.Ay.supportsFeature(k.BYE.WEBAUTHN) ? y.Ay.webAuthnRegister(o) : (0, b.v)(o);
             try {
                 return (T(await t), !0);
             } catch (t) {
-                return (x.A.captureException(t), U(A.intl.string(A.t.xSCvBf)), !1);
+                return (x.A.captureException(t), K(A.intl.string(A.t.xSCvBf)), !1);
             } finally {
                 J(!1);
             }
         }, [o]),
-        W = i.useCallback(async () => {
+        H = i.useCallback(async () => {
             try {
                 if ((await S.AF(I, l, M), j)) return !0;
                 return (await (0, h.sy)(!1), s(), !1);
             } catch (t) {
                 return (
                     t instanceof r.oh && t.status >= 400 && t.status < 500 && N.A.signalUnknownCredential(M),
-                    U(A.intl.string(A.t.fEptJP)),
+                    K(A.intl.string(A.t.fEptJP)),
                     z(E.INIT),
                     !1
                 );
@@ -80,7 +80,7 @@ function j(t) {
                 stepKey: E.INIT,
                 modalProps: {
                     title: F ? A.intl.string(A.t.wePEBF) : A.intl.string(A.t.vrOCCk),
-                    notice: null != K ? { message: K, type: "critical", role: "alert" } : void 0,
+                    notice: null != U ? { message: U, type: "critical", role: "alert" } : void 0,
                 },
                 body: (0, a.jsx)(c.B, {
                     className: B.PM,
@@ -91,7 +91,7 @@ function j(t) {
                     }),
                 }),
                 nextButtonProps: { text: A.intl.string(A.t.oibaQa) },
-                onNext: H,
+                onNext: W,
             },
             {
                 stepKey: E.NAME,
@@ -115,7 +115,7 @@ function j(t) {
                 }),
                 nextButtonProps: { text: A.intl.string(A.t["5dyZ1S"]) },
                 nextEnabled: I.length > 0,
-                onNext: W,
+                onNext: H,
             },
         ];
     j &&
@@ -143,12 +143,12 @@ function j(t) {
             nextButtonProps: {
                 text: A.intl.string(A.t.MubYG8),
                 onClick: () => {
-                    (s(), (0, m.openUserSettings)(p.X.ACCOUNT_PANEL));
+                    (s(), (0, m.openUserSettings)(p.WebUserSettings.ACCOUNT_PANEL));
                 },
             },
         });
     let O = i.useCallback((t) => {
-        (U(null), z(t));
+        (K(null), z(t));
     }, []);
     return (0, a.jsx)(d.t, { transitionState: e, onClose: s, steps: L, currentStepKey: w, onStepChange: O });
 }

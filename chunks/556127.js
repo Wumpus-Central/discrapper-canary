@@ -7,16 +7,16 @@ var i,
     o = n(534514),
     T = n(95362),
     c = n(430690),
-    d = n(235986),
-    S = n(278941),
+    S = n(235986),
+    d = n(278941),
     u = n(665909),
     _ = n(858899),
     E = n(834730),
     A = n(43990),
     x = n(939249),
-    m = n(143133),
-    O = n(780964),
-    g = n(766075),
+    g = n(143133),
+    m = n(780964),
+    O = n(766075),
     b = n(975571),
     h = n(544231),
     j = n(110168),
@@ -35,7 +35,7 @@ let N = function (t) {
     let { onClose: e, channelId: n } = t,
         [i, r] = l.useState(!1),
         a = l.useCallback(() => {
-            ((0, g.openUserSettings)(O.X.DM_SAFETY_ALERTS_SETTING), e());
+            ((0, O.openUserSettings)(m.WebUserSettings.DM_SAFETY_ALERTS_SETTING), e());
         }, [e]),
         o = l.useCallback(() => {
             i ||
@@ -47,7 +47,7 @@ let N = function (t) {
                     .catch(() => {
                         (r(!1),
                             (0, _.P0)({
-                                text: y.intl.string((0, m.dU)(y.t.R0RpRX, F.default.cS8bw3)),
+                                text: y.intl.string((0, g.dU)(y.t.R0RpRX, F.default.cS8bw3)),
                                 variant: "critical",
                             }));
                     }));
@@ -82,8 +82,8 @@ var Y = n(855986),
     v = n(320448),
     f = n(192308),
     P = n(49229),
-    B = n(975807),
-    W = n(928658),
+    W = n(975807),
+    B = n(928658),
     M = n(426190),
     w = n(440121),
     D = n(994500),
@@ -96,18 +96,18 @@ var Y = n(855986),
         (i.SAFETY_TIPS = "SAFETY_TIPS"),
         (i.ABOUT_SAFETY_ALERTS = "ABOUT_SAFETY_ALERTS"),
         i),
-    X = n(514646);
-function Z(t) {
-    let { children: e } = t;
-    return (0, s.jsx)("div", { className: X.mH, children: e });
-}
+    Z = n(514646);
 function H(t) {
+    let { children: e } = t;
+    return (0, s.jsx)("div", { className: Z.mH, children: e });
+}
+function J(t) {
     let { title: e, subTitle: n, buttonText: i, variant: l = "secondary", onPress: r, disabled: a } = t;
     return (0, s.jsxs)("div", {
-        className: X.$l,
+        className: Z.$l,
         children: [
             (0, s.jsxs)("div", {
-                className: X.zk,
+                className: Z.zk,
                 children: [
                     (0, s.jsx)(E.E, { variant: "body-md/semibold", color: "text-strong", children: e }),
                     (0, s.jsx)(E.E, { variant: "body-xs/medium", color: "text-default", children: n }),
@@ -117,14 +117,14 @@ function H(t) {
         ],
     });
 }
-function J(t) {
+function X(t) {
     let { title: e, subTitle: n, onPress: i } = t;
     return (0, s.jsxs)(x.D, {
-        className: R()(X.$l, X.lx),
+        className: R()(Z.$l, Z.lx),
         onClick: i,
         children: [
             (0, s.jsxs)("div", {
-                className: X.zk,
+                className: Z.zk,
                 children: [
                     (0, s.jsx)(E.E, { variant: "body-md/semibold", color: "text-strong", children: e }),
                     null != n
@@ -140,8 +140,8 @@ let $ = function (t) {
     let { otherUserId: e, channelId: i, warningId: r, warningType: a, transitionToSlide: o } = t,
         T = (0, M.N)(),
         c = (0, M.z)(),
-        d = (0, K.W)(i),
-        _ = null != (0, S.e)(i),
+        S = (0, K.W)(i),
+        _ = null != (0, d.e)(i),
         E = (0, Y.bG)([D.A], () => D.A.isIgnored(e), [e]),
         A = (0, Y.bG)([D.A], () => D.A.isBlocked(e), [e]),
         x = l.useCallback(
@@ -150,17 +150,17 @@ let $ = function (t) {
             },
             [i, r, e, a, _],
         ),
-        m = l.useCallback(() => {
+        g = l.useCallback(() => {
             ((0, f.Oo)(G.V), x(u.Wm.USER_SAFETY_TOOLS_BLOCK_CONFIRM));
         }, [x]),
-        O = l.useCallback(() => {
+        m = l.useCallback(() => {
             (P.A.unblockUser(e, { location: G.Ht }, i, {
                 onSuccess: () => w.A.showUnblockSuccessToast(e, i),
                 onError: () => w.A.showFailedToast(),
             }),
                 x(u.Wm.USER_SAFETY_TOOLS_UNBLOCK));
         }, [e, i, x]),
-        g = l.useCallback(() => {
+        O = l.useCallback(() => {
             ((0, f.Oo)(G.V), x(u.Wm.USER_SAFETY_TOOLS_BLOCK_AND_REPORT_CONFIRM));
         }, [x]),
         b = l.useMemo(
@@ -185,15 +185,15 @@ let $ = function (t) {
                     variant: "primary",
                     onPress: () => {
                         A
-                            ? O()
+                            ? m()
                             : (0, f.mM)(async () => {
                                   let { default: t } = await n.e(784938).then(n.bind(n, 371185));
                                   return (n) => {
                                       let { transitionState: l, onClose: r } = n;
                                       return (0, s.jsx)(t, {
                                           transitionState: l,
-                                          onBlock: m,
-                                          onBlockAndReport: g,
+                                          onBlock: g,
+                                          onBlockAndReport: O,
                                           onCancel: () => {
                                               (r?.(), x(u.Wm.USER_SAFETY_TOOLS_BLOCK_CANCEL));
                                           },
@@ -211,11 +211,11 @@ let $ = function (t) {
                     subTitle: y.intl.string(y.t["0tydOa"]),
                     buttonText: y.intl.string(y.t.X27yhD),
                     onPress: () => {
-                        ((0, f.Oo)(G.V), (0, W.jJ)(d), x(u.Wm.USER_SAFETY_TOOLS_REPORT));
+                        ((0, f.Oo)(G.V), (0, B.jJ)(S), x(u.Wm.USER_SAFETY_TOOLS_REPORT));
                     },
                 },
             ],
-            [E, A, x, O, m, g, e, i, d],
+            [E, A, x, m, g, O, e, i, S],
         ),
         h = l.useMemo(() => {
             let t = {
@@ -223,7 +223,7 @@ let $ = function (t) {
                     subTitle: y.intl.string(y.t.iNcsrW),
                     buttonText: y.intl.string(y.t.rK4Gqv),
                     onPress: () => {
-                        ((0, B.A)(G.x7), x(u.Wm.USER_SAFETY_TOOLS_CTL));
+                        ((0, W.A)(G.x7), x(u.Wm.USER_SAFETY_TOOLS_CTL));
                     },
                 },
                 e = {
@@ -231,7 +231,7 @@ let $ = function (t) {
                     subTitle: y.intl.string(y.t.g5uwC5),
                     buttonText: y.intl.string(y.t.rK4Gqv),
                     onPress: () => {
-                        ((0, B.A)(G.jR), x(u.Wm.USER_SAFETY_TOOLS_NO_FILTR));
+                        ((0, W.A)(G.jR), x(u.Wm.USER_SAFETY_TOOLS_NO_FILTR));
                     },
                 },
                 n = {
@@ -239,7 +239,7 @@ let $ = function (t) {
                     subTitle: y.intl.string(y.t.S9O1ZZ),
                     buttonText: y.intl.string(y.t.rK4Gqv),
                     onPress: () => {
-                        ((0, B.A)(G.CL), x(u.Wm.USER_SAFETY_TOOLS_THROUGHLINE));
+                        ((0, W.A)(G.CL), x(u.Wm.USER_SAFETY_TOOLS_THROUGHLINE));
                     },
                 };
             return [
@@ -280,14 +280,14 @@ let $ = function (t) {
             case 0: {
                 let { type: e, title: n, subTitle: i, buttonText: l, onPress: r, disabled: a, variant: o } = t;
                 return (0, s.jsx)(
-                    H,
+                    J,
                     { type: e, title: n, subTitle: i, buttonText: l, variant: o, onPress: r, disabled: a },
                     n,
                 );
             }
             case 1: {
                 let { type: e, title: n, subTitle: i, onPress: l } = t;
-                return (0, s.jsx)(J, { type: e, title: n, subTitle: i, onPress: l }, n);
+                return (0, s.jsx)(X, { type: e, title: n, subTitle: i, onPress: l }, n);
             }
             default:
                 return (t.type, null);
@@ -295,9 +295,9 @@ let $ = function (t) {
     }
     return (0, s.jsxs)(p, {
         children: [
-            (0, s.jsx)(Z, { children: b.map((t) => C(t)) }),
-            (0, s.jsx)(Z, { children: h.map((t) => C(t)) }),
-            (0, s.jsx)(Z, { children: j.map((t) => C(t)) }),
+            (0, s.jsx)(H, { children: b.map((t) => C(t)) }),
+            (0, s.jsx)(H, { children: h.map((t) => C(t)) }),
+            (0, s.jsx)(H, { children: j.map((t) => C(t)) }),
         ],
     });
 };
@@ -309,9 +309,9 @@ let tt = function () {
 var te = n(102097);
 let tn = (t) => {
     let { onClose: e, channelId: n, warningId: i, warningType: _, otherUserId: E, transitionState: A } = t,
-        x = null != (0, S.e)(n),
-        [m, O] = l.useState(q.ACTIONS),
-        g = l.useCallback(
+        x = null != (0, d.e)(n),
+        [g, m] = l.useState(q.ACTIONS),
+        O = l.useCallback(
             (t) => {
                 (0, u._$)({ channelId: n, warningId: i, warningType: _, senderId: E, cta: t, isNudgeWarning: x });
             },
@@ -322,16 +322,16 @@ let tn = (t) => {
             return (0, s.jsx)(a.Q, { onClick: n, text: e, variant: "secondary", textVariant: "body-sm/normal" });
         }, []),
         h = l.useCallback(() => {
-            switch (m) {
+            switch (g) {
                 case q.SAFETY_TIPS:
                 case q.ABOUT_SAFETY_ALERTS:
-                    return (0, s.jsx)(b, { text: y.intl.string(y.t["13/7kX"]), onClick: () => O(q.ACTIONS) });
+                    return (0, s.jsx)(b, { text: y.intl.string(y.t["13/7kX"]), onClick: () => m(q.ACTIONS) });
                 default:
                     return null;
             }
-        }, [m, b]),
+        }, [g, b]),
         j = l.useCallback(() => {
-            switch (m) {
+            switch (g) {
                 case q.SAFETY_TIPS:
                     return y.intl.string(y.t.EtNxi6);
                 case q.ABOUT_SAFETY_ALERTS:
@@ -339,12 +339,12 @@ let tn = (t) => {
                 default:
                     return y.intl.string(y.t.MAhAp6);
             }
-        }, [m]),
+        }, [g]),
         C = l.useCallback(
             (t) => {
-                O(t);
+                m(t);
             },
-            [O],
+            [m],
         );
     return (0, s.jsxs)(r.EO, {
         "data-migration-pending": !0,
@@ -357,12 +357,12 @@ let tn = (t) => {
                 "data-migration-pending": !0,
                 separator: !1,
                 className: te.H,
-                justify: d.A.Justify.CENTER,
+                justify: S.A.Justify.CENTER,
                 children: (0, s.jsx)(o.D, { variant: "heading-xl/semibold", children: j() }),
             }),
             (0, s.jsx)(T.Ip, {
                 children: (0, s.jsxs)(c.t, {
-                    activeSlide: m,
+                    activeSlide: g,
                     width: 440,
                     children: [
                         (0, s.jsx)(c.q, {
@@ -380,7 +380,7 @@ let tn = (t) => {
                             children: (0, s.jsx)(N, {
                                 channelId: n,
                                 onClose: () => {
-                                    (e(), g(u.Wm.USER_SAFETY_TOOLS_ABOUT_SAFETY_ALERTS_DISMISS));
+                                    (e(), O(u.Wm.USER_SAFETY_TOOLS_ABOUT_SAFETY_ALERTS_DISMISS));
                                 },
                             }),
                         }),
@@ -390,12 +390,12 @@ let tn = (t) => {
             }),
             (0, s.jsxs)(r.jl, {
                 "data-migration-pending": !0,
-                justify: d.A.Justify.BETWEEN,
+                justify: S.A.Justify.BETWEEN,
                 children: [
                     (0, s.jsx)(b, {
                         text: y.intl.string(y.t.cpT0Cq),
                         onClick: () => {
-                            (e(), g(u.Wm.USER_SAFETY_TOOLS_DISMISS));
+                            (e(), O(u.Wm.USER_SAFETY_TOOLS_DISMISS));
                         },
                     }),
                     h(),

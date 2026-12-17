@@ -17,8 +17,8 @@ var i = n(477900),
     A = n(927578),
     y = n(822123),
     x = n(652215),
-    _ = n(682901),
-    C = n(146587),
+    C = n(682901),
+    _ = n(146587),
     j = n(506150);
 let S = "premiumRetentionEmojiPickerNotice",
     N = a.w.get(S);
@@ -44,9 +44,9 @@ n.d(
                 T = `${b.id}:${O.toISOString()}`;
             if (N === T) return null;
             let k =
-                A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_0
+                A.Ay.getPremiumType(b.planId) === C.PremiumTypes.TIER_0
                     ? g.k0.PREMIUM_TIER_0
-                    : A.Ay.getPremiumType(b.planId) === _.PremiumTypes.TIER_1
+                    : A.Ay.getPremiumType(b.planId) === C.PremiumTypes.TIER_1
                       ? g.k0.PREMIUM_TIER_1
                       : g.k0.PREMIUM_TIER_2;
             return (0, i.jsxs)(c.E, {
@@ -60,7 +60,7 @@ n.d(
                         children: [
                             (0, i.jsx)(c.E, {
                                 variant: "body-xs/normal",
-                                children: C.intl.format(C.t.bTMjiO, {
+                                children: _.intl.format(_.t.bTMjiO, {
                                     planName: A.Ay.getTierDisplayNameByPlanId(b.planId),
                                     endsAt: O.toDate(),
                                 }),
@@ -68,9 +68,9 @@ n.d(
                             (0, i.jsx)("div", {
                                 children: (0, i.jsx)(d.Anchor, {
                                     onClick: () => {
-                                        ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.X.NITRO_PANEL));
+                                        ((0, y.xf)(n), t(), (0, p.openUserSettings)(E.WebUserSettings.NITRO_PANEL));
                                     },
-                                    children: C.intl.string(C.t.W3aavh),
+                                    children: _.intl.string(_.t.W3aavh),
                                 }),
                             }),
                         ],

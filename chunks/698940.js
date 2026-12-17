@@ -64,7 +64,7 @@ function E(e) {
                                 text: k.intl.string(v.default.eJZ8MS),
                                 onClick: function () {
                                     ((0, A.Yy)({ noticeType: "member_coachmark", guildId: t }, "open_settings"),
-                                        (0, g.openUserSettings)(f.X.DATA_AND_PRIVACY_PANEL));
+                                        (0, g.openUserSettings)(f.WebUserSettings.DATA_AND_PRIVACY_PANEL));
                                 },
                             },
                         }),

@@ -7,9 +7,9 @@ var n = i(855986),
     o = i(780964),
     c = i(766075),
     p = i(419490),
-    u = i(415132),
-    d = i(226640),
-    g = i(753070),
+    g = i(415132),
+    u = i(226640),
+    d = i(753070),
     h = i(636107),
     b = i(146587);
 i.d(
@@ -20,9 +20,9 @@ i.d(
             let { onSelect: e } = t,
                 i = (0, n.bG)([p.Ay], () => p.Ay.getSettings().clipsQuality),
                 x = (0, n.bG)([p.Ay], () => p.Ay.getSettings().clipsLength),
-                f = (0, d.Qu)(),
-                m = (0, d.gF)(),
-                S = (0, d.Fz)();
+                S = (0, u.Qu)(),
+                f = (0, u.gF)(),
+                m = (0, u.Fz)();
             return (0, l.jsxs)(s.W, {
                 "data-menu-migrated": !0,
                 navId: "clips-context",
@@ -34,7 +34,7 @@ i.d(
                         id: "clips-length",
                         label: b.intl.string(b.t.OgfUio),
                         subtext: b.intl.formatToPlainString(b.t["bTFv/3"], { count: x / 1e3 }),
-                        children: f.map((t) => {
+                        children: S.map((t) => {
                             let { id: e, value: i, label: n } = t;
                             return (0, l.jsx)(
                                 r.iD,
@@ -43,7 +43,7 @@ i.d(
                                     group: "clips-length-options",
                                     label: n,
                                     checked: i === x,
-                                    action: () => (0, u.h$)(i),
+                                    action: () => (0, g.h$)(i),
                                 },
                                 e,
                             );
@@ -51,9 +51,9 @@ i.d(
                     }),
                     (0, l.jsx)(r.Dr, {
                         id: "clips-resolution",
-                        subtext: (0, g.zr)(i.resolution),
+                        subtext: (0, d.zr)(i.resolution),
                         label: b.intl.string(b.t.aFudZJ),
-                        children: m.map((t) => {
+                        children: f.map((t) => {
                             let { id: e, value: n, label: s } = t;
                             return (0, l.jsx)(
                                 r.iD,
@@ -64,7 +64,7 @@ i.d(
                                     checked: n === i.resolution,
                                     action: () => {
                                         let { clipsQuality: t } = p.Ay.getSettings();
-                                        (0, u.GS)({ ...t, resolution: n });
+                                        (0, g.GS)({ ...t, resolution: n });
                                     },
                                 },
                                 e,
@@ -75,7 +75,7 @@ i.d(
                         id: "clips-framerate",
                         subtext: b.intl.formatToPlainString(h.default.eztvbI, { fps: i.frameRate }),
                         label: b.intl.string(b.t["2wScL1"]),
-                        children: S.map((t) => {
+                        children: m.map((t) => {
                             let { id: e, value: n, label: s } = t;
                             return (0, l.jsx)(
                                 r.iD,
@@ -86,7 +86,7 @@ i.d(
                                     checked: n === i.frameRate,
                                     action: () => {
                                         let { clipsQuality: t } = p.Ay.getSettings();
-                                        (0, u.GS)({ ...t, frameRate: n });
+                                        (0, g.GS)({ ...t, frameRate: n });
                                     },
                                 },
                                 e,
@@ -97,7 +97,7 @@ i.d(
                         children: (0, l.jsx)(r.Dr, {
                             id: "clips-settings",
                             label: b.intl.string(b.t.J1hsY2),
-                            action: () => (0, c.openUserSettings)(o.X.CLIPS_PANEL),
+                            action: () => (0, c.openUserSettings)(o.WebUserSettings.CLIPS_PANEL),
                         }),
                     }),
                 ],

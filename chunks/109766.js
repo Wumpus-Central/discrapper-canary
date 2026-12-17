@@ -18,16 +18,16 @@ var l = i(477900),
     I = i(632656),
     j = i(424912),
     C = i(209322),
-    A = i(287809),
-    g = i(129230),
+    g = i(287809),
+    A = i(129230),
     f = i(426620),
     v = i(284009),
     L = i.n(v),
     D = i(646514),
     U = i(862482),
     O = i(111159),
-    G = i(534514),
-    b = i(86182),
+    b = i(534514),
+    G = i(86182),
     S = i(955437),
     y = i(201505),
     k = i(975571),
@@ -40,7 +40,7 @@ function W(e) {
         [t, n] = a.useState(null),
         [r, o] = a.useState(null),
         [d, m] = a.useState(!1),
-        u = (0, c.bG)([A.default], () => A.default.getCurrentUser()),
+        u = (0, c.bG)([g.default], () => g.default.getCurrentUser()),
         N = a.useRef(null);
     a.useEffect(() => {
         null != u && null != u.nsfwAllowed && s();
@@ -79,7 +79,7 @@ function W(e) {
                       className: w.wm,
                       color: D.A.unsafe_rawColors.BRAND_500.css,
                   }),
-                  (0, l.jsx)(G.D, {
+                  (0, l.jsx)(b.D, {
                       className: w.DD,
                       variant: "heading-xl/semibold",
                       children: P.intl.string(P.t.n7i7sv),
@@ -90,7 +90,7 @@ function W(e) {
                       variant: "body-md/normal",
                       children: P.intl.format(P.t.fa8kW1, { helpURL: k.A.getArticleURL(R.MVz.AGE_GATE) }),
                   }),
-                  (0, l.jsx)(b.w, {
+                  (0, l.jsx)(G.w, {
                       theme: R.NJ8.LIGHT,
                       children: (0, l.jsx)(y.A, {
                           required: !0,
@@ -132,13 +132,13 @@ function $(e) {
         className: J.kL,
         onClick: s,
         children: [
-            (0, l.jsx)(G.D, {
+            (0, l.jsx)(b.D, {
                 variant: "heading-xl/semibold",
                 color: "text-overlay-light",
                 className: J.DD,
                 children: P.intl.string(P.t.Deps41),
             }),
-            (0, l.jsx)(G.D, {
+            (0, l.jsx)(b.D, {
                 variant: "heading-lg/semibold",
                 color: "text-overlay-light",
                 className: o()(J.DD, J.VA),
@@ -196,9 +196,9 @@ function ea(e) {
         { onSlideChange: i, ...t } = e,
         { onClose: n } = t,
         [r, v] = a.useState(!1),
-        L = (0, c.bG)([A.default], () => A.default.getCurrentUser()),
+        L = (0, c.bG)([g.default], () => g.default.getCurrentUser()),
         D = null != L && null == L.nsfwAllowed,
-        [O, b] = a.useState(D ? X.i.AGE_GATE : X.i.CHOOSE_TEMPLATE),
+        [O, G] = a.useState(D ? X.i.AGE_GATE : X.i.CHOOSE_TEMPLATE),
         [S, y] = a.useState(null);
     a.useEffect(() => {
         i(r ? X.i.COMPLETE : O);
@@ -210,18 +210,18 @@ function ea(e) {
         er = a.useCallback(
             (e) => {
                 (H(e),
-                    b(X.i.CREATION_INTENT),
-                    g.default.track(R.HAw.GUILD_TEMPLATE_SELECTED, { template_name: e.label, template_code: e.code }));
+                    G(X.i.CREATION_INTENT),
+                    A.default.track(R.HAw.GUILD_TEMPLATE_SELECTED, { template_name: e.label, template_code: e.code }));
             },
-            [H, b],
+            [H, G],
         ),
         { content: eo, footer: ed } = (0, I.u)({
             hasFooter: !1,
             onBack: () => {
-                (H(null), b(X.i.CHOOSE_TEMPLATE));
+                (H(null), G(X.i.CHOOSE_TEMPLATE));
             },
             onCreationIntentChosen: (e) => {
-                (ee(e === en.IR.COMMUNITY), b(X.i.CUSTOMIZE_GUILD));
+                (ee(e === en.IR.COMMUNITY), G(X.i.CUSTOMIZE_GUILD));
             },
         }),
         { content: ec, footer: em } = (0, j.D)({
@@ -229,10 +229,10 @@ function ea(e) {
             titleClassName: el.RH,
             hasFooter: !1,
             onGuildCreated: (e) => {
-                (M(e), w?.id === et.v.CREATE ? b(X.i.CHANNEL_PROMPT) : v(!0));
+                (M(e), w?.id === et.v.CREATE ? G(X.i.CHANNEL_PROMPT) : v(!0));
             },
             onBack: () => {
-                b(X.i.CREATION_INTENT);
+                G(X.i.CREATION_INTENT);
             },
             isSlideReady: S === X.i.CUSTOMIZE_GUILD,
             isCommunity: J,
@@ -299,7 +299,7 @@ function ea(e) {
                             direction: p.A.Direction.VERTICAL,
                             separator: !1,
                             children: [
-                                (0, l.jsx)(G.D, {
+                                (0, l.jsx)(b.D, {
                                     variant: "heading-xl/semibold",
                                     color: "text-strong",
                                     className: Y.DD,
@@ -337,7 +337,7 @@ function ea(e) {
                                     className: Y.LR,
                                     children: P.intl.format(P.t["8F/who"], {
                                         onClick: function () {
-                                            (t(), (0, Z.openUserSettings)(V.X.CONNECTIONS_CATEGORY));
+                                            (t(), (0, Z.openUserSettings)(V.WebUserSettings.CONNECTIONS_CATEGORY));
                                         },
                                     }),
                                 }),
@@ -366,7 +366,7 @@ function ea(e) {
                 }),
             };
         })({
-            onBack: () => b(X.i.CHOOSE_TEMPLATE),
+            onBack: () => G(X.i.CHOOSE_TEMPLATE),
             onComplete: () => {
                 n();
             },
@@ -429,7 +429,7 @@ function ea(e) {
                                                 className: el.kL,
                                                 children: (0, l.jsx)(W, {
                                                     onComplete: () => {
-                                                        ea ? n() : b(X.i.CHOOSE_TEMPLATE);
+                                                        ea ? n() : G(X.i.CHOOSE_TEMPLATE);
                                                     },
                                                     onClose: n,
                                                 }),
@@ -486,7 +486,7 @@ function ea(e) {
                                       children: (0, l.jsx)(E.Anchor, {
                                           className: el.D3,
                                           onClick: () => {
-                                              b(X.i.JOIN_GUILD);
+                                              G(X.i.JOIN_GUILD);
                                           },
                                           children: (0, l.jsxs)(h.E, {
                                               variant: "body-sm/medium",

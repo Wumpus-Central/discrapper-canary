@@ -5,8 +5,8 @@ var l = i(855986),
     a = i(617020),
     r = i(683071),
     c = i(793574),
-    u = i(688810),
-    s = i(590180),
+    s = i(688810),
+    u = i(590180),
     p = i(450047),
     d = i(61750),
     g = i(780964),
@@ -26,50 +26,50 @@ i.d(
             let n,
                 {
                     transitionState: i,
-                    onClose: v,
-                    recipients: b,
+                    onClose: b,
+                    recipients: v,
                     failedRecipients: w,
-                    rewardSkuIds: I,
-                    canShowGiftingBadgePostPurchase: O,
-                    openGiftingBadgePostPurchaseModal: S,
+                    rewardSkuIds: S,
+                    canShowGiftingBadgePostPurchase: I,
+                    openGiftingBadgePostPurchaseModal: O,
                 } = t,
-                { analyticsLocations: _ } = (0, u.Ay)(c.A.PREMIUM_GIFT_SUCCESS_MODAL),
+                { analyticsLocations: _ } = (0, s.Ay)(c.A.PREMIUM_GIFT_SUCCESS_MODAL),
                 { openGiftModal: x } = (0, m.$)({
                     giftRecipient: void 0,
                     analyticsLocations: _,
                     analyticsObject: { object: y.ZSU.BUTTON_CTA, objectType: y.btD.GIFT },
                     location: "bulk-gift-success-modal",
                 }),
-                E = (0, p.D)(I),
-                [P, ...j] = (0, l.yK)([s.A], () => I.map((t) => s.A.getProduct(t)).filter((t) => null != t)),
-                G = b[0],
-                N = w.length > 0;
-            return null != G || N
+                E = (0, p.D)(S),
+                [P, ...U] = (0, l.yK)([u.A], () => S.map((t) => u.A.getProduct(t)).filter((t) => null != t)),
+                j = v[0],
+                G = w.length > 0;
+            return null != j || G
                 ? ((n =
-                      I.length > 0
+                      S.length > 0
                           ? {
                                 variant: "primary",
                                 text: T.intl.string(k.default.wTKEyX),
                                 loading: E,
                                 onClick: function () {
                                     null != P &&
-                                        (v(),
+                                        (b(),
                                         (0, d.A)({
                                             product: P,
-                                            remainingProducts: j,
+                                            remainingProducts: U,
                                             shouldShowPromotionalExperience: !0,
                                             analyticsLocations: _,
                                             purchaseType: C.gs.PROMOTIONAL,
-                                            onCloseCallback: O ? S : void 0,
+                                            onCloseCallback: I ? O : void 0,
                                         }));
                                 },
                             }
-                          : O
+                          : I
                             ? {
                                   variant: "primary",
                                   text: T.intl.string(k.default.wTKEyX),
                                   onClick: function () {
-                                      (v(), S());
+                                      (b(), O());
                                   },
                               }
                             : {
@@ -77,30 +77,33 @@ i.d(
                                   text: T.intl.string(k.default.Gr02vu),
                                   icon: o.GiftIcon,
                                   onClick: function () {
-                                      (v(), x());
+                                      (b(), x());
                                   },
                               }),
                   (0, e.jsx)(a.k, {
                       transitionState: i,
-                      onClose: v,
+                      onClose: b,
                       gradientColor: "nitro-pink",
                       graphic: { type: "image", src: A.A, aspectRatio: "16/9" },
                       title: T.intl.string(k.default.owluOg),
                       subtitle:
-                          null != G
+                          null != j
                               ? T.intl.format(k.default.wiBqTu, {
-                                    recipientName: h.Ay.getName(G),
-                                    otherCount: b.length - 1,
+                                    recipientName: h.Ay.getName(j),
+                                    otherCount: v.length - 1,
                                 })
                               : void 0,
                       actions: [n],
                       children:
-                          N &&
+                          G &&
                           (0, e.jsx)(r.w, {
                               type: "warning",
                               message: T.intl.format(k.default.p0mYoH, {
                                   onInventoryClick: function () {
-                                      (v(), (0, f.openUserSettings)(g.X.GIFT_PANEL, { analyticsLocations: _ }));
+                                      (b(),
+                                          (0, f.openUserSettings)(g.WebUserSettings.GIFT_PANEL, {
+                                              analyticsLocations: _,
+                                          }));
                                   },
                               }),
                               role: "alert",

@@ -14,8 +14,8 @@ var l = t(477900),
     x = t(612324),
     h = t(70283),
     p = t(834730),
-    A = t(559106),
-    b = t(307301),
+    b = t(559106),
+    A = t(307301),
     v = t(192308),
     y = t(28863),
     j = t(140735),
@@ -151,7 +151,7 @@ function ei(e) {
                     "aria-hidden": !0,
                     children: (0, l.jsx)(G.EyeSlashIcon, { size: "refresh_sm", color: "currentColor" }),
                 }),
-            (0, l.jsx)(A.vN, {
+            (0, l.jsx)(b.vN, {
                 children: (0, l.jsx)("button", {
                     ref: o,
                     type: "button",
@@ -207,7 +207,7 @@ function eo(e) {
     a.useEffect(() => {
         x({ action: "VIEW_BADGE_CUSTOMIZATION", analyticsLocations: g, hasUnreadIndicator: t });
     }, []);
-    let { fixedBadges: h, reorderableBadges: A, hiddenBadges: b } = (0, en.A)(),
+    let { fixedBadges: h, reorderableBadges: b, hiddenBadges: A } = (0, en.A)(),
         v = (0, K.A)(),
         y = (0, k.VU)(),
         j =
@@ -215,7 +215,7 @@ function eo(e) {
                 let n = e.getItem();
                 return e.isDragging() && n?.itemType === ea;
             }) && !y,
-        N = a.useMemo(() => A.map((e) => e.badge_id), [A]),
+        N = a.useMemo(() => b.map((e) => e.badge_id), [b]),
         I = a.useRef(new Map());
     function _(e) {
         return (n) => {
@@ -225,7 +225,7 @@ function eo(e) {
     function C(e) {
         requestAnimationFrame(() => I.current.get(e)?.focus());
     }
-    let E = h.length + A.length + b.length,
+    let E = h.length + b.length + A.length,
         S = (0, i.bG)([s.Ay, c.default], () => {
             let e = c.default.getCurrentUser()?.id;
             return null != e && s.Ay.hasCatalogFor(e);
@@ -313,7 +313,7 @@ function eo(e) {
                                         e.badge_id,
                                     ),
                                 ),
-                                A.map((e, n) =>
+                                b.map((e, n) =>
                                     v
                                         ? (0, l.jsx)(
                                               er,
@@ -340,12 +340,12 @@ function eo(e) {
                                               e.badge_id,
                                           ),
                                 ),
-                                b.map((e, n) =>
+                                A.map((e, n) =>
                                     (0, l.jsx)(
                                         ei,
                                         {
                                             badge: e,
-                                            index: h.length + A.length + n,
+                                            index: h.length + b.length + n,
                                             onClose: W,
                                             onAction: C,
                                             controlRef: _(e.badge_id),
@@ -392,16 +392,16 @@ function eh(e) {
 function ep(e) {
     return null == e || !s.Ay.isCatalogStaleFor(e) || s.Ay.hasCatalogFetchErrorFor(e);
 }
-function eA(e) {
+function eb(e) {
     let n,
         t,
         r,
         { children: d, legacyBadgeId: u, userId: m, fallbackTitle: g, fallbackIconSrc: f, shouldShow: x } = e,
         p = (0, D.w0)(u),
-        A = (0, i.bG)([s.Ay], () => (null != p && null != m ? s.Ay.getBadgeById(p, m) : void 0), [p, m]),
-        b = (0, i.bG)([eu.Ay], () => eu.Ay.useReducedMotion),
+        b = (0, i.bG)([s.Ay], () => (null != p && null != m ? s.Ay.getBadgeById(p, m) : void 0), [p, m]),
+        A = (0, i.bG)([eu.Ay], () => eu.Ay.useReducedMotion),
         v = (0, i.bG)([c.default], () => c.default.getCurrentUser()?.id),
-        y = null != m && m === v && A?.has_updates === !0,
+        y = null != m && m === v && b?.has_updates === !0,
         j = (0, P.e)({ location: "BadgeMiniTooltip", hasUnread: y }),
         [N, I] = a.useState(null),
         [_, C] = a.useState(0),
@@ -412,13 +412,13 @@ function eA(e) {
         }, [N]),
         [U, w] = a.useState(!1),
         k = (0, i.bG)([s.Ay], () => U && ep(m), [U, m]),
-        G = j && y && null != A && eh(A) !== E,
+        G = j && y && null != b && eh(b) !== E,
         M = a.useCallback(
             (e) => {
                 let n = e && G;
-                (I(n ? A : null), O(null), n && C((e) => e + 1));
+                (I(n ? b : null), O(null), n && C((e) => e + 1));
             },
-            [A, G],
+            [b, G],
         ),
         $ = a.useCallback(() => {
             let e = !1 !== x,
@@ -426,7 +426,7 @@ function eA(e) {
             (M(e && n), w(e && !n), null != m && s.Ay.isCatalogStaleFor(m) && (0, B.RS)(m));
         }, [x, M, m]);
     k && (w(!1), M(!0));
-    let L = N ?? A,
+    let L = N ?? b,
         H = L?.badge_id === h.$.PREMIUM_TENURE,
         V = p === h.$.LEGACY_USERNAME,
         F = p === h.$.ORB_VOID,
@@ -451,10 +451,10 @@ function eA(e) {
           : null != z
             ? ((n = W), (t = z), (r = `${W} ${z}`))
             : ((t = W), (r = W));
-    let X = b ? void 0 : L?.complex_icon_animated_url,
+    let X = A ? void 0 : L?.complex_icon_animated_url,
         Z = X ?? L?.complex_icon_static_url ?? L?.simple_icon_url ?? f,
         Q = null != X && Z === X;
-    if (V) return (0, l.jsx)(eb, { userId: m, title: t, badgeImage: Z, shouldShow: x, children: d });
+    if (V) return (0, l.jsx)(eA, { userId: m, title: t, badgeImage: Z, shouldShow: x, children: d });
     let J = N?.previous_acked_tier,
         ee =
             null != N
@@ -500,7 +500,7 @@ function eA(e) {
         children: d,
     });
 }
-function eb(e) {
+function eA(e) {
     let { children: n, userId: t, title: a, badgeImage: r, shouldShow: s } = e,
         o = (0, i.bG)(
             [em.A, eg.A],
@@ -623,7 +623,7 @@ function eG(e) {
         children: [
             es && (0, l.jsx)("span", { className: ek.Zm, "aria-hidden": !0 }),
             el &&
-                (0, l.jsx)(A.vN, {
+                (0, l.jsx)(b.vN, {
                     children: (0, l.jsxs)("button", {
                         ref: F,
                         type: "button",
@@ -635,7 +635,7 @@ function eG(e) {
                             (e.stopPropagation(), eg(!em));
                         },
                         children: [
-                            (0, l.jsx)(b.PlusSmallIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
+                            (0, l.jsx)(A.PlusSmallIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
                             (0, l.jsx)(p.E, {
                                 tag: "span",
                                 variant: "body-sm/normal",
@@ -684,7 +684,7 @@ function eG(e) {
                             if ((0, D.w0)(e.id) === h.$.GIFTING) {
                                 (l.preventDefault(),
                                     g?.(),
-                                    (0, e_.openUserSettings)(eI.X.GIFT_PANEL, { analyticsLocations: K }));
+                                    (0, e_.openUserSettings)(eI.WebUserSettings.GIFT_PANEL, { analyticsLocations: K }));
                                 return;
                             }
                             if (t) {
@@ -745,7 +745,7 @@ function eG(e) {
                         style: { filter: w && null != a ? `drop-shadow(0 0 5px ${a.glowColor})` : void 0 },
                     };
                 return (0, l.jsx)(
-                    eA,
+                    eb,
                     {
                         shouldShow: !em,
                         legacyBadgeId: e.id,
@@ -760,7 +760,7 @@ function eG(e) {
             r > 0 &&
                 (et
                     ? (0, l.jsxs)("span", { className: ek.$O, children: [(0, l.jsx)(j.A, { children: n }), ex] })
-                    : (0, l.jsx)(A.vN, {
+                    : (0, l.jsx)(b.vN, {
                           children: (0, l.jsx)("button", {
                               type: "button",
                               className: f()(ek.$O, ek.lv),
@@ -783,7 +783,7 @@ function eG(e) {
                     asContainer: !0,
                     ariaHidden: !0,
                     anchorRef: F,
-                    children: (0, l.jsx)(A.vN, {
+                    children: (0, l.jsx)(b.vN, {
                         children: (0, l.jsx)("button", {
                             ref: F,
                             type: "button",
@@ -843,8 +843,8 @@ function eL(e) {
             showPendingBadgeEdits: x = !1,
             onClose: h,
             shouldGlowTenureBadge: p,
-            shouldHideUnreadDot: A,
-            popoutAnchorRef: b,
+            shouldHideUnreadDot: b,
+            popoutAnchorRef: A,
             containerRef: v,
         } = e,
         y = t?.userId,
@@ -874,9 +874,9 @@ function eL(e) {
                         displayProfile: t,
                         onClose: h,
                         shouldGlowTenureBadge: p,
-                        shouldHideUnreadDot: A,
+                        shouldHideUnreadDot: b,
                         isTargetUserBot: j,
-                        popoutAnchorRef: b,
+                        popoutAnchorRef: A,
                         containerRef: 0 === n ? v : void 0,
                     },
                     n,

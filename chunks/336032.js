@@ -383,7 +383,8 @@ var ex = n(107766),
 function ev(e) {
     let { channelId: t } = e,
         n = r.useCallback(() => {
-            ((0, ex.nk)() || (0, eE.openUserSettings)(eI.X.FAMILY_CENTER_PANEL), (0, ep.UT)(ep.Im.CONNECT_TO_TEEN, t));
+            ((0, ex.nk)() || (0, eE.openUserSettings)(eI.WebUserSettings.FAMILY_CENTER_PANEL),
+                (0, ep.UT)(ep.Im.CONNECT_TO_TEEN, t));
         }, [t]);
     return (0, s.jsx)(eh.$, { variant: "primary", text: z.intl.string(z.t.n8a49k), onClick: n });
 }
@@ -5692,7 +5693,7 @@ class db extends r.PureComponent {
         return this.props.resolveErrorCode === es.t02.INVALID_GIFT_REDEMPTION_CLIENT_UPDATE_REQUIRED;
     }
     handleViewInventory() {
-        (0, eE.openUserSettings)(eI.X.GIFT_PANEL);
+        (0, eE.openUserSettings)(eI.WebUserSettings.GIFT_PANEL);
     }
     renderTitle = () => (this.props.isSelfGift ? z.intl.string(z.t.mT9B49) : z.intl.string(z.t.Vo5yHw));
     renderActions = () => {
@@ -5742,7 +5743,7 @@ class dT extends r.Component {
                 : (0, rm.pX)(es.BVt.APPLICATION_LIBRARY, { state: { applicationId: null != t ? t.id : void 0 } }));
     };
     handleVerificationClick = (e) => {
-        (e.stopPropagation(), e.preventDefault(), (0, eE.openUserSettings)(eI.X.ACCOUNT_PANEL));
+        (e.stopPropagation(), e.preventDefault(), (0, eE.openUserSettings)(eI.WebUserSettings.ACCOUNT_PANEL));
     };
     handleAccept = (e) => {
         let { channelId: t, code: n, content: i, type: l, giftInfo: s } = this.props;
@@ -5783,7 +5784,9 @@ class dT extends r.Component {
                   isStorefront: !1,
                   analyticsLocations: [f.A.GIFT_CODE_EMBED],
               }))
-            : null != t && t.isSubscription && (e.preventDefault(), (0, eE.openUserSettings)(eI.X.NITRO_PANEL));
+            : null != t &&
+              t.isSubscription &&
+              (e.preventDefault(), (0, eE.openUserSettings)(eI.WebUserSettings.NITRO_PANEL));
     };
     handleClaimPromotion = (e) => {
         (e.stopPropagation(), e.preventDefault());

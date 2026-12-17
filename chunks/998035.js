@@ -179,7 +179,9 @@ function ei(e) {
                         message: en.intl.format(el.default.ZvgWUV, {
                             giftCount: i,
                             onInventoryClick: function () {
-                                (f(), (0, _.bz)(), (0, $.openUserSettings)(J.X.GIFT_PANEL, { analyticsLocations: R }));
+                                (f(),
+                                    (0, _.bz)(),
+                                    (0, $.openUserSettings)(J.WebUserSettings.GIFT_PANEL, { analyticsLocations: R }));
                             },
                         }),
                         role: "none",

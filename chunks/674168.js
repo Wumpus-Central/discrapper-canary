@@ -87,7 +87,7 @@ let b = r.memo(function (e) {
                     ? (0, i.jsx)(g.$, {
                           size: "sm",
                           onClick: function () {
-                              ((0, f.openUserSettings)(m.X.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
+                              ((0, f.openUserSettings)(m.WebUserSettings.SOUNDBOARD_CATEGORY), n?.(), r?.(O.i.PRIMARY));
                           },
                           text: v.intl.string(v.t.RzWDqY),
                       })

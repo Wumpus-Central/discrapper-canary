@@ -11,11 +11,11 @@ e.d(
                 (function (t) {
                     switch (t) {
                         case a.J.MY_GAMES:
-                            return l.X.REGISTERED_GAMES_PANEL;
+                            return l.WebUserSettings.REGISTERED_GAMES_PANEL;
                         case a.J.OVERLAY:
-                            return l.X.OVERLAY_PANEL;
+                            return l.WebUserSettings.OVERLAY_PANEL;
                         case a.J.ACTIVITY_PRIVACY:
-                            return l.X.ACTIVITY_PRIVACY_PANEL;
+                            return l.WebUserSettings.ACTIVITY_PRIVACY_PANEL;
                     }
                 })(t),
                 n,

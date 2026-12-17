@@ -309,7 +309,7 @@ function x(e, t) {
         (function () {
             {
                 let { openUserSettings: e } = n(766075);
-                e(E.X.CONNECTIONS_CATEGORY);
+                e(E.WebUserSettings.CONNECTIONS_CATEGORY);
             }
         })());
 }

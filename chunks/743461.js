@@ -4,8 +4,8 @@ var e = i(477900),
     I = i(192308),
     r = i(975807),
     l = i(478835),
-    o = i(171576),
-    s = i(36149),
+    s = i(171576),
+    o = i(36149),
     a = i(945276),
     A = i(780964),
     C = i(766075),
@@ -22,10 +22,10 @@ i.d(
         default: function (t) {
             let { channelId: n, messageId: T, transitionState: d, onClose: k } = t,
                 N = (0, a.A)(),
-                D = (0, s.yM)(),
-                S = (0, L._R)(),
+                S = (0, o.yM)(),
+                D = (0, L._R)(),
                 O = (0, R.ek)(n, T),
-                f = E.useMemo(() => D && S, [D, S]),
+                f = E.useMemo(() => S && D, [S, D]),
                 P = E.useCallback(
                     (t) => {
                         (0, L.hv)({ action: t, channelId: n, messageId: T });
@@ -52,7 +52,7 @@ i.d(
                     (0, L.hv)({ action: L.rY.EXPLICIT_MEDIA_LEARN_MORE_VIEWED, channelId: n, messageId: T });
                 }, [n, T]),
                 (0, e.jsx)(_.a, {
-                    title: S ? g.intl.string(g.t["2t3DCx"]) : g.intl.string(g.t.sGW77l),
+                    title: D ? g.intl.string(g.t["2t3DCx"]) : g.intl.string(g.t.sGW77l),
                     subtitle: f
                         ? g.intl.format(g.t["24JQP1"], {
                               handleOnTeenAgeGroupHook: function () {
@@ -60,7 +60,7 @@ i.d(
                                       l.A.openUrl(c.A.getArticleURL(g.intl.string(u.default.agiNYw))));
                               },
                           })
-                        : S
+                        : D
                           ? g.intl.string(g.t["3y2fov"])
                           : !0 === N
                             ? g.intl.format(g.t.kIEcIY, { handleOnHelpCenterHook: h })
@@ -68,21 +68,21 @@ i.d(
                     actions: [
                         f
                             ? { text: g.intl.string(g.t.bmbHPA), onClick: Y, variant: "secondary" }
-                            : S
+                            : D
                               ? { text: g.intl.string(g.t.hvVgAZ), onClick: h, variant: "secondary" }
                               : O
                                 ? { text: g.intl.string(g.t.GMeoVu), onClick: V, variant: "secondary" }
                                 : { text: g.intl.string(g.t.bmbHPA), onClick: Y, variant: "secondary" },
                         f
                             ? { text: g.intl.string(g.t.hvVgAZ), onClick: h }
-                            : S
+                            : D
                               ? {
                                     text: g.intl.string(g.t.DVywUB),
                                     onClick: function () {
                                         (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_AGE_VERIFY_REVERIFY),
                                             k(),
                                             l.A.showAgeVerificationGetStartedModal({
-                                                entryPoint: o.q1.SENSITIVE_MEDIA_LEARN_MORE,
+                                                entryPoint: s.q1.SENSITIVE_MEDIA_LEARN_MORE,
                                             }));
                                     },
                                 }
@@ -91,7 +91,7 @@ i.d(
                                       text: g.intl.string(g.t["9D+zGX"]),
                                       onClick: function () {
                                           (P(L.rY.EXPLICIT_MEDIA_LEARN_MORE_CLICK_SETTINGS),
-                                              (0, C.openUserSettings)(A.X.CONTENT_FILTERS_SETTING),
+                                              (0, C.openUserSettings)(A.WebUserSettings.CONTENT_FILTERS_SETTING),
                                               k());
                                       },
                                   }

@@ -5,7 +5,7 @@ var e = u(143133),
     c = u(146587),
     f = u(478566),
     l = u(290782);
-let A = (0, r.zD)(o.X.ACTIVITY_PRIVACY_SETTING, {
+let A = (0, r.zD)(o.WebUserSettings.ACTIVITY_PRIVACY_SETTING, {
     useTitle: () => c.intl.string((0, e.dU)(f.default.WhdCGP, l.default["UnjCH+"])),
     useSubtitle: () => c.intl.string(f.default.UQ9RHJ),
     useValue: i.tz.useSetting,

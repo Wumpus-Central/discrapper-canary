@@ -13,7 +13,7 @@ function u(e) {
         l = s.nz.useConfig({ location: "super_react_upsell" }),
         u = d.intl.format(d.t["JmbS+T"], {
             onClick: function () {
-                ((0, r.openUserSettings)(a.X.NITRO_PANEL), t());
+                ((0, r.openUserSettings)(a.WebUserSettings.NITRO_PANEL), t());
             },
         });
     return (0, i.jsx)(c.A, {

@@ -18,7 +18,10 @@ n.d(
                 id: "voice-settings",
                 label: c.intl.string(c.t.NiTd0e),
                 action: () => {
-                    ((0, u.openUserSettings)(o.X.VOICE_CATEGORY, { analyticsLocations: t, appContext: e }),
+                    ((0, u.openUserSettings)(o.WebUserSettings.VOICE_CATEGORY, {
+                        analyticsLocations: t,
+                        appContext: e,
+                    }),
                         (0, a.A)(e, e === d.BRT.POPOUT));
                 },
                 icon: l.SettingsIcon,

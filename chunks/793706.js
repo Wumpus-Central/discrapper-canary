@@ -13,8 +13,8 @@ var l = n(477900),
     g = n(123292),
     A = n(475825),
     E = n(192308),
-    x = n(821609),
-    S = n(849516),
+    S = n(821609),
+    x = n(849516),
     f = n(761508),
     j = n(944791),
     p = n(456412),
@@ -63,9 +63,9 @@ function B(e) {
         E = s.useCallback(() => {
             (0, h.P0)({ text: F.intl.string(F.t.pIQ3h4), variant: "critical" });
         }, []),
-        { markAsNotSpam: x } = (0, z.t)({ onAcceptSuccess: A, onError: E });
+        { markAsNotSpam: S } = (0, z.t)({ onAcceptSuccess: A, onError: E });
     if (null == t || !t.isDM()) return null;
-    let S = [
+    let x = [
         (0, l.jsx)(
             R.Ay.Icon,
             { icon: _.XSmallIcon, tooltip: F.intl.string(F.t.cpT0Cq), onClick: () => O.A.closeChannelSidebar(n) },
@@ -75,7 +75,7 @@ function B(e) {
     return (0, l.jsxs)(l.Fragment, {
         children: [
             (0, l.jsx)(R.Ay, {
-                toolbar: S,
+                toolbar: x,
                 "aria-label": F.intl.string(F.t.BIYAqa),
                 children: (0, M.zF)({ channel: t, channelName: i, inSidebar: !0 }),
             }),
@@ -88,7 +88,7 @@ function B(e) {
                             className: L.$,
                             children: (0, l.jsx)(I.$, {
                                 size: "sm",
-                                onClick: () => x(t, g),
+                                onClick: () => S(t, g),
                                 text: F.intl.string(F.t.koqL3Z),
                             }),
                         }),
@@ -128,9 +128,9 @@ function em() {
 var eg = n(467840),
     eA = n(957283),
     eE = n(411976),
-    ex = n(661191);
-function eS(e) {
-    return e.sort((e, t) => ex.default.compare(e.lastMessageId, t.lastMessageId)).reverse();
+    eS = n(661191);
+function ex(e) {
+    return e.sort((e, t) => eS.default.compare(e.lastMessageId, t.lastMessageId)).reverse();
 }
 var ef = n(790499);
 let ej = s.createContext(!1);
@@ -172,9 +172,9 @@ let ek = function (e) {
             className: g,
         } = e,
         [A, E] = s.useState(!1),
-        [x, S] = s.useState(!1);
+        [S, x] = s.useState(!1);
     function f() {
-        (E(!0), !u || h || x || m?.());
+        (E(!0), !u || h || S || m?.());
     }
     function j() {
         E(!1);
@@ -185,10 +185,10 @@ let ek = function (e) {
             (0, l.jsx)(eT.vN, {
                 offset: { left: -8, right: -8 },
                 children: (0, l.jsx)(eM.A.div, {
-                    className: a()(ey.Cf, g, { [ey.vu]: h || x, [ey.CJ]: 0 === t }),
+                    className: a()(ey.Cf, g, { [ey.vu]: h || S, [ey.CJ]: 0 === t }),
                     onContextMenu: (e) => {
                         null != c &&
-                            (S(!0),
+                            (x(!0),
                             (0, eG.L3)(
                                 e,
                                 async () => {
@@ -208,7 +208,7 @@ let ek = function (e) {
                                 },
                                 {
                                     onClose: () => {
-                                        S(!1);
+                                        x(!1);
                                     },
                                 },
                             ));
@@ -218,7 +218,7 @@ let ek = function (e) {
                     onClick: d ?? void 0,
                     style: { LIST_ROW_HEIGHT: 73, opacity: 1 },
                     ...e,
-                    children: i(A || h || x),
+                    children: i(A || h || S),
                 }),
             }),
     });
@@ -373,9 +373,9 @@ function tl(e) {
             (n = (function (e) {
                 let { lastMessageId: t, message: n, loaded: l } = e;
                 return l && null != n
-                    ? ex.default.extractTimestamp(n.id)
+                    ? eS.default.extractTimestamp(n.id)
                     : null != t
-                      ? ex.default.extractTimestamp(t)
+                      ? eS.default.extractTimestamp(t)
                       : null;
             })({ lastMessageId: (0, o.bG)([eB.Ay], () => eB.Ay.lastMessageId(s.id)), ...t }))
                 ? ""
@@ -451,11 +451,11 @@ function ti(e) {
             rejectMessageRequest: g,
             isAcceptLoading: A,
             isRejectLoading: E,
-            isUserProfileLoading: x,
-            isOptimisticAccepted: S,
+            isUserProfileLoading: S,
+            isOptimisticAccepted: x,
             isOptimisticRejected: f,
         } = (0, z.t)({ user: n, onAcceptSuccess: u, onRejectSuccess: d, onError: o }),
-        j = A || E || x || S || f;
+        j = A || E || S || x || f;
     return (0, l.jsxs)("div", {
         className: ts.kL,
         children: [
@@ -489,7 +489,7 @@ function ti(e) {
                                 (e.stopPropagation(), m(i.id));
                             },
                             disabled: j,
-                            loading: A || x || S,
+                            loading: A || S || x,
                         }),
                     }),
                 ],
@@ -563,8 +563,8 @@ function tu(e) {
             isUserProfileLoading: A,
             isOptimisticAccepted: E,
         } = (0, z.t)({ user: n, onAcceptSuccess: u, onRejectSuccess: d, onError: o }),
-        x = g || A,
-        S = x || E;
+        S = g || A,
+        x = S || E;
     return (0, l.jsxs)("div", {
         className: td.kL,
         children: [
@@ -580,8 +580,8 @@ function tu(e) {
                         onClick: function (e) {
                             (m(i.id), e.stopPropagation());
                         },
-                        disabled: S,
-                        loading: x,
+                        disabled: x,
+                        loading: S,
                     }),
                     (0, l.jsx)(to, { channel: i }),
                 ],
@@ -624,7 +624,7 @@ function tg() {
                 [ea.A, G.A],
                 () => {
                     let e = ea.A.getMutablePrivateChannels();
-                    return eS(
+                    return ex(
                         Array.from(G.A.getSpamChannelIds())
                             .map((t) => e[t])
                             .filter((e) => null != e),
@@ -649,8 +649,8 @@ function tg() {
             s.useMemo(() => t.map((e) => ({ channel: e, user: n[e.id] })), [t, n])),
         u = (0, ef.I)(),
         E = (0, Q.r)(),
-        x = em(),
-        S = (0, v.A)("message-requests-spam-list"),
+        S = em(),
+        x = (0, v.A)("message-requests-spam-list"),
         { channelId: f } = (0, eA.N)(),
         j = s.useCallback(() => {
             (0, h.P0)({ text: F.intl.string(F.t["EDYbS+"]), variant: "critical" });
@@ -691,7 +691,7 @@ function tg() {
                         className: tm.Gf,
                         children: [
                             F.intl.format(F.t.C79Edh, { count: u }),
-                            x && u > 0
+                            S && u > 0
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsx)(m.E, {
@@ -714,12 +714,12 @@ function tg() {
                     },
                     "message-requests-spam-title",
                 ),
-            [u, C, x],
+            [u, C, S],
         );
     return 0 === d.length
         ? (0, l.jsx)(eN, { section: ev.zz.SPAM })
         : (0, l.jsx)(r.hD, {
-              navigator: S,
+              navigator: x,
               children: (0, l.jsx)(r.PR, {
                   children: (e) => {
                       let { ref: t, role: n, ...s } = e;
@@ -751,8 +751,8 @@ function tg() {
 }
 var tA = n(49999),
     tE = n(771338),
-    tx = n(999900);
-function tS() {
+    tS = n(999900);
+function tx() {
     let e,
         t,
         n,
@@ -764,7 +764,7 @@ function tS() {
                 [ea.A, T.A],
                 () => {
                     let e = ea.A.getMutablePrivateChannels();
-                    return eS(
+                    return ex(
                         Array.from(T.A.getMessageRequestChannelIds())
                             .map((t) => e[t])
                             .filter((e) => null != e),
@@ -788,8 +788,8 @@ function tS() {
             )),
             s.useMemo(() => t.map((e) => ({ channel: e, user: n[e.id] })), [t, n])),
         E = (0, Q.k)(),
-        x = em(),
-        S = U(),
+        S = em(),
+        x = U(),
         f = s.useCallback(() => {
             (0, h.P0)({ text: F.intl.string(F.t["EDYbS+"]), variant: "critical" });
         }, []),
@@ -814,12 +814,12 @@ function tS() {
                         channel: n.channel,
                         user: n.user,
                         hasSingleMessageRequest: E,
-                        isRestricted: S,
+                        isRestricted: x,
                     },
                     i,
                 );
             },
-            [E, S, u, b],
+            [E, x, u, b],
         ),
         I = s.useCallback(
             () =>
@@ -829,7 +829,7 @@ function tS() {
                         className: tE.Gf,
                         children: [
                             d > 0 ? F.intl.formatToPlainString(F.t.rA4iWY, { count: d }) : F.intl.string(F.t.flPU6g),
-                            x && d > 0
+                            S && d > 0
                                 ? (0, l.jsxs)(l.Fragment, {
                                       children: [
                                           (0, l.jsx)(m.E, {
@@ -852,7 +852,7 @@ function tS() {
                     },
                     "title",
                 ),
-            [d, C, x],
+            [d, C, S],
         );
     return (u.length !== d && ee.A.increment({ name: c.K.MESSAGE_REQUEST_COUNT_DRIFT }), 0 === u.length)
         ? (0, l.jsx)(eN, { section: ev.zz.REQUESTS })
@@ -937,7 +937,7 @@ function tj(e) {
                                                   onClick: (e) => {
                                                       (e.stopPropagation(),
                                                           (0, ei.openUserSettings)(
-                                                              es.X.PERMISSIONS_MESSAGE_REQUESTS_SETTING,
+                                                              es.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING,
                                                           ),
                                                           i(tA.i.TAKE_ACTION));
                                                   },
@@ -957,7 +957,7 @@ function tj(e) {
 }
 function tp(e) {
     let { section: t } = e;
-    return t === ev.zz.SPAM ? (0, l.jsx)(tg, {}) : (0, l.jsx)(tS, {});
+    return t === ev.zz.SPAM ? (0, l.jsx)(tg, {}) : (0, l.jsx)(tx, {});
 }
 let tb = (0, p.A)(function (e) {
     let { width: t } = e,
@@ -1004,16 +1004,16 @@ let tb = (0, p.A)(function (e) {
         (0, l.jsxs)(l.Fragment, {
             children: [
                 (0, l.jsxs)("div", {
-                    className: a()(tx.TE, tE.kL, { [tx.js]: g, [tx.jl]: g && d }),
+                    className: a()(tS.TE, tE.kL, { [tS.js]: g, [tS.jl]: g && d }),
                     children: [
-                        (0, l.jsx)(x.N, {
+                        (0, l.jsx)(S.N, {
                             theme: i,
                             children: (e) =>
                                 (0, l.jsxs)($.A, {
                                     className: e,
                                     toolbar: !0,
                                     children: [
-                                        (0, l.jsx)($.A.Icon, { icon: S.EnvelopeIcon, "aria-hidden": !0 }),
+                                        (0, l.jsx)($.A.Icon, { icon: x.EnvelopeIcon, "aria-hidden": !0 }),
                                         (0, l.jsx)(tj, {
                                             targetElementRef: v,
                                             children: (0, l.jsx)($.A.Title, {
@@ -1047,7 +1047,7 @@ let tb = (0, p.A)(function (e) {
                                 }),
                         }),
                         (0, l.jsx)("div", {
-                            className: tx.Qs,
+                            className: tS.Qs,
                             children: (0, l.jsx)(ej.Provider, {
                                 value: null != A && d,
                                 children: (0, l.jsx)(tp, { section: C }),

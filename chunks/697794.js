@@ -388,6 +388,12 @@ function K(e) {
             }),
             !0
         );
+    let en = j.BVt.FEATURE("authorized-apps");
+    if (ee && (Q === en || Q === `${en}/`)) {
+        let { openUserSettings: e } = n(766075),
+            { WebUserSettings: t } = n(780964);
+        return (n) => (n?.preventDefault(), e(t.AUTHORIZED_APPS_CATEGORY, { analyticsLocations: a }), !0);
+    }
     if (ee && Q?.replace(/\/+$/, "") === j.BVt.FEATURE("gift"))
         return (e) => (
             e?.preventDefault(),

@@ -11,11 +11,11 @@ var i = e(855986),
     A = e(474397),
     x = e(780964),
     m = e(766075),
-    f = e(287809),
-    g = e(301736),
+    g = e(287809),
+    f = e(301736),
     p = e(146587);
 function _() {
-    return (0, m.openUserSettings)(x.X.CONNECTIONS_CATEGORY);
+    return (0, m.openUserSettings)(x.WebUserSettings.CONNECTIONS_CATEGORY);
 }
 function I(t) {
     let { entry: n, onOpenGameSettings: e } = t;
@@ -27,8 +27,8 @@ e.d(
     {
         A: function (t) {
             let { user: n, activity: e, entry: d, onAction: x, onClose: m, appContext: E } = t,
-                T = (0, g.A)();
-            if (!(0, i.bG)([f.default], () => f.default.getCurrentUser()?.id === n.id)) return null;
+                T = (0, f.A)();
+            if (!(0, i.bG)([g.default], () => g.default.getCurrentUser()?.id === n.id)) return null;
             let N = (function (t) {
                 let { activity: n, entry: e, onOpenGameSettings: l } = t;
                 return null != e

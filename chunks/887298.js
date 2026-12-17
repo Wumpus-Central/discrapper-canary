@@ -44,7 +44,7 @@ n.d(
                                 label: f.intl.string(f.t.J1hsY2),
                                 iconLeft: i.SettingsIcon,
                                 leadingAccessory: { type: "icon", icon: i.SettingsIcon },
-                                action: () => (0, u.openUserSettings)(c.X.CLIPS_PANEL),
+                                action: () => (0, u.openUserSettings)(c.WebUserSettings.CLIPS_PANEL),
                             }),
                         }),
                 ],

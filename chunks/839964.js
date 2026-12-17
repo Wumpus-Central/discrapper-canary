@@ -453,7 +453,7 @@ function eP() {
                 size: "sm",
                 variant: "icon-only",
                 "aria-label": em.intl.string(ef.default["2vock0"]),
-                onClick: () => (0, V.openUserSettings)(H.X.FRIEND_REQUESTS_CATEGORY),
+                onClick: () => (0, V.openUserSettings)(H.WebUserSettings.FRIEND_REQUESTS_CATEGORY),
             }),
         }),
         children: (0, l.jsx)(ej, {}),

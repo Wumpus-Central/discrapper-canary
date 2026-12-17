@@ -284,7 +284,7 @@ let eN = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     onClick: function () {
                         {
                             let { openUserSettings: e } = n(766075);
-                            e(L.X.APPEARANCE_THEME_CATEGORY, { analyticsLocations: a });
+                            e(L.WebUserSettings.APPEARANCE_THEME_CATEGORY, { analyticsLocations: a });
                         }
                     },
                     videoUrl: eE.yourSpace.assetUrl,

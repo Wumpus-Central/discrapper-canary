@@ -1,53 +1,53 @@
-t.d(n, { A: () => U });
+t.d(n, { A: () => T });
 var i = t(477900);
 t(582128);
 var r = t(284009),
-    c = t.n(r),
-    s = t(855986),
+    s = t.n(r),
+    c = t(855986),
     d = t(165862),
     o = t(477782),
     a = t(820284),
     l = t(688810),
     u = t(270816),
-    p = t(287809),
-    A = t(855187),
-    g = t(625903),
-    h = t(474397),
-    v = t(780964),
-    b = t(766075),
-    C = t(652215),
-    S = t(146587),
-    T = t(731854);
-function U(e) {
-    let { onClose: n, onSelect: t, minimal: r = !1, appContext: U, onInteraction: f } = e,
+    g = t(287809),
+    p = t(855187),
+    A = t(625903),
+    b = t(474397),
+    h = t(780964),
+    v = t(766075),
+    S = t(652215),
+    U = t(146587),
+    C = t(731854);
+function T(e) {
+    let { onClose: n, onSelect: t, minimal: r = !1, appContext: T, onInteraction: f } = e,
         { analyticsLocations: x } = (0, l.Ay)(),
-        I = (0, s.bG)([p.default], () => {
-            let e = p.default.getCurrentUser();
-            return (c()(null != e, "VideoDeviceMenu: currentUser cannot be undefined"), e);
+        I = (0, c.bG)([g.default], () => {
+            let e = g.default.getCurrentUser();
+            return (s()(null != e, "VideoDeviceMenu: currentUser cannot be undefined"), e);
         }),
-        j = (0, u.H)({ deviceType: T.oh.VIDEO_INPUT, analyticsLocations: x, asSubmenu: r }),
-        y = (0, A.A)(I.id, U),
+        j = (0, u.H)({ deviceType: C.oh.VIDEO_INPUT, analyticsLocations: x, asSubmenu: r }),
+        y = (0, p.A)(I.id, T),
         E = (function (e) {
             let { analyticsLocations: n } = (0, l.Ay)();
             return (0, i.jsx)(o.Dr, {
                 id: "video-settings",
-                label: S.intl.string(S.t.LKzQSF),
+                label: U.intl.string(U.t.LKzQSF),
                 action: () => {
-                    ((0, b.openUserSettings)(v.X.CAMERA_CATEGORY, { analyticsLocations: n }),
-                        (0, h.A)(e, e === C.BRT.POPOUT));
+                    ((0, v.openUserSettings)(h.WebUserSettings.CAMERA_CATEGORY, { analyticsLocations: n }),
+                        (0, b.A)(e, e === S.BRT.POPOUT));
                 },
-                icon: g.SettingsIcon,
-                leadingAccessory: { type: "icon", icon: g.SettingsIcon },
+                icon: A.SettingsIcon,
+                leadingAccessory: { type: "icon", icon: A.SettingsIcon },
             });
-        })(U);
+        })(T);
     return (0, i.jsx)(a.A, {
-        object: C.ZSU.CONTEXT_MENU,
+        object: S.ZSU.CONTEXT_MENU,
         children: (0, i.jsxs)(d.W, {
             "data-menu-migrated": !0,
             onClose: n,
             navId: "video-device-context",
             variant: "fixed",
-            "aria-label": S.intl.string(S.t.F122Gz),
+            "aria-label": U.intl.string(U.t.F122Gz),
             onSelect: t,
             onInteraction: f,
             children: [j, (0, i.jsxs)(o.rX, { children: [y, r ? E : null] })],

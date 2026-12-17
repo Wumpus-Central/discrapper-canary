@@ -24,10 +24,10 @@ var i = n(582128),
     L = n(758836),
     g = n(652215),
     P = n(682901),
-    h = n(722676),
-    B = n(146587);
-function D(t) {
-    return null != t ? B.intl.format(B.t["4kp0AB"], { itemName: t }) : null;
+    S = n(722676),
+    h = n(146587);
+function B(t) {
+    return null != t ? h.intl.format(h.t["4kp0AB"], { itemName: t }) : null;
 }
 n.d(
     e,
@@ -57,12 +57,12 @@ n.d(
                 itemConsumed: a,
             } = t;
             if (null != n) return n;
-            if (L.Dp.ORB_PROFILE_BADGE === e.skuId) return B.intl.string(h.default.nvaTQq);
+            if (L.Dp.ORB_PROFILE_BADGE === e.skuId) return h.intl.string(S.default.nvaTQq);
             if ((0, L.EZ)(e.skuId))
-                if (a) return B.intl.string(B.t.t0xkSB);
-                else return B.intl.string(B.t.g5W1g8);
-            if (i && !r) return B.intl.string(B.t.IMffmm);
-            return B.intl.formatToPlainString(B.t.YNaxMp, { itemName: l });
+                if (a) return h.intl.string(h.t.t0xkSB);
+                else return h.intl.string(h.t.g5W1g8);
+            if (i && !r) return h.intl.string(h.t.IMffmm);
+            return h.intl.formatToPlainString(h.t.YNaxMp, { itemName: l });
         },
         aG: function (t) {
             let {
@@ -76,27 +76,27 @@ n.d(
                     isFetchingPromotion: _ = !1,
                     showClaimReward: T = !1,
                     isClaimingReward: P = !1,
-                    onClaimReward: D,
+                    onClaimReward: B,
                 } = t,
-                { onClose: S, itemConsumed: M, remainingProducts: N } = e,
+                { onClose: D, itemConsumed: M, remainingProducts: N } = e,
                 [F, ...v] = N ?? [];
             if (_ || T)
-                return [{ text: B.intl.string(B.t.pVBlCH), variant: "expressive", onClick: D, loading: _ || P }];
+                return [{ text: h.intl.string(h.t.pVBlCH), variant: "expressive", onClick: B, loading: _ || P }];
             let x = [];
             if (L.Dp.ORB_PROFILE_BADGE === n.skuId)
                 x.push(
                     {
-                        text: B.intl.string(h.default.yfwZuy),
+                        text: h.intl.string(S.default.yfwZuy),
                         variant: "primary",
                         onClick: () => {
-                            (S(), O._.dispatch(g.jej.SHOW_ACCOUNT_PROFILE_POPOUT, {}));
+                            (D(), O._.dispatch(g.jej.SHOW_ACCOUNT_PROFILE_POPOUT, {}));
                         },
                     },
                     {
-                        text: B.intl.string(B.t.H57f41),
+                        text: h.intl.string(h.t.H57f41),
                         variant: "secondary",
                         onClick: () => {
-                            (S(),
+                            (D(),
                                 (0, d.Y)({
                                     pageType: g.liQ.SHOP_ORBS_TAB,
                                     sectionType: g.JJy.ORBS_BADGE_REDEMPTION_MODAL,
@@ -109,32 +109,32 @@ n.d(
             else if ((0, L.EZ)(n.skuId))
                 M
                     ? x.push(
-                          { text: B.intl.string(B.t.cpT0Cq), variant: "secondary", onClick: S },
+                          { text: h.intl.string(h.t.cpT0Cq), variant: "secondary", onClick: D },
                           {
-                              text: B.intl.string(B.t.ERKK6v),
+                              text: h.intl.string(h.t.ERKK6v),
                               variant: "primary",
                               onClick: () => {
-                                  (0, p.x)(S);
+                                  (0, p.x)(D);
                               },
                           },
                       )
                     : x.push(
-                          { text: B.intl.string(B.t.cpT0Cq), variant: "secondary", onClick: S },
+                          { text: h.intl.string(h.t.cpT0Cq), variant: "secondary", onClick: D },
                           {
-                              text: B.intl.string(B.t["Jr6N+s"]),
+                              text: h.intl.string(h.t["Jr6N+s"]),
                               variant: "primary",
                               onClick: () => {
-                                  ((0, E.openUserSettings)(A.X.SUBSCRIPTIONS_PANEL), S());
+                                  ((0, E.openUserSettings)(A.WebUserSettings.SUBSCRIPTIONS_PANEL), D());
                               },
                           },
                       );
             else if (null == F) {
                 let [t] = n.items;
                 x.push({
-                    text: B.intl.string(B.t["2p2aYz"]),
+                    text: h.intl.string(h.t["2p2aYz"]),
                     variant: f ? "secondary" : "primary",
                     onClick: () => {
-                        if ((S(), (0, s.jH)(), R?.(), n.type !== u.R.BUNDLE)) {
+                        if ((D(), (0, s.jH)(), R?.(), n.type !== u.R.BUNDLE)) {
                             if (n.type === u.R.AVATAR_DECORATION) {
                                 (a()(t.type === u.R.AVATAR_DECORATION, "product type and item type are the same"),
                                     (0, y.L)({ initialSelectedDecoration: t, analyticsLocations: i }));
@@ -162,17 +162,17 @@ n.d(
             return (
                 f &&
                     x.push({
-                        text: B.intl.string(B.t.MAS7uK),
+                        text: h.intl.string(h.t.MAS7uK),
                         variant: null == F ? "primary" : "secondary",
                         onClick: r,
                         loading: l,
                     }),
                 null != F &&
                     x.push({
-                        text: B.intl.string(B.t.PDTjLN),
+                        text: h.intl.string(h.t.PDTjLN),
                         variant: "primary",
                         onClick: () => {
-                            (S(), (0, I.A)({ ...e, product: F, remainingProducts: v }));
+                            (D(), (0, I.A)({ ...e, product: F, remainingProducts: v }));
                         },
                     }),
                 x
@@ -203,21 +203,21 @@ n.d(
                 expiresAt: p,
             } = t;
             if (null != n) return n;
-            if (L.Dp.ORB_PROFILE_BADGE === e.skuId) return B.intl.string(h.default.UnPGii);
-            if (!(0, L.EZ)(e.skuId)) return e.type === u.R.AVATAR_DECORATION && r && null != l ? l : D(i);
+            if (L.Dp.ORB_PROFILE_BADGE === e.skuId) return h.intl.string(S.default.UnPGii);
+            if (!(0, L.EZ)(e.skuId)) return e.type === u.R.AVATAR_DECORATION && r && null != l ? l : B(i);
             {
                 let t = P.NL[e.skuId],
                     n = t?.[1] ?? 3,
-                    i = B.intl.formatToPlainString(B.t.Cz1G97, { days: n });
+                    i = h.intl.formatToPlainString(h.t.Cz1G97, { days: n });
                 return a
-                    ? B.intl.format(B.t.bhLChO, {
+                    ? h.intl.format(h.t.bhLChO, {
                           helpCenterLink: R.A.getArticleURL(g.MVz.FRACTIONAL_PREMIUM_ABOUT),
                           duration: i,
                           expirationDate: p,
                       })
                     : s
-                      ? B.intl.string(B.t.fBmhE9)
-                      : B.intl.format(B.t["1ZBX4E"], {
+                      ? h.intl.string(h.t.fBmhE9)
+                      : h.intl.format(h.t["1ZBX4E"], {
                             helpCenterLink: R.A.getArticleURL(g.MVz.FRACTIONAL_PREMIUM_ABOUT),
                             duration: i,
                         });

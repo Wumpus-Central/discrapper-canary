@@ -1311,7 +1311,7 @@ class nD extends l.PureComponent {
     render() {
         return (0, s.jsx)(tb, {
             guild: this.props.guild,
-            onClick: () => (0, nx.openUserSettings)(nL.X.ACCOUNT_PANEL),
+            onClick: () => (0, nx.openUserSettings)(nL.WebUserSettings.ACCOUNT_PANEL),
             message: e6.intl.format(e6.t["oCd+at"], {}),
             cta: e6.intl.string(e6.t["8dCrV9"]),
             trackingSource: j.kZU.GUILD_MFA_WARNING,

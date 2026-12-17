@@ -1,7 +1,7 @@
 var s = n(477900),
-    r = n(404938),
-    a = n(834730),
-    e = n(780964),
+    e = n(404938),
+    r = n(834730),
+    a = n(780964),
     o = n(766075),
     d = n(146587);
 n.d(
@@ -10,7 +10,7 @@ n.d(
     {
         default: function (t) {
             let { transitionState: i, onClose: n } = t;
-            return (0, s.jsx)(r.a, {
+            return (0, s.jsx)(e.a, {
                 size: "sm",
                 transitionState: i,
                 onClose: n,
@@ -19,12 +19,12 @@ n.d(
                     {
                         variant: "primary",
                         onClick: () => {
-                            (n(), (0, o.openUserSettings)(e.X.ACCOUNT_STANDING_PANEL));
+                            (n(), (0, o.openUserSettings)(a.WebUserSettings.ACCOUNT_STANDING_PANEL));
                         },
                         text: d.intl.string(d.t.hvVgAZ),
                     },
                 ],
-                children: (0, s.jsx)(a.E, { variant: "body-md/normal", children: d.intl.string(d.t.I27WXW) }),
+                children: (0, s.jsx)(r.E, { variant: "body-md/normal", children: d.intl.string(d.t.I27WXW) }),
             });
         },
     },

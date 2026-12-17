@@ -23,8 +23,8 @@ var n = l(477900),
     b = l(192308),
     C = l(231723),
     _ = l(289873),
-    T = l(95362),
-    S = l(123292),
+    S = l(95362),
+    T = l(123292),
     k = l(77468),
     I = l(778858),
     R = l(730134),
@@ -35,17 +35,17 @@ var n = l(477900),
     G = l(660298),
     L = l(80558),
     V = l(709066),
-    H = l(920268),
-    M = l(47167),
-    U = l(713654),
+    U = l(920268),
+    H = l(47167),
+    M = l(713654),
     z = l(733110);
 l(321073);
 var F = l(952270),
     $ = l(28863),
-    X = l(778712),
+    W = l(778712),
     Y = l(643068),
     B = l(370480),
-    W = l(169869),
+    X = l(169869),
     K = l(355971),
     Z = l(837057),
     q = l(310419),
@@ -79,27 +79,27 @@ function es(e) {
     if (u)
         switch (a.type) {
             case et.fg2.REDDIT:
-                t = (0, W.xE)(h);
+                t = (0, X.xE)(h);
                 break;
             case et.fg2.STEAM:
-                t = (0, W.dy)(h);
+                t = (0, X.dy)(h);
                 break;
             case et.fg2.LETTERBOXD:
-                t = (0, W.uq)(h);
+                t = (0, X.uq)(h);
                 break;
             case et.fg2.BLUESKY:
             case et.fg2.MASTODON:
             case et.fg2.TWITTER:
-                ((t = (0, W.ED)(h)), "1" === h[el.pK.TWITTER_VERIFIED] && ((l = j), (v = ei.intl.string(ei.t.Jebrww))));
+                ((t = (0, X.ED)(h)), "1" === h[el.pK.TWITTER_VERIFIED] && ((l = j), (v = ei.intl.string(ei.t.Jebrww))));
                 break;
             case et.fg2.PAYPAL:
-                t = (0, W.gZ)(h);
+                t = (0, X.gZ)(h);
                 break;
             case et.fg2.EBAY:
-                t = (0, W.ub)(h);
+                t = (0, X.ub)(h);
                 break;
             case et.fg2.TIKTOK:
-                t = (0, W.HU)(h);
+                t = (0, X.HU)(h);
         }
     let E = D.A.get((0, Y.ML)(a.type)),
         N = E?.getPlatformUserUrl?.(a);
@@ -185,7 +185,7 @@ function es(e) {
 }
 function er(e) {
     let { applicationRoleConnection: t, className: l, locale: i, onApplicationClicked: a, selectedGuildId: r } = e,
-        c = (0, W.VW)(t, i);
+        c = (0, X.VW)(t, i);
     function o() {
         (a?.(),
             (0, Z.transitionToGlobalDiscovery)({
@@ -241,7 +241,7 @@ function er(e) {
                                     className: ea.hT,
                                     children: [
                                         null != t.application.bot
-                                            ? (0, n.jsx)(R.A, { user: new Q.A(t.application.bot), size: X._3.SIZE_16 })
+                                            ? (0, n.jsx)(R.A, { user: new Q.A(t.application.bot), size: W._3.SIZE_16 })
                                             : null,
                                         (0, n.jsx)(p.E, {
                                             variant: "body-xs/normal",
@@ -284,8 +284,8 @@ function eN(e) {
 }
 function eb(e) {
     let { channel: t, className: l } = e,
-        i = (0, U.gU)(t),
-        a = (0, M.Ay)(t);
+        i = (0, M.gU)(t),
+        a = (0, H.Ay)(t);
     return (0, n.jsxs)("div", {
         className: s()(eE.HA, l),
         children: [
@@ -422,7 +422,7 @@ function e_(e) {
               ],
           });
 }
-function eT(e) {
+function eS(e) {
     let { eligibilityStatesGroups: t, onPlatformConnect: l, onPlatformConnected: a } = e,
         [r, o] = i.useState({}),
         [u, m] = i.useState(0),
@@ -470,8 +470,8 @@ function eT(e) {
                     f = d.find((e) => null != e.application),
                     g = D.A.get(e),
                     b = null == g || g.enabled,
-                    T = g?.migrationData != null,
-                    S = T || !b,
+                    S = g?.migrationData != null,
+                    T = S || !b,
                     k = f?.application,
                     I = k?.bot != null ? new Q.A(k.bot) : null;
                 B.iC.includes(k?.id ?? "")
@@ -489,22 +489,22 @@ function eT(e) {
                                 className: eE.dj,
                                 children: ei.intl.string(ei.t["5911Lb"]),
                             })
-                          : S
+                          : T
                             ? (0, n.jsx)(p.E, {
                                   variant: "body-md/medium",
                                   color: "text-muted",
                                   children: ei.intl.string(ei.t.cEts68),
                               })
                             : (0, n.jsx)(ef.A, { direction: ef.A.Directions.RIGHT, className: eE.t4 })),
-                    T
+                    S
                         ? (a = ei.intl.format(ei.t.Rzz1Xs, { platformName: g?.name }))
                         : g?.type === et.fg2.STEAM && (a = ei.intl.string(ei.t.NcZh6K)),
                     (0, n.jsxs)(
                         v.D,
                         {
-                            className: s()(eE.UY, h ? eE.o6 : null, S ? eE.pC : null),
+                            className: s()(eE.UY, h ? eE.o6 : null, T ? eE.pC : null),
                             onClick:
-                                h || S
+                                h || T
                                     ? void 0
                                     : () => {
                                           var e;
@@ -596,7 +596,7 @@ function eT(e) {
             }),
     });
 }
-function eS(e) {
+function eT(e) {
     let t,
         l,
         a,
@@ -665,28 +665,28 @@ function ek(e) {
         [k, R] = i.useState(!0),
         [P, G] = i.useState(!1),
         [L, V] = i.useState(!0),
-        [M, U] = i.useState(!1),
+        [H, M] = i.useState(!1),
         F = (0, m.bG)([ex.A], () => ex.A.getAccounts()),
         $ = (0, m.bG)([z.A], () => z.A.getNewestTokens()),
-        X = (0, m.bG)([eu.default], () => eu.default.getId()),
+        W = (0, m.bG)([eu.default], () => eu.default.getId()),
         [Y, B] = i.useState(null),
-        [W, K] = i.useState(null),
+        [X, K] = i.useState(null),
         [Z, q] = i.useState(null),
         Q = (0, O.Ay)(),
         J = (0, m.bG)([ec.default], () => ec.default.locale),
-        ee = (0, m.bG)([eh.Ay], () => eh.Ay.getMember(u, X)),
+        ee = (0, m.bG)([eh.Ay], () => eh.Ay.getMember(u, W)),
         el = Object.values((0, m.bG)([em.A], () => em.A.getMutableGuildChannelsForGuild(u))).filter(
-            (e) => eA.A.can(et.xBc.VIEW_CHANNEL, e) && eA.A.can(et.xBc.SEND_MESSAGES, e) && (0, H.A)(e).includes(x),
+            (e) => eA.A.can(et.xBc.VIEW_CHANNEL, e) && eA.A.can(et.xBc.SEND_MESSAGES, e) && (0, U.A)(e).includes(x),
         );
     function en() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
         (d?.(), e && (0, b.Oo)(ey.CB, C.SY));
     }
     function ea() {
-        (en(!0), (0, ed.openUserSettings)(eo.X.AUTHORIZED_APPS_CATEGORY));
+        (en(!0), (0, ed.openUserSettings)(eo.WebUserSettings.AUTHORIZED_APPS_CATEGORY));
     }
     function ef() {
-        (en(!0), (0, ed.openUserSettings)(eo.X.CONNECTIONS_CATEGORY));
+        (en(!0), (0, ed.openUserSettings)(eo.WebUserSettings.CONNECTIONS_CATEGORY));
     }
     (i.useEffect(() => {
         I.A.fetchGuildRoleConnectionsEligibility(u, x.id).then((e) => {
@@ -722,9 +722,9 @@ function ek(e) {
                                           roleName: x.name,
                                       }),
                                   }),
-                                  (0, n.jsx)(T.Ip, {
+                                  (0, n.jsx)(S.Ip, {
                                       className: eE.NL,
-                                      children: (0, n.jsx)(eT, {
+                                      children: (0, n.jsx)(eS, {
                                           eligibilityStatesGroups: j,
                                           onPlatformConnect: function () {
                                               ep.default.track(et.HAw.PASSPORT_CHALLENGE_STARTED, {
@@ -771,21 +771,21 @@ function ek(e) {
                     },
                 ]),
                 (s = ev
-                    ? (0, n.jsx)(S.Q, { variant: "primary", text: ei.intl.string(ei.t.VXV55P), onClick: ef })
+                    ? (0, n.jsx)(T.Q, { variant: "primary", text: ei.intl.string(ei.t.VXV55P), onClick: ef })
                     : void 0),
                 (r = () => (en(), Promise.resolve())));
             break;
         }
         case 1: {
             c()(null != Y, "lastPlatformConnected is null");
-            let e = D.A.get(Y)?.name ?? W?.name,
+            let e = D.A.get(Y)?.name ?? X?.name,
                 i = F.find((e) => {
                     let { type: t } = e;
                     return Y === t;
                 }),
                 o = Z?.find((e) => {
                     let { application: t } = e;
-                    return t.id === W?.id;
+                    return t.id === X?.id;
                 });
             ((t = ei.intl.formatToPlainString(ei.t.yQvgBO, { platformName: e })),
                 (l = (0, n.jsxs)(n.Fragment, {
@@ -819,12 +819,12 @@ function ek(e) {
                                                                     }),
                                                                     (0, n.jsx)(es, {
                                                                         connectedAccount: i,
-                                                                        userId: X,
+                                                                        userId: W,
                                                                         theme: Q,
                                                                         locale: J,
                                                                         className: eE.eT,
                                                                         showMetadata: L,
-                                                                        showInvisibleIcon: M,
+                                                                        showInvisibleIcon: H,
                                                                     }),
                                                                 ],
                                                             }),
@@ -836,9 +836,9 @@ function ek(e) {
                                                                         color: "text-default",
                                                                         children: ei.intl.string(ei.t.jndPhX),
                                                                     }),
-                                                                    (0, n.jsx)(eS, {
+                                                                    (0, n.jsx)(eT, {
                                                                         account: i,
-                                                                        setShowPreviewInvisibleIcon: U,
+                                                                        setShowPreviewInvisibleIcon: M,
                                                                         setShowPreviewMetadata: V,
                                                                     }),
                                                                 ],
@@ -901,7 +901,7 @@ function ek(e) {
                                 }),
                             ],
                         }),
-                        (0, n.jsx)(T.Ip, {
+                        (0, n.jsx)(S.Ip, {
                             className: eE.eu,
                             children: el.map((e) => (0, n.jsx)(eb, { channel: e }, e.id)),
                         }),
@@ -909,7 +909,7 @@ function ek(e) {
                 })),
                 (a = [{ variant: "primary", text: ei.intl.string(ei.t.cpT0Cq), onClick: () => en(!0) }]),
                 (s = ev
-                    ? (0, n.jsx)(S.Q, { variant: "primary", text: ei.intl.string(ei.t.VXV55P), onClick: ef })
+                    ? (0, n.jsx)(T.Q, { variant: "primary", text: ei.intl.string(ei.t.VXV55P), onClick: ef })
                     : void 0),
                 (r = () => (en(!0), Promise.resolve())));
     }
