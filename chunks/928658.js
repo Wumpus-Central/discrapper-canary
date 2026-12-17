@@ -63,9 +63,14 @@ n.d(
                 ));
         },
         Ww: function (e, t) {
-            (null == u.Ay.getReportId((0, u.O1)(e.id)) &&
-                E(o.t0.VOICE_CALL, { channel_id: e.id, guild_id: e.guild_id }, t),
-                (0, c.T)({ name: o.t0.VOICE_CALL, record: e }, {}, { isEligibleForFeedback: !1, location: t }));
+            let n = (0, u.O1)(e.id);
+            (null == u.Ay.getReportId(n) &&
+                E(o.t0.VOICE_CALL, { channel_id: e.id, guild_id: e.guild_id, media_session_id: n }, t),
+                (0, c.T)(
+                    { name: o.t0.VOICE_CALL, record: e, location: t },
+                    {},
+                    { isEligibleForFeedback: !1, location: t },
+                ));
         },
         _Y: function (e, t) {
             (E(o.tY.MEDIA_TAKEDOWN, {}),

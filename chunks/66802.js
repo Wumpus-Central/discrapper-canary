@@ -366,7 +366,7 @@ async function h(e, t, h) {
             },
             {
                 onCloseCallback: () => {
-                    (null == N && (0, o.Hl)(e, C, S), g?.(), f && (0, o.Zv)(e, S ?? null));
+                    (null == N && (0, o.Hl)(e, C, S, h), g?.(), f && (0, o.Zv)(e, S ?? null));
                 },
                 contextKey: null != E ? (0, s.TI)(E) : A,
                 dismissable: p,

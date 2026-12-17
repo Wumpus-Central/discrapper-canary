@@ -85,6 +85,7 @@ function p(e, t, n, i) {
             channel_id: e,
             guild_id: n,
             media_session_id: S.A.getChannelId() === e ? (S.A.getMediaSessionId() ?? void 0) : void 0,
+            location: t.location,
         };
     }
     if (t.name === T.t0.STAGE_CHANNEL) {
@@ -131,7 +132,7 @@ n.d(
                 })
             ).body;
         },
-        Hl: function (e, t, n) {
+        Hl: function (e, t, n, i) {
             c.Ay.trackWithMetadata(I.HAw.IAR_MODAL_CLOSE, {
                 report_type: e.name,
                 report_id: n,
@@ -156,6 +157,7 @@ n.d(
                             ? e.record.channelId
                             : void 0,
                 application_id: e.name === T.t0.APPLICATION ? e.record.id : void 0,
+                media_session_id: i,
             });
         },
         IM: async function (e, t) {
