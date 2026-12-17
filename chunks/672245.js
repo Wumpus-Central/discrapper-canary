@@ -1,4 +1,6 @@
 e.exports = {
+    iE: "wrapper_seLrDE",
+    DU: "floating_seLrDE",
     kL: "container_seLrDE",
     uZ: "playIcon_seLrDE",
     he: "playing_seLrDE",

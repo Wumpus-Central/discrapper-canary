@@ -98,7 +98,7 @@
 }
 
 .full-motion .toolbar_pd8XEK {
-    transition: transform .15s ease-out
+    transition: transform var(--custom-pip-toolbar-transition-duration, .15s) ease-out
 }
 
 .toolbar_pd8XEK[data-snapping=true] {
@@ -116,4 +116,4 @@
     gap: var(--space-4)
 }
 
-/*# sourceMappingURL=244363.9ab185228cba208d.css.map*/
+/*# sourceMappingURL=244363.8bdcabd3c668a16e.css.map*/

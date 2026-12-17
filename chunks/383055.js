@@ -30,8 +30,8 @@ var l,
     p = n(559106),
     f = n(43990),
     g = n(289873),
-    C = n(939249),
-    x = n(582394),
+    x = n(939249),
+    C = n(582394),
     A = n(306788),
     E = n(534514),
     j = n(789645),
@@ -70,7 +70,7 @@ class w extends a.PureComponent {
             sourceMetadata: p,
             analyticsSource: f,
             contentType: g,
-            originalContentType: C,
+            originalContentType: x,
         } = this.props;
         ((0, u.vq)(e.currentTarget) && e.currentTarget.blur(),
             (0, b.R)({
@@ -83,7 +83,7 @@ class w extends a.PureComponent {
                         type: "IMAGE",
                         alt: s,
                         contentType: g,
-                        originalContentType: C,
+                        originalContentType: x,
                         zoomThumbnailPlaceholder: n,
                         animated: c,
                         srcIsAnimated: d,
@@ -185,24 +185,24 @@ var z = n(248643),
 let ep = "utf-8";
 var ef = n(540168),
     eg = n(97770),
-    eC = n(564218),
-    ex = n(810917);
+    ex = n(564218),
+    eC = n(810917);
 let eA = (0, er.Fe)({
     createPromise: () => Promise.all([n.e(645304), n.e(759743), n.e(622114), n.e(636550)]).then(n.bind(n, 60711)),
     webpackId: 60711,
     name: "PlaintextFileMarkdownPreview",
-    renderLoader: () => (0, s.jsx)(g.y, { className: ex.u1 }),
+    renderLoader: () => (0, s.jsx)(g.y, { className: eC.u1 }),
 });
 function eE(e) {
     let { text: t, language: n, wordWrap: l } = e;
-    return (0, s.jsx)(ef.d, { text: t, language: n, className: r()(ex.Xb, { [ex.Zw]: l }) });
+    return (0, s.jsx)(ef.d, { text: t, language: n, className: r()(eC.Xb, { [eC.Zw]: l }) });
 }
 function ej(e) {
     let { expanded: t, setExpanded: n, numLines: l, isWholeFile: a } = e,
         i = eh.intl.formatToPlainString(a ? eh.t.Go5Vvs : eh.t.yJcYan, { lines: l }),
         r = `${t ? eh.intl.string(eh.t.iTcuma) : eh.intl.string(eh.t.dcl9MQ)} (${i})`;
     return (0, s.jsx)("div", {
-        className: ex.py,
+        className: eC.py,
         children: (0, s.jsx)(W.m, {
             text: r,
             children: (0, s.jsx)(Y.K, {
@@ -219,16 +219,16 @@ function e_(e) {
     let { fileName: t, fileSize: n } = e,
         l = `${t} (${(0, eu.up)(n)})`;
     return (0, s.jsxs)("div", {
-        className: ex.VI,
+        className: eC.VI,
         children: [
             (0, s.jsx)("div", {
-                className: ex.VW,
+                className: eC.VW,
                 children: (0, s.jsx)(W.m, {
                     text: l,
                     children: (0, s.jsx)(m.E, {
                         variant: "body-sm/normal",
                         color: "text-default",
-                        className: ex.Md,
+                        className: eC.Md,
                         children: t,
                     }),
                 }),
@@ -249,7 +249,7 @@ function ev(e) {
             return (0, s.jsx)(Z.l, {
                 "aria-label": eh.intl.string(eh.t.utm4qs),
                 children: (0, s.jsx)("div", {
-                    className: ex.md,
+                    className: eC.md,
                     children: (0, s.jsxs)($.iS, {
                         selectionMode: "single",
                         onSelectionChange: (e) => {
@@ -269,9 +269,9 @@ function ev(e) {
             (0, s.jsx)(W.m, {
                 ariaHidden: !0,
                 text: eh.intl.string(eh.t.utm4qs),
-                children: (0, s.jsx)(C.D, {
+                children: (0, s.jsx)(x.D, {
                     ...e,
-                    className: ex.Qw,
+                    className: eC.Qw,
                     "aria-label": eh.intl.string(eh.t.utm4qs),
                     children: (0, s.jsx)(J.AngleBracketsIcon, { size: "sm", color: "currentColor", ref: i }),
                 }),
@@ -289,7 +289,7 @@ function eN(e) {
                     n = await fetch(o);
                 if (!n.ok) throw Error(`Download failed: ${n.status}`);
                 let l = await n.blob();
-                await (0, eC.H)(
+                await (0, ex.H)(
                     l,
                     ((e = c.trim()),
                     (t = (0, eg.A)(c)),
@@ -349,9 +349,9 @@ function eN(e) {
                     (0, s.jsx)(W.m, {
                         ariaHidden: !0,
                         text: eh.intl.string(eh.t["UKOtz+"]),
-                        children: (0, s.jsx)(C.D, {
+                        children: (0, s.jsx)(x.D, {
                             ...e,
-                            className: ex.IQ,
+                            className: eC.IQ,
                             "aria-label": eh.intl.string(eh.t["UKOtz+"]),
                             children: (0, s.jsx)(el.MoreHorizontalIcon, { ref: u, size: "sm", color: "currentColor" }),
                         }),
@@ -361,7 +361,7 @@ function eN(e) {
                 ref: d,
                 href: o,
                 download: c,
-                className: ex.op,
+                className: eC.op,
                 children: (0, s.jsx)(en.DownloadIcon, { size: "sm", color: "currentColor" }),
             }),
         ],
@@ -371,8 +371,8 @@ function eI(e) {
     return (0, s.jsx)(W.m, {
         ariaHidden: !0,
         text: eh.intl.string(eh.t["0PQYk3"]),
-        children: (0, s.jsx)(C.D, {
-            className: ex.R1,
+        children: (0, s.jsx)(x.D, {
+            className: eC.R1,
             "aria-label": eh.intl.string(eh.t["0PQYk3"]),
             onClick: () => {
                 (0, I.qf)((t) => (0, s.jsx)(eS, { ...e, ...t }));
@@ -396,10 +396,10 @@ function ey(e) {
             renderMarkdown: h,
             setRenderMarkdown: p,
             bytesLeft: f,
-            className: C,
+            className: x,
         } = e,
-        x = a?.split("\n"),
-        A = x?.length ?? 0,
+        C = a?.split("\n"),
+        A = C?.length ?? 0,
         E = i ? 100 : 6,
         j = 0 === f,
         v = h && eo.WI.has(c),
@@ -409,29 +409,29 @@ function ey(e) {
             (j
                 ? (N += " " + eh.intl.formatToPlainString(eh.t.DQnFp2, { lines: A - E }))
                 : (N += " " + eh.intl.formatToPlainString(eh.t["1+gGcK"], { formattedBytes: (0, eu.up)(f) }))));
-    let I = x?.slice(0, E).join("\n") ?? "",
+    let I = C?.slice(0, E).join("\n") ?? "",
         y = i || E < A;
     return (0, s.jsxs)("div", {
-        className: r()(C, ex.kL),
+        className: r()(x, eC.kL),
         children: [
             (0, s.jsx)(_.Ip, {
-                className: r()(ex.FS, { [ex.KQ]: !i && !v }),
+                className: r()(eC.FS, { [eC.KQ]: !i && !v }),
                 style: { "--custom-plaintext-preview-collapsed-lines": 6 },
                 children:
                     null == a
-                        ? (0, s.jsx)(g.y, { className: ex.u1 })
+                        ? (0, s.jsx)(g.y, { className: eC.u1 })
                         : v
                           ? (0, s.jsx)(eA, { text: I, notice: N.trim() })
                           : (0, s.jsx)(eE, { text: I + N, language: c, wordWrap: d }),
             }),
             (0, s.jsxs)("div", {
-                className: ex.qr,
+                className: eC.qr,
                 role: "group",
                 "aria-label": eh.intl.string(eh.t.TlXA8e),
                 children: [
                     y ? (0, s.jsx)(ej, { expanded: i, setExpanded: o, numLines: A, isWholeFile: j }) : null,
                     (0, s.jsx)(e_, { fileName: n, fileSize: l }),
-                    (0, s.jsx)("div", { className: ex.Kb }),
+                    (0, s.jsx)("div", { className: eC.Kb }),
                     (0, s.jsx)(ev, { language: c, setLanguage: u, align: "top" }),
                     null != a
                         ? (0, s.jsx)(eI, {
@@ -472,8 +472,8 @@ function eS(e) {
             bytesLeft: h,
             onClose: p,
         } = e,
-        [f, C] = a.useState(r),
-        [x, A] = a.useState(o),
+        [f, x] = a.useState(r),
+        [C, A] = a.useState(o),
         [E, j] = a.useState(c),
         v = a.useRef(null),
         N = E && eo.WI.has(f),
@@ -500,13 +500,13 @@ function eS(e) {
             size: "xxl",
             onClose: p,
             children: (0, s.jsxs)("div", {
-                className: ex.jE,
+                className: eC.jE,
                 children: [
                     (0, s.jsx)(_.Ip, {
-                        className: ex.ot,
+                        className: eC.ot,
                         children:
                             null == d
-                                ? (0, s.jsx)(g.y, { className: ex.u1 })
+                                ? (0, s.jsx)(g.y, { className: eC.u1 })
                                 : (0, s.jsx)("div", {
                                       ref: v,
                                       children: N
@@ -516,13 +516,13 @@ function eS(e) {
                                                     fallback: (0, s.jsx)(eE, {
                                                         text: d + I,
                                                         language: "",
-                                                        wordWrap: x,
+                                                        wordWrap: C,
                                                     }),
                                                     children: (0, s.jsx)(eA, { text: d, notice: I }),
                                                 },
                                                 t,
                                             )
-                                          : (0, s.jsx)(eE, { text: d + I, language: f, wordWrap: x }),
+                                          : (0, s.jsx)(eE, { text: d + I, language: f, wordWrap: C }),
                                   }),
                     }),
                     (0, s.jsx)("div", {
@@ -530,14 +530,14 @@ function eS(e) {
                         "aria-label": eh.intl.string(eh.t.TlXA8e),
                         children: (0, s.jsxs)(m.E, {
                             color: "text-default",
-                            className: ex.Hx,
+                            className: eC.Hx,
                             variant: "body-sm/normal",
                             children: [
                                 (0, s.jsx)(e_, { fileName: n, fileSize: l }),
-                                (0, s.jsx)("div", { className: ex.Kb }),
-                                (0, s.jsx)(ev, { language: f, setLanguage: C, align: "bottom" }),
+                                (0, s.jsx)("div", { className: eC.Kb }),
+                                (0, s.jsx)(ev, { language: f, setLanguage: x, align: "bottom" }),
                                 (0, s.jsx)(eN, {
-                                    wordWrap: x,
+                                    wordWrap: C,
                                     setWordWrap: A,
                                     language: f,
                                     renderMarkdown: E,
@@ -559,7 +559,7 @@ let eb = a.memo(
             [d, m] = a.useState(n.split(".").slice(-1)[0]),
             [h, p] = a.useState(!1),
             [f, g] = a.useState(!0),
-            [C, x] = a.useState(!0),
+            [x, C] = a.useState(!0),
             {
                 fileContents: A,
                 bytesLeft: E,
@@ -616,9 +616,9 @@ let eb = a.memo(
                           setLanguage: m,
                           wordWrap: f,
                           setWordWrap: g,
-                          renderMarkdown: C,
-                          setRenderMarkdown: x,
-                          className: r()(ex.mr, o),
+                          renderMarkdown: x,
+                          setRenderMarkdown: C,
+                          className: r()(eC.mr, o),
                       }),
                   },
                   t,
@@ -731,12 +731,12 @@ function e1(e) {
     function g(e, n) {
         (e.stopPropagation(), (0, eV.A)({ summary: t, channel: l, rating: n }));
     }
-    let x = eO.A.can(eJ.xBc.MANAGE_MESSAGES, l);
-    return (0, s.jsxs)(C.D, {
+    let C = eO.A.can(eJ.xBc.MANAGE_MESSAGES, l);
+    return (0, s.jsxs)(x.D, {
         className: e0.kL,
         onClick: c,
         onContextMenu: function (e) {
-            x &&
+            C &&
                 (0, eL.L3)(e, async () => {
                     let { default: e } = await n.e(443921).then(n.bind(n, 304232));
                     return (n) => (0, s.jsx)(e, { ...n, summary: t });
@@ -785,11 +785,11 @@ function e1(e) {
                 (0, s.jsxs)("div", {
                     className: e0.p_,
                     children: [
-                        (0, s.jsx)(C.D, {
+                        (0, s.jsx)(x.D, {
                             onClick: (e) => g(e, eX.P0.GOOD),
                             children: (0, s.jsx)(eF.A, { className: e0.O1, width: 12, height: 12 }),
                         }),
-                        (0, s.jsx)(C.D, {
+                        (0, s.jsx)(x.D, {
                             onClick: (e) => g(e, eX.P0.BAD),
                             children: (0, s.jsx)(eU.A, { className: e0.O1, width: 12, height: 12 }),
                         }),
@@ -864,138 +864,139 @@ let tc = a.memo(function (e) {
             waveform: c,
             durationSecs: u,
             onVolumeShow: h,
-            onVolumeHide: p,
-            onPlay: f,
-            onPause: g,
-            onError: x,
-            playbackCacheKey: A,
+            onVolumeHide: f,
+            onPlay: g,
+            onPause: C,
+            onError: A,
+            playbackCacheKey: E,
         } = e,
-        E = a.useRef(null),
-        j = a.useMemo(() => (null != A ? e9.Ay.getPlaybackPosition(A) : 0), [A]),
-        _ = (0, d.bG)([e9.Ay], () => e9.Ay.getPlaybackRate(e9.k0.VOICE_MESSAGE)),
-        [v, N] = a.useState(j > 0),
-        [I, y] = a.useState(j),
-        [S, b] = a.useState(u),
-        [M, T] = a.useState(!1),
+        j = a.useRef(null),
+        _ = a.useContext(H.wH),
+        v = a.useMemo(() => (null != E ? e9.Ay.getPlaybackPosition(E) : 0), [E]),
+        N = (0, d.bG)([e9.Ay], () => e9.Ay.getPlaybackRate(e9.k0.VOICE_MESSAGE)),
+        [I, y] = a.useState(v > 0),
+        [S, b] = a.useState(v),
+        [M, T] = a.useState(u),
         [w, L] = a.useState(!1),
-        [k, R] = a.useState(!1);
-    (0, H.b5)(() => L(!1), k);
-    let D = a.useRef(null);
-    (0, H.vL)(D);
-    let [O, P] = a.useState(!1),
-        [U, F] = a.useState("none"),
-        [V, B] = a.useState(() => ("function" == typeof l ? l() : l)),
-        G = a.useRef(void 0),
-        z = a.useCallback(() => {
-            (L((e) => !e), P(!0));
+        [k, R] = a.useState(!1),
+        [D, O] = a.useState(!1);
+    (0, H.b5)(() => R(!1), D);
+    let P = a.useRef(null);
+    (0, H.vL)(P);
+    let [U, F] = a.useState(!1),
+        [V, B] = a.useState("none"),
+        [G, z] = a.useState(() => ("function" == typeof l ? l() : l)),
+        K = a.useRef(void 0),
+        W = a.useCallback(() => {
+            (R((e) => !e), F(!0));
         }, []),
-        K = a.useCallback(() => {
-            F("metadata");
+        Y = a.useCallback(() => {
+            B("metadata");
         }, []),
-        W = a.useCallback((e) => {
+        q = a.useCallback((e) => {
             let t = e.currentTarget.duration;
-            isNaN(t) || b(t);
+            isNaN(t) || T(t);
         }, []),
-        Y = a.useCallback(
+        Q = a.useCallback(
             (e) => {
                 null != u &&
-                    null != A &&
-                    e7.h.dispatch({ type: "MEDIA_PLAYBACK_POSITION_UPDATE", cacheKey: A, position: e, duration: u });
+                    null != E &&
+                    e7.h.dispatch({ type: "MEDIA_PLAYBACK_POSITION_UPDATE", cacheKey: E, position: e, duration: u });
             },
-            [A, u],
+            [E, u],
         ),
-        q = a.useCallback(() => {
-            (L(!1),
-                null == G.current &&
-                    (G.current = setTimeout(() => {
-                        (N(!1), P(!1), (G.current = void 0));
+        Z = a.useCallback(() => {
+            (R(!1),
+                null == K.current &&
+                    (K.current = setTimeout(() => {
+                        (y(!1), F(!1), (K.current = void 0));
                     }, 500)));
         }, []),
-        Q = a.useCallback(() => {
-            k || (Y(0), q());
-        }, [q, k, Y]),
-        Z = a.useCallback((e) => {
-            let t = E.current;
-            null != t && (y(e), (t.currentTime = e), N(!0));
-        }, []),
         $ = a.useCallback(() => {
-            let e = E.current;
+            D || (Q(0), Z());
+        }, [Z, D, Q]),
+        J = a.useCallback((e) => {
+            let t = j.current;
+            null != t && (b(e), (t.currentTime = e), y(!0));
+        }, []),
+        X = a.useCallback(() => {
+            let e = j.current;
             if (null == e) return;
             let t = e.error;
-            x?.(t);
-        }, [x]),
-        J = a.useCallback(
+            A?.(t);
+        }, [A]),
+        ee = a.useCallback(
             (e) => {
                 let t = (0, tl.w)(e, 1);
-                (T(0 === t), B(t), i?.(t));
+                (L(0 === t), z(t), i?.(t));
             },
             [i],
         ),
-        X = a.useCallback(() => {
-            (T(!M), o?.(!M));
-        }, [M, o]),
-        ee = a.useCallback(() => {
-            R(!0);
-        }, []),
         et = a.useCallback(() => {
-            (R(!1), I === S && q(), Y(I));
-        }, [I, S, q, Y]),
-        en = a.useCallback(
+            (L(!w), o?.(!w));
+        }, [w, o]),
+        en = a.useCallback(() => {
+            O(!0);
+        }, []),
+        el = a.useCallback(() => {
+            (O(!1), S === M && Z(), Q(S));
+        }, [S, M, Z, Q]),
+        es = a.useCallback(
             (e) => {
-                let t = E.current;
-                null == S || null == t || (Z(e * S), clearTimeout(G.current), (G.current = void 0));
+                let t = j.current;
+                null == M || null == t || (J(e * M), clearTimeout(K.current), (K.current = void 0));
             },
-            [S, Z],
+            [M, J],
         );
     a.useEffect(() => {
-        !v && w && N(!0);
-    }, [w, v]);
-    let el = a.useRef(null),
-        es = { played: O, currentTime: I, onPause: g, onPlay: f },
-        ea = a.useRef(es);
+        !I && k && y(!0);
+    }, [k, I]);
+    let ea = a.useRef(null),
+        ei = { played: U, currentTime: S, onPause: C, onPlay: g },
+        er = a.useRef(ei);
     (a.useEffect(() => {
-        ea.current = es;
+        er.current = ei;
     }),
         a.useEffect(() => {
-            j > 0 && Z(j);
-        }, [j, Z]),
+            v > 0 && J(v);
+        }, [v, J]),
         a.useEffect(() => {
             let e;
             return (
-                w &&
-                    !k &&
+                k &&
+                    !D &&
                     (e = setInterval(() => {
-                        Y(E.current?.currentTime ?? 0);
+                        Q(j.current?.currentTime ?? 0);
                     }, tn.A.Millis.SECOND)),
                 () => {
                     null != e && clearInterval(e);
                 }
             );
-        }, [w, k, Y]),
+        }, [k, D, Q]),
         a.useEffect(() => {
-            let { played: e, currentTime: t, onPause: n, onPlay: l } = ea.current;
-            if (e || w)
-                if (w) ((el.current = performance.now()), l?.(!1, t, (E.current?.duration ?? 0) * tn.A.Millis.SECOND));
+            let { played: e, currentTime: t, onPause: n, onPlay: l } = er.current;
+            if (e || k)
+                if (k) ((ea.current = performance.now()), l?.(!1, t, (j.current?.duration ?? 0) * tn.A.Millis.SECOND));
                 else {
                     let e = performance.now(),
-                        l = el.current;
-                    (n?.(t, null != l ? (e - l) / 1e3 : 0), Y(t), (el.current = null));
+                        l = ea.current;
+                    (n?.(t, null != l ? (e - l) / 1e3 : 0), Q(t), (ea.current = null));
                 }
-        }, [w, n, S, Y]),
+        }, [k, n, M, Q]),
         a.useEffect(() => {
             let e;
             return (
                 !(function t() {
-                    let n = E.current;
-                    null == n || (y(n.currentTime), w && (e = requestAnimationFrame(t)));
+                    let n = j.current;
+                    null == n || (b(n.currentTime), k && (e = requestAnimationFrame(t)));
                 })(),
                 () => {
                     null != e && cancelAnimationFrame(e);
                 }
             );
-        }, [E, w, y]),
+        }, [j, k, b]),
         a.useEffect(() => {
-            if (w)
+            if (k)
                 return (
                     tt._.dispatch(eJ.jej.VOICE_MESSAGE_PLAYBACK_STARTED, { src: n }),
                     tt._.subscribe(eJ.jej.VOICE_MESSAGE_PLAYBACK_STARTED, e),
@@ -1005,106 +1006,112 @@ let tc = a.memo(function (e) {
                 );
             function e(e) {
                 let { src: t } = e;
-                n !== t && L(!1);
+                n !== t && R(!1);
             }
-        }, [n, w, L]));
-    let ei = w ? e2.PauseIcon : e5.PlayIcon,
-        er = w ? eh.intl.string(eh.t["3XohGn"]) : eh.intl.string(eh.t.AlHqHT),
-        eo = eh.intl.formatToPlainString(eh.t.LgCPMt, { playbackRate: _ }),
-        ec = `${_.toString().replace(/^0/, "")}X`;
+        }, [n, k, R]));
+    let eo = k ? e2.PauseIcon : e5.PlayIcon,
+        ec = k ? eh.intl.string(eh.t["3XohGn"]) : eh.intl.string(eh.t.AlHqHT),
+        eu = eh.intl.formatToPlainString(eh.t.LgCPMt, { playbackRate: N }),
+        ed = `${N.toString().replace(/^0/, "")}X`;
     t =
         "Safari" === platform.name
             ? (0, s.jsx)(a.Suspense, {
                   children: (0, s.jsx)(tr, {
-                      ref: E,
+                      ref: j,
                       className: ti.Zn,
                       src: n,
-                      preload: U,
-                      playing: w && !k,
-                      onEnded: Q,
-                      onLoadedMetadata: W,
-                      onError: $,
-                      muted: M,
-                      volume: V,
-                      playbackRate: _,
+                      preload: V,
+                      playing: k && !D,
+                      onEnded: $,
+                      onLoadedMetadata: q,
+                      onError: X,
+                      muted: w,
+                      volume: G,
+                      playbackRate: N,
                   }),
               })
             : (0, s.jsx)(e8.A, {
-                  ref: E,
+                  ref: j,
                   className: ti.Zn,
                   controls: !1,
-                  preload: U,
-                  onEnded: Q,
-                  onLoadedMetadata: W,
-                  onError: $,
-                  muted: M,
-                  volume: V,
-                  playbackRate: _,
-                  playing: w && !k,
+                  preload: V,
+                  onEnded: $,
+                  onLoadedMetadata: q,
+                  onError: X,
+                  muted: w,
+                  volume: G,
+                  playbackRate: N,
+                  playing: k && !D,
                   children: (0, s.jsx)("source", { src: n }),
               });
-    let eu = (0, d.bG)([e6.Ay], () => e6.Ay.useReducedMotion);
-    return (0, s.jsxs)("div", {
-        ref: D,
-        className: r()(ti.kL, { [ti.he]: w }),
-        onMouseEnter: K,
-        role: "region",
-        "aria-label": eh.intl.string(eh.t.c8U6xd),
-        children: [
-            (0, s.jsx)("div", {
-                className: ti.Kl,
-                children: (0, s.jsx)("div", { className: r()(ti.fq, { [ti.VN]: eu }) }),
+    let em = (0, d.bG)([e6.Ay], () => e6.Ay.useReducedMotion);
+    return (0, s.jsx)("div", {
+        className: r()(ti.iE, { [ti.DU]: _ }),
+        children: (0, s.jsx)("div", {
+            ref: P,
+            className: r()(ti.kL, { [ti.he]: k }),
+            onMouseEnter: Y,
+            role: "region",
+            "aria-label": eh.intl.string(eh.t.c8U6xd),
+            children: (0, s.jsxs)(p.xp, {
+                containerRef: P,
+                children: [
+                    (0, s.jsx)("div", {
+                        className: ti.Kl,
+                        children: (0, s.jsx)("div", { className: r()(ti.fq, { [ti.VN]: em }) }),
+                    }),
+                    (0, s.jsx)(x.D, {
+                        className: ti.k0,
+                        onClick: W,
+                        "aria-label": ec,
+                        children: (0, s.jsx)(eo, { className: ti.uZ, color: "currentColor", size: "sm" }),
+                    }),
+                    (0, s.jsx)(ts.A, {
+                        className: ti.ou,
+                        waveform: c,
+                        currentTime: S,
+                        duration: M ?? 1,
+                        playing: k,
+                        played: I,
+                        onDrag: es,
+                        onDragStart: en,
+                        onDragEnd: el,
+                    }),
+                    (0, s.jsx)(to, { played: I, currentTime: S, duration: M }),
+                    (0, s.jsx)(x.D, {
+                        className: ti.LJ,
+                        onClick: () => {
+                            var e, t;
+                            let n;
+                            return (
+                                (n = (ta.CA.indexOf(N) + 1) % ta.CA.length),
+                                void ((e = ta.CA[n]),
+                                (t = e9.k0.VOICE_MESSAGE),
+                                e7.h.dispatch({ type: "MEDIA_PLAYBACK_RATE_UPDATE", rate: e, playbackType: t }))
+                            );
+                        },
+                        "aria-label": eu,
+                        children: (0, s.jsx)(m.E, { variant: "body-xs/semibold", className: ti.Sn, children: ed }),
+                    }),
+                    (0, s.jsx)(te.A, {
+                        className: ti.bk,
+                        iconClassName: ti._j,
+                        iconColor: "currentColor",
+                        sliderWrapperClassName: ti.MQ,
+                        muted: w,
+                        value: (0, tl.M)(G, 1),
+                        minValue: 0,
+                        maxValue: 1,
+                        currentWindow: window,
+                        onValueChange: ee,
+                        onToggleMute: et,
+                        onVolumeShow: h,
+                        onVolumeHide: f,
+                    }),
+                    t,
+                ],
             }),
-            (0, s.jsx)(C.D, {
-                className: ti.k0,
-                onClick: z,
-                "aria-label": er,
-                children: (0, s.jsx)(ei, { className: ti.uZ, color: "currentColor", size: "sm" }),
-            }),
-            (0, s.jsx)(ts.A, {
-                className: ti.ou,
-                waveform: c,
-                currentTime: I,
-                duration: S ?? 1,
-                playing: w,
-                played: v,
-                onDrag: en,
-                onDragStart: ee,
-                onDragEnd: et,
-            }),
-            (0, s.jsx)(to, { played: v, currentTime: I, duration: S }),
-            (0, s.jsx)(C.D, {
-                className: ti.LJ,
-                onClick: () => {
-                    var e, t;
-                    let n;
-                    return (
-                        (n = (ta.CA.indexOf(_) + 1) % ta.CA.length),
-                        void ((e = ta.CA[n]),
-                        (t = e9.k0.VOICE_MESSAGE),
-                        e7.h.dispatch({ type: "MEDIA_PLAYBACK_RATE_UPDATE", rate: e, playbackType: t }))
-                    );
-                },
-                "aria-label": eo,
-                children: (0, s.jsx)(m.E, { variant: "body-xs/semibold", className: ti.Sn, children: ec }),
-            }),
-            (0, s.jsx)(te.A, {
-                className: ti.bk,
-                iconClassName: ti._j,
-                iconColor: "currentColor",
-                sliderWrapperClassName: ti.MQ,
-                muted: M,
-                value: (0, tl.M)(V, 1),
-                minValue: 0,
-                maxValue: 1,
-                currentWindow: window,
-                onValueChange: J,
-                onToggleMute: X,
-                onVolumeShow: h,
-                onVolumeHide: p,
-            }),
-            t,
-        ],
+        }),
     });
 });
 var tu = n(287809),
@@ -1114,8 +1121,8 @@ var tu = n(287809),
     tp = n(838541),
     tf = n(521732),
     tg = n(650583),
-    tC = n(959760);
-function tx(e) {
+    tx = n(959760);
+function tC(e) {
     return (t) => {
         (e?.(t), (0, th.ls)(t));
     };
@@ -1130,7 +1137,7 @@ function tE(e) {
     return (0, s.jsxs)("div", {
         role: "dialog",
         "aria-label": eh.intl.string(eh.t.fSiQ3A),
-        className: tC.ob,
+        className: tx.ob,
         tabIndex: -1,
         onKeyDown: (e) => {
             e.key === tg.N$.Escape && setTimeout(() => n.current?.focus(), 0);
@@ -1140,10 +1147,10 @@ function tE(e) {
                 variant: "body-xs/semibold",
                 color: "none",
                 tag: "span",
-                className: tC.k_,
+                className: tx.k_,
                 children: eh.intl.string(eh.t.fSiQ3A),
             }),
-            (0, s.jsx)(m.E, { variant: "body-md/normal", color: "none", tag: "span", className: tC.a7, children: t }),
+            (0, s.jsx)(m.E, { variant: "body-md/normal", color: "none", tag: "span", className: tx.a7, children: t }),
         ],
     });
 }
@@ -1164,7 +1171,7 @@ function t_(e) {
         m = a.useRef(null);
     return !c && (n || u) && null != t && tj({ alt: t, disableAltTextDisplay: l, hiddenSpoilers: i })
         ? (0, s.jsx)("div", {
-              className: tC.NO,
+              className: tx.NO,
               children: (0, s.jsx)(h.Y, {
                   targetElementRef: m,
                   animation: h.Y.Animation.FADE,
@@ -1179,7 +1186,7 @@ function t_(e) {
                               "aria-label": eh.intl.string(eh.t.fSiQ3A),
                               onMouseEnter: () => d(!0),
                               onMouseLeave: () => d(!1),
-                              className: r()(tC.DV, { [tC.yZ]: !0, [tC.I5]: o }),
+                              className: r()(tx.DV, { [tx.yZ]: !0, [tx.I5]: o }),
                               children: eh.intl.string(eh.t.jCV1Tz),
                           }),
                       }),
@@ -1203,8 +1210,8 @@ function tv(e) {
             reducedSizeAltTextButton: f,
             ...g
         } = e,
-        C = tx(t),
-        x = tA(n);
+        x = tC(t),
+        C = tA(n);
     ((l = null == l ? th.v1 : l), (i = null == i ? th.uj : i));
     let A = a.useContext(H.wH),
         [E, j] = a.useState(!0),
@@ -1219,8 +1226,8 @@ function tv(e) {
                 mediaLayoutType: p,
                 onControlsHide: () => j(!1),
                 onControlsShow: () => j(!0),
-                onMute: x,
-                onVolumeChange: C,
+                onMute: C,
+                onVolumeChange: x,
                 renderLinkComponent: tb,
                 renderOverlayContent: c,
                 volume: l,
@@ -1240,7 +1247,7 @@ function tv(e) {
                     variant: "body-xs/medium",
                     color: "text-muted",
                     tag: "span",
-                    className: tC.R5,
+                    className: tx.R5,
                     children: r,
                 }),
         ],
@@ -1259,7 +1266,7 @@ function tI(e) {
             renderAdjacentContent: o,
             ...c
         } = e,
-        u = tx(t),
+        u = tC(t),
         d = tA(l);
     return (
         (n = null == n ? th.v1 : n),
@@ -1284,7 +1291,7 @@ function tI(e) {
 }
 function ty(e) {
     let { onVolumeChange: t, volume: n, onMute: l, ...a } = e,
-        i = tx(t),
+        i = tC(t),
         r = tA(l);
     return ((n = null == n ? th.v1 : n), (0, s.jsx)(tc, { ...a, onVolumeChange: i, onMute: r, volume: n }));
 }
@@ -1301,21 +1308,21 @@ function tS(e) {
             imageContainerStyle: f,
             mosaicStyleAlt: g,
         } = e,
-        C = d === tp.d.MOSAIC || !0 === g,
-        x = !c && e4._z.getSetting() && null != t && "" !== t && !0 !== n,
+        x = d === tp.d.MOSAIC || !0 === g,
+        C = !c && e4._z.getSetting() && null != t && "" !== t && !0 !== n,
         A = a.createRef();
     return (0, s.jsxs)("div", {
-        className: r()(tC.fo, i),
+        className: r()(tx.fo, i),
         children: [
             (0, s.jsxs)("div", {
-                className: r()(tC.ZS, o),
+                className: r()(tx.ZS, o),
                 style: f,
                 children: [(0, s.jsx)(L, { ...e }), null != l && l()],
             }),
-            C &&
-                x &&
+            x &&
+                C &&
                 (0, s.jsx)("div", {
-                    className: tC.Y1,
+                    className: tx.Y1,
                     children: (0, s.jsx)(h.Y, {
                         targetElementRef: A,
                         animation: h.Y.Animation.FADE,
@@ -1328,19 +1335,19 @@ function tS(e) {
                                     type: "button",
                                     ref: A,
                                     "aria-label": eh.intl.string(eh.t.fSiQ3A),
-                                    className: r()(tC.DV, { [tC.I5]: u }),
+                                    className: r()(tx.DV, { [tx.I5]: u }),
                                     children: eh.intl.string(eh.t.jCV1Tz),
                                 }),
                             }),
                     }),
                 }),
-            !C &&
-                x &&
+            !x &&
+                C &&
                 (0, s.jsx)(m.E, {
                     variant: "body-xs/medium",
                     color: "text-muted",
                     tag: "span",
-                    className: tC.R5,
+                    className: tx.R5,
                     children: t,
                 }),
         ],
@@ -1368,10 +1375,10 @@ let tL = (e) => {
                 ? null
                 : (0, s.jsxs)("div", {
                       onClick: a,
-                      className: r()(tC.Sg, l),
+                      className: r()(tx.Sg, l),
                       children: [
                           (0, s.jsx)("div", {
-                              className: tC.$I,
+                              className: tx.$I,
                               children: (function (e) {
                                   switch (e) {
                                       case 0:
@@ -1404,8 +1411,8 @@ let tL = (e) => {
                                 })
                               : (0, s.jsx)(g.y, {
                                     type: g.y.Type.PULSING_ELLIPSIS,
-                                    className: tC.u1,
-                                    itemClassName: tC.$N,
+                                    className: tx.u1,
+                                    itemClassName: tx.$N,
                                 }),
                       ],
                   }),
@@ -1417,20 +1424,20 @@ function tk(e) {
         children: (e) =>
             e.disableInteractions
                 ? null
-                : (0, s.jsxs)(C.D, {
-                      className: r()(tC._5, l),
+                : (0, s.jsxs)(x.D, {
+                      className: r()(tx._5, l),
                       onClick: t,
                       focusProps: { offset: { top: 4, right: 4, bottom: 12, left: 4 } },
                       children: [
-                          (0, s.jsx)("div", { className: tC.$I, children: eh.intl.string(eh.t["1zUvlw"]) }),
+                          (0, s.jsx)("div", { className: tx.$I, children: eh.intl.string(eh.t["1zUvlw"]) }),
                           n
                               ? (0, s.jsx)(g.y, {
                                     type: g.y.Type.PULSING_ELLIPSIS,
-                                    className: tC.u1,
-                                    itemClassName: tC.$N,
+                                    className: tx.u1,
+                                    itemClassName: tx.$N,
                                 })
                               : (0, s.jsx)("div", {
-                                    className: r()(tC.hQ, tC.d3),
+                                    className: r()(tx.hQ, tx.d3),
                                     children: eh.intl.string(eh.t.TdQXA8),
                                 }),
                       ],
@@ -1462,30 +1469,30 @@ function tR(e) {
     return c
         ? null
         : (0, s.jsxs)("div", {
-              className: r()(tC.eb, { [tC.y7]: c }),
+              className: r()(tx.eb, { [tx.y7]: c }),
               children: [
                   (0, s.jsx)(p.vN, {
                       offset: 4,
                       children: (0, s.jsx)("button", {
                           type: "button",
-                          className: tC.$I,
+                          className: tx.$I,
                           onClick: i,
                           "aria-label": eh.intl.string(eh.t.z0Mkp3),
                           "aria-describedby": l,
-                          children: (0, s.jsx)("span", { id: l, className: tC.Ln, children: t }),
+                          children: (0, s.jsx)("span", { id: l, className: tx.Ln, children: t }),
                       }),
                   }),
                   (0, s.jsx)("div", {
-                      className: tC._o,
+                      className: tx._o,
                       children: (0, s.jsx)(p.vN, {
                           offset: 4,
                           children: (0, s.jsxs)("button", {
                               type: "button",
                               onClick: o,
-                              className: tC.hQ,
+                              className: tx.hQ,
                               children: [
-                                  (0, s.jsx)("span", { className: tC.vE, children: eh.intl.string(eh.t.e6RscS) }),
-                                  (0, s.jsx)(x.ChatCheckIcon, { size: "md", color: "currentColor", className: tC.t3 }),
+                                  (0, s.jsx)("span", { className: tx.vE, children: eh.intl.string(eh.t.e6RscS) }),
+                                  (0, s.jsx)(C.ChatCheckIcon, { size: "md", color: "currentColor", className: tx.t3 }),
                               ],
                           }),
                       }),
@@ -1664,56 +1671,56 @@ function tD(e) {
             ? null
             : (0, s.jsxs)("div", {
                   ref: o,
-                  className: r()(tC.dw, tC.jh),
+                  className: r()(tx.dw, tx.jh),
                   children: [
                       (0, s.jsx)("div", {
-                          className: tC.qm,
-                          children: (0, s.jsx)(C.D, {
-                              className: tC.TQ,
+                          className: tx.qm,
+                          children: (0, s.jsx)(x.D, {
+                              className: tx.TQ,
                               "aria-label": eh.intl.string(eh.t.RT3MPz),
                               onClick: O,
                               children: (0, s.jsxs)("div", {
-                                  className: r()({ [tC.hN]: !L, [tC.Ap]: L }),
+                                  className: r()({ [tx.hN]: !L, [tx.Ap]: L }),
                                   children: [
-                                      (0, s.jsx)(A.TopicsIcon, { size: "xs", color: "currentColor", className: tC.Vd }),
+                                      (0, s.jsx)(A.TopicsIcon, { size: "xs", color: "currentColor", className: tx.Vd }),
                                       (0, s.jsx)(m.E, {
                                           variant: "body-sm/medium",
-                                          className: r()(tC.$U, tC.lc),
+                                          className: r()(tx.$U, tx.lc),
                                           children: K,
                                       }),
                                       (0, s.jsx)(td.A, {
                                           width: 16,
                                           height: 16,
                                           direction: td.A.Directions.DOWN,
-                                          className: tC.HB,
+                                          className: tx.HB,
                                       }),
                                   ],
                               }),
                           }),
                       }),
-                      (0, s.jsx)(C.D, { onClick: G, className: tC.ij, children: n }),
-                      (0, s.jsxs)(C.D, {
+                      (0, s.jsx)(x.D, { onClick: G, className: tx.ij, children: n }),
+                      (0, s.jsxs)(x.D, {
                           onClick: z,
-                          className: r()(tC.hQ, tC.NX),
+                          className: r()(tx.hQ, tx.NX),
                           children: [
-                              (0, s.jsx)("div", { className: tC.$U, children: eh.intl.string(eh.t.e6RscS) }),
-                              (0, s.jsx)(x.ChatCheckIcon, { size: "md", color: "currentColor", className: tC.t3 }),
+                              (0, s.jsx)("div", { className: tx.$U, children: eh.intl.string(eh.t.e6RscS) }),
+                              (0, s.jsx)(C.ChatCheckIcon, { size: "md", color: "currentColor", className: tx.t3 }),
                           ],
                       }),
                       L &&
                           (0, s.jsxs)("div", {
-                              className: tC.A1,
+                              className: tx.A1,
                               children: [
                                   (0, s.jsxs)("div", {
-                                      className: tC.ke,
+                                      className: tx.ke,
                                       children: [
                                           (0, s.jsxs)("div", {
-                                              className: tC.Ne,
+                                              className: tx.Ne,
                                               children: [
                                                   (0, s.jsx)(A.TopicsIcon, {
                                                       size: "custom",
                                                       color: "currentColor",
-                                                      className: tC.vl,
+                                                      className: tx.vl,
                                                       width: 18,
                                                       height: 20,
                                                   }),
@@ -1723,18 +1730,18 @@ function tD(e) {
                                                       lineClamp: 1,
                                                       children: eh.intl.string(eh.t.q21fUr),
                                                   }),
-                                                  (0, s.jsx)(F.A, { className: tC.Zx }),
+                                                  (0, s.jsx)(F.A, { className: tx.Zx }),
                                               ],
                                           }),
-                                          (0, s.jsx)(C.D, {
+                                          (0, s.jsx)(x.D, {
                                               "aria-label": eh.intl.string(eh.t.cpT0Cq),
                                               onClick: O,
-                                              className: tC.oX,
+                                              className: tx.oX,
                                               children: (0, s.jsx)(j.XSmallIcon, { size: "md", color: "currentColor" }),
                                           }),
                                       ],
                                   }),
-                                  (0, s.jsx)(_.Ip, { ref: f, className: tC.Pe, fade: !0, children: B }),
+                                  (0, s.jsx)(_.Ip, { ref: f, className: tx.Pe, fade: !0, children: B }),
                               ],
                           }),
                   ],
@@ -1772,7 +1779,7 @@ function tP(e) {
                 channel_type: t.type,
             });
     }, [f, g, t.guild_id, t.id, t.type]);
-    let x = (0, d.bG)(
+    let C = (0, d.bG)(
             [tu.default],
             () => f?.map((e) => e.people?.map((e) => tu.default.getUser(e) ?? null).filter(eK.Vq)) ?? [],
             [f],
@@ -1903,8 +1910,8 @@ function tP(e) {
             [G],
         ));
     let z = a.useMemo(
-        () => (0, s.jsx)(e3, { channel: t, summaries: f, summariesMembers: x, selectTopic: U, setOpen: B }),
-        [f, x, U, B, t],
+        () => (0, s.jsx)(e3, { channel: t, summaries: f, summariesMembers: C, selectTopic: U, setOpen: B }),
+        [f, C, U, B, t],
     );
     if (!(0, d.bG)([eT.A], () => eT.A.shouldShowTopicsBar())) return null;
     let K = eh.intl.string(eh.t["38qwgO"]);
@@ -1914,50 +1921,50 @@ function tP(e) {
             ? null
             : (0, s.jsxs)("div", {
                   ref: i,
-                  className: r()(tC.$T, tC.jh),
+                  className: r()(tx.$T, tx.jh),
                   children: [
                       (0, s.jsxs)("div", {
-                          className: tC.sE,
+                          className: tx.sE,
                           children: [
-                              (0, s.jsx)(C.D, {
-                                  className: tC.LP,
+                              (0, s.jsx)(x.D, {
+                                  className: tx.LP,
                                   "aria-label": eh.intl.string(eh.t.RT3MPz),
                                   onClick: O,
                                   children: (0, s.jsxs)("div", {
-                                      className: r()({ [tC.Nv]: !L, [tC.An]: L }),
+                                      className: r()({ [tx.Nv]: !L, [tx.An]: L }),
                                       children: [
                                           (0, s.jsx)(A.TopicsIcon, {
                                               size: "xs",
                                               color: "currentColor",
-                                              className: tC.Np,
+                                              className: tx.Np,
                                           }),
-                                          (0, s.jsx)(m.E, { className: tC.r1, variant: "body-sm/medium", children: K }),
+                                          (0, s.jsx)(m.E, { className: tx.r1, variant: "body-sm/medium", children: K }),
                                           (0, s.jsx)(td.A, {
                                               width: 16,
                                               height: 16,
                                               direction: td.A.Directions.DOWN,
-                                              className: tC._l,
+                                              className: tx._l,
                                           }),
                                       ],
                                   }),
                               }),
                               (0, s.jsxs)("div", {
-                                  className: tC.Yk,
+                                  className: tx.Yk,
                                   children: [
-                                      (0, s.jsx)(C.D, {
+                                      (0, s.jsx)(x.D, {
                                           "aria-label": eh.intl.string(eh.t["4huCnC"]),
                                           onClick: V,
-                                          className: r()(tC.ZM, tC.vz, { [tC.jf]: null == M }),
+                                          className: r()(tx.ZM, tx.vz, { [tx.jf]: null == M }),
                                           children: (0, s.jsx)(td.A, {
                                               width: 16,
                                               height: 16,
                                               direction: td.A.Directions.UP,
                                           }),
                                       }),
-                                      (0, s.jsx)(C.D, {
+                                      (0, s.jsx)(x.D, {
                                           "aria-label": eh.intl.string(eh.t["58KOoF"]),
                                           onClick: H,
-                                          className: r()(tC.ZM, tC.mt, { [tC.jf]: null == b }),
+                                          className: r()(tx.ZM, tx.mt, { [tx.jf]: null == b }),
                                           children: (0, s.jsx)(td.A, {
                                               width: 16,
                                               height: 16,
@@ -1970,18 +1977,18 @@ function tP(e) {
                       }),
                       L &&
                           (0, s.jsxs)("div", {
-                              className: tC.A1,
+                              className: tx.A1,
                               children: [
                                   (0, s.jsxs)("div", {
-                                      className: tC.ke,
+                                      className: tx.ke,
                                       children: [
                                           (0, s.jsxs)("div", {
-                                              className: tC.Ne,
+                                              className: tx.Ne,
                                               children: [
                                                   (0, s.jsx)(A.TopicsIcon, {
                                                       size: "custom",
                                                       color: "currentColor",
-                                                      className: tC.vl,
+                                                      className: tx.vl,
                                                       width: 18,
                                                       height: 20,
                                                   }),
@@ -1991,18 +1998,18 @@ function tP(e) {
                                                       lineClamp: 1,
                                                       children: eh.intl.string(eh.t.q21fUr),
                                                   }),
-                                                  (0, s.jsx)(F.A, { className: tC.Zx }),
+                                                  (0, s.jsx)(F.A, { className: tx.Zx }),
                                               ],
                                           }),
-                                          (0, s.jsx)(C.D, {
+                                          (0, s.jsx)(x.D, {
                                               "aria-label": eh.intl.string(eh.t.cpT0Cq),
                                               onClick: O,
-                                              className: tC.oX,
+                                              className: tx.oX,
                                               children: (0, s.jsx)(j.XSmallIcon, { size: "md", color: "currentColor" }),
                                           }),
                                       ],
                                   }),
-                                  (0, s.jsx)(_.Ip, { ref: p, className: tC.Pe, fade: !0, children: z }),
+                                  (0, s.jsx)(_.Ip, { ref: p, className: tx.Pe, fade: !0, children: z }),
                               ],
                           }),
                   ],
@@ -2012,18 +2019,18 @@ function tP(e) {
 function tU(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
     return (0, s.jsxs)("div", {
-        className: tC.YL,
+        className: tx.YL,
         children: [
             (0, s.jsx)(m.E, {
                 color: "none",
                 variant: "body-sm/semibold",
                 lineClamp: 1,
-                className: tC.Ld,
+                className: tx.Ld,
                 children: e,
             }),
             t &&
                 (0, s.jsx)(m.E, {
-                    className: tC.$o,
+                    className: tx.$o,
                     color: "text-muted",
                     variant: "body-sm/normal",
                     children: eh.intl.string(eh.t["515vjG"]),
