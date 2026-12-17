@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698006",
-        l = "17762fcc1d3ac14fcd5af18636d6b9cf51cc3296".substring(0, 7),
+        n = "698013",
+        l = "1c7fad0e21969b36b0ef403ef7297f4bee336aa9".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797533284721", !1) : null,
+        u = null != c ? (0, eQ.A)("1797533468866", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1097,9 +1097,9 @@ function e5() {
     });
 }
 var e6 = n(402651),
-    e2 = n(669067),
+    e3 = n(669067),
     e8 = n(830543),
-    e3 = n(953056);
+    e2 = n(953056);
 let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
@@ -1133,7 +1133,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e5,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e2._)(e);
+                  e4.has(e) || (0, e3._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e3.P,
+            className: e2.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e3.t,
+        className: e2.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
