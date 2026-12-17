@@ -97,9 +97,6 @@ class l extends r.A {
             (this.promotionKey = e.promotionKey),
             (this.priority = e.priority ?? 101));
     }
-    get isBogo() {
-        return this.promotionType === s.pt.BOGO;
-    }
     get isMarketingMoment() {
         return this.promotionType === s.pt.MARKETING_MOMENT;
     }
