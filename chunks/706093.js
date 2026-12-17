@@ -1,9 +1,9 @@
-(l.r(s), l.d(s, { default: () => U }));
+(l.r(s), l.d(s, { default: () => R }));
 var n = l(477900),
-    i = l(582128),
-    t = l(855986),
-    a = l(976860),
-    r = l(696451),
+    t = l(582128),
+    i = l(855986),
+    r = l(976860),
+    a = l(696451),
     d = l(71393),
     c = l(576705),
     o = l(503698),
@@ -12,147 +12,142 @@ var n = l(477900),
     x = l(315629),
     h = l(707554),
     j = l(534514),
-    A = l(834730),
-    f = l(65593),
-    p = l(381991),
-    N = l(281635),
-    v = l(661470),
+    f = l(834730),
+    A = l(65593),
+    p = l(281635),
+    N = l(661470),
     g = l(233470),
-    b = l(631631),
-    E = l(186209),
-    y = l(565039),
-    G = l(644220),
-    k = l(230580),
-    C = l(671326),
-    D = l(655819),
-    I = l(443322),
-    M = l(11260),
-    _ = l(942393),
-    w = l(322303),
-    L = l(698638),
-    P = l(258576),
-    Y = l(146587),
-    H = l(606128),
-    O = l(584723);
-function Q(e) {
+    v = l(631631),
+    b = l(186209),
+    E = l(644220),
+    y = l(230580),
+    G = l(671326),
+    k = l(655819),
+    C = l(443322),
+    D = l(11260),
+    I = l(942393),
+    _ = l(322303),
+    M = l(698638),
+    w = l(258576),
+    L = l(146587),
+    Y = l(606128),
+    H = l(584723);
+function O(e) {
     let { guildId: s } = e,
-        l = (0, t.bG)([d.A], () => d.A.getGuild(s)?.name, [s]),
-        { participating: a, shared: r, fetchState: c } = (0, b.A)(s),
-        o = a.length > 0 || r.length > 0,
-        Q = (0, N.A)(),
-        R = i.useMemo(() => (0, I.H)().slice(0, 10), []),
-        { canCreate: S, busy: U, promptBoxProps: W, importInput: q, addDroppedFiles: z, copyPrompt: B } = (0, M.A)(s),
-        F = i.useRef(null),
-        { ref: J, columns: K } = (0, w.A)(),
-        T = (0, _.A)(B, F);
+        l = (0, i.bG)([d.A], () => d.A.getGuild(s)?.name, [s]),
+        { participating: r, shared: a, fetchState: c } = (0, v.A)(s),
+        o = r.length > 0 || a.length > 0,
+        O = (0, p.A)(),
+        P = t.useMemo(() => (0, C.H)().slice(0, 10), []),
+        { canCreate: Q, busy: R, promptBoxProps: S, importInput: U, addDroppedFiles: W, copyPrompt: q } = (0, D.A)(s),
+        z = t.useRef(null),
+        { ref: B, columns: F } = (0, _.A)(),
+        J = (0, I.A)(q, z);
     return (0, n.jsx)("div", {
-        className: u()(O.MY, H.TU),
+        className: u()(H.MY, Y.TU),
         children: (0, n.jsxs)("main", {
-            ref: J,
-            className: O.iW,
+            ref: B,
+            className: H.iW,
             children: [
-                U || !S
+                R || !Q
                     ? null
-                    : (0, n.jsx)(f.A, {
-                          title: Y.intl.string(P.default.gy7byi),
-                          description: Y.intl.string(P.default["dkv/WO"]),
-                          icons: L.ir,
-                          onDrop: z,
+                    : (0, n.jsx)(A.A, {
+                          title: L.intl.string(w.default.gy7byi),
+                          description: L.intl.string(w.default["dkv/WO"]),
+                          icons: M.ir,
+                          onDrop: W,
                       }),
                 (0, n.jsx)(m.Ip, {
-                    ref: F,
-                    className: O.XG,
+                    ref: z,
+                    className: H.XG,
                     children: (0, n.jsxs)("div", {
-                        className: O.Qs,
+                        className: H.Qs,
                         children: [
-                            (0, n.jsx)(x.h, { color: "blue", className: O.D7, "aria-hidden": !0 }),
+                            (0, n.jsx)(x.h, { color: "blue", className: H.D7, "aria-hidden": !0 }),
                             (0, n.jsx)("div", {
-                                className: O.fi,
+                                className: H.fi,
                                 children: (0, n.jsxs)(h.F, {
                                     component: (0, n.jsxs)("div", {
-                                        className: O.wx,
+                                        className: H.wx,
                                         children: [
                                             (0, n.jsxs)(j.D, {
                                                 variant: "nitro-md",
                                                 color: "text-muted",
                                                 children: [
-                                                    Y.intl.string(P.default["t5Ls6/"]),
-                                                    (0, n.jsx)(A.E, {
+                                                    L.intl.string(w.default["t5Ls6/"]),
+                                                    (0, n.jsx)(f.E, {
                                                         tag: "span",
                                                         variant: "nitro-md",
                                                         color: "text-default",
                                                         lineClamp: 2,
-                                                        className: O.L5,
+                                                        className: H.L5,
                                                         children: l,
                                                     }),
                                                 ],
                                             }),
-                                            (0, n.jsx)(A.E, {
+                                            (0, n.jsx)(f.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
-                                                className: O.h_,
-                                                children: Y.intl.string(P.default.pSeyOn),
+                                                className: H.h_,
+                                                children: L.intl.string(w.default.pSeyOn),
                                             }),
                                         ],
                                     }),
                                     children: [
-                                        S
+                                        Q
                                             ? (0, n.jsxs)("div", {
-                                                  className: O.DA,
+                                                  className: H.DA,
                                                   children: [
-                                                      (0, n.jsx)(k.A, { ...W, variant: "serverHome" }),
-                                                      q,
-                                                      (0, n.jsx)(A.E, {
+                                                      (0, n.jsx)(y.A, { ...S, variant: "serverHome" }),
+                                                      U,
+                                                      (0, n.jsx)(f.E, {
                                                           variant: "footnote/normal",
                                                           color: "text-muted",
-                                                          className: O.C5,
-                                                          children: Y.intl.string(P.default.hebdhA),
+                                                          className: H.C5,
+                                                          children: L.intl.string(w.default.hebdhA),
                                                       }),
                                                   ],
                                               })
-                                            : (0, n.jsx)("div", {
-                                                  className: u()(O.sc, O.C5),
-                                                  children: (0, n.jsx)(y.A, { onMakePersonalApp: p.o }),
-                                              }),
-                                        null != Q
+                                            : null,
+                                        null != O
                                             ? (0, n.jsx)("div", {
-                                                  className: O.sc,
-                                                  children: (0, n.jsx)(D.A, {
-                                                      title: Y.intl.string(P.default.CQoo1j),
-                                                      action: (0, n.jsx)(v.D, { noteId: Q.id }),
-                                                      children: (0, n.jsx)(v.x, { note: Q }, Q.id),
+                                                  className: H.sc,
+                                                  children: (0, n.jsx)(k.A, {
+                                                      title: L.intl.string(w.default.CQoo1j),
+                                                      action: (0, n.jsx)(N.D, { noteId: O.id }),
+                                                      children: (0, n.jsx)(N.x, { note: O }, O.id),
                                                   }),
                                               })
                                             : null,
                                         o
                                             ? (0, n.jsx)(
-                                                  C.A,
+                                                  G.A,
                                                   {
-                                                      className: O.Nr,
+                                                      className: H.Nr,
                                                       guildId: s,
-                                                      participating: a,
-                                                      shared: r,
-                                                      columns: K,
+                                                      participating: r,
+                                                      shared: a,
+                                                      columns: F,
                                                   },
                                                   s,
                                               )
                                             : "success" !== c
                                               ? (0, n.jsx)("div", {
-                                                    className: O.Nr,
-                                                    children: (0, n.jsx)(G.A, {
+                                                    className: H.Nr,
+                                                    children: (0, n.jsx)(E.A, {
                                                         failed: "error" === c,
                                                         onRetry: () => (0, g.EY)(s),
                                                     }),
                                                 })
                                               : null,
                                         (0, n.jsx)("div", {
-                                            className: u()(O.Nr, O.Nq),
-                                            children: (0, n.jsx)(D.A, {
-                                                title: Y.intl.string(P.default.sJEboV),
-                                                children: (0, n.jsx)(E.A, {
-                                                    inspirations: R,
-                                                    onCopyPrompt: S ? T : void 0,
-                                                    columns: K,
+                                            className: u()(H.Nr, H.Nq),
+                                            children: (0, n.jsx)(k.A, {
+                                                title: L.intl.string(w.default.sJEboV),
+                                                children: (0, n.jsx)(b.A, {
+                                                    inspirations: P,
+                                                    onCopyPrompt: Q ? J : void 0,
+                                                    columns: F,
                                                 }),
                                             }),
                                         }),
@@ -166,30 +161,30 @@ function Q(e) {
         }),
     });
 }
-var R = l(313537),
-    S = l(652215);
-function U(e) {
+var P = l(313537),
+    Q = l(652215);
+function R(e) {
     let { guildId: s, projectId: l } = e,
-        o = (0, t.yK)([r.Ay], () => r.Ay.getSelfMember(s)?.roles ?? [], [s]),
-        u = (0, t.bG)(
+        o = (0, i.yK)([a.Ay], () => a.Ay.getSelfMember(s)?.roles ?? [], [s]),
+        u = (0, i.bG)(
             [d.A, c.A],
             () => {
                 let e = d.A.getGuild(s);
-                return null != e && c.A.can(S.xBc.MANAGE_GUILD, e);
+                return null != e && c.A.can(Q.xBc.MANAGE_GUILD, e);
             },
             [s],
         ),
         m = l ?? null;
     return (
-        i.useEffect(() => {
+        t.useEffect(() => {
             (0, g.EY)(s);
         }, [s, o, u]),
-        i.useEffect(() => {
+        t.useEffect(() => {
             (0, g.dm)(s, null);
         }, [s, m]),
-        i.useEffect(() => {
-            null != m && (0, a.bG)({ pathname: (0, R.z$)(m), state: { conjureEntryPoint: "deep_link" } });
+        t.useEffect(() => {
+            null != m && (0, r.bG)({ pathname: (0, P.z$)(m), state: { conjureEntryPoint: "deep_link" } });
         }, [m]),
-        (0, n.jsx)(Q, { guildId: s })
+        (0, n.jsx)(O, { guildId: s })
     );
 }

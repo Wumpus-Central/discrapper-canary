@@ -40,9 +40,6 @@ n.d(
                 (e.guild_id === t || e.preview_guild_id === t || (null == e.guild_id && null == e.preview_guild_id))
             );
         },
-        Q9: function (e, t) {
-            return (0, d.m0)({ guildId: e.id, location: t });
-        },
         Ux: function (e, t) {
             return null == e || "guild" !== e.install_scope
                 ? null
