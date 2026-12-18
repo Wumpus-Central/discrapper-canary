@@ -1,16 +1,9 @@
-n.d(t, { A: () => E });
 var i = n(401843),
     r = n(439372),
     a = n(616356),
     s = n(596344),
-    l = n(661191);
-(0, n(400845).Ay)({
-    kind: "guild",
-    name: "2026-09-mobile-request-to-stream",
-    defaultConfig: { enabled: !1 },
-    variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
-});
-var o = n(628279),
+    l = n(661191),
+    o = n(628279),
     d = n(25528),
     u = n(820672),
     c = n(652215);
@@ -32,3 +25,4 @@ class _ extends r.A {
     }
 }
 let E = new _();
+n.d(t, {}, { A: E });
