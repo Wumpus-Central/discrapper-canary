@@ -9,7 +9,7 @@ var i = n(477900),
     u = n(402651),
     _ = n(80802),
     E = n(355097),
-    A = n(941933);
+    f = n(941933);
 n.d(
     t,
     {},
@@ -17,7 +17,7 @@ n.d(
         openUserSettings: async function (e) {
             let {
                     path: t,
-                    stackingBehavior: f = "replaceAll",
+                    stackingBehavior: A = "replaceAll",
                     searchParams: h,
                     analyticsLocations: I,
                 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
@@ -48,7 +48,7 @@ n.d(
                                 n.e(706073),
                                 n.e(227512),
                                 n.e(560570),
-                                n.e(578667),
+                                n.e(317446),
                                 n.e(71866),
                                 n.e(302910),
                                 n.e(891473),
@@ -358,7 +358,7 @@ n.d(
                                 n.e(906710),
                                 n.e(535413),
                                 n.e(172413),
-                                n.e(431007),
+                                n.e(874175),
                                 n.e(239502),
                                 n.e(38956),
                                 n.e(401425),
@@ -1543,8 +1543,8 @@ n.d(
                             return (n) => (0, i.jsx)(t, { ...n, target: e });
                         },
                         {
-                            modalKey: A.y,
-                            stackingBehavior: f,
+                            modalKey: f.y,
+                            stackingBehavior: A,
                             stackNextByDefault: !0,
                             contextKey: a.SY,
                             onCloseRequest: _.g,

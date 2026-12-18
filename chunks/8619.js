@@ -1,4 +1,4 @@
-n.d(t, { A: () => f });
+n.d(t, { A: () => A });
 var i = n(439372),
     r = n(596344),
     a = n(309010),
@@ -12,7 +12,7 @@ var l = n(858899),
     _ = n(146587);
 function E(e) {
     var t;
-    let { message: i, thread: E, guildId: A } = e;
+    let { message: i, thread: E, guildId: f } = e;
     if (null != E || null == i || null == r.A.getAutomodRemovalNotice(i.id))
         (0, c.mM)(async () => {
             let { default: t } = await Promise.all([
@@ -20,7 +20,7 @@ function E(e) {
                 n.e(706073),
                 n.e(227512),
                 n.e(560570),
-                n.e(578667),
+                n.e(317446),
                 n.e(71866),
                 n.e(302910),
                 n.e(891473),
@@ -919,7 +919,7 @@ function E(e) {
                 }));
     }
 }
-class A extends i.A {
+class f extends i.A {
     actions = { AUTO_MODERATION_CONTENT_DELETED: E };
 }
-let f = new A();
+let A = new f();

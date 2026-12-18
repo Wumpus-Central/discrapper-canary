@@ -1,20 +1,5 @@
-.notificationsIcon_CF-7-7 {
-    display: block
-}
-
-.full-motion .badgeTransition_CF-7-7 {
-    transition: all .2s cubic-bezier(0, 0, .2, 1.1)
-}
-
-.grayBadge_CF-7-7 {
-    background-color: var(--background-mod-strong) !important;
-    color: var(--white);
-    font-size: 10px
-}
-
-.grayBadge_CF-7-7.selected_CF-7-7 {
-    background-color: var(--interactive-text-active) !important;
-    color: var(--background-base-lowest)
+.body_51a9XL {
+    margin: 0
 }
 
 .clickable_Wx6SnQ {
@@ -713,4 +698,4 @@
     gap: 12px
 }
 
-/*# sourceMappingURL=a4f708382548e6e0.css.map*/
+/*# sourceMappingURL=727bc2367788d3ad.css.map*/
