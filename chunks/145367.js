@@ -15,10 +15,10 @@ let c = (0, n(945810).mj)({
 var u = n(395378),
     _ = n(415132),
     E = n(45926);
-function f(e) {
+function A(e) {
     return [e.score, e.audioScore, e.gameEventsScore].every(Number.isFinite);
 }
-class A {
+class f {
     config;
     gameAxisScoreThreshold;
     axes = [];
@@ -28,12 +28,12 @@ class A {
     }
     eligibility(e) {
         return Object.fromEntries(
-            (0, u.sb)([], this.config, 3, this.gameAxisScoreThreshold).map((t) => [t.axis, f(e) && t.eligible(e)]),
+            (0, u.sb)([], this.config, 3, this.gameAxisScoreThreshold).map((t) => [t.axis, A(e) && t.eligible(e)]),
         );
     }
     update(e) {
         let t = [...this.ranking.allClipsRanked.filter((t) => t.clip.id !== e.clip.id), e]
-                .filter(f)
+                .filter(A)
                 .sort((e, t) => t.score - e.score),
             n = (0, u.sb)(t, this.config, 3, this.gameAxisScoreThreshold).map((e) => {
                 let t = [];
@@ -61,7 +61,7 @@ class A {
                         clipId: e,
                         axis: i.axis,
                         action: n,
-                        reason: f(r) && i.eligible(r) ? (a.length > 0 ? "overlap" : "rank") : "ineligible",
+                        reason: A(r) && i.eligible(r) ? (a.length > 0 ? "overlap" : "rank") : "ineligible",
                         blockingClipIds: a,
                     };
                 };
@@ -73,7 +73,7 @@ class A {
                     clipId: e.clip.id,
                     axis: i.axis,
                     action: "reject",
-                    reason: f(e) && i.eligible(e) ? (t.length > 0 ? "overlap" : "rank") : "ineligible",
+                    reason: A(e) && i.eligible(e) ? (t.length > 0 ? "overlap" : "rank") : "ineligible",
                     blockingClipIds: t,
                 });
             }
@@ -114,7 +114,7 @@ class h {
                 config: { ...(0, E.A)(), ...i.config },
                 gameAxisScoreThreshold: (0, u.Q4)(n, [])?.gameAxisScoreThreshold,
             }),
-            (this.keepList = new A(this.reportingConfig.config, this.reportingConfig.gameAxisScoreThreshold)));
+            (this.keepList = new f(this.reportingConfig.config, this.reportingConfig.gameAxisScoreThreshold)));
     }
     score(e) {
         return (0, u.Ly)([e], this.signals, this.localUserId, this.gameId, {
@@ -457,7 +457,7 @@ class R {
             let o = this.liveRanking.score(t),
                 c = this.liveRanking.keepList.eligibility(o);
             (null != l && this.activeTestReport?.scored(o, l, c),
-                f(o) || this.recordLiveError(Error("Non-finite live clip scores"), t.id),
+                A(o) || this.recordLiveError(Error("Non-finite live clip scores"), t.id),
                 (a = "buffer"));
             let u = this.liveRanking.keepList.update(o);
             (this.activeTestReport?.updated(u, t.id), this.recordLiveStorage("buffer-update", t.id));
@@ -533,7 +533,7 @@ class R {
                         s.default.getId(),
                         this.gameId ?? void 0,
                     )).allClipsRanked) {
-                        let e = Object.fromEntries((0, u.sb)([t], a, 3, l).map((e) => [e.axis, f(t) && e.eligible(t)]));
+                        let e = Object.fromEntries((0, u.sb)([t], a, 3, l).map((e) => [e.axis, A(t) && e.eligible(t)]));
                         this.testReport.offline(t, e);
                     }
                 } catch (e) {
@@ -617,7 +617,7 @@ class R {
                         : `decider: auto-montage replaces worst selected clip (id=${r.clip.id}, score=${r.score})`,
                 ));
         }
-        let A = new Set(
+        let f = new Set(
             c.map((e) => {
                 let { clip: t } = e;
                 return t.id;
@@ -701,7 +701,7 @@ class R {
                         comparisonComplete: this.candidateClipsSavedCount === this.testReport.candidates.size,
                         reportedCandidateCount: this.testReport.candidates.size,
                         reportStartedAtMs: this.testReport.startedAtMs,
-                        appBuild: "9f1aa68e97f7fc06d019ccf8a5f7934d714e5f49",
+                        appBuild: "f02e9471c4be83e1c7ded018cf6b82301f8756bd",
                         releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL ?? null,
                     },
                 },
@@ -725,7 +725,7 @@ class R {
                 }
             }
         }
-        let I = i.filter((e) => !A.has(e.id));
+        let I = i.filter((e) => !f.has(e.id));
         h.finally(async function () {
             a ||
                 (await Promise.all(
