@@ -11,7 +11,7 @@ n.d(
     {
         A: function (e) {
             let { user: t, guildId: n, size: c, showPending: u = !1, animateOnHover: _ = !1, avatarOverride: E } = e,
-                { onMouseEnter: A, onMouseLeave: f, shouldAnimate: h } = (0, d.A)(_),
+                { onMouseEnter: f, onMouseLeave: A, shouldAnimate: h } = (0, d.A)(_),
                 { pendingAvatar: I } = (0, o.A)({ guildId: null === n ? void 0 : n }),
                 p = u && null != t ? (0, s.V7)({ userId: t.id, image: I, canAnimate: h, size: c }) : void 0,
                 m =
@@ -29,7 +29,7 @@ n.d(
                     [m, g, t, h, c],
                 ),
                 isAvatarAnimating: h,
-                eventHandlers: { onMouseEnter: A, onMouseLeave: f },
+                eventHandlers: { onMouseEnter: f, onMouseLeave: A },
             };
         },
     },

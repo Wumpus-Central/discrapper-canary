@@ -9,8 +9,8 @@ var i = n(264572),
     u = n(546983),
     _ = n(613057),
     E = n(652215);
-let A = o.Ay.requireModule("discord_rpc").RPCIPC,
-    f = new l.A("RPCServer:IPC"),
+let f = o.Ay.requireModule("discord_rpc").RPCIPC,
+    A = new l.A("RPCServer:IPC"),
     h = { HANDSHAKE: 0, FRAME: 1, CLOSE: 2, PING: 3, PONG: 4 };
 function I(e, t) {
     null != e.setHandshakeComplete ? e.setHandshakeComplete(t) : (e._didHandshake = t);
@@ -20,7 +20,7 @@ function p(e) {
 }
 function m(e) {
     return new Promise((t, n) => {
-        "string" == typeof e && (e = A.net.createConnection(e));
+        "string" == typeof e && (e = f.net.createConnection(e));
         let i = new T(e, "json");
         function r() {
             i.close(E.YI$.CLOSE_NORMAL, "test client going away");
@@ -83,18 +83,18 @@ class T extends c.A {
         return (e.copy(r, 0, t, n), r);
     }
     send(e) {
-        (f.info(`Socket Emit: ${this.id}`, (0, d.A)(e)), this.socket.write(g(h.FRAME, e)));
+        (A.info(`Socket Emit: ${this.id}`, (0, d.A)(e)), this.socket.write(g(h.FRAME, e)));
     }
     close(e, t) {
         try {
             this.socket.end(g(h.CLOSE, { code: e, message: t }));
         } catch (e) {
-            f.error(`Socket End Error: ${e.message}`);
+            A.error(`Socket End Error: ${e.message}`);
         }
         try {
             this.socket.destroy();
         } catch (e) {
-            f.error(`Socket Destroy Error: ${e.message}`);
+            A.error(`Socket Destroy Error: ${e.message}`);
         }
         null != this.onClose && (this.onClose(), (this.onClose = null));
     }
@@ -165,39 +165,39 @@ class S extends r.EventEmitter {
     MAX_CONNECTIONS = 100;
     constructor() {
         super();
-        let e = A.net.createServer((e) => this.handleConnection(e));
-        (e.on("error", (e) => f.error(`Error: ${e.message}`)),
-            A.getAvailableSocket(m).then((t) => {
+        let e = f.net.createServer((e) => this.handleConnection(e));
+        (e.on("error", (e) => A.error(`Error: ${e.message}`)),
+            f.getAvailableSocket(m).then((t) => {
                 e.listen(t, () => {
                     ("function" == typeof e.listening ? e.listening() : e.listening) &&
-                        f.info(`Starting on ${e.address()}`);
+                        A.info(`Starting on ${e.address()}`);
                 });
             }));
     }
     handleConnection(e) {
         if (this.activeConnections >= this.MAX_CONNECTIONS) {
-            f.warn(`Connection limit reached (${this.MAX_CONNECTIONS}), rejecting connection`);
+            A.warn(`Connection limit reached (${this.MAX_CONNECTIONS}), rejecting connection`);
             try {
                 e.end(g(h.CLOSE, { code: E.YI$.CLOSE_ABNORMAL, message: "Server at capacity" }));
             } catch (e) {
-                f.error(`Socket End Error: ${e.message}`);
+                A.error(`Socket End Error: ${e.message}`);
             }
             try {
                 e.destroy();
             } catch (e) {
-                f.error(`Socket Destroy Error: ${e.message}`);
+                A.error(`Socket Destroy Error: ${e.message}`);
             }
             return;
         }
         this.activeConnections++;
         let t = new T(e, "json", () => {
                 (this.activeConnections--,
-                    f.info(`Socket Close: ${t.id} ${t.clientId ?? "unknown"} (active: ${this.activeConnections})`),
+                    A.info(`Socket Close: ${t.id} ${t.clientId ?? "unknown"} (active: ${this.activeConnections})`),
                     t.abortController.abort(),
                     this.emit("disconnect", t));
             }),
             n = setTimeout(() => {
-                (f.warn("Handshake timeout for connection, closing socket"),
+                (A.warn("Handshake timeout for connection, closing socket"),
                     t.close(E.YI$.CLOSE_ABNORMAL, "Handshake timeout"));
             }, 1e4);
         (e.on("readable", () => {
@@ -209,20 +209,20 @@ class S extends r.EventEmitter {
                     t.read(i.hp.from(e));
                 } catch (e) {
                     (clearTimeout(n),
-                        f.error(`Socket Error: ${e.message}`),
+                        A.error(`Socket Error: ${e.message}`),
                         t.close(E.YI$.CLOSE_UNSUPPORTED, e.message));
                 }
             }),
             e.once("handshake", () => {
                 clearTimeout(n);
                 let i = t.clientId;
-                (f.info(`Socket Opened: ${t.id} ${i ?? "unknown"} (active: ${this.activeConnections})`),
-                    e.on("error", (e) => f.error(`Socket Error: ${e.message}`)),
+                (A.info(`Socket Opened: ${t.id} ${i ?? "unknown"} (active: ${this.activeConnections})`),
+                    e.on("error", (e) => A.error(`Socket Error: ${e.message}`)),
                     (0, u.j7)(t, null, i)
                         .then(() => {
                             t.abortController.signal.aborted ||
                                 (e.on("request", (e) => {
-                                    (f.info(`Socket Message: ${t.id}`, (0, d.A)(e)), this.emit("request", t, e));
+                                    (A.info(`Socket Message: ${t.id}`, (0, d.A)(e)), this.emit("request", t, e));
                                 }),
                                 this.emit("connect", t));
                         })

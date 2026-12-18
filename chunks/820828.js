@@ -1,6 +1,6 @@
 n.d(t, { YG: () => A, bd: () => x, zp: () => C, jB: () => E, Oc: () => v, Zs: () => h, Td: () => g, bg: () => p });
-var l = n(582128),
-    i = n(196765),
+var i = n(582128),
+    l = n(196765),
     r = n(621466),
     a = n(723702);
 let s = (0, n(945810).mj)({
@@ -14,7 +14,7 @@ var o = n(419490),
     c = n(510163);
 let d = "application/x-discord-clip",
     m = null,
-    f = (0, i.v)(() => ({ phase: "idle" }));
+    f = (0, l.v)(() => ({ phase: "idle" }));
 function p() {
     return f((e) => "idle" !== e.phase);
 }
@@ -23,9 +23,9 @@ function g() {
 }
 function h(e) {
     let t = p(),
-        n = l.useRef(!1);
+        n = i.useRef(!1);
     return (
-        l.useLayoutEffect(() => {
+        i.useLayoutEffect(() => {
             t ? (n.current = !0) : n.current && ((n.current = !1), e());
         }, [t, e]),
         g()
@@ -51,26 +51,26 @@ function x(e) {
 function v(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         { enabled: n } = s.useConfig({ location: "useClipDrag" }),
-        i = (0, a.xl)() && n,
-        p = i && !t && !0 !== e.pending,
-        g = l.useRef(null),
-        h = l.useRef(null),
-        C = l.useCallback(
+        l = (0, a.xl)() && n,
+        p = l && !t && !0 !== e.pending,
+        g = i.useRef(null),
+        h = i.useRef(null),
+        C = i.useCallback(
             (t) => {
                 let n = (0, r.vq)(t.target, Element)
                         ? t.target.closest('button, a, [role="button"], [data-clips-progress], [data-clips-avatars]')
                         : null,
-                    l = g.current,
-                    i = null != n && n !== l && l?.contains(n) === !0;
-                if (!p || i || null == l || null == t.dataTransfer || o.Ay.getExportingClipIds().size > 0)
+                    i = g.current,
+                    l = null != n && n !== i && i?.contains(n) === !0;
+                if (!p || l || null == i || null == t.dataTransfer || o.Ay.getExportingClipIds().size > 0)
                     return void t.preventDefault();
                 (A(),
                     t.dataTransfer.clearData(),
                     t.dataTransfer.setData(d, e.id),
                     (t.dataTransfer.effectAllowed = "copy"),
                     t.stopPropagation());
-                let a = (0, u.v)(l, t),
-                    s = l.ownerDocument,
+                let a = (0, u.v)(i, t),
+                    s = i.ownerDocument,
                     c = (e) => {
                         null != e.dataTransfer && (e.dataTransfer.dropEffect = "none");
                     },
@@ -85,7 +85,7 @@ function v(e) {
                             s.removeEventListener("dragover", c, !0),
                             s.removeEventListener("dragend", E, !0),
                             s.removeEventListener("keydown", C, !0),
-                            delete l.dataset.clipDragging,
+                            delete i.dataset.clipDragging,
                             (m = null),
                             f.setState({ phase: "idle" }),
                             (h.current = null));
@@ -97,15 +97,15 @@ function v(e) {
                     s.addEventListener("dragend", E, !0),
                     s.addEventListener("keydown", C, !0));
                 let v = setTimeout(() => {
-                    (f.setState({ phase: "dragging" }), (l.dataset.clipDragging = "true"));
+                    (f.setState({ phase: "dragging" }), (i.dataset.clipDragging = "true"));
                 }, 0);
             },
             [p, e.id],
         );
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             let e = g.current;
-            if (null != e && i)
+            if (null != e && l)
                 return (
                     (e.draggable = p),
                     e.classList.add(c.sP),
@@ -117,7 +117,7 @@ function v(e) {
                             e.removeEventListener("dragstart", C));
                     }
                 );
-        }, [i, p, C]),
+        }, [l, p, C]),
         g
     );
 }

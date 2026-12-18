@@ -16,13 +16,13 @@ function E(e, t) {
             ? { ...l, [_({ type: "application", applicationId: e.applicationId })]: t }
             : { ...l, ...Object.fromEntries(e.skuIds.map((e) => [_({ type: "sku", skuId: e }), t])) };
 }
-function A() {
+function f() {
     ((l = {}), (o = {}), (d = {}), (c = {}), (u = {}));
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "SKUPricesStore";
     initialize() {
-        (this.waitFor(a.default), this.syncWith([a.default], A));
+        (this.waitFor(a.default), this.syncWith([a.default], f));
     }
     getPricesForSkuId(e) {
         if (null == e) return;
@@ -49,8 +49,8 @@ class f extends i.Ay.Store {
         if (null != t) return t.rewardResultIds.map((e) => d[e]).filter(s.Vq);
     }
 }
-let h = new f(r.h, {
-    LOGOUT: A,
+let h = new A(r.h, {
+    LOGOUT: f,
     SKUS_PRICING_FETCH_START: function (e) {
         let { priceId: t } = e;
         E(t, { type: "loading" });
@@ -73,6 +73,6 @@ let h = new f(r.h, {
         let { priceId: t } = e;
         E(t, { type: "error", fetchedAt: Date.now() });
     },
-    STOREFRONT_PROMOTION_ID_OVERRIDE_SET: A,
+    STOREFRONT_PROMOTION_ID_OVERRIDE_SET: f,
 });
 n.d(t, {}, { A: h });

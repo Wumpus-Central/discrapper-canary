@@ -10,8 +10,8 @@ var i = n(73153),
     u = n.n(c),
     _ = n(166929),
     E = n(590087),
-    A = n(973522),
-    f = n(652896),
+    f = n(973522),
+    A = n(652896),
     h = n(624694),
     I = n(747016),
     p = n(967347),
@@ -106,17 +106,17 @@ let Q = {
             getActiveErrors: () =>
                 F()
                     ? s.A.getAllActiveStreams().reduce((e, t) => {
-                          let n = C.A.getRTCConnection((0, f._z)(t))?.getMediaEngineConnectionId();
+                          let n = C.A.getRTCConnection((0, A._z)(t))?.getMediaEngineConnectionId();
                           if (null == n || t.ownerId === x.default.getId() || t.state === L.XYD.PAUSED) return e;
                           let i = B(n, t.ownerId);
                           if (null == i) return e;
-                          let r = K.A.getParticipant(t.channelId, (0, f._z)(t));
+                          let r = K.A.getParticipant(t.channelId, (0, A._z)(t));
                           if (null == r) return e;
                           let a = (0, $.wz)(r);
                           return (
                               null == a ||
                                   ((i.short.frameRate < V(a.maxFrameRate) || i.long.frameRate < V(a.maxFrameRate)) &&
-                                      e.push({ type: d.iy.STREAM_VIEW_LOW_FPS, ...(0, w.id)((0, f._z)(t)) })),
+                                      e.push({ type: d.iy.STREAM_VIEW_LOW_FPS, ...(0, w.id)((0, A._z)(t)) })),
                               e
                           );
                       }, [])
@@ -127,13 +127,13 @@ let Q = {
             getActiveErrors: () =>
                 F()
                     ? s.A.getAllActiveStreams().reduce((e, t) => {
-                          let n = C.A.getRTCConnection((0, f._z)(t))?.getMediaEngineConnectionId();
+                          let n = C.A.getRTCConnection((0, A._z)(t))?.getMediaEngineConnectionId();
                           if (null == n || t.ownerId === x.default.getId()) return e;
                           let i = B(n, t.ownerId);
                           return (
                               null == i ||
                                   ((100 * i.short.packetLossRate > 10 || 100 * i.long.packetLossRate > 10) &&
-                                      e.push({ type: d.iy.STREAM_VIEW_HIGH_PACKET_LOSS, ...(0, w.id)((0, f._z)(t)) })),
+                                      e.push({ type: d.iy.STREAM_VIEW_HIGH_PACKET_LOSS, ...(0, w.id)((0, A._z)(t)) })),
                               e
                           );
                       }, [])
@@ -144,13 +144,13 @@ let Q = {
             getActiveErrors: () => {
                 let e = s.A.getCurrentUserActiveStream();
                 if (null == e || 0 === s.A.getViewerIds(e).length) return null;
-                let t = C.A.getRTCConnection((0, f._z)(e))?.getMediaEngineConnectionId();
+                let t = C.A.getRTCConnection((0, A._z)(e))?.getMediaEngineConnectionId();
                 if (null == t) return null;
                 let n = B(t, e.ownerId);
                 return null == n
                     ? null
                     : 100 * n.short.packetLossRate > 10 || 100 * n.long.packetLossRate > 10
-                      ? [{ type: d.iy.STREAM_SEND_HIGH_PACKET_LOSS, ...(0, w.id)((0, f._z)(e)) }]
+                      ? [{ type: d.iy.STREAM_SEND_HIGH_PACKET_LOSS, ...(0, w.id)((0, A._z)(e)) }]
                       : void 0;
             },
             makeErrorContextKey: (e) => `${e.streamKey}:${e.mediaSessionId}`,
@@ -159,14 +159,14 @@ let Q = {
             getActiveErrors: () => {
                 let e = s.A.getCurrentUserActiveStream();
                 if (null == e || e.state === L.XYD.PAUSED || 0 === s.A.getViewerIds(e).length) return null;
-                let t = (0, f._z)(e),
+                let t = (0, A._z)(e),
                     n = C.A.getRTCConnection(t);
                 if (null == n) return null;
                 let i = n.getMediaEngineConnectionId();
                 if (null == i) return null;
                 let r = C.A.getLastNonZeroRemoteVideoSinkWantsTime(t);
                 if ((null != r && performance.now() - r < z) || !n.hasActiveRemoteWants()) return null;
-                let a = K.A.getParticipant(e.channelId, (0, f._z)(e));
+                let a = K.A.getParticipant(e.channelId, (0, A._z)(e));
                 if (null == a) return null;
                 let l = B(i, e.ownerId);
                 if (null == l) return null;
@@ -174,7 +174,7 @@ let Q = {
                 return null == o
                     ? null
                     : l.short.frameRate < V(o.maxFrameRate) || l.long.frameRate < V(o.maxFrameRate)
-                      ? [{ type: d.iy.STREAM_SEND_LOW_FPS, ...(0, w.id)((0, f._z)(e)) }]
+                      ? [{ type: d.iy.STREAM_SEND_LOW_FPS, ...(0, w.id)((0, A._z)(e)) }]
                       : null;
             },
             makeErrorContextKey: (e) => `${e.streamKey}:${e.mediaSessionId}`,
@@ -194,7 +194,7 @@ let Q = {
             getActiveErrors: () => {
                 let e = s.A.getCurrentUserActiveStream();
                 return null != e && null != X.A.getHookError(L.LU7.SOUND)
-                    ? [{ type: d.iy.STREAM_SOUNDSHARE_FAILED, ...(0, w.id)((0, f._z)(e)) }]
+                    ? [{ type: d.iy.STREAM_SOUNDSHARE_FAILED, ...(0, w.id)((0, A._z)(e)) }]
                     : void 0;
             },
             makeErrorContextKey: (e) => `${e.streamKey}:${e.mediaSessionId}`,
@@ -204,7 +204,7 @@ let Q = {
                 let { activeStreams: t } = e;
                 return t
                     .filter((e) => e.state === L.XYD.FAILED && null == e.errorCode)
-                    .map((e) => ({ type: d.iy.STREAM_FAILED_TO_START, ...(0, w.id)((0, f._z)(e)) }));
+                    .map((e) => ({ type: d.iy.STREAM_FAILED_TO_START, ...(0, w.id)((0, A._z)(e)) }));
             },
             makeErrorContextKey: (e) => `${e.streamKey}:${e.mediaSessionId}`,
         },
@@ -213,7 +213,7 @@ let Q = {
                 let { activeStreams: t } = e;
                 return t
                     .filter((e) => e.state === L.XYD.RECONNECTING)
-                    .map((e) => ({ type: d.iy.STREAM_RECONNECTING, ...(0, w.id)((0, f._z)(e)) }));
+                    .map((e) => ({ type: d.iy.STREAM_RECONNECTING, ...(0, w.id)((0, A._z)(e)) }));
             },
             makeErrorContextKey: (e) => `${e.streamKey}:${e.mediaSessionId}`,
         },
@@ -229,7 +229,7 @@ let Q = {
                             errorMessage:
                                 ((t = e.errorCode),
                                 (0, j.cX)() && t === W ? `${t} - your Mac may be low on disk space` : t.toString()),
-                            ...(0, w.id)((0, f._z)(e)),
+                            ...(0, w.id)((0, A._z)(e)),
                         };
                     });
             },
@@ -414,12 +414,12 @@ class ee extends r.A {
                     Y = "videoDeviceName" in t ? t.videoDeviceName : void 0,
                     K = "userId" in t ? t.userId : void 0,
                     $ = "voiceProcessingErrorDetails" in t ? t.voiceProcessingErrorDetails : void 0,
-                    z = null != o ? (0, f.Iy)(o) : null,
+                    z = null != o ? (0, A.Iy)(o) : null,
                     X = null != o ? C.A.getRTCConnection(o) : null,
                     q = null != o ? X : S.A.getRTCConnection(),
                     Q = null != o ? X?.analyticsContext?.streamApplication : null,
                     { resolution: J, fps: Z } = m.A.getState(),
-                    { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, A.wH)(Q),
+                    { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, f.wH)(Q),
                     er = r.isErrorOutbound,
                     ea = c ?? b.x.DEFAULT,
                     es = null != z ? z.ownerId : K,

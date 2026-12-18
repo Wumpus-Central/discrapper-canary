@@ -25,8 +25,8 @@ var l = n(146587),
     u = n(911929),
     _ = n(731068),
     E = n(486020),
-    A = n(403362),
-    f = n(489414),
+    f = n(403362),
+    A = n(489414),
     h = n(369392),
     I = n(532294);
 let p = new d.A("InteractionComponentUtils"),
@@ -216,7 +216,7 @@ function v(e) {
             }
             switch (t.type) {
                 case a.I5.ACTION_ROW: {
-                    let e = t.components.map(n).filter(A.Vq);
+                    let e = t.components.map(n).filter(f.Vq);
                     return { type: a.I5.ACTION_ROW, id: t.id, components: e };
                 }
                 case a.I5.BUTTON: {
@@ -241,7 +241,7 @@ function v(e) {
                         disabled: t.disabled,
                         required: t.required ?? !1,
                         options: t.options.map((e) => ({
-                            type: f.iw.STRING,
+                            type: A.iw.STRING,
                             label: e.label,
                             value: e.value,
                             default: e.default,
@@ -316,7 +316,7 @@ function v(e) {
                         defaultValues: t.default_values,
                     };
                 case a.I5.SECTION: {
-                    let e = t.components.map(n).filter(A.Vq);
+                    let e = t.components.map(n).filter(f.Vq);
                     if (0 === e.length) return null;
                     let i = null != t.accessory ? n(t.accessory) : null;
                     return { type: a.I5.SECTION, id: t.id, components: e, accessory: i };
@@ -366,7 +366,7 @@ function v(e) {
                         contentInventoryEntry: t.content_inventory_entry,
                     };
                 case a.I5.CONTAINER: {
-                    let e = t.components.map(n).filter(A.Vq);
+                    let e = t.components.map(n).filter(f.Vq);
                     return {
                         type: a.I5.CONTAINER,
                         id: t.id,
@@ -466,13 +466,13 @@ function v(e) {
                         label: e.label,
                         description: e.description,
                         expanded: e.expanded ?? !1,
-                        components: e.components.map(n).filter(A.Vq),
+                        components: e.components.map(n).filter(f.Vq),
                     }));
                     return { type: a.I5.COLLAPSIBLE, id: t.id, items: e };
                 }
                 case a.I5.OVERFLOW_MENU: {
                     let e = t.groups
-                        .map((e) => ({ label: e.label, components: e.components.map(n).filter(A.Vq) }))
+                        .map((e) => ({ label: e.label, components: e.components.map(n).filter(f.Vq) }))
                         .filter((e) => e.components.length > 0);
                     if (0 === e.length) return null;
                     return { type: a.I5.OVERFLOW_MENU, id: t.id, groups: e };
@@ -498,7 +498,7 @@ function v(e) {
                         default: t.default,
                     };
                 case a.I5.SECTION_V2: {
-                    let e = t.components.map(n).filter(A.Vq);
+                    let e = t.components.map(n).filter(f.Vq);
                     if (0 === e.length) return null;
                     let i = null != t.leading_accessory ? n(t.leading_accessory) : null,
                         r = null != t.trailing_accessory ? n(t.trailing_accessory) : null;

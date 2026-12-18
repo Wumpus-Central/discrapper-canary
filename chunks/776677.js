@@ -9,8 +9,8 @@ var i,
     u = n(125017),
     _ = n(55730),
     E = n(287613),
-    A = n(874546),
-    f = n(702631),
+    f = n(874546),
+    A = n(702631),
     h = n(652215),
     I = (((i = {}).CAN_JOIN = "can_join"), (i.CANNOT_JOIN = "cannot_join"), (i.JOINED = "joined"), i);
 n.d(
@@ -79,11 +79,11 @@ n.d(
                     : "cannot_join";
             if (
                 (S && null == m && !(0, _.A)(I, h.jUm.CONTEXTLESS) && !(0, a.VS)(p)) ||
-                (!S && (!(0, A.Ay)(I) || !(0, s.Ls)()))
+                (!S && (!(0, f.Ay)(I) || !(0, s.Ls)()))
             )
                 return "cannot_join";
             let M = (0, u._)(I);
-            if (!(0, E.A)(M) || (0, f.U)(M)) return "cannot_join";
+            if (!(0, E.A)(M) || (0, A.U)(M)) return "cannot_join";
             if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_FRIENDS) && R.isFriend(i.id)) return "can_join";
             if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_VOICE_CHANNEL)) {
                 let e = N.getChannel(y.getVoiceChannelId());

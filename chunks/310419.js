@@ -29,7 +29,7 @@ var E =
     (r.GLOBAL_DISCOVERY_BUTTON = "Global Discovery Button"),
     (r.GLOBAL_DISCOVERY_SIDEBAR = "Global Discovery Sidebar"),
     r);
-let A = (0, a.D)(() => ({ sessionId: null, guildId: null, entrypoint: null, trackedOpenedFromExternalEntrypoint: !1 }));
+let f = (0, a.D)(() => ({ sessionId: null, guildId: null, entrypoint: null, trackedOpenedFromExternalEntrypoint: !1 }));
 n.d(
     t,
     {},
@@ -79,7 +79,7 @@ n.d(
             }
         },
         ev: u,
-        h: A,
+        h: f,
         sW: E,
         tS: _,
     },

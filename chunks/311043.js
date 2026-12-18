@@ -39,11 +39,11 @@ function E(e) {
         n
     );
 }
-function A(e) {
+function f(e) {
     let { message: t } = e;
     return u(t);
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "NewGameStore";
     isFetching(e) {
         return null != e && o.has(e);
@@ -65,7 +65,7 @@ class f extends i.Ay.Store {
         return null == i ? n : (i.searchParams.set("size", t.size.toString()), i.toString());
     }
 }
-let h = new f(r.h, {
+let h = new A(r.h, {
     LOGOUT: function () {
         ((l = new Map()), (o = new Set()), (d = new Set()), (c = new Set()));
     },
@@ -150,8 +150,8 @@ let h = new f(r.h, {
         let { mostRecentMessages: t } = e;
         return (t ?? []).reduce((e, t) => u(t) || e, !1);
     },
-    MESSAGE_CREATE: A,
-    MESSAGE_UPDATE: A,
+    MESSAGE_CREATE: f,
+    MESSAGE_UPDATE: f,
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e,
             n = !1;

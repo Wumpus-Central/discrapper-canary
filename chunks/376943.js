@@ -12,8 +12,8 @@ let u = Array.from(d.qW)
         .join("|"),
     _ = RegExp(`^/channels/(\\d+|${o.ME})(?:/)?(\\d+|${u})?`),
     E = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+|${u})(?:/)(\\d+)`),
-    A = RegExp("^/channels/(\\d+)(?:/)(\\d+)(?:/threads/)(\\d+)(?:/)(\\d+)"),
-    f = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+)/roll-dice(?:/(\\d+)d(\\d+))?$`),
+    f = RegExp("^/channels/(\\d+)(?:/)(\\d+)(?:/threads/)(\\d+)(?:/)(\\d+)"),
+    A = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+)/roll-dice(?:/(\\d+)d(\\d+))?$`),
     h = RegExp("^/guild-stages/(\\d+)(?:/)?(\\d+)?"),
     I = /^\/users\/(\d+)\/?$/,
     p = RegExp("^/events/(\\d+)(?:/)(\\d+)?((?:/)(\\d+))?"),
@@ -36,7 +36,7 @@ n.d(
         En: S,
         FM: function (e) {
             if (null == e) return null;
-            let t = e.match(f);
+            let t = e.match(A);
             return null != t && t.length > 2
                 ? {
                       guildId: t[1],
@@ -71,7 +71,7 @@ n.d(
             if (null == e) return null;
             let t = e.match(E);
             if (null != t && t.length > 3) return { guildId: t[1], channelId: t[2], messageId: t[3] };
-            let n = e.match(A);
+            let n = e.match(f);
             if (null != n && n.length > 4) return { guildId: n[1], channelId: n[2], threadId: n[3], messageId: n[4] };
             let i = e.match(_);
             if (null != i && i.length > 1) return { guildId: i[1], channelId: i[2] ?? void 0 };

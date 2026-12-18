@@ -11,8 +11,8 @@ n(865116);
 var u = n(773669),
     _ = n(111162),
     E = n(723702),
-    A = n(212534),
-    f = n(38181),
+    f = n(212534),
+    A = n(38181),
     h = n(111042),
     I = n(651753),
     p = n(82293),
@@ -25,7 +25,7 @@ function C(e) {
     (function e(t, n) {
         let i = Date.now(),
             r = T.get(t) ?? 0;
-        if (A.A.getApplicationFetchState(t) === A.e.FETCHING || A.A.isInvalidApplication(t) || (!n && i < r + 6e5))
+        if (f.A.getApplicationFetchState(t) === f.e.FETCHING || f.A.isInvalidApplication(t) || (!n && i < r + 6e5))
             return;
         (T.set(t, i), d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_APPLICATION", applicationId: t }));
         let a = S;
@@ -54,7 +54,7 @@ function C(e) {
                                 if (N.has(t)) return;
                                 let i = setTimeout(
                                     () => {
-                                        (N.delete(t), null == A.A.getApplication(t) && e(t, !0));
+                                        (N.delete(t), null == f.A.getApplication(t) && e(t, !0));
                                     },
                                     Math.max(0, n + 6e5 - Date.now()) + 3e5 * Math.random(),
                                 );
@@ -70,10 +70,10 @@ d.h.subscribe("LOGOUT", () => {
 async function O(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = Date.now(),
-        i = A.A.getApplicationFetchState(e),
-        r = A.A.getApplicationLastFetchTime(e),
+        i = f.A.getApplicationFetchState(e),
+        r = f.A.getApplicationLastFetchTime(e),
         { dontRefetchMs: a, noCache: s } = t;
-    if (i !== A.e.FETCHING && !(null != r && r + (a ?? 6e5) > n)) {
+    if (i !== f.e.FETCHING && !(null != r && r + (a ?? 6e5) > n)) {
         d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_APPLICATION", applicationId: e });
         try {
             let t = await o.Bo.get({
@@ -93,7 +93,7 @@ async function O(e) {
 }
 async function R() {
     let e = Date.now(),
-        t = f.A.getLastFetchTimeMs();
+        t = A.A.getLastFetchTimeMs();
     if (null != t && t + 6e5 > e) return;
     let n = await o.Bo.get({
         url: g.Rsh.APPLICATION_DIRECTORY_CATEGORIES,
@@ -148,8 +148,8 @@ async function L(e) {
             categoryId: c,
             integrationType: _,
             minUserInstallCommandCount: E,
-            excludeAppsWithCustomInstallUrl: A,
-            excludeNonEmbeddedApps: f,
+            excludeAppsWithCustomInstallUrl: f,
+            excludeNonEmbeddedApps: A,
             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: h,
             source: p = l.V.APP_DIRECTORY,
         } = i ?? {},
@@ -168,8 +168,8 @@ async function L(e) {
             categoryId: c,
             integrationType: _,
             minUserInstallCommandCount: E,
-            excludeAppsWithCustomInstallUrl: A,
-            excludeNonEmbeddedApps: f,
+            excludeAppsWithCustomInstallUrl: f,
+            excludeNonEmbeddedApps: A,
             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: h,
             source: p,
         });
@@ -185,8 +185,8 @@ async function L(e) {
                     locale: u.default.locale,
                     integration_type: _,
                     min_user_install_command_count: E,
-                    exclude_apps_with_custom_install_url: A,
-                    exclude_non_embedded_apps: f,
+                    exclude_apps_with_custom_install_url: f,
+                    exclude_non_embedded_apps: A,
                     exclude_embedded_apps_without_primary_entry_point_app_command: h,
                     source: p,
                 },
@@ -209,8 +209,8 @@ async function L(e) {
                     loadId: e.body.load_id,
                 },
                 minUserInstallCommandCount: E,
-                excludeAppsWithCustomInstallUrl: A,
-                excludeNonEmbeddedApps: f,
+                excludeAppsWithCustomInstallUrl: f,
+                excludeNonEmbeddedApps: A,
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: h,
                 source: p,
             }),
@@ -225,8 +225,8 @@ async function L(e) {
                 categoryId: c,
                 integrationType: _,
                 minUserInstallCommandCount: E,
-                excludeAppsWithCustomInstallUrl: A,
-                excludeNonEmbeddedApps: f,
+                excludeAppsWithCustomInstallUrl: f,
+                excludeNonEmbeddedApps: A,
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: h,
                 source: p,
             });
@@ -241,8 +241,8 @@ async function b() {
         l = h.A.getFetchState({ surface: e, activeState: t }),
         c = h.A.getLastFetchTimeMs({ surface: e, activeState: t });
     if (l === h.e.FETCHING) return;
-    let A = !n && t === r.W.ACTIVE;
-    if (!A || null == c || !(c + 6e5 > i)) {
+    let f = !n && t === r.W.ACTIVE;
+    if (!f || null == c || !(c + 6e5 > i)) {
         d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_COLLECTIONS", surface: e, activeState: t });
         try {
             let n = await o.Bo.get({
@@ -252,7 +252,7 @@ async function b() {
                     active_state: t,
                     platform: (0, E.m0)() ? a.ANDROID : (0, E.un)() ? a.IOS : a.WEB,
                     locale: u.default.locale,
-                    cache: A,
+                    cache: f,
                 },
                 rejectWithError: !0,
             });

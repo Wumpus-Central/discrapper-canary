@@ -15,8 +15,8 @@ var i = n(477900),
 function g() {
     return E.A.getDefaultGuildThemePreference() === c.tI.PERSONAL ? c.tI.PERSONAL : c.tI.GUILD;
 }
-var I = n(244696),
-    C = n(49999),
+var C = n(244696),
+    I = n(49999),
     N = n(146587),
     _ = n(975366);
 let p = "GUILD_THEME_NUX_MODAL",
@@ -29,9 +29,9 @@ function T(e) {
         x = p === c.tI.PERSONAL,
         D = (0, l.bG)([A.A], () => A.A.getGuildId()),
         G = (0, l.bG)(
-            [I.A],
+            [C.A],
             () => {
-                let e = I.A.getGuildThemeSnapshot(t);
+                let e = C.A.getGuildThemeSnapshot(t);
                 return null != e && e.enabled ? (e.themeSettings ?? null) : null;
             },
             [t],
@@ -56,11 +56,11 @@ function T(e) {
                     (S.error("Failed to save guild theme NUX preference", e), f(N.intl.string(N.t.fEptJP)), L("init"));
                     return;
                 }
-                (L("submitted"), n(C.i.TAKE_ACTION), await E());
+                (L("submitted"), n(I.i.TAKE_ACTION), await E());
             }
         }, [t, x, n, E, D, b]),
         y = s.useCallback(async () => {
-            ("submitted" !== b && n(C.i.USER_DISMISS), await E());
+            ("submitted" !== b && n(I.i.USER_DISMISS), await E());
         }, [n, E, b]),
         H = s.useMemo(
             () => [

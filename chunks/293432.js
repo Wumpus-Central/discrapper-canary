@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(777334),
     _ = n(41984),
     E = n(111162),
-    A = n(723702),
-    f = n(253400),
+    f = n(723702),
+    A = n(253400),
     h = n(475815),
     I = n(652215);
 let p = new c.A("PopoutWindowStore"),
@@ -35,7 +35,7 @@ function L(e) {
             y: t.screenY,
             width: t.innerWidth,
             height: t.innerHeight,
-            alwaysOnTop: !!A.isPlatformEmbedded && g[e],
+            alwaysOnTop: !!f.isPlatformEmbedded && g[e],
         });
 }
 function b(e, t, i) {
@@ -175,12 +175,12 @@ class U extends o.Ay.PersistedStore {
 let w = new U(d.h, {
         POPOUT_WINDOW_OPEN: function (e) {
             let { key: t, features: n, render: i } = e;
-            if (A.isPlatformEmbedded && !f.Ay.supportsFeature(I.BYE.POPOUT_WINDOWS))
+            if (f.isPlatformEmbedded && !A.Ay.supportsFeature(I.BYE.POPOUT_WINDOWS))
                 throw Error("Popout windows not supported on this native module version!");
             let r = !0 === n.outOfProcessOverlay,
                 a = T[t],
                 s = null != a && !a.closed;
-            if (s && !r) return (A.isPlatformEmbedded ? f.Ay.focus(t) : null != a && a.focus(), !1);
+            if (s && !r) return (f.isPlatformEmbedded ? A.Ay.focus(t) : null != a && a.focus(), !1);
             if (s && r) return (p.info("Already has open window, skipping focus"), !1);
             let { defaultWidth: l, defaultHeight: o, defaultAlwaysOnTop: d = !1, ...c } = n,
                 E = { ...c, width: l ?? c.width, height: o ?? c.height },
@@ -218,7 +218,7 @@ let w = new U(d.h, {
                             totalWindowCount: Object.keys(T).length,
                             features: E,
                             encodedFeatures: O,
-                            isPlatformEmbedded: A.isPlatformEmbedded,
+                            isPlatformEmbedded: f.isPlatformEmbedded,
                         },
                     }),
                     e
@@ -227,8 +227,8 @@ let w = new U(d.h, {
             (r ? p.verbose("Opening out of process overlay window", t) : R.focus(),
                 (T[t] = R),
                 (N[t] = i),
-                A.isPlatformEmbedded &&
-                    (f.Ay.setAlwaysOnTop(t, h), (g[t] = h), f.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e))),
+                f.isPlatformEmbedded &&
+                    (A.Ay.setAlwaysOnTop(t, h), (g[t] = h), A.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e))),
                 C.add(t));
         },
         POPOUT_WINDOW_ADD_STYLESHEET: function (e) {
@@ -242,8 +242,8 @@ let w = new U(d.h, {
         },
         POPOUT_WINDOW_SET_ALWAYS_ON_TOP: function (e) {
             let { key: t, alwaysOnTop: n } = e;
-            A.isPlatformEmbedded &&
-                (f.Ay.setAlwaysOnTop(t, n), (g[t] = n), f.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e)));
+            f.isPlatformEmbedded &&
+                (A.Ay.setAlwaysOnTop(t, n), (g[t] = n), A.Ay.isAlwaysOnTop(t).then((e) => (g[t] = e)));
         },
         LOGOUT: M,
     }),

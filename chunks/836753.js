@@ -62,5 +62,5 @@ class E extends s.A {
         (0, r.Oo)(_);
     }
 }
-let A = new E();
-n.d(t, {}, { A: A });
+let f = new E();
+n.d(t, {}, { A: f });

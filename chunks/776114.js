@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(209932),
     _ = n(46653),
     E = n(734057),
-    A = n(24898),
-    f = n(495867),
+    f = n(24898),
+    A = n(495867),
     h = n(309010),
     I = n(977997),
     p = n(507868),
@@ -100,11 +100,11 @@ class w extends l.A {
     };
     stores = new Map()
         .set(I.A, () => this.updateParticipation())
-        .set(A.Ay, () => this.updateParticipation())
-        .set(f.A, () => this.updateParticipation())
+        .set(f.Ay, () => this.updateParticipation())
+        .set(A.A, () => this.updateParticipation())
         .set(m.Ay, () => this.updateParticipation());
     updateParticipation() {
-        let e = f.A.getChannelId();
+        let e = A.A.getChannelId();
         if (
             !(0, S.T)() ||
             !m.Ay.getEnableAutoclipping() ||
@@ -120,10 +120,10 @@ class w extends l.A {
             {
                 states: t,
                 localUserId: _.default.getId(),
-                localMuted: A.Ay.isMute(),
-                localDeafened: A.Ay.isDeaf(),
-                localHasInputDevice: (0, C.zS)(Object.values(A.Ay.getInputDevices())),
-                isLocallyMuted: (e) => A.Ay.isLocalMute(e),
+                localMuted: f.Ay.isMute(),
+                localDeafened: f.Ay.isDeaf(),
+                localHasInputDevice: (0, C.zS)(Object.values(f.Ay.getInputDevices())),
+                isLocallyMuted: (e) => f.Ay.isLocalMute(e),
                 allowsVoiceRecording: (e) => m.Ay.isVoiceRecordingAllowedForUser(e),
             },
             (0, R.l)(),

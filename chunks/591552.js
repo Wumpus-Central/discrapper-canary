@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(112389),
     _ = n(713125),
     E = n(539916);
-let A = {},
-    f = {},
+let f = {},
+    A = {},
     h = {},
     I = !1;
 function p(e, t, n) {
@@ -30,23 +30,23 @@ function p(e, t, n) {
 }
 function m(e) {
     let { guildId: t, updates: n } = e,
-        i = n.onboardingPromptsSeen ?? A[t]?.onboardingPromptsSeen ?? {},
-        r = n.onboardingResponsesSeen ?? A[t]?.onboardingResponsesSeen ?? {},
-        a = p(n.prompts ?? A[t]?.prompts ?? [], i, r);
-    A[t] = { ...A[t], ...n, prompts: a };
+        i = n.onboardingPromptsSeen ?? f[t]?.onboardingPromptsSeen ?? {},
+        r = n.onboardingResponsesSeen ?? f[t]?.onboardingResponsesSeen ?? {},
+        a = p(n.prompts ?? f[t]?.prompts ?? [], i, r);
+    f[t] = { ...f[t], ...n, prompts: a };
 }
 function g(e, t) {
-    if (null == f[e]) return;
+    if (null == A[e]) return;
     let n = {};
-    (Object.keys(f[e]).forEach((i) => {
-        !t.includes(i) && f[e][i] ? (n[i] = !0) : t.includes(i) && !1 === f[e][i] && (n[i] = !1);
+    (Object.keys(A[e]).forEach((i) => {
+        !t.includes(i) && A[e][i] ? (n[i] = !0) : t.includes(i) && !1 === A[e][i] && (n[i] = !1);
     }),
-        (f[e] = n));
+        (A[e] = n));
     let i = t.filter((e) => null == n[e] || !0 === n[e]);
     (Object.keys(n).forEach((e) => {
         !0 !== n[e] || t.includes(e) || i.push(e);
     }),
-        (A[e] = { ...A[e], responses: i }));
+        (f[e] = { ...f[e], responses: i }));
 }
 let T = [],
     S = [],
@@ -58,13 +58,13 @@ class O extends a.Ay.Store {
         this.waitFor(o.A, _.Ay, l.A);
     }
     getOnboardingPromptsForOnboarding(e) {
-        return A[e]?.onboardingPrompts ?? T;
+        return f[e]?.onboardingPrompts ?? T;
     }
     getOnboardingPrompts(e) {
-        return A[e]?.prompts ?? T;
+        return f[e]?.prompts ?? T;
     }
     getOnboardingResponses(e) {
-        return l.A.isFullServerPreview(e) ? Array.from(l.A.getOnboardingResponses(e) ?? S) : (A[e]?.responses ?? S);
+        return l.A.isFullServerPreview(e) ? Array.from(l.A.getOnboardingResponses(e) ?? S) : (f[e]?.responses ?? S);
     }
     getSelectedOptions(e) {
         let t = this.getOnboardingResponses(e);
@@ -74,7 +74,7 @@ class O extends a.Ay.Store {
             .filter((e) => t.includes(e.id));
     }
     getOnboardingResponsesForPrompt(e, t) {
-        let n = A[e];
+        let n = f[e];
         if (null == n) return S;
         let i = n.prompts.find((e) => e.id === t);
         return null == i
@@ -85,17 +85,17 @@ class O extends a.Ay.Store {
               );
     }
     getEnabledOnboardingPrompts(e) {
-        let t = A[e];
+        let t = f[e];
         return l.A.isFullServerPreview(e) ? (t?.prompts ?? T) : null != t && t.enabled ? (t.prompts ?? T) : T;
     }
     getDefaultChannelIds(e) {
-        return A[e]?.defaultChannelIds ?? N;
+        return f[e]?.defaultChannelIds ?? N;
     }
     getEnabled(e) {
-        return l.A.isFullServerPreview(e) ? null != A[e] : (A[e]?.enabled ?? !1);
+        return l.A.isFullServerPreview(e) ? null != f[e] : (f[e]?.enabled ?? !1);
     }
     getOnboardingPrompt(e) {
-        return Object.values(A)
+        return Object.values(f)
             .map((e) => e.prompts)
             .flat()
             .find((t) => t.id === e);
@@ -110,7 +110,7 @@ class O extends a.Ay.Store {
         return null == n || Date.now() - n > t;
     }
     getPendingResponseOptions(e) {
-        return f[e];
+        return A[e];
     }
     ackIdForGuild(e) {
         let t = this.getEnabledOnboardingPrompts(e),
@@ -129,13 +129,13 @@ class O extends a.Ay.Store {
         return h[e];
     }
     isAdvancedMode(e) {
-        return null != e && A[e]?.mode === E.SD.ONBOARDING_ADVANCED;
+        return null != e && f[e]?.mode === E.SD.ONBOARDING_ADVANCED;
     }
     getConnections(e) {
-        return A[e]?.connections ?? C;
+        return f[e]?.connections ?? C;
     }
     getOnboardingConnections(e) {
-        let t = A[e];
+        let t = f[e];
         if (null == t) return C;
         let n = t.additionalConnections ?? [];
         return 0 === n.length ? (t.connections ?? C) : [...(t.connections ?? []), ...n];
@@ -143,11 +143,11 @@ class O extends a.Ay.Store {
 }
 let R = new O(s.h, {
     CONNECTION_OPEN: function () {
-        ((I = !1), (A = {}));
+        ((I = !1), (f = {}));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        (delete A[t.id], delete f[t.id], delete h[t.id]);
+        (delete f[t.id], delete A[t.id], delete h[t.id]);
     },
     GUILD_ONBOARDING_PROMPTS_FETCH_START: function () {
         I = !0;
@@ -167,22 +167,22 @@ let R = new O(s.h, {
             additionalConnections: E,
         } = e;
         I = !1;
-        let f = _.Ay.getOnboardingStatus(t) === _.$o.READY,
+        let A = _.Ay.getOnboardingStatus(t) === _.$o.READY,
             m = p(n, s, l);
-        ((A[t] = {
+        ((f[t] = {
             enabled: r,
             mode: o,
             belowRequirements: d,
             prompts: m,
             onboardingPrompts: m.filter((e) => e.inOnboarding),
             defaultChannelIds: i.filter((e) => (0, u.S)(t, e)),
-            responses: f ? [] : a,
+            responses: A ? [] : a,
             onboardingPromptsSeen: s,
             onboardingResponsesSeen: l,
             connections: c ?? [],
             additionalConnections: E ?? [],
         }),
-            f || g(t, a),
+            A || g(t, a),
             (h[t] = Date.now()));
     },
     GUILD_ONBOARDING_PROMPTS_FETCH_FAILURE: function () {
@@ -192,23 +192,23 @@ let R = new O(s.h, {
         let { guildId: t, optionId: n, selected: i, removedOptionIds: a } = e;
         return (
             !!l.A.isFullServerPreview(t) ||
-            (null != A[t] &&
-                (null != a && a.length > 0 && r().pullAll(A[t].responses, a),
-                i ? A[t].responses.push(n) : r().pull(A[t].responses, n),
-                null == f[t] && (f[t] = {}),
-                (f[t][n] = i),
-                null != a && a.forEach((e) => (f[t][e] = !1)),
-                (f[t] = { ...f[t] }),
+            (null != f[t] &&
+                (null != a && a.length > 0 && r().pullAll(f[t].responses, a),
+                i ? f[t].responses.push(n) : r().pull(f[t].responses, n),
+                null == A[t] && (A[t] = {}),
+                (A[t][n] = i),
+                null != a && a.forEach((e) => (A[t][e] = !1)),
+                (A[t] = { ...A[t] }),
                 !0))
         );
     },
     GUILD_ONBOARDING_UPDATE_RESPONSES_SUCCESS: function (e) {
         let { guildId: t, options: n, prompts_seen: i, options_seen: r } = e;
         g(t, n);
-        let a = A[t];
+        let a = f[t];
         if (null == a) return !1;
         let s = p(a.prompts, i, r);
-        A[t] = {
+        f[t] = {
             ...a,
             prompts: s,
             onboardingPrompts: s.filter((e) => e.inOnboarding),
@@ -220,16 +220,16 @@ let R = new O(s.h, {
     GUILD_SETTINGS_ONBOARDING_PROMPTS_SAVE_SUCCESS: m,
     GUILD_SETTINGS_DEFAULT_CHANNELS_SAVE_SUCCESS: function (e) {
         let { guildId: t, channelIds: n } = e;
-        A[t] = { ...A[t], defaultChannelIds: n };
+        f[t] = { ...f[t], defaultChannelIds: n };
     },
     GUILD_SETTINGS_ONBOARDING_CONNECTIONS_SAVE_SUCCESS: function (e) {
         let { guildId: t, connections: n } = e;
-        if (null == A[t]) return !1;
-        A[t] = { ...A[t], connections: n };
+        if (null == f[t]) return !1;
+        f[t] = { ...f[t], connections: n };
     },
     GUILD_SETTINGS_ONBOARDING_SET_MODE: function (e) {
         let { guildId: t, mode: n } = e,
-            i = A[t];
+            i = f[t];
         null != i && (i.mode = n);
     },
 });

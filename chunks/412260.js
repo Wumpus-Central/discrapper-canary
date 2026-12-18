@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(287809),
     _ = n(583613),
     E = n(683760),
-    A = n(822571),
-    f = n(693369),
+    f = n(822571),
+    A = n(693369),
     h = n(852218),
     I = n(809701),
     p = n(795992);
@@ -138,7 +138,7 @@ class V extends s.Ay.PersistedStore {
         return g;
     }
     getMarketingComponentsBySurfaceAcrossPromotions(e) {
-        if (!(0, f.Uy)(e)) return [];
+        if (!(0, A.Uy)(e)) return [];
         let t = a.bt[e],
             n = w(t);
         return null != n ? n : (L.get(t) ?? []);
@@ -153,14 +153,14 @@ class V extends s.Ay.PersistedStore {
         return u.default.getCurrentUser()?.isStaff() !== !0 ? [] : D;
     }
     getMarketingComponentBySurface(e) {
-        return (0, f.Uy)(e) ? this.getMarketingComponentByKind(a.bt[e]) : null;
+        return (0, A.Uy)(e) ? this.getMarketingComponentByKind(a.bt[e]) : null;
     }
     getMarketingComponentByKind(e) {
         let t = w(e);
         return null != t ? (t[0] ?? null) : G(e, p.A);
     }
     getActiveMarketingComponentsBySurfaceUnprioritized(e) {
-        if (!(0, f.Uy)(e)) return [];
+        if (!(0, A.Uy)(e)) return [];
         let t = a.bt[e];
         return w(t) ?? G(t, I.A);
     }
@@ -215,7 +215,7 @@ let H = new V(l.h, {
                 let t = c.A.createFromServer(e);
                 ((R[e.promotion_type][e.id] = t),
                     e.marketing_components?.forEach((e) => {
-                        let n = A.A.createFromServer(e, t),
+                        let n = f.A.createFromServer(e, t),
                             i = n.properties.properties.oneofKind;
                         if (null != i) {
                             let e = L.get(i) ?? [];
@@ -283,7 +283,7 @@ let H = new V(l.h, {
     PREMIUM_MARKETING_PREVIEW: function (e) {
         let { data: t } = e,
             n = null != t.promotion ? c.A.createFromServer(t.promotion) : null;
-        ((U = A.A.createFromServer(t, n)), null != n && (R[n.promotionType][n.id] = n));
+        ((U = f.A.createFromServer(t, n)), null != n && (R[n.promotionType][n.id] = n));
     },
 });
 n.d(t, {}, { A: H });

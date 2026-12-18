@@ -10,10 +10,10 @@ var i = n(435558),
     u = n(46653),
     _ = n(652215);
 let E = "LibraryApplicationStore";
-function A() {
+function f() {
     return l.w.get(E) ?? {};
 }
-let f = !1,
+let A = !1,
     h = {},
     I = {},
     p = new Set(),
@@ -21,10 +21,10 @@ let f = !1,
     g = {},
     T = !1;
 function S() {
-    l.w.set(E, { ...A(), activeLaunchOptionIds: g });
+    l.w.set(E, { ...f(), activeLaunchOptionIds: g });
 }
 function N() {
-    l.w.set(E, { ...A(), activeLibraryApplicationBranchIds: m });
+    l.w.set(E, { ...f(), activeLibraryApplicationBranchIds: m });
 }
 function C(e) {
     for (let t of e) {
@@ -103,7 +103,7 @@ class L extends s.Ay.Store {
         return g[(0, c.gW)(e, t)];
     }
     get fetched() {
-        return f;
+        return A;
     }
     get entitledBranchIds() {
         return r()(y())
@@ -117,17 +117,17 @@ class L extends s.Ay.Store {
     }
     whenInitialized(e) {
         this.addConditionalChangeListener(() => {
-            if (f) return (setImmediate(e), !1);
+            if (A) return (setImmediate(e), !1);
         });
     }
 }
 let b = new L(o.h, {
     LOGOUT: function () {
-        f = !1;
+        A = !1;
     },
     LIBRARY_FETCH_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
-        ((h = {}), C(t), (f = !0));
+        ((h = {}), C(t), (A = !0));
     },
     SKU_PURCHASE_SUCCESS: function (e) {
         let { libraryApplications: t } = e;

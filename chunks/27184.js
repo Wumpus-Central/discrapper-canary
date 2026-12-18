@@ -18,8 +18,8 @@ n(321073);
 var u = n(508382),
     _ = n(365912),
     E = n(192308),
-    A = n(186111),
-    f = n(539197);
+    f = n(186111),
+    A = n(539197);
 function h(e, t) {
     let n = e.getBoundingClientRect();
     return (
@@ -32,7 +32,7 @@ function h(e, t) {
 function I(e, t) {
     if (
         (0, E.ue)() ||
-        A.A.hasLayers() ||
+        f.A.hasLayers() ||
         (function (e, t) {
             let n = [...document.getElementsByClassName(_.Pb), ...document.querySelectorAll(`[${u.IP}]`)],
                 i = [],
@@ -40,7 +40,7 @@ function I(e, t) {
             for (let s of n)
                 for (let n of s.querySelectorAll("*")) {
                     if (++r > 500) return !0;
-                    if (!(n.contains(e) || null != n.closest(`[${f.t$}]`) || i.some((e) => e.contains(n)))) {
+                    if (!(n.contains(e) || null != n.closest(`[${A.t$}]`) || i.some((e) => e.contains(n)))) {
                         var a;
                         if (h(n, t)) {
                             i.push(n);
@@ -165,14 +165,14 @@ async function D(e, t, n) {
         }
         if ((s("image"), d.data.byteLength > 5242880))
             return l("encoded capture too large", { bytes: d.data.byteLength });
-        let A = await u;
+        let f = await u;
         if (T(t.signal)) return l("aborted");
-        if (null == A) return l("no upload url");
-        let f = new Blob([d.data], { type: d.mimeType }),
+        if (null == f) return l("no upload url");
+        let A = new Blob([d.data], { type: d.mimeType }),
             h = await O(
-                A,
-                t,
                 f,
+                t,
+                A,
                 (function (e) {
                     try {
                         let t = JSON.parse(decodeURIComponent(e));
@@ -188,7 +188,7 @@ async function D(e, t, n) {
         return (
             m.verbose(`native capture uploaded in ${I}ms`, {
                 id: t.captureId,
-                bytes: f.size,
+                bytes: A.size,
                 width: d.width,
                 height: d.height,
                 ...a,
@@ -324,20 +324,20 @@ async function M(e, t) {
         if (c < 1 || u < 1) return g("crop resolved empty");
         let _ = Math.min(1, 1568 / Math.max(c, u), Math.sqrt(115e4 / (c * u))),
             E = Math.max(1, Math.round(c * _)),
-            A = Math.max(1, Math.round(u * _)),
-            f = document.createElement("canvas");
-        ((f.width = E), (f.height = A));
-        let h = f.getContext("2d");
+            f = Math.max(1, Math.round(u * _)),
+            A = document.createElement("canvas");
+        ((A.width = E), (A.height = f));
+        let h = A.getContext("2d");
         if (null == h) return g("no 2d context");
-        h.drawImage(r, o, d, c, u, 0, 0, E, A);
+        h.drawImage(r, o, d, c, u, 0, 0, E, f);
         let I = `image/${i?.format ?? "webp"}`,
             p = Math.min(1, Math.max(0, (i?.quality ?? 92) / 100)),
-            m = await new Promise((e) => f.toBlob(e, I, p));
+            m = await new Promise((e) => A.toBlob(e, I, p));
         return null == m || m.type !== I
             ? g("encode failed", { type: I })
             : m.size > 5242880
               ? g("encoded capture too large", { bytes: m.size })
-              : { blob: m, scale: (E / t.width + A / t.height) / 2 };
+              : { blob: m, scale: (E / t.width + f / t.height) / 2 };
     })(n, o, d, t);
     return null == _ ? null : { ..._, rect: o };
 }

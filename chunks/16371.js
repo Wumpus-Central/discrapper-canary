@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(646514),
     _ = n(84571),
     E = n(36075),
-    A = n(834730),
-    f = n(775602),
+    f = n(834730),
+    A = n(775602),
     h = n(310784),
     I = n.n(h),
     p = n(998304),
@@ -75,7 +75,7 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
                 displayNameStyles: n,
                 effectDisplayType: a = S.G.STATIC,
                 inProfile: o = !1,
-                textClassName: A,
+                textClassName: f,
                 loop: h = !1,
                 shouldWrap: C = !1,
                 boldFontOpacity: O = 1,
@@ -84,7 +84,7 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
                 textVariant: P,
             } = e,
             U = (0, b.a)({ displayNameStyles: n }),
-            { useReducedMotion: w } = (0, d.cf)([f.Ay], () => ({ useReducedMotion: f.Ay.useReducedMotion })),
+            { useReducedMotion: w } = (0, d.cf)([A.Ay], () => ({ useReducedMotion: A.Ay.useReducedMotion })),
             G = (0, T.W)({ location: "UserNameWithEffects" }),
             x = (0, c.r)(u.A.colors.BACKGROUND_BASE_LOW).hex(),
             k = n?.effectId ?? l.z.SOLID,
@@ -92,7 +92,7 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
             B = (0, E.CR)(F, k === l.z.TOON ? D.Zg : void 0),
             V = (function (e) {
                 let { displayNameStyles: t, backgroundColor: n } = e,
-                    i = (0, d.bG)([f.Ay], () => (f.Ay.desaturateUserColors ? f.Ay.saturation : 1)),
+                    i = (0, d.bG)([A.Ay], () => (A.Ay.desaturateUserColors ? A.Ay.saturation : 1)),
                     a = t?.effectId ?? l.z.SOLID,
                     s = (0, g._)(a);
                 return r.useMemo(
@@ -207,7 +207,7 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
             W = a !== S.G.PLAIN,
             Y = a === S.G.ANIMATED && !w,
             K = (0, i.jsx)("div", {
-                className: s()(D.kL, U, A, {
+                className: s()(D.kL, U, f, {
                     [D.rD]: W,
                     [D.CS]: Y,
                     [D.HW]: h,
@@ -236,5 +236,5 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
     });
 function M(e) {
     let { textVariant: t, ...n } = e;
-    return null != t ? (0, i.jsx)(A.E, { color: "none", variant: t, ...n }) : (0, i.jsx)("span", { ...n });
+    return null != t ? (0, i.jsx)(f.E, { color: "none", variant: t, ...n }) : (0, i.jsx)("span", { ...n });
 }

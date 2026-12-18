@@ -9,7 +9,7 @@ var i = n(158390),
     u = n(461207),
     _ = n(856896),
     E = n(575279);
-class A extends r.A {
+class f extends r.A {
     visibleTopMessageId = null;
     backoffStateByChannel = new Map();
     actions = {
@@ -121,7 +121,7 @@ class A extends r.A {
         return { above: i, below: r };
     }
 }
-let f = new A();
+let A = new f();
 function h(e) {
     let t = d.A.getConversationIds(e);
     return null == t
@@ -131,4 +131,4 @@ function h(e) {
               return null == t ? [] : [t];
           });
 }
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

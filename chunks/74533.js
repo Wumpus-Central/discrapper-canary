@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(154327),
     _ = n(715828),
     E = n(484702),
-    A = n(403431);
-let f = Object.freeze({ spacerTop: 0, totalHeight: 0, items: [], isSidebarVisible: !1 });
+    f = n(403431);
+let A = Object.freeze({ spacerTop: 0, totalHeight: 0, items: [], isSidebarVisible: !1 });
 var h = n(354730),
     I = n(584648),
     p = n(751591),
@@ -77,8 +77,8 @@ function T(e, t, n, a) {
             {
                 spacerTop: e_,
                 totalHeight: eE,
-                items: eA,
-                isSidebarVisible: ef,
+                items: ef,
+                isSidebarVisible: eA,
                 listComputer: eh,
                 forceUpdateOnChunkChange: eI,
                 anchor: ep,
@@ -97,14 +97,14 @@ function T(e, t, n, a) {
                         getAnchorId: h,
                     } = e,
                     I = (0, E.A)(),
-                    p = (0, r.useRef)(f),
+                    p = (0, r.useRef)(A),
                     [m] = (0, r.useState)(() => new _.A()),
                     {
                         dirty: g,
                         chunkStart: T,
                         chunkEnd: S,
                         forceUpdateOnChunkChange: N,
-                    } = (0, A.A)({ chunkSize: o, getScrollerState: u, forceUpdate: I }),
+                    } = (0, f.A)({ chunkSize: o, getScrollerState: u, forceUpdate: I }),
                     { items: C } = p.current,
                     O = null,
                     { scrollTop: R } = u();
@@ -174,10 +174,10 @@ function T(e, t, n, a) {
         ((0, c.A)({ ref: ed, onUpdate: eN, key: "container", resizeObserver: T, listenerMap: l }),
             (0, c.A)({ ref: es, onUpdate: () => eT.current?.(), key: "content", resizeObserver: T, listenerMap: l }));
         let eC =
-                ((S = r.useRef(eA)),
+                ((S = r.useRef(ef)),
                 r.useEffect(() => {
-                    S.current = eA;
-                }, [eA]),
+                    S.current = ef;
+                }, [ef]),
                 r.useCallback(() => S.current, [])),
             eO =
                 ((N = r.useRef(L)),
@@ -328,13 +328,13 @@ function T(e, t, n, a) {
                                                     "---list-spacer-top",
                                                 ),
                                             ],
-                                            A = [];
+                                            f = [];
                                         null != c && (t = g());
-                                        let f = 0;
+                                        let A = 0;
                                         function h() {
-                                            0 !== A.length &&
-                                                (null != c && null != t ? E.push(c(f, A, t) ?? A) : E.push(A),
-                                                (A = []),
+                                            0 !== f.length &&
+                                                (null != c && null != t ? E.push(c(A, f, t) ?? f) : E.push(f),
+                                                (f = []),
                                                 null != c && (t = g()));
                                         }
                                         return (
@@ -343,31 +343,31 @@ function T(e, t, n, a) {
                                                 E.push((0, i.jsx)(r.Fragment, { children: l() }, "---sticky-header")),
                                             u.forEach((e) => {
                                                 switch (
-                                                    (e.section !== f && A.length > 0 && h(),
-                                                    (f = e.section ?? 0),
+                                                    (e.section !== A && f.length > 0 && h(),
+                                                    (A = e.section ?? 0),
                                                     e.type)
                                                 ) {
                                                     case "section":
                                                         if (null != n) {
                                                             let i = n(e);
-                                                            (A.push(i), t?.headers.push(i));
+                                                            (f.push(i), t?.headers.push(i));
                                                         }
                                                         break;
                                                     case "row": {
                                                         let n = a(e);
-                                                        (A.push(n), t?.rows.push(n));
+                                                        (f.push(n), t?.rows.push(n));
                                                         break;
                                                     }
                                                     case "footer":
                                                         if (null != s) {
                                                             let n = s(e);
-                                                            (A.push(n), t?.footers.push(n));
+                                                            (f.push(n), t?.footers.push(n));
                                                         }
                                                         break;
                                                     case "header":
                                                         if (null != l && !0 !== d) {
                                                             let e = l();
-                                                            (A.push(e), t?.headers.push(e));
+                                                            (f.push(e), t?.headers.push(e));
                                                         }
                                                 }
                                             }),
@@ -375,7 +375,7 @@ function T(e, t, n, a) {
                                             o()(E)
                                         );
                                     })({
-                                        items: eA,
+                                        items: ef,
                                         renderListHeader: k,
                                         stickyListHeader: F,
                                         renderSection: U,
@@ -386,7 +386,7 @@ function T(e, t, n, a) {
                                     }),
                                 }),
                             }),
-                        [et, X, q, Q, J, Z, eE, ee, eA, k, F, U, w, G, B, e_, en],
+                        [et, X, q, Q, J, Z, eE, ee, ef, k, F, U, w, G, B, e_, en],
                     ),
                     r.useMemo(
                         () =>
@@ -394,12 +394,12 @@ function T(e, t, n, a) {
                                 let { renderSidebar: t, sidebarHeight: n, isSidebarVisible: i, isListVisible: r } = e;
                                 return null == n || null == t ? null : t(r, i);
                             })({
-                                isSidebarVisible: ef,
+                                isSidebarVisible: eA,
                                 renderSidebar: x,
                                 sidebarHeight: P,
-                                isListVisible: 0 !== eA.length,
+                                isListVisible: 0 !== ef.length,
                             }),
-                        [ef, x, P, eA.length],
+                        [eA, x, P, ef.length],
                     ),
                 ],
             })

@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(529942),
     _ = n(164956),
     E = n(816662),
-    A = n(734057),
-    f = n(696451),
+    f = n(734057),
+    A = n(696451),
     h = n(287809),
     I = n(129230),
     p = n(403362),
@@ -96,7 +96,7 @@ let L = {
     },
     updateOnboardingResponses: r().debounce(y, 1e3),
     updateRolesLocal: function (e, t, n) {
-        let i = f.Ay.getSelfMember(e)?.roles ?? [];
+        let i = A.Ay.getSelfMember(e)?.roles ?? [];
         _.A.isViewingRoles(e)
             ? (0, u.ID)(e, r().difference(r().union(i, t), n))
             : (t.length > 0 || n.length > 0) &&
@@ -116,7 +116,7 @@ let L = {
             l = T.A.getEnabled(e) ? T.A.getDefaultChannelIds(e) : [],
             [c, E] = (0, S._N)(e, t, l),
             m = [...s, ...l],
-            L = m.map((e) => A.A.getChannel(e)).filter(p.Vq),
+            L = m.map((e) => f.A.getChannel(e)).filter(p.Vq),
             b = (0, N.w)(e, new Set(m), L, !0).length,
             D = null == n ? [] : n.options.map((e) => e.id),
             v = T.A.getConnections(e),
@@ -147,7 +147,7 @@ let L = {
             ((0, u.$u)(e, m, []), (0, u.Z$)(e, { optInEnabled: l.length > 0 }), (0, u.ID)(e, Array.from(r)));
             let t = h.default.getCurrentUser();
             if (null != t) {
-                let n = f.Ay.getMember(e, t.id)?.flags ?? 0;
+                let n = A.Ay.getMember(e, t.id)?.flags ?? 0;
                 (0, u.Z$)(e, { memberOptions: { flags: (0, a.lA)(n, O.D.COMPLETED_ONBOARDING, !0) } });
             }
         }
@@ -166,7 +166,7 @@ let L = {
     async resetOnboarding(e) {
         let t = h.default.getCurrentUser();
         if (null != t) {
-            let n = f.Ay.getMember(e, t.id)?.flags ?? 0;
+            let n = A.Ay.getMember(e, t.id)?.flags ?? 0;
             await (0, c.T)(e, { flags: (0, a.lA)(n, O.D.COMPLETED_ONBOARDING, !1) });
         }
     },

@@ -51,8 +51,8 @@ function E(e) {
     }
     l.Ay.setCrashInformation(a, +!!n);
 }
-class A extends a.A {
+class f extends a.A {
     actions = { RTC_CONNECTION_STATE: _, RTC_CONNECTION_VIDEO: E, MEDIA_SESSION_JOINED: u };
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

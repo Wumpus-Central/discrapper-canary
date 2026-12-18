@@ -14,8 +14,8 @@ function E(e) {
     for (let n of Object.keys(e)) t[_()(n)] = e[n];
     return t;
 }
-let A = E(l.Fit),
-    f = E(l.Alignment);
+let f = E(l.Fit),
+    A = E(l.Alignment);
 var h = n(611361),
     I = n(781013),
     p = n(51906),
@@ -159,8 +159,8 @@ function y(e) {
                 enableAutoSleep: m,
                 useOffscreenRenderer: !0,
                 layout: new l.Layout({
-                    fit: null != C ? A[C] : l.Fit.Cover,
-                    alignment: null != O ? f[O] : l.Alignment.Center,
+                    fit: null != C ? f[C] : l.Fit.Cover,
+                    alignment: null != O ? A[O] : l.Alignment.Center,
                 }),
                 isTouchScrollEnabled: w,
                 listenOnDocumentBody: G,
@@ -325,35 +325,35 @@ function y(e) {
                 } = e,
                 _ = i && null != t ? (0, I.b)(t) : null,
                 E = (0, o.Cz)(_),
-                A = r && !s && (!i || E),
-                f = a.useRef(!1),
+                f = r && !s && (!i || E),
+                A = a.useRef(!1),
                 h = a.useRef(null);
             a.useEffect(() => {
                 if (null == t) return;
-                t !== h.current && ((h.current = t), i && (f.current = n));
+                t !== h.current && ((h.current = t), i && (A.current = n));
                 let e = null,
                     r = c.current;
                 return (
-                    ((!A && f.current && !0 !== t.isPlayingUntilSettled) || r) && t.isPlaying
+                    ((!f && A.current && !0 !== t.isPlayingUntilSettled) || r) && t.isPlaying
                         ? d.current > 0
                             ? t.pause()
                             : ((e = (n) => {
                                   "number" != typeof n.data ||
                                       n.data <= 0 ||
                                       (null != e && t.off(l.EventType.Advance, e),
-                                      (!A || c.current) && t.isPlaying && t.pause());
+                                      (!f || c.current) && t.isPlaying && t.pause());
                               }),
                               t.on(l.EventType.Advance, e))
-                        : A && !r && !t.isPlaying && f.current
+                        : f && !r && !t.isPlaying && A.current
                           ? t.play()
-                          : A && !r && !0 === t.isPlayingUntilSettled && t.play(),
+                          : f && !r && !0 === t.isPlayingUntilSettled && t.play(),
                     () => {
                         (null != e && t.off(l.EventType.Advance, e),
-                            null != t && A && (f.current = null != t.frameRequestId || !0 === t.isAutoSleeping));
+                            null != t && f && (A.current = null != t.frameRequestId || !0 === t.isAutoSleeping));
                     }
                 );
-            }, [t, A, d, n, i, c]);
-            let p = !A && (!r || s) && (!i || E) && u,
+            }, [t, f, d, n, i, c]);
+            let p = !f && (!r || s) && (!i || E) && u,
                 m = a.useRef(p);
             return (
                 a.useEffect(() => {
@@ -363,7 +363,7 @@ function y(e) {
                     playBriefly: a.useCallback(() => {
                         null == t ||
                             (t.isPlaying && !0 !== t.isPlayingUntilSettled) ||
-                            (m.current && f.current && !c.current && t.playUntilSettled?.());
+                            (m.current && A.current && !c.current && t.playUntilSettled?.());
                     }, [t, c]),
                 }
             );

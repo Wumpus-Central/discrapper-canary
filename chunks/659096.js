@@ -26,14 +26,14 @@ let c = new o.A("ProgressBarManager"),
     })();
 var _ = n(46653),
     E = n(189081),
-    A = n(645243),
-    f = n(927813),
+    f = n(645243),
+    A = n(927813),
     h = n(674378),
     I = n(144914),
     p = n(966846),
     m = n(775228),
     g = n(652215);
-let T = +f.A.Millis.MINUTE,
+let T = +A.A.Millis.MINUTE,
     S = {},
     N = "file://",
     C = !1,
@@ -160,7 +160,7 @@ let B = new F(s.h, {
                                 launch_options: u,
                                 storage: _,
                                 install_path: E,
-                                installed_size: f,
+                                installed_size: A,
                                 repairing: h,
                             } = e,
                             { should_patch: I } = e;
@@ -177,7 +177,7 @@ let B = new F(s.h, {
                                     e = g.WTw.UPDATE_REQUIRED;
                                 else if (((e = g.WTw.UP_TO_DATE), null != E)) {
                                     let e = l.A.fileManager.join(E, "content"),
-                                        t = (0, A.O)();
+                                        t = (0, f.O)();
                                     if (null != u && 0 !== u.length) {
                                         var m;
                                         for (let n of (t !== g.lM6.WIN64 ||
@@ -223,7 +223,7 @@ let B = new F(s.h, {
                                     targetBuildId: n,
                                     targetManifestIds: a,
                                     installPath: E,
-                                    installedSize: f,
+                                    installedSize: A,
                                     launchOptions: p,
                                     defaultLaunchOptionId: T,
                                     shouldPatch: I,
@@ -238,7 +238,7 @@ let B = new F(s.h, {
                                         reader_progress: c,
                                         progress: u,
                                         total: _,
-                                        paused: A,
+                                        paused: f,
                                     } = e.state,
                                     p = r.type;
                                 return {
@@ -258,13 +258,13 @@ let B = new F(s.h, {
                                     targetBuildId: n,
                                     targetManifestIds: a,
                                     installPath: E,
-                                    installedSize: f,
+                                    installedSize: A,
                                     diskProgress: l,
                                     networkProgress: d,
                                     readerProgress: c,
                                     progress: u,
                                     total: _,
-                                    paused: A,
+                                    paused: f,
                                     shouldPatch: I,
                                 };
                             }

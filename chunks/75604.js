@@ -11,8 +11,8 @@ var r = n(855986),
     u = n(84804),
     _ = n(503698),
     E = n.n(_),
-    A = n(342952),
-    f = n(834730),
+    f = n(342952),
+    A = n(834730),
     h = n(939249),
     I = n(778712),
     p = n(43990),
@@ -51,7 +51,7 @@ let B = function (e) {
             className: E()(F.HA, l && F.wS),
             children: [
                 (0, i.jsx)(o.A, { size: l ? "xxs" : "sm", color: "currentColor", channel: t, className: F.Ow }),
-                (0, i.jsx)(f.E, {
+                (0, i.jsx)(A.E, {
                     variant: l ? "body-xs/medium" : "body-sm/medium",
                     color: l ? "text-muted" : "text-strong",
                     className: F.Kw,
@@ -67,7 +67,7 @@ let B = function (e) {
                     V &&
                         (0, i.jsx)("div", {
                             className: F.H_,
-                            children: (0, i.jsx)(f.E, {
+                            children: (0, i.jsx)(A.E, {
                                 variant: "body-sm/semibold",
                                 color: "text-overlay-light",
                                 children: _,
@@ -93,7 +93,7 @@ let B = function (e) {
                               (0, i.jsxs)("div", {
                                   className: F.gI,
                                   children: [
-                                      (0, i.jsx)(f.E, {
+                                      (0, i.jsx)(A.E, {
                                           variant: "body-xs/medium",
                                           color: "text-default",
                                           className: F.Kw,
@@ -140,7 +140,7 @@ let B = function (e) {
                             (0, i.jsx)(y.A, {
                                 children: t.isGuildStageVoice() ? k.intl.string(k.t.QygGCN) : k.intl.string(k.t.msxteM),
                             }),
-                            (0, i.jsx)(A.A, {
+                            (0, i.jsx)(f.A, {
                                 users: d,
                                 guildId: t.guild_id,
                                 channelId: t.id,
@@ -188,12 +188,12 @@ function W(e) {
     let { guild: t, message: n } = e,
         { voiceState: u, voiceChannel: _ } = (0, a.Ay)({ userId: n.author.id, guildId: t.id }),
         E = (0, r.bG)([d.A], () => d.A.getChannel(n.channel_id)?.isVocal()),
-        A = (0, r.bG)([c.A], () => {
+        f = (0, r.bG)([c.A], () => {
             if (null == _) return !1;
             let e = (0, l.r)() && (0, s.UK)(_.id);
             return (_.isPrivate() || (c.A.can(V.xBc.VIEW_CHANNEL, _) && c.A.can(V.xBc.CONNECT, _))) && !e;
         });
-    return null != u && null != _ && _.isGuildVocal() && A && !E
+    return null != u && null != _ && _.isGuildVocal() && f && !E
         ? (0, i.jsx)(j, {
               channel: _,
               childWrapperClassName: H.y,

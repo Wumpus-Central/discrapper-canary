@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(628284),
     _ = n(866665),
     E = n(939249),
-    A = n(194261),
-    f = n(821609),
+    f = n(194261),
+    A = n(821609),
     h = n(663417),
     I = n(413599),
     p = n(644235),
@@ -40,7 +40,7 @@ function C(e) {
             onSelect: o,
             isSelected: d = !1,
             tabIndex: u,
-            children: f,
+            children: A,
             showBadge: h,
             showLockedBadge: I,
             showSelectionCircle: p = !1,
@@ -64,14 +64,14 @@ function C(e) {
                     className: s()(S.yM, { [S.wH]: d }, a),
                     style: l,
                     onClick: d ? g.tEg : o,
-                    children: f,
+                    children: A,
                 }),
                 (d || p) && (0, i.jsx)(N, { hideBorder: T }),
                 !d && h && (0, i.jsx)("div", { className: S.g3 }),
                 I &&
                     (0, i.jsx)("div", {
                         className: S.RK,
-                        children: (0, i.jsx)(A.LockIcon, { className: S.AA, color: "currentColor" }),
+                        children: (0, i.jsx)(f.LockIcon, { className: S.AA, color: "currentColor" }),
                     }),
             ],
         }),
@@ -95,8 +95,8 @@ n.d(
                     ariaDescribedBy: _,
                     hideSelectionBorder: E,
                 } = e,
-                { colors: A, angle: f, theme: h } = n,
-                I = (0, p.FK)({ colors: A, angle: f });
+                { colors: f, angle: A, theme: h } = n,
+                I = (0, p.FK)({ colors: f, angle: A });
             return (0, i.jsx)(C, {
                 size: t,
                 onSelect: a ? void 0 : o,
@@ -158,7 +158,7 @@ n.d(
                     "system" === t &&
                     (0, i.jsx)("div", {
                         className: S.P0,
-                        children: (0, i.jsx)(f.N, {
+                        children: (0, i.jsx)(A.N, {
                             theme: c,
                             children: (e) => (0, i.jsx)(h.RefreshIcon, { className: e }),
                         }),

@@ -10,8 +10,8 @@ var i = n(115560),
     u = n(913379),
     _ = n(122760),
     E = n(639214),
-    A = n(734057),
-    f = n(495867),
+    f = n(734057),
+    A = n(495867),
     h = n(287809),
     I = n(129230),
     p = n(723702),
@@ -73,10 +73,10 @@ n.d(
                 } = n,
                 y = h.default.getCurrentUser();
             if (null == y) return;
-            let v = null != u ? A.A.getChannel(u) : null,
+            let v = null != u ? f.A.getChannel(u) : null,
                 P = n.guildId ?? v?.getGuildId() ?? null,
                 M = n.locationKind ?? (null == v ? void 0 : null != P ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL),
-                U = f.A.getMediaSessionId(),
+                U = A.A.getMediaSessionId(),
                 w = null != U ? [U] : [],
                 G = (0, i.A)();
             R[e] = {
@@ -143,7 +143,7 @@ n.d(
             if (null == t || null == n) return;
             let i = t.frameChannelId ?? null,
                 r = t.frameGuildId ?? null,
-                a = null != i ? A.A.getChannel(i) : null,
+                a = null != i ? f.A.getChannel(i) : null,
                 s = g.Ay.getShelfActivities(r),
                 l = (0, T.A)({ applicationId: e, activityConfigs: s }),
                 { releasePhase: o } = L(l),
@@ -182,7 +182,7 @@ n.d(
             let i = b(e, n);
             if (null == i) return;
             let { isStart: r, channelId: s, guildId: l, locationKind: o, analyticsLocations: d, source: u } = i,
-                _ = null != s ? A.A.getChannel(s) : null,
+                _ = null != s ? f.A.getChannel(s) : null,
                 E = await (0, S.f)(t, e);
             (I.default.track(O.HAw.ACTIVITY_SESSION_JOIN_FAILED, {
                 channel_id: s,

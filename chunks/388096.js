@@ -13,8 +13,8 @@ n.d(
         A: function (e) {
             let { defaultValue: t, onChange: n, scheduledMessageId: u } = e,
                 [_, E] = r.useState(t),
-                A = (0, o._O)(),
-                f = (0, o.yp)(u);
+                f = (0, o._O)(),
+                A = (0, o.yp)(u);
             function h(e) {
                 e.isValid() && E(e);
             }
@@ -34,8 +34,8 @@ n.d(
                                 label: d.intl.string(d.t.pSZKvM),
                                 value: _,
                                 onSelect: h,
-                                minDate: A,
-                                maxDate: f,
+                                minDate: f,
+                                maxDate: A,
                                 disabled: !1,
                             }),
                         }),

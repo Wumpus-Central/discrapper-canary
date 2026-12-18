@@ -1,4 +1,4 @@
-var i = {
+var l = {
     "./spritesheet--40.png.js": "125371",
     "./spritesheet--48.png.js": "875891",
     "./spritesheet-1f3fb-40.png.js": "874643",
@@ -15,14 +15,14 @@ var i = {
     "./spritesheet-emoji-48.png.js": "587353",
     "./spritesheet-picker-22.png.js": "302969",
 };
-function l(e) {
+function i(e) {
     return n(s(e));
 }
 function s(e) {
-    if (!n.o(i, e)) {
+    if (!n.o(l, e)) {
         var t = Error("Cannot find module '" + e + "'");
         throw ((t.code = "MODULE_NOT_FOUND"), t);
     }
-    return i[e];
+    return l[e];
 }
-((l.keys = () => Object.keys(i)), (l.resolve = s), (e.exports = l), (l.id = 12303));
+((i.keys = () => Object.keys(l)), (i.resolve = s), (e.exports = i), (i.id = 12303));

@@ -1,114 +1,114 @@
 var i = n(855986),
-    r = n(73153),
-    a = n(370876),
-    l = n(946116);
-let d = Object.freeze({}),
-    _ = !1,
-    p = {},
-    I = {},
-    s = {},
-    E = {},
-    U = {};
+    l = n(73153),
+    s = n(370876),
+    r = n(946116);
+let a = Object.freeze({}),
+    o = !1,
+    d = {},
+    c = {},
+    u = {},
+    h = {},
+    m = {};
 class g extends i.Ay.Store {
     static displayName = "GuildDirectoryStore";
     isFetching() {
-        return _;
+        return o;
     }
-    getCurrentCategoryId(t) {
-        return I[t] ?? l.mU.ALL;
+    getCurrentCategoryId(e) {
+        return c[e] ?? r.mU.ALL;
     }
-    getDirectoryEntries(t, e) {
-        return null != e ? s[t]?.[e] : p[t];
+    getDirectoryEntries(e, t) {
+        return null != t ? u[e]?.[t] : d[e];
     }
-    getDirectoryEntry(t, e) {
-        return p[t]?.[e];
+    getDirectoryEntry(e, t) {
+        return d[e]?.[t];
     }
-    getDirectoryAllEntriesCount(t) {
-        return Object.keys(p[t] ?? {}).length;
+    getDirectoryAllEntriesCount(e) {
+        return Object.keys(d[e] ?? {}).length;
     }
-    getDirectoryCategoryCounts(t) {
-        return E[t] ?? d;
+    getDirectoryCategoryCounts(e) {
+        return h[e] ?? a;
     }
-    getAdminGuildEntryIds(t) {
-        return U[t];
+    getAdminGuildEntryIds(e) {
+        return m[e];
     }
 }
-let T = new g(r.h, {
+let A = new g(l.h, {
     GUILD_DIRECTORY_FETCH_START: function () {
-        _ = !0;
+        o = !0;
     },
-    GUILD_DIRECTORY_FETCH_SUCCESS: function (t) {
-        let { channelId: e, entries: n } = t;
-        _ = !1;
+    GUILD_DIRECTORY_FETCH_SUCCESS: function (e) {
+        let { channelId: t, entries: n } = e;
+        o = !1;
         let i = {},
-            r = {};
-        (n.forEach((t) => {
-            let e = (0, a.mR)(t);
-            ((i[e.guildId] = e),
-                null != r[e.primaryCategoryId]
-                    ? (r[e.primaryCategoryId][e.guildId] = e)
-                    : (r[e.primaryCategoryId] = { [e.guildId]: e }));
+            l = {};
+        (n.forEach((e) => {
+            let t = (0, s.mR)(e);
+            ((i[t.guildId] = t),
+                null != l[t.primaryCategoryId]
+                    ? (l[t.primaryCategoryId][t.guildId] = t)
+                    : (l[t.primaryCategoryId] = { [t.guildId]: t }));
         }),
-            (p[e] = i),
-            (s[e] = r));
+            (d[t] = i),
+            (u[t] = l));
     },
     GUILD_DIRECTORY_FETCH_FAILURE: function () {
-        _ = !1;
+        o = !1;
     },
-    GUILD_DIRECTORY_ENTRY_CREATE: function (t) {
-        let { channelId: e, entry: n } = t,
-            i = (0, a.mR)(n);
-        if (null == i || p[e]?.[i.guildId] != null) return;
-        p[e] = { ...p[e], [i.guildId]: i };
-        let r = i.primaryCategoryId ?? l.mU.UNCATEGORIZED;
-        if (((s[e] = { ...s[e], [r]: { ...s[e]?.[r], [i.guildId]: i } }), null != E[e])) {
-            let t = E[e]?.[r] ?? 0;
-            E[e] = { ...E[e], [r]: t + 1 };
+    GUILD_DIRECTORY_ENTRY_CREATE: function (e) {
+        let { channelId: t, entry: n } = e,
+            i = (0, s.mR)(n);
+        if (null == i || d[t]?.[i.guildId] != null) return;
+        d[t] = { ...d[t], [i.guildId]: i };
+        let l = i.primaryCategoryId ?? r.mU.UNCATEGORIZED;
+        if (((u[t] = { ...u[t], [l]: { ...u[t]?.[l], [i.guildId]: i } }), null != h[t])) {
+            let e = h[t]?.[l] ?? 0;
+            h[t] = { ...h[t], [l]: e + 1 };
         }
     },
-    GUILD_DIRECTORY_ENTRY_DELETE: function (t) {
-        let { channelId: e, guildId: n } = t,
-            i = p[e]?.[n];
+    GUILD_DIRECTORY_ENTRY_DELETE: function (e) {
+        let { channelId: t, guildId: n } = e,
+            i = d[t]?.[n];
         if (null == i) return;
-        let r = i.primaryCategoryId,
-            a = Object.assign({}, p[e]);
-        (delete a[n], U[e]?.delete(n), (U[e] = new Set(U[e])), (p[e] = a));
-        let l = Object.assign({}, s[e][r]);
-        if ((delete l[n], (s[e] = { ...s[e], [r]: l }), null != E[e])) {
-            let t = E[e][r] - 1;
-            E[e] = { ...E[e], [r]: t >= 0 ? t : 0 };
+        let l = i.primaryCategoryId,
+            s = Object.assign({}, d[t]);
+        (delete s[n], m[t]?.delete(n), (m[t] = new Set(m[t])), (d[t] = s));
+        let r = Object.assign({}, u[t][l]);
+        if ((delete r[n], (u[t] = { ...u[t], [l]: r }), null != h[t])) {
+            let e = h[t][l] - 1;
+            h[t] = { ...h[t], [l]: e >= 0 ? e : 0 };
         }
     },
-    GUILD_DIRECTORY_ENTRY_UPDATE: function (t) {
-        let { channelId: e, entry: n } = t,
-            i = (0, a.mR)(n),
-            r = p[e]?.[i.guildId];
-        p[e] = { ...p[e], [i.guildId]: { ...r, ...i } };
-        let d = r?.primaryCategoryId ?? l.mU.UNCATEGORIZED,
-            _ = i.primaryCategoryId ?? l.mU.UNCATEGORIZED,
-            I = Object.assign({}, s[e]?.[d]);
-        (null != r && d !== _ && delete I[i.guildId],
-            (s[e] = { ...s[e], [d]: I, [_]: { ...s[e]?.[_], [i.guildId]: { ...r, ...i } } }),
-            _ !== d &&
-                null != E[e] &&
-                (E[e] = { ...E[e], [d]: E[e]?.[d] > 0 ? E[e]?.[d] - 1 : 0, [_]: (E[e]?.[_] ?? 0) + 1 }));
+    GUILD_DIRECTORY_ENTRY_UPDATE: function (e) {
+        let { channelId: t, entry: n } = e,
+            i = (0, s.mR)(n),
+            l = d[t]?.[i.guildId];
+        d[t] = { ...d[t], [i.guildId]: { ...l, ...i } };
+        let a = l?.primaryCategoryId ?? r.mU.UNCATEGORIZED,
+            o = i.primaryCategoryId ?? r.mU.UNCATEGORIZED,
+            c = Object.assign({}, u[t]?.[a]);
+        (null != l && a !== o && delete c[i.guildId],
+            (u[t] = { ...u[t], [a]: c, [o]: { ...u[t]?.[o], [i.guildId]: { ...l, ...i } } }),
+            o !== a &&
+                null != h[t] &&
+                (h[t] = { ...h[t], [a]: h[t]?.[a] > 0 ? h[t]?.[a] - 1 : 0, [o]: (h[t]?.[o] ?? 0) + 1 }));
     },
-    GUILD_DIRECTORY_CATEGORY_SELECT: function (t) {
-        let { channelId: e, categoryId: n } = t;
-        I[e] = n;
+    GUILD_DIRECTORY_CATEGORY_SELECT: function (e) {
+        let { channelId: t, categoryId: n } = e;
+        c[t] = n;
     },
-    GUILD_DIRECTORY_COUNTS_FETCH_SUCCESS: function (t) {
-        let { channelId: e, counts: n } = t;
-        E[e] = n;
+    GUILD_DIRECTORY_COUNTS_FETCH_SUCCESS: function (e) {
+        let { channelId: t, counts: n } = e;
+        h[t] = n;
     },
-    GUILD_DIRECTORY_ADMIN_ENTRIES_FETCH_SUCCESS: function (t) {
-        let { channelId: e, entries: n } = t,
+    GUILD_DIRECTORY_ADMIN_ENTRIES_FETCH_SUCCESS: function (e) {
+        let { channelId: t, entries: n } = e,
             i = new Set();
-        (n.forEach((t) => {
-            let e = (0, a.mR)(t);
-            i.add(e.guildId);
+        (n.forEach((e) => {
+            let t = (0, s.mR)(e);
+            i.add(t.guildId);
         }),
-            (U[e] = i));
+            (m[t] = i));
     },
 });
-n.d(e, {}, { A: T });
+n.d(t, {}, { A: A });

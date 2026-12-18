@@ -10,8 +10,8 @@ var i = n(536637),
     u = n(287809),
     _ = n(129230),
     E = n(403362),
-    A = n(474090),
-    f = n(661191),
+    f = n(474090),
+    A = n(661191),
     h = n(551640),
     I = n(652215),
     p = n(682901),
@@ -24,7 +24,7 @@ function S() {
 function N(e) {
     let t = r()().add(691200, "seconds");
     if (null == e) return t;
-    let n = r()(f.default.extractTimestamp(e));
+    let n = r()(A.default.extractTimestamp(e));
     return r().min(t, n.add(m.a, "seconds"));
 }
 function C(e) {
@@ -102,7 +102,7 @@ n.d(
             }
         },
         ZG: function () {
-            return C((0, A.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2));
+            return C((0, f.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2));
         },
         _O: S,
         dx: T,
@@ -122,7 +122,7 @@ n.d(
         },
         yp: N,
         yz: function () {
-            return C((0, s.bG)([u.default], () => (0, A.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2)));
+            return C((0, s.bG)([u.default], () => (0, f.ki)(u.default.getCurrentUser(), p.PremiumTypes.TIER_2)));
         },
         zs: function (e) {
             let { content: t, flags: n } = e;

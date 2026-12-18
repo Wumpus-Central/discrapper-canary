@@ -8,8 +8,8 @@ n.d(
     {
         A: function (e, t, n) {
             let l = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
-                { id: o, target: d, node: c, playing: u, scrollerRef: _, layout: E, width: A, height: f } = e,
-                h = "embed" === e.source.kind && null != A && null != f,
+                { id: o, target: d, node: c, playing: u, scrollerRef: _, layout: E, width: f, height: A } = e,
+                h = "embed" === e.source.kind && null != f && null != A,
                 [I, p] = i.useState(!0),
                 m = i.useRef(void 0);
             return (
@@ -33,7 +33,7 @@ n.d(
                             if (e.width > 0 && e.height > 0)
                                 if (u) {
                                     let t = m.current ?? e;
-                                    (0, r.Ny)(o, { ...t, ...(h && { width: A, height: f }), keepAspectRatio: n });
+                                    (0, r.Ny)(o, { ...t, ...(h && { width: f, height: A }), keepAspectRatio: n });
                                     return;
                                 } else m.current = e;
                         }
@@ -67,7 +67,7 @@ n.d(
                                 null != I && cancelAnimationFrame(I));
                         }
                     );
-                }, [o, d, c, t, u, e.retained, E, n, _, l, h, A, f]),
+                }, [o, d, c, t, u, e.retained, E, n, _, l, h, f, A]),
                 I
             );
         },

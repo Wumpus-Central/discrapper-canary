@@ -3,8 +3,8 @@ n.d(t, {
     Ay: () => N,
     Se: () => E,
     NN: () => p,
-    Ig: () => f,
-    sy: () => A,
+    Ig: () => A,
+    sy: () => f,
     B5: () => C,
     d: () => m,
     Mk: () => g,
@@ -51,12 +51,12 @@ let E = (0, o.mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var A =
+var f =
     (((r = {})[(r.DEFAULT = 0)] = "DEFAULT"),
     (r[(r.AUTO_ENABLE_CAPTIONS = 1)] = "AUTO_ENABLE_CAPTIONS"),
     (r[(r.AUTO_UNMUTE = 2)] = "AUTO_UNMUTE"),
     r);
-let f = (0, o.mj)({
+let A = (0, o.mj)({
         name: "2026-03-muted-video-quest-new-defaults",
         kind: "user",
         defaultConfig: { enabled: !1, variant: 0 },

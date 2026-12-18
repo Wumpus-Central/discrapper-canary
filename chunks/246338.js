@@ -11,10 +11,10 @@ let _ = new Set([u.rbe.GUILD_DIRECTORY, u.rbe.GUILD_STORE]);
 function E(e) {
     return e?.type === u.rbe.GUILD_APP ? (e.application_id ?? null) : null;
 }
-function A(e, t) {
+function f(e, t) {
     return (0, d.L0)({ guildId: e.id, location: t });
 }
-function f(e, t) {
+function A(e, t) {
     return e?.type === u.rbe.GUILD_APP && t?.conjureProjectId != null;
 }
 n.d(
@@ -48,7 +48,7 @@ n.d(
                 .filter((e) => !_.has(e.type));
         },
         N: function (e, t) {
-            return A(e, t);
+            return f(e, t);
         },
         Ot: function (e, t) {
             return (
@@ -62,12 +62,12 @@ n.d(
                 : ((t ? e.preview_guild_id : null) ?? e.guild_id ?? null);
         },
         XF: function (e, t) {
-            return e.some((e) => A(e, t));
+            return e.some((e) => f(e, t));
         },
         Xs: function (e, t) {
             let n = E(e);
             return (
-                f(e, null != n && r.A.isHydrated(n) ? r.A.getApplication(n) : null) &&
+                A(e, null != n && r.A.isHydrated(n) ? r.A.getApplication(n) : null) &&
                 (0, d.L0)({ guildId: e?.guild_id, location: t })
             );
         },
@@ -82,10 +82,10 @@ n.d(
             var t;
             let n = o.A.getGuildId(),
                 i = null == n ? null : s.A.getGuild(n);
-            return null != i && A(i, e)
+            return null != i && f(i, e)
                 ? i.id
                 : (((t = s.A.getGuildsArray()),
-                  t.filter((t) => A(t, e)).sort((e, t) => (e.id < t.id ? -1 : +(e.id > t.id))))[0]?.id ?? null);
+                  t.filter((t) => f(t, e)).sort((e, t) => (e.id < t.id ? -1 : +(e.id > t.id))))[0]?.id ?? null);
         },
         sM: function (e, t) {
             return (
@@ -98,7 +98,7 @@ n.d(
         w$: function (e, t) {
             let n = (0, i.q)(e),
                 r = (0, d.m0)({ guildId: e?.guild_id, location: t });
-            return f(e, n) && r;
+            return A(e, n) && r;
         },
     },
 );

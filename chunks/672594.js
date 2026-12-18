@@ -1,5 +1,5 @@
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(462180),
     r = n(602034),
     o = n(683438),
@@ -8,21 +8,21 @@ var i = n(477900),
 n(732139);
 var u = n(650583),
     d = n(146587);
-let m = l.memo(function (e) {
+let m = i.memo(function (e) {
     let {
             emojiListRef: t,
             gridNavigatorId: n,
             onKeyDown: m,
             onFocus: f,
-            autoFocus: h,
-            defaultSearchPlaceholder: g,
+            autoFocus: g,
+            defaultSearchPlaceholder: h,
             activeDescendant: E,
             ref: p,
         } = e,
-        I = l.useRef(null),
+        I = i.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
-        [y, x, C] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        _ = l.useCallback(
+        [y, x, S] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
+        C = i.useCallback(
             (e) => {
                 (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     a.Om.setInspectedExpressionPosition(0, 0),
@@ -32,17 +32,17 @@ let m = l.memo(function (e) {
             },
             [t],
         ),
-        j = l.useCallback(() => {
-            _("");
-        }, [_]);
+        _ = i.useCallback(() => {
+            C("");
+        }, [C]);
     return (
-        l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
-        (0, i.jsx)(o.I, {
-            autoFocus: h,
+        i.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
+        (0, l.jsx)(o.I, {
+            autoFocus: g,
             query: A,
             ref: I,
-            placeholder: x ?? g,
-            onClear: j,
+            placeholder: x ?? h,
+            onClear: _,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -54,7 +54,7 @@ let m = l.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: _,
+            onChange: C,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),
@@ -64,7 +64,7 @@ let m = l.memo(function (e) {
                 "aria-expanded": !0,
                 ...(null != E
                     ? { "aria-activedescendant": E.id ?? void 0 }
-                    : C
+                    : S
                       ? { "aria-activedescendant": (0, r.Aq)(n, y.columnIndex, y.rowIndex) }
                       : void 0),
             },

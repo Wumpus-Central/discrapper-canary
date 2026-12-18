@@ -10,8 +10,8 @@ var r,
     u = n(934337),
     _ = n(626584),
     E = n(250953),
-    A = n(976860),
-    f = n(402002),
+    f = n(976860),
+    A = n(402002),
     h = n(917136),
     I = n(243512),
     p = n(46653),
@@ -35,7 +35,7 @@ function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : N.BVt.DEFAULT_LOGGED_OUT;
     if ((L(), null == t)) return;
     let n = (0, E.Y)();
-    null == n ? (0, A.pX)(t, { source: e }) : (S.A.popAll(), n.reset({ index: 0, routes: [{ name: "auth" }] }));
+    null == n ? (0, f.pX)(t, { source: e }) : (S.A.popAll(), n.reset({ index: 0, routes: [{ name: "auth" }] }));
 }
 n.d(
     t,
@@ -194,7 +194,7 @@ n.d(
                             isMultiAccount: a,
                         });
                     } catch (e) {
-                        throw ((0, I.j)(e) && (await f.A.signalUnknownCredential(s)), e);
+                        throw ((0, I.j)(e) && (await A.A.signalUnknownCredential(s)), e);
                     }
                 } catch (e) {
                     throw (d.h.dispatch({ type: "PASSWORDLESS_FAILURE", error: e }), e);

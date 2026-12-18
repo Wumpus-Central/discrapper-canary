@@ -7,8 +7,8 @@ var s = n(435558),
     u = n(927813),
     _ = n(993408),
     E = n(510801);
-let A = 10 * u.A.Millis.SECOND,
-    f = 10 * u.A.Millis.MINUTE,
+let f = 10 * u.A.Millis.SECOND,
+    A = 10 * u.A.Millis.MINUTE,
     h = new Map(),
     I = new Map(),
     p = new Map(),
@@ -154,7 +154,7 @@ let M = new P(d.h, {
         let { skuId: t, error: n, endedAt: i } = e;
         C[t] = { state: "error", startedAt: C[t]?.startedAt, endedAt: i, error: n };
         let r = N[t];
-        (null == r && ((r = new l.A(A, f)), (N[t] = r)),
+        (null == r && ((r = new l.A(f, A)), (N[t] = r)),
             r.pending || r.fail(() => d.h.dispatch({ type: "COLLECTIBLES_PRODUCT_FETCH_BACKOFF_EXPIRED", skuId: t })));
     },
     COLLECTIBLES_PRODUCT_FETCH_BACKOFF_EXPIRED: function (e) {

@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(217366),
     _ = n(309010),
     E = n(661191),
-    A = n(970278),
-    f = n(152007),
+    f = n(970278),
+    A = n(152007),
     h = n(826767),
     I = n(746080);
 let p = {},
@@ -25,7 +25,7 @@ let p = {},
 function R() {
     for (let e in ((p = {}), (S = {}), (m = {}), (g = {}), (T = {}), (C = _.Ay.getChannelId()), O)) clearTimeout(O[e]);
     ((O = {}),
-        A.A.forEachGuild((e) => {
+        f.A.forEachGuild((e) => {
             L(e);
         }),
         b());
@@ -34,13 +34,13 @@ function y(e) {
     for (let t in (delete p[e], delete S[e], delete m[e], delete g[e], delete T[e], L(e), g[e])) v(e, t);
 }
 function L(e) {
-    let t = A.A.getThreadsForGuild(e);
+    let t = f.A.getThreadsForGuild(e);
     for (let e in t)
         for (let n in t[e]) {
             B(n);
             let e = d.A.getChannel(n);
             if (null == e) continue;
-            let t = f.A.joinTimestamp(n);
+            let t = A.A.joinTimestamp(n);
             if (null != t) {
                 let n = { channel: e, joinTimestamp: t.getTime() },
                     { isUnread: i, isRelevant: r, isTimedRelevant: a } = k(e);
@@ -86,8 +86,8 @@ function v(e, t) {
 function P(e, t, n) {
     if (null == t) return !1;
     let i = d.A.getChannel(n),
-        r = f.A.joinTimestamp(n);
-    if (null != i && A.A.isActive(e, t, n)) {
+        r = A.A.joinTimestamp(n);
+    if (null != i && f.A.isActive(e, t, n)) {
         if (null != r) {
             let e = { channel: i, joinTimestamp: r.getTime() },
                 { isUnread: t, isRelevant: n, isTimedRelevant: a } = k(i);
@@ -114,7 +114,7 @@ function M(e) {
 }
 function U(e) {
     let t = d.A.getChannel(e.id);
-    return null != t && !!A.A.isActive(e.guildId, t.parent_id, e.id) && P(t.guild_id, t.parent_id, t.id);
+    return null != t && !!f.A.isActive(e.guildId, t.parent_id, e.id) && P(t.guild_id, t.parent_id, t.id);
 }
 function w(e) {
     let t = d.A.getChannel(e.channelId);
@@ -166,7 +166,7 @@ function x() {
 }
 function k(e) {
     let t = u.Ay.getMentionCount(e.id) > 0,
-        n = u.Ay.hasUnread(e.id) && !f.A.isMuted(e.id),
+        n = u.Ay.hasUnread(e.id) && !A.A.isMuted(e.id),
         i = e.hasFlag(I.lx.PINNED),
         r = e.isActiveThread(),
         a = r && (0, h.A)(e) > Date.now(),
@@ -219,7 +219,7 @@ let Y = {},
 class q extends a.Ay.Store {
     static displayName = "ActiveJoinedThreadsStore";
     initialize() {
-        (this.waitFor(A.A, d.A, c.A, f.A, u.Ay, _.Ay), this.syncWith([_.Ay], x));
+        (this.waitFor(f.A, d.A, c.A, A.A, u.Ay, _.Ay), this.syncWith([_.Ay], x));
     }
     hasActiveJoinedUnreadThreads(e, t) {
         return e in m && t in m[e];

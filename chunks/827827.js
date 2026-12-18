@@ -13,9 +13,9 @@ n.d(
     {},
     {
         A: async function (e) {
-            let { nextStatus: t, prevStatus: n, analyticsContext: E, durationMillis: A, disableTracking: f = !1 } = e;
+            let { nextStatus: t, prevStatus: n, analyticsContext: E, durationMillis: f, disableTracking: A = !1 } = e;
             null == n && (n = l.A.getStatus());
-            let h = null != A ? `${Date.now() + A}` : "0";
+            let h = null != f ? `${Date.now() + f}` : "0";
             await s.wc.updateAsync(
                 "status",
                 (e) => {
@@ -36,9 +36,9 @@ n.d(
                     ? _.intl.formatToPlainString(_.t["r50t/S"], { statusLabel: n, timeString: a })
                     : _.intl.formatToPlainString(_.t["J+GJHv"], { statusLabel: n, dateString: r, timeString: a });
             })(t, h);
-            if ((i.O.announce(I), f)) return;
+            if ((i.O.announce(I), A)) return;
             let p = { next_status: t, prev_status: n, ...a.A.getGlobalStats() };
-            (null != A && (p = { ...p, expire_duration_minutes: null != A ? A / 6e4 : null }),
+            (null != f && (p = { ...p, expire_duration_minutes: null != f ? f / 6e4 : null }),
                 null != E && (p = { ...p, ...E }),
                 o.default.track(u.HAw.USER_STATUS_UPDATED, p));
         },

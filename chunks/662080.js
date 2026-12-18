@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(315629),
     _ = n(38021),
     E = n(366010),
-    A = n(834730),
-    f = n(7807),
+    f = n(834730),
+    A = n(7807),
     h = n(646514),
     I = n(123292),
     p = n(793574),
@@ -59,7 +59,7 @@ let H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7
                 () => B.intl.format(B.t["tw/SSq"], { nitroTierName: (0, b.Dd)(F.PremiumTypes.TIER_2), onClick: c }),
                 [c],
             ),
-            f = (0, i.jsx)(T.A, {
+            A = (0, i.jsx)(T.A, {
                 size: "sm",
                 variantOverride: (0, E.q)(a) ? "primary" : void 0,
                 subscriptionTier: F.pe.TIER_2,
@@ -73,8 +73,8 @@ let H = (0, i.jsx)(u.h, { color: "nitro-pink", offsetBottom: -9, className: V.D7
             className: s()(V.Sp, (0, E.q)(a) && V.BB),
             children: [
                 (0, E.q)(a) ? j : H,
-                (0, i.jsx)(A.E, { variant: "body-sm/medium", color: "text-default", children: u }),
-                (0, E.q)(a) ? (0, i.jsx)("div", { className: V.xF, children: f }) : f,
+                (0, i.jsx)(f.E, { variant: "body-sm/medium", color: "text-default", children: u }),
+                (0, E.q)(a) ? (0, i.jsx)("div", { className: V.xF, children: A }) : A,
             ],
         });
     });
@@ -141,11 +141,11 @@ n.d(
                                             (0, i.jsxs)("div", {
                                                 className: V.TK,
                                                 children: [
-                                                    (0, i.jsx)(f.SoundboardIcon, {
+                                                    (0, i.jsx)(A.SoundboardIcon, {
                                                         size: "xs",
                                                         color: h.A.colors.ICON_DEFAULT,
                                                     }),
-                                                    (0, i.jsx)(A.E, {
+                                                    (0, i.jsx)(f.E, {
                                                         variant: "body-sm/medium",
                                                         color: "text-default",
                                                         children: B.intl.string(B.t["1a/hIV"]),

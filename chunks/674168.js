@@ -13,8 +13,8 @@ var i = n(477900),
     A = n(534514),
     _ = n(834730),
     T = n(43990),
-    g = n(465794),
-    p = n(326616),
+    p = n(465794),
+    g = n(326616),
     f = n(780964),
     m = n(766075),
     N = n(287809),
@@ -28,8 +28,8 @@ let v = (0, i.jsx)(o.h, { color: "nitro-pink", offsetBottom: -1.25, className: x
 function R(e) {
     let { markAsDismissed: t } = e,
         { theme: n } = (0, c.wR)(),
-        r = (0, p.A)({ location: "custom_call_sound_cta", fallback: U.intl.string(U.t.pj0XBN) });
-    return (0, i.jsx)(g.A, {
+        r = (0, g.A)({ location: "custom_call_sound_cta", fallback: U.intl.string(U.t.pj0XBN) });
+    return (0, i.jsx)(p.A, {
         size: "sm",
         variantOverride: (0, d.q)(n) ? "primary" : "overlay-primary",
         subscriptionTier: L.pe.TIER_2,
@@ -43,13 +43,13 @@ let b = r.memo(function (e) {
     let { onClose: n, markAsDismissed: r } = e,
         { theme: s } = (0, c.wR)(),
         o = (0, a.bG)([N.default], () => N.default.getCurrentUser()),
-        g =
+        p =
             (t = o?.premiumType) === L.PremiumTypes.TIER_2
                 ? U.intl.string(U.t.jqO5Qn)
                 : null == t
                   ? U.intl.string(U.t.f2qjw5)
                   : U.intl.string(U.t.SblICW),
-        p = I.Ay.canUseCustomCallSounds(o);
+        g = I.Ay.canUseCustomCallSounds(o);
     return (0, i.jsxs)("div", {
         className: l()(x.Sp, { [x.BB]: (0, d.q)(s), [x.Zt]: null != r }),
         children: [
@@ -80,10 +80,10 @@ let b = r.memo(function (e) {
                     }),
                 ],
             }),
-            (0, i.jsx)(_.E, { variant: "body-sm/normal", color: "none", className: x.h_, children: g }),
+            (0, i.jsx)(_.E, { variant: "body-sm/normal", color: "none", className: x.h_, children: p }),
             (0, i.jsx)("div", {
                 className: x.lO,
-                children: p
+                children: g
                     ? (0, i.jsx)(T.$, {
                           size: "sm",
                           onClick: function () {

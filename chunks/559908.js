@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(103640),
     _ = n(31408),
     E = n(652215);
-let A = new Set(),
-    f = new r.J(
+let f = new Set(),
+    A = new r.J(
         function (e) {
             let { userId: t, channelId: n } = e;
             return [t, n];
@@ -51,11 +51,11 @@ class m extends i.Ay.Store {
         this.waitFor(l.default, c.A, o.Ay);
     }
     getComboScore(e, t) {
-        let n = f.get(I({ userId: e, channelId: t }));
+        let n = A.get(I({ userId: e, channelId: t }));
         return null == n ? 0 : (0, u.RL)(n);
     }
     getUserCombo(e, t) {
-        return f.get(I({ userId: e, channelId: t }));
+        return A.get(I({ userId: e, channelId: t }));
     }
     isComboing(e, t) {
         var n;
@@ -81,7 +81,7 @@ let g = new m(s.h, {
         if (!c.A.isEnabled()) return !1;
         !(function e(t) {
             let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                i = f.get(I(t)),
+                i = A.get(I(t)),
                 r = {
                     ...i,
                     ...t,
@@ -89,10 +89,10 @@ let g = new m(s.h, {
                     multiplier: Math.min(t.multiplier ?? i?.multiplier ?? 1, 7),
                     decayInterval: i?.decayInterval ?? new a.IX(),
                 };
-            (f.set(I(t), r),
+            (A.set(I(t), r),
                 n &&
                     r.decayInterval?.start(1e3, () => {
-                        let t = f.get(I(r));
+                        let t = A.get(I(r));
                         if (null != t) {
                             let n = r.multiplier !== t.multiplier && r.value !== t.value;
                             t.value <= 0 || n
@@ -115,8 +115,8 @@ let g = new m(s.h, {
         } = e;
         if (!c.A.isEnabled()) return !1;
         let a = l.default.getId();
-        if (!p(i?.id, a, r, A)) return !1;
-        let s = f.get(I({ userId: i?.id ?? "???", channelId: t }));
+        if (!p(i?.id, a, r, f)) return !1;
+        let s = A.get(I({ userId: i?.id ?? "???", channelId: t }));
         if (
             c.A.screenshakeEnabled &&
             c.A.screenshakeEnabledLocations[_.uD.MENTION] &&

@@ -56,7 +56,7 @@ class _ extends s.G {
     constructor() {
         super("discord_protos.discord_notifications.v1.UserNotificationSettings", [
             { no: 1, name: "user_id", kind: "scalar", T: 6 },
-            { no: 2, name: "email_settings", kind: "message", T: () => A },
+            { no: 2, name: "email_settings", kind: "message", T: () => f },
             { no: 6, name: "flags", kind: "message", T: () => l.ol },
             { no: 4, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => S } },
             { no: 5, name: "version", kind: "scalar", T: 13 },
@@ -81,7 +81,7 @@ class _ extends s.G {
                     a.userId = e.fixed64().toString();
                     break;
                 case 2:
-                    a.emailSettings = A.internalBinaryRead(e, e.uint32(), n, a.emailSettings);
+                    a.emailSettings = f.internalBinaryRead(e, e.uint32(), n, a.emailSettings);
                     break;
                 case 6:
                     a.flags = l.ol.internalBinaryRead(e, e.uint32(), n, a.flags);
@@ -129,7 +129,7 @@ class _ extends s.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let r of ("0" !== e.userId && t.tag(1, i.O0.Bit64).fixed64(e.userId),
-        e.emailSettings && A.internalBinaryWrite(e.emailSettings, t.tag(2, i.O0.LengthDelimited).fork(), n).join(),
+        e.emailSettings && f.internalBinaryWrite(e.emailSettings, t.tag(2, i.O0.LengthDelimited).fork(), n).join(),
         e.flags && l.ol.internalBinaryWrite(e.flags, t.tag(6, i.O0.LengthDelimited).fork(), n).join(),
         Object.keys(e.guilds)))
             (t.tag(4, i.O0.LengthDelimited).fork().tag(1, i.O0.Bit64).fixed64(r),
@@ -208,8 +208,8 @@ class E extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let A = new E();
-class f extends s.G {
+let f = new E();
+class A extends s.G {
     constructor() {
         super("discord_protos.discord_notifications.v1.UserNotificationSettingsData", [
             { no: 1, name: "muted_games", kind: "map", K: 6, V: { kind: "scalar", T: 8 } },
@@ -283,7 +283,7 @@ class f extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let h = new f();
+let h = new A();
 class I extends s.G {
     constructor() {
         super("discord_protos.discord_notifications.v1.DeclarativeSettings", [

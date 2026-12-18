@@ -10,8 +10,8 @@ var r = n(855986),
     u = n(287809),
     _ = n(166403),
     E = n(416226),
-    A = n(77528),
-    f = n(19399),
+    f = n(77528),
+    A = n(19399),
     h = n(652215);
 n.d(
     t,
@@ -35,7 +35,7 @@ n.d(
                 L = (0, r.bG)([u.default], () => u.default.getCurrentUser()),
                 b = (0, r.bG)([_.A], () => _.A.getPremiumTypeSubscription()),
                 { analyticsLocations: D } = (0, s.Ay)(),
-                v = (0, A.V)(),
+                v = (0, f.V)(),
                 P = !C && null != v && null != I && (0, E.d)(v, I);
             return y({
                 onClick: function (e) {
@@ -88,8 +88,8 @@ n.d(
                         confirmationFooter: N,
                     };
                     R && null != O
-                        ? (0, f.A)({ ...u, initialPlanId: O, shouldDisallowPlanSelection: !0 })
-                        : (0, f.A)(u);
+                        ? (0, A.A)({ ...u, initialPlanId: O, shouldDisallowPlanSelection: !0 })
+                        : (0, A.A)(u);
                 },
             });
         },

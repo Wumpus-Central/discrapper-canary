@@ -8,13 +8,13 @@ var s = n(855986),
     u = n(189081);
 let _ = { applicationId: null, originURL: null },
     E = _,
-    A = new Set(),
-    f = !1;
+    f = new Set(),
+    A = !1;
 function h() {
     a = null;
 }
 function I() {
-    ((i = null), (r = null), (A = new Set()), (E.applicationId = null), (E.originURL = null), h());
+    ((i = null), (r = null), (f = new Set()), (E.applicationId = null), (E.originURL = null), h());
 }
 class p extends s.Ay.PersistedStore {
     static displayName = "TestModeStore";
@@ -25,7 +25,7 @@ class p extends s.Ay.PersistedStore {
             this.waitFor(u.A, o.A, c.A),
             this.syncWith([c.A, o.A], () => !0),
             u.A.whenInitialized(() => {
-                f = !0;
+                A = !0;
             }));
     }
     getTestModeApplicationId() {
@@ -47,7 +47,7 @@ class p extends s.Ay.PersistedStore {
         return null != i;
     }
     get isFetchingAuthorization() {
-        return A.size > 0;
+        return f.size > 0;
     }
     get testModeEmbeddedApplicationId() {
         return null != r ? i : null;
@@ -63,22 +63,22 @@ class p extends s.Ay.PersistedStore {
     }
     whenInitialized(e) {
         this.addConditionalChangeListener(() => {
-            if (f) return (setImmediate(e), !1);
+            if (A) return (setImmediate(e), !1);
         });
     }
 }
 let m = new p(l.h, {
     DEVELOPER_TEST_MODE_AUTHORIZATION_START: function (e) {
         let { applicationId: t } = e;
-        (A.add(t), (a = null));
+        (f.add(t), (a = null));
     },
     DEVELOPER_TEST_MODE_AUTHORIZATION_SUCCESS: function (e) {
         let { applicationId: t, originURL: n } = e;
-        ((i = t), (r = n), A.delete(t), (a = null), (E.applicationId = t), (E.originURL = n));
+        ((i = t), (r = n), f.delete(t), (a = null), (E.applicationId = t), (E.originURL = n));
     },
     DEVELOPER_TEST_MODE_AUTHORIZATION_FAIL: function (e) {
         let { applicationId: t, error: n } = e;
-        (A.delete(t), (a = n));
+        (f.delete(t), (a = n));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { testModeApplicationId: t } = e;

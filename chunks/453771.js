@@ -9,8 +9,8 @@ var i = n(796873),
     u = n(292348),
     _ = n(652215),
     E = n(682901),
-    A = n(146587);
-function f(e, t, n) {
+    f = n(146587);
+function A(e, t, n) {
     return new File([e], t, { type: n });
 }
 let h = [
@@ -76,18 +76,18 @@ n.d(
             return r().filesize(e);
         },
         Iu: function (e) {
-            let { guildId: t, maxSize: n, message: i = A.t["+R2TzS"] } = e,
+            let { guildId: t, maxSize: n, message: i = f.t["+R2TzS"] } = e,
                 r = (0, d.Xq)((n ?? m(t)) / 1024, { useKibibytes: !0 }),
                 a = (0, c.EJ)(E.PremiumTypes.TIER_2, { useSpace: !1 });
-            return A.intl.format(i, { maxSize: r, premiumMaxSize: a });
+            return f.intl.format(i, { maxSize: r, premiumMaxSize: a });
         },
         TX: function (e) {
             return I(e.name, e.type);
         },
-        VE: f,
+        VE: A,
         o2: m,
         ww: function (e, t) {
-            return e instanceof File ? e : f(e.data.buffer, e.filename, t ?? "text/plain");
+            return e instanceof File ? e : A(e.data.buffer, e.filename, t ?? "text/plain");
         },
     },
 );

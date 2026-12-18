@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(95701),
     _ = n(488926),
     E = n(46653),
-    A = n(734057),
-    f = n(696451),
+    f = n(734057),
+    A = n(696451),
     h = n(71393),
     I = n(576705),
     p = n(994500),
@@ -58,12 +58,12 @@ function G(e) {
                     if (null != t) {
                         let e = {};
                         if (!t.availability.isAvailable()) return e;
-                        for (let n of t.channels.getChannelRecords((e) => A.A.getChannel(e)))
+                        for (let n of t.channels.getChannelRecords((e) => f.A.getChannel(e)))
                             e[n.id] = { channel: n, comparator: n.position };
                         return e;
                     }
                     let n = {},
-                        i = A.A.getMutableGuildChannelsForGuild(e);
+                        i = f.A.getMutableGuildChannelsForGuild(e);
                     for (let e in i) n[e] = { channel: i[e], comparator: i[e].position };
                     return n;
                 })(t);
@@ -142,7 +142,7 @@ function H() {
 class j extends s.Ay.Store {
     static displayName = "GuildChannelStore";
     initialize() {
-        (this.waitFor(E.default, A.A, o.A, f.Ay, h.A, I.A, m.default), this.syncWith((0, c.IY)(), H));
+        (this.waitFor(E.default, f.A, o.A, A.Ay, h.A, I.A, m.default), this.syncWith((0, c.IY)(), H));
     }
     getAllGuilds() {
         return C;
@@ -249,17 +249,17 @@ let W = new j(l.h, {
     IMPERSONATE_STOP: F,
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return null == t && null != y ? V(A.A.getChannel(y), null) : V(A.A.getChannel(t), t);
+        return null == t && null != y ? V(f.A.getChannel(y), null) : V(f.A.getChannel(t), t);
     },
     VOICE_CHANNEL_STATUS_UPDATE: function (e) {
-        let t = A.A.getBasicChannel(e.id);
+        let t = f.A.getBasicChannel(e.id);
         null != t && null != t.guild_id && G(t.guild_id);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             let { channelId: n, sessionId: i } = t;
-            return E.default.getSessionId() !== i ? e : V(A.A.getChannel(n), n) || e;
+            return E.default.getSessionId() !== i ? e : V(f.A.getChannel(n), n) || e;
         }, !1);
     },
 });

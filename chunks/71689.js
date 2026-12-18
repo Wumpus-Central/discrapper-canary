@@ -10,8 +10,8 @@ var r,
     u = n(71393),
     _ = n(24898),
     E = n(576705),
-    A = n(309010),
-    f = n(279250),
+    f = n(309010),
+    A = n(279250),
     h = n(880144),
     I = n(613235),
     p = n(997630),
@@ -60,8 +60,8 @@ function D() {
     );
 }
 function v() {
-    let e = c.A.getChannel(A.Ay.getVoiceChannelId());
-    return ((S = null != e && (0, h.A)(_.Ay) && (0, f.vz)(e, u.A, E.A, !1)), L(), !1);
+    let e = c.A.getChannel(f.Ay.getVoiceChannelId());
+    return ((S = null != e && (0, h.A)(_.Ay) && (0, A.vz)(e, u.A, E.A, !1)), L(), !1);
 }
 function P() {
     return null != i ? (0, I.A)(i) : null;
@@ -78,7 +78,7 @@ function M() {
 class U extends s.Ay.Store {
     static displayName = "NativeScreenSharePickerStore";
     initialize() {
-        (this.syncWith([_.Ay, A.Ay, c.A, u.A, E.A], v), v());
+        (this.syncWith([_.Ay, f.Ay, c.A, u.A, E.A], v), v());
     }
     supported() {
         return _.Ay.supports(m.O5.NATIVE_SCREENSHARE_PICKER);
@@ -117,8 +117,8 @@ let w = new U(l.h, {
     NATIVE_SCREEN_SHARE_PICKER_UPDATE: function (e) {
         let { existing: t, content: n } = e;
         if (((R = { lastPickerAction: 1 }), (i = n), 0 === N && !t)) {
-            let e = c.A.getChannel(A.Ay.getVoiceChannelId());
-            null != e && (0, h.A)(_.Ay) && (0, f.vz)(e, u.A, E.A, !1) && (0, o.XI)(e.getGuildId(), e.id, M());
+            let e = c.A.getChannel(f.Ay.getVoiceChannelId());
+            null != e && (0, h.A)(_.Ay) && (0, A.vz)(e, u.A, E.A, !1) && (0, o.XI)(e.getGuildId(), e.id, M());
         }
     },
     NATIVE_SCREEN_SHARE_PICKER_CANCEL: function () {

@@ -10,8 +10,8 @@ let s = [],
     u = new Map(),
     _ = new Map(),
     E = new Set(),
-    A = { botUserIdToAppUsage: {} };
-function f(e) {
+    f = { botUserIdToAppUsage: {} };
+function A(e) {
     let t = l.get(e.id);
     u.set(e.id, Date.now());
     let n = e;
@@ -23,7 +23,7 @@ function f(e) {
     if (null != e.linkedGames)
         for (let t of e.linkedGames)
             null != t.application &&
-                f(t.application instanceof a.Ay ? t.application : a.Ay.createFromServer(t.application));
+                A(t.application instanceof a.Ay ? t.application : a.Ay.createFromServer(t.application));
     _.delete(e.id);
 }
 function h(e) {
@@ -31,36 +31,36 @@ function h(e) {
         wishlistData: { applications: t },
     } = e;
     if (null == t || 0 === t.length) return !1;
-    for (let e of t) f(e);
+    for (let e of t) A(e);
 }
 function I(e) {
-    f(a.Ay.createFromServer(e));
+    A(a.Ay.createFromServer(e));
 }
 function p(e) {
     let { userId: t, applicationId: n } = e,
-        i = A.botUserIdToAppUsage[t];
+        i = f.botUserIdToAppUsage[t];
     null == i
-        ? (A.botUserIdToAppUsage[t] = { applicationId: n, lastUsedMs: Date.now() })
-        : (A.botUserIdToAppUsage[t] = { applicationId: n, lastUsedMs: i.lastUsedMs });
+        ? (f.botUserIdToAppUsage[t] = { applicationId: n, lastUsedMs: Date.now() })
+        : (f.botUserIdToAppUsage[t] = { applicationId: n, lastUsedMs: i.lastUsedMs });
     let r = new Map();
-    for (let [e, t] of Object.entries(A.botUserIdToAppUsage)) r.set(e, t);
+    for (let [e, t] of Object.entries(f.botUserIdToAppUsage)) r.set(e, t);
     let a = Array.from(r.entries()).sort((e, t) => t[1].lastUsedMs - e[1].lastUsedMs);
     for (let e = 0; e < a.length; e++)
         if (e >= 10) {
             let t = a[e][0];
-            delete A.botUserIdToAppUsage[t];
+            delete f.botUserIdToAppUsage[t];
         }
 }
 function m(e) {
     let { applications: t } = e;
     if (0 === t.length) return !1;
-    for (let e of t) f(a.Ay.createFromServer(e));
+    for (let e of t) A(a.Ay.createFromServer(e));
     return !0;
 }
 function g(e) {
     let { entitlements: t } = e,
         n = !1;
-    for (let { sku: e } of t) e?.application != null && (f(a.Ay.createFromServer(e.application)), (n = !0));
+    for (let { sku: e } of t) e?.application != null && (A(a.Ay.createFromServer(e.application)), (n = !0));
     return n;
 }
 function T(e) {
@@ -81,11 +81,11 @@ class S extends i.Ay.PersistedStore {
                     i.length > 0 &&
                     "number" == typeof r &&
                     r > 0 &&
-                    (A.botUserIdToAppUsage[t] = { applicationId: i, lastUsedMs: r });
+                    (f.botUserIdToAppUsage[t] = { applicationId: i, lastUsedMs: r });
             }
     }
     getState() {
-        return A;
+        return f;
     }
     _getAllApplications() {
         return Array.from(l.values());
@@ -125,7 +125,7 @@ class S extends i.Ay.PersistedStore {
         return Array.from(_.keys());
     }
     getAppIdForBotUserId(e) {
-        if (null != e) return A.botUserIdToAppUsage[e]?.applicationId;
+        if (null != e) return f.botUserIdToAppUsage[e]?.applicationId;
     }
 }
 let N = new S(r.h, {
@@ -134,7 +134,7 @@ let N = new S(r.h, {
     },
     OVERLAY_INITIALIZE: function (e) {
         let { applications: t } = e;
-        for (let e of t) f(new a.Ay(e));
+        for (let e of t) A(new a.Ay(e));
     },
     APPLICATION_FETCH: function (e) {
         let { applicationId: t } = e,
@@ -162,7 +162,7 @@ let N = new S(r.h, {
     APPLICATIONS_FETCH_SUCCESS: function (e) {
         let { applications: t, isHydrated: n, unknownApplicationIds: i } = e;
         for (let e of i ?? []) _.set(e, !1);
-        for (let e of t) (!0 === n && E.add(e.id), f(a.Ay.createFromServer(e)));
+        for (let e of t) (!0 === n && E.add(e.id), A(a.Ay.createFromServer(e)));
     },
     APPLICATIONS_FETCH_FAIL: function (e) {
         let { applicationIds: t, isTransient: n } = e,
@@ -183,14 +183,14 @@ let N = new S(r.h, {
     GUILD_APPLICATIONS_FETCH_SUCCESS: function (e) {
         let { guildId: t, applications: n } = e,
             i = [];
-        for (let e of n) (i.push(e.id), f(a.Ay.createFromServer(e)));
+        for (let e of n) (i.push(e.id), A(a.Ay.createFromServer(e)));
         o.set(t, i);
     },
     GUILD_EMBEDDED_APPLICATIONS_FETCH_SUCCESS: function (e) {
         let { guildId: t, surface: n, items: i } = e,
             r = [];
         for (let { application: e, status: t } of i)
-            (r.push({ applicationId: e.id, status: t }), f(a.Ay.createFromServer(e)));
+            (r.push({ applicationId: e.id, status: t }), A(a.Ay.createFromServer(e)));
         let s = d.get(t);
         (null == s && ((s = new Map()), d.set(t, s)), s.set(n, r));
     },
@@ -201,26 +201,26 @@ let N = new S(r.h, {
     PAYMENT_UPDATE: function (e) {
         let { payment: t } = e;
         if (t.sku?.application == null) return !1;
-        f(a.Ay.createFromServer(t.sku.application));
+        A(a.Ay.createFromServer(t.sku.application));
     },
     INVITE_RESOLVE_SUCCESS: function (e) {
         let { invite: t } = e;
         if (null == t.target_application) return !1;
-        f(a.Ay.createFromServer(t.target_application));
+        A(a.Ay.createFromServer(t.target_application));
     },
     GIFT_CODE_RESOLVE_SUCCESS: function (e) {
         let { giftCode: t } = e;
         if (t.store_listing?.sku.application == null) return !1;
-        f(a.Ay.createFromServer(t.store_listing.sku.application));
+        A(a.Ay.createFromServer(t.store_listing.sku.application));
     },
     LIBRARY_FETCH_SUCCESS: function (e) {
         let { libraryApplications: t } = e;
-        for (let e of t) f(a.Ay.createFromServer(e.application));
+        for (let e of t) A(a.Ay.createFromServer(e.application));
     },
     STORE_LISTING_FETCH_SUCCESS: function (e) {
         let { storeListing: t } = e;
         if (null == t.sku.application) return !1;
-        f(a.Ay.createFromServer(t.sku.application));
+        A(a.Ay.createFromServer(t.sku.application));
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { messages: t } = e;
@@ -229,7 +229,7 @@ let N = new S(r.h, {
             return (
                 (t = e),
                 void t.attachments?.forEach((e) => {
-                    null != e.application && f(a.Ay.createFromServer(e.application));
+                    null != e.application && A(a.Ay.createFromServer(e.application));
                 })
             );
         });
@@ -241,25 +241,25 @@ let N = new S(r.h, {
     },
     APP_DM_OPEN: function (e) {
         let { botUserId: t } = e,
-            n = A.botUserIdToAppUsage[t];
-        null != n && (A.botUserIdToAppUsage[t] = { ...n, lastUsedMs: Date.now() });
+            n = f.botUserIdToAppUsage[t];
+        null != n && (f.botUserIdToAppUsage[t] = { ...n, lastUsedMs: Date.now() });
     },
     USER_AUTHORIZED_APPS_UPDATE: function (e) {
         for (let t of Object.values(e.tokens)) {
             if (null == t) continue;
-            f(a.Ay.createFromServer(t.application));
+            A(a.Ay.createFromServer(t.application));
             let e = t.application.bot;
             null != e && p({ userId: e.id, applicationId: t.application.id });
         }
     },
     LOAD_NOTIFICATION_CENTER_ITEMS_SUCCESS: function (e) {
         e.items.forEach((e) => {
-            null != e.application && f(a.Ay.createFromServer(e.application));
+            null != e.application && A(a.Ay.createFromServer(e.application));
         });
     },
     OAUTH2_TOKEN_CREATE: function (e) {
         let { application: t } = e;
-        f(a.Ay.createFromServer(t));
+        A(a.Ay.createFromServer(t));
     },
     WISHLIST_FETCH_SUCCESS: h,
     WISHLIST_ADD_SKU_SUCCESS: h,
@@ -269,21 +269,21 @@ let N = new S(r.h, {
             storefront: { application: t },
         } = e;
         if (null == t) return !1;
-        f(t);
+        A(t);
     },
     WISHLIST_RECOMMENDATIONS_FETCH_SUCCESS: function (e) {
         let {
             data: { applications: t },
         } = e;
         if (null == t || 0 === t.length) return !1;
-        for (let e of t) f(e);
+        for (let e of t) A(e);
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: m,
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: m,
     APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: m,
     GAME_ORGANIZATION_FETCH_SUCCESS: function (e) {
         let { application: t } = e;
-        f(t);
+        A(t);
     },
 });
 n.d(t, {}, { A: N });

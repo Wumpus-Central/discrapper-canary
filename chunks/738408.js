@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(129230),
     _ = n(855986),
     E = n(643501),
-    A = n(464251);
-function f(e) {
+    f = n(464251);
+function A(e) {
     let { body: t, dismissCallback: n, errorCodeMessage: a } = e,
         s = (0, _.bG)([E.default], () => E.default.getRemoteSessionId());
     return (r.useEffect(() => {
@@ -19,7 +19,7 @@ function f(e) {
     }, [s, n]),
     null == a)
         ? t
-        : (0, i.jsxs)(i.Fragment, { children: [t, (0, i.jsx)("div", { className: A.F, children: a })] });
+        : (0, i.jsxs)(i.Fragment, { children: [t, (0, i.jsx)("div", { className: f.F, children: a })] });
 }
 var h = n(544105),
     I = n(652215),
@@ -54,7 +54,7 @@ let m = "game_console_alert_modal",
         },
         showSelfDismissableAlert(e) {
             let { title: t, body: n, errorCodeMessage: r, reconnectPlatformType: a } = e,
-                d = (0, i.jsx)(f, { body: n, errorCodeMessage: r, dismissCallback: () => (0, s.Oo)(m) });
+                d = (0, i.jsx)(A, { body: n, errorCodeMessage: r, dismissCallback: () => (0, s.Oo)(m) });
             function c() {
                 null != a &&
                     ((0, o.A)({ platformType: a }),

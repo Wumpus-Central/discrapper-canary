@@ -9,7 +9,7 @@ var i = n(499979),
     u = n(165610);
 let _ = new Set(),
     E = l.A.Millis.SECOND;
-function A(e, t) {
+function f(e, t) {
     return (0, d.yG)(t)
         ? { permission: t, state: o.A.getDecision(e, t) ?? "prompt" }
         : { permission: t, state: "unsupported" };
@@ -26,10 +26,10 @@ n.d(
                 modalContextKey: o,
                 permissions: d,
             } = e;
-            function f() {
-                return d.map((e) => A(t, e));
+            function A() {
+                return d.map((e) => f(t, e));
             }
-            let h = d.filter((e) => "prompt" === A(t, e).state);
+            let h = d.filter((e) => "prompt" === f(t, e).state);
             if (
                 0 === h.length ||
                 null == n ||
@@ -42,11 +42,11 @@ n.d(
             )
                 return (async function () {
                     return (
-                        f().some((e) => {
+                        A().some((e) => {
                             let { state: t } = e;
                             return "granted" !== t;
                         }) && (await (0, i.yy)(E)),
-                        f()
+                        A()
                     );
                 })();
             _.add(t);
@@ -62,8 +62,8 @@ n.d(
             } finally {
                 _.delete(t);
             }
-            return f();
+            return A();
         },
-        Cp: A,
+        Cp: f,
     },
 );

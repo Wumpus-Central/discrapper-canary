@@ -1,5 +1,5 @@
 let i;
-(n.d(t, { L3: () => em, zy: () => ef, Ay: () => ey, X3: () => ep, XA: () => eh }), n(321073), n(667532));
+(n.d(t, { L3: () => em, zy: () => eA, Ay: () => ey, X3: () => ep, XA: () => eh }), n(321073), n(667532));
 var r = n(91871),
     a = n.n(r),
     s = n(435558),
@@ -10,7 +10,7 @@ var r = n(91871),
     u = n(47167),
     _ = n(734057),
     E = n(652215);
-function A(e) {
+function f(e) {
     if (null == e.parent_id)
         if (e.type === E.rbe.GUILD_CATEGORY) return (e.position + 1) * 1e3;
         else return e.position;
@@ -19,10 +19,10 @@ function A(e) {
         return e.isGuildVocal() ? t + e.position + 500 : t + e.position;
     }
 }
-function f(e, t) {
+function A(e, t) {
     if (e.score !== t.score) return t.score - e.score;
-    let n = A(e.record),
-        i = A(t.record);
+    let n = f(e.record),
+        i = f(t.record);
     if (n !== i) return n - i;
     let r = e.sortable ?? e.comparator?.toLocaleLowerCase() ?? "",
         a = e.sortable ?? t.comparator?.toLocaleLowerCase() ?? "";
@@ -82,8 +82,8 @@ let eo = /(\t|\s)/,
     eu = i.MENTION_HERE,
     e_ = i.MENTION_GAME,
     eE = i.MENTION_TIMESTAMP,
-    eA = i.LAUNCHABLE_APPLICATIONS;
-function ef() {
+    ef = i.LAUNCHABLE_APPLICATIONS;
+function eA() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 0,
         t = arguments.length > 1 ? arguments[1] : void 0;
     return 1e3 * e * (t ?? 1);
@@ -198,44 +198,44 @@ function eN(e) {
         u = t.toLocaleLowerCase(),
         _ = (0, et.S8)(u),
         E = [],
-        A = [],
-        f = n.length,
+        f = [],
+        A = n.length,
         h = 0,
         I = 0;
-    for (; h < f;) {
+    for (; h < A;) {
         let e,
             i,
             c = n[h];
         c instanceof U.A
             ? ((i = c), (e = x.Ay.getNick(d, i.id)?.toLocaleLowerCase()))
             : ((e = c.nick?.toLocaleLowerCase()), (i = o[c.userId]));
-        let f = en.Ay.getGlobalName(i)?.toLocaleLowerCase();
+        let A = en.Ay.getGlobalName(i)?.toLocaleLowerCase();
         if (null != i && (null == r || r(i))) {
             let n = i.username.toLocaleLowerCase(),
                 r = (0, et.sS)(n),
                 o = (0, et.S8)(r),
                 [d, c] = eS(e),
-                [h, p] = eS(f);
+                [h, p] = eS(A);
             (s && t === i.id) ||
             n.substring(0, u.length) === u ||
             r.substring(0, u.length) === u ||
             e?.substring(0, u.length) === u ||
             d?.substring(0, u.length) === u ||
-            f?.substring(0, u.length) === u ||
+            A?.substring(0, u.length) === u ||
             h?.substring(0, u.length) === u
                 ? E.push({
                       type: ei.rD.USER,
                       record: i,
-                      score: ef(10, l?.[i.id]),
-                      comparator: f ?? e ?? n,
+                      score: eA(10, l?.[i.id]),
+                      comparator: A ?? e ?? n,
                       sortable: h ?? d ?? r,
                   })
                 : o.substring(0, _.length) === _ || c?.substring(0, _.length) === _ || p?.substring(0, _.length) === _
                   ? E.push({
                         type: ei.rD.USER,
                         record: i,
-                        score: ef(1, l?.[i.id]),
-                        comparator: f ?? e ?? n,
+                        score: eA(1, l?.[i.id]),
+                        comparator: A ?? e ?? n,
                         sortable: h ?? d ?? r,
                     })
                   : I < 50 &&
@@ -245,11 +245,11 @@ function eN(e) {
                         (null != c && a()(_, c)) ||
                         (null != h && a()(u, h)) ||
                         (null != p && a()(_, p))) &&
-                    (A.push({
+                    (f.push({
                         type: ei.rD.USER,
                         record: i,
-                        score: ef(1, l?.[i.id]),
-                        comparator: f ?? e ?? n,
+                        score: eA(1, l?.[i.id]),
+                        comparator: A ?? e ?? n,
                         sortable: h ?? d ?? r,
                     }),
                     (I += 1));
@@ -258,7 +258,7 @@ function eN(e) {
     }
     return (
         E.sort(c.A),
-        E.length < i && (A.sort(c.A), (E = E.concat(A.slice(0, Math.max(0, i - E.length))))),
+        E.length < i && (f.sort(c.A), (E = E.concat(f.slice(0, Math.max(0, i - E.length))))),
         E.length > i && (E.length = i),
         E
     );
@@ -417,8 +417,8 @@ let eR = (0, z.L_)((e, t, n) => {
                     guildId: s,
                     limit: o = 10,
                     fuzzy: d = !0,
-                    filter: A = el,
-                    type: f = G.I,
+                    filter: f = el,
+                    type: A = G.I,
                     allowEmptyQueries: h = !1,
                     requireVocalConnectAccess: I = !0,
                     boosters: p = {},
@@ -450,10 +450,10 @@ let eR = (0, z.L_)((e, t, n) => {
                     }
                     return n;
                 })(a, h),
-                S = f === G.I || ("VOCAL" !== f && !!(0, P.fT)(f));
+                S = A === G.I || ("VOCAL" !== A && !!(0, P.fT)(A));
             r =
                 null != s
-                    ? l()(G.A.getChannels(s)[f])
+                    ? l()(G.A.getChannels(s)[A])
                           .map((e) => e.channel)
                           .concat(S ? (g ? _.A.getAllThreadsForGuild(s) : L.A.computeAllActiveJoinedThreads(s)) : [])
                           .value()
@@ -469,12 +469,12 @@ let eR = (0, z.L_)((e, t, n) => {
                     ((t = e.type),
                     (n = null != s),
                     !(
-                        f === t ||
+                        A === t ||
                         ((n || (0, P.zy)(t)) &&
-                            (f === G.I ? (0, P.tr)(t) || (0, P.ay)(t) : "VOCAL" === f && (0, P.ay)(t)))
+                            (A === G.I ? (0, P.tr)(t) || (0, P.ay)(t) : "VOCAL" === A && (0, P.ay)(t)))
                     ) ||
                         ((0, P.zy)(e.type) && !V.A.can(I ? e.accessPermissions : E.xBc.VIEW_CHANNEL, e)) ||
-                        !A(e))
+                        !f(e))
                 )
                     continue;
                 let r = [...T],
@@ -513,7 +513,7 @@ let eR = (0, z.L_)((e, t, n) => {
                         !(r.length > 1) &&
                         (1 !== r.length || r[0].isFullMatch || o) &&
                         ((i = e.type),
-                        f === G.I && (0, P.ay)(i) && (c = Math.max(c - 1, 0.5)),
+                        A === G.I && (0, P.ay)(i) && (c = Math.max(c - 1, 0.5)),
                         e.isThread() && (e.isActiveThread() || (c -= 3), b.A.hasJoined(e.id) || (c -= 5)),
                         (c = Math.min(
                             c + 3 * Math.min(w.A.getScoreWithoutFetchingLatest(e.id) ?? 0 / O, 1),
@@ -522,7 +522,7 @@ let eR = (0, z.L_)((e, t, n) => {
                         C.push({
                             type: (0, P.ay)(e.type) ? ei.rD.VOICE_CHANNEL : ei.rD.TEXT_CHANNEL,
                             record: e,
-                            score: ef(c, p[e.id]),
+                            score: eA(c, p[e.id]),
                             comparator: (0, u.m1)(e, K.default, j.A),
                             sortable: l,
                         }));
@@ -544,7 +544,7 @@ let eR = (0, z.L_)((e, t, n) => {
                 let n = e.name.toLocaleLowerCase(),
                     l = r && t === e.id ? 10 : eg(n, o, i);
                 l > 0 &&
-                    d.push({ type: ei.rD.GUILD, record: e, score: ef(l, s[e.id]), comparator: e.name, sortable: n });
+                    d.push({ type: ei.rD.GUILD, record: e, score: eA(l, s[e.id]), comparator: e.name, sortable: n });
             }
             return (d.sort(c.A), d.length > n && (d.length = n), d);
         },
@@ -597,23 +597,23 @@ let eR = (0, z.L_)((e, t, n) => {
                     containQuery: RegExp(Z.A.escape(s), "i"),
                     queryLower: s,
                 },
-                A = l().memoize((e) => {
+                f = l().memoize((e) => {
                     let t = K.default.getUser(e),
                         n = [t?.username, en.Ay.getGlobalName(t), j.A.getNickname(e)].filter(X.Vq).map(o),
                         r = 0;
                     if (null != t) for (let e of n) r = Math.max(r, Math.min(5, eg(e, E, i)));
                     return { score: r, names: d.length > 1 ? [...n, ...x.Ay.getNicknames(e).map(o)] : n };
                 }),
-                f = l()(_.A.getMutablePrivateChannels()).values().value(),
+                A = l()(_.A.getMutablePrivateChannels()).values().value(),
                 h = [];
-            for (let e of f) {
+            for (let e of A) {
                 if (!e.isMultiUserDM() || !r(e)) continue;
                 let t = (0, u.m1)(e, K.default, j.A).toLocaleLowerCase(),
                     n = (0, et.sS)((0, et.S8)(t)),
                     s = eg(n, E, i),
                     l = [];
                 for (let t of e.recipients) {
-                    let e = A(t);
+                    let e = f(t);
                     (e.score > s && (s = e.score), l.push(e.names));
                 }
                 (d.length > 1 &&
@@ -651,7 +651,7 @@ let eR = (0, z.L_)((e, t, n) => {
                         h.push({
                             type: ei.rD.GROUP_DM,
                             record: e,
-                            score: ef(s, a[e.id]),
+                            score: eA(s, a[e.id]),
                             comparator: (0, u.m1)(e, K.default, j.A),
                             sortable: n,
                         }));
@@ -666,7 +666,7 @@ let eR = (0, z.L_)((e, t, n) => {
                     containQuery: RegExp(Z.A.escape(a), "i"),
                     queryLower: a,
                 },
-                l = eA(),
+                l = ef(),
                 o = [];
             for (let { application: e } of l) {
                 if (!r(e)) continue;
@@ -713,7 +713,7 @@ let eR = (0, z.L_)((e, t, n) => {
                             l.push({
                                 type: ei.rD.IN_APP_NAVIGATION,
                                 record: d.SV.fromType(t),
-                                score: ef(r),
+                                score: eA(r),
                                 comparator: n,
                                 sortable: n,
                             });
@@ -752,8 +752,8 @@ let eR = (0, z.L_)((e, t, n) => {
                     includeAllGuildUsers: u = !1,
                     includeNonMentionableRoles: _ = !1,
                     checkRecentlyTalkedOnEmptyQuery: E = !0,
-                    limit: A = 10,
-                    request: f,
+                    limit: f = 10,
+                    request: A,
                     allowSnowflake: h = !1,
                 } = e,
                 I = s
@@ -761,15 +761,15 @@ let eR = (0, z.L_)((e, t, n) => {
                           ? this.queryGuildUsers({
                                 guildId: n.guild_id,
                                 query: t,
-                                limit: A,
+                                limit: f,
                                 checkRecentlyTalkedOnEmptyQuery: E,
-                                request: f,
+                                request: A,
                                 allowSnowflake: h,
                             })
                           : this.queryChannelUsers({
                                 channelId: n.id,
                                 query: t,
-                                limit: A,
+                                limit: f,
                                 checkRecentlyTalkedOnEmptyQuery: E,
                                 allowSnowflake: h,
                             })
@@ -787,7 +787,7 @@ let eR = (0, z.L_)((e, t, n) => {
                 p = I.length,
                 m = t.toLowerCase(),
                 g = [];
-            if (p < A && d) {
+            if (p < f && d) {
                 let e = n.getGuildId(),
                     r = F.A.getGuild(e);
                 if (null != r) {
@@ -801,22 +801,22 @@ let eR = (0, z.L_)((e, t, n) => {
                             );
                         })
                         .value();
-                    ((g = (0, o.Ht)(n, t, { keys: ["name"] }).slice(0, A - p)), (p += g.length));
+                    ((g = (0, o.Ht)(n, t, { keys: ["name"] }).slice(0, f - p)), (p += g.length));
                 }
             }
             let T = [];
             function S(e) {
                 !c ||
                     null == e ||
-                    ((((p < A || 0 === m.length) && a()(m, e.test)) || m === e.test) &&
-                        (p >= A && (g.length > 0 ? g.pop() : I.length > 0 && I.pop()), T.push(e), (p += 1)));
+                    ((((p < f || 0 === m.length) && a()(m, e.test)) || m === e.test) &&
+                        (p >= f && (g.length > 0 ? g.pop() : I.length > 0 && I.pop()), T.push(e), (p += 1)));
             }
             return (
                 !n.isPrivate() &&
                     i &&
                     d &&
-                    (p < A && a()(m, ec().test) && (T.push(ec()), (p += 1)),
-                    r && p < A && a()(m, eu().test) && (T.push(eu()), (p += 1))),
+                    (p < f && a()(m, ec().test) && (T.push(ec()), (p += 1)),
+                    r && p < f && a()(m, eu().test) && (T.push(eu()), (p += 1))),
                 D.BQ.getSetting() && S(e_?.()),
                 S(eE?.()),
                 { users: I, globals: T, roles: g }
@@ -944,7 +944,7 @@ let eR = (0, z.L_)((e, t, n) => {
                         let { record: t } = e;
                         return "null" !== t.id;
                     })
-                    .sort(f)),
+                    .sort(A)),
                 null != r && s.length > r && (s = s.slice(0, r)),
                 { channels: s.map((e) => e.record) }
             );
@@ -1015,8 +1015,8 @@ let eR = (0, z.L_)((e, t, n) => {
                                 : r === e && ((s = 10 * a), (_ = r)),
                                 s > u && ((u = s), (_ = r)));
                         }
-                        let A = O.A.stickerFrecencyWithoutFetchingLatest.getScore(o);
-                        (null != A && (u *= A / 100),
+                        let f = O.A.stickerFrecencyWithoutFetchingLatest.getScore(o);
+                        (null != f && (u *= f / 100),
                             u > 0 &&
                                 null != _ &&
                                 !a.has(E.id) &&

@@ -14,19 +14,19 @@ function E(e) {
         r = n.getGuild(e);
     return { user: i.getCurrentUser(), guild: r };
 }
-function A(e) {
+function f(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [s.A, o.default],
         n = E(e, t);
     return null != n && i.X8(d.cc({ user: n.user, context: n.guild, checkElevated: !1 }), u.M);
 }
-function f(e) {
-    return (0, r.bG)([s.A, o.default], () => A(e, [s.A, o.default]), [e]);
+function A(e) {
+    return (0, r.bG)([s.A, o.default], () => f(e, [s.A, o.default]), [e]);
 }
 n.d(
     t,
     {},
     {
-        Ml: A,
+        Ml: f,
         O6: function (e, t) {
             return (0, r.bG)(
                 [l.A, s.A],
@@ -57,16 +57,16 @@ n.d(
                 ? (0, a.bM)(e, t) || n.can(_.xBc.ADMINISTRATOR, e)
                 : n.can(i.kg(_.xBc.MANAGE_GUILD, _.xBc.KICK_MEMBERS), e);
         },
-        fw: f,
+        fw: A,
         lN: function (e) {
             let t,
                 n,
                 a,
                 d,
                 u,
-                A,
+                f,
                 h =
-                    ((t = f(e)),
+                    ((t = A(e)),
                     (n = (0, r.bG)(
                         [s.A, o.default],
                         () =>
@@ -90,7 +90,7 @@ n.d(
                     canAccessBulkKick: p,
                     canAccessBulkTimeout: m,
                 } = ((a = c.A.useConfig({ guildId: e, location: "Members page bulk actions" }).enabled),
-                (d = f(e)),
+                (d = A(e)),
                 (u = (0, r.cf)(
                     [s.A, l.A, o.default],
                     () => {
@@ -104,9 +104,9 @@ n.d(
                     [e],
                 )),
                 {
-                    canAccessBulkRole: (A = a && d) && u.role,
-                    canAccessBulkKick: A && u.kick,
-                    canAccessBulkTimeout: A && u.timeout,
+                    canAccessBulkRole: (f = a && d) && u.role,
+                    canAccessBulkKick: f && u.kick,
+                    canAccessBulkTimeout: f && u.timeout,
                 }),
                 g = I || p || m;
             return {

@@ -18,8 +18,8 @@ n.d(
                     saturation: u,
                     enabledExperiments: _,
                     density: E,
-                    disableAdaptiveTheme: A,
-                    reduceAdaptiveTheme: f,
+                    disableAdaptiveTheme: f,
+                    reduceAdaptiveTheme: A,
                 } = e,
                 h = r.useContext(a.Dx);
             a.PQ;
@@ -35,8 +35,8 @@ n.d(
                         saturation: u ?? h.saturation,
                         enabledExperiments: _ ?? h.enabledExperiments,
                         density: E ?? h.density,
-                        disableAdaptiveTheme: A ?? h.disableAdaptiveTheme,
-                        reduceAdaptiveTheme: f ?? h.reduceAdaptiveTheme,
+                        disableAdaptiveTheme: f ?? h.disableAdaptiveTheme,
+                        reduceAdaptiveTheme: A ?? h.reduceAdaptiveTheme,
                     }),
                 [
                     n,
@@ -59,8 +59,8 @@ n.d(
                     u,
                     _,
                     E,
-                    A,
                     f,
+                    A,
                 ],
             );
             return (0, i.jsx)(a.Dx.Provider, { value: I, children: t });

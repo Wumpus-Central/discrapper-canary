@@ -17,8 +17,8 @@ n.d(
                     confirmationFooter: u,
                     buttonTextOverride: _,
                     defaultTextOverride: E,
-                    iconOverride: A,
-                    variantOverride: f,
+                    iconOverride: f,
+                    variantOverride: A,
                     enableMarketingSubscribeCopyTest: h = !1,
                     disabled: I,
                     ...p
@@ -27,8 +27,8 @@ n.d(
                     subscriptionTier: t,
                     buttonTextOverride: _,
                     defaultTextOverride: E,
-                    iconOverride: A,
-                    variantOverride: f,
+                    iconOverride: f,
+                    variantOverride: A,
                     enableMarketingSubscribeCopyTest: h,
                 });
             return (0, i.jsx)(a.A, {

@@ -16,10 +16,10 @@ null != c && (d = c.safeStorage);
 let u = !1,
     _ = {},
     E = {},
-    A = !1,
-    f = !1;
+    f = !1,
+    A = !1;
 function h() {
-    if (A) {
+    if (f) {
         (a.w.remove("token"), a.w.remove("tokens"));
         return;
     }
@@ -36,7 +36,7 @@ function p(e) {
     return d?.isEncryptionAvailable() && !e.startsWith(s) ? `${s}${d.encryptString(e)}` : e;
 }
 function m() {
-    if (f) return;
+    if (A) return;
     ((r = a.w.get("token")), (E = a.w.get("tokens") || {}));
     let { decryptedToken: e, wasEncrypted: t } = I(r);
     ((u = t),
@@ -53,10 +53,10 @@ function m() {
                     return null != n;
                 }),
         )),
-        (f = !0));
+        (A = !0));
 }
 function g() {
-    f || m();
+    A || m();
 }
 function T(e) {
     return (m(), null != e) ? _[e] : i;
@@ -98,7 +98,7 @@ n.d(
         },
         getToken: T,
         hideToken: function () {
-            A || (g(), (A = !0), h());
+            f || (g(), (f = !0), h());
         },
         init: m,
         removeAnalyticsToken: function () {
@@ -112,7 +112,7 @@ n.d(
             null == e ? N(t) : (g(), (i = e), S(e, t));
         },
         showToken: function () {
-            A && (g(), (A = !1), h());
+            f && (g(), (f = !1), h());
         },
     },
 );

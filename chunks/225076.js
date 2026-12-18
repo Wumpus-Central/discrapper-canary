@@ -1,28 +1,28 @@
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(855986),
     r = n(775602);
 function o() {
     let e = new Map(),
         t = new Set(),
         n = 0,
-        i = null;
-    function l() {
+        l = null;
+    function i() {
         let n = null;
         for (let t of e.values())
             (null == n ||
                 (!0 === n.props.isClosing && !0 !== t.props.isClosing) ||
                 ((!0 === n.props.isClosing) == (!0 === t.props.isClosing) && t.order > n.order)) &&
                 (n = t);
-        ((i = n?.props ?? null), t.forEach((e) => e()));
+        ((l = n?.props ?? null), t.forEach((e) => e()));
     }
     return {
-        set(t, i) {
+        set(t, l) {
             let s = e.get(t);
-            (e.set(t, { props: i, order: s?.order ?? n++ }), l());
+            (e.set(t, { props: l, order: s?.order ?? n++ }), i());
         },
         remove(t) {
-            e.delete(t) && l();
+            e.delete(t) && i();
         },
         subscribe: (e) => (
             t.add(e),
@@ -30,10 +30,10 @@ function o() {
                 t.delete(e);
             }
         ),
-        getSnapshot: () => i,
+        getSnapshot: () => l,
     };
 }
-let a = l.createContext(null);
+let a = i.createContext(null);
 function c() {
     return () => {};
 }
@@ -46,23 +46,23 @@ n.d(
     {
         $W: function (e) {
             let { children: t } = e,
-                [n] = l.useState(o);
-            return (0, i.jsx)(a.Provider, { value: n, children: t });
+                [n] = i.useState(o);
+            return (0, l.jsx)(a.Provider, { value: n, children: t });
         },
         FC: function () {
-            let e = l.useContext(a),
-                t = l.useSyncExternalStore(e?.subscribe ?? c, e?.getSnapshot ?? u),
-                [n, i] = l.useState(null),
-                [o, d] = l.useState("lingering");
-            (null != t && t !== n && i(t), null != t && "lingering" !== o && d("lingering"));
+            let e = i.useContext(a),
+                t = i.useSyncExternalStore(e?.subscribe ?? c, e?.getSnapshot ?? u),
+                [n, l] = i.useState(null),
+                [o, d] = i.useState("lingering");
+            (null != t && t !== n && l(t), null != t && "lingering" !== o && d("lingering"));
             let m = (0, s.bG)([r.Ay], () => r.Ay.useReducedMotion, []);
-            null == t && null != n && (!0 === n.isClosing || m) && i(null);
+            null == t && null != n && (!0 === n.isClosing || m) && l(null);
             let f = null == t && null != n && !0 !== n.isClosing && !m;
-            return (l.useEffect(() => {
+            return (i.useEffect(() => {
                 if (!f) return;
                 let e = setTimeout(
                     () => {
-                        "lingering" === o ? d("closing") : (i(null), d("lingering"));
+                        "lingering" === o ? d("closing") : (l(null), d("lingering"));
                     },
                     "lingering" === o ? 250 : 150,
                 );
@@ -77,13 +77,13 @@ n.d(
                   : null;
         },
         QG: function (e) {
-            let t = l.useContext(a),
-                [n] = l.useState(() => Symbol("inspector"));
+            let t = i.useContext(a),
+                [n] = i.useState(() => Symbol("inspector"));
             return (
-                l.useLayoutEffect(() => {
+                i.useLayoutEffect(() => {
                     t?.set(n, e);
                 }),
-                l.useLayoutEffect(
+                i.useLayoutEffect(
                     () => () => {
                         t?.remove(n);
                     },

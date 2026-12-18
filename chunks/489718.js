@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(603392),
     _ = n(844222),
     E = n(559106),
-    A = n(140735),
-    f = n(820782);
+    f = n(140735),
+    A = n(820782);
 let h = "M4.10585 5.3837L5.37864 4.11091L11.884 10.61632L10.6112 11.88912L4.10585 5.3837Z",
     I = "M10.61632 4.11091L11.88912 5.3837L5.3837 11.88912L4.11091 10.61632L10.61632 4.11091Z",
     p = "M5.25333 8.80104L5.25333 7.17346L10.85336 7.17346L10.85336 8.80104L5.25333 8.80104Z",
@@ -80,7 +80,7 @@ n.d(
             let ed = (0, i.jsx)(l.animated.div, {
                 ...(L ? {} : W),
                 ref: x,
-                className: f.cw,
+                className: A.cw,
                 "data-size": "md",
                 "data-mana-component": "switch",
                 style: {
@@ -94,7 +94,7 @@ n.d(
                     }),
                 },
                 children: (0, i.jsxs)(l.animated.svg, {
-                    className: f.FF,
+                    className: A.FF,
                     viewBox: "0 0 24 24",
                     preserveAspectRatio: "xMidYMin meet",
                     style: {
@@ -137,7 +137,7 @@ n.d(
                 }),
             });
             return L
-                ? (0, i.jsx)("div", { className: f.kL, "data-disabled": y || void 0, children: ed })
+                ? (0, i.jsx)("div", { className: A.kL, "data-disabled": y || void 0, children: ed })
                 : (0, i.jsx)(E.vN, {
                       ...v,
                       ringTarget: x,
@@ -146,9 +146,9 @@ n.d(
                       offset: -2,
                       children: (0, i.jsxs)("label", {
                           ...H,
-                          className: f.kL,
+                          className: A.kL,
                           "data-disabled": y || void 0,
-                          children: [ed, (0, i.jsx)(A.A, { children: (0, i.jsx)("input", { ...V, ref: F }) })],
+                          children: [ed, (0, i.jsx)(f.A, { children: (0, i.jsx)("input", { ...V, ref: F }) })],
                       }),
                   });
         },

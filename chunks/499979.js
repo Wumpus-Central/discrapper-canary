@@ -117,7 +117,7 @@ let E = [
     { unit: "MONTHS", max: 525600 },
     { unit: "YEARS", max: 1 / 0 },
 ];
-function A(e, t) {
+function f(e, t) {
     let n = E.findIndex((t) => {
             let { max: n, unit: i } = t;
             return ("NONE" === i && e === n) || e < n;
@@ -143,12 +143,12 @@ n.d(
     {
         $l: function (e, t) {
             if (null == e) return { unit: "NONE", time: 0 };
-            let n = A(e, (e) => t.includes(e)),
+            let n = f(e, (e) => t.includes(e)),
                 i = null != n ? _(e, n) : null;
             return { unit: n, time: null != i ? Math.floor(i) : null };
         },
         TF: o,
-        Ul: A,
+        Ul: f,
         W0: c,
         eZ: _,
         pJ: u,

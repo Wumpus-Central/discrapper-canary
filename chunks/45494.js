@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(95701),
     _ = n(734057),
     E = n(217366),
-    A = n(661191),
-    f = n(152007);
+    f = n(661191),
+    A = n(152007);
 let h = new Map();
 function I(e, t, n, i) {
     let r = `${e}|${t}|${i}|`;
@@ -38,10 +38,10 @@ function m(e) {
             if (o || null == c) return !0;
             {
                 let t = null == e ? null : p(e, n);
-                return null != t && A.default.compare(t, c) >= 0;
+                return null != t && f.default.compare(t, c) >= 0;
             }
         })
-        .sort((e, t) => A.default.compare(p(e, n), p(t, n)))
+        .sort((e, t) => f.default.compare(p(e, n), p(t, n)))
         .map((e) => e.id)
         .reverse()
         .value();
@@ -50,7 +50,7 @@ let g = [];
 class T extends l.Ay.Store {
     static displayName = "ArchivedThreadsStore";
     initialize() {
-        this.waitFor(_.A, f.A, E.Ay);
+        this.waitFor(_.A, A.A, E.Ay);
     }
     getCanLoadMore(e, t, n, i) {
         let r = h.get(I(e, t, n, i));

@@ -16,11 +16,11 @@ let E = new l.A({
     afterCompute: () => {},
     numFrequentlyItems: 20,
 });
-function A() {
+function f() {
     c.A.isLoaded && E.compute();
 }
-function f() {
-    A();
+function A() {
+    f();
 }
 function h() {
     let e = o.A.frecencyWithoutFetchingLatest.stickerFrecency?.stickers;
@@ -34,7 +34,7 @@ class I extends a.Ay.PersistedStore {
     static displayName = "StickersPersistedStore";
     static persistKey = "StickersPersistedStoreV2";
     initialize(e) {
-        (this.waitFor(c.A, o.A), null != e && (_ = e), this.syncWith([c.A], f), this.syncWith([o.A], h));
+        (this.waitFor(c.A, o.A), null != e && (_ = e), this.syncWith([c.A], A), this.syncWith([o.A], h));
     }
     getState() {
         return _;
@@ -52,7 +52,7 @@ let p = new I(s.h, {
         (t?.forEach((e) => {
             (E.track(e), _.pendingUsages.push({ key: e, timestamp: Date.now() }));
         }),
-            A());
+            f());
     },
     USER_SETTINGS_PROTO_UPDATE: function (e) {
         let {

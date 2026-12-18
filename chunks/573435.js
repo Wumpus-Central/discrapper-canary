@@ -326,7 +326,7 @@ let _ = Object.freeze({
         [d._3.SIZE_96]: "svg-mask-avatar-call-icon-96",
         [d._3.SIZE_120]: "svg-mask-avatar-call-icon-120",
     }),
-    A = Object.freeze({
+    f = Object.freeze({
         [d._3.SIZE_16]: "svg-mask-avatar-call-status-16",
         [d._3.SIZE_20]: "svg-mask-avatar-call-status-20",
         [d._3.SIZE_24]: "svg-mask-avatar-call-status-24",
@@ -340,7 +340,7 @@ let _ = Object.freeze({
         [d._3.SIZE_96]: "svg-mask-avatar-call-status-96",
         [d._3.SIZE_120]: "svg-mask-avatar-call-status-120",
     }),
-    f = Object.freeze({
+    A = Object.freeze({
         [d._3.SIZE_16]: "svg-mask-avatar-call-icon-status-16",
         [d._3.SIZE_20]: "svg-mask-avatar-call-icon-status-20",
         [d._3.SIZE_24]: "svg-mask-avatar-call-icon-status-24",
@@ -831,7 +831,7 @@ function Y(e) {
         className: u,
         style: _,
         "aria-label": E,
-        ...A
+        ...f
     } = e;
     return (
         (0, o.HZ)(t),
@@ -842,7 +842,7 @@ function Y(e) {
             viewBox: `0 0 ${n + a} ${i + s}`,
             style: _,
             "aria-label": E,
-            ...A,
+            ...f,
             children: (0, r.jsx)("foreignObject", {
                 x: 0,
                 y: 0,
@@ -1262,7 +1262,7 @@ let K = a.memo(function () {
                 let [t, n] = e;
                 return i.has(n) && S(n, t);
             }),
-            Object.entries(A).map((e) => {
+            Object.entries(f).map((e) => {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withBottomRightStatus: !0 });
             }),
@@ -1270,7 +1270,7 @@ let K = a.memo(function () {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withTopRightStatus: !0 });
             }),
-            Object.entries(f).map((e) => {
+            Object.entries(A).map((e) => {
                 let [t, n] = e;
                 return i.has(n) && S(n, t, { withBottomRightStatus: !0, withTopRightStatus: !0 });
             }),
@@ -1437,7 +1437,7 @@ n.d(
         $O: _,
         Al: K,
         Ay: Y,
-        Kh: f,
+        Kh: A,
         OU: I,
         Vf: P,
         X7: p,
@@ -1448,7 +1448,7 @@ n.d(
             20: "svg-mask-notched-squircle-20",
             24: "svg-mask-notched-squircle-24",
         },
-        mC: A,
+        mC: f,
         nv: m,
         zf: E,
     },

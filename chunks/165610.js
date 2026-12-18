@@ -11,7 +11,7 @@ var _ = (((r = {})[(r.MAIN = 0)] = "MAIN"), (r[(r.INLINE = 1)] = "INLINE"), r);
 function E(e, t) {
     return null == t ? e : `${e}:${t}`;
 }
-function A(e) {
+function f(e) {
     return e?.state === "launched";
 }
 n.d(
@@ -62,14 +62,14 @@ n.d(
         },
         ZN: u,
         ny: function (e) {
-            return A(e) ? e : null;
+            return f(e) ? e : null;
         },
         sV: _,
         sd: c,
-        x1: A,
+        x1: f,
         y0: d,
         zB: function (e) {
-            return A(e) ? e.data.hostWindowKey : e.hostWindowKey;
+            return f(e) ? e.data.hostWindowKey : e.hostWindowKey;
         },
     },
 );

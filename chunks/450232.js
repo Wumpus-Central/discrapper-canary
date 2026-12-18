@@ -14,18 +14,18 @@ n.d(
     {
         A: function (e) {
             let { size: t, color: n, className: r, inline: _ = !1, disabled: E = !1 } = e,
-                A = d.intl.string(d.t["5AFxuK"]),
-                f = E ? s.A.colors.ICON_MUTED : u.inherit,
-                h = null != n ? u[n] : f;
+                f = d.intl.string(d.t["5AFxuK"]),
+                A = E ? s.A.colors.ICON_MUTED : u.inherit,
+                h = null != n ? u[n] : A;
             return (0, i.jsx)(l.m, {
-                text: A,
+                text: f,
                 shouldShow: !E,
                 ariaHidden: !0,
                 children: (0, i.jsx)(o.NitroWheelIcon, {
                     size: t,
                     color: h,
                     className: a()({ [c.m]: _ }, r),
-                    "aria-label": A,
+                    "aria-label": f,
                 }),
             });
         },

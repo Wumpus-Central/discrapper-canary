@@ -10,8 +10,8 @@ var i = n(515029),
     u = n(913379),
     _ = n(9842),
     E = n(46653),
-    A = n(799704),
-    f = n(734057),
+    f = n(799704),
+    A = n(734057),
     h = n(596344),
     I = n(309010),
     p = n(967198),
@@ -265,7 +265,7 @@ function B(e) {
         null == e || (0, L.mS)((0, c.IU)(e, t)) || U(e, O.VL.UPDATE);
     }
     let n = I.Ay.getChannelId(),
-        i = A.Ay.getCurrentSidebarChannelId(n);
+        i = f.Ay.getCurrentSidebarChannelId(n);
     if (t.channel_id !== n && t.channel_id !== i) return !1;
     let r = h.A.getMessage(t.channel_id, t.id);
     return null != r && F([r], { isMessageUpdate: !0 });
@@ -274,9 +274,9 @@ function V(e) {
     let { channelId: t, message: n, optimistic: i, isPushNotification: r } = e;
     if (i || r || null == t || (0, L.nx)(n).authorId === E.default.getId()) return !1;
     let a = I.Ay.getChannelId(),
-        s = A.Ay.getCurrentSidebarChannelId(a),
+        s = f.Ay.getCurrentSidebarChannelId(a),
         l = t === a || t === s,
-        o = f.A.getChannel(t);
+        o = A.A.getChannel(t);
     return (
         !!l &&
         F([n], {
@@ -294,7 +294,7 @@ function H(e) {
     let { channelId: t, messages: n } = e;
     if (null == t || null == n) return !1;
     let i = I.Ay.getChannelId(),
-        r = A.Ay.getCurrentSidebarChannelId(i);
+        r = f.Ay.getCurrentSidebarChannelId(i);
     return (t === i || t === r) && F(n);
 }
 function j(e) {

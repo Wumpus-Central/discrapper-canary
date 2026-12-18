@@ -10,7 +10,7 @@ var i = n(665260),
     u = n(652215),
     _ = n(406535),
     E = n(355097),
-    A = n(146587);
+    f = n(146587);
 n.d(
     t,
     {},
@@ -33,7 +33,7 @@ n.d(
                 let c = o.Ay.isMuted(e);
                 ("boolean" == typeof t.muted &&
                     c !== r.guild_is_muted &&
-                    a.O.announce(A.intl.string(c ? A.t["0Q67BD"] : A.t.Vtxuz2), "polite"),
+                    a.O.announce(f.intl.string(c ? f.t["0Q67BD"] : f.t.Vtxuz2), "polite"),
                     (0, d.Sq)(e, t, r, n, i));
             },
             updateGuildAndChannelNotificationSettings(e, t, n, i) {
@@ -60,7 +60,7 @@ n.d(
                     u = (0, d.ME)(t, n);
                 (l.A.saveUserGuildSettings(t, { channel_overrides: { [n]: i } }),
                     s.h.dispatch({ type: "USER_GUILD_SETTINGS_CHANNEL_UPDATE", guildId: t, channelId: n, settings: i }),
-                    a.O.announce(c?.message ?? A.intl.string(A.t.MlIsJ8), c?.assertiveness),
+                    a.O.announce(c?.message ?? f.intl.string(f.t.MlIsJ8), c?.assertiveness),
                     (0, d.ct)({ guildId: t, channelId: n, change: i, previous: u, label: r, location: o }));
             },
             updateChannelOverrideSettingsBulk(e, t, n, i) {
@@ -85,7 +85,7 @@ n.d(
                 let o = (0, d.ME)(e, t);
                 (l.A.saveUserGuildSettings(e, { channel_overrides: { [t]: i } }),
                     s.h.dispatch({ type: "USER_GUILD_SETTINGS_CHANNEL_UPDATE", guildId: e, channelId: t, settings: i }),
-                    a.O.announce(A.intl.string(A.t.MlIsJ8)),
+                    a.O.announce(f.intl.string(f.t.MlIsJ8)),
                     (0, d.ct)({
                         updateType: _.Y.AUTHORIZED_APP_DM,
                         guildId: e,

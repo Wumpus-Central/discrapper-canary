@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(850992),
     _ = n(607180),
     E = n(594061),
-    A = n(71393),
-    f = n(711014),
+    f = n(71393),
+    A = n(711014),
     h = n(287809),
     I = n(129230),
     p = n(927813),
@@ -244,7 +244,7 @@ function U(e) {
                         isBurstReaction: c,
                         messageId: u,
                         lockedReason: E,
-                        visibleRowIndex: A,
+                        visibleRowIndex: f,
                     } = e;
                 switch (((0, _.Kh)(), r)) {
                     case O.EmojiIntention.REACTION:
@@ -256,7 +256,7 @@ function U(e) {
                     default:
                         t = y.e.EMOJI_PICKER_EMOJI_CLICKED;
                 }
-                let f = n.uniqueName ?? n.name;
+                let A = n.uniqueName ?? n.name;
                 l.Ay.trackWithMetadata(
                     null != E
                         ? C.HAw.EXPRESSION_PICKER_LOCKED_EXPRESSION_SELECTED
@@ -265,7 +265,7 @@ function U(e) {
                         type: t,
                         location: i,
                         expression_id: n.id,
-                        expression_name: f,
+                        expression_name: A,
                         expression_guild_id: n.guildId,
                         is_custom: null != n.id,
                         is_animated: n.animated,
@@ -275,7 +275,7 @@ function U(e) {
                         newly_added_highlight: d,
                         is_burst: c,
                         message_id: u,
-                        ...(null != E && { locked_reason: O.Am[E], visible_row_index: A }),
+                        ...(null != E && { locked_reason: O.Am[E], visible_row_index: f }),
                     },
                 );
             },
@@ -330,12 +330,12 @@ function U(e) {
                     { topEmojis: E, newlyAddedEmojis: I } = (0, S.A)(n, e),
                     { allEmojis: p } = (0, T.A)({ topEmojis: E, newlyAddedEmojis: I }),
                     C = (0, s.bG)([o.Ay], () => o.Ay.getDisambiguatedEmojiContext(n), [n]),
-                    R = (0, s.bG)([A.A], () => A.A.getGuild(n)?.name),
+                    R = (0, s.bG)([f.A], () => f.A.getGuild(n)?.name),
                     y = (0, s.bG)([h.default], () => h.default.getCurrentUser()),
                     b = (0, g.ki)(y),
                     D = i.useMemo(() => {
                         let i = C.getGroupedCustomEmoji(),
-                            a = f.Ay.getFlattenedGuildIds(),
+                            a = A.Ay.getFlattenedGuildIds(),
                             s = [];
                         function c(i) {
                             return m.Ay.getEmojiUnavailableReasons({
@@ -350,7 +350,7 @@ function U(e) {
                             !(function (e, t) {
                                 for (let r of e) {
                                     let e;
-                                    if ((t === N.s.GUILD && (e = A.A.getGuild(r)), null == e)) continue;
+                                    if ((t === N.s.GUILD && (e = f.A.getGuild(r)), null == e)) continue;
                                     let a = i.get(e.id);
                                     if (null == a || 0 === a.length) continue;
                                     let {
@@ -361,9 +361,9 @@ function U(e) {
                                     } = c(a);
                                     if (0 === d.length) continue;
                                     let E = o.Ay.getHiddenEmojiIds(e.id),
-                                        f = null;
+                                        A = null;
                                     (t === N.s.GUILD &&
-                                        (f = {
+                                        (A = {
                                             type: N.s.GUILD,
                                             guild: e,
                                             isNitroLocked: !b && _ && u === a.length,
@@ -371,7 +371,7 @@ function U(e) {
                                             emojisDisabled: l,
                                             emojisHidden: E,
                                         }),
-                                        null != f && (e.id === n ? s.unshift(f) : s.push(f)));
+                                        null != A && (e.id === n ? s.unshift(A) : s.push(A)));
                                 }
                             })(a, N.s.GUILD),
                             o.Ay.categories.reduce((t, i) => {

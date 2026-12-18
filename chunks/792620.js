@@ -27,24 +27,24 @@ function _(e) {
 function E(e) {
     return null != e && c({ quest: e });
 }
-function A(e) {
+function f(e) {
     return (t) => e.some((e) => null != t.config.taskConfigV2.tasks[e]);
 }
-function f(e) {
+function A(e) {
     return Array.from(r.o.IN_GAME).some((t) => null != e.config.taskConfigV2.tasks[t]);
 }
-let h = A([r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]),
-    I = A([r.n.WATCH_VIDEO]),
-    p = A([r.n.WATCH_VIDEO_ON_MOBILE]),
-    m = A([r.n.WATCH_VIDEO, r.n.WATCH_VIDEO_ON_MOBILE]),
-    g = A([
+let h = f([r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]),
+    I = f([r.n.WATCH_VIDEO]),
+    p = f([r.n.WATCH_VIDEO_ON_MOBILE]),
+    m = f([r.n.WATCH_VIDEO, r.n.WATCH_VIDEO_ON_MOBILE]),
+    g = f([
         r.n.PLAY_ON_DESKTOP,
         r.n.STREAM_ON_DESKTOP,
         r.n.PLAY_ON_PLAYSTATION,
         r.n.PLAY_ON_XBOX,
         r.n.ACHIEVEMENT_IN_GAME,
     ]),
-    T = A([r.n.ACHIEVEMENT_IN_ACTIVITY, r.n.PLAY_ACTIVITY]);
+    T = f([r.n.ACHIEVEMENT_IN_ACTIVITY, r.n.PLAY_ACTIVITY]);
 function S(e) {
     return h(e);
 }
@@ -102,15 +102,15 @@ function y(e) {
             );
             return Math.max((0, i.floor)(r, 2), 0);
         })(t, u),
-        A = Object.values(d.tasks).find(O),
-        f = A?.applications?.map((e) => e.id);
+        f = Object.values(d.tasks).find(O),
+        A = f?.applications?.map((e) => e.id);
     return {
         progressSeconds: E,
         targetSeconds: _,
         targetMinutes: Math.ceil(_ / a.A.Seconds.MINUTE),
         percentComplete: R(_, E),
         taskType: c,
-        applications: f,
+        applications: A,
     };
 }
 function L(e) {
@@ -128,7 +128,7 @@ n.d(
     t,
     {},
     {
-        Cr: f,
+        Cr: A,
         F9: function (e) {
             let t = d(e, [r.n.PLAY_ON_XBOX, r.n.PLAY_ON_PLAYSTATION]);
             return t?.[0];
@@ -188,7 +188,7 @@ n.d(
                 (i = t),
                 u(n)
                     ? y({ quest: n, taskType: r.n.ACHIEVEMENT_IN_PLATFORM })
-                    : f(n)
+                    : A(n)
                       ? {
                             progressSeconds: 0,
                             targetSeconds: 1,

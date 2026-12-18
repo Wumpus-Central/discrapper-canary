@@ -11,8 +11,8 @@ var c = n(780594),
     u = n.n(c),
     _ = n(64460),
     E = n(456941),
-    A = n(775121),
-    f = n(429582),
+    f = n(775121),
+    A = n(429582),
     h = n(484697),
     I = n(170971),
     p = n(532624),
@@ -41,7 +41,7 @@ let S = new Set([
     N = null;
 function C(e) {
     if (e.includes(" ")) return [];
-    let { key: t, modifiers: n } = A.A.combokeys.getKeyInfo(e, "keydown");
+    let { key: t, modifiers: n } = f.A.combokeys.getKeyInfo(e, "keydown");
     return (function (e) {
         if (null == N) {
             N = new Map();
@@ -72,7 +72,7 @@ function y() {
                     let e = [];
                     for (let t of Object.values(E.zR))
                         if (t?.comboKeysBindGlobal === !0)
-                            for (let n of A.A.getRegistrableBinds(t)) S.has(n) || e.push(n);
+                            for (let n of f.A.getRegistrableBinds(t)) S.has(n) || e.push(n);
                     if (!m.isPlatformEmbedded)
                         for (let t of Object.values(p.Ay.getUserAgnosticState()))
                             t.enabled &&
@@ -117,7 +117,7 @@ let D = function (e) {
         if ("keydown" === t.type) {
             if (
                 null == n ||
-                ((0, f.t8)(n) ? !(0, f.r8)(n) : !n.ownerDocument.hasFocus() || n.ownerDocument.activeElement !== n) ||
+                ((0, A.t8)(n) ? !(0, A.r8)(n) : !n.ownerDocument.hasFocus() || n.ownerDocument.activeElement !== n) ||
                 !y().has(O(t))
             )
                 return;

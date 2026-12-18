@@ -6,19 +6,19 @@ var a = n(143236),
     o = n(175259),
     d = n(478676),
     c = n.n(d);
-let { newline: u, paragraph: _, url: E, link: A, strong: f, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
+let { newline: u, paragraph: _, url: E, link: f, strong: A, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
     T = {
         newline: u,
         paragraph: _,
         url: E,
         link: {
-            ...A,
+            ...f,
             parse(e, t, n) {
-                let i = A.parse(e, t, n);
+                let i = f.parse(e, t, n);
                 return ((i.context = n.context), i);
             },
         },
-        strong: f,
+        strong: A,
         u: h,
         br: I,
         em: p,

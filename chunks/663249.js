@@ -10,8 +10,8 @@ var i,
     u = n(350835),
     _ = n(665260),
     E = n(3026),
-    A = n(462887),
-    f = n(534514),
+    f = n(462887),
+    A = n(534514),
     h = n(28863),
     I = n(707554),
     p = n(834730),
@@ -82,7 +82,7 @@ function er(e) {
     let a = O.A.get(i);
     return (0, r.jsx)("img", {
         alt: "",
-        src: (0, A.q)(n) ? a.icon.lightSVG : a.icon.darkSVG,
+        src: (0, f.q)(n) ? a.icon.lightSVG : a.icon.darkSVG,
         className: ee.platformIcon,
     });
 }
@@ -91,7 +91,7 @@ function ea(e) {
         n = (0, C.Ay)();
     return (0, r.jsx)("img", {
         alt: "",
-        src: (0, A.q)(n) ? t.icon.lightSVG : t.icon.darkSVG,
+        src: (0, f.q)(n) ? t.icon.lightSVG : t.icon.darkSVG,
         className: ee.headerPlatformIcon,
     });
 }
@@ -179,7 +179,7 @@ class es extends a.PureComponent {
             (0, r.jsxs)("div", {
                 className: ee.headerContainer,
                 children: [
-                    (0, r.jsxs)(f.D, {
+                    (0, r.jsxs)(A.D, {
                         className: e ? ee.headerTextEmptyBody : ee.headerTextNormal,
                         variant: a ? "body-xs/semibold" : "body-sm/medium",
                         children: [
@@ -472,14 +472,14 @@ class es extends a.PureComponent {
             (t.isSpotify || (e = (0, r.jsx)(M.Tf, { resolvedActivity: t })),
                 null == e && (E = null != (e = this.renderGameImage(d))));
         }
-        let A = this.renderName(d),
-            f = this.renderDetails(d),
+        let f = this.renderName(d),
+            A = this.renderDetails(d),
             h = this.renderState(d, a),
             I = this.renderTimePlayed(d),
             p = this.renderChannelDetails(d),
             m = null != n ? n() : null,
             T = this.renderTimeBar(d),
-            S = ![e, A, f, h, I, T, m].some((e) => null != e);
+            S = ![e, f, A, h, I, T, m].some((e) => null != e);
         return (0, r.jsxs)("div", {
             className: l()(this.getTypeClass("activity"), i),
             children: [
@@ -510,7 +510,7 @@ class es extends a.PureComponent {
                                                             (o(e), s?.());
                                                         }
                                                       : void 0,
-                                              children: [A, f, h, I],
+                                              children: [f, A, h, I],
                                           }),
                                           p,
                                           _ ? null : T,

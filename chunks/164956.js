@@ -10,7 +10,7 @@ var i = n(665260),
     u = n(652215),
     _ = n(355097);
 let E = {};
-class A extends r.Ay.Store {
+class f extends r.Ay.Store {
     static displayName = "ImpersonateStore";
     initialize() {
         this.waitFor(l.A, s.A);
@@ -80,7 +80,7 @@ class A extends r.Ay.Store {
         }
     }
 }
-let f = new A(a.h, {
+let A = new f(a.h, {
     IMPERSONATE_UPDATE: function (e) {
         let { guildId: t, data: n } = e;
         (delete n.roles[d.default.castGuildIdAsEveryoneGuildRoleId(t)], (E[t] = { ...n, timestamp: Date.now() }));
@@ -139,4 +139,4 @@ let f = new A(a.h, {
         );
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(574520),
     _ = n(583846),
     E = n(809854),
-    A = n(358509);
-function f(e) {
+    f = n(358509);
+function A(e) {
     let {
             entry: t,
             inline: n = !1,
@@ -19,13 +19,13 @@ function f(e) {
             hovered: c = !1,
             scaleFontToUserSetting: u = !1,
         } = e,
-        { now: f } = (0, E.e)(c),
+        { now: A } = (0, E.e)(c),
         { timestamp: h, a11yTimeStamp: I } = r.useMemo(
-            () => ({ timestamp: (0, _.W6)(t, f), a11yTimeStamp: (0, _.U3)(t, f) }),
-            [t, f],
+            () => ({ timestamp: (0, _.W6)(t, A), a11yTimeStamp: (0, _.U3)(t, A) }),
+            [t, A],
         );
     return (0, i.jsxs)(o.E, {
-        className: s()(A.$N, { [A.E1]: n }),
+        className: s()(f.$N, { [f.E1]: n }),
         variant: "body-xs/normal",
         tabularNumbers: l,
         color: a,
@@ -44,11 +44,11 @@ n.d(
             let { entry: t, textColor: n, hovered: r = !1, scaleFontToUserSetting: a = !1 } = e,
                 s = (0, _.Hd)(t),
                 E = (0, l.bG)([c.default], () => c.default.locale),
-                A = (0, l.bG)([u.A], () => u.A.getMatchingActivity(t)),
-                h = A?.timestamps?.start ?? A?.created_at;
+                f = (0, l.bG)([u.A], () => u.A.getMatchingActivity(t)),
+                h = f?.timestamps?.start ?? f?.created_at;
             if (null != h)
-                return (0, i.jsx)(f, { entry: { start: h }, textColor: n, hovered: r, scaleFontToUserSetting: a });
-            if (s) return (0, i.jsx)(f, { entry: t, textColor: n, hovered: r, scaleFontToUserSetting: a });
+                return (0, i.jsx)(A, { entry: { start: h }, textColor: n, hovered: r, scaleFontToUserSetting: a });
+            if (s) return (0, i.jsx)(A, { entry: t, textColor: n, hovered: r, scaleFontToUserSetting: a });
             let I = (0, _.aJ)(t, E),
                 p = (0, _.aJ)(t, E, void 0, { formatSet: _.sg });
             return (0, i.jsxs)(o.E, {
@@ -62,6 +62,6 @@ n.d(
                 ],
             });
         },
-        z: f,
+        z: A,
     },
 );

@@ -33,17 +33,17 @@ let s = [a.x.PLAYPEN_SANS, a.x.ORBITRON, a.x.NEW_ROCKER, a.x.KALAM],
         [0xd77bff, 0xb56bff, 0xe45ce5, 9137407],
         [0xd83a5f, 0xc94bcb, 9133311, 0xb06cff],
     ],
-    A = [
+    f = [
         [0xfe9242, 3534206, 0xffe047, 0xff4cd2, 5793266],
         [8316888, 8178687, 8359167, 0xb56dff, 0xf38ad8],
         [7997702, 0xc81e12, 0xf45a18, 0xff9500, 0xffd447],
     ];
-var f = (((i = {}).BUTTON = "button"), (i.LINK = "link"), i);
+var A = (((i = {}).BUTTON = "button"), (i.LINK = "link"), i);
 n.d(
     t,
     {},
     {
-        NU: A,
+        NU: f,
         Wf: _,
         _k: s,
         fY: c,
@@ -53,7 +53,7 @@ n.d(
                 case r.z.GUMMY:
                     return E;
                 case r.z.PRISM:
-                    return A;
+                    return f;
                 case r.z.GRADIENT:
                 case r.z.GLOW:
                     return _.map((e) => e.colors);
@@ -64,6 +64,6 @@ n.d(
         lU: E,
         rA: o,
         re: d,
-        vY: f,
+        vY: A,
     },
 );

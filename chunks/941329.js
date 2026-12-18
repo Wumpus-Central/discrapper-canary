@@ -13,16 +13,16 @@ function _(e) {
     return { background: e, text: t, style: { backgroundColor: e }, textStyle: { color: t } };
 }
 let E = _(u.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css),
-    A = {
+    f = {
         light: _(u.A.colors.BORDER_STRONG.css, u.A.colors.TEXT_OVERLAY_DARK.css),
         dark: _(u.A.colors.BORDER_STRONG.css),
     },
-    f = {
+    A = {
         [c.eN.DIRECT]: E,
         [c.eN.ROLE]: _(u.A.unsafe_rawColors.TEAL_NEW_60.css),
         [c.eN.UNKNOWN]: E,
         [c.eN.EVERYONE]: _(u.A.colors.BACKGROUND_BRAND.css),
-        [c.eN.LOW_IMPORTANCE]: A.dark,
+        [c.eN.LOW_IMPORTANCE]: f.dark,
     };
 var h = n(652215);
 function I(e, t) {
@@ -50,5 +50,5 @@ function I(e, t) {
         ? void 0
         : ((n = g ? c.eN.DIRECT : R),
           (u = { lightTheme: I === h.NJ8.LIGHT }),
-          n === c.eN.LOW_IMPORTANCE ? (u?.lightTheme ? A.light : A.dark) : f[n]);
+          n === c.eN.LOW_IMPORTANCE ? (u?.lightTheme ? f.light : f.dark) : A[n]);
 }

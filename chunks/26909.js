@@ -20,7 +20,7 @@ function E() {
         c.pendingUsages,
     );
 }
-class A extends a.Ay.PersistedStore {
+class f extends a.Ay.PersistedStore {
     static displayName = "ApplicationCommandFrecencyStore";
     static persistKey = "ApplicationCommandFrecencyV2";
     initialize(e) {
@@ -42,7 +42,7 @@ class A extends a.Ay.PersistedStore {
         return u.frequently;
     }
 }
-let f = new A(s.h, {
+let A = new f(s.h, {
     APPLICATION_COMMAND_USED: function (e) {
         let { command: t, context: n } = e,
             i = _(n, t);
@@ -61,7 +61,7 @@ n.d(
     t,
     {},
     {
-        Ay: f,
+        Ay: A,
         RG: function (e, t) {
             return e
                 .filter((e) => {

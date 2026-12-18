@@ -30,7 +30,7 @@ let u = "__DEBUG_PROFILE_EFFECTS_STORE",
                 }));
         }
     },
-    A = (0, s.h)((e) => ({
+    f = (0, s.h)((e) => ({
         ..._,
         upsertProfileEffect: (t) =>
             (0, l.r)(() => {
@@ -56,7 +56,7 @@ n.d(
     {},
     {
         ZK: (e) => {
-            let t = A((t) => (null != e ? t.profileEffects[e] : null)),
+            let t = f((t) => (null != e ? t.profileEffects[e] : null)),
                 n = r.useRef([]);
             return (
                 r.useEffect(
@@ -88,11 +88,11 @@ n.d(
             );
         },
         pF: function () {
-            return A((e) => {
+            return f((e) => {
                 let { profileEffects: t } = e;
                 return Object.values(t);
             }, a.x);
         },
-        wu: A,
+        wu: f,
     },
 );

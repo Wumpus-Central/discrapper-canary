@@ -1,4 +1,4 @@
-(n.d(t, { A: () => f }), n(508300));
+(n.d(t, { A: () => A }), n(508300));
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -10,12 +10,12 @@ var i = n(477900),
     u = n(253292),
     _ = n(351952),
     E = n(88686),
-    A = n(431939);
-function f(e) {
+    f = n(431939);
+function A(e) {
     let t,
         n,
-        { nameplate: a, hovered: l, selected: u, content: f, placement: I } = e,
-        p = (0, _._)(f, a, l, u, I),
+        { nameplate: a, hovered: l, selected: u, content: A, placement: I } = e,
+        p = (0, _._)(A, a, l, u, I),
         m =
             ((t = (0, o.bG)([c.A], () => c.A.isFocused())),
             (n = (0, o.bG)([d.Ay], () => d.Ay.useReducedMotion)),
@@ -27,18 +27,18 @@ function f(e) {
     null == a)
         ? null
         : (0, i.jsx)("div", {
-              className: s()(A.kL, { [A.qG]: g.current, [A.WB]: I === E.u.ACCOUNT }),
+              className: s()(f.kL, { [f.qG]: g.current, [f.WB]: I === E.u.ACCOUNT }),
               style: { background: p.background },
               "aria-hidden": !0,
               children: (0, i.jsx)(h, {
                   nameplate: a,
-                  className: s()(A._8, {
-                      [A.PT]: l,
-                      [A.wH]: u,
-                      [A.ct]: I === E.u.ACCOUNT,
-                      [A.VH]: I === E.u.PREVIEW,
-                      [A.Hh]: I === E.u.MINI_PREVIEW,
-                      [A.Ix]: I === E.u.CHANNEL,
+                  className: s()(f._8, {
+                      [f.PT]: l,
+                      [f.wH]: u,
+                      [f.ct]: I === E.u.ACCOUNT,
+                      [f.VH]: I === E.u.PREVIEW,
+                      [f.Hh]: I === E.u.MINI_PREVIEW,
+                      [f.Ix]: I === E.u.CHANNEL,
                   }),
                   style: { maskImage: p.maskImage },
                   animate: m,
@@ -68,7 +68,7 @@ function I(e) {
                     : c.current.pause());
         }, [a, s]),
         (0, i.jsx)("div", {
-            className: A.j,
+            className: f.j,
             style: d,
             children: (0, i.jsx)(l.A, {
                 src: n,

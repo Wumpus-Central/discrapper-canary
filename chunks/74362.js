@@ -39,8 +39,8 @@ var c = n(626584),
     u = n(121681),
     _ = n(898578),
     E = n(734057),
-    A = n(317525),
-    f = n(71393),
+    f = n(317525),
+    A = n(71393),
     h = n(661191),
     I = n(448388);
 let p = new c.A("EntityVersionsManager");
@@ -54,11 +54,11 @@ class m extends l.A {
     }
 }
 function g(e) {
-    let t = f.A.getGuild(e.guild_id)?.name;
+    let t = A.A.getGuild(e.guild_id)?.name;
     (p.fileOnly(`received deleted guild entities (id: ${e.guild_id}, name: ${t})`),
         a.Ay.Emitter.batched(() => {
             var t, n, i, r, a, l, o, d;
-            let c, f, I, m, g;
+            let c, A, I, m, g;
             (null != e.channels &&
                 ((t = e.guild_id),
                 (n = new Set(e.channels)),
@@ -71,14 +71,14 @@ function g(e) {
                 null != e.roles &&
                     ((i = e.guild_id),
                     (r = new Set(e.roles)),
-                    h.default.keys(A.A.getUnsafeMutableRoles(i)).forEach((e) => {
+                    h.default.keys(f.A.getUnsafeMutableRoles(i)).forEach((e) => {
                         r.has(e) || s.h.dispatch({ type: "GUILD_ROLE_DELETE", guildId: i, roleId: e });
                     })),
                 null != e.emojis &&
                     ((a = e.guild_id),
                     (l = new Set(e.emojis)),
-                    (I = (f = u.Ay.getGuildEmoji(a)).filter((e) => l.has(e.id))),
-                    f.length !== I.length && s.h.dispatch({ type: "GUILD_EMOJIS_UPDATE", guildId: a, emojis: I })),
+                    (I = (A = u.Ay.getGuildEmoji(a)).filter((e) => l.has(e.id))),
+                    A.length !== I.length && s.h.dispatch({ type: "GUILD_EMOJIS_UPDATE", guildId: a, emojis: I })),
                 null != e.stickers &&
                     ((o = e.guild_id),
                     (d = new Set(e.stickers)),
@@ -102,10 +102,10 @@ function N(e) {
             let n, i, r, a, s;
             return (
                 (t = e),
-                (n = f.A.getGuild(t)?.name),
+                (n = A.A.getGuild(t)?.name),
                 p.fileOnly(`requesting deleted guild entities (id: ${t}, name: ${n})`),
                 (i = C(Object.keys(E.A.getMutableBasicGuildChannelsForGuild(t)))),
-                (r = C(A.A.getSortedRoles(t).map((e) => e.id))),
+                (r = C(f.A.getSortedRoles(t).map((e) => e.id))),
                 (a = C(u.Ay.getGuildEmoji(t).map((e) => e.id))),
                 (s = C(_.A.getStickersByGuildId(t)?.map((e) => e.id) ?? [])),
                 void I.A.getSocket().getDeletedEntityIdsNotMatchingHash(t, i, r, a, s)

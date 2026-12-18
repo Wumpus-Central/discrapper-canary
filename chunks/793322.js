@@ -9,8 +9,8 @@ var i = n(192308),
     u = n(793574),
     _ = n(662090),
     E = n(329308),
-    A = n(969935),
-    f = n(790271),
+    f = n(969935),
+    A = n(790271),
     h = n(60465),
     I = n(409626),
     p = n(362280),
@@ -64,13 +64,13 @@ function Y(e, t) {
         c = G.A.isEmail(a),
         u = G.A.isPhoneNumber(a),
         E = G.A.isUserTagLike(a),
-        A = null != o && (0, F.jq)(o);
-    function f(e) {
+        f = null != o && (0, F.jq)(o);
+    function A(e) {
         return null == e ? null : e.type === _.rD.IN_APP_NAVIGATION ? e.type + "_" + e.record.type : e.type;
     }
     let h = {
-        current_channel_id: A ? void 0 : o,
-        current_channel_static_route: A ? o : void 0,
+        current_channel_id: f ? void 0 : o,
+        current_channel_static_route: f ? o : void 0,
         current_guild_id: l,
         is_tab_picker: n,
         query_mode: r ?? "GENERAL",
@@ -80,7 +80,7 @@ function Y(e, t) {
         is_phone_like: u,
         is_username_like: E,
         query: c || u || E ? null : a,
-        top_result_type: f(d),
+        top_result_type: A(d),
         top_result_score: null != d ? d.score : null,
         num_results_total: x.A.getResultTotals(),
         num_results_users: x.A.getResultTotals(_.rD.USER),
@@ -95,7 +95,7 @@ function Y(e, t) {
     }
     if (null != t) {
         let { type: e, score: n, record: r } = t;
-        switch (((h.selected_type = f(t)), (h.selected_score = n), (h.selected_index = i.indexOf(t)), e)) {
+        switch (((h.selected_type = A(t)), (h.selected_score = n), (h.selected_index = i.indexOf(t)), e)) {
             case _.rD.GUILD:
                 h.selected_guild_id = r.id;
                 break;
@@ -209,7 +209,7 @@ function Q(e) {
                     i = (0, b.parseSettingsUrl)({ path: e.record.path });
                 ((0, b.trackParseSettingsUrl)(i, "quickswitcher"), t(i.target, { path: i.path }));
             } else if (e.record.type === E.t1.PLAYGROUND) {
-                if (!(0, f.mz)("quickswitcher_action")) return;
+                if (!(0, A.mz)("quickswitcher_action")) return;
                 {
                     let { PlaygroundStore: t } = n(995199),
                         i = e.record.collectionId ?? null;
@@ -217,7 +217,7 @@ function Q(e) {
                 }
             } else
                 e.record.type === E.t1.SHOP_ORBS_TAB
-                    ? (0, A.Cz)({
+                    ? (0, f.Cz)({
                           tab: B.G2.ORBS,
                           analyticsLocations: [u.A.QUICK_SWITCHER],
                           analyticsSource: u.A.QUICK_SWITCHER,

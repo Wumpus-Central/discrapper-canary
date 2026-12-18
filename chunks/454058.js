@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(808728),
     _ = n(696451),
     E = n(71393),
-    A = n(217366),
-    f = n(543465),
+    f = n(217366),
+    A = n(543465),
     h = n(927813),
     I = n(661191),
     p = n(652215);
@@ -32,8 +32,8 @@ function O(e, t) {
         n.has(t) &&
         N(e) &&
         !c.A.getChannel(t)?.isThread() &&
-        null == A.Ay.ackMessageId(t) &&
-        0 === A.Ay.getMentionCount(t) &&
+        null == f.Ay.ackMessageId(t) &&
+        0 === f.Ay.getMentionCount(t) &&
         (0, a.I_)(
             t,
             { object: p.ZSU.ACK_RECENT_CHANNEL_NEW_CHANNEL_VIEWED, objectType: p.btD.ACK_AUTOMATIC },
@@ -54,11 +54,11 @@ function R(e) {
             t.filter((t) => {
                 let n = I.default.extractTimestamp(t);
                 return (
-                    null == A.Ay.getTrackedAckMessageId(t) &&
+                    null == f.Ay.getTrackedAckMessageId(t) &&
                     n > Date.now() - h.A.Millis.WEEK &&
                     n > o.A.getGuildRecentsDismissedAt(e) &&
                     n > i &&
-                    !f.Ay.isChannelOrParentOptedIn(e, t)
+                    !A.Ay.isChannelOrParentOptedIn(e, t)
                 );
             }),
         )),
@@ -67,13 +67,13 @@ function R(e) {
 function y() {
     I.default.keys(g).forEach((e) => {
         let t = g[e];
-        g[e] = new Set([...t].filter((t) => !f.Ay.isChannelOrParentOptedIn(e, t)));
+        g[e] = new Set([...t].filter((t) => !A.Ay.isChannelOrParentOptedIn(e, t)));
     });
 }
 class L extends i.Ay.Store {
     static displayName = "NewChannelsStore";
     initialize() {
-        (this.waitFor(d.default, c.A, u.A, _.Ay, E.A, A.Ay, f.Ay, o.A), this.syncWith([f.Ay], y));
+        (this.waitFor(d.default, c.A, u.A, _.Ay, E.A, f.Ay, A.Ay, o.A), this.syncWith([A.Ay], y));
     }
     getNewChannelIds(e) {
         null != e && null == g[e] && R(e);
@@ -87,7 +87,7 @@ class L extends i.Ay.Store {
             null != n &&
             !!n.features.has(p.GuildFeatures.COMMUNITY) &&
             (null != e && null == g[e] && R(e),
-            !!g[e]?.has(t) && !!(0, s.G3)(c.A.getChannel(t)) && null == A.Ay.getTrackedAckMessageId(t))
+            !!g[e]?.has(t) && !!(0, s.G3)(c.A.getChannel(t)) && null == f.Ay.getTrackedAckMessageId(t))
         );
     }
 }

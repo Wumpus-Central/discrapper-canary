@@ -29,8 +29,8 @@ class u {
 }
 var _ = n(597620),
     E = n(552618),
-    A = n(640631);
-let f = new r.A("Messages");
+    f = n(640631);
+let A = new r.A("Messages");
 class h {
     connectionId = null;
     users = [];
@@ -47,7 +47,7 @@ class h {
         }
     }
     static computeUsersAndMembers(e) {
-        (0, A.D)(e);
+        (0, f.D)(e);
         let t = new Map(),
             n = new Map();
         for (let i of e) (this.addIntoMap(t, i.users, (e) => e.id), this.addIntoMap(n, i.members, (e) => e.userId));
@@ -151,7 +151,7 @@ let I = new (class {
     }
     async updateOne(e, t, n, i) {
         if (null == n.id)
-            return void f.warn("updateOne: message.id is null; cannot update a message if we do not know its id.");
+            return void A.warn("updateOne: message.id is null; cannot update a message if we do not know its id.");
         let r = o.A.messages(i.database),
             s = await r.get(e, t, n.id),
             l = a.A.lastTimeConnectedChanged();

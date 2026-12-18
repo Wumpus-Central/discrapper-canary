@@ -15,7 +15,7 @@ n.d(
                 {
                     pendingAvatar: _,
                     pendingAvatarDecoration: E,
-                    pendingErrors: A,
+                    pendingErrors: f,
                 } = (0, r.cf)([d.A], () => {
                     let e = d.A.getPendingChanges(c);
                     if (t) {
@@ -32,7 +32,7 @@ n.d(
                         pendingErrors: d.A.getErrors(c).avatarDecoration,
                     };
                 }),
-                f = (0, i.useCallback)(
+                A = (0, i.useCallback)(
                     (e) => {
                         ((0, o.p)({ guildId: c, avatar: e }), (0, s.WU)(null == e ? "remove" : "set"));
                     },
@@ -47,8 +47,8 @@ n.d(
             return {
                 pendingAvatar: _,
                 pendingAvatarDecoration: E,
-                pendingErrors: A,
-                setPendingAvatar: t ? l.e$ : f,
+                pendingErrors: f,
+                setPendingAvatar: t ? l.e$ : A,
                 setPendingAvatarDecoration: t ? l.Go : h,
             };
         },

@@ -11,8 +11,8 @@ var o = n(395504),
     u = n(152007),
     _ = n(882733),
     E = n(95701),
-    A = n(260509),
-    f = n(661191),
+    f = n(260509),
+    A = n(661191),
     h = n(46653),
     I = n(734057),
     p = n(71393),
@@ -96,7 +96,7 @@ function V(e, t, n) {
         F(t),
         (t.lowImportanceMentionCount = 0),
         (t.highImportanceMentionCount = 0),
-        f.default.forEach(t.mentionCounts, (e) => {
+        A.default.forEach(t.mentionCounts, (e) => {
             let { count: n, isMentionLowImportance: i } = e;
             i ? (t.lowImportanceMentionCount += n) : (t.highImportanceMentionCount += n);
         }),
@@ -155,9 +155,9 @@ function W(e, t) {
         if (e && !1 === t) return !1;
         let d = N.Ay.getMutedChannels(n),
             _ = N.Ay.getChannelOverrides(n),
-            f = (0, o.WW)(n),
+            A = (0, o.WW)(n),
             h = (0, s.EV)(),
-            m = { userCanSeeNSFW: h, guildIsNSFW: !h && (0, A.wh)(p.A.getGuild(n)) },
+            m = { userCanSeeNSFW: h, guildIsNSFW: !h && (0, f.wh)(p.A.getGuild(n)) },
             S = I.A.getMutableBasicGuildChannelsForGuild(n);
         for (let t in S) {
             var r, a, l;
@@ -167,22 +167,22 @@ function W(e, t) {
                 {
                     mentionCount: c,
                     unread: u,
-                    isMentionLowImportance: A,
-                } = T.Ay.getGuildChannelUnreadState(n, f, _, s, o, m),
+                    isMentionLowImportance: f,
+                } = T.Ay.getGuildChannelUnreadState(n, A, _, s, o, m),
                 h = c > 0;
             if (!h && s) continue;
             let I = !o && (!s || h) && u;
             (I || h) &&
                 ((r = n),
                 (a = c),
-                (l = f),
+                (l = A),
                 !(((0, E.ay)(r.type) && 0 === a) || !g.A.canBasicChannel((0, E.pd)(r.type), r) || U(r, a, l)) &&
                     !("flags" in r && r.hasFlag(O.lx.IS_GUILD_RESOURCE_CHANNEL)) &&
                     (a > 0 || N.Ay.resolveUnreadSetting(r) === R.e.ALL_MESSAGES)) &&
                 (I && ((i.unreadByType[R.P.CHANNEL] = !0), (i.unreadChannelId = t)),
                 h &&
-                    (A ? (i.lowImportanceMentionCount += c) : (i.highImportanceMentionCount += c),
-                    (i.mentionCounts[n.id] = { count: c, isMentionLowImportance: A })));
+                    (f ? (i.lowImportanceMentionCount += c) : (i.highImportanceMentionCount += c),
+                    (i.mentionCounts[n.id] = { count: c, isMentionLowImportance: f })));
         }
         let C = c.A.getActiveJoinedThreadsForGuild(n);
         for (let t in C)
@@ -357,11 +357,11 @@ function eE(e) {
     let { guildId: t } = e;
     return W(t);
 }
-function eA(e) {
+function ef(e) {
     let { guildId: t } = e;
     return W(t);
 }
-function ef(e) {
+function eA(e) {
     let { guild: t } = e;
     return !(0, s.EV)() && W(t.id);
 }
@@ -372,7 +372,7 @@ function eh() {
 function eI(e) {
     let { userGuildSettings: t } = e,
         n = new Set(t.map((e) => e.guild_id ?? y));
-    return f.default.keys(L).reduce((e, t) => (n.has(t) && W(t)) || e, !1);
+    return A.default.keys(L).reduce((e, t) => (n.has(t) && W(t)) || e, !1);
 }
 function ep() {
     for (let e in L) L[e].ncMentionCount = 0;
@@ -406,10 +406,10 @@ class eT extends m.A {
             CHANNEL_DELETE: q,
             WINDOW_FOCUS: Q,
             GUILD_ACK: eE,
-            GUILD_ROLE_CREATE: eA,
-            GUILD_ROLE_DELETE: eA,
-            GUILD_ROLE_UPDATE: eA,
-            GUILD_UPDATE: ef,
+            GUILD_ROLE_CREATE: ef,
+            GUILD_ROLE_DELETE: ef,
+            GUILD_ROLE_UPDATE: ef,
+            GUILD_UPDATE: eA,
             CURRENT_USER_UPDATE: eh,
             CHANNEL_CREATE: en,
             CHANNEL_UPDATES: ei,

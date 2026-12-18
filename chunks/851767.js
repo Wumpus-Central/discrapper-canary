@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(773669),
     _ = n(619019),
     E = n(46653),
-    A = n(71393),
-    f = n(536802),
+    f = n(71393),
+    A = n(536802),
     h = n(290863),
     I = n(711014),
     p = n(403362),
@@ -176,7 +176,7 @@ function z(e) {
         let e = {};
         (t.mutual_guilds.forEach((t) => {
             let { id: n, nick: i } = t,
-                r = A.A.getGuild(n);
+                r = f.A.getGuild(n);
             null != r && (e[n] = { guild: r, nick: i });
         }),
             w.set(
@@ -432,7 +432,7 @@ function ed(e) {
     let n = v.get(e);
     if (null != n) for (let e of n.values()) ((e.fetchStartedAt = 0), (e.fetchEndedAt = 0), (e.fetchError = void 0));
 }
-class ec extends f.A {
+class ec extends A.A {
     static displayName = "UserProfileStore";
     static LATEST_SNAPSHOT_VERSION = 1;
     constructor() {

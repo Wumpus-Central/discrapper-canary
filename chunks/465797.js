@@ -7,8 +7,8 @@ var s = n(855986),
     u = n(674378),
     _ = n(723702),
     E = n(986120),
-    A = n(652215);
-class f extends s.Ay.Store {
+    f = n(652215);
+class A extends s.Ay.Store {
     static displayName = "CloudSyncStore";
     initialize() {
         (this.waitFor(c.A, d.Ay), _.isPlatformEmbedded && E.T(), (i = {}), (r = new Set()), (a = []));
@@ -21,7 +21,7 @@ class f extends s.Ay.Store {
         return r.has(n);
     }
 }
-let h = new f(l.h, {
+let h = new A(l.h, {
     GAME_CLOUD_SYNC_START: function (e) {
         let { applicationId: t, branchId: n } = e,
             i = (0, u.gW)(t, n);
@@ -34,17 +34,17 @@ let h = new f(l.h, {
     GAME_CLOUD_SYNC_COMPLETE: function (e) {
         let { applicationId: t, branchId: n } = e,
             a = (0, u.gW)(t, n);
-        return (r.delete(a), (i[a] = { type: A.VX0.DONE, timestamp: Date.now() }), !0);
+        return (r.delete(a), (i[a] = { type: f.VX0.DONE, timestamp: Date.now() }), !0);
     },
     GAME_CLOUD_SYNC_CONFLICT: function (e) {
         let { applicationId: t, branchId: n, next: a, remote: s } = e,
             l = (0, u.gW)(t, n);
-        ((i[l] = { type: A.VX0.CONFLICT, next: a, remote: s }), r.delete(l));
+        ((i[l] = { type: f.VX0.CONFLICT, next: a, remote: s }), r.delete(l));
     },
     GAME_CLOUD_SYNC_ERROR: function (e) {
         let { applicationId: t, branchId: n } = e,
             a = (0, u.gW)(t, n);
-        ((i[a] = { type: A.VX0.ERROR }), r.delete(a));
+        ((i[a] = { type: f.VX0.ERROR }), r.delete(a));
     },
     RUNNING_GAMES_CHANGE: function () {
         let e = d.Ay.getRunningDiscordApplicationIds();

@@ -17,7 +17,7 @@ function E(e) {
     if (!t && (0, _.P3)(e)) return !0;
     if ((0, c.L0)(e)) return (0, u.En)(e).isDismissed;
     {
-        if ((0, c.IL)(e)) return A(e, o.default.fromTimestamp(Date.now())).isDismissed;
+        if ((0, c.IL)(e)) return f(e, o.default.fromTimestamp(Date.now())).isDismissed;
         if ((0, c.ki)(e)) return (0, u.FZ)(e, { cooldownDurationMs: n }).isDismissed;
         if ((0, c.ef)(e)) return (0, u.iC)(e, i);
         if ((0, c.XQ)(e)) return (0, u.D8)(e, i);
@@ -26,7 +26,7 @@ function E(e) {
         return null != t && (0, d.c0)(t, e);
     }
 }
-function A(e, t) {
+function f(e, t) {
     if ((0, _.P3)(e)) return { isDismissed: !0, lastDismissedSnowflakeId: null };
     let n = a.A.settings.userContent?.recurringDismissibleContentStates[e]?.lastDismissedObjectId;
     return { isDismissed: null != n && 1 !== o.default.compare(t, n), lastDismissedSnowflakeId: n };
@@ -56,6 +56,6 @@ n.d(
             ((0, u.YV)(e, { ...i, snowflakeId: t }), await (0, u.G4)(e, t, n, r), (0, u.X0)(e, i));
         },
         k8: E,
-        u$: A,
+        u$: f,
     },
 );

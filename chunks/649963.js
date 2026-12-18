@@ -9,8 +9,8 @@ var i,
     u = n(46653),
     _ = n(734057),
     E = n(596344),
-    A = n(129230),
-    f = n(203982),
+    f = n(129230),
+    A = n(203982),
     h = n(927813),
     I = n(690521),
     p = n(673375),
@@ -45,7 +45,7 @@ function S(e, t, n) {
                 });
                 break;
             case m.t02.REACTION_BLOCKED:
-                f._.dispatch(m.jej.SHAKE_APP, { duration: 200, intensity: 2 });
+                A._.dispatch(m.jej.SHAKE_APP, { duration: 200, intensity: 2 });
         }
     else if (!n.isRetry) return (t(), !1);
     return !0;
@@ -84,7 +84,7 @@ n.d(
     {},
     {
         BB: async function e(t, n, i) {
-            var s, u, f, h;
+            var s, u, A, h;
             let I,
                 T = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "Message",
                 R = arguments.length > 4 ? arguments[4] : void 0,
@@ -94,9 +94,9 @@ n.d(
                 !L &&
                 ((s = t),
                 (u = n),
-                (f = i),
+                (A = i),
                 (h = y),
-                null != (I = E.A.getMessage(s, u)) && I.userHasReactedWithEmoji(f, h))
+                null != (I = E.A.getMessage(s, u)) && I.userHasReactedWithEmoji(A, h))
             )
                 return void l.A.show({
                     title: g.intl.string(g.t["uaUU/g"]),
@@ -116,7 +116,7 @@ n.d(
                     .then(() => {
                         if ("Message Shortcut" === T) {
                             let e = _.A.getChannel(t);
-                            A.default.track(m.HAw.MESSAGE_SHORTCUT_ACTION_SENT, {
+                            f.default.track(m.HAw.MESSAGE_SHORTCUT_ACTION_SENT, {
                                 channel_id: t,
                                 guild_id: e?.guild_id,
                                 original_message_id: n,

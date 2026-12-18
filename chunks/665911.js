@@ -16,7 +16,7 @@ function u(e) {
                 return (0, i.jsx)(r.Fragment, { children: (0, i.jsx)(o.default, { url: t.target }, t.target) }, u.key);
             let _ = n(t.content, u),
                 E = "string" == typeof t.title && 0 !== t.title.length ? t.title : (0, a.$)(t.content),
-                A = e?.mustConfirmExternalLink
+                f = e?.mustConfirmExternalLink
                     ? (e) => (
                           e?.stopPropagation(),
                           e?.preventDefault(),
@@ -46,7 +46,7 @@ function u(e) {
                           trusted: function () {
                               return c(t);
                           },
-                          onClick: A,
+                          onClick: f,
                           messageId: u.messageId,
                           channelId: u.channelId,
                           children: _,

@@ -10,8 +10,8 @@ var i = n(136722),
     u = n(808728),
     _ = n(576705),
     E = n(309010),
-    A = n(607567),
-    f = n(488926),
+    f = n(607567),
+    A = n(488926),
     h = n(661191);
 n(427262);
 var I = n(652215),
@@ -22,11 +22,11 @@ function N(e, t) {
     return e === t || e === T;
 }
 function C(e, t, n) {
-    let r = f.x3;
+    let r = A.x3;
     return (
         ((0, d.tr)(t) || t === T) && (r = i.WQ(r, I.xBc.VIEW_CHANNEL)),
         (N(t, g) || N(t, S)) && ((r = i.WQ(r, I.xBc.VIEW_CHANNEL)), (r = i.WQ(r, I.xBc.CONNECT))),
-        { id: e, type: n, deny: f.x3, allow: r }
+        { id: e, type: n, deny: A.x3, allow: r }
     );
 }
 function O(e, t, n, i) {
@@ -46,10 +46,10 @@ n.d(
                 (n.length > 0 || l) &&
                     o.push(
                         ((a = r.r2.ROLE),
-                        (s = f.x3),
+                        (s = A.x3),
                         ((0, d.tr)(t) || t === T) && (s = i.WQ(s, I.xBc.VIEW_CHANNEL)),
                         N(t, g) && ((s = i.WQ(s, I.xBc.VIEW_CHANNEL)), (s = i.WQ(s, I.xBc.CONNECT))),
-                        { id: e, type: a, allow: f.x3, deny: s }),
+                        { id: e, type: a, allow: A.x3, deny: s }),
                     ),
                 n.forEach((e) => {
                     o.push(C(e, t, r.r2.ROLE));
@@ -74,7 +74,7 @@ n.d(
             }
         },
         IP: function (e) {
-            return [{ id: e, type: r.r2.ROLE, deny: I.xBc.SEND_MESSAGES, allow: f.x3 }];
+            return [{ id: e, type: r.r2.ROLE, deny: I.xBc.SEND_MESSAGES, allow: A.x3 }];
         },
         Jg: function (e) {
             let { type: t } = e;
@@ -131,8 +131,8 @@ n.d(
                 r = n.getGuild(i),
                 a = r?.maxVideoChannelUsers ?? -1,
                 l = r?.maxStageVideoChannelUsers ?? -1,
-                o = A.Ay.countVoiceStatesForChannel(e.id),
-                d = A.Ay.getVoiceStatesForChannel(e),
+                o = f.Ay.countVoiceStatesForChannel(e.id),
+                d = f.Ay.getVoiceStatesForChannel(e),
                 c = _.A.can(I.xBc.MOVE_MEMBERS, e) && _.A.can(I.xBc.CONNECT, e),
                 u = !1;
             u =

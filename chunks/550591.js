@@ -18,8 +18,8 @@ n.d(
                     disabled: u = !1,
                     hideOnClick: _ = !0,
                     shouldShow: E,
-                    forceOpen: A,
-                    selected: f = !1,
+                    forceOpen: f,
+                    selected: A = !1,
                 } = e,
                 h = r.useMemo(
                     () =>
@@ -33,14 +33,14 @@ n.d(
                               }),
                     [n, u],
                 ),
-                I = a ? t : (0, i.jsx)("div", { className: s()(c.p, { [c.w]: f }), children: t });
+                I = a ? t : (0, i.jsx)("div", { className: s()(c.p, { [c.w]: A }), children: t });
             return (0, i.jsx)(o.m, {
                 __unsupportedReactNodeAsText: h,
                 position: "right",
                 spacing: 12,
                 hideOnClick: _,
                 shouldShow: E,
-                forceOpen: A,
+                forceOpen: f,
                 ariaHidden: !0,
                 asContainer: !a,
                 children: I,

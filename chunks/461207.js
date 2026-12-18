@@ -15,23 +15,23 @@ function u(e) {
 }
 var _ = n(435558);
 let E = new Map(),
-    A = new Map(),
     f = new Map(),
+    A = new Map(),
     h = new Map();
 function I(e, t) {
     for (let n of new Set([...t.conversation.messageIds, ...t.messageByMessageId.keys()])) {
-        let t = A.get(n);
-        (t?.delete(e), t?.size === 0 && A.delete(n));
+        let t = f.get(n);
+        (t?.delete(e), t?.size === 0 && f.delete(n));
     }
 }
 function p(e, t) {
     for (let n of new Set([...t.conversation.messageIds, ...t.messageByMessageId.keys()])) {
-        let t = A.get(n);
-        (null == t && ((t = new Set()), A.set(n, t)), t.add(e));
+        let t = f.get(n);
+        (null == t && ((t = new Set()), f.set(n, t)), t.add(e));
     }
 }
 function m(e) {
-    for (let t of A.get(e) ?? []) {
+    for (let t of f.get(e) ?? []) {
         let n = E.get(t)?.messageByMessageId.get(e);
         if (null != n) return n;
     }
@@ -148,7 +148,7 @@ function N(e, t) {
     if (null == n) return !1;
     let i = t(n);
     if (null == i) return !1;
-    for (let t of A.get(e) ?? []) {
+    for (let t of f.get(e) ?? []) {
         let n = E.get(t);
         null != n &&
             n.messageByMessageId.has(e) &&
@@ -176,11 +176,11 @@ function C(e) {
 }
 function O() {
     let e = !1;
-    for (let t of A.keys()) N(t, u) && (e = !0);
+    for (let t of f.keys()) N(t, u) && (e = !0);
     return e;
 }
 function R(e) {
-    let t = A.get(e);
+    let t = f.get(e);
     if (null == t) return !1;
     for (let n of t) {
         let t = E.get(n);
@@ -190,20 +190,20 @@ function R(e) {
             })(t, e),
             t.messageByMessageId.delete(e));
     }
-    return A.delete(e);
+    return f.delete(e);
 }
 function y(e) {
     let t = E.get(e);
     null != t && I(e, t);
     let n = E.delete(e),
-        i = f.delete(e),
+        i = A.delete(e),
         r = h.delete(e);
     return n || i || r;
 }
 function L(e) {
     let t = !1;
     for (let [n, { conversation: i }] of E) e(i.channelId, i.guildId) && y(n) && (t = !0);
-    for (let [n, i] of f) e(i.channelId, i.guildId) && y(n) && (t = !0);
+    for (let [n, i] of A) e(i.channelId, i.guildId) && y(n) && (t = !0);
     return t;
 }
 class b extends i.Ay.Store {
@@ -221,7 +221,7 @@ class b extends i.Ay.Store {
         return m(e);
     }
     getConversationForMessage(e, t) {
-        for (let n of A.get(t) ?? []) {
+        for (let n of f.get(t) ?? []) {
             let i = E.get(n)?.conversation;
             if (i?.channelId === e && i.messageIds.includes(t)) return n;
         }
@@ -231,7 +231,7 @@ class b extends i.Ay.Store {
         return null != e && E.get(e)?.fullyHydrated === !0;
     }
     getRecordRequestId(e) {
-        return f.get(e)?.requestId ?? null;
+        return A.get(e)?.requestId ?? null;
     }
     getHydrationRequestId(e, t) {
         return h.get(e)?.get(t ? "full" : "preview") ?? null;
@@ -243,7 +243,7 @@ class b extends i.Ay.Store {
     }
     retainWhere(e) {
         let t = !1;
-        for (let n of new Set([...E.keys(), ...f.keys()])) !e(n) && y(n) && (t = !0);
+        for (let n of new Set([...E.keys(), ...A.keys()])) !e(n) && y(n) && (t = !0);
         t && this.emitChange();
     }
 }
@@ -256,16 +256,16 @@ let D = new b(r.h, {
     },
     CONVERSATION_FETCH_START: function (e) {
         let { conversationId: t, channelId: n, requestId: i } = e;
-        f.set(t, { requestId: i, channelId: n, guildId: l.A.getChannel(n)?.guild_id ?? null });
+        A.set(t, { requestId: i, channelId: n, guildId: l.A.getChannel(n)?.guild_id ?? null });
     },
     CONVERSATION_FETCH_SUCCESS: function (e) {
         let { rawConversation: t, requestId: n } = e;
-        if (f.get(t.id)?.requestId !== n) return !1;
-        (f.delete(t.id), T(t));
+        if (A.get(t.id)?.requestId !== n) return !1;
+        (A.delete(t.id), T(t));
     },
     CONVERSATION_FETCH_FAILURE: function (e) {
         let { conversationId: t, requestId: n } = e;
-        return f.get(t)?.requestId === n && f.delete(t);
+        return A.get(t)?.requestId === n && A.delete(t);
     },
     CONVERSATION_MESSAGES_FETCH_START: function (e) {
         let { conversationId: t, full: n, requestId: i } = e;
@@ -323,6 +323,6 @@ let D = new b(r.h, {
     RELATIONSHIP_UPDATE: O,
     RELATIONSHIP_REMOVE: O,
     LOGOUT: function () {
-        (E.clear(), A.clear(), f.clear(), h.clear());
+        (E.clear(), f.clear(), A.clear(), h.clear());
     },
 });

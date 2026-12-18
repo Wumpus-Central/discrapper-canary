@@ -1,4 +1,4 @@
-n.d(t, { A: () => f });
+n.d(t, { A: () => A });
 var i = n(855986),
     r = n(73153),
     a = n(994500);
@@ -15,7 +15,7 @@ function E() {
     )),
         null != d && ((c = l.get(d.otherUserId) ?? null), l.set(d.otherUserId, d)));
 }
-class A extends i.Ay.PersistedStore {
+class f extends i.Ay.PersistedStore {
     static displayName = "UserAffinitiesV2Store";
     static persistKey = "UserAffinitiesStoreV2";
     initialize(e) {
@@ -54,7 +54,7 @@ class A extends i.Ay.PersistedStore {
         return (l.get(e)?.vcProbability ?? 0) > 0.5;
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     LOAD_USER_AFFINITIES_V2: function () {
         o = !0;
     },

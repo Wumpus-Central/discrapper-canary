@@ -10,8 +10,8 @@ function c(e) {
         [u, _] = r.useState(!1),
         E = n?.primaryColor ?? t,
         {
-            hasGradient: A,
-            stops: f,
+            hasGradient: f,
+            stops: A,
             gradientId: h,
             animatedGradientId: I,
         } = (0, o.RM)(E, n?.secondaryColor, n?.tertiaryColor);
@@ -28,7 +28,7 @@ function c(e) {
                   _(!1);
               },
               children: [
-                  A &&
+                  f &&
                       (0, i.jsxs)("defs", {
                           children: [
                               (0, i.jsx)("linearGradient", {
@@ -38,7 +38,7 @@ function c(e) {
                                   x2: "100%",
                                   y2: "0%",
                                   spreadMethod: "reflect",
-                                  children: f,
+                                  children: A,
                               }),
                               (0, i.jsxs)("linearGradient", {
                                   id: I,
@@ -48,7 +48,7 @@ function c(e) {
                                   y2: "0%",
                                   spreadMethod: "reflect",
                                   children: [
-                                      f,
+                                      A,
                                       (0, i.jsx)("animate", {
                                           attributeName: "x1",
                                           from: "0%",
@@ -73,13 +73,13 @@ function c(e) {
                           d: "M0 4C0 1.79086 1.79086 0 4 0H16C18.2091 0 20 1.79086 20 4V16C20 18.2091 18.2091 20 16 20H4C1.79086 20 0 18.2091 0 16V4Z",
                       }),
                   (0, i.jsx)("circle", { className: d.tH, cx: "10", cy: "10", r: "6" }),
-                  (0, i.jsx)("circle", { className: d.NA, cx: "10", cy: "10", r: "6", fill: A ? `url(#${h})` : E }),
+                  (0, i.jsx)("circle", { className: d.NA, cx: "10", cy: "10", r: "6", fill: f ? `url(#${h})` : E }),
                   (0, i.jsx)("circle", {
                       className: d.Om,
                       cx: "10",
                       cy: "10",
                       r: "5",
-                      fill: A ? `url(#${c || u ? I : h})` : E,
+                      fill: f ? `url(#${c || u ? I : h})` : E,
                   }),
               ],
           });

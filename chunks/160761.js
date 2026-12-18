@@ -10,8 +10,8 @@ var c = n(898660),
     u = n(199773),
     _ = n(825272),
     E = n(771781),
-    A = n(543862),
-    f = n(68656),
+    f = n(543862),
+    A = n(68656),
     h = n(717494),
     I = n(652215),
     p = n(355097);
@@ -38,7 +38,7 @@ function T(e, t, n) {
                 o = (0, r.yK)([l.A], () => i.map((e) => l.A.getGuildDismissedContentState(e)));
             return { dismissedContents: a, recurringStates: s, guildStates: new Map(i.map((e, t) => [e, o[t]])) };
         })(T),
-        N = (0, f.Sg)(
+        N = (0, A.Sg)(
             T.filter(g).map((e) => {
                 let { content: t } = e;
                 return t;
@@ -52,10 +52,10 @@ function T(e, t, n) {
         D = null != O && (0, _.vv)(O) ? O.scope.guildId : b,
         v = O?.content ?? null,
         P = (function (e, t, n, o) {
-            let { version: c, snowflakeId: _, deduplicateImpressions: f } = o,
+            let { version: c, snowflakeId: _, deduplicateImpressions: A } = o,
                 h = (0, E.Ay)((t) => null != e && t.currentlyShown.has(e)),
                 [m, g] = (0, s.eK)(),
-                T = null != e && (0, A.NZ)(e, m, g),
+                T = null != e && (0, f.NZ)(e, m, g),
                 S = (0, r.bG)([u.A], () => null != e && u.A.hasUserHitDCCap(e, t)),
                 N = i.useRef(t);
             return (
@@ -73,14 +73,14 @@ function T(e, t, n) {
                                     guild_id: t ?? null,
                                     snowflake_id: _ ?? null,
                                 })),
-                            (0, A.Vh)(
+                            (0, f.Vh)(
                                 e,
                                 {
                                     groupName: n,
                                     guildId: N.current,
                                     version: c,
                                     snowflakeId: _,
-                                    deduplicateImpressions: f,
+                                    deduplicateImpressions: A,
                                 },
                                 m,
                                 g,
@@ -92,7 +92,7 @@ function T(e, t, n) {
                             }
                         );
                     }
-                }, [e, n, S, T, c, _, f]),
+                }, [e, n, S, T, c, _, A]),
                 h && null != e ? e : null
             );
         })(v, D, t, { version: R, snowflakeId: y, deduplicateImpressions: n }),

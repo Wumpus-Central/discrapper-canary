@@ -13,8 +13,8 @@ n(544180);
 var u = n(927813),
     _ = n(265704),
     E = n(122760),
-    A = n(506988),
-    f = n(479442),
+    f = n(506988),
+    A = n(479442),
     h = n(881609),
     I = n(710969),
     p = n(577090),
@@ -101,7 +101,7 @@ n.d(
                         () => !i && (!!s.A.isFetchingAdToDeliverByPlacement(t) || (clearTimeout(r), e(), !1)),
                     );
                 });
-            if (t === A.p9.DESKTOP_ACCOUNT_PANEL_AREA && !f.w.getConfig({ location: p.rE.BOUNTY_PREVIEW_LINK }).enabled)
+            if (t === f.p9.DESKTOP_ACCOUNT_PANEL_AREA && !A.w.getConfig({ location: p.rE.BOUNTY_PREVIEW_LINK }).enabled)
                 return null;
             let o = Date.now();
             r.h.dispatch({ type: "QUESTS_FETCH_QUEST_TO_DELIVER_BEGIN", placement: t });

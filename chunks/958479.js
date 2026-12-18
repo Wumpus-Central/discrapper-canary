@@ -24,19 +24,19 @@ var c = l(534514),
     C = l(823016),
     N = l(788593),
     y = l(492280),
-    w = l(866665),
-    S = l(147925),
+    S = l(866665),
+    w = l(147925),
     T = l(265872),
     k = l(307301),
     R = l(761915),
     _ = l(146587),
-    P =
+    L =
         (((n = {}).RIBBON = "ribbon"),
         (n.THUMBS_UP = "thumbsUp"),
         (n.THUMBS_DOWN = "thumbsDown"),
         (n.FRIENDS = "friends"),
         n);
-let L = {
+let P = {
     [R.X.BETTER_THAN_YOU]: { getText: () => _.intl.string(_.t.jbIRBE), iconRole: "ribbon" },
     [R.X.CASUAL]: { getText: () => _.intl.string(_.t.xcFFv6), iconRole: "ribbon" },
     [R.X.INTERMEDIATE]: { getText: () => _.intl.string(_.t["A/mIs/"]), iconRole: "ribbon" },
@@ -85,23 +85,23 @@ var G = l(477782),
     H = l(214947);
 let V = (function (e) {
     let t = {};
-    for (let l of Object.keys(L)) {
-        let n = L[l];
+    for (let l of Object.keys(P)) {
+        let n = P[l];
         null != n && (t[l] = { getText: n.getText, icon: e[n.iconRole] });
     }
     return t;
 })({
-    [P.RIBBON]: F.RibbonIcon,
-    [P.THUMBS_UP]: U.ThumbsUpIcon,
-    [P.THUMBS_DOWN]: X.ThumbsDownIcon,
-    [P.FRIENDS]: H.FriendsIcon,
+    [L.RIBBON]: F.RibbonIcon,
+    [L.THUMBS_UP]: U.ThumbsUpIcon,
+    [L.THUMBS_DOWN]: X.ThumbsDownIcon,
+    [L.FRIENDS]: H.FriendsIcon,
 });
-function z(e) {
+function K(e) {
     let t = V[e];
     return null != t ? t : null;
 }
-var B = l(382701);
-let K = s.memo(function (e) {
+var z = l(382701);
+let B = s.memo(function (e) {
     let { currentTags: t, onTagSelect: l, onNoneSelect: n, onClose: i } = e;
     return (0, a.jsx)(M.W, {
         "data-menu-migrated-auto": !0,
@@ -109,7 +109,7 @@ let K = s.memo(function (e) {
         "aria-label": _.intl.string(_.t.r6EJOu),
         onClose: i,
         onSelect: () => {},
-        className: B.X2,
+        className: z.X2,
         children: Object.entries(O).map((e) => {
             let i,
                 [s, r] = e,
@@ -201,7 +201,7 @@ function W(e) {
         onRequestClose: i,
         renderPopout: (e) => {
             let { closePopout: t } = e;
-            return (0, a.jsx)(K, { currentTags: g, onTagSelect: x, onNoneSelect: f, onClose: t });
+            return (0, a.jsx)(B, { currentTags: g, onTagSelect: x, onNoneSelect: f, onClose: t });
         },
         children: (e) =>
             (0, a.jsx)("div", {
@@ -213,7 +213,7 @@ function W(e) {
                 ),
                 children: (0, a.jsxs)(o.D, {
                     ...e,
-                    className: c ? B._m : B.c9,
+                    className: c ? z._m : z.c9,
                     "aria-label": _.intl.string(_.t.r6EJOu),
                     children: [
                         c && (0, a.jsx)(k.PlusSmallIcon, { size: "xxs", color: "currentColor" }),
@@ -230,12 +230,12 @@ function W(e) {
 var Y = l(789645);
 function q(e) {
     let { tag: t, variant: l = "default", onRemove: n, className: i, ref: s } = e,
-        r = z(t);
+        r = K(t);
     if (null == r) return null;
     let { getText: d, icon: c } = r,
         u = "filled" === l;
     return (0, a.jsxs)("li", {
-        className: i ?? (u ? B.zE : B.Tc),
+        className: i ?? (u ? z.zE : z.Tc),
         ref: s,
         children: [
             (0, a.jsx)(c, { size: "xxs", color: u ? "currentColor" : void 0 }),
@@ -245,12 +245,12 @@ function q(e) {
                 children: d(),
             }),
             null != n &&
-                (0, a.jsx)(w.m, {
+                (0, a.jsx)(S.m, {
                     text: _.intl.string(_.t.Otv9fP),
                     ariaHidden: !0,
                     children: (0, a.jsx)(o.D, {
                         onClick: n,
-                        className: u ? B.to : B.DT,
+                        className: u ? z.to : z.DT,
                         "aria-label": _.intl.formatToPlainString(_.t.GCn1ne, { tag: d() }),
                         children: (0, a.jsx)(Y.XSmallIcon, { size: "xxs", color: "currentColor" }),
                     }),
@@ -263,7 +263,7 @@ var J = l(229231),
 function $(e) {
     let { tags: t, allowEditing: l, widgetType: n, gameId: i, className: r, disableInteraction: c = !1 } = e,
         o = l && !c,
-        u = t?.filter((e) => null != z(e)) ?? [],
+        u = t?.filter((e) => null != K(e)) ?? [],
         m = u.length > 0,
         g = o && (0, J.mS)(n) && u.length < 20,
         { trackUserProfileAction: x, trackUserProfileEditAction: f } = (0, b.NJ)(),
@@ -280,7 +280,7 @@ function $(e) {
             },
             [n, i, f],
         ),
-        w = (0, s.useCallback)(() => {
+        S = (0, s.useCallback)(() => {
             f({ action: "PRESS_ADD_TAG", widgetEdited: n });
         }, [f, n]);
     if (
@@ -297,7 +297,7 @@ function $(e) {
         !m && !g)
     )
         return null;
-    let S = A ? u : u.slice(0, u.length - j);
+    let w = A ? u : u.slice(0, u.length - j);
     return (0, a.jsxs)("div", {
         className: d()(Q.I4, r),
         children: [
@@ -307,7 +307,7 @@ function $(e) {
                         (0, a.jsx)("ul", {
                             className: Q.Tw,
                             "aria-label": _.intl.string(_.t.EfjTi4),
-                            children: S.map((e) =>
+                            children: w.map((e) =>
                                 (0, a.jsx)(
                                     q,
                                     {
@@ -341,7 +341,7 @@ function $(e) {
                             }),
                     ],
                 }),
-            g && (0, a.jsx)(W, { tags: t, onTagsChange: y, onOpen: w, ref: p }),
+            g && (0, a.jsx)(W, { tags: t, onTagsChange: y, onOpen: S, ref: p }),
         ],
     });
 }
@@ -350,7 +350,7 @@ function Z(e) {
     return (0, a.jsx)(m.E, { variant: "footnote/medium", color: "none", children: `+${t}` });
 }
 function ee() {
-    return (0, a.jsx)(S.A, { direction: S.A.Directions.LEFT, width: 12, height: 12, className: Q.OW });
+    return (0, a.jsx)(w.A, { direction: w.A.Directions.LEFT, width: 12, height: 12, className: Q.OW });
 }
 function et(e) {
     let {
@@ -369,7 +369,7 @@ function et(e) {
               ref: r,
               children: (0, a.jsx)(Z, { numberOfOverflowingTags: l }),
           })
-        : (0, a.jsx)(w.m, {
+        : (0, a.jsx)(S.m, {
               text: c,
               ariaHidden: t,
               children: (0, a.jsx)(o.D, {
@@ -525,21 +525,21 @@ function eg(e) {
         } = e,
         h = s.useRef(null),
         { gameId: I, comment: p, tags: E } = i,
-        { coverImageUrl: b, iconImageUrl: w, gameName: S, isLoading: T } = (0, j.A)(I),
+        { coverImageUrl: b, iconImageUrl: S, gameName: w, isLoading: T } = (0, j.A)(I),
         k = { variant: "heading-xs/medium", color: "text-default" },
         R = o && !u,
         _ = 1 === (0, v.cv)(r),
-        P = R && (0, J.y9)(r),
-        L = R && !_,
+        L = R && (0, J.y9)(r),
+        P = R && !_,
         { registerDragHandleRef: D } = (0, C.r)();
     if (T) return (0, a.jsx)(y.E, {});
     function O() {
         return (0, a.jsx)(N.A, {
             coverRef: x,
-            className: (null == b && null == w) || u ? void 0 : ea.iL,
+            className: (null == b && null == S) || u ? void 0 : ea.iL,
             imageSrc: b,
-            iconSrc: w,
-            gameName: S,
+            iconSrc: S,
+            gameName: w,
             gameId: I,
             userId: t.id,
             disableInteraction: u,
@@ -551,7 +551,7 @@ function eg(e) {
             ref: h,
             className: d()(es.Nr, f),
             children: [
-                L
+                P
                     ? (0, a.jsxs)("div", {
                           className: es.An,
                           children: [O(), (0, a.jsx)(A.jV, { buttonRef: D(i.gameId), className: es.BU })],
@@ -561,9 +561,9 @@ function eg(e) {
                     className: es.zH,
                     children: [
                         u
-                            ? (0, a.jsx)(c.D, { ...k, children: S })
-                            : (0, a.jsx)(ed, { gameId: I, userId: t.id, gameName: S, ...k }),
-                        P
+                            ? (0, a.jsx)(c.D, { ...k, children: w })
+                            : (0, a.jsx)(ed, { gameId: I, userId: t.id, gameName: w, ...k }),
+                        L
                             ? (0, a.jsx)(em, { text: p, user: t, guildId: l, channelId: n, widgetType: r, gameId: I })
                             : (0, a.jsx)(eu, { text: p, user: t, guildId: l, channelId: n }),
                         (0, a.jsx)($, {
@@ -580,7 +580,7 @@ function eg(e) {
             ],
         });
     }
-    return L
+    return P
         ? (0, a.jsx)(er, {
               index: m ?? 0,
               widgetType: r,

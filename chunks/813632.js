@@ -9,14 +9,14 @@ var i = n(205693),
     u = n(734057),
     _ = n(495867),
     E = n(304910),
-    A = n(796169),
-    f = n(1087),
+    f = n(796169),
+    A = n(1087),
     h = n(652215),
     I = n(696016);
 let p = {};
 function m(e) {
     let { socket: t } = e;
-    return (0, A.by)(t);
+    return (0, f.by)(t);
 }
 function g(e) {
     return e + (0, o.p)();
@@ -107,10 +107,10 @@ function y(e) {
 function L(e) {
     let t,
         { clip: n } = e;
-    if ((0, f.w4)(n)) {
+    if ((0, A.w4)(n)) {
         S();
         try {
-            t = (0, f.EV)(n);
+            t = (0, A.EV)(n);
         } catch {
             return;
         }

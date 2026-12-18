@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(869146),
     _ = n(272812),
     E = n(461782),
-    A = n(334463),
-    f = n(343030),
+    f = n(334463),
+    A = n(343030),
     h = n(91242),
     I = n(11411),
     p = n(113192),
@@ -28,11 +28,11 @@ function O() {
     let e = (0, s.bG)([h.A], () => (0, m.ny)(h.A.getMainFrame())),
         t = (0, d.h)(e?.applicationId),
         n = (0, s.bG)([u.A], () => u.A.getWindowOpen(g.MLl.ACTIVITY_POPOUT)),
-        r = (0, s.bG)([A.A], () => A.A.isFrameHidden());
+        r = (0, s.bG)([f.A], () => f.A.isFrameHidden());
     if (null == e || null == t || n) return null;
     let { layoutMode: l } = e.data,
         o = l === m.y0.PIP && !r,
-        O = o && null != A.A.pipVideoWindow && null != A.A.pipFrameWindow;
+        O = o && null != f.A.pipVideoWindow && null != f.A.pipFrameWindow;
     return (0, i.jsx)(E.Ay, {
         timeout: 2e3,
         children: (t) => {
@@ -44,7 +44,7 @@ function O() {
                     o ? (0, i.jsx)(C, { onActive: s, onForceIdle: l }) : null,
                     (0, i.jsx)(I.A, {
                         frameId: e.id,
-                        level: f.A.AboveAppContent,
+                        level: A.A.AboveAppContent,
                         className: a()(T.pU, { [T.p0]: o }),
                         overlay: o
                             ? (0, i.jsx)("div", {

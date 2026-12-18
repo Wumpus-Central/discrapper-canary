@@ -13,8 +13,8 @@ n.d(
         Ay: function (e, t) {
             let n = e[1],
                 u = e[2],
-                { guildId: _, channelId: E, messageId: A } = t,
-                f = (function (e, t, n, a, o) {
+                { guildId: _, channelId: E, messageId: f } = t,
+                A = (function (e, t, n, a, o) {
                     if (!(0, s.K)({ location: "getSoundmojiASTFromString" })) return;
                     let u = i.A.getSoundById(a),
                         _ = (0, d.A)(u, e, t);
@@ -27,9 +27,9 @@ n.d(
                         return e;
                     }
                     if (_ && null != u) return u;
-                })(_, E, A, u, t.soundboardSounds);
-            if (null == f) return { type: "text", content: (0, o.A)(n, u) };
-            let h = f?.name ?? u;
+                })(_, E, f, u, t.soundboardSounds);
+            if (null == A) return { type: "text", content: (0, o.A)(n, u) };
+            let h = A?.name ?? u;
             return {
                 type: "soundboard",
                 soundId: u,
@@ -37,9 +37,9 @@ n.d(
                 messageId: t.messageId,
                 channelId: t.channelId,
                 content: h,
-                emojiId: f?.emojiId,
-                emojiName: f?.emojiName,
-                emojiSrc: f?.emojiId != null ? (0, a._O)({ id: f?.emojiId, animated: !1, size: 16 }) : void 0,
+                emojiId: A?.emojiId,
+                emojiName: A?.emojiName,
+                emojiSrc: A?.emojiId != null ? (0, a._O)({ id: A?.emojiId, animated: !1, size: 16 }) : void 0,
             };
         },
         ds: /^<sound:(\d+):(\d+)>/,

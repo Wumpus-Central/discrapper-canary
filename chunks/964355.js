@@ -19,13 +19,13 @@ n.d(
                     minValue: u = 0,
                     maxValue: _ = 100,
                     tabIndex: E,
-                    onChange: A,
-                    onInteraction: f,
+                    onChange: f,
+                    onInteraction: A,
                     renderValue: h = c,
                     "aria-label": I,
                 } = n,
                 p = r.useRef(null),
-                m = r.useMemo(() => s().debounce(() => f?.(o.Q.SLIDER), 100), [f]);
+                m = r.useMemo(() => s().debounce(() => A?.(o.Q.SLIDER), 100), [A]);
             return (
                 r.useImperativeHandle(
                     t,
@@ -40,9 +40,9 @@ n.d(
                         minValue: u,
                         maxValue: _,
                         tabIndex: E,
-                        onChange: A,
+                        onChange: f,
                         onChangeEnd: function (e) {
-                            (A(e), m());
+                            (f(e), m());
                         },
                         formatValue: h,
                         passThroughVerticalArrowKeys: !0,

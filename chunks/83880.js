@@ -53,8 +53,8 @@ class E extends u.A {
             null != e.showExtrasHintTimestamp && (this.showExtrasHintTimestamp = e.showExtrasHintTimestamp));
     }
 }
-var A = n(5463),
-    f = n(881957),
+var f = n(5463),
+    A = n(881957),
     h = n(652215),
     I = n(644434);
 let p = "migrated",
@@ -63,7 +63,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !0,
             dragAnywhere: !1,
-            layoutPolicy: f.X.OPTIONAL,
+            layoutPolicy: A.X.OPTIONAL,
             defaultSettings: {
                 anchor: { left: 0.175, top: 0.05, bottom: void 0, right: void 0 },
                 size: { width: "auto", height: 0.65 },
@@ -76,7 +76,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !1,
-            layoutPolicy: f.X.OPTIONAL,
+            layoutPolicy: A.X.OPTIONAL,
             defaultSettings: {
                 anchor: { left: 0.26, top: 0.05, bottom: void 0, right: void 0 },
                 size: { width: 0.565, height: 0.65 },
@@ -89,7 +89,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: 0.011, top: 0.011, bottom: void 0, right: void 0 },
                 size: { width: "auto", height: "auto" },
@@ -102,7 +102,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !1,
-            layoutPolicy: f.X.OPTIONAL_DEFAULT,
+            layoutPolicy: A.X.OPTIONAL_DEFAULT,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.05, bottom: void 0, right: 0.25 },
                 size: { width: 0.6, height: 0.45 },
@@ -115,7 +115,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: 0.01, top: 0.35, bottom: void 0, right: void 0 },
                 size: { width: "auto", height: "auto" },
@@ -128,7 +128,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !0,
-            layoutPolicy: f.X.OPTIONAL_DEFAULT,
+            layoutPolicy: A.X.OPTIONAL_DEFAULT,
             defaultSettings: {
                 anchor: { left: 0.01, top: void 0, bottom: 0.02, right: void 0 },
                 size: { fixed: !0, width: 408, height: 128 },
@@ -141,7 +141,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !0,
-            layoutPolicy: f.X.OPTIONAL_DEFAULT,
+            layoutPolicy: A.X.OPTIONAL_DEFAULT,
             defaultSettings: {
                 anchor: { left: void 0, top: void 0, bottom: 0.02, right: 0.01 },
                 size: { fixed: !0, width: 256, height: 144 },
@@ -154,7 +154,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: 0.34, top: 0.02, bottom: void 0, right: void 0 },
                 size: { width: "auto", height: "auto" },
@@ -167,7 +167,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: 0.01, top: 0.02, bottom: void 0, right: void 0 },
                 size: { height: "auto", width: "auto" },
@@ -180,7 +180,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.35, bottom: void 0, right: 0.01 },
                 size: { height: "auto", width: "auto" },
@@ -193,7 +193,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !1,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.14, bottom: void 0, right: 0.26 },
                 size: { fixed: !0, height: 372, width: 500 },
@@ -207,7 +207,7 @@ let p = "migrated",
             resizeY: !0,
             dragAnywhere: !0,
             constrainAutoSizeToExplicitResizeEvents: !0,
-            layoutPolicy: f.X.REQUIRED,
+            layoutPolicy: A.X.REQUIRED,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.14, bottom: 0.3, right: 0.01 },
                 size: { fixed: !0, height: "auto", width: 350 },
@@ -220,7 +220,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !0,
-            layoutPolicy: f.X.DEBUG,
+            layoutPolicy: A.X.DEBUG,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.35, bottom: void 0, right: 0.35 },
                 size: { height: "auto", width: "auto" },
@@ -233,7 +233,7 @@ let p = "migrated",
             resizeX: !1,
             resizeY: !1,
             dragAnywhere: !0,
-            layoutPolicy: f.X.DEBUG,
+            layoutPolicy: A.X.DEBUG,
             defaultSettings: {
                 anchor: { left: void 0, top: 0.1, bottom: void 0, right: 0.1 },
                 size: { height: "auto", width: "auto" },
@@ -246,7 +246,7 @@ let p = "migrated",
             resizeX: !0,
             resizeY: !0,
             dragAnywhere: !1,
-            layoutPolicy: f.X.OPTIONAL,
+            layoutPolicy: A.X.OPTIONAL,
             defaultSettings: {
                 anchor: { left: 0.35, top: 0.2, bottom: void 0, right: void 0 },
                 size: { fixed: !0, width: 400 + I.GY.width, height: 300 + I.GY.height },
@@ -375,7 +375,7 @@ class S extends o.Ay.PersistedStore {
         let a = !1,
             o = [];
         (s().forEach(m, (e, t) => {
-            e.layoutPolicy === f.X.REQUIRED && o.push(t);
+            e.layoutPolicy === A.X.REQUIRED && o.push(t);
         }),
             s().forEach(i, (e, t) => {
                 let n = this.getWidgetsForLayout(t),
@@ -441,7 +441,7 @@ class S extends o.Ay.PersistedStore {
                     e.pinned || n.push(e.type);
                     return;
                 }
-                t.layoutPolicy === f.X.REQUIRED || e.pinned || n.push(e.type);
+                t.layoutPolicy === A.X.REQUIRED || e.pinned || n.push(e.type);
             }),
             n
         );
@@ -471,8 +471,8 @@ class S extends o.Ay.PersistedStore {
         return (
             s().forEach(this.getRegisteredWidgets(), (i, r) => {
                 switch (i.layoutPolicy) {
-                    case f.X.REQUIRED:
-                    case f.X.OPTIONAL_DEFAULT:
+                    case A.X.REQUIRED:
+                    case A.X.OPTIONAL_DEFAULT:
                         if ((i.version ?? 0) === t) {
                             let t = T(r);
                             if (null == t) return;
@@ -503,8 +503,8 @@ let N = new S(c.h, {
             ("" === a.id && (a.id = (0, l.A)()),
                 null != n &&
                     ((a.pinned = n.pinned),
-                    -1 !== n.anchor.left && (a.anchor = (0, A.NO)(n.anchor, s)),
-                    -1 !== n.size.width && (a.size = (0, A.R9)(n.size, s))),
+                    -1 !== n.anchor.left && (a.anchor = (0, f.NO)(n.anchor, s)),
+                    -1 !== n.size.width && (a.size = (0, f.R9)(n.size, s))),
                 (r = { ...r, [a.id]: new E(a) }),
                 o.push(a.id));
         }),

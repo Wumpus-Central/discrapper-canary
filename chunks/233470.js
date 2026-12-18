@@ -1,9 +1,9 @@
 (n.d(t, {
     Ni: () => F,
-    A5: () => ef,
+    A5: () => eA,
     rj: () => eb,
     gA: () => eE,
-    iR: () => eA,
+    iR: () => ef,
     gg: () => W,
     xx: () => eN,
     K: () => eC,
@@ -45,8 +45,8 @@ var i = n(158390),
     u = n(803306),
     _ = n(730602),
     E = n(382483),
-    A = n(385113),
-    f = n(627363),
+    f = n(385113),
+    A = n(627363),
     h = n(201718),
     I = n(71393),
     p = n(217366),
@@ -304,12 +304,12 @@ async function eE(e) {
     let { ws_ticket: t, remix_preview: n, ...i } = await eh(e);
     return (c.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: i }), i.id);
 }
-async function eA(e) {
+async function ef(e) {
     let t = await eh(e),
         { ws_ticket: n, remix_preview: i, remix_accepted: r, ...a } = t;
     return (c.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: a }), t);
 }
-function ef(e, t) {
+function eA(e, t) {
     (c.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: t.application, isHydrated: !0 }),
         null != t.proxy_ticket && (0, _.WL)(t.proxy_ticket, t.application.id, "0", r.U.APP_CHANNEL),
         k(e, {
@@ -341,11 +341,11 @@ async function eh(e) {
     }
 }
 async function eI(e) {
-    let { bot: t } = await (0, f.TA)(e);
+    let { bot: t } = await (0, A.TA)(e);
     null != t && c.h.dispatch({ type: "USER_UPDATE", user: t });
 }
 async function ep(e) {
-    if (null == A.A.getConfig(e)) return;
+    if (null == f.A.getConfig(e)) return;
     let t = m.default.getCurrentUser()?.id;
     await Promise.allSettled([
         (0, E.un)(e, { force: !0 }),

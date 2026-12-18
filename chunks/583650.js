@@ -16,13 +16,13 @@ n.d(
                     placeholder: u = l.intl.string(l.t["5h0QOP"]),
                     "aria-label": _,
                     onInteraction: E,
-                    onKeyDown: A,
+                    onKeyDown: f,
                 } = n,
-                f = r.useRef(null);
+                A = r.useRef(null);
             return (
                 r.useImperativeHandle(
                     t,
-                    () => ({ focus: () => f.current?.focus(), blur: () => f.current?.blur(), activate: () => !1 }),
+                    () => ({ focus: () => A.current?.focus(), blur: () => A.current?.blur(), activate: () => !1 }),
                     [],
                 ),
                 (0, i.jsx)(a.I, {
@@ -34,12 +34,12 @@ n.d(
                     onClear: function () {
                         (d(""), E?.(s.Q.SEARCH));
                     },
-                    onKeyDown: A,
+                    onKeyDown: f,
                     query: o,
                     placeholder: u,
                     autoFocus: !1,
                     "aria-label": _,
-                    ref: f,
+                    ref: A,
                     focusProps: { offset: { top: 2, bottom: 2, left: 4, right: 4 } },
                 })
             );

@@ -23,7 +23,7 @@ var i,
         (r.SYSIMG_UNKNOWN = "sysimg_unknown"),
         r),
     E = (((a = {})[(a.IS_ANIMATED = 1)] = "IS_ANIMATED"), a);
-function A(e) {
+function f(e) {
     let t = 0;
     (0, s.Lt)(e.flags ?? 0, c.sbO.CONTAINS_EXPLICIT_MEDIA) && (t |= 1);
     let n = 0;
@@ -59,7 +59,7 @@ n.d(
         IS: u,
         Rr: function (e, t) {
             return {
-                ...A(e),
+                ...f(e),
                 type: (0, o.u)(e.filename) ? "IMAGE" : (0, o.AE)(e.filename) ? "VIDEO" : "INVALID",
                 alt: e.description,
                 sourceMetadata: {
@@ -94,7 +94,7 @@ n.d(
                 attachmentId: e.attachment_id,
             };
         },
-        aG: A,
+        aG: f,
         ad: _,
         e5: E,
         fj: function (e) {

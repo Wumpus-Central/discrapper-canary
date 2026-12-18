@@ -10,11 +10,11 @@ var i = n(435558),
     u = n(617617),
     _ = n(153488),
     E = n(994500);
-function A(e) {
+function f(e) {
     return { enabled: !0 };
 }
-var f = n(536637),
-    h = n.n(f);
+var A = n(536637),
+    h = n.n(A);
 function I(e, t, n) {
     let i = {};
     for (let r in e) {
@@ -87,7 +87,7 @@ function v() {
         }
     }
     if (0 === S.length) return;
-    let { enabled: e } = A({ location: "PremiumGiftingIntentStore updateFriendAnniversaries" });
+    let { enabled: e } = f({ location: "PremiumGiftingIntentStore updateFriendAnniversaries" });
     e ? (S.sort((e, t) => d.A.compareByDmProbability(e, t)), D()) : P();
 }
 function P() {
@@ -98,7 +98,7 @@ function M(e) {
 }
 function U(e) {
     P();
-    let { enabled: t } = A({ location: "PremiumGiftingIntentStore generateFriendAnniversaries" });
+    let { enabled: t } = f({ location: "PremiumGiftingIntentStore generateFriendAnniversaries" });
     if (!t || !c.oz.getSetting()) return;
     R = e;
     let n = E.A.getFriendIDs().filter((e) => !E.A.isIgnored(e)),

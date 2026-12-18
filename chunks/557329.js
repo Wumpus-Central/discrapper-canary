@@ -122,8 +122,8 @@ n.d(
                 }
                 if (null == s) continue;
                 c += u * s.mag;
-                let { tStart: E, tEnd: A, peakT: f, peakV: h } = s.window;
-                r.push({ emotion: e, peakT: f, peakV: h, sustain: A - E + 1, tStart: E, tEnd: A });
+                let { tStart: E, tEnd: f, peakT: A, peakV: h } = s.window;
+                r.push({ emotion: e, peakT: A, peakV: h, sustain: f - E + 1, tStart: E, tEnd: f });
             }
             return { mainEventScore: c, anchors: l(a, i.eventChainGapChunks), events: r };
         },

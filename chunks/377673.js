@@ -10,7 +10,7 @@ var i = n(582128),
     u = n(601255),
     _ = n(476324);
 let E = function (e) {
-    let { user: t, guildId: n, size: E, avatarDecorationOverride: A, onlyAnimateOnHoverOrFocus: f = !1 } = e,
+    let { user: t, guildId: n, size: E, avatarDecorationOverride: f, onlyAnimateOnHoverOrFocus: A = !1 } = e,
         [h, I] = i.useState(!1),
         { canAnimate: p } = ((e, t) => {
             let n = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
@@ -35,7 +35,7 @@ let E = function (e) {
                 ),
                 { canAnimate: s }
             );
-        })(h, f),
+        })(h, A),
         m = (0, r.bG)([s.Ay], () => (null != n && null != t ? s.Ay.getMember(n, t.id) : null)),
         g = (0, u.A)((0, a.lw)({ userValue: t?.avatarDecoration, guildValue: m?.avatarDecoration, guildId: n })),
         T = (0, c.VU)(),
@@ -43,8 +43,8 @@ let E = function (e) {
             () =>
                 null != T && "" !== T
                     ? T
-                    : (0, l.F_)({ avatarDecoration: void 0 !== A ? A : g, canAnimate: p, size: E }),
-            [T, A, g, p, E],
+                    : (0, l.F_)({ avatarDecoration: void 0 !== f ? f : g, canAnimate: p, size: E }),
+            [T, f, g, p, E],
         );
     return {
         avatarPlaceholderSrc: _,

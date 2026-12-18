@@ -10,11 +10,11 @@ var i = n(477900),
     u = n(584648),
     _ = n(518898),
     E = n(751591),
-    A = n(6095);
-function f(e, t, n) {
+    f = n(6095);
+function A(e, t, n) {
     return function (a) {
         let {
-                children: f,
+                children: A,
                 className: h,
                 dir: I = "ltr",
                 orientation: p = "vertical",
@@ -37,7 +37,7 @@ function f(e, t, n) {
             [b, D, p, v],
         );
         let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: b }),
-            M = !1 === S || "vertical" !== p ? void 0 : "stable" === S ? A.x2 : A.GV;
+            M = !1 === S || "vertical" !== p ? void 0 : "stable" === S ? f.x2 : f.GV;
         return O
             ? (0, i.jsx)(l.B, {
                   gap: C,
@@ -46,7 +46,7 @@ function f(e, t, n) {
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
                   ...L,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [A, P] }),
               })
             : (0, i.jsx)("div", {
                   ref: b,
@@ -54,10 +54,10 @@ function f(e, t, n) {
                   style: (0, E.Ay)(N, p, m),
                   dir: I,
                   ...L,
-                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [f, P] }),
+                  children: (0, i.jsxs)(o.t, { disableFocusRingScope: R, containerRef: b, children: [A, P] }),
               });
     };
 }
-let h = f(A.dv, A.Rv, A.D8),
-    I = f(A.yL, A.Rv, A.D8),
-    p = f(A.qZ, A.Rv, A.D8);
+let h = A(f.dv, f.Rv, f.D8),
+    I = A(f.yL, f.Rv, f.D8),
+    p = A(f.qZ, f.Rv, f.D8);

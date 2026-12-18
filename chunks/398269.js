@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(863005),
     _ = n(152007),
     E = n(607508),
-    A = n(95701),
-    f = n(383233),
+    f = n(95701),
+    A = n(383233),
     h = n(734057),
     I = n(808728),
     p = n(596344),
@@ -162,7 +162,7 @@ function q() {
                 S.Ay.resolveUnreadSetting(e) === M.e.ONLY_MENTIONS
             )
                 return !1;
-            if ((0, A.fT)(e.type)) {
+            if ((0, f.fT)(e.type)) {
                 let t = (0, E.l)(e);
                 if (t === U.CP.NO_MESSAGES || t === U.CP.ONLY_MENTIONS) return !1;
                 let n = _.A.flags(e.id);
@@ -379,7 +379,7 @@ let ei = new en(s.h, {
         let i = G.includes(t);
         if ((0, l.UK)(t)) return !1;
         let r = (function (e) {
-                if (e instanceof f.Ay) return e;
+                if (e instanceof A.Ay) return e;
                 let t = p.A.getMessage(e.channel_id, e.id);
                 return null != t ? t : (0, c.rh)(e);
             })(n),

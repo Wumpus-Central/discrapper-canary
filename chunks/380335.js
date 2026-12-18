@@ -35,11 +35,11 @@ function E(e) {
     let { channels: t } = e;
     for (let e of t) d(e);
 }
-function A(e) {
+function f(e) {
     let { channel: t } = e;
     return !!a.has(t.id) && (a.delete(t.id), !0);
 }
-function f(e) {
+function A(e) {
     let { messageRequestChannelIds: t } = e;
     t.forEach((e) => a.add(e));
 }
@@ -51,10 +51,10 @@ class h extends r.A {
             CONNECTION_OPEN: c,
             CONNECTION_OPEN_SUPPLEMENTAL: c,
             CACHE_LOADED_LAZY: () => this.loadCache(),
-            OVERLAY_INITIALIZE: f,
+            OVERLAY_INITIALIZE: A,
             CHANNEL_CREATE: _,
             CHANNEL_UPDATES: E,
-            CHANNEL_DELETE: A,
+            CHANNEL_DELETE: f,
             MESSAGE_REQUEST_ACCEPT_OPTIMISTIC: u,
         });
     }

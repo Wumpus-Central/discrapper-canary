@@ -9,8 +9,8 @@ var i = n(611599),
     u = n(24898),
     _ = n(86596),
     E = n(287809),
-    A = n(927813),
-    f = n(258585),
+    f = n(927813),
+    A = n(258585),
     h = n(652896),
     I = n(476697),
     p = n(753070);
@@ -30,8 +30,8 @@ class T extends s.A {
         if (d.A.getStreamerActiveStreamMetadata()?.id != null)
             return void m.info("Skipping auto quality checker for game stream.");
         let s = l.A.getAccumulatedPerformanceStats(t.getMediaEngineConnectionId(), e.ownerId, "long"),
-            f = (t.analyticsContext.getDuration() ?? 30) >= 30 * A.A.Millis.SECOND ? 30 : 15;
-        if (null == s || s.numDatapoints < f) return;
+            A = (t.analyticsContext.getDuration() ?? 30) >= 30 * f.A.Millis.SECOND ? 30 : 15;
+        if (null == s || s.numDatapoints < A) return;
         let T = E.default.getCurrentUser(),
             S = c.A.getGuild(e.guildId),
             [N, C] = (0, I.Ay)(p.jQ.PRESET_DOCUMENTS, T, S?.premiumTier) ?? [p.on.RESOLUTION_SOURCE, p.kn.FPS_5],
@@ -67,7 +67,7 @@ class T extends s.A {
         }
     }
     handlePostConnectionOpen() {
-        (0, f.pn)();
+        (0, A.pn)();
     }
 }
 let S = new T();

@@ -18,17 +18,17 @@ n.d(
             if (null == _ || (0, u.x1)((0, c.Rc)(_))) return;
             let E = l.Ay.getIntegrationStatus(e) ?? s.A.getIntegrationStatus(e);
             if (!t && (E?.preview_ready !== !0 || !0 !== E.has_activity)) return;
-            let A = o.A.getPublishStatus(e),
-                f = A?.views?.views ?? [],
+            let f = o.A.getPublishStatus(e),
+                A = f?.views?.views ?? [],
                 {
                     frameSurface: h,
                     view: I,
                     appChannel: p,
                 } = (0, d.hv)(
                     a.A.getProjectView(e).previewSelection,
-                    (0, d.ku)(n?.preview_supported_surfaces, f),
-                    A?.previewAppChannels ?? E?.preview_app_channels ?? [],
-                    f,
+                    (0, d.ku)(n?.preview_supported_surfaces, A),
+                    f?.previewAppChannels ?? E?.preview_app_channels ?? [],
+                    A,
                 ),
                 m = (0, c.Op)((0, c.jS)(n), h, I?.id ?? p);
             (0, r.a)(i.cu.CONJURE_PREVIEW_PREFETCH, _, m);

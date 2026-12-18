@@ -1,4 +1,4 @@
-n.d(t, { s: () => A });
+n.d(t, { s: () => f });
 var i = n(477900),
     r = n(582128);
 let a =
@@ -43,15 +43,15 @@ let c = {
             return ((0, d.Of)("posy", i, t?.posy, n?.posy, r), (0, d.Of)("posx", i, t?.posx, n?.posx, r), null);
         },
     };
-function A(e) {
-    let { artboard: t = "HoverDarkmode", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...A } = e,
-        { status: f, buffer: h } = (0, o.CE)(a),
+function f(e) {
+    let { artboard: t = "HoverDarkmode", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...f } = e,
+        { status: A, buffer: h } = (0, o.CE)(a),
         I = (0, o.m2)(a),
         p = r.useCallback(() => {
             let e = E[t];
             return null == e ? null : (0, i.jsx)(e, { dataBinding: l, onDataBindingChange: d });
         }, [t, l, d]);
-    return f === o.BW.Loading
+    return A === o.BW.Loading
         ? null
         : (0, i.jsx)(s.w, {
               ...(I ? { key: "override" } : {}),
@@ -62,7 +62,7 @@ function A(e) {
               artboardViewModelInstances: u,
               artboardStateMachines: _,
               renderDataBinding: p,
-              ...A,
+              ...f,
           });
 }
-A.riveSrc = a;
+f.riveSrc = a;

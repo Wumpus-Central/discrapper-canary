@@ -11,8 +11,8 @@ var d = n(47167),
     u = n(734057),
     _ = n(71393),
     E = n(994500),
-    A = n(967198),
-    f = n(287809),
+    f = n(967198),
+    A = n(287809),
     h = n(486020),
     I = n(710969),
     p = n(823784),
@@ -99,7 +99,7 @@ function R(e) {
                     i = (0, c.pc)(),
                     r = (0, c.Ld)();
                 if (!n?.is_campaign_ias_enabled || !t || void 0 === i || void 0 === r) return null;
-                let a = A.A.getGuildId(),
+                let a = f.A.getGuildId(),
                     s = null != a ? _.A.getGuild(a) : null,
                     l = {
                         guilds: (function () {
@@ -132,7 +132,7 @@ function R(e) {
                                       .map((e) => {
                                           let t = u.A.getChannel(e);
                                           if (void 0 === t) return null;
-                                          let n = { id: t.id, name: (0, d.m1)(t, f.default, E.A) };
+                                          let n = { id: t.id, name: (0, d.m1)(t, A.default, E.A) };
                                           return (t.topic.length > 0 && (n.channel_topic = t.topic), n);
                                       })
                                       .filter((e) => null !== e),

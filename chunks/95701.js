@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(665260),
     _ = n(933681),
     E = n(233993),
-    A = n(446600),
-    f = n(403362),
+    f = n(446600),
+    A = n(403362),
     h = n(661191),
     I = n(652215),
     p = n(746080);
@@ -356,7 +356,7 @@ class ec extends el {
         return null != t ? new this.constructor(t) : this;
     }
     computeLurkerPermissionsAllowList() {
-        if (this.isGuildStageVoice() && A.A.isPublic(this.id)) return E.Uu;
+        if (this.isGuildStageVoice() && f.A.isPublic(this.id)) return E.Uu;
     }
     isNSFW() {
         return !!this.nsfw || (!this.isThread() && I.kvI.GUILD_TEXTUAL.has(this.type) && F.test(this.name));
@@ -751,8 +751,8 @@ class eE extends ec {
         });
     }
 }
-class eA extends eE {}
-class ef extends ec {
+class ef extends eE {}
+class eA extends ec {
     constructor(e) {
         (super(e),
             (this.availableTags = e.availableTags ?? []),
@@ -813,7 +813,7 @@ class ef extends ec {
             type: null != e.type ? e.type : I.rbe.GUILD_TEXT,
             version: e.version,
         };
-        return (0, _.pp)(n, ef);
+        return (0, _.pp)(n, eA);
     }
 }
 class eh {
@@ -988,15 +988,15 @@ let eT = {
         [I.rbe.PRIVATE_THREAD]: eg.fromServer,
         [I.rbe.MEDIA_THREAD]: eg.fromServer,
         [I.rbe.GUILD_DIRECTORY]: eE.fromServer,
-        [I.rbe.GUILD_FORUM]: ef.fromServer,
-        [I.rbe.GUILD_MEDIA]: ef.fromServer,
+        [I.rbe.GUILD_FORUM]: eA.fromServer,
+        [I.rbe.GUILD_MEDIA]: eA.fromServer,
         [I.rbe.GUILD_SPACE]: eE.fromServer,
         [I.rbe.GUILD_APP]: eE.fromServer,
     },
     eS = {
         [I.rbe.DM]: class extends em {},
         [I.rbe.GROUP_DM]: class extends em {},
-        [I.rbe.GUILD_TEXT]: eA,
+        [I.rbe.GUILD_TEXT]: ef,
         [I.rbe.GUILD_VOICE]: class extends e_ {},
         [I.rbe.GUILD_STAGE_VOICE]: class extends e_ {},
         [I.rbe.GUILD_CATEGORY]: class extends eE {},
@@ -1007,8 +1007,8 @@ let eT = {
         [I.rbe.PRIVATE_THREAD]: eg,
         [I.rbe.MEDIA_THREAD]: eg,
         [I.rbe.GUILD_DIRECTORY]: class extends eE {},
-        [I.rbe.GUILD_FORUM]: ef,
-        [I.rbe.GUILD_MEDIA]: ef,
+        [I.rbe.GUILD_FORUM]: eA,
+        [I.rbe.GUILD_MEDIA]: eA,
         [I.rbe.GUILD_SPACE]: class extends eE {},
         [I.rbe.GUILD_APP]: class extends eE {},
     };
@@ -1048,7 +1048,7 @@ n.d(
         XD: N,
         YB: ec,
         ZV: function (e) {
-            return (0, f.Eo)(e, Q);
+            return (0, A.Eo)(e, Q);
         },
         Z_: function (e) {
             return V.has(e);
@@ -1068,14 +1068,14 @@ n.d(
         ke: function (e) {
             return T.has(e);
         },
-        nA: eA,
+        nA: ef,
         nO: function (e) {
             return !Z.has(e);
         },
         nb: $,
         oH: S,
         oI: function (e) {
-            return (0, f.Eo)(e, J);
+            return (0, A.Eo)(e, J);
         },
         oh: eN,
         p6: X,

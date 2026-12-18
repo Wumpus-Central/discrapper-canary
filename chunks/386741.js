@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(209932),
     _ = n(46653),
     E = n(24898),
-    A = n(661191),
-    f = n(594061),
+    f = n(661191),
+    A = n(594061),
     h = n(125325),
     I = n(386723),
     p = n(731854);
@@ -18,7 +18,7 @@ let m = (e) => `AudioContextSettingsMigrated:${e}`,
     g = (e) => (e === p.x.STREAM ? a.i.STREAM : a.i.USER);
 function T() {
     l.w.get(m(_.default.getId())) ||
-        f.wc.updateAsync(
+        A.wc.updateAsync(
             "audioContextSettings",
             (e) => {
                 let t = !1;
@@ -48,7 +48,7 @@ function T() {
                 }
                 return (l.w.set(m(_.default.getId()), !0), t);
             },
-            f.Sb.AUTOMATED,
+            A.Sb.AUTOMATED,
         );
 }
 let S = r().debounce(() => {
@@ -56,7 +56,7 @@ let S = r().debounce(() => {
     }, 2e3),
     N = r().debounce(d.VR, 500, { maxWait: 500 });
 function C() {
-    f.wc.updateAsync(
+    A.wc.updateAsync(
         "audioContextSettings",
         (e) => {
             let t = !1;
@@ -73,7 +73,7 @@ function C() {
                             (l[t].modifiedAt = String(Date.now())),
                             r && (l[t].volume !== g(n) || l[t].muted || l[t].soundboardMuted || delete l[t]),
                             !(function (e) {
-                                let t = A.default.entries(e),
+                                let t = f.default.entries(e),
                                     n = t.length;
                                 if (n <= 300) return;
                                 let i = t.sort((e, t) => {
@@ -97,7 +97,7 @@ function C() {
                 t
             );
         },
-        f.Sb.INFREQUENT_USER_ACTION,
+        A.Sb.INFREQUENT_USER_ACTION,
     );
 }
 function O(e) {
@@ -122,12 +122,12 @@ function y(e) {
 }
 function L(e) {
     let {} = e;
-    f.wc.updateAsync(
+    A.wc.updateAsync(
         "audioContextSettings",
         (e) => {
             ((e.user = {}), (e.stream = {}));
         },
-        f.Sb.INFREQUENT_USER_ACTION,
+        A.Sb.INFREQUENT_USER_ACTION,
     );
 }
 class b extends o.A {

@@ -1,5 +1,5 @@
 let i, r;
-(n.d(t, { default: () => ef }), n(321073), n(142703));
+(n.d(t, { default: () => eA }), n(321073), n(142703));
 var a = n(247775),
     s = n(80703),
     l = n(855986),
@@ -10,8 +10,8 @@ var a = n(247775),
 new (n(683588).K)();
 var _ = n(15552),
     E = n(53943),
-    A = n(626584),
-    f = n(620632),
+    f = n(626584),
+    A = n(620632),
     h = n(652215),
     I = n(976860);
 let p = function () {
@@ -25,7 +25,7 @@ var m = n(252919),
     C = n(536802),
     O = n(204925),
     R = n(855554);
-let y = new A.A("AuthenticationStore"),
+let y = new f.A("AuthenticationStore"),
     L = "fingerprint",
     b = "installation_id_v3",
     D = "user_id_cache",
@@ -87,7 +87,7 @@ function ei(e) {
             try {
                 e = await (function (e) {
                     let { withGuildExperiments: t, headers: n, context: i } = e;
-                    return f.Bo.get({
+                    return A.Bo.get({
                         url: h.Rsh.EXPERIMENTS,
                         query: { with_guild_experiments: t },
                         headers: n,
@@ -208,7 +208,7 @@ function eE(e) {
         (Q = !1),
         ed());
 }
-class eA extends l.Ay.Store {
+class ef extends l.Ay.Store {
     static displayName = "AuthenticationStore";
     initialize() {
         if (((v = o.w.get(D)), (x = ee()), null == a.getToken())) {
@@ -287,7 +287,7 @@ class eA extends l.Ay.Store {
         return Q;
     }
 }
-let ef = new eA(
+let eA = new ef(
     d.h,
     {
         CONNECTION_OPEN: function (e) {

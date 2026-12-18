@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(604701),
     _ = n(988794),
     E = n(146587);
-let A = [s.p3.MO.weekday, s.p3.TU.weekday, s.p3.WE.weekday, s.p3.TH.weekday, s.p3.FR.weekday],
-    f = [s.p3.SU.weekday, s.p3.MO.weekday, s.p3.TU.weekday, s.p3.WE.weekday, s.p3.TH.weekday],
+let f = [s.p3.MO.weekday, s.p3.TU.weekday, s.p3.WE.weekday, s.p3.TH.weekday, s.p3.FR.weekday],
+    A = [s.p3.SU.weekday, s.p3.MO.weekday, s.p3.TU.weekday, s.p3.WE.weekday, s.p3.TH.weekday],
     h = [s.p3.TU.weekday, s.p3.WE.weekday, s.p3.TH.weekday, s.p3.FR.weekday, s.p3.SA.weekday],
     I = [s.p3.SA.weekday, s.p3.SU.weekday],
     p = [s.p3.FR.weekday, s.p3.SA.weekday],
@@ -61,7 +61,7 @@ function R(e) {
 function y(e) {
     let t = N(e.toDate().getDay()),
         n = N(e.toDate().getUTCDay());
-    return n.weekday - t.weekday > 0 ? h : n.weekday - t.weekday < 0 ? f : A;
+    return n.weekday - t.weekday > 0 ? h : n.weekday - t.weekday < 0 ? A : f;
 }
 function L(e) {
     let t = N(e.toDate().getDay()),
@@ -216,20 +216,20 @@ n.d(
                     bymonth: c,
                     bymonthday: _,
                     byyearday: E,
-                    count: A,
+                    count: f,
                 } = n.options,
-                f = d?.map((e) => ({ n: e[1], day: e[0] }));
+                A = d?.map((e) => ({ n: e[1], day: e[0] }));
             return {
                 start: i.toISOString(),
                 end: r?.toISOString(),
                 frequency: a,
                 interval: l,
                 byWeekday: o,
-                byNWeekday: f,
+                byNWeekday: A,
                 byMonth: c,
                 byMonthDay: _,
                 byYearDay: E,
-                count: A,
+                count: f,
             };
         },
         p$: function (e, t) {

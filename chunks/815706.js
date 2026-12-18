@@ -9,7 +9,7 @@ var i = n(77729),
     u = n(157257),
     _ = n(129230),
     E = n(149468),
-    A = n(652215);
+    f = n(652215);
 n.d(
     t,
     {},
@@ -40,9 +40,9 @@ n.d(
             let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 o = __OVERLAY__ ? u.A.getGame() : (0, l.qv)(),
                 d = r.Ay.getRunningGames().find((e) => e.name === o?.name),
-                f = d?.pid != null ? s.default.getTrackedGameByPid(d?.pid) : null,
-                h = f?.source ?? null,
-                I = f?.overlayMethod ?? s.default.getRenderMethod(d?.pid) ?? null,
+                A = d?.pid != null ? s.default.getTrackedGameByPid(d?.pid) : null,
+                h = A?.source ?? null,
+                I = A?.overlayMethod ?? s.default.getRenderMethod(d?.pid) ?? null,
                 p = {
                     overlay_game_source: h,
                     overlay_game_name: null != o ? o.name : "Unknown Game",
@@ -54,10 +54,10 @@ n.d(
                     hardware_display_count: (await i.A?.hardware?.getDisplayCount?.()) ?? null,
                 };
             switch ((__OVERLAY__ && (p.overlay_render_method = a.Ue[a.Ue.Hook]), (t = { ...p, ...t }), e)) {
-                case A.HAw.VOICE_CHANNEL_SELECTED:
-                case A.HAw.SETTINGS_PANE_VIEWED:
-                case A.HAw.GUILD_VIEWED:
-                case A.HAw.CHANNEL_OPENED:
+                case f.HAw.VOICE_CHANNEL_SELECTED:
+                case f.HAw.SETTINGS_PANE_VIEWED:
+                case f.HAw.GUILD_VIEWED:
+                case f.HAw.CHANNEL_OPENED:
                     return (0, E.zV)(e, t, n);
                 default:
                     return _.default.track(e, t, { flush: n });

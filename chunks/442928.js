@@ -4,7 +4,7 @@ n.d(t, {
     c$: () => N,
     A: () => I,
     Av: () => p,
-    O4: () => f,
+    O4: () => A,
     RQ: () => S,
     Wv: () => C,
     DE: () => g,
@@ -24,10 +24,10 @@ var c = n(475489);
 let u = { failImmediatelyWhenRateLimited: !0 };
 var _ = n(422533),
     E = n(164562);
-function A(e) {
+function f(e) {
     return e instanceof r.A ? e : new r.A(e);
 }
-function f(e) {
+function A(e) {
     i.h.dispatch({ type: "ORB_VOID_MODAL_OPEN", entrypoint: e });
 }
 function h() {
@@ -64,7 +64,7 @@ async function T() {
         })();
         i.h.dispatch({ type: "ORB_VOID_STATE_FETCH_SUCCESS", userId: e, state: t });
     } catch (t) {
-        i.h.dispatch({ type: "ORB_VOID_STATE_FETCH_FAIL", userId: e, error: A(t) });
+        i.h.dispatch({ type: "ORB_VOID_STATE_FETCH_FAIL", userId: e, error: f(t) });
     }
 }
 function S(e) {
@@ -109,7 +109,7 @@ async function C() {
         })(e);
         i.h.dispatch({ type: "ORB_VOID_BURN_SUCCESS", userId: t, sinkId: n, snapshot: a });
     } catch (r) {
-        let e = A(r);
+        let e = f(r);
         i.h.dispatch({
             type: "ORB_VOID_BURN_FAILURE",
             userId: t,

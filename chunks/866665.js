@@ -17,8 +17,8 @@ n.d(
             let {
                     children: t,
                     text: n,
-                    keyboardShortcut: A,
-                    __unsupportedReactNodeAsText: f,
+                    keyboardShortcut: f,
+                    __unsupportedReactNodeAsText: A,
                     asContainer: h = !1,
                     tag: I = "span",
                     position: p = "top",
@@ -48,20 +48,20 @@ n.d(
                 [M, U] = r.useState(!1),
                 w = r.useMemo(
                     () =>
-                        null != f
-                            ? f
+                        null != A
+                            ? A
                             : null == n || "" === n
                               ? null
-                              : null != A && "" !== A
+                              : null != f && "" !== f
                                 ? (0, i.jsxs)("div", {
                                       className: E.Cl,
                                       children: [
                                           (0, i.jsx)(l.E, { variant: "body-sm/medium", children: n }),
-                                          (0, i.jsx)(s.e, { shortcut: A }),
+                                          (0, i.jsx)(s.e, { shortcut: f }),
                                       ],
                                   })
                                 : n,
-                    [n, A, f],
+                    [n, f, A],
                 ),
                 G = null != w && ("string" != typeof w || "" !== w),
                 x = D || M;

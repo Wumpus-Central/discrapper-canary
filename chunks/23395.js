@@ -9,16 +9,16 @@ var i = n(477900),
     u = n(566908),
     _ = n(388096),
     E = n(146587);
-let A = "SCHEDULED_MESSAGE_EDIT_MODAL_KEY";
+let f = "SCHEDULED_MESSAGE_EDIT_MODAL_KEY";
 n.d(
     t,
     {},
     {
-        B: A,
+        B: f,
         default: function (e) {
             let { scheduledMessage: t, transitionState: n, onClose: a } = e,
-                f = s()(t.sendAtTimestamp.substring(0, 200)),
-                [h, I] = r.useState(f),
+                A = s()(t.sendAtTimestamp.substring(0, 200)),
+                [h, I] = r.useState(A),
                 [p, m] = r.useState(!1),
                 g = (0, u.Vf)(h, t.scheduledMessageId);
             return (0, i.jsx)(l.a, {
@@ -39,7 +39,7 @@ n.d(
                                     scheduledTimestamp: h.toISOString(),
                                 }),
                                     (0, c.kb)(),
-                                    (0, o.Oo)(A));
+                                    (0, o.Oo)(f));
                             } catch (e) {
                                 (0, c.xP)(e.message);
                             } finally {
@@ -50,7 +50,7 @@ n.d(
                         disabled: null != g,
                     },
                 ],
-                children: (0, i.jsx)(_.A, { defaultValue: f, onChange: I, scheduledMessageId: t.scheduledMessageId }),
+                children: (0, i.jsx)(_.A, { defaultValue: A, onChange: I, scheduledMessageId: t.scheduledMessageId }),
             });
         },
     },

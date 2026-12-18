@@ -10,8 +10,8 @@ var r = n(192308),
     u = n(7909),
     _ = n(46653),
     E = n(309010),
-    A = n(977997),
-    f = n(129230),
+    f = n(977997),
+    A = n(129230),
     h = n(389234),
     I = n(652215),
     p = n(64175);
@@ -36,8 +36,8 @@ n.d(
                     (await u.A.unarchiveThreadIfNecessary(t.id),
                     c.A.hasJoined(t.id) || (await u.A.joinThread(t, "Join Voice")));
                 let y = s.default.getRemoteSessionId(),
-                    L = A.A.getVoiceStateForSession(_.default.getId(), y),
-                    b = L?.channelId === t.id || E.Ay.getChannelId() === A.A.getCurrentClientVoiceChannelId(t.guild_id),
+                    L = f.A.getVoiceStateForSession(_.default.getId(), y),
+                    b = L?.channelId === t.id || E.Ay.getChannelId() === f.A.getCurrentClientVoiceChannelId(t.guild_id),
                     D = d.A.getBlockedUsersForVoiceChannel(t.id),
                     v = d.A.getIgnoredUsersForVoiceChannel(t.id);
                 return ((0, o.oE)(new Set([...D, ...v])) && (C = !0), C || T || m || (!(D.size > 0) && !(v.size > 0)))
@@ -118,7 +118,7 @@ n.d(
                               },
                               {
                                   onCloseCallback: () => {
-                                      f.default.track(I.HAw.VOICE_CHANNEL_BLOCKED_USER_WARNING_ENGAGEMENT, {
+                                      A.default.track(I.HAw.VOICE_CHANNEL_BLOCKED_USER_WARNING_ENGAGEMENT, {
                                           action: p.Qi.DISMISS,
                                           channel_id: t.id,
                                           blocked_user_ids: Array.from(D),

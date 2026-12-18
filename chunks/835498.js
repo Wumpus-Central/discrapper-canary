@@ -20,12 +20,12 @@ let _ = {
         maxSamples: 256,
         numFrequentlyItems: 1 / 0,
     };
-function A(e, t) {
+function f(e, t) {
     let { oldId: n } = t;
     if (!m.isSampling(e)) return !1;
     (m.stopSampling(e, n), m.startSampling(e));
 }
-let f = { [u.oh.AUDIO_INPUT]: new s.W0(), [u.oh.AUDIO_OUTPUT]: new s.W0(), [u.oh.VIDEO_INPUT]: new s.W0() },
+let A = { [u.oh.AUDIO_INPUT]: new s.W0(), [u.oh.AUDIO_OUTPUT]: new s.W0(), [u.oh.VIDEO_INPUT]: new s.W0() },
     h = { [u.oh.AUDIO_INPUT]: {}, [u.oh.AUDIO_OUTPUT]: {}, [u.oh.VIDEO_INPUT]: {} },
     I = { [u.oh.AUDIO_INPUT]: new o.A(E), [u.oh.AUDIO_OUTPUT]: new o.A(E), [u.oh.VIDEO_INPUT]: new o.A(E) };
 class p extends a.Ay.PersistedStore {
@@ -35,25 +35,25 @@ class p extends a.Ay.PersistedStore {
     initialize(e) {
         (this.waitFor(d.Ay, c.default),
             [u.oh.AUDIO_INPUT, u.oh.AUDIO_OUTPUT, u.oh.VIDEO_INPUT].forEach((t) => {
-                (e?.[t] != null && I[t].overwriteHistory(e[t]), f[t].reset());
+                (e?.[t] != null && I[t].overwriteHistory(e[t]), A[t].reset());
             }));
     }
     reset() {
         [u.oh.AUDIO_INPUT, u.oh.AUDIO_OUTPUT, u.oh.VIDEO_INPUT].forEach((e) => {
-            (f[e].reset(), (h[e] = {}));
+            (A[e].reset(), (h[e] = {}));
         });
     }
     track(e, t, n) {
         (null == h[e][t] && (h[e][t] = 0), (h[e][t] += n), I[e].track(t, { usesSinceLastTrack: n }));
     }
     isSampling(e) {
-        return f[e].isRunning();
+        return A[e].isRunning();
     }
     startSampling(e) {
-        f[e].start();
+        A[e].start();
     }
     stopSampling(e, t) {
-        let n = f[e];
+        let n = A[e];
         n.stop();
         let i = n.elapsed().asMilliseconds();
         if (i > 0) {
@@ -106,9 +106,9 @@ class p extends a.Ay.PersistedStore {
     }
 }
 let m = new p(l.h, {
-        AUDIO_SET_INPUT_DEVICE: (e) => A(u.oh.AUDIO_INPUT, e),
-        AUDIO_SET_OUTPUT_DEVICE: (e) => A(u.oh.AUDIO_OUTPUT, e),
-        MEDIA_ENGINE_SET_VIDEO_DEVICE: (e) => A(u.oh.VIDEO_INPUT, e),
+        AUDIO_SET_INPUT_DEVICE: (e) => f(u.oh.AUDIO_INPUT, e),
+        AUDIO_SET_OUTPUT_DEVICE: (e) => f(u.oh.AUDIO_OUTPUT, e),
+        MEDIA_ENGINE_SET_VIDEO_DEVICE: (e) => f(u.oh.VIDEO_INPUT, e),
         SPEAKING: function (e) {
             let { context: t, userId: n, speakingFlags: i } = e;
             if (t !== u.x.DEFAULT) return !1;

@@ -11,14 +11,14 @@ var l = n(478676),
     u = n(998218),
     _ = n(182490),
     E = n(417964);
-let A = new (s())({ max: 50 });
-function f(e) {
-    let t = A.get(e);
+let f = new (s())({ max: 50 });
+function A(e) {
+    let t = f.get(e);
     if (null != t) return t;
     let n = (0, E.Fd)(e),
         i = (0, E.El)(n),
         r = { whitespaceSanitized: n, fullySanitized: i };
-    return (A.set(e, r), r);
+    return (f.set(e, r), r);
 }
 let h = ["http:", "https:", "discord:", "tel:", "sms:", "mailto:"],
     I = [
@@ -68,7 +68,7 @@ function N(e, t) {
     return i;
 }
 function C(e) {
-    if ((0, d.rL)(e) || f(e).whitespaceSanitized !== e) return !0;
+    if ((0, d.rL)(e) || A(e).whitespaceSanitized !== e) return !0;
     let t = u.A.toURLSafe(e);
     if (null == t) return !0;
     if ("http:" !== t.protocol && "https:" !== t.protocol) return !1;
@@ -122,11 +122,11 @@ let R = {
         }
         if (null != n.maskedLinkValidation) return ((n.maskedLinkValidation.foundNestedMaskedLink = !0), u());
         if (C(s)) return u();
-        let E = f(s),
-            A = f(a),
-            h = f(null != l ? l : ""),
+        let E = A(s),
+            f = A(a),
+            h = A(null != l ? l : ""),
             R = E.whitespaceSanitized,
-            y = A.fullySanitized,
+            y = f.fullySanitized,
             L = h.fullySanitized,
             b = y.trim();
         if (0 === R.trim().length || 0 === b.length) return u();
@@ -190,7 +190,7 @@ let R = {
             if (S(P) || null == N(e, [...w, _.D.EMOJI])) return u();
         }
         let H = r().pick(t.rules, U),
-            j = o().parserFor(H)(A.whitespaceSanitized, v),
+            j = o().parserFor(H)(f.whitespaceSanitized, v),
             W = h.whitespaceSanitized,
             { target: Y } = D;
         return { content: j, target: Y, title: W };

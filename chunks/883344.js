@@ -10,8 +10,8 @@ var i = n(681154),
     u = n(698441),
     _ = n(432005),
     E = n(841643),
-    A = n(562815),
-    f = n(46653),
+    f = n(562815),
+    A = n(46653),
     h = n(734057),
     I = n(504047),
     p = n(71393),
@@ -64,8 +64,8 @@ let F = +O.A.Millis.DAY,
     eu = !0,
     e_ = !1,
     eE = new Set(),
-    eA = !1,
     ef = !1,
+    eA = !1,
     eh = 0,
     eI = 0,
     ep = y.lo,
@@ -81,10 +81,10 @@ function eN() {
 function eC(e) {
     return (
         null != e.userId &&
-        f.default.isAuthenticated() &&
-        f.default.getId() === e.userId &&
+        A.default.isAuthenticated() &&
+        A.default.getId() === e.userId &&
         C.default.getCurrentUser()?.id === e.userId &&
-        (f.default.getAuthSessionIdHash() ?? null) === e.authSessionIdHash
+        (A.default.getAuthSessionIdHash() ?? null) === e.authSessionIdHash
     );
 }
 function eO() {
@@ -252,7 +252,7 @@ function eP(e) {
             (j = $.load_id ?? null),
             ($ = {})),
         (eo = 0),
-        es.length + el.length === 0 && (ef = !0),
+        es.length + el.length === 0 && (eA = !0),
         (0, P.kx)([...es, ...el], 0, 15, X),
         (e_ = !1));
 }
@@ -297,7 +297,7 @@ function eF(e) {
     let { type: t, messageId: n, userId: i, emoji: r, reactionType: a } = e,
         s = X[n];
     if (null == s || s.type !== D.Mm.MESSAGE) return !1;
-    let l = f.default.getId() === i;
+    let l = A.default.getId() === i;
     "MESSAGE_REACTION_ADD" === t
         ? (s.message = s.message.addReaction(r, l, { colors: e.colors, reactionType: a }))
         : (s.message = s.message.removeReaction(r, l, a));
@@ -318,8 +318,8 @@ class eV extends r.Ay.PersistedStore {
     static displayName = "ICYMIStore";
     static persistKey = "ICYMIStore";
     initialize(e) {
-        (this.waitFor(c.A, f.default, h.A, s.A, d.A, I.A, u.Ay, p.A, b.A, v.A, m.A, g.A, T.Ay, S.A, N.Ay, C.default),
-            this.syncWith([c.A, f.default, C.default], eO),
+        (this.waitFor(c.A, A.default, h.A, s.A, d.A, I.A, u.Ay, p.A, b.A, v.A, m.A, g.A, T.Ay, S.A, N.Ay, C.default),
+            this.syncWith([c.A, A.default, C.default], eO),
             null != e &&
                 ((H = e.dehydratedItems ?? []).forEach((e) => {
                     z[e.id] = e;
@@ -336,7 +336,7 @@ class eV extends r.Ay.PersistedStore {
     }
     getDiscoverAnnouncementSlot() {
         let e = eg;
-        return null != e && null != em && eR(em) && (null != e.announcement) === (0, A.GG)(B) ? e : null;
+        return null != e && null != em && eR(em) && (null != e.announcement) === (0, f.GG)(B) ? e : null;
     }
     claimDiscoverAnnouncementExposure(e) {
         let t = this.getDiscoverAnnouncementSlot();
@@ -422,10 +422,10 @@ class eV extends r.Ay.PersistedStore {
         return er;
     }
     getIsTabFocused() {
-        return eA;
+        return ef;
     }
     isFirstPageHydrated() {
-        return ef;
+        return eA;
     }
     lastScrollEvent() {
         return eh;
@@ -476,8 +476,8 @@ let eH = new eV(a.h, {
             (e_ = !1),
             (eE = new Set()),
             (er = null),
-            (eA = !1),
             (ef = !1),
+            (eA = !1),
             (ei = null),
             (eh = 0));
     },
@@ -620,7 +620,7 @@ let eH = new eV(a.h, {
                 ((eg = null),
                 _.discoverItems.length > 0 &&
                     u &&
-                    (eg = { announcement: c, expiresAt: Date.now() + (c?.expiresInMs ?? A.sr), loadId: a }),
+                    (eg = { announcement: c, expiresAt: Date.now() + (c?.expiresInMs ?? f.sr), loadId: a }),
                 (ep = (0, y.Sw)(ep, { type: "success", items: _.discoverItems, loadId: a })),
                 (em = d)),
             ev(),
@@ -632,20 +632,20 @@ let eH = new eV(a.h, {
                     return null == t ? [] : [t];
                 }),
             }));
-        let [f, h] = eM(Y);
-        if (((K = eU(f)), !en || 0 === Z || l))
-            ((Z = 0), !eA && ey(f, Y) ? ((et = !0), (ee = !0)) : (et = !1), eP({ newUnread: f, newRead: h }));
+        let [A, h] = eM(Y);
+        if (((K = eU(A)), !en || 0 === Z || l))
+            ((Z = 0), !ef && ey(A, Y) ? ((et = !0), (ee = !0)) : (et = !1), eP({ newUnread: A, newRead: h }));
         else {
             Z > 0 && (er = null);
             let e = K.length > 3;
-            (o || (et = e), e && ((0, P.kx)([...f, ...h], 0, 15, X), f.length + h.length === 0 && (ef = !0)));
+            (o || (et = e), e && ((0, P.kx)([...A, ...h], 0, 15, X), A.length + h.length === 0 && (eA = !0)));
         }
         (0, G.h)({
             newTrackingProps: $,
             hasNewContent: et,
-            unreadFeedItems: f,
+            unreadFeedItems: A,
             readFeedItems: h,
-            homeSessionId: eA ? "foreground_load" : "background_load",
+            homeSessionId: ef ? "foreground_load" : "background_load",
         });
     },
     LOAD_ICYMI_HYDRATED: function (e) {
@@ -657,7 +657,7 @@ let eH = new eV(a.h, {
             startingIndex: a,
             endingIndex: s,
         } = e;
-        ((ef = !0), (X = { ...X }));
+        ((eA = !0), (X = { ...X }));
         let l = t.reduce((e, t) => ((e[t.message.id] = t), e), {}),
             o = n.reduce((e, t) => ((e[t.id] = t), e), {});
         (i.forEach((e) => {
@@ -740,7 +740,7 @@ let eH = new eV(a.h, {
         let { messageId: t, reactions: n } = e,
             i = X[t];
         if (null == i || i.type !== D.Mm.MESSAGE) return !1;
-        let r = f.default.getId();
+        let r = A.default.getId();
         i.message = i.message.addReactionBatch(n, r);
     },
     MESSAGE_REACTION_REMOVE: eF,
@@ -779,7 +779,7 @@ let eH = new eV(a.h, {
     },
     ICYMI_SET_FOCUSED_TAB: function (e) {
         let { focused: t } = e;
-        eA = t;
+        ef = t;
     },
     LOAD_ICYMI_CURRENT_STATUS_MEDIA: function (e) {
         let { attachments: t, createdAtMs: n } = e;

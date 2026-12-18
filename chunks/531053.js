@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(129230),
     _ = n(263715),
     E = n(550591),
-    A = n(652215),
-    f = n(146587),
+    f = n(652215),
+    A = n(146587),
     h = n(759223);
 function I(e) {
     let t = r.useRef(null),
@@ -39,7 +39,7 @@ function p(e, t) {
                 (e.type !== _.PJ.FOLDER || null == t.parentId),
             drop(e) {
                 let { nodeId: r } = e;
-                (i && t.type !== _.PJ.FOLDER && u.default.track(A.HAw.GUILD_FOLDER_CREATED),
+                (i && t.type !== _.PJ.FOLDER && u.default.track(f.HAw.GUILD_FOLDER_CREATED),
                     c.A.moveById(r, t.id, n, i));
             },
             collect: (e) => ({ canDrop: e.canDrop(), isOver: e.isOver() }),
@@ -58,7 +58,7 @@ function m(e) {
         ref: (e) => {
             ((E.current = e), u(e));
         },
-        "data-dnd-name": f.intl.formatToPlainString(f.t["A5aDw+"], { itemName: t }),
+        "data-dnd-name": A.intl.formatToPlainString(A.t["A5aDw+"], { itemName: t }),
         className: h.aC,
     });
 }
@@ -81,7 +81,7 @@ function g(e) {
             ref: (e) => {
                 ((u.current = e), c(e));
             },
-            "data-dnd-name": f.intl.formatToPlainString(f.t.qiQ0QI, { itemName: t }),
+            "data-dnd-name": A.intl.formatToPlainString(A.t.qiQ0QI, { itemName: t }),
             className: s()(h.dw, {}),
         }),
     });

@@ -11,16 +11,16 @@ n.d(
         A: function (e) {
             let { children: t, "aria-label": n, className: a, position: d, delay: c, lineClamp: u = 1, ..._ } = e,
                 E = r.useRef(null),
-                A = n ?? ("string" == typeof t && t),
-                f = {};
+                f = n ?? ("string" == typeof t && t),
+                A = {};
             return (
-                null != u && u > 1 && (f = { lineClamp: u, WebkitLineClamp: u }),
+                null != u && u > 1 && (A = { lineClamp: u, WebkitLineClamp: u }),
                 (0, i.jsx)(l.ST, {
                     ..._,
                     position: d ?? "top",
                     delay: c ?? 500,
                     text: t,
-                    "aria-label": A,
+                    "aria-label": f,
                     children: (n) => {
                         let { onMouseEnter: r, onMouseLeave: l } = n;
                         return (0, i.jsx)("div", {
@@ -35,7 +35,7 @@ n.d(
                                     r?.();
                             },
                             onMouseLeave: l,
-                            style: f,
+                            style: A,
                             children: t,
                         });
                     },

@@ -1,5 +1,5 @@
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(866665),
     r = n(683063),
     o = n(426983),
@@ -14,10 +14,10 @@ n.d(
     {
         Q: function (e) {
             let t,
-                { guild: n, children: f, subtitle: h } = e,
-                g = (0, c.A)(n),
-                E = l.useMemo(() => {
-                    if (g) {
+                { guild: n, children: f, subtitle: g } = e,
+                h = (0, c.A)(n),
+                E = i.useMemo(() => {
+                    if (h) {
                         let e = (0, a.Jp)(n);
                         return (0, o.K)(e) !== o._.NONE;
                     }
@@ -27,21 +27,21 @@ n.d(
                         n.features.has(m.GuildFeatures.VERIFIED) ||
                         n.features.has(m.GuildFeatures.PARTNERED)
                     );
-                }, [n, g]);
-            return E || null != h
-                ? (E && g
-                      ? (t = (0, i.jsx)(d.A, { disableBoostClick: !0, guild: n, size: 20 }))
-                      : E && (t = (0, i.jsx)(u.A, { guild: n, size: 20 })),
-                  (0, i.jsx)(r.u, {
+                }, [n, h]);
+            return E || null != g
+                ? (E && h
+                      ? (t = (0, l.jsx)(d.A, { disableBoostClick: !0, guild: n, size: 20 }))
+                      : E && (t = (0, l.jsx)(u.A, { guild: n, size: 20 })),
+                  (0, l.jsx)(r.u, {
                       asset: t,
                       assetSize: 20,
                       position: "right",
                       align: "center",
-                      title: null != h ? n.name : void 0,
-                      body: h ?? n.name,
+                      title: null != g ? n.name : void 0,
+                      body: g ?? n.name,
                       children: f,
                   }))
-                : (0, i.jsx)(s.m, { position: "right", align: "center", text: n.name, children: f });
+                : (0, l.jsx)(s.m, { position: "right", align: "center", text: n.name, children: f });
         },
     },
 );

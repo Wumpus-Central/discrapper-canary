@@ -3,12 +3,12 @@ n.d(t, {
     rW: () => eu,
     od: () => eT,
     su: () => e_,
-    tk: () => ef,
+    tk: () => eA,
     Ue: () => eh,
     _H: () => eE,
     gk: () => em,
     i5: () => eg,
-    CS: () => eA,
+    CS: () => ef,
     Ir: () => ep,
 });
 var i = n(613412),
@@ -22,8 +22,8 @@ var i = n(613412),
     u = n(308528),
     _ = n(367513),
     E = n(574332),
-    A = n(138399),
-    f = n(181658),
+    f = n(138399),
+    A = n(181658),
     h = n(155718),
     I = n(323073),
     p = n(264322),
@@ -86,7 +86,7 @@ async function e_(e) {
             locationObject: u,
             componentId: _,
             commandOrigin: E,
-            sectionName: A,
+            sectionName: f,
             source: C,
             onExecutedCallback: O,
             referrerId: y,
@@ -97,10 +97,10 @@ async function e_(e) {
             launchApplication: e_,
         } = e,
         eE = k.A.getChannel(t),
-        eA = eE?.getGuildId() ?? void 0;
-    if (null == eA && !eE?.isPrivate()) return !1;
-    let ef = T.A.getApplication(s),
-        eh = null != ef && (0, P.X)(ef),
+        ef = eE?.getGuildId() ?? void 0;
+    if (null == ef && !eE?.isPrivate()) return !1;
+    let eA = T.A.getApplication(s),
+        eh = null != eA && (0, P.X)(eA),
         eI = (0, U.m)();
     try {
         if (w.A.getWindowOpen(el.MLl.ACTIVITY_POPOUT)) {
@@ -118,8 +118,8 @@ async function e_(e) {
                     isStart: l,
                     inviterUserId: X,
                     channelId: t ?? null,
-                    guildId: eA ?? null,
-                    locationKind: null != eA ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL,
+                    guildId: ef ?? null,
+                    locationKind: null != ef ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL,
                 }),
                 !0
             );
@@ -140,7 +140,7 @@ async function e_(e) {
                 return t === Z.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON || n?.default_focused_layout === J.V.NO_CHAT
                     ? ee.E8.NO_CHAT
                     : ee.E8.RESIZABLE;
-            })({ commandOrigin: E, embeddedActivityConfig: (e_ ?? ef)?.embeddedActivityConfig }),
+            })({ commandOrigin: E, embeddedActivityConfig: (e_ ?? eA)?.embeddedActivityConfig }),
         });
         let [e] = await Promise.all([(0, $.D2)(s, t ?? void 0), (0, L.Ay)(s)]);
         d.h.dispatch({
@@ -155,7 +155,7 @@ async function e_(e) {
                 (0, er.A)({
                     type: l ? el.UqL.LAUNCH : el.UqL.JOIN,
                     userId: P?.id,
-                    guildId: eA,
+                    guildId: ef,
                     channelId: t,
                     channelType: eE?.type,
                     applicationId: s,
@@ -262,7 +262,7 @@ async function e_(e) {
                                             source: l,
                                         }),
                                         null != e && null != n && null != a
-                                            ? d(new f.A({ status: a, body: { message: n, code: e } }))
+                                            ? d(new A.A({ status: a, body: { message: n, code: e } }))
                                             : null != s && s in D.A.ReasonCodes
                                               ? d(new D.A(s))
                                               : d(new D.A(D.A.ReasonCodes.UNKNOWN)));
@@ -276,9 +276,9 @@ async function e_(e) {
                 applicationId: s,
                 nonce: eI,
                 channelId: t,
-                guildId: eA,
+                guildId: ef,
                 commandOrigin: E,
-                sectionName: A,
+                sectionName: f,
                 source: C,
                 onExecutedCallback: O,
                 onConfirmActivityLaunchChecksAlertOpen: eu,
@@ -360,7 +360,7 @@ async function e_(e) {
                             return { result: "failure", reason: 8 };
                     } else if (!(0, Y.pE)(u) || !n) return { result: "failure", reason: 9 };
                 }
-                let A = {
+                let f = {
                     trackedActionData: {
                         event: i.NetworkActionNames.EMBEDDED_ACTIVITIES_LAUNCH,
                         properties: { guild_id: s, channel_id: r, application_id: n, session_id: l },
@@ -373,27 +373,27 @@ async function e_(e) {
                     ? (await W.A.post({
                           url: el.Rsh.ACTIVITY_CHANNEL_LAUNCH(r, n),
                           body: { session_id: l, guild_id: s ?? void 0 },
-                          ...A,
+                          ...f,
                       }),
                       { result: "success" })
                     : { result: "failure", reason: 0 };
-            })({ applicationId: s, channelId: t, isStart: l, guildId: eA });
+            })({ applicationId: s, channelId: t, isStart: l, guildId: ef });
             if ((O?.(), "failure" === e.result))
                 throw new b.A(b.A.Reasons.LEGACY_LAUNCH_CLIENT_VALIDATION_FAILED, e.reason);
         }
         d.h.dispatch({ type: "EMBEDDED_ACTIVITY_LAUNCH_SUCCESS", nonce: eI, applicationId: s, channelId: t ?? null });
     } catch (n) {
         if (eh) return !1;
-        let e = null != eA ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL;
+        let e = null != ef ? r.T.GUILD_CHANNEL : r.T.PRIVATE_CHANNEL;
         return (
             d.h.dispatch({
                 type: "EMBEDDED_ACTIVITY_LAUNCH_FAIL",
                 nonce: eI,
                 applicationId: s,
                 channelId: t ?? null,
-                guildId: eA ?? null,
+                guildId: ef ?? null,
                 isStart: l,
-                error: n instanceof b.A || n instanceof f.A || n instanceof D.A ? n : new f.A(n),
+                error: n instanceof b.A || n instanceof A.A || n instanceof D.A ? n : new A.A(n),
                 locationKind: e,
             }),
             !1
@@ -420,7 +420,7 @@ function eE(e) {
         e === (0, C.Qt)({ applicationId: n, instanceId: i?.compositeInstanceId }) && _.A.selectParticipant(a, null);
     }
 }
-async function eA(e, t, n) {
+async function ef(e, t, n) {
     try {
         d.h.dispatch({ type: "UPLOAD_ACTIVITY_IMAGE_ATTACHMENT_START" });
         let i = await l.Bo.post({
@@ -434,13 +434,13 @@ async function eA(e, t, n) {
             i.body.attachment
         );
     } catch (e) {
-        return (d.h.dispatch({ type: "UPLOAD_ACTIVITY_IMAGE_ATTACHMENT_FAIL" }), new f.A(e));
+        return (d.h.dispatch({ type: "UPLOAD_ACTIVITY_IMAGE_ATTACHMENT_FAIL" }), new A.A(e));
     }
 }
-async function ef(e) {
+async function eA(e) {
     let { activityChannelId: t, invitedChannelId: n, applicationId: i, location: r, inviteAnalyticsMetadata: a } = e,
         l = await E.Ay.createInvite(t, { target_type: s.y.EMBEDDED_APPLICATION, target_application_id: i }, r);
-    null != k.A.getChannel(n) && A.A.sendInvite(n, l.code, r, a);
+    null != k.A.getChannel(n) && f.A.sendInvite(n, l.code, r, a);
 }
 async function eh(e) {
     let t,
@@ -449,7 +449,7 @@ async function eh(e) {
         c = await u.A.ensurePrivateChannel(r),
         _ = k.A.getChannel(c);
     if (null == _) throw Error("Private channel not found");
-    (null != o && (t = M.Ay.parse(_, o).content), A.A.sendInvite(c, d.code, a, l, t));
+    (null != o && (t = M.Ay.parse(_, o).content), f.A.sendInvite(c, d.code, a, l, t));
 }
 function eI() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ed.i.INDIRECT_ACTION;
@@ -496,7 +496,7 @@ async function eT(e, t) {
                 channelId: t,
                 guildId: i,
                 locationKind: a,
-                error: s instanceof b.A || s instanceof f.A || s instanceof D.A ? s : new f.A(s),
+                error: s instanceof b.A || s instanceof A.A || s instanceof D.A ? s : new A.A(s),
             }),
             !1
         );

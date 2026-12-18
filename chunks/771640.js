@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(812993),
     _ = n(565787),
     E = n(81466),
-    A = n(451394),
-    f = n(31300),
+    f = n(451394),
+    A = n(31300),
     h = n(428689),
     I = n(983851),
     p = n(323384),
@@ -31,8 +31,8 @@ function N(e) {
             activity: o,
         } = e;
     if (l) t = E.CalendarIcon;
-    else if (s) t = A.StageIcon;
-    else if (r) t = f.ScreenIcon;
+    else if (s) t = f.StageIcon;
+    else if (r) t = A.ScreenIcon;
     else if (i) t = h.VideoIcon;
     else if (n) t = I.VoiceNormalIcon;
     else {

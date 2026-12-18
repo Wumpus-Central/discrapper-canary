@@ -26,8 +26,8 @@ var i = n(435558),
     u = n(976860),
     _ = n(594061),
     E = n(95701),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(71393),
     I = n(576705),
     p = n(309010),
@@ -89,7 +89,7 @@ function x(e) {
             continue;
         }
         if (n.type === s.Ip.CATEGORY) continue;
-        let i = f.A.getChannel(t);
+        let i = A.A.getChannel(t);
         if (null == i) {
             let i = n.channelType?.value;
             if (null != i && E.Le.has(i)) continue;
@@ -165,7 +165,7 @@ async function K(e, t, n) {
                     let n = B(e.favoriteChannels, s.Ip.REFERENCE_ORIGINAL);
                     if (null != n) return (i || V(n), !1);
                 }
-                let c = f.A.getChannel(a);
+                let c = A.A.getChannel(a);
                 ((e.favoriteChannels[a] = s.wL.create({
                     nickname: "",
                     type: s.Ip.REFERENCE_ORIGINAL,
@@ -200,7 +200,7 @@ function z(e) {
                 (x(i.favoriteChannels),
                     t &&
                         (0, y.TX)(
-                            n.type === s.Ip.CATEGORY ? null : (f.A.getChannel(e)?.type ?? null),
+                            n.type === s.Ip.CATEGORY ? null : (A.A.getChannel(e)?.type ?? null),
                             F(i.favoriteChannels),
                         ));
             },
@@ -225,7 +225,7 @@ async function Z() {
         t = e === P.l0 ? (0, N.PG)() : null;
     if (t?.length === 0) return;
     let n = { days: S.A.pruneInactiveThreadsDays, categoryIds: t },
-        i = A.default.getId();
+        i = f.default.getId();
     if (
         (i !== J || Date.now() - Q >= g.A.Millis.DAY) &&
         ((Q = Date.now()), (J = i), await (0, N.FT)(t), !q() || S.A.pruneInactiveThreadsScope !== e)
@@ -275,7 +275,7 @@ async function ei(e) {
     let n,
         i = S.A.autoAddThreadsMode;
     if ("never" === i || S.A.isFavorite(e)) return;
-    let r = f.A.getChannel(e);
+    let r = A.A.getChannel(e);
     if (null == r || !r.isThread() || !(r.isPrivate() || I.A.can(U.xB.VIEW_CHANNEL, r))) return;
     let a =
         (i === P.Gv && null != (n = null != (t = r.guild_id) ? h.A.getGuild(t)?.name : null) && (0, R.QN)(n)

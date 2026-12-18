@@ -10,7 +10,7 @@ var i = n(477900),
     u = n(844222),
     _ = n(146916);
 let E = { friction: 10, tension: 300 };
-class A extends r.Component {
+class f extends r.Component {
     _timeout;
     constructor(e) {
         (super(e), (this.state = { translateY: new d.A.Value(), reduceMotion: !1 }));
@@ -66,7 +66,7 @@ class A extends r.Component {
         };
     }
 }
-class f extends r.PureComponent {
+class A extends r.PureComponent {
     static contextType = u.C;
     static defaultProps = { className: _.kL, reverse: !1, hide: !1, animate: !0 };
     state = { unread: null, mention: null };
@@ -145,15 +145,15 @@ class f extends r.PureComponent {
                 mentionColor: u,
                 mentionTextColor: E,
             } = this.props,
-            { reducedMotion: f } = this.context;
+            { reducedMotion: A } = this.context;
         return (0, i.jsx)("div", {
             className: l ?? void 0,
-            children: (0, i.jsx)(A, {
+            children: (0, i.jsx)(f, {
                 hide: !0 === d || (null == e && null == t),
                 className: s()(o, null != t ? _.lE : _.gy, { [_.tm]: null != t && null != u }),
                 text: null != t ? n : r,
                 reverse: a,
-                animate: c && !f.enabled,
+                animate: c && !A.enabled,
                 mentionColor: null != t ? u : void 0,
                 mentionTextColor: null != t ? E : void 0,
                 onClick: this.handleClick,
@@ -161,4 +161,4 @@ class f extends r.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

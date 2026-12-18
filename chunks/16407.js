@@ -11,8 +11,8 @@ var r = n(404938),
     u = n(495867),
     _ = n(967198),
     E = n(129230),
-    A = n(676279),
-    f = n(453771),
+    f = n(676279),
+    A = n(453771),
     h = n(927578),
     I = n(694080),
     p = n(82498),
@@ -36,8 +36,8 @@ let O = function (e) {
         }),
             (0, I.sq)(T.U7l.PREMIUM_UPSELL_VIEWED, s, () => (0, p.uq)(g.e.LARGER_FILE_UPLOAD_UPSELL)));
     });
-    let O = (0, f.Iu)({ guildId: a, maxSize: n }),
-        R = (0, A.TM)() ? N.A : C.A;
+    let O = (0, A.Iu)({ guildId: a, maxSize: n }),
+        R = (0, f.TM)() ? N.A : C.A;
     return (0, i.jsx)(c.f5, {
         value: s,
         children: (0, i.jsx)(m.A, {

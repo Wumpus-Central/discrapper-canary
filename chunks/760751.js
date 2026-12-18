@@ -10,8 +10,8 @@ var r = n(855986),
     u = n(927813),
     _ = n(403362),
     E = n(723702),
-    A = n(661191),
-    f = n(652215),
+    f = n(661191),
+    A = n(652215),
     h = n(705751);
 let I = u.A.Millis.DAY,
     p = new l.A(),
@@ -102,7 +102,7 @@ class V extends r.Ay.PersistedStore {
         return p.values();
     }
     getDetectableGame(e) {
-        return p.get(A.default.cast(e));
+        return p.get(f.default.cast(e));
     }
     searchGamesByName(e) {
         if (null == e) return [];
@@ -225,7 +225,7 @@ class V extends r.Ay.PersistedStore {
         let i = e.id;
         v.has(i) ||
             (v.add(i),
-            c.default.track(f.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
+            c.default.track(A.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
                 application_id: i,
                 application_name: e.name ?? null,
                 match_type: t,
@@ -238,7 +238,7 @@ class V extends r.Ay.PersistedStore {
         if (P.has(i)) return;
         P.add(i);
         let r = null != n && "" !== n;
-        c.default.track(f.HAw.GAME_NAME_MATCH_FALLBACK, {
+        c.default.track(A.HAw.GAME_NAME_MATCH_FALLBACK, {
             matched_name: e,
             matched_game_id: t.id,
             exe_name: r ? (x(n) ?? null) : null,
@@ -251,7 +251,7 @@ class V extends r.Ay.PersistedStore {
             a = Date.now();
         (null == r || a - r >= D) &&
             (b.set(i, a),
-            c.default.track(f.HAw.GAME_BLOCKLIST_TRIGGERED, {
+            c.default.track(A.HAw.GAME_BLOCKLIST_TRIGGERED, {
                 block_type: t,
                 matched_entry: n,
                 game_name: e.gameName ?? e.origGameName,

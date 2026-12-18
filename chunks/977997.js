@@ -8,8 +8,8 @@ var a = n(435558),
     u = n(652215),
     _ = n(806931);
 let E = 0,
-    A = 0,
-    f = {},
+    f = 0,
+    A = {},
     h = new Set(),
     I = new Map(),
     p = {},
@@ -21,7 +21,7 @@ function S(e, t) {
     return (null == n && ((n = {}), (e[t] = n)), n);
 }
 function N(e) {
-    let t = f[u.ME] ?? {};
+    let t = A[u.ME] ?? {};
     s().each(t, (t, n) => {
         t.channelId === e && O(u.ME, n, () => null);
     });
@@ -31,7 +31,7 @@ function C(e) {
 }
 function O(e, t, n) {
     var i, r;
-    let a = S(f, e ?? u.ME),
+    let a = S(A, e ?? u.ME),
         s = a[t],
         l = n(s);
     if (s === l) return [!1, l, s];
@@ -77,21 +77,21 @@ function R(e, t) {
 }
 function y(e) {
     let { guild: t } = e;
-    (s().forEach(f[t.id], (e) => {
+    (s().forEach(A[t.id], (e) => {
         O(t.id, e.userId, () => null);
     }),
-        delete f[t.id]);
+        delete A[t.id]);
 }
 class L extends l.Ay.Store {
     static displayName = "VoiceStateStore";
     getAllVoiceStates() {
-        return f;
-    }
-    getVoiceStateVersion() {
         return A;
     }
+    getVoiceStateVersion() {
+        return f;
+    }
     getVoiceStates(e) {
-        return S(f, e ?? u.ME);
+        return S(A, e ?? u.ME);
     }
     getVoiceStatesForChannel(e) {
         return S(p, e);
@@ -156,14 +156,14 @@ let b = new L(o.h, {
     CONNECTION_OPEN: function (e) {
         let { user: t, sessionId: n } = e,
             a = null != i && i !== t.id;
-        return (a && ((f = {}), (p = {}), (g = {}), (m = {}), I.clear()), (i = t.id), (r = n), a);
+        return (a && ((A = {}), (p = {}), (g = {}), (m = {}), I.clear()), (i = t.id), (r = n), a);
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function () {
-        ((f = {}), (p = {}), (g = {}), (m = {}), I.clear());
+        ((A = {}), (p = {}), (g = {}), (m = {}), I.clear());
     },
     OVERLAY_INITIALIZE: function (e) {
         let { voiceStates: t, user: n, sessionId: a } = e;
-        for (let [e, n] of ((f = {}), (p = {}), (g = {}), (m = {}), Object.entries(t)))
+        for (let [e, n] of ((A = {}), (p = {}), (g = {}), (m = {}), Object.entries(t)))
             for (let [t, i] of Object.entries(n)) O(e, t, () => new c.A(i));
         ((i = n.id), (r = a));
     },
@@ -177,7 +177,7 @@ let b = new L(o.h, {
         return t.reduce((e, t) => {
             let [n, i, a] = R(t.guildId, t);
             return n
-                ? (t.sessionId === r && null != i && null != a && a.channelId !== i.channelId && (E += 1), A++, !0)
+                ? (t.sessionId === r && null != i && null != a && a.channelId !== i.channelId && (E += 1), f++, !0)
                 : e;
         }, !1);
     },
@@ -198,7 +198,7 @@ let b = new L(o.h, {
             t = t || i;
         }
         for (let n of e.removedVoiceStateUsers) (O(e.guildId, n, () => null), (t = !0));
-        return (t && A++, t);
+        return (t && f++, t);
     },
     RTC_CONNECTION_PLATFORM: function (e) {
         let { userId: t, channelId: n, platform: i } = e;

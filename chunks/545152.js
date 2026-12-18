@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(155718),
     _ = n(870801),
     E = n(358579),
-    A = n(149468),
-    f = n(224868),
+    f = n(149468),
+    A = n(224868),
     h = n(121681),
     I = n(7584),
     p = n(706727),
@@ -53,12 +53,12 @@ function j(e) {
         interactionLifecycleOptions: u,
     } = e;
     if (null == i.channel) return;
-    let { channel: _, guild: A } = i,
-        f = _.id,
-        h = A?.id,
+    let { channel: _, guild: f } = i,
+        A = _.id,
+        h = f?.id,
         I = {
             applicationId: t,
-            channelId: f,
+            channelId: A,
             guildId: h,
             data: n,
             nonce: u.nonce ?? (0, N.m)(),
@@ -73,7 +73,7 @@ function j(e) {
         onCreate: u.onCreate,
         onSuccess: u.onSuccess,
         onFailure: u.onFailure,
-        data: { interactionType: a.G.APPLICATION_COMMAND, applicationId: t, channelId: f },
+        data: { interactionType: a.G.APPLICATION_COMMAND, applicationId: t, channelId: A },
     }),
         null != r && r.length > 0
             ? (async function (e, t, n, i) {
@@ -262,7 +262,7 @@ n.d(
                             else if ("text" === l.type)
                                 if ((0, F.hT)(l.text)) t = l.text.trim();
                                 else {
-                                    let e = (0, f.f)(l.text, i.guild?.id, i.channel.id);
+                                    let e = (0, A.f)(l.text, i.guild?.id, i.channel.id);
                                     (r()(e?.type === "channelMention", `Failed to resolve ${l.text}`),
                                         (t = e.channelId));
                                 }
@@ -272,7 +272,7 @@ n.d(
                             else if ("text" === l.type)
                                 if ((0, F.hT)(l.text)) t = l.text.trim();
                                 else {
-                                    let e = (0, f.f)(l.text, i.guild?.id, i.channel.id, { allowUsers: !1 });
+                                    let e = (0, A.f)(l.text, i.guild?.id, i.channel.id, { allowUsers: !1 });
                                     (r()(e?.type === "roleMention", `Failed to resolve ${l.text}`), (t = e.roleId));
                                 }
                             else "textMention" === l.type && "@everyone" === l.text && (t = i.guild?.id);
@@ -282,7 +282,7 @@ n.d(
                             else if ("text" === l.type)
                                 if ((0, F.hT)(l.text)) t = l.text.trim();
                                 else {
-                                    let e = (0, f.f)(l.text, i.guild?.id, i.channel.id, { allowRoles: !1 });
+                                    let e = (0, A.f)(l.text, i.guild?.id, i.channel.id, { allowRoles: !1 });
                                     (r()(e?.type === "userMention", `Failed to resolve ${l.text}`), (t = e.userId));
                                 }
                             break;
@@ -293,7 +293,7 @@ n.d(
                             else if ("text" === l.type)
                                 if ((0, F.hT)(l.text)) t = l.text.trim();
                                 else {
-                                    let e = (0, f.f)(l.text, i.guild?.id, i.channel.id);
+                                    let e = (0, A.f)(l.text, i.guild?.id, i.channel.id);
                                     e?.type === "userMention"
                                         ? (t = e.userId)
                                         : e?.type === "roleMention"
@@ -346,7 +346,7 @@ n.d(
                 }
             if (null != t.execute)
                 return (
-                    A.Ay.trackWithMetadata(B.HAw.APPLICATION_COMMAND_USED, {
+                    f.Ay.trackWithMetadata(B.HAw.APPLICATION_COMMAND_USED, {
                         command_id: t.id,
                         application_id: t.applicationId,
                         command_type: t.type,

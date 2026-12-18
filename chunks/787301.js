@@ -9,15 +9,15 @@ let l = null,
     u = !1,
     _ = "unchecked",
     E = null;
-function A() {
+function f() {
     let e = s.default.getCurrentUser()?.id;
     return null == e ? null : `AgeVerificationStore_${e}`;
 }
-function f() {
+function A() {
     ((_ = "unchecked"), (E = null));
 }
 function h() {
-    let e = A();
+    let e = f();
     null != e && r.w.set(e, { reactiveCheckStatus: _, reactiveCheckMissAt: E });
 }
 function I() {
@@ -78,13 +78,13 @@ let g = new m(a.h, {
     INITIATE_AGE_VERIFICATION: I,
     CONNECTION_OPEN: function () {
         (!(function () {
-            let e = A();
-            if (null == e) return f();
+            let e = f();
+            if (null == e) return A();
             let t = r.w.get(e);
-            if (null == t || "object" != typeof t) return f();
+            if (null == t || "object" != typeof t) return A();
             let n = t.reactiveCheckStatus ?? "unchecked",
                 i = t.reactiveCheckMissAt ?? null;
-            "miss" === n && null != i && Date.now() - i >= 864e5 ? f() : ((_ = n), (E = i));
+            "miss" === n && null != i && Date.now() - i >= 864e5 ? A() : ((_ = n), (E = i));
         })(),
             I());
     },

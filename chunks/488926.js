@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(857071),
     _ = n(152007),
     E = n(95701),
-    A = n(260509),
-    f = n(34457),
+    f = n(260509),
+    A = n(34457),
     h = n(46653),
     I = n(734057),
     p = n(696451),
@@ -126,7 +126,7 @@ function x(e) {
     } = e;
     if (o) return G(i.id, n, R, r);
     let c = (s = null != s ? { ...m.A.getUnsafeMutableRoles(i.id), ...s } : m.A.getUnsafeMutableRoles(i.id))[
-            (0, A.af)(i)
+            (0, f.af)(i)
         ],
         _ = null != c ? c.permissions : L;
     if (null != n)
@@ -166,7 +166,7 @@ function k(e) {
         t = null != e ? g.A.getGuild(e) : null;
     } else ((r = r ?? {}), (t = i));
     if (null == t) return R;
-    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, A.bM)(t, o)) return w(y, t, o, s);
+    if (!(o === T.default.getCurrentUser()?.id && c.A.isViewingRoles(t.id)) && (0, f.bM)(t, o)) return w(y, t, o, s);
     let u = p.Ay.getMember(t.id, o);
     return x({
         userId: o,
@@ -229,7 +229,7 @@ n.d(
             } else n = t;
             if (null == n) return !1;
             let s = m.A.getEveryoneRole(n);
-            return !(!(0, f._m)(s, e) || r().some(i, (t) => a.zy(t.deny, e)));
+            return !(!(0, A._m)(s, e) || r().some(i, (t) => a.zy(t.deny, e)));
         },
         MJ: function (e, t) {
             let n,
@@ -333,10 +333,10 @@ n.d(
         },
         s9: B,
         wO: function (e, t, n, i) {
-            return !!(null != t && (0, A.bM)(e, t)) || (null != n && (null == i || (0, S.zA)(n, i)));
+            return !!(null != t && (0, f.bM)(e, t)) || (null != n && (null == i || (0, S.zA)(n, i)));
         },
         wT: function (e) {
-            return r().some(m.A.getUnsafeMutableRoles(e.id), (e) => e.hoist && (0, f._m)(e, C.xBc.ADMINISTRATOR))
+            return r().some(m.A.getUnsafeMutableRoles(e.id), (e) => e.hoist && (0, A._m)(e, C.xBc.ADMINISTRATOR))
                 ? void 0
                 : (e.ownerId ?? void 0);
         },

@@ -10,12 +10,12 @@ var i,
     u = n(847374),
     _ = n(964486),
     E = n(37948),
-    A = n(129230),
-    f = n(652215),
+    f = n(129230),
+    A = n(652215),
     h = (((i = {}).PRIMARY = "primary"), (i.SECONDARY = "secondary"), i);
 function I(e) {
     let { analyticsLocations: t, distributor: n, gameId: i, level: r } = e;
-    A.default.track(f.HAw.PLAY_CTA_IMPRESSION, { location_stack: t, distributor: n, game_id: i, level: r });
+    f.default.track(A.HAw.PLAY_CTA_IMPRESSION, { location_stack: t, distributor: n, game_id: i, level: r });
 }
 var p = n(146587);
 function m(e) {
@@ -37,7 +37,7 @@ function m(e) {
             0 !== t.length &&
                 (!(function (e) {
                     let { analyticsLocations: t, gameId: n, distributors: i } = e;
-                    A.default.track(f.HAw.PLAY_CTA_DISPLAYED, { location_stack: t, game_id: n, distributors: i });
+                    f.default.track(A.HAw.PLAY_CTA_DISPLAYED, { location_stack: t, game_id: n, distributors: i });
                 })({
                     analyticsLocations: i,
                     gameId: n,
@@ -55,7 +55,7 @@ function m(e) {
     function L(e, t, r, a) {
         (!(function (e) {
             let { analyticsLocations: t, distributor: n, gameId: i, level: r } = e;
-            A.default.track(f.HAw.PLAY_CTA_CLICKED, { location_stack: t, distributor: n, game_id: i, level: r });
+            f.default.track(A.HAw.PLAY_CTA_CLICKED, { location_stack: t, distributor: n, game_id: i, level: r });
         })({ analyticsLocations: i, distributor: t, gameId: n, level: a }),
             S?.({ action: r }),
             N?.(),

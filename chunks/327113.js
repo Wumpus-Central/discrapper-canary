@@ -11,8 +11,8 @@ var i = n(477900),
     _ = n(129230),
     E = n(203982);
 (n(323874), n(14289), n(35956));
-var A = n(671325),
-    f = n(620632),
+var f = n(671325),
+    A = n(620632),
     h = n(799226),
     I = n(676279),
     p = n(652215);
@@ -44,27 +44,27 @@ let m = function (e) {
                     () => null != n.modalGlowEntry && null != n.modalGlowIdle && null != n.modalGlowExit,
                     [n.modalGlowEntry, n.modalGlowIdle, n.modalGlowExit],
                 ),
-                A = (0, r.useCallback)(async () => {
+                f = (0, r.useCallback)(async () => {
                     if (!E() && !d) {
                         (c(!0), o(!1), s(!1));
                         try {
                             let e = Date.now(),
                                 [n, r, a] = await Promise.all([
-                                    f.Bo.get({
+                                    A.Bo.get({
                                         url: t
                                             ? "https://cdn.discordapp.com/assets/content/26968a6375b676097d7234b043b61312b8037f45d077c91b621ead07c6b0544b.mov"
                                             : "https://cdn.discordapp.com/assets/content/49d12c146442880c181fcc5502a49bd31d7537c2d6d5255aa2ad6b3d668553e7.webm",
                                         binary: !0,
                                         rejectWithError: !0,
                                     }),
-                                    f.Bo.get({
+                                    A.Bo.get({
                                         url: t
                                             ? "https://cdn.discordapp.com/assets/content/e1b69b796171027073273beebfee03fdf466010bf89a2ff116deccaec44d7c6f.mov"
                                             : "https://cdn.discordapp.com/assets/content/ad6e3d6f3a4bb6a1debd45bc21e47b7f522685c3facc578bd2129aa4cd795f40.webm",
                                         binary: !0,
                                         rejectWithError: !0,
                                     }),
-                                    f.Bo.get({
+                                    A.Bo.get({
                                         url: t
                                             ? "https://cdn.discordapp.com/assets/content/7c384bc29166872d908b60c5faec0d00d9bd960267a8943331c456018ede5e7d.mov"
                                             : "https://cdn.discordapp.com/assets/content/54bef6c79e1a3e1c2ec8f0d4a208643a7e203dc4c94e3463e6c6b38f6f4bdb23.webm",
@@ -91,8 +91,8 @@ let m = function (e) {
                 }, [E, d, t]);
             return (
                 (0, r.useEffect)(() => {
-                    e && A();
-                }, [e, A]),
+                    e && f();
+                }, [e, f]),
                 (0, r.useEffect)(
                     () => () => {
                         (null != n.modalGlowEntry && window.URL.revokeObjectURL(n.modalGlowEntry),
@@ -104,13 +104,13 @@ let m = function (e) {
                 { mediaUrls: n, isSuccess: a, isFailure: l, isLoading: d }
             );
         })(e),
-        { status: a } = (0, h.CE)(e ? A.A : null);
+        { status: a } = (0, h.CE)(e ? f.A : null);
     return { mediaUrls: t, isSuccess: n && a === h.BW.Loaded, isLoading: i || a === h.BW.Loading };
 };
 var g = n(794899);
 let T = (e) => {
-    let { children: t, isConfirmationStep: n, isEligibleForWowMoment: a, shouldPrefetchWowMoment: A } = e,
-        f = (0, l.bG)([c.Ay], () => c.Ay.useReducedMotion),
+    let { children: t, isConfirmationStep: n, isEligibleForWowMoment: a, shouldPrefetchWowMoment: f } = e,
+        A = (0, l.bG)([c.Ay], () => c.Ay.useReducedMotion),
         [h, I] = (0, r.useState)("entry"),
         T = (0, r.useRef)(null),
         S = (0, r.useRef)(null),
@@ -122,9 +122,9 @@ let T = (e) => {
         }, [h]),
         [O, R] = (0, r.useState)(!1);
     (0, r.useEffect)(() => {
-        A && R(!0);
-    }, [A]);
-    let { mediaUrls: y, isSuccess: L } = m(!f && a && O),
+        f && R(!0);
+    }, [f]);
+    let { mediaUrls: y, isSuccess: L } = m(!A && a && O),
         b = (0, r.useRef)(null),
         [D, v] = (0, r.useState)(!1),
         [P, M] = (0, r.useState)(!1),
@@ -136,9 +136,9 @@ let T = (e) => {
             n &&
             !G &&
             "none" === U &&
-            (f || !L
+            (A || !L
                 ? (w("static"),
-                  f ||
+                  A ||
                       (x(!0),
                       _.default.track(p.HAw.PREMIUM_BRAND_REFRESH_WOW_MOMENT_ASSETS_NOT_LOADED_ON_CONFIRMATION)),
                   (e = !1))
@@ -151,7 +151,7 @@ let T = (e) => {
             _.default.track(p.HAw.PREMIUM_BRAND_REFRESH_WOW_MOMENT_VIEWED, {
                 wow_moment_type: e ? "animated" : "static",
             }));
-    }, [f, a, n, L, G, U]),
+    }, [A, a, n, L, G, U]),
     (0, r.useEffect)(() => {
         function e() {
             (v(!0), C());

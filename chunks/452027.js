@@ -12,9 +12,9 @@ var i = n(477900),
 function E(e) {
     let { successMessage: t, errorMessage: n, helperText: r, trailing: s, helperTextId: l, errorMessageId: u } = e,
         E = (0, i.jsx)("div", {}),
-        A = null != s;
+        f = null != s;
     return (null != n && "" !== n
-        ? ((A = !0),
+        ? ((f = !0),
           (E = (0, i.jsxs)("div", {
               className: _.lI,
               role: "alert",
@@ -24,7 +24,7 @@ function E(e) {
               ],
           })))
         : null != t && "" !== t
-          ? ((A = !0),
+          ? ((f = !0),
             (E = (0, i.jsxs)("div", {
                 className: _.lI,
                 children: [
@@ -33,8 +33,8 @@ function E(e) {
                 ],
             })))
           : null != r &&
-            ((A = !0), (E = (0, i.jsx)(c.E, { variant: "body-xs/normal", color: "text-subtle", id: l, children: r }))),
-    A)
+            ((f = !0), (E = (0, i.jsx)(c.E, { variant: "body-xs/normal", color: "text-subtle", id: l, children: r }))),
+    f)
         ? (0, i.jsxs)("div", { className: _.JA, children: [E, s] })
         : null;
 }
@@ -49,8 +49,8 @@ n.d(
                     required: a,
                     disabled: o,
                     description: d,
-                    helperText: A,
-                    children: f,
+                    helperText: f,
+                    children: A,
                     errorMessage: h,
                     successMessage: I,
                     role: p,
@@ -71,28 +71,28 @@ n.d(
                         u = r.useId(),
                         _ = r.useId(),
                         E = r.useId(),
-                        A = r.useId(),
                         f = r.useId(),
+                        A = r.useId(),
                         h = r.useId(),
                         I = null != n && "" !== n,
                         p = null != l && "" !== l,
                         m = (null != a && "" !== a) || (null != s && "" !== s),
                         g = [];
-                    (p && g.push(A), m && g.push(E), o && g.push(h));
+                    (p && g.push(f), m && g.push(E), o && g.push(h));
                     let T = g.length > 0 ? g.join(" ") : void 0;
                     return r.useMemo(
                         () => ({
                             labelId: I ? u : void 0,
                             controlId: t ?? _,
                             describedById: T,
-                            errorMessageId: null != i && "" !== i ? f : void 0,
+                            errorMessageId: null != i && "" !== i ? A : void 0,
                             helperTextId: m ? E : void 0,
-                            descriptionId: p ? A : void 0,
+                            descriptionId: p ? f : void 0,
                             trailingAuxiliaryContentId: o ? h : void 0,
                             isLabelHovered: d,
                             setIsLabelHovered: c,
                         }),
-                        [I, u, t, _, T, i, f, m, E, p, A, o, h, d, c],
+                        [I, u, t, _, T, i, A, m, E, p, f, o, h, d, c],
                     );
                 })(e, { hasTrailingAuxiliaryContent: null != O }),
                 {
@@ -142,7 +142,7 @@ n.d(
                 V = (0, i.jsx)(E, {
                     successMessage: I,
                     errorMessage: h,
-                    helperText: A,
+                    helperText: f,
                     trailing: O,
                     helperTextId: P,
                     errorMessageId: D,
@@ -182,7 +182,7 @@ n.d(
                             : null,
                         (0, i.jsxs)("div", {
                             className: _.A4,
-                            children: ["function" == typeof f ? f(y) : f, "under-control" === C ? V : null],
+                            children: ["function" == typeof A ? A(y) : A, "under-control" === C ? V : null],
                         }),
                     ],
                 }),
@@ -203,7 +203,7 @@ n.d(
                 successMessage: u,
                 layout: _,
                 layoutConfig: E,
-                ...A
+                ...f
             } = e;
             return {
                 fieldProps: {
@@ -221,7 +221,7 @@ n.d(
                     layout: _,
                     layoutConfig: E,
                 },
-                props: A,
+                props: f,
             };
         },
     },

@@ -9,8 +9,8 @@ var i = n(909504),
     u = n(260509),
     _ = n(734057),
     E = n(517019),
-    A = n(71393),
-    f = n(309010),
+    f = n(71393),
+    A = n(309010),
     h = n(287809),
     I = n(975571),
     p = n(661191),
@@ -31,7 +31,7 @@ function L() {
 }
 function b(e) {
     if (!L() || null == e) return !1;
-    let t = A.A.getGuild(e);
+    let t = f.A.getGuild(e);
     return null != t && (0, u.wh)(t);
 }
 function D(e) {
@@ -50,7 +50,7 @@ function M(e) {
         l = !(t && !n) || (a && r);
     if (e.isNSFW() && l) return !0;
     let o = e.guild_id,
-        c = A.A.getGuild(o);
+        c = f.A.getGuild(o);
     return null != c && (0, u.wh)(c) && l;
 }
 function U(e) {
@@ -58,7 +58,7 @@ function U(e) {
         n = (0, r.bG)([E.A], () => E.A.didAgree(e?.guild_id)),
         a = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
         l = (0, d.aX)(i.t.AGE_GATED_SPACES),
-        o = (0, r.bG)([A.A], () => A.A.getGuild(e?.guild_id)),
+        o = (0, r.bG)([f.A], () => f.A.getGuild(e?.guild_id)),
         c = !(n && !a) || (l && t);
     return null != e && ((!!e.isNSFW() && !!c) || (null != o && !!(0, u.wh)(o) && !!c));
 }
@@ -142,18 +142,18 @@ n.d(
                     teen: n ? C.intl.format(C.t["8tk6bB"], {}) : C.intl.format(C.t.XQZvwn, {}),
                     unverified: n ? C.intl.string(C.t.V6Gmu9) : C.intl.string(C.t["5rygLk"]),
                 },
-                A = C.intl.string(n ? C.t.xi46lg : C.t.ZmwvDc);
+                f = C.intl.string(n ? C.t.xi46lg : C.t.ZmwvDc);
             return c
                 ? t
                     ? {
-                          title: A,
+                          title: f,
                           description: _?.teen ?? E.teen,
                           agreement: C.intl.string(null != _ ? C.t.FDSSia : C.t.Zt4Mf4),
                           modalType: a.A5.NSFW_CHANNEL_AGE_VERIFY,
                           emphasiseDisagree: null != _,
                       }
                     : {
-                          title: A,
+                          title: f,
                           description: _?.unverified ?? E.unverified,
                           agreement: C.intl.string(C.t.FDSSia),
                           modalType: a.A5.NSFW_CHANNEL_AGE_VERIFY,
@@ -168,7 +168,7 @@ n.d(
                         modalType: a.A5.NSFW_CHANNEL_UNDERAGE,
                     }
                   : {
-                        title: A,
+                        title: f,
                         description: _?.adult ?? E.adult,
                         agreement: C.intl.string(C.t.wVq7uo),
                         modalType: a.A5.NSFW_CHANNEL_VERIFIED,
@@ -178,9 +178,9 @@ n.d(
         kK: function (e, t, n) {
             let i;
             if (b(e)) {
-                let i = t ?? f.Ay.getCurrentlySelectedChannelId(),
+                let i = t ?? A.Ay.getCurrentlySelectedChannelId(),
                     r = null != i ? _.A.getChannel(i) : null;
-                if (M(r) && (0, o.Tw)(A.A.getGuild(e), r)) return;
+                if (M(r) && (0, o.Tw)(f.A.getGuild(e), r)) return;
                 let a = null != n && y.has(n) ? n : S.w_.NSFW_SERVER;
                 (0, m.yO)(a);
                 return;
@@ -215,7 +215,7 @@ n.d(
         zt: function (e) {
             if (P.has(e)) return S.ln.DATE_OF_BIRTH;
             if ((0, T.r)()) return S.ln.AGE_ASSURANCE;
-            let t = _.A.getChannel(f.Ay.getChannelId());
+            let t = _.A.getChannel(A.Ay.getChannelId());
             return h.default.getCurrentUser()?.nsfwAllowed === !1 && (M(t) || y.has(e))
                 ? S.ln.AGE_ASSURANCE
                 : S.ln.DATE_OF_BIRTH;

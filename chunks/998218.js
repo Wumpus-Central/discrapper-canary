@@ -10,7 +10,7 @@ var i = n(477450),
 let u = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
     _ = /^.*\.discordapp\.net$/,
     E = /^.*\.media\.discordapp\.net$/,
-    A = new Set([
+    f = new Set([
         "media.tenor.com",
         "media.tenor.co",
         "c.tenor.com",
@@ -18,9 +18,9 @@ let u = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
         "media.giphy.com",
         "i.giphy.com",
     ]),
-    f = r().v4().source,
+    A = r().v4().source,
     h = RegExp(
-        `(?:(?:(?:[a-z]+:)?//)|www\\.)(?:[^\\s:@]+(?::[^\\s@]*)?@)?(?:localhost|${f}|(?:[a-z\\u00a1-\\uffff0-9-_]+\\.)+(?:(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#][^\\s"]*)?`,
+        `(?:(?:(?:[a-z]+:)?//)|www\\.)(?:[^\\s:@]+(?::[^\\s@]*)?@)?(?:localhost|${A}|(?:[a-z\\u00a1-\\uffff0-9-_]+\\.)+(?:(?:[a-z\\u00a1-\\uffff]{2,})))(?::\\d{2,5})?(?:[/?#][^\\s"]*)?`,
         "ig",
     ),
     I = new Set([
@@ -71,7 +71,7 @@ function N(e, t, n) {
 function C(e) {
     if (null == e) return !1;
     let t = d.A.toURLSafe(e);
-    return null != t && A.has(t.hostname);
+    return null != t && f.has(t.hostname);
 }
 function O(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];

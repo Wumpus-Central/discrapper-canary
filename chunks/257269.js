@@ -51,15 +51,15 @@ let d = /^\d{1,20}$/,
                 if (null != l) return l;
                 if (c.size >= 100) return Promise.reject(Error("Automatic activity link lookup limit reached"));
                 let E = u,
-                    { signal: A } = _,
-                    f = (0, s.fZ)(async () => {
-                        let n = await o(e, t, { signal: A });
+                    { signal: f } = _,
+                    A = (0, s.fZ)(async () => {
+                        let n = await o(e, t, { signal: f });
                         if (E === u) {
                             if (null == n) throw Error("Activity link unavailable");
                             a.h.dispatch({ type: "CUSTOM_ACTIVITY_LINK_FETCH_SUCCESS", applicationId: e, link: n });
                         }
-                    }, A);
-                return (c.set(r, f), f);
+                    }, f);
+                return (c.set(r, A), A);
             },
             d9: async function (e, t, n) {
                 let i = n ?? void 0;

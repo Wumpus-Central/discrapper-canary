@@ -10,20 +10,20 @@ var i = n(991690),
     u = n(935213);
 let _ = new Map();
 async function E(e, t, n, r, a) {
-    if (null != r || n === i.U.DEMO) return { ticket: await f(e, t, n, r, a), prefetched: !1 };
-    let s = A(e, t, n),
+    if (null != r || n === i.U.DEMO) return { ticket: await A(e, t, n, r, a), prefetched: !1 };
+    let s = f(e, t, n),
         l = _.get(s);
     if ((_.delete(s), null != l && l.expiresAt > Date.now()))
         try {
             let e = await l.ticket;
             if (null != e) return { ticket: e, prefetched: !0 };
         } catch {}
-    return { ticket: await f(e, t, n), prefetched: !1 };
+    return { ticket: await A(e, t, n), prefetched: !1 };
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return [o.default.getId(), e, t ?? "", n ?? ""].join(":");
 }
-async function f(e, t, n, o, d) {
+async function A(e, t, n, o, d) {
     let _;
     n !== i.U.DEMO &&
         null != (_ = h(e)) &&
@@ -32,11 +32,11 @@ async function f(e, t, n, o, d) {
     (null != o && ((E.invite_channel_id = o.channelId), (E.invite_message_id = o.messageId)),
         null != t && (E.channel_id = t),
         null != n && ((E.surface = n), n === i.U.DEMO && null != d && (E.share_ticket = d)));
-    let A = (function () {
+    let f = (function () {
         let e = (0, s.f)();
         if (null != e) return { [u.T]: e };
     })();
-    return (await a.Bo.post({ url: c.Rsh.APPLICATION_PROXY_TICKET(e), body: E, headers: A, rejectWithError: !0 })).body
+    return (await a.Bo.post({ url: c.Rsh.APPLICATION_PROXY_TICKET(e), body: E, headers: f, rejectWithError: !0 })).body
         .ticket;
 }
 function h(e) {
@@ -57,10 +57,10 @@ n.d(
         },
         Gt: E,
         M: async function (e, t, n) {
-            let i = A(e, t, n),
+            let i = f(e, t, n),
                 r = _.get(i);
             if (null != r && r.expiresAt > Date.now()) return { alreadyPrefetched: !0 };
-            let a = f(e, t, n),
+            let a = A(e, t, n),
                 s = { ticket: a, expiresAt: Date.now() + 6e4 };
             _.set(i, s);
             try {
@@ -74,7 +74,7 @@ n.d(
             return (0, a.TP)() + c.Rsh.APPLICATION_PROXY_TICKET(e);
         },
         WL: function (e, t, n, i) {
-            _.set(A(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });
+            _.set(f(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });
         },
         ah: h,
     },

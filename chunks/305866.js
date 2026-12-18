@@ -13,15 +13,15 @@ n.d(
         M: c,
         l: function (e) {
             let { ref: t, ...n } = e,
-                { children: u, impressionType: _, impression: E, disableTrack: A, returnRef: f, ...h } = n,
+                { children: u, impressionType: _, impression: E, disableTrack: f, returnRef: A, ...h } = n,
                 I = r.useRef(null),
                 p = r.useRef(null),
                 [m, g] = r.useState(!1),
                 T = m ? p : I;
-            ((0, s.tj)(T, { returnRef: f }),
+            ((0, s.tj)(T, { returnRef: A }),
                 r.useContext(d.A)(
                     { type: _, name: E?.impressionName, properties: E?.impressionProperties },
-                    { disableTrack: A },
+                    { disableTrack: f },
                 ));
             let S = r.useCallback(
                     (e) => {

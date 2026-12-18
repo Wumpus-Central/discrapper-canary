@@ -1,6 +1,6 @@
 n.d(t, { A: () => D });
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     r = n(613412),
     a = n(855986),
     s = n(620632),
@@ -19,8 +19,8 @@ var l = n(477900),
     x = n(503698),
     v = n.n(x),
     _ = n(607399),
-    T = n(43990),
-    b = n(331322),
+    b = n(43990),
+    T = n(331322),
     y = n(534514),
     I = n(834730),
     S = n(241003),
@@ -29,27 +29,27 @@ var l = n(477900),
     R = n(146587),
     O = n(690807);
 let M = N.A.getArticleURL(j.MVz.VERIFICATION_FAQ);
-class P extends i.PureComponent {
+class P extends l.PureComponent {
     static defaultProps = { types: [j.Fz7.CAPTCHA], onCaptchaVerify: j.tEg, onLogout: j.tEg };
     renderFields() {
-        let { types: e, captchaKey: t, theme: n, onCaptchaVerify: i } = this.props;
-        return (0, l.jsx)(l.Fragment, {
+        let { types: e, captchaKey: t, theme: n, onCaptchaVerify: l } = this.props;
+        return (0, i.jsx)(i.Fragment, {
             children: e.map((e) =>
                 e === j.Fz7.CAPTCHA
-                    ? (0, l.jsx)(S.A, { onVerify: i, theme: n }, t)
-                    : (0, l.jsx)(T.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
+                    ? (0, i.jsx)(S.A, { onVerify: l, theme: n }, t)
+                    : (0, i.jsx)(b.$, { onClick: () => this.handleClick(e), text: E.A.getButtonTitle(e) }, e),
             ),
         });
     }
     render() {
-        return (0, l.jsxs)(b.B, {
+        return (0, i.jsxs)(T.B, {
             gap: 16,
             className: O.Ot,
             align: "center",
             direction: "vertical",
             justify: "center",
             children: [
-                (0, l.jsxs)(b.B, {
+                (0, i.jsxs)(T.B, {
                     gap: 16,
                     fullWidth: !1,
                     className: v()(O.kL, { [O.Fr]: _.Fr }),
@@ -57,25 +57,25 @@ class P extends i.PureComponent {
                     direction: "vertical",
                     justify: "center",
                     children: [
-                        (0, l.jsxs)(b.B, {
+                        (0, i.jsxs)(T.B, {
                             align: "center",
                             direction: "vertical",
                             justify: "center",
                             gap: 16,
                             children: [
-                                (0, l.jsx)("div", { className: O.Sl }),
-                                (0, l.jsxs)(b.B, {
+                                (0, i.jsx)("div", { className: O.Sl }),
+                                (0, i.jsxs)(T.B, {
                                     className: O.FS,
                                     gap: 4,
                                     align: "center",
                                     direction: "vertical",
                                     justify: "center",
                                     children: [
-                                        (0, l.jsx)(y.D, {
+                                        (0, i.jsx)(y.D, {
                                             variant: "heading-xl/medium",
                                             children: R.intl.string(R.t.Iz0kDg),
                                         }),
-                                        (0, l.jsx)(I.E, {
+                                        (0, i.jsx)(I.E, {
                                             variant: "body-md/normal",
                                             children: R.intl.format(R.t["0rqMV5"], { helpCenterURL: M }),
                                         }),
@@ -83,7 +83,7 @@ class P extends i.PureComponent {
                                 }),
                             ],
                         }),
-                        (0, l.jsx)(b.B, {
+                        (0, i.jsx)(T.B, {
                             gap: 16,
                             direction: "vertical",
                             justify: "center",
@@ -92,30 +92,30 @@ class P extends i.PureComponent {
                         }),
                     ],
                 }),
-                (0, l.jsxs)(b.B, {
+                (0, i.jsxs)(T.B, {
                     gap: 8,
                     align: "center",
                     direction: "vertical",
                     justify: "center",
                     children: [
-                        (0, l.jsx)(I.E, {
+                        (0, i.jsx)(I.E, {
                             variant: "body-sm/normal",
                             className: O.qr,
                             children: R.intl.string(R.t.qqYun3),
                         }),
-                        (0, l.jsxs)(b.B, {
+                        (0, i.jsxs)(T.B, {
                             gap: 8,
                             align: "center",
                             direction: "horizontal",
                             justify: "center",
                             children: [
-                                (0, l.jsx)(I.E, {
+                                (0, i.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
                                     children: R.intl.format(R.t.WL51ZR, { supportURL: N.A.getSubmitRequestURL() }),
                                 }),
-                                (0, l.jsx)("div", { className: v()(O.qr, O.mf), children: "\u2022" }),
-                                (0, l.jsx)(I.E, {
+                                (0, i.jsx)("div", { className: v()(O.qr, O.mf), children: "\u2022" }),
+                                (0, i.jsx)(I.E, {
                                     variant: "body-sm/semibold",
                                     className: O.qr,
                                     children: R.intl.format(R.t.Hv7ztc, { logoutOnClick: this.props.onLogout }),
@@ -137,16 +137,16 @@ var k = n(87404),
 function D() {
     let { action: e, theme: t } = (0, a.cf)([C.A, A.A], () => ({ action: C.A.getAction(), theme: A.A.theme })),
         x = E.A.getVerificationTypes(e),
-        [v, _] = i.useState(0),
-        T = (0, m.Ay)(x);
-    function b() {
+        [v, _] = l.useState(0),
+        b = (0, m.Ay)(x);
+    function T() {
         ((0, d.Cw)(),
             (0, o.mM)(
                 async () => {
                     let { default: e } = await Promise.all([n.e(647999), n.e(689913), n.e(248069)]).then(
                         n.bind(n, 9124),
                     );
-                    return (t) => (0, l.jsx)(e, { ...t });
+                    return (t) => (0, i.jsx)(e, { ...t });
                 },
                 { modalKey: k.H1, Layer: g.Ay },
             ));
@@ -161,7 +161,7 @@ function D() {
             {},
             [x.toString()],
         ),
-        i.useEffect(
+        l.useEffect(
             () => (
                 f.A.disable(),
                 () => {
@@ -170,24 +170,24 @@ function D() {
             ),
             [],
         ),
-        i.useEffect(() => {
-            T?.[0] === j.Fz7.PHONE &&
+        l.useEffect(() => {
+            b?.[0] === j.Fz7.PHONE &&
                 x?.[0] === j.Fz7.EMAIL &&
                 (0, o.mM)(
                     async () => {
                         let { Alert: e } = await Promise.all([n.e(844331), n.e(542369)]).then(n.bind(n, 291064));
                         return (t) =>
-                            (0, l.jsx)(e, {
+                            (0, i.jsx)(e, {
                                 ...t,
                                 title: R.intl.string(R.t.KLnLIP),
                                 body: R.intl.string(R.t.XGbCq3),
                                 confirmText: R.intl.string(R.t["3oK4qw"]),
                             });
                     },
-                    { modalKey: k.Pr, Layer: g.Ay, onCloseCallback: b },
+                    { modalKey: k.Pr, Layer: g.Ay, onCloseCallback: T },
                 );
-        }, [x, T]),
-        (0, l.jsx)(P, {
+        }, [x, b]),
+        (0, i.jsx)(P, {
             types: x,
             captchaKey: v,
             onCaptchaVerify: function (e) {
@@ -203,7 +203,7 @@ function D() {
             theme: t,
             onClick: (e) => {
                 e === j.Fz7.EMAIL_OR_PHONE || e === j.Fz7.EMAIL || e === j.Fz7.REVERIFY_EMAIL
-                    ? b()
+                    ? T()
                     : (0, o.mM)(
                           async () => {
                               let { default: e } = await Promise.all([
@@ -216,7 +216,7 @@ function D() {
                                   n.e(84704),
                               ]).then(n.bind(n, 615715));
                               return (t) =>
-                                  (0, l.jsx)(e, { layerContext: g.OH, reason: h.d.USER_ACTION_REQUIRED, ...t });
+                                  (0, i.jsx)(e, { layerContext: g.OH, reason: h.d.USER_ACTION_REQUIRED, ...t });
                           },
                           { modalKey: L.V, Layer: g.Ay },
                       );
@@ -228,7 +228,7 @@ function D() {
                             n.bind(n, 397927),
                         );
                         return (t) =>
-                            (0, l.jsx)(e, {
+                            (0, i.jsx)(e, {
                                 title: R.intl.string(R.t["2jxGer"]),
                                 subtitle: R.intl.string(R.t.SUnWBB),
                                 confirmText: R.intl.string(R.t["2jxGer"]),

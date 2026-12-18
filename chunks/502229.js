@@ -10,8 +10,8 @@ var r = n(192308),
     u = n(775602),
     _ = n(652215),
     E = n(185928);
-let A = window.matchMedia("(prefers-reduced-motion: reduce)"),
-    f = window.matchMedia("(prefers-contrast: more)"),
+let f = window.matchMedia("(prefers-reduced-motion: reduce)"),
+    A = window.matchMedia("(prefers-contrast: more)"),
     h = window.matchMedia("(prefers-contrast: less)"),
     I = window.matchMedia("(prefers-color-scheme: dark)"),
     p = window.matchMedia("(prefers-color-scheme: light)"),
@@ -26,13 +26,13 @@ n.d(
     {
         A: {
             initBasic() {
-                (A.addListener(this.handleSystemPrefersReducedMotionChanged),
-                    this.handleSystemPrefersReducedMotionChanged(A),
+                (f.addListener(this.handleSystemPrefersReducedMotionChanged),
+                    this.handleSystemPrefersReducedMotionChanged(f),
                     I.addListener(this.handleSystemColorPreferencesChanged),
                     p.addListener(this.handleSystemColorPreferencesChanged),
                     m.addListener(this.handleSystemColorPreferencesChanged),
                     this.handleSystemColorPreferencesChanged(),
-                    f.addListener(this.handleSystemPrefersContrastChanged),
+                    A.addListener(this.handleSystemPrefersContrastChanged),
                     h.addListener(this.handleSystemPrefersContrastChanged),
                     this.handleSystemPrefersContrastChanged());
             },
@@ -73,7 +73,7 @@ n.d(
             },
             handleSystemPrefersContrastChanged() {
                 let e = "no-preference";
-                (f.matches ? (e = "more") : h.matches && (e = "less"), c.Jb(e));
+                (A.matches ? (e = "more") : h.matches && (e = "less"), c.Jb(e));
             },
         },
         D: T,

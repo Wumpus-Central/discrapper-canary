@@ -1,6 +1,6 @@
-var i = n(477900);
+var l = n(477900);
 n(582128);
-var l = n(194261),
+var i = n(194261),
     s = n(182694),
     r = n(703305);
 n.d(
@@ -8,17 +8,17 @@ n.d(
     {},
     {
         p: function () {
-            return (0, i.jsx)("div", {
+            return (0, l.jsx)("div", {
                 className: r.X7,
                 [s.zZ]: !0,
-                children: (0, i.jsx)("div", {
+                children: (0, l.jsx)("div", {
                     className: r.GG,
-                    children: (0, i.jsx)(l.LockIcon, { size: "xs", color: "currentColor" }),
+                    children: (0, l.jsx)(i.LockIcon, { size: "xs", color: "currentColor" }),
                 }),
             });
         },
         v: function () {
-            return (0, i.jsx)("div", { className: r.pQ, [s.zZ]: !0 });
+            return (0, l.jsx)("div", { className: r.pQ, [s.zZ]: !0 });
         },
     },
 );

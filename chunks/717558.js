@@ -23,10 +23,10 @@ n.d(
                 [d, c, u] = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [l.A, a.Ay, s.A, r.A],
                 _ = c.getVoiceChannelId(),
                 E = null != _ ? d.getVoiceStateForChannel(_, t) : null,
-                A = i && (E?.mute || E?.selfMute),
-                f = u.isSpeaking(t, o) && !A,
+                f = i && (E?.mute || E?.selfMute),
+                A = u.isSpeaking(t, o) && !f,
                 h = u.isSoundSharing(t) && n;
-            return f || h;
+            return A || h;
         },
     },
 );

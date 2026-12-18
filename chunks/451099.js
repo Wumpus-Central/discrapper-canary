@@ -9,18 +9,20 @@ var i = n(439372),
 let u = new a.A("CallDisplaySleepManager"),
     _ = null,
     E = !1,
-    A = Promise.resolve();
-function f() {
-    A = A.then(async () => {
-        if (E) null == _ && (_ = (await d.Ay.blockDisplaySleep()) ?? null);
-        else {
-            if (null == _) return;
-            let e = _;
-            ((_ = null), d.Ay.unblockDisplaySleep(e));
-        }
-    }).catch((e) => {
-        u.error("Failed to update the display sleep blocker", e);
-    });
+    f = Promise.resolve();
+function A() {
+    f = f
+        .then(async () => {
+            if (E) null == _ && (_ = (await d.Ay.blockDisplaySleep()) ?? null);
+            else {
+                if (null == _) return;
+                let e = _;
+                ((_ = null), d.Ay.unblockDisplaySleep(e));
+            }
+        })
+        .catch((e) => {
+            u.error("Failed to update the display sleep blocker", e);
+        });
 }
 function h() {
     let e,
@@ -29,7 +31,7 @@ function h() {
             (c.A.getVideoParticipants(e).length > 0 ||
                 (c.A.getStreamParticipants(e).length > 0 && s.A.getAllActiveStreamsForChannel(e).length > 0) ||
                 (c.A.getActivityParticipants(e).length > 0 && null != r.Ay.getSelfEmbeddedActivityForChannel(e)));
-    t !== E && ((E = t), f());
+    t !== E && ((E = t), A());
 }
 class I extends i.A {
     _initialize() {
@@ -38,7 +40,7 @@ class I extends i.A {
             (this.stores = new Map().set(l.A, h).set(c.A, h).set(s.A, h).set(r.Ay, h));
     }
     _terminate() {
-        ((E = !1), f());
+        ((E = !1), A());
     }
 }
 let p = new I();

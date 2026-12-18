@@ -9,8 +9,8 @@ var i,
     u,
     _,
     E,
-    A,
     f,
+    A,
     h,
     I,
     p,
@@ -79,8 +79,8 @@ function F(e) {
             return null;
     }
 }
-var B = (((A = {}).TEXT = "text"), (A.IMAGE = "image"), A),
-    V = (((f = {}).NONE = "none"), (f.SMALL = "small"), (f.MEDIUM = "medium"), (f.LARGE = "large"), f),
+var B = (((f = {}).TEXT = "text"), (f.IMAGE = "image"), f),
+    V = (((A = {}).NONE = "none"), (A.SMALL = "small"), (A.MEDIUM = "medium"), (A.LARGE = "large"), A),
     H = (((h = {}).NONE = "none"), (h.SMALL = "small"), (h.MEDIUM = "medium"), (h.LARGE = "large"), h),
     j = (((I = {}).CLIP = "clip"), (I.SCREENSHOT = "screenshot"), (I.VOICE_CLIP = "voice_clip"), I),
     W =

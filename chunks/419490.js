@@ -15,8 +15,8 @@ let c = (0, n(945810).mj)({
 var u = n(696016);
 let _ = { clipsEnabledSource: u.$D.UNSET, version: 0, enableAutoclipping: null };
 var E = n(458977),
-    A = n(110742),
-    f = n(652215),
+    f = n(110742),
+    A = n(652215),
     h = n(753070);
 let I = "default",
     p = "Discord Clips",
@@ -93,17 +93,17 @@ function Q(e, t) {
     let n = !1;
     for (let i of e)
         for (let e of t)
-            null != (0, A.hL)(i, e) && (B.set(i.attachmentId, [...(B.get(i.attachmentId) ?? []), e]), (n = !0));
+            null != (0, f.hL)(i, e) && (B.set(i.attachmentId, [...(B.get(i.attachmentId) ?? []), e]), (n = !0));
     return n;
 }
 function J(e) {
     if (!E.A.getConfig({ location: "trackClipMessage" }).enableDistributedClips) return !1;
-    let t = e.attachments?.filter((e) => (0, i.Lt)(e.flags ?? 0, f.sbO.IS_CLIP)) ?? [];
+    let t = e.attachments?.filter((e) => (0, i.Lt)(e.flags ?? 0, A.sbO.IS_CLIP)) ?? [];
     if (0 === t.length || V.has(e.id)) return !1;
     let n = (function (e, t) {
         let n = [];
         for (let i of t) {
-            let t = (0, A.Vi)(i);
+            let t = (0, f.Vi)(i);
             null != t && n.push({ ...t, messageId: e.id, channelId: e.channel_id, attachmentId: i.id });
         }
         return n;
@@ -111,7 +111,7 @@ function J(e) {
     V.set(e.id, n);
     let r = (function (e) {
             let { message_reference: t } = e;
-            if (t?.message_id != null && (null == t.type || t.type === f.SH7.DEFAULT)) return t.message_id;
+            if (t?.message_id != null && (null == t.type || t.type === A.SH7.DEFAULT)) return t.message_id;
         })(e),
         a = !(null == r || e.author?.id !== o.default.getId() || F.has(r)) && (F.add(r), !0),
         s = !1;
@@ -460,8 +460,8 @@ let ee = new Z(a.h, {
         },
         RTC_CONNECTION_FLAGS: function (e) {
             U[e.userId] = {
-                clipsEnabled: (0, i.Lt)(e.flags, f.Ajs.CLIPS_ENABLED),
-                allowVoiceRecording: (0, i.Lt)(e.flags, f.Ajs.ALLOW_VOICE_RECORDING),
+                clipsEnabled: (0, i.Lt)(e.flags, A.Ajs.CLIPS_ENABLED),
+                allowVoiceRecording: (0, i.Lt)(e.flags, A.Ajs.ALLOW_VOICE_RECORDING),
             };
         },
         CLIPS_SHOW_CALL_WARNING: function (e) {

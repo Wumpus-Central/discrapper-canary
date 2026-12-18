@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i,
     r = n(488428),
     a =
@@ -68,4 +68,4 @@ class E extends o.A {
         }
     };
 }
-let A = new E();
+let f = new E();

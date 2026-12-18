@@ -18,14 +18,14 @@ function u(e) {
 }
 var _ = n(36149),
     E = n(895595),
-    A = n(40449);
-function f(e) {
+    f = n(40449);
+function A(e) {
     if (null != e) return (0, _.Sr)(e) ? r.F.LIGHTBOX : void 0;
 }
 function h(e) {
     var t;
     let { entryPoint: r, onClose: s, onComplete: o, onCancel: d, incodeParameters: c } = e,
-        u = (t = c?.method) === A.VF.FACIAL_AGE_ESTIMATION || t === A.VF.ID_VERIFICATION ? c.method : null,
+        u = (t = c?.method) === f.VF.FACIAL_AGE_ESTIMATION || t === f.VF.ID_VERIFICATION ? c.method : null,
         _ =
             null != c && null != u
                 ? {
@@ -63,12 +63,12 @@ function h(e) {
                       })
                     : (0, i.jsx)(e, { pickerMode: !0, entryPoint: r, onComplete: o, onCancel: d, ...t });
         },
-        { modalKey: A.SW, onCloseCallback: s, backdropStyle: f(r), Layer: l.Ay },
+        { modalKey: f.SW, onCloseCallback: s, backdropStyle: A(r), Layer: l.Ay },
     );
 }
 function I(e) {
     let { onClose: t, entryPoint: r, webviewUrl: s, verificationVendorName: o, incodeParameters: d, ...c } = e;
-    if (o === A.XM.INCODE && u(r))
+    if (o === f.XM.INCODE && u(r))
         return (
             !!(
                 null != d &&
@@ -85,7 +85,7 @@ function I(e) {
                 let { default: e } = await Promise.all([n.e(300559), n.e(918024), n.e(324947)]).then(n.bind(n, 662558));
                 return (t) => (0, i.jsx)(e, { webviewUrl: s, entryPoint: r, ...c, ...t });
             },
-            { modalKey: A.SW, onCloseCallback: t, backdropStyle: f(r), Layer: l.Ay, dismissable: !1 },
+            { modalKey: f.SW, onCloseCallback: t, backdropStyle: A(r), Layer: l.Ay, dismissable: !1 },
         ),
         !0)
     );
@@ -96,7 +96,7 @@ function p(e, t) {
             let { default: e } = await Promise.all([n.e(787813), n.e(409609)]).then(n.bind(n, 475376));
             return (t) => (0, i.jsx)(e, { ...t });
         },
-        { modalKey: A.NC, backdropStyle: f(e), Layer: l.Ay, onCloseCallback: t },
+        { modalKey: f.NC, backdropStyle: A(e), Layer: l.Ay, onCloseCallback: t },
     );
 }
 let m = {
@@ -136,14 +136,14 @@ let m = {
                           ]).then(n.bind(n, 877790));
                           return (t) => (0, i.jsx)(e, { ...t, entryPoint: r });
                       },
-                      { modalKey: A.NC, backdropStyle: f(r), Layer: l.Ay, onCloseCallback: t },
+                      { modalKey: f.NC, backdropStyle: A(r), Layer: l.Ay, onCloseCallback: t },
                   );
         })();
     },
     showManualReviewWebview: function (e, t) {
         return I({
             webviewUrl: e,
-            verificationVendorName: A.XM.K_ID,
+            verificationVendorName: f.XM.K_ID,
             entryPoint: d.q1.MANUAL_REVIEW,
             onComplete: () => {},
             onClose: t,
@@ -156,7 +156,7 @@ let m = {
                 let { default: e } = await Promise.all([n.e(787813), n.e(272647)]).then(n.bind(n, 986362));
                 return (n) => (0, i.jsx)(e, { ...n, teenAgeRange: t, decidedPassed: r });
             },
-            { modalKey: A.xO },
+            { modalKey: f.xO },
         );
     },
     showManualReviewPendingModal: function () {
@@ -165,7 +165,7 @@ let m = {
                 let { default: e } = await Promise.all([n.e(787813), n.e(492758)]).then(n.bind(n, 174453));
                 return (t) => (0, i.jsx)(e, { ...t });
             },
-            { modalKey: A.v7 },
+            { modalKey: f.v7 },
         );
     },
     showManualReviewFallbackModal: p,

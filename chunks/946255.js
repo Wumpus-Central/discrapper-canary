@@ -17,8 +17,8 @@ n.d(
                 messageId: u,
                 locationObject: _,
                 analyticsLocations: E,
-                referrerId: A,
-                inviterUserId: f,
+                referrerId: f,
+                inviterUserId: A,
                 remoteJoinPlatform: h,
             } = e;
             i.default.track(r.HAw.APPLICATION_OPENED, {
@@ -33,8 +33,8 @@ n.d(
                 message_id: u,
                 location: _,
                 location_stack: E,
-                referrer_id: A,
-                invite_inviter_id: f,
+                referrer_id: f,
+                invite_inviter_id: A,
                 remote_join_platform: h,
             });
         },

@@ -32,8 +32,8 @@ var i,
         (s.FULLSCREEN = "f"),
         (s.MUTE = "m"),
         s),
-    A = (((l = {}).SM = "sm"), (l.MD = "md"), (l.LG = "lg"), l),
-    f = (((o = {}).SM = "sm"), (o.MD = "md"), (o.LG = "lg"), o),
+    f = (((l = {}).SM = "sm"), (l.MD = "md"), (l.LG = "lg"), l),
+    A = (((o = {}).SM = "sm"), (o.MD = "md"), (o.LG = "lg"), o),
     h =
         (((d = {}).VISIBILITY = "visibility"),
         (d.FOCUS = "focus"),
@@ -43,4 +43,4 @@ var i,
         (d.BUFFERING_RECOVERY = "buffering_recovery"),
         (d.PICTURE_IN_PICTURE = "picture_in_picture"),
         d);
-n.d(t, {}, { KB: h, Q6: c, SB: _, TJ: E, h$: u, n4: f, oA: A });
+n.d(t, {}, { KB: h, Q6: c, SB: _, TJ: E, h$: u, n4: A, oA: f });

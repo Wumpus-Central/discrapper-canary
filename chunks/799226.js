@@ -14,7 +14,7 @@ function _(e, t) {
 function E(e, t) {
     console.error("Rive file load error", e, t);
 }
-function A(e) {
+function f(e) {
     let t = c((e) => e.riveOverrideCache);
     return null == e ? null : t[e];
 }
@@ -26,7 +26,7 @@ n.d(
         CE: function (e) {
             let t = e instanceof ArrayBuffer ? e.byteLength.toString() : e?.toString(),
                 n = "object" == typeof e && e instanceof ArrayBuffer,
-                i = A(t),
+                i = f(t),
                 s = (function () {
                     let e = (0, o.G9)().experiments?.enabledExperiments,
                         [t] = (0, r.useState)(() => e?.includes("rive-web-perf") ?? !1);
@@ -75,7 +75,7 @@ n.d(
             let n = c.getState().riveOverrideCache;
             c.setState({ riveOverrideCache: { ...n, [e]: t } });
         },
-        Gy: A,
+        Gy: f,
         m2: function (e) {
             return null != c((e) => e.riveOverrideCache)[e];
         },

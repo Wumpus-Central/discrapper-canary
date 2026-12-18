@@ -45,11 +45,11 @@ function u() {
 }
 var _ = n(747556),
     E = n(953764);
-function A(e, t, n) {
+function f(e, t, n) {
     let i = (t ? (n ? 372 : 272) : 200) / 2 - 8;
     return Math.max(-i, Math.min(i, e));
 }
-function f(e) {
+function A(e) {
     let { caretConfig: t } = e,
         { position: n, align: r, customOffset: a } = t,
         { isRichTooltip: l, richTooltipPadding: o } = (0, _.w6)(),
@@ -58,12 +58,12 @@ function f(e) {
     let c =
             "custom" === r && null != a
                 ? {
-                      "--custom-caret-offset-x": ["top", "bottom"].includes(n) ? `${A(a, l, d)}px` : "0px",
-                      "--custom-caret-offset-y": ["left", "right"].includes(n) ? `${A(a, l, d)}px` : "0px",
+                      "--custom-caret-offset-x": ["top", "bottom"].includes(n) ? `${f(a, l, d)}px` : "0px",
+                      "--custom-caret-offset-y": ["left", "right"].includes(n) ? `${f(a, l, d)}px` : "0px",
                   }
                 : void 0,
-        f = s()(E.caret, E[`caret--${n}`], E[`caret--${r}`]);
-    return (0, i.jsx)("div", { className: f, style: c, children: (0, i.jsx)(u, {}) });
+        A = s()(E.caret, E[`caret--${n}`], E[`caret--${r}`]);
+    return (0, i.jsx)("div", { className: A, style: c, children: (0, i.jsx)(u, {}) });
 }
 var h = n(710778);
 function I(e) {
@@ -73,7 +73,7 @@ function I(e) {
             targetElementRef: a,
             targetElement: u,
             anchorRef: E,
-            id: A,
+            id: f,
             content: I,
             position: p = "top",
             align: m = "center",
@@ -114,13 +114,13 @@ function I(e) {
                     o = T?.customOffset ?? n ?? 0,
                     u = { position: T?.position ?? (0, h.l8)(r), align: a, customOffset: "custom" === a ? o : void 0 },
                     _ = (0, i.jsxs)("div", {
-                        id: A,
+                        id: f,
                         className: s()(c.YL, { [c.mj]: C }),
                         role: "tooltip",
                         "data-position": r,
                         "data-mana-component": "tooltip",
                         children: [
-                            (0, i.jsx)(f, { caretConfig: u }),
+                            (0, i.jsx)(A, { caretConfig: u }),
                             (0, i.jsx)("div", {
                                 className: c.rv,
                                 children:

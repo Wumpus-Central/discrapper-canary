@@ -9,10 +9,10 @@ var i = n(582128),
     u = n(734057),
     _ = n(309010),
     E = n(967198),
-    A = n(129230),
-    f = n(149468),
+    f = n(129230),
+    A = n(149468),
     h = n(686757);
-let I = (0, o.trackMaker)({ analyticEventConfigs: A.lG, dispatcher: d.h, TRACK_ACTION_NAME: "TRACK" });
+let I = (0, o.trackMaker)({ analyticEventConfigs: f.lG, dispatcher: d.h, TRACK_ACTION_NAME: "TRACK" });
 function p(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
@@ -22,14 +22,14 @@ function p(e) {
     n || (0, h.Vm)(e);
     let s = a?.guild_id ?? E.A.getGuildId(),
         l = a?.channel_id ?? _.Ay.getChannelId(s),
-        d = (0, A.kk)({
+        d = (0, f.kk)({
             impression_type: r,
             location: (0, h.g$)(),
-            ...(0, f.H$)(s),
-            ...(0, f.dI)(u.A.getChannel(l)),
+            ...(0, A.H$)(s),
+            ...(0, A.dI)(u.A.getChannel(l)),
             ...a,
         });
-    t ? (0, h.eE)(null, null) : (null != i && null != r && ((0, A.Qe)(i, d), I(i, d)), (0, h.eE)(i, d));
+    t ? (0, h.eE)(null, null) : (null != i && null != r && ((0, f.Qe)(i, d), I(i, d)), (0, h.eE)(i, d));
 }
 n.d(
     t,

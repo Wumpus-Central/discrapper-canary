@@ -13,21 +13,21 @@ n.d(
                 u = n.id === t.getId(),
                 _ = a && !s,
                 E = null != c && c === r?.sync_id,
-                A = d?.party != null && r?.party?.id === d.party.id,
-                f = o?.userId != null && o?.userId === n.id;
+                f = d?.party != null && r?.party?.id === d.party.id,
+                A = o?.userId != null && o?.userId === n.id;
             return {
                 user: n,
                 activity: r,
                 hasSpotifyAccount: a,
                 canPlaySpotify: s,
                 notPlayable: _,
-                syncingWithParty: A,
-                syncingWithUser: f,
+                syncingWithParty: f,
+                syncingWithUser: A,
                 isCurrentUser: u,
                 currentUserTrackId: c,
                 playingSameTrack: E,
                 playDisabled: u || _ || E,
-                syncDisabled: u || f || A,
+                syncDisabled: u || A || f,
             };
         },
     },

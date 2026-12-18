@@ -23,8 +23,8 @@ var i,
     u = n(652215),
     _ = n(427483),
     E = n(371822),
-    A = n(970908);
-function f(e) {
+    f = n(970908);
+function A(e) {
     if (null != e) return e === u.NJ8.LIGHT || "light" === e ? "light" : "dark";
 }
 let h = /\.([a-zA-Z0-9]+)$/,
@@ -66,14 +66,14 @@ let T = {
         video_player_transcript: { variant: "video", property: "transcript" },
     },
     S = {
-        1: A.A,
+        1: f.A,
         2: "https://cdn.discordapp.com/assets/content/d4fc1c99b3e3044530f08ede0156d1d43a13bf78f0f539e240b63f2d4dad3554.webm",
         3: "https://cdn.discordapp.com/assets/content/864e5841fd9af8da3c50ad6d6220bee54e8c2da2d36d3c85d0a5ae95cdbf095e.webm",
         4: "https://cdn.discordapp.com/assets/content/926d445a2ed98a4feaf27f2eda8553aeca4d16f70bd6c2adc90f891c1805eade.webm",
     };
 function N(e, t, n, i, r) {
     var l, o, u;
-    let A,
+    let f,
         h,
         p,
         g,
@@ -123,7 +123,7 @@ function N(e, t, n, i, r) {
             break;
         }
         case "game_tile": {
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.assets.gameTileDark
                 ? (g = e.config.assets.gameTileDark)
                 : "light" === t && null != e.config.assets.gameTileLight
@@ -132,7 +132,7 @@ function N(e, t, n, i, r) {
             break;
         }
         case "logo_type": {
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.assets.logotypeDark
                 ? (g = e.config.assets.logotypeDark)
                 : "light" === t && null != e.config.assets.logotypeLight
@@ -142,7 +142,7 @@ function N(e, t, n, i, r) {
         }
         case "cosponsor_logo_type": {
             if (null == e.config.cosponsorMetadata) return null;
-            let t = f(n);
+            let t = A(n);
             "dark" === t && null != e.config.cosponsorMetadata.logotypeDark
                 ? (g = e.config.cosponsorMetadata.logotypeDark)
                 : "light" === t && null != e.config.cosponsorMetadata.logotypeLight
@@ -167,14 +167,14 @@ function N(e, t, n, i, r) {
     let O =
         ((l = e.id),
         (o = g),
-        (u = { theme: N ? f(n) : void 0 }),
-        (A = (function (e, t, n) {
+        (u = { theme: N ? A(n) : void 0 }),
+        (f = (function (e, t, n) {
             if (t.startsWith("blob:")) return t.split("?", 1).at(0) ?? t;
             let i = c.CI;
             return t.includes("/") ? ((i = c.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
-        })(l, o, { theme: f(u?.theme) })),
+        })(l, o, { theme: A(u?.theme) })),
         (p = null != (h = y(o)) && I.includes(h)),
-        { url: A, mimetype: h, isAnimated: p });
+        { url: f, mimetype: h, isAnimated: p });
     return C && null == O.mimetype ? null : O;
 }
 function C(e) {

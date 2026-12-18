@@ -28,7 +28,7 @@ class E {
         return d.default.keys(this._set)[0];
     }
 }
-let A = new (class {
+let f = new (class {
         requested;
         constructor() {
             this.requested = new E(() => new Set());
@@ -41,7 +41,7 @@ let A = new (class {
         }
         finishRequesting(e, t) {
             let n = this.requested.get(e);
-            (t.forEach((e) => n.delete(e)), A.compact(e));
+            (t.forEach((e) => n.delete(e)), f.compact(e));
         }
         getRequested(e) {
             return this.requested.get(e);
@@ -59,20 +59,20 @@ let A = new (class {
             0 === this.requested.get(e).size && this.requested.delete(e);
         }
     })(),
-    f = null;
+    A = null;
 function h(e, t) {
     let n = !1;
     (t.forEach((t) => {
         let { loaded: i, firstMessage: r } = u.A.getMessage(t);
-        i || null != r || (A.request(e.id, t), (n = !0));
+        i || null != r || (f.request(e.id, t), (n = !0));
     }),
-        n && null == f && (f = setTimeout(I, 0)));
+        n && null == A && (A = setTimeout(I, 0)));
 }
 async function I() {
     try {
-        for (; A.hasNext();)
+        for (; f.hasNext();)
             await (async function (e) {
-                let t = A.getNextBatch(e, 10);
+                let t = f.getNextBatch(e, 10);
                 try {
                     if (0 === t.length) return;
                     let n = o.A.getChannel(e)?.guild_id;
@@ -83,11 +83,11 @@ async function I() {
                     l.h.dispatch({ type: "LOAD_FORUM_POSTS", guildId: n, threads: i });
                 } catch (e) {
                 } finally {
-                    A.finishRequesting(e, t);
+                    f.finishRequesting(e, t);
                 }
-            })(A.next());
+            })(f.next());
     } finally {
-        f = null;
+        A = null;
     }
 }
 n.d(
@@ -107,10 +107,10 @@ n.d(
                     (n
                         ? h(s, [e.id])
                         : (function (e, t) {
-                              if (A.hasRequested(e.id, t)) return;
+                              if (f.hasRequested(e.id, t)) return;
                               let n = (0, c.S)(e.id),
                                   i = n.findIndex((e) => e === t),
-                                  r = n.slice(i, i + 5).filter((t) => !A.hasRequested(e.id, t));
+                                  r = n.slice(i, i + 5).filter((t) => !f.hasRequested(e.id, t));
                               h(e, r);
                           })(s, e.id)),
                 { loaded: i, firstMessage: t ? r : null }

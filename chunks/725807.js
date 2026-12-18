@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(866665),
     _ = n(531685),
     E = n(783420),
-    A = n(572079),
-    f = n(682901),
+    f = n(572079),
+    A = n(682901),
     h = n(347789);
 n.d(
     t,
@@ -38,12 +38,12 @@ n.d(
                     ...v
                 } = e,
                 P = (0, l.bG)([_.A], () => _.A.isFocused()),
-                M = (0, A.A)({
+                M = (0, f.A)({
                     subscriptionTier: t,
                     buttonTextOverride: p?.textOverride,
                     defaultTextOverride: p?.subscribeText,
                 }),
-                U = b ?? (t === f.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
+                U = b ?? (t === A.pe.TIER_1 ? o.$n.Colors.PRIMARY : o.$n.Colors.GREEN),
                 w = (0, i.jsxs)(d.wL, {
                     "data-migration-pending": !0,
                     disabled: M.disabled,
@@ -51,7 +51,7 @@ n.d(
                     color: U,
                     size: a,
                     className: R,
-                    wrapperClassName: s()({ [h.PJ]: y && t === f.pe.TIER_2, [h.Up]: y && t === f.pe.TIER_1 }, I),
+                    wrapperClassName: s()({ [h.PJ]: y && t === A.pe.TIER_2, [h.Up]: y && t === A.pe.TIER_1 }, I),
                     buttonShineClassName:
                         "buttonShineClassName" in v
                             ? v.buttonShineClassName

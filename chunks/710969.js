@@ -9,10 +9,10 @@ var i = n(323889),
     u = n(506988),
     _ = n(977416),
     E = n(577090);
-function A(e) {
+function f(e) {
     return Object.keys(E.TY).includes(u.uF[e]);
 }
-let f = {
+let A = {
         [u.uF.QUEST_BAR]: u.p9.DESKTOP_ACCOUNT_PANEL_AREA,
         [u.uF.QUEST_BAR_V2]: u.p9.DESKTOP_ACCOUNT_PANEL_AREA,
         [u.uF.QUEST_BAR_MOBILE]: u.p9.MOBILE_HOME_DOCK_AREA,
@@ -23,7 +23,7 @@ let f = {
     },
     h = new Set([u.uF.QUEST_HOME_HERO_SHELF]);
 function I(e) {
-    return f[e];
+    return A[e];
 }
 function p(e) {
     return {
@@ -90,7 +90,7 @@ n.d(
             return null == e ? "" : new Date(e).toLocaleDateString(l.default.locale, t);
         },
         gO: function (e, t) {
-            if (!A(t)) return !1;
+            if (!f(t)) return !1;
             let n = u.uF[t];
             return (0, r.Lt)(e.dismissedQuestContent, E.TY[n]);
         },
@@ -116,7 +116,7 @@ n.d(
             let s = r.get(e)?.replacementId;
             if (null != s) return i.get(s);
         },
-        vy: A,
+        vy: f,
         xn: function (e, t) {
             if ((null != t && E.cY.has(t)) || (t === i.p.QUEST && h.has(e))) return !1;
             let n = I(e);

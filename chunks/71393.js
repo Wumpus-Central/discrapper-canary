@@ -22,7 +22,7 @@ function E(e, t, n) {
     let i = e.get(t);
     null != i && e.set(t, (0, r.hZ)(i, "guildTheme", n));
 }
-class A extends s.yW {
+class f extends s.yW {
     static displayName = "GuildStore";
     database = this.addKVDatabase("guilds", _);
     initialize() {
@@ -41,7 +41,7 @@ class A extends s.yW {
         return this.database.length();
     }
 }
-let f = new A(
+let A = new f(
     {
         BACKGROUND_SYNC: (e, t) => {
             let { guilds: n } = e;
@@ -128,4 +128,4 @@ let f = new A(
     },
     a.P4.getCachedBridgedStoreMode(),
 );
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

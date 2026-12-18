@@ -255,7 +255,7 @@ let _ = Object.freeze({
         down: 81,
         up: 82,
     }),
-    A = Object.freeze({
+    f = Object.freeze({
         a: 65,
         s: 83,
         d: 68,
@@ -390,7 +390,7 @@ let _ = Object.freeze({
             "'": 222,
         }),
     });
-var f =
+var A =
         (((r = {})[(r.WINDOWS = 1)] = "WINDOWS"),
         (r[(r.MACOS = 2)] = "MACOS"),
         (r[(r.LINUX = 3)] = "LINUX"),
@@ -419,4 +419,4 @@ var f =
         (s[(s.Back = 3)] = "Back"),
         (s[(s.Forward = 4)] = "Forward"),
         s);
-n.d(t, { N$: () => l.U }, { C8: _, G1: d, Nu: A, RX: I, V8: E, Yy: c, dh: h, g$: f, mi: o, zY: u });
+n.d(t, { N$: () => l.U }, { C8: _, G1: d, Nu: f, RX: I, V8: E, Yy: c, dh: h, g$: A, mi: o, zY: u });

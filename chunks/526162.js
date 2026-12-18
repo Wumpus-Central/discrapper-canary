@@ -9,15 +9,15 @@ var i = n(855986),
     u = n(350972),
     _ = n(652215),
     E = n(49999),
-    A = n(211824),
-    f = n(682901);
+    f = n(211824),
+    A = n(682901);
 let h = { client: { desktop: u.LW.DEFAULT, coachmarkImpressions: 0 } },
     I = !0;
 function p(e) {
-    return (0, l.z9)(e) && !(0, s.$X)(A.vB.APP_ICON);
+    return (0, l.z9)(e) && !(0, s.$X)(f.vB.APP_ICON);
 }
 function m(e) {
-    return (0, l.z9)(e) && (0, s.$X)(A.vB.APP_ICON);
+    return (0, l.z9)(e) && (0, s.$X)(f.vB.APP_ICON);
 }
 function g() {
     (I = !c.Ay.canUsePremiumAppIcons(o.default.getCurrentUser())) && !p(h.client.desktop) && T(S());
@@ -29,7 +29,7 @@ function T(e) {
             d.default.track(_.HAw.APP_ICON_UPDATED, {
                 icon_id: e,
                 user_premium_tier: o.default.getCurrentUser()?.premiumType,
-                icon_premium_tier: e !== u.LW.DEFAULT ? f.PremiumTypes.TIER_2 : null,
+                icon_premium_tier: e !== u.LW.DEFAULT ? A.PremiumTypes.TIER_2 : null,
             }));
 }
 function S() {

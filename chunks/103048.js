@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(834730),
     _ = n(939249),
     E = n(534514),
-    A = n(43990),
-    f = n(847374),
+    f = n(43990),
+    A = n(847374),
     h = n(866665),
     I = n(778858),
     p = n(565645),
@@ -101,8 +101,8 @@ let ei = (e) => {
             isDisplayingJoinGuildButtonInPopout: a,
             closePopout: l,
         } = e,
-        { id: o, icon: c, name: A } = n,
-        f = K.Ay.getGuildIconURL({ id: o, icon: c, size: 32, canAnimate: !0 }),
+        { id: o, icon: c, name: f } = n,
+        A = K.Ay.getGuildIconURL({ id: o, icon: c, size: 32, canAnimate: !0 }),
         h = (r = r ?? !0) || n.isDiscoverable();
     function I() {
         n.isDiscoverable() ? (l(), (0, $.Z2)(o, {})) : r && (l(), (0, V.pX)(P.BVt.CHANNEL(o, H.Ay.getChannelId(o))));
@@ -117,11 +117,11 @@ let ei = (e) => {
                 height: 32,
                 className: et.__invalid_guildIconContainer,
                 children:
-                    null != f && h
+                    null != A && h
                         ? (0, i.jsxs)(_.D, {
-                              "aria-label": A,
+                              "aria-label": f,
                               onClick: I,
-                              children: [(0, i.jsx)("img", { src: f, alt: "", className: et.$f }), " :"],
+                              children: [(0, i.jsx)("img", { src: A, alt: "", className: et.$f }), " :"],
                           })
                         : (0, i.jsx)(U.Ay, { size: U.Ay.Sizes.SMALL, className: et.oi, guild: n }),
             }),
@@ -140,12 +140,12 @@ let ei = (e) => {
                                       children: (0, i.jsx)(E.D, {
                                           className: et.J5,
                                           variant: "heading-sm/semibold",
-                                          children: (0, i.jsx)(d.A, { children: A }),
+                                          children: (0, i.jsx)(d.A, { children: f }),
                                       }),
                                   })
                                 : (0, i.jsx)(E.D, {
                                       variant: "heading-sm/semibold",
-                                      children: (0, i.jsx)(d.A, { children: A }),
+                                      children: (0, i.jsx)(d.A, { children: f }),
                                   }),
                         ],
                     }),
@@ -198,7 +198,7 @@ function er(e) {
             sourceType: u,
             joinedEmojiSourceGuildRecord: _,
             emoji: E,
-            isFetching: A,
+            isFetching: f,
         } = (function (e) {
             let { emojiId: t, refreshPositionKey: n, skipKnownGuildEmojiFetch: i = !1 } = e,
                 { joinedEmojiSourceGuildRecord: a, emoji: s } = (0, y.cf)([b.Ay, L.A], () => {
@@ -218,8 +218,8 @@ function er(e) {
                 d = null != t && !(i && null != s) && (!l || o),
                 [c, u] = r.useState(d),
                 [_, E] = r.useState(null),
-                A = null != a ? v.GO.createFromGuildRecord(a) : null,
-                [f, h] = r.useState(A),
+                f = null != a ? v.GO.createFromGuildRecord(a) : null,
+                [A, h] = r.useState(f),
                 [I, p] = r.useState(null),
                 [m, g] = r.useState(null),
                 T = r.useRef(n);
@@ -247,7 +247,7 @@ function er(e) {
                         : T.current?.();
                 }, [t, d]),
                 {
-                    expressionSourceGuild: f,
+                    expressionSourceGuild: A,
                     expressionSourceApplication: I,
                     expressionSourcePack: m,
                     sourceType: _,
@@ -258,7 +258,7 @@ function er(e) {
                 }
             );
         })({ emojiId: t.emojiId, refreshPositionKey: a });
-    return A
+    return f
         ? (0, i.jsx)(J.Y0, {})
         : (0, i.jsx)(c.l, {
               "aria-label": t.name,
@@ -352,8 +352,8 @@ function ea(e) {
             },
         }),
         eE = q && el && !ed && ((K && ea) || !K),
-        eA = V && d === v.rV.PACK && null != E,
-        ef = e_.emojiDescription,
+        ef = V && d === v.rV.PACK && null != E,
+        eA = e_.emojiDescription,
         eh = (0, M.i)({
             emojiId: a.emojiId,
             currentGuildId: eu,
@@ -367,7 +367,7 @@ function ea(e) {
         [em, eg] = r.useState(!1),
         eT = en || (q && !$) || null != h;
     return (0, i.jsxs)(J.Uq, {
-        className: s()(et.Bm, et.Os, { [et.x1]: eA }),
+        className: s()(et.Bm, et.Os, { [et.x1]: ef }),
         children: [
             (function () {
                 async function e() {
@@ -401,12 +401,12 @@ function ea(e) {
                                             className: et.cC,
                                             children: a.name,
                                         }),
-                                        !eA &&
-                                            null != ef &&
+                                        !ef &&
+                                            null != eA &&
                                             (0, i.jsx)(u.E, {
                                                 variant: "body-sm/normal",
                                                 className: et.t,
-                                                children: ef,
+                                                children: eA,
                                             }),
                                     ],
                                 }),
@@ -430,7 +430,7 @@ function ea(e) {
                               ? (0, i.jsx)("div", {
                                     "data-button-hoisted-classname-wrapper": !0,
                                     className: et.lI,
-                                    children: (0, i.jsx)(A.$, {
+                                    children: (0, i.jsx)(f.$, {
                                         variant: "primary",
                                         size: "sm",
                                         text: e_.text,
@@ -461,7 +461,7 @@ function ea(e) {
                     ],
                 });
             })(),
-            eA &&
+            ef &&
                 (0, i.jsx)(R.A, {
                     pack: E,
                     isNitroTier2: z.Ay.isPremium(w, ee.PremiumTypes.TIER_2),
@@ -508,7 +508,7 @@ function ea(e) {
                                                     color: "none",
                                                     children: t,
                                                 }),
-                                                (0, i.jsx)(f.ChevronSmallDownIcon, {
+                                                (0, i.jsx)(A.ChevronSmallDownIcon, {
                                                     size: "md",
                                                     color: "currentColor",
                                                     className: s()(et.ZB, { [et.cP]: !em }),
@@ -592,7 +592,7 @@ function es(e) {
                       ? (0, i.jsx)("div", {
                             "data-button-hoisted-classname-wrapper": !0,
                             className: et.lI,
-                            children: (0, i.jsx)(A.$, {
+                            children: (0, i.jsx)(f.$, {
                                 variant: "primary",
                                 size: "sm",
                                 text: a.text,

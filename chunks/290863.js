@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(499466),
     _ = n(189117),
     E = n(661191),
-    A = n(46653),
-    f = n(287809),
+    f = n(46653),
+    A = n(287809),
     h = n(652215);
 let I = Object.freeze([]),
     p = {},
@@ -113,7 +113,7 @@ function w(e) {
         hiddenActivities: l,
         processedAtTimestamp: o,
     } = e;
-    if (n === A.default.getId()) return !1;
+    if (n === f.default.getId()) return !1;
     let d = i === h.clD.OFFLINE && (null == l || 0 === l.length),
         c = p[n];
     if (null == c) {
@@ -140,7 +140,7 @@ function G(e) {
         hiddenActivities: s,
         processedAtTimestamp: l,
     } = e;
-    if (n === A.default.getId()) return;
+    if (n === f.default.getId()) return;
     let o = i === h.clD.OFFLINE && (null == s || 0 === s.length),
         d = p[n];
     if (null == d) {
@@ -155,7 +155,7 @@ function G(e) {
     }
 }
 function x(e, t) {
-    if (t === A.default.getId()) return !1;
+    if (t === f.default.getId()) return !1;
     let n = p[t];
     if (null == n || null == n[e]) return !1;
     (delete n[e], 0 === Object.keys(n).length && delete p[t], P(t));
@@ -166,15 +166,15 @@ function k(e) {
 class F extends o.Ay.Store {
     static displayName = "PresenceStore";
     initialize() {
-        this.waitFor(A.default, f.default);
+        this.waitFor(f.default, A.default);
     }
     setCurrentUserOnConnectionOpen(e, t) {
-        ((m[A.default.getId()] = e), v(A.default.getId(), [...t].sort(y)));
+        ((m[f.default.getId()] = e), v(f.default.getId(), [...t].sort(y)));
     }
     getStatus(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
             n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : h.clD.OFFLINE,
-            i = f.default.getUser(e);
+            i = A.default.getUser(e);
         if ((null != i && i.hasFlag(h.nhx.BOT_HTTP_INTERACTIONS) && (n = h.clD.UNKNOWN), null == t)) return m[e] ?? n;
         let r = O(e, t);
         return r?.status ?? n;
@@ -256,7 +256,7 @@ let B = new F(d.h, {
     },
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t, presences: n } = e,
-            i = A.default.getId();
+            i = f.default.getId();
         ((p = {}),
             (C = {}),
             (m = { [i]: m[i] }),
@@ -433,7 +433,7 @@ let B = new F(d.h, {
         });
     },
     SELF_PRESENCE_STORE_UPDATE: function (e) {
-        let t = A.default.getId();
+        let t = f.default.getId();
         if (m[t] === e.status && g[t] === e.activities && S[t] === e.hiddenActivities) return !1;
         ((m[t] = e.status), v(t, [...e.activities].sort(y)), (S[t] = [...e.hiddenActivities].sort(y)), delete C[t]);
     },

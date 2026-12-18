@@ -32,14 +32,14 @@ function s(e) {
                     u = { x: 0, y: 0, width: r, height: l },
                     _ = a(e, d),
                     E = [],
-                    A = new Map(),
-                    f = [],
+                    f = new Map(),
+                    A = [],
                     h = [];
                 return (
                     _.forEach((e, n) => {
                         let i = t(e.section.clip),
-                            r = A.get(i);
-                        null == r && ((r = `src_${e.index}`), A.set(i, r), E.push({ id: r, kind: "file", path: i }));
+                            r = f.get(i);
+                        null == r && ((r = `src_${e.index}`), f.set(i, r), E.push({ id: r, kind: "file", path: i }));
                         let a = _[n + 1]?.blendIn ?? 0,
                             s = {
                                 input: r,
@@ -49,7 +49,7 @@ function s(e) {
                                 dst_end_ms: e.dstEnd,
                                 transform: u,
                             };
-                        (e.blendIn > 0 && (s.transition_in = { kind: "blend", duration_ms: e.blendIn }), f.push(s));
+                        (e.blendIn > 0 && (s.transition_in = { kind: "blend", duration_ms: e.blendIn }), A.push(s));
                         let l = {
                             input: r,
                             src_start_ms: e.srcStart,
@@ -64,7 +64,7 @@ function s(e) {
                         version: 1,
                         output: { width: r, height: l, fps: o, duration_ms: s(_) },
                         inputs: E,
-                        video_tracks: [{ clips: f }],
+                        video_tracks: [{ clips: A }],
                         audio_tracks: [{ label: c, clips: h }],
                     }
                 );

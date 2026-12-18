@@ -23,10 +23,10 @@ function _(e) {
     return u.getConfig({ location: t }).enabled;
 }
 var E = n(742299);
-function A() {
+function f() {
     return (0, E._)("shouldIncludeGenericTrialOffers");
 }
-var f = n(77397),
+var A = n(77397),
     h = n(446935),
     I = n(959165),
     p = n(287809),
@@ -96,8 +96,8 @@ function M(e) {
                 appliedAt: null != e.appliedAt ? new Date(e.appliedAt) : null,
                 deletedAt: null != e.deletedAt ? new Date(e.deletedAt) : null,
                 expiresAt: null != e.expiresAt ? new Date(e.expiresAt) : null,
-                acknowledgedAt: (0, f._)(e.acknowledgedAt),
-                offerExpiresAt: (0, f._)(e.offerExpiresAt),
+                acknowledgedAt: (0, A._)(e.acknowledgedAt),
+                offerExpiresAt: (0, A._)(e.offerExpiresAt),
             });
 }
 function U() {
@@ -184,8 +184,8 @@ class G extends a.Ay.PersistedStore {
                                         : new I.A({
                                               ...n,
                                               expiresAt: null != n.expiresAt ? new Date(n.expiresAt) : null,
-                                              acknowledgedAt: (0, f._)(n.acknowledgedAt),
-                                              offerExpiresAt: (0, f._)(n.offerExpiresAt),
+                                              acknowledgedAt: (0, A._)(n.acknowledgedAt),
+                                              offerExpiresAt: (0, A._)(n.offerExpiresAt),
                                               redeemedAt: null != n.redeemedAt ? new Date(n.redeemedAt) : null,
                                           }),
                               ];
@@ -253,7 +253,7 @@ class G extends a.Ay.PersistedStore {
                       null != n.subscriptionTrial &&
                       e.includes(n.subscriptionTrial.skuId) &&
                       n.expiresAt.getTime() < Date.now() + (0, g.e1)(n) &&
-                      (t.includes(n.trialId) || (n.isGeneric && A())) &&
+                      (t.includes(n.trialId) || (n.isGeneric && f())) &&
                       this.shouldShowTrialOfferReminder(n),
               );
     }
@@ -295,7 +295,7 @@ class G extends a.Ay.PersistedStore {
         return (0, g.TW)(t) && !this.canFractionalPremiumUserUseOffer()
             ? []
             : Object.values(R.userTrialOffers).filter(
-                  (t) => null == t.expiresAt && (e.includes(t.trialId) || (t.isGeneric && A())),
+                  (t) => null == t.expiresAt && (e.includes(t.trialId) || (t.isGeneric && f())),
               );
     }
     hasAnyUnexpiredOffer() {

@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(95701),
     _ = n(661191),
     E = n(734057),
-    A = n(71393),
-    f = n(287809),
+    f = n(71393),
+    A = n(287809),
     h = n(652215),
     I = n(406535),
     p = n(790782),
@@ -116,7 +116,7 @@ function V(e, t, n) {
     return { channel_id: t, muted: !1, ...(i?.channel_overrides ?? {})[t], ...n };
 }
 function H(e) {
-    let t = A.A.getGuild(e);
+    let t = f.A.getGuild(e);
     return L[null != t ? t.defaultMessageNotifications : h.orn.ALL_MESSAGES];
 }
 function j() {
@@ -146,7 +146,7 @@ class z extends s.Ay.PersistedStore {
     static displayName = "UserGuildSettingsStore";
     static persistKey = "collapsedGuilds";
     initialize(e) {
-        (this.waitFor(E.A, A.A, d.A, c.A, f.default),
+        (this.waitFor(E.A, f.A, d.A, c.A, A.default),
             null != e &&
                 ((S = e.useNewNotifications ?? !1),
                 "userGuildSettings" in e &&

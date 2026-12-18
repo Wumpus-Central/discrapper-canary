@@ -24,7 +24,7 @@ function _(e, t) {
 function E(e, t) {
     return !!c(e) && (0, d.pH)(t.party?.id);
 }
-function A(e, t) {
+function f(e, t) {
     return !!((0, a.A)(t) && u(e)) && e.extra.media_title === t.details;
 }
 n.d(
@@ -33,7 +33,7 @@ n.d(
     {
         CU: u,
         F3: c,
-        SU: A,
+        SU: f,
         fp: _,
         nU: function (e, t) {
             let n = e.filter(l.JM);
@@ -42,7 +42,7 @@ n.d(
                 : t.type === i.$.LISTENING
                   ? n.filter(s.Tq).find((e) => E(e, t))
                   : t.type === i.$.WATCHING
-                    ? e.filter(s.Lf).find((e) => A(e, t))
+                    ? e.filter(s.Lf).find((e) => f(e, t))
                     : void 0;
         },
         qb: E,

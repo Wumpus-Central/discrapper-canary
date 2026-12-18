@@ -9,7 +9,7 @@ var i = n(477900),
     u = n(146587),
     _ = n(211182);
 let E = { FILLED: _.WL, OUTLINED: _.uu, LINK: _.M_, BLANK: _.Ev },
-    A = {
+    f = {
         BRAND: _.x8,
         BRAND_INVERTED: _.Qn,
         RED: _.D,
@@ -20,12 +20,12 @@ let E = { FILLED: _.WL, OUTLINED: _.uu, LINK: _.M_, BLANK: _.Ev },
         TRANSPARENT: _.Ey,
         CUSTOM: "",
     },
-    f = { NONE: "", TINY: _.Ei, SMALL: _.g4, MEDIUM: _.$g, LARGE: _.Pu, MIN: _.CM, MAX: _.Gn, ICON: _.Rk };
+    A = { NONE: "", TINY: _.Ei, SMALL: _.g4, MEDIUM: _.$g, LARGE: _.Pu, MIN: _.CM, MAX: _.Gn, ICON: _.Rk };
 function h() {
     let {
         look: e = E.FILLED,
-        color: t = A.BRAND,
-        size: n = f.MEDIUM,
+        color: t = f.BRAND,
+        size: n = A.MEDIUM,
         fullWidth: i = !1,
         grow: r = !0,
         submitting: a = !1,
@@ -37,8 +37,8 @@ function I(e) {
     let t,
         {
             look: n = E.FILLED,
-            color: a = A.BRAND,
-            size: l = f.MEDIUM,
+            color: a = f.BRAND,
+            size: l = A.MEDIUM,
             fullWidth: I = !1,
             grow: p = !0,
             disabled: m = !1,
@@ -125,13 +125,13 @@ function I(e) {
         : Y;
 }
 ((I.Looks = E),
-    (I.Colors = A),
-    (I.Sizes = f),
+    (I.Colors = f),
+    (I.Sizes = A),
     (I.Link = function (e) {
         let {
             look: t = E.FILLED,
-            color: n = A.BRAND,
-            size: r = f.MEDIUM,
+            color: n = f.BRAND,
+            size: r = A.MEDIUM,
             fullWidth: a = !1,
             grow: o = !0,
             style: d,
@@ -157,4 +157,4 @@ function I(e) {
             children: (0, i.jsx)("span", { className: s()(_.PG, u), children: g }),
         });
     }),
-    n.d(t, {}, { $n: I, WS: h, XD: A, lO: f, pR: E }));
+    n.d(t, {}, { $n: I, WS: h, XD: f, lO: A, pR: E }));

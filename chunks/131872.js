@@ -19,10 +19,10 @@ n.d(
                     toolbarElementRef: _,
                 } = e,
                 E = r.useRef(null),
-                A = _ ?? E;
+                f = _ ?? E;
             return (
                 r.useLayoutEffect(() => {
-                    let e = A.current,
+                    let e = f.current,
                         t = e?.parentElement,
                         n = e?.ownerDocument.defaultView;
                     if (!u || null == e || null == t || null == n) return;
@@ -50,9 +50,9 @@ n.d(
                             (n.removeEventListener("resize", a), s.disconnect(), r.disconnect());
                         }
                     );
-                }, [A, u]),
+                }, [f, u]),
                 (0, i.jsx)("div", {
-                    ref: A,
+                    ref: f,
                     className: o.$Q,
                     "data-fit-controls": u,
                     children: (0, i.jsxs)("div", {

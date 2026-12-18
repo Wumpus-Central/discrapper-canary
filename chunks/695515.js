@@ -10,8 +10,8 @@ var i = n(956956),
 let u = null,
     _ = null,
     E = {},
-    A = !1,
-    f = x(),
+    f = !1,
+    A = x(),
     h = k(),
     I = null,
     p = null,
@@ -68,7 +68,7 @@ function k() {
 function F() {
     ((u = null),
         (_ = null),
-        (f = x()),
+        (A = x()),
         (h = k()),
         (O = []),
         (R = []),
@@ -85,7 +85,7 @@ function B() {
         t = (arguments.length > 1 && arguments[1], null != u ? E[u] : void 0);
     return (
         (E = e.length > 0 ? e.reduce((e, t) => ({ ...e, [t.user_id]: t }), {}) : {}),
-        (A = !0),
+        (f = !0),
         null != t && E[t.user_id]?.link_status !== c.Ef.ACTIVE && F(),
         E
     );
@@ -94,14 +94,14 @@ function V(e) {
     void 0 !== e && (h = e);
 }
 function H(e, t) {
-    let n = t ? f : x();
+    let n = t ? A : x();
     return (
         e.forEach((e) => {
             let t = e.display_type,
                 i = n.get(t);
             void 0 === i || i.has(e.event_id) || i.set(e.event_id, e);
         }),
-        (f = n)
+        (A = n)
     );
 }
 function j(e) {
@@ -151,8 +151,8 @@ function X(e) {
             rangeStartId: d,
             topUserActivities: c,
             topGuildActivities: E,
-            totalSpendAmount: A,
-            totalSpendCurrency: f,
+            totalSpendAmount: f,
+            totalSpendCurrency: A,
             spendingLimit: h,
             monthlyPurchases: I,
             subscriptionPurchasesAllowed: p,
@@ -169,8 +169,8 @@ function X(e) {
         null != C && Y(C),
         (O = c),
         (R = E),
-        (y = A),
-        (L = f),
+        (y = f),
+        (L = A),
         (b = h ?? null),
         (D = I ?? null),
         (v = p ?? null),
@@ -201,8 +201,8 @@ function J(e) {
         topGuildActivities: d,
         totalSpendAmount: c,
         totalSpendCurrency: E,
-        invoices: A,
-        gifts: f,
+        invoices: f,
+        gifts: A,
         spendingLimit: h,
         monthlyPurchases: I,
         subscriptionPurchasesAllowed: p,
@@ -212,8 +212,8 @@ function J(e) {
         H(n),
         V(i),
         j(r),
-        null != A && W(A),
-        null != f && Y(f),
+        null != f && W(f),
+        null != A && Y(A),
         (O = o),
         (R = d),
         (T = !1),
@@ -275,7 +275,7 @@ function el() {
         (S = !1),
         (N = null),
         (m = G()),
-        (A = !1),
+        (f = !1),
         (U = null),
         (g = !1));
 }
@@ -332,7 +332,7 @@ class eo extends r.A {
                 }),
                 teenActivity:
                     ((e = []),
-                    f.forEach((t) => {
+                    A.forEach((t) => {
                         e.push(...Array.from(t.values()));
                     }),
                     e),
@@ -354,7 +354,7 @@ class eo extends r.A {
         return null == _ ? null : l.default.extractTimestamp(_);
     }
     getActionsForDisplayType(e) {
-        let t = f.get(e);
+        let t = A.get(e);
         return null != t ? Array.from(t.values()) : [];
     }
     getTotalForDisplayType(e) {
@@ -379,7 +379,7 @@ class eo extends r.A {
         return g;
     }
     getAreLinkedUsersProcessed() {
-        return A;
+        return f;
     }
     getUserCountry() {
         return C;

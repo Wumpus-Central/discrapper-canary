@@ -9,8 +9,8 @@ var a = n(478437),
     u = n(969151),
     _ = n(297334),
     E = n(890615),
-    A = n(698441),
-    f = n(508654),
+    f = n(698441),
+    A = n(508654),
     h = n(446600),
     I = n(95701),
     p = n(616356),
@@ -76,8 +76,8 @@ class j extends s.Ay.Store {
     initialize() {
         ((i = C.Ay.getVoiceChannelId()),
             (r = N.A.getBlockedOrIgnoredIDs()),
-            this.waitFor(p.A, m.default, g.A, c.Ay, A.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
-            this.syncWith([p.A, g.A, c.Ay, A.Ay, T.A, S.A, h.A, O.Ay], x),
+            this.waitFor(p.A, m.default, g.A, c.Ay, f.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
+            this.syncWith([p.A, g.A, c.Ay, f.Ay, T.A, S.A, h.A, O.Ay], x),
             this.syncWith([N.A], V),
             this.syncWith([C.Ay], H));
     }
@@ -130,7 +130,7 @@ class j extends s.Ay.Store {
                         video: t.selectedVoiceChannelHasVideo,
                         screenshare: null != p.A.getActiveStreamForUser(t.currentUserId, e),
                         liveStage: n,
-                        activeEvent: (0, f.wX)(e)?.channel_id === t.selectedVoiceChannelId,
+                        activeEvent: (0, A.wX)(e)?.channel_id === t.selectedVoiceChannelId,
                         activity: r.length > 0,
                         isCurrentUserConnected: !0,
                     };
@@ -138,7 +138,7 @@ class j extends s.Ay.Store {
                 let s = T.A.getGuild(e)?.afkChannelId,
                     l = R.A.getVoiceStates(e),
                     o = !1,
-                    A = !1;
+                    f = !1;
                 for (let n in l)
                     if (!t.blockedOrIgnoredUserIds.has(n) && B(e, l[n].channelId, s)) {
                         o = !0;
@@ -146,7 +146,7 @@ class j extends s.Ay.Store {
                     }
                 for (let n of R.A.getUsersWithVideo(e))
                     if (!t.blockedOrIgnoredUserIds.has(n) && B(e, l[n]?.channelId, s)) {
-                        A = !0;
+                        f = !0;
                         break;
                     }
                 let L = t.streamChannelIdsByGuild.get(e),
@@ -164,10 +164,10 @@ class j extends s.Ay.Store {
                           });
                 return {
                     audio: o,
-                    video: A,
+                    video: f,
                     screenshare: D,
                     liveStage: x,
-                    activeEvent: null != (0, f.wX)(e),
+                    activeEvent: null != (0, A.wX)(e),
                     activity: F,
                     isCurrentUserConnected: !1,
                 };

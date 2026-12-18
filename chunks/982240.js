@@ -11,8 +11,8 @@ function _(e) {
     if (null != e) return (null != e.current_tier ? e.tier_obtained_at?.[e.current_tier] : void 0) ?? e.obtained_at;
 }
 let E = d.A.Millis.HOUR,
-    A = new (r())({ max: 50 });
-function f() {
+    f = new (r())({ max: 50 });
+function A() {
     return {
         badges: new Map(),
         catalogFetched: !1,
@@ -35,26 +35,26 @@ class I extends s.Ay.Store {
     getBadges(e) {
         let t = e ?? o.default.getCurrentUser()?.id;
         if (null == t) return [];
-        let n = A.get(t);
+        let n = f.get(t);
         return null != n ? Array.from(n.badges.values()) : [];
     }
     hasCatalogFor(e) {
-        return A.peek(e)?.catalogFetched ?? !1;
+        return f.peek(e)?.catalogFetched ?? !1;
     }
     isCatalogStaleFor(e) {
-        let t = A.peek(e)?.fetchedAt;
+        let t = f.peek(e)?.fetchedAt;
         return null == t || Date.now() - t >= E;
     }
     hasCatalogFetchErrorFor(e) {
         let t = e ?? o.default.getCurrentUser()?.id;
-        return null != t && (A.peek(t)?.fetchError ?? !1);
+        return null != t && (f.peek(t)?.fetchError ?? !1);
     }
     getUnreadBadges(e) {
         return this.getBadges(e).filter((e) => !0 === e.has_updates);
     }
     getBadgeById(e, t) {
         let n = t ?? o.default.getCurrentUser()?.id;
-        return null != n ? A.get(n)?.badges.get(e) : void 0;
+        return null != n ? f.get(n)?.badges.get(e) : void 0;
     }
     getSingleRequirementProgress(e, t) {
         let n = this.getBadgeById(e, t)?.progress;
@@ -79,12 +79,12 @@ class I extends s.Ay.Store {
 let p = new I(l.h, {
     BADGE_DIRECTORY_FETCH_START: function (e) {
         let { userId: t } = e,
-            n = A.get(t);
+            n = f.get(t);
         null != n && (n.fetchError = !1);
     },
     BADGE_DIRECTORY_FETCH_SUCCESS: function (e) {
         let { userId: t, badges: n, requestedAt: i } = e,
-            r = A.peek(t) ?? f();
+            r = f.peek(t) ?? A();
         ((r.badges = new Map(
             n.map((e) => {
                 let t = h(r, e.badge_id, i) ? r.badges.get(e.badge_id) : null;
@@ -94,22 +94,22 @@ let p = new I(l.h, {
             (r.catalogFetched = !0),
             (r.fetchError = !1),
             (r.fetchedAt = Date.now()),
-            A.set(t, r));
+            f.set(t, r));
     },
     BADGE_DIRECTORY_FETCH_FAILURE: function (e) {
         let { userId: t } = e,
-            n = A.peek(t) ?? f();
-        ((n.fetchError = !0), A.set(t, n));
+            n = f.peek(t) ?? A();
+        ((n.fetchError = !0), f.set(t, n));
     },
     BADGE_FETCH_SUCCESS: function (e) {
         let { userId: t, badge: n, requestedAt: i } = e,
-            r = A.peek(t) ?? f();
+            r = f.peek(t) ?? A();
         if (h(r, n.badge_id, i)) return !1;
-        (r.badges.set(n.badge_id, n), A.set(t, r));
+        (r.badges.set(n.badge_id, n), f.set(t, r));
     },
     BADGE_SUMMARY_FETCH_SUCCESS: function (e) {
         let { userId: t, badge: n, requestedAt: i } = e,
-            r = A.peek(t) ?? f();
+            r = f.peek(t) ?? A();
         if (h(r, n.badge_id, i)) return !1;
         let a = r.badges.get(n.badge_id);
         (r.badges.set(n.badge_id, {
@@ -118,11 +118,11 @@ let p = new I(l.h, {
             info_label: n.info_label ?? a?.info_label,
             stats: n.stats ?? a?.stats,
         }),
-            A.set(t, r));
+            f.set(t, r));
     },
     BADGE_ACK_SUCCESS: function (e) {
         let { userId: t, badgeId: n } = e,
-            i = A.peek(t);
+            i = f.peek(t);
         if (null == i) return !1;
         i.acks.set(n, Date.now());
         let r = i.badges.get(n);
@@ -132,7 +132,7 @@ let p = new I(l.h, {
     USER_PROFILE_FETCH_SUCCESS: function (e) {
         let { userProfile: t } = e,
             n = t.user.id,
-            i = A.get(n);
+            i = f.get(n);
         if (null != i && i.catalogFetched)
             if (
                 (t.badges ?? []).filter((e) => null != (0, u.w0)(e.id)).length !==
@@ -147,7 +147,7 @@ let p = new I(l.h, {
         return !1;
     },
     LOGOUT: function () {
-        A.reset();
+        f.reset();
     },
 });
 n.d(

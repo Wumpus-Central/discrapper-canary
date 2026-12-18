@@ -7,16 +7,16 @@ var l = n(830845),
     u = n(652215);
 let _ = new o.A("Routing/Utils"),
     E = [u.dSh.DEVELOPER_PORTAL],
-    A = new Set();
+    f = new Set();
 __OVERLAY__
     ? (i = (0, l.sC)())
     : (i = (0, l.zR)()).block((e, t) => {
           if ("POP" === t && !I()) return !1;
-          for (let t of A) if (t(e.pathname)) return !1;
+          for (let t of f) if (t(e.pathname)) return !1;
       });
-let f = !1,
+let A = !1,
     h = i.listen((e, t) => {
-        "REPLACE" !== t && ((f = !0), h());
+        "REPLACE" !== t && ((A = !0), h());
     });
 function I() {
     if (d._.hasSubscribers(u.jej.MODAL_CLOSE)) {
@@ -67,7 +67,7 @@ n.d(
             return i;
         },
         MX: function () {
-            return f;
+            return A;
         },
         PR: function () {
             return r;

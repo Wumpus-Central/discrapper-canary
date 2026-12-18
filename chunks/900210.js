@@ -1,7 +1,7 @@
-var i,
-    l = n(855986),
+var l,
+    i = n(855986),
     s = n(73153),
-    r = (((i = {}).HOVER = "HOVER"), (i.EXTERNAL = "EXTERNAL"), (i.RANDOM = "RANDOM"), i);
+    r = (((l = {}).HOVER = "HOVER"), (l.EXTERNAL = "EXTERNAL"), (l.RANDOM = "RANDOM"), l);
 let o = {},
     a = {},
     c = {};
@@ -9,25 +9,25 @@ function u(e, t) {
     let n = null != t.id ? t.id : t.name;
     return `${e}:${n}`;
 }
-class d extends l.Ay.Store {
+class d extends i.Ay.Store {
     static displayName = "BurstReactionEffectsStore";
     getReactionPickerAnimation(e, t, n) {
         return o[`${e}:${t}:${n ?? ""}`];
     }
     getEffectForEmojiId(e, t, n) {
-        let i = u(t, n);
-        return a[e]?.[i];
+        let l = u(t, n);
+        return a[e]?.[l];
     }
 }
 let m = new d(s.h, {
     BURST_REACTION_EFFECT_CLEAR: function (e) {
-        let { channelId: t, messageId: n, emoji: i } = e,
-            l = u(n, i);
-        delete a[t]?.[l];
+        let { channelId: t, messageId: n, emoji: l } = e,
+            i = u(n, l);
+        delete a[t]?.[i];
     },
     BURST_REACTION_EFFECT_PLAY: function (e) {
-        let { channelId: t, messageId: n, emoji: i, key: l } = e,
-            s = u(n, i);
+        let { channelId: t, messageId: n, emoji: l, key: i } = e,
+            s = u(n, l);
         if (
             (function (e, t) {
                 let n;
@@ -41,45 +41,45 @@ let m = new d(s.h, {
                     default:
                         n = "EXTERNAL";
                 }
-                let i = Object.fromEntries(
+                let l = Object.fromEntries(
                     Object.entries(a[t] ?? {}).filter((e) => {
                         let [, t] = e;
                         return t === n;
                     }),
                 );
-                if (Object.keys(i).length >= 5 && "EXTERNAL" === e) {
-                    for (let e in i)
+                if (Object.keys(l).length >= 5 && "EXTERNAL" === e) {
+                    for (let e in l)
                         if (null == c[t] || null == c[t][e]) {
-                            (delete a[t][e], delete i[e]);
+                            (delete a[t][e], delete l[e]);
                             break;
                         }
                 }
-                return Object.keys(i).length;
-            })(l, t) >= 5
+                return Object.keys(l).length;
+            })(i, t) >= 5
         )
             return;
         let r = a[t] ?? {},
             o = (c[t] ?? {})[s],
             d = r[s];
-        ("HOVER" !== l || null == d) &&
+        ("HOVER" !== i || null == d) &&
             ("HOVER" === d &&
-                "EXTERNAL" === l &&
+                "EXTERNAL" === i &&
                 null != o &&
                 ("function" == typeof o.destroy && o.destroy(), delete c[t]?.[s], (d = void 0)),
-            null == d && (null != a[t] ? (a[t][s] = l) : (a[t] = { [s]: l })));
+            null == d && (null != a[t] ? (a[t][s] = i) : (a[t] = { [s]: i })));
     },
     BURST_REACTION_ANIMATION_ADD: function (e) {
-        let { channelId: t, messageId: n, emoji: i, animation: l } = e,
-            s = u(n, i);
-        (null == c[t] && (c[t] = {}), (c[t][s] = l));
+        let { channelId: t, messageId: n, emoji: l, animation: i } = e,
+            s = u(n, l);
+        (null == c[t] && (c[t] = {}), (c[t][s] = i));
     },
     BURST_REACTION_PICKER_ANIMATION_ADD: function (e) {
-        let { messageId: t, emojiName: n, emojiId: i, startPosition: l } = e;
-        o[`${t}:${n}:${i ?? ""}`] = l;
+        let { messageId: t, emojiName: n, emojiId: l, startPosition: i } = e;
+        o[`${t}:${n}:${l ?? ""}`] = i;
     },
     BURST_REACTION_PICKER_ANIMATION_CLEAR: function (e) {
-        let { messageId: t, emojiName: n, emojiId: i } = e;
-        delete o[`${t}:${n}:${i ?? ""}`];
+        let { messageId: t, emojiName: n, emojiId: l } = e;
+        delete o[`${t}:${n}:${l ?? ""}`];
     },
 });
 n.d(t, {}, { A: m, W: r });

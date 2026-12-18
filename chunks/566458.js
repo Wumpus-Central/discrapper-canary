@@ -24,23 +24,23 @@ function E() {
         !u.getConfig({ location: "CallIdleManager" }).disableIdleDisconnect
     );
 }
-function A() {
+function f() {
     if (!E()) return;
     let e = d.A.getCurrentClientVoiceChannelId(null);
     null != e &&
         (r.A.sendBotMessage(e, _.intl.formatToPlainString(_.t.XYof5G, { number: 3 }), "call_idle_disconnect"),
         a.default.selectVoiceChannel(null));
 }
-class f extends s.A {
+class A extends s.A {
     idleTimeout = new i.Ep();
     handleConnectionClosed = () => {
         this.idleTimeout.stop();
     };
     handleEmbeddedActivityDisconnect = () => {
-        E() && this.idleTimeout.start(18e4, A, !0);
+        E() && this.idleTimeout.start(18e4, f, !0);
     };
     handleVoiceStateUpdates = () => {
-        E() ? this.idleTimeout.start(18e4, A, !1) : this.idleTimeout.stop();
+        E() ? this.idleTimeout.start(18e4, f, !1) : this.idleTimeout.stop();
     };
     actions = {
         VOICE_STATE_UPDATES: this.handleVoiceStateUpdates,
@@ -48,4 +48,4 @@ class f extends s.A {
         EMBEDDED_ACTIVITY_CLOSE: this.handleEmbeddedActivityDisconnect,
     };
 }
-let h = new f();
+let h = new A();

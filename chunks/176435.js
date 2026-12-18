@@ -9,7 +9,7 @@ let c = "PhoenixInstallRollout",
     u = { ownerId: null, client: null, version: 0 },
     _ = new Set(),
     E = 0;
-function A() {
+function f() {
     var e;
     let t = r.w.get(c);
     if ("object" != typeof t || null == t) return u;
@@ -21,7 +21,7 @@ function A() {
         version: "number" == typeof s && Number.isSafeInteger(s) && s >= 0 && s <= 0x7fffffff ? s : 0,
     };
 }
-function f(e) {
+function A(e) {
     return (_.add(e), () => _.delete(e));
 }
 n.d(
@@ -29,9 +29,9 @@ n.d(
     {},
     {
         Xh: function () {
-            return i.useSyncExternalStore(f, () => E);
+            return i.useSyncExternalStore(A, () => E);
         },
-        _S: f,
+        _S: A,
         kh: function (e) {
             (r.w.set(c, { ownerId: e.ownerId, client: null != e.ownerId ? e.client : null, version: e.version }),
                 (E += 1),
@@ -41,10 +41,10 @@ n.d(
             let t = d.default.getId();
             if (null == t || "" === t) return null;
             let { forcedClient: n, v: i } = (0, s.$)(t, e),
-                r = A(),
+                r = f(),
                 a = (0, l.EC)(r, i) ?? r;
             return (0, l.Ko)(a, t, n, o.E) ? n : null != a.ownerId ? a.client : null;
         },
-        vl: A,
+        vl: f,
     },
 );

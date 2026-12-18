@@ -10,8 +10,8 @@ var i = n(602137),
     u = n(522602),
     _ = n(661191),
     E = n(969043),
-    A = n(679804),
-    f = n(878317),
+    f = n(679804),
+    A = n(878317),
     h = n(115560);
 function I(e) {
     return { channelId: e, sessionId: (0, h.A)() };
@@ -73,12 +73,12 @@ function L(e) {
               forum_channel_available_tag_ids: i.availableTags?.map((e) => e.id) ?? [],
               forum_channel_tag_required: i.hasFlag(g.lx.REQUIRE_TAG),
               forum_channel_can_create_post: c.A.can(m.xBc.SEND_MESSAGES, i),
-              forum_channel_filter_tag_ids: A.A.getFilterTagIdsAnalytics(),
-              forum_channel_sort_order: A.A.getSortOrderAnalytics(i.id),
+              forum_channel_filter_tag_ids: f.A.getFilterTagIdsAnalytics(),
+              forum_channel_sort_order: f.A.getSortOrderAnalytics(i.id),
               forum_channel_session_id: n ?? S(i.id),
-              forum_channel_layout: A.A.getLayoutAnalytics(i.id),
+              forum_channel_layout: f.A.getLayoutAnalytics(i.id),
               forum_channel_default_sort_order: i.defaultSortOrder,
-              forum_channel_tag_setting: A.A.getTagSettingAnalytics(i.id),
+              forum_channel_tag_setting: f.A.getTagSettingAnalytics(i.id),
               forum_channel_default_layout: i.defaultForumLayout,
               forum_channel_is_moderator_report_channel: i.isModeratorReportChannel(),
           }
@@ -115,8 +115,8 @@ function b(e) {
                   return t.appliedTags?.filter((e) => r.has(e)) ?? [];
               })(c.id),
               forum_post_is_pinned: c.hasFlag(g.lx.PINNED),
-              forum_post_is_new: f.A.getReadStateSnapshotAnalytics(c.id)?.isNew,
-              forum_post_is_unread: f.A.getReadStateSnapshotAnalytics(c.id)?.hasUnreads,
+              forum_post_is_new: A.A.getReadStateSnapshotAnalytics(c.id)?.isNew,
+              forum_post_is_unread: A.A.getReadStateSnapshotAnalytics(c.id)?.hasUnreads,
               forum_post_is_following: a.A.hasJoined(c.id),
               forum_post_attachment_mimetypes:
                   null == (i = y(c.id)) ? [] : i.attachments.map((e) => e.content_type ?? "unknown"),

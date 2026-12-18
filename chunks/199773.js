@@ -22,7 +22,7 @@ function E(e, t) {
     let n = _.seenForGuildId.get(t);
     return null != n && n.has(e);
 }
-class A extends i.Ay.PersistedStore {
+class f extends i.Ay.PersistedStore {
     static displayName = "DismissibleContentFrameworkStore";
     static persistKey = "DismissibleContentFrameworkStore";
     static migrations = [(e) => ({ ...e })];
@@ -81,7 +81,7 @@ class A extends i.Ay.PersistedStore {
         );
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     LOGOUT: function () {
         ((u = !1),
             (_ = {
@@ -155,4 +155,4 @@ let f = new A(r.h, {
             (_.lastDismissed = null));
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

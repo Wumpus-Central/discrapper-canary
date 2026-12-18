@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(892414),
     _ = n(908744),
     E = n(446146),
-    A = n(972150),
-    f = n(365951),
+    f = n(972150),
+    A = n(365951),
     h = n(693755),
     I = n(663121),
     p = n(699426);
@@ -48,9 +48,9 @@ function R(e) {
             );
         }, []),
         x = "iframe" !== t.kind && null != t.media && !(0, s.vq)(t.media, HTMLVideoElement),
-        k = (0, A.AB)(y.element),
+        k = (0, f.AB)(y.element),
         F = (0, g.A)(t, M, !x, k.frozen),
-        B = (0, l.bG)([f.A], () => f.A.settings),
+        B = (0, l.bG)([A.A], () => A.A.settings),
         V = (0, l.bG)([o.A], () => o.A.pipWindow?.position),
         H = B.position === V ? (V === N.CUs.TOP_LEFT ? N.CUs.BOTTOM_LEFT : N.CUs.TOP_LEFT) : B.position,
         [j, W] = r.useState(null != p && null != m ? p / m : 16 / 9),
@@ -191,7 +191,7 @@ n.d(
     {
         A: function () {
             let e = (0, m.fs)();
-            (r.useEffect(() => (e ? A.BC.connect() : void 0), [e]),
+            (r.useEffect(() => (e ? f.BC.connect() : void 0), [e]),
                 (0, l.bG)([d.A], () => d.A.windowSize()),
                 r.useEffect(() => {
                     e || (0, c.JF)();

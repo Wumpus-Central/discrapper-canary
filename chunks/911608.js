@@ -19,8 +19,8 @@ n.d(
                 size: u = "lg",
                 animate: _ = !0,
                 className: E,
-                "aria-label": A,
-                "aria-labelledby": f,
+                "aria-label": f,
+                "aria-labelledby": A,
             } = e;
             return (0, i.jsx)(s.z, {
                 value: t,
@@ -29,8 +29,8 @@ n.d(
                 isIndeterminate: o,
                 valueLabel: d,
                 formatOptions: c,
-                "aria-label": A,
-                "aria-labelledby": f,
+                "aria-label": f,
+                "aria-labelledby": A,
                 className: a()(l.track, l[u], E),
                 children: (e) => {
                     let { percentage: t } = e;

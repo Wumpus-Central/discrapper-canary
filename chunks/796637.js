@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(863005),
     _ = n(152007),
     E = n(353202),
-    A = n(95701),
-    f = n(924985),
+    f = n(95701),
+    A = n(924985),
     h = n(734057),
     I = n(945886),
     p = n(71393),
@@ -27,7 +27,7 @@ var i = n(582128),
 n(349828);
 var L = n(281405),
     b = n(818348);
-let D = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, f.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
+let D = [l.Ay, C.A, o.A, p.A, d.Ay, u.A, _.A, A.A, h.A, m.A, g.Ay, T.Ay, S.Ay];
 function v(e) {
     let { limit: t, includeLoading: n } = e,
         i = C.A.getFavoriteChannels(),
@@ -38,7 +38,7 @@ function v(e) {
         if (
             a.type !== s.Ip.REFERENCE_ORIGINAL ||
             null == a.channelType ||
-            !A.Le.has(a.channelType) ||
+            !f.Le.has(a.channelType) ||
             null != h.A.getChannel(e)
         )
             continue;
@@ -76,11 +76,11 @@ function P(e) {
                 if (!e.isPrivate() && !m.A.can(b.xB.VIEW_CHANNEL, e)) return null;
                 let l = null != o && (o.id === e.id || d === e.id),
                     E = null != o && o.isThread() && o.parent_id === e.id,
-                    f =
+                    A =
                         (l || E || !i
                             ? u.A.getActiveJoinedRelevantThreadsForParent(e.guild_id, e.id)
                             : u.A.getActiveJoinedUnreadThreadsForParent(e.guild_id, e.id)) ?? {},
-                    h = (0, c.wF)(e, f, o, d, r),
+                    h = (0, c.wF)(e, A, o, d, r),
                     p = I.A.isCollapsed(e.id),
                     T = e.isThread() ? _.A.isMuted(e.id) : S.Ay.isChannelMuted(e.guild_id, e.id),
                     N = {
@@ -95,10 +95,10 @@ function P(e) {
                         isFirstVoiceChannel: !1,
                         subtitle: (0, c.go)(e, p, !1),
                     };
-                return l || E || !a().isEmpty(f) || g.Ay.getMentionCount(e.id) > 0
+                return l || E || !a().isEmpty(A) || g.Ay.getMentionCount(e.id) > 0
                     ? N
                     : (r && T) ||
-                        (i && (T || s || (0, A.gV)(e.type) || ((0, A.ig)(e.type) && !1 === g.Ay.hasUnread(e.id))))
+                        (i && (T || s || (0, f.gV)(e.type) || ((0, f.ig)(e.type) && !1 === g.Ay.hasUnread(e.id))))
                       ? null
                       : N;
             })
@@ -127,7 +127,7 @@ function P(e) {
                 if (null == i) return null;
                 let r = p[t] ?? [],
                     a = S.Ay.isChannelMuted("373", t),
-                    s = f.A.isCollapsed(t),
+                    s = A.A.isCollapsed(t),
                     l = null;
                 return {
                     isMuted: a,

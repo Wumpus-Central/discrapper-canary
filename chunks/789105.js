@@ -23,11 +23,11 @@ function E(e) {
     let { guildId: t } = e;
     (0, o.ai)(t) && (0, s._2)(!0);
 }
-function A(e) {
+function f(e) {
     let { guildId: t } = e;
     (0, o.ai)(t) && (0, s._2)(!1);
 }
-function f() {
+function A() {
     (0, l.CU)(l.E9);
 }
 function h(e) {
@@ -64,8 +64,8 @@ class T extends i.A {
         CATEGORY_COLLAPSE: u,
         CATEGORY_EXPAND: _,
         CATEGORY_COLLAPSE_ALL: E,
-        CATEGORY_EXPAND_ALL: A,
-        LOGOUT: f,
+        CATEGORY_EXPAND_ALL: f,
+        LOGOUT: A,
         THREAD_CREATE: p,
         THREAD_MEMBERS_UPDATE: I,
         THREAD_MEMBER_UPDATE: m,

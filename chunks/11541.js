@@ -14,12 +14,12 @@ function _(e, t) {
 function E(e) {
     return e.split("-")[1];
 }
-function A(e, t) {
+function f(e, t) {
     e.forEach((e) => {
         u[e] = t;
     });
 }
-var f =
+var A =
     (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
     (i[(i.BOT = 1)] = "BOT"),
     (i[(i.INTEGRATION = 2)] = "INTEGRATION"),
@@ -68,7 +68,7 @@ n.d(
                     return c.intl.string(c.t.DvMBkS);
             }
         },
-        UP: f,
+        UP: A,
         eN: function (e) {
             let t = l.A.get((0, o.ML)(e)),
                 n = (0, s.Ay)();
@@ -95,14 +95,14 @@ n.d(
             let n = _(e, t),
                 i = n.filter((e) => u[e] <= 1).map(E);
             if (0 === i.length) return [];
-            A(n, 2);
+            f(n, 2);
             try {
                 let t = await r.Bo.post({
                     url: d.Rsh.MEMBER_SAFETY_SUPPLEMENTAL(e),
                     body: { user_ids: i },
                     rejectWithError: !0,
                 });
-                if (!Array.isArray(t.body)) return (A(n, 0), []);
+                if (!Array.isArray(t.body)) return (f(n, 0), []);
                 let a = t.body.map(h),
                     s = [];
                 a.forEach((e) => {
@@ -112,9 +112,9 @@ n.d(
                 let l = _(e, s),
                     o = i.filter((e) => !s.includes(e)),
                     c = _(e, o);
-                return (A(l, 3), A(c, 0), a);
+                return (f(l, 3), f(c, 0), a);
             } catch (e) {
-                A(n, 0);
+                f(n, 0);
             }
             return [];
         },

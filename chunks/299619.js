@@ -14,21 +14,21 @@ let l = (e) => {
             useReducedMotion: _,
             ...E
         } = e,
-        A = !_ && !o && l,
-        f = r.useRef(null);
+        f = !_ && !o && l,
+        A = r.useRef(null);
     function h() {
         o &&
-            f?.current?.play()?.catch((e) => {
+            A?.current?.play()?.catch((e) => {
                 if (null != d) d(e);
                 else throw e;
             });
     }
     function I() {
-        o && f?.current?.pause();
+        o && A?.current?.pause();
     }
     (r.useLayoutEffect(
         () => () => {
-            let { current: e } = f;
+            let { current: e } = A;
             null != e &&
                 (function (e) {
                     (e.removeAttribute("src"),
@@ -45,18 +45,18 @@ let l = (e) => {
     ),
         r.useLayoutEffect(
             () => (
-                "function" == typeof n ? (n(null), n(f.current)) : null != n && (n.current = f.current),
+                "function" == typeof n ? (n(null), n(A.current)) : null != n && (n.current = A.current),
                 () => {
                     "function" == typeof n ? n(null) : null != n && (n.current = null);
                 }
             ),
-            [n, f],
+            [n, A],
         ));
     let p = E.tabIndex ?? (!0 === E.controls ? 0 : -1);
     return (0, i.jsx)("video", {
         "aria-label": t,
-        ref: f,
-        autoPlay: A,
+        ref: A,
+        autoPlay: f,
         onMouseEnter: h,
         onMouseLeave: I,
         onFocus: h,

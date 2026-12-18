@@ -15,8 +15,8 @@ function _(e) {
             className: r,
             verified: _,
             hideIcon: E = !1,
-            useRemSizes: A = !1,
-            children: f = [],
+            useRemSizes: f = !1,
+            children: A = [],
         } = e,
         h = null,
         I = c.intl.string(c.t.g76OcH),
@@ -68,8 +68,8 @@ function _(e) {
         return (0, i.jsxs)("span", {
             role: "img",
             "aria-label": T ?? void 0,
-            className: a()(r, p, A ? u.D0 : u.px, { [u.rV]: m }),
-            children: [E ? null : g, f, (0, i.jsx)("span", { className: u.lc, children: h })],
+            className: a()(r, p, f ? u.D0 : u.px, { [u.rV]: m }),
+            children: [E ? null : g, A, (0, i.jsx)("span", { className: u.lc, children: h })],
         });
     }
     return n === d.nu.ORIGINAL_POSTER

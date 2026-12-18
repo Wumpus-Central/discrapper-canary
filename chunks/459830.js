@@ -24,8 +24,8 @@ n.d(
             if (null != r && null != a && Math.max(r, a) <= u) return { width: r, height: a };
             let _ = u / o,
                 E = Math.max(1, Math.round(t * _)),
-                A = Math.max(1, Math.round(n * _));
-            return { width: null != r ? Math.min(E, r) : E, height: null != a ? Math.min(A, a) : A };
+                f = Math.max(1, Math.round(n * _));
+            return { width: null != r ? Math.min(E, r) : E, height: null != a ? Math.min(f, a) : f };
         },
     },
 );

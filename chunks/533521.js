@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(205693),
     r = n(827343),
     a = n(439372),
@@ -33,4 +33,4 @@ class E extends a.A {
     stores = new Map().set(s.A, this.handleExperimentChange);
     actions = { RTC_CONNECTION_STATE: this.handleRtcConnectionState };
 }
-let A = new E();
+let f = new E();

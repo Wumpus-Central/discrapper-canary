@@ -28,8 +28,8 @@ var i = n(477900),
     A = n(577473),
     _ = n(403581),
     T = n(323384),
-    g = n(625903),
-    p = n(659421),
+    p = n(625903),
+    g = n(659421),
     f = n(329308),
     m = n(571694),
     N = n(47167),
@@ -454,9 +454,9 @@ function q(e) {
         case f.t1.APPS_HOME:
             return { label: M.intl.string(M.t.PHjkRE), Icon: T.AppsIcon };
         case f.t1.SETTINGS:
-            return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: g.SettingsIcon };
+            return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: p.SettingsIcon };
         case f.t1.PLAYGROUND:
-            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? p.PotionIcon };
+            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? g.PotionIcon };
         default:
             return { label: e.id, Icon: u.LinkIcon };
     }

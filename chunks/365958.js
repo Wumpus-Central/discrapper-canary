@@ -10,8 +10,8 @@ var i = n(90644),
     u = n(201718),
     _ = n(253932),
     E = n(619019),
-    A = n(46653),
-    f = n(633075),
+    f = n(46653),
+    A = n(633075),
     h = n(851767),
     I = n(758873),
     p = n(917445);
@@ -40,7 +40,7 @@ async function m() {
             (e && t.push((0, r.i$)()), await Promise.allSettled(t));
         })(),
         O = (async function (e, t) {
-            let [n] = (0, I.G)({ userId: e, currentUserId: A.default.getId(), guildId: t }).cards;
+            let [n] = (0, I.G)({ userId: e, currentUserId: f.default.getId(), guildId: t }).cards;
             if (n?.type !== "live" || null == n.activity.application_id || (0, i.A)(n.activity)) return;
             let r = n.activity.application_id;
             l.A.isHydrated(r) || l.A.didFetchingApplicationFail(r) || (await s.Ay.fetchApplication(r, !1));
@@ -51,7 +51,7 @@ async function m() {
                 return (async function (e) {
                     let t = new Set(
                         (h.A.getWidgets(e) ?? [])
-                            .filter((e) => e instanceof f.R)
+                            .filter((e) => e instanceof A.R)
                             .map((e) => e.applicationId)
                             .filter((e) => a.A.getFetchState(e) === a.e.NOT_FETCHED),
                     );

@@ -9,18 +9,18 @@ var i = n(73153),
     u = n(309010),
     _ = n(543465),
     E = n(129230),
-    A = n(164956),
-    f = n(209700),
+    f = n(164956),
+    A = n(209700),
     h = n(652215),
     I = n(746080);
 function p(e, t) {
-    let n = A.A.getData(e);
+    let n = f.A.getData(e);
     null != n &&
         n.type === t.type &&
         (E.default.track(h.HAw.VIEW_AS_ROLES_SELECTED, {
             num_roles: Object.keys(n.roles).length,
             ...(0, r.H$)(e),
-            is_viewing_as_member: n.type === f._.NEW_MEMBER,
+            is_viewing_as_member: n.type === A._.NEW_MEMBER,
         }),
         i.h.dispatch({ type: "IMPERSONATE_UPDATE", guildId: e, data: { ...n, ...t } }),
         m(e));
@@ -35,7 +35,7 @@ function m(e) {
 }
 function g(e, t, n) {
     let i = new Set(_.Ay.getOptedInChannels(e));
-    (t.forEach((e) => i.add(e)), n.forEach((e) => i.delete(e)), p(e, { type: f._.NEW_MEMBER, optInChannels: i }));
+    (t.forEach((e) => i.add(e)), n.forEach((e) => i.delete(e)), p(e, { type: A._.NEW_MEMBER, optInChannels: i }));
 }
 n.d(
     t,
@@ -58,19 +58,19 @@ n.d(
                 }));
             let r = {};
             for (let n of d.A.getManyRoles(e, t)) r[n.id] = n;
-            p(e, { type: f._.NEW_MEMBER, roles: r });
+            p(e, { type: A._.NEW_MEMBER, roles: r });
         },
         Tk: function (e, t) {
             (E.default.track(h.HAw.VIEW_AS_ROLES_SELECTED, {
                 num_roles: Object.keys(t.roles).length,
                 ...(0, r.H$)(e),
-                is_viewing_as_member: t.type === f._.NEW_MEMBER,
+                is_viewing_as_member: t.type === A._.NEW_MEMBER,
             }),
                 i.h.dispatch({ type: "IMPERSONATE_UPDATE", guildId: e, data: t }),
                 m(e));
         },
         Z$: function (e, t) {
-            p(e, { type: f._.NEW_MEMBER, ...t });
+            p(e, { type: A._.NEW_MEMBER, ...t });
         },
         rf: function (e) {
             i.h.dispatch({ type: "IMPERSONATE_STOP", guildId: e });

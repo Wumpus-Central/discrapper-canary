@@ -1,5 +1,5 @@
-var i = n(620632),
-    l = n(73153),
+var l = n(620632),
+    i = n(73153),
     s = n(626584),
     r = n(594061),
     o = n(856383),
@@ -14,20 +14,20 @@ n.d(
     {
         Fp: async function () {
             if ("NOT_FETCHED" === c.A.getFetchState()) {
-                l.h.dispatch({ type: "EMOJI_PACKS_FETCH_START" });
+                i.h.dispatch({ type: "EMOJI_PACKS_FETCH_START" });
                 try {
-                    let e = (await i.Bo.get({ url: u.Rsh.EMOJI_PACKS, rejectWithError: !0 })).body;
-                    l.h.dispatch({ type: "EMOJI_PACKS_FETCH_SUCCESS", packs: e });
+                    let e = (await l.Bo.get({ url: u.Rsh.EMOJI_PACKS, rejectWithError: !0 })).body;
+                    i.h.dispatch({ type: "EMOJI_PACKS_FETCH_SUCCESS", packs: e });
                 } catch (e) {
-                    if (e instanceof i.oh && 404 === e.status) {
+                    if (e instanceof l.oh && 404 === e.status) {
                         (m.log("GET /emoji-packs returned 404: emoji packs are not enabled for this user"),
-                            l.h.dispatch({ type: "EMOJI_PACKS_FETCH_SUCCESS", packs: [] }));
+                            i.h.dispatch({ type: "EMOJI_PACKS_FETCH_SUCCESS", packs: [] }));
                         return;
                     }
-                    (e instanceof i.oh && e.status >= 400 && e.status < 500
+                    (e instanceof l.oh && e.status >= 400 && e.status < 500
                         ? m.warn(`GET /emoji-packs failed with status ${e.status}`)
                         : o.A.captureException(e),
-                        l.h.dispatch({ type: "EMOJI_PACKS_FETCH_FAIL" }));
+                        i.h.dispatch({ type: "EMOJI_PACKS_FETCH_FAIL" }));
                 }
             }
         },

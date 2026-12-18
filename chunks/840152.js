@@ -10,14 +10,14 @@ var i = n(478437),
     u = n(158390),
     _ = n(73153),
     E = n(138399),
-    A = n(439372),
-    f = n(931480),
+    f = n(439372),
+    A = n(931480),
     h = n(617617),
     I = n(927813),
     p = n(652215);
 let m = 10 * I.A.Millis.SECOND,
     g = 5 * I.A.Millis.MINUTE;
-class T extends A.A {
+class T extends f.A {
     actions = {
         POST_CONNECTION_OPEN: () => this.onPostConnectionOpen(),
         CHANNEL_SELECT: (e) => this.onChannelSelect(e),
@@ -67,7 +67,7 @@ class T extends A.A {
             if ((this.lastReconciledDismissalAtMs.set(t, Math.max(e ?? 0, n)), null == e || n <= e)) continue;
             let i = s.A.getDMFromUserId(t);
             if (null != i)
-                for (let e of f.A.getMessages(i))
+                for (let e of A.A.getMessages(i))
                     e.type === p.lAJ.GIFTING_PROMPT &&
                         e.giftingPrompt?.recipientUserId === t &&
                         _.h.dispatch({ type: "MESSAGE_DELETE", id: e.id, channelId: i });

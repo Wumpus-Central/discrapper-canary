@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(552122);
 let _ = (0, n(196765).v)(() => ({ hasFiredFromMessage: new Set() }));
 var E = n(498924),
-    A = n(776310),
-    f = n(21161);
+    f = n(776310),
+    A = n(21161);
 function h(e) {
     let t = [];
     return (
@@ -49,8 +49,8 @@ function S(e) {
         [n, a] = r.useState(!1),
         s = (0, o.Us)(),
         [l, d] = r.useState(null),
-        { confettiCanvas: c } = r.useContext(f.x),
-        u = (0, A.f9)(c, l),
+        { confettiCanvas: c } = r.useContext(A.x),
+        u = (0, f.f9)(c, l),
         _ = r.useMemo(() => ({ triggerAnimation: () => a(!0), untriggerAnimation: () => a(!1) }), []),
         h = r.useCallback(() => {
             let e = c?.getCanvas();
@@ -73,7 +73,7 @@ function S(e) {
         ? t
         : (0, i.jsxs)(E.w.Provider, {
               value: _,
-              children: [t, (0, i.jsx)(A.K_, { ref: d, colors: g, sprites: T, spriteWidth: 24, spriteHeight: 24 })],
+              children: [t, (0, i.jsx)(f.K_, { ref: d, colors: g, sprites: T, spriteWidth: 24, spriteHeight: 24 })],
           });
 }
 var N = n(544048),
@@ -96,8 +96,8 @@ function v() {
 let P = function (e) {
     let { sprites: t, ref: n } = e,
         [a, s] = r.useState(null),
-        { confettiCanvas: l } = r.useContext(f.x),
-        o = (0, A.f9)(l, a);
+        { confettiCanvas: l } = r.useContext(A.x),
+        o = (0, f.f9)(l, a);
     return (
         r.useImperativeHandle(
             n,
@@ -121,7 +121,7 @@ let P = function (e) {
             }),
             [o],
         ),
-        (0, i.jsx)(A.K_, { ref: s, colors: y, sprites: t, spriteWidth: 48, spriteHeight: 48 })
+        (0, i.jsx)(f.K_, { ref: s, colors: y, sprites: t, spriteWidth: 48, spriteHeight: 48 })
     );
 };
 function M(e) {
@@ -142,8 +142,8 @@ function M(e) {
         d = r.useRef(null),
         [c, u] = r.useState(!1),
         _ = r.useRef("jack_o_lantern"),
-        A = (0, o.Us)(),
-        f = r.useCallback(
+        f = (0, o.Us)(),
+        A = r.useCallback(
             (e) => {
                 if (!c) {
                     let t = (function (e) {
@@ -156,7 +156,7 @@ function M(e) {
             },
             [c],
         ),
-        h = r.useMemo(() => ({ triggerAnimation: f, untriggerAnimation: () => {} }), [f]),
+        h = r.useMemo(() => ({ triggerAnimation: A, untriggerAnimation: () => {} }), [A]),
         p = r.useCallback((e) => {
             s(e);
         }, []),
@@ -176,7 +176,7 @@ function M(e) {
             r?.fireConfetti(t, i);
         }
     }, [a]),
-    A !== I.BRT.APP)
+    f !== I.BRT.APP)
         ? t
         : (0, i.jsxs)(E.w.Provider, {
               value: h,

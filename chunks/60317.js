@@ -1,25 +1,25 @@
-var i = n(435558),
-    l = n(115560),
+var l = n(435558),
+    i = n(115560),
     s = n(776231),
     r = n(716365),
     o = n(998304),
     a = n(297494);
-let c = (0, i.memoize)(
-    (e, t, n, i) =>
+let c = (0, l.memoize)(
+    (e, t, n, l) =>
         new Promise((e) => {
-            let l = new Image();
-            ((l.src = t),
-                (l.crossOrigin = "Anonymous"),
-                (l.onload = () => {
+            let i = new Image();
+            ((i.src = t),
+                (i.crossOrigin = "Anonymous"),
+                (i.onload = () => {
                     let t = 32 * (0, s.mZ)(),
                         r = JSON.stringify(n);
                     if (
-                        (null != i && (r = (0, a.v)(r, (0, o.E2)(i))),
-                        (l.width === t && l.height === t) || (0 === l.width && 0 === l.height))
+                        (null != l && (r = (0, a.v)(r, (0, o.E2)(l))),
+                        (i.width === t && i.height === t) || (0 === i.width && 0 === i.height))
                     )
                         e(JSON.parse(r));
                     else {
-                        let t = (128 / l.width) * l.height;
+                        let t = (128 / i.width) * i.height;
                         e(
                             JSON.parse(
                                 (r = (r = r.replace(/"w":128,"h":128/, `"w":128,"h":${t}`)).replace(
@@ -36,10 +36,10 @@ n.d(
     t,
     {},
     {
-        e: function (e, t, n, i) {
-            let { emojiSize: s, key: o, messageId: a } = i ?? {},
+        e: function (e, t, n, l) {
+            let { emojiSize: s, key: o, messageId: a } = l ?? {},
                 c = (0, r.Br)(e, null != s ? 2 * s : void 0);
-            return { channelId: n, messageId: a, emoji: e, animationId: (0, l.A)(), url: c, key: o, color: t };
+            return { channelId: n, messageId: a, emoji: e, animationId: (0, i.A)(), url: c, key: o, color: t };
         },
         f: c,
     },

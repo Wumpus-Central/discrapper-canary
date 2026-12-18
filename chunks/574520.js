@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(290863),
     _ = n(977997),
     E = n(99753),
-    A = n(20805),
-    f = n(83971),
+    f = n(20805),
+    A = n(83971),
     h = n(583846);
 let I = new Set([l.ContentInventoryEntryType.LISTENED_SESSION]),
     p = new Map(),
@@ -23,7 +23,7 @@ function T() {
     for (let t of E.A.getFeeds().values())
         for (let { content: n } of t.entries)
             (function (e) {
-                if (!(0, A.yl)(e) || !(0, h.JM)(e) || e.author_type !== s.ContentInventoryAuthorType.USER) return !1;
+                if (!(0, f.yl)(e) || !(0, h.JM)(e) || e.author_type !== s.ContentInventoryAuthorType.USER) return !1;
                 let t = c.A.getChannel(e.channel_id);
                 return null != t && !!t.isGuildVocal() && null == _.A.getVoiceStateForChannel(t.id, e.author_id);
             })(n) && e.add(g(n));
@@ -38,9 +38,9 @@ function S(e) {
                 ? null
                 : (0, h.JM)(e) && e.author_type === s.ContentInventoryAuthorType.USER
                   ? u.A.getActivities(e.author_id).find((t) =>
-                        t.type === a.$.PLAYING && (0, A.P)(e)
-                            ? (0, f.fp)(e, t)
-                            : !!(t.type === a.$.LISTENING && (0, A.Tq)(e)) && (0, f.qb)(e, t),
+                        t.type === a.$.PLAYING && (0, f.P)(e)
+                            ? (0, A.fp)(e, t)
+                            : !!(t.type === a.$.LISTENING && (0, f.Tq)(e)) && (0, A.qb)(e, t),
                     )
                   : void 0;
         })(i.content);

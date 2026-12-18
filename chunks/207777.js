@@ -9,8 +9,8 @@ var r = n(435558),
     u = n(970278),
     _ = n(456874),
     E = n(46653),
-    A = n(734057),
-    f = n(217366),
+    f = n(734057),
+    A = n(217366),
     h = n(309010),
     I = n(661191),
     p = n(767581);
@@ -29,7 +29,7 @@ let m = [],
     v = new Set(),
     P = new Set();
 function M(e) {
-    return f.Ay.lastMessageId(e) ?? e;
+    return A.Ay.lastMessageId(e) ?? e;
 }
 function U(e) {
     return function (t, n) {
@@ -58,12 +58,12 @@ function w() {
 }
 function G() {
     let e = h.Ay.getChannelId();
-    if (null == e || !A.A.getChannel(e)?.isForumLikeChannel()) return (w(), !1);
+    if (null == e || !f.A.getChannel(e)?.isForumLikeChannel()) return (w(), !1);
     x({ refreshThreadIds: !0 });
 }
 function x(e) {
     var t, n;
-    let r = A.A.getChannel(T);
+    let r = f.A.getChannel(T);
     if (null == r) return;
     (e?.refreshThreadIds &&
         ((L = Object.values(u.A.getThreadsForParent(r.guild_id, r.id)).map((e) => {
@@ -84,7 +84,7 @@ function x(e) {
                       ((t = S),
                       (n = C),
                       function (e) {
-                          let i = A.A.getChannel(e)?.appliedTags;
+                          let i = f.A.getChannel(e)?.appliedTags;
                           if (null == i || 0 === i.length) return !1;
                           if (n === s.n.MATCH_SOME) return i.some((e) => t.has(e));
                           for (let e of t.values()) if (!i.includes(e)) return !1;
@@ -99,7 +99,7 @@ function x(e) {
 class k extends d.Ay.Store {
     static displayName = "ForumActivePostStore";
     initialize() {
-        this.waitFor(u.A, E.default, A.A, f.Ay, h.Ay, _.A);
+        this.waitFor(u.A, E.default, f.A, A.Ay, h.Ay, _.A);
     }
     getNewThreadCount() {
         return O;
@@ -144,7 +144,7 @@ let F = new k(c.h, {
     },
     THREAD_LIST_SYNC: function (e) {
         let { guildId: t } = e;
-        if (null == T || t !== A.A.getChannel(T)?.guild_id) return !1;
+        if (null == T || t !== f.A.getChannel(T)?.guild_id) return !1;
         x({ refreshThreadIds: !0 });
     },
     THREAD_CREATE: function (e) {
@@ -185,7 +185,7 @@ n.d(
     {
         A: F,
         S: function (e) {
-            let t = A.A.getChannel(e);
+            let t = f.A.getChannel(e);
             return null == t
                 ? []
                 : Object.values(u.A.getThreadsForParent(t.guild_id, t.id))

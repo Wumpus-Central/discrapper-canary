@@ -17,10 +17,10 @@ function c(e, t) {
 var u = n(731854);
 let _ = "CertifiedDeviceStore",
     E = {},
-    A = {},
-    f = !1;
+    f = {},
+    A = !1;
 function h(e) {
-    let t = A[e];
+    let t = f[e];
     if (!(null == t || c("CertifiedDeviceStore", !1))) return t;
 }
 function I(e, t, n) {
@@ -29,11 +29,11 @@ function I(e, t, n) {
 }
 function p(e, t) {
     let n = E[e];
-    (null != n && n.forEach((e) => delete A[e.id]), (E[e] = t), t.forEach((e) => (A[e.id] = e)));
+    (null != n && n.forEach((e) => delete f[e.id]), (E[e] = t), t.forEach((e) => (f[e.id] = e)));
 }
 function m(e) {
     let { id: t } = e;
-    return (f && null != A[t] && c("CertifiedDeviceStore.audioDeviceSelect", !0), !1);
+    return (A && null != f[t] && c("CertifiedDeviceStore.audioDeviceSelect", !0), !1);
 }
 class g extends a.Ay.Store {
     static displayName = "CertifiedDeviceStore";
@@ -59,7 +59,7 @@ class g extends a.Ay.Store {
         return null != n ? `${n.vendor.name} ${n.model.name}` : t;
     }
     getCertifiedDeviceByType(e) {
-        let t = r().find(A, (t) => t.type === e);
+        let t = r().find(f, (t) => t.type === e);
         return null != t ? h(t.id) : void 0;
     }
     isHardwareMute(e) {
@@ -89,8 +89,8 @@ let T = new g(l.h, {
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t, currentVoiceChannelId: n } = e;
         return (
-            (f = null != t),
-            null != t && t !== n && (r().isEmpty(A) || c("CertifiedDeviceStore.voiceChannelSelect", !0), !1)
+            (A = null != t),
+            null != t && t !== n && (r().isEmpty(f) || c("CertifiedDeviceStore.voiceChannelSelect", !0), !1)
         );
     },
     AUDIO_SET_INPUT_DEVICE: m,

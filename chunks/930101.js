@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(565645),
     _ = n(149468),
     E = n(189551),
-    A = n(129230),
-    f = n(103048),
+    f = n(129230),
+    A = n(103048),
     h = n(188645),
     I = n(516287),
     p = n(652215),
@@ -42,7 +42,7 @@ n.d(
                     channelId: _,
                     messageId: E,
                 } = e,
-                A = r.useRef(null),
+                f = r.useRef(null),
                 I = t.originalMatch?.[0],
                 [p, m] = r.useState(!1);
             function g(e) {
@@ -71,7 +71,7 @@ n.d(
                     },
                     children: (0, i.jsx)(d.D, {
                         ...e,
-                        innerRef: A,
+                        innerRef: f,
                         tag: "span",
                         tabIndex: l ? 0 : -1,
                         onClick: (t) => {
@@ -93,8 +93,8 @@ n.d(
                       onRequestClose: () => {
                           m(!1);
                       },
-                      renderPopout: (e) => (0, i.jsx)(f.MV, { ...e, node: t }),
-                      targetElementRef: A,
+                      renderPopout: (e) => (0, i.jsx)(A.MV, { ...e, node: t }),
+                      targetElementRef: f,
                       children: C,
                   })
                 : C();
@@ -153,7 +153,7 @@ n.d(
                               }
                             : void 0,
                         onMouseLeave: () => {
-                            L && (A.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1));
+                            L && (f.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1));
                         },
                         tag: "span",
                         tabIndex: _ ? 0 : -1,
@@ -168,13 +168,13 @@ n.d(
                       scrollBehavior: "close",
                       align: "center",
                       onRequestClose: () => {
-                          (A.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1), v(!1));
+                          (f.default.track(p.HAw.CLOSE_POPOUT, { nonce: U }), b(!1), v(!1));
                       },
                       autoInvert: !0,
                       nudgeAlignIntoViewport: !0,
                       position: "right",
                       renderPopout: function (e) {
-                          return (0, i.jsx)(f.iP, {
+                          return (0, i.jsx)(A.iP, {
                               ...e,
                               node: t,
                               refreshPositionKey: () => y(String(Date.now())),

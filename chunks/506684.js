@@ -10,8 +10,8 @@ var i = n(451988),
     u = n(652896),
     _ = n(324029),
     E = n(72611),
-    A = n(616356),
-    f = n(46653),
+    f = n(616356),
+    A = n(46653),
     h = n(24898),
     I = n(741394),
     p = n(312809),
@@ -80,7 +80,7 @@ class Y extends T.A {
     handleRTCConnectionState(e) {
         let { context: t, state: n, streamKey: i } = e;
         if (!(0, m.Pm)() || n !== V.S7L.RTC_CONNECTED) return;
-        let r = f.default.getId();
+        let r = A.default.getId();
         switch (t) {
             case g.x.DEFAULT:
                 (this.applyUserVoiceRecording(r), this.applyUserSoundboardRecording(r));
@@ -120,7 +120,7 @@ class Y extends T.A {
             null == t ||
             O.A.getChannel(t)?.isGuildStageVoice() ||
             v.Ay.getClipsWarningShown(t) ||
-            e === f.default.getId() ||
+            e === A.default.getId() ||
             !v.Ay.isClipsEnabledForUser(e)
         )
             return;
@@ -289,7 +289,7 @@ class Y extends T.A {
         null != t && t.setClipRecordUser(e, "soundboard", (0, F.T)());
     }
     applyStreamRecording(e, t) {
-        if ((0, m.ri)(h.Ay) && f.default.getId() === e) {
+        if ((0, m.ri)(h.Ay) && A.default.getId() === e) {
             let n = (0, F.T)();
             (t.setClipRecordUser(e, "audio", n), t.setClipRecordUser(e, "video", n));
             return;
@@ -482,7 +482,7 @@ let eo = new (class extends Y {
     handleStreamEnded(e) {
         if (!(0, F.T)()) return;
         let { ownerId: t } = (0, u.Iy)(e.streamKey);
-        t === f.default.getId() && this.fireClipsInitEvent();
+        t === A.default.getId() && this.fireClipsInitEvent();
     }
     fireClipsInitEvent() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
@@ -491,7 +491,7 @@ let eo = new (class extends Y {
             !(0, F.T)() ||
             (!e &&
                 !h.Ay.getMediaEngine().supports(j.O5.UNIFIED_CAPTURE_BROKER) &&
-                null != A.A.getCurrentUserActiveStream())
+                null != f.A.getCurrentUserActiveStream())
         )
             return;
         let t = (0, q.av)();

@@ -57,11 +57,11 @@ function E(e, t, n) {
         },
     };
 }
-function A(e) {
+function f(e) {
     return 0 === e ? o.intl.string(o.t.XjXqzh) : o.intl.formatToPlainString(o.t.TEOC0I, { resolution: e });
 }
 (E(720), E(1080), E(1440), E(0, () => o.intl.string(o.t.XjXqzh)), E(720), E(1080), E(1440));
-let f = [E(480, () => A(480)), E(720, () => A(720)), E(1080, () => A(1080)), E(1440, () => A(1440)), E(0, () => A(0))];
+let A = [E(480, () => f(480)), E(720, () => f(720)), E(1080, () => f(1080)), E(1440, () => f(1440)), E(0, () => f(0))];
 (E(15), E(30), E(60));
 let h = [
     E(15, () => o.intl.formatToPlainString(o.t["bW+JCW"], { value: 15 })),
@@ -102,12 +102,12 @@ n.d(
                     throw Error(`Unknown resolution: ${e}`);
             }
         },
-        Jk: f,
+        Jk: A,
         ZV: _,
         ce: h,
         jQ: u,
         kn: c,
         on: d,
-        zr: A,
+        zr: f,
     },
 );

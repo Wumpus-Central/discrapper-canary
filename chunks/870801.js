@@ -10,25 +10,25 @@ var i,
     u = n(409481),
     _ = n(322683),
     E = n(607399),
-    A = n(652215);
-function f() {
+    f = n(652215);
+function A() {
     if (E.Fr) return null;
     let { default: e } = n(228342),
         { default: t } = n(373954),
         { DEV_PID: i, getPID: r } = n(9302),
         a = e.isFocusedPidOutOfProcess() || e.isCurrentPidOutOfProcess(),
-        s = t.isPinned(A.uss.TEXT);
+        s = t.isPinned(f.uss.TEXT);
     switch (!0) {
         case __OVERLAY__ && t.isInstanceLocked():
-            return A.Xmn.OVERLAY_LOCKED_ACTIVATED;
+            return f.Xmn.OVERLAY_LOCKED_ACTIVATED;
         case __OVERLAY__ && s:
-            return A.Xmn.OVERLAY_UNLOCKED_PINNED;
+            return f.Xmn.OVERLAY_UNLOCKED_PINNED;
         case __OVERLAY__ && !t.isInstanceLocked():
-            return A.Xmn.OVERLAY_UNLOCKED;
+            return f.Xmn.OVERLAY_UNLOCKED;
         case a && e.isFocusedPidInputLocked():
-            return A.Xmn.OVERLAY_LOCKED_ACTIVATED;
+            return f.Xmn.OVERLAY_LOCKED_ACTIVATED;
         case a && !e.isFocusedPidInputLocked():
-            return A.Xmn.OVERLAY_UNLOCKED;
+            return f.Xmn.OVERLAY_UNLOCKED;
         default:
             return null;
     }
@@ -108,7 +108,7 @@ class b extends g.A {
     startQueueMetricTimers(e) {
         let t = L.map((e) =>
             setTimeout(() => {
-                (0, o.zV)(A.HAw.SEND_MESSAGE_QUEUED, { queued_duration_ms: e });
+                (0, o.zV)(f.HAw.SEND_MESSAGE_QUEUED, { queued_duration_ms: e });
             }, e),
         );
         this.analyticsTimeouts.set(e, t);
@@ -121,8 +121,8 @@ class b extends g.A {
             if ((null != e && (this.requests.delete(e), this.cancelQueueMetricTimers(e)), n.hasErr)) return t(null, n);
             if (
                 null != n.body &&
-                (n.body.code === A.t02.SLOWMODE_RATE_LIMITED ||
-                    n.body.code === A.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED)
+                (n.body.code === f.t02.SLOWMODE_RATE_LIMITED ||
+                    n.body.code === f.t02.CHANNEL_FOLLOWING_EDIT_RATE_LIMITED)
             )
                 t(null, n);
             else if (429 === n.status) {
@@ -133,7 +133,7 @@ class b extends g.A {
     }
     handleSend(e, t) {
         let { channelId: n, analyticsLocation: i, ...r } = e,
-            a = f() ?? i,
+            a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
         if (c.Ay.get("send_fail_100")) {
@@ -147,7 +147,7 @@ class b extends g.A {
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
-                    url: A.Rsh.MESSAGES(n),
+                    url: f.Rsh.MESSAGES(n),
                     body: o,
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
@@ -160,7 +160,7 @@ class b extends g.A {
     }
     handleSendAnnouncement(e, t) {
         let { channelId: n, analyticsLocation: i, ...r } = e,
-            a = f() ?? i,
+            a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
         if (c.Ay.get("send_fail_100")) {
@@ -174,7 +174,7 @@ class b extends g.A {
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
-                    url: A.Rsh.MESSAGES_ANNOUNCEMENT(n),
+                    url: f.Rsh.MESSAGES_ANNOUNCEMENT(n),
                     body: o,
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
@@ -190,7 +190,7 @@ class b extends g.A {
             s = new AbortController(),
             o = this.createResponseHandler(i, t),
             d = {
-                url: A.Rsh.MESSAGE(n, i),
+                url: f.Rsh.MESSAGE(n, i),
                 body: a,
                 retries: 1,
                 oldFormErrors: !0,
@@ -212,7 +212,7 @@ class b extends g.A {
                 attachments: c,
                 maxSizeCallback: _,
                 analytics_location: E,
-                sectionName: f,
+                sectionName: A,
                 source: I,
             } = e,
             p = {
@@ -224,7 +224,7 @@ class b extends g.A {
                 data: o,
                 nonce: d,
                 analytics_location: E,
-                section_name: f,
+                section_name: A,
                 source: I,
             };
         null != c &&
@@ -238,7 +238,7 @@ class b extends g.A {
         (this.requests.set(d, g),
             l.Bo.post(
                 {
-                    url: A.Rsh.INTERACTIONS,
+                    url: f.Rsh.INTERACTIONS,
                     body: p,
                     signal: g.signal,
                     rejectWithError: !0,

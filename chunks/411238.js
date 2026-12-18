@@ -13,8 +13,8 @@ function _(e) {
     return t === e || d.Ay.getCurrentSidebarChannelId(t) === e;
 }
 var E = n(47167),
-    A = n(626584),
-    f = n(427930),
+    f = n(626584),
+    A = n(427930),
     h = n(857071);
 n(250953);
 var I = n(380335),
@@ -318,14 +318,14 @@ function Z(e, t, n) {
     let d = t.content;
     if ((0, T.A)(t) && null == (d = G.A.stringify(t, e)))
         throw (
-            new A.A("NotificationTextUtils").warn("SystemMessageUtils.stringify(...) could not convert", {
+            new f.A("NotificationTextUtils").warn("SystemMessageUtils.stringify(...) could not convert", {
                 message: t,
             }),
             Error("failed to stringify system message")
         );
     let c = "sticker_items" in t ? t.sticker_items : "stickerItems" in t ? t.stickerItems : t.stickers,
         u = [];
-    if ("message_reference" in t ? (0, f.m)(t) : (0, f.A)(t)) r = Y.intl.string(Y.t["9ddYKt"]);
+    if ("message_reference" in t ? (0, A.m)(t) : (0, A.A)(t)) r = Y.intl.string(Y.t["9ddYKt"]);
     else if (null != t.activity && null != t.application)
         r =
             t.activity.type === j.xL.JOIN

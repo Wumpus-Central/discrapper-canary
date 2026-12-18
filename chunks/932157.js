@@ -26,7 +26,7 @@ let l = { ALL: new Set([1, 2, 3, 4, 5, 6, 7]), IS_ADULT_ONLY: new Set([]) },
     u = { ALL: new Set([1, 2, 3, 4, 5]), IS_ADULT_ONLY: new Set([]) },
     _ = { ALL: new Set([1, 2, 3, 4, 5, 6, 7]), IS_ADULT_ONLY: new Set([]) };
 var E = n(136722);
-let A = Object.freeze({
+let f = Object.freeze({
         EMERGENCY_ONLY_USE_IF_YOU_HAVE_TO_FORCE_MARK_AGE_RESTRICTED: E.vI(0),
         SEXUALLY_SUGGESTIVE_IMAGERY: E.vI(1),
         SEXUALLY_SUGGESTIVE_TEXT: E.vI(2),
@@ -53,11 +53,11 @@ let A = Object.freeze({
         TRAGEDY_SIMULATED_NATURAL_DISASTER: E.vI(23),
         TRAGEDY_REAL_MILITARY_CONFLICT: E.vI(24),
     }),
-    f = Object.freeze({
+    A = Object.freeze({
         RESTRICTED_TO_ADULT: E.kg(
-            A.EMERGENCY_ONLY_USE_IF_YOU_HAVE_TO_FORCE_MARK_AGE_RESTRICTED,
-            A.SEXUALLY_EXPLICIT_IMAGERY,
-            A.SEXUALLY_EXPLICIT_TEXT,
+            f.EMERGENCY_ONLY_USE_IF_YOU_HAVE_TO_FORCE_MARK_AGE_RESTRICTED,
+            f.SEXUALLY_EXPLICIT_IMAGERY,
+            f.SEXUALLY_EXPLICIT_TEXT,
         ),
     });
 var h = (((r = {}).FULL = "full"), (r.MINIMAL = "minimal"), r);
@@ -65,8 +65,8 @@ let I = { source: a.NO_CLASSIFICATION, status: s.Y.EVERYONE },
     p = {};
 function m(e) {
     return (function (e) {
-        var t, n, i, r, E, A;
-        let f, h, m, T, S, N, C, O;
+        var t, n, i, r, E, f;
+        let A, h, m, T, S, N, C, O;
         if (null == e) return I;
         let R = [],
             { type: y, data: L } = e;
@@ -81,8 +81,8 @@ function m(e) {
                 (null != L.agency_ratings.esrb &&
                     R.push(
                         ((t = L.agency_ratings.esrb),
-                        (f = o.IS_ADULT_ONLY.has(t.rating) ? s.Y.ADULT : s.Y.EVERYONE),
-                        { source: a.AGENCY_CLASSIFICATION_ESRB, status: f }),
+                        (A = o.IS_ADULT_ONLY.has(t.rating) ? s.Y.ADULT : s.Y.EVERYONE),
+                        { source: a.AGENCY_CLASSIFICATION_ESRB, status: A }),
                     ),
                 null != L.agency_ratings.pegi &&
                     R.push(
@@ -130,8 +130,8 @@ function m(e) {
                 ? !0 === L.developer_age_restricted && R.push({ source: a.DEVELOPER_SELF_LABEL, status: s.Y.ADULT })
                 : (L.developer_self_labels?.length ?? 0) > 0 &&
                   R.push(
-                      ((A = L.developer_self_labels),
-                      (O = (A?.length ?? 0) > 0 ? s.Y.ADULT : s.Y.EVERYONE),
+                      ((f = L.developer_self_labels),
+                      (O = (f?.length ?? 0) > 0 ? s.Y.ADULT : s.Y.EVERYONE),
                       { source: a.DEVELOPER_SELF_LABEL, status: O }),
                   ),
             (function (e) {
@@ -151,7 +151,7 @@ function m(e) {
 }
 function g(e, t) {
     let n = E.iu(t);
-    return E.zy(n, A.EMERGENCY_ONLY_USE_IF_YOU_HAVE_TO_FORCE_MARK_AGE_RESTRICTED)
+    return E.zy(n, f.EMERGENCY_ONLY_USE_IF_YOU_HAVE_TO_FORCE_MARK_AGE_RESTRICTED)
         ? { source: e, status: s.Y.ADULT }
-        : { source: e, status: E.X8(n, f.RESTRICTED_TO_ADULT) ? s.Y.ADULT : s.Y.EVERYONE };
+        : { source: e, status: E.X8(n, A.RESTRICTED_TO_ADULT) ? s.Y.ADULT : s.Y.EVERYONE };
 }

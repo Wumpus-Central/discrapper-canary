@@ -31,8 +31,8 @@ var c = n(528767),
     u = n(191601),
     _ = n(148052),
     E = n(146587);
-let A = /^(DESKTOP|LAPTOP)-[A-Z0-9]{7}$/i,
-    f = { ios: "ios", android: "android", macos: "mac", windows: "windows", linux: "linux" };
+let f = /^(DESKTOP|LAPTOP)-[A-Z0-9]{7}$/i,
+    A = { ios: "ios", android: "android", macos: "mac", windows: "windows", linux: "linux" };
 async function h() {
     let e;
     if (!(0, l.xl)()) return { platform: "web", formFactor: "browser", name: null };
@@ -70,8 +70,8 @@ async function h() {
                       { name: null, model: d(n), os: i, type: a }
                   );
               })()),
-        n = (null != t.os ? f[t.os] : null) ?? "other",
-        i = "windows" === n && null != t.name && A.test(t.name),
+        n = (null != t.os ? A[t.os] : null) ?? "other",
+        i = "windows" === n && null != t.name && f.test(t.name),
         s = i && t.name?.toUpperCase().startsWith("LAPTOP-") === !0;
     return {
         platform: n,

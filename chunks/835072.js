@@ -10,8 +10,8 @@ var r = n(350835),
     u = n(189117),
     _ = n(82149),
     E = n(566903),
-    A = n(864436),
-    f = n(200041);
+    f = n(864436),
+    A = n(200041);
 function h(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return (0, _.Cy)(e)
@@ -48,8 +48,8 @@ n.d(
                 { text: c, tooltip: u } = (0, E.A)(t, !0),
                 _ = h(t),
                 I = null != _ && !s;
-            return (0, i.jsx)(f.A, {
-                icon: I ? (0, i.jsx)(A.A, { icon: _, className: a }) : void 0,
+            return (0, i.jsx)(A.A, {
+                icon: I ? (0, i.jsx)(f.A, { icon: _, className: a }) : void 0,
                 text: c ?? "",
                 textVariant: n,
                 textClassName: r,

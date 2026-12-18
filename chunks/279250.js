@@ -11,8 +11,8 @@ var c = n(71393),
     u = n(576705),
     _ = n(977997),
     E = n(147036),
-    A = n(652215),
-    f =
+    f = n(652215),
+    A =
         (((i = {})[(i.REMOTE_MODE = 0)] = "REMOTE_MODE"),
         (i[(i.CHANNEL_FULL = 1)] = "CHANNEL_FULL"),
         (i[(i.NO_PERMISSION = 2)] = "NO_PERMISSION"),
@@ -24,18 +24,18 @@ function h(e, t, n, i, r) {
     let c = t.isInChannel(e.id),
         u = e instanceof d.YB && (0, E.Pd)(e, t, n),
         _ = (0, l.A)(e, i),
-        A = null != r.getAwaitingRemoteSessionInfo() || null != r.getRemoteSessionId(),
-        f = (0, s.r)() && (0, a.UK)(e.id);
+        f = null != r.getAwaitingRemoteSessionInfo() || null != r.getRemoteSessionId(),
+        A = (0, s.r)() && (0, a.UK)(e.id);
     return (
-        A ? (o = 0) : f ? (o = 3) : _ || c ? u && !c && (o = 1) : (o = 2),
-        [!__OVERLAY__ && !A && !f && (c || (_ && !u)), o]
+        f ? (o = 0) : A ? (o = 3) : _ || c ? u && !c && (o = 1) : (o = 2),
+        [!__OVERLAY__ && !f && !A && (c || (_ && !u)), o]
     );
 }
 n.d(
     t,
     {},
     {
-        OT: f,
+        OT: A,
         eo: h,
         vz: function (e, t, n) {
             let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3];
@@ -45,7 +45,7 @@ n.d(
             return (
                 (!e.isGuildStageVoice() || !(a <= 0)) &&
                 (!i || !!(0, l.A)(e, n)) &&
-                !!n.can(A.xBc.STREAM, e) &&
+                !!n.can(f.xBc.STREAM, e) &&
                 null != r &&
                 r.afkChannelId !== e.id
             );

@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(568004),
     _ = n(674378),
     E = n(962052),
-    A = n(723702),
-    f = n(659096),
+    f = n(723702),
+    A = n(659096),
     h = n(652215),
     I = n(613057);
 let p = [I.Hi.AUTHENTICATION_FAILED, I.Hi.NOT_ENTITLED],
@@ -89,9 +89,9 @@ class x extends a.Ay.Store {
         (null != e.queue && (g = e.queue.map((e) => ("string" == typeof e ? { comboId: e, action: "Patch" } : e))),
             null != e.paused && (S = e.paused),
             null != e.userActions && (R = new Map(Array.from(e.userActions))),
-            this.waitFor(f.A, d.Ay),
+            this.waitFor(A.A, d.Ay),
             this.syncWith([d.Ay], G),
-            this.waitFor(u.A, c.default, f.A));
+            this.waitFor(u.A, c.default, A.A));
     }
     get activeItems() {
         return g.map((e) => {
@@ -152,7 +152,7 @@ let k = new x(l.h, {
         ((g = g.filter((e) => {
             let { comboId: t } = e,
                 { applicationId: n, branchId: a } = (0, _.r0)(t),
-                s = f.A.getState(n, a),
+                s = A.A.getState(n, a),
                 l = u.A.getTargetBuildId(n, a),
                 d = u.A.getTargetManifests(n, a);
             if (
@@ -195,9 +195,9 @@ let k = new x(l.h, {
         }
     },
     CONNECTION_OPEN: function () {
-        (0, A.xl)() && w();
+        (0, f.xl)() && w();
     },
     LOGOUT: function () {
-        (s.w.remove(m), (0, A.xl)() && E.A.pause());
+        (s.w.remove(m), (0, f.xl)() && E.A.pause());
     },
 });

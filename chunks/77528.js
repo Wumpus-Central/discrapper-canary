@@ -16,21 +16,21 @@ function c(e) {
             u = (0, l.k)(c),
             _ = (0, l.k)(o.J7),
             E = (0, l.k)(o.Tt),
-            A = (0, l.k)(o.Dw),
-            f = (0, l.k)(o.yo),
+            f = (0, l.k)(o.Dw),
+            A = (0, l.k)(o.yo),
             h = (0, i.bG)([r.A], () => r.A.getGenericUserTrialOfferId()),
             I = (0, l.k)(h),
             p = (0, i.bG)([a.A], () => (void 0 === e ? null : (a.A.getRelevantUserTrialOffer(e) ?? null))),
             m =
-                d(A, void 0) ??
-                d(p, void 0) ??
                 d(f, void 0) ??
+                d(p, void 0) ??
+                d(A, void 0) ??
                 d(t, void 0) ??
                 d(n, void 0) ??
                 d(u, void 0) ??
                 d(_, void 0) ??
                 d(E, void 0),
-            g = A ?? p ?? f ?? I ?? E,
+            g = f ?? p ?? A ?? I ?? E,
             { enabled: T } = s.A.useConfig({ location: "usePremiumTrialOfferCandidates" });
         return T ? g : m;
     })(e);

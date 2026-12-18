@@ -18,18 +18,18 @@ n.d(
                 subtitle: u,
                 actionBarInput: _,
                 actions: E,
-                children: A,
-                "aria-label": f,
+                children: f,
+                "aria-label": A,
                 ...h
             } = e;
             return (0, i.jsxs)(r.d, {
                 ...h,
-                "aria-label": f ?? c,
+                "aria-label": A ?? c,
                 size: t,
                 paddingSize: "lg",
                 children: [
                     (0, i.jsx)(l.V6, { gradientColor: n, graphic: o, badge: d, title: c, subtitle: u }),
-                    (0, i.jsx)(s.c, { children: A }),
+                    (0, i.jsx)(s.c, { children: f }),
                     (0, i.jsx)(a.H, { leading: _, actions: E, actionsFullWidth: null == _ }),
                 ],
             });

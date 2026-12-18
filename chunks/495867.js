@@ -9,7 +9,7 @@ var a = n(855986),
     u = n(977997),
     _ = n(607567),
     E = n(731854);
-class A {
+class f {
     userId;
     channelId;
     maxVoiceStateCount = 1;
@@ -86,12 +86,12 @@ class A {
             (this.totalSpeakers = {}));
     }
 }
-var f = n(626584),
+var A = n(626584),
     h = n(643501),
     I = n(75076),
     p = n(46653),
     m = n(652215);
-let g = new f.A("RTCConnectionStore"),
+let g = new A.A("RTCConnectionStore"),
     T = [],
     S = null,
     N = null,
@@ -174,7 +174,7 @@ function U(e, t, i) {
         s.on(d.q.RosterMapUpdate, (e) => {
             o.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
         }),
-        (O = new A(p.default.getId(), t)),
+        (O = new f(p.default.getId(), t)),
         (N = null),
         (R = !1),
         (y = !1),

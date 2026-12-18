@@ -40,23 +40,23 @@ n.d(
                     "aria-hidden": a,
                     leading: l,
                     trailing: E,
-                    inInput: A = !1,
+                    inInput: f = !1,
                 } = e,
-                f = null;
+                A = null;
             null != l &&
-                (f = (0, i.jsx)("div", { className: u.R4, children: (0, i.jsx)(_, { accessory: l, leading: !0 }) }));
+                (A = (0, i.jsx)("div", { className: u.R4, children: (0, i.jsx)(_, { accessory: l, leading: !0 }) }));
             let h = null;
             null != E && (h = (0, i.jsx)("div", { className: u.ZY, children: (0, i.jsx)(_, { accessory: E }) }));
-            let I = !A && null != n && "" !== n,
-                p = { gridColumnStart: null != f ? "2" : "1", gridColumnEnd: null != h ? "2" : "3" };
+            let I = !f && null != n && "" !== n,
+                p = { gridColumnStart: null != A ? "2" : "1", gridColumnEnd: null != h ? "2" : "3" };
             return (0, i.jsxs)("div", {
-                className: s()(c.uN, u.uK, { [c.MO]: A }),
+                className: s()(c.uN, u.uK, { [c.MO]: f }),
                 onClick: r,
                 "aria-hidden": a,
                 "data-has-description": I || void 0,
                 children: [
-                    f,
-                    A
+                    A,
+                    f
                         ? (0, i.jsx)(d.E, {
                               variant: "body-md/normal",
                               color: "currentColor",
@@ -70,7 +70,7 @@ n.d(
                             variant: "body-sm/normal",
                             color: "text-subtle",
                             lineClamp: 1,
-                            style: { gridColumnStart: null != f ? "2" : "1", gridColumnEnd: null != h ? "2" : "3" },
+                            style: { gridColumnStart: null != A ? "2" : "1", gridColumnEnd: null != h ? "2" : "3" },
                             children: n,
                         }),
                     h,

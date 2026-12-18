@@ -10,20 +10,20 @@ var i = n(477900),
     u = n(116711),
     _ = n(649050),
     E = n(978495),
-    A = n(234978);
-function f(e) {
+    f = n(234978);
+function A(e) {
     let { src: t } = e;
-    return (0, i.jsx)("img", { className: A.image, src: t, alt: "", draggable: !1 });
+    return (0, i.jsx)("img", { className: f.image, src: t, alt: "", draggable: !1 });
 }
 function h(e) {
     let { lottie: t, props: n } = e,
         { reducedMotion: a } = r.useContext(d.C);
-    return (0, i.jsx)(c.a, { className: A.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
+    return (0, i.jsx)(c.a, { className: f.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
 }
 function I(e) {
     let { rive: t, props: n } = e;
     return (0, i.jsx)(t, {
-        className: A.rive,
+        className: f.rive,
         withReducedMotion: "short-loop",
         autoplay: !0,
         fit: "contain",
@@ -55,9 +55,9 @@ function p(e) {
         null != E.current && (!_.enabled && u ? (0, l.yO)(E.current?.play()) : E.current?.pause());
     }, [u, _.enabled]),
     _.enabled && null != a)
-        ? (0, i.jsx)(f, { type: "image", src: a })
+        ? (0, i.jsx)(A, { type: "image", src: a })
         : (0, i.jsx)("video", {
-              className: A.video,
+              className: f.video,
               ref: E,
               src: n,
               autoPlay: !_.enabled && u,
@@ -70,7 +70,7 @@ function p(e) {
 function m(e) {
     let { animation: t, fit: n = "pad", anchor: r, padColor: a, loop: s } = e;
     return (0, i.jsx)("div", {
-        className: A.animatedAsset,
+        className: f.animatedAsset,
         children: (0, i.jsx)(t, {
             width: "100%",
             height: "100%",
@@ -91,7 +91,7 @@ function g(e) {
               ariaHidden: !0,
               width: "100%",
               height: "100%",
-              className: s()(A.illustration, "crop" === n ? A.illustrationCrop : A.illustrationPad),
+              className: s()(f.illustration, "crop" === n ? f.illustrationCrop : f.illustrationPad),
           });
 }
 function T(e) {
@@ -102,10 +102,10 @@ function T(e) {
     if (null == n) return null;
     let c = null == t ? (0, E.OZ)(n) : void 0;
     return (0, i.jsx)("div", {
-        className: s()(A.container, null == c && A[`aspect-ratio-${t ?? "16/9"}`]),
+        className: s()(f.container, null == c && f[`aspect-ratio-${t ?? "16/9"}`]),
         style: null != c ? { aspectRatio: c } : void 0,
         children: (function () {
-            if ((0, E.wu)(n)) return (0, i.jsx)(f, { ...n });
+            if ((0, E.wu)(n)) return (0, i.jsx)(A, { ...n });
             if ((0, E.al)(n)) return (0, i.jsx)(h, { ...n });
             if ((0, E.$P)(n)) return (0, i.jsx)(I, { ...n });
             if ((0, E.cZ)(n)) return (0, i.jsx)(p, { ...n, isWindowFocused: d });

@@ -17,16 +17,16 @@ let d = { packs: [], packsById: {}, packIdByEmojiId: {}, fetchState: "NOT_FETCHE
     u = [],
     _ = !1,
     E = u,
-    A = new Set();
-function f() {
+    f = new Set();
+function A() {
     return s.G.getConfig({ location: "emoji_pack_store" }, { autoTrackExposure: !1 }).enabled;
 }
 function h() {
     let e = _ ? c.packs.flatMap((e) => (e.available ? e.emojis.filter((e) => e.available) : [])) : u;
-    A = new Set((E = e.length > 0 ? e : u).map((e) => e.id));
+    f = new Set((E = e.length > 0 ? e : u).map((e) => e.id));
 }
 function I() {
-    let e = f();
+    let e = A();
     return e !== _ && ((_ = e), h(), !0);
 }
 class p extends i.Ay.PersistedStore {
@@ -34,7 +34,7 @@ class p extends i.Ay.PersistedStore {
     static persistKey = "EmojiPackStore";
     initialize(e) {
         ((c = { ...o(Array.isArray(e?.packs) ? e.packs : []), fetchState: "NOT_FETCHED" }),
-            (_ = f()),
+            (_ = A()),
             h(),
             this.syncWith([a.A], I));
     }
@@ -51,7 +51,7 @@ class p extends i.Ay.PersistedStore {
         return E;
     }
     isPackEmojiUsable(e) {
-        return A.has(e.id);
+        return f.has(e.id);
     }
     getPack(e) {
         return c.packsById[e];

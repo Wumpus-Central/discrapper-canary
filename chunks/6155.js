@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(530005),
     _ = n(367513),
     E = n(31728),
-    A = n(933958),
-    f = n(587895),
+    f = n(933958),
+    A = n(587895),
     h = n(628983),
     I = n(616356),
     p = n(334463),
@@ -25,7 +25,7 @@ function C(e) {
         n,
         { closePopout: r, idle: s, pipWindows: d, voiceChannelId: c, onSelect: u } = e;
     s && r();
-    let m = (0, a.bG)([A.Ay], () => A.Ay.getCurrentEmbeddedActivity()),
+    let m = (0, a.bG)([f.Ay], () => f.Ay.getCurrentEmbeddedActivity()),
         N = (0, a.bG)([p.A], () => p.A.pipWindow),
         C = (0, a.bG)([h.A], () => h.A.getSelectedParticipant(c)),
         O = (0, a.bG)([h.A], () => h.A.getStreamParticipants(c));
@@ -47,7 +47,7 @@ function C(e) {
                 n = e.participant?.id,
                 r = (function (e) {
                     if (e.pipWindow.component === g.o1q.ACTIVITY && null != m) {
-                        let e = f.A.getApplication(m.applicationId)?.name;
+                        let e = A.A.getApplication(m.applicationId)?.name;
                         return null == e
                             ? S.intl.string(S.t["8raC1P"])
                             : S.intl.formatToPlainString(S.t["a9+V+V"], { activityName: e });
@@ -93,8 +93,8 @@ n.d(
                     (e) => e.ownerId !== m.default.getCurrentUser()?.id && e.channelId === t,
                 ),
                 E = (1 === o.length && o[0].component === g.o1q.ACTIVITY) || 0 === _.length,
-                A = 1 === o.length && _.length <= 1;
-            return E || A
+                f = 1 === o.length && _.length <= 1;
+            return E || f
                 ? null
                 : (0, i.jsx)(d.Y, {
                       targetElementRef: l,

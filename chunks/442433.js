@@ -37,16 +37,16 @@ function c(e, t, n, i) {
     if (n?.enableSpellCheck && (0, a.xl)() && E.isTrusted) {
         o?.();
         let e = !1;
-        function A() {
-            return !e && ((e = !0), clearTimeout(t), n(), o === A && (o = null), !0);
+        function f() {
+            return !e && ((e = !0), clearTimeout(t), n(), o === f && (o = null), !0);
         }
         let t = setTimeout(() => {
-                A() && ((0, s.$x)(), d(_));
+                f() && ((0, s.$x)(), d(_));
             }, 500),
             n = (0, s.nL)(() => {
-                A() && d(_);
+                f() && d(_);
             });
-        o = A;
+        o = f;
     } else (o?.(), e.preventDefault(), d(_));
 }
 n.d(

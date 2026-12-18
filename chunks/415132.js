@@ -23,10 +23,10 @@
     mN: () => ek,
     jE: () => eF,
     H1: () => ex,
-    XK: () => ef,
+    XK: () => eA,
     eQ: () => ee,
     j1: () => es,
-    Yy: () => eA,
+    Yy: () => ef,
     yO: () => et,
     h$: () => ec,
     GS: () => ed,
@@ -48,8 +48,8 @@ var i = n(517846),
     u = n(787763),
     _ = n(97770),
     E = n(886705),
-    A = n(669700),
-    f = n(400492),
+    f = n(669700),
+    A = n(400492),
     h = n(616356),
     I = n(46653),
     p = n(131319),
@@ -355,7 +355,7 @@ async function et(e) {
         !l || t || s || en());
 }
 function en() {
-    A.Ay.fireSurveyAction(i.w.CLIPS_OPT_OUT);
+    f.Ay.fireSurveyAction(i.w.CLIPS_OPT_OUT);
 }
 function ei(e) {
     a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { debugTooltipsEnabled: e } });
@@ -411,7 +411,7 @@ async function e_(e) {
         request: n,
         timeline: i,
         decision: u,
-        isCandidate: A,
+        isCandidate: f,
         session: N,
         decisionSignals: C,
         onCandidateSaved: R,
@@ -448,14 +448,14 @@ async function e_(e) {
         throw Error("No clip type available");
     })();
     a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: F, clipMethod: t, signal: u?.signal });
-    let B = "manual" === t ? (0, f.Ak)("clip_save", 0.5) : null,
+    let B = "manual" === t ? (0, A.Ak)("clip_save", 0.5) : null,
         H = performance.now(),
         Y = setTimeout(() => {
             (G.GU.warn(`Clip save still pending after ${G.ut}ms \u{2014} native callback may have stalled`),
                 a.h.dispatch({ type: "CLIPS_SAVE_CLIP_TIMEOUT", clipMethod: t, elapsedMs: G.ut }));
         }, G.ut);
     try {
-        let { clip: e, freeBytes: f } = await (async function (e) {
+        let { clip: e, freeBytes: A } = await (async function (e) {
                 let t,
                     n,
                     {
@@ -468,14 +468,14 @@ async function e_(e) {
                         decisionSignals: c,
                     } = e,
                     u = b.Ay.getSettings(),
-                    A = (0, L.C5)(i),
-                    f = A ? (0, L.xT)(u.storageLocation) : u.storageLocation,
+                    f = (0, L.C5)(i),
+                    A = f ? (0, L.xT)(u.storageLocation) : u.storageLocation,
                     m = (0, q.A)(i, G.nQ.CLIP, a, l, d),
                     T = null != m.syncTimestamp ? m.syncTimestamp - m.createdAt : void 0,
                     N = (0, j.p)(T);
                 m.isCandidate = o ?? !1;
                 let C = `${(0, _.A)(m.applicationName.substring(0, 20))}_${m.id}.mp4`,
-                    R = s.A.fileManager.join(f, C),
+                    R = s.A.fileManager.join(A, C),
                     y = g.Ay.getMediaEngine(),
                     D = JSON.stringify(m),
                     v = O.TX(m),
@@ -494,7 +494,7 @@ async function e_(e) {
                 try {
                     let e, t;
                     null != s.A.fileManager.createDirectoryIfNotExists &&
-                        (await s.A.fileManager.createDirectoryIfNotExists(f, A));
+                        (await s.A.fileManager.createDirectoryIfNotExists(A, f));
                     let {
                         duration: n,
                         clipStats: a,
@@ -587,18 +587,18 @@ async function e_(e) {
                 request: n,
                 timeline: i,
                 decision: u,
-                isCandidate: A,
+                isCandidate: f,
                 clipsSessionId: N?.id,
                 decisionSignals: C,
             }),
             y = performance.now();
-        if (A && null != N && !N.isActive) {
+        if (f && null != N && !N.isActive) {
             (a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t }), eM(e, !0, "session_end"));
             return;
         }
-        (A && R?.(e),
-            a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, freeBytes: f, session: N }),
-            A && null != C && (await N?.scoreCandidateLive(e, C, n, y)),
+        (f && R?.(e),
+            a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, freeBytes: A, session: N }),
+            f && null != C && (await N?.scoreCandidateLive(e, C, n, y)),
             (0, L.C5)(t) &&
                 (await (async function (e) {
                     let { storageLocation: t } = b.Ay.getSettings(),
@@ -643,7 +643,7 @@ async function e_(e) {
                             body: { application_id: e.applicationId },
                             rejectWithError: !0,
                         });
-                        (null != t && (await eA(e.id, { remoteClipId: t }, !1)),
+                        (null != t && (await ef(e.id, { remoteClipId: t }, !1)),
                             S.default.track(Z.HAw.CLIP_REMOTE_TRIGGER_SENT, {
                                 ...O.lc(),
                                 remote_clip_id: t,
@@ -677,7 +677,7 @@ async function e_(e) {
               }))
             : (G.GU.error("Clip Failed to Save", r),
               B?.stop(),
-              A || (0, f.Ak)("clip_error", 0.5),
+              f || (0, A.Ak)("clip_error", 0.5),
               a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: t, errorAt: e, errorMessage: n }));
     } finally {
         clearTimeout(Y);
@@ -707,12 +707,12 @@ async function eE(e) {
     )
         ((t = parseInt(n.windowHandle, 10)), G.GU.log("Using window handle for full resolution screenshot:", t));
     else {
-        (G.GU.error("Failed to save screenshot: No window handle available"), (0, f.Ak)("clip_error", 0.5));
+        (G.GU.error("Failed to save screenshot: No window handle available"), (0, A.Ak)("clip_error", 0.5));
         return;
     }
     a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: G.Fv.STREAMER, clipMethod: e ?? "manual" });
-    let E = (0, f.Ak)("clip_save", 0.5),
-        A = performance.now();
+    let E = (0, A.Ak)("clip_save", 0.5),
+        f = performance.now();
     try {
         null != s.A.fileManager.createDirectoryIfNotExists && (await s.A.fileManager.createDirectoryIfNotExists(o, !1));
         let e = { ...l, filepath: c, length: 0, thumbnail: "" },
@@ -720,19 +720,19 @@ async function eE(e) {
             d = (await r.saveScreenshot(c, n, 90, void 0, t)).toString("base64");
         ((e.thumbnail = `data:image/jpeg;base64,${d}`),
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, session: i }),
-            G.GU.info(`Screenshot save took ${Math.round(performance.now() - A)}ms`),
+            G.GU.info(`Screenshot save took ${Math.round(performance.now() - f)}ms`),
             G.GU.log("Successfully saved screenshot to:", c));
     } catch (t) {
         throw (
             G.GU.error("Failed to save screenshot:", t),
             E?.stop(),
-            (0, f.Ak)("clip_error", 0.5),
+            (0, A.Ak)("clip_error", 0.5),
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: e ?? "manual", ...eu(t) }),
             t
         );
     }
 }
-async function eA(e, t) {
+async function ef(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = b.Ay.getClipById(e);
     if (null == i) return;
@@ -746,15 +746,15 @@ async function eA(e, t) {
     }
     (n && O.PQ(i, t), a.h.dispatch({ type: "CLIPS_UPDATE_METADATA", clip: r }));
 }
-async function ef(e) {
-    await eA(e.id, { isFavorite: !e.isFavorite }, !0);
+async function eA(e) {
+    await ef(e.id, { isFavorite: !e.isFavorite }, !0);
 }
 async function eh(e) {
     for (let t of new Set(e)) {
         let e = b.Ay.getClipById(t);
         if (null != e && !0 !== e.isPosted)
             try {
-                await eA(t, { isPosted: !0 });
+                await ef(t, { isPosted: !0 });
             } catch (e) {
                 G.GU.error(`Failed to mark clip ${t} as posted`, e);
             }
@@ -806,7 +806,7 @@ async function eS(e) {
     return n;
 }
 function eN() {
-    Object.keys(b.Ay.getClips()).length > 0 && A.Ay.fireSurveyAction(i.w.POPULATED_CLIP_GALLERY_CLOSED);
+    Object.keys(b.Ay.getClips()).length > 0 && f.Ay.fireSurveyAction(i.w.POPULATED_CLIP_GALLERY_CLOSED);
 }
 let eC = !1;
 async function eO(e) {
@@ -846,7 +846,7 @@ async function eR(e, t, n, i) {
         }
     await a.h.dispatch({ type: "CLIPS_PROMOTE_CLIP_CANDIDATE", clip: { ...r, ...l }, session: n });
     try {
-        await eA(r.id, { ...l, filepath: r.filepath });
+        await ef(r.id, { ...l, filepath: r.filepath });
     } catch (e) {
         G.GU.error("Clip promotion failed: failed to update clip metadata", e);
     }
@@ -945,7 +945,7 @@ function eG() {
                 if (!(0, Q.t_)() && (await (0, Q.so)(), !(0, Q.t_)()))
                     throw Error("discord_clips module failed to load");
                 let { filepath: i, ...o } = e;
-                a || (await eA(e.id, o));
+                a || (await ef(e.id, o));
                 let d = l ? null : (0, G._1)(e.editMetadata?.crop),
                     c = e.editMetadata?.start ?? 0,
                     u = e.editMetadata?.end ?? e.length / 1e3,
@@ -975,10 +975,10 @@ function eG() {
                                   watermark: _,
                               }),
                     },
-                    A = await s.A.app.getPath("temp"),
-                    f = s.A.fileManager.join(A, "Discord Clips"),
+                    f = await s.A.app.getPath("temp"),
+                    A = s.A.fileManager.join(f, "Discord Clips"),
                     h = `${crypto.randomUUID()}-${Date.now()}.mp4`,
-                    I = s.A.fileManager.join(f, h),
+                    I = s.A.fileManager.join(A, h),
                     { filepath: p, formattedForUpload: m } = await t.exportClipToFile(e.filepath, I, E);
                 try {
                     let t = await s.A.clips.loadClip(p),

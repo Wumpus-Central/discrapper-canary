@@ -9,8 +9,8 @@ var i = n(439372),
     u = n(894768),
     _ = n(735769),
     E = n(260498),
-    A = n(189714),
-    f = n(519325),
+    f = n(189714),
+    A = n(519325),
     h = n(246338),
     I = n(901173),
     p = n(652215),
@@ -37,11 +37,11 @@ function O(e, t, n, i, g) {
         D.set(e, g);
     }
     if (
-        f.A.areTurnNotificationsDisabled() ||
+        A.A.areTurnNotificationsDisabled() ||
         u.A.getStatus() === p.clD.DND ||
         s.NO.getSetting() ||
         r.A.isCurrentUserInRestrictedHours() ||
-        (0, A.j)(l.A.settings, e)
+        (0, f.j)(l.A.settings, e)
     )
         return;
     let T = !o.A.isSoundDisabled(y),
@@ -50,13 +50,13 @@ function O(e, t, n, i, g) {
         (_.A.getShownProjectId() === e ||
             E.Ay.getGlobalSelectedProjectId() === e ||
             (null != S && E.Ay.getSelectedProjectId(S) === e && d.Ay.getChannelId() === m.VV.CONJURE_PROJECT)) &&
-        f.A.isWindowFocused()
+        A.A.isWindowFocused()
     ) {
         T && (0, a.Ak)(R, b);
         return;
     }
     let N = t ?? (0, h.oX)(L);
-    f.A.presentTurnNotification({
+    A.A.presentTurnNotification({
         projectId: e,
         guildId: N,
         title: n,

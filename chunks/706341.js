@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(661191),
     _ = n(932883),
     E = n(398269),
-    A = n(849077),
-    f = n(652215);
+    f = n(849077),
+    A = n(652215);
 let h = (0, i.throttle)(async function (e) {
     let { preload: t = !1, ...n } = e,
         i = Date.now(),
@@ -23,17 +23,17 @@ let h = (0, i.throttle)(async function (e) {
                   let t = E.A.getChannelInfoMap(),
                       n = [];
                   for (let i of e) {
-                      if (t[i]?.loadState === A.Ve.LOADED) continue;
+                      if (t[i]?.loadState === f.Ve.LOADED) continue;
                       let e = c.Ay.lastMessageId(i),
-                          r = null != e && u.default.age(e) > A.V$;
+                          r = null != e && u.default.age(e) > f.V$;
                       if (n.length >= 5 || r) break;
-                      let a = s.A.fetchMessages({ channelId: i, limit: 50, feature: A.j5 });
+                      let a = s.A.fetchMessages({ channelId: i, limit: 50, feature: f.j5 });
                       !1 !== a && null != a && n.push(a);
                   }
                   return n;
               })(l),
-        f = o.Ay.getMentions(),
-        h = null != f && f.length > 0 ? f[f.length - 1].id : null,
+        A = o.Ay.getMentions(),
+        h = null != A && A.length > 0 ? A[A.length - 1].id : null,
         I = !1;
     (o.Ay.hasMore || !o.Ay.hasLoadedEver) &&
         !o.Ay.loading &&
@@ -43,7 +43,7 @@ let h = (0, i.throttle)(async function (e) {
                 limit: 25,
                 roles: o.Ay.roleFilter,
                 everyone: o.Ay.everyoneFilter,
-                feature: A.j5,
+                feature: f.j5,
             }),
         ),
         (I = !0));
@@ -57,7 +57,7 @@ let h = (0, i.throttle)(async function (e) {
         await Promise.all(d);
         let e = {
             timeToLoad: Date.now() - i,
-            loadingTrigger: n.loadingTrigger ?? A.VA.UNKNOWN,
+            loadingTrigger: n.loadingTrigger ?? f.VA.UNKNOWN,
             viewId: n.viewId,
             channelsFetched: d.length - !!I,
             mentionsFetched: I,
@@ -105,17 +105,17 @@ n.d(
                         l.I_(
                             t.channel_id,
                             {
-                                section: f.JJy.INBOX,
-                                object: f.ZSU.ACK_MESSAGE_VIEWED,
-                                objectType: f.btD.ACK_SEMI_AUTOMATIC,
+                                section: A.JJy.INBOX,
+                                object: A.ZSU.ACK_MESSAGE_VIEWED,
+                                objectType: A.btD.ACK_SEMI_AUTOMATIC,
                             },
                             !0,
                             void 0,
                             t.id,
                         ),
-                    s.A.trackJump(n.id, t.id, A.XU));
-                let E = a ? f.gNP : n.guild_id,
-                    h = f.BVt.CHANNEL(E, n.id, t.id);
+                    s.A.trackJump(n.id, t.id, f.XU));
+                let E = a ? A.gNP : n.guild_id,
+                    h = A.BVt.CHANNEL(E, n.id, t.id);
                 u && a ? (0, d.bG)(h) : (0, d.pX)(h);
             },
         },

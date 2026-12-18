@@ -14,8 +14,8 @@ n.d(
             let n = (0, r.bG)([l.A], () => l.A.getUserDiscountOffer(e)),
                 [u, _] = i.useState(n?.hasExpired() === !0 ? e : null),
                 E = null != e && u === e,
-                A = (0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())),
-                f = null != e && d.i_.includes(e);
+                f = (0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())),
+                A = null != e && d.i_.includes(e);
             return (
                 i.useEffect(() => {
                     if (E || !n?.hasAcknowledged()) return;
@@ -31,7 +31,7 @@ n.d(
                         () => e.stop()
                     );
                 }, [E, n]),
-                !E && (!A || t || f) ? n : null
+                !E && (!f || t || A) ? n : null
             );
         },
     },

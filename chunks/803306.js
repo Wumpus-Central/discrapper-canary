@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(287809),
     _ = n(499785),
     E = n(652215),
-    A = n(901123);
-let f = new d.A("UserProfileModalActionCreators");
+    f = n(901123);
+let A = new d.A("UserProfileModalActionCreators");
 n.d(
     t,
     {},
@@ -45,8 +45,8 @@ n.d(
                 h = Date.now();
             l.h.dispatch({ type: "USER_PROFILE_FETCH_START", userId: e, guildId: a, withMutualFriends: r });
             try {
-                let o = null == a || A.Cr.includes(a) ? void 0 : a,
-                    f = await s.Bo.get({
+                let o = null == a || f.Cr.includes(a) ? void 0 : a,
+                    A = await s.Bo.get({
                         url: E.Rsh.USER_PROFILE(e),
                         query: {
                             type: t,
@@ -60,24 +60,24 @@ n.d(
                         signal: u,
                         rejectWithError: !0,
                     });
-                (_?.(f.body, a),
-                    l.h.dispatch({ type: "USER_UPDATE", user: f.body.user }),
+                (_?.(A.body, a),
+                    l.h.dispatch({ type: "USER_UPDATE", user: A.body.user }),
                     l.h.dispatch({
                         type: "USER_PROFILE_FETCH_SUCCESS",
-                        userProfile: f.body,
+                        userProfile: A.body,
                         fetchStartedAt: h,
                         guildId: a,
                     }),
                     null != a &&
-                        null != f.body.guild_member &&
+                        null != A.body.guild_member &&
                         l.h.dispatch({
                             type: "GUILD_MEMBER_PROFILE_UPDATE",
                             guildId: a,
-                            guildMember: f.body.guild_member,
+                            guildMember: A.body.guild_member,
                         }));
             } catch (t) {
                 throw (
-                    null != t && t?.body != null && f.warn(`fetchProfile error: ${t.body.code} - ${t.body.message}`),
+                    null != t && t?.body != null && A.warn(`fetchProfile error: ${t.body.code} - ${t.body.message}`),
                     l.h.dispatch({
                         type: "USER_PROFILE_FETCH_FAILURE",
                         apiError: new o.LG(t),
@@ -110,7 +110,7 @@ n.d(
                 l.h.dispatch({ type: "MUTUAL_FRIENDS_FETCH_SUCCESS", userId: e, mutualFriends: n.body });
             } catch (t) {
                 throw (
-                    t?.body != null && f.warn(`fetchMutualFriends error: ${t.body.code} - ${t.body.message}`),
+                    t?.body != null && A.warn(`fetchMutualFriends error: ${t.body.code} - ${t.body.message}`),
                     l.h.dispatch({ type: "MUTUAL_FRIENDS_FETCH_FAILURE", userId: e }),
                     t
                 );

@@ -18,8 +18,8 @@ n.d(
                     onChange: a,
                     disabled: _ = !1,
                     displayOnly: E,
-                    label: A,
-                    labeledBy: f,
+                    label: f,
+                    labeledBy: A,
                     leadingIcon: h,
                     value: I,
                     labelType: p = "primary",
@@ -33,7 +33,7 @@ n.d(
                 O = `${N}description`,
                 [R, y] = (0, r.useState)(void 0),
                 L = (0, r.useRef)(!1),
-                b = null != A && "" !== A,
+                b = null != f && "" !== f,
                 D = null != n && "" !== n,
                 v = null != h ? h : null;
             (0, r.useEffect)(() => {
@@ -96,7 +96,7 @@ n.d(
                                         className: u.Pf,
                                         variant: "body-md/normal",
                                         color: "primary" === p ? "text-strong" : "text-subtle",
-                                        children: A,
+                                        children: f,
                                     }),
                                     D &&
                                         (0, i.jsx)(c.E, {
@@ -123,7 +123,7 @@ n.d(
                       children: (0, i.jsx)(l.Sc, {
                           ref: S,
                           inputRef: T,
-                          "aria-labelledby": f ?? (b ? C : void 0),
+                          "aria-labelledby": A ?? (b ? C : void 0),
                           "aria-describedby": b && D ? O : void 0,
                           isSelected: t,
                           onChange: function (e) {

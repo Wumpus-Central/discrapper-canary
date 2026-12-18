@@ -30,13 +30,13 @@ n.d(
                     e.author_id,
                     t,
                 ]),
-                A = (0, i.bG)([l.A], () => (t ? l.A.getStreamForUser(e.author_id, n?.guild_id) : null), [
+                f = (0, i.bG)([l.A], () => (t ? l.A.getStreamForUser(e.author_id, n?.guild_id) : null), [
                     n,
                     e.author_id,
                     t,
                 ]),
-                { previewUrl: f } = (0, s.A)(A?.guildId, A?.channelId, A?.ownerId);
-            return { channel: n, activity: E, streamPreviewUrl: f, stream: A };
+                { previewUrl: A } = (0, s.A)(f?.guildId, f?.channelId, f?.ownerId);
+            return { channel: n, activity: E, streamPreviewUrl: A, stream: f };
         },
     },
 );

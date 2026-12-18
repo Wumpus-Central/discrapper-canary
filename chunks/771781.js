@@ -10,8 +10,8 @@ var i = n(882035),
     u = n(45143),
     _ = n(870570),
     E = n(392121),
-    A = n(199773),
-    f = n(652215);
+    f = n(199773),
+    A = n(652215);
 let h = new r.A(1e3, 6e4),
     I = {},
     p = null;
@@ -83,7 +83,7 @@ let y = new o.OC(
             if (h.pending) return { context: t, candidates: i, outcome: "server-backoff" };
             try {
                 let e = await l.Bo.post({
-                        url: f.Rsh.DISMISSIBLE_CONTENT_ARBITRATE,
+                        url: A.Rsh.DISMISSIBLE_CONTENT_ARBITRATE,
                         body: { candidates: n.map((e) => ({ content: e })) },
                         oldFormErrors: !0,
                         rejectWithError: !0,
@@ -185,7 +185,7 @@ function b(e) {
 }
 function D(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : I;
-    n === I && (y.isPending() || (p = { epoch: n, source: t }), y.queue(e).catch(f.tEg));
+    n === I && (y.isPending() || (p = { epoch: n, source: t }), y.queue(e).catch(A.tEg));
 }
 function v() {
     ((I = {}), (p = null), h.succeed(), y.reset());
@@ -194,7 +194,7 @@ function P() {
     return M(g.getState());
 }
 function M(e) {
-    if (A.A.upsellBackoffOverridden) return !1;
+    if (f.A.upsellBackoffOverridden) return !1;
     let t = new Date().getTime();
     return null == e.shownFatigableCandidate && t - e.lastWinnerTime < 36e5;
 }
@@ -210,7 +210,7 @@ function U() {
 class w extends s.Ay.Store {
     static displayName = "DismissibleContentShownStateStore";
     initialize() {
-        (this.waitFor(A.A, c.A, _.A), this.syncWith([c.A, _.A], () => this.setHasRequiredAction()));
+        (this.waitFor(f.A, c.A, _.A), this.syncWith([c.A, _.A], () => this.setHasRequiredAction()));
     }
     setHasRequiredAction() {
         T = (0, u.A)(c.A, _.A);

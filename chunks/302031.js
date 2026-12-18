@@ -9,8 +9,8 @@ var i,
     u = n(834730),
     _ = n(408278),
     E = n(39623),
-    A = n(952270),
-    f = n(939249),
+    f = n(952270),
+    A = n(939249),
     h = n(478835),
     I = n(171576),
     p = n(36149),
@@ -71,7 +71,7 @@ function b(e) {
         : (0, r.jsx)("div", {
               className: l()(N.fA, a),
               children: (0, r.jsx)(_.K, {
-                  icon: n ? E.EyeIcon : A.EyeSlashIcon,
+                  icon: n ? E.EyeIcon : f.EyeSlashIcon,
                   variant: "overlay-secondary",
                   size: "sm",
                   onClick: i,
@@ -141,7 +141,7 @@ class v extends a.PureComponent {
                                     }),
                           ],
                       })
-                    : (0, r.jsxs)(f.D, {
+                    : (0, r.jsxs)(A.D, {
                           onClick: E ? void 0 : this.removeObscurity,
                           "aria-label": E ? void 0 : this.ariaLabel,
                           "aria-expanded": E,
@@ -192,7 +192,7 @@ class v extends a.PureComponent {
                                     }),
                           ],
                       })
-                    : (0, r.jsxs)(f.D, {
+                    : (0, r.jsxs)(A.D, {
                           "aria-label": this.ariaLabel,
                           "aria-expanded": u,
                           className: l()(t, N.ur, N.q2, N.x, { [N.R]: !u }),
@@ -223,8 +223,8 @@ class v extends a.PureComponent {
             children: (u) => {
                 let _ = u || c || !i,
                     E = a.Children.toArray(e(_)),
-                    A = a.Children.map(E, (e) => (a.isValidElement(e) && null != t ? t(e, _) : e));
-                return (0, r.jsx)(f.D, {
+                    f = a.Children.map(E, (e) => (a.isValidElement(e) && null != t ? t(e, _) : e));
+                return (0, r.jsx)(A.D, {
                     tag: "span",
                     onClick: _ ? void 0 : this.removeObscurity,
                     onMouseEnter: o,
@@ -236,7 +236,7 @@ class v extends a.PureComponent {
                     className: l()("obscured", n, N.ur, N.F0, { [N.R]: !_, [N.yo]: s }),
                     children: (0, r.jsx)("span", {
                         className: N.kx,
-                        children: (0, r.jsx)(O, { hidden: !_, children: A }),
+                        children: (0, r.jsx)(O, { hidden: !_, children: f }),
                     }),
                 });
             },

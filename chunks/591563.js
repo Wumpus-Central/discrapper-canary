@@ -30,7 +30,7 @@ function E(e) {
             return "call_tile";
     }
 }
-function A(e, t) {
+function f(e, t) {
     return Object.entries(e)
         .filter((e) => {
             let [t, n] = e;
@@ -41,7 +41,7 @@ function A(e, t) {
             return t(Number.parseInt(n));
         });
 }
-let f = o().throttle((e) => {
+let A = o().throttle((e) => {
     let {
         enabled: t,
         combosEnabled: n,
@@ -52,7 +52,7 @@ let f = o().throttle((e) => {
         confettiEnabled: l,
         confettiSize: o,
         confettiCount: c,
-        confettiEnabledLocations: f,
+        confettiEnabledLocations: A,
     } = e;
     d.default.track(u.HAw.POGGERMODE_SETTINGS_UPDATED, {
         enabled: t,
@@ -60,15 +60,15 @@ let f = o().throttle((e) => {
         combos_required_count: i,
         screenshake_enabled: r,
         shake_intensity: a,
-        screenshake_enabled_locations: A(s, _),
+        screenshake_enabled_locations: f(s, _),
         confetti_enabled: l,
         confetti_size: o,
         confetti_count: c,
-        confetti_enabled_locations: A(f, E),
+        confetti_enabled_locations: f(A, E),
     });
 }, 5e3);
 function h(e) {
-    (i.h.dispatch({ type: "POGGERMODE_SETTINGS_UPDATE", settings: e }), f({ ...a.A.getState(), ...e }));
+    (i.h.dispatch({ type: "POGGERMODE_SETTINGS_UPDATE", settings: e }), A({ ...a.A.getState(), ...e }));
 }
 function I(e) {
     i.h.dispatch({ type: "POGGERMODE_UPDATE_COMBO", ...e });

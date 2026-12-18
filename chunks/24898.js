@@ -1,6 +1,6 @@
-let i, r, a, s, l, o, d, c, u, _, E, A;
+let i, r, a, s, l, o, d, c, u, _, E, f;
 (n.d(t, { fc: () => e5, Ay: () => nk, hp: () => no }), n(323874), n(14289), n(35956), n(321073));
-var f,
+var A,
     h = n(823598),
     I = n(626584),
     p = n(723702),
@@ -212,8 +212,8 @@ let ec = (0, Y.mj)({
         defaultConfig: { overrideDeviceReuse: !1 },
         variations: { 1: { overrideDeviceReuse: !0 } },
     });
-var eA = n(625075);
-let ef = (0, Y.mj)({
+var ef = n(625075);
+let eA = (0, Y.mj)({
         name: "2026-04-video-hook-dx12",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -305,12 +305,12 @@ let eq = new I.A("MediaEngineStore"),
     e3 = "https://ciscobinary.openh264.org/libopenh264-2.7.0-linux64.8.so.bz2",
     e6 = 0;
 var e5 =
-    (((f = {}).WEBCAM = "WEBCAM"),
-    (f.INTEGRATED = "INTEGRATED"),
-    (f.BLUETOOTH = "BLUETOOTH"),
-    (f.AIRPLAY = "AIRPLAY"),
-    (f.HEADSET = "HEADSET"),
-    f);
+    (((A = {}).WEBCAM = "WEBCAM"),
+    (A.INTEGRATED = "INTEGRATED"),
+    (A.BLUETOOTH = "BLUETOOTH"),
+    (A.AIRPLAY = "AIRPLAY"),
+    (A.HEADSET = "HEADSET"),
+    A);
 function e4() {
     return {
         mode: eb.TBI.VOICE_ACTIVITY,
@@ -389,7 +389,7 @@ let e8 = {
     e7 = { modeOptions: { vadUseKrisp: !1 }, noiseCancellation: !1, noiseSuppression: !0 },
     e9 = (0, b.hB)((0, b.WI)());
 function te(e) {
-    return eA.k.getConfig({ location: e }).videoEnabled;
+    return ef.k.getConfig({ location: e }).videoEnabled;
 }
 eq.enableNativeLogger(!0);
 let tt = {},
@@ -405,8 +405,8 @@ let tt = {},
     tu = { [ez.dx]: nh("No Output Devices", ez.oh.AUDIO_OUTPUT) },
     t_ = { [ez.dx]: nh("No Video Devices", ez.oh.VIDEO_INPUT) },
     tE = new v.Ep(),
-    tA = !1,
     tf = !1,
+    tA = !1,
     th = !1,
     tI = !1,
     tp = !1,
@@ -496,7 +496,7 @@ function t8(e) {
         n = !ti || t.mute || t.deaf;
     switch (e.context) {
         case ez.x.DEFAULT:
-            n = n || tA || tf || th || !eO.A.didHavePermission(eY.iL.AUDIO);
+            n = n || tf || tA || th || !eO.A.didHavePermission(eY.iL.AUDIO);
             break;
         case ez.x.STREAM:
             n = !0;
@@ -543,7 +543,7 @@ function t7() {
                 s = a ? ((0, p.uF)() && y().satisfies(M.A?.os.release, er.fG) ? 26100 : 22e3) : 0,
                 l = !1;
             (0, p.uF)() && s >= 26100 && (l = !0 === t$ || eh.getConfig({ location: "updateVideo" }).enabled);
-            let o = r && ef.getConfig({ location: "updateVideo" }).enabled,
+            let o = r && eA.getConfig({ location: "updateVideo" }).enabled,
                 { minCaptureWidth: d, minCaptureHeight: c } = e_.getConfig({ location: "updateVideo" });
             e9.setGoLiveSource(
                 {
@@ -749,17 +749,17 @@ function nE() {
         e9.setAudioOutputDevice(e.outputDeviceId),
         t7(),
         e9.setInputVolume(e.inputVolume),
-        nA(),
+        nf(),
         e9.setAecDump(e.aecDumpEnabled),
         e9.setSidechainCompression(e.sidechainCompression),
         e9.setSidechainCompressionStrength(e.sidechainCompressionStrength),
         e9.setAudioInputBypassSystemProcessing(e.bypassSystemInputProcessing),
         (0, p.j9)() && m.Ay?.setOpenH264Enabled?.(e.openH264Enabled));
 }
-function nA() {
+function nf() {
     e9.setOutputVolume(t6().outputVolume);
 }
-function nf() {
+function nA() {
     ti || e9.enable().then(() => P.h.dispatch({ type: "MEDIA_ENGINE_SET_AUDIO_ENABLED", enabled: !0, unmute: !1 }));
 }
 function nh(e, t) {
@@ -946,7 +946,7 @@ function ny(e, t) {
     return (null != e && t6().videoHook && U.GH(e), { soundshareId: null, soundshareSession: null });
 }
 function nL() {
-    return (nA(), !1);
+    return (nf(), !1);
 }
 function nb() {
     let e = ez.x.DEFAULT,
@@ -1005,7 +1005,7 @@ function nU() {
 }
 function nw(e) {
     let { section: t } = e;
-    return (t === eb.nc_.VOICE && nf(), !1);
+    return (t === eb.nc_.VOICE && nA(), !1);
 }
 class nG extends L.Ay.Store {
     static displayName = "MediaEngineStore";
@@ -1331,7 +1331,7 @@ class nG extends L.Ay.Store {
                 P.h.dispatch({ type: "AUDIO_INPUT_DEVICE_HARDWARE_MUTED_CHANGED", deviceGuid: e, hardwareMuted: t });
             }),
             e9.on(b.bg.SystemMicrophoneModeChange, (e) => {
-                ((A = e), e9.eachConnection(nl), i.emitChange());
+                ((f = e), e9.eachConnection(nl), i.emitChange());
             }),
             null != (e = D.w.get("audio")) && (D.w.set(eQ, { [ez.x.DEFAULT]: e }), D.w.remove("audio")),
             (tt = D.w.get(eQ) ?? {}),
@@ -1525,13 +1525,13 @@ class nG extends L.Ay.Store {
         return ti;
     }
     isMute() {
-        return this.isSelfMute() || tA;
+        return this.isSelfMute() || tf;
     }
     isDeaf() {
         return this.isSelfDeaf() || tI;
     }
     isServerMute() {
-        return tA;
+        return tf;
     }
     isServerDeaf() {
         return tI;
@@ -1541,7 +1541,7 @@ class nG extends L.Ay.Store {
     }
     isSelfMutedTemporarily() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT;
-        return e === ez.x.DEFAULT && tf;
+        return e === ez.x.DEFAULT && tA;
     }
     isSelfMute() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT;
@@ -1890,7 +1890,7 @@ class nG extends L.Ay.Store {
             if (this.getBypassSystemInputProcessing()) return;
             return tk[this.getInputDeviceId()]?.active?.find((e) => "deep_noise_suppression" === e);
         }
-        if ((0, p.cX)() || (0, p.un)()) return A;
+        if ((0, p.cX)() || (0, p.un)()) return f;
     }
     getVideoStreamParameters() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT;
@@ -1965,7 +1965,7 @@ let nk = (i = new nG(P.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (r === t.sessionId) {
-                ((tA = t.mute || t.suppress), (tI = t.deaf), e9.eachConnection(t8));
+                ((tf = t.mute || t.suppress), (tI = t.deaf), e9.eachConnection(t8));
                 let e = null != t.guildId && null != t.channelId && null != tU && tU !== t.channelId,
                     n = !tL && null == t.channelId;
                 return (t7(!e && !n && tp), (tU = t.channelId), !0);
@@ -1974,7 +1974,7 @@ let nk = (i = new nG(P.h, {
         }, !1);
     },
     CONNECTION_OPEN: function (e) {
-        ((r = e.sessionId), (tA = !1), (tI = !1));
+        ((r = e.sessionId), (tf = !1), (tI = !1));
         let t = t6();
         if (
             (nc() && (nu() ? nM(ez.rB.AUTOMATIC) : t.automaticAudioSubsystem && nU()),
@@ -1992,7 +1992,7 @@ let nk = (i = new nG(P.h, {
             })({ location: "handleConnectionOpen" });
             null != e && e9.setAudioOutputBufferDurationMs(e);
         }
-        (nR(), nA());
+        (nR(), nf());
     },
     CONNECTION_OPEN_STATE_UPDATE: nL,
     APEX_EXPERIMENT_OVERRIDE_CREATE: nL,
@@ -2010,7 +2010,7 @@ let nk = (i = new nG(P.h, {
     RTC_CONNECTION_STATE: function (e) {
         switch (e.state) {
             case eb.S7L.CONNECTING:
-                nf();
+                nA();
                 break;
             case eb.S7L.RTC_CONNECTING:
                 ((ty = !1), (o = void 0), (d = void 0), (c = void 0), (tR = !1), l.reset());
@@ -2037,7 +2037,7 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_SET_TEMPORARY_SELF_MUTE: function (e) {
         let { mute: t } = e;
-        ((tf = t), e9.eachConnection(t8));
+        ((tA = t), e9.eachConnection(t8));
     },
     AUDIO_TOGGLE_SELF_MUTE: function (e) {
         let { context: t, playSoundEffect: n } = e,
@@ -2074,15 +2074,15 @@ let nk = (i = new nG(P.h, {
         let u = s !== o,
             _ = t === ez.x.DEFAULT,
             E = a && u && _,
-            A = r && u && _;
-        eq.info(`changed=${u} isDefaultContext=${_} isUpdateCausedByVideoHealthManager=${E} isManualToggleByUser=${A}`);
-        let { videoToggleStateMap: f } = t6(t);
+            f = r && u && _;
+        eq.info(`changed=${u} isDefaultContext=${_} isUpdateCausedByVideoHealthManager=${E} isManualToggleByUser=${f}`);
+        let { videoToggleStateMap: A } = t6(t);
         if (
-            (f[n] === eb.bb8.AUTO_PROBING &&
+            (A[n] === eb.bb8.AUTO_PROBING &&
                 i === eb.bb8.AUTO_ENABLED &&
                 (0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, c),
-            (f[n] = i),
-            n_({ videoToggleStateMap: f }, t, r),
+            (A[n] = i),
+            n_({ videoToggleStateMap: A }, t, r),
             i === eb.bb8.AUTO_PROBING
                 ? eH.A.getRTCConnection()?.pauseStatsCollectionForUser(n, !0)
                 : eH.A.getRTCConnection()?.pauseStatsCollectionForUser(n, !1),
@@ -2094,7 +2094,7 @@ let nk = (i = new nG(P.h, {
             if ((!s && !d) || (s && !tj)) return;
             ((0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, c), s ? tH.add(n) : tH.delete(n));
         } else
-            A &&
+            f &&
                 (d && !s
                     ? (eq.info("disallowing auto-disable for this session because of manual override by user"),
                       (tj = !1),
@@ -2486,7 +2486,7 @@ let nk = (i = new nG(P.h, {
         s = { desktopSource: { id: t, sourcePid: a, soundshareId: l, soundshareSession: o }, quality: r };
         let d = t2("MediaEngineStore clips"),
             c = t6().videoHook,
-            u = c && ef.getConfig({ location: "handleClipsInit" }).enabled,
+            u = c && eA.getConfig({ location: "handleClipsInit" }).enabled,
             { minCaptureWidth: _, minCaptureHeight: E } = e_.getConfig({ location: "handleClipsInit" });
         e9.setClipsSource({
             desktopDescription: {

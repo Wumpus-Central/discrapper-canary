@@ -12,7 +12,7 @@ function E(e) {
     let { surface: t, activeState: n } = e;
     return `surface:${t} activeState:${n}`;
 }
-class A extends s.Ay.Store {
+class f extends s.Ay.Store {
     static displayName;
     getLastFetchTimeMs(e) {
         let { surface: t, activeState: n } = e;
@@ -27,7 +27,7 @@ class A extends s.Ay.Store {
         return c[E({ surface: t, activeState: n })] ?? d;
     }
 }
-let f = new A(l.h, {
+let A = new f(l.h, {
     APPLICATION_DIRECTORY_FETCH_COLLECTIONS: function (e) {
         let { surface: t, activeState: n } = e;
         u = { ...u, [E({ surface: t, activeState: n })]: 0 };
@@ -55,4 +55,4 @@ let f = new A(l.h, {
         u = { ...u, [E({ surface: t, activeState: n })]: 2 };
     },
 });
-n.d(t, {}, { A: f, e: o });
+n.d(t, {}, { A: A, e: o });

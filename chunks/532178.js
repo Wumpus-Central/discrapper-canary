@@ -1,4 +1,4 @@
-(n.d(t, { A: () => tf, m: () => to }), n(323874), n(14289), n(35956), n(321073), n(142703));
+(n.d(t, { A: () => tA, m: () => to }), n(323874), n(14289), n(35956), n(321073), n(142703));
 var i,
     r,
     a,
@@ -10,8 +10,8 @@ var i,
     u = n(158390),
     _ = n(731738),
     E = n(70298),
-    A = n(855986),
-    f = n(620632),
+    f = n(855986),
+    A = n(620632),
     h = n(73153),
     I = n(626584),
     p = n(913379),
@@ -1093,8 +1093,8 @@ function e_(e) {
 }
 n(667532);
 var eE = n(499979),
-    eA = n(877166),
-    ef = n(365971),
+    ef = n(877166),
+    eA = n(365971),
     eh = n(435558),
     eI =
         (((i = {}).LONGER_DISPATCH = "longer_dispatch"),
@@ -1350,7 +1350,7 @@ class ew extends ev {
         (super(),
             h.h.subscribe("WINDOW_VISIBILITY_CHANGE", (e) => {
                 let { visible: t, windowId: n } = e;
-                n === (0, ef.Xg)() && this._trackAppBackgrounded(!t);
+                n === (0, eA.Xg)() && this._trackAppBackgrounded(!t);
             }));
     }
     _queueIdleCallback() {
@@ -1527,10 +1527,10 @@ class eH {
         this.scheduler.telemetry.measure(em.COUNT_INITIAL_DISPATCHS_LENGTH, e.length);
         try {
             let r = [];
-            this.socket.connectionState === R.A.RESUMING && A.Ay.Emitter.pause(150);
+            this.socket.connectionState === R.A.RESUMING && f.Ay.Emitter.pause(150);
             let a = 0;
             if (
-                (A.Ay.Emitter.batched(() => {
+                (f.Ay.Emitter.batched(() => {
                     for (let s = 0; s < e.length; s++) {
                         let l = e[s];
                         ((n = l.type), (i = i || eF.has(l.type)));
@@ -1560,9 +1560,9 @@ class eH {
                             break;
                         }
                     }
-                    eA.A.flush();
+                    ef.A.flush();
                 }),
-                i && A.Ay.Emitter.resume(),
+                i && f.Ay.Emitter.resume(),
                 r.length > 0)
             )
                 return (
@@ -1589,7 +1589,7 @@ class eH {
                 (this.resumeAnalytics.lastUpdateTime = d),
                 (this.resumeAnalytics.numEvents += 1));
         }
-        if ((eA.A.flush(r, i), "READY" === r)) {
+        if ((ef.A.flush(r, i), "READY" === r)) {
             let e,
                 n,
                 u = (function (e) {
@@ -1607,9 +1607,9 @@ class eH {
                             guild_experiments: u,
                             relationships: _,
                             users: E,
-                            ...A
+                            ...f
                         } = e,
-                        f = [],
+                        A = [],
                         h = [],
                         I = [],
                         p = [],
@@ -1622,7 +1622,7 @@ class eH {
                             if (e.unavailable) return;
                             let { features: t, ...n } = e.properties ?? {},
                                 { threads: i, guild_scheduled_events: r, ...a } = e;
-                            (f.push("partial" === e.data_mode ? e.partial_updates.channels : e.channels),
+                            (A.push("partial" === e.data_mode ? e.partial_updates.channels : e.channels),
                                 h.push("partial" === e.data_mode ? e.partial_updates.roles : e.roles),
                                 I.push("partial" === e.data_mode ? e.partial_updates.emojis : e.emojis),
                                 p.push(i),
@@ -1640,8 +1640,8 @@ class eH {
                             experiments_size: JSON.stringify(c ?? []).length + JSON.stringify(u ?? []).length,
                             user_guild_settings_size: JSON.stringify(l).length,
                             relationships_size: JSON.stringify(_).length,
-                            remaining_data_size: JSON.stringify(A ?? {}).length,
-                            guild_channels_size: JSON.stringify(f).length,
+                            remaining_data_size: JSON.stringify(f ?? {}).length,
+                            guild_channels_size: JSON.stringify(A).length,
                             guild_members_size: JSON.stringify(r ?? []).length,
                             guild_presences_size: JSON.stringify(i?.guilds ?? []).length,
                             guild_roles_size: JSON.stringify(h).length,
@@ -2103,8 +2103,8 @@ let tc = 30 * N.A.Millis.SECOND,
 function tE(e) {
     return null == e ? 0 : "string" == typeof e ? e.length : e.byteLength;
 }
-let tA = window.GLOBAL_ENV.GATEWAY_ENDPOINT;
-class tf extends e$ {
+let tf = window.GLOBAL_ENV.GATEWAY_ENDPOINT;
+class tA extends e$ {
     gatewayBackoff;
     handleIdentify;
     dispatchExceptionBackoff = new u.A(1e3, t_);
@@ -2453,7 +2453,7 @@ class tf extends e$ {
         ((this.didForceClearGuildHashes = !1), (this.hasConnectedOnce = !0));
     }
     _getGatewayUrl() {
-        return null != this.resumeUrl ? this.resumeUrl : tA;
+        return null != this.resumeUrl ? this.resumeUrl : tf;
     }
     _handleHeartbeatReceive() {
         (this._sendHeartbeat(),
@@ -2504,7 +2504,7 @@ class tf extends e$ {
             "Stream end encountered" === t &&
             ((this.iosGoingAwayEventCount += 1),
             3 === this.iosGoingAwayEventCount &&
-                f.Bo.get({ url: ec.Rsh.ME, headers: { authorization: this.token }, rejectWithError: !1 }).then(
+                A.Bo.get({ url: ec.Rsh.ME, headers: { authorization: this.token }, rejectWithError: !1 }).then(
                     (e) => {
                         let { status: t } = e;
                         T.default.track(ec.HAw.IOS_INVALID_TOKEN_WORKAROUND_TRIGGERED, { api_status_code: t });
@@ -2561,7 +2561,7 @@ class tf extends e$ {
         null != this.helloTimeout && (clearTimeout(this.helloTimeout), (this.helloTimeout = null));
     }
     _cleanup(e) {
-        (A.Ay.Emitter.resume(), this._stopHeartbeater(), this._clearHelloTimeout());
+        (f.Ay.Emitter.resume(), this._stopHeartbeater(), this._clearHelloTimeout());
         let t = this.webSocket;
         ((this.webSocket = null),
             null != t && ((t.onopen = td), (t.onmessage = td), (t.onerror = td), (t.onclose = td), e?.(t)),

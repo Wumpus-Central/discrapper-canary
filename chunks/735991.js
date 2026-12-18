@@ -10,8 +10,8 @@ var i = n(487899),
     u = n(168186),
     _ = n(545152),
     E = n(20015),
-    A = n(204776),
-    f = n(878014),
+    f = n(204776),
+    A = n(878014),
     h = n(451909),
     I = n(327891),
     p = n(486020),
@@ -30,7 +30,7 @@ function L(e) {
     return e instanceof I.Ay ? e.conjureProjectId : e.conjure_project_id;
 }
 function b(e) {
-    return y(e) && (0, f.W)(e, r.U.MAIN);
+    return y(e) && (0, A.W)(e, r.U.MAIN);
 }
 function D(e) {
     let t = v(e),
@@ -146,7 +146,7 @@ n.d(
         V1: function (e, t) {
             let n = null != t ? d.Ay.getGuildState(t) : null,
                 i = null != n && (0, u.gI)(e.id, n);
-            return (0, A.Kp)(e) || i;
+            return (0, f.Kp)(e) || i;
         },
         X2: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},

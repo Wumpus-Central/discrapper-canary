@@ -14,7 +14,7 @@ var i,
     u = (((r = {}).ENTRY = "entry_sound"), (r.EXIT = "exit_sound"), (r.DEFAULT = "default"), (r.ECHO = "echo"), r),
     _ = (((a = {}).ADDED = "added"), (a.UPDATED = "updated"), (a.REMOVED = "removed"), a),
     E = (((s = {}).DEFAULT = "default"), (s.CUSTOM = "custom"), s),
-    A =
+    f =
         (((l = {})[(l.FAVORITES = 0)] = "FAVORITES"),
         (l[(l.GUILD = 1)] = "GUILD"),
         (l[(l.DEFAULTS = 2)] = "DEFAULTS"),
@@ -23,7 +23,7 @@ var i,
         (l[(l.TOP_SOUNDS = 5)] = "TOP_SOUNDS"),
         (l[(l.NITRO_PREMIUM = 6)] = "NITRO_PREMIUM"),
         l),
-    f = (((o = {})[(o.SOUND = 0)] = "SOUND"), (o[(o.ADD_SOUND = 1)] = "ADD_SOUND"), o);
+    A = (((o = {})[(o.SOUND = 0)] = "SOUND"), (o[(o.ADD_SOUND = 1)] = "ADD_SOUND"), o);
 n.d(
     t,
     {},
@@ -32,7 +32,7 @@ n.d(
             let { soundId: t, guildId: n, emojiId: i, emojiName: r, userId: a, soundPack: s, ...l } = e;
             return { ...l, sound_id: t, guild_id: n, emoji_id: i, emoji_name: r, user_id: a, sound_pack: s };
         },
-        Cx: A,
+        Cx: f,
         FH: E,
         If: c,
         N0: function (e, t) {
@@ -51,6 +51,6 @@ n.d(
         },
         Vr: _,
         ib: u,
-        uq: f,
+        uq: A,
     },
 );

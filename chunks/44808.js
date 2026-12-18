@@ -9,11 +9,11 @@ var i,
     u = (((i = u || {})[(i.TRANSLATE = 1)] = "TRANSLATE"), (i[(i.SCALE = 2)] = "SCALE"), (i[(i.FADE = 3)] = "FADE"), i);
 let _ = Object.freeze({ 1: c.Tl, 2: c.hs, 3: c.Rv }),
     E = Object.freeze({ top: c.ZR, bottom: c.XI, left: c.Hn, right: c.sS, center: c.pm, window_center: c.pm });
-function A(e) {
+function f(e) {
     let { position: t, type: n, children: i } = e,
         { reducedMotion: s } = a.useContext(o.C),
         u = s.enabled ? 3 : n,
-        [A, f] = a.useState(null != t),
+        [f, A] = a.useState(null != t),
         [h] = a.useState(() => new d.Ep()),
         [I, p] = a.useState(!0),
         m = a.useRef(null);
@@ -28,13 +28,13 @@ function A(e) {
         }, []),
         a.useEffect(() => () => h.stop(), [h]),
         a.useEffect(() => {
-            null != t && h.start(10, () => f(!0));
+            null != t && h.start(10, () => A(!0));
         }, [t, h]),
         (0, r.jsx)("div", {
             "data-popout-animating": I,
-            className: l()(null != t ? E[t] : null, { [_[u]]: null != t, [c.Wr]: A }),
+            className: l()(null != t ? E[t] : null, { [_[u]]: null != t, [c.Wr]: f }),
             children: i,
         })
     );
 }
-((A.Types = u), n.d(t, {}, { m: A }));
+((f.Types = u), n.d(t, {}, { m: f }));

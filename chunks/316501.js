@@ -59,16 +59,16 @@ let c = new s.A("KeyboardLayoutMapUtils"),
         BracketRight: "]",
         IntlBackslash: "\xa7",
     });
-function A(e) {
+function f(e) {
     return null == e ? e : e.toLocaleLowerCase();
 }
-class f {
+class A {
     map;
     constructor(e = E) {
         this.map = new Map(
             Object.entries(e).map((e) => {
                 let [t, n] = e;
-                return [t, A(n)];
+                return [t, f(n)];
             }),
         );
     }
@@ -97,15 +97,15 @@ class f {
         this.map.set(e, t);
     }
 }
-let h = new f();
+let h = new A();
 async function I() {
-    if (__OVERLAY__) return ((h = new f()), !1);
+    if (__OVERLAY__) return ((h = new A()), !1);
     if (navigator.keyboard?.getLayoutMap != null)
         try {
             let e = await navigator.keyboard.getLayoutMap();
-            return ((h = new f(Object.fromEntries(e.entries()))), !0);
+            return ((h = new A(Object.fromEntries(e.entries()))), !0);
         } catch (e) {
-            h = new f();
+            h = new A();
         }
     return !1;
 }
@@ -113,7 +113,7 @@ function p(e) {
     let t = new Set(),
         n = {};
     for (let [i, r] of Object.entries(e)) {
-        let e = A(i);
+        let e = f(i);
         if (t.has(e) && null != n[e] && n[e] !== r) {
             c.error(`Seperate keyCode mappings found for: ${e}`);
             continue;
@@ -123,7 +123,7 @@ function p(e) {
     return n;
 }
 function m(e) {
-    return { keyCode: e.keyCode, key: null != e.key ? A(e.key) : void 0, code: e.code };
+    return { keyCode: e.keyCode, key: null != e.key ? f(e.key) : void 0, code: e.code };
 }
 let g = "keyboard-layout-map";
 class T {
@@ -239,7 +239,7 @@ class T {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
             n = this.cachedKeyLayoutMapEntries;
         t && (n = Array.from(h.entries()));
-        let i = A(e);
+        let i = f(e);
         return (
             n.find((e) => {
                 let [t, n] = e;
@@ -269,17 +269,17 @@ class S extends T {
         );
     }
     findExactKeyboardEventMatch(e, t, n) {
-        let i = A(e);
+        let i = f(e);
         if ((null == t && (t = this.findCodeFromKeyboardLayoutMap(i)), null != n)) {
             let e = this.keyCodeMap[n];
             if (null != e) {
-                let n = e.find((e) => A(e.key) === i && e.code === t);
+                let n = e.find((e) => f(e.key) === i && e.code === t);
                 if (null != n) return n;
             }
         }
         if (null != n && null != t)
             return this.cachedAllEvents.find((e) => {
-                let r = A(e.key) === i,
+                let r = f(e.key) === i,
                     a = e.keyCode === n,
                     s = e.code === t;
                 return a && r && s;
@@ -288,7 +288,7 @@ class S extends T {
     getWeightedPossibleKeyStringMatches(e, t, n) {
         return this.cachedAllEvents
             .filter((i) => {
-                let r = A(i.key) === A(e),
+                let r = f(i.key) === f(e),
                     a = null == n || i.keyCode === n,
                     s = null == t || i.code === t;
                 return a && r && s;
@@ -297,7 +297,7 @@ class S extends T {
                 function a(i) {
                     let r = 0;
                     return (
-                        A(i.key) === A(e) && (r += 0.5),
+                        f(i.key) === f(e) && (r += 0.5),
                         null != t && i.code === t && (r += 0.3),
                         null != n && i.keyCode === n && (r += 0.2),
                         r
@@ -308,11 +308,11 @@ class S extends T {
             });
     }
     findKeyboardEventByKey(e, t, n) {
-        let i = A(e);
+        let i = f(e);
         if ((null == t && (t = this.findCodeFromKeyboardLayoutMap(i)), null != n)) {
             let e = this.keyCodeMap[n];
             if (null != e) {
-                let n = e.find((e) => A(e.key) === i && e.code === t);
+                let n = e.find((e) => f(e.key) === i && e.code === t);
                 if (null != n) return n;
             }
         }
@@ -331,7 +331,7 @@ class S extends T {
         return null == n ? this.getDefaultKeyboardEventShape(void 0, e, t) : this.findKeyboardEventByKey(n, t, e);
     }
     getDefaultKeyboardEventShape(e, t, n) {
-        let i = null != e ? A(e) : void 0;
+        let i = null != e ? f(e) : void 0;
         if (null != i) {
             let e = this.keyMap[i];
             if (null == e) return;
@@ -388,10 +388,10 @@ n.d(
             }
         },
         Q_: function (e) {
-            let t = null != e ? A(e) : void 0;
+            let t = null != e ? f(e) : void 0;
             if (null == t) return null;
             let n = (function (e) {
-                    let t = null != e ? A(e) : void 0;
+                    let t = null != e ? f(e) : void 0;
                     if (null != t) return R()?.findCodeFromKeyboardLayoutMap(t) ?? void 0;
                 })(t),
                 i = R()?.findKeyboardEventByKey(t, n) ?? null;

@@ -36,8 +36,8 @@ function u(e) {
                 let a = s(d, e),
                     l = s("user", e),
                     [c, _] = (0, r.yK)([t], () => t.getConfigEvaluationAndAssignment(d, a, o, l), [a, l]),
-                    A = _?.variantId,
-                    f = _?.trackedVariantId ?? A,
+                    f = _?.variantId,
+                    A = _?.trackedVariantId ?? f,
                     h = _?.revision,
                     I = _?.isOverride,
                     p = _?.exposureTrackingEnabled,
@@ -49,15 +49,15 @@ function u(e) {
                     (T || !0 === m || t.onConfigApplied(d, a, o),
                         S &&
                             null != c &&
-                            null != f &&
+                            null != A &&
                             null != h &&
                             !1 === I &&
                             !0 === p &&
                             !0 !== m &&
                             !T &&
-                            t.trackExperimentExposure(c, o, e.location, d, h, f, a));
-                }, [S, a, c, f, h, e.location, I, p, m, T]),
-                null == A || !0 === m || null == g)
+                            t.trackExperimentExposure(c, o, e.location, d, h, A, a));
+                }, [S, a, c, A, h, e.location, I, p, m, T]),
+                null == f || !0 === m || null == g)
                     ? u
                     : g;
             },
@@ -67,8 +67,8 @@ function u(e) {
                     [s, l] = t.getConfigEvaluationAndAssignment(d, r, o, a),
                     c = l?.variantId,
                     _ = l?.trackedVariantId ?? c,
-                    A = l?.revision,
-                    f = l?.isOverride,
+                    f = l?.revision,
+                    A = l?.isOverride,
                     h = l?.exposureTrackingEnabled,
                     I = l?.useAsEligibility,
                     p = E(l);
@@ -76,12 +76,12 @@ function u(e) {
                 i?.autoTrackExposure !== !1 &&
                     null != s &&
                     null != _ &&
-                    null != A &&
-                    !1 === f &&
+                    null != f &&
+                    !1 === A &&
                     !0 === h &&
                     !0 !== I &&
                     null != p &&
-                    t.trackExperimentExposure(s, o, e.location, d, A, _, r),
+                    t.trackExperimentExposure(s, o, e.location, d, f, _, r),
                 null == c || !0 === I || null == p)
                     ? u
                     : p;

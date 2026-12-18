@@ -67,7 +67,7 @@ class E extends i.Ay.PersistedStore {
         return !!(0, a.zQ)("StreamerModeStore").enabled && this.enabled && _.disabledOverlayWidgets?.includes(e) === !0;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     LOGOUT: function (e) {
         e.isSwitchingAccount || (u = {});
     },
@@ -109,4 +109,4 @@ let A = new E(r.h, {
         }
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

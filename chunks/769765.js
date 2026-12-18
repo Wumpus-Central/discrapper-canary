@@ -10,17 +10,17 @@ var i = n(855986),
     u = n(652215);
 let _ = null,
     E = {},
-    A = null;
-function f() {
+    f = null;
+function A() {
     return { _categories: [], null: [] };
 }
-let h = f();
+let h = A();
 function I(e, t) {
     e.index = t;
 }
 function p(e) {
     let t = d.A.getChannels(e),
-        n = f();
+        n = A();
     function i(e) {
         let { channel: t } = e;
         (n[null != t.parent_id ? t.parent_id : "null"] ?? n.null).push({ channel: t, index: -1 });
@@ -58,7 +58,7 @@ function S(e) {
     ((E[t] = void 0), t === _ && p(t));
 }
 function N(e, t) {
-    if (((A = t), null == e || null == e.getGuildId())) return !1;
+    if (((f = t), null == e || null == e.getGuildId())) return !1;
     let n = e.getGuildId();
     return null != n && ((E[n] = void 0), n === _ && p(n), !0);
 }
@@ -115,7 +115,7 @@ let R = new O(r.h, {
     IMPERSONATE_STOP: S,
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return null == t && null != A ? N(o.A.getChannel(A), null) : N(o.A.getChannel(t), t);
+        return null == t && null != f ? N(o.A.getChannel(f), null) : N(o.A.getChannel(t), t);
     },
     VOICE_STATE_UPDATES: function (e) {
         let { voiceStates: t } = e;

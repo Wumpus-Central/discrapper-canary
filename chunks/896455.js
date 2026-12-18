@@ -12,7 +12,7 @@ n.d(
     {},
     {
         default: function (e) {
-            let { channel: t, transitionState: n, onClose: _, defaultValue: E, onSubmit: A, onClear: f } = e,
+            let { channel: t, transitionState: n, onClose: _, defaultValue: E, onSubmit: f, onClear: A } = e,
                 [h, I] = r.useState(E),
                 p = (0, o.Vf)(h);
             return (0, i.jsx)(a.a, {
@@ -23,11 +23,11 @@ n.d(
                 actions: [
                     {
                         variant: "secondary",
-                        text: null != f ? c.intl.string(c.t.VkKicb) : c.intl.string(c.t["ETE/oC"]),
+                        text: null != A ? c.intl.string(c.t.VkKicb) : c.intl.string(c.t["ETE/oC"]),
                         onClick:
-                            null != f
+                            null != A
                                 ? function () {
-                                      (f?.(), (0, s.Oo)(u));
+                                      (A?.(), (0, s.Oo)(u));
                                   }
                                 : _,
                     },
@@ -36,7 +36,7 @@ n.d(
                         text: c.intl.string(c.t.iQ1SwX),
                         onClick: function () {
                             let e = h.toISOString();
-                            (null != A ? A(e) : l.A.changeScheduledMessage(t.id, { scheduledTimestamp: e }),
+                            (null != f ? f(e) : l.A.changeScheduledMessage(t.id, { scheduledTimestamp: e }),
                                 (0, s.Oo)(u));
                         },
                         disabled: null != p,

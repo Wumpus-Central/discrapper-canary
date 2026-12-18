@@ -10,8 +10,8 @@ var i = n(350835),
     u = n(886540),
     _ = n(499466),
     E = n(735769),
-    A = n(260498),
-    f = n(313537),
+    f = n(260498),
+    A = n(313537),
     h = n(189117),
     I = n(746080);
 let p = null,
@@ -39,15 +39,15 @@ function y(e) {
 }
 function L(e) {
     let { withGracePeriod: t } = e;
-    if (l.A.isIdle() || (null != p && null == A.Ay.getProject(p))) return R();
+    if (l.A.isIdle() || (null != p && null == f.Ay.getProject(p))) return R();
     let n = (function () {
         let e = E.A.getShownProjectId();
-        if (null != e) return null != A.Ay.getProject(e) ? e : null;
+        if (null != e) return null != f.Ay.getProject(e) ? e : null;
         let t = d.A.getGuildId(),
             n =
-                A.Ay.getGlobalSelectedProjectId() ??
-                (null != t && o.Ay.getChannelId() === I.VV.CONJURE_PROJECT ? A.Ay.getSelectedProjectId(t) : null);
-        return null == n || null == A.Ay.getProject(n) ? null : n;
+                f.Ay.getGlobalSelectedProjectId() ??
+                (null != t && o.Ay.getChannelId() === I.VV.CONJURE_PROJECT ? f.Ay.getSelectedProjectId(t) : null);
+        return null == n || null == f.Ay.getProject(n) ? null : n;
     })();
     if (null == n)
         return null != m && t
@@ -59,8 +59,8 @@ function L(e) {
             : R();
     N();
     let r = (function (e) {
-        let t = A.Ay.getProject(e);
-        if (null == t || null == (0, f.fL)(t)) return null;
+        let t = f.Ay.getProject(e);
+        if (null == t || null == (0, A.fL)(t)) return null;
         let n = c.A.getMessages(e),
             i = (0, u.Ji)(n);
         if (null == i) return null;
@@ -83,8 +83,8 @@ function L(e) {
 class b extends r.Ay.Store {
     static displayName = "ConjureRichPresenceStore";
     initialize() {
-        (this.waitFor(s.default, c.A, E.A, A.Ay, l.A, o.Ay, d.A),
-            this.syncWith([l.A, o.Ay, d.A, A.Ay, E.A, c.A], () => L({ withGracePeriod: !0 })));
+        (this.waitFor(s.default, c.A, E.A, f.Ay, l.A, o.Ay, d.A),
+            this.syncWith([l.A, o.Ay, d.A, f.Ay, E.A, c.A], () => L({ withGracePeriod: !0 })));
     }
     getActivity() {
         return m;
@@ -98,20 +98,20 @@ let D = new b(a.h, {
                 try {
                     let [e, { ensureConnection: t }] = await Promise.all([
                         (async function () {
-                            if ("success" !== A.Ay.getOwnedProjectsFetchState()) {
+                            if ("success" !== f.Ay.getOwnedProjectsFetchState()) {
                                 let { listMyProjects: e } = await Promise.resolve().then(n.bind(n, 233470));
                                 (await e(),
                                     await new Promise((e) => {
                                         function t() {
-                                            let n = A.Ay.getOwnedProjectsFetchState();
-                                            ("success" === n || "error" === n) && (A.Ay.removeChangeListener(t), e());
+                                            let n = f.Ay.getOwnedProjectsFetchState();
+                                            ("success" === n || "error" === n) && (f.Ay.removeChangeListener(t), e());
                                         }
-                                        (A.Ay.addChangeListener(t), t());
+                                        (f.Ay.addChangeListener(t), t());
                                     }));
                             }
-                            if ("success" !== A.Ay.getOwnedProjectsFetchState())
+                            if ("success" !== f.Ay.getOwnedProjectsFetchState())
                                 throw Error("Conjure projects fetch failed");
-                            return A.Ay.getOwnedProjects();
+                            return f.Ay.getOwnedProjects();
                         })(),
                         Promise.all([
                             n.e(929792),

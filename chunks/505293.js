@@ -11,8 +11,8 @@ var r = n(192308),
     u = n(401843),
     _ = n(439372),
     E = n(487329),
-    A = n(601900),
-    f = n(253932),
+    f = n(601900),
+    A = n(253932),
     h = n(734057),
     I = n(498642),
     p = n(873985),
@@ -89,7 +89,7 @@ class B extends _.A {
         let { ownerId: n, guildId: i } = (0, N.Iy)(t);
         if (null == i || null == n || n !== T.default.getCurrentUser()?.id) return;
         let r = I.A.getMemberCount(i);
-        null == r || r <= 30 || r > C.G1 || (f.wv.getSetting() && R(t));
+        null == r || r <= 30 || r > C.G1 || (A.wv.getSetting() && R(t));
     };
     handleStreamUpdate = (e) => {
         let t,
@@ -108,7 +108,7 @@ class B extends _.A {
         let { reason: t, streamKey: n } = e;
         (G(n),
             t === O.H2B.STREAM_FULL &&
-                ((0, E.QW)({ type: E.iy.STREAM_FULL, ...(0, A.id)(n) }),
+                ((0, E.QW)({ type: E.iy.STREAM_FULL, ...(0, f.id)(n) }),
                 (0, u.Xi)(n, !1),
                 M.has(n) || (M.add(n), this.platformShowStreamFull())));
     };

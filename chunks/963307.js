@@ -10,8 +10,8 @@ var i,
     u = n(343446),
     _ = n(488926),
     E = n(616356),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(498642),
     I = n(696451),
     p = n(317525),
@@ -59,7 +59,7 @@ function y(e, t, n, i) {
     }
 }
 function L(e, t, n) {
-    let i = n === A.default.getId(),
+    let i = n === f.default.getId(),
         r = g.A.isMobileOnline(n),
         a = g.A.isVROnline(n),
         s = i ? T.A.getStatus() : g.A.getStatus(n, e),
@@ -82,7 +82,7 @@ function L(e, t, n) {
 }
 function b(e) {
     var t;
-    let n = f.A.getChannel(e);
+    let n = A.A.getChannel(e);
     return null == n
         ? O
         : null == n.memberListId
@@ -227,13 +227,13 @@ function U() {
         }));
 }
 function w() {
-    let e = A.default.getId();
+    let e = f.default.getId();
     v.forEach(null, (t) => t.rebuildMember(e));
 }
 class G extends d.Ay.Store {
     static displayName = "ChannelMemberStore";
     initialize() {
-        (this.waitFor(S.default, m.A, p.A, f.A, I.Ay, g.A, T.A, A.default, h.A, E.A, u.A),
+        (this.waitFor(S.default, m.A, p.A, A.A, I.Ay, g.A, T.A, f.default, h.A, E.A, u.A),
             this.syncWith([T.A], w),
             this.syncWith([E.A], U));
     }

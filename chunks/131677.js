@@ -12,10 +12,10 @@ function E() {
     let e = c.A.getPrivateChannelIds().filter((e) => o.Ay.getMentionCount(e) > 0);
     return (e.length > 20 && (e.length = 20), !(0, s.in)(e, u) && ((u = e), (_ = new Set(e)), !0));
 }
-function A() {
+function f() {
     return E();
 }
-function f(e) {
+function A(e) {
     let { channelId: t } = e,
         n = l.A.getChannel(t);
     return null != n && !!(0, a.Gw)(n.type) && E();
@@ -30,10 +30,10 @@ class h extends i.Ay.Store {
     }
 }
 let I = new h(r.h, {
-    CONNECTION_OPEN: A,
-    OVERLAY_INITIALIZE: A,
-    MESSAGE_CREATE: f,
-    MESSAGE_ACK: f,
+    CONNECTION_OPEN: f,
+    OVERLAY_INITIALIZE: f,
+    MESSAGE_CREATE: A,
+    MESSAGE_ACK: A,
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e,
             n = l.A.getChannel(t);

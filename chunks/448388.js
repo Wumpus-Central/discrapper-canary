@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(652896),
     _ = n(771011),
     E = n(308877),
-    A = n(617617),
-    f = n(929921),
+    f = n(617617),
+    A = n(929921),
     h = n(46653),
     I = n(470710),
     p = n(734057),
@@ -149,7 +149,7 @@ let W = new c.A("ConnectionStore"),
                     V.Ajs.ALLOW_STREAM_DRAWING,
                     (0, x.HB)(p.A.getChannel(t), B.A.getGuild(e)) &&
                         (0, k.qQ)(t, "LocalVoiceStateManager", !1) &&
-                        f.A.getState().streamDrawingEnabled,
+                        A.A.getState().streamDrawingEnabled,
                 ))
             );
         }
@@ -296,8 +296,8 @@ function ec(e) {
 var eu = n(159993),
     e_ = n(756377),
     eE = n(736130),
-    eA = n(935564),
-    ef = n(843010),
+    ef = n(935564),
+    eA = n(843010),
     eh = n(95701),
     eI = n(545934),
     ep = n(619019),
@@ -570,13 +570,13 @@ function eJ(e, t, n) {
             joined_at: u,
             communication_disabled_until: _,
             unusual_dm_activity_until: E,
-            collectibles: A,
-            display_name_styles: f,
+            collectibles: f,
+            display_name_styles: A,
             member_gaming_leaderboard_data: h,
         } = n,
         I = em.Ay.getMember(e, t.id),
-        p = (0, et.t)(A),
-        m = (0, ei.mT)(f),
+        p = (0, et.t)(f),
+        m = (0, ei.mT)(A),
         g = (0, ea.Rt)(h);
     (null != I &&
         I.nick === a &&
@@ -661,7 +661,7 @@ function e3(e) {
     ["INITIAL_GUILD"],
     (e) => ("full" === e.data_mode ? null : p.D.loadGuildIds([e.id])),
     (e) => {
-        eA.A.initialGuild.measure(() => {
+        ef.A.initialGuild.measure(() => {
             a.Ay.Emitter.batched(() => {
                 var t;
                 let n,
@@ -693,9 +693,9 @@ function e3(e) {
     },
 ),
     ez(["READY_SUPPLEMENTAL"], (e) => {
-        (eA.A.readySupplemental.measure(() => {
+        (ef.A.readySupplemental.measure(() => {
             a.Ay.Emitter.batched(() => {
-                let t = (e = eA.A.hydrateReadySupplemental.measure(() =>
+                let t = (e = ef.A.hydrateReadySupplemental.measure(() =>
                     (function (e, t) {
                         let { guilds: n, merged_members: i, merged_presences: r, ...a } = e,
                             s = eG(eU, r?.friends),
@@ -721,7 +721,7 @@ function e3(e) {
                 });
                 let n = e1(e.presences ?? [], void 0),
                     i = (e.lazy_private_channels ?? []).map((e) => (0, eh.UE)(e));
-                eA.A.dispatchReadySupplemental.measure(() => {
+                ef.A.dispatchReadySupplemental.measure(() => {
                     eQ({ type: "CONNECTION_OPEN_SUPPLEMENTAL", guilds: t, presences: n, lazyPrivateChannels: i });
                 });
                 let r = [];
@@ -785,10 +785,10 @@ function e3(e) {
         (e, t, n, i, s) => {
             e.user.bot
                 ? eQ({ type: "LOGOUT" })
-                : eA.A.ready.measure(() => {
+                : ef.A.ready.measure(() => {
                       a.Ay.Emitter.batched(() => {
                           var t;
-                          let i = (e = eA.A.hydrateReady.measure(() =>
+                          let i = (e = ef.A.hydrateReady.measure(() =>
                                   (function (e, t, n) {
                                       let { users: i, private_channels: a, merged_members: s, guilds: l, ...o } = e;
                                       (null != ey.A.database() &&
@@ -830,7 +830,7 @@ function e3(e) {
                                   e.notification_settings?.declarative_settings_proto == null
                                       ? void 0
                                       : ec(e.notification_settings.declarative_settings_proto);
-                          (eA.A.dispatchReady.measure(() => {
+                          (ef.A.dispatchReady.measure(() => {
                               eQ({
                                   type: "CONNECTION_OPEN",
                                   sessionId: e.session_id,
@@ -1502,10 +1502,10 @@ function e3(e) {
         eQ({ type: t, entitlement: e });
     }),
     ez(["USER_PAYMENT_SOURCES_UPDATE"], () => {
-        (eQ({ type: "USER_PAYMENT_SOURCES_UPDATE" }), (0, ef.f)() && (n(669815).$o(), q.jv(eS.A.getFetchedSKUIDs())));
+        (eQ({ type: "USER_PAYMENT_SOURCES_UPDATE" }), (0, eA.f)() && (n(669815).$o(), q.jv(eS.A.getFetchedSKUIDs())));
     }),
     ez(["USER_SUBSCRIPTIONS_UPDATE"], () => {
-        (Q.rQ(), (0, ef.f)() && n(669815).hP());
+        (Q.rQ(), (0, eA.f)() && n(669815).hP());
     }),
     ez(["WISHLIST_ITEM_PURCHASED"], (e) => {
         eQ({ type: "WISHLIST_ITEM_PURCHASED", recipientId: e.recipient_id, skuId: e.sku_id });
@@ -2104,7 +2104,7 @@ function ts(e) {
 class tl extends a.Ay.Store {
     static displayName = "GatewayConnectionStore";
     initialize() {
-        (this.waitFor(f.A, h.default, I.A, p.A, m.Ay, _.A, g.A, T.A, S.Ay, N.A, C.A, A.A),
+        (this.waitFor(A.A, h.default, I.A, p.A, m.Ay, _.A, g.A, T.A, S.Ay, N.A, C.A, f.A),
             this.syncWith([m.Ay], tr),
             this.syncWith([N.A], ta));
     }

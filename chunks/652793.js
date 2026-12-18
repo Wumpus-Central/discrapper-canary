@@ -21,34 +21,34 @@ n.d(
                     text: m,
                     selected: g,
                     trailing: A,
-                    background: f,
-                    showUnread: p = !1,
+                    background: p,
+                    showUnread: f = !1,
                     ref: C,
-                    "aria-label": x,
-                    ...E
+                    "aria-label": E,
+                    ..._
                 } = e,
-                N = (0, r.rm)(t),
-                I = x ?? (0, a.O)(m) ?? "";
+                I = (0, r.rm)(t),
+                x = E ?? (0, a.O)(m) ?? "";
             return (0, i.jsx)("li", {
                 ref: C,
                 children: (0, i.jsxs)(o.s, {
-                    ...E,
-                    buttonProps: { ...N, id: t, role: "button" },
-                    "data-list-item-id": N["data-list-item-id"],
-                    onFocus: N.onFocus,
+                    ..._,
+                    buttonProps: { ...I, id: t, role: "button" },
+                    "data-list-item-id": I["data-list-item-id"],
+                    onFocus: I.onFocus,
                     tag: "div",
-                    "aria-label": I,
+                    "aria-label": x,
                     focusProps: { offset: { top: 1, bottom: 1, right: 4 } },
                     onContextMenu:
-                        null != E.onContextMenu
-                            ? E.onContextMenu
+                        null != _.onContextMenu
+                            ? _.onContextMenu
                             : (e) => {
                                   e.stopPropagation();
                               },
                     className: s()(c.fx, u.iE, { [u.J1]: g }, n),
                     children: [
-                        f,
-                        p ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
+                        p,
+                        f ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
                         (0, i.jsxs)("div", {
                             className: s()([u.nf, u.ae, l]),
                             children: [

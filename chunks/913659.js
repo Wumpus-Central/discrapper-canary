@@ -100,7 +100,7 @@ class E extends d.Ay.Store {
         return u[e];
     }
 }
-let A = new E(s.h, {
+let f = new E(s.h, {
     APPLICATION_ASSETS_FETCH: function (e) {
         let { applicationId: t } = e;
         c = { ...c, [t]: 1 };
@@ -116,7 +116,7 @@ let A = new E(s.h, {
     EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS: _,
     DEVELOPER_ACTIVITY_SHELF_FETCH_SUCCESS: _,
 });
-var f = n(626584),
+var A = n(626584),
     h = n(776231),
     I = n(652215);
 let p = "https://i.scdn.co/image/",
@@ -156,7 +156,7 @@ let p = "https://i.scdn.co/image/",
                 try {
                     t = new URL(e, location.protocol + window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT);
                 } catch {
-                    new f.A("ApplicationAssetUtils").warn(`getAssetImage: invalid media proxy asset path: ${e}`);
+                    new A.A("ApplicationAssetUtils").warn(`getAssetImage: invalid media proxy asset path: ${e}`);
                     return;
                 }
                 let n = e.toLowerCase().endsWith(".gif"),
@@ -175,7 +175,7 @@ let p = "https://i.scdn.co/image/",
 async function N(e) {
     let { body: t } = await a.Bo.get({ url: I.Rsh.APPLICATION_ASSETS(e), oldFormErrors: !0, rejectWithError: !1 });
     return (
-        s.h.dispatch({ type: "APPLICATION_ASSETS_UPDATE", applicationId: e, assets: t }), A.getApplicationAssets(e)
+        s.h.dispatch({ type: "APPLICATION_ASSETS_UPDATE", applicationId: e, assets: t }), f.getApplicationAssets(e)
     );
 }
 function C(e, t) {
@@ -189,7 +189,7 @@ function O(e, t, n) {
         return Object.prototype.hasOwnProperty.call(T, e)
             ? e === I.fg2.TWITCH
                 ? null == n || "number" == typeof n
-                    ? void new f.A("ApplicationAssetUtils").warn(
+                    ? void new A.A("ApplicationAssetUtils").warn(
                           "getAssetImage: size must === [number, number] for Twitch",
                       )
                     : T[I.fg2.TWITCH].deserialize(i, n)
@@ -206,7 +206,7 @@ function O(e, t, n) {
 async function R(e) {
     var t;
     let n,
-        i = await (null == (n = A.getApplicationAssets(e)) || ((t = n.lastUpdated), Date.now() - t > 36e5)
+        i = await (null == (n = f.getApplicationAssets(e)) || ((t = n.lastUpdated), Date.now() - t > 36e5)
             ? N(e)
             : Promise.resolve(n));
     return i?.assets;

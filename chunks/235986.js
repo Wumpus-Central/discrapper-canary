@@ -16,14 +16,14 @@ function E(e) {
         justify: a = c.START,
         align: o = u.STRETCH,
         wrap: E = _.NO_WRAP,
-        shrink: A = 1,
-        grow: f = 1,
+        shrink: f = 1,
+        grow: A = 1,
         basis: h = "auto",
         style: I,
         ...p
     } = e;
     return (0, i.jsx)("div", {
-        style: { flexShrink: A, flexGrow: f, flexBasis: h, ...I },
+        style: { flexShrink: f, flexGrow: A, flexBasis: h, ...I },
         className: s()(l.Uu, r, a, o, E, n),
         ...p,
         children: t,

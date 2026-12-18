@@ -14,14 +14,14 @@ var i,
         (i[(i.CANCELED = 4)] = "CANCELED"),
         i);
 let E = new Set([3, 4]);
-var A =
+var f =
         (((r = {})[(r.NONE = 0)] = "NONE"),
         (r[(r.STAGE_INSTANCE = 1)] = "STAGE_INSTANCE"),
         (r[(r.VOICE = 2)] = "VOICE"),
         (r[(r.EXTERNAL = 3)] = "EXTERNAL"),
         (r[(r.PRIME_TIME = 4)] = "PRIME_TIME"),
         r),
-    f = (((a = {})[(a.EVENT_START = 1)] = "EVENT_START"), a),
+    A = (((a = {})[(a.EVENT_START = 1)] = "EVENT_START"), a),
     h = (((s = {})[(s.PUBLIC = 1)] = "PUBLIC"), (s[(s.GUILD_ONLY = 2)] = "GUILD_ONLY"), s);
 let I = new Set([1, 4]),
     p = { 1: u.rbe.GUILD_STAGE_VOICE, 2: u.rbe.GUILD_VOICE },
@@ -39,13 +39,13 @@ n.d(
         BV: "Guild Events Modal",
         GW: g,
         Oz: N,
-        Ps: A,
+        Ps: f,
         Qi: O,
         Tn: I,
         XG: _,
         aj: S,
         al: T,
-        b8: f,
+        b8: A,
         dD: h,
         lV: E,
         o_: m,

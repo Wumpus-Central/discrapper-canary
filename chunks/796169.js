@@ -16,8 +16,8 @@ let u = (0, n(945810).mj)({
 });
 var _ = n(165610),
     E = n(258576),
-    A = n(146587);
-let f = new WeakMap(),
+    f = n(146587);
+let A = new WeakMap(),
     h = new WeakSet(),
     I = d.default.getId();
 function p(e) {
@@ -26,7 +26,7 @@ function p(e) {
     if (!(0, c.xl)() || a.A.clips?.getClipProtocolURLFromPath == null) return "unsupported";
     let n = d.default.getId();
     if (null == n) return "permission_denied";
-    let i = f.get(e);
+    let i = A.get(e);
     return i?.userId === n && i.iframeId === t ? i.status : "permission_required";
 }
 function m(e) {
@@ -41,7 +41,7 @@ async function g(e, t) {
     if ("permission_required" !== a || h.has(e)) return { status: a };
     let { frame: c, iframeId: u } = (0, l.Ay)(e),
         I = d.default.getId(),
-        m = f,
+        m = A,
         g = (0, o.C6)(u);
     if (
         null == I ||
@@ -73,7 +73,7 @@ async function g(e, t) {
                                     ...n,
                                     appName: e.application.name ?? "",
                                     permissions: [],
-                                    description: A.intl.string(E.default.nlNLcm),
+                                    description: f.intl.string(E.default.nlNLcm),
                                     onDecide: (e) => {
                                         o = e;
                                     },
@@ -89,15 +89,15 @@ async function g(e, t) {
                 return (t.removeEventListener("abort", c), t.aborted ? "aborted" : u);
             })(e, t, g),
             s = (0, l.Ay)(e);
-        if ("aborted" === a || f !== m || d.default.getId() !== I || s.iframeId !== u)
+        if ("aborted" === a || A !== m || d.default.getId() !== I || s.iframeId !== u)
             return { status: "permission_denied" };
         if (null == a) return { status: "permission_required" };
-        return (f.set(e, { userId: I, iframeId: u, status: a ? "ok" : "permission_denied" }), { status: p(e) });
+        return (A.set(e, { userId: I, iframeId: u, status: a ? "ok" : "permission_denied" }), { status: p(e) });
     } finally {
         h.delete(e);
     }
 }
 d.default.addChangeListener(() => {
     let e = d.default.getId();
-    e !== I && ((I = e), (f = new WeakMap()));
+    e !== I && ((I = e), (A = new WeakMap()));
 });

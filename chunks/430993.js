@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(475825),
     _ = n(516521),
     E = n(834730),
-    A = n(815390),
-    f = n(592551);
+    f = n(815390),
+    A = n(592551);
 function h(e) {
     return r.Children.toArray(e).filter(Boolean).length > 0;
 }
@@ -57,12 +57,12 @@ function I(e) {
         }, [L]),
         (0, i.jsxs)(c.F, {
             children: [
-                (0, i.jsx)("div", { className: s()(f.bodySpacerTop, { [f.bodySpacerTopBorder]: g && null == t }) }),
-                null != t && (0, i.jsx)("header", { className: s()(f.bodyControls, { [f.showFade]: h }), children: t }),
+                (0, i.jsx)("div", { className: s()(A.bodySpacerTop, { [A.bodySpacerTopBorder]: g && null == t }) }),
+                null != t && (0, i.jsx)("header", { className: s()(A.bodyControls, { [A.showFade]: h }), children: t }),
                 null != a
                     ? (0, i.jsx)(u.Ei, {
                           ...a,
-                          className: f.bodyList,
+                          className: A.bodyList,
                           innerAriaOrientation: a.innerAriaOrientation ?? "vertical",
                           innerRole: a.innerRole ?? "listbox",
                           ref: N,
@@ -72,18 +72,18 @@ function I(e) {
                       })
                     : (0, i.jsx)(_.Gt, {
                           ref: N,
-                          className: f.body,
-                          style: A.p,
+                          className: A.body,
+                          style: f.p,
                           onScroll: y,
                           disableFocusRingScope: !0,
                           children: (0, i.jsx)("main", {
                               ref: C,
-                              className: s()(f.bodyInner, { [f.bodyInnerShouldScroll]: g }),
+                              className: s()(A.bodyInner, { [A.bodyInnerShouldScroll]: g }),
                               children: n,
                           }),
                       }),
                 (0, i.jsx)("div", {
-                    className: s()(f.bodySpacerBottom, { [f.bodyScrollingSpacerBottom]: g, [f.showFade]: p }),
+                    className: s()(A.bodySpacerBottom, { [A.bodyScrollingSpacerBottom]: g, [A.showFade]: p }),
                 }),
             ],
         })

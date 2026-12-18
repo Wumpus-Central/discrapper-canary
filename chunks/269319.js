@@ -26,11 +26,11 @@ async function E(e) {
     let i = c.get(t);
     null != i && (c.delete(t), await u(i));
 }
-function A(e) {
+function f(e) {
     let { iframeId: t } = e;
     d.delete(t);
 }
-function f(e) {
+function A(e) {
     let { record: t } = e;
     for (let e of t.iframeIds) {
         let n = c.get(e);
@@ -44,8 +44,8 @@ class I extends i.A {
     actions = {
         FRAME_LAUNCH_REPORT_REQUEST: _,
         EMBEDDED_APP_SHIM_CONNECT: E,
-        EMBEDDED_APP_SHIM_DISCONNECT: A,
-        FRAME_LAUNCH_TIMING_CLOSED: f,
+        EMBEDDED_APP_SHIM_DISCONNECT: f,
+        FRAME_LAUNCH_TIMING_CLOSED: A,
         LOGOUT: h,
     };
 }

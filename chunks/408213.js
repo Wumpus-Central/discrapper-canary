@@ -9,8 +9,8 @@ var i = n(620632),
     u = n(164956),
     _ = n(21599),
     E = n(696451),
-    A = n(299091),
-    f = n(287809),
+    f = n(299091),
+    A = n(287809),
     h = n(129230),
     I = n(513461),
     p = n(652215),
@@ -22,8 +22,8 @@ n.d(
     {
         Ay: {
             fetchVerificationForm: async function (e, t) {
-                let n = t ?? A.A.getInviteKeyForGuildId(e),
-                    a = f.default.getCurrentUser(),
+                let n = t ?? f.A.getInviteKeyForGuildId(e),
+                    a = A.default.getCurrentUser(),
                     s = !E.Ay.isMember(e, a?.id);
                 try {
                     let t = await i.Bo.get({

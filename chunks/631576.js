@@ -10,14 +10,14 @@ var i = n(435558),
     u = n(594061),
     _ = n(919638),
     E = n(287809),
-    A = n(371794),
-    f = n(898578),
+    f = n(371794),
+    A = n(898578),
     h = n(378058),
     I = n(652215),
     p = n(355097),
     m = n(146587);
 function g(e) {
-    return _.A.totalUnavailableGuilds > 0 || !d.A.isConnected() ? e : e.filter((e) => null != f.A.getStickerById(e));
+    return _.A.totalUnavailableGuilds > 0 || !d.A.isConnected() ? e : e.filter((e) => null != A.A.getStickerById(e));
 }
 n.d(
     t,
@@ -37,7 +37,7 @@ n.d(
         },
         YB: async function () {
             let { locale: e = c.default.locale } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            if (f.A.isFetchingStickerPacks || f.A.hasLoadedStickerPacks) return;
+            if (A.A.isFetchingStickerPacks || A.A.hasLoadedStickerPacks) return;
             s.h.dispatch({ type: "STICKER_PACKS_FETCH_START" });
             let {
                 body: { sticker_packs: t },
@@ -115,7 +115,7 @@ n.d(
             s.h.dispatch({ type: "CLEAR_STICKER_PREVIEW", channelId: e, draftType: t });
         },
         zk: async function (e, t) {
-            let { body: n } = await (0, A.aP)({ url: I.Rsh.STICKER_PACK(e), rejectWithError: (0, a.fT)() });
+            let { body: n } = await (0, f.aP)({ url: I.Rsh.STICKER_PACK(e), rejectWithError: (0, a.fT)() });
             return (s.h.dispatch({ type: "STICKER_PACK_FETCH_SUCCESS", packId: e, pack: n, ingestStickers: t }), n);
         },
     },

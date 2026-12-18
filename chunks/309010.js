@@ -4,8 +4,8 @@ var c = n(435558),
     u = n.n(c),
     _ = n(136722),
     E = n(855986),
-    A = n(506774),
-    f = n(73153),
+    f = n(506774),
+    A = n(73153),
     h = n(717125),
     I = n(891897),
     p = n(976860),
@@ -30,7 +30,7 @@ function w(e) {
 }
 function G() {
     __OVERLAY__ ||
-        A.w.set(D, {
+        f.w.set(D, {
             selectedChannelId: a,
             selectedVoiceChannelId: l,
             lastChannelFollowingDestination: s,
@@ -130,7 +130,7 @@ class $ extends E.Ay.Store {
     static displayName = "SelectedChannelStore";
     initialize() {
         if (!__OVERLAY__) {
-            let e = A.w.get(D) ?? {
+            let e = f.w.get(D) ?? {
                 selectedChannelId: a,
                 selectedVoiceChannelId: l,
                 lastChannelFollowingDestination: s,
@@ -172,7 +172,7 @@ class $ extends E.Ay.Store {
         return s;
     }
 }
-let z = new $(f.h, {
+let z = new $(A.h, {
     CONNECTION_OPEN: function (e) {
         if (((i = e.sessionId), null != l)) {
             let e = S.A.getChannel(l);
@@ -283,6 +283,6 @@ let z = new $(f.h, {
         return null != l && null != d && ((o = Date.now()), G(), !1);
     },
     LOGOUT: function () {
-        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), A.w.remove(D));
+        ((v = {}), (a = null), (r = void 0), (M = {}), (s = {}), (l = null), f.w.remove(D));
     },
 });

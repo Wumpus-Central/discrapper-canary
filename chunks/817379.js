@@ -10,7 +10,7 @@ var i = n(468311),
     u = n(377529),
     _ = n(218546),
     E = n(461872);
-function A(e, t) {
+function f(e, t) {
     let n = (function (e, t) {
         if (null == t) return null;
         switch (e) {
@@ -38,7 +38,7 @@ function A(e, t) {
         }),
     );
 }
-function f(e) {
+function A(e) {
     return Object.values(e).filter((e) => "number" == typeof e);
 }
 function h(e) {
@@ -66,13 +66,13 @@ let I = h(_.K),
         [c.V.BASE]: E.EN,
     },
     T = {
-        [c.V.FACE]: f(a.D),
-        [c.V.OUTFIT]: f(l.r),
-        [c.V.HAT]: f(s.N),
-        [c.V.SHOES]: f(o._),
-        [c.V.WEARABLE]: f(d.Z),
-        [c.V.AURA]: f(i.X),
-        [c.V.BASE]: f(r.R),
+        [c.V.FACE]: A(a.D),
+        [c.V.OUTFIT]: A(l.r),
+        [c.V.HAT]: A(s.N),
+        [c.V.SHOES]: A(o._),
+        [c.V.WEARABLE]: A(d.Z),
+        [c.V.AURA]: A(i.X),
+        [c.V.BASE]: A(r.R),
     },
     S = {
         [c.V.OUTFIT]: l.r.NONE,
@@ -182,7 +182,7 @@ function L(e, t) {
     let n = m[e][t];
     return null != n && I(n) ? n : void 0;
 }
-(f(l.r).forEach((e) => {
+(A(l.r).forEach((e) => {
     let t = O[e];
     if (null == t) return;
     let n = R[t] ?? [];
@@ -209,7 +209,7 @@ function L(e, t) {
             fA: function (e) {
                 return (u.IG.has(e) ? u.Vi : u.u4).filter(p);
             },
-            mf: A,
+            mf: f,
             nb: N,
             ps: C,
             qM: g,
@@ -217,7 +217,7 @@ function L(e, t) {
                 let { stats: i, hasNitro: r, savedCharacter: a } = n;
                 if (a?.[e] === t) return !1;
                 let s = L(e, t);
-                return null == s ? !N(e, t) : s === _.K.NITRO ? !r : !A(e, i).has(s);
+                return null == s ? !N(e, t) : s === _.K.NITRO ? !r : !f(e, i).has(s);
             },
             wD: function (e) {
                 let t = y(e);

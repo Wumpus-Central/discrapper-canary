@@ -9,13 +9,13 @@ let c = { ...d.Y },
     u = !1,
     _ = !1,
     E = !1;
-function A() {
+function f() {
     let e = s.Ay.getVisibleRunningGames().some((e) => !0 !== e.isLauncher);
     return (
         e !== u && ((u = e) && ((c = { ...c, hasDetectedGame: !0 }), (0, o.v)({ location: "GameModeRunningGame" })), !0)
     );
 }
-function f() {
+function A() {
     return (u && (0, o.v)({ location: "GameModeExperimentAssignment" }), !1);
 }
 class h extends i.Ay.DeviceSettingsStore {
@@ -35,9 +35,9 @@ class h extends i.Ay.DeviceSettingsStore {
     initialize(e) {
         return (
             (c = { enabled: e?.enabled, hasDetectedGame: e?.hasDetectedGame ?? d.Y.hasDetectedGame }),
-            this.syncWith([s.Ay], A),
-            this.syncWith([a.A], f),
-            A()
+            this.syncWith([s.Ay], f),
+            this.syncWith([a.A], A),
+            f()
         );
     }
     getUserAgnosticState() {

@@ -9,7 +9,7 @@ var i = n(991690),
     u = n(108959),
     _ = n(5867),
     E = n(652215);
-function A(e) {
+function f(e) {
     let { application: t, channelId: n } = e;
     if (null != t && (0, s.W)(t, i.U.MAIN)) {
         if (l.A.getWindowOpen(E.MLl.ACTIVITY_POPOUT) && d.Ay.getActivityPanelMode() === _.Gd.ACTIVITY_POPOUT_WINDOW)
@@ -22,13 +22,13 @@ n.d(
     t,
     {},
     {
-        Ay: A,
+        Ay: f,
         LU: function (e) {
             let { applicationId: t } = e,
                 n = d.Ay.getCurrentEmbeddedActivity();
             if (null == n || n.applicationId !== t) return;
             let i = a.A.getApplication(t);
-            if (null != i) return A({ application: i, channelId: (0, c.H)(n.location) });
+            if (null != i) return f({ application: i, channelId: (0, c.H)(n.location) });
         },
         xi: function (e) {
             let { channelId: t } = e;
@@ -37,7 +37,7 @@ n.d(
                     let { channelId: t, EmbeddedActivitiesStore: n, ApplicationStore: i } = e,
                         r = n.getSelfEmbeddedActivityForChannel(t),
                         a = i.getApplication(r?.applicationId);
-                    if (null != a) return A({ application: a, channelId: t });
+                    if (null != a) return f({ application: a, channelId: t });
                 })({
                     channelId: t ?? d.Ay.getConnectedActivityChannelId(),
                     EmbeddedActivitiesStore: d.Ay,

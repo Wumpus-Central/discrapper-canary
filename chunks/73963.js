@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(582128),
     r = n(202163),
     a = n(989441),
@@ -27,7 +27,7 @@ let u = {
     },
     _ = [a.D.XBOX_GAME_PASS, a.D.STEAM],
     E = [];
-function A(e) {
+function f(e) {
     let { gameRecord: t } = (0, r.Ay)(e);
     return (0, i.useMemo)(() => {
         if (null == t) return E;

@@ -12,8 +12,8 @@ var i = n(607399),
 n(723702);
 var E = n(652215);
 n(146587);
-let A = !i.Fr && !i.v1 && -1 !== (0, _.Z5)();
-function f() {
+let f = !i.Fr && !i.v1 && -1 !== (0, _.Z5)();
+function A() {
     let e = [];
     return (
         c.A.hasFetchedPaymentSources || e.push(d.A.paymentSourcesFetchRequest ?? (0, s.$o)()),
@@ -33,7 +33,7 @@ n.d(
     t,
     {},
     {
-        QB: A,
+        QB: f,
         YE: function (e, t, n, i) {
             let r,
                 a = window.GLOBAL_ENV.CDN_HOST;
@@ -53,7 +53,7 @@ n.d(
                     default:
                         i = "webp";
                 }
-            "webp" !== i || A || (i = "png");
+            "webp" !== i || f || (i = "png");
             let s = "string" == typeof t ? t : t.id,
                 o = "https:";
             return (
@@ -67,7 +67,7 @@ n.d(
         },
         aP: async function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-            t && o.default.isAuthenticated() && (await Promise.race([f(), new Promise((e) => setTimeout(e, 1e4))]));
+            t && o.default.isAuthenticated() && (await Promise.race([A(), new Promise((e) => setTimeout(e, 1e4))]));
             let n = c.A.getDefaultBillingCountryCode(),
                 i = c.A.defaultPaymentSource?.id ?? null,
                 a = u.A.getPremiumTypeSubscription();
@@ -84,6 +84,6 @@ n.d(
             }
             return r.Bo.get(e);
         },
-        rW: f,
+        rW: A,
     },
 );

@@ -22,15 +22,15 @@ n.d(
             return new Promise((r, u) => {
                 let _ = 0,
                     E = s,
-                    A = window.setTimeout(() => {
+                    f = window.setTimeout(() => {
                         (I(), u(new i.fq(t, a.timeoutMs)));
                     }, a.timeoutMs),
-                    f = null != a.retryMs ? window.setInterval(p, a.retryMs) : null;
+                    A = null != a.retryMs ? window.setInterval(p, a.retryMs) : null;
                 function h() {
-                    null != f && window.clearInterval(f);
+                    null != A && window.clearInterval(A);
                 }
                 function I() {
-                    (window.clearTimeout(A), h(), window.removeEventListener("message", m));
+                    (window.clearTimeout(f), h(), window.removeEventListener("message", m));
                 }
                 function p() {
                     for (let i of ((_ += 1) > 1 &&

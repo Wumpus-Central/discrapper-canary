@@ -24,8 +24,8 @@ var c = n(662090),
     u = n(47167),
     _ = n(734057),
     E = n(808728),
-    A = n(994500),
-    f = n(309010),
+    f = n(994500),
+    A = n(309010),
     h = n(351906),
     I = n(287809),
     p = n(53799),
@@ -160,7 +160,7 @@ function W(e, t) {
                     return t;
                 })
                 .concat(null != i ? _.A.getAllThreadsForGuild(i) : [])
-                .filter((e) => n === (s[e.id]?.name ?? (0, u.m1)(e, I.default, A.A)))
+                .filter((e) => n === (s[e.id]?.name ?? (0, u.m1)(e, I.default, f.A)))
                 .value()),
             o?.length > 0 &&
                 (e.setData(
@@ -175,7 +175,7 @@ function W(e, t) {
         return (
             (r = a),
             (t = Object.values(_.A.getMutablePrivateChannels()).filter((e) => {
-                if (e.isGroupDM() && r === (0, u.m1)(e, I.default, A.A)) return !0;
+                if (e.isGroupDM() && r === (0, u.m1)(e, I.default, f.A)) return !0;
                 if (e.isDM()) {
                     let t = e.getRecipientId(),
                         n = I.default.getUser(t);
@@ -269,10 +269,10 @@ function et(e) {
                     null == n ||
                         n.isNonUserBot() ||
                         t.has(n.id) ||
-                        A.A.isBlockedOrIgnored(n.id) ||
+                        f.A.isBlockedOrIgnored(n.id) ||
                         (e.push({ user: n, text: m.Ay.getUserTag(n) }), t.add(n.id));
                 }
-                let r = f.Ay.getCurrentlySelectedChannelId(n.guildId);
+                let r = A.Ay.getCurrentlySelectedChannelId(n.guildId);
                 return (
                     p.Ay.getRecentlyTalked(r, i).forEach((e) => {
                         let { record: t } = e;
@@ -330,7 +330,7 @@ function et(e) {
         h = s
             .filter((e) => {
                 let { record: t } = e;
-                return !A.A.isBlockedOrIgnored(t.id) && (!E || t.id !== d?.id);
+                return !f.A.isBlockedOrIgnored(t.id) && (!E || t.id !== d?.id);
             })
             .map((e) => {
                 let { record: t } = e;
@@ -372,14 +372,14 @@ function en(e) {
                       return t;
                   });
               if (0 === e.length) {
-                  let e = f.Ay.getChannelId(t),
+                  let e = A.Ay.getChannelId(t),
                       n = i.find((t) => t.id === e);
                   null != n && (i.splice(i.indexOf(n), 1), i.unshift(n));
               }
               let r = E.A.getTextChannelNameDisambiguations(t);
               return l()(i)
                   .take(n)
-                  .map((e) => ({ text: `${r[e.id]?.name ?? (0, u.m1)(e, I.default, A.A)}`, channel: e, key: e.id }))
+                  .map((e) => ({ text: `${r[e.id]?.name ?? (0, u.m1)(e, I.default, f.A)}`, channel: e, key: e.id }))
                   .value();
           })(t, n.guildId, i)
         : n.type !== b.I4_.DMS || h.A.hidePersonalInformation
@@ -396,7 +396,7 @@ function en(e) {
                         .filter((e) => null != e.text && null != e.channel && null != e.key)
                         .value();
                 if (0 === e.length && n) {
-                    let e = f.Ay.getChannelId(),
+                    let e = A.Ay.getChannelId(),
                         t = _.A.getChannel(e);
                     if (null != t && t.isPrivate()) {
                         let n = a.findIndex((t) => {
@@ -407,7 +407,7 @@ function en(e) {
                             let e = a[n];
                             (a.splice(n, 1), a.unshift(e));
                         } else if (t.isGroupDM()) {
-                            let e = (0, u.m1)(t, I.default, A.A);
+                            let e = (0, u.m1)(t, I.default, f.A);
                             a.unshift({ text: e, channel: t, key: t.id });
                         } else if (t.isDM()) {
                             let e = t.getRecipientId(),

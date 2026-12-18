@@ -28,9 +28,9 @@ function _(e) {
 }
 function E(e) {
     let { threads: t } = e;
-    t.forEach(f);
+    t.forEach(A);
 }
-function A(e) {
+function f(e) {
     let { data: t } = e,
         n = !1;
     return (
@@ -38,17 +38,17 @@ function A(e) {
             let { threads: t, messages: i } = e;
             (i.forEach((e) => {
                 e.forEach((e) => {
-                    n = f(e.thread) || n;
+                    n = A(e.thread) || n;
                 });
             }),
                 t.forEach((e) => {
-                    n = f(e) || n;
+                    n = A(e) || n;
                 }));
         }),
         n
     );
 }
-function f(e) {
+function A(e) {
     if (null != e && !(e.id in d)) {
         let t = o.A.getChannel(e.id);
         if (null != t) return (u(t), !0);
@@ -103,8 +103,8 @@ let I = new h(s.h, {
         if (null == t) return !1;
         (null != e.memberIdsPreview && (t.memberIdsPreview = e.memberIdsPreview), (t.memberCount = e.memberCount));
     },
-    SEARCH_MESSAGES_SUCCESS: A,
-    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: A,
+    SEARCH_MESSAGES_SUCCESS: f,
+    MOD_VIEW_SEARCH_MESSAGES_SUCCESS: f,
     LOAD_THREADS_SUCCESS: E,
     LOAD_ARCHIVED_THREADS_SUCCESS: E,
     THREAD_DELETE: function (e) {
@@ -113,7 +113,7 @@ let I = new h(s.h, {
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let t = !1;
-        for (let n of e.messages) t = f(n.thread) || t;
+        for (let n of e.messages) t = A(n.thread) || t;
         return t;
     },
 });

@@ -9,8 +9,8 @@ var i = n(620632),
     u = n(661191),
     _ = n(701785),
     E = n(374084),
-    A = n(65995),
-    f = n(652215);
+    f = n(65995),
+    A = n(652215);
 n.d(
     t,
     {},
@@ -20,7 +20,7 @@ n.d(
                 r.h.dispatch({ type: "GUILD_NEW_MEMBER_ACTIONS_FETCH_START", guildId: e });
                 try {
                     let t = await i.Bo.get({
-                            url: f.Rsh.GUILD_MEMBER_ACTIONS(e),
+                            url: A.Rsh.GUILD_MEMBER_ACTIONS(e),
                             oldFormErrors: !0,
                             rejectWithError: !0,
                         }),
@@ -37,7 +37,7 @@ n.d(
         ag: async function (e) {
             r.h.dispatch({ type: "GUILD_HOME_SETTINGS_FETCH_START", guildId: e });
             try {
-                let t = await i.Bo.get({ url: f.Rsh.GUILD_HOME_SETTINGS(e), oldFormErrors: !0, rejectWithError: !0 }),
+                let t = await i.Bo.get({ url: A.Rsh.GUILD_HOME_SETTINGS(e), oldFormErrors: !0, rejectWithError: !0 }),
                     n = (0, E.Xu)(t.body);
                 return (r.h.dispatch({ type: "GUILD_HOME_SETTINGS_FETCH_SUCCESS", guildId: e, homeSettings: n }), n);
             } catch (t) {
@@ -53,7 +53,7 @@ n.d(
                 l.A.isFullServerPreview(e) ||
                 null == i ||
                 null == r ||
-                c.default.track(f.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
+                c.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
                     guild_id: e,
                     channel_id: i.id,
                     server_guide_channel_type: "resource",
@@ -76,16 +76,16 @@ n.d(
             let n = d.A.getChannel(t),
                 a = _.h.getActionForChannel(e, t);
             if (null != n && null != a) {
-                let t = u.default.keys(A.A.getCompletedActions(e) ?? {}),
+                let t = u.default.keys(f.A.getCompletedActions(e) ?? {}),
                     i = _.h.getNewMemberActions(e) ?? [];
-                c.default.track(f.HAw.SERVER_GUIDE_ACTION_COMPLETED, {
+                c.default.track(A.HAw.SERVER_GUIDE_ACTION_COMPLETED, {
                     guild_id: n.guild_id,
                     channel_id: n.id,
                     channel_action_type: a.actionType,
                     has_completed_all: i.reduce((e, n) => e && t.includes(n.channelId), !0),
                 });
             }
-            i.Bo.post({ url: f.Rsh.GUILD_MEMBER_ACTION_UPDATE(e, t), rejectWithError: !0 });
+            i.Bo.post({ url: A.Rsh.GUILD_MEMBER_ACTION_UPDATE(e, t), rejectWithError: !0 });
         },
         qo: function (e, t) {
             let n = d.A.getChannel(t),
@@ -94,7 +94,7 @@ n.d(
                 l.A.isFullServerPreview(e) ||
                 null == n ||
                 null == i ||
-                c.default.track(f.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
+                c.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
                     guild_id: e,
                     channel_id: n.id,
                     server_guide_channel_type: "member action",

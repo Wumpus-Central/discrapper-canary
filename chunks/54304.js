@@ -13,7 +13,7 @@ n.d(
         A: function (e) {
             let { guildId: t, roleId: n, targetChannelId: u } = e,
                 _ = (0, r.A)({ id: n, label: c.intl.string(c.t.sMsaLg) }),
-                { role: E, canManageRoles: A } = (0, i.cf)(
+                { role: E, canManageRoles: f } = (0, i.cf)(
                     [a.A, s.A, l.A],
                     () => {
                         let e = s.A.getGuild(t);
@@ -24,16 +24,16 @@ n.d(
                     },
                     [t, n],
                 ),
-                f = (0, o.A)({
+                A = (0, o.A)({
                     targetChannelId: u,
                     mention: null != E && null != n ? { display: `@${E.name}`, raw: `<@&${n}>` } : null,
                 });
             return {
                 role: E,
                 copyIdItem: _,
-                mentionItem: f,
-                canManageRoles: A,
-                hasItems: null != E && (null != f || A || null != _),
+                mentionItem: A,
+                canManageRoles: f,
+                hasItems: null != E && (null != A || f || null != _),
             };
         },
     },

@@ -1,6 +1,6 @@
 n.d(t, { A: () => eO });
-var l,
-    i,
+var i,
+    l,
     r = n(477900),
     a = n(582128),
     s = n(231723),
@@ -24,13 +24,13 @@ function E() {
 var x = n(713040),
     v = n(146587),
     _ =
-        (((l = {})[(l.REFRESH_APP = -1)] = "REFRESH_APP"),
-        (l[(l.EMAIL_VERIFICATION = 3)] = "EMAIL_VERIFICATION"),
-        (l[(l.AGE_VERIFICATION = 9)] = "AGE_VERIFICATION"),
-        (l[(l.PARENTAL_CONSENT_CONNECTION = 10)] = "PARENTAL_CONSENT_CONNECTION"),
-        (l[(l.APP_STORE_PARENTAL_REVOCATION = 11)] = "APP_STORE_PARENTAL_REVOCATION"),
-        l);
-let T = {
+        (((i = {})[(i.REFRESH_APP = -1)] = "REFRESH_APP"),
+        (i[(i.EMAIL_VERIFICATION = 3)] = "EMAIL_VERIFICATION"),
+        (i[(i.AGE_VERIFICATION = 9)] = "AGE_VERIFICATION"),
+        (i[(i.PARENTAL_CONSENT_CONNECTION = 10)] = "PARENTAL_CONSENT_CONNECTION"),
+        (i[(i.APP_STORE_PARENTAL_REVOCATION = 11)] = "APP_STORE_PARENTAL_REVOCATION"),
+        i);
+let b = {
         EMAIL_VERIFICATION: "email_verification",
         PHONE_VERIFICATION: "phone_verification",
         GENERIC_CALL_TO_ACTION: "generic_call_to_action",
@@ -39,14 +39,14 @@ let T = {
         PARENTAL_CONSENT_CONNECTION: "parental_consent_connection",
         APP_STORE_PARENTAL_REVOCATION: "app_store_parental_revocation",
     },
-    b = new Set(Object.values(T)),
+    T = new Set(Object.values(b)),
     y = new Set([10]),
     I = new Set([11]);
 (v.intl.string(x.default["Qm6K/s"]),
     v.intl.string(x.default["dSkE/A"]),
     v.intl.string(x.default.dMMSA0),
     v.intl.string(x.default.Z87TFb));
-var S = (((i = {}).Empty = "empty"), (i.VerificationCode = "verification_code"), i),
+var S = (((l = {}).Empty = "empty"), (l.VerificationCode = "verification_code"), l),
     N = n(192308),
     j = n(830215);
 function R(e) {
@@ -63,17 +63,17 @@ var O = n(855986),
     G = n(825484),
     F = n(745848);
 function B(e) {
-    let { actions: t, footerInput: n, actionsFullWidth: l = !1, showDivider: i = !1 } = e;
+    let { actions: t, footerInput: n, actionsFullWidth: i = !1, showDivider: l = !1 } = e;
     return 0 === t.length && null == n
         ? null
         : (0, r.jsxs)("footer", {
-              className: U()(F.qr, { [F.$6]: i }),
+              className: U()(F.qr, { [F.$6]: l }),
               children: [
                   null != n && (0, r.jsx)("div", { children: n }),
                   (0, r.jsx)(G.e, {
-                      className: U()(F.GC, { [F.Z7]: l }),
+                      className: U()(F.GC, { [F.Z7]: i }),
                       justify: "end",
-                      fullWidth: l,
+                      fullWidth: i,
                       children: t.map((e, t) => (0, r.jsx)(m.$, { ...e }, t)),
                   }),
               ],
@@ -82,7 +82,7 @@ function B(e) {
 let V = { bottom: 40, left: 32, right: 32, top: 32 };
 var H = n(588900);
 function W(e) {
-    let { children: t, actions: n, footerInput: l, title: i, variant: a = "default" } = e,
+    let { children: t, actions: n, footerInput: i, title: l, variant: a = "default" } = e,
         s = "app_store_lockdown" === a;
     return (0, r.jsxs)(u.B, {
         direction: "vertical",
@@ -90,10 +90,10 @@ function W(e) {
         padding: V,
         className: H.kL,
         children: [
-            (0, r.jsx)(c.D, { variant: "heading-lg/semibold", className: s ? void 0 : H.R_, children: i }),
+            (0, r.jsx)(c.D, { variant: "heading-lg/semibold", className: s ? void 0 : H.R_, children: l }),
             (0, r.jsx)(D.c, { children: t }),
             (0, r.jsx)("div", { className: H.Ic }),
-            (0, r.jsx)(B, { actions: n, footerInput: l, actionsFullWidth: s, showDivider: s }),
+            (0, r.jsx)(B, { actions: n, footerInput: i, actionsFullWidth: s, showDivider: s }),
         ],
     });
 }
@@ -109,12 +109,12 @@ var z = n(509434),
     ee = n(453322),
     et = n(834981),
     en = n(509914),
-    el = n(196359);
-function ei() {
+    ei = n(196359);
+function el() {
     return (0, r.jsx)(d.E, {
         variant: "body-md/normal",
         color: "text-subtle",
-        className: el.Q,
+        className: ei.Q,
         children: v.intl.format(x.default.ifObbX, {
             handleAgeVerifyHook: () =>
                 P.A.showAgeVerificationGetStartedModal({ entryPoint: k.q1.PARENTAL_CONSENT_LOCKOUT }),
@@ -144,8 +144,8 @@ function eh(e) {
     var t;
     let {
             request: n,
-            hasMaxConnections: l,
-            isAcceptLoading: i,
+            hasMaxConnections: i,
+            isAcceptLoading: l,
             isDeclineLoading: s,
             actionsDisabled: u,
             onAccept: c,
@@ -158,31 +158,31 @@ function eh(e) {
         A = f?.avatar ?? n.parent_avatar,
         { isConnected: C, isResolved: E } = (function (e) {
             let t = (0, O.bG)([X.A], () => X.A.getLinkedUsers()[e]?.link_status),
-                [n, l] = a.useState(() =>
+                [n, i] = a.useState(() =>
                     t === er.Ef.ACTIVE ? "connected" : null == t || t === er.Ef.PENDING ? null : "declined",
                 ),
-                [i, r] = a.useState(t);
-            t !== i &&
+                [l, r] = a.useState(t);
+            t !== l &&
                 (r(t),
                 t === er.Ef.ACTIVE
-                    ? l("connected")
+                    ? i("connected")
                     : t === er.Ef.PENDING
-                      ? l(null)
+                      ? i(null)
                       : null != t
-                        ? l("declined")
-                        : null != i && i !== er.Ef.ACTIVE && l("declined"));
+                        ? i("declined")
+                        : null != l && l !== er.Ef.ACTIVE && i("declined"));
             let s = "connected" === n,
                 o = "declined" === n;
             return { isConnected: s, isDeclined: o, isResolved: s || o };
         })(n.parent_id),
         _ = ((t = n.created_at), (0, em.mV)(Date.parse(t), ef)),
-        T = ed.Ay.getUserAvatarURL({ id: n.parent_id, avatar: A }, !1, (0, ea.FT)(ea._3.SIZE_40));
+        b = ed.Ay.getUserAvatarURL({ id: n.parent_id, avatar: A }, !1, (0, ea.FT)(ea._3.SIZE_40));
     return (0, r.jsxs)("div", {
         className: eg.nM,
         children: [
             (0, r.jsx)("div", {
                 className: eg.R3,
-                children: (0, r.jsx)(es.eu, { src: T, size: ea._3.SIZE_40, "aria-label": g }),
+                children: (0, r.jsx)(es.eu, { src: b, size: ea._3.SIZE_40, "aria-label": g }),
             }),
             (0, r.jsxs)("div", {
                 className: eg.zH,
@@ -212,14 +212,14 @@ function eh(e) {
                 : (0, r.jsxs)("div", {
                       className: eg.o1,
                       children: [
-                          !l &&
+                          !i &&
                               (0, r.jsx)(eo.D, {
                                   "aria-label": v.intl.formatToPlainString(ep.default.jc1Ip7, {
                                       name: n.parent_username,
                                   }),
                                   className: U()(eg.hP, eg.xG),
                                   onClick: () => !u && c(n.parent_id),
-                                  children: i
+                                  children: l
                                       ? (0, r.jsx)(o.y, { type: o.y.Type.SPINNING_CIRCLE_SIMPLE })
                                       : (0, r.jsx)(eu.CheckmarkLargeBoldIcon, {
                                             className: eg.gE,
@@ -244,8 +244,8 @@ function eh(e) {
 function eA(e) {
     let { pendingRequests: t, linkedUsersProcessed: n } = e,
         {
-            seenRequests: l,
-            hasMaxConnections: i,
+            seenRequests: i,
+            hasMaxConnections: l,
             actioningUserId: s,
             isAcceptLoading: o,
             isDeclineLoading: u,
@@ -253,8 +253,8 @@ function eA(e) {
             handleAccept: d,
             handleDecline: m,
         } = (function (e) {
-            let { pendingRequests: t, linkedUsersProcessed: n, onActionError: l } = e,
-                i = (0, et.xr)(),
+            let { pendingRequests: t, linkedUsersProcessed: n, onActionError: i } = e,
+                l = (0, et.xr)(),
                 [r, s] = a.useState(null),
                 {
                     acceptLinkRequest: o,
@@ -264,7 +264,7 @@ function eA(e) {
                 } = (0, J.A)({
                     onSuccess: () => s(null),
                     onError: () => {
-                        (s(null), l());
+                        (s(null), i());
                     },
                 }),
                 m = c || d,
@@ -290,10 +290,10 @@ function eA(e) {
                 ),
                 [C, E] = a.useState(t),
                 [x, v] = a.useState(t),
-                [_, T] = a.useState(n);
+                [_, b] = a.useState(n);
             return (
                 n && !_
-                    ? (T(!0),
+                    ? (b(!0),
                       v(t),
                       E((e) => {
                           let n = new Map();
@@ -310,7 +310,7 @@ function eA(e) {
                       })),
                 {
                     seenRequests: C,
-                    hasMaxConnections: i,
+                    hasMaxConnections: l,
                     actioningUserId: r,
                     isAcceptLoading: c,
                     isDeclineLoading: d,
@@ -326,16 +326,16 @@ function eA(e) {
                 (0, K.P0)({ text: v.intl.string(ep.default.Wu8BK2), variant: "critical" });
             },
         });
-    return 0 === l.length
+    return 0 === i.length
         ? null
         : (0, r.jsx)("div", {
               className: eg.Nr,
-              children: l.map((e) =>
+              children: i.map((e) =>
                   (0, r.jsx)(
                       eh,
                       {
                           request: e,
-                          hasMaxConnections: i,
+                          hasMaxConnections: l,
                           isAcceptLoading: o && s === e.parent_id,
                           isDeclineLoading: u && s === e.parent_id,
                           actionsDisabled: c,
@@ -354,7 +354,7 @@ var ev = n(846330);
 let e_ = {
         refresh_app: (e) => {
             let { onSubmit: t, disabled: n } = e,
-                l = a.useCallback(async () => {
+                i = a.useCallback(async () => {
                     (await t({ type: S.Empty }), window.location.reload());
                 }, [t]);
             return (0, r.jsxs)("div", {
@@ -377,7 +377,7 @@ let e_ = {
                         children: (0, r.jsx)(m.$, {
                             variant: "primary",
                             text: v.intl.string(x.default["GDsHl+"]),
-                            onClick: l,
+                            onClick: i,
                             disabled: n,
                         }),
                     }),
@@ -422,8 +422,8 @@ let e_ = {
         parental_consent_connection: (e) => {
             var t;
             let n,
-                l,
-                { configData: i, onSubmit: o, disabled: c, transitionState: p = s.ip.ENTERED } = e,
+                i,
+                { configData: l, onSubmit: o, disabled: c, transitionState: p = s.ip.ENTERED } = e,
                 { getLinkCode: g } = (0, J.A)();
             (0, f.Ay)(() => {
                 (0, Z._z)();
@@ -431,37 +431,37 @@ let e_ = {
             let h = a.useMemo(() => {
                     let e;
                     return {
-                        link_code: "string" == typeof (e = i ?? {}).link_code ? e.link_code : "",
+                        link_code: "string" == typeof (e = l ?? {}).link_code ? e.link_code : "",
                         link_code_expires_at: "string" == typeof e.link_code_expires_at ? e.link_code_expires_at : "",
                         pending_requests: Array.isArray(e.pending_requests) ? e.pending_requests : [],
                     };
-                }, [i]),
+                }, [l]),
                 A = (0, et.VT)(),
                 C = (0, et.Du)(),
                 E = (0, O.bG)([X.A], () => X.A.getLinkedUsers()),
                 _ = (0, O.bG)([X.A], () => X.A.getAreLinkedUsersProcessed()),
-                T =
+                b =
                     ((t = h.pending_requests),
                     (n = (0, O.bG)([X.A], () => X.A.getLinkedUsers())),
-                    (l = (0, O.bG)([L.default], () => L.default.getCurrentUser()?.id)),
+                    (i = (0, O.bG)([L.default], () => L.default.getCurrentUser()?.id)),
                     a.useMemo(() => {
                         if (!_) return t;
                         let e = new Map(t.map((e) => [e.parent_id, e])),
-                            i = [];
+                            l = [];
                         for (let t of Object.values(n)) {
-                            if (null == t || t.link_status !== er.Ef.PENDING || t.requestor_id === l) continue;
+                            if (null == t || t.link_status !== er.Ef.PENDING || t.requestor_id === i) continue;
                             let n = L.default.getUser(t.user_id),
                                 r = e.get(t.user_id);
-                            i.push({
+                            l.push({
                                 parent_id: t.user_id,
                                 parent_username: n?.username ?? r?.parent_username ?? t.user_id,
                                 parent_avatar: n?.avatar ?? r?.parent_avatar ?? null,
                                 created_at: t.created_at,
                             });
                         }
-                        return i;
-                    }, [_, n, l, t])),
-                b = _ ? Object.values(E).some((e) => null != e) : h.pending_requests.length > 0,
+                        return l;
+                    }, [_, n, i, t])),
+                T = _ ? Object.values(E).some((e) => null != e) : h.pending_requests.length > 0,
                 y = _ ? A : h.pending_requests.length,
                 I = (0, O.bG)([X.A], () => X.A.getLinkCode()),
                 N = (0, O.bG)([X.A], () => X.A.getLinkCodeExpiresAt()),
@@ -474,8 +474,8 @@ let e_ = {
                         (0, K.P0)({ text: v.intl.string(x.default["+QRSxc"]), variant: "critical" });
                     }
                 }, [o]),
-                [k, w] = a.useState(b);
-            b && !k && w(!0);
+                [k, w] = a.useState(T);
+            T && !k && w(!0);
             let [U, G] = a.useState(!1),
                 F = a.useCallback(() => {
                     (G(!1), g());
@@ -515,7 +515,7 @@ let e_ = {
                                 }),
                             (0, r.jsx)("div", {
                                 hidden: B,
-                                children: (0, r.jsx)(eA, { pendingRequests: T, linkedUsersProcessed: _ }),
+                                children: (0, r.jsx)(eA, { pendingRequests: b, linkedUsersProcessed: _ }),
                             }),
                         ],
                     }),
@@ -540,7 +540,7 @@ let e_ = {
                                   ]
                                 : void 0,
                     }),
-                    (0, r.jsx)(ei, {}),
+                    (0, r.jsx)(el, {}),
                     (0, r.jsx)(d.E, {
                         variant: "body-md/normal",
                         color: "text-subtle",
@@ -600,23 +600,23 @@ let e_ = {
             });
         },
     },
-    eT = (e) => {
-        let { onSubmit: t, disabled: n, transitionState: l } = e,
-            { task: i } = E(),
-            a = e_[i.ui_component.component.type];
+    eb = (e) => {
+        let { onSubmit: t, disabled: n, transitionState: i } = e,
+            { task: l } = E(),
+            a = e_[l.ui_component.component.type];
         return null == a
             ? null
             : (0, r.jsx)(a, {
-                  configData: i.ui_component.component,
+                  configData: l.ui_component.component,
                   onSubmit: t,
-                  taskId: i.task_id,
-                  flowId: i.flow_context?.flow_id,
-                  assignmentId: i.assignment_id,
+                  taskId: l.task_id,
+                  flowId: l.flow_context?.flow_id,
+                  assignmentId: l.assignment_id,
                   disabled: n,
-                  transitionState: l,
+                  transitionState: i,
               });
     };
-var eb = n(754302),
+var eT = n(754302),
     ey = n(700265);
 let eI = {
         [_.EMAIL_VERIFICATION]: v.intl.string(x.default.HC4IiR),
@@ -629,7 +629,7 @@ let eI = {
         let { task: e } = E(),
             t = e.flow_context.tasks,
             n = t.findIndex((t) => t.task_type === e.task_type),
-            l = !I.has(e.task_type);
+            i = !I.has(e.task_type);
         return (0, r.jsxs)(u.B, {
             direction: "vertical",
             justify: "space-between",
@@ -645,14 +645,14 @@ let eI = {
                             className: ey.D,
                             children: v.intl.string(x.default["/OpRAP"]),
                         }),
-                        l &&
+                        i &&
                             (0, r.jsx)(u.B, {
                                 direction: "vertical",
                                 justify: "space-between",
                                 gap: 0,
                                 children: t.map((e, t) =>
                                     (0, r.jsx)(
-                                        eb.B,
+                                        eT.B,
                                         {
                                             title: eI[e.task_type] ?? "",
                                             listType: "numbered",
@@ -677,7 +677,7 @@ let eI = {
 var eN = n(450165);
 let ej = n(843020);
 function eR(e) {
-    let { task: t, handleSubmit: n, disabled: l, transitionState: i } = e,
+    let { task: t, handleSubmit: n, disabled: i, transitionState: l } = e,
         [s, o] = a.useState(t),
         u = a.useMemo(() => ({ task: s, setTask: o }), [s, o]);
     a.useEffect(() => {
@@ -686,12 +686,12 @@ function eR(e) {
     let c = y.has(s.task_type);
     return (0, r.jsxs)(C.Provider, {
         value: u,
-        children: [!c && (0, r.jsx)(eS, {}), (0, r.jsx)(eT, { onSubmit: n, disabled: l, transitionState: i })],
+        children: [!c && (0, r.jsx)(eS, {}), (0, r.jsx)(eb, { onSubmit: n, disabled: i, transitionState: l })],
     });
 }
 let eO = function (e) {
     let { transitionState: t, onClose: n } = e,
-        [l, i] = a.useState(null),
+        [i, l] = a.useState(null),
         [C, E] = a.useState(!0),
         [I, S] = a.useState(null),
         [N, j] = a.useState(!1),
@@ -707,13 +707,13 @@ let eO = function (e) {
                     return 204 === e.status ? null : e.body;
                 })();
                 if (null == e) return void n();
-                !(0, p.uJ)(e.ui_component?.component.type) && b.has(e.ui_component.component.type)
-                    ? i(e)
-                    : i({
+                !(0, p.uJ)(e.ui_component?.component.type) && T.has(e.ui_component.component.type)
+                    ? l(e)
+                    : l({
                           task_id: e.task_id,
                           task_type: _.REFRESH_APP,
                           assignment_id: e.assignment_id,
-                          ui_component: { component: { type: T.REFRESH_APP, data: {} } },
+                          ui_component: { component: { type: b.REFRESH_APP, data: {} } },
                           flow_context: { tasks: [], flow_id: e.flow_context.flow_id },
                       });
             } catch {
@@ -724,10 +724,10 @@ let eO = function (e) {
         }, [n]),
         M = a.useCallback(
             async (e) => {
-                if (null !== l) {
+                if (null !== i) {
                     j(!0);
                     try {
-                        let t = { task_id: l.task_id, flow_id: l.flow_context.flow_id, data: e };
+                        let t = { task_id: i.task_id, flow_id: i.flow_context.flow_id, data: e };
                         (await (async function (e) {
                             return (
                                 await h.A.post({
@@ -740,25 +740,25 @@ let eO = function (e) {
                         })(t),
                             O());
                     } catch (e) {
-                        if (y.has(l.task_type)) throw e;
+                        if (y.has(i.task_type)) throw e;
                         S(v.intl.string(x.default["+QRSxc"]));
                     } finally {
                         j(!1);
                     }
                 }
             },
-            [l, O],
+            [i, O],
         );
     (0, f.Ay)(() => {
         O();
     });
-    let P = null != l && null === I && y.has(l.task_type);
+    let P = null != i && null === I && y.has(i.task_type);
     return (0, r.jsxs)("div", {
         className: eN.Tp,
         children: [
             (0, r.jsx)("img", { className: eN.xX, src: ej, alt: "" }),
-            P && null != l
-                ? (0, r.jsx)(eR, { task: l, handleSubmit: M, disabled: N, transitionState: t ?? s.ip.ENTERED })
+            P && null != i
+                ? (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: N, transitionState: t ?? s.ip.ENTERED })
                 : (0, r.jsx)("div", {
                       className: eN.nA,
                       children: C
@@ -818,8 +818,8 @@ let eO = function (e) {
                                                 ],
                                             }),
                                         null === I &&
-                                            null != l &&
-                                            (0, r.jsx)(eR, { task: l, handleSubmit: M, disabled: N }),
+                                            null != i &&
+                                            (0, r.jsx)(eR, { task: i, handleSubmit: M, disabled: N }),
                                     ],
                                 }),
                             }),

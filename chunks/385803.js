@@ -285,7 +285,7 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
             midpointPercentage: 50,
         },
     ],
-    A = {
+    f = {
         type: s.F.BACKGROUND_GRADIENT_PRESET,
         id: a.ju.BLURPLE_TWILIGHT,
         theme: _,
@@ -297,7 +297,7 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
         getName: () => o.intl.string(o.t.Mfoe3p),
         midpointPercentage: 50,
     },
-    f = {
+    A = {
         type: s.F.BACKGROUND_GRADIENT_PRESET,
         id: a.ju.EASTER_EGG,
         theme: l.NJ.LIGHT,
@@ -324,7 +324,7 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
         midpointPercentage: 35,
         unsupported_overlayOpacityMultiplier: 0.8,
     },
-    I = [...u, ...E, A, f];
+    I = [...u, ...E, f, A];
 ([...E, ...u],
     s.F.STANDARD_BACKGROUND_THEME,
     s.F.STANDARD_BACKGROUND_THEME,

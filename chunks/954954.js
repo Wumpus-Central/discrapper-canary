@@ -11,8 +11,8 @@ var l = n(292572),
     u = n(73153),
     _ = n(167189),
     E = n(254160),
-    A = n(67480),
-    f = n(733391),
+    f = n(67480),
+    A = n(733391),
     h = n(945810);
 ((0, h.mj)({
     name: "2026-08-social-layer-storefront-mobile-embed",
@@ -190,15 +190,15 @@ function j(e, t) {
                             if (!(0, I.x)("resolveStorefrontCodedLink")) return;
                             T(`${e}:${n.scopeId}`, async () => {
                                 "application" === i.type
-                                    ? await (0, f.ap)(i.applicationId, { eager: !1 })
-                                    : await (0, f.Rw)(i.guildId, { eager: !1 });
+                                    ? await (0, A.ap)(i.applicationId, { eager: !1 })
+                                    : await (0, A.Rw)(i.guildId, { eager: !1 });
                             });
                             return;
                         }
                         let [r] = n.skuIds;
-                        null != A.A.get(r) ||
-                            A.A.isFetching(r) ||
-                            A.A.didFetchingSkuFail(r) ||
+                        null != f.A.get(r) ||
+                            f.A.isFetching(r) ||
+                            f.A.didFetchingSkuFail(r) ||
                             (u.h.dispatch({
                                 type: "STORE_LISTINGS_FETCH_START",
                                 skuId: r,
@@ -207,8 +207,8 @@ function j(e, t) {
                             T((0, m.m5)([r], n.scopeId), async () => {
                                 let e = (0, p.A)();
                                 "application" === i.type
-                                    ? await (0, f.Pp)(i.applicationId, r, e)
-                                    : await (0, f.qf)(i.guildId, r, e);
+                                    ? await (0, A.Pp)(i.applicationId, r, e)
+                                    : await (0, A.qf)(i.guildId, r, e);
                             }));
                     })(n, i);
                     break;

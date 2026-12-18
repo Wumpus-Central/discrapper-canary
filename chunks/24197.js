@@ -19,7 +19,7 @@ var i,
         (r[(r.BANNER = 2)] = "BANNER"),
         (r[(r.WHATS_NEW = 3)] = "WHATS_NEW"),
         r);
-class A extends o.G {
+class f extends o.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.NitroPerkCard", [
             { no: 1, name: "header_localized", kind: "message", T: () => u.X },
@@ -138,5 +138,5 @@ class A extends o.G {
         return (!1 !== i && (!0 == i ? a.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let f = new A();
-n.d(t, {}, { Un: _, Vb: E, p2: f });
+let A = new f();
+n.d(t, {}, { Un: _, Vb: E, p2: A });

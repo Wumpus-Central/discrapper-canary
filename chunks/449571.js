@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(951001),
     _ = n(398590),
     E = n(793574),
-    A = n(688810),
-    f = n(429913),
+    f = n(688810),
+    A = n(429913),
     h = n(568598),
     I = n(628983),
     p = n(477754),
@@ -43,12 +43,12 @@ var i = n(477900),
 function Y(e) {
     let { channel: t, isLoading: n } = e,
         [a, E] = r.useState(!1),
-        A = (0, l.bG)([b.Ay], () => b.Ay.getCurrentEmbeddedActivity()),
-        v = A?.applicationId,
+        f = (0, l.bG)([b.Ay], () => b.Ay.getCurrentEmbeddedActivity()),
+        v = f?.applicationId,
         Y = (0, l.bG)([b.Ay], () => null != v && b.Ay.isProxyTicketRefreshing(v), [v]),
         K = (0, l.bG)([b.Ay], () => b.Ay.getActivityPanelMode()),
-        $ = (0, f.h)(v),
-        z = A?.launchId,
+        $ = (0, A.h)(v),
+        z = f?.launchId,
         X = (0, l.bG)([R.Ay], () => R.Ay.getChannelId() === t?.id),
         { dockedRect: q, isHidden: Q } = (0, l.cf)([O.A], () => {
             let e = O.A.pipWindow;
@@ -61,10 +61,10 @@ function Y(e) {
             participantsOpen: et,
         } = (0, l.cf)([I.A], () => ({
             activityParticipant:
-                null != A && null != t
+                null != f && null != t
                     ? I.A.getParticipant(
                           t.id,
-                          (0, h.Qt)({ applicationId: A.applicationId, instanceId: A.compositeInstanceId }),
+                          (0, h.Qt)({ applicationId: f.applicationId, instanceId: f.compositeInstanceId }),
                       )
                     : null,
             selectedParticipant: null != t ? I.A.getSelectedParticipant(t.id) : null,
@@ -83,10 +83,10 @@ function Y(e) {
         e_ = eu && null != O.A.pipVideoWindow && null != O.A.pipActivityWindow;
     function eE() {
         if (null != t) {
-            (null != A &&
+            (null != f &&
                 c.A.selectParticipant(
                     t.id,
-                    (0, h.Qt)({ applicationId: A.applicationId, instanceId: A.compositeInstanceId }),
+                    (0, h.Qt)({ applicationId: f.applicationId, instanceId: f.compositeInstanceId }),
                 ),
                 eo && (0, m.UV)(!0, t.id));
             let e = t.getGuildId() ?? F.ME;
@@ -94,7 +94,7 @@ function Y(e) {
         }
         null == J && (0, _.bz)();
     }
-    function eA() {
+    function ef() {
         E(!a);
     }
     if (
@@ -104,13 +104,13 @@ function Y(e) {
                 d.h.dispatch({ type: "ACTIVITY_LAYOUT_MODE_UPDATE", layoutMode: e, applicationId: v });
             }
         }, [v, eu]),
-        null == A || null == z || ((0, M.A)(t?.id) && null == Z) || null == $ || !0 === A.renderInFramePool)
+        null == f || null == z || ((0, M.A)(t?.id) && null == Z) || null == $ || !0 === f.renderInFramePool)
     )
         return null;
-    let ef = Array.from(A.userIds)
+    let eA = Array.from(f.userIds)
             .map((e) => y.default.getUser(e))
             .filter((e) => null != e),
-        eh = (0, x.A)(A, t);
+        eh = (0, x.A)(f, t);
     return (0, i.jsx)(C.Ay, {
         timeout: 2e3,
         children: (e) => {
@@ -119,7 +119,7 @@ function Y(e) {
                 className: s()(H.zr, {
                     [H.NW]: eu,
                     [W.a8]: eu,
-                    [j.N7]: r && !A.config?.useInteractivePIP,
+                    [j.N7]: r && !f.config?.useInteractivePIP,
                     [H.p0]: eu && !a,
                     [H.ST]: eu && a,
                     [H.R]: Q,
@@ -131,20 +131,20 @@ function Y(e) {
                         className: "theme-dark",
                         children: (function (e) {
                             let { onActive: n, onForceIdle: r, idle: s, isActivityInTextChannel: l, users: o } = e;
-                            return eu && null != A && (Z?.type === B.lp.ACTIVITY || l)
-                                ? A.config?.useInteractivePIP
+                            return eu && null != f && (Z?.type === B.lp.ACTIVITY || l)
+                                ? f.config?.useInteractivePIP
                                     ? (0, i.jsx)(w.tM, {
                                           onJumpToChannel: eE,
-                                          applicationId: A.applicationId,
+                                          applicationId: f.applicationId,
                                           channel: t,
                                           showControls: !s,
                                           onMouseDown: n,
                                           onMouseMove: n,
                                           onMouseLeave: r,
-                                          onToggleHeight: eA,
+                                          onToggleHeight: ef,
                                           isExpanded: a,
                                           hideExpandedButton: l,
-                                          embeddedActivity: A,
+                                          embeddedActivity: f,
                                       })
                                     : l
                                       ? (0, i.jsx)(w.Mp, {
@@ -156,9 +156,9 @@ function Y(e) {
                                                 (eE(), (0, L.gk)(k.Gd.PANEL));
                                             },
                                             channel: t,
-                                            applicationId: A.applicationId,
+                                            applicationId: f.applicationId,
                                             users: o,
-                                            embeddedActivity: A,
+                                            embeddedActivity: f,
                                         })
                                       : null == Z
                                         ? null
@@ -178,31 +178,31 @@ function Y(e) {
                                                       onMouseLeave: r,
                                                       onJumpToChannel: eE,
                                                       channel: t,
-                                                      applicationId: A.applicationId,
+                                                      applicationId: f.applicationId,
                                                       selectedParticipant: Z,
-                                                      embeddedActivity: A,
+                                                      embeddedActivity: f,
                                                   }),
                                               ],
                                           })
                                 : null;
-                        })({ onActive: l, onForceIdle: d, idle: r, isActivityInTextChannel: ec, users: ef }),
+                        })({ onActive: l, onForceIdle: d, idle: r, isActivityInTextChannel: ec, users: eA }),
                     }),
                     n || Y
                         ? (0, i.jsx)(o.y, { className: s()(H.pU, { [H.p0]: eu && !a, [H.ST]: eu && a }) })
                         : (0, i.jsx)(U.oI, {
                               allowPopups: (0, P.b)($),
                               referrerPolicy: "origin",
-                              url: A.url,
-                              contextSource: { type: p.f.ACTIVITY, applicationId: A.applicationId },
+                              url: f.url,
+                              contextSource: { type: p.f.ACTIVITY, applicationId: f.applicationId },
                               queryParams: eh,
                               className: s()(H.pU, {
                                   [H.p0]: eu && !a,
                                   [H.ST]: eu && a,
-                                  [H.v8]: eu && !A.config?.useInteractivePIP,
+                                  [H.v8]: eu && !f.config?.useInteractivePIP,
                               }),
                               shouldRefocus: !eu && X,
-                              onIframeMount: (e) => (0, G.hN)(A.applicationId, e),
-                              onIframeUnmount: (e) => (0, G.WO)(A.applicationId, e),
+                              onIframeMount: (e) => (0, G.hN)(f.applicationId, e),
+                              onIframeUnmount: (e) => (0, G.WO)(f.applicationId, e),
                           }),
                     !eu &&
                         null != t &&
@@ -220,8 +220,8 @@ n.d(
             let { channel: t, ...n } = e,
                 r = b.Ay.getCurrentEmbeddedActivity();
             (0, v.A)({ connectedEmbeddedActivity: r });
-            let { analyticsLocations: a } = (0, A.Ay)(E.A.ACTIVITY_PIP);
-            return (0, i.jsx)(A.f5, { value: a, children: (0, i.jsx)(Y, { channel: t, isLoading: null == r, ...n }) });
+            let { analyticsLocations: a } = (0, f.Ay)(E.A.ACTIVITY_PIP);
+            return (0, i.jsx)(f.f5, { value: a, children: (0, i.jsx)(Y, { channel: t, isLoading: null == r, ...n }) });
         },
     },
 );

@@ -10,8 +10,8 @@ var i = n(889137),
     u = n(870801),
     _ = n(149468),
     E = n(723176),
-    A = n(154049),
-    f = n(152685),
+    f = n(154049),
+    A = n(152685),
     h = n(354287);
 n(695870);
 var I = n(53677),
@@ -141,8 +141,8 @@ var ec = n(561844),
 n(853145);
 var e_ = n(9842),
     eE = n(208284),
-    eA = n(151282),
-    ef = n(859403),
+    ef = n(151282),
+    eA = n(859403),
     eh = n(898578),
     eI = n(677413),
     ep = n(7909),
@@ -499,8 +499,8 @@ let eK = {
                     isPreload: u,
                     skipLocalFetch: _,
                     truncate: E,
-                    forICYMI: A,
-                    avoidInitialScroll: f,
+                    forICYMI: f,
+                    avoidInitialScroll: A,
                     feature: h,
                     fetchKey: I,
                     nitroPrefetchKey: p,
@@ -583,10 +583,10 @@ let eK = {
                                     hasMoreAfter: _,
                                     limit: a,
                                     jump: l,
-                                    forICYMI: A,
+                                    forICYMI: f,
                                     isStale: !g || C.A.lastTimeConnectedChanged() >= T,
                                     truncate: E,
-                                    avoidInitialScroll: f,
+                                    avoidInitialScroll: A,
                                     requestStartTime: T,
                                 }),
                                 F.A.recordChannelFetchedNetwork(n, I ?? T, i, r, a, t));
@@ -607,7 +607,7 @@ let eK = {
                 d = E.A.database();
             if (null == d || null == s || null != n || null != i) return void em.A.addLocalMessages(e, -1);
             if (l.ready && !l.cached) return void em.A.addLocalMessages(e, -2);
-            let u = await (0, A.kk)(() => f.Ay.load(d, e, r));
+            let u = await (0, f.kk)(() => A.Ay.load(d, e, r));
             if (null == u) return void em.A.addLocalMessages(e, -3);
             if (
                 (eV.log(
@@ -635,7 +635,7 @@ let eK = {
             if (null == i || null == n) return;
             let r = c.A.getOrCreate(e);
             if (r.hasMoreAfter) return;
-            let a = await (0, A.kk)(() => f.Ay.load(i, e, t));
+            let a = await (0, f.kk)(() => A.Ay.load(i, e, t));
             if (null == a) return;
             r = c.A.getOrCreate(e);
             let s = r.last()?.id,
@@ -855,8 +855,8 @@ ${a}`),
             let l = t.content,
                 { invalidEmojis: d, validNonShortcutEmojis: c, tts: E = !1 } = t,
                 {
-                    activityAction: A,
-                    location: f,
+                    activityAction: f,
+                    location: A,
                     inviteAnalyticsMetadata: S,
                     stickerIds: C,
                     messageReference: O,
@@ -882,7 +882,7 @@ ${a}`),
                 eo = n.messageReference?.type === b.SH7.FORWARD;
             if (
                 "" === l &&
-                null == A &&
+                null == f &&
                 null == C &&
                 null == y &&
                 null == v &&
@@ -932,7 +932,7 @@ ${a}`),
                     message_reference: O,
                     allowed_mentions: R,
                     flags: z,
-                    analyticsLocation: f,
+                    analyticsLocation: A,
                 },
             };
             if (
@@ -941,25 +941,25 @@ ${a}`),
                     ((eN.message.create_thread = j.createThread),
                     (eN.message.title = j.threadName),
                     (eN.message.publish = j.publish ?? !1)),
-                null != A)
+                null != f)
             ) {
                 let e,
                     { enabled: t } = eE.A.getConfig({
                         guildId: Q?.guild_id ?? "",
                         location: "MessageActionCreators.sendMessage",
                     });
-                if (!(t && A.type === b.xL.STREAM_REQUEST) && A?.activity == null)
+                if (!(t && f.type === b.xL.STREAM_REQUEST) && f?.activity == null)
                     return Promise.reject(Error("Activity is required unless it is a non-game stream request."));
-                let n = A?.activity?.session_id;
+                let n = f?.activity?.session_id;
                 if (
                     null !=
                     (e =
-                        A.type === b.xL.JOIN_REQUEST || (A.type === b.xL.STREAM_REQUEST && null != n) || null != n
+                        f.type === b.xL.JOIN_REQUEST || (f.type === b.xL.STREAM_REQUEST && null != n) || null != n
                             ? n
                             : eT.default.getSessionId())
                 ) {
-                    let t = { type: A.type, session_id: e, target_user_id: A.targetUserId },
-                        { activity: n } = A;
+                    let t = { type: f.type, session_id: e, target_user_id: f.targetUserId },
+                        { activity: n } = f;
                     (n?.party != null && null != n.party.id && (t.party_id = n.party.id),
                         (eN.message.application_id = n?.application_id),
                         (eN.message.activity = t));
@@ -1028,11 +1028,11 @@ ${a}`),
                 }
             if (null != $)
                 try {
-                    let t = await (0, eA.pr)({ channelId: e, scheduledTimestamp: $, messageSendData: eN.message });
+                    let t = await (0, ef.pr)({ channelId: e, scheduledTimestamp: $, messageSendData: eN.message });
                     return (
                         null != i &&
                             o.h.dispatch({ type: "UPLOAD_COMPLETE", channelId: e, file: i._file, aborted: !1 }),
-                        (0, ef.c_)($),
+                        (0, eA.c_)($),
                         t
                     );
                 } catch (t) {
@@ -1045,7 +1045,7 @@ ${a}`),
                                 messageId: em,
                                 noSendFailed: !0,
                             }),
-                        !0 !== n.doNotNotifyOnError && (0, ef.vh)(t),
+                        !0 !== n.doNotNotifyOnError && (0, eA.vh)(t),
                         t
                     );
                 }
@@ -1057,13 +1057,13 @@ ${a}`),
                     u.Ay.enqueue(
                         eN,
                         (E) => {
-                            let A = Date.now() - s;
+                            let f = Date.now() - s;
                             if (E.ok) {
                                 var R, v, x, F, B, V, H;
                                 let a;
                                 (ee.donateSentMessage(l, e),
                                     e$.receiveMessage(e, E.body, !0, {
-                                        sendAnalytics: { duration: A, queueSize: d },
+                                        sendAnalytics: { duration: f, queueSize: d },
                                         poll: y,
                                     }));
                                 let s = eU.default.cast(e),
@@ -1208,12 +1208,12 @@ ${a}`),
                                         content: l,
                                         channelId: e,
                                         messageId: E.body.id,
-                                        location: f ?? "chat_input",
+                                        location: A ?? "chat_input",
                                         inviteAnalyticsMetadata: S,
                                     }),
                                     (R = l),
                                     (v = E.body.id),
-                                    (x = f ?? "chat_input"),
+                                    (x = A ?? "chat_input"),
                                     (F = !!n.isGiftLinkSentOnBehalfOfUser),
                                     (0, ev.e7)(R).forEach((t) => {
                                         let n = K.A.getChannel(e);
@@ -1231,7 +1231,7 @@ ${a}`),
                                     null != n.gifMetadata &&
                                         ((B = n.gifMetadata),
                                         (V = E.body.id),
-                                        (H = f ?? "chat_input"),
+                                        (H = A ?? "chat_input"),
                                         null != (a = K.A.getChannel(e)) &&
                                             L.default.track(b.HAw.MESSAGE_SENT_WITH_GIF, {
                                                 location: H,

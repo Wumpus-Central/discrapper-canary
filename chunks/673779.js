@@ -10,8 +10,8 @@ var i,
     u,
     _ = n(824120),
     E = n.n(_),
-    A = n(649852),
-    f = n.n(A),
+    f = n(649852),
+    A = n.n(f),
     h = n(656742),
     I = n.n(h),
     p = n(181370),
@@ -482,10 +482,10 @@ function e_(e) {
 function eE(e, t) {
     return e.length < t + 2 ? null : (e[t] << 8) | e[t + 1];
 }
-function eA(e) {
+function ef(e) {
     return "object" != typeof e || null == e || Array.isArray(e) ? null : e;
 }
-function ef(e) {
+function eA(e) {
     let t = eE(e, 0);
     return null == t ? null : { transitionId: t, message: e.slice(2) };
 }
@@ -1265,7 +1265,7 @@ class t_ extends N.A {
                             a.media_session_id && this.emit("media-session-id", a.media_session_id),
                             a.sdp ? this.emit("sdp", a.sdp) : a.mode && this.emit("encryption", a.mode, a.secret_key),
                             a.keyframe_interval && this.emit("keyframe-interval", a.keyframe_interval));
-                        let s = null == (n = eA(a)) ? null : e_(n.dave_protocol_version);
+                        let s = null == (n = ef(a)) ? null : e_(n.dave_protocol_version);
                         if (null == s) {
                             this.disconnectForInvalidDaveMessage(`op ${i} dave_protocol_version`);
                             break;
@@ -1314,7 +1314,7 @@ class t_ extends N.A {
                         break;
                     case 21: {
                         let e = (function (e) {
-                            let t = eA(e);
+                            let t = ef(e);
                             if (null == t) return null;
                             let n = e_(t.transition_id),
                                 i = e_(t.protocol_version);
@@ -1329,7 +1329,7 @@ class t_ extends N.A {
                     }
                     case 22: {
                         let e,
-                            t = null == (e = eA(a)) ? null : e_(e.transition_id);
+                            t = null == (e = ef(a)) ? null : e_(e.transition_id);
                         if (null == t) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1339,7 +1339,7 @@ class t_ extends N.A {
                     }
                     case 24: {
                         let e = (function (e) {
-                            let t = eA(e);
+                            let t = ef(e);
                             if (null == t) return null;
                             let { epoch: n } = t;
                             if ("number" != typeof n || !Number.isSafeInteger(n) || n < 0) return null;
@@ -1360,7 +1360,7 @@ class t_ extends N.A {
                         this.emit("mls-proposals", a);
                         break;
                     case 29: {
-                        let e = ef(a);
+                        let e = eA(a);
                         if (null == e) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1369,7 +1369,7 @@ class t_ extends N.A {
                         break;
                     }
                     case 30: {
-                        let e = ef(a);
+                        let e = eA(a);
                         if (null == e) {
                             this.disconnectForInvalidDaveMessage(`op ${i}`);
                             break;
@@ -1712,15 +1712,15 @@ class t_ extends N.A {
     }
 }
 var tE = n(4511),
-    tA = n(52133),
-    tf = n(676279),
+    tf = n(52133),
+    tA = n(676279),
     th = n(661191),
     tI = n(590087);
 let tp = { any: 100 },
     tm = { any: 0 },
     tg = 30 * tn.A.Millis.SECOND,
     tT = 120 * tn.A.Millis.SECOND,
-    tS = -1 !== (0, tf.EL)();
+    tS = -1 !== (0, tA.EL)();
 var tN = (((d = {}).UserSSRCUpdate = "user-ssrc-update"), (d.Update = "update"), d);
 function tC(e) {
     return (0, eq.HZ)() ? { ...tm } : { any: e };
@@ -1869,7 +1869,7 @@ class tO extends N.A {
                 (e.supportsSeamless && o) || (l = [u]),
                 s))
                     l.includes(t.ssrc) || delete e.framesReceived[t.ssrc];
-                (t.includes(r) || (void 0 !== e.remoteVideoSsrcs[r] && !(0, tA.A)(e.remoteVideoSsrcs[r], l))) &&
+                (t.includes(r) || (void 0 !== e.remoteVideoSsrcs[r] && !(0, tf.A)(e.remoteVideoSsrcs[r], l))) &&
                     ((e.remoteVideoSsrcs[r] = [...l]), e.emit("user-ssrc-update", r, e.audioSsrcs[r], l));
             }
             let s = tS ? r : i;
@@ -2544,8 +2544,8 @@ class tk extends N.A {
             {
                 bytes: _,
                 framesDropped: E,
-                networkFramesDropped: A,
-                framesCodecError: f,
+                networkFramesDropped: f,
+                framesCodecError: A,
                 framesCodecErrorNoOutput: h,
                 framesCodecErrorTimeout: I,
                 framesCodecErrorGeneric: p,
@@ -2592,7 +2592,7 @@ class tk extends N.A {
                   (u.receiver_pause_count = b),
                   (u.receiver_total_pauses_duration = v),
                   (u.total_decode_time_ms = U),
-                  (u.frames_dropped_network = A),
+                  (u.frames_dropped_network = f),
                   (0, eq.HZ)() || (u.frames_dropped_render = E)),
             {
                 ...u,
@@ -2602,7 +2602,7 @@ class tk extends N.A {
                 num_packets_lost: O,
                 num_packets: C,
                 num_frames: N,
-                num_frames_codec_error: f,
+                num_frames_codec_error: A,
                 num_frames_codec_error_no_output: h,
                 num_frames_codec_error_timeout: I,
                 num_frames_codec_error_generic: p,
@@ -2610,7 +2610,7 @@ class tk extends N.A {
                 num_frames_codec_error_parameter: g,
                 num_frames_codec_error_other: T,
                 time_to_first_frame_ms: e.timeToFirstFrame,
-                num_frames_dropped: E + A,
+                num_frames_dropped: E + f,
                 num_nacks: R,
                 num_plis: y,
                 qp_sum: L,
@@ -2670,19 +2670,19 @@ class tk extends N.A {
                             (r.framesEncoded > 0 || (r.frameRateInput ?? 0) > 0) &&
                             (E.timeToFirstFrame = Math.max(0, e - E.startTime)),
                         null != c && c >= 0 && this.videoEntropy.addSample(c));
-                    let A = n.find((e) => e.ssrc === _);
+                    let f = n.find((e) => e.ssrc === _);
                     var s,
                         l,
                         d = !0;
                     if (this.connection.context === C.x.STREAM) {
                         var u = this.connection.getRemoteVideoSinkWants(_);
                         ((null == u || 0 === u) &&
-                            A?.quality === o &&
+                            f?.quality === o &&
                             (u = this.connection.getRemoteVideoSinkWants("any")),
                             (d = (u ?? 0) > 0));
                     }
-                    let f = this.videoStopped.value || !d;
-                    if ((f !== E.isVideoStopped && E.setVideoStopped(f, tw.iF.SenderStopped), !f)) {
+                    let A = this.videoStopped.value || !d;
+                    if ((A !== E.isVideoStopped && E.setVideoStopped(A, tw.iF.SenderStopped), !A)) {
                         let n = tw.tH.parseOutboundStats(r, e);
                         (this.connection.context === C.x.STREAM &&
                             ((s = t.screenshare),
@@ -2719,9 +2719,9 @@ class tk extends N.A {
                                 (null == E.minHeight || r.minResolutionHeight < E.minHeight) &&
                                 (E.minHeight = r.minResolutionHeight),
                             E.encoderCodec !== tw.Wn.UNKNOWN && a.add(E.encoderCodec));
-                        let o = A?.maxBitrate;
+                        let o = f?.maxBitrate;
                         (E.appendTargetRates(
-                            A?.maxFrameRate,
+                            f?.maxFrameRate,
                             r.bitrateTarget ?? Math.min(i.availableOutgoingBitrate ?? 0, o ?? 0),
                             o,
                             i.availableOutgoingBitrate,
@@ -4681,7 +4681,7 @@ class nu extends N.A {
                           "output_device_time_from_connect_to_first_audio_ms",
                       ])
                     : void 0,
-            A = {
+            f = {
                 ...this._getAnalyticsProperties(),
                 hostname: this.hostname,
                 port: a?.port ?? this.port,
@@ -4750,17 +4750,17 @@ class nu extends N.A {
                 output_audio_route_type: eF.A.getCurrentRouteType(),
                 ...this._sfuFragmentStatsAtLoss,
             },
-            f = this._sfuBatteryAtLoss;
+            A = this._sfuBatteryAtLoss;
         Promise.all([
             (async () =>
-                (await (f ?? this._systemResources?.getBatteryLevelStats())) ?? { batteryUsageRounded: null })(),
+                (await (A ?? this._systemResources?.getBatteryLevelStats())) ?? { batteryUsageRounded: null })(),
             er.A.getKrispModel(),
             eC.Ay.getKrispEnableStats() ? eC.Ay.getMediaEngine().getNoiseCancellationStats() : Promise.resolve(null),
         ]).then((e) => {
             let [{ batteryUsageRounded: t }, n, i] = e;
             (this.logger.log(`[VOICE_DISCONNECT] krisp_nc_model: ${n ?? "null"}`),
                 e$.default.track(e4.HAw.VOICE_DISCONNECT, {
-                    ...A,
+                    ...f,
                     battery_usage: t,
                     krisp_nc_model: n,
                     duration_low_noise_detected_ms: i?.lowNoiseMs,
@@ -4930,7 +4930,7 @@ class nu extends N.A {
             this.configureMediaConnection(u));
         let _ = null != this.guildId ? eV.A.getGuild(this.guildId) : null,
             E = _?.premiumTier === e4.TVA.TIER_1,
-            A = eQ.Ay.canStreamQuality(eQ.Ay.StreamQuality.MID, eY.default.getCurrentUser());
+            f = eQ.Ay.canStreamQuality(eQ.Ay.StreamQuality.MID, eY.default.getCurrentUser());
         if (
             (u.setCalcMaxBitrateFunc((e) => {
                 let { height: t, framerate: n, videoCodec: i } = e,
@@ -4940,7 +4940,7 @@ class nu extends N.A {
                     let e = (0, F.A)("RTCConnection", eY.default.getCurrentUser(), this.guildId);
                     if (e?.maxBitrate != null) return e.maxBitrate;
                 }
-                if (E && !A && r && !a) {
+                if (E && !f && r && !a) {
                     let { bitrate: e } = J.getConfig({ location: "RTCConnection" });
                     return e;
                 }
@@ -6045,7 +6045,7 @@ class nu extends N.A {
                 body: `Error: ${t}! Please upload your logs in A/V settings and ask everyone in the call to do the same, and ping us in #av-e2ee in Core Tech!`,
             });
     }
-    _alertMLSFailureDebouced = f()(this._alertMLSFailure, 100);
+    _alertMLSFailureDebouced = A()(this._alertMLSFailure, 100);
     _handlWebTransportAck(e, t) {
         this.emit(e5.q.WebTransportAck, e, t);
     }

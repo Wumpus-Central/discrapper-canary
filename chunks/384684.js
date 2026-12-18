@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(98318),
     _ = n(652215);
 let E = new Set(),
-    A = new Map(),
     f = new Map(),
+    A = new Map(),
     h = new Map(),
     I = new Map(),
     p = null;
@@ -28,10 +28,10 @@ function m(e) {
             ((0, u.U)(t) && (i.add(t.id), (0, u.X)(t) && (r.add(t.id), d.has(t.id) && E.add(t.id))),
                 d.has(t.id) && (0, s._m)(t, _.xBc.ADMINISTRATOR) && I.set(e, !0));
     }
-    return (A.set(e, i), h.set(e, E), f.set(e, r), !0);
+    return (f.set(e, i), h.set(e, E), A.set(e, r), !0);
 }
 function g() {
-    (A.clear(), h.clear(), f.clear(), I.clear(), (p = null));
+    (f.clear(), h.clear(), A.clear(), I.clear(), (p = null));
 }
 function T(e) {
     let {
@@ -53,7 +53,7 @@ function T(e) {
 }
 function S(e) {
     let { guildId: t } = e;
-    return !!A.has(t) && m(t);
+    return !!f.has(t) && m(t);
 }
 class N extends i.Ay.Store {
     static displayName = "SubscriptionRoleStore";
@@ -68,13 +68,13 @@ class N extends i.Ay.Store {
         return ((p = t), t);
     }
     buildRoles(e) {
-        A.has(e) || m(e);
+        f.has(e) || m(e);
     }
     getSubscriptionRoles(e) {
-        return (this.buildRoles(e), A.get(e) ?? E);
+        return (this.buildRoles(e), f.get(e) ?? E);
     }
     getPurchasableSubscriptionRoles(e) {
-        return (this.buildRoles(e), f.get(e) ?? E);
+        return (this.buildRoles(e), A.get(e) ?? E);
     }
     getUserSubscriptionRoles(e) {
         return (this.buildRoles(e), h.get(e) ?? E);
@@ -102,7 +102,7 @@ let C = new N(r.h, {
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e,
             i = c.default.getCurrentUser();
-        return !!(n.id === i?.id && A.has(t)) && m(t);
+        return !!(n.id === i?.id && f.has(t)) && m(t);
     },
 });
 n.d(t, {}, { A: C });

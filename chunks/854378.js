@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(43990),
     _ = n(821609),
     E = n(571694),
-    A = n(184886),
-    f = n(235986),
+    f = n(184886),
+    A = n(235986),
     h = n(915089),
     I = n(682163),
     p = n(53505),
@@ -87,11 +87,11 @@ function b(e) {
             },
             CK: function (e) {
                 let { className: t } = e;
-                return (0, i.jsx)(f.A, {
-                    direction: f.A.Direction.VERTICAL,
-                    align: f.A.Align.CENTER,
+                return (0, i.jsx)(A.A, {
+                    direction: A.A.Direction.VERTICAL,
+                    align: A.A.Align.CENTER,
                     className: t,
-                    children: (0, i.jsx)(A.A, { className: S.$$ }),
+                    children: (0, i.jsx)(f.A, { className: S.$$ }),
                 });
             },
             F4: R,
@@ -130,8 +130,8 @@ function b(e) {
                                   d({ className: o, children: T.intl.format(T.t["LC+S+m"], { membersOnline: n }) }),
                               ],
                           })),
-                      (0, i.jsxs)(f.A, {
-                          justify: f.A.Justify.CENTER,
+                      (0, i.jsxs)(A.A, {
+                          justify: A.A.Justify.CENTER,
                           className: s,
                           children: [
                               t,
@@ -174,8 +174,8 @@ function b(e) {
                         onChange: u,
                         autoComplete: _,
                         autoFocus: E,
-                        maxLength: A,
-                        spellCheck: f,
+                        maxLength: f,
+                        spellCheck: A,
                         name: I,
                         description: p,
                         required: m,
@@ -194,8 +194,8 @@ function b(e) {
                         onChange: u,
                         autoComplete: _,
                         autoFocus: E,
-                        maxLength: A,
-                        spellCheck: f,
+                        maxLength: f,
+                        spellCheck: A,
                         id: S,
                         onFocus: g,
                         onBlur: T,

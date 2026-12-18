@@ -23,8 +23,8 @@ var i = n(350835),
     u = n(994500),
     _ = n(287809),
     E = n(129230),
-    A = n(486020),
-    f = n(851767);
+    f = n(486020),
+    A = n(851767);
 let h = (0, n(945810).mj)({
     kind: "user",
     name: "2026-04-user-profile-performance-analytics",
@@ -40,11 +40,11 @@ function T(e) {
         a = n ?? r,
         s = [];
     if ((i?.nick && s.push(p.d6.NICKNAME), a?.pronouns && s.push(p.d6.PRONOUNS), t?.avatar)) {
-        let e = (0, A.VI)(t?.avatar);
+        let e = (0, f.VI)(t?.avatar);
         s.push(e ? p.d6.ANIMATED_AVATAR : p.d6.AVATAR);
     }
     if (a?.banner) {
-        let e = (0, A.VI)(a?.banner);
+        let e = (0, f.VI)(a?.banner);
         s.push(e ? p.d6.ANIMATED_BANNER : p.d6.BANNER);
     }
     return (
@@ -103,8 +103,8 @@ function C(e) {
         related_user_id: t,
         relationship_type: u.A.getRelationshipType(t),
         related_since: u.A.getSince(t),
-        num_mutual_friends: f.A.getMutualFriendsCount(t),
-        num_mutual_guilds: f.A.getMutualGuilds(t)?.length,
+        num_mutual_friends: A.A.getMutualFriendsCount(t),
+        num_mutual_guilds: A.A.getMutualGuilds(t)?.length,
         communication_probability: n?.communicationProbability,
         communication_rank: n?.communicationRank,
     };
@@ -194,7 +194,7 @@ function L(e) {
         stream: c,
         entry: u,
         outbox: _,
-        voiceChannelId: A,
+        voiceChannelId: f,
     } = e;
     E.default.track(m.HAw.USER_PROFILE_ACTIVITY_ACTION, {
         ...(0, r.H$)(n),
@@ -224,7 +224,7 @@ function L(e) {
             let { author_id: t } = e;
             return t;
         }),
-        voice_channel_id: A,
+        voice_channel_id: f,
     });
 }
 function b(e) {

@@ -140,22 +140,22 @@ class E {
         return this._userProfile.legacyUsername;
     }
 }
-var A = n(851767),
-    f = n(917445);
+var f = n(851767),
+    A = n(917445);
 function h(e, t) {
-    return (0, r.bG)([a.default, A.A], () => (null == e ? null : m(e, t, [a.default, A.A])));
+    return (0, r.bG)([a.default, f.A], () => (null == e ? null : m(e, t, [a.default, f.A])));
 }
 function I(e, t) {
     return (
         i.useEffect(() => {
-            (0, f.A)(e, void 0, { guildId: t ?? void 0 });
+            (0, A.A)(e, void 0, { guildId: t ?? void 0 });
         }, [t, e]),
         h(e, t)
     );
 }
 let p = (0, s.L_)((e, t) => new E(e, t));
 function m(e, t) {
-    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.default, A.A];
+    let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.default, f.A];
     if (null === e) return null;
     let r = n.getUser(e),
         s = i.getUserProfile(e),

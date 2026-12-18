@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(439372),
     r = n(840251),
     a = n(688151);
@@ -33,4 +33,4 @@ class E extends i.A {
         s.trigger();
     }
 }
-let A = new E();
+let f = new E();

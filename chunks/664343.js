@@ -10,8 +10,8 @@ var i,
     u = n(621466),
     _ = n(844222),
     E = n(866323),
-    A = n(451988);
-let f = { tension: 2400, friction: 52 };
+    f = n(451988);
+let A = { tension: 2400, friction: 52 };
 var h = n(775602),
     I = n(750506),
     p = n(233680),
@@ -59,8 +59,8 @@ let N = (e) => {
                 tooltipStyle: u,
                 tooltipContentClassName: _,
                 spacing: E = 8,
-                animationStyle: A,
-                disableTooltipPointerEvents: f = !1,
+                animationStyle: f,
+                disableTooltipPointerEvents: A = !1,
                 allowOverflow: h = !1,
                 tooltipPointerClassName: m,
                 positionKeyStemOverride: g,
@@ -68,7 +68,7 @@ let N = (e) => {
             } = e,
             C = `${g ?? ("string" == typeof s ? s : "")}:${i}`;
         return (0, r.jsx)(I.nE, {
-            disablePointerEvents: f,
+            disablePointerEvents: A,
             targetRef: t,
             position: i,
             autoInvert: !0,
@@ -80,8 +80,8 @@ let N = (e) => {
                 let { position: t, nudge: E } = e;
                 return (0, r.jsxs)(d.animated.div, {
                     onClick: o,
-                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: f }, c),
-                    style: { ...A, ...u },
+                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: A }, c),
+                    style: { ...f, ...u },
                     "data-mtctest-ignore": N,
                     children: [
                         (0, r.jsx)("div", { className: l()(p.xQ, p.yH, m), style: S(t ?? i, n, E) }),
@@ -102,7 +102,7 @@ function y(e) {
         t,
         {
             keys: (e) => (e ? "tooltip" : "empty"),
-            config: f,
+            config: A,
             from: l.enabled ? O : C,
             enter: R,
             leave: l.enabled ? O : C,
@@ -128,7 +128,7 @@ class L extends a.Component {
     static getDerivedStateFromProps(e, t) {
         return t.shouldShowTooltip && null == e.text ? { shouldShowTooltip: !1 } : null;
     }
-    showTimeout = new A.Ep();
+    showTimeout = new f.Ep();
     domElementRef = a.createRef();
     hasDomElement = !1;
     siblingDomRef = a.createRef();
@@ -196,11 +196,11 @@ class L extends a.Component {
                 onAnimationRest: u,
                 allowOverflow: _,
                 clickableOnMobile: E,
-                hideOnClick: A,
-                tooltipPointerClassName: f,
+                hideOnClick: f,
+                tooltipPointerClassName: A,
                 dataMeticulousIgnore: h,
             } = this.props,
-            I = (c.Fr || c.v1) && !0 === E && A,
+            I = (c.Fr || c.v1) && !0 === E && f,
             p = this.shouldShowTooltip(this.props, this.state) && this.hasDomElement,
             m = null;
         return (
@@ -211,7 +211,7 @@ class L extends a.Component {
                 tooltipStyle: l,
                 tooltipClassName: s,
                 tooltipContentClassName: o,
-                tooltipPointerClassName: f,
+                tooltipPointerClassName: A,
                 align: t,
                 position: n,
                 color: i,

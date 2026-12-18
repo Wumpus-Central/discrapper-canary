@@ -9,9 +9,9 @@ var i = n(855986),
     u = n(808728),
     _ = n(652215);
 let E = {},
-    A = 0;
-function f() {
-    A += 1;
+    f = 0;
+function A() {
+    f += 1;
 }
 function h(e) {
     if (null == E[e]) return !1;
@@ -38,8 +38,8 @@ class g extends i.Ay.PersistedStore {
     static persistKey = "collapsedCategories";
     initialize(e) {
         (this.waitFor(d.A, c.A, u.A, l.A),
-            this.removeChangeListener(f),
-            this.addChangeListener(f),
+            this.removeChangeListener(A),
+            this.addChangeListener(A),
             (E = e ?? {}),
             this.syncWith([l.A], m));
     }
@@ -53,7 +53,7 @@ class g extends i.Ay.PersistedStore {
         return E;
     }
     get version() {
-        return A;
+        return f;
     }
 }
 let T = new g(a.h, {

@@ -1,13 +1,13 @@
-let i = !1;
+let l = !1;
 n.d(
     t,
     {},
     {
         O: function (e) {
-            i = e;
+            l = e;
         },
         W: function () {
-            return i;
+            return l;
         },
     },
 );

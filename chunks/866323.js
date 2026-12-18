@@ -14,8 +14,8 @@ n.d(
                 c = (0, s.Uj)(t),
                 u = c;
             "animate-always" !== n && ("respect-motion-settings" !== n || d) && (u = { ...c, ...l.W });
-            let [_, E, A] = (0, r.useTransition)(e, u, o);
-            return 4 == arguments.length ? [_, E, A] : _;
+            let [_, E, f] = (0, r.useTransition)(e, u, o);
+            return 4 == arguments.length ? [_, E, f] : _;
         },
     },
 );

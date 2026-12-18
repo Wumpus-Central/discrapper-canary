@@ -10,8 +10,8 @@ var i,
     u = n(596344),
     _ = n(495867),
     E = n(217366),
-    A = n(309010),
-    f = n(543465),
+    f = n(309010),
+    A = n(543465),
     h = n(645959),
     I = n(927813),
     p = n(661191),
@@ -71,7 +71,7 @@ function x() {
         (D = e),
         (P = _.A.getChannelId() ?? null),
         (function (e) {
-            let t = A.Ay.getChannelId();
+            let t = f.Ay.getChannelId();
             if (null != t && null != c.A.getChannel(t)) {
                 if (((b = t), !L.has(t))) {
                     let n = U(t),
@@ -88,7 +88,7 @@ function x() {
                 if (n >= 3) return;
                 if (L.has(i)) continue;
                 let t = c.A.getChannel(i);
-                if (null == t || !t.isPrivate() || f.Ay.isChannelMuted(null, i) || o.A.isMessageRequest(i)) continue;
+                if (null == t || !t.isPrivate() || A.Ay.isChannelMuted(null, i) || o.A.isMessageRequest(i)) continue;
                 let r = t.lastMessageId;
                 if (null == r) continue;
                 let a = p.default.extractTimestamp(r);
@@ -136,7 +136,7 @@ function j(e) {
 class W extends a.Ay.Store {
     static displayName = "Overlay-v3-Text-Chat-Store";
     initialize() {
-        (this.waitFor(C.A, N.A, S.A, d.A, c.A, u.A, o.A, _.A, h.A, E.Ay, A.Ay, f.Ay), x());
+        (this.waitFor(C.A, N.A, S.A, d.A, c.A, u.A, o.A, _.A, h.A, E.Ay, f.Ay, A.Ay), x());
     }
     isChannelTracked(e) {
         return L.has(e);

@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(834730),
     _ = n(778712),
     E = n(827343),
-    A = n(367513),
-    f = n(951001),
+    f = n(367513),
+    A = n(951001),
     h = n(398590),
     I = n(793574),
     p = n(149468),
@@ -111,9 +111,9 @@ class ec extends r.PureComponent {
         let t = e.getGuildId() ?? es.ME;
         ((0, U.oZ)(e.id),
             (0, U.KV)(e.id, "picture_in_picture") || (0, M.uh)(t, e.id),
-            f.A.channelListScrollTo(t, e.id));
+            A.A.channelListScrollTo(t, e.id));
         let n = this.activeStreamForSelectedParticipant;
-        null != n && A.A.selectParticipant(n.channelId, (0, y._z)(n));
+        null != n && f.A.selectParticipant(n.channelId, (0, y._z)(n));
     };
     handleStopStream = () => {
         let { participantOnScreen: e } = this.props;
@@ -310,8 +310,8 @@ n.d(
                 u = null == s || s.disabled,
                 _ = !u,
                 E = (0, d.bG)([W.Ay], () => !u && W.Ay.isVideoEnabled(), [u]),
-                A = (0, d.bG)([W.Ay], () => (0, L.A)(W.Ay)),
-                f = (0, d.bG)([j.default], () => j.default.getId()),
+                f = (0, d.bG)([W.Ay], () => (0, L.A)(W.Ay)),
+                A = (0, d.bG)([j.default], () => j.default.getId()),
                 h = (0, d.bG)([H.A], () => H.A.getCurrentUserActiveStream()),
                 I = null != a && "user" in a ? a.user.id : "",
                 p = (0, R.A)(a?.type === el.lp.STREAM ? c.x.STREAM : c.x.DEFAULT, I),
@@ -324,8 +324,8 @@ n.d(
                 participantOnScreen: a,
                 isVideoAvailable: _,
                 isVideoEnabled: E,
-                canGoLive: A,
-                currentUserId: f,
+                canGoLive: f,
+                currentUserId: A,
                 activeStreams: N,
                 activeSelfStream: h,
                 isMainWindowFocused: C,

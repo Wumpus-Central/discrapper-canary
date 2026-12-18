@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(189081),
     _ = n(674378),
     E = n(67480),
-    A = n(682901);
-let f = {},
+    f = n(682901);
+let A = {},
     h = {},
     I = {},
     p = {},
@@ -22,7 +22,7 @@ let f = {},
     N = new Set(),
     C = {};
 function O(e) {
-    ((f[e.id] = c.A.createFromServer(e)),
+    ((A[e.id] = c.A.createFromServer(e)),
         null == I[e.sku_id] && (I[e.sku_id] = new Set()),
         null == p[e.application_id] && (p[e.application_id] = new Set()),
         null != e.subscription_id &&
@@ -46,7 +46,7 @@ class b extends o.il {
         this.syncWith([u.A], () => !0);
     }
     get(e) {
-        return f[e];
+        return A[e];
     }
     getGiftable() {
         return r().values(h);
@@ -55,14 +55,14 @@ class b extends o.il {
         let t = p[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     getForSku(e) {
         let t = I[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     get fetchingAllEntitlements() {
@@ -90,7 +90,7 @@ class b extends o.il {
         let t = C[e];
         if (null == t) return null;
         let n = new Set();
-        for (let e of t) n.add(f[e]);
+        for (let e of t) n.add(A[e]);
         return n;
     }
     isEntitledToSku(e, t, n) {
@@ -98,7 +98,7 @@ class b extends o.il {
             r = I[t];
         if (null != r)
             for (let t of r) {
-                let n = f[t];
+                let n = A[t];
                 if (null != n && n.isValid(e, E.A, i)) return !0;
             }
         if (N.has(n)) return !1;
@@ -114,7 +114,7 @@ class b extends o.il {
             n = [],
             i = new Date();
         return (
-            this.getForApplication(A.tv)?.forEach((r) => {
+            this.getForApplication(f.tv)?.forEach((r) => {
                 let l = null != r.endsAt && r.endsAt < i,
                     o = r.sourceType === a.G.REVERSE_TRIAL && t;
                 r.type !== s.z.FRACTIONAL_REDEMPTION || (l && !e) || o || n.push(r);
@@ -129,7 +129,7 @@ class b extends o.il {
     getUnactivatedFractionalPremiumUnits() {
         let e = [];
         return (
-            this.getForApplication(A.tv)?.forEach((t) => {
+            this.getForApplication(f.tv)?.forEach((t) => {
                 l.I.ACTIVE_FRACTIONAL_PREMIUM_SKUS.has(t.skuId) && !t.consumed && e.push(t);
             }),
             e
@@ -160,7 +160,7 @@ let D = new b(d.h, {
     ENTITLEMENT_UPDATE: L,
     ENTITLEMENT_DELETE: function (e) {
         return (function (e) {
-            delete f[e.id];
+            delete A[e.id];
             let t = p[e.application_id];
             null != t && t.delete(e.id);
             let n = I[e.sku_id];
@@ -171,7 +171,7 @@ let D = new b(d.h, {
         })(e.entitlement);
     },
     LOGOUT: function () {
-        ((f = {}), (I = {}), (p = {}), (m = !1), (g = !1), (T = !1), (S = new Set()), (N = new Set()));
+        ((A = {}), (I = {}), (p = {}), (m = !1), (g = !1), (T = !1), (S = new Set()), (N = new Set()));
     },
     ENTITLEMENTS_FETCH_FOR_USER_START: function () {
         m = !0;

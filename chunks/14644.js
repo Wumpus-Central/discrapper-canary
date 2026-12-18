@@ -10,8 +10,8 @@ var i = n(439372),
     u = n(495867),
     _ = n(652215),
     E = n(765682);
-let A = null;
-function f() {
+let f = null;
+function A() {
     (r.A.requestPermission(E.iL.AUDIO).then((e) => {}),
         c.Ay.getMode() === _.TBI.PUSH_TO_TALK && r.A.requestPermission(E.iL.INPUT_MONITORING));
 }
@@ -22,19 +22,19 @@ class h extends i.A {
     };
     handleVoiceChannelSelect(e) {
         let { channelId: t } = e;
-        null == t && (A = null);
+        null == t && (f = null);
     }
     handleVoiceStateUpdates(e) {
         let { voiceStates: t } = e;
         t.forEach((e) => {
             var t;
             let { userId: n, channelId: i } = e;
-            if (null != i && o.default.getId() === n && null != u.A.getRTCConnectionId() && A !== i) {
+            if (null != i && o.default.getId() === n && null != u.A.getRTCConnectionId() && f !== i) {
                 if (!d.A.getChannel(i)?.isListenModeCapable() || a.Ay.isSpeaker(n, i)) {
-                    ((A = i), f());
+                    ((f = i), A());
                     return;
                 }
-                ((t = new l.A(e)), (0, s.eY)(t) === s.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK && ((A = i), f()));
+                ((t = new l.A(e)), (0, s.eY)(t) === s.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK && ((f = i), A()));
             }
         });
     }

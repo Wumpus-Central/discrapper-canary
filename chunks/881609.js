@@ -13,7 +13,7 @@ n.d(
     {},
     {
         j: function (e, t, n, s) {
-            let { decisionData: E, metadataSealed: A, trafficMetadataSealed: f } = s,
+            let { decisionData: E, metadataSealed: f, trafficMetadataSealed: A } = s,
                 h = {
                     ...E,
                     ad_content_id: e,
@@ -65,8 +65,8 @@ n.d(
                             billing_session_id: (0, d.xn)(n, t) ? s : ((0, a.Vc)()?.uuid ?? null),
                             ...h,
                             status_code: i.status_code,
-                            metadata_sealed: A,
-                            traffic_metadata_sealed: f,
+                            metadata_sealed: f,
+                            traffic_metadata_sealed: A,
                             action: "DISMISS",
                             api_error_code: E,
                             error_type: null != E ? "api" : "http" === c ? "http" : "network",

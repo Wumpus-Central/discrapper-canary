@@ -14,11 +14,11 @@ function o(e) {
             onCloseCallback: u,
             variant: _ = "critical",
             children: E,
-            ...A
+            ...f
         } = e,
-        { i18n: f } = (0, a.G9)(),
-        h = f.CANCEL,
-        I = f.INLINE_NOTICE_GENERIC_ERROR,
+        { i18n: A } = (0, a.G9)(),
+        h = A.CANCEL,
+        I = A.INLINE_NOTICE_GENERIC_ERROR,
         [p, m] = r.useState(!1),
         g = r.useRef(u);
     (r.useLayoutEffect(() => {
@@ -40,7 +40,7 @@ function o(e) {
                 text: n ?? h,
                 variant: "secondary",
                 onClick: () => {
-                    (c?.(), A.onClose());
+                    (c?.(), f.onClose());
                 },
             },
             {
@@ -50,7 +50,7 @@ function o(e) {
                     if (!p) {
                         (S(void 0), m(!0));
                         try {
-                            (await d?.(N), A.onClose());
+                            (await d?.(N), f.onClose());
                         } catch {
                             (m(!1), S((e) => e ?? I));
                         }
@@ -63,7 +63,7 @@ function o(e) {
         actionBarInput: null != o ? (0, i.jsx)(l.e, { ...o }) : void 0,
         role: "alertdialog",
         notice: null != T ? { message: T, type: "critical", role: "alert" } : void 0,
-        ...A,
+        ...f,
         children: E,
     });
 }

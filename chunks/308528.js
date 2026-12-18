@@ -9,8 +9,8 @@ var i = n(517846),
     u = n(250953),
     _ = n(669700),
     E = n(700241),
-    A = n(976860),
-    f = n(378570),
+    f = n(976860),
+    A = n(378570),
     h = n(95701),
     I = n(734057),
     p = n(217366),
@@ -89,7 +89,7 @@ let O = {
             : (n &&
                   (t?.(),
                   null != (0, u.Y)()
-                      ? (0, f.iN)(a.id, { navigationReplace: i })
+                      ? (0, A.iN)(a.id, { navigationReplace: i })
                       : S.default.selectPrivateChannel(a.id)),
               a);
     },
@@ -120,7 +120,7 @@ let O = {
             n = (0, h.UE)(e);
         return (
             s.h.dispatch({ type: "CHANNEL_CREATE", channel: n }),
-            null != (0, u.Y)() ? (0, f.iN)(n.id, { navigationReplace: t }) : S.default.selectPrivateChannel(n.id),
+            null != (0, u.Y)() ? (0, A.iN)(n.id, { navigationReplace: t }) : S.default.selectPrivateChannel(n.id),
             n
         );
     },
@@ -139,7 +139,7 @@ let O = {
                 channel: { id: e, guild_id: void 0, parent_id: void 0 },
                 silent: n,
             }),
-            t && !__OVERLAY__ && (0, A.pX)(N.BVt.FRIENDS),
+            t && !__OVERLAY__ && (0, f.pX)(N.BVt.FRIENDS),
             r.Bo.del({ url: N.Rsh.CHANNEL(e), query: { silent: n }, oldFormErrors: !0, rejectWithError: (0, r.fT)() })
                 .then(() => {
                     a.O.announce(C.intl.string(i ? C.t["Gdj/qt"] : C.t.nRbucl));

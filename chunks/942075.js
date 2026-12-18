@@ -64,9 +64,9 @@ n.d(
                     guildId: a,
                     roleSubscriptionData: s,
                 } = e,
-                { guild: u, totalMonthsSubscribed: _, showWithDuration: E, isRenewal: A } = c(a, s);
+                { guild: u, totalMonthsSubscribed: _, showWithDuration: E, isRenewal: f } = c(a, s);
             return (
-                (t = E ? (A ? o.t.OQ0OUy : o.t["+N9bxq"]) : A ? o.t.OxP1NC : o.t["6Z1E+7"]),
+                (t = E ? (f ? o.t.OQ0OUy : o.t["+N9bxq"]) : f ? o.t.OxP1NC : o.t["6Z1E+7"]),
                 o.intl.formatToParts(t, {
                     guildName: u?.name,
                     tierName: s?.tier_name,

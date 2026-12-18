@@ -1,6 +1,6 @@
 n.d(t, { A: () => R });
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     r = n(503698),
     a = n.n(r),
     s = n(404144),
@@ -33,21 +33,21 @@ function v(e, t) {
     return t >= n ? n - t : 0;
 }
 var _ = n(636107),
-    T = n(146587),
-    b = n(243189);
-let y = i.memo(function (e) {
+    b = n(146587),
+    T = n(243189);
+let y = l.memo(function (e) {
     let t,
         { source: n, masterSec: r, isPlaying: s, playbackRate: o, isGridView: c, onMediaElement: d, children: x } = e,
-        y = i.useRef(null),
-        [I, S] = i.useState(!1),
+        y = l.useRef(null),
+        [I, S] = l.useState(!1),
         N = E(n, r),
         j = r - n.startSec,
         R = r < n.startSec,
         O = Math.ceil(v(n, r)),
         M = (0, p.rB)(O),
-        P = n.owner?.name ?? n.label ?? T.intl.string(_.default["6XuC8e"]),
+        P = n.owner?.name ?? n.label ?? b.intl.string(_.default["6XuC8e"]),
         { ref: k, width: L, height: D } = (0, u.Ay)();
-    (i.useEffect(() => {
+    (l.useEffect(() => {
         let e = y.current;
         if (null != e) {
             if (!N) return void e.pause();
@@ -58,26 +58,26 @@ let y = i.memo(function (e) {
             ((e.playbackRate = o), s ? e.play().catch(() => {}) : e.pause());
         }
     }, [N, j, s, o, I]),
-        i.useEffect(() => (d?.(n.id, y.current), () => d?.(n.id, null)), [d, n.id]));
+        l.useEffect(() => (d?.(n.id, y.current), () => d?.(n.id, null)), [d, n.id]));
     let w = c && !N && 0 !== O;
     return (
         c && N
-            ? (t = T.intl.formatToPlainString(_.default.zc1itm, { name: P }))
-            : c && (t = T.intl.formatToPlainString(R ? _.default.dUPcpR : _.default.q8TlkE, { name: P, time: M })),
-        (0, l.jsxs)("div", {
-            className: b.Vs,
+            ? (t = b.intl.formatToPlainString(_.default.zc1itm, { name: P }))
+            : c && (t = b.intl.formatToPlainString(R ? _.default.dUPcpR : _.default.q8TlkE, { name: P, time: M })),
+        (0, i.jsxs)("div", {
+            className: T.Vs,
             role: c ? "group" : void 0,
             "aria-label": t,
             "data-testid": "discord-web-multi-video-player-grid-tile",
             children: [
-                (0, l.jsxs)("div", {
+                (0, i.jsxs)("div", {
                     ref: k,
-                    className: a()(b.iH, { [b.om]: c }),
+                    className: a()(T.iH, { [T.om]: c }),
                     children: [
                         x ??
-                            (0, l.jsx)(m.A, {
+                            (0, i.jsx)(m.A, {
                                 ref: y,
-                                className: a()(b.cr, { [b.qb]: w }),
+                                className: a()(T.cr, { [T.qb]: w }),
                                 poster: (0, f.s)(n.poster, n, L, D),
                                 preload: "auto",
                                 playsInline: !0,
@@ -91,9 +91,9 @@ let y = i.memo(function (e) {
                             }),
                         c &&
                             null != n.owner &&
-                            (0, l.jsx)("div", {
-                                className: b.cL,
-                                children: (0, l.jsx)(g.eu, {
+                            (0, i.jsx)("div", {
+                                className: T.cL,
+                                children: (0, i.jsx)(g.eu, {
                                     src: n.owner.avatarUrl,
                                     size: (L ?? 0) > 300 ? h._3.SIZE_32 : h._3.SIZE_20,
                                     "aria-hidden": !0,
@@ -102,12 +102,12 @@ let y = i.memo(function (e) {
                     ],
                 }),
                 w &&
-                    (0, l.jsxs)("div", {
-                        className: b.rm,
+                    (0, i.jsxs)("div", {
+                        className: T.rm,
                         "aria-hidden": !0,
                         children: [
-                            (0, l.jsx)(A.HourglassIcon, { size: "xs", color: "currentColor" }),
-                            (0, l.jsx)(C.E, { variant: "body-xs/medium", color: "none", children: M }),
+                            (0, i.jsx)(A.HourglassIcon, { size: "xs", color: "currentColor" }),
+                            (0, i.jsx)(C.E, { variant: "body-xs/medium", color: "none", children: M }),
                         ],
                     }),
             ],
@@ -116,54 +116,54 @@ let y = i.memo(function (e) {
 });
 var I = n(683063),
     S = n(599507);
-let N = i.memo(function (e) {
-    let { source: t, label: n, isActive: i, isOriginal: r, currentMasterTimeSec: s, onSelect: o } = e,
-        d = t.owner?.name ?? n ?? T.intl.string(_.default["6XuC8e"]),
+let N = l.memo(function (e) {
+    let { source: t, label: n, isActive: l, isOriginal: r, currentMasterTimeSec: s, onSelect: o } = e,
+        d = t.owner?.name ?? n ?? b.intl.string(_.default["6XuC8e"]),
         m = E(t, s),
-        { ref: C, width: x, height: b } = (0, u.Ay)(m, i, r);
-    if (!m && !i && !r) {
+        { ref: C, width: x, height: T } = (0, u.Ay)(m, l, r);
+    if (!m && !l && !r) {
         let e = (0, p.rB)(v(t, s));
-        return (0, l.jsx)(I.u, {
-            asset: (0, l.jsx)(A.HourglassIcon, { size: "xs" }),
+        return (0, i.jsx)(I.u, {
+            asset: (0, i.jsx)(A.HourglassIcon, { size: "xs" }),
             assetSize: 16,
             body: e,
             position: "left",
             ariaHidden: !0,
-            children: (0, l.jsx)("div", {
+            children: (0, i.jsx)("div", {
                 className: S.RG,
-                "aria-label": T.intl.formatToPlainString(_.default.JFaxs2, { name: d, time: e }),
+                "aria-label": b.intl.formatToPlainString(_.default.JFaxs2, { name: d, time: e }),
                 "data-testid": "discord-web-multi-video-player-pov-out-of-range",
-                children: (0, l.jsx)(g.eu, { src: t.owner?.avatarUrl, size: h._3.SIZE_32, "aria-hidden": !0 }),
+                children: (0, i.jsx)(g.eu, { src: t.owner?.avatarUrl, size: h._3.SIZE_32, "aria-hidden": !0 }),
             }),
         });
     }
-    return (0, l.jsxs)(c.D, {
-        className: a()(S.uF, { [S._]: i }),
-        "aria-label": i
-            ? T.intl.formatToPlainString(_.default["RSMzC/"], { name: d })
-            : T.intl.formatToPlainString(_.default["4AH1Vb"], { name: d }),
-        "aria-current": i,
+    return (0, i.jsxs)(c.D, {
+        className: a()(S.uF, { [S._]: l }),
+        "aria-label": l
+            ? b.intl.formatToPlainString(_.default["RSMzC/"], { name: d })
+            : b.intl.formatToPlainString(_.default["4AH1Vb"], { name: d }),
+        "aria-current": l,
         onClick: function (e) {
             (e.stopPropagation(), o(t));
         },
         "data-testid": "discord-web-multi-video-player-pov",
         children: [
-            (0, l.jsx)("div", {
-                className: a()(S.U8, { [S.ED]: i }),
+            (0, i.jsx)("div", {
+                className: a()(S.U8, { [S.ED]: l }),
                 children:
                     null != t.poster &&
-                    (0, l.jsx)("img", {
+                    (0, i.jsx)("img", {
                         ref: C,
                         className: S.a1,
-                        src: (0, f.s)(t.poster, t, x, b),
+                        src: (0, f.s)(t.poster, t, x, T),
                         alt: "",
                         "aria-hidden": !0,
                     }),
             }),
             null != t.owner &&
-                (0, l.jsx)("div", {
+                (0, i.jsx)("div", {
                     className: S.UH,
-                    children: (0, l.jsx)(g.eu, { src: t.owner.avatarUrl, size: h._3.SIZE_16, "aria-hidden": !0 }),
+                    children: (0, i.jsx)(g.eu, { src: t.owner.avatarUrl, size: h._3.SIZE_16, "aria-hidden": !0 }),
                 }),
         ],
     });
@@ -181,7 +181,7 @@ function R(e) {
             onEnded: A,
             onLoadedMetadata: C,
             onError: v,
-            onPlay: b,
+            onPlay: T,
             onPause: I,
             children: S,
             original: R,
@@ -191,19 +191,19 @@ function R(e) {
             suppressSourceSelection: k = !1,
             ...L
         } = e,
-        D = i.useRef(null),
+        D = l.useRef(null),
         { ref: w, width: U, height: G } = (0, u.Ay)(),
-        F = i.useCallback(
+        F = l.useCallback(
             (e) => {
                 ((D.current = e), (w.current = e));
             },
             [w],
         ),
-        [B, V] = i.useState(R.durationSec ?? 0),
-        [H, W] = i.useState(R.id),
-        [z, K] = i.useState(0),
-        [Y, q] = i.useState(!1),
-        [Q, $] = i.useState(1),
+        [B, V] = l.useState(R.durationSec ?? 0),
+        [H, W] = l.useState(R.id),
+        [z, K] = l.useState(0),
+        [Y, q] = l.useState(!1),
+        [Q, $] = l.useState(1),
         {
             freezeCanvasRef: X,
             freezeObjectFit: Z,
@@ -211,98 +211,98 @@ function R(e) {
             captureFreezeFrame: ee,
             releaseFreezeFrame: et,
         } = (function (e) {
-            let [t, n] = i.useState("hidden"),
-                [l, r] = i.useState("contain"),
-                a = i.useRef(null),
-                s = i.useCallback(() => {
+            let [t, n] = l.useState("hidden"),
+                [i, r] = l.useState("contain"),
+                a = l.useRef(null),
+                s = l.useCallback(() => {
                     let t = e.current,
-                        l = a.current;
-                    if (null == t || null == l || 0 === t.videoWidth) return;
-                    let i = l.getContext("2d");
-                    if (null != i) {
-                        ((l.width = t.videoWidth), (l.height = t.videoHeight));
+                        i = a.current;
+                    if (null == t || null == i || 0 === t.videoWidth) return;
+                    let l = i.getContext("2d");
+                    if (null != l) {
+                        ((i.width = t.videoWidth), (i.height = t.videoHeight));
                         try {
-                            i.drawImage(t, 0, 0);
+                            l.drawImage(t, 0, 0);
                         } catch {
                             return;
                         }
                         (r(window.getComputedStyle(t).objectFit), n("holding"));
                     }
                 }, [e]),
-                o = i.useCallback(() => {
+                o = l.useCallback(() => {
                     n((e) => ("holding" === e ? "releasing" : e));
                 }, []);
             return (
-                i.useEffect(() => {
+                l.useEffect(() => {
                     if ("releasing" !== t) return;
-                    let l = e.current,
-                        i = !1;
+                    let i = e.current,
+                        l = !1;
                     function r() {
-                        i || ((i = !0), n("hidden"));
+                        l || ((l = !0), n("hidden"));
                     }
-                    let a = setTimeout(r, 1500 * (null != l));
-                    if (null == l)
+                    let a = setTimeout(r, 1500 * (null != i));
+                    if (null == i)
                         return () => {
-                            ((i = !0), clearTimeout(a));
+                            ((l = !0), clearTimeout(a));
                         };
-                    if ("function" == typeof l.requestVideoFrameCallback) {
-                        let e = l.requestVideoFrameCallback(r);
+                    if ("function" == typeof i.requestVideoFrameCallback) {
+                        let e = i.requestVideoFrameCallback(r);
                         return () => {
-                            ((i = !0), clearTimeout(a), l.cancelVideoFrameCallback(e));
+                            ((l = !0), clearTimeout(a), i.cancelVideoFrameCallback(e));
                         };
                     }
                     return (
-                        l.addEventListener("seeked", r),
+                        i.addEventListener("seeked", r),
                         () => {
-                            ((i = !0), clearTimeout(a), l.removeEventListener("seeked", r));
+                            ((l = !0), clearTimeout(a), i.removeEventListener("seeked", r));
                         }
                     );
                 }, [t, e]),
                 {
                     freezeCanvasRef: a,
-                    freezeObjectFit: l,
+                    freezeObjectFit: i,
                     isFreezeFrameHidden: "hidden" === t,
                     captureFreezeFrame: s,
                     releaseFreezeFrame: o,
                 }
             );
         })(D),
-        en = i.useMemo(() => [{ ...R, startSec: 0, durationSec: B }, ...O], [R, O, B]),
-        el = en.find((e) => e.id === H) ?? en[0],
+        en = l.useMemo(() => [{ ...R, startSec: 0, durationSec: B }, ...O], [R, O, B]),
+        ei = en.find((e) => e.id === H) ?? en[0],
         {
-            registerFollowerElement: ei,
+            registerFollowerElement: el,
             isGateRaised: er,
             raiseSyncGate: ea,
             clearSyncGate: es,
             handleDriverPlay: eo,
             handleDriverPause: eu,
         } = (function (e) {
-            let { elementRef: t, sources: n, activeSourceId: l, isGridView: r } = e,
-                [a, s] = i.useState(null),
-                o = i.useRef(null),
-                u = i.useRef(new Map()),
-                c = i.useRef(!1),
-                d = i.useCallback((e, t) => {
+            let { elementRef: t, sources: n, activeSourceId: i, isGridView: r } = e,
+                [a, s] = l.useState(null),
+                o = l.useRef(null),
+                u = l.useRef(new Map()),
+                c = l.useRef(!1),
+                d = l.useCallback((e, t) => {
                     null == t ? u.current.delete(e) : u.current.set(e, t);
                 }, []),
-                m = i.useCallback((e) => (e.id === l ? t.current : (u.current.get(e.id) ?? null)), [l, t]),
-                f = i.useRef({ sources: n, isGridView: r, getSourceElement: m });
-            i.useLayoutEffect(() => {
+                m = l.useCallback((e) => (e.id === i ? t.current : (u.current.get(e.id) ?? null)), [i, t]),
+                f = l.useRef({ sources: n, isGridView: r, getSourceElement: m });
+            l.useLayoutEffect(() => {
                 f.current = { sources: n, isGridView: r, getSourceElement: m };
             });
-            let p = i.useCallback(() => null != o.current, []),
-                g = i.useCallback(
+            let p = l.useCallback(() => null != o.current, []),
+                g = l.useCallback(
                     function (e) {
                         let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : f.current.isGridView,
-                            l = t.current;
-                        if (null == l || l.paused || !n) return;
-                        let { sources: i, getSourceElement: r } = f.current;
-                        i.every((t) => x(r(t), t, e)) ||
-                            ((c.current = !0), (o.current = e), l.pause(), l.dispatchEvent(new Event("waiting")), s(e));
+                            i = t.current;
+                        if (null == i || i.paused || !n) return;
+                        let { sources: l, getSourceElement: r } = f.current;
+                        l.every((t) => x(r(t), t, e)) ||
+                            ((c.current = !0), (o.current = e), i.pause(), i.dispatchEvent(new Event("waiting")), s(e));
                     },
                     [t],
                 ),
-                h = i.useCallback(
+                h = l.useCallback(
                     (e) => {
                         ((o.current = null), s(null));
                         let n = t.current;
@@ -316,7 +316,7 @@ function R(e) {
                     },
                     [t],
                 ),
-                A = i.useCallback(
+                A = l.useCallback(
                     (e) => {
                         if (c.current) {
                             c.current = !1;
@@ -326,7 +326,7 @@ function R(e) {
                     },
                     [g],
                 ),
-                C = i.useCallback(() => {
+                C = l.useCallback(() => {
                     if (c.current) {
                         c.current = !1;
                         return;
@@ -334,13 +334,13 @@ function R(e) {
                     null != o.current && h(!1);
                 }, [h]);
             return (
-                i.useEffect(() => {
+                l.useEffect(() => {
                     if (null == a) return;
                     let e = n.map(m).filter((e) => null != e);
                     function t() {
                         n.every((e) => x(m(e), e, a)) && h(!0);
                     }
-                    let l = setTimeout(() => h(!0), 2500);
+                    let i = setTimeout(() => h(!0), 2500);
                     return (
                         e.forEach((e) => {
                             (e.addEventListener("canplay", t),
@@ -349,7 +349,7 @@ function R(e) {
                         }),
                         t(),
                         () => {
-                            (clearTimeout(l),
+                            (clearTimeout(i),
                                 e.forEach((e) => {
                                     (e.removeEventListener("canplay", t),
                                         e.removeEventListener("canplaythrough", t),
@@ -367,13 +367,13 @@ function R(e) {
                     handleDriverPause: C,
                 }
             );
-        })({ elementRef: D, sources: en, activeSourceId: el.id, isGridView: M }),
-        ec = i.useRef(null),
-        ed = i.useRef(null),
-        em = i.useRef(R.id),
-        ef = i.useRef(!1),
-        ep = i.useRef(null),
-        eg = i.useRef(null);
+        })({ elementRef: D, sources: en, activeSourceId: ei.id, isGridView: M }),
+        ec = l.useRef(null),
+        ed = l.useRef(null),
+        em = l.useRef(R.id),
+        ef = l.useRef(!1),
+        ep = l.useRef(null),
+        eg = l.useRef(null);
     function eh() {
         null != eg.current &&
             (clearTimeout(eg.current), (eg.current = null), D.current?.dispatchEvent(new Event("canplay")));
@@ -399,45 +399,45 @@ function R(e) {
                     }, 5e3))));
             return;
         }
-        let l = o()(t, 0, ex.current.masterDurationSec),
-            i = D.current;
+        let i = o()(t, 0, ex.current.masterDurationSec),
+            l = D.current;
         if (n.id === ex.current.activeSource.id) {
-            ((ed.current = null), null != i && (i.currentTime = l - n.startSec));
+            ((ed.current = null), null != l && (l.currentTime = i - n.startSec));
             return;
         }
         (ee(),
             (ec.current = {
-                localSeekSec: o()(l - n.startSec, 0, n.durationSec),
-                resumePlayback: null != i && !i.paused,
-                playbackRate: i?.playbackRate ?? 1,
+                localSeekSec: o()(i - n.startSec, 0, n.durationSec),
+                resumePlayback: null != l && !l.paused,
+                playbackRate: l?.playbackRate ?? 1,
             }),
-            (ed.current = l),
+            (ed.current = i),
             (ex.current = { ...ex.current, activeSource: n }),
             W(n.id),
-            K(l));
+            K(i));
     }
     function eE(e) {
         eC(R.id, e);
     }
-    let ex = i.useRef({
-        activeSource: el,
+    let ex = l.useRef({
+        activeSource: ei,
         masterDurationSec: B,
         isScrubbing: g,
         revertToOriginal: eE,
         applyDeferredSwitch: eA,
     });
-    i.useLayoutEffect(() => {
+    l.useLayoutEffect(() => {
         ex.current = {
             ...ex.current,
-            activeSource: el,
+            activeSource: ei,
             masterDurationSec: B,
             isScrubbing: g,
             revertToOriginal: eE,
             applyDeferredSwitch: eA,
         };
     });
-    let ev = i.useRef(null);
-    (i.useLayoutEffect(
+    let ev = l.useRef(null);
+    (l.useLayoutEffect(
         () => (
             (ev.current ??= (function (e) {
                 let t = null;
@@ -448,9 +448,9 @@ function R(e) {
                 return new Proxy(
                     {},
                     {
-                        get(t, l) {
-                            let i = n();
-                            switch (l) {
+                        get(t, i) {
+                            let l = n();
+                            switch (i) {
                                 case "domNode":
                                     return e.getElement();
                                 case "currentTime":
@@ -460,7 +460,7 @@ function R(e) {
                                 case "buffered":
                                     var r, a;
                                     return (
-                                        (r = i?.buffered),
+                                        (r = l?.buffered),
                                         (a = e.getActiveStartSec()),
                                         {
                                             length: r?.length ?? 0,
@@ -469,18 +469,18 @@ function R(e) {
                                         }
                                     );
                             }
-                            if (null == i) return;
-                            let s = Reflect.get(i, l);
-                            return "function" == typeof s ? s.bind(i) : s;
+                            if (null == l) return;
+                            let s = Reflect.get(l, i);
+                            return "function" == typeof s ? s.bind(l) : s;
                         },
-                        set(t, l, i) {
-                            if ("currentTime" === l) return (e.seekTo(i), !0);
+                        set(t, i, l) {
+                            if ("currentTime" === i) return (e.seekTo(l), !0);
                             let r = n();
-                            return (null != r && Reflect.set(r, l, i), !0);
+                            return (null != r && Reflect.set(r, i, l), !0);
                         },
                         has(e, t) {
-                            let l = n();
-                            return null != l && Reflect.has(l, t);
+                            let i = n();
+                            return null != i && Reflect.has(i, t);
                         },
                     },
                 );
@@ -513,59 +513,59 @@ function R(e) {
         ),
         [t, ea],
     ),
-        i.useEffect(
+        l.useEffect(
             () => () => {
                 null != eg.current && clearTimeout(eg.current);
             },
             [],
         ));
-    let e_ = i.useRef(H);
-    function eT(e) {
-        e.id !== el.id && eC(e.id, z);
-    }
+    let e_ = l.useRef(H);
     function eb(e) {
+        e.id !== ei.id && eC(e.id, z);
+    }
+    function eT(e) {
         er() || L.onCanPlay?.(e);
     }
-    (i.useEffect(() => {
+    (l.useEffect(() => {
         e_.current !== H && ((e_.current = H), D.current?.load());
     }, [H]),
-        i.useEffect(() => {
+        l.useEffect(() => {
             if (g) return;
             let e = ed.current;
             null == e || null != ec.current || E(ex.current.activeSource, e) || ex.current.revertToOriginal(e);
         }, [g]));
-    let ey = !E(el, z);
-    return (0, l.jsxs)(l.Fragment, {
+    let ey = !E(ei, z);
+    return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, l.jsxs)(c.D, {
+            (0, i.jsxs)(c.D, {
                 onClick: L.onClick ?? void 0,
                 className: a()(j.dw, { [j.x2]: M }),
                 children: [
-                    (0, l.jsxs)(y, {
-                        source: el,
+                    (0, i.jsxs)(y, {
+                        source: ei,
                         masterSec: z,
                         isPlaying: Y,
                         playbackRate: Q,
                         isGridView: M,
                         children: [
-                            (0, l.jsxs)(m.A, {
+                            (0, i.jsxs)(m.A, {
                                 ...L,
                                 ref: F,
                                 className: a()(s, { [j._b]: ey, [j.l3]: M }),
-                                poster: (0, f.s)(el.poster ?? r, el, U, G),
-                                onCanPlay: eb,
-                                onCanPlayThrough: eb,
+                                poster: (0, f.s)(ei.poster ?? r, ei, U, G),
+                                onCanPlay: eT,
+                                onCanPlayThrough: eT,
                                 onTimeUpdate: function (e) {
                                     let t = D.current;
                                     if (null != t && null == ec.current && null == ed.current) {
                                         $(t.playbackRate);
-                                        let e = Math.max(0, el.startSec + t.currentTime);
-                                        (K(e), el.id !== R.id && e >= el.startSec + el.durationSec - 0.12 && eE(e));
+                                        let e = Math.max(0, ei.startSec + t.currentTime);
+                                        (K(e), ei.id !== R.id && e >= ei.startSec + ei.durationSec - 0.12 && eE(e));
                                     }
                                     h?.(e);
                                 },
                                 onEnded: function (e) {
-                                    el.id !== R.id ? eE(el.startSec + el.durationSec) : A?.(e);
+                                    ei.id !== R.id ? eE(ei.startSec + ei.durationSec) : A?.(e);
                                 },
                                 onLoadedMetadata: function (e) {
                                     let t = D.current,
@@ -592,17 +592,17 @@ function R(e) {
                                     ((ed.current = null), et());
                                 },
                                 onError: function (e) {
-                                    el.id !== R.id ? eE(el.startSec + (D.current?.currentTime ?? 0)) : v?.(e);
+                                    ei.id !== R.id ? eE(ei.startSec + (D.current?.currentTime ?? 0)) : v?.(e);
                                 },
                                 onPlay: function (e) {
-                                    (q(!0), eo(z), b?.(e));
+                                    (q(!0), eo(z), T?.(e));
                                 },
                                 onPause: function (e) {
                                     (q(!1), eu(), I?.(e));
                                 },
-                                children: [S, (0, l.jsx)("source", { onError: p, src: el.url })],
+                                children: [S, (0, i.jsx)("source", { onError: p, src: ei.url })],
                             }),
-                            (0, l.jsx)("canvas", {
+                            (0, i.jsx)("canvas", {
                                 ref: X,
                                 className: j.bQ,
                                 style: { objectFit: Z },
@@ -613,7 +613,7 @@ function R(e) {
                     }),
                     M &&
                         O.map((e) =>
-                            (0, l.jsx)(
+                            (0, i.jsx)(
                                 y,
                                 {
                                     source: e,
@@ -621,7 +621,7 @@ function R(e) {
                                     isPlaying: Y,
                                     playbackRate: Q,
                                     isGridView: !0,
-                                    onMediaElement: ei,
+                                    onMediaElement: el,
                                 },
                                 e.id,
                             ),
@@ -630,29 +630,29 @@ function R(e) {
             }),
             en.length > 1 &&
                 !k &&
-                (0, l.jsxs)("div", {
+                (0, i.jsxs)("div", {
                     className: j.c2,
                     "data-testid": "discord-web-multi-video-player-povs",
                     children: [
                         !M &&
                             en.map((e) =>
-                                (0, l.jsx)(
+                                (0, i.jsx)(
                                     N,
                                     {
                                         source: e,
                                         label:
-                                            e.id === R.id ? (e.label ?? T.intl.string(_.default["9tdsDk"])) : e.label,
-                                        isActive: e.id === el.id,
+                                            e.id === R.id ? (e.label ?? b.intl.string(_.default["9tdsDk"])) : e.label,
+                                        isActive: e.id === ei.id,
                                         isOriginal: e.id === R.id,
                                         currentMasterTimeSec: z,
-                                        onSelect: eT,
+                                        onSelect: eb,
                                     },
                                     e.id,
                                 ),
                             ),
-                        (0, l.jsx)(c.D, {
+                        (0, i.jsx)(c.D, {
                             className: j.LI,
-                            "aria-label": T.intl.string(_.default.lykjkX),
+                            "aria-label": b.intl.string(_.default.lykjkX),
                             "aria-pressed": !1,
                             onClick: function (e) {
                                 if ((e.stopPropagation(), M)) {
@@ -661,10 +661,10 @@ function R(e) {
                                     eC(null != e && E(e, z) ? e.id : R.id, z);
                                     return;
                                 }
-                                ((em.current = el.id), P(!0), ea(z, !0), eC(R.id, z));
+                                ((em.current = ei.id), P(!0), ea(z, !0), eC(R.id, z));
                             },
                             "data-testid": "discord-web-multi-video-player-grid-toggle",
-                            children: (0, l.jsx)(d.GridSquareIcon, { size: "xs", color: "currentColor" }),
+                            children: (0, i.jsx)(d.GridSquareIcon, { size: "xs", color: "currentColor" }),
                         }),
                     ],
                 }),

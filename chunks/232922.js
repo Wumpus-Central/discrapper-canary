@@ -42,7 +42,7 @@ n.d(
         A: async function (e, t) {
             let { maxAttempts: n, isRetryable: d, retryAfterMs: c, onRetry: u, beforeRetry: _, signal: E } = t;
             if (!(n >= 1)) throw Error(`retryAsync maxAttempts must be at least 1, got ${n}`);
-            let A = (function (e) {
+            let f = (function (e) {
                 if (null != e.delayMs) return e.delayMs;
                 let t = new i.A(e.min, e.max, e.jitter);
                 return () => t.fail();
@@ -54,9 +54,9 @@ n.d(
                 } catch (I) {
                     let e = null == d || l(E, () => d(I, t));
                     if ((a(E), !e || t >= n)) throw I;
-                    let i = l(E, () => A(t)),
-                        f = l(E, () => c?.(I)),
-                        h = null != f && Number.isFinite(f) && f > i ? f : i;
+                    let i = l(E, () => f(t)),
+                        A = l(E, () => c?.(I)),
+                        h = null != A && Number.isFinite(A) && A > i ? A : i;
                     (l(E, () => u?.(I, { attempt: t, delayMs: h })),
                         await (function (e, t) {
                             return new Promise(

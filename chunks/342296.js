@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(589022),
     _ = n(518477),
     E = n(818348);
-let A = (0, s.FT)(s._3.SIZE_80),
-    f = { onMouseDown: E.tE, onClick: E.tE, onKeyDown: E.tE, "aria-controls": void 0, "aria-expanded": !1 },
+let f = (0, s.FT)(s._3.SIZE_80),
+    A = { onMouseDown: E.tE, onClick: E.tE, onKeyDown: E.tE, "aria-controls": void 0, "aria-expanded": !1 },
     h = { isShown: !1, position: void 0 };
 function I(e) {
     let {
@@ -20,7 +20,7 @@ function I(e) {
             guildId: s,
             channelId: d,
             messageId: E,
-            roleId: f,
+            roleId: A,
             disableUserProfileLink: h,
             newAnalyticsLocations: I,
             appContext: p,
@@ -40,7 +40,7 @@ function I(e) {
             () =>
                 null != g
                     ? g()
-                    : (0, c.A)(n.id, m ?? n.getAvatarURL(s, A), {
+                    : (0, c.A)(n.id, m ?? n.getAvatarURL(s, f), {
                           type: "popout",
                           withMutualGuilds: n.id !== a.id,
                           withMutualFriends: !n.bot && n.id !== a.id,
@@ -59,7 +59,7 @@ function I(e) {
                           currentUser: a,
                           guildId: s,
                           channelId: d,
-                          roleId: f,
+                          roleId: A,
                           messageId: E,
                           disableUserProfileLink: h,
                           newAnalyticsLocations: I,
@@ -69,7 +69,7 @@ function I(e) {
                               (e.closePopout(), C?.());
                           },
                       }),
-            [n, a, T, s, d, f, E, h, I, p, C],
+            [n, a, T, s, d, A, E, h, I, p, C],
         );
     return (0, i.jsx)(l.Y, {
         popoutKey: _.KM,
@@ -88,6 +88,6 @@ let p = r.memo(function (e) {
     let { children: t, userId: n, user: r, ...s } = e,
         l = (0, a.bG)([d.default], () => d.default.getCurrentUser()),
         o = (0, a.bG)([d.default], () => r ?? d.default.getUser(n));
-    return null == o || null == l ? t(f, h) : (0, i.jsx)(I, { ...s, user: o, currentUser: l, children: t });
+    return null == o || null == l ? t(A, h) : (0, i.jsx)(I, { ...s, user: o, currentUser: l, children: t });
 });
-n.d(t, {}, { A: p, S: A });
+n.d(t, {}, { A: p, S: f });

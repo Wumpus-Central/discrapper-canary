@@ -10,8 +10,8 @@ var i = n(115560),
     u = n(244055),
     _ = n(977556),
     E = n(495867),
-    A = n(531685),
-    f = n(129230),
+    f = n(531685),
+    A = n(129230),
     h = n(927813),
     I = n(973522),
     p = n(253400);
@@ -160,8 +160,8 @@ var L = n(863160),
 let D = new l.A("RunningGameHeartbeatManager"),
     v = 5 * h.A.Millis.MINUTE;
 function P() {
-    let e = A.A.isFocused(),
-        t = A.A.isVisible();
+    let e = f.A.isFocused(),
+        t = f.A.isVisible();
     return e ? "focused" : t ? "visible" : "hidden";
 }
 class M extends s.A {
@@ -258,9 +258,9 @@ class M extends s.A {
             l = performance.now(),
             _ = t ? 0 : Math.round(l - e.lastHeartbeatTime);
         e.lastHeartbeatTime = l;
-        let { gameId: A, gameName: h } = (0, I.wH)(s),
+        let { gameId: f, gameName: h } = (0, I.wH)(s),
             p = {
-                game_id: A,
+                game_id: f,
                 game_name: h,
                 game_distributor: s.distributor,
                 game_distributor_game_id: s.sku,
@@ -287,7 +287,7 @@ class M extends s.A {
         return m
             .getSnapshot(s.pid)
             .then((e) => {
-                f.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
+                A.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                     ...p,
                     ...S,
                     ...(a ?? {}),
@@ -298,7 +298,7 @@ class M extends s.A {
             })
             .catch((e) => {
                 (t || e instanceof r.Fh || D.warn(`Failed to get performance snapshot for game ${s.id}`, e.message),
-                    f.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
+                    A.default.track(b.HAw.RUNNING_GAME_HEARTBEAT, {
                         ...p,
                         ...S,
                         ...(a ?? {}),

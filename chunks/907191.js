@@ -1,4 +1,4 @@
-n.d(t, { k: () => A });
+n.d(t, { k: () => f });
 var i = n(582128),
     r = n(855986),
     a = n(183636),
@@ -34,22 +34,22 @@ function E(e, t, n, i, r) {
         !d.A.isFetchingAdToDeliverByPlacement(t) && d.A.canRefreshAd(t) && n(t, i);
     }
 }
-function A(e, t) {
+function f(e, t) {
     let { fetch: n, callerSource: l, refetchOnFocus: o } = t,
         { enabled: u } = c.useConfig(
             { location: e === s.p9.QUEST_HOME_BANNER_DESKTOP ? _.rE.QUEST_HOME_HERO : _.rE.QUESTS_BAR },
             { autoTrackExposure: null != e && null == o },
         ),
-        A = o ?? u,
-        f = a.A.useState(),
-        h = A ? f : null,
+        f = o ?? u,
+        A = a.A.useState(),
+        h = f ? A : null,
         I = (0, r.bG)([d.A], () => (null == e ? null : d.A.getAdDecisionsForPlacement(e)), [e]);
     (0, i.useEffect)(() => {
         if (null == e || null == I) return;
-        E(I, e, n, `${l}-open`, A);
+        E(I, e, n, `${l}-open`, f);
         let t = setInterval(() => {
-            E(d.A.getAdDecisionsForPlacement(e), e, n, `${l}-interval`, A);
+            E(d.A.getAdDecisionsForPlacement(e), e, n, `${l}-interval`, f);
         }, 3e4);
         return () => clearInterval(t);
-    }, [I, e, n, l, h, A]);
+    }, [I, e, n, l, h, f]);
 }

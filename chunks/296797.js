@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(454908),
     _ = n(760751),
     E = n(189081),
-    A = n(927813),
-    f = n(403362),
+    f = n(927813),
+    A = n(403362),
     h = n(723702),
     I = n(953384),
     p = n(787763),
@@ -49,7 +49,7 @@ class T extends o.A {
         let t = e.games
             .flatMap((e) => (null != e.processGame ? [e, (0, g.Un)(e)] : [e]))
             .map((e) => e.id ?? _.A.findGame(e)?.id)
-            .filter(f.Vq);
+            .filter(A.Vq);
         0 !== t.length && u.I.fetchMany(...t.map((e) => [e]));
     }
     prefetchSdkApplications() {
@@ -70,12 +70,12 @@ class T extends o.A {
                 () => {
                     (s.A.getDetectableGames(), s.A.getDetectableBlocklist());
                 },
-                _.A.detectableGamesTtl + Math.random() * A.A.Millis.HOUR,
+                _.A.detectableGamesTtl + Math.random() * f.A.Millis.HOUR,
             )),
             s.A.getDetectableNonGames(),
             (this.nonGameIntervalId = setInterval(
                 s.A.getDetectableNonGames,
-                I.A.ttl + Math.random() * A.A.Millis.HOUR,
+                I.A.ttl + Math.random() * f.A.Millis.HOUR,
             )));
     }
     _terminate() {

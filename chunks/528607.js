@@ -68,11 +68,11 @@ function E(e) {
             })({ channelId: t, blockedUserIds: e, ignoredUserIds: r });
     }
 }
-function A(e) {
+function f(e) {
     let { state: t } = e;
 }
 (n(227724), n(100544));
-class f extends i.A {
-    actions = { CHANNEL_SELECT: E, APP_STATE_UPDATE: A };
+class A extends i.A {
+    actions = { CHANNEL_SELECT: E, APP_STATE_UPDATE: f };
 }
-let h = new f();
+let h = new A();

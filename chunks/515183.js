@@ -31,11 +31,11 @@ let _ = {
                 : i.aI.FULLSCREEN,
     },
     E = new Set(["762434991303950386", "1402418239342120960", "1124351860376096858"]);
-function A(e) {
+function f(e) {
     let t = s.A.findGame(e)?.id;
     return null != t && E.has(t);
 }
-let f = new Set([i.aI.UNKNOWN, i.aI.FULLSCREEN]);
+let A = new Set([i.aI.UNKNOWN, i.aI.FULLSCREEN]);
 n.d(
     t,
     {},
@@ -71,7 +71,7 @@ n.d(
                 case i.aI.UNKNOWN:
                     var r;
                     let a;
-                    return f.has(
+                    return A.has(
                         0 ===
                             (a = Object.keys((r = e.fullscreenHistory))
                                 .map(Number)
@@ -109,7 +109,7 @@ n.d(
         ph: u,
         qJ: function (e) {
             let t = a.Ay.getGameOrTransformedSubgameForPID(e);
-            return null != t && null != t.name && A(t);
+            return null != t && null != t.name && f(t);
         },
         wR: function (e) {
             switch (e) {
@@ -127,6 +127,6 @@ n.d(
                     return "Unknown";
             }
         },
-        zi: A,
+        zi: f,
     },
 );

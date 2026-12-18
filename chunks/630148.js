@@ -10,9 +10,9 @@ var i = n(451988),
     u = n(397438),
     _ = n(531685),
     E = n(188321),
-    A = n(25202);
+    f = n(25202);
 n(974477);
-var f = n(392164),
+var A = n(392164),
     h = n(823894),
     I = n(355097);
 let p = {
@@ -50,8 +50,8 @@ function P(e) {
     N !== e && ((N = e), l.A?.window?.setFrameRate?.(null, e));
 }
 function M(e) {
-    let t = c.A.isWindowFullyInitialized(f.f) ? (c.A.getWindow(f.f) ?? null) : null;
-    (t !== O && ((O = t), (C = 0)), null != t && C !== e && ((C = e), l.A?.window?.setFrameRate?.(f.f, e)));
+    let t = c.A.isWindowFullyInitialized(A.f) ? (c.A.getWindow(A.f) ?? null) : null;
+    (t !== O && ((O = t), (C = 0)), null != t && C !== e && ((C = e), l.A?.window?.setFrameRate?.(A.f, e)));
 }
 function U() {
     let e;
@@ -62,8 +62,8 @@ function U() {
               document.documentElement.addEventListener("mouseleave", D),
               L(document.documentElement.matches(":hover")))
             : (v(), L(!1))),
-        P((0, A.A)()),
-        M((0, A.j)()));
+        P((0, f.A)()),
+        M((0, f.j)()));
     let t = E.A.isThrottling,
         n = {},
         i = [];

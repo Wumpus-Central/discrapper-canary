@@ -12,7 +12,7 @@ function E(e) {
     ((a = t), (o = n));
 }
 _();
-class A extends c.Ay.Store {
+class f extends c.Ay.Store {
     static displayName = "BountyStore";
     get isFetchingQuestHomeBounties() {
         return i;
@@ -38,7 +38,7 @@ class A extends c.Ay.Store {
         return o.get(e) ?? null;
     }
 }
-let f = new A(u.h, {
+let A = new f(u.h, {
     LOGOUT: function () {
         _();
     },
@@ -102,4 +102,4 @@ let f = new A(u.h, {
         ((a = new Set()), (o = new Map()));
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

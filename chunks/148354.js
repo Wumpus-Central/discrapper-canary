@@ -10,10 +10,10 @@ var i = n(855986),
 let u = {},
     _ = {},
     E = new Set();
-function A() {
+function f() {
     ((u = {}), (_ = {}));
 }
-function f(e) {
+function A(e) {
     let { relationship: t } = e,
         n = s.A.getVoiceStateForUser(t.id);
     return null != n && null != n.channelId && h(n.channelId, t.id);
@@ -26,14 +26,14 @@ function h(e, t) {
         E = a.A.isBlocked(t);
     (E && !s.has(t) ? (s.add(t), (r = !0), (i = !0)) : E || (i = s.delete(t)),
         0 === s.size && i ? delete u[e] : i && (u[e] = s));
-    let A = !1,
-        f = new Set(_[e]),
+    let f = !1,
+        A = new Set(_[e]),
         h = a.A.isIgnored(t);
     return (
-        h && !f.has(t) ? (f.add(t), (r = !0), (A = !0)) : h || (A = f.delete(t)),
-        0 === f.size && A ? delete _[e] : A && (_[e] = f),
+        h && !A.has(t) ? (A.add(t), (r = !0), (f = !0)) : h || (f = A.delete(t)),
+        0 === A.size && f ? delete _[e] : f && (_[e] = A),
         r && (e !== (n = o.A.getChannelId()) || (null != l.A.getChannel(e) && ((0, d.a0)(t) || (0, c.k)(n, t)))),
-        i || A
+        i || f
     );
 }
 class I extends i.Ay.Store {
@@ -48,10 +48,10 @@ class I extends i.Ay.Store {
     }
 }
 let p = new I(r.h, {
-    CONNECTION_OPEN: A,
-    LOGOUT: A,
+    CONNECTION_OPEN: f,
+    LOGOUT: f,
     OVERLAY_INITIALIZE: function () {
-        A();
+        f();
         let e = s.A.getAllVoiceStates(),
             t = !1;
         for (let n of Object.values(e))
@@ -71,7 +71,7 @@ let p = new I(r.h, {
             n
         );
     },
-    RELATIONSHIP_ADD: f,
-    RELATIONSHIP_REMOVE: f,
-    RELATIONSHIP_UPDATE: f,
+    RELATIONSHIP_ADD: A,
+    RELATIONSHIP_REMOVE: A,
+    RELATIONSHIP_UPDATE: A,
 });

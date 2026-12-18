@@ -12,13 +12,13 @@ function h() {
     let e = c;
     return ((c = null), e ?? void 0);
 }
-function m(e) {
+function p(e) {
     let t = d;
     if (((d = null), null == t)) return null;
-    let n = null == p(e) ? void 0 : h();
+    let n = null == m(e) ? void 0 : h();
     return null == n ? t : { ...t, chrome: n };
 }
-function p(e) {
+function m(e) {
     if (!e.classList.contains(l.Gt) || null == e.closest(o)) return;
     let t = getComputedStyle(e);
     return { borderColor: t.borderTopColor, borderRadius: t.borderTopLeftRadius, boxShadow: t.boxShadow };
@@ -27,7 +27,7 @@ function g(e) {
     let t = { width: e.offsetWidth, height: e.offsetHeight };
     if (0 === t.width || 0 === t.height) return;
     d = t;
-    let n = p(e);
+    let n = m(e);
     (null != n && (c = n),
         null != f && cancelAnimationFrame(f),
         (f = requestAnimationFrame(() => {
@@ -35,7 +35,7 @@ function g(e) {
         })));
 }
 function w(e, t) {
-    let n = p(e);
+    let n = m(e);
     null != n &&
         (t.borderColor !== n.borderColor || t.borderRadius !== n.borderRadius || t.boxShadow !== n.boxShadow) &&
         e.animate([{ ...t, offset: 0 }], { id: u, duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
@@ -71,7 +71,7 @@ function x(e, t, n) {
         },
         h = i.map(v);
     for (let e of o.flatMap((e) => e.getAnimations())) e instanceof CSSAnimation && e.cancel();
-    let m = {
+    let p = {
         id: u,
         duration: b(s.getPropertyValue("--custom-conjure-canvas-frame-content-in")),
         delay: f.duration,
@@ -79,7 +79,7 @@ function x(e, t, n) {
     };
     if (
         (i.forEach((e, t) => {
-            e.animate([{ opacity: 0, offset: 0 }], m);
+            e.animate([{ opacity: 0, offset: 0 }], p);
             let { width: n, height: i } = h[t];
             if (!Number.isFinite(n) || !Number.isFinite(i)) return;
             let r = { minWidth: `${n}px`, maxWidth: `${n}px`, minHeight: `${i}px`, maxHeight: `${i}px` };
@@ -89,11 +89,11 @@ function x(e, t, n) {
     )
         return void e.animate([{ ...c, offset: 0 }], f);
     e.setAttribute(a, "");
-    let p = e.animate([c, { width: `${d.width}px`, height: `${d.height}px` }], f);
+    let m = e.animate([c, { width: `${d.width}px`, height: `${d.height}px` }], f);
     function g() {
         e.getAnimations().some((e) => e.id === u) || e.removeAttribute(a);
     }
-    (p.addEventListener("finish", g), p.addEventListener("cancel", g));
+    (m.addEventListener("finish", g), m.addEventListener("cancel", g));
 }
 n.d(
     t,
@@ -103,7 +103,7 @@ n.d(
             i.useLayoutEffect(() => {
                 let t = e.current;
                 if (null == t) return;
-                let n = m(t);
+                let n = p(t);
                 return (null != n && x(t, n, !t.matches(s)), () => g(t));
             }, [e]);
         },
@@ -116,13 +116,13 @@ n.d(
                 return (
                     null == n || r.Ay.useReducedMotion || w(t, n),
                     () => {
-                        null != p(t) && g(t);
+                        null != m(t) && g(t);
                     }
                 );
             }, [e]);
         },
-        Tr: m,
-        eh: p,
+        Tr: p,
+        eh: m,
         jp: g,
     },
 );

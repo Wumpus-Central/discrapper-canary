@@ -9,8 +9,8 @@ var i = n(435558),
 let u = {},
     _ = 0,
     E = 0,
-    A = !1,
     f = !1,
+    A = !1,
     h = "never",
     I = !0,
     p = 0,
@@ -43,8 +43,8 @@ function g() {
         S = e?.pruneInactiveThreadsDays ?? 0,
         N = e?.pruneAllFavoritedThreads === !0 ? "all" : d.l0;
     return (
-        !(A === t && f === c && h === g && I === T && p === S && m === N && (0, i.isEqual)(u, n)) &&
-        ((A = t), (f = c), (h = g), (I = T), (p = S), (m = N), (u = n), (_ = r), (E = s), !0)
+        !(f === t && A === c && h === g && I === T && p === S && m === N && (0, i.isEqual)(u, n)) &&
+        ((f = t), (A = c), (h = g), (I = T), (p = S), (m = N), (u = n), (_ = r), (E = s), !0)
     );
 }
 class T extends r.Ay.Store {
@@ -56,16 +56,16 @@ class T extends r.Ay.Store {
         return u;
     }
     get favoriteGuildMuted() {
-        return A;
-    }
-    get favoriteGuildEnabled() {
         return f;
     }
+    get favoriteGuildEnabled() {
+        return A;
+    }
     get autoAddThreadsMode() {
-        return f ? h : "never";
+        return A ? h : "never";
     }
     get pruneInactiveThreads() {
-        return I && f;
+        return I && A;
     }
     get pruneInactiveThreadsDays() {
         return p;

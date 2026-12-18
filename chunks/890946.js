@@ -29,8 +29,8 @@ let c = new d(r.h, {
 var u = n(246338),
     _ = n(713125),
     E = n(473529),
-    A = n(313627),
-    f = n(648787),
+    f = n(313627),
+    A = n(648787),
     h = n(871123),
     I = n(734057),
     p = n(808728),
@@ -40,7 +40,7 @@ n(645959);
 var T = n(652215);
 let S = l.VV.CONJURE;
 function N(e) {
-    let t = (0, f.Qp)(e)?.navigation.getEntryRoute();
+    let t = (0, A.Qp)(e)?.navigation.getEntryRoute();
     if (null != t) return t;
     if (e === T.GAA) return [null, null];
     let n = g.Ay.getChannelId(e),
@@ -48,7 +48,7 @@ function N(e) {
     if ((n === l.VV.GUILD_ONBOARDING && !_.Ay.shouldShowOnboarding(e)) || (n === l.VV.GUILD_HOME && !(0, E.K)(e)))
         return [i, null];
     if (n === l.VV.GUILD_SPACE)
-        return (0, A.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [n, null] : [i, null];
+        return (0, f.tT)(m.A.getGuild(e), "getChannelIdForGuildTransition") ? [n, null] : [i, null];
     if (n === l.VV.GAME_SHOP && (0, h.Ye)(e)) return [n, null];
     if (n === l.VV.CONJURE || n === l.VV.CONJURE_PROJECT) {
         var r;
@@ -59,5 +59,5 @@ function N(e) {
         return null != a ? [l.VV.CONJURE_PROJECT, a] : [S, null];
     }
     let a = I.A.getChannel(n);
-    return null == a || ((0, f.s8)(e) && (0, f.Qp)(e)?.channels.containsChannel(a) !== !0) ? [i, null] : [n, null];
+    return null == a || ((0, A.s8)(e) && (0, A.Qp)(e)?.channels.containsChannel(a) !== !0) ? [i, null] : [n, null];
 }

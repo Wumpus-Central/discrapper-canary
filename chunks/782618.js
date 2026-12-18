@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(866665),
     _ = n(194261),
     E = n(782134),
-    A = n(890856),
-    f = n(834730),
+    f = n(890856),
+    A = n(834730),
     h = n(565645),
     I = n(253932),
     p = n(287809),
@@ -29,8 +29,8 @@ function y(e) {
             inNitroLockedSection: a,
             setIsChildTooltipShowing: l,
             previewSound: o,
-            analyticsLocations: A,
-            channel: f,
+            analyticsLocations: f,
+            channel: A,
         } = e,
         { emojiId: h, emojiName: I } = t,
         { text: p, icon: m } = (function (e) {
@@ -58,7 +58,7 @@ function y(e) {
         C = (0, i.jsx)("div", {
             onMouseEnter: g,
             onMouseLeave: S,
-            children: (0, i.jsx)(N.PI, { sound: t, previewSound: o, analyticsLocations: A, channel: f }),
+            children: (0, i.jsx)(N.PI, { sound: t, previewSound: o, analyticsLocations: f, channel: A }),
         }),
         y = (0, i.jsx)("div", {
             onMouseEnter: null != m ? g : void 0,
@@ -157,7 +157,7 @@ n.d(
                     position: "top",
                     shouldShow: !H,
                     delay: 500,
-                    children: (0, i.jsxs)(A.s, {
+                    children: (0, i.jsxs)(f.s, {
                         buttonProps: F,
                         "aria-label": O.intl.formatToPlainString(O.t.tuMUJ2, { emojiName: D, soundName: v }),
                         className: s()(R.aG, R.CS, { [R.he]: w, [R.wT]: c, [R.fx]: !c }, d),
@@ -169,7 +169,7 @@ n.d(
                                 ref: G,
                                 children: [
                                     B && (0, i.jsx)(h.A, { emojiId: b, emojiName: D, className: R.Zg }),
-                                    (0, i.jsx)(f.E, {
+                                    (0, i.jsx)(A.E, {
                                         variant: "body-xs/medium",
                                         color: c ? "text-default" : "text-muted",
                                         className: s()(R.TW, { [R.hn]: B }),

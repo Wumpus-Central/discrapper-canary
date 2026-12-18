@@ -42,7 +42,7 @@ function E(e) {
         t
     );
 }
-function A(e) {
+function f(e) {
     return (t) => {
         try {
             return e(t);
@@ -51,9 +51,9 @@ function A(e) {
         }
     };
 }
-function f(e) {
+function A(e) {
     return {
-        highlightToSpans: A((t) => {
+        highlightToSpans: f((t) => {
             let n = e.createSession();
             try {
                 n.setText(
@@ -68,7 +68,7 @@ function f(e) {
                 n.free();
             }
         }),
-        highlightToHtml: A((t) => {
+        highlightToHtml: f((t) => {
             let n = e.createSession();
             try {
                 n.setText(
@@ -93,7 +93,7 @@ function I(e) {
             ((t = (async function (e) {
                 try {
                     let t = await E(e);
-                    return null == t ? null : f(t);
+                    return null == t ? null : A(t);
                 } catch {
                     return null;
                 }
@@ -114,7 +114,7 @@ function m() {
 }
 function g(e) {
     let t = d.has(e) ? (d.get(e) ?? null) : (E(e), null);
-    return null != t ? f(t) : null;
+    return null != t ? A(t) : null;
 }
 function T(e) {
     return (c.add(e), () => c.delete(e));

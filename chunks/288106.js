@@ -29,7 +29,7 @@ var i,
         (s[(s.ORBS_BACK = 2)] = "ORBS_BACK"),
         (s[(s.DISCOUNT = 3)] = "DISCOUNT"),
         s),
-    A = (((l = {})[(l.FLAT = 1)] = "FLAT"), (l[(l.PERCENT = 2)] = "PERCENT"), l),
-    f = (((o = {})[(o.SELF_PURCHASE = 0)] = "SELF_PURCHASE"), (o[(o.GIFT = 1)] = "GIFT"), o),
+    f = (((l = {})[(l.FLAT = 1)] = "FLAT"), (l[(l.PERCENT = 2)] = "PERCENT"), l),
+    A = (((o = {})[(o.SELF_PURCHASE = 0)] = "SELF_PURCHASE"), (o[(o.GIFT = 1)] = "GIFT"), o),
     h = (((d = {})[(d.NORMAL = 0)] = "NORMAL"), (d[(d.DISCOUNTED = 1)] = "DISCOUNTED"), d);
-n.d(t, {}, { B8: E, GM: u, Ns: c, QK: f, RP: A, c$: _, v8: h });
+n.d(t, {}, { B8: E, GM: u, Ns: c, QK: A, RP: f, c$: _, v8: h });

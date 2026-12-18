@@ -1,5 +1,5 @@
-var i = n(582128),
-    l = n(998304);
+var l = n(582128),
+    i = n(998304);
 let s = [],
     r = new Map();
 n.d(
@@ -8,25 +8,25 @@ n.d(
     {
         A: function (e, t) {
             let n = null != e ? r.get(e) : void 0,
-                [o, a] = i.useState(null);
-            return (i.useEffect(() => {
+                [o, a] = l.useState(null);
+            return (l.useEffect(() => {
                 if (null == e || null != n) return;
-                let i = !0;
+                let l = !0;
                 return (
                     !(async function () {
                         let n = s;
                         try {
                             let e;
                             n = (
-                                (e = (await t()).filter((e) => !(48 > Math.max(...(0, l.Xk)(e))))).length > 0 ? e : s
+                                (e = (await t()).filter((e) => !(48 > Math.max(...(0, i.Xk)(e))))).length > 0 ? e : s
                             ).slice(0, 3);
                         } catch {
                             n = s;
                         }
-                        (r.set(e, n), i && a({ key: e, colors: n }));
+                        (r.set(e, n), l && a({ key: e, colors: n }));
                     })(),
                     () => {
-                        i = !1;
+                        l = !1;
                     }
                 );
             }, [e, n, t]),

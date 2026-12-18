@@ -23,8 +23,8 @@ function E(e) {
             return o.SY;
     }
 }
-let A = (0, a.v)((e) => ({ [o.SY]: [], popout: [] }));
-function f(e) {
+let f = (0, a.v)((e) => ({ [o.SY]: [], popout: [] }));
+function A(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Object.freeze({}),
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : _(),
         {
@@ -36,13 +36,13 @@ function f(e) {
             onCloseCallback: c,
             backdropStyle: u,
             stackingBehavior: E,
-            stackNextByDefault: f,
+            stackNextByDefault: A,
             allowsNavigation: I,
         } = t,
         p = null != i ? i : r()();
     return (
         (0, s.r)(() => {
-            A.setState((t) => {
+            f.setState((t) => {
                 let i = t[n];
                 if (
                     void 0 !== i &&
@@ -69,7 +69,7 @@ function f(e) {
                                 instant: l,
                                 backdropStyle: u,
                                 stackingBehavior: r,
-                                stackNextByDefault: f,
+                                stackNextByDefault: A,
                                 allowsNavigation: I,
                             },
                         ],
@@ -82,7 +82,7 @@ function f(e) {
 }
 function h(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : _(),
-        n = A.getState()[t],
+        n = f.getState()[t],
         i =
             null != n
                 ? n.find((t) => {
@@ -92,7 +92,7 @@ function h(e) {
                 : null;
     return (
         (0, s.r)(() => {
-            A.setState((n) =>
+            f.setState((n) =>
                 void 0 === n[t]
                     ? n
                     : {
@@ -111,7 +111,7 @@ function h(e) {
 function I(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : _();
     (0, s.r)(() => {
-        A.setState((a) =>
+        f.setState((a) =>
             void 0 === a[r]
                 ? a
                 : {
@@ -138,14 +138,14 @@ function m(e, t) {
     return null != i && i.some((e) => e.key === t);
 }
 function g(e, t) {
-    return m(A.getState(), e, t);
+    return m(f.getState(), e, t);
 }
 n.d(
     t,
     {},
     {
         CT: function (e) {
-            let t = A.getState(),
+            let t = f.getState(),
                 n = u
                     .map((e) => t[e] ?? [])
                     .map(
@@ -157,7 +157,7 @@ n.d(
                     );
             n.some((e) => null != e) &&
                 ((0, s.r)(() => {
-                    A.setState((t) => {
+                    f.setState((t) => {
                         let n = { ...t };
                         return (
                             u.forEach((t) => {
@@ -177,36 +177,36 @@ n.d(
         DX: p,
         K3: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _(),
-                t = A.getState()[e];
+                t = f.getState()[e];
             if (null != t) for (let n of t) h(n.key, e);
         },
         Kg: function () {
-            let e = A.getState(),
+            let e = f.getState(),
                 t = new Set();
             for (let n of u) for (let i of e[n] ?? []) t.add(i.key);
             return t;
         },
         LA: function (e, t) {
-            let n = A();
+            let n = f();
             if (null != t) return n[t]?.at(-1)?.key === e;
             let { default: i, popout: r } = n;
             return r.length > 0 ? r.at(-1)?.key === e : i.at(-1)?.key === e;
         },
         Oo: h,
         PD: function (e) {
-            let t = A.getState();
+            let t = f.getState();
             for (let n of u) for (let i of t[n] ?? []) if (!e.has(i.key)) return !0;
             return !1;
         },
         Rv: function () {
-            return p(A());
+            return p(f());
         },
         Ry: function (e, t) {
-            return m(A(), e, t);
+            return m(f(), e, t);
         },
         TI: E,
         doesTopModalAllowNavigation: function () {
-            let e = A.getState(),
+            let e = f.getState(),
                 t = _();
             if (t !== o.SY && null != e[t] && e[t].length > 0) return !1;
             let n = e[o.SY];
@@ -222,26 +222,26 @@ n.d(
                 s = null != n.modalKey ? n.modalKey : r()(),
                 l = !1,
                 o = setTimeout(() => {
-                    ((l = !0), f(c, { ...a, modalKey: s }, i));
+                    ((l = !0), A(c, { ...a, modalKey: s }, i));
                 }, 300);
             try {
                 t = await e();
             } finally {
                 clearTimeout(o);
             }
-            return (l ? g(s, i) && I(s, t, a.onCloseRequest, a.onCloseCallback, i) : f(t, { ...a, modalKey: s }, i), s);
+            return (l ? g(s, i) && I(s, t, a.onCloseRequest, a.onCloseCallback, i) : A(t, { ...a, modalKey: s }, i), s);
         },
         mc: function (e) {
-            return A.subscribe(e);
+            return f.subscribe(e);
         },
-        qf: f,
-        re: A,
+        qf: A,
+        re: f,
         s7: function () {
-            let e = A.getState();
+            let e = f.getState();
             for (let t in e) for (let n of e[t]) h(n.key, t);
         },
         ue: function () {
-            return p(A.getState());
+            return p(f.getState());
         },
         zb: I,
     },

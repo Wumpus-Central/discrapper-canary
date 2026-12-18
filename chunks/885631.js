@@ -1,10 +1,10 @@
-var i = n(652215);
-n.d(
-    t,
+var s = t(652215);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            return e.features.has(i.GuildFeatures.COMMUNITY) && e.features.has(i.GuildFeatures.DISCOVERABLE);
+            return e.features.has(s.GuildFeatures.COMMUNITY) && e.features.has(s.GuildFeatures.DISCOVERABLE);
         },
     },
 );

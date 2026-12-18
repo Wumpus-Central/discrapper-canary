@@ -1,7 +1,7 @@
-var i = n(477900);
+var l = n(477900);
 n(582128);
-var l = n(503698),
-    s = n.n(l),
+var i = n(503698),
+    s = n.n(i),
     r = n(206471),
     o = n(834730),
     a = n(194261),
@@ -10,7 +10,7 @@ var l = n(503698),
     d = n(69379);
 let m = "body-xs/medium",
     f = r.n.find((e) => e.name === m)?.size ?? 12,
-    h = Object.values(c.DN).sort((e, t) => c.iu[e] - c.iu[t]);
+    g = Object.values(c.DN).sort((e, t) => c.iu[e] - c.iu[t]);
 n.d(
     t,
     {},
@@ -19,39 +19,39 @@ n.d(
             let t,
                 n,
                 {
-                    className: l,
+                    className: i,
                     guild: r,
-                    isSelected: g = !0,
+                    isSelected: h = !0,
                     shouldAnimate: E = !0,
                     isLocked: p = !1,
                     size: I = 40,
                 } = e,
-                A = (0, u.Iv)(r, I, E && g),
+                A = (0, u.Iv)(r, I, E && h),
                 y = (0, u.Rb)(r);
-            return (0, i.jsxs)("div", {
-                className: s()(d.Vs, l),
+            return (0, l.jsxs)("div", {
+                className: s()(d.Vs, i),
                 children: [
-                    (0, i.jsx)("div", {
+                    (0, l.jsx)("div", {
                         className: d.Kk,
                         children:
                             null == A
-                                ? (0, i.jsx)(o.E, {
+                                ? (0, l.jsx)(o.E, {
                                       variant: m,
                                       color: "text-default",
                                       className: d.Hj,
                                       style: {
                                           "--custom-guild-acronym-scale":
-                                              ((t = h.filter((e) => c.iu[e] <= I).pop() ?? c.DN.SMOL),
+                                              ((t = g.filter((e) => c.iu[e] <= I).pop() ?? c.DN.SMOL),
                                               Math.min(1, ((n = c.s[t])[y.length] ?? n[n.length - 1]) / f)),
                                       },
                                       children: y,
                                   })
-                                : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
+                                : (0, l.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),
                     p
-                        ? (0, i.jsx)("div", {
+                        ? (0, l.jsx)("div", {
                               className: d.NE,
-                              children: (0, i.jsx)(a.LockIcon, {
+                              children: (0, l.jsx)(a.LockIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   width: 10,

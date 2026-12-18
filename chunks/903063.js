@@ -12,8 +12,8 @@ function u() {
 }
 var _ = n(46653),
     E = n(885576),
-    A = n(495867),
-    f = n(129230),
+    f = n(495867),
+    A = n(129230),
     h = n(927813),
     I = n(856383),
     p = n(70298),
@@ -40,7 +40,7 @@ let D = 15 * h.A.Millis.MINUTE,
     x = 0,
     k = 0,
     F = { state: "uninitialized" },
-    B = A.A.getState(),
+    B = f.A.getState(),
     V = (0, S.R)(),
     H = O(),
     j = _.default.getToken();
@@ -120,7 +120,7 @@ async function Y() {
             is_system_locked: E.A.getSystemLocked(),
         }),
     };
-    (f.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
+    (A.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
 }
 function K() {
     let e = [];
@@ -172,7 +172,7 @@ function Q() {
     (j !== e && ((j = e), s.w.remove(P), (F = { state: "loaded", session: null }), W(), (k = 0)), z());
 }
 function J() {
-    let e = A.A.getState();
+    let e = f.A.getState();
     B !== e && ((B = e), z());
 }
 function Z(e) {
@@ -189,11 +189,11 @@ function et(e) {
     V !== n && ((V = n), z());
 }
 function en() {
-    ((B = A.A.getState()), (V = (0, S.R)()), (H = O()), Q());
+    ((B = f.A.getState()), (V = (0, S.R)()), (H = O()), Q());
 }
 function ei() {
     (I.A.addBreadcrumb({ message: "Initializing SessionHeartbeatScheduler" }),
-        A.A.addChangeListener(J),
+        f.A.addChangeListener(J),
         _.default.addChangeListener(Q),
         l.h.subscribe("WINDOW_FOCUS", Z),
         l.h.subscribe("APP_STATE_UPDATE", et),
@@ -206,7 +206,7 @@ function ei() {
                     let e;
                     !(null != j && null != (e = L.default.getCurrentUser()) && (e.isStaff() || (0, y.r)(e.id, 0.02))) ||
                         u() - k <= D ||
-                        f.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
+                        A.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
                 }, D),
                 type: "interval",
             }),

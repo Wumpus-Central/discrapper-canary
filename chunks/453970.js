@@ -67,10 +67,10 @@ function _(e, t) {
 function E(e, t) {
     return 0 === t.length ? e : { key: u(t, e.key), data: e.data, generation: e.generation };
 }
-function A(e, t) {
+function f(e, t) {
     return 0 === t.length ? e : e.map((e) => E(e, t));
 }
-class f {
+class A {
     prefix;
     tableId;
     database;
@@ -144,7 +144,7 @@ class f {
     putAll(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.Replace;
         return this.database.execute(
-            { type: "kv.put_many", table: this.tableId, cells: A(e, this.prefix), overwrite: t === c.Replace },
+            { type: "kv.put_many", table: this.tableId, cells: f(e, this.prefix), overwrite: t === c.Replace },
             this.defaultDebugTag,
         );
     }
@@ -234,7 +234,7 @@ class h {
         this.transaction.add({
             type: "kv.put_many",
             table: this.tableId,
-            cells: A(e, this.prefix),
+            cells: f(e, this.prefix),
             overwrite: t === c.Replace,
         });
     }
@@ -314,7 +314,7 @@ class I {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new I(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -386,7 +386,7 @@ class g {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new g(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -478,7 +478,7 @@ class S {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new S(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -580,7 +580,7 @@ class C {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new C(this.originalPrefix, this.table.tableId, this.table.database, !1);
@@ -695,7 +695,7 @@ class R {
         return this.table.prefix;
     }
     constructor(e, t, n, i = !0) {
-        ((this.originalPrefix = e), (this.table = new f([e], t, n, i)));
+        ((this.originalPrefix = e), (this.table = new A([e], t, n, i)));
     }
     withoutLogging() {
         return new R(this.originalPrefix, this.table.tableId, this.table.database, !1);

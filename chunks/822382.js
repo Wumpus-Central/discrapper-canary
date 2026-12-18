@@ -11,8 +11,8 @@ var a = n(73153),
     u = n(71393),
     _ = n(994500),
     E = n(309010),
-    A = n(287809),
-    f = n(661191),
+    f = n(287809),
+    A = n(661191),
     h = n(427262),
     I = n(902008),
     p = n(224467);
@@ -46,14 +46,14 @@ n.d(
     {},
     {
         E3: function (e) {
-            if (e.isGroupDM()) return (0, l.m1)(e, A.default, _.A);
+            if (e.isGroupDM()) return (0, l.m1)(e, f.default, _.A);
             if (e.isDM()) {
                 let t = e.getRecipientId(),
-                    n = A.default.getUser(t);
+                    n = f.default.getUser(t);
                 return h.Ay.getUserTag(n);
             }
             let t = d.A.getTextChannelNameDisambiguations(e.getGuildId())[e.id];
-            return t?.name ?? (0, l.m1)(e, A.default, _.A);
+            return t?.name ?? (0, l.m1)(e, f.default, _.A);
         },
         EH: function (e) {
             let t = O.tokenize(e),
@@ -94,7 +94,7 @@ n.d(
         },
         L5: function (e, t) {
             if (c.A.didAgree(t)) {
-                let t = A.default.getCurrentUser();
+                let t = f.default.getCurrentUser();
                 null != t && (e.include_nsfw = null == t.nsfwAllowed || t.nsfwAllowed);
             }
         },
@@ -115,11 +115,11 @@ n.d(
                 .trim();
         },
         Rt: function (e) {
-            let t = (0, l.m1)(e, A.default, _.A),
+            let t = (0, l.m1)(e, f.default, _.A),
                 n = !1;
             if (e.isDM()) {
                 let n = e.getRecipientId(),
-                    i = A.default.getUser(n),
+                    i = f.default.getUser(n),
                     r = h.Ay.getUserTag(i);
                 if (null == r) return null;
                 t = r;
@@ -174,7 +174,7 @@ n.d(
                     case m.LWr.ANSWER_AFTER:
                         let a = e.getData("start"),
                             s = e.getData("end");
-                        (a && (t.min_id = f.default.fromTimestamp(a)), s && (t.max_id = f.default.fromTimestamp(s)));
+                        (a && (t.min_id = A.default.fromTimestamp(a)), s && (t.max_id = A.default.fromTimestamp(s)));
                         return;
                 }
                 let l = (null == (i = null != (n = p.Ay[r]) ? n.queryKey : null) && (i = "content"), i);

@@ -10,8 +10,8 @@ var i = n(435558),
     _ = n(596344),
     E = n(661191);
 n(37411);
-var A = n(652215);
-let f = new Set(),
+var f = n(652215);
+let A = new Set(),
     h = {},
     I = {};
 function p(e, t) {
@@ -38,7 +38,7 @@ function g(e) {
     (e.threads?.forEach(S), e.threadMessages?.forEach(T));
 }
 function T(e) {
-    if (e.type === A.lAJ.THREAD_STARTER_MESSAGE) return;
+    if (e.type === f.lAJ.THREAD_STARTER_MESSAGE) return;
     let t = u.A.getChannel(e.channel_id);
     null != t &&
         p(t, (t) => {
@@ -119,7 +119,7 @@ class L extends a.Ay.Store {
 }
 let b = new L(s.h, {
     CONNECTION_OPEN: function (e) {
-        ((I = {}), f.clear(), e.guilds.forEach(g));
+        ((I = {}), A.clear(), e.guilds.forEach(g));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { threadMessages: t } = e;
@@ -149,7 +149,7 @@ let b = new L(s.h, {
             n?.forEach((e) => {
                 let t = u.A.getChannel(e.channel_id);
                 null != t &&
-                    e.type !== A.lAJ.THREAD_STARTER_MESSAGE &&
+                    e.type !== f.lAJ.THREAD_STARTER_MESSAGE &&
                     p(t, (t) => {
                         ((t.mostRecentRawMessage = e), (t.mostRecentMessage = null));
                     });
@@ -180,7 +180,7 @@ let b = new L(s.h, {
             null == l ||
             !o.Le.has(l.type) ||
             ((t = l),
-            (n = i).type === A.lAJ.THREAD_STARTER_MESSAGE ||
+            (n = i).type === f.lAJ.THREAD_STARTER_MESSAGE ||
                 (t.isForumPost() && n.id === E.default.castChannelIdAsMessageId(t.id)))
         )
             return !1;
@@ -203,12 +203,12 @@ let b = new L(s.h, {
             i = h[n];
         if (null == i) return !1;
         let r = E.default.castChannelIdAsMessageId(n) !== t,
-            a = !f.has(t);
+            a = !A.has(t);
         m(i, (e) => {
             let n = e.mostRecentRawMessage ?? e.mostRecentMessage;
             (null != n && n.id === t && ((e.mostRecentMessage = null), (e.mostRecentRawMessage = null)),
                 (e.count = r && a ? Math.max(e.count - 1, 0) : e.count),
-                f.add(t));
+                A.add(t));
         });
     },
     MESSAGE_DELETE_BULK: function (e) {
@@ -217,7 +217,7 @@ let b = new L(s.h, {
         if (null == i) return !1;
         let r = t.filter((e) => {
             let t = E.default.castChannelIdAsMessageId(n) !== e,
-                i = !f.has(e);
+                i = !A.has(e);
             return t && i;
         }).length;
         r > 0 &&
@@ -225,7 +225,7 @@ let b = new L(s.h, {
                 let n = e.mostRecentRawMessage ?? e.mostRecentMessage;
                 (null != n && t.includes(n.id) && ((e.mostRecentMessage = null), (e.mostRecentRawMessage = null)),
                     (e.count -= r),
-                    t.forEach((e) => f.add(e)));
+                    t.forEach((e) => A.add(e)));
             });
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
@@ -239,7 +239,7 @@ let b = new L(s.h, {
             else {
                 let n = e.messages[0] ?? null;
                 ((t.count = e.messages.length >= 1e5 ? 1e5 : t.count),
-                    n?.type !== A.lAJ.THREAD_STARTER_MESSAGE &&
+                    n?.type !== f.lAJ.THREAD_STARTER_MESSAGE &&
                         ((t.mostRecentRawMessage = n), (t.mostRecentMessage = null)));
             }
         });

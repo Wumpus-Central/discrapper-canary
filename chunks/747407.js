@@ -23,15 +23,15 @@ n.d(
             let _ = (0, l.Nu)(e instanceof i.Ay ? e.guildSpaceData?.leaderboard : e.guild_space_data?.leaderboard),
                 E = (0, s.U_)(_, r.default.getUser(_?.userId), r.default.getUser(_?.secondaryUserId));
             if (null == E) return e.content;
-            let A = t.getGuildId(),
-                f = (0, s.Sx)(E.data, {
-                    username: a.Ay.getName(A, n, E.subject),
-                    previousUsername: E.data.event === l.zu.LEADER_CHANGED ? a.Ay.getName(A, n, E.previousLeader) : "",
+            let f = t.getGuildId(),
+                A = (0, s.Sx)(E.data, {
+                    username: a.Ay.getName(f, n, E.subject),
+                    previousUsername: E.data.event === l.zu.LEADER_CHANGED ? a.Ay.getName(f, n, E.previousLeader) : "",
                 });
-            return null == f
+            return null == A
                 ? e.content
-                : c.intl.formatToPlainString(f.message, {
-                      ...f.values,
+                : c.intl.formatToPlainString(A.message, {
+                      ...A.values,
                       usernameHook: (e) => e,
                       previousUsernameHook: (e) => e,
                   });

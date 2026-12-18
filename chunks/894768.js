@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(570138),
     _ = n(478437),
     E = n(734057),
-    A = n(969151),
-    f = n(90644),
+    f = n(969151),
+    A = n(90644),
     h = n(189117),
     I = n(655116),
     p = n(253932),
@@ -53,14 +53,14 @@ function H(e) {
         (function (e) {
             if (e.platform !== u.y.EMBEDDED || null == e.application_id) return !1;
             let t = c.Ay.getSelfEmbeddedActivities().get(e.application_id),
-                n = (0, A.H)(t?.location);
+                n = (0, f.H)(t?.location);
             return null != n && E.A.getBasicChannel(n)?.type === _.r.GUILD_SPACE;
         })(e)
     )
         return !1;
     switch (e.type) {
         case l.$.LISTENING:
-            if ((0, f.A)(e)) return I.A.shouldShowActivity();
+            if ((0, A.A)(e)) return I.A.shouldShowActivity();
             if (null != e.application_id) return V(e.application_id);
             return !1;
         case l.$.PLAYING:

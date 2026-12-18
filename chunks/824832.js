@@ -1,28 +1,28 @@
 n(321073);
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(192308),
     r = n(307955),
     o = n(946274),
     a = n(534606),
     c = n(693591);
 async function u(e, t) {
-    var l;
+    var i;
     let r = [];
     for (let n = 0; n < e.length; n++) {
-        let i = e[n];
+        let l = e[n];
         try {
             let { image: e, dataURI: n } = await (async function (e) {
                     try {
                         let t = await new Promise((t, n) => {
                                 if (null != e) {
-                                    let i = new FileReader();
-                                    ((i.onload = (e) => {
+                                    let l = new FileReader();
+                                    ((l.onload = (e) => {
                                         "string" == typeof e.target?.result
                                             ? t(e.target.result)
                                             : n(Error("Failed to read file"));
                                     }),
-                                        i.readAsDataURL(e));
+                                        l.readAsDataURL(e));
                                 }
                             }),
                             n = new Image();
@@ -30,18 +30,18 @@ async function u(e, t) {
                     } catch {
                         throw a.o.WRONG_TYPE;
                     }
-                })(i),
-                l = i.type === c.a.MP4 ? await t(n, i) : await t(n, i, e);
-            null != l && r.push({ type: l, filename: i.name });
+                })(l),
+                i = l.type === c.a.MP4 ? await t(n, l) : await t(n, l, e);
+            null != i && r.push({ type: i, filename: l.name });
         } catch (e) {
-            r.push({ type: e, filename: i.name });
+            r.push({ type: e, filename: l.name });
         }
     }
     r.length > 0 &&
-        ((l = r),
+        ((i = r),
         (0, s.mM)(async () => {
             let { default: e } = await Promise.all([n.e(223685), n.e(484981)]).then(n.bind(n, 940372));
-            return (t) => (0, i.jsx)(e, { errors: l, ...t });
+            return (t) => (0, l.jsx)(e, { errors: i, ...t });
         }));
 }
 function d(e) {
@@ -52,18 +52,18 @@ function d(e) {
             className: d,
             tabIndex: m = -1,
             "aria-label": f,
-            filters: h,
-            setLoading: g,
+            filters: g,
+            setLoading: h,
             title: E,
             ref: p,
         } = e,
-        I = l.useRef(null),
-        [A, y] = l.useState(!1);
+        I = i.useRef(null),
+        [A, y] = i.useState(!1);
     return (
-        l.useEffect(() => {
+        i.useEffect(() => {
             A && null !== I.current && ((0, s.Oo)(I.current), (I.current = null));
         }, [A]),
-        (0, i.jsx)(r.A, {
+        (0, l.jsx)(r.A, {
             ref: p,
             onChange: async function (e) {
                 if (
@@ -72,20 +72,20 @@ function d(e) {
                     e.currentTarget?.files == null || e.currentTarget?.files?.length === 0)
                 )
                     return;
-                let l = e.currentTarget.files;
+                let i = e.currentTarget.files;
                 I.current = await (0, s.mM)(async () => {
                     let { default: e } = await Promise.all([n.e(886895), n.e(817259)]).then(n.bind(n, 897126));
                     return (n) =>
-                        (0, i.jsx)(e, {
+                        (0, l.jsx)(e, {
                             processFiles: () =>
                                 (async function (e) {
-                                    (g?.(!0), await u(e, t), y(!0), g?.(!1));
-                                })(l),
+                                    (h?.(!0), await u(e, t), y(!0), h?.(!1));
+                                })(i),
                             ...n,
                         });
                 });
             },
-            filters: h ?? (0, o.gA)(),
+            filters: g ?? (0, o.gA)(),
             multiple: a,
             disabled: c,
             className: d,

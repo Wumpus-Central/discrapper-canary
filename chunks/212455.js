@@ -24,16 +24,16 @@ function E(e) {
         interviewChannelId: e.interview_channel_id,
     };
 }
-function A(e) {
+function f(e) {
     (delete d[e], c.delete(e), o === e && (o = null));
 }
-function f(e) {
+function A(e) {
     let { guildId: t, request: n } = e;
     if (null == n) return;
     let i = E(n),
         r = a.default.getCurrentUser();
     if (null != r && i.userId !== r.id) return !1;
-    (0, l.NK)(i) ? A(t) : (d[t] = i);
+    (0, l.NK)(i) ? f(t) : (d[t] = i);
 }
 class h extends i.Ay.Store {
     initialize() {
@@ -81,21 +81,21 @@ let I = new h(r.h, {
         if (c.has(t)) return !1;
         c.add(t);
     },
-    GUILD_JOIN_REQUEST_UPDATE: f,
-    GUILD_JOIN_REQUEST_CREATE: f,
+    GUILD_JOIN_REQUEST_UPDATE: A,
+    GUILD_JOIN_REQUEST_CREATE: A,
     GUILD_JOIN_REQUEST_DELETE: function (e) {
         let { guildId: t } = e;
-        A(t);
+        f(t);
     },
     USER_GUILD_JOIN_REQUEST_UPDATE: function (e) {
         let { request: t, guildId: n } = e;
-        if (null == t) return void A(n);
+        if (null == t) return void f(n);
         let i = E(t);
-        (0, l.NK)(i) ? A(n) : (d[n] = i);
+        (0, l.NK)(i) ? f(n) : (d[n] = i);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        A(t.id);
+        f(t.id);
     },
     USER_JOIN_REQUEST_GUILDS_FETCH: function (e) {
         let { guilds: t } = e;
@@ -124,7 +124,7 @@ let I = new h(r.h, {
     },
     ACK_APPROVED_GUILD_JOIN_REQUEST: function (e) {
         let { guildId: t } = e;
-        A(t);
+        f(t);
     },
     USER_GUILD_JOIN_REQUEST_COACHMARK_SHOW: function (e) {
         let { guildId: t } = e;

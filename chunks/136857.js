@@ -80,16 +80,16 @@ let u = Object.freeze({
     }),
     _ = Object.freeze({ line_1: "line1", line_2: "line2", postal_code: "postalCode" });
 var E = (((a = E || {}).CARD = "card"), (a.ADDRESS = "address"), a);
-let A = new Set(["cardNumber", "cvc", "expirationDate", "name"]),
-    f = new Set(["name", "line1", "line2", "city", "state", "postalCode", "country"]);
+let f = new Set(["cardNumber", "cvc", "expirationDate", "name"]),
+    A = new Set(["name", "line1", "line2", "city", "state", "postalCode", "country"]);
 class h extends l.A {
     paymentId = null;
     cause;
     static ErrorCodes = d;
     static Fields = c;
     static Sections = E;
-    static CARD_ERRORS = A;
-    static ADDRESS_ERRORS = f;
+    static CARD_ERRORS = f;
+    static ADDRESS_ERRORS = A;
     constructor(e, t) {
         for (let n in (super(e, t),
         (this.cause = e instanceof Error ? e : void 0),
@@ -142,10 +142,10 @@ class h extends l.A {
         for (let t of e) if (t in this.fields) return !0;
     }
     hasCardError() {
-        return this._isInFieldSet(A);
+        return this._isInFieldSet(f);
     }
     hasAddressError() {
-        return this._isInFieldSet(f);
+        return this._isInFieldSet(A);
     }
 }
 n.d(

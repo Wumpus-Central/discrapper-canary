@@ -12,8 +12,8 @@ n(399667);
 var _ = n(817379);
 n(142617);
 var E = n(407905),
-    A = n(532294),
-    f = n(298533),
+    f = n(532294),
+    A = n(298533),
     h = n(547507),
     I = n(146587);
 let p = [a.pJ.HOURS, a.pJ.MINUTES],
@@ -28,7 +28,7 @@ n.d(
         Go: function (e, t, n) {
             let i, r, a;
             return {
-                version: A.wk.V2026,
+                version: f.wk.V2026,
                 character: m.has(e) ? (t ?? void 0) : void 0,
                 stats:
                     g.has(e) && null != n
@@ -161,9 +161,9 @@ n.d(
         },
         b5: function (e) {
             switch (e.version) {
-                case A.wk.V2025:
-                    return I.intl.string(f.default.goiR2u);
-                case A.wk.V2026:
+                case f.wk.V2025:
+                    return I.intl.string(A.default.goiR2u);
+                case f.wk.V2026:
                     return I.intl.string(h.default.M4C8At);
                 default:
                     return null;

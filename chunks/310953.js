@@ -46,7 +46,7 @@ n.d(
                 l = arguments.length > 4 ? arguments[4] : void 0,
                 _ = (0, r.bG)([d.default], () => d.default.getGuildChangeSentinel(e)),
                 E = (0, r.bG)([o.A], () => o.A.version),
-                { currentVoiceChannelId: A, selectedChannelId: f } = (0, r.cf)([c.Ay], () => ({
+                { currentVoiceChannelId: f, selectedChannelId: A } = (0, r.cf)([c.Ay], () => ({
                     currentVoiceChannelId: c.Ay.getVoiceChannelId(),
                     selectedChannelId: c.Ay.getChannelId(),
                 }));
@@ -54,7 +54,7 @@ n.d(
                 () =>
                     u(
                         t,
-                        { currentVoiceChannelId: A, selectedChannelId: f },
+                        { currentVoiceChannelId: f, selectedChannelId: A },
                         { withVoiceChannels: a, withCurrentVoiceChannel: s },
                         l,
                     ).map((e) => e.id),

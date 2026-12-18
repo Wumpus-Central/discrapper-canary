@@ -11,8 +11,8 @@ var r = n(192308),
     u = n(46653),
     _ = n(734057),
     E = n(290863),
-    A = n(495867),
-    f = n(86596),
+    f = n(495867),
+    A = n(86596),
     h = n(435558),
     I = n(506774),
     p = n(439372),
@@ -117,13 +117,13 @@ let b = new (class extends y {
         let { streamKey: t, canShowFeedback: a } = e,
             s = (0, o.Iy)(t),
             l = (0, d.Ee)(s, E.A),
-            c = f.A.getVideoStats(t) ?? {},
+            c = A.A.getVideoStats(t) ?? {},
             _ = {
-                media_session_id: f.A.getMediaSessionId(t),
-                rtc_connection_id: f.A.getRtcConnectionId(t),
-                stream_region: f.A.getRegion(t),
-                max_viewers: f.A.getMaxViewers(t),
-                parent_media_session_id: f.A.getRTCConnection(t)?.parentMediaSessionId,
+                media_session_id: A.A.getMediaSessionId(t),
+                rtc_connection_id: A.A.getRtcConnectionId(t),
+                stream_region: A.A.getRegion(t),
+                max_viewers: A.A.getMaxViewers(t),
+                parent_media_session_id: A.A.getRTCConnection(t)?.parentMediaSessionId,
                 ...c,
             };
         a &&
@@ -179,8 +179,8 @@ let b = new (class extends y {
         let { applicationId: t, location: o, showFeedback: d } = e,
             u = l.A.getApplication(t),
             E = (0, s.H)(o),
-            f = _.A.getChannel(E),
-            h = { rtc_connection_id: A.A.getRTCConnectionId(), media_session_id: A.A.getMediaSessionId() },
+            A = _.A.getChannel(E),
+            h = { rtc_connection_id: f.A.getRTCConnectionId(), media_session_id: f.A.getMediaSessionId() },
             I = c.A.getWindowOpen(L.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
         null != u &&
             d &&
@@ -204,7 +204,7 @@ let b = new (class extends y {
                             (0, i.jsx)(e, {
                                 ...t,
                                 activityApplication: u,
-                                channel: f,
+                                channel: A,
                                 embeddedActivityLocation: o,
                                 analyticsData: h,
                             });

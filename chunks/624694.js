@@ -71,7 +71,7 @@ function E(e, t) {
     let n = s[e];
     return null == n || n.length <= t ? null : n[n.length - t - 1];
 }
-class A extends i.Ay.Store {
+class f extends i.Ay.Store {
     initialize() {
         this.waitFor(a.default);
     }
@@ -91,7 +91,7 @@ class A extends i.Ay.Store {
         return i[e]?.[t] ?? null;
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     MEDIA_ENGINE_CONNECTION_STATS: function (e) {
         let { connectionStats: t } = e;
         if (0 === t.length) return !1;
@@ -122,4 +122,4 @@ let f = new A(r.h, {
         _(n, t);
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

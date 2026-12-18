@@ -1,4 +1,4 @@
-n.d(t, { Ni: () => eA, y$: () => eI, t4: () => eh, Q9: () => ef });
+n.d(t, { Ni: () => ef, y$: () => eI, t4: () => eh, Q9: () => eA });
 var i = n(882035),
     r = n(136857),
     a = n(708146),
@@ -12,10 +12,10 @@ var i = n(882035),
 function E(e) {
     return new (u())(e.amount).dividedBy(10 ** e.exponent).toNumber();
 }
-function A(e) {
+function f(e) {
     return (0, _.$g)(E(e), e.currency, { convertToMajorUnits: !1 });
 }
-class f extends l.A {
+class A extends l.A {
     id;
     quantity;
     price;
@@ -23,7 +23,7 @@ class f extends l.A {
     addOnPlans;
     discount;
     static createFromServer(e) {
-        return new f({
+        return new A({
             id: e.id,
             quantity: e.quantity,
             price: e.price,
@@ -58,13 +58,13 @@ class f extends l.A {
         return !0;
     }
     getPriceString() {
-        return A(this.total);
+        return f(this.total);
     }
     getRegularPriceString() {
-        return A(this.price);
+        return f(this.price);
     }
     getDiscountedPriceString() {
-        return null != this.discount ? A(this.discount.discounted_price) : null;
+        return null != this.discount ? f(this.discount.discounted_price) : null;
     }
     getAddOnPrice() {
         if (0 === this.addOnPlans.length) return null;
@@ -92,7 +92,7 @@ class h extends l.A {
                   paymentSources: t.payment_sources ?? [],
                   storeCountry: null != t.store_country ? t.store_country.country : null,
                   allowedCurrencies: t.allowed_currencies ?? [],
-                  availablePlans: (t.available_plans ?? []).map(f.createFromServer),
+                  availablePlans: (t.available_plans ?? []).map(A.createFromServer),
               });
     }
     constructor(e) {
@@ -333,10 +333,10 @@ var ei = n(442467),
     eu = n(742655),
     e_ = n(998312),
     eE = n(860841);
-let [eA, ef] = (0, R.A)();
+let [ef, eA] = (0, R.A)();
 function eh(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : L;
-    return ef()(e, t);
+    return eA()(e, t);
 }
 function eI(e) {
     let {
@@ -349,8 +349,8 @@ function eI(e) {
     } = e;
     return (0, i.h)((e, i) => {
         let E,
-            A,
-            f =
+            f,
+            A =
                 ((E = { checkoutContext: null, checkoutPaymentSources: [] }),
                 {
                     isPremiumPurchase: () => G(i().selectedPlanId).isPremiumPurchase,
@@ -619,11 +619,11 @@ function eI(e) {
             },
             ...(0, es.e)(e, i),
             ...(0, J.F4)(i),
-            ...((A = []),
+            ...((f = []),
             {
                 getPaymentSourceNotices: () => {
                     let e = i().get("checkoutContext")?.payment_notices;
-                    return null == e ? A : e.filter((e) => e.subject_type === Z.SV.PAYMENT_SOURCE);
+                    return null == e ? f : e.filter((e) => e.subject_type === Z.SV.PAYMENT_SOURCE);
                 },
                 getDropdownPaymentSources: () => i().get("checkoutPaymentSources").filter(x),
                 getGiftCardWallet: () =>
@@ -948,13 +948,13 @@ function eI(e) {
                             getIsPurchaseDisabled: u,
                             getIsSelectedPaymentSourceDisabled: _,
                             getGiftSubscriptionPlanId: E,
-                            getIsRecurringGiftCheckout: A,
+                            getIsRecurringGiftCheckout: f,
                         } = i();
                     if (u({ isWalletPurchaseDisabled: n })) return !0;
                     if (d === M.VVm.ONE_TIME) {
                         if (_() || null != o) return !0;
                     } else {
-                        if (A()) {
+                        if (f()) {
                             let e = E();
                             if (
                                 null == e ||
@@ -996,8 +996,8 @@ function eI(e) {
                             isApplicationDevShelfLoading: d,
                         } = e,
                         { getCheckoutReviewButtonText: c, purchaseType: u, hasAcceptedTerms: _, get: E } = i(),
-                        A = !_ && !E("isCheckoutDataLoading"),
-                        f = i().getBlockingOrderConstraintMessage(X.intl.string(X.t["P/VP9v"])),
+                        f = !_ && !E("isCheckoutDataLoading"),
+                        A = i().getBlockingOrderConstraintMessage(X.intl.string(X.t["P/VP9v"])),
                         h = l?.text;
                     null == h &&
                         (h = u === M.VVm.SUBSCRIPTION ? X.intl.string(X.t.YScQSF) : X.intl.string(ea.default.BPzQj4));
@@ -1012,8 +1012,8 @@ function eI(e) {
                             ...l,
                             text: p,
                         };
-                    return null != f
-                        ? { ...m, tooltipText: f, disabled: !0, onClick: void 0, dataTestId: "submitButton" }
+                    return null != A
+                        ? { ...m, tooltipText: A, disabled: !0, onClick: void 0, dataTestId: "submitButton" }
                         : r
                           ? {
                                 text: p,
@@ -1036,7 +1036,7 @@ function eI(e) {
                             : t
                               ? {
                                     ...m,
-                                    ...(A ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
+                                    ...(f ? { tooltipText: X.intl.string(X.t.XdvBLS) } : {}),
                                     disabled: !0,
                                     onClick: void 0,
                                     dataTestId: "submitButton",
@@ -1053,7 +1053,7 @@ function eI(e) {
                 },
             },
             ...(0, ei.d)(e, i),
-            get: (e) => (null != f[e] ? f[e]() : null),
+            get: (e) => (null != A[e] ? A[e]() : null),
             contextMetadata: l,
             order: c,
             orderRecord: null != c ? S.createFromServer(c) : null,

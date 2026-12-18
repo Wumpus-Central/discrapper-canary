@@ -16,16 +16,16 @@ n.d(
         A: function (e, t) {
             (0, o.P)(e);
             let n = (0, a.bG)([d.A], () => d.A.getUserIdentityByApplication(e, t)),
-                A = (0, a.bG)([c.default], () => c.default.locale),
-                f = i.useMemo(() => [t], [t]),
-                [h] = (0, _.A)(f),
+                f = (0, a.bG)([c.default], () => c.default.locale),
+                A = i.useMemo(() => [t], [t]),
+                [h] = (0, _.A)(A),
                 I = i.useMemo(() => (0, r.VG)(n?.profile ?? void 0), [n?.profile]),
                 p = (0, a.bG)([d.A], () => d.A.getFetchState(e) !== d.e.FETCHED),
                 m = (0, a.bG)([l.A], () => l.A.getAssets(t)),
                 g = i.useMemo(() => Object.values(m ?? {}).filter(u.Vq), [m]),
                 T = i.useCallback((e) => (0, s.Q)(t, e, e.metadata.width), [t]);
             return {
-                locale: A,
+                locale: f,
                 surfaceConfigs: h?.surfaces ?? {},
                 isLoading: p,
                 hasIdentity: null != n,

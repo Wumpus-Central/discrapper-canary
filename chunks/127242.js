@@ -11,8 +11,8 @@ var r = n(812729),
     _ = n(244055);
 n(672396);
 let E = null,
-    A = new Set(),
-    f = null,
+    f = new Set(),
+    A = null,
     h = null,
     I = new d.g();
 function p(e) {
@@ -49,10 +49,10 @@ class N extends s.Ay.Store {
         return i;
     }
     hasRenderDebugMode(e) {
-        return A.has(e);
+        return f.has(e);
     }
     getRenderDebugModes() {
-        return A;
+        return f;
     }
     getOverlayLoggingBreadcrumbs(e) {
         return [g.values(e, !0), g.version];
@@ -61,7 +61,7 @@ class N extends s.Ay.Store {
         return null != h;
     }
     isStateDebuggingEnabled() {
-        return null != f;
+        return null != A;
     }
 }
 let C = new N(
@@ -79,19 +79,19 @@ let C = new N(
                   let { enabled: t } = e;
                   return (
                       t
-                          ? null == f &&
-                            (f = setInterval(() => {
+                          ? null == A &&
+                            (A = setInterval(() => {
                                 E?.getDebuggingState?.((e) => {
                                     a()(i, e) || ((i = e), C.emitChange());
                                 });
                             }, 300))
-                          : null != f && (clearInterval(f), (f = null)),
+                          : null != A && (clearInterval(A), (A = null)),
                       !0
                   );
               },
               OVERLAY_RENDER_DEBUG_MODE: function (e) {
                   let { enabled: t, mode: n } = e;
-                  (t ? A.add(n) : A.delete(n), (A = new Set(A)));
+                  (t ? f.add(n) : f.delete(n), (f = new Set(f)));
               },
               OVERLAY_SET_DETAILED_LOGGING: function (e) {
                   let { enabled: t } = e;

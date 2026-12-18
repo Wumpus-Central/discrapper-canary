@@ -12,7 +12,7 @@ let _ = "ActivityInviteManager";
 function E() {
     o.h.dispatch({ type: "ACTIVITY_INVITE_MODAL_CLOSE" });
 }
-class A extends d.A {
+class f extends d.A {
     _initialize() {
         (o.h.subscribe("ACTIVITY_INVITE_MODAL_OPEN", this.handleModalOpen),
             o.h.subscribe("ACTIVITY_INVITE_MODAL_CLOSE", this.handleModalClose));
@@ -23,7 +23,7 @@ class A extends d.A {
     }
     handleModalOpen(e) {
         let { activity: t, isPrivate: o, context: d } = e,
-            A = d === c.BRT.POPOUT ? "popout" : a.SY;
+            f = d === c.BRT.POPOUT ? "popout" : a.SY;
         o
             ? (0, s.qf)(
                   (e) =>
@@ -41,7 +41,7 @@ class A extends d.A {
                           children: (0, i.jsx)(l.E, { variant: "body-md/normal", children: u.intl.string(u.t.MAxtks) }),
                       }),
                   { onCloseCallback: E, modalKey: _ },
-                  A,
+                  f,
               )
             : (0, s.mM)(
                   async () => {
@@ -54,12 +54,12 @@ class A extends d.A {
                       ]).then(n.bind(n, 555570));
                       return (t) => (0, i.jsx)(e, { ...t });
                   },
-                  { onCloseCallback: E, modalKey: _, contextKey: A },
+                  { onCloseCallback: E, modalKey: _, contextKey: f },
               );
     }
     handleModalClose(e) {
         (0, s.Oo)(_);
     }
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

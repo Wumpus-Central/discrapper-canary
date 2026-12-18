@@ -42,7 +42,7 @@ let _ = new Set();
 function E(e) {
     return (r.get(e)?.holders ?? 0) > 0;
 }
-function A(e) {
+function f(e) {
     return (
         a.add(e),
         () => {
@@ -56,7 +56,7 @@ n.d(
     {
         CU: function (e) {
             let t = i.useCallback(() => null != e && _.has(e), [e]);
-            return i.useSyncExternalStore(A, t, t);
+            return i.useSyncExternalStore(f, t, t);
         },
         GU: function (e) {
             _.delete(e);
@@ -71,12 +71,12 @@ n.d(
         T7: function () {
             return [...r.keys()];
         },
-        W3: A,
+        W3: f,
         Wg: d,
         YN: u,
         Zv: function (e) {
             let t = i.useCallback(() => null != e && E(e), [e]);
-            return i.useSyncExternalStore(A, t, t);
+            return i.useSyncExternalStore(f, t, t);
         },
         h2: function (e) {
             return (

@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(73153),
     _ = n(933958),
     E = n(182892),
-    A = n(587895),
-    f = n(685396),
+    f = n(587895),
+    A = n(685396),
     h = n(787763),
     I = n(765741),
     p = n(863160),
@@ -57,7 +57,7 @@ function V() {
         t = L.G2.getSetting();
     null != t &&
         ("0" === t.expiresAtMs || new Date(Number(t.expiresAtMs)).getTime() - new Date().getTime() > 0) &&
-        e.push((0, f.F)(t));
+        e.push((0, A.F)(t));
     let n = C.getActivities();
     e.push(...n);
     let i = M.A.getStream();
@@ -86,7 +86,7 @@ function V() {
             [...e, ..._].some(
                 (e) =>
                     e.application_id === u ||
-                    A.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === u,
+                    f.A.getApplication(e.application_id ?? void 0)?.getCanonicalGameId() === u,
             ),
         I =
             null != d &&
@@ -95,7 +95,7 @@ function V() {
                 a.has(d.name) ||
                 (function (e, t) {
                     if (null === e.id || void 0 === e.id) return !1;
-                    let n = A.A.getApplication(e.id);
+                    let n = f.A.getApplication(e.id);
                     return (
                         null != n &&
                         null != n.linkedGames &&
@@ -130,7 +130,7 @@ function H(e) {
 class j extends c.Ay.Store {
     static displayName = "LocalActivityStore";
     initialize() {
-        (this.waitFor(A.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, y.A, b.A), this.syncWith([C], () => V()));
+        (this.waitFor(f.A, D.A, v.A, _.Ay, M.A, C, P.A, h.Ay, U.Ay, w.A, I.A, y.A, b.A), this.syncWith([C], () => V()));
     }
     getActivities() {
         return x;

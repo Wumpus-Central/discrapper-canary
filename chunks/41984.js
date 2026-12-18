@@ -14,13 +14,13 @@ var i,
         (r.OUT_OF_PROCESS_V3 = "OUT_OF_PROCESS_V3"),
         (r.OUT_OF_PROCESS_V3_LIMITED_INTERACTION = "OUT_OF_PROCESS_V3_LIMITED_INTERACTION"),
         r),
-    A =
+    f =
         (((a = {})[(a.Disabled = 0)] = "Disabled"),
         (a[(a.Hook = 1)] = "Hook"),
         (a[(a.OutOfProcess = 2)] = "OutOfProcess"),
         (a[(a.OutOfProcessLimitedInteraction = 3)] = "OutOfProcessLimitedInteraction"),
         a),
-    f =
+    A =
         (((s = {}).ClickZones = "click_zones"),
         (s.WidgetAreas = "widget_areas"),
         (s.WindowContainer = "window_container"),
@@ -83,4 +83,4 @@ var i,
         (u.OVERLAY_CRASHED_DISABLED = "overlay_crashed_disabled"),
         (u.GAME_UNTRACKED = "game_untracked"),
         u);
-n.d(t, {}, { AR: g, B9: I, Ue: A, V6: E, sf: m, su: _, x7: f, y7: h, yp: p });
+n.d(t, {}, { AR: g, B9: I, Ue: f, V6: E, sf: m, su: _, x7: A, y7: h, yp: p });

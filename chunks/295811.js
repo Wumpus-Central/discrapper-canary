@@ -9,8 +9,8 @@ let s = [],
     u = new Map(),
     _ = new Map(),
     E = new Map(),
-    A = new Map(),
-    f = new Map();
+    f = new Map(),
+    A = new Map();
 class h extends r.Ay.Store {
     static displayName = "CollectiblesShopHomesStore";
     getLastSuccessfulFetch(e) {
@@ -29,10 +29,10 @@ class h extends r.Ay.Store {
         return _.get(e);
     }
     getShopBlocks(e) {
-        return A.get(e) ?? s;
+        return f.get(e) ?? s;
     }
     getCategories(e) {
-        return f.get(e) ?? l;
+        return A.get(e) ?? l;
     }
     getHasKnownStaleData(e) {
         return E.get(e);
@@ -51,8 +51,8 @@ let I = new h(a.h, {
             E.set(e.tab, !1));
     },
     COLLECTIBLES_SHOP_HOME_FETCH_SUCCESS: function (e) {
-        (A.set(e.tab, e.shopHome.shopBlocks),
-            f.set(e.tab, e.shopHome.categories),
+        (f.set(e.tab, e.shopHome.shopBlocks),
+            A.set(e.tab, e.shopHome.categories),
             o.set(e.tab, Date.now()),
             _.set(e.tab, !1),
             u.set(e.tab, void 0),
@@ -60,8 +60,8 @@ let I = new h(a.h, {
             E.set(e.tab, !1));
     },
     COLLECTIBLES_SHOP_HOME_FETCH_FAILURE: function (e) {
-        (A.set(e.tab, s),
-            f.set(e.tab, l),
+        (f.set(e.tab, s),
+            A.set(e.tab, l),
             _.set(e.tab, !1),
             u.set(e.tab, e.error),
             d.set(e.tab, Date.now()),
@@ -71,7 +71,7 @@ let I = new h(a.h, {
         i = e.shopHomeConfigOverride;
     },
     LOGOUT: function () {
-        (A.clear(), f.clear(), c.clear(), u.clear(), _.clear(), o.clear(), d.clear(), E.clear(), (i = void 0));
+        (f.clear(), A.clear(), c.clear(), u.clear(), _.clear(), o.clear(), d.clear(), E.clear(), (i = void 0));
     },
 });
 n.d(t, {}, { A: I });

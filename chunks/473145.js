@@ -14,8 +14,8 @@ var _ = n(927578);
 n(856383);
 var E = n(652215);
 n(307731);
-var A = n(682901),
-    f = n(88001),
+var f = n(682901),
+    A = n(88001),
     h = n(146587),
     I = n(707328);
 Object.freeze({ 1: 1, 2: 2, 3: 3, 4: 6, 5: 9, 6: 12, 7: 15, 8: 18, 9: 24 });
@@ -24,13 +24,13 @@ let p = [E.TVA.NONE, E.TVA.TIER_1, E.TVA.TIER_2, E.TVA.TIER_3],
 function g(e, t) {
     return null != t && t.features.has(E.GuildFeatures.MORE_STICKERS) && e === E.TVA.TIER_3
         ? a.K.MAX_STICKER_SLOTS
-        : A.d8[e];
+        : f.d8[e];
 }
 function T(e) {
-    return A.nk[e];
+    return f.nk[e];
 }
 function S(e, t) {
-    return A.TG[e].features.includes(t);
+    return f.TG[e].features.includes(t);
 }
 let N = r().memoize((e) =>
     S(E.TVA.TIER_1, e) ? E.TVA.TIER_1 : S(E.TVA.TIER_2, e) ? E.TVA.TIER_2 : S(E.TVA.TIER_3, e) ? E.TVA.TIER_3 : null,
@@ -71,9 +71,9 @@ function y(e) {
                 let r = C(c.A.boostSlots),
                     a = n?.isPausedOrPausePending,
                     l = r.length > 0;
-                if (a && t === A.xc.NONE && !l) return h.intl.string(h.t.mOWsF1);
+                if (a && t === f.xc.NONE && !l) return h.intl.string(h.t.mOWsF1);
                 if (i?.isPremiumGroupMember())
-                    return h.intl.formatToPlainString(I.default["5xN/C1"], { premiumGroupProductName: (0, f.DP)() });
+                    return h.intl.formatToPlainString(I.default["5xN/C1"], { premiumGroupProductName: (0, A.DP)() });
                 let { numAvailableGuildBoostSlots: o, numCanceledGuildBoostSlots: p } = Object.values(
                     c.A.boostSlots,
                 ).reduce(

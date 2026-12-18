@@ -1,4 +1,4 @@
-n.d(t, { pM: () => u, hD: () => A, ob: () => c, eS: () => d, gr: () => _, Lt: () => E });
+n.d(t, { pM: () => u, hD: () => f, ob: () => c, eS: () => d, gr: () => _, Lt: () => E });
 var i = n(620632),
     r = n(178253),
     a = n(184015),
@@ -38,6 +38,6 @@ function _(e) {
 function E(e) {
     return null != e && l.includes(e.type);
 }
-function A(e, t) {
+function f(e, t) {
     s.A.captureMessage(e, { ...t, tags: { ...t?.tags, app_context: "billing" } });
 }

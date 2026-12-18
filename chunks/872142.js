@@ -11,17 +11,17 @@ var r = n(830215),
     u = n(975571),
     _ = n(10716),
     E = n(578983),
-    A = n(28863);
-function f(e) {
+    f = n(28863);
+function A(e) {
     let { href: t, children: n } = e;
-    return (0, i.jsx)(A.Anchor, { href: t, children: n });
+    return (0, i.jsx)(f.Anchor, { href: t, children: n });
 }
 var h = n(652215),
     I = n(146587),
     p = n(290782);
 async function m(e, t) {
     let n,
-        A,
+        f,
         m,
         g = I.intl.string((0, a.dU)(I.t["IOy+I5"], p.default.KxWFP3));
     if (e instanceof s.A) {
@@ -35,11 +35,11 @@ async function m(e, t) {
                 g = I.intl.string(I.t.j29zCr);
                 break;
             case s.A.Reasons.LEGACY_LAUNCH_CLIENT_VALIDATION_FAILED:
-                A = e.detailCode;
+                f = e.detailCode;
         }
     } else if (e instanceof l.A) ((n = 1), (m = e.reason), (g = (0, o.sW)(e.reason, t) ?? g));
     else
-        switch (((n = 2), (A = e.status), (m = e.code), e.code)) {
+        switch (((n = 2), (f = e.status), (m = e.code), e.code)) {
             case h.t02.INVALID_ACTIVITY_LAUNCH_NO_ACCESS:
                 g = I.intl.string(I.t.GyzcrS);
                 break;
@@ -68,8 +68,8 @@ async function m(e, t) {
     ) {
         let e = u.A.getArticleURL("42704051358359");
         g = I.intl.format(I.t.GJ27pD, {
-            supportArticleUrl: (0, i.jsx)(f, { href: e, children: e }, "supportArticleUrl"),
+            supportArticleUrl: (0, i.jsx)(A, { href: e, children: e }, "supportArticleUrl"),
         });
     }
-    return { message: g, errorType: n, errorStatus: A, errorCode: m };
+    return { message: g, errorType: n, errorStatus: f, errorCode: m };
 }

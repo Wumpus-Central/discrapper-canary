@@ -13,11 +13,11 @@ n.d(
                 u = c ? d.theme : n,
                 _ = c ? d.saturation : l,
                 { highContrastModeEnabled: E } = i.useContext(r.C),
-                A = o?.enabledExperiments ?? [];
+                f = o?.enabledExperiments ?? [];
             return e.resolve({
                 theme: t ?? u,
                 saturation: _,
-                enabledExperiments: A,
+                enabledExperiments: f,
                 density: "compact",
                 highContrastModeEnabled: E,
             });

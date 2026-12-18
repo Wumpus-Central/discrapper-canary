@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, g, T, S, N, C, O, R, y, L;
+let i, r, a, s, l, o, d, c, u, _, E, f, A, h, I, p, m, g, T, S, N, C, O, R, y, L;
 n.d(t, { A: () => el });
 var b = n(435558),
     D = n(412703),
@@ -30,8 +30,8 @@ function $() {
         (u = !1),
         (_ = new Set()),
         (E = new Set()),
-        (A = new Set()),
         (f = new Set()),
+        (A = new Set()),
         (h = new Set()),
         (I = new Set()),
         (j = new Map()),
@@ -84,8 +84,8 @@ function Z(e) {
     (t.delete(e), (_ = t));
 }
 function ee(e) {
-    let t = new Set(f);
-    (t.delete(e), (f = t));
+    let t = new Set(A);
+    (t.delete(e), (A = t));
 }
 function et(e) {
     let { adCreativeId: t } = e;
@@ -166,10 +166,10 @@ class ea extends P.Ay.Store {
         return E.has(e);
     }
     isFetchingRewardCode(e) {
-        return A.has(e);
+        return f.has(e);
     }
     isDismissingContent(e) {
-        return f.has(e);
+        return A.has(e);
     }
     isAdContentDismissed(e) {
         return h.has(e);
@@ -376,16 +376,16 @@ let es = new ea(M.h, {
         },
         QUESTS_FETCH_REWARD_CODE_BEGIN: function (e) {
             let { questId: t } = e,
-                n = new Set(A);
-            (n.add(t), (A = n));
+                n = new Set(f);
+            (n.add(t), (f = n));
         },
         QUESTS_FETCH_REWARD_CODE_SUCCESS: function (e) {
             let t,
                 n,
                 { questId: i, rewardCode: r } = e,
-                a = new Set(A);
+                a = new Set(f);
             (a.delete(i),
-                (A = a),
+                (f = a),
                 q(i, r),
                 (t = l.get(i)),
                 null != (n = t?.userStatus) &&
@@ -394,8 +394,8 @@ let es = new ea(M.h, {
         },
         QUESTS_FETCH_REWARD_CODE_FAILURE: function (e) {
             let { questId: t } = e,
-                n = new Set(A);
-            (n.delete(t), (A = n));
+                n = new Set(f);
+            (n.delete(t), (f = n));
         },
         QUESTS_CLAIM_REWARD_BEGIN: function (e) {
             let { questId: t } = e,
@@ -429,8 +429,8 @@ let es = new ea(M.h, {
         },
         QUESTS_DISMISS_CONTENT_BEGIN: function (e) {
             let { questId: t } = e,
-                n = new Set(f);
-            (n.add(t), (f = n));
+                n = new Set(A);
+            (n.add(t), (A = n));
             let i = new Map(S),
                 r = !1;
             for (let [e, n] of i) n === t && (i.delete(e), (r = !0));
@@ -446,8 +446,8 @@ let es = new ea(M.h, {
         },
         AD_CONTENT_DISMISS_BEGIN: function (e) {
             let { adCreativeId: t } = e,
-                n = new Set(f);
-            (n.add(t), (f = n));
+                n = new Set(A);
+            (n.add(t), (A = n));
             let i = new Set(h);
             (i.add(t), (h = i));
         },

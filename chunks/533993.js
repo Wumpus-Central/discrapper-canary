@@ -1,4 +1,4 @@
-(n.d(t, { pz: () => h, Qh: () => f, Xd: () => A, AK: () => E, Zm: () => u, qM: () => _ }), n(321073));
+(n.d(t, { pz: () => h, Qh: () => A, Xd: () => f, AK: () => E, Zm: () => u, qM: () => _ }), n(321073));
 var i = n(620632),
     r = n(73153),
     a = n(403362),
@@ -182,7 +182,7 @@ function E(e, t) {
         );
     });
 }
-function A(e) {
+function f(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
     return (0, s.aP)({
         url: c.Rsh.GUILD_POWERUPS(e),
@@ -205,7 +205,7 @@ function A(e) {
             }));
     });
 }
-function f(e, t) {
+function A(e, t) {
     return i.Bo.post({ url: c.Rsh.GUILD_POWERUP_TOGGLE(e, t), rejectWithError: !0 });
 }
 function h(e, t) {

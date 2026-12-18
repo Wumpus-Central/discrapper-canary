@@ -1,4 +1,4 @@
-n.d(t, { VA: () => A, HJ: () => h, VU: () => u, tO: () => _, CD: () => E, jZ: () => f, Ey: () => I });
+n.d(t, { VA: () => f, HJ: () => h, VU: () => u, tO: () => _, CD: () => E, jZ: () => A, Ey: () => I });
 var i = n(620632),
     r = n(73153),
     a = n(627784),
@@ -64,7 +64,7 @@ async function E() {
     ).body.map((e) => o.A.createFromServer(e, d.A.getSubscriptionById(e.subscription_id)));
     return (r.h.dispatch({ type: "GUILD_BOOST_SLOTS_FETCH_SUCCESS", guildBoostSlots: e }), e);
 }
-async function A(e, t) {
+async function f(e, t) {
     let { disablePowerupAutoApply: n = !1 } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
     r.h.dispatch({ type: "GUILD_APPLY_BOOST_START" });
     try {
@@ -81,7 +81,7 @@ async function A(e, t) {
         throw (r.h.dispatch({ type: "GUILD_APPLY_BOOST_FAIL", error: e }), e);
     }
 }
-async function f(e, t) {
+async function A(e, t) {
     r.h.dispatch({ type: "GUILD_UNAPPLY_BOOST_START" });
     try {
         (await i.Bo.del({ url: c.Rsh.APPLIED_GUILD_BOOST(e, t), oldFormErrors: !0, rejectWithError: (0, i.fT)() }),

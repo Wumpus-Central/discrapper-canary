@@ -16,7 +16,7 @@ async function E(e) {
             c.delete(e);
         }
 }
-class A extends i.A {
+class f extends i.A {
     actions = {
         POST_CONNECTION_OPEN: () => this.handleConnectionOpen(),
         GUILD_DELETE: (e) => this.handleGuildDelete(e),
@@ -93,5 +93,5 @@ class A extends i.A {
                 }
     }
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

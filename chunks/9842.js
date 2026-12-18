@@ -10,12 +10,12 @@ var i,
     u = n(734057),
     _ = n(596344),
     E = n(652215),
-    A =
+    f =
         (((i = {})[(i.LOADED = 0)] = "LOADED"),
         (i[(i.NOT_LOADED = 1)] = "NOT_LOADED"),
         (i[(i.DELETED = 2)] = "DELETED"),
         i);
-let f = Object.freeze({ state: 1 }),
+let A = Object.freeze({ state: 1 }),
     h = new Set();
 class I {
     _cachedMessages = new (a())({ max: 100, dispose: (e, t) => this.handleCacheDisposed(e, t) });
@@ -87,7 +87,7 @@ function m(e) {
                 : p.set(n.channel_id, i, { state: 2 });
         } else {
             let e = _.A.getMessage(n.channel_id, i) ?? o.A.getMessage(i);
-            null != e ? p.set(n.channel_id, i, { state: 0, message: e }) : p.set(n.channel_id, i, f);
+            null != e ? p.set(n.channel_id, i, { state: 0, message: e }) : p.set(n.channel_id, i, A);
         }
         t = !0;
     }
@@ -130,10 +130,10 @@ class y extends s.Ay.Store {
     }
     getMessageByReference(e) {
         let t;
-        return (null != e && (t = p.get(e.channel_id, e.message_id)), t ?? f);
+        return (null != e && (t = p.get(e.channel_id, e.message_id)), t ?? A);
     }
     getMessage(e, t) {
-        return p.get(e, t) ?? f;
+        return p.get(e, t) ?? A;
     }
     getReplyIdsForChannel(e) {
         let t;
@@ -214,4 +214,4 @@ let L = new y(l.h, {
     CONNECTION_OPEN: O,
     LOGOUT: O,
 });
-n.d(t, {}, { A: L, a: A });
+n.d(t, {}, { A: L, a: f });

@@ -9,19 +9,19 @@ var i = n(635377),
     u = n(461207),
     _ = n(120570),
     E = n(575279);
-let A = new (r())({ max: 10, dispose: I }),
-    f = new Map();
+let f = new (r())({ max: 10, dispose: I }),
+    A = new Map();
 function h(e) {
     let { channelId: t, requestKey: n, requestId: i } = e,
-        r = f.get(t);
-    return r?.requests.get(n) === i && (r.requests.delete(n), 0 === r.requests.size && f.delete(t), !0);
+        r = A.get(t);
+    return r?.requests.get(n) === i && (r.requests.delete(n), 0 === r.requests.size && A.delete(t), !0);
 }
 function I(e) {
-    return f.delete(e);
+    return A.delete(e);
 }
 function p(e) {
-    let t = A.has(e);
-    A.del(e);
+    let t = f.has(e);
+    f.del(e);
     let n = I(e);
     return t || n;
 }
@@ -31,52 +31,52 @@ class m extends c.A {
         this.waitFor(s.A, l.Ay, u.A, _.A);
     }
     hasChannelData(e) {
-        return A.has(e);
+        return f.has(e);
     }
     getConversationIds(e) {
-        return A.peek(e)?.conversationIds ?? null;
+        return f.peek(e)?.conversationIds ?? null;
     }
     getRetainedConversationIds() {
-        return A.values().flatMap((e) => e.conversationIds);
+        return f.values().flatMap((e) => e.conversationIds);
     }
     hasConversation(e, t) {
-        return A.peek(e)?.conversationIds.includes(t) === !0;
+        return f.peek(e)?.conversationIds.includes(t) === !0;
     }
     getEdgeMarker(e, t) {
-        let n = A.peek(e);
+        let n = f.peek(e);
         return null == n ? null : "before" === t ? n.reachedOldest : n.reachedNewest;
     }
     isPendingFetch(e) {
-        return f.has(e);
+        return A.has(e);
     }
     isListFetchPending(e, t, n) {
-        let i = f.get(e)?.requests.get(t);
+        let i = A.get(e)?.requests.get(t);
         return null != i && (null == n || i === n);
     }
     getConversationColor(e, t) {
-        let n = A.peek(e);
+        let n = f.peek(e);
         if (null == n) return null;
         let i = n.conversationIds.indexOf(t);
         return -1 === i ? null : E.J9[i % E.J9.length];
     }
     getConversationFeedbackRating(e, t) {
-        return A.peek(e)?.recentFeedbackRatingsByConversationId.get(t) ?? null;
+        return f.peek(e)?.recentFeedbackRatingsByConversationId.get(t) ?? null;
     }
 }
 let g = new m(a.h, {
     CHANNEL_CONVERSATIONS_FETCH_START: function (e) {
         let { channelId: t, guildId: n, requestKey: i, requestId: r, isJump: a } = e;
-        a && f.delete(t);
-        let s = f.get(t);
-        (null == s && ((s = { guildId: n, requests: new Map() }), f.set(t, s)), s.requests.set(i, r));
+        a && A.delete(t);
+        let s = A.get(t);
+        (null == s && ((s = { guildId: n, requests: new Map() }), A.set(t, s)), s.requests.set(i, r));
     },
     CHANNEL_CONVERSATIONS_FETCH_SUCCESS: function (e) {
         var t;
-        let { channelId: n, rawConversations: i, requestId: a, direction: l, anchor: c, isJump: E, requestKey: f } = e;
-        if (!h({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", channelId: n, requestKey: f, requestId: a })) return !1;
+        let { channelId: n, rawConversations: i, requestId: a, direction: l, anchor: c, isJump: E, requestKey: A } = e;
+        if (!h({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", channelId: n, requestKey: A, requestId: a })) return !1;
         let I = i.map((e) => u.A.getConversation(e.id)).filter(o.Vq),
-            p = A.peek(n),
-            m = ((t = n), (A.peek(t)?.conversationIds ?? []).map((e) => u.A.getConversation(e)).filter(o.Vq)),
+            p = f.peek(n),
+            m = ((t = n), (f.peek(t)?.conversationIds ?? []).map((e) => u.A.getConversation(e)).filter(o.Vq)),
             g = _.A.getSelectedConversationId(n),
             T = E ? m.filter((e) => e.id === g) : m,
             S = E ? null : (p?.reachedOldest ?? null),
@@ -112,14 +112,14 @@ let g = new m(a.h, {
             reachedOldest: S,
             reachedNewest: N,
         };
-        return (null != p ? Object.assign(p, O) : A.set(n, O), !0);
+        return (null != p ? Object.assign(p, O) : f.set(n, O), !0);
     },
     CHANNEL_CONVERSATIONS_FETCH_FAILURE: function (e) {
         return h(e);
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return (null != t && A.has(t) && A.get(t), !1);
+        return (null != t && f.has(t) && f.get(t), !1);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
@@ -129,23 +129,23 @@ let g = new m(a.h, {
         let { guild: t } = e;
         if ("unavailable" in t && !0 === t.unavailable) return !1;
         let n = !1;
-        for (let e of A.keys()) A.peek(e)?.guildId === t.id && p(e) && (n = !0);
-        for (let [e, i] of f) i.guildId === t.id && p(e) && (n = !0);
+        for (let e of f.keys()) f.peek(e)?.guildId === t.id && p(e) && (n = !0);
+        for (let [e, i] of A) i.guildId === t.id && p(e) && (n = !0);
         return n;
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { channelId: t, jump: n } = e;
         if (null == n || l.Ay.getChannelId() !== t) return !1;
-        let i = A.peek(t);
+        let i = f.peek(t);
         return null != i && ((i.reachedOldest = null), (i.reachedNewest = null), !0);
     },
     SET_CONVERSATION_FEEDBACK_RATING: function (e) {
         let { channelId: t, conversationId: n, rating: i } = e,
-            r = A.peek(t);
+            r = f.peek(t);
         return null != r && (r.recentFeedbackRatingsByConversationId.set(n, i), !0);
     },
     LOGOUT: function () {
-        (A.reset(), f.clear());
+        (f.reset(), A.clear());
     },
 });
 n.d(t, {}, { A: g });

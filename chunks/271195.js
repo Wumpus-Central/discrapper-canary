@@ -10,14 +10,14 @@ var r = n(503698),
     u = n(235986),
     _ = n(282413),
     E = n(495867),
-    A = n(6155),
-    f = n(919706),
+    f = n(6155),
+    A = n(919706),
     h = n(146587),
     I = n(967481);
 function p(e) {
     let { title: t, onJumpToChannel: n, idle: r, preventIdleComponent: a } = e,
         l = (0, s.bG)([E.A], () => E.A.getChannelId()),
-        u = null != l ? (0, i.jsx)(A.A, { voiceChannelId: l, idle: r }) : null;
+        u = null != l ? (0, i.jsx)(f.A, { voiceChannelId: l, idle: r }) : null;
     return (0, i.jsxs)(a, {
         className: I.Nc,
         children: [
@@ -59,7 +59,7 @@ n.d(
                 onForceIdle: d,
                 renderBottomLeftControls: c,
                 renderBottomRightControls: E,
-                screenMessage: A,
+                screenMessage: f,
                 hideControls: h = !1,
                 className: m,
                 innerClassName: g,
@@ -74,7 +74,7 @@ n.d(
                 onDoubleClick: r,
                 children: [
                     (0, i.jsx)(l.F, { children: (0, i.jsx)(_.o, { className: g, children: t }, s) }),
-                    null != A ? (0, i.jsx)(f.A, { size: "small", ...A }) : null,
+                    null != f ? (0, i.jsx)(A.A, { size: "small", ...f }) : null,
                     !h &&
                         (0, i.jsxs)("div", {
                             className: a()(I._v, T, "theme-dark"),

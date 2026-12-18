@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(855986),
     _ = n(52133),
     E = n(499373),
-    A = n(312138),
-    f = n(475825),
+    f = n(312138),
+    A = n(475825),
     h = n(38021),
     I = n(951001),
     p = n(775602),
@@ -276,9 +276,9 @@ class J extends r.Component {
         return (0, i.jsx)(d.PR, {
             children: (r) => {
                 let { ref: a, role: s, ...l } = r;
-                return (0, i.jsx)(A.sk, {
+                return (0, i.jsx)(f.sk, {
                     children: (r) =>
-                        (0, i.jsx)(f.OZ, {
+                        (0, i.jsx)(A.OZ, {
                             fade: !0,
                             innerRole: s,
                             innerAriaLabel: V.intl.string(V.t.YUU0RF),
@@ -311,12 +311,12 @@ let Z = function (e) {
         o = r.Children.count(s),
         _ = Y.A.getMutablePrivateChannels(),
         E = (0, P.uX)(_),
-        A = (0, u.yK)([$.A, v.A, M.A], () => {
+        f = (0, u.yK)([$.A, v.A, M.A], () => {
             let e = $.A.getPrivateChannelIds();
             return (0, P.eh)(e, [v.A, M.A]);
         });
     (0, b.P)(L);
-    let { analyticsLocations: f } = (0, T.Ay)(m.A.CONTACTS_LIST),
+    let { analyticsLocations: A } = (0, T.Ay)(m.A.CONTACTS_LIST),
         I = (0, W.NC)(),
         { keyboardModeEnabled: g, version: S } = (0, u.cf)([p.Ay, Y.A], () => ({
             keyboardModeEnabled: p.Ay.keyboardModeEnabled,
@@ -371,14 +371,14 @@ let Z = function (e) {
             setFocus: R,
         });
     return (0, i.jsx)(T.f5, {
-        value: f,
+        value: A,
         children: (0, i.jsx)(d.hD, {
             navigator: w,
             children: (0, i.jsx)(J, {
                 ...e,
                 density: t,
                 channels: E,
-                privateChannelIds: A,
+                privateChannelIds: f,
                 listRef: C,
                 theme: I ?? a,
                 version: S,

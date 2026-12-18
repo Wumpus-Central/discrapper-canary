@@ -9,10 +9,10 @@ let c = "GameLibraryViewStore",
     u = d.tSW.ASCENDING,
     _ = d.DpB.LAST_PLAYED,
     E = !1,
-    A = a().debounce(() => {
+    f = a().debounce(() => {
         ((E = !1), h.emitChange());
     }, 200);
-class f extends s.Ay.Store {
+class A extends s.Ay.Store {
     static displayName = "GameLibraryViewStore";
     initialize() {
         let e = l.w.get(c) ?? {};
@@ -31,14 +31,14 @@ class f extends s.Ay.Store {
         return E;
     }
 }
-let h = new f(o.h, {
+let h = new A(o.h, {
     LIBRARY_TABLE_SORT_UPDATE: function (e) {
         let { direction: t, key: n } = e;
         ((u = t), (_ = n), l.w.set(c, { sortDirection: u, sortKey: _ }));
     },
     LIBRARY_TABLE_ACTIVE_ROW_ID_UPDATE: function (e) {
         let { key: t, isKeyboardEvent: n } = e;
-        (n && ((E = !0), A()), (i = t));
+        (n && ((E = !0), f()), (i = t));
     },
 });
 n.d(t, {}, { A: h });

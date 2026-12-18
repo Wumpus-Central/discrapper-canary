@@ -40,11 +40,11 @@ n.d(
                         }
                     );
                 }, [t, n, _, a, s]));
-            let A = i.useCallback((e) => {
+            let f = i.useCallback((e) => {
                     o((t) => ({ ...t, query: e }));
                 }, []),
-                { flatOptions: f, groups: h } = i.useMemo(() => (0, r.yG)(d), [d]);
-            return { options: f, groups: h, loading: c, onQueryChange: A };
+                { flatOptions: A, groups: h } = i.useMemo(() => (0, r.yG)(d), [d]);
+            return { options: A, groups: h, loading: c, onQueryChange: f };
         },
     },
 );

@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(821609),
     _ = n(337836),
     E = n(633861),
-    A = n(391878);
-let f = "data-popover-layer",
+    f = n(391878);
+let A = "data-popover-layer",
     h = r.createContext(null);
 function I(e) {
     let { portal: t, ownerDocument: n, children: r } = e;
@@ -133,8 +133,8 @@ function p(e) {
                             ((t = (e) =>
                                 (0, i.jsx)("div", {
                                     id: S,
-                                    className: d()(N, e, A.q),
-                                    [f]: !0,
+                                    className: d()(N, e, f.q),
+                                    [A]: !0,
                                     style: { ...z, visibility: ei },
                                     ref: $.setFloating,
                                     ...en(),
@@ -181,7 +181,7 @@ n.d(
                     return "top";
             }
         },
-        IP: f,
+        IP: A,
         Ow: function (e) {
             return null == (0, s.R1)()
                 ? (0, i.jsx)(s.P6, { children: (0, i.jsx)(p, { ...e }) })

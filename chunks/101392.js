@@ -27,12 +27,12 @@ function E(e, t, n) {
             !0,
         ));
 }
-function A(e, t) {
+function f(e, t) {
     let n = d.A.getChannel(e);
     if (null == n) return !1;
     E(n, t, 0 === n.rateLimitPerUser ? 0 : n.rateLimitPerUser * o.A.Millis.SECOND + 100);
 }
-function f(e) {
+function A(e) {
     let { channelId: t } = e,
         n = d.A.getChannel(t);
     return null != n && E(n, 0, 0);
@@ -53,7 +53,7 @@ class h extends r.Ay.Store {
 let I = new h(s.h, {
     SLOWMODE_RESET_COOLDOWN: function (e) {
         let { channelId: t, slowmodeType: n } = e;
-        return A(t, n);
+        return f(t, n);
     },
     SLOWMODE_SET_COOLDOWN: function (e) {
         let { channelId: t, slowmodeType: n, cooldownMs: i } = e,
@@ -63,10 +63,10 @@ let I = new h(s.h, {
     },
     UPLOAD_START: function (e) {
         let { channelId: t } = e;
-        return A(t, 0);
+        return f(t, 0);
     },
-    UPLOAD_FAIL: f,
-    UPLOAD_CANCEL_REQUEST: f,
+    UPLOAD_FAIL: A,
+    UPLOAD_CANCEL_REQUEST: A,
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e;
         [0, 1].forEach((e) => {

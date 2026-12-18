@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(77692),
     _ = n(677654),
     E = n(156150),
-    A = n(399522),
-    f = n(717421),
+    f = n(399522),
+    A = n(717421),
     h = n(844222),
     I = n(559106),
     p = n(452027),
@@ -77,7 +77,7 @@ function N(e) {
     function et(e) {
         return null != P ? P(e) : ee.format(e);
     }
-    let en = (0, A.S)({
+    let en = (0, f.S)({
             value: J(O),
             defaultValue: J(R),
             minValue: Q ? 0 : y,
@@ -132,16 +132,16 @@ function N(e) {
         eu = et(ec),
         e_ = `${Z(ec)}%`,
         eE = eo && z,
-        eA = !a && (eE || el || K);
-    function ef(e) {
+        ef = !a && (eE || el || K);
+    function eA(e) {
         return (t) => {
             k && T.has(t.key) ? t.preventDefault() : e?.(t);
         };
     }
     let eh = (0, c.v)(ei, Q ? ed : er),
-        eI = (0, f.z)({
-            "--grabber-size": eA ? "20px" : "16px",
-            "--bar-size": eA ? "6px" : "4px",
+        eI = (0, A.z)({
+            "--grabber-size": ef ? "20px" : "16px",
+            "--bar-size": ef ? "6px" : "4px",
             config: { ...E.config.stiff, duration: 100 },
         });
     return (0, i.jsx)(I.vN, {
@@ -149,7 +149,7 @@ function N(e) {
         ringTarget: j,
         children: (0, i.jsxs)(E.animated.div, {
             ...eh,
-            onKeyDown: ef(eh.onKeyDown),
+            onKeyDown: eA(eh.onKeyDown),
             ref: V,
             className: s()(g.aw, { [g.ZF]: q.length > 0, [g.r9]: a }),
             style: { ...eI, touchAction: "none" },
@@ -191,7 +191,7 @@ function N(e) {
                         children: (0, i.jsx)("div", {
                             ...ea,
                             ...(Q ? { onPointerDown: void 0, onMouseDown: void 0, onTouchStart: void 0 } : null),
-                            onKeyDown: ef(ea.onKeyDown),
+                            onKeyDown: eA(ea.onKeyDown),
                             ref: j,
                             className: g.Ub,
                             style: { insetInlineStart: e_, touchAction: "none" },

@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(965162);
 let _ = !1,
     E = null,
-    A = !1,
     f = !1,
+    A = !1,
     h = {},
     I = !1,
     p = !1;
@@ -25,7 +25,7 @@ function m(e) {
     );
 }
 function g() {
-    (E !== d.Ay.getVoiceChannelId() && ((A = !1), (I = !1), (p = !1)), m() && (A = !0), (E = d.Ay.getVoiceChannelId()));
+    (E !== d.Ay.getVoiceChannelId() && ((f = !1), (I = !1), (p = !1)), m() && (f = !0), (E = d.Ay.getVoiceChannelId()));
 }
 class T extends i.Ay.Store {
     static displayName = "VideoBackgroundStore";
@@ -39,10 +39,10 @@ class T extends i.Ay.Store {
         return _;
     }
     get hasUsedBackgroundInCall() {
-        return A;
+        return f;
     }
     get liveBackgroundEnabled() {
-        return f;
+        return A;
     }
     get videoBackgroundUnavailable() {
         return I;
@@ -67,19 +67,19 @@ let S = new T(a.h, {
     },
     VIDEO_SAVE_LAST_USED_BACKGROUND_OPTION: function (e) {
         let { backgroundOption: t } = e;
-        m(t) && (A = !0);
+        m(t) && (f = !0);
     },
     MEDIA_ENGINE_APPLY_MEDIA_FILTER_SETTINGS: function (e) {
         let { settings: t } = e;
         (r.Tr.CAMERA_BACKGROUND_LIVE in t &&
-            ((_ = !0), (I = !1), (f = t[r.Tr.CAMERA_BACKGROUND_LIVE]?.graph !== r.gO.NONE)),
+            ((_ = !0), (I = !1), (A = t[r.Tr.CAMERA_BACKGROUND_LIVE]?.graph !== r.gO.NONE)),
             r.Tr.CAMERA_BACKGROUND_PREVIEW in t && (p = !1));
     },
     MEDIA_ENGINE_VIDEO_FILTER_ERROR: function (e) {
         let { target: t } = e;
-        "live" === t ? ((I = !0), (f = !1)) : (p = !0);
+        "live" === t ? ((I = !0), (A = !1)) : (p = !0);
     },
     LOGOUT: function () {
-        ((_ = !1), (A = !1), (E = null), (h = {}), (I = !1), (p = !1), (f = !1));
+        ((_ = !1), (f = !1), (E = null), (h = {}), (I = !1), (p = !1), (A = !1));
     },
 });

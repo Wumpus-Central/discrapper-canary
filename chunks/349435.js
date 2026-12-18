@@ -14,7 +14,7 @@ var d =
 let u = [],
     _ = {},
     E = new Set();
-function A(e) {
+function f(e) {
     let { safetyWarnings: t } = e;
     (null != t &&
         ((_[e.id] = t),
@@ -28,10 +28,10 @@ function A(e) {
             : E.delete(e.id)),
         null == t && (null != _[e.id] && delete _[e.id], E.delete(e.id)));
 }
-function f() {
+function A() {
     ((_ = {}),
         Object.values(l.A.getMutablePrivateChannels()).forEach((e) => {
-            A(e);
+            f(e);
         }));
 }
 class h extends a.Ay.Store {
@@ -50,7 +50,7 @@ class h extends a.Ay.Store {
 }
 let I = new h(s.h, {
     CHANNEL_CREATE: function (e) {
-        A(e.channel);
+        f(e.channel);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
@@ -58,11 +58,11 @@ let I = new h(s.h, {
     },
     CHANNEL_UPDATES: function (e) {
         e.channels.forEach((e) => {
-            A(e);
+            f(e);
         });
     },
-    CONNECTION_OPEN: f,
-    CONNECTION_OPEN_SUPPLEMENTAL: f,
+    CONNECTION_OPEN: A,
+    CONNECTION_OPEN_SUPPLEMENTAL: A,
     CHANNEL_SAFETY_WARNING_FEEDBACK: function (e) {
         let { channelId: t, warningId: n, feedbackType: i } = e,
             r = _[t];

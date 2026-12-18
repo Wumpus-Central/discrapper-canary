@@ -9,8 +9,8 @@ var i = n(136722),
     u = n(814662),
     _ = n(246338),
     E = n(951178),
-    A = n(652215);
-function f(e) {
+    f = n(652215);
+function A(e) {
     return a.A.getApplication(e.application_id)?.bot?.id ?? e.application_id;
 }
 function h(e) {
@@ -19,7 +19,7 @@ function h(e) {
 }
 function I(e, t) {
     if (null == t) return null;
-    let n = s.A.getMutualGuilds(f(e));
+    let n = s.A.getMutualGuilds(A(e));
     return null == n
         ? null
         : n.some((e) => {
@@ -28,13 +28,13 @@ function I(e, t) {
           });
 }
 function p(e, t) {
-    if (!c.A.can(A.xBc.MANAGE_GUILD, t) || !c.A.can(A.xBc.MANAGE_ROLES, t)) return !1;
+    if (!c.A.can(f.xBc.MANAGE_GUILD, t) || !c.A.can(f.xBc.MANAGE_ROLES, t)) return !1;
     let n = (function (e, t) {
         let n = o.A.getSortedRoles(t.id);
         function i(e) {
             return null == e ? void 0 : n.find((t) => t.tags?.bot_id === e);
         }
-        return i(f(e)) ?? i(h(e));
+        return i(A(e)) ?? i(h(e));
     })(e, t);
     return null == n || c.A.isRoleHigher(t, c.A.getHighestRole(t), n);
 }
@@ -56,13 +56,13 @@ n.d(
     {},
     {
         AS: I,
-        Du: f,
+        Du: A,
         P8: function (e, t, n) {
             let i = (0, u.Zu)(n);
             return null == i || null == t ? null : m(e, t, i);
         },
         cC: async function (e, t) {
-            let n = [f(e), h(e)],
+            let n = [A(e), h(e)],
                 i = await Promise.all(
                     n.map(async (e) => {
                         if (null == e) return !1;
@@ -95,7 +95,7 @@ n.d(
         sD: m,
         ug: h,
         wv: function (e, t) {
-            return (null != t && c.A.canManageUser(A.xBc.KICK_MEMBERS, t, e)) || c.A.can(A.xBc.MANAGE_GUILD, e);
+            return (null != t && c.A.canManageUser(f.xBc.KICK_MEMBERS, t, e)) || c.A.can(f.xBc.MANAGE_GUILD, e);
         },
         xI: g,
     },

@@ -9,8 +9,8 @@ var i = n(406935),
     u = n(652215);
 let _ = new r.Ep(),
     E = new r.Ep(),
-    A = new r.Ep();
-class f extends a.A {
+    f = new r.Ep();
+class A extends a.A {
     actions = {
         POST_CONNECTION_OPEN: () => this.handlePostConnectionOpen(),
         USER_SETTINGS_PROTO_UPDATE: () => this.handleUserSettingsProtoUpdate(),
@@ -29,19 +29,19 @@ class f extends a.A {
     };
     manageExpiringCustomStatus = () => {
         let e = o.G2.getSetting();
-        if (null == e) A.stop();
+        if (null == e) f.stop();
         else if (null != e.expiresAtMs && "0" !== e.expiresAtMs) {
             let t = new Date(Number(e.expiresAtMs)).getTime() - new Date().getTime();
             t > 0
-                ? A.start(
+                ? f.start(
                       t,
                       () => {
                           o.G2.updateSetting(void 0);
                       },
                       !0,
                   )
-                : (o.G2.updateSetting(void 0), A.stop());
-        } else null != A && A.stop();
+                : (o.G2.updateSetting(void 0), f.stop());
+        } else null != f && f.stop();
     };
     manageExpiringStatus = () => {
         let e = o.CY.getSetting();
@@ -92,5 +92,5 @@ class f extends a.A {
         } else null != E && E.stop();
     };
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

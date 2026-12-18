@@ -20,26 +20,26 @@ var i = n(517846),
     u = n(727011),
     _ = n(120570),
     E = n(855986);
-let A = 0;
-class f extends E.Ay.DeviceSettingsStore {
+let f = 0;
+class A extends E.Ay.DeviceSettingsStore {
     static displayName = "TopicalNavigationSurveyStore";
     static persistKey = "TopicalNavigationSurveyStore";
     initialize(e) {
-        A = e?.channelsExposedCount ?? 0;
+        f = e?.channelsExposedCount ?? 0;
     }
     shouldTriggerOnNextExposure() {
-        return A >= 2;
+        return f >= 2;
     }
     getState() {
-        return { channelsExposedCount: A };
+        return { channelsExposedCount: f };
     }
     getUserAgnosticState() {
-        return { channelsExposedCount: A };
+        return { channelsExposedCount: f };
     }
 }
-let h = new f(a.h, {
+let h = new A(a.h, {
     TOPICAL_NAVIGATION_ENTRYPOINT_IMPRESSION: function () {
-        A++;
+        f++;
     },
 });
 n(575279);
@@ -60,32 +60,32 @@ async function g(e) {
     if (!(0, d.Lc)(n, "fetch_channel_conversations")) return;
     let E = `${i}:${s}:${l}:${!0 === c}:${_?.limit ?? null}:${null != _}`;
     if (o.A.isListFetchPending(t, E)) return;
-    let A = ++p;
+    let f = ++p;
     a.h.dispatch({
         type: "CHANNEL_CONVERSATIONS_FETCH_START",
         guildId: n,
-        requestId: A,
+        requestId: f,
         channelId: t,
         direction: i,
         requestKey: E,
         isJump: c ?? !1,
     });
-    let f = { limit: l };
-    (null != s && ("before" === i ? (f.before = s) : "after" === i ? (f.after = s) : (f.around = s)),
-        null != _ && ((f.include_messages = !0), (f.message_limit = _.limit ?? void 0)));
+    let A = { limit: l };
+    (null != s && ("before" === i ? (A.before = s) : "after" === i ? (A.after = s) : (A.around = s)),
+        null != _ && ((A.include_messages = !0), (A.message_limit = _.limit ?? void 0)));
     try {
         let e = await r.Bo.get({
             url: I.Rsh.CHANNEL_CONVERSATIONS(t),
-            query: f,
+            query: A,
             oldFormErrors: !0,
             rejectWithError: !0,
         });
-        if (!o.A.isListFetchPending(t, E, A)) return;
+        if (!o.A.isListFetchPending(t, E, f)) return;
         let n = e.body.conversations;
         return (
             a.h.dispatch({
                 type: "CHANNEL_CONVERSATIONS_FETCH_SUCCESS",
-                requestId: A,
+                requestId: f,
                 channelId: t,
                 rawConversations: n,
                 direction: i,
@@ -97,9 +97,9 @@ async function g(e) {
             n
         );
     } catch {
-        if (!o.A.isListFetchPending(t, E, A)) return;
+        if (!o.A.isListFetchPending(t, E, f)) return;
         if (
-            (a.h.dispatch({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", requestId: A, channelId: t, requestKey: E }),
+            (a.h.dispatch({ type: "CHANNEL_CONVERSATIONS_FETCH_FAILURE", requestId: f, channelId: t, requestKey: E }),
             u)
         )
             throw Error("Failed to fetch conversations");

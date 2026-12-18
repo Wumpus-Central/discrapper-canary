@@ -10,8 +10,8 @@ var r = n(646865),
     u = n(267102),
     _ = n(447404),
     E = n(271195),
-    A = n(128286),
-    f = n(625180),
+    f = n(128286),
+    A = n(625180),
     h = n(262579),
     I = n(241696),
     p = n(746726),
@@ -34,7 +34,7 @@ n.d(
                     null != L.channelId &&
                     null != L.participantId &&
                     (0, a.A)(L.channelId, L.participantId),
-                    f.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: m.y0.FOCUSED }));
+                    A.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: m.y0.FOCUSED }));
             }
             return (0, i.jsxs)("div", {
                 className: S._v,
@@ -65,7 +65,7 @@ n.d(
                             children: [
                                 b || (0, r.f)()
                                     ? null
-                                    : (0, i.jsx)(A.A, {
+                                    : (0, i.jsx)(f.A, {
                                           className: T.BD,
                                           popoutOpen: !1,
                                           onOpenPopout: function () {

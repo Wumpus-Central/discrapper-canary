@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(435558),
     _ = n.n(u),
     E = n(734057),
-    A = n(696451),
-    f = n(317525),
+    f = n(696451),
+    A = n(317525),
     h = n(576705),
     I = n(488926),
     p = n(652215),
@@ -25,13 +25,13 @@ function g(e, t) {
         N = (0, s.YY)(T?.application_id).data,
         C =
             ((n = t?.id),
-            (0, r.bG)([h.A, E.A, A.Ay, f.A], () => {
+            (0, r.bG)([h.A, E.A, f.Ay, A.A], () => {
                 if (null == n) return !1;
                 let t = E.A.getChannel(n);
                 if (null == t || t.isGuildStageVoice()) return !1;
                 let i = h.A.can(p.xBc.SEND_MESSAGES, t),
-                    r = A.Ay.getMember(t.guild_id, e),
-                    a = _().keyBy(f.A.getManyRoles(t.guild_id, r?.roles ?? []), "id"),
+                    r = f.Ay.getMember(t.guild_id, e),
+                    a = _().keyBy(A.A.getManyRoles(t.guild_id, r?.roles ?? []), "id"),
                     s = I.$3({ permission: p.xBc.STREAM, user: e, context: t, roles: a });
                 return i && s;
             })),

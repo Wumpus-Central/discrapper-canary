@@ -33,7 +33,7 @@ n.d(
             async function _(t) {
                 return c >= 3
                     ? (u.push(1002),
-                      A({ error: !0 }),
+                      f({ error: !0 }),
                       r.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_FETCH_FAILURE", target: e }))
                     : (await new Promise((e) => setTimeout(e, t)), E());
             }
@@ -48,7 +48,7 @@ n.d(
                     (t) =>
                         202 === t.status
                             ? (u.push(202), _(5e3))
-                            : (A({ error: !1 }),
+                            : (f({ error: !1 }),
                               r.h.dispatch({
                                   type: "APPLICATION_COMMAND_INDEX_FETCH_SUCCESS",
                                   target: e,
@@ -56,17 +56,17 @@ n.d(
                               })),
                     (n) => {
                         if (t.signal.aborted) {
-                            (u.push(1001), A({ error: !0 }));
+                            (u.push(1001), f({ error: !0 }));
                             return;
                         }
                         return 429 === n.status
                             ? (u.push(429), _(n.body.retry_after * s.A.Millis.SECOND))
                             : (u.push(n.status ?? 1e3),
-                              A({ error: !0 }),
+                              f({ error: !0 }),
                               r.h.dispatch({ type: "APPLICATION_COMMAND_INDEX_FETCH_FAILURE", target: e }));
                     },
                 );
-            function A(i) {
+            function f(i) {
                 let { error: r } = i,
                     s = performance.now() - d;
                 a.default.track(o.HAw.APPLICATION_COMMAND_PERFORMANCE, {

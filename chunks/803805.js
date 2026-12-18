@@ -127,7 +127,7 @@ class _ extends l.G {
         super("discord_protos.discord_users.v1.FavoriteGIFs", [
             { no: 1, name: "gifs", kind: "map", K: 9, V: { kind: "message", T: () => I } },
             { no: 2, name: "hide_tooltip", kind: "scalar", T: 8 },
-            { no: 3, name: "categories", kind: "message", repeat: 1, T: () => f },
+            { no: 3, name: "categories", kind: "message", repeat: 1, T: () => A },
         ]);
     }
     create(e) {
@@ -151,7 +151,7 @@ class _ extends l.G {
                     a.hideTooltip = e.bool();
                     break;
                 case 3:
-                    a.categories.push(f.internalBinaryRead(e, e.uint32(), n));
+                    a.categories.push(A.internalBinaryRead(e, e.uint32(), n));
                     break;
                 default:
                     let s = n.readUnknownField;
@@ -193,13 +193,13 @@ class _ extends l.G {
                 t.join().join());
         !1 !== e.hideTooltip && t.tag(2, r.O0.Varint).bool(e.hideTooltip);
         for (let i = 0; i < e.categories.length; i++)
-            f.internalBinaryWrite(e.categories[i], t.tag(3, r.O0.LengthDelimited).fork(), n).join();
+            A.internalBinaryWrite(e.categories[i], t.tag(3, r.O0.LengthDelimited).fork(), n).join();
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
 let E = new _();
-class A extends l.G {
+class f extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.GIFCategory", [
             { no: 1, name: "id", kind: "scalar", T: 9 },
@@ -248,7 +248,7 @@ class A extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let f = new A();
+let A = new f();
 class h extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteGIF", [

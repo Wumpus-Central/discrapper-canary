@@ -9,14 +9,14 @@ var i = n(158390),
     u = n(442928),
     _ = n(422533),
     E = n(475489);
-let A = new i.A(E.Mf, E.if),
-    f = new i.A(E.Mf, E.if),
+let f = new i.A(E.Mf, E.if),
+    A = new i.A(E.Mf, E.if),
     h = new a.J_(E.T, u.c$);
 function I(e) {
     return e === d.default.getId();
 }
 function p() {
-    (_.A.persist(), f.pending || (0, u.Wv)());
+    (_.A.persist(), A.pending || (0, u.Wv)());
 }
 class m extends s.A {
     actions = {
@@ -25,11 +25,11 @@ class m extends s.A {
         },
         ORB_VOID_STATE_FETCH_SUCCESS: (e) => {
             let { userId: t } = e;
-            I(t) && (A.succeed(), (0, u.c$)());
+            I(t) && (f.succeed(), (0, u.c$)());
         },
         ORB_VOID_STATE_FETCH_FAIL: (e) => {
             let { userId: t } = e;
-            I(t) && (_.A.isModalOpen || _.A.isRejected) && A.fail(u.RJ);
+            I(t) && (_.A.isModalOpen || _.A.isRejected) && f.fail(u.RJ);
         },
         ORB_VOID_CLICK: (e) => {
             let { flushNow: t } = e;
@@ -40,17 +40,17 @@ class m extends s.A {
         },
         ORB_VOID_BURN_SUCCESS: (e) => {
             let { userId: t, snapshot: n } = e;
-            I(t) && (f.succeed(), (0, u.AP)(n.balance), p());
+            I(t) && (A.succeed(), (0, u.AP)(n.balance), p());
         },
         ORB_VOID_BURN_FAILURE: (e) => {
             let { userId: t, retryable: n, error: i } = e;
-            I(t) && (n ? f.fail(u.Wv, null != i.retryAfter ? i.retryAfter * c.A.Millis.SECOND : void 0) : (0, u.RJ)());
+            I(t) && (n ? A.fail(u.Wv, null != i.retryAfter ? i.retryAfter * c.A.Millis.SECOND : void 0) : (0, u.RJ)());
         },
         ORB_VOID_MODAL_CLOSE: () => {
             (0, u.c$)();
         },
         LOGOUT: () => {
-            (h.cancel(), A.cancel(), f.cancel());
+            (h.cancel(), f.cancel(), A.cancel());
         },
     };
 }

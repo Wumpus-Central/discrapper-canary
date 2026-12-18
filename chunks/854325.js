@@ -17,8 +17,8 @@ var i = n(205693),
     u = n(284009),
     _ = n.n(u),
     E = n(577718),
-    A = n(723702);
-let f = (0, n(945810).mj)({
+    f = n(723702);
+let A = (0, n(945810).mj)({
     name: "2026-08-virtual-backgrounds-ios",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -95,7 +95,7 @@ function S() {
     if (null == e) return;
     let t = (0, s.i)(e);
     (0, h.A)() &&
-        (!(0, A.un)() || f.getConfig({ location: "applyBackgroundOption" }).enabled) &&
+        (!(0, f.un)() || A.getConfig({ location: "applyBackgroundOption" }).enabled) &&
         !o.A.hasBeenApplied &&
         null != t &&
         g(t, { track: !1 }).catch(I.tEg);

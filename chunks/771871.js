@@ -45,9 +45,9 @@ function E() {
         ],
     });
 }
-function A(e) {
-    let { desc: t, disabled: n, leadingIcon: a, name: d, value: _, isSelected: A } = e,
-        f = (0, r.useRef)(null),
+function f(e) {
+    let { desc: t, disabled: n, leadingIcon: a, name: d, value: _, isSelected: f } = e,
+        A = (0, r.useRef)(null),
         h = (0, r.useRef)(null),
         I = r.useId(),
         p = `${I}label`,
@@ -61,11 +61,11 @@ function A(e) {
                 N.current = !0;
                 return;
             }
-            S(A ? "animateIn" : "animateOut");
-        }, [A]),
+            S(f ? "animateIn" : "animateOut");
+        }, [f]),
         (0, i.jsx)(o.vN, {
-            focusTarget: f,
-            ringTarget: f,
+            focusTarget: A,
+            ringTarget: A,
             within: !0,
             children: (0, i.jsxs)(l.sx, {
                 className: s()(u.radioGroupOption, {
@@ -78,7 +78,7 @@ function A(e) {
                 inputRef: h,
                 "aria-labelledby": p,
                 "aria-describedby": g ? m : void 0,
-                ref: f,
+                ref: A,
                 children: [
                     (0, i.jsx)(E, {}),
                     null != a &&
@@ -104,7 +104,7 @@ function A(e) {
         })
     );
 }
-function f(e) {
+function A(e) {
     let { onChange: t, options: n, value: r, disabled: a = !1, "aria-labelledby": s, ...o } = e,
         c =
             null != t
@@ -128,7 +128,7 @@ function f(e) {
                 value: null != r ? String(r) : void 0,
                 children: n.map((e, t) =>
                     (0, i.jsx)(
-                        A,
+                        f,
                         { index: t, ...e, value: String(e.value), isSelected: r === e.value },
                         String(e.value),
                     ),
@@ -137,7 +137,7 @@ function f(e) {
     });
 }
 function h(e) {
-    return (0, i.jsx)(f, { ...e });
+    return (0, i.jsx)(A, { ...e });
 }
 function I(e) {
     let { disabled: t, checked: n } = e;

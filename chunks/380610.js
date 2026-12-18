@@ -12,10 +12,10 @@ let u,
 function E(e) {
     return `${location.protocol}//${location.host}${e}`;
 }
-let A = RegExp("^https://(?:ptb\\.|canary\\.)?(discordapp|discord)\\.com/__development/link/?\\?[\\S]+$", "i"),
-    f = RegExp("^dev://branch/([\\w-./]+)$", "i");
+let f = RegExp("^https://(?:ptb\\.|canary\\.)?(discordapp|discord)\\.com/__development/link/?\\?[\\S]+$", "i"),
+    A = RegExp("^dev://branch/([\\w-./]+)$", "i");
 function h(e) {
-    return null != e && f.test(e);
+    return null != e && A.test(e);
 }
 let I = new Set([
         "canary.discord.com",
@@ -59,7 +59,7 @@ n.d(
             if (h(e))
                 return Promise.resolve(
                     (function (e) {
-                        let t = e.match(f);
+                        let t = e.match(A);
                         if (null == t || 2 !== t.length) return null;
                         let n = (0, l.r_)();
                         return {
@@ -93,7 +93,7 @@ n.d(
             return { payload: t.query.s, url: r.GP(t) };
         },
         vS: function (e) {
-            return null != e && (A.test(e) || (0, d.e)(e));
+            return null != e && (f.test(e) || (0, d.e)(e));
         },
     },
 );

@@ -107,7 +107,7 @@ class u extends d.A {
                                                                                   }
                                                                                 : void 0,
                                                                     },
-                                                                    shared: A(t.shared),
+                                                                    shared: f(t.shared),
                                                                 }
                                                             );
                                                         case c.h5.BASIC:
@@ -140,7 +140,7 @@ class u extends d.A {
                                                                                   }
                                                                                 : void 0,
                                                                     },
-                                                                    shared: A(n.shared),
+                                                                    shared: f(n.shared),
                                                                 }
                                                             );
                                                     }
@@ -294,7 +294,7 @@ function E(e) {
         consumed: { heroUrl: e.consumed.hero_url },
     };
 }
-function A(e) {
+function f(e) {
     var t;
     let { progress_indicator: n, navigation: i, help_center: r } = e;
     return {
@@ -306,10 +306,10 @@ function A(e) {
                     ? {
                           inProgress:
                               null != (t = n.indicator_reward_states).in_progress
-                                  ? { progressSteps: t.in_progress.progress_steps.map(f) }
+                                  ? { progressSteps: t.in_progress.progress_steps.map(A) }
                                   : void 0,
-                          earned: null != t.earned ? f(t.earned) : void 0,
-                          consumed: null != t.consumed ? f(t.consumed) : void 0,
+                          earned: null != t.earned ? A(t.earned) : void 0,
+                          consumed: null != t.consumed ? A(t.consumed) : void 0,
                       }
                     : void 0,
             assets: {
@@ -328,7 +328,7 @@ function A(e) {
         helpCenter: null != r ? { text: r.text, id: r.id } : void 0,
     };
 }
-function f(e) {
+function A(e) {
     return { title: e.title, description: e.description };
 }
 n.d(

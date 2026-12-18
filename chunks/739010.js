@@ -13,7 +13,7 @@ var i,
         (a[(a.CLASSIFICATION_UPHELD = 2)] = "CLASSIFICATION_UPHELD"),
         (a[(a.CLASSIFICATION_INVALIDATED = 3)] = "CLASSIFICATION_INVALIDATED"),
         a),
-    A =
+    f =
         (((s = {})[(s.BAN = 0)] = "BAN"),
         (s[(s.TEMP_BAN = 1)] = "TEMP_BAN"),
         (s[(s.GLOBAL_QUARANTINE = 2)] = "GLOBAL_QUARANTINE"),
@@ -33,7 +33,7 @@ var i,
         (s[(s.USER_MESSAGE_REMOVAL = 16)] = "USER_MESSAGE_REMOVAL"),
         (s[(s.GUILD_DELETE = 20)] = "GUILD_DELETE"),
         s),
-    f =
+    A =
         (((l = {})[(l.ALL_GOOD = 100)] = "ALL_GOOD"),
         (l[(l.LIMITED = 200)] = "LIMITED"),
         (l[(l.VERY_LIMITED = 300)] = "VERY_LIMITED"),
@@ -52,4 +52,4 @@ var i,
         (d[(d.IN_APP = 2)] = "IN_APP"),
         d),
     p = (((c = {})[(c.PENDING = 0)] = "PENDING"), (c[(c.SUCCESS = 1)] = "SUCCESS"), (c[(c.FAILED = 2)] = "FAILED"), c);
-n.d(t, {}, { Il: I, PN: f, RH: h, Wi: E, X2: A, Xo: u, Z9: _, nU: p });
+n.d(t, {}, { Il: I, PN: A, RH: h, Wi: E, X2: f, Xo: u, Z9: _, nU: p });

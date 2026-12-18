@@ -10,8 +10,8 @@ var r = n(855986),
     u = n(506326),
     _ = n(409626),
     E = n(692969),
-    A = n(301252),
-    f = n(287809),
+    f = n(301252),
+    A = n(287809),
     h = n(860447),
     I = n(804630),
     p = n(742782);
@@ -25,7 +25,7 @@ function m(e) {
             trackEntryPointImpression: !0,
         }),
         c = null != n && !(0, d.A)(n) && null != n.party,
-        f = null != t.state && t.state.length > 0 && !c;
+        A = null != t.state && t.state.length > 0 && !c;
     return (0, i.jsxs)("div", {
         className: p.ec,
         children: [
@@ -62,7 +62,7 @@ function m(e) {
                                           children: t.details,
                                       })
                                     : null,
-                                f
+                                A
                                     ? (0, i.jsx)(l.E, {
                                           variant: "body-xs/normal",
                                           color: "text-muted",
@@ -74,9 +74,9 @@ function m(e) {
                                     ? (0, i.jsxs)(u.mG, {
                                           location: u.N5.VOICE_USER_POPOUT,
                                           children: [
-                                              (0, i.jsx)(A.QA, { activity: n }),
-                                              (0, i.jsx)(A.cy, { activity: n }),
-                                              (0, i.jsx)(A.Rq, { activity: n }),
+                                              (0, i.jsx)(f.QA, { activity: n }),
+                                              (0, i.jsx)(f.cy, { activity: n }),
+                                              (0, i.jsx)(f.Rq, { activity: n }),
                                           ],
                                       })
                                     : null,
@@ -103,14 +103,14 @@ n.d(
                     showHeader: u = !0,
                     buttonVariant: _ = "primary",
                 } = e,
-                E = (0, r.bG)([f.default], () => (null != a ? f.default.getUser(a) : null), [a]);
+                E = (0, r.bG)([A.default], () => (null != a ? A.default.getUser(a) : null), [a]);
             if (null == E) return null;
-            let A = (0, I.Gf)(E.id, n, s);
+            let f = (0, I.Gf)(E.id, n, s);
             return (0, i.jsxs)("div", {
                 children: [
-                    A.isSpotify
-                        ? (0, i.jsx)(I.vP, { resolvedActivity: A, showHeader: u })
-                        : (0, i.jsx)(m, { resolvedActivity: A, presenceActivity: n, showHeader: u }),
+                    f.isSpotify
+                        ? (0, i.jsx)(I.vP, { resolvedActivity: f, showHeader: u })
+                        : (0, i.jsx)(m, { resolvedActivity: f, presenceActivity: n, showHeader: u }),
                     (0, i.jsx)(c.A, {
                         type: null != l ? o.M.STREAM_PREVIEW : o.M.VOICE_CHANNEL,
                         activity: n,

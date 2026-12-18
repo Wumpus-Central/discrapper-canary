@@ -10,8 +10,8 @@ var i = n(649852),
     u = n(833473),
     _ = n(386723),
     E = n(855302),
-    A = n(854325),
-    f = n(443637),
+    f = n(854325),
+    A = n(443637),
     h = n(734057),
     I = n(24898),
     p = n(495867),
@@ -39,12 +39,12 @@ function b(e, t, n, i) {
         u = I.Ay.getMediaEngine().getAudioSubsystem(),
         _ = I.Ay.getMediaEngine().getAudioLayer();
     T.default.track(N.HAw.MEDIA_DEVICE_CHANGED, {
-        device_from_name: f.A.getCertifiedDeviceName(t, null != d ? d.name : ""),
-        device_to_name: f.A.getCertifiedDeviceName(n, null != c ? c.name : ""),
+        device_from_name: A.A.getCertifiedDeviceName(t, null != d ? d.name : ""),
+        device_to_name: A.A.getCertifiedDeviceName(n, null != c ? c.name : ""),
         device_from_hardware_id: "Video" === i ? null : (0, o.A)(d?.hardwareId),
         device_to_hardware_id: "Video" === i ? null : (0, o.A)(c?.hardwareId),
         device_type: i,
-        device_is_certified: f.A.isCertified(n),
+        device_is_certified: A.A.isCertified(n),
         location: r,
         location_stack: a,
         voice_channel_type: l?.type,
@@ -352,7 +352,7 @@ n.d(
                     s.h.dispatch({ type: "AUDIO_SET_SUBSYSTEM", subsystem: e }));
             },
             setVideoEnabled(e) {
-                (e && (0, A.PX)(), s.h.dispatch({ type: "MEDIA_ENGINE_SET_VIDEO_ENABLED", enabled: e }));
+                (e && (0, f.PX)(), s.h.dispatch({ type: "MEDIA_ENGINE_SET_VIDEO_ENABLED", enabled: e }));
             },
             setGoLiveSource(e) {
                 (e?.qualityOptions != null &&

@@ -10,7 +10,7 @@ var i = n(582128),
     u = n(873119),
     _ = n(98424),
     E = n(280164);
-let A = new Set([
+let f = new Set([
         "ada",
         "agda",
         "ansi",
@@ -114,7 +114,7 @@ let A = new Set([
         "zig",
         "zsh",
     ]),
-    f = /^[a-z0-9_+\-.#]+$/,
+    A = /^[a-z0-9_+\-.#]+$/,
     h = {
         h: "cpp",
         hpp: "cpp",
@@ -245,14 +245,14 @@ let A = new Set([
         "julia-repl": "julia",
         jldoctest: "julia",
     },
-    I = new Set([...A, ...Object.keys(h)]);
+    I = new Set([...f, ...Object.keys(h)]);
 function p(e) {
     if (null == e) return;
     let t = e.toLowerCase();
-    if (!f.test(t)) return;
-    if (A.has(t)) return t;
+    if (!A.test(t)) return;
+    if (f.has(t)) return t;
     let n = h[t];
-    if (null != n && A.has(n)) return n;
+    if (null != n && f.has(n)) return n;
 }
 let m = new (s())({ max: 256 }),
     g = new (s())({ max: 256 }),
@@ -270,7 +270,7 @@ function C(e, t) {
         s = i.use(a),
         l = (0, E.F0)(e ?? "", r),
         u = i.useMemo(() => o()(`${l}\0${e}\0${t}`), [l, e, t]),
-        A = i.useCallback(
+        f = i.useCallback(
             function () {
                 let n,
                     i = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : s;
@@ -294,14 +294,14 @@ function C(e, t) {
             },
             [u, t, l, s, e],
         ),
-        [f, h] = i.useState(A);
+        [A, h] = i.useState(f);
     return (
         i.useEffect(() => {
-            h(A());
-        }, [A]),
+            h(f());
+        }, [f]),
         i.useEffect(() => {
             let t,
-                n = f?.missingInjections;
+                n = A?.missingInjections;
             if (null == n || 0 === n.length) return;
             let i =
                 (null == (t = S.get(u)) &&
@@ -321,7 +321,7 @@ function C(e, t) {
                     if (!n && i === a) return;
                     let l = await i;
                     if (s) return;
-                    let o = A(l);
+                    let o = f(l);
                     h((e) =>
                         null != e &&
                         null != o &&
@@ -335,8 +335,8 @@ function C(e, t) {
                     s = !0;
                 }
             );
-        }, [u, l, A, f?.missingInjections, a, e, r]),
-        f?.html ?? null
+        }, [u, l, f, A?.missingInjections, a, e, r]),
+        A?.html ?? null
     );
 }
 let O = Object.fromEntries(r.W$.map((e, t) => [e, `var(--custom-ansi-color-${t})`])),

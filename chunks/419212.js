@@ -25,7 +25,7 @@ class E extends i.Ay.Store {
         return null != e && e === d && c;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     PREMIUM_PAYMENT_SUBSCRIBE_FAIL: u,
     PREMIUM_PAYMENT_UPDATE_FAIL: u,
     PREMIUM_PAYMENT_SUBSCRIBE_SUCCESS: function () {
@@ -63,4 +63,4 @@ let A = new E(r.h, {
         c = !0;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

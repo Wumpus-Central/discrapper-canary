@@ -26,10 +26,10 @@ function E(e) {
                     : (t.state = s.elq.EXPIRED);
           });
 }
-function A(e) {
+function f(e) {
     d.get(e)?.transient && d.delete(e);
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "InviteStore";
     getInvite(e) {
         return l.get(e);
@@ -50,7 +50,7 @@ class f extends i.Ay.Store {
         return u.get(e);
     }
 }
-let h = new f(r.h, {
+let h = new A(r.h, {
     INVITE_RESOLVE: function (e) {
         let { code: t } = e,
             n = (0, a.y$)(t);
@@ -116,11 +116,11 @@ let h = new f(r.h, {
     DISPLAYED_INVITE_SHOW: function (e) {
         let { code: t } = e;
         if (!d.get(t)?.transient) return !1;
-        A(t);
+        f(t);
     },
     INVITE_ACCEPT: function (e) {
         return (
-            A(e.code ?? ""),
+            f(e.code ?? ""),
             _(e.code, (e) => {
                 e.state = s.elq.ACCEPTING;
             })
@@ -128,7 +128,7 @@ let h = new f(r.h, {
     },
     INVITE_ACCEPT_SUCCESS: function (e) {
         return (
-            A(e.code),
+            f(e.code),
             _(e.code, (t) => {
                 ((t.state = s.elq.ACCEPTED),
                     (t.guild = e.invite.guild),

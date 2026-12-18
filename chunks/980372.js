@@ -10,20 +10,20 @@ var i = n(310953),
     u = n(839067),
     _ = n(645959),
     E = n(403362),
-    A = n(265422),
-    f = n(652215),
+    f = n(265422),
+    A = n(652215),
     h = n(746080);
 let I = () => {
     let e = s.A.getMessageRequestsCount() > 0 || l.A.getSpamChannelsCount() > 0;
     return [
-        f.BVt.FRIENDS,
-        (0, a.HF)("navigateToChannel") ? f.BVt.ICYMI : null,
-        c.A.hasLibraryApplication() && !d.l_.getSetting() ? f.BVt.APPLICATION_LIBRARY : null,
-        e ? f.BVt.MESSAGE_REQUESTS : null,
-        f.BVt.APPLICATION_STORE,
-        f.BVt.COLLECTIBLES_SHOP,
-        d.dm.getSetting() ? f.BVt.FAMILY_CENTER : null,
-        f.BVt.QUEST_HOME,
+        A.BVt.FRIENDS,
+        (0, a.HF)("navigateToChannel") ? A.BVt.ICYMI : null,
+        c.A.hasLibraryApplication() && !d.l_.getSetting() ? A.BVt.APPLICATION_LIBRARY : null,
+        e ? A.BVt.MESSAGE_REQUESTS : null,
+        A.BVt.APPLICATION_STORE,
+        A.BVt.COLLECTIBLES_SHOP,
+        d.dm.getSetting() ? A.BVt.FAMILY_CENTER : null,
+        A.BVt.QUEST_HOME,
     ].filter(E.Vq);
 };
 function p() {
@@ -42,8 +42,8 @@ function p() {
             let c = l[d];
             if (I().includes(c)) {
                 let e;
-                ((e = u.A.getCurrentRoute()), c === f.BVt.APPLICATION_STORE && null != e ? (0, A.a)(e) : (0, A.a)(c));
-            } else ((n = f.ME), (0, A.i)(n, c));
+                ((e = u.A.getCurrentRoute()), c === A.BVt.APPLICATION_STORE && null != e ? (0, f.a)(e) : (0, f.a)(c));
+            } else ((n = A.ME), (0, f.i)(n, c));
         })(e);
     else {
         var n, a, s;
@@ -54,7 +54,7 @@ function p() {
             (n = (null != l ? d.indexOf(l) : -1) + e),
             (a = d.length),
             (s = d[n < 0 ? a - 1 : n >= a ? 0 : n]),
-            (0, A.i)(t, s));
+            (0, f.i)(t, s));
     }
 }
 var m = n(963169),
@@ -69,10 +69,10 @@ let C = { binds: ["alt+down"], comboKeysBindGlobal: !0, action: () => (p(), !1) 
         comboKeysBindGlobal: !0,
         action() {
             let e;
-            if (null != S.A.getGuildId()) e = f.ME;
+            if (null != S.A.getGuildId()) e = A.ME;
             else {
                 let t = S.A.getLastSelectedGuildId();
-                null != t && ((e = t), (0, A.i)(t, T.Ay.getChannelId(t)));
+                null != t && ((e = t), (0, f.i)(t, T.Ay.getChannelId(t)));
             }
             return (null != e && (0, g.u)(e), !1);
         },

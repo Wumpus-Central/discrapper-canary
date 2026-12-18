@@ -9,8 +9,8 @@ var i = n(812729),
     u = n(495867),
     _ = n(994500),
     E = n(309010),
-    A = n(287809),
-    f = n(488926),
+    f = n(287809),
+    A = n(488926),
     h = n(63995),
     I = n(597886),
     p = n(82149),
@@ -26,7 +26,7 @@ function C() {
         let t = m.A.getStageInstanceByChannel(e);
         if (null == t) return null;
         let n = d.A.getChannel(e);
-        if (null == n || !f.Ib(S.xBc.VIEW_CHANNEL, n)) return null;
+        if (null == n || !A.Ib(S.xBc.VIEW_CHANNEL, n)) return null;
         let i = c.A.getGuild(n.getGuildId());
         if (null == i || !i.features.has(S.GuildFeatures.DISCOVERABLE)) return null;
         let r = (0, p.eL)(n, t),
@@ -38,7 +38,7 @@ function C() {
             R = s?.party?.size != null ? s.party.size[1] : 0;
         return {
             application_id: T.SS,
-            name: t.topic ?? n.topic ?? (0, o.m1)(n, A.default, _.A),
+            name: t.topic ?? n.topic ?? (0, o.m1)(n, f.default, _.A),
             type: (0, g.xn)(n.id) ? a.$.WATCHING : a.$.LISTENING,
             timestamps: { start: s?.timestamps?.start ?? new Date().getTime() },
             assets: { small_image: i.icon ?? void 0, small_text: i.name },

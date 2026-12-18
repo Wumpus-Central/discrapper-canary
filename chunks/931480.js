@@ -24,7 +24,7 @@ class E extends r.Ay.Store {
         return null == t || 0 === t.size ? d : Array.from(t.values());
     }
 }
-let A = new E(a.h, {
+let f = new E(a.h, {
     MESSAGE_CREATE: function (e) {
         let t,
             { channelId: n, message: r } = e;
@@ -86,4 +86,4 @@ let A = new E(a.h, {
     OVERLAY_INITIALIZE: _,
     LOGOUT: _,
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

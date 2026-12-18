@@ -10,8 +10,8 @@ var l = n(927813),
     u = n(652215);
 let _ = 10 * l.A.Millis.SECOND,
     E = 1.5 * l.A.Millis.SECOND,
-    A = {},
     f = {},
+    A = {},
     h = {},
     I = Object.freeze({}),
     p = Object.freeze({});
@@ -23,36 +23,36 @@ function g(e) {
     let a,
         l,
         { channelId: o, userId: d, guildId: c, customTypingIndicatorConfig: u } = e,
-        E = { ...(A[o] ?? I) };
+        E = { ...(f[o] ?? I) };
     clearTimeout(E[d]);
     let m = setTimeout(() => {
         s.h.dispatch({ type: "TYPING_STOP", channelId: o, userId: d, guildId: c });
     }, _);
     ((E[d] = m),
-        (A[o] = E),
+        (f[o] = E),
         null != c &&
             ((t = c),
             (n = o),
             (i = d),
             (r = m),
-            clearTimeout((l = { ...((a = { ...(f[t] ?? p) })[n] ?? I) })[i]),
+            clearTimeout((l = { ...((a = { ...(A[t] ?? p) })[n] ?? I) })[i]),
             (l[i] = r),
             (a[n] = l),
-            (f[t] = a)),
+            (A[t] = a)),
         void 0 !== u && h[d] !== u && (h = { ...h, [d]: u }));
 }
 function T(e) {
     let { channelId: t, userId: n, guildId: i } = e,
-        r = A[t];
+        r = f[t];
     if (null == r || null == r[n]) return !1;
     let a = { ...r };
     if (
         (clearTimeout(a[n]),
         delete a[n],
-        (A[t] = a),
+        (f[t] = a),
         null != i &&
             (function (e, t, n) {
-                let i = f[e];
+                let i = A[e];
                 if (null == i) return;
                 let r = i[t];
                 if (null == r || null == r[n]) return;
@@ -60,16 +60,16 @@ function T(e) {
                 delete a[n];
                 let s = { ...i };
                 (0 === Object.keys(a).length ? delete s[t] : (s[t] = a),
-                    0 === Object.keys(s).length ? delete f[e] : (f[e] = s));
+                    0 === Object.keys(s).length ? delete A[e] : (A[e] = s));
             })(i, t, n),
-        n in h && !Object.values(A).some((e) => n in e))
+        n in h && !Object.values(f).some((e) => n in e))
     ) {
         let e = { ...h };
         (delete e[n], (h = e));
     }
 }
 function S() {
-    ((A = {}), (f = {}), (h = {}));
+    ((f = {}), (A = {}), (h = {}));
 }
 class N extends r.Ay.Store {
     initialize() {
@@ -77,13 +77,13 @@ class N extends r.Ay.Store {
     }
     static displayName = "TypingStore";
     getTypingUsers(e) {
-        return A[e] ?? I;
+        return f[e] ?? I;
     }
     getTypingUsersByGuild(e) {
-        return f[e] ?? p;
+        return A[e] ?? p;
     }
     isTyping(e, t) {
-        return null != (A[e] ?? I)[t];
+        return null != (f[e] ?? I)[t];
     }
     getCustomTypingIndicatorConfig(e) {
         return h[e] ?? null;
@@ -108,7 +108,7 @@ let C = new N(s.h, {
                     n !== o.default.getId() ||
                     null == i.timeout ||
                     ((i.timeout = null),
-                    ((e = A[t] ?? I) === I ? 0 : Object.keys(e).length) > 5 ||
+                    ((e = f[t] ?? I) === I ? 0 : Object.keys(e).length) > 5 ||
                         a.Bo.post({ url: u.Rsh.TYPING(t), oldFormErrors: !0, rejectWithError: !0 }).then((e) => {
                             if (200 === e.status) {
                                 let n = e.body.message_send_cooldown_ms ?? 0,

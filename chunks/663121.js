@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(127334),
     _ = n(456501),
     E = n(707597),
-    A = n(20619),
-    f = n(693755),
+    f = n(20619),
+    A = n(693755),
     h = n(457864),
     I = n(131872),
     p = n(231164),
@@ -68,11 +68,11 @@ n.d(
                 fixedHeight: M.fixedHeight,
                 roundCorners: !0,
                 resizeConfig: { minWidth: M.sizeBounds.minWidth, maxWidth: M.sizeBounds.maxWidth, allowOvershoot: !1 },
-                onResizeEnd: (e) => (0, A.CS)((0, f.LI)(e, L)),
+                onResizeEnd: (e) => (0, f.CS)((0, A.LI)(e, L)),
                 onDragStart: v.handleDragStart,
                 onDragRelease: v.handleDragRelease,
                 onDragSettle: v.handleDragSettle,
-                onMove: (e, t) => (0, A._h)(t),
+                onMove: (e, t) => (0, f._h)(t),
                 children: (0, i.jsxs)("div", {
                     className: T.MT,
                     "data-media-pip-window": !0,
@@ -118,7 +118,7 @@ n.d(
                                                     "ArrowDown" === e.key ||
                                                     ("ArrowUp" !== e.key &&
                                                         [m.CUs.BOTTOM_LEFT, m.CUs.BOTTOM_RIGHT].includes(C));
-                                            (0, A._h)(
+                                            (0, f._h)(
                                                 n
                                                     ? t
                                                         ? m.CUs.BOTTOM_RIGHT

@@ -16,8 +16,8 @@ let o = (e, t) => `${t}-${e}`,
         (e) => `${e.since}`,
     ),
     E = 0,
-    A = 0,
-    f = 0;
+    f = 0,
+    A = 0;
 function h() {
     let e = 0,
         t = 0,
@@ -32,8 +32,8 @@ function h() {
         }
     }),
         (E = e),
-        (A = t),
-        (f = n));
+        (f = t),
+        (A = n));
 }
 function I(e) {
     _.set(o(e.id, e.applicationId), e);
@@ -50,10 +50,10 @@ class m extends i.Ay.Store {
         return E;
     }
     getPendingOutgoingCount() {
-        return A;
+        return f;
     }
     getGameFriendCount() {
-        return f;
+        return A;
     }
     getGameFriendsForApplication(e) {
         return _.values(d(e), !0).filter((e) => e.type === l.eA$.FRIEND);

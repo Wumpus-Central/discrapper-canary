@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(787763),
     _ = n(311043),
     E = n(293432),
-    A = n(46653),
-    f = n(760751),
+    f = n(46653),
+    A = n(760751),
     h = n(723702),
     I = n(9302),
     p = n(211753),
@@ -153,7 +153,7 @@ function Q(e, t) {
         return v
             ? { ...(0, N.O4)(n), source: g.yp.LEGACY_ENABLED, reason: "Legacy overlay enabled only" }
             : { ...i, overlayMethod: g.Ue.Disabled, source: g.yp.LEGACY_ENABLED, reason: "Legacy overlay disabled" };
-    let r = f.A.findGame(n)?.id,
+    let r = A.A.findGame(n)?.id,
         a = (0, N.zi)(n) || C.A.isLimitedInteractionOverrideEnabled(n.id ?? r);
     switch (t) {
         case l.aI.MINIMIZED:
@@ -200,7 +200,7 @@ async function J(e) {
         return;
     }
     if (!(W() || v)) return void b.verbose(`Skipping track for pid ${e} - overlay is disabled`);
-    if (!A.default.isAuthenticated()) return void b.verbose(`Skipping track for pid ${e} - not authenticated`);
+    if (!f.default.isAuthenticated()) return void b.verbose(`Skipping track for pid ${e} - not authenticated`);
     let t = await (async function (e) {
         let t = Y(e);
         if (null != t) return t;
@@ -208,7 +208,7 @@ async function J(e) {
             i = Date.now();
         if (null == n) return (b.error(`Tried to track game ${e} but it was not found in RunningGameStore`), null);
         let { enabledOOP: r, enabledLegacy: a, ...s } = (0, u.hw)(n),
-            l = f.A.findGame(n),
+            l = A.A.findGame(n),
             o = (await (0, N.E1)(e, 0)) ?? n.fullscreenType,
             d = Date.now();
         b.verbose(`Tracking game ${e} for overlay`);
@@ -492,7 +492,7 @@ function ed() {
 class ec extends i.Ay.Store {
     static displayName = "OverlayRenderStore";
     initialize() {
-        (this.waitFor(A.default, f.A, c.A, _.A, C.A, R.A, E.A, u.Ay),
+        (this.waitFor(f.default, A.A, c.A, _.A, C.A, R.A, E.A, u.Ay),
             this.syncWith([c.A], ed),
             this.syncWith([_.A], ei));
     }

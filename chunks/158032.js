@@ -55,13 +55,13 @@ n.d(
                 let _ = (0, o.EL)(e);
                 r()(null != _, "Expected existing premium plan");
                 let E = (0, o.GX)(e, _.planId),
-                    A = void 0 !== n ? n.toLowerCase() : e.currency;
+                    f = void 0 !== n ? n.toLowerCase() : e.currency;
                 ((0, l.U)(e, t, u),
                     await s.nV(
                         e,
                         { status: d.Dmq.ACTIVE, paymentSource: i, items: E, currency: n },
-                        { amount: 0, currency: A },
-                        (0, o.UC)(E, A, i?.id),
+                        { amount: 0, currency: f },
+                        (0, o.UC)(E, f, i?.id),
                         t,
                         c,
                         u,

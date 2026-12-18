@@ -17,14 +17,14 @@ function E(e, t) {
         (0, o.A)([e, ...t, i])
     );
 }
-let A = { enableBuildOverrides: !1, enableEmojiClick: !0 },
-    f = r().once(() => E(l.Ay.RULES, [(0, s.Ay)({ enableBuildOverrides: !0 })])),
-    h = r().once(() => (0, o.A)([f(), (0, s.r3)()])),
-    I = r().once(() => r().omit(E(l.Ay.RULES, [(0, s.Ay)(A)]), "paragraph", "newline"));
+let f = { enableBuildOverrides: !1, enableEmojiClick: !0 },
+    A = r().once(() => E(l.Ay.RULES, [(0, s.Ay)({ enableBuildOverrides: !0 })])),
+    h = r().once(() => (0, o.A)([A(), (0, s.r3)()])),
+    I = r().once(() => r().omit(E(l.Ay.RULES, [(0, s.Ay)(f)]), "paragraph", "newline"));
 function p() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
     return (0, s.Ay)({
-        ...A,
+        ...f,
         emojiTooltipPosition: "bottom",
         shouldCloseDefaultModals: !0,
         shouldStopPropagation: !0,
@@ -43,21 +43,21 @@ let m = r().once(() =>
             { shouldStopPropagation: !0 },
         ),
     ),
-    T = r().once(() => E(l.Ay.VOICE_CHANNEL_STATUS_RULES, [(0, s.Ay)({ ...A, enableEmojiClick: !1 })])),
-    S = r().once(() => E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(A)])),
-    N = r().once(() => r().omit(E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(A)]), _, "channelOrMessageUrl", "mediaPostLink")),
-    C = r().once(() => E(l.Ay.INLINE_REPLY_RULES, [(0, s.Ay)(A)])),
-    O = r().once(() => E(l.Ay.GUILD_VERIFICATION_FORM_RULES, [(0, s.Ay)(A)])),
+    T = r().once(() => E(l.Ay.VOICE_CHANNEL_STATUS_RULES, [(0, s.Ay)({ ...f, enableEmojiClick: !1 })])),
+    S = r().once(() => E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(f)])),
+    N = r().once(() => r().omit(E(l.Ay.EMBED_TITLE_RULES, [(0, s.Ay)(f)]), _, "channelOrMessageUrl", "mediaPostLink")),
+    C = r().once(() => E(l.Ay.INLINE_REPLY_RULES, [(0, s.Ay)(f)])),
+    O = r().once(() => E(l.Ay.GUILD_VERIFICATION_FORM_RULES, [(0, s.Ay)(f)])),
     R = r().once(() => {
-        let e = { ...A, shouldStopPropagation: !0 };
+        let e = { ...f, shouldStopPropagation: !0 };
         return E(l.Ay.GUILD_EVENT_RULES, [(0, s.Ay)(e)], e);
     }),
     y = r().once(() => r().omit(R(), "subtext")),
-    L = r().once(() => (0, o.A)([l.Ay.POLL_RULES, (0, s.Ay)(A)])),
-    b = r().once(() => E(l.Ay.AUTO_MODERATION_SYSTEM_MESSAGE_RULES, [(0, s.Ay)(A)])),
+    L = r().once(() => (0, o.A)([l.Ay.POLL_RULES, (0, s.Ay)(f)])),
+    b = r().once(() => E(l.Ay.AUTO_MODERATION_SYSTEM_MESSAGE_RULES, [(0, s.Ay)(f)])),
     D = r().once(() =>
         r().omit(
-            E(l.Ay.RULES, [(0, s.Ay)(A)]),
+            E(l.Ay.RULES, [(0, s.Ay)(f)]),
             "paragraph",
             "newline",
             "strong",
@@ -71,7 +71,7 @@ let m = r().once(() =>
         ),
     ),
     v = { text: l.Ay.RULES.text },
-    P = r().once(() => u(f())),
+    P = r().once(() => u(A())),
     M = r().once(() => u(h())),
     U = r().once(() => u(m())),
     w = r().once(() => u(g())),
@@ -84,7 +84,7 @@ let m = r().once(() =>
     H = r().once(() => u(b())),
     j = r().once(() => u(I())),
     W = r().once(() => u(L())),
-    Y = r().once(() => a.X(f())),
+    Y = r().once(() => a.X(A())),
     K = r().once(() => a.X(m())),
     $ = r().once(() => a.X(S())),
     z = r().once(() => a.X(N())),
@@ -94,9 +94,9 @@ let m = r().once(() =>
     J = {
         combineAndInjectMentionRule: E,
         createReactRules: s.Ay,
-        defaultReactRuleOptions: A,
+        defaultReactRuleOptions: f,
         get defaultRules() {
-            return f();
+            return A();
         },
         get topicRules() {
             return m();

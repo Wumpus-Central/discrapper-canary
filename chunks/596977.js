@@ -126,19 +126,19 @@ function E(e) {
         { result: r }
     );
 }
-let A = 0;
-function f() {
-    (0, r.C)(_.length > 0 || A > 0 ? E : null);
+let f = 0;
+function A() {
+    (0, r.C)(_.length > 0 || f > 0 ? E : null);
 }
 n.d(
     t,
     {},
     {
         L0: function () {
-            (A++, f());
+            (f++, A());
             let e = !1;
             return () => {
-                e || ((e = !0), A--, f());
+                e || ((e = !0), f--, A());
             };
         },
         uE: function (e, t) {
@@ -146,13 +146,13 @@ n.d(
             let n = { iframeId: e, recorded: [] };
             return (
                 t?.beneathBatches === !0 ? _.push(n) : _.unshift(n),
-                f(),
+                A(),
                 {
                     iframeId: e,
                     drain: () => n.recorded.splice(0, n.recorded.length),
                     end: () => {
                         let e = _.indexOf(n);
-                        -1 !== e && (_.splice(e, 1), f());
+                        -1 !== e && (_.splice(e, 1), A());
                     },
                 }
             );

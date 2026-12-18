@@ -6,10 +6,10 @@ var i = n(776231),
     o = n(832628),
     d = n(823894),
     c = n(652215);
-let { API_ENDPOINT: u, MEDIA_PROXY_ENDPOINT: _, PROJECT_ENV: E, ASSET_ENDPOINT: A, CDN_HOST: f } = window.GLOBAL_ENV,
+let { API_ENDPOINT: u, MEDIA_PROXY_ENDPOINT: _, PROJECT_ENV: E, ASSET_ENDPOINT: f, CDN_HOST: A } = window.GLOBAL_ENV,
     h = Object.values(o.y3),
     I = decodeURIComponent(c.Rsh.STICKER_ASSET("[\\d]+", `(${h.join("|")})`)),
-    p = RegExp(`(${location.protocol}${A}|${location.protocol}${_})(${I})`, "ig"),
+    p = RegExp(`(${location.protocol}${f}|${location.protocol}${_})(${I})`, "ig"),
     m = RegExp(`${location.protocol}${u}(${I})`, "ig");
 function g(e) {
     if (null != e.cover_sticker_id) {
@@ -96,13 +96,13 @@ n.d(
                 let { getForceSdrEmojisStickersConfig: e } = n(796272);
                 u = e({ location: "sticker_url" }).enabled;
             } catch {}
-            let f = u ? "&force_sdr=true" : "",
+            let A = u ? "&force_sdr=true" : "",
                 h = s === o.y3.WEBP ? "&quality=lossless" : "";
             if ("development" !== E) {
-                if (e.format_type === o.TG.LOTTIE) return `${location.protocol}${A}${d}`;
+                if (e.format_type === o.TG.LOTTIE) return `${location.protocol}${f}${d}`;
                 let n = e.format_type === o.TG.APNG && t && !(0, l.m0)() ? "&passthrough=false" : "",
                     a = Math.min(2, (0, i.mZ)());
-                return `${location.protocol}${_}${d}?size=${(0, i.kr)(r * a)}${n}${h}${f}`;
+                return `${location.protocol}${_}${d}?size=${(0, i.kr)(r * a)}${n}${h}${A}`;
             }
             if (e.format_type === o.TG.LOTTIE && (0, l.HZ)()) return d;
             let I = `${location.protocol}${_}${d}`;

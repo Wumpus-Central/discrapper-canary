@@ -10,8 +10,8 @@ var i,
     u,
     _,
     E,
-    A,
     f,
+    A,
     h,
     I,
     p,
@@ -232,7 +232,7 @@ class V extends b.G {
             { no: 6, name: "user_ids", kind: "message", oneof: "filter", T: () => z },
             { no: 7, name: "client_locale", kind: "message", oneof: "filter", T: () => J },
             { no: 8, name: "client_location", kind: "message", oneof: "filter", T: () => en },
-            { no: 9, name: "client_ip", kind: "message", oneof: "filter", T: () => eA },
+            { no: 9, name: "client_ip", kind: "message", oneof: "filter", T: () => ef },
             { no: 10, name: "user_locale", kind: "message", oneof: "filter", T: () => q },
             { no: 11, name: "bot", kind: "message", oneof: "filter", T: () => eK },
             { no: 12, name: "user_age_range", kind: "message", oneof: "filter", T: () => ez },
@@ -251,7 +251,7 @@ class V extends b.G {
             { no: 26, name: "guild_has_feature", kind: "message", oneof: "filter", T: () => t_ },
             { no: 27, name: "user_location", kind: "message", oneof: "filter", T: () => ec },
             { no: 28, name: "user_ip", kind: "message", oneof: "filter", T: () => eh },
-            { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tA },
+            { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tf },
             { no: 31, name: "user_store_country", kind: "message", oneof: "filter", T: () => e_ },
             { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e4 },
             { no: 30, name: "negate", kind: "scalar", T: 8 },
@@ -313,7 +313,7 @@ class V extends b.G {
                 case 9:
                     r.filter = {
                         oneofKind: "clientIp",
-                        clientIp: eA.internalBinaryRead(e, e.uint32(), n, r.filter.clientIp),
+                        clientIp: ef.internalBinaryRead(e, e.uint32(), n, r.filter.clientIp),
                     };
                     break;
                 case 10:
@@ -429,7 +429,7 @@ class V extends b.G {
                 case 29:
                     r.filter = {
                         oneofKind: "installationIds",
-                        installationIds: tA.internalBinaryRead(e, e.uint32(), n, r.filter.installationIds),
+                        installationIds: tf.internalBinaryRead(e, e.uint32(), n, r.filter.installationIds),
                     };
                     break;
                 case 31:
@@ -473,7 +473,7 @@ class V extends b.G {
             "clientLocation" === e.filter.oneofKind &&
                 en.internalBinaryWrite(e.filter.clientLocation, t.tag(8, R.O0.LengthDelimited).fork(), n).join(),
             "clientIp" === e.filter.oneofKind &&
-                eA.internalBinaryWrite(e.filter.clientIp, t.tag(9, R.O0.LengthDelimited).fork(), n).join(),
+                ef.internalBinaryWrite(e.filter.clientIp, t.tag(9, R.O0.LengthDelimited).fork(), n).join(),
             "userLocale" === e.filter.oneofKind &&
                 q.internalBinaryWrite(e.filter.userLocale, t.tag(10, R.O0.LengthDelimited).fork(), n).join(),
             "bot" === e.filter.oneofKind &&
@@ -519,7 +519,7 @@ class V extends b.G {
             "userIp" === e.filter.oneofKind &&
                 eh.internalBinaryWrite(e.filter.userIp, t.tag(28, R.O0.LengthDelimited).fork(), n).join(),
             "installationIds" === e.filter.oneofKind &&
-                tA.internalBinaryWrite(e.filter.installationIds, t.tag(29, R.O0.LengthDelimited).fork(), n).join(),
+                tf.internalBinaryWrite(e.filter.installationIds, t.tag(29, R.O0.LengthDelimited).fork(), n).join(),
             "userStoreCountry" === e.filter.oneofKind &&
                 e_.internalBinaryWrite(e.filter.userStoreCountry, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
             "clientDesignId" === e.filter.oneofKind &&
@@ -1108,8 +1108,8 @@ class eE extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eA = new eE();
-class ef extends b.G {
+let ef = new eE();
+class eA extends b.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserIP",
@@ -1157,7 +1157,7 @@ class ef extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eh = new ef();
+let eh = new eA();
 class eI extends b.G {
     constructor() {
         super(
@@ -2642,8 +2642,8 @@ class tE extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tA = new tE();
-var tf = n(335871),
+let tf = new tE();
+var tA = n(335871),
     th =
         (((a = {})[(a.EXCLUSIVE = 0)] = "EXCLUSIVE"),
         (a[(a.SYNCED = 1)] = "SYNCED"),
@@ -2703,15 +2703,15 @@ var tf = n(335871),
         (E[(E.ADS_BUDGET_AB_DECISION = 4)] = "ADS_BUDGET_AB_DECISION"),
         E),
     tO =
-        (((A = {})[(A.DEFAULT = 0)] = "DEFAULT"),
-        (A[(A.OFF = 1)] = "OFF"),
-        (A[(A.OVERRIDES_ONLY = 2)] = "OVERRIDES_ONLY"),
-        A),
-    tR =
-        (((f = {})[(f.STICKY = 0)] = "STICKY"),
-        (f[(f.RANDOM_PER_CHECK = 1)] = "RANDOM_PER_CHECK"),
-        (f[(f.LEGACY_HASH = 2)] = "LEGACY_HASH"),
+        (((f = {})[(f.DEFAULT = 0)] = "DEFAULT"),
+        (f[(f.OFF = 1)] = "OFF"),
+        (f[(f.OVERRIDES_ONLY = 2)] = "OVERRIDES_ONLY"),
         f),
+    tR =
+        (((A = {})[(A.STICKY = 0)] = "STICKY"),
+        (A[(A.RANDOM_PER_CHECK = 1)] = "RANDOM_PER_CHECK"),
+        (A[(A.LEGACY_HASH = 2)] = "LEGACY_HASH"),
+        A),
     ty =
         (((h = {})[(h.LEVEL_UNSPECIFIED = 0)] = "LEVEL_UNSPECIFIED"),
         (h[(h.ORGANIZATION = 1)] = "ORGANIZATION"),
@@ -2778,10 +2778,10 @@ class tx extends b.G {
         super("discord_protos.discord_experimentation.v1.Experiment", [
             { no: 1, name: "id", kind: "scalar", T: 6 },
             { no: 2, name: "name", kind: "scalar", T: 9 },
-            { no: 3, name: "created_at", kind: "message", T: () => tf.D },
+            { no: 3, name: "created_at", kind: "message", T: () => tA.D },
             { no: 4, name: "creator_id", kind: "scalar", T: 6 },
             { no: 5, name: "version", kind: "scalar", T: 5 },
-            { no: 6, name: "edited_at", kind: "message", T: () => tf.D },
+            { no: 6, name: "edited_at", kind: "message", T: () => tA.D },
             { no: 7, name: "editor_id", kind: "scalar", T: 6 },
             { no: 8, name: "title", kind: "scalar", T: 9 },
             { no: 9, name: "description", kind: "scalar", T: 9 },
@@ -2834,10 +2834,10 @@ class tx extends b.G {
             { no: 28, name: "field_numbers_to_copy", kind: "scalar", repeat: 1, T: 5 },
             { no: 29, name: "engine_feature_flags", kind: "scalar", repeat: 2, T: 9 },
             { no: 30, name: "debug_config", kind: "message", T: () => tQ },
-            { no: 31, name: "expected_end_date", kind: "message", T: () => tf.D },
+            { no: 31, name: "expected_end_date", kind: "message", T: () => tA.D },
             { no: 32, name: "is_automated_change", kind: "scalar", T: 8 },
             { no: 44, name: "suppress_editor_mention", kind: "scalar", T: 8 },
-            { no: 33, name: "archive_at", kind: "message", T: () => tf.D },
+            { no: 33, name: "archive_at", kind: "message", T: () => tA.D },
             { no: 35, name: "guild_experiment_version", kind: "message", T: () => U.as },
             {
                 no: 36,
@@ -2943,7 +2943,7 @@ class tx extends b.G {
                     r.name = e.string();
                     break;
                 case 3:
-                    r.createdAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.createdAt);
+                    r.createdAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.createdAt);
                     break;
                 case 4:
                     r.creatorId = e.fixed64().toString();
@@ -2952,7 +2952,7 @@ class tx extends b.G {
                     r.version = e.int32();
                     break;
                 case 6:
-                    r.editedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.editedAt);
+                    r.editedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.editedAt);
                     break;
                 case 7:
                     r.editorId = e.fixed64().toString();
@@ -3047,7 +3047,7 @@ class tx extends b.G {
                     r.debugConfig = tQ.internalBinaryRead(e, e.uint32(), n, r.debugConfig);
                     break;
                 case 31:
-                    r.expectedEndDate = tf.D.internalBinaryRead(e, e.uint32(), n, r.expectedEndDate);
+                    r.expectedEndDate = tA.D.internalBinaryRead(e, e.uint32(), n, r.expectedEndDate);
                     break;
                 case 32:
                     r.isAutomatedChange = e.bool();
@@ -3056,7 +3056,7 @@ class tx extends b.G {
                     r.suppressEditorMention = e.bool();
                     break;
                 case 33:
-                    r.archiveAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.archiveAt);
+                    r.archiveAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.archiveAt);
                     break;
                 case 35:
                     r.guildExperimentVersion = U.as.internalBinaryRead(e, e.uint32(), n, r.guildExperimentVersion);
@@ -3124,10 +3124,10 @@ class tx extends b.G {
     internalBinaryWrite(e, t, n) {
         ("0" !== e.id && t.tag(1, R.O0.Bit64).fixed64(e.id),
             "" !== e.name && t.tag(2, R.O0.LengthDelimited).string(e.name),
-            e.createdAt && tf.D.internalBinaryWrite(e.createdAt, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
+            e.createdAt && tA.D.internalBinaryWrite(e.createdAt, t.tag(3, R.O0.LengthDelimited).fork(), n).join(),
             "0" !== e.creatorId && t.tag(4, R.O0.Bit64).fixed64(e.creatorId),
             0 !== e.version && t.tag(5, R.O0.Varint).int32(e.version),
-            e.editedAt && tf.D.internalBinaryWrite(e.editedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
+            e.editedAt && tA.D.internalBinaryWrite(e.editedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
             "0" !== e.editorId && t.tag(7, R.O0.Bit64).fixed64(e.editorId),
             "" !== e.title && t.tag(8, R.O0.LengthDelimited).string(e.title),
             "" !== e.description && t.tag(9, R.O0.LengthDelimited).string(e.description),
@@ -3175,10 +3175,10 @@ class tx extends b.G {
         if (
             (e.debugConfig && tQ.internalBinaryWrite(e.debugConfig, t.tag(30, R.O0.LengthDelimited).fork(), n).join(),
             e.expectedEndDate &&
-                tf.D.internalBinaryWrite(e.expectedEndDate, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
+                tA.D.internalBinaryWrite(e.expectedEndDate, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.isAutomatedChange && t.tag(32, R.O0.Varint).bool(e.isAutomatedChange),
             !1 !== e.suppressEditorMention && t.tag(44, R.O0.Varint).bool(e.suppressEditorMention),
-            e.archiveAt && tf.D.internalBinaryWrite(e.archiveAt, t.tag(33, R.O0.LengthDelimited).fork(), n).join(),
+            e.archiveAt && tA.D.internalBinaryWrite(e.archiveAt, t.tag(33, R.O0.LengthDelimited).fork(), n).join(),
             e.guildExperimentVersion &&
                 U.as.internalBinaryWrite(e.guildExperimentVersion, t.tag(35, R.O0.LengthDelimited).fork(), n).join(),
             0 !== e.customUnitPrefix && t.tag(36, R.O0.Varint).int32(e.customUnitPrefix),
@@ -3861,14 +3861,14 @@ class t6 extends b.G {
             { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t8 },
             { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
-            { no: 4, name: "started_at", kind: "message", T: () => tf.D },
+            { no: 4, name: "started_at", kind: "message", T: () => tA.D },
             {
                 no: 5,
                 name: "status",
                 kind: "enum",
                 T: () => ["discord_protos.discord_experimentation.v1.LifecyclePlan.StepStatus", tw, "STEP_STATUS_"],
             },
-            { no: 6, name: "paused_at", kind: "message", T: () => tf.D },
+            { no: 6, name: "paused_at", kind: "message", T: () => tA.D },
             { no: 7, name: "paused_duration", kind: "message", T: () => M },
         ]);
     }
@@ -3896,13 +3896,13 @@ class t6 extends b.G {
                     r.requireManualApproval = e.bool();
                     break;
                 case 4:
-                    r.startedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.startedAt);
+                    r.startedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.startedAt);
                     break;
                 case 5:
                     r.status = e.int32();
                     break;
                 case 6:
-                    r.pausedAt = tf.D.internalBinaryRead(e, e.uint32(), n, r.pausedAt);
+                    r.pausedAt = tA.D.internalBinaryRead(e, e.uint32(), n, r.pausedAt);
                     break;
                 case 7:
                     r.pausedDuration = M.internalBinaryRead(e, e.uint32(), n, r.pausedDuration);
@@ -3922,9 +3922,9 @@ class t6 extends b.G {
             t8.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
-            e.startedAt && tf.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
+            e.startedAt && tA.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
             0 !== e.status && t.tag(5, R.O0.Varint).int32(e.status),
-            e.pausedAt && tf.D.internalBinaryWrite(e.pausedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
+            e.pausedAt && tA.D.internalBinaryWrite(e.pausedAt, t.tag(6, R.O0.LengthDelimited).fork(), n).join(),
             e.pausedDuration &&
                 M.internalBinaryWrite(e.pausedDuration, t.tag(7, R.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;

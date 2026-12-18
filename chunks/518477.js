@@ -9,8 +9,8 @@ var i,
     u,
     _,
     E = n(70283),
-    A = n(652215),
-    f =
+    f = n(652215),
+    A =
         (((i = {}).FEATURED = "FEATURED"),
         (i.USER_INFO = "USER_INFO"),
         (i.BOT_COMMANDS = "BOT_COMMANDS"),
@@ -226,14 +226,14 @@ n.d(
         KM: "user-profile-popout",
         L7: function (e) {
             let { API_ENDPOINT: t, CDN_HOST: n } = window.GLOBAL_ENV;
-            return null != n ? `https://${n}/badge-icons/${e}.png` : `${location.protocol}${t}${A.Rsh.BADGE_ICON(e)}`;
+            return null != n ? `https://${n}/badge-icons/${e}.png` : `${location.protocol}${t}${f.Rsh.BADGE_ICON(e)}`;
         },
         LT: function (e) {
             return `widget-${e}`;
         },
         Mq: T,
         R7: I,
-        RP: f,
+        RP: A,
         bk: h,
         d6: p,
         dS: S,

@@ -22,15 +22,15 @@ var o = n(203389),
 (n(287809), n(488926));
 var _ = n(628691),
     E = n(272720),
-    A = n(56595),
-    f = n(652215);
+    f = n(56595),
+    A = n(652215);
 function h(e) {
     if (!(0, _.UN)(e.author)) return !1;
     let t = d.A.getChannel(e.channel_id);
     if (null == t) return !1;
     let n = c.A.getGuild(t.guild_id);
     if (null == n) return !1;
-    let i = (0, A.A)(n),
+    let i = (0, f.A)(n),
         r = (0, E.A)(n);
     return i && null != r;
 }
@@ -63,4 +63,4 @@ function C(e, t) {
     let i = u.A.getMessages(e).first();
     return i?.messageSnapshots?.[0]?.moderatorReport?.reported_user_id === t;
 }
-i.kg(f.xBc.ADMINISTRATOR, f.xBc.BAN_MEMBERS, f.xBc.KICK_MEMBERS, f.xBc.MODERATE_MEMBERS);
+i.kg(A.xBc.ADMINISTRATOR, A.xBc.BAN_MEMBERS, A.xBc.KICK_MEMBERS, A.xBc.MODERATE_MEMBERS);

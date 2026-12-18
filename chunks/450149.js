@@ -14,9 +14,9 @@ n.d(
             let u = null == t || null == n,
                 _ = (0, r.bG)([l.A], () => l.A.getChannel(t)),
                 E = (0, r.bG)([o.A], () => null != _ && o.A.canBasicChannel(c.hV.CONNECT, _)),
-                A = (0, r.bG)([d.Ay], () => d.Ay.getVoiceChannelId() === t),
+                f = (0, r.bG)([d.Ay], () => d.Ay.getVoiceChannelId() === t),
                 {
-                    shouldFetchPreview: f,
+                    shouldFetchPreview: A,
                     previewUrl: h,
                     isLoading: I,
                 } = (0, r.cf)([s.A], () => ({
@@ -24,10 +24,10 @@ n.d(
                     previewUrl: u ? null : s.A.getPreviewURL(e, t, n),
                     isLoading: !u && s.A.getIsPreviewLoading(e, t, n),
                 })),
-                p = E || A;
+                p = E || f;
             return (i.useEffect(() => {
-                f && !u && p && (0, a.Tp)(e, t, n);
-            }, [f, t, e, n, u, p]),
+                A && !u && p && (0, a.Tp)(e, t, n);
+            }, [A, t, e, n, u, p]),
             u || !p)
                 ? { previewUrl: void 0, isLoading: !1 }
                 : { previewUrl: h, isLoading: I };

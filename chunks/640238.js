@@ -15,8 +15,8 @@ function _(e) {
             children: c,
             confirmText: _,
             cancelText: E,
-            className: A,
-            onConfirm: f,
+            className: f,
+            onConfirm: A,
             onCancel: h,
             onClose: I,
             onCloseCallback: p,
@@ -58,7 +58,7 @@ function _(e) {
                 submitting: T,
                 onClick: async () => {
                     try {
-                        (await f?.(), I());
+                        (await A?.(), I());
                     } catch (e) {
                         throw e;
                     }
@@ -68,7 +68,7 @@ function _(e) {
             })),
         (0, i.jsxs)(d.EO, {
             "data-migration-pending": !0,
-            className: A,
+            className: f,
             transitionState: g,
             impression: C,
             parentComponent: "ConfirmModal",

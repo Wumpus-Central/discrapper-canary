@@ -1,4 +1,4 @@
-n.d(t, { wq: () => I, pW: () => f, Mj: () => m, HR: () => E, _C: () => h, Oo: () => p, F9: () => A });
+n.d(t, { wq: () => I, pW: () => A, Mj: () => m, HR: () => E, _C: () => h, Oo: () => p, F9: () => f });
 var i = n(620632),
     r = n(73153);
 n(817281);
@@ -24,7 +24,7 @@ async function E() {
         throw (r.h.dispatch({ type: "VIDEO_FILTER_ASSETS_FETCH_FAILURE", error: e }), e);
     }
 }
-async function A(e, t, n) {
+async function f(e, t, n) {
     try {
         let a = await i.Bo.post({
             url: _.Rsh.VIDEO_FILTER_ASSETS,
@@ -36,7 +36,7 @@ async function A(e, t, n) {
         throw new u(e);
     }
 }
-async function f(e) {
+async function A(e) {
     await i.Bo.del({ url: _.Rsh.VIDEO_FILTER_ASSET(e.id), rejectWithError: !1 });
     let t = (0, o.i)(l.default.getCurrentUser());
     ((0, d.d1)(t) && t.id === e.id && h(null),

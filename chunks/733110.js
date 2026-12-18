@@ -9,8 +9,8 @@ var i,
 let u = new Map(),
     _ = [],
     E = [],
-    A = "NOT_FETCHED",
-    f = new Map(),
+    f = "NOT_FETCHED",
+    A = new Map(),
     h = 0;
 function I() {
     E = (_ = [...u.values()]).filter((e) => {
@@ -19,9 +19,9 @@ function I() {
     });
 }
 function p(e, t) {
-    if (null == t) ((A = e), f.clear(), (h += 1));
+    if (null == t) ((f = e), A.clear(), (h += 1));
     else {
-        for (let n of t) f.set(n, e);
+        for (let n of t) A.set(n, e);
         h += 1;
     }
 }
@@ -40,10 +40,10 @@ class m extends r.Ay.Store {
         return E;
     }
     getFetchState() {
-        return A;
+        return f;
     }
     getFetchStateForApplication(e) {
-        return "FETCHING" === A || "FETCHED" === A ? A : (f.get(e) ?? A);
+        return "FETCHING" === f || "FETCHED" === f ? f : (A.get(e) ?? f);
     }
     getApplicationFetchStateVersion() {
         return h;
@@ -55,7 +55,7 @@ let g = new m(a.h, {
     },
     USER_AUTHORIZED_APPS_REQUEST_CANCELLED: function (e) {
         let t = !1;
-        for (let n of e.applicationIds) "FETCHING" === f.get(n) && (f.delete(n), (t = !0));
+        for (let n of e.applicationIds) "FETCHING" === A.get(n) && (A.delete(n), (t = !0));
         t && (h += 1);
     },
     USER_AUTHORIZED_APPS_REQUEST_FAILED: function (e) {
@@ -80,7 +80,7 @@ let g = new m(a.h, {
         (u.delete(i.application.id), I());
     },
     LOGOUT: function () {
-        ((u = new Map()), (_ = []), (E = []), (A = "NOT_FETCHED"), f.clear(), (h += 1));
+        ((u = new Map()), (_ = []), (E = []), (f = "NOT_FETCHED"), A.clear(), (h += 1));
     },
 });
 n.d(t, {}, { A: g, FetchState: c });

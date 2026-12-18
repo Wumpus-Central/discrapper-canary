@@ -10,7 +10,7 @@ var i = n(858899),
     u = n(287809),
     _ = n(274303),
     E = n(376463);
-class A extends l.A {
+class f extends l.A {
     actions = {
         LOGOUT: (e) => this.handleLogout(e),
         MULTI_ACCOUNT_SWITCH_START: (e) => this.handleMultiAccountSwitchStart(e),
@@ -41,11 +41,11 @@ class A extends l.A {
         return null != t && null != c.A.getChannel(t) && ((0, d.iN)(t, { navigationReplace: !0 }), !0);
     }
 }
-var f = n(573879),
+var A = n(573879),
     h = n(652215),
     I = n(146587);
 let p = "SWITCH_ACCOUNTS_TOAST",
-    m = new (class extends A {
+    m = new (class extends f {
         onSwitchStart() {}
         onSwitchSuccess(e, t) {
             setTimeout(() => {
@@ -61,6 +61,6 @@ let p = "SWITCH_ACCOUNTS_TOAST",
             (0, i.P0)({ text: I.intl.string(I.t.pqvKWA), variant: "critical", toastKey: p });
         }
         onSwitchComplete() {
-            ((0, r.Oo)(f.ov), (0, r.Oo)(f.Gl));
+            ((0, r.Oo)(A.ov), (0, r.Oo)(A.Gl));
         }
     })();

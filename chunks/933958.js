@@ -10,8 +10,8 @@ var r = n(855986),
     u = n(287809),
     _ = n(203982),
     E = n(723702),
-    A = n(646865),
-    f = n(240583),
+    f = n(646865),
+    A = n(240583),
     h = n(956518),
     I = n(878549),
     p = n(969151),
@@ -45,7 +45,7 @@ class y {
         ((this.items = []), this.invalidate());
     }
     getItems(e) {
-        let { enabled: t } = f.c.getConfig({ location: "embedded_activity_store" });
+        let { enabled: t } = A.c.getConfig({ location: "embedded_activity_store" });
         if (!t || "all" === e) return this.items;
         switch (e) {
             case "visible":
@@ -95,7 +95,7 @@ function z(e) {
             launchId: s,
             compositeInstanceId: l,
             location: E,
-            participants: f,
+            participants: A,
             contentClassification: m,
         } = {
             applicationId: e.application_id,
@@ -110,11 +110,11 @@ function z(e) {
     let C = (0, p.H)(E),
         R = 0 === (null != C ? (D.get(C)?.getItems("all") ?? O) : O).length,
         y = (v.get(E.id)?.getItems("all") ?? O).find((e) => e.applicationId === r),
-        U = f.map((e) => e.userId),
+        U = A.map((e) => e.userId),
         w = o.default.getId(),
         G = U.some((e) => e === w),
-        x = f.find((e) => e.userId === w)?.sessionId,
-        k = f.some((e) => (0, I.S)(e)),
+        x = A.find((e) => e.userId === w)?.sessionId,
+        k = A.some((e) => (0, I.S)(e)),
         F = L.get(r),
         B = M.get(P(C ?? null, r)),
         j = B?.launchParams,
@@ -125,7 +125,7 @@ function z(e) {
             compositeInstanceId: l,
             url: T,
             userIds: new Set(U),
-            participants: f,
+            participants: A,
             contentClassification: m,
             referrerId: F?.referrerId ?? j?.referrerId,
             customId: F?.customId ?? j?.customId,
@@ -148,7 +148,7 @@ function z(e) {
                               location: s,
                               participants: l,
                               isFirstActivityInChannel: E,
-                              isStart: f,
+                              isStart: A,
                               referrerId: I,
                               customId: m,
                               inviterUserId: T,
@@ -182,12 +182,12 @@ function z(e) {
                               location: s,
                               applicationId: t,
                               isFirstActivityInChannel: E,
-                              isStart: f,
+                              isStart: A,
                               participants: l,
                               embeddedActivity: P,
                               inviterUserId: T,
                           }));
-                      let M = (0, A.f)();
+                      let M = (0, f.f)();
                       (!0 === O
                           ? (H = S.Gd.DISCONNECTED)
                           : M
@@ -204,7 +204,7 @@ function z(e) {
                       launchId: s,
                       compositeInstanceId: l,
                       location: E,
-                      participants: f,
+                      participants: A,
                       isFirstActivityInChannel: R,
                       isStart: null == y,
                       referrerId: W.referrerId,

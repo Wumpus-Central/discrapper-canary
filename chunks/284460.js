@@ -1,9 +1,9 @@
-n.d(t, { hO: () => f });
-var i = n(435558),
-    l = n.n(i),
-    r = n(826059),
-    a = n(478676),
-    s = n.n(a),
+n.d(t, { hO: () => g });
+var l = n(435558),
+    i = n.n(l),
+    a = n(826059),
+    r = n(478676),
+    s = n.n(r),
     o = n(182490);
 let d = {
     ...s().defaultRules.image,
@@ -11,15 +11,15 @@ let d = {
     requiredFirstCharacters: ["!"],
     parse: (e) => ({ type: o.D.TEXT, content: e[0] }),
 };
-var c = n(862316),
-    u = n(605275);
-let g = (0, n(551965).A)([
-        l().pick(u.Ay.RULES, ["text", "link"]),
+var u = n(862316),
+    c = n(605275);
+let m = (0, n(551965).A)([
+        i().pick(c.Ay.RULES, ["text", "link"]),
         { image: d },
-        (0, c.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
+        (0, u.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
     ]),
-    m = r.aV(g);
-function f(e, t) {
-    return m(e, !0, { allowLinks: !0, ...t });
+    x = a.aV(m);
+function g(e, t) {
+    return x(e, !0, { allowLinks: !0, ...t });
 }
-r.X(g);
+a.X(m);

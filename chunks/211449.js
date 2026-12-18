@@ -10,8 +10,8 @@ var i = n(587895),
     u = n(181855),
     _ = n(969151),
     E = n(817636),
-    A = n(108959),
-    f = n(90804),
+    f = n(108959),
+    A = n(90804),
     h = n(748975),
     I = n(487887);
 function p(e) {
@@ -57,10 +57,10 @@ function p(e) {
             )
                 return !1;
             if (null != R) {
-                let e = (0, A.A)(R.id),
+                let e = (0, f.A)(R.id),
                     n = I.lk.includes(R.type);
                 if (e) {
-                    if (!(await (0, f.A)({ channelId: R.id, bypassChangeModal: null != t }))) return !1;
+                    if (!(await (0, A.A)({ channelId: R.id, bypassChangeModal: null != t }))) return !1;
                 } else if (!(0, l.pE)(R) || !n) return !1;
             } else if (null == R) return !1;
             return (

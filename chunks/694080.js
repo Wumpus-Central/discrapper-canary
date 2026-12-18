@@ -9,10 +9,10 @@ var i = n(620632),
     u = n(129230),
     _ = n(723702),
     E = n(856383),
-    A = n(682901),
-    f = n(652215);
+    f = n(682901),
+    A = n(652215);
 function h() {
-    return (0, _.m0)() ? f.kM_.GOOGLE : (0, _.un)() ? f.kM_.APPLE_ADVANCED_COMMERCE : null;
+    return (0, _.m0)() ? A.kM_.GOOGLE : (0, _.un)() ? A.kM_.APPLE_ADVANCED_COMMERCE : null;
 }
 n.d(
     t,
@@ -21,7 +21,7 @@ n.d(
         Vn: async function () {
             a.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_START" });
             try {
-                let e = (await i.Bo.get({ url: f.Rsh.CHURN_USER_OFFER, rejectWithError: !0 })).body.offer ?? null,
+                let e = (await i.Bo.get({ url: A.Rsh.CHURN_USER_OFFER, rejectWithError: !0 })).body.offer ?? null,
                     t = null != e ? l.A.createFromServer(e) : null;
                 return (
                     a.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_SUCCESS", userDiscountOffer: t }),
@@ -39,13 +39,13 @@ n.d(
             if (t) {
                 a.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_START" });
                 try {
-                    null != e && u.default.track(f.HAw.FETCH_USER_OFFER_STARTED, { call_location: e });
+                    null != e && u.default.track(A.HAw.FETCH_USER_OFFER_STARTED, { call_location: e });
                     let { offerId: t } = n,
                         I = h(),
                         p =
                             (
                                 await i.Bo.post({
-                                    url: f.Rsh.USER_OFFER,
+                                    url: A.Rsh.USER_OFFER,
                                     body:
                                         null != I || null != t
                                             ? { payment_gateway: I, offer_id: t, allow_triggers: !0 }
@@ -71,7 +71,7 @@ n.d(
                             userDiscountOffer: null != g ? l.A.createFromServer(g) : null,
                             shouldTriggerOffer: p.should_trigger_offer ?? null,
                             offerCreated: !0 === p.offer_created,
-                            availableNudge: T === A.M4.LARGE_FILE_UPLOADS || T === A.M4.CROSS_SERVER_EMOJI ? T : null,
+                            availableNudge: T === f.M4.LARGE_FILE_UPLOADS || T === f.M4.CROSS_SERVER_EMOJI ? T : null,
                         }),
                         !0
                     );
@@ -84,7 +84,7 @@ n.d(
         qz: async function () {
             let e = null;
             try {
-                let t = (await i.Bo.post({ url: f.Rsh.CHURN_USER_OFFER, rejectWithError: !0 })).body.offer ?? null;
+                let t = (await i.Bo.post({ url: A.Rsh.CHURN_USER_OFFER, rejectWithError: !0 })).body.offer ?? null;
                 null != t &&
                     ((e = l.A.createFromServer(t)),
                     a.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_SUCCESS", userDiscountOffer: e }));
@@ -102,7 +102,7 @@ n.d(
                     trigger_metadata: JSON.stringify(r),
                     trigger_uptime_app: c.A.getUptimeForTrigger(),
                 };
-            i.Bo.post({ url: f.Rsh.USER_OFFER_TRIGGER, body: s, rejectWithError: !0 }).then((t) => {
+            i.Bo.post({ url: A.Rsh.USER_OFFER_TRIGGER, body: s, rejectWithError: !0 }).then((t) => {
                 let n = t.body,
                     i = n.offer?.user_trial_offer,
                     r = n.offer?.user_discount_offer;
@@ -122,7 +122,7 @@ n.d(
                 r = null == t || t.hasAcknowledged() ? void 0 : t.id;
             if (void 0 !== n || void 0 !== r)
                 return i.Bo.post({
-                    url: f.Rsh.USER_OFFER_ACKNOWLEDGED,
+                    url: A.Rsh.USER_OFFER_ACKNOWLEDGED,
                     body: { user_trial_offer_id: n, user_discount_offer_id: r },
                     oldFormErrors: !0,
                     rejectWithError: !1,

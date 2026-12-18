@@ -15,10 +15,10 @@ function c(e) {
             ImpersonateStore: _ = r.A,
         } = e,
         E = null != t ? i.getVoiceState(t.getGuildId(), n.getId()) : null,
-        A = c.isSelfMute() || c.isSelfMutedTemporarily(),
-        f = t?.getGuildId(),
-        h = _.isViewingRoles(f) && !u.can(d.xBc.SPEAK, t);
-    return { selfMute: A, suppress: E?.suppress || h, mute: E?.mute ?? !1 };
+        f = c.isSelfMute() || c.isSelfMutedTemporarily(),
+        A = t?.getGuildId(),
+        h = _.isViewingRoles(A) && !u.can(d.xBc.SPEAK, t);
+    return { selfMute: f, suppress: E?.suppress || h, mute: E?.mute ?? !1 };
 }
 n.d(
     t,

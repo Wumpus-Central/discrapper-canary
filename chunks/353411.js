@@ -9,8 +9,8 @@ var i = n(582128),
     u = n(160768),
     _ = n(341335),
     E = n(286617),
-    A = n(533207),
-    f = n(881335),
+    f = n(533207),
+    A = n(881335),
     h = n(272984);
 let I = 30 * o.A.Millis.SECOND;
 function p(e) {
@@ -40,15 +40,15 @@ n.d(
             let r = m(e, t),
                 { notPlayable: a, syncingWithUser: s, syncingWithParty: l, isCurrentUser: o } = r,
                 { loading: d, startLoading: c, clearLoading: E } = p(r),
-                f = i.useCallback(() => {
-                    (c(), (0, A.A)(r, h.Qp.EMBED_SYNC, n).catch(E));
+                A = i.useCallback(() => {
+                    (c(), (0, f.A)(r, h.Qp.EMBED_SYNC, n).catch(E));
                 }, [r, n, c, E]);
             return {
                 label: (0, u.A)(r, h.Qp.EMBED_SYNC),
                 tooltip: (0, _.A)(r, h.Qp.EMBED_SYNC),
                 disabled: !d && (o || s || l || a),
                 loading: d,
-                onClick: f,
+                onClick: A,
                 spotifyData: r,
             };
         },
@@ -56,15 +56,15 @@ n.d(
             let a = r ?? d.Ay.getName(t),
                 s = m(e, t),
                 { notPlayable: l, syncingWithUser: o, syncingWithParty: c, isCurrentUser: E } = s,
-                { loading: f, startLoading: I, clearLoading: g } = p(s),
+                { loading: A, startLoading: I, clearLoading: g } = p(s),
                 T = i.useCallback(() => {
-                    (I(), (0, A.A)(s, h.Qp.USER_ACTIVITY_SYNC, n).catch(g));
+                    (I(), (0, f.A)(s, h.Qp.USER_ACTIVITY_SYNC, n).catch(g));
                 }, [s, n, I, g]);
             return {
                 label: (0, u.A)(s, h.Qp.USER_ACTIVITY_SYNC),
                 tooltip: (0, _.A)(s, h.Qp.USER_ACTIVITY_SYNC, a),
-                disabled: !f && (l || E || o || c),
-                loading: f,
+                disabled: !A && (l || E || o || c),
+                loading: A,
                 onClick: T,
                 spotifyData: s,
             };
@@ -74,7 +74,7 @@ n.d(
                 { notPlayable: a, isCurrentUser: s, playingSameTrack: l } = r,
                 { loading: o, startLoading: d, clearLoading: c } = p(r),
                 E = i.useCallback(() => {
-                    (d(), (0, f.A)(r, h.Qp.USER_ACTIVITY_PLAY, n).catch(c));
+                    (d(), (0, A.A)(r, h.Qp.USER_ACTIVITY_PLAY, n).catch(c));
                 }, [r, n, d, c]);
             return {
                 label: (0, u.A)(r, h.Qp.USER_ACTIVITY_PLAY),

@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(734057),
     _ = n(696451),
     E = n(317525),
-    A = n(71393),
-    f = n(287809),
+    f = n(71393),
+    A = n(287809),
     h = n(652215);
 let I = {},
     p = new Set();
@@ -23,7 +23,7 @@ function m(e) {
             (0, s.X)(n ?? void 0) ||
             (function (e, t) {
                 if (null == e) return !1;
-                let n = f.default.getCurrentUser();
+                let n = A.default.getCurrentUser();
                 if (null == n) return !1;
                 let i = _.Ay.getMember(t, n.id);
                 return null != i && i.roles.includes(e.id);
@@ -58,7 +58,7 @@ function T(e, t) {
     if (null == n) return !1;
     let i = u.A.getChannel(t);
     if (null == i) return !1;
-    let r = A.A.getGuild(i.getGuildId());
+    let r = f.A.getGuild(i.getGuildId());
     if (null == r) return !1;
     let a = n.has(t),
         s = g(i, r);
@@ -82,7 +82,7 @@ function O(e) {
 class R extends i.Ay.Store {
     static displayName = "GatedChannelStore";
     initialize() {
-        this.waitFor(u.A, _.Ay, E.A, A.A, o.A, f.default);
+        this.waitFor(u.A, _.Ay, E.A, f.A, o.A, A.default);
     }
     isChannelGated(e, t) {
         if (null == e) return !1;
@@ -90,7 +90,7 @@ class R extends i.Ay.Store {
         return (
             null == n &&
                 (!(function (e) {
-                    let t = A.A.getGuild(e);
+                    let t = f.A.getGuild(e);
                     if (null == t) return;
                     let n = (I[e] = new Set());
                     if (!t.features.has(h.GuildFeatures.ROLE_SUBSCRIPTIONS_ENABLED)) return;

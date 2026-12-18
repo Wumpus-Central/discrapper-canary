@@ -29,8 +29,8 @@ class u extends d.A {
 }
 var _ = n(383233),
     E = n(46653),
-    A = n(994500),
-    f = n(287809),
+    f = n(994500),
+    A = n(287809),
     h = n(659674),
     I = n(45938),
     p = n(661191),
@@ -39,7 +39,7 @@ n(763754);
 var g = n(652215);
 let T = new c.A({ id: "???", username: "???" });
 function S(e) {
-    return f.default.getUser(e.id) ?? new c.A(e);
+    return A.default.getUser(e.id) ?? new c.A(e);
 }
 function N(e) {
     return new _.go({
@@ -60,7 +60,7 @@ function C(e) {
         s = e.mentions?.map((e) => e.id) ?? [],
         o = e.mention_roles ?? [],
         d = e.mention_channels ?? [],
-        f = e.message_reference,
+        A = e.message_reference,
         h = null == e.author ? T : null != e.webhook_id ? new c.A(e.author) : S(e.author),
         C = e?.gift_info,
         O = e.gifting_prompt,
@@ -79,13 +79,13 @@ function C(e) {
             author: h,
             actor: null != e.actor ? S(e.actor) : null,
             webhookId: e.webhook_id,
-            blocked: A.A.isBlockedForMessage(e) || (null != L && A.A.isBlocked(L)),
-            ignored: A.A.isIgnoredForMessage(e) || (null != L && A.A.isIgnored(L)),
+            blocked: f.A.isBlockedForMessage(e) || (null != L && f.A.isBlocked(L)),
+            ignored: f.A.isIgnoredForMessage(e) || (null != L && f.A.isIgnored(L)),
             mentionEveryone: e.mention_everyone,
             mentions: s,
             mentionRoles: o,
             mentionChannels: d,
-            messageReference: f,
+            messageReference: A,
             mentioned: (0, m.Uj)({
                 userId: E.default.getId(),
                 channelId: e.channel_id,

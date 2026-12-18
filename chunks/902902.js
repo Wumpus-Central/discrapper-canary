@@ -10,8 +10,8 @@ let c = [d.eA$.PENDING_INCOMING, d.eA$.PENDING_OUTGOING],
     u = new Map(),
     _ = new Map(),
     E = [],
-    A = [],
-    f = !1;
+    f = [],
+    A = !1;
 function h(e, t) {
     return (t.since ?? "").localeCompare(e.since ?? "");
 }
@@ -25,7 +25,7 @@ function m() {
     return o.A.getConfig({ location: "FriendRequestsStore" }).sidebarEnabled;
 }
 function g(e) {
-    if (!f) return !1;
+    if (!A) return !1;
     let t = { incoming: !1, outgoing: !1 };
     for (let n of e)
         !(function (e, t) {
@@ -72,16 +72,16 @@ function g(e) {
         let i = [],
             r = [];
         for (let e of u.values()) e.type === d.eA$.PENDING_INCOMING ? t && i.push(e) : n && r.push(e);
-        return (t && (E = i.sort(h)), n && (A = r.sort(h)), !0);
+        return (t && (E = i.sort(h)), n && (f = r.sort(h)), !0);
     })(t);
 }
 function T() {
     let e = u.size > 0;
-    return (u.clear(), _.clear(), (E = []), (A = []), e);
+    return (u.clear(), _.clear(), (E = []), (f = []), e);
 }
 function S() {
     let e = T();
-    if (!(f = m())) return e;
+    if (!(A = m())) return e;
     let t = new Set();
     for (let e of (l.A.getMutableRelationships().forEach((e, n) => {
         (e === d.eA$.PENDING_INCOMING || e === d.eA$.PENDING_OUTGOING) && t.add(n);
@@ -91,7 +91,7 @@ function S() {
     return g(t) || e;
 }
 function N() {
-    return m() !== f && S();
+    return m() !== A && S();
 }
 function C(e) {
     let { relationship: t } = e;
@@ -106,7 +106,7 @@ class O extends i.Ay.Store {
         return E;
     }
     getOutgoingRequests() {
-        return A;
+        return f;
     }
 }
 let R = new O(r.h, {

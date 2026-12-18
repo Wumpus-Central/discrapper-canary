@@ -9,8 +9,8 @@ var r = n(649852),
     u = n(927813),
     _ = n(723702),
     E = n(46653),
-    A = n(652215),
-    f = n(731854);
+    f = n(652215),
+    A = n(731854);
 let h = Date.now(),
     I = !1,
     p = !1,
@@ -108,11 +108,11 @@ let y = new R(l.h, {
     },
     SPEAKING: function (e) {
         let { userId: t, speakingFlags: n } = e;
-        return (n !== f.ME.NONE && t === E.default.getId() && O({}), !1);
+        return (n !== A.ME.NONE && t === E.default.getId() && O({}), !1);
     },
     APP_STATE_UPDATE: function (e) {
         let { state: t } = e;
-        return ((T = t === A.g6G.BACKGROUND), (i = null), (h = Date.now()), N(), !1);
+        return ((T = t === f.g6G.BACKGROUND), (i = null), (h = Date.now()), N(), !1);
     },
     OVERLAY_SET_NOT_IDLE: O,
     CHANNEL_SELECT: O,

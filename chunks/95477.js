@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(939249),
     _ = n(559106),
     E = n(452027),
-    A = n(15626),
-    f = n(668639),
+    f = n(15626),
+    A = n(668639),
     h = n(285796),
     I = n(952270),
     p = n(39623),
@@ -24,7 +24,7 @@ var i = n(477900),
     R = n(281595),
     y = n(358983);
 function L(e, t) {
-    let n = r.useContext(f.cK);
+    let n = r.useContext(A.cK);
     return (
         r.useEffect(() => {
             (n.setHasValue?.((null != t && "" !== t) || (null != e && "" !== e)), n.setIsFocused?.(!1));
@@ -69,7 +69,7 @@ function b(e) {
 function D(e) {
     let { onClick: t, disabled: n } = e,
         { i18n: a } = (0, g.G9)(),
-        s = r.useContext(A._);
+        s = r.useContext(f._);
     return (0, i.jsx)(u.D, {
         className: y.clearButton,
         onClick: n ? void 0 : t,
@@ -118,7 +118,7 @@ function M(e) {
             ...d
         } = e,
         c = L(t, n),
-        u = r.useContext(A._),
+        u = r.useContext(f._),
         _ = l ?? u?.errorMessageId ?? c.errorId,
         E = (0, C.iO)((0, C.iO)(s, u?.describedById), _);
     return (0, i.jsx)("input", {
@@ -145,8 +145,8 @@ n.d(
                     name: d = "",
                     type: c = "text",
                     placeholder: u = "",
-                    maxLength: A,
-                    value: f,
+                    maxLength: f,
+                    value: A,
                     defaultValue: h,
                     minLength: I,
                     error: p,
@@ -165,15 +165,15 @@ n.d(
                 V = (0, R.Y)({
                     validateOn: N,
                     error: p,
-                    value: f,
+                    value: A,
                     minLength: I,
-                    maxLength: A,
+                    maxLength: f,
                     min: null != k.min ? Number(k.min) : void 0,
                     max: null != k.max ? Number(k.max) : void 0,
                     defaultDirty: g,
                 }),
                 { setShouldValidate: H } = V,
-                j = L(f, h),
+                j = L(A, h),
                 W = "object" == typeof T && "type" in T && "tags" === T.type,
                 Y = r.useRef(null),
                 K = (0, l.A)(Y, a),
@@ -186,7 +186,7 @@ n.d(
             let J = G && Q,
                 Z = J && X ? "text" : c,
                 ee = null,
-                et = !z && ("boolean" == typeof w ? w && null != f && "" !== f : w.show);
+                et = !z && ("boolean" == typeof w ? w && null != A && "" !== A : w.show);
             J
                 ? (ee = (0, i.jsx)(P, { inputSize: C, isRevealed: X, disabled: t, onClick: () => q((e) => !e) }))
                 : et
@@ -205,7 +205,7 @@ n.d(
             en
                 ? (ei = (0, i.jsx)(v, { accessory: T, disabled: t }))
                 : null != T && (ei = (0, i.jsx)(b, { accessory: T, inputSize: C }));
-            let er = x ? (0, i.jsx)(O.n, { value: f, maxLength: A }) : null;
+            let er = x ? (0, i.jsx)(O.n, { value: A, maxLength: f }) : null;
             return (0, i.jsx)(E.D, {
                 ...F,
                 errorMessage: V.hasError ? (V.errorMessage ?? void 0) : void 0,
@@ -237,9 +237,9 @@ n.d(
                                 "aria-required": F.required,
                                 type: Z,
                                 placeholder: u,
-                                maxLength: A,
+                                maxLength: f,
                                 minLength: I,
-                                value: f,
+                                value: A,
                                 defaultValue: h,
                                 "data-mana-component": "text-input",
                                 ...B,

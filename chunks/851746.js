@@ -10,8 +10,8 @@ let d = null,
     u = new Map(),
     _ = !1,
     E = new Set(),
-    A = new Set(),
-    f = new Map(),
+    f = new Set(),
+    A = new Map(),
     h = 0,
     I = null,
     p = new Set(),
@@ -38,7 +38,7 @@ function b(e) {
 function D(e) {
     let t = e.type === i.l.PREMIUM_REFERRAL ? e.content : null;
     if (null == t) return !1;
-    !A.has(t) && !E.has(t) && (E.add(t), (0, l.kZ)(t).catch(o.FXj));
+    !f.has(t) && !E.has(t) && (E.add(t), (0, l.kZ)(t).catch(o.FXj));
 }
 class v extends r.Ay.Store {
     static displayName = "ReferralTrialStore";
@@ -59,7 +59,7 @@ class v extends r.Ay.Store {
         return _;
     }
     getRelevantUserTrialOffer(e) {
-        return f.get(e);
+        return A.get(e);
     }
     isResolving(e) {
         return E.has(e);
@@ -83,7 +83,7 @@ class v extends r.Ay.Store {
         return N;
     }
     getAllRelevantReferralTrialOffers() {
-        return Array.from(f.values());
+        return Array.from(A.values());
     }
     getRecipientStatus() {
         return u;
@@ -137,7 +137,7 @@ let P = new v(a.h, {
         let { userTrialOffer: t } = e,
             n = c.has(t.userId);
         ((0, l.xM)(),
-            f.set(t.id, t),
+            A.set(t.id, t),
             c.add(t.userId),
             L(t.userId),
             n || null == d || (0 === (d = Math.max(0, d - 1)) && y()));
@@ -145,16 +145,16 @@ let P = new v(a.h, {
     CREATE_REFERRALS_SUCCESS: function (e) {
         let { userTrialOffers: t } = e,
             n = new Set(t.filter((e) => !c.has(e.userId)).map((e) => e.userId));
-        for (let e of ((0, l.xM)(), t)) (f.set(e.id, e), c.add(e.userId), L(e.userId));
+        for (let e of ((0, l.xM)(), t)) (A.set(e.id, e), c.add(e.userId), L(e.userId));
         null != d && 0 === (d = Math.max(0, d - n.size)) && y();
     },
     BILLING_REFERRAL_RESOLVE_SUCCESS: function (e) {
         let { userTrialOffer: t } = e;
-        null != t && (E.delete(t.id), A.add(t.id), f.set(t.id, t));
+        null != t && (E.delete(t.id), f.add(t.id), A.set(t.id, t));
     },
     BILLING_REFERRAL_RESOLVE_FAIL: function (e) {
         let { userTrialOfferId: t } = e;
-        (E.delete(t), A.add(t));
+        (E.delete(t), f.add(t));
     },
     REFERRAL_RECIPIENT_ELIGIBILITY_FETCH_START: function (e) {
         let { recipientIds: t } = e;
@@ -186,8 +186,8 @@ let P = new v(a.h, {
             (c = new Set()),
             (_ = !1),
             (E = new Set()),
-            (A = new Set()),
-            (f = new Map()),
+            (f = new Set()),
+            (A = new Map()),
             (h = 0),
             (I = null),
             y(),

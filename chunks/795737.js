@@ -10,15 +10,15 @@ var i = n(138399),
     u = n(181079),
     _ = n(458294),
     E = n(596344),
-    A = n(309010),
-    f = n(967198),
+    f = n(309010),
+    A = n(967198),
     h = n(203982),
     I = n(652215);
 let p = {
     binds: ["shift+esc"],
     comboKeysBindGlobal: !0,
     action() {
-        let e = f.A.getGuildId();
+        let e = A.A.getGuildId();
         if (null == e) return;
         if ((0, r.ai)(e)) {
             if (
@@ -43,7 +43,7 @@ let p = {
             if (!_.default.getGuildHasUnreadIgnoreMuted(e)) return;
             (0, s.A)([e]);
         }
-        let t = A.Ay.getChannelId(e);
+        let t = f.Ay.getChannelId(e);
         null == t ||
             (E.A.getMessages(t).hasMoreAfter ? i.A.jumpToPresent(t, 30) : h._.dispatch(I.jej.SCROLLTO_PRESENT));
     },

@@ -25,13 +25,13 @@ function E(e) {
     let n = u(e);
     return (t && n.toLocaleLowerCase() === e.username?.toLocaleLowerCase() && "0" === e.discriminator && (n = o(n)), n);
 }
-function A(e) {
+function f(e) {
     if (null != e)
         if (c(e.globalName)) return e.globalName;
         else if (c(e.global_name)) return e.global_name;
         else return;
 }
-function f(e) {
+function A(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         { isMobile: n = !1, isVR: i = !1 } = t;
     switch (e) {
@@ -110,19 +110,19 @@ n.d(
             getFormattedName: function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
                 if (null == e) return "???";
-                let n = A(e),
+                let n = f(e),
                     i = t ? p(e) : (e.username ?? "???");
                 return n === i ? n : null != n ? `${n} (${i})` : i;
             },
-            getGlobalName: A,
-            humanizeStatus: f,
+            getGlobalName: f,
+            humanizeStatus: A,
             useDirectMessageRecipient: g,
         },
         G2: function (e) {
             return !h(e, { minDaysOld: 0, maxDaysOld: 30 });
         },
         Gn: T,
-        MU: f,
+        MU: A,
         QV: p,
         R1: g,
         mG: _,

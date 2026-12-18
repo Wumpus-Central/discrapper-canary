@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(365912),
     _ = n(633861),
     E = n(86182),
-    A = n(623646),
-    f = n(451988),
+    f = n(623646),
+    A = n(451988),
     h = n(192308),
     I = n(750506),
     p = n(267102),
@@ -32,8 +32,8 @@ class O extends r.Component {
     layerRef = r.createRef();
     popoutRef = r.createRef();
     popoutId = `popout_${o()()}`;
-    loadingTimeout = new f.Ep();
-    validClickTimeout = new f.Ep();
+    loadingTimeout = new A.Ep();
+    validClickTimeout = new A.Ep();
     isValidClickStart = !1;
     modalsAtOpen = new Set();
     unsubscribeModalChanges = null;
@@ -171,7 +171,7 @@ class O extends r.Component {
                 autoInvert: o,
                 fixed: d,
                 trackTargetPosition: c,
-                positionKey: f,
+                positionKey: A,
                 disablePointerEvents: h,
                 layerContext: p,
                 clickTrap: m = !1,
@@ -185,7 +185,7 @@ class O extends r.Component {
                       children: (u) =>
                           (0, i.jsx)(E.w, {
                               theme: u ?? void 0,
-                              children: (0, i.jsx)(A.Q, {
+                              children: (0, i.jsx)(f.Q, {
                                   ref: this.layerRef,
                                   onMount: this.handlePopoutShow,
                                   onUnmount: this.handlePopoutHide,
@@ -201,7 +201,7 @@ class O extends r.Component {
                                   autoInvert: o,
                                   fixed: d,
                                   trackTargetPosition: c,
-                                  positionKey: f,
+                                  positionKey: A,
                                   disablePointerEvents: h,
                                   onPositionChange: this.handlePopoutPositionChange,
                                   clickTrap: m && !this.state.isModalStackedOnTop,
@@ -267,7 +267,7 @@ class O extends r.Component {
         let { ignoreModalClicks: t, closeOnClickOutside: n } = this.props;
         if (!1 === n) return !1;
         let i = this.domElementRef.current;
-        return !(null == i || (0, A.H)(i, e.target) || m.A.isOpen() || (t && (0, h.PD)(this.modalsAtOpen)));
+        return !(null == i || (0, f.H)(i, e.target) || m.A.isOpen() || (t && (0, h.PD)(this.modalsAtOpen)));
     }
     handleDocumentMouseDown = (e) => {
         this.isDismissingEventOutside(e) && (this.isValidClickStart = !0);

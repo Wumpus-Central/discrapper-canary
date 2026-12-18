@@ -9,14 +9,14 @@ var i = n(477900),
     u = n(498924),
     _ = n(776231),
     E = n(830178),
-    A = n(253932),
-    f = n(373954),
+    f = n(253932),
+    A = n(373954),
     h = n(486020),
     I = n(690521),
     p = n(218394),
     m = n(732139);
 n(627403);
-let g = __OVERLAY__ ? () => (0, l.bG)([f.default], () => f.default.isInstanceFocused()) : p.j;
+let g = __OVERLAY__ ? () => (0, l.bG)([A.default], () => A.default.isInstanceFocused()) : p.j;
 function T(e) {
     let {
             src: t,
@@ -25,7 +25,7 @@ function T(e) {
             emojiId: l,
             emojiName: d,
             channelId: E,
-            messageId: f,
+            messageId: A,
             animated: p,
             size: T = "default",
             isInteracting: S = !1,
@@ -43,7 +43,7 @@ function T(e) {
         [U, w] = r.useState(void 0),
         G = r.useRef(void 0),
         { triggerAnimation: x, untriggerAnimation: k } = r.useContext(u.w),
-        F = A.Sf.useSetting(),
+        F = f.Sf.useSetting(),
         B = g(),
         V = null == y ? F : y,
         H = m.Ec[T],
@@ -102,7 +102,7 @@ function T(e) {
               children: [
                   (0, i.jsx)(c.q, {
                       channelId: E,
-                      messageId: f,
+                      messageId: A,
                       emojiName: d,
                       disable: !1 === V || !1 === F,
                       emojiRef: q,

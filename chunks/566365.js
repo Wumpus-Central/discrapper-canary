@@ -9,10 +9,10 @@ var i = n(517352),
     u = n(795992),
     _ = n(760751),
     E = n(287809),
-    A = n(875112),
-    f = n(927813),
+    f = n(875112),
+    A = n(927813),
     h = n(832163);
-let I = f.A.Millis.HOUR,
+let I = A.A.Millis.HOUR,
     p = null;
 function m(e) {
     return (
@@ -42,7 +42,7 @@ n.d(
                     )
                         return !1;
                     let r = d.A.getMarketingPromotionForEligibility(t.promotionId);
-                    return (0, c.A)(r, A.A);
+                    return (0, c.A)(r, f.A);
                 }),
                 t,
                 (e) => null != r && e.isIncludedInRollout(r.id, t),
@@ -80,7 +80,7 @@ n.d(
                                 function i() {
                                     (null != s.A.getGame(n) || s.A.didFetchingFail(n) || !s.A.isFetching(n)) && t();
                                 }
-                                let r = setTimeout(t, 5 * f.A.Millis.SECOND);
+                                let r = setTimeout(t, 5 * A.A.Millis.SECOND);
                                 (s.A.addChangeListener(i), i());
                             })));
                 } catch {

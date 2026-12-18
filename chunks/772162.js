@@ -36,13 +36,13 @@ class u extends i.A {
                 (null == _ || n < _) && ((_ = n), (E = { notificationType: e, timestamp: t }));
             }
         }
-        let A = null != c && null != E && c.notificationType === E.notificationType && c.timestamp === E.timestamp;
+        let f = null != c && null != E && c.notificationType === E.notificationType && c.timestamp === E.timestamp;
         (0, r.z)(l.HAw.OVERLAY_NOTIFICATION_SETTING_UPDATED, {
             setting: n,
             disabled: i,
             time_since_last_seen_overlay: u,
             time_since_last_seen_notification: _,
-            is_most_recent_notification: A,
+            is_most_recent_notification: f,
             most_recent_notification_type: E?.notificationType,
         });
     };

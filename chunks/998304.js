@@ -102,7 +102,7 @@ function c(e, t) {
                     {
                         h: _,
                         s: E,
-                        l: A,
+                        l: f,
                     } = ((t = e[0]),
                     (r = Math.min((t /= 255), (n = e[1] / 255), (i = e[2] / 255))),
                     (l = (a = Math.max(t, n, i)) - r),
@@ -125,13 +125,13 @@ function c(e, t) {
                         s: +(100 * (0 === l ? 0 : l / (1 - Math.abs(2 * d - 1)))).toFixed(1),
                         l: (d = +(100 * d).toFixed(1)),
                     }),
-                    f = _,
+                    A = _,
                     h = E,
-                    I = A;
+                    I = f;
                 (h < 30 && (h += 30), I > 80 && (I -= 40), I < 20 && (I += 15));
                 let p = 360 / (c + 1);
                 for (; u.length < c;) {
-                    (f -= p) < 0 && (f += 360);
+                    (A -= p) < 0 && (A += 360);
                     let {
                         r: e,
                         g: t,
@@ -146,7 +146,7 @@ function c(e, t) {
                                     .padStart(2, "0");
                             }
                             return `#${r(0)}${r(8)}${r(4)}`;
-                        })(f, h, I),
+                        })(A, h, I),
                     );
                     u.push([e, t, n]);
                 }
@@ -192,20 +192,20 @@ function c(e, t) {
                                 u = o / 255,
                                 _ = d / 255,
                                 E = Math.max(c, u, _),
-                                A = E - Math.min(c, u, _);
-                            function f(e) {
-                                return (E - e) / 6 / A + 0.5;
+                                f = E - Math.min(c, u, _);
+                            function A(e) {
+                                return (E - e) / 6 / f + 0.5;
                             }
                             function h(e) {
                                 return Math.round(100 * e) / 100;
                             }
                             return (
-                                0 === A
+                                0 === f
                                     ? (r = a = 0)
-                                    : ((a = A / E),
-                                      (t = f(c)),
-                                      (n = f(u)),
-                                      (i = f(_)),
+                                    : ((a = f / E),
+                                      (t = A(c)),
+                                      (n = A(u)),
+                                      (i = A(_)),
                                       (r = c === E ? i - n : u === E ? 1 / 3 + t - i : _ === E ? 2 / 3 + n - t : 0) < 0
                                           ? (r += 1)
                                           : r > 1 && (r -= 1)),

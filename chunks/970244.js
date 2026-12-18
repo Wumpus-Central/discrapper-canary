@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(551640),
     _ = n(566908),
     E = n(896455),
-    A = n(23395),
-    f = n(381941),
+    f = n(23395),
+    A = n(381941),
     h = n(146587);
 function I(e) {
     let {
@@ -24,17 +24,17 @@ function I(e) {
         isEditing: u = !1,
     } = e;
     (0, _.q8)({ entryPoint: c, isEditing: u, channelId: t.id });
-    let A =
+    let f =
         o ??
         (null != s
             ? (e) => {
-                  l.A.sendMessage(t.id, s, void 0, { scheduledTimestamp: e, location: f.Hx.APP_COMMAND });
+                  l.A.sendMessage(t.id, s, void 0, { scheduledTimestamp: e, location: A.Hx.APP_COMMAND });
               }
             : void 0);
     (0, a.mM)(
         async () => {
             let { default: e } = await Promise.resolve().then(n.bind(n, 896455));
-            return (n) => (0, i.jsx)(e, { ...n, channel: t, defaultValue: r, onSubmit: A, onClear: d });
+            return (n) => (0, i.jsx)(e, { ...n, channel: t, defaultValue: r, onSubmit: f, onClear: d });
         },
         { modalKey: E.t },
     );
@@ -52,7 +52,7 @@ function I(e) {
                             let { default: e } = await Promise.resolve().then(n.bind(n, 23395));
                             return (n) => (0, i.jsx)(e, { ...n, scheduledMessage: t });
                         },
-                        { modalKey: A.B },
+                        { modalKey: f.B },
                     ));
             },
             XM: async function (e) {

@@ -23,7 +23,7 @@ class E extends r.Component {
         return (0, i.jsx)(e.Provider, { value: this.getContextValue(n), children: t });
     }
 }
-function A(e) {
+function f(e) {
     let { layerContext: t, className: n } = e,
         [, a] = r.useContext(t),
         l = r.useCallback(
@@ -34,7 +34,7 @@ function A(e) {
         );
     return (0, i.jsx)("div", { className: s()(_, n), ref: l });
 }
-let f = (e) => {
+let A = (e) => {
     let { layerContext: t, children: n } = e;
     return (0, i.jsx)(t.Consumer, {
         children: (e) =>
@@ -52,8 +52,8 @@ n.d(
             let t = r.createContext([null, () => {}]),
                 n = {
                     LayerProvider: (e) => (0, i.jsx)(E, { layerContext: t, ...e }),
-                    LayerContainer: (e) => (0, i.jsx)(A, { layerContext: t, ...e }),
-                    Layer: (e) => (0, i.jsx)(f, { layerContext: t, ...e }),
+                    LayerContainer: (e) => (0, i.jsx)(f, { layerContext: t, ...e }),
+                    Layer: (e) => (0, i.jsx)(A, { layerContext: t, ...e }),
                     layerContext: t,
                 };
             return (
@@ -69,6 +69,6 @@ n.d(
             return t;
         },
         Pb: _,
-        Wd: f,
+        Wd: A,
     },
 );

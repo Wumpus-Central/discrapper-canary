@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(994778),
     _ = n(579370),
     E = n(549205),
-    A = n(24898),
-    f = n(129230),
+    f = n(24898),
+    A = n(129230),
     h = n(723702),
     I = n(253400),
     p = n(316501),
@@ -99,7 +99,7 @@ function k(e) {
     return e === b().id ? b() : v[e];
 }
 function F(e, t, n) {
-    (f.default.track(T.HAw.KEYBOARD_SHORTCUT_USED, {
+    (A.default.track(T.HAw.KEYBOARD_SHORTCUT_USED, {
         shortcut_name: n.action,
         shortcut_combo: (0, m.dI)(n.shortcut),
         is_native_keyboard_event: !0,
@@ -240,7 +240,7 @@ function z(e) {
         n = v[t.id];
     if (((v = { ...v, [t.id]: t }), !__OVERLAY__))
         switch (
-            (f.default.track(T.HAw.USER_SETTINGS_KEYBIND_UPDATED, {
+            (A.default.track(T.HAw.USER_SETTINGS_KEYBIND_UPDATED, {
                 keybind_action: t.action,
                 keybind_is_bound: !0,
                 keybind_has_shortcut: t.shortcut.length > 0,
@@ -248,10 +248,10 @@ function z(e) {
             t.action)
         ) {
             case T.hCu.TOGGLE_OVERLAY_INPUT_LOCK:
-                f.default.track(T.HAw.OVERLAY_SETTINGS_UPDATED, { hotkey: (0, m.dI)(t.shortcut) });
+                A.default.track(T.HAw.OVERLAY_SETTINGS_UPDATED, { hotkey: (0, m.dI)(t.shortcut) });
                 break;
             case T.hCu.OVERLAY_ACTIVATE_REGION_TEXT_WIDGET:
-                f.default.track(T.HAw.OVERLAY_SETTINGS_UPDATED, { text_activation_hotkey: (0, m.dI)(t.shortcut) });
+                A.default.track(T.HAw.OVERLAY_SETTINGS_UPDATED, { text_activation_hotkey: (0, m.dI)(t.shortcut) });
         }
     if (!(null != n && n.enabled === t.enabled && n.action === t.action && r()(n.shortcut, t.shortcut))) {
         if (!W(t)) return void j(t.id);
@@ -277,7 +277,7 @@ function q(e) {
 let Q = {},
     J = [
         function () {
-            let e = A.Ay.getShortcuts();
+            let e = f.Ay.getShortcuts();
             return (
                 s().each(v, (t) => {
                     t.action === T.hCu.PUSH_TO_TALK &&
@@ -286,7 +286,7 @@ let Q = {},
                         $(t);
                 }),
                 s().reduce(
-                    A.Ay.getShortcuts(),
+                    f.Ay.getShortcuts(),
                     (e, t, n) => {
                         let i = s().find(
                             v,
@@ -411,7 +411,7 @@ class ee extends l.Ay.DeviceSettingsStore {
             ),
     ];
     initialize(e) {
-        __OVERLAY__ || this.waitFor(A.Ay, g.default);
+        __OVERLAY__ || this.waitFor(f.Ay, g.default);
         let t = !1;
         for (let [n, i] of Object.entries((v = e ?? {}))) {
             if (!Array.isArray(i?.shortcut)) continue;
@@ -482,7 +482,7 @@ let et = new ee(o.h, {
         let { id: t } = e,
             n = v[t];
         (__OVERLAY__ ||
-            f.default.track(T.HAw.USER_SETTINGS_KEYBIND_UPDATED, {
+            A.default.track(T.HAw.USER_SETTINGS_KEYBIND_UPDATED, {
                 keybind_action: n.action,
                 keybind_is_bound: !1,
                 keybind_has_shortcut: !1,

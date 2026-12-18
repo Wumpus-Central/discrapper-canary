@@ -10,8 +10,8 @@ var i = n(665260),
     u = n(576705),
     _ = n(403362),
     E = n(488926),
-    A = n(240248),
-    f = n(112389),
+    f = n(240248),
+    A = n(112389),
     h = n(539916),
     I = n(652215),
     p = n(340837);
@@ -35,7 +35,7 @@ function g(e, t, n) {
 function T(e) {
     return (
         null != e &&
-        !!(0, f.S)(e.guild_id, e.id) &&
+        !!(0, A.S)(e.guild_id, e.id) &&
         (e.isForumChannel() ? E.MJ(I.xBc.SEND_MESSAGES_IN_THREADS, e) : E.MJ(I.xBc.SEND_MESSAGES, e))
     );
 }
@@ -46,7 +46,7 @@ function S(e, t) {
         a = [];
     for (let { channel: e } of r)
         if (
-            (0, f.S)(e.guild_id, e.id) &&
+            (0, A.S)(e.guild_id, e.id) &&
             ((t.includes(e.id) && !e.isCategory()) || (!e.isThread() && null != e.parent_id && t.includes(e.parent_id)))
         ) {
             let t = n(e);
@@ -111,7 +111,7 @@ n.d(
             return (
                 t.forEach((e) => {
                     let t = e.provider_id;
-                    if ((0, A.uJ)(t)) return;
+                    if ((0, f.uJ)(t)) return;
                     let r = o.A.getAccount(null, t);
                     null == r || r.revoked ? i.push(t) : n.push(t);
                 }),
@@ -146,7 +146,7 @@ n.d(
             return (
                 t.forEach((e) => {
                     let t = e.application_id;
-                    if ((0, A.uJ)(t)) return;
+                    if ((0, f.uJ)(t)) return;
                     let n = a.getNewestTokenForApplication(t);
                     a.getFetchStateForApplication(t) === s.FETCHED && null != n ? i.push(t) : r.push(t);
                 }),
@@ -191,7 +191,7 @@ n.d(
                         r = [],
                         a = {};
                     for (let e of n[d.I])
-                        (0, f.S)(e.channel.guild_id, e.channel.id) &&
+                        (0, A.S)(e.channel.guild_id, e.channel.id) &&
                             ((t.has(e.channel.id) && !e.channel.isCategory()) ||
                                 (!e.channel.isThread() && null != e.channel.parent_id && t.has(e.channel.parent_id))) &&
                             ((a[e.channel.id] = e), i.push(e.channel), T(e.channel) && r.push(e.channel.id));

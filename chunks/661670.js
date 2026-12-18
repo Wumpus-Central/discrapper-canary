@@ -10,12 +10,12 @@ var r = n(435558),
     u = n(626584),
     _ = n(927813),
     E = n(661191);
-let A = +_.A.Millis.MINUTE;
-class f {
+let f = +_.A.Millis.MINUTE;
+class A {
     _subscriptions = {};
     _unsubscriptions = {};
     _onChange;
-    _unsubscribe = new o.J_(A, () => this.flushUnsubscriptions());
+    _unsubscribe = new o.J_(f, () => this.flushUnsubscriptions());
     constructor(e) {
         this._onChange = e;
     }
@@ -127,7 +127,7 @@ var O = n(799704),
     P = n(309010),
     M = n(967198);
 let U = new (class {
-    _members = new f((e, t) => this._enqueue(e, { members: t }));
+    _members = new A((e, t) => this._enqueue(e, { members: t }));
     _channels = new c.A((e, t) => this._enqueue(e, { channels: t }));
     _threadMemberLists = new p((e, t) => this._enqueue(e, { thread_member_lists: t }));
     _typing = new Set();

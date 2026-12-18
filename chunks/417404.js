@@ -36,8 +36,8 @@ var i,
     u = n(646917),
     _ = n(5377),
     E = n(927813),
-    A = n(927578),
-    f = n(146587),
+    f = n(927578),
+    A = n(146587),
     h = n(651892),
     I = n(710969),
     p = n(576761);
@@ -59,15 +59,15 @@ function S(e) {
         a = Math.floor(r / 30) + +(r % 30 >= 25);
     if (a >= 12) {
         let e = Math.floor(a / 12);
-        return f.intl.formatToPlainString(f.t.PClsrw, { years: e });
+        return A.intl.formatToPlainString(A.t.PClsrw, { years: e });
     }
     {
-        if (a > 0) return f.intl.formatToPlainString(f.t.kridzK, { months: a });
+        if (a > 0) return A.intl.formatToPlainString(A.t.kridzK, { months: a });
         let e = s()(i).diff(n, "days");
-        if (!(e >= 7)) return f.intl.formatToPlainString(f.t["k2UNz+"], { days: e });
+        if (!(e >= 7)) return A.intl.formatToPlainString(A.t["k2UNz+"], { days: e });
         {
             let t = Math.ceil(e / 7);
-            return f.intl.formatToPlainString(f.t.EmoBD2, { weeks: t });
+            return A.intl.formatToPlainString(A.t.EmoBD2, { weeks: t });
         }
     }
 }
@@ -127,14 +127,14 @@ function G(e, t, n) {
         let t = e.rewardsConfig.rewards
                 .filter((e) => e.type === d.l.FRACTIONAL_PREMIUM)
                 .flatMap((e) => Array(e.quantity).fill(e.skuId)),
-            n = (0, A.iv)(t),
-            i = { days: f.t.fYmirx, hours: f.t["C3RO+g"], minutes: f.t.r77oHc },
+            n = (0, f.iv)(t),
+            i = { days: A.t.fYmirx, hours: A.t["C3RO+g"], minutes: A.t.r77oHc },
             r = (0, _.Tf)(0, n * E.A.Millis.HOUR);
-        return f.intl.formatToPlainString(f.t["4SqnVD"], { time: (0, _.uN)(r, i) });
+        return A.intl.formatToPlainString(A.t["4SqnVD"], { time: (0, _.uN)(r, i) });
     }
     if (C(e)) {
         let n;
-        return ((n = w(e, t) ?? D(e) ?? 0), f.intl.formatToPlainString(f.t["nLXlh+"], { orbAmount: n }));
+        return ((n = w(e, t) ?? D(e) ?? 0), A.intl.formatToPlainString(A.t["nLXlh+"], { orbAmount: n }));
     }
     let i = (0, h.xv)(e);
     return n ? i.messages.nameWithArticle : i.messages.name;

@@ -18,8 +18,8 @@ let u = r.memo((e) => {
             renderRow: u,
             renderSection: _,
             renderSectionHeader: E,
-            renderSectionFooter: A,
-            renderListHeader: f,
+            renderSectionFooter: f,
+            renderListHeader: A,
             rowCount: h,
             rowCountBySection: I,
             rowHeight: p,
@@ -195,7 +195,7 @@ let u = r.memo((e) => {
                 n = a[0],
                 i = [],
                 r = x();
-            null != f && D < r ? i.push(f()) : (n += r);
+            null != A && D < r ? i.push(A()) : (n += r);
             for (let r = 0; r < K.length; r++) {
                 let {
                         firstRowIndex: a,
@@ -205,7 +205,7 @@ let u = r.memo((e) => {
                 if (0 === o) continue;
                 let d = F(r),
                     c = B(r),
-                    f = V(r);
+                    A = V(r);
                 if (l <= D) n = l;
                 else if (l > D && s < e) {
                     t = a;
@@ -213,7 +213,7 @@ let u = r.memo((e) => {
                         h = 0,
                         I = 0,
                         p = s + d >= D && s <= e;
-                    for (null != E && (N || p) && l.push(E(r)), p || N || (n += d); h + d + c < o - f;) {
+                    for (null != E && (N || p) && l.push(E(r)), p || N || (n += d); h + d + c < o - A;) {
                         let i = k(r, I, t),
                             a = s + h + d,
                             o = a + i;
@@ -224,11 +224,11 @@ let u = r.memo((e) => {
                     }
                     let m = s + d + h,
                         g = m + c >= D && m <= e;
-                    (null != A && g && l.push(A(r)), null != _ ? i.push(_(r, l)) : (i = [...i, ...l]));
+                    (null != f && g && l.push(f(r)), null != _ ? i.push(_(r, l)) : (i = [...i, ...l]));
                 } else break;
             }
             return { visibleItems: i, listOffset: n };
-        }, [k, B, F, V, a, u, _, A, E, D, K, N, f, x, P]),
+        }, [k, B, F, V, a, u, _, f, E, D, K, N, A, x, P]),
         Q = r.useMemo(() => ({ top: q, right: a?.[1] ?? 0, bottom: a?.[2] ?? 0, left: a?.[3] ?? 0 }), [q, a]),
         J = r.useMemo(() => ({ height: W }), [W]),
         Z = O ? l.zC : l.Ch;

@@ -8,11 +8,11 @@ var a = n(435558),
     u = n(587895),
     _ = n(488926),
     E = n(863036),
-    A = n(734057),
-    f = n(652215),
+    f = n(734057),
+    A = n(652215),
     h = n(290261);
 let I = new Set(),
-    p = f.XlH.CLOSED,
+    p = A.XlH.CLOSED,
     m = !1,
     g = null,
     T = null,
@@ -35,13 +35,13 @@ function L() {
         (i = _.r(S, N, (0, c.GY)(S))),
         (O = null),
         (m = !1),
-        (p = f.XlH.CLOSED),
+        (p = A.XlH.CLOSED),
         I.clear());
 }
 class b extends l.Ay.Store {
     static displayName = "ChannelSettingsPermissionsStore";
     initialize() {
-        this.waitFor(E.A, A.A, u.A);
+        this.waitFor(E.A, f.A, u.A);
     }
     hasChanges() {
         return m;
@@ -83,7 +83,7 @@ class b extends l.Ay.Store {
 let D = new b(d.h, {
     CHANNEL_SETTINGS_SET_SECTION: function (e) {
         let { section: t } = e;
-        if (null != S || t !== f.p_A.PERMISSIONS) return !1;
+        if (null != S || t !== A.p_A.PERMISSIONS) return !1;
         L();
     },
     CHANNEL_SETTINGS_PERMISSIONS_INIT: L,
@@ -94,7 +94,7 @@ let D = new b(d.h, {
         ((a = { ...a, allow: n, deny: r }),
             (g = { ...g, [t]: a }),
             I.add(t),
-            (p = f.XlH.OPEN),
+            (p = A.XlH.OPEN),
             (m = !s().isEqual(g, T)),
             (i = _.r(S, N, (0, c.GY)(S))));
     },
@@ -107,10 +107,10 @@ let D = new b(d.h, {
         }
     },
     CHANNEL_SETTINGS_INIT: function () {
-        E.A.getSection() === f.p_A.PERMISSIONS && L();
+        E.A.getSection() === A.p_A.PERMISSIONS && L();
     },
     CHANNEL_SETTINGS_CLOSE: function () {
-        ((p = f.XlH.CLOSED),
+        ((p = A.XlH.CLOSED),
             (g = null),
             (T = null),
             (S = null),
@@ -127,7 +127,7 @@ let D = new b(d.h, {
         for (let e of t)
             !1 !==
                 (function (e) {
-                    if (null == S || S.id !== e || null == (S = A.A.getChannel(e))) return !1;
+                    if (null == S || S.id !== e || null == (S = f.A.getChannel(e))) return !1;
                     N = E.A.getCategory();
                     let t = S.getGuildId();
                     if (null == t) return !1;
@@ -148,18 +148,18 @@ let D = new b(d.h, {
         return n;
     },
     CHANNEL_SETTINGS_PERMISSIONS_SUBMITTING: function () {
-        p = f.XlH.SUBMITTING;
+        p = A.XlH.SUBMITTING;
     },
     CHANNEL_SETTINGS_PERMISSIONS_SAVE_SUCCESS: function (e) {
         let { silent: t } = e;
-        t ? (p = f.XlH.OPEN) : ((p = f.XlH.CLOSED), L());
+        t ? (p = A.XlH.OPEN) : ((p = A.XlH.CLOSED), L());
     },
     CHANNEL_SETTINGS_PERMISSIONS_SET_ADVANCED_MODE: function (e) {
         let { advancedMode: t } = e;
         ((R = t), o.w.set(h.t0, t));
     },
     APPLICATION_FETCH_SUCCESS: function () {
-        if (null == S || S.type !== f.rbe.GUILD_APP) return !1;
+        if (null == S || S.type !== A.rbe.GUILD_APP) return !1;
         let e = i;
         return (i = _.r(S, N, (0, c.GY)(S))) !== e;
     },

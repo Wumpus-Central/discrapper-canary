@@ -12,8 +12,8 @@ n.d(
     {},
     {
         i: (e) => {
-            let { emojiId: t, currentGuildId: n, popoutData: _, nonce: E, demoMode: A } = e,
-                { current: f } = i.useRef({
+            let { emojiId: t, currentGuildId: n, popoutData: _, nonce: E, demoMode: f } = e,
+                { current: A } = i.useRef({
                     guild_id: n,
                     emoji_id: t,
                     ...(0, a.dI)(s.A.getChannel(l.Ay.getChannelId(n))),
@@ -21,14 +21,14 @@ n.d(
             return (
                 (0, r.Ay)(() => {
                     ((0, d.K)(c.Vl.TrackOpenPopoutUsed),
-                        A ||
+                        f ||
                             o.default.track(u.HAw.OPEN_POPOUT, {
                                 type: _?.analyticsType ?? "Standard Emoji Popout",
                                 nonce: E,
-                                ...f,
+                                ...A,
                             }));
                 }),
-                f
+                A
             );
         },
     },

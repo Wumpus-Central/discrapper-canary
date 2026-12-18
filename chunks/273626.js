@@ -1,4 +1,4 @@
-n.d(t, { A: () => ef, x: () => eA });
+n.d(t, { A: () => eA, x: () => ef });
 var i = n(488428),
     r = n(613412),
     a = n(179771),
@@ -10,8 +10,8 @@ var i = n(488428),
     u = n(627363),
     _ = n(587895),
     E = n(306044),
-    A = n(626584),
-    f = n(953384),
+    f = n(626584),
+    A = n(953384),
     h = n(787763),
     I = n(760751),
     p = n(499785),
@@ -69,11 +69,11 @@ async function Y(e) {
                     inviterUserId: _,
                     onConfirmActivityLaunchChecksAlertOpen: E,
                 } = e,
-                A = B.default.getCurrentUser();
+                f = B.default.getCurrentUser();
             return (
                 null != i &&
                 null != F.A.getChannel(i) &&
-                null != A &&
+                null != f &&
                 null != t &&
                 (H.MJ(t.id),
                 await (0, j.su)({
@@ -122,7 +122,7 @@ var Q = n(878014),
     eo = n(912851),
     ed = n(917550),
     ec = n(146587);
-let eu = new A.A("GamesActionCreators");
+let eu = new f.A("GamesActionCreators");
 function e_(e) {
     let {
         applicationId: t,
@@ -134,7 +134,7 @@ function e_(e) {
         source: l,
         locationObject: o,
         analyticsLocations: E,
-        preferDeepLink: A = !1,
+        preferDeepLink: f = !1,
     } = e;
     if (null != i) {
         try {
@@ -148,7 +148,7 @@ function e_(e) {
         }
         return Promise.resolve();
     }
-    if (A) {
+    if (f) {
         let e = _.A.getApplication(t);
         if (e?.deepLinkUri != null) {
             let i = e.deepLinkUri.replace(/\/+$/, ""),
@@ -280,10 +280,10 @@ function eE(e) {
               }))
         : (d.h.dispatch({ type: "GAME_LAUNCH_FAIL", applicationId: t, error: s }), Promise.reject(s));
 }
-function eA(e) {
+function ef(e) {
     d.h.dispatch({ type: "RUNNING_GAME_SET_DEBUG_GAME", game: e });
 }
-let ef = {
+let eA = {
     addGame(e, t) {
         (d.h.dispatch({ type: "RUNNING_GAME_ADD_OVERRIDE", pid: e }),
             v.default.track(g.HAw.RUNNING_GAME_OVERRIDE_ADDED, { game_name: t }));
@@ -402,8 +402,8 @@ let ef = {
             ));
     },
     getDetectableNonGames() {
-        if (!f.A.canFetch()) return;
-        let e = f.A.etag;
+        if (!A.A.canFetch()) return;
+        let e = A.A.etag;
         (d.h.dispatch({ type: "NON_GAMES_DATABASE_FETCH" }),
             p.A.get({
                 url: null != T ? `https://${T}/detectables/non-games-v1.json` : C,
@@ -425,7 +425,7 @@ let ef = {
                 (e) => {
                     let { status: t } = e;
                     304 === t
-                        ? d.h.dispatch({ type: "NON_GAMES_DATABASE_UPDATE", nonGames: [], etag: f.A.etag })
+                        ? d.h.dispatch({ type: "NON_GAMES_DATABASE_UPDATE", nonGames: [], etag: A.A.etag })
                         : d.h.dispatch({ type: "NON_GAMES_DATABASE_FETCH_FAIL" });
                 },
             ));
@@ -459,13 +459,13 @@ let ef = {
                               channelId: i,
                               guildId: _,
                           },
-                          A = { customId: s, referrerId: l };
+                          f = { customId: s, referrerId: l };
                       if (r || !(0, ei.It)(t).has(x.U.MAIN))
                           return (0, X.y)({
                               applicationId: n,
                               application: t,
                               analyticsContext: E,
-                              launch: A,
+                              launch: f,
                               preferAppChannel: r,
                               channelId: a,
                           });
@@ -475,7 +475,7 @@ let ef = {
                               applicationId: n,
                               surface: null != u && null != _ ? { type: x.U.MAIN, channelId: u.id, guildId: _ } : es.sd,
                               analyticsContext: E,
-                              launch: A,
+                              launch: f,
                           });
                           if (null != u) {
                               let t = (0, J.Gg)({ applicationId: n, id: e });
@@ -573,7 +573,7 @@ let ef = {
                 }),
                 Promise.resolve(!0)
             );
-        let A = await (async function (e) {
+        let f = await (async function (e) {
             let { userId: t, sessionId: n, applicationId: i, channelId: r, messageId: a, intent: s } = e,
                 l = e.activity ?? er.A.getApplicationActivity(t, i);
             if (!(e.embedded ?? (0, z.A)(l, g.jUm.EMBEDDED)) || !(0, ei.VS)(await q(i))) return null;
@@ -596,7 +596,7 @@ let ef = {
                       intent: s,
                   });
         })(e);
-        if (null != A) return A;
+        if (null != f) return f;
         d.h.dispatch({ type: "ACTIVITY_JOIN_LOADING", applicationId: i, remotePartyId: E });
         try {
             let e = (0, M.tn)(),

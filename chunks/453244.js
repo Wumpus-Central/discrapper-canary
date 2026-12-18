@@ -11,8 +11,8 @@ var o = n(503698),
     u = n.n(c),
     _ = n(435558),
     E = n.n(_),
-    A = n(615300),
-    f = n(855986),
+    f = n(615300),
+    A = n(855986),
     h = n(628274),
     I = n(935462),
     p = n(534514),
@@ -281,9 +281,9 @@ class j extends r.PureComponent {
         DOWN: !1,
         LEFT: !1,
         RIGHT: !1,
-        opacity: new A.A.Value(1),
-        scaleX: new A.A.Value(1),
-        scaleY: new A.A.Value(0),
+        opacity: new f.A.Value(1),
+        scaleX: new f.A.Value(1),
+        scaleY: new f.A.Value(0),
         animating: !1,
     };
     scrollerRef = r.createRef();
@@ -323,8 +323,8 @@ class j extends r.PureComponent {
             this.state.opacity.setValue(1),
             this.state.scaleX.setValue(0.5),
             this.state.scaleY.setValue(1),
-            A.A.sequence([
-                A.A.timing(this.state.opacity, { toValue: 0, duration: 800, easing: A.A.Easing.cubic }),
+            f.A.sequence([
+                f.A.timing(this.state.opacity, { toValue: 0, duration: 800, easing: f.A.Easing.cubic }),
             ]).start(e));
     };
     toggleOpacity = () => {
@@ -363,7 +363,7 @@ class j extends r.PureComponent {
     };
     render() {
         let { UP: e, DOWN: t, LEFT: n, RIGHT: r } = this.state;
-        return (0, i.jsxs)(A.A.div, {
+        return (0, i.jsxs)(f.A.div, {
             className: x.UV,
             style: this.getStyles(),
             children: [
@@ -414,7 +414,7 @@ function Y(e) {
         [a, s] = r.useState(!1),
         [l, o] = r.useState(!1),
         c = r.useMemo(() => (__OVERLAY__ ? (0, O.y8)() : (0, C.Bx)()), []),
-        { keyboardModeEnabled: u, useReducedMotion: _ } = (0, f.cf)([y.Ay], () => ({
+        { keyboardModeEnabled: u, useReducedMotion: _ } = (0, A.cf)([y.Ay], () => ({
             keyboardModeEnabled: y.Ay.keyboardModeEnabled,
             useReducedMotion: y.Ay.useReducedMotion,
         }));

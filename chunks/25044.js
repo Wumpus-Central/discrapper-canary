@@ -9,14 +9,14 @@ var i = n(477900),
     u = n(100392),
     _ = n(102609),
     E = n(386976),
-    A = n(32523),
-    f = n(769054),
+    f = n(32523),
+    A = n(769054),
     h = n(957565),
     I = n(96919),
     p = n(146587);
 function m(e) {
     let { id: t, experiment: n, currentBucket: r, system: a } = e,
-        s = (0, f.h)(n);
+        s = (0, A.h)(n);
     return (0, i.jsxs)(
         l.Dr,
         {
@@ -69,7 +69,7 @@ n.d(
     {},
     {
         A: function () {
-            let { experiments: e, overridesInfo: t } = (0, A.hI)(),
+            let { experiments: e, overridesInfo: t } = (0, f.hI)(),
                 { experiments: n, overridesInfo: a } = (0, E.op)(),
                 o = r.useMemo(() => {
                     let i = { ...e, ...n },
@@ -80,9 +80,9 @@ n.d(
                     });
                 }, [e, t, n, a]),
                 [d, u] = r.useState(""),
-                [_, f] = r.useState([]);
+                [_, A] = r.useState([]);
             r.useEffect(() => {
-                0 === d.trim().length ? f(o) : f(o.filter((e) => s()(d, e.experiment.title.toLowerCase())));
+                0 === d.trim().length ? A(o) : A(o.filter((e) => s()(d, e.experiment.title.toLowerCase())));
             }, [o, d]);
             let h = r.useMemo(
                     () =>

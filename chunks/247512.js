@@ -1,4 +1,4 @@
-(n.d(t, { _g: () => h, S: () => p, s2: () => _, Yn: () => E, tp: () => A, rO: () => f, Dv: () => T, Rd: () => m }),
+(n.d(t, { _g: () => h, S: () => p, s2: () => _, Yn: () => E, tp: () => f, rO: () => A, Dv: () => T, Rd: () => m }),
     n(801541));
 var i = n(889137),
     r = n(440703),
@@ -272,7 +272,7 @@ function E(e) {
         })
         .exhaustive();
 }
-function A(e) {
+function f(e) {
     return {
         userId: e.user_id,
         questId: e.quest_id,
@@ -301,12 +301,12 @@ function A(e) {
         })(e.progress),
     };
 }
-function f(e) {
+function A(e) {
     return {
         id: e.id,
         preview: e.preview,
         config: E(e.config),
-        userStatus: null == e.user_status ? null : A(e.user_status),
+        userStatus: null == e.user_status ? null : f(e.user_status),
         targetedContent: e.targeted_content,
         trafficMetadataSealed: e.traffic_metadata_sealed,
     };
@@ -364,7 +364,7 @@ function p(e) {
             rewards: t.rewards.map(I),
             cosponsorMetadata: u(t.cosponsor_metadata),
         },
-        userStatus: null == e.user_status ? null : A(e.user_status),
+        userStatus: null == e.user_status ? null : f(e.user_status),
     };
 }
 function m(e) {

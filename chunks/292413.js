@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(511484),
     _ = n(832608),
     E = n(976860),
-    A = n(287809),
-    f = n(927578),
+    f = n(287809),
+    A = n(927578),
     h = n(11029),
     I = n(652215),
     p = n(682901),
@@ -23,7 +23,7 @@ n.d(
         P: function (e) {
             let t = (0, d.V)(),
                 n = (0, o.O)(),
-                a = (0, r.bG)([A.default], () => f.Ay.isPremium(A.default.getCurrentUser())),
+                a = (0, r.bG)([f.default], () => A.Ay.isPremium(f.default.getCurrentUser())),
                 s = t?.subscriptionTrial?.skuId === p.pe.TIER_2 || (0, u.U9)(n, p.pe.TIER_2);
             return (0, i.jsx)(c.A, {
                 ...e,

@@ -29,10 +29,10 @@ n.d(
                     },
                     [e, t],
                 ),
-                A = i.useCallback(() => {
+                f = i.useCallback(() => {
                     (c.current?.removeListeners(), (c.current = null), l(null));
                 }, []),
-                f = i.useCallback(() => {
+                A = i.useCallback(() => {
                     (u.current?.removeListeners(), (u.current = null), d(null));
                 }, []),
                 h = i.useCallback(
@@ -43,12 +43,12 @@ n.d(
                 ),
                 I = i.useCallback(
                     (e, t, n, i) => {
-                        (A(), f());
+                        (f(), A());
                         let r = t.ownerDocument.defaultView;
                         if (0 !== n.button || null == r) return;
                         let a = { frameId: e, pressed: !0, dragged: !1, view: r, removeListeners: () => {} };
                         function s() {
-                            a.dragged || A();
+                            a.dragged || f();
                         }
                         function o(e) {
                             a.pressed && (1 & e.buttons) == 0 && s();
@@ -60,18 +60,18 @@ n.d(
                             _ = "pointerdown" === n.type ? "pointerup" : "mouseup";
                         (r.addEventListener(u, o),
                             r.addEventListener(_, d),
-                            r.addEventListener("pointercancel", A),
+                            r.addEventListener("pointercancel", f),
                             r.addEventListener("blur", s),
                             (a.removeListeners = () => {
                                 (r.removeEventListener(u, o),
                                     r.removeEventListener(_, d),
-                                    r.removeEventListener("pointercancel", A),
+                                    r.removeEventListener("pointercancel", f),
                                     r.removeEventListener("blur", s));
                             }),
                             (c.current = a),
                             i && l(e));
                     },
-                    [A, f],
+                    [f, A],
                 ),
                 p = i.useCallback(() => {
                     c.current?.pressed === !0 && (c.current.dragged = !0);
@@ -79,7 +79,7 @@ n.d(
                 m = i.useCallback(
                     (e, t, n) => {
                         let i = c.current;
-                        if ((A(), f(), null == i || i.frameId !== e || null == n)) return;
+                        if ((f(), A(), null == i || i.frameId !== e || null == n)) return;
                         let { frameId: r, view: a } = i;
                         _(r, E(n, t.x, t.y));
                         let s = { frameId: r, rect: n, x: t.x, y: t.y, removeListeners: () => {} };
@@ -91,20 +91,20 @@ n.d(
                             (u.current = s),
                             d(r));
                     },
-                    [A, f, E, _],
+                    [f, A, E, _],
                 ),
                 g = i.useCallback(
                     (e, t) => {
                         let n = u.current;
-                        null != n && n.frameId === e && (f(), null != t && _(n.frameId, E(t, n.x, n.y)));
+                        null != n && n.frameId === e && (A(), null != t && _(n.frameId, E(t, n.x, n.y)));
                     },
-                    [f, E, _],
+                    [A, E, _],
                 ),
                 T = i.useCallback(
                     (e) => {
-                        (c.current?.frameId === e && A(), u.current?.frameId === e && f());
+                        (c.current?.frameId === e && f(), u.current?.frameId === e && A());
                     },
-                    [A, f],
+                    [f, A],
                 );
             return (
                 i.useEffect(

@@ -14,7 +14,7 @@ let l = [],
     u = [],
     _ = "NOT_FETCHED",
     E = [];
-function A(e) {
+function f(e) {
     if (0 !== Object.keys(e).length) {
         for (let [t, n] of Object.entries(e)) {
             let e = new Set(n.map((e) => e.config_id)),
@@ -24,7 +24,7 @@ function A(e) {
         ((o = { ...o }), (d = { ...d, ...Object.fromEntries(Object.keys(e).map((e) => [e, "SUCCESS"])) }));
     }
 }
-function f() {
+function A() {
     ((o = {}), (d = {}), (c = "NOT_FETCHED"), (u = []), (_ = "NOT_FETCHED"), (E = []));
 }
 class h extends r.Ay.Store {
@@ -55,13 +55,13 @@ class h extends r.Ay.Store {
     }
 }
 let I = new h(a.h, {
-    LOGOUT: f,
-    APPLICATION_WIDGET_CONFIG_DEBUG_RESET: f,
+    LOGOUT: A,
+    APPLICATION_WIDGET_CONFIG_DEBUG_RESET: A,
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START: function (e) {
         c = "FETCHING";
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: function (e) {
-        ((c = "SUCCESS"), (u = Object.keys(e.configs)), A(e.configs));
+        ((c = "SUCCESS"), (u = Object.keys(e.configs)), f(e.configs));
     },
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE: function () {
         c = "FAILURE";
@@ -70,7 +70,7 @@ let I = new h(a.h, {
         _ = "FETCHING";
     },
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: function (e) {
-        ((_ = "SUCCESS"), (E = Object.keys(e.configs)), A(e.configs));
+        ((_ = "SUCCESS"), (E = Object.keys(e.configs)), f(e.configs));
     },
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_FAILURE: function () {
         _ = "FAILURE";
@@ -79,7 +79,7 @@ let I = new h(a.h, {
         d = { ...d, [e.applicationId]: "FETCHING" };
     },
     APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS: function (e) {
-        A({ [e.applicationId]: e.configs });
+        f({ [e.applicationId]: e.configs });
     },
     APPLICATION_WIDGET_CONFIG_FETCH_FAILURE: function (e) {
         d = { ...d, [e.applicationId]: "FAILURE" };

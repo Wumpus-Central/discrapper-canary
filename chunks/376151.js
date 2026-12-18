@@ -9,10 +9,10 @@ var i = n(350835),
     u = n(894768),
     _ = n(485296),
     E = n(607567),
-    A = n(927813),
-    f = n(149468),
+    f = n(927813),
+    A = n(149468),
     h = n(652215);
-let I = +A.A.Millis.MINUTE;
+let I = +f.A.Millis.MINUTE;
 class p extends a.A {
     _currentUserSpeaking = !1;
     _anyoneElseSpeaking = !1;
@@ -52,7 +52,7 @@ class p extends a.A {
         if (this._currentUserSpeaking) {
             let e = c.A.getChannelId(),
                 t = c.A.getGuildId();
-            (0, f.zV)(h.HAw.START_SPEAKING, {
+            (0, A.zV)(h.HAw.START_SPEAKING, {
                 mode: d.Ay.getMode(),
                 priority: _.A.isCurrentUserPrioritySpeaking(),
                 channel: e,
@@ -71,7 +71,7 @@ class p extends a.A {
         if (d.Ay.isDeaf() || !this._anyoneElseSpeaking) return;
         let e = c.A.getChannelId(),
             t = c.A.getGuildId();
-        (0, f.zV)(h.HAw.START_LISTENING, {
+        (0, A.zV)(h.HAw.START_LISTENING, {
             mute: d.Ay.isMute(),
             anyone_priority: _.A.isAnyonePrioritySpeaking(),
             channel: e,

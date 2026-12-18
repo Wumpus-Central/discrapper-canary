@@ -28,7 +28,7 @@ n.d(
                 );
             }
             let E = r.lazy(_),
-                A = (e) => {
+                f = (e) => {
                     let [t] = r.useState(() => u);
                     return null != t
                         ? (0, i.jsx)(t, { ...e })
@@ -37,13 +37,13 @@ n.d(
                               children: (0, i.jsx)(E, { ...e }),
                           });
                 };
-            (d && (A = r.memo(A)), (A.displayName = `Suspense(${o || "Unknown"})`));
-            let f = A;
+            (d && (f = r.memo(f)), (f.displayName = `Suspense(${o || "Unknown"})`));
+            let A = f;
             return (
-                (f.preload = () => {
+                (A.preload = () => {
                     _();
                 }),
-                f
+                A
             );
         },
     },

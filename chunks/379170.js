@@ -10,8 +10,8 @@ var i = n(451988),
     u = n(652215),
     _ = n(818348),
     E = n(60558),
-    A = n(733196),
-    f = n(682901),
+    f = n(733196),
+    A = n(682901),
     h = n(618320);
 class I extends a.A {
     windowOpenTimeout = new i.Ep();
@@ -29,14 +29,14 @@ class I extends a.A {
         ((this.hasConnected = !1), this.windowOpenTimeout.stop());
     }
     refreshGiftCredits() {
-        null == E.A.getContext(l.A.getPremiumSubscription()) || o.A.applicationIdsFetching.has(f.tv) || (0, r.LM)(f.tv);
+        null == E.A.getContext(l.A.getPremiumSubscription()) || o.A.applicationIdsFetching.has(A.tv) || (0, r.LM)(A.tv);
     }
     evaluate = () => {
         this.windowOpenTimeout.stop();
         let e = s.default.getCurrentUser(),
             t = l.A.getPremiumSubscription();
-        if (null == e || null == t || !(0, A.zY)(e, t)) return;
-        let n = (0, A.cc)(t);
+        if (null == e || null == t || !(0, f.zY)(e, t)) return;
+        let n = (0, f.cc)(t);
         if (n <= 0) return;
         if (n > h.b) {
             let e = n - h.b + 1e3;

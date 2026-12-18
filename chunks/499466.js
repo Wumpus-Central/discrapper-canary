@@ -1,4 +1,4 @@
-n.d(t, { d_: () => _, OC: () => u, zN: () => A, L0: () => c, cx: () => E, TW: () => f, m0: () => d });
+n.d(t, { d_: () => _, OC: () => u, zN: () => f, L0: () => c, cx: () => E, TW: () => A, m0: () => d });
 var i = n(855986),
     r = n(945810),
     a = n(71393);
@@ -52,11 +52,11 @@ function _(e, t) {
 function E(e, t) {
     return o(l.getConfig({ guildId: e, location: t }, { autoTrackExposure: !1 }), t, !1);
 }
-function A(e) {
+function f(e) {
     for (let t of Object.values(a.A.getGuilds())) if (E(t.id, e)) return !0;
     return !1;
 }
-function f(e) {
+function A(e) {
     let { autoTrackExposure: t = !0 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-    return (0, i.bG)([a.A, r.Bt], () => (t ? u(Object.values(a.A.getGuilds()), e) : A(e)), [e, t]);
+    return (0, i.bG)([a.A, r.Bt], () => (t ? u(Object.values(a.A.getGuilds()), e) : f(e)), [e, t]);
 }

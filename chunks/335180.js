@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(836480),
     _ = n(332837),
     E = n(34188),
-    A = n(231483),
-    f = n(104510),
+    f = n(231483),
+    A = n(104510),
     h = n(740426),
     I = n(305866),
     p = n(912592),
@@ -336,7 +336,7 @@ function q() {
         className: O.MY,
         role: "status",
         "aria-label": e,
-        children: [(0, i.jsx)(x, { icon: A.ShieldIcon, title: e }), (0, i.jsx)(Y, { rowCount: 8 })],
+        children: [(0, i.jsx)(x, { icon: f.ShieldIcon, title: e }), (0, i.jsx)(Y, { rowCount: 8 })],
     });
 }
 function Q() {
@@ -344,7 +344,7 @@ function Q() {
         className: O.MY,
         role: "status",
         "aria-label": "Powerups",
-        children: [(0, i.jsx)(x, { icon: f.BoostGemIcon, title: "Powerups" }), (0, i.jsx)(j, { cardCount: 6 })],
+        children: [(0, i.jsx)(x, { icon: A.BoostGemIcon, title: "Powerups" }), (0, i.jsx)(j, { cardCount: 6 })],
     });
 }
 function J() {

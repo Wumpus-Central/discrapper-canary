@@ -24,11 +24,11 @@ function E(e) {
         }),
     };
 }
-function A(e, t) {
+function f(e, t) {
     if (!(0, o.w4)(e) || null == t || t !== d?.session) return !1;
-    (u.add(e.id), f());
+    (u.add(e.id), A());
 }
-function f() {
+function A() {
     (c++, _.push(null == d ? null : E(d)));
 }
 class h extends i.Ay.Store {
@@ -53,33 +53,33 @@ let I = new h(r.h, {
     CLIPS_SESSION_START: function (e) {
         let { session: t } = e,
             n = (0, s.l)();
-        (d?.status === "active" && ((d = { ...d, status: "ended", endedAt: n }), f()),
+        (d?.status === "active" && ((d = { ...d, status: "ended", endedAt: n }), A()),
             (u = new Set(E((d = { session: t, status: "active", startedAt: n })).clip_ids)),
-            f());
+            A());
     },
     CLIPS_SESSION_STOP: function () {
         if (null == d || "ended" === d.status) return !1;
-        ((d = { ...d, status: "ended", endedAt: (0, s.l)() }), f());
+        ((d = { ...d, status: "ended", endedAt: (0, s.l)() }), A());
     },
     CLIPS_SAVE_CLIP: function (e) {
         let { clip: t, session: n } = e;
-        return !t.isCandidate && A(t, n);
+        return !t.isCandidate && f(t, n);
     },
     CLIPS_DELETE_CLIP: function (e) {
         let { id: t } = e;
         if (!u.delete(t)) return !1;
-        f();
+        A();
     },
     CLIPS_PROMOTE_CLIP_CANDIDATE: function (e) {
         let { clip: t, session: n } = e;
-        return A(t, n);
+        return f(t, n);
     },
     CLIPS_MONTAGE_RENDER_DONE: function (e) {
         let { clip: t, session: n } = e;
-        return A(t, n);
+        return f(t, n);
     },
     LOGOUT: function () {
-        ((d = null), u.clear(), (_ = []), f());
+        ((d = null), u.clear(), (_ = []), A());
     },
 });
 n.d(t, {}, { A: I });

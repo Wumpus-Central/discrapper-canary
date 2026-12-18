@@ -14,7 +14,7 @@ n.d(
                 u = s.Ay.useName(t),
                 _ = s.Ay.useUserTag(t),
                 E = (0, i.bG)([r.A], () => (null != n ? r.A.getApplication(n) : null)),
-                A = (0, l.z)(t.id);
+                f = (0, l.z)(t.id);
             return t.isProvisional
                 ? { displayName: c ?? u, subLabel: null, application: E, applicationName: E?.name ?? null, note: null }
                 : {
@@ -22,7 +22,7 @@ n.d(
                       subLabel: d ? o.intl.string(o.t["Uv/eTx"]) : _,
                       application: E,
                       applicationName: E?.name ?? null,
-                      note: A,
+                      note: f,
                   };
         },
     },

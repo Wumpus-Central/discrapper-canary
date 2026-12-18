@@ -11,10 +11,10 @@ n.d(
                 o = null == t || 0 === t.length || null == n,
                 [d, c] = r.useState(n ?? "info"),
                 [u, _] = r.useState(t ?? ""),
-                [E, A] = r.useState(l ?? "status");
+                [E, f] = r.useState(l ?? "status");
             return (
                 r.useEffect(() => {
-                    (null != n && c(n), null != t && _(t), null != l && A(l));
+                    (null != n && c(n), null != t && _(t), null != l && f(l));
                 }, [n, t, l]),
                 (0, i.jsx)("div", {
                     className: o ? s.sectionHidden : s.section,

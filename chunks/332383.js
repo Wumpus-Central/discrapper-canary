@@ -15,7 +15,7 @@ function _() {
 function E() {
     for (let e of ((c += 1), d)) e();
 }
-function A(e) {
+function f(e) {
     let { iframeId: t, proxyTicketRefreshing: n } = e.data,
         i = null == t ? null : (0, a.fl)(t);
     return { loaded: !n && null != i && l.has(i), waitingOnUser: o.has(e.id), nativeView: null != i && (0, r.t8)(i) };
@@ -29,7 +29,7 @@ n.d(
                 i.useSyncExternalStore(u, _),
                 e.every((e) => {
                     if (!(0, s.x1)(e)) return !1;
-                    let { loaded: n, waitingOnUser: i } = A(e);
+                    let { loaded: n, waitingOnUser: i } = f(e);
                     return n || (i && e.id !== t);
                 })
             );
@@ -38,7 +38,7 @@ n.d(
             l.has(e) || (l.add(e), E());
         },
         X7: function (e) {
-            return (i.useSyncExternalStore(u, _), A(e));
+            return (i.useSyncExternalStore(u, _), f(e));
         },
         hY: function (e, t) {
             o.has(e) !== t && (t ? o.add(e) : o.delete(e), E());

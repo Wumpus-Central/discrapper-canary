@@ -44,17 +44,17 @@ let _ = {
             return `${i}-${new Date(n).getTime()}-${t}`;
         },
     ),
-    A = 0,
-    f = [],
+    f = 0,
+    A = [],
     h = "SERIES",
     I = {},
     p = {};
 function m(e) {
-    (E.set(e.id, e), (A += 1));
+    (E.set(e.id, e), (f += 1));
 }
 function g(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
-    (E.delete(e), delete I[e], t && delete p[e], (A += 1));
+    (E.delete(e), delete I[e], t && delete p[e], (f += 1));
 }
 function T(e) {
     var t;
@@ -77,7 +77,7 @@ function T(e) {
                     ? 1
                     : -1),
             N(t.guild_scheduled_event_id, t.guild_scheduled_event_exception_id, i + r)),
-        s && (A += 1));
+        s && (f += 1));
 }
 function S(e) {
     var t;
@@ -98,7 +98,7 @@ function S(e) {
                 ? -1
                 : 1),
         N(t.guild_scheduled_event_id, t.guild_scheduled_event_exception_id, i + r),
-        a && (A += 1));
+        a && (f += 1));
 }
 function N(e, t, n) {
     (null == p[e] && (p[e] = {}), (p[e][t ?? h] = n));
@@ -142,7 +142,7 @@ class b extends a.Ay.Store {
         return E.values(e);
     }
     getRsvpVersion() {
-        return A;
+        return f;
     }
     getRsvp(e, t, n) {
         return null == e ? null : I[e]?.[t ?? h]?.[n];
@@ -179,10 +179,10 @@ let D = new b(l.h, {
         let { guilds: t } = e;
         return (
             E.clear(),
-            (A = 0),
+            (f = 0),
             (I = {}),
             (p = {}),
-            f.forEach(m),
+            A.forEach(m),
             t.forEach((e) => e.guild_scheduled_events.forEach((e) => m(e))),
             !0
         );
@@ -241,11 +241,11 @@ let D = new b(l.h, {
     },
     GUILD_SCHEDULED_EVENT_RSVPS_FETCH_SUCESS: function (e) {
         let { guildScheduledEventUsers: t } = e;
-        return (t.forEach((e) => T(e, !1, !1)), (A += 1), !0);
+        return (t.forEach((e) => T(e, !1, !1)), (f += 1), !0);
     },
     GUILD_SCHEDULED_EVENT_USERS_FETCH_SUCCESS: function (e) {
         let { guildScheduledEventUsers: t } = e;
-        return (t.forEach((e) => T(e, !1, !1)), (A += 1), !0);
+        return (t.forEach((e) => T(e, !1, !1)), (f += 1), !0);
     },
     GUILD_SCHEDULED_EVENT_USER_COUNTS_FETCH_SUCCESS: function (e) {
         let { eventId: t, counts: n } = e;

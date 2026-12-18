@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(734057),
     _ = n(317525),
     E = n(71393),
-    A = n(287809),
-    f = n(562153),
+    f = n(287809),
+    A = n(562153),
     h = n(427262),
     I = n(258072),
     p = n(717125),
@@ -77,7 +77,7 @@ function w(e, t) {
               type: n.type,
               id: n.id,
               guildId: n.guild_id,
-              name: (0, m.m1)(n, A.default, N.A),
+              name: (0, m.m1)(n, f.default, N.A),
               isDm: n.isPrivate(),
               isForumPost: n.isForumPost(),
               isMentionable: (0, y.Y)(n.type),
@@ -142,7 +142,7 @@ function F(e, t, n, i) {
                         return {
                             inContent: [
                                 M({
-                                    name: (0, m.m1)(e, A.default, N.A),
+                                    name: (0, m.m1)(e, f.default, N.A),
                                     type: e.type,
                                     iconType: (0, O.QG)(e) ?? "forum",
                                 }),
@@ -465,12 +465,12 @@ let eo = {
                           let n,
                               i,
                               { fullMatch: r, id: a, everyoneOrHere: s } = e,
-                              l = A.default.getUser(a),
+                              l = f.default.getUser(a),
                               o = u.A.getChannel(t.channelId);
                           null != l &&
                               ((i = l.id),
                               (n = l.toString()),
-                              null != o && (n = f.Ay.getNickname(o.getGuildId(), t.channelId, l) ?? h.Ay.getName(l)));
+                              null != o && (n = A.Ay.getNickname(o.getGuildId(), t.channelId, l) ?? h.Ay.getName(l)));
                           let d = null != a && b.Ut1.test(a.trim()),
                               c = d && t.unknownUserMentionPlaceholder ? `@${D.intl.string(D.t.sKdZ6U)}` : r;
                           return {
@@ -652,8 +652,8 @@ let eo = {
         ]),
         ["blockQuote", "codeBlock", "br"],
     ),
-    eA = r().omit(ed, ["codeBlock", "br", "blockQuote"]),
-    ef = r().omit(ed, [
+    ef = r().omit(ed, ["codeBlock", "br", "blockQuote"]),
+    eA = r().omit(ed, [
         "codeBlock",
         "br",
         "attachmentLink",
@@ -718,9 +718,9 @@ let eT = (0, Z.A)([
         VOICE_CHANNEL_STATUS_RULES: eu,
         EMBED_TITLE_RULES: e_,
         INLINE_REPLY_RULES: eE,
-        GUILD_VERIFICATION_FORM_RULES: eA,
+        GUILD_VERIFICATION_FORM_RULES: ef,
         GUILD_EVENT_RULES: eh,
-        PROFILE_BIO_RULES: ef,
+        PROFILE_BIO_RULES: eA,
         AUTO_MODERATION_SYSTEM_MESSAGE_RULES: eT,
         NATIVE_SEARCH_RESULT_LINK_RULES: eI,
         POLL_RULES: ep,

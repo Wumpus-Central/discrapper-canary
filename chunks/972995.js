@@ -16,8 +16,8 @@ async function u(e) {
         let e = await (0, l.TA)(t);
         E = s.Ay.createFromServer(e);
     }
-    let A = i.b.USER_INSTALL,
-        f = E?.integrationTypesConfig?.[A]?.oauth2InstallParams?.scopes;
+    let f = i.b.USER_INSTALL,
+        A = E?.integrationTypesConfig?.[f]?.oauth2InstallParams?.scopes;
     return (
         null != _ &&
             (0, r.zV)(c.HAw.APP_LAUNCHER_OAUTH2_AUTHORIZE_OPENED, {
@@ -30,8 +30,8 @@ async function u(e) {
             (0, a.openOAuth2Modal)(
                 {
                     clientId: t,
-                    integrationType: A,
-                    scopes: f,
+                    integrationType: f,
+                    scopes: A,
                     callback: (n) => {
                         let { location: i } = n;
                         null != i

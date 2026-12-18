@@ -17,7 +17,7 @@ function _(e) {
 function E(e) {
     return e.filter((e) => e !== c.pe.NONE);
 }
-function A(e) {
+function f(e) {
     let { skuIDs: t, paymentSourceId: n, isGift: l } = e,
         o = i.useMemo(() => E(t), [t]),
         d = (0, r.bG)([s.A], () => u(s.A, o, l)),
@@ -55,7 +55,7 @@ n.d(
                     currenciesFromSubscriptionPlan: l,
                     subscriptionPlanIdForCurrency: d,
                     hasFetchedRelatedSubscriptionPlans: c,
-                } = A({ skuIDs: E(e), paymentSourceId: n, isGift: t }),
+                } = f({ skuIDs: E(e), paymentSourceId: n, isGift: t }),
                 { allowedCurrencies: u } = (function () {
                     let { checkoutContext: e, invoiceCurrency: t } = (0, o.t4)((e) => ({
                         checkoutContext: e.get("checkoutContext"),
@@ -67,7 +67,7 @@ n.d(
                     };
                 })(),
                 _ = i.useMemo(() => (u.length > 0 ? u : l), [u, l]),
-                f = i.useMemo(() => a.paymentSourceId !== n || !a.loaded || null == d || !c, [a, n, d, c]),
+                A = i.useMemo(() => a.paymentSourceId !== n || !a.loaded || null == d || !c, [a, n, d, c]),
                 h = a.currency,
                 I = i.useMemo(() => (null != h ? h : null != s ? s : _.length > 0 ? _[0] : void 0), [h, s, _]);
             return {
@@ -76,7 +76,7 @@ n.d(
                 displayCurrency: I,
                 setCheckoutCurrency: r,
                 subscriptionPlanIdForCurrency: d,
-                subscriptionPriceOptionsLoading: f,
+                subscriptionPriceOptionsLoading: A,
                 hasFetchedRelatedSubscriptionPlans: c,
             };
         },
@@ -86,6 +86,6 @@ n.d(
                 a = _({ subscriptionPlan: u(s.A, E(n), r), paymentSourceId: i, isGift: r });
             return null != t && a.includes(t.currency) ? t.currency : a.length > 0 ? a[0] : d.Yri.USD;
         },
-        ow: A,
+        ow: f,
     },
 );

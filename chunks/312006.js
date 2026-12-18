@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(287809),
     _ = n(977997),
     E = n(488926),
-    A = n(233993),
-    f = n(105530),
+    f = n(233993),
+    A = n(105530),
     h = n(418208);
 let I = {},
     p = { speaker: !1, moderator: !1 };
@@ -25,10 +25,10 @@ function m(e, t) {
             s = c.A.getGuild(a);
         return null != s && null != r && r.isGuildStageVoice()
             ? {
-                  speaker: ((n = _.A.getVoiceStateForChannel(t, e)), (0, f.eY)(n) === f.zF.ON_STAGE),
+                  speaker: ((n = _.A.getVoiceStateForChannel(t, e)), (0, A.eY)(n) === A.zF.ON_STAGE),
                   moderator: i
                       ? E.$3({
-                            permission: A.QY,
+                            permission: f.QY,
                             user: e,
                             context: s,
                             overwrites: r.permissionOverwrites,

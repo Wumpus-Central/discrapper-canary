@@ -10,11 +10,11 @@ var i = n(435558),
     u = n(129230),
     _ = n(661191),
     E = n(652215),
-    A = n(790782);
-function f(e) {
+    f = n(790782);
+function A(e) {
     return e.map((e) => ({
         channelId: e,
-        readStateType: A.P.CHANNEL,
+        readStateType: f.P.CHANNEL,
         messageId: o.A.getChannel(e)?.isForumLikeChannel()
             ? _.default.fromTimestamp(Date.now())
             : c.Ay.lastMessageId(e),
@@ -28,7 +28,7 @@ n.d(
     {},
     {
         A: function (e, t, n) {
-            let i = f(
+            let i = A(
                 r().flatMap(e, (e) => {
                     let t = d.A.getSelectableChannelIds(e),
                         n = d.A.getVocalChannelIds(e),
@@ -45,12 +45,12 @@ n.d(
                 e.forEach((e) => {
                     (i.push({
                         channelId: _.default.cast(e),
-                        readStateType: A.P.GUILD_EVENT,
-                        messageId: c.Ay.lastMessageId(e, A.P.GUILD_EVENT),
+                        readStateType: f.P.GUILD_EVENT,
+                        messageId: c.Ay.lastMessageId(e, f.P.GUILD_EVENT),
                     }),
                         i.push({
                             channelId: _.default.cast(e),
-                            readStateType: A.P.GUILD_ONBOARDING_QUESTION,
+                            readStateType: f.P.GUILD_ONBOARDING_QUESTION,
                             messageId: s.A.ackIdForGuild(e),
                         }));
                 }),
@@ -58,7 +58,7 @@ n.d(
             );
         },
         q: function (e, t, n) {
-            return h(f(e), t, n);
+            return h(A(e), t, n);
         },
     },
 );

@@ -48,7 +48,7 @@ var c = n(518782),
     u = n(734057),
     _ = n(696451),
     E = n(309010);
-let A = new (class {
+let f = new (class {
     _onChange;
     _guildMemberExists;
     _guildStates = {};
@@ -94,11 +94,11 @@ let A = new (class {
 })(_.Ay.isMember, (e, t) => {
     a.h.dispatch({ type: "GUILD_MEMBERS_REQUEST", guildIds: [e], userIds: t });
 });
-function f() {
-    A.reset();
+function A() {
+    f.reset();
 }
 function h(e, t) {
-    return (A.request(e, t), !1);
+    return (f.request(e, t), !1);
 }
 function I(e, t) {
     for (let n of (0, c.e7)(t.guild_space_data?.leaderboard)) h(e, n);
@@ -142,28 +142,28 @@ class T extends r.Ay.Store {
         h(e, t);
     }
     isMemberRequestSettled(e, t) {
-        return A.isSettled(e, t);
+        return f.isSettled(e, t);
     }
     getDebugState(e) {
-        return A.getDebugState(e);
+        return f.getDebugState(e);
     }
 }
 let S = new T(a.h, {
-    CONNECTION_CLOSED: f,
-    CONNECTION_OPEN: f,
+    CONNECTION_CLOSED: A,
+    CONNECTION_OPEN: A,
     CONNECTION_RESUMED: function () {
-        return (A.requestUnacknowledged(), !1);
+        return (f.requestUnacknowledged(), !1);
     },
     GUILD_MEMBERS_CHUNK_BATCH: function (e) {
         let { chunks: t } = e,
             n = !1;
         for (let e of t)
             (e.members.forEach((t) => {
-                n = A.acknowledge(e.guildId, t.user.id) || n;
+                n = f.acknowledge(e.guildId, t.user.id) || n;
             }),
                 null != e.notFound &&
                     e.notFound.forEach((t) => {
-                        n = A.acknowledge(e.guildId, t) || n;
+                        n = f.acknowledge(e.guildId, t) || n;
                     }));
         return n;
     },

@@ -10,9 +10,9 @@ var i = n(613412),
     _ = n(673383),
     E = n(652215);
 n(157686);
-let A = {
+let f = {
     async resolveGameOrganizationInvite(e) {
-        if (s.h.isDispatching()) return (await Promise.resolve(), A.resolveGameOrganizationInvite(e));
+        if (s.h.isDispatching()) return (await Promise.resolve(), f.resolveGameOrganizationInvite(e));
         s.h.dispatch({ type: "GAME_ORGANIZATION_INVITE_RESOLVE", code: e });
         try {
             let { body: t } = await r.Bo.get({ url: E.Rsh.GAME_ORGANIZATION_INVITE(e), rejectWithError: !0 });
@@ -88,4 +88,4 @@ let A = {
         }
     },
 };
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

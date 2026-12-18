@@ -9,7 +9,7 @@ var i = n(91871),
     u = n(942875),
     _ = n(316747),
     E = n(652215);
-let A = s()(function (e, t) {
+let f = s()(function (e, t) {
         c.default.track(E.HAw.SEARCH_STARTED, {
             ...(0, d.v9)(),
             channel_id: t,
@@ -17,7 +17,7 @@ let A = s()(function (e, t) {
             location_stack: e,
         });
     }, 350),
-    f = s()(function (e, t, n, i) {
+    A = s()(function (e, t, n, i) {
         c.default.track(E.HAw.SEARCH_RESULT_VIEWED, {
             ...(0, d.v9)(),
             search_type: E.I4_.SOUNDBOARD,
@@ -30,18 +30,18 @@ let A = s()(function (e, t) {
 function h(e, t, n, i) {
     let a = t.reduce((t, a) => {
         var s;
-        let d, c, E, A, f, h;
+        let d, c, E, f, A, h;
         return (
             (t[a.soundId] =
                 ((s = e.toLocaleLowerCase()),
                 (d = 0),
                 (c = (0, u._9)(a).toLocaleLowerCase()),
                 (E = null != a.emojiId ? l.Ay.getCustomEmojiById(a.emojiId) : null),
-                (f =
-                    null != (A = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
-                        ? o.Ay.getByName(A)
+                (A =
+                    null != (f = null != a.emojiName ? o.Ay.convertSurrogateToName(a.emojiName, !1) : null)
+                        ? o.Ay.getByName(f)
                         : null),
-                (h = null != E ? [E.name] : (f?.names ?? [])),
+                (h = null != E ? [E.name] : (A?.names ?? [])),
                 s === c && (d += 8),
                 h.includes(s) && (d += 7),
                 c.startsWith(s) && (d += 6),
@@ -58,7 +58,7 @@ function h(e, t, n, i) {
     return t.filter((e) => a[e.soundId] > 0).sort((e, t) => a[t.soundId] - a[e.soundId]);
 }
 function I(e, t, n, i, r) {
-    (t.length > 0 && A(r, i?.id), f(n, r, i?.id, e));
+    (t.length > 0 && f(r, i?.id), A(n, r, i?.id, e));
 }
 n.d(
     t,

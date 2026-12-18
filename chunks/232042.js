@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(163328),
     _ = n(276293),
     E = n(11779),
-    A = n(446057),
-    f = n(778492),
+    f = n(446057),
+    A = n(778492),
     h = n(922288),
     I = n(986226),
     p = n(56059),
@@ -110,7 +110,7 @@ n.d(
                     });
                     break;
                 case "text-spoiler":
-                    r = (0, i.jsx)(A.TextSpoilerIcon, {
+                    r = (0, i.jsx)(f.TextSpoilerIcon, {
                         size: "md",
                         color: "currentColor",
                         className: P.Kk,
@@ -118,7 +118,7 @@ n.d(
                     });
                     break;
                 case "announcement":
-                    r = (0, i.jsx)(f.AnnouncementsIcon, {
+                    r = (0, i.jsx)(A.AnnouncementsIcon, {
                         size: "md",
                         color: "currentColor",
                         className: P.Kk,

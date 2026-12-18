@@ -2,7 +2,7 @@
     F3: () => eB,
     L1: () => ep,
     NC: () => eI,
-    mn: () => ef,
+    mn: () => eA,
     FA: () => eq,
     Iq: () => eg,
     Du: () => eG,
@@ -59,9 +59,9 @@ var i,
     u = n(323889),
     _ = n(412703),
     E = n(114046),
-    A = n(334951);
+    f = n(334951);
 n(731355);
-var f = n(517846),
+var A = n(517846),
     h = n(118751),
     I = n(462887),
     p = n(855986),
@@ -183,9 +183,9 @@ function el(e, t, n, i) {
         u = t.userStatus?.enrolledAt != null,
         _ = 20 * D.A.Millis.MINUTE,
         E = e4(e, _),
-        A = e4(t, _);
+        f = e4(t, _);
     if (l) {
-        var f, h, I;
+        var A, h, I;
         let r,
             a,
             { questHomeHero: s, isQuestHomeHeroShelfEnabled: l } = n;
@@ -194,7 +194,7 @@ function el(e, t, n, i) {
                 i = (0, ee.I0)(s, t.id);
             if (n || i) return n ? -1 : 1;
         }
-        return E !== A && (E || A)
+        return E !== f && (E || f)
             ? E
                 ? 1
                 : -1
@@ -206,15 +206,15 @@ function el(e, t, n, i) {
                 ? c
                     ? -1
                     : 1
-                : ((f = e),
+                : ((A = e),
                   (h = t),
-                  (r = (I = i).get(f.id)),
+                  (r = (I = i).get(A.id)),
                   (a = I.get(h.id)),
                   null != r && null != a
                       ? r !== a
                           ? r - a
-                          : f.id !== h.id
-                            ? f.id < h.id
+                          : A.id !== h.id
+                            ? A.id < h.id
                                 ? -1
                                 : 1
                             : 0
@@ -222,7 +222,7 @@ function el(e, t, n, i) {
                         ? -1
                         : null != a
                           ? 1
-                          : eh(f.config.expiresAt, h.config.expiresAt, 1));
+                          : eh(A.config.expiresAt, h.config.expiresAt, 1));
     }
     return o !== d ? (o ? -1 : 1) : c !== u ? (c ? -1 : 1) : eh(e.config.expiresAt, t.config.expiresAt, 0);
 }
@@ -266,17 +266,17 @@ function e_(e, t) {
     }
 }
 let eE = {},
-    eA = {
+    ef = {
         questHomeHero: null,
         isQuestHomeHeroShelfEnabled: !1,
         currentUserId: null,
         isRenewableEndDateSortEnabled: !1,
         isMobileQuestHomeSortPriorityEnabled: !1,
     };
-function ef(e) {
+function eA(e) {
     var t;
     let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eE,
-        i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : eA,
+        i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : ef,
         { sortMethod: r, filters: a } = n,
         s =
             null == a || 0 === a.length
@@ -356,9 +356,9 @@ function em(e) {
             quests: u,
             excludedQuests: _,
             isFetchingCurrentQuests: E,
-            hasFetched: A,
+            hasFetched: f,
         } = es({ fetchPolicy: "cache-and-network", callerSource: "use_filtered_quests" }),
-        f = new Map(u.map((e) => [e.id, e])),
+        A = new Map(u.map((e) => [e.id, e])),
         h =
             ((t = (function () {
                 let e = (0, p.bG)([T.A], () => T.A.getQuestHomeHero()),
@@ -392,7 +392,7 @@ function em(e) {
                     l.current === t
                 )
                     return n.current;
-                let e = ef(u, c, t).map((e) => e.id);
+                let e = eA(u, c, t).map((e) => e.id);
                 return (
                     (n.current = e),
                     (i.current = c.sortMethod),
@@ -425,11 +425,11 @@ function em(e) {
             }, [o])),
         m = [];
     for (let t of "all" === e ? h : I) {
-        let n = f.get(t),
+        let n = A.get(t),
             i = null != n && "all" === e && c.removeExpiredQuests && (0, z.Ic)(n) && !(0, $.GR)(n.userStatus);
         null == n || i || m.push(n);
     }
-    return { quests: m, excludedQuests: _, isFetchingCurrentQuests: E, hasFetched: A };
+    return { quests: m, excludedQuests: _, isFetchingCurrentQuests: E, hasFetched: f };
 }
 function eg() {
     let e = s.useRef(!1),
@@ -886,7 +886,7 @@ function e7(e) {
         i = (0, p.bG)([T.A], () => null != n && T.A.isClaimingQuestSeriesReward(n)),
         r = e?.questIds,
         a = e?.questSeries,
-        l = e?.features.includes(A.v.REWARDED_QUEST_SERIES) ?? !1;
+        l = e?.features.includes(f.v.REWARDED_QUEST_SERIES) ?? !1;
     return s.useMemo(() => {
         if (!l || null == a || null == r || 0 === r.length) return null;
         let e = r.map((e) => t.get(e));
@@ -913,7 +913,7 @@ function e9(e) {
         n = e.userStatus?.enrolledAt != null;
     return s.useCallback(() => {
         if (n) return;
-        let i = t ? f.w.AD_IMPRESSION_QUEST_BAR_OPT_OUT : f.w.AD_IMPRESSION_QUEST_BAR_OPT_IN;
+        let i = t ? A.w.AD_IMPRESSION_QUEST_BAR_OPT_OUT : A.w.AD_IMPRESSION_QUEST_BAR_OPT_IN;
         (0, N.hs)(i, { quest_id: e.id });
     }, [t, n, e.id]);
 }

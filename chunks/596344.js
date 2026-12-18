@@ -10,10 +10,10 @@ var i = n(435558),
     u = n(870801),
     _ = n(626584),
     E = n(519460),
-    A = n(508602);
-function f(e) {
+    f = n(508602);
+function A(e) {
     let { type: t } = e;
-    return t !== A.A.AUTO_MODERATION_MESSAGE && t !== A.A.AUTO_MODERATION_NOTIFICATION;
+    return t !== f.A.AUTO_MODERATION_MESSAGE && t !== f.A.AUTO_MODERATION_NOTIFICATION;
 }
 var h = n(164956),
     I = n(931480),
@@ -150,7 +150,7 @@ function z(e) {
     ((l = l.update(
         r,
         (e) => (
-            e.embeds?.filter(f).length > 0 && (e = e.set("embeds", [])),
+            e.embeds?.filter(A).length > 0 && (e = e.set("embeds", [])),
             "MESSAGE_SEND_FAILED_AUTOMOD" === t && (e = e.set("flags", (0, s.UI)(e.flags, U.pr7.EPHEMERAL))),
             e
         ),
@@ -275,8 +275,8 @@ let q = new X(o.h, {
                 messages: u,
                 isStale: _,
                 truncate: E,
-                avoidInitialScroll: A,
-                requestStartTime: f,
+                avoidInitialScroll: f,
+                requestStartTime: A,
             } = e,
             h = c.A.getOrCreate(t);
         for (let e of ((h = h.loadComplete({
@@ -291,8 +291,8 @@ let q = new X(o.h, {
             hasMoreAfter: d,
             cached: _,
             hasFetched: !0,
-            avoidInitialScroll: A,
-            requestStartTime: f,
+            avoidInitialScroll: f,
+            requestStartTime: A,
         })),
         null != E && (n || i) && (!n || !i) && (h = h.truncate(n, i)),
         (h = F(t, h)),

@@ -16,8 +16,8 @@ function E(e) {
             maxDate: a,
             onSelect: l,
             calendarClassName: E,
-            autoFocus: A,
-            onClickOutside: f,
+            autoFocus: f,
+            onClickOutside: A,
         } = e,
         h = r.useCallback(
             (e, t) => {
@@ -47,7 +47,7 @@ function E(e) {
             calendarClassName: E,
             selected: I,
             onChange: h,
-            autoFocus: A,
+            autoFocus: f,
             fixedHeight: !0,
             inline: !0,
             locale: g,
@@ -55,7 +55,7 @@ function E(e) {
             maxDate: p,
             minDate: m,
             onKeyDown: N,
-            onClickOutside: f,
+            onClickOutside: A,
         }),
     });
 }

@@ -17,8 +17,8 @@ n.d(
                     onMouseEnter: u,
                     onDoubleClick: _,
                     onContextMenu: E,
-                    onKeyDown: A,
-                    onFocus: f,
+                    onKeyDown: f,
+                    onFocus: A,
                     onBlur: h,
                     onMouseOver: I,
                     onMouseDown: p,
@@ -57,8 +57,8 @@ n.d(
                         onClick: (e) => {
                             (e.stopPropagation(), c?.(e));
                         },
-                        onKeyDown: A,
-                        onFocus: f,
+                        onKeyDown: f,
+                        onFocus: A,
                         onBlur: h,
                         onMouseDown: p,
                     }),

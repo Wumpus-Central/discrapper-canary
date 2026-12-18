@@ -10,8 +10,8 @@ var r = n(350835),
     u = n(177953),
     _ = n(306788),
     E = n(765379),
-    A = n(189117),
-    f = n(471107),
+    f = n(189117),
+    A = n(471107),
     h = n(506326),
     I = n(693879),
     p = n(583846),
@@ -23,7 +23,7 @@ n.d(
         QA: function (e) {
             let { activity: t } = e,
                 n = t.timestamps?.start ?? t.created_at,
-                { now: u } = (0, f.G)();
+                { now: u } = (0, A.G)();
             if (null == n || (0, m.A)(t)) return null;
             let _ = t.timestamps?.end,
                 p = t.timestamps?.isCountDown ?? !1,
@@ -32,7 +32,7 @@ n.d(
                         n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
                     return t
                         ? a.HourglassIcon
-                        : (0, E.A)(e) || (0, A.$_)(e)
+                        : (0, E.A)(e) || (0, f.$_)(e)
                           ? n
                               ? s.GameControllerIcon
                               : l.AppsIcon

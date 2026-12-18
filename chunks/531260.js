@@ -9,8 +9,8 @@ var i = n(582128),
     u = n(855986),
     _ = n(339048),
     E = n(964486),
-    A = n(287809),
-    f = n(166403),
+    f = n(287809),
+    A = n(166403),
     h = n(469778),
     I = n(949192),
     p = n(927578),
@@ -51,14 +51,14 @@ function T(e) {
         throw ((0, I.hD)(t, { extra: { entitlementIds: e } }), Error(t));
     }
     let E = _[0] ?? null,
-        A = g.xc.NONE;
-    null != E && (A = null != s && s.status === m.Dmq.PAUSED ? g.xc.FP_SUB_PAUSED : g.xc.FP_ONLY);
-    let f = c && E?.sourceType === d.G.REVERSE_TRIAL;
+        f = g.xc.NONE;
+    null != E && (f = null != s && s.status === m.Dmq.PAUSED ? g.xc.FP_SUB_PAUSED : g.xc.FP_ONLY);
+    let A = c && E?.sourceType === d.G.REVERSE_TRIAL;
     return {
         isFractionalPremiumActive: null != E,
-        fractionalState: A,
+        fractionalState: f,
         startsAt: null != E ? o()(E.startsAt) : o()(0),
-        endsAt: null != E ? o()((0, p._e)(E.endsAt, i, void 0, f)) : o()(0),
+        endsAt: null != E ? o()((0, p._e)(E.endsAt, i, void 0, A)) : o()(0),
         currentEntitlementId: null != E ? E.id : "",
         currentEntitlementEndsAt: null != E ? o()(E.endsAt) : o()(0),
         unactivatedUnits: i,
@@ -83,11 +83,11 @@ n.d(
                 } = arguments.length > 0 && void 0 !== arguments[0]
                     ? arguments[0]
                     : { forceFetch: !1, excludeReverseTrial: !1, excludeReverseTrialFromCountdown: !1 },
-                r = (0, u.bG)([A.default], () => A.default.getCurrentUser()),
+                r = (0, u.bG)([f.default], () => f.default.getCurrentUser()),
                 a = (0, u.yK)([h.A], () => h.A.getFractionalPremium({ excludeReverseTrial: t })),
                 l = (0, u.bG)([h.A], () => h.A.fetchedAllEntitlements),
                 o = (0, u.yK)([h.A], () => h.A.getUnactivatedFractionalPremiumUnits()),
-                d = (0, u.bG)([f.A], () => f.A.getPremiumTypeSubscription()),
+                d = (0, u.bG)([A.A], () => A.A.getPremiumTypeSubscription()),
                 [I, p] = i.useState(
                     T({
                         isFetching:

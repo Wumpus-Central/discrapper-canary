@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(602853),
     _ = n(646514),
     E = n(331322),
-    A = n(866323),
-    f = n(817281),
+    f = n(866323),
+    A = n(817281),
     h = n(717117),
     I = n(756790),
     p = n(711014),
@@ -84,8 +84,8 @@ function F(e) {
             tooltipName: c,
             folderGroupId: u,
             folderButtonContent: E,
-            onClick: A,
-            onContextMenu: f,
+            onClick: f,
+            onContextMenu: A,
             onHoverChange: h,
             onKeyDown: I,
             treeItemProps: { onFocus: p, ...m },
@@ -117,8 +117,8 @@ function F(e) {
         (0, i.jsx)(O.vN, {
             children: (0, i.jsxs)(R.D, {
                 className: G.H3,
-                onClick: A,
-                onContextMenu: f,
+                onClick: f,
+                onContextMenu: A,
                 onMouseEnter: C,
                 onMouseLeave: v,
                 onKeyDown: I,
@@ -205,7 +205,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                 type: g.PJ.FOLDER,
                 item: () => (v?.(), { type: g.PJ.FOLDER, nodeId: E.id }),
                 end() {
-                    (P?.(), (0, f.um)(p.Ay.getCompatibleGuildFolders()));
+                    (P?.(), (0, A.um)(p.Ay.getCompatibleGuildFolders()));
                 },
                 collect: (e) => ({ dragging: e.isDragging() }),
             }),
@@ -221,12 +221,12 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
             eu = null != Z && "" !== Z ? Z : null != L && "" !== L ? L : w.intl.string(w.t.xV9hVh),
             e_ = (0, o.Vd)(`${J}`),
             eE = `folder-items-${J}`,
-            eA =
+            ef =
                 ((t = ee.length),
                 (n = (0, u.r)(_.A.modules.guildbar.FOLDER_SIZE)),
                 (a = (0, u.r)(_.A.modules.guildbar.AVATAR_SIZE)),
                 t * (a + (c = (0, u.r)(_.A.space.SPACE_XS))) - c + (c - (n - a) / 2) + (0, u.r)(_.A.space.SPACE_4)),
-            ef = (0, A.p)(!el && S, {
+            eA = (0, f.p)(!el && S, {
                 from: { height: 0 },
                 enter: { height: 1 },
                 leave: { height: 0 },
@@ -291,7 +291,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
             children: [
                 !el && S && (0, i.jsx)("span", { className: G.GO }),
                 eI,
-                ef((e, t, n) => {
+                eA((e, t, n) => {
                     let { key: r } = n;
                     return (
                         t &&
@@ -303,7 +303,7 @@ let K = (0, m.xI)(c.A.FOLDER_ITEM_ANIMATION_DURATION),
                                 as: "ul",
                                 gap: "xs",
                                 className: G.TN,
-                                style: { height: e.height.to((e) => e * eA) },
+                                style: { height: e.height.to((e) => e * ef) },
                                 "aria-label": E.name,
                                 children: ee.map((t, n) => k(t, n, ee.length, e.height)),
                             },

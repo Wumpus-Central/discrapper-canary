@@ -11,12 +11,12 @@ async function c(e) {
         n = arguments.length > 2 ? arguments[2] : void 0;
     if ("object" == typeof t)
         return (async function (e) {
-            (await A.fetchMany([e]),
+            (await f.fetchMany([e]),
                 await E.waitForPendingLoad(e),
                 await (function (e) {
                     let t;
                     if (!o.A.isFetchingApplication(e)) return Promise.resolve();
-                    let n = f.get(e);
+                    let n = A.get(e);
                     if (null != n) return n.promise;
                     let i = new Promise((n) => {
                         let i = () => {
@@ -24,11 +24,11 @@ async function c(e) {
                             },
                             r = setTimeout(() => t(), 3e4);
                         ((t = () => {
-                            (clearTimeout(r), o.A.removeChangeListener(i), f.delete(e), n());
+                            (clearTimeout(r), o.A.removeChangeListener(i), A.delete(e), n());
                         }),
                             o.A.addChangeListener(i));
                     });
-                    return (f.set(e, { promise: i, finish: t }), i);
+                    return (A.set(e, { promise: i, finish: t }), i);
                 })(e));
         })(e);
     a.h.dispatch({ type: "APPLICATION_FETCH", applicationId: e });
@@ -205,7 +205,7 @@ let u = (0, i.UT)(o.A, {
         let { applicationIds: t } = e;
         return E.noteFetch(t);
     }));
-let A = (0, i.UT)(o.A, {
+let f = (0, i.UT)(o.A, {
         getQueryId: (e) =>
             null != e && /^[1-9][0-9]{0,18}$/.test(e) && (e.length < _.length || e <= _) ? d.fic.APPLICATIONS(e) : null,
         get: (e) =>
@@ -215,13 +215,13 @@ let A = (0, i.UT)(o.A, {
         retryConfig: { retryableErrors: () => !1 },
         failureStaleAfter: 60,
     }),
-    f = new Map();
+    A = new Map();
 function h(e, t) {
     let n = "object" == typeof t;
-    return (n ? A : u)(e, n ? void 0 : t);
+    return (n ? f : u)(e, n ? void 0 : t);
 }
 (a.h.subscribe("LOGOUT", () => {
-    (E.reset(), Array.from(f.values()).forEach((e) => e.finish()));
+    (E.reset(), Array.from(A.values()).forEach((e) => e.finish()));
 }),
     (h.refetch = u.refetch),
     (h.fetchMany = u.fetchMany),

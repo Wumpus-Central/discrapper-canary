@@ -10,8 +10,8 @@ var i = n(507392),
     u = n(652215);
 let _ = {},
     E = [],
-    A = !1,
-    f = (0, l.I)(window),
+    f = !1,
+    A = (0, l.I)(window),
     h = [
         ...a.J.binds,
         "mod+shift+[",
@@ -52,10 +52,10 @@ function S(e) {
         if (null == n) continue;
         let e = T(n);
         if (0 === e.length) continue;
-        let i = n.comboKeysBindGlobal ? f.bindGlobal : f.bind;
+        let i = n.comboKeysBindGlobal ? A.bindGlobal : A.bind;
         if (
-            (null != n.action && i.call(f, e, g(t, n.action)),
-            null != n.keyup && i.call(f, e, g(t, n.keyup), "keyup"),
+            (null != n.action && i.call(A, e, g(t, n.action)),
+            null != n.keyup && i.call(A, e, g(t, n.keyup), "keyup"),
             null != n.keydown)
         ) {
             let r = e.indexOf("any-character");
@@ -67,14 +67,14 @@ function S(e) {
                     (document.addEventListener(e, n), p.push(() => document.removeEventListener(e, n)));
                 })("keydown", n.keydown),
                 e.splice(r, 1)),
-                e.length > 0 && i.call(f, e, g(t, n.keydown), "keydown"));
+                e.length > 0 && i.call(A, e, g(t, n.keydown), "keydown"));
         }
-        null != n.keypress && i.call(f, e, g(t, n.keypress), "keypress");
+        null != n.keypress && i.call(A, e, g(t, n.keypress), "keypress");
     }
 }
 (0, d.xl)() && new (r())(document.documentElement).bind("backspace", (e) => e.preventDefault());
 let N = {
-    combokeys: f,
+    combokeys: A,
     modKey: c.Mu,
     altKey: c.Pe,
     returnKey: c.wY,
@@ -92,20 +92,20 @@ let N = {
         _ = e;
     },
     enable() {
-        A || ((A = !0), this.checkDupes(_), S(_));
+        f || ((f = !0), this.checkDupes(_), S(_));
     },
     enableTemp(e) {
-        (E.push(_), (_ = e), S(e), (A = !0));
+        (E.push(_), (_ = e), S(e), (f = !0));
     },
     disableTemp() {
         let e = E.pop();
         (null != e && (_ = e), this.disable(), this.enable());
     },
     disable() {
-        A && ((A = !1), p.forEach((e) => e()), (p = []), f.reset());
+        f && ((f = !1), p.forEach((e) => e()), (p = []), A.reset());
     },
     validateKeybind(e) {
-        A && this.hasBind(e) && f.unbind(e);
+        f && this.hasBind(e) && A.unbind(e);
     },
     hasBind(e) {
         let t = m(_);

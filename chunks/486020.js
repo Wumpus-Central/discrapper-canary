@@ -11,9 +11,9 @@ var r = n(824120),
     _ = n(652215);
 n(190460);
 var E = n(532406);
-let A = /^data:/,
-    f = (i = n(9320).A).DEFAULT_AVATARS,
-    h = i.DEFAULT_AVATARS_SMALL ?? f,
+let f = /^data:/,
+    A = (i = n(9320).A).DEFAULT_AVATARS,
+    h = i.DEFAULT_AVATARS_SMALL ?? A,
     I = i.DEFAULT_AVATARS_SMALL_MAX_SIZE ?? 0,
     p = i.DEFAULT_PROVISIONAL_AVATARS;
 i.DEFAULT_GROUP_DM_AVATARS;
@@ -34,14 +34,14 @@ function T(e) {
             canWebP: E = m,
         } = e;
     if (null == r || null == a) return;
-    let A = _ ?? (c && V(a) ? Y(E) : "jpg");
-    c && H(a) && (A = "mp4");
-    let f = window.GLOBAL_ENV.CDN_HOST;
+    let f = _ ?? (c && V(a) ? Y(E) : "jpg");
+    c && H(a) && (f = "mp4");
+    let A = window.GLOBAL_ENV.CDN_HOST;
     if (
-        (null != f
-            ? ("jpg" === A && (A = E ? "webp" : "png"), (t = `https://${f}/${i}/${r}/${a}.${A}`))
-            : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + n(r, a, A)),
-        "mp4" === A)
+        (null != A
+            ? ("jpg" === f && (f = E ? "webp" : "png"), (t = `https://${A}/${i}/${r}/${a}.${f}`))
+            : (t = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + n(r, a, f)),
+        "mp4" === f)
     )
         return t;
     let h = {};
@@ -49,7 +49,7 @@ function T(e) {
         null != l && (h.size = (0, d.kr)(l * (0, d.mZ)())),
         null != u && (h.keep_aspect_ratio = u),
         o && (h.quality = "lossless"),
-        "webp" === A && c && V(a) && (h.animated = !0),
+        "webp" === f && c && V(a) && (h.animated = !0),
         t + `?${s.As(h)}`
     );
 }
@@ -65,9 +65,9 @@ function S(e) {
         let { getForceSdrEmojisStickersConfig: e } = n(796272);
         E = e({ location: "getEmojiURL" }).enabled;
     } catch {}
-    let A = E ? "&force_sdr=true" : "";
+    let f = E ? "&force_sdr=true" : "";
     if (null != window.GLOBAL_ENV.CDN_HOST)
-        return `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/emojis/${t}.${o}?${u}${c}${A}`;
+        return `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/emojis/${t}.${o}?${u}${c}${f}`;
     {
         let e = location.protocol + window.GLOBAL_ENV.API_ENDPOINT + _.Rsh.EMOJI(t, o);
         return E ? `${e}?force_sdr=true` : e;
@@ -76,7 +76,7 @@ function S(e) {
 function N(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = arguments.length > 3 ? arguments[3] : void 0,
-        r = n ? p : !n && null != i && i <= I ? h : f;
+        r = n ? p : !n && null != i && i <= I ? h : A;
     if (null == e && null == t) return r[0];
     let s = (0, l.cG)(t, 0);
     return s > 0 ? r[s % 5] : null != e ? r[a()(e).shiftRight(22).mod(r.length).toJSNumber()] : r[0];
@@ -90,7 +90,7 @@ function C(e) {
     if (a) {
         let e = null != n ? i.BOT_AVATARS[n] : void 0;
         if (e) return e;
-        if (null == n && "0000" === r) return f[0];
+        if (null == n && "0000" === r) return A[0];
     }
     return T({
         endpoint: _.Rsh.AVATAR,
@@ -336,7 +336,7 @@ function j(e) {
     return "number" == typeof e ? e : { uri: e ?? void 0 };
 }
 function W(e) {
-    return null != e && A.test(e);
+    return null != e && f.test(e);
 }
 function Y(e) {
     return e ? "webp" : "gif";
@@ -435,7 +435,7 @@ n.d(
         V0: W,
         VI: V,
         _O: S,
-        aq: A,
+        aq: f,
         ku: O,
         ns: D,
         o4: function (e) {
@@ -454,7 +454,7 @@ n.d(
         },
         q6: H,
         s7: R,
-        vI: f,
+        vI: A,
         xT: y,
         z: L,
     },

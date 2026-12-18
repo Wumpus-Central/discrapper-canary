@@ -9,8 +9,8 @@ var i = n(620632),
     u = n(842144),
     _ = n(865318),
     E = n(191627),
-    A = n(652215),
-    f = n(835002);
+    f = n(652215),
+    A = n(835002);
 async function h(e) {
     let t = new Set();
     (e.forEach((e) => {
@@ -29,7 +29,7 @@ async function I(e) {
 let p = new Map(),
     m = new Map();
 function g() {
-    l.A.showFailedToast(f.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR);
+    l.A.showFailedToast(A.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR);
 }
 n.d(
     t,
@@ -41,7 +41,7 @@ n.d(
                     { showLoading: t = !0 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
                 t && a.h.dispatch({ type: "FAMILY_CENTER_FETCH_START" });
                 try {
-                    e = await i.Bo.get({ url: A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_ME, rejectWithError: (0, i.fT)() });
+                    e = await i.Bo.get({ url: f.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_ME, rejectWithError: (0, i.fT)() });
                 } catch {
                     return (a.h.dispatch({ type: "FAMILY_CENTER_INITIAL_LOAD_FAILURE" }), null);
                 }
@@ -86,7 +86,7 @@ n.d(
             },
             async fetchLinkedUsers() {
                 let { body: e } = await i.Bo.get({
-                        url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
+                        url: f.Rsh.FAMILY_CENTER_LINKED_USERS,
                         rejectWithError: (0, i.fT)(),
                     }),
                     t = { linkedUsers: e.linked_users, users: e.users };
@@ -94,7 +94,7 @@ n.d(
             },
             async getConnectionPrerequisites(e, t) {
                 let { body: n } = await i.Bo.get({
-                    url: A.Rsh.FAMILY_CENTER_CONNECTION_PREREQUISITES,
+                    url: f.Rsh.FAMILY_CENTER_CONNECTION_PREREQUISITES,
                     query: { teen_id: e, link_code: t },
                     rejectWithError: !0,
                 });
@@ -108,7 +108,7 @@ n.d(
             },
             async requestLink(e, t) {
                 let { body: n } = await i.Bo.post({
-                        url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
+                        url: f.Rsh.FAMILY_CENTER_LINKED_USERS,
                         body: { recipient_id: e, code: t },
                         rejectWithError: (0, i.fT)(),
                     }),
@@ -118,7 +118,7 @@ n.d(
             async fetchTeenActivity(e) {
                 let t;
                 a.h.dispatch({ type: "FAMILY_CENTER_FETCH_START" });
-                let n = A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY(e);
+                let n = f.Rsh.FAMILY_CENTER_TEEN_ACTIVITY(e);
                 try {
                     t = await i.Bo.get({ url: n, rejectWithError: (0, i.fT)() });
                 } catch (e) {
@@ -158,7 +158,7 @@ n.d(
             },
             async fetchMoreTeenActivity(e, t, n, r) {
                 let { body: s } = await i.Bo.get({
-                        url: A.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_MORE(e, t, n, r),
+                        url: f.Rsh.FAMILY_CENTER_TEEN_ACTIVITY_MORE(e, t, n, r),
                         rejectWithError: (0, i.fT)(),
                     }),
                     { teen_audit_log: l } = s,
@@ -176,7 +176,7 @@ n.d(
                         gifts: l?.gifts ?? [],
                     };
                 return (
-                    c.default.track(A.HAw.FAMILY_CENTER_ACTION, {
+                    c.default.track(f.HAw.FAMILY_CENTER_ACTION, {
                         action: E.qb.LoadMore,
                         selected_teen_id: e,
                         action_display_type: t,
@@ -197,7 +197,7 @@ n.d(
                 let n = (async function (e) {
                     try {
                         let { body: t } = await i.Bo.get({
-                                url: A.Rsh.FAMILY_CENTER_TEEN_SETTINGS_AND_CONSENTS(e),
+                                url: f.Rsh.FAMILY_CENTER_TEEN_SETTINGS_AND_CONSENTS(e),
                                 rejectWithError: (0, i.fT)(),
                             }),
                             { settings: n, consents: r } = t;
@@ -236,7 +236,7 @@ n.d(
                     c = (0, o.a)(l, n, s, r.nT, t);
                 if (null == c) return;
                 let { body: _ } = await i.Bo.patch({
-                        url: A.Rsh.FAMILY_CENTER_TEEN_SETTINGS(e),
+                        url: f.Rsh.FAMILY_CENTER_TEEN_SETTINGS(e),
                         body: { settings: (0, d.ob)(r.nT, c) },
                         rejectWithError: (0, i.fT)(),
                     }),
@@ -245,7 +245,7 @@ n.d(
             },
             updateTeenConsents: (e, t, n) =>
                 i.Bo.patch({
-                    url: A.Rsh.FAMILY_CENTER_TEEN_CONSENTS(e),
+                    url: f.Rsh.FAMILY_CENTER_TEEN_CONSENTS(e),
                     body: { grant: t, revoke: n },
                     rejectWithError: (0, i.fT)(),
                 }).then((t) => {
@@ -254,7 +254,7 @@ n.d(
                 }),
         },
         HB: async function () {
-            await i.Bo.get({ url: A.Rsh.FAMILY_CENTER_LINK_CODE, rejectWithError: (0, i.fT)() }).then((e) => {
+            await i.Bo.get({ url: f.Rsh.FAMILY_CENTER_LINK_CODE, rejectWithError: (0, i.fT)() }).then((e) => {
                 let { body: t } = e,
                     n = t.link_code,
                     i = t.expires_at;
@@ -262,11 +262,11 @@ n.d(
             });
         },
         Xz: async function () {
-            await i.Bo.post({ url: A.Rsh.FAMILY_CENTER_SHARE_IAR_WITH_PARENTS, rejectWithError: !0 });
+            await i.Bo.post({ url: f.Rsh.FAMILY_CENTER_SHARE_IAR_WITH_PARENTS, rejectWithError: !0 });
         },
         e$: async function (e) {
             await i.Bo.del({
-                url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
+                url: f.Rsh.FAMILY_CENTER_LINKED_USERS,
                 body: { linked_user_id: e },
                 rejectWithError: (0, i.fT)(),
             }).then((t) => {
@@ -283,7 +283,7 @@ n.d(
         },
         nt: async function (e, t) {
             await i.Bo.patch({
-                url: A.Rsh.FAMILY_CENTER_LINKED_USERS,
+                url: f.Rsh.FAMILY_CENTER_LINKED_USERS,
                 body: { linked_user_id: e, link_status: t },
                 rejectWithError: (0, i.fT)(),
             }).then((e) => {

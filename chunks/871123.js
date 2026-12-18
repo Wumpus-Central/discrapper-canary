@@ -10,14 +10,14 @@ var i = n(435558),
     u = n(327891),
     _ = n(71393),
     E = n(967198),
-    A = n(371794),
-    f = n(998218),
+    f = n(371794),
+    A = n(998218),
     h = n(832163),
     I = n(79871),
     p = n(188275),
     m = n(652215),
     g = n(758836);
-let T = A.QB ? "webp" : "jpg";
+let T = f.QB ? "webp" : "jpg";
 function S(e) {
     if (h.A.getStorefrontGuildIds().has(e.id)) return !0;
     if ("type" in e) return !1;
@@ -107,7 +107,7 @@ n.d(
             return null == r.labelIconAssetId
                 ? { primaryIconAsset: void 0, primaryIconLabel: void 0 }
                 : {
-                      primaryIconAsset: f.A.toURLSafe((0, A.YE)(t, r.labelIconAssetId, i, "webp")) ?? void 0,
+                      primaryIconAsset: A.A.toURLSafe((0, f.YE)(t, r.labelIconAssetId, i, "webp")) ?? void 0,
                       primaryIconLabel: r.label,
                   };
         },
@@ -117,7 +117,7 @@ n.d(
         NH: function (e) {
             let t = e.pages.find((e) => e.leaderboard?.backgroundImageAssetId != null)?.leaderboard
                 ?.backgroundImageAssetId;
-            return null != t ? (0, A.YE)(e.applicationId, t, 1024, T) : null;
+            return null != t ? (0, f.YE)(e.applicationId, t, 1024, T) : null;
         },
         OY: D,
         Q6: function (e, t) {
@@ -156,7 +156,7 @@ n.d(
                 { size: n = 512 } = t,
                 i = e?.applicationId,
                 r = e?.tenantMetadata?.socialLayer?.cardImageAssetId ?? e?.thumbnailAssetId;
-            if (null != r && null != i) return f.A.toURLSafe((0, A.YE)(i, r, n, "webp"));
+            if (null != r && null != i) return A.A.toURLSafe((0, f.YE)(i, r, n, "webp"));
         },
         jz: S,
         mq: function (e) {
@@ -240,8 +240,8 @@ n.d(
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { size: n = 1024 } = t;
             if (e?.tenantMetadata?.socialLayer?.cardBackgroundImageAssetId != null && e?.applicationId != null)
-                return f.A.toURLSafe(
-                    (0, A.YE)(e.applicationId, e.tenantMetadata.socialLayer.cardBackgroundImageAssetId, n, T),
+                return A.A.toURLSafe(
+                    (0, f.YE)(e.applicationId, e.tenantMetadata.socialLayer.cardBackgroundImageAssetId, n, T),
                 );
         },
         zl: function (e) {

@@ -32,14 +32,14 @@ function E(e) {
             }));
     }
 }
-function A(e) {
+function f(e) {
     let { user: t } = e;
     (i.O.announce(u.intl.formatToPlainString(u.t["/+7xky"], { username: t.username })),
         _(t, u.intl.string(u.t.MYr3Ka), () => {
             a.A.openPrivateChannel({ recipientIds: t.id });
         }));
 }
-class f extends r.A {
-    actions = { RELATIONSHIP_ADD: E, FRIEND_REQUEST_ACCEPTED: A };
+class A extends r.A {
+    actions = { RELATIONSHIP_ADD: E, FRIEND_REQUEST_ACCEPTED: f };
 }
-let h = new f();
+let h = new A();

@@ -9,15 +9,15 @@ var i = n(477900),
     u = n(621466),
     _ = n(559106),
     E = n(38021),
-    A = n(821609),
-    f = n(508382),
+    f = n(821609),
+    A = n(508382),
     h = n(365912),
     I = n(38112);
 let p = new WeakMap(),
     m = new WeakMap();
 function g(e) {
     let t = (0, u.p3)(e, I.qd);
-    return (null == t && (t = (0, u.wB)(e, f.IP)), t ?? null);
+    return (null == t && (t = (0, u.wB)(e, A.IP)), t ?? null);
 }
 function T(e) {
     let { positionKey: t, position: n, align: i } = e;
@@ -227,20 +227,20 @@ class O extends r.Component {
             }
         }
         var E = c,
-            A = l;
+            f = l;
         if (
             null != E &&
             E < 0 &&
-            ("top" === A.position || "bottom" === A.position) &&
+            ("top" === f.position || "bottom" === f.position) &&
             null != i &&
             Math.abs(E) < i?.offsetHeight &&
-            null != A.style
+            null != f.style
         ) {
-            let e = "top" === A.position ? "bottom" : "top",
-                t = A.style[e];
-            return { ...A, style: { ...A.style, [e]: (null == t ? 0 : t) + E } };
+            let e = "top" === f.position ? "bottom" : "top",
+                t = f.style[e];
+            return { ...f, style: { ...f.style, [e]: (null == t ? 0 : t) + E } };
         }
-        return A;
+        return f;
     }
     componentDidMount() {
         let { targetRef: e, onMount: t } = this.props;
@@ -323,7 +323,7 @@ class O extends r.Component {
             children: (0, i.jsx)(E.aS, {
                 children: (s) => {
                     let { disableAdaptiveTheme: E } = s;
-                    return (0, i.jsx)(A.N, {
+                    return (0, i.jsx)(f.N, {
                         disableAdaptiveTheme: E,
                         children: (s) =>
                             (0, i.jsx)("div", {

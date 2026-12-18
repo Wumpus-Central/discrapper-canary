@@ -11,8 +11,8 @@ var i,
     _ = n(495867),
     E = n(86596);
 n(321073);
-var A = n(972347),
-    f = n(626584),
+var f = n(972347),
+    A = n(626584),
     h = n(654186),
     I = n(182667),
     p =
@@ -47,11 +47,11 @@ var A = n(972347),
         (r.SetHosting = "setHosting"),
         (r.Close = "close"),
         r);
-class g extends A.A {
+class g extends f.A {
     lease;
     transport;
     detach = [];
-    logger = new f.A("InputConnection");
+    logger = new A.A("InputConnection");
     hosting = !1;
     closed = !1;
     constructor(e, t) {
@@ -292,7 +292,7 @@ class D {
             (this.gamepadConnectedHandler = this._handleGamepadConnected.bind(this)),
             (this.gamepadDisconnectedHandler = this._handleGamepadDisconnected.bind(this)),
             (this.gamepadPollHandler = this._pollGamepad.bind(this)),
-            (this.logger = new f.A(`InputGuest(${t})`)),
+            (this.logger = new A.A(`InputGuest(${t})`)),
             e.on(p.Connect, this.connectHandler),
             e.on(p.GrabAllow, this.grabAllowHandler),
             e.on(p.Drop, this.releaseHandler),
@@ -542,7 +542,7 @@ class U {
             (this.gamepadTriggerHandler = this._handleGamepadTrigger.bind(this)),
             (this.grabHandler = this._handleGrab.bind(this)),
             (this.dropHandler = this._handleDrop.bind(this)),
-            (this.logger = new f.A("InputHost")),
+            (this.logger = new A.A("InputHost")),
             e.on(p.Key, this.keyHandler),
             e.on(p.MouseButton, this.mouseButtonHandler),
             e.on(p.MouseMove, this.mouseMoveHandler),

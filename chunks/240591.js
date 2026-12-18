@@ -9,8 +9,8 @@ var i = n(582128),
     u = n(46653),
     _ = n(734057),
     E = n(696451),
-    A = n(71393),
-    f = n(576705),
+    f = n(71393),
+    A = n(576705),
     h = n(287809),
     I = n(652215);
 function p(e, t, n, i) {
@@ -20,7 +20,7 @@ function m(e, t) {
     let n, i;
     if ((e instanceof d.YB && e.isPrivate()) || null == e)
         return { computedPermissions: r.iu(0), hasBaseAccessPermissions: !0, hasSendMessagesPermission: !0 };
-    let a = f.A.computePermissions(e);
+    let a = A.A.computePermissions(e);
     return (
         r.zy(a, I.xBc.ADMINISTRATOR)
             ? ((n = !0), (i = !0))
@@ -47,7 +47,7 @@ n.d(
                 r = (0, o.S9)(),
                 a = u.default.getId(),
                 s = h.default.getCurrentUser()?.nsfwAllowed ?? !1,
-                f = null != i ? (E.Ay.getMember(i, a)?.roles ?? []) : [],
+                A = null != i ? (E.Ay.getMember(i, a)?.roles ?? []) : [],
                 I = l.A.isViewingRoles(i),
                 {
                     computedPermissions: T,
@@ -57,28 +57,28 @@ n.d(
             return {
                 context: n,
                 userId: a,
-                roleIds: f,
+                roleIds: A,
                 isImpersonating: I,
                 commandTypes: t,
                 computedPermissions: T,
                 hasBaseAccessPermissions: S,
                 hasSendMessagesPermission: N,
-                allowNsfw: p(n, s, r, (0, c.wh)(A.A.getGuild(i))),
+                allowNsfw: p(n, s, r, (0, c.wh)(f.A.getGuild(i))),
             };
         },
         MW: function (e, t) {
             let n = i.useMemo(() => (e instanceof d.YB && e.isThread() ? (_.A.getChannel(e.parent_id) ?? e) : e), [e]),
                 r = null != n ? g(n) : void 0,
                 s = (0, o.hT)(),
-                f = (0, a.bG)([u.default], () => u.default.getId()),
+                A = (0, a.bG)([u.default], () => u.default.getId()),
                 I = (0, a.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed ?? !1),
-                T = (0, a.yK)([E.Ay], () => (null != r ? (E.Ay.getMember(r, f)?.roles ?? []) : [])),
+                T = (0, a.yK)([E.Ay], () => (null != r ? (E.Ay.getMember(r, A)?.roles ?? []) : [])),
                 S = (0, a.bG)([l.A], () => l.A.isViewingRoles(r)),
                 N = p(
                     n,
                     I,
                     s,
-                    (0, a.bG)([A.A], () => (0, c.wh)(A.A.getGuild(r)), [r]),
+                    (0, a.bG)([f.A], () => (0, c.wh)(f.A.getGuild(r)), [r]),
                 );
             return i.useMemo(() => {
                 let {
@@ -88,7 +88,7 @@ n.d(
                 } = m(n, e instanceof d.YB && e.isThread());
                 return {
                     context: n,
-                    userId: f,
+                    userId: A,
                     roleIds: T,
                     commandTypes: t,
                     isImpersonating: S,
@@ -97,7 +97,7 @@ n.d(
                     hasSendMessagesPermission: a,
                     allowNsfw: N,
                 };
-            }, [t, n, S, T, f, N, e]);
+            }, [t, n, S, T, A, N, e]);
         },
         ud: function (e, t) {
             return e instanceof d.YB && e?.guild_id == null

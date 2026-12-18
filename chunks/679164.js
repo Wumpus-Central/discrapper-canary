@@ -28,20 +28,20 @@ function E(e) {
     let t = Array.from(o.p).some((t) => e.pathname.startsWith(t));
     return _(e) && t;
 }
-function A(e) {
+function f(e) {
     let t,
         n = isNaN((t = parseInt(e.searchParams.get("ex") ?? "", 16))) ? void 0 : t * s.A.Millis.SECOND;
     return null == n || n <= Date.now() + c;
 }
-function f(e) {
+function A(e) {
     let t = l.A.toURLSafe(e.url);
-    return null != t && A(t);
+    return null != t && f(t);
 }
 function h(e) {
     if (null == e) return !1;
     let t = l.A.toURLSafe(e.url);
     return (
-        null != t && !!(!(!_(t) || t.pathname.startsWith("/external/")) && (t.searchParams.has("ex") || E(t))) && A(t)
+        null != t && !!(!(!_(t) || t.pathname.startsWith("/external/")) && (t.searchParams.has("ex") || E(t))) && f(t)
     );
 }
 function I(e) {
@@ -52,11 +52,11 @@ n.d(
     {},
     {
         $r: function (e) {
-            return e.attachments.some(f) || e.embeds.some(I);
+            return e.attachments.some(A) || e.embeds.some(I);
         },
         AN: async function (e) {
             let t = l.A.toURLSafe(e);
-            return null != t && A(t)
+            return null != t && f(t)
                 ? ((await (async function (e) {
                       return (
                           await i.Bo.post({

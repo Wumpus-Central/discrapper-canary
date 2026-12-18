@@ -17,8 +17,8 @@ var c = n(927813),
         (i[(i.CONVERTED = 3)] = "CONVERTED"),
         (i[(i.REFERRER_REWARD_GRANTED = 4)] = "REFERRER_REWARD_GRANTED"),
         i),
-    A = (((r = {})[(r.SUCCESS = 1)] = "SUCCESS"), (r[(r.FAIL = 2)] = "FAIL"), r);
-let f = new (class {
+    f = (((r = {})[(r.SUCCESS = 1)] = "SUCCESS"), (r[(r.FAIL = 2)] = "FAIL"), r);
+let A = new (class {
         cache;
         expiration;
         constructor() {
@@ -45,7 +45,7 @@ n.d(
     {
         P7: async function (e, t, n) {
             let i = JSON.stringify({ index: e, searchQuery: t });
-            if (f.has(i)) return f.get(i);
+            if (A.has(i)) return A.get(i);
             let { users: r, next_index: a } = (
                     await s.Bo.post({
                         url: _.Rsh.GET_REFERRAL_ELIGIBLE_USERS,
@@ -55,7 +55,7 @@ n.d(
                     })
                 ).body,
                 l = { users: r.map((e) => new d.A(e)), nextIndex: a };
-            return (f.set(i, l), l);
+            return (A.set(i, l), l);
         },
         aK: E,
         dy: async function (e) {
@@ -97,7 +97,7 @@ n.d(
                 l.h.dispatch({ type: "BILLING_REFERRAL_RESOLVE_FAIL", userTrialOfferId: e });
             }
         },
-        o: A,
+        o: f,
         xM: function () {
             return (
                 l.h.dispatch({ type: "BILLING_REFERRALS_REMAINING_FETCH_START" }),

@@ -10,11 +10,11 @@ var i,
 let u = { [r.AD_ATTRIBUTION_KIT]: { viewThroughSpec: { kind: r.AD_ATTRIBUTION_KIT } } },
     _ = new a.A("IosAttribution"),
     E = new Map();
-function A(e, t) {
+function f(e, t) {
     return E.get(e) === t;
 }
-function f(e, t) {
-    A(e, t) && E.delete(e);
+function A(e, t) {
+    f(e, t) && E.delete(e);
 }
 function h(e) {
     null != e && (0, l.bg)(e).catch(() => {});
@@ -29,7 +29,7 @@ function I(e) {
             if (null == a) {
                 (_.warn(`No strategy for ${i}; impression ${t} is unattributed`),
                     (0, s.$8)(s.vI.NO_FRAMEWORK, i),
-                    f(t, r));
+                    A(t, r));
                 return;
             }
             let I = await (async function (e) {
@@ -51,21 +51,21 @@ function I(e) {
                     return (d.A.captureException(e, { tags: { app_context: "ios_attribution" } }), null);
                 }
             })({ metadataSealed: n, impressionId: t, specs: [a], signal: r.signAbort.signal });
-            if (!A(t, r)) return;
+            if (!f(t, r)) return;
             let p = null != I ? (I.at(0)?.payload ?? null) : null;
             if (null == p) {
                 ((0, s.$8)(s.vI.SIGN_FAILED, i, t), E.delete(t));
                 return;
             }
             let m = await (0, l.EO)(t, i, JSON.stringify(p));
-            if (!A(t, r)) return void h(m);
+            if (!f(t, r)) return void h(m);
             if (null == m) {
                 ((0, s.$8)(s.vI.NO_TOKEN, i, t), E.delete(t));
                 return;
             }
             ((0, s.$8)(s.vI.REGISTERED, i, t), (r.token = m));
         })({ impressionId: t, metadataSealed: n, framework: i, impression: r }).catch(() => {
-            f(t, r);
+            A(t, r);
         })));
 }
 async function p(e) {
@@ -78,7 +78,7 @@ async function p(e) {
             ? (_.warn(`No tracked impression for ${e} at click time; store sheet will be unattributed`),
               (0, s.y9)(s.s5.NO_IMPRESSION, (0, l.BU)(), e),
               null)
-            : (null == t.token && (await t.registration), A(e, t) && null != t.token)
+            : (null == t.token && (await t.registration), f(e, t) && null != t.token)
               ? ((0, s.y9)(s.s5.ATTRIBUTED, t.framework, e), t.token)
               : (_.warn(`Impression ${e} not registered natively in time; store sheet will be unattributed`),
                 (0, s.y9)(s.s5.NOT_READY, t.framework, e),

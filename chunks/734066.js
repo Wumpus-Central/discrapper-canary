@@ -8,17 +8,17 @@ var i = n(855986),
     c = n(682901),
     u = n(731854);
 function _() {
-    let e = f(s.Ay),
+    let e = A(s.Ay),
         t = (0, i.bG)([r.Ay, a.A], () => a.A.isDeveloper && r.Ay.get("clips_ignore_platform_requirement"));
     return e || t;
 }
 function E() {
     return a.A.isDeveloper && r.Ay.get("clips_ignore_platform_requirement");
 }
-function A(e) {
+function f(e) {
     return d.Ay.isPremiumAtLeast(e?.premiumType, c.PremiumTypes.TIER_2);
 }
-function f(e) {
+function A(e) {
     let t = e.getMediaEngine();
     return o.xl() && t.supports(u.O5.CLIPS) && t.hasClipsV3Support();
 }
@@ -30,21 +30,21 @@ n.d(
             return !1;
         },
         Pm: function () {
-            return (!!f(s.Ay) || !!E()) && A(l.default.getCurrentUser());
+            return (!!A(s.Ay) || !!E()) && f(l.default.getCurrentUser());
         },
         Vl: function () {
-            return (0, i.bG)([l.default], () => A(l.default.getCurrentUser()));
+            return (0, i.bG)([l.default], () => f(l.default.getCurrentUser()));
         },
         W1: _,
         cB: E,
         cx: function () {
             return !1;
         },
-        qj: A,
-        ri: f,
+        qj: f,
+        ri: A,
         sw: function () {
             let e = _();
-            return (0, i.bG)([l.default], () => A(l.default.getCurrentUser())) && e;
+            return (0, i.bG)([l.default], () => f(l.default.getCurrentUser())) && e;
         },
     },
 );

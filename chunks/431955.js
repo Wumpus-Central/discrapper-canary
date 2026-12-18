@@ -1,4 +1,4 @@
-(n.d(t, { A: () => A }), n(938796));
+(n.d(t, { A: () => f }), n(938796));
 var i = n(536637),
     r = n.n(i),
     a = n(665260),
@@ -33,7 +33,7 @@ function u(e) {
 }
 let _ = new Set(["500428425362931713", "451550535720501248", "471376328319303681", "466696214818193408"]);
 var E = n(652215);
-class A extends s.A {
+class f extends s.A {
     id;
     type;
     applicationId;
@@ -79,7 +79,7 @@ class A extends s.A {
     previewAssetPaths;
     static createFromServer(e) {
         let { price: t } = e;
-        return new A({
+        return new f({
             id: e.id,
             type: e.type,
             applicationId: e.application_id,
@@ -123,7 +123,7 @@ class A extends s.A {
             externalPurchaseUrl: e.external_purchase_url,
             deleted: e.deleted ?? !1,
             bundledSkuIds: e.bundled_sku_ids ?? [],
-            bundledSkus: e.bundled_skus?.map((e) => A.createFromServer(e)) ?? [],
+            bundledSkus: e.bundled_skus?.map((e) => f.createFromServer(e)) ?? [],
             tenantMetadata: (function (e) {
                 if (null != e)
                     return {

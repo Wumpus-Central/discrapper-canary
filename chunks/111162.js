@@ -44,8 +44,8 @@ let E = (() => {
             },
         };
     })(),
-    A = "DeveloperOptionsStore",
-    f = {
+    f = "DeveloperOptionsStore",
+    A = {
         trace: !1,
         canary: !1,
         logGatewayEvents: !1,
@@ -66,11 +66,11 @@ let E = (() => {
         alertStartupMetrics: !1,
         logQuestEvents: !1,
     },
-    h = { ...f },
+    h = { ...A },
     I = "DeveloperOptionsRoutingKey",
     p = [];
 function m(e) {
-    ((h = { ...f, ...h, ...e }), E.set(h.sourceMapsEnabled), l.w.set(A, h));
+    ((h = { ...A, ...h, ...e }), E.set(h.sourceMapsEnabled), l.w.set(f, h));
 }
 function g(e) {
     ((p = e), l.w.set(I, p));
@@ -78,8 +78,8 @@ function g(e) {
 class T extends a.Ay.Store {
     static displayName = "DeveloperOptionsStore";
     initialize() {
-        let e = l.w.get(A);
-        null != e && (h = { ...f, ...e });
+        let e = l.w.get(f);
+        null != e && (h = { ...A, ...e });
         let t = l.w.get(I);
         null != t && (p = t);
     }
@@ -157,7 +157,7 @@ class T extends a.Ay.Store {
 }
 let S = new T(o.h, {
     LOGOUT: function (e) {
-        (m(f), g([]));
+        (m(A), g([]));
     },
     CONNECTION_OPEN: function (e) {
         let t = ((e.user.flags ?? 0) & _.nhx.STAFF) === _.nhx.STAFF,

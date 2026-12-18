@@ -54,8 +54,8 @@ class c extends l.A {
             bundled_products: d,
             preview_assets: _,
             variants: E,
-            badge_override: A,
-            hide_badge: f,
+            badge_override: f,
+            hide_badge: A,
             is_first_party: h,
             ...I
         } = e;
@@ -84,8 +84,8 @@ class c extends l.A {
             variants: E?.map(u.fromServer),
             googleSkuIds: I.google_sku_ids,
             eligibleOffers: I.eligible_offers,
-            badgeOverride: A,
-            hideBadge: f,
+            badgeOverride: f,
+            hideBadge: A,
             isFirstParty: h,
         });
     }
@@ -98,7 +98,7 @@ class c extends l.A {
         if (null == l) return;
         let _ = null != n && e.skus.length > 1,
             E = e.skus.length > 1 && !_ ? i.R.VARIANTS_GROUP : l.type,
-            { items: A, item: f } = (0, s.T7)(r) ?? {},
+            { items: f, item: A } = (0, s.T7)(r) ?? {},
             [h] = r.selectedOptions;
         return new c({
             storeListingId: r.id,
@@ -110,7 +110,7 @@ class c extends l.A {
             baseVariantName: _ ? e.name : void 0,
             variantLabel: _ ? (h?.optionValue ?? "") : void 0,
             premiumType: 0 === l.premiumType ? null : l.premiumType,
-            items: A ?? [f].filter((e) => null != e),
+            items: f ?? [A].filter((e) => null != e),
             categorySkuId: e.primaryCollectionId ?? l.categorySkuId ?? "",
             categoryWillUnpublishAt: e.primaryCollectionWillUnpublishAt,
             isCategoryReward: o.MS.some((e) => {

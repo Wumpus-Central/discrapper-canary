@@ -30,10 +30,10 @@ n.d(
                     (e.cancel(), t.cancel());
                 };
             }, []);
-            let A = r.useCallback(() => {
+            let f = r.useCallback(() => {
                     (E.current.cancel(), _.current.delay());
                 }, []),
-                f = r.useCallback(() => {
+                A = r.useCallback(() => {
                     (_.current.cancel(), E.current.delay());
                 }, []),
                 h = r.useCallback(() => {
@@ -45,9 +45,9 @@ n.d(
                 shouldShow: c,
                 onRequestClose: h,
                 renderPopout: () =>
-                    (0, i.jsx)("div", { onMouseEnter: A, onMouseLeave: f, onClick: l, onKeyPress: l, children: t() }),
+                    (0, i.jsx)("div", { onMouseEnter: f, onMouseLeave: A, onClick: l, onKeyPress: l, children: t() }),
                 children: () =>
-                    (0, i.jsx)("div", { className: o, ref: d, onMouseEnter: A, onMouseLeave: f, children: n }),
+                    (0, i.jsx)("div", { className: o, ref: d, onMouseEnter: f, onMouseLeave: A, children: n }),
             });
         },
     },

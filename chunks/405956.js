@@ -39,7 +39,7 @@ class _ {
             i = (t - e) / 1e3 + 1;
         for (let t = 0; t < i; t++) {
             let i = e + 1e3 * t,
-                r = A(this.gameStateTimeline, i);
+                r = f(this.gameStateTimeline, i);
             n.push({ timestamp_ms: i, modifier: r.inMatch ? 1 : 0.25 });
         }
         return n;
@@ -51,14 +51,14 @@ class _ {
         return o(e) ? (0, a.K)(e).score : void 0;
     }
     isInGame(e) {
-        return A(this.gameStateTimeline, e).inMatch;
+        return f(this.gameStateTimeline, e).inMatch;
     }
     canAnchorReaction(e) {
         return null != e.eventName && u.has(e.eventName);
     }
 }
 let E = { applicationIds: [c.e], create: (e) => new _(e) };
-function A(e, t) {
+function f(e, t) {
     let n = e.findLast((e) => e.timestamp_ms <= t);
     return (r()(null != n, "bad timeline!"), n);
 }

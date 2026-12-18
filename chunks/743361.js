@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(451909),
     _ = n(135621),
     E = n(551640),
-    A = n(566908),
-    f = n(970244),
+    f = n(566908),
+    A = n(970244),
     h = n(994500),
     I = n(287809),
     p = n(392054),
@@ -146,7 +146,7 @@ let C = [
         ],
         predicate: (e) => {
             let { channel: t } = e;
-            return null != t && (0, A.kJ)(t);
+            return null != t && (0, f.kJ)(t);
         },
         execute: (e, t) => {
             let { channel: n } = t,
@@ -154,7 +154,7 @@ let C = [
             null != n &&
                 "string" == typeof i &&
                 "" !== i &&
-                (0, f.e0)({ channel: n, message: u.Ay.parse(n, i), entryPoint: E.t.SLASH_COMMAND });
+                (0, A.e0)({ channel: n, message: u.Ay.parse(n, i), entryPoint: E.t.SLASH_COMMAND });
         },
     },
     {

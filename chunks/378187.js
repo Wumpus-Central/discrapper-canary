@@ -9,8 +9,8 @@ var i = n(412703),
     u = n(227309),
     _ = n(977556),
     E = n(616356),
-    A = n(760751),
-    f = n(607567),
+    f = n(760751),
+    A = n(607567),
     h = n(927813),
     I = n(403362),
     p = n(449010),
@@ -90,8 +90,8 @@ class G extends a.A {
                     (P.log(`~ initiateHeartbeat -> Sending heartbeat for questId: ${e}`),
                         (0, p.R2)({ questId: e, applicationId: o, executablePath: u, executableFingerprint: d }));
                 let _ = this.calculateHeartbeatDurationMs(e),
-                    A = window.setTimeout(a, _);
-                r.set(e, A);
+                    f = window.setTimeout(a, _);
+                r.set(e, f);
             } else
                 (P.log(`~ initiateHeartbeat -> Quest ${e} is no longer actively progressing, terminating heartbeat`),
                     this.terminateHeartbeat(e, t));
@@ -163,7 +163,7 @@ class G extends a.A {
             if (null == t) {
                 let n = d.Ay.getOverrideForGame(e);
                 if (null == e.distributor && null != n) continue;
-                t = A.A.findGame(e)?.id;
+                t = f.A.findGame(e)?.id;
             }
             if (null != t) for (let n of (0, O.XM)(e, t)) r[n] = e;
         }
@@ -203,7 +203,7 @@ class G extends a.A {
     getActivelyProgressingStreamOnDesktopQuests() {
         let e = new Map(),
             t = E.A.getCurrentUserActiveStream();
-        if (null == t || 2 > f.Ay.countVoiceStatesForChannel(t.channelId)) return e;
+        if (null == t || 2 > A.Ay.countVoiceStatesForChannel(t.channelId)) return e;
         let n = E.A.getStreamerActiveStreamMetadata();
         if (null == n) return e;
         P.log("~ getActivelyProgressingStreamOnDesktopQuestIds -> Active stream metadata: ", n);

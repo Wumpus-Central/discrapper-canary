@@ -56,7 +56,7 @@ function E(e) {
         server: null == i ? null : _(i),
     };
 }
-function A(e) {
+function f(e) {
     return (o.warn(`Rejected Waterwheels card: ${e}`), { ok: !1, reason: e });
 }
 n.d(
@@ -74,12 +74,12 @@ n.d(
                     !d(e.layout) ||
                     !Array.isArray(e.actions)
                 )
-                    return A("invalid_card");
-                if (!s.includes(e.layout.type)) return A("unknown_layout");
-                if (!e.actions.every((e) => d(e) && Object.values(a.Y).includes(e.type))) return A("unknown_action");
+                    return f("invalid_card");
+                if (!s.includes(e.layout.type)) return f("unknown_layout");
+                if (!e.actions.every((e) => d(e) && Object.values(a.Y).includes(e.type))) return f("unknown_action");
                 if (void 0 !== e.client_eligibility && "notifications_permission" !== e.client_eligibility)
-                    return A("unknown_eligibility");
-                if (!e.actions.every(u)) return A("invalid_card");
+                    return f("unknown_eligibility");
+                if (!e.actions.every(u)) return f("invalid_card");
                 return {
                     ok: !0,
                     card: {
@@ -125,7 +125,7 @@ n.d(
                     },
                 };
             } catch {
-                return A("invalid_card");
+                return f("invalid_card");
             }
         },
         lH: c,

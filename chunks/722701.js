@@ -9,8 +9,8 @@ let o = new Map(),
     u = new Map(),
     _ = new Map(),
     E = new Map(),
-    A = new Map(),
     f = new Map(),
+    A = new Map(),
     h = new Set(),
     I = [];
 class p extends i.Ay.Store {
@@ -33,10 +33,10 @@ class p extends i.Ay.Store {
         return _.get(e) ?? null;
     }
     getSafetyRecheck(e) {
-        return f.get(e) ?? null;
+        return A.get(e) ?? null;
     }
     getPublishAdds(e) {
-        return A.get(e) ?? null;
+        return f.get(e) ?? null;
     }
     getPublishFailure(e) {
         return E.get(e) ?? null;
@@ -56,12 +56,12 @@ let m = [],
                 0 === c.size &&
                 0 === _.size &&
                 0 === E.size &&
-                0 === A.size &&
                 0 === f.size &&
+                0 === A.size &&
                 0 === h.size
             )
                 return !1;
-            (o.clear(), d.clear(), c.clear(), u.clear(), _.clear(), E.clear(), A.clear(), f.clear(), h.clear());
+            (o.clear(), d.clear(), c.clear(), u.clear(), _.clear(), E.clear(), f.clear(), A.clear(), h.clear());
         },
         CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
             let t = !1;
@@ -79,7 +79,7 @@ let m = [],
                     surface: a,
                     previewAppChannels: s,
                     newAppChannels: u = g,
-                    previewDevicePermissions: f = m,
+                    previewDevicePermissions: A = m,
                     publishedRevision: h = null,
                     publishedAt: p = null,
                     publishing: S = !1,
@@ -96,7 +96,7 @@ let m = [],
                 } = e,
                 M = !S && c.delete(n),
                 U = !S && _.delete(n),
-                w = !S && !d.has(n) && A.delete(n),
+                w = !S && !d.has(n) && f.delete(n),
                 G = o.get(n),
                 x = (S || (null != G && G.publishedRevision !== h)) && E.delete(n),
                 k =
@@ -117,7 +117,7 @@ let m = [],
                 G.surface === a &&
                 (0, r.v)(G.previewAppChannels, s) &&
                 (0, r.v)(G.newAppChannels ?? g, u) &&
-                (0, r.v)(G.previewDevicePermissions ?? m, f) &&
+                (0, r.v)(G.previewDevicePermissions ?? m, A) &&
                 G.publishedRevision === h &&
                 G.publishedAt === p &&
                 G.publishing === S &&
@@ -138,7 +138,7 @@ let m = [],
                 surface: a,
                 previewAppChannels: s,
                 newAppChannels: u,
-                previewDevicePermissions: f,
+                previewDevicePermissions: A,
                 publishedRevision: h,
                 publishedAt: p,
                 publishing: S,
@@ -156,14 +156,14 @@ let m = [],
         },
         CONJURE_PROJECT_PUBLISH_START: function (e) {
             let { projectId: t, adds: n } = e;
-            (d.add(t), E.delete(t), null == n ? A.delete(t) : A.set(t, n));
+            (d.add(t), E.delete(t), null == n ? f.delete(t) : f.set(t, n));
         },
         CONJURE_PROJECT_PUBLISH_SETTLE: function (e) {
             let { projectId: t } = e,
                 n = d.delete(t),
                 i = o.get(t)?.publishing !== !0,
                 r = i && _.delete(t),
-                a = i && A.delete(t);
+                a = i && f.delete(t);
             return n || r || a;
         },
         CONJURE_PROJECT_PUBLISH_FAILED: function (e) {
@@ -179,8 +179,8 @@ let m = [],
         },
         CONJURE_PROJECT_SAFETY_RECHECK: function (e) {
             let { projectId: t, recheck: n } = e;
-            if (null == n) return f.delete(t);
-            f.set(t, n);
+            if (null == n) return A.delete(t);
+            A.set(t, n);
         },
         CONJURE_PROJECT_PUBLISH_PROGRESS: function (e) {
             let { projectId: t, progress: n } = e;
@@ -206,7 +206,7 @@ let m = [],
         },
         CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
             let { projectId: t } = e;
-            (o.delete(t), d.delete(t), c.delete(t), _.delete(t), E.delete(t), A.delete(t), f.delete(t), h.delete(t));
+            (o.delete(t), d.delete(t), c.delete(t), _.delete(t), E.delete(t), f.delete(t), A.delete(t), h.delete(t));
         },
     });
 n.d(t, {}, { A: S });

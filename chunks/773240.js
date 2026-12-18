@@ -10,8 +10,8 @@ n(471865);
 var u = n(739776),
     _ = n(967535),
     E = n(858412),
-    A = n(114862),
-    f = n(397504),
+    f = n(114862),
+    A = n(397504),
     h = n(211824);
 function I(e, t) {
     let { previousPerkValues: n, analyticsLocations: r } = t;
@@ -25,12 +25,12 @@ function I(e, t) {
                 }
                 return Promise.resolve(!0);
             }
-            return ((0, f.e)(n.clientTheme ?? h.I$, r), Promise.resolve(!0));
+            return ((0, A.e)(n.clientTheme ?? h.I$, r), Promise.resolve(!0));
         case h.vB.APP_ICON:
             return ((0, i.C)(n.appIconId ?? h.u), Promise.resolve(!0));
         case h.vB.DISPLAY_NAME_STYLE: {
             let e = d.default.getCurrentUser();
-            return (0, A.F)(
+            return (0, f.F)(
                 (0, _.Qv)({
                     currentDisplayNameStyles: e?.displayNameStyles,
                     previousDisplayNameStyles: n.displayNameStyles,

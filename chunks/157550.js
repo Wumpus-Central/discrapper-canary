@@ -37,7 +37,7 @@ function E(e) {
         n = !1;
     return (a.has(t.id) && (a.delete(t.id), (n = !0)), n);
 }
-class A extends r.A {
+class f extends r.A {
     static displayName = "SpamMessageRequestStore";
     static LATEST_SNAPSHOT_VERSION = 1;
     constructor() {
@@ -55,11 +55,11 @@ class A extends r.A {
         this.waitFor(i.A);
     }
     loadCache() {
-        let e = this.readSnapshot(A.LATEST_SNAPSHOT_VERSION);
+        let e = this.readSnapshot(f.LATEST_SNAPSHOT_VERSION);
         null != e && (a = new Set(e));
     }
     takeSnapshot() {
-        return { version: A.LATEST_SNAPSHOT_VERSION, data: Array.from(a) };
+        return { version: f.LATEST_SNAPSHOT_VERSION, data: Array.from(a) };
     }
     getSpamChannelIds() {
         return a;
@@ -77,5 +77,5 @@ class A extends r.A {
         return l;
     }
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

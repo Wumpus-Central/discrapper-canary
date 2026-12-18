@@ -14,11 +14,11 @@ n.d(
             let { id: t, label: n, onSuccess: r, shiftId: c, showIconFirst: u, showWithoutDeveloperMode: _ } = e,
                 E = o.Q_.useSetting();
             if (__OVERLAY__ || !(_ || E) || !d.p5 || null == t) return null;
-            let A = `devmode-copy-id-${t}`;
+            let f = `devmode-copy-id-${t}`;
             return (0, i.jsx)(
                 s.Dr,
                 {
-                    id: A,
+                    id: f,
                     label: n,
                     action: function (e) {
                         let n = null != c && e.shiftKey ? c : t;
@@ -28,7 +28,7 @@ n.d(
                     iconLeft: u ? l.IdIcon : void 0,
                     leadingAccessory: { type: "icon", icon: l.IdIcon },
                 },
-                A,
+                f,
             );
         },
     },

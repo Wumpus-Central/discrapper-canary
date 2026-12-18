@@ -9,8 +9,8 @@ var i = n(284009),
     u = n(303227),
     _ = n(293432),
     E = n(384200),
-    A = n(929921),
-    f = n(616356),
+    f = n(929921),
+    A = n(616356),
     h = n(46653),
     I = n(734057),
     p = n(71393),
@@ -36,7 +36,7 @@ function b(e, t) {
     let r = (0, d._z)(e),
         a =
             t?.forceMultiple ||
-            f.A.getAllActiveStreamsForChannel(i).filter((e) => {
+            A.A.getAllActiveStreamsForChannel(i).filter((e) => {
                 let { ownerId: t } = e;
                 return t !== h.default.getId();
             }).length >= 2;
@@ -104,7 +104,7 @@ n.d(
         },
         Xd: function (e) {
             if (!0 !== e.noTrack) {
-                let t = A.A.getState();
+                let t = f.A.getState();
                 (0, N.K2)(
                     e.preset ?? t.preset,
                     e.resolution ?? t.resolution,
@@ -131,7 +131,7 @@ n.d(
         },
         nO: function () {
             let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0],
-                t = f.A.getCurrentUserActiveStream();
+                t = A.A.getCurrentUserActiveStream();
             null != t && D((0, d._z)(t), e);
         },
         vN: D,

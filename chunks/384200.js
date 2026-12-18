@@ -32,7 +32,7 @@ class E extends a.Ay.Store {
         return u.has(i);
     }
 }
-let A = new E(s.h, {
+let f = new E(s.h, {
     CONNECTION_OPEN: _,
     LOGOUT: _,
     STREAM_PREVIEW_FETCH_START: function (e) {
@@ -65,4 +65,4 @@ let A = new E(s.h, {
         );
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

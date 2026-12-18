@@ -22,8 +22,8 @@ n.d(
                 justify: u = "start",
                 wrap: _ = !1,
                 padding: E = 0,
-                fullWidth: A = !0,
-                style: f,
+                fullWidth: f = !0,
+                style: A,
                 className: h,
                 children: I,
                 ref: p,
@@ -35,10 +35,10 @@ n.d(
                 "data-justify": u,
                 "data-direction": s,
                 "data-wrap": _,
-                "data-full-width": A,
+                "data-full-width": f,
                 className: a()(o.t, h),
                 style: {
-                    ...f,
+                    ...A,
                     gap: d(r),
                     ...("number" == typeof (t = E) || "string" == typeof t
                         ? { padding: d(t) }

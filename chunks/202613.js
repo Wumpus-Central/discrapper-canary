@@ -61,7 +61,7 @@ class l extends r.A {
             case s.hes.EPS:
                 return new E({ ...n, bank: e.bank });
             case s.hes.PAYSAFE_CARD:
-                return new f({ ...n });
+                return new A({ ...n });
             case s.hes.GCASH:
                 return new h({ ...n });
             case s.hes.GRABPAY_MY:
@@ -75,7 +75,7 @@ class l extends r.A {
             case s.hes.BANCONTACT:
                 return new S({ ...n });
             case s.hes.IDEAL:
-                return new A({ ...n, bank: e.bank });
+                return new f({ ...n, bank: e.bank });
             case s.hes.CASH_APP:
                 return new N({ ...n, username: e.username });
             case s.hes.TDS_WALLET:
@@ -103,7 +103,7 @@ class l extends r.A {
             case s.hes.PRZELEWY24:
                 return new _(e);
             case s.hes.PAYSAFE_CARD:
-                return new f(e);
+                return new A(e);
             case s.hes.GCASH:
                 return new h(e);
             case s.hes.GRABPAY_MY:
@@ -121,7 +121,7 @@ class l extends r.A {
             case s.hes.EPS:
                 return new E(e);
             case s.hes.IDEAL:
-                return new A(e);
+                return new f(e);
             case s.hes.CASH_APP:
                 return new N(e);
             case s.hes.TDS_WALLET:
@@ -213,14 +213,14 @@ class E extends l {
         this.bank = e.bank;
     }
 }
-class A extends l {
+class f extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.IDEAL))
             throw Error(`Cannot instantiate IdealSourceRecord with type: ${e.type}, must be ${s.hes.IDEAL}`);
         this.bank = e.bank;
     }
 }
-class f extends l {
+class A extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.PAYSAFE_CARD))
             throw Error(`Cannot instantiate PaysafeSourceRecord with type: ${e.type}, must be ${s.hes.PAYSAFE_CARD}`);
@@ -308,7 +308,7 @@ n.d(
     {
         A0: c,
         Ay: l,
-        EE: A,
+        EE: f,
         FQ: N,
         F_: h,
         IE: O,
@@ -334,7 +334,7 @@ n.d(
         SJ: d,
         Tu: _,
         UG: S,
-        Ux: f,
+        Ux: A,
         WV: R,
         Xj: I,
         YS: o,

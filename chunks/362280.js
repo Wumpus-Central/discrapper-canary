@@ -10,8 +10,8 @@ var i = n(121197),
     u = n(246338),
     _ = n(41200),
     E = n(831617),
-    A = n(496767),
-    f = n(134413),
+    f = n(496767),
+    A = n(134413),
     h = n(713125),
     I = n(473529),
     p = n(960253),
@@ -78,7 +78,7 @@ async function x(e, t, n) {
                     case M.VV.GUILD_SHOP:
                         return (0, _.K)(i, r);
                     case M.VV.MEMBER_APPLICATIONS:
-                        return (0, A.h)(t);
+                        return (0, f.h)(t);
                     case M.VV.GUILD_HOME:
                         return (0, I.K)(t);
                     case M.VV.CHANNEL_BROWSER:
@@ -88,7 +88,7 @@ async function x(e, t, n) {
                     case M.VV.CUSTOMIZE_COMMUNITY:
                         return null != i && i.features.has(P.GuildFeatures.COMMUNITY);
                     case M.VV.MEMBER_SAFETY:
-                        return (0, f.Ml)(t);
+                        return (0, A.Ml)(t);
                     case M.VV.GUILD_BOOSTS:
                         return !0;
                     case M.VV.REPORT_TO_MOD:

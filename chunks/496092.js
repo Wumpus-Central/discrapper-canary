@@ -9,8 +9,8 @@ var i = n(620632),
     u = n(955817),
     _ = n(444092),
     E = n(794782),
-    A = n(929267),
-    f = n(988794),
+    f = n(929267),
+    A = n(988794),
     h = n(652215);
 n.d(
     t,
@@ -20,21 +20,21 @@ n.d(
             startEvent: (e, t) =>
                 i.Bo.patch({
                     url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: f.XG.ACTIVE },
+                    body: { status: A.XG.ACTIVE },
                     rejectWithError: (0, i.fT)(),
                 }),
             endEvent: (e, t) =>
                 i.Bo.patch({
                     url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: f.XG.COMPLETED },
+                    body: { status: A.XG.COMPLETED },
                     rejectWithError: (0, i.fT)(),
                 }),
             joinVoiceEvent(e, t) {
                 (a.default.selectVoiceChannel(t), (0, s.pX)(h.BVt.CHANNEL(e, t)));
             },
             saveEvent(e, t, n) {
-                let r = f.GW.has(t.entityType) ? t.channelId : null,
-                    a = f.o_.has(t.entityType) ? t.entityMetadata : null,
+                let r = A.GW.has(t.entityType) ? t.channelId : null,
+                    a = A.o_.has(t.entityType) ? t.entityMetadata : null,
                     s = null != t.image && !1 === /^data:/.test(t.image) ? void 0 : t.image,
                     l = {
                         name: t.name,
@@ -112,7 +112,7 @@ n.d(
             cancelGuildEvent: (e, t) =>
                 i.Bo.patch({
                     url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: f.XG.CANCELED },
+                    body: { status: A.XG.CANCELED },
                     rejectWithError: (0, i.fT)(),
                 }),
             deleteGuildEvent: (e, t) => i.Bo.del({ url: h.Rsh.GUILD_EVENT(t, e), rejectWithError: (0, i.fT)() }),
@@ -191,7 +191,7 @@ n.d(
                     }
             },
             async updateRsvp(e, t, n, i, r) {
-                if (null != (0, A.TS)(e, t))
+                if (null != (0, f.TS)(e, t))
                     try {
                         (await this.deleteRsvpForGuildEvent(e, t, n), r?.());
                     } catch (e) {

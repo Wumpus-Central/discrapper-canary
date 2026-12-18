@@ -11,14 +11,14 @@ function _() {
     d = { ...a.A.getCollapsedCategories() };
 }
 function E() {
-    __OVERLAY__ || (clearTimeout(c), (c = setTimeout(() => f({}), u)));
+    __OVERLAY__ || (clearTimeout(c), (c = setTimeout(() => A({}), u)));
 }
-async function A(e, t) {
+async function f(e, t) {
     null == e || e === o.ME
         ? await i.Bo.patch({ url: o.Rsh.USER_GUILD_SETTINGS(o.ME), body: t, rejectWithError: !1 })
-        : await f(null != t ? { [e ?? o.ME]: t } : {});
+        : await A(null != t ? { [e ?? o.ME]: t } : {});
 }
-async function f(e) {
+async function A(e) {
     clearTimeout(c);
     let t = 0 !== Object.keys(e).length,
         n = a.A.getCollapsedCategories(),
@@ -59,8 +59,8 @@ class I extends r.A {
         POST_CONNECTION_OPEN: _,
         USER_GUILD_SETTINGS_FULL_UPDATE: h,
     };
-    saveUserGuildSettings = A;
-    saveUserGuildSettingsBulk = f;
+    saveUserGuildSettings = f;
+    saveUserGuildSettingsBulk = A;
 }
 let p = new I();
 n.d(t, {}, { A: p });

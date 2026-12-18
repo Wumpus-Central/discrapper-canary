@@ -9,7 +9,7 @@ var i,
     u = n(41984),
     _ = n(667419),
     E = n(652215),
-    A = (((i = {}).CHANNEL = "CHANNEL"), (i.DM_USER = "DM_USER"), i);
+    f = (((i = {}).CHANNEL = "CHANNEL"), (i.DM_USER = "DM_USER"), i);
 n.d(
     t,
     {},
@@ -19,7 +19,7 @@ n.d(
         },
         D$: async function (e) {
             let { target: t, source: n, widgetType: i } = e,
-                A =
+                f =
                     "CHANNEL" === t.kind
                         ? t.channelId
                         : await (async function (e) {
@@ -37,8 +37,8 @@ n.d(
                               } catch {}
                               return null;
                           })(t);
-            if (null == A) return null;
-            let f = "CHANNEL" === t.kind ? t.guildId : null,
+            if (null == f) return null;
+            let A = "CHANNEL" === t.kind ? t.guildId : null,
                 h = t.messageId ?? null,
                 I = c.A.getSelectedChannelId();
             return (
@@ -46,18 +46,18 @@ n.d(
                     n !== u.B9.AUTOMATIC_CHANNEL_SELECT &&
                     (null == I
                         ? (0, d.YX)(i, { type: d.Z5.TEXT_CHAT, value: d.IP.OPENED_TEXT_CHAT, secondaryValue: n })
-                        : I !== A &&
+                        : I !== f &&
                           (0, d.YX)(i, { type: d.Z5.TEXT_CHAT, value: d.IP.CHANNEL_SELECTED, secondaryValue: n })),
                 null != I && s.A.ackTextChatChannel(I),
                 n !== u.B9.AUTOMATIC_CHANNEL_SELECT && (0, _.JA)(E.uss.TEXT_CHAT_V3, !1),
                 await r.h.dispatch({
                     type: "OVERLAY_TEXT_CHAT_SELECT_CHANNEL",
-                    channelId: A,
+                    channelId: f,
                     source: n,
-                    guildId: f,
+                    guildId: A,
                     messageId: h,
                 }),
-                A
+                f
             );
         },
         Ml: function (e) {
@@ -74,7 +74,7 @@ n.d(
             let { minimized: t } = e;
             return r.h.dispatch({ type: "OVERLAY_TEXT_CHAT_SET_VOICE_CHAT_MINIMIZED", minimized: t });
         },
-        bB: A,
+        bB: f,
         lu: function (e) {
             let { channelId: t, widgetType: n, secondaryValue: i = "remove_channel" } = e;
             return (

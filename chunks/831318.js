@@ -10,8 +10,8 @@ var r = n(403581),
     u = n(511484),
     _ = n(832608),
     E = n(682901),
-    A = n(146587),
-    f = n(356757);
+    f = n(146587),
+    A = n(356757);
 n.d(
     t,
     {},
@@ -43,7 +43,7 @@ n.d(
                 w = !L && (P?.subscriptionTrial?.skuId === y || (0, u.U9)(M, y)) && !v,
                 G = b
                     ? (0, _.A)({ trialOffer: P, discountOffer: M, subscriptionTier: y, hidePremiumOfferUpsell: L || v })
-                    : A.intl.string(A.t.pj0XBN);
+                    : f.intl.string(f.t.pj0XBN);
             !b &&
                 w &&
                 (null != P
@@ -51,7 +51,7 @@ n.d(
                           intervalType: P?.subscriptionTrial?.interval,
                           intervalCount: P?.subscriptionTrial?.intervalCount,
                       }))
-                    : null != M && (G = A.intl.formatToPlainString(A.t.bkQ4bH, { percent: M.discount.amount })));
+                    : null != M && (G = f.intl.formatToPlainString(f.t.bkQ4bH, { percent: M.discount.amount })));
             let x = "beta" === C ? "beta" : null != P ? "free_trial" : C;
             return (0, i.jsx)(c.A, {
                 subscriptionTier: y,
@@ -69,7 +69,7 @@ n.d(
                             actions: [
                                 { text: S, variant: "secondary", size: "md", onClick: g },
                                 {
-                                    text: U ? A.intl.string(A.t.zpi5pg) : G,
+                                    text: U ? f.intl.string(f.t.zpi5pg) : G,
                                     variant: "expressive",
                                     size: "md",
                                     onClick: async (e) => {
@@ -81,7 +81,7 @@ n.d(
                             ...(!b && null !== x && { badge: { type: x, variant: O } }),
                             children: D,
                         });
-                    return b ? (0, i.jsx)("div", { className: `${f.z4} ${f.df}`, children: l }) : l;
+                    return b ? (0, i.jsx)("div", { className: `${A.z4} ${A.df}`, children: l }) : l;
                 },
             });
         },

@@ -19,15 +19,15 @@ n.d(
                 size: u = d.LARGE,
                 shape: _ = c.ROUND,
                 className: E,
-                style: A,
-                ...f
+                style: f,
+                ...A
             } = e;
             return (0, i.jsx)(l.E, {
                 variant: "body-xs/semibold",
                 color: "none",
                 className: a()(E, o.Io, _, o.qS, { [o.as]: u === d.LARGE }),
-                style: { backgroundColor: r ? void 0 : n, ...A },
-                ...f,
+                style: { backgroundColor: r ? void 0 : n, ...f },
+                ...A,
                 children: t,
             });
         },

@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(616356),
     _ = n(46653),
     E = n(734057),
-    A = n(71393),
-    f = n(576705),
+    f = n(71393),
+    A = n(576705),
     h = n(994500),
     I = n(485296),
     p = n(287809),
@@ -108,7 +108,7 @@ let H = [];
 class j extends l.Ay.Store {
     static displayName = "StageChannelParticipantStore";
     initialize() {
-        this.waitFor(_.default, p.default, E.A, I.A, m.A, f.A, g.Ay, A.A, S.Ay, h.A, N.A, u.A);
+        this.waitFor(_.default, p.default, E.A, I.A, m.A, A.A, g.Ay, f.A, S.Ay, h.A, N.A, u.A);
     }
     getParticipantsVersion(e) {
         return null == e ? -1 : (D(e)?.version ?? -1);

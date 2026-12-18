@@ -88,8 +88,8 @@ let E = [
         removeWhenDefault: !0,
     },
 ];
-var A = n(598476);
-let f = !1,
+var f = n(598476);
+let A = !1,
     h = new Map();
 async function I(e) {
     let t = window.DiscordNative?.settings;
@@ -104,8 +104,8 @@ async function p(e, t) {
           (await window.DiscordNative.settings.set(e.settingKey, n));
 }
 class m extends i.A {
-    stores = new Map().set(A.A, () => {
-        if (f)
+    stores = new Map().set(f.A, () => {
+        if (A)
             for (let e of E) {
                 let t = e.readValue("experimentStoreUpdate");
                 h.get(e.settingKey) !== t && p(e, "experimentStoreUpdate");
@@ -113,12 +113,12 @@ class m extends i.A {
     });
     actions = {
         POST_CONNECTION_OPEN: async () => {
-            f ||
+            A ||
                 window.DiscordNative?.settings?.set == null ||
-                ((0, c.xl)() && ((f = !0), await Promise.all(E.map((e) => p(e, "postConnectionOpen")))));
+                ((0, c.xl)() && ((A = !0), await Promise.all(E.map((e) => p(e, "postConnectionOpen")))));
         },
         LOGOUT: async () => {
-            ((f = !1),
+            ((A = !1),
                 h.clear(),
                 (0, c.xl)() && (await Promise.all(E.filter((e) => !0 === e.removeWhenDefault).map((e) => I(e)))));
         },

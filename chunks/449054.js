@@ -48,20 +48,20 @@ n.d(
                     channelId: c,
                     onSuccess: _,
                     joinSource: E,
-                    loadId: A,
-                    shouldNavigate: f = !0,
+                    loadId: f,
+                    shouldNavigate: A = !0,
                     openChannel: h = !1,
                 } = n,
                 I = (0, s.JK)(),
                 p = d.A.getGuild(e),
                 m = { sourceLocationStack: o, state: { analyticsSource: t } };
             if (null != p && null != p.joinedAt)
-                f &&
+                A &&
                     (null == c
                         ? (0, l.u)(e, { ...m, openChannel: h })
                         : (0, r.A)(u.BVt.CHANNEL(e, c, n.messageId), { ...m, navigationReplace: !0, openChannel: !0 }));
             else if (null != p && a.A.isLurking(e))
-                f &&
+                A &&
                     (await i.A.transitionToGuildSync(
                         e,
                         {
@@ -76,8 +76,8 @@ n.d(
                     ));
             else {
                 let r = o?.[o.length - 1] ?? t?.page;
-                (await i.A.joinGuild(e, { lurker: !0, source: E, loadId: A, lurkLocation: r }),
-                    f &&
+                (await i.A.joinGuild(e, { lurker: !0, source: E, loadId: f, lurkLocation: r }),
+                    A &&
                         (await i.A.transitionToGuildSync(
                             e,
                             {

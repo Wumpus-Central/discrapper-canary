@@ -21,9 +21,9 @@ var i = n(477900),
 let u = (0, a.chainMessagesObjects)(o.A, (0, a.chainMessagesObjects)(d.A, c.A));
 var _ = n(226536);
 let { createLoader: E } = n(989324),
-    A = E({ "en-US": () => n.e(378467).then(n.bind(n, 977646)) }, "en-US"),
-    { makeMessagesProxy: f } = n(989324),
-    h = f(A);
+    f = E({ "en-US": () => n.e(378467).then(n.bind(n, 977646)) }, "en-US"),
+    { makeMessagesProxy: A } = n(989324),
+    h = A(f);
 function I(e) {
     return [
         Array.isArray(navigator.languages) ? navigator.languages[0] : null,

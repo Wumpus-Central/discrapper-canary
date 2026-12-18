@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(264701),
     _ = n(935154),
     E = n(556525),
-    A = n(573435),
-    f = n(849442),
+    f = n(573435),
+    A = n(849442),
     h = n(427262),
     I = n(652215);
 n(190460);
@@ -49,10 +49,10 @@ function O(e, t, n, r) {
     }
     let u = o.height + 2 * t.stroke,
         E = o.width + 2 * t.stroke,
-        A = o.x - t.stroke,
-        f = o.y - t.stroke,
+        f = o.x - t.stroke,
+        A = o.y - t.stroke,
         h = c ? u / 2 : t.stroke;
-    return (0, i.jsx)("rect", { fill: e, height: u, width: E, style: { opacity: d }, x: A, y: f, rx: h });
+    return (0, i.jsx)("rect", { fill: e, height: u, width: E, style: { opacity: d }, x: f, y: A, rx: h });
 }
 function R(e) {
     let { status: t, isMobile: n, isTyping: i, size: r } = e,
@@ -119,113 +119,113 @@ function y(e) {
             if (i)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_16;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_20;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_24;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_32;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_40;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_44;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_48;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_56;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_72;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_80;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_96;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_DECORATION_STATUS_TYPING_120;
+                        return f.hW.AVATAR_DECORATION_STATUS_TYPING_120;
                 }
             if (e === I.clD.ONLINE && r)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_16;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_20;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_24;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_32;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_40;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_44;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_48;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_56;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_72;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_80;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_96;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_DECORATION_STATUS_VR_120;
+                        return f.hW.AVATAR_DECORATION_STATUS_VR_120;
                 }
             if (n && !r)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_16;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_20;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_24;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_32;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_40;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_44;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_48;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_56;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_72;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_80;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_96;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_DECORATION_STATUS_MOBILE_120;
+                        return f.hW.AVATAR_DECORATION_STATUS_MOBILE_120;
                 }
             switch (t) {
                 case p._3.SIZE_16:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_16;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_16;
                 case p._3.SIZE_20:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_20;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_20;
                 case p._3.SIZE_24:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_24;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_24;
                 case p._3.SIZE_32:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_32;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_32;
                 case p._3.SIZE_40:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_40;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_40;
                 case p._3.SIZE_44:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_44;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_44;
                 case p._3.SIZE_48:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_48;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_48;
                 case p._3.SIZE_56:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_56;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_56;
                 case p._3.SIZE_72:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_72;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_72;
                 case p._3.SIZE_80:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_80;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_80;
                 case p._3.SIZE_96:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_96;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_96;
                 case p._3.SIZE_120:
-                    return A.hW.AVATAR_DECORATION_STATUS_ROUND_120;
+                    return f.hW.AVATAR_DECORATION_STATUS_ROUND_120;
             }
             return null;
         })(N, n, C, R, O);
-    (0, f.HZ)(null != y ? M : null);
+    (0, A.HZ)(null != y ? M : null);
     let U =
         null != y &&
         (0, i.jsx)("svg", {
@@ -315,120 +315,120 @@ function b(e) {
         F = (0, _.S3)(w, a),
         B = (function (e, t, n, i) {
             let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
-            if (null == e) return A.hW.AVATAR_DEFAULT;
+            if (null == e) return f.hW.AVATAR_DEFAULT;
             if (i)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_STATUS_TYPING_16;
+                        return f.hW.AVATAR_STATUS_TYPING_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_STATUS_TYPING_20;
+                        return f.hW.AVATAR_STATUS_TYPING_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_STATUS_TYPING_24;
+                        return f.hW.AVATAR_STATUS_TYPING_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_STATUS_TYPING_32;
+                        return f.hW.AVATAR_STATUS_TYPING_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_STATUS_TYPING_40;
+                        return f.hW.AVATAR_STATUS_TYPING_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_STATUS_TYPING_44;
+                        return f.hW.AVATAR_STATUS_TYPING_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_STATUS_TYPING_48;
+                        return f.hW.AVATAR_STATUS_TYPING_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_STATUS_TYPING_56;
+                        return f.hW.AVATAR_STATUS_TYPING_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_STATUS_TYPING_72;
+                        return f.hW.AVATAR_STATUS_TYPING_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_STATUS_TYPING_80;
+                        return f.hW.AVATAR_STATUS_TYPING_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_STATUS_TYPING_96;
+                        return f.hW.AVATAR_STATUS_TYPING_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_STATUS_TYPING_120;
+                        return f.hW.AVATAR_STATUS_TYPING_120;
                 }
             if (e === I.clD.ONLINE && r)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_STATUS_VR_16;
+                        return f.hW.AVATAR_STATUS_VR_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_STATUS_VR_20;
+                        return f.hW.AVATAR_STATUS_VR_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_STATUS_VR_24;
+                        return f.hW.AVATAR_STATUS_VR_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_STATUS_VR_32;
+                        return f.hW.AVATAR_STATUS_VR_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_STATUS_VR_40;
+                        return f.hW.AVATAR_STATUS_VR_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_STATUS_VR_44;
+                        return f.hW.AVATAR_STATUS_VR_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_STATUS_VR_48;
+                        return f.hW.AVATAR_STATUS_VR_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_STATUS_VR_56;
+                        return f.hW.AVATAR_STATUS_VR_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_STATUS_VR_72;
+                        return f.hW.AVATAR_STATUS_VR_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_STATUS_VR_80;
+                        return f.hW.AVATAR_STATUS_VR_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_STATUS_VR_96;
+                        return f.hW.AVATAR_STATUS_VR_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_STATUS_VR_120;
+                        return f.hW.AVATAR_STATUS_VR_120;
                 }
             if (e === I.clD.ONLINE && n && !r)
                 switch (t) {
                     case p._3.SIZE_16:
-                        return A.hW.AVATAR_STATUS_MOBILE_16;
+                        return f.hW.AVATAR_STATUS_MOBILE_16;
                     case p._3.SIZE_20:
-                        return A.hW.AVATAR_STATUS_MOBILE_20;
+                        return f.hW.AVATAR_STATUS_MOBILE_20;
                     case p._3.SIZE_24:
-                        return A.hW.AVATAR_STATUS_MOBILE_24;
+                        return f.hW.AVATAR_STATUS_MOBILE_24;
                     case p._3.SIZE_32:
-                        return A.hW.AVATAR_STATUS_MOBILE_32;
+                        return f.hW.AVATAR_STATUS_MOBILE_32;
                     case p._3.SIZE_40:
-                        return A.hW.AVATAR_STATUS_MOBILE_40;
+                        return f.hW.AVATAR_STATUS_MOBILE_40;
                     case p._3.SIZE_44:
-                        return A.hW.AVATAR_STATUS_MOBILE_44;
+                        return f.hW.AVATAR_STATUS_MOBILE_44;
                     case p._3.SIZE_48:
-                        return A.hW.AVATAR_STATUS_MOBILE_48;
+                        return f.hW.AVATAR_STATUS_MOBILE_48;
                     case p._3.SIZE_56:
-                        return A.hW.AVATAR_STATUS_MOBILE_56;
+                        return f.hW.AVATAR_STATUS_MOBILE_56;
                     case p._3.SIZE_72:
-                        return A.hW.AVATAR_STATUS_MOBILE_72;
+                        return f.hW.AVATAR_STATUS_MOBILE_72;
                     case p._3.SIZE_80:
-                        return A.hW.AVATAR_STATUS_MOBILE_80;
+                        return f.hW.AVATAR_STATUS_MOBILE_80;
                     case p._3.SIZE_96:
-                        return A.hW.AVATAR_STATUS_MOBILE_96;
+                        return f.hW.AVATAR_STATUS_MOBILE_96;
                     case p._3.SIZE_120:
-                        return A.hW.AVATAR_STATUS_MOBILE_120;
+                        return f.hW.AVATAR_STATUS_MOBILE_120;
                 }
             switch (t) {
                 case p._3.SIZE_16:
-                    return A.hW.AVATAR_STATUS_ROUND_16;
+                    return f.hW.AVATAR_STATUS_ROUND_16;
                 case p._3.SIZE_20:
-                    return A.hW.AVATAR_STATUS_ROUND_20;
+                    return f.hW.AVATAR_STATUS_ROUND_20;
                 case p._3.SIZE_24:
-                    return A.hW.AVATAR_STATUS_ROUND_24;
+                    return f.hW.AVATAR_STATUS_ROUND_24;
                 case p._3.SIZE_32:
-                    return A.hW.AVATAR_STATUS_ROUND_32;
+                    return f.hW.AVATAR_STATUS_ROUND_32;
                 case p._3.SIZE_40:
-                    return A.hW.AVATAR_STATUS_ROUND_40;
+                    return f.hW.AVATAR_STATUS_ROUND_40;
                 case p._3.SIZE_44:
-                    return A.hW.AVATAR_STATUS_ROUND_44;
+                    return f.hW.AVATAR_STATUS_ROUND_44;
                 case p._3.SIZE_48:
-                    return A.hW.AVATAR_STATUS_ROUND_48;
+                    return f.hW.AVATAR_STATUS_ROUND_48;
                 case p._3.SIZE_56:
-                    return A.hW.AVATAR_STATUS_ROUND_56;
+                    return f.hW.AVATAR_STATUS_ROUND_56;
                 case p._3.SIZE_72:
-                    return A.hW.AVATAR_STATUS_ROUND_72;
+                    return f.hW.AVATAR_STATUS_ROUND_72;
                 case p._3.SIZE_80:
-                    return A.hW.AVATAR_STATUS_ROUND_80;
+                    return f.hW.AVATAR_STATUS_ROUND_80;
                 case p._3.SIZE_96:
-                    return A.hW.AVATAR_STATUS_ROUND_96;
+                    return f.hW.AVATAR_STATUS_ROUND_96;
                 case p._3.SIZE_120:
-                    return A.hW.AVATAR_STATUS_ROUND_120;
+                    return f.hW.AVATAR_STATUS_ROUND_120;
             }
             throw Error(`getMaskId(): Unsupported type, size: ${t}, status: ${e}, isMobile: ${n ? "true" : "false"}`);
         })(w, r, l, c, o),
         V = null != w ? (0, _.p8)(w, { isMobile: l, isTyping: c, isVR: o }) : null;
     return (
-        (0, f.HZ)(B),
-        (0, f.HZ)(V),
+        (0, A.HZ)(B),
+        (0, A.HZ)(V),
         (0, i.jsx)(y, {
             ...e,
             ariaLabel: P,
@@ -500,8 +500,8 @@ function D(e) {
             fromColor: a,
             isMobile: o = !1,
             isTyping: E = !1,
-            typingIndicatorRef: A,
-            voiceStatus: f,
+            typingIndicatorRef: f,
+            voiceStatus: A,
             voiceDb: I,
             speakingStylesConfig: m,
             size: C,
@@ -576,7 +576,7 @@ function D(e) {
                     mask: `url(#${B})`,
                     children: (0, i.jsx)(L, {
                         src: b,
-                        voiceStatus: f,
+                        voiceStatus: A,
                         voiceDb: I,
                         className: x,
                         speakingStylesConfig: m,
@@ -607,7 +607,7 @@ function D(e) {
                                     (0, _.pF)(q, J.status, V),
                                     (0, i.jsx)(l.animated.rect, { fill: X, width: Z, height: ee, mask: `url(#${V})` }),
                                     (0, i.jsx)(u.C, {
-                                        ref: A,
+                                        ref: f,
                                         location: "Avatar",
                                         dotRadius: J.status / 4,
                                         x: 0.15 * Z,
@@ -631,8 +631,8 @@ let v = r.memo(function (e) {
         { isMobile: o = !1, isTyping: d = !1, isVR: c = !1 } = l,
         u = r.useRef(s),
         E = r.useRef(o),
-        A = (0, _.S3)(s, a),
-        f = r.useRef(A),
+        f = (0, _.S3)(s, a),
+        A = r.useRef(f),
         h = r.useRef(!1),
         p =
             h.current ||
@@ -641,18 +641,18 @@ let v = r.memo(function (e) {
             null != t && null != s && (!!d || s !== t || (s === I.clD.ONLINE && o !== n)));
     return (
         r.useLayoutEffect(() => {
-            ((h.current = p), (u.current = s), (E.current = o), (f.current = A));
-        }, [s, o, A, p]),
+            ((h.current = p), (u.current = s), (E.current = o), (A.current = f));
+        }, [s, o, f, p]),
         !c && null != s && null != u.current && p
             ? (0, i.jsx)(D, {
                   ...l,
                   status: s,
-                  statusColor: A,
+                  statusColor: f,
                   fromStatus: u.current,
                   fromIsMobile: E.current,
-                  fromColor: f.current,
+                  fromColor: A.current,
               })
-            : (0, i.jsx)(b, { ...l, status: s, statusColor: A })
+            : (0, i.jsx)(b, { ...l, status: s, statusColor: f })
     );
 });
 n.d(t, {}, { Js: v, Rb: C, d9: L, eu: b });

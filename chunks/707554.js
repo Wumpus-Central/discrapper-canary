@@ -23,11 +23,11 @@ function l() {
                 let u = r.useRef(!1),
                     _ = r.useRef(!1),
                     E = r.useMemo(() => a(d, u), [d]),
-                    A = r.useMemo(() => a(c, _), [c]);
+                    f = r.useMemo(() => a(c, _), [c]);
                 return (0, i.jsxs)(i.Fragment, {
                     children: [
                         null != t ? (0, i.jsx)(s.Provider, { value: E, children: t }) : null,
-                        (0, i.jsx)(s.Provider, { value: A, children: n }),
+                        (0, i.jsx)(s.Provider, { value: f, children: n }),
                     ],
                 });
             },

@@ -80,7 +80,7 @@ let E = (0, n(945810).mj)({
         defaultConfig: { enableElectronMultilangSpellcheck: !1 },
         variations: { 1: { enableElectronMultilangSpellcheck: !0 } },
     }),
-    A = {
+    f = {
         aa: "aa-ET",
         af: "af-ZA",
         ak: "ak-GH",
@@ -219,13 +219,13 @@ let E = (0, n(945810).mj)({
         zh: "zh-CN",
         zu: "zu-ZA",
     },
-    f = new o.A("Spellchecker"),
+    A = new o.A("Spellchecker"),
     h = i.A?.spellCheck;
 function I(e) {
-    e = A[(e = "no" === e ? "nb" : e)] ?? e;
+    e = f[(e = "no" === e ? "nb" : e)] ?? e;
     let t = (0, r.q)(e.replace(/[_-]/g, "-"));
     if (null == t || null == t.langtag.language || null == t.langtag.region)
-        return void f.error(`${e} is not a valid locale.`);
+        return void A.error(`${e} is not a valid locale.`);
     let { language: n, region: i } = t.langtag;
     return `${n.language.toLowerCase()}-${i.toUpperCase()}`;
 }
@@ -261,7 +261,7 @@ class p {
                     let n = `${t}-${this.regionPreference}`;
                     if (-1 !== this.availableLocales.indexOf(n)) this.applyLocale(n);
                     else {
-                        let n = this.availableLanguagesByLanguage[t] ?? A[e];
+                        let n = this.availableLanguagesByLanguage[t] ?? f[e];
                         null != n && this.applyLocale(n);
                     }
                 })));
@@ -305,7 +305,7 @@ class p {
     }
     applyLocale(e) {
         h.setLocale(e)?.then((t) => {
-            f.info(`Switching to ${e}`, t ? "(available)" : "(unavailable)");
+            A.info(`Switching to ${e}`, t ? "(available)" : "(unavailable)");
         });
     }
     applyLanguages(e) {
@@ -322,20 +322,20 @@ class p {
                         .filter(c.Vq),
                 ),
             );
-        if (0 === n.length) return void f.info(`No spellcheck languages resolved from candidates: ${t.join(", ")}`);
+        if (0 === n.length) return void A.info(`No spellcheck languages resolved from candidates: ${t.join(", ")}`);
         let i = n.map((e) => this.rawLocaleByNormalized[e] ?? e);
         if (null == h.setSpellCheckerLanguages) {
-            (f.info(`setSpellCheckerLanguages unavailable, falling back to single-locale: ${i[0]}`),
+            (A.info(`setSpellCheckerLanguages unavailable, falling back to single-locale: ${i[0]}`),
                 this.applyLocale(i[0]));
             return;
         }
         h.setSpellCheckerLanguages(i)?.then((e) => {
             if (!e) {
-                (f.info(`Failed to set spellcheck languages, falling back to single-locale: ${i[0]}`),
+                (A.info(`Failed to set spellcheck languages, falling back to single-locale: ${i[0]}`),
                     this.applyLocale(i[0]));
                 return;
             }
-            f.info(`Spellcheck languages: ${i.join(", ")}`, "(applied)");
+            A.info(`Spellcheck languages: ${i.join(", ")}`, "(applied)");
         });
     }
     buildLanguageIndex(e) {

@@ -19,14 +19,14 @@ function E(e) {
     let { applicationId: t, branchId: n, installationPath: r } = e;
     (null == i.installations[t] && (i.installations[t] = {}),
         (i.installations[t][n] = { installationPath: r }),
-        i.installationPaths.has(r) || f({ path: r, metadata: {} }));
+        i.installationPaths.has(r) || A({ path: r, metadata: {} }));
 }
-function A(e) {
+function f(e) {
     let { applicationId: t, branchId: n } = e;
     if (null == i.installations[t]) return !1;
     (delete i.installations[t][n], 0 === Object.keys(i.installations[t]).length && delete i.installations[t]);
 }
-function f(e) {
+function A(e) {
     if (i.installationPaths.has(e.path)) return !1;
     _(e.path, e.metadata);
     let t = new Set(i.installationPaths);
@@ -83,13 +83,13 @@ class h extends r.Ay.PersistedStore {
 }
 let I = new h(a.h, {
     DISPATCH_APPLICATION_INSTALL: E,
-    DISPATCH_APPLICATION_UNINSTALL: A,
+    DISPATCH_APPLICATION_UNINSTALL: f,
     DISPATCH_APPLICATION_CANCEL: function (e) {
         let { applicationId: t, branchId: n } = e,
             i = o.A.getState(t, n);
-        null != i && null == i.buildId && null == i.manifestIds && A({ applicationId: t, branchId: n });
+        null != i && null == i.buildId && null == i.manifestIds && f({ applicationId: t, branchId: n });
     },
-    INSTALLATION_LOCATION_ADD: f,
+    INSTALLATION_LOCATION_ADD: A,
     INSTALLATION_LOCATION_REMOVE: function (e) {
         var t;
         let { path: n } = e;

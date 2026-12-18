@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(815021),
     _ = n(140735),
     E = n(628284),
-    A = n(695366),
-    f = n(885574),
+    f = n(695366),
+    A = n(885574),
     h = n(738188),
     I = n(116711),
     p = n(331322),
@@ -48,9 +48,9 @@ n.d(
                         case "success":
                             return (0, i.jsx)(E.CircleCheckIcon, { color: l.A.colors.ICON_FEEDBACK_POSITIVE, ...t });
                         case "critical":
-                            return (0, i.jsx)(A.CircleErrorIcon, { color: l.A.colors.ICON_FEEDBACK_CRITICAL, ...t });
+                            return (0, i.jsx)(f.CircleErrorIcon, { color: l.A.colors.ICON_FEEDBACK_CRITICAL, ...t });
                         case "info":
-                            return (0, i.jsx)(f.CircleInformationIcon, { color: l.A.colors.ICON_FEEDBACK_INFO, ...t });
+                            return (0, i.jsx)(A.CircleInformationIcon, { color: l.A.colors.ICON_FEEDBACK_INFO, ...t });
                         default:
                             return (0, i.jsx)(h.WarningIcon, { color: l.A.colors.ICON_FEEDBACK_WARNING, ...t });
                     }

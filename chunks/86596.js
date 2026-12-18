@@ -11,8 +11,8 @@ var r = n(284009),
 n(321073);
 var _ = n(499979),
     E = n(451988),
-    A = n(673779),
-    f = n(507821);
+    f = n(673779),
+    A = n(507821);
 class h {
     _report;
     _pids;
@@ -279,7 +279,7 @@ class z {
         return (this.endTime ?? e) - this.startTime;
     }
 }
-class X extends A.A {
+class X extends f.A {
     analyticsContext;
     videoStreamStats;
     streamContext;
@@ -428,16 +428,16 @@ class X extends A.A {
     }
     initializeEvents() {
         let e = !1;
-        (this.on(f.q.UsersMerged, (e) => {
+        (this.on(A.q.UsersMerged, (e) => {
             e.includes(this.streamContext.ownerId) && this.applyReceiverAvSync();
         }),
-            this.on(f.q.State, (e, t, n) => {
+            this.on(A.q.State, (e, t, n) => {
                 (c.h.dispatch({ type: "RTC_CONNECTION_STATE", state: e, ...t, ...n, streamKey: this.streamKey }),
                     e === F.S7L.RTC_CONNECTED &&
                         (this.applyReceiverAvSync(),
                         this._connection?.on(
                             d.yq.ScreenshareFinish,
-                            (e, t, n, i, r, a, s, l, o, d, c, u, _, E, A, f, h, I, p, m, T, S, N, C, O, y) => {
+                            (e, t, n, i, r, a, s, l, o, d, c, u, _, E, f, A, h, I, p, m, T, S, N, C, O, y) => {
                                 let L = this.analyticsContext.getStreamApplicationFromHistory(
                                     this.screenshareFinishedCount,
                                 );
@@ -464,7 +464,7 @@ class X extends A.A {
                                             (i ?? 0) +
                                             (r ?? 0) +
                                             (a ?? 0) +
-                                            (f ?? 0) +
+                                            (A ?? 0) +
                                             (m ?? 0) +
                                             (p ?? 0) +
                                             (O ?? 0) +
@@ -484,8 +484,8 @@ class X extends A.A {
                                         hybrid_videohook_frames_unique: u,
                                         hybrid_gdi_bitblt_frames_unique: _,
                                         hybrid_gdi_printwindow_frames_unique: E,
-                                        skip_history_json: A,
-                                        quartz_frames: f,
+                                        skip_history_json: f,
+                                        quartz_frames: A,
                                         screencapturekit_frames: m,
                                         go_live_camera_frames: p,
                                         total_frames: L,
@@ -661,7 +661,7 @@ class X extends A.A {
                             this.errorTimer.stop();
                         })));
             }),
-            this.on(f.q.Video, (t, n, i, r, a) => {
+            this.on(A.q.Video, (t, n, i, r, a) => {
                 let s = (0, H.Iy)(this.streamKey);
                 s.guildId === t &&
                     s.channelId === n &&
@@ -669,7 +669,7 @@ class X extends A.A {
                     (null == this.getMediaSessionId() || e || (this.trackVideoStartStats(), (e = !0)),
                     this.updateVideoStreamId(r, a));
             }),
-            this.on(f.q.VideoSourceQualityChanged, (e, t, n, i, r, a) => {
+            this.on(A.q.VideoSourceQualityChanged, (e, t, n, i, r, a) => {
                 let s = n === b.default.getId();
                 c.h.dispatch({
                     type: "MEDIA_ENGINE_VIDEO_SOURCE_QUALITY_CHANGED",
@@ -681,10 +681,10 @@ class X extends A.A {
                     context: a,
                 });
             }),
-            this.on(f.q.SecureFramesUpdate, () => {
+            this.on(A.q.SecureFramesUpdate, () => {
                 c.h.dispatch({ type: "RTC_CONNECTION_SECURE_FRAMES_UPDATE" });
             }),
-            this.on(f.q.RosterMapUpdate, (e) => {
+            this.on(A.q.RosterMapUpdate, (e) => {
                 c.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
             }));
     }

@@ -11,8 +11,8 @@ n(628983);
 var u = n(343328),
     _ = n(626584),
     E = n(448388),
-    A = n(334465),
-    f = n(976860),
+    f = n(334465),
+    A = n(976860),
     h = n(940382),
     I = n(95701),
     p = n(799704),
@@ -43,8 +43,8 @@ function M(e) {
         forceFetch: s,
         isPreload: d,
         skipFirstUnreadRecovery: _,
-        jumpType: A,
-        skipLocalFetch: f,
+        jumpType: f,
+        skipLocalFetch: A,
         avoidInitialScroll: h,
         fetchKey: I,
         useNativeMessagePrefetch: p,
@@ -89,8 +89,8 @@ function M(e) {
                 messageId: a,
                 flash: !0,
                 isPreload: d,
-                skipLocalFetch: f,
-                jumpType: A,
+                skipLocalFetch: A,
+                jumpType: f,
                 avoidInitialScroll: h,
                 nitroPrefetchKey: S,
             });
@@ -111,7 +111,7 @@ function M(e) {
                     limit: (0, y.h)("MessageManager.threadStart"),
                     jump: { messageId: n, flash: !1 },
                     isPreload: d,
-                    skipLocalFetch: f,
+                    skipLocalFetch: A,
                     avoidInitialScroll: h,
                     fetchKey: I,
                 })
@@ -125,7 +125,7 @@ function M(e) {
                     limit: (0, y.h)("MessageManager.threadUnread"),
                     jump: { messageId: e, flash: !1, offset: 1 },
                     isPreload: d,
-                    skipLocalFetch: f,
+                    skipLocalFetch: A,
                     avoidInitialScroll: h,
                     fetchKey: I,
                 })
@@ -136,7 +136,7 @@ function M(e) {
                 channelId: n,
                 limit: e,
                 isPreload: d,
-                skipLocalFetch: f || v,
+                skipLocalFetch: A || v,
                 jump: v ? { messageId: D, flash: !1 } : { jumpType: o.vx.ANIMATED },
                 avoidInitialScroll: h,
                 fetchKey: I,
@@ -147,7 +147,7 @@ function M(e) {
 let U = 90 * C.A.Millis.DAY,
     w = "viewedThreadIds";
 function G(e) {
-    let t = (0, A.B)((0, f.JK)().location.pathname, {
+    let t = (0, f.B)((0, A.JK)().location.pathname, {
         path: L.BVt.CHANNEL(":guild", ":channel", ":message"),
         exact: !0,
     });

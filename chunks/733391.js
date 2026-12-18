@@ -9,8 +9,8 @@ var i = n(158390),
     u = n(832163),
     _ = n(137277),
     E = n(652215);
-let A = 30 * o.A.Millis.SECOND,
-    f = 30 * o.A.Millis.MINUTE,
+let f = 30 * o.A.Millis.SECOND,
+    A = 30 * o.A.Millis.MINUTE,
     h = 60 * o.A.Millis.MINUTE,
     I = 30 * o.A.Millis.SECOND,
     p = 5 * o.A.Millis.SECOND;
@@ -19,8 +19,8 @@ async function m(e, t) {
         { eager: i = !1, forceFetch: o = !1 } = n,
         d = u.A.getStorefrontFetchState(e),
         E = d?.state === "loading",
-        h = d?.state === "error" && null != d.fetchedAt && Date.now() - d.fetchedAt < A,
-        I = d?.state === "fetched" && null != d.fetchedAt && Date.now() - d.fetchedAt < f;
+        h = d?.state === "error" && null != d.fetchedAt && Date.now() - d.fetchedAt < f,
+        I = d?.state === "fetched" && null != d.fetchedAt && Date.now() - d.fetchedAt < A;
     if (!(E || h || I) || o)
         try {
             a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_LOAD", guildOrApplicationId: e });
@@ -33,21 +33,21 @@ async function m(e, t) {
             let d = "guild" === e.type && null == n && (0, s.pq)(),
                 u = await r.Bo.get({ url: t, query: i, rejectWithError: !0, retries: 3 }),
                 E = u.body,
-                A = (0, c.sq)(E);
-            (null != A.storefrontPricing &&
+                f = (0, c.sq)(E);
+            (null != f.storefrontPricing &&
                 a.h.dispatch({
                     type: "SKUS_PRICING_FETCH_SUCCESS",
-                    priceId: { type: "application", applicationId: A.applicationId },
-                    data: A.storefrontPricing,
+                    priceId: { type: "application", applicationId: f.applicationId },
+                    data: f.storefrontPricing,
                 }),
-                a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS", guildOrApplicationId: e, storefront: A }),
+                a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_LOAD_SUCCESS", guildOrApplicationId: e, storefront: f }),
                 a.h.dispatch({
                     type: "SOCIAL_LAYER_STOREFRONT_METADATA_LOAD_SUCCESS",
-                    applicationId: A.applicationId,
+                    applicationId: f.applicationId,
                     storefrontMetadata: (0, c.NE)(E),
                 }),
                 a.h.dispatch({ type: "STORE_LISTINGS_FETCH_SUCCESS", storeListings: u.body.store_listings ?? [] }),
-                d && (0, s.Fs)(A.applicationId) && (await m(e, t, { forceFetch: !0 })));
+                d && (0, s.Fs)(f.applicationId) && (await m(e, t, { forceFetch: !0 })));
         } catch (t) {
             a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_LOAD_FAILURE", guildOrApplicationId: e, eager: i });
         }
@@ -64,16 +64,16 @@ async function g(e, t) {
         let _ = await r.Bo.get({ url: t, query: n, rejectWithError: !0 });
         if (null == _.body) throw Error("Failed to fetch social layer storefront SKU");
         let E = _.body.store_listing,
-            A = _.body.storefront_metadata;
+            f = _.body.storefront_metadata;
         (a.h.dispatch({
             type: "SOCIAL_LAYER_STOREFRONT_PARTIAL_LOAD_SUCCESS",
             assets: Object.fromEntries(_.body.assets.map((e) => [e.id, e])),
         }),
-            null != A &&
+            null != f &&
                 a.h.dispatch({
                     type: "SOCIAL_LAYER_STOREFRONT_METADATA_LOAD_SUCCESS",
                     applicationId: E.sku.application_id,
-                    storefrontMetadata: (0, c.NE)(A),
+                    storefrontMetadata: (0, c.NE)(f),
                 }),
             a.h.dispatch({ type: "STORE_LISTING_FETCH_SUCCESS", storeListing: E, withGoogleSkuIds: i }));
     } catch (t) {
@@ -254,7 +254,7 @@ n.d(
             let i = C(R, t);
             if (
                 !(n?.state === "error" && null != n.fetchedAt && Date.now() - n.fetchedAt < i.current) &&
-                !(n?.state === "fetched" && null != n.fetchedAt && Date.now() - n.fetchedAt < f)
+                !(n?.state === "fetched" && null != n.fetchedAt && Date.now() - n.fetchedAt < A)
             )
                 try {
                     a.h.dispatch({ type: "SOCIAL_LAYER_STOREFRONT_BY_ID_LOAD", storefrontId: t });

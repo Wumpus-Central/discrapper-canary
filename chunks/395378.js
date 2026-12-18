@@ -21,15 +21,15 @@ var i = n(284009),
     u = n(45926),
     _ = n(557329),
     E = n(781183),
-    A = n(696016);
-let f = [l.E, o.e, d.S, c.P];
+    f = n(696016);
+let A = [l.E, o.e, d.S, c.P];
 function h(e, t) {
     if (null == e) return;
-    let n = f.find((t) => t.applicationIds.includes(e));
+    let n = A.find((t) => t.applicationIds.includes(e));
     return n?.create(t);
 }
 function I(e) {
-    return null != e && f.some((t) => t.applicationIds.includes(e));
+    return null != e && A.some((t) => t.applicationIds.includes(e));
 }
 function p(e) {
     r()(null != e.decision, "clip missing .decision");
@@ -41,7 +41,7 @@ function p(e) {
 function m(e, t, n, i) {
     let l,
         o = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-        { requestedCount: d = 3, preTrimmedSignalsByFilepath: c, debug: f = !1 } = o,
+        { requestedCount: d = 3, preTrimmedSignalsByFilepath: c, debug: A = !1 } = o,
         I = { ...(0, u.A)(), ...o.config },
         m = [],
         g = [...t.gameEventData].sort((e, t) => e.timestamp_ms - t.timestamp_ms),
@@ -123,21 +123,21 @@ function m(e, t, n, i) {
                 u = Object.keys(d),
                 _ = [],
                 E = [],
-                A = [];
+                f = [];
             for (let e of u) {
                 let t = d[e];
                 (_.push(t.laughterData.map((e) => e.value)),
                     E.push(t.shoutingData.map((e) => e.value)),
-                    A.push(t.rmsData.map((e) => e.value)));
+                    f.push(t.rmsData.map((e) => e.value)));
             }
-            let f = u.length > 0 ? d[u[0]] : void 0;
+            let A = u.length > 0 ? d[u[0]] : void 0;
             return {
                 userIds: u,
                 pLaughter: _,
                 pShouting: E,
-                rms: A,
-                gridStartMs: f?.laughterData[0]?.timestamp_ms,
-                chunkCount: f?.laughterData.length ?? 0,
+                rms: f,
+                gridStartMs: A?.laughterData[0]?.timestamp_ms,
+                chunkCount: A?.laughterData.length ?? 0,
             };
         }
         let { startMs: d, endMs: u } = p(i),
@@ -173,15 +173,15 @@ function m(e, t, n, i) {
                     c = (0, _.br)(r, t, t.shoutingEventThreshold),
                     u = t.requireAttribution ? (0, _.bU)(a, t) : void 0,
                     E = null != u ? (0, _.ei)(d, u) : d,
-                    A = null != u ? (0, _.ei)(c, u) : c,
-                    f = (0, _.v$)(a, t),
-                    h = (0, _.Dk)(E, f),
-                    I = (0, _.Dk)(A, f),
+                    f = null != u ? (0, _.ei)(c, u) : c,
+                    A = (0, _.v$)(a, t),
+                    h = (0, _.Dk)(E, A),
+                    I = (0, _.Dk)(f, A),
                     {
                         mainEventScore: p,
                         anchors: m,
                         events: g,
-                    } = (0, _.aT)({ laughter: E, shouting: A }, { laughter: h, shouting: I }, s, t),
+                    } = (0, _.aT)({ laughter: E, shouting: f }, { laughter: h, shouting: I }, s, t),
                     T = t.gameEventsAsReactionAnchors && null != l ? l.map((e) => ({ tStart: e, tEnd: e })) : [],
                     S = (0, _.Mf)([...m, ...T], t.eventChainGapChunks),
                     N = (0, _.tf)(S, h, I, s, t),
@@ -204,10 +204,10 @@ function m(e, t, n, i) {
                         : { mainEventScore: p, reactionScore: N, coOccurrenceScore: R },
                     debug: {
                         pGatedLaughter: E,
-                        pGatedShouting: A,
+                        pGatedShouting: f,
                         intensityLaughter: h,
                         intensityShouting: I,
-                        rmsWeighted: f,
+                        rmsWeighted: A,
                         mainEvents: g,
                         reactionAnchors: S,
                         coContribPerChunk: y,
@@ -235,7 +235,7 @@ function m(e, t, n, i) {
                               s = (0, _.br)(i, t, t.shoutingEventThreshold);
                           return (0, _.e3)((0, _.Lj)(a, s, r, t), t);
                       })({ pLaughter: F.pLaughter, pShouting: F.pShouting, rms: F.rms }, I).map((e) => ({
-                          type: "laughter" === e.emotion ? A.Gy.LAUGHTER : A.Gy.SHOUTING,
+                          type: "laughter" === e.emotion ? f.Gy.LAUGHTER : f.Gy.SHOUTING,
                           userId: F.userIds[e.channel],
                           startMs: B + 1e3 * e.tStart,
                           endMs: Math.min(l, B + (e.tEnd + 1) * 1e3),
@@ -252,7 +252,7 @@ function m(e, t, n, i) {
                 hasGameEvents: M.length > 0,
                 audioEvents: V,
             };
-        if (f) {
+        if (A) {
             H.components = { ...G.components, gameEventsScore: x };
             let e = null != R ? (R - d) / 1e3 : 0;
             H.debug = {

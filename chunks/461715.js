@@ -10,7 +10,7 @@ var i = n(665260),
     u = n(562153),
     _ = n(304162),
     E = n(652215),
-    A = n(146587);
+    f = n(146587);
 n.d(
     t,
     {},
@@ -37,16 +37,16 @@ n.d(
                 parentChannel: a,
                 postThread: s,
                 user: l,
-                selectedGuildId: f,
+                selectedGuildId: A,
                 canAccess: h = !1,
             } = e;
             if (null == t) return null;
             let I = (0, _.et)(t.thumbnail),
                 p = !h && t.has_media_attachment,
-                m = h ? A.intl.string(A.t.UsZEBI) : A.intl.string(A.t.ReFzYZ),
+                m = h ? f.intl.string(f.t.UsZEBI) : f.intl.string(f.t.ReFzYZ),
                 g = null != l ? u.Ay.getName(t.guild_id, t.channel_id, l) : void 0,
                 T = l?.getAvatarURL(n?.id, 40);
-            (null == T || f !== t.guild_id) &&
+            (null == T || A !== t.guild_id) &&
                 (T = c.Ay.getGuildIconURL({ id: t.guild_id, icon: t.guild_icon, size: 40, canAnimate: !1 }));
             let S =
                     (function (e) {
@@ -60,7 +60,7 @@ n.d(
                 subtitle: t.description,
                 ctaText: m,
                 coverImage: I,
-                coverImageOverlayText: p ? A.intl.string(A.t.Yonlia) : void 0,
+                coverImageOverlayText: p ? f.intl.string(f.t.Yonlia) : void 0,
                 parentChannelId: t.parent_channel_id,
                 threadId: t.channel_id,
                 postThread: s,

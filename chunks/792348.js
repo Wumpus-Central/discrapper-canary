@@ -9,14 +9,14 @@ var i = n(582128),
     u = n(316747),
     _ = n(102597),
     E = n(904054),
-    A = n(257645);
+    f = n(257645);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : (o.dG.getSetting()?.volume ?? 100),
-                f = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : A.a.DEFAULT,
+                A = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : f.a.DEFAULT,
                 { audioRef: h } = i.useContext(l.A),
                 [I, p] = i.useState(!1),
                 m = (0, r.bG)([c.A], () => c.A.isPlayingSound(e.soundId), [e]);
@@ -33,14 +33,14 @@ n.d(
                         i = new (await (0, s.A)(t))();
                     ((i.src = t),
                         null != h.current && h.current.pause(),
-                        d.isPlatformEmbedded && f === A.a.VOICE && i.setSinkId?.(a.B),
+                        d.isPlatformEmbedded && A === f.a.VOICE && i.setSinkId?.(a.B),
                         (h.current = i),
                         (i.currentTime = 0),
                         (i.volume = (0, E.A)(e.volume, n)),
                         i.play(),
                         p(!0),
                         i.addEventListener("pause", () => p(!1), { once: !0 }));
-                }, [e, n, h, f]),
+                }, [e, n, h, A]),
                 isPreviewingSound: I,
             };
         },

@@ -10,7 +10,7 @@ var i,
     _ = n(734057),
     E = n(919638);
 n(652215);
-var A =
+var f =
     (((i = {})[(i.ChannelMessage = 0)] = "ChannelMessage"),
     (i[(i.ThreadSettings = 1)] = "ThreadSettings"),
     (i[(i.FirstThreadMessage = 2)] = "FirstThreadMessage"),
@@ -21,10 +21,10 @@ var A =
     (i[(i.InteractionModal = 7)] = "InteractionModal"),
     (i[(i.ScheduledMessage = 8)] = "ScheduledMessage"),
     i);
-let f = {};
+let A = {};
 function h(e) {
-    let t = f[e];
-    return (null == t && (t = f[e] = {}), t);
+    let t = A[e];
+    return (null == t && (t = A[e] = {}), t);
 }
 function I(e) {
     let { type: t, channelId: n, draft: i, draftType: r, command: s } = e,
@@ -84,7 +84,7 @@ class T extends s.Ay.PersistedStore {
         },
     ];
     initialize(e) {
-        for (let [t, n] of ((f = e ?? {}), c.default.entries(f)))
+        for (let [t, n] of ((A = e ?? {}), c.default.entries(A)))
             for (let [e, i] of c.default.entries(n)) {
                 let n = i[0];
                 null != n && ("" === n.draft || "" === n.draft.trim()) && p(e, 0, t);
@@ -92,7 +92,7 @@ class T extends s.Ay.PersistedStore {
         this.waitFor(u.default, _.A, E.A);
     }
     getState() {
-        return f;
+        return A;
     }
     getThreadDraftWithParentMessageId(e) {
         let t = u.default.getId();
@@ -150,13 +150,13 @@ class T extends s.Ay.PersistedStore {
 let S = new T(l.h, {
     CONNECTION_OPEN: function () {
         let e = u.default.getId();
-        return (e in f || (f[e] = {}), m(), !1);
+        return (e in A || (A[e] = {}), m(), !1);
     },
     LOGOUT: function (e) {
-        e.isSwitchingAccount || (f = {});
+        e.isSwitchingAccount || (A = {});
     },
     MULTI_ACCOUNT_REMOVE_ACCOUNT: function (e) {
-        e.userId in f && delete f[e.userId];
+        e.userId in A && delete A[e.userId];
     },
     GUILD_DELETE: function () {
         return (m(), !1);
@@ -213,4 +213,4 @@ let S = new T(l.h, {
         return p(t, 8);
     },
 });
-n.d(t, {}, { A: S, C: A });
+n.d(t, {}, { A: S, C: f });

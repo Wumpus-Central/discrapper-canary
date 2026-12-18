@@ -1,4 +1,4 @@
-let i = (0, n(945810).mj)({
+let l = (0, n(945810).mj)({
     name: "2026-11-reaction-menu-redesign",
     kind: "user",
     defaultConfig: { enabled: !1, unifiedSearch: !0 },
@@ -9,10 +9,10 @@ n.d(
     {},
     {
         G: function (e) {
-            return i.useConfig({ location: e }).enabled;
+            return l.useConfig({ location: e }).enabled;
         },
         T: function (e) {
-            return i.useConfig({ location: e }).unifiedSearch;
+            return l.useConfig({ location: e }).unifiedSearch;
         },
     },
 );

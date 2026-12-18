@@ -1,4 +1,4 @@
-(n.d(t, { kJ: () => h, lg: () => f, Ay: () => I }), n(938796));
+(n.d(t, { kJ: () => h, lg: () => A, Ay: () => I }), n(938796));
 var i,
     r = (((i = {})[(i.DEFAULT = 0)] = "DEFAULT"), (i[(i.OUT_OF_PROCESS = 1)] = "OUT_OF_PROCESS"), i),
     a = n(136722),
@@ -19,8 +19,8 @@ class c extends s.A {
 var u = n(619019),
     _ = n(487887),
     E = n(705751);
-let A = { [_.I4]: 7, [_.qA]: 12 };
-function f(e) {
+let f = { [_.I4]: 7, [_.qA]: 12 };
+function A(e) {
     let t = { os: e.os, name: e.name };
     null != e.arguments && (t.arguments = e.arguments);
     let n = e.is_launcher ?? e.isLauncher;
@@ -296,7 +296,7 @@ class I extends h {
         });
     }
     getMaxParticipants() {
-        return this.maxParticipants ?? A[this.id] ?? 0;
+        return this.maxParticipants ?? f[this.id] ?? 0;
     }
     get isEmbedded() {
         return (0, l.D)(this);

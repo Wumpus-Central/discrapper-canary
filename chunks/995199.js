@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(165862),
     _ = n(265872),
     E = n(858899),
-    A = n(862328),
-    f = n(866665),
+    f = n(862328),
+    A = n(866665),
     h = n(67811),
     I = n(28863),
     p = n(417098),
@@ -298,7 +298,7 @@ function $(e) {
             R.x.setState({ currentProps: c, currentDefaults: s, controlOverrides: null });
         }, [_]));
     let E = t.component,
-        A = n !== R.G.HIDDEN && (null != t.controls || null != t.ControlsExtension);
+        f = n !== R.G.HIDDEN && (null != t.controls || null != t.ControlsExtension);
     return (0, i.jsxs)("div", {
         className: M()(B.iW, { [B.vT]: n === R.G.BOTTOM, [B.Ix]: n === R.G.RIGHT }),
         children: [
@@ -306,7 +306,7 @@ function $(e) {
                 className: B.Ji,
                 children: (0, i.jsx)("div", { className: B.Dw, children: (0, i.jsx)(E, { ...c }, t.id) }),
             }),
-            A &&
+            f &&
                 (0, i.jsxs)("div", {
                     className: M()(B.ne, { [B.WK]: n === R.G.BOTTOM, [B.BT]: n === R.G.RIGHT }),
                     children: [
@@ -424,10 +424,10 @@ function ee(e) {
         a = R.x.useField("currentProps"),
         o = R.x.useField("currentDefaults"),
         E = r.useRef(null),
-        A = r.useMemo(() => null != n && Object.keys(K(n, a, o)).length > 0, [n, a, o]),
-        f = r.useCallback(() => Z(J(t, n, !0, a, o)), [t, n, a, o]),
+        f = r.useMemo(() => null != n && Object.keys(K(n, a, o)).length > 0, [n, a, o]),
+        A = r.useCallback(() => Z(J(t, n, !0, a, o)), [t, n, a, o]),
         h = r.useCallback(() => Z(J(t, n, !1, a, o)), [t, n, a, o]);
-    return A
+    return f
         ? (0, i.jsxs)("div", {
               role: "group",
               "aria-label": "Copy playground link",
@@ -438,7 +438,7 @@ function ee(e) {
                       "aria-label": "Copy link with configuration",
                       variant: "icon-only",
                       icon: s.CopyIcon,
-                      onClick: f,
+                      onClick: A,
                   }),
                   (0, i.jsx)(_.Y, {
                       targetElementRef: E,
@@ -455,7 +455,7 @@ function ee(e) {
                                       id: "copy-link-with-config",
                                       label: "Copy link with configuration",
                                       action: () => {
-                                          (t(), f());
+                                          (t(), A());
                                       },
                                   }),
                                   (0, i.jsx)(c.Dr, {
@@ -490,7 +490,7 @@ function ee(e) {
               "aria-label": "Copy Link",
               variant: "icon-only",
               icon: s.CopyIcon,
-              onClick: f,
+              onClick: A,
           });
 }
 function et(e) {
@@ -522,9 +522,9 @@ function et(e) {
                 className: B.Os,
                 children: l.map((e) =>
                     (0, i.jsx)(
-                        A.Q,
+                        f.Q,
                         {
-                            children: (0, i.jsx)(f.m, {
+                            children: (0, i.jsx)(A.m, {
                                 position: "right",
                                 text: `${e.name} Design System`,
                                 children: (0, i.jsx)(h.j, {

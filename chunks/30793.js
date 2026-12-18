@@ -9,8 +9,8 @@ var i = n(536637),
     u = n(46653),
     _ = n(652215);
 let E = {},
-    A = new Map(),
-    f = [],
+    f = new Map(),
+    A = [],
     h = [],
     I = [],
     p = new Set(),
@@ -20,9 +20,9 @@ let E = {},
 function S(e) {
     let t = d.A.createFromServer(e),
         n = t.code,
-        i = A.get(n);
+        i = f.get(n);
     if (null != i)
-        A.set(
+        f.set(
             n,
             i.merge(
                 void 0 === t.giftSubscriptionAgreement
@@ -30,14 +30,14 @@ function S(e) {
                     : t,
             ),
         );
-    else if ((A.set(n, t), null != t.expiresAt)) {
+    else if ((f.set(n, t), null != t.expiresAt)) {
         let e = new s.Ep();
         ((E[n] = e),
             (function e(t) {
-                let n = A.get(t);
+                let n = f.get(t);
                 if (null == n || null == n.expiresAt) return;
                 let i = n.expiresAt.valueOf() - r()().valueOf();
-                if (i <= 0) (A.delete(t), delete E[t], b.emitChange());
+                if (i <= 0) (f.delete(t), delete E[t], b.emitChange());
                 else {
                     let n = E[t];
                     if (null == n) return;
@@ -54,7 +54,7 @@ function N(e) {
     let i = e.type === _.lAJ.CUSTOM_GIFT || (null != e.author && e.author.id === u.default.getId());
     return (
         n.forEach((e) => {
-            f.includes(e) ||
+            A.includes(e) ||
                 I.includes(e) ||
                 (C({ code: e }),
                 o.Ay.resolveGiftCode(e, { withSubscriptionPlan: !0, withGiftSubscriptionAgreement: i }).catch(_.FXj));
@@ -64,7 +64,7 @@ function N(e) {
 }
 function C(e) {
     let { code: t } = e;
-    f.includes(t) || (f = [...f, t]);
+    A.includes(t) || (A = [...A, t]);
 }
 function O(e) {
     let { message: t } = e;
@@ -85,19 +85,19 @@ class L extends a.Ay.Store {
         this.waitFor(u.default);
     }
     get(e) {
-        let t = A.get(e);
+        let t = f.get(e);
         return null == t || t.isExpired() ? null : t;
     }
     getError(e) {
         return null != e ? g[e] : null;
     }
     getForGifterSKUAndPlan(e, t, n) {
-        return Array.from(A.values()).filter(
+        return Array.from(f.values()).filter(
             (i) => i.userId === e && i.skuId === t && (null == n || i.subscriptionPlanId === n) && !i.isExpired(),
         );
     }
     getIsResolving(e) {
-        return f.includes(e);
+        return A.includes(e);
     }
     getIsResolved(e) {
         return I.includes(e);
@@ -112,7 +112,7 @@ class L extends a.Ay.Store {
         return m[(0, c.Kx)(e, t)];
     }
     getResolvingCodes() {
-        return f;
+        return A;
     }
     getResolvedCodes() {
         return I;
@@ -133,12 +133,12 @@ let b = new L(l.h, {
     GIFT_CODE_RESOLVE_SUCCESS: function (e) {
         let { giftCode: t } = e;
         return (
-            (f = f.filter((e) => e !== t.code)), I.includes(t.code) || (I = [...I, t.code]), delete g[t.code], S(t)
+            (A = A.filter((e) => e !== t.code)), I.includes(t.code) || (I = [...I, t.code]), delete g[t.code], S(t)
         );
     },
     GIFT_CODE_RESOLVE_FAILURE: function (e) {
         let { code: t, error: n } = e;
-        ((f = f.filter((e) => e !== t)), I.includes(t) || (I = [...I, t]), null != n && (g[t] = n));
+        ((A = A.filter((e) => e !== t)), I.includes(t) || (I = [...I, t]), null != n && (g[t] = n));
     },
     GIFT_CODE_REDEEM: function (e) {
         let { code: t } = e;
@@ -147,25 +147,25 @@ let b = new L(l.h, {
     GIFT_CODE_REDEEM_SUCCESS: function (e) {
         let { code: t } = e;
         h = h.filter((e) => e !== t);
-        let n = A.get(t);
-        null != n && A.set(t, n.merge({ redeemed: !0, uses: n.uses + 1 }));
+        let n = f.get(t);
+        null != n && f.set(t, n.merge({ redeemed: !0, uses: n.uses + 1 }));
     },
     GIFT_CODE_REDEEM_FAILURE: function (e) {
         let { code: t, error: n } = e;
         h = h.filter((e) => e !== t);
-        let i = A.get(t);
+        let i = f.get(t);
         if (((g[t] = n), null != i))
             switch (n.code) {
                 case _.t02.UNKNOWN_GIFT_CODE:
-                    A.set(t, i.set("revoked", !0));
+                    f.set(t, i.set("revoked", !0));
                     break;
                 case _.t02.INVALID_GIFT_REDEMPTION_EXHAUSTED:
-                    A.set(t, i.set("uses", i.maxUses));
+                    f.set(t, i.set("uses", i.maxUses));
             }
     },
     GIFT_CODE_REVOKE_SUCCESS: function (e) {
         let { code: t } = e;
-        A.delete(t);
+        f.delete(t);
         let n = E[t];
         (null != n && (n.stop(), delete E[t]), I.includes(t) || (I = [...I, t]));
     },
@@ -214,8 +214,8 @@ let b = new L(l.h, {
     },
     GIFT_CODE_UPDATE: function (e) {
         let { uses: t, code: n } = e,
-            i = A.get(n);
-        null != i && A.set(n, i.set("uses", Math.max(i.uses, t)));
+            i = f.get(n);
+        null != i && f.set(n, i.set("uses", Math.max(i.uses, t)));
     },
     LOAD_THREADS_SUCCESS: y,
     LOAD_ARCHIVED_THREADS_SUCCESS: y,

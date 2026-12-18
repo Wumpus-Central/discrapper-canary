@@ -30,9 +30,9 @@ n.d(
                     (s?.(), t(u));
                     return;
                 }
-                let A = o.get(E);
-                (null == A && ((A = new Map()), o.set(E, A)),
-                    A.set(_, u),
+                let f = o.get(E);
+                (null == f && ((f = new Map()), o.set(E, f)),
+                    f.set(_, u),
                     (function (e) {
                         if (d.has(e)) return;
                         let t = setTimeout(
@@ -52,7 +52,7 @@ n.d(
                         null != e.channel_id && l.has(e.channel_id) && t(e);
                     }));
             }
-            function A(e) {
+            function f(e) {
                 let { data: n } = e;
                 (s?.(),
                     n.forEach((e) => {
@@ -83,8 +83,8 @@ n.d(
                             return t(n);
                         }));
                 },
-                SEARCH_MESSAGES_SUCCESS: A,
-                MOD_VIEW_SEARCH_MESSAGES_SUCCESS: A,
+                SEARCH_MESSAGES_SUCCESS: f,
+                MOD_VIEW_SEARCH_MESSAGES_SUCCESS: f,
                 CHANNEL_SELECT: { callback: u, autoSubscribe: !1 },
                 SIDEBAR_VIEW_CHANNEL: { callback: u, autoSubscribe: !1 },
             };

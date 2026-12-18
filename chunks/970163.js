@@ -9,8 +9,8 @@ var i = n(613412),
     u = n(499785),
     _ = n(21599),
     E = n(346542),
-    A = n(555456),
-    f = n(172799),
+    f = n(555456),
+    A = n(172799),
     h = n(652215);
 function I(e) {
     if (null == e) return null;
@@ -18,11 +18,11 @@ function I(e) {
     if (e.target_type === r.y.EMBEDDED_APPLICATION) return h.G2g.APPLICATION;
     let t = (0, E.On)(e);
     switch (t) {
-        case f.Xd.FRIEND:
+        case A.Xd.FRIEND:
             return h.G2g.FRIEND_INVITE;
-        case f.Xd.GROUP_DM:
+        case A.Xd.GROUP_DM:
             return h.G2g.GDM_INVITE;
-        case f.Xd.GUILD:
+        case A.Xd.GUILD:
             return h.G2g.SERVER_INVITE;
         default:
             return String(t);
@@ -41,10 +41,10 @@ n.d(
     {},
     {
         A: function (e, t, n) {
-            let { baseCode: r, targetChannelId: E, targetMessageId: f, guildScheduledEventId: g } = (0, _.y$)(e);
+            let { baseCode: r, targetChannelId: E, targetMessageId: A, guildScheduledEventId: g } = (0, _.y$)(e);
             if (
                 (d.default.track(h.HAw.INVITE_OPENED, { invite_code: r, invite_instance_id: n?.inviteInstanceId }),
-                n?.signal?.aborted || (n?.failImmediatelyWhenRateLimited === !0 && Date.now() < (0, A.z)()))
+                n?.signal?.aborted || (n?.failImmediatelyWhenRateLimited === !0 && Date.now() < (0, f.z)()))
             )
                 return Promise.resolve({ invite: null, code: e, cancelled: !0 });
             let T = p.get(e);
@@ -69,7 +69,7 @@ n.d(
                     with_expiration: !0,
                     guild_scheduled_event_id: g,
                     target_channel_id: E,
-                    target_message_id: f,
+                    target_message_id: A,
                     with_permissions: !0,
                     with_games: !!n?.withGames || void 0,
                     with_guild_experiments: !!n?.withGuildExperiments || void 0,
@@ -142,7 +142,7 @@ n.d(
                             o = (0, c.MU)(i.status),
                             u = !O.started;
                         return (
-                            429 === i.status && O.started && (0, A.R)((0, a.Cp)(i.headers, i.body)),
+                            429 === i.status && O.started && (0, f.R)((0, a.Cp)(i.headers, i.body)),
                             null != t &&
                                 d.default.track(
                                     h.HAw.INVITE_RESOLVED,

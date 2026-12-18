@@ -9,8 +9,8 @@ var i,
     u = n(713517),
     _ = n(8295),
     E = (((i = {}).DEFAULT = "default"), (i.SMALL = "small"), i);
-let A = { default: _.hk, small: _.p$ },
-    f = { default: _.VE, small: _.TY };
+let f = { default: _.hk, small: _.p$ },
+    A = { default: _.VE, small: _.TY };
 class h extends a.PureComponent {
     static defaultProps = { shineSize: "default" };
     render() {
@@ -21,8 +21,8 @@ class h extends a.PureComponent {
             children: (0, r.jsx)(c.A, {
                 align: c.A.Align.CENTER,
                 justify: c.A.Justify.CENTER,
-                className: A[t],
-                children: (0, r.jsx)("div", { className: f[t] }),
+                className: f[t],
+                children: (0, r.jsx)("div", { className: A[t] }),
             }),
         });
     }
@@ -36,13 +36,13 @@ function I(e) {
             pauseAnimation: o,
             shineSize: c = "default",
             shinePaused: E,
-            buttonShineClassName: A,
-            onlyShineOnHover: f,
+            buttonShineClassName: f,
+            onlyShineOnHover: A,
             ...I
         } = e,
         p = a.useRef(null),
         m = (0, u.M)(p),
-        g = !i && !s && !0 !== o && (!f || m);
+        g = !i && !s && !0 !== o && (!A || m);
     return (0, r.jsxs)(d.$n, {
         "data-migration-pending": !0,
         buttonRef: p,
@@ -56,7 +56,7 @@ function I(e) {
                 ? (0, r.jsx)(h, {
                       "data-migration-pending": !0,
                       shinePaused: E,
-                      className: l()(_.Qr, f ? _.PK : void 0, A),
+                      className: l()(_.Qr, A ? _.PK : void 0, f),
                       shineSize: c,
                   })
                 : null,

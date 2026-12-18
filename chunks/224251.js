@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(626584),
     _ = n(652896),
     E = n(616356),
-    A = n(46653),
-    f = n(24898),
+    f = n(46653),
+    A = n(24898),
     h = n(495867),
     I = n(434349),
     p = n(294176),
@@ -58,7 +58,7 @@ class L extends d.A {
                 return void (0, I.pk)(
                     n,
                     (function () {
-                        let e = A.default.getId(),
+                        let e = f.default.getId(),
                             t = E.A.getAllActiveStreams().filter(
                                 (t) => t.ownerId !== e && t.state !== S.XYD.ENDED && t.state !== S.XYD.FAILED,
                             );
@@ -74,8 +74,8 @@ class L extends d.A {
                 let { self_mute: e, self_deaf: n } = t;
                 if ("boolean" != typeof e || "boolean" != typeof n || !R() || null == h.A.getChannelId()) return;
                 i.Ay.Emitter.batched(() => {
-                    (n !== f.Ay.isSelfDeaf() && a.default.toggleSelfDeaf({ syncRemote: !1, location: C }),
-                        n || e === f.Ay.getSettings().mute || a.default.setSelfMute(N.x.DEFAULT, e));
+                    (n !== A.Ay.isSelfDeaf() && a.default.toggleSelfDeaf({ syncRemote: !1, location: C }),
+                        n || e === A.Ay.getSettings().mute || a.default.setSelfMute(N.x.DEFAULT, e));
                 });
                 return;
             }
@@ -97,7 +97,7 @@ class L extends d.A {
         let { voiceStates: t } = e;
         t.some((e) => {
             let { userId: t } = e;
-            return t === A.default.getId();
+            return t === f.default.getId();
         }) && this.queryOtherDeviceInfo();
     };
     queryOtherDeviceInfo() {

@@ -14,7 +14,7 @@ function E(e, t) {
     let i = o.cc({ user: n, context: t });
     return r.zy(i, _.xBc.VIEW_CHANNEL);
 }
-function A(e, t) {
+function f(e, t) {
     if (!(0, c.A)(e))
         throw new d.A(
             { errorCode: _.Lw6.INVALID_COMMAND },
@@ -32,7 +32,7 @@ n.d(
             let n = t.isThread() ? s.A.getChannel(t.parent_id) : t;
             return n?.type === _.rbe.GUILD_APP && null != n.application_id && n.application_id === e.application.id;
         },
-        f$: A,
+        f$: f,
         h4: function (e, t) {
             let n = s.A.getChannel(t);
             if (null == n) throw new d.A({ errorCode: _.Lw6.INVALID_CHANNEL }, `Invalid channel id: ${t}`);
@@ -42,7 +42,7 @@ n.d(
                     { errorCode: _.Lw6.INVALID_CHANNEL },
                     "Access to channel data via BotScope only available for guild channels in embedded apps",
                 );
-            if ((A(e, i), !l.A.can(_.xBc.VIEW_CHANNEL, n)))
+            if ((f(e, i), !l.A.can(_.xBc.VIEW_CHANNEL, n)))
                 throw new d.A({ errorCode: _.Lw6.INVALID_PERMISSIONS }, "User cannot view channel");
             if (!E(e, n)) throw new d.A({ errorCode: _.Lw6.INVALID_PERMISSIONS }, "Bot cannot view channel");
         },

@@ -9,11 +9,11 @@ var i = n(620632),
     u = n(146587),
     _ = n(60498);
 let E = new s.A("OrderActionCreators"),
-    A = {
+    f = {
         [d.j.SPENDING_LIMIT_REACHED]: r.tG.BILLING_SPENDING_LIMIT_REACHED,
         [d.j.SPENDING_LIMIT_WILL_EXCEED]: r.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED,
     };
-class f extends r.Ay {
+class A extends r.Ay {
     order;
     unsatisfiedConstraints;
     constructor(e) {
@@ -29,7 +29,7 @@ class f extends r.Ay {
             (null != n && null != n.code ? n.code : null) ??
                 (function (e) {
                     for (let t of e.unsatisfied_constraints ?? []) {
-                        let e = A[t.reason_code];
+                        let e = f[t.reason_code];
                         if (null != e) return e;
                     }
                     return null;
@@ -68,7 +68,7 @@ let h = new Set([
     "order_hydration_drift.storefront_promotions_unchanged",
     "order_hydration_drift.invoice_preview_unchanged",
 ]);
-class I extends f {
+class I extends A {
     constructor(e) {
         let t =
             e.unsatisfied_constraints?.some((e) => {
@@ -111,7 +111,7 @@ n.d(
     {},
     {
         Bs: T,
-        FY: f,
+        FY: A,
         LG: m,
         Ub: async function (e) {
             let t,
@@ -132,7 +132,7 @@ n.d(
                 if (null != e) throw new I(e);
                 throw (
                     (null != t && "object" == typeof t && "status" in t && 400 === t.status && "body" in t && g(t.body)
-                        ? new f(t.body)
+                        ? new A(t.body)
                         : null) ?? t
                 );
             }

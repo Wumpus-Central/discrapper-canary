@@ -10,8 +10,8 @@ var r = n(435558),
     u = n(506774),
     _ = n(73153),
     E = n(56562),
-    A = n(306044),
-    f = n(626584),
+    f = n(306044),
+    A = n(626584),
     h = n(343446),
     I = n(148883),
     p = n(311043),
@@ -94,7 +94,7 @@ let B = [
 var V = n(636464),
     H = n(863160),
     j = n(652215);
-let W = new f.A("RunningGameStore"),
+let W = new A.A("RunningGameStore"),
     Y = "RunningGameStore",
     K = !__OVERLAY__ && ((0, x.xl)() || T.O),
     $ = [],
@@ -118,8 +118,8 @@ let W = new f.A("RunningGameStore"),
     eu = { gamesSeen: [], gameOverrides: {}, enableOverlay: {}, enableOverlayV3: {}, enableDetection: {} },
     e_ = function () {},
     eE = null,
-    eA = null,
-    ef = 0,
+    ef = null,
+    eA = 0,
     eh = null,
     eI = null,
     ep = {},
@@ -249,10 +249,10 @@ function eF(e) {
             reason: "Enabled from persistent",
         };
     }
-    let A = eG(s.id, a);
-    if (null != A) {
-        let e = A.enabledOOP,
-            t = A.enabled,
+    let f = eG(s.id, a);
+    if (null != f) {
+        let e = f.enabledOOP,
+            t = f.enabled,
             n = e ? S.Ue.OutOfProcess : S.Ue.Hook;
         return {
             source: e && !d ? S.yp.OOP_DEFAULT_DATABASE : S.yp.DATABASE,
@@ -442,8 +442,8 @@ if (K) {
                             l = r.nonGames;
                         ((eC = { timestamp: Date.now(), totalFromNative: t, entries: r.debugEntries }), (e = r.games));
                         let o = a.filter(eb).length;
-                        for (let t of (o !== ef &&
-                            ((ef = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: ef })),
+                        for (let t of (o !== eA &&
+                            ((eA = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: eA })),
                         (ee = null != et ? [et, ...e] : e))) {
                             let e = eu.gameOverrides[eM(t)];
                             e?.add === !0 && t.hidden && ((ec[eM(t)] = !0), (t.hidden = !1));
@@ -472,10 +472,10 @@ if (K) {
             !!b.A.hasAttemptedFetch &&
             !!F.A.hasAttemptedFetch &&
             (e !== b.A.games || t !== F.A.nonGames) &&
-            (null != eA && eA(),
-            (eA = (0, d.O)(
+            (null != ef && ef(),
+            (ef = (0, d.O)(
                 () => {
-                    ((eA = null), n(), (e = b.A.games), (t = F.A.nonGames), eJ.emitChange());
+                    ((ef = null), n(), (e = b.A.games), (t = F.A.nonGames), eJ.emitChange());
                 },
                 { timeout: 2e3 },
             )),
@@ -660,7 +660,7 @@ class eQ extends c.Ay.Store {
         return eB(e);
     }
     addExecutableTrackedByAnalytics(e) {
-        eT.add((0, A.v)(e) ?? e);
+        eT.add((0, f.v)(e) ?? e);
     }
     getSystemServiceStatus(e) {
         return q[e] ?? { state: "unknown" };
@@ -799,7 +799,7 @@ let eJ = new eQ(_.h, {
         },
         GAME_DETECTION_DEBUGGING_TICK: function (e) {
             let t = e.processes
-                .map((e) => ({ pid: e.pid, cleanedExePath: (0, A.v)(e.exePath) ?? e.exePath }))
+                .map((e) => ({ pid: e.pid, cleanedExePath: (0, f.v)(e.exePath) ?? e.exePath }))
                 .filter((e) => {
                     if (eg.has(e.pid) || eT.has(e.cleanedExePath)) return !1;
                     let t = z.some((t) => e.cleanedExePath.includes(t));

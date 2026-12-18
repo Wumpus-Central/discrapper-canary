@@ -10,8 +10,8 @@ var i,
     u = n(696451),
     _ = n(994500),
     E = n(287809),
-    A = n(977997),
-    f = n(607567),
+    f = n(977997),
+    A = n(607567),
     h = n(562153),
     I = n(312006),
     p = n(446600),
@@ -71,7 +71,7 @@ class L {
     _getParticipantsForUser(e, t) {
         let n,
             i = [],
-            r = A.A.getVoiceStateForChannel(this.channelId, e);
+            r = f.A.getVoiceStateForChannel(this.channelId, e);
         if (null == r) return i;
         let a = E.default.getUser(e);
         if (null == a)
@@ -83,7 +83,7 @@ class L {
                 user: a,
                 userNick: h.Ay.getName(this.guildId, this.channelId, a),
                 nick: S,
-                comparator: (0, f.hz)(r, S),
+                comparator: (0, A.hz)(r, S),
                 voiceState: r,
                 role: (function (e, t) {
                     let [n, i] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [g.A, u.Ay];
@@ -130,7 +130,7 @@ class L {
     rebuild() {
         let e = d.A.getChannel(this.channelId);
         if (null == e || !e.isGuildStageVoice()) return !1;
-        let t = new Set(Object.keys(A.A.getVoiceStatesForChannel(e.id))),
+        let t = new Set(Object.keys(f.A.getVoiceStatesForChannel(e.id))),
             n = this.participants;
         return (
             this._participantsIndex.clear(),

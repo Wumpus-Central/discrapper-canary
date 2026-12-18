@@ -11,10 +11,10 @@ let d = /^[0]+/,
     u = /(AM|\u03a0\u039c|\u0938\u0941\u092c\u0939)/i,
     _ = /(PM|\u039c\u039c|\u0936\u093e\u092e)/i,
     E = /\s+/;
-function A(e) {
+function f(e) {
     return e.replace(d, "").replace(c, "").replace(u, "").replace(E, "");
 }
-function f(e) {
+function A(e) {
     return e.replace(d, "").replace(_, "").replace(E, "");
 }
 let h = l()("2021-04-12T00:00:00");
@@ -77,13 +77,13 @@ class m {
                 if (0 !== n.length)
                     for (let t of ["LT", "H:mm", "H.mm"]) {
                         let i = l()(`${e?.format("YYYY-MM-DD")} ${n}`, `YYYY-MM-DD ${t}`);
-                        if (A(i.format(t)) === A(n)) return i;
+                        if (f(i.format(t)) === f(n)) return i;
                     }
             })(h, e);
             if (null != n) {
                 t.push(n.clone());
                 let i = n.add({ hours: 12 });
-                i.isBefore(h.clone().add({ hours: 24 })) && f(i.format("LT")) === f(e) && t.push(i);
+                i.isBefore(h.clone().add({ hours: 24 })) && A(i.format("LT")) === A(e) && t.push(i);
             }
         }
         return t;
@@ -124,9 +124,9 @@ function S(e) {
         } = e,
         _ = c ? "LTS" : "LT",
         E = i.useMemo(() => new m({ intervalInMinutes: d, labelFormat: _ }), [d, _]),
-        A = E.uses12HourClock(),
+        f = E.uses12HourClock(),
         {
-            query: f,
+            query: A,
             queryReset: h,
             handleChange: p,
             handleQueryChange: S,
@@ -164,7 +164,7 @@ function S(e) {
                 },
                 commitQuery: _,
             };
-        })({ value: t, onChange: n, includeSeconds: c, hour12: A }),
+        })({ value: t, onChange: n, includeSeconds: c, hour12: f }),
         {
             options: O,
             selectedValue: R,
@@ -186,11 +186,11 @@ function S(e) {
                     { times: u, preferred: _ } = (0, g.yI)(t, n, s, l);
                 if (null == _) return { options: c, selectedValue: t, hasParsedQuery: !1 };
                 let E = u.map((e) => ({ id: e.toISOString(), label: a.formatLabel(e.clone()), value: e })),
-                    A = s ? "second" : "minute",
-                    f = c.filter((e) => !u.some((t) => e.value.isSame(t, A)));
-                return { options: [...E, ...f], selectedValue: _, hasParsedQuery: !0 };
+                    f = s ? "second" : "minute",
+                    A = c.filter((e) => !u.some((t) => e.value.isSame(t, f)));
+                return { options: [...E, ...A], selectedValue: _, hasParsedQuery: !0 };
             }, [a, n, t, s, l]);
-        })({ value: t, query: f, selectOptions: E, includeSeconds: c, hour12: A });
+        })({ value: t, query: A, selectOptions: E, includeSeconds: c, hour12: f });
     return (0, i.createElement)(a.Z, {
         ...u,
         key: h,
@@ -198,7 +198,7 @@ function S(e) {
         selectionMode: "single",
         options: O,
         customMatchSorter: T,
-        value: s && "" === f ? void 0 : R,
+        value: s && "" === A ? void 0 : R,
         onSelectionChange: p,
         disabled: l,
         onQueryChange: S,

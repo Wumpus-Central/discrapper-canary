@@ -16,8 +16,8 @@ function u(e) {
             isFolder: u,
             lowerBadgeSize: _,
             highlight: E,
-            badgeMaskStroke: A,
-            badgeMaskSize: f,
+            badgeMaskStroke: f,
+            badgeMaskSize: A,
             upperBadge: h,
             lowerBadge: I,
             rounded: p = !1,
@@ -36,7 +36,7 @@ function u(e) {
         v = _?.width != null ? _.width : 16,
         P = _?.height != null ? _.height : 16,
         M = { width: u ? n : n + 8, height: u ? n : n + 8, x: u ? 0 : -4, y: u ? 0 : -4 },
-        U = u ? 20 : f,
+        U = u ? 20 : A,
         w = p
             ? (function (e) {
                   switch (e) {
@@ -94,8 +94,8 @@ function u(e) {
                                     null != h
                                         ? (0, i.jsx)("rect", {
                                               id: R,
-                                              x: n - U + A,
-                                              y: -A,
+                                              x: n - U + f,
+                                              y: -f,
                                               width: U,
                                               height: U,
                                               rx: U / 2,
@@ -105,12 +105,12 @@ function u(e) {
                                     null != I
                                         ? (0, i.jsx)("rect", {
                                               id: y,
-                                              x: n - (v + 2 * A) + A,
-                                              y: n - (P + 2 * A) + A,
-                                              width: v + 2 * A,
-                                              height: P + 2 * A,
-                                              rx: f / 2,
-                                              ry: f / 2,
+                                              x: n - (v + 2 * f) + f,
+                                              y: n - (P + 2 * f) + f,
+                                              width: v + 2 * f,
+                                              height: P + 2 * f,
+                                              rx: A / 2,
+                                              ry: A / 2,
                                           })
                                         : null,
                                 ],
@@ -208,16 +208,16 @@ n.d(
                 c = !!s.isFolder,
                 _ = (0, d.qK)("BlobMask"),
                 E = (0, o.r)(l.A.modules.guildbar.AVATAR_SIZE),
-                A = (0, o.r)(l.A.modules.guildbar.FOLDER_SIZE),
-                f = !_ && c ? A : E,
-                h = f / 2;
+                f = (0, o.r)(l.A.modules.guildbar.FOLDER_SIZE),
+                A = !_ && c ? f : E,
+                h = A / 2;
             return (0, i.jsx)(u, {
                 ...s,
                 selected: t,
                 rounded: a,
-                baseViewBoxSize: f,
-                viewBoxSize: f,
-                style: { width: f, height: f },
+                baseViewBoxSize: A,
+                viewBoxSize: A,
+                style: { width: A, height: A },
                 badgeMaskSize: h,
                 badgeMaskStroke: 2,
                 lowerBadgeSize: n,

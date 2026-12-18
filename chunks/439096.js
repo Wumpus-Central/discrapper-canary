@@ -18,8 +18,8 @@ n.d(
                     channel: t,
                     isInteractive: n,
                     analyticsLocations: E,
-                    sounds: A,
-                    onUpsellOpen: f,
+                    sounds: f,
+                    onUpsellOpen: A,
                     inNitroLockedSection: h = !1,
                 } = e,
                 I = (0, s.GV)(),
@@ -33,7 +33,7 @@ n.d(
                             ...a,
                             ref: r,
                             className: _.G2,
-                            children: A.map((e) =>
+                            children: f.map((e) =>
                                 (0, i.jsx)(
                                     u.A,
                                     {
@@ -43,7 +43,7 @@ n.d(
                                         sound: e,
                                         inNitroLockedSection: h,
                                         openUpsellForSound: () => {
-                                            (f?.(), !(0, l.LS)(e))
+                                            (A?.(), !(0, l.LS)(e))
                                                 ? (0, c.p)(E)
                                                 : (0, d.af)({
                                                       source: d.ET.QUICK_ACCESS,

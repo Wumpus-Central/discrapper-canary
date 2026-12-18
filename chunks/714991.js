@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(565787),
     _ = n(152578),
     E = n(816166),
-    A = n(403362),
-    f = n(652215),
+    f = n(403362),
+    A = n(652215),
     h = n(146587),
     I = n(559141);
 class p extends r.PureComponent {
@@ -24,7 +24,7 @@ class p extends r.PureComponent {
                 tooltipDelay: c,
                 size: u = 16,
                 badgeColor: E,
-                iconClassName: f,
+                iconClassName: A,
                 flowerStarClassName: p,
             } = this.props,
             m = (function (e) {
@@ -44,7 +44,7 @@ class p extends r.PureComponent {
                     case 6:
                         return null;
                     default:
-                        (0, A.xb)(e);
+                        (0, f.xb)(e);
                 }
             })(e);
         return (0, i.jsx)(l.ST, {
@@ -58,7 +58,7 @@ class p extends r.PureComponent {
                           ...l,
                           className: s()(n, r),
                           style: { width: u, height: u },
-                          children: (0, i.jsx)(t, { className: s()(I.Kk, f), color: "currentColor" }),
+                          children: (0, i.jsx)(t, { className: s()(I.Kk, A), color: "currentColor" }),
                       })
                     : (0, i.jsx)(_.A, {
                           ...l,
@@ -67,24 +67,24 @@ class p extends r.PureComponent {
                           color: E,
                           stroke: a,
                           size: u,
-                          children: (0, i.jsx)(t, { size: "xxs", className: s()(I.Kk, f), color: "currentColor" }),
+                          children: (0, i.jsx)(t, { size: "xxs", className: s()(I.Kk, A), color: "currentColor" }),
                       }),
         });
     }
     render() {
         let { guild: e } = this.props,
             t = new Set(e.features);
-        return t.has(f.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)
+        return t.has(A.GuildFeatures.INTERNAL_EMPLOYEE_ONLY)
             ? this.renderBadge(1, o.StaffBadgeIcon, I.PF)
-            : t.has(f.GuildFeatures.VERIFIED) && t.has(f.GuildFeatures.HUB)
+            : t.has(A.GuildFeatures.VERIFIED) && t.has(A.GuildFeatures.HUB)
               ? this.renderBadge(4, d.HubIcon, I.Il)
-              : t.has(f.GuildFeatures.HUB)
+              : t.has(A.GuildFeatures.HUB)
                 ? this.renderBadge(5, d.HubIcon, I.e4)
-                : t.has(f.GuildFeatures.VERIFIED) && t.has(f.GuildFeatures.PARTNERED)
+                : t.has(A.GuildFeatures.VERIFIED) && t.has(A.GuildFeatures.PARTNERED)
                   ? this.renderBadge(3, c.CheckmarkSmallIcon, I.zr)
-                  : t.has(f.GuildFeatures.VERIFIED)
+                  : t.has(A.GuildFeatures.VERIFIED)
                     ? this.renderBadge(2, c.CheckmarkSmallIcon, I.zr)
-                    : t.has(f.GuildFeatures.PARTNERED)
+                    : t.has(A.GuildFeatures.PARTNERED)
                       ? this.renderBadge(0, (0, u.k)(E.A), I._I)
                       : null;
     }

@@ -9,10 +9,10 @@ var i = n(855986),
     u = n(818348);
 let _ = new Map(),
     E = { audible: !1 },
-    A = null,
-    f = new Map();
+    f = null,
+    A = new Map();
 function h(e) {
-    let t = f.get(e);
+    let t = A.get(e);
     return null != t && Date.now() - t < 5e3;
 }
 let I = !1;
@@ -61,7 +61,7 @@ class C extends i.Ay.Store {
         return I;
     }
     getMainFrame() {
-        return null != A ? (_.get(A) ?? null) : null;
+        return null != f ? (_.get(f) ?? null) : null;
     }
     getAllFrames() {
         return Array.from(_.values());
@@ -105,16 +105,16 @@ let O = new C(r.h, {
             invite: s,
             launchRequestId: l,
         }),
-            o === d.sV.MAIN && (A = n));
+            o === d.sV.MAIN && (f = n));
     },
     FRAME_LAUNCH: function (e) {
         let { frameId: t, proxyTicket: n, launch: i, invite: r, hostWindowKey: s, launchRequestId: l } = e,
             u = _.get(t);
         if (null == u || T(u, l)) return !1;
-        let f = (0, a.Ay)(u.applicationId),
-            p = null != f && null != i.path ? o.A.toURLSafe(i.path, f)?.toString() : f;
+        let A = (0, a.Ay)(u.applicationId),
+            p = null != A && null != i.path ? o.A.toURLSafe(i.path, A)?.toString() : A;
         if (null == p) {
-            (_.delete(t), A === t && (A = null));
+            (_.delete(t), f === t && (f = null));
             return;
         }
         let { id: m, applicationId: g, intent: S, surface: N } = u;
@@ -153,21 +153,21 @@ let O = new C(r.h, {
         let { frameId: t, launchRequestId: n } = e,
             i = _.get(t);
         if (null != i && T(i, n)) return !1;
-        (_.delete(t), A === t && (A = null));
+        (_.delete(t), f === t && (f = null));
     },
     FRAME_STOP: function (e) {
         let { frameId: t } = e;
-        (_.delete(t), A === t && (A = null), Array.from(_.values()).some(d.x1) || (I = !1));
+        (_.delete(t), f === t && (f = null), Array.from(_.values()).some(d.x1) || (I = !1));
     },
     FRAME_CLEAR_MAIN_SLOT: function (e) {
         let { frameId: t } = e;
-        if (A !== t) return !1;
-        A = null;
+        if (f !== t) return !1;
+        f = null;
     },
     FRAME_PROMOTE: function (e) {
         let { frameId: t } = e;
         if (null == _.get(t)) return !1;
-        A = t;
+        f = t;
     },
     FRAME_UPDATE_LAYOUT_MODE: function (e) {
         let { frameId: t, layoutMode: n } = e;
@@ -270,14 +270,14 @@ let O = new C(r.h, {
         );
     },
     CHANNEL_SELECT: function (e) {
-        return m(A, (e) => ({ ...e, layoutMode: d.y0.PIP }));
+        return m(f, (e) => ({ ...e, layoutMode: d.y0.PIP }));
     },
     APPLICATION_FRAME_UPDATE: function (e) {
         let { applicationId: t } = e;
-        return (f.set(t, Date.now()), !1);
+        return (A.set(t, Date.now()), !1);
     },
     CONNECTION_OPEN: function () {
-        return (f.clear(), !1);
+        return (A.clear(), !1);
     },
 });
 n.d(t, {}, { A: O });

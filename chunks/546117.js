@@ -1,5 +1,5 @@
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(939249),
@@ -8,14 +8,14 @@ var i = n(477900),
     u = n(650583),
     d = n(628095);
 let m = "data-expression-section-heading",
-    f = l.memo(function (e) {
+    f = i.memo(function (e) {
         let {
                 children: t,
                 collapsedPreview: n,
                 isPreviewShown: s,
                 accessory: f,
-                badge: h,
-                trailing: g,
+                badge: g,
+                trailing: h,
                 className: E,
                 style: p,
                 icon: I,
@@ -23,15 +23,15 @@ let m = "data-expression-section-heading",
                 onClick: y,
                 "aria-label": x,
             } = e,
-            [C, _] = l.useState(null),
-            { isPinned: j, isReady: S } = (function (e) {
-                let [t, n] = l.useState(!1),
-                    [i, s] = l.useState(!1);
+            [S, C] = i.useState(null),
+            { isPinned: _, isReady: j } = (function (e) {
+                let [t, n] = i.useState(!1),
+                    [l, s] = i.useState(!1);
                 return (
-                    l.useLayoutEffect(() => {
+                    i.useLayoutEffect(() => {
                         let t,
-                            i = e?.parentElement,
-                            l =
+                            l = e?.parentElement,
+                            i =
                                 null != e
                                     ? (function (e) {
                                           for (let t = e.parentElement; null != t; t = t.parentElement) {
@@ -41,29 +41,29 @@ let m = "data-expression-section-heading",
                                           return null;
                                       })(e)
                                     : null;
-                        if (null == e || null == i || null == l) return;
+                        if (null == e || null == l || null == i) return;
                         let r = null;
                         function o() {
                             ((r = null),
                                 null != e &&
-                                    null != i &&
-                                    n(e.getBoundingClientRect().top - i.getBoundingClientRect().top > 0.5));
+                                    null != l &&
+                                    n(e.getBoundingClientRect().top - l.getBoundingClientRect().top > 0.5));
                         }
                         function a() {
                             r ??= requestAnimationFrame(o);
                         }
                         o();
                         let c = requestAnimationFrame(() => s(!0));
-                        l.addEventListener("scroll", a, { passive: !0 });
+                        i.addEventListener("scroll", a, { passive: !0 });
                         let u = new ResizeObserver(function () {
                             (a(), clearTimeout(t), (t = setTimeout(a, 300)));
                         });
                         return (
-                            u.observe(i),
                             u.observe(l),
-                            null != l.firstElementChild && u.observe(l.firstElementChild),
+                            u.observe(i),
+                            null != i.firstElementChild && u.observe(i.firstElementChild),
                             () => {
-                                (l.removeEventListener("scroll", a),
+                                (i.removeEventListener("scroll", a),
                                     u.disconnect(),
                                     clearTimeout(t),
                                     cancelAnimationFrame(c),
@@ -71,18 +71,18 @@ let m = "data-expression-section-heading",
                             }
                         );
                     }, [e]),
-                    { isPinned: t, isReady: i }
+                    { isPinned: t, isReady: l }
                 );
-            })(C);
-        return (0, i.jsxs)("div", {
-            ref: _,
+            })(S);
+        return (0, l.jsxs)("div", {
+            ref: C,
             className: r()(d.iE, E),
             style: p,
             [m]: !0,
-            "data-expression-section-heading-pinned": !!j || void 0,
-            "data-expression-section-heading-pin-ready": !!S || void 0,
+            "data-expression-section-heading-pinned": !!_ || void 0,
+            "data-expression-section-heading-pin-ready": !!j || void 0,
             children: [
-                (0, i.jsxs)(o.D, {
+                (0, l.jsxs)(o.D, {
                     onClick: y,
                     onKeyDown: (e) => {
                         e.key !== u.dh.ESCAPE && e.stopPropagation();
@@ -91,8 +91,8 @@ let m = "data-expression-section-heading",
                     "aria-expanded": null != A ? !A : void 0,
                     "aria-label": x,
                     children: [
-                        null != I && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: I }),
-                        (0, i.jsx)(a.E, {
+                        null != I && (0, l.jsx)("div", { "aria-hidden": !0, className: d.nr, children: I }),
+                        (0, l.jsx)(a.E, {
                             tag: "span",
                             variant: "body-sm/semibold",
                             color: "none",
@@ -100,9 +100,9 @@ let m = "data-expression-section-heading",
                             className: d.Gp,
                             children: t,
                         }),
-                        null != h ? (0, i.jsx)("div", { className: d.b4, children: h }) : null,
+                        null != g ? (0, l.jsx)("div", { className: d.b4, children: g }) : null,
                         null != A
-                            ? (0, i.jsx)(c.ChevronSmallDownIcon, {
+                            ? (0, l.jsx)(c.ChevronSmallDownIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   className: r()(d.Cj, { [d.Tu]: A }),
@@ -114,7 +114,7 @@ let m = "data-expression-section-heading",
                         f,
                     ],
                 }),
-                g,
+                h,
             ],
         });
     });

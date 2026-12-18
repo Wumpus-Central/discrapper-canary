@@ -1,13 +1,13 @@
-var i = n(477900),
-    l = n(582128),
-    r = n(775602),
-    a = n(818348);
-let s = l.createContext(null),
+var l = n(477900),
+    i = n(582128),
+    a = n(775602),
+    r = n(818348);
+let s = i.createContext(null),
     o = {
-        registerManageWidgetButtonRef: () => a.tE,
-        manageFocusOnReorder: a.tE,
+        registerManageWidgetButtonRef: () => r.tE,
+        manageFocusOnReorder: r.tE,
         getManageButtonForWidget: () => null,
-        focusAddedWidget: a.tE,
+        focusAddedWidget: r.tE,
     };
 n.d(
     t,
@@ -15,43 +15,43 @@ n.d(
     {
         D: function (e) {
             let { children: t } = e,
-                n = l.useRef(new Map()),
-                a = l.useRef(new Map()),
-                o = l.useCallback(
-                    (e, t) => (i) => {
-                        null != i
-                            ? (n.current.set(e, i), a.current.set(t, i))
-                            : (n.current.delete(e), a.current.delete(t));
+                n = i.useRef(new Map()),
+                r = i.useRef(new Map()),
+                o = i.useCallback(
+                    (e, t) => (l) => {
+                        null != l
+                            ? (n.current.set(e, l), r.current.set(t, l))
+                            : (n.current.delete(e), r.current.delete(t));
                     },
                     [],
                 ),
-                d = l.useCallback((e) => {
+                d = i.useCallback((e) => {
                     requestAnimationFrame(() => {
                         let t = n.current.get(e);
                         t?.focus();
                     });
                 }, []),
-                c = l.useCallback((e) => n.current.get(e) ?? null, []),
-                u = l.useCallback((e) => {
-                    r.Ay.keyboardModeEnabled &&
+                u = i.useCallback((e) => n.current.get(e) ?? null, []),
+                c = i.useCallback((e) => {
+                    a.Ay.keyboardModeEnabled &&
                         requestAnimationFrame(() => {
-                            let t = a.current.get(e);
+                            let t = r.current.get(e);
                             null != t && document.activeElement?.contains(t) && t.focus();
                         });
                 }, []),
-                g = l.useMemo(
+                m = i.useMemo(
                     () => ({
                         registerManageWidgetButtonRef: o,
                         manageFocusOnReorder: d,
-                        getManageButtonForWidget: c,
-                        focusAddedWidget: u,
+                        getManageButtonForWidget: u,
+                        focusAddedWidget: c,
                     }),
-                    [o, d, c, u],
+                    [o, d, u, c],
                 );
-            return (0, i.jsx)(s.Provider, { value: g, children: t });
+            return (0, l.jsx)(s.Provider, { value: m, children: t });
         },
         r: function () {
-            return l.useContext(s) ?? o;
+            return i.useContext(s) ?? o;
         },
     },
 );

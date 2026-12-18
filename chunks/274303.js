@@ -17,7 +17,7 @@ function E(e) {
     })),
         s.removeToken(e));
 }
-function A(e, t) {
+function f(e, t) {
     let n = _.slice(),
         i = n.find((t) => {
             let { id: n } = t;
@@ -25,7 +25,7 @@ function A(e, t) {
         });
     null != i && ((i.tokenStatus = t), (_ = n));
 }
-class f extends l.Ay.PersistedStore {
+class A extends l.Ay.PersistedStore {
     static displayName = "MultiAccountStore";
     static persistKey = "MultiAccountStore";
     static migrations = [
@@ -71,7 +71,7 @@ class f extends l.Ay.PersistedStore {
         return this.getCanUseMultiAccountMobile();
     }
 }
-let h = new f(o.h, {
+let h = new A(o.h, {
     CONNECTION_OPEN: function (e) {
         let { user: t } = e;
         ((i = t.id), !r && (0, d.A)(t) && (r = !0));
@@ -111,9 +111,9 @@ let h = new f(o.h, {
         let { lastChannelId: t } = e;
         _ = _.map((e) => (e.id === i ? { ...e, lastChannelId: t } : e));
     },
-    MULTI_ACCOUNT_VALIDATE_TOKEN_REQUEST: (e) => A(e.userId, 1),
-    MULTI_ACCOUNT_VALIDATE_TOKEN_SUCCESS: (e) => A(e.userId, 2),
-    MULTI_ACCOUNT_VALIDATE_TOKEN_FAILURE: (e) => A(e.userId, 0),
+    MULTI_ACCOUNT_VALIDATE_TOKEN_REQUEST: (e) => f(e.userId, 1),
+    MULTI_ACCOUNT_VALIDATE_TOKEN_SUCCESS: (e) => f(e.userId, 2),
+    MULTI_ACCOUNT_VALIDATE_TOKEN_FAILURE: (e) => f(e.userId, 0),
     MULTI_ACCOUNT_REMOVE_ACCOUNT: (e) => E(e.userId),
     MULTI_ACCOUNT_MOVE_ACCOUNT: function (e) {
         let { from: t, to: n } = e;

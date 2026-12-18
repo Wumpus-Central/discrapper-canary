@@ -10,8 +10,8 @@ var i = n(448761),
     u = n(287809),
     _ = n(233993),
     E = n(73153),
-    A = n(661191),
-    f = n(652215);
+    f = n(661191),
+    A = n(652215);
 class h extends a.A {
     actions = { VOICE_STATE_UPDATES: this.handleVoiceStateUpdates };
     handleVoiceStateUpdates(e) {
@@ -34,9 +34,9 @@ class h extends a.A {
                             message: (function (e) {
                                 let { channelId: t, requesterUser: n, requestToSpeakTimestamp: i } = e;
                                 return {
-                                    id: A.default.fromTimestamp(Date.parse(i)),
-                                    type: f.lAJ.STAGE_RAISE_HAND,
-                                    flags: f.pr7.EPHEMERAL,
+                                    id: f.default.fromTimestamp(Date.parse(i)),
+                                    type: A.lAJ.STAGE_RAISE_HAND,
+                                    flags: A.pr7.EPHEMERAL,
                                     content: "",
                                     channel_id: t,
                                     author: n,
@@ -48,7 +48,7 @@ class h extends a.A {
                                     mention_roles: [],
                                     mention_everyone: !1,
                                     timestamp: i,
-                                    state: f.cmJ.SENT,
+                                    state: A.cmJ.SENT,
                                     tts: !1,
                                 };
                             })({ channelId: t, requesterUser: e, requestToSpeakTimestamp: h }),
@@ -58,7 +58,7 @@ class h extends a.A {
                         });
                 } else {
                     let e = o.A.getMessages(t).findNewest(
-                        (e) => e.type === i.l.STAGE_RAISE_HAND && e.hasFlag(f.pr7.EPHEMERAL) && e.author.id === n,
+                        (e) => e.type === i.l.STAGE_RAISE_HAND && e.hasFlag(A.pr7.EPHEMERAL) && e.author.id === n,
                     );
                     null != e && r.A.deleteMessage(t, e.id, !0);
                 }

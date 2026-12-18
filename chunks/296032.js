@@ -38,8 +38,8 @@ r.d(
                     (0, n.jsx)("div", {
                         className: u.o1,
                         children: r.categories.map((e, s) => {
-                            let { id: o, label: d } = e,
-                                c = (0, l.qO)(t, o);
+                            let { id: o, label: c } = e,
+                                d = (0, l.qO)(t, o);
                             return (0, n.jsxs)(
                                 "span",
                                 {
@@ -49,15 +49,15 @@ r.d(
                                         (0, n.jsx)(a.E, {
                                             variant: "body-xs/normal",
                                             color: "text-muted",
-                                            children: d,
+                                            children: c,
                                         }),
-                                        null == c
+                                        null == d
                                             ? null
                                             : (0, n.jsx)(a.E, {
                                                   variant: "body-xs/normal",
                                                   color: "text-subtle",
                                                   tabularNumbers: !0,
-                                                  children: c,
+                                                  children: d,
                                               }),
                                     ],
                                 },

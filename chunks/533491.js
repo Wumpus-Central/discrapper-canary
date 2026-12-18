@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(866665),
     _ = n(939249),
     E = n(342073),
-    A = n(27232),
-    f = n(505930),
+    f = n(27232),
+    A = n(505930),
     h = n(194261),
     I = n(782134),
     p = n(307301),
@@ -48,7 +48,7 @@ function U(e) {
             }
         }, [l, u, _, s, t]);
     r.useImperativeHandle(a, () => ({ addAnimation: E }));
-    let A = r.useCallback((e) => {
+    let f = r.useCallback((e) => {
         c((t) => {
             let n = [...t],
                 i = n.findIndex((t) => t.id === e);
@@ -60,7 +60,7 @@ function U(e) {
         : (0, i.jsx)("div", {
               className: M.z,
               style: { width: n.width, height: n.height },
-              children: d.map((e) => (0, i.jsx)(D.A, { containerDimensions: n, effect: e, onComplete: A }, e.id)),
+              children: d.map((e) => (0, i.jsx)(D.A, { containerDimensions: n, effect: e, onComplete: f }, e.id)),
           });
 }
 var w = n(253932),
@@ -139,12 +139,12 @@ function Z(e) {
         onClick: _,
         text: X.intl.formatToPlainString(u ? X.t.lQLsjc : X.t.Y5DOs4, { emojiName: t.emojiName, soundName: l }),
         children: u
-            ? (0, i.jsx)(A.StarIcon, {
+            ? (0, i.jsx)(f.StarIcon, {
                   size: "xs",
                   className: s()(q.Wo, q.gj),
                   color: c.A.unsafe_rawColors.PLATFORM_GOLD.css,
               })
-            : (0, i.jsx)(f.StarOutlineIcon, { size: "xs", color: "currentColor", className: q.Wo }),
+            : (0, i.jsx)(A.StarOutlineIcon, { size: "xs", color: "currentColor", className: q.Wo }),
     });
 }
 function ee(e) {
@@ -167,8 +167,8 @@ function et(e) {
         {
             sound: _,
             channel: E,
-            containerClassName: A,
-            className: f,
+            containerClassName: f,
+            className: A,
             focused: N,
             forceSecondaryActions: y = !1,
             interactive: L = !0,
@@ -194,8 +194,8 @@ function et(e) {
         { emojiId: ec, emojiName: eu } = _,
         e_ = (0, x.LS)(_),
         eE = (0, x._9)(_),
-        eA = (0, o.bG)([v.default], () => v.default.getCurrentUser()),
-        ef = (0, j.O)("SoundButton") && E?.guild_id != null && !(0, V.do)(eA, _),
+        ef = (0, o.bG)([v.default], () => v.default.getCurrentUser()),
+        eA = (0, j.O)("SoundButton") && E?.guild_id != null && !(0, V.do)(ef, _),
         eh = (0, Y.v)(_, E?.guild_id),
         {
             playSoundboardSound: eI,
@@ -224,7 +224,7 @@ function et(e) {
         ey = `sound-${_.soundId}`,
         eL = (0, l.rm)(ey),
         eb = null != ec || null != eu,
-        eD = !(0, V.Ir)(eA, _, E) && !ei,
+        eD = !(0, V.Ir)(ef, _, E) && !ei,
         ev = y || (b && !eD),
         eP = O.LW.useStore().bottomPosition ?? 0,
         eM = eT.current?.getBoundingClientRect().bottom ?? 0,
@@ -285,7 +285,7 @@ function et(e) {
         eY = X.intl.formatToPlainString(X.t.tuMUJ2, { emojiName: _.emojiName, soundName: eE });
     return (0, i.jsxs)("li", {
         ref: eo,
-        className: s()(q.H, A),
+        className: s()(q.H, f),
         onMouseEnter: P,
         children: [
             (0, i.jsx)(u.m, {
@@ -311,12 +311,12 @@ function et(e) {
                             [q.in]: L && N,
                             [q.ox]: es,
                         },
-                        f,
+                        A,
                     ),
                     onClick: (e) => {
                         eB?.(e);
                     },
-                    onContextMenu: b && !eD && (!e_ || ef) ? eh : void 0,
+                    onContextMenu: b && !eD && (!e_ || eA) ? eh : void 0,
                     children: [
                         (0, i.jsxs)("div", {
                             className: s()(q.KM, { [q.hn]: eb, [q.o6]: eF }),

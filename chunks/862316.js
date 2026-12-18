@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(140735),
     _ = n(9578),
     E = n(304072),
-    A = n(854442),
-    f = n(121681),
+    f = n(854442),
+    A = n(121681),
     h = n(232042),
     I = n(906754),
     p = n(332173),
@@ -127,7 +127,7 @@ let e_ = {
     },
     codeBlock: {
         react: (e, t, n) =>
-            (0, A.Dm)(
+            (0, f.Dm)(
                 e.content,
                 (0, i.jsx)(
                     "pre",
@@ -344,7 +344,7 @@ function eE(e) {
                 return {
                     react(e, a, s) {
                         let { key: l, guildId: o, channelId: d, messageId: c } = s,
-                            u = f.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
+                            u = A.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
                         if (null != u) {
                             let t = u.require_colons;
                             e = { ...e, name: t ? `:${u.name}:` : u.name };

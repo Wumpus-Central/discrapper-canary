@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(566345),
     _ = n(978495),
     E = n(534514),
-    A = n(911608),
-    f = n(331322),
+    f = n(911608),
+    A = n(331322),
     h = n(834730),
     I = n(22856),
     p = n(592551);
@@ -121,7 +121,7 @@ function N(e) {
             children: l,
         });
     "end" === a &&
-        (v = (0, i.jsxs)(f.B, {
+        (v = (0, i.jsxs)(A.B, {
             direction: "horizontal",
             gap: 8,
             align: "center",
@@ -130,7 +130,7 @@ function N(e) {
     let P = null != n ? D : v,
         M = (0, i.jsx)("header", {
             className: s()(p.section, p.header, { [p.headerCentered]: h }),
-            children: (0, i.jsxs)(f.B, {
+            children: (0, i.jsxs)(A.B, {
                 gap: 8,
                 children: [
                     (0, i.jsx)("div", {
@@ -145,7 +145,7 @@ function N(e) {
                                     null != R &&
                                         (0, i.jsx)("div", {
                                             className: p.headerStepIndicator,
-                                            children: (0, i.jsx)(A.z, { ...R }),
+                                            children: (0, i.jsx)(f.z, { ...R }),
                                         }),
                                     P,
                                 ],

@@ -10,8 +10,8 @@ var i = n(991690),
     u = n(85982),
     _ = n(587895),
     E = n(378570),
-    A = n(843002),
-    f = n(734057),
+    f = n(843002),
+    A = n(734057),
     h = n(977997),
     I = n(292702),
     p = n(173912),
@@ -46,7 +46,7 @@ async function O(e) {
                       let i = h.A.getVoiceStateForSession(t, n) ?? h.A.getVoiceStateForUser(t),
                           r = i?.channelId;
                       if (null == r) return null;
-                      let a = f.A.getChannel(r) ?? (await s.A.openChannel(r));
+                      let a = A.A.getChannel(r) ?? (await s.A.openChannel(r));
                       return a?.type === S.rbe.GUILD_VOICE && a.application_id === e ? a.id : null;
                   })(D, n, v?.session_id ?? R)
                 : null;
@@ -71,7 +71,7 @@ async function O(e) {
         }
     let { frameId: F, launched: B } =
         null != G
-            ? { frameId: (0, T.VA)(D, (0, A.e)(G)), launched: Promise.resolve() }
+            ? { frameId: (0, T.VA)(D, (0, f.e)(G)), launched: Promise.resolve() }
             : (0, p.A)({
                   applicationId: D,
                   channel: w,

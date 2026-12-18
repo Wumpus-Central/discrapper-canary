@@ -1,5 +1,5 @@
-var l = n(73153),
-    i = n(574332),
+var i = n(73153),
+    l = n(574332),
     r = n(21599),
     a = n(976860),
     s = n(46653),
@@ -15,7 +15,7 @@ async function p(e, t) {
         p = (0, r.LO)(n?.targetMessageId),
         g = (0, r.LO)(n?.guildScheduledEventId),
         h = (0, r.WU)({ baseCode: e, targetChannelId: m, targetMessageId: p, guildScheduledEventId: g }),
-        { invite: A } = await i.Ay.resolveInvite(h, t);
+        { invite: A } = await l.Ay.resolveInvite(h, t);
     if (null == A) throw new d.A({ errorCode: f.Lw6.INVALID_INVITE }, `Invalid invite id: ${e}`);
     return (
         n?.installationId != null &&
@@ -24,7 +24,7 @@ async function p(e, t) {
                 location: "openInviteFromRPC",
             }),
         s.default.isAuthenticated()
-            ? l.h.dispatch({
+            ? i.h.dispatch({
                   type: "INVITE_MODAL_OPEN",
                   invite: A,
                   code: h,
@@ -32,7 +32,7 @@ async function p(e, t) {
                   received_installation_id: null != n.installationId ? String(n.installationId) : void 0,
               })
             : (n?.installationId != null &&
-                  i.Ay.setReceivedInstallationIdForInviteCode(A.code, String(n.installationId)),
+                  l.Ay.setReceivedInstallationIdForInviteCode(A.code, String(n.installationId)),
               (0, a.bG)(f.BVt.INVITE(h))),
         u.isPlatformEmbedded && c.Ay.focus(),
         { invite: A, code: e }
@@ -43,8 +43,8 @@ let g = {
         scope: m.hj,
         async handler(e) {
             let { args: t } = e,
-                { code: n, ...l } = t;
-            await p(n, "RPC OPEN_INVITE Handler", l);
+                { code: n, ...i } = t;
+            await p(n, "RPC OPEN_INVITE Handler", i);
         },
     },
 };

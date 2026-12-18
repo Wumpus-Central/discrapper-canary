@@ -9,7 +9,7 @@ var i = n(477900),
     u = n(22856),
     _ = n(150591),
     E = n(815390),
-    A = n(592551);
+    f = n(592551);
 n.d(
     t,
     {},
@@ -19,7 +19,7 @@ n.d(
                     transitionState: t,
                     animationVariant: n = "default",
                     size: a = "md",
-                    paddingSize: f = "sm",
+                    paddingSize: A = "sm",
                     fullScreenOnMobile: h = !0,
                     returnRef: I,
                     role: p = "dialog",
@@ -44,18 +44,18 @@ n.d(
                     children: (0, i.jsx)(d.F, {
                         forceLevel: 1,
                         children: (0, i.jsxs)("div", {
-                            className: s()(A.outerContainer, { [A.fullScreenOnMobile]: h }),
+                            className: s()(f.outerContainer, { [f.fullScreenOnMobile]: h }),
                             children: [
                                 N,
                                 (0, i.jsx)(l.animated.div, {
                                     "data-mana-component": "modal",
-                                    className: s()(A.container, A[`size-${a}`], A[`padding-size-${f}`], {
-                                        [A.maxHeightViewport]: "viewport" === T,
-                                        [A.exiting]: t === E.i.EXITING || t === E.i.EXITED,
+                                    className: s()(f.container, f[`size-${a}`], f[`padding-size-${A}`], {
+                                        [f.maxHeightViewport]: "viewport" === T,
+                                        [f.exiting]: t === E.i.EXITING || t === E.i.EXITED,
                                     }),
                                     style: y,
                                     children: (0, i.jsx)(c.Ar, {
-                                        className: A.scroller,
+                                        className: f.scroller,
                                         style: E.p,
                                         scrollbarGutter: !1,
                                         dir: null,

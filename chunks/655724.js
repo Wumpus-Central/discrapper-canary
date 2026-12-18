@@ -12,12 +12,12 @@ n.d(
         B: function (e) {
             let { userId: t, channel: n, onAction: c, variant: u = "primary" } = e,
                 _ = (0, s.u)(t, n),
-                [E, A] = (0, l.A)(t, n.id);
+                [E, f] = (0, l.A)(t, n.id);
             return null == _
                 ? null
                 : (0, i.jsx)(r.m, {
                       position: "top",
-                      text: A,
+                      text: f,
                       shouldShow: E,
                       asContainer: !0,
                       children: (0, i.jsx)(a.$, {

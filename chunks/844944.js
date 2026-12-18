@@ -10,19 +10,19 @@ var i = n(536637),
     u = n(513461),
     _ = n(212455);
 let E = new Map(),
-    A = {};
-function f(e, t) {
-    ((A[e] = t), E.set(e, r()()));
+    f = {};
+function A(e, t) {
+    ((f[e] = t), E.set(e, r()()));
 }
 function h(e, t, n) {
     if (t !== n && null != t) {
         if (t === u.B5.SUBMITTED) {
-            let t = A[e];
-            f(e, t + 1);
+            let t = f[e];
+            A(e, t + 1);
         }
         if (n === u.B5.SUBMITTED) {
-            let t = A[e];
-            f(e, Math.max(0, t - 1));
+            let t = f[e];
+            A(e, Math.max(0, t - 1));
         }
     }
 }
@@ -72,7 +72,7 @@ class M extends a.Ay.Store {
         return (0, c.mf)(t) ? C.values(n) : (0, c.ar)(t) ? N.values(n) : S.values(n);
     }
     getSubmittedGuildJoinRequestTotal(e) {
-        return A[e];
+        return f[e];
     }
     isFetching(e, t) {
         return p.has(g(e, t));
@@ -110,7 +110,7 @@ let U = new M(l.h, {
     GUILD_JOIN_REQUESTS_FETCH_SUCCESS: function (e) {
         let { status: t, requests: n, total: i, guildId: r } = e;
         (p.delete(g(r, t)),
-            t === u.B5.SUBMITTED && f(r, i),
+            t === u.B5.SUBMITTED && A(r, i),
             n.forEach((e) => {
                 R(e);
             }));

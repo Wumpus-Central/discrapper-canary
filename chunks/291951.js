@@ -28,10 +28,10 @@ function E(e) {
     let r = Date.now() - i;
     return null != i && r >= ((a.A.getMemberCount(e) ?? 0) >= 75e3 ? 5e3 : 2e3);
 }
-function A(e) {
+function f(e) {
     ((o[e] = new Set()), (d[e] = null));
 }
-class f extends r.A {
+class A extends r.A {
     actions = {
         INITIALIZE_MEMBER_SAFETY_STORE: () => this.handleInitialize(),
         GUILD_MEMBER_ADD: (e) => this.handleGuildMemberUpdate(e.guildId, e.user.id),
@@ -56,12 +56,12 @@ class f extends r.A {
     }
     handleGuildDelete(e) {
         let t = e.guild.id;
-        l.A.isInitialized(t) && A(t);
+        l.A.isInitialized(t) && f(t);
     }
     handleGuildMemberSearchSuccess(e) {
         let { guildId: t } = e;
-        l.A.isInitialized(t) && A(t);
+        l.A.isInitialized(t) && f(t);
     }
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

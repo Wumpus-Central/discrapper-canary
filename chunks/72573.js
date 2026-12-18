@@ -9,14 +9,14 @@ var i = n(158390),
 let u = new a.A("HexagonCampaignExpiredPerkRestoreManager"),
     _ = l.A.Millis.DAY,
     E = l.A.Millis.HOUR,
-    A = 5 * l.A.Millis.MINUTE,
-    f = l.A.Millis.HOUR;
+    f = 5 * l.A.Millis.MINUTE,
+    A = l.A.Millis.HOUR;
 class h extends r.A {
     checkTimeout = null;
     checkAt = null;
     isRestoring = !1;
     isRetryScheduled = !1;
-    retryBackoff = new i.A(A, f);
+    retryBackoff = new i.A(f, A);
     actions = {
         POST_CONNECTION_OPEN: () => this.handleRestoreTrigger(),
         CURRENT_USER_UPDATE: () => this.handleRestoreTrigger(),

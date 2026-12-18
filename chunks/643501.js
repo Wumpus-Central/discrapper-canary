@@ -9,7 +9,7 @@ let l = null,
     u = {},
     _ = new Set(),
     E = Object.freeze({});
-class A extends i.Ay.DeviceSettingsStore {
+class f extends i.Ay.DeviceSettingsStore {
     static displayName = "GameConsoleStore";
     static persistKey = "GameConsoleStore";
     initialize(e) {
@@ -40,7 +40,7 @@ class A extends i.Ay.DeviceSettingsStore {
         return o;
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     REMOTE_SESSION_CONNECT: function (e) {
         let { sessionId: t } = e;
         ((l = t), (o = null));
@@ -73,4 +73,4 @@ let f = new A(r.h, {
         u[t] = n;
     },
 });
-n.d(t, {}, { default: f });
+n.d(t, {}, { default: A });

@@ -57,7 +57,7 @@ n.d(
             let { validateOn: t, error: n, value: i, minLength: a, maxLength: s, min: l, max: o, defaultDirty: d } = e,
                 { i18n: u } = r.useContext(c.VO),
                 [_, E] = r.useState(d),
-                A = r.useMemo(() => {
+                f = r.useMemo(() => {
                     if ("change" !== t) return null;
                     {
                         if (null === n || "" === n) return null;
@@ -73,8 +73,8 @@ n.d(
                         return null;
                     }
                 }, [t, n, _, a, i, s, l, o, u]),
-                f = (null != n && "" !== n) || null != A;
-            return { errorMessage: A, hasError: f, setShouldValidate: E };
+                A = (null != n && "" !== n) || null != f;
+            return { errorMessage: f, hasError: A, setShouldValidate: E };
         },
     },
 );

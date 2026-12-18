@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(559106),
     _ = n(452027),
     E = n(15626),
-    A = n(941030),
-    f = n(992251),
+    f = n(941030),
+    A = n(992251),
     h = n(116711),
     I = n(431527),
     p = n(95477),
@@ -61,8 +61,8 @@ function D(e) {
             selectionMode: u,
             disabled: _,
             readOnly: E,
-            closeOnSelect: A,
-            formatOption: f,
+            closeOnSelect: f,
+            formatOption: A,
             onSelectionChange: h,
             value: I,
             customMatchSorter: p,
@@ -80,7 +80,7 @@ function D(e) {
             groups: w,
             loading: G,
             onQueryChange: x,
-        } = (0, O.K)({ active: s ?? !0, options: d, renderOption: f }),
+        } = (0, O.K)({ active: s ?? !0, options: d, renderOption: A }),
         k = r.useCallback((e, t) => {
             (M(e), v(t ?? e));
         }, []);
@@ -141,10 +141,10 @@ function D(e) {
                             return -1 !== n ? n : null;
                         }),
                     "multiple" !== u || n || k("", ""),
-                    A && s && o?.(!1),
+                    f && s && o?.(!1),
                     L(!1));
             },
-            [W, u, n, h, A, s, o, g, k, D, B, U],
+            [W, u, n, h, f, s, o, g, k, D, B, U],
         ),
         K = j.length > 0;
     return (0, i.jsx)(N.Provider, {
@@ -196,8 +196,8 @@ function P(e) {
             name: d,
             form: c,
             showChevronButton: _ = !1,
-            selectOnBlur: A = !1,
-            onQueryChange: f,
+            selectOnBlur: f = !1,
+            onQueryChange: A,
             onFocus: T,
             onBlur: N,
             onKeyDown: O,
@@ -252,20 +252,20 @@ function P(e) {
             },
             [T, el, er],
         ),
-        eA = r.useCallback(() => {
+        ef = r.useCallback(() => {
             z || ee?.(!0);
         }, [ee, z]),
-        ef = r.useCallback(
+        eA = r.useCallback(
             (e) => {
                 if (e.relatedTarget?.closest(`[data-list-id="${Y}"]`) == null) {
-                    if (A && "single" === F && Z && "" !== er && null != x) {
+                    if (f && "single" === F && Z && "" !== er && null != x) {
                         let e = ei[x];
                         null != e && !0 !== e.disabled && Q([e]);
                     }
                     (el(!1), ee?.(!1), N?.(e));
                 }
             },
-            [N, ee, Y, el, A, F, Z, er, x, ei, Q],
+            [N, ee, Y, el, f, F, Z, er, x, ei, Q],
         );
     r.useEffect(() => {
         eo &&
@@ -356,9 +356,9 @@ function P(e) {
         ),
         eg = r.useCallback(
             (e) => {
-                (el(!0), ea(e.target.value), ee?.(!0), f?.(e), k(null));
+                (el(!0), ea(e.target.value), ee?.(!0), A?.(e), k(null));
             },
-            [f, el, ea, ee, k],
+            [A, el, ea, ee, k],
         ),
         eT = r.useMemo(() => {
             if (0 === en.length) return null;
@@ -441,9 +441,9 @@ function P(e) {
                                     value: er ?? "",
                                     onChange: eg,
                                     onFocus: eE,
-                                    onBlur: ef,
+                                    onBlur: eA,
                                     onKeyDown: em,
-                                    onClick: eA,
+                                    onClick: ef,
                                 }),
                             }),
                         ],
@@ -489,7 +489,7 @@ function M(e) {
             },
             [T, C, N],
         );
-    return (0, i.jsx)(A.q, {
+    return (0, i.jsx)(f.q, {
         id: _,
         required: E,
         disabled: I,
@@ -504,7 +504,7 @@ function M(e) {
         renderEmptyState:
             n ??
             (() =>
-                (0, i.jsx)(f.o, {
+                (0, i.jsx)(A.o, {
                     message: null == m || "" === m ? O.LISTBOX_EMPTY_STATE : O.LISTBOX_EMPTY_STATE_WITH_QUERY(m),
                 })),
         maxVisibleItems: a,

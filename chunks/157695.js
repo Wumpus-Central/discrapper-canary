@@ -4,12 +4,12 @@ var d = n(158390),
     u = n(252313),
     _ = n(855986),
     E = n(73153),
-    A = n(247512),
-    f = n(927813),
+    f = n(247512),
+    A = n(927813),
     h = n(107195);
 let I = [],
-    p = 30 * f.A.Millis.SECOND,
-    m = 10 * f.A.Millis.MINUTE,
+    p = 30 * A.A.Millis.SECOND,
+    m = 10 * A.A.Millis.MINUTE,
     g = null,
     T = !1,
     S = new Set();
@@ -103,8 +103,8 @@ let b = new L(E.h, {
             placement: u,
             adDecisionData: _,
             adContext: E,
-            responseTtlSeconds: A,
-            metadataSealed: f,
+            responseTtlSeconds: f,
+            metadataSealed: A,
             trafficMetadataSealed: I,
             provenanceMetadataSealed: p,
             fetchedAt: m,
@@ -116,10 +116,10 @@ let b = new L(E.h, {
                 ? s.set(u, {
                       decisionId: _.decision_id,
                       adContentId: c ?? void 0,
-                      metadataSealed: f,
+                      metadataSealed: A,
                       trafficMetadataSealed: I,
                       fetchedAt: m,
-                      ttlMillis: (0, h.Ce)(A),
+                      ttlMillis: (0, h.Ce)(f),
                   })
                 : s.delete(u),
             l.get(u)?.succeed(),
@@ -127,10 +127,10 @@ let b = new L(E.h, {
         let g = {
             creative: i ?? null,
             fetchedAt: m,
-            ttlMillis: (0, h.Ce)(A),
+            ttlMillis: (0, h.Ce)(f),
             adDecisionData: _,
             adContext: E,
-            metadataSealed: f,
+            metadataSealed: A,
             trafficMetadataSealed: I,
             provenanceMetadataSealed: p,
         };
@@ -203,7 +203,7 @@ let b = new L(E.h, {
         let { user_status: t } = e;
         return y(
             (e) => e.id === t.quest_id,
-            () => (0, A.tp)(t),
+            () => (0, f.tp)(t),
         );
     },
 });

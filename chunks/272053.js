@@ -91,11 +91,11 @@ let o = new (class {
             u = n.node.type === r.Z6.PANEL ? c.get(o) : void 0,
             _ = u?.categoryKey ?? this.getNextCategoryKey({ targetEntry: n }),
             E = null != d ? this.accessibleDirectory.entry(d) : void 0,
-            A = E?.parentSidebarItemKey === n.parentSidebarItemKey,
-            f = n.parentPanelKey === d,
+            f = E?.parentSidebarItemKey === n.parentSidebarItemKey,
+            A = n.parentPanelKey === d,
             h = async () => {
                 (t.onTransitionStart?.(),
-                    A
+                    f
                         ? this.maybeCreatePanelSnapshot({ currentPanelKey: d, nextPanelKey: o })
                         : this.deleteAllPanelSnapshots(),
                     n.node.type === r.Z6.PANEL && l.A.enableSidebarCategoryAutoSelect(),
@@ -109,7 +109,7 @@ let o = new (class {
                                 : a.A.getField("showNavigationMobile"),
                     }),
                     null != n.parentSidebarItemKey && s.A.notifyNavigated(n.parentSidebarItemKey));
-                let c = null != t.animatePanelScroll ? t.animatePanelScroll : f,
+                let c = null != t.animatePanelScroll ? t.animatePanelScroll : A,
                     E = null != t.animateSidebarScroll && t.animateSidebarScroll;
                 null != u
                     ? (await this.scrollToOffset({ scrollOffset: u.scrollOffset }), this.deletePanelSnapshot(o))
@@ -125,12 +125,12 @@ let o = new (class {
                 (null != h
                     ? h.focus({ preventScroll: !0 })
                     : document.querySelector("[data-nav-anchor-key]")?.focus({ preventScroll: !0 }),
-                    f || this.onViewChange?.(o),
+                    A || this.onViewChange?.(o),
                     (!c || i.Ay.useReducedMotion) &&
                         n.node.type !== r.Z6.CATEGORY &&
                         a.A.setState({ requestFlashKey: e }));
             };
-        f ? h() : this.navigateWithValidation?.(e, h);
+        A ? h() : this.navigateWithValidation?.(e, h);
     }
     async scrollToOffset(e) {
         let { scrollOffset: t } = e;

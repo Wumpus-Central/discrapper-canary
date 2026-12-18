@@ -69,10 +69,10 @@ function _(e, t) {
             );
         })(a),
         { data: l, error: d, isLoading: _ } = u(s, r),
-        [E, A] = i.useState(null),
-        f = null != l && null != s ? { query: s, results: l } : null;
-    null == a ? null != E && A(null) : null != f && f.results !== E?.results && A(f);
-    let h = null != a ? (f ?? E) : null,
+        [E, f] = i.useState(null),
+        A = null != l && null != s ? { query: s, results: l } : null;
+    null == a ? null != E && f(null) : null != A && A.results !== E?.results && f(A);
+    let h = null != a ? (A ?? E) : null,
         I = h?.query ?? null,
         p = h?.results ?? null,
         [m] = i.useState(() => new c.vn(n, r));

@@ -9,10 +9,10 @@ var i = n(620632),
     u = n(835002);
 let _ = o.A.Millis.MINUTE,
     E = !1,
-    A = null,
-    f = 0;
+    f = null,
+    A = 0;
 function h() {
-    A = null;
+    f = null;
 }
 function I() {
     (h(), r.h.dispatch({ type: "AGE_VERIFICATION_METHODS_V2_INVALIDATE" }));
@@ -25,10 +25,10 @@ n.d(
             if (!E) {
                 E = !0;
                 try {
-                    let e = A;
+                    let e = f;
                     if (
-                        ((null == e || Date.now() - f >= _) &&
-                            ((A = e =
+                        ((null == e || Date.now() - A >= _) &&
+                            ((f = e =
                                 await ((0, s.qn)()
                                     ? (async function () {
                                           let e = l.default.getSuspendedUserToken();
@@ -50,7 +50,7 @@ n.d(
                                               })
                                           ).body;
                                       })())),
-                            (f = Date.now())),
+                            (A = Date.now())),
                         "submitted" === e.status)
                     )
                         return void d.A.showManualReviewPendingModal();

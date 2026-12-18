@@ -10,8 +10,8 @@ var i = n(607399),
     u = n(121401),
     _ = n(587895),
     E = n(909338),
-    A = n(725606),
-    f = n(167189),
+    f = n(725606),
+    A = n(167189),
     h = n(780788);
 n(499466);
 var I = n(729160),
@@ -55,7 +55,7 @@ function K(e) {
             channelId: $,
         } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Y,
         z = (0, h.br)(e);
-    if (null != z && (z.type === f.I.INVITE || z.type === f.I.EMBEDDED_ACTIVITY_INVITE))
+    if (null != z && (z.type === A.I.INVITE || z.type === A.I.EMBEDDED_ACTIVITY_INVITE))
         return (e) => (
             e?.preventDefault(),
             !(async function (e, t) {
@@ -85,15 +85,15 @@ function K(e) {
         );
     if (
         null != z &&
-        (z.type === f.I.APP_DIRECTORY_PROFILE ||
-            z.type === f.I.APP_DIRECTORY_STOREFRONT ||
-            z.type === f.I.APP_DIRECTORY_STOREFRONT_SKU)
+        (z.type === A.I.APP_DIRECTORY_PROFILE ||
+            z.type === A.I.APP_DIRECTORY_STOREFRONT ||
+            z.type === A.I.APP_DIRECTORY_STOREFRONT_SKU)
     )
         return (t) => {
             t?.preventDefault();
             let { code: r } = z,
                 { applicationId: a, skuId: s } =
-                    z.type === f.I.APP_DIRECTORY_PROFILE || z.type === f.I.APP_DIRECTORY_STOREFRONT
+                    z.type === A.I.APP_DIRECTORY_PROFILE || z.type === A.I.APP_DIRECTORY_STOREFRONT
                         ? { applicationId: r, skuId: void 0 }
                         : ((0, u.u)(r) ?? { applicationId: void 0, skuId: void 0 }),
                 l = k.A.getGuildId() ?? void 0;
@@ -115,21 +115,21 @@ function K(e) {
                               t({
                                   tab: i.APPS,
                                   applicationId: a,
-                                  section: (0, T.A)(r, z.type === f.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
+                                  section: (0, T.A)(r, z.type === A.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
                                   skuId: s,
                               });
                           })),
                 !0
             );
         };
-    if (null != z && z.type === f.I.ACTIVITY_BOOKMARK)
+    if (null != z && z.type === A.I.ACTIVITY_BOOKMARK)
         return (e) => {
             e?.preventDefault();
             let { code: t, url: n } = z,
                 i = _.A.getApplication(t),
                 r = new URL(n),
                 l = r.searchParams.get("referrer_id") ?? void 0,
-                { currentChannelId: o, isCurrentlyInInstance: c, canLaunchInChannel: u } = (0, A.t)(t);
+                { currentChannelId: o, isCurrentlyInInstance: c, canLaunchInChannel: u } = (0, f.t)(t);
             return (
                 !c &&
                 (!!u || i?.bot != null || !!(0, p.U4)(i)) &&
@@ -150,7 +150,7 @@ function K(e) {
                 !0)
             );
         };
-    if (null != z && z.type === f.I.GUILD_PRODUCT)
+    if (null != z && z.type === A.I.GUILD_PRODUCT)
         return (e) => {
             e?.preventDefault();
             let [t, i] = z.code.split("-");
@@ -164,7 +164,7 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT)
+    if (null != z && z.type === A.I.SOCIAL_LAYER_STOREFRONT)
         return (e) => {
             let t = (0, b.rg)(z.code);
             if (null == t) return !1;
@@ -194,7 +194,7 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.SOCIAL_LAYER_STOREFRONT_APP)
+    if (null != z && z.type === A.I.SOCIAL_LAYER_STOREFRONT_APP)
         return (e) => {
             let t = (0, b.rg)(z.code);
             if (null == t) return !1;
@@ -226,7 +226,7 @@ function K(e) {
                     !0
                 );
         };
-    if (null != z && z.type === f.I.QUESTS_EMBED && (0, O.s)())
+    if (null != z && z.type === A.I.QUESTS_EMBED && (0, O.s)())
         return (e) => {
             e?.preventDefault();
             let { search: t } = V.A.toURLSafe(z.url) ?? {};
@@ -236,7 +236,7 @@ function K(e) {
             }
             return ((0, R.m)({ fromContent: r.u.QUEST_SHARE_LINK, questId: z.code }), !0);
         };
-    if (null != z && z.type === f.I.GAME_PROFILE)
+    if (null != z && z.type === A.I.GAME_PROFILE)
         return (e) => {
             e?.preventDefault();
             let { GameProfileSources: t } = n(409626),
@@ -257,7 +257,7 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === f.I.CONJURE_PROJECT) {
+    if (null != z && z.type === A.I.CONJURE_PROJECT) {
         let { default: e, canConjureProjectAboutOpen: t } = n(436030),
             i = (0, I.iW)(z.url);
         if (t(z.code, i)) return (t) => !!e(t?.currentTarget, z.code, i, $) && (t?.preventDefault(), !0);
@@ -322,7 +322,7 @@ function K(e) {
             return (e) => (
                 e?.preventDefault(),
                 null != z &&
-                    z.type === f.I.APP_OAUTH2_LINK &&
+                    z.type === A.I.APP_OAUTH2_LINK &&
                     c.Ay.trackWithMetadata(j.HAw.APP_OAUTH2_LINK_EMBED_URL_CLICKED, { application_id: r.clientId }),
                 i(r),
                 !0

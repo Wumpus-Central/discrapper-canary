@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(392054),
     _ = n(332173),
     E = n(406704),
-    A = n(253932),
-    f = n(734057),
+    f = n(253932),
+    A = n(734057),
     h = n(31717),
     I = n(576705),
     p = n(309010),
@@ -34,7 +34,7 @@ function N(e, t, n, i, r) {
             : a());
     function a() {
         if (null == e) return;
-        let a = f.A.getChannel(e);
+        let a = A.A.getChannel(e);
         if (null == a) return;
         let { command: s, application: l } = c.EW({ channel: a, type: "channel" }, n, r);
         if (null != s && s.untranslatedName === t) {
@@ -56,14 +56,14 @@ function N(e, t, n, i, r) {
 }
 function C(e) {
     let { node: t, stateKey: n, children: s } = e,
-        l = (0, a.bG)([f.A, p.Ay], () => f.A.getChannel(t.channelId ?? p.Ay.getChannelId()), [t.channelId]),
+        l = (0, a.bG)([A.A, p.Ay], () => A.A.getChannel(t.channelId ?? p.Ay.getChannelId()), [t.channelId]),
         { hasSendMessagePerm: o, hasUseAppCommandsPerm: d } = (0, a.cf)([I.A], () => ({
             hasSendMessagePerm: I.A.can(g.xBc.SEND_MESSAGES, l),
             hasUseAppCommandsPerm: I.A.can(g.xBc.USE_APPLICATION_COMMANDS, l),
         })),
         h = void 0 !== l ? { type: "channel", channel: l } : { type: "contextless" },
         { command: m } = c.D3(h, t.commandKey ?? ""),
-        S = A.D_.useSetting(),
+        S = f.D_.useSetting(),
         C = r.useMemo(() => {
             if (null == m || null == l || m.untranslatedName !== t.commandName || S) return !1;
             let e = l.isPrivate();

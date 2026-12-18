@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(473529),
     _ = n(698441),
     E = n(164956),
-    A = n(855986),
-    f = n(73153);
+    f = n(855986),
+    A = n(73153);
 let h = {
         enable_recently_active: "Enable recently active channels",
         theme_setting_in_account_sheet: "Show theme settings in the Account action sheet",
@@ -24,7 +24,7 @@ let h = {
         show_header_debug_info: "Show header component debug overlays",
     },
     I = {};
-class p extends A.Ay.DeviceSettingsStore {
+class p extends f.Ay.DeviceSettingsStore {
     static displayName = "DevToolsDesignTogglesStore";
     static persistKey = "DevToolsDesignTogglesStore";
     getUserAgnosticState() {
@@ -52,7 +52,7 @@ class p extends A.Ay.DeviceSettingsStore {
         });
     }
 }
-let m = new p(f.h, {
+let m = new p(A.h, {
     DEV_TOOLS_DESIGN_TOGGLE_SET: function (e) {
         I[e.toggle] = e.value;
     },
@@ -82,7 +82,7 @@ function R() {
           ? (N[n].add(e), !0)
           : void 0;
 }
-class y extends A.Ay.PersistedStore {
+class y extends f.Ay.PersistedStore {
     static displayName = "FavoritesSuggestionStore";
     static persistKey = "FavoritesSuggestionStore";
     initialize(e) {
@@ -99,14 +99,14 @@ class y extends A.Ay.PersistedStore {
         return { suggestedChannels: {}, dismissedSuggestions: {}, channelOpensByChannelId: {} };
     }
 }
-let L = new y(f.h, {
+let L = new y(A.h, {
         DISMISS_FAVORITE_SUGGESTION: function (e) {
             let { guildId: t, channelId: n } = e;
             return (null == C[t] && (C[t] = new Set()), C[t].add(n), N[t].delete(n), !0);
         },
     }),
     b = new Set();
-class D extends A.Ay.PersistedStore {
+class D extends f.Ay.PersistedStore {
     static displayName = "RecentlyActiveCollapseStore";
     static persistKey = "RecentlyActiveCollapseStore";
     initialize(e) {
@@ -119,7 +119,7 @@ class D extends A.Ay.PersistedStore {
         return { guilds: b };
     }
 }
-let v = new D(f.h, {
+let v = new D(A.h, {
     SET_RECENTLY_ACTIVE_COLLAPSED: function (e) {
         let { guildId: t, collapsed: n } = e;
         n ? b.add(t) : b.delete(t);
@@ -281,7 +281,7 @@ class ei {
         let c = [],
             _ = [],
             E = [],
-            A = this.initializationData;
+            f = this.initializationData;
         for (let e in i) {
             let t = i[e];
             if (t.type !== Q.rbe.GUILD_CATEGORY && t.type !== Q.rbe.GUILD_SPACE) {
@@ -289,20 +289,20 @@ class ei {
                     null == a || a.features.has(Q.GuildFeatures.HUB) || E.push(t);
                     continue;
                 }
-                (eN(this, t, A)
+                (eN(this, t, f)
                     ? c.push(t)
                     : (t.type === Q.rbe.GUILD_VOICE || t.type === Q.rbe.GUILD_STAGE_VOICE) &&
                       (null != t.parent_id && null != l[t.parent_id] && _.push(l[t.parent_id]), _.push(t)),
                     null != t.parent_id && t.parent_id in d ? d[t.parent_id].push(t) : o.push(t));
             }
         }
-        for (let e in ((this.categories = {}), d)) this.categories[e] = new es(this, l[e], d[e], A);
+        for (let e in ((this.categories = {}), d)) this.categories[e] = new es(this, l[e], d[e], f);
         ((this.recentsSectionNumber = 3),
             (this.favoritesSectionNumber = 2),
-            (this.noParentCategory = new ea(this, o, A)),
-            (this.favoritesCategory = new el(this, A)),
-            (this.recentsCategory = m.get("enable_recently_active") ? new eo(this, i, A) : new ed(this, c, A)),
-            (this.voiceChannelsCategory = new ec(this, _, l, A)),
+            (this.noParentCategory = new ea(this, o, f)),
+            (this.favoritesCategory = new el(this, f)),
+            (this.recentsCategory = m.get("enable_recently_active") ? new eo(this, i, f) : new ed(this, c, f)),
+            (this.voiceChannelsCategory = new ec(this, _, l, f)),
             (this.guildActionSection = new e_(t, E.length > 0)),
             (this.channelNoticeSection = new eu(n)),
             r()(!("null" in this.categories), "somehow a null got into categories"),
@@ -605,7 +605,7 @@ class ea extends er {
     constructor(e, t, n) {
         (super(e),
             (this.channels = s()(t)
-                .map((e) => new eA(this, e, n))
+                .map((e) => new ef(this, e, n))
                 .keyBy((e) => e.id)
                 .value()));
     }
@@ -621,7 +621,7 @@ class es extends er {
         (this.isMuted = e.mutedChannelIds.has(t.id)),
         (this.channels = {}),
         n))
-            this.channels[r.id] = new eA(this, r, i);
+            this.channels[r.id] = new ef(this, r, i);
     }
     shouldShowEmptyCategory() {
         return !!(
@@ -639,14 +639,14 @@ class el extends er {
             (this.channels = s()(S.Ay.getGuildFavorites(e.id) ?? [])
                 .map((e) => g.A.getChannel(e))
                 .filter(K.Vq)
-                .map((e) => new ef(this, e, t))
+                .map((e) => new eA(this, e, t))
                 .keyBy((e) => e.id)
                 .value()));
         let n = L.getSuggestedChannelId(e.id),
             i = g.A.getChannel(n);
         null != i &&
             null != n &&
-            (this.channels[n] = new ef(this, i, {
+            (this.channels[n] = new eA(this, i, {
                 ...t,
                 activeJoinedRelevantThreads: {},
                 activeJoinedUnreadThreads: {},
@@ -947,7 +947,7 @@ class eE {
         return em(this.record, this.isCollapsed || this.category.isCollapsed, this.category.guild.optInEnabled);
     }
 }
-class eA extends eE {
+class ef extends eE {
     computeState(e) {
         let {
             selectedChannel: t,
@@ -987,7 +987,7 @@ class eA extends eE {
             : { renderLevel: 2, threadIds: _ };
     }
 }
-class ef extends eE {
+class eA extends eE {
     computeState(e) {
         let { selectedChannel: t, selectedVoiceChannelId: n, activeJoinedRelevantThreads: i } = e;
         return H.A.can(Z.xB.VIEW_CHANNEL, this.record)
@@ -1005,7 +1005,7 @@ class eh extends eE {
             : { renderLevel: 1, threadIds: [] };
     }
 }
-class eI extends eA {
+class eI extends ef {
     computeState(e) {
         let { renderLevel: t, threadIds: n } = super.computeState(e);
         if (t > 1) {
@@ -1022,7 +1022,7 @@ class eI extends eA {
         return { renderLevel: t, threadIds: n };
     }
 }
-class ep extends eA {
+class ep extends ef {
     getRenderLevel(e) {
         let t = this.category.guild;
         return !H.A.can(Z.xB.VIEW_CHANNEL, this.record) || 4 === e || 3 === e || eT(t, this.record)

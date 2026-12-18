@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(776078),
     _ = n(43990),
     E = n(46653),
-    A = n(287809),
-    f = n(957565),
+    f = n(287809),
+    A = n(957565),
     h = n(100392),
     I = n(102609),
     p = n(271478),
@@ -22,7 +22,7 @@ var i = n(477900),
 function C(e) {
     let { url: t } = e,
         n = r.useCallback(() => {
-            (0, f.C)(t, () => (0, s.P0)({ text: "Copied experiment link", variant: "success" }));
+            (0, A.C)(t, () => (0, s.P0)({ text: "Copied experiment link", variant: "success" }));
         }, [t]);
     return (0, i.jsx)(l.D, {
         className: N.wp,
@@ -38,9 +38,9 @@ n.d(
             let { url: t, actions: n, stackedHeader: s = !1 } = e,
                 l = (0, h.OL)(t),
                 o = (0, h.Kb)(t),
-                { experiments: f, overridesInfo: O } = (0, T.hI)(),
+                { experiments: A, overridesInfo: O } = (0, T.hI)(),
                 { experiments: R, overridesInfo: y } = (0, m.op)(),
-                L = r.useMemo(() => (null == l ? null : null != f[l] ? f[l] : R[l]), [f, R, l]),
+                L = r.useMemo(() => (null == l ? null : null != A[l] ? A[l] : R[l]), [A, R, l]),
                 b = r.useMemo(() => {
                     if (null == l);
                     else if (null != O[l]) return O[l];
@@ -49,8 +49,8 @@ n.d(
                 D = E.default.getId(),
                 v = (0, g.Fm)(L, D),
                 P = r.useMemo(() => (0, h.GI)(L, v), [v, L]),
-                M = (0, a.bG)([A.default], () => {
-                    let e = A.default.getCurrentUser();
+                M = (0, a.bG)([f.default], () => {
+                    let e = f.default.getCurrentUser();
                     return e?.isStaff() || e?.isStaffPersonal();
                 });
             if (null == l || null == L) return null;

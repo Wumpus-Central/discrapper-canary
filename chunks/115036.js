@@ -8,14 +8,14 @@ var a = n(115560),
     u = n(353835),
     _ = n(723702),
     E = n(536194);
-let A = "BrowserHandoffStore",
-    f = !1,
+let f = "BrowserHandoffStore",
+    A = !1,
     h = new o.Ep();
 function I() {
     null != i && null != r && (window.open(`${i}&key=${r}`), u.A.focus(null, !0));
 }
 function p() {
-    ((r = null), h.stop(), (f = !1), l.w.set(A, f));
+    ((r = null), h.stop(), (A = !1), l.w.set(f, A));
 }
 function m() {
     p();
@@ -23,10 +23,10 @@ function m() {
 class g extends s.Ay.Store {
     static displayName = "BrowserHandoffStore";
     initialize() {
-        !1 !== l.w.get(A) && (f = _.isPlatformEmbedded && "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL);
+        !1 !== l.w.get(f) && (A = _.isPlatformEmbedded && "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL);
     }
     isHandoffAvailable() {
-        return !E.P.isDisallowPopupsSet() && f;
+        return !E.P.isDisallowPopupsSet() && A;
     }
     get key() {
         return r;
@@ -43,7 +43,7 @@ let T = new g(d.h, {
     BROWSER_HANDOFF_FROM_APP: function (e) {
         let { handoffKey: t, handoffToken: n, timeout: i } = e;
         if (null == t || null == n) return !1;
-        ((f = !0), h.start(i, () => (0, c.mZ)()));
+        ((A = !0), h.start(i, () => (0, c.mZ)()));
     },
     BROWSER_HANDOFF_UNAVAILABLE: p,
     LOGIN: m,

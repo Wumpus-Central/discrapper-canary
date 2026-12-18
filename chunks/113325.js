@@ -49,7 +49,7 @@ function E(e) {
         }),
     });
 }
-function A(e) {
+function f(e) {
     let { children: t, role: n = "dialog", ...r } = e;
     return (0, i.jsx)(s.sk, {
         children: (e) =>
@@ -84,7 +84,7 @@ n.d(
                     [],
                 ),
                 (0, l.tj)(d, { returnRef: n, disable: !a }),
-                (0, i.jsx)(a ? E : A, { ...o, ref: d })
+                (0, i.jsx)(a ? E : f, { ...o, ref: d })
             );
         },
         zR: u,

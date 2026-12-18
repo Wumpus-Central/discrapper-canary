@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(967198),
     _ = n(287809),
     E = n(20517),
-    A = n(858760),
-    f = n(652215),
+    f = n(858760),
+    A = n(652215),
     h = n(746080);
 function I() {
     return _.default.getCurrentUser()?.isStaff() === !0 ? 25 : 9;
@@ -37,7 +37,7 @@ function M() {
 }
 function U(e) {
     var t;
-    return "route" === e.kind && e.routePath === f.BVt.FRIENDS
+    return "route" === e.kind && e.routePath === A.BVt.FRIENDS
         ? (L.add(e.id), !1)
         : (L.delete(e.id),
           !("channel" !== e.kind || (0, h.jq)(e.channelId)) &&
@@ -163,7 +163,7 @@ function ee() {
             (function () {
                 if (performance.getEntriesByType("navigation")[0]?.type === "reload" && p.some((e) => e.id === m))
                     return !1 !== Q(Y());
-                if (window.location.pathname === f.BVt.APP && p.length > 1 && p.some((e) => e.id === m)) return !1;
+                if (window.location.pathname === A.BVt.APP && p.length > 1 && p.some((e) => e.id === m)) return !1;
                 let e = Y() ?? (0, E.rv)({ pathname: d.A.defaultRoute });
                 if (null == e) return !1;
                 let t = p.at(-1);
@@ -178,7 +178,7 @@ function ee() {
     return 0 === p.length ? null != (e = Y()) && (W(e), !0) : en();
 }
 function et(e) {
-    let t = (0, A.Z6)(e);
+    let t = (0, f.Z6)(e);
     return t !== R && ((R = t) && C && ee(), !0);
 }
 function en() {
@@ -313,7 +313,7 @@ class ed extends i.Ay.PersistedStore {
             ? null
             : "route" === e.kind
               ? { path: e.routePath, isPage: !0 }
-              : { path: f.BVt.CHANNEL(e.guildId ?? f.ME, e.channelId), isPage: !1 };
+              : { path: A.BVt.CHANNEL(e.guildId ?? A.ME, e.channelId), isPage: !1 };
     }
     getMaxTabs() {
         return I();

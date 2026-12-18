@@ -1,4 +1,4 @@
-n.d(t, { A: () => f });
+n.d(t, { A: () => A });
 var i = n(855986),
     r = n(73153),
     a = n(469778),
@@ -12,7 +12,7 @@ let u = null,
 function E(e, t) {
     return `${e}:${t}`;
 }
-class A extends i.Ay.Store {
+class f extends i.Ay.Store {
     static displayName = "GiftExpirationContextStore";
     initialize() {
         this.syncWith([a.A], () => null != _);
@@ -50,7 +50,7 @@ class A extends i.Ay.Store {
         return E(e, t) === u;
     }
 }
-let f = new A(r.h, {
+let A = new f(r.h, {
     GIFT_EXPIRATION_CONTEXT_FETCH_START: function (e) {
         let { subscriptionId: t, currentPeriodEnd: n } = e;
         ((u = E(t, n)), (_ = null));

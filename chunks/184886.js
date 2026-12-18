@@ -10,8 +10,8 @@ let d = n.p + "85107ed86878e061.webm",
     u = n.p + "6451a3d0dbc5185e.webm",
     _ = { movDark: c, movLight: n.p + "244b40e9d92b4b63.mov", webmDark: d, webmLight: u };
 var E = n(676279),
-    A = n(607470),
-    f = n(652215);
+    f = n(607470),
+    A = n(652215);
 let h = n.p + "c65e4b474b02f994.mov",
     I = n.p + "7c5b005481eed9fc.mp4",
     p = n.p + "7ba7fcf2c4710bb7.webm",
@@ -39,7 +39,7 @@ function S(e) {
         (0, E.TM)() &&
             (u.unshift((0, i.jsx)("source", { src: t, type: "video/mp4" }, "hevc")),
             _.unshift((0, i.jsx)("source", { src: n, type: "video/mp4" }, "hevc"))),
-        { [f.NJ8.DARK]: u, [f.NJ8.LIGHT]: _ }
+        { [A.NJ8.DARK]: u, [A.NJ8.LIGHT]: _ }
     );
 }
 let N = o.A.isHolidayHappening() ? _ : null,
@@ -51,9 +51,9 @@ let N = o.A.isHolidayHappening() ? _ : null,
             { reducedMotion: _ } = r.useContext(l.C),
             E = O;
         null != C && (E = C);
-        let h = E[(0, a.M)(u) ? f.NJ8.DARK : f.NJ8.LIGHT] ?? E[f.NJ8.DARK];
+        let h = E[(0, a.M)(u) ? A.NJ8.DARK : A.NJ8.LIGHT] ?? E[A.NJ8.DARK];
         return (0, i.jsx)(
-            A.A,
+            f.A,
             {
                 ref: o,
                 onLoadedData: c,

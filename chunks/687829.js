@@ -124,5 +124,5 @@ class E extends i.A {
         a.default.track(c.HAw.DESKTOP_PERF_HEARTBEAT, E);
     }
 }
-let A = new E();
-n.d(t, {}, { A: A });
+let f = new E();
+n.d(t, {}, { A: f });

@@ -51,15 +51,15 @@ let c = {
             );
         },
     };
-function A(e) {
-    let { artboard: t = "Base", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...A } = e,
-        { status: f, buffer: h } = (0, o.CE)(a.A),
+function f(e) {
+    let { artboard: t = "Base", stateMachine: n, dataBinding: l, onDataBindingChange: d, ...f } = e,
+        { status: A, buffer: h } = (0, o.CE)(a.A),
         I = (0, o.m2)(a.A),
         p = r.useCallback(() => {
             let e = E[t];
             return null == e ? null : (0, i.jsx)(e, { dataBinding: l, onDataBindingChange: d });
         }, [t, l, d]);
-    return f === o.BW.Loading
+    return A === o.BW.Loading
         ? null
         : (0, i.jsx)(s.w, {
               ...(I ? { key: "override" } : {}),
@@ -70,7 +70,7 @@ function A(e) {
               artboardViewModelInstances: u,
               artboardStateMachines: _,
               renderDataBinding: p,
-              ...A,
+              ...f,
           });
 }
-((A.riveSrc = a.A), n.d(t, {}, { e: A }));
+((f.riveSrc = a.A), n.d(t, {}, { e: f }));

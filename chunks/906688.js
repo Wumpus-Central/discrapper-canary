@@ -25,8 +25,8 @@ function A(e) {
         _ = (0, u.vM)(t);
     if (null == _) return null;
     let T = (0, l.Kj)(r),
-        { name: g, rarity: p } = _,
-        { color: f } = (0, u.ag)(p),
+        { name: p, rarity: g } = _,
+        { color: f } = (0, u.ag)(g),
         m = (0, s.M)(A) ? C : E,
         N = (T.size - T.offset - 2 * T.stroke) * 0.8,
         I = T.size - T.stroke,
@@ -35,7 +35,7 @@ function A(e) {
     return (0, i.jsxs)("div", {
         className: h.kL,
         style: { width: I, height: I, padding: T.stroke },
-        "aria-label": `${g() ?? ""}`,
+        "aria-label": `${p() ?? ""}`,
         children: [
             (0, i.jsx)("div", {
                 className: h.r5,
@@ -48,7 +48,7 @@ function A(e) {
                     children: (0, i.jsx)(o.LockIcon, { size: "custom", color: m.locked, ...S }),
                 }),
             n &&
-                p === u.md.LEGENDARY &&
+                g === u.md.LEGENDARY &&
                 (0, i.jsx)("div", { className: h.dq, style: O, children: (0, i.jsx)(d.A, { className: h.ox, ...S }) }),
         ],
     });

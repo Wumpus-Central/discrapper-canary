@@ -40,10 +40,10 @@ let _ = {
 function E(e, t) {
     return e.traits.find((e) => e.type === t);
 }
-function A(e) {
+function f(e) {
     return E(e, a.K.IS_LIVE)?.is_live ?? !1;
 }
-function f(e) {
+function A(e) {
     return null != e.expires_at && new Date(e.expires_at) < new Date();
 }
 function h(e) {
@@ -66,10 +66,10 @@ n.d(
             return E(e, a.K.TRENDING_CONTENT)?.trending;
         },
         Hd: function (e) {
-            return A(e) && !f(e);
+            return f(e) && !A(e);
         },
-        I5: f,
-        JM: A,
+        I5: A,
+        JM: f,
         KH: function (e) {
             let t = E(e, a.K.RESURRECTED);
             return t?.resurrected_last_played != null ? new Date(t.resurrected_last_played) : void 0;

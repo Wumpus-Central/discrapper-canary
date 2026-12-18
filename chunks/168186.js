@@ -11,8 +11,8 @@ var i = n(824120),
     _ = n(200662);
 n(95701);
 var E = n(31717),
-    A = n(392054),
-    f = n(73510),
+    f = n(392054),
+    A = n(73510),
     h = n(652215),
     I = n(818348);
 function p(e) {
@@ -36,7 +36,7 @@ function p(e) {
         serverLocalizedName: i.name_localized,
         applicationId: r,
         type: n.type ?? c.kc.CHAT,
-        inputType: A.y$.BOT,
+        inputType: f.y$.BOT,
         untranslatedDescription: i.description,
         options: (function e(t) {
             return t?.map((t) => {
@@ -76,15 +76,15 @@ function p(e) {
 }
 let m = d.iu(0);
 function g(e, t, n) {
-    let i = n[(0, _.Eu)(e.userId, A.RA.USER)];
+    let i = n[(0, _.Eu)(e.userId, f.RA.USER)];
     if (null != i) return i.permission;
     let r = !1;
     for (let t of e.roles) {
-        let e = n[(0, _.Eu)(t, A.RA.ROLE)];
+        let e = n[(0, _.Eu)(t, f.RA.ROLE)];
         if (null != e && ((r = !0), e.permission)) return !0;
     }
     if (r) return !1;
-    let a = n[(0, _.Eu)(t, A.RA.ROLE)];
+    let a = n[(0, _.Eu)(t, f.RA.ROLE)];
     return null != a ? a.permission : null;
 }
 n.d(
@@ -93,9 +93,9 @@ n.d(
     {
         $S: function (e) {
             if (null != e)
-                if (e.id === f.Ik.BUILT_IN) return A.gK.BUILT_IN;
-                else if (e.id === f.Ik.FRECENCY) return A.gK.FRECENCY;
-                else return A.gK.APP;
+                if (e.id === A.Ik.BUILT_IN) return f.gK.BUILT_IN;
+                else if (e.id === A.Ik.FRECENCY) return f.gK.FRECENCY;
+                else return f.gK.APP;
         },
         Am: function (e) {
             let t = e.interactionMetadata;
@@ -223,23 +223,23 @@ n.d(
         },
         Qr: function (e) {
             switch (e) {
-                case A.iw.CHAT:
-                case A.iw.APPLICATION_LAUNCHER:
-                case A.iw.APP_LAUNCHER_APPLICATION_VIEW:
-                case A.iw.CONTEXT_MENU:
-                case A.iw.VOICE_UI:
-                case A.iw.VOICE_TILE_ACTIVITY_SUGGESTIONS:
-                case A.iw.MINI_SHELF:
-                case A.iw.USER_PROFILE:
-                case A.iw.NOW_PLAYING:
-                case A.iw.ACTIVITY_DETAILS:
-                case A.iw.ACTIVITIES_HOME:
-                case A.iw.ACTIVITY_INSTANCE_EMBED:
-                case A.iw.ACTIVITY_BOOKMARK_EMBED:
-                case A.iw.APP_MESSAGE_EMBED:
-                case A.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON:
-                case A.iw.IMAGE_RECS_MENU:
-                case A.iw.IMAGE_RECS_SUBMENU:
+                case f.iw.CHAT:
+                case f.iw.APPLICATION_LAUNCHER:
+                case f.iw.APP_LAUNCHER_APPLICATION_VIEW:
+                case f.iw.CONTEXT_MENU:
+                case f.iw.VOICE_UI:
+                case f.iw.VOICE_TILE_ACTIVITY_SUGGESTIONS:
+                case f.iw.MINI_SHELF:
+                case f.iw.USER_PROFILE:
+                case f.iw.NOW_PLAYING:
+                case f.iw.ACTIVITY_DETAILS:
+                case f.iw.ACTIVITIES_HOME:
+                case f.iw.ACTIVITY_INSTANCE_EMBED:
+                case f.iw.ACTIVITY_BOOKMARK_EMBED:
+                case f.iw.APP_MESSAGE_EMBED:
+                case f.iw.APP_DMS_ENTRY_POINT_COMMAND_BUTTON:
+                case f.iw.IMAGE_RECS_MENU:
+                case f.iw.IMAGE_RECS_SUBMENU:
                     return E.C.SlashCommand;
             }
         },
@@ -261,7 +261,7 @@ n.d(
         },
         bq: function (e, t, n) {
             return {
-                type: A.Hf.APPLICATION,
+                type: f.Hf.APPLICATION,
                 id: e.id,
                 name: n ?? e?.bot?.username ?? e.name,
                 icon: e.icon,

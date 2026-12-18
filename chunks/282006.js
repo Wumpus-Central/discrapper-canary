@@ -9,9 +9,9 @@ var i = n(477900),
     u = n(773669),
     _ = n(652215),
     E = n(146587),
-    A = n(4577);
-let f = r.memo(function (e) {
-    let { id: t, title: f, count: h, guildId: I, className: p } = e,
+    f = n(4577);
+let A = r.memo(function (e) {
+    let { id: t, title: A, count: h, guildId: I, className: p } = e,
         m = (0, d.Xx)({ roleId: t, guildId: I, size: 16 }),
         g = (0, a.bG)([u.default], () => (null == h ? null : new Intl.NumberFormat(u.default.locale).format(h)), [h]),
         T = r.useCallback(
@@ -25,26 +25,26 @@ let f = r.memo(function (e) {
             [m?.src],
         );
     return t === _.clD.UNKNOWN
-        ? (0, i.jsx)("div", { className: p, children: (0, i.jsx)("div", { className: A.k1 }) })
+        ? (0, i.jsx)("div", { className: p, children: (0, i.jsx)("div", { className: f.k1 }) })
         : (0, i.jsxs)(o.A, {
               className: p,
               children: [
-                  (0, i.jsx)(s.A, { children: null == h ? f : E.intl.format(E.t.Uaqbke, { title: f, count: h }) }),
+                  (0, i.jsx)(s.A, { children: null == h ? A : E.intl.format(E.t.Uaqbke, { title: A, count: h }) }),
                   (0, i.jsxs)("div", {
-                      className: A.CN,
+                      className: f.CN,
                       "aria-hidden": !0,
                       children: [
                           null != m
                               ? (0, i.jsx)("span", {
                                     onContextMenu: T,
-                                    children: (0, i.jsx)(c.A, { className: A.UT, ...m }),
+                                    children: (0, i.jsx)(c.A, { className: f.UT, ...m }),
                                 })
                               : null,
-                          (0, i.jsx)("span", { className: A.iy, children: f }),
+                          (0, i.jsx)("span", { className: f.iy, children: A }),
                           null == g ? null : (0, i.jsxs)("span", { children: ["\xa0\u2014 ", g] }),
                       ],
                   }),
               ],
           });
 });
-n.d(t, {}, { Y: f });
+n.d(t, {}, { Y: A });

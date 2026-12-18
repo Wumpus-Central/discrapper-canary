@@ -20,8 +20,8 @@ var i = n(435558),
     u = n(498642),
     _ = n(696451),
     E = n(317525),
-    A = n(71393),
-    f = n(24898),
+    f = n(71393),
+    A = n(24898),
     h = n(576705),
     I = n(290863),
     p = n(495867),
@@ -36,7 +36,7 @@ var i = n(435558),
     y = n(746080);
 function L(e) {
     if (null == e) return null;
-    let t = A.A.getGuild(e);
+    let t = f.A.getGuild(e);
     if (null == t) return null;
     let n = E.A.getNumRoles(t.id),
         i = o.default.getId(),
@@ -93,7 +93,7 @@ function v(e) {
     if (null == e) return null;
     let n = d.A.getChannel(e);
     if (null == n) return null;
-    let i = f.Ay.isVideoEnabled(),
+    let i = A.Ay.isVideoEnabled(),
         r = p.A.getMediaSessionId();
     return {
         channel_id: n.id,

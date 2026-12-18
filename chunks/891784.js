@@ -109,15 +109,15 @@ n.d(
                             : s.steps?.find((e) => null != e.turn_id)?.turn_id;
                 if (!u && null == _) continue;
                 let E = _ ?? o.id.slice(l.length),
-                    A = null != _ ? (d(_) ?? s.steps?.[0]?.ts ?? o.created_at) : o.created_at,
-                    f = null != _ ? 1 / 0 : (o.settled_at ?? -1 / 0),
+                    f = null != _ ? (d(_) ?? s.steps?.[0]?.ts ?? o.created_at) : o.created_at,
+                    A = null != _ ? 1 / 0 : (o.settled_at ?? -1 / 0),
                     h = a
                         .map((e) => {
                             if (e.indices.length <= 1) return e;
-                            let t = e.indices.filter((t) => t === e.indices.at(-1) || n[t].created_at > A);
+                            let t = e.indices.filter((t) => t === e.indices.at(-1) || n[t].created_at > f);
                             return 0 === t.length ? e : { indices: t, at: n[t[0]].created_at };
                         })
-                        .filter((e) => A < e.at && e.at < f);
+                        .filter((e) => f < e.at && e.at < A);
                 a = [];
                 let I = [...h].sort((e, t) => e.at - t.at),
                     p = I.map((e) => e.at),
@@ -137,7 +137,7 @@ n.d(
                               })(s.steps, p),
                     g = h.every((e, t) => e === I[t]);
                 if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) continue;
-                let T = A;
+                let T = f;
                 for (let [e, t] of I.entries()) {
                     let a = `${u ? o.id : `${l}${E}`}:${e}`,
                         s = {

@@ -9,13 +9,13 @@ var i = n(284009),
     u = n(994500),
     _ = n(287809),
     E = n(427262);
-function A(e) {
+function f(e) {
     let t = (0, a.bG)([l.A], () => (null == e ? null : l.A.getChannel(e.channel_id))),
         n = e?.author?.id,
         i = t?.guild_id,
         r = (0, a.bG)([o.Ay], () => (null == i || null == n ? null : o.Ay.getMember(i, n))),
-        A = (0, a.bG)([_.default], () => _.default.getUser(n), [n]),
-        f = E.Ay.useName(e?.author.bot ? e?.author : A),
+        f = (0, a.bG)([_.default], () => _.default.getUser(n), [n]),
+        A = E.Ay.useName(e?.author.bot ? e?.author : f),
         h = (0, a.bG)([c.A], () => c.A.getGuild(i), [i]),
         p = r?.colorRoleId,
         m = (0, a.bG)([d.A], () => (null != i && null != p ? d.A.getRole(i, p) : void 0), [i, p]),
@@ -28,29 +28,29 @@ function A(e) {
               channel: t,
               guild: h,
               memberColorRole: m,
-              userName: f,
+              userName: A,
               member: r,
               friendNickname: g,
               displayNameStyles: T,
           });
 }
-function f(e, t) {
+function A(e, t) {
     let n = e?.id,
         i = t?.guild_id,
         r = (0, a.bG)([o.Ay], () => (null == i || null == n ? null : o.Ay.getMember(i, n))),
         l = (0, a.bG)([c.A], () => c.A.getGuild(i), [i]),
         _ = r?.colorRoleId,
-        A = (0, a.bG)([d.A], () => (null != i && null != _ ? d.A.getRole(i, _) : void 0), [i, _]),
-        f = (0, a.bG)([u.A], () => (null != n && t?.isPrivate() ? u.A.getNickname(n) : null)),
+        f = (0, a.bG)([d.A], () => (null != i && null != _ ? d.A.getRole(i, _) : void 0), [i, _]),
+        A = (0, a.bG)([u.A], () => (null != n && t?.isPrivate() ? u.A.getNickname(n) : null)),
         h = E.Ay.useName(e);
     return I({
         user: e,
         channel: t,
         guild: l,
-        memberColorRole: A,
+        memberColorRole: f,
         member: r,
         userName: h,
-        friendNickname: f,
+        friendNickname: A,
         displayNameStyles: (0, s.A)({ userId: n, guildId: i }),
     });
 }
@@ -109,14 +109,14 @@ n.d(
     {},
     {
         Ay: function (e, t) {
-            let n = A(e);
+            let n = f(e);
             return (r()(null != n, "Result cannot be null because the message is not null"), t ?? n);
         },
         FT: h,
-        X4: A,
-        d8: f,
+        X4: f,
+        d8: A,
         m2: function (e, t) {
-            let n = f(e, t);
+            let n = A(e, t);
             return (r()(null != n, "Result cannot be null because user and channel are not null"), n);
         },
         p_: function (e) {

@@ -10,12 +10,12 @@ var i,
     u = n(166233),
     _ = n(230959);
 let E = Date.now();
-var A =
+var f =
     (((i = {}).NEW_GUILD_MEMBER = "NEW_GUILD_MEMBER"),
     (i.CURRENT_GUILD_MEMBER = "CURRENT_GUILD_MEMBER"),
     (i.INCLUDED_IN_SEARCH_RESULTS = "INCLUDED_IN_SEARCH_RESULTS"),
     i);
-function f(e) {
+function A(e) {
     let t = [e.isCurrentGuildMemberByTimestamp ? "CURRENT_GUILD_MEMBER" : "NEW_GUILD_MEMBER"];
     return (e.isIncludedInSearchResults && t.push("INCLUDED_IN_SEARCH_RESULTS"), t);
 }
@@ -23,13 +23,13 @@ function h(e) {
     return e.sort;
 }
 function I() {
-    return new s.J(f, h);
+    return new s.J(A, h);
 }
 n.d(
     t,
     {},
     {
-        Tu: A,
+        Tu: f,
         z8: class {
             guildId;
             _membersMap;
@@ -53,8 +53,8 @@ n.d(
                         joinSourceType: l,
                         inviterId: u,
                         integrationType: E,
-                        joinSourceApplicationId: A,
-                        joinSourceChannelId: f,
+                        joinSourceApplicationId: f,
+                        joinSourceChannelId: A,
                     } = this._computeMemberSupplementals(e.userId, e.unusualDMActivityUntil),
                     h = o.default.getUser(e.userId);
                 return {
@@ -64,8 +64,8 @@ n.d(
                     joinSourceType: l,
                     inviterId: u,
                     integrationType: E,
-                    joinSourceApplicationId: A,
-                    joinSourceChannelId: f,
+                    joinSourceApplicationId: f,
+                    joinSourceChannelId: A,
                     ...e,
                     isCurrentGuildMemberByTimestamp: i <= this.newMemberTimestamp,
                     isIncludedInSearchResults: !1,

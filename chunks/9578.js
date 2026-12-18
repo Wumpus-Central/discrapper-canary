@@ -7,7 +7,7 @@ var i = n(477900),
     d = n(688810),
     c = n(421682);
 let u = r.memo(function (e) {
-    let { onClick: t, trusted: n, title: a, href: u, children: _, messageId: E, channelId: A, ...f } = e,
+    let { onClick: t, trusted: n, title: a, href: u, children: _, messageId: E, channelId: f, ...A } = e,
         { analyticsLocations: h } = (0, d.Ay)(o.A.MASKED_LINK),
         I = r.useCallback((t) => (0, c.h)(e, t, h), [h, e]),
         p = r.useCallback(
@@ -18,7 +18,7 @@ let u = r.memo(function (e) {
         ),
         m = s().sanitizeUrl(u);
     return (0, i.jsx)(l.Anchor, {
-        ...f,
+        ...A,
         title: a,
         target: "_blank",
         rel: "noreferrer noopener",

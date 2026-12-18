@@ -21,7 +21,7 @@ class E extends i.Ay.Store {
         return u ?? s.A.fallbackRoute;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     OVERLAY_INITIALIZE: function () {
         let e = d.A.getPrivateChannelIds(),
             t = o.Ay.getChannelId(c.ME);
@@ -49,4 +49,4 @@ let A = new E(r.h, {
         null == t.guild_id && null != t.id && null != u && u === c.BVt.CHANNEL(c.ME, t.id) && (u = null);
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

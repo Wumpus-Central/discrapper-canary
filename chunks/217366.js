@@ -10,9 +10,9 @@ var r = n(435558),
     u = n(933681),
     _ = n(73153),
     E = n(933958),
-    A = n(874850);
+    f = n(874850);
 n(183636);
-var f = n(628983),
+var A = n(628983),
     h = n(343328),
     I = n(717125),
     p = n(626584),
@@ -66,8 +66,8 @@ let ed = en.hVb.VIEW_CHANNEL | en.hVb.READ_MESSAGE_HISTORY,
     eu = null,
     e_ = null,
     eE = null,
-    eA = new Set(),
-    ef = !1,
+    ef = new Set(),
+    eA = !1,
     eh = [],
     eI = !1,
     ep = null,
@@ -168,8 +168,8 @@ function ev(e, t) {
     if (!e.hasUnreadOrMentions()) return (eD(e, "No unread or mentions"), !1);
     if (n?.isForumLikeChannel() === !0) return (eD(e, "Forum-like channel"), !1);
     if (!(i && !e._isJoinedThread) && !Y.A.isAtBottom(e.channelId)) return (eD(e, "Not at bottom"), !1);
-    let r = f.A.getLayout(e.channelId);
-    if (!f.A.getChatOpen(e.channelId) && (r === en.DUB.NO_CHAT || r === en.DUB.FULL_SCREEN))
+    let r = A.A.getLayout(e.channelId);
+    if (!A.A.getChatOpen(e.channelId) && (r === en.DUB.NO_CHAT || r === en.DUB.FULL_SCREEN))
         return (eD(e, "Fullscreen video"), !1);
     if (!em.isChannelAckable(e.channelId)) return (eD(e, "Not ackable"), !1);
     let a = X.A.getMessages(e.channelId);
@@ -301,8 +301,8 @@ class eP {
             _ackMessageId: u,
             _ackMessageTimestamp: _,
             ackPinTimestamp: E,
-            lastPinTimestamp: A,
-            _oldestUnreadMessageId: f,
+            lastPinTimestamp: f,
+            _oldestUnreadMessageId: A,
             oldestUnreadMessageIdStale: h,
             estimated: I,
             _mentionCount: p,
@@ -324,8 +324,8 @@ class eP {
                 _ackMessageId: u,
                 _ackMessageTimestamp: _,
                 ackPinTimestamp: E,
-                lastPinTimestamp: A,
-                _oldestUnreadMessageId: f,
+                lastPinTimestamp: f,
+                _oldestUnreadMessageId: A,
                 oldestUnreadMessageIdStale: h,
                 estimated: I,
                 _mentionCount: p,
@@ -342,7 +342,7 @@ class eP {
             _ackMessageId: u,
             _ackMessageTimestamp: _,
             ackPinTimestamp: E,
-            lastPinTimestamp: A,
+            lastPinTimestamp: f,
             _mentionCount: p,
             flags: m,
         };
@@ -367,8 +367,8 @@ class eP {
             _lastMessageTimestamp: u,
             _ackMessageId: _,
             _ackMessageTimestamp: E,
-            ackPinTimestamp: A,
-            lastPinTimestamp: f,
+            ackPinTimestamp: f,
+            lastPinTimestamp: A,
             _oldestUnreadMessageId: h,
             oldestUnreadMessageIdStale: I,
             estimated: p,
@@ -390,8 +390,8 @@ class eP {
             (this._lastMessageTimestamp = u),
             (this._ackMessageId = _),
             (this._ackMessageTimestamp = E),
-            (this.ackPinTimestamp = A),
-            (this.lastPinTimestamp = f),
+            (this.ackPinTimestamp = f),
+            (this.lastPinTimestamp = A),
             (this._oldestUnreadMessageId = h),
             (this.oldestUnreadMessageIdStale = I ?? !1),
             (this.estimated = p ?? !1),
@@ -529,7 +529,7 @@ class eP {
         let e = W.A.getBasicChannel(this.channelId);
         return (
             null != e &&
-            !!(0, A.G3)(e) &&
+            !!(0, f.G3)(e) &&
             ("basicPermissions" in e
                 ? k.A.has(e.basicPermissions, en.hVb.VIEW_CHANNEL)
                 : !I.A.isChannelGated(this.guildId, this.channelId) || q.A.can(en.xBc.VIEW_CHANNEL, e))
@@ -566,7 +566,7 @@ class eP {
                     (!Z.Ay.isChannelRecordOrParentOptedIn(e) &&
                         !this.hasRecentlyVisitedAndRead() &&
                         this.mentionCount <= 0))) ||
-            !(0, A.G3)(e, a)
+            !(0, f.G3)(e, a)
         )
             return { mentionCount: 0, unread: !1, isMentionLowImportance: !1 };
         if ("basicPermissions" in e) {
@@ -638,9 +638,9 @@ class eP {
             (this.isMentionLowImportance = !1),
             (null != t || null != (t = this.lastMessageId)) &&
                 ((this.ackMessageId = t),
-                eA.delete(this.channelId),
+                ef.delete(this.channelId),
                 (this._persisted = !0),
-                ef && (this.ackedWhileCached = !0),
+                eA && (this.ackedWhileCached = !0),
                 (function (e) {
                     if (null == e) return;
                     let t = eP.get(e);
@@ -697,7 +697,7 @@ class eP {
             !!e ||
             !!n ||
             !!t ||
-            (!eA.has(this.channelId) &&
+            (!ef.has(this.channelId) &&
                 (this.type !== es.P.CHANNEL ||
                     !!this.loadedMessages ||
                     !!W.A.getChannel(this.channelId)?.isForumLikeChannel()))
@@ -1062,7 +1062,7 @@ function eX(e) {
 }
 function eq(e) {
     let { previousChannelId: t, newChannelId: n } = e;
-    t !== n && null != t && eA.delete(t);
+    t !== n && null != t && ef.delete(t);
 }
 function eQ(e) {
     if (null == e) return !1;
@@ -1073,7 +1073,7 @@ function eJ(e) {
     let { channelId: t, messageId: n, manual: i, newMentionCount: r } = e,
         a = eP.get(t);
     return i
-        ? ((t === ec || t === eu) && eA.add(t), a.rebuildChannelState(n, !0, r), a.clearOutgoingAck(), !0)
+        ? ((t === ec || t === eu) && ef.add(t), a.rebuildChannelState(n, !0, r), a.clearOutgoingAck(), !0)
         : n !== a._ackMessageId && a.ack({ messageId: n, local: !0, trackAnalytics: !1 });
 }
 function eZ(e) {
@@ -1107,7 +1107,7 @@ class e6 extends o.Ay.Store {
             J.Ay,
             X.A,
             q.A,
-            f.A,
+            A.A,
             P.A,
             M.A,
             j.Ay,
@@ -1123,7 +1123,7 @@ class e6 extends o.Ay.Store {
             this.waitFor(
                 P.A,
                 H.default,
-                f.A,
+                A.A,
                 j.Ay,
                 W.A,
                 Y.A,
@@ -1314,8 +1314,8 @@ let e5 = new e6(_.h, {
             let { guilds: t, relationships: n, initialPrivateChannels: i, readState: r } = e;
             (eO(),
                 (eE = null),
-                ef || r.partial || eP.clearAll(),
-                (ef = !1),
+                eA || r.partial || eP.clearAll(),
+                (eA = !1),
                 r.entries.forEach((e) => {
                     var t;
                     let n = e.read_state_type ?? es.P.CHANNEL;
@@ -1398,7 +1398,7 @@ let e5 = new e6(_.h, {
         },
         CACHE_LOADED: function (e) {
             let { readStates: t } = e;
-            ((ef = !0),
+            ((eA = !0),
                 eO(),
                 t.forEach((e) => {
                     let t = e.type ?? es.P.CHANNEL;
@@ -1460,7 +1460,7 @@ let e5 = new e6(_.h, {
             let E = (0, T.Y)();
             if (E?.isReady() === !0) {
                 let e = E.getCurrentRoute();
-                f.A.getChatOpen(d.channelId)
+                A.A.getChatOpen(d.channelId)
                     ? (t = d.channelId)
                     : e?.name === "channel"
                       ? (t = e.params.channelId)
@@ -1506,7 +1506,7 @@ let e5 = new e6(_.h, {
             ) {
                 let { shouldMention: e, isMentionLowImportance: t } = (function (e, t, n) {
                     let i = W.A.getChannel(e.channel_id);
-                    if (!(0, A.G3)(i)) return { shouldMention: !1, isMentionLowImportance: !1 };
+                    if (!(0, f.G3)(i)) return { shouldMention: !1, isMentionLowImportance: !1 };
                     if (
                         (null != t &&
                             (0, O.bG)({

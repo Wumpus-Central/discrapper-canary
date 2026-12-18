@@ -13,16 +13,16 @@ n.d(
             let { children: t, className: n, style: a, variant: c = "body-sm/medium" } = e,
                 u = r.useRef(null),
                 _ = r.useRef(null),
-                [E, A] = r.useState(null),
-                f = r.useCallback(() => {
+                [E, f] = r.useState(null),
+                A = r.useCallback(() => {
                     let e = u.current,
                         t = _.current;
                     if (null == e || null == t) return;
                     let n = t.scrollWidth - e.clientWidth;
-                    A(n > 0 ? n : null);
+                    f(n > 0 ? n : null);
                 }, []);
             return (
-                (0, l.g)(u, f, [t]),
+                (0, l.g)(u, A, [t]),
                 (0, i.jsx)("div", {
                     ref: u,
                     className: s()(d.kL, n),

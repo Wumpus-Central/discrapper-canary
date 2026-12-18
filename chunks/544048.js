@@ -98,8 +98,8 @@ n.d(
                 c = (0, l.Rs)(),
                 { reducedMotion: _ } = r.useContext(o.C),
                 E = _.enabled && !n,
-                A = { ...a, isWindowFocused: s?.() ?? c, useReducedMotion: E };
-            return (0, i.jsx)(u, { ...A, ref: t });
+                f = { ...a, isWindowFocused: s?.() ?? c, useReducedMotion: E };
+            return (0, i.jsx)(u, { ...f, ref: t });
         },
     },
 );

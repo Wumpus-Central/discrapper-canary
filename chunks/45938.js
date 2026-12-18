@@ -11,17 +11,17 @@ var d = n(419212),
     u = n(129230),
     _ = n(403362),
     E = n(927578),
-    A = n(257120),
-    f = n(371794),
+    f = n(257120),
+    A = n(371794),
     h = n(652215),
     I = n(682901),
     p = n(146587);
 let m = [
-        A.A.escape(window.GLOBAL_ENV.GIFT_CODE_HOST),
-        ...["discordapp.com/gifts", "discord.com/gifts"].map((e) => A.A.escape(e)),
+        f.A.escape(window.GLOBAL_ENV.GIFT_CODE_HOST),
+        ...["discordapp.com/gifts", "discord.com/gifts"].map((e) => f.A.escape(e)),
     ].join("|"),
     g = RegExp(`(?: |^|https?://)(?:${m})/([a-z0-9-]+)`, "gi"),
-    T = [...["discord.com/billing/promotions", "promos.discord.gg"].map((e) => A.A.escape(e))].join("|"),
+    T = [...["discord.com/billing/promotions", "promos.discord.gg"].map((e) => f.A.escape(e))].join("|"),
     S = RegExp(`(?: |^|https?://)(?:${T})(/|(/)?\\?code=)([a-z0-9-]+)`, "gi");
 function N(e, t) {
     return Array(t)
@@ -89,7 +89,7 @@ n.d(
             } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
             try {
                 let r = (
-                    await (0, f.aP)({
+                    await (0, A.aP)({
                         url: h.Rsh.GIFT_CODE_RESOLVE(e),
                         query: { with_application: t, with_subscription_plan: n, with_gift_subscription_agreement: i },
                         oldFormErrors: !0,

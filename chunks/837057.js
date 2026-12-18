@@ -10,7 +10,7 @@ var i = n(310419),
     u = n(488995),
     _ = n(652215),
     E = n(435220),
-    A = n(324580);
+    f = n(324580);
 n.d(
     t,
     {},
@@ -19,11 +19,11 @@ n.d(
             let n = t.tab;
             switch ((n !== u.GlobalDiscoveryTab.QUESTS && c.A.setState({ selectedTab: n }), n)) {
                 case u.GlobalDiscoveryTab.SERVERS:
-                    let f = t.selectedServersTab;
+                    let A = t.selectedServersTab;
                     return (
-                        null != f
-                            ? a.A.setState({ selectedTab: f, entrypoint: t.entrypoint ?? A.J8.UNKNOWN })
-                            : a.A.setState({ entrypoint: t.entrypoint ?? A.J8.UNKNOWN }),
+                        null != A
+                            ? a.A.setState({ selectedTab: A, entrypoint: t.entrypoint ?? f.J8.UNKNOWN })
+                            : a.A.setState({ entrypoint: t.entrypoint ?? f.J8.UNKNOWN }),
                         (0, l.pX)(_.BVt.GLOBAL_DISCOVERY_SERVERS, t.extra)
                     );
                 case u.GlobalDiscoveryTab.APPS:

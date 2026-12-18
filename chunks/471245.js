@@ -11,8 +11,8 @@ var r = n(855986),
     u = n(964404),
     _ = n(873298),
     E = n(253932),
-    A = n(146587),
-    f = n(652215),
+    f = n(146587),
+    A = n(652215),
     h = n(873909);
 function I() {
     let e,
@@ -24,12 +24,12 @@ function I() {
                 (0, i.jsxs)(
                     a.rX,
                     {
-                        label: A.intl.string(A.t["C/5V0A"]),
+                        label: f.intl.string(f.t["C/5V0A"]),
                         children: [
                             (0, i.jsx)(a.iD, {
                                 id: "compact-ui",
                                 group: "list-density",
-                                label: A.intl.string(A.t["7iegX4"]),
+                                label: f.intl.string(f.t["7iegX4"]),
                                 checked: t === _.NS.COMPACT,
                                 action: () => {
                                     E.Xi.updateSetting(_.NS.COMPACT);
@@ -38,7 +38,7 @@ function I() {
                             (0, i.jsx)(a.iD, {
                                 id: "default-ui",
                                 group: "list-density",
-                                label: A.intl.string(A.t.bBvAEH),
+                                label: f.intl.string(f.t.bBvAEH),
                                 checked: t === _.NS.DEFAULT,
                                 action: () => {
                                     E.Xi.updateSetting(_.NS.DEFAULT);
@@ -47,7 +47,7 @@ function I() {
                             (0, i.jsx)(a.iD, {
                                 id: "cozy-ui",
                                 group: "list-density",
-                                label: A.intl.string(A.t["4cuYHx"]),
+                                label: f.intl.string(f.t["4cuYHx"]),
                                 checked: t === _.NS.COZY,
                                 action: () => {
                                     E.Xi.updateSetting(_.NS.COZY);
@@ -60,12 +60,12 @@ function I() {
                 (0, i.jsxs)(
                     a.rX,
                     {
-                        label: A.intl.string(A.t.nKRoPv),
+                        label: f.intl.string(f.t.nKRoPv),
                         children: [
                             (0, i.jsx)(a.iD, {
                                 id: "cozy-chat",
                                 group: "chat-density",
-                                label: A.intl.string(A.t.Jqj4cZ),
+                                label: f.intl.string(f.t.Jqj4cZ),
                                 checked: !e,
                                 action: () => {
                                     (E.hH.updateSetting(!1), (0, l.AC)());
@@ -74,7 +74,7 @@ function I() {
                             (0, i.jsx)(a.iD, {
                                 id: "compact-chat",
                                 group: "chat-density",
-                                label: A.intl.string(A.t["1JNcPS"]),
+                                label: f.intl.string(f.t["1JNcPS"]),
                                 checked: e,
                                 action: () => {
                                     (E.hH.updateSetting(!0), (0, l.AC)());
@@ -102,13 +102,13 @@ function I() {
         N = (0, r.bG)([u.Ay], () => u.Ay.hdrDynamicRange),
         C = (0, d.i)("useAccessibilityItems"),
         O = [
-            { name: A.intl.string(A.t.D5Fma9), value: "no-limit" },
-            { name: A.intl.string(A.t.ldcGIH), value: "standard" },
+            { name: f.intl.string(f.t.D5Fma9), value: "no-limit" },
+            { name: f.intl.string(f.t.ldcGIH), value: "standard" },
         ],
         R = [
-            { name: A.intl.string(A.t.YEOEi6), value: "username" },
-            { name: A.intl.string(A.t.mQaro3), value: "dot" },
-            { name: A.intl.string(A.t.Ji2EVJ), value: "hidden" },
+            { name: f.intl.string(f.t.YEOEi6), value: "username" },
+            { name: f.intl.string(f.t.mQaro3), value: "dot" },
+            { name: f.intl.string(f.t.Ji2EVJ), value: "hidden" },
         ],
         y = [
             (0, i.jsx)(
@@ -116,7 +116,7 @@ function I() {
                 {
                     children: (0, i.jsx)(a.sL, {
                         id: "reduced-motion",
-                        label: A.intl.string(A.t.b3XBzg),
+                        label: f.intl.string(f.t.b3XBzg),
                         checked: p,
                         action: () => (0, l.qz)(p ? "no-preference" : "reduce"),
                     }),
@@ -128,7 +128,7 @@ function I() {
                 {
                     children: (0, i.jsx)(a.sL, {
                         id: "high-contrast",
-                        label: A.intl.string(A.t.aZlePv),
+                        label: f.intl.string(f.t.aZlePv),
                         checked: g,
                         action: () => (0, l.uh)(g ? o._1.DEFAULT : o._1.HIGH),
                     }),
@@ -140,14 +140,14 @@ function I() {
                 {
                     children: (0, i.jsx)(a.aK, {
                         id: "input",
-                        label: A.intl.string(A.t["5PWWCY"]),
+                        label: f.intl.string(f.t["5PWWCY"]),
                         control: (e, t) =>
                             (0, i.jsx)(s.i, {
                                 ...e,
                                 ref: t,
                                 value: 100 * I,
                                 onChange: (e) => (0, l.HU)(e / 100),
-                                "aria-label": A.intl.string(A.t["5PWWCY"]),
+                                "aria-label": f.intl.string(f.t["5PWWCY"]),
                             }),
                     }),
                 },
@@ -163,7 +163,7 @@ function I() {
                     {
                         children: (0, i.jsx)(a.Dr, {
                             id: "hdr-dynamic-range",
-                            label: A.intl.string(A.t.nemtgW),
+                            label: f.intl.string(f.t.nemtgW),
                             children: O.map((e) => {
                                 let { name: t, value: n } = e;
                                 return (0, i.jsx)(
@@ -189,7 +189,7 @@ function I() {
                 {
                     children: (0, i.jsx)(a.Dr, {
                         id: "role-colors",
-                        label: A.intl.string(A.t.uSOPWm),
+                        label: f.intl.string(f.t.uSOPWm),
                         children: R.map((e) => {
                             let { name: t, value: n } = e;
                             return (0, i.jsx)(
@@ -207,10 +207,10 @@ function I() {
                 {
                     children: (0, i.jsx)(a.sL, {
                         id: "display-name-styles",
-                        label: A.intl.string(h.default["2gFUEw"]),
+                        label: f.intl.string(h.default["2gFUEw"]),
                         checked: S,
                         action: function () {
-                            (c.default.track(f.HAw.DISPLAY_NAME_STYLES_ACCESSIBILITY_TOGGLE, { enabled: !S }),
+                            (c.default.track(A.HAw.DISPLAY_NAME_STYLES_ACCESSIBILITY_TOGGLE, { enabled: !S }),
                                 (0, l.Dm)(!S));
                         },
                     }),
@@ -224,7 +224,7 @@ function I() {
                 {
                     children: (0, i.jsx)(a.sL, {
                         id: "switch-icons",
-                        label: A.intl.string(A.t["S3z+pV"]),
+                        label: f.intl.string(f.t["S3z+pV"]),
                         checked: T,
                         action: () => (0, l.Gm)(!T),
                     }),

@@ -153,8 +153,8 @@ function E(e) {
     let t = r.A.getMemberCount(e?.guild_id) ?? 0;
     return null != e && e.type !== _.rbe.DM && e.type !== _.rbe.GROUP_DM && t >= 1e4;
 }
-var A = n(552618),
-    f = n(711014);
+var f = n(552618),
+    A = n(711014);
 function h(e, t) {
     for (let [n, i] of t.allEntries()) e.put(n, i);
     return e;
@@ -225,7 +225,7 @@ class T extends a.A {
     }
     static recordChannel(e) {
         let t = i.A.getBasicChannel(e);
-        if (null != t && (0, A.c)(t)) {
+        if (null != t && (0, f.c)(t)) {
             let n = { guildId: t.guild_id ?? null, channelId: e, channelType: t.type };
             if (((I = n), p.put(e, n), E(t))) {
                 let t = m.put(e, null);
@@ -242,11 +242,11 @@ class T extends a.A {
     static dropUnreachableChannels() {
         for (let e of [...p.allKeys()]) {
             let t = i.A.getBasicChannel(e);
-            (0, A.c)(t) || T.deleteChannel(e);
+            (0, f.c)(t) || T.deleteChannel(e);
         }
     }
     static deleteUnreadableGuildChannels(e) {
-        for (let t of [...p.allValues()]) e !== t.guildId || (0, A.J)(t.channelId) || T.deleteChannel(t.channelId);
+        for (let t of [...p.allValues()]) e !== t.guildId || (0, f.J)(t.channelId) || T.deleteChannel(t.channelId);
     }
     static replaceLru(e) {
         p = e;
@@ -263,7 +263,7 @@ function N() {
                 if (e.totalLength >= 1250) return e;
                 let t = new u(e.primaryCapacity, e.extendedCapacity),
                     n = 1250 - e.totalLength;
-                for (let o of f.Ay.getGuildFolders())
+                for (let o of A.Ay.getGuildFolders())
                     for (let d of o.guildIds)
                         for (let o of Object.values(i.A.getMutableBasicGuildChannelsForGuild(d))) {
                             var r, a, s, l;
@@ -271,7 +271,7 @@ function N() {
                                 (((r = o).type === _.rbe.DM ||
                                     r.type === _.rbe.GROUP_DM ||
                                     r.type === _.rbe.GUILD_TEXT) &&
-                                    (0, A.c)(o) &&
+                                    (0, f.c)(o) &&
                                     !E(o) &&
                                     ((a = d),
                                     (s = o),
@@ -292,7 +292,7 @@ function N() {
 }
 function C(e) {
     let t = e.id,
-        n = (0, A.c)(e),
+        n = (0, f.c)(e),
         i = s.Ay.getChannelId();
     (n && t === i && T.recordChannel(t), n || T.deleteChannel(t));
 }

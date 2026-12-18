@@ -10,7 +10,7 @@ var i = n(106983),
     u = n(557329);
 let _ = ["laughter", "shouting"],
     E = { laughter: "laughterData", shouting: "shoutingData" };
-function A(e, t, n) {
+function f(e, t, n) {
     let i = 0,
         r = e.length - 1,
         a = -1;
@@ -22,9 +22,9 @@ function A(e, t, n) {
     return a;
 }
 (n(393431), n(532706), n(42231), n(232424), n(949626), n(767709), n(65162), n(260549));
-var f = n(696016);
+var A = n(696016);
 function h(e) {
-    let t = e.additionalData?.[f.A_];
+    let t = e.additionalData?.[A.A_];
     return Array.isArray(t) && 0 !== t.length && t.every((e) => "string" == typeof e) ? t : null;
 }
 function I(e) {
@@ -196,7 +196,7 @@ let w = {
                             })(a);
                         if (0 === s.length)
                             return (
-                                f.GU.info(
+                                A.GU.info(
                                     `automontage: no valid CS2 rounds reconstructed from ${a.length} game events - skipping round summary`,
                                 ),
                                 null
@@ -222,7 +222,7 @@ let w = {
                                     (Number.isFinite(o) || (r++, (o = 0)), (n[a + 1] = n[a] + o));
                                 }),
                                 r > 0 &&
-                                    f.GU.warn(
+                                    A.GU.warn(
                                         `automontage: ignored ${r} non-finite event score(s) while ranking rounds`,
                                     ),
                                 s
@@ -235,7 +235,7 @@ let w = {
                             c = o[0];
                         if (c.score <= 0.3)
                             return (
-                                f.GU.info(
+                                A.GU.info(
                                     `automontage: best CS2 round ${c.round.number} scored ${c.score.toFixed(3)}, not above the 0.3 minimum - skipping round summary`,
                                 ),
                                 null
@@ -276,16 +276,16 @@ let w = {
                                 );
                             })(c.round, a),
                             _ = (0, g.X0)(u),
-                            { resolved: E, skipped: A } = (0, g.z2)(_, e.clipCandidates);
+                            { resolved: E, skipped: f } = (0, g.z2)(_, e.clipCandidates);
                         return 0 === E.length
-                            ? (f.GU.info(
+                            ? (A.GU.info(
                                   `automontage: no candidate clip covers any of the ${_.length} sections of best round ${c.round.number} (candidates=${e.clipCandidates.length}) - skipping round summary`,
                               ),
                               null)
                             : {
                                   durationMs: (0, g.s_)(E, e.config.blendMs),
                                   resolved: E,
-                                  skipped: A,
+                                  skipped: f,
                                   bestRound: c,
                                   rankedRounds: o,
                               };
@@ -441,7 +441,7 @@ function W(e) {
     })(n.clipCandidates);
     if (0 === i.length)
         return (
-            f.GU.info(
+            A.GU.info(
                 `automontage: no usable clip candidates in this session (received ${n.clipCandidates.length}) - skipping montage`,
             ),
             null
@@ -457,17 +457,17 @@ function W(e) {
                               let { localUserId: r, gameId: a, ...s } = n,
                                   l = [],
                                   o = I(e ?? []),
-                                  A = p(o),
-                                  f = (0, d.Q4)(a, o);
+                                  f = p(o),
+                                  A = (0, d.Q4)(a, o);
                               function h(e, t) {
-                                  return f?.isInGame == null || f.isInGame((e + t) / 2);
+                                  return A?.isInGame == null || A.isInGame((e + t) / 2);
                               }
                               for (let e of o) {
                                   let t = e.eventName;
                                   if (null == t) continue;
                                   let n = i[`game:${t}`];
                                   if (null == n) continue;
-                                  let r = m(e, A) ?? e.clipWindow?.startMs ?? e.timestamp_ms,
+                                  let r = m(e, f) ?? e.clipWindow?.startMs ?? e.timestamp_ms,
                                       a = e.clipWindow?.endMs ?? e.timestamp_ms;
                                   h(r, a) && l.push({ startMs: r, endMs: a, kind: "game", padding: n });
                               }
@@ -491,8 +491,8 @@ function W(e) {
                                                       t.timestamp_ms > _ && (_ = t.timestamp_ms));
                                       }
                                       if (_ < o) return [];
-                                      let A = (_ - o) / 1e3 + 1;
-                                      function f(e) {
+                                      let f = (_ - o) / 1e3 + 1;
+                                      function A(e) {
                                           return (0, d.lq)(
                                               [
                                                   ...(function (e) {
@@ -505,7 +505,7 @@ function W(e) {
                                                   })(e),
                                               ],
                                               o,
-                                              A,
+                                              f,
                                           ).map((e) => e.value);
                                       }
                                       let h = (0, c.A)(),
@@ -513,11 +513,11 @@ function W(e) {
                                               laughter: a ?? h.laughterEventThreshold,
                                               shouting: s ?? h.shoutingEventThreshold,
                                           },
-                                          p = l.map((t) => f(e[t].rmsData)),
+                                          p = l.map((t) => A(e[t].rmsData)),
                                           m = (0, u.kV)(p, h),
                                           g = [];
                                       for (let t of i) {
-                                          let n = l.map((n) => f(e[n][E[t]])),
+                                          let n = l.map((n) => A(e[n][E[t]])),
                                               i = (0, u.br)(n, h, I[t]),
                                               r = null != m ? (0, u.ei)(i, m) : i;
                                           l.forEach((e, n) => {
@@ -564,7 +564,7 @@ function W(e) {
                           );
                       if (0 === h.length)
                           return (
-                              f.GU.info(
+                              A.GU.info(
                                   `automontage: preset ${e} matched no events in this session - skipping montage`,
                               ),
                               null
@@ -583,7 +583,7 @@ function W(e) {
                                                 }),
                                                 r.timeline ?? [])) {
                                                     let i = e.signal;
-                                                    if (i.type !== f.Gy.SPEAKING || null == e.timestamp) continue;
+                                                    if (i.type !== A.Gy.SPEAKING || null == e.timestamp) continue;
                                                     let r = `${i.userId}|${e.timestamp}|${i.speakingFlags}`;
                                                     t.has(r) ||
                                                         (t.add(r),
@@ -647,14 +647,14 @@ function W(e) {
                                           });
                                           (n &&
                                               (e.srcStartMs = (function (e, t) {
-                                                  let n = A(t, e, !1);
+                                                  let n = f(t, e, !1);
                                                   if (-1 === n) return e;
                                                   let i = t[n];
                                                   return e < i.endMs ? i.startMs : e;
                                               })(e.srcStartMs, t)),
                                               i &&
                                                   (e.srcEndMs = (function (e, t) {
-                                                      let n = A(t, e, !0);
+                                                      let n = f(t, e, !0);
                                                       if (-1 === n) return e;
                                                       let i = t[n];
                                                       return e < i.endMs ? i.endMs : e;
@@ -701,7 +701,7 @@ function W(e) {
                                       }
                                       return (
                                           s.length > 0 &&
-                                              f.GU.info(
+                                              A.GU.info(
                                                   `automontage: removed ${s.length} lowest-scored section(s) to fit the ${n}ms maximum (durationMs=${l})`,
                                               ),
                                           { kept: r.filter((e) => null != e), removed: s, durationMs: l }
@@ -747,7 +747,7 @@ function W(e) {
                                               (Number.isFinite(l) || (r++, (l = 0)), (i[a + 1] = i[a] + l));
                                           }),
                                           r > 0 &&
-                                              f.GU.warn(
+                                              A.GU.warn(
                                                   `automontage: ignored ${r} non-finite event score(s) while scoring sections`,
                                               ),
                                           (t, n) => {
@@ -761,14 +761,14 @@ function W(e) {
                                   })((o = [...s].sort((e, t) => e.timestamp_ms - t.timestamp_ms)), (0, d.Q4)(l, o))),
                           });
                       return 0 === N.resolved.length
-                          ? (f.GU.info(
+                          ? (A.GU.info(
                                 N.trimmedSectionCount > 0
                                     ? `automontage: preset ${e} - all ${N.trimmedSectionCount} resolved section(s) were removed to fit the ${t.maxDurationMs}ms maximum - skipping montage`
                                     : `automontage: preset ${e} - no candidate clip covers any of the ${N.requestedSectionCount} requested sections (candidates=${i.length}, skipped=${N.skipped.length}) - skipping montage`,
                             ),
                             null)
                           : N.durationMs < t.minDurationMs
-                            ? (f.GU.info(
+                            ? (A.GU.info(
                                   `automontage: preset ${e} duration ${N.durationMs}ms is below the ${t.minDurationMs}ms minimum - skipping montage`,
                               ),
                               null)

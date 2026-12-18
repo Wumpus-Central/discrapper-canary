@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => L, Bz: () => N, EM: () => u, Xi: () => S, iA: () => f }), n(134528), n(947204), n(321073));
+(n.d(t, { Ay: () => L, Bz: () => N, EM: () => u, Xi: () => S, iA: () => A }), n(134528), n(947204), n(321073));
 var i = n(855986),
     r = n(205693),
     a = n(73153),
@@ -10,8 +10,8 @@ var i = n(855986),
 let u = S(c.x.DEFAULT, d.zWA.TRANSPORT, 0),
     _ = u,
     E = {},
-    A = new Map(),
-    f = {
+    f = new Map(),
+    A = {
         availableOutgoingBitrate: !0,
         bitrate: !0,
         bitrateTarget: !0,
@@ -124,7 +124,7 @@ class y extends i.Ay.Store {
     }
     getSimulcastDebugOverride(e, t) {
         let n = I(e, t);
-        return A.has(n) ? A.get(n) : c.r8.NO_OVERRIDE;
+        return f.has(n) ? f.get(n) : c.r8.NO_OVERRIDE;
     }
 }
 let L = new y(a.h, {
@@ -167,15 +167,15 @@ let L = new y(a.h, {
     },
     RTC_DEBUG_SET_SIMULCAST_OVERRIDE: function (e) {
         let { userId: t, context: n, quality: i } = e;
-        A.set(I(t, n), i);
+        f.set(I(t, n), i);
     },
     VOICE_CHANNEL_SELECT: function (e) {
-        null != e.channelId && (O(), A.clear(), T.clear());
+        null != e.channelId && (O(), f.clear(), T.clear());
     },
     RTC_CONNECTION_VIDEO: function (e) {
         if (null === e.streamId) {
             let t = I(e.userId, e.context);
-            A.set(t, c.r8.NO_OVERRIDE);
+            f.set(t, c.r8.NO_OVERRIDE);
         }
     },
     MEDIA_ENGINE_CONNECTION_STATS: function (e) {
@@ -274,7 +274,7 @@ let L = new y(a.h, {
                                 else if ("object" == typeof s && null !== s) {
                                     let n = "object" == typeof t && null !== t ? t : {};
                                     r[a] = e(s, n, i);
-                                } else if (a in f && "number" == typeof s) {
+                                } else if (a in A && "number" == typeof s) {
                                     let e = (r[a] = Array.isArray(t) ? t : []);
                                     (e.push({ value: s, time: i }), e.length > 600 && e.shift());
                                 } else r[a] = s;

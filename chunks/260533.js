@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(320448),
     _ = n(793574),
     E = n(915089),
-    A = n(895220),
-    f = n(453997),
+    f = n(895220),
+    A = n(453997),
     h = n(439096),
     I = n(232212),
     p = n(980504),
@@ -24,13 +24,13 @@ n.d(
         A: function (e) {
             let { channel: t, isInteractive: n, analyticsLocations: S, onViewClick: N } = e,
                 C = (0, E.GV)(),
-                O = (0, A.A)(p._T),
+                O = (0, f.A)(p._T),
                 R = r.useMemo(() => [...S, _.A.SOUNDBOARD_NITRO_SOUNDS_QUICK_ACCESS_BANNER], [S]),
                 y = r.useMemo(
                     () =>
                         O.slice(0, 3).map((e) => ({
                             ...e,
-                            type: f.p.DEFAULT,
+                            type: A.p.DEFAULT,
                             analyticsLocationSection: _.A.SOUNDBOARD_NITRO_SOUNDS_SECTION,
                         })),
                     [O],

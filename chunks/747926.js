@@ -9,8 +9,8 @@ var i = n(284009),
     u = n(267102),
     _ = n(374710),
     E = n(976860),
-    A = n(378570),
-    f = n(431725),
+    f = n(378570),
+    A = n(431725),
     h = n(940382),
     I = n(253932),
     p = n(799704),
@@ -26,20 +26,20 @@ function O(e, t, n) {
     let i = { state: { hideThreadCallUI: !0 } };
     if (t || !I.SY.getSetting() || __OVERLAY__) {
         (a.h.dispatch({ type: "SIDEBAR_CLOSE", baseChannelId: e.parent_id }),
-            null != n ? (0, A.N9)(e, { ...i, source: n }) : (0, A.iN)(e.id, i));
+            null != n ? (0, f.N9)(e, { ...i, source: n }) : (0, f.iN)(e.id, i));
         return;
     }
     r()(null != e.parent_id, "all threads must have parents");
     let s = e.getGuildId();
     if (null != s && null != p.Ay.getGuildSidebarState(s)) {
         (a.h.dispatch({ type: "SIDEBAR_CLOSE", baseChannelId: e.parent_id }),
-            null != n ? (0, A.N9)(e, { ...i, source: n }) : (0, A.iN)(e.id, i));
+            null != n ? (0, f.N9)(e, { ...i, source: n }) : (0, f.iN)(e.id, i));
         return;
     }
     let l = g.Ay.getChannelId();
-    (e.parent_id === l || (0, C.mP)(l) || (0, A.iN)(e.parent_id),
+    (e.parent_id === l || (0, C.mP)(l) || (0, f.iN)(e.parent_id),
         (0, E.pX)(
-            (0, d.V1)(N.BVt.CHANNEL_THREAD_VIEW((0, f.j0)(e), (0, C.mP)(l) ? C.VV.GUILD_HOME : e.parent_id, e.id)),
+            (0, d.V1)(N.BVt.CHANNEL_THREAD_VIEW((0, A.j0)(e), (0, C.mP)(l) ? C.VV.GUILD_HOME : e.parent_id, e.id)),
             e.isForumPost() ? { source: S.H9.FORUM } : void 0,
         ),
         setTimeout(() => {
@@ -64,7 +64,7 @@ n.d(
                 r()(!__OVERLAY__, "Cannot create threads in the overlay."),
                 (0, o.zV)(N.HAw.THREAD_CREATION_STARTED, { location: n, channel_id: e.id, guild_id: e.guild_id }),
                 u.Uw.dispatch(N.jej.POPOUT_CLOSE),
-                g.Ay.getChannelId() !== e.id && (0, A.iN)(e.id),
+                g.Ay.getChannelId() !== e.id && (0, f.iN)(e.id),
                 "" === m.A.getDraft(e.id, m.C.FirstThreadMessage))
             ) {
                 let t = m.A.getDraft(e.id, m.C.ChannelMessage);

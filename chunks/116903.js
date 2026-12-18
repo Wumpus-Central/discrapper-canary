@@ -36,8 +36,8 @@ function c(e) {
             scrollToStart: u,
             scrollToEnd: _,
             onNavigatePreviousAtStart: E,
-            onNavigateNextAtEnd: A,
-            setFocus: f,
+            onNavigateNextAtEnd: f,
+            setFocus: A,
             setFocusOnList: h,
             preserveFocusPosition: I = !0,
             useVirtualFocus: p = !1,
@@ -63,9 +63,9 @@ function c(e) {
     }, [c]);
     let L = i.useCallback(
             (e, t) => {
-                O.current && (f ?? y)(e, t);
+                O.current && (A ?? y)(e, t);
             },
-            [f],
+            [A],
         ),
         b = i.useCallback(
             (e) => {
@@ -172,8 +172,8 @@ function c(e) {
         G = i.useCallback(async () => {
             let e = await v.getNextFocusableElement(w),
                 t = e?.getAttribute(s.eM);
-            null != t ? D(t) : null == e && null != A && A();
-        }, [v, w, A, D]),
+            null != t ? D(t) : null == e && null != f && f();
+        }, [v, w, f, D]),
         x = i.useCallback(async () => {
             let e = await v.getPreviousFocusableElement(w),
                 t = e?.getAttribute(s.eM);

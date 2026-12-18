@@ -20,10 +20,10 @@ var u =
         (r.EMBED_SYNC = "embed_sync"),
         r);
 let E = "https://api.spotify.com/v1";
-function A(e) {
+function f(e) {
     return `?utm_source=discord&utm_medium=${e}`;
 }
-let f = Object.freeze({
+let A = Object.freeze({
     PROFILE: `${E}/me`,
     NOTIFICATIONS_PLAYER: `${E}/me/notifications/player`,
     PLAYER: `${E}/me/player`,
@@ -33,20 +33,20 @@ let f = Object.freeze({
     PLAYER_REPEAT: `${E}/me/player/repeat`,
     WEB_OPEN: function (e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "desktop";
-        return `https://open.spotify.com/${encodeURIComponent(e)}/${encodeURIComponent(t)}${A(n)}`;
+        return `https://open.spotify.com/${encodeURIComponent(e)}/${encodeURIComponent(t)}${f(n)}`;
     },
     IMAGE: (e) => `https://i.scdn.co/image/${encodeURIComponent(e)}`,
     EMBED: function (e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "desktop";
-        return `https://open.spotify.com/embed${e}${A(t)}`;
+        return `https://open.spotify.com/embed${e}${f(t)}`;
     },
     PLAYER_OPEN: function (e, t) {
         let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
             i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "desktop";
-        return `${o}:${encodeURIComponent(e)}:${encodeURIComponent(t)}${n ? A(i) : ""}`;
+        return `${o}:${encodeURIComponent(e)}:${encodeURIComponent(t)}${n ? f(i) : ""}`;
     },
-    WEB_HOME: `https://open.spotify.com/${A("desktop")}`,
-    PREMIUM_SITE: `https://www.spotify.com/premium/${A("desktop")}`,
+    WEB_HOME: `https://open.spotify.com/${f("desktop")}`,
+    PREMIUM_SITE: `https://www.spotify.com/premium/${f("desktop")}`,
     INSTALL_ATTRIBUTION: (e) => `https://app.adjust.com/bdyga9?campaign=${e}`,
     APP_STORE: (0, s.m0)()
         ? "https://play.google.com/store/apps/details?id=com.spotify.music&hl=en_US&gl=US"
@@ -80,7 +80,7 @@ n.d(
             }
         },
         Qp: _,
-        RQ: f,
+        RQ: A,
         UN: ["open.spotify.com", "www.spotify.com"],
         gY: o,
         pH: function (e) {

@@ -1,4 +1,4 @@
-n.d(t, { kU: () => p, EN: () => _, CC: () => f, c0: () => h, M: () => A, Xj: () => E, YC: () => I, eP: () => u });
+n.d(t, { kU: () => p, EN: () => _, CC: () => A, c0: () => h, M: () => f, Xj: () => E, YC: () => I, eP: () => u });
 var i,
     r = n(468311),
     a = n(706121),
@@ -157,7 +157,7 @@ let _ = {
                 "https://cdn.discordapp.com/assets/content/308dac35a706f85d70cbc6f9908bbd7b1c8e476a77d9e8cfe840c9971bbfe2c2.png",
         },
     },
-    A = {
+    f = {
         [o.r.BADDIE_DEFAULT]: {
             layer: "https://cdn.discordapp.com/assets/content/7b9726bacbfe8e327ba65a8a89ec5997e7de032ceb4db3e6bf60a266dd07bc07.png",
             thumbnail:
@@ -509,7 +509,7 @@ let _ = {
                 "https://cdn.discordapp.com/assets/content/e48d7443a8d5f24d7d83b1fa383207099c57808d1ed20905065b45dfa64bee2f.png",
         },
     },
-    f = {
+    A = {
         [s.D.CHILL]: {
             layer: "https://cdn.discordapp.com/assets/content/e9ab4e79b0b185d1fbd0a99813e4c20b7816d96fb1ebcb29347f6c6ed204efd0.png",
             thumbnail:

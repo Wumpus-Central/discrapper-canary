@@ -32,11 +32,11 @@ function _() {
 function E() {
     u(s.pause.bind(s));
 }
-function A() {
+function f() {
     u(s.stop.bind(s));
 }
-class f extends a.A {
-    actions = { VIBING_WUMPUS_PLAY_MUSIC: _, VIBING_WUMPUS_STOP_MUSIC: A, VIBING_WUMPUS_PAUSE_MUSIC: E };
+class A extends a.A {
+    actions = { VIBING_WUMPUS_PLAY_MUSIC: _, VIBING_WUMPUS_STOP_MUSIC: f, VIBING_WUMPUS_PAUSE_MUSIC: E };
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

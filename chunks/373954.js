@@ -11,8 +11,8 @@ var d = n(611599),
     u = n(9302),
     _ = n(652215);
 let E = new d.Vy("LegacyOverlayLogger"),
-    A = null,
-    f = !1,
+    f = null,
+    A = !1,
     h = null,
     I = {
         log: console.log.bind(console),
@@ -132,9 +132,9 @@ function V(e) {
 __OVERLAY__ &&
     (function (e) {
         if (__OVERLAY__) {
-            if (f) return I.warn("Overlay logger already set up, skipping duplicate setup");
-            ((f = !0),
-                (A = {
+            if (A) return I.warn("Overlay logger already set up, skipping duplicate setup");
+            ((A = !0),
+                (f = {
                     log: (t, n) => m({ level: "log", message: t, context: n }, e),
                     info: (t, n) => m({ level: "info", message: t, context: n }, e),
                     warn: (t, n) => m({ level: "warn", message: t, context: n }, e),
@@ -143,65 +143,65 @@ __OVERLAY__ &&
                 }).info("Overlay logger initialized"),
                 (console.log = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.log(...t), null != A))
+                    if ((I.log(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.log(e);
+                            f.log(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.info = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.info(...t), null != A))
+                    if ((I.info(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.info(e);
+                            f.info(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.warn = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.warn(...t), null != A))
+                    if ((I.warn(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.warn(e);
+                            f.warn(e);
                         } catch (e) {
                             I.error("[Logger Error]", e);
                         }
                 }),
                 (console.error = function () {
                     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
-                    if ((I.error(...t), null != A))
+                    if ((I.error(...t), null != f))
                         try {
                             let e = g(t)
                                 .map((e) => T(e))
                                 .join(" ");
-                            A.error(e);
+                            f.error(e);
                         } catch (e) {}
                 }),
                 window.addEventListener(
                     "error",
                     (e) => {
-                        if (null != A)
+                        if (null != f)
                             try {
                                 if (null != e.target && e.target !== window) {
                                     let t = e.target;
-                                    A.error(`Resource failed to load: ${t.src || t.href || "unknown"}`, {
+                                    f.error(`Resource failed to load: ${t.src || t.href || "unknown"}`, {
                                         type: "resource_error",
                                         tagName: t.tagName,
                                         src: t.src,
                                         href: t.href,
                                     });
                                 } else
-                                    A.crash(`Uncaught error: ${e.message}`, {
+                                    f.crash(`Uncaught error: ${e.message}`, {
                                         message: e.message,
                                         filename: e.filename,
                                         lineno: e.lineno,
@@ -217,7 +217,7 @@ __OVERLAY__ &&
                     !0,
                 ),
                 window.addEventListener("unhandledrejection", (e) => {
-                    if (null != A)
+                    if (null != f)
                         try {
                             let t = "Unhandled promise rejection",
                                 n = {};
@@ -226,15 +226,15 @@ __OVERLAY__ &&
                                   (n = { name: e.reason.name, message: e.reason.message, stack: e.reason.stack }))
                                 : ("string" == typeof e.reason && (t = `Unhandled promise rejection: ${e.reason}`),
                                   (n = { reason: e.reason })),
-                                A.crash(t, n));
+                                f.crash(t, n));
                         } catch (t) {
                             I.error("[Failed to log rejection]", t, e);
                         }
                 }),
                 window.addEventListener("securitypolicyviolation", (e) => {
-                    if (null != A)
+                    if (null != f)
                         try {
-                            A.error("Security policy violation", {
+                            f.error("Security policy violation", {
                                 violatedDirective: e.violatedDirective,
                                 effectiveDirective: e.effectiveDirective,
                                 blockedURI: e.blockedURI,
@@ -247,12 +247,12 @@ __OVERLAY__ &&
                         }
                 }),
                 window.addEventListener("beforeunload", () => {
-                    (null != A && A.info("Overlay unloading"), null != h && clearInterval(h));
+                    (null != f && f.info("Overlay unloading"), null != h && clearInterval(h));
                 }),
                 (h = window.setInterval(() => {
-                    if (null != A)
+                    if (null != f)
                         try {
-                            A.log("Heartbeat", {
+                            f.log("Heartbeat", {
                                 timestamp: Date.now(),
                                 memory: performance.memory
                                     ? {

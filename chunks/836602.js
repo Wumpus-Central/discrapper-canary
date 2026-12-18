@@ -10,8 +10,8 @@ let c = {},
     u = {},
     _ = {},
     E = { pendingGlobalName: "global_name", pendingNickname: "nick", pendingPronouns: "pronouns", pendingBio: "bio" },
-    A = new Set([...d.Cr, "373", o.Hy]),
-    f = {},
+    f = new Set([...d.Cr, "373", o.Hy]),
+    A = {},
     h = u,
     I = l.XlH.CLOSED,
     p = {};
@@ -25,7 +25,7 @@ function T() {
     h = u;
 }
 function S() {
-    ((f = {}), (p = {}));
+    ((A = {}), (p = {}));
 }
 function N() {
     (S(), T(), g());
@@ -42,7 +42,7 @@ class C extends r.Ay.Store {
         return p[e ?? l.ME] ?? _;
     }
     getPendingChanges(e) {
-        return f[e ?? l.ME] ?? c;
+        return A[e ?? l.ME] ?? c;
     }
     getTryItOutChanges() {
         return h;
@@ -51,7 +51,7 @@ class C extends r.Ay.Store {
         return Object.values(h).some((e) => void 0 !== e);
     }
     hasUnsavedChanges() {
-        return Object.values(f).some((e) => Object.values(e).some((e) => void 0 !== e));
+        return Object.values(A).some((e) => Object.values(e).some((e) => void 0 !== e));
     }
     showNotice() {
         return !!(
@@ -78,11 +78,11 @@ let O = new C(a.h, {
     },
     USER_PROFILE_SETTINGS_INIT: function (e) {
         let { guildId: t } = e;
-        ((i = null == t || A.has(t) ? void 0 : t), (I = l.XlH.OPEN), (p = {}));
+        ((i = null == t || f.has(t) ? void 0 : t), (I = l.XlH.OPEN), (p = {}));
     },
     USER_PROFILE_SETTINGS_SET_GUILD: function (e) {
         let { guildId: t } = e;
-        ((i = null == t || A.has(t) ? void 0 : t), (p = {}));
+        ((i = null == t || f.has(t) ? void 0 : t), (p = {}));
     },
     USER_PROFILE_SETTINGS_CLOSE: g,
     USER_PROFILE_SETTINGS_RESET_AND_CLOSE_FORM: N,
@@ -102,7 +102,7 @@ let O = new C(a.h, {
     USER_PROFILE_SETTINGS_SET_PENDING_CHANGES: function (e) {
         let { type: t, guildId: n, ...i } = e,
             r = n ?? l.ME;
-        ((f[r] = { ...f[r], ...i }),
+        ((A[r] = { ...A[r], ...i }),
             (function (e, t) {
                 let n = p[e];
                 if (null == n) return;
@@ -158,8 +158,8 @@ let O = new C(a.h, {
         p = {};
     },
     USER_PROFILE_SETTINGS_RESET_PENDING_ACCOUNT_CHANGES: function () {
-        f = Object.fromEntries(
-            Object.entries(f).map((e) => {
+        A = Object.fromEntries(
+            Object.entries(A).map((e) => {
                 let [t, n] = e;
                 return [
                     t,
@@ -178,8 +178,8 @@ let O = new C(a.h, {
         );
     },
     USER_PROFILE_SETTINGS_RESET_PENDING_PROFILE_CHANGES: function () {
-        f = Object.fromEntries(
-            Object.entries(f).map((e) => {
+        A = Object.fromEntries(
+            Object.entries(A).map((e) => {
                 let [t, n] = e;
                 return [
                     t,
@@ -200,12 +200,12 @@ let O = new C(a.h, {
     USER_PROFILE_SETTINGS_RESET_PENDING_CHANGES: S,
     USER_PROFILE_SETTINGS_RESET_TRY_IT_OUT_CHANGES: T,
     USER_PROFILE_SETTINGS_RESET_PENDING_LEGACY_USERNAME_DISABLED: function () {
-        if ((f[l.ME] ?? {})?.pendingLegacyUsernameDisabled === void 0) return !1;
-        f[l.ME] = { ...f[l.ME], pendingLegacyUsernameDisabled: void 0 };
+        if ((A[l.ME] ?? {})?.pendingLegacyUsernameDisabled === void 0) return !1;
+        A[l.ME] = { ...A[l.ME], pendingLegacyUsernameDisabled: void 0 };
     },
     USER_PROFILE_SETTINGS_RESET_PENDING_PRIMARY_GUILD_CHANGES: function () {
-        if ((f[l.ME] ?? {})?.pendingPrimaryGuildId === void 0) return !1;
-        f[l.ME] = { ...f[l.ME], pendingPrimaryGuildId: void 0 };
+        if ((A[l.ME] ?? {})?.pendingPrimaryGuildId === void 0) return !1;
+        A[l.ME] = { ...A[l.ME], pendingPrimaryGuildId: void 0 };
     },
     USER_PROFILE_UPDATE_FAILURE: function (e) {
         let { guildId: t, errors: n } = e;
@@ -213,4 +213,4 @@ let O = new C(a.h, {
     },
     LOGOUT: N,
 });
-n.d(t, {}, { A: O, _: A });
+n.d(t, {}, { A: O, _: f });

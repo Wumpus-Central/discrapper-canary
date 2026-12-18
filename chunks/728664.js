@@ -38,11 +38,11 @@ let E = new _(l.h, {
         c.reset();
     },
 });
-var A = n(120570);
-let f = [r.A, E, A.A];
+var f = n(120570);
+let A = [r.A, E, f.A];
 function h() {
     let e = new Set();
-    for (let t of f) for (let n of t.getRetainedConversationIds()) e.add(n);
+    for (let t of A) for (let n of t.getRetainedConversationIds()) e.add(n);
     d.A.retainWhere((t) => e.has(t));
 }
 class I extends i.A {

@@ -35,7 +35,7 @@ class E extends r.Ay.Store {
         return u;
     }
 }
-let A = new E(a.h, {
+let f = new E(a.h, {
     LOGOUT: function () {
         if (null == o && null == d && !c && !u) return !1;
         ((o = null), (d = null), (c = !1), (u = !1));
@@ -65,4 +65,4 @@ let A = new E(a.h, {
         u = a;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

@@ -10,8 +10,8 @@ var i = n(613412),
     u = n(129230),
     _ = n(499785),
     E = n(652215);
-let A = new d.A("ConnectedAccounts"),
-    f = {
+let f = new d.A("ConnectedAccounts"),
+    A = {
         fetch: l.q,
         async authorize(e) {
             let {
@@ -32,9 +32,9 @@ let A = new d.A("ConnectedAccounts"),
                     : null != a && _.append("two_way_link", String(a)),
                 null != o && _.append("handle", o),
                 (d = d + "?" + _.toString()));
-            let A = await r.Bo.get({ url: d, oldFormErrors: !0, rejectWithError: (0, r.fT)() }),
-                { state: f } = (0, s.vA)(A.body.url ?? "");
-            return (null != f && c.A.addPendingAuthorizedState(f), A);
+            let f = await r.Bo.get({ url: d, oldFormErrors: !0, rejectWithError: (0, r.fT)() }),
+                { state: A } = (0, s.vA)(f.body.url ?? "");
+            return (null != A && c.A.addPendingAuthorizedState(A), f);
         },
         callback: o.Q,
         connect: (e, t, n, a, s) =>
@@ -114,10 +114,10 @@ let A = new d.A("ConnectedAccounts"),
                 rejectWithError: (0, r.fT)(),
             }),
         async completeTwoWayLink(e, t, n, i, r) {
-            if (null == t) return void A.error("Two-way link: missing authorize location");
+            if (null == t) return void f.error("Two-way link: missing authorize location");
             let { code: a, error: l, errorDescription: d } = (0, s.vA)(t);
             return null != l
-                ? void A.error("Two-way link: missing authorize code", { error: l, errorDescription: d })
+                ? void f.error("Two-way link: missing authorize code", { error: l, errorDescription: d })
                 : await (0, o.Q)(e, { code: n, state: i, two_way_link_code: a, token_redirect_uri: r });
         },
         sessionHandoff: function (e, t, n, i, a) {
@@ -135,4 +135,4 @@ let A = new d.A("ConnectedAccounts"),
             return r.Bo.get({ url: i, body: { state: t }, rejectWithError: !0 });
         },
     };
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

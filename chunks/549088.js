@@ -27,8 +27,8 @@ function _(e) {
     });
 }
 var E = n(815390),
-    A = n(289873),
-    f = n(534514),
+    f = n(289873),
+    A = n(534514),
     h = n(834730),
     I = n(573435),
     p = n(726249),
@@ -53,9 +53,9 @@ function M(e) {
         (0, i.jsxs)("div", {
             className: P.iE,
             children: [
-                o ? (0, i.jsx)(A.y, {}) : null,
+                o ? (0, i.jsx)(f.y, {}) : null,
                 null != a ? a : (0, i.jsx)("div", { className: s()(P.wx, r) }),
-                (0, i.jsx)(f.D, { variant: "heading-lg/semibold", className: P.Qq, children: t }),
+                (0, i.jsx)(A.D, { variant: "heading-lg/semibold", className: P.Qq, children: t }),
                 null != n ? n : null,
                 l
                     ? (0, i.jsx)(h.E, {
@@ -99,14 +99,14 @@ function w(e) {
                 }));
         }, [n?.id, s, o]),
         E = (0, d.bG)([C.Ay, S.A], () => S.A.getChannel(C.Ay.getChannelId())),
-        A = (0, d.bG)([N.A], () => N.A.can(D.xBc.SEND_MESSAGES, E)),
-        f = null != t,
-        h = null == t && A && (!u || null != o),
+        f = (0, d.bG)([N.A], () => N.A.can(D.xBc.SEND_MESSAGES, E)),
+        A = null != t,
+        h = null == t && f && (!u || null != o),
         I = [];
     return (
         (null != t || null != s) &&
             (null != s && I.push({ variant: "secondary", text: v.intl.string(v.t.cpT0Cq), onClick: c }),
-            f &&
+            A &&
                 I.push({
                     variant: "primary",
                     text:
@@ -163,7 +163,7 @@ function x(e) {
                 (0, i.jsxs)("div", {
                     className: P.fv,
                     children: [
-                        (0, i.jsx)(f.D, {
+                        (0, i.jsx)(A.D, {
                             variant: "heading-xl/semibold",
                             color: "text-strong",
                             children: v.intl.format(v.t["1Q+p1k"], { appName: t.name }),

@@ -9,8 +9,8 @@ var i = n(192308),
     u = n(118517),
     _ = n(853145),
     E = n(138298),
-    A = n(940382),
-    f = n(931664),
+    f = n(940382),
+    A = n(931664),
     h = n(631576),
     I = n(799704),
     p = n(734057),
@@ -49,18 +49,18 @@ function D(e) {
                 s = e ?? C.Ay.getChannelId(a),
                 l = p.A.getChannel(s),
                 u = I.Ay.getSection(s, l?.isDM()) === b.YvQ.SIDEBAR_CHAT ? I.Ay.getSidebarState(s) : null,
-                _ = u?.type === A.PE.VIEW_CHANNEL ? u.channelId : null;
+                _ = u?.type === f.PE.VIEW_CHANNEL ? u.channelId : null;
             if (!1 === v(s) || !1 === v(_)) return !1;
             if (L._.hasSubscribers(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL))
                 return (L._.dispatch(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL), !1);
             if (L._.hasSubscribers(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE))
                 return (L._.dispatch(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE), !1);
-            if (null != s && u?.type === A.PE.CREATE_THREAD) return (E.A.closeChannelSidebar(s), !1);
-            let f = P(s),
+            if (null != s && u?.type === f.PE.CREATE_THREAD) return (E.A.closeChannelSidebar(s), !1);
+            let A = P(s),
                 h = P(_);
             return (
-                null == s || f || h || null == u
-                    ? null != s && !f && !1 !== m.A.isAtBottom(s) && o.A.getChatOpen(s)
+                null == s || A || h || null == u
+                    ? null != s && !A && !1 !== m.A.isAtBottom(s) && o.A.getChatOpen(s)
                         ? r.A.updateChatOpen(s, !1)
                         : L._.dispatch(b.jej.SCROLLTO_PRESENT)
                     : E.A.closeChannelSidebar(s),
@@ -74,7 +74,7 @@ function v(e) {
         if (T.A.isEditingAny(e)) return (s.A.endEditMessage(e), !1);
         if (null != _.A.getPendingReply(e)) return ((0, u.Jx)(e), !1);
         if (null != g.A.getScheduledMessage(e)) return (a.A.clearDraft(e, g.C.ScheduledMessage), !1);
-        if (null != f.A.getStickerPreview(e, g.C.ChannelMessage)) return ((0, h.x5)(e, g.C.ChannelMessage), !1);
+        if (null != A.A.getStickerPreview(e, g.C.ChannelMessage)) return ((0, h.x5)(e, g.C.ChannelMessage), !1);
     }
 }
 function P(e) {

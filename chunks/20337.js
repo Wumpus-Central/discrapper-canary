@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(192308),
     r = n(186111),
     a = n(723702),
@@ -49,4 +49,4 @@ class E extends l.A {
         this.isUserBusy() ? this.schedule(3e4) : ((this.fired = !0), (0, _.hs)(s.w.NPS_TRIGGER));
     }
 }
-let A = new E({ enabled: (0, a.xl)() && !__OVERLAY__, isPlatformBusy: () => (0, i.ue)() || r.A.hasLayers() });
+let f = new E({ enabled: (0, a.xl)() && !__OVERLAY__, isPlatformBusy: () => (0, i.ue)() || r.A.hasLayers() });

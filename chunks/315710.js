@@ -13,8 +13,8 @@ function _(e) {
     var t, n, r;
     let _,
         E,
-        A,
         f,
+        A,
         h,
         I = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
     ((t = I.returnRef),
@@ -22,19 +22,19 @@ function _(e) {
         (r = !0 === I.disableReturn),
         (_ = i.useRef(a?.activeElement)),
         (E = i.useRef(null)),
-        (A = i.useRef(t)),
-        (f = i.useRef(n)),
+        (f = i.useRef(t)),
+        (A = i.useRef(n)),
         (h = i.useRef(r)),
         l(() => {
-            (null != e.current && (E.current = e.current), (A.current = t), (f.current = n), (h.current = r));
+            (null != e.current && (E.current = e.current), (f.current = t), (A.current = n), (h.current = r));
         }),
         l(() => {
-            let e = null == E.current ? null : { containerElementRef: E, disabledRef: f, sequence: d++ };
+            let e = null == E.current ? null : { containerElementRef: E, disabledRef: A, sequence: d++ };
             return (
                 null != e && c.add(e),
                 () => {
-                    if (!f.current && !h.current) {
-                        let t = o(A.current?.current ?? null);
+                    if (!A.current && !h.current) {
+                        let t = o(f.current?.current ?? null);
                         if (null != (t ?? _.current)) {
                             let n = !0,
                                 i = [],
@@ -55,12 +55,12 @@ function _(e) {
                             }
                             n &&
                                 requestAnimationFrame(() => {
-                                    let t = A.current?.current ?? null,
+                                    let t = f.current?.current ?? null,
                                         n = o(t),
                                         r = n?.isConnected ? n : _.current,
                                         s = E.current?.ownerDocument ?? a,
                                         u = s?.activeElement,
-                                        f = l || d;
+                                        A = l || d;
                                     Array.from(c).some((t) => {
                                         let n, i;
                                         return (
@@ -69,7 +69,7 @@ function _(e) {
                                             t.containerElementRef.current?.contains(u) === !0 &&
                                             ((n = null != e && t.sequence < e.sequence),
                                             (i = null != r && t.containerElementRef.current?.contains(r) === !0),
-                                            !f || !n || !i)
+                                            !A || !n || !i)
                                         );
                                     }) ||
                                         null == r ||

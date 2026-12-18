@@ -18,8 +18,8 @@ n.d(
                     user: t,
                     guildId: n,
                     channelId: a,
-                    nick: A,
-                    className: f,
+                    nick: f,
+                    className: A,
                     textClassName: h,
                     disablePopout: I,
                     ignoreModalClicks: p,
@@ -44,7 +44,7 @@ n.d(
                     return (0, i.jsxs)(l.D, {
                         ...a,
                         innerRef: N,
-                        className: s()(E.DV, f, { [E.YR]: I }),
+                        className: s()(E.DV, A, { [E.YR]: I }),
                         onContextMenu: g,
                         onClick: (e) => {
                             (r(e), m?.(e));
@@ -61,7 +61,7 @@ n.d(
                                 variant: "body-sm/normal",
                                 children: (0, i.jsx)(u.A, {
                                     user: t,
-                                    nick: A,
+                                    nick: f,
                                     usernameClass: E.Xh,
                                     hideDiscriminator: !0,
                                 }),

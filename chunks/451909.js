@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(7584),
     _ = n(620181),
     E = n(605275),
-    A = n(704726),
-    f = n(113051),
+    f = n(704726),
+    A = n(113051),
     h = n(677413),
     I = n(863005),
     p = n(253932),
@@ -70,7 +70,7 @@ function B(e) {
     return { match: s().anyScopeRegex(e), parse: (e) => ({ type: "text", content: e[0] }) };
 }
 let V = E.Ay.RULES,
-    H = A.Ay,
+    H = f.Ay,
     j = /^<@!?(\d+)>/,
     W = /^<@&(\d+)>/,
     Y = /^<#(\d+)>/,
@@ -200,7 +200,7 @@ let V = E.Ay.RULES,
             ...H,
             match: (e, t) =>
                 "string" == typeof t.textExclusions && "" !== t.textExclusions
-                    ? (0, A.VC)(t.textExclusions).exec(e)
+                    ? (0, f.VC)(t.textExclusions).exec(e)
                     : null != H.match
                       ? H.match(e, t, "")
                       : null,
@@ -262,7 +262,7 @@ let V = E.Ay.RULES,
             },
         },
         soundboard: {
-            match: s().anyScopeRegex(f.ds),
+            match: s().anyScopeRegex(A.ds),
             parse(e) {
                 let [t, n, i] = e;
                 return { content: `<sound:${n}:${i}>` };
@@ -404,10 +404,10 @@ function Z(e, t) {
             null != i
                 ? I.A.computeAllActiveJoinedThreads(i).map((e) => ({ id: e.id, text: (0, o.m1)(e, y.default, O.A) }))
                 : [],
-        A = c.Ay.getDisambiguatedEmojiContext(i),
-        f = A.getEscapedCustomEmoticonNames(),
-        h = A.getCustomEmoji(),
-        p = A.getCustomEmoticonRegex();
+        f = c.Ay.getDisambiguatedEmojiContext(i),
+        A = f.getEscapedCustomEmoticonNames(),
+        h = f.getCustomEmoji(),
+        p = f.getCustomEmoticonRegex();
     return {
         inline: !0,
         mentionableRoles: d,
@@ -418,10 +418,10 @@ function Z(e, t) {
             return { id: t, text: n };
         }),
         channels: u.concat(_).concat(E),
-        emojiContext: A,
+        emojiContext: f,
         customEmoticonsRegex: p,
         customEmoji: h,
-        textExclusions: f,
+        textExclusions: A,
         isNotification: !1,
     };
 }

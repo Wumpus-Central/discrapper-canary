@@ -16,11 +16,11 @@ let _ = {
         leave: { dotPosition: 0 },
     },
     E = { config: { duration: 2400 }, from: { dotCycle: 2.8 }, reset: !0 };
-function A(e) {
+function f(e) {
     let t = e % 2;
     return t > 1 ? 1 - (t - 1) : t;
 }
-let f = r.memo(function (e) {
+let A = r.memo(function (e) {
         let { dotRadius: t, dotPosition: n, fill: a = "currentColor", spacing: s = 2.5 } = e,
             { focused: d } = (0, c.x)(),
             u = r.useRef(!0);
@@ -46,7 +46,7 @@ let f = r.memo(function (e) {
                 "animate-always",
                 [d],
             ),
-            f = (2 * t * 3 + (t / 4) * 2) / 2;
+            A = (2 * t * 3 + (t / 4) * 2) / 2;
         return (0, i.jsx)(i.Fragment, {
             children: [0, 1, 2].map((e) => {
                 let r = 0.25 * e,
@@ -54,16 +54,16 @@ let f = r.memo(function (e) {
                 return (0, i.jsx)(
                     l.animated.circle,
                     {
-                        cx: n ? n.to([0, 1], [f, o]) : o,
+                        cx: n ? n.to([0, 1], [A, o]) : o,
                         cy: t,
                         r: _.dotCycle
-                            .to((e) => A(e - r))
+                            .to((e) => f(e - r))
                             .to([0, 0.4, 0.8, 1], [0.8 * t, 0.8 * t, t, t])
                             .to((e) => (d ? e : t)),
                         fill: a,
                         style: {
                             opacity: _.dotCycle
-                                .to((e) => A(e - r))
+                                .to((e) => f(e - r))
                                 .to([0, 0.4, 0.8, 1], [0.3, 0.3, 1, 1])
                                 .to((e) => (d ? e : 1)),
                         },
@@ -74,7 +74,7 @@ let f = r.memo(function (e) {
         });
     }),
     h = r.memo(function (e) {
-        let { dotRadius: t, x: n, y: r, hide: a = !1, themed: o = !1, className: E, ref: A } = e,
+        let { dotRadius: t, x: n, y: r, hide: a = !1, themed: o = !1, className: E, ref: f } = e,
             { focused: h } = (0, c.x)();
         return (0, d.p)(
             a,
@@ -88,7 +88,7 @@ let f = r.memo(function (e) {
                 : (0, i.jsx)(
                       "svg",
                       {
-                          ref: A,
+                          ref: f,
                           x: n,
                           y: r,
                           width: 2 * t * 3 + (t / 2) * 2,
@@ -96,11 +96,11 @@ let f = r.memo(function (e) {
                           className: s()(E, u.r, o ? u.S : null),
                           children: (0, i.jsx)(l.animated.g, {
                               style: { opacity: c.to((e) => Math.min(1, Math.max(e, 0))) },
-                              children: (0, i.jsx)(f, { dotRadius: t, dotPosition: c }),
+                              children: (0, i.jsx)(A, { dotRadius: t, dotPosition: c }),
                           }),
                       },
                       _,
                   );
         });
     });
-n.d(t, {}, { U: f, n: h });
+n.d(t, {}, { U: A, n: h });

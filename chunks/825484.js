@@ -17,9 +17,9 @@ n.d(
                     children: u,
                     wrap: _ = !0,
                     fullWidth: E = !1,
-                    fullWidthContainer: A = !1,
+                    fullWidthContainer: f = !1,
                 } = e,
-                f = r.useMemo(() => ({ size: t, fullWidth: E }), [t, E]),
+                A = r.useMemo(() => ({ size: t, fullWidth: E }), [t, E]),
                 h = r.useRef(null),
                 I = (function (e, t, n) {
                     let [i, a] = r.useState(null);
@@ -56,9 +56,9 @@ n.d(
                     wrap: _,
                     padding: d,
                     className: c,
-                    fullWidth: !!A || E,
+                    fullWidth: !!f || E,
                     ref: h,
-                    children: (0, i.jsx)(s.Z.Provider, { value: f, children: u }),
+                    children: (0, i.jsx)(s.Z.Provider, { value: A, children: u }),
                 })
             );
         },

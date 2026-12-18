@@ -9,8 +9,8 @@ let o = {},
     u = {},
     _ = {},
     E = {},
-    A = {},
     f = {},
+    A = {},
     h = {},
     I = {},
     p = {},
@@ -34,7 +34,7 @@ function b(e, t, n) {
 }
 function D() {
     if (i === s.default.locale) return !1;
-    ((i = s.default.locale), (o = {}), (d = {}), (c = {}), (u = {}), (_ = {}), (E = {}), (A = {}), (f = {}));
+    ((i = s.default.locale), (o = {}), (d = {}), (c = {}), (u = {}), (_ = {}), (E = {}), (f = {}), (A = {}));
 }
 class v extends r.Ay.Store {
     static displayName = "SocialLayerStorefrontStore";
@@ -55,10 +55,10 @@ class v extends r.Ay.Store {
         return null != t ? d[t] : null != n ? c[n] : void 0;
     }
     getSkuAssets() {
-        return A;
+        return f;
     }
     getStorefrontMetadata(e) {
-        return f[e];
+        return A[e];
     }
     getStorefrontEntries(e) {
         return u[e];
@@ -123,8 +123,8 @@ class v extends r.Ay.Store {
 }
 let P = new v(a.h, {
     LOGOUT: function () {
-        ((A = {}),
-            (f = {}),
+        ((f = {}),
+            (A = {}),
             (I = {}),
             (p = {}),
             (c = {}),
@@ -188,15 +188,15 @@ let P = new v(a.h, {
                 null == N[n.applicationId] &&
                 ((N[n.applicationId] = i), (N = { ...N })),
             b(i, n.applicationId, { state: "fetched", fetchedAt: Date.now(), storefront: n }),
-            null != n.assets && (A = { ...A, ...n.assets }));
+            null != n.assets && (f = { ...f, ...n.assets }));
     },
     SOCIAL_LAYER_STOREFRONT_PARTIAL_LOAD_SUCCESS: function (e) {
         let { assets: t } = e;
-        A = { ...A, ...t };
+        f = { ...f, ...t };
     },
     SOCIAL_LAYER_STOREFRONT_METADATA_LOAD_SUCCESS: function (e) {
         let { applicationId: t, storefrontMetadata: n } = e;
-        f = { ...f, [t]: n };
+        A = { ...A, [t]: n };
     },
     SOCIAL_LAYER_STOREFRONT_LOAD_FAILURE: function (e) {
         let { guildOrApplicationId: t, eager: n } = e,
@@ -289,7 +289,7 @@ let P = new v(a.h, {
     SOCIAL_LAYER_STOREFRONT_BY_ID_LOAD_SUCCESS: function (e) {
         let { storefrontId: t, storefront: n } = e;
         ((_ = { ..._, [t]: { storefront: n, state: "fetched", fetchedAt: Date.now() } }),
-            null != n.assets && (A = { ...A, ...n.assets }));
+            null != n.assets && (f = { ...f, ...n.assets }));
     },
     SOCIAL_LAYER_STOREFRONT_BY_ID_LOAD_FAILURE: function (e) {
         let { storefrontId: t } = e;

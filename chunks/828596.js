@@ -9,15 +9,15 @@ var i = n(620632),
     u = n(993046),
     _ = n(65238),
     E = n(652215);
-let A = 10 * l.A.Millis.MINUTE,
-    f = l.A.Millis.MINUTE,
+let f = 10 * l.A.Millis.MINUTE,
+    A = l.A.Millis.MINUTE,
     h = l.A.Millis.MINUTE;
 function I(e) {
     let t = c.A.getFetchState(e);
     if (void 0 === t) return !0;
     if ("loading" === t) return !1;
     let n = c.A.getFetchedAt(e);
-    return null == n || Date.now() - n > ("error" === t ? A : f);
+    return null == n || Date.now() - n > ("error" === t ? f : A);
 }
 async function p(e) {
     if (0 !== e.length)
@@ -37,7 +37,7 @@ async function p(e) {
         }
 }
 function m(e) {
-    return e?.type === "error" ? A : h;
+    return e?.type === "error" ? f : h;
 }
 async function g(e) {
     let {

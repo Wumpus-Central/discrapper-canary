@@ -22,7 +22,7 @@ function E(e) {
         ],
     });
 }
-function A(e) {
+function f(e) {
     let { className: t, isVertical: n } = e;
     return (0, i.jsxs)("div", {
         className: _.zc,
@@ -42,11 +42,11 @@ n.d(
     {
         A: function (e) {
             let { channelId: t, className: n, isParticipantsOpen: a, isVertical: l = !1, hideTooltip: o = !1 } = e,
-                f = r.useCallback(
+                A = r.useCallback(
                     (e) => {
                         let { className: t } = e;
                         return a
-                            ? (0, i.jsx)(A, { className: t, isVertical: l })
+                            ? (0, i.jsx)(f, { className: t, isVertical: l })
                             : (0, i.jsx)(E, { className: t, isVertical: l });
                     },
                     [a, l],
@@ -57,7 +57,7 @@ n.d(
                 onClick: function (e) {
                     (e.stopPropagation(), d.A.toggleParticipants(t, !a));
                 },
-                iconComponent: f,
+                iconComponent: A,
                 shouldShowTooltip: !o,
             });
         },

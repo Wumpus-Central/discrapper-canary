@@ -45,7 +45,7 @@ function E(e) {
     for (let n of e.SurveyFlow.Flow) ("Block" === n.Type || "Standard" === n.Type) && null != n.ID && t.push(n.ID);
     return t;
 }
-function A(e) {
+function f(e) {
     let t = [],
         n = [];
     for (let i of e.BlockElements)
@@ -55,8 +55,8 @@ function A(e) {
     return (n.length > 0 && t.push(n), t);
 }
 n(321073);
-var f = n(503698),
-    h = n.n(f),
+var A = n(503698),
+    h = n.n(A),
     I = n(939249),
     p = n(771871),
     m = n(658675),
@@ -285,11 +285,11 @@ var U = n(146587),
     w = n(424355);
 function G(e) {
     let { surveyId: t, survey: n, onClose: a, transitionState: u } = e,
-        { getSurveyResponses: f, setResponse: h, trackDisplayedQuestions: I } = (0, c.i)(),
-        p = f(t),
+        { getSurveyResponses: A, setResponse: h, trackDisplayedQuestions: I } = (0, c.i)(),
+        p = A(t),
         m = (function (e) {
             for (let t of E(e)) {
-                let n = A(e.Blocks[t]);
+                let n = f(e.Blocks[t]);
                 if (n.length > 0 && n[0].length > 0)
                     return { blockId: t, pageIndex: 0, questionIds: n[0], isComplete: !1 };
             }
@@ -337,7 +337,7 @@ function G(e) {
                           let { blockId: n, pageIndex: i, responses: r } = t,
                               a = e.Blocks[n];
                           if (null == a) return [];
-                          let s = A(a);
+                          let s = f(a);
                           return i >= s.length
                               ? []
                               : s[i].filter((t) =>
@@ -392,7 +392,7 @@ function G(e) {
                     a = E(e),
                     s = e.Blocks[n];
                 if (null == s) return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
-                let l = A(s),
+                let l = f(s),
                     o = l[i];
                 if (null != o && o.length > 0)
                     for (let t = o.length - 1; t >= 0; t--) {
@@ -457,7 +457,7 @@ function G(e) {
                                     return { blockId: null, pageIndex: 0, questionIds: [], isComplete: !0 };
                                 if (null != n)
                                     for (let t of a) {
-                                        let i = A(e.Blocks[t]);
+                                        let i = f(e.Blocks[t]);
                                         for (let e = 0; e < i.length; e++)
                                             if (i[e].includes(n))
                                                 return { blockId: t, pageIndex: e, questionIds: i[e], isComplete: !1 };
@@ -469,7 +469,7 @@ function G(e) {
                 let d = a.indexOf(n);
                 for (let t = d + 1; t < a.length; t++) {
                     let n = a[t],
-                        i = A(e.Blocks[n]);
+                        i = f(e.Blocks[n]);
                     if (i.length > 0 && i[0].length > 0)
                         return { blockId: n, pageIndex: 0, questionIds: i[0], isComplete: !1 };
                 }

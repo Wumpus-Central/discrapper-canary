@@ -11,8 +11,8 @@ var o = n(207560),
 (n(787301), n(96358));
 var _ = n(40449),
     E = n(204925),
-    A = n(46742),
-    f = n(146587);
+    f = n(46742),
+    A = n(146587);
 let h = new Set([u.q1.STAGE_CHANNEL_AGE_VERIFICATION_PROMPT, u.q1.START_STAGE_PROMPT, u.q1.STAGE_CHANNEL_RAISE_HAND]),
     I = new Set([
         E.w_.NSFW_SERVER,
@@ -76,10 +76,10 @@ n.d(
         ST: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
             return h.has(e)
-                ? f.intl.string(f.t.lSWVTM)
+                ? A.intl.string(A.t.lSWVTM)
                 : t
-                  ? f.intl.string(A.default["/kgWIg"])
-                  : f.intl.string(f.t.xYXsr6);
+                  ? A.intl.string(f.default["/kgWIg"])
+                  : A.intl.string(A.t.xYXsr6);
         },
         Sr: function (e) {
             return null != e && _.zn.has(e);
@@ -114,16 +114,16 @@ n.d(
                 i = arguments.length > 3 ? arguments[3] : void 0,
                 r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4];
             return h.has(e)
-                ? f.intl.string(f.t["S/xS/w"])
+                ? A.intl.string(A.t["S/xS/w"])
                 : n
-                  ? f.intl.string(A.default.h7qzoa)
+                  ? A.intl.string(f.default.h7qzoa)
                   : r && null != t && null != i
-                    ? f.intl.format(A.default["+Ft5ch"], { handleOnHelpUrlHook: t, handleOnTrustedProvidersHook: i })
+                    ? A.intl.format(f.default["+Ft5ch"], { handleOnHelpUrlHook: t, handleOnTrustedProvidersHook: i })
                     : r && null != t
-                      ? f.intl.format(A.default["22HSSI"], { handleOnHelpUrlHook: t })
+                      ? A.intl.format(f.default["22HSSI"], { handleOnHelpUrlHook: t })
                       : null != t
-                        ? f.intl.format(A.default.RpMIT0, { handleOnHelpUrlHook: t })
-                        : f.intl.string(f.t.HxS3oQ);
+                        ? A.intl.format(f.default.RpMIT0, { handleOnHelpUrlHook: t })
+                        : A.intl.string(A.t.HxS3oQ);
         },
         n2: function () {
             return !T();

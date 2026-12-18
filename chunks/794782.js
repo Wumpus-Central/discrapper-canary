@@ -84,8 +84,8 @@ n.d(
                 scheduledEndTime: u,
                 entityType: _,
                 entityMetadata: E,
-                image: A,
-                recurrenceRule: f,
+                image: f,
+                recurrenceRule: A,
                 eventExceptions: h,
             } = e;
             return {
@@ -97,12 +97,12 @@ n.d(
                 scheduled_end_time: u,
                 entity_type: _,
                 entity_metadata: E ?? null,
-                image: A ?? void 0,
+                image: f ?? void 0,
                 channel_id: d,
                 guild_id: t,
                 creator_id: i.default.getId(),
                 status: s.XG.SCHEDULED,
-                recurrence_rule: l(f),
+                recurrence_rule: l(A),
                 guild_scheduled_event_exceptions: h.map((e) => ({
                     event_exception_id: e.eventExceptionId,
                     event_id: e.eventId,

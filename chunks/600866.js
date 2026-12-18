@@ -31,10 +31,10 @@ function _(e) {
     return "object" == typeof e && null !== e && !Array.isArray(e) && !(e instanceof Date) && !(e instanceof Set);
 }
 let E = new Map();
-function A(e) {
+function f(e) {
     return null === e ? "null" : "object" != typeof e ? typeof e : Array.isArray(e) ? "array" : "object";
 }
-let f = Symbol("version"),
+let A = Symbol("version"),
     h = Object.freeze({}),
     I = new a.A("LibdiscoreStore");
 function p(e) {
@@ -162,8 +162,8 @@ class T {
         return null == t ? null : t.root;
     }
     _derivedVersion(e) {
-        let t = e[f];
-        return (null == t && (e[f] = t = this.nextVersion()), t);
+        let t = e[A];
+        return (null == t && (e[A] = t = this.nextVersion()), t);
     }
     mapPartitions(e) {
         let t = [],
@@ -359,7 +359,7 @@ class S extends i.il {
                         continue;
                     }
                     let s = r.getAllPartitions(),
-                        f = a.getAllPartitions();
+                        A = a.getAllPartitions();
                     !(function (e, t) {
                         let n = [];
                         (t((e, t) => {
@@ -580,7 +580,7 @@ class S extends i.il {
                                                         case "field-missing":
                                                             n.mismatchedFields.push({
                                                                 fieldName: e,
-                                                                primaryType: A(a.primaryRecord[t.field]),
+                                                                primaryType: f(a.primaryRecord[t.field]),
                                                                 shadowType: "missing",
                                                             });
                                                             break;
@@ -609,7 +609,7 @@ class S extends i.il {
                                                                               ) {
                                                                                   i({
                                                                                       fieldName: o,
-                                                                                      primaryType: A(d),
+                                                                                      primaryType: f(d),
                                                                                       shadowType: "missing",
                                                                                   });
                                                                                   continue;
@@ -627,15 +627,15 @@ class S extends i.il {
                                                                                             (s.add(d), e(o, d, c, s))
                                                                                       : i({
                                                                                             fieldName: o,
-                                                                                            primaryType: A(d),
-                                                                                            shadowType: A(c),
+                                                                                            primaryType: f(d),
+                                                                                            shadowType: f(c),
                                                                                         }));
                                                                           }
                                                                       })(e, t.primaryValue, t.shadowValue)
                                                                 : i({
                                                                       fieldName: e,
-                                                                      primaryType: A(t.primaryValue),
-                                                                      shadowType: A(t.shadowValue),
+                                                                      primaryType: f(t.primaryValue),
+                                                                      shadowType: f(t.shadowValue),
                                                                   });
                                                     }
                                                 }
@@ -676,14 +676,14 @@ class S extends i.il {
                             })(e, n));
                     })(`${this.getName()}:${i}`, (n) => {
                         let i = Object.keys(s),
-                            r = Object.keys(f);
+                            r = Object.keys(A);
                         for (let r of i) {
                             let i = s[r];
-                            if (!Object.prototype.hasOwnProperty.call(f, r)) {
+                            if (!Object.prototype.hasOwnProperty.call(A, r)) {
                                 n(i, t);
                                 continue;
                             }
-                            let a = f[r],
+                            let a = A[r],
                                 l = i.derived.memoized[e],
                                 o = a.derived.memoized[e];
                             if (null != l && l === o) continue;
@@ -691,7 +691,7 @@ class S extends i.il {
                             let d = {};
                             ((i.derived.memoized[e] = d), (a.derived.memoized[e] = d));
                         }
-                        for (let e of r) Object.prototype.hasOwnProperty.call(s, e) || n(t, f[e]);
+                        for (let e of r) Object.prototype.hasOwnProperty.call(s, e) || n(t, A[e]);
                     });
                 }
         });

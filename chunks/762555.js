@@ -21,13 +21,13 @@ function _(e) {
 function E(e, t) {
     return e.editMetadata?.mutedSpeakerIds?.includes(t) === !0 || 0 === (0, l.ud)(e.editMetadata?.speakerVolumes)[t];
 }
-var A =
+var f =
         (((i = {})[(i.UNKNOWN = 0)] = "UNKNOWN"),
         (i[(i.KILL = 1)] = "KILL"),
         (i[(i.MULTIKILL = 2)] = "MULTIKILL"),
         (i[(i.DEATH = 3)] = "DEATH"),
         i),
-    f =
+    A =
         (((r = {})[(r.UNKNOWN = 0)] = "UNKNOWN"),
         (r[(r.LAUGHTER = 1)] = "LAUGHTER"),
         (r[(r.SHOUTING = 2)] = "SHOUTING"),
@@ -76,11 +76,11 @@ n.d(
             let t = e.editMetadata?.end != null ? 1e3 * e.editMetadata.end : e.length;
             return new Date(e.syncTimestamp - (e.length - t)).toISOString();
         },
-        B: f,
+        B: A,
         H5: u,
         HC: h,
         Kb: I,
-        Q_: A,
+        Q_: f,
         Uq: function (e) {
             return new Date(e).toISOString();
         },

@@ -10,7 +10,7 @@ var i = n(477900),
     u = n(615300),
     _ = n(621466),
     E = n(652215);
-class A extends r.PureComponent {
+class f extends r.PureComponent {
     _ref = r.createRef();
     _height = 0;
     _width = 0;
@@ -172,7 +172,7 @@ class A extends r.PureComponent {
                 }));
     };
 }
-var f = n(699426),
+var A = n(699426),
     h = n(806931),
     I = n(155819);
 let p = { top: 80, bottom: 132, left: 80, right: 80 },
@@ -206,7 +206,7 @@ function S(e) {
             orientation: g[c],
             usePointerEvents: !0,
         }),
-        A = r.useCallback(
+        f = r.useCallback(
             (e) => {
                 0 === e.button &&
                     (e.preventDefault(),
@@ -218,7 +218,7 @@ function S(e) {
             [_, n],
         );
     return (0, i.jsx)("div", {
-        onPointerDown: A,
+        onPointerDown: f,
         className: s()(I.Di, m[c], { [I.nq]: u && (c === E.CUs.BOTTOM_LEFT || c === E.CUs.BOTTOM_RIGHT) }),
     });
 }
@@ -288,7 +288,7 @@ class N extends r.PureComponent {
             c = Math.round(n),
             u = Math.round(l - r - this._boundHeight),
             _ = Math.round(i),
-            A = Math.round(s - a - this._boundWidth);
+            f = Math.round(s - a - this._boundWidth);
         if (null != o) return { y: d?.(o.y) ?? o.y ?? 0, x: o?.x ?? 0 };
         switch (e) {
             case E.CUs.TOP_LEFT:
@@ -296,9 +296,9 @@ class N extends r.PureComponent {
             case E.CUs.BOTTOM_LEFT:
                 return { y: u, x: _ };
             case E.CUs.TOP_RIGHT:
-                return { y: c, x: A };
+                return { y: c, x: f };
             default:
-                return { y: u, x: A };
+                return { y: u, x: f };
         }
     }
     setPosition(e) {
@@ -496,7 +496,7 @@ class N extends r.PureComponent {
                     "--custom-media-aspect-ratio": this.props.aspectRatio ?? "auto",
                     "--custom-media-height": null != this.props.fixedHeight ? `${this.props.fixedHeight}px` : "auto",
                 }),
-            (0, i.jsxs)(A, {
+            (0, i.jsxs)(f, {
                 dragAnywhere: null == this.props.dragHandleSelector,
                 selector: this.props.dragHandleSelector,
                 usePointerEvents: null != this.props.dragHandleSelector,
@@ -538,7 +538,7 @@ let C = r.memo(function (e) {
             onWindowResize: c,
             onWindowHeightChange: u,
             dockedRect: _,
-            pictureInPictureComponents: A,
+            pictureInPictureComponents: f,
             appContext: h,
             roundCorners: m,
             resizeConfig: g,
@@ -553,10 +553,10 @@ let C = r.memo(function (e) {
                     : n.map((e) => {
                           if (e.id !== t.id && e.component !== E.o1q.ACTIVITY && e.component !== E.o1q.FRAME)
                               return null;
-                          let n = "string" == typeof e.component ? A[e.component] : e.component;
+                          let n = "string" == typeof e.component ? f[e.component] : e.component;
                           return (0, i.jsx)(n, { width: a, ...e.props }, e.id);
                       }),
-            [n, t, a, A],
+            [n, t, a, f],
         ),
         y = r.useCallback(() => {
             O(!0);
@@ -573,8 +573,8 @@ let C = r.memo(function (e) {
         D = r.useMemo(() => n.some((e) => e.component === E.o1q.ACTIVITY), [n]),
         v = r.useMemo(() => n.some((e) => e.component === E.o1q.FRAME), [n]);
     return null == t
-        ? (0, i.jsx)(f.Ay, { children: (0, i.jsx)("div", { className: I._I }) })
-        : (0, i.jsx)(f.Ay, {
+        ? (0, i.jsx)(A.Ay, { children: (0, i.jsx)("div", { className: I._I }) })
+        : (0, i.jsx)(A.Ay, {
               children: (0, i.jsx)("div", {
                   className: s()(I._I, { [I.cB]: C }, T),
                   children: (0, i.jsx)(N, {

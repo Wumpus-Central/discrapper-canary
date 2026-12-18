@@ -42,7 +42,7 @@ class E extends i.Ay.Store {
         return o;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     GUILD_TEMPLATE_RESOLVE: function (e) {
         let { code: t } = e;
         (l = new Map(l)).set(t, { code: t, state: s.QB.RESOLVING });
@@ -78,4 +78,4 @@ let A = new E(r.h, {
         o = null;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

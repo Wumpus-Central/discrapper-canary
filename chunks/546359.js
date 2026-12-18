@@ -10,8 +10,8 @@ var i = n(350835),
     u = n(290863),
     _ = n(994500),
     E = n(287809),
-    A = n(977997),
-    f = n(913659),
+    f = n(977997),
+    A = n(913659),
     h = n(661191),
     I = n(636889),
     p = n(427262),
@@ -48,7 +48,7 @@ function P(e) {
         status: n,
         gameAppId: s?.application_id ?? null,
         gameName: s?.name ?? null,
-        gameAssetUrl: (0, f.uD)(s?.application_id, o, 64) ?? null,
+        gameAssetUrl: (0, A.uD)(s?.application_id, o, 64) ?? null,
         gameActivityIndex: null != s ? a : null,
         isListening: r.some((e) => {
             let { type: t } = e;
@@ -148,8 +148,8 @@ function j(e) {
                 ? t.push(
                       (function (e) {
                           if (null == e.snapshot) {
-                              let t = Object.keys(A.A.getVoiceStatesForChannel(e.channelId)).length,
-                                  n = null != A.A.getVoiceStateForChannel(e.channelId),
+                              let t = Object.keys(f.A.getVoiceStatesForChannel(e.channelId)).length,
+                                  n = null != f.A.getVoiceStateForChannel(e.channelId),
                                   i = t - e.rows.length - !!n;
                               e.snapshot = {
                                   type: m.VZ.VOICE_GROUP,
@@ -262,7 +262,7 @@ function J() {
     return W(() => {
         let e = !1;
         for (let t of Array.from(L.values()))
-            A.A.getVoiceStateForUser(t.userId)?.channelId != null && (e = $(t.userId) || e);
+            f.A.getVoiceStateForUser(t.userId)?.channelId != null && (e = $(t.userId) || e);
         return e;
     });
 }
@@ -278,7 +278,7 @@ class ee extends r.Ay.PersistedStore {
         ((O = e?.groupingMode ?? m.Vj.ACTIVE_NOW),
             (R = e?.voiceGroupingEnabled ?? !0),
             K(),
-            this.waitFor(d.A, o.default, c.A, u.A, _.A, E.default, A.A),
+            this.waitFor(d.A, o.default, c.A, u.A, _.A, E.default, f.A),
             this.syncWith([o.default], Z),
             this.syncWith([c.A], J));
     }

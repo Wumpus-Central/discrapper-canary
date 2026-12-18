@@ -10,8 +10,8 @@ var i,
     u = n(893007),
     _ = n(805251),
     E = n(403581),
-    A = n(7807),
-    f = n(265872),
+    f = n(7807),
+    A = n(265872),
     h = n(866665),
     I = n(983851),
     p = n(885574),
@@ -77,13 +77,13 @@ function H(e) {
         n,
         i,
         s,
-        { sound: l, channel: d, closePopout: u, refreshPosition: E, renderSoundButton: A } = e,
-        f = "0" === l.guildId,
+        { sound: l, channel: d, closePopout: u, refreshPosition: E, renderSoundButton: f } = e,
+        A = "0" === l.guildId,
         h = (0, o.bG)([M.A], () => M.A.getGuild(l.guildId)),
-        I = !f && null != h,
+        I = !A && null != h,
         [p, m] = a.useState(),
         T = (0, N.t)({ location: "SoundmojiGuildInfo" }),
-        C = f || I || null != p || !T,
+        C = A || I || null != p || !T,
         [O, R] = a.useState(!C);
     a.useEffect(() => {
         C ||
@@ -144,7 +144,7 @@ function H(e) {
                 }, [t, p, n, I, s, i]),
             }),
         k = y === x.JOIN_GUILD,
-        F = !f && O,
+        F = !A && O,
         H = a.useMemo(
             () => (I ? L.GO.createFromGuildRecord(h) : null != p ? L.GO.createFromDiscoverableGuild(p) : void 0),
             [h, I, p],
@@ -159,7 +159,7 @@ function H(e) {
                           (0, r.jsxs)("div", {
                               className: B.g4,
                               children: [
-                                  A({
+                                  f({
                                       buttonOverlay: P.If.NONE,
                                       sound: l,
                                       channel: void 0,
@@ -272,7 +272,7 @@ function K(e) {
                     (0, r.jsxs)("div", {
                         className: B.tn,
                         children: [
-                            (0, r.jsx)(A.SoundboardIcon, { size: "sm", className: B.nR }),
+                            (0, r.jsx)(f.SoundboardIcon, { size: "sm", className: B.nR }),
                             (0, r.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
                         ],
                     }),
@@ -289,7 +289,7 @@ function $(e) {
     let { renderPopout: t, position: n, tooltipText: i, children: s, setTooltipShowing: l, clickableClassName: o } = e,
         [c, u] = a.useState(!1),
         [_, E] = a.useState(String(Date.now())),
-        A = a.useCallback(
+        f = a.useCallback(
             (e) => {
                 (e.stopPropagation(), u(!c));
             },
@@ -303,7 +303,7 @@ function $(e) {
         (c ? p.current?.focus() : p.current?.blur(), l?.(c));
     }, [c, l]);
     let m = !c;
-    return (0, r.jsx)(f.Y, {
+    return (0, r.jsx)(A.Y, {
         targetElementRef: p,
         renderPopout: (e) =>
             (0, r.jsx)(d.D, {
@@ -334,7 +334,7 @@ function $(e) {
                     ...e,
                     innerRef: p,
                     "aria-label": i,
-                    onClick: A,
+                    onClick: f,
                     className: o,
                     children: s,
                 }),

@@ -16,7 +16,7 @@ function E(e, t) {
     let a = _.get(n);
     null != a && (a.delete(e), 0 === a.size && _.delete(n));
 }
-function A(e, t, n, i) {
+function f(e, t, n, i) {
     let r = n.find((e) => null != e.party && !!e.party.id),
         a = null != r && null != r.party ? r.party.id : null,
         s = (u[t] ?? {})[e];
@@ -35,17 +35,17 @@ function A(e, t, n, i) {
         !0
     );
 }
-function f(e) {
+function A(e) {
     let { guild: t } = e,
         n = !1;
-    for (let { user: e, status: i, activities: r } of t.presences) !1 !== A(t.id, e.id, r, i) && (n = !0);
+    for (let { user: e, status: i, activities: r } of t.presences) !1 !== f(t.id, e.id, r, i) && (n = !0);
     return n;
 }
 function h(e, t) {
     let n = !1;
     return (
         t.forEach((t) => {
-            null != t && A(e, t.user.id, t.activities, t.status) && (n = !0);
+            null != t && f(e, t.user.id, t.activities, t.status) && (n = !0);
         }),
         n
     );
@@ -53,7 +53,7 @@ function h(e, t) {
 function I() {
     let e = l.default.getId(),
         t = d.A.getActivities();
-    return A(c.ME, e, t);
+    return f(c.ME, e, t);
 }
 function p(e) {
     let { relationship: t } = e;
@@ -84,19 +84,19 @@ let g = new m(s.h, {
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t, presences: n } = e,
             i = !1;
-        for (let { user: e, status: t, activities: r } of n) null != e && !1 !== A(c.ME, e.id, r, t) && (i = !0);
-        for (let e of t) !1 !== f({ guild: e }) && (i = !0);
+        for (let { user: e, status: t, activities: r } of n) null != e && !1 !== f(c.ME, e.id, r, t) && (i = !0);
+        for (let e of t) !1 !== A({ guild: e }) && (i = !0);
         return i;
     },
     OVERLAY_INITIALIZE: function (e) {
         let { parties: t, userParties: n } = e;
         ((_ = new Map()), (u = { ...n }), Object.keys(t).forEach((e) => _.set(e, new Set(t[e]))));
     },
-    GUILD_CREATE: f,
+    GUILD_CREATE: A,
     PRESENCES_REPLACE: function (e) {
         let { presences: t } = e,
             n = !1;
-        for (let { user: e, activities: i } of t) null != e && !1 !== A(c.ME, e.id, i) && (n = !0);
+        for (let { user: e, activities: i } of t) null != e && !1 !== f(c.ME, e.id, i) && (n = !0);
         return n;
     },
     PRESENCE_UPDATES: function (e) {
@@ -104,7 +104,7 @@ let g = new m(s.h, {
         return t
             .map((e) => {
                 let { guildId: t, user: n, status: i, activities: r } = e;
-                return A(t ?? c.ME, n.id, r, i);
+                return f(t ?? c.ME, n.id, r, i);
             })
             .some((e) => e);
     },

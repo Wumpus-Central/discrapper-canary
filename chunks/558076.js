@@ -9,8 +9,8 @@ let d = new Map(),
     u = [],
     _ = new Map(),
     E = {},
-    A = {},
     f = {},
+    A = {},
     h = null,
     I = null,
     p = {},
@@ -54,10 +54,10 @@ class b extends i.Ay.PersistedStore {
         return E[e] ?? c;
     }
     getRoomUsers(e) {
-        return A[e] ?? d;
+        return f[e] ?? d;
     }
     getRoomObjects(e) {
-        return f[e] ?? _;
+        return A[e] ?? _;
     }
     getPendingPosition() {
         return h;
@@ -92,8 +92,8 @@ let D = new b(r.h, {
         let { room: t, guildId: n } = e,
             { users: i, objects: r, ...a } = t;
         ((E[t.roomId] = a),
-            (A[t.roomId] = i),
-            (f[t.roomId] = r),
+            (f[t.roomId] = i),
+            (A[t.roomId] = r),
             y(t.roomId, r),
             null != n && (null != h && (h = null), null != I && (I = null)));
     },
@@ -101,25 +101,25 @@ let D = new b(r.h, {
         let { roomId: t } = e;
         if (null == E[t]) return !1;
         let n = a.default.getId(),
-            i = new Map(A[t]);
-        (i.delete(n), (A[t] = i));
+            i = new Map(f[t]);
+        (i.delete(n), (f[t] = i));
     },
     GUILD_ROOM_DISCONNECT: function (e) {
         let { userId: t, roomId: n } = e;
         if (null == E[n]) return !1;
-        let i = new Map(A[n]);
+        let i = new Map(f[n]);
         (i.delete(t),
-            (A[n] = i),
+            (f[n] = i),
             S && t === a.default.getId() && ((p[n] = !0), (S = !1)),
             t === a.default.getId() && (delete N[n], delete C[n], T || (g = !1)));
     },
     GUILD_ROOM_UPDATE: function (e) {
         let { room: t } = e,
             { users: n, objects: i, ...r } = t;
-        ((E[t.roomId] = r), (f[t.roomId] = i), y(t.roomId, i));
+        ((E[t.roomId] = r), (A[t.roomId] = i), y(t.roomId, i));
         let s = a.default.getId(),
-            l = A[t.roomId]?.get(s);
-        ((A[t.roomId] = n), null != l && A[t.roomId]?.set(s, l));
+            l = f[t.roomId]?.get(s);
+        ((f[t.roomId] = n), null != l && f[t.roomId]?.set(s, l));
     },
     GUILD_ROOM_UPDATE_FAILURE: function (e) {
         let { originalRoom: t, originalRoomUsers: n } = e,
@@ -129,14 +129,14 @@ let D = new b(r.h, {
         let r = a.default.getId(),
             s = n.get(r);
         if (null == s) {
-            let e = new Map(A[t.roomId]);
-            (e.delete(r), (A[t.roomId] = e));
-        } else A[t.roomId]?.set(r, s);
+            let e = new Map(f[t.roomId]);
+            (e.delete(r), (f[t.roomId] = e));
+        } else f[t.roomId]?.set(r, s);
     },
     GUILD_ROOM_FETCH_SUCCESS: function (e) {
         let { room: t } = e,
             { users: n, ...i } = t;
-        ((E[t.roomId] = i), (A[t.roomId] = n));
+        ((E[t.roomId] = i), (f[t.roomId] = n));
     },
     GUILD_ROOM_LOCAL_POSITION_REQUESTED: function (e) {
         let { position: t, seat: n } = e;
@@ -154,9 +154,9 @@ let D = new b(r.h, {
         if (null == E[t]) return !1;
         let o = a.default.getId();
         if ((null != n && (E[t] = { ...E[t], background: n }), null != i || null != s || null != r)) {
-            let e = A[t].get(o);
+            let e = f[t].get(o);
             if (null != e) {
-                let n = new Map(A[t]);
+                let n = new Map(f[t]);
                 (n.set(o, {
                     ...e,
                     position: i ?? e.position,
@@ -164,7 +164,7 @@ let D = new b(r.h, {
                     statusId: s ?? e.statusId,
                     statusText: l ?? e.statusText,
                 }),
-                    (A[t] = n));
+                    (f[t] = n));
             }
         }
     },

@@ -1,5 +1,5 @@
-var i = n(536637),
-    l = n.n(i),
+var l = n(536637),
+    i = n.n(l),
     s = n(855986),
     r = n(73153),
     o = n(661191);
@@ -17,8 +17,8 @@ class m extends s.Ay.PersistedStore {
             let t = e.lastSeenNewlyAddedEmojiIds,
                 n = {};
             for (let e in t) {
-                let i = t[e];
-                n[e] = { id: i, lastSeen: Date.now(), acknowledged: !1 };
+                let l = t[e];
+                n[e] = { id: l, lastSeen: Date.now(), acknowledged: !1 };
             }
             return { lastSeenNewlyAddedEmojiIds: n };
         },
@@ -37,8 +37,8 @@ class m extends s.Ay.PersistedStore {
         let n = this.getLastSeenEmojiByGuild(e);
         if (null == n || o.default.compare(t, n.id) > 0) return !0;
         {
-            let e = l()(n.lastSeen);
-            return l()().isBefore(e.add(2, "weeks")) && !n.acknowledged;
+            let e = i()(n.lastSeen);
+            return i()().isBefore(e.add(2, "weeks")) && !n.acknowledged;
         }
     }
 }
@@ -48,15 +48,15 @@ let f = new m(r.h, {
     },
     NEWLY_ADDED_EMOJI_SEEN_ACKNOWLEDGED: function (e) {
         let { guildId: t, emojiId: n } = e,
-            i = u[t] ?? c.lastSeenNewlyAddedEmojiIds[t];
-        null == i || 0 > o.default.compare(i.id, n)
+            l = u[t] ?? c.lastSeenNewlyAddedEmojiIds[t];
+        null == l || 0 > o.default.compare(l.id, n)
             ? (u[t] = { id: n, lastSeen: Date.now(), acknowledged: !0 })
-            : (u[t] = { ...i, acknowledged: !0 });
+            : (u[t] = { ...l, acknowledged: !0 });
     },
     NEWLY_ADDED_EMOJI_SEEN_PENDING: function (e) {
         let { guildId: t, emojiId: n } = e,
-            i = u[t] ?? c.lastSeenNewlyAddedEmojiIds[t];
-        (null == i || 0 > o.default.compare(i.id, n)) && (u[t] = { id: n, lastSeen: Date.now(), acknowledged: !1 });
+            l = u[t] ?? c.lastSeenNewlyAddedEmojiIds[t];
+        (null == l || 0 > o.default.compare(l.id, n)) && (u[t] = { id: n, lastSeen: Date.now(), acknowledged: !1 });
     },
     NEWLY_ADDED_EMOJI_SEEN_UPDATED: d,
     CLEAR_CACHES: function () {

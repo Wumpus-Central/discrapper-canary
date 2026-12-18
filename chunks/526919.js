@@ -1,4 +1,4 @@
-n.d(t, { yA: () => p, Tn: () => T, sL: () => O, TC: () => f, AV: () => S, z8: () => R, NP: () => I, XQ: () => h });
+n.d(t, { yA: () => p, Tn: () => T, sL: () => O, TC: () => A, AV: () => S, z8: () => R, NP: () => I, XQ: () => h });
 var i = n(855986),
     r = n(858899),
     a = n(73153),
@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(253400),
     _ = n(652215),
     E = n(146587);
-let A = new s.A("SystemServiceNativeUtils");
-function f() {
+let f = new s.A("SystemServiceNativeUtils");
+function A() {
     return !!d.isPlatformEmbedded && (u.Ay.IsSystemServiceInstalled() ?? !1);
 }
 function h() {
@@ -20,13 +20,13 @@ function h() {
 function I() {
     let e = (0, i.bG)([l.Ay], () => l.Ay.canShowAdminWarning),
         t = h();
-    return !!d.isPlatformEmbedded && e && !f() && t;
+    return !!d.isPlatformEmbedded && e && !A() && t;
 }
 function p(e) {
     return (
         !!d.isPlatformEmbedded &&
         e.canShowAdminWarning &&
-        !f() &&
+        !A() &&
         !!d.isPlatformEmbedded &&
         !0 === u.Ay.CanSystemServiceBeInstalled()
     );
@@ -35,10 +35,10 @@ function m(e, t, n) {
     (l.Ay.getSystemServiceStatus(e).state !== t.state &&
         a.h.dispatch({ type: "SYSTEM_SERVICE_INITIALIZE", status: t, modules: [e] }),
         "running" === t.state
-            ? (A.info(`${e} initialized.`),
+            ? (f.info(`${e} initialized.`),
               o.default.track(_.HAw.SYSTEM_SERVICE_INITIALIZE_ATTEMPTED, { success: !0, source: n, modules: [e] }))
             : "failure" === t.state &&
-              (A.info(`${e} failed to initialize.`, t),
+              (f.info(`${e} failed to initialize.`, t),
               o.default.track(_.HAw.SYSTEM_SERVICE_INITIALIZE_ATTEMPTED, { success: !1, source: n, modules: [e] })));
 }
 function g(e) {
@@ -53,13 +53,13 @@ function g(e) {
         u.Ay.ToolServiceSetAllowed(!0));
 }
 async function T(e) {
-    if (d.isPlatformEmbedded && f())
+    if (d.isPlatformEmbedded && A())
         try {
             ((await u.Ay.DoesSystemServiceHaveUpdate()) && (await u.Ay.UpdateSystemService()), g(e));
         } catch (e) {
             throw (
                 c.A.captureMessage("Error during system service initialization", { extra: { error: e } }),
-                A.error("System service initialization failed", e),
+                f.error("System service initialization failed", e),
                 e
             );
         }
@@ -78,7 +78,7 @@ async function S() {
             status: { state: "unknown" },
             modules: ["tool-service"],
         }),
-        A.info("System service terminated."));
+        f.info("System service terminated."));
 }
 function N(e) {
     if (e instanceof Error)
@@ -98,7 +98,7 @@ async function O(e) {
     if (d.isPlatformEmbedded && u.Ay.CanSystemServiceBeInstalled())
         try {
             (await u.Ay.InstallSystemService(),
-                A.info("System service installed."),
+                f.info("System service installed."),
                 o.default.track(_.HAw.SYSTEM_SERVICE_INSTALL_ATTEMPTED, { success: !0, source: e }),
                 C({ text: E.intl.string(E.t.kQnWby), variant: "success" }, t),
                 g("after-install"));
@@ -107,7 +107,7 @@ async function O(e) {
             if (null == n && i instanceof Error) {
                 (C({ text: E.intl.formatToPlainString(E.t.sdKYCE, { error: i.message }), variant: "critical" }, t),
                     c.A.captureMessage("Unknown error during system service installation", { extra: { error: i } }),
-                    A.error("System service install failed.", i),
+                    f.error("System service install failed.", i),
                     o.default.track(_.HAw.SYSTEM_SERVICE_INSTALL_ATTEMPTED, {
                         success: !1,
                         source: e,
@@ -120,7 +120,7 @@ async function O(e) {
                     c.A.captureMessage("Really unknown error during system service installation", {
                         extra: { error: i },
                     }),
-                    A.error("System service install failed.", i),
+                    f.error("System service install failed.", i),
                     o.default.track(_.HAw.SYSTEM_SERVICE_INSTALL_ATTEMPTED, {
                         success: !1,
                         source: e,
@@ -138,13 +138,13 @@ async function O(e) {
                 -0x7ff8fb39 === n.error_code)
             ) {
                 (C({ text: E.intl.string(E.t.xu9k8G), variant: "critical" }, t),
-                    A.error("User cancelled system service install."));
+                    f.error("User cancelled system service install."));
                 return;
             }
             (C({ text: E.intl.formatToPlainString(E.t.sdKYCE, { error: n.error_message }), variant: "critical" }, t),
                 0 !== n.error_code &&
                     c.A.captureMessage("Error during system service installation", { extra: { error: n } }),
-                A.error("System service install failed.", n));
+                f.error("System service install failed.", n));
         }
 }
 async function R(e) {
@@ -153,7 +153,7 @@ async function R(e) {
         try {
             (await S(),
                 await u.Ay.UninstallSystemService(),
-                A.info("System service uninstalled."),
+                f.info("System service uninstalled."),
                 C({ text: E.intl.string(E.t.dThS5H), variant: "success" }, t),
                 o.default.track(_.HAw.SYSTEM_SERVICE_UNINSTALL_ATTEMPTED, { success: !0, source: e }));
         } catch (i) {
@@ -161,7 +161,7 @@ async function R(e) {
             if (null == n && i instanceof Error) {
                 (C({ text: E.intl.formatToPlainString(E.t.oHh3oI, { error: i.message }), variant: "critical" }, t),
                     c.A.captureMessage("Unknown error during system service uninstallation", { extra: { error: i } }),
-                    A.error("System service uninstall failed.", i),
+                    f.error("System service uninstall failed.", i),
                     o.default.track(_.HAw.SYSTEM_SERVICE_UNINSTALL_ATTEMPTED, {
                         success: !1,
                         source: e,
@@ -174,7 +174,7 @@ async function R(e) {
                     c.A.captureMessage("Really unknown error during system service uninstallation", {
                         extra: { error: i },
                     }),
-                    A.error("System service uninstall failed.", i),
+                    f.error("System service uninstall failed.", i),
                     o.default.track(_.HAw.SYSTEM_SERVICE_UNINSTALL_ATTEMPTED, {
                         success: !1,
                         source: e,
@@ -190,6 +190,6 @@ async function R(e) {
             }),
                 C({ text: E.intl.formatToPlainString(E.t.oHh3oI, { error: n.error_message }), variant: "critical" }, t),
                 c.A.captureMessage("Error during system service uninstallation", { extra: { error: n } }),
-                A.error("System service uninstall failed.", n));
+                f.error("System service uninstall failed.", n));
         }
 }

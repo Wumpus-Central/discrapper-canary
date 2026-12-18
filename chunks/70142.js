@@ -14,7 +14,7 @@ let c = null,
             return (0, s.TP)() + d.Rsh.BILLING_POPUP_BRIDGE_CALLBACK_REDIRECT_PREFIX(d.kM_.BRAINTREE, i);
         },
         open: (e) => {
-            ((r = e), window.open(e), A.emitChange());
+            ((r = e), window.open(e), f.emitChange());
         },
     });
 class E extends a.Ay.Store {
@@ -32,7 +32,7 @@ class E extends a.Ay.Store {
         return r;
     }
 }
-let A = new E(l.h, {
+let f = new E(l.h, {
     BRAINTREE_CREATE_CLIENT_SUCCESS: function (e) {
         let { client: t } = e;
         c = t;
@@ -62,4 +62,4 @@ let A = new E(l.h, {
         _ = null;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

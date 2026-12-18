@@ -10,13 +10,13 @@ var i,
     u = n(869146),
     _ = n(531685),
     E = n(652215),
-    A = n(392164);
-function f() {
+    f = n(392164);
+function A() {
     return (
         _.A.isVisible() ||
         u.A.getWindowVisible(E.MLl.CHANNEL_CALL_POPOUT) ||
         u.A.getWindowVisible(E.MLl.ACTIVITY_POPOUT) ||
-        u.A.getWindowVisible(A.f) ||
+        u.A.getWindowVisible(f.f) ||
         (function () {
             for (let e of u.A.getWindowKeys())
                 if (e.startsWith(E.MLl.CALL_TILE_POPOUT) && u.A.getWindowVisible(e)) return !0;
@@ -49,11 +49,11 @@ class I extends r.A {
         return this.lastEnabledChange;
     }
     handleWindowInit = () => {
-        this.discordVisible !== f() && (0, o.G$)("window_visibility_video_manager") && this.update();
+        this.discordVisible !== A() && (0, o.G$)("window_visibility_video_manager") && this.update();
     };
     update = () => {
-        this.discordVisible !== f() &&
-            ((this.discordVisible = f()),
+        this.discordVisible !== A() &&
+            ((this.discordVisible = A()),
             this.emit("window-visibility-changed", this.discordVisible),
             this.discordVisible
                 ? (this.disableVideoTimer.stop(), this.setIncomingVideoEnabled(!0))

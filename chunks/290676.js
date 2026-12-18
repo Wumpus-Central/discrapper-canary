@@ -10,16 +10,16 @@ var i = n(435558),
     u = n(219065),
     _ = n(594061),
     E = n(315069),
-    A = n(652215);
-class f extends E.A {
+    f = n(652215);
+class A extends E.A {
     id;
     path;
     inviteCode;
     static fromPath(e) {
-        return new f({ id: e, path: e });
+        return new A({ id: e, path: e });
     }
     static fromInviteCode(e) {
-        return new f({ id: `invite:${e}`, path: A.BVt.INVITE(e), inviteCode: e });
+        return new A({ id: `invite:${e}`, path: f.BVt.INVITE(e), inviteCode: e });
     }
     constructor(e) {
         (super(), (this.id = e.id), (this.path = e.path), (this.inviteCode = e.inviteCode));
@@ -317,7 +317,7 @@ class y {
         if (!this._include(C.rD.LINK)) return [];
         let i = (0, d.br)(e);
         if (i?.type === o.I.INVITE)
-            return [{ type: C.rD.LINK, record: f.fromInviteCode(i.code), score: (0, p.zy)(11) }];
+            return [{ type: C.rD.LINK, record: A.fromInviteCode(i.code), score: (0, p.zy)(11) }];
         let r = s().sanitizeUrl(e);
         try {
             n = new URL(r);
@@ -327,7 +327,7 @@ class y {
         let { pathname: a, hostname: l = "", host: c } = n,
             u = T.A.isDiscordHostname(l) || window.location.host === c;
         return null !== a && u && T.A.isAppRoute(a)
-            ? [{ type: C.rD.LINK, record: f.fromPath(a), score: (0, p.zy)(11) }]
+            ? [{ type: C.rD.LINK, record: A.fromPath(a), score: (0, p.zy)(11) }]
             : [];
     }
     queryInAppNavigations(e, t) {

@@ -11,8 +11,8 @@ var d = n(975807),
     u = n(930767),
     _ = n(626584),
     E = n(981088),
-    A = n(367888),
-    f = n(678022),
+    f = n(367888),
+    A = n(678022),
     h = n(832946),
     I = n(287809),
     p = n(615405),
@@ -153,7 +153,7 @@ function j(e, t, n) {
     let r,
         a,
         s = { currency: t, amount: 0, tax: 0, taxInclusive: !1 },
-        l = (0, A._1)(e);
+        l = (0, f._1)(e);
     null != l && (r = L.hd[l.planId].premiumType);
     let o = (0, i.CC)(r, L.PremiumTypes.TIER_0),
         d = (0, i.CC)(r, L.PremiumTypes.TIER_2);
@@ -297,14 +297,14 @@ function q(e) {
             fractionalPremiumInfo: _,
         } = e,
         E = L.hd[n],
-        A = eO(k(E.id), E.interval),
-        f = null != c && 0 === c.subtotal,
+        f = eO(k(E.id), E.interval),
+        A = null != c && 0 === c.subtotal,
         h =
             eu(t) ||
             (null == t.paymentSourceId &&
                 !t.isPurchasedExternally &&
                 !I.default.getCurrentUser()?.hasFreePremium() &&
-                !f),
+                !A),
         p = null != i && null == t.paymentGateway,
         m = t.status === y.Dmq.UNPAID && null !== t.latestInvoice && t.latestInvoice?.status === y.lT7.OPEN,
         g = h ? y.Dmq.CANCELED : m ? y.Dmq.UNPAID : t.status,
@@ -438,18 +438,18 @@ function q(e) {
                         ? n === L.gD.PREMIUM_YEAR_TIER_2
                             ? v.intl.format(v.t.z2oQtA, {
                                   percent: s?.percentage ?? 20,
-                                  regularPrice: A,
+                                  regularPrice: f,
                                   renewalDate: er(t, _),
                               })
                             : T
                               ? v.intl.formatToPlainString(v.t["3ZiutU"], {
                                     percent: s?.percentage ?? 30,
-                                    regularPrice: A,
+                                    regularPrice: f,
                                     numMonths: s?.duration ?? 1,
                                 })
                               : v.intl.formatToPlainString(v.t["G6+XOT"], {
                                     percent: s?.percentage ?? 30,
-                                    regularPrice: A,
+                                    regularPrice: f,
                                     numMonths: s?.duration ?? 1,
                                 })
                         : R;
@@ -623,7 +623,7 @@ function eE(e, t, n, r) {
     }
     return B(l.id, (0, i.ki)(r), !1, a);
 }
-function eA(e, t, n) {
+function ef(e, t, n) {
     let i = t.id;
     if (null != e)
         switch (i) {
@@ -672,7 +672,7 @@ function eA(e, t, n) {
     let r = Error("User is purchasing an unsupported plan");
     throw ((0, S.pM)(r, { tags: { planId: i } }), r);
 }
-function ef(e) {
+function eA(e) {
     let t = e.invoiceItems[0].subscriptionPlanId,
         n = g.A.get(t);
     return (s()(null != n, "Missing subscriptionPlan"), { intervalType: n.interval, intervalCount: n.intervalCount });
@@ -1025,8 +1025,8 @@ let eG = Object.freeze({
             })
         );
     },
-    getBillingReviewSubheader: eA,
-    getIntervalForInvoice: ef,
+    getBillingReviewSubheader: ef,
+    getIntervalForInvoice: eA,
     getPremiumPlanItem: x,
     getGuildBoostPlanItem: eS,
     isBoostOnlySubscription: eN,
@@ -1046,39 +1046,39 @@ let eG = Object.freeze({
     getDaysRemainingUntilSubscriptionCurrentPeriodEnds: function (e) {
         return Math.max(1, Math.ceil((0, N.c_)(new Date(e.currentPeriodEnd), new Date())));
     },
-    canUseAnimatedEmojis: f.wK,
-    canUseEmojisEverywhere: f.vB,
-    canUseSoundboardEverywhere: f.MK,
-    canUseCustomCallSounds: f.tx,
-    canUploadLargeFiles: f.ab,
-    canUseBadges: f.QB,
-    canUseHighVideoUploadQuality: f.hF,
-    canEditDiscriminator: f.Vj,
-    hasBoostDiscount: f.Hd,
-    canUseAnimatedAvatar: f.iU,
-    canInstallPremiumApplications: f.QS,
-    canUseIncreasedMessageLength: f.JZ,
-    canUseIncreasedGuildCap: f.hw,
-    canRedeemPremiumPerks: f.zG,
-    canUsePremiumProfileCustomization: f.tn,
-    canUsePremiumAppIcons: f.CZ,
-    canUsePremiumGuildMemberProfile: f.jE,
-    canUseClientThemes: f.Zg,
-    canStreamQuality: f.yF,
-    canUseQuestOrbMultiplier: f.Sw,
-    hasFreeBoosts: f.F6,
-    canUseCustomStickersEverywhere: f.PL,
-    canUseCustomBackgrounds: f.Qb,
-    canUseCollectibles: f.Pi,
-    canUseMonthlyOrbs: f.nm,
-    canUseShopDiscounts: f._A,
-    canUseMoreQuestOrbs: f.xd,
+    canUseAnimatedEmojis: A.wK,
+    canUseEmojisEverywhere: A.vB,
+    canUseSoundboardEverywhere: A.MK,
+    canUseCustomCallSounds: A.tx,
+    canUploadLargeFiles: A.ab,
+    canUseBadges: A.QB,
+    canUseHighVideoUploadQuality: A.hF,
+    canEditDiscriminator: A.Vj,
+    hasBoostDiscount: A.Hd,
+    canUseAnimatedAvatar: A.iU,
+    canInstallPremiumApplications: A.QS,
+    canUseIncreasedMessageLength: A.JZ,
+    canUseIncreasedGuildCap: A.hw,
+    canRedeemPremiumPerks: A.zG,
+    canUsePremiumProfileCustomization: A.tn,
+    canUsePremiumAppIcons: A.CZ,
+    canUsePremiumGuildMemberProfile: A.jE,
+    canUseClientThemes: A.Zg,
+    canStreamQuality: A.yF,
+    canUseQuestOrbMultiplier: A.Sw,
+    hasFreeBoosts: A.F6,
+    canUseCustomStickersEverywhere: A.PL,
+    canUseCustomBackgrounds: A.Qb,
+    canUseCollectibles: A.Pi,
+    canUseMonthlyOrbs: A.nm,
+    canUseShopDiscounts: A._A,
+    canUseMoreQuestOrbs: A.xd,
     formatPriceString: eO,
-    StreamQuality: f.E2,
+    StreamQuality: A.E2,
 });
 n.d(
     t,
-    { CC: () => i.CC, EJ: () => f.EJ, TW: () => i.ki, YE: () => i.YE },
+    { CC: () => i.CC, EJ: () => A.EJ, TW: () => i.ki, YE: () => i.YE },
     {
         $Q: H,
         $Y: eN,
@@ -1105,7 +1105,7 @@ n.d(
         GX: function (e, t) {
             return eT(e, t, 1, L.JM);
         },
-        Ge: ef,
+        Ge: eA,
         J$: ed,
         JM: k,
         Ke: function (e) {
@@ -1202,9 +1202,9 @@ n.d(
                 _ = g.A.get(o);
             s()(null != _, "Missing plan");
             let E = Z(c),
-                A = u?.additionalPlans != null ? Z(u.additionalPlans) : E,
-                f = Math.max(0, E - A),
-                h = A > 0 && f > 0,
+                f = u?.additionalPlans != null ? Z(u.additionalPlans) : E,
+                A = Math.max(0, E - f),
+                h = f > 0 && A > 0,
                 I = !1;
             if (!n.isPurchasedExternally && null == (t = r)) {
                 let e = null;
@@ -1213,7 +1213,7 @@ n.d(
                     null != t && (e = t.amount);
                 }
                 if (null == e) {
-                    let t = h ? A : E;
+                    let t = h ? f : E;
                     try {
                         e = eE(n.planId, n.paymentSourceId, n.currency, i).amount * t;
                     } catch {
@@ -1252,9 +1252,9 @@ n.d(
                         });
                 default:
                     if (h) {
-                        if (p) return v.intl.format(v.t["krRy+d"], { activeQuantity: A, pendingQuantity: f });
+                        if (p) return v.intl.format(v.t["krRy+d"], { activeQuantity: f, pendingQuantity: A });
                         let e = T ? v.t["4nc7+E"] : v.t.BmaudS;
-                        return v.intl.format(e, { activeQuantity: A, pendingQuantity: f, rate: m });
+                        return v.intl.format(e, { activeQuantity: f, pendingQuantity: A, rate: m });
                     }
                     return p
                         ? v.intl.format(v.t["5iud9s"], { quantity: E })
@@ -1305,7 +1305,7 @@ n.d(
             return i;
         },
         ee: eg,
-        ff: eA,
+        ff: ef,
         iv: eb,
         ji: ei,
         kX: es,
@@ -1325,8 +1325,8 @@ n.d(
                     includePremiumGuilds: u = !1,
                     showsActiveDiscount: _ = !1,
                     activeDiscountInfo: E,
-                    hasFractionalPremiumWithSub: A = !1,
-                    fractionalPremiumInfo: f,
+                    hasFractionalPremiumWithSub: f = !1,
+                    fractionalPremiumInfo: A,
                 } = e,
                 h = g.A.get(c);
             return (
@@ -1348,8 +1348,8 @@ n.d(
                     activeDiscountInfo: E,
                     renewalInvoiceWithoutEntitlementsPreview: l,
                     renewalInvoiceWithEntitlementsPreview: o,
-                    hasFractionalPremiumWithSub: A,
-                    fractionalPremiumInfo: f,
+                    hasFractionalPremiumWithSub: f,
+                    fractionalPremiumInfo: A,
                 })
             );
         },

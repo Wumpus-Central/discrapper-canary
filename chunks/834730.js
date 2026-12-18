@@ -21,8 +21,8 @@ n.d(
                     className: l,
                     lineClamp: _,
                     color: E,
-                    tabularNumbers: A = !1,
-                    scaleFontToUserSetting: f = !1,
+                    tabularNumbers: f = !1,
+                    scaleFontToUserSetting: A = !1,
                     ref: h,
                     ...I
                 } = e,
@@ -45,7 +45,7 @@ n.d(
             let g = { color: t, ...m, ...I.style };
             return (0, i.jsx)(r, {
                 ref: h,
-                className: a()({ [d.fT]: void 0 === E, [d.rb]: s, [d.w9]: A, [c.fontScaling]: f }, p, c[n], l),
+                className: a()({ [d.fT]: void 0 === E, [d.rb]: s, [d.w9]: f, [c.fontScaling]: A }, p, c[n], l),
                 ...I,
                 style: Object.values(g).filter(Boolean).length > 0 ? g : void 0,
                 "data-text-variant": n,

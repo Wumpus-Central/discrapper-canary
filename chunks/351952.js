@@ -46,20 +46,20 @@ n.d(
                     [t, n, o, c, d],
                 ),
                 [_, E] = (0, i.useState)(null != u ? { background: u } : {}),
-                A = d === a.u.MEMBER_LIST;
+                f = d === a.u.MEMBER_LIST;
             return (
                 (0, i.useEffect)(() => {
                     if (null == u) return;
                     if (null == e || null == e.current) return void E({ background: u });
                     let t = new ResizeObserver((e) => {
-                        let t = e[0].contentRect.width + (A ? 10 : -5);
+                        let t = e[0].contentRect.width + (f ? 10 : -5);
                         E({
                             background: u,
                             maskImage: `linear-gradient(to right, rgba(0, 0, 0, .3) ${t}px, rgba(0, 0, 0, 1) ${t + 50}px)`,
                         });
                     });
                     return (t.observe(e.current), () => t.disconnect());
-                }, [e, u, A]),
+                }, [e, u, f]),
                 _
             );
         },

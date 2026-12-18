@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(311364),
     _ = n(178653),
     E = n(465794),
-    A = n(186280),
-    f = n(682901),
+    f = n(186280),
+    A = n(682901),
     h = n(997758),
     I = n(146587),
     p = n(23236);
@@ -22,7 +22,7 @@ n.d(
             let { pack: t, isNitroTier2: n, surface: m, onClose: g } = e,
                 T = r.useContext(_.A);
             return (
-                (0, A.$W)(m, n),
+                (0, f.$W)(m, n),
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)("div", { className: p.yF }),
@@ -67,9 +67,9 @@ n.d(
                                           },
                                       })
                                     : (0, i.jsx)(u.Y, {
-                                          newLocations: [A.Vg[m].location],
+                                          newLocations: [f.Vg[m].location],
                                           children: (0, i.jsx)(E.A, {
-                                              subscriptionTier: f.pe.TIER_2,
+                                              subscriptionTier: A.pe.TIER_2,
                                               defaultTextOverride: I.intl.string(I.t["gl/XHJ"]),
                                               fullWidth: !0,
                                               onClick: g,

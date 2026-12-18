@@ -1,5 +1,5 @@
 let i;
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var r = n(855986),
     a = n(73153),
     s = n(927813),
@@ -32,7 +32,7 @@ class E extends r.Ay.Store {
             : Math.min(i ?? 4, 4);
     }
 }
-let A = new E(a.h, {
+let f = new E(a.h, {
     LOGOUT: function () {
         ((u = {}), (_ = {}));
     },

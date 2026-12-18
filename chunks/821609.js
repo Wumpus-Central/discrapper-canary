@@ -19,14 +19,14 @@ n.d(
                     children: _,
                 } = e,
                 { theme: E } = r.useContext(l.Dx),
-                A = n?.theme ?? t;
+                f = n?.theme ?? t;
             return (0, i.jsx)(o.w, {
-                theme: A,
+                theme: f,
                 gradient: n,
                 disableAdaptiveTheme: a,
                 reduceAdaptiveTheme: c,
                 children: _(
-                    s()((0, d.m)(A ?? E), {
+                    s()((0, d.m)(f ?? E), {
                         [u ?? ""]: null != n && null != u,
                         "disable-adaptive-theme": a,
                         "reduce-adaptive-theme": c,

@@ -27,8 +27,8 @@ function E(e) {
             contrast: d = 1,
             saturation: c = 1,
             density: E = "compact",
-            disableAdaptiveTheme: A = !1,
-            reduceAdaptiveTheme: f = !1,
+            disableAdaptiveTheme: f = !1,
+            reduceAdaptiveTheme: A = !1,
         } = e,
         h = a.useMemo(
             () =>
@@ -41,15 +41,15 @@ function E(e) {
                     contrast: d,
                     saturation: c,
                     density: E,
-                    disableAdaptiveTheme: A,
-                    reduceAdaptiveTheme: f,
+                    disableAdaptiveTheme: f,
+                    reduceAdaptiveTheme: A,
                 }),
-            [n, i, s, l, o, d, c, E, A, f],
+            [n, i, s, l, o, d, c, E, f, A],
         );
     return (0, r.jsx)(_.Dx.Provider, { value: h, children: t });
 }
-var A = n(775602),
-    f = n(71855),
+var f = n(775602),
+    A = n(71855),
     h = n(267102),
     I = n(652215);
 let p = ["Shift", "Alt", "Meta", "Control"];
@@ -90,7 +90,7 @@ function G(e) {
             focused: u,
             fontScale: _,
             fontScaleClass: E,
-            mouseMode: f,
+            mouseMode: A,
             keyboardModeEnabled: h,
             saturation: I,
             desaturateUserColors: p,
@@ -104,7 +104,7 @@ function G(e) {
             children: R,
         } = e,
         y = window.CSS.supports("selector(::-webkit-scrollbar)"),
-        L = (0, o.bG)([A.Ay], () => A.Ay.zoom),
+        L = (0, o.bG)([f.Ay], () => f.Ay.zoom),
         G = O ? "" : `--custom-zoom: ${L};`,
         x = (0, M.A)("highlight_mana_buttons"),
         k = (0, M.A)("highlight_mana_components"),
@@ -164,7 +164,7 @@ function G(e) {
                 "decorate-links": S,
                 "no-webkit-scrollbar": !y,
                 "has-webkit-scrollbar": y,
-                "mouse-mode": f,
+                "mouse-mode": A,
                 "reduce-motion": T,
                 "full-motion": !T,
                 "is-mobile": b.Fr,
@@ -215,22 +215,22 @@ function j(e) {
             useReducedMotion: K,
             alwaysShowLinkDecorations: $,
             highContrastMode: z,
-        } = (0, o.cf)([C.default, A.Ay, O.A, S.A, R.A], () => ({
+        } = (0, o.cf)([C.default, f.Ay, O.A, S.A, R.A], () => ({
             locale: C.default.locale,
             theme: n ?? O.A.theme,
             focused: s ? S.A.getWindowFocused(t) : R.A.isFocused(),
             mainWindowVisible: R.A.isVisible(),
             currentWindow: s ? (S.A.getWindow(t) ?? window) : window,
-            fontScale: A.Ay.fontScale,
-            fontScaleClass: A.Ay.fontScaleClass,
-            keyboardModeEnabled: A.Ay.keyboardModeEnabled,
-            saturation: A.Ay.saturation,
-            desaturateUserColors: A.Ay.desaturateUserColors,
-            useForcedColors: A.Ay.useForcedColors,
-            systemForcedColors: A.Ay.systemForcedColors,
-            useReducedMotion: A.Ay.useReducedMotion,
-            alwaysShowLinkDecorations: A.Ay.alwaysShowLinkDecorations,
-            highContrastMode: A.Ay.isHighContrastModeEnabled,
+            fontScale: f.Ay.fontScale,
+            fontScaleClass: f.Ay.fontScaleClass,
+            keyboardModeEnabled: f.Ay.keyboardModeEnabled,
+            saturation: f.Ay.saturation,
+            desaturateUserColors: f.Ay.desaturateUserColors,
+            useForcedColors: f.Ay.useForcedColors,
+            systemForcedColors: f.Ay.systemForcedColors,
+            useReducedMotion: f.Ay.useReducedMotion,
+            alwaysShowLinkDecorations: f.Ay.alwaysShowLinkDecorations,
+            highContrastMode: f.Ay.isHighContrastModeEnabled,
         })),
         X = (function (e, t) {
             let [n, i] = a.useState(0),
@@ -276,7 +276,7 @@ function j(e) {
         et = T.useConfig({ location: "RootThemeContextProvider" }).enabled,
         en = (0, N.SU)("RootThemeContextProvider"),
         ei = !s && en,
-        er = (0, f.m2)({ isPopoutWindow: s, hasChannelTabs: ei });
+        er = (0, A.m2)({ isPopoutWindow: s, hasChannelTabs: ei });
     a.useEffect(() => {
         s || y.Ay.setTrafficLightPosition(ei ? { x: 14, y: 14 } : { x: 9, y: 9 });
     }, [s, ei]);

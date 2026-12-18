@@ -29,25 +29,25 @@ function E(e) {
             { modalKey: "ParentalConsentWarningModal" },
         );
 }
-function A() {
+function f() {
     d.A.shouldFetchToday() || E(d.A.getWarning());
 }
-class f extends s.A {
+class A extends s.A {
     actions = {
         PARENTAL_CONSENT_WARNING_FETCH_SUCCESS: (e) => {
             let { warning: t } = e;
             E(t);
         },
         POST_CONNECTION_OPEN: () => {
-            ((i = _(Object.values(l.A.getLinkedUsers()))), (0, o.PU)(), A());
+            ((i = _(Object.values(l.A.getLinkedUsers()))), (0, o.PU)(), f());
         },
         WINDOW_FOCUS: (e) => {
             let { focused: t } = e;
-            t && ((0, o.PU)(), A());
+            t && ((0, o.PU)(), f());
         },
         WINDOW_VISIBILITY_CHANGE: (e) => {
             let { visible: t } = e;
-            t && ((0, o.PU)(), A());
+            t && ((0, o.PU)(), f());
         },
         CURRENT_USER_UPDATE: (e) => {
             let { user: t } = e;
@@ -64,5 +64,5 @@ class f extends s.A {
         },
     };
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

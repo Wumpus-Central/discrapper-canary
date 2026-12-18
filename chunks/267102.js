@@ -9,13 +9,13 @@ var i = n(477900),
 let u = new l.H(),
     _ = r.createContext({ appContext: c.BRT.APP, renderWindow: window, windowDispatch: u, windowId: (0, o.Xg)() }),
     E = new Map();
-function A(e) {
+function f(e) {
     let t = e.ownerDocument.defaultView;
     if (null == t) return;
     let n = (0, o.Q2)(t);
     return E.get(n)?.windowDispatch;
 }
-function f() {
+function A() {
     let e = (0, d.Sf)();
     return null == e ? null : (E.get(e) ?? null);
 }
@@ -72,13 +72,13 @@ n.d(
             let e = s.A.getFocusedWindowId() ?? s.A.getLastFocusedWindowId();
             return null == e ? null : (E.get(e) ?? null);
         },
-        mU: A,
-        rH: f,
+        mU: f,
+        rH: A,
         wp: function (e) {
-            return (0, a.vq)(e?.target) ? (A(e.target) ?? null) : null;
+            return (0, a.vq)(e?.target) ? (f(e.target) ?? null) : null;
         },
         zd: function () {
-            let e = f();
+            let e = A();
             return null != e ? e.appContext : null;
         },
     },

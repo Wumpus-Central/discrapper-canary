@@ -10,17 +10,17 @@ let c = {},
     u = {},
     _ = new Set(),
     E = new Set(),
-    A = {},
-    f = {};
+    f = {},
+    A = {};
 function h(e) {
     let t = e.skuId;
     c[e.id] = e;
     let n = e.prices[o.lid.DEFAULT];
     if (null != n) {
         let t = new Set(Object.keys(n.paymentSourcePrices));
-        A[e.id] = t;
-        let i = Array.from(f[e.skuId] ?? new Set());
-        f[e.skuId] = new Set([...i, ...Array.from(t)]);
+        f[e.id] = t;
+        let i = Array.from(A[e.skuId] ?? new Set());
+        A[e.skuId] = new Set([...i, ...Array.from(t)]);
     }
     let i = u[t];
     null != i ? i.add(e.id) : (u[t] = new Set([e.id]));
@@ -46,7 +46,7 @@ function p(e) {
     h(a.Ay.createFromServer(e));
 }
 function m() {
-    ((0, s.LP)(c), (0, s.LP)(u), _.clear(), E.clear(), (0, s.LP)(A), (0, s.LP)(f), I());
+    ((0, s.LP)(c), (0, s.LP)(u), _.clear(), E.clear(), (0, s.LP)(f), (0, s.LP)(A), I());
 }
 I();
 let g = [d.WT.DAY, d.WT.MONTH, d.WT.YEAR];
@@ -102,14 +102,14 @@ class T extends i.Ay.Store {
         E.add(e);
     }
     getPaymentSourcesForPlanId(e) {
-        return A.hasOwnProperty(e) ? A[e] : null;
+        return f.hasOwnProperty(e) ? f[e] : null;
     }
     getPaymentSourceIds() {
         let e = new Set();
-        return (Object.values(A).forEach((t) => t.forEach((t) => e.add(t))), e);
+        return (Object.values(f).forEach((t) => t.forEach((t) => e.add(t))), e);
     }
     hasPaymentSourceForSKUId(e, t) {
-        return d.pe.NONE === t || (null != f[t] && f[t].has(e));
+        return d.pe.NONE === t || (null != A[t] && A[t].has(e));
     }
     hasPaymentSourceForSKUIds(e, t) {
         return t.every((t) => this.hasPaymentSourceForSKUId(e, t));
@@ -122,7 +122,7 @@ let S = new T(r.h, {
     },
     SUBSCRIPTION_PLANS_FETCH_SUCCESS: function (e) {
         let { skuId: t, subscriptionPlans: n } = e;
-        ((u[t] = new Set()), (f[t] = new Set()), n.forEach(p), _.delete(t), E.delete(t));
+        ((u[t] = new Set()), (A[t] = new Set()), n.forEach(p), _.delete(t), E.delete(t));
     },
     SUBSCRIPTION_PLANS_FETCH_FAILURE: function (e) {
         let { skuId: t } = e;

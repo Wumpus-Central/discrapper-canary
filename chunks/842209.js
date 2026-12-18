@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(392054),
     _ = n(168186),
     E = n(240591),
-    A = n(46477),
-    f = n(73510),
+    f = n(46477),
+    A = n(73510),
     h = n(652215);
 function I(e, t) {
     if (null == t) return;
@@ -92,7 +92,7 @@ n.d(
                 c,
                 {
                     commands: u,
-                    application: f,
+                    application: A,
                     sectionDescriptor: h,
                     isGuildInstalled: I,
                     isUserInstalled: g,
@@ -127,23 +127,23 @@ n.d(
                 }, [a?.result, s?.result, o, c, t, n])),
                 T = (0, E.MW)(e, m);
             return {
-                application: f,
+                application: A,
                 commands: i.useMemo(() => {
                     if (null == u) return;
                     let t =
                             null != e.guild_id && h?.permissions != null
-                                ? A.we(h.permissions, e.guild_id, T.userId, T.roleIds, T.isImpersonating)
+                                ? f.we(h.permissions, e.guild_id, T.userId, T.roleIds, T.isImpersonating)
                                 : null,
-                        n = null != e.guild_id && h?.permissions != null ? A._W(h.permissions, e, e.guild_id) : null;
+                        n = null != e.guild_id && h?.permissions != null ? f._W(h.permissions, e, e.guild_id) : null;
                     return u.filter(
                         (e) =>
-                            A.zl(e, T, {
+                            f.zl(e, T, {
                                 applicationAllowedForUser: t,
                                 applicationAllowedForChannel: n,
                                 isGuildInstalled: I,
                                 isUserInstalled: g,
                                 commandBotId: h?.botId,
-                            }) === A.CA.ALLOWED,
+                            }) === f.CA.ALLOWED,
                     );
                 }, [u, T, h, I, g, e]),
             };
@@ -155,7 +155,7 @@ n.d(
                 {
                     descriptors: _,
                     commands: E,
-                    sectionedCommands: A,
+                    sectionedCommands: f,
                     loading: I,
                 } = (0, d.XC)(t, u, n, { ...a, allowFetch: l }),
                 [p, m] = i.useState(null),
@@ -168,7 +168,7 @@ n.d(
                     loading: I,
                     commands: E,
                     activeSections: _,
-                    commandsByActiveSection: A,
+                    commandsByActiveSection: f,
                     filteredSectionId: p,
                     hasMoreAfter: !1,
                     placeholders: I ? g : [],
@@ -179,27 +179,27 @@ n.d(
                     scrollDown: h.tEg,
                 };
                 if (null != p) {
-                    let t = A.find((e) => e.section.id === p);
+                    let t = f.find((e) => e.section.id === p);
                     ((e.activeSections = null != t ? [t.section] : []),
                         (e.commandsByActiveSection = null != t ? [t] : []));
                 }
                 if (I) {
-                    let t = A[0];
+                    let t = f[0];
                     if (null != t)
-                        e.commandsByActiveSection = [{ section: t.section, data: [...t.data, ...g] }, ...A.slice(1)];
+                        e.commandsByActiveSection = [{ section: t.section, data: [...t.data, ...g] }, ...f.slice(1)];
                     else {
-                        let t = o.gZ[f.Ik.BUILT_IN];
+                        let t = o.gZ[A.Ik.BUILT_IN];
                         ((e.activeSections = [t]), (e.commandsByActiveSection = [{ section: t, data: g }]));
                     }
                     e.commands = [...E, ...g];
                 }
                 return e;
-            }, [I, E, _, A, p, g]);
+            }, [I, E, _, f, p, g]);
         },
         eW: function (e, t, n) {
             let { descriptors: i, commands: r, loading: a } = d.Ay.query(e, t, n),
                 s = T(a ? (n.placeholderCount ?? 0) : 0, t.commandTypes[0]);
-            return { commands: a ? [...r, ...s] : r, sections: a && 0 === i.length ? [o.gZ[f.Ik.BUILT_IN]] : i };
+            return { commands: a ? [...r, ...s] : r, sections: a && 0 === i.length ? [o.gZ[A.Ik.BUILT_IN]] : i };
         },
         j8: function (e) {
             let t = d.Ay.getUserState(),

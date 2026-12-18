@@ -20,17 +20,17 @@ function _(e, t) {
 function E(e, t) {
     return (0, d.ob)(e, t);
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return ((null == t || "null" === t) && (t = "0"), t in e.guilds || (e.guilds[t] = l.nx.create()), n(e.guilds[t]));
 }
-function f(e, t, n) {
+function A(e, t, n) {
     return (t in e.channels || (e.channels[t] = l.Ju.create()), n(e.channels[t]));
 }
 n.d(
     t,
     {},
     {
-        $o: A,
+        $o: f,
         Gd: function (e) {
             return _(l.nT, e);
         },
@@ -70,7 +70,7 @@ n.d(
             }
             return t;
         },
-        VB: f,
+        VB: A,
         Y5: function (e, t) {
             return null != t && e in u ? _(u[e], t) : null;
         },
@@ -79,7 +79,7 @@ n.d(
         },
         gc: function (e, t, n, i) {
             var r;
-            return ((r = (e) => f(e, n, i)), null == e.guilds && (e.guilds = l.KJ.create()), A(e.guilds, t, r));
+            return ((r = (e) => A(e, n, i)), null == e.guilds && (e.guilds = l.KJ.create()), f(e.guilds, t, r));
         },
         ii: _,
         ob: E,

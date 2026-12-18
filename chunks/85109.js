@@ -25,8 +25,8 @@ let c = new r.J(
     u = !0,
     _ = 0,
     E = new Set(),
-    A = new Set(),
-    f = null,
+    f = new Set(),
+    A = null,
     h = o.Z7.LOADED_FINISHED,
     I = !1,
     p = null,
@@ -44,7 +44,7 @@ function N(e) {
     let t = S(e.saveData);
     (null == c.get(t) && (_ = Date.now()), c.set(t, e));
     let n = e.saveData.messageId;
-    null == e.saveData.dueAt ? A.add(n) : A.delete(n);
+    null == e.saveData.dueAt ? f.add(n) : f.delete(n);
     let i = e.saveData.channelId,
         r = g.get(i) ?? new Set();
     (r.add(n),
@@ -53,8 +53,8 @@ function N(e) {
         null != e.saveData.dueAt && new Date() > e.saveData.dueAt ? E.add(n) : E.delete(n));
 }
 function C(e) {
-    for (let t of (c.clear(), E.clear(), g.clear(), m.clear(), A.clear(), e)) A.add(t);
-    ((f = null), (p = null), (I = !1), (h = A.size > 0 ? o.Z7.LOADED_HAS_MORE : o.Z7.LOADED_FINISHED));
+    for (let t of (c.clear(), E.clear(), g.clear(), m.clear(), f.clear(), e)) f.add(t);
+    ((A = null), (p = null), (I = !1), (h = f.size > 0 ? o.Z7.LOADED_HAS_MORE : o.Z7.LOADED_FINISHED));
 }
 function O(e) {
     let { messageId: t, channelId: n } = e,
@@ -102,13 +102,13 @@ class y extends i.Ay.Store {
         return t;
     }
     getSavedMessageCount() {
-        return c.values(o.Yf.REMINDER).length + A.size;
+        return c.values(o.Yf.REMINDER).length + f.size;
     }
     getBookmarkCount() {
-        return A.size;
+        return f.size;
     }
     getBookmarksCursor() {
-        return f;
+        return A;
     }
     getBookmarksFetchState() {
         return h;
@@ -123,7 +123,7 @@ class y extends i.Ay.Store {
         return _;
     }
     isMessageBookmarked(e, t) {
-        return A.has(t);
+        return f.has(t);
     }
     isMessageReminder(e, t) {
         let n = c.get(S({ channelId: e, messageId: t }));
@@ -154,9 +154,9 @@ let L = new y(a.h, {
             (t = S(r)),
             (n = r.messageId),
             null == (i = c.get(t))
-                ? A.delete(n)
+                ? f.delete(n)
                 : (c.delete(t),
-                  A.delete(n),
+                  f.delete(n),
                   g.get(i.saveData.channelId)?.delete(n),
                   m.delete(n),
                   E.delete(n),
@@ -171,8 +171,8 @@ let L = new y(a.h, {
     BOOKMARKS_FETCH_SUCCESS: function (e) {
         let { requestId: t, nextBefore: n, bookmarks: i, hasMore: r } = e;
         if (t !== p) return !1;
-        for (let e of ((p = null), (h = r ? o.Z7.LOADED_HAS_MORE : o.Z7.LOADED_FINISHED), (I = !0), (f = n), i))
-            A.has(e.saveData.messageId) && N(e);
+        for (let e of ((p = null), (h = r ? o.Z7.LOADED_HAS_MORE : o.Z7.LOADED_FINISHED), (I = !0), (A = n), i))
+            f.has(e.saveData.messageId) && N(e);
     },
     BOOKMARKS_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;

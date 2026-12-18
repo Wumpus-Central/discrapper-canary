@@ -39,7 +39,7 @@ class E extends l.Ay.Store {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: _,
                 source: E,
             } = e,
-            A = c({
+            f = c({
                 query: t,
                 guildId: n,
                 page: i,
@@ -52,7 +52,7 @@ class E extends l.Ay.Store {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: _,
                 source: E,
             });
-        return u.get(A);
+        return u.get(f);
     }
     getFetchState(e) {
         let {
@@ -85,7 +85,7 @@ class E extends l.Ay.Store {
         ];
     }
 }
-let A = new E(o.h, {
+let f = new E(o.h, {
     APPLICATION_DIRECTORY_FETCH_SEARCH: function (e) {
         let {
                 query: t,
@@ -100,7 +100,7 @@ let A = new E(o.h, {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: u,
                 source: E,
             } = e,
-            A = c({
+            f = c({
                 query: t,
                 guildId: n,
                 page: i,
@@ -113,7 +113,7 @@ let A = new E(o.h, {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: u,
                 source: E,
             });
-        _ = { ..._, [A]: 0 };
+        _ = { ..._, [f]: 0 };
     },
     APPLICATION_DIRECTORY_FETCH_SEARCH_SUCCESS: function (e) {
         let {
@@ -127,8 +127,8 @@ let A = new E(o.h, {
                 minUserInstallCommandCount: o,
                 excludeAppsWithCustomInstallUrl: d,
                 excludeNonEmbeddedApps: E,
-                excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: A,
-                source: f,
+                excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: f,
+                source: A,
             } = e,
             h = c({
                 query: t,
@@ -140,8 +140,8 @@ let A = new E(o.h, {
                 minUserInstallCommandCount: o,
                 excludeAppsWithCustomInstallUrl: d,
                 excludeNonEmbeddedApps: E,
-                excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: A,
-                source: f,
+                excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: f,
+                source: A,
             });
         (u.set(h, { lastFetchTimeMs: Date.now(), ...s }), (_ = { ..._, [h]: 1 }));
     },
@@ -159,7 +159,7 @@ let A = new E(o.h, {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: u,
                 source: E,
             } = e,
-            A = c({
+            f = c({
                 query: t,
                 guildId: n,
                 page: i,
@@ -172,7 +172,7 @@ let A = new E(o.h, {
                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: u,
                 source: E,
             });
-        _ = { ..._, [A]: 2 };
+        _ = { ..._, [f]: 2 };
     },
 });
-n.d(t, {}, { A: A, e: d });
+n.d(t, {}, { A: f, e: d });

@@ -10,8 +10,8 @@ var i = n(836039),
     u = n(673375),
     _ = n(515718),
     E = n(474090),
-    A = n(927578),
-    f = n(652215),
+    f = n(927578),
+    A = n(652215),
     h = n(307731),
     I = n(682901);
 let p = new Set([h.Am.PREMIUM_LOCKED, h.Am.ROLE_SUBSCRIPTION_LOCKED]),
@@ -58,13 +58,13 @@ function N(e) {
     let m = null != n && (0, l.ke)(n.type),
         g = null != n && (0, l.ay)(n.type),
         N = S(t, c),
-        C = o.A.can(f.xBc.USE_EXTERNAL_EMOJIS, n);
+        C = o.A.can(A.xBc.USE_EXTERNAL_EMOJIS, n);
     if (u === h.EmojiIntention.COMMUNITY_CONTENT)
         return N && null != t.guildId && t.available ? null : h.Am.DISALLOW_EXTERNAL;
     if ((!(0, h.Re)(u) && !S(t, c) && !_) || ((m || g) && !N && !C)) return h.Am.DISALLOW_EXTERNAL;
     if (null != t.id && !t.available) return h.Am.GUILD_SUBSCRIPTION_UNAVAILABLE;
     let O = d.default.getCurrentUser();
-    if (!(p || A.Ay.canUseEmojisEverywhere(O)) && !N) {
+    if (!(p || f.Ay.canUseEmojisEverywhere(O)) && !N) {
         if (u === h.EmojiIntention.STATUS) return h.Am.PREMIUM_LOCKED;
         else if (!t.managed) return h.Am.PREMIUM_LOCKED;
     }
@@ -72,7 +72,7 @@ function N(e) {
         ? (0, i.tE)(t.guildId)
             ? h.Am.ROLE_SUBSCRIPTION_UNAVAILABLE
             : h.Am.ROLE_SUBSCRIPTION_LOCKED
-        : !t.animated || p || A.Ay.canUseAnimatedEmojis(O) || (0, s.kT)(t)
+        : !t.animated || p || f.Ay.canUseAnimatedEmojis(O) || (0, s.kT)(t)
           ? null
           : h.Am.PREMIUM_LOCKED;
 }

@@ -1,4 +1,4 @@
-n.d(t, { Q: () => E, A: () => A });
+n.d(t, { Q: () => E, A: () => f });
 var i = n(620632),
     r = n(439372),
     a = n(477900);
@@ -32,4 +32,4 @@ class _ extends r.A {
 function E(e) {
     return i.Bo.post({ url: u.Rsh.DM_SETTINGS_UPSELL_ACK(e), rejectWithError: !1 });
 }
-let A = new _();
+let f = new _();

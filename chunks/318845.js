@@ -1,6 +1,6 @@
-n.d(t, { J: () => g, A: () => I });
-var i = n(477900),
-    l = n(582128),
+n.d(t, { J: () => h, A: () => I });
+var l = n(477900),
+    i = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(837381),
@@ -13,23 +13,23 @@ function f(e) {
     let t = document.activeElement?.getAttribute(u.eM);
     return null == t ? null : e((0, u.HP)(t));
 }
-function h(e, t, n) {
-    let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
-        l = arguments.length > 4 ? arguments[4] : void 0,
-        s = l ?? ++n.current;
+function g(e, t, n) {
+    let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 8,
+        i = arguments.length > 4 ? arguments[4] : void 0,
+        s = i ?? ++n.current;
     if (s !== n.current) return;
     let r = document.querySelector((0, u.Mz)((0, u.t$)(e, t)));
-    null != r ? r.focus() : i > 0 && requestAnimationFrame(() => h(e, t, n, i - 1, s));
+    null != r ? r.focus() : l > 0 && requestAnimationFrame(() => g(e, t, n, l - 1, s));
 }
-function g(e) {
+function h(e) {
     return {
         itemIdForIndex: (t) => `${e}${t}`,
         parseIndex: (t) => {
             if (null == t || !t.startsWith(e)) return null;
             let n = t.slice(e.length);
             if ("" === n) return null;
-            let i = Number(n);
-            return Number.isInteger(i) ? i : null;
+            let l = Number(n);
+            return Number.isInteger(l) ? l : null;
         },
     };
 }
@@ -46,10 +46,10 @@ let I = function (e) {
             renderListHeader: A,
             listHeaderHeight: y,
             className: x,
-            listPadding: C,
-            rowCount: _,
-            getScrollOffsetForIndex: j,
-            getScrollOffsetForCategory: S,
+            listPadding: S,
+            rowCount: C,
+            getScrollOffsetForIndex: _,
+            getScrollOffsetForCategory: j,
             categoryHeight: N,
             onScroll: v,
             renderCategoryListItem: b,
@@ -59,59 +59,59 @@ let I = function (e) {
             itemIdPrefix: k,
         } = e,
         L = u.useStore((e) => e.activeCategoryIndex),
-        w = null != T && null != k,
-        { itemIdForIndex: P, parseIndex: M } = l.useMemo(() => g(k ?? "expression-category-"), [k]),
+        P = null != T && null != k,
+        { itemIdForIndex: w, parseIndex: M } = i.useMemo(() => h(k ?? "expression-category-"), [k]),
         D = (function (e) {
             let {
                     navId: t,
                     categoryListRef: n,
-                    itemIdForIndex: i,
+                    itemIdForIndex: l,
                     parseIndex: s,
                     rowCount: r,
                     activeIndex: o,
                     getScrollOffsetForIndex: a,
                     enabled: u = !0,
                 } = e,
-                g = (0, d.bG)([m.Ay], () => m.Ay.keyboardModeEnabled),
-                E = l.useRef(null),
-                p = l.useRef(0),
-                I = u && g;
-            l.useEffect(
+                h = (0, d.bG)([m.Ay], () => m.Ay.keyboardModeEnabled),
+                E = i.useRef(null),
+                p = i.useRef(0),
+                I = u && h;
+            i.useEffect(
                 () => () => {
                     p.current += 1;
                 },
                 [],
             );
-            let A = l.useCallback(
+            let A = i.useCallback(
                     (e, t) => {
-                        let i = a?.(e, t) ?? 0;
-                        n.current?.scrollRowIntoView(e, { animate: !1, offset: i });
+                        let l = a?.(e, t) ?? 0;
+                        n.current?.scrollRowIntoView(e, { animate: !1, offset: l });
                     },
                     [n, a],
                 ),
-                y = l.useCallback(
+                y = i.useCallback(
                     (e, n) => {
-                        let l = s(n);
-                        if (null != l) {
+                        let i = s(n);
+                        if (null != i) {
                             let e = f(s) ?? E.current;
-                            (A(l, null == e || l >= e), (E.current = l));
+                            (A(i, null == e || i >= e), (E.current = i));
                         } else E.current = null;
                         let r = document.querySelector(e);
                         if (null != r) {
                             ((p.current += 1), r.focus());
                             return;
                         }
-                        null != l && h(t, i(l), p);
+                        null != i && g(t, l(i), p);
                     },
-                    [i, t, s, A],
+                    [l, t, s, A],
                 ),
-                x = l.useCallback(
+                x = i.useCallback(
                     (e, n) => {
-                        (A(e, n), (E.current = e), h(t, i(e), p));
+                        (A(e, n), (E.current = e), g(t, l(e), p));
                     },
-                    [i, t, A],
+                    [l, t, A],
                 ),
-                C = l.useCallback(
+                S = i.useCallback(
                     () =>
                         new Promise((e) => {
                             (n.current?.scrollTo(0),
@@ -121,7 +121,7 @@ let I = function (e) {
                         }),
                     [n],
                 ),
-                _ = l.useCallback(
+                C = i.useCallback(
                     () =>
                         new Promise((e) => {
                             let t = n.current?.getListDimensions().totalHeight ?? Number.MAX_SAFE_INTEGER;
@@ -132,11 +132,11 @@ let I = function (e) {
                         }),
                     [n],
                 ),
-                j = l.useCallback(() => {
+                _ = i.useCallback(() => {
                     let e = f(s) ?? E.current;
                     null == e || e >= r - 1 || x(e + 1, !0);
                 }, [x, s, r]),
-                S = l.useCallback(() => {
+                j = i.useCallback(() => {
                     let e = f(s) ?? E.current;
                     null == e || e <= 0 || x(e - 1, !1);
                 }, [x, s]),
@@ -144,85 +144,85 @@ let I = function (e) {
                     id: t,
                     isEnabled: I,
                     setFocus: y,
-                    scrollToStart: C,
-                    scrollToEnd: _,
-                    onNavigateNextAtEnd: j,
-                    onNavigatePreviousAtStart: S,
+                    scrollToStart: S,
+                    scrollToEnd: C,
+                    onNavigateNextAtEnd: _,
+                    onNavigatePreviousAtStart: j,
                 }),
                 v = N.setFocus;
             return (
-                l.useEffect(() => {
+                i.useEffect(() => {
                     if (!u || o < 0 || o >= r) return;
                     let e = n.current?.getScrollerNode();
                     if (null != e && e.contains(document.activeElement)) return;
                     let t = 0,
-                        l = requestAnimationFrame(() => {
+                        i = requestAnimationFrame(() => {
                             t = requestAnimationFrame(() => {
-                                ((E.current = o), v(i(o)));
+                                ((E.current = o), v(l(o)));
                             });
                         });
                     return () => {
-                        (cancelAnimationFrame(l), cancelAnimationFrame(t));
+                        (cancelAnimationFrame(i), cancelAnimationFrame(t));
                     };
-                }, [o, n, u, i, v, r]),
+                }, [o, n, u, l, v, r]),
                 N
             );
         })({
             navId: T ?? "expression-picker-categories-disabled",
             categoryListRef: t,
-            itemIdForIndex: P,
+            itemIdForIndex: w,
             parseIndex: M,
-            rowCount: _,
+            rowCount: C,
             activeIndex: L,
-            getScrollOffsetForIndex: j,
-            enabled: w,
+            getScrollOffsetForIndex: _,
+            enabled: P,
         });
     !(function (e) {
-        let { activeIndex: t, categoryListRef: n, getScrollOffsetForIndex: i } = e,
-            s = l.useRef(0),
-            r = l.useRef(t);
-        l.useEffect(() => {
+        let { activeIndex: t, categoryListRef: n, getScrollOffsetForIndex: l } = e,
+            s = i.useRef(0),
+            r = i.useRef(t);
+        i.useEffect(() => {
             null != t &&
                 t !== r.current &&
                 (0 !== s.current && window.cancelAnimationFrame(s.current),
                 (s.current = window.requestAnimationFrame(() => {
                     if (null == n.current) return;
                     let e = t > (r.current ?? -1),
-                        l = null != i ? i(t, e) : 0;
-                    (n.current.scrollRowIntoView(t, { animate: !0, offset: l }), (s.current = 0), (r.current = t));
+                        i = null != l ? l(t, e) : 0;
+                    (n.current.scrollRowIntoView(t, { animate: !0, offset: i }), (s.current = 0), (r.current = t));
                 })));
-        }, [t, n, i]);
-    })({ activeIndex: L, categoryListRef: t, getScrollOffsetForIndex: j });
-    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: S }),
-        G = l.useCallback((e) => b(s[e], e, () => U(e), L === e), [L, s, U, b]),
-        F = l.useMemo(() => ("function" == typeof N ? (e) => N(s[e], e) : N), [s, N]),
-        K = (0, i.jsx)(a.A, {
-            listPadding: C,
+        }, [t, n, l]);
+    })({ activeIndex: L, categoryListRef: t, getScrollOffsetForIndex: _ });
+    let U = (0, E.A)({ expressionsListRef: n, store: u, getScrollOffsetForCategory: j }),
+        G = i.useCallback((e) => b(s[e], e, () => U(e), L === e), [L, s, U, b]),
+        F = i.useMemo(() => ("function" == typeof N ? (e) => N(s[e], e) : N), [s, N]),
+        K = (0, l.jsx)(a.A, {
+            listPadding: S,
             onScroll: v,
             ref: t,
             renderListHeader: A,
             listHeaderHeight: y,
             renderRow: G,
-            rowCount: _,
+            rowCount: C,
             rowHeight: F,
             hideScrollbar: !0,
             rowCountBySection: R,
             renderSection: O,
-            role: w ? "none presentation" : void 0,
+            role: P ? "none presentation" : void 0,
         }),
-        J = (0, i.jsxs)("div", {
+        J = (0, l.jsxs)("div", {
             className: r()(p.i, x),
             children: [
-                w
-                    ? (0, i.jsx)(o.PR, {
+                P
+                    ? (0, l.jsx)(o.PR, {
                           children: (e) => {
                               let { ref: t, ...n } = e;
-                              return (0, i.jsx)("div", { className: p.e, ...n, ref: t, children: K });
+                              return (0, l.jsx)("div", { className: p.e, ...n, ref: t, children: K });
                           },
                       })
                     : K,
                 I?.(U),
             ],
         });
-    return w ? (0, i.jsx)(o.hD, { navigator: D, children: J }) : J;
+    return P ? (0, l.jsx)(o.hD, { navigator: D, children: J }) : J;
 };

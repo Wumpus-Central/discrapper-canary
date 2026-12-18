@@ -9,8 +9,8 @@ let c = [],
     u = c,
     _ = c,
     E = c,
-    A = !1,
-    f = 0,
+    f = !1,
+    A = 0,
     h = 0;
 function I() {
     let e = new Set(E.map((e) => e.application_id));
@@ -74,10 +74,10 @@ class S extends i.Ay.Store {
         return s.Ay.hasFetchedOwnedProjects();
     }
     hasServerFetchSucceeded() {
-        return A;
+        return f;
     }
     getServerFetchFailures() {
-        return f;
+        return A;
     }
 }
 let N = new S(r.h, {
@@ -85,10 +85,10 @@ let N = new S(r.h, {
         let { projects: t, projectIds: n } = e,
             i = null != n ? new Set([...n, ...t.map((e) => e.id)]) : null,
             r = [...(null != i ? E.filter((e) => !i.has(e.id)) : []), ...t.filter(l.j)];
-        ((E = 0 === r.length ? c : r), (A = !0), (f = 0), m());
+        ((E = 0 === r.length ? c : r), (f = !0), (A = 0), m());
     },
     CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_FAIL: function () {
-        f++;
+        A++;
     },
     INTEGRATION_DELETE: T,
     GUILD_INTEGRATIONS_UPDATE: T,
@@ -99,10 +99,10 @@ let N = new S(r.h, {
         ((E = 0 === n.length ? c : n), m());
     },
     CONNECTION_OPEN: function () {
-        ((A = !1), (f = 0), h++, m());
+        ((f = !1), (A = 0), h++, m());
     },
     LOGOUT: function () {
-        ((u = c), (_ = c), (E = c), (A = !1), (f = 0), h++);
+        ((u = c), (_ = c), (E = c), (f = !1), (A = 0), h++);
     },
 });
 n.d(t, {}, { A: N });

@@ -9,8 +9,8 @@ let c = new Map(),
     u = {},
     _ = {},
     E = {},
-    A = new Set(),
     f = new Set(),
+    A = new Set(),
     h = new Set(),
     I = {},
     p = 0,
@@ -36,10 +36,10 @@ function L() {
     C.clear();
 }
 function b(e) {
-    f.has(e) || (f.add(e), R());
+    A.has(e) || (A.add(e), R());
 }
 function D(e) {
-    f.delete(e) && R();
+    A.delete(e) && R();
 }
 let v = new Map();
 function P(e, t) {
@@ -54,7 +54,7 @@ function M(e) {
     null != t && (c.delete(e), v.get(t)?.delete(e), O(t));
 }
 function U() {
-    ((T = A.size), (S = h.size), (g = Math.max((v.get(o.eA$.PENDING_INCOMING)?.size ?? 0) - T - S, 0)), p++);
+    ((T = f.size), (S = h.size), (g = Math.max((v.get(o.eA$.PENDING_INCOMING)?.size ?? 0) - T - S, 0)), p++);
 }
 class w extends i.Ay.Store {
     static displayName = "RelationshipStore";
@@ -82,7 +82,7 @@ class w extends i.Ay.Store {
         return null != t && (0, a.e7)(t).some((e) => this.isBlocked(e));
     }
     isIgnored(e) {
-        return null != e && c.get(e) !== o.eA$.BLOCKED && f.has(e);
+        return null != e && c.get(e) !== o.eA$.BLOCKED && A.has(e);
     }
     isIgnoredForMessage(e) {
         if (null != e.author && this.isIgnored(e.author.id)) return !0;
@@ -120,7 +120,7 @@ class w extends i.Ay.Store {
         return p;
     }
     isSpam(e) {
-        return A.has(e);
+        return f.has(e);
     }
     getRelationshipType(e) {
         let t = c.get(e);
@@ -145,11 +145,11 @@ class w extends i.Ay.Store {
         return (null == N.blocked && (N.blocked = Array.from(v.get(o.eA$.BLOCKED) ?? [])), N.blocked);
     }
     getIgnoredIDs() {
-        return (null == N.ignored && (N.ignored = Array.from(f.values()).filter((e) => this.isIgnored(e))), N.ignored);
+        return (null == N.ignored && (N.ignored = Array.from(A.values()).filter((e) => this.isIgnored(e))), N.ignored);
     }
     getBlockedOrIgnoredIDs() {
         if (null == N.blockedOrIgnored) {
-            let e = new Set(f),
+            let e = new Set(A),
                 t = v.get(o.eA$.BLOCKED);
             if (null != t) for (let n of t) e.add(n);
             N.blockedOrIgnored = e;
@@ -170,8 +170,8 @@ let G = new w(r.h, {
             (u = {}),
             (_ = {}),
             (E = {}),
-            f.clear(),
             A.clear(),
+            f.clear(),
             h.clear(),
             y(),
             (I = {}),
@@ -181,7 +181,7 @@ let G = new w(r.h, {
                     null != e.nickname && (u[e.id] = e.nickname),
                     null != e.since && (_[e.id] = e.since),
                     null != e.note && (E[e.id] = e.note),
-                    e.is_spam_request && A.add(e.id),
+                    e.is_spam_request && f.add(e.id),
                     null != e.origin_application_id && (I[e.id] = e.origin_application_id),
                     e.user_ignored && (b(e.id), e.type === o.eA$.PENDING_INCOMING && h.add(e.id)));
             }),
@@ -200,7 +200,7 @@ let G = new w(r.h, {
             null != e.relationship.note && (E = { ...E, [e.relationship.id]: e.relationship.note }),
             null != e.relationship.originApplicationId &&
                 (I = { ...I, [e.relationship.id]: e.relationship.originApplicationId }),
-            e.relationship.isSpamRequest ? A.add(e.relationship.id) : A.delete(e.relationship.id),
+            e.relationship.isSpamRequest ? f.add(e.relationship.id) : f.delete(e.relationship.id),
             e.relationship.userIgnored
                 ? (b(e.relationship.id),
                   e.relationship.type === o.eA$.PENDING_INCOMING
@@ -221,7 +221,7 @@ let G = new w(r.h, {
             null != I[e.relationship.id] && ((I = { ...I }), delete I[e.relationship.id]),
             e.relationship.userIgnored || D(e.relationship.id),
             h.delete(e.relationship.id),
-            A.delete(e.relationship.id),
+            f.delete(e.relationship.id),
             L(),
             U());
     },
@@ -231,7 +231,7 @@ let G = new w(r.h, {
             null == t.since ? delete _[t.id] : (_[t.id] = t.since),
             null == t.nickname ? delete u[t.id] : (u[t.id] = t.nickname),
             null == t.note ? delete E[t.id] : (E[t.id] = t.note),
-            t.isSpamRequest ? A.add(t.id) : A.delete(t.id),
+            t.isSpamRequest ? f.add(t.id) : f.delete(t.id),
             null != m[t.id] && delete m[t.id],
             null == t.originApplicationId ? delete I[t.id] : (I[t.id] = t.originApplicationId),
             t.userIgnored ? (b(t.id), t.type === o.eA$.PENDING_INCOMING && h.add(t.id)) : (D(t.id), h.delete(t.id)),
@@ -245,9 +245,9 @@ let G = new w(r.h, {
             c.get(e) === o.eA$.PENDING_INCOMING &&
                 (null == t ||
                     0 === t.length ||
-                    (t.includes(d.w.SPAM) && A.has(e)) ||
+                    (t.includes(d.w.SPAM) && f.has(e)) ||
                     (t.includes(d.w.IGNORED) && h.has(e))) &&
-                (M(e), A.delete(e), h.delete(e), delete m[e], (n = !0));
+                (M(e), f.delete(e), h.delete(e), delete m[e], (n = !0));
         if (!n) return !1;
         (L(), U());
     },

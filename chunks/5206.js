@@ -285,7 +285,7 @@ let e$ = i.memo(function (e) {
         e4 = (0, eC.n)(C);
     (0, eG.N_)(E, ek, C.id);
     let { eventEmitter: e7, handleEditorSelectionChanged: e5 } = (0, eG.ml)(ey, c, d),
-        e8 = i.useCallback(
+        e6 = i.useCallback(
             (e) => {
                 function t(e) {
                     return (
@@ -366,7 +366,7 @@ let e$ = i.memo(function (e) {
             },
             [N, X, Y, C.id, ed, en, e4],
         ),
-        { submit: e6, handleSubmit: e9 } = (0, eG.Zx)(e8, E, ey, eN, C.id),
+        { submit: e8, handleSubmit: e9 } = (0, eG.Zx)(e6, E, ey, eN, C.id),
         { autocompleteRef: te, handleMaybeShowAutocomplete: tt, handleHideAutocomplete: tn } = (0, eG.v7)(),
         tl = i.useCallback(() => eN?.current?.hide(), []),
         { editorHeight: ti, handleResize: ts } = (0, eG.ck)(y),
@@ -392,8 +392,8 @@ let e$ = i.memo(function (e) {
         { expressionPickerView: td, shouldHideExpressionPicker: tu, handleOuterClick: th } = (0, eG.MD)(E, ey, C.id),
         { handleAutocompleteVisibilityChange: tm } = (0, eG.uW)(E, C.id),
         tg = (0, eG.NO)(ey),
-        tp = (0, eG.Vu)(e6, E, ey),
-        tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e8 });
+        tp = (0, eG.Vu)(e8, E, ey),
+        tA = (0, eG.C)({ editorRef: ey, disabled: ek, textValue: c, channelId: C.id, chatInputType: E, submit: e6 });
     (0, ev.R)(e7, C.guild_id, C.id);
     let [tf, tC] = i.useState(!1),
         tE = i.useCallback(() => {
@@ -513,7 +513,7 @@ let e$ = i.memo(function (e) {
                                                         onBlur: b,
                                                         onFocus: v,
                                                         onKeyDown: j,
-                                                        onSubmit: e6,
+                                                        onSubmit: e8,
                                                         onTab: ta,
                                                         onEnter: tr,
                                                         onSpace: to,
@@ -583,7 +583,7 @@ let e$ = i.memo(function (e) {
                                                 (0, l.jsx)(W.$, {
                                                     ...e,
                                                     onClick: () => {
-                                                        e6(c);
+                                                        e8(c);
                                                     },
                                                     disabled: 0 === c.length && 0 === X.length,
                                                     size: "sm",
@@ -635,7 +635,7 @@ let e$ = i.memo(function (e) {
                             expressionPickerView: td,
                             type: E,
                             editorRef: ey,
-                            onSendMessage: e6,
+                            onSendMessage: e8,
                             onSendSticker: () => {},
                             onVisibilityChange: tm,
                             editorHeight: ti,
@@ -832,8 +832,8 @@ let e4 = (0, n(945810).mj)({
 });
 var e7 = n(319365),
     e5 = n(405651),
-    e8 = n(151271),
-    e6 = n(407278),
+    e6 = n(151271),
+    e8 = n(407278),
     e9 = n(81400),
     te = n(353182),
     tt = n(727875);
@@ -1216,8 +1216,8 @@ let t3 = i.memo(function (e) {
         });
     });
 var t5 = n(208343),
-    t8 = n(31408),
-    t6 = n(810685),
+    t6 = n(31408),
+    t8 = n(810685),
     t9 = n(806621),
     ne = n(596344);
 let nt = function (e, t) {
@@ -1228,7 +1228,7 @@ let nt = function (e, t) {
 var nn = n(831502);
 let nl = function () {
     return (0, l.jsx)(tn, {
-        bannerIcon: (0, l.jsx)(t6.M, { alt: "", width: 80, height: 40 }),
+        bannerIcon: (0, l.jsx)(t8.M, { alt: "", width: 80, height: 40 }),
         bannerHeader: eV.intl.string(eV.t.EouHwv),
         bannerSubtext: eV.intl.format(eV.t.PThBel, { appealLink: nn.q }),
     });
@@ -1831,12 +1831,12 @@ class nX extends i.PureComponent {
     };
     handleOpenExpressionPicker = (e) => {
         let { activeView: t } = e;
-        (0, e8.bf)(t, this.props.chatInputType, this.props.channel.id);
+        (0, e6.bf)(t, this.props.chatInputType, this.props.channel.id);
     };
     openEmojiPacks = (e) => {
         let { channel: t, chatInputType: n, announcementComposerEnabled: l } = this.props,
             i = t.type === eH.rbe.GUILD_ANNOUNCEMENT && l ? w.oU.CREATE_ANNOUNCEMENT_POST : n;
-        (0, e8.bf)(nB.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
+        (0, e6.bf)(nB.kx.EMOJI, i, t.id, { showSelectedEmojiPackId: e });
     };
     handleOpenAppLauncher = (e) => {
         let { applicationId: t } = e;
@@ -2052,8 +2052,8 @@ let nQ = i.memo(function (e) {
         x = (0, h.bG)([tJ.A], () => tJ.A.isEnabled()),
         I =
             ((t = a.id),
-            (i = (0, t5.A)(t8.uD.CHAT_INPUT)),
-            (s = (0, h.bG)([tJ.A], () => tJ.A.isEnabled({ shakeLocation: t8.uD.CHAT_INPUT }))),
+            (i = (0, t5.A)(t6.uD.CHAT_INPUT)),
+            (s = (0, h.bG)([tJ.A], () => tJ.A.isEnabled({ shakeLocation: t6.uD.CHAT_INPUT }))),
             (0, h.bG)([tY.A, tZ.Ay, ti.default], () =>
                 s && tY.A.isTyping(t, ti.default.getId())
                     ? tZ.Ay.getUserComboShakeIntensity(ti.default.getId(), t, i)
@@ -2065,7 +2065,7 @@ let nQ = i.memo(function (e) {
         j = (0, S.rj)(a),
         N = null != (0, e5.QG)(a.id),
         T = (0, S.aW)(a),
-        M = (0, e6.L)(a.id),
+        M = (0, e8.L)(a.id),
         R = j.length > 0 || N || a.rateLimitPerUser > 0 || null != v || null != T || M,
         { showLinkedLobbyApplicationLoadingIndicator: D } = (0, nb.A)(a.linkedLobby),
         k = e4.useConfig({ location: "ChannelChat" }).announcementComposer,

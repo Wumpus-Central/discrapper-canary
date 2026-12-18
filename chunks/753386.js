@@ -14,7 +14,7 @@ n(146587);
 function E(e, t) {
     return e <= 0 || t <= 0 ? 0 : e >= t ? 1 : Math.min(1, Math.round((e / t) * 100) / 100);
 }
-function A(e) {
+function f(e) {
     return `VIDEO-QUEST-${e}`;
 }
 n.d(
@@ -22,9 +22,9 @@ n.d(
     { WM: () => o.WM },
     {
         J$: function (e) {
-            return !!(0, c.vv)(e) && (0, n(192308).kB)(A(e.id));
+            return !!(0, c.vv)(e) && (0, n(192308).kB)(f(e.id));
         },
-        cZ: A,
+        cZ: f,
         di: function (e) {
             return Number.isFinite(e) && e > 0;
         },

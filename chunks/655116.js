@@ -8,8 +8,8 @@ var s = n(435558),
     u = n(451988),
     _ = n(73153),
     E = n(717558),
-    A = n(573648),
-    f = n(504337),
+    f = n(573648),
+    A = n(504337),
     h = n(626584),
     I = n(787763),
     p = n(46653),
@@ -25,7 +25,7 @@ var s = n(435558),
     L = n(107750),
     b = n(272984),
     D = n(652215);
-let v = A.A.get(D.fg2.SPOTIFY),
+let v = f.A.get(D.fg2.SPOTIFY),
     P = "hm://pusher/v1/connections/",
     M = 30 * R.A.Millis.SECOND,
     U = 30 * R.A.Millis.SECOND,
@@ -184,13 +184,13 @@ function ea(e, t, n) {
         _ = !1,
         E = z[a.accountId];
     null != E && !1 === E.repeat && (_ = null);
-    let A = (0, b.NJ)(t.metadata?.type ?? b.M0.TRACK);
-    if (null == A) return;
-    ((0, L.ZH)(a.accountId, a.accessToken, l, A, { position: +u, deviceId: s.id, repeat: _ }),
+    let f = (0, b.NJ)(t.metadata?.type ?? b.M0.TRACK);
+    if (null == f) return;
+    ((0, L.ZH)(a.accountId, a.accessToken, l, f, { position: +u, deviceId: s.id, repeat: _ }),
         (r = { userId: e, partyId: o.id, trackId: l, startTime: c }));
-    let f = "presence change";
-    (n && ((f = "started"), C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
-        B.info(`Listen along ${f}: ${a.accountId} to ${e} playing ${l} on ${s.name}`));
+    let A = "presence change";
+    (n && ((A = "started"), C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
+        B.info(`Listen along ${A}: ${a.accountId} to ${e} playing ${l} on ${s.name}`));
 }
 function es() {
     C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_ENDED, {
@@ -345,7 +345,7 @@ class e_ extends d.Ay.Store {
                     if (null == t)
                         return (
                             j.start(w, () => {
-                                null != r && r.userId === e && (0, f.A)();
+                                null != r && r.userId === e && (0, A.A)();
                             }),
                             !1
                         );
@@ -404,23 +404,25 @@ class e_ extends d.Ay.Store {
                 startTime: _,
                 context: E,
             } = i,
-            A = a.slice(0, 5);
+            f = a.slice(0, 5);
         a.length > 0 &&
-            (e = A.map((e) => {
-                let { name: t } = e;
-                return t.replace(/;/g, "");
-            }).join("; "));
-        let f = {},
+            (e = f
+                .map((e) => {
+                    let { name: t } = e;
+                    return t.replace(/;/g, "");
+                })
+                .join("; "));
+        let A = {},
             h = null != s.image ? (0, O.Di)(D.fg2.SPOTIFY, s.image.url) : null;
-        (null != s.image && null != h && (f.large_image = h),
-            "single" !== s.type && (f.large_text = s.name),
+        (null != s.image && null != h && (A.large_image = h),
+            "single" !== s.type && (A.large_text = s.name),
             null != E && (t = E.uri),
             (n = null != r && null != r.partyId ? r.partyId : `${b.HS}${p.default.getId()}`));
         let I = l.length > 128 ? l.substring(0, 125) + "..." : l,
             m = {
                 context_uri: t,
                 album_id: s.id,
-                artist_ids: A.map((e) => {
+                artist_ids: f.map((e) => {
                     let { id: t } = e;
                     return t;
                 }),
@@ -429,7 +431,7 @@ class e_ extends d.Ay.Store {
             },
             g = {
                 name: v.name,
-                assets: f,
+                assets: A,
                 details: I,
                 state: e,
                 timestamps: { start: _, end: _ + d },
@@ -459,16 +461,16 @@ let eE = new e_(_.h, {
         let t,
             n,
             a,
-            { accountId: s, isPlaying: o, repeat: d, track: u, position: E, device: A, context: h } = e,
+            { accountId: s, isPlaying: o, repeat: d, track: u, position: E, device: f, context: h } = e,
             I = !1;
-        if (null != A)
+        if (null != f)
             if (null != $[s]) {
                 let e = $[s].find((e) => {
                     let { id: t } = e;
-                    return t === A.id;
+                    return t === f.id;
                 });
-                (null == e ? ($[s].push(A), (I = !0)) : (0, c.A)(e, A) || (Object.assign(e, A), (I = !0)), er(s, A.id));
-            } else (($[s] = [A]), (I = !0));
+                (null == e ? ($[s].push(f), (I = !0)) : (0, c.A)(e, f) || (Object.assign(e, f), (I = !0)), er(s, f.id));
+            } else (($[s] = [f]), (I = !0));
         o ? q?.start(U, eo) : ((u = null), q?.stop());
         let g = m.A.getAccount(s, D.fg2.SPOTIFY);
         if (null == g) return I;
@@ -486,7 +488,7 @@ let eE = new e_(_.h, {
                           repeat: d,
                       }
                     : null,
-            N = null != A && null != r && 0 === E && !o;
+            N = null != f && null != r && 0 === E && !o;
         N || (z[s] = S);
         let O = i;
         if (
@@ -495,10 +497,10 @@ let eE = new e_(_.h, {
                 .find((e) => null != e)),
             ed(p.default.getId()),
             null == u || N ? W.stop() : W.start(u.duration - E + G, () => J(g.id)),
-            null != r && ((!o && E > 0) || null == A || (null != S && r.trackId !== S.track.id))
+            null != r && ((!o && E > 0) || null == f || (null != S && r.trackId !== S.track.id))
                 ? (B.info(`Listen along active but playback stopped or track changed. Stopping listen along in ${G}ms`),
                   Y.start(G, () => {
-                      (B.info("Stopping listening along"), (0, f.A)(), J(g.id));
+                      (B.info("Stopping listening along"), (0, A.A)(), J(g.id));
                   }))
                 : Y.isStarted() && (B.info("Listen along stop cancelled as playback of track resumed"), Y.stop()),
             O === i ||

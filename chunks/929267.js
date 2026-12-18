@@ -12,7 +12,7 @@ function E(e, t) {
     let n = a.default.getId();
     return s.Ay.getRsvp(e, t, n);
 }
-var A = (((i = {})[(i.SERIES = 0)] = "SERIES"), (i[(i.RECURRENCE = 1)] = "RECURRENCE"), i);
+var f = (((i = {})[(i.SERIES = 0)] = "SERIES"), (i[(i.RECURRENCE = 1)] = "RECURRENCE"), i);
 n.d(
     t,
     {},
@@ -21,9 +21,9 @@ n.d(
             let { eventId: t, recurrenceId: n, guildId: i, updateRsvp: r, openRsvpPicker: a, onRsvp: u } = e,
                 _ = s.Ay.getGuildScheduledEvent(t);
             if (null == _) return;
-            let A = (0, l.m)(n, t),
-                { startTime: f } = (0, o.YR)(_, n),
-                h = _?.scheduled_start_time != null ? (0, d.j)(A, f, new Date(_?.scheduled_start_time)) : null,
+            let f = (0, l.m)(n, t),
+                { startTime: A } = (0, o.YR)(_, n),
+                h = _?.scheduled_start_time != null ? (0, d.j)(f, A, new Date(_?.scheduled_start_time)) : null,
                 I = null != h && c.lV.has(h) ? null : (n ?? (0, d.G3)(_)),
                 p = E(_.id),
                 m = E(_.id, I);
@@ -40,6 +40,6 @@ n.d(
                 { name: u.intl.string((0, r.dU)(u.t.lwZCFT, _.default.hMtFpI)), value: 1 },
             ];
         },
-        yS: A,
+        yS: f,
     },
 );

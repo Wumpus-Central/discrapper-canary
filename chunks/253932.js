@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(350503),
     _ = n(646769),
     E = n(397438),
-    A = n(355097),
-    f = n(750714),
+    f = n(355097),
+    A = n(750714),
     h = n(652215),
     I = n(823894);
 let p = (0, _.c$)(
@@ -357,17 +357,17 @@ let ea = (0, _.c$)(
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ),
-    eA = (0, _.c$)(
+    ef = (0, _.c$)(
         "privacy",
         "quests3PDataOptedOut",
         (e) => e?.value ?? !1,
         (e) => l._t.create({ value: e }),
     ),
-    ef = [],
+    eA = [],
     eh = (0, _.c$)(
         "privacy",
         "adTopicOptOuts",
-        (e) => e ?? ef,
+        (e) => e ?? eA,
         (e) => e,
     );
 (0, _.c$)(
@@ -415,13 +415,13 @@ let eg = (0, _.c$)(
     eS = (0, _.c$)(
         "textAndImages",
         "explicitContentFilter",
-        (e) => e?.value ?? f.Je.NON_FRIENDS,
+        (e) => e?.value ?? A.Je.NON_FRIENDS,
         (e) => l.ZQ.create({ value: e }),
     );
 (0, _.c$)(
     "textAndImages",
     "dmSpamFilter",
-    (e) => e?.value ?? f.uH.NON_FRIENDS,
+    (e) => e?.value ?? A.uH.NON_FRIENDS,
     (e) => l.ZQ.create({ value: e }),
 );
 let eN = (0, _.c$)(
@@ -552,7 +552,7 @@ let eG = (0, _.c$)(
         (e) => e?.value ?? null,
         (e) => l.as.create({ value: e ?? 0 }),
     ),
-    ex = new Set([A.YP.AUTO, d.b.COZY, d.b.COMPACT]);
+    ex = new Set([f.YP.AUTO, d.b.COZY, d.b.COMPACT]);
 (0, _.c$)(
     "appearance",
     "channelListLayout",
@@ -675,7 +675,7 @@ let eF = (0, _.Mt)(
         "activityRestrictedGuildIds",
         (e) => e ?? eY,
         (e) => e,
-        { delay: A.Sb.FREQUENT_USER_ACTION },
+        { delay: f.Sb.FREQUENT_USER_ACTION },
     ),
     ez = [],
     eX = (0, _.c$)(
@@ -826,7 +826,7 @@ let e9 = (0, _.c$)(
             (0, i.mapValues)(e, (e) =>
                 (0, i.mapValues)(e, (e) => l.ol.create({ value: null != e ? String(e) : void 0 })),
             ),
-        { delay: A.Sb.AUTOMATED },
+        { delay: f.Sb.AUTOMATED },
     ),
     ti = (0, _.c$)(
         "textAndImages",
@@ -938,7 +938,7 @@ n.d(
         uB: z,
         uh: H,
         vL: es,
-        vf: eA,
+        vf: ef,
         wv: j,
         zS: P,
     },

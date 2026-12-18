@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(969151),
     _ = n(95701),
     E = n(734057),
-    A = n(977997),
-    f = n(776677),
+    f = n(977997),
+    A = n(776677),
     h = n(550151),
     I = n(55730),
     p = n(874546),
@@ -59,7 +59,7 @@ function B(e) {
             return (
                 (i?.session_id == null || (null != r && (0, _.pQ)(r.type))
                     ? t
-                    : A.A.getVoiceStateForSession(n, i?.session_id)?.channelId) ?? void 0
+                    : f.A.getVoiceStateForSession(n, i?.session_id)?.channelId) ?? void 0
             );
         })({ channelId: (0, u.H)(B?.location), userId: V.id, activity: n }),
         ee = (0, G.au)(X),
@@ -79,12 +79,12 @@ function B(e) {
         es = (0, h.vG)({ userId: V.id, activity: n, channelId: Z, application: er }),
         el = (0, r.bG)([E.A], () => E.A.getChannel(Z), [Z]),
         eo = (0, T.vL)(el),
-        ed = (0, r.bG)([E.A, y.A, R.A, D.A, v.Ay, A.A, b.A, L.A, P.A, d.Ay], () =>
+        ed = (0, r.bG)([E.A, y.A, R.A, D.A, v.Ay, f.A, b.A, L.A, P.A, d.Ay], () =>
             null != B
                 ? es === h.Gy.CAN_JOIN
-                    ? f.o.CAN_JOIN
-                    : f.o.CANNOT_JOIN
-                : (0, f.A)({
+                    ? A.o.CAN_JOIN
+                    : A.o.CANNOT_JOIN
+                : (0, A.A)({
                       user: V,
                       activity: n,
                       application: er,
@@ -97,7 +97,7 @@ function B(e) {
                       GuildMemberCountStore: R.A,
                       RelationshipStore: D.A,
                       SelectedChannelStore: v.Ay,
-                      VoiceStateStore: A.A,
+                      VoiceStateStore: f.A,
                       PermissionStore: b.A,
                       LocalActivityStore: L.A,
                       SelfPresenceStore: P.A,
@@ -115,18 +115,18 @@ function B(e) {
     if ((!q && !(0, p.Ay)(n)) || (q && null == B && (null == n || !(0, I.A)(n, x.jUm.CONTEXTLESS)))) return null;
     let e_ = !w.isPlatformEmbedded;
     if (!((0, I.A)(n, x.jUm.JOIN) || q) || null == X) return null;
-    let eE = (!q && ed === f.o.JOINED) || (q && ec),
-        eA = !J || q,
-        ef = eA && !eE && (e_ || et) && !$ && !en;
+    let eE = (!q && ed === A.o.JOINED) || (q && ec),
+        ef = !J || q,
+        eA = ef && !eE && (e_ || et) && !$ && !en;
     eE
         ? (t = F.intl.string(F.t.TYSymS))
-        : eA
+        : ef
           ? e_ || et || null == n || (t = F.intl.formatToPlainString(F.t.SqJBnN, { name: n.name }))
           : (t = F.intl.string(F.t["0OiwfH"]));
     let eh = B?.launchId ?? n?.session_id;
-    if ((ed === f.o.CANNOT_JOIN && !Y) || (ed === f.o.CANNOT_JOIN && (0, C.D)(er)) || (!ef && !$ && null == t))
+    if ((ed === A.o.CANNOT_JOIN && !Y) || (ed === A.o.CANNOT_JOIN && (0, C.D)(er)) || (!eA && !$ && null == t))
         return null;
-    let eI = ed === f.o.CAN_JOIN ? F.intl.string(F.t.VJlc0S) : F.intl.string(F.t.OKsSCR);
+    let eI = ed === A.o.CAN_JOIN ? F.intl.string(F.t.VJlc0S) : F.intl.string(F.t.OKsSCR);
     return (
         eE && (eI = F.intl.string(F.t.DPfdsq)),
         {
@@ -148,7 +148,7 @@ function B(e) {
                 }
                 if (q && !ea) {
                     if (null == X) return;
-                    if (ed !== f.o.CAN_JOIN) return t();
+                    if (ed !== A.o.CAN_JOIN) return t();
                     if (
                         (e = await (0, c.A)({
                             applicationId: X,
@@ -160,7 +160,7 @@ function B(e) {
                         return void j?.();
                 }
                 if (!e) {
-                    if (ed === f.o.CAN_JOIN) {
+                    if (ed === A.o.CAN_JOIN) {
                         (H?.(),
                             (async function (e, t) {
                                 if (null == eh || null == X) return;
@@ -197,7 +197,7 @@ function B(e) {
                     await t();
                 }
             },
-            isEnabled: ef,
+            isEnabled: eA,
             isJoining: ei,
             isEmbedded: q,
         }

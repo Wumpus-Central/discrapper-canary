@@ -14,8 +14,8 @@ n.d(
                 {
                     autoFocus: _,
                     disabled: E,
-                    required: A,
-                    onQueryChange: f,
+                    required: f,
+                    onQueryChange: A,
                     onKeyDown: h,
                     onFocus: I,
                     onBlur: p,
@@ -43,7 +43,7 @@ n.d(
                     (0, i.jsx)(a.a3, {
                         autoFocus: _,
                         hideTags: t,
-                        required: A,
+                        required: f,
                         disabled: E,
                         wrapTags: n,
                         showChevronButton: !0,
@@ -54,7 +54,7 @@ n.d(
                         onKeyDown: h,
                         onBlur: p,
                         selectOnBlur: S,
-                        onQueryChange: f,
+                        onQueryChange: A,
                         onFocus: I,
                     }),
                     N &&

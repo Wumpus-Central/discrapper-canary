@@ -10,8 +10,8 @@ var r = n(812729),
     u = n(617617),
     _ = n(583613),
     E = n(403362),
-    A = n(383394),
-    f = n(919638),
+    f = n(383394),
+    A = n(919638),
     h = n(696451),
     I = n(71393),
     p = n(536802),
@@ -42,14 +42,14 @@ function N(e, t) {
             if (0 !== t.guildIds.length)
                 if (null == t.folderId) T.addNode((0, d.EL)(t.guildIds[0]));
                 else {
-                    let e = (0, d.xW)(t, void 0, A.A.isFolderExpanded(t.folderId));
+                    let e = (0, d.xW)(t, void 0, f.A.isFolderExpanded(t.folderId));
                     for (let n of (T.addNode(e), t.guildIds)) T.addNode((0, d.EL)(n), e);
                 }
     for (let e of T.allNodes())
         e.type === d.PJ.GUILD &&
             (c.A.isLurking(e.id) ||
                 h.Ay.isCurrentUserGuest(e.id) ||
-                (null == I.A.getGuild(e.id) && !f.A.isUnavailable(e.id))) &&
+                (null == I.A.getGuild(e.id) && !A.A.isUnavailable(e.id))) &&
             T.removeNode(e);
     for (let e of Object.values(T.nodes)) e.type === d.PJ.FOLDER && 0 === e.children.length && T.removeNode(e);
     for (let e of I.A.getGuildIds()) {
@@ -159,7 +159,7 @@ function D(e) {
 function v(e) {
     let { folderId: t } = e,
         n = T.getNode(t),
-        i = A.A.isFolderExpanded(t);
+        i = f.A.isFolderExpanded(t);
     if (null == n || n.type !== d.PJ.FOLDER || n.expanded === i) return !1;
     U(n, i);
 }
@@ -217,7 +217,7 @@ class F extends p.A {
         });
     }
     initialize() {
-        this.waitFor(I.A, m.Ay, u.A, f.A, c.A, A.A, o.A);
+        this.waitFor(I.A, m.Ay, u.A, A.A, c.A, f.A, o.A);
     }
     getGuildsTree() {
         return T;
@@ -245,7 +245,7 @@ class F extends p.A {
             t = e?.tree;
         if (null != t)
             for (let e of ((T = new d.zF()).loadSnapshot(t), T.allNodes()))
-                e.type === d.PJ.FOLDER && (e.expanded = A.A.isFolderExpanded(e.id));
+                e.type === d.PJ.FOLDER && (e.expanded = f.A.isFolderExpanded(e.id));
     };
     takeSnapshot() {
         return { version: F.LATEST_SNAPSHOT_VERSION, data: { tree: T.getSnapshot() } };

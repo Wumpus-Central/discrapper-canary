@@ -16,7 +16,7 @@ n.d(
     {
         A: function (e) {
             let { channelId: t, messageId: n } = e,
-                A = (0, r.bG)(
+                f = (0, r.bG)(
                     [o.A, d.A],
                     () => {
                         let e = o.A.getChannel(t);
@@ -24,7 +24,7 @@ n.d(
                     },
                     [t],
                 );
-            return null == A
+            return null == f
                 ? null
                 : (0, i.jsx)(u.A, {
                       icon: a.ChatArrowRightIcon,
@@ -32,7 +32,7 @@ n.d(
                       onClick: () => {
                           c.Ay.getChannelId() === t
                               ? s.A.jumpToMessage({ channelId: t, messageId: n, flash: !0 })
-                              : (0, l.pX)(_.BVt.CHANNEL(A.getGuildId(), t, n));
+                              : (0, l.pX)(_.BVt.CHANNEL(f.getGuildId(), t, n));
                       },
                   });
         },

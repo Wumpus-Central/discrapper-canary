@@ -12,7 +12,7 @@ let _ = new Set();
 function E(e) {
     return e.decision?.signal?.type === u.Gy.DISTRIBUTED;
 }
-function A(e, t) {
+function f(e, t) {
     return t === d.mu.OLDEST
         ? e.sort((e, t) => e.createdAt - t.createdAt)
         : e.sort((e, t) => t.createdAt - e.createdAt);
@@ -25,7 +25,7 @@ n.d(
             let t = (0, s.yK)([o.Ay], () => Object.values(o.Ay.getClips())),
                 n = (0, s.yK)([o.Ay], () => o.Ay.getPendingMontageClips()),
                 r = (0, s.yK)([o.Ay], () => o.Ay.getNewClipIds()),
-                f = (0, c.P)(),
+                A = (0, c.P)(),
                 h = (0, s.bG)([o.Ay], () => o.Ay.getSettings().showPovClipsInGallery),
                 I = (0, s.bG)([l.default], () => l.default.getCurrentUser()?.id);
             return i.useMemo(() => {
@@ -94,7 +94,7 @@ n.d(
                                 }
                             }
                             return !0;
-                        })(e, f) && o.push(e),
+                        })(e, A) && o.push(e),
                         (g.allClips += 1),
                         "auto" === e.clipMethod && (g.autoClips += 1),
                         e.isFavorite && (g.favorites += 1),
@@ -115,14 +115,14 @@ n.d(
                         m.set(e, (m.get(e) ?? 0) + 1);
                     }
                 }
-                let N = A(o, f.sortOrder),
+                let N = f(o, A.sortOrder),
                     C = N.length,
-                    O = null != f.gameFacet,
-                    R = null != f.clippedWithFacet,
+                    O = null != A.gameFacet,
+                    R = null != A.clippedWithFacet,
                     y = Array.from(c.entries())
                         .map((e) => {
                             let [t, { name: n, count: i }] = e,
-                                r = f.gameFacet === t;
+                                r = A.gameFacet === t;
                             return {
                                 key: t,
                                 name: n,
@@ -136,7 +136,7 @@ n.d(
                     L = Array.from(p.entries())
                         .map((e) => {
                             let [t, n] = e,
-                                i = f.clippedWithFacet === t;
+                                i = A.clippedWithFacet === t;
                             return { key: t, name: t, count: i ? C : n, isSelected: i, isDisabled: !1, newCount: 0 };
                         })
                         .sort((e, t) => {
@@ -147,7 +147,7 @@ n.d(
                     b = Array.from(m.entries())
                         .map((e) => {
                             let [t, n] = e,
-                                i = f.clippedWithFacet === t;
+                                i = A.clippedWithFacet === t;
                             return { key: t, name: t, count: i ? C : n, isSelected: i, isDisabled: !1, newCount: 0 };
                         })
                         .sort((e, t) => {
@@ -163,15 +163,15 @@ n.d(
                     participantsFacet: L,
                     distributedClipInitiatorsFacet: b,
                     mainLinkCounts: {
-                        allClips: D && f.activeMainLink === d.oH.ALL_CLIPS ? C : g.allClips,
-                        autoClips: D && f.activeMainLink === d.oH.AUTO_CLIPS ? C : g.autoClips,
-                        favorites: D && f.activeMainLink === d.oH.FAVORITES ? C : g.favorites,
+                        allClips: D && A.activeMainLink === d.oH.ALL_CLIPS ? C : g.allClips,
+                        autoClips: D && A.activeMainLink === d.oH.AUTO_CLIPS ? C : g.autoClips,
+                        favorites: D && A.activeMainLink === d.oH.FAVORITES ? C : g.favorites,
                     },
                     mainLinkNewCounts: S,
                 };
-            }, [t, n, r, f, I, h, e]);
+            }, [t, n, r, A, I, h, e]);
         },
         kD: E,
-        uu: A,
+        uu: f,
     },
 );

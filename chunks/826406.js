@@ -1,4 +1,4 @@
-(n.d(t, { ML: () => d, P4: () => E, pd: () => A, pX: () => p, hw: () => I }), n(321073));
+(n.d(t, { ML: () => d, P4: () => E, pd: () => f, pX: () => p, hw: () => I }), n(321073));
 var i = n(284009),
     r = n.n(i),
     a = n(306173),
@@ -92,7 +92,7 @@ let E = new (class extends u {
             return [{ treatmentId: 0 }, { treatmentId: 1 }, { treatmentId: 2 }];
         }
     })("2026-01-libdiscore-batch-store-refactor", "batch-store-refactor"),
-    A = new (class extends u {
+    f = new (class extends u {
         MAX_EMISSIONS_PER_APP_LAUNCH = 5;
         emissionsCount = 0;
         getLabel() {
@@ -126,7 +126,7 @@ let E = new (class extends u {
         }
     })("2025-09-libdiscore-telemetry");
 new _("2026-09-react-compiler-mobile", "React Compiler for mobile");
-class f extends u {
+class A extends u {
     label;
     treatmentCount;
     getLabel() {
@@ -139,12 +139,12 @@ class f extends u {
         (super(e), (this.label = t), (this.treatmentCount = n));
     }
 }
-(new f("2026-02-android-fresco-cache", "Android Fresco Cache", 3),
+(new A("2026-02-android-fresco-cache", "Android Fresco Cache", 3),
     new _("2026-02-android-chat-mosaic-shared-pool", "Android Chat Mosaic Shared Pool"),
     new _("2026-03-mobile-hermes-occupancy-target", "Android Hermes Occupancy Target"),
     new _("2026-08-android-jank-per-screen", "Android Per-Screen Jank Aggregation"),
-    new f("2026-10-android-chat-preinflation", "Android Chat Preinflation", 3),
-    new f("2026-10-uimanager-experiments", "UIManager Experiments", 3),
+    new A("2026-10-android-chat-preinflation", "Android Chat Preinflation", 3),
+    new A("2026-10-uimanager-experiments", "UIManager Experiments", 3),
     new _("2026-10-android-ui-manager-constants-cache", "Android UIManager Constants Cache"),
     new _("2026-09-ios-callkit-connected-on-rtc", "iOS: show CallKit connected only once voice flows"),
     new _("2026-11-android-telecom", "Android: Support TelecomManager on Android"),

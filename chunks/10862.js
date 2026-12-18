@@ -16,13 +16,13 @@ n.d(
     {
         A: function (e) {
             let { channel: t, ...n } = e,
-                A = (0, r.bG)([_.A], () => t.isPrivate() || _.A.can(E.xB.CONNECT, t));
+                f = (0, r.bG)([_.A], () => t.isPrivate() || _.A.can(E.xB.CONNECT, t));
             if (t.isDM() || t.isGroupDM()) return (0, i.jsx)(a.PhoneCallIcon, { ...n });
-            let f = t.isGuildStageVoice(),
-                h = !A || (0, u.A)(t);
-            return f && h
+            let A = t.isGuildStageVoice(),
+                h = !f || (0, u.A)(t);
+            return A && h
                 ? (0, i.jsx)(s.StageLockIcon, { ...n })
-                : f
+                : A
                   ? (0, i.jsx)(l.StageIcon, { ...n })
                   : t.isNSFW()
                     ? (0, i.jsx)(o.VoiceWarningIcon, { ...n })

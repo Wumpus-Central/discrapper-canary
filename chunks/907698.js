@@ -17,8 +17,8 @@ let d = { questFetchJitterMs: 5 * r.A.Millis.SECOND, questHomeHeroJitterMs: 5 * 
 var u = n(971276);
 let _ = r.A.Millis.DAY,
     E = r.A.Millis.HOUR,
-    A = 5 * r.A.Millis.MINUTE,
-    f = 30 * r.A.Millis.MINUTE,
+    f = 5 * r.A.Millis.MINUTE,
+    A = 30 * r.A.Millis.MINUTE,
     h = 5 * r.A.Millis.MINUTE,
     I = 12 * r.A.Millis.HOUR,
     p = 5 * r.A.Millis.MINUTE;
@@ -60,12 +60,12 @@ class m extends i.A {
             (this.recurringFetchTimerId = window.setInterval(async () => {
                 if (
                     (Date.now() - this.lastFetchAttemptedAt > _ && this._fetch("post_connect_recurring"),
-                    (0, u.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= E - A)
+                    (0, u.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= E - f)
                 )
                     try {
                         await (0, s.Yf)();
                     } catch (e) {}
-            }, f)));
+            }, A)));
         let e = (0, u.s)(),
             t = this.hasHandledConnectionOpen;
         this.hasHandledConnectionOpen = !0;

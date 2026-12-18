@@ -10,20 +10,20 @@ var i,
     u = n(253932),
     _ = n(617617),
     E = n(353835),
-    A = n(652215),
-    f = n(381941),
+    f = n(652215),
+    A = n(381941),
     h = (((i = {}).DEFAULT = "default"), (i.HIGH = "high"), i),
     I = (((r = {}).FLEXIBLE = "flexible"), (r.CONDENSED = "condensed"), (r.HIDDEN = "hidden"), r);
 let p = {
-        fontSize: A.hH7.FONT_SIZE_DEFAULT,
-        zoom: A.hH7.ZOOM_DEFAULT,
+        fontSize: f.hH7.FONT_SIZE_DEFAULT,
+        zoom: f.hH7.ZOOM_DEFAULT,
         keyboardModeEnabled: !1,
         contrastMode: "default",
         colorblindMode: !1,
         lowContrastMode: !1,
         saturation: 1,
         contrast: 1,
-        minToastDurationMs: A.hH7.TOAST_DURATION_DEFAULT_MS,
+        minToastDurationMs: f.hH7.TOAST_DURATION_DEFAULT_MS,
         desaturateUserColors: !1,
         forcedColorsModalSeen: !1,
         keyboardNavigationExplainerModalSeen: !1,
@@ -55,8 +55,8 @@ let p = {
     m = p;
 function g(e) {
     return Number.isFinite(e)
-        ? Math.min(Math.max(e, 1e3 * A.hH7.TOAST_DURATION_MIN_SECONDS), 1e3 * A.hH7.TOAST_DURATION_MAX_SECONDS)
-        : A.hH7.TOAST_DURATION_DEFAULT_MS;
+        ? Math.min(Math.max(e, 1e3 * f.hH7.TOAST_DURATION_MIN_SECONDS), 1e3 * f.hH7.TOAST_DURATION_MAX_SECONDS)
+        : f.hH7.TOAST_DURATION_DEFAULT_MS;
 }
 let T = {
     12: "font-size-12",
@@ -83,7 +83,7 @@ function N() {
         !m.officialMessageStyleExplicitlySet &&
         !!(
             "default" === m.officialMessageStyle &&
-            c.A.theme === A.NJ8.LIGHT &&
+            c.A.theme === f.NJ8.LIGHT &&
             (null != (e = u.eh.getSetting()).backgroundGradientPresetId ||
                 (e.customUserThemeSettings?.colors?.length ?? 0) > 0)
         ) &&
@@ -109,7 +109,7 @@ class O extends a.Ay.DeviceSettingsStore {
                 t = "a11yZoom",
                 n = "a11yColorblindMode",
                 i = s.w.get(e) || 100,
-                r = s.w.get(t) || A.hH7.ZOOM_DEFAULT,
+                r = s.w.get(t) || f.hH7.ZOOM_DEFAULT,
                 a = s.w.get(n) || !1;
             return (
                 s.w.remove(e),
@@ -173,9 +173,9 @@ class O extends a.Ay.DeviceSettingsStore {
     ];
     initialize(e) {
         (this.waitFor(_.A),
-            isNaN((m = { ...p, ...(e ?? null) }).fontSize) && (m.fontSize = A.hH7.FONT_SIZE_DEFAULT),
+            isNaN((m = { ...p, ...(e ?? null) }).fontSize) && (m.fontSize = f.hH7.FONT_SIZE_DEFAULT),
             (m.minToastDurationMs = g(m.minToastDurationMs)),
-            0 > f.qh.indexOf(null != m.messageGroupSpacing ? m.messageGroupSpacing : -1) &&
+            0 > A.qh.indexOf(null != m.messageGroupSpacing ? m.messageGroupSpacing : -1) &&
                 (m.messageGroupSpacing = null),
             this.syncWith([_.A, d.A], N));
         let t = !1;
@@ -185,16 +185,16 @@ class O extends a.Ay.DeviceSettingsStore {
         });
     }
     get fontScale() {
-        return (m.fontSize / A.hH7.FONT_SIZE_DEFAULT) * 100;
+        return (m.fontSize / f.hH7.FONT_SIZE_DEFAULT) * 100;
     }
     get fontSize() {
         return m.fontSize;
     }
     get isFontScaledUp() {
-        return m.fontSize > A.hH7.FONT_SIZE_DEFAULT;
+        return m.fontSize > f.hH7.FONT_SIZE_DEFAULT;
     }
     get isFontScaledDown() {
-        return m.fontSize < A.hH7.FONT_SIZE_DEFAULT;
+        return m.fontSize < f.hH7.FONT_SIZE_DEFAULT;
     }
     get fontScaleClass() {
         let e = T[this.fontSize] ?? "";
@@ -208,10 +208,10 @@ class O extends a.Ay.DeviceSettingsStore {
         return m.zoom;
     }
     get isZoomedIn() {
-        return m.zoom > A.hH7.ZOOM_DEFAULT;
+        return m.zoom > f.hH7.ZOOM_DEFAULT;
     }
     get isZoomedOut() {
-        return m.zoom < A.hH7.ZOOM_DEFAULT;
+        return m.zoom < f.hH7.ZOOM_DEFAULT;
     }
     get keyboardModeEnabled() {
         return m.keyboardModeEnabled;
@@ -356,20 +356,20 @@ class O extends a.Ay.DeviceSettingsStore {
 let R = new O(l.h, {
     ACCESSIBILITY_SET_FONT_SIZE: function (e) {
         var t;
-        let n = ((t = e.fontSize), A.hH7.FONT_SIZES.indexOf(t) >= 0 ? t : A.hH7.FONT_SIZE_DEFAULT);
-        if (n > A.hH7.FONT_SIZE_MAX || n < A.hH7.FONT_SIZE_MIN || m.fontSize === n) return !1;
+        let n = ((t = e.fontSize), f.hH7.FONT_SIZES.indexOf(t) >= 0 ? t : f.hH7.FONT_SIZE_DEFAULT);
+        if (n > f.hH7.FONT_SIZE_MAX || n < f.hH7.FONT_SIZE_MIN || m.fontSize === n) return !1;
         (m = { ...m }).fontSize = n;
     },
     ACCESSIBILITY_SET_ZOOM: function (e) {
-        if (e.zoom < A.hH7.ZOOM_MIN || e.zoom > A.hH7.ZOOM_MAX || m.zoom === e.zoom) return !1;
+        if (e.zoom < f.hH7.ZOOM_MIN || e.zoom > f.hH7.ZOOM_MAX || m.zoom === e.zoom) return !1;
         (((m = { ...m }).zoom = e.zoom), E.A.setZoomFactor(m.zoom));
     },
     ACCESSIBILITY_RESET_TO_DEFAULT: function () {
-        let e = m.fontSize !== A.hH7.FONT_SIZE_DEFAULT,
-            t = m.zoom !== A.hH7.ZOOM_DEFAULT;
+        let e = m.fontSize !== f.hH7.FONT_SIZE_DEFAULT,
+            t = m.zoom !== f.hH7.ZOOM_DEFAULT;
         if (!e && !t) return !1;
-        ((m = { ...m }).fontSize !== A.hH7.FONT_SIZE_DEFAULT && (m.fontSize = A.hH7.FONT_SIZE_DEFAULT),
-            m.zoom !== A.hH7.ZOOM_DEFAULT && ((m.zoom = A.hH7.ZOOM_DEFAULT), E.A.setZoomFactor(m.zoom)));
+        ((m = { ...m }).fontSize !== f.hH7.FONT_SIZE_DEFAULT && (m.fontSize = f.hH7.FONT_SIZE_DEFAULT),
+            m.zoom !== f.hH7.ZOOM_DEFAULT && ((m.zoom = f.hH7.ZOOM_DEFAULT), E.A.setZoomFactor(m.zoom)));
     },
     ACCESSIBILITY_KEYBOARD_MODE_ENABLE: function () {
         if (m.keyboardModeEnabled) return !1;

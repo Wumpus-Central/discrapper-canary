@@ -25,8 +25,8 @@ class E extends a.Component {
             popoutKey: u,
             preload: _,
             loadingComponent: E,
-            disablePointerEvents: A,
-            ignoreModalClicks: f,
+            disablePointerEvents: f,
+            ignoreModalClicks: A,
             scrollBehavior: h,
             useMouseEnter: I,
             renderPopout: p,
@@ -74,8 +74,8 @@ class E extends a.Component {
             onShiftClick: d,
             positionKey: c,
             popoutKey: u,
-            disablePointerEvents: A,
-            ignoreModalClicks: f,
+            disablePointerEvents: f,
+            ignoreModalClicks: A,
             scrollBehavior: h,
             useMouseEnter: I,
             layerContext: m,
@@ -96,7 +96,7 @@ class E extends a.Component {
         throw Error(`Unsupported animation config: ${JSON.stringify(n)}`);
     };
 }
-function A(e) {
+function f(e) {
     let { renderPopout: t, ...n } = e,
         i = a.useRef(null),
         [o, d] = a.useState(0);
@@ -106,7 +106,7 @@ function A(e) {
                 if (!_.current) {
                     _.current = !0;
                     let e = setTimeout(() => {
-                            (h(() => A), d((e) => e + 1));
+                            (h(() => f), d((e) => e + 1));
                         }, 300),
                         n = await t();
                     (h(() => n), d((e) => e + 1), clearTimeout(e));
@@ -123,12 +123,12 @@ function A(e) {
             return () => clearTimeout(e);
         }));
     let _ = a.useRef(!1);
-    function A() {
+    function f() {
         let e = i.current?.ref?.current?.domElementRef?.current,
             t = Math.max(100, null == e ? 100 : e.offsetWidth - 20);
         return (0, r.jsx)("div", { className: c.w, style: { width: t }, children: (0, r.jsx)(s.y, {}) });
     }
-    let [f, h] = a.useState(() => u),
+    let [A, h] = a.useState(() => u),
         I = a.useRef(u);
     return (
         a.useEffect(() => {
@@ -141,7 +141,7 @@ function A(e) {
                   })
                 : h(() => I.current);
         }, [t]),
-        (0, r.jsx)(E, { ref: i, ...n, renderPopout: f })
+        (0, r.jsx)(E, { ref: i, ...n, renderPopout: A })
     );
 }
-((A.Animation = u), n.d(t, {}, { Q: A, Y: E }));
+((f.Animation = u), n.d(t, {}, { Q: f, Y: E }));

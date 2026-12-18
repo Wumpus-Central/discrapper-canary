@@ -11,10 +11,10 @@ var a = n(448388),
     u = n(652215),
     _ = n(746080);
 let E = {},
-    A = !1;
-function f() {
-    A ||
-        ((A = !0),
+    f = !1;
+function A() {
+    f ||
+        ((f = !0),
         r.h.subscribe("CONNECTION_OPEN", () => {
             E = {};
             let e = c.Ay.getChannelId(),
@@ -27,7 +27,7 @@ function h(e, t) {
     r.h.dispatch({ type: "THREAD_CREATE", channel: n, messageId: t });
 }
 function I(e) {
-    if (null == e || "131" === e || (0, _.jq)(e) || null != d.A.getChannel(e) || (f(), !a.A.isConnected()))
+    if (null == e || "131" === e || (0, _.jq)(e) || null != d.A.getChannel(e) || (A(), !a.A.isConnected()))
         return Promise.resolve();
     let t = E[e];
     if (null != t)
@@ -61,7 +61,7 @@ n.d(
             },
             loadThread: I,
             loadThreadsBulk: function (e) {
-                if ((f(), !a.A.isConnected())) return Promise.resolve();
+                if ((A(), !a.A.isConnected())) return Promise.resolve();
                 let t = [],
                     n = [];
                 for (let i of e) {

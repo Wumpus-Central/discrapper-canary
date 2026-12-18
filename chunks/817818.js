@@ -10,8 +10,8 @@ var i = n(665260),
     u = n(591552),
     _ = n(539916),
     E = n(652215),
-    A = n(340837);
-function f(e) {
+    f = n(340837);
+function A(e) {
     return (
         a.h.dispatch({ type: "GUILD_ONBOARDING_PROMPTS_FETCH_START", guildId: e }),
         r.Bo.get({ url: E.Rsh.GUILD_ONBOARDING(e), rejectWithError: !1 }).then(
@@ -52,16 +52,16 @@ n.d(
         },
         h9: async function (e) {
             let t = l.default.getId(),
-                n = (0, i.Lt)(o.Ay.getMember(e, t)?.flags ?? 0, A.D.COMPLETED_ONBOARDING),
+                n = (0, i.Lt)(o.Ay.getMember(e, t)?.flags ?? 0, f.D.COMPLETED_ONBOARDING),
                 r = d.A.getGuild(e);
             if (null == r || !r.features.has(E.GuildFeatures.GUILD_ONBOARDING)) return Promise.resolve();
             let a = u.A.shouldFetchPrompts(e),
                 s = u.A.getOnboardingPrompts(e);
             if (!a && s.length > 0) return (s.every((e) => !e.inOnboarding) ? I(e) : n || h(e), Promise.resolve());
-            let c = await f(e);
+            let c = await A(e);
             return Array.isArray(c) && c.every((e) => !e.inOnboarding) ? (I(e), Promise.resolve()) : (n || h(e), c);
         },
-        jx: f,
+        jx: A,
         sy: h,
     },
 );

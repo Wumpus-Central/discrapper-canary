@@ -9,7 +9,7 @@ var i = n(435558),
     u = n(652215);
 let _ = {},
     E = {};
-function A() {
+function f() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : d.Ay.getChannelId(),
         n = o.A.getChannel(t);
@@ -21,7 +21,7 @@ function A() {
         ((_[t] = _[t] ?? { channelId: t, ringing: [] }), l.h.dispatch({ type: "CALL_CONNECT", channelId: t }), !0)
     );
 }
-class f extends a.Ay.Store {
+class A extends a.Ay.Store {
     static displayName = "CallStore";
     initialize() {
         this.waitFor(o.A, d.Ay, c.A);
@@ -48,9 +48,9 @@ class f extends a.Ay.Store {
         return { calls: _, enqueuedRings: E };
     }
 }
-let h = new f(l.h, {
+let h = new A(l.h, {
     CONNECTION_OPEN: function () {
-        return A(!0);
+        return f(!0);
     },
     CONNECTION_CLOSED: function () {
         ((_ = {}), (E = {}));
@@ -60,11 +60,11 @@ let h = new f(l.h, {
         ((_ = { ...t.calls }), (E = { ...t.enqueuedRings }));
     },
     CONNECTION_RESUMED: function () {
-        return A(!0);
+        return f(!0);
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        return A(!1, t);
+        return f(!1, t);
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;

@@ -12,8 +12,8 @@ function c(e) {
         u,
         _,
         E,
-        A,
         f,
+        A,
         h,
         I,
         p,
@@ -52,8 +52,8 @@ function c(e) {
                     hideOnClick: _ = !0,
                 } = e,
                 { keyboardModeEnabled: E } = i.useContext(o.C),
-                A = i.useRef(null),
-                f = t ?? A,
+                f = i.useRef(null),
+                A = t ?? f,
                 [h, I] = i.useState(!1),
                 p = i.useRef(null),
                 m = i.useRef(!1);
@@ -67,12 +67,12 @@ function c(e) {
                 ),
                 [],
             );
-            let g = null != f.current,
+            let g = null != A.current,
                 T = !1 !== n && (h || c) && g && !m.current,
                 S = i.useCallback(() => {
-                    if (m.current || (u && null == f.current)) return;
-                    if (u && null != f.current) {
-                        let e = f.current;
+                    if (m.current || (u && null == A.current)) return;
+                    if (u && null != A.current) {
+                        let e = A.current;
                         if ((0, s.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth) return;
                     }
                     let e = r ?? 0,
@@ -85,7 +85,7 @@ function c(e) {
                             },
                             !1,
                         );
-                }, [r, a, u, f]),
+                }, [r, a, u, A]),
                 N = i.useCallback(() => {
                     (p.current?.stop(), I(!1), d?.());
                 }, [d]),
@@ -94,15 +94,15 @@ function c(e) {
                 }, [N, _]),
                 O = i.useCallback(
                     (e) => {
-                        (null == f.current && (f.current = e.currentTarget), (m.current = !1), S());
+                        (null == A.current && (A.current = e.currentTarget), (m.current = !1), S());
                     },
-                    [S, f],
+                    [S, A],
                 ),
                 R = i.useCallback(
                     (e) => {
-                        E && (null == f.current && (f.current = e.currentTarget), (m.current = !1), S());
+                        E && (null == A.current && (A.current = e.currentTarget), (m.current = !1), S());
                     },
-                    [E, S, f],
+                    [E, S, A],
                 ),
                 y = i.useCallback(() => {
                     (p.current?.stop(), N());
@@ -114,7 +114,7 @@ function c(e) {
             return (
                 i.useEffect(() => {
                     if (!T) return;
-                    let e = f.current?.ownerDocument ?? document;
+                    let e = A.current?.ownerDocument ?? document;
                     function t(e) {
                         ("Escape" === e.key || "Esc" === e.key) && ((m.current = !0), N());
                     }
@@ -124,10 +124,10 @@ function c(e) {
                             e.removeEventListener("keydown", t);
                         }
                     );
-                }, [T, N, f]),
+                }, [T, N, A]),
                 i.useEffect(() => {
                     if (!T) return;
-                    let e = f.current?.ownerDocument ?? document;
+                    let e = A.current?.ownerDocument ?? document;
                     function t() {
                         N();
                     }
@@ -137,7 +137,7 @@ function c(e) {
                             e.removeEventListener("click", t);
                         }
                     );
-                }, [T, N, f]),
+                }, [T, N, A]),
                 { isVisible: T, triggerProps: L }
             );
         })({ targetElementRef: L.targetElementRef, ...y }),
@@ -153,29 +153,29 @@ function c(e) {
             )),
             (_ = t.props.ref),
             (E = (0, r.A)(_)),
-            (A = i.useCallback(
+            (f = i.useCallback(
                 (e) => {
                     ((0, a.cZ)(E.current, e), u(e));
                 },
                 [E, u],
             )),
-            (f = i.useRef(_)),
+            (A = i.useRef(_)),
             i.useEffect(() => {
-                f.current = _;
+                A.current = _;
             }, [_]),
             (I = (h = t.props).buttonRef),
             (p = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(I, e), A(e));
+                    ((0, a.cZ)(I, e), f(e));
                 },
-                [I, A],
+                [I, f],
             )),
             (m = h.innerRef),
             (g = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(m, e), A(e));
+                    ((0, a.cZ)(m, e), f(e));
                 },
-                [m, A],
+                [m, f],
             )),
             (T = {
                 onMouseEnter: (0, a.cy)(h.onMouseEnter, v.onMouseEnter),
@@ -187,13 +187,13 @@ function c(e) {
             }),
             null != P && "" !== P && (T["aria-describedby"] = (0, a.iO)(h["aria-describedby"], P)),
             "string" == typeof t.type
-                ? (T.ref = A)
+                ? (T.ref = f)
                 : "buttonRef" in t.props
-                  ? ((T.buttonRef = p), (T.ref = A))
+                  ? ((T.buttonRef = p), (T.ref = f))
                   : "innerRef" in t.props
-                    ? ((T.innerRef = g), (T.ref = A))
-                    : ((T.ref = A),
-                      "function" == typeof t.type && t.type.prototype?.isReactComponent != null && (T.innerRef = A)),
+                    ? ((T.innerRef = g), (T.ref = f))
+                    : ((T.ref = f),
+                      "function" == typeof t.type && t.type.prototype?.isReactComponent != null && (T.innerRef = f)),
             i.cloneElement(t, T)),
         U = (function (e, t, n, i, r, s, l) {
             if (!e) return null;

@@ -16,7 +16,7 @@ function E(e) {
         n = t?.url.split("/").pop();
     return null != n && "" !== n ? n : null;
 }
-function A(e) {
+function f(e) {
     return !(
         null == e ||
         e.state === _.elq.RESOLVING ||
@@ -25,17 +25,17 @@ function A(e) {
         (null != e.expires_at && new Date(e.expires_at).getTime() <= Date.now())
     );
 }
-let f = (0, a.UT)(c.A, {
+let A = (0, a.UT)(c.A, {
     getQueryId: _.fic.GAME_PROFILE_INVITE,
     staleAfter: 5 * u.A.Seconds.MINUTE,
     failureStaleAfter: 5 * u.A.Seconds.MINUTE,
     get: (e) => {
         if (null == e) return null;
         let t = c.A.getInvite(e);
-        return A(t) ? t : null;
+        return f(t) ? t : null;
     },
     load: async (e) => {
-        if (null != e && (await s.Ay.resolveInvite(e, "game_profile"), !A(c.A.getInvite(e))))
+        if (null != e && (await s.Ay.resolveInvite(e, "game_profile"), !f(c.A.getInvite(e))))
             throw Error(`Failed to resolve game profile invite: ${e}`);
     },
 });
@@ -49,7 +49,7 @@ n.d(
                 n.current = t;
             }, [t]);
             let r = E(e),
-                { data: s, error: l, isLoading: o } = f(r),
+                { data: s, error: l, isLoading: o } = A(r),
                 c = null != r && null == s && (o || null == l),
                 u = (0, a.bG)([d.A], () => s?.guild?.id != null && d.A.isMember(s?.guild?.id));
             return (
@@ -62,7 +62,7 @@ n.d(
         UT: function (e) {
             o.I.fetchMany([e]).then(() => {
                 let t = E(l.A.getGame(e));
-                null != t && f.fetchMany([t]);
+                null != t && A.fetchMany([t]);
             });
         },
         rG: function (e) {

@@ -10,26 +10,26 @@ var i = n(477900),
     u = n(28863),
     _ = n(830215),
     E = n(976860),
-    A = n(287809),
-    f = n(146587),
+    f = n(287809),
+    A = n(146587),
     h = n(695515),
     I = n(652215),
     p = n(564382),
     m = n(785613);
 function g(e) {
     let { onClose: t } = e,
-        n = (0, l.bG)([A.default, h.A], () => h.A.isCurrentUserInRestrictedHours()),
-        a = (0, l.bG)([A.default], () => {
-            let e = A.default.getCurrentUser()?.restrictedSchedule?.getNextEndTime();
+        n = (0, l.bG)([f.default, h.A], () => h.A.isCurrentUserInRestrictedHours()),
+        a = (0, l.bG)([f.default], () => {
+            let e = f.default.getCurrentUser()?.restrictedSchedule?.getNextEndTime();
             return null == e
                 ? null
-                : new Intl.DateTimeFormat(f.intl.currentLocale, {
+                : new Intl.DateTimeFormat(A.intl.currentLocale, {
                       hour: "numeric",
                       minute: "2-digit",
                       weekday: "long",
                   }).format(e);
         }),
-        s = (0, l.bG)([A.default], () => A.default.getCurrentUser()?.username ?? ""),
+        s = (0, l.bG)([f.default], () => f.default.getCurrentUser()?.username ?? ""),
         g = r.useRef(!1),
         T = r.useCallback(() => {
             ((g.current = !0), (0, E.pX)(I.BVt.DEFAULT_LOGGED_OUT), _.A.logout("restricted_hours"));
@@ -37,7 +37,7 @@ function g(e) {
     r.useEffect(() => {
         n || g.current || t();
     }, [n, t]);
-    let S = null != a ? f.intl.format(p.default.VfqJvY, { endTime: a }) : f.intl.string(p.default.abikhN);
+    let S = null != a ? A.intl.format(p.default.VfqJvY, { endTime: a }) : A.intl.string(p.default.abikhN);
     return (0, i.jsxs)("div", {
         className: m.Tp,
         children: [
@@ -67,7 +67,7 @@ function g(e) {
                 children: (0, i.jsx)(c.E, {
                     variant: "body-sm/medium",
                     color: "text-subtle",
-                    children: f.intl.format(p.default.iqeKDz, {
+                    children: A.intl.format(p.default.iqeKDz, {
                         username: s,
                         loginHook: (e, t) => (0, i.jsx)(u.Anchor, { onClick: T, children: e }, t),
                     }),

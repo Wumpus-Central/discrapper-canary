@@ -72,10 +72,10 @@ let d = [l.TWILIGHT, l.DENIM, l.OCEAN, l.BLURPLE, l.OBSIDIAN, l.PLUM, l.FIRE, l.
 function E(e, t) {
     return t === s.NJ.LIGHT ? e.lightAppearance : e.darkAppearance;
 }
-function A(e, t) {
+function f(e, t) {
     return Math.floor(Math.random() * (t - e + 1)) + e;
 }
-function f(e) {
+function A(e) {
     return r()(e).set("hsl.s", 0.4).hex();
 }
 function h(e, t) {
@@ -111,9 +111,9 @@ n.d(
             return `linear-gradient(${n.angle}deg, ${i})`;
         },
         XY: function () {
-            let e = a.yK[A(0, a.yK.length - 1)],
+            let e = a.yK[f(0, a.yK.length - 1)],
                 t = Math.min(45, Math.round(100 * r()(e).get("hsl.l")));
-            return { color: f(h(e, t)), baseMix: A(70, 80) };
+            return { color: A(h(e, t)), baseMix: f(70, 80) };
         },
         Yt: function (e) {
             return null != e && u.has(e) ? c[e] : null;
@@ -133,7 +133,7 @@ n.d(
         sR: function (e, t) {
             return r()(e).set("hsl.h", t).hex();
         },
-        w3: f,
+        w3: A,
         z3: p,
     },
 );

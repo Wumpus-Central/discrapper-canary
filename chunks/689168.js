@@ -25,7 +25,7 @@ function _(e, t, n) {
 function E(e) {
     return ("ACTIVITY_JOIN" !== e.type || null == e.parentApplicationId) && _(o.eAD.COMPLETE, o.xL.JOIN, e);
 }
-function A() {
+function f() {
     let e = Object.entries(d)
             .map((e) => {
                 let [t, n] = e;
@@ -47,10 +47,10 @@ function A() {
         t
     );
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "ActivityLauncherStore";
     initialize() {
-        this.syncWith([s.A, l.A], A);
+        this.syncWith([s.A, l.A], f);
     }
     getState(e, t) {
         let n = d[e];
@@ -60,7 +60,7 @@ class f extends i.Ay.Store {
         return d;
     }
 }
-let h = new f(a.h, {
+let h = new A(a.h, {
     OVERLAY_INITIALIZE: function (e) {
         let { activityLauncherStates: t } = e;
         d = { ...t };

@@ -9,7 +9,7 @@ var i = n(536637),
     u = n(239093),
     _ = n(652215),
     E = n(146587);
-let A = 182 * o.A.Millis.DAY;
+let f = 182 * o.A.Millis.DAY;
 n.d(
     t,
     {},
@@ -72,7 +72,7 @@ n.d(
             }[e];
         },
         lr: function (e) {
-            return d.default.age(e) > A;
+            return d.default.age(e) > f;
         },
         qn: function () {
             return null != l.default.getSuspendedUserToken();

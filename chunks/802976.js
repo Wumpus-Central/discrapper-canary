@@ -1,5 +1,5 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    l = n(855986),
     r = n(596344),
     a = n(403362),
     s = n(419490),
@@ -12,17 +12,17 @@ n.d(
     {
         A: function (e) {
             let { attachment: t, messageId: n, channelId: d, guildId: m, width: f, height: p } = e,
-                g = (0, i.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
-                h = l.useMemo(() => (0, u.Vi)(t), [t]),
+                g = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
+                h = i.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
-                C = (0, i.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
-                E = (0, i.yK)([r.A], () =>
+                C = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
+                E = (0, l.yK)([r.A], () =>
                     C.map((e) => r.A.getMessage(e.channelId, e.messageId))
                         .filter(a.Vq)
                         .sort((e, t) => e.id.localeCompare(t.id))
                         .slice(0, 3),
                 );
-            return l.useMemo(() => {
+            return i.useMemo(() => {
                 if (0 !== C.length && A)
                     return {
                         original: {

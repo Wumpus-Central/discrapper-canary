@@ -10,8 +10,8 @@ var i = n(92077),
     u = n(43990),
     _ = n(534514),
     E = n(192308),
-    A = n(54827),
-    f = n(273626),
+    f = n(54827),
+    A = n(273626),
     h = n(587895),
     I = n(235986),
     p = n(465797),
@@ -174,7 +174,7 @@ async function R(e, t, n) {
     if (a && null != t) {
         let e = t.branchId;
         try {
-            await A.O(t.id, e, s);
+            await f.O(t.id, e, s);
         } catch (n) {
             (0, E.qf)((n) => (0, r.jsx)(O, { libraryApplication: t, analyticsParams: l, branchId: e, ...n }));
             return;
@@ -188,7 +188,7 @@ async function R(e, t, n) {
             distributor: null != t ? t.getDistributor() : null,
             ...l,
         }),
-        f.A.launchGame({ applicationId: i.id, branchId: t?.branchId })
+        A.A.launchGame({ applicationId: i.id, branchId: t?.branchId })
     );
 }
 var y = n(568004),

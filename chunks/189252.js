@@ -19,8 +19,8 @@ n.d(
                     selected: u = !1,
                     showBadge: _ = !1,
                     disabled: E = !1,
-                    color: A,
-                    colorClass: f,
+                    color: f,
+                    colorClass: A,
                     tooltip: h,
                     tooltipKeyboardShortcut: I,
                     overlay: p,
@@ -30,7 +30,7 @@ n.d(
                     "data-jump-section": S,
                     ref: N,
                 } = e,
-                C = (0, i.jsx)(t, { size: n, color: A ?? "currentColor", colorClass: f });
+                C = (0, i.jsx)(t, { size: n, color: f ?? "currentColor", colorClass: A });
             return (0, i.jsx)(l.m, {
                 position: "bottom",
                 text: h,

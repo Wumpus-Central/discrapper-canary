@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(688810),
     _ = n(429913),
     E = n(525788),
-    A = n(384059),
-    f = n(47167),
+    f = n(384059),
+    A = n(47167),
     h = n(235986),
     I = n(267102),
     p = n(574172),
@@ -60,8 +60,8 @@ n.d(
                     users: u,
                     embeddedActivity: E,
                 } = e,
-                A = (0, _.A)([n])[0],
-                h = (0, f.Ay)(t);
+                f = (0, _.A)([n])[0],
+                h = (0, A.Ay)(t);
             return (0, i.jsxs)(o.D, {
                 className: a()(k._v, k.ob),
                 onMouseMove: s,
@@ -73,7 +73,7 @@ n.d(
                         className: k.K1,
                         children: (0, i.jsx)(S.X, {
                             idle: c,
-                            title: A?.name ?? h ?? "",
+                            title: f?.name ?? h ?? "",
                             onJumpToChannel: d,
                             preventIdleComponent: T.A,
                         }),
@@ -116,11 +116,11 @@ n.d(
                 F = (0, s.bG)([L.Ay], () => Object.values(L.Ay.getVideoDevices())[0]),
                 B = !1 === (F?.disabled ?? !0),
                 V = (0, _.A)([n])[0],
-                H = (0, f.Ay)(t),
+                H = (0, A.Ay)(t),
                 j = (0, m.A)(t),
                 { parentAnalyticsLocation: W } = (0, u.Ay)();
             function Y(e) {
-                ((0, A.XJ)(W, A.OP.CAMERA, e), c.default.setVideoEnabled(e));
+                ((0, f.XJ)(W, f.OP.CAMERA, e), c.default.setVideoEnabled(e));
             }
             return (0, i.jsxs)("div", {
                 className: k._v,
@@ -181,7 +181,7 @@ n.d(
                                               className: x.BD,
                                               popoutOpen: !1,
                                               onOpenPopout: function () {
-                                                  ((0, A.XJ)(W, A.OP.POPOUT, !0),
+                                                  ((0, f.XJ)(W, f.OP.POPOUT, !0),
                                                       null != t &&
                                                           (0, P.A)({
                                                               onConfirm: () =>
@@ -217,11 +217,11 @@ n.d(
                     onJumpToChannel: c,
                     onToggleHeight: u,
                     isExpanded: E,
-                    hideExpandedButton: A,
+                    hideExpandedButton: f,
                     embeddedActivity: h,
                 } = e,
                 I = (0, _.A)([l])[0],
-                p = (0, f.Ay)(o);
+                p = (0, A.Ay)(o);
             return (0, i.jsx)("div", {
                 className: x.LO,
                 onMouseMove: n,
@@ -243,7 +243,7 @@ n.d(
                                     (0, i.jsxs)("div", {
                                         className: x.QS,
                                         children: [
-                                            A ? null : (0, i.jsx)(F, { isExpanded: E, onClick: u }),
+                                            f ? null : (0, i.jsx)(F, { isExpanded: E, onClick: u }),
                                             (0, i.jsx)(C.A, {
                                                 applicationId: l,
                                                 location: h.location,

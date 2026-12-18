@@ -18,8 +18,8 @@ n.d(
                     className: a,
                     color: _,
                     roleColors: E,
-                    iconType: A,
-                    onMouseEnter: f,
+                    iconType: f,
+                    onMouseEnter: A,
                     onMouseLeave: h,
                     ...I
                 } = e,
@@ -31,9 +31,9 @@ n.d(
                 }),
                 S = r.useCallback(
                     (e) => {
-                        (m(!0), f?.(e));
+                        (m(!0), A?.(e));
                     },
-                    [m, f],
+                    [m, A],
                 ),
                 N = r.useCallback(
                     (e) => {
@@ -54,8 +54,8 @@ n.d(
                     style: C,
                     tabIndex: null != I.onClick ? 0 : -1,
                     children:
-                        null != A
-                            ? (0, i.jsx)(c.A, { iconType: A, children: n })
+                        null != f
+                            ? (0, i.jsx)(c.A, { iconType: f, children: n })
                             : null != E
                               ? (0, i.jsx)("span", { style: { ...g }, className: T, children: n })
                               : n,

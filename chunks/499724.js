@@ -2,8 +2,8 @@ let i, r, a, s, l, o, d, c;
 var u = n(855986),
     _ = n(894139),
     E = n(73153),
-    A = n(617617),
-    f = n(761821),
+    f = n(617617),
+    A = n(761821),
     h = n(46653),
     I = n(62838),
     p = n(873298);
@@ -91,13 +91,13 @@ function M(e) {
         null != d &&
         null != o &&
         o.snapshot === i &&
-        o.dataVersion === A.A.settings.versions?.dataVersion &&
+        o.dataVersion === f.A.settings.versions?.dataVersion &&
         o.fingerprint === e
     );
 }
 function U() {
     if (!P()) return !1;
-    let e = T(i, A.A.settings);
+    let e = T(i, f.A.settings);
     return r === e || M(e);
 }
 function w(e) {
@@ -105,12 +105,12 @@ function w(e) {
         e.account_id !== h.default.getId() ||
         e.declarative_data_version < (N.versions?.dataVersion ?? 0) ||
         (i?.account_id === e.account_id && e.declarative_data_version < i.declarative_data_version) ||
-        e.legacy_data_version < (A.A.settings.versions?.dataVersion ?? 0)
+        e.legacy_data_version < (f.A.settings.versions?.dataVersion ?? 0)
     )
         return !1;
     ((i = e),
         (O = Date.now()),
-        (r = T(e, A.A.settings)),
+        (r = T(e, f.A.settings)),
         (a = l),
         (R = !1),
         (s = void 0),
@@ -135,8 +135,8 @@ function F(e) {
     return null != i && U()
         ? {
               snapshot: i,
-              dataVersion: Math.max(i.legacy_data_version, A.A.settings.versions?.dataVersion ?? 0) + 1,
-              fingerprint: T(i, A.A.settings, e.partialSettings.values),
+              dataVersion: Math.max(i.legacy_data_version, f.A.settings.versions?.dataVersion ?? 0) + 1,
+              fingerprint: T(i, f.A.settings, e.partialSettings.values),
           }
         : void 0;
 }
@@ -161,7 +161,7 @@ class V extends u.Ay.PersistedStore {
                   },
     ];
     initialize(e) {
-        (this.waitFor(h.default, A.A),
+        (this.waitFor(h.default, f.A),
             (function (e) {
                 var t;
                 let n;
@@ -176,9 +176,9 @@ class V extends u.Ay.PersistedStore {
                             "string" == typeof e.effectiveSettingsAssignment
                                 ? e.effectiveSettingsAssignment
                                 : void 0)));
-                let s = (0, f.ii)(_.ej, e.proto ?? null);
+                let s = (0, A.ii)(_.ej, e.proto ?? null);
                 null != s && (N = s);
-                let l = (0, f.ii)(_.ej, e.protoToSave ?? null);
+                let l = (0, A.ii)(_.ej, e.protoToSave ?? null);
                 null != l &&
                     (c = {
                         partialSettings: l,
@@ -189,7 +189,7 @@ class V extends u.Ay.PersistedStore {
     }
     getState() {
         let e = {
-                proto: (0, f.ob)(_.ej, N),
+                proto: (0, A.ob)(_.ej, N),
                 effectiveSettings: i,
                 effectiveFetchedAt: O,
                 effectiveSourceFingerprint: r,
@@ -198,7 +198,7 @@ class V extends u.Ay.PersistedStore {
             t = d ?? c;
         if (null != t) {
             let n = null != d && null != c ? B(d, c) : t.partialSettings;
-            ((e.protoToSave = (0, f.ob)(_.ej, n)),
+            ((e.protoToSave = (0, A.ob)(_.ej, n)),
                 (e.offlineEditDataVersion = t.offlineEditDataVersion),
                 (e.offlineEditVersionSource = t.versionSource));
         }
@@ -341,13 +341,13 @@ new V(E.h, {
     USER_SETTINGS_PROTO_UPDATE: (e) => {
         let { settings: t, partial: n, local: a } = e;
         if (null == i) return !1;
-        let s = T(i, A.A.settings);
+        let s = T(i, f.A.settings);
         if (r === s) return !1;
         if (!n && !a && t.type === S.oD.PRELOADED_USER_SETTINGS && P()) {
-            let e = A.A.settings.versions?.dataVersion;
+            let e = f.A.settings.versions?.dataVersion;
             if (null != e && e <= i.legacy_data_version) {
                 ((r = s),
-                    o?.snapshot === i && null != d && (o.fingerprint = T(i, A.A.settings, d.partialSettings.values)));
+                    o?.snapshot === i && null != d && (o.fingerprint = T(i, f.A.settings, d.partialSettings.values)));
                 return;
             }
             if (M(s)) return !1;

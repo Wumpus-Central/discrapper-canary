@@ -10,8 +10,8 @@ let c = new s.A("MultiAccountSwitchStore"),
     u = null,
     _ = null,
     E = null,
-    A = null,
-    f = !1,
+    f = null,
+    A = !1,
     h = !1,
     I = !1,
     p = null;
@@ -26,11 +26,11 @@ function m(e) {
             return t;
         }),
         has_ever_connected: h,
-        switch_origin: A,
+        switch_origin: f,
     };
 }
 function g() {
-    return f && !1;
+    return A && !1;
 }
 class T extends r.Ay.Store {
     static displayName = "MultiAccountSwitchStore";
@@ -38,7 +38,7 @@ class T extends r.Ay.Store {
         this.waitFor(o.A);
     }
     getIsSwitchingAccount() {
-        return f;
+        return A;
     }
     getSwitchResult() {
         return p;
@@ -49,7 +49,7 @@ class T extends r.Ay.Store {
 }
 let S = new T(a.h, {
     MULTI_ACCOUNT_SWITCH_START: function (e) {
-        ((E = e.targetUserId), (A = e.location));
+        ((E = e.targetUserId), (f = e.location));
     },
     MULTI_ACCOUNT_SWITCH_TIMEOUT: function () {
         return (
@@ -61,13 +61,13 @@ let S = new T(a.h, {
                     return t;
                 }),
                 has_ever_connected: h,
-                switch_origin: A,
+                switch_origin: f,
             }),
             !1
         );
     },
     LOGOUT: function (e) {
-        ((f = !!e.isSwitchingAccount),
+        ((A = !!e.isSwitchingAccount),
             e.isSwitchingAccount
                 ? ((_ = u),
                   (I = !!e.goHomeAfterSwitching),
@@ -75,13 +75,13 @@ let S = new T(a.h, {
                       current_user_id: u,
                       expected_user_id: E,
                       fast_connect_user_id: null,
-                      switch_origin: A,
+                      switch_origin: f,
                   }))
                 : ((I = !1), i.removeToken(u)));
     },
     CONNECTION_OPEN: function (e) {
         let { user: t } = e;
-        if (f) {
+        if (A) {
             !(function (e) {
                 if (!g()) return;
                 let t = i.getToken(e),
@@ -151,15 +151,15 @@ let S = new T(a.h, {
             })(t.id),
             (_ = null),
             (E = null),
-            (A = null),
-            (f = !1),
+            (f = null),
+            (A = !1),
             (I = !1),
             (h = !0),
             (u = t.id));
     },
     CONNECTION_CLOSED: function (e) {
-        if (40004 !== e.code || !f) return !1;
-        ((_ = null), (E = null), (A = null), (I = !1));
+        if (40004 !== e.code || !A) return !1;
+        ((_ = null), (E = null), (f = null), (I = !1));
     },
 });
 n.d(t, {}, { A: S });

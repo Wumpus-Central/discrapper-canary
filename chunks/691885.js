@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(890856),
     _ = n(452027),
     E = n(140735),
-    A = n(941030),
-    f = n(116711),
+    f = n(941030),
+    A = n(116711),
     h = n(431527),
     I = n(834730),
     p = n(991957),
@@ -22,7 +22,7 @@ var i = n(477900),
     C = n(470791);
 function O(e) {
     let { placeholder: t, selectionMode: n, selectedItems: r, onRemove: a, tagGroupRef: s } = e,
-        { i18n: l } = (0, f.G9)();
+        { i18n: l } = (0, A.G9)();
     return null == r || 0 === r.length
         ? (0, i.jsx)("div", {
               className: C.qf,
@@ -42,7 +42,7 @@ n.d(
     {},
     {
         l: function (e) {
-            let { i18n: t } = (0, f.G9)(),
+            let { i18n: t } = (0, A.G9)(),
                 {
                     selectionMode: n,
                     readOnly: a,
@@ -87,8 +87,8 @@ n.d(
                 eu = r.useRef(!1),
                 e_ = y ?? "multiple" !== n,
                 eE = Array.isArray(k) ? k.length > 0 : null != k,
-                eA = $ || a,
-                { measuredWidth: ef, itemsForMeasurement: eh } = (function (e, t) {
+                ef = $ || a,
+                { measuredWidth: eA, itemsForMeasurement: eh } = (function (e, t) {
                     let { ref: n, width: a } = (0, l.Ay)(),
                         s = r.useId();
                     return {
@@ -104,7 +104,7 @@ n.d(
                                         width: "max-content",
                                     },
                                     "aria-hidden": "true",
-                                    children: (0, i.jsx)(A.q, {
+                                    children: (0, i.jsx)(f.q, {
                                         id: `measurement-${s}`,
                                         required: !1,
                                         items: e,
@@ -120,8 +120,8 @@ n.d(
                     };
                 })(en, n),
                 eI = r.useCallback(() => {
-                    eA || X(!z);
-                }, [eA, X, z]),
+                    ef || X(!z);
+                }, [ef, X, z]),
                 ep = r.useCallback(
                     (e) => {
                         z && 0 === e.button && e.preventDefault();
@@ -160,7 +160,7 @@ n.d(
                 }, [k, en]),
                 eC = r.useCallback(
                     (e) => {
-                        if (eA) return;
+                        if (ef) return;
                         let t = Array.from(e);
                         ("multiple" === n && t.length < 1
                             ? x([])
@@ -169,9 +169,9 @@ n.d(
                               : x(t[0]?.value),
                             e_ && z && em());
                     },
-                    [eA, n, x, e_, em, z],
+                    [ef, n, x, e_, em, z],
                 ),
-                { activeIndex: eO, handleKeyDown: eR } = (0, A.l)(!0, en),
+                { activeIndex: eO, handleKeyDown: eR } = (0, f.l)(!0, en),
                 ey = r.useRef(null);
             r.useEffect(() => {
                 let e = eO !== ey.current;
@@ -179,7 +179,7 @@ n.d(
             }, [eO, z, X]);
             let eL = r.useCallback(
                     (e) => {
-                        if (eA) return;
+                        if (ef) return;
                         let t = en.length;
                         switch (e.key) {
                             case "ArrowDown":
@@ -263,12 +263,12 @@ n.d(
                                 eR(e);
                         }
                     },
-                    [eA, z, en, L, n, eN, el, x, eC, em, eg, eR, eE, I, X],
+                    [ef, z, en, L, n, eN, el, x, eC, em, eg, eR, eE, I, X],
                 ),
                 eb = r.useMemo(() => {
                     if (!R || U)
-                        return `${Math.max(ef ?? 200, 200) * ("multiple" === n ? 1.5 : 1) + 24 * !!I + 36 + 12}px`;
-                }, [R, U, ef, n, I]),
+                        return `${Math.max(eA ?? 200, 200) * ("multiple" === n ? 1.5 : 1) + 24 * !!I + 36 + 12}px`;
+                }, [R, U, eA, n, I]),
                 eD = "multiple" === n && eN.length > 0,
                 ev = r.useRef(null);
             r.useEffect(() => {
@@ -286,12 +286,12 @@ n.d(
             let eP = (0, o.A)(es, q.setReference),
                 eM = r.useCallback(
                     (e) => {
-                        if (eA) return;
+                        if (ef) return;
                         let t = Array.from(e)[0],
                             n = eN.filter((e) => e.id !== t);
                         (eC(n), 0 === n.length && ea.current?.focus());
                     },
-                    [eC, eN, eA],
+                    [eC, eN, ef],
                 ),
                 eU = Math.max(
                     en.findIndex((e) => e.id === eN[eN.length - 1]?.id),
@@ -332,7 +332,7 @@ n.d(
                                     clearable: I,
                                     fullWidth: R,
                                     isOpen: z,
-                                    isInert: eA,
+                                    isInert: ef,
                                     hasValue: eE,
                                     hasError: e?.errorMessageId != null,
                                     handleToggle: eI,
@@ -377,7 +377,7 @@ n.d(
                                 (0, i.jsx)(p.H, {
                                     name: D,
                                     form: v,
-                                    disabled: eA,
+                                    disabled: ef,
                                     autoComplete: P,
                                     selectionMode: n,
                                     selectedItems: eN,
@@ -385,14 +385,14 @@ n.d(
                                     listItems: en,
                                 }),
                                 (!R || U) && eh,
-                                !eA &&
+                                !ef &&
                                     z &&
                                     (0, i.jsx)("div", {
                                         ref: q.setFloating,
                                         className: C.S_,
                                         ...Z(),
                                         style: { ...Q, ...ee },
-                                        children: (0, i.jsx)(A.q, {
+                                        children: (0, i.jsx)(f.q, {
                                             id: et,
                                             tabIndex: -1,
                                             required: Y,

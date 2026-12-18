@@ -17,8 +17,8 @@ function d() {
             u = (0, s.A)(l.V2, e),
             _ = (0, s.A)(l.UX, e),
             E = (0, s.A)(l.RG, e),
-            A = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
-            f = (0, s.A)(A, e),
+            f = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
+            A = (0, s.A)(f, e),
             h =
                 o(t, void 0) ??
                 o(n, void 0) ??
@@ -27,7 +27,7 @@ function d() {
                 o(u, void 0) ??
                 o(_, void 0) ??
                 o(E, void 0),
-            I = f ?? _ ?? E,
+            I = A ?? _ ?? E,
             { enabled: p } = a.A.useConfig({ location: "usePremiumDiscountOfferCandidates" });
         return p ? I : h;
     })();

@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(672979),
     _ = n(90644),
     E = n(432166),
-    A = n(587895),
-    f = n(769015),
+    f = n(587895),
+    A = n(769015),
     h = n(202163),
     I = n(172710),
     p = n(763758),
@@ -85,7 +85,7 @@ n.d(
         },
         Tf: function (e) {
             let { resolvedActivity: t } = e,
-                n = (0, l.bG)([A.A], () => (null != t.applicationId ? A.A.getApplication(t.applicationId) : null), [
+                n = (0, l.bG)([f.A], () => (null != t.applicationId ? f.A.getApplication(t.applicationId) : null), [
                     t.applicationId,
                 ]),
                 { gameRecord: r } = (0, h.Ay)(t.applicationId),
@@ -103,7 +103,7 @@ n.d(
                           }),
                       })
                     : s
-                      ? (0, i.jsx)(f.A, { game: r ?? n, className: N.Sl })
+                      ? (0, i.jsx)(A.A, { game: r ?? n, className: N.Sl })
                       : null;
             let c = a.large_image ?? a.small_image;
             return null != c
@@ -123,8 +123,8 @@ n.d(
                     name: l,
                     state: u,
                     syncId: _,
-                    timestamps: A,
-                    userId: f,
+                    timestamps: f,
+                    userId: A,
                     rawActivity: h,
                 } = t,
                 g = r?.large_image ?? r?.small_image;
@@ -140,7 +140,7 @@ n.d(
                                       text: r?.large_text ?? null,
                                       position: "top",
                                       children: (0, i.jsx)(d.D, {
-                                          onClick: () => (0, I.QX)(h, f),
+                                          onClick: () => (0, I.QX)(h, A),
                                           className: N.nf,
                                           children: (0, i.jsx)("img", {
                                               alt: r?.large_text ?? "",
@@ -176,16 +176,16 @@ n.d(
                                                 artists: u,
                                                 canOpen: null != _,
                                                 linkClassName: N.QJ,
-                                                onOpenSpotifyArtist: (e) => (0, I.mN)(h, f, e),
+                                                onOpenSpotifyArtist: (e) => (0, I.mN)(h, A, e),
                                             }),
                                         }),
                                 ],
                             }),
                         ],
                     }),
-                    A?.start != null &&
-                        A?.end != null &&
-                        (0, i.jsx)(E.A, { start: A.start, end: A.end, className: N.Jq, themed: !0, singleLine: !0 }),
+                    f?.start != null &&
+                        f?.end != null &&
+                        (0, i.jsx)(E.A, { start: f.start, end: f.end, className: N.Jq, themed: !0, singleLine: !0 }),
                 ],
             });
         },

@@ -14,9 +14,9 @@ n.d(
     {},
     {
         $: function (e, t, n) {
-            let A = a.default.getUser(t),
-                f = r.A.getChannel(n),
-                h = s.Ay.getName(f?.guild_id, f?.id, A) ?? l.Ay.getGlobalName(A);
+            let f = a.default.getUser(t),
+                A = r.A.getChannel(n),
+                h = s.Ay.getName(A?.guild_id, A?.id, f) ?? l.Ay.getGlobalName(f);
             switch (e) {
                 case o.OB.IGNORE_SUCCESS:
                     return d.intl.formatToPlainString(d.t["+joqrP"], { username: h });

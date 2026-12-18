@@ -10,11 +10,11 @@ var i,
     u = n(146587),
     _ = (((i = {})[(i.CUSTOMIZE = 0)] = "CUSTOMIZE"), (i[(i.BROWSE = 1)] = "BROWSE"), i),
     E = (((r = {})[(r.MULTIPLE_CHOICE = 0)] = "MULTIPLE_CHOICE"), (r[(r.DROPDOWN = 1)] = "DROPDOWN"), r),
-    A =
+    f =
         (((a = {})[(a.ONBOARDING_DEFAULT = 0)] = "ONBOARDING_DEFAULT"),
         (a[(a.ONBOARDING_ADVANCED = 1)] = "ONBOARDING_ADVANCED"),
         a),
-    f =
+    A =
         (((s = {})[(s.APPLICATION = 0)] = "APPLICATION"),
         (s[(s.PROVIDER_CONNECTED_ACCOUNT = 1)] = "PROVIDER_CONNECTED_ACCOUNT"),
         s);
@@ -117,7 +117,7 @@ n.d(
                 type: e.type,
             };
         },
-        SD: A,
+        SD: f,
         Sq: g,
         Uh: function (e) {
             return {
@@ -168,6 +168,6 @@ n.d(
                   ? { type: 1, providerId: n }
                   : null;
         },
-        wZ: f,
+        wZ: A,
     },
 );

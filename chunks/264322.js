@@ -10,8 +10,8 @@ var i = n(582128),
     u = n(778858),
     _ = n(155718),
     E = n(630248),
-    A = n(626584),
-    f = n(200662),
+    f = n(626584),
+    A = n(200662),
     h = n(773669),
     I = n(594061),
     p = n(46653),
@@ -31,7 +31,7 @@ var i = n(582128),
     P = n(46477),
     M = n(73510),
     U = n(652215);
-let w = new A.A("ApplicationCommandIndexStore"),
+let w = new f.A("ApplicationCommandIndexStore"),
     G = Symbol("currentUser"),
     x = Symbol("stale"),
     k = Symbol("current"),
@@ -121,7 +121,7 @@ function q(e) {
                     },
                     !1,
                 ),
-                permissions: null != e.permissions ? (0, f.UZ)(ec(e.permissions, r)) : void 0,
+                permissions: null != e.permissions ? (0, A.UZ)(ec(e.permissions, r)) : void 0,
                 botId: e.bot_id,
             },
             commands: {},
@@ -458,8 +458,8 @@ function er(e) {
             allowEmptySections: c = !1,
             allowFetch: u = !1,
             scoreMethod: _ = L.M.NONE,
-            sortOptions: A = en,
-            installOnDemand: f = !1,
+            sortOptions: f = en,
+            installOnDemand: A = !1,
         } = e,
         { commandTypes: h } = t,
         p = a?.toLowerCase(),
@@ -473,7 +473,7 @@ function er(e) {
             splitQuery: m,
             allowEmptySections: c,
             scoreMethod: _,
-            installOnDemand: f,
+            installOnDemand: A,
         },
         y = n.result?.sections ?? {},
         b = i.result?.sections ?? {},
@@ -525,14 +525,14 @@ function er(e) {
         null != d && N.push(d);
     }
     if (
-        (u && A.applications.useFrecency && I.bW.loadIfNecessary(),
+        (u && f.applications.useFrecency && I.bW.loadIfNecessary(),
         N.sort((e, t) => {
-            if (A.applications.useScore && _ === L.M.APPLICATION_ONLY) {
+            if (f.applications.useScore && _ === L.M.APPLICATION_ONLY) {
                 let n = e.data[0]?.score ?? Number.MAX_VALUE,
                     i = t.data[0]?.score ?? Number.MAX_VALUE;
                 if (n !== i) return n - i;
             }
-            if (A.applications.useFrecency) {
+            if (f.applications.useFrecency) {
                 let n = E.A.getScoreWithoutLoadingLatest(e.section.id),
                     i = E.A.getScoreWithoutLoadingLatest(t.section.id);
                 if (n !== i) return i - n;
@@ -549,15 +549,15 @@ function er(e) {
         let e = t.context,
             n = T.A.getGuild(t?.context?.guild_id),
             i = N.some((e) => e.section.id !== M.Ik.BUILT_IN && e.data.length > 0);
-        u && A.commands.useFrecency && i && I.bW.loadIfNecessary();
+        u && f.commands.useFrecency && i && I.bW.loadIfNecessary();
         let r = null != e ? { channel: e, guild: n } : void 0;
         P.sort((e, t) => {
-            if (A.commands.useScore) {
+            if (f.commands.useScore) {
                 let n = e.score ?? 0,
                     i = t.score ?? 0;
                 if (n !== i) return n - i;
             }
-            if (A.commands.useFrecency) {
+            if (f.commands.useFrecency) {
                 let n = R.Ay.getScoreWithoutLoadingLatest(r, e),
                     i = R.Ay.getScoreWithoutLoadingLatest(r, t);
                 if (n !== i) return i - n;
@@ -585,8 +585,8 @@ function ea(e, t, n, i, r) {
             permissionContext: u,
             installOnDemand: _,
         } = r,
-        { context: E, userId: A, roleIds: f, isImpersonating: h } = u,
-        I = E?.guild_id != null ? P.we(e.permissions, E.guild_id, A, f, h) : null,
+        { context: E, userId: f, roleIds: A, isImpersonating: h } = u,
+        I = E?.guild_id != null ? P.we(e.permissions, E.guild_id, f, A, h) : null,
         p = E?.guild_id != null ? P._W(e.permissions, E, E.guild_id) : null,
         m = [];
     for (let r of t)

@@ -9,12 +9,12 @@ var i = n(267548),
     u = n(590202),
     _ = n(792620),
     E = n(577090);
-function A(e) {
+function f(e) {
     if (null == e) return !1;
     let t = (0, _.pU)(e);
     return null != t && t.length > 1;
 }
-function f(e, t) {
+function A(e, t) {
     return new Set(e.config.features).has(t);
 }
 n.d(
@@ -24,7 +24,7 @@ n.d(
         $e: function (e, t) {
             let n = new Map();
             for (let [i, r] of e)
-                if (!(A(r) || f(r, E.Li.NON_GAMING_PLAY_QUEST))) {
+                if (!(f(r) || A(r, E.Li.NON_GAMING_PLAY_QUEST))) {
                     for (let e of (0, _.hL)(r))
                         if (t.has(e)) {
                             n.set(i, r);
@@ -45,7 +45,7 @@ n.d(
         _e: function (e) {
             return (0, _.vS)(e) === E.ej;
         },
-        iM: f,
+        iM: A,
         jQ: function (e) {
             let { questId: t, fromContent: n, utmSource: i, utmMedium: r } = e;
             c.A.getState().setUtmCurrentContext({
@@ -58,7 +58,7 @@ n.d(
         pv: function (e) {
             return (0, _.vv)({ config: e }) ? r.Z.VIDEO : r.Z.GAMEPLAY;
         },
-        ui: A,
+        ui: f,
         vA: function (e) {
             return (0, _.vl)(e) || (0, _.Ov)(e);
         },

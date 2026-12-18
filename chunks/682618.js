@@ -9,28 +9,28 @@ var i = n(158390),
     u = n(652215);
 let _ = new Map(),
     E = new Map(),
-    A = new Map(),
-    f = new Map();
+    f = new Map(),
+    A = new Map();
 function h(e) {
     return e === o.default.getCurrentUser()?.id ? u.ME : e;
 }
 async function I(e, t) {
     let n = o.default.getCurrentUser()?.id,
         _ = null != n && e === n ? "self" : "other",
-        A = `viewed_user:${_}`,
-        f = `attempt:${!0 === t.isRetry ? "retry" : "initial"}`,
+        f = `viewed_user:${_}`,
+        A = `attempt:${!0 === t.isRetry ? "retry" : "initial"}`,
         I = Date.now();
     s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_START", userId: e });
     try {
         let t = (await a.Bo.get({ url: u.Rsh.USER_BADGES(h(e)), rejectWithError: !0 })).body,
-            n = [A, "result:success", `catalog_state:${0 === t.badges.length ? "empty" : "non_empty"}`, f];
+            n = [f, "result:success", `catalog_state:${0 === t.badges.length ? "empty" : "non_empty"}`, A];
         (l.A.distribution({ name: r.K.BADGE_DIRECTORY_CATALOG_FETCH, tags: n }, Date.now() - I),
             s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_SUCCESS", userId: e, badges: t.badges, requestedAt: I }),
             E.delete(e));
     } catch (n) {
         if (
             (l.A.distribution(
-                { name: r.K.BADGE_DIRECTORY_CATALOG_FETCH, tags: [A, "result:failure", "catalog_state:unknown", f] },
+                { name: r.K.BADGE_DIRECTORY_CATALOG_FETCH, tags: [f, "result:failure", "catalog_state:unknown", A] },
                 Date.now() - I,
             ),
             s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_FAILURE", userId: e }),
@@ -54,7 +54,7 @@ async function p(e, t) {
     }
 }
 (s.h.subscribe("LOGOUT", () => {
-    (_.clear(), E.clear(), A.clear(), f.clear());
+    (_.clear(), E.clear(), f.clear(), A.clear());
 }),
     n.d(
         t,
@@ -64,9 +64,9 @@ async function p(e, t) {
                 let n = t ?? o.default.getCurrentUser()?.id;
                 if (null == n) return Promise.resolve();
                 let r = `${n}#${e}`,
-                    l = A.get(r);
+                    l = f.get(r);
                 if (null != l) return l;
-                let _ = f.get(r)?.gateUntil ?? 0;
+                let _ = A.get(r)?.gateUntil ?? 0;
                 if (Date.now() < _) return Promise.resolve();
                 let E = (async function (e, t, n) {
                     let r = Date.now();
@@ -76,7 +76,7 @@ async function p(e, t) {
                             query: { with_progress: !1 },
                             rejectWithError: !0,
                         });
-                        (f.delete(e),
+                        (A.delete(e),
                             s.h.dispatch({
                                 type: "BADGE_SUMMARY_FETCH_SUCCESS",
                                 userId: n,
@@ -84,13 +84,13 @@ async function p(e, t) {
                                 requestedAt: r,
                             }));
                     } catch (n) {
-                        let t = f.get(e)?.backoff ?? new i.A(d.A.Millis.MINUTE, d.A.Millis.HOUR, !0);
-                        (f.set(e, { backoff: t, gateUntil: Date.now() + t.fail() }), c.A.captureException(n));
+                        let t = A.get(e)?.backoff ?? new i.A(d.A.Millis.MINUTE, d.A.Millis.HOUR, !0);
+                        (A.set(e, { backoff: t, gateUntil: Date.now() + t.fail() }), c.A.captureException(n));
                     }
                 })(r, e, n).finally(() => {
-                    A.get(r) === E && A.delete(r);
+                    f.get(r) === E && f.delete(r);
                 });
-                return (A.set(r, E), E);
+                return (f.set(r, E), E);
             },
             PV: function (e) {
                 s.h.dispatch({ type: "BADGE_DIRECTORY_MARK_BADGE_INDICATOR_SEEN", badgeId: e });

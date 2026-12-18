@@ -11,8 +11,8 @@ var l = n(323073),
     u = n(807632),
     _ = n(143413),
     E = n(95701),
-    A = n(46653),
-    f = n(734057),
+    f = n(46653),
+    A = n(734057),
     h = n(576705),
     I = n(661191),
     p = n(863005);
@@ -67,9 +67,9 @@ function y(e) {
             () => null != e && h.A.can(m.xBc.SEND_MESSAGES_IN_THREADS, e) && h.A.can(m.xBc.SEND_MESSAGES, e),
         ),
         n = (0, s.bG)(
-            [h.A, f.A],
+            [h.A, A.A],
             () => {
-                let t = null != e ? f.A.getChannel(e.parent_id) : null;
+                let t = null != e ? A.A.getChannel(e.parent_id) : null;
                 return null != t && h.A.can(m.xBc.SEND_MESSAGES_IN_THREADS, e) && h.A.can(m.xBc.SEND_MESSAGES, t);
             },
             [e],
@@ -79,7 +79,7 @@ function y(e) {
 }
 function L(e) {
     let t = O(e, h.A),
-        n = O(null != e ? f.A.getChannel(e.parent_id) : null, h.A),
+        n = O(null != e ? A.A.getChannel(e.parent_id) : null, h.A),
         i = v(e);
     return R(e, t && n, i);
 }
@@ -117,9 +117,9 @@ n.d(
         H_: D,
         Id: b,
         NI: function (e) {
-            let t = (0, s.bG)([f.A], () => f.A.getChannel(e?.parent_id)),
+            let t = (0, s.bG)([A.A], () => A.A.getChannel(e?.parent_id)),
                 n = (0, s.bG)([h.A], () => null != t && h.A.can(m.xBc.MANAGE_THREADS, t), [t]),
-                i = (0, s.bG)([A.default], () => A.default.getId());
+                i = (0, s.bG)([f.default], () => f.default.getId());
             return null != e && null != t && !!e.isThread() && (!!n || (!e.isLockedThread() && e.ownerId === i));
         },
         NR: function (e) {
@@ -135,7 +135,7 @@ n.d(
         },
         R: function (e) {
             var t, n, i;
-            let r = (0, s.bG)([f.A], () => f.A.getChannel(I.default.castMessageIdAsChannelId(e.id)), [e]);
+            let r = (0, s.bG)([A.A], () => A.A.getChannel(I.default.castMessageIdAsChannelId(e.id)), [e]);
             return (
                 (t = (0, s.bG)([h.A], () => h.A.can(m.xBc.VIEW_CHANNEL, r), [r])),
                 (n = e),
@@ -171,10 +171,10 @@ n.d(
         lK: y,
         n: T,
         qi: function (e) {
-            return (0, s.bG)([f.A, h.A, A.default], () => {
-                let t = f.A.getChannel(e);
+            return (0, s.bG)([A.A, h.A, f.default], () => {
+                let t = A.A.getChannel(e);
                 if (null == t) return !1;
-                let n = A.default.getId();
+                let n = f.default.getId();
                 return (t.type === m.rbe.PRIVATE_THREAD && t.ownerId === n) || v(t, [h.A]);
             });
         },

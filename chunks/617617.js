@@ -9,11 +9,11 @@ var i = n(284009),
     u = n(73153),
     _ = n(350503),
     E = n(405892),
-    A = n(761821),
-    f = n(355097);
-let h = { ProtoClass: d.nT, proto: d.nT.create(), lazyLoaded: !1, editInfo: (0, f.O9)() },
-    I = { ProtoClass: o.aw, proto: o.aw.create(), lazyLoaded: !0, editInfo: (0, f.O9)() },
-    p = { [f.oD.PRELOADED_USER_SETTINGS]: h, [f.oD.FRECENCY_AND_FAVORITES_SETTINGS]: I },
+    f = n(761821),
+    A = n(355097);
+let h = { ProtoClass: d.nT, proto: d.nT.create(), lazyLoaded: !1, editInfo: (0, A.O9)() },
+    I = { ProtoClass: o.aw, proto: o.aw.create(), lazyLoaded: !0, editInfo: (0, A.O9)() },
+    p = { [A.oD.PRELOADED_USER_SETTINGS]: h, [A.oD.FRECENCY_AND_FAVORITES_SETTINGS]: I },
     m = !1;
 function g() {
     T();
@@ -29,7 +29,7 @@ function T() {
     });
 }
 function S(e) {
-    (null != e.editInfo.timeout && clearTimeout(e.editInfo.timeout), (e.editInfo = (0, f.O9)()));
+    (null != e.editInfo.timeout && clearTimeout(e.editInfo.timeout), (e.editInfo = (0, A.O9)()));
 }
 function N(e) {
     let {
@@ -42,7 +42,7 @@ function N(e) {
     let l = p[n];
     (a && S(l),
         i
-            ? ((l.proto = (0, A.RK)(l.ProtoClass, l.proto, t)),
+            ? ((l.proto = (0, f.RK)(l.ProtoClass, l.proto, t)),
               r()("string" != typeof l.proto, "UserSettingsProto cannot be a string"))
             : ((l.proto = t),
               r()("string" != typeof l.proto, "UserSettingsProto cannot be a string"),
@@ -55,12 +55,12 @@ function C(e) {
             let i = e[Number(n)];
             if (null == i) return;
             let a = i?.proto ?? "",
-                s = (0, A.ii)(t.ProtoClass, a);
+                s = (0, f.ii)(t.ProtoClass, a);
             if (null == s) return;
             ((t.proto = s), r()("string" != typeof t.proto, "UserSettingsProto cannot be a string"));
             let l = i?.protoToSave ?? null;
             if (null == l || null == i.offlineEditDataVersion) return;
-            let o = (0, A.ii)(t.ProtoClass, l);
+            let o = (0, f.ii)(t.ProtoClass, l);
             null != o && ((t.editInfo.protoToSave = o), (t.editInfo.offlineEditDataVersion = i.offlineEditDataVersion));
         });
 }
@@ -75,11 +75,11 @@ class O extends l.Ay.PersistedStore {
     }
     computeState() {
         return s().mapValues(p, (e) => {
-            let t = { proto: (0, A.ob)(e.ProtoClass, e.proto) };
+            let t = { proto: (0, f.ob)(e.ProtoClass, e.proto) };
             return (
                 null != e.editInfo.offlineEditDataVersion &&
                     null != e.editInfo.protoToSave &&
-                    ((t.protoToSave = (0, A.ob)(e.ProtoClass, e.editInfo.protoToSave)),
+                    ((t.protoToSave = (0, f.ob)(e.ProtoClass, e.editInfo.protoToSave)),
                     (t.offlineEditDataVersion = e.editInfo.offlineEditDataVersion)),
                 t
             );
@@ -159,7 +159,7 @@ let R = new O(u.h, {
     CONNECTION_OPEN: function (e) {
         let { userSettingsProto: t } = e;
         null != t && ((h.proto = t), r()("string" != typeof h.proto, "UserSettingsProto cannot be a string"));
-        let { proto: n, isDirty: i, cleanupFuncs: a } = (0, A.vI)(h.proto, E.A[f.oD.PRELOADED_USER_SETTINGS]);
+        let { proto: n, isDirty: i, cleanupFuncs: a } = (0, f.vI)(h.proto, E.A[A.oD.PRELOADED_USER_SETTINGS]);
         (i && S(h),
             (h.proto = n),
             r()("string" != typeof h.proto, "UserSettingsProto cannot be a string"),
@@ -175,12 +175,12 @@ let R = new O(u.h, {
     CONNECTION_RESUMED: g,
     OVERLAY_INITIALIZE: function (e) {
         let { userSettingsProto: t } = e;
-        ((h.proto = (0, A.Gd)(t)), r()("string" != typeof h.proto, "UserSettingsProto cannot be a string"));
+        ((h.proto = (0, f.Gd)(t)), r()("string" != typeof h.proto, "UserSettingsProto cannot be a string"));
     },
     LOGOUT: function () {
         (T(),
             Object.values(p).forEach((e) => {
-                ((e.proto = e.ProtoClass.create()), (e.editInfo = (0, f.O9)()));
+                ((e.proto = e.ProtoClass.create()), (e.editInfo = (0, A.O9)()));
             }));
     },
 });

@@ -10,8 +10,8 @@ var i = n(665260),
     u = n(591552),
     _ = n(197463),
     E = n(652215),
-    A = n(746080),
-    f = n(340837);
+    f = n(746080),
+    A = n(340837);
 let h = null,
     I = null;
 class p extends r.A {
@@ -38,12 +38,12 @@ class p extends r.A {
         (0, _.Jg)(t.id);
     };
     _openOnboardingIfIncomplete = async (e, t) => {
-        if ((0, _.Ih)(e)) return void (0, a.pX)(E.BVt.CHANNEL(e, A.VV.GUILD_ONBOARDING));
+        if ((0, _.Ih)(e)) return void (0, a.pX)(E.BVt.CHANNEL(e, f.VV.GUILD_ONBOARDING));
         let n = l.A.getGuild(e);
         if (null == n || !n.features.has(E.GuildFeatures.GUILD_ONBOARDING)) return;
         let r = s.Ay.getSelfMember(e);
-        !(null == r || (0, i.Lt)(r.flags ?? 0, f.D.COMPLETED_ONBOARDING)) &&
-            (0, i.Lt)(r.flags ?? 0, f.D.STARTED_ONBOARDING) &&
+        !(null == r || (0, i.Lt)(r.flags ?? 0, A.D.COMPLETED_ONBOARDING)) &&
+            (0, i.Lt)(r.flags ?? 0, A.D.STARTED_ONBOARDING) &&
             (await (0, _.default)({ guildId: e }), (0, a.pX)(E.BVt.CHANNEL(e, t)));
     };
 }

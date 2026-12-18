@@ -24,12 +24,12 @@ let _ = {
     },
 };
 var E = n(306173),
-    A = n(129230),
-    f = n(652215);
+    f = n(129230),
+    A = n(652215);
 let h = class {
     static isBlockedDomain(e) {
         let t = (0, E.isLibdiscoreInitialized)() ? (0, E.tR)(e) : null;
-        return ("" !== t && null !== t && A.default.track(f.HAw.LINK_SECURITY_CHECK_BLOCKED, { blocked_domain: t }), t);
+        return ("" !== t && null !== t && f.default.track(A.HAw.LINK_SECURITY_CHECK_BLOCKED, { blocked_domain: t }), t);
     }
 };
 var I = n(343328),
@@ -157,7 +157,7 @@ var H = n(596344),
     Y = n(146587);
 function K(e, t) {
     let n = y.A.getChannel(W.Ay.getChannelId());
-    return (null == n || n.type !== f.rbe.DM || !!j.A.isFriend(n.getRecipientId() ?? "")) && e === t;
+    return (null == n || n.type !== A.rbe.DM || !!j.A.isFriend(n.getRecipientId() ?? "")) && e === t;
 }
 function $(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
@@ -195,15 +195,15 @@ function $(e, t) {
             i =
                 e?.messageReference?.guild_id != null &&
                 e?.webhookId != null &&
-                e?.hasFlag(f.pr7.IS_CROSSPOST) &&
+                e?.hasFlag(A.pr7.IS_CROSSPOST) &&
                 null != w;
         i && e?.messageReference?.guild_id != null
             ? ((x = e.messageReference.message_id),
               (k = e.messageReference.channel_id),
               (F = e.messageReference.guild_id))
             : (F = w);
-        let r = t?.type === f.rbe.GUILD_ANNOUNCEMENT && n?.features.has(f.GuildFeatures.COMMUNITY) === !0,
-            a = e?.hasFlag(f.pr7.EPHEMERAL) === !0;
+        let r = t?.type === A.rbe.GUILD_ANNOUNCEMENT && n?.features.has(A.GuildFeatures.COMMUNITY) === !0,
+            a = e?.hasFlag(A.pr7.EPHEMERAL) === !0;
         G = null != e && !a && (i || r);
     }
     if (null != D) {
@@ -211,9 +211,9 @@ function $(e, t) {
             t = L.A.getGuild(e?.getGuildId());
         (null != e &&
             null != t &&
-            t.features.has(f.GuildFeatures.DISCOVERABLE) &&
-            A.default.track(f.HAw.URL_CLICKED, { url_domain: (0, P.E)(U), guild_id: t.id, channel_id: e.id }),
-            (0, I.A)(D) && A.default.track(f.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: U }));
+            t.features.has(A.GuildFeatures.DISCOVERABLE) &&
+            f.default.track(A.HAw.URL_CLICKED, { url_domain: (0, P.E)(U), guild_id: t.id, channel_id: e.id }),
+            (0, I.A)(D) && f.default.track(A.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: U }));
     }
     if ((p.A.trackLinkClicked(U), null != u)) {
         if (u(t)) return;

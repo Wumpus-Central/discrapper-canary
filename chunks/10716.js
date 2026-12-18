@@ -46,7 +46,7 @@ class E extends a.Ay.PersistedStore {
         return this.getIsEnabled() && null != _.find((t) => t.id === e);
     }
 }
-let A = new E(s.h, {
+let f = new E(s.h, {
     LOGOUT: function () {
         ((d = o()), (u = "INITIALIZED"), (_ = []));
     },
@@ -79,4 +79,4 @@ let A = new E(s.h, {
     },
     USER_SETTINGS_PROTO_UPDATE() {},
 });
-n.d(t, {}, { $: c, A: A });
+n.d(t, {}, { $: c, A: f });

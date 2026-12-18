@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(652215),
     _ = n(731854);
 let E = new Map(),
-    A = null,
     f = null,
+    A = null,
     h = null,
     I = !1;
 function p(e, t) {
@@ -27,12 +27,12 @@ function g(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = E.get(e);
     if (null == i) return !1;
-    for (let [e, { flags: r }] of i) if ((!n || e !== A) && (r & t) === t) return !0;
+    for (let [e, { flags: r }] of i) if ((!n || e !== f) && (r & t) === t) return !0;
     return !1;
 }
 function T(e) {
     let { user: t, sessionId: n } = e;
-    ((A = t.id), (f = n), (h = null));
+    ((f = t.id), (A = n), (h = null));
 }
 class S extends i.Ay.Store {
     static displayName = "SpeakingStore";
@@ -67,7 +67,7 @@ class S extends i.Ay.Store {
     }
     isCurrentUserSpeaking() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.x.DEFAULT;
-        return null != A && this.isSpeaking(A, e);
+        return null != f && this.isSpeaking(f, e);
     }
     isCurrentUserPTTActive() {
         return I;
@@ -78,11 +78,11 @@ class S extends i.Ay.Store {
     }
     isCurrentUserPrioritySpeaker() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.x.DEFAULT;
-        return null != A && this.isPrioritySpeaker(A, e);
+        return null != f && this.isPrioritySpeaker(f, e);
     }
     isCurrentUserPrioritySpeaking() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.x.DEFAULT;
-        return null != A && this.isPrioritySpeaker(A, e) && this.isSpeaking(A, e);
+        return null != f && this.isPrioritySpeaker(f, e) && this.isSpeaking(f, e);
     }
     getVoiceVolume(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : _.x.DEFAULT,
@@ -131,13 +131,13 @@ let N = new S(r.h, {
                 a = !1,
                 s = h;
             return (
-                n === A && r === f && (h = i ?? null),
+                n === f && r === A && (h = i ?? null),
                 s !== h && (a = E.delete(_.x.DEFAULT) || a),
                 null == i
-                    ? (a = n === A && r === f ? E.delete(_.x.DEFAULT) || a : p(_.x.DEFAULT, n) || a)
-                    : n === A && r !== f
+                    ? (a = n === f && r === A ? E.delete(_.x.DEFAULT) || a : p(_.x.DEFAULT, n) || a)
+                    : n === f && r !== A
                       ? (a = E.delete(_.x.DEFAULT) || a)
-                      : n !== A && i !== d.A.getChannelId() && (a = p(_.x.DEFAULT, n) || a),
+                      : n !== f && i !== d.A.getChannelId() && (a = p(_.x.DEFAULT, n) || a),
                 a || e
             );
         }, !1);

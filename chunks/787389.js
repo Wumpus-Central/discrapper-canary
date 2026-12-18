@@ -13,16 +13,16 @@ n.d(
     {
         A: function (e) {
             let { applicationId: t, analyticsLocations: n, runBeforeLaunchAttempt: _, runAfterLaunchAttempt: E } = e,
-                { data: A } = (0, s.YY)(t),
-                f = (0, r.bG)([d.Ay], () => d.Ay.getCurrentEmbeddedActivity()),
+                { data: f } = (0, s.YY)(t),
+                A = (0, r.bG)([d.Ay], () => d.Ay.getCurrentEmbeddedActivity()),
                 h = (0, r.bG)([o.A], () => o.A.getMainFrame());
             return i.useCallback(async () => {
-                if (null == t || null == A) return;
-                let e = null != f && f.applicationId === t;
+                if (null == t || null == f) return;
+                let e = null != A && A.applicationId === t;
                 if (null != h && h.applicationId === t)
                     return void l.A.updateFrameLayoutMode({ frameId: h.id, layoutMode: u.y0.FOCUSED });
                 if (e) {
-                    let e = f.location;
+                    let e = A.location;
                     (0, c.A)("guild_id" in e ? e.guild_id : null, e);
                     return;
                 }
@@ -31,7 +31,7 @@ n.d(
                     await a.A.launch({ applicationId: t, analyticsLocations: n });
                 } catch (e) {}
                 E?.();
-            }, [n, A, t, f, h, E, _]);
+            }, [n, f, t, A, h, E, _]);
         },
     },
 );

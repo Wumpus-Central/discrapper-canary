@@ -20,15 +20,15 @@ n.d(
                 usernameClass: u,
                 discriminatorClass: _,
                 botClass: E,
-                botVerified: A = !1,
-                style: f,
+                botVerified: f = !1,
+                style: A,
                 useRemSizes: h = !1,
                 usernameIcon: I,
                 guildTag: p,
             } = e;
             return (0, i.jsxs)("div", {
                 className: a()(d, o.oM),
-                style: f,
+                style: A,
                 children: [
                     (0, i.jsxs)("span", {
                         className: a()(o.Xh, u),
@@ -42,7 +42,7 @@ n.d(
                               type: c,
                               invertColor: r,
                               className: a()(E, o.Od),
-                              verified: A,
+                              verified: f,
                               useRemSizes: h,
                           })
                         : null,

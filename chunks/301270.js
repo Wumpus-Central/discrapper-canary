@@ -23,8 +23,8 @@ function _() {
     return { body: u.intl.string(e ? c.default.zi2Lmo : c.default.gt4IWi), decideVisibility: () => "show" };
 }
 var E = n(288106),
-    A = n(871123),
-    f = n(832163),
+    f = n(871123),
+    A = n(832163),
     h = n(429635),
     I = n(741899),
     p = n(188275),
@@ -94,12 +94,12 @@ let C = {
                 body: null == r ? "" : u.intl.formatToPlainString(m.default.anpjzy, { discountPercent: r }),
                 decideVisibility: () => {
                     if (null == i) return ((0, I.s)(g), "hide");
-                    let e = f.A.getStorefrontDataForApplicationId(p.S3);
+                    let e = A.A.getStorefrontDataForApplicationId(p.S3);
                     if (null == e || "loading" === e.state) return "loading";
                     if ("error" === e.state) return "hide";
                     (0, I.s)(g);
                     let t = Object.values(e.storefront?.promotions ?? {}).find((e) =>
-                        e.rewardRequirements.some((e) => (0, A.Ww)(e) && e.skuIds.includes(i.offerSkuId)),
+                        e.rewardRequirements.some((e) => (0, f.Ww)(e) && e.skuIds.includes(i.offerSkuId)),
                     );
                     return null != t && t.rewardStatus !== E.GM.EARNED && t.rewardStatus !== E.GM.CONSUMED
                         ? "show"

@@ -1,4 +1,4 @@
-n.d(t, { U: () => p, _: () => g });
+n.d(t, { U: () => g, _: () => p });
 var i = n(477900),
     r = n(582128),
     s = n(858899),
@@ -70,7 +70,7 @@ function A(e) {
 function _(e) {
     let { achievement: t, unlocked: n } = e,
         { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: _, onAction: T } = t,
-        { color: g } = (0, a.ag)(o);
+        { color: p } = (0, a.ag)(o);
     r.useEffect(() => {
         let e = setTimeout(() => {
             h.A.playAchievementUnlockSound();
@@ -79,12 +79,12 @@ function _(e) {
             clearTimeout(e);
         };
     }, []);
-    let p = null != T && n,
-        f = p ? d.D : "div";
+    let g = null != T && n,
+        f = g ? d.D : "div";
     return (0, i.jsxs)(f, {
-        className: c()(E.kL, p && E.b),
+        className: c()(E.kL, g && E.b),
         onClick: function () {
-            p && T();
+            g && T();
         },
         children: [
             (0, i.jsx)("div", {
@@ -102,15 +102,15 @@ function _(e) {
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: E.Db, children: (0, i.jsx)(A, { color: g }) }),
+            (0, i.jsx)("div", { className: E.Db, children: (0, i.jsx)(A, { color: p }) }),
         ],
     });
 }
 var T = n(146587);
-function g(e) {
+function p(e) {
     l.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
-function p(e, t) {
+function g(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
         (0, s.P0)({

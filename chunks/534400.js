@@ -9,13 +9,13 @@ var i = n(477900),
     u = n(633861),
     _ = n(517905),
     E = n(287809),
-    A = n(685073),
-    f = n(743981),
+    f = n(685073),
+    A = n(743981),
     h = n(146587),
     I = n(484134),
     p = n(830840);
 let m = r.memo(function (e) {
-        let { src: t, className: n, size: a = f.Sl.SIZE_16 } = e,
+        let { src: t, className: n, size: a = A.Sl.SIZE_16 } = e,
             [l, o] = r.useState(!1);
         return null == t || l
             ? (0, i.jsx)("span", { className: s()(p.HH, n) })
@@ -63,7 +63,7 @@ let m = r.memo(function (e) {
                 "aria-expanded": N,
                 textVariant: C = "body-xs/semibold",
                 textColor: O = "text-default",
-                badgeSize: R = f.Sl.SIZE_14,
+                badgeSize: R = A.Sl.SIZE_14,
                 inline: y = !0,
                 innerRef: L,
             } = e,
@@ -76,7 +76,7 @@ let m = r.memo(function (e) {
                 className: s()(p.Qq, l),
                 children: [
                     null != r && "string" == typeof r
-                        ? (0, i.jsx)(m, { src: (0, A.gC)(t, r, R), size: R, className: u }, (0, A.gC)(t, r, R) ?? t)
+                        ? (0, i.jsx)(m, { src: (0, f.gC)(t, r, R), size: R, className: u }, (0, f.gC)(t, r, R) ?? t)
                         : r,
                     (0, i.jsx)(d.A, {
                         tag: "span",
@@ -112,7 +112,7 @@ let m = r.memo(function (e) {
                 className: o,
                 containerClassName: d,
                 textVariant: c,
-                textColor: f,
+                textColor: A,
                 badgeSize: h,
                 disableGuildProfile: I = !1,
                 inline: m = !0,
@@ -125,8 +125,8 @@ let m = r.memo(function (e) {
             R = r.useRef(null),
             y = (0, l.bG)([E.default], () => E.default.getUser(n), [n]),
             L = void 0 !== t ? t : y?.primaryGuild,
-            { tag: b, badge: D, guildId: v } = (0, A.Zo)(L);
-        return (0, A.Wb)(n, a, L) && null != v
+            { tag: b, badge: D, guildId: v } = (0, f.Zo)(L);
+        return (0, f.Wb)(n, a, L) && null != v
             ? I
                 ? (0, i.jsx)(C, {
                       guildId: v,
@@ -134,7 +134,7 @@ let m = r.memo(function (e) {
                       guildBadge: D,
                       className: s()(p.Zy, o, d),
                       textVariant: c,
-                      textColor: f,
+                      textColor: A,
                       badgeSize: h,
                       inline: m,
                   })
@@ -159,7 +159,7 @@ let m = r.memo(function (e) {
                                       guildBadge: D,
                                       className: o,
                                       textVariant: c,
-                                      textColor: f,
+                                      textColor: A,
                                       badgeSize: h,
                                       inline: m,
                                       innerRef: R,

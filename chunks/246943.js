@@ -19,14 +19,14 @@ function _(e, t) {
 function E(e) {
     return c[e]?.message;
 }
-function A(e) {
+function f(e) {
     let { threads: t, mostRecentMessages: n } = e;
     (t.forEach((e) => _(e.id, null)),
         n?.filter(o.Vq).forEach((e) => {
             _(e.channel_id, e);
         }));
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "ForumPostRecentMessageStore";
     initialize() {
         this.waitFor(s.A, l.default);
@@ -35,7 +35,7 @@ class f extends i.Ay.Store {
         return (e in c || (c[e] = { loaded: !1, message: null }), c[e]);
     }
 }
-new f(r.h, {
+new A(r.h, {
     CONNECTION_OPEN: function () {
         c = {};
     },
@@ -64,6 +64,6 @@ new f(r.h, {
         let { threads: t } = e;
         for (let e in t) _(e, t[e].most_recent_message);
     },
-    LOAD_ARCHIVED_THREADS_SUCCESS: A,
-    LOAD_THREADS_SUCCESS: A,
+    LOAD_ARCHIVED_THREADS_SUCCESS: f,
+    LOAD_THREADS_SUCCESS: f,
 });

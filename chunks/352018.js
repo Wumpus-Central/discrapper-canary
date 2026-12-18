@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(573435),
     _ = n(848362),
     E = n(471993),
-    A = n(734057),
-    f = n(287809),
+    f = n(734057),
+    A = n(287809),
     h = n(964989),
     I = n(927578),
     p = n(447404),
@@ -40,8 +40,8 @@ n.d(
             let { hideBadges: t = !1, stream: n, location: s, ...u } = e,
                 h = r.useRef(null),
                 { analyticsLocations: N, parentAnalyticsLocation: R } = (0, o.Ay)(),
-                y = (0, a.bG)([f.default], () => I.Ay.isPremium(f.default.getCurrentUser(), T.PremiumTypes.TIER_1)),
-                L = (0, a.bG)([A.A], () => A.A.getChannel(n?.channelId)),
+                y = (0, a.bG)([A.default], () => I.Ay.isPremium(A.default.getCurrentUser(), T.PremiumTypes.TIER_1)),
+                L = (0, a.bG)([f.A], () => f.A.getChannel(n?.channelId)),
                 b = r.useMemo(() => (null != n ? [n] : []), [n]),
                 D = r.useCallback(() => {
                     null != L && (0, E.A)(L.getGuildId(), L.id, N);
@@ -58,7 +58,7 @@ n.d(
                         return (0, i.jsx)(p.A, {
                             children: (0, i.jsx)(_.A, {
                                 channel: L,
-                                currentUser: f.default.getCurrentUser(),
+                                currentUser: A.default.getCurrentUser(),
                                 activeStreams: b,
                                 onClose: t,
                                 showReportOption: !0,

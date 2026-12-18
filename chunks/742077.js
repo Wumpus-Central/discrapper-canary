@@ -9,8 +9,8 @@ var i = n(91871),
     u = n(587895),
     _ = n(787763),
     E = n(651743),
-    A = n(773669),
-    f = n(134861),
+    f = n(773669),
+    A = n(134861),
     h = n(760751),
     I = n(189081),
     p = n(351906),
@@ -32,7 +32,7 @@ let P = o()().subtract(1, "week"),
     U = "",
     w = !1;
 function G(e, t) {
-    return e.application.name.localeCompare(t.application.name, A.default.locale, { sensitivity: "base" });
+    return e.application.name.localeCompare(t.application.name, f.default.locale, { sensitivity: "base" });
 }
 let x = {
         [v.DpB.NAME]: G,
@@ -110,7 +110,7 @@ function W() {
                                   LibraryApplicationStore: I.A,
                                   LaunchableGameStore: E.A,
                                   DispatchApplicationStore: T.A,
-                                  ConnectedAppsStore: f.A,
+                                  ConnectedAppsStore: A.A,
                                   applicationId: e.id,
                                   branchId: e.branchId,
                               }),
@@ -143,7 +143,7 @@ function W() {
                                     LibraryApplicationStore: I.A,
                                     LaunchableGameStore: E.A,
                                     DispatchApplicationStore: T.A,
-                                    ConnectedAppsStore: f.A,
+                                    ConnectedAppsStore: A.A,
                                     applicationId: e,
                                     branchId: null,
                                 }),
@@ -174,8 +174,8 @@ function W() {
 class Y extends d.Ay.Store {
     static displayName = "ApplicationViewStore";
     initialize() {
-        (this.syncWith([u.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, f.A], W, 200),
-            this.syncWith([g.A, A.default], () => !0));
+        (this.syncWith([u.A, h.A, E.A, _.Ay, T.A, S.A, I.A, m.A, p.A, A.A], W, 200),
+            this.syncWith([g.A, f.default], () => !0));
     }
     get applicationFilterQuery() {
         return U;
@@ -193,7 +193,7 @@ class Y extends d.Ay.Store {
         return B(this.libraryApplicationViewItems, U);
     }
     get sortedFilteredLibraryApplicationViewItems() {
-        return V(this.filteredLibraryApplicationViewItems, g.A.sortKey, g.A.sortDirection, A.default.locale);
+        return V(this.filteredLibraryApplicationViewItems, g.A.sortKey, g.A.sortDirection, f.default.locale);
     }
     get hiddenLibraryApplicationViewItems() {
         return H(M);

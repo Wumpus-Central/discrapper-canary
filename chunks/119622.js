@@ -15,8 +15,8 @@ let E = (0, n(400845).Ay)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var A = n(384077);
-function f(e) {
+var f = n(384077);
+function A(e) {
     let { embeddedMac: t, constructed: n, nativeFailureReason: i } = e;
     return t || !n
         ? { result: "failed", reason: i ?? "html5_constructor_error" }
@@ -259,7 +259,7 @@ let z = {
                         "" !== o.src &&
                             e(
                                 ((n = document.createElement("canvas")),
-                                (i = (0, A.AG)() ? n.getContext("2d", { willReadFrequently: !0 }) : n.getContext("2d")),
+                                (i = (0, f.AG)() ? n.getContext("2d", { willReadFrequently: !0 }) : n.getContext("2d")),
                                 (n.width = r = Math.min(o.width, o.height)),
                                 (n.height = r),
                                 null != i &&
@@ -341,18 +341,18 @@ let z = {
         let H = { icon: e, body: n, tag: v, silent: !0 },
             z = y.isPlatformEmbedded && (0, y.cX)();
         if (z) {
-            let { result: e, reason: t } = f({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
+            let { result: e, reason: t } = A({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
             w(e, t, "html5");
             return;
         }
         try {
             l = new j(t, H);
         } catch (n) {
-            let { result: e, reason: t } = f({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
+            let { result: e, reason: t } = A({ embeddedMac: z, constructed: !1, nativeFailureReason: V });
             w(e, t, "html5");
             return;
         }
-        let { result: X, reason: q } = f({ embeddedMac: z, constructed: !0, nativeFailureReason: V });
+        let { result: X, reason: q } = A({ embeddedMac: z, constructed: !0, nativeFailureReason: V });
         return (w(X, q, "html5"),
         B(l, i),
         (l.onclick = (e) => {

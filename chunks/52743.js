@@ -1,5 +1,5 @@
-var i = n(477900),
-    l = n(582128),
+var l = n(477900),
+    i = n(582128),
     s = n(855986),
     r = n(775602),
     o = n(750506),
@@ -9,31 +9,31 @@ var i = n(477900),
     d = n(253932),
     m = n(690521),
     f = n(421501);
-let h = 1600 / 39;
+let g = 1600 / 39;
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { emoji: t, channelId: n, messageId: g, isEnabled: E, children: p } = e,
+            let { emoji: t, channelId: n, messageId: h, isEnabled: E, children: p } = e,
                 I = (0, s.bG)([r.Ay], () => r.Ay.useReducedMotion, []),
                 A = d.Sf.useSetting(),
-                y = l.useRef(null),
-                [x, C] = l.useState(null),
-                [_, j] = l.useState(null),
-                [S, N] = l.useState(!1),
+                y = i.useRef(null),
+                [x, S] = i.useState(null),
+                [C, _] = i.useState(null),
+                [j, N] = i.useState(!1),
                 v = E && A && !I,
-                [b, R] = l.useState(v);
-            b !== v && (R(v), v || (j(null), N(!1)));
+                [b, R] = i.useState(v);
+            b !== v && (R(v), v || (_(null), N(!1)));
             let { id: O, name: T, animated: k } = (0, u.jq)(t);
-            (l.useEffect(() => {
+            (i.useEffect(() => {
                 if (!v) return;
                 let e = !0;
                 return (
                     !(async function () {
                         try {
                             let t = await (0, m.D_)({ id: O, name: T });
-                            e && Array.isArray(t) && t.length > 0 && C(t[0]);
+                            e && Array.isArray(t) && t.length > 0 && S(t[0]);
                         } catch {
                             return;
                         }
@@ -43,48 +43,48 @@ n.d(
                     }
                 );
             }, [v, O, T]),
-                l.useEffect(() => {
+                i.useEffect(() => {
                     if (!v || null == x) return;
                     let e = setTimeout(() => {
                         let e = y.current?.firstElementChild?.getBoundingClientRect();
                         null == e ||
-                            j({
+                            _({
                                 effect: {
                                     ...(0, c.e)({ id: O, name: T, animated: k }, x, n, {
                                         emojiSize: a.x.LARGE,
-                                        messageId: g,
+                                        messageId: h,
                                     }),
-                                    cacheKey: `expression-picker-preview:${n}:${g}:${O ?? T}:${x}`,
+                                    cacheKey: `expression-picker-preview:${n}:${h}:${O ?? T}:${x}`,
                                 },
                                 left: e.left + e.width / 2 - 20,
-                                top: e.top + e.height / 2 - 40 - h / 2,
+                                top: e.top + e.height / 2 - 40 - g / 2,
                             });
                     }, 200);
                     return () => clearTimeout(e);
-                }, [v, x, O, T, k, n, g]),
-                l.useEffect(() => {
-                    if (null == _ || S) return;
-                    let e = setTimeout(() => j(null), 1500);
+                }, [v, x, O, T, k, n, h]),
+                i.useEffect(() => {
+                    if (null == C || j) return;
+                    let e = setTimeout(() => _(null), 1500);
                     return () => clearTimeout(e);
-                }, [_, S]));
-            let L = l.useCallback(() => N(!0), []),
-                w = l.useCallback(() => {
-                    (j(null), N(!1));
+                }, [C, j]));
+            let L = i.useCallback(() => N(!0), []),
+                P = i.useCallback(() => {
+                    (_(null), N(!1));
                 }, []),
-                P = v && null != _;
-            return (0, i.jsxs)(i.Fragment, {
+                w = v && null != C;
+            return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, i.jsx)("span", { ref: y, className: P && S ? f.H : void 0, children: p }),
-                    P
-                        ? (0, i.jsx)(o.Ay, {
-                              children: (0, i.jsx)("div", {
+                    (0, l.jsx)("span", { ref: y, className: w && j ? f.H : void 0, children: p }),
+                    w
+                        ? (0, l.jsx)(o.Ay, {
+                              children: (0, l.jsx)("div", {
                                   className: f.N,
-                                  style: { left: _.left, top: _.top, width: 40, height: 40 },
+                                  style: { left: C.left, top: C.top, width: 40, height: 40 },
                                   "aria-hidden": !0,
-                                  children: (0, i.jsx)(
+                                  children: (0, l.jsx)(
                                       a.A,
-                                      { className: "", effect: _.effect, emojiSize: h, onStart: L, onComplete: w },
-                                      _.effect.animationId,
+                                      { className: "", effect: C.effect, emojiSize: g, onStart: L, onComplete: P },
+                                      C.effect.animationId,
                                   ),
                               }),
                           })

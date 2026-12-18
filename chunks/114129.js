@@ -10,8 +10,8 @@ var i,
     u = n(217366),
     _ = n(994500),
     E = n(309010),
-    A = n(741961),
-    f = n(543465),
+    f = n(741961),
+    A = n(543465),
     h = n(287809),
     I = n(20517),
     p = n(442325),
@@ -71,12 +71,12 @@ function O(e, t) {
             ? (function (e) {
                   if ("channel" !== e.kind) return { mention_count: 0, had_unread_dot: !1, had_typing_indicator: !1 };
                   let t = u.Ay.getMentionCount(e.channelId),
-                      n = f.Ay.isGuildOrCategoryOrChannelMuted(e.guildId, e.channelId),
+                      n = A.Ay.isGuildOrCategoryOrChannelMuted(e.guildId, e.channelId),
                       i =
                           0 === t &&
                           (function (e) {
                               let t = h.default.getCurrentUser()?.id;
-                              for (let n in A.A.getTypingUsers(e)) {
+                              for (let n in f.A.getTypingUsers(e)) {
                                   let e = h.default.getUser(n);
                                   if (null != e && e.id !== t && !_.A.isBlockedOrIgnored(e.id)) return !0;
                               }

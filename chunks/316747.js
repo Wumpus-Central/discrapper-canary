@@ -24,8 +24,8 @@ var r = n(164636),
     u = n(617617),
     _ = n(173660),
     E = n(435558),
-    A = n(620632),
-    f = n(793574),
+    f = n(620632),
+    A = n(793574),
     h = n(121681),
     I = n(807348),
     p = n(787763),
@@ -143,7 +143,7 @@ function J(e, t, n, i) {
                 { abortController: s, onRequestProgress: l } = U(e),
                 o = { sound_id: t.soundId, emoji_id: t.emojiId, emoji_name: t.emojiName ?? a?.name };
             ("0" !== t.guildId && (o.source_guild_id = t.guildId),
-                A.Bo.post({
+                f.Bo.post({
                     url: O.Rsh.SEND_SOUNDBOARD_SOUND(e),
                     body: o,
                     signal: s.signal,
@@ -161,7 +161,7 @@ function Z(e, t, n) {
         (function (e, t, n, i) {
             let { abortController: r, onRequestProgress: a } = U(e),
                 s = { sound_id: t.soundId, source_guild_id: t.guildId };
-            (A.Bo.post({
+            (f.Bo.post({
                 url: O.Rsh.SEND_SOUNDBOARD_ECHO(e),
                 body: s,
                 signal: r.signal,
@@ -198,7 +198,7 @@ async function ee(e) {
                 let { abortController: i, onRequestProgress: r } = U(e),
                     a = P.getState().animationType ?? D.B.BASIC,
                     s = { animation_type: a, animation_id: (0, M.oS)(a, M.m4) };
-                (A.Bo.post({
+                (f.Bo.post({
                     url: O.Rsh.CUSTOM_CALL_SOUNDS(e),
                     body: s,
                     signal: i.signal,
@@ -207,7 +207,7 @@ async function ee(e) {
                 }).then(O.FXj, () => {
                     if (i.signal.aborted) return;
                 }),
-                    y([f.A.CHANNEL_CALL], n, t, I.ib.ENTRY));
+                    y([A.A.CHANNEL_CALL], n, t, I.ib.ENTRY));
             })(s, a, __OVERLAY__));
     }
 }

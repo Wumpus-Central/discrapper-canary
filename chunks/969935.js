@@ -3,7 +3,7 @@ n.d(t, {
     iJ: () => e_,
     Sw: () => er,
     CK: () => el,
-    LX: () => eA,
+    LX: () => ef,
     Jp: () => ed,
     gB: () => eo,
     IV: () => eh,
@@ -31,8 +31,8 @@ var d = n(627784),
 n(250953);
 var _ = n(976860),
     E = n(38145),
-    A = n(773669),
-    f = n(287809),
+    f = n(773669),
+    A = n(287809),
     h = n(927813),
     I = n(590180);
 let p = (0, n(196765).v)((e) => ({
@@ -302,8 +302,8 @@ class k {
             variant_label: u,
             variant_value: _,
             purchased_at: E,
-            purchase_type: A,
-            expires_at: f,
+            purchase_type: f,
+            expires_at: A,
             ...h
         } = e;
         return new k({
@@ -326,9 +326,9 @@ class k {
             baseVariantSkuId: c,
             variantLabel: u,
             variantValue: _,
-            purchaseType: A,
+            purchaseType: f,
             purchasedAt: null != E ? new Date(E) : E,
-            expiresAt: null != f ? new Date(f) : null,
+            expiresAt: null != A ? new Date(A) : null,
         });
     }
 }
@@ -718,7 +718,7 @@ async function eo() {
 async function ed(e, t) {
     o.h.dispatch({ type: "COLLECTIBLES_PRODUCT_FETCH", skuId: e, startedAt: Date.now() });
     try {
-        let n = { locale: A.default.locale };
+        let n = { locale: f.default.locale };
         (t?.paymentGateway !== null && (n.payment_gateway = t?.paymentGateway),
             t?.includeBundles !== null && (n.include_bundles = t?.includeBundles));
         let i = await l.Bo.get({ url: x.Rsh.COLLECTIBLES_PRODUCTS(e), rejectWithError: !0, query: n });
@@ -766,7 +766,7 @@ async function eE(e, t) {
         return ((0, u.o)(new d.LG(e)), !1);
     }
 }
-async function eA(e) {
+async function ef(e) {
     let { release: t = a.P.PROD } = e;
     o.h.dispatch({ type: "COLLECTIBLES_MARKETING_FETCH" });
     let n = { platform: r.DESKTOP };
@@ -778,14 +778,14 @@ async function eA(e) {
         ((0, u.o)(new d.LG(e)), o.h.dispatch({ type: "COLLECTIBLES_MARKETING_FETCH_FAILURE" }));
     }
 }
-let ef = 10 * h.A.Millis.SECOND;
+let eA = 10 * h.A.Millis.SECOND;
 async function eh() {
     o.h.dispatch({ type: "COLLECTIBLES_SEQUENCED_OFFERS_FETCH" });
     try {
         var e;
         let t = await l.Bo.get({
             url: x.Rsh.COLLECTIBLES_COLLECTION_SEQUENCED_OFFERS,
-            timeout: ef,
+            timeout: eA,
             rejectWithError: !0,
         });
         o.h.dispatch({
@@ -803,7 +803,7 @@ async function eh() {
     }
 }
 function eI(e, t) {
-    let n = f.default.getCurrentUser()?.id;
+    let n = A.default.getCurrentUser()?.id;
     null != n && o.h.dispatch({ type: "COLLECTIBLES_SEQUENCED_OFFER_REVEAL", userId: n, collectionId: e, position: t });
 }
 function ep(e) {

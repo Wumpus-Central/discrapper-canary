@@ -39,7 +39,7 @@ class E extends i.Ay.Store {
         return (e in d || (d[e] = { loaded: !1, firstMessage: null }), d[e]);
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     CONNECTION_OPEN: function () {
         d = {};
     },
@@ -101,4 +101,4 @@ let A = new E(r.h, {
             (d[t] = { loaded: !0, firstMessage: (0, a.rh)(i) });
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

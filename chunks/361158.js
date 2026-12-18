@@ -9,14 +9,14 @@ var i = n(477900),
     u = n(319060),
     _ = n(315710),
     E = n(844222),
-    A = n(775121),
-    f = n(240248),
+    f = n(775121),
+    A = n(240248),
     h = n(750506),
     I = n(191627),
     p = n(87404),
     m = n(535978);
 let g = new Set([p._s, I.Uy]),
-    T = (0, f.xI)(u.A.FULL_SCREEN_LAYER_ANIMATION_DURATION),
+    T = (0, A.xI)(u.A.FULL_SCREEN_LAYER_ANIMATION_DURATION),
     S = (0, d.v)((e) => ({
         fullScreenLayers: [],
         addLayer: (t) =>
@@ -34,9 +34,9 @@ function N(e) {
         r.useEffect(() => {
             var e, n;
             return (
-                A.A.disable(),
+                f.A.disable(),
                 g.has(t.key) ||
-                    A.A.enableTemp(
+                    f.A.enableTemp(
                         ((e = t.key),
                         (n = t.options.onEscape),
                         {
@@ -50,7 +50,7 @@ function N(e) {
                         }),
                     ),
                 () => {
-                    A.A.disableTemp();
+                    f.A.disableTemp();
                 }
             );
         }, [t.key, t.options.onEscape]),

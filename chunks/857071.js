@@ -16,10 +16,10 @@ function E(e) {
     }
     return !1;
 }
-function A(e) {
+function f(e) {
     return !(e === d.ME || c.includes(e)) && ((c = [...c, e]), !0);
 }
-function f(e, t) {
+function A(e, t) {
     null == t ? delete _[e] : (_[e] = t);
 }
 class h extends i.Ay.Store {
@@ -57,18 +57,18 @@ let I = new h(r.h, {
     GUILD_JOIN: function (e) {
         let { guildId: t, lurker: n, source: i, directoryChannelId: r, loadId: a } = e;
         if (n) {
-            switch ((A(t), null != a && (u[t] = a), i)) {
+            switch ((f(t), null != a && (u[t] = a), i)) {
                 case d.Q4z.MOBILE_GUILD_DISCOVERY:
-                    f(t, { type: d.Q4z.MOBILE_GUILD_DISCOVERY });
+                    A(t, { type: d.Q4z.MOBILE_GUILD_DISCOVERY });
                     break;
                 case d.Q4z.DIRECTORY_ENTRY:
-                    f(t, { type: d.Q4z.DIRECTORY_ENTRY, directoryChannelId: r });
+                    A(t, { type: d.Q4z.DIRECTORY_ENTRY, directoryChannelId: r });
                     break;
                 case d.Q4z.GAME_COMMUNITY_UPSELL:
-                    f(t, { type: d.Q4z.GAME_COMMUNITY_UPSELL });
+                    A(t, { type: d.Q4z.GAME_COMMUNITY_UPSELL });
                     break;
                 default:
-                    f(t, null);
+                    A(t, null);
             }
             return !0;
         }
@@ -81,7 +81,7 @@ let I = new h(r.h, {
     },
     GUILD_STOP_LURKING_FAILURE: function (e) {
         let { lurkingGuildId: t, lurkingSource: n } = e;
-        return (A(t), f(t, n), !0);
+        return (f(t), A(t, n), !0);
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;

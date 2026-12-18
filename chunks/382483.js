@@ -30,7 +30,7 @@ async function E() {
         );
     }
 }
-async function A() {
+async function f() {
     s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START" });
     try {
         let e = await a.Bo.get({ url: c.Rsh.WIDGET_CONFIGS_DEVELOPER, rejectWithError: !0 });
@@ -44,7 +44,7 @@ async function A() {
     }
 }
 s.h.subscribe("LOGOUT", () => _.succeed());
-let f = new r.Zy(),
+let A = new r.Zy(),
     h = new r.Zy();
 n.d(
     t,
@@ -59,7 +59,7 @@ n.d(
         i$: function () {
             let { force: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
             return e || d.A.getDeveloperFetchState() !== d.e.SUCCESS
-                ? f.one(void 0, A, { force: e })
+                ? A.one(void 0, f, { force: e })
                 : Promise.resolve();
         },
         un: function (e) {

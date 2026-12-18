@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(451919),
     _ = n(143413),
     E = n(652215),
-    A = n(383233),
-    f = n(46653),
+    f = n(383233),
+    A = n(46653),
     h = n(734057),
     I = n(596344),
     p = n(217366),
@@ -41,7 +41,7 @@ function M(e) {
             }));
 }
 function U(e) {
-    if (e instanceof A.Ay) return e;
+    if (e instanceof f.Ay) return e;
     let t = I.A.getMessage(e.channel_id, e.id);
     return null != t ? t : (0, c.rh)(e);
 }
@@ -80,7 +80,7 @@ function G(e) {
         (b.guildFilter === E.KE7.THIS_SERVER && i.getGuildId() !== g.A.getGuildId())
     )
         return null;
-    let r = f.default.getId();
+    let r = A.default.getId();
     if (
         m.A.isBlockedOrIgnoredForMessage(e) ||
         ((t = e), !E.MRS.SELF_MENTIONABLE_SYSTEM.has(t.type) && t.author?.id === r)
@@ -155,7 +155,7 @@ function H(e) {
 class j extends a.Ay.Store {
     static displayName = "RecentMentionsStore";
     initialize() {
-        this.waitFor(f.default, h.A, I.A, p.Ay, m.A, g.A, T.Ay, S.default);
+        this.waitFor(A.default, h.A, I.A, p.Ay, m.A, g.A, T.Ay, S.default);
     }
     get hasLoadedEver() {
         return D;

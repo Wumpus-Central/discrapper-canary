@@ -37,5 +37,5 @@ class E extends s.A {
             : t && a.A.logout("login_required_account_manager", u.BVt.LOGIN);
     }
 }
-let A = new E();
-n.d(t, {}, { A: A });
+let f = new E();
+n.d(t, {}, { A: f });

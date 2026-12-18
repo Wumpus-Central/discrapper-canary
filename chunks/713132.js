@@ -10,7 +10,7 @@ var i = n(665260),
     u = n(432005),
     _ = n(652215);
 let E = {};
-function A(e, t) {
+function f(e, t) {
     let n = s.A.getChannel(e)?.getGuildId();
     if (null == n) return null;
     let i = E[n];
@@ -18,15 +18,15 @@ function A(e, t) {
     let r = i.messages[t];
     return null == r ? null : { guildId: n, message: r };
 }
-function f(e, t) {
+function A(e, t) {
     let n = E[e];
     null != n && (E = { ...E, [e]: { ...n, ...t(n) } });
 }
 function h(e, t) {
-    f(e, (e) => ({ ids: [t.id, ...e.ids], messages: { ...e.messages, [t.id]: t } }));
+    A(e, (e) => ({ ids: [t.id, ...e.ids], messages: { ...e.messages, [t.id]: t } }));
 }
 function I(e, t) {
-    f(e, (e) => ({ messages: { ...e.messages, [t.id]: t } }));
+    A(e, (e) => ({ messages: { ...e.messages, [t.id]: t } }));
 }
 function p(e) {
     let { channel: t } = e,
@@ -38,7 +38,7 @@ function p(e) {
         a = { ...i.messages };
     for (let e of i.ids) i.messages[e]?.channel_id === t.id ? delete a[e] : r.push(e);
     if (r.length === i.ids.length) return !1;
-    f(n, () => ({ ids: r, messages: a }));
+    A(n, () => ({ ids: r, messages: a }));
 }
 function m() {
     let e = {},
@@ -100,7 +100,7 @@ let T = new g(a.h, {
     LOAD_OFFICIAL_MESSAGES_SUCCESS: function (e) {
         let { guildId: t, messages: n, hasMore: i, before: r } = e;
         if (null == E[t]) return !1;
-        f(t, (e) => {
+        A(t, (e) => {
             let t = null != r ? [...e.ids] : [],
                 a = null != r ? { ...e.messages } : {};
             for (let e of n) {
@@ -113,7 +113,7 @@ let T = new g(a.h, {
     LOAD_OFFICIAL_MESSAGES_FAILURE: function (e) {
         let { guildId: t, before: n } = e;
         if (null == E[t]) return !1;
-        null != n ? f(t, () => ({ loading: !1 })) : f(t, () => ({ loading: !1, error: !0 }));
+        null != n ? A(t, () => ({ loading: !1 })) : A(t, () => ({ loading: !1, error: !0 }));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
@@ -144,7 +144,7 @@ let T = new g(a.h, {
         if (o && null == l) return void h(r, (0, u.rh)(t));
         if (!o && null != l) {
             let e = t.id;
-            f(r, (t) => {
+            A(r, (t) => {
                 let n = { ...t.messages };
                 return (delete n[e], { ids: t.ids.filter((t) => t !== e), messages: n });
             });
@@ -156,7 +156,7 @@ let T = new g(a.h, {
         let { channelId: t, messageId: n, userId: i, emoji: r, optimistic: a, reactionType: s, colors: l } = e,
             o = c.default.getCurrentUser()?.id === i;
         if (a && !o) return !1;
-        let d = A(t, n);
+        let d = f(t, n);
         if (null == d) return !1;
         let u = d.message.addReaction(r, o, { colors: l, reactionType: s });
         I(d.guildId, u);
@@ -165,21 +165,21 @@ let T = new g(a.h, {
         let { channelId: t, messageId: n, userId: i, emoji: r, optimistic: a, reactionType: s } = e,
             l = c.default.getCurrentUser()?.id === i;
         if (a && !l) return !1;
-        let o = A(t, n);
+        let o = f(t, n);
         if (null == o) return !1;
         let d = o.message.removeReaction(r, l, s);
         I(o.guildId, d);
     },
     MESSAGE_REACTION_REMOVE_ALL: function (e) {
         let { channelId: t, messageId: n } = e,
-            i = A(t, n);
+            i = f(t, n);
         if (null == i) return !1;
         let r = i.message.set("reactions", []);
         I(i.guildId, r);
     },
     MESSAGE_REACTION_REMOVE_EMOJI: function (e) {
         let { channelId: t, messageId: n, emoji: i } = e,
-            r = A(t, n);
+            r = f(t, n);
         if (null == r) return !1;
         let a = r.message.removeReactionsForEmoji(i);
         I(r.guildId, a);
@@ -187,7 +187,7 @@ let T = new g(a.h, {
     MESSAGE_DELETE: function (e) {
         let { id: t, guildId: n } = e;
         if (null == n || E[n]?.messages[t] == null) return !1;
-        f(n, (e) => {
+        A(n, (e) => {
             let n = { ...e.messages };
             return (delete n[t], { ids: e.ids.filter((e) => e !== t), messages: n });
         });
@@ -202,7 +202,7 @@ let T = new g(a.h, {
         if (a.length === i.ids.length) return !1;
         let s = { ...i.messages };
         for (let e of i.ids) r.has(e) && delete s[e];
-        f(n, () => ({ ids: a, messages: s }));
+        A(n, () => ({ ids: a, messages: s }));
     },
     RELATIONSHIP_ADD: m,
     RELATIONSHIP_REMOVE: m,

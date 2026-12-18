@@ -9,8 +9,8 @@ var i = n(508602),
     u = n(594061),
     _ = n(799704),
     E = n(734057),
-    A = n(596344),
-    f = n(309010),
+    f = n(596344),
+    A = n(309010),
     h = n(287809),
     I = n(424743),
     p = n(36149),
@@ -19,7 +19,7 @@ var i = n(508602),
 let T = new o.A("AgeVerificationManager");
 function S(e) {
     let { channelId: t, message: n } = e,
-        r = A.A.getMessage(t, n.id);
+        r = f.A.getMessage(t, n.id);
     if (r?.embeds?.[0]?.type !== i.A.AGE_VERIFICATION_SYSTEM_NOTIFICATION) return;
     let a = r?.embeds?.[0]?.fields?.find((e) => e.rawName === I.uN.CONTENT_TYPE);
     a?.rawValue === I.Wv.MANUAL_REVIEW_SUBMITTED && (0, m.xf)();
@@ -52,7 +52,7 @@ class C extends s.A {
                         let { channelId: t } = e;
                         return l.A.clear(t);
                     }));
-                let e = f.Ay.getChannelId();
+                let e = A.Ay.getChannelId();
                 if (null != e) {
                     let t;
                     (N(e),

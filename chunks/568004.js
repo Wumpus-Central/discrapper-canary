@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(587895),
     _ = n(253932),
     E = n(617617),
-    A = n(189081),
-    f = n(659096),
+    f = n(189081),
+    A = n(659096),
     h = n(775228),
     I = n(927813),
     p = n(674378),
@@ -31,7 +31,7 @@ function D(e) {
 }
 function v() {
     if (!(0, m.S)() || _.l_.getSetting()) return !1;
-    let e = A.A.entitledBranchIds,
+    let e = f.A.entitledBranchIds,
         t = [];
     for (let n of e) O.hasOwnProperty(n) || ((O[n] = null), t.push(n));
     if (0 === t.length) return !1;
@@ -41,7 +41,7 @@ function P(e, t) {
     if (null != T[t] && h.A.shouldBeInstalled(e, t)) {
         let n = T[t],
             i = n.manifestIds,
-            a = f.A.getState(e, t);
+            a = A.A.getState(e, t);
         null != a &&
             a.shouldPatch &&
             (a.buildId !== n.id || !r().isEqual(a.manifestIds, i)) &&
@@ -57,7 +57,7 @@ function M() {
 class U extends a.Ay.Store {
     static displayName = "ApplicationBuildStore";
     initialize() {
-        (this.syncWith([A.A], v), this.waitFor(u.A, f.A, h.A, A.A, E.A));
+        (this.syncWith([f.A], v), this.waitFor(u.A, A.A, h.A, f.A, E.A));
     }
     getTargetBuildId(e, t) {
         return null == T[t] ? null : T[t].id;
@@ -122,8 +122,8 @@ let w = new U(l.h, {
     APPLICATION_BRANCHES_FETCH_SUCCESS: function (e) {
         let { branches: t } = e,
             n = {};
-        for (let e in A.A.libraryApplications) {
-            let t = A.A.libraryApplications[e];
+        for (let e in f.A.libraryApplications) {
+            let t = f.A.libraryApplications[e];
             n[t.branchId] = t;
         }
         for (let e of t) {
@@ -146,8 +146,8 @@ let w = new U(l.h, {
         if (!(0, m.S)()) return !1;
         let n = new Set();
         for (let e of t) n.add(e.application_id);
-        for (let e in A.A.libraryApplications) {
-            let t = A.A.libraryApplications[e];
+        for (let e in f.A.libraryApplications) {
+            let t = f.A.libraryApplications[e];
             n.has(t.id) && (0, p.XZ)(t) && d.n(t.id, t.branchId);
         }
     },

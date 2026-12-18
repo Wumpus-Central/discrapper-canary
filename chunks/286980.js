@@ -9,8 +9,8 @@ var i = n(582128),
     u = n(495867),
     _ = n(179172),
     E = n(868162),
-    A = n(731854);
-let f = new Set(["DisplayPort"]);
+    f = n(731854);
+let A = new Set(["DisplayPort"]);
 function h(e) {
     var t;
     let n,
@@ -43,7 +43,7 @@ function I() {
     if (!0 === E.A.getState().neverShowModal || a().isEmpty(E.A.lastDeviceConnected)) return !1;
     let n = (0, E.x)(c.Ay.getInputDevices()[e]),
         i = (0, E.x)(c.Ay.getOutputDevices()[t]);
-    if (a().some(E.A.lastDeviceConnected, (e) => f.has(e.displayName) || e.displayName === n || e.displayName === i))
+    if (a().some(E.A.lastDeviceConnected, (e) => A.has(e.displayName) || e.displayName === n || e.displayName === i))
         return !1;
     let r = a().some(E.A.lastDeviceConnected, (e) => {
         let t = E.A.inputDevices[e.displayName],
@@ -51,8 +51,8 @@ function I() {
         return (null != t && d.A.isCertified(t)) || (null != n && d.A.isCertified(n));
     });
     return (
-        ((e !== A.dx || !E.A.lastInputSystemDevice.justChanged) &&
-            (t !== A.dx || !E.A.lastOutputSystemDevice.justChanged)) ||
+        ((e !== f.dx || !E.A.lastInputSystemDevice.justChanged) &&
+            (t !== f.dx || !E.A.lastOutputSystemDevice.justChanged)) ||
         !!r
     );
 }

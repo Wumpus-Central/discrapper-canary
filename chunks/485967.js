@@ -1,4 +1,4 @@
-n.d(t, { r: () => E, w: () => A });
+n.d(t, { r: () => E, w: () => f });
 var i = n(435558),
     r = n.n(i),
     a = n(620632),
@@ -44,7 +44,7 @@ async function E() {
         return (s.h.dispatch({ type: "APPLICATION_BRANCHES_FETCH_FAIL", branchIds: e }), []);
     }
 }
-async function A(e) {
+async function f(e) {
     try {
         let t = await a.Bo.get({ url: _.Rsh.OWNED_APPLICATION_BRANCHES(e), oldFormErrors: !0, rejectWithError: !0 }),
             n = Array.isArray(t.body) ? t.body.map(d.createFromServer) : [];

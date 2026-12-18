@@ -1,4 +1,4 @@
-(n.d(t, { A: () => eA }), n(321073));
+(n.d(t, { A: () => ef }), n(321073));
 var i = n(284009),
     r = n.n(i),
     a = n(435558),
@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(260498),
     _ = n(333807),
     E = n(626584),
-    A = n(91242),
-    f = n(643501),
+    f = n(91242),
+    A = n(643501),
     h = n(652896),
     I = n(209932),
     p = n(312006),
@@ -138,7 +138,7 @@ function ei() {
         ((e = []),
         null != (t = C.Ay.getChannelId()) && e.push(t),
         null == (n = C.Ay.getVoiceChannelId()) || e.includes(n) || e.push(n),
-        (i = f.default.getRemoteSessionId()),
+        (i = A.default.getRemoteSessionId()),
         (r = L.A.getVoiceStateForSession(g.default.getId(), i)),
         r?.channelId != null && e.push(r?.channelId),
         s().difference(w, e).forEach(en),
@@ -154,7 +154,7 @@ function ea() {
     return X((e) => e.updateEmbeddedActivities());
 }
 function es() {
-    let e = A.A.getMainFrame();
+    let e = f.A.getMainFrame();
     return (
         (!!w.some((e) =>
             z(e)
@@ -203,8 +203,8 @@ class eE extends l.Ay.PersistedStore {
             S.A,
             u.Ay,
             d.Ay,
-            A.A,
-            f.default,
+            f.A,
+            A.default,
             N.A,
             C.Ay,
             I.A,
@@ -215,7 +215,7 @@ class eE extends l.Ay.PersistedStore {
             L.A,
         ),
             this.syncWith([d.Ay], ea),
-            this.syncWith([f.default], ei),
+            this.syncWith([A.default], ei),
             e?.voiceParticipantsHidden !== void 0 && Object.assign(j, e?.voiceParticipantsHidden));
     }
     getState() {
@@ -311,7 +311,7 @@ class eE extends l.Ay.PersistedStore {
         return null != n && "isPoppedOut" in n && n.isPoppedOut;
     }
 }
-let eA = new eE(o.h, {
+let ef = new eE(o.h, {
     CONNECTION_OPEN: function () {
         for (let e of w) en(e);
         ei();

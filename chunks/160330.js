@@ -9,8 +9,8 @@ var i = n(115560),
     u = n(734057),
     _ = n(495867),
     E = n(994500),
-    A = n(894768),
-    f = n(287809),
+    f = n(894768),
+    A = n(287809),
     h = n(732752),
     I = n(121862),
     p = n(696016),
@@ -33,10 +33,10 @@ function g() {
         p = null == c && null != h;
     if (p) {
         let e = null != h ? u.A.getChannel(h) : null;
-        c = null != e ? (0, s.m1)(e, f.default, E.A) : "";
+        c = null != e ? (0, s.m1)(e, A.default, E.A) : "";
     }
     let g = (0, o.A)(a),
-        T = A.A.getUnfilteredActivities(!0).filter(function (e) {
+        T = f.A.getUnfilteredActivities(!0).filter(function (e) {
             return e.type === r.$.PLAYING && null != e.application_id && g.has(e.application_id);
         }),
         S =
@@ -70,15 +70,15 @@ n.d(
                 s = arguments.length > 4 ? arguments[4] : void 0,
                 { sourceName: l, sourceApplicationId: o, activity: d, isVoiceOnly: u } = g(),
                 E = _.A.getChannelId(),
-                A = _.A.getGuildId();
+                f = _.A.getGuildId();
             n = n.flatMap((e) => {
                 let t = (0, h.A)(e.signal);
                 return null != t ? [{ ...e, signal: t }] : [];
             });
-            let f = new Set([c.default.getId()]);
+            let A = new Set([c.default.getId()]);
             n.forEach((e) => {
                 let { signal: t } = e;
-                "userId" in t && null != t.userId && f.add(t.userId);
+                "userId" in t && null != t.userId && A.add(t.userId);
             });
             let I = u && t === p.nQ.CLIP ? p.nQ.VOICE_CLIP : t,
                 m = Date.now(),
@@ -92,11 +92,11 @@ n.d(
                 applicationName: l,
                 applicationId: o,
                 activity: d,
-                users: Array.from(f),
+                users: Array.from(A),
                 clipMethod: e,
                 isPosted: !1,
                 ...(r?.signal.type === p.Gy.MANUAL && r.signal.isConjureClip ? { isConjureClip: !0 } : {}),
-                guildId: A ?? void 0,
+                guildId: f ?? void 0,
                 channelId: E ?? void 0,
                 timeline: n,
                 decision: r,

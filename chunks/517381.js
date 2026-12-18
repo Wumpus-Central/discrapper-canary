@@ -71,8 +71,8 @@ class _ {
     }
 }
 let E = new Map(),
-    A = new Map(),
-    f = new Map();
+    f = new Map(),
+    A = new Map();
 function h(e) {
     return E.get(e) ?? new _();
 }
@@ -81,10 +81,10 @@ function I(e) {
     return (E.set(e, t), t);
 }
 function p(e, t) {
-    let n = A.get(e);
+    let n = f.get(e);
     if (null == n) return !1;
     let i = t(n);
-    return (A.set(e, i), !0);
+    return (f.set(e, i), !0);
 }
 function m(e) {
     let { type: t, messageId: n, userId: i, emoji: r, channelId: a } = e;
@@ -104,7 +104,7 @@ class g extends i.Ay.Store {
         this.waitFor(o.default, d.A, c.A);
     }
     getMessage(e) {
-        return A.get(e);
+        return f.get(e);
     }
     getTotalCount(e) {
         return h(e).totalResults;
@@ -157,9 +157,9 @@ let T = new g(r.h, {
                     return (0, s.rh)(t);
                 });
             t.handleSearchSuccess(e, n).forEach((e) => {
-                A.set(e.id, e);
-                let t = f.get(e.id) ?? 0;
-                f.set(e.id, t + 1);
+                f.set(e.id, e);
+                let t = A.get(e.id) ?? 0;
+                A.set(e.id, t + 1);
             });
         });
     },
@@ -177,21 +177,21 @@ let T = new g(r.h, {
         let t = E.get(e.id);
         if (null == t) return !1;
         (t.messageIds.forEach((e) => {
-            let t = f.get(e) ?? 0;
-            t <= 1 ? (A.delete(e), f.delete(e)) : f.set(e, t - 1);
+            let t = A.get(e) ?? 0;
+            t <= 1 ? (f.delete(e), A.delete(e)) : A.set(e, t - 1);
         }),
             E.delete(e.id));
     },
     SEARCH_MESSAGES_CLEAR_ALL: function (e) {
-        ((E = new Map()), (A = new Map()), (f = new Map()));
+        ((E = new Map()), (f = new Map()), (A = new Map()));
     },
     MESSAGE_UPDATE: function (e) {
         let t = e.message.id;
         if (null == t) return !1;
-        let n = A.get(t);
+        let n = f.get(t);
         if (null == n) return !1;
         let i = (0, s.IU)(n, e.message);
-        A.set(t, i);
+        f.set(t, i);
     },
     MESSAGE_REACTION_ADD: m,
     MESSAGE_REACTION_ADD_MANY: function (e) {
@@ -209,7 +209,7 @@ let T = new g(r.h, {
         return p(t, (e) => e.removeReactionsForEmoji(n));
     },
     CONNECTION_OPEN: function () {
-        ((E = new Map()), (A = new Map()), (f = new Map()));
+        ((E = new Map()), (f = new Map()), (A = new Map()));
     },
 });
 n.d(t, {}, { A: T });

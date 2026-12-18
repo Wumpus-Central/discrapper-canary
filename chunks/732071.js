@@ -20,7 +20,7 @@ function E(e) {
         ? `${e.messageId}-${e.inviteCode}-${e.type}`
         : `${e.messageId}-${e.type}`;
 }
-class A extends l.A {
+class f extends l.A {
     currentlyVisibleMessageTimers = {};
     viewsInCurrentChannel = new Set();
     recentViewTimes = new (a())({ max: 500, maxAge: 6e4 });
@@ -137,5 +137,5 @@ class A extends l.A {
             null == this.batchTimerId && (this.batchTimerId = setTimeout(() => this.drainBuffer(), 2e3)));
     }
 }
-let f = new A();
-n.d(t, {}, { A: f, K: _ });
+let A = new f();
+n.d(t, {}, { A: A, K: _ });

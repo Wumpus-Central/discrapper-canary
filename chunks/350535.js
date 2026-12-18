@@ -11,9 +11,9 @@ var i = n(695497),
 let _ = __OVERLAY__ ? u.Nu : (0, d.j9)() ? u.C8 : (0, d.cX)() ? u.V8 : (0, d.uF)() ? u.Nu : {},
     E = s().invert(u.C8);
 ((E["223"] = "`"), Object.freeze(E));
-let A = Object.freeze(s().invert(u.V8)),
-    f = s().invert(u.Nu);
-((f["223"] = "`"), Object.freeze(f));
+let f = Object.freeze(s().invert(u.V8)),
+    A = s().invert(u.Nu);
+((A["223"] = "`"), Object.freeze(A));
 let h = s().invert(_ ?? {});
 function I(e) {
     return "+" === e ? "plus" : e;
@@ -46,10 +46,10 @@ function g(e) {
                     t = E["" + n];
                     break;
                 case u.g$.MACOS:
-                    t = A["" + n];
+                    t = f["" + n];
                     break;
                 case u.g$.WINDOWS:
-                    t = f["" + n];
+                    t = A["" + n];
                     break;
                 case u.g$.BROWSER: {
                     let e = r()(n);

@@ -10,8 +10,8 @@ var i = n(136722),
     u = n(47537),
     _ = n(244284),
     E = n(948325),
-    A = n(392737),
-    f = n(486020),
+    f = n(392737),
+    A = n(486020),
     h = n(474090),
     I = n(661191),
     p = n(652215),
@@ -89,7 +89,7 @@ class g extends s.A {
             (this.collectibles = e.collectibles),
             (this.displayNameStyles = e.displayNameStyles ?? (0, c.mT)(e.display_name_styles)),
             (this.typingIndicatorStyle = e.typingIndicatorStyle ?? (0, d.cE)(e.typing_indicator_style)),
-            (this.premiumState = e.premiumState ?? (0, A.f)(e.premium_state)),
+            (this.premiumState = e.premiumState ?? (0, f.f)(e.premium_state)),
             (this.perks = e.perks?.activePerksBitmask != null ? e.perks : (0, E.c$)(e.perks)),
             (this.restrictedSchedule = (0, _.QU)(e.restricted_schedule ?? e.restrictedSchedule)),
             (this.appTransactionIds = e.appTransactionIds ?? e.app_transaction_ids ?? null),
@@ -142,10 +142,10 @@ class g extends s.A {
     }
     getAvatarURL(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-            i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : f.QB,
+            i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : A.QB,
             r = null != e ? this.guildMemberAvatars[e] : void 0;
         return null != r && null != e
-            ? f.Ay.getGuildMemberAvatarURLSimple({
+            ? A.Ay.getGuildMemberAvatarURLSimple({
                   guildId: e,
                   avatar: r,
                   userId: this.id,
@@ -153,7 +153,7 @@ class g extends s.A {
                   size: t,
                   canWebP: i,
               })
-            : f.Ay.getUserAvatarURL(this, n, t, null, i);
+            : A.Ay.getUserAvatarURL(this, n, t, null, i);
     }
     addGuildAvatarHash(e, t) {
         if (this.guildMemberAvatars[e] === t) return this;
@@ -171,9 +171,9 @@ class g extends s.A {
         if (null != e) {
             let i = this.guildMemberAvatars[e];
             if (null != i)
-                return f.Ay.getAnimatableSourceWithFallback(t, (t) =>
-                    f.Ay.makeSource(
-                        f.Ay.getGuildMemberAvatarURLSimple({
+                return A.Ay.getAnimatableSourceWithFallback(t, (t) =>
+                    A.Ay.makeSource(
+                        A.Ay.getGuildMemberAvatarURLSimple({
                             guildId: e,
                             avatar: i,
                             userId: this.id,
@@ -183,7 +183,7 @@ class g extends s.A {
                     ),
                 );
         }
-        return f.Ay.getAnimatableSourceWithFallback(t, (e) => f.Ay.getUserAvatarSource(this, e, n));
+        return A.Ay.getAnimatableSourceWithFallback(t, (e) => A.Ay.getUserAvatarSource(this, e, n));
     }
     isClaimed() {
         return null != this.email || null != this.phone;

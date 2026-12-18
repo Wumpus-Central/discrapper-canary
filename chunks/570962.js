@@ -19,8 +19,8 @@ n.d(
                 obscured: t,
                 children: n,
                 className: r,
-                contentClassName: A,
-                heading: f,
+                contentClassName: f,
+                heading: A,
                 description: h,
                 onClose: I,
             } = e;
@@ -31,7 +31,7 @@ n.d(
                           className: a()(E.kL, r),
                           children: [
                               (0, i.jsx)("div", {
-                                  className: a()(E.Qs, A),
+                                  className: a()(E.Qs, f),
                                   inert: !0,
                                   "aria-hidden": "true",
                                   children: n,
@@ -56,7 +56,7 @@ n.d(
                                           tag: "div",
                                           variant: "heading-sm/semibold",
                                           color: "text-strong",
-                                          children: f ?? _.intl.string(_.t.xC8Saf),
+                                          children: A ?? _.intl.string(_.t.xC8Saf),
                                       }),
                                       (0, i.jsx)(c.E, {
                                           variant: "body-sm/normal",

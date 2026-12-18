@@ -9,8 +9,8 @@ var i = n(149468),
     u = n(24898),
     _ = n(217366),
     E = n(994500),
-    A = n(86596),
-    f = n(287809),
+    f = n(86596),
+    A = n(287809),
     h = n(927813),
     I = n(652215);
 n.d(
@@ -37,7 +37,7 @@ n.d(
         E4: function (e, t) {
             if (null == e) return;
             let { userId: n, guildId: i } = e,
-                l = f.default.getUser(n),
+                l = A.default.getUser(n),
                 o = r.A.getUserAffinity(n),
                 c = null != i ? d.Ay.getMember(i, n) : null;
             return {
@@ -67,7 +67,7 @@ n.d(
             };
         },
         Gb: function (e) {
-            let t = A.A.getRTCConnection(e);
+            let t = f.A.getRTCConnection(e);
             if (null == t) return;
             let { duration: n, avg_resolution: i } = t.getVideoStats() ?? {};
             return {
@@ -83,7 +83,7 @@ n.d(
             let t = l.A.getChannel(e);
             if (null == t) return;
             let n = c.A.getGuild(t.guild_id),
-                i = null == n && t.isDM() && f.default.getUser(t.recipients[0])?.bot === !0,
+                i = null == n && t.isDM() && A.default.getUser(t.recipients[0])?.bot === !0,
                 r = t.isPrivate() ? t.recipients.length : 0,
                 a = n?.features.has(I.GuildFeatures.VIP_REGIONS),
                 s = o.A.getMemberCount(t.guild_id),

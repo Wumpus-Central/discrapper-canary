@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(430993),
     _ = n(364840),
     E = n(696208),
-    A = n(726249),
-    f = n(540999),
+    f = n(726249),
+    A = n(540999),
     h = n(652215),
     I = n(146587),
     p = n(467793);
@@ -20,8 +20,8 @@ n.d(
     {
         $: function (e) {
             let { children: t, removeChildWrapper: n, wrapperClassName: r } = e;
-            (0, A.HU)({ location: I.intl.string(I.t["3S2494"]) });
-            let a = (0, l.bG)([f.A], () => f.A.isDeveloper) ? "92px" : void 0;
+            (0, f.HU)({ location: I.intl.string(I.t["3S2494"]) });
+            let a = (0, l.bG)([A.A], () => A.A.isDeveloper) ? "92px" : void 0;
             return (0, i.jsx)(o.N, {
                 theme: h.NJ8.DARK,
                 children: (e) =>

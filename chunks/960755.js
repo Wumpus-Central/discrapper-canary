@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(863005),
     _ = n(152007),
     E = n(617617),
-    A = n(46653),
-    f = n(924985),
+    f = n(46653),
+    A = n(924985),
     h = n(734057),
     I = n(945886),
     p = n(576705),
@@ -92,7 +92,7 @@ function B(e) {
 class V extends a.Ay.Store {
     static displayName = "ChannelListStore";
     initialize() {
-        this.waitFor(u.A, A.default, f.A, h.A, I.A, l.Ay, d.A, c.Ay, _.A, p.A, m.Ay, g.Ay, T.Ay, E.A);
+        this.waitFor(u.A, f.default, A.A, h.A, I.A, l.Ay, d.A, c.Ay, _.A, p.A, m.Ay, g.Ay, T.Ay, E.A);
     }
     getGuild(e, t) {
         let n = L.getGuild(e, t?.guildActionRows ?? [], t?.channelNoticeRows ?? []);
@@ -195,7 +195,7 @@ let H = new V(s.h, {
     GUILD_DELETE: D,
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
-        return A.default.getId() === n.id && L.clearGuildId(t);
+        return f.default.getId() === n.id && L.clearGuildId(t);
     },
     GUILD_MUTE_EXPIRED: P,
     GUILD_ROLE_CREATE: P,

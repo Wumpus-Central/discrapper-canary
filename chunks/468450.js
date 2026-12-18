@@ -11,8 +11,8 @@ var r = n(317097),
     u = n(453771),
     _ = n(515718),
     E = n(427262),
-    A = n(469054),
-    f = n(601298),
+    f = n(469054),
+    A = n(601298),
     h = n(73153),
     I = n(478644),
     p = n(339984),
@@ -62,7 +62,7 @@ function g(e) {
                     onComplete: async (e) => {
                         var n, i;
                         let { assetOrigin: a, imageUri: o, staticImageUri: E, file: T, originalAsset: S } = e;
-                        if (a !== A.E.ARCHIVED_ASSET) {
+                        if (a !== f.E.ARCHIVED_ASSET) {
                             let e = (0, _.EW)(o);
                             if (e > I.j) {
                                 return void ((i = e),
@@ -83,7 +83,7 @@ function g(e) {
                             ...(t === p.HL.AVATAR
                                 ? {
                                       uploadType: t,
-                                      pendingImage: (0, f.X)({
+                                      pendingImage: (0, A.X)({
                                           ...y,
                                           assetOrigin: a,
                                           description: (0, d.Rh)({ filename: R, assetOrigin: a }),
@@ -92,9 +92,9 @@ function g(e) {
                                   }
                                 : {
                                       uploadType: t,
-                                      pendingImage: (0, f.X)({
+                                      pendingImage: (0, A.X)({
                                           ...y,
-                                          assetOrigin: A.E.NEW_ASSET,
+                                          assetOrigin: f.E.NEW_ASSET,
                                           description: "" !== R ? R : m.intl.string(m.t.yiRnNO),
                                           originalAsset: void 0,
                                       }),

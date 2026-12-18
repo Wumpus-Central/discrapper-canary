@@ -9,8 +9,8 @@ var r = n(189613),
     u = n(855986),
     _ = n(73153),
     E = n(671759);
-let A = {},
-    f = {},
+let f = {},
+    A = {},
     h = {},
     I = {},
     p = !1,
@@ -35,10 +35,10 @@ class C extends u.Ay.Store {
             targetApplicationId: i,
         } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
         return t === c.y.STREAM && null != n
-            ? f[e]?.[n]
+            ? A[e]?.[n]
             : t === c.y.EMBEDDED_APPLICATION && null != i
               ? h[e]?.[i]
-              : A[e];
+              : f[e];
     }
     getFriendInvite() {
         return i;
@@ -55,11 +55,11 @@ class C extends u.Ay.Store {
 }
 let O = new C(_.h, {
     CONNECTION_OPEN: function () {
-        ((A = {}), (f = {}), (h = {}), (I = {}), (i = null), (m = !1), (g = !1), (p = !1));
+        ((f = {}), (A = {}), (h = {}), (I = {}), (i = null), (m = !1), (g = !1), (p = !1));
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        (delete A[t.id], delete f[t.id], delete h[t.id]);
+        (delete f[t.id], delete A[t.id], delete h[t.id]);
     },
     FRIEND_INVITE_CREATE_SUCCESS: function (e) {
         ((I[e.invite.code] = E.A.createFromServer(e.invite)),
@@ -81,18 +81,18 @@ let O = new C(_.h, {
         let { channelId: t, invite: n } = e,
             i = E.A.createFromServer(n);
         i.targetType === c.y.STREAM && null != i.targetUser
-            ? (null == f[t] && (f[t] = {}), (f[t][String(i.targetUser.id)] = i))
+            ? (null == A[t] && (A[t] = {}), (A[t][String(i.targetUser.id)] = i))
             : i.targetType === c.y.EMBEDDED_APPLICATION && null != i.targetApplication
               ? (null == h[t] && (h[t] = {}), (h[t][i.targetApplication.id] = i))
-              : (A[t] = i);
+              : (f[t] = i);
     },
     INSTANT_INVITE_CREATE_FAILURE: function (e) {
         let { channelId: t } = e;
-        A[t] = null;
+        f[t] = null;
     },
     INSTANT_INVITE_REVOKE_SUCCESS: function (e) {
         let { channelId: t } = e;
-        A[t] = null;
+        f[t] = null;
     },
     FRIEND_INVITE_REVOKE_REQUEST: function () {
         m = !0;
@@ -112,7 +112,7 @@ let O = new C(_.h, {
             (p = !1));
     },
     INSTANT_INVITE_CLEAR: function (e) {
-        delete A[e.channelId];
+        delete f[e.channelId];
     },
     INSTANT_INVITE_RECEIVED_INSTALLATION_ID_SET: function (e) {
         (T = new Map(T)).set(S(e.inviteCode), e.receivedInstallationId);

@@ -25,7 +25,7 @@ var i,
         (l.CARET = "Caret"),
         (l.OTHER_BUTTON = "Other Button"),
         l),
-    A = (((o = {})[(o.VIDEO = 0)] = "VIDEO"), (o[(o.CAMERA_PREVIEW = 1)] = "CAMERA_PREVIEW"), o);
+    f = (((o = {})[(o.VIDEO = 0)] = "VIDEO"), (o[(o.CAMERA_PREVIEW = 1)] = "CAMERA_PREVIEW"), o);
 n.d(
     t,
     {},
@@ -38,7 +38,7 @@ n.d(
         PJ: function (e) {
             return e?.type === 3;
         },
-        R8: A,
+        R8: f,
         Xw: function (e) {
             return e?.type === 2;
         },

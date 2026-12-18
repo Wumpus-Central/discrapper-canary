@@ -25,15 +25,15 @@ var c = n(963736),
     u = n(834730),
     _ = n(734057),
     E = n(576705),
-    A = n(450149),
-    f = n(652215),
+    f = n(450149),
+    A = n(652215),
     h = n(146587),
     I = n(142893);
 function p(e) {
     let { stream: t, className: n, imageClassName: r, variant: l = "inset", noText: o = !1, noImage: p = !1 } = e,
         m = (0, s.bG)([_.A], () => _.A.getBasicChannel(t.channelId)),
-        g = (0, s.bG)([E.A], () => null != m && E.A.canBasicChannel(f.hVb.CONNECT, m)),
-        { previewUrl: T } = (0, A.A)(t.guildId, t.channelId, t.ownerId);
+        g = (0, s.bG)([E.A], () => null != m && E.A.canBasicChannel(A.hVb.CONNECT, m)),
+        { previewUrl: T } = (0, f.A)(t.guildId, t.channelId, t.ownerId);
     return null != T
         ? (0, i.jsx)("div", {
               className: n,

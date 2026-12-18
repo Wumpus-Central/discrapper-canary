@@ -13,13 +13,13 @@ function _(e) {
 function E(e) {
     e in c && delete c[e];
 }
-function A(e) {
+function f(e) {
     (null != e.threads &&
         e.threads.length > 0 &&
-        ((c[e.id] = {}), e.threads.filter((e) => l.A_.has(e.type)).forEach((t) => f(e.id, t))),
+        ((c[e.id] = {}), e.threads.filter((e) => l.A_.has(e.type)).forEach((t) => A(e.id, t))),
         e.hasThreadsSubscription && u.add(e.id));
 }
-function f(e, t) {
+function A(e, t) {
     let n = c[e],
         i = t.parent_id;
     (i in n || (n[i] = {}), (c[e][i][t.id] = _(t)));
@@ -70,7 +70,7 @@ let g = new m(s.h, {
         ((c = {}),
             u.clear(),
             e.guilds.forEach((e) => {
-                A(e);
+                f(e);
             }));
     },
     OVERLAY_INITIALIZE: function (e) {
@@ -80,12 +80,12 @@ let g = new m(s.h, {
                 .filter((e) => l.Le.has(e.type))
                 .groupBy("guild_id")
                 .forEach((e, t) => {
-                    ((c[t] = {}), e.forEach((e) => f(t, e)));
+                    ((c[t] = {}), e.forEach((e) => A(t, e)));
                 }));
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        (E(t.id), A(t));
+        (E(t.id), f(t));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
@@ -96,7 +96,7 @@ let g = new m(s.h, {
     THREAD_LIST_SYNC: function (e) {
         let { guildId: t, threads: n, channelIds: i } = e;
         for (let e in (null == i && u.add(t), (c[t] = { ...c[t] }), c[t])) c[t][e] = { ...c[t][e] };
-        n.forEach((e) => f(t, e));
+        n.forEach((e) => A(t, e));
     },
     THREAD_DELETE: function (e) {
         let { channel: t } = e;

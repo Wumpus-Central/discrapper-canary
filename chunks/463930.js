@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(775602),
     _ = n(36075),
     E = n(545442),
-    A = n(400590);
-function f(e) {
+    f = n(400590);
+function A(e) {
     let {
             roleStyle: t,
             name: n,
@@ -18,7 +18,7 @@ function f(e) {
             roleName: o,
             colorStrings: d,
             dotAlignment: u = "left",
-            className: f,
+            className: A,
             nameTextClassName: h,
             animateRoleGradient: I,
             variant: p,
@@ -42,26 +42,26 @@ function f(e) {
             gradientGlowClassname: v,
         } = (0, _.v5)({ colorStrings: d, roleStyle: "username", animateGradient: I || S || T?.animate }),
         P = (0, _.CR)(n),
-        M = { className: s()(A.UU, h, m, { [A.Xh]: R, [D]: L }), children: P },
-        U = { className: s()(A.lD, v, m), children: n },
+        M = { className: s()(f.UU, h, m, { [f.Xh]: R, [D]: L }), children: P },
+        U = { className: s()(f.lD, v, m), children: n },
         w =
             "dot" === t
                 ? (0, i.jsx)(E.W, {
                       color: a,
                       colors: y ? d : null,
                       name: o,
-                      className: "left" === u ? A.Hf : A.WN,
+                      className: "left" === u ? f.Hf : f.WN,
                       hoverOverride: I || S || T?.animate,
                   })
                 : null;
     return (0, i.jsxs)("span", {
-        className: s()(f, A.kL, { [A.mO]: g }),
+        className: s()(A, f.kL, { [f.mO]: g }),
         onMouseEnter: C,
         onMouseLeave: O,
         children: [
             "left" === u && w,
             (0, i.jsxs)("span", {
-                className: s()(A.VW, { [A.mO]: g }),
+                className: s()(f.VW, { [f.mO]: g }),
                 style: { color: R && !y && null != a ? a : void 0, ...(L ? b : {}) },
                 children: [
                     null != p
@@ -98,11 +98,11 @@ n.d(
                     animateRoleGradient: c,
                     displayInline: _,
                     ref: E,
-                    ...A
+                    ...f
                 } = e,
                 h = (0, d.bG)([u.Ay], () => u.Ay.roleStyle),
                 I = "username" === h,
-                p = (0, i.jsx)(f, {
+                p = (0, i.jsx)(A, {
                     roleStyle: h,
                     name: t,
                     colorString: n,
@@ -114,11 +114,11 @@ n.d(
                     displayInline: _,
                 }),
                 m = I && null != n ? { color: n } : void 0;
-            return (0, i.jsx)(o.Anchor, { ...A, children: p, style: m, ref: E });
+            return (0, i.jsx)(o.Anchor, { ...f, children: p, style: m, ref: E });
         },
         g: function (e) {
             let t = (0, d.bG)([u.Ay], () => u.Ay.roleStyle);
-            return (0, i.jsx)(f, { ...e, roleStyle: t });
+            return (0, i.jsx)(A, { ...e, roleStyle: t });
         },
     },
 );

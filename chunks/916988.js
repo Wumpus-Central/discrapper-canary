@@ -9,8 +9,8 @@ var r = n(506774),
     u = n(652215);
 let _ = "MessageInviteFailedLookups",
     E = new l.A("resolveMessageInvite"),
-    A = null,
-    f = new Map(),
+    f = null,
+    A = new Map(),
     h = new Map(),
     I = new Map(),
     p = new Set(),
@@ -18,12 +18,12 @@ let _ = "MessageInviteFailedLookups",
 function g() {
     if (null != i || 0 === m.size) return;
     let e = S();
-    if (100 - e.length - f.size <= 0 && e.length < 100) return;
+    if (100 - e.length - A.size <= 0 && e.length < 100) return;
     let t = e.length < 100 ? 0 : e[0] + 36e5;
     i = setTimeout(
         () => {
             if (((i = void 0), Date.now() < (0, c.z)())) return void g();
-            let e = 100 - S().length - f.size;
+            let e = 100 - S().length - A.size;
             for (let t of m) {
                 if (e <= 0) break;
                 (e--, m.delete(t), t());
@@ -39,17 +39,17 @@ function T(e) {
 function S() {
     let e = Date.now() - 36e5;
     for (let [t, n] of I) n <= e && I.delete(t);
-    if (null == A) {
+    if (null == f) {
         let t = r.w.get(_);
-        A = Array.isArray(t)
+        f = Array.isArray(t)
             ? t.filter((t) => "number" == typeof t && Number.isFinite(t) && t > e).sort((e, t) => e - t)
             : [];
-    } else if (A.length > 0 && A[0] <= e) {
+    } else if (f.length > 0 && f[0] <= e) {
         let t = 1;
-        for (; t < A.length && A[t] <= e;) t++;
-        A = A.slice(t);
+        for (; t < f.length && f[t] <= e;) t++;
+        f = f.slice(t);
     }
-    return A;
+    return f;
 }
 function N(e, t) {
     return new Promise((n) => {
@@ -72,18 +72,18 @@ function C(e) {
 function O() {
     if (0 === p.size) return;
     let e = S().length,
-        t = 100 - e - f.size,
+        t = 100 - e - A.size,
         n = Date.now() < (0, c.z)(),
         i = new Set();
     for (let r of p) {
         let a = (0, d.m0)(r.inviteKey);
         null != o.A.getInvite(r.inviteKey) || I.has(a) || e >= 100 || n
             ? r.finish()
-            : !(t > 0) || f.has(a) || i.has(a) || (t--, i.add(a), r.finish());
+            : !(t > 0) || A.has(a) || i.has(a) || (t--, i.add(a), r.finish());
     }
 }
 function R(e) {
-    let t = f.get((0, d.m0)(e));
+    let t = A.get((0, d.m0)(e));
     return t?.inviteKey === e && !t.controller.signal.aborted;
 }
 function y(e) {
@@ -98,14 +98,14 @@ function L(e) {
 }
 function b(e, t, n) {
     if (n?.aborted) return "blocked";
-    let i = f.get(e);
+    let i = A.get(e);
     if (!i?.controller.signal.aborted && null != o.A.getInvite(t)) return "cached";
     let r = S().length;
     return I.has(e) || r >= 100 || Date.now() < (0, c.z)()
         ? "blocked"
         : null != i
           ? N(t, n)
-          : r + f.size < 100
+          : r + A.size < 100
             ? "reserved"
             : N(t, n);
 }
@@ -133,7 +133,7 @@ n.d(
                 D = (function (e, t) {
                     let n = h.get(e) ?? new Set();
                     function i() {
-                        let t = f.get((0, d.m0)(e));
+                        let t = A.get((0, d.m0)(e));
                         t?.inviteKey !== e || t.controller.signal.aborted || null != C(e) || t.controller.abort();
                     }
                     return (
@@ -162,7 +162,7 @@ n.d(
                                 }
                                 if ("reserved" !== i) return "cached" === i;
                                 let l = { controller: new AbortController(), inviteKey: e };
-                                (f.set(n, l), y(e));
+                                (A.set(n, l), y(e));
                                 try {
                                     return await (0, s.qF)(
                                         async () => {
@@ -185,9 +185,9 @@ n.d(
                                                 let t, i;
                                                 ((t = S()),
                                                     (i = Date.now()),
-                                                    (A = [...t, i]),
-                                                    t.length > 0 && i < t[t.length - 1] && A.sort((e, t) => e - t),
-                                                    r.w.set(_, A));
+                                                    (f = [...t, i]),
+                                                    t.length > 0 && i < t[t.length - 1] && f.sort((e, t) => e - t),
+                                                    r.w.set(_, f));
                                                 let a = o.A.getInvite(e)?.state;
                                                 (404 === s || a === u.elq.BANNED) && I.set(n, Date.now());
                                             }
@@ -200,7 +200,7 @@ n.d(
                                     if (l.controller.signal.aborted) return !1;
                                     throw e;
                                 } finally {
-                                    (f.delete(n), y(e), O(), g());
+                                    (A.delete(n), y(e), O(), g());
                                 }
                             })(e, p.signal);
                         } catch {

@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(855986),
     _ = n(462887),
     E = n(862482),
-    A = n(403581),
-    f = n(834730),
+    f = n(403581),
+    A = n(834730),
     h = n(534514),
     I = n(736653),
     p = n(775602),
@@ -52,12 +52,12 @@ function w(e) {
             (0, i.jsxs)("div", {
                 className: M.wm,
                 children: [
-                    (0, i.jsx)(A.NitroWheelIcon, { size: "md", color: "currentColor", className: M.Xo }),
+                    (0, i.jsx)(f.NitroWheelIcon, { size: "md", color: "currentColor", className: M.Xo }),
                     c === D.pe.TIER_0 && (0, i.jsx)(S.A, { className: M.Vn }),
                     c === D.pe.TIER_2 && (0, i.jsx)(T.A, { className: M.Vn }),
                 ],
             }),
-            (0, i.jsx)(f.E, { variant: "body-md/medium", className: M.C, color: "none", children: n }),
+            (0, i.jsx)(A.E, { variant: "body-md/medium", className: M.C, color: "none", children: n }),
             (0, i.jsx)(b.HU, {
                 text:
                     null != a
@@ -65,7 +65,7 @@ function w(e) {
                         : P.intl.string(P.t.IBYG5U),
                 colorOptions: c === D.pe.TIER_0 ? b.at.PREMIUM_TIER_0_WHITE_FILL : b.at.PREMIUM_TIER_2_WHITE_FILL,
             }),
-            (0, i.jsx)(f.E, { variant: "body-sm/medium", className: M.dt, children: U(o) }),
+            (0, i.jsx)(A.E, { variant: "body-sm/medium", className: M.dt, children: U(o) }),
         ],
     });
 }
@@ -149,7 +149,7 @@ function k(e) {
                 analyticsLocationObject: n,
                 onClose: t,
             }),
-            (0, i.jsx)(f.E, { variant: "body-sm/medium", className: M.eg, children: U(r?.expiresAt?.toISOString()) }),
+            (0, i.jsx)(A.E, { variant: "body-sm/medium", className: M.eg, children: U(r?.expiresAt?.toISOString()) }),
         ],
     });
 }
@@ -159,7 +159,7 @@ function F(e) {
         className: M.hQ,
         children: [
             (0, i.jsx)(h.D, { variant: "heading-xl/semibold", children: t }),
-            null != n && (0, i.jsx)(f.E, { className: M._O, variant: "body-md/normal", children: n }),
+            null != n && (0, i.jsx)(A.E, { className: M._O, variant: "body-md/normal", children: n }),
             (0, i.jsx)(w, { trialOffer: a, discountOffer: s, children: r }),
         ],
     });
@@ -177,7 +177,7 @@ n.d(
                     type: d,
                     subscriptionTier: c,
                     analyticsLocationObject: E,
-                    trialOffer: A,
+                    trialOffer: f,
                     discountOffer: T,
                 } = e,
                 S = (0, u.bG)([p.Ay], () => p.Ay.useReducedMotion),
@@ -199,7 +199,7 @@ n.d(
                                         children: P.intl.string(P.t["1SsvhY"]),
                                     }),
                                     (0, i.jsx)(w, {
-                                        trialOffer: A,
+                                        trialOffer: f,
                                         discountOffer: T,
                                         children: P.intl.format(P.t.md4nP5, {
                                             planName: (0, N.Zw)(c),
@@ -215,7 +215,7 @@ n.d(
                                     section: v.JJy.EMOJI_PICKER_POPOUT,
                                     object: v.ZSU.BUTTON_CTA,
                                 },
-                                trialOffer: A,
+                                trialOffer: f,
                                 discountOffer: T,
                             }),
                         ],
@@ -264,8 +264,8 @@ n.d(
                             className: M.hQ,
                             children: [
                                 (0, i.jsx)(h.D, { variant: "heading-xl/semibold", color: "text-strong", children: t }),
-                                (0, i.jsx)(f.E, { variant: "body-md/normal", children: r }),
-                                (0, i.jsx)(w, { trialOffer: A, discountOffer: T, children: b }),
+                                (0, i.jsx)(A.E, { variant: "body-md/normal", children: r }),
+                                (0, i.jsx)(w, { trialOffer: f, discountOffer: T, children: b }),
                             ],
                         })
                     );
@@ -274,9 +274,9 @@ n.d(
                         className: M.hQ,
                         children: [
                             (0, i.jsx)(h.D, { variant: "heading-xl/semibold", color: "text-strong", children: t }),
-                            null != r && (0, i.jsx)(f.E, { variant: "body-md/normal", children: r }),
+                            null != r && (0, i.jsx)(A.E, { variant: "body-md/normal", children: r }),
                             (0, i.jsx)(w, {
-                                trialOffer: A,
+                                trialOffer: f,
                                 discountOffer: T,
                                 children: P.intl.format(P.t.poib9C, {
                                     planName: (0, N.Zw)(c),
@@ -288,7 +288,7 @@ n.d(
                                 subscriptionTier: c,
                                 analyticsLocationObject: E,
                                 onClose: l,
-                                trialOffer: A,
+                                trialOffer: f,
                                 discountOffer: T,
                             }),
                         ],
@@ -297,7 +297,7 @@ n.d(
                     return (
                         o()(null != a, "You must specify children for this upsell type"),
                         (0, i.jsx)(w, {
-                            trialOffer: A,
+                            trialOffer: f,
                             discountOffer: T,
                             children: P.intl.format(P.t["5KMAnK"], {
                                 onClick: () => {
@@ -310,7 +310,7 @@ n.d(
                     return (0, i.jsxs)("div", {
                         className: s()(M.iW, { [M.WP]: !S }),
                         children: [
-                            (0, i.jsx)(f.E, {
+                            (0, i.jsx)(A.E, {
                                 variant: "body-lg/semibold",
                                 color: "text-feedback-critical",
                                 children: r,
@@ -323,7 +323,7 @@ n.d(
                             }),
                             (0, i.jsx)("div", { className: M.yF }),
                             (0, i.jsx)(w, {
-                                trialOffer: A,
+                                trialOffer: f,
                                 discountOffer: T,
                                 className: M.ZH,
                                 subscriptionTier: c,
@@ -338,7 +338,7 @@ n.d(
                                 subscriptionTier: c,
                                 analyticsLocationObject: E,
                                 onClose: l,
-                                trialOffer: A,
+                                trialOffer: f,
                                 discountOffer: T,
                             }),
                         ],
@@ -357,18 +357,18 @@ n.d(
                 case D.e.APP_ICON_UPSELL:
                 case D.e.CLIENT_THEMES_UPSELL:
                 case D.e.TRY_IT_OUT_MODAL_UPSELL:
-                    return (0, i.jsx)(F, { trialOffer: A, discountOffer: T, headingText: t, context: r, children: a });
+                    return (0, i.jsx)(F, { trialOffer: f, discountOffer: T, headingText: t, context: r, children: a });
                 default:
                     return (
                         C.A.captureMessage(`Possible mishandling of a PremiumUpsellType: ${d}`),
-                        (0, i.jsx)(F, { headingText: t, context: r, children: a, trialOffer: A, discountOffer: T })
+                        (0, i.jsx)(F, { headingText: t, context: r, children: a, trialOffer: f, discountOffer: T })
                     );
             }
         },
         Vq: function (e) {
             let t = (0, y.V)()?.subscriptionTrial,
                 n = t?.skuId ?? D.pe.TIER_2;
-            return (0, i.jsx)(f.E, {
+            return (0, i.jsx)(A.E, {
                 variant: "body-xs/semibold",
                 className: s()(M.A6, e.className, { [M.kU]: n === D.pe.TIER_0, [M.y_]: n === D.pe.TIER_2 }),
                 color: "none",

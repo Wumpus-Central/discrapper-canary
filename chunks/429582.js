@@ -10,8 +10,8 @@ let l = new a.Vy("NativeFrameView"),
     u = null,
     _ = null,
     E = 0,
-    A = 0,
-    f = !1,
+    f = 0,
+    A = !1,
     h = !1,
     I = 0,
     p = !1,
@@ -179,7 +179,7 @@ function eE(e) {
         { borderLeftWidth: a, borderTopWidth: s } = getComputedStyle(e);
     return { left: t, top: n, right: i, bottom: r, borderLeft: e_(a), borderTop: e_(s) };
 }
-function eA(e, t, n) {
+function ef(e, t, n) {
     let i = n.left + n.borderLeft,
         r = n.top + n.borderTop,
         a = eu(t.x),
@@ -195,7 +195,7 @@ function eA(e, t, n) {
         e.style.setProperty("--native-frame-view-hole-bottom-right", `${t.corners.bottomRight}px`),
         e.style.setProperty("--native-frame-view-hole-bottom-left", `${t.corners.bottomLeft}px`));
 }
-function ef(e) {
+function eA(e) {
     let { x: t, y: n, width: i, height: r } = e,
         a = t + i - 1,
         s = n + r - 1;
@@ -257,7 +257,7 @@ function eS(e) {
                 if (null == g || null == t) return !0;
                 let n = g;
                 return ey(() => {
-                    for (let [i, r] of ef(n))
+                    for (let [i, r] of eA(n))
                         for (let n of document.elementsFromPoint(i, r)) {
                             if (n.contains(t) || ei.has(n) || er.has(n)) break;
                             if (e.contains(n) && (n.checkVisibility?.({ opacityProperty: !0 }) ?? !0) && eT(n))
@@ -327,7 +327,7 @@ function eL(e) {
     let { iframe: t, clip: n } = e;
     return ey(() => {
         let e = [];
-        for (let [i, r] of ef(n)) {
+        for (let [i, r] of eA(n)) {
             let n = document.elementsFromPoint(i, r),
                 a = n.findIndex((e) => e.contains(t));
             if (a < 0) {
@@ -379,7 +379,7 @@ function eD(e) {
         let e = t.closest(`[${z}]`);
         for (let e = t.parentElement; null != e; e = e.parentElement) o(e, i);
         for (let d of (ey(() => {
-            for (let [d, c] of ef(i)) {
+            for (let [d, c] of eA(i)) {
                 let u = document.elementsFromPoint(d, c),
                     _ = u.findIndex((e) => e.contains(t));
                 if (!(_ < 0)) {
@@ -480,16 +480,16 @@ function eD(e) {
     for (let e of d.keys()) (e.setAttribute($, ""), ea.has(e) || (h = !0), ea.add(e));
     let _ = new Map([...t, ...d]),
         E = new Map([..._.keys()].map((e) => [e, eE(e)]));
-    for (let [e, t] of _) eA(e, t, E.get(e));
-    let A = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
+    for (let [e, t] of _) ef(e, t, E.get(e));
+    let f = { left: 0, top: 0, right: window.innerWidth, bottom: window.innerHeight };
     for (let e of E.values())
-        A = {
-            left: Math.max(A.left, e.left),
-            top: Math.max(A.top, e.top),
-            right: Math.min(A.right, e.right),
-            bottom: Math.min(A.bottom, e.bottom),
+        f = {
+            left: Math.max(f.left, e.left),
+            top: Math.max(f.top, e.top),
+            right: Math.min(f.right, e.right),
+            bottom: Math.min(f.bottom, e.bottom),
         };
-    ((m = _.size > 0 && 1 === e.length ? A : null),
+    ((m = _.size > 0 && 1 === e.length ? f : null),
         (S = new WeakSet([...t.keys(), ...n, ...l])),
         (function (e, t) {
             if (null == U) return;
@@ -514,7 +514,7 @@ function eD(e) {
         (L = !0));
 }
 function ev(e) {
-    for (let [t, n] of ((g = e), [...ei.keys(), ...ea].map((e) => [e, eE(e)]))) eA(t, e, n);
+    for (let [t, n] of ((g = e), [...ei.keys(), ...ea].map((e) => [e, eE(e)]))) ef(t, e, n);
     (U?.mutations.takeRecords(), (p = !0));
 }
 let eP = null,
@@ -646,10 +646,10 @@ function e$() {
 function ez(e) {
     if (0 !== o.size) {
         if (null != eP) return void eY();
-        (e && (f = !0),
+        (e && (A = !0),
             (E = 0),
             null != _ && (clearTimeout(_), (_ = null)),
-            (A = 0),
+            (f = 0),
             (u ??= requestAnimationFrame(eJ)));
     }
 }
@@ -673,8 +673,8 @@ function eQ() {
             ((E = Math.min(E + 1, c.length - 1)), eq(), eW());
             return;
         }
-        ((f = !0),
-            (A = 9),
+        ((A = !0),
+            (f = 9),
             (E = eJ() ? 0 : Math.min(E + 1, c.length - 1)),
             null != _ && (clearTimeout(_), (_ = null), eq()));
     }
@@ -743,8 +743,8 @@ function eJ() {
         s !== r.lastLayout &&
             ((r.lastLayout = s), (n = !0), e.setLayout(i, a).catch((e) => l.warn(`frame view ${i} layout failed`, e)));
     }
-    let i = f;
-    ((f = !1), (h = !1));
+    let i = A;
+    ((A = !1), (h = !1));
     let r = n || k || i,
         a = 1 === t.length && eO(t[0].iframe);
     if (a) (r && ev(t[0].clip), (r = !1), (D = !0));
@@ -764,11 +764,11 @@ function eJ() {
                 e + i <= m.right + 0.5 &&
                 n + a <= m.bottom + 0.5 &&
                 (ev(t[0].clip), (r = !1));
-        } else e && (n || A < 10) && (r = !0);
+        } else e && (n || f < 10) && (r = !0);
     }
     if ((r && eD(t), 0 === o.size)) return n;
     let s = n || h;
-    if ((A = s ? 0 : A + 1) < 10 || C()) u = requestAnimationFrame(eJ);
+    if ((f = s ? 0 : f + 1) < 10 || C()) u = requestAnimationFrame(eJ);
     else {
         if (a) return (eq(), s);
         (p && eD(t),
@@ -1122,9 +1122,9 @@ n.d(
             })(u, t);
             (Object.defineProperty(e, "contentWindow", { configurable: !0, get: () => E }),
                 Object.defineProperty(e, "src", { configurable: !0, get: () => n.src }));
-            let A = e.parentElement,
+            let f = e.parentElement,
                 h =
-                    null != A
+                    null != f
                         ? (function (e, t, n) {
                               let i = new AbortController(),
                                   { signal: r } = i,
@@ -1136,7 +1136,7 @@ n.d(
                                   u = 0,
                                   _ = 0,
                                   E = [];
-                              function A(e) {
+                              function f(e) {
                                   return (
                                       _++,
                                       e.finally(() => {
@@ -1146,7 +1146,7 @@ n.d(
                                       })
                                   );
                               }
-                              function f(n) {
+                              function A(n) {
                                   if (d) {
                                       c = n;
                                       return;
@@ -1154,10 +1154,10 @@ n.d(
                                   function i() {
                                       d = !1;
                                       let e = c;
-                                      ((c = null), null == e || r.aborted || f(e));
+                                      ((c = null), null == e || r.aborted || A(e));
                                   }
                                   ((d = !0),
-                                      A(
+                                      f(
                                           e.sendInput(t, n).then(i, (e) => {
                                               (l.warn(`frame view ${t} input failed`, e), i());
                                           }),
@@ -1166,7 +1166,7 @@ n.d(
                               function h(n) {
                                   let i = null != c ? [c, n] : [n];
                                   for (let n of ((c = null), i))
-                                      A(e.sendInput(t, n).catch((e) => l.warn(`frame view ${t} input failed`, e)));
+                                      f(e.sendInput(t, n).catch((e) => l.warn(`frame view ${t} input failed`, e)));
                               }
                               function I(e, t, i) {
                                   n.addEventListener(
@@ -1222,12 +1222,12 @@ n.d(
                                   (e) => {
                                       (g = "mouse" === e.pointerType) &&
                                           !a &&
-                                          ((u = e.buttons), f(p("mouseMove", e)), eH(t, !0));
+                                          ((u = e.buttons), A(p("mouseMove", e)), eH(t, !0));
                                   },
                                   { signal: r },
                               ),
                               I("mousemove", (e) => {
-                                  g || ((u = e.buttons), f(p("mouseMove", e)), eH(t, !0));
+                                  g || ((u = e.buttons), A(p("mouseMove", e)), eH(t, !0));
                               }),
                               I("mouseenter", (e) => {
                                   (h(p("mouseEnter", e)), eH(t, !0));
@@ -1280,7 +1280,7 @@ n.d(
                                           0 !== _ || d || null != c ? new Promise((e) => E.push(e)) : Promise.resolve(),
                                   }
                               );
-                          })(u, t, A)
+                          })(u, t, f)
                         : null,
                 I = n.colorScheme,
                 p = {
@@ -1288,7 +1288,7 @@ n.d(
                     source: E,
                     shell: null,
                     onLoad: a,
-                    inputTarget: A,
+                    inputTarget: f,
                     lastLayout: null,
                     inputSuspended: !1,
                     input: h,
@@ -1335,7 +1335,7 @@ n.d(
                             (y = null),
                             (L = !1),
                             (m = null),
-                            (f = !1),
+                            (A = !1),
                             null != _ && (clearTimeout(_), (_ = null))),
                         eD([]),
                         F?.disconnect(),

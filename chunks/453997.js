@@ -23,7 +23,7 @@ n.d(
             let { channel: t, currentGuildId: n } = e,
                 i = (0, a.bG)([l.default], () => l.default.getCurrentUser()),
                 E = o.Ay.canUseSoundboardEverywhere(i),
-                [A, f, h, I] = (0, a.yK)([d.A], () => [
+                [f, A, h, I] = (0, a.yK)([d.A], () => [
                     d.A.isFetching(),
                     d.A.getSounds(),
                     d.A.getFavorites(),
@@ -63,12 +63,12 @@ n.d(
                                 return e.guildId !== t?.guild_id && "0" !== e.guildId && !n;
                             }
                             let E = (0, u.XP)(c(a), !1),
-                                A = c(o),
-                                f = [],
+                                f = c(o),
+                                A = [],
                                 h = [];
                             function I() {
                                 let e = n ? 6 : 5;
-                                return f.length >= e && (n || h.length > 0);
+                                return A.length >= e && (n || h.length > 0);
                             }
                             for (let e of E) {
                                 let t = {
@@ -76,24 +76,24 @@ n.d(
                                     type: "favorite",
                                     analyticsLocationSection: s.A.SOUNDBOARD_FAVORITES_SECTION,
                                 };
-                                if ((_(e) ? h.push(t) : f.push(t), I())) break;
+                                if ((_(e) ? h.push(t) : A.push(t), I())) break;
                             }
                             if (!I())
-                                for (let e of A) {
+                                for (let e of f) {
                                     let t = {
                                         ...e,
                                         type: "frequently_used",
                                         analyticsLocationSection: s.A.SOUNDBOARD_FREQUENTLY_USED_SECTION,
                                     };
-                                    if ((_(e) ? h.push(t) : f.push(t), I())) break;
+                                    if ((_(e) ? h.push(t) : A.push(t), I())) break;
                                 }
-                            return { unlockedFavoritesAndFrequentlyUsedSounds: f, lockedSounds: h };
+                            return { unlockedFavoritesAndFrequentlyUsedSounds: A, lockedSounds: h };
                         }, [d, i, a, o, t, n]);
                     return { unlockedFavoritesAndFrequentlyUsedSounds: _, lockedSounds: E };
                 })({
                     channel: t,
                     canUseCrossGuildSounds: E,
-                    allSounds: f,
+                    allSounds: A,
                     favoriteSoundsIds: h,
                     allFrequentlyUsedSoundIds: I,
                 });
@@ -145,9 +145,9 @@ n.d(
                         let d = o.slice(0, l);
                         return r ? [...d, e] : d;
                     }, [i, a, t, n]);
-                })({ allSounds: f, currentGuildId: n, unlockedFavoritesAndFrequentlyUsedSounds: p, lockedSounds: m }),
+                })({ allSounds: A, currentGuildId: n, unlockedFavoritesAndFrequentlyUsedSounds: p, lockedSounds: m }),
                 hasLockedSound: m.length > 0,
-                isFetching: A,
+                isFetching: f,
             };
         },
         p: E,

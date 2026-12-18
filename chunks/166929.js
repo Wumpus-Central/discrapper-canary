@@ -48,7 +48,7 @@ let c = [0, 5e5, 1e6, 15e5, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6],
         "qualitySizeMismatches",
         "screenshareFramesUnique",
     ],
-    A = new Set([
+    f = new Set([
         "passthroughCount",
         "cryptorSuccessCount",
         "cryptorFailureCount",
@@ -57,7 +57,7 @@ let c = [0, 5e5, 1e6, 15e5, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6],
         "cryptorMissingKeyCount",
         "cryptorInvalidNonceCount",
     ]),
-    f = ["bytes", "packets", "framesNetwork", "framesCodec"];
+    A = ["bytes", "packets", "framesNetwork", "framesCodec"];
 var h =
         (((i = {}).H264 = "H264"),
         (i.H265 = "H265"),
@@ -430,7 +430,7 @@ class R {
             }));
     }
     collectAggregationStats(e, t) {
-        let n = f.some((n) => {
+        let n = A.some((n) => {
             let i = e[n];
             return null != i && (t[n] ?? 0) > i;
         });
@@ -438,7 +438,7 @@ class R {
             let r = e[i];
             if (null === r) continue;
             let a = t[i] ?? 0;
-            (n && !A.has(i)) || (a > r && "packetsLost" !== i)
+            (n && !f.has(i)) || (a > r && "packetsLost" !== i)
                 ? (this.aggregatedProperties[i] += r)
                 : (this.aggregatedProperties[i] += r - a);
         }
@@ -475,8 +475,8 @@ class R {
                 majorResolution: o,
                 encoder: d,
                 decoder: E,
-                codecType: A,
-                localWant: f,
+                codecType: f,
+                localWant: A,
             } = t,
             { timestamp: h } = n,
             I = (a - h) / 1e3;
@@ -487,10 +487,10 @@ class R {
             (this.majorResolutionTotal += o * I),
             (this.cryptorMaxAttempts = Math.max(this.cryptorMaxAttempts, t.cryptorMaxAttempts)),
             null != d &&
-                null != A &&
+                null != f &&
                 "encoderBuckets" in this &&
                 ((this.encoderBuckets[d] += I),
-                (this.codecBuckets[A] += I),
+                (this.codecBuckets[f] += I),
                 null != t.codecType && "UNKNOWN" !== t.codecType && (this.encoderCodec = t.codecType),
                 null != e.vmafScore &&
                     e.vmafScore >= 0 &&
@@ -508,10 +508,10 @@ class R {
                     e.consecutiveStaticColorFrames,
                 ))),
             null != E &&
-                null != A &&
+                null != f &&
                 "decoderBuckets" in this &&
                 ((this.decoderBuckets[E] += I),
-                (this.codecBuckets[A] += I),
+                (this.codecBuckets[f] += I),
                 null != t.codecType && "UNKNOWN" !== t.codecType && (this.decoderCodec = t.codecType)),
             this.statsWindow.length < 6)
         )
@@ -532,7 +532,7 @@ class R {
             this.resolutionHistogram.addSample(s),
             this.bitrateHistogram.addSample(S),
             this.fpsHistogram.addSample(N),
-            this.localWantHistogram.addSample(f),
+            this.localWantHistogram.addSample(A),
             this.statsWindow.shift());
     }
     addSystemResources() {

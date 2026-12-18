@@ -20,7 +20,7 @@ n.d(
                     containerClassName: _,
                     ...E
                 } = e,
-                A = d?.hasError;
+                f = d?.hasError;
             return (0, i.jsx)(t ?? "div", {
                 ref: u,
                 className: a()(s.kL, _),
@@ -28,7 +28,7 @@ n.d(
                 ...E,
                 children: (0, i.jsx)("div", {
                     className: a()(s.iE, c),
-                    "data-error": A,
+                    "data-error": f,
                     "data-read-only": n,
                     "data-disabled": r,
                     children: o,

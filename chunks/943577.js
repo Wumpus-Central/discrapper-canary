@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(765379),
     _ = n(90644),
     E = n(61330),
-    A = n(960076),
-    f = n(323073),
+    f = n(960076),
+    A = n(323073),
     h = n(627363),
     I = n(587895),
     p = n(626584),
@@ -78,7 +78,7 @@ function ee(e) {
         if (null != t) return t;
         Z(e.application_id);
     }
-    return (0, A.A)(e) && null != e.url ? J(e.url) : (0, E.A)(e) ? Q(e.name) : null;
+    return (0, f.A)(e) && null != e.url ? J(e.url) : (0, E.A)(e) ? Q(e.name) : null;
 }
 function et(e) {
     let t = x.A.getVoiceStateForUser(e);
@@ -96,7 +96,7 @@ function ei(e, t, n) {
         l = S.A.getUserAffinitiesMap(),
         _ = (0, C.L)(t, l, "NowPlayingViewStore - partiedMembers"),
         E = _.map((e) => e.id),
-        A = _.filter((t) => e.has(t.id)),
+        f = _.filter((t) => e.has(t.id)),
         h = !1,
         m = [],
         y = new Set(),
@@ -105,7 +105,7 @@ function ei(e, t, n) {
     for (let e of _) {
         let t = L.A.getAnyStreamForUser(e.id),
             n = b.A.getChannel(t?.channelId);
-        if ((0, f.qR)(n)) continue;
+        if ((0, A.qR)(n)) continue;
         let i = q(e.id);
         if ((null != t && w.push({ stream: t, streamUser: e, activity: i }), null == i)) continue;
         let a = (0, g.A)(i);
@@ -135,7 +135,7 @@ function ei(e, t, n) {
                     userId: e.id,
                     application: l,
                     channelId: n,
-                    isContentGated: (0, f.qR)(r),
+                    isContentGated: (0, A.qR)(r),
                     currentUser: s,
                     isActivitiesEnabledForCurrentPlatform: t,
                     ChannelStore: b.A,
@@ -149,8 +149,8 @@ function ei(e, t, n) {
         if (!T.IS(i) || null == l || y.has(l.id)) continue;
         let E = null != i ? ee(i) : null;
         (null == E || E.id !== l.id) && (i = null);
-        let A = [];
-        ((A =
+        let f = [];
+        ((f =
             null != i && null != i.party && null != i.party.id
                 ? Array.from(v.A.getParty(i.party.id) ?? []).reduce((e, t) => {
                       let n = G.default.getUser(t);
@@ -161,17 +161,17 @@ function ei(e, t, n) {
                           n = null != t ? ee(t) : null;
                       return null != n && n.id === l.id;
                   })),
-            (A = r().orderBy(A, [en], ["desc"])).length !== _.length && (h = !0),
+            (f = r().orderBy(f, [en], ["desc"])).length !== _.length && (h = !0),
             y.add(l.id),
             m.push({
                 application: l,
                 activity: i,
                 activityUser: e,
                 startedPlayingTime: i?.timestamps?.start ?? i?.created_at,
-                playingMembers: A,
+                playingMembers: f,
             }));
     }
-    let B = 1 === A.length,
+    let B = 1 === f.length,
         V = [],
         H = new Set(),
         j = new Set();
@@ -210,7 +210,7 @@ function ei(e, t, n) {
         id: n,
         voiceChannels: V,
         isSpotifyActivity: D,
-        priorityMembers: A.map((e) => ({ user: e, status: U.A.getStatus(e.id) })),
+        priorityMembers: f.map((e) => ({ user: e, status: U.A.getStatus(e.id) })),
         partiedMembers: _,
         showPlayingMembers: h,
         guildContext: a,

@@ -10,8 +10,8 @@ var i = n(812729),
     u = n(927813),
     _ = n(417869),
     E = n(351906),
-    A = n(652215);
-let f = +u.A.Millis.MINUTE,
+    f = n(652215);
+let A = +u.A.Millis.MINUTE,
     h = 5 * u.A.Millis.MINUTE,
     I = /live_user_(.*)-\{width\}/,
     p = null,
@@ -53,7 +53,7 @@ let C = new (class {
                 i = n[0];
             if (null == i || "live" !== i.type) throw Error("no stream");
             let { thumbnail_url: r, game_id: a, title: s } = i,
-                l = { large_image: null != r ? ((0, c.Di)(A.fg2.TWITCH, r) ?? void 0) : void 0 },
+                l = { large_image: null != r ? ((0, c.Di)(f.fg2.TWITCH, r) ?? void 0) : void 0 },
                 o = await (async function (e, t) {
                     let n = S[e];
                     if (null != n) return n;
@@ -63,16 +63,16 @@ let C = new (class {
                         r = i[0]?.name;
                     return ((S[e] = r), r);
                 })(a, t),
-                u = d.A.get(A.fg2.TWITCH),
+                u = d.A.get(f.fg2.TWITCH),
                 _ = I.exec(r)?.[1] ?? e.name,
                 E = null != s && "" !== s ? s.slice(0, 128) : void 0,
-                f = null != o && "" !== o ? o.slice(0, 128) : void 0;
+                A = null != o && "" !== o ? o.slice(0, 128) : void 0;
             return {
                 url: u.getPlatformUserUrl?.({ id: e.id, name: _ }),
                 name: u.name,
                 assets: l,
                 details: E,
-                state: f,
+                state: A,
             };
         } catch (n) {
             if (401 === n.status && null == t)
@@ -100,11 +100,11 @@ let C = new (class {
                     id: i,
                     snippet: { title: r, thumbnails: a },
                 } = n[0],
-                l = { large_image: (0, c.Di)(A.fg2.YOUTUBE, a.high.url) ?? void 0 },
+                l = { large_image: (0, c.Di)(f.fg2.YOUTUBE, a.high.url) ?? void 0 },
                 o = null != r && "" !== r ? r.slice(0, 128) : void 0;
             return (g = {
                 url: `https://youtube.com/watch?v=${i}`,
-                name: d.A.get(A.fg2.YOUTUBE).name,
+                name: d.A.get(f.fg2.YOUTUBE).name,
                 details: o,
                 assets: l,
             });
@@ -121,13 +121,13 @@ let C = new (class {
         let e = _.A.getAccounts();
         if (null == e) return;
         null != this._nextCheck && clearTimeout(this._nextCheck);
-        let t = [A.fg2.TWITCH],
+        let t = [f.fg2.TWITCH],
             n = Date.now();
-        (m <= n && (t.push(A.fg2.YOUTUBE), (m = n + h)),
+        (m <= n && (t.push(f.fg2.YOUTUBE), (m = n + h)),
             Promise.allSettled(
                 e
                     .filter((e) => t.includes(e.type))
-                    .map((e) => (e.type === A.fg2.TWITCH ? this._checkTwitch(e) : this._checkYouTube(e))),
+                    .map((e) => (e.type === f.fg2.TWITCH ? this._checkTwitch(e) : this._checkYouTube(e))),
             ).then((e) => {
                 if (this._started) {
                     let t = e.find((e) => "fulfilled" === e.status && null != e.value)?.value;
@@ -137,7 +137,7 @@ let C = new (class {
             }));
     }
     _scheduleCheck() {
-        this._started && (this._nextCheck = setTimeout(() => this._check(), f));
+        this._started && (this._nextCheck = setTimeout(() => this._check(), A));
     }
 })();
 function O() {

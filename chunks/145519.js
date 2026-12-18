@@ -1,12 +1,12 @@
-var i = { "./spritesheet-emoji-40.png.js": "617057", "./spritesheet-emoji-48.png.js": "587353" };
-function l(e) {
+var l = { "./spritesheet-emoji-40.png.js": "617057", "./spritesheet-emoji-48.png.js": "587353" };
+function i(e) {
     return n(s(e));
 }
 function s(e) {
-    if (!n.o(i, e)) {
+    if (!n.o(l, e)) {
         var t = Error("Cannot find module '" + e + "'");
         throw ((t.code = "MODULE_NOT_FOUND"), t);
     }
-    return i[e];
+    return l[e];
 }
-((l.keys = () => Object.keys(i)), (l.resolve = s), (e.exports = l), (l.id = 145519));
+((i.keys = () => Object.keys(l)), (i.resolve = s), (e.exports = i), (i.id = 145519));

@@ -22,8 +22,8 @@ var i,
     u = n(822571),
     _ = n(92551),
     E = n(256787),
-    A = n(852218),
-    f = n(365977),
+    f = n(852218),
+    A = n(365977),
     h = n(795992),
     I = n(474090),
     p = n(767589),
@@ -118,7 +118,7 @@ function v(e) {
     return D(e).isDefaultBase;
 }
 function P(e, t, n) {
-    let i = (0, f.v)((0, p.ii)(c.m, e.properties), t),
+    let i = (0, A.v)((0, p.ii)(c.m, e.properties), t),
         r = C(n);
     return new u.A({
         id: e.id,
@@ -392,7 +392,7 @@ function K(e, t, n) {
         title: "" === e.promotionKey ? `Campaign ${e.id}` : e.promotionKey,
         details: [
             { label: "Campaign ID", value: e.id },
-            { label: "Type", value: G(A.pt[e.promotionType] ?? String(e.promotionType)) },
+            { label: "Type", value: G(f.pt[e.promotionType] ?? String(e.promotionType)) },
             { label: "Starts", value: M(e.startDate.toISOString()) },
             { label: "Ends", value: M(e.endDate.toISOString()) },
             { label: "Priority", value: String(e.priority) },

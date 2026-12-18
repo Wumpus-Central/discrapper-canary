@@ -9,8 +9,8 @@ var i,
     u,
     _,
     E,
-    A,
     f,
+    A,
     h,
     I,
     p,
@@ -176,8 +176,8 @@ var ea = (((c = {})[(c.NEW = 1)] = "NEW"), (c[(c.FAILED_ADDRESS = 16)] = "FAILED
         (E.VENMO_CANCELED = "VENMO_CANCELED"),
         E);
 Object.freeze({ CONSTANT: 1, APPLE_STICKER: 2 });
-var ed = (((A = {})[(A.DISCOVERY = 0)] = "DISCOVERY"), (A[(A.CHECKOUT = 1)] = "CHECKOUT"), A),
-    ec = (((f = {})[(f.SUBSCRIPTION = 0)] = "SUBSCRIPTION"), (f[(f.ONE_TIME = 1)] = "ONE_TIME"), f);
+var ed = (((f = {})[(f.DISCOVERY = 0)] = "DISCOVERY"), (f[(f.CHECKOUT = 1)] = "CHECKOUT"), f),
+    ec = (((A = {})[(A.SUBSCRIPTION = 0)] = "SUBSCRIPTION"), (A[(A.ONE_TIME = 1)] = "ONE_TIME"), A);
 let eu = Object.freeze({ 0: "subscription", 1: "sku" });
 var e_ =
         (((h = {}).PREMIUM_UPSELL_VIEWED = "premium_upsell_viewed"),
@@ -191,7 +191,7 @@ var e_ =
         (I[(I.READ_MESSAGE_HISTORY = 65536)] = "READ_MESSAGE_HISTORY"),
         (I[(I.CONNECT = 1048576)] = "CONNECT"),
         I);
-let eA = Object.freeze({
+let ef = Object.freeze({
         CREATE_INSTANT_INVITE: M.vI(0),
         KICK_MEMBERS: M.vI(1),
         BAN_MEMBERS: M.vI(2),
@@ -246,18 +246,18 @@ let eA = Object.freeze({
         MANAGE_EVENTS: M.vI(33),
         CREATE_EVENTS: M.vI(44),
     }),
-    ef = [
-        eA.KICK_MEMBERS,
-        eA.BAN_MEMBERS,
-        eA.ADMINISTRATOR,
-        eA.MANAGE_CHANNELS,
-        eA.MANAGE_GUILD,
-        eA.MANAGE_ROLES,
-        eA.MANAGE_MESSAGES,
-        eA.MANAGE_THREADS,
-        eA.MODERATE_MEMBERS,
+    eA = [
+        ef.KICK_MEMBERS,
+        ef.BAN_MEMBERS,
+        ef.ADMINISTRATOR,
+        ef.MANAGE_CHANNELS,
+        ef.MANAGE_GUILD,
+        ef.MANAGE_ROLES,
+        ef.MANAGE_MESSAGES,
+        ef.MANAGE_THREADS,
+        ef.MODERATE_MEMBERS,
     ],
-    eh = M.kg(...ef);
+    eh = M.kg(...eA);
 var eI =
         (((p = {}).DISPATCH = "DISPATCH"),
         (p.SET_CONFIG = "SET_CONFIG"),
@@ -953,7 +953,7 @@ n.d(
         kv: Z,
         mX: eD,
         me: "RpcApplicationLogger",
-        nf: ef,
+        nf: eA,
         ps: $,
         qF: eT,
         qm: z,
@@ -963,7 +963,7 @@ n.d(
         tF: ed,
         w7: ey,
         x0: eP,
-        xB: eA,
+        xB: ef,
         xe: eU,
         xf: Y,
     },

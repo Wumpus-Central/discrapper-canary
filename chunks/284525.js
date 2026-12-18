@@ -20,7 +20,7 @@ n.d(
                 } = e,
                 E = (0, s.l)({ activity: t ?? void 0, embeddedActivity: n, user: l, onGameJoin: o, location: d });
             if (null == E) return null;
-            let { isJoining: A, handleJoinRequest: f, buttonCTA: h, tooltip: I, isEnabled: p } = E;
+            let { isJoining: f, handleJoinRequest: A, buttonCTA: h, tooltip: I, isEnabled: p } = E;
             return (0, i.jsx)(
                 r.m,
                 {
@@ -30,9 +30,9 @@ n.d(
                         variant: c,
                         size: u,
                         text: h,
-                        onClick: f,
+                        onClick: A,
                         disabled: !p,
-                        loading: A,
+                        loading: f,
                         fullWidth: !0,
                         ..._,
                     }),

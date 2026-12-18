@@ -16,27 +16,27 @@ function E(e) {
     if (null == t) return;
     let n = o.Ay.getChannelId(),
         i = l.A.getDMFromUserId(c.K);
-    if (!t.hasUrgentMessages() || i === n) return A({ channelId: n });
+    if (!t.hasUrgentMessages() || i === n) return f({ channelId: n });
     _ || ((_ = !0), e());
 }
-function A(e) {
+function f(e) {
     let { channelId: t } = e,
         n = d.default.getCurrentUser(),
         i = t === l.A.getDMFromUserId(c.K);
     null != n && n.hasUrgentMessages() && i && ((_ = !1), a.lA(u.nhx.HAS_UNREAD_URGENT_MESSAGES, !1));
 }
-class f extends s.A {
+class A extends s.A {
     handleShowUrgentMessageAlert;
     actions = {
         POST_CONNECTION_OPEN: () => E(this.handleShowUrgentMessageAlert),
         MESSAGE_CREATE: () => E(this.handleShowUrgentMessageAlert),
-        CHANNEL_SELECT: A,
+        CHANNEL_SELECT: f,
     };
     constructor(e) {
         (super(), (this.handleShowUrgentMessageAlert = e));
     }
 }
-let h = new f(() =>
+let h = new A(() =>
     (0, r.mM)(
         async () => {
             let { default: e } = await Promise.all([n.e(689913), n.e(758114)]).then(n.bind(n, 752313));

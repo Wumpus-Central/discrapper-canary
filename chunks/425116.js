@@ -11,8 +11,8 @@ var i = n(73153),
 function E() {
     return d.A.isCurrentUserInRestrictedHours();
 }
-let A = !1,
-    f = null,
+let f = !1,
+    A = null,
     h = null,
     I = null;
 function p() {
@@ -59,14 +59,14 @@ function p() {
 }
 function m() {
     let e = E();
-    e !== A &&
-        ((A = e),
-        i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: A }),
-        A ? (0, c.openRestrictedHoursModal)() : (0, c.k)(),
+    e !== f &&
+        ((f = e),
+        i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: f }),
+        f ? (0, c.openRestrictedHoursModal)() : (0, c.k)(),
         p());
 }
 function g() {
-    ((A = !1),
+    ((f = !1),
         (I = null),
         i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: !1 }),
         (0, c.k)(),
@@ -87,18 +87,18 @@ class N extends r.A {
         LOGOUT: g,
     };
     _initialize() {
-        ((A = E()),
-            i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: A }),
-            A && (0, c.openRestrictedHoursModal)(),
-            (f = setInterval(m, 6e4)),
+        ((f = E()),
+            i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: f }),
+            f && (0, c.openRestrictedHoursModal)(),
+            (A = setInterval(m, 6e4)),
             p());
     }
     _terminate() {
-        (null != f && (clearInterval(f), (f = null)),
+        (null != A && (clearInterval(A), (A = null)),
             null != h && (clearTimeout(h), (h = null)),
             (I = null),
             (0, c.k)(),
-            (A = !1));
+            (f = !1));
     }
 }
 let C = new N();

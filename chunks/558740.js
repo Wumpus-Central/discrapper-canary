@@ -1,4 +1,4 @@
-n.d(t, { w1: () => m, ap: () => g, yx: () => h, Cv: () => f, _Z: () => p, uK: () => I, PU: () => S, So: () => A });
+n.d(t, { w1: () => m, ap: () => g, yx: () => h, Cv: () => A, _Z: () => p, uK: () => I, PU: () => S, So: () => f });
 var i = n(832081),
     r = n(855986),
     a = n(620632);
@@ -34,7 +34,7 @@ function E(e) {
     }
     return "string" == typeof t && "" !== t ? t : (c.Gg3.STRIPE.KEY ?? "");
 }
-function A(e) {
+function f(e) {
     let t, n;
     try {
         [t, n] = (function (e) {
@@ -57,7 +57,7 @@ function A(e) {
         r = new Date();
     return (i.setMonth(i.getMonth() - 1), i.setMonth(i.getMonth() + 1, 1), i > r);
 }
-function f(e) {
+function A(e) {
     let t = E(e),
         n = u.get(t);
     if (null != n) return n;
@@ -112,7 +112,7 @@ let m = new (class {
 async function g(e) {
     try {
         let { clientSecret: t, merchantAccountId: n } = await h(e),
-            r = m.isStripeInstanceLockedByAnotherPayment(e) ? await (0, i.loadStripe)(E(n)) : await f(n);
+            r = m.isStripeInstanceLockedByAnotherPayment(e) ? await (0, i.loadStripe)(E(n)) : await A(n);
         if (null == r) return { error: "unable to load stripe" };
         let { error: a, paymentIntent: s } = await r.retrievePaymentIntent(t);
         if (null != a) return { error: a };

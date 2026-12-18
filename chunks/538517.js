@@ -1,4 +1,4 @@
-n.d(t, { iX: () => p, bf: () => f });
+n.d(t, { iX: () => p, bf: () => A });
 let i = {
     0: [
         { x: 13.6, y: 56.8 },
@@ -61,9 +61,9 @@ var d = n(880872),
     _ = n(192063);
 let E =
         "https://cdn.discordapp.com/assets/content/8e37993ad6f8ec19df3a8b32fc1d3c7957fe1e2e8f1c81f6d9d6f7fbe6fec34b.webp",
-    A = 5 / 219;
-function f(e, t) {
-    let n = 2 * A;
+    f = 5 / 219;
+function A(e, t) {
+    let n = 2 * f;
     return (t && (n *= e), 1 + n);
 }
 function h(e, t) {

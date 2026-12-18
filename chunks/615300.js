@@ -18,7 +18,7 @@ function _(e) {
 function E(e, t, n) {
     return void 0 !== t && void 0 != n ? l()(t, n) : e;
 }
-function A(e, t) {
+function f(e, t) {
     let n,
         {
             toValueMin: r,
@@ -30,7 +30,7 @@ function A(e, t) {
             invert: c,
             callback: u,
             type: _ = "spring",
-            shouldLoop: f,
+            shouldLoop: A,
             durationMin: h,
             durationMax: I,
             ...p
@@ -46,7 +46,7 @@ function A(e, t) {
     }
     o
         ? N.start(() => {
-              (!f || (f && f())) && (u ? u(A.bind(null, e, t)) : A(e, t));
+              (!A || (A && A())) && (u ? u(f.bind(null, e, t)) : f(e, t));
           })
         : N.start(u);
 }
@@ -69,13 +69,13 @@ i.inject.ApplyAnimatedValues(
     },
     (e) => e,
 );
-let f = {
+let A = {
     ...i,
     Easing: a(),
     accelerate: function (e) {
         return ((e.transform = e.transform || []), e.transform.push({ translateZ: 0 }), e);
     },
-    animate: A,
+    animate: f,
     interpolate: function (e) {
         for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
         return e.interpolate({ inputRange: [0, 1], outputRange: n });
@@ -94,4 +94,4 @@ let f = {
     section: i.createAnimatedComponent("section"),
     video: i.createAnimatedComponent("video"),
 };
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(253932),
     _ = n(617617),
     E = n(495867),
-    A = n(287809),
-    f = n(129230),
+    f = n(287809),
+    A = n(129230),
     h = n(927813),
     I = n(824744),
     p = n(661191),
@@ -61,7 +61,7 @@ let H = r().debounce((e) => {
         u.dG.updateSetting({ volume: e });
     }, 1e3),
     j = r().debounce((e, t) => {
-        f.default.track(T.HAw.UPDATE_SOUNDBOARD_SETTINGS, {
+        A.default.track(T.HAw.UPDATE_SOUNDBOARD_SETTINGS, {
             volume: Math.round((0, I.M)(e)),
             location_stack: t,
             voice_guild_id: E.A.getGuildId() ?? null,
@@ -78,7 +78,7 @@ function Y(e) {
 class K extends o.Ay.Store {
     static displayName = "SoundboardStore";
     initialize() {
-        (this.waitFor(E.A, m.A, _.A, A.default), Y(_.A.settings), W());
+        (this.waitFor(E.A, m.A, _.A, f.default), Y(_.A.settings), W());
     }
     getOverlaySerializedState() {
         return {
@@ -198,7 +198,7 @@ let $ = new K(d.h, {
         let { soundId: t, userId: n } = e,
             i = (R.get(t) ?? 0) + 1,
             r = (w.get(n) ?? 0) + 1;
-        (R.set(t, i), w.set(n, r), n !== A.default.getCurrentUser()?.id && (F = !0));
+        (R.set(t, i), w.set(n, r), n !== f.default.getCurrentUser()?.id && (F = !0));
     },
     GUILD_SOUNDBOARD_SOUND_PLAY_END: function (e) {
         let { soundId: t, userId: n } = e,

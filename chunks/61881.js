@@ -10,8 +10,8 @@ let c = null,
     u = null,
     _ = !1,
     E = { suggestedGamesIds: [], suggestedWishlistGamesIds: [] },
-    A = !1,
     f = !1,
+    A = !1,
     h = !1;
 class I extends a.Ay.Store {
     initialize() {
@@ -74,10 +74,10 @@ class I extends a.Ay.Store {
         return _;
     }
     get suggestedFetchError() {
-        return A;
+        return f;
     }
     get suggestedFetchIsLoading() {
-        return f;
+        return A;
     }
     get suggestedFetchAttempted() {
         return h;
@@ -108,13 +108,13 @@ let p = new I(s.h, {
     },
     WIDGET_SUGGESTED_FETCH_SUCCESS: function (e) {
         let { suggestedGamesIds: t, suggestedWishlistGamesIds: n } = e;
-        ((E.suggestedGamesIds = t), (E.suggestedWishlistGamesIds = n), (f = !1), (A = !1));
+        ((E.suggestedGamesIds = t), (E.suggestedWishlistGamesIds = n), (A = !1), (f = !1));
     },
     WIDGET_SUGGESTED_FETCH_FAILURE: function () {
-        ((A = !0), (f = !1));
+        ((f = !0), (A = !1));
     },
     WIDGET_SUGGESTED_FETCH_START: function () {
-        ((f = !0), (A = !1), (h = !0));
+        ((A = !0), (f = !1), (h = !0));
     },
     WIDGET_PENDING_CLEAR: function () {
         ((c = null), (u = null));

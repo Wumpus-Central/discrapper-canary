@@ -1,4 +1,4 @@
-n.d(t, { A: () => x });
+n.d(t, { A: () => E });
 var i = n(477900);
 n(582128);
 var l = n(855986),
@@ -14,19 +14,19 @@ var l = n(855986),
 n(370876);
 var g = n(217366),
     A = n(661191),
-    f = n(652215),
-    p = n(146587);
+    p = n(652215),
+    f = n(146587);
 let C = [
         {
             key: "JOIN_SERVERS",
             renderIcon: (e) => (0, i.jsx)(s.CompassIcon, { size: "md", color: "currentColor", className: e }),
-            getName: () => p.intl.string(p.t.K50GHd),
+            getName: () => f.intl.string(f.t.K50GHd),
             handler: (e, t) => (0, u.uh)(e.id, t.id),
         },
         {
             key: "ADD_SERVERS",
             renderIcon: (e) => (0, i.jsx)(r.PlusSmallIcon, { size: "md", color: "currentColor", className: e }),
-            getName: () => p.intl.string(p.t.emRpdS),
+            getName: () => f.intl.string(f.t.emRpdS),
             handler: (e, t) =>
                 (0, a.mM)(async () => {
                     let { default: l } = await Promise.all([
@@ -52,7 +52,7 @@ let C = [
         {
             key: "INVITE_MEMBERS",
             renderIcon: (e) => (0, i.jsx)(o.GroupPlusIcon, { className: e }),
-            getName: () => p.intl.string(p.t.MJQOuJ),
+            getName: () => f.intl.string(f.t.MJQOuJ),
             handler: (e, t) =>
                 (0, a.mM)(async () => {
                     let { default: l } = await Promise.all([
@@ -65,11 +65,11 @@ let C = [
                         n.e(447864),
                         n.e(794704),
                     ]).then(n.bind(n, 137811));
-                    return (n) => (0, i.jsx)(l, { ...n, guild: e, channel: t, source: f.PE1.HUB_SIDEBAR });
+                    return (n) => (0, i.jsx)(l, { ...n, guild: e, channel: t, source: p.PE1.HUB_SIDEBAR });
                 }),
         },
     ],
-    x = function (e) {
+    E = function (e) {
         let { guild: t, channel: n } = e,
             s = (0, l.bG)([h.Ay], () => null != n && h.Ay.getChannelId() === n.id),
             r = (0, l.bG)(

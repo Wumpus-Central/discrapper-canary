@@ -21,7 +21,7 @@ n.d(
                     }),
                     [e],
                 ),
-                A = null != _ && _.state !== o.XYD.ENDED;
+                f = null != _ && _.state !== o.XYD.ENDED;
             return {
                 ...(function (e, t, n) {
                     let i =
@@ -45,9 +45,9 @@ n.d(
                     }
                     let r = d.intl.string(d.t["7Xq/nV"]);
                     return { actionString: i ?? r, actionAriaLabel: `${r}: ${i ?? d.intl.string(d.t["9C444m"])}` };
-                })(E, A, u),
+                })(E, f, u),
                 canWatch: c,
-                isWatching: A,
+                isWatching: f,
                 channel: n,
             };
         },

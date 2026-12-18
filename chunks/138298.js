@@ -9,7 +9,7 @@ var i = n(73153),
     u = n(734057),
     _ = n(940382),
     E = n(652215),
-    A = n(746080);
+    f = n(746080);
 n.d(
     t,
     {},
@@ -55,7 +55,7 @@ n.d(
                         type: "SIDEBAR_VIEW_CHANNEL",
                         sidebarType: _.PE.VIEW_CHANNEL,
                         guildId: t,
-                        baseChannelId: A.VV.GUILD_HOME,
+                        baseChannelId: f.VV.GUILD_HOME,
                         channelId: n,
                         details: { type: _.kk.CHAT },
                     }));
@@ -79,22 +79,22 @@ n.d(
                         : o.A.fetchMessages({ guildId: t, channelId: s }));
             },
             openThreadAsSidebar(e) {
-                let { guildId: t, baseChannelId: n, channelId: l, flash: A = !0, details: f } = e,
+                let { guildId: t, baseChannelId: n, channelId: l, flash: f = !0, details: A } = e,
                     h = u.A.getChannel(n);
                 null != h && (0, c.oI)(h.type) && !(0, s.rm)()
-                    ? (0, d.bG)(E.BVt.CHANNEL(t, l, f.initialMessageId ?? void 0))
+                    ? (0, d.bG)(E.BVt.CHANNEL(t, l, A.initialMessageId ?? void 0))
                     : (i.h.dispatch({
                           type: "SIDEBAR_VIEW_CHANNEL",
                           sidebarType: _.PE.VIEW_CHANNEL,
                           baseChannelId: n,
                           channelId: l,
-                          details: f,
+                          details: A,
                       }),
-                      null != f.initialMessageId
+                      null != A.initialMessageId
                           ? r.A.jumpToMessage({
                                 channelId: l,
-                                messageId: f.initialMessageId,
-                                flash: A,
+                                messageId: A.initialMessageId,
+                                flash: f,
                                 jumpType: a.vx.INSTANT,
                             })
                           : o.A.fetchMessages({ guildId: t, channelId: l }));

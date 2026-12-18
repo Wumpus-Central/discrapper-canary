@@ -9,8 +9,8 @@ var i = n(855986),
     u = n(217366),
     _ = n(994500),
     E = n(543465),
-    A = n(287809),
-    f = n(661191),
+    f = n(287809),
+    A = n(661191),
     h = n(514583),
     I = n(538544),
     p = n(309169),
@@ -31,7 +31,7 @@ function O() {
                       guildId: l.A.getChannel(t)?.getGuildId() ?? null,
                       kind: (function (e) {
                           let t = u.Ay.getIsMentionLowImportance(e),
-                              n = A.default.getCurrentUser();
+                              n = f.default.getCurrentUser();
                           if (null == n) return t ? m.eN.LOW_IMPORTANCE : m.eN.UNKNOWN;
                           let i = l.A.getChannel(e)?.getGuildId(),
                               r = null != i ? o.Ay.getSelfMember(i)?.roles : void 0,
@@ -48,7 +48,7 @@ function O() {
                                               (t) =>
                                                   t.channel_id === e &&
                                                   t.author.id !== n.id &&
-                                                  (null == _ || f.default.compare(t.id, _) > 0) &&
+                                                  (null == _ || A.default.compare(t.id, _) > 0) &&
                                                   (0, u.Wm)(t, n),
                                           )
                                           .map((e) => [e.id, e]),
@@ -85,7 +85,7 @@ function L() {
 class b extends i.Ay.Store {
     static displayName = "MentionBadgeColorStore";
     initialize() {
-        (this.waitFor(l.A, o.Ay, d.default, c.A, u.Ay, a.Ay, _.A, E.Ay, A.default),
+        (this.waitFor(l.A, o.Ay, d.default, c.A, u.Ay, a.Ay, _.A, E.Ay, f.default),
             this.syncWith([d.default, u.Ay, a.Ay], y));
     }
     getChannelKind(e) {

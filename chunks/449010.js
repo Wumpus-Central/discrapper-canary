@@ -22,9 +22,9 @@
     zh: () => eP,
     qV: () => eM,
     sB: () => eU,
-    L4: () => ef,
+    L4: () => eA,
     QG: () => em,
-    Gt: () => eA,
+    Gt: () => ef,
     UZ: () => e_,
     s6: () => eE,
     Ov: () => et,
@@ -48,8 +48,8 @@ var s = n(517846),
     u = n(438457),
     _ = n(144779),
     E = n(196979),
-    A = n(107195),
-    f = n(881615),
+    f = n(107195),
+    A = n(881615),
     h = n(903063),
     I = n(183636),
     p = n(626584),
@@ -179,7 +179,7 @@ let k = new (class {
                 let i = n(e),
                     r = n(t);
                 return i === r && "null" !== i && "no_serve" !== i
-                    ? (0, A.K2)(e?.creative) === (0, A.K2)(t?.creative)
+                    ? (0, f.K2)(e?.creative) === (0, f.K2)(t?.creative)
                         ? `same_${i}`
                         : `different_${i}`
                     : `${i}_to_${r}`;
@@ -324,7 +324,7 @@ async function en() {
             u = d.filter((e) => !c.includes(e)),
             _ = s.map((e) => e.id),
             E = c.filter((e) => !_.includes(e)),
-            A = e.filter((e) => !_.includes(e));
+            f = e.filter((e) => !_.includes(e));
         b.A.addBreadcrumb({
             category: "quests.fetch",
             message: "fetchCurrentQuests completed",
@@ -336,14 +336,14 @@ async function en() {
                 prevQuestIds: e,
                 droppedByConfigVersion: u,
                 droppedByPlatformFilter: E,
-                removedFromStore: A,
+                removedFromStore: f,
             },
         });
-        let f = t.body.excluded_quests.map((e) => (0, B._g)(e));
+        let A = t.body.excluded_quests.map((e) => (0, B._g)(e));
         o.h.dispatch({
             type: "QUESTS_FETCH_CURRENT_QUESTS_SUCCESS",
             quests: s,
-            excludedQuests: f,
+            excludedQuests: A,
             questEnrollmentBlockedUntil: r,
             questAccessSuspendedUntil: a,
         });
@@ -506,7 +506,7 @@ async function eE(e) {
         rejectWithError: !1,
     });
 }
-async function eA(e) {
+async function ef(e) {
     try {
         o.h.dispatch({ type: "QUESTS_DOCK_RESET_SOFT_DISMISSAL", creativeId: e });
         let t = await l.Bo.del({ url: M.Rsh.QUESTS_PREVIEW_DISMISSIBILITY(e), body: {}, rejectWithError: !1 });
@@ -515,7 +515,7 @@ async function eA(e) {
         o.h.dispatch({ type: "QUESTS_PREVIEW_UPDATE_FAILURE", error: new d.A(t), questId: e });
     }
 }
-function ef(e, t) {
+function eA(e, t) {
     o.h.dispatch({ type: "QUESTS_PREVIEW_OVERRIDE", placement: e, questId: t });
 }
 function eh(e, t) {
@@ -549,7 +549,7 @@ async function eg(e, t) {
         let s,
             d,
             c = await (0, h.Ht)(),
-            u = await (0, f.sN)(),
+            u = await (0, A.sN)(),
             _ = (0, g.pc)(),
             I = null != _ ? _() : [],
             p = R.Ay.getGuildsTree(),
@@ -640,7 +640,7 @@ async function eg(e, t) {
                 currentCreative: v,
                 currentFetchedAt: i,
             }));
-        let U = (0, A.K2)(v);
+        let U = (0, f.K2)(v);
         if (null == v || null == U) return;
         (e === j.p9.DESKTOP_ACCOUNT_PANEL_AREA && G.A.startTracking(U, v.type),
             y.default.track(M.HAw.QUEST_DECISION_RECEIVED, {
@@ -746,7 +746,7 @@ async function ey() {
     if (c.A.isFetchingAdToDeliverByPlacement(e) || !c.A.canRefreshAd(e)) return;
     let { enabled: t } = K.Y.getConfig({ location: X.rE.QUEST_HOME_HERO }, { autoTrackExposure: !1 });
     if (t) {
-        if ("focused" !== I.A.getState() || (0, A.sv)(c.A.getAdDecisionsForPlacement(e)[0])) return;
+        if ("focused" !== I.A.getState() || (0, f.sv)(c.A.getAdDecisionsForPlacement(e)[0])) return;
     } else {
         let e = c.A.getLastFetchedQuestHomeHero();
         if (null != e && Date.now() - e <= eR) return;
@@ -755,7 +755,7 @@ async function ey() {
     o.h.dispatch({ type: "QUESTS_FETCH_QUEST_HOME_HERO_BEGIN", placement: e });
     try {
         let t = await (0, h.Ht)(),
-            i = await (0, f.sN)(),
+            i = await (0, A.sN)(),
             r = new URLSearchParams({ placement: String(e), num_decisions_requested: "1" });
         (t?.uuid != null && r.append("client_heartbeat_session_id", t.uuid),
             null != i.uuid && r.append("client_ad_session_id", i.uuid));
@@ -883,7 +883,7 @@ async function eD(e, t, n, i) {
                     o.h.dispatch({ type: "QUEST_SERIES_CLAIM_REWARD_BEGIN", heroId: e });
                     try {
                         let n = await (0, h.Ht)(),
-                            i = (0, f.sN)(),
+                            i = (0, A.sN)(),
                             r = (0, z.L4)(t, e),
                             s = (0, z.Gp)(t, void 0, e),
                             d = await l.Bo.post({

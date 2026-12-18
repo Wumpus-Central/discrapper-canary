@@ -11,14 +11,14 @@ n(705751);
 var u = n(355097);
 let _ = [l.kc.CHAT, l.kc.PRIMARY_ENTRY_POINT],
     E = { pendingUsages: [] },
-    A = new o.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 100 });
-function f(e) {
-    (E.pendingUsages.push({ key: e, timestamp: Date.now() }), A.track(e), A.compute());
+    f = new o.A({ computeBonus: () => 100, lookupKey: (e) => e, afterCompute: () => {}, numFrequentlyItems: 100 });
+function A(e) {
+    (E.pendingUsages.push({ key: e, timestamp: Date.now() }), f.track(e), f.compute());
 }
 function h() {
     let e = c.A.frecencyWithoutFetchingLatest,
         t = e.applicationFrecency?.applications ?? {};
-    A.overwriteHistory(
+    f.overwriteHistory(
         r().mapValues(t, (e) => ({ ...e, recentUses: e.recentUses.map(Number).filter((e) => e > 0) })),
         E.pendingUsages,
     );
@@ -36,24 +36,24 @@ class I extends a.Ay.PersistedStore {
         return E.pendingUsages.length > 0;
     }
     getApplicationFrecencyWithoutLoadingLatest() {
-        return A;
+        return f;
     }
     getScoreWithoutLoadingLatest(e) {
-        return A.getScore(e) ?? 0;
+        return f.getScore(e) ?? 0;
     }
     getTopApplicationsWithoutLoadingLatest() {
-        return A.frequently;
+        return f.frequently;
     }
 }
 let p = new I(s.h, {
     APPLICATION_COMMAND_USED: function (e) {
         let { command: t } = e;
         if (!_.includes(t.type) || d.Ay.getLaunchState(t.applicationId)?.isLaunching) return !1;
-        f(t.applicationId);
+        A(t.applicationId);
     },
     EMBEDDED_ACTIVITY_OPEN: function (e) {
         let { applicationId: t } = e;
-        f(t);
+        A(t);
     },
     USER_SETTINGS_PROTO_UPDATE: function (e) {
         let {

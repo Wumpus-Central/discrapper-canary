@@ -9,14 +9,14 @@ var i,
     u,
     _ = n(873298),
     E = (((i = {}).BAD = "bad"), (i.NEUTRAL = "neutral"), (i.GOOD = "good"), i),
-    A =
+    f =
         (((r = {}).AV = "AV"),
         (r.SOCIAL = "SOCIAL"),
         (r.SEARCH = "SEARCH"),
         (r.SAFETY = "SAFETY"),
         (r.BUILDER = "BUILDER"),
         r);
-let f = [
+let A = [
     _.iL.VIDEO_BACKGROUND,
     _.iL.STREAM,
     _.iL.ACTIVITY,
@@ -87,5 +87,5 @@ var h =
 n.d(
     t,
     { MW: () => _.iL },
-    { AO: m, CW: T, Eq: h, P0: E, Rj: ["bad", "neutral", "good"], UV: S, X: p, bO: I, fs: 864e13, h0: A, j6: g, uf: f },
+    { AO: m, CW: T, Eq: h, P0: E, Rj: ["bad", "neutral", "good"], UV: S, X: p, bO: I, fs: 864e13, h0: f, j6: g, uf: A },
 );

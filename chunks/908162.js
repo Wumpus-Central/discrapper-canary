@@ -11,8 +11,8 @@ var r = n(192308),
     u = n(875112),
     _ = n(927578),
     E = n(620632),
-    A = n(669815),
-    f = n(295405),
+    f = n(669815),
+    A = n(295405),
     h = n(652215),
     I = n(869968),
     p = n(694080);
@@ -74,7 +74,7 @@ class m extends s.A {
                     a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH" });
                     let { body: e } = await E.Bo.get({ url: h.Rsh.CHECKOUT_RECOVERY, rejectWithError: !0 }),
                         t = e?.is_eligible === !0;
-                    (t && !f.A.hasFetchedPaymentSources && (await (0, A.$o)()),
+                    (t && !A.A.hasFetchedPaymentSources && (await (0, f.$o)()),
                         a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH_SUCCESS", isTargeted: t }));
                 } catch (e) {
                     a.h.dispatch({ type: "CHECKOUT_RECOVERY_STATUS_FETCH_FAILURE" });

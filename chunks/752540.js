@@ -41,8 +41,8 @@ function E(e) {
         return null;
     }
 }
-var A = n(178709);
-let f = new Map(),
+var f = n(178709);
+let A = new Map(),
     h = new Map();
 function I(e, t) {
     let n,
@@ -163,7 +163,7 @@ function U(e, t, n, i, a) {
                         i = e.ownerDocument.defaultView;
                     if (null == i) return () => {};
                     let r =
-                            f.get(i) ??
+                            A.get(i) ??
                             ((n = {
                                 view: i,
                                 tracked: new Map(),
@@ -212,7 +212,7 @@ function U(e, t, n, i, a) {
                                         null != e && i.width > 0 && i.height > 0 && I(e);
                                     }
                                 })),
-                            f.set(i, n),
+                            A.set(i, n),
                             n),
                         a = r.tracked.get(e);
                     if (null == a) {
@@ -228,7 +228,7 @@ function U(e, t, n, i, a) {
                             animations: new Set(),
                         }),
                             r.tracked.set(e, a),
-                            e.classList.add(A.D),
+                            e.classList.add(f.D),
                             r.resizeObserver?.observe(e),
                             I(a));
                     } else (a.listeners.add(t), null != a.argb && t(a.argb, void 0));
@@ -239,14 +239,14 @@ function U(e, t, n, i, a) {
                             ((l = !0), s.listeners.delete(t), !(s.listeners.size > 0)) &&
                             (r.tracked.delete(e),
                             r.reading.delete(s),
-                            e.classList.remove(A.D),
+                            e.classList.remove(f.D),
                             r.resizeObserver?.unobserve(e),
                             0 === r.tracked.size &&
                                 (r.view.document.removeEventListener("transitionrun", r.onTransitionRun, !0),
                                 r.view.document.removeEventListener("animationstart", r.onAnimationStart, !0),
                                 null != r.frameRequest && r.view.cancelAnimationFrame(r.frameRequest),
                                 r.resizeObserver?.disconnect(),
-                                f.delete(r.view)));
+                                A.delete(r.view)));
                     };
                 })(n, (e, t) => {
                     (i.argb(e >>> 24, (e >>> 16) & 255, (e >>> 8) & 255, 255 & e), h?.(t));

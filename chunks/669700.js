@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => f, p6: () => _, hs: () => A, Ci: () => E });
+n.d(t, { Ay: () => A, p6: () => _, hs: () => f, Ci: () => E });
 let i = {
     nitro_unsubbed: 100,
     checkpoint_completed: 10,
@@ -91,7 +91,7 @@ async function E(e, t) {
         return { responseId: "null", retryable: 400 === e || 429 === e };
     }
 }
-async function A(e, t) {
+async function f(e, t) {
     let n = s.Ay.getActionTriggeredSurveyOverride() ?? void 0;
     if (!(s.Ay.shouldAllowSurveyAction() && i[e] >= 100 * Math.random()) && null == n) return;
     let l = { action_type: e };
@@ -106,4 +106,4 @@ async function A(e, t) {
         a.h.dispatch({ type: "SURVEY_FETCHED", survey: e?.body?.survey, isActionTriggered: !0 });
     } catch {}
 }
-let f = { fetchSurveyDetails: _, submitSurveyResponse: E, fireSurveyAction: A };
+let A = { fetchSurveyDetails: _, submitSurveyResponse: E, fireSurveyAction: f };

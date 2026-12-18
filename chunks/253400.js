@@ -230,8 +230,8 @@ var i,
     u = n(620632),
     _ = n(611599),
     E = n(506774),
-    A = n(56562),
-    f = n(970917),
+    f = n(56562),
+    A = n(970917),
     h = n(636464),
     I = n(229531),
     p = n(723702),
@@ -419,7 +419,7 @@ let Y = {
             this.getDiscordUtils().setObserverDebugCallback((t) => e(t), t, n);
         },
         clearObserverDebugCallback() {
-            this.getDiscordUtils().setObserverDebugCallback(null, f.L.NONE, 0);
+            this.getDiscordUtils().setObserverDebugCallback(null, A.L.NONE, 0);
         },
         shouldDisplayNotifications() {
             return this.getDiscordUtils().shouldDisplayNotifications();
@@ -1011,11 +1011,11 @@ let Y = {
         GetWindowFullscreenTypeByPid(e, t, n) {
             let { getWindowFullscreenTypeByPid: i } = this.getDiscordUtils(),
                 r = 0 !== e && null != i && null != t ? i(e, t) : null;
-            return (-1 === r && (r = null), r ?? n ?? A.aI.UNKNOWN);
+            return (-1 === r && (r = null), r ?? n ?? f.aI.UNKNOWN);
         },
         GetWindowFullscreenTypeExtraByPid(e, t) {
             let { getWindowFullscreenTypeExtraByPid: n } = this.getDiscordUtils();
-            return null == n || null == t ? { quns: A.YL.QUNS_UNKNOWN } : n(e, t);
+            return null == n || null == t ? { quns: f.YL.QUNS_UNKNOWN } : n(e, t);
         },
         SetGPUBoostEnabledByPid(e, t) {
             let { setGPUBoostEnabledByPid: n } = this.getDiscordUtils();

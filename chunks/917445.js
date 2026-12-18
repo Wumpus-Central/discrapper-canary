@@ -1,4 +1,4 @@
-n.d(t, { A: () => f, b: () => A });
+n.d(t, { A: () => A, b: () => f });
 var i = n(51906),
     r = n(803306),
     a = n(654107),
@@ -28,17 +28,17 @@ function E(e, t) {
             (n = (0, _.z)({ id: i, banner: e.user_profile.banner, canAnimate: u.kt.getSetting(), size: 600 })),
         null == n || (new Image().src = n));
 }
-function A(e) {
+function f(e) {
     return (
         (e?.fetchError?.status === 404 || e?.fetchError?.status === 429) && Date.now() - (e?.fetchEndedAt ?? 0) < 6e4
     );
 }
-function f(e, t) {
+function A(e, t) {
     let {
         type: n,
         withMutualGuilds: u = !1,
         withMutualFriendsCount: _ = !1,
-        withMutualFriends: f = !1,
+        withMutualFriends: A = !1,
         waitForRefetch: h = !0,
         guildId: I,
         channelId: p,
@@ -50,12 +50,12 @@ function f(e, t) {
         S = c.A.getGuildMemberProfile(e, I),
         N = null != I ? S : T,
         C = Date.now() - (N?.fetchEndedAt ?? 0) >= 6e4;
-    if (A(N)) return Promise.resolve(!1);
+    if (f(N)) return Promise.resolve(!1);
     let O = c.A.getMutualGuilds(e),
         R = c.A.getMutualFriends(e),
         y = c.A.getMutualFriendsCount(e),
         L = null == I ? null == T : null == S,
-        b = !L && (C || (null == O && u) || (null == R && f) || (null == y && _));
+        b = !L && (C || (null == O && u) || (null == R && A) || (null == y && _));
     if (!L && !b) return Promise.resolve(!1);
     let D = null != I ? S?.profileEffect : T?.profileEffect;
     null != D && (0, s.RE)(D.skuId);
@@ -64,7 +64,7 @@ function f(e, t) {
     let P = {
             type: n,
             withMutualGuilds: u,
-            withMutualFriends: f,
+            withMutualFriends: A,
             withMutualFriendsCount: _,
             guildId: I,
             joinRequestId: m,

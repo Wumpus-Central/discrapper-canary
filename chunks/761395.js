@@ -8,12 +8,12 @@ let l =
     o = `${l} 1x, https://cdn.discordapp.com/assets/content/5809f70341bbef0e0ecb3f843e543908271bdf63dfb95ef89e61d9db1c84d1e9.png 2x, https://cdn.discordapp.com/assets/content/3a44b1a9c01ae23b5f8363cd164a8ca92a10d5170d80e89f2727b2a52a8a246e.png 3x`;
 function d(e) {
     let { alt: t, ariaLabel: n, ariaHidden: a, role: d, width: c, height: u, className: _, style: E } = e,
-        A = r.useMemo(
+        f = r.useMemo(
             () => (0, s.H)({ width: c, height: u, intrinsicWidth: 24, intrinsicHeight: 24, style: E }),
             [c, u, E],
         );
     return (0, i.jsx)("img", {
-        style: A,
+        style: f,
         src: l,
         srcSet: o,
         className: (0, s.Z)(_),
@@ -27,8 +27,8 @@ var c = n(125858),
     u = n(855986),
     _ = n(534514),
     E = n(834730),
-    A = n(43990),
-    f = n(265872),
+    f = n(43990),
+    A = n(265872),
     h = n(939249),
     I = n(964486),
     p = n(421773),
@@ -67,7 +67,7 @@ function k(e) {
             isStreak: o,
             statName: d,
             title: c,
-            detailText: f,
+            detailText: A,
         } = e,
         h = (0, u.bG)([T.Ay], () => T.Ay.getChannelId(t)),
         p = (0, u.bG)([S.default], () => S.default.getUser(n)),
@@ -95,8 +95,8 @@ function k(e) {
                         className: w.C,
                         children: [
                             (0, i.jsx)(_.D, { variant: "heading-sm/semibold", children: c }),
-                            null != f
-                                ? (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "text-muted", children: f })
+                            null != A
+                                ? (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "text-muted", children: A })
                                 : null,
                         ],
                     }),
@@ -104,7 +104,7 @@ function k(e) {
             }),
             (0, i.jsx)("div", {
                 "data-button-hoisted-classname-wrapper": !0,
-                children: (0, i.jsx)(A.$, {
+                children: (0, i.jsx)(f.$, {
                     variant: "secondary",
                     size: "sm",
                     text: v.intl.string(D.default.npZ6IB),
@@ -125,7 +125,7 @@ function F(e) {
         o = (0, R.mN)(l),
         d = null != l && (0, R.W8)(l, o),
         c = r.useRef(null),
-        { isHovered: _, setIsHovered: E, onMouseEnter: A, onMouseLeave: I, cancelTimers: m } = (0, p.A)(200, 100),
+        { isHovered: _, setIsHovered: E, onMouseEnter: f, onMouseLeave: I, cancelTimers: m } = (0, p.A)(200, 100),
         T = r.useCallback(() => {
             (m(), E(!1));
         }, [m, E]),
@@ -182,9 +182,9 @@ function F(e) {
     if (null == N || !d) return null;
     let { variant: C, isStreak: O, title: P, detailText: M } = N,
         U = null != M ? `${P}. ${M}` : P;
-    return (0, i.jsx)(f.Y, {
+    return (0, i.jsx)(A.Y, {
         targetElementRef: c,
-        animation: f.Y.Animation.TRANSLATE,
+        animation: A.Y.Animation.TRANSLATE,
         align: "center",
         autoInvert: !0,
         nudgeAlignIntoViewport: !0,
@@ -193,7 +193,7 @@ function F(e) {
         onRequestClose: T,
         renderPopout: (e) => {
             let { closePopout: r } = e;
-            return (0, i.jsx)(k, { guildId: t, userId: n, onClose: r, onMouseEnter: A, onMouseLeave: I, ...N });
+            return (0, i.jsx)(k, { guildId: t, userId: n, onClose: r, onMouseEnter: f, onMouseLeave: I, ...N });
         },
         children: () =>
             (0, i.jsx)(h.D, {
@@ -204,7 +204,7 @@ function F(e) {
                 "aria-haspopup": "dialog",
                 "aria-expanded": _ && d,
                 onClick: S,
-                onMouseEnter: A,
+                onMouseEnter: f,
                 onMouseLeave: I,
                 children: (0, i.jsx)(x, { variant: C, isStreak: O, placement: "badge" }),
             }),

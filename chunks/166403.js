@@ -10,8 +10,8 @@ let c = null,
     u = null,
     _ = null,
     E = null,
-    A = null,
-    f = !1,
+    f = null,
+    A = !1,
     h = null,
     I = !1,
     p = !1,
@@ -32,8 +32,8 @@ function N() {
         (u = null),
         (_ = null),
         (E = null),
-        (A = null),
-        (f = !1),
+        (f = null),
+        (A = !1),
         (h = null),
         (I = !1),
         (p = !1),
@@ -64,7 +64,7 @@ class R extends i.Ay.Store {
         return null != c;
     }
     hasFetchedMostRecentPremiumTypeSubscription() {
-        return f;
+        return A;
     }
     hasFetchedPreviousPremiumTypeSubscription() {
         return I;
@@ -88,7 +88,7 @@ class R extends i.Ay.Store {
         return E;
     }
     getActiveApplicationSubscriptions() {
-        return A;
+        return f;
     }
     getSubscriptionForPlanIds(e) {
         let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
@@ -142,7 +142,7 @@ let y = new R(r.h, {
             (c = i),
             (u = r),
             (E = a),
-            (A = s),
+            (f = s),
             (T = n));
     },
     BILLING_SUBSCRIPTION_UPDATE_SUCCESS: function (e) {
@@ -161,16 +161,16 @@ let y = new R(r.h, {
         ((c = { ...c, [s.id]: s }),
             C(s) && (u = { ...u, [s.id]: s }),
             null != E && s.type === d.rzx.GUILD && (E = S({ activeSubscriptions: E, record: s })),
-            null != A && s.type === d.rzx.APPLICATION && (E = S({ activeSubscriptions: A, record: s })));
+            null != f && s.type === d.rzx.APPLICATION && (E = S({ activeSubscriptions: f, record: s })));
     },
     BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_START: function () {
         g = !0;
     },
     BILLING_MOST_RECENT_SUBSCRIPTION_FETCH_SUCCESS: function (e) {
         let { subscription: t } = e;
-        if (((f = !0), (g = !1), null != t)) {
+        if (((A = !0), (g = !1), null != t)) {
             if (t.user_id !== o.default.getId()) {
-                f = !1;
+                A = !1;
                 return;
             }
             _ = l.h.createFromServer(t);

@@ -89,11 +89,11 @@ class u {
 }
 let _ = null,
     E = null;
-function A(e) {
+function f(e) {
     if (null == e) return !1;
     E = (0, a.XF)(e) ?? (0, a.rE)();
 }
-class f extends i.Ay.Store {
+class A extends i.Ay.Store {
     static displayName = "RegionalFeatureConfigStore";
     getRegionalFeatureConfig() {
         return _;
@@ -123,13 +123,13 @@ class f extends i.Ay.Store {
         return E;
     }
 }
-let h = new f(r.h, {
+let h = new A(r.h, {
     CONNECTION_OPEN: function (e) {
-        (A(e.countryCode),
+        (f(e.countryCode),
             (_ = null != e.regionalFeatureConfig ? u.fromConnectionOpen(e.regionalFeatureConfig) : null));
     },
     SET_LOCATION_METADATA: function (e) {
         let { countryCode: t } = e;
-        return A(t);
+        return f(t);
     },
 });

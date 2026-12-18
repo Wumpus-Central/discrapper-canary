@@ -80,12 +80,12 @@ var c = n(184989),
     u = n(71393),
     _ = n(41237),
     E = n(514983);
-let A = 1;
-async function f() {
-    if (0 !== A) return;
+let f = 1;
+async function A() {
+    if (0 !== f) return;
     let e = s.A.database();
     if (null == e) return;
-    A = 1;
+    f = 1;
     let t = await (0, l.ES)("StickerStore.loadSavedGuildStickers", () =>
         i.A.timeAsync("\uD83D\uDCBE", "loadSavedGuildStickers", () => d.getAsync(e)),
     );
@@ -97,13 +97,13 @@ class h extends r.Ay.Store {
         (this.waitFor(c.A, _.A, u.A, E.A), this.syncWith([_.A, E.A], () => !0));
     }
     get isLoaded() {
-        return 0 !== A;
+        return 0 !== f;
     }
     get loadState() {
-        return A;
+        return f;
     }
     getStickerMetadataArrays() {
-        return (f(), [_.A.getStickerMetadataMap(), E.A.getStickerMetadataMap()]);
+        return (A(), [_.A.getStickerMetadataMap(), E.A.getStickerMetadataMap()]);
     }
     get hasLoadedStickerPacks() {
         return E.A.hasLoadedStickerPacks;
@@ -112,7 +112,7 @@ class h extends r.Ay.Store {
         return E.A.isFetchingStickerPacks;
     }
     getStickerById(e) {
-        return (f(), _.A.getStickerById(e) ?? E.A.getStickerById(e));
+        return (A(), _.A.getStickerById(e) ?? E.A.getStickerById(e));
     }
     getStickerPack(e) {
         return E.A.getStickerPack(e);
@@ -127,24 +127,24 @@ class h extends r.Ay.Store {
         return _.A.getAllGuildStickers();
     }
     getAllGuildStickers() {
-        return (f(), _.A.getAllGuildStickers());
+        return (A(), _.A.getAllGuildStickers());
     }
     getAllPackStickers() {
         return E.A.getAllPackStickers();
     }
     getStickersByGuildId(e) {
-        return (f(), _.A.getStickersByGuildId(e));
+        return (A(), _.A.getStickersByGuildId(e));
     }
 }
 let I = new h(a.h, {
     BACKGROUND_SYNC: function () {
-        A = 0;
+        f = 0;
     },
     CONNECTION_OPEN: function (e) {
         let { guilds: t, unavailableGuilds: n } = e;
-        A = 0 === n.length && t.every((e) => "full_sync" === e.stickers.op) ? 1 : 0;
+        f = 0 === n.length && t.every((e) => "full_sync" === e.stickers.op) ? 1 : 0;
     },
     LOGOUT: function () {
-        A = 0;
+        f = 0;
     },
 });

@@ -56,8 +56,8 @@ var d = n(832946),
     u = n(166403),
     _ = n(927578),
     E = n(683760),
-    A = n(363075),
-    f = n(682901),
+    f = n(363075),
+    A = n(682901),
     h = n(652215);
 function I(e) {
     let {
@@ -71,12 +71,12 @@ function I(e) {
         p = (0, i.bG)([u.A], () => u.A.getPremiumTypeSubscription()),
         m = (0, i.bG)([E.A], () => E.A.getPremiumTypeOverride()),
         g = l(s.t["2pG5Ga"], "2026-11-nitro-mking-page-main-cta", "element1", o),
-        T = (0, A.TT)();
+        T = (0, f.TT)();
     if (null != T) return { buttonText: T, disabled: !1 };
     let S = a ?? s.intl.string(g),
         N = null != p ? (0, _.EL)(p) : null,
         C = void 0 !== m ? m : null != N ? (0, _.m6)(N.planId) : I?.premiumType,
-        O = t === f.pe.TIER_2 && null != C && [f.PremiumTypes.TIER_0, f.PremiumTypes.TIER_1].includes(C),
+        O = t === A.pe.TIER_2 && null != C && [A.PremiumTypes.TIER_0, A.PremiumTypes.TIER_1].includes(C),
         R = null != n && null != N && N?.planId !== n;
     (O || R) && (S = s.intl.string(s.t.IJI7yk));
     let y = null != p && (0, _.Nc)(p);
@@ -87,11 +87,11 @@ function I(e) {
             let t,
                 n,
                 { ctaSubscriptionSkuId: i, currentPremiumType: r, isSwitchingDisabled: a, subscription: l } = e;
-            if (null != i && i !== f.pe.LEGACY && i !== f.pe.TIER_0 && i !== f.pe.TIER_1 && i !== f.pe.TIER_2)
+            if (null != i && i !== A.pe.LEGACY && i !== A.pe.TIER_0 && i !== A.pe.TIER_1 && i !== A.pe.TIER_2)
                 return { disabledButtonText: t, disabledButtonTooltipText: n };
-            let o = null != i ? f.WN[(0, _.mH)(i)] : null,
-                d = null != o ? f.ci[o] : null,
-                c = null != r ? f.ci[r] : null;
+            let o = null != i ? A.WN[(0, _.mH)(i)] : null,
+                d = null != o ? A.ci[o] : null,
+                c = null != r ? A.ci[r] : null;
             return (
                 a
                     ? (n = (0, _.Q8)(l) ?? void 0)
@@ -99,7 +99,7 @@ function I(e) {
                       ? ((t = s.intl.string(s.t["2pG5Ga"])), (n = s.intl.string(s.t.jXaaRk)))
                       : null != o && null != r && o === r
                         ? ((t = s.intl.string(s.t.ymSxhy)), (n = s.intl.string(s.t.jXaaRk)))
-                        : null == o && null != r && r === f.PremiumTypes.TIER_2 && (n = s.intl.string(s.t.jXaaRk)),
+                        : null == o && null != r && r === A.PremiumTypes.TIER_2 && (n = s.intl.string(s.t.jXaaRk)),
                 { disabledButtonText: t, disabledButtonTooltipText: n }
             );
         })({ ctaSubscriptionSkuId: t, currentPremiumType: C, isSwitchingDisabled: y, subscription: p });

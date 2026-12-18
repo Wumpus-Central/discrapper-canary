@@ -10,8 +10,8 @@ var i = n(439372),
     u = n(458977),
     _ = n(696016),
     E = n(171251),
-    A = n(826685),
-    f = n(876474),
+    f = n(826685),
+    A = n(876474),
     h = n(190443);
 function I(e, t) {
     return !!c.Ay.getEnableAutoclipping() && d.A.hasCapability(t ?? (0, o.av)()?.id, e);
@@ -51,8 +51,8 @@ class p extends i.A {
                 {
                     type: "application",
                     name: "league-of-legends",
-                    applicationId: f.m,
-                    isEnabled: () => I(_.pZ.GAME_EVENTS, f.m),
+                    applicationId: A.m,
+                    isEnabled: () => I(_.pZ.GAME_EVENTS, A.m),
                     importHandler: () => n.e(95052).then(n.bind(n, 743047)),
                 },
                 {
@@ -65,8 +65,8 @@ class p extends i.A {
                 {
                     type: "application",
                     name: "dota-gsi",
-                    applicationId: A.b,
-                    isEnabled: () => I(_.pZ.GAME_EVENTS, A.b),
+                    applicationId: f.b,
+                    isEnabled: () => I(_.pZ.GAME_EVENTS, f.b),
                     importHandler: () => n.e(536642).then(n.bind(n, 442969)),
                 },
                 {

@@ -68,8 +68,8 @@ n.d(
                 email: i,
                 emailToken: d,
                 password: c,
-                avatar: A,
-                avatarDescription: f,
+                avatar: f,
+                avatarDescription: A,
                 avatarId: h,
                 avatarDecoration: I,
                 newPassword: p,
@@ -87,8 +87,8 @@ n.d(
                 email: i,
                 email_token: d,
                 password: c,
-                avatar: A,
-                avatar_description: f,
+                avatar: f,
+                avatar_description: A,
                 avatar_id: h,
                 discriminator: n,
                 global_name: m,
@@ -115,7 +115,7 @@ n.d(
                 E(R, { headers: s.A.buildHeadersForMd5({ [l.f.USER_DEFAULT_PROFILE_AVATAR]: O }) }).then(
                     (e) => (
                         a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SUBMIT_SUCCESS" }),
-                        (null != A || null != h) && a.h.dispatch({ type: "RECENT_AVATARS_UPDATE" }),
+                        (null != f || null != h) && a.h.dispatch({ type: "RECENT_AVATARS_UPDATE" }),
                         e
                     ),
                     (e) => (a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SUBMIT_FAILURE", errors: e.body }), e),

@@ -10,8 +10,8 @@ var r = n(503698),
     u = n(778712),
     _ = n(662090),
     E = n(571694),
-    A = n(47167),
-    f = n(713654),
+    f = n(47167),
+    A = n(713654),
     h = n(769015),
     I = n(106191),
     p = n(719067),
@@ -53,16 +53,16 @@ function k(e) {
         mentions: u = 0,
         isMentionLowImportance: _,
         trailing: E,
-        ariaLabel: A,
-        ...f
+        ariaLabel: f,
+        ...A
     } = e;
     return (0, i.jsx)(P.Q7, {
-        ...f,
-        className: a()(w.Ke, f.className),
-        "aria-label": A,
+        ...A,
+        className: a()(w.Ke, A.className),
+        "aria-label": f,
         children: (0, i.jsxs)("div", {
             className: w.nM,
-            "aria-hidden": null != A || void 0,
+            "aria-hidden": null != f || void 0,
             children: [
                 (0, i.jsx)("div", { className: w.Kk, children: t }),
                 (0, i.jsxs)("div", {
@@ -141,10 +141,10 @@ function F(e) {
             [t, n],
         ),
         E = (0, s.bG)([b.Ay], () => (null != r ? b.Ay.getVoiceStates(t.guild_id)[t.id] : void 0), [t, r]),
-        h = (0, f.gU)(t),
-        I = (0, A.m1)(t, L.default, y.A),
-        p = null != o ? (0, A.m1)(o, L.default, y.A) : null,
-        m = null != d ? (0, A.m1)(d, L.default, y.A).trim() : "",
+        h = (0, A.gU)(t),
+        I = (0, f.m1)(t, L.default, y.A),
+        p = null != o ? (0, f.m1)(o, L.default, y.A) : null,
+        m = null != d ? (0, f.m1)(d, L.default, y.A).trim() : "",
         S = null != l && "" !== m ? `${l.name} \xb7 ${m}` : l?.name,
         O = null != p && null != S ? `${S} \u{203A} ${p}` : S,
         v = [U.intl.formatToPlainString(U.t["Vw/da+"], { name: I, type: (0, D.Jg)(t), guild: l?.name }), m, p]
@@ -198,7 +198,7 @@ function V(e) {
             },
             [t],
         ),
-        l = (0, A.m1)(t, L.default, y.A);
+        l = (0, f.m1)(t, L.default, y.A);
     return (0, i.jsx)(k, {
         ...n,
         icon: (0, i.jsx)(c.eu, {

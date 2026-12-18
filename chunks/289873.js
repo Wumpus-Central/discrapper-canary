@@ -18,7 +18,7 @@ function _(e) {
     let { type: t = "wanderingCubes", animated: n = !0, className: i, itemClassName: s, ...u } = e,
         { i18n: _ } = (0, d.G9)(),
         { reducedMotion: E } = a.useContext(o.C),
-        A = E.enabled
+        f = E.enabled
             ? (function (e) {
                   switch (e) {
                       case "wanderingCubes":
@@ -29,20 +29,20 @@ function _(e) {
                   }
               })(t)
             : t,
-        f = u["aria-label"] ?? _.SPINNER_LOADING_LABEL;
-    if ("spinningCircle" === A || "spinningCircleSimple" === A)
+        A = u["aria-label"] ?? _.SPINNER_LOADING_LABEL;
+    if ("spinningCircle" === f || "spinningCircleSimple" === f)
         return (0, r.jsx)("div", {
-            className: l()(c.spinner, c[A], i, { [c.stopAnimation]: !n }),
+            className: l()(c.spinner, c[f], i, { [c.stopAnimation]: !n }),
             role: "img",
             ...u,
-            "aria-label": f,
+            "aria-label": A,
             children: (0, r.jsx)("div", {
                 className: c.spinningCircleInner,
                 children: (0, r.jsxs)("svg", {
                     className: c.circular,
                     viewBox: "25 25 50 50",
                     children: [
-                        "spinningCircle" === A &&
+                        "spinningCircle" === f &&
                             (0, r.jsxs)(r.Fragment, {
                                 children: [
                                     (0, r.jsx)("circle", {
@@ -68,14 +68,14 @@ function _(e) {
     return (0, r.jsx)("span", {
         className: l()(c.spinner, i, { [c.stopAnimation]: !n }),
         role: "img",
-        "aria-label": f,
+        "aria-label": A,
         ...u,
         children: (0, r.jsxs)("span", {
-            className: l()(c.inner, c[A]),
+            className: l()(c.inner, c[f]),
             children: [
                 (0, r.jsx)("span", { className: h }),
                 (0, r.jsx)("span", { className: h }),
-                "pulsingEllipsis" === A || "lowMotion" === A ? (0, r.jsx)("span", { className: h }) : null,
+                "pulsingEllipsis" === f || "lowMotion" === f ? (0, r.jsx)("span", { className: h }) : null,
             ],
         }),
     });

@@ -10,8 +10,8 @@ var r,
     u = n(865116),
     _ = n(860840),
     E = n(795129),
-    A = n(274652);
-let f = (0, n(945810).mj)({
+    f = n(274652);
+let A = (0, n(945810).mj)({
     name: "2025-09-image-attachment-mezzanine-v2",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -161,11 +161,11 @@ class w extends C.Ay {
             (this.currentSize = e.file?.size ?? 0),
             (this.reactNativeFileIndex = n),
             null != i && (this.allowOptimization = i),
-            e.platform === A.x.WEB &&
+            e.platform === f.x.WEB &&
                 null != e.compressionMetadata &&
                 ((this.mimeType = e.compressionMetadata.originalContentType),
                 (this.preCompressionSize = e.compressionMetadata.preCompressionSize)),
-            e.platform === A.x.WEB && null != e.originalMd5 && (this._originalMd5 = e.originalMd5),
+            e.platform === f.x.WEB && null != e.originalMd5 && (this._originalMd5 = e.originalMd5),
             this.applyItemConversionAnalytics(),
             (this._abortController = new AbortController()),
             null != this.origin &&
@@ -184,7 +184,7 @@ class w extends C.Ay {
         (this.emit("progress", n, i, r), (this.loaded = n));
     };
     retryOpts() {
-        return this.item.platform === A.x.REACT_NATIVE
+        return this.item.platform === f.x.REACT_NATIVE
             ? {
                   timeout: +g.A.Millis.HOUR,
                   backoff: new l.A(0.5 * g.A.Millis.SECOND, 30 * g.A.Millis.MINUTE),
@@ -193,7 +193,7 @@ class w extends C.Ay {
             : { timeout: +g.A.Millis.HOUR, retries: 12, backoff: new l.A() };
     }
     createAttachmentUrlRetryOpts() {
-        return this.item.platform === A.x.REACT_NATIVE
+        return this.item.platform === f.x.REACT_NATIVE
             ? {
                   timeout: { response: 30 * g.A.Millis.SECOND, deadline: 30 * g.A.Millis.MINUTE },
                   backoff: new l.A(0.5 * g.A.Millis.SECOND, 60 * g.A.Millis.SECOND),
@@ -205,7 +205,7 @@ class w extends C.Ay {
         return d.A.buildHeadersForMd5(this._originalMd5);
     }
     supportsResume() {
-        return this._libdiscoreEnabled || this.item.platform !== A.x.REACT_NATIVE;
+        return this._libdiscoreEnabled || this.item.platform !== f.x.REACT_NATIVE;
     }
     async uploadFileToCloud() {
         let e, t;
@@ -213,11 +213,11 @@ class w extends C.Ay {
         return (
             D.log(
                 `Uploading ${this.id}`,
-                this.item.platform === A.x.REACT_NATIVE
+                this.item.platform === f.x.REACT_NATIVE
                     ? `filename=${this.item.filename}, uri=${this.item.uri}`
                     : `filename=${this.item.file.name}`,
             ),
-            this.item.platform === A.x.REACT_NATIVE
+            this.item.platform === f.x.REACT_NATIVE
                 ? (t =
                       null != (e = { type: this.item.mimeType, uri: this.item.uri, name: this.item.filename }).type &&
                       "application/json" !== e.type
@@ -339,7 +339,7 @@ class w extends C.Ay {
         let e = !1,
             t =
                 this.allowOptimization &&
-                this.item.platform === A.x.WEB &&
+                this.item.platform === f.x.WEB &&
                 !0 !== this.item.imageConversionEvaluated &&
                 null != this.item.file
                     ? (0, y.E5)(this.item.file)
@@ -348,7 +348,7 @@ class w extends C.Ay {
                           ? "jxr"
                           : null
                     : null;
-        if (null != t && this.item.platform === A.x.WEB && null != this.item.file) {
+        if (null != t && this.item.platform === f.x.WEB && null != this.item.file) {
             (null == this.mimeType || "" === this.mimeType) &&
                 (this.mimeType = "heic" === t ? (0, y.II)(this.item.file) : (0, y.NX)(this.item.file));
             let n = this.item.file,
@@ -372,7 +372,7 @@ class w extends C.Ay {
         if (this.isCancelled()) return void this.handleComplete(this.id);
         if (
             this.allowOptimization &&
-            this.item.platform === A.x.WEB &&
+            this.item.platform === f.x.WEB &&
             !e &&
             !0 !== this.item.imageConversionEvaluated
         ) {
@@ -525,7 +525,7 @@ class w extends C.Ay {
         if (null == b) return null;
         let a = (function (e) {
             let { location: t } = e;
-            return f.getConfig({ location: t });
+            return A.getConfig({ location: t });
         })({ location: "CloudUpload.maybeConvertToWebP" });
         if (!a.enabled) return (D.warn(`webp conversion skipped for ${n}: not enabled`), null);
         if (null == e) return (D.warn(`webp conversion skipped for ${n}: no file`), null);
@@ -624,7 +624,7 @@ class w extends C.Ay {
     }
     applyItemConversionAnalytics() {
         let e = this.item;
-        e.platform === A.x.WEB &&
+        e.platform === f.x.WEB &&
             null != e.imageConversionAnalytics &&
             this.applyConversionAnalytics(e.imageConversionAnalytics);
     }

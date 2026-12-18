@@ -9,8 +9,8 @@ var i = n(873298),
     u = n(253932),
     _ = n(471865),
     E = n(967535),
-    A = n(385803),
-    f = n(185928);
+    f = n(385803),
+    A = n(185928);
 n.d(
     t,
     {},
@@ -28,7 +28,7 @@ n.d(
                         let { customUserThemeSettings: t } = u.eh.getSetting();
                         return (0, l.lo)(t)
                             ? { theme: d.A.theme, customThemeSettings: t }
-                            : c.Ay.useSystemTheme === f.Q_.ON
+                            : c.Ay.useSystemTheme === A.Q_.ON
                               ? { theme: "system" }
                               : { theme: d.A.theme };
                     })(),
@@ -36,7 +36,7 @@ n.d(
         },
         e: function (e, t) {
             let { theme: n, backgroundGradientPresetId: s, customThemeSettings: d } = e,
-                c = null != s ? A.ag[s] : null;
+                c = null != s ? f.ag[s] : null;
             if (null != c) {
                 ((0, o.X8)({ isPersisted: !0, analyticsLocations: t, themeName: i.ju[c.id] }),
                     (0, a.bc)(c.id),

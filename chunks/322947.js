@@ -11,8 +11,8 @@ var i,
     _ = n(651139),
     E = n(70909);
 n(321073);
-var A = n(404144),
-    f = n.n(A),
+var f = n(404144),
+    A = n.n(f),
     h = n(480664),
     I = n.n(h),
     p = n(811315),
@@ -833,7 +833,7 @@ class W extends N.A {
                                         (u.bytesReceived = d?.bytesReceived ?? r ?? void 0),
                                     (d?.bytesSent == null && (null == a || Number.isNaN(a))) ||
                                         (u.bytesSent = d?.bytesSent ?? a ?? void 0));
-                                let { screenshare: _, camera: E, audioDevice: A } = s;
+                                let { screenshare: _, camera: E, audioDevice: f } = s;
                                 return {
                                     mediaEngineConnectionId: e,
                                     transport: u,
@@ -848,7 +848,7 @@ class W extends N.A {
                                               }
                                             : null,
                                     clips: c,
-                                    audioDevice: A,
+                                    audioDevice: f,
                                     rtp: { inbound: o, outbound: l },
                                 };
                             })(this.mediaEngineConnectionId, t, this.remoteVideoSinkWants, this.localVideoSinkWants),
@@ -1187,8 +1187,8 @@ class W extends N.A {
                     useQuartzCapturer: u,
                     allowScreenCaptureKit: _,
                     videoHookStaleFrameTimeoutMs: E,
-                    graphicsCaptureStaleFrameTimeoutMs: A,
-                    hdrCaptureMode: f,
+                    graphicsCaptureStaleFrameTimeoutMs: f,
+                    hdrCaptureMode: A,
                     enableGlobalFramePoolLock: h,
                     useGraphicsCaptureDirtyRegions: I,
                     videoHookAllowDx12: p,
@@ -1215,8 +1215,8 @@ class W extends N.A {
                                   useQuartzCapturer: u,
                                   allowScreenCaptureKit: _,
                                   videoHookStaleFrameTimeoutMs: E,
-                                  graphicsCaptureStaleFrameTimeoutMs: A,
-                                  hdrCaptureMode: f,
+                                  graphicsCaptureStaleFrameTimeoutMs: f,
+                                  hdrCaptureMode: A,
                                   enableGlobalFramePoolLock: h,
                                   useGraphicsCaptureDirtyRegions: I,
                                   videoHookAllowDx12: p,
@@ -1616,7 +1616,7 @@ class W extends N.A {
                     r = t.lost - n.lost;
                 if (0 === i) this.emit(u.y.OutboundLossRate, 0);
                 else if (i > 0 && r >= 0) {
-                    let e = f()(r / (i + r), 0, 1);
+                    let e = A()(r / (i + r), 0, 1);
                     this.emit(u.y.OutboundLossRate, 100 * e);
                 }
                 let a = e.rtp.outbound.filter((e) => "audio" === e.type)[0],
@@ -1734,8 +1734,8 @@ function Y(e, t) {
                 containerId: u,
                 effects: _,
                 macosTransportType: E,
-                windowsEndpointFormFactor: A,
-                windowsDeviceService: f,
+                windowsEndpointFormFactor: f,
+                windowsDeviceService: A,
                 windowsDeviceDescription: h,
                 windowsDeviceInterfaceFriendlyName: I,
             } = t;
@@ -1756,8 +1756,8 @@ function Y(e, t) {
                     containerId: u,
                     effects: _,
                     macosTransportType: E,
-                    windowsEndpointFormFactor: A,
-                    windowsDeviceService: f,
+                    windowsEndpointFormFactor: f,
+                    windowsDeviceService: A,
                     windowsDeviceDescription: h,
                     windowsDeviceInterfaceFriendlyName: I,
                 }
@@ -2241,7 +2241,7 @@ class er extends d.A {
                 hdrCaptureMode: u,
                 videoHookAllowDx12: _,
                 minCaptureWidth: E,
-                minCaptureHeight: A,
+                minCaptureHeight: f,
             } = e.desktopDescription;
         ((this.clipsRecordingEventContext = { id: r, soundshareId: a, applicationName: e.applicationName }),
             this.registerClipsRecordingEventHandler(),
@@ -2259,9 +2259,9 @@ class er extends d.A {
                 bitrateKbps: ei(e.bitratePercent),
                 videoEncoderExperiments: e.videoEncoderExperiments,
                 minCaptureWidth: E,
-                minCaptureHeight: A,
+                minCaptureHeight: f,
             }));
-        let [f, h] = null != r ? r.split(":") : ["", ""];
+        let [A, h] = null != r ? r.split(":") : ["", ""];
         t.setClipsSource({ id: h, soundshareId: null != a ? a : 0 });
     }
     startSnapshotCapture(e, t) {
@@ -2430,30 +2430,30 @@ class er extends d.A {
                     trimEndMs: _,
                     userId: E,
                 } = e,
-                A = null != E;
+                f = null != E;
             if (
-                A
+                f
                     ? null == t.saveClipForUser && null == t.saveClipForUserWithTime
                     : null == t.setClipBufferLength || (null == t.saveClip && null == t.saveClipWithTime)
             )
                 return void i("unsupported");
-            function f(e, t, n) {
+            function A(e, t, n) {
                 return r(e, n, t, void 0);
             }
             function h(e, t, n) {
                 return r(e, t, void 0, n);
             }
-            A
+            f
                 ? null != t.saveClipForUserWithTime
                     ? t.saveClipForUserWithTime(E, s, l, d ?? null, c ?? null, u ?? null, _ ?? null, h, a, o)
                     : (0, P.$b)(B.CLIPS_THUMBNAIL)
-                      ? t.saveClipForUser?.(E, s, l, f, a, o)
-                      : t.saveClipForUser?.(E, s, l, f, a)
+                      ? t.saveClipForUser?.(E, s, l, A, a, o)
+                      : t.saveClipForUser?.(E, s, l, A, a)
                 : null != t.saveClipWithTime
                   ? t.saveClipWithTime(s, l, d ?? null, c ?? null, u ?? null, _ ?? null, h, a, o)
                   : (0, P.$b)(B.CLIPS_THUMBNAIL)
-                    ? t.saveClip?.(s, l, f, a, o)
-                    : t.saveClip?.(s, l, f, a);
+                    ? t.saveClip?.(s, l, A, a, o)
+                    : t.saveClip?.(s, l, A, a);
         });
     }
     updateClipMetadata(e, t) {

@@ -13,13 +13,13 @@ n.d(
     {
         A: function (e) {
             let { location: t, applicationId: n, frameId: u, centerButton: _ = !1, ...E } = e,
-                { parentAnalyticsLocation: A } = (0, s.Ay)(),
-                f = _ ? d.l : d.A;
-            return (0, i.jsx)(f, {
+                { parentAnalyticsLocation: f } = (0, s.Ay)(),
+                A = _ ? d.l : d.A;
+            return (0, i.jsx)(A, {
                 ...E,
                 isTrayButton: !1,
                 onClick: function () {
-                    ((0, l.XJ)(A, l.OP.LEAVE_ACTIVITY),
+                    ((0, l.XJ)(f, l.OP.LEAVE_ACTIVITY),
                         null != u ? (0, o.r)(u) : (0, a.d)({ location: t, applicationId: n, showFeedback: !0 }));
                 },
                 iconComponent: r.DoorExitIcon,

@@ -10,53 +10,53 @@ var i = n(439372),
     u = n(287809),
     _ = n(486020),
     E = n(403362),
-    A = n(427262),
-    f = n(77729);
+    f = n(427262),
+    A = n(77729);
 let h = new (n(626584).A)("IntentsBindings");
 function I() {
-    return f.A?.features.supports("intents") ?? !1;
+    return A.A?.features.supports("intents") ?? !1;
 }
 let p = {
         hasSearch: () => I(),
         hasUserActivity: () => I(),
         clearSearchIndex() {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_CLEAR_INDEX");
+                A.A?.ipc.invoke("DISCORD_SEARCH_CLEAR_INDEX");
             } catch (e) {
                 h.warn(`clearSearchIndex: ${e}`);
             }
         },
         deleteSearchDomains(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_DELETE_DOMAINS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_DELETE_DOMAINS", e);
             } catch (e) {
                 h.warn(`deleteSearchDomains: ${e}`);
             }
         },
         deleteSearchItems(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_DELETE_ITEMS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_DELETE_ITEMS", e);
             } catch (e) {
                 h.warn(`deleteSearchItems: ${e}`);
             }
         },
         indexDomains(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_SEARCH_INDEX_DOMAINS", e);
+                A.A?.ipc.invoke("DISCORD_SEARCH_INDEX_DOMAINS", e);
             } catch (e) {
                 h.warn(`indexDomains: ${e}`);
             }
         },
         resignActivity() {
             try {
-                f.A?.ipc.invoke("DISCORD_INTENTS_RESIGN_ACTIVITY");
+                A.A?.ipc.invoke("DISCORD_INTENTS_RESIGN_ACTIVITY");
             } catch (e) {
                 h.warn(`resignActivity: ${e}`);
             }
         },
         setActivity(e) {
             try {
-                f.A?.ipc.invoke("DISCORD_INTENTS_SET_ACTIVITY", e);
+                A.A?.ipc.invoke("DISCORD_INTENTS_SET_ACTIVITY", e);
             } catch (e) {
                 h.warn(`setActivity: ${e}`);
             }
@@ -105,14 +105,14 @@ function C(e, t) {
         (_.push(e), _.push(t), o.push(e));
     }
     null != t && (_.push(t.name), o.push(t.name));
-    let A = i + (o.length > 0 ? ` (${o.join(", ")})` : ""),
-        f = g.BVt.CHANNEL(t?.id ?? g.ME, e.id);
+    let f = i + (o.length > 0 ? ` (${o.join(", ")})` : ""),
+        A = g.BVt.CHANNEL(t?.id ?? g.ME, e.id);
     return {
-        id: f,
-        relatedUniqueIdentifier: f,
+        id: A,
+        relatedUniqueIdentifier: A,
         type: "url",
-        title: A,
-        displayName: A,
+        title: f,
+        displayName: f,
         thumbnailURL: N((0, r.Y)(e, 128, !1)),
         rankingHint: e.type === g.rbe.DM ? 75 : 50,
         keywords: _,
@@ -171,11 +171,11 @@ function y(e) {
                     ) {
                         let [n] = e.recipients.map(u.default.getUser).filter(E.Vq);
                         if (null != n) {
-                            let e = A.Ay.getGlobalName(n);
+                            let e = f.Ay.getGlobalName(n);
                             (null != e && t.push(e), t.push(n.username), t.push("@" + n.username));
                             let i = d.A.getNickname(n.id);
                             null != i && t.push(i);
-                            let r = A.Ay.getName(n);
+                            let r = f.Ay.getName(n);
                             null != r && t.push(r);
                         }
                     }

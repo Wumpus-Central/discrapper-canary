@@ -17,15 +17,15 @@ n.d(
                     showPending: u = !1,
                     animateOnHover: _ = !1,
                     avatarOverride: E,
-                    avatarDecorationOverride: A,
+                    avatarDecorationOverride: f,
                 } = e,
-                f = (0, r.bG)([o.default], () => o.default.getUser(t)),
+                A = (0, r.bG)([o.default], () => o.default.getUser(t)),
                 {
                     avatarSrc: h,
                     isAvatarAnimating: I,
                     eventHandlers: p,
                 } = (0, d.A)({
-                    user: f,
+                    user: A,
                     guildId: n,
                     size: (0, a.FT)(c),
                     showPending: u,
@@ -37,9 +37,9 @@ n.d(
                     avatarDecorationSrc: g,
                     eventHandlers: T,
                 } = (0, l.A)({
-                    user: f,
+                    user: A,
                     guildId: n,
-                    avatarDecorationOverride: A,
+                    avatarDecorationOverride: f,
                     size: (0, s.T)(c),
                     onlyAnimateOnHoverOrFocus: _,
                 });

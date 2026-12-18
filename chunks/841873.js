@@ -58,15 +58,15 @@ let _ = new ("u" < typeof TextDecoder ? (0, e.require)("util").TextDecoder : Tex
 function E(e, t) {
     return ((e >>>= 0), _.decode(s().subarray(e, e + t)));
 }
-function A(e) {
+function f(e) {
     let t = i.__externref_table_alloc();
     return (i.__wbindgen_export_4.set(t, e), t);
 }
-function f(e, t) {
+function A(e, t) {
     try {
         return e.apply(this, t);
     } catch (t) {
-        let e = A(t);
+        let e = f(t);
         i.__wbindgen_exn_store(e);
     }
 }
@@ -187,7 +187,7 @@ n.d(
             return setTimeout(e, t);
         },
         Dn: function () {
-            return f(function (e) {
+            return A(function (e) {
                 return e.next();
             }, arguments);
         },
@@ -195,7 +195,7 @@ n.d(
             return e.put(t, n);
         },
         EH: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 return new Response(e, t);
             }, arguments);
         },
@@ -259,7 +259,7 @@ n.d(
             e.set(t, n >>> 0);
         },
         HS: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 return Reflect.has(e, t);
             }, arguments);
         },
@@ -274,7 +274,7 @@ n.d(
         },
         Jp: function (e) {
             let t = e.byobRequest;
-            return h(t) ? 0 : A(t);
+            return h(t) ? 0 : f(t);
         },
         LC: function (e) {
             let t = e.original;
@@ -296,7 +296,7 @@ n.d(
             return clearTimeout(e);
         },
         NG: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 return setTimeout(e, t);
             }, arguments);
         },
@@ -305,7 +305,7 @@ n.d(
         },
         Ng: function (e) {
             let t = e.view;
-            return h(t) ? 0 : A(t);
+            return h(t) ? 0 : f(t);
         },
         Nh: function (e, t) {
             e.body = t;
@@ -334,7 +334,7 @@ n.d(
             return i.memory;
         },
         QH: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 e.enqueue(t);
             }, arguments);
         },
@@ -348,7 +348,7 @@ n.d(
             throw Error(E(e, t));
         },
         RG: function () {
-            return f(function () {
+            return A(function () {
                 return new AbortController();
             }, arguments);
         },
@@ -356,7 +356,7 @@ n.d(
             return e[t >>> 0];
         },
         RR: function () {
-            return f(function () {
+            return A(function () {
                 return new Headers();
             }, arguments);
         },
@@ -379,7 +379,7 @@ n.d(
             return t;
         },
         Tb: function () {
-            return f(function (e, t, n, i, r) {
+            return A(function (e, t, n, i, r) {
                 e.append(E(t, n), E(i, r));
             }, arguments);
         },
@@ -401,12 +401,12 @@ n.d(
             return e.done;
         },
         Xc: function () {
-            return f(function (e) {
+            return A(function (e) {
                 return e.caches;
             }, arguments);
         },
         Y6: function () {
-            return f(function (e) {
+            return A(function (e) {
                 return JSON.stringify(e);
             }, arguments);
         },
@@ -463,7 +463,7 @@ n.d(
             e.method = E(t, n);
         },
         _i: function () {
-            return f(function (e) {
+            return A(function (e) {
                 return e.arrayBuffer();
             }, arguments);
         },
@@ -503,12 +503,12 @@ n.d(
             return e.byteOffset;
         },
         dS: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 e.respond(t >>> 0);
             }, arguments);
         },
         dz: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 return Reflect.get(e, t);
             }, arguments);
         },
@@ -553,7 +553,7 @@ n.d(
         },
         fb: function () {
             let e = "u" < typeof self ? null : self;
-            return h(e) ? 0 : A(e);
+            return h(e) ? 0 : f(e);
         },
         gG: function (e) {
             let t;
@@ -598,7 +598,7 @@ n.d(
             return new Uint8Array(e, t >>> 0, n >>> 0);
         },
         he: function () {
-            return f(function (e, t, n) {
+            return A(function (e, t, n) {
                 return new Request(E(e, t), n);
             }, arguments);
         },
@@ -607,17 +607,17 @@ n.d(
         },
         ii: function () {
             let e = void 0 === n.g ? null : n.g;
-            return h(e) ? 0 : A(e);
+            return h(e) ? 0 : f(e);
         },
         j1: function (e, t, n) {
             return e.open(E(t, n));
         },
         jn: function (e) {
             let t = e.performance;
-            return h(t) ? 0 : A(t);
+            return h(t) ? 0 : f(t);
         },
         ju: function () {
-            return f(function (e, t, n, i, r) {
+            return A(function (e, t, n, i, r) {
                 e.set(E(t, n), E(i, r));
             }, arguments);
         },
@@ -625,7 +625,7 @@ n.d(
             return e.queueMicrotask;
         },
         k4: function () {
-            return f(function (e) {
+            return A(function (e) {
                 return new Blob(e);
             }, arguments);
         },
@@ -666,7 +666,7 @@ n.d(
             }
         },
         o: function () {
-            return f(function (e) {
+            return A(function (e) {
                 e.close();
             }, arguments);
         },
@@ -733,13 +733,13 @@ ${t.stack}`
             (u().setInt32(e + 4, a, !0), u().setInt32(e + 0, n, !0));
         },
         s5: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 var n;
                 globalThis.crypto.getRandomValues(((n = e >>> 0), s().subarray(n / 1, n / 1 + t)));
             }, arguments);
         },
         sQ: function () {
-            return f(function (e) {
+            return A(function (e) {
                 e.close();
             }, arguments);
         },
@@ -808,21 +808,21 @@ ${t.stack}`
             i.crash();
         },
         w2: function () {
-            return f(function (e, t, n) {
+            return A(function (e, t, n) {
                 return Reflect.set(e, t, n);
             }, arguments);
         },
         w6: function () {
             let e = "u" < typeof globalThis ? null : globalThis;
-            return h(e) ? 0 : A(e);
+            return h(e) ? 0 : f(e);
         },
         w9: function () {
-            return f(function (e, t, n) {
+            return A(function (e, t, n) {
                 return e.call(t, n);
             }, arguments);
         },
         wH: function () {
-            return f(function (e, t) {
+            return A(function (e, t) {
                 return e.call(t);
             }, arguments);
         },
@@ -834,7 +834,7 @@ ${t.stack}`
         },
         x0: function () {
             let e = "u" < typeof window ? null : window;
-            return h(e) ? 0 : A(e);
+            return h(e) ? 0 : f(e);
         },
         x6: function (e) {
             return e.byteLength;

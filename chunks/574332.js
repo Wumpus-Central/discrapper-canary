@@ -10,8 +10,8 @@ var i = n(481613),
     u = n(869733),
     _ = n(80703),
     E = n(620632),
-    A = n(205693),
-    f = n(933681),
+    f = n(205693),
+    A = n(933681),
     h = n(73153),
     I = n(181658),
     p = n(178253),
@@ -75,7 +75,7 @@ var T = n(612200),
 let eu = "invite",
     e_ = null;
 class eE extends Error {}
-function eA(e) {
+function ef(e) {
     let t = {};
     switch (e.target_type) {
         case o.y.STREAM:
@@ -101,7 +101,7 @@ function eA(e) {
         t
     );
 }
-function ef(e, t) {
+function eA(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [];
     j.A.addConditionalChangeListener(() => {
         let r = j.A.getChannel(e),
@@ -132,7 +132,7 @@ function ef(e, t) {
                                   isApplicationBypassInvite: E,
                               } = r ?? {};
                           if (!_ && !E && !r?.forceTransition && l && Q.A.getGuildId() !== t) return;
-                          let { type: f } = i,
+                          let { type: A } = i,
                               h = j.A.getChannel(i.id),
                               I = (function (e, t, n) {
                                   if (n?.targetType === o.y.ROLE_SUBSCRIPTIONS_PURCHASE)
@@ -150,11 +150,11 @@ function ef(e, t) {
                                       ? t.id
                                       : (W.A.getDefaultChannel(e, !0, es.xBc.CREATE_INSTANT_INVITE)?.id ?? t.id);
                               })(t, i, r),
-                              p = f === es.rbe.GUILD_STAGE_VOICE,
+                              p = A === es.rbe.GUILD_STAGE_VOICE,
                               T = r?.targetChannelId != null && I === r.targetChannelId,
                               S = T ? r?.targetMessageId : void 0,
                               N = es.BVt.CHANNEL(t, I, S);
-                          (I === i.id && (0, V.QE)(f) && r?.autoJoin !== !1
+                          (I === i.id && (0, V.QE)(A) && r?.autoJoin !== !1
                               ? (0, y.B)(() => {
                                     Promise.all([
                                         Promise.resolve().then(n.bind(n, 597798)),
@@ -167,7 +167,7 @@ function ef(e, t) {
                                                         (0, F.pX)(N));
                                                     return;
                                                 }
-                                                (r?.muteOnJoinVoiceChannel && s.setSelfMute(A.x.DEFAULT, !0),
+                                                (r?.muteOnJoinVoiceChannel && s.setSelfMute(f.x.DEFAULT, !0),
                                                     n.selectVoiceChannel(I),
                                                     c === o.y.STREAM &&
                                                         null != d &&
@@ -229,7 +229,7 @@ function ef(e, t) {
 }
 async function eh(e) {
     let { guild_id: t, channel_id: n } = e;
-    (0, P.Fd)(e) && null != n ? ef(n) : await er.A.transitionToGuildSync(t);
+    (0, P.Fd)(e) && null != n ? eA(n) : await er.A.transitionToGuildSync(t);
 }
 function eI(e, t) {
     let {
@@ -348,7 +348,7 @@ let em = {
                 url: es.Rsh.INVITE_FRIEND_MEMBERS(e),
                 trackedActionData: {
                     event: a.NetworkActionNames.INVITE_FRIEND_MEMBERS_FETCH,
-                    properties: (t) => (0, f.e0)({ code: e, friend_count: t?.body?.friend_member_ids?.length ?? 0 }),
+                    properties: (t) => (0, A.e0)({ code: e, friend_count: t?.body?.friend_member_ids?.length ?? 0 }),
                 },
                 rejectWithError: !0,
             });
@@ -389,11 +389,11 @@ let em = {
                 context: c,
                 callback: u,
                 skipOnboarding: _,
-                preserveResolvedInviteOnTransientFailure: A,
+                preserveResolvedInviteOnTransientFailure: f,
             } = e,
-            f = (0, w.m0)(o),
+            A = (0, w.m0)(o),
             I = H.default.getSessionId(),
-            m = $.A.getReceivedInstallationIdForInviteCode(f),
+            m = $.A.getReceivedInstallationIdForInviteCode(A),
             g = z.A.getInvite(o);
         if (null != g)
             ((i = g.guild_scheduled_event),
@@ -411,14 +411,14 @@ let em = {
             ? ((0, x.default)(), Promise.reject(new eE()))
             : (h.h.dispatch({ type: "INVITE_ACCEPT", code: o }),
               E.Bo.post({
-                  url: es.Rsh.INVITE(f),
+                  url: es.Rsh.INVITE(A),
                   context: R,
                   oldFormErrors: !0,
                   body: { session_id: I, invite_instance_id: S, received_installation_id: m },
                   rejectWithError: (0, E.fT)(),
               }).then(
                   async (e) => {
-                      (null != m && this.clearReceivedInstallationIdForInviteCode(f),
+                      (null != m && this.clearReceivedInstallationIdForInviteCode(A),
                           h.h.dispatch({ type: "INVITE_ACCEPT_SUCCESS", invite: e.body, code: o }));
                       let t = i ?? P.Ay.getGuildScheduledEvent(s),
                           c = {
@@ -428,8 +428,8 @@ let em = {
                               target_message_id: e.body.target_message_id ?? a,
                           },
                           E = c?.guild_id ?? c?.guild?.id,
-                          A = (0, d.Lt)(c.flags ?? 0, l.Q.IS_GUEST_INVITE);
-                      if (!_ && !A && null != E && c.new_member && !c.show_verification_form) {
+                          f = (0, d.Lt)(c.flags ?? 0, l.Q.IS_GUEST_INVITE);
+                      if (!_ && !f && null != E && c.new_member && !c.show_verification_form) {
                           let { default: e } = await Promise.resolve().then(n.bind(n, 197463));
                           await e({ guildId: E });
                       }
@@ -440,7 +440,7 @@ let em = {
                           (0, T.yO)(el.w_.JOIN_LARGE_GUILD_UNDERAGE),
                           e.body?.code === es.t02.USER_GUILD_JOIN_AGE_RESTRICTED_IOS_DISALLOWED &&
                               (0, N.e)(g?.guild?.id));
-                      let t = !0 === A && g?.state === es.elq.RESOLVED,
+                      let t = !0 === f && g?.state === es.elq.RESOLVED,
                           n = t && e instanceof O.CaptchaCancelError,
                           i = t && !n && (0, et.MU)(e.status);
                       throw (
@@ -463,8 +463,8 @@ let em = {
             skipOnboarding: a,
             callback: (e) => {
                 if (null != e.channel) {
-                    let t = { ...eA(e), autoJoin: s };
-                    ef(e.channel.id, t, i ?? []);
+                    let t = { ...ef(e), autoJoin: s };
+                    eA(e.channel.id, t, i ?? []);
                 }
                 null != r && r(e);
             },
@@ -476,7 +476,7 @@ let em = {
             { channel: s, guild: o, inviter: c } = e;
         if (null == s && null == o && null != c) {
             let e = q.A.isFriend(c.id) ? j.A.getDMFromUserId(c.id) : null;
-            null != e && ef(e, t);
+            null != e && eA(e, t);
             return;
         }
         if (null != o && o.features?.includes(es.GuildFeatures.HUB)) return void U.A.onOpenHubInvite(e);
@@ -484,12 +484,12 @@ let em = {
             _ = (0, d.Lt)(u, l.Q.IS_GUEST_INVITE) || (0, d.Lt)(u, l.Q.IS_APPLICATION_BYPASS);
         if (null != o && !_ && e.new_member && (0, M.h)(o)) return void (0, M.W)(o.id);
         if (null == s) return;
-        let E = eA(e);
+        let E = ef(e);
         (null != n && (E.transitionTo = n),
             null != r && (E.intent = r),
             null != i && (E.muteOnJoinVoiceChannel = i),
             null != a && (E.forceTransition = a),
-            ef(s.id, E));
+            eA(s.id, E));
     },
     openNativeAppModal(e) {
         let t = (0, w.y$)(e),
@@ -517,7 +517,7 @@ let em = {
             o = null != e ? (0, w.y$)(e) : null,
             d = o?.baseCode,
             E = o?.targetMessageId,
-            A = o?.targetChannelId;
+            f = o?.targetChannelId;
         if (
             (h.h.dispatch({ type: "INVITE_APP_OPENING", code: e }),
             null != r().ua && r().ua.toLowerCase().indexOf("googlebot") > -1)
@@ -533,7 +533,7 @@ let em = {
                 username: i,
                 attemptId: t,
                 event: o?.guildScheduledEventId,
-                channel: A,
+                channel: f,
                 message: E,
                 didRegister: a?.didRegister === !0 ? "true" : void 0,
                 iosFallbackLink: `https://discord.com/api/download/mobile?invite_code=${d}`,
@@ -545,7 +545,7 @@ let em = {
                     invite_code: d,
                 }));
         } else {
-            let e = t ?? A;
+            let e = t ?? f;
             ("#" === (l = null != e ? es.BVt.INVITE_PROXY(e, E) : "")[0] && (l = l.slice(1)), (l = `discord://${l}`));
         }
         ei.A.launch(l, (t) => {

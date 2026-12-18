@@ -14,7 +14,7 @@ function E() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : Date.now();
     return e >= c.zv;
 }
-function A(e, t) {
+function f(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : Date.now();
     return n >= _(e, t);
 }
@@ -37,13 +37,13 @@ n.d(
         },
         U5: function (e) {
             let { perk: t, premiumType: n, isCampaignEnabled: i, now: r = Date.now() } = e;
-            return !i || E(r) ? c.S9.HIDDEN : A(t, n, r) ? c.S9.LOCKED : c.S9.SELECTABLE;
+            return !i || E(r) ? c.S9.HIDDEN : f(t, n, r) ? c.S9.LOCKED : c.S9.SELECTABLE;
         },
         VX: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Date.now();
             return t >= e - u && t < e;
         },
-        YY: A,
+        YY: f,
         cC: _,
         iB: E,
         n2: function (e) {
@@ -55,7 +55,7 @@ n.d(
         },
         sD: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Date.now();
-            return A(e, null, t);
+            return f(e, null, t);
         },
         z9: function (e) {
             return e === s.aS.HEXAGON;

@@ -10,8 +10,8 @@ var i = n(284009),
     u = n(24898),
     _ = n(495867),
     E = n(528767),
-    A = n(977997),
-    f = n(403362),
+    f = n(977997),
+    A = n(403362),
     h = n(433061),
     I = n(124697),
     p = n(643501),
@@ -47,13 +47,13 @@ class R extends o.A {
                 ((t = p.default.getAwaitingRemoteSessionInfo()),
                 e.find((e) => {
                     let n = T.hv.has(e.clientInfo.os),
-                        i = null != A.A.getVoiceStateForSession(c.default.getId(), e.sessionId),
+                        i = null != f.A.getVoiceStateForSession(c.default.getId(), e.sessionId),
                         r = null == t || (0, m.X)(t.type) === e.clientInfo.os;
                     return n && r && i;
                 }));
         if (null == n) return null;
         (this.awaitRemoteTimeout.stop(), (0, h.m9)(n.sessionId));
-        let i = A.A.getVoiceStateForSession(c.default.getId(), n.sessionId);
+        let i = f.A.getVoiceStateForSession(c.default.getId(), n.sessionId);
         null != i && O(i);
     };
     handleAudioStateToggle = (e) => {
@@ -64,7 +64,7 @@ class R extends o.A {
             a = c.default.getId(),
             s = p.default.getRemoteSessionId();
         if (null == s) return;
-        let l = A.A.getVoiceStateForSession(a, s);
+        let l = f.A.getVoiceStateForSession(a, s);
         null == l ||
             ((l.selfDeaf !== i || l.selfMute !== r) &&
                 ((0, h.JS)(s, { selfDeaf: i, selfMute: r }),
@@ -81,7 +81,7 @@ class R extends o.A {
                     let { sessionId: t } = e;
                     return null != t ? E.A.getSessionById(t) : null;
                 })
-                .filter(f.Vq);
+                .filter(A.Vq);
             return this.maybeConnect(e);
         }
         let i = t.find((e) => {

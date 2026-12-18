@@ -26,10 +26,10 @@ function E(e) {
         u.get(e)
     );
 }
-function A() {
+function f() {
     return (c.clear(), u.clear(), !0);
 }
-let f = (0, l.xl)();
+let A = (0, l.xl)();
 function h(e) {
     let { channelId: t, command: n } = e;
     I(t, n?.id);
@@ -77,9 +77,9 @@ class p extends i.Ay.Store {
     }
 }
 let m = new p(r.h, {
-    CONNECTION_OPEN: A,
-    LOGOUT: A,
-    CHANNEL_SELECT: A,
+    CONNECTION_OPEN: f,
+    LOGOUT: f,
+    CHANNEL_SELECT: f,
     APPLICATION_COMMAND_AUTOCOMPLETE_REQUEST: function (e) {
         let { nonce: t, channelId: n, query: i, name: r, contextKey: a } = e,
             s = E(n);
@@ -114,14 +114,14 @@ let m = new p(r.h, {
         let r = E(i.channelId);
         null == r.optionNameToAutocompleteQueries.get(i.name) &&
             r.optionNameToAutocompleteQueries.set(i.name, new Map());
-        let l = f && o.A.getActiveOption(i.channelId)?.type === a.n4.INTEGER,
+        let l = A && o.A.getActiveOption(i.channelId)?.type === a.n4.INTEGER,
             u =
                 t?.map((e) => {
                     let { value: t, name_localized: n, name: i } = e;
                     return { displayName: n ?? i, name: i, value: (t = l ? Number(t) : t) };
                 }) ?? [],
-            A = _.get(n),
-            h = null != A ? new Date().getTime() - A.getTime() : 0;
+            f = _.get(n),
+            h = null != f ? new Date().getTime() - f.getTime() : 0;
         return (
             (0, s.zV)(d.HAw.APPLICATION_COMMAND_OPTION_STRING_AUTOCOMPLETE_PERFORMANCE, {
                 duration_ms: h,

@@ -10,14 +10,14 @@ let c = new i.Vy("ConjureFrameScreenCapture"),
     u = null,
     _ = null,
     E = !1,
-    A = [],
-    f = null;
+    f = [],
+    A = null;
 function h() {
     ((E = !0), (_ = null));
 }
 function I(e) {
-    let t = A;
-    for (let n of ((A = []), t)) n(e);
+    let t = f;
+    for (let n of ((f = []), t)) n(e);
 }
 async function p(e) {
     let t,
@@ -79,8 +79,8 @@ function S(e) {
         T(u, !1),
         (u = null),
         (_ = null),
-        null != f && clearTimeout(f),
-        (f = null),
+        null != A && clearTimeout(A),
+        (A = null),
         (0, d.ik)(),
         I(e));
 }
@@ -137,15 +137,15 @@ n.d(
                     );
                 T(u, !0);
             }
-            (null != f && clearTimeout(f),
-                (f = setTimeout(() => S({ status: "capture_failed", reason: "idle" }), 3e4)));
+            (null != A && clearTimeout(A),
+                (A = setTimeout(() => S({ status: "capture_failed", reason: "idle" }), 3e4)));
             let r = Date.now(),
                 a =
                     null != _ && r - _.capturedAt <= 4e3
                         ? _
                         : await new Promise((e) => {
                               let t = setTimeout(() => {
-                                  ((A = A.filter((e) => e !== n)),
+                                  ((f = f.filter((e) => e !== n)),
                                       e(
                                           (0, d.aG)()
                                               ? { status: "timeout", reason: "no frame within 5000ms" }
@@ -155,7 +155,7 @@ n.d(
                               function n(n) {
                                   (clearTimeout(t), e(n));
                               }
-                              A.push(n);
+                              f.push(n);
                           });
             return "status" in a
                 ? ("timeout" === a.status && u?.frameId === e.frameId && (0, d.DD)(t, "timeout"),

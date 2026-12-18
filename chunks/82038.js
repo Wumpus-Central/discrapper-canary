@@ -21,8 +21,8 @@ let _ = new Set(["Enter", " "]),
         "tab",
         "treeitem",
     ]),
-    A = new Set(["PageDown", "PageUp", "Home", "End", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]),
-    f = new Set([
+    f = new Set(["PageDown", "PageUp", "Home", "End", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]),
+    A = new Set([
         "Alt",
         "AltGraph",
         "CapsLock",
@@ -116,7 +116,7 @@ n.d(
                                 : "BUTTON" === e.tagName || ("A" === e.tagName && e.hasAttribute("href"));
                         })(n)) ||
                     r.rx.isActive() ||
-                    f.has(t) ||
+                    A.has(t) ||
                     h.has(t) ||
                     I.has(t)
                 )
@@ -143,7 +143,7 @@ n.d(
                             .some((t) => t.map((e) => e.keyCode).includes(e.keyCode))) ||
                     e.metaKey ||
                     e.ctrlKey ||
-                    A.has(t)
+                    f.has(t)
                 )
                     return !1;
                 let m = "Enter" === t && !e.shiftKey && !e.altKey;

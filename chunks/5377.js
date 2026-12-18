@@ -44,10 +44,10 @@ function E(e, t) {
     }
     return ((t = Array.isArray(t) ? t : t.format), (e) => t[e]);
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return e < 12 ? (n ? "am" : "AM") : n ? "pm" : "PM";
 }
-let f = new (n(626584).A)("DateUtils"),
+let A = new (n(626584).A)("DateUtils"),
     h = Object.create(null);
 function I() {
     let e = d.PZ.getSetting(),
@@ -67,7 +67,7 @@ function p(e) {
     "string" == typeof e ||
         "number" == typeof e ||
         e instanceof Date ||
-        (f.error("Invalid date given to startOfDay", { d: e }), (n = new Date()));
+        (A.error("Invalid date given to startOfDay", { d: e }), (n = new Date()));
     let i = new Date(n),
         r = i.getTime();
     return (t || (r -= 6e4 * i.getTimezoneOffset()), 864e5 * Math.floor(r / 864e5));
@@ -111,7 +111,7 @@ function C(e, t, n) {
                                     weekdays: n,
                                     weekdaysShort: i,
                                     weekdaysMin: a,
-                                    meridiem: s = A,
+                                    meridiem: s = f,
                                     ordinal: l,
                                     longDateFormat: o,
                                     week: d = { dow: 0, doy: 6 },
@@ -140,7 +140,7 @@ function C(e, t, n) {
                             return e;
                         }));
                     let l = [],
-                        f = {
+                        A = {
                             month: !1,
                             dayOfYear: !1,
                             date: !1,
@@ -164,7 +164,7 @@ function C(e, t, n) {
                     for (; h.length > 0;) {
                         switch (h.charAt(0)) {
                             case "M":
-                                if (((f.month = !0), /^MMMM/.test(h))) {
+                                if (((A.month = !0), /^MMMM/.test(h))) {
                                     (I(`localeData.months(_month, "${e}")`), p(4));
                                     continue;
                                 }
@@ -183,7 +183,7 @@ function C(e, t, n) {
                                 (I("_month + 1"), p(1));
                                 continue;
                             case "Q":
-                                if (((f.month = !0), /^Qo/.test(h))) {
+                                if (((A.month = !0), /^Qo/.test(h))) {
                                     (I('localeData.ordinal((_month + 1) / 3, "Q")'), p(2));
                                     continue;
                                 }
@@ -191,7 +191,7 @@ function C(e, t, n) {
                                 continue;
                             case "D":
                                 if (/^DDD/.test(h)) {
-                                    if (((f.dayOfYear = !0), /^DDDD/.test(h))) {
+                                    if (((A.dayOfYear = !0), /^DDDD/.test(h))) {
                                         (I('_doy < 100 ? "0" : ""'), I('_doy < 10 ? "0" : ""'), I("_doy"), p(4));
                                         continue;
                                     }
@@ -202,7 +202,7 @@ function C(e, t, n) {
                                     (I("_doy"), p(3));
                                     continue;
                                 }
-                                if (((f.date = !0), /^DD/.test(h))) {
+                                if (((A.date = !0), /^DD/.test(h))) {
                                     (I('_date < 10 ? "0" : ""'), I("_date"), p(2));
                                     continue;
                                 }
@@ -213,7 +213,7 @@ function C(e, t, n) {
                                 (I("_date"), p(1));
                                 continue;
                             case "d":
-                                if (((f.day = !0), /^dddd/.test(h))) {
+                                if (((A.day = !0), /^dddd/.test(h))) {
                                     (I(`localeData.weekdays(_day, "${e}")`), p(4));
                                     continue;
                                 }
@@ -232,13 +232,13 @@ function C(e, t, n) {
                                 (I("_day"), p(1));
                                 continue;
                             case "e":
-                                ((f.day = !0), I("(_day + 7 - " + +s.week.dow + ") % 7"), p(1));
+                                ((A.day = !0), I("(_day + 7 - " + +s.week.dow + ") % 7"), p(1));
                                 continue;
                             case "E":
-                                ((f.day = !0), I("_day === 0 ? 7 : _day"), p(1));
+                                ((A.day = !0), I("_day === 0 ? 7 : _day"), p(1));
                                 continue;
                             case "w":
-                                if (((f.week = !0), /^ww/.test(h))) {
+                                if (((A.week = !0), /^ww/.test(h))) {
                                     (I('_week < 10 ? "0" : ""'), I("_week"), p(2));
                                     continue;
                                 }
@@ -249,7 +249,7 @@ function C(e, t, n) {
                                 (I("_week"), p(1));
                                 continue;
                             case "W":
-                                if (((f.isoweek = !0), /^WW/.test(h))) {
+                                if (((A.isoweek = !0), /^WW/.test(h))) {
                                     (I('_i_week < 10 ? "0" : ""'), I("_i_week"), p(2));
                                     continue;
                                 }
@@ -260,7 +260,7 @@ function C(e, t, n) {
                                 (I("_i_week"), p(1));
                                 continue;
                             case "Y":
-                                if (((f.year = !0), /^YYYY/.test(h))) {
+                                if (((A.year = !0), /^YYYY/.test(h))) {
                                     (I("_year"), p(4));
                                     continue;
                                 }
@@ -271,7 +271,7 @@ function C(e, t, n) {
                                 (I('_year < 9999 ? _year : "+" + _year'), p(1));
                                 continue;
                             case "g":
-                                if (((f.week = !0), /^gggg/.test(h))) {
+                                if (((A.week = !0), /^gggg/.test(h))) {
                                     (I("_weekYear"), p(4));
                                     continue;
                                 }
@@ -281,7 +281,7 @@ function C(e, t, n) {
                                 }
                                 break;
                             case "G":
-                                if (((f.isoweek = !0), /^GGGG/.test(h))) {
+                                if (((A.isoweek = !0), /^GGGG/.test(h))) {
                                     (I("_i_weekYear"), p(4));
                                     continue;
                                 }
@@ -291,48 +291,48 @@ function C(e, t, n) {
                                 }
                                 break;
                             case "A":
-                                ((f.hour = !0), (f.minutes = !0), I("localeData.meridiem(_hour, _mins, false)"), p(1));
+                                ((A.hour = !0), (A.minutes = !0), I("localeData.meridiem(_hour, _mins, false)"), p(1));
                                 continue;
                             case "a":
-                                ((f.hour = !0), (f.minutes = !0), I("localeData.meridiem(_hour, _mins, true)"), p(1));
+                                ((A.hour = !0), (A.minutes = !0), I("localeData.meridiem(_hour, _mins, true)"), p(1));
                                 continue;
                             case "H":
-                                if (((f.hour = !0), /^HH/.test(h))) {
+                                if (((A.hour = !0), /^HH/.test(h))) {
                                     (I('_hour < 10 ? "0" : ""'), I("_hour"), p(2));
                                     continue;
                                 }
                                 (I("_hour"), p(1));
                                 continue;
                             case "h":
-                                if (((f.hour = !0), /^hh/.test(h))) {
+                                if (((A.hour = !0), /^hh/.test(h))) {
                                     (I('((_hour+11) % 12) < 9 ? "0" : ""'), I("((_hour+11) % 12) + 1"), p(2));
                                     continue;
                                 }
                                 (I("((_hour+11) % 12) + 1"), p(1));
                                 continue;
                             case "k":
-                                if (((f.hour = !0), /^kk/.test(h))) {
+                                if (((A.hour = !0), /^kk/.test(h))) {
                                     (I('_hour > 0 && _hour < 10 ? "0" : ""'), I('_hour === 0 ? "24" : _hour'), p(2));
                                     continue;
                                 }
                                 (I('_hour === 0 ? "24" : _hour'), p(1));
                                 continue;
                             case "m":
-                                if (((f.minutes = !0), /^mm/.test(h))) {
+                                if (((A.minutes = !0), /^mm/.test(h))) {
                                     (I('_mins < 10 ? "0" : ""'), I("_mins"), p(2));
                                     continue;
                                 }
                                 (I("_mins"), p(1));
                                 continue;
                             case "s":
-                                if (((f.seconds = !0), /^ss/.test(h))) {
+                                if (((A.seconds = !0), /^ss/.test(h))) {
                                     (I('_secs < 10 ? "0" : ""'), I("_secs"), p(2));
                                     continue;
                                 }
                                 (I("_secs"), p(1));
                                 continue;
                             case "S":
-                                if (((f.millis = !0), /^SSS/.test(h))) {
+                                if (((A.millis = !0), /^SSS/.test(h))) {
                                     (I('_ms < 100 ? "0" : ""'), I('_ms < 10 ? "0" : ""'), I("_ms"));
                                     let e = /^S{3,9}/.exec(h);
                                     if (null == e) throw Error("ms len regex failed");
@@ -347,7 +347,7 @@ function C(e, t, n) {
                                 (I("Math.floor(_ms / 100)"), p(1));
                                 continue;
                             case "Z":
-                                if (((f.offset = !0), /^ZZ/.test(h))) {
+                                if (((A.offset = !0), /^ZZ/.test(h))) {
                                     (I('_offs >= 0 ? "+" : "-"'),
                                         I('_offH < 10 ? "0" : ""'),
                                         I("_offH"),
@@ -440,27 +440,27 @@ function C(e, t, n) {
                         (I(JSON.stringify(h.charAt(0))), p(1));
                     }
                     let m = "";
-                    (f.date && (m += "var _date = d.get" + (i ? "UTC" : "") + "Date();\n"),
-                        f.month && (m += "var _month = d.get" + (i ? "UTC" : "") + "Month();\n"),
-                        f.dayOfYear &&
+                    (A.date && (m += "var _date = d.get" + (i ? "UTC" : "") + "Date();\n"),
+                        A.month && (m += "var _month = d.get" + (i ? "UTC" : "") + "Month();\n"),
+                        A.dayOfYear &&
                             (m +=
                                 "var _startOfYear = new Date(d.valueOf());\n_startOfYear.set" +
                                 (i ? "UTC" : "") +
                                 "Month(0);\n_startOfYear.set" +
                                 (i ? "UTC" : "") +
                                 "Date(1);\nvar _doy = Math.round((d - _startOfYear) / 864e5) + 1;\n"),
-                        f.day && (m += "var _day = d.get" + (i ? "UTC" : "") + "Day();\n"),
-                        f.year && (m += "var _year = d.get" + (i ? "UTC" : "") + "FullYear();\n"),
-                        f.hour && (m += "var _hour = d.get" + (i ? "UTC" : "") + "Hours();\n"),
-                        f.minutes && (m += "var _mins = d.get" + (i ? "UTC" : "") + "Minutes();\n"),
-                        f.seconds && (m += "var _secs = d.get" + (i ? "UTC" : "") + "Seconds();\n"),
-                        f.millis && (m += "var _ms = d.get" + (i ? "UTC" : "") + "Milliseconds();\n"),
-                        f.offset &&
+                        A.day && (m += "var _day = d.get" + (i ? "UTC" : "") + "Day();\n"),
+                        A.year && (m += "var _year = d.get" + (i ? "UTC" : "") + "FullYear();\n"),
+                        A.hour && (m += "var _hour = d.get" + (i ? "UTC" : "") + "Hours();\n"),
+                        A.minutes && (m += "var _mins = d.get" + (i ? "UTC" : "") + "Minutes();\n"),
+                        A.seconds && (m += "var _secs = d.get" + (i ? "UTC" : "") + "Seconds();\n"),
+                        A.millis && (m += "var _ms = d.get" + (i ? "UTC" : "") + "Milliseconds();\n"),
+                        A.offset &&
                             (i
                                 ? (m += "var _offs = 0, _absOffs = 0, _offH = 0, _offM = 0;")
                                 : (m +=
                                       "var _offs = -d.getTimezoneOffset();\nvar _absOffs = _offs < 0 ? -_offs : _offs;\nvar _offH = Math.floor(_absOffs / 60);\nvar _offM = _absOffs % 60;\n")),
-                        f.week &&
+                        A.week &&
                             (m +=
                                 "var _wend = " +
                                 (s.week.doy - s.week.dow) +
@@ -479,7 +479,7 @@ function C(e, t, n) {
                                 "Date(1);\nvar _doy2 = Math.round((_d2 - _soy2) / 864e5) + 1;\nvar _week = Math.ceil(_doy2 / 7);\nvar _weekYear = _d2.get" +
                                 (i ? "UTC" : "") +
                                 "FullYear();\n"),
-                        f.isoweek &&
+                        A.isoweek &&
                             (m +=
                                 "var _i_wend = 3;\nvar _i_ddw = 4 - d.get" +
                                 (i ? "UTC" : "") +

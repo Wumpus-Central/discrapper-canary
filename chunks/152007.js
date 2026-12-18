@@ -15,10 +15,10 @@ function E(e) {
         .keyBy("threadId")
         .value();
 }
-function A(e) {
-    e.threads?.forEach(f);
-}
 function f(e) {
+    e.threads?.forEach(A);
+}
+function A(e) {
     o.A_.has(e.type) &&
         null != e.member &&
         ((c[e.id] = {
@@ -108,7 +108,7 @@ let g = new m(s.h, {
             (_ = new Set()),
             (c = {}),
             e.guilds.forEach((e) => {
-                A(e);
+                f(e);
             }));
     },
     OVERLAY_INITIALIZE: function (e) {
@@ -120,7 +120,7 @@ let g = new m(s.h, {
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        (E(t.id), A(t));
+        (E(t.id), f(t));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
@@ -128,7 +128,7 @@ let g = new m(s.h, {
     },
     THREAD_CREATE: function (e) {
         let { channel: t } = e;
-        f(t);
+        A(t);
     },
     THREAD_LIST_SYNC: I,
     SEARCH_MESSAGES_SUCCESS: p,

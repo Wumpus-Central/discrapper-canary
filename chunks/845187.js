@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(129230),
     _ = n(253400),
     E = n(652215),
-    A = n(146587),
-    f = n(290782);
+    f = n(146587),
+    A = n(290782);
 let h = "Activity Encourages Hardware Acceleration";
 n.d(
     t,
@@ -38,19 +38,19 @@ n.d(
                     size: "md",
                     transitionState: n,
                     onClose: S,
-                    "aria-label": A.intl.string(A.t.NQkK4l),
-                    title: A.intl.string(A.t.NQkK4l),
+                    "aria-label": f.intl.string(f.t.NQkK4l),
+                    title: f.intl.string(f.t.NQkK4l),
                     actionBarInput: (0, i.jsx)(s.S, {
                         checked: p,
                         onChange: () => m(!p),
-                        label: A.intl.string((0, c.dU)(A.t["5E9SB9"], f.default["2gSvVx"])),
+                        label: f.intl.string((0, c.dU)(f.t["5E9SB9"], A.default["2gSvVx"])),
                         labelType: "secondary",
                     }),
                     actions: [
-                        { variant: "secondary", text: A.intl.string(A.t["Ibf5/h"]), onClick: S },
+                        { variant: "secondary", text: f.intl.string(f.t["Ibf5/h"]), onClick: S },
                         {
                             variant: "primary",
-                            text: A.intl.string(A.t["/wlDqi"]),
+                            text: f.intl.string(f.t["/wlDqi"]),
                             onClick: async function () {
                                 (u.default.track(E.HAw.ACTIVITY_ENABLE_HARDWARE_ACCELERATION, { application_id: t }),
                                     _.Ay.setEnableHardwareAcceleration(!0),
@@ -60,7 +60,7 @@ n.d(
                     ],
                     children: (0, i.jsx)(l.E, {
                         variant: "body-md/normal",
-                        children: A.intl.format(A.t.B9eiaK, { applicationName: T }),
+                        children: f.intl.format(f.t.B9eiaK, { applicationName: T }),
                     }),
                 })
             );

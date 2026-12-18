@@ -1,4 +1,4 @@
-n.d(t, { A: () => ef });
+n.d(t, { A: () => eA });
 var i = n(477900);
 n(582128);
 var r = n(503698),
@@ -11,8 +11,8 @@ var r = n(503698),
     u = n(22363),
     _ = n(825484),
     E = n(707606),
-    A = n(573648),
-    f = n(793574),
+    f = n(573648),
+    A = n(793574),
     h = n(688810),
     I = n(235986),
     p = n(25528),
@@ -133,7 +133,7 @@ function X(e) {
             onAction: o,
             ...d
         } = e,
-        { label: c, tooltip: u, loading: _, disabled: E, onClick: A } = (0, z._B)(t, n, r);
+        { label: c, tooltip: u, loading: _, disabled: E, onClick: f } = (0, z._B)(t, n, r);
     return (0, i.jsx)(K.m, {
         text: u,
         children: (0, i.jsx)(L.$, {
@@ -143,7 +143,7 @@ function X(e) {
             text: c,
             fullWidth: l,
             onClick: function () {
-                (o?.(), A());
+                (o?.(), f());
             },
             disabled: E,
             loading: _,
@@ -172,7 +172,7 @@ function ee(e) {
             onAction: d,
             ...c
         } = e,
-        { tooltip: u, loading: _, disabled: E, onClick: A } = (0, z.J$)(t, n, s, Z.Ay.getNickname(a, r, n));
+        { tooltip: u, loading: _, disabled: E, onClick: f } = (0, z.J$)(t, n, s, Z.Ay.getNickname(a, r, n));
     return (0, i.jsx)(K.m, {
         text: u,
         children: (0, i.jsx)(Q.K, {
@@ -180,7 +180,7 @@ function ee(e) {
             size: l,
             variant: o,
             onClick: function () {
-                (d?.(), A());
+                (d?.(), f());
             },
             disabled: E,
             loading: _,
@@ -272,8 +272,8 @@ function eE(e) {
           })
         : a;
 }
-var eA = n(279954);
-let ef = (0, E.A)((e) => {
+var ef = n(279954);
+let eA = (0, E.A)((e) => {
     let {
             activity: t,
             embeddedActivity: n,
@@ -298,21 +298,21 @@ let ef = (0, E.A)((e) => {
         K = null != H && (0, p.F9)(t),
         $ = t?.application_id,
         z = (0, R.A)($),
-        { analyticsLocations: X } = (0, h.Ay)(f.A.VOICE_CHANNEL_ACTIVITY_ACTIONS),
+        { analyticsLocations: X } = (0, h.Ay)(A.A.VOICE_CHANNEL_ACTIVITY_ACTIONS),
         Q = V === I.A.Direction.VERTICAL;
     return (0, i.jsx)(I.A, {
         grow: 0,
         align: I.A.Align.STRETCH,
         direction: V,
         wrap: Q ? I.A.Wrap.WRAP : I.A.Wrap.NO_WRAP,
-        className: a()(E, eA.jx, Q ? eA.Vd : eA.xM),
+        className: a()(E, ef.jx, Q ? ef.Vd : ef.xM),
         children: (function () {
             if (!(0, N.Ay)(t)) {
                 let e = null;
                 if (
                     ((0, O.A)(t)
                         ? (e = (0, i.jsx)(P, {
-                              platform: A.A.get(j.fg2.XBOX),
+                              platform: f.A.get(j.fg2.XBOX),
                               variant: v,
                               onAction: U,
                               icon: c.XboxNeutralIcon,
@@ -320,7 +320,7 @@ let ef = (0, E.A)((e) => {
                         : (t?.platform === o.y.PLAYSTATION_4 || t?.platform === o.y.PLAYSTATION_5) &&
                           (e = (0, i.jsx)(P, {
                               variant: v,
-                              platform: A.A.get(j.fg2.PLAYSTATION),
+                              platform: f.A.get(j.fg2.PLAYSTATION),
                               onAction: U,
                               icon: u.PlaystationNeutralIcon,
                           })),

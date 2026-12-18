@@ -25,16 +25,16 @@ let E = r().throttle(function () {
         r = o.Ay.getChannelId(i);
     (0, u.i)(i, r === i ? null : r, !1);
 }, 50);
-var A = n(114129),
-    f = n(442325),
+var f = n(114129),
+    A = n(442325),
     h = n(858760),
     I = n(487688);
 function p(e, t) {
     return (
         !!e.includes("tab") &&
         !!(0, h.Z6)("serverNav") &&
-        !(f.A.getTabs().length <= 1) &&
-        ((0, I.w)() || (0, A.TC)(t), !0)
+        !(A.A.getTabs().length <= 1) &&
+        ((0, I.w)() || (0, f.TC)(t), !0)
     );
 }
 let m = {

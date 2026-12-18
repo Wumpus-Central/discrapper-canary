@@ -10,15 +10,15 @@ var i = n(155718),
     u = n(130946),
     _ = n(639621),
     E = n(652215);
-function A(e) {
+function f(e) {
     return (
         "customEmoji" === e.type && (e.type = "emoji"),
         "emoji" === e.type && e.src && (e.src = (0, u.A)(e.src)),
-        Array.isArray(e.content) && (e.content = e.content.map(A)),
+        Array.isArray(e.content) && (e.content = e.content.map(f)),
         e
     );
 }
-function f(e) {
+function A(e) {
     if (null != e) return { id: e.id, name: e.name, animated: e.animated };
 }
 function h(e) {
@@ -60,7 +60,7 @@ function p(e) {
                         style: t.style,
                         label: t.label,
                         url: t.url,
-                        emoji: f(t.emoji),
+                        emoji: A(t.emoji),
                         sku_id: t.skuId,
                     };
                 case i.I5.STRING_SELECT:
@@ -73,7 +73,7 @@ function p(e) {
                             value: e.value,
                             default: e.default,
                             description: e.description,
-                            emoji: f(e.emoji),
+                            emoji: A(e.emoji),
                         })),
                     };
                 case i.I5.USER_SELECT:
@@ -158,7 +158,7 @@ function p(e) {
                         label: t.label,
                         description: t.description,
                         url: t.url,
-                        emoji: f(t.emoji),
+                        emoji: A(t.emoji),
                     };
                 case i.I5.SECTION_V2:
                     return {
@@ -223,7 +223,7 @@ function T(e) {
     return e.map((e) => ({ ...e, emoji: { ...e.emoji, id: e.emoji.id ?? null } }));
 }
 function S(e, t, n) {
-    let i = null != t ? r.A.parseToAST(t, !0, { channelId: e }).map(A) : [],
+    let i = null != t ? r.A.parseToAST(t, !0, { channelId: e }).map(f) : [],
         s = null != e ? l.A.getChannel(e) : void 0,
         o = null != n ? (0, a.FT)(n, s) : void 0;
     return { content_parsed: i.length ? i : void 0, nick: o?.nick, author_color: o?.colorString };

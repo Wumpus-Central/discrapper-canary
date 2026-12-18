@@ -18,8 +18,8 @@ let h = [],
     A = [],
     _ = 0,
     T = null,
-    g = null,
-    p = {},
+    p = null,
+    g = {},
     f = {},
     m = null,
     N = new l.A(5e3, 3e5),
@@ -36,7 +36,7 @@ function O(e, t) {
     );
 }
 function L(e) {
-    let t = Object.keys(f).filter((t) => null == p[t] && e(t));
+    let t = Object.keys(f).filter((t) => null == g[t] && e(t));
     return 0 !== t.length && ((f = t.reduce(O, f)), !0);
 }
 function U() {
@@ -81,7 +81,7 @@ class v extends a.Ay.Store {
         return f[e] ?? S(e);
     }
     isLabUpdating(e) {
-        return null != p[e];
+        return null != g[e];
     }
 }
 let R = new v(o.h, {
@@ -101,31 +101,31 @@ let R = new v(o.h, {
     },
     DISCORD_LABS_AVAILABLE_FETCH_START: function (e) {
         let { requestId: t } = e;
-        ((g = t), (_ = 1));
+        ((p = t), (_ = 1));
     },
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
-        if (t !== g) return !1;
+        if (t !== p) return !1;
         ((A = n.filter(d.ZK)), (_ = 2), N.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
-        if (t !== g) return !1;
+        if (t !== p) return !1;
         ((_ = 3), (I = Date.now() + N.fail()));
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e;
-        ((f = { ...f, [n]: i }), (p = { ...p, [n]: t }));
+        ((f = { ...f, [n]: i }), (g = { ...g, [n]: t }));
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e;
-        if (p[n] !== t) return !1;
-        ((p = O(p, n)), U());
+        if (g[n] !== t) return !1;
+        ((g = O(g, n)), U());
     },
     DISCORD_LABS_SET_ENABLED_FAILURE: function (e) {
         let { requestId: t, labId: n } = e;
-        if (p[n] !== t) return !1;
-        ((p = O(p, n)), (f = O(f, n)));
+        if (g[n] !== t) return !1;
+        ((g = O(g, n)), (f = O(f, n)));
     },
     CURRENT_USER_UPDATE: function () {
         let e = x(),
@@ -144,8 +144,8 @@ let R = new v(o.h, {
             (A = []),
             (_ = 0),
             (T = null),
-            (g = null),
-            (p = {}),
+            (p = null),
+            (g = {}),
             (f = {}),
             (m = null),
             N.succeed(),

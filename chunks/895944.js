@@ -30,7 +30,7 @@ function E() {
     })();
     _.setTtl("LESS_THAN_24H_BEFORE_REWARD" === e ? (t ?? 864e5) : 864e5);
 }
-class A extends r.Ay.PersistedStore {
+class f extends r.Ay.PersistedStore {
     static displayName = "ProgramRewardsStore";
     static persistKey = "ProgramRewardsStore";
     initialize(e) {
@@ -115,7 +115,7 @@ class A extends r.Ay.PersistedStore {
         getPurgeVars: () => ({ rewards: null }),
     });
 }
-let f = new A(a.h, {
+let A = new f(a.h, {
     LOGOUT: function () {
         _.clear();
     },
@@ -139,4 +139,4 @@ let f = new A(a.h, {
     CURRENT_USER_UPDATE: E,
     CONNECTION_OPEN: E,
 });
-n.d(t, {}, { A: f, V: u });
+n.d(t, {}, { A: A, V: u });

@@ -10,14 +10,14 @@ let s = null,
     u = null,
     _ = !1,
     E = !1,
-    A = !1,
-    f = "unknown",
+    f = !1,
+    A = "unknown",
     h = !1,
     I = 100,
     p = !1,
     m = !1;
 function g() {
-    ((f = "unknown"),
+    ((A = "unknown"),
         (s = null),
         (l = null),
         (o = !1),
@@ -26,7 +26,7 @@ function g() {
         (u = null),
         (_ = !1),
         (E = !1),
-        (A = !1),
+        (f = !1),
         (h = !1),
         (I = 100),
         (p = !1),
@@ -86,10 +86,10 @@ class C extends i.Ay.PersistedStore {
         return o;
     }
     get isModalOpen() {
-        return A;
+        return f;
     }
     get analyticsEntrypoint() {
-        return f;
+        return A;
     }
     get serverSnapshot() {
         return s;
@@ -137,12 +137,12 @@ let O = new C(r.h, {
         ((I = n), (p = !1));
     },
     ORB_VOID_MODAL_OPEN: function (e) {
-        if (A) return !1;
-        ((A = !0), (f = e.entrypoint));
+        if (f) return !1;
+        ((f = !0), (A = e.entrypoint));
     },
     ORB_VOID_MODAL_CLOSE: function () {
-        if (!A) return !1;
-        A = !1;
+        if (!f) return !1;
+        f = !1;
     },
     ORB_VOID_STATE_FETCH_SUCCESS: function (e) {
         if (!S(e)) return !1;

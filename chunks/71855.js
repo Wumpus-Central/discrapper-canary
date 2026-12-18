@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(561155),
     _ = n(723702),
     E = n(253400),
-    A = n(146587),
-    f = n(22405);
+    f = n(146587),
+    A = n(22405);
 function h(e) {
     return E.Ay.maximize(e);
 }
@@ -20,27 +20,27 @@ function I(e) {
 function p(e) {
     let { windowKey: t, showDivider: n } = e,
         r = (0, i.jsx)(l.D, {
-            className: s()(f.R6, f.d1),
+            className: s()(A.R6, A.d1),
             onClick: () => E.Ay.close(t),
-            "aria-label": A.intl.string(A.t.ZdNUj2),
+            "aria-label": f.intl.string(f.t.ZdNUj2),
             tabIndex: -1,
             children: (0, i.jsx)(d.A, {}),
         }),
         a = (0, i.jsx)(l.D, {
-            className: s()(f.R6, f.T0),
+            className: s()(A.R6, A.T0),
             onClick: () => h(t),
-            "aria-label": A.intl.string(A.t.G1u0hK),
+            "aria-label": f.intl.string(f.t.G1u0hK),
             tabIndex: -1,
             children: (0, i.jsx)(c.A, {}),
         }),
         o = (0, i.jsx)(l.D, {
-            className: s()(f.R6, f.T0),
+            className: s()(A.R6, A.T0),
             onClick: () => E.Ay.minimize(t),
-            "aria-label": A.intl.string(A.t.CxOC4U),
+            "aria-label": f.intl.string(f.t.CxOC4U),
             tabIndex: -1,
             children: (0, i.jsx)(u.A, {}),
         });
-    return (0, i.jsxs)("div", { className: s()(f.kU, { [f.Fx]: n }), children: [o, a, r] });
+    return (0, i.jsxs)("div", { className: s()(A.kU, { [A.Fx]: n }), children: [o, a, r] });
 }
 n.d(
     t,
@@ -53,7 +53,7 @@ n.d(
         cq: function (e) {
             let { leading: t, title: n, trailing: a, windowKey: l, className: d, growLeading: c } = e,
                 u = (0, _.uo)(),
-                A = r.useCallback(() => h(l), [l]),
+                f = r.useCallback(() => h(l), [l]),
                 m = u === _.fg.WINDOWS || u === _.fg.LINUX,
                 g = r.useMemo(() => u === _.fg.OSX && "rtl" === E.Ay.getSystemUIDirection(), [u]),
                 T = r.useRef(null),
@@ -81,15 +81,15 @@ n.d(
                 }, [c, C]),
                 (0, i.jsxs)("div", {
                     ref: T,
-                    className: s()(f.M0, { [f.CP]: g, [f.L_]: (0, _.xl)() }, d),
-                    onDoubleClick: A,
+                    className: s()(A.M0, { [A.CP]: g, [A.L_]: (0, _.xl)() }, d),
+                    onDoubleClick: f,
                     "data-window-chrome": "true",
                     children: [
-                        (0, i.jsx)("div", { className: f.DD, children: n }),
-                        (0, i.jsx)("div", { className: s()(f.R4, { [f.MY]: c }), onDoubleClick: I, children: t }),
+                        (0, i.jsx)("div", { className: A.DD, children: n }),
+                        (0, i.jsx)("div", { className: s()(A.R4, { [A.MY]: c }), onDoubleClick: I, children: t }),
                         (0, i.jsxs)("div", {
                             ref: S,
-                            className: f.ZY,
+                            className: A.ZY,
                             onDoubleClick: I,
                             children: [a, m && (0, i.jsx)(p, { windowKey: l, showDivider: null != a })],
                         }),
@@ -108,8 +108,8 @@ n.d(
             if (a === _.fg.WEB) return null;
             let o = l || a === _.fg.LINUX;
             return (0, i.jsx)("div", {
-                className: s()(f.M0, f.bN, { [f.Zu]: t, [f.WU]: n }),
-                children: o && (0, i.jsx)("div", { className: f.ZY, children: (0, i.jsx)(p, { windowKey: r }) }),
+                className: s()(A.M0, A.bN, { [A.Zu]: t, [A.WU]: n }),
+                children: o && (0, i.jsx)("div", { className: A.ZY, children: (0, i.jsx)(p, { windowKey: r }) }),
             });
         },
     },

@@ -26,7 +26,7 @@ class E extends r.Ay.Store {
         return o.has(e);
     }
 }
-let A = new E(a.h, {
+let f = new E(a.h, {
     GUILD_CREATE: _,
     GUILD_DELETE: _,
     CONNECTION_RESUMED: u,
@@ -44,4 +44,4 @@ let A = new E(a.h, {
         o.add(t);
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

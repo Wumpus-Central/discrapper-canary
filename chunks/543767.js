@@ -17,8 +17,8 @@ async function E(e) {
         currency: a,
         applyEntitlements: u = !1,
         analyticsLocations: E,
-        analyticsLocation: A,
-        userDiscountOfferId: f,
+        analyticsLocation: f,
+        userDiscountOfferId: A,
         loadId: h,
     } = e;
     null != n && (n = (0, c.qn)(n));
@@ -31,13 +31,13 @@ async function E(e) {
         renewal: r,
         apply_entitlements: u,
         currency: a,
-        user_discount_offer_id: f,
+        user_discount_offer_id: A,
         load_id: h,
     };
     try {
         let e = await s.Bo.patch({
                 url: _.Rsh.BILLING_SUBSCRIPTION_PREVIEW(t),
-                query: { location: A, location_stack: E },
+                query: { location: f, location_stack: E },
                 body: I,
                 oldFormErrors: !0,
                 rejectWithError: !1,
@@ -57,7 +57,7 @@ async function E(e) {
         throw new o.Ey(e);
     }
 }
-async function A(e) {
+async function f(e) {
     let {
         paymentSourceId: t,
         skuId: n,
@@ -77,7 +77,7 @@ async function A(e) {
         throw new o.Ey(e);
     }
 }
-function f(e, t, n) {
+function A(e, t, n) {
     let { preventFetch: r = !1 } = e,
         [a, s] = (0, i.useState)(null),
         [l, o] = (0, i.useState)(null),
@@ -108,14 +108,14 @@ n.d(
     t,
     {},
     {
-        $n: f,
+        $n: A,
         C8: function (e, t) {
             let n = (0, i.useRef)(e);
             (0, i.useEffect)(() => {
                 n.current = e;
             });
             let r = JSON.stringify(e);
-            return f(
+            return A(
                 e,
                 (0, i.useCallback)(
                     () =>
@@ -142,17 +142,17 @@ n.d(
                 n.current = e;
             });
             let a = JSON.stringify(e);
-            return f(
+            return A(
                 e,
                 (0, i.useCallback)(() => {
                     let e = n.current,
                         t = r.current ? e : { ...e, paymentSourceId: null };
-                    return ((r.current = !0), A(t));
+                    return ((r.current = !0), f(t));
                 }, [a]),
                 t,
             );
         },
-        Qx: A,
+        Qx: f,
         YV: function (e, t) {
             let n, r, a;
             if ("subscriptionId" in e && null == e.subscriptionId) {
@@ -160,7 +160,7 @@ n.d(
                 e = n;
             }
             let u = (0, i.useRef)(e),
-                A = (0, i.useRef)(!1),
+                f = (0, i.useRef)(!1),
                 {
                     serverPricedPreviewRef: h,
                     shouldReturnInvoiceCache: I,
@@ -200,11 +200,11 @@ n.d(
             let m = JSON.stringify(e),
                 g = (0, i.useCallback)(() => {
                     let e = u.current,
-                        t = A.current ? e : { ...e, paymentSourceId: null };
-                    if ("subscriptionId" in t) return ((A.current = !0), E(t));
+                        t = f.current ? e : { ...e, paymentSourceId: null };
+                    if ("subscriptionId" in t) return ((f.current = !0), E(t));
                     if (!("items" in t)) return null;
                     {
-                        A.current = !0;
+                        f.current = !0;
                         let e = JSON.stringify({ ...t, paymentSourceId: "exclude_from_dedupe" }),
                             n = h.current;
                         return null != n && I(t, e)
@@ -218,8 +218,8 @@ n.d(
                                           applyEntitlements: a = !1,
                                           currency: u,
                                           renewal: E,
-                                          metadata: A,
-                                          loadId: f,
+                                          metadata: f,
+                                          loadId: A,
                                       } = e,
                                       h = {
                                           items: (t = (0, c.qn)(t)).map((e) => {
@@ -232,8 +232,8 @@ n.d(
                                           apply_entitlements: a,
                                           currency: u,
                                           renewal: E,
-                                          metadata: A,
-                                          load_id: f,
+                                          metadata: f,
+                                          load_id: A,
                                       };
                                   try {
                                       let e = await s.Bo.post({
@@ -258,7 +258,7 @@ n.d(
                               })(t).then((n) => (p(n, e, t.paymentSourceId), n));
                     }
                 }, [m, h, I, p]);
-            return f(e, g, t);
+            return A(e, g, t);
         },
         sL: function (e) {
             let t = e.subscriptionPlanPrice;

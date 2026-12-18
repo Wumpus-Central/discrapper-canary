@@ -9,8 +9,8 @@ var i = n(439372),
     u = n(861862),
     _ = n(887287),
     E = n(392164);
-let A = new r.A("OverlayWindowRAFManager"),
-    f = window.requestAnimationFrame.bind(window),
+let f = new r.A("OverlayWindowRAFManager"),
+    A = window.requestAnimationFrame.bind(window),
     h = window.cancelAnimationFrame.bind(window),
     I = new Set([c.Ue.OutOfProcess, c.Ue.OutOfProcessLimitedInteraction]),
     p = new Set([c.AR.OVERLAY_CRASHED, c.AR.OVERLAY_CRASHED_DISABLED]);
@@ -36,7 +36,7 @@ function y(e) {
         try {
             t.cancelAnimationFrame(e.overlayFrameId);
         } catch (e) {
-            A.warn("Unable to cancel overlay RAF callback", e);
+            f.warn("Unable to cancel overlay RAF callback", e);
         }
 }
 function L(e) {
@@ -56,9 +56,9 @@ function D(e, t) {
     return (b(n, i, t), O.set(n, i), n);
 }
 function v(e) {
-    if (!N) return f(e);
+    if (!N) return A(e);
     let t = C--;
-    return (O.set(t, { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: f((e) => R(t, e)) }), t);
+    return (O.set(t, { callback: e, overlayWindow: null, overlayFrameId: null, mainFrameId: A((e) => R(t, e)) }), t);
 }
 function P() {
     let e = s.A.getWindow(E.f);
@@ -73,10 +73,10 @@ function M(e) {
         if (!m(!0)) return ((g = "NoOverlayRendering"), v(e));
         let n = null !== _.A.getFocusedRunningGame(),
             i = l.A.isFocused((0, o.Q2)(t));
-        if ((l.A.isFocused() && A.error("Main window is reported as focused when it should not be!"), n || i))
+        if ((l.A.isFocused() && f.error("Main window is reported as focused when it should not be!"), n || i))
             return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), D(e, t));
     } catch (e) {
-        (A.error("RAF redirect failed, falling back to original. Cause:", e),
+        (f.error("RAF redirect failed, falling back to original. Cause:", e),
             (0, d.pj)(e, u.default.getOverlayMethod(_.A.getTargetPID())));
     }
     return ((g = "None"), v(e));
@@ -91,7 +91,7 @@ function w() {
 }
 function G() {
     O.forEach((e, t) => {
-        null != e.overlayFrameId && (y(e), (e.overlayFrameId = null), (e.mainFrameId = f((e) => R(t, e))));
+        null != e.overlayFrameId && (y(e), (e.overlayFrameId = null), (e.mainFrameId = A((e) => R(t, e))));
     });
 }
 function x() {
@@ -112,7 +112,7 @@ class F extends i.A {
         k(w());
     }
     _terminate() {
-        ((window.requestAnimationFrame = f), G());
+        ((window.requestAnimationFrame = A), G());
     }
     getLastRAFCallbackReason() {
         return g;
@@ -120,10 +120,10 @@ class F extends i.A {
     handleUpdateOverlayMethod() {
         if (!__OVERLAY__) {
             if (!T && !m(!1)) {
-                ((window.requestAnimationFrame = f), (g = "NoOverlayRendering"), G());
+                ((window.requestAnimationFrame = A), (g = "NoOverlayRendering"), G());
                 return;
             }
-            (A.info("Patching window RAF to use overlay window"), U(), x());
+            (f.info("Patching window RAF to use overlay window"), U(), x());
         }
     }
     handleWindowStateChage() {
@@ -131,7 +131,7 @@ class F extends i.A {
     }
     handleOverlayRenderDebugMode(e) {
         let { enabled: t, mode: n } = e;
-        n === c.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = f), G()));
+        n === c.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = A), G()));
     }
     actions = {
         OVERLAY_UPDATE_OVERLAY_METHOD: this.handleUpdateOverlayMethod,

@@ -11,7 +11,7 @@ function c(e, t) {
 let u = new (r())({ max: 100, maxAge: d }),
     _ = new Set(),
     E = new (r())({ max: 500, maxAge: d });
-class A extends a.Ay.Store {
+class f extends a.Ay.Store {
     static displayName = "GameAutocompleteStore";
     getResults(e, t) {
         let n = (0, o.C7)(e);
@@ -40,7 +40,7 @@ class A extends a.Ay.Store {
         return E.peek(e);
     }
 }
-let f = new A(s.h, {
+let A = new f(s.h, {
     LOGOUT: function () {
         (u.reset(), (_ = new Set()), E.reset());
     },
@@ -58,4 +58,4 @@ let f = new A(s.h, {
         _.delete(c(n, t));
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: A });

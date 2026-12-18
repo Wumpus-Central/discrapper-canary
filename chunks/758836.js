@@ -9,8 +9,8 @@ var i,
     u,
     _,
     E = n(641150),
-    A = n(401864),
-    f = n(124987),
+    f = n(401864),
+    A = n(124987),
     h = n(334279),
     I = (((i = {}).FIAT = "fiat"), (i.ORBS = "orbs"), i),
     p =
@@ -73,11 +73,11 @@ let y = {
     L = new Set(Object.values(y)),
     b = [E.q.AVATAR_DECORATION, E.q.NAMEPLATE, E.q.PROFILE_EFFECT, E.q.PROFILE_FRAME, E.q.BUNDLE],
     D = [
-        { sortType: f.$.RELEVANCE, sortDirection: A.A.DESC },
-        { sortType: f.$.RECENCY, sortDirection: A.A.DESC },
-        { sortType: f.$.PRICE, sortDirection: A.A.ASC },
-        { sortType: f.$.PRICE, sortDirection: A.A.DESC },
-        { sortType: f.$.POPULARITY, sortDirection: A.A.DESC },
+        { sortType: A.$.RELEVANCE, sortDirection: f.A.DESC },
+        { sortType: A.$.RECENCY, sortDirection: f.A.DESC },
+        { sortType: A.$.PRICE, sortDirection: f.A.ASC },
+        { sortType: A.$.PRICE, sortDirection: f.A.DESC },
+        { sortType: A.$.POPULARITY, sortDirection: f.A.DESC },
     ];
 var v =
     (((_ = {}).BUY_WITH_FIAT = "buy_with_fiat"),

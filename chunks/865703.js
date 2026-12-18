@@ -1,6 +1,6 @@
-n.d(t, { x: () => g, A: () => E });
-var i,
-    l = n(477900),
+n.d(t, { x: () => h, A: () => E });
+var l,
+    i = n(477900),
     s = n(582128),
     r = n(503698),
     o = n.n(r),
@@ -29,41 +29,41 @@ let d = [
     ],
     m = async function (e, t, n) {
         arguments.length > 3 && void 0 !== arguments[3] && arguments[3];
-        let i = d[(0, u.H)(`${e}${t}${n}`) % d.length];
-        return await i.load();
+        let l = d[(0, u.H)(`${e}${t}${n}`) % d.length];
+        return await l.load();
     };
 var f = n(60317);
 n(652215);
-var h = n(631612),
-    g = (((i = {})[(i.NORMAL = 20)] = "NORMAL"), (i[(i.LARGE = 32)] = "LARGE"), i);
+var g = n(631612),
+    h = (((l = {})[(l.NORMAL = 20)] = "NORMAL"), (l[(l.LARGE = 32)] = "LARGE"), l);
 function E(e) {
-    let { className: t, effect: i, onComplete: r, onStart: u, emojiSize: d = 20 } = e,
-        g = s.useRef(null),
+    let { className: t, effect: l, onComplete: r, onStart: u, emojiSize: d = 20 } = e,
+        h = s.useRef(null),
         E = 7.5 * d,
         p = (E + d) / 2,
         I = `translateY(${p}px)`;
     return (
         s.useEffect(() => {
             let e;
-            if (null != i)
+            if (null != l)
                 return (
                     !(async function () {
-                        if (null != g.current) {
+                        if (null != h.current) {
                             let t = await (async function (e) {
                                     let { effect: t } = e,
                                         n = await m(t.channelId, t.messageId ?? "", t.emoji.name),
-                                        i = await (0, f.f)(
+                                        l = await (0, f.f)(
                                             t.cacheKey ?? `${t.channelId}:${t.messageId}:${t.emoji.name}`,
                                             t.url,
                                             n,
                                             t.color,
                                         );
-                                    return ((i.assets[0].p = t.url), i);
-                                })({ effect: i }),
-                                { default: l } = await n.e(996382).then(n.t.bind(n, 883885, 23));
-                            null != g.current &&
-                                ((e = l.loadAnimation({
-                                    container: g.current,
+                                    return ((l.assets[0].p = t.url), l);
+                                })({ effect: l }),
+                                { default: i } = await n.e(996382).then(n.t.bind(n, 883885, 23));
+                            null != h.current &&
+                                ((e = i.loadAnimation({
+                                    container: h.current,
                                     renderer: "svg",
                                     loop: !1,
                                     autoplay: !0,
@@ -73,15 +73,15 @@ function E(e) {
                                 e.addEventListener("complete", () => {
                                     (r?.(), e.destroy());
                                 }),
-                                null != i.channelId &&
-                                    null != i.messageId &&
-                                    null != i.emoji &&
-                                    i.key === c.W.HOVER &&
+                                null != l.channelId &&
+                                    null != l.messageId &&
+                                    null != l.emoji &&
+                                    l.key === c.W.HOVER &&
                                     a.h.dispatch({
                                         type: "BURST_REACTION_ANIMATION_ADD",
-                                        channelId: i.channelId,
-                                        messageId: i.messageId,
-                                        emoji: i.emoji,
+                                        channelId: l.channelId,
+                                        messageId: l.messageId,
+                                        emoji: l.emoji,
                                         animation: e,
                                     }));
                         }
@@ -90,13 +90,13 @@ function E(e) {
                         null != e && e.destroy();
                     }
                 );
-        }, [r, u, i, d]),
-        (0, l.jsx)("div", {
-            className: h.Y,
-            children: (0, l.jsx)("div", {
-                className: o()(h.Q, t),
+        }, [r, u, l, d]),
+        (0, i.jsx)("div", {
+            className: g.Y,
+            children: (0, i.jsx)("div", {
+                className: o()(g.Q, t),
                 style: { transform: I, height: E, width: E },
-                ref: g,
+                ref: h,
             }),
         })
     );

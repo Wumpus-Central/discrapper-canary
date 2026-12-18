@@ -1,6 +1,6 @@
 n.d(t, { $: () => u, p: () => c });
-var i = n(192308),
-    l = n(486020),
+var l = n(192308),
+    i = n(486020),
     s = n(339143),
     r = n(80569),
     o = n(157559),
@@ -8,7 +8,7 @@ var i = n(192308),
 function c() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
     if (!(0, s.W)()) {
-        ((0, i.Oo)(r.y), e.onClose?.());
+        ((0, l.Oo)(r.y), e.onClose?.());
         return;
     }
     !(function (e) {
@@ -26,15 +26,15 @@ function c() {
         });
     })({
         onConfirm: () => {
-            ((0, i.Oo)(r.y), e.onClose?.());
+            ((0, l.Oo)(r.y), e.onClose?.());
         },
     });
 }
 async function u(e) {
-    let t = l.Ay.getEmojiURL({ id: e.id, animated: e.animated, size: 128, forcePNG: !0 }),
+    let t = i.Ay.getEmojiURL({ id: e.id, animated: e.animated, size: 128, forcePNG: !0 }),
         n = await fetch(t),
-        i = await n.blob(),
-        s = i.type;
+        l = await n.blob(),
+        s = l.type;
     (null == s || "application/octet-stream" === s) &&
         (s = t.includes(".gif")
             ? "image/gif"
@@ -43,11 +43,11 @@ async function u(e) {
               : e.animated
                 ? "image/gif"
                 : "image/png");
-    let r = new File([i], `${e.name}.${s.split("/")[1]}`, { type: s });
+    let r = new File([l], `${e.name}.${s.split("/")[1]}`, { type: s });
     return {
         data: await new Promise((e, t) => {
             let n = new FileReader();
-            ((n.onloadend = () => e(n.result)), (n.onerror = t), n.readAsDataURL(i));
+            ((n.onloadend = () => e(n.result)), (n.onerror = t), n.readAsDataURL(l));
         }),
         file: r,
         image: null,

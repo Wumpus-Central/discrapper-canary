@@ -9,9 +9,9 @@ var i = n(115560),
     u = n(111162),
     _ = n(129230),
     E = n(723702),
-    A = n(122760);
+    f = n(122760);
 n(506988);
-var f = n(710969),
+var A = n(710969),
     h = n(792620),
     I = n(814793),
     p = n(590202),
@@ -23,11 +23,11 @@ function S(e, t) {
 }
 function N(e, t, n) {
     let i = (0, s.sN)(n).uuid;
-    return { client_ad_session_id: i, billing_session_id: S(i, (0, f.xn)(e, t)) };
+    return { client_ad_session_id: i, billing_session_id: S(i, (0, A.xn)(e, t)) };
 }
 function C(e, t, n, i) {
     let r = N(t, n, i),
-        a = (0, f.Kc)(e, t);
+        a = (0, A.Kc)(e, t);
     return { ...r, ad_content_id: e, ...a, creative_type: a.creative_type ?? n };
 }
 function O(e, t) {
@@ -52,7 +52,7 @@ function R(e) {
             shouldExtendSession: l = !1,
             sourceQuestContent: o,
         } = e,
-        d = A.A.quests.get(t) ?? n;
+        d = f.A.quests.get(t) ?? n;
     null != d &&
         O(
             i,
@@ -94,11 +94,11 @@ function y(e) {
                         relatedQuestId: a,
                         noFillDecision: s,
                     } = e,
-                    l = null != a ? A.A.getQuest(a) : null;
+                    l = null != a ? f.A.getQuest(a) : null;
                 return {
                     ...C(t, i, n, r),
-                    metadata_sealed: (0, f.L4)(i, t) ?? null,
-                    traffic_metadata_sealed: (0, f.Gp)(i, void 0, t) ?? null,
+                    metadata_sealed: (0, A.L4)(i, t) ?? null,
+                    traffic_metadata_sealed: (0, A.Gp)(i, void 0, t) ?? null,
                     ...(null != s
                         ? {
                               decision_id: s.decisionId,
@@ -207,7 +207,7 @@ n.d(
                     trackGuildAndChannelMetadata: o,
                     sourceQuestContent: d,
                 } = e,
-                c = (0, f.Gp)(d, t);
+                c = (0, A.Gp)(d, t);
             R({
                 questId: t,
                 event: g.HAw.QUEST_CONTENT_CLICKED,
@@ -220,12 +220,12 @@ n.d(
                         impressionId: s,
                         clickId: l,
                     })),
-                    metadata_sealed: (0, f.L4)(d) ?? null,
+                    metadata_sealed: (0, A.L4)(d) ?? null,
                     traffic_metadata_sealed: c ?? null,
                     search_session_id: (0, m.tv)()?.uuid ?? null,
                 },
                 trackGuildAndChannelMetadata: o,
-                shouldExtendSession: (0, f.xn)(n),
+                shouldExtendSession: (0, A.xn)(n),
                 sourceQuestContent: d,
             });
         },
@@ -299,8 +299,8 @@ n.d(
                     content_name: s.content_name,
                     mode: r,
                     previous_mode: a,
-                    metadata_sealed: (0, f.L4)(n, i) ?? null,
-                    traffic_metadata_sealed: (0, f.Gp)(n, i) ?? null,
+                    metadata_sealed: (0, A.L4)(n, i) ?? null,
+                    traffic_metadata_sealed: (0, A.Gp)(n, i) ?? null,
                 },
                 sourceQuestContent: n,
             });
@@ -401,7 +401,7 @@ n.d(
             _.default.track(g.HAw.QUEST_HOME_CAROUSEL_SCROLL, {
                 scrolling_type: t,
                 client_ad_session_id: d,
-                billing_session_id: S(d, (0, f.xn)(l)),
+                billing_session_id: S(d, (0, A.xn)(l)),
                 scrolling_direction: n,
                 scroll_window_start_index: i,
                 scroll_window_end_index: r,

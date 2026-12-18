@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(31797),
     _ = n(342296),
     E = n(734057),
-    A = n(696451),
-    f = n(994500),
+    f = n(696451),
+    A = n(994500),
     h = n(287809),
     I = n(562153),
     p = n(427262);
@@ -44,7 +44,7 @@ n.d(
                 b = (0, u.A)({ userId: n, channelId: d, viewingChannelId: N }),
                 D = S ? void 0 : b,
                 v = p.Ay.useName(R),
-                P = (0, s.bG)([E.A, A.Ay, f.A], () => I.Ay.getNickname(L, d, R));
+                P = (0, s.bG)([E.A, f.Ay, A.A], () => I.Ay.getNickname(L, d, R));
             if (null == R) return (0, i.jsx)(m, { userId: g, className: t, children: T });
             function M(e) {
                 return (0, i.jsx)(c.A, { ref: C, className: t, onContextMenu: D, ...e, children: `@${P ?? v}` });

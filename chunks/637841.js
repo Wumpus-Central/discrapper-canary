@@ -10,8 +10,8 @@ var i = n(115560),
     u = n(787763),
     _ = n(41984),
     E = n(861862),
-    A = n(592598),
-    f = n(157257),
+    f = n(592598),
+    A = n(157257),
     h = n(228342),
     I = n(373954),
     p = n(129230),
@@ -417,7 +417,7 @@ class P {
                 setting_display_name: I.default.getDisplayNameMode(),
                 setting_avatar_size: I.default.getAvatarSizeMode(),
                 setting_notification_position: I.default.getNotificationPositionMode(),
-                setting_chat_notification: A.A.isNotificationDisabled(R.KS.TextChat) ? "DISABLED" : "ENABLED",
+                setting_chat_notification: f.A.isNotificationDisabled(R.KS.TextChat) ? "DISABLED" : "ENABLED",
             },
             n = (0, u.hw)(this.game),
             i = (0, c.wH)(this.game),
@@ -660,7 +660,7 @@ class z {
 class X {
     static handleMessageAcked(e) {
         y.verbose("MESSAGE_ACKED", e);
-        let t = f.A.getGame();
+        let t = A.A.getGame();
         null == t
             ? y.error("Game not found.")
             : a.h.dispatch({ type: "OVERLAY_MESSAGE_EVENT_ACTION", eventType: "ack", gameName: t.name, gameId: t.id });
@@ -668,7 +668,7 @@ class X {
     static handleMessageCreate(e) {
         if (e.message.state !== O.cmJ.SENDING) return;
         y.verbose("MESSAGE_CREATE", e, Error().stack);
-        let t = f.A.getGame();
+        let t = A.A.getGame();
         null == t
             ? y.error("Game not found.")
             : a.h.dispatch({

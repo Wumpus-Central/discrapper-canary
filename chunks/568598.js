@@ -10,8 +10,8 @@ var i,
     u = n(333807),
     _ = n(159993),
     E = n(91242),
-    A = n(652896),
-    f = n(209932),
+    f = n(652896),
+    A = n(209932),
     h = n(312006),
     I = n(616356),
     p = n(46653),
@@ -161,7 +161,7 @@ n.d(
                         if (n.type === L.lp.USER) {
                             let i = (0, l.R)({ userId: e, checkIsMuted: !0 }),
                                 r = S.A.isSoundSharing(e),
-                                a = f.A.isUserPlayingSounds(e),
+                                a = A.A.isUserPlayingSounds(e),
                                 s = this.participantByIndex.get(n.id);
                             return s?.type === L.lp.USER &&
                                 s.speaking === i &&
@@ -259,7 +259,7 @@ n.d(
                         voicePlatform: s,
                         speaking: (0, l.R)({ userId: e, checkIsMuted: !0 }),
                         lastSpoke: this.lastSpoke[e] ?? 0,
-                        playingSoundboard: f.A.isUserPlayingSounds(e),
+                        playingSoundboard: A.A.isUserPlayingSounds(e),
                         soundsharing: S.A.isSoundSharing(e),
                         ringing: u,
                         userNick: R.Ay.getName(d, this.channelId, r),
@@ -270,7 +270,7 @@ n.d(
                     i.push(t));
                 let _ = I.A.getStreamForUser(e, d) ?? I.A.getActiveStreamForUser(e, d);
                 if (T.Ay.supports(v.O5.VIDEO) && null != _ && _.channelId === this.channelId) {
-                    let t = (0, A._z)(_),
+                    let t = (0, f._z)(_),
                         s = this.getParticipant(t),
                         l = _.ownerId === p.default.getId() && I.A.isSelfStreamHidden(this.channelId),
                         o =

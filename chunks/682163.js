@@ -11,11 +11,11 @@ var i = n(477900),
 n(321073);
 var _ = n(113144),
     E = n.n(_),
-    A = n(776231);
-let f = /url\(['"](.*)['"]\)/;
+    f = n(776231);
+let A = /url\(['"](.*)['"]\)/;
 function h(e) {
     if (null == e || "" === e || "none" === e) return null;
-    let t = e.match(f);
+    let t = e.match(A);
     return null != t ? t[1] : e;
 }
 var I = n(624793),
@@ -85,8 +85,8 @@ class y extends r.PureComponent {
                 tooltipPosition: u,
                 onClick: _,
                 to: E,
-                badgeStrokeColor: A,
-                animate: f,
+                badgeStrokeColor: f,
+                animate: A,
                 tabIndex: h,
                 iconSrc: I,
                 "aria-hidden": p,
@@ -162,7 +162,7 @@ let L = o.Ay.connectStores([g.A], (e) => {
             }
             preloadURL(e) {
                 (this.canceller?.(),
-                    (this.canceller = (0, A.yt)(e, (t) => {
+                    (this.canceller = (0, f.yt)(e, (t) => {
                         ((this.canceller = null),
                             t || (this.cachedURLs.push(e), this.setState({ cached: e, loaded: !0 })));
                     })));

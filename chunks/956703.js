@@ -41,7 +41,7 @@ class E extends i.Ay.Store {
         return l.users;
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     CONNECTION_OPEN: function () {
         c = {};
     },
@@ -57,4 +57,4 @@ let A = new E(r.h, {
         u.ensure(t, n, i).fetched = !0;
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

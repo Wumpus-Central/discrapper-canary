@@ -9,8 +9,8 @@ n(695870);
 var u = n(380335),
     _ = n(157550),
     E = n(95701),
-    A = n(734057),
-    f = n(71393),
+    f = n(734057),
+    A = n(71393),
     h = n(217366),
     I = n(543465),
     p = n(287809),
@@ -49,12 +49,12 @@ function S(e) {
 }
 function N() {
     (T.clear(),
-        Object.values(A.A.getMutablePrivateChannels()).forEach((e) => {
+        Object.values(f.A.getMutablePrivateChannels()).forEach((e) => {
             T.set(e.id, S(e));
         }));
 }
 function C() {
-    let e = A.A.getMutablePrivateChannels();
+    let e = f.A.getMutablePrivateChannels();
     for (let t in e) T.set(t, S(e[t]));
 }
 let O =
@@ -83,7 +83,7 @@ let O =
 class R extends o.Ay.Store {
     static displayName = "PrivateChannelSortStore";
     initialize() {
-        (this.waitFor(A.A, f.A, u.A, h.Ay, _.A, I.Ay, p.default), this.syncWith([I.Ay, u.A], N));
+        (this.waitFor(f.A, A.A, u.A, h.Ay, _.A, I.Ay, p.default), this.syncWith([I.Ay, u.A], N));
     }
     getPrivateChannelIds() {
         return O();
@@ -126,7 +126,7 @@ let y = new R(c.h, {
     MESSAGE_CREATE: function (e) {
         let { channelId: t, message: n } = e;
         if (!T.has(t)) return !1;
-        let i = A.A.getChannel(t);
+        let i = f.A.getChannel(t);
         return null != i && T.set(t, S(i, n.id));
     },
     GUILD_CREATE: function (e) {

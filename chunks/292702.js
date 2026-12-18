@@ -10,17 +10,17 @@ var i = n(485967),
     u = n(855986),
     _ = n(73153),
     E = n(652215);
-let A = 0;
-class f extends u.Ay.Store {
+let f = 0;
+class A extends u.Ay.Store {
     static displayName = "InstanceIdStore";
     getId() {
-        return A;
+        return f;
     }
 }
-let h = new f(_.h, {
+let h = new A(_.h, {
     RPC_SERVER_READY: function (e) {
         let { port: t } = e;
-        A = E.xEi - t;
+        f = E.xEi - t;
     },
 });
 var I = n(962052),
@@ -120,8 +120,8 @@ let L = {
             installPath: c,
             applicationId: u,
             branchId: _,
-            buildId: A,
-            shouldPatch: f,
+            buildId: f,
+            shouldPatch: A,
         } = e;
         if (null == l || null == d || null == c) throw Error(`Couldn't construct launchable for ${e.applicationId}`);
         null == a && (a = d);
@@ -132,7 +132,7 @@ let L = {
                 let t = e[0];
                 if (null == t) return Promise.reject(Error("branch is null"));
                 let { liveBuildId: n } = t;
-                if (f && n !== A) return Promise.reject(Error("live build id changed"));
+                if (A && n !== f) return Promise.reject(Error("live build id changed"));
             })
             .then(() => I.A.runLaunchSetup(u, _))
             .then(() => {

@@ -10,14 +10,14 @@ var r = n(350835),
     u = n(616356),
     _ = n(734057),
     E = n(71393),
-    A = n(977997),
-    f = n(821589),
+    f = n(977997),
+    A = n(821589),
     h = n(652215),
     I = n(349789);
 function p(e) {
     let { type: t, source: n, activity: r, applicationStream: a, user: s, guildId: l, channelId: d, onAction: c } = e;
     return (0, i.jsx)(o.A, {
-        className: (0, f.t)(I, "actions", t),
+        className: (0, A.t)(I, "actions", t),
         type: t,
         source: n,
         activity: r,
@@ -39,17 +39,17 @@ n.d(
                     activity: t,
                     user: n,
                     useStoreStream: o = !0,
-                    showActions: f = !0,
+                    showActions: A = !0,
                     hideHeader: I = !1,
                     showChannelDetails: m = !1,
                     ...g
                 } = e,
-                T = (0, a.bG)([A.A, _.A], () => _.A.getChannel(A.A.getVoiceStateForUser(n.id)?.channelId)),
+                T = (0, a.bG)([f.A, _.A], () => _.A.getChannel(f.A.getVoiceStateForUser(n.id)?.channelId)),
                 S = (0, a.bG)([u.A], () => (o ? u.A.getAnyStreamForUser(n.id) : null)),
-                N = (0, a.bG)([E.A, A.A, _.A], () =>
+                N = (0, a.bG)([E.A, f.A, _.A], () =>
                     (0, s.A)(t, h.jUm.EMBEDDED)
                         ? E.A.getGuild(
-                              _.A.getChannel(A.A.getVoiceStateForSession(n.id, t?.session_id)?.channelId)?.getGuildId(),
+                              _.A.getChannel(f.A.getVoiceStateForSession(n.id, t?.session_id)?.channelId)?.getGuildId(),
                           )
                         : null,
                 ),
@@ -71,7 +71,7 @@ n.d(
                       activityGuild: N ?? C,
                       showChannelDetails: m,
                       channel: m ? T : void 0,
-                      renderActions: f
+                      renderActions: A
                           ? () => (0, i.jsx)(p, { ...g, applicationStream: S, activity: t, user: n })
                           : null,
                       onOpenSpotifyTrack: c.Mp,

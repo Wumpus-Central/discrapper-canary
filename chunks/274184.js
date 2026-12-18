@@ -9,8 +9,8 @@ var i,
     u = n(927813),
     _ = n(498642),
     E = n(71393),
-    A = n(576705),
-    f = n(967198),
+    f = n(576705),
+    A = n(967198),
     h = n(287809),
     I = n(652215);
 let p = { hiddenSurveys: {}, surveyOverride: null, lastFetched: null, lastSeen: null, lastActionTriggered: null },
@@ -64,7 +64,7 @@ function D(e) {
                 for (let t of i)
                     try {
                         let n = s.iu(t);
-                        if (A.A.can(n, l)) {
+                        if (f.A.can(n, l)) {
                             e = !0;
                             break;
                         }
@@ -73,10 +73,10 @@ function D(e) {
             }
             let o = h.default.getCurrentUser(),
                 d = o?.id === l.ownerId,
-                c = A.A.can(I.xBc.ADMINISTRATOR, l);
+                c = f.A.can(I.xBc.ADMINISTRATOR, l);
             if ((t.includes("is_owner") && !d) || (t.includes("is_admin") && !c)) continue;
             null == (g = g ?? {})[e.key] && (g[e.key] = e);
-            let u = f.A.getGuildId(),
+            let u = A.A.getGuildId(),
                 E = null != u && u === l.id;
             if ((!t.includes("is_viewing") || E) && !r) return !0;
         }
@@ -121,7 +121,7 @@ class M extends l.Ay.PersistedStore {
         (e) => ({ ...e, hiddenSurveys: e.hiddenSurveys ?? {} }),
     ];
     initialize(e) {
-        (this.waitFor(_.A, E.A, A.A, f.A, h.default), (m = e ?? p), this.syncWith([f.A], P));
+        (this.waitFor(_.A, E.A, f.A, A.A, h.default), (m = e ?? p), this.syncWith([A.A], P));
     }
     getState() {
         return m;

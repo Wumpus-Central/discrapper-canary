@@ -11,8 +11,8 @@ var c = n(217366);
 var u = n(661191),
     _ = n(398269),
     E = n(849077),
-    A = n(652215);
-function f(e) {
+    f = n(652215);
+function A(e) {
     let { messageId: t, channelId: n, guildId: i, ReadStateStore_: r = c.Ay, GuildStore_: a = d.A } = e;
     if (!r.hasUnread(n)) return !1;
     let s = r.ackMessageId(n);
@@ -28,7 +28,7 @@ n.d(
     t,
     {},
     {
-        EJ: f,
+        EJ: A,
         U4: function () {
             let e = (0, a.yK)([_.A], () => _.A.getNotifyingChannelIds() ?? []),
                 t = (0, a.yK)([c.Ay], () => e.filter((e) => c.Ay.hasUnread(e)), [e]),
@@ -42,7 +42,7 @@ n.d(
                                     let t = o.A.getBasicChannel(e.channel_id);
                                     return (
                                         null != t &&
-                                        f({
+                                        A({
                                             messageId: e.id,
                                             channelId: e.channel_id,
                                             guildId: t.guild_id,
@@ -54,7 +54,7 @@ n.d(
                             i = 0;
                         for (let t of e) {
                             let e = o.A.getBasicChannel(t);
-                            null != e && A.kvI.ALL_DMS.has(e.type) && (i += c.Ay.getMentionCount(t));
+                            null != e && f.kvI.ALL_DMS.has(e.type) && (i += c.Ay.getMentionCount(t));
                         }
                         return t + i;
                     },
@@ -70,7 +70,7 @@ n.d(
         },
         lI: function () {
             let { pathname: e } = (0, r.zy)();
-            return e.startsWith(A.BVt.CHANNEL(A.gNP));
+            return e.startsWith(f.BVt.CHANNEL(f.gNP));
         },
         tZ: function (e) {
             {

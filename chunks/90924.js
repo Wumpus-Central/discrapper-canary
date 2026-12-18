@@ -10,8 +10,8 @@ var i = n(567243),
     u = n(95701),
     _ = n(71393),
     E = n(24898),
-    A = n(596344),
-    f = n(290863),
+    f = n(596344),
+    A = n(290863),
     h = n(287809),
     I = n(977997),
     p = n(927813),
@@ -114,7 +114,7 @@ n.d(
             return e.id;
         },
         Gc: function (e, t) {
-            return { type: e, user: (0, O.A)(t), presence: { status: f.A.getStatus(t.id, null), activity: null } };
+            return { type: e, user: (0, O.A)(t), presence: { status: A.A.getStatus(t.id, null), activity: null } };
         },
         IR: function (e) {
             let t;
@@ -134,7 +134,7 @@ n.d(
         LP: function (e, t) {
             return null == t
                 ? e
-                : { ...e, presence: { ...e.presence, activity: f.A.getApplicationActivity(e.user.id, t) ?? null } };
+                : { ...e, presence: { ...e.presence, activity: A.A.getApplicationActivity(e.user.id, t) ?? null } };
         },
         Nr: function (e) {
             return {
@@ -189,13 +189,13 @@ n.d(
                     ![y.rbe.GUILD_CATEGORY, ...u.OU].includes(e.type) &&
                     i.push(
                         new Promise((t) => {
-                            (A.A.whenReady(e.id, () => t()), l.A.fetchMessages({ channelId: e.id, limit: 30 }));
+                            (f.A.whenReady(e.id, () => t()), l.A.fetchMessages({ channelId: e.id, limit: 30 }));
                         }),
                     ),
                 Promise.all(i).then(() => {
                     let n =
                             (!e.isNSFW() || h.default.getCurrentUser()?.nsfwAllowed === !0) && t
-                                ? A.A.getMessages(e.id).toArray().map(C.Z)
+                                ? f.A.getMessages(e.id).toArray().map(C.Z)
                                 : [],
                         i = Object.values(I.A.getVoiceStatesForChannel(e.id)).map((t) => w(r, e.id, t));
                     return {
@@ -260,7 +260,7 @@ n.d(
                 }
             let r = e.transport === R.z4.POST_MESSAGE && !d.A.isHydrated(t);
             (null == i || r) && (i = c.Ay.createFromServer(await G(t)));
-            let { id: a, name: s, icon: l, coverImage: u, flags: _, parentId: E, bot: A, embeddedSurfaces: f } = i;
+            let { id: a, name: s, icon: l, coverImage: u, flags: _, parentId: E, bot: f, embeddedSurfaces: A } = i;
             e.application = {
                 id: a,
                 parentId: E,
@@ -268,8 +268,8 @@ n.d(
                 icon: l,
                 coverImage: u,
                 flags: _,
-                bot: A,
-                embeddedSurfaces: f,
+                bot: f,
+                embeddedSurfaces: A,
             };
         },
     },

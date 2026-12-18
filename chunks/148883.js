@@ -1,4 +1,4 @@
-n.d(t, { A: () => A });
+n.d(t, { A: () => f });
 var i = n(855986),
     r = n(73153),
     a = n(343446),
@@ -21,4 +21,4 @@ class E extends i.Ay.Store {
         this.waitFor(a.A, s.A);
     }
 }
-let A = new E();
+let f = new E();

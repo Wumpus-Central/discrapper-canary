@@ -43,7 +43,7 @@ function E(e, t, n) {
             return a;
         case d.rbe.GUILD_CATEGORY:
             if ("null" === e.id) return c.intl.string(c.t.GSfOoo);
-            if (r) return `#"${A(a)}"`;
+            if (r) return `#"${f(a)}"`;
             return a;
         case d.rbe.PUBLIC_THREAD:
         case d.rbe.PRIVATE_THREAD:
@@ -51,7 +51,7 @@ function E(e, t, n) {
         case d.rbe.MEDIA_THREAD:
         case d.rbe.GUILD_VOICE:
         case d.rbe.GUILD_STAGE_VOICE:
-            if (r) return `#"${A(a)}"`;
+            if (r) return `#"${f(a)}"`;
             if (i && e.isThread()) return `"${a}"`;
             return a;
         case d.rbe.GUILD_STORE:
@@ -62,7 +62,7 @@ function E(e, t, n) {
             return a;
     }
 }
-function A(e) {
+function f(e) {
     return e.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
 }
 n.d(
@@ -78,7 +78,7 @@ n.d(
             let t = e.name;
             if ("" !== t) return t;
         },
-        Eq: A,
+        Eq: f,
         Jo: u,
         LG: function (e) {
             return e.replace(/\\"/g, '"').replace(/\\\\/g, "\\");

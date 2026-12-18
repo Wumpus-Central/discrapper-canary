@@ -9,8 +9,8 @@ var i = n(435558),
     u = n(152007),
     _ = n(882733),
     E = n(95701),
-    A = n(260509),
-    f = n(619019),
+    f = n(260509),
+    A = n(619019),
     h = n(799422),
     I = n(537975),
     p = n(488926),
@@ -154,8 +154,8 @@ class j extends s.Ay.Store {
             canViewGuildAnalytics: this.can(N.xBc.VIEW_GUILD_ANALYTICS, e),
             canAccessMembersPage: this.canAccessMemberSafetyPage(e),
             isGuildAdmin: this.can(N.xBc.ADMINISTRATOR, e),
-            isOwner: null != t && (0, A.bM)(e, t),
-            isOwnerWithRequiredMfaLevel: null != t && (0, A.ok)(e, t),
+            isOwner: null != t && (0, f.bM)(e, t),
+            isOwnerWithRequiredMfaLevel: null != t && (0, f.ok)(e, t),
             guild: e,
         };
     }
@@ -184,8 +184,8 @@ class j extends s.Ay.Store {
         return "basicPermissions" in e ? e.basicPermissions : h.A.asBasicFlag(H(e));
     }
     canManageUser(e, t, n) {
-        let i = t instanceof f.A ? t.id : t;
-        if ((0, A.bM)(n, i)) return !1;
+        let i = t instanceof A.A ? t.id : t;
+        if ((0, f.bM)(n, i)) return !1;
         let r = S.default.getCurrentUser();
         if (!this.can(e, n)) return !1;
         let a = null != r ? p.HJ(n, r.id) : void 0,

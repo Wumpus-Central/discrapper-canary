@@ -12,8 +12,8 @@ var l = n(187308),
     u = n(258576),
     _ = n(146587);
 let E = new Map(),
-    A = new Map(),
     f = new Map(),
+    A = new Map(),
     h = [],
     I = new Map(),
     p = new Map(),
@@ -74,12 +74,12 @@ function P(e) {
 }
 function M(e) {
     O.has(e) && !D(e) && b(e);
-    let t = f.get(e) ?? !1,
+    let t = A.get(e) ?? !1,
         n = P(e);
     if (t === n) return;
-    f.set(e, n);
+    A.set(e, n);
     let i = h.indexOf(e);
-    if ((-1 !== i && h.splice(i, 1), h.unshift(e), n)) A.delete(e);
+    if ((-1 !== i && h.splice(i, 1), h.unshift(e), n)) f.delete(e);
     else {
         let t;
         (null !=
@@ -94,8 +94,8 @@ function M(e) {
             null != t.clarification ||
             null != t.intake ||
             t.steps.some((e) => c.Wq.has(e.kind) && "terminal_error" !== e.kind))
-            ? A.set(e, Date.now())
-            : A.delete(e),
+            ? f.set(e, Date.now())
+            : f.delete(e),
             !(function (e) {
                 let t = E.get(e);
                 if (null != t)
@@ -114,8 +114,8 @@ function U(e) {
     let t = E.delete(e),
         n = G.delete(e),
         i = x.delete(e),
-        r = A.delete(e),
-        a = f.delete(e),
+        r = f.delete(e),
+        a = A.delete(e),
         s = I.delete(e),
         l = p.delete(e),
         o = m.delete(e),
@@ -154,7 +154,7 @@ class w extends i.Ay.Store {
         return x.has(e);
     }
     getFinishedAt(e) {
-        return P(e) ? null : (A.get(e) ?? null);
+        return P(e) ? null : (f.get(e) ?? null);
     }
     getProjectUsage(e) {
         return I.get(e) ?? null;
@@ -237,8 +237,8 @@ let Y = new w(r.h, {
     LOGOUT: function () {
         if (
             0 === E.size &&
-            0 === A.size &&
             0 === f.size &&
+            0 === A.size &&
             0 === I.size &&
             0 === p.size &&
             0 === m.size &&
@@ -252,8 +252,8 @@ let Y = new w(r.h, {
         )
             return !1;
         (E.clear(),
-            A.clear(),
             f.clear(),
+            A.clear(),
             I.clear(),
             p.clear(),
             m.clear(),
@@ -318,13 +318,13 @@ let Y = new w(r.h, {
             );
         }
         let _ = (0, o.iW)("user", n, { ts: l, id: i, userId: a, attachments: c }),
-            A = null == r ? -1 : u.findIndex((e) => e.id === r);
-        if (-1 !== A) {
-            ((_.render_id = u[A].render_id), E.set(t, [...u.slice(0, A), _, ...u.slice(A + 1)]), M(t));
+            f = null == r ? -1 : u.findIndex((e) => e.id === r);
+        if (-1 !== f) {
+            ((_.render_id = u[f].render_id), E.set(t, [...u.slice(0, f), _, ...u.slice(f + 1)]), M(t));
             return;
         }
-        let f = [...u, _];
-        (s(n) || D(t) || (f = B(f)).push((0, o.iW)("assistant", "")), E.set(t, f), M(t));
+        let A = [...u, _];
+        (s(n) || D(t) || (A = B(A)).push((0, o.iW)("assistant", "")), E.set(t, A), M(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         let { projectId: t, id: n, activeTurnId: i, disposition: r } = e,
@@ -352,8 +352,8 @@ let Y = new w(r.h, {
         }
         let u = "steered" === r ? l.filter((e, t) => t <= c || e.in_reply_to !== n || "queued" !== e.acknowledges) : l,
             _ = u[c].disposition === r ? u : [...u.slice(0, c), { ...u[c], disposition: r }, ...u.slice(c + 1)],
-            A = "steered" === r ? (0, d.gi)(_, i) : -1;
-        if ("steered" === r && -1 === A && null != i) {
+            f = "steered" === r ? (0, d.gi)(_, i) : -1;
+        if ("steered" === r && -1 === f && null != i) {
             let e = (0, d.Si)(_, i);
             if (-1 !== e && e < c) {
                 let n = { ..._[e], turn_id: i };
@@ -361,17 +361,17 @@ let Y = new w(r.h, {
                     (E.set(t, [..._.slice(0, e), ..._.slice(e + 1, c + 1), n, ..._.slice(c + 1)]), M(t));
                     return;
                 }
-                ((_ = [..._.slice(0, e), n, ..._.slice(e + 1)]), (A = e));
+                ((_ = [..._.slice(0, e), n, ..._.slice(e + 1)]), (f = e));
             }
         }
-        if (-1 === A || A > c) return _ !== l && void E.set(t, _);
-        let f = V(_[c + 1]) ? c + 2 : c + 1;
+        if (-1 === f || f > c) return _ !== l && void E.set(t, _);
+        let A = V(_[c + 1]) ? c + 2 : c + 1;
         (E.set(t, [
-            ..._.slice(0, A),
-            { ..._[A], continued: !0, finished_at: _[A].finished_at ?? Date.now() },
-            ..._.slice(A + 1, c + 1),
+            ..._.slice(0, f),
+            { ..._[f], continued: !0, finished_at: _[f].finished_at ?? Date.now() },
+            ..._.slice(f + 1, c + 1),
             (0, o.iW)("assistant", "", { turnId: i }),
-            ..._.slice(f),
+            ..._.slice(A),
         ]),
             M(t));
     },
@@ -410,14 +410,14 @@ let Y = new w(r.h, {
         if (-1 === u) return void E.set(t, [...l, c]);
         let { disposition: _ } = l[u];
         null != _ && (c.acknowledges = _);
-        let A = "answered" === _ && V(l[u + 1]),
-            f = [...l.slice(0, u + 1), c, ...l.slice(A ? u + 2 : u + 1)],
-            h = f.findLastIndex((e) => "assistant" === e.role && !(0, d.B5)(e));
-        if ("answered" === _ && -1 !== h && h < u && !(0, d.BL)(f[h])) {
-            let [e] = f.splice(h, 1);
-            f.splice(u + 1, 0, e);
+        let f = "answered" === _ && V(l[u + 1]),
+            A = [...l.slice(0, u + 1), c, ...l.slice(f ? u + 2 : u + 1)],
+            h = A.findLastIndex((e) => "assistant" === e.role && !(0, d.B5)(e));
+        if ("answered" === _ && -1 !== h && h < u && !(0, d.BL)(A[h])) {
+            let [e] = A.splice(h, 1);
+            A.splice(u + 1, 0, e);
         }
-        (E.set(t, f), A && M(t));
+        (E.set(t, A), f && M(t));
     },
     CONJURE_CHAT_PUBLISH_NOTICE: function (e) {
         let { projectId: t, id: n, content: i, timestamp: r, publishNotice: a } = e,
@@ -676,7 +676,7 @@ let Y = new w(r.h, {
         if (!U(t)) return !1;
     },
     CONJURE_PROJECTS_FETCH_SUCCESS: function (e) {
-        let t = new Set([...E.keys(), ...G.keys(), ...A.keys(), ...f.keys(), ...I.keys(), ...m.keys()]),
+        let t = new Set([...E.keys(), ...G.keys(), ...f.keys(), ...A.keys(), ...I.keys(), ...m.keys()]),
             n = !1;
         for (let e of t) null == a.Ay.getProject(e) && U(e) && (n = !0);
         if (!n) return !1;

@@ -22,7 +22,7 @@ function E(e) {
         guild_room_background: c.A.getRoom(r)?.background ?? i.I.DEFAULT,
     };
 }
-function A(e, t) {
+function f(e, t) {
     let n = l.A.getMediaSessionId();
     if (null != n)
         return void t({
@@ -48,19 +48,19 @@ n.d(
     {},
     {
         E2: function (e) {
-            A(e.channelId, (t) => {
+            f(e.channelId, (t) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_USER_CONNECTED, { ...E(e), ...t });
             });
         },
         EB: function (e) {
             let { interactionType: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_USER_INTERACTED, { ...E(n), interaction_type: t, ...e });
             });
         },
         JF: function (e) {
             let { update: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_UPDATED, {
                     ...E(n),
                     ...(function (e) {
@@ -73,13 +73,13 @@ n.d(
         },
         Ql: function (e) {
             let { interactionType: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_OBJECT_INTERACTED, { ...E(n), interaction_type: t, ...e });
             });
         },
         U8: function (e) {
             let { update: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_USER_UPDATED, {
                     ...E(n),
                     ...(function (e) {
@@ -101,9 +101,9 @@ n.d(
         },
         Yv: function (e) {
             let { actualSeatPosition: t, targetSeatPosition: n, actualSeatId: i, targetSeatId: a, ...s } = e;
-            A(s.channelId, (e) => {
+            f(s.channelId, (e) => {
                 var l;
-                let o, d, A, f;
+                let o, d, f, A;
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_SEAT_SELECTED, {
                     ...E(s),
                     seat_name: (0, u.r)(i, t, s.channelId)?.name ?? "",
@@ -113,19 +113,19 @@ n.d(
                     ...((l = s.channelId),
                     (o = []),
                     (d = []),
-                    (A = []),
                     (f = []),
+                    (A = []),
                     c.A.getRoomUsers(l).forEach((e, t) => {
                         (o.push(t),
                             d.push((0, u.r)(e.seat, e.position, l)?.name ?? ""),
-                            A.push(e.position.x),
-                            f.push(e.position.y));
+                            f.push(e.position.x),
+                            A.push(e.position.y));
                     }),
                     {
                         seated_user_ids: o,
                         seated_user_seat_names: d,
-                        seated_user_x_positions: A,
-                        seated_user_y_positions: f,
+                        seated_user_x_positions: f,
+                        seated_user_y_positions: A,
                     }),
                     ...e,
                 });
@@ -144,13 +144,13 @@ n.d(
         },
         n0: function (e) {
             let { interactionType: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_INTERACTED, { ...E(n), interaction_type: t, ...e });
             });
         },
         yt: function (e) {
             let { location: t, guildRoomOpen: n, ...i } = e;
-            A(i.channelId, (e) => {
+            f(i.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_LAYOUT_TOGGLED, {
                     ...E(i),
                     location: t,
@@ -161,7 +161,7 @@ n.d(
         },
         zR: function (e) {
             let { location: t, ...n } = e;
-            A(n.channelId, (e) => {
+            f(n.channelId, (e) => {
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_OPENED, { ...E(n), location: t, ...e });
             });
         },

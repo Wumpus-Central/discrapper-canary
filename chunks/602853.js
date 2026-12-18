@@ -16,12 +16,12 @@ n.d(
                 u = (0, r.bG)([s.Ay], () => s.Ay.saturation),
                 _ = (0, r.bG)([s.Ay], () => s.Ay.isHighContrastModeEnabled),
                 E = (0, o.qK)("useToken"),
-                A = (0, o.k5)("useToken"),
-                f = (0, o.lV)("useToken"),
+                f = (0, o.k5)("useToken"),
+                A = (0, o.lV)("useToken"),
                 h = [];
             (E && h.push("refresh-fast-follow-avatars"),
-                A && h.push("refresh-fast-follow-guild-bg"),
-                f && h.push("refresh-fast-follow-distinct-borders"));
+                f && h.push("refresh-fast-follow-guild-bg"),
+                A && h.push("refresh-fast-follow-distinct-borders"));
             let I = t ?? n;
             return (
                 (0, a.Q)(I) ||

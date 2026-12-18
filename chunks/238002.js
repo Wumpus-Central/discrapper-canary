@@ -29,7 +29,7 @@ n.d(
                 null == E
             )
                 return null;
-            let A =
+            let f =
                 "string" == typeof n.timestamp && /(?:Z|[+-]00(?::?00)?)$/u.test(n.timestamp)
                     ? r()(n.timestamp, r().ISO_8601, !0)
                     : null;
@@ -41,7 +41,7 @@ n.d(
                 guildId: E.value.guild_id,
                 iconUrl: u ?? null,
                 channelName: "string" == typeof n.channel_name && "" !== n.channel_name.trim() ? n.channel_name : null,
-                timestamp: null != A && A.isValid() ? A.valueOf() : null,
+                timestamp: null != f && f.isValid() ? f.valueOf() : null,
                 guildVerified: !0 === n.guild_verified,
                 guildPartnered: !0 === n.guild_partnered,
                 expiresInMs: Math.min(_ * a.A.Millis.SECOND, o.sr),

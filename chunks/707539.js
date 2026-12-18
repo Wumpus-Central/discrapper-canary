@@ -10,14 +10,14 @@ var i = n(536637),
     u = n(129230),
     _ = n(477427),
     E = n(661191),
-    A = n(152007),
-    f = n(469881),
+    f = n(152007),
+    A = n(469881),
     h = n(37411),
     I = n(652215);
 (n(146587),
     n.d(
         t,
-        { aK: () => f.A },
+        { aK: () => A.A },
         {
             D3: function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "Modal";
@@ -48,10 +48,10 @@ var i = n(536637),
                             ? _.Qe[I.orn.NO_MESSAGES]
                             : _.Qe[I.orn.NULL];
                 }
-                let d = A.A.flags(e.id) ?? 0,
+                let d = f.A.flags(e.id) ?? 0,
                     E = l(d),
-                    f = A.A.isMuted(e.id),
-                    p = (0, _.DZ)(A.A.getMuteConfig(e.id)),
+                    A = f.A.isMuted(e.id),
+                    p = (0, _.DZ)(f.A.getMuteConfig(e.id)),
                     { can_send_message: m, parent_channel_type: g, ...T } = n,
                     S = {
                         ...T,
@@ -64,8 +64,8 @@ var i = n(536637),
                         old_thread_notification_setting: E,
                         new_thread_notification_setting: null != t.flags ? l(t.flags) : E,
                         parent_notification_setting: s.channel_message_notification_settings,
-                        old_thread_is_muted: f,
-                        new_thread_is_muted: t.muted ?? f,
+                        old_thread_is_muted: A,
+                        new_thread_is_muted: t.muted ?? A,
                         old_thread_muted_until: p,
                         new_thread_muted_until: null != t.mute_config ? (0, _.DZ)(t.mute_config) : p,
                     };

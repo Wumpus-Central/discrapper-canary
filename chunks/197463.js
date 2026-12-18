@@ -11,8 +11,8 @@ n(938796);
 var u = n(665260),
     _ = n(696451),
     E = n(340837),
-    A = n(652215),
-    f = n(746080);
+    f = n(652215),
+    A = n(746080);
 let h = {};
 function I(e) {
     h[e] = null;
@@ -21,11 +21,11 @@ async function p(e) {
     let { guildId: t, returnChannelId: n, isPreview: i = !1 } = e;
     ((0, a.s7)(), r()(null == h[t], "should not double-join guilds"));
     let I = await (0, s.k)(t);
-    if (I.features.has(A.GuildFeatures.COMMUNITY)) {
+    if (I.features.has(f.GuildFeatures.COMMUNITY)) {
         var p;
         if (i) (0, d.sy)(t);
         else {
-            if (!I.features.has(A.GuildFeatures.GUILD_ONBOARDING)) return;
+            if (!I.features.has(f.GuildFeatures.GUILD_ONBOARDING)) return;
             await (0, d.h9)(t);
         }
         c.Ay.shouldShowOnboarding(t) &&
@@ -43,9 +43,9 @@ async function p(e) {
                     }).then(() => {
                         (h[p]?.(), (h[p] = null), o.A.finishOnboarding(p));
                     }),
-                    (0, l.pX)(A.BVt.CHANNEL(p, f.VV.GUILD_ONBOARDING)));
+                    (0, l.pX)(f.BVt.CHANNEL(p, A.VV.GUILD_ONBOARDING)));
             })),
-            null != n && (0, l.pX)(A.BVt.CHANNEL(t, n)));
+            null != n && (0, l.pX)(f.BVt.CHANNEL(t, n)));
     }
 }
 function m(e) {

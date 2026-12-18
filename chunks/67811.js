@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(602853),
     _ = n(240248),
     E = n(570001);
-let A = [18, 18, 16, 16, 14, 12, 10];
-function f(e, t) {
+let f = [18, 18, 16, 16, 14, 12, 10];
+function A(e, t) {
     return s()({ [E.AN]: !0, [E.CW]: "always" === e, [E._W]: "on-hover" === e && t });
 }
 n.d(
@@ -35,7 +35,7 @@ n.d(
                     ...O
                 } = e,
                 R = (0, l.W6)();
-            null == I && null != p && (n = A[(t = (0, _.oN)(p)).length - 1] ?? A[A.length - 1]);
+            null == I && null != p && (n = f[(t = (0, _.oN)(p)).length - 1] ?? f[f.length - 1]);
             let y = r.useCallback(
                     (e) => {
                         if (null == S);
@@ -58,7 +58,7 @@ n.d(
                 children: [
                     (0, i.jsx)(d.A, { children: null != m && "" !== m ? m : (p ?? "") }),
                     null != t
-                        ? (0, i.jsx)("div", { className: s()(f(a, !1), E.q9), "aria-hidden": !0, children: t })
+                        ? (0, i.jsx)("div", { className: s()(A(a, !1), E.q9), "aria-hidden": !0, children: t })
                         : null,
                     null != I
                         ? (0, i.jsx)("img", {
@@ -70,7 +70,7 @@ n.d(
                               "aria-hidden": !0,
                           })
                         : null,
-                    null != h ? (0, i.jsx)("div", { className: f(a, !0), children: h }) : null,
+                    null != h ? (0, i.jsx)("div", { className: A(a, !0), children: h }) : null,
                 ],
             });
         },

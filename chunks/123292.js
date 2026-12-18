@@ -19,8 +19,8 @@ n.d(
                 type: u = "button",
                 variant: _ = "primary",
                 buttonRef: E,
-                className: A,
-                style: f,
+                className: f,
+                style: A,
                 ...h
             } = e;
             return (0, i.jsx)(s.vN, {

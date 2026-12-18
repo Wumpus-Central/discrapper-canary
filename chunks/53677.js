@@ -10,8 +10,8 @@ var i = n(811315),
     u = n(129230),
     _ = n(419490),
     E = n(696016),
-    A = n(652215);
-function f(e) {
+    f = n(652215);
+function A(e) {
     switch (e.decision?.signal?.type) {
         case E.Gy.MANUAL:
             return "manual";
@@ -27,7 +27,7 @@ function f(e) {
 }
 function h(e) {
     return {
-        clip_type: f(e),
+        clip_type: A(e),
         num_clip_participants: e.users.length,
         clip_session_id: e.clipsSessionId,
         is_candidate: e.isCandidate,
@@ -89,7 +89,7 @@ n.d(
     t,
     {},
     {
-        NM: f,
+        NM: A,
         PQ: function (e, t) {
             let n = {
                 is_favorite: m(e.isFavorite, t.isFavorite),
@@ -102,7 +102,7 @@ n.d(
                 crop: m(e.editMetadata?.crop?.preset, t.editMetadata?.crop?.preset),
             };
             Object.values(n).every((e) => null == e) ||
-                u.default.track(A.HAw.CLIP_EDITED, { ...I(), clip_uuid: e.id, ...n });
+                u.default.track(f.HAw.CLIP_EDITED, { ...I(), clip_uuid: e.id, ...n });
         },
         TX: function (e) {
             let t = o.A.getCurrentUserActiveStream(),

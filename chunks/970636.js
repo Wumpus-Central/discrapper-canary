@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(267102),
     _ = n(675991),
     E = n(693409),
-    A = n(652215),
-    f = n(146587),
+    f = n(652215),
+    A = n(146587),
     h = n(748292);
 function I(e) {
     let t,
@@ -19,7 +19,7 @@ function I(e) {
             enabled: a,
             cameraUnavailable: s,
             videoBlocked: E = !1,
-            onChange: f,
+            onChange: A,
             onCameraUnavailable: h,
             hasPermission: I,
             children: p,
@@ -27,11 +27,11 @@ function I(e) {
             join: g,
         } = e,
         T = (0, u.Us)(),
-        S = s || E ? () => h() : () => f(!e.enabled, T),
+        S = s || E ? () => h() : () => A(!e.enabled, T),
         { Component: N, play: C, events: O } = (0, l.K)(g || a ? "disable" : "enable");
     return (
         r.useEffect(() => () => C(), [a, C]),
-        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === A.BRT.POPOUT ? (a ? d.VideoIcon : c.VideoSlashIcon) : N),
+        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === f.BRT.POPOUT ? (a ? d.VideoIcon : c.VideoSlashIcon) : N),
         (0, i.jsx)(i.Fragment, {
             children: p({
                 onClick: S,
@@ -63,7 +63,7 @@ n.d(
                     hasPermission: c,
                     className: u,
                     channelLimitReached: _,
-                    channelLimit: A,
+                    channelLimit: f,
                     centerButton: p = !1,
                     onPopoutClick: m,
                     ...g
@@ -79,7 +79,7 @@ n.d(
                 videoBlocked: d,
                 hasPermission: c,
                 channelLimitReached: _,
-                channelLimit: A,
+                channelLimit: f,
                 children: (e) => {
                     let { unavailable: r, onMouseEnter: a, onMouseLeave: l, isActive: o, ...c } = e;
                     return (0, i.jsx)(T, {
@@ -87,7 +87,7 @@ n.d(
                         ...g,
                         color: n ? "join" : o ? "green" : g.color,
                         caretColor: n ? "join" : t ? "green" : "primaryDark",
-                        caretAriaLabel: f.intl.string(f.t.jO7lgy),
+                        caretAriaLabel: A.intl.string(A.t.jO7lgy),
                         isActive: o,
                         onMouseEnter: (e) => {
                             (g.onMouseEnter?.(e), a?.());

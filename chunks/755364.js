@@ -15,14 +15,14 @@ let u = (0, n(945810).mj)({
 });
 var _ = n(652215);
 let E = new l.A("ChannelMessages");
-function A(e) {
+function f(e) {
     return e.state === _.cmJ.SENDING || e.state === _.cmJ.SEND_FAILED;
 }
-function f() {
+function A() {
     return u.getConfig({ location: "receiveMessage" }).enabled;
 }
 function h(e) {
-    return A(e) || e.author?.id === "1";
+    return f(e) || e.author?.id === "1";
 }
 function I(e, t) {
     let n,
@@ -578,14 +578,14 @@ class m {
         ) {
             let t = (0, o.rh)(e);
             return (null != n.interactionData && (t.interactionData = n.interactionData),
-            f() && null != this._map[e.nonce])
+            A() && null != this._map[e.nonce])
                 ? this.remove(e.nonce)._insertInOrder(t)
                 : this.replace(e.nonce, t);
         }
         if (this.hasMoreAfter) this._after.wasAtEdge && (this._after.wasAtEdge = !1);
         else {
             let n = (0, o.rh)(e),
-                i = f() ? this.insertInOrder(n) : this.merge([n]);
+                i = A() ? this.insertInOrder(n) : this.merge([n]);
             return t ? i.truncateTop(60, !1) : this.length > 120 ? i.truncateBottom(60, !1) : i;
         }
         return this;
@@ -594,7 +594,7 @@ class m {
         if (null != (null == e.nonce ? null : this.get(e.nonce, !0)) || null != this.get(e.id, !0)) return this;
         let t = this.mutate({ ready: !0, cached: !0 }),
             n = I(this, e);
-        return f() ? t.insertInOrder(n) : t.merge([n]);
+        return A() ? t.insertInOrder(n) : t.merge([n]);
     }
     loadStart(e) {
         return this.mutate({
@@ -616,8 +616,8 @@ class m {
             l = e.hasMoreBefore ?? !1,
             c = e.hasMoreAfter ?? !1,
             u = e.avoidInitialScroll ?? !1,
-            A = e.cached ?? !1,
-            f = r()(t)
+            f = e.cached ?? !1,
+            A = r()(t)
                 .reverse()
                 .map((e) => (0, o.rh)(e))
                 .value(),
@@ -635,11 +635,11 @@ class m {
                 );
         }
         let I = null;
-        if ((n || i) && null == s && this.ready) I = this.merge(f, n, !0);
+        if ((n || i) && null == s && this.ready) I = this.merge(A, n, !0);
         else {
             let t = this._array.filter((e) => e.state === _.cmJ.SENDING),
                 r = this._array.filter((e) => e.state === _.cmJ.SEND_FAILED),
-                a = f[f.length - 1]?.id,
+                a = A[A.length - 1]?.id,
                 l = e.requestStartTime,
                 o =
                     null == a || null == l
@@ -651,7 +651,7 @@ class m {
                                   d.default.extractTimestamp(e.id) >= l,
                           ),
                 c = t.length > 0 || r.length > 0 || o.length > 0;
-            ((I = this.reset(f)),
+            ((I = this.reset(A)),
                 !c || n || i || s?.messageId != null || s?.offset != null
                     ? E.info(
                           `loadComplete: resetting state for channelId=${this.channelId}, sending.length=${t.length}`,
@@ -668,7 +668,7 @@ class m {
                           (E.info(`loadComplete: merging with SENDING messages for channelId=${this.channelId}`),
                           (I = I.merge(t)))));
         }
-        let p = !A && I.cached && !u;
+        let p = !f && I.cached && !u;
         return I.mutate({
             ready: !0,
             loadingMore: !1,
@@ -683,7 +683,7 @@ class m {
             onJumpComplete: s?.onJumpComplete ?? null,
             hasMoreBefore: null == s && i ? I.hasMoreBefore : l,
             hasMoreAfter: null == s && n ? I.hasMoreAfter : c,
-            cached: A,
+            cached: f,
             hasFetched: e.hasFetched,
             error: !1,
             initialScrollSequenceId: p ? I.initialScrollSequenceId + 1 : I.initialScrollSequenceId,
@@ -694,8 +694,8 @@ class m {
         (0, s.D)(e);
         let n = e.map((e) => I(this, e)).reverse(),
             i = this._array.filter((e) => !n.some((t) => t.id === e.id));
-        (i.filter((e) => !A(e)).forEach((e) => c.Yr(n, e, (e, t) => d.default.compare(e.id, t.id))),
-            n.push(...i.filter(A)));
+        (i.filter((e) => !f(e)).forEach((e) => c.Yr(n, e, (e, t) => d.default.compare(e.id, t.id))),
+            n.push(...i.filter(f)));
         let r = !t && this.cached;
         return this.reset(n).mutate({
             ready: !0,

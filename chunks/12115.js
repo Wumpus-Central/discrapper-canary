@@ -10,13 +10,13 @@ var i = n(284009),
     u = n(138399),
     _ = n(155718),
     E = n(121197);
-let A = (0, n(945810).mj)({
+let f = (0, n(945810).mj)({
     kind: "user",
     name: "2026-05-dice-roll-slash-command",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var f = n(838111),
+var A = n(838111),
     h = n(451909),
     I = n(135621),
     p = n(268761),
@@ -581,7 +581,7 @@ let G = {
                 let { guild: n, channel: i } = t;
                 if (null == n || null == i) return;
                 let r = w(e, "user");
-                (0, f.b)(n.id, r)
+                (0, A.b)(n.id, r)
                     ? (async function () {
                           if (null == n || null == i) return;
                           let t = w(e, "duration") ?? "",
@@ -716,7 +716,7 @@ let G = {
     );
 function F(e, t, n) {
     let i = t ? x : k,
-        r = A.getConfig({ location: "getBuiltInCommands" }).enabled;
+        r = f.getConfig({ location: "getBuiltInCommands" }).enabled;
     return i.filter(
         (t) =>
             e.includes(t.type) &&

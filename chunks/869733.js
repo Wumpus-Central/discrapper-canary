@@ -34,8 +34,8 @@ function u(e, t) {
         null != t && _.searchParams.set(e, t);
     }
     let E = encodeURIComponent(_.toString()),
-        A = encodeURIComponent(`discord://app/open#${_.toString()}`),
-        f = encodeURIComponent(l()),
+        f = encodeURIComponent(`discord://app/open#${_.toString()}`),
+        A = encodeURIComponent(l()),
         h = ((n = RegExp("(WebView|(iPhone|iPod|iPad)(?!.*Safari/))", "ig")),
         (i = r()?.ua?.match(n) != null),
         (a = r()?.name === "Safari" && !i),
@@ -44,6 +44,6 @@ function u(e, t) {
             : "false",
         I = null != d ? encodeURIComponent(d) : null,
         p = null != c ? encodeURIComponent(c) : null,
-        m = `${o}/Hs5r/?deep_link_value=${E}&pid=${s}&af_force_deeplink=${h}&af_og_description=${f}&af_dp=${A}`;
+        m = `${o}/Hs5r/?deep_link_value=${E}&pid=${s}&af_force_deeplink=${h}&af_og_description=${A}&af_dp=${f}`;
     return (null != I && (m += `&af_android_url=${I}`), null != p && (m += `&af_ios_url=${p}`), m);
 }

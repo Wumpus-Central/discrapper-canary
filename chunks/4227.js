@@ -33,7 +33,7 @@ class E extends l.Ay.Store {
         return e.map((e) => c.get(e)).filter((e) => null != e);
     }
 }
-let A = new E(o.h, {
+let f = new E(o.h, {
     COLLECTIBLES_PURCHASES_FETCH: function (e) {
         ((u = !0), (r = void 0));
     },
@@ -67,4 +67,4 @@ let A = new E(o.h, {
         ((c = d), (u = !1), (i = void 0), (r = void 0), (a = void 0), (_ = !1));
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

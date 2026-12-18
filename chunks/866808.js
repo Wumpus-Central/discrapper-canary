@@ -9,11 +9,11 @@ var i = n(73153),
     u = n(897720),
     _ = n(644434),
     E = n(652215),
-    A = n(165610);
-class f extends a.A {
+    f = n(165610);
+class A extends a.A {
     actions = { GUILD_DELETE: m, CONJURE_SERVER_OVERLAY_WIDGETS_FETCH_SUCCESS: g };
 }
-let h = new f();
+let h = new A();
 function I(e) {
     let t = new Set();
     for (let n of c.A.getWidgetsByTypeAndLayout(E.uss.CONJURE, _.GJ))
@@ -21,7 +21,7 @@ function I(e) {
     return t;
 }
 function p(e) {
-    for (let t of e) (0, l.r)((0, A.VA)(t, A.ZN));
+    for (let t of e) (0, l.r)((0, f.VA)(t, f.ZN));
 }
 function m(e) {
     let { guild: t } = e;

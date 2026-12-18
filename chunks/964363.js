@@ -10,8 +10,8 @@ var i,
     u = n(661191),
     _ = n(706727),
     E = n(436283),
-    A = n(337591);
-let f = "_errors";
+    f = n(337591);
+let A = "_errors";
 var h = n(652215),
     I = n(911929);
 function p(e) {
@@ -23,8 +23,8 @@ async function m(e) {
             messageId: n,
             messageFlags: i,
             customId: s,
-            componentId: A,
-            applicationId: f,
+            componentId: f,
+            applicationId: A,
             channelId: I,
             guildId: p,
             localState: m,
@@ -38,13 +38,13 @@ async function m(e) {
     }
     ((0, _.tU)(T, {
         messageId: n,
-        data: { interactionType: r.G.MESSAGE_COMPONENT, applicationId: f, customId: s, componentId: A },
+        data: { interactionType: r.G.MESSAGE_COMPONENT, applicationId: A, customId: s, componentId: f },
         onFailure: (e, t) => {
             var n, i;
             return ((n = I), (i = e), void (null == t && null != i && l.A.sendClydeError(n, i)));
         },
     }),
-        null != m && (0, _.Sw)(n, T, m, A));
+        null != m && (0, _.Sw)(n, T, m, f));
     let S = {
         type: r.G.MESSAGE_COMPONENT,
         nonce: T,
@@ -52,7 +52,7 @@ async function m(e) {
         channel_id: I,
         message_flags: i,
         message_id: n,
-        application_id: f,
+        application_id: A,
         session_id: c.default.getSessionId(),
         data: {
             component_type: t,
@@ -82,7 +82,7 @@ async function m(e) {
         },
     };
     await a.Bo.post({ url: h.Rsh.INTERACTIONS, body: S, timeout: 3e3, rejectWithError: (0, a.fT)() }, (e) => {
-        g(T, e, f, I, p);
+        g(T, e, A, I, p);
     });
 }
 function g(e, t, n, i, r) {
@@ -91,10 +91,10 @@ function g(e, t, n, i, r) {
             if (!(t.status >= 400) || !(t.status < 500) || !t.body) return void (0, _.C1)(e, t.body?.code);
             else if (t.body.code === h.t02.INVALID_FORM_BODY && t.body.errors) {
                 let a = (function e(t, n) {
-                    let i = t[f];
+                    let i = t[A];
                     if (null != i && Array.isArray(i)) return i[0];
                     for (let [i, r] of Object.entries(t))
-                        if (i !== f && null != r && "object" == typeof r) return e(r, n ?? i);
+                        if (i !== A && null != r && "object" == typeof r) return e(r, n ?? i);
                     return null;
                 })(t.body.errors, void 0);
                 (null != a &&
@@ -139,8 +139,8 @@ function S(e, t) {
                 Date.now(),
         l = t?.data.interactionType === r.G.APPLICATION_COMMAND,
         o = e.isCommandType();
-    if ((l && i === A.m.QUEUED) || (o && e.state === h.cmJ.SENDING && null != t)) return 0;
-    if ((l && i === A.m.CREATED) || (e.hasFlag(h.pr7.LOADING) && !a)) return 1;
+    if ((l && i === f.m.QUEUED) || (o && e.state === h.cmJ.SENDING && null != t)) return 0;
+    if ((l && i === f.m.CREATED) || (e.hasFlag(h.pr7.LOADING) && !a)) return 1;
     if (null != e.interaction && e.hasFlag(h.pr7.LOADING) && a) return 3;
     if (null != e.interaction && !e.hasFlag(h.pr7.LOADING) && s) return 3;
     if (o && e.state === h.cmJ.SEND_FAILED) return 2;

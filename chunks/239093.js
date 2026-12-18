@@ -9,7 +9,7 @@ var i,
     u = n(613412),
     _ = n(652215),
     E = (((i = {}).POLICY_VIOLATION_DETAIL = "policy_violation_detail"), (i.LEARN_MORE_LINK = "learn_more_link"), i),
-    A =
+    f =
         (((r = {})[(r.ViewViolationDetail = 0)] = "ViewViolationDetail"),
         (r[(r.ViewViolationsDropdown = 1)] = "ViewViolationsDropdown"),
         (r[(r.ClickLetUsKnow = 2)] = "ClickLetUsKnow"),
@@ -19,7 +19,7 @@ var i,
         (r[(r.ClickWarningSystemHelpcenterLink = 7)] = "ClickWarningSystemHelpcenterLink"),
         (r[(r.ClickAppAppealLink = 8)] = "ClickAppAppealLink"),
         r),
-    f =
+    A =
         (((a = {})[(a.SystemDM = 0)] = "SystemDM"),
         (a[(a.StandingTab = 1)] = "StandingTab"),
         (a[(a.AppealIngestion = 2)] = "AppealIngestion"),
@@ -85,8 +85,8 @@ n.d(
         Iv: h,
         Je: g,
         Qv: [0, 1, 2, 3],
-        XN: f,
-        ZU: A,
+        XN: A,
+        ZU: f,
         d$: class {
             static TOS_LINK = "https://discord.com/terms";
             static COMMUNITY_GUIDELINES = "https://discord.com/guidelines";

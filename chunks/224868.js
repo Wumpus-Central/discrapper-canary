@@ -9,8 +9,8 @@ var i = n(47167),
     u = n(317525),
     _ = n(71393),
     E = n(576705),
-    A = n(994500),
-    f = n(287809),
+    f = n(994500),
+    A = n(287809),
     h = n(53799),
     I = n(690521),
     p = n(661191),
@@ -39,7 +39,7 @@ function S(e, t, n, m) {
                                   return t;
                               })
                     )
-                        .map((e) => f.default.getUser(e))
+                        .map((e) => A.default.getUser(e))
                         .filter((e) => void 0 !== e && N(a, s, e));
                     if (1 === i.length) {
                         let e = i[0];
@@ -85,7 +85,7 @@ function S(e, t, n, m) {
             for (let e of h.L3)
                 if (e !== d.I) {
                     for (let { channel: t } of d.A.getChannels(y)[e])
-                        if ((0, i.m1)(t, f.default, A.A) === O) {
+                        if ((0, i.m1)(t, A.default, f.A) === O) {
                             if (t.isCategory() && !E.A.can(g.xBc.VIEW_CHANNEL, t)) continue;
                             return { type: "channelMention", channelId: t.id, children: [{ text: "" }] };
                         }
@@ -94,7 +94,7 @@ function S(e, t, n, m) {
             for (let e of p.default.keys(b))
                 for (let t of p.default.keys(b[e])) {
                     let { channel: n } = b[e][t];
-                    if ((0, i.m1)(n, f.default, A.A) === O)
+                    if ((0, i.m1)(n, A.default, f.A) === O)
                         return { type: "channelMention", channelId: n.id, children: [{ text: "" }] };
                 }
             break;

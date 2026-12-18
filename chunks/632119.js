@@ -26,16 +26,16 @@ let c = {
         [d.Je.NON_FRIENDS.valueOf()]: r.TO.BLOCK,
         [d.Je.FRIENDS_AND_NON_FRIENDS.valueOf()]: r.TO.BLOCK,
     };
-function A(e) {
+function f(e) {
     let { setting: t, isDm: n = !1, isFriend: d = !1 } = e;
     if (null != t && t !== r.TO.UNSET_EXPLICIT_CONTENT_REDACTION) return t;
-    let A = o.default.getCurrentUser();
+    let f = o.default.getCurrentUser();
     return (0, s.To)(i.p.SENSITIVE_CONTENT) && !(0, a.$8)()
         ? (function (e) {
               let { isDm: t = !1, isFriend: n = !1 } = e;
               return t && !n ? r.TO.BLOCK : r.TO.BLUR;
           })({ isDm: n, isFriend: d })
-        : A?.nsfwAllowed === !1
+        : f?.nsfwAllowed === !1
           ? (function (e) {
                 let { isDm: t = !1, isFriend: n = !1 } = e;
                 if (!t) return r.TO.BLUR;
@@ -49,12 +49,12 @@ function A(e) {
                 return n ? c[i] : u[i];
             })({ isDm: n, isFriend: d });
 }
-function f(e) {
+function A(e) {
     let t = e ?? l.Vd.getSetting();
     return {
-        explicitContentGuilds: A({ setting: t?.explicitContentGuilds }),
-        explicitContentNonFriendDm: A({ setting: t?.explicitContentNonFriendDm, isDm: !0 }),
-        explicitContentFriendDm: A({ setting: t?.explicitContentFriendDm, isDm: !0, isFriend: !0 }),
+        explicitContentGuilds: f({ setting: t?.explicitContentGuilds }),
+        explicitContentNonFriendDm: f({ setting: t?.explicitContentNonFriendDm, isDm: !0 }),
+        explicitContentFriendDm: f({ setting: t?.explicitContentFriendDm, isDm: !0, isFriend: !0 }),
     };
 }
 n.d(
@@ -62,12 +62,12 @@ n.d(
     {},
     {
         Bb: _,
-        C$: f,
+        C$: A,
         Jz: function (e) {
-            let t = f();
+            let t = A();
             l.Vd.updateSetting({ ...t, ...e });
         },
-        Ys: A,
+        Ys: f,
         fu: E,
     },
 );

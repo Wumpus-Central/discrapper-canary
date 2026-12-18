@@ -10,8 +10,8 @@ var i = n(607399),
     u = n(343446),
     _ = n(945810),
     E = n(925166),
-    A = n(115504),
-    f = n(517381),
+    f = n(115504),
+    A = n(517381),
     h = n(940382),
     I = n(203982),
     p = n(661191),
@@ -54,7 +54,7 @@ function V() {
     return B() ? v : D;
 }
 function H(e, t) {
-    (t?.trackClose === !0 && V() && !e && F() && (0, A.RQ)({ open: !1, source: A.TY.EXTERNAL, analyticsLocations: [] }),
+    (t?.trackClose === !0 && V() && !e && F() && (0, f.RQ)({ open: !1, source: f.TY.EXTERNAL, analyticsLocations: [] }),
         B() ? (v = e) : (D = e));
 }
 function j(e) {
@@ -78,7 +78,7 @@ function W() {
     return e;
 }
 function Y() {
-    let e = null != G && f.A.hasSearchState(G);
+    let e = null != G && A.A.hasSearchState(G);
     return e !== w && ((w = e), !0);
 }
 class K extends r.Ay.PersistedStore {
@@ -105,7 +105,7 @@ class K extends r.Ay.PersistedStore {
             (M = e.sidebars ?? {}),
             (U = e.guildSidebars ?? {})),
             this.syncWith([g.A], W),
-            this.waitFor(c.A, o.A, u.A, _.Bt, m.A, g.A, f.A, T.Ay, S.A, N.default));
+            this.waitFor(c.A, o.A, u.A, _.Bt, m.A, g.A, A.A, T.Ay, S.A, N.default));
     }
     getState() {
         return {

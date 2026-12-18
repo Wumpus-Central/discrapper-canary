@@ -10,15 +10,15 @@ var i = n(284009),
     u = n(682901),
     _ = n(88001),
     E = n(707328),
-    A = n(146587);
-function f(e, t) {
+    f = n(146587);
+function A(e, t) {
     return (e.discounts ?? []).some((e) => e.type === t);
 }
 function h(e, t, n, i) {
-    let r = f(e, a.iS.PREMIUM_TRIAL);
+    let r = A(e, a.iS.PREMIUM_TRIAL);
     switch (e.subscriptionPlanId) {
         case u.gD.PREMIUM_GROUP_MONTH:
-            return A.intl.formatToPlainString(E.default["8bPDtb"], { premiumGroupProductName: (0, _.DP)() });
+            return f.intl.formatToPlainString(E.default["8bPDtb"], { premiumGroupProductName: (0, _.DP)() });
         case u.gD.PREMIUM_MONTH_LEGACY:
         case u.gD.PREMIUM_YEAR_LEGACY:
         case u.gD.PREMIUM_MONTH_TIER_0:
@@ -36,18 +36,18 @@ function h(e, t, n, i) {
             return (0, o.Mn)(u.gD.PREMIUM_YEAR_TIER_2, r, n, i);
         case u.gD.PREMIUM_3_MONTH_GUILD:
         case u.gD.PREMIUM_6_MONTH_GUILD:
-            return A.intl.format(A.t.YAIIWp, { num: e.quantity, intervalCount: t.intervalCount });
+            return f.intl.format(f.t.YAIIWp, { num: e.quantity, intervalCount: t.intervalCount });
         case u.gD.PREMIUM_MONTH_GUILD:
-            return A.intl.format(A.t["3BYyip"], { num: e.quantity });
+            return f.intl.format(f.t["3BYyip"], { num: e.quantity });
         case u.gD.PREMIUM_YEAR_GUILD:
-            return A.intl.format(A.t.JVW4UN, { num: e.quantity });
+            return f.intl.format(f.t.JVW4UN, { num: e.quantity });
     }
     switch (t.interval) {
         case u.WT.MONTH:
-            if (1 === t.intervalCount) return A.intl.formatToPlainString(A.t["6oq128"], { planName: t.name });
-            return A.intl.formatToPlainString(A.t["9ydggS"], { planName: t.name, intervalCount: t.intervalCount });
+            if (1 === t.intervalCount) return f.intl.formatToPlainString(f.t["6oq128"], { planName: t.name });
+            return f.intl.formatToPlainString(f.t["9ydggS"], { planName: t.name, intervalCount: t.intervalCount });
         case u.WT.YEAR:
-            return A.intl.formatToPlainString(A.t.V6UFQM, { planName: t.name });
+            return f.intl.formatToPlainString(f.t.V6UFQM, { planName: t.name });
     }
     throw Error(`Unexpected invoice plan: ${e.subscriptionPlanId}`);
 }
@@ -73,21 +73,21 @@ n.d(
                 _ = i ?? l.A.get(e.subscriptionPlanId);
             r()(null != _, "Missing subscriptionPlan");
             let E = n?.intervalCount,
-                A = h(e, _, c, (0, o.re)({ intervalType: n?.interval, intervalCount: E })),
-                f = null != s ? s : e.amount,
-                p = (0, d.$g)(f, u),
+                f = h(e, _, c, (0, o.re)({ intervalType: n?.interval, intervalCount: E })),
+                A = null != s ? s : e.amount,
+                p = (0, d.$g)(A, u),
                 m = c ? p : (0, d.CE)(p, _.interval, _.intervalCount),
                 g = I(e),
                 T = e.discounts ?? [],
                 S = T.find((e) => e.type === a.iS.PREMIUM_TRIAL),
                 N = T.find((e) => e.type === a.iS.ENTITLEMENT),
                 C = T.reduce((e, t) => e + t.amount, 0),
-                O = f + (g?.amount ?? 0);
+                O = A + (g?.amount ?? 0);
             return {
-                label: A,
+                label: f,
                 value: m,
                 originalAmount: e.subscriptionPlanPrice * e.quantity,
-                amount: f,
+                amount: A,
                 amountWithoutDiscount: O,
                 discountAmountOff: C,
                 formattedPrice: p,
@@ -102,7 +102,7 @@ n.d(
             let { isCustomGift: n, isPrepaidPaymentSource: i } = t;
             return n
                 ? (0, o.D8)(e.interval, !0, void 0, e.intervalCount, !0, (0, o.m6)(e.id))
-                : A.intl.formatToPlainString(A.t.LQLxkW, { planName: (0, o.Mn)(e.id, !1, i) });
+                : f.intl.formatToPlainString(f.t.LQLxkW, { planName: (0, o.Mn)(e.id, !1, i) });
         },
         NL: I,
         Q8: function (e, t) {
@@ -158,7 +158,7 @@ n.d(
                         null != e.discounts &&
                         null != e.discounts.find((e) => e.type === a.iS.PREMIUM_LEGACY_UPGRADE_PROMOTION),
                 ),
-                E = f(r, a.iS.PREMIUM_TRIAL),
+                E = A(r, a.iS.PREMIUM_TRIAL),
                 h =
                     ((n = a.iS.SUBSCRIPTION_PLAN),
                     r.subscriptionPlanPrice - (r.discounts?.find((e) => e.type === n)?.amount ?? 0)),
@@ -176,10 +176,10 @@ n.d(
                     E ||
                     S.push({
                         id: "base-plan-adjustment",
-                        label: A.intl.formatToPlainString(A.t.ZSVged, {
+                        label: f.intl.formatToPlainString(f.t.ZSVged, {
                             planName: (0, o.ys)(t.id) ? (0, o.RH)(t.id) : t.name,
                         }),
-                        tooltipText: A.intl.string(A.t.JmwQJM),
+                        tooltipText: f.intl.string(f.t.JmwQJM),
                         tooltipAriaLabel: "",
                         value: (0, d.$g)(m, e.currency),
                         amount: m,
@@ -188,9 +188,9 @@ n.d(
                 0 !== T &&
                     S.push({
                         id: "guild-subscription-adjustment",
-                        label: A.intl.string(A.t["+as5ZZ"]),
-                        tooltipText: A.intl.format(A.t.UDop9c, {}),
-                        tooltipAriaLabel: A.intl.string(A.t.P68ePO),
+                        label: f.intl.string(f.t["+as5ZZ"]),
+                        tooltipText: f.intl.format(f.t.UDop9c, {}),
+                        tooltipAriaLabel: f.intl.string(f.t.P68ePO),
                         value: (0, d.$g)(T, e.currency),
                         amount: T,
                         lineItemType: "adjustment",
@@ -249,7 +249,7 @@ n.d(
                         formattedGuildBoostRate: l,
                         guildBoostItemLabel:
                             null != t && null != e
-                                ? A.intl.formatToPlainString(A.t.a3cAOg, {
+                                ? f.intl.formatToPlainString(f.t.a3cAOg, {
                                       numGuildSubscriptions: t.quantity,
                                       planName: (0, o.Mn)(e.id, !1, r),
                                   })

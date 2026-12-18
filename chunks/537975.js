@@ -1,8 +1,8 @@
 n.d(t, {
-    Me: () => A,
+    Me: () => f,
     tJ: () => O,
     dangerouslyConstructGuildRecordFromUntypedObject: () => S,
-    kI: () => f,
+    kI: () => A,
     Y1: () => h,
     yF: () => T,
     xi: () => m,
@@ -133,7 +133,7 @@ function E(e, t) {
           (0, s.h1)(t, { joinedAt: n, premiumSubscriberCount: i }))
         : _(e.properties, { joinedAt: n, premiumSubscriberCount: i }, t);
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return {
         ...e,
         joinedAt: null != e.joinedAt ? e.joinedAt.toISOString() : null,
@@ -146,7 +146,7 @@ function A(e, t, n) {
         member: null != n ? { userId: n.userId, roles: n.roles } : null,
     };
 }
-function f(e, t) {
+function A(e, t) {
     return null == e.properties
         ? t
         : _(e.properties, { joinedAt: t.joinedAt, premiumSubscriberCount: t.premiumSubscriberCount }, t);

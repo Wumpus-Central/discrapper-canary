@@ -63,7 +63,7 @@ class E extends i.Ay.PersistedStore {
         return null == e || e + 864e5 < Date.now();
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     LOGOUT: function () {
         ((l = {}), (o = { catalog: {}, hasFetchedCatalog: !1, catalogLastFetchedAt: void 0 }));
     },
@@ -120,4 +120,4 @@ let A = new E(r.h, {
             _(t, i));
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: f });

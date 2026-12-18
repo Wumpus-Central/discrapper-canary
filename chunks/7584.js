@@ -11,10 +11,10 @@ let o = null,
     _ = n(132565),
     E =
         /[\u200d\ud800-\udfff\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff\ufe0e\ufe0f\u270b\u2b50\u2728\u26a1\u26c5\u26c4\u2614\u2615\u26bd\u26be\u26f3\u26f5\u2693\u26fd\u26f2\u26fa\u26ea\u231a\u23f0\u231b\u23f3\u26ce\u2648\u2649\u264a\u264b\u264c\u264d\u264e\u264f\u2650\u2651\u2652\u2653\u270a\u274c\u2b55\u26d4\u2757\u2755\u2753\u2754\u2705\u274e\u267f\u23e9\u23ea\u23eb\u23ec\u2795\u2796\u2797\u27b0\u27bf\u26aa\u26ab\u25fe\u25fd\u2b1b\u2b1c\u26a7]/,
-    A =
+    f =
         /\ud83c[\udffb-\udfff](?=\ud83c[\udffb-\udfff])|(?:[^\ud800-\udfff][\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff]?|[\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff]|[\ud800-\udfff])[\ufe0e\ufe0f]?(?:[\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff]|\ud83c[\udffb-\udfff])?(?:\u200d(?:[^\ud800-\udfff]|(?:\ud83c[\udde6-\uddff]){2}|[\ud800-\udbff][\udc00-\udfff])[\ufe0e\ufe0f]?(?:[\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff]|\ud83c[\udffb-\udfff])?)*/g,
     {
-        emojis: f,
+        emojis: A,
         emojisByCategory: h,
         nameToEmoji: I,
         surrogateToEmoji: p,
@@ -23,11 +23,11 @@ let o = null,
     } = n(13474);
 function T(e) {
     let t = I[e];
-    return null == t ? null : f[t];
+    return null == t ? null : A[t];
 }
 function S(e) {
     let t = p[e];
-    return null == t ? null : f[t];
+    return null == t ? null : A[t];
 }
 class N {
     emojiObject;
@@ -52,7 +52,7 @@ class N {
             null != e.diversityChildren)
         )
             for (let t of e.diversityChildren) {
-                let e = f[t];
+                let e = A[t];
                 if (null != e.diversity) {
                     let t = e.diversity.join("-");
                     this.diversityChildren[t] = new N(e);
@@ -137,7 +137,7 @@ function P(e, t) {
     if (!0 !== t && !y(e)) return [{ type: "text", text: e }];
     let n = "",
         i = [],
-        r = e.match(A) ?? [];
+        r = e.match(f) ?? [];
     for (let e = 0; e < r.length; e++) {
         let t = r[e];
         if (null != n && "" !== n)
@@ -191,7 +191,7 @@ n.d(
                 let t = R.get(e);
                 if (null == t) {
                     let n = h[e];
-                    ((t = s.Ay.filterUnsupportedEmojis(f.slice(n[0], n[1])).map(C)), R.set(e, t));
+                    ((t = s.Ay.filterUnsupportedEmojis(A.slice(n[0], n[1])).map(C)), R.set(e, t));
                 }
                 return t;
             },
@@ -229,7 +229,7 @@ n.d(
                 );
             },
             forEach: (e) => {
-                for (let t of f) t.hasDiversityParent || t.hasMultiDiversityParent || e(C(t));
+                for (let t of A) t.hasDiversityParent || t.hasMultiDiversityParent || e(C(t));
             },
             numDiversitySprites: m,
             numNonDiversitySprites: g,

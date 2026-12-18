@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => p, oS: () => I, T_: () => h, TC: () => A }), n(321073));
+(n.d(t, { Ay: () => p, oS: () => I, T_: () => h, TC: () => f }), n(321073));
 var i,
     r = n(582128),
     a = n(284009),
@@ -10,16 +10,16 @@ var i,
     u = n(980822),
     _ = n(129230),
     E = n(652215);
-function A(e) {
+function f(e) {
     return o.Lt(e.gameFlags, l.GAME_DISABLED);
 }
-function f(e) {
+function A(e) {
     if (null == e) return ["no match"];
     let t = [];
-    return (A(e) && t.push("profile disabled"), (0, d.K)(e.contentClassification) && t.push("nsfw"), t);
+    return (f(e) && t.push("profile disabled"), (0, d.K)(e.contentClassification) && t.push("nsfw"), t);
 }
 function h(e) {
-    return 0 === f(e).length;
+    return 0 === A(e).length;
 }
 function I(e) {
     return h(c.A.getGame(e));
@@ -28,7 +28,7 @@ let p = function (e) {
     let { applicationId: t = "", gameId: n, source: i, trackEntryPointImpression: a = !0 } = e,
         l = r.useRef(!1),
         { gameId: o, gameRecord: d, isLoading: c } = (0, u.A)({ applicationId: t, gameId: n }),
-        h = null != d && !A(d);
+        h = null != d && !f(d);
     return (
         r.useEffect(() => {
             l.current ||
@@ -45,7 +45,7 @@ let p = function (e) {
                         rejection_reason: n,
                         source: i,
                     });
-                })(h, d.id, f(d), i),
+                })(h, d.id, A(d), i),
                 (l.current = !0));
         }, [d, h, c, i, a]),
         { shouldOpenGameProfile: h, gameId: o }

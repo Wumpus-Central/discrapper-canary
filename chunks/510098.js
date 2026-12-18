@@ -10,10 +10,10 @@ var r,
     u,
     _ = n(477900),
     E = n(214958),
-    A = n.n(E);
+    f = n.n(E);
 ((window.AudioContext = window.AudioContext ?? window.webkitAudioContext),
     null != window.RTCPeerConnection &&
-        "Chrome" === A().name &&
+        "Chrome" === f().name &&
         52 > ("u" < typeof platform ? 0 : parseInt(platform?.version ?? "0", 10)) &&
         ["createOffer", "createAnswer"].forEach((e) => {
             let t = RTCPeerConnection.prototype[e];
@@ -40,7 +40,7 @@ var r,
                 return t.apply(this, n);
             };
         }));
-var f = n(582128),
+var A = n(582128),
     h = n(284009),
     I = n.n(h),
     p = n(972347),
@@ -868,7 +868,7 @@ class e_ extends S.A {
                 }
             }
             let E = {},
-                A = new Map();
+                f = new Map();
             for (let e of o) {
                 let r = l[e.codecId];
                 if (null == r) continue;
@@ -919,7 +919,7 @@ class e_ extends S.A {
                                 (i.lastJitterBufferTargetDelay = e.jitterBufferTargetDelay)),
                             (i.lastJitterBufferEmittedCount = e.jitterBufferEmittedCount));
                     }
-                    (A.set(e.ssrc, i),
+                    (f.set(e.ssrc, i),
                         null == E[s] && (E[s] = []),
                         E[s].push({
                             ...o,
@@ -960,11 +960,11 @@ class e_ extends S.A {
                     });
                 }
             }
-            a.jitterStatsMap = A;
-            let f =
+            a.jitterStatsMap = f;
+            let A =
                     "firefox" === (platform.name ?? "unknown").toLowerCase() &&
                     142 === parseInt(platform.version ?? "", 10),
-                h = (c.currentRoundTripTime ?? 0) * (f ? 1 : 1e3);
+                h = (c.currentRoundTripTime ?? 0) * (A ? 1 : 1e3);
             return {
                 transport: {
                     availableOutgoingBitrate: c.availableOutgoingBitrate ?? 0,
@@ -1259,9 +1259,9 @@ class e_ extends S.A {
 }
 n(775443);
 var eE = n(800754),
-    eA = n.n(eE),
-    ef = n(226782),
-    eh = n.n(ef),
+    ef = n.n(eE),
+    eA = n(226782),
+    eh = n.n(eA),
     eI = n(316179);
 let ep = new T.Vy("SDP");
 var em =
@@ -1334,7 +1334,7 @@ function eC(e) {
         rtxPayload: u,
         dtx: _,
         stereo: E,
-        enableAudioNack: f,
+        enableAudioNack: A,
     } = e;
     if ("inactive" === r && !ec.PF)
         return {
@@ -1362,17 +1362,17 @@ function eC(e) {
         (h.ssrcs = d),
         d.length > 0 &&
             (null != u &&
-                ((h.ssrcGroups = eA()(d, 4).map((e) => {
+                ((h.ssrcGroups = ef()(d, 4).map((e) => {
                     let t = e[0].id;
                     return { semantics: "FID", ssrcs: `${t} ${t + 1}` };
                 })),
-                (h.ssrcs = eA()(d, 4)
+                (h.ssrcs = ef()(d, 4)
                     .map((e) => {
                         let t = e.map((e) => ((e = { ...e }), (e.id += 1), e));
                         return [...e, ...t];
                     })
                     .flat())),
-            ec.PF || "Firefox" === A().name))
+            ec.PF || "Firefox" === f().name))
     ) {
         let e = d.find((e) => "msid" === e.attribute);
         if (null == e) throw Error("msid missing");
@@ -1380,7 +1380,7 @@ function eC(e) {
     }
     switch (n) {
         case "audio":
-            ("Firefox" === A().name
+            ("Firefox" === f().name
                 ? (h.ext = c.filter((e) => "urn:ietf:params:rtp-hdrext:ssrc-audio-level" === e.uri))
                 : ((h.ext = c.filter(
                       (e) =>
@@ -1388,7 +1388,7 @@ function eC(e) {
                           "http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01" === e.uri,
                   )),
                   (h.rtcpFb = [{ type: "transport-cc", payload: l }]),
-                  !0 === f && h.rtcpFb?.push({ type: "nack", payload: l })),
+                  !0 === A && h.rtcpFb?.push({ type: "nack", payload: l })),
                 h.rtp.push({ codec: s, encoding: 2, payload: l, rate: 48e3 }),
                 s === b.UK.OPUS &&
                     h.fmtp.push({
@@ -1569,7 +1569,7 @@ class eD extends R.EventEmitter {
                 l = `${r}_inbound_${t}`;
             return [i, n, r, a === i || s === i ? this.direction : em.INACTIVE, l];
         });
-        if ("Firefox" !== A().name) return this.connected ? t : [];
+        if ("Firefox" !== f().name) return this.connected ? t : [];
         let n = this.outboundStreams.map((e, t) => [0, "outbound", e.type, eT(e.direction), `${e.type}_outbound_${t}`]);
         if ("answer" !== e) return n.concat(t);
         {
@@ -1611,29 +1611,29 @@ class eD extends R.EventEmitter {
                     extensions: _,
                 } = e,
                 E = [];
-            if ((ep.info(`generateSessionDescription: ${JSON.stringify(u)}`), "Firefox" === A().name)) {
+            if ((ep.info(`generateSessionDescription: ${JSON.stringify(u)}`), "Firefox" === f().name)) {
                 let e = "answer" === t ? "passive" : "active";
                 u.forEach((t) => {
-                    let [i, u, A, f, h] = t;
-                    ("video" === A && (0 === o || 0 === c)) ||
+                    let [i, u, f, A, h] = t;
+                    ("video" === f && (0 === o || 0 === c)) ||
                         E.push(
                             eC({
                                 mid: h,
-                                type: A,
+                                type: f,
                                 setup: e,
-                                direction: f,
+                                direction: A,
                                 baseSDP: n,
-                                codec: "audio" === A ? r : l,
-                                payload: "audio" === A ? a : o,
-                                bitrate: "audio" === A ? s : d,
-                                ssrcs: eS(u, i, "audio" === A ? "a" : "v"),
+                                codec: "audio" === f ? r : l,
+                                payload: "audio" === f ? a : o,
+                                bitrate: "audio" === f ? s : d,
+                                ssrcs: eS(u, i, "audio" === f ? "a" : "v"),
                                 extensions: _,
                             }),
                         );
                 });
             } else {
                 let e = "answer" === t ? "passive" : "actpass",
-                    A = u
+                    f = u
                         .filter((e) => {
                             let [t, n, i, r, a] = e;
                             return "inactive" !== r && "audio" === i;
@@ -1653,7 +1653,7 @@ class eD extends R.EventEmitter {
                             codec: r,
                             payload: a,
                             bitrate: s,
-                            ssrcs: A.flat(),
+                            ssrcs: f.flat(),
                             extensions: _,
                         }),
                     ),
@@ -2098,7 +2098,7 @@ let ej = new T.Vy("LibDaveManager"),
         },
     };
 function ez() {
-    return ("Firefox" !== A().name || !(ec.It < 142)) && ec.PF && ec.zU;
+    return ("Firefox" !== f().name || !(ec.It < 142)) && ec.PF && ec.zU;
 }
 function eX() {
     if (null == eY) throw Error("DAVE module not loaded");
@@ -2107,7 +2107,7 @@ function eX() {
 function eq(e) {
     return null != e && e > 0 ? e : 720;
 }
-let eQ = A().name?.toLowerCase().includes("firefox");
+let eQ = f().name?.toLowerCase().includes("firefox");
 function eJ(e, t) {
     (e.sender.replaceTrack(t), (e.direction = null != t ? "sendrecv" : "recvonly"));
 }
@@ -2690,9 +2690,9 @@ class eZ extends e_ {
                         rtxPayloadType: u,
                         ssrcs: _,
                         extensions: E,
-                        enableAudioNack: A,
+                        enableAudioNack: f,
                     } = e,
-                    f = [],
+                    A = [],
                     h = "answer" === t ? "passive" : "actpass";
                 return (
                     _.forEach((e) => {
@@ -2701,7 +2701,7 @@ class eZ extends e_ {
                         ("" !== I
                             ? (t = eS(I, _, "audio" === p ? "a" : "v"))
                             : ((t = []), "sendonly" === m ? (m = "inactive") : "sendrecv" === m && (m = "recvonly")),
-                            f.push(
+                            A.push(
                                 eC({
                                     mid: g,
                                     type: p,
@@ -2716,11 +2716,11 @@ class eZ extends e_ {
                                     rtxPayload: "audio" === p ? null : u,
                                     dtx: d,
                                     stereo: c,
-                                    enableAudioNack: A,
+                                    enableAudioNack: f,
                                 }),
                             ));
                     }),
-                    new RTCSessionDescription({ type: t, sdp: eN(f) })
+                    new RTCSessionDescription({ type: t, sdp: eN(A) })
                 );
             })({
                 type: "answer",
@@ -3164,10 +3164,10 @@ var e8 = n(935399),
     te = n(51906);
 function tt(e) {
     let { streamId: t, paused: n = !1, onReady: i, onResize: r, onVideoElement: a, className: s, ...l } = e,
-        o = f.useRef(null),
-        d = f.useRef({ width: 0, height: 0 });
-    (f.useLayoutEffect(() => (a?.(o.current), () => a?.(null)), [a]),
-        f.useLayoutEffect(() => {
+        o = A.useRef(null),
+        d = A.useRef({ width: 0, height: 0 });
+    (A.useLayoutEffect(() => (a?.(o.current), () => a?.(null)), [a]),
+        A.useLayoutEffect(() => {
             let e = o.current;
             if (null != e)
                 return (
@@ -3178,7 +3178,7 @@ function tt(e) {
                     }
                 );
         }, [t]),
-        f.useEffect(
+        A.useEffect(
             () => (
                 n ? (o.current?.pause(), (0, O.gm)(t)) : (0, te.yO)(o.current?.play()),
                 () => {
@@ -3187,7 +3187,7 @@ function tt(e) {
             ),
             [n],
         ));
-    let c = f.useCallback(() => {
+    let c = A.useCallback(() => {
         let { width: e, height: t } = d.current,
             n = o.current?.videoWidth ?? 0,
             i = o.current?.videoHeight ?? 0;
@@ -3196,14 +3196,14 @@ function tt(e) {
             (r?.(e), (d.current = e));
         }
     }, [r]);
-    f.useLayoutEffect(() => {
+    A.useLayoutEffect(() => {
         let e = o.current;
         if (null != e) return (e.addEventListener("resize", c), () => e.removeEventListener("resize", c));
     }, [c]);
-    let u = f.useCallback(() => {
+    let u = A.useCallback(() => {
             i?.();
         }, [i]),
-        E = f.useCallback(
+        E = A.useCallback(
             (e) => {
                 n || e.currentTarget.play();
             },
@@ -3221,10 +3221,10 @@ function tt(e) {
 }
 function tn(e) {
     let { deviceId: t = b.qe, width: n = 320, height: i = 180, disabled: r = !1, onDeviceChange: a } = e,
-        [s, l] = f.useState(null),
-        o = f.useMemo(() => new Q(), []);
+        [s, l] = A.useState(null),
+        o = A.useMemo(() => new Q(), []);
     return (
-        f.useEffect(
+        A.useEffect(
             () => (
                 o.addListener("video", l),
                 o.addListener("permission", () => a?.()),
@@ -3237,7 +3237,7 @@ function tn(e) {
         (0, e8.l0)(() => {
             o.destroy();
         }),
-        f.useEffect(() => {
+        A.useEffect(() => {
             r
                 ? o.setSource(b.qe)
                 : o.setSource(t, {
@@ -3292,7 +3292,7 @@ class tr extends p.A {
             !__OVERLAY__ &&
             (ec.Hz && null != window.AudioContext && null != window.RTCPeerConnection
                 ? (n(528416), !0)
-                : (ti.info("WebRTC is not supported on", A().name, A().version), !1))
+                : (ti.info("WebRTC is not supported on", f().name, f().version), !1))
         );
     }
     supported() {
@@ -3309,7 +3309,7 @@ class tr extends p.A {
             case b.O5.DESKTOP_CAPTURE:
                 return navigator.mediaDevices?.getDisplayMedia != null;
             case b.O5.VOICE_PROCESSING:
-                return "Chrome" === A().name;
+                return "Chrome" === f().name;
             case b.O5.NATIVE_PING:
             case b.O5.DIAGNOSTICS:
                 return ec.fA;
@@ -3317,7 +3317,7 @@ class tr extends p.A {
             case b.O5.LOOPBACK:
             case b.O5.NOISE_SUPPRESSION:
             case b.O5.AUTOMATIC_GAIN_CONTROL:
-                return "Safari" !== A().name;
+                return "Safari" !== f().name;
             case b.O5.NOISE_CANCELLATION:
                 return g()();
             case b.O5.QOS:
@@ -3359,7 +3359,7 @@ class tr extends p.A {
                     transientKeys: null != this.dave ? eX() : null,
                     experiments: _,
                 }),
-                (r = `${null != A().name && "" !== A().name ? A().name : "unknown"} ${null != A().version && "" !== A().version ? A().version : "unknown"}`),
+                (r = `${null != f().name && "" !== f().name ? f().name : "unknown"} ${null != f().version && "" !== f().version ? f().version : "unknown"}`),
                 (a = new T.Vy(`Connection(${i.context})`)),
                 ec.PF ? (a.info(`Using Unified Plan (${r})`), new eZ(i)) : (a.info(`Using Plan B (${r})`), new e1(i)));
         return (
@@ -3404,7 +3404,7 @@ class tr extends p.A {
         e.on("permission", this.handleAudioPermission);
         try {
             (await e.enable(),
-                "Firefox" === A().name && (await this.handleDeviceChange()),
+                "Firefox" === f().name && (await this.handleDeviceChange()),
                 (this.enabled = !0),
                 this.eachConnection((e) => e.input.enableAudioInput(), b.x.DEFAULT),
                 this.voiceActivityInput?.enable());

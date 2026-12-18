@@ -13,26 +13,26 @@ function E(e) {
     let { activity: t } = e,
         { channelId: n } = (0, c.UW)(t) ?? {},
         E = (0, a.bG)([u.A], () => u.A.getStageInstanceByChannel(n), [n]),
-        A = r.useRef(null),
-        f = r.useCallback(() => {
+        f = r.useRef(null),
+        A = r.useCallback(() => {
             let e = o.A.getChannel(n);
             null != e && d.av(e);
         }, [n]),
         h = E?.topic ?? t.name,
         I = _.intl.formatToPlainString(_.t["T+DNAA"], { channel: h });
     return (0, i.jsx)("div", {
-        ref: A,
+        ref: f,
         children: (0, i.jsx)(s.D, {
-            onClick: f,
-            focusProps: { ringTarget: A },
+            onClick: A,
+            focusProps: { ringTarget: f },
             children: (0, i.jsx)(l.D, { variant: "heading-xs/semibold", children: I }),
         }),
     });
 }
-var A = n(516607),
-    f = n(356772);
+var f = n(516607),
+    A = n(356772);
 let h = {
-    [A.SS]: new (class {
+    [f.SS]: new (class {
         shouldShow(e) {
             return (0, c.IS)(e);
         }
@@ -54,7 +54,7 @@ function p(e) {
     let n = h[t];
     if (n?.body != null && n.shouldShow?.(e) !== !1) {
         let r = n.body;
-        return (0, i.jsx)("section", { className: f.uW, children: (0, i.jsx)(r, { activity: e }) }, `delegate-${t}`);
+        return (0, i.jsx)("section", { className: A.uW, children: (0, i.jsx)(r, { activity: e }) }, `delegate-${t}`);
     }
 }
 function m(e) {

@@ -15,10 +15,10 @@ function u(e) {
     let { userId: t, avatarId: n, storageHash: a, canAnimate: l = !1, allowWebp: d = !0, size: u } = e,
         { CDN_HOST: _ } = window.GLOBAL_ENV,
         E = null != _ ? `https://${_}` : location.protocol + window.GLOBAL_ENV.API_ENDPOINT,
-        A = c({ storageHash: a, canAnimate: l, allowWebp: d }),
-        f = { size: (0, r.kr)(u * (0, r.mZ)()) };
+        f = c({ storageHash: a, canAnimate: l, allowWebp: d }),
+        A = { size: (0, r.kr)(u * (0, r.mZ)()) };
     return (
-        "webp" === A && l && (0, s.VI)(a) && (f.animated = !0), `${E}${o.Rsh.ARCHIVED_AVATAR(t, n, a, A)}?${i.As(f)}`
+        "webp" === f && l && (0, s.VI)(a) && (A.animated = !0), `${E}${o.Rsh.ARCHIVED_AVATAR(t, n, a, f)}?${i.As(A)}`
     );
 }
 n.d(

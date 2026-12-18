@@ -3,8 +3,8 @@ n.d(t, {
     Eo: () => I,
     Hk: () => m,
     R4: () => p,
-    Uz: () => f,
-    _V: () => A,
+    Uz: () => A,
+    _V: () => f,
     d1: () => c,
     pR: () => u,
     wC: () => E,
@@ -28,7 +28,7 @@ function _(e) {
 function E(e) {
     return null != e ? "Video Background" : "None";
 }
-function A(e) {
+function f(e) {
     return null == e
         ? "None"
         : c(e)
@@ -56,7 +56,7 @@ function A(e) {
                   }
               })(e)}`;
 }
-function f(e, t, n) {
+function A(e, t, n) {
     let l = a.A.getGuildId(),
         o = a.A.getChannelId(),
         c = r.A.getChannel(o),
@@ -64,7 +64,7 @@ function f(e, t, n) {
     s.default.track(d.HAw.VIDEO_EFFECT_UPDATED, {
         location: t,
         effect_type: E(e),
-        effect_detail: A(e),
+        effect_detail: f(e),
         effect_state: n,
         channel_id: o,
         channel_type: c?.type,

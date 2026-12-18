@@ -9,16 +9,16 @@ var i = n(607399),
     u = n(533993),
     _ = n(645619),
     E = n(363487),
-    A = n(342220);
-class f extends a.A {
+    f = n(342220);
+class A extends a.A {
     handleSelectedGuildChange() {
         let e = c.A.getGuildId();
         if (null == e || (0, l.s8)(e)) return;
         let t = o.A.getGuild(e);
         if (null != t) {
             if ((s.x1.trackExposure({ guildId: t.id, location: "GuildPowerupsManager" }), !(0, E.G)(d.A, t))) {
-                let e = (0, A.X)(),
-                    t = i.Fr && (0, A.X)();
+                let e = (0, f.X)(),
+                    t = i.Fr && (0, f.X)();
                 if (!(i.Fr ? t : e)) return;
             }
             (_.A.shouldFetchCatalogForGuild(e) && (0, u.AK)(e), _.A.shouldFetchPowerupsForGuild(e) && (0, u.Xd)(e));
@@ -42,5 +42,5 @@ class f extends a.A {
         GUILD_APPLIED_BOOSTS_UPDATE: this.handleAppliedBoostUpdate.bind(this),
     };
 }
-let h = new f();
+let h = new A();
 n.d(t, {}, { A: h });

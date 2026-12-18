@@ -28,8 +28,8 @@ var i = n(115560),
     u = n(249612),
     _ = n(522978),
     E = n(780964),
-    A = n(203982),
-    f = n(723702),
+    f = n(203982),
+    A = n(723702),
     h = n(914313),
     I = n(561844),
     p = n(590202),
@@ -106,23 +106,23 @@ function v(e) {
     return b(e) === C.fg2.XBOX ? O.t["mytEv+"] : O.t.iDiwby;
 }
 function P(e) {
-    if (((0, f.un)() || "ios" === (0, f.R0)()) && e.ios?.iosAppId != null) {
+    if (((0, A.un)() || "ios" === (0, A.R0)()) && e.ios?.iosAppId != null) {
         let t = e.ios.iosAppId.startsWith("id") ? e.ios.iosAppId : `id${e.ios.iosAppId}`;
         return `https://apps.apple.com/app/${t}`;
     }
-    return ((0, f.m0)() || "android" === (0, f.R0)()) && e.android?.androidAppId != null
+    return ((0, A.m0)() || "android" === (0, A.R0)()) && e.android?.androidAppId != null
         ? `https://play.google.com/store/apps/details?id=${e.android.androidAppId}`
         : null;
 }
 function M(e) {
-    if ((0, f.m0)() && e.android?.androidAppId != null)
+    if ((0, A.m0)() && e.android?.androidAppId != null)
         return {
             url: `https://play.google.com/d?id=${e.android.androidAppId}`,
             os: "android",
             storeAppId: e.android.androidAppId,
             appId: null,
         };
-    if ((0, f.un)() && e.ios?.iosAppId != null) {
+    if ((0, A.un)() && e.ios?.iosAppId != null) {
         let t = e.ios.iosAppId.startsWith("id") ? e.ios.iosAppId.slice(2) : e.ios.iosAppId;
         return { url: `https://apps.apple.com/app/id${t}`, os: "ios", storeAppId: t, appId: parseInt(t, 10) };
     }
@@ -164,8 +164,8 @@ function w(e, t) {
                 }
             })(l, (s = (0, i.A)()))));
     let { impressionId: E } = t,
-        f = null != E ? (0, c.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
-    (A._.dispatch(C.jej.QUEST_GAME_LINK_OPENED),
+        A = null != E ? (0, c.vV)(e.config.ctaConfig?.ios?.iosAppId != null, t.sourceQuestContent, e.id) : null;
+    (f._.dispatch(C.jej.QUEST_GAME_LINK_OPENED),
         U({
             link: l,
             directLink: _,
@@ -198,7 +198,7 @@ function w(e, t) {
                     );
                 })({ questId: e.id, trackingCtx: t, overlaySurface: n }),
             appStoreOverlayCarouselScrollContext: { questId: e.id },
-            getIosAttribution: null != f && null != E ? () => (0, u.FW)({ impressionId: E }) : void 0,
+            getIosAttribution: null != A && null != E ? () => (0, u.FW)({ impressionId: E }) : void 0,
         }).then((n) => {
             "custom" === n
                 ? (0, o.r)({
@@ -230,11 +230,11 @@ function G(e, t) {
             { preferExternalAppStore: s } = n,
             _ = a.url,
             E = P(a);
-        (null != E && (_ = E), A._.dispatch(C.jej.QUEST_GAME_LINK_OPENED));
-        let { impressionId: f } = t,
-            h = null != f ? (0, c.vV)(a.ios?.iosAppId != null, t.sourceQuestContent, i) : null,
+        (null != E && (_ = E), f._.dispatch(C.jej.QUEST_GAME_LINK_OPENED));
+        let { impressionId: A } = t,
+            h = null != A ? (0, c.vV)(a.ios?.iosAppId != null, t.sourceQuestContent, i) : null,
             T = M(a),
-            S = null != h && null != f ? () => (0, u.FW)({ impressionId: f }) : void 0;
+            S = null != h && null != A ? () => (0, u.FW)({ impressionId: A }) : void 0;
         function N(e) {
             "custom" === e
                 ? (0, o.r)({

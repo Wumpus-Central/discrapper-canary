@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(939249),
     _ = n(866665),
     E = n(320448),
-    A = n(921853),
-    f = n(335144),
+    f = n(921853),
+    A = n(335144),
     h = n(8062),
     I = n(559106),
     p = n(107361),
@@ -29,8 +29,8 @@ function N(e) {
             color: d,
             foreground: c,
             background: E,
-            icon: A,
-            iconSize: f = 24,
+            icon: f,
+            iconSize: A = 24,
             onClick: h,
             onContextMenu: I,
             tooltip: p = null,
@@ -49,11 +49,11 @@ function N(e) {
         } = e,
         M = null != E ? { secondaryColorClass: E } : {};
     function U(e) {
-        return (0, i.jsx)(A, {
+        return (0, i.jsx)(f, {
             x: 0,
             y: 0,
-            width: f,
-            height: f,
+            width: A,
+            height: A,
             size: "custom",
             className: s()(n, S.Kk),
             colorClass: c ?? void 0,
@@ -95,7 +95,7 @@ function N(e) {
                           "aria-expanded": b,
                           tabIndex: l || null == h ? -1 : 0,
                           "data-jump-section": v,
-                          children: [(0, i.jsx)(C, { iconSize: f, badge: o, children: U(void 0) }), r],
+                          children: [(0, i.jsx)(C, { iconSize: A, badge: o, children: U(void 0) }), r],
                       }),
         })
     );
@@ -143,7 +143,7 @@ function R(e) {
             toolbar: u,
             onDoubleClick: _,
             "aria-label": E,
-            "aria-labelledby": A,
+            "aria-labelledby": f,
             role: m,
             scrollable: g,
             transparent: N = !1,
@@ -154,7 +154,7 @@ function R(e) {
         y = r.useRef(null),
         L = r.useContext(p.A),
         b = (0, T.Us)();
-    (0, f.g)(h.a[b], y, R && !C && !N);
+    (0, A.g)(h.a[b], y, R && !C && !N);
     let D = (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsxs)("div", {
@@ -174,7 +174,7 @@ function R(e) {
     return (0, i.jsx)("section", {
         className: s()(t, S.kL, { [S.Sp]: !N, [S.JO]: N, [S.GY]: o.Fr, [S.R]: C }),
         "aria-label": E,
-        "aria-labelledby": A,
+        "aria-labelledby": f,
         role: m,
         ref: y,
         children: O ? D : (0, i.jsx)(I.xp, { containerRef: y, children: D }),
@@ -195,8 +195,8 @@ function R(e) {
                 onKeyDown: o,
                 onMouseEnter: _,
                 onMouseLeave: E,
-                onFocus: A,
-                onBlur: f,
+                onFocus: f,
+                onBlur: A,
                 id: h,
                 muted: I = !1,
                 level: p = 1,
@@ -226,8 +226,8 @@ function R(e) {
                   onKeyDown: o,
                   onMouseEnter: _,
                   onMouseLeave: E,
-                  onFocus: A,
-                  onBlur: f,
+                  onFocus: f,
+                  onBlur: A,
                   className: s()(n, S.oB),
                   role: g,
                   tabIndex: T,
@@ -244,8 +244,8 @@ function R(e) {
                   onKeyDown: o,
                   onMouseEnter: _,
                   onMouseLeave: E,
-                  onFocus: A,
-                  onBlur: f,
+                  onFocus: f,
+                  onBlur: A,
                   role: g,
                   "aria-label": N,
                   "aria-selected": C,
@@ -262,6 +262,6 @@ function R(e) {
         let { direction: t = "right", className: n } = e;
         return "right" === t
             ? (0, i.jsx)(E.ChevronSmallRightIcon, { size: "md", color: "currentColor", className: s()(S.OW, n) })
-            : (0, i.jsx)(A.ChevronSmallLeftIcon, { size: "md", color: "currentColor", className: s()(S.OW, n) });
+            : (0, i.jsx)(f.ChevronSmallLeftIcon, { size: "md", color: "currentColor", className: s()(S.OW, n) });
     }),
     n.d(t, {}, { Ay: R, In: N }));

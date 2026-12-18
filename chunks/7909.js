@@ -10,8 +10,8 @@ var i = n(392421),
     u = n(46653),
     _ = n(734057),
     E = n(576705),
-    A = n(403362),
-    f = n(45494),
+    f = n(403362),
+    A = n(45494),
     h = n(152007),
     I = n(858899);
 let p = {
@@ -202,7 +202,7 @@ let y = {
     },
     loadArchivedThreads(e) {
         let { guildId: t, channelId: n, sortOrder: i, tagFilter: s, tagSetting: l, offset: o } = e;
-        f.A.isLoading(n, i, s, l) ||
+        A.A.isLoading(n, i, s, l) ||
             (a.h.dispatch({ type: "LOAD_ARCHIVED_THREADS", channelId: n, sortOrder: i, tagFilter: s, tagSetting: l }),
             r.Bo.get({
                 url: S.Rsh.THREAD_SEARCH(n),
@@ -242,7 +242,7 @@ let y = {
                               firstMessages: u,
                               mostRecentMessages: _,
                               members: (d ?? []).map((e) => (0, T.A)(e)),
-                              owners: r.map((e) => e.owner).filter(A.Vq),
+                              owners: r.map((e) => e.owner).filter(f.Vq),
                               hasMore: c,
                           });
                 },

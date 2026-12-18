@@ -11,7 +11,7 @@ function o(e, t) {
             if (!Array.isArray(e)) return null;
             let t = [];
             for (let n of e.slice(0, 100)) {
-                if (!f(n)) continue;
+                if (!A(n)) continue;
                 let { name: e, duration: i, description: r } = n;
                 if ("string" != typeof e || "number" != typeof i || "string" != typeof r) continue;
                 let a = e.endsWith(".start") ? 240 : 120;
@@ -23,8 +23,8 @@ function o(e, t) {
         r && null != a && (a = []),
         {
             url: u(e.name, t),
-            initiatorType: A(e.initiatorType),
-            nextHopProtocol: A(e.nextHopProtocol),
+            initiatorType: f(e.initiatorType),
+            nextHopProtocol: f(e.nextHopProtocol),
             startTime: I(e.startTime),
             duration: I(e.duration),
             fetchStart: I(e.fetchStart),
@@ -60,10 +60,10 @@ function _(e) {
 function E(e, t) {
     return "string" != typeof e ? null : u(e, t);
 }
-function A(e) {
+function f(e) {
     return "string" != typeof e ? null : h(e);
 }
-function f(e) {
+function A(e) {
     return "object" == typeof e && null != e;
 }
 function h(e) {
@@ -110,7 +110,7 @@ n.d(
                 })(p.name)),
                 (g = {
                     ...o((i = p), m),
-                    type: A(i.type),
+                    type: f(i.type),
                     domInteractive: _(i.domInteractive),
                     domContentLoadedEventStart: _(i.domContentLoadedEventStart),
                     domContentLoadedEventEnd: _(i.domContentLoadedEventEnd),
@@ -139,7 +139,7 @@ n.d(
                           ? "font"
                           : l.some((e) => t.endsWith(e))
                             ? "img"
-                            : (A(e.initiatorType) ?? "other");
+                            : (f(e.initiatorType) ?? "other");
                 })(t);
                 r.has(e)
                     ? t.startTime > y
@@ -166,7 +166,7 @@ n.d(
                                     let n = [];
                                     if (!Array.isArray(e)) return n;
                                     for (let i of e.slice(0, 5)) {
-                                        if (!f(i)) continue;
+                                        if (!A(i)) continue;
                                         let {
                                             startTime: e,
                                             duration: r,
@@ -180,10 +180,10 @@ n.d(
                                             n.push({
                                                 startTime: I(e),
                                                 duration: I(r),
-                                                invokerType: A(a),
+                                                invokerType: f(a),
                                                 invoker: E(s, t),
                                                 sourceURL: E(l, t),
-                                                sourceFunctionName: A(o),
+                                                sourceFunctionName: f(o),
                                             });
                                     }
                                     return n;

@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(206885),
     _ = n(41984);
 let E = new Set(["SplashScreenClass"]);
-var A = n(661886),
-    f = n(682763),
+var f = n(661886),
+    A = n(682763),
     h = n(129230),
     I = n(777334),
     p = n(861862),
@@ -152,7 +152,7 @@ function W(e, t) {
     let i = G?.getLastAssociatedPID() ?? -1;
     try {
         let n = e.map(j);
-        (D()(e, x) || (0, f._r)(i, "capture_zones_set", { source: t, capture_zones: n, rawZones: e }),
+        (D()(e, x) || (0, A._r)(i, "capture_zones_set", { source: t, capture_zones: n, rawZones: e }),
             G.setCaptureZones(n));
     } catch (e) {
         w.error("Error setting capture zones:", e);
@@ -298,32 +298,32 @@ let en = new s.A("OverlayV3Store"),
     eu = null,
     e_ = null,
     eE = {},
-    eA = {},
-    ef = {};
+    ef = {},
+    eA = {};
 function eh(e, t) {
-    (null == ef[e] && (ef[e] = new Set()), ef[e].add(t));
+    (null == eA[e] && (eA[e] = new Set()), eA[e].add(t));
 }
 function eI(e, t) {
     if (null != ea) {
-        null != t && (eA[e] = t);
+        null != t && (ef[e] = t);
         try {
             if ((ea.trackGame(e), ei.has(e))) return;
             (ei.add(e),
-                (0, f.dK)(e, "maybeTrackGame", { newOverlayMethod: null != t ? _.Ue[t] : null }),
+                (0, A.dK)(e, "maybeTrackGame", { newOverlayMethod: null != t ? _.Ue[t] : null }),
                 a.A.updateOverlayState(e, _.AR.WAITING_FOR_POPOUT_OPEN, "OverlayStore.maybeTrackGame"));
         } catch (t) {
-            (en.error("Error tracking game:", t), (0, f.mD)(e, t, { crashType: "renderer" }));
+            (en.error("Error tracking game:", t), (0, A.mD)(e, t, { crashType: "renderer" }));
         }
     }
 }
 function ep(e) {
     if (!ei.has(e)) return;
-    let t = eA[e],
+    let t = ef[e],
         n = eE[e];
-    ((0, f.dK)(e, "removeTrackedGame", { overlayMethod: null != t ? _.Ue[t] : null, overlayState: n }),
+    ((0, A.dK)(e, "removeTrackedGame", { overlayMethod: null != t ? _.Ue[t] : null, overlayState: n }),
         ei.delete(e),
         delete eE[e],
-        delete eA[e],
+        delete ef[e],
         er.delete(e));
     try {
         if (null == ea) return;
@@ -331,7 +331,7 @@ function ep(e) {
         let t = ei.values().next().value;
         eu === e && (eu = t ?? null);
     } catch (t) {
-        (en.error("Error removing tracked game:", t), (0, f.mD)(e, t, { crashType: "native" }));
+        (en.error("Error removing tracked game:", t), (0, A.mD)(e, t, { crashType: "native" }));
     }
 }
 function em(e) {
@@ -343,7 +343,7 @@ function eg() {
         ed !== ec ||
         (null != ea &&
             ((ec = null),
-            (0, f.dK)(ed, "renderer_window_refreshing_finished"),
+            (0, A.dK)(ed, "renderer_window_refreshing_finished"),
             ea.readyToShow?.(ed),
             a.A.updateOverlayState(ed, _.AR.OVERLAY_RENDERING, "checkPopoutRefresh"),
             en.verbose(`Showing overlay v3 for pid ${ed}`)));
@@ -351,17 +351,17 @@ function eg() {
 function eT(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
     if (null != e) {
-        let t = eA[e] === _.Ue.OutOfProcessLimitedInteraction;
+        let t = ef[e] === _.Ue.OutOfProcessLimitedInteraction;
         if (t !== e_) {
             e_ = t;
             try {
                 "function" == typeof ea?.setLimitedInteraction
                     ? (en.info("Setting limited interaction", t),
-                      (0, f._r)(e, "focus_and_interaction_set", { isLimitedInteraction: t, focusable: !t }),
+                      (0, A._r)(e, "focus_and_interaction_set", { isLimitedInteraction: t, focusable: !t }),
                       ea.setLimitedInteraction(t))
                     : en.info("No setLimitedInteraction function found, skipping");
             } catch (t) {
-                (en.error("Error setting limited interaction mode:", t), (0, f.mD)(e, t, { crashType: "native" }));
+                (en.error("Error setting limited interaction mode:", t), (0, A.mD)(e, t, { crashType: "native" }));
             }
         }
     }
@@ -371,14 +371,14 @@ function eS() {
     eT(null, null, !0);
 }
 function eN(e) {
-    if (A.A.getPopoutInitializationStages().allDone) {
+    if (f.A.getPopoutInitializationStages().allDone) {
         if (!er.has(e))
             return void a.A.updateOverlayState(e, _.AR.WAITING_FOR_SUCCESSFUL_SHOW, "maybeTrackSuccessfullyShown");
         a.A.successfullyShown(e);
     }
 }
 async function eC() {
-    (g.A.isModuleLoaded || g.A.isModuleLoading || (await (0, f.P_)()),
+    (g.A.isModuleLoaded || g.A.isModuleLoading || (await (0, A.P_)()),
         (ea = await (async function () {
             let e,
                 t = g.A.isModuleLoaded,
@@ -412,7 +412,7 @@ function eO(e) {
     return (
         null != n && null != t && eh(t, (0, M.Oy)(n)),
         (es !== t || el !== n) &&
-            (0, f._r)(t ?? es ?? -1, "overlay_focused", { focusedPID: t, focusedWindowHandle: el, windowHandle: n }),
+            (0, A._r)(t ?? es ?? -1, "overlay_focused", { focusedPID: t, focusedWindowHandle: el, windowHandle: n }),
         (es = t),
         (el = n),
         !0
@@ -421,7 +421,7 @@ function eO(e) {
 class eR extends i.Ay.Store {
     static displayName = "Overlay-V3-Store";
     initialize() {
-        this.waitFor(o.default, d.A, L, q, Q.A, J.A, g.A, A.A, l.Ay);
+        this.waitFor(o.default, d.A, L, q, Q.A, J.A, g.A, f.A, l.Ay);
     }
     isOverlayV3EnabledForPID(e) {
         return ei.has(e);
@@ -454,7 +454,7 @@ class eR extends i.Ay.Store {
         return el;
     }
     getKnownWindowHandlesForPID(e) {
-        return null == ef[e] ? null : ef[e];
+        return null == eA[e] ? null : eA[e];
     }
     isFocused(e) {
         return null != es && -1 !== e && (!!ei.has(e) || e === c.DEV_PID) && es === e;
@@ -473,7 +473,7 @@ class eR extends i.Ay.Store {
         return null != t && M.Ms.has(t);
     }
     getOverlayMethod(e) {
-        return eA[e] ?? null;
+        return ef[e] ?? null;
     }
 }
 let ey = new eR(
@@ -530,9 +530,9 @@ let ey = new eR(
                   OVERLAY_V3_WINDOW_CREATION_FAILURE: function (e) {
                       let { createWindowTriggeringPID: t, error: n, nativeWindowHandle: i } = e;
                       (a.A.updateOverlayState(t, _.AR.OVERLAY_CRASHED_DISABLED, "handleOverlayWindowCreationFailure"),
-                          (0, f._r)(t, "renderer_window_mounting_failed", {
+                          (0, A._r)(t, "renderer_window_mounting_failed", {
                               error: n,
-                              popoutInitializationStages: A.A.getPopoutInitializationStages(),
+                              popoutInitializationStages: f.A.getPopoutInitializationStages(),
                           }));
                   },
                   OVERLAY_V3_LOAD_NATIVE_MODULE_SUCCESS: function () {
@@ -543,14 +543,14 @@ let ey = new eR(
                                       try {
                                           for (let e of ei) ea?.untrackGame(e);
                                           (ei.clear(),
-                                              (0, f._r)(null, "clearTrackedGames"),
+                                              (0, A._r)(null, "clearTrackedGames"),
                                               (eE = {}),
-                                              (eA = {}),
+                                              (ef = {}),
                                               er.clear(),
                                               en.verbose("Cleared all tracked games"));
                                       } catch (e) {
                                           (en.error("Error clearing tracked games:", e),
-                                              (0, f.mD)(-1, e, { crashType: "native" }));
+                                              (0, A.mD)(-1, e, { crashType: "native" }));
                                       }
                                   })();
                               await eC();
@@ -582,7 +582,7 @@ let ey = new eR(
                   OVERLAY_V3_NATIVE_DESTROY_HOST_WINDOW: function () {
                       var e;
                       (eS(),
-                          null != eu && null != ef[(e = eu)] && (ef[e] = new Set()),
+                          null != eu && null != eA[(e = eu)] && (eA[e] = new Set()),
                           (eu = null),
                           (eo = null),
                           (0, c.is)(-1),
@@ -606,7 +606,7 @@ let ey = new eR(
                       let { initialized: t } = e;
                       if (t) {
                           let e = eo ?? -1;
-                          (A.A.getPopoutInitializationStages().reactInitializationStarted
+                          (f.A.getPopoutInitializationStages().reactInitializationStarted
                               ? a.A.updateOverlayState(
                                     e,
                                     _.AR.WAITING_FOR_SUCCESSFUL_SHOW,
@@ -617,7 +617,7 @@ let ey = new eR(
                                     _.AR.WAITING_FOR_REACT_INITIALIZATION,
                                     "handleOverlayV3WindowHandleInitialized",
                                 ),
-                              (0, f._r)(e, "window_handle_initialized"));
+                              (0, A._r)(e, "window_handle_initialized"));
                       }
                   },
               },

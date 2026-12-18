@@ -34,17 +34,17 @@ function u(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
             n = arguments.length > 2 ? arguments[2] : void 0,
             i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : null;
-        ((t.exposureType = n ? o.vf.AUTO_FALLBACK : o.vf.AUTO), (t.excluded = !1), null == i) ? A(e, t) : f(e, t, i);
+        ((t.exposureType = n ? o.vf.AUTO_FALLBACK : o.vf.AUTO), (t.excluded = !1), null == i) ? f(e, t) : A(e, t, i);
     }
-    function A(t) {
+    function f(t) {
         let n =
                 arguments.length > 1 && void 0 !== arguments[1]
                     ? arguments[1]
                     : { excluded: !1, exposureType: o.vf.MANUAL },
             i = d(e.kind, _.id, t);
-        null != i && f(t, n, i);
+        null != i && A(t, n, i);
     }
-    function f(e, t, n) {
+    function A(e, t, n) {
         if (null != n) {
             let i = o.vf.MANUAL;
             (0, s.LQ)(_.id, n, {
@@ -83,16 +83,16 @@ function u(e) {
                 s = !1 !== n.autoTrackExposure,
                 l = d(e.kind, e.id, t),
                 _ = null == n.trackExposureOptions ? void 0 : (0, r.A)(n.trackExposureOptions ?? {}),
-                A = l?.triggerDebuggingEnabled ?? !1,
-                [[f, I, p], m] = (0, i.useState)(() => {
+                f = l?.triggerDebuggingEnabled ?? !1,
+                [[A, I, p], m] = (0, i.useState)(() => {
                     let t = null == l || a ? o.RE.NOT_ELIGIBLE : l.bucket;
                     return [c(e, t, u, l), t, null == l ? -1 : l.revision];
                 }),
                 g = (0, r.A)(t);
             return (
                 (0, i.useEffect)(() => {
-                    !a && (s || A) && null == e.commonTriggerPoint && E(g, _, !1 === s);
-                }, [a, s, g, _, I, p, A]),
+                    !a && (s || f) && null == e.commonTriggerPoint && E(g, _, !1 === s);
+                }, [a, s, g, _, I, p, f]),
                 (0, i.useEffect)(
                     () =>
                         h(
@@ -104,11 +104,11 @@ function u(e) {
                         ),
                     [a, g],
                 ),
-                f
+                A
             );
         },
         subscribe: h,
-        trackExposure: A,
+        trackExposure: f,
         getCurrentConfig: function (t) {
             let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : { autoTrackExposure: !0 },
                 i = d(e.kind, e.id, t);

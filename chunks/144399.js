@@ -9,33 +9,33 @@ var i = n(477900),
     u = n(258576),
     _ = n(146587),
     E = n(762653),
-    A = n(959760);
-function f(e) {
+    f = n(959760);
+function A(e) {
     let { onReload: t } = e;
     return (0, i.jsxs)("div", {
         role: "status",
-        className: A.eb,
+        className: f.eb,
         children: [
             (0, i.jsx)(l.vN, {
                 offset: 4,
                 children: (0, i.jsx)("button", {
                     type: "button",
-                    className: A.$I,
+                    className: f.$I,
                     onClick: t,
-                    children: (0, i.jsx)("span", { className: A.Ln, children: _.intl.string(u.default["93nLLM"]) }),
+                    children: (0, i.jsx)("span", { className: f.Ln, children: _.intl.string(u.default["93nLLM"]) }),
                 }),
             }),
             (0, i.jsx)("div", {
-                className: s()(A._o, E.f),
+                className: s()(f._o, E.f),
                 children: (0, i.jsx)(l.vN, {
                     offset: 4,
                     children: (0, i.jsxs)("button", {
                         type: "button",
-                        className: A.hQ,
+                        className: f.hQ,
                         onClick: t,
                         children: [
-                            (0, i.jsx)("span", { className: A.vE, children: _.intl.string(u.default["9091U0"]) }),
-                            (0, i.jsx)(o.RefreshIcon, { size: "md", color: "currentColor", className: A.t3 }),
+                            (0, i.jsx)("span", { className: f.vE, children: _.intl.string(u.default["9091U0"]) }),
+                            (0, i.jsx)(o.RefreshIcon, { size: "md", color: "currentColor", className: f.t3 }),
                         ],
                     }),
                 }),
@@ -56,8 +56,8 @@ n.d(
                     },
                     [t],
                 );
-            return n ? (0, i.jsx)("div", { className: E.m, children: (0, i.jsx)(f, { onReload: a }) }) : null;
+            return n ? (0, i.jsx)("div", { className: E.m, children: (0, i.jsx)(A, { onReload: a }) }) : null;
         },
-        x: f,
+        x: A,
     },
 );

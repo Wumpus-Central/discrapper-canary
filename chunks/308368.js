@@ -63,10 +63,10 @@ n.d(
             },
             sendActivityInvite(e) {
                 let { channelId: t, type: n, activity: r, content: a, targetUserId: d, location: E } = e,
-                    A = o.A.getChannel(t);
-                if (null == A) return Promise.resolve(null);
-                let f = l.Ay.parse(A, a ?? "");
-                return c.A.sendMessage(A.id, f, !1, {
+                    f = o.A.getChannel(t);
+                if (null == f) return Promise.resolve(null);
+                let A = l.Ay.parse(f, a ?? "");
+                return c.A.sendMessage(f.id, A, !1, {
                     activityAction: { type: n, activity: r, targetUserId: d },
                     location: _.Hx.ACTIVITY_SHARE,
                 }).then(
@@ -75,11 +75,11 @@ n.d(
                             location: E,
                             invite_type: r?.type === i.$.LISTENING ? u.G2g.SPOTIFY : u.G2g.APPLICATION,
                             application_id: r?.application_id,
-                            guild_id: A.getGuildId(),
-                            channel_id: A.id,
+                            guild_id: f.getGuildId(),
+                            channel_id: f.id,
                             message_id: null != e ? e.body.id : null,
                         }),
-                        Promise.resolve(A)
+                        Promise.resolve(f)
                     ),
                     (e) => Promise.reject(e),
                 );

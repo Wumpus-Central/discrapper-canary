@@ -10,8 +10,8 @@ var r = n(192308),
     u = n(143145);
 function _(e) {
     let { node: t, output: n, state: _, options: E } = e,
-        A = d.A.getChannel(t.channelId),
-        f = _.noStyleAndInteraction
+        f = d.A.getChannel(t.channelId),
+        A = _.noStyleAndInteraction
             ? void 0
             : (e) => {
                   (E.shouldStopPropagation && e?.stopPropagation(),
@@ -19,17 +19,17 @@ function _(e) {
                       E.shouldCloseDefaultModals && (0, r.s7)());
               },
         h = (0, l.A)({ channelId: t.channelId, originalLink: t.originalLink, messageId: t.messageId }),
-        I = !_.noStyleAndInteraction && null != t.channelId && (null != A || null != t.originalLink),
-        p = I && null != A && null == t.messageId;
+        I = !_.noStyleAndInteraction && null != t.channelId && (null != f || null != t.originalLink),
+        p = I && null != f && null == t.messageId;
     return (0, i.jsxs)(
         a.A,
         {
             role: "link",
-            onClick: f,
+            onClick: A,
             onContextMenu: I ? h : void 0,
             onMouseDown: p ? o.qQ : void 0,
-            onClickCapture: p ? (e) => (0, o.Ay)(e, A) : void 0,
-            onAuxClick: p ? (e) => (0, o.Ay)(e, A) : void 0,
+            onClickCapture: p ? (e) => (0, o.Ay)(e, f) : void 0,
+            onAuxClick: p ? (e) => (0, o.Ay)(e, f) : void 0,
             className: "channelMention",
             children: [
                 null != t.inContent ? n(t.inContent, _) : null,

@@ -14,8 +14,8 @@ n.d(
     {},
     {
         A: function (e) {
-            let { emoji: t, className: n, animate: a = !0, hideTooltip: E = !1, tooltipDelay: A = 150 } = e,
-                f = c.Sf.useSetting(),
+            let { emoji: t, className: n, animate: a = !0, hideTooltip: E = !1, tooltipDelay: f = 150 } = e,
+                A = c.Sf.useSetting(),
                 h = r.useRef(null),
                 I = null != t.id ? `:${t.name}:` : d.Ay.translateSurrogatesToInlineEmoji(t.name);
             if (null == t.id && u.V.has(t.name))
@@ -26,7 +26,7 @@ n.d(
                 emojiName: t.name,
                 alt: I,
                 autoplay: !0,
-                animated: !!(t.animated && f && a),
+                animated: !!(t.animated && A && a),
                 registerInnerRef: (e) => {
                     h.current = e;
                 },
@@ -36,7 +36,7 @@ n.d(
                 : (0, i.jsx)(l.m, {
                       targetElementRef: h,
                       text: I,
-                      delay: A,
+                      delay: f,
                       ariaHidden: !0,
                       children: (0, i.jsx)(o.A, { ...p }),
                   });

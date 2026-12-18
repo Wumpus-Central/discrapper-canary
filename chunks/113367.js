@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(683063),
     _ = n(646514),
     E = n(765178),
-    A = n(85109),
-    f = n(650583),
+    f = n(85109),
+    A = n(650583),
     h = n(146587);
 let I = "InboxLastOpenedAt",
     p = (0, a.v)(() => ({ toast: null, isVisible: !1, isPulsing: !1, inboxLastOpenedAt: o.w.get(I, 0) ?? 0 }));
@@ -26,8 +26,8 @@ n.d(
                 n = p((e) => e.toast),
                 a = p((e) => e.isVisible),
                 o = p((e) => e.inboxLastOpenedAt),
-                E = (0, l.bG)([A.A], () => A.A.getOverdueMessageReminderCount()),
-                I = (0, l.bG)([A.A], () => A.A.getMostRecentOverdueDueAt()),
+                E = (0, l.bG)([f.A], () => f.A.getOverdueMessageReminderCount()),
+                I = (0, l.bG)([f.A], () => f.A.getMostRecentOverdueDueAt()),
                 g = E > 0 && I > o;
             (r.useEffect(() => {
                 if (null == n) return;
@@ -47,7 +47,7 @@ n.d(
                             }
                         );
                     function e(e) {
-                        e.key === f.dh.ESCAPE && m();
+                        e.key === A.dh.ESCAPE && m();
                     }
                 }, [g]));
             let T = null != n && (a || !g) ? n : null,

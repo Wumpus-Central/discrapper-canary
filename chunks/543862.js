@@ -40,8 +40,8 @@ var i = n(855986),
     u = n(392121),
     _ = n(541689),
     E = n(199773),
-    A = n(771781),
-    f = n(256787),
+    f = n(771781),
+    A = n(256787),
     h = n(68656),
     I = n(643421),
     p = n(652215),
@@ -50,9 +50,9 @@ let g = 2592e6;
 function T(e) {
     let t = l.A.settings.userContent?.recurringDismissibleContentStates[e];
     return {
-        lastDismissedVersion: (0, f.L0)(e) ? (0, I.c)(e) : 0,
+        lastDismissedVersion: (0, A.L0)(e) ? (0, I.c)(e) : 0,
         lastDismissedAtMs: new Date().getTime().toString(),
-        lastDismissedObjectId: (0, f.IL)(e) ? d.default.fromTimestamp(Date.now() + g) : "0",
+        lastDismissedObjectId: (0, A.IL)(e) ? d.default.fromTimestamp(Date.now() + g) : "0",
         numTimesDismissed: t?.numTimesDismissed ?? 0,
     };
 }
@@ -196,11 +196,11 @@ function F(e, t, n) {
     return t && !(null == n && k.has(e));
 }
 function B(e, t, n, i) {
-    (0, A.dD)(e) ||
+    (0, f.dD)(e) ||
         E.A.hasUserHitDCCap(e, t?.guildId) ||
         F(e, n ?? !1, i ?? null) ||
         (a.h.dispatch({ type: "DCF_EVENT_LOGGED", eventType: c.r.DC_SHOW_REQUEST, dismissibleContent: e }),
-        (0, A.oo)({
+        (0, f.oo)({
             content: e,
             groupName: t?.groupName,
             onAdded: (n) => {
@@ -210,14 +210,14 @@ function B(e, t, n, i) {
         }));
 }
 function V(e, t) {
-    (((0, A.dD)(e) || t.forceTrack) &&
+    (((0, f.dD)(e) || t.forceTrack) &&
         (function (e, t) {
             t?.dismissAction === m.i.TAKE_ACTION &&
                 (function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
                     if (E.A.hasTrackedActionedEvent(e)) return;
                     (0, _.F_)(e);
-                    let [n] = (0, A.oF)(),
+                    let [n] = (0, f.oF)(),
                         i = E.A.getRenderedAtTimestamp(e);
                     o.default.track(p.HAw.DISMISSIBLE_CONTENT_ACTIONED, {
                         type: r.M[e],
@@ -230,7 +230,7 @@ function V(e, t) {
                         snowflake_id: t.snowflakeId,
                     });
                 })(e, t);
-            let [n] = (0, A.oF)(),
+            let [n] = (0, f.oF)(),
                 i = E.A.getRenderedAtTimestamp(e),
                 a = new Date(),
                 s = null == i ? null : a.getTime() - i,
@@ -252,7 +252,7 @@ function V(e, t) {
 }
 function H(e, t) {
     let n = !E.A.hasUserHitDCCap();
-    (0, A.pd)({ content: e, groupName: t?.groupName }, n);
+    (0, f.pd)({ content: e, groupName: t?.groupName }, n);
 }
 async function j(e, t) {
     let n = (0, I.c)(e);
@@ -281,7 +281,7 @@ async function z(e, t) {
 }
 function X(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
-        [i, a] = (0, A.oF)();
+        [i, a] = (0, f.oF)();
     o.default.track(p.HAw.DISMISSIBLE_CONTENT_SHOWN, {
         type: r.M[e],
         unselected_content_types: n?.map((e) => r.M[e]) ?? null,

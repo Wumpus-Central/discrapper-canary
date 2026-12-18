@@ -10,23 +10,23 @@ n(672396);
 var u = n(652215);
 let _ = new Set(),
     E = null,
-    A = null,
-    f = null;
+    f = null,
+    A = null;
 function h(e) {
     if ((0, c.LK)()) return !0;
-    if (null == A) return !1;
-    let t = A?.isCrashedDisabled ?? !1;
+    if (null == f) return !1;
+    let t = f?.isCrashedDisabled ?? !1;
     return !!e || !t;
 }
 function I(e, t) {
-    if (e && null != f) {
-        let e = Date.now() - f;
-        ((0, s.g)(u.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (f = null));
-    } else e || null != f || ((f = Date.now()), (0, s.g)(u.HAw.OVERLAY_UNLOCKED));
+    if (e && null != A) {
+        let e = Date.now() - A;
+        ((0, s.g)(u.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (A = null));
+    } else e || null != A || ((A = Date.now()), (0, s.g)(u.HAw.OVERLAY_UNLOCKED));
     (e ? _.delete(t) : _.add(t), (_ = new Set(_)));
 }
 function p(e, t) {
-    return !!h(e) && (I(e, t), A?.setInteractionEnabled(!e), C.emitChange(), !0);
+    return !!h(e) && (I(e, t), f?.setInteractionEnabled(!e), C.emitChange(), !0);
 }
 function m(e, t) {
     return (
@@ -44,7 +44,7 @@ function g() {
     null != E && (clearTimeout(E), (E = null));
 }
 function T() {
-    (g(), _.clear(), (_ = new Set()), (f = null));
+    (g(), _.clear(), (_ = new Set()), (A = null));
 }
 function S(e) {
     let { locked: t, pid: n } = e;
@@ -65,10 +65,10 @@ let C = new N(
         ? { OVERLAY_SET_INPUT_LOCKED: S }
         : {
               OVERLAY_V3_LOAD_NATIVE_MODULE_SUCCESS: function () {
-                  return ((A = d.A.getNativeModule()), T(), !0);
+                  return ((f = d.A.getNativeModule()), T(), !0);
               },
               OVERLAY_V3_LOAD_NATIVE_MODULE_FAILED: function () {
-                  return ((A = null), T(), !0);
+                  return ((f = null), T(), !0);
               },
               OVERLAY_SET_INPUT_LOCKED: S,
               OVERLAY_ACTIVATE_REGION: function (e) {
@@ -81,7 +81,7 @@ let C = new N(
                   return ((0, o.dK)(e ?? null, "deactivate_all_regions"), null != e && p(!0, e), !0);
               },
               OVERLAY_V3_CREATE_WINDOW_HANDLE_SUCCESS: function () {
-                  (T(), A?.setInteractionEnabled(!1));
+                  (T(), f?.setInteractionEnabled(!1));
               },
               OVERLAY_V3_NATIVE_DESTROY_HOST_WINDOW: function () {
                   return (T(), !0);

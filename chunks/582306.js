@@ -14,7 +14,7 @@ n.d(
     {},
     {
         J: function (e) {
-            let { value: t, onSelect: n, dateFormat: A = "ll", minDate: f, maxDate: h, disabled: I = !1, ...p } = e,
+            let { value: t, onSelect: n, dateFormat: f = "ll", minDate: A, maxDate: h, disabled: I = !1, ...p } = e,
                 { required: m } = p,
                 g = r.useRef(null),
                 T = r.useId(),
@@ -27,7 +27,7 @@ n.d(
                         id: S,
                         returnRef: g,
                         children: (0, i.jsx)(c.CalendarPicker, {
-                            minDate: f,
+                            minDate: A,
                             maxDate: h,
                             value: t,
                             onSelect: (e) => {
@@ -71,7 +71,7 @@ n.d(
                                     (r(e), "ArrowDown" !== e.key || I || u || (e.preventDefault(), n()));
                                 },
                                 children: [
-                                    (0, i.jsx)(o.E, { id: T, variant: "body-md/normal", children: t?.format(A) }),
+                                    (0, i.jsx)(o.E, { id: T, variant: "body-md/normal", children: t?.format(f) }),
                                     (0, i.jsx)(d.CalendarIcon, { size: "sm" }),
                                 ],
                             });

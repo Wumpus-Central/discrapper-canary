@@ -9,8 +9,8 @@ var i,
     u = n(615300),
     _ = n(789645),
     E = n(844222),
-    A = n(717421),
-    f = n(559106),
+    f = n(717421),
+    A = n(559106),
     h = n(516521),
     I = n(707554),
     p = n(475825),
@@ -77,7 +77,7 @@ n.d(
                 { omitFromImpressionStack: !0 },
             );
             let { reducedMotion: b } = s.useContext(E.C),
-                D = (0, A.z)(
+                D = (0, f.z)(
                     {
                         opacity: +!!y,
                         transform: y || b.enabled || "subtle" === m ? "scale(1)" : "scale(0.7)",
@@ -105,7 +105,7 @@ n.d(
                         className: o()(l, R.zr, L[i], { [R.z]: _, [R.vl]: !h }),
                         ref: v,
                         style: D,
-                        children: (0, a.jsx)(f.xp, { containerRef: v, children: n }),
+                        children: (0, a.jsx)(A.xp, { containerRef: v, children: n }),
                     }),
                 }),
             });

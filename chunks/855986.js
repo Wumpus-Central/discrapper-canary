@@ -1,7 +1,7 @@
 let i;
 n.d(t, {
     ru: () => a.r,
-    AF: () => f,
+    AF: () => A,
     mk: () => I,
     V5: () => H,
     il: () => y,
@@ -39,8 +39,8 @@ let E = new Set([
         "UPLOAD_FAIL",
         "WRITE_CACHES",
     ]),
-    A = new d.Vy("Flux");
-var f = (((r = {})[(r.Early = 0)] = "Early"), (r[(r.Database = 1)] = "Database"), (r[(r.Default = 2)] = "Default"), r);
+    f = new d.Vy("Flux");
+var A = (((r = {})[(r.Early = 0)] = "Early"), (r[(r.Database = 1)] = "Database"), (r[(r.Default = 2)] = "Default"), r);
 let h = [0, 1, 2];
 class I {
     _interceptors = [];
@@ -95,7 +95,7 @@ class I {
                     if (++e > 100) {
                         let e = u.lK();
                         throw (
-                            A.error("LastFewActions", e),
+                            f.error("LastFewActions", e),
                             this._sentryUtils?.addBreadcrumb({
                                 message: "Dispatcher: Dispatch loop detected",
                                 data: { lastFewActions: e },
@@ -119,7 +119,7 @@ class I {
             `Dispatch.dispatch(...): Cannot dispatch in the middle of a dispatch. Action: ${e.type} Already dispatching: ${this._currentDispatchActionType}`,
         ),
             l()(null != e.type && "" !== e.type, "Dispatch.dispatch(...) called without an action type"),
-            E.has(e.type) && A.log(`Dispatching ${e.type}`),
+            E.has(e.type) && f.log(`Dispatching ${e.type}`),
             e.type,
             u.WQ(e.type));
         let t = this.actionLogger.log(e, (t) => {
@@ -129,7 +129,7 @@ class I {
                 this._currentDispatchActionType = null;
             }
         });
-        t.totalTime > 100 && A.verbose(`Slow dispatch on ${e.type}: ${t.totalTime}ms`);
+        t.totalTime > 100 && f.verbose(`Slow dispatch on ${e.type}: ${t.totalTime}ms`);
         try {
             (e.type, e.type);
         } catch (e) {}
@@ -680,11 +680,11 @@ function X(e, t) {
             t
         );
     }
-    async function A(e) {
+    async function f(e) {
         let { queryId: t, args: n, refetch: s = !1, useStoreState: o = E(t) } = e,
             _ = o.getState().backoff,
-            f = a?.(...n) ?? o.getState().isLoading;
-        if (null != t && !f) {
+            A = a?.(...n) ?? o.getState().isLoading;
+        if (null != t && !A) {
             if (!s) {
                 let e = i(...n);
                 if (
@@ -729,12 +729,12 @@ function X(e, t) {
                 if ((o.setState({ error: e, isLoading: !1 }), d(e) && l > _.fails)) {
                     let i;
                     (await _.failAsync(null == (i = W(e.retryAfter)) ? 0 : 1e3 * i),
-                        await A({ queryId: t, args: n, useStoreState: o, refetch: s }));
+                        await f({ queryId: t, args: n, useStoreState: o, refetch: s }));
                 } else null != u && o.setState({ failureLockedUntil: Date.now() + 1e3 * u });
             }
         }
     }
-    function f() {
+    function A() {
         for (var t = arguments.length, r = Array(t), l = 0; l < t; l++) r[l] = arguments[l];
         let o = (function (e) {
                 let [t, n] = (0, w.useState)(e);
@@ -744,43 +744,43 @@ function X(e, t) {
             c = n(...o),
             u = E(c),
             _ = (0, V.bG)(d, () => a?.(...o), [o]),
-            f = u((e) => null == a && e.isLoading),
+            A = u((e) => null == a && e.isLoading),
             h = (0, V.bG)(d, () => s?.(...o), [o]),
             I = u((e) => (null == s ? e.error : null)),
             p = (0, V.bG)(d, () => i(...o), [o], Y);
         return (
             (0, w.useEffect)(() => {
-                A({ queryId: c, args: o, useStoreState: u });
+                f({ queryId: c, args: o, useStoreState: u });
             }, [c, o, u]),
             {
                 data: p === H ? null : p,
                 error: h ?? I,
-                isLoading: _ ?? f,
+                isLoading: _ ?? A,
                 refetch: (0, w.useCallback)(() => {
-                    A({ queryId: c, args: o, useStoreState: u, refetch: !0 });
+                    f({ queryId: c, args: o, useStoreState: u, refetch: !0 });
                 }, [c, o, u]),
             }
         );
     }
     return (
-        (f.refetch = async function () {
+        (A.refetch = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             let r = n(...t),
                 a = E(r);
             (a.getState().backoff.succeed(),
                 a.setState({ failureLockedUntil: null }),
-                await A({ queryId: r, args: t, useStoreState: a, refetch: !0 }));
+                await f({ queryId: r, args: t, useStoreState: a, refetch: !0 }));
         }),
-        (f.fetchMany = async function () {
+        (A.fetchMany = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             await Promise.all(
                 t.map((e) => {
                     let t = n(...e);
-                    return A({ queryId: t, args: e, useStoreState: E(t) });
+                    return f({ queryId: t, args: e, useStoreState: E(t) });
                 }),
             );
         }),
-        (f.refetchMany = async function () {
+        (A.refetchMany = async function () {
             for (var e = arguments.length, t = Array(e), i = 0; i < e; i++) t[i] = arguments[i];
             await Promise.all(
                 t.map((e) => {
@@ -789,12 +789,12 @@ function X(e, t) {
                     return (
                         i.getState().backoff.succeed(),
                         i.setState({ failureLockedUntil: null }),
-                        A({ queryId: t, args: e, useStoreState: i, refetch: !0 })
+                        f({ queryId: t, args: e, useStoreState: i, refetch: !0 })
                     );
                 }),
             );
         }),
-        f
+        A
     );
 }
 let q = {

@@ -10,8 +10,8 @@ var i,
     u = n(138399),
     _ = n(732276),
     E = n(149468),
-    A = n(207777),
-    f = n(477900),
+    f = n(207777),
+    A = n(477900),
     h = n(192308),
     I = n(853742),
     p = n(458914),
@@ -89,8 +89,8 @@ function H(e) {
         uploadHandler: E,
     } = e;
     return r.useCallback(
-        async (e, r, A) => {
-            var f, h, I, p, g;
+        async (e, r, f) => {
+            var A, h, I, p, g;
             let T = null == n,
                 S = F(i, a),
                 O = i.name ?? "";
@@ -121,16 +121,16 @@ function H(e) {
                 (c.A.clearDraft(t.id, C.C.ThreadSettings),
                 c.A.clearDraft(t.id, C.C.FirstThreadMessage),
                 o?.(b),
-                (T || e.length > 0 || (null != r && r.length > 0) || (null != A && A.length > 0)) &&
-                    ((f = b),
+                (T || e.length > 0 || (null != r && r.length > 0) || (null != f && f.length > 0)) &&
+                    ((A = b),
                     (h = e),
                     (I = r),
-                    (p = A),
+                    (p = f),
                     null != (g = E) && null != p && p.length > 0
-                        ? g(f, p, h, I)
+                        ? g(A, p, h, I)
                         : null != I && I.length > 0
-                          ? u.A.sendStickers(f.id, I, m.Ay.parse(f, h), { location: w.Hx.THREAD_CREATION })
-                          : u.A.sendMessage(f.id, m.Ay.parse(f, h), void 0, { location: w.Hx.THREAD_CREATION }))),
+                          ? u.A.sendStickers(A.id, I, m.Ay.parse(A, h), { location: w.Hx.THREAD_CREATION })
+                          : u.A.sendMessage(A.id, m.Ay.parse(A, h), void 0, { location: w.Hx.THREAD_CREATION }))),
                 _.A.clearAll(t.id, C.C.FirstThreadMessage));
         },
         [t, n, i, o, a, l, d, E],
@@ -154,8 +154,8 @@ function W(e) {
         onThreadCreated: o,
         upload: d,
         activityAction: u,
-        applicationId: A,
-        voiceChatEnabled: f,
+        applicationId: f,
+        voiceChatEnabled: A,
     } = e;
     return r.useCallback(
         async (e, r, h) => {
@@ -221,8 +221,8 @@ function W(e) {
                     guildId: t.guild_id,
                     channelId: t.id,
                     postId: R.id,
-                    applicationId: A,
-                    voiceChatEnabled: f,
+                    applicationId: f,
+                    voiceChatEnabled: A,
                 }),
                 null != G.message.application_id &&
                     E.Ay.trackWithMetadata(U.HAw.INVITE_SENT, {
@@ -237,7 +237,7 @@ function W(e) {
                 R
             );
         },
-        [t, n, i, o, l, d, u, f, A],
+        [t, n, i, o, l, d, u, A, f],
     );
 }
 async function Y(e, t, i, r) {
@@ -292,7 +292,7 @@ async function Y(e, t, i, r) {
                                 let { default: e } = await Promise.all([n.e(328276), n.e(473384), n.e(666009)]).then(
                                     n.bind(n, 33216),
                                 );
-                                return (n) => (0, f.jsx)(e, { ...n, channelId: c, messageId: t });
+                                return (n) => (0, A.jsx)(e, { ...n, channelId: c, messageId: t });
                             }));
                     }
                 } else
@@ -305,8 +305,8 @@ async function Y(e, t, i, r) {
                     });
             return new Promise((e, t) => {
                 (null == r.body && t(),
-                    A.A.addConditionalChangeListener(() => {
-                        let n = A.A.getAndDeleteMostRecentUserCreatedThreadId();
+                    f.A.addConditionalChangeListener(() => {
+                        let n = f.A.getAndDeleteMostRecentUserCreatedThreadId();
                         if (null != n) {
                             let i = N.A.getChannel(n);
                             return (null == i ? t() : e(i), !1);

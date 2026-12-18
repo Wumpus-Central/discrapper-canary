@@ -9,8 +9,8 @@ let c = {},
     u = {},
     _ = null,
     E = null,
-    A = null,
-    f = "lastChangeLogDate",
+    f = null,
+    A = "lastChangeLogDate",
     h = null,
     I = null,
     p = new Set();
@@ -21,12 +21,12 @@ class g extends i.Ay.Store {
     static displayName = "ChangelogStore";
     initialize() {
         (this.waitFor(s.default, o.A), this.syncWith([s.default], () => !0), this.syncWith([o.A], m));
-        let e = r.w.get(f);
+        let e = r.w.get(A);
         if (null != e)
             try {
                 I = new Date(e);
             } catch {
-                r.w.remove(f);
+                r.w.remove(A);
             }
     }
     getChangelog(e, t) {
@@ -39,10 +39,10 @@ class g extends i.Ay.Store {
         return u[e]?.[t] ?? d._f.NOT_LOADED;
     }
     hasLoadedConfig() {
-        return null != A;
+        return null != f;
     }
     getConfig() {
-        return A;
+        return f;
     }
     overrideId() {
         return E;
@@ -54,7 +54,7 @@ class g extends i.Ay.Store {
         return I;
     }
     getStateForDebugging() {
-        return { changelogConfig: A, loadedChangelogs: u, lastSeenChangelogId: h, lastSeenChangelogDate: I };
+        return { changelogConfig: f, loadedChangelogs: u, lastSeenChangelogId: h, lastSeenChangelogDate: I };
     }
     isLocked() {
         return p.size > 0;
@@ -73,7 +73,7 @@ let T = new g(a.h, {
     },
     CHANGE_LOG_SET_CONFIG: function (e) {
         let { config: t, latestChangelogId: n } = e;
-        ((_ = n), (A = t));
+        ((_ = n), (f = t));
     },
     CHANGE_LOG_FETCH_SUCCESS: function (e) {
         let { id: t, changelog: n } = e;
@@ -100,7 +100,7 @@ let T = new g(a.h, {
     },
     CHANGE_LOG_MARK_SEEN: function (e) {
         let { changelogDate: t } = e;
-        ((I = new Date(t)), r.w.set(f, t));
+        ((I = new Date(t)), r.w.set(A, t));
     },
 });
 n.d(t, {}, { A: T });

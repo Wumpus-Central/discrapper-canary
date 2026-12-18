@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(628856),
     _ = n(626584),
     E = n(501803),
-    A = n(316031),
-    f = n(264388),
+    f = n(316031),
+    A = n(264388),
     h = n(518782),
     I = n(164956),
     p = n(403362),
@@ -35,9 +35,9 @@ let R = new _.A("GuildMemberStore"),
     G = {},
     x = { added: [], removed: [] };
 function k(e, t) {
-    if (null == t.communicationDisabledUntil || !(0, A.Z)(t)) return F(e, t.userId);
+    if (null == t.communicationDisabledUntil || !(0, f.Z)(t)) return F(e, t.userId);
     let n = H(e, t.userId);
-    v[n] !== t.communicationDisabledUntil && (0, A.Z)(t) && ((v[n] = t.communicationDisabledUntil), B(n));
+    v[n] !== t.communicationDisabledUntil && (0, f.Z)(t) && ((v[n] = t.communicationDisabledUntil), B(n));
 }
 function F(e, t) {
     if (null != t) {
@@ -49,7 +49,7 @@ function B(e) {
     ((M += 1), (w[e] = M));
 }
 function V(e) {
-    (j(e) === T.default.getId() && (0, f.G)(W(e)), delete v[e]);
+    (j(e) === T.default.getId() && (0, A.G)(W(e)), delete v[e]);
 }
 function H(e, t) {
     let n = [];
@@ -103,8 +103,8 @@ function K(e) {
             joinedAt: u,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
-            fullProfileLoadedTimestamp: A,
-            flags: f,
+            fullProfileLoadedTimestamp: f,
+            flags: A,
             collectibles: h,
             displayNameStyles: p,
             gamingLeaderboardData: m,
@@ -128,8 +128,8 @@ function K(e) {
             joinedAt: u,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
-            fullProfileLoadedTimestamp: A,
-            flags: f,
+            fullProfileLoadedTimestamp: f,
+            flags: A,
             collectibles: h,
             displayNameStyles: p,
             gamingLeaderboardData: m,
@@ -171,8 +171,8 @@ function z(e) {
             communicationDisabledUntil: u,
             unusualDMActivityUntil: _,
             flags: E,
-            collectibles: A,
-            displayNameStyles: f,
+            collectibles: f,
+            displayNameStyles: A,
             gamingLeaderboardData: h,
         } = e,
         I = y[t];
@@ -194,8 +194,8 @@ function z(e) {
         unusualDMActivityUntil: _,
         fullProfileLoadedTimestamp: I[n.id]?.fullProfileLoadedTimestamp,
         flags: E,
-        collectibles: A,
-        displayNameStyles: f,
+        collectibles: f,
+        displayNameStyles: A,
         gamingLeaderboardData: h,
     })),
         k(t, I[n.id]));

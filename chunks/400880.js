@@ -8,8 +8,8 @@ n.d(
     {},
     {
         A: function (e) {
-            let { project: l, application: n, guildId: u, channelId: a = null, onClose: s } = e,
-                d = (0, o.A)(l, n, { guildId: u, channelId: a });
+            let { project: l, application: n, guildId: a, channelId: s = null, onClose: u } = e,
+                d = (0, o.A)(l, n, { guildId: a, channelId: s });
             return null == d
                 ? null
                 : (0, t.jsx)(r.$, {
@@ -17,7 +17,7 @@ n.d(
                       size: "sm",
                       text: i.intl.string(i.t["Cia+A8"]),
                       onClick: () => {
-                          (s?.(), d());
+                          (u?.(), d());
                       },
                   });
         },

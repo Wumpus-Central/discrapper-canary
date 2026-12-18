@@ -42,16 +42,16 @@ let _ = (0, i.un)()
 function E(e) {
     return null != e && _.test(e);
 }
-let A = /\.(riv)$/i,
-    f = (0, i.un)() ? /\.(mp4|mov|qt)$/i : ((0, i.m0)(), /\.(mp4|webm|mov|qt)$/i);
+let f = /\.(riv)$/i,
+    A = (0, i.un)() ? /\.(mp4|mov|qt)$/i : ((0, i.m0)(), /\.(mp4|webm|mov|qt)$/i);
 function h(e) {
-    return r(e, f) || !1;
+    return r(e, A) || !1;
 }
 function I(e) {
-    return null != e && (f.test(e) || (null != e && !1));
+    return null != e && (A.test(e) || (null != e && !1));
 }
 function p(e) {
-    return null != e && A.test(e);
+    return null != e && f.test(e);
 }
 function m(e) {
     return a(e, "video");

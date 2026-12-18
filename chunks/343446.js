@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(46653),
     _ = n(536802),
     E = n(129230),
-    A = n(824120),
-    f = n.n(A),
+    f = n(824120),
+    A = n.n(f),
     h = n(855986),
     I = n(537975);
 let p = {};
@@ -36,7 +36,7 @@ var T = n(498642),
 function O(e, t, n) {
     let i, r, a;
     try {
-        ((i = f()(e)), (r = null != t ? f()(t) : null), (a = null != n ? f()(n) : null));
+        ((i = A()(e)), (r = null != t ? A()(t) : null), (a = null != n ? A()(n) : null));
     } catch {
         return !1;
     }
@@ -196,8 +196,8 @@ function Z(e) {
     if (n.override) return !1;
     let c = o === L.vf.AUTO_FALLBACK && !!n.triggerDebuggingEnabled,
         _ = q(t, n, i, c),
-        A = Q(n);
-    if ((d && x.get(_) === A) || J(_, A)) return !1;
+        f = Q(n);
+    if ((d && x.get(_) === f) || J(_, f)) return !1;
     switch (n.type) {
         case L.Vh.USER: {
             let e = {
@@ -262,7 +262,7 @@ function Z(e) {
             } else E.default.track(e, a, { flush: !0, fingerprint: s });
         }
     }
-    d ? x.set(_, A) : ((G[q(t, n, i, c)] = { time: Date.now(), hash: Q(n) }), e_(G));
+    d ? x.set(_, f) : ((G[q(t, n, i, c)] = { time: Date.now(), hash: Q(n) }), e_(G));
 }
 function ee(e) {
     let [t, n] = e;
@@ -312,7 +312,7 @@ function ei(e) {
         s = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     ((F = { rawUserExperiments: t, rawGuildExperiments: n ?? [], source: i, sessionId: r, fingerprint: a }),
         t.forEach((e) => {
-            let [t, n, l, o, d, c, u, _, E, A, f] = e;
+            let [t, n, l, o, d, c, u, _, E, f, A] = e;
             B[t] = {
                 type: "user",
                 revision: n,
@@ -327,13 +327,13 @@ function ei(e) {
                 loadedFromCache: s,
                 fingerprint: a,
                 holdoutName: E,
-                holdoutRevision: A,
-                holdoutBucket: f,
+                holdoutRevision: f,
+                holdoutBucket: A,
             };
         }),
         null != n &&
             n.forEach((e) => {
-                let [t, n, l, o, d, c, u, _, E, A] = e;
+                let [t, n, l, o, d, c, u, _, E, f] = e;
                 V[t] = {
                     hashKey: n,
                     revision: l,
@@ -348,7 +348,7 @@ function ei(e) {
                     holdoutName: u ?? null,
                     holdoutControlBucket: _ ?? null,
                     aaMode: 1 === E,
-                    triggerDebuggingEnabled: 1 === A,
+                    triggerDebuggingEnabled: 1 === f,
                     assignmentSource: i,
                     sessionId: r,
                     loadedFromCache: s,
@@ -481,7 +481,7 @@ function eE(e) {
     let { experimentId: t, experimentType: n, title: i, description: r, buckets: a, commonTriggerPoint: s } = e;
     k[t] = { type: n, title: i, description: r, buckets: a, commonTriggerPoint: s };
 }
-function eA(e) {
+function ef(e) {
     let { experimentId: t, experimentBucket: n, experimentType: i, skipCleanup: r } = e,
         a = i ?? k[t]?.type;
     if (null == a) return !1;
@@ -496,7 +496,7 @@ function eA(e) {
         for (let e of [j, W]) for (let t in e) null == k[t] && delete j[t];
     eu();
 }
-function ef(e) {
+function eA(e) {
     let { guild: t } = e;
     for (let e in H) {
         let [n] = e.split(":");
@@ -516,9 +516,9 @@ class eh extends _.A {
                 EXPERIMENTS_FETCH_SUCCESS: en,
                 OVERLAY_INITIALIZE: es,
                 EXPERIMENTS_FETCH_FAILURE: el,
-                EXPERIMENT_OVERRIDE_BUCKET: eA,
-                GUILD_CREATE: ef,
-                GUILD_UPDATE: ef,
+                EXPERIMENT_OVERRIDE_BUCKET: ef,
+                GUILD_CREATE: eA,
+                GUILD_UPDATE: eA,
             },
             o.A.Early,
         );

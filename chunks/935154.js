@@ -10,7 +10,7 @@ var r = n(503698),
     u = n(652215),
     _ = n(778712),
     E = n(791966);
-function A(e, t) {
+function f(e, t) {
     let n = (function (e) {
         switch (e) {
             case u.clD.ONLINE:
@@ -32,7 +32,7 @@ function A(e, t) {
         .hex();
     return (0, d.a)(t ?? n) ?? void 0;
 }
-function f(e, t, n, i) {
+function A(e, t, n, i) {
     return `scale(${t}) translate(${0.5625 * e + i} ${0.75 * e + n})`;
 }
 function h(e, t, n) {
@@ -75,18 +75,18 @@ n.d(
         C$: function (e) {
             return (0, o.M)(e) ? _.F_.BLACK : _.F_.WHITE;
         },
-        S3: A,
+        S3: f,
         i0: p,
         nW: function (e) {
             let { status: t, isMobile: n = !1, isVR: r = !1, size: s = 8, className: l, style: o, color: d } = e,
                 _ = t === u.clD.ONLINE && n,
-                f = t === u.clD.ONLINE && r,
-                h = A(t, d);
+                A = t === u.clD.ONLINE && r,
+                h = f(t, d);
             return (0, i.jsx)(c.Ay, {
-                mask: I(t, { isMobile: _, isTyping: !1, isVR: f }),
+                mask: I(t, { isMobile: _, isTyping: !1, isVR: A }),
                 className: a()(E.d, l),
                 style: o,
-                ...p(s, t, { isMobile: _, isTyping: !1, isVR: f }),
+                ...p(s, t, { isMobile: _, isTyping: !1, isVR: A }),
                 children: (0, i.jsx)("div", { style: { backgroundColor: h }, className: E.h }),
             });
         },
@@ -102,8 +102,8 @@ n.d(
                 cutoutY: u,
                 cutoutWidth: _,
                 cutoutHeight: E,
-                cutoutRadius: A,
-                polygonScale: f,
+                cutoutRadius: f,
+                polygonScale: A,
                 polygonOrigin: h,
                 dotY: I,
                 dotX: p,
@@ -113,11 +113,11 @@ n.d(
                 id: n,
                 children: [
                     (0, i.jsx)(s.animated.rect, { x: l, y: a, width: d, height: o, rx: r, ry: r, fill: "white" }),
-                    (0, i.jsx)(s.animated.rect, { x: c, y: u, width: _, height: E, rx: A, ry: A, fill: "black" }),
+                    (0, i.jsx)(s.animated.rect, { x: c, y: u, width: _, height: E, rx: f, ry: f, fill: "black" }),
                     (0, i.jsx)(s.animated.polygon, {
                         points: `-${0.216506 * t},-${0.25 * t} ${0.216506 * t},0 -${0.216506 * t},${0.25 * t}`,
                         fill: "black",
-                        transform: f,
+                        transform: A,
                         style: { transformOrigin: h },
                     }),
                     (0, i.jsx)(s.animated.circle, { fill: "black", cx: p, cy: I, r: m }),
@@ -140,7 +140,7 @@ n.d(
                     cutoutWidth: 0,
                     cutoutHeight: 0,
                     cutoutRadius: 0,
-                    polygonScale: f(t, 0, l, o),
+                    polygonScale: A(t, 0, l, o),
                     polygonOrigin: h(t, l, o),
                     dotY: 0.75 * t + l,
                     dotX: 0.5 * t + o,
@@ -160,7 +160,7 @@ n.d(
                             cutoutWidth: 0.75 * t,
                             cutoutHeight: 0.75 * t,
                             cutoutRadius: 0,
-                            polygonScale: f(t, 0, l, o),
+                            polygonScale: A(t, 0, l, o),
                             polygonOrigin: h(t, l, o),
                             dotY: 1.25 * t,
                             dotX: 0.5 * t + o,
@@ -177,7 +177,7 @@ n.d(
                         cutoutWidth: 0,
                         cutoutHeight: 0,
                         cutoutRadius: 0,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
@@ -195,7 +195,7 @@ n.d(
                         cutoutWidth: 0.75 * t,
                         cutoutHeight: 0.75 * t,
                         cutoutRadius: 0.375 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
@@ -213,7 +213,7 @@ n.d(
                         cutoutWidth: 0.75 * t,
                         cutoutHeight: 0.25 * t,
                         cutoutRadius: 0.125 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
@@ -231,7 +231,7 @@ n.d(
                         cutoutWidth: 0,
                         cutoutHeight: 0,
                         cutoutRadius: 0.25 * t,
-                        polygonScale: f(t, 1, l, o),
+                        polygonScale: A(t, 1, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,
@@ -252,7 +252,7 @@ n.d(
                         cutoutWidth: 0.5 * t,
                         cutoutHeight: 0.5 * t,
                         cutoutRadius: 0.25 * t,
-                        polygonScale: f(t, 0, l, o),
+                        polygonScale: A(t, 0, l, o),
                         polygonOrigin: h(t, l, o),
                         dotY: 0.75 * t + l,
                         dotX: 0.5 * t + o,

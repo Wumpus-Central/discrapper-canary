@@ -10,25 +10,25 @@ var i = n(620632),
     u = n(855986);
 let _ = d.A.Millis.HOUR,
     E = { lastReportedAtMs: null },
-    A = E;
-class f extends u.Ay.PersistedStore {
+    f = E;
+class A extends u.Ay.PersistedStore {
     static displayName = "FriendOnlineTimerStore";
     static persistKey = "FriendOnlineTimerStore";
     initialize() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : E;
-        A = e ?? E;
+        f = e ?? E;
     }
     isCooldownElapsed() {
-        return null == A.lastReportedAtMs || Date.now() - A.lastReportedAtMs >= _;
+        return null == f.lastReportedAtMs || Date.now() - f.lastReportedAtMs >= _;
     }
     getState() {
-        return A;
+        return f;
     }
 }
-let h = new f(r.h, {
+let h = new A(r.h, {
     FRIEND_ONLINE_TIMER_REPORTED: function (e) {
         let { timestampMs: t } = e;
-        return ((A.lastReportedAtMs = t), !0);
+        return ((f.lastReportedAtMs = t), !0);
     },
 });
 var I = n(652215),

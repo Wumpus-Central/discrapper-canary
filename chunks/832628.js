@@ -3,11 +3,11 @@ n.d(t, {
     Z2: () => h,
     y3: () => _,
     TG: () => u,
-    op: () => f,
+    op: () => A,
     cG: () => I,
     D6: () => p,
     Tw: () => E,
-    zN: () => A,
+    zN: () => f,
 });
 var i,
     r,
@@ -27,10 +27,10 @@ var i,
 function E(e) {
     return e !== u.PNG;
 }
-function A(e) {
+function f(e) {
     return e !== c.STANDARD;
 }
-var f = (((s = {})[(s.STICKER = 0)] = "STICKER"), (s[(s.CREATE_STICKER = 1)] = "CREATE_STICKER"), s),
+var A = (((s = {})[(s.STICKER = 0)] = "STICKER"), (s[(s.CREATE_STICKER = 1)] = "CREATE_STICKER"), s),
     h =
         (((l = {}).PACK = "PACK"),
         (l.FAVORITE = "FAVORITE"),

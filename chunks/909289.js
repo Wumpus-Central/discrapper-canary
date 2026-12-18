@@ -10,7 +10,7 @@ var i,
     u = (((i = {}).GUILD_SETTINGS = "guild_settings"), (i.PERK_MODAL = "perk_modal"), i),
     _ = (((r = {}).GUILD_SETTINGS = "guild_settings"), (r.PREVIEW_PANEL = "preview_panel"), r);
 let E = new l.Ep();
-function A() {
+function f() {
     return {
         guildId: null,
         draft: null,
@@ -24,12 +24,12 @@ function A() {
         saveError: null,
     };
 }
-let f = A();
+let A = f();
 function h() {
     E.stop();
 }
 function I() {
-    return (null != f.guildId || !!E.isStarted()) && (h(), (f = A()), !0);
+    return (null != A.guildId || !!E.isStarted()) && (h(), (A = f()), !0);
 }
 class p extends s.Ay.Store {
     static displayName = "GuildThemePreviewStore";
@@ -37,54 +37,54 @@ class p extends s.Ay.Store {
         this.waitFor(d.default);
     }
     get guildId() {
-        return f.guildId;
+        return A.guildId;
     }
     get draft() {
-        return f.draft;
+        return A.draft;
     }
     get original() {
-        return f.original;
+        return A.original;
     }
     get draftEnabled() {
-        return f.draftEnabled;
+        return A.draftEnabled;
     }
     get originalEnabled() {
-        return f.originalEnabled;
+        return A.originalEnabled;
     }
     get origin() {
-        return f.origin;
+        return A.origin;
     }
     get owner() {
-        return f.owner;
+        return A.owner;
     }
     get isActive() {
-        return null != f.guildId;
+        return null != A.guildId;
     }
     get isSaving() {
-        return f.isSaving;
+        return A.isSaving;
     }
     get isAwaitingGuildUpdate() {
-        return f.isAwaitingGuildUpdate;
+        return A.isAwaitingGuildUpdate;
     }
     get saveError() {
-        return f.saveError;
+        return A.saveError;
     }
     hasChanges() {
-        return null != f.guildId && (f.draftEnabled !== f.originalEnabled || !(0, a.isEqual)(f.draft, f.original));
+        return null != A.guildId && (A.draftEnabled !== A.originalEnabled || !(0, a.isEqual)(A.draft, A.original));
     }
 }
 let m = new p(o.h, {
     GUILD_THEME_PREVIEW_START: function (e) {
         let { guildId: t, draft: n, original: i, draftEnabled: r, originalEnabled: a, origin: s, owner: l } = e;
         (h(),
-            (f = {
+            (A = {
                 guildId: t,
                 draft: (0, c.z_)(n),
                 original: (0, c.z_)(i),
                 draftEnabled: r,
                 originalEnabled: a,
                 origin: s,
-                owner: l ?? f.owner,
+                owner: l ?? A.owner,
                 isSaving: !1,
                 isAwaitingGuildUpdate: !1,
                 saveError: null,
@@ -92,41 +92,41 @@ let m = new p(o.h, {
     },
     GUILD_THEME_PREVIEW_SELECT_PRESET: function (e) {
         let { presetId: t } = e;
-        if (null == f.guildId) return !1;
+        if (null == A.guildId) return !1;
         let n = { presetId: t, customUserThemeSettings: void 0 };
         return (
-            (!(0, a.isEqual)(f.draft, n) || !f.draftEnabled) &&
-            (h(), (f = { ...f, draft: n, draftEnabled: !0, isAwaitingGuildUpdate: !1, saveError: null }), !0)
+            (!(0, a.isEqual)(A.draft, n) || !A.draftEnabled) &&
+            (h(), (A = { ...A, draft: n, draftEnabled: !0, isAwaitingGuildUpdate: !1, saveError: null }), !0)
         );
     },
     GUILD_THEME_PREVIEW_UPDATE_CUSTOM: function (e) {
         let { colors: t, gradientAngle: n, baseMix: i } = e;
-        if (null == f.guildId) return !1;
+        if (null == A.guildId) return !1;
         let r = {
             presetId: void 0,
             customUserThemeSettings: { colors: [...t], gradientColorStops: [], gradientAngle: n, baseMix: i },
         };
         return (
-            (!(0, a.isEqual)(f.draft, r) || !f.draftEnabled) &&
-            (h(), (f = { ...f, draft: r, draftEnabled: !0, isAwaitingGuildUpdate: !1, saveError: null }), !0)
+            (!(0, a.isEqual)(A.draft, r) || !A.draftEnabled) &&
+            (h(), (A = { ...A, draft: r, draftEnabled: !0, isAwaitingGuildUpdate: !1, saveError: null }), !0)
         );
     },
     GUILD_THEME_PREVIEW_TRANSFER_OWNERSHIP: function (e) {
         let { owner: t } = e;
-        return null != f.guildId && f.owner !== t && ((f = { ...f, owner: t }), !0);
+        return null != A.guildId && A.owner !== t && ((A = { ...A, owner: t }), !0);
     },
     GUILD_THEME_PREVIEW_END: I,
     GUILD_THEME_PREVIEW_SAVE_START: function () {
-        (h(), (f = { ...f, isSaving: !0, isAwaitingGuildUpdate: !1, saveError: null }));
+        (h(), (A = { ...A, isSaving: !0, isAwaitingGuildUpdate: !1, saveError: null }));
     },
     GUILD_THEME_PREVIEW_SAVE_SUCCESS: function (e) {
         let { guildId: t, guildTheme: n } = e;
-        if (null == f.guildId || t !== f.guildId) return !1;
+        if (null == A.guildId || t !== A.guildId) return !1;
         let i = n?.themeSettings ?? null,
             r = n?.enabled ?? !1;
         return (
-            (f = {
-                ...f,
+            (A = {
+                ...A,
                 draft: (0, c.z_)(i),
                 original: (0, c.z_)(i),
                 draftEnabled: r,
@@ -137,7 +137,7 @@ let m = new p(o.h, {
             }),
             h(),
             E.start(1e4, () => {
-                f.isAwaitingGuildUpdate && o.h.dispatch({ type: "GUILD_THEME_PREVIEW_END" });
+                A.isAwaitingGuildUpdate && o.h.dispatch({ type: "GUILD_THEME_PREVIEW_END" });
             }),
             !0
         );
@@ -145,27 +145,27 @@ let m = new p(o.h, {
     GUILD_THEME_PREVIEW_SAVE_FAILURE: function (e) {
         let { guildId: t, error: n } = e;
         return (
-            null != f.guildId &&
-            t === f.guildId &&
-            (h(), (f = { ...f, isSaving: !1, isAwaitingGuildUpdate: !1, saveError: n }), !0)
+            null != A.guildId &&
+            t === A.guildId &&
+            (h(), (A = { ...A, isSaving: !1, isAwaitingGuildUpdate: !1, saveError: n }), !0)
         );
     },
     GUILD_SETTINGS_GUILD_THEME_SAVE_SUCCESS: function (e) {
         let { guildId: t } = e;
-        return null != f.guildId && t === f.guildId && I();
+        return null != A.guildId && t === A.guildId && I();
     },
     USER_SETTINGS_MODAL_OPEN: I,
     CHANNEL_SELECT: function (e) {
         let { guildId: t } = e;
-        return null != f.guildId && t !== f.guildId && (I(), !0);
+        return null != A.guildId && t !== A.guildId && (I(), !0);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        return null != f.guildId && t.id === f.guildId && (I(), !0);
+        return null != A.guildId && t.id === A.guildId && (I(), !0);
     },
     GUILD_MEMBER_REMOVE: function (e) {
         let { guildId: t, user: n } = e;
-        return n.id === d.default.getId() && null != f.guildId && t === f.guildId && (I(), !0);
+        return n.id === d.default.getId() && null != A.guildId && t === A.guildId && (I(), !0);
     },
     GUILD_UPDATE: function (e) {
         var t;
@@ -173,14 +173,14 @@ let m = new p(o.h, {
             i,
             { guild: r } = e;
         return (
-            !!f.isAwaitingGuildUpdate &&
-            null != f.guildId &&
-            r.id === f.guildId &&
+            !!A.isAwaitingGuildUpdate &&
+            null != A.guildId &&
+            r.id === A.guildId &&
             void 0 !== r.theme &&
             ((t = (0, c.UW)(r.theme)),
             (n = t?.enabled ?? !1),
             (i = t?.themeSettings ?? null),
-            !!(n === f.originalEnabled && (0, a.isEqual)(i, f.original)) && (I(), !0))
+            !!(n === A.originalEnabled && (0, a.isEqual)(i, A.original)) && (I(), !0))
         );
     },
     LOGOUT: I,

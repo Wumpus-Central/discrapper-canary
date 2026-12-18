@@ -11,8 +11,8 @@ let c = new s.Vy("ApexExperimentStore");
 let u = [o.ni.User, o.ni.Installation],
     _ = { user: {}, guild: {}, installation: {} },
     E = {},
-    A = {},
     f = {},
+    A = {},
     h = {},
     I = {},
     p = new Set(),
@@ -55,10 +55,10 @@ class C extends a.Ay.PersistedStore {
     }
     loadStoredState(e, t) {
         for (let n in (null != e && 3 === e.version
-            ? ((A = e.clientOverrides), (_ = e.evaluatedExperiments))
+            ? ((f = e.clientOverrides), (_ = e.evaluatedExperiments))
             : null != e &&
               2 === e.version &&
-              ((A = e.clientOverrides), (_ = { ...e.evaluatedExperiments, installation: {} })),
+              ((f = e.clientOverrides), (_ = { ...e.evaluatedExperiments, installation: {} })),
         (h = {}),
         t)) {
             let e = N(n),
@@ -75,7 +75,7 @@ class C extends a.Ay.PersistedStore {
         T = this.loadTrackedExposures();
     }
     getState() {
-        return { version: 3, evaluatedExperiments: _, clientOverrides: A };
+        return { version: 3, evaluatedExperiments: _, clientOverrides: f };
     }
     setExperimentAssignments(e, t, n) {
         let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3];
@@ -134,25 +134,25 @@ class C extends a.Ay.PersistedStore {
         }
     }
     createOverride(e, t) {
-        ((A = {
-            ...A,
+        ((f = {
+            ...f,
             [e]: { hashedName: N(e), variantId: t, isOverride: !0, isAppLaunch: !1, exposureTrackingEnabled: !1 },
         }),
             this.trackExposureSuppression(e, "client_override"));
     }
     deleteOverride(e) {
-        let { [e]: t, ...n } = A;
-        A = n;
+        let { [e]: t, ...n } = f;
+        f = n;
     }
     createSessionOverride(e, t) {
-        f = {
-            ...f,
+        A = {
+            ...A,
             [e]: { hashedName: N(e), variantId: t, isOverride: !0, isAppLaunch: !1, exposureTrackingEnabled: !1 },
         };
     }
     deleteSessionOverride(e) {
-        let { [e]: t, ...n } = f;
-        f = n;
+        let { [e]: t, ...n } = A;
+        A = n;
     }
     setExperimentsMetadata(e) {
         I = { ...I, ...Object.fromEntries(e.map((e) => [e.name, e])) };
@@ -161,16 +161,16 @@ class C extends a.Ay.PersistedStore {
         return I;
     }
     getClientOverrides() {
-        return A;
-    }
-    getSessionOverrides() {
         return f;
     }
+    getSessionOverrides() {
+        return A;
+    }
     getExperimentClientOverride(e) {
-        return A[e];
+        return f[e];
     }
     getExperimentSessionOverride(e) {
-        return f[e];
+        return A[e];
     }
     handleLogout(e) {
         let t = new Set([o.sz, ...Object.keys(_.installation)]);
@@ -222,7 +222,7 @@ class C extends a.Ay.PersistedStore {
         return null != r ? [r.evaluationId, r.assignment] : this.getEvaluationAndAssignment(e, t, n, i);
     }
     getOverrides() {
-        return { ...h, ...A, ...f };
+        return { ...h, ...f, ...A };
     }
     trackExperimentExposure(e, t, n, i, r, a, s) {
         let l = N(`${t}|${r}|${a}|${n}|${s}|1`);
@@ -367,10 +367,10 @@ class C extends a.Ay.PersistedStore {
         _ = { user: {}, guild: {}, installation: _.installation };
     }
     clearAllOverrides() {
-        ((A = {}), (f = {}), (h = {}));
+        ((f = {}), (A = {}), (h = {}));
     }
     clearSessionOverrides() {
-        f = {};
+        A = {};
     }
     clearAllTrackedExposures() {
         T = {};
@@ -412,7 +412,7 @@ class C extends a.Ay.PersistedStore {
         return m.has(e);
     }
     getOverride(e) {
-        return f[e] ?? A[e] ?? h[e];
+        return A[e] ?? f[e] ?? h[e];
     }
 }
 var O = n(73153),

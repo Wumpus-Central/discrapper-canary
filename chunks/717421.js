@@ -17,8 +17,8 @@ n.d(
                 ("respect-motion-settings" !== t || o) &&
                 (c = "function" == typeof d ? () => ({ ...d(), ...l.W }) : { ...d, ...l.W });
             let u = "function" == typeof c,
-                [_, E, A] = (0, r.useSpring)(c, n);
-            return u || 3 == arguments.length ? [_, E, A] : _;
+                [_, E, f] = (0, r.useSpring)(c, n);
+            return u || 3 == arguments.length ? [_, E, f] : _;
         },
     },
 );

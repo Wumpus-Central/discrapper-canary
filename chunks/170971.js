@@ -21,8 +21,8 @@ var i = n(333007),
     u = n(186111),
     _ = n(114129),
     E = n(442325),
-    A = n(716099),
-    f = n(858760),
+    f = n(716099),
+    A = n(858760),
     h = n(487688),
     I = n(765178),
     p = n(47167),
@@ -36,20 +36,20 @@ let C = {
     comboKeysBindGlobal: !0,
     action: () =>
         (!c.A.isOpen() || !!c.A.isTabPicker()) &&
-        ((0, f.Z6)("OPEN_CHANNEL_TAB")
-            ? !(0, A.k)("keyboard_shortcut") && void 0
+        ((0, A.Z6)("OPEN_CHANNEL_TAB")
+            ? !(0, f.k)("keyboard_shortcut") && void 0
             : (u.A.hasLayers() || (0, d.WU)(), !1)),
 };
 function O(e) {
-    (0, f.Z6)("openNewChannelTab") && (0, A.k)(e);
+    (0, A.Z6)("openNewChannelTab") && (0, f.k)(e);
 }
 function R(e) {
-    if (!(0, f.Z6)("CLOSE_CHANNEL_TAB") || (0, h.w)()) return !1;
+    if (!(0, A.Z6)("CLOSE_CHANNEL_TAB") || (0, h.w)()) return !1;
     let t = E.A.getActiveTab();
     return null != t && !(E.A.getTabs().length <= 1) && ((0, _.f5)(t.id, e), !0);
 }
 function y(e) {
-    (0, f.Z6)("cycleActiveChannelTab") && !(0, h.w)() && (0, _.TC)(e);
+    (0, A.Z6)("cycleActiveChannelTab") && !(0, h.w)() && (0, _.TC)(e);
 }
 let L = {
         binds: ["mod+w"],
@@ -62,7 +62,7 @@ let L = {
         binds: ["mod+shift+t"],
         comboKeysBindGlobal: !0,
         action: () =>
-            (0, f.Z6)("REOPEN_CLOSED_CHANNEL_TAB")
+            (0, A.Z6)("REOPEN_CLOSED_CHANNEL_TAB")
                 ? (0, h.w)() || 0 === E.A.getRecentlyClosed().length
                     ? void 0
                     : ((0, N.H)() && (0, _.G1)(), !1)
@@ -72,13 +72,13 @@ let L = {
         binds: ["mod+shift+p"],
         comboKeysBindGlobal: !0,
         action() {
-            if (!(0, f.Z6)("TOGGLE_CHANNEL_TAB_PIN") || (0, h.w)()) return;
+            if (!(0, A.Z6)("TOGGLE_CHANNEL_TAB_PIN") || (0, h.w)()) return;
             let e = E.A.getActiveTab();
             if (null != e) return ((0, _.RL)(e.id, !e.pinned, "keyboard_shortcut"), !1);
         },
     };
 function v(e) {
-    if (!(0, f.Z6)("MOVE_CHANNEL_TAB") || (0, h.w)()) return;
+    if (!(0, A.Z6)("MOVE_CHANNEL_TAB") || (0, h.w)()) return;
     let t = document.activeElement;
     if (!(0, r.vq)(t, HTMLElement)) return;
     let n = t.closest("[data-channel-tab-id]")?.dataset.channelTabId;
@@ -118,7 +118,7 @@ let P = { binds: ["ctrl+shift+up"], comboKeysBindGlobal: !0, action: () => v(-1)
         binds: ["1", "2", "3", "4", "5", "6", "7", "8", "9"].map((e) => `ctrl+shift+${e}`),
         comboKeysBindGlobal: !0,
         action(e, t) {
-            if (!(0, f.Z6)("JUMP_TO_CHANNEL_TAB") || (0, h.w)()) return;
+            if (!(0, A.Z6)("JUMP_TO_CHANNEL_TAB") || (0, h.w)()) return;
             let n = E.A.getTabs(),
                 i = parseInt(t.slice(-1), 10),
                 r = 9 === i ? n[n.length - 1] : n[i - 1];

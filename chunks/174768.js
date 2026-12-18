@@ -10,8 +10,8 @@ var r = n(435558),
     u = n(243264),
     _ = n(455234),
     E = n(940382),
-    A = n(863005),
-    f = n(413599),
+    f = n(863005),
+    A = n(413599),
     h = n(46653),
     I = n(799704),
     p = n(734057),
@@ -197,7 +197,7 @@ function q(e, t) {
                                   })
                                   .map((e) => $(e))
                                   .filter(b.Vq);
-                              (Object.values(A.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
+                              (Object.values(f.A.getActiveJoinedUnreadThreadsForGuild(n)).forEach((t) => {
                                   for (let n in t) {
                                       let t = $(n);
                                       null == t || a.has(t.record.id) || e.push(t);
@@ -205,9 +205,9 @@ function q(e, t) {
                               }),
                                   e.length > 0 && (r.push((0, d.jF)(v.intl.string(v.t.ieCAhD))), (r = r.concat(e))));
                           }
-                          let f = r.length > 0 ? 3 : 7;
+                          let A = r.length > 0 ? 3 : 7;
                           return (
-                              s.length > f && s.splice(f),
+                              s.length > A && s.splice(A),
                               s.length > 0 && (r = [(0, d.jF)(v.intl.string(v.t["80lOZ1"])), ...s, ...r]),
                               r
                           );
@@ -272,8 +272,8 @@ class Z extends s.Ay.PersistedStore {
     static displayName = "QuickSwitcherStore";
     static persistKey = "QuickSwitcherStore";
     initialize(e) {
-        (this.waitFor(A.A, h.default, I.Ay, p.A, m.A, u.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, f.A, y.Ay),
-            this.syncWith([f.A], () => !0),
+        (this.waitFor(f.A, h.default, I.Ay, p.A, m.A, u.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, A.A, y.Ay),
+            this.syncWith([A.A], () => !0),
             (G = l.w.get(P) || !1),
             (j = e?.channelHistory ?? []));
     }
@@ -308,7 +308,7 @@ class Z extends s.Ay.PersistedStore {
     }
     getProps() {
         return {
-            theme: f.A.theme,
+            theme: A.A.theme,
             query: null != i ? i.query : "",
             queryMode: k,
             results: F,

@@ -46,14 +46,14 @@ function _(e) {
             userId: a.default.getId(),
             newUserMinAgeRequiredOverridden: c.A.newUserMinAgeRequiredOverridden,
         }));
-    return r ? [...e] : e.filter((e) => A(n, e, t));
+    return r ? [...e] : e.filter((e) => f(n, e, t));
 }
 function E(e) {
     return (
         !c.A.newUserMinAgeRequiredOverridden &&
-        !A(a.default.getId(), e, d.getConfig({ location: "getDcfNewUserCooldown" }).newUserCooldownMs)
+        !f(a.default.getId(), e, d.getConfig({ location: "getDcfNewUserCooldown" }).newUserCooldownMs)
     );
 }
-function A(e, t, n) {
+function f(e, t, n) {
     return null != e && s.default.age(e) >= (u[t] ?? n);
 }

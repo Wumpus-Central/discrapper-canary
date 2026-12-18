@@ -10,7 +10,7 @@ var i,
     u = n(532294),
     _ = n(547507),
     E = n(146587),
-    A =
+    f =
         (((i = {}).FACE = "face"),
         (i.OUTFIT = "outfit"),
         (i.OUTFIT_COLOR = "outfit_color"),
@@ -20,7 +20,7 @@ var i,
         (i.SHOES = "shoes"),
         (i.BASE = "base"),
         i);
-let f = {
+let A = {
         face: _.default.QQsnUi,
         outfit: _.default.R4kQz6,
         outfit_color: _.default.Yzaoit,
@@ -147,7 +147,7 @@ n.d(
             }
         },
         cq: function (e) {
-            return E.intl.string(f[e]);
+            return E.intl.string(A[e]);
         },
         hV: function (e) {
             let t = (0, o.FA)(e),
@@ -187,6 +187,6 @@ n.d(
             }
             return i.join(", ");
         },
-        v7: A,
+        v7: f,
     },
 );

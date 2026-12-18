@@ -1,5 +1,5 @@
-var i = n(149468),
-    l = n(607180),
+var l = n(149468),
+    i = n(607180),
     s = n(129230),
     r = n(832628),
     o = n(652215),
@@ -11,10 +11,10 @@ n.d(
     {
         Dt: function (e) {
             let t,
-                { sticker: n, location: l } = e;
+                { sticker: n, location: i } = e;
             (n.type === r.NL.GUILD && (t = n.guild_id),
-                i.Ay.trackWithMetadata(o.HAw.EXPRESSION_FAVORITED, {
-                    location: l,
+                l.Ay.trackWithMetadata(o.HAw.EXPRESSION_FAVORITED, {
+                    location: i,
                     expression_type: a.kx.STICKER,
                     expression_id: n.id,
                     expression_name: n.name,
@@ -24,11 +24,11 @@ n.d(
                 }));
         },
         Fg: function () {
-            s.default.track(o.HAw.SEARCH_STARTED, { ...(0, l.v9)(), search_type: o.I4_.STICKER });
+            s.default.track(o.HAw.SEARCH_STARTED, { ...(0, i.v9)(), search_type: o.I4_.STICKER });
         },
         HA: function (e, t, n) {
-            i.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_VIEWED, {
-                ...(0, l.v9)(),
+            l.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_VIEWED, {
+                ...(0, i.v9)(),
                 search_type: o.I4_.STICKER,
                 total_results: t,
                 query: e,
@@ -38,8 +38,8 @@ n.d(
         Qz: function (e) {
             null != e &&
                 "" !== e &&
-                i.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_EMPTY, {
-                    ...(0, l.v9)(),
+                l.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_EMPTY, {
+                    ...(0, i.v9)(),
                     query: e,
                     search_type: o.I4_.STICKER,
                     source_object: "Sticker Picker",
@@ -47,11 +47,11 @@ n.d(
         },
         nQ: function (e, t, n) {
             let s;
-            (0, l.Kh)();
+            (0, i.Kh)();
             let { sticker: a } = e;
             (a.type === r.NL.GUILD && (s = a.guild_id),
-                i.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_SELECTED, {
-                    ...(0, l.nC)(),
+                l.Ay.trackWithMetadata(o.HAw.SEARCH_RESULT_SELECTED, {
+                    ...(0, i.nC)(),
                     load_id: a.id,
                     search_type: o.I4_.STICKER,
                     source_object: "Sticker Picker",
@@ -65,12 +65,12 @@ n.d(
             let {
                 containerWidth: t,
                 favoriteStickers: n,
-                frequentlyUsedStickers: l,
+                frequentlyUsedStickers: i,
                 guildStickers: s,
                 stickersTotal: c,
                 extraProperties: u,
             } = e;
-            i.Ay.trackWithMetadata(o.HAw.EXPRESSION_PICKER_OPENED, {
+            l.Ay.trackWithMetadata(o.HAw.EXPRESSION_PICKER_OPENED, {
                 width: t,
                 tab: a.kx.STICKER,
                 badged: !1,
@@ -78,10 +78,10 @@ n.d(
                 num_animated_expressions_favorites: n.filter((e) => (0, r.Tw)(e.format_type)).length,
                 num_custom_expressions_favorites: n.filter((e) => (0, r.zN)(e.type)).length,
                 num_standard_expressions_favorites: n.filter((e) => !(0, r.zN)(e.type)).length,
-                num_expressions_frecent: l.length,
-                num_custom_expressions_frecent: l.filter((e) => (0, r.zN)(e.type)).length,
-                num_animated_expressions_frecent: l.filter((e) => (0, r.Tw)(e.format_type)).length,
-                num_standard_expressions_frecent: l.filter((e) => !(0, r.zN)(e.type)).length,
+                num_expressions_frecent: i.length,
+                num_custom_expressions_frecent: i.filter((e) => (0, r.zN)(e.type)).length,
+                num_animated_expressions_frecent: i.filter((e) => (0, r.Tw)(e.format_type)).length,
+                num_standard_expressions_frecent: i.filter((e) => !(0, r.zN)(e.type)).length,
                 num_current_guild_expressions: s.length,
                 num_custom_expressions_total: c,
                 ...u,
@@ -89,10 +89,10 @@ n.d(
         },
         ry: function (e) {
             let t;
-            (0, l.Kh)();
+            (0, i.Kh)();
             let { sticker: n, category: s } = e;
             (n.type === r.NL.GUILD && (t = n.guild_id),
-                i.Ay.trackWithMetadata(o.HAw.EXPRESSION_PICKER_EXPRESSION_SELECTED, {
+                l.Ay.trackWithMetadata(o.HAw.EXPRESSION_PICKER_EXPRESSION_SELECTED, {
                     type: c.e.EMOJI_PICKER_STICKER_CLICKED,
                     expression_id: n.id,
                     expression_name: n.name,

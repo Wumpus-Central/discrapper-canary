@@ -10,8 +10,8 @@ var r = n(855986),
     u = n(413599),
     _ = n(964404),
     E = n(185928),
-    A = n(652215),
-    f = n(146587);
+    f = n(652215),
+    A = n(146587);
 n.d(
     t,
     {},
@@ -46,11 +46,11 @@ n.d(
                     a.rX,
                     {
                         children: [
-                            I(A.NJ8.LIGHT, f.intl.string(f.t.K2sFfo)),
-                            I(A.NJ8.ASH, f.intl.string(f.t.SMPT1k)),
-                            I(A.NJ8.DARK, f.intl.string(f.t.b8Cei3)),
-                            I(A.NJ8.ONYX, f.intl.string(f.t.Do4ZJx)),
-                            I("system", f.intl.string(f.t["7rOU6j"])),
+                            I(f.NJ8.LIGHT, A.intl.string(A.t.K2sFfo)),
+                            I(f.NJ8.ASH, A.intl.string(A.t.SMPT1k)),
+                            I(f.NJ8.DARK, A.intl.string(A.t.b8Cei3)),
+                            I(f.NJ8.ONYX, A.intl.string(A.t.Do4ZJx)),
+                            I("system", A.intl.string(A.t["7rOU6j"])),
                         ],
                     },
                     "theme-items",

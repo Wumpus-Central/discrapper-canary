@@ -11,8 +11,8 @@ var s = n(698441),
     u = n(4106),
     _ = n(596720),
     E = n(449e3),
-    A = n(522606),
-    f = n(652215);
+    f = n(522606),
+    A = n(652215);
 n(146587);
 var h =
     (((i = {})[(i.UNKNOWN = 0)] = "UNKNOWN"),
@@ -62,7 +62,7 @@ n.d(
         kx: async function (e, t, n, i) {
             let r = e.slice(t, n);
             if (0 === r.length) return;
-            u.A.loadHydratedAttempt((0, A.V)(t, n));
+            u.A.loadHydratedAttempt((0, f.V)(t, n));
             let a = r.filter((e) => null == i[e.id]),
                 s = a
                     .filter((e) => e.type === _.Mm.MESSAGE)
@@ -109,7 +109,7 @@ n.d(
                 case "bottomLoading":
                     return "bottomLoading";
                 case "message":
-                    if (e.channelType === f.rbe.GUILD_ANNOUNCEMENT) return "announcement";
+                    if (e.channelType === A.rbe.GUILD_ANNOUNCEMENT) return "announcement";
                     if (e.data.messageContext?.external_content_application_id != null) return "game_message";
                     return "message";
                 case "guildEvent":
@@ -157,7 +157,7 @@ n.d(
             let i = d.A.getChannel(t);
             if (i?.nsfw) return !0;
             let r = null != (n = i?.guild_id ?? n) ? c.A.getGuild(n) : null;
-            return r?.nsfwLevel === f.ftr.EXPLICIT || r?.nsfwLevel === f.ftr.AGE_RESTRICTED;
+            return r?.nsfwLevel === A.ftr.EXPLICIT || r?.nsfwLevel === A.ftr.AGE_RESTRICTED;
         },
     },
 );

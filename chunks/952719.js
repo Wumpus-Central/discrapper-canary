@@ -23,16 +23,16 @@ function u() {
         u = [],
         _ = [],
         E = s.A.getGuildId(),
-        A = r.A.getAllExperimentAssignments();
-    for (let n in A) {
-        let i = A[n];
+        f = r.A.getAllExperimentAssignments();
+    for (let n in f) {
+        let i = f[n];
         null != i &&
             !(i <= 0) &&
             (n.includes(":")
                 ? null != E && n.startsWith(`${E}:`) && t.push(`${n.split(":")[1]}:${i}`)
                 : e.push(`${n}:${i}`));
     }
-    let f = a.A.getRegisteredExperiments(),
+    let A = a.A.getRegisteredExperiments(),
         h = (function () {
             let e = a.A.getRegisteredExperiments(),
                 t = {};
@@ -49,7 +49,7 @@ function u() {
                 let { variantId: r } = i[e];
                 if (null == r) continue;
                 let a = `${t}:${r}`;
-                (o(f[t], r) ? n : u).push(a);
+                (o(A[t], r) ? n : u).push(a);
             }
         }
     if (null != E) {
@@ -61,7 +61,7 @@ function u() {
                 let { variantId: r } = e.assignments[t];
                 if (null == r) continue;
                 let a = `${n}:${r}`;
-                (o(f[n], r) ? i : _).push(a);
+                (o(A[n], r) ? i : _).push(a);
             }
     }
     (c(e), c(t, d), c(n), c(i, d), c(u), c(_, d));

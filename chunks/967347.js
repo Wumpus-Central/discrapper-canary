@@ -122,7 +122,7 @@ class E extends i.Ay.PersistedStore {
         } catch (e) {}
     }
 }
-let A = new E(r.h, {
+let f = new E(r.h, {
     START_SESSION: function () {
         return (
             !(async function () {
@@ -133,7 +133,7 @@ let A = new E(r.h, {
                         (s.default.track(d.HAw.HARDWARE_DETECTED, e),
                             ((c = { hashes: { ...c.hashes } }).hashes[t] = n));
                     }
-                    e.length > 0 && A.emitChange();
+                    e.length > 0 && f.emitChange();
                 } catch (e) {}
             })(),
             !1
@@ -145,7 +145,7 @@ n.d(
     {},
     {
         w: function () {
-            return A.info();
+            return f.info();
         },
     },
 );

@@ -14,10 +14,10 @@ n.d(
         A: function (e) {
             let { game: t, iconClassName: n, withBackground: r = !1, allowFetch: u = !0 } = e,
                 _ = (0, l.A)(r),
-                { id: E, icon: A } = t,
-                f = (0, o.A)(E, A, { size: 32 }),
-                { data: h } = (0, d.I)(u && null == f ? E : void 0),
-                I = f ?? h?.getIconURL(32),
+                { id: E, icon: f } = t,
+                A = (0, o.A)(E, f, { size: 32 }),
+                { data: h } = (0, d.I)(u && null == A ? E : void 0),
+                I = A ?? h?.getIconURL(32),
                 p = a()(n, { [c.VA]: r });
             return null != I
                 ? (0, i.jsx)("img", { alt: "", className: p, height: 32, loading: "lazy", src: I, width: 32, style: _ })

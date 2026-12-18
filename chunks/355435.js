@@ -11,8 +11,8 @@ var c = n(536637),
     u = n.n(c),
     _ = n(331322),
     E = n(834730),
-    A = n(404778),
-    f = n(43990),
+    f = n(404778),
+    A = n(43990),
     h = n(975807),
     I = n(146587),
     p = n(205624);
@@ -34,7 +34,7 @@ let m = r.memo(function (e) {
                 color: "text-subtle",
                 children: I.intl.string(a ? I.t.YH7r25 : I.t["7i6b0c"]),
             }),
-            (0, i.jsx)(A.c, {}),
+            (0, i.jsx)(f.c, {}),
             null != o && null != n
                 ? (0, i.jsxs)(_.B, {
                       gap: 12,
@@ -73,8 +73,8 @@ let m = r.memo(function (e) {
                       color: "text-subtle",
                       children: I.intl.string(I.t.l9qBG8),
                   }),
-            (0, i.jsx)(A.c, {}),
-            (0, i.jsx)(f.$, { text: I.intl.string(I.t.q5jLJB), onClick: d, fullWidth: !0 }),
+            (0, i.jsx)(f.c, {}),
+            (0, i.jsx)(A.$, { text: I.intl.string(I.t.q5jLJB), onClick: d, fullWidth: !0 }),
         ],
     });
 });
@@ -182,7 +182,7 @@ function H(e) {
                     (0, i.jsx)("div", { className: B.Jb, children: n }),
                 ],
             }),
-            (0, i.jsx)(f.$, { text: l, loading: d, variant: a, onClick: s, fullWidth: !0, disabled: o }),
+            (0, i.jsx)(A.$, { text: l, loading: d, variant: a, onClick: s, fullWidth: !0, disabled: o }),
         ],
     });
 }
@@ -313,20 +313,20 @@ let j = function (e) {
                                   "BuildOverrideEmbed.renderResolved: linkMeta should never be null if resolved",
                               );
                               let { discord_web: _, discord_developers: E } = a.targetBuildOverride,
-                                  A = _ ?? E;
+                                  f = _ ?? E;
                               return (
                                   (N()(
-                                      null != A,
+                                      null != f,
                                       "BuildOverrideEmbed.renderResolved: linkMeta.targetBuildOverride.discord_web or linkMeta.targetBuildOverride.discord_developers should never be null if resolved",
                                   ),
                                   null == r || null == r.discord_web
                                       ? 1
-                                      : A.id !== r.discord_web.id || A.type !== r.discord_web.type)
+                                      : f.id !== r.discord_web.id || f.type !== r.discord_web.type)
                                       ? ((n = I.intl.string(I.t.nOunHC)), (t = s), (i = "primary"))
                                       : ((n = I.intl.string(I.t.tX4xrt)), (t = l), (i = "critical-primary")),
                                   H({
-                                      subHead: I.intl.string("branch" === A.type ? I.t.p9TwTG : I.t.RCYGot),
-                                      buildDetails: A.id,
+                                      subHead: I.intl.string("branch" === f.type ? I.t.p9TwTG : I.t.RCYGot),
+                                      buildDetails: f.id,
                                       buttonClick: function () {
                                           b.A.isConnected()
                                               ? L.A.show({

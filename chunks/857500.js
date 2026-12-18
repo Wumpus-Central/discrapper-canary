@@ -34,8 +34,8 @@ function E(e) {
         a.default.getSessionId() === e.sessionId && u();
     });
 }
-class A extends r.A {
+class f extends r.A {
     actions = { CHANNEL_UPDATES: _, VOICE_STATE_UPDATES: E };
 }
-let f = new A();
-n.d(t, {}, { A: f });
+let A = new f();
+n.d(t, {}, { A: A });

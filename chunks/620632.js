@@ -7,7 +7,7 @@
     ni: () => d,
     TP: () => D,
     Cp: () => p,
-    RU: () => f,
+    RU: () => A,
     mu: () => I,
     fT: () => x,
     Cu: () => U,
@@ -81,9 +81,9 @@ class c {
 var u = n(264572).hp;
 let _ = new s.Vy("HTTPUtils"),
     E = new Set([502, 504, 507, 598, 599, 522, 523, 524]),
-    A = new Set([429, 503]);
-function f(e) {
-    return A.has(e);
+    f = new Set([429, 503]);
+function A(e) {
+    return f.has(e);
 }
 class h extends Error {
     method;
@@ -175,7 +175,7 @@ function m(e, t, n, i, s, l) {
                 (t.retried = (null != t.retried ? t.retried : 0) + 1),
                 t.backoff.fail(() => M(t.url).then(() => m(e, t, n, i, s, l))));
         },
-        A = v?.prepareRequest?.(c);
+        f = v?.prepareRequest?.(c);
     (c.ok((e) => null != e.status),
         c.then(
             (r) => {
@@ -197,7 +197,7 @@ function m(e, t, n, i, s, l) {
                     u = (e) => {
                         o || (i(e), s?.({ ok: !1, hasErr: !0, err: e }));
                     };
-                if (t?.interceptResponse?.(r, c, u) !== !0 && v?.interceptResponse?.(r, c, u, A) !== !0) {
+                if (t?.interceptResponse?.(r, c, u) !== !0 && v?.interceptResponse?.(r, c, u, f) !== !0) {
                     if (r.ok) n(a);
                     else {
                         if (t.oldFormErrors && a?.body?.code === 50035) {
@@ -249,7 +249,7 @@ function T(e) {
 }
 function S(e, t) {
     let n = g.get(e.url);
-    if (null != t && f(t.status)) {
+    if (null != t && A(t.status)) {
         let i = n?.backoff ?? new a.A(1e3, 6e4),
             r = p(t.headers, t.body),
             s = i.fail(void 0, r),

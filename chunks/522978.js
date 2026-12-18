@@ -11,8 +11,8 @@ var r = n(192308),
 function u(e) {
     let { platformType: t, location: u, overrideUrl: _, successRedirect: E } = e;
     if ((t === c.fg2.LEAGUE_OF_LEGENDS && (t = c.fg2.RIOT_GAMES), t === c.fg2.CRUNCHYROLL)) {
-        var A;
-        return void ((A = [u ?? "unknown"]),
+        var f;
+        return void ((f = [u ?? "unknown"]),
         (0, r.mM)(async () => {
             let { default: e } = await Promise.all([
                 n.e(144280),
@@ -24,7 +24,7 @@ function u(e) {
                 n.e(197672),
                 n.e(141419),
             ]).then(n.bind(n, 95895));
-            return (t) => (0, i.jsx)(e, { analyticsLocation: A, ...t });
+            return (t) => (0, i.jsx)(e, { analyticsLocation: f, ...t });
         }));
     }
     t === c.fg2.XBOX

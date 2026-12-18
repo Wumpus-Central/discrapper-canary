@@ -10,8 +10,8 @@ var i = n(435558),
     u = n(894768),
     _ = n(287809),
     E = n(403362),
-    A = n(488926),
-    f = n(661191),
+    f = n(488926),
+    A = n(661191),
     h = n(427262),
     I = n(652215);
 let p = {};
@@ -33,7 +33,7 @@ class m {
                 let [n, i, r] = this.calculateNewState(e, t);
                 return { userId: e, sectionId: n, displayName: i, canViewChannel: r };
             })
-            .sort((e, t) => f.default.compare(e.userId, t.userId))
+            .sort((e, t) => A.default.compare(e.userId, t.userId))
             .sortBy((e) => e.displayName)
             .forEach((e) => {
                 this.addUser(e.userId, e.sectionId, e.displayName, e.canViewChannel, !0);
@@ -110,7 +110,7 @@ class m {
             i = _.default.getUser(e),
             r = _.default.getCurrentUser(),
             a = i?.id === r?.id ? u.A.getStatus() : c.A.getStatus(e, this.guildId),
-            s = null != i && null != t && A.$3({ permission: I.xBc.VIEW_CHANNEL, user: i, context: t }),
+            s = null != i && null != t && f.$3({ permission: I.xBc.VIEW_CHANNEL, user: i, context: t }),
             l = a !== I.clD.OFFLINE && a !== I.clD.INVISIBLE ? (n?.hoistRoleId ?? "online") : "offline",
             d = n?.nick ?? h.Ay.getName(i);
         return [l, d?.toLowerCase(), s];

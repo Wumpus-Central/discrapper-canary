@@ -47,7 +47,7 @@ class E extends s.Ay.PersistedStore {
         return c.get(e)?.has(t) ?? !1;
     }
 }
-let A = new E(l.h, {
+let f = new E(l.h, {
     AD_CONTENT_MARK_SEEN: function (e) {
         let t = u(e.adCreativeType),
             n = !1;
@@ -70,7 +70,7 @@ let A = new E(l.h, {
         return i;
     },
 });
-var f = n(449010),
+var A = n(449010),
     h = n(859799),
     I = n(201805);
 function p(e) {
@@ -88,7 +88,7 @@ function T() {
     let e = (0, I.T2)(),
         t = e?.id,
         n = g(t),
-        r = (0, s.bG)([A], () => null != t && A.hasSeen(a.p.QUEST_HOME_HERO, t), [t]),
+        r = (0, s.bG)([f], () => null != t && f.hasSeen(a.p.QUEST_HOME_HERO, t), [t]),
         l = (function (e) {
             if (null == e) return !1;
             let t = p(e.tooltipTitle) && p(e.tooltipSubtitle);
@@ -99,7 +99,7 @@ function T() {
         shouldShowQuestHomeHeroContent: l,
         shouldShowQuestHomeHeroBadge: o,
         dismissQuestHomeHeroContent: i.useCallback(() => {
-            n || (null != t && (0, f.zh)(a.p.QUEST_HOME_HERO, [t]));
+            n || (null != t && (0, A.zh)(a.p.QUEST_HOME_HERO, [t]));
         }, [t, n]),
         questHomeHero: e,
     };

@@ -25,7 +25,7 @@ async function E(e) {
         }
     }
 }
-function A(e, t) {
+function f(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
         r = _((t) => (null == e ? void 0 : t.palette[e])),
         s = (0, o.bG)([d.Ay], () => (n && d.Ay.desaturateUserColors ? d.Ay.saturation : 1));
@@ -50,7 +50,7 @@ n.d(
     {
         Ay: function (e, t) {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
-                [i] = A(e, t, n);
+                [i] = f(e, t, n);
             return i;
         },
         D1: function (e) {
@@ -59,6 +59,6 @@ n.d(
         l0: async function (e) {
             null == _.getState().palette[e] && (await E(e));
         },
-        rh: A,
+        rh: f,
     },
 );

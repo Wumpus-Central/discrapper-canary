@@ -10,8 +10,8 @@ var i = n(855986),
     u = n(77729),
     _ = n(626584),
     E = n(384077),
-    A = n(869146),
-    f = n(253400),
+    f = n(869146),
+    A = n(253400),
     h = n(181435),
     I = n(48345),
     p = n(661886),
@@ -80,8 +80,8 @@ class b {
         C.info("Loading Out of Process Overlay Module");
         try {
             var e;
-            await f.Ay.ensureModule("discord_desktop_overlay");
-            let t = f.Ay.requireModule("discord_desktop_overlay");
+            await A.Ay.ensureModule("discord_desktop_overlay");
+            let t = A.Ay.requireModule("discord_desktop_overlay");
             (t.init(),
                 t.setHostWindowCallbacks(
                     (e) => this.createOutOfProcessOverlayHostWindow(e),
@@ -231,7 +231,7 @@ class b {
             t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 3;
         return await this.getWithRetry(
             () => {
-                let e = A.A.getWindow(S.f);
+                let e = f.A.getWindow(S.f);
                 if (null == e) throw Error("Overlay popout window not found");
                 return Promise.resolve(e);
             },
@@ -273,7 +273,7 @@ class b {
         this.module?.setInteractionEnabled?.(e);
     }
     setLimitedInteraction(e) {
-        (this.module?.setLimitedInteraction?.(e), f.Ay.setFocusable(S.f, !e));
+        (this.module?.setLimitedInteraction?.(e), A.Ay.setFocusable(S.f, !e));
     }
     setCaptureZoneCallback(e) {
         this.module?.setCaptureZoneCallback?.(e);

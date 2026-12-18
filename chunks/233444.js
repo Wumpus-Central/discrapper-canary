@@ -25,7 +25,7 @@ var i,
         (r.NOT_BLOCKED = "not_blocked"),
         r),
     E = (((a = {}).MODAL = "MODAL"), a),
-    A =
+    f =
         (((s = {}).RULE_NAME = "rule_name"),
         (s.CHANNEL_ID = "channel_id"),
         (s.DECISION_ID = "decision_id"),
@@ -46,7 +46,7 @@ var i,
         (s.DECISION_OUTCOME = "decision_outcome"),
         (s.GUILD_ROOM_NOTE_OUTCOME = "guild_room_note_outcome"),
         s),
-    f = n(385244),
+    A = n(385244),
     h =
         (((l = {}).MESSAGE_SEND = "message_send"),
         (l.GUILD_JOIN = "guild_join"),
@@ -99,27 +99,27 @@ function P(e, t) {
         a = arguments.length > 4 ? arguments[4] : void 0,
         s = null != t ? (0, g.m1)(t, C.default, N.A) : L.intl.string(L.t.J90oLW),
         l = (function (e) {
-            let t = v(e, A.BLOCK_PROFILE_UPDATE_TYPE);
+            let t = v(e, f.BLOCK_PROFILE_UPDATE_TYPE);
             if (null != t) return t;
         })(e),
         o = (function (e) {
-            let t = v(e, A.QUARANTINE_USER_ACTION);
+            let t = v(e, f.QUARANTINE_USER_ACTION);
             if (null != t) return t;
         })(e),
         d = (function (e) {
-            let t = v(e, A.QUARANTINE_EVENT);
+            let t = v(e, f.QUARANTINE_EVENT);
             if (null != t) return t;
         })(e),
         c = (function (e) {
-            let t = v(e, A.QUARANTINE_USER);
+            let t = v(e, f.QUARANTINE_USER);
             if (null != t) return t;
         })(e),
-        f = (function (e) {
-            let t = v(e, A.DECISION_OUTCOME);
+        A = (function (e) {
+            let t = v(e, f.DECISION_OUTCOME);
             if (null != t) return t;
         })(e),
-        p = v(e, A.INTERACTION_CALLBACK_TYPE),
-        m = v(e, A.APPLICATION_NAME);
+        p = v(e, f.INTERACTION_CALLBACK_TYPE),
+        m = v(e, f.APPLICATION_NAME);
     if (null != c) {
         let e = (function (e, t, n) {
             switch (t) {
@@ -156,14 +156,14 @@ function P(e, t) {
     let T = S.A.can(y.xBc.VIEW_CHANNEL, t);
     n = null == t ? (e) => e : T ? i : y.FXj;
     let O = (function (e, t, n) {
-        let i = v(e, A.VOICE_CHANNEL_STATUS_OUTCOME);
+        let i = v(e, f.VOICE_CHANNEL_STATUS_OUTCOME);
         if (null == i) return null;
         let r = "blocked" === i ? L.t.cLQrqz : L.t.bma6cs;
         return L.intl.format(r, { channelName: t, channelHook: n });
     })(e, s, i);
     if (null != O) return O;
     let R = (function (e, t, n) {
-        let i = v(e, A.GUILD_ROOM_NOTE_OUTCOME);
+        let i = v(e, f.GUILD_ROOM_NOTE_OUTCOME);
         if (null == i) return null;
         let r = "blocked" === i ? L.t["9x7Jdd"] : L.t["srla2+"];
         return L.intl.format(r, { channelName: t, channelHook: n });
@@ -172,14 +172,14 @@ function P(e, t) {
         ? R
         : null != m
           ? p === E.MODAL && null != a
-              ? f !== _.BLOCKED
+              ? A !== _.BLOCKED
                   ? L.intl.format(L.t["4xL9Sk"], {
                         applicationName: m,
                         interactionUserHook: a,
                         integrationOwnerHook: r,
                     })
                   : L.intl.format(L.t.S3lNIT, { applicationName: m, interactionUserHook: a, integrationOwnerHook: r })
-              : f !== _.BLOCKED
+              : A !== _.BLOCKED
                 ? L.intl.format(L.t.AXQufN, {
                       applicationName: m,
                       channelName: s,
@@ -192,7 +192,7 @@ function P(e, t) {
                       channelHook: n,
                       integrationOwnerHook: r,
                   })
-          : f !== _.BLOCKED
+          : A !== _.BLOCKED
             ? L.intl.format(L.t.IZg0VQ, { channelName: s, channelHook: n })
             : L.intl.format(L.t.lOIOSK, { channelName: s, channelHook: n });
 }
@@ -211,14 +211,14 @@ function M(e) {
     }
 }
 function U(e) {
-    let t = v(e, f.E.NOTIFICATION_TYPE),
-        n = v(e, f.E.JOIN_ATTEMPTS),
-        i = v(e, f.E.RAID_DATETIME),
-        r = v(e, f.E.DMS_SENT),
-        a = v(e, f.E.RAID_TYPE),
-        s = v(e, f.E.RESOLVED_REASON),
-        l = v(e, f.E.DECISION_ID),
-        o = v(e, f.E.SUSPICIOUS_MENTION_ACTIVITY_UNTIL);
+    let t = v(e, A.E.NOTIFICATION_TYPE),
+        n = v(e, A.E.JOIN_ATTEMPTS),
+        i = v(e, A.E.RAID_DATETIME),
+        r = v(e, A.E.DMS_SENT),
+        a = v(e, A.E.RAID_TYPE),
+        s = v(e, A.E.RESOLVED_REASON),
+        l = v(e, A.E.DECISION_ID),
+        o = v(e, A.E.SUSPICIOUS_MENTION_ACTIVITY_UNTIL);
     return {
         notificationType: (null == t ? null : t) ?? void 0,
         joinAttempts: null != n ? parseInt(n) : void 0,
@@ -231,26 +231,26 @@ function U(e) {
     };
 }
 function w(e) {
-    let t = v(e, A.CHANNEL_ID),
-        n = v(e, A.ALERT_ACTIONS_EXECUTION),
+    let t = v(e, f.CHANNEL_ID),
+        n = v(e, f.ALERT_ACTIONS_EXECUTION),
         i = (0, O.v)(n);
     return {
         content: (function (e) {
             let [t] = e.embeds ?? [];
             return t?.rawDescription ?? "";
         })(e),
-        ruleName: v(e, A.RULE_NAME),
-        decisionId: v(e, A.DECISION_ID),
-        keyword: v(e, A.KEYWORD),
-        keywordMatchedContent: v(e, A.KEYWORD_MATCHED_CONTENT),
-        flaggedMessageId: v(e, A.FLAGGED_MESSAGE_ID),
-        timeoutDuration: v(e, A.TIMEOUT_DURATION),
-        quarantineType: v(e, A.QUARANTINE_USER),
-        quarantineAction: v(e, A.QUARANTINE_USER_ACTION),
-        decisionReason: v(e, A.DECISION_REASON),
-        applicationName: v(e, A.APPLICATION_NAME),
-        interactionUserId: v(e, A.INTERACTION_USER_ID),
-        interactionCallbackType: v(e, A.INTERACTION_CALLBACK_TYPE),
+        ruleName: v(e, f.RULE_NAME),
+        decisionId: v(e, f.DECISION_ID),
+        keyword: v(e, f.KEYWORD),
+        keywordMatchedContent: v(e, f.KEYWORD_MATCHED_CONTENT),
+        flaggedMessageId: v(e, f.FLAGGED_MESSAGE_ID),
+        timeoutDuration: v(e, f.TIMEOUT_DURATION),
+        quarantineType: v(e, f.QUARANTINE_USER),
+        quarantineAction: v(e, f.QUARANTINE_USER_ACTION),
+        decisionReason: v(e, f.DECISION_REASON),
+        applicationName: v(e, f.APPLICATION_NAME),
+        interactionUserId: v(e, f.INTERACTION_USER_ID),
+        interactionCallbackType: v(e, f.INTERACTION_CALLBACK_TYPE),
         embedChannel: T.A.getChannel(t),
         embedChannelId: t,
         alertActionsExecution: i ?? void 0,
@@ -280,5 +280,5 @@ function k(e) {
     }
 }
 function F(e) {
-    return v(e, f.E.ACTION_BY_USER_ID);
+    return v(e, A.E.ACTION_BY_USER_ID);
 }

@@ -10,8 +10,8 @@ var i = n(956759),
     u = n(644235),
     _ = n(284016),
     E = n(964404),
-    A = n(617617),
-    f = n(652215),
+    f = n(617617),
+    A = n(652215),
     h = n(185928),
     I = n(646514),
     p = n(353835),
@@ -26,13 +26,13 @@ function g(e) {
 var T = n(594061),
     S = n(355097);
 let N = 0,
-    C = new Set(Object.values(f.NJ8)),
+    C = new Set(Object.values(A.NJ8)),
     O = h.qj;
 function R(e) {
     return "string" == typeof e && C.has(e);
 }
 function y(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : f.NJ8.DARK;
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : A.NJ8.DARK;
     return R(e) ? e : t;
 }
 function L(e) {
@@ -53,13 +53,13 @@ function w() {
             ? y(
                   (function (e, t) {
                       let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-                      if (__OVERLAY__) return f.NJ8.DARK;
+                      if (__OVERLAY__) return A.NJ8.DARK;
                       let i = h.dP;
                       if (c.Ay.syncForcedColors && "active" === c.Ay.systemForcedColors && e !== h.Fc.NO_PREFERENCE)
                           return t[e];
                       let r = _.A.getAppearanceSettings(),
                           a = r?.theme,
-                          s = A.A.settings.appearance,
+                          s = f.A.settings.appearance,
                           l =
                               null != r
                                   ? r.clientThemeSettings?.customUserThemeSettings
@@ -81,7 +81,7 @@ class G extends a.Ay.PersistedStore {
     static persistKey = "ThemeStore";
     static migrations = [
         (e) => {
-            let t = "amoled" === e.theme ? f.NJ8.ONYX : e.theme;
+            let t = "amoled" === e.theme ? A.NJ8.ONYX : e.theme;
             return { ...e, theme: t };
         },
         (e) => e,
@@ -99,7 +99,7 @@ class G extends a.Ay.PersistedStore {
             null != e.syncedClientThemes && (M = e.syncedClientThemes),
             null != e.syncedThemesEnabled && (U = e.syncedThemesEnabled),
             (0, s.M)(v) && (b = { ...b, [h.Fc.DARK]: v })),
-            this.waitFor(E.Ay, _.A, A.A));
+            this.waitFor(E.Ay, _.A, f.A));
     }
     getState() {
         return { theme: this.theme, preferences: b, syncedClientThemes: M, syncedThemesEnabled: U, status: N };
@@ -124,9 +124,9 @@ let x = new G(l.h, {
     CACHE_LOADED: w,
     CONNECTION_OPEN: function () {
         return (
-            0 === N && ((b = { ...b, [h.Fc.DARK]: f.NJ8.DARK }), (N = 1)),
+            0 === N && ((b = { ...b, [h.Fc.DARK]: A.NJ8.DARK }), (N = 1)),
             E.Ay.darkSidebar &&
-                (A.A.settings.appearance?.darkSidebar ||
+                (f.A.settings.appearance?.darkSidebar ||
                     T.wc.updateAsync(
                         "appearance",
                         (e) => {
@@ -140,7 +140,7 @@ let x = new G(l.h, {
     },
     LOGOUT: function (e) {
         return (
-            (P = null), (M = {}), (U = !1), !e.isSwitchingAccount && v !== f.NJ8.DARK && (g((v = f.NJ8.DARK)), w())
+            (P = null), (M = {}), (U = !1), !e.isSwitchingAccount && v !== A.NJ8.DARK && (g((v = A.NJ8.DARK)), w())
         );
     },
     OVERLAY_INITIALIZE: w,

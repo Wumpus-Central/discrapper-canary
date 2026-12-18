@@ -15,20 +15,20 @@ var c = n(577517);
 let u = new a.Vy("ParentalConsentWarning"),
     _ = new i.A(5 * l.A.Millis.SECOND, 5 * l.A.Millis.MINUTE, !0),
     E = null,
-    A = null,
-    f = 0;
+    f = null,
+    A = 0;
 function h() {
-    null != A && (clearTimeout(A), (A = null));
+    null != f && (clearTimeout(f), (f = null));
 }
 function I() {
     if (!d.getConfig({ location: "parental_consent_warning_manager" }).enabled) return Promise.resolve();
     if (null != E) return E;
-    let e = f;
+    let e = A;
     return (E = (async () => {
         try {
             var t;
             let n = await r.Bo.get({ url: "/users/@me/parental-consent/warning", rejectWithError: !0 });
-            if (e !== f) return;
+            if (e !== A) return;
             let i =
                 ((t = n.body),
                 {
@@ -38,26 +38,26 @@ function I() {
                 });
             (_.succeed(), h(), s.h.dispatch({ type: "PARENTAL_CONSENT_WARNING_FETCH_SUCCESS", warning: i }));
         } catch (t) {
-            if (e !== f) return;
+            if (e !== A) return;
             (u.error("Failed to fetch parental-consent warning", t),
                 o.A.captureException(t, { tags: { source: "parental_consent_warning", step: "fetch_warning" } }),
-                null == A &&
-                    (A = setTimeout(() => {
-                        ((A = null), p());
+                null == f &&
+                    (f = setTimeout(() => {
+                        ((f = null), p());
                     }, _.fail())));
         } finally {
-            e === f && (E = null);
+            e === A && (E = null);
         }
     })());
 }
 async function p() {
-    null == E && null == A && c.A.shouldFetchToday() && (await I());
+    null == E && null == f && c.A.shouldFetchToday() && (await I());
 }
 async function m() {
-    (h(), null != E && (f++, (E = null)), await I());
+    (h(), null != E && (A++, (E = null)), await I());
 }
 function g() {
-    (f++, h(), (E = null), _.succeed());
+    (A++, h(), (E = null), _.succeed());
 }
 function T() {
     s.h.dispatch({ type: "PARENTAL_CONSENT_WARNING_CLEARED" });

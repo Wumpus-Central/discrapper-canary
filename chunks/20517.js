@@ -10,8 +10,8 @@ var o = n(146587),
     u = n(564382),
     _ = n(912510);
 let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
-    A = s.BVt.CHANNEL(r.pv.guildId()),
-    f = s.BVt.CHANNEL(r.pv.guildId(), ":page"),
+    f = s.BVt.CHANNEL(r.pv.guildId()),
+    A = s.BVt.CHANNEL(r.pv.guildId(), ":page"),
     h = [
         { page: "friends", path: s.BVt.FRIENDS, exact: !0 },
         { page: "collectibles_shop", path: s.BVt.COLLECTIBLES_SHOP },
@@ -55,7 +55,7 @@ let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
     };
 function p(e) {
     let { pathname: t = "" } = (0, i.Rr)(e),
-        n = (0, a.B)(t, { path: f });
+        n = (0, a.B)(t, { path: A });
     if (null != n && (0, l.jq)(n.params.page)) return { page: n.params.page, guildId: n.params.guildId };
     let r = h.find((e) => {
         let { path: n, exact: i } = e;
@@ -68,7 +68,7 @@ function m(e) {
     if (t === s.BVt.APP || t.startsWith(`${s.BVt.APP}/`)) return null;
     let r = `${t}${n}${i}`,
         { page: l } = p(r);
-    return "other" === l && null != (0, a.B)(t, { path: A })
+    return "other" === l && null != (0, a.B)(t, { path: f })
         ? null
         : { kind: "route", routePath: r, routeLabel: I[l]?.() ?? o.intl.string(o.t["/7xJCF"]) };
 }

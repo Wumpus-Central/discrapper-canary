@@ -44,13 +44,13 @@ class _ extends r.A {
             d = `${location.protocol}${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/channels/${o}/${e}/roll-dice/${t}d${n}`,
             _ = u.intl.formatToPlainString(u.t.uV5JaG, { count: t, sides: n }),
             E = `[\`${_}\`](${d})`,
-            A = r.reduce((e, t) => e + t, 0),
-            f = u.intl.formatToMarkdownString(u.t.tmSbYW, { total: A, count: t, sides: n }),
+            f = r.reduce((e, t) => e + t, 0),
+            A = u.intl.formatToMarkdownString(u.t.tmSbYW, { total: f, count: t, sides: n }),
             h = `-# ${r.map((e) => `:game_die: ${e.toString()}`).join(" ")}`,
             I =
                 1 === t
-                    ? `### ${f} ${E}`
-                    : `### ${f} ${E}
+                    ? `### ${A} ${E}`
+                    : `### ${A} ${E}
 ${h}`;
         i.A.sendMessage(e, a.Ay.parse(l, I), !0, { location: c.Hx.CHAT_INPUT });
     }

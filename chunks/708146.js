@@ -40,8 +40,8 @@ let c = new s.A("ClientBillingError"),
             "payment_intent_authentication_failure",
         ]),
     },
-    A = new Set([r.Ay.Fields.CARD_NUMBER, r.Ay.Fields.CARD_CVC, r.Ay.Fields.CARD_EXPIRATION_DATE]),
-    f = ["google_pay.", "apple_pay."],
+    f = new Set([r.Ay.Fields.CARD_NUMBER, r.Ay.Fields.CARD_CVC, r.Ay.Fields.CARD_EXPIRATION_DATE]),
+    A = ["google_pay.", "apple_pay."],
     h = new Set(["BraintreeError", "AdyenCheckoutError"]),
     I = /Failed to fetch|NetworkError|Load failed|Failed to load Stripe\.js/,
     p = new Set([
@@ -126,7 +126,7 @@ class O extends Error {
             return { shape: "billing_error", error: new r.Ay(e) };
         if ("string" == typeof e) return { shape: "string", error: e };
         let t = m(e, "code");
-        return null != t && f.some((e) => t.startsWith(e))
+        return null != t && A.some((e) => t.startsWith(e))
             ? { shape: "stripe_wallet_exception", error: e }
             : null != t && g(e) && h.has(e.name)
               ? { shape: "gateway_sdk_error", error: e }
@@ -201,7 +201,7 @@ class O extends Error {
             case "billing_error": {
                 let { error: t } = e;
                 if (t.code === r.Ay.ErrorCodes.INVALID_PAYMENT_SOURCE) return !1;
-                if (O.getBillingErrorFieldNames(t).some((e) => !A.has(e))) return !0;
+                if (O.getBillingErrorFieldNames(t).some((e) => !f.has(e))) return !0;
                 return !(0, l.gr)(t);
             }
             case "stripe_error": {
