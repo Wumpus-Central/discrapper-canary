@@ -1,4 +1,4 @@
-(t.r(l), t.d(l, { SocialLayerStorefrontInnerWrapper: () => eN, default: () => ev }));
+(t.r(l), t.d(l, { SocialLayerStorefrontInnerWrapper: () => eE, default: () => ej }));
 var a = t(477900),
     n = t(582128),
     s = t(503698),
@@ -189,13 +189,7 @@ function eh(e, l, t, a) {
     }
 }
 var ex = t(167551);
-let e_ = {
-    CollectiblesProductCard: function (e) {
-        let { skuId: l } = e;
-        return (0, a.jsx)(ei.Ay, { skuId: l });
-    },
-};
-function eS(e) {
+function e_(e) {
     let { applicationId: l, pageIndex: t, fallback: s, template: i } = e,
         r = (0, o.bG)([ee.default], () => ee.default.locale),
         d = n.useMemo(() => ({ application_id: l, page_index: t, locale: r }), [l, t, r]),
@@ -207,12 +201,11 @@ function eS(e) {
               tenantId: i.tenantId,
               templateId: i.templateId,
               requestParams: d,
-              overrides: e_,
               onError: p,
               onEmptyLayout: p,
           });
 }
-function eA(e) {
+function eS(e) {
     let l,
         t,
         { applicationId: s, page: r, scrollerClassName: d, promotionBannerClassName: u } = e,
@@ -335,7 +328,7 @@ function eA(e) {
                     className: ex.kL,
                     children:
                         null != h
-                            ? (0, a.jsx)(eS, {
+                            ? (0, a.jsx)(e_, {
                                   applicationId: s,
                                   pageIndex: b.pageIndex ?? 0,
                                   fallback: C,
@@ -347,9 +340,9 @@ function eA(e) {
         }),
     });
 }
-var eb = t(537067);
-let ek = 10 * j.A.Millis.SECOND;
-function ej(e) {
+var eA = t(537067);
+let eb = 10 * j.A.Millis.SECOND;
+function ek(e) {
     let {
             className: l,
             scrollerClassName: t,
@@ -397,7 +390,7 @@ function ej(e) {
             className: l,
             children: [
                 c?.(o, i),
-                (0, a.jsx)(eA, {
+                (0, a.jsx)(eS, {
                     applicationId: i.applicationId,
                     page: i.pages[o],
                     scrollerClassName: t,
@@ -407,7 +400,7 @@ function ej(e) {
         })
     );
 }
-function ev(e) {
+function ej(e) {
     let { match: l } = e,
         { guildId: t, gameShopPageIndex: s, gameShopSkuId: i } = l.params,
         r = (0, o.bG)([S.default], () => S.default.getSessionId(), []),
@@ -418,7 +411,7 @@ function ev(e) {
         n.useEffect(() => {
             null == t || null == r || (null == b.A.getGuild(t) && (0, v.Z2)(t, {}, { shouldNavigate: !1 }));
         }, [t, r]),
-        (0, a.jsx)(eN, {
+        (0, a.jsx)(eE, {
             applicationId: u,
             guildId: t,
             skuId: i,
@@ -429,14 +422,14 @@ function ev(e) {
         })
     );
 }
-function eE(e) {
+function ev(e) {
     let { className: l } = e,
         [t, s] = n.useState(!1);
-    return ((0, f.A)(() => s(!0), ek), t)
+    return ((0, f.A)(() => s(!0), eb), t)
         ? (0, a.jsx)("div", { className: l, children: (0, a.jsx)(K, {}) })
-        : (0, a.jsx)("div", { className: i()(eb.u1, l), children: (0, a.jsx)(u.y, {}) });
+        : (0, a.jsx)("div", { className: i()(eA.u1, l), children: (0, a.jsx)(u.y, {}) });
 }
-function eN(e) {
+function eE(e) {
     var l;
     let t,
         s,
@@ -448,14 +441,14 @@ function eN(e) {
             pageIndex: E = 0,
             analyticsLocation: w = I.A.SOCIAL_LAYER_STOREFRONT,
             analyticsPlacement: $,
-            className: W = eb.gI,
+            className: W = eA.gI,
             scrollerClassName: Y,
             promotionBannerClassName: V,
             renderHeader: K,
             getSocialLayerStorefrontLink: Z,
         } = e,
         q = (0, d.k)(),
-        J = i()(eb.kL, W),
+        J = i()(eA.kL, W),
         { analyticsLocations: Q } = (0, m.Ay)(w),
         { storefront: X, storefrontState: z, isTestMode: ee } = (0, D.A)({ applicationId: b, guildId: j }),
         el = (0, o.bG)([k.A], () => k.A.get(v), [v]);
@@ -520,7 +513,7 @@ function eN(e) {
     return null == b || null == X
         ? null != z && "loading" !== z
             ? (0, a.jsxs)("div", {
-                  className: i()(eb.p$, J),
+                  className: i()(eA.p$, J),
                   children: [
                       (0, a.jsx)(c.D, {
                           variant: "heading-lg/semibold",
@@ -535,8 +528,8 @@ function eN(e) {
                   ],
               })
             : ee
-              ? (0, a.jsx)(eE, { className: J }, b)
-              : (0, a.jsx)("div", { className: i()(eb.u1, J), children: (0, a.jsx)(u.y, {}) })
+              ? (0, a.jsx)(ev, { className: J }, b)
+              : (0, a.jsx)("div", { className: i()(eA.u1, J), children: (0, a.jsx)(u.y, {}) })
         : (0, a.jsx)(m.f5, {
               value: Q,
               children: (0, a.jsx)(L.J, {
@@ -544,7 +537,7 @@ function eN(e) {
                   viewProductDetails: eu,
                   children: (0, a.jsx)(y.E9, {
                       newValue: eo,
-                      children: (0, a.jsx)(ej, {
+                      children: (0, a.jsx)(ek, {
                           className: J,
                           scrollerClassName: Y,
                           promotionBannerClassName: V,
