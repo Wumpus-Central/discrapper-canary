@@ -5359,22 +5359,6 @@
     }
   },
   {
-    "name": "2026-11-mana-global-banner",
-    "kind": "user",
-    "defaultConfig": {
-      "enabled": false
-    },
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
-      "1": {
-        "enabled": true
-      }
-    }
-  },
-  {
     "kind": "user",
     "name": "2026-11-media-picture-in-picture",
     "defaultConfig": {
@@ -6461,6 +6445,28 @@
       },
       "1": {
         "enabled": true
+      }
+    }
+  },
+  {
+    "name": "2026-12-mana-global-banner-promotion",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false,
+      "primaryActionVariant": "expressive"
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true,
+        "primaryActionVariant": "overlay-primary"
+      },
+      "2": {
+        "enabled": true,
+        "primaryActionVariant": "expressive"
       }
     }
   },

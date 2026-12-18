@@ -1,20 +1,20 @@
 var r = t(477900),
     a = t(582128),
     s = t(503698),
-    l = t.n(s),
-    i = t(812743),
+    i = t.n(s),
+    l = t(812743),
     o = t(148839),
     c = t(84571),
     u = t(765178),
     d = t(28863),
     m = t(43990),
-    f = t(815021),
-    v = t(311409),
-    h = t(140735),
-    p = t(695366),
+    v = t(815021),
+    f = t(311409),
+    p = t(140735),
+    h = t(695366),
     x = t(738188),
-    N = t(885574),
-    y = t(983851),
+    y = t(885574),
+    N = t(983851),
     j = t(428689),
     g = t(451394),
     E = t(116711),
@@ -27,7 +27,7 @@ function _(e) {
             variant: n,
             type: t,
             title: s,
-            message: i,
+            message: l,
             link: d,
             primaryAction: b,
             secondaryAction: _,
@@ -82,15 +82,15 @@ function _(e) {
                       let n = { size: "sm", color: "currentColor", "aria-hidden": !0 };
                       switch (e.type) {
                           case "critical":
-                              return (0, r.jsx)(p.CircleErrorIcon, { ...n });
+                              return (0, r.jsx)(h.CircleErrorIcon, { ...n });
                           case "warning":
                               return (0, r.jsx)(x.WarningIcon, { ...n });
                           case "info":
-                              return (0, r.jsx)(N.CircleInformationIcon, { ...n });
+                              return (0, r.jsx)(y.CircleInformationIcon, { ...n });
                           case "connected":
                               switch (e.leadingAccessory) {
                                   case "voice":
-                                      return (0, r.jsx)(y.VoiceNormalIcon, { ...n });
+                                      return (0, r.jsx)(N.VoiceNormalIcon, { ...n });
                                   case "video":
                                       return (0, r.jsx)(j.VideoIcon, { ...n });
                                   case "stage":
@@ -99,7 +99,7 @@ function _(e) {
                       }
                   })(e)
                 : null,
-        Y = (function (e) {
+        V = (function (e) {
             if ("promotion" === e.variant) return e.leadingAccessory;
             switch (e.type) {
                 case "info":
@@ -110,10 +110,10 @@ function _(e) {
                     return null;
             }
         })(e),
-        J = "promotion" === e.variant ? e.countdown : null,
-        V = [(0, c.O)(s), (0, c.O)(i)].filter(Boolean).join(", "),
+        Y = "promotion" === e.variant ? e.countdown : null,
+        J = [(0, c.O)(s), (0, c.O)(l)].filter(Boolean).join(", "),
         q = (0, o.A)(() => {
-            let e = [W, V].filter(Boolean).join(", ");
+            let e = [W, J].filter(Boolean).join(", ");
             "" !== e && u.O.announce(e, K);
         });
     return (
@@ -121,7 +121,7 @@ function _(e) {
             q();
         }, [K, q]),
         (0, r.jsx)("div", {
-            className: l()(A.motion, k && A.exiting),
+            className: i()(A.motion, k && A.exiting),
             onTransitionRun: function (e) {
                 P(e) && (G.current = !0);
             },
@@ -137,7 +137,7 @@ function _(e) {
                     "data-mana-component": "global-banner",
                     "data-global-banner-variant": n,
                     "data-global-banner-type": t,
-                    className: l()(L, A.globalBanner, $ ? A.status : A.promotion, A[t]),
+                    className: i()(L, A.globalBanner, $ ? A.status : A.promotion, A[t]),
                     children: [
                         (0, r.jsxs)(I.E, {
                             variant: C,
@@ -147,21 +147,21 @@ function _(e) {
                                 (0, r.jsxs)("div", {
                                     className: A.copy,
                                     children: [
-                                        null == J
+                                        null == Y
                                             ? null
                                             : (0, r.jsx)("span", {
                                                   className: A.countdown,
-                                                  children: (0, r.jsx)(v.G, {
-                                                      ...J,
+                                                  children: (0, r.jsx)(f.G, {
+                                                      ...Y,
                                                       size: "md",
                                                       variant: "overlay-secondary",
                                                   }),
                                               }),
-                                        null != Y
+                                        null != V
                                             ? (0, r.jsx)("span", {
                                                   "aria-hidden": !0,
-                                                  className: l()(A.iconContainer, A.leadingAccessory),
-                                                  children: Y,
+                                                  className: i()(A.iconContainer, A.leadingAccessory),
+                                                  children: V,
                                               })
                                             : null != U
                                               ? (0, r.jsx)("span", { className: A.iconContainer, children: U })
@@ -171,7 +171,7 @@ function _(e) {
                                             color: "none",
                                             className: A.message,
                                             children: [
-                                                null == W ? null : (0, r.jsxs)(h.A, { id: D, children: [W, ": "] }),
+                                                null == W ? null : (0, r.jsxs)(p.A, { id: D, children: [W, ": "] }),
                                                 (0, r.jsxs)("span", {
                                                     id: F,
                                                     className: A.selectableContent,
@@ -185,7 +185,7 @@ function _(e) {
                                                                   className: A.title,
                                                                   children: s,
                                                               }),
-                                                        i,
+                                                        l,
                                                     ],
                                                 }),
                                                 null == d ? null : (0, r.jsx)(w, { ...d }),
@@ -198,7 +198,7 @@ function _(e) {
                                     : (0, r.jsxs)("div", {
                                           className: A.actions,
                                           children: [
-                                              $
+                                              "status" === e.variant || "overlay-primary" === e.primaryActionVariant
                                                   ? (0, r.jsx)(m.$, { ...b, size: "sm", variant: "overlay-primary" })
                                                   : (0, r.jsx)(m.$, {
                                                         ...b,
@@ -219,7 +219,7 @@ function _(e) {
                                   variant: C,
                                   color: "none",
                                   className: A.dismiss,
-                                  children: (0, r.jsx)(f.J, {
+                                  children: (0, r.jsx)(v.J, {
                                       variant: "color-mix",
                                       "aria-label": O.DISMISS_BUTTON_LABEL,
                                       "aria-describedby": null == W ? F : `${D} ${F}`,
@@ -244,7 +244,7 @@ t.d(
         q: function (e) {
             let n = "promotion" === e.variant && "nitro" === e.type;
             return (0, r.jsx)(b.N, {
-                theme: n ? void 0 : i.NJ.DARK,
+                theme: n ? void 0 : l.NJ.DARK,
                 children: (t) => (0, r.jsx)(_, { ...e, themeClassName: n ? void 0 : t }),
             });
         },

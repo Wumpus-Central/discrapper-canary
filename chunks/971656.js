@@ -18,5 +18,4 @@ Q.exports = {
     yw: "quarantineLearnMoreLink_2zQQDh",
     fU: "errorCodeNoticeText_2zQQDh",
     wz: "errorCodeNoticeClickable_2zQQDh",
-    JE: "bannerRow_2zQQDh",
 };
