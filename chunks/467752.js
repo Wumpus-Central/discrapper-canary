@@ -190,7 +190,7 @@ function eh(e, l, t, a) {
 }
 var ex = t(167551);
 let e_ = {
-    ShopProductCard: function (e) {
+    CollectiblesProductCard: function (e) {
         let { skuId: l } = e;
         return (0, a.jsx)(ei.Ay, { skuId: l });
     },

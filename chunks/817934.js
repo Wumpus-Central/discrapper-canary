@@ -155,10 +155,10 @@ let n = {
                     {
                         block: "InteractiveHScroll",
                         children: [
-                            { block: "ShopProductCard", skuId: "1458472704079434020" },
-                            { block: "ShopProductCard", skuId: "1458472704167379109" },
-                            { block: "ShopProductCard", skuId: "1458472704192811088" },
-                            { block: "ShopProductCard", skuId: "1458472704222171347" },
+                            { block: "CollectiblesProductCard", skuId: "1458472704079434020" },
+                            { block: "CollectiblesProductCard", skuId: "1458472704167379109" },
+                            { block: "CollectiblesProductCard", skuId: "1458472704192811088" },
+                            { block: "CollectiblesProductCard", skuId: "1458472704222171347" },
                         ],
                     },
                 ],
@@ -175,7 +175,7 @@ r.d(
             children: [
                 {
                     block: "SkuList",
-                    skuBlock: "ShopProductCard",
+                    skuBlock: "CollectiblesProductCard",
                     skuIds: [
                         "1458472704079434020",
                         "1458472704167379109",
