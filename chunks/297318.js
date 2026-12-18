@@ -1,37 +1,37 @@
-n.d(t, { A: () => g });
+n.d(t, { A: () => f });
 var i = n(477900),
     l = n(582128),
-    a = n(103271),
-    r = n(829617),
+    r = n(103271),
+    a = n(829617),
     o = n(436046),
     s = n(712620),
     d = n(30838),
     c = n(68446),
     u = n(146587),
     m = n(635088);
-function g() {
-    let e = (0, o.A)("useThirdPartyPartnerPerkCards");
+function f(e) {
+    let t = (0, o.A)("useThirdPartyPartnerPerkCards", e);
     return (0, l.useMemo)(() => {
-        if (e === r.b.NONE) return null;
-        let t = {
+        if (t === a.b.NONE) return null;
+        let e = {
             id: s.nj,
             title: u.intl.string(c.default.ugfqKp),
             caption: (0, i.jsx)("img", { src: m.A, alt: "Call of Duty: MW4" }),
             backgroundAssetUrl:
                 "https://cdn.discordapp.com/assets/content/b9b6d13755093a92031a3d24faea0c821340391971f9f5a82347d2507df39961.png",
         };
-        return e === r.b.ALMOST_HERE
+        return t === a.b.ALMOST_HERE
             ? {
-                  ...t,
+                  ...e,
                   description: u.intl.formatToPlainString(c.default["Y/4agX"], { date: s.kX }),
                   pillText: u.intl.string(c.default.UvhjEc),
               }
             : {
-                  ...t,
+                  ...e,
                   description: u.intl.formatToPlainString(c.default.D3CWUF, { date: s.kX }),
                   pillText: u.intl.string(d.default.OejyCi),
-                  phase: a.L.TEASER,
+                  phase: r.L.TEASER,
                   teaserEndsAt: s.kX,
               };
-    }, [e]);
+    }, [t]);
 }

@@ -73,24 +73,27 @@ function G(e, t) {
         i = new Date();
     return t(L.get(e) ?? [], i, (e) => null != n && e.isIncludedInRollout(n.id, i));
 }
-let x = [],
-    k = !1;
-function F() {
+let x = null,
+    k = null,
+    F = [],
+    B = !1,
+    V = !1;
+function H() {
     let e = null;
     for (let t of Object.values(R[h.pt.THIRD_PARTY_OUTBOUND])) (null == e || t.startDate > e) && (e = t.startDate);
     return e?.toISOString() ?? null;
 }
-function B() {
+function j() {
     y = d.A.settings.userContent?.lastDismissedOutboundPromotionStartDate?.value ?? null;
 }
-class V extends s.Ay.PersistedStore {
+class W extends s.Ay.PersistedStore {
     static displayName = "PromotionsStore";
     static persistKey = "PromotionsPersistedStore";
     initialize(e) {
         (null != e && (g = e),
             this.waitFor(d.A, u.default, o.default, E.A),
             this.syncWith([u.default, o.default, E.A], M),
-            this.syncWith([d.A], B));
+            this.syncWith([d.A], j));
     }
     get outboundPromotions() {
         return Object.values(R[h.pt.THIRD_PARTY_OUTBOUND]);
@@ -195,14 +198,23 @@ class V extends s.Ay.PersistedStore {
     hasActiveBogoRewardPromotion() {
         return null !== this.getActiveBogoRewardPromotion();
     }
-    get claimedOutboundPromotionCodes() {
+    get lastSuccessfulRecurringOutboundPromotions() {
         return x;
     }
-    get claimedOutboundPromotionCodesLoaded() {
+    get lastSuccessfulClaimedOutboundPromotionCodes() {
         return k;
     }
+    get claimedOutboundPromotionCodes() {
+        return F;
+    }
+    get claimedOutboundPromotionCodesFetchFailed() {
+        return V;
+    }
+    get claimedOutboundPromotionCodesLoaded() {
+        return B;
+    }
 }
-let H = new V(l.h, {
+let Y = new W(l.h, {
     CAMPAIGN_OVERRIDE_SET: function (e) {
         return u.default.getCurrentUser()?.isStaff() === !0 && ((b = null == e.promotionId ? null : e), P(), !0);
     },
@@ -223,6 +235,7 @@ let H = new V(l.h, {
                         }
                     }));
             }),
+            (x = R[h.pt.THIRD_PARTY_OUTBOUND_RECURRING]),
             (C = Date.now()),
             (S = !1),
             (N = !1),
@@ -237,38 +250,48 @@ let H = new V(l.h, {
         ((R = T()), (L = new Map()), (U = null), (S = !1), (N = !0));
     },
     ACTIVE_PROMOTIONS_CLEAR: function () {
-        ((R = T()), (L = new Map()), (U = null), (S = !1), (N = !1), (C = Date.now()));
+        ((x = null), (R = T()), (L = new Map()), (U = null), (S = !1), (N = !1), (C = Date.now()));
     },
     OUTBOUND_PROMOTION_NOTICE_DISMISS: function () {
         if (0 === Object.values(R[h.pt.THIRD_PARTY_OUTBOUND]).length) return !1;
-        let e = F();
+        let e = H();
         null != e && (y = e);
     },
     OUTBOUND_PROMOTIONS_SEEN: function () {
         if (0 === Object.values(R[h.pt.THIRD_PARTY_OUTBOUND]).length) return !1;
-        let e = F();
+        let e = H();
         null != e && ((y = e), (g.lastSeenOutboundPromotionStartDate = e));
     },
     CLAIMED_OUTBOUND_PROMOTION_CODES_FETCH_SUCCESS: function (e) {
         let { claimedOutboundPromotionCodes: t } = e;
-        ((x = t), (k = !0));
+        ((F = t), (k = t), (V = !1), (B = !0));
     },
     CLAIMED_OUTBOUND_PROMOTION_CODES_FETCH_FAIL: function (e) {
-        ((x = []), (k = !0));
+        ((V = !0), (F = []), (B = !0));
     },
     CLAIMED_OUTBOUND_PROMOTION_CODE_ADD: function (e) {
         let { claimedOutboundPromotionCode: t } = e;
         if (
-            x.some((e) => {
+            F.some((e) => {
                 let { promotion: n } = e;
                 return n.id === t.promotion.id;
             })
         )
             return !1;
-        x = [...x, t];
+        ((F = [...F, t]),
+            null != k &&
+                (k = [
+                    ...k.filter((e) => {
+                        let { promotion: n } = e;
+                        return n.id !== t.promotion.id;
+                    }),
+                    t,
+                ]));
     },
     LOGOUT: function () {
-        ((b = null),
+        ((x = null),
+            (k = null),
+            (b = null),
             (D = []),
             (g = m()),
             (S = !1),
@@ -277,8 +300,9 @@ let H = new V(l.h, {
             (R = T()),
             L.clear(),
             (U = null),
-            (x = []),
-            (k = !1));
+            (F = []),
+            (B = !1),
+            (V = !1));
     },
     PREMIUM_MARKETING_PREVIEW: function (e) {
         let { data: t } = e,
@@ -286,4 +310,4 @@ let H = new V(l.h, {
         ((U = f.A.createFromServer(t, n)), null != n && (R[n.promotionType][n.id] = n));
     },
 });
-n.d(t, {}, { A: H });
+n.d(t, {}, { A: Y });

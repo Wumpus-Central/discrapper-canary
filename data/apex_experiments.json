@@ -6157,6 +6157,22 @@
     }
   },
   {
+    "name": "2026-12-3p-reward-countdown",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false,
+        "variant": 0
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-account-popout-cleanup",
     "kind": "user",
     "defaultConfig": {

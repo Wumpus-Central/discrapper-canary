@@ -122,13 +122,19 @@
     margin-top: var(--space-8)
 }
 
-.cardContainer_ualTdV:focus-within .card_ualTdV.expired_ualTdV:before,
+.monthlyReward_ualTdV:has(:focus-visible) .description_ualTdV {
+    -webkit-line-clamp: none;
+    max-height: 5lh;
+    transition-delay: 0s
+}
+
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)) .card_ualTdV.expired_ualTdV:before,
 .cardContainer_ualTdV:hover .card_ualTdV.expired_ualTdV:before {
     opacity: 0
 }
 
 .card_ualTdV.featured_ualTdV .description_ualTdV,
-.cardContainer_ualTdV:focus-within .description_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)) .description_ualTdV,
 .cardContainer_ualTdV:hover .description_ualTdV {
     -webkit-line-clamp: none;
     max-height: 5lh;
@@ -136,27 +142,27 @@
 }
 
 .card_ualTdV.featured_ualTdV .ctaPlaceholder_ualTdV,
-.cardContainer_ualTdV:focus-within .ctaPlaceholder_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)) .ctaPlaceholder_ualTdV,
 .cardContainer_ualTdV:hover .ctaPlaceholder_ualTdV {
     height: 36px;
     margin-top: var(--space-16)
 }
 
 .card_ualTdV.featured_ualTdV .ctaButtonWrapper_ualTdV,
-.cardContainer_ualTdV:focus-within .ctaButtonWrapper_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)) .ctaButtonWrapper_ualTdV,
 .cardContainer_ualTdV:hover .ctaButtonWrapper_ualTdV {
     opacity: 1;
     transform: translateY(0)
 }
 
-.cardContainer_ualTdV:focus-within:not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)):not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV,
 .cardContainer_ualTdV:hover:not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV {
     background: var(--__card-background-color)
 }
 
-.cardContainer_ualTdV:focus-within:not(:has(.card_ualTdV.featured_ualTdV)).hasBackgroundAsset_ualTdV .blurOverlay_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)):not(:has(.card_ualTdV.featured_ualTdV)).hasBackgroundAsset_ualTdV .blurOverlay_ualTdV,
 .cardContainer_ualTdV:hover:not(:has(.card_ualTdV.featured_ualTdV)).hasBackgroundAsset_ualTdV .blurOverlay_ualTdV,
-.hasBackgroundAsset_ualTdV .cardContainer_ualTdV:focus-within:not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV,
+.hasBackgroundAsset_ualTdV .cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)):not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV,
 .hasBackgroundAsset_ualTdV .cardContainer_ualTdV:hover:not(:has(.card_ualTdV.featured_ualTdV)) .blurOverlay_ualTdV {
     background: var(--custom-hover-asset-bg);
     filter: saturate(1.5) brightness(.9)
@@ -260,7 +266,7 @@
     transition: transform .4s var(--custom-bezier)
 }
 
-.cardContainer_ualTdV:focus-within .primaryAssetScaleDownOnHover_ualTdV,
+.cardContainer_ualTdV:focus-within:where(:not(.monthlyReward_ualTdV)) .primaryAssetScaleDownOnHover_ualTdV,
 .cardContainer_ualTdV:hover .primaryAssetScaleDownOnHover_ualTdV {
     transform: scale(.9)
 }
@@ -388,4 +394,44 @@
     }
 }
 
-/*# sourceMappingURL=6f1c9b71bd72bde7.css.map*/
+.card_ualTdV.claimed_ualTdV:before {
+    background: var(--background-scrim);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 0
+}
+
+.claimedPill_ualTdV {
+    inset-inline-start: var(--space-24);
+    position: absolute;
+    text-transform: uppercase;
+    top: var(--space-24);
+    z-index: 3
+}
+
+.monthlyReward_ualTdV:has(:focus-visible) .card_ualTdV .ctaPlaceholder_ualTdV {
+    height: 36px;
+    margin-top: var(--space-16)
+}
+
+.monthlyReward_ualTdV:has(:focus-visible) .card_ualTdV .ctaButtonWrapper_ualTdV {
+    opacity: 1;
+    transform: translateY(0)
+}
+
+@media (any-pointer:coarse),
+(hover:none) {
+    .monthlyReward_ualTdV .card_ualTdV .ctaPlaceholder_ualTdV {
+        height: 36px;
+        margin-top: var(--space-16)
+    }
+
+    .monthlyReward_ualTdV .card_ualTdV .ctaButtonWrapper_ualTdV {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+/*# sourceMappingURL=78149b646e921420.css.map*/

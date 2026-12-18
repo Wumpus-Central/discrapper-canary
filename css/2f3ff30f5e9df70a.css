@@ -101,6 +101,11 @@
     width: 100%
 }
 
+.containedVideo_iPIbS8 {
+    -o-object-fit: contain;
+    object-fit: contain
+}
+
 .header_iPIbS8 {
     -webkit-hyphens: auto;
     hyphens: auto;
@@ -329,4 +334,4 @@
     }
 }
 
-/*# sourceMappingURL=261798a7c45208f9.css.map*/
+/*# sourceMappingURL=2f3ff30f5e9df70a.css.map*/

@@ -6,6 +6,7 @@ a.exports = {
     Io: "pill_ualTdV",
     h_: "description_ualTdV",
     Ph: "descriptionNote_ualTdV",
+    XN: "monthlyReward_ualTdV",
     Cj: "ctaPlaceholder_ualTdV",
     yk: "ctaButtonWrapper_ualTdV",
     u_: "blurOverlay_ualTdV",
@@ -26,4 +27,6 @@ a.exports = {
     P_: "textContent_ualTdV",
     Gv: "footerContentWrapper_ualTdV",
     oU: "progressBarWrapper_ualTdV",
+    Sf: "claimed_ualTdV",
+    VI: "claimedPill_ualTdV",
 };

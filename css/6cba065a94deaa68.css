@@ -314,4 +314,115 @@
     padding-block: calc(var(--space-4)/2)
 }
 
-/*# sourceMappingURL=df0be13ed2249084.css.map*/
+.section_e_iYKy {
+    background-color: var(--background-base-low);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    box-sizing: border-box;
+    min-width: 0;
+    padding: var(--space-24);
+    width: 100%
+}
+
+@media (max-width:600px) {
+    .section_e_iYKy {
+        padding: var(--space-16)
+    }
+}
+
+.header_e_iYKy {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+    justify-content: space-between;
+    margin-bottom: var(--space-24)
+}
+
+.clock_e_iYKy {
+    color: var(--text-default);
+    min-width: 0
+}
+
+.copy_e_iYKy {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8)
+}
+
+.heading_e_iYKy {
+    scroll-margin-top: calc(var(--custom-channel-header-height) + var(--space-16))
+}
+
+.heading_e_iYKy:focus {
+    outline: none
+}
+
+.urgentClock_e_iYKy {
+    color: var(--text-brand)
+}
+
+.clockUnits_e_iYKy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16)
+}
+
+.cards_e_iYKy {
+    display: grid;
+    gap: var(--space-24);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr))
+}
+
+.card_e_iYKy {
+    min-width: 0
+}
+
+.marketing_e_iYKy {
+    flex-basis: 100%;
+    margin-bottom: var(--space-32);
+    max-width: 1105px
+}
+
+.otherRewards_sDNnFF {
+    --custom-nitro-reward-columns: 1;
+    display: grid;
+    gap: var(--space-24);
+    grid-template-columns: minmax(0, 1fr);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%
+}
+
+.reward_sDNnFF {
+    grid-column: 1/-1;
+    min-width: 0
+}
+
+@container premium-marketing-page-container (min-width: 720px) {
+    .otherRewards_sDNnFF {
+        --custom-nitro-reward-columns: 2;
+        grid-template-columns: repeat(6, minmax(0, 1fr))
+    }
+
+    .fullWidth_sDNnFF {
+        grid-column: span 6
+    }
+
+    .wide_sDNnFF {
+        grid-column: span 3
+    }
+}
+
+@container premium-marketing-page-container (min-width: 960px) {
+    .otherRewards_sDNnFF {
+        --custom-nitro-reward-columns: 3
+    }
+
+    .small_sDNnFF {
+        grid-column: span 2
+    }
+}
+
+/*# sourceMappingURL=6cba065a94deaa68.css.map*/

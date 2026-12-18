@@ -53,31 +53,38 @@ n.d(
         },
         T1: c,
         y7: function () {
-            let e = (0, r.bG)([u.A], () => u.A.lastFetchedActivePromotions),
-                t = (0, r.bG)([l.default], () => l.default.getCurrentUser()),
-                n = a.Ay.isPremiumExactly(t, d.PremiumTypes.TIER_2),
-                S = !a.Ay.isPremium(t) || n,
-                E = (0, r.bG)([u.A], () => u.A.claimedOutboundPromotionCodes),
-                _ = (0, r.bG)([u.A], () => u.A.claimedOutboundPromotionCodesLoaded);
+            let { retainSuccessfulCodes: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+                t = (0, r.bG)([u.A], () => u.A.lastFetchedActivePromotions),
+                n = (0, r.bG)([l.default], () => l.default.getCurrentUser()),
+                S = a.Ay.isPremiumExactly(n, d.PremiumTypes.TIER_2),
+                E = !a.Ay.isPremium(n) || S,
+                _ = (0, r.bG)(
+                    [u.A],
+                    () =>
+                        (e ? u.A.lastSuccessfulClaimedOutboundPromotionCodes : null) ??
+                        u.A.claimedOutboundPromotionCodes,
+                    [e],
+                ),
+                h = (0, r.bG)([u.A], () => u.A.claimedOutboundPromotionCodesLoaded);
             (i.useEffect(() => {
-                null != e && o.Ay.markOutboundPromotionsSeen();
-            }, [e]),
+                null != t && o.Ay.markOutboundPromotionsSeen();
+            }, [t]),
                 i.useEffect(() => {
-                    S && null == e && o.Ay.fetchActivePromotions();
-                }, [e, S]),
+                    E && null == t && o.Ay.fetchActivePromotions();
+                }, [t, E]),
                 i.useEffect(() => {
                     o.Ay.fetchClaimedOutboundPromotionCodes();
                 }, []));
-            let h = i.useMemo(() => (0, s.eN)(E), [E]),
+            let C = i.useMemo(() => (0, s.eN)(_), [_]),
                 f = c({ includeClaimedPromotions: !0 }),
-                C = i.useMemo(() => {
+                I = i.useMemo(() => {
                     let e = new Set(
                         f.map((e) => {
                             let { id: t } = e;
                             return t;
                         }),
                     );
-                    return E.filter((t) => {
+                    return _.filter((t) => {
                         let { promotion: n } = t;
                         return (
                             !e.has(n.id) &&
@@ -86,12 +93,12 @@ n.d(
                             (0, s.OP)(n)
                         );
                     });
-                }, [f, E]);
+                }, [f, _]);
             return {
-                promotionsLoaded: _ && (!S || null != e),
+                promotionsLoaded: h && (!E || null != t),
                 activeOutboundPromotions: f,
-                claimedEndedOutboundPromotions: C,
-                claimedOutboundPromotionCodeMap: h,
+                claimedEndedOutboundPromotions: I,
+                claimedOutboundPromotionCodeMap: C,
             };
         },
     },

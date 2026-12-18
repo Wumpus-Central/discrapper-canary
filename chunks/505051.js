@@ -16,6 +16,7 @@ i.r(
         captionGradient: "captionGradient_iPIbS8",
         badge: "badge_iPIbS8",
         boxVideo: "boxVideo_iPIbS8",
+        containedVideo: "containedVideo_iPIbS8",
         header: "header_iPIbS8",
         boxArtContainer: "boxArtContainer_iPIbS8",
         overlayMode: "overlayMode_iPIbS8",

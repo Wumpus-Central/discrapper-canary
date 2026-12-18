@@ -8,10 +8,10 @@ n.d(
     t,
     {},
     {
-        YS: function (e) {
-            let { location: t } = e,
-                { enabled: n } = i.useConfig({ location: t });
-            return { functionalityEnabled: n };
+        YS: function (e, t) {
+            let { location: n } = e,
+                { enabled: l } = i.useConfig({ location: n }, t);
+            return { functionalityEnabled: l };
         },
     },
 );
