@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698827",
-        l = "6989a0a7ddf0e0dc00e25f7d334282b35e3a6993".substring(0, 7),
+        n = "698840",
+        l = "11bcf965ca2aa97e3c92f7aee5cdf272cf51458c".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797609217033", !1) : null,
+        u = null != c ? (0, eQ.A)("1797610176242", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1099,8 +1099,8 @@ function e1() {
 var e2 = n(402651),
     e6 = n(669067),
     e8 = n(830543),
-    e3 = n(953056);
-let e4 = new Set([
+    e4 = n(953056);
+let e3 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
@@ -1133,7 +1133,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e1,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e6._)(e);
+                  e3.has(e) || (0, e6._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e3.P,
+            className: e4.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e3.t,
+        className: e4.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),
