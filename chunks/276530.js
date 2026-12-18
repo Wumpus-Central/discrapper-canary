@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698692",
-        l = "e2d844a2476393804c5a37b5e097aeb49553c38a".substring(0, 7),
+        n = "698694",
+        l = "439aa370d023a2c3d32a7a90ca48109000368bc3".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797577623722", !1) : null,
+        u = null != c ? (0, eQ.A)("1797578761312", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1096,8 +1096,8 @@ function e1() {
         ],
     });
 }
-var e2 = n(402651),
-    e6 = n(669067),
+var e6 = n(402651),
+    e2 = n(669067),
     e8 = n(830543),
     e3 = n(953056);
 let e4 = new Set([
@@ -1121,7 +1121,7 @@ function e9(e) {
         return (
             eR.default.addChangeListener(e),
             () => {
-                (eR.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (eR.default.removeChangeListener(e), e6.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1133,15 +1133,15 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e1,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e6._)(e);
+                  e4.has(e) || (0, e2._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e2.A.getField("source") },
+                          properties: { source: e6.A.getField("source") },
                       }),
-                      e2.A.setState({ source: void 0 }));
+                      e6.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: ew.WebUserSettings.ACCOUNT_PANEL,

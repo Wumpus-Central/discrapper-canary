@@ -1,4 +1,5 @@
 var i = n(417692);
+let r = { 1: "status_1xx", 2: "status_2xx", 3: "status_3xx" };
 n.d(
     t,
     {},
@@ -16,6 +17,20 @@ n.d(
                 if (e.status >= 500 && e.status < 600) return "http_5xx";
             }
             return "unknown";
+        },
+        M: function (e) {
+            if (null == e || "object" != typeof e) return "non_object";
+            if ("status" in e && "number" == typeof e.status && Number.isInteger(e.status)) {
+                var t;
+                return 0 === (t = e.status) ? "status_0" : (r[Math.floor(t / 100)] ?? "status_other");
+            }
+            return "code" in e && "string" == typeof e.code
+                ? "error_code"
+                : e instanceof TypeError
+                  ? "type_error"
+                  : e instanceof Error
+                    ? "error"
+                    : "no_status";
         },
     },
 );
