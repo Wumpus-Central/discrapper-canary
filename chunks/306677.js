@@ -8,7 +8,7 @@ n.d(
             let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
             return i.Bo.post({
                 url: r.Rsh.CONNECTIONS_CALLBACK(e),
-                body: { ...t, insecure: n, friend_sync: r.txh.has(e) },
+                body: { ...t, insecure: n, friend_sync: t.friend_sync ?? r.txh.has(e) },
                 oldFormErrors: !0,
                 rejectWithError: (0, i.fT)(),
             });
