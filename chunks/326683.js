@@ -1,4 +1,4 @@
-n.d(t, { D: () => Rd });
+n.d(t, { D: () => Rc });
 var i,
     s,
     l,
@@ -24752,71 +24752,68 @@ function j3() {
 }
 var j5 = n(884705);
 function j4() {
-    return (0, I.bG)([j5.A], () => j5.A.isTogglesDisabled());
-}
-function j6() {
     return !w.vf.useSetting();
 }
-function j8(e) {
+function j6(e) {
     w.vf.updateSetting(!e);
 }
-function j7() {
-    let e = j4(),
+function j8() {
+    let e = (0, I.bG)([j5.A], () => j5.A.isThirdPartyLocked()),
         t = w.H1.useSetting(),
         n = (0, jz.uM)();
     return e || t || n;
 }
-let j9 = (0, S.zD)(f.WebUserSettings.DATA_USAGE_QUESTS_3P_SETTING, {
+let j7 = (0, S.zD)(f.WebUserSettings.DATA_USAGE_QUESTS_3P_SETTING, {
         useTitle: () => V.intl.string(V.t.CyLYKZ),
         useSubtitle: () =>
             V.intl.format(V.t["md5l4/"], { helpdeskArticle: ej.A.getArticleURL(_.MVz.QUESTS_PRIVACY_CONTROLS) }),
         usePredicate: () => !j3(),
-        useValue: j6,
-        setValue: j8,
-        useDisabled: j7,
+        useValue: j4,
+        setValue: j6,
+        useDisabled: j8,
         useSearchTerms: () => [V.intl.string(V.t.CyLYKZ)],
     }),
-    Oe = (0, S.zD)(f.WebUserSettings.SPONSORED_CONTENT_QUESTS_3P_SETTING, {
+    j9 = (0, S.zD)(f.WebUserSettings.SPONSORED_CONTENT_QUESTS_3P_SETTING, {
         useTitle: () => V.intl.string(V.t.CyLYKZ),
         useSubtitle: () =>
             V.intl.format(V.t["2QFDU/"], { helpdeskArticle: ej.A.getArticleURL(_.MVz.QUESTS_PRIVACY_CONTROLS) }),
         usePredicate: j3,
-        useValue: j6,
-        setValue: j8,
-        useDisabled: j7,
+        useValue: j4,
+        setValue: j6,
+        useDisabled: j8,
         useSearchTerms: () => [V.intl.string(V.t.CyLYKZ)],
     });
-function Ot() {
+function Oe() {
     return !w.H1.useSetting();
 }
-function On(e) {
+function Ot(e) {
     w.H1.updateSetting(!e);
 }
-function Oi() {
-    let e = j4(),
+function On() {
+    let e = (0, I.bG)([j5.A], () => j5.A.isFirstPartyLocked()),
         t = (0, jz.uM)();
     return e || t;
 }
-let Os = (0, S.zD)(f.WebUserSettings.DATA_USAGE_QUESTS_SETTING, {
+let Oi = (0, S.zD)(f.WebUserSettings.DATA_USAGE_QUESTS_SETTING, {
         useTitle: () => V.intl.string(V.t.sJYh5t),
         useSubtitle: () => V.intl.string(V.t.w4fvxe),
         usePredicate: () => !j3(),
-        useValue: Ot,
-        setValue: On,
+        useValue: Oe,
+        setValue: Ot,
         useSearchTerms: () => [V.intl.string(V.t.VkS7Yd)],
-        useDisabled: Oi,
+        useDisabled: On,
     }),
-    Ol = (0, S.zD)(f.WebUserSettings.SPONSORED_CONTENT_QUESTS_SETTING, {
+    Os = (0, S.zD)(f.WebUserSettings.SPONSORED_CONTENT_QUESTS_SETTING, {
         useTitle: () => V.intl.string(V.t.sJYh5t),
         useSubtitle: () =>
             V.intl.format(V.t.cf9mvV, { helpdeskArticle: ej.A.getArticleURL(_.MVz.QUESTS_PRIVACY_CONTROLS) }),
         usePredicate: j3,
-        useValue: Ot,
-        setValue: On,
+        useValue: Oe,
+        setValue: Ot,
         useSearchTerms: () => [V.intl.string(V.t.VkS7Yd)],
-        useDisabled: Oi,
+        useDisabled: On,
     }),
-    Or = (0, S.AK)(f.WebUserSettings.DATA_USAGE_ACTIVITY_PRIVACY_NAVIGATOR, {
+    Ol = (0, S.AK)(f.WebUserSettings.DATA_USAGE_ACTIVITY_PRIVACY_NAVIGATOR, {
         destinationKey: f.WebUserSettings.REGISTERED_GAMES_PANEL,
         useDisplayTitle: () => (0, eE.c8)(V.intl.string(eh.default.D5lymY)),
         useSubtitle: function () {
@@ -24830,9 +24827,9 @@ let Os = (0, S.zD)(f.WebUserSettings.DATA_USAGE_QUESTS_SETTING, {
         usePredicate: () =>
             (0, I.bG)([lX.Ay], () => lX.Ay.getGamesSeen(!1).some((e) => !(0, bK.n1)(e))) && (0, nv.xl)(),
     }),
-    Oa = (0, S.gN)(f.WebUserSettings.DATA_USAGE_RELATED_SETTINGS, { buildLayout: () => [Or] });
-var Oo = n(972737);
-let Ou = (0, S.zD)(f.WebUserSettings.DATA_USAGE_STATISTICS_SETTING, {
+    Or = (0, S.gN)(f.WebUserSettings.DATA_USAGE_RELATED_SETTINGS, { buildLayout: () => [Ol] });
+var Oa = n(972737);
+let Oo = (0, S.zD)(f.WebUserSettings.DATA_USAGE_STATISTICS_SETTING, {
         useTitle: () => V.intl.string(V.t.XuADY2),
         useSubtitle: () =>
             V.intl.format(V.t.FNqmmX, { helpdeskArticle: ej.A.getArticleURL(_.MVz.DATA_PRIVACY_CONTROLS) }),
@@ -24841,33 +24838,33 @@ let Ou = (0, S.zD)(f.WebUserSettings.DATA_USAGE_STATISTICS_SETTING, {
         },
         setValue: function (e) {
             e
-                ? (0, jG.U)([_.YAq.USAGE_STATISTICS], []).catch(Oo.i)
-                : (0, Oo.O)({
+                ? (0, jG.U)([_.YAq.USAGE_STATISTICS], []).catch(Oa.i)
+                : (0, Oa.O)({
                       header: V.intl.string(V.t.OdPCbN),
                       body: V.intl.string(V.t.MGWabA),
                       confirmText: V.intl.string(V.t["D3+rU4"]),
                       cancelText: V.intl.string(V.t.kYpG0u),
-                      onConfirm: () => (0, jG.U)([], [_.YAq.USAGE_STATISTICS]).catch(Oo.i),
+                      onConfirm: () => (0, jG.U)([], [_.YAq.USAGE_STATISTICS]).catch(Oa.i),
                   });
         },
         useSearchTerms: () => [V.intl.string(V.t.XuADY2)],
         useDisabled: jz.uM,
     }),
-    Oc = (0, S.zZ)(f.WebUserSettings.DATA_USAGE_CATEGORY, {
+    Ou = (0, S.zZ)(f.WebUserSettings.DATA_USAGE_CATEGORY, {
         useTitle: () => V.intl.string(V.t.QDAriI),
         useInlineNotice: jq,
         initialize: () => {
             jB.A.fetchedConsents || (0, jG.Q)();
         },
-        buildLayout: () => [j0, Ou, j1._, Os, j9, ...jW, jX, j$, Oa],
+        buildLayout: () => [j0, Oo, j1._, Oi, j7, ...jW, jX, j$, Or],
     });
-var Od = n(923457);
-function Og() {
-    let e = (0, Ck.yv)(Od.p.PROFILE_VISIBILITY_FRIENDS_ONLY),
+var Oc = n(923457);
+function Od() {
+    let e = (0, Ck.yv)(Oc.p.PROFILE_VISIBILITY_FRIENDS_ONLY),
         t = (0, CV.uE)();
     return e && !t;
 }
-function Om(e) {
+function Og(e) {
     let { body: t, button: n, noticeType: i } = e;
     return (
         (0, eN.Ay)(() => {
@@ -24876,21 +24873,21 @@ function Om(e) {
         (0, x.jsx)(lw.w, { type: "info", message: t, action: n, role: "none" })
     );
 }
-function OA(e, t) {
+function Om(e, t) {
     return T.useCallback(() => {
         (t(), (0, jY.N)(e, jK.YX.LEARN_MORE));
     }, [e, t]);
 }
-function OE(e, t) {
+function OA(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : Cp.q1.CONTENT_AND_SOCIAL_NOTICE;
     return {
-        handleLearnMore: OA(e, t),
+        handleLearnMore: Om(e, t),
         handleConfirmAge: T.useCallback(() => {
             (Cf.A.showAgeVerificationGetStartedModal({ entryPoint: n }), (0, jY.N)(e, jK.YX.CONFIRM_AGE));
         }, [n, e]),
     };
 }
-function Oh() {
+function OE() {
     let e,
         t = (0, jz.uM)(),
         n = (0, Ck.fk)(),
@@ -24900,10 +24897,10 @@ function Oh() {
         if ((n && !i ? (e = "unconfirmed") : s && (e = "teen"), null != e) && (0, CN.x)(C_.LI)) return e;
     }
 }
-var OS = n(979947);
-let Of = (0, S.zD)(f.WebUserSettings.NOTIFY_FRIENDS_ON_PROFILE_UPDATE_SETTING, {
-    useTitle: () => V.intl.string(OS.default.F3llsQ),
-    useSubtitle: () => V.intl.string(OS.default["6goWcz"]),
+var Oh = n(979947);
+let OS = (0, S.zD)(f.WebUserSettings.NOTIFY_FRIENDS_ON_PROFILE_UPDATE_SETTING, {
+    useTitle: () => V.intl.string(Oh.default.F3llsQ),
+    useSubtitle: () => V.intl.string(Oh.default["6goWcz"]),
     useValue: w.Sy.useSetting,
     setValue: function (e) {
         (w.Sy.updateSetting(e),
@@ -24913,7 +24910,7 @@ let Of = (0, S.zD)(f.WebUserSettings.NOTIFY_FRIENDS_ON_PROFILE_UPDATE_SETTING, {
             }));
     },
 });
-function Op() {
+function Of() {
     let e = w.JG.useSetting();
     return (0, I.yK)(
         [Ej.Ay, r8.A],
@@ -24924,9 +24921,9 @@ function Op() {
         [e],
     );
 }
-let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGATOR, {
+let Op = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGATOR, {
         useSubtitle: function () {
-            let e = Op();
+            let e = Of();
             if (0 === e.length) return V.intl.format(V.t.QJIJ5p, {});
             let t = r8.A.getGuild(e[0]),
                 n = t?.name ?? "",
@@ -24939,7 +24936,7 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
             let e,
                 t,
                 n =
-                    ((e = Op()),
+                    ((e = Of()),
                     0 ===
                     (t = (0, I.yK)(
                         [r8.A],
@@ -24962,8 +24959,8 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
         destinationKey: f.WebUserSettings.ACTIVITY_PRIVACY_PANEL,
         useDisplayTitle: () => (0, eE.c8)(V.intl.string(eh.default.rcMVXp)),
     }),
-    Ox = (0, S.gN)(f.WebUserSettings.PROFILE_PRIVACY_RELATED_SETTINGS, { buildLayout: () => [Ob] }),
-    OT = (0, S.Qx)(f.WebUserSettings.PROFILE_PRIVACY_SETTING, {
+    Ob = (0, S.gN)(f.WebUserSettings.PROFILE_PRIVACY_RELATED_SETTINGS, { buildLayout: () => [Op] }),
+    Ox = (0, S.Qx)(f.WebUserSettings.PROFILE_PRIVACY_SETTING, {
         useTitle: () => V.intl.string(V.t.Qnf32C),
         useOptions: function () {
             return [
@@ -24981,7 +24978,7 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
             ];
         },
         useValue: w.KP.useSetting,
-        useDisabled: Og,
+        useDisabled: Od,
         setValue: function (e) {
             let t = w.KP.getSetting();
             w.KP.updateSetting(e);
@@ -25003,7 +25000,7 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
         },
         useSearchTerms: () => [V.intl.string(V.t.Qnf32C)],
     }),
-    OI = (0, S.zZ)(f.WebUserSettings.PROFILE_PRIVACY_CATEGORY, {
+    OT = (0, S.zZ)(f.WebUserSettings.PROFILE_PRIVACY_CATEGORY, {
         useTitle: () => V.intl.string(V.t.ul884f),
         useSubtitle: () =>
             V.intl.format(V.t.N4jSgR, {
@@ -25011,12 +25008,12 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
             }),
         useInlineNotice: function () {
             let e = (function () {
-                    let e = Og(),
+                    let e = Od(),
                         t = (0, CV.yM)();
                     if (e) return t ? "teen" : "unconfirmed";
                 })(),
-                t = OE(jK.YA.PROFILE_PRIVACY_NOTICE, Cy, Cp.q1.PROFILE_VISIBILITY_SETTINGS),
-                n = OA(jK.YA.PROFILE_PRIVACY_NOTICE, Cb),
+                t = OA(jK.YA.PROFILE_PRIVACY_NOTICE, Cy, Cp.q1.PROFILE_VISIBILITY_SETTINGS),
+                n = Om(jK.YA.PROFILE_PRIVACY_NOTICE, Cb),
                 i = T.useCallback(() => {
                     (0, jY.N)(jK.YA.PROFILE_PRIVACY_NOTICE, jK.YX.VIEWED);
                 }, []);
@@ -25044,23 +25041,23 @@ let Ob = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
                 }
             }, [n, i, t, e]);
         },
-        buildLayout: () => [OT, Of, Ox],
+        buildLayout: () => [Ox, OS, Ob],
     });
-var O_ = n(952270),
-    Oy = n(486639);
-let ON = { [e1.tR.REAL_MONEY_GAMING]: Oy.default.pmIitA },
-    OC = Object.keys(ON).map(Number),
-    Ov = (0, S.E2)(f.WebUserSettings.MANAGE_SPONSORED_CONTENT_TOPICS_SETTING, {
-        useSearchTerms: () => [V.intl.string(Oy.default.foQaI1)],
+var OI = n(952270),
+    O_ = n(486639);
+let Oy = { [e1.tR.REAL_MONEY_GAMING]: O_.default.pmIitA },
+    ON = Object.keys(Oy).map(Number),
+    OC = (0, S.E2)(f.WebUserSettings.MANAGE_SPONSORED_CONTENT_TOPICS_SETTING, {
+        useSearchTerms: () => [V.intl.string(O_.default.foQaI1)],
         usePredicate: j3,
         Component: function () {
             let e = T.useMemo(
                     () =>
-                        OC.map((e) => ({
+                        ON.map((e) => ({
                             id: String(e),
                             value: e,
-                            label: V.intl.string(ON[e]),
-                            leading: O_.EyeSlashIcon,
+                            label: V.intl.string(Oy[e]),
+                            leading: OI.EyeSlashIcon,
                         })),
                     [],
                 ),
@@ -25072,37 +25069,37 @@ let ON = { [e1.tR.REAL_MONEY_GAMING]: Oy.default.pmIitA },
                 onSelectionChange: function (e) {
                     let t = new Set(e),
                         n = new Set(w.XZ.getSetting());
-                    for (let e of OC) t.has(e) ? n.add(e) : n.delete(e);
+                    for (let e of ON) t.has(e) ? n.add(e) : n.delete(e);
                     w.XZ.updateSetting([...n]);
                 },
-                label: V.intl.string(Oy.default.foQaI1),
-                description: V.intl.format(Oy.default["z/MfaY"], {
+                label: V.intl.string(O_.default.foQaI1),
+                description: V.intl.format(O_.default["z/MfaY"], {
                     helpdeskArticle: ej.A.getArticleURL(_.MVz.MANAGE_SPONSORED_CONTENT),
                 }),
                 layout: "vertical",
-                placeholder: V.intl.string(Oy.default.bnxyEL),
+                placeholder: V.intl.string(O_.default.bnxyEL),
                 wrapTags: !0,
             });
         },
     }),
-    Oj = (0, S.zZ)(f.WebUserSettings.SPONSORED_CONTENT_CATEGORY, {
-        useTitle: () => V.intl.string(Oy.default.XUj46U),
+    Ov = (0, S.zZ)(f.WebUserSettings.SPONSORED_CONTENT_CATEGORY, {
+        useTitle: () => V.intl.string(O_.default.XUj46U),
         usePredicate: j3,
-        buildLayout: () => [Ol, Oe, Ov],
+        buildLayout: () => [Os, j9, OC],
     });
-var OO = n(714763),
-    OD = n(814278),
-    OP = n(597798),
-    OR = n(627784),
-    OL = n(977997),
-    OU = n(144485);
-async function OG(e, t) {
+var Oj = n(714763),
+    OO = n(814278),
+    OD = n(597798),
+    OP = n(627784),
+    OR = n(977997),
+    OL = n(144485);
+async function OU(e, t) {
     if (e) {
         to.h.dispatch({ type: "SECURE_FRAMES_SETTINGS_UPDATE", persistentCodesEnabled: e });
         try {
-            (await (0, OD.to)(1), t?.());
+            (await (0, OO.to)(1), t?.());
         } catch (t) {
-            let e = new OR.LG(t);
+            let e = new OP.LG(t);
             (to.h.dispatch({ type: "SECURE_FRAMES_SETTINGS_UPDATE", persistentCodesEnabled: !1 }),
                 jZ.A.show({
                     title: V.intl.string(V.t.R0RpRX),
@@ -25112,50 +25109,50 @@ async function OG(e, t) {
     } else (to.h.dispatch({ type: "SECURE_FRAMES_SETTINGS_UPDATE", persistentCodesEnabled: e }), t?.());
 }
 n(603266);
-let OM = (0, S.zD)(f.WebUserSettings.PERSISTENT_VERIFICATION_CODES_SETTING, {
+let OG = (0, S.zD)(f.WebUserSettings.PERSISTENT_VERIFICATION_CODES_SETTING, {
     useTitle: () => V.intl.string(V.t["opi/XK"]),
-    useSubtitle: () => V.intl.format(V.t["/T+ZlP"], { helpArticle: (0, OD.Lu)() }),
+    useSubtitle: () => V.intl.format(V.t["/T+ZlP"], { helpArticle: (0, OO.Lu)() }),
     useValue: function () {
-        return (0, I.bG)([OO.A], () => OO.A.getPersistentCodesEnabled());
+        return (0, I.bG)([Oj.A], () => Oj.A.getPersistentCodesEnabled());
     },
     setValue: function (e) {
         !(async function (e) {
             let t,
                 n,
                 i =
-                    ((t = OL.A.getVoiceStateForUser(ih.default.getId())),
+                    ((t = OR.A.getVoiceStateForUser(ih.default.getId())),
                     (n = r4.A.getChannel(t?.channelId)),
                     ih.default.getSessionId() === t?.sessionId && null != n && n.type !== _.rbe.GUILD_STAGE_VOICE
                         ? n.id
                         : null);
             null != i
-                ? OU.A.openSecureFramesUpdateConfirmation({
+                ? OL.A.openSecureFramesUpdateConfirmation({
                       title: e ? V.intl.string(V.t.DRFN1B) : V.intl.string(V.t.q29xJz),
                       subtitle: e ? V.intl.string(V.t.y015ZY) : V.intl.string(V.t.E66FQn),
                       confirmText: V.intl.string(V.t.aTuFYT),
                       onConfirm: async () => {
-                          await OG(e, () => {
-                              (OP.default.disconnect(), OP.default.selectVoiceChannel(i));
+                          await OU(e, () => {
+                              (OD.default.disconnect(), OD.default.selectVoiceChannel(i));
                           });
                       },
                   })
-                : await OG(e);
+                : await OU(e);
         })(e);
     },
 });
-var Ow = n(787392);
-function OV() {
-    return (0, I.yK)([Ow.A], () => Ow.A.getUserIds());
+var OM = n(787392);
+function Ow() {
+    return (0, I.yK)([OM.A], () => OM.A.getUserIds());
 }
-var Ok = n(966327),
-    OF = n(774156);
-function OW(e) {
+var OV = n(966327),
+    Ok = n(774156);
+function OF(e) {
     let { userId: t, count: n } = e,
         { analyticsLocations: i } = (0, eK.Ay)(),
         s = (0, I.bG)([io.default], () => io.default.getUser(t)),
         l = gb.Ay.getFormattedName(s),
         r = T.useCallback(() => {
-            (0, OD.kj)(t);
+            (0, OO.kj)(t);
         }, [t]),
         a = T.useCallback(() => (0, _2.openUserProfileModal)({ userId: t, sourceAnalyticsLocations: i }), [t, i]);
     return (
@@ -25163,14 +25160,14 @@ function OW(e) {
             (0, Ae.wz)(t);
         }, [t]),
         (0, x.jsxs)("div", {
-            className: OF.uW,
+            className: Ok.uW,
             children: [
-                null != s && (0, x.jsx)(Ok.A, { className: OF.my, user: s, size: j._3.SIZE_40 }),
+                null != s && (0, x.jsx)(OV.A, { className: Ok.my, user: s, size: j._3.SIZE_40 }),
                 (0, x.jsxs)("div", {
-                    className: OF.Qq,
+                    className: Ok.Qq,
                     children: [
                         (0, x.jsx)(i5.D, {
-                            className: OF.Xh,
+                            className: Ok.Xh,
                             onClick: a,
                             children: (0, x.jsx)(n5.E, {
                                 variant: "body-md/semibold",
@@ -25185,22 +25182,22 @@ function OW(e) {
                         }),
                     ],
                 }),
-                (0, x.jsx)(i5.D, { onClick: r, className: OF.Qz, children: (0, x.jsx)(rY.TrashIcon, { size: "xs" }) }),
+                (0, x.jsx)(i5.D, { onClick: r, className: Ok.Qz, children: (0, x.jsx)(rY.TrashIcon, { size: "xs" }) }),
             ],
         })
     );
 }
-function OB(e) {
+function OW(e) {
     let { className: t, userId: n, verification: i, index: s } = e,
-        l = (0, OD.tC)(i.timestamp),
+        l = (0, OO.tC)(i.timestamp),
         r = T.useCallback(() => {
-            (0, OD.W0)(n, i.verifiedKey);
+            (0, OO.W0)(n, i.verifiedKey);
         }, [i.verifiedKey, n]);
     return (0, x.jsxs)("div", {
         className: t,
         children: [
             (0, x.jsxs)("div", {
-                className: OF.Qq,
+                className: Ok.Qq,
                 children: [
                     (0, x.jsx)(n5.E, {
                         variant: "body-sm/semibold",
@@ -25211,17 +25208,17 @@ function OB(e) {
                 ],
             }),
             (0, x.jsx)(i5.D, {
-                className: OF.Kk,
+                className: Ok.Kk,
                 onClick: r,
                 children: (0, x.jsx)(gN.XSmallIcon, { size: "md", color: sQ.A.colors.INTERACTIVE_TEXT_DEFAULT }),
             }),
         ],
     });
 }
-function Oz(e) {
+function OB(e) {
     let { userId: t } = e,
-        n = (0, I.yK)([Ow.A], () =>
-            X()(Ow.A.getUserVerifiedKeys(t))
+        n = (0, I.yK)([OM.A], () =>
+            X()(OM.A.getUserVerifiedKeys(t))
                 .entries()
                 .map((e) => {
                     let [t, n] = e;
@@ -25232,14 +25229,14 @@ function Oz(e) {
         );
     return (0, x.jsxs)(x.Fragment, {
         children: [
-            (0, x.jsx)(OW, { userId: t, count: n.length }),
+            (0, x.jsx)(OF, { userId: t, count: n.length }),
             n.map((e, i) =>
                 (0, x.jsxs)(
                     T.Fragment,
                     {
                         children: [
-                            (0, x.jsx)(OB, { className: OF.nM, userId: t, index: i, verification: e }),
-                            i !== n.length - 1 && (0, x.jsx)("div", { className: OF.yF }),
+                            (0, x.jsx)(OW, { className: Ok.nM, userId: t, index: i, verification: e }),
+                            i !== n.length - 1 && (0, x.jsx)("div", { className: Ok.yF }),
                         ],
                     },
                     `${i}-${e.timestamp}`,
@@ -25248,54 +25245,54 @@ function Oz(e) {
         ],
     });
 }
-var OH = n(464946),
-    OY = n(492422);
-let OK = (0, S.E2)(f.WebUserSettings.USERS_VERIFIED_KEYS_LIST_SETTING, {
+var Oz = n(464946),
+    OH = n(492422);
+let OY = (0, S.E2)(f.WebUserSettings.USERS_VERIFIED_KEYS_LIST_SETTING, {
         useSearchTerms: () => [V.intl.string(V.t["5b3FNI"])],
         usePredicate: function () {
-            let e = OV();
+            let e = Ow();
             return null != e && e.length > 0;
         },
         Component: function () {
-            let e = OV();
-            return (0, x.jsxs)(OH.h, {
+            let e = Ow();
+            return (0, x.jsxs)(Oz.h, {
                 children: [
-                    (0, x.jsx)(OH._, {
+                    (0, x.jsx)(Oz._, {
                         header: V.intl.string(V.t["5b3FNI"]),
-                        description: V.intl.format(V.t.jrTSWU, { helpArticle: (0, OD.dc)() }),
+                        description: V.intl.format(V.t.jrTSWU, { helpArticle: (0, OO.dc)() }),
                     }),
-                    e.map((e) => (0, x.jsx)("div", { className: OY.A, children: (0, x.jsx)(Oz, { userId: e }) }, e)),
+                    e.map((e) => (0, x.jsx)("div", { className: OH.A, children: (0, x.jsx)(OB, { userId: e }) }, e)),
                 ],
             });
         },
     }),
-    Oq = (0, S.zZ)(f.WebUserSettings.VOICE_SECURITY_CATEGORY, {
+    OK = (0, S.zZ)(f.WebUserSettings.VOICE_SECURITY_CATEGORY, {
         useTitle: () => V.intl.string(V.t.bTwjaz),
         usePredicate: () => (0, te.xl)(),
-        buildLayout: () => [OM, OK],
+        buildLayout: () => [OG, OY],
     }),
-    OX = (0, S.t_)(f.WebUserSettings.DATA_AND_PRIVACY_PANEL, {
+    Oq = (0, S.t_)(f.WebUserSettings.DATA_AND_PRIVACY_PANEL, {
         useTitle: () => V.intl.string(V.t.OAuOHD),
-        buildLayout: () => [Oc, Oj, OI, Oq],
+        buildLayout: () => [Ou, Ov, OT, OK],
     }),
-    OZ = (0, S.i4)(f.WebUserSettings.DATA_AND_PRIVACY_SIDEBAR_ITEM, {
+    OX = (0, S.i4)(f.WebUserSettings.DATA_AND_PRIVACY_SIDEBAR_ITEM, {
         useTitle: () => V.intl.string(V.t.OAuOHD),
         icon: jU.ShieldLockIcon,
-        buildLayout: () => [OX],
+        buildLayout: () => [Oq],
     });
-var OQ = n(476713);
-let OJ = (0, S.AK)(f.WebUserSettings.CONNECTED_GAMES_AUTHORIZED_APPS_NAVIGATOR, {
+var OZ = n(476713);
+let OQ = (0, S.AK)(f.WebUserSettings.CONNECTED_GAMES_AUTHORIZED_APPS_NAVIGATOR, {
         useSubtitle: () => V.intl.string(V.t.O65dzZ),
         useTitle: () => V.intl.string((0, eE.dU)(V.t["f6kk+r"], eh.default.Oeew47)),
         destinationKey: f.WebUserSettings.AUTHORIZED_APPS_CATEGORY,
     }),
-    O$ = (0, S.gN)(f.WebUserSettings.CONNECTED_GAMES_RELATED_SETTINGS, { buildLayout: () => [OJ] });
-var O0 = n(875444);
-function O1(e, t) {
+    OJ = (0, S.gN)(f.WebUserSettings.CONNECTED_GAMES_RELATED_SETTINGS, { buildLayout: () => [OQ] });
+var O$ = n(875444);
+function O0(e, t) {
     let n = (0, I.bG)([xB.A], () => xB.A.getFetchState()),
         i = (0, I.bG)([xB.A], () => (e ? xB.A.getNewestTokensForNonChildrenApplications() : xB.A.getNewestTokens())),
         s = T.useMemo(
-            () => (null == i ? [] : i.filter((e) => (0, O0.O)(e.application, e.scopes)).map((e) => e.application)),
+            () => (null == i ? [] : i.filter((e) => (0, O$.O)(e.application, e.scopes)).map((e) => e.application)),
             [i],
         );
     return (
@@ -25305,15 +25302,15 @@ function O1(e, t) {
         { showLoadingIndicator: n !== xB.FetchState.FETCHED && (null == i || 0 === i.length), slayerSdkApplications: s }
     );
 }
-var O2 = n(514479);
-function O3() {
+var O1 = n(514479);
+function O2() {
     return (0, x.jsxs)("div", {
-        className: O2.d,
+        className: O1.d,
         children: [
             (0, x.jsx)(n5.E, {
                 variant: "body-md/medium",
                 color: "text-strong",
-                className: O2.x,
+                className: O1.x,
                 children: V.intl.string(V.t["+0U77d"]),
             }),
             (0, x.jsx)(n5.E, {
@@ -25326,30 +25323,30 @@ function O3() {
         ],
     });
 }
-let O5 = (0, S.E2)(f.WebUserSettings.CONNECTED_GAMES_UNAVAILABLE, {
+let O3 = (0, S.E2)(f.WebUserSettings.CONNECTED_GAMES_UNAVAILABLE, {
     Component: function () {
-        let { showLoadingIndicator: e } = O1(!0, !0);
-        return e ? (0, x.jsx)(c4.y, {}) : (0, x.jsx)(O3, {});
+        let { showLoadingIndicator: e } = O0(!0, !0);
+        return e ? (0, x.jsx)(c4.y, {}) : (0, x.jsx)(O2, {});
     },
     useSearchTerms: () => [V.intl.string(V.t["+0U77d"])],
     usePredicate: () => {
-        let { showLoadingIndicator: e, slayerSdkApplications: t } = O1(!0, !0);
+        let { showLoadingIndicator: e, slayerSdkApplications: t } = O0(!0, !0);
         return e || 0 === t.length;
     },
 });
-function O4() {
-    let { showLoadingIndicator: e, slayerSdkApplications: t } = O1(!0, !0);
+function O5() {
+    let { showLoadingIndicator: e, slayerSdkApplications: t } = O0(!0, !0);
     return !e && t.length > 0;
 }
-let O6 = (0, S.zD)(f.WebUserSettings.ALLOW_GAME_FRIEND_DMS_SETTING, {
+let O4 = (0, S.zD)(f.WebUserSettings.ALLOW_GAME_FRIEND_DMS_SETTING, {
         useTitle: () => V.intl.string(V.t.W8JtfT),
         useSubtitle: () => V.intl.string(V.t.a99KKy),
         useSearchTerms: () => [V.intl.string(V.t["Uv/eTx"])],
         useValue: () => w.Zk.useSetting(),
         setValue: (e) => w.Zk.updateSetting(e),
-        usePredicate: O4,
+        usePredicate: O5,
     }),
-    O8 = (0, S.Qx)(f.WebUserSettings.IN_GAME_DMS_SETTING, {
+    O6 = (0, S.Qx)(f.WebUserSettings.IN_GAME_DMS_SETTING, {
         useTitle: () => V.intl.string(V.t["ms+Tme"]),
         useSubtitle: () => V.intl.string(V.t["0ryspy"]),
         useOptions: function () {
@@ -25364,20 +25361,20 @@ let O6 = (0, S.zD)(f.WebUserSettings.ALLOW_GAME_FRIEND_DMS_SETTING, {
             return e === e1.fL.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET ? e1.fL.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL : e;
         },
         setValue: (e) => w.TA.updateSetting(e),
-        usePredicate: O4,
+        usePredicate: O5,
     });
-function O7() {
-    let { slayerSdkApplications: e, showLoadingIndicator: t } = O1(!0, !0);
+function O8() {
+    let { slayerSdkApplications: e, showLoadingIndicator: t } = O0(!0, !0);
     return {
         sortedGames: T.useMemo(() => e.toSorted((e, t) => c1.default.compare(t.id, e.id)), [e]),
         showLoadingIndicator: t,
     };
 }
 n(839272);
-var O9 = n(909504),
-    De = n(444802);
-function Dt() {
-    let e = (0, De.WX)();
+var O7 = n(909504),
+    O9 = n(444802);
+function De() {
+    let e = (0, O9.WX)();
     T.useEffect(() => {
         (0, jY.N)(jK.YA.AGE_CONFIRMATION_NOTICE, jK.YX.VIEWED);
     }, []);
@@ -25395,79 +25392,79 @@ function Dt() {
         action: { text: V.intl.string(V.t.FDSSia), onClick: n },
     });
 }
-function Dn() {
-    let e = (0, Ck.aX)(O9.t.REACTIVE_CHECK),
+function Dt() {
+    let e = (0, Ck.aX)(O7.t.REACTIVE_CHECK),
         t = (0, CV.b8)();
     return T.useMemo(() => {
-        if (e && !t) return { type: b.lT.STRONGLY_DISCOURAGED_CUSTOM, notice: Dt };
+        if (e && !t) return { type: b.lT.STRONGLY_DISCOURAGED_CUSTOM, notice: De };
     }, [e, t]);
 }
-var Di = n(323073),
-    Ds = n(386171),
-    Dl = n(96607);
-let Dr = (0, S.zD)(f.WebUserSettings.AGE_RESTRICTED_DM_SETTING, {
+var Dn = n(323073),
+    Di = n(386171),
+    Ds = n(96607);
+let Dl = (0, S.zD)(f.WebUserSettings.AGE_RESTRICTED_DM_SETTING, {
         useTitle: () => V.intl.string(V.t.gvC6q7),
         useSubtitle: () => V.intl.string(V.t.zirUC1),
-        useValue: Ds.hT,
+        useValue: Di.hT,
         useDisabled: function () {
-            let e = (0, Dl.A)() ?? !0,
-                t = (0, Di.sP)(),
+            let e = (0, Ds.A)() ?? !0,
+                t = (0, Dn.sP)(),
                 n = (0, CV.yM)();
             return (!t || !!n) && !e;
         },
         setValue: function (e) {
-            (0, Di.p5)() && e
+            (0, Dn.p5)() && e
                 ? Cf.A.showAgeVerificationGetStartedModal({ entryPoint: Cp.q1.AGE_RESTRICTED_DM_COMMANDS_SETTINGS })
                 : w.Qe.updateSetting(e);
         },
     }),
-    Da = (0, S.zD)(f.WebUserSettings.AGE_RESTRICTED_IOS_SETTING, {
+    Dr = (0, S.zD)(f.WebUserSettings.AGE_RESTRICTED_IOS_SETTING, {
         useTitle: () => V.intl.string(V.t["L+yTsa"]),
         useSubtitle: () => V.intl.string(V.t["18HDKV"]),
-        useValue: Ds.tI,
+        useValue: Di.tI,
         useDisabled: function () {
-            let e = (0, Dl.A)() ?? !0,
-                t = (0, Di.sP)(),
+            let e = (0, Ds.A)() ?? !0,
+                t = (0, Dn.sP)(),
                 n = (0, CV.yM)();
             return T.useMemo(() => (!t || !!n) && !e, [t, e, n]);
         },
         setValue: function (e) {
-            (0, Di.p5)() && e
+            (0, Dn.p5)() && e
                 ? Cf.A.showAgeVerificationGetStartedModal({ entryPoint: Cp.q1.AGE_RESTRICTED_SERVERS_ACCESS_SETTINGS })
                 : w.Kg.updateSetting(e);
         },
     }),
-    Do = (0, S.AK)(f.WebUserSettings.CONTENT_FILTERS_APPEARANCE_NAVIGATOR, {
+    Da = (0, S.AK)(f.WebUserSettings.CONTENT_FILTERS_APPEARANCE_NAVIGATOR, {
         useSubtitle: () => V.intl.string(V.t.hOXd45),
         destinationKey: f.WebUserSettings.APPEARANCE_MESSAGES_CATEGORY,
     }),
-    Du = (0, S.gN)(f.WebUserSettings.CONTENT_FILTERS_RELATED_SETTINGS, { buildLayout: () => [Do] });
+    Do = (0, S.gN)(f.WebUserSettings.CONTENT_FILTERS_RELATED_SETTINGS, { buildLayout: () => [Da] });
 n(667532);
-var Dc = n(390248),
-    Dd = n(632119),
-    Dg = n(945276),
-    Dm = n(389737),
-    DA = n(523009);
-function DE() {
+var Du = n(390248),
+    Dc = n(632119),
+    Dd = n(945276),
+    Dg = n(389737),
+    Dm = n(523009);
+function DA() {
     let e,
-        t = (0, Dg.A)() ?? !0,
+        t = (0, Dd.A)() ?? !0,
         n = (0, jz.uM)(),
         i = (0, jz.uM)(),
         {
             explicitContentGuilds: s,
             explicitContentFriendDm: l,
             explicitContentNonFriendDm: r,
-        } = ((e = (0, cj.cf)([rn.A], () => rn.A.settings.textAndImages?.explicitContentSettings ?? (0, Dd.C$)())),
+        } = ((e = (0, cj.cf)([rn.A], () => rn.A.settings.textAndImages?.explicitContentSettings ?? (0, Dc.C$)())),
         {
-            explicitContentGuilds: (0, Dd.Ys)({ setting: e?.explicitContentGuilds }),
-            explicitContentNonFriendDm: (0, Dd.Ys)({ setting: e?.explicitContentNonFriendDm, isDm: !0 }),
-            explicitContentFriendDm: (0, Dd.Ys)({ setting: e?.explicitContentFriendDm, isDm: !0, isFriend: !0 }),
+            explicitContentGuilds: (0, Dc.Ys)({ setting: e?.explicitContentGuilds }),
+            explicitContentNonFriendDm: (0, Dc.Ys)({ setting: e?.explicitContentNonFriendDm, isDm: !0 }),
+            explicitContentFriendDm: (0, Dc.Ys)({ setting: e?.explicitContentFriendDm, isDm: !0, isFriend: !0 }),
         });
     function a(e) {
         let t = Object.values(e);
-        (0, Dc.hK)() && t.includes(e1.TO.SHOW)
+        (0, Du.hK)() && t.includes(e1.TO.SHOW)
             ? Cf.A.showAgeVerificationGetStartedModal({ entryPoint: Cp.q1.SENSITIVE_MEDIA_FILTER_SETTINGS })
-            : (0, Dd.Jz)(e);
+            : (0, Dc.Jz)(e);
     }
     let o = [
             { value: e1.TO.BLUR, label: V.intl.string(V.t.S49Uad) },
@@ -25477,24 +25474,24 @@ function DE() {
         c = { value: e1.TO.SHOW, label: V.intl.string(V.t["5k5OFp"]) };
     t && (o.unshift(c), u.unshift(c));
     let d = { isDisabled: i, tooltipText: n ? V.intl.string(jb.default["6Af/cw"]) : void 0 };
-    return (0, x.jsxs)(Dm.E, {
+    return (0, x.jsxs)(Dg.E, {
         description: V.intl.string(V.t.Wnojv1),
         children: [
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["+uI23H"]),
                 value: l,
                 onChange: (e) => a({ explicitContentFriendDm: e }),
                 options: o,
                 ...d,
             }),
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["Yh+HX1"]),
                 value: r,
                 onChange: (e) => a({ explicitContentNonFriendDm: e }),
                 options: o,
                 ...d,
             }),
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["FP+a42"]),
                 value: s,
                 onChange: (e) => a({ explicitContentGuilds: e }),
@@ -25505,26 +25502,26 @@ function DE() {
         ],
     });
 }
-function Dh() {
+function DE() {
     let e,
-        t = (0, Dg.A)() ?? !0,
+        t = (0, Dd.A)() ?? !0,
         n = (0, jz.uM)(),
         i = (0, jz.uM)(),
         {
             goreContentGuilds: s,
             goreContentFriendDm: l,
             goreContentNonFriendDm: r,
-        } = ((e = (0, cj.cf)([rn.A], () => rn.A.settings.textAndImages?.goreContentSettings ?? (0, De.T4)())),
+        } = ((e = (0, cj.cf)([rn.A], () => rn.A.settings.textAndImages?.goreContentSettings ?? (0, O9.T4)())),
         {
-            goreContentGuilds: (0, De.gC)({ setting: e?.goreContentGuilds }),
-            goreContentNonFriendDm: (0, De.gC)({ setting: e?.goreContentNonFriendDm, isDm: !0 }),
-            goreContentFriendDm: (0, De.gC)({ setting: e?.goreContentFriendDm, isDm: !0, isFriend: !0 }),
+            goreContentGuilds: (0, O9.gC)({ setting: e?.goreContentGuilds }),
+            goreContentNonFriendDm: (0, O9.gC)({ setting: e?.goreContentNonFriendDm, isDm: !0 }),
+            goreContentFriendDm: (0, O9.gC)({ setting: e?.goreContentFriendDm, isDm: !0, isFriend: !0 }),
         });
     function a(e) {
         let t = Object.values(e);
-        (0, Dc.hK)() && t.includes(e1.TO.SHOW)
+        (0, Du.hK)() && t.includes(e1.TO.SHOW)
             ? Cf.A.showAgeVerificationGetStartedModal({ entryPoint: Cp.q1.SENSITIVE_MEDIA_FILTER_SETTINGS })
-            : (0, De.qY)(e);
+            : (0, O9.qY)(e);
     }
     let o = [
             { value: e1.TO.BLUR, label: V.intl.string(V.t.S49Uad) },
@@ -25534,24 +25531,24 @@ function Dh() {
         c = { value: e1.TO.SHOW, label: V.intl.string(V.t["5k5OFp"]) };
     t && (o.unshift(c), u.unshift(c));
     let d = { isDisabled: i, tooltipText: n ? V.intl.string(jb.default["6Af/cw"]) : void 0 };
-    return (0, x.jsxs)(Dm.E, {
+    return (0, x.jsxs)(Dg.E, {
         description: V.intl.string(V.t.XgH9eh),
         children: [
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["+uI23H"]),
                 value: l,
                 onChange: (e) => a({ goreContentFriendDm: e }),
                 options: o,
                 ...d,
             }),
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["Yh+HX1"]),
                 value: r,
                 onChange: (e) => a({ goreContentNonFriendDm: e }),
                 options: o,
                 ...d,
             }),
-            (0, x.jsx)(DA.A, {
+            (0, x.jsx)(Dm.A, {
                 title: V.intl.string(V.t["FP+a42"]),
                 value: s,
                 onChange: (e) => a({ goreContentGuilds: e }),
@@ -25562,35 +25559,35 @@ function Dh() {
         ],
     });
 }
-var DS = n(875162),
-    Df = n(636745);
-let Dp = (0, S.E2)(f.WebUserSettings.CONTENT_FILTERS_SETTING, {
+var Dh = n(875162),
+    DS = n(636745);
+let Df = (0, S.E2)(f.WebUserSettings.CONTENT_FILTERS_SETTING, {
     Component: function () {
-        let e = (0, De.WX)(),
+        let e = (0, O9.WX)(),
             t = T.useMemo(
                 () => [
                     {
                         id: "explicit-media-redaction",
                         title: V.intl.string(V.t.GYpoAq),
-                        component: DE,
+                        component: DA,
                         orientation: "vertical",
                     },
                     {
                         id: "gore-media-redaction",
                         title: V.intl.string(V.t["16/3Bi"]),
-                        component: Dh,
+                        component: DE,
                         orientation: "vertical",
                     },
                 ],
                 [],
             );
-        return (0, x.jsxs)(OH.h, {
+        return (0, x.jsxs)(Oz.h, {
             children: [
-                (0, x.jsx)(OH._, {
+                (0, x.jsx)(Oz._, {
                     header: V.intl.string(V.t["Hj/But"]),
                     description: V.intl.format(V.t.dliU4j, { learnMoreLink: ej.A.getArticleURL(e) }),
                 }),
-                (0, x.jsx)(DS.A, { tabs: t, orientation: "vertical", tabsClassName: Df.v }),
+                (0, x.jsx)(Dh.A, { tabs: t, orientation: "vertical", tabsClassName: DS.v }),
             ],
         });
     },
@@ -25603,31 +25600,31 @@ let Dp = (0, S.E2)(f.WebUserSettings.CONTENT_FILTERS_SETTING, {
         V.intl.string(V.t["K0OWP+"]),
     ],
 });
-var Db = n(639555),
-    Dx = n(617641),
-    DT = n(546140),
-    DI = n(406935);
-let D_ = (0, S.zD)(f.WebUserSettings.DM_SAFETY_ALERTS_SETTING, {
+var Dp = n(639555),
+    Db = n(617641),
+    Dx = n(546140),
+    DT = n(406935);
+let DI = (0, S.zD)(f.WebUserSettings.DM_SAFETY_ALERTS_SETTING, {
         useTitle: () => V.intl.string(V.t.qFsx5q),
         useSubtitle: () => V.intl.format(V.t.lunaRv, { learnMoreLink: ej.A.getArticleURL(_.MVz.SAFETY_ALERTS) }),
-        useValue: DT.L,
+        useValue: Dx.L,
         setValue: function (e) {
             return rt.wc.updateAsync(
                 "privacy",
                 (t) => {
-                    t.inappropriateConversationWarnings = DI._t.create({ value: e });
+                    t.inappropriateConversationWarnings = DT._t.create({ value: e });
                 },
                 rt.Sb.INFREQUENT_USER_ACTION,
             );
         },
         usePredicate: function () {
-            let e = (0, Dx.Lc)({ location: "DMSafetyAlertsSetting" }),
-                t = (0, Db.Rv)({ location: "DMSafetyAlertsSetting" }),
-                n = (0, Dg.A)() ?? !0;
+            let e = (0, Db.Lc)({ location: "DMSafetyAlertsSetting" }),
+                t = (0, Dp.Rv)({ location: "DMSafetyAlertsSetting" }),
+                n = (0, Dd.A)() ?? !0;
             return e && !n && !t;
         },
     }),
-    Dy = (0, S.zZ)(f.WebUserSettings.CONTENT_CATEGORY, {
+    D_ = (0, S.zZ)(f.WebUserSettings.CONTENT_CATEGORY, {
         useTitle: () => V.intl.string(V.t["3upKU8"]),
         useInlineNotice: function () {
             var e;
@@ -25653,8 +25650,8 @@ let D_ = (0, S.zD)(f.WebUserSettings.DM_SAFETY_ALERTS_SETTING, {
                     (l = (0, Ck.fk)()),
                     (r = (0, CV.b8)()),
                     (a = (0, jf.Z)()),
-                    (o = OE(jK.YA.AGE_CONFIRMATION_NOTICE, Cy)),
-                    (u = OA(jK.YA.SENSITIVE_CONTENT_FILTER_TEEN_NOTICE, Cb)),
+                    (o = OA(jK.YA.AGE_CONFIRMATION_NOTICE, Cy)),
+                    (u = Om(jK.YA.SENSITIVE_CONTENT_FILTER_TEEN_NOTICE, Cb)),
                     (c = T.useCallback(() => {
                         (0, jY.N)(jK.YA.AGE_CONFIRMATION_NOTICE, jK.YX.VIEWED);
                     }, [])),
@@ -25686,7 +25683,7 @@ let D_ = (0, S.zD)(f.WebUserSettings.DM_SAFETY_ALERTS_SETTING, {
                     }, [l, s, a, r, u, d, c, o])),
                 p =
                     ((e = (0, jf.Z)()),
-                    (t = (0, De.WX)()),
+                    (t = (0, O9.WX)()),
                     (n = T.useCallback(() => {
                         (window.open(ej.A.getArticleURL(t), "_blank"),
                             (0, jY.N)(jK.YA.SENSITIVE_CONTENT_FILTER_TEEN_NOTICE, jK.YX.LEARN_MORE));
@@ -25729,25 +25726,25 @@ let D_ = (0, S.zD)(f.WebUserSettings.DM_SAFETY_ALERTS_SETTING, {
                                 }),
                             };
                     }, [E, A, h])),
-                _ = Dn();
+                _ = Dt();
             return S ?? f ?? _ ?? I ?? p;
         },
-        buildLayout: () => [Dp, D_, Dr, Da, Du],
+        buildLayout: () => [Df, DI, Dl, Dr, Do],
     });
-var DN = n(750714);
-let DC = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
+var Dy = n(750714);
+let DN = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
         useTitle: () => V.intl.string(V.t.puwSkY),
         useSubtitle: () => V.intl.string(V.t["+sXN3T"]),
         useValue: function () {
             let e = w.he.useSetting(),
                 t = w.cj.useSetting(),
                 n = (0, I.bG)([io.default], () => io.default.getCurrentUser()),
-                i = (0, Ck.yv)(Od.p.SPAM_FILTERS);
+                i = (0, Ck.yv)(Oc.p.SPAM_FILTERS);
             return e !== e1.he.DEFAULT_UNSET
                 ? e
                 : n?.nsfwAllowed === !1 && i
                   ? e1.he.FRIENDS_AND_NON_FRIENDS
-                  : (DN.xY.get(t) ?? e1.he.NON_FRIENDS);
+                  : (Dy.xY.get(t) ?? e1.he.NON_FRIENDS);
         },
         setValue: (e) => w.he.updateSetting(e),
         useOptions: function () {
@@ -25759,7 +25756,7 @@ let DC = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
         },
         useSearchTerms: () => [V.intl.string(V.t.JzaP4h), V.intl.string(V.t.H9XOl3), V.intl.string(V.t.k4W40P)],
     }),
-    Dv = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_EVERYONE_SETTING, {
+    DC = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_EVERYONE_SETTING, {
         useTitle: () => V.intl.string(V.t["7x9dyE"]),
         useValue: function () {
             let e = w.FA.useSetting();
@@ -25772,7 +25769,7 @@ let DC = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
             return (0, jz.uM)();
         },
     }),
-    Dj = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_MUTUAL_FRIENDS_SETTING, {
+    Dv = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_MUTUAL_FRIENDS_SETTING, {
         useTitle: () => V.intl.string(V.t.NfeuZ3),
         useValue: function () {
             let e = w.FA.useSetting(),
@@ -25787,7 +25784,7 @@ let DC = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
             return (0, jz.uM)();
         },
     }),
-    DO = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_MUTUAL_GUILDS_SETTING, {
+    Dj = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_MUTUAL_GUILDS_SETTING, {
         useTitle: () => V.intl.string(V.t.qsMfsH),
         useSubtitle: () => V.intl.string(V.t["6DqAp0"]),
         useValue: function () {
@@ -25803,42 +25800,42 @@ let DC = (0, S.Qx)(f.WebUserSettings.DM_SPAM_SETTING, {
             return (0, jz.uM)();
         },
     }),
-    DD = (0, S.FW)(f.WebUserSettings.FRIEND_REQUESTS_FIELDSET, {
+    DO = (0, S.FW)(f.WebUserSettings.FRIEND_REQUESTS_FIELDSET, {
         useTitle: () => V.intl.string(V.t.wTdS6S),
-        buildLayout: () => [Dv, Dj, DO],
+        buildLayout: () => [DC, Dv, Dj],
     });
-var DP = n(420825);
-let DR = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_NOTES_SETTING, {
+var DD = n(420825);
+let DP = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_NOTES_SETTING, {
         useTitle: () => V.intl.string(V.t["jK+wdr"]),
         useSubtitle: () => V.intl.string(V.t["RYh/pW"]),
-        useValue: () => !(0, DP.q)(),
+        useValue: () => !(0, DD.q)(),
         setValue: function (e) {
             w.Zd.updateSetting(!e);
         },
     }),
-    DL = (0, S.zZ)(f.WebUserSettings.FRIEND_REQUESTS_CATEGORY, {
+    DR = (0, S.zZ)(f.WebUserSettings.FRIEND_REQUESTS_CATEGORY, {
         useTitle: () => V.intl.string(V.t["5gxWrt"]),
         useSubtitle: () => V.intl.string(V.t.QVbF3l),
         useSubnavLabel: () => V.intl.string(V.t.fyA115),
         useInlineNotice: jq,
-        buildLayout: () => [DD, DR],
+        buildLayout: () => [DO, DP],
     });
-var DU = n(994500),
-    DG = n(492366),
-    DM = n(730134),
-    Dw = n(276573);
-function DV(e) {
+var DL = n(994500),
+    DU = n(492366),
+    DG = n(730134),
+    DM = n(276573);
+function Dw(e) {
     let { listType: t, numberOfUsers: n } = e,
         i = "blocked" === t;
     return (0, x.jsxs)("div", {
-        className: Dw.wx,
+        className: DM.wx,
         children: [
             (0, x.jsx)("div", {
-                className: Dw.zc,
-                children: i ? (0, x.jsx)(_U.DenyIcon, {}) : (0, x.jsx)(O_.EyeSlashIcon, {}),
+                className: DM.zc,
+                children: i ? (0, x.jsx)(_U.DenyIcon, {}) : (0, x.jsx)(OI.EyeSlashIcon, {}),
             }),
             (0, x.jsxs)("div", {
-                className: Dw.Qq,
+                className: DM.Qq,
                 children: [
                     (0, x.jsx)(n5.E, {
                         variant: "body-md/semibold",
@@ -25857,32 +25854,32 @@ function DV(e) {
         ],
     });
 }
-function Dk(e) {
+function DV(e) {
     let { userId: t, last: n } = e,
-        i = (0, I.bG)([DU.A], () => DU.A.isBlocked(t)),
+        i = (0, I.bG)([DL.A], () => DL.A.isBlocked(t)),
         s = (0, I.bG)([io.default], () => io.default.getUser(t)),
         [l, r] = T.useState(!1),
         a = T.useCallback(() => {
             (r(!0),
                 i
-                    ? DG.A.unblockUser(t).catch(() => {
+                    ? DU.A.unblockUser(t).catch(() => {
                           r(!1);
                       })
-                    : DG.A.unignoreUser(t, tH.A.USER_SETTINGS).catch(() => {
+                    : DU.A.unignoreUser(t, tH.A.USER_SETTINGS).catch(() => {
                           r(!1);
                       }));
         }, [i, t]);
     return null == s
         ? null
         : (0, x.jsxs)("div", {
-              className: iL()(Dw.nM, { [Dw.fW]: n }),
+              className: iL()(DM.nM, { [DM.fW]: n }),
               children: [
                   (0, x.jsxs)("div", {
-                      className: Dw.eF,
+                      className: DM.eF,
                       children: [
-                          (0, x.jsx)(DM.A, { user: s, size: j._3.SIZE_40 }),
+                          (0, x.jsx)(DG.A, { user: s, size: j._3.SIZE_40 }),
                           (0, x.jsxs)("div", {
-                              className: Dw.Qq,
+                              className: DM.Qq,
                               children: [
                                   (0, x.jsx)(n5.E, {
                                       variant: "body-md/semibold",
@@ -25907,26 +25904,26 @@ function Dk(e) {
               ],
           });
 }
-function DF(e) {
+function Dk(e) {
     let { userIds: t, listType: n } = e,
         [i, s] = T.useState(5);
-    return (0, x.jsx)(OH.h, {
+    return (0, x.jsx)(Oz.h, {
         children: (0, x.jsxs)("div", {
-            className: Dw.Nr,
+            className: DM.Nr,
             children: [
-                (0, x.jsx)(DV, { listType: n, numberOfUsers: t.length }),
+                (0, x.jsx)(Dw, { listType: n, numberOfUsers: t.length }),
                 (0, x.jsx)("div", {
-                    className: Dw.jS,
-                    children: t.slice(0, i).map((e, n) => (0, x.jsx)(Dk, { userId: e, last: n === t.length - 1 }, e)),
+                    className: DM.jS,
+                    children: t.slice(0, i).map((e, n) => (0, x.jsx)(DV, { userId: e, last: n === t.length - 1 }, e)),
                 }),
                 i < t.length
                     ? (0, x.jsx)("div", {
-                          className: Dw.vM,
+                          className: DM.vM,
                           children: (0, x.jsx)(i5.D, {
                               onClick: function () {
                                   s((e) => e + 5);
                               },
-                              className: Dw.Qf,
+                              className: DM.Qf,
                               children: (0, x.jsx)(n5.E, {
                                   variant: "body-sm/semibold",
                                   color: "text-default",
@@ -25941,56 +25938,56 @@ function DF(e) {
         }),
     });
 }
-let DW = (0, S.E2)(f.WebUserSettings.BLOCKED_USERS, {
+let DF = (0, S.E2)(f.WebUserSettings.BLOCKED_USERS, {
         useSearchTerms: () => [V.intl.string(V.t.PFOUKW)],
-        usePredicate: () => (0, I.bG)([DU.A], () => DU.A.getBlockedIDs().length > 0),
+        usePredicate: () => (0, I.bG)([DL.A], () => DL.A.getBlockedIDs().length > 0),
         Component: function () {
-            let e = (0, I.yK)([DU.A], () => DU.A.getBlockedIDs());
-            return (0, x.jsx)(DF, { userIds: e, listType: "blocked" });
+            let e = (0, I.yK)([DL.A], () => DL.A.getBlockedIDs());
+            return (0, x.jsx)(Dk, { userIds: e, listType: "blocked" });
         },
     }),
-    DB = (0, S.E2)(f.WebUserSettings.IGNORED_USERS, {
+    DW = (0, S.E2)(f.WebUserSettings.IGNORED_USERS, {
         useSearchTerms: () => [V.intl.string(V.t["93ZDWE"])],
-        usePredicate: () => (0, I.bG)([DU.A], () => DU.A.getIgnoredIDs().length > 0),
+        usePredicate: () => (0, I.bG)([DL.A], () => DL.A.getIgnoredIDs().length > 0),
         Component: function () {
-            let e = (0, I.yK)([DU.A], () => DU.A.getIgnoredIDs());
-            return (0, x.jsx)(DF, { userIds: e, listType: "ignored" });
+            let e = (0, I.yK)([DL.A], () => DL.A.getIgnoredIDs());
+            return (0, x.jsx)(Dk, { userIds: e, listType: "ignored" });
         },
     }),
-    Dz = (0, S.zZ)(f.WebUserSettings.RESTRICTED_USERS_CATEGORY, {
+    DB = (0, S.zZ)(f.WebUserSettings.RESTRICTED_USERS_CATEGORY, {
         useTitle: () => V.intl.string(V.t["+Iryf3"]),
         useSubtitle: () =>
             V.intl.format(V.t["0aNQo9"], { helpArticle: ej.A.getArticleURL(_.MVz.STEALTH_REMEDIATION_FEATURE_GUIDE) }),
-        buildLayout: () => [DW, DB],
+        buildLayout: () => [DF, DW],
         usePredicate: function () {
-            let { hasBlockedUsers: e, hasIgnoredUsers: t } = (0, I.cf)([DU.A], () => ({
-                hasBlockedUsers: DU.A.getBlockedIDs().length > 0,
-                hasIgnoredUsers: DU.A.getIgnoredIDs().length > 0,
+            let { hasBlockedUsers: e, hasIgnoredUsers: t } = (0, I.cf)([DL.A], () => ({
+                hasBlockedUsers: DL.A.getBlockedIDs().length > 0,
+                hasIgnoredUsers: DL.A.getIgnoredIDs().length > 0,
             }));
             return t || e;
         },
     });
-var DH = n(22385),
-    DY = n(556534),
-    DK = n(111159),
-    Dq = n(152056),
-    DX = n(428031),
-    DZ = n(978433);
-let DQ = { label: () => V.intl.string(V.t["32u1Dx"]), value: "0" };
-var DJ = n(307863),
-    D$ = n(954225);
-function D0() {
-    return (0, DJ.e)() ? V.intl.string(V.t.PMsfcH) : V.intl.string(V.t.RAQUSN);
+var Dz = n(22385),
+    DH = n(556534),
+    DY = n(111159),
+    DK = n(152056),
+    Dq = n(428031),
+    DX = n(978433);
+let DZ = { label: () => V.intl.string(V.t["32u1Dx"]), value: "0" };
+var DQ = n(307863),
+    DJ = n(954225);
+function D$() {
+    return (0, DQ.e)() ? V.intl.string(V.t.PMsfcH) : V.intl.string(V.t.RAQUSN);
 }
-function D1(e, t) {
+function D0(e, t) {
     th.default.track(_.HAw.GUILD_DEFAULT_DMS_UPDATED, { default_guilds_restricted: e, applied_to_existing_guilds: t });
 }
-let D2 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_DMS_SETTING, {
-    useTitle: D0,
+let D1 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_DMS_SETTING, {
+    useTitle: D$,
     useSubtitle: function () {
-        let e = (0, DY.Tx)(),
-            t = (0, DY.q9)(),
-            n = (0, DJ.e)();
+        let e = (0, DH.Tx)(),
+            t = (0, DH.q9)(),
+            n = (0, DQ.e)();
         return "0" === e
             ? n
                 ? V.intl.string(V.t.XXGmuB)
@@ -26002,31 +25999,31 @@ let D2 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_DMS_SETTING, {
                 : V.intl.string(V.t.G7c3Xo);
     },
     useValue: function () {
-        let e = (0, DY.Tx)(),
+        let e = (0, DH.Tx)(),
             t = w.$s.useSetting().includes(e),
-            n = (0, DX.K)();
+            n = (0, Dq.K)();
         return "0" === e ? !n : !t;
     },
     useDisabled: function () {
         let e = (0, jz.uM)();
-        return "0" === (0, DY.Tx)() && e;
+        return "0" === (0, DH.Tx)() && e;
     },
     setValue: function (e) {
-        let t = DH.xk.getState().selectedGuildId;
+        let t = Dz.xk.getState().selectedGuildId;
         if ("0" === t) {
             var n;
             ((n = !e),
-                (0, Oo.O)({
+                (0, Oa.O)({
                     header: V.intl.string(V.t["uUr+GR"]),
                     body: V.intl.string(V.t.hjGJBp),
                     confirmText: V.intl.string(V.t.gm1Vej),
                     cancelText: V.intl.string(V.t.p89ACt),
                     confirmButtonColor: ob.$n.Colors.BRAND,
                     onConfirm: function () {
-                        (w.n6.updateSetting(n), D1(n, !1));
+                        (w.n6.updateSetting(n), D0(n, !1));
                     },
                     onCancel: function () {
-                        (w.n6.updateSetting(n), w.$s.updateSetting(n ? r8.A.getGuildIds() : []), D1(n, !0));
+                        (w.n6.updateSetting(n), w.$s.updateSetting(n ? r8.A.getGuildIds() : []), D0(n, !0));
                     },
                 }));
         } else {
@@ -26034,69 +26031,69 @@ let D2 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_DMS_SETTING, {
             (e ? n.delete(t) : n.add(t),
                 w.$s.updateSetting(Array.from(n)),
                 th.default.track(_.HAw.USER_SERVER_PRIVACY_SETTINGS_ACTION, {
-                    action: D$.m.DIRECT_MESSAGES_TOGGLE,
+                    action: DJ.m.DIRECT_MESSAGES_TOGGLE,
                     ingress: eL.bf.USER_SETTINGS_PRIVACY_SAFETY,
                     guild_id: t,
                 }));
         }
     },
 });
-var D3 = n(116774),
-    D5 = n(953298);
-function D4(e, t) {
+var D2 = n(116774),
+    D3 = n(953298);
+function D5(e, t) {
     th.default.track(_.HAw.GUILD_DEFAULT_MESSAGE_REQUEST_UPDATED, {
         default_guilds_restricted: e,
         applied_to_existing_guilds: t,
     });
 }
-function D6() {
+function D4() {
     return V.intl.string(V.t["3o2ojh"]);
 }
-let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
-        useTitle: D6,
+let D6 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
+        useTitle: D4,
         useSubtitle: function () {
-            let e = (0, DY.q9)(),
+            let e = (0, DH.q9)(),
                 t = ej.A.getArticleURL(_.MVz.MESSAGE_REQUESTS);
             return e
                 ? V.intl.format(V.t.WpnWLc, { helpdeskArticle: t })
                 : V.intl.format(V.t.wkm9a3, { helpdeskArticle: t });
         },
         useValue: function () {
-            let e = (0, DY.Tx)(),
-                t = (0, DX.K)(),
+            let e = (0, DH.Tx)(),
+                t = (0, Dq.K)(),
                 n = w.$s.useSetting().includes(e),
-                i = (0, D3.s)(),
+                i = (0, D2.s)(),
                 s = (0, jz.uM)(),
                 l = w.YX.useSetting(),
                 r = w.Zr.useSetting().includes(e);
             return !!i || ("0" === e && s ? !l : "0" === e ? !t && !l : !n && !r);
         },
         useDisabled: function () {
-            let e = (0, DY.Tx)(),
+            let e = (0, DH.Tx)(),
                 t = (0, jz.uM)(),
-                n = (0, DX.K)(),
+                n = (0, Dq.K)(),
                 i = w.$s.useSetting().includes(e),
-                s = (0, D3.s)();
+                s = (0, D2.s)();
             return "0" === e ? n || t || s : i || s;
         },
         setValue: function (e) {
-            let t = DH.xk.getState().selectedGuildId;
-            if (!e && (0, D5.w)())
+            let t = Dz.xk.getState().selectedGuildId;
+            if (!e && (0, D3.w)())
                 return void Cf.A.showAgeVerificationGetStartedModal({ entryPoint: Cp.q1.MESSAGE_REQUESTS_SETTINGS });
             if ("0" === t) {
                 var n;
                 ((n = !e),
-                    (0, Oo.O)({
+                    (0, Oa.O)({
                         header: V.intl.string(V.t.yAfu1p),
                         body: V.intl.string(V.t.Ry2z74),
                         confirmText: V.intl.string(V.t.gm1Vej),
                         cancelText: V.intl.string(V.t.p89ACt),
                         confirmButtonColor: ob.$n.Colors.BRAND,
                         onConfirm: function () {
-                            (w.YX.updateSetting(n), D4(n, !1));
+                            (w.YX.updateSetting(n), D5(n, !1));
                         },
                         onCancel: function () {
-                            (w.YX.updateSetting(n), w.Zr.updateSetting(n ? r8.A.getGuildIds() : []), D4(n, !0));
+                            (w.YX.updateSetting(n), w.Zr.updateSetting(n ? r8.A.getGuildIds() : []), D5(n, !0));
                         },
                     }));
             } else {
@@ -26104,26 +26101,26 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
                 (e ? n.delete(t) : n.add(t),
                     w.Zr.updateSetting(Array.from(n)),
                     th.default.track(_.HAw.USER_SERVER_PRIVACY_SETTINGS_ACTION, {
-                        action: D$.m.RESTRICT_GUILD_MESSAGE_REQUEST_TOGGLE,
+                        action: DJ.m.RESTRICT_GUILD_MESSAGE_REQUEST_TOGGLE,
                         ingress: eL.bf.USER_SETTINGS_PRIVACY_SAFETY,
                         guild_id: t,
                     }));
             }
         },
     }),
-    D7 = (0, S.E2)(f.WebUserSettings.PERMISSIONS_GUILD_SELECTOR, {
+    D8 = (0, S.E2)(f.WebUserSettings.PERMISSIONS_GUILD_SELECTOR, {
         useSearchTerms: function () {
-            return [D0(), D6()];
+            return [D$(), D4()];
         },
         Component: function () {
             let e,
                 t,
-                { selectedGuildId: n, setSelectedGuildId: i } = (0, DH.xk)(),
+                { selectedGuildId: n, setSelectedGuildId: i } = (0, Dz.xk)(),
                 s = (0, I.bG)([Ej.Ay], () => Ej.Ay.getFlattenedGuildIds()),
                 l = (0, I.bG)([r8.A], () => r8.A.getGuilds()),
                 r =
                     ((e = w.$s.useSetting()),
-                    (t = (0, DX.K)()),
+                    (t = (0, Dq.K)()),
                     (0, I.bG)(
                         [r8.A],
                         () => {
@@ -26135,13 +26132,13 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
                 a = s[0];
             T.useEffect(
                 () =>
-                    Dq.A.subscribe(
+                    DK.A.subscribe(
                         (e) => {
                             let { query: t } = e;
                             return t.trim();
                         },
                         (e, t) => {
-                            let n = DH.xk.getState().selectedGuildId;
+                            let n = Dz.xk.getState().selectedGuildId;
                             "" === t && "" !== e && "0" === n && null != a ? i(a) : "" === e && "0" !== n && i("0");
                         },
                         { equalityFn: (e, t) => e === t },
@@ -26152,16 +26149,16 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
                 let e = [];
                 return (
                     e.push({
-                        ...DQ,
-                        id: DQ.value,
-                        label: DQ.label(),
+                        ...DZ,
+                        id: DZ.value,
+                        label: DZ.label(),
                         leading: (0, x.jsx)("div", {
-                            className: DZ.KP,
-                            children: (0, x.jsx)(DK.ClydeIcon, {
+                            className: DX.KP,
+                            children: (0, x.jsx)(DY.ClydeIcon, {
                                 size: "sm",
                                 color: "white",
                                 "aria-hidden": !0,
-                                className: DZ.cl,
+                                className: DX.cl,
                             }),
                         }),
                     }),
@@ -26173,7 +26170,7 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
                                 label: n.name,
                                 value: n.id,
                                 leading: (0, x.jsx)(Ek.Ay, {
-                                    className: DZ.cl,
+                                    className: DX.cl,
                                     guild: n,
                                     size: Ek.Ay.Sizes.SMALLER,
                                     active: !0,
@@ -26198,7 +26195,7 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
                         (0, x.jsx)(n5.E, {
                             variant: "body-sm/normal",
                             color: "text-subtle",
-                            className: DZ.h_,
+                            className: DX.h_,
                             children: V.intl.format(V.t.uyBKps, {
                                 count: r,
                                 countHook: (e, t) =>
@@ -26213,26 +26210,26 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
             });
         },
     }),
-    D9 = (0, S.E2)(f.WebUserSettings.MESSAGE_REQUESTS_NOTICE_SETTING, {
+    D7 = (0, S.E2)(f.WebUserSettings.MESSAGE_REQUESTS_NOTICE_SETTING, {
         useSearchTerms: () => [],
         usePredicate: function () {
-            let e = (0, DY.Tx)(),
-                t = Oh();
+            let e = (0, DH.Tx)(),
+                t = OE();
             return "0" === e && null != t;
         },
         Component: function () {
-            let e = Oh(),
-                t = OE(jK.YA.AGE_CONFIRMATION_NOTICE, Cy),
-                n = OA(jK.YA.CONTENT_AND_SOCIAL_NOTICE, Cb);
+            let e = OE(),
+                t = OA(jK.YA.AGE_CONFIRMATION_NOTICE, Cy),
+                n = Om(jK.YA.CONTENT_AND_SOCIAL_NOTICE, Cb);
             switch (e) {
                 case "unconfirmed":
-                    return (0, x.jsx)(Om, {
+                    return (0, x.jsx)(Og, {
                         noticeType: jK.YA.AGE_CONFIRMATION_NOTICE,
                         body: V.intl.format(Cv.default.tGsCdS, { handleOnAgeGatedContentHook: t.handleLearnMore }),
                         button: { text: V.intl.string(Cv.default["cI+bc/"]), onClick: t.handleConfirmAge },
                     });
                 case "teen":
-                    return (0, x.jsx)(Om, {
+                    return (0, x.jsx)(Og, {
                         noticeType: jK.YA.CONTENT_AND_SOCIAL_NOTICE,
                         body: V.intl.format(Cv.default["5KHq55"], { handleOnAgeGatedContentHook: n }),
                     });
@@ -26241,24 +26238,24 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
             }
         },
     }),
-    Pe = (0, S.zZ)(f.WebUserSettings.PERMISSIONS_CATEGORY, {
+    D9 = (0, S.zZ)(f.WebUserSettings.PERMISSIONS_CATEGORY, {
         useTitle: () => V.intl.string(V.t.Y5GYcX),
         useSubnavLabel: () => V.intl.string(V.t.YUU0RF),
         useInlineNotice: function () {
             let e = jq(),
-                t = Dn();
-            if ("0" === (0, DY.Tx)()) return e ?? t;
+                t = Dt();
+            if ("0" === (0, DH.Tx)()) return e ?? t;
         },
-        buildLayout: () => [D7, D2, D8, D9],
+        buildLayout: () => [D8, D1, D6, D7],
     }),
-    Pt = (0, S.zZ)(f.WebUserSettings.SPAM_FILTERS_CATEGORY, {
+    Pe = (0, S.zZ)(f.WebUserSettings.SPAM_FILTERS_CATEGORY, {
         useTitle: () => V.intl.string(V.t.Qwuoic),
-        buildLayout: () => [DC],
+        buildLayout: () => [DN],
     }),
-    Pn = (0, S.zZ)(f.WebUserSettings.CONNECTED_GAMES_CATEGORY, {
+    Pt = (0, S.zZ)(f.WebUserSettings.CONNECTED_GAMES_CATEGORY, {
         useTitle: () => V.intl.string(V.t.RyvebU),
         useSubtitle: function () {
-            let { sortedGames: e } = O7();
+            let { sortedGames: e } = O8();
             function t(e, t) {
                 return (0, x.jsx)(
                     n5.E,
@@ -26282,7 +26279,7 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
         useSubnavLabel: () => V.intl.string(V.t.YpCiMt),
         useHeaderDecoration: () => {
             let e = (function () {
-                let { sortedGames: e } = O7();
+                let { sortedGames: e } = O8();
                 return T.useMemo(() => {
                     let t = e[0];
                     if (null == t) return null;
@@ -26317,21 +26314,21 @@ let D8 = (0, S.zD)(f.WebUserSettings.PERMISSIONS_MESSAGE_REQUESTS_SETTING, {
         initialize: () => {
             xj.A.fetch();
         },
-        buildLayout: () => [O6, O8, O5, O$],
+        buildLayout: () => [O4, O6, O3, OJ],
     }),
-    Pi = (0, S.t_)(f.WebUserSettings.MESSAGING_PERMISSIONS_PANEL, {
+    Pn = (0, S.t_)(f.WebUserSettings.MESSAGING_PERMISSIONS_PANEL, {
         useTitle: () => V.intl.string(V.t.Cz07t8),
-        buildLayout: () => [Dy, Pt, Pe, DL, Pn, Dz],
+        buildLayout: () => [D_, Pe, D9, DR, Pt, DB],
     }),
-    Ps = (0, S.i4)(f.WebUserSettings.MESSAGING_PERMISSIONS_SIDEBAR_ITEM, {
+    Pi = (0, S.i4)(f.WebUserSettings.MESSAGING_PERMISSIONS_SIDEBAR_ITEM, {
         useTitle: () => V.intl.string(V.t.Cz07t8),
-        icon: OQ.ChatShieldIcon,
-        buildLayout: () => [Pi],
+        icon: OZ.ChatShieldIcon,
+        buildLayout: () => [Pn],
     });
-var Pl = n(782603),
-    Pr = n(899847),
-    Pa = n(695515);
-let Po = (0, S.Hn)(f.WebUserSettings.MOBILE_NOTIFICATION_DELAY, {
+var Ps = n(782603),
+    Pl = n(899847),
+    Pr = n(695515);
+let Pa = (0, S.Hn)(f.WebUserSettings.MOBILE_NOTIFICATION_DELAY, {
         useTitle: () => V.intl.string(V.t["8rHeOr"]),
         useSubtitle: () => V.intl.string(V.t["eJE6+J"]),
         useValue: w.cU.useSetting,
@@ -26345,14 +26342,14 @@ let Po = (0, S.Hn)(f.WebUserSettings.MOBILE_NOTIFICATION_DELAY, {
                     label: V.intl.formatToPlainString(V.t.iXLF9W, { minutes: e }),
                 })),
     }),
-    Pu = (0, S.zD)(f.WebUserSettings.TEXT_TO_SPEECH_COMMAND, {
+    Po = (0, S.zD)(f.WebUserSettings.TEXT_TO_SPEECH_COMMAND, {
         useTitle: () => V.intl.string(V.t["btbS+Z"]),
         useSubtitle: () =>
             V.intl.format(V.t.Q5crhR, { onClick: () => (0, np.openUserSettings)(f.WebUserSettings.TTS_PLAYBACK_RATE) }),
         useValue: w.on.useSetting,
         setValue: w.on.updateSetting,
     }),
-    Pc = (0, S.Qx)(f.WebUserSettings.TEXT_TO_SPEECH_NOTIFICATIONS, {
+    Pu = (0, S.Qx)(f.WebUserSettings.TEXT_TO_SPEECH_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.JZxxGx),
         useSubtitle: () => V.intl.string(V.t.HDLtJl),
         useValue: () => (0, I.bG)([u4.A], () => u4.A.getTTSType()),
@@ -26366,11 +26363,11 @@ let Po = (0, S.Hn)(f.WebUserSettings.MOBILE_NOTIFICATION_DELAY, {
         },
         usePredicate: () => K.$j,
     }),
-    Pd = f.WebUserSettings.NOTIFICATIONS_ADVANCED_ACCORDION,
-    Pg = (0, S.bd)(Pd, {
+    Pc = f.WebUserSettings.NOTIFICATIONS_ADVANCED_ACCORDION,
+    Pd = (0, S.bd)(Pc, {
         useTitle: (e) => (e ? V.intl.string(V.t.RyimDk) : V.intl.string(V.t.CUICbO)),
         useCollapsedSubtitle: function () {
-            return tv(Pd, {
+            return tv(Pc, {
                 formatter: (e) => {
                     let { title: t, index: n } = e;
                     return "string" != typeof t
@@ -26381,21 +26378,21 @@ let Po = (0, S.Hn)(f.WebUserSettings.MOBILE_NOTIFICATION_DELAY, {
                 },
             });
         },
-        buildLayout: () => [Po, Pu, Pc],
+        buildLayout: () => [Pa, Po, Pu],
     }),
-    Pm = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_ADVANCED_CATEGORY, {
+    Pg = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_ADVANCED_CATEGORY, {
         useTitle: () => V.intl.string(V.t["31DySj"]),
-        buildLayout: () => [Pg],
+        buildLayout: () => [Pd],
     });
-var PA = n(538544);
-let PE = (0, S.zD)(f.WebUserSettings.CONTEXTUAL_MENTION_BADGE_COLORS, {
+var Pm = n(538544);
+let PA = (0, S.zD)(f.WebUserSettings.CONTEXTUAL_MENTION_BADGE_COLORS, {
         useTitle: () => V.intl.string(V.t["6qM+lz"]),
         useSubtitle: () => V.intl.string(V.t.B7YADZ),
-        usePredicate: () => (0, PA.V)("contextual_mention_badge_colors_setting").enabled,
+        usePredicate: () => (0, Pm.V)("contextual_mention_badge_colors_setting").enabled,
         useValue: w.GC.useSetting,
         setValue: w.GC.updateSetting,
     }),
-    Ph = (0, S.zD)(f.WebUserSettings.ENABLE_UNREAD_MESSAGE_BADGE, {
+    PE = (0, S.zD)(f.WebUserSettings.ENABLE_UNREAD_MESSAGE_BADGE, {
         useTitle: () => V.intl.string(V.t.VH8AIJ),
         useSubtitle: () => V.intl.string(V.t["9K4qwX"]),
         useValue: function () {
@@ -26403,54 +26400,54 @@ let PE = (0, S.zD)(f.WebUserSettings.CONTEXTUAL_MENTION_BADGE_COLORS, {
         },
         setValue: (e) => ce.default.setDisableUnreadBadge(!e),
     }),
-    PS = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_BADGES_CATEGORY, {
+    Ph = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_BADGES_CATEGORY, {
         useTitle: () => V.intl.string(V.t.l6w3Vj),
-        buildLayout: () => [Ph, PE],
+        buildLayout: () => [PE, PA],
     });
-var Pf = n(840559),
-    Pp = n(997187);
-let Pb = (0, ic.mj)({
+var PS = n(840559),
+    Pf = n(997187);
+let Pp = (0, ic.mj)({
     kind: "user",
     name: "2026-09-update-email-settings-copy-subtext",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var Px = n(723923);
-let PT = Px.px.map((e) =>
+var Pb = n(723923);
+let Px = Pb.px.map((e) =>
         (0, S.zD)(`${f.WebUserSettings.EMAIL_LIST_ITEM_PREFIX}${e.category}`, {
             useTitle: e.label,
             useSubtitle: e.subLabel,
             useValue: () =>
                 (function (e) {
-                    let { categories: t } = (0, I.cf)([Pp.A], () => Pp.A.getEmailSettings());
+                    let { categories: t } = (0, I.cf)([Pf.A], () => Pf.A.getEmailSettings());
                     return !!t[e];
                 })(e.category),
-            setValue: (t) => (0, Pf.CA)(e.category, t),
+            setValue: (t) => (0, PS.CA)(e.category, t),
         }),
     ),
-    PI = (0, S.Tf)(f.WebUserSettings.UNSUBSCRIBE_FROM_ALL_MARKETING_EMAILS, {
+    PT = (0, S.Tf)(f.WebUserSettings.UNSUBSCRIBE_FROM_ALL_MARKETING_EMAILS, {
         useTitle: () => V.intl.string(V.t.Ra9Pwk),
         useLabel: () => V.intl.string(V.t.KT1pBA),
         useDisabled: function () {
-            let { categories: e } = (0, I.cf)([Pp.A], () => Pp.A.getEmailSettings());
-            return Px.Zk.every((t) => !e[t]);
+            let { categories: e } = (0, I.cf)([Pf.A], () => Pf.A.getEmailSettings());
+            return Pb.Zk.every((t) => !e[t]);
         },
-        onClick: () => (0, Pf.NI)(),
+        onClick: () => (0, PS.NI)(),
         useVariant: () => "critical-secondary",
     }),
-    P_ = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_EMAIL_CATEGORY, {
+    PI = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_EMAIL_CATEGORY, {
         useTitle: () => V.intl.string(V.t["w/qqKK"]),
         useSubtitle: function () {
-            let { enabled: e } = Pb.useConfig({ location: "Email Settings Category" });
+            let { enabled: e } = Pp.useConfig({ location: "Email Settings Category" });
             return e ? V.intl.string(V.t.WViBDk) : void 0;
         },
         initialize: function () {
-            let { initialized: e } = Pp.A.getEmailSettings();
-            e || (0, Pf.cR)();
+            let { initialized: e } = Pf.A.getEmailSettings();
+            e || (0, PS.cR)();
         },
-        buildLayout: () => [...PT, PI],
+        buildLayout: () => [...Px, PT],
     }),
-    Py = (0, S.zD)(f.WebUserSettings.DESKTOP_NOTIFICATIONS, {
+    P_ = (0, S.zD)(f.WebUserSettings.DESKTOP_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t["/0WCll"]),
         useSubtitle: () => V.intl.string(V.t.wF9ih3),
         useValue: function () {
@@ -26458,56 +26455,56 @@ let PT = Px.px.map((e) =>
         },
         setValue: (e) => ce.default.setDesktopType(e ? _.nRU.ALL : _.nRU.NEVER),
     });
-var PN = n(832712),
-    PC = n(543465),
-    Pv = n(790782);
-let Pj = (0, S.zD)(f.WebUserSettings.EXPERIMENTAL_UNREADS, {
+var Py = n(832712),
+    PN = n(543465),
+    PC = n(790782);
+let Pv = (0, S.zD)(f.WebUserSettings.EXPERIMENTAL_UNREADS, {
     useTitle: () => V.intl.string(V.t["k6m/si"]),
     useSubtitle: () => V.intl.string(V.t.LGynPs),
-    useValue: () => (0, I.bG)([PC.Ay], () => PC.Ay.useNewNotifications),
+    useValue: () => (0, I.bG)([PN.Ay], () => PN.Ay.useNewNotifications),
     setValue: function (e) {
-        (PN.A.setAccountFlag(b5.i.USE_NEW_NOTIFICATIONS, e),
+        (Py.A.setAccountFlag(b5.i.USE_NEW_NOTIFICATIONS, e),
             e ||
                 (sT.w.set("turnedOffNewNotifications", !0),
                 th.default.track(_.HAw.NOTIFICATION_MIGRATION_OPTOUT, {
                     num_guilds_with_new_setting: r8.A.getGuildsArray().filter(
-                        (e) => PC.Ay.resolveGuildUnreadSetting(e) === Pv.e.ONLY_MENTIONS,
+                        (e) => PN.Ay.resolveGuildUnreadSetting(e) === PC.e.ONLY_MENTIONS,
                     ).length,
                 })));
     },
     usePredicate: () =>
         (0, I.bG)(
-            [io.default, PC.Ay],
+            [io.default, PN.Ay],
             () =>
                 io.default.getCurrentUser()?.isStaff() ||
                 io.default.getCurrentUser()?.isStaffPersonal() ||
-                PC.Ay.useNewNotifications,
+                PN.Ay.useNewNotifications,
         ),
 });
-var PO = n(534654);
-let PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
+var Pj = n(534654);
+let PO = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
         useTitle: () => V.intl.string(V.t.z9h8Ym),
         useSubtitle: () => V.intl.string(V.t.TummoQ),
         useValue: () => (0, I.bG)([u4.A], () => u4.A.screenDowntimeReminder),
         setValue: (e) => ce.default.setScreenDowntimeReminder(e),
         usePredicate: function () {
-            let e = (0, PO.A)(),
+            let e = (0, Pj.A)(),
                 t = (0, jE.Du)();
             return e && t;
         },
     }),
-    PP = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_SCHEDULE, {
+    PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_SCHEDULE, {
         useTitle: () => V.intl.string(V.t.onrAy7),
         useSubtitle: () => V.intl.string(V.t["/071J7"]),
         useValue: w.gY.useSetting,
         setValue: (e) => w.gY.updateSetting(e),
         usePredicate: function () {
-            let e = (0, PO.A)(),
+            let e = (0, Pj.A)(),
                 t = (0, jE.Du)();
             return e && t;
         },
     }),
-    PR = (0, S.zD)(f.WebUserSettings.FRIEND_ANNIVERSARY_NOTIFICATIONS, {
+    PP = (0, S.zD)(f.WebUserSettings.FRIEND_ANNIVERSARY_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.NjOMvh),
         useValue: w.oz.useSetting,
         setValue: function (e) {
@@ -26519,7 +26516,7 @@ let PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
         },
         useSearchTerms: () => [V.intl.string(V.t.hi4dSk)],
     }),
-    PL = (0, S.zD)(f.WebUserSettings.FRIEND_ONLINE_NOTIFICATIONS, {
+    PR = (0, S.zD)(f.WebUserSettings.FRIEND_ONLINE_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.sQQgFj),
         useValue: w.NR.useSetting,
         setValue: function (e) {
@@ -26530,7 +26527,7 @@ let PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     }),
-    PU = (0, S.zD)(f.WebUserSettings.GO_LIVE_NOTIFICATIONS, {
+    PL = (0, S.zD)(f.WebUserSettings.GO_LIVE_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.FSNIvs),
         useValue: w.Yh.useSetting,
         setValue: function (e) {
@@ -26541,7 +26538,7 @@ let PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     }),
-    PG = (0, S.zD)(f.WebUserSettings.PROFILE_UPDATES_NOTIFICATIONS, {
+    PU = (0, S.zD)(f.WebUserSettings.PROFILE_UPDATES_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.xBLMhQ),
         useValue: w.T3.useSetting,
         setValue: function (e) {
@@ -26552,8 +26549,8 @@ let PD = (0, S.zD)(f.WebUserSettings.SCREEN_DOWNTIME_REMINDER, {
                 }));
         },
     });
-var PM = n(815807);
-let Pw = (0, S.Hn)(f.WebUserSettings.REACTION_NOTIFICATIONS, {
+var PG = n(815807);
+let PM = (0, S.Hn)(f.WebUserSettings.REACTION_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.Wxj9Hp),
         useOptions: () => [
             { id: "enabled", label: V.intl.string(V.t["9x/RtT"]), value: e1.Tz.NOTIFICATIONS_ENABLED },
@@ -26561,9 +26558,9 @@ let Pw = (0, S.Hn)(f.WebUserSettings.REACTION_NOTIFICATIONS, {
             { id: "disabled", label: V.intl.string(V.t["xu+UDU"]), value: e1.Tz.NOTIFICATIONS_DISABLED },
         ],
         useValue: w.Zp.useSetting,
-        setValue: (e) => (0, PM.n4)(e, w.Zp.getSetting()),
+        setValue: (e) => (0, PG.n4)(e, w.Zp.getSetting()),
     }),
-    PV = (0, S.zD)(f.WebUserSettings.SERVER_TRENDING_NOTIFICATIONS, {
+    Pw = (0, S.zD)(f.WebUserSettings.SERVER_TRENDING_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t["k51K1+"]),
         useValue: w.Qr.useSetting,
         setValue: function (e) {
@@ -26575,13 +26572,13 @@ let Pw = (0, S.Hn)(f.WebUserSettings.REACTION_NOTIFICATIONS, {
         },
         usePredicate: () => !1,
     }),
-    Pk = (0, ic.mj)({
+    PV = (0, ic.mj)({
         kind: "user",
         name: "2026-04-upcoming-server-event",
         defaultConfig: { showSettingsToggle: !1 },
         variations: { 1: { showSettingsToggle: !0 }, 2: { showSettingsToggle: !0 }, 3: { showSettingsToggle: !0 } },
     }),
-    PF = (0, S.zD)(f.WebUserSettings.UPCOMING_SERVER_EVENT_NOTIFICATIONS, {
+    Pk = (0, S.zD)(f.WebUserSettings.UPCOMING_SERVER_EVENT_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.G8NPz6),
         useValue: w.zS.useSetting,
         setValue: function (e) {
@@ -26591,155 +26588,155 @@ let Pw = (0, S.Hn)(f.WebUserSettings.REACTION_NOTIFICATIONS, {
                     upcoming_server_event_notifications: e,
                 }));
         },
-        usePredicate: () => Pk.useConfig({ location: "UpcomingServerEventNotifications" }).showSettingsToggle,
+        usePredicate: () => PV.useConfig({ location: "UpcomingServerEventNotifications" }).showSettingsToggle,
     }),
-    PW = (0, S.FW)(f.WebUserSettings.NOTIFICATION_SELECTION_FIELD_SET, {
+    PF = (0, S.FW)(f.WebUserSettings.NOTIFICATION_SELECTION_FIELD_SET, {
         variant: "compact",
         useTitle: () => V.intl.string(V.t.FEVRDV),
-        buildLayout: () => [PU, PR, PL, PV, PF, PG, Pw],
+        buildLayout: () => [PL, PP, PR, Pw, Pk, PU, PM],
     }),
-    PB = (0, S.zD)(f.WebUserSettings.TASK_BAR_FLASHING, {
+    PW = (0, S.zD)(f.WebUserSettings.TASK_BAR_FLASHING, {
         useTitle: () => V.intl.string(V.t.xSmFQG),
         useSubtitle: () => V.intl.string(V.t.bd4j4x),
         useValue: () => (0, I.bG)([u4.A], () => u4.A.taskbarFlash),
         setValue: (e) => ce.default.setTaskbarFlash(e),
         usePredicate: () => (0, nv.uF)(),
     }),
-    Pz = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_OVERVIEW_CATEGORY, {
+    PB = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_OVERVIEW_CATEGORY, {
         useTitle: () => V.intl.string(V.t["/dp6yY"]),
-        buildLayout: () => [Py, PB, PW, Pj, PP, PD],
+        buildLayout: () => [P_, PW, PF, Pv, PD, PO],
     });
-var PH = n(965957),
-    PY = n(312671),
-    PK = n(235079);
-let Pq = (0, S.zD)(f.WebUserSettings.NOTIFICATION_HOLIDAY_SOUNDPACK, {
+var Pz = n(965957),
+    PH = n(312671),
+    PY = n(235079);
+let PK = (0, S.zD)(f.WebUserSettings.NOTIFICATION_HOLIDAY_SOUNDPACK, {
     useTitle: () => {
         let e = u6.A.useHolidaySoundpack();
         return null == e ? "" : V.intl.format(V.t["E/OyBr"], { soundpack: V.intl.string(e.soundpackLabel) });
     },
     useValue: function () {
-        let e = (0, I.bG)([PY.A], () => PY.A.getSoundpack()),
+        let e = (0, I.bG)([PH.A], () => PH.A.getSoundpack()),
             t = u6.A.useHolidaySoundpack();
         return e === t?.soundpack;
     },
     setValue: function (e) {
         let t = u6.A.getHolidaySoundpack();
-        (tx()(null != t, "predicate should fail if no soundpack is available"), (0, PH.p)(e ? t : PK.i.CLASSIC));
+        (tx()(null != t, "predicate should fail if no soundpack is available"), (0, Pz.p)(e ? t : PY.i.CLASSIC));
     },
     usePredicate: u6.A.useIsEligible,
 });
-var PX = n(970931);
-let PZ = {
+var Pq = n(970931);
+let PX = {
         useTitle: () => V.intl.string((0, eE.dU)(V.t.jD1qzM, eh.default.rerEAw)),
         sound: "message1",
-        useDisabled: PX.kB,
-        useDisabledMessage: () => ((0, PX.kB)() ? V.intl.string(V.t.cIRG0s) : void 0),
+        useDisabled: Pq.kB,
+        useDisabledMessage: () => ((0, Pq.kB)() ? V.intl.string(V.t.cIRG0s) : void 0),
     },
-    PQ = { useTitle: () => V.intl.string(V.t.XBrJT6), sound: "call_ringing" },
-    PJ = cs(PZ),
-    P$ = (0, S.zD)(f.WebUserSettings.SELECTED_CHANNEL_NOTIFICATIONS, {
+    PZ = { useTitle: () => V.intl.string(V.t.XBrJT6), sound: "call_ringing" },
+    PQ = cs(PX),
+    PJ = (0, S.zD)(f.WebUserSettings.SELECTED_CHANNEL_NOTIFICATIONS, {
         useTitle: () => V.intl.string(V.t.TzjwV9),
         useSubtitle: () => V.intl.format(V.t.OOiGCM, { onClick: () => ci("message3") }),
         useValue: () => {
-            let e = PJ.useValue();
+            let e = PQ.useValue();
             return (0, I.bG)([u4.A], () => u4.A.getNotifyMessagesInSelectedChannel()) && e;
         },
         setValue: (e) => ce.default.setNotifyMessagesInSelectedChannel(e),
-        useDisabled: () => !PJ.useValue(),
+        useDisabled: () => !PQ.useValue(),
     }),
-    P0 = (0, S.zD)(f.WebUserSettings.DISABLE_ALL_NOTIFICATION_SOUNDS, {
+    P$ = (0, S.zD)(f.WebUserSettings.DISABLE_ALL_NOTIFICATION_SOUNDS, {
         useTitle: () => V.intl.string(V.t["2ZhCOd"]),
         useSubtitle: () => V.intl.string(V.t.EAKdPr),
         useValue: () => (0, I.bG)([u4.A], () => u4.A.getDisableAllSounds()),
         setValue: (e) => ce.default.toggleDisableAllSounds(e),
     }),
-    P1 = (0, S.D1)(f.WebUserSettings.NOTIFICATION_SOUNDS_LIST, {
+    P0 = (0, S.D1)(f.WebUserSettings.NOTIFICATION_SOUNDS_LIST, {
         initialize: function () {
             return () => {
                 cn();
             };
         },
-        buildLayout: () => [PJ, P$, cs(PQ), P0],
+        buildLayout: () => [PQ, PJ, cs(PZ), P$],
     }),
-    P2 = (0, S.AK)(f.WebUserSettings.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
+    P1 = (0, S.AK)(f.WebUserSettings.NOTIFICATIONS_TO_VOICE_AND_VIDEO_SOUNDS_NAVIGATOR, {
         useSubtitle: () => V.intl.string(V.t["MMy+lm"]),
         useSearchTerms: () => [V.intl.string(V.t["MMy+lm"])],
         destinationKey: f.WebUserSettings.SOUNDS_CATEGORY,
         useDisplayTitle: () => (0, eE.c8)(V.intl.string(eh.default["+1fmVi"])),
     }),
-    P3 = (0, S.gN)(f.WebUserSettings.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [P2] }),
-    P5 = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_SOUNDS_CATEGORY, {
+    P2 = (0, S.gN)(f.WebUserSettings.NOTIFICATIONS_SOUNDS_RELATED_SETTINGS, { buildLayout: () => [P1] }),
+    P3 = (0, S.zZ)(f.WebUserSettings.NOTIFICATIONS_SOUNDS_CATEGORY, {
         useTitle: () => V.intl.string(V.t.LweOYy),
-        buildLayout: () => [Pq, P1, P3],
+        buildLayout: () => [PK, P0, P2],
     }),
-    P4 = (0, S.t_)(f.WebUserSettings.NOTIFICATIONS_PANEL, {
+    P5 = (0, S.t_)(f.WebUserSettings.NOTIFICATIONS_PANEL, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
         initialize: () => {
-            null != Pa.A.getAgeGroup() || Pa.A.isLoading() || (Pa.A.canRefetch() && Pr.Ay.initialPageLoad());
+            null != Pr.A.getAgeGroup() || Pr.A.isLoading() || (Pr.A.canRefetch() && Pl.Ay.initialPageLoad());
         },
-        buildLayout: () => [Pz, P5, PS, P_, Pm],
+        buildLayout: () => [PB, P3, Ph, PI, Pg],
     }),
-    P6 = (0, S.i4)(f.WebUserSettings.NOTIFICATIONS_SIDEBAR_ITEM, {
+    P4 = (0, S.i4)(f.WebUserSettings.NOTIFICATIONS_SIDEBAR_ITEM, {
         useTitle: () => V.intl.string(V.t.HcoRu0),
-        icon: Pl.BellIcon,
-        buildLayout: () => [P4],
+        icon: Ps.BellIcon,
+        buildLayout: () => [P5],
     }),
-    P8 = (0, S.WI)(f.WebUserSettings.USER_SECTION, {
+    P6 = (0, S.WI)(f.WebUserSettings.USER_SECTION, {
         useTitle: () => V.intl.string(V.t.ShSTDe),
         hideTitle: !0,
-        buildLayout: () => [jL, OZ, Ps, P6],
+        buildLayout: () => [jL, OX, Pi, P4],
     });
-var P7 = n(387758),
-    P9 = n(271866),
-    Re = n(147964),
-    Rt = n(868511);
-let Rn = (0, S.zD)(f.WebUserSettings.APPLICATION_TEST_MODE, {
+var P8 = n(387758),
+    P7 = n(271866),
+    P9 = n(147964),
+    Re = n(868511);
+let Rt = (0, S.zD)(f.WebUserSettings.APPLICATION_TEST_MODE, {
         useTitle: () => V.intl.string(V.t.erOqlh),
         useSubtitle: () => V.intl.string(V.t["52hMnD"]),
         usePredicate: w.Q_.useSetting,
-        useValue: () => (0, I.bG)([Re.A], () => null != Re.A.testModeApplicationId),
+        useValue: () => (0, I.bG)([P9.A], () => null != P9.A.testModeApplicationId),
         setValue: (e) => {
-            e ? (0, rJ.qf)((e) => (0, x.jsx)(Rt.A, { ...e })) : P9.cL();
+            e ? (0, rJ.qf)((e) => (0, x.jsx)(Re.A, { ...e })) : P7.cL();
         },
     }),
-    Ri = (0, S.zD)(f.WebUserSettings.DEVELOPER_MODE, {
+    Rn = (0, S.zD)(f.WebUserSettings.DEVELOPER_MODE, {
         useTitle: () => V.intl.string(V.t.ObIb1Q),
         useSubtitle: () => V.intl.format(V.t["CY6q/Q"], { apiDocsUrl: _.X7G.API_DOCS }),
         useValue: w.Q_.useSetting,
         setValue: w.Q_.updateSetting,
         usePredicate: () => gi.p5,
     }),
-    Rs = (0, S.zZ)(f.WebUserSettings.DEVELOPER_CATEGORY, { buildLayout: () => [Ri, Rn] }),
-    Rl = (0, S.t_)(f.WebUserSettings.DEVELOPER_PANEL, {
+    Ri = (0, S.zZ)(f.WebUserSettings.DEVELOPER_CATEGORY, { buildLayout: () => [Rn, Rt] }),
+    Rs = (0, S.t_)(f.WebUserSettings.DEVELOPER_PANEL, {
+        useTitle: () => V.intl.string(V.t["0BRxRp"]),
+        buildLayout: () => [Ri],
+    }),
+    Rl = (0, S.i4)(f.WebUserSettings.DEVELOPER_SIDEBAR_ITEM, {
+        icon: P8.AngleBracketsIcon,
         useTitle: () => V.intl.string(V.t["0BRxRp"]),
         buildLayout: () => [Rs],
-    }),
-    Rr = (0, S.i4)(f.WebUserSettings.DEVELOPER_SIDEBAR_ITEM, {
-        icon: P7.AngleBracketsIcon,
-        useTitle: () => V.intl.string(V.t["0BRxRp"]),
-        buildLayout: () => [Rl],
     });
-var Ra = n(70688),
-    Ro = n(830215);
-let Ru = (0, S.i4)(f.WebUserSettings.LOGOUT_SIDEBAR_ITEM, {
+var Rr = n(70688),
+    Ra = n(830215);
+let Ro = (0, S.i4)(f.WebUserSettings.LOGOUT_SIDEBAR_ITEM, {
         variant: "destructive",
         useTitle: () => V.intl.string(V.t["2jxGer"]),
-        icon: Ra.DoorExitIcon,
+        icon: Rr.DoorExitIcon,
         onClick: () => {
             (0, sJ.A)({
                 title: V.intl.string(V.t["2jxGer"]),
                 subtitle: V.intl.string(V.t.SUnWBB),
                 confirmText: V.intl.string(V.t["2jxGer"]),
                 onConfirm: () => {
-                    Ro.A.logout("settings");
+                    Ra.A.logout("settings");
                 },
             });
         },
         buildLayout: () => [],
     }),
-    Rc = (0, S.WI)(f.WebUserSettings.UTILITY_SECTION, {
+    Ru = (0, S.WI)(f.WebUserSettings.UTILITY_SECTION, {
         useTitle: () => V.intl.string(V.t["2kOEFe"]),
         hideTitle: !0,
-        buildLayout: () => [Rr, Ru],
+        buildLayout: () => [Rl, Ro],
     }),
-    Rd = (0, S.Hr)({ buildLayout: () => [Cm, P8, pb, cw, _Q, bH, Rc], analyticsKey: "user_settings" });
+    Rc = (0, S.Hr)({ buildLayout: () => [Cm, P6, pb, cw, _Q, bH, Ru], analyticsKey: "user_settings" });

@@ -879,6 +879,8 @@ function e2(e) {
                                   eq({
                                       type: "AD_PERSONALIZATION_TOGGLES_RESTRICTED",
                                       disabled: e.ad_personalization_toggles_disabled,
+                                      firstPartyLocked: e.ad_personalization_first_party_locked,
+                                      thirdPartyLocked: e.ad_personalization_third_party_locked,
                                   }),
                               eq({
                                   type: "PINOT_MEMBER_SETTING_STATE",
