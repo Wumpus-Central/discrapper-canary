@@ -6,17 +6,16 @@ var i = n(477900),
     o = n(621466),
     d = n(821609),
     u = n(972213),
-    c = n(127334),
-    _ = n(456501),
-    E = n(707597),
-    f = n(20619),
-    A = n(693755),
-    h = n(457864),
-    I = n(131872),
-    p = n(231164),
-    m = n(652215),
-    g = n(146587),
-    T = n(132977);
+    c = n(456501),
+    _ = n(707597),
+    E = n(20619),
+    f = n(693755),
+    A = n(457864),
+    h = n(131872),
+    I = n(231164),
+    p = n(652215),
+    m = n(146587),
+    g = n(132977);
 n.d(
     t,
     {},
@@ -26,37 +25,38 @@ n.d(
                     id: t,
                     channelId: n,
                     messageId: a,
-                    floating: S,
-                    frozen: N,
-                    position: C,
-                    width: O,
-                    aspectRatio: R,
-                    fixedHeight: y,
-                    sizeBounds: L,
-                    mountRef: b,
-                    toolbarElementRef: D,
-                    toolbar: v,
+                    floating: T,
+                    frozen: S,
+                    position: N,
+                    width: C,
+                    aspectRatio: O,
+                    fixedHeight: R,
+                    sizeBounds: y,
+                    mountRef: L,
+                    toolbarElementRef: b,
+                    toolbar: D,
+                    anchorRef: v,
                 } = e,
                 P = {
-                    position: C,
-                    width: O,
-                    aspectRatio: R,
-                    fixedHeight: y,
-                    sizeBounds: L,
+                    position: N,
+                    width: C,
+                    aspectRatio: O,
+                    fixedHeight: R,
+                    sizeBounds: y,
                     maxX: window.innerWidth,
                     maxY: window.innerHeight,
                 },
                 [M, U] = r.useState(P);
-            N || (0, l.isEqual)(M, P) || U(P);
+            S || (0, l.isEqual)(M, P) || U(P);
             let w = r.useRef(null);
-            return (0, i.jsx)(h.S8, {
+            return (0, i.jsx)(A.S8, {
                 ref: w,
                 id: t,
                 dragHandleSelector: "[data-media-pip-drag]",
                 isMediaPip: !0,
                 dragInsetTop: 40,
                 position: M.position,
-                hidden: !S,
+                hidden: !T,
                 maxX: M.maxX,
                 maxY: M.maxY,
                 edgeOffsetTop: 80,
@@ -68,42 +68,42 @@ n.d(
                 fixedHeight: M.fixedHeight,
                 roundCorners: !0,
                 resizeConfig: { minWidth: M.sizeBounds.minWidth, maxWidth: M.sizeBounds.maxWidth, allowOvershoot: !1 },
-                onResizeEnd: (e) => (0, f.CS)((0, A.LI)(e, L)),
-                onDragStart: v.handleDragStart,
-                onDragRelease: v.handleDragRelease,
-                onDragSettle: v.handleDragSettle,
-                onMove: (e, t) => (0, f._h)(t),
+                onResizeEnd: (e) => (0, E.CS)((0, f.LI)(e, y)),
+                onDragStart: D.handleDragStart,
+                onDragRelease: D.handleDragRelease,
+                onDragSettle: D.handleDragSettle,
+                onMove: (e, t) => (0, E._h)(t),
                 children: (0, i.jsxs)("div", {
-                    className: T.MT,
+                    className: g.MT,
                     "data-media-pip-window": !0,
-                    onMouseEnter: () => v.handleHoverChange(t, !0),
+                    onMouseEnter: () => D.handleHoverChange(t, !0),
                     onMouseLeave: (e) => {
                         ((0, o.vq)(e.relatedTarget, Element) && e.currentTarget.contains(e.relatedTarget)) ||
-                            v.handleHoverChange(t, !1);
+                            D.handleHoverChange(t, !1);
                     },
                     children: [
                         (0, i.jsx)(d.N, {
-                            theme: m.NJ8.DARK,
+                            theme: p.NJ8.DARK,
                             children: (e) =>
-                                (0, i.jsx)(I.A, {
+                                (0, i.jsx)(h.A, {
                                     fitControls: !0,
-                                    toolbarElementRef: D,
-                                    className: s()(T.ne, e),
-                                    shown: v.isToolbarShown(t),
-                                    snapping: v.isSnapping(t),
+                                    toolbarElementRef: b,
+                                    className: s()(g.ne, e),
+                                    shown: D.isToolbarShown(t),
+                                    snapping: D.isSnapping(t),
                                     actions: (0, i.jsxs)(i.Fragment, {
                                         children: [
-                                            (0, i.jsx)(E.A, { channelId: n, messageId: a }),
-                                            (0, i.jsx)(p.A, {
-                                                label: g.intl.string(g.t.cpT0Cq),
+                                            (0, i.jsx)(_.A, { channelId: n, messageId: a }),
+                                            (0, i.jsx)(I.A, {
+                                                label: m.intl.string(m.t.cpT0Cq),
                                                 icon: u.XLargeIcon,
-                                                onClick: () => (0, c.Ly)(t),
+                                                onClick: () => (0, E.ci)(t),
                                             }),
                                         ],
                                     }),
-                                    children: (0, i.jsx)(_.A, {
+                                    children: (0, i.jsx)(c.A, {
                                         onPointerDown: (e) => {
-                                            (v.handlePress(t, e.currentTarget, e.nativeEvent, !0),
+                                            (D.handlePress(t, e.currentTarget, e.nativeEvent, !0),
                                                 w.current?.startHandleDrag(e.nativeEvent));
                                         },
                                         onKeyDown: (e) => {
@@ -113,25 +113,26 @@ n.d(
                                             let t =
                                                     "ArrowRight" === e.key ||
                                                     ("ArrowLeft" !== e.key &&
-                                                        [m.CUs.TOP_RIGHT, m.CUs.BOTTOM_RIGHT].includes(C)),
+                                                        [p.CUs.TOP_RIGHT, p.CUs.BOTTOM_RIGHT].includes(N)),
                                                 n =
                                                     "ArrowDown" === e.key ||
                                                     ("ArrowUp" !== e.key &&
-                                                        [m.CUs.BOTTOM_LEFT, m.CUs.BOTTOM_RIGHT].includes(C));
-                                            (0, f._h)(
+                                                        [p.CUs.BOTTOM_LEFT, p.CUs.BOTTOM_RIGHT].includes(N));
+                                            (0, E._h)(
                                                 n
                                                     ? t
-                                                        ? m.CUs.BOTTOM_RIGHT
-                                                        : m.CUs.BOTTOM_LEFT
+                                                        ? p.CUs.BOTTOM_RIGHT
+                                                        : p.CUs.BOTTOM_LEFT
                                                     : t
-                                                      ? m.CUs.TOP_RIGHT
-                                                      : m.CUs.TOP_LEFT,
+                                                      ? p.CUs.TOP_RIGHT
+                                                      : p.CUs.TOP_LEFT,
                                             );
                                         },
                                     }),
                                 }),
                         }),
-                        (0, i.jsx)("div", { ref: b, className: T.uC }),
+                        (0, i.jsx)("div", { ref: L, className: g.uC }),
+                        (0, i.jsx)("div", { ref: v, className: g.Y3 }),
                     ],
                 }),
             });

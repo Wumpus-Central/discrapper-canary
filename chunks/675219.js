@@ -38,7 +38,7 @@ let M = {
         [m.C.PAST_DUE_MAGIC_LINK_CHECKOUT]: { allowGiftCustomization: !1 },
     },
     I = (0, n.lazy)(() =>
-        Promise.all([a.e(339384), a.e(154791), a.e(725246), a.e(476375), a.e(208430)])
+        Promise.all([a.e(284634), a.e(154791), a.e(725246), a.e(476375), a.e(208430)])
             .then(a.bind(a, 427325))
             .then((e) => {
                 let { UnifiedCheckoutInstance: t } = e;
@@ -241,7 +241,7 @@ class R {
             return (0, i.mM)(
                 async () => {
                     let { UnifiedCheckoutInstance: e } = await Promise.all([
-                        a.e(339384),
+                        a.e(284634),
                         a.e(154791),
                         a.e(725246),
                         a.e(476375),

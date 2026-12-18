@@ -321,7 +321,7 @@ function eI(e, t, n) {
                 l.e(955410),
                 l.e(518264),
                 l.e(225084),
-                l.e(991625),
+                l.e(284634),
                 l.e(230029),
                 l.e(35316),
                 l.e(762831),
@@ -630,12 +630,12 @@ var eQ = l(83827),
     e8 = l(396583),
     e4 = l(46653),
     e9 = l(994500);
-function e5(e, t) {
+function e7(e, t) {
     let l = t.user_id,
         n = (0, M.bG)([e4.default], () => e4.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
-function e7(e) {
+function e5(e) {
     return (0, M.bG)([e9.A], () => (e9.A.isBlocked(e) ? "blocked" : e9.A.isIgnored(e) ? "ignored" : null), [e]);
 }
 function te(e) {
@@ -677,7 +677,7 @@ function ti(e) {
             onClick: u,
             metricWidth: m,
         } = e,
-        x = e5(t, l),
+        x = e7(t, l),
         f = l.application_ids[0],
         h = null != f ? eh(a, f) : void 0,
         g = l.user_id,
@@ -716,7 +716,7 @@ function ti(e) {
 }
 function ts(e) {
     let { guildId: t, entry: l, identity: n, lastPlayedGame: s, onClick: a } = e,
-        r = e7(l.user_id),
+        r = e5(l.user_id),
         d = null != r,
         c = (0, i.jsxs)(i.Fragment, {
             children: [
@@ -1047,8 +1047,8 @@ function tN(e) {
             onClick: u,
         } = e,
         m = eg(r, l.application_ids),
-        x = e5(t, l),
-        f = e7(l.user_id),
+        x = e7(t, l),
+        f = e5(l.user_id),
         h = null != f,
         { primary: g, secondaryShort: p } = eH(l, a),
         v = 1 === n ? B._3.SIZE_72 : B._3.SIZE_40,
@@ -1772,8 +1772,8 @@ function t4(e) {
     });
 }
 var t9 = l(770178),
-    t5 = l(104171),
-    t7 = l(619019),
+    t7 = l(104171),
+    t5 = l(619019),
     le = l(165862),
     lt = l(477782),
     ll = l(950305),
@@ -2026,13 +2026,13 @@ function lj(e) {
             d.length > 0 &&
                 (0, i.jsx)("div", {
                     className: lf.WM,
-                    children: (0, i.jsx)(t5.Ay, {
+                    children: (0, i.jsx)(t7.Ay, {
                         users: d,
                         guildId: t,
-                        size: t5.DN.SIZE_24,
+                        size: t7.DN.SIZE_24,
                         max: d.length,
                         renderUser: function (e) {
-                            return e instanceof t7.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
+                            return e instanceof t5.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
                         },
                         count: n,
                         hideMoreUsers: o <= 0,
@@ -2338,7 +2338,7 @@ function lX(e) {
                                     l.e(174554),
                                     l.e(116815),
                                     l.e(813057),
-                                    l.e(991625),
+                                    l.e(284634),
                                     l.e(230029),
                                     l.e(891089),
                                     l.e(728925),
@@ -2353,7 +2353,7 @@ function lX(e) {
                                     l.e(650195),
                                     l.e(778082),
                                     l.e(67702),
-                                    l.e(504026),
+                                    l.e(662387),
                                     l.e(31544),
                                     l.e(547859),
                                     l.e(303350),
@@ -2416,9 +2416,9 @@ function lX(e) {
                                     l.e(695765),
                                     l.e(927719),
                                     l.e(361079),
-                                    l.e(264236),
                                     l.e(481647),
                                     l.e(749248),
+                                    l.e(264236),
                                     l.e(900361),
                                     l.e(721690),
                                     l.e(832817),
@@ -2450,7 +2450,6 @@ function lX(e) {
                                     l.e(121435),
                                     l.e(398793),
                                     l.e(592731),
-                                    l.e(348471),
                                     l.e(317225),
                                     l.e(53374),
                                     l.e(834386),
@@ -2491,9 +2490,9 @@ function lX(e) {
                                     l.e(628971),
                                     l.e(488990),
                                     l.e(136015),
+                                    l.e(348471),
                                     l.e(924862),
                                     l.e(130674),
-                                    l.e(371482),
                                     l.e(912773),
                                     l.e(68904),
                                     l.e(138048),
@@ -2525,6 +2524,7 @@ function lX(e) {
                                     l.e(807771),
                                     l.e(995950),
                                     l.e(257197),
+                                    l.e(371482),
                                     l.e(115754),
                                     l.e(888961),
                                     l.e(357462),
@@ -2697,8 +2697,8 @@ function l4(e) {
           });
 }
 var l9 = l(803613),
-    l5 = l(682348),
-    l7 = l(73152),
+    l7 = l(682348),
+    l5 = l(73152),
     ne = l(280911);
 function nt(e) {
     let { guildId: t, isCompact: l } = e,
@@ -2770,7 +2770,7 @@ function nl(e) {
                 (0, i.jsx)("span", {
                     className: ne.eu,
                     "aria-hidden": !0,
-                    children: (0, i.jsx)(l5.UserPlatformIcon, {
+                    children: (0, i.jsx)(l7.UserPlatformIcon, {
                         size: "sm",
                         color: o.A.colors.ICON_DEFAULT,
                         "aria-hidden": !0,
@@ -2805,7 +2805,7 @@ function nn(e) {
             (0, i.jsx)(H.$, {
                 variant: "secondary",
                 size: "sm",
-                icon: a ? void 0 : l7.LinkPlusIcon,
+                icon: a ? void 0 : l5.LinkPlusIcon,
                 text: a ? C.intl.string(C.t.KY0ilj) : C.intl.string(J.default.jB1fWC),
                 onClick: () => {
                     (r(),
@@ -2816,7 +2816,7 @@ function nn(e) {
                                     l.e(955410),
                                     l.e(518264),
                                     l.e(225084),
-                                    l.e(991625),
+                                    l.e(284634),
                                     l.e(230029),
                                     l.e(35316),
                                     l.e(13566),
@@ -3486,11 +3486,11 @@ var nX = l(485845),
     n8 = l(712440),
     n4 = l(733110),
     n9 = l(488926),
-    n5 = l(487887);
-async function n7(e) {
-    null == ed.A.getApplication(n5.NW) && (await (0, n3.TA)(n5.NW));
-    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
-    return await (0, n2.su)({ channelId: e, applicationId: n5.NW, isStart: t, renderInFramePool: !0 });
+    n7 = l(487887);
+async function n5(e) {
+    null == ed.A.getApplication(n7.NW) && (await (0, n3.TA)(n7.NW));
+    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n7.NW);
+    return await (0, n2.su)({ channelId: e, applicationId: n7.NW, isStart: t, renderInFramePool: !0 });
 }
 let ie = [];
 var it = l(344351),
@@ -4047,7 +4047,7 @@ let ir = {
                     () => {
                         let e = n6.Ay.getCurrentEmbeddedActivity();
                         return null == e ||
-                            e.applicationId !== n5.NW ||
+                            e.applicationId !== n7.NW ||
                             e.location.kind !== it.T.GUILD_CHANNEL ||
                             e.location.channel_id !== n
                             ? null
@@ -4059,15 +4059,15 @@ let ir = {
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
                         [n4.A],
-                        () => n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.FETCHED,
+                        () => n4.A.getFetchStateForApplication(n7.NW) === n4.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
                         [n4.A, ed.A],
                         () => {
-                            let e = n4.A.getNewestTokenForApplication(n5.NW);
+                            let e = n4.A.getNewestTokenForApplication(n7.NW);
                             if (null == e) return !1;
-                            let t = ed.A.getApplication(n5.NW),
+                            let t = ed.A.getApplication(n7.NW),
                                 l = t?.integrationTypesConfig?.[nX.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
                             if (null == l) return !0;
                             let n = new Set(e.scopes);
@@ -4076,16 +4076,16 @@ let ir = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n5.NW]),
-                            null == ed.A.getApplication(n5.NW) && (0, n3.TA)(n5.NW));
+                        (n4.A.getFetchStateForApplication(n7.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n7.NW]),
+                            null == ed.A.getApplication(n7.NW) && (0, n3.TA)(n7.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);
             s.useEffect(() => {
-                null == d && null != n && a && c && u && !m.current && ((m.current = !0), n7(n));
+                null == d && null != n && a && c && u && !m.current && ((m.current = !0), n5(n));
             }, [a, n, d, c, u]);
             let x = s.useCallback(() => {
-                    null != n && ((m.current = !0), n7(n));
+                    null != n && ((m.current = !0), n5(n));
                 }, [n]),
                 f = null != n && c && !u;
             return null == n

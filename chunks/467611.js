@@ -1,6 +1,6 @@
 var n = e(587895),
-    i = e(723702),
-    a = e(260498),
+    a = e(723702),
+    i = e(260498),
     l = e(880449);
 let o = "discord.app-launch-trace";
 e.d(
@@ -14,17 +14,17 @@ e.d(
                     version: 1,
                     metadata: (function (t) {
                         let { applicationId: r, startedAt: e, launchStartedMs: l } = t,
-                            o = n.A.getApplication(r)?.name ?? a.Ay.findProjectByApplicationId(r)?.name ?? null;
+                            o = n.A.getApplication(r)?.name ?? i.Ay.findProjectByApplicationId(r)?.name ?? null;
                         return {
                             application: { id: r, name: o },
                             startedAt: new Date(e).toISOString(),
                             launchedAt: null == l ? null : new Date(e + l).toISOString(),
                             exportedAt: new Date().toISOString(),
                             client: {
-                                platform: (0, i.uo)().toLowerCase(),
+                                platform: (0, a.uo)().toLowerCase(),
                                 channel: window.GLOBAL_ENV?.RELEASE_CHANNEL,
-                                build: "699149",
-                                commit: "7045fc983b81bbb63bc9606e2f281220e3293f5e",
+                                build: "699153",
+                                commit: "a5018a381b822edce28e7281b53f2ddd82eaefc6",
                             },
                         };
                     })(t),
@@ -60,7 +60,7 @@ e.d(
                         null == n
                             ? void 0
                             : (function (t) {
-                                  let { application: r, client: e, startedAt: n, launchedAt: i, exportedAt: a } = t;
+                                  let { application: r, client: e, startedAt: n, launchedAt: a, exportedAt: i } = t;
                                   return [
                                       r?.name,
                                       r?.id == null ? null : `App ID ${r.id}`,
@@ -68,9 +68,9 @@ e.d(
                                       e?.channel,
                                       e?.build == null ? null : `Build ${e.build}`,
                                       e?.commit == null ? null : `Commit ${e.commit}`,
-                                      null == n || n === i ? null : `Trace started ${n}`,
-                                      null == i ? null : `Launched ${i}`,
-                                      null == a ? null : `Exported ${a}`,
+                                      null == n || n === a ? null : `Trace started ${n}`,
+                                      null == a ? null : `Launched ${a}`,
+                                      null == i ? null : `Exported ${i}`,
                                   ]
                                       .filter((t) => null != t)
                                       .join(" \xb7 ");
