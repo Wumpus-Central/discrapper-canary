@@ -51,10 +51,6 @@ function D(e) {
                 c = I.Ay.getSection(s, l?.isDM()) === b.YvQ.SIDEBAR_CHAT ? I.Ay.getSidebarState(s) : null,
                 _ = c?.type === f.PE.VIEW_CHANNEL ? c.channelId : null;
             if (!1 === v(s) || !1 === v(_)) return !1;
-            if (L._.hasSubscribers(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL))
-                return (L._.dispatch(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL), !1);
-            if (L._.hasSubscribers(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE))
-                return (L._.dispatch(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE), !1);
             if (null != s && c?.type === f.PE.CREATE_THREAD) return (E.A.closeChannelSidebar(s), !1);
             let A = P(s),
                 h = P(_);

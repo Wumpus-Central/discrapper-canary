@@ -275,11 +275,6 @@ let a = {
         inlineRequire: () => n(224251).A,
         neverLoadBeforeConnectionOpen: !0,
     },
-    GuildRoomManager: {
-        actions: ["VOICE_STATE_UPDATES", "CONNECTION_RESUMED"],
-        inlineRequire: () => n(602350).A,
-        neverLoadBeforeConnectionOpen: !0,
-    },
     GuildScheduledEventManager: {
         actions: [
             "POST_CONNECTION_OPEN",

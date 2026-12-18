@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => n9 }));
+(n.r(t), n.d(t, { default: () => n8 }));
 var l = n(477900),
     i = n(582128),
     a = n(855986),
@@ -753,24 +753,24 @@ function e6() {
         ],
     });
 }
-var e8 = n(143129),
-    e9 = n(235986),
+var e9 = n(143129),
+    e8 = n(235986),
     te = n(653042);
 function tt(e) {
     let { description: t, icon: n, id: i, label: a, onChange: r, value: o } = e;
     return (0, l.jsxs)("div", {
         className: te.U,
         children: [
-            (0, l.jsxs)(e9.A, {
-                justify: e9.A.Justify.BETWEEN,
-                align: e9.A.Align.CENTER,
+            (0, l.jsxs)(e8.A, {
+                justify: e8.A.Justify.BETWEEN,
+                align: e8.A.Align.CENTER,
                 children: [
                     n,
-                    (0, l.jsx)(e9.A.Child, {
+                    (0, l.jsx)(e8.A.Child, {
                         grow: 1,
                         children: (0, l.jsx)(s.E, { variant: "body-md/semibold", children: a }),
                     }),
-                    null != r && null != o && (0, l.jsx)(e8.d, { id: i, checked: o, onChange: r }),
+                    null != r && null != o && (0, l.jsx)(e9.d, { id: i, checked: o, onChange: r }),
                 ],
             }),
             (0, l.jsx)(s.E, { variant: "body-xs/normal", color: "text-default", className: te.L, children: t }),
@@ -784,9 +784,9 @@ let ta = function (e) {
     let { className: t, icon: n, noticeText: i, buttonText: a, onClick: r, canSync: o } = e;
     return (0, l.jsx)(tl.Z, {
         className: p()(t, ti.N),
-        children: (0, l.jsxs)(e9.A, {
-            justify: e9.A.Justify.BETWEEN,
-            align: e9.A.Align.CENTER,
+        children: (0, l.jsxs)(e8.A, {
+            justify: e8.A.Justify.BETWEEN,
+            align: e8.A.Align.CENTER,
             children: [
                 (0, l.jsx)(n, { width: 20, height: 20, size: "custom", color: tn.A.unsafe_rawColors.YELLOW_300.css }),
                 (0, l.jsx)("div", {
@@ -1332,8 +1332,8 @@ var tR = n(392421),
     t3 = n(770335),
     t4 = n(7584),
     t6 = n(298737),
-    t8 = n(422844),
-    t9 = n(307301),
+    t9 = n(422844),
+    t8 = n(307301),
     ne = n(599119),
     nt = n(219504);
 n(807632);
@@ -1350,7 +1350,7 @@ function ni(e) {
             s &&
                 !e &&
                 (0, y.mM)(async () => {
-                    let { default: e } = await Promise.all([n.e(143172), n.e(347326)]).then(n.bind(n, 173370));
+                    let { default: e } = await Promise.all([n.e(143172), n.e(347326)]).then(n.bind(n, 950989));
                     return (n) => (0, l.jsx)(e, { ...n, channelId: t.id, guildId: t.guild_id });
                 });
         }, [t, s]),
@@ -1360,7 +1360,7 @@ function ni(e) {
                 !s ||
                     u(e) ||
                     (0, y.mM)(async () => {
-                        let { default: i } = await Promise.all([n.e(143172), n.e(347326)]).then(n.bind(n, 173370));
+                        let { default: i } = await Promise.all([n.e(143172), n.e(347326)]).then(n.bind(n, 950989));
                         return (n) => (0, l.jsx)(i, { ...n, channelId: t.id, guildId: t.guild_id, tag: e });
                     });
             },
@@ -1398,7 +1398,7 @@ function ni(e) {
                 ? (0, l.jsx)(j.D, {
                       onClick: c,
                       className: p()(nl.JE, { [nl.r9]: !s || o }),
-                      children: (0, l.jsx)(t9.PlusSmallIcon, {
+                      children: (0, l.jsx)(t8.PlusSmallIcon, {
                           size: "custom",
                           "aria-label": eX.intl.string(eX.t["/jubeD"]),
                           color: tn.A.unsafe_rawColors.WHITE.css,
@@ -2360,7 +2360,7 @@ class n$ extends i.PureComponent {
             w =
                 e.type === eW.rbe.PRIVATE_THREAD && null != e.threadMetadata
                     ? (0, l.jsx)("div", {
-                          children: (0, l.jsx)(e8.d, {
+                          children: (0, l.jsx)(e9.d, {
                               label: eX.intl.string((0, t1.dU)(eX.t.s2rpNf, nW.default.dALxA1)),
                               description: eX.intl.string(eX.t.cSyXJk),
                               checked: e.threadMetadata.invitable,
@@ -2378,7 +2378,7 @@ class n$ extends i.PureComponent {
                       onChange: this.handleChannelRestrictionChange,
                   })
                 : m
-                  ? (0, l.jsx)(e8.d, {
+                  ? (0, l.jsx)(e9.d, {
                         label: eX.intl.string(eX.t.TvUHTb),
                         description: eX.intl.string(eX.t.ddWXHa),
                         onChange: this.handleThreadSpoilerChange,
@@ -2395,7 +2395,7 @@ class n$ extends i.PureComponent {
                     ? (0, l.jsxs)(tH.B, {
                           gap: 4,
                           children: [
-                              (0, l.jsx)(e8.d, {
+                              (0, l.jsx)(e9.d, {
                                   label: eX.intl.string(eX.t.Au2b7m),
                                   description: eX.intl.format(eX.t.tI7KNX, {
                                       documentationLink: eB.A.getArticleURL(eW.MVz.ANNOUNCEMENT_CHANNELS),
@@ -2423,7 +2423,7 @@ class n$ extends i.PureComponent {
                       })
                     : null,
             D = this.props.showChannelSummariesSettings
-                ? (0, l.jsx)(e8.d, {
+                ? (0, l.jsx)(e9.d, {
                       label: eX.intl.string(eX.t.id3ozj),
                       description: eX.intl.format(eX.t.feJW1z, {
                           helpdeskArticle: eB.A.getArticleURL(eW.MVz.CONVERSATION_SUMMARIES),
@@ -2436,7 +2436,7 @@ class n$ extends i.PureComponent {
                   })
                 : null,
             P = e.isMediaChannel()
-                ? (0, l.jsx)(e8.d, {
+                ? (0, l.jsx)(e9.d, {
                       label: eX.intl.string(eX.t.u8LZOt),
                       description: eX.intl.string(eX.t.J4wCc7),
                       checked: !e.hasFlag(nZ.lx.HIDE_MEDIA_DOWNLOAD_OPTIONS),
@@ -2631,8 +2631,8 @@ class n$ extends i.PureComponent {
                     : (0, eh.M)(i)
                       ? n(241306)
                       : n(16474)),
-            (0, l.jsx)(e9.A, {
-                justify: e9.A.Justify.CENTER,
+            (0, l.jsx)(e8.A, {
+                justify: e8.A.Justify.CENTER,
                 className: n_.o9,
                 children: (0, l.jsx)("img", { alt: "", width: 280, height: 165, src: t }),
             })
@@ -2833,7 +2833,7 @@ function nK() {
         x = (0, nr.Z)(),
         f = (0, h.Ay)(t),
         A = nI.default.getId(),
-        C = (0, t8.p)(),
+        C = (0, t9.p)(),
         j = t?.id,
         b = (0, tJ.cI)(t, !1, !0),
         v = i.useCallback(
@@ -2886,7 +2886,7 @@ function n6(e) {
         location: n,
     });
 }
-class n8 extends i.PureComponent {
+class n9 extends i.PureComponent {
     componentDidMount() {
         n6(this.props.section, null, this.props.analyticsLocation);
     }
@@ -3050,7 +3050,7 @@ class n8 extends i.PureComponent {
               });
     }
 }
-function n9() {
+function n8() {
     let { channel: e, analyticsLocation: t } = (0, a.cf)([eU.A], () => eU.A.getProps()),
         n = (0, a.bG)([eU.A], () => eU.A.getFormState()),
         i = (0, a.bG)([eU.A], () => eU.A.getSection()),
@@ -3070,7 +3070,7 @@ function n9() {
             canUnlinkChannel: (0, tm.n)(e, q.A),
         })),
         m = (0, a.bG)([tj.A], () => tj.A.getChannel(e?.parent_id));
-    return (0, l.jsx)(n8, {
+    return (0, l.jsx)(n9, {
         channel: e,
         category: m,
         canManageChannels: e?.isThread() ? o : c,

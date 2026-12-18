@@ -14,7 +14,6 @@ n.d(
                 style: r,
                 ref: u,
                 "data-selenium-video-tile": o,
-                "data-call-tile": "",
                 children: t,
             });
         },

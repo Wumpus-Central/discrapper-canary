@@ -35,13 +35,10 @@ function b(e) {
     return null != t && (0, c.wh)(t);
 }
 function D(e) {
-    return !!L() && null != e && M(_.A.getChannel(e));
+    return !!L() && null != e && P(_.A.getChannel(e));
 }
-function v(e) {
-    return (0, T.r)() && D(e);
-}
-let P = new Set([S.w_.FAMILY_CENTER, S.w_.DEEP_LINK_PROMPT]);
-function M(e) {
+let v = new Set([S.w_.FAMILY_CENTER, S.w_.DEEP_LINK_PROMPT]);
+function P(e) {
     if (null == e) return !1;
     let t = E.A.didAgree(e.guild_id),
         n = h.default.getCurrentUser()?.nsfwAllowed === !1,
@@ -53,7 +50,7 @@ function M(e) {
         u = f.A.getGuild(o);
     return null != u && (0, c.wh)(u) && l;
 }
-function U(e) {
+function M(e) {
     let t = (0, s.n2)(),
         n = (0, r.bG)([E.A], () => E.A.didAgree(e?.guild_id)),
         a = (0, r.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed === !1),
@@ -67,7 +64,6 @@ n.d(
     { $v: () => g.$v, Gc: () => g.Gc },
     {
         Bc: y,
-        F2: v,
         Gn: function (e) {
             let t = (0, s.b8)(),
                 n = (0, T.a)(),
@@ -123,7 +119,7 @@ n.d(
             return (0, g.Gc)(e) && t;
         },
         Tv: function (e) {
-            return !!v(e) && ((0, m.yO)(S.w_.NSFW_VOICE_CHANNEL, e), !0);
+            return !!((0, T.r)() && D(e)) && ((0, m.yO)(S.w_.NSFW_VOICE_CHANNEL, e), !0);
         },
         UK: D,
         k$: function (e) {
@@ -180,7 +176,7 @@ n.d(
             if (b(e)) {
                 let i = t ?? A.Ay.getCurrentlySelectedChannelId(),
                     r = null != i ? _.A.getChannel(i) : null;
-                if (M(r) && (0, o.Tw)(f.A.getGuild(e), r)) return;
+                if (P(r) && (0, o.Tw)(f.A.getGuild(e), r)) return;
                 let a = null != n && y.has(n) ? n : S.w_.NSFW_SERVER;
                 (0, m.yO)(a);
                 return;
@@ -189,7 +185,7 @@ n.d(
                 return void (0, m.yO)(n ?? S.w_.NSFW_CHANNEL);
         },
         ni: function (e) {
-            let t = U(e),
+            let t = M(e),
                 n = (0, u.IL)(e);
             return t || n;
         },
@@ -198,13 +194,13 @@ n.d(
                 t = (0, s.u5)();
             return e && t;
         },
-        qR: M,
+        qR: P,
         sP: function () {
             let e = (0, d.aX)(i.t.COMMANDS_TOGGLE),
                 t = (0, s.n2)();
             return e && t;
         },
-        vL: U,
+        vL: M,
         xq: function () {
             let e = h.default.getCurrentUser();
             return null != e && p.default.extractTimestamp(e.id) > O.getTime() && null == e.nsfwAllowed;
@@ -213,10 +209,10 @@ n.d(
             return R.includes(e.nsfwLevel);
         },
         zt: function (e) {
-            if (P.has(e)) return S.ln.DATE_OF_BIRTH;
+            if (v.has(e)) return S.ln.DATE_OF_BIRTH;
             if ((0, T.r)()) return S.ln.AGE_ASSURANCE;
             let t = _.A.getChannel(A.Ay.getChannelId());
-            return h.default.getCurrentUser()?.nsfwAllowed === !1 && (M(t) || y.has(e))
+            return h.default.getCurrentUser()?.nsfwAllowed === !1 && (P(t) || y.has(e))
                 ? S.ln.AGE_ASSURANCE
                 : S.ln.DATE_OF_BIRTH;
         },

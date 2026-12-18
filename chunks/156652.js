@@ -62,8 +62,7 @@ t.d(
                 renderChatToasts: c,
                 renderVoiceChannelEffects: u,
                 style: h,
-                hideControls: g = !1,
-                ...C
+                ...g
             } = e;
             return (0, l.jsxs)("div", {
                 className: r()(A.zr, { [A.N7]: a }),
@@ -73,7 +72,7 @@ t.d(
                 onMouseLeave: s,
                 onDoubleClick: t,
                 children: [
-                    !g && (0, l.jsx)(m, { ...C }),
+                    (0, l.jsx)(m, { ...g }),
                     o,
                     null != n ? (0, l.jsx)(d.A, { size: "large", ...n }) : null,
                     c?.(),

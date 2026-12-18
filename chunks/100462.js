@@ -1656,7 +1656,7 @@ let n$ = (e) => {
                                             tD.Ay.open(d.id),
                                             (0, tS.mM)(async () => {
                                                 let { default: e } = await Promise.all([n.e(143172), n.e(347326)]).then(
-                                                    n.bind(n, 173370),
+                                                    n.bind(n, 950989),
                                                 );
                                                 return (t) =>
                                                     (0, i.jsx)(e, { ...t, channelId: d.id, guildId: d.guild_id });

@@ -10176,11 +10176,11 @@ let oG = {
         return (t) => (0, r.jsx)(e, { ...t, classificationId: "123456789" });
     },
     CreateTagModal: async () => {
-        let { default: e } = await Promise.all([a.e(143172), a.e(347326)]).then(a.bind(a, 173370));
+        let { default: e } = await Promise.all([a.e(143172), a.e(347326)]).then(a.bind(a, 950989));
         return (t) => (0, r.jsx)(e, { ...t, channelId: "123456789", guildId: "987654321" });
     },
     CreateTagModalEdit: async () => {
-        let { default: e } = await Promise.all([a.e(143172), a.e(347326)]).then(a.bind(a, 173370)),
+        let { default: e } = await Promise.all([a.e(143172), a.e(347326)]).then(a.bind(a, 950989)),
             t = { id: "tag-123", name: "Bug Report", emojiId: "123456789", emojiName: "\uD83D\uDC1B", moderated: !0 };
         return (a) => (0, r.jsx)(e, { ...a, channelId: "123456789", guildId: "987654321", tag: t });
     },
@@ -22882,7 +22882,7 @@ function bh() {
     });
 }
 var bp = a(963935),
-    bg = a(846061),
+    bg = a(326683),
     bx = a(333357);
 function bb(e) {
     let { title: t, initExpanded: a, highlightMode: n = "none", children: l } = e,

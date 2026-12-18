@@ -1,4 +1,4 @@
-n.d(t, { A: () => to });
+n.d(t, { A: () => tl });
 var i = n(435558),
     r = n.n(i),
     a = n(855986),
@@ -276,14 +276,13 @@ var ee = n(821956),
     et = n(628856),
     en = n(870600),
     ei = n(501803),
-    er = n(996512),
-    ea = n(518782),
-    es = n(257249),
-    el = n(505527),
-    eo = n(894139),
-    ed = n(761821);
-function eu(e) {
-    return (0, ed.ii)(eo.ej, e);
+    er = n(518782),
+    ea = n(257249),
+    es = n(505527),
+    el = n(894139),
+    eo = n(761821);
+function ed(e) {
+    return (0, eo.ii)(el.ej, e);
 }
 ((0, n(945810).mj)({
     name: "2026-09-declarative-notification-settings-redesign",
@@ -293,49 +292,49 @@ function eu(e) {
 }),
     n(499724),
     n(405018));
-var ec = n(159993),
-    e_ = n(756377),
-    eE = n(736130),
-    ef = n(935564),
-    eA = n(843010),
-    eh = n(95701),
-    eI = n(545934),
-    ep = n(619019),
-    em = n(696451),
-    eg = n(287809),
-    eT = n(977997),
-    eS = n(97352),
-    eN = n(166403),
-    eC = n(107351),
-    eO = n(284009),
-    eR = n.n(eO),
-    ey = n(723176),
-    eL = n(766034),
-    eb = n(958824),
-    eD = n(531743),
-    ev = n(732040),
-    eP = n(937724);
-let eM = null,
-    eU = {};
-function ew(e, t, n) {
-    return null == eM || eM.identifyTime !== e || (null != t && t.some((e) => e.id === eM.guild.id))
+var eu = n(159993),
+    ec = n(756377),
+    e_ = n(736130),
+    eE = n(935564),
+    ef = n(843010),
+    eA = n(95701),
+    eh = n(545934),
+    eI = n(619019),
+    ep = n(696451),
+    em = n(287809),
+    eg = n(977997),
+    eT = n(97352),
+    eS = n(166403),
+    eN = n(107351),
+    eC = n(284009),
+    eO = n.n(eC),
+    eR = n(723176),
+    ey = n(766034),
+    eL = n(958824),
+    eb = n(531743),
+    eD = n(732040),
+    ev = n(937724);
+let eP = null,
+    eM = {};
+function eU(e, t, n) {
+    return null == eP || eP.identifyTime !== e || (null != t && t.some((e) => e.id === eP.guild.id))
         ? null
-        : n(eM.guild);
+        : n(eP.guild);
 }
-function eG(e, t) {
+function ew(e, t) {
     let n = [];
     return (
         t?.forEach((t) => {
             if (null == t) return;
             let i = t.user_id;
-            (null != i && (eR()(null != e[i], `Missing user[${i}] in compressed ready payload`), (t.user = e[i])),
+            (null != i && (eO()(null != e[i], `Missing user[${i}] in compressed ready payload`), (t.user = e[i])),
                 delete t.user_id,
                 n.push(t));
         }),
         n
     );
 }
-function ex(e) {
+function eG(e) {
     return "partial" !== e.data_mode
         ? {
               id: e.id,
@@ -352,9 +351,9 @@ function ex(e) {
               roles: { op: "full_sync", items: e.roles },
               stage_instances: e.stage_instances,
               stickers: { op: "full_sync", items: e.stickers },
-              threads: e.threads?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
-              threadMessages: eF(e.threads),
-              channels: { op: "full_sync", items: e.channels.map((t) => ((t.guild_id = e.id), (0, eh.UE)(t, e.id))) },
+              threads: e.threads?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
+              threadMessages: ek(e.threads),
+              channels: { op: "full_sync", items: e.channels.map((t) => ((t.guild_id = e.id), (0, eA.UE)(t, e.id))) },
               version: e.version,
               hasThreadsSubscription: e.has_threads_subscription,
           }
@@ -363,7 +362,7 @@ function ex(e) {
               dataMode: e.data_mode,
               channels: {
                   op: "update",
-                  writes: e.partial_updates.channels?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
+                  writes: e.partial_updates.channels?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
                   deletes: e.partial_updates.deleted_channel_ids ?? [],
               },
               channelTimestampUpdates: e.channel_updates,
@@ -392,87 +391,87 @@ function ex(e) {
                   deletes: e.partial_updates.deleted_sticker_ids ?? [],
               },
               unableToSyncDeletes: e.unable_to_sync_deletes,
-              threads: e.threads?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
-              threadMessages: eF(e.threads),
+              threads: e.threads?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
+              threadMessages: ek(e.threads),
+              version: e.version,
+              hasThreadsSubscription: e.has_threads_subscription,
+          };
+}
+function ex(e) {
+    return "partial" !== e.data_mode
+        ? {
+              id: e.id,
+              guild_scheduled_events: e.guild_scheduled_events,
+              experiments: e.experiments,
+              joined_at: e.joined_at,
+              lastMessages: e.last_messages,
+              member_count: e.member_count,
+              members: e.members,
+              premium_subscription_count: e.premium_subscription_count,
+              properties: e.properties,
+              roles: { op: "full_sync", items: e.roles },
+              stage_instances: e.stage_instances,
+              threads: e.threads?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
+              threadMessages: ek(e.threads),
+              presences: e.presences,
+              activity_instances: e.activity_instances,
+              voice_states: e.voice_states,
+              version: e.version,
+              hasThreadsSubscription: e.has_threads_subscription,
+              emojis: { op: "full_sync", items: e.emojis },
+              stickers: { op: "full_sync", items: e.stickers },
+              channels: { op: "full_sync", items: e.channels.map((t) => ((t.guild_id = e.id), (0, eA.UE)(t, e.id))) },
+          }
+        : {
+              id: e.id,
+              channels: {
+                  op: "update",
+                  writes: e.partial_updates.channels?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
+                  deletes: e.partial_updates.deleted_channel_ids ?? [],
+              },
+              channelTimestampUpdates: e.channel_updates,
+              activity_instances: e.activity_instances,
+              emojis: {
+                  op: "update",
+                  writes: e.partial_updates.emojis ?? [],
+                  deletes: e.partial_updates.deleted_emoji_ids ?? [],
+              },
+              guild_scheduled_events: e.guild_scheduled_events,
+              experiments: e.experiments,
+              joined_at: e.joined_at,
+              lastMessages: e.last_messages,
+              member_count: e.member_count,
+              members: e.members,
+              premium_subscription_count: e.premium_subscription_count,
+              presences: e.presences,
+              properties: e.properties ?? null,
+              roles: {
+                  op: "update",
+                  writes: e.partial_updates.roles ?? [],
+                  deletes: e.partial_updates.deleted_role_ids ?? [],
+              },
+              stage_instances: e.stage_instances,
+              stickers: {
+                  op: "update",
+                  writes: e.partial_updates.stickers ?? [],
+                  deletes: e.partial_updates.deleted_sticker_ids ?? [],
+              },
+              unableToSyncDeletes: e.unable_to_sync_deletes,
+              threads: e.threads?.map((t) => (0, eA.UE)(t, e.id)) ?? [],
+              threadMessages: ek(e.threads),
+              voice_states: e.voice_states,
               version: e.version,
               hasThreadsSubscription: e.has_threads_subscription,
           };
 }
 function ek(e) {
-    return "partial" !== e.data_mode
-        ? {
-              id: e.id,
-              guild_scheduled_events: e.guild_scheduled_events,
-              experiments: e.experiments,
-              joined_at: e.joined_at,
-              lastMessages: e.last_messages,
-              member_count: e.member_count,
-              members: e.members,
-              premium_subscription_count: e.premium_subscription_count,
-              properties: e.properties,
-              roles: { op: "full_sync", items: e.roles },
-              stage_instances: e.stage_instances,
-              threads: e.threads?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
-              threadMessages: eF(e.threads),
-              presences: e.presences,
-              activity_instances: e.activity_instances,
-              voice_states: e.voice_states,
-              version: e.version,
-              hasThreadsSubscription: e.has_threads_subscription,
-              emojis: { op: "full_sync", items: e.emojis },
-              stickers: { op: "full_sync", items: e.stickers },
-              channels: { op: "full_sync", items: e.channels.map((t) => ((t.guild_id = e.id), (0, eh.UE)(t, e.id))) },
-          }
-        : {
-              id: e.id,
-              channels: {
-                  op: "update",
-                  writes: e.partial_updates.channels?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
-                  deletes: e.partial_updates.deleted_channel_ids ?? [],
-              },
-              channelTimestampUpdates: e.channel_updates,
-              activity_instances: e.activity_instances,
-              emojis: {
-                  op: "update",
-                  writes: e.partial_updates.emojis ?? [],
-                  deletes: e.partial_updates.deleted_emoji_ids ?? [],
-              },
-              guild_scheduled_events: e.guild_scheduled_events,
-              experiments: e.experiments,
-              joined_at: e.joined_at,
-              lastMessages: e.last_messages,
-              member_count: e.member_count,
-              members: e.members,
-              premium_subscription_count: e.premium_subscription_count,
-              presences: e.presences,
-              properties: e.properties ?? null,
-              roles: {
-                  op: "update",
-                  writes: e.partial_updates.roles ?? [],
-                  deletes: e.partial_updates.deleted_role_ids ?? [],
-              },
-              stage_instances: e.stage_instances,
-              stickers: {
-                  op: "update",
-                  writes: e.partial_updates.stickers ?? [],
-                  deletes: e.partial_updates.deleted_sticker_ids ?? [],
-              },
-              unableToSyncDeletes: e.unable_to_sync_deletes,
-              threads: e.threads?.map((t) => (0, eh.UE)(t, e.id)) ?? [],
-              threadMessages: eF(e.threads),
-              voice_states: e.voice_states,
-              version: e.version,
-              hasThreadsSubscription: e.has_threads_subscription,
-          };
-}
-function eF(e) {
     let t = [];
     if (null != e) for (let n of e) null != n.most_recent_message && t.push(n.most_recent_message);
     return t;
 }
-var eB = n(877166);
-let eV = new u.A("ConnectionStore");
-function eH(e) {
+var eF = n(877166);
+let eB = new u.A("ConnectionStore");
+function eV(e) {
     return e.map((e) => {
         let t = e.timestamps?.end,
             n = e.created_at;
@@ -481,18 +480,18 @@ function eH(e) {
             : e;
     });
 }
-let ej = new eB.A(
+let eH = new eF.A(
         Y,
         (e, t) => {
             e = e ?? { type: "CHANNEL_UPDATES", channels: [] };
-            let n = (0, eh.UE)(t),
+            let n = (0, eA.UE)(t),
                 i = p.A.getChannel(t.id),
                 r = i?.merge({ ...n, recipients: i.recipients, bitrate: n.bitrate ?? i.bitrate });
             return (e.channels.push(r ?? n), e);
         },
         (e) => "CHANNEL_UPDATE" !== e,
     ),
-    eW = new eB.A(
+    ej = new eF.A(
         Y,
         (e, t) => (
             (e = null == e ? { type: "SOUNDBOARD_SOUNDS_RECEIVED", updates: [] } : e).updates.push({
@@ -512,27 +511,27 @@ let ej = new eB.A(
         ),
         (e) => "SOUNDBOARD_SOUNDS" !== e,
     ),
-    eY = new eB.A(
+    eW = new eF.A(
         Y,
         (e, t) => ((e = e ?? { type: "GUILD_MEMBERS_CHUNK_BATCH", chunks: [] }).chunks.push(t), e),
         (e) => "GUILD_MEMBERS_CHUNK" !== e,
     ),
-    eK = new eB.A(
+    eY = new eF.A(
         Y,
         (e, t) => ((e = null == e ? { type: "PRESENCE_UPDATES", updates: [] } : e).updates.push(t), e),
         (e) => "PRESENCE_UPDATE" !== e && "GUILD_MEMBERS_CHUNK" !== e,
     ),
-    e$ = {};
-function ez(e, t) {
-    for (let n of e) e$[n] = { preload: () => null, dispatch: t };
+    eK = {};
+function e$(e, t) {
+    for (let n of e) eK[n] = { preload: () => null, dispatch: t };
 }
-function eX(e, t, n) {
-    for (let i of e) e$[i] = { preload: t, dispatch: n };
+function ez(e, t, n) {
+    for (let i of e) eK[i] = { preload: t, dispatch: n };
 }
-function eq(e, t) {
+function eX(e, t) {
     let n = [];
     for (let t of e)
-        (null != t.member && eJ(t.guild_id, t.member.user, t.member),
+        (null != t.member && eQ(t.guild_id, t.member.user, t.member),
             n.push({
                 userId: t.user_id,
                 guildId: t.guild_id,
@@ -547,18 +546,18 @@ function eq(e, t) {
                 selfStream: t.self_stream || !1,
                 requestToSpeakTimestamp: t.request_to_speak_timestamp ?? null,
                 discoverable: t.discoverable ?? !0,
-                oldChannelId: eT.A.getUserVoiceChannelId(t.guild_id, t.user_id),
+                oldChannelId: eg.A.getUserVoiceChannelId(t.guild_id, t.user_id),
                 connectedAt: t.connected_at,
             }));
-    eQ({ type: "VOICE_STATE_UPDATES", voiceStates: n, receivedAt: t });
+    eq({ type: "VOICE_STATE_UPDATES", voiceStates: n, receivedAt: t });
 }
-function eQ(e) {
+function eq(e) {
     l.h.dispatch(e).catch((t) => {
-        (eV.error(`dispatchOrResetSocket error during ${e.type}:`, t),
+        (eB.error(`dispatchOrResetSocket error during ${e.type}:`, t),
             Y.resetSocketOnDispatchError({ error: t, action: e.type }));
     });
 }
-function eJ(e, t, n) {
+function eQ(e, t, n) {
     let {
             roles: i,
             nick: a,
@@ -574,10 +573,10 @@ function eJ(e, t, n) {
             display_name_styles: A,
             member_gaming_leaderboard_data: h,
         } = n,
-        I = em.Ay.getMember(e, t.id),
+        I = ep.Ay.getMember(e, t.id),
         p = (0, et.t)(f),
         m = (0, ei.mT)(A),
-        g = (0, ea.Rt)(h);
+        g = (0, er.Rt)(h);
     (null != I &&
         I.nick === a &&
         I.avatar === s &&
@@ -592,7 +591,7 @@ function eJ(e, t, n) {
         r().isEqual(I.collectibles ?? null, p ?? null) &&
         r().isEqual(I.displayNameStyles ?? null, m ?? null) &&
         r().isEqual(I.gamingLeaderboardData ?? null, g ?? null)) ||
-        eQ({
+        eq({
             type: "GUILD_MEMBER_ADD",
             guildId: e,
             user: t,
@@ -611,35 +610,35 @@ function eJ(e, t, n) {
             gamingLeaderboardData: g,
         });
 }
-function eZ(e) {
+function eJ(e) {
     let { member: t, mentions: n, author: i, guild_id: r } = e;
-    (null != t && null != r && eJ(r, i, t),
+    (null != t && null != r && eQ(r, i, t),
         null != n &&
             n.forEach((e) => {
                 if (null != e.member && null != r) {
                     let { member: t } = e;
-                    (delete e.member, eJ(r, e, t));
+                    (delete e.member, eQ(r, e, t));
                 }
             }));
 }
-function e0(e) {
+function eZ(e) {
     return e.map((e) => ({
         sessionId: e.session_id,
         status: e.status,
-        activities: eH(e.activities ?? []),
+        activities: eV(e.activities ?? []),
         hiddenActivities: e.hidden_activities ?? [],
         active: !0 === e.active,
         clientInfo: e.client_info,
     }));
 }
-function e1(e, t) {
-    return e.map((e) => e2(e, t));
+function e0(e, t) {
+    return e.map((e) => e1(e, t));
 }
-function e2(e, t) {
+function e1(e, t) {
     let n = (function (e, t) {
         let n = [],
             i = [];
-        for (let t of e) (0, ec.Q)(t.content_classification) ? i.push(t) : n.push(t);
+        for (let t of e) (0, eu.Q)(t.content_classification) ? i.push(t) : n.push(t);
         return 0 === i.length
             ? { activities: e, hiddenActivities: t }
             : { activities: n, hiddenActivities: [...t, ...i] };
@@ -648,27 +647,27 @@ function e2(e, t) {
         user: e.user,
         status: e.status,
         clientStatus: e.client_status,
-        activities: eH(n.activities),
+        activities: eV(n.activities),
         hiddenActivities: n.hiddenActivities,
         guildId: t,
         processedAtTimestamp: e.processed_at_timestamp,
     };
 }
-function e3(e) {
-    eK.add(e);
+function e2(e) {
+    eY.add(e);
 }
-(eX(
+(ez(
     ["INITIAL_GUILD"],
     (e) => ("full" === e.data_mode ? null : p.D.loadGuildIds([e.id])),
     (e) => {
-        ef.A.initialGuild.measure(() => {
+        eE.A.initialGuild.measure(() => {
             a.Ay.Emitter.batched(() => {
                 var t;
                 let n,
-                    i = ((t = Y.identifyStartTime), (n = ek(e)), (eM = { guild: e, identifyTime: t }), n);
-                null != eg.default.getCurrentUser() &&
-                    (eQ({ type: "GUILD_CREATE", guild: i }),
-                    eQ({
+                    i = ((t = Y.identifyStartTime), (n = ex(e)), (eP = { guild: e, identifyTime: t }), n);
+                null != em.default.getCurrentUser() &&
+                    (eq({ type: "GUILD_CREATE", guild: i }),
+                    eq({
                         type: "VOICE_STATE_UPDATES",
                         voiceStates: i.voice_states.map((e) => ({
                             userId: e.user_id,
@@ -687,25 +686,25 @@ function e3(e) {
                             connectedAt: e.connected_at,
                         })),
                     }),
-                    eV.log(`Dispatched INITIAL_GUILD ${e.id}`));
+                    eB.log(`Dispatched INITIAL_GUILD ${e.id}`));
             });
         });
     },
 ),
-    ez(["READY_SUPPLEMENTAL"], (e) => {
-        (ef.A.readySupplemental.measure(() => {
+    e$(["READY_SUPPLEMENTAL"], (e) => {
+        (eE.A.readySupplemental.measure(() => {
             a.Ay.Emitter.batched(() => {
-                let t = (e = ef.A.hydrateReadySupplemental.measure(() =>
+                let t = (e = eE.A.hydrateReadySupplemental.measure(() =>
                     (function (e, t) {
                         let { guilds: n, merged_members: i, merged_presences: r, ...a } = e,
-                            s = eG(eU, r?.friends),
+                            s = ew(eM, r?.friends),
                             l =
                                 n?.map((e, t) => {
-                                    let n = eG(eU, r?.guilds[t]),
-                                        a = eG(eU, i?.[t]);
+                                    let n = ew(eM, r?.guilds[t]),
+                                        a = ew(eM, i?.[t]);
                                     return { ...e, unavailable: void 0 === e.voice_states, presences: n, members: a };
                                 }) ?? [],
-                            o = ew(t, n, (e) => ({
+                            o = eU(t, n, (e) => ({
                                 id: e.id,
                                 members: e.members,
                                 presences: e.presences,
@@ -713,16 +712,16 @@ function e3(e) {
                                 voice_states: e.voice_states,
                                 unavailable: !1,
                             }));
-                        return (null != o && l.push(o), (eU = {}), { ...a, presences: s, guilds: l });
+                        return (null != o && l.push(o), (eM = {}), { ...a, presences: s, guilds: l });
                     })(e, Y.identifyStartTime),
                 )).guilds.filter((e) => !0 !== e.unavailable);
                 t.forEach((e) => {
-                    e.presences = e1(e.presences || [], e.id);
+                    e.presences = e0(e.presences || [], e.id);
                 });
-                let n = e1(e.presences ?? [], void 0),
-                    i = (e.lazy_private_channels ?? []).map((e) => (0, eh.UE)(e));
-                ef.A.dispatchReadySupplemental.measure(() => {
-                    eQ({ type: "CONNECTION_OPEN_SUPPLEMENTAL", guilds: t, presences: n, lazyPrivateChannels: i });
+                let n = e0(e.presences ?? [], void 0),
+                    i = (e.lazy_private_channels ?? []).map((e) => (0, eA.UE)(e));
+                eE.A.dispatchReadySupplemental.measure(() => {
+                    eq({ type: "CONNECTION_OPEN_SUPPLEMENTAL", guilds: t, presences: n, lazyPrivateChannels: i });
                 });
                 let r = [];
                 (t.forEach((e) => {
@@ -745,24 +744,24 @@ function e3(e) {
                         });
                     });
                 }),
-                    eQ({ type: "VOICE_STATE_UPDATES", voiceStates: r, initial: !0 }),
+                    eq({ type: "VOICE_STATE_UPDATES", voiceStates: r, initial: !0 }),
                     $.update());
             });
         }),
-            setTimeout(() => eQ({ type: "POST_CONNECTION_OPEN" }), 2e3));
+            setTimeout(() => eq({ type: "POST_CONNECTION_OPEN" }), 2e3));
     }),
-    eX(
+    ez(
         ["READY"],
         (e) => {
             let t,
                 n,
                 i =
-                    ((t = ey.A.database()),
-                    (n = (0, eP.O)() ? eL.A.getCommittedVersions() : Promise.resolve({})),
+                    ((t = eR.A.database()),
+                    (n = (0, ev.O)() ? ey.A.getCommittedVersions() : Promise.resolve({})),
                     Promise.all([
                         n,
-                        (0, eP.O)() ? eD.A.getGuildIds() : Promise.resolve(new Set()),
-                        null != t ? eb.A.okAsync(t) : Promise.resolve(!1),
+                        (0, ev.O)() ? eb.A.getGuildIds() : Promise.resolve(new Set()),
+                        null != t ? eL.A.okAsync(t) : Promise.resolve(!1),
                     ]).then((e) => {
                         let [t, n, i] = e;
                         return { guildVersions: t, guildChannels: n, databaseOk: i };
@@ -784,54 +783,54 @@ function e3(e) {
         },
         (e, t, n, i, s) => {
             e.user.bot
-                ? eQ({ type: "LOGOUT" })
-                : ef.A.ready.measure(() => {
+                ? eq({ type: "LOGOUT" })
+                : eE.A.ready.measure(() => {
                       a.Ay.Emitter.batched(() => {
                           var t;
-                          let i = (e = ef.A.hydrateReady.measure(() =>
+                          let i = (e = eE.A.hydrateReady.measure(() =>
                                   (function (e, t, n) {
                                       let { users: i, private_channels: a, merged_members: s, guilds: l, ...o } = e;
-                                      (null != ey.A.database() &&
+                                      (null != eR.A.database() &&
                                           !1 === n.databaseOk &&
-                                          ev.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
-                                          (eU = r().keyBy(i, (e) => e.id)),
+                                          eD.A.replaceDisableAllDatabases("ReadyPayloadUtils: database was not ok"),
+                                          (eM = r().keyBy(i, (e) => e.id)),
                                           a?.forEach((e) => {
                                               let t = e.recipient_ids;
                                               (null != t &&
                                                   (e.recipients = t.map(
                                                       (e) => (
-                                                          eR()(
-                                                              null != eU[e],
+                                                          eO()(
+                                                              null != eM[e],
                                                               "Missing user in compressed ready payload",
                                                           ),
-                                                          eU[e]
+                                                          eM[e]
                                                       ),
                                                   )),
                                                   delete e.recipient_ids);
                                           }));
                                       let d =
                                               l?.map((e, t) =>
-                                                  !0 === e.unavailable ? e : ((e.members = eG(eU, s?.[t])), ex(e)),
+                                                  !0 === e.unavailable ? e : ((e.members = ew(eM, s?.[t])), eG(e)),
                                               ) ?? [],
-                                          u = ew(t, l, (e) => ex(e));
+                                          u = eU(t, l, (e) => eG(e));
                                       return (
                                           null != u && d.push(u),
                                           { ...o, users: i, presences: [], guilds: d, private_channels: a ?? [] }
                                       );
                                   })(e, Y.identifyStartTime, n),
-                              )).private_channels.map((e) => (0, eh.UE)(e)),
+                              )).private_channels.map((e) => (0, eA.UE)(e)),
                               a = e.guilds
                                   .filter((e) => !0 === e.unavailable && !0 !== e.geo_restricted)
                                   .map((e) => e.id),
                               l = e.guilds.filter((e) => !0 !== e.unavailable),
                               o = e.guilds.filter((e) => !0 === e.geo_restricted),
-                              d = null == e.user_settings_proto ? void 0 : (0, ed.Gd)(e.user_settings_proto),
+                              d = null == e.user_settings_proto ? void 0 : (0, eo.Gd)(e.user_settings_proto),
                               u =
                                   e.notification_settings?.declarative_settings_proto == null
                                       ? void 0
-                                      : eu(e.notification_settings.declarative_settings_proto);
-                          (ef.A.dispatchReady.measure(() => {
-                              eQ({
+                                      : ed(e.notification_settings.declarative_settings_proto);
+                          (eE.A.dispatchReady.measure(() => {
+                              eq({
                                   type: "CONNECTION_OPEN",
                                   sessionId: e.session_id,
                                   authSessionIdHash: e.auth_session_id_hash,
@@ -855,7 +854,7 @@ function e3(e) {
                                   previousInstallation: s,
                                   requiredAction: e.required_action,
                                   consents: e.consents,
-                                  sessions: e0(e.sessions ?? []),
+                                  sessions: eZ(e.sessions ?? []),
                                   pendingPayments: e.pending_payments,
                                   countryCode: e.country_code ?? void 0,
                                   guildJoinRequests: e.guild_join_requests ?? [],
@@ -875,13 +874,13 @@ function e3(e) {
                               });
                           }),
                               null != e.auth_token &&
-                                  eQ({ type: "UPDATE_TOKEN", token: e.auth_token, userId: e.user.id }),
+                                  eq({ type: "UPDATE_TOKEN", token: e.auth_token, userId: e.user.id }),
                               null != e.ad_personalization_toggles_disabled &&
-                                  eQ({
+                                  eq({
                                       type: "AD_PERSONALIZATION_TOGGLES_RESTRICTED",
                                       disabled: e.ad_personalization_toggles_disabled,
                                   }),
-                              eQ({
+                              eq({
                                   type: "PINOT_MEMBER_SETTING_STATE",
                                   locked: (t = e).swp_message_promotion_locked ?? !0,
                                   defaultOptedOut: t.swp_message_promotion_default_opted_out ?? null,
@@ -892,29 +891,29 @@ function e3(e) {
                   });
         },
     ),
-    ez(["STATE_UPDATE"], (e, t, n, i, r) => {
-        eQ({
+    e$(["STATE_UPDATE"], (e, t, n, i, r) => {
+        eq({
             type: "CONNECTION_OPEN_STATE_UPDATE",
             apexExperiments: e.apex_experiments ?? void 0,
             previousInstallation: r,
         });
     }),
-    ez(["EXPERIMENT_SESSION_OVERRIDE_CREATE"], (e) => {
+    e$(["EXPERIMENT_SESSION_OVERRIDE_CREATE"], (e) => {
         l.h.dispatch({
             type: "APEX_EXPERIMENT_SESSION_OVERRIDE_CREATE",
             experimentName: e.experiment_name,
             variantId: e.variant_id,
         });
     }),
-    ez(["EXPERIMENT_SESSION_OVERRIDE_DELETE"], (e) => {
+    e$(["EXPERIMENT_SESSION_OVERRIDE_DELETE"], (e) => {
         l.h.dispatch({ type: "APEX_EXPERIMENT_SESSION_OVERRIDE_DELETE", experimentName: e.experiment_name });
     }),
-    ez(["RESUMED"], () => {
-        (K.forceUpdate(), $.forceUpdate(), eQ({ type: "CONNECTION_RESUMED" }));
+    e$(["RESUMED"], () => {
+        (K.forceUpdate(), $.forceUpdate(), eq({ type: "CONNECTION_RESUMED" }));
     }),
-    ez(["TYPING_START"], (e) => {
-        (null != e.member && eJ(e.guild_id, e.member.user, e.member),
-            eQ({
+    e$(["TYPING_START"], (e) => {
+        (null != e.member && eQ(e.guild_id, e.member.user, e.member),
+            eq({
                 type: "TYPING_START",
                 guildId: e.guild_id,
                 channelId: e.channel_id,
@@ -922,11 +921,11 @@ function e3(e) {
                 customTypingIndicatorConfig: (0, en.cE)(e.typing_indicator_style),
             }));
     }),
-    ez(["ACTIVITY_START"], (e) => {
-        eQ({ type: "ACTIVITY_START", userId: e.user_id, activity: e.activity });
+    e$(["ACTIVITY_START"], (e) => {
+        eq({ type: "ACTIVITY_START", userId: e.user_id, activity: e.activity });
     }),
-    ez(["ACTIVITY_USER_ACTION"], (e) => {
-        eQ({
+    e$(["ACTIVITY_USER_ACTION"], (e) => {
+        eq({
             type: "ACTIVITY_USER_ACTION",
             actionType: e.action_type,
             user: e.user,
@@ -935,13 +934,13 @@ function e3(e) {
             messageId: e.message_id,
         });
     }),
-    eX(
+    ez(
         ["MESSAGE_CREATE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            (eZ(e),
+            (eJ(e),
                 null != e.author &&
-                    eQ({
+                    eq({
                         type: "MESSAGE_CREATE",
                         guildId: e.guild_id,
                         channelId: e.channel_id,
@@ -951,32 +950,32 @@ function e3(e) {
                     }));
         },
     ),
-    eX(
+    ez(
         ["MESSAGE_UPDATE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            (eZ(e), eQ({ type: "MESSAGE_UPDATE", guildId: e.guild_id, message: e }));
+            (eJ(e), eq({ type: "MESSAGE_UPDATE", guildId: e.guild_id, message: e }));
         },
     ),
-    eX(
+    ez(
         ["MESSAGE_DELETE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({ type: "MESSAGE_DELETE", guildId: e.guild_id, id: e.id, channelId: e.channel_id });
+            eq({ type: "MESSAGE_DELETE", guildId: e.guild_id, id: e.id, channelId: e.channel_id });
         },
     ),
-    eX(
+    ez(
         ["MESSAGE_DELETE_BULK"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({ type: "MESSAGE_DELETE_BULK", guildId: e.guild_id, ids: e.ids, channelId: e.channel_id });
+            eq({ type: "MESSAGE_DELETE_BULK", guildId: e.guild_id, ids: e.ids, channelId: e.channel_id });
         },
     ),
-    eX(
+    ez(
         ["MESSAGE_ACK"],
         (e) => p.D.loadGuildFromChannelId(e.channel_id),
         (e) => {
-            eQ({
+            eq({
                 type: "MESSAGE_ACK",
                 channelId: e.channel_id,
                 messageId: e.message_id,
@@ -986,17 +985,17 @@ function e3(e) {
             });
         },
     ),
-    ez(["GUILD_FEATURE_ACK"], (e) => {
-        eQ({ type: "GUILD_FEATURE_ACK", id: e.resource_id, ackType: e.ack_type, ackedId: e.entity_id });
+    e$(["GUILD_FEATURE_ACK"], (e) => {
+        eq({ type: "GUILD_FEATURE_ACK", id: e.resource_id, ackType: e.ack_type, ackedId: e.entity_id });
     }),
-    ez(["USER_NON_CHANNEL_ACK"], (e) => {
-        eQ({ type: "USER_NON_CHANNEL_ACK", ackType: e.ack_type, ackedId: e.entity_id });
+    e$(["USER_NON_CHANNEL_ACK"], (e) => {
+        eq({ type: "USER_NON_CHANNEL_ACK", ackType: e.ack_type, ackedId: e.entity_id });
     }),
-    ez(["CONJURING_PROJECT_CREATE_PROGRESS"], (e) => {
-        eQ({ type: "CONJURE_PROJECT_CREATE_PROGRESS", nonce: e.nonce, projectId: e.project_id, wsTicket: e.ws_ticket });
+    e$(["CONJURING_PROJECT_CREATE_PROGRESS"], (e) => {
+        eq({ type: "CONJURE_PROJECT_CREATE_PROGRESS", nonce: e.nonce, projectId: e.project_id, wsTicket: e.ws_ticket });
     }),
-    ez(["CONJURING_PROJECT_UPDATE"], (e) => {
-        eQ({
+    e$(["CONJURING_PROJECT_UPDATE"], (e) => {
+        eq({
             type: "CONJURE_PROJECT_UPDATE",
             projectId: e.project_id,
             running: !0 === e.running,
@@ -1004,16 +1003,16 @@ function e3(e) {
             removed: !0 === e.removed,
         });
     }),
-    ez(["APPLICATION_FRAME_UPDATE"], (e) => {
-        eQ({
+    e$(["APPLICATION_FRAME_UPDATE"], (e) => {
+        eq({
             type: "APPLICATION_FRAME_UPDATE",
             projectId: e.project_id,
             applicationId: e.application_id,
             updatedAt: e.updated_at,
         });
     }),
-    ez(["CONJURING_TURN_SETTLED"], (e) => {
-        eQ({
+    e$(["CONJURING_TURN_SETTLED"], (e) => {
+        eq({
             type: "CONJURE_TURN_SETTLED",
             projectId: e.project_id,
             guildId: e.guild_id,
@@ -1024,77 +1023,77 @@ function e3(e) {
             badgeCount: e.badge_count ?? null,
         });
     }),
-    eX(
+    ez(
         ["CHANNEL_PINS_ACK"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({ type: "CHANNEL_PINS_ACK", channelId: e.channel_id, timestamp: e.timestamp, version: e.version });
+            eq({ type: "CHANNEL_PINS_ACK", channelId: e.channel_id, timestamp: e.timestamp, version: e.version });
         },
     ),
-    eX(
+    ez(
         ["CHANNEL_PINS_UPDATE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({ type: "CHANNEL_PINS_UPDATE", channelId: e.channel_id, lastPinTimestamp: e.last_pin_timestamp });
+            eq({ type: "CHANNEL_PINS_UPDATE", channelId: e.channel_id, lastPinTimestamp: e.last_pin_timestamp });
         },
     ),
-    eX(
+    ez(
         ["CHANNEL_CREATE", "CHANNEL_DELETE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e, t) => {
-            eQ({ type: t, channel: (0, eh.UE)(e) });
+            eq({ type: t, channel: (0, eA.UE)(e) });
         },
     ),
-    ez(["VOICE_CHANNEL_STATUS_UPDATE"], (e, t) => {
-        eQ({ type: t, id: e.id, guildId: e.guild_id, status: e.status });
+    e$(["VOICE_CHANNEL_STATUS_UPDATE"], (e, t) => {
+        eq({ type: t, id: e.id, guildId: e.guild_id, status: e.status });
     }),
-    ez(["VOICE_CHANNEL_START_TIME_UPDATE"], (e, t) => {
-        eQ({ type: t, id: e.id, guildId: e.guild_id, voiceStartTime: e.voice_start_time ?? void 0 });
+    e$(["VOICE_CHANNEL_START_TIME_UPDATE"], (e, t) => {
+        eq({ type: t, id: e.id, guildId: e.guild_id, voiceStartTime: e.voice_start_time ?? void 0 });
     }),
-    ez(["CHANNEL_INFO"], (e, t) => {
-        eQ({
+    e$(["CHANNEL_INFO"], (e, t) => {
+        eq({
             type: t,
             guildId: e.guild_id,
             channels: e.channels.map((e) => ({ id: e.id, status: e.status, voiceStartTime: e.voice_start_time })),
         });
     }),
-    ez(["CHANNEL_MEMBER_COUNT_UPDATE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id, channelId: e.channel_id, online: e.presence_count, total: e.member_count });
+    e$(["CHANNEL_MEMBER_COUNT_UPDATE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id, channelId: e.channel_id, online: e.presence_count, total: e.member_count });
     }),
-    eX(
+    ez(
         ["CHANNEL_UPDATE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            ej.add(e);
+            eH.add(e);
         },
     ),
-    eX(
+    ez(
         ["THREAD_CREATE", "THREAD_UPDATE", "THREAD_DELETE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e, t) => {
             let { newly_created: n, ...i } = e;
-            eQ({ type: t, isNewlyCreated: n, channel: (0, eh.UE)(i) });
+            eq({ type: t, isNewlyCreated: n, channel: (0, eA.UE)(i) });
         },
     ),
-    eX(
+    ez(
         ["THREAD_LIST_SYNC"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({
+            eq({
                 type: "THREAD_LIST_SYNC",
                 guildId: e.guild_id,
                 threads: e.threads.map((e) => {
                     let t = p.A.getChannel(e.parent_id);
-                    return (null != t && ((e.nsfw = t.nsfw), (e.parentChannelThreadType = t.type)), (0, eh.UE)(e));
+                    return (null != t && ((e.nsfw = t.nsfw), (e.parentChannelThreadType = t.type)), (0, eA.UE)(e));
                 }),
                 mostRecentMessages: e.most_recent_messages,
-                members: e.members ? r().map(e.members, eE.A) : void 0,
+                members: e.members ? r().map(e.members, e_.A) : void 0,
                 channelIds: e.channel_ids,
             });
         },
     ),
-    ez(["THREAD_MEMBER_UPDATE"], (e) => {
-        eQ({
+    e$(["THREAD_MEMBER_UPDATE"], (e) => {
+        eq({
             type: "THREAD_MEMBER_UPDATE",
             id: e.id,
             guildId: e.guild_id,
@@ -1105,8 +1104,8 @@ function e3(e) {
             joinTimestamp: e.join_timestamp,
         });
     }),
-    ez(["THREAD_MEMBERS_UPDATE"], (e) => {
-        eQ({
+    e$(["THREAD_MEMBERS_UPDATE"], (e) => {
+        eq({
             type: "THREAD_MEMBERS_UPDATE",
             id: e.id,
             guildId: e.guild_id,
@@ -1122,30 +1121,30 @@ function e3(e) {
             memberIdsPreview: e.member_ids_preview,
         });
     }),
-    ez(["FORUM_UNREADS"], (e) => {
+    e$(["FORUM_UNREADS"], (e) => {
         e.permission_denied ||
-            eQ({
+            eq({
                 type: "FORUM_UNREADS",
                 channelId: e.channel_id,
                 threads: e.threads.map((e) => ({ threadId: e.thread_id, missing: e.missing, count: e.count })),
             });
     }),
-    ez(["SOUNDBOARD_SOUNDS"], (e) => {
-        eW.add(e);
+    e$(["SOUNDBOARD_SOUNDS"], (e) => {
+        ej.add(e);
     }),
-    ez(["CHANNEL_RECIPIENT_ADD", "CHANNEL_RECIPIENT_REMOVE"], (e, t) => {
+    e$(["CHANNEL_RECIPIENT_ADD", "CHANNEL_RECIPIENT_REMOVE"], (e, t) => {
         let n = p.A.getBasicChannel(e.channel_id);
-        eQ({ type: t, channelId: e.channel_id, user: e.user, nick: e.nick, isMember: null != n });
+        eq({ type: t, channelId: e.channel_id, user: e.user, nick: e.nick, isMember: null != n });
     }),
-    eX(
+    ez(
         ["GUILD_CREATE"],
         (e) => ("full" === e.data_mode ? null : p.D.loadGuildIds([e.id])),
         (e) => {
-            if (e.unavailable) eQ({ type: "GUILD_UNAVAILABLE", guildId: e.id });
+            if (e.unavailable) eq({ type: "GUILD_UNAVAILABLE", guildId: e.id });
             else {
-                let t = ek(e);
-                (eQ({ type: "GUILD_CREATE", guild: t }),
-                    eQ({
+                let t = ex(e);
+                (eq({ type: "GUILD_CREATE", guild: t }),
+                    eq({
                         type: "VOICE_STATE_UPDATES",
                         voiceStates: t.voice_states.map((e) => ({
                             userId: e.user_id,
@@ -1167,11 +1166,11 @@ function e3(e) {
             }
         },
     ),
-    ez(["GUILD_UPDATE"], (e) => {
-        (eQ({ type: "GUILD_UPDATE", guild: e }), e.unavailable && eQ({ type: "GUILD_UNAVAILABLE", guildId: e.id }));
+    e$(["GUILD_UPDATE"], (e) => {
+        (eq({ type: "GUILD_UPDATE", guild: e }), e.unavailable && eq({ type: "GUILD_UNAVAILABLE", guildId: e.id }));
     }),
-    ez(["GUILD_PRUNE_UPDATE"], (e) => {
-        eQ({
+    e$(["GUILD_PRUNE_UPDATE"], (e) => {
+        eq({
             type: "GUILD_PRUNE_UPDATE",
             guildId: e.guild_id,
             prune: {
@@ -1183,37 +1182,37 @@ function e3(e) {
             },
         });
     }),
-    ez(["GUILD_BULK_BAN_UPDATE"], (e) => {
-        eQ({
+    e$(["GUILD_BULK_BAN_UPDATE"], (e) => {
+        eq({
             type: "GUILD_BULK_BAN_UPDATE",
             guildId: e.guild_id,
             bulkBan: { bannedUsers: e.bulk_ban?.banned_users ?? [], failedUsers: e.bulk_ban?.failed_users ?? [] },
         });
     }),
-    ez(["GUILD_DELETE"], (e) => {
-        (eQ({ type: "GUILD_DELETE", guild: e }),
+    e$(["GUILD_DELETE"], (e) => {
+        (eq({ type: "GUILD_DELETE", guild: e }),
             e.geo_restricted
-                ? eQ({ type: "GUILD_GEO_RESTRICTED", guildId: e.id, icon: e.icon, name: e.name })
-                : e.unavailable && eQ({ type: "GUILD_UNAVAILABLE", guildId: e.id }));
+                ? eq({ type: "GUILD_GEO_RESTRICTED", guildId: e.id, icon: e.icon, name: e.name })
+                : e.unavailable && eq({ type: "GUILD_UNAVAILABLE", guildId: e.id }));
     }),
-    ez(["GUILD_MEMBERS_CHUNK"], (e) => {
+    e$(["GUILD_MEMBERS_CHUNK"], (e) => {
         a.Ay.Emitter.batched(() => {
-            (eY.add({ guildId: e.guild_id, members: e.members, notFound: e.not_found, nonce: e.nonce }),
-                null != e.presences && e1(e.presences, e.guild_id).forEach(e3),
-                eB.A.flush("GUILD_MEMBERS_CHUNK"));
+            (eW.add({ guildId: e.guild_id, members: e.members, notFound: e.not_found, nonce: e.nonce }),
+                null != e.presences && e0(e.presences, e.guild_id).forEach(e2),
+                eF.A.flush("GUILD_MEMBERS_CHUNK"));
         });
     }),
-    ez(["THREAD_MEMBER_LIST_UPDATE"], (e) => {
+    e$(["THREAD_MEMBER_LIST_UPDATE"], (e) => {
         a.Ay.Emitter.batched(() => {
-            (eQ({ type: "THREAD_MEMBER_LIST_UPDATE", guildId: e.guild_id, threadId: e.thread_id, members: e.members }),
-                null != e.presences && e1(e.presences, e.guild_id).forEach(e3),
-                eB.A.flush());
+            (eq({ type: "THREAD_MEMBER_LIST_UPDATE", guildId: e.guild_id, threadId: e.thread_id, members: e.members }),
+                null != e.presences && e0(e.presences, e.guild_id).forEach(e2),
+                eF.A.flush());
         });
     }),
-    ez(
+    e$(
         ["GUILD_BAN_ADD", "GUILD_BAN_REMOVE", "GUILD_MEMBER_ADD", "GUILD_MEMBER_UPDATE", "GUILD_MEMBER_REMOVE"],
         (e, t) => {
-            eQ({
+            eq({
                 type: t,
                 guildId: e.guild_id,
                 user: e.user,
@@ -1229,47 +1228,47 @@ function e3(e) {
                 flags: e.flags,
                 collectibles: (0, et.t)(e.collectibles),
                 displayNameStyles: (0, ei.mT)(e.display_name_styles),
-                gamingLeaderboardData: (0, ea.Rt)(e.member_gaming_leaderboard_data),
+                gamingLeaderboardData: (0, er.Rt)(e.member_gaming_leaderboard_data),
             });
         },
     ),
-    eX(
+    ez(
         ["GUILD_ROLE_CREATE", "GUILD_ROLE_UPDATE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e, t) => {
-            eQ({ type: t, guildId: e.guild_id, role: e.role });
+            eq({ type: t, guildId: e.guild_id, role: e.role });
         },
     ),
-    eX(
+    ez(
         ["GUILD_ROLE_DELETE"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({ type: "GUILD_ROLE_DELETE", guildId: e.guild_id, roleId: e.role_id, version: e.version });
+            eq({ type: "GUILD_ROLE_DELETE", guildId: e.guild_id, roleId: e.role_id, version: e.version });
         },
     ),
-    ez(["GUILD_EMOJIS_UPDATE"], (e) => {
-        eQ({ type: "GUILD_EMOJIS_UPDATE", guildId: e.guild_id, emojis: e.emojis });
+    e$(["GUILD_EMOJIS_UPDATE"], (e) => {
+        eq({ type: "GUILD_EMOJIS_UPDATE", guildId: e.guild_id, emojis: e.emojis });
     }),
-    ez(["GUILD_STICKERS_UPDATE"], (e) => {
-        eQ({ type: "GUILD_STICKERS_UPDATE", guildId: e.guild_id, stickers: e.stickers });
+    e$(["GUILD_STICKERS_UPDATE"], (e) => {
+        eq({ type: "GUILD_STICKERS_UPDATE", guildId: e.guild_id, stickers: e.stickers });
     }),
-    ez(["GUILD_INTEGRATIONS_UPDATE"], (e) => {
-        eQ({ type: "GUILD_INTEGRATIONS_UPDATE", guildId: e.guild_id });
+    e$(["GUILD_INTEGRATIONS_UPDATE"], (e) => {
+        eq({ type: "GUILD_INTEGRATIONS_UPDATE", guildId: e.guild_id });
     }),
-    ez(["INTEGRATION_CREATE"], (e) => {
-        eQ({ type: "INTEGRATION_CREATE", application: e.application, guildId: e.guild_id });
+    e$(["INTEGRATION_CREATE"], (e) => {
+        eq({ type: "INTEGRATION_CREATE", application: e.application, guildId: e.guild_id });
     }),
-    ez(["INTEGRATION_UPDATE"], (e) => {
-        eQ({ type: "INTEGRATION_UPDATE", application: e.application, guildId: e.guild_id });
+    e$(["INTEGRATION_UPDATE"], (e) => {
+        eq({ type: "INTEGRATION_UPDATE", application: e.application, guildId: e.guild_id });
     }),
-    ez(["INTEGRATION_DELETE"], (e) => {
-        eQ({ type: "INTEGRATION_DELETE", applicationId: e.application_id, guildId: e.guild_id });
+    e$(["INTEGRATION_DELETE"], (e) => {
+        eq({ type: "INTEGRATION_DELETE", applicationId: e.application_id, guildId: e.guild_id });
     }),
-    ez(["USER_UPDATE"], (e) => {
-        eQ({ type: "CURRENT_USER_UPDATE", user: e });
+    e$(["USER_UPDATE"], (e) => {
+        eq({ type: "CURRENT_USER_UPDATE", user: e });
     }),
-    ez(["USER_SETTINGS_PROTO_UPDATE"], (e) => {
-        let t = (0, ed.Y5)(e.settings.type, e.settings.proto);
+    e$(["USER_SETTINGS_PROTO_UPDATE"], (e) => {
+        let t = (0, eo.Y5)(e.settings.type, e.settings.proto);
         if (null != t) {
             if ("string" == typeof t)
                 throw (
@@ -1277,27 +1276,27 @@ function e3(e) {
                     console.error({ parsed: t, wire: e.settings.proto, type: e.settings.type }),
                     Error("UserSettingsProto must not be a string")
                 );
-            eQ({
+            eq({
                 type: "USER_SETTINGS_PROTO_UPDATE",
                 settings: { proto: t, type: e.settings.type },
                 partial: e.partial,
             });
         }
     }),
-    ez(["USER_GUILD_SETTINGS_UPDATE"], (e) => {
-        eQ({ type: "USER_GUILD_SETTINGS_FULL_UPDATE", userGuildSettings: [e] });
+    e$(["USER_GUILD_SETTINGS_UPDATE"], (e) => {
+        eq({ type: "USER_GUILD_SETTINGS_FULL_UPDATE", userGuildSettings: [e] });
     }),
-    ez(["USER_CONNECTIONS_UPDATE"], () => {
-        eQ({ type: "USER_CONNECTIONS_UPDATE" });
+    e$(["USER_CONNECTIONS_UPDATE"], () => {
+        eq({ type: "USER_CONNECTIONS_UPDATE" });
     }),
-    ez(["USER_REQUIRED_ACTION_UPDATE"], (e) => {
-        eQ({ type: "USER_REQUIRED_ACTION_UPDATE", requiredAction: e.required_action });
+    e$(["USER_REQUIRED_ACTION_UPDATE"], (e) => {
+        eq({ type: "USER_REQUIRED_ACTION_UPDATE", requiredAction: e.required_action });
     }),
-    ez(["USER_NOTE_UPDATE"], (e) => {
-        eQ({ type: "USER_NOTE_UPDATE", ...e });
+    e$(["USER_NOTE_UPDATE"], (e) => {
+        eq({ type: "USER_NOTE_UPDATE", ...e });
     }),
-    ez(["RELATIONSHIP_ADD"], (e) => {
-        eQ({
+    e$(["RELATIONSHIP_ADD"], (e) => {
+        eq({
             type: "RELATIONSHIP_ADD",
             relationship: {
                 id: e.id,
@@ -1314,14 +1313,14 @@ function e3(e) {
             shouldNotify: !0 === e.should_notify,
         });
     }),
-    ez(["RELATIONSHIP_REMOVE"], (e) => {
-        eQ({
+    e$(["RELATIONSHIP_REMOVE"], (e) => {
+        eq({
             type: "RELATIONSHIP_REMOVE",
             relationship: { ...e, id: e.id, type: e.type, userIgnored: e.user_ignored || !1 },
         });
     }),
-    ez(["RELATIONSHIP_UPDATE"], (e) => {
-        eQ({
+    e$(["RELATIONSHIP_UPDATE"], (e) => {
+        eq({
             type: "RELATIONSHIP_UPDATE",
             relationship: {
                 id: e.id,
@@ -1337,8 +1336,8 @@ function e3(e) {
             },
         });
     }),
-    ez(["GAME_RELATIONSHIP_ADD"], (e) => {
-        eQ({
+    e$(["GAME_RELATIONSHIP_ADD"], (e) => {
+        eq({
             type: "GAME_RELATIONSHIP_ADD",
             gameRelationship: {
                 id: e.id,
@@ -1350,26 +1349,26 @@ function e3(e) {
             },
         });
     }),
-    ez(["GAME_RELATIONSHIP_REMOVE"], (e) => {
-        eQ({ type: "GAME_RELATIONSHIP_REMOVE", userId: e.id, applicationId: e.application_id });
+    e$(["GAME_RELATIONSHIP_REMOVE"], (e) => {
+        eq({ type: "GAME_RELATIONSHIP_REMOVE", userId: e.id, applicationId: e.application_id });
     }),
-    ez(["PRESENCE_UPDATE"], (e) => {
-        e3(e2(e, e.guild_id));
+    e$(["PRESENCE_UPDATE"], (e) => {
+        e2(e1(e, e.guild_id));
     }),
-    ez(["PRESENCES_REPLACE"], (e) => {
-        eQ({ type: "PRESENCES_REPLACE", presences: e1(e, void 0) });
+    e$(["PRESENCES_REPLACE"], (e) => {
+        eq({ type: "PRESENCES_REPLACE", presences: e0(e, void 0) });
     }),
-    ez(["SESSIONS_REPLACE"], (e) => {
-        eQ({ type: "SESSIONS_REPLACE", sessions: e0(e) });
+    e$(["SESSIONS_REPLACE"], (e) => {
+        eq({ type: "SESSIONS_REPLACE", sessions: eZ(e) });
     }),
-    ez(["VOICE_STATE_UPDATE"], (e, t, n, i) => {
-        eq([e], i);
+    e$(["VOICE_STATE_UPDATE"], (e, t, n, i) => {
+        eX([e], i);
     }),
-    ez(["VOICE_STATE_UPDATE_BATCH"], (e, t, n, i) => {
-        eq(e.voice_states, i);
+    e$(["VOICE_STATE_UPDATE_BATCH"], (e, t, n, i) => {
+        eX(e.voice_states, i);
     }),
-    ez(["VOICE_SERVER_UPDATE"], (e) => {
-        eQ({
+    e$(["VOICE_SERVER_UPDATE"], (e) => {
+        eq({
             type: "VOICE_SERVER_UPDATE",
             guildId: e.guild_id,
             channelId: e.channel_id,
@@ -1377,8 +1376,8 @@ function e3(e) {
             token: e.token,
         });
     }),
-    ez(["CALL_CREATE"], (e) => {
-        eQ({
+    e$(["CALL_CREATE"], (e) => {
+        eq({
             type: "CALL_CREATE",
             channelId: e.channel_id,
             messageId: e.message_id,
@@ -1387,7 +1386,7 @@ function e3(e) {
         });
         let t = e.voice_states;
         null != t &&
-            eQ({
+            eq({
                 type: "VOICE_STATE_UPDATES",
                 voiceStates: t.map((e) => ({
                     userId: e.user_id,
@@ -1407,8 +1406,8 @@ function e3(e) {
                 })),
             });
     }),
-    ez(["CALL_UPDATE"], (e) => {
-        eQ({
+    e$(["CALL_UPDATE"], (e) => {
+        eq({
             type: "CALL_UPDATE",
             channelId: e.channel_id,
             messageId: e.message_id,
@@ -1416,40 +1415,40 @@ function e3(e) {
             ongoingRings: Z(e.ongoing_rings),
         });
     }),
-    ez(["CALL_DELETE"], (e) => {
-        eQ({ type: "CALL_DELETE", channelId: e.channel_id, unavailable: e.unavailable });
+    e$(["CALL_DELETE"], (e) => {
+        eq({ type: "CALL_DELETE", channelId: e.channel_id, unavailable: e.unavailable });
     }),
-    ez(["OAUTH2_TOKEN_CREATE"], (e) => {
-        eQ({ type: "OAUTH2_TOKEN_CREATE", id: e.id, scopes: e.scopes, application: e.application });
+    e$(["OAUTH2_TOKEN_CREATE"], (e) => {
+        eq({ type: "OAUTH2_TOKEN_CREATE", id: e.id, scopes: e.scopes, application: e.application });
     }),
-    ez(["OAUTH2_TOKEN_DELETE"], (e) => {
-        eQ({ type: "OAUTH2_TOKEN_DELETE", id: e.id, applicationId: e.application_id });
+    e$(["OAUTH2_TOKEN_DELETE"], (e) => {
+        eq({ type: "OAUTH2_TOKEN_DELETE", id: e.id, applicationId: e.application_id });
     }),
-    ez(["OAUTH2_TOKEN_REVOKE"], (e) => {
-        eQ({ type: "OAUTH2_TOKEN_REVOKE", accessToken: e.access_token });
+    e$(["OAUTH2_TOKEN_REVOKE"], (e) => {
+        eq({ type: "OAUTH2_TOKEN_REVOKE", accessToken: e.access_token });
     }),
-    ez(["RECENT_MENTION_DELETE"], (e) => {
-        eQ({ type: "RECENT_MENTION_DELETE", id: e.message_id });
+    e$(["RECENT_MENTION_DELETE"], (e) => {
+        eq({ type: "RECENT_MENTION_DELETE", id: e.message_id });
     }),
-    ez(["SAVED_MESSAGE_CREATE"], (e) => {
-        eQ({ type: "SAVED_MESSAGE_CREATE", savedMessage: (0, e_.iz)(e), messages: (0, e_.wX)([e]) });
+    e$(["SAVED_MESSAGE_CREATE"], (e) => {
+        eq({ type: "SAVED_MESSAGE_CREATE", savedMessage: (0, ec.iz)(e), messages: (0, ec.wX)([e]) });
     }),
-    ez(["SAVED_MESSAGE_DELETE"], (e) => {
-        eQ({ type: "SAVED_MESSAGE_DELETE", savedMessageData: (0, e_.x6)(e) });
+    e$(["SAVED_MESSAGE_DELETE"], (e) => {
+        eq({ type: "SAVED_MESSAGE_DELETE", savedMessageData: (0, ec.x6)(e) });
     }),
-    ez(["FRIEND_SUGGESTION_CREATE"], (e) => {
-        eQ({ type: "FRIEND_SUGGESTION_CREATE", suggestion: e });
+    e$(["FRIEND_SUGGESTION_CREATE"], (e) => {
+        eq({ type: "FRIEND_SUGGESTION_CREATE", suggestion: e });
     }),
-    ez(["FRIEND_SUGGESTION_DELETE"], (e) => {
-        eQ({ type: "FRIEND_SUGGESTION_DELETE", suggestedUserId: e.suggested_user_id });
+    e$(["FRIEND_SUGGESTION_DELETE"], (e) => {
+        eq({ type: "FRIEND_SUGGESTION_DELETE", suggestedUserId: e.suggested_user_id });
     }),
-    ez(["WEBHOOKS_UPDATE"], (e) => {
-        eQ({ type: "WEBHOOKS_UPDATE", guildId: e.guild_id, channelId: e.channel_id });
+    e$(["WEBHOOKS_UPDATE"], (e) => {
+        eq({ type: "WEBHOOKS_UPDATE", guildId: e.guild_id, channelId: e.channel_id });
     }),
-    ez(["MESSAGE_REACTION_ADD", "MESSAGE_REACTION_REMOVE"], (e, t) => {
-        e.type === el.v6.SOUND ||
-            (el.H2.has(e.type) &&
-                eQ({
+    e$(["MESSAGE_REACTION_ADD", "MESSAGE_REACTION_REMOVE"], (e, t) => {
+        e.type === es.v6.SOUND ||
+            (es.H2.has(e.type) &&
+                eq({
                     type: t,
                     channelId: e.channel_id,
                     messageId: e.message_id,
@@ -1460,73 +1459,73 @@ function e3(e) {
                     messageAuthorId: e.message_author_id,
                 }));
     }),
-    ez(["MESSAGE_POLL_VOTE_ADD", "MESSAGE_POLL_VOTE_REMOVE"], (e, t) => {
-        eQ({
+    e$(["MESSAGE_POLL_VOTE_ADD", "MESSAGE_POLL_VOTE_REMOVE"], (e, t) => {
+        eq({
             type: "MESSAGE_POLL_VOTE_ADD" === t ? "MESSAGE_REACTION_ADD" : "MESSAGE_REACTION_REMOVE",
             channelId: e.channel_id,
             messageId: e.message_id,
             userId: e.user_id,
             emoji: { id: e.answer_id, name: "" },
-            reactionType: el.v6.VOTE,
+            reactionType: es.v6.VOTE,
         });
     }),
-    ez(["MESSAGE_POLL_VOTE_ADD_MANY"], (e) => {
-        eQ({
+    e$(["MESSAGE_POLL_VOTE_ADD_MANY"], (e) => {
+        eq({
             type: "MESSAGE_REACTION_ADD_MANY",
             channelId: e.channel_id,
             messageId: e.message_id,
-            reactions: e.votes.map((e) => ({ ...e, emoji: { id: e.answer_id, name: "" }, reactionType: el.v6.VOTE })),
+            reactions: e.votes.map((e) => ({ ...e, emoji: { id: e.answer_id, name: "" }, reactionType: es.v6.VOTE })),
         });
     }),
-    ez(["MESSAGE_REACTION_REMOVE_ALL"], (e) => {
-        eQ({ type: "MESSAGE_REACTION_REMOVE_ALL", channelId: e.channel_id, messageId: e.message_id });
+    e$(["MESSAGE_REACTION_REMOVE_ALL"], (e) => {
+        eq({ type: "MESSAGE_REACTION_REMOVE_ALL", channelId: e.channel_id, messageId: e.message_id });
     }),
-    ez(["MESSAGE_REACTION_REMOVE_EMOJI"], (e) => {
-        eQ({ type: "MESSAGE_REACTION_REMOVE_EMOJI", channelId: e.channel_id, messageId: e.message_id, emoji: e.emoji });
+    e$(["MESSAGE_REACTION_REMOVE_EMOJI"], (e) => {
+        eq({ type: "MESSAGE_REACTION_REMOVE_EMOJI", channelId: e.channel_id, messageId: e.message_id, emoji: e.emoji });
     }),
-    ez(["MESSAGE_REACTION_ADD_MANY"], (e) => {
-        eQ({
+    e$(["MESSAGE_REACTION_ADD_MANY"], (e) => {
+        eq({
             type: "MESSAGE_REACTION_ADD_MANY",
             channelId: e.channel_id,
             messageId: e.message_id,
             reactions: e.reactions,
         });
     }),
-    ez(["PAYMENT_UPDATE"], (e) => {
-        eQ({ type: "PAYMENT_UPDATE", payment: e });
+    e$(["PAYMENT_UPDATE"], (e) => {
+        eq({ type: "PAYMENT_UPDATE", payment: e });
     }),
-    ez(["ORDER_UPDATE"], (e) => {
-        eQ({ type: "ORDER_UPDATE", orderId: e.order_id, revision: e.revision });
+    e$(["ORDER_UPDATE"], (e) => {
+        eq({ type: "ORDER_UPDATE", orderId: e.order_id, revision: e.revision });
     }),
-    ez(["ENTITLEMENT_CREATE", "ENTITLEMENT_UPDATE", "ENTITLEMENT_DELETE"], (e, t) => {
-        eQ({ type: t, entitlement: e });
+    e$(["ENTITLEMENT_CREATE", "ENTITLEMENT_UPDATE", "ENTITLEMENT_DELETE"], (e, t) => {
+        eq({ type: t, entitlement: e });
     }),
-    ez(["USER_PAYMENT_SOURCES_UPDATE"], () => {
-        (eQ({ type: "USER_PAYMENT_SOURCES_UPDATE" }), (0, eA.f)() && (n(669815).$o(), q.jv(eS.A.getFetchedSKUIDs())));
+    e$(["USER_PAYMENT_SOURCES_UPDATE"], () => {
+        (eq({ type: "USER_PAYMENT_SOURCES_UPDATE" }), (0, ef.f)() && (n(669815).$o(), q.jv(eT.A.getFetchedSKUIDs())));
     }),
-    ez(["USER_SUBSCRIPTIONS_UPDATE"], () => {
-        (Q.rQ(), (0, eA.f)() && n(669815).hP());
+    e$(["USER_SUBSCRIPTIONS_UPDATE"], () => {
+        (Q.rQ(), (0, ef.f)() && n(669815).hP());
     }),
-    ez(["WISHLIST_ITEM_PURCHASED"], (e) => {
-        eQ({ type: "WISHLIST_ITEM_PURCHASED", recipientId: e.recipient_id, skuId: e.sku_id });
+    e$(["WISHLIST_ITEM_PURCHASED"], (e) => {
+        eq({ type: "WISHLIST_ITEM_PURCHASED", recipientId: e.recipient_id, skuId: e.sku_id });
     }),
-    ez(["USER_BADGE_STATE_UPDATE"], (e) => {
+    e$(["USER_BADGE_STATE_UPDATE"], (e) => {
         n(682618).o0(e.badge_id);
     }),
-    ez(["USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_CREATE"], (e) => {
-        eQ({
+    e$(["USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_CREATE"], (e) => {
+        eq({
             type: "GUILD_BOOST_SLOT_CREATE",
-            guildBoostSlot: eI.A.createFromServer(e, eN.A.getSubscriptionById(e.subscription_id)),
+            guildBoostSlot: eh.A.createFromServer(e, eS.A.getSubscriptionById(e.subscription_id)),
         });
     }),
-    ez(["USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_UPDATE"], (e) => {
-        eQ({
+    e$(["USER_PREMIUM_GUILD_SUBSCRIPTION_SLOT_UPDATE"], (e) => {
+        eq({
             type: "GUILD_BOOST_SLOT_UPDATE",
-            guildBoostSlot: eI.A.createFromServer(e, eN.A.getSubscriptionById(e.subscription_id)),
+            guildBoostSlot: eh.A.createFromServer(e, eS.A.getSubscriptionById(e.subscription_id)),
         });
     }),
-    ez(["BILLING_POPUP_BRIDGE_CALLBACK"], (e) => {
-        eQ({
+    e$(["BILLING_POPUP_BRIDGE_CALLBACK"], (e) => {
+        eq({
             type: "BILLING_POPUP_BRIDGE_CALLBACK",
             paymentSourceType: e.payment_source_type,
             state: e.state,
@@ -1534,28 +1533,28 @@ function e3(e) {
             query: e.query,
         });
     }),
-    ez(["USER_PAYMENT_BROWSER_CHECKOUT_DONE"], (e) => {
-        eQ({
+    e$(["USER_PAYMENT_BROWSER_CHECKOUT_DONE"], (e) => {
+        eq({
             type: "USER_PAYMENT_BROWSER_CHECKOUT_DONE",
             loadId: e.load_id,
             skuId: e.sku_id,
             skuSubscriptionPlanId: e.sku_subscription_plan_id,
         });
     }),
-    ez(["USER_PAYMENT_CLIENT_ADD"], (e) => {
-        (0, eC.D)().then((t) => {
+    e$(["USER_PAYMENT_CLIENT_ADD"], (e) => {
+        (0, eN.D)().then((t) => {
             let n = e.purchase_token_hash;
-            n === t && eQ({ type: "USER_PAYMENT_CLIENT_ADD", purchaseTokenHash: n, expiresAt: e.expires_at });
+            n === t && eq({ type: "USER_PAYMENT_CLIENT_ADD", purchaseTokenHash: n, expiresAt: e.expires_at });
         });
     }),
-    ez(["GUILD_MEMBER_LIST_UPDATE"], (e) => {
+    e$(["GUILD_MEMBER_LIST_UPDATE"], (e) => {
         a.Ay.Emitter.batched(() => {
             function t(t) {
                 if (null == t.member) return;
                 let { member: n } = t;
-                if ((eJ(e.guild_id, n.user, n), null == n.presence)) return;
+                if ((eQ(e.guild_id, n.user, n), null == n.presence)) return;
                 let { presence: i } = n;
-                e3(e2(i, e.guild_id));
+                e2(e1(i, e.guild_id));
             }
             (e.ops.forEach((e) => {
                 switch (e.op) {
@@ -1567,8 +1566,8 @@ function e3(e) {
                         t(e.item);
                 }
             }),
-                eB.A.flush(),
-                eQ({
+                eF.A.flush(),
+                eq({
                     type: "GUILD_MEMBER_LIST_UPDATE",
                     guildId: e.guild_id,
                     id: e.id,
@@ -1579,17 +1578,17 @@ function e3(e) {
                 }));
         });
     }),
-    ez(["GIFT_CODE_UPDATE"], (e) => {
-        eQ({ type: "GIFT_CODE_UPDATE", uses: e.uses, code: e.code });
+    e$(["GIFT_CODE_UPDATE"], (e) => {
+        eq({ type: "GIFT_CODE_UPDATE", uses: e.uses, code: e.code });
     }),
-    ez(["GIFT_CODE_CREATE"], (e) => {
-        eQ({ type: "GIFT_CODE_CREATE", giftCode: e });
+    e$(["GIFT_CODE_CREATE"], (e) => {
+        eq({ type: "GIFT_CODE_CREATE", giftCode: e });
     }),
-    ez(["LIBRARY_APPLICATION_UPDATE"], (e) => {
-        eQ({ type: "LIBRARY_APPLICATION_UPDATE", libraryApplication: e });
+    e$(["LIBRARY_APPLICATION_UPDATE"], (e) => {
+        eq({ type: "LIBRARY_APPLICATION_UPDATE", libraryApplication: e });
     }),
-    ez(["STREAM_CREATE"], (e) => {
-        eQ({
+    e$(["STREAM_CREATE"], (e) => {
+        eq({
             type: "STREAM_CREATE",
             streamKey: e.stream_key,
             region: e.region,
@@ -1599,11 +1598,11 @@ function e3(e) {
             paused: e.paused,
         });
     }),
-    ez(["STREAM_SERVER_UPDATE"], (e) => {
-        eQ({ type: "STREAM_SERVER_UPDATE", streamKey: e.stream_key, endpoint: e.endpoint, token: e.token });
+    e$(["STREAM_SERVER_UPDATE"], (e) => {
+        eq({ type: "STREAM_SERVER_UPDATE", streamKey: e.stream_key, endpoint: e.endpoint, token: e.token });
     }),
-    ez(["STREAM_UPDATE"], (e) => {
-        eQ({
+    e$(["STREAM_UPDATE"], (e) => {
+        eq({
             type: "STREAM_UPDATE",
             streamKey: e.stream_key,
             region: e.region,
@@ -1611,11 +1610,11 @@ function e3(e) {
             paused: e.paused,
         });
     }),
-    ez(["STREAM_DELETE"], (e) => {
-        eQ({ type: "STREAM_DELETE", streamKey: e.stream_key, unavailable: e.unavailable, reason: e.reason });
+    e$(["STREAM_DELETE"], (e) => {
+        eq({ type: "STREAM_DELETE", streamKey: e.stream_key, unavailable: e.unavailable, reason: e.reason });
     }),
-    ez(["GENERIC_PUSH_NOTIFICATION_SENT"], (e) => {
-        eQ({
+    e$(["GENERIC_PUSH_NOTIFICATION_SENT"], (e) => {
+        eq({
             type: "GENERIC_PUSH_NOTIFICATION_SENT",
             title: e.title,
             body: e.body,
@@ -1625,8 +1624,8 @@ function e3(e) {
             tag: e.tag,
         });
     }),
-    ez(["REACTION_NOTIFICATION_SENT"], (e) => {
-        eQ({
+    e$(["REACTION_NOTIFICATION_SENT"], (e) => {
+        eq({
             type: "REACTION_NOTIFICATION_SENT",
             route: e.route,
             message: e.message,
@@ -1638,72 +1637,72 @@ function e3(e) {
             icon: e.icon,
         });
     }),
-    ez(["NOTIFICATION_CENTER_ITEM_CREATE"], (e) => {
-        eQ({ type: "NOTIFICATION_CENTER_ITEM_CREATE", item: e });
+    e$(["NOTIFICATION_CENTER_ITEM_CREATE"], (e) => {
+        eq({ type: "NOTIFICATION_CENTER_ITEM_CREATE", item: e });
     }),
-    ez(["NOTIFICATION_CENTER_ITEM_DELETE"], (e) => {
-        eQ({ type: "NOTIFICATION_CENTER_ITEM_DELETE", id: e.id });
+    e$(["NOTIFICATION_CENTER_ITEM_DELETE"], (e) => {
+        eq({ type: "NOTIFICATION_CENTER_ITEM_DELETE", id: e.id });
     }),
-    ez(["NOTIFICATION_CENTER_ITEMS_ACK"], (e) => {
-        eQ({ type: "NOTIFICATION_CENTER_ITEMS_ACK", ids: [e.id], optimistic: !1 });
+    e$(["NOTIFICATION_CENTER_ITEMS_ACK"], (e) => {
+        eq({ type: "NOTIFICATION_CENTER_ITEMS_ACK", ids: [e.id], optimistic: !1 });
     }),
-    ez(["NOTIFICATION_CENTER_ITEM_COMPLETED"], (e) => {
-        eQ({ type: "NOTIFICATION_CENTER_ITEM_COMPLETED", item_enum: e.item_enum });
+    e$(["NOTIFICATION_CENTER_ITEM_COMPLETED"], (e) => {
+        eq({ type: "NOTIFICATION_CENTER_ITEM_COMPLETED", item_enum: e.item_enum });
     }),
-    ez(["QUESTS_USER_STATUS_UPDATE"], (e) => {
-        eQ({ type: "QUESTS_USER_STATUS_UPDATE", user_status: e.user_status });
+    e$(["QUESTS_USER_STATUS_UPDATE"], (e) => {
+        eq({ type: "QUESTS_USER_STATUS_UPDATE", user_status: e.user_status });
     }),
-    ez(["ORBS_ARCADE_GAME_STATE_UPDATE"], (e) => {
-        eQ({ type: "ORBS_ARCADE_GAME_STATE_UPDATE", game_id: e.game_id, game_state: e.game_state });
+    e$(["ORBS_ARCADE_GAME_STATE_UPDATE"], (e) => {
+        eq({ type: "ORBS_ARCADE_GAME_STATE_UPDATE", game_id: e.game_id, game_state: e.game_state });
     }),
-    ez(["QUESTS_USER_COMPLETION_UPDATE"], (e) => {
-        eQ({ type: "QUESTS_USER_COMPLETION_UPDATE", quest_enrollment_blocked_until: e.quest_enrollment_blocked_until });
+    e$(["QUESTS_USER_COMPLETION_UPDATE"], (e) => {
+        eq({ type: "QUESTS_USER_COMPLETION_UPDATE", quest_enrollment_blocked_until: e.quest_enrollment_blocked_until });
     }),
-    ez(["QUEST_PREVIEW_UPDATE"], (e) => {
-        eQ({ type: "QUEST_PREVIEW_UPDATE", quest_id: e.quest_id });
+    e$(["QUEST_PREVIEW_UPDATE"], (e) => {
+        eq({ type: "QUEST_PREVIEW_UPDATE", quest_id: e.quest_id });
     }),
-    ez(["APPLICATION_COMMAND_PERMISSIONS_UPDATE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id });
+    e$(["APPLICATION_COMMAND_PERMISSIONS_UPDATE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id });
     }),
-    ez(["GUILD_APPLICATION_COMMAND_INDEX_UPDATE"], (e) => {
-        eQ({ type: "GUILD_APPLICATION_COMMAND_INDEX_UPDATE", guildId: e.guild_id, version: e.version });
+    e$(["GUILD_APPLICATION_COMMAND_INDEX_UPDATE"], (e) => {
+        eq({ type: "GUILD_APPLICATION_COMMAND_INDEX_UPDATE", guildId: e.guild_id, version: e.version });
     }),
-    ez(["GUILD_JOIN_REQUEST_CREATE"], (e) => {
-        eQ({ type: "GUILD_JOIN_REQUEST_CREATE", request: e.request, status: e.status, guildId: e.guild_id });
+    e$(["GUILD_JOIN_REQUEST_CREATE"], (e) => {
+        eq({ type: "GUILD_JOIN_REQUEST_CREATE", request: e.request, status: e.status, guildId: e.guild_id });
     }),
-    ez(["GUILD_JOIN_REQUEST_UPDATE"], (e) => {
-        eQ({ type: "GUILD_JOIN_REQUEST_UPDATE", request: e.request, status: e.status, guildId: e.guild_id });
+    e$(["GUILD_JOIN_REQUEST_UPDATE"], (e) => {
+        eq({ type: "GUILD_JOIN_REQUEST_UPDATE", request: e.request, status: e.status, guildId: e.guild_id });
     }),
-    ez(["GUILD_JOIN_REQUEST_DELETE"], (e) => {
-        eQ({ type: "GUILD_JOIN_REQUEST_DELETE", id: e.id, userId: e.user_id, guildId: e.guild_id });
+    e$(["GUILD_JOIN_REQUEST_DELETE"], (e) => {
+        eq({ type: "GUILD_JOIN_REQUEST_DELETE", id: e.id, userId: e.user_id, guildId: e.guild_id });
     }),
-    ez(["INTERACTION_CREATE"], (e) => {
-        eQ({ type: "INTERACTION_CREATE", interactionId: e.id, nonce: e.nonce });
+    e$(["INTERACTION_CREATE"], (e) => {
+        eq({ type: "INTERACTION_CREATE", interactionId: e.id, nonce: e.nonce });
     }),
-    ez(["INTERACTION_SUCCESS"], (e) => {
-        eQ({ type: "INTERACTION_SUCCESS", interactionId: e.id, nonce: e.nonce });
+    e$(["INTERACTION_SUCCESS"], (e) => {
+        eq({ type: "INTERACTION_SUCCESS", interactionId: e.id, nonce: e.nonce });
     }),
-    ez(["INTERACTION_FAILURE"], (e) => {
-        eQ({ type: "INTERACTION_FAILURE", interactionId: e.id, nonce: e.nonce, reasonCode: e.reason_code });
+    e$(["INTERACTION_FAILURE"], (e) => {
+        eq({ type: "INTERACTION_FAILURE", interactionId: e.id, nonce: e.nonce, reasonCode: e.reason_code });
     }),
-    ez(["APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE"], (e) => {
-        eQ({ type: "APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE", choices: e.choices, nonce: e.nonce });
+    e$(["APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE"], (e) => {
+        eq({ type: "APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE", choices: e.choices, nonce: e.nonce });
     }),
-    ez(["INTERACTION_MODAL_CREATE"], (e) => {
-        eQ({
+    e$(["INTERACTION_MODAL_CREATE"], (e) => {
+        eq({
             type: "INTERACTION_MODAL_CREATE",
             id: e.id,
             channelId: e.channel_id,
             customId: e.custom_id,
             application: e.application,
             title: e.title,
-            components: (0, es.ZV)(e.components),
+            components: (0, ea.ZV)(e.components),
             nonce: e.nonce,
             resolved: e.resolved,
         });
     }),
-    ez(["INTERACTION_IFRAME_MODAL_CREATE"], (e) => {
-        eQ({
+    e$(["INTERACTION_IFRAME_MODAL_CREATE"], (e) => {
+        eq({
             type: "INTERACTION_IFRAME_MODAL_CREATE",
             id: e.id,
             channelId: e.channel_id,
@@ -1715,35 +1714,35 @@ function e3(e) {
             nonce: e.nonce,
         });
     }),
-    ez(["STAGE_INSTANCE_CREATE"], (e) => {
-        eQ({ type: "STAGE_INSTANCE_CREATE", instance: e });
+    e$(["STAGE_INSTANCE_CREATE"], (e) => {
+        eq({ type: "STAGE_INSTANCE_CREATE", instance: e });
     }),
-    ez(["STAGE_INSTANCE_UPDATE"], (e) => {
-        eQ({ type: "STAGE_INSTANCE_UPDATE", instance: e });
+    e$(["STAGE_INSTANCE_UPDATE"], (e) => {
+        eq({ type: "STAGE_INSTANCE_UPDATE", instance: e });
     }),
-    ez(["STAGE_INSTANCE_DELETE"], (e) => {
-        eQ({ type: "STAGE_INSTANCE_DELETE", instance: e });
+    e$(["STAGE_INSTANCE_DELETE"], (e) => {
+        eq({ type: "STAGE_INSTANCE_DELETE", instance: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_CREATE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_CREATE", guildScheduledEvent: e });
+    e$(["GUILD_SCHEDULED_EVENT_CREATE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_CREATE", guildScheduledEvent: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_UPDATE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_UPDATE", guildScheduledEvent: e });
+    e$(["GUILD_SCHEDULED_EVENT_UPDATE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_UPDATE", guildScheduledEvent: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_DELETE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_DELETE", guildScheduledEvent: e });
+    e$(["GUILD_SCHEDULED_EVENT_DELETE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_DELETE", guildScheduledEvent: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE", eventException: e });
+    e$(["GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_CREATE", eventException: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE", eventException: e });
+    e$(["GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_UPDATE", eventException: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE"], (e) => {
-        eQ({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE", eventException: e });
+    e$(["GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE"], (e) => {
+        eq({ type: "GUILD_SCHEDULED_EVENT_EXCEPTION_DELETE", eventException: e });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_USER_ADD"], (e) => {
-        eQ({
+    e$(["GUILD_SCHEDULED_EVENT_USER_ADD"], (e) => {
+        eq({
             type: "GUILD_SCHEDULED_EVENT_USER_ADD",
             userId: e.user_id,
             guildId: e.guild_id,
@@ -1752,8 +1751,8 @@ function e3(e) {
             response: e.response,
         });
     }),
-    ez(["GUILD_SCHEDULED_EVENT_USER_REMOVE"], (e) => {
-        eQ({
+    e$(["GUILD_SCHEDULED_EVENT_USER_REMOVE"], (e) => {
+        eq({
             type: "GUILD_SCHEDULED_EVENT_USER_REMOVE",
             userId: e.user_id,
             guildId: e.guild_id,
@@ -1762,25 +1761,25 @@ function e3(e) {
             response: e.response,
         });
     }),
-    ez(["GUILD_DIRECTORY_ENTRY_CREATE"], (e) => {
-        eQ({ type: "GUILD_DIRECTORY_ENTRY_CREATE", channelId: e.directory_channel_id, entry: e });
+    e$(["GUILD_DIRECTORY_ENTRY_CREATE"], (e) => {
+        eq({ type: "GUILD_DIRECTORY_ENTRY_CREATE", channelId: e.directory_channel_id, entry: e });
     }),
-    ez(["GUILD_DIRECTORY_ENTRY_UPDATE"], (e) => {
-        eQ({ type: "GUILD_DIRECTORY_ENTRY_UPDATE", channelId: e.directory_channel_id, entry: e });
+    e$(["GUILD_DIRECTORY_ENTRY_UPDATE"], (e) => {
+        eq({ type: "GUILD_DIRECTORY_ENTRY_UPDATE", channelId: e.directory_channel_id, entry: e });
     }),
-    ez(["GUILD_DIRECTORY_ENTRY_DELETE"], (e) => {
-        eQ({ type: "GUILD_DIRECTORY_ENTRY_DELETE", channelId: e.directory_channel_id, guildId: e.entity_id });
+    e$(["GUILD_DIRECTORY_ENTRY_DELETE"], (e) => {
+        eq({ type: "GUILD_DIRECTORY_ENTRY_DELETE", channelId: e.directory_channel_id, guildId: e.entity_id });
     }),
-    ez(["AUTO_MODERATION_MENTION_RAID_DETECTION"], (e) => {
-        eQ({
+    e$(["AUTO_MODERATION_MENTION_RAID_DETECTION"], (e) => {
+        eq({
             type: "AUTO_MODERATION_MENTION_RAID_DETECTION",
             guildId: e.guild_id,
             decisionId: e.decision_id,
             suspiciousMentionActivityUntil: e.suspicious_mention_activity_until,
         });
     }),
-    ez(["AUTO_MODERATION_CONTENT_DELETED"], (e) => {
-        eQ({
+    e$(["AUTO_MODERATION_CONTENT_DELETED"], (e) => {
+        eq({
             type: "AUTO_MODERATION_CONTENT_DELETED",
             guildId: e.guild_id,
             channelId: e.channel_id,
@@ -1789,8 +1788,8 @@ function e3(e) {
             thread: e.thread,
         });
     }),
-    ez(["VOICE_CHANNEL_EFFECT_SEND"], (e) => {
-        eQ({
+    e$(["VOICE_CHANNEL_EFFECT_SEND"], (e) => {
+        eq({
             type: "VOICE_CHANNEL_EFFECT_SEND",
             emoji: e.emoji,
             channelId: e.channel_id,
@@ -1805,8 +1804,8 @@ function e3(e) {
             authorId: e.author_id,
         });
     }),
-    ez(["CLIPS_REMOTE_TRIGGER"], (e) => {
-        eQ({
+    e$(["CLIPS_REMOTE_TRIGGER"], (e) => {
+        eq({
             type: "CLIPS_REMOTE_TRIGGER",
             userId: e.user_id,
             applicationId: e.application_id,
@@ -1814,18 +1813,18 @@ function e3(e) {
             remoteClipId: e.remote_clip_id,
         });
     }),
-    ez(["REMOTE_COMMAND"], (e) => {
+    e$(["REMOTE_COMMAND"], (e) => {
         let t = e?.from_session_id;
-        "string" == typeof t && t !== h.default.getSessionId() && eQ({ type: "REMOTE_COMMAND_RECEIVED", payload: e });
+        "string" == typeof t && t !== h.default.getSessionId() && eq({ type: "REMOTE_COMMAND_RECEIVED", payload: e });
     }),
-    ez(["GUILD_SOUNDBOARD_SOUND_CREATE"], (e) => {
-        eQ({
+    e$(["GUILD_SOUNDBOARD_SOUND_CREATE"], (e) => {
+        eq({
             type: "GUILD_SOUNDBOARD_SOUND_CREATE",
             sound: {
                 guildId: e.guild_id,
                 name: e.name,
                 soundId: e.sound_id,
-                user: new ep.A(e.user),
+                user: new eI.A(e.user),
                 userId: e.user_id,
                 volume: e.volume,
                 emojiId: e.emoji_id,
@@ -1834,14 +1833,14 @@ function e3(e) {
             },
         });
     }),
-    ez(["GUILD_SOUNDBOARD_SOUND_UPDATE"], (e) => {
-        eQ({
+    e$(["GUILD_SOUNDBOARD_SOUND_UPDATE"], (e) => {
+        eq({
             type: "GUILD_SOUNDBOARD_SOUND_UPDATE",
             sound: {
                 guildId: e.guild_id,
                 name: e.name,
                 soundId: e.sound_id,
-                user: new ep.A(e.user),
+                user: new eI.A(e.user),
                 userId: e.user_id,
                 volume: e.volume,
                 emojiId: e.emoji_id,
@@ -1850,11 +1849,11 @@ function e3(e) {
             },
         });
     }),
-    ez(["GUILD_SOUNDBOARD_SOUND_DELETE"], (e) => {
-        eQ({ type: "GUILD_SOUNDBOARD_SOUND_DELETE", guildId: e.guild_id, soundId: e.sound_id });
+    e$(["GUILD_SOUNDBOARD_SOUND_DELETE"], (e) => {
+        eq({ type: "GUILD_SOUNDBOARD_SOUND_DELETE", guildId: e.guild_id, soundId: e.sound_id });
     }),
-    ez(["GUILD_SOUNDBOARD_SOUNDS_UPDATE"], (e) => {
-        eQ({
+    e$(["GUILD_SOUNDBOARD_SOUNDS_UPDATE"], (e) => {
+        eq({
             type: "GUILD_SOUNDBOARD_SOUNDS_UPDATE",
             guildId: e.guild_id,
             soundboardSounds: e.soundboard_sounds.map((t) => ({
@@ -1869,11 +1868,11 @@ function e3(e) {
             })),
         });
     }),
-    eX(
+    ez(
         ["EMBEDDED_ACTIVITY_UPDATE_V2"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({
+            eq({
                 type: "EMBEDDED_ACTIVITY_UPDATE_V2",
                 instance: {
                     application_id: e.application_id,
@@ -1886,19 +1885,19 @@ function e3(e) {
             });
         },
     ),
-    ez(["AUTH_SESSION_CHANGE"], (e) => {
-        eQ({ type: "AUTH_SESSION_CHANGE", authSessionIdHash: e.auth_session_id_hash });
+    e$(["AUTH_SESSION_CHANGE"], (e) => {
+        eq({ type: "AUTH_SESSION_CHANGE", authSessionIdHash: e.auth_session_id_hash });
     }),
-    ez(["USER_CONNECTIONS_LINK_CALLBACK"], (e) => {
-        eQ({
+    e$(["USER_CONNECTIONS_LINK_CALLBACK"], (e) => {
+        eq({
             type: "USER_CONNECTIONS_LINK_CALLBACK",
             provider: e.provider,
             callbackCode: e.callback_code,
             callbackState: e.callback_state,
         });
     }),
-    ez(["USER_CONNECTIONS_CALLBACK"], (e) => {
-        eQ({
+    e$(["USER_CONNECTIONS_CALLBACK"], (e) => {
+        eq({
             type: "USER_CONNECTIONS_CALLBACK",
             provider: e.provider,
             code: e.code,
@@ -1906,18 +1905,18 @@ function e3(e) {
             openid_params: e.openid_params,
         });
     }),
-    ez(["DELETED_ENTITY_IDS"], (e) => {
-        eQ({ type: "DELETED_ENTITY_IDS", ...e });
+    e$(["DELETED_ENTITY_IDS"], (e) => {
+        eq({ type: "DELETED_ENTITY_IDS", ...e });
     }),
-    eX(
+    ez(
         ["CHANNEL_SYNC"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
             (e.integrity_check ||
                 e.channels.forEach((e) => {
-                    ej.add(e);
+                    eH.add(e);
                 }),
-                eQ({
+                eq({
                     type: "CHANNEL_SYNC",
                     guild_id: e.guild_id,
                     channels: e.channels,
@@ -1925,14 +1924,14 @@ function e3(e) {
                 }));
         },
     ),
-    ez(["CONSOLE_COMMAND_UPDATE"], (e) => {
-        eQ({ type: "CONSOLE_COMMAND_UPDATE", id: e.id, result: e.result, error: e.error });
+    e$(["CONSOLE_COMMAND_UPDATE"], (e) => {
+        eq({ type: "CONSOLE_COMMAND_UPDATE", id: e.id, result: e.result, error: e.error });
     }),
-    eX(
+    ez(
         ["PASSIVE_UPDATE_V2"],
         (e) => p.D.loadGuildIds([e.guild_id]),
         (e) => {
-            eQ({
+            eq({
                 type: "PASSIVE_UPDATE_V2",
                 guildId: e.guild_id,
                 members: e.updated_members,
@@ -1960,82 +1959,82 @@ function e3(e) {
             });
         },
     ),
-    ez(["CREATOR_MONETIZATION_RESTRICTIONS_UPDATE"], (e) => {
-        eQ({
+    e$(["CREATOR_MONETIZATION_RESTRICTIONS_UPDATE"], (e) => {
+        eq({
             type: "GUILD_ROLE_SUBSCRIPTIONS_FETCH_RESTRICTIONS_SUCCESS",
             guildId: e.guild_id,
             restrictions: e.restrictions,
         });
     }),
-    ez(["BILLING_REFERRAL_TRIAL_OFFER_UPDATE"], (e) => {
-        eQ({
+    e$(["BILLING_REFERRAL_TRIAL_OFFER_UPDATE"], (e) => {
+        eq({
             type: "BILLING_REFERRAL_TRIAL_OFFER_UPDATE",
             userTrialOfferId: e.user_trial_offer_id,
             recipientId: e.recipient_id,
         });
     }),
-    ez(["LAST_MESSAGES"], (e) => {
-        eQ({ type: "MESSAGE_PREVIEWS_LOADED", guildId: e.guild_id, messages: e.messages });
+    e$(["LAST_MESSAGES"], (e) => {
+        eq({ type: "MESSAGE_PREVIEWS_LOADED", guildId: e.guild_id, messages: e.messages });
     }),
-    ez(["AUTHENTICATOR_UPDATE"], (e) => {
-        eQ({ type: "AUTHENTICATOR_UPDATE", credential: e });
+    e$(["AUTHENTICATOR_UPDATE"], (e) => {
+        eq({ type: "AUTHENTICATOR_UPDATE", credential: e });
     }),
-    ez(["AUTHENTICATOR_CREATE"], (e) => {
-        eQ({ type: "AUTHENTICATOR_CREATE", credential: e });
+    e$(["AUTHENTICATOR_CREATE"], (e) => {
+        eq({ type: "AUTHENTICATOR_CREATE", credential: e });
     }),
-    ez(["AUTHENTICATOR_DELETE"], (e) => {
-        eQ({ type: "AUTHENTICATOR_DELETE", credential: e });
+    e$(["AUTHENTICATOR_DELETE"], (e) => {
+        eq({ type: "AUTHENTICATOR_DELETE", credential: e });
     }),
-    ez(["NOTIFICATION_SETTINGS_UPDATE"], (e) => {
-        let t = e?.declarative_settings_proto == null ? void 0 : eu(e.declarative_settings_proto);
-        eQ({ type: "NOTIFICATION_SETTINGS_UPDATE", settings: { flags: e.flags, declarativeSettings: t } });
+    e$(["NOTIFICATION_SETTINGS_UPDATE"], (e) => {
+        let t = e?.declarative_settings_proto == null ? void 0 : ed(e.declarative_settings_proto);
+        eq({ type: "NOTIFICATION_SETTINGS_UPDATE", settings: { flags: e.flags, declarativeSettings: t } });
     }),
-    ez(["CONVERSATION_SUMMARY_UPDATE"], (e) => {
-        eQ({ type: "CONVERSATION_SUMMARY_UPDATE", ...e });
+    e$(["CONVERSATION_SUMMARY_UPDATE"], (e) => {
+        eq({ type: "CONVERSATION_SUMMARY_UPDATE", ...e });
     }),
-    ez(["PREMIUM_MARKETING_PREVIEW"], (e) => {
-        eQ({ type: "PREMIUM_MARKETING_PREVIEW", data: e });
+    e$(["PREMIUM_MARKETING_PREVIEW"], (e) => {
+        eq({ type: "PREMIUM_MARKETING_PREVIEW", data: e });
     }),
-    ez(["USER_APPLICATION_UPDATE"], (e) => {
-        eQ({ type: "USER_APPLICATION_UPDATE", applicationId: e.application_id });
+    e$(["USER_APPLICATION_UPDATE"], (e) => {
+        eq({ type: "USER_APPLICATION_UPDATE", applicationId: e.application_id });
     }),
-    ez(["USER_APPLICATION_REMOVE"], (e) => {
-        eQ({ type: "USER_APPLICATION_REMOVE", applicationId: e.application_id });
+    e$(["USER_APPLICATION_REMOVE"], (e) => {
+        eq({ type: "USER_APPLICATION_REMOVE", applicationId: e.application_id });
     }),
-    ez(["DM_SETTINGS_UPSELL_SHOW"], (e) => {
-        eQ({ type: "DM_SETTINGS_UPSELL_SHOW", guildId: e.guild_id });
+    e$(["DM_SETTINGS_UPSELL_SHOW"], (e) => {
+        eq({ type: "DM_SETTINGS_UPSELL_SHOW", guildId: e.guild_id });
     }),
-    ez(["CONTENT_INVENTORY_INBOX_STALE"], (e) => {
-        eQ({ type: "CONTENT_INVENTORY_INBOX_STALE", refreshAfterMs: e.refresh_after_ms });
+    e$(["CONTENT_INVENTORY_INBOX_STALE"], (e) => {
+        eq({ type: "CONTENT_INVENTORY_INBOX_STALE", refreshAfterMs: e.refresh_after_ms });
     }),
-    ez(["VIRTUAL_CURRENCY_BALANCE_UPDATE"], (e) => {
-        eQ({ type: "VIRTUAL_CURRENCY_BALANCE_UPDATE", balance: e.balance, totalRedeemed: e.total_redeemed });
+    e$(["VIRTUAL_CURRENCY_BALANCE_UPDATE"], (e) => {
+        eq({ type: "VIRTUAL_CURRENCY_BALANCE_UPDATE", balance: e.balance, totalRedeemed: e.total_redeemed });
     }),
-    ez(["USER_DISCORD_ACHIEVEMENT_STATE_UPDATE"], (e) => {
-        eQ({ type: "USER_DISCORD_ACHIEVEMENT_STATE_UPDATE", payload: e });
+    e$(["USER_DISCORD_ACHIEVEMENT_STATE_UPDATE"], (e) => {
+        eq({ type: "USER_DISCORD_ACHIEVEMENT_STATE_UPDATE", payload: e });
     }),
-    ez(["WALLET_BALANCE_UPDATE"], (e) => {
-        eQ({
+    e$(["WALLET_BALANCE_UPDATE"], (e) => {
+        eq({
             type: "WALLET_BALANCE_UPDATE",
             paymentSourceId: e.payment_source_id,
             balance: e.balance,
             currency: e.currency,
         });
     }),
-    ez(["GUILD_POWERUP_ENTITLEMENTS_CREATE", "GUILD_POWERUP_ENTITLEMENTS_DELETE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id, entitlements: e.entitlements });
+    e$(["GUILD_POWERUP_ENTITLEMENTS_CREATE", "GUILD_POWERUP_ENTITLEMENTS_DELETE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id, entitlements: e.entitlements });
     }),
-    ez(["GAME_SERVER_CREATE", "GAME_SERVER_UPDATE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id, gameServer: e.game_server });
+    e$(["GAME_SERVER_CREATE", "GAME_SERVER_UPDATE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id, gameServer: e.game_server });
     }),
-    ez(["GAME_SERVER_DELETE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id, gameServerId: e.game_server_id });
+    e$(["GAME_SERVER_DELETE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id, gameServerId: e.game_server_id });
     }),
-    ez(["GUILD_APPLIED_BOOSTS_UPDATE"], (e, t) => {
-        eQ({ type: t, guildId: e.guild_id });
+    e$(["GUILD_APPLIED_BOOSTS_UPDATE"], (e, t) => {
+        eq({ type: t, guildId: e.guild_id });
     }),
-    ez(["USER_APPLICATION_IDENTITY_UPDATE"], (e, t) => {
-        eQ({
+    e$(["USER_APPLICATION_IDENTITY_UPDATE"], (e, t) => {
+        eq({
             type: t,
             user_id: e.user_id,
             application_id: e.application_id,
@@ -2044,11 +2043,11 @@ function e3(e) {
             metadata: e.metadata,
         });
     }),
-    ez(["USER_APPLICATION_IDENTITY_REMOVE"], (e, t) => {
-        eQ({ type: t, user_id: e.user_id, application_id: e.application_id });
+    e$(["USER_APPLICATION_IDENTITY_REMOVE"], (e, t) => {
+        eq({ type: t, user_id: e.user_id, application_id: e.application_id });
     }),
-    ez(["SOCIAL_LAYER_SKU_PURCHASE_ELIGIBILITY_RESPONSE"], (e) => {
-        eQ({
+    e$(["SOCIAL_LAYER_SKU_PURCHASE_ELIGIBILITY_RESPONSE"], (e) => {
+        eq({
             type: "SOCIAL_LAYER_SKU_PURCHASE_ELIGIBILITY_RESPONSE",
             interactionId: e.interaction_id,
             applicationId: e.application_id,
@@ -2058,55 +2057,46 @@ function e3(e) {
             ineligibleReason: e.ineligible_reason,
         });
     }),
-    ez(["GUILD_ROOM_CONNECT"], (e, t) => {
-        eQ({ type: t, room: (0, er.S)(e) });
+    e$(["GUILD_OFFICIAL_GAME_APPLICATIONS_UPDATE"], (e, t) => {
+        eq({ type: t, gameApplicationIds: e.game_application_ids, guildId: e.guild_id });
     }),
-    ez(["GUILD_ROOM_DISCONNECT"], (e, t) => {
-        eQ({ type: t, userId: e.user_id, roomId: e.room_id });
-    }),
-    ez(["GUILD_ROOM_UPDATE"], (e, t) => {
-        eQ({ type: t, room: (0, er.S)(e) });
-    }),
-    ez(["GUILD_OFFICIAL_GAME_APPLICATIONS_UPDATE"], (e, t) => {
-        eQ({ type: t, gameApplicationIds: e.game_application_ids, guildId: e.guild_id });
-    }),
-    ez(["MESSAGE_REQUEST_NOTIFICATION_SENT"], (e) => {
-        eQ({
+    e$(["MESSAGE_REQUEST_NOTIFICATION_SENT"], (e) => {
+        eq({
             type: "MESSAGE_REQUEST_NOTIFICATION_SENT",
             triggeringUserId: e.triggering_user_id,
             numMutualGuilds: e.num_mutual_guilds,
         });
     }));
-var e6 = n(355097),
-    e5 = n(731854);
-let e8 = window.DiscordNative;
+var e3 = n(355097),
+    e6 = n(731854);
+let e5 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
-    return e$[e];
+    return eK[e];
 };
-let e4 = new u.A("ConnectionStore"),
-    e7 = 0,
-    e9 = null,
-    te = !0,
-    tt = null,
-    tn = null;
-function ti() {
+let e8 = new u.A("ConnectionStore"),
+    e4 = 0,
+    e7 = null,
+    e9 = !0,
+    te = null,
+    tt = null;
+function tn() {
     $.update();
 }
-function tr() {
+function ti() {
     return ($.update(), !1);
 }
-function ta() {
+function tr() {
     return (K.update(), !1);
 }
-function ts(e) {
+function ta(e) {
     Y.isSessionEstablished() && Y.streamDelete(e);
 }
-class tl extends a.Ay.Store {
+class ts extends a.Ay.Store {
     static displayName = "GatewayConnectionStore";
     initialize() {
         (this.waitFor(A.A, h.default, I.A, p.A, m.Ay, _.A, g.A, T.A, S.Ay, N.A, C.A, f.A),
-            this.syncWith([m.Ay], tr),
-            this.syncWith([N.A], ta));
+            this.syncWith([m.Ay], ti),
+            this.syncWith([N.A], tr));
     }
     getSocket() {
         return Y;
@@ -2121,23 +2111,23 @@ class tl extends a.Ay.Store {
         return Y.isSessionEstablished() || __OVERLAY__;
     }
     lastTimeConnectedChanged() {
-        return e7;
+        return e4;
     }
 }
-let to = new tl(l.h, {
+let tl = new ts(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e4.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e4.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e8.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e8.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e4.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e8.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e4.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e8.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2150,7 +2140,7 @@ let to = new tl(l.h, {
     },
     CONNECTION_OPEN: (e) => {
         !(async function (e) {
-            ((e7 = Date.now()), (e9 = e.sessionId), K.handleConnectionOpen());
+            ((e4 = Date.now()), (e7 = e.sessionId), K.handleConnectionOpen());
             let t = {},
                 n = s.w.get("discord_update_restart_timestamp"),
                 i = null != n && Date.now() - parseInt(n, 10) < 3e5;
@@ -2165,9 +2155,9 @@ let to = new tl(l.h, {
                         window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e8?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                        (await e5?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
-                        te) ||
+                        e9) ||
                         0)
                 )
                     (g.A.setLastSessionVoiceChannelId(null != r ? r : null), o.default.selectVoiceChannel(null));
@@ -2176,26 +2166,26 @@ let to = new tl(l.h, {
                     null != e && ((t = { guildId: e.getGuildId(), channelId: r }), (0, E.A)(r));
                 }
             }
-            ($.update(t, !0), (te = !1), (tn = null));
+            ($.update(t, !0), (e9 = !1), (tt = null));
         })(e);
     },
     CONNECTION_RESUMED: function () {
-        tn = null;
+        tt = null;
     },
     CONNECTION_CLOSED: function () {
-        (e4.verbose("connection closed dispatched"), (e7 = Date.now()));
+        (e8.verbose("connection closed dispatched"), (e4 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
-        if ((e.context === e5.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && ti(), e.state !== V.S7L.DISCONNECTED))
+        if ((e.context === e6.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tn(), e.state !== V.S7L.DISCONNECTED))
             return !1;
         e.willReconnect && (null != e.streamKey ? Y.streamPing(e.streamKey) : Y.voiceServerPing());
     },
     VOICE_CHANNEL_SELECT: function (e) {
         return (
             $.update({ guildId: e.guildId, channelId: e.channelId }),
-            (tn = e.lockVoiceStateForResume && null != e.channelId ? e.channelId : null),
+            (tt = e.lockVoiceStateForResume && null != e.channelId ? e.channelId : null),
             (0, O.un)() &&
-                tt === V.g6G.BACKGROUND &&
+                te === V.g6G.BACKGROUND &&
                 (null == e.channelId ? Y.close(!0) : Y.isClosed() && (z.V(!1), Y.connect())),
             !1
         );
@@ -2204,9 +2194,9 @@ let to = new tl(l.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             if (h.default.getId() !== t.userId) return e;
-            if (t.sessionId === e9) {
-                if (null != tn)
-                    return (e4.verbose("Ignoring voice state for own session due to VSU lock on channel:", tn), e);
+            if (t.sessionId === e7) {
+                if (null != tt)
+                    return (e8.verbose("Ignoring voice state for own session due to VSU lock on channel:", tt), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;
@@ -2215,7 +2205,7 @@ let to = new tl(l.h, {
             return !0;
         }, !1);
     },
-    VOICE_SERVER_UPDATE: ti,
+    VOICE_SERVER_UPDATE: tn,
     GUILD_DELETE: function (e) {
         e.guild.id === $.guildId && $.setState({ guildId: null, channelId: null });
     },
@@ -2226,7 +2216,7 @@ let to = new tl(l.h, {
     CALL_DELETE: function (e) {
         let { channelId: t } = e;
         if (t === $.channelId) {
-            if (tn === t) return !1;
+            if (tt === t) return !1;
             $.setState({ guildId: null, channelId: null });
         }
     },
@@ -2234,13 +2224,13 @@ let to = new tl(l.h, {
         return (
             (0, O.un)()
                 ? (h.default.isAuthenticated() &&
-                      (tt === V.g6G.INACTIVE && e.state === V.g6G.BACKGROUND && null == $.channelId
+                      (te === V.g6G.INACTIVE && e.state === V.g6G.BACKGROUND && null == $.channelId
                           ? Y.close(!0)
-                          : tt === V.g6G.BACKGROUND &&
+                          : te === V.g6G.BACKGROUND &&
                             e.state === V.g6G.ACTIVE &&
                             Y.isClosed() &&
                             (z.V(!1), Y.connect())),
-                  (tt = e.state))
+                  (te = e.state))
                 : e.state === V.g6G.ACTIVE &&
                   (z.V(!1), h.default.isAuthenticated() && Y.resetBackoff("App state is active")),
             !1
@@ -2285,15 +2275,15 @@ let to = new tl(l.h, {
             !1
         );
     },
-    STREAM_CREATE: ti,
-    STREAM_UPDATE_SETTINGS: ti,
+    STREAM_CREATE: tn,
+    STREAM_UPDATE_SETTINGS: tn,
     STREAM_START: function (e) {
         let { streamType: t, guildId: n, channelId: i } = e;
         if (Y.isSessionEstablished()) {
             let e = null != n ? p.A.getChannel(i)?.rtcRegion : I.A.getCall(i)?.region;
             Y.streamCreate(t, n, i, e ?? T.A.getPreferredRegion());
         }
-        return (ti(), !1);
+        return (tn(), !1);
     },
     STREAM_WATCH: function (e) {
         let { streamKey: t, allowMultiple: n } = e;
@@ -2304,7 +2294,7 @@ let to = new tl(l.h, {
                 ((e = C.A.getAllActiveStreamKeys().find((e) => (0, c.Iy)(e).ownerId === h.default.getId())),
                     C.A.getAllActiveStreamKeys()
                         .filter((t) => t !== e)
-                        .forEach((e) => ts(e)));
+                        .forEach((e) => ta(e)));
             }
             Y.streamWatch(t);
         }
@@ -2312,7 +2302,7 @@ let to = new tl(l.h, {
     },
     STREAM_STOP: function (e) {
         let { streamKey: t } = e;
-        return (ts(t), ti(), !1);
+        return (ta(t), tn(), !1);
     },
     STREAM_SET_PAUSED: function (e) {
         let { streamKey: t, paused: n } = e;
@@ -2336,12 +2326,12 @@ let to = new tl(l.h, {
     RESET_SOCKET: function (e) {
         Y.connectionState !== R.A.WILL_RECONNECT && Y.resetSocketAndClearCacheOnError(e.args);
     },
-    CLIPS_SETTINGS_UPDATE: ti,
-    RUNNING_GAMES_CHANGE: ti,
+    CLIPS_SETTINGS_UPDATE: tn,
+    RUNNING_GAMES_CHANGE: tn,
     USER_SETTINGS_PROTO_UPDATE: function (e) {
-        e.settings.type === e6.oD.PRELOADED_USER_SETTINGS &&
+        e.settings.type === e3.oD.PRELOADED_USER_SETTINGS &&
             e.settings.proto.clips?.allowVoiceRecording != null &&
-            ti();
+            tn();
     },
-    PASS_THE_CONTROLLER_UPDATE: ti,
+    PASS_THE_CONTROLLER_UPDATE: tn,
 });

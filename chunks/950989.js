@@ -1,3 +1,175 @@
-e.exports = JSON.parse(
-    '{"wRLmM0":["\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F"],"qMj+2W":[[1,"userName"]," \u0437\u0430\u0445\u043E\u0434\u0438\u0442"],"u7LUkR":[[1,"userName"]," \u0432\u044B\u0445\u043E\u0434\u0438\u0442"],"nPRAZX":[[1,"userName"]," \u043F\u0435\u0440\u0435\u043C\u0435\u0449\u0430\u0435\u0442\u0441\u044F: ",[1,"seatLabel"]],"zTbxKr":[[1,"userName"]," \u043E\u0441\u0442\u0430\u0432\u043B\u044F\u0435\u0442 \u0437\u0430\u043C\u0435\u0442\u043A\u0443"],"DO8iXB":["\u0417\u0430\u043C\u0435\u0442\u043A\u0430 \u043E\u0442 \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F ",[1,"userName"]," \u0443\u0434\u0430\u043B\u0435\u043D\u0430"],"gzrysL":[[1,"userName"]," \u043C\u0435\u043D\u044F\u0435\u0442 \u0441\u0442\u0430\u0442\u0443\u0441: ",[1,"postureLabel"]],"vNuh/e":[[1,"userName"]," \u0441\u0431\u0440\u0430\u0441\u044B\u0432\u0430\u0435\u0442 \u0441\u0442\u0430\u0442\u0443\u0441"],"f7g0DK":["\u0412\u0435\u0440\u043D\u0443\u0442\u044C\u0441\u044F \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u0443\u044E"],"uUhyVw":["\u0417\u0430\u0441\u043E\u0445\u0448\u0435\u0435 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435"],"iXldTS":["\u0422\u0430\u0431\u043B\u0438\u0447\u043D\u044B\u0439 \u0432\u0438\u0434"],"93KE7U":["\u0423\u0442\u043A\u0430"],"yITFQ7":["\u0417\u0430\u0441\u044B\u0445\u0430\u044E\u0449\u0435\u0435 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435"],"zQkVWf":["\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F"],"c/OmBC":["\u0421\u0435\u0439\u0447\u0430\u0441 \u043A\u043E\u043C\u043D\u0430\u0442\u0430 \u0437\u0430\u043F\u043E\u043B\u043D\u0435\u043D\u0430. \u041F\u043E\u0434\u043E\u0436\u0434\u0438\u0442\u0435, \u043C\u0435\u0441\u0442\u043E \u043C\u043E\u0436\u0435\u0442 \u0441\u043A\u043E\u0440\u043E \u043E\u0441\u0432\u043E\u0431\u043E\u0434\u0438\u0442\u044C\u0441\u044F."],"IrukuA":["\u0416\u0438\u0432\u043E\u0435 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435"],"y33CVg":["\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F"],"3xb4VY":["\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F ",[1,"number"]],"t+GPi4":["\u0421\u043B\u0435\u0434\u0443\u044E\u0449\u0438\u0439 \u0441\u0442\u0440\u0438\u043C"],"Vj+S0/":["\u0417\u0430\u043C\u0435\u0442\u043A\u0430 \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439"],"zzZaRe":["\u0417\u0430\u043C\u0435\u0442\u043A\u0438"],"w5Latp":["\u0417\u0430\u043C\u0435\u0442\u043A\u0430 \u043E\u0442 \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F ",[1,"userName"]],"IAcEEn":["\u041E\u0441\u0442\u0430\u0432\u044C\u0442\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0443"],"k4cbsb":["\u0414\u043E\u0441\u0442\u0438\u0433\u043D\u0443\u0442 \u043B\u0438\u043C\u0438\u0442 \u0441\u0438\u043C\u0432\u043E\u043B\u043E\u0432 \u0434\u043B\u044F \u0433\u043E\u0441\u0442\u0438\u043D\u043E\u0439"],"bUGP71":["\u0420\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438 \u043E\u0442\u043C\u0435\u043D\u0435\u043D\u043E"],"xyO7AD":["\u041D\u0430\u0436\u043C\u0438\u0442\u0435 Enter, \u0447\u0442\u043E\u0431\u044B \u0440\u0430\u0437\u043C\u0435\u0441\u0442\u0438\u0442\u044C \u0437\u0430\u043C\u0435\u0442\u043A\u0443 \u0437\u0434\u0435\u0441\u044C. \u041D\u0430\u0436\u043C\u0438\u0442\u0435 Escape \u0434\u043B\u044F \u043E\u0442\u043C\u0435\u043D\u044B."],"NBm6jz":["\u0420\u0430\u0437\u043C\u0435\u0449\u0435\u043D\u0438\u0435 \u0437\u0430\u043C\u0435\u0442\u043A\u0438: ",[1,"targetLabel"]],"lL1Y+d":["\u041E\u0441\u0442\u0430\u0432\u0438\u0442\u044C \u0437\u0430\u043C\u0435\u0442\u043A\u0443"],"JYlbK5":["\u041F\u0440\u0435\u0434\u043C\u0435\u0442\u044B \u0432 \u043A\u043E\u043C\u043D\u0430\u0442\u0435"],"DYoT0n":["\u041F\u0435\u0440\u0435\u0439\u0442\u0438 \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u0443\u044E"],"sV/+Cu":["\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0435 \u043C\u0435\u0441\u0442\u0430. \u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435, \u043A\u0443\u0434\u0430 \u0432\u044B \u0445\u043E\u0442\u0438\u0442\u0435 \u0441\u0435\u0441\u0442\u044C."],"F9DcvR":["\u0421\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0435 \u043C\u0435\u0441\u0442\u0430"],"/l5Wn+":["\u0417\u0434\u0435\u0441\u044C ",[6,"seatedCount",{"one":[[7],"\xa0\u0447\u0435\u043B\u043E\u0432\u0435\u043A"],"few":[[7],"\xa0\u0447\u0435\u043B\u043E\u0432\u0435\u043A\u0430"],"other":[[7],"\xa0\u0447\u0435\u043B\u043E\u0432\u0435\u043A"]},0,"cardinal"],", ",[6,"openSeatCount",{"one":[[7],"\xa0\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u043E\u0435 \u043C\u0435\u0441\u0442\u043E"],"few":[[7],"\xa0\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043C\u0435\u0441\u0442\u0430"],"other":[[7],"\xa0\u0441\u0432\u043E\u0431\u043E\u0434\u043D\u044B\u0445 \u043C\u0435\u0441\u0442"]},0,"cardinal"],", ",[6,"objectCount",{"one":[[7],"\xa0\u043F\u0440\u0435\u0434\u043C\u0435\u0442"],"few":[[7],"\xa0\u043F\u0440\u0435\u0434\u043C\u0435\u0442\u0430"],"other":[[7],"\xa0\u043F\u0440\u0435\u0434\u043C\u0435\u0442\u043E\u0432"]},0,"cardinal"]],"xn1EI9":["\u041F\u0440\u0438\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u044E\u0449\u0438\u0435"],"B0gnKP":["\u0414\u0435\u0439\u0441\u0442\u0432\u0438\u044F \u0441 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435\u043C"],"cPQCeg":["\u041A\u0430\u0448\u043F\u043E \u0441 \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435\u043C"],"kEnnV1":["AFK"],"Iq4IWe":[[1,"username"]," (",[1,"seatLabel"],") \u043D\u0435 \u0443 \u043A\u043E\u043C\u043F\u044C\u044E\u0442\u0435\u0440\u0430"],"i338qh":["\u041E\u0434\u0435\u044F\u043B\u043E"],"x38hbr":[[1,"username"]," (",[1,"seatLabel"],") \u0441 \u043E\u0434\u0435\u044F\u043B\u043E\u043C"],"WsrDmY":["\u041A\u043D\u0438\u0433\u0430"],"WLBG6w":[[1,"username"]," (",[1,"seatLabel"],") \u0441 \u043A\u043D\u0438\u0433\u043E\u0439"],"/4AL9E":["\u041A\u043E\u043D\u0442\u0440\u043E\u043B\u043B\u0435\u0440"],"GZrfhf":[[1,"username"]," (",[1,"seatLabel"],") \u0441 \u043A\u043E\u043D\u0442\u0440\u043E\u043B\u043B\u0435\u0440\u043E\u043C"],"ViDycn":["\u041D\u043E\u0443\u0442\u0431\u0443\u043A"],"m5tldI":[[1,"username"]," (",[1,"seatLabel"],") \u0441 \u043D\u043E\u0443\u0442\u0431\u0443\u043A\u043E\u043C"],"Rqmi9/":["\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u043A\u043E\u043C\u043D\u0430\u0442\u0443, \u043A\u043E\u0442\u043E\u0440\u0443\u044E \u0445\u043E\u0442\u0438\u0442\u0435 \u0438\u0441\u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u044C \u0434\u043B\u044F \u0441\u0432\u043E\u0435\u0433\u043E \u043F\u0440\u043E\u0441\u0442\u0440\u0430\u043D\u0441\u0442\u0432\u0430."],"kmzWUc":["\u0412\u044B\u0431\u043E\u0440 \u043A\u043E\u043C\u043D\u0430\u0442\u044B"],"crFI7e":["\u043C\u0435\u0441\u0442\u043E ",[1,"number"]," ",[1,"seatType"]],"LFdLjz":[[1,"position"]," ",[1,"seatType"]],"wxkoLF":["\u0441\u0437\u0430\u0434\u0438"],"CScWZe":["\u0441\u0442\u0443\u043B"],"lQKxC5":["\u0441 \u043B\u0435\u0432\u043E\u0433\u043E \u043A\u0440\u0430\u044F"],"iVfA9i":["\u0441 \u043F\u0440\u0430\u0432\u043E\u0433\u043E \u043A\u0440\u0430\u044F"],"8s37XL":["\u043F\u043E\u0434\u0443\u0448\u043A\u0430 \u043D\u0430 \u043F\u043E\u043B\u0443"],"YpJ7QS":["\u0432\u043F\u0435\u0440\u0435\u0434\u0438"],"yG+xS0":["\u0432 \u0441\u0435\u0440\u0435\u0434\u0438\u043D\u0435"],"WMBV4i":["\u0441\u043B\u0435\u0432\u0430 \u043E\u0442 \u0446\u0435\u043D\u0442\u0440\u0430"],"5ZigwU":["\u0441\u043F\u0440\u0430\u0432\u0430 \u043E\u0442 \u0446\u0435\u043D\u0442\u0440\u0430"],"Qt29nt":["\u0441\u0442\u043E\u044F\u0447\u0435\u0435 \u043C\u0435\u0441\u0442\u043E"],"xLrkpg":["\u0443 \u043E\u043A\u043D\u0430"],"FlAboG":["\u042D\u0442\u043E \u043C\u0435\u0441\u0442\u043E \u0437\u0430\u043D\u044F\u0442\u043E."],"lkzfot":["\u0432 \u0430\u043B\u044C\u043A\u043E\u0432\u0435"],"wjBOG8":["\u043D\u0430 \u0434\u0438\u0432\u0430\u043D\u0435"],"p7JgFM":["\u0437\u0430 \u0441\u0442\u043E\u043B\u0438\u043A\u043E\u043C \u043D\u0430 \u0434\u0432\u043E\u0438\u0445"],"WaL+LA":["\u0432 \u043B\u0430\u0443\u043D\u0436-\u0437\u043E\u043D\u0435 \u0441\u043B\u0435\u0432\u0430"],"E/jYGS":["\u043D\u0430 \u0430\u043D\u0442\u0440\u0435\u0441\u043E\u043B\u0438"],"ytIYuY":["\u0437\u0430 \u0438\u0433\u0440\u043E\u0432\u044B\u043C \u041F\u041A"],"IE3e0y":["\u043F\u043E\u0434 \u043F\u043E\u0442\u043E\u043B\u043A\u043E\u043C"],"UzA4FM":["\u0432 \u043B\u0430\u0443\u043D\u0436-\u0437\u043E\u043D\u0435 \u0441\u043F\u0440\u0430\u0432\u0430"],"C+LGlh":["\u043D\u0430 \u043A\u043E\u0432\u0440\u0435 \u0441 \u0431\u0430\u043D\u043A\u0435\u0442\u043A\u0430\u043C\u0438"],"NYm6Cb":[[1,"seatLabel"],", \u043D\u0435 \u0437\u0430\u043D\u044F\u0442\u043E"],"+vMoL1":["\u041F\u0440\u0438\u0441\u043E\u0435\u0434\u0438\u043D\u044F\u044F\u0441\u044C \u043A \u0433\u043E\u043B\u043E\u0441\u043E\u0432\u043E\u043C\u0443 \u043A\u0430\u043D\u0430\u043B\u0443, \u0432\u044B \u043D\u0435 \u0431\u0443\u0434\u0435\u0442\u0435 \u0430\u0432\u0442\u043E\u043C\u0430\u0442\u0438\u0447\u0435\u0441\u043A\u0438 \u043F\u043E\u043F\u0430\u0434\u0430\u0442\u044C \u0432 \u0433\u043E\u0441\u0442\u0438\u043D\u0443\u044E, \u0430 \u0443\u0432\u0438\u0434\u0438\u0442\u0435 \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0432\u044B\u0431\u0440\u0430\u043D\u043D\u044B\u0439 \u0440\u0435\u0436\u0438\u043C \u043F\u0440\u043E\u0441\u043C\u043E\u0442\u0440\u0430 (\xab\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F\xbb \u0438\u043B\u0438 \xab\u0420\u0435\u0448\u0451\u0442\u043A\u0430\xbb). \u0420\u0435\u0436\u0438\u043C \xab\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F\xbb \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0442 \u0432 \u0431\u0435\u0442\u0430-\u0432\u0435\u0440\u0441\u0438\u0438."],"qYzpsI":["\u0417\u0430\u043F\u043E\u043C\u043D\u0438\u0442\u044C \u043F\u043E\u0441\u043B\u0435\u0434\u043D\u0438\u0439 \u0440\u0435\u0436\u0438\u043C"],"2Ll0vk":["\u041F\u043E\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442 \u044D\u043A\u0440\u0430\u043D"],"0tpZJ0":["AFK"],"+rg7Lp":["\u0420\u0430\u0431\u043E\u0442\u0430\u044E"],"7YL3BQ":["\u041E\u0442\u0434\u044B\u0445\u0430\u044E"],"LkY/of":["\u0418\u0433\u0440\u0430\u044E"],"LTAf2V":["\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C \u043E\u0431\u043B\u0438\u043A"],"gSS3O/":["\u0413\u043E\u0441\u0442\u0438\u043D\u0430\u044F \u0441\u0435\u0439\u0447\u0430\u0441 \u043D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u0430."],"4bL+KW":[[1,"username"]," (",[1,"seatLabel"],")"],"zW6Hyu":["\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0442\u0440\u0430\u043D\u0441\u043B\u044F\u0446\u0438\u044E"],"hZobvN":["\u0421\u043C\u043E\u0442\u0440\u0435\u0442\u044C \u0441\u0442\u0440\u0438\u043C \u043F\u043E\u043B\u044C\u0437\u043E\u0432\u0430\u0442\u0435\u043B\u044F ",[1,"username"]],"aduS3B":["\u041F\u043E\u043B\u0438\u0442\u044C \u0440\u0430\u0441\u0442\u0435\u043D\u0438\u0435"]}',
+var i = t(477900),
+    l = t(582128),
+    a = t(855986),
+    o = t(404938),
+    u = t(43990),
+    r = t(95477),
+    d = t(265872),
+    s = t(285796),
+    c = t(696986),
+    m = t(150934),
+    g = t(565645),
+    j = t(964486),
+    h = t(375499),
+    p = t(121681),
+    f = t(298737),
+    C = t(808728),
+    v = t(919577),
+    k = t(307731),
+    x = t(650583),
+    N = t(146587),
+    b = t(174511);
+t.d(
+    n,
+    {},
+    {
+        default: function (e) {
+            let { transitionState: n, onClose: t, channelId: y, guildId: I, tag: A } = e,
+                E = l.useRef(null),
+                S = null != A,
+                [T, R] = l.useState(A?.name ?? ""),
+                [D, F] = l.useState(null != A ? { id: A.emojiId, name: A.emojiName } : null),
+                [_, w] = l.useState(A?.moderated),
+                B = (0, a.bG)([p.Ay], () => (D?.id != null ? p.Ay.getUsableCustomEmojiById(D.id) : null)),
+                H = A?.name !== T || A?.emojiId !== D?.id || A?.emojiName !== D?.name || _ !== A?.moderated;
+            function M() {
+                if (null != T && H) {
+                    if (S) {
+                        (v.A.updateForumTag({ id: A.id, name: T, emojiId: D?.id, emojiName: D?.name, moderated: _ }, y),
+                            t());
+                        return;
+                    }
+                    (v.A.createForumTag({ name: T, emojiId: D?.id, emojiName: D?.name, moderated: _ }, y), t());
+                }
+            }
+            let Y = l.useCallback((e) => R(e), []),
+                O = l.useRef(null);
+            return (
+                (0, j.Ay)(() => {
+                    null != O.current && O.current.focus();
+                }),
+                (0, i.jsxs)(o.a, {
+                    title: S ? N.intl.string(N.t.zeVg5d) : N.intl.string(N.t["/jubeD"]),
+                    subtitle: N.intl.string(N.t["3v8kZH"]),
+                    transitionState: n,
+                    onClose: t,
+                    actions: [
+                        {
+                            variant: "secondary",
+                            text: N.intl.string(N.t["ETE/oC"]),
+                            onClick: function () {
+                                t();
+                            },
+                        },
+                        {
+                            variant: "primary",
+                            text: N.intl.string(N.t["R3BPH+"]),
+                            onClick: M,
+                            disabled: 0 === T.length || !H,
+                            autoFocus: !0,
+                        },
+                    ],
+                    actionBarInput: S
+                        ? (0, i.jsx)(u.$, {
+                              variant: "critical-secondary",
+                              text: N.intl.string(N.t.huYSMr),
+                              onClick: function () {
+                                  S && (v.A.deleteForumTag(y, A.id), t());
+                              },
+                          })
+                        : void 0,
+                    children: [
+                        (0, i.jsx)("div", {
+                            className: b.Kf,
+                            children: (0, i.jsx)(r.k, {
+                                inputRef: O,
+                                maxLength: 20,
+                                value: T,
+                                placeholder: N.intl.string(N.t["5vpeb4"]),
+                                onChange: Y,
+                                autoFocus: !0,
+                                leading: {
+                                    type: "emoji",
+                                    button: (0, i.jsx)("div", {
+                                        className: b.S0,
+                                        children: (0, i.jsx)(d.Y, {
+                                            targetElementRef: E,
+                                            renderPopout: function (e) {
+                                                let { closePopout: n } = e,
+                                                    l = C.A.getDefaultChannel(I);
+                                                return (0, i.jsx)(f.A, {
+                                                    location: "forum_create_tag",
+                                                    guildId: I,
+                                                    closePopout: n,
+                                                    onSelectEmoji: (e) => {
+                                                        let { emoji: t, willClose: i } = e;
+                                                        (null != t &&
+                                                            F(
+                                                                null != t.id
+                                                                    ? { id: t.id, name: t.name }
+                                                                    : { id: void 0, name: t.optionallyDiverseSequence },
+                                                            ),
+                                                            i && n());
+                                                    },
+                                                    pickerIntention: k.EmojiIntention.COMMUNITY_CONTENT,
+                                                    onNavigateAway: t,
+                                                    channel: l,
+                                                });
+                                            },
+                                            position: "left",
+                                            animation: d.Y.Animation.NONE,
+                                            align: "bottom",
+                                            children: (e, n) => {
+                                                let { isShown: t } = n;
+                                                return (0, i.jsx)(h.A, {
+                                                    ...e,
+                                                    ref: E,
+                                                    onClick: (n) => {
+                                                        e.onClick?.(n);
+                                                    },
+                                                    active: t,
+                                                    className: b.Z8,
+                                                    tabIndex: 0,
+                                                    renderButtonContents:
+                                                        null != D && (null != D.id || null != D.name)
+                                                            ? () =>
+                                                                  (0, i.jsx)(g.A, {
+                                                                      className: b.Zg,
+                                                                      emojiId: D.id,
+                                                                      emojiName: D.name,
+                                                                      animated: !!B?.animated,
+                                                                  })
+                                                            : null,
+                                                });
+                                            },
+                                        }),
+                                    }),
+                                },
+                                onKeyDown: (e) => {
+                                    e.key === x.dh.ENTER && T.length > 0 && (T.length > 0 && M(), e.preventDefault());
+                                },
+                                trailing:
+                                    T.length > 0 || null != D
+                                        ? {
+                                              icon: s.CircleXIcon,
+                                              onClick: function () {
+                                                  (R(""), F(null));
+                                              },
+                                              "aria-label": N.intl.string(N.t.o8lsHe),
+                                          }
+                                        : void 0,
+                            }),
+                        }),
+                        (0, i.jsx)(c.h, { size: 16 }),
+                        (0, i.jsx)(m.S, {
+                            checked: _ ?? !1,
+                            onChange: (e) => w(e || (A?.moderated == null && void 0)),
+                            label: N.intl.string(N.t["rMH+rt"]),
+                            labelType: "secondary",
+                        }),
+                    ],
+                })
+            );
+        },
+    },
 );

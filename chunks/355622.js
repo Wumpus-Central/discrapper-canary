@@ -263,7 +263,7 @@ let m = {
         showCharacterCount: !0,
         toolbarType: 1,
     },
-    I = {
+    A = {
         analyticsName: "channel_topic",
         drafts: { type: i.C.ChannelMessage },
         permissions: { requireSendMessages: !1 },
@@ -274,7 +274,7 @@ let m = {
         markdown: { disableCodeBlocks: !0, disableBlockQuotes: !0, disableInlineCode: !0 },
         expressionPicker: { onlyEmojis: !0, emojiIntention: l.EmojiIntention.NO_CUSTOM_EMOJI },
     },
-    A = {
+    I = {
         analyticsName: "atomic_reator_reply_input",
         drafts: { type: i.C.ChannelMessage },
         permissions: { requireSendMessages: !0 },
@@ -323,18 +323,6 @@ let m = {
         showCharacterCount: !0,
         layout: 1,
         expressionPicker: { onlyEmojis: !0 },
-    },
-    D = {
-        analyticsName: "guild_room",
-        drafts: { type: i.C.ChannelMessage },
-        emojis: { button: !0 },
-        permissions: { requireSendMessages: !1 },
-        layout: 1,
-        users: { allowMentioning: !0 },
-        autocomplete: { alwaysUseLayer: !0, small: !0 },
-        submit: { useDisabledStylesOnSubmit: !0, clearOnSubmit: !0 },
-        toolbarType: 2,
-        showCharacterCount: !0,
     };
 t.d(
     s,
@@ -361,12 +349,11 @@ t.d(
             CREATE_ANNOUNCEMENT_POST: g,
             CREATE_POLL: w,
             FORUM_CHANNEL_GUIDELINES: L,
-            CHANNEL_TOPIC: I,
-            ATOMIC_REACTOR_REPLY_INPUT: A,
+            CHANNEL_TOPIC: A,
+            ATOMIC_REACTOR_REPLY_INPUT: I,
             FORWARD_MESSAGE_INPUT: R,
             SHARE_CUSTOM_CLIENT_THEME_INPUT: U,
             CONJURE_PATCH_NOTES: F,
-            GUILD_ROOM: D,
         },
         wt: u,
     },

@@ -1,112 +1,102 @@
-var i = n(477900),
-    l = n(582128),
-    a = n(503698),
-    s = n.n(a),
-    r = n(855986),
-    o = n(778712),
-    c = n(834730),
-    d = n(548411),
-    u = n(866665),
-    h = n(939249),
-    p = n(192308),
-    m = n(254138),
-    A = n(646514),
-    f = n(730134),
-    g = n(440594),
-    x = n(793574),
-    C = n(429913),
-    y = n(47167),
-    I = n(882840),
-    j = n(713654),
-    v = n(522265),
+var i = n(477900);
+n(582128);
+var l = n(503698),
+    a = n.n(l),
+    s = n(855986),
+    r = n(778712),
+    o = n(834730),
+    c = n(866665),
+    d = n(939249),
+    u = n(192308),
+    p = n(254138),
+    h = n(646514),
+    A = n(730134),
+    m = n(440594),
+    g = n(429913),
+    x = n(47167),
+    C = n(882840),
+    f = n(713654),
+    I = n(522265),
     N = n(104299),
-    E = n(611371),
-    b = n(769015),
-    S = n(208971),
-    T = n(303227),
-    _ = n(920639),
-    R = n(558076),
-    O = n(360729),
-    L = n(508654),
-    P = n(974930),
-    w = n(961314),
-    M = n(58736),
-    U = n(742589),
-    D = n(376352),
-    V = n(353428),
-    G = n(46054),
-    k = n(425887),
-    B = n(665691),
-    F = n(410828),
-    z = n(366265),
-    H = n(241756),
-    W = n(708416),
-    $ = n(488947),
-    Y = n(628983),
-    K = n(532622),
-    X = n(416528),
-    q = n(136523),
-    Z = n(806931),
-    Q = n(146587),
-    J = n(403616),
-    ee = n(776811),
-    et = n(165648);
-function en(e) {
+    E = n(769015),
+    y = n(208971),
+    j = n(508654),
+    T = n(974930),
+    _ = n(961314),
+    v = n(58736),
+    S = n(742589),
+    P = n(376352),
+    O = n(353428),
+    R = n(46054),
+    L = n(425887),
+    b = n(665691),
+    U = n(410828),
+    M = n(366265),
+    w = n(241756),
+    D = n(628983),
+    V = n(532622),
+    G = n(416528),
+    k = n(136523),
+    B = n(806931),
+    F = n(146587),
+    H = n(776811),
+    z = n(165648);
+function W(e) {
     let { user: t, channel: n, stream: l, color: a } = e,
-        s = (0, H.A)(n, t, l);
+        s = (0, w.A)(n, t, l);
     return null == t || null == l
         ? null
         : (0, i.jsxs)(i.Fragment, {
               children: [
-                  (0, i.jsx)(f.A, { className: ee.my, size: o._3.SIZE_24, user: t, animate: !1 }),
-                  (0, i.jsx)(c.E, { variant: "body-md/medium", color: a, lineClamp: 1, children: s }),
+                  (0, i.jsx)(A.A, { className: H.my, size: r._3.SIZE_24, user: t, animate: !1 }),
+                  (0, i.jsx)(o.E, { variant: "body-md/medium", color: a, lineClamp: 1, children: s }),
               ],
           });
 }
-function ei(e) {
+function Y(e) {
     let t,
         { focusedApplication: n, focusedParticipant: l, channel: a } = e,
-        s = (0, L.Qs)(a.id),
-        r = null != s ? (0, P.G3)(s) : null,
-        o = null != s;
-    if (l?.type === Z.lp.ACTIVITY)
+        s = (0, j.Qs)(a.id),
+        r = null != s ? (0, T.G3)(s) : null,
+        c = null != s;
+    if (l?.type === B.lp.ACTIVITY)
         null != n &&
             (t = (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)(M.Ay.Divider, { className: ee.yF }),
-                    (0, i.jsx)(b.A, {
+                    (0, i.jsx)(v.Ay.Divider, { className: H.yF }),
+                    (0, i.jsx)(E.A, {
                         game: n,
-                        className: ee.RI,
+                        className: H.RI,
                         unknownGameIconFallback:
                             null != n.conjureProjectId
                                 ? (0, i.jsx)(N.A, {
                                       applicationId: n.id,
                                       name: n.name,
-                                      glyphSize: (0, v.w)(24).glyphSize,
-                                      className: ee.RI,
+                                      glyphSize: (0, I.w)(24).glyphSize,
+                                      className: H.RI,
                                   })
                                 : void 0,
                     }),
-                    (0, i.jsx)(c.E, {
-                        className: ee.W$,
+                    (0, i.jsx)(o.E, {
+                        className: H.W$,
                         variant: "body-md/normal",
                         color: "none",
-                        children: (0, g.A)(n.name),
+                        children: (0, m.A)(n.name),
                     }),
                 ],
             }));
-    else if (l?.type === Z.lp.STREAM) {
+    else if (l?.type === B.lp.STREAM) {
         let e = l.user,
             n = l.stream;
         t = (0, i.jsxs)(i.Fragment, {
             children: [
-                (0, i.jsx)(M.Ay.Divider, { className: ee.yF }),
-                (0, i.jsx)(en, { user: e, channel: a, stream: n, color: "text-strong" }),
-                (0, i.jsx)(D.F, { user: e, stream: n, channel: a }),
+                (0, i.jsx)(v.Ay.Divider, { className: H.yF }),
+                (0, i.jsx)(W, { user: e, channel: a, stream: n, color: "text-strong" }),
+                (0, i.jsx)(P.F, { user: e, stream: n, channel: a }),
             ],
         });
-    } else o && (t = (0, i.jsx)(w.A, { guildEvent: s, recurrenceId: r }));
-    return (0, i.jsx)("div", { className: ee.kL, children: t });
+    } else c && (t = (0, i.jsx)(_.A, { guildEvent: s, recurrenceId: r }));
+    return (0, i.jsx)("div", { className: H.kL, children: t });
 }
 n.d(
     t,
@@ -115,148 +105,115 @@ n.d(
         A: function (e) {
             let {
                     channel: t,
-                    guild: a,
-                    appContext: o,
-                    inCall: f,
-                    isChatOpen: g,
-                    isStageAudienceSidebarOpen: v,
+                    guild: l,
+                    appContext: r,
+                    inCall: A,
+                    isChatOpen: m,
+                    isStageAudienceSidebarOpen: I,
                     exitFullScreen: N,
-                    guildRoomVisible: b,
                 } = e,
-                L = (0, r.bG)([Y.A], () => Y.A.getSelectedParticipant(t.id), [t.id]),
-                { enabled: P } = (0, O.mf)({ guildId: a?.id, location: "ChannelCallHeader" }),
-                w = P && !t.isGuildStageVoice(),
-                D = (0, r.bG)([R.A], () => R.A.getVideoOverlayVisibility()),
-                H = (0, W.kM)(t) && (0, $.F)(o),
-                en = w && !b && !H,
-                el = (0, y.Ay)(t),
-                ea = t.isGuildStageVoice(),
-                es = (0, F.nd)(t),
-                er = en
-                    ? Q.intl.string(J.default.f7g0DK)
-                    : b
-                      ? `${el} \xb7 ${Q.intl.string(J.default.wRLmM0)}`
-                      : (es ?? el),
-                eo = en ? d.ArrowLargeLeftIcon : (0, j.gU)(t),
-                [ec] = (0, C.A)(L?.type === Z.lp.ACTIVITY ? [L.applicationId] : []),
-                ed = Q.intl.string(Q.t.BVZqJl);
-            ea
-                ? (ed = Q.intl.string(Q.t.EErMzA))
+                E = (0, s.bG)([D.A], () => D.A.getSelectedParticipant(t.id), [t.id]),
+                j = (0, x.Ay)(t),
+                T = t.isGuildStageVoice(),
+                _ = (0, U.nd)(t),
+                P = (0, f.gU)(t),
+                [w] = (0, g.A)(E?.type === B.lp.ACTIVITY ? [E.applicationId] : []),
+                W = F.intl.string(F.t.BVZqJl);
+            T
+                ? (W = F.intl.string(F.t.EErMzA))
                 : t.isDM()
-                  ? (ed = Q.intl.string(Q.t.jN2DfZ))
-                  : t.isGroupDM() && (ed = Q.intl.string(Q.t["e5y+gm"]));
-            let eu = (0, S.G)((0, I.l)(t)),
-                eh = t.isGuildVoice() && f && null != eu && eu.length > 0,
-                ep = (0, K.Ay)(t),
-                em = eh
+                  ? (W = F.intl.string(F.t.jN2DfZ))
+                  : t.isGroupDM() && (W = F.intl.string(F.t["e5y+gm"]));
+            let X = (0, y.G)((0, C.l)(t)),
+                K = t.isGuildVoice() && A && null != X && X.length > 0,
+                q = (0, V.Ay)(t),
+                Z = K
                     ? (0, i.jsx)("div", {
-                          className: ee.Ke,
-                          children: (0, i.jsx)(u.m, {
-                              text: Q.intl.string(Q.t.Mgpxiw),
+                          className: H.Ke,
+                          children: (0, i.jsx)(c.m, {
+                              text: F.intl.string(F.t.Mgpxiw),
                               delay: 500,
                               position: "bottom",
-                              shouldShow: ep,
-                              children: (0, i.jsx)(h.D, {
-                                  className: s()(ee.WH, { [ee.BI]: ep }),
-                                  onClick: ep
+                              shouldShow: q,
+                              children: (0, i.jsx)(d.D, {
+                                  className: a()(H.WH, { [H.BI]: q }),
+                                  onClick: q
                                       ? function () {
-                                            (0, p.mM)(
+                                            (0, u.mM)(
                                                 async () => {
                                                     let { default: e } = await Promise.resolve().then(
                                                         n.bind(n, 136523),
                                                     );
                                                     return (n) => (0, i.jsx)(e, { channel: t, ...n });
                                                 },
-                                                { modalKey: q.m },
+                                                { modalKey: k.m },
                                             );
                                         }
                                       : void 0,
-                                  children: (0, i.jsx)(c.E, {
+                                  children: (0, i.jsx)(o.E, {
                                       variant: "body-xs/normal",
-                                      className: s()(ee.Gh, et.PT),
-                                      children: G.A.parseVoiceChannelStatus(eu, !0, { channelId: t.id }),
+                                      className: a()(H.Gh, z.PT),
+                                      children: R.A.parseVoiceChannelStatus(X, !0, { channelId: t.id }),
                                   }),
                               }),
                           }),
                       })
                     : null,
-                eA = (0, B.bG)({ channelId: t.id }),
-                ef = l.useCallback(() => {
-                    en &&
-                        (D
-                            ? (0, T.UV)(!1, t.id)
-                            : ((0, T.zD)(t.id),
-                              (0, _.yt)({
-                                  channelId: t.id,
-                                  guildId: t.guild_id,
-                                  location: x.A.CHANNEL_CALL,
-                                  guildRoomOpen: !0,
-                              })));
-                }, [en, t.id, t.guild_id, D]);
+                Q = (0, b.bG)({ channelId: t.id });
             return (0, i.jsxs)("div", {
-                className: ee.SC,
+                className: H.SC,
                 children: [
-                    (0, i.jsxs)(M.Ay, {
-                        onDoubleClick: U.I,
+                    (0, i.jsxs)(v.Ay, {
+                        onDoubleClick: S.I,
                         transparent: !0,
-                        className: ee.jr,
-                        innerClassName: ee.gi,
-                        toolbarClassName: ee.KE,
-                        childrenBottom: em,
-                        toolbar: (0, i.jsx)(X.A, {
+                        className: H.jr,
+                        innerClassName: H.gi,
+                        toolbarClassName: H.KE,
+                        childrenBottom: Z,
+                        toolbar: (0, i.jsx)(G.A, {
                             channel: t,
-                            appContext: o,
-                            inCall: f,
-                            isChatOpen: g,
-                            isStageAudienceSidebarOpen: v,
+                            appContext: r,
+                            inCall: A,
+                            isChatOpen: m,
+                            isStageAudienceSidebarOpen: I,
                             exitFullScreen: N,
-                            focusedApplication: ec,
+                            focusedApplication: w,
                             shouldShowHeaderParticipants: !0,
-                            guildRoomVisible: b,
-                            guildRoomVideoOverlayVisible: D,
                         }),
                         children: [
-                            (0, i.jsx)(M.Ay.Title, {
-                                wrapperClassName: ee.DD,
-                                onClick: en ? ef : void 0,
+                            (0, i.jsx)(v.Ay.Title, {
+                                wrapperClassName: H.DD,
                                 children: (0, i.jsxs)(i.Fragment, {
                                     children: [
-                                        null != eo
-                                            ? (0, i.jsx)(M.Ay.ChannelIcon, {
-                                                  icon: eo,
-                                                  "aria-label": ed,
-                                                  color: en ? "white" : void 0,
-                                              })
-                                            : null,
-                                        er,
-                                        w && (0, i.jsx)(E.A, { className: ee.q0 }),
-                                        eA &&
-                                            (0, i.jsx)(u.m, {
-                                                text: Q.intl.string(Q.t.QyZ4Td),
-                                                children: (0, i.jsx)(m.ShieldLockIcon, {
+                                        null != P ? (0, i.jsx)(v.Ay.ChannelIcon, { icon: P, "aria-label": W }) : null,
+                                        _ ?? j,
+                                        Q &&
+                                            (0, i.jsx)(c.m, {
+                                                text: F.intl.string(F.t.QyZ4Td),
+                                                children: (0, i.jsx)(p.ShieldLockIcon, {
                                                     size: "xs",
-                                                    "aria-label": Q.intl.string(Q.t.VHXh8a),
-                                                    color: A.A.colors.INTERACTIVE_TEXT_DEFAULT,
-                                                    className: ee.vW,
+                                                    "aria-label": F.intl.string(F.t.VHXh8a),
+                                                    color: h.A.colors.INTERACTIVE_TEXT_DEFAULT,
+                                                    className: H.vW,
                                                 }),
                                             }),
                                     ],
                                 }),
                             }),
-                            ea
+                            T
                                 ? (0, i.jsxs)(i.Fragment, {
                                       children: [
-                                          (0, i.jsx)(M.Ay.Divider, { className: ee.yF }),
-                                          (0, i.jsx)(F.Pb, { channel: t }),
+                                          (0, i.jsx)(v.Ay.Divider, { className: H.yF }),
+                                          (0, i.jsx)(U.Pb, { channel: t }),
                                       ],
                                   })
                                 : null,
-                            (0, i.jsx)(V.i$, { channel: t, guild: a }),
-                            (0, i.jsx)(ei, { focusedApplication: ec, focusedParticipant: L, channel: t }),
+                            (0, i.jsx)(O.i$, { channel: t, guild: l }),
+                            (0, i.jsx)(Y, { focusedApplication: w, focusedParticipant: E, channel: t }),
                         ],
                     }),
-                    ea && (0, i.jsx)(z.A, { channel: t }),
-                    (0, i.jsx)(k.A, { channelId: t.id }),
+                    T && (0, i.jsx)(M.A, { channel: t }),
+                    (0, i.jsx)(L.A, { channelId: t.id }),
                 ],
             });
         },
