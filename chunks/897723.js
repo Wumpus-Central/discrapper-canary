@@ -58,7 +58,7 @@ var t,
     ei = n(278416),
     ea = n(263911),
     es = n(652215),
-    eo = n(804280),
+    eo = n(396400),
     ec = n(146587),
     eu = n(434078);
 function ed(e) {
@@ -290,8 +290,8 @@ function eE(e) {
         } = (0, Z.SS)(t, eo?.applicationId, { disabled: el }),
         {
             priceComponent: e3,
-            discountPrice: e8,
-            extendedHeight: e2,
+            discountPrice: e2,
+            extendedHeight: e8,
             purchaseButtonText: e9,
             shownPriceDetails: e4,
         } = (function (e) {
@@ -416,10 +416,10 @@ function eE(e) {
             }, [l, a, d, u, o, t, n, _, c, b]);
         })({ sku: eo, orbsGate: eV, orbPriceAmount: ez, promotion: eK, reward: eY, showOrbsOnly: x }),
         e7 = 2 !== a && eW ? e4 : eI,
-        e5 = i.useCallback((e) => {
+        e6 = i.useCallback((e) => {
             eB(e);
         }, []),
-        e6 = i.useMemo(
+        e5 = i.useMemo(
             () => c()(eu.Nr, { [eu.ax]: 0 === a, [eu.GW]: 1 === a, [eu.jz]: 2 === a, [eu.WB]: 3 === a }),
             [a],
         ),
@@ -757,14 +757,14 @@ function eE(e) {
     let lj = lg ? (0, r.jsx)("div", { className: eu.mN, "aria-hidden": !0 }) : null,
         lv = (0, r.jsx)(d.L, {
             innerRef: ei,
-            onChange: e5,
+            onChange: e6,
             threshold: 0,
             children: (0, r.jsxs)(h.s, {
                 onClick: lp,
                 onContextMenu: lx,
                 onMouseEnter: lc,
                 onMouseLeave: lu,
-                className: c()(e6, { [eu.Zl]: !eS && 2 !== a, [eu.BN]: eR, [eR ? eu.Mn : eu.YF]: eD, [eu.Rc]: !eW }, o),
+                className: c()(e5, { [eu.Zl]: !eS && 2 !== a, [eu.BN]: eR, [eR ? eu.Mn : eu.YF]: eD, [eu.Rc]: !eW }, o),
                 ref: ei,
                 buttonProps: { ...en, role: "button" },
                 onFocus: () => en?.onFocus?.(),
@@ -772,7 +772,7 @@ function eE(e) {
                 children: [
                     (0, r.jsx)(ed, {
                         sku: eo,
-                        discountPrice: e8,
+                        discountPrice: e2,
                         isEmbedded: 2 === a,
                         isUnavailable: null != eE,
                         isSelectionActive: eq,
@@ -825,7 +825,7 @@ function eE(e) {
                                                   (0, r.jsxs)("div", {
                                                       className: c()(eu.gn, {
                                                           [eu.ov]: null == eE && !(0, w.mC)(eo),
-                                                          [eu.w4]: null == eE && e2,
+                                                          [eu.w4]: null == eE && e8,
                                                       }),
                                                       children: [
                                                           eW &&

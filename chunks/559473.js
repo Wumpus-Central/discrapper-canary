@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e9 }));
+(n.r(t), n.d(t, { default: () => e8 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -57,7 +57,7 @@ function W(e) {
         l = (0, C.bG)([S.A], () => S.A.inTestModeForApplication(e), [e]);
     return t || n || l;
 }
-var w = n(124105),
+var w = n(280561),
     G = n(753114);
 function F(e) {
     let { application: t, tools: n, onOpenTool: l, returnFocusToolId: s } = e,
@@ -179,7 +179,7 @@ var el =
     l);
 let ei = "embed-builder";
 var es = n(652215),
-    ea = n(804280),
+    ea = n(396400),
     er = n(645429);
 function eo() {
     let { config: e, selectedIds: t, actions: l } = (0, j.qZ)((e) => e),
@@ -350,7 +350,7 @@ function eo() {
                                                         n.e(784103),
                                                         n.e(146566),
                                                         n.e(444376),
-                                                        n.e(146733),
+                                                        n.e(599173),
                                                         n.e(499941),
                                                         n.e(32661),
                                                         n.e(545587),
@@ -377,7 +377,7 @@ function eo() {
                                                         n.e(73500),
                                                         n.e(727606),
                                                         n.e(472627),
-                                                        n.e(837811),
+                                                        n.e(628971),
                                                         n.e(488990),
                                                         n.e(136015),
                                                         n.e(924862),
@@ -408,9 +408,9 @@ function eo() {
                                                         n.e(995950),
                                                         n.e(257197),
                                                         n.e(115754),
-                                                        n.e(129721),
+                                                        n.e(888961),
                                                         n.e(357462),
-                                                        n.e(443946),
+                                                        n.e(628066),
                                                         n.e(744385),
                                                         n.e(90373),
                                                         n.e(797618),
@@ -885,7 +885,7 @@ function e0(e) {
     r.w.set(eH, e);
 }
 let e1 = null;
-function e4(e) {
+function e9(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -898,7 +898,7 @@ function e4(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e9() {
+function e8() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -941,21 +941,21 @@ function e9() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e4, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e9, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e8, { application: t }, t.id)
+                            ? (0, i.jsx)(e4, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e8(e) {
+function e4(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,

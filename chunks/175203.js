@@ -96,7 +96,7 @@ var s = n(477900),
     eY = n(778712),
     eH = n(731854),
     eX = n(146587),
-    eB = n(290782),
+    eB = n(549462),
     eQ = n(584841);
 let eJ = [ez.lp.ACTIVITY],
     eF = t.memo((e) => {
@@ -209,13 +209,13 @@ let eJ = [ez.lp.ACTIVITY],
                 },
                 [g, I],
             ),
-            e8 = t.useCallback(
+            e6 = t.useCallback(
                 (e) => {
                     y?.(I, e);
                 },
                 [y, I],
             ),
-            e6 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e8, onMouseDown: f }),
+            e8 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e6, onMouseDown: f }),
             e5 = t.useCallback(
                 (e, l, n) => {
                     T?.(I, e, l, n);
@@ -223,8 +223,8 @@ let eJ = [ez.lp.ACTIVITY],
                 [T, I],
             ),
             e2 = null,
-            e7 = null,
-            e4 = "";
+            e4 = null,
+            e7 = "";
         switch (I.type) {
             case ez.lp.STREAM:
                 ((e2 = (0, s.jsx)(eG.A, {
@@ -236,7 +236,7 @@ let eJ = [ez.lp.ACTIVITY],
                     onVideoResize: v,
                     paused: W,
                 })),
-                    (e7 = (0, s.jsx)(eG.D, {
+                    (e4 = (0, s.jsx)(eG.D, {
                         participant: I,
                         selected: M,
                         width: C,
@@ -244,7 +244,7 @@ let eJ = [ez.lp.ACTIVITY],
                         idle: J,
                         premiumIndicator: !1,
                     })),
-                    (e4 = eX.intl.formatToPlainString(eX.t.gHPz3Q, { streamerName: I.user.username })));
+                    (e7 = eX.intl.formatToPlainString(eX.t.gHPz3Q, { streamerName: I.user.username })));
                 break;
             case ez.lp.USER:
                 ((e2 = (0, s.jsx)(eU.A, {
@@ -262,17 +262,17 @@ let eJ = [ez.lp.ACTIVITY],
                     noVideoRender: V || eN,
                     pulseSpeakingIndicator: H,
                 })),
-                    (e7 = (0, s.jsxs)(s.Fragment, {
+                    (e4 = (0, s.jsxs)(s.Fragment, {
                         children: [
                             (0, s.jsx)(eU.s, { participant: I, channelId: b.id }),
                             b.isGuildStageVoice() && !V ? (0, s.jsx)(eu.A, { channel: b, userId: I.user.id }) : null,
                         ],
                     })),
-                    (e4 = eX.intl.formatToPlainString(eX.t["iC/x/Q"], { username: I.user.username })));
+                    (e7 = eX.intl.formatToPlainString(eX.t["iC/x/Q"], { username: I.user.username })));
                 break;
             case ez.lp.ACTIVITY:
                 ((e2 = (0, s.jsx)(eV.Ay, { interactible: D, participant: I, selected: M, channel: b, width: C })),
-                    (e4 = eX.intl.formatToPlainString(eX.t.YCvOsO, { activityName: ed?.name })));
+                    (e7 = eX.intl.formatToPlainString(eX.t.YCvOsO, { activityName: ed?.name })));
                 break;
             case ez.lp.HIDDEN_STREAM:
                 e2 = (0, s.jsx)(eG.A, {
@@ -321,12 +321,12 @@ let eJ = [ez.lp.ACTIVITY],
                                 style: E,
                                 participantUserId: eo,
                                 children: (0, s.jsxs)(m.s, {
-                                    "aria-label": e4,
+                                    "aria-label": e7,
                                     className: eQ.lG,
-                                    onDoubleClick: e6.onDoubleClick,
+                                    onDoubleClick: e8.onDoubleClick,
                                     onContextMenu: (e) => e5(e, I.type === ez.lp.STREAM),
-                                    onClick: e6.onClick,
-                                    onMouseDown: e6.onMouseDown,
+                                    onClick: e8.onClick,
+                                    onMouseDown: e8.onMouseDown,
                                     onKeyDown: j,
                                     focusProps: { offset: 1 },
                                     children: [
@@ -349,7 +349,7 @@ let eJ = [ez.lp.ACTIVITY],
                                               })
                                             : null,
                                         e2,
-                                        O ? null : (0, s.jsx)("div", { className: eQ.hD, children: e7 }),
+                                        O ? null : (0, s.jsx)("div", { className: eQ.hD, children: e4 }),
                                         M
                                             ? (0, s.jsx)("div", {
                                                   className: eQ._Q,

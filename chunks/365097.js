@@ -135,7 +135,7 @@ var I = n(855986),
     W = n(290386),
     G = n(486020),
     X = n(339984),
-    V = n(290782);
+    V = n(549462);
 function J(t) {
     let { pendingGlobalName: e, onGlobalNameChange: n, pendingBio: l, onBioChange: a } = t,
         r = (0, I.bG)([x.default], () => x.default.getCurrentUser()),

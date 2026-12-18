@@ -334,7 +334,7 @@ let W =
                                     n.e(834386),
                                     n.e(56021),
                                     n.e(784103),
-                                    n.e(146733),
+                                    n.e(599173),
                                     n.e(346102),
                                     n.e(614784),
                                     n.e(693832),
@@ -371,12 +371,12 @@ let W =
                                     n.e(431714),
                                     n.e(888782),
                                     n.e(365074),
-                                    n.e(877745),
+                                    n.e(100126),
                                     n.e(287358),
                                     n.e(217876),
                                     n.e(963333),
                                     n.e(74855),
-                                    n.e(733795),
+                                    n.e(99003),
                                     n.e(333867),
                                 ]).then(n.bind(n, 482534));
                                 return (t) =>
@@ -881,31 +881,31 @@ var eq = n(964661),
     e1 = n(34188),
     e3 = n(577473),
     e6 = n(564785),
-    e7 = n(765671),
-    e8 = n(573999);
+    e8 = n(765671),
+    e7 = n(573999);
 function e4() {}
 function e5(e) {
     let { icon: t, label: n, selected: l = !1, decoration: o, showHoverGradient: a = !1, ref: r } = e,
-        { width: i, ref: s } = (0, e7.Ay)(),
+        { width: i, ref: s } = (0, e8.Ay)(),
         u = (0, eQ.A)(r, s);
     return (0, d.jsxs)("button", {
         ref: u,
         type: "button",
-        className: eZ()(e8.pc, { [e8.EV]: l }),
+        className: eZ()(e7.pc, { [e7.EV]: l }),
         onClick: e4,
         children: [
             a && (0, d.jsx)(e6.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
             (0, d.jsxs)("span", {
-                className: e8.Hq,
+                className: e7.Hq,
                 children: [
                     (0, d.jsx)(t, { size: "md", color: "currentColor" }),
                     (0, d.jsx)(ej.E, {
                         variant: "body-md/medium",
                         color: "text-strong",
-                        className: e8.We,
+                        className: e7.We,
                         children: n,
                     }),
-                    null != o && (0, d.jsx)("div", { className: e8.UT, children: o }),
+                    null != o && (0, d.jsx)("div", { className: e7.UT, children: o }),
                 ],
             }),
         ],
@@ -929,7 +929,7 @@ function e9(e) {
             showHoverGradient: o,
         });
     return (0, d.jsxs)("nav", {
-        className: e8.C$,
+        className: e7.C$,
         children: [
             (0, d.jsx)(e5, { icon: e2.FriendsIcon, label: "Friends" }),
             null != r ? r(i) : i,
@@ -1199,7 +1199,7 @@ let tA = {
                                                 n.e(834386),
                                                 n.e(56021),
                                                 n.e(784103),
-                                                n.e(146733),
+                                                n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
                                                 n.e(693832),
@@ -1236,12 +1236,12 @@ let tA = {
                                                 n.e(431714),
                                                 n.e(888782),
                                                 n.e(365074),
-                                                n.e(877745),
+                                                n.e(100126),
                                                 n.e(287358),
                                                 n.e(217876),
                                                 n.e(963333),
                                                 n.e(74855),
-                                                n.e(733795),
+                                                n.e(99003),
                                                 n.e(333867),
                                             ]).then(n.bind(n, 482534));
                                             return (t) =>
@@ -1385,7 +1385,7 @@ let tA = {
                                                 n.e(834386),
                                                 n.e(56021),
                                                 n.e(784103),
-                                                n.e(146733),
+                                                n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
                                                 n.e(693832),
@@ -1422,12 +1422,12 @@ let tA = {
                                                 n.e(431714),
                                                 n.e(888782),
                                                 n.e(365074),
-                                                n.e(877745),
+                                                n.e(100126),
                                                 n.e(287358),
                                                 n.e(217876),
                                                 n.e(963333),
                                                 n.e(74855),
-                                                n.e(733795),
+                                                n.e(99003),
                                                 n.e(333867),
                                             ]).then(n.bind(n, 482534));
                                             return (t) =>

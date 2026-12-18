@@ -43,7 +43,7 @@ class p extends i.Component {
             let { default: e } = await Promise.all([
                 l.e(926132),
                 l.e(391763),
-                l.e(363709),
+                l.e(489749),
                 l.e(947502),
                 l.e(550033),
                 l.e(343266),

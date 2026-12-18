@@ -7,8 +7,8 @@ var r = n(192308),
     l = n(587895),
     o = n(652896),
     d = n(834757),
-    c = n(869146),
-    u = n(46653),
+    u = n(869146),
+    c = n(46653),
     _ = n(734057),
     E = n(290863),
     f = n(495867),
@@ -104,7 +104,7 @@ let b = new (class extends y {
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(42994),
+                    n.e(331962),
                     n.e(910404),
                     n.e(259375),
                     n.e(364174),
@@ -117,14 +117,14 @@ let b = new (class extends y {
         let { streamKey: t, canShowFeedback: a } = e,
             s = (0, o.Iy)(t),
             l = (0, d.Ee)(s, E.A),
-            c = A.A.getVideoStats(t) ?? {},
+            u = A.A.getVideoStats(t) ?? {},
             _ = {
                 media_session_id: A.A.getMediaSessionId(t),
                 rtc_connection_id: A.A.getRtcConnectionId(t),
                 stream_region: A.A.getRegion(t),
                 max_viewers: A.A.getMaxViewers(t),
                 parent_media_session_id: A.A.getRTCConnection(t)?.parentMediaSessionId,
-                ...c,
+                ...u,
             };
         a &&
             this.possiblyShowFeedbackModal(N.MW.STREAM, () => {
@@ -137,7 +137,7 @@ let b = new (class extends y {
                         n.e(161379),
                         n.e(346102),
                         n.e(988295),
-                        n.e(42994),
+                        n.e(331962),
                         n.e(910404),
                         n.e(259375),
                         n.e(617171),
@@ -147,7 +147,7 @@ let b = new (class extends y {
                         (0, i.jsx)(e, {
                             stream: s,
                             streamApplication: l,
-                            isStreamer: s.ownerId === u.default.getId(),
+                            isStreamer: s.ownerId === c.default.getId(),
                             ...t,
                             analyticsData: _,
                         });
@@ -166,7 +166,7 @@ let b = new (class extends y {
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(42994),
+                    n.e(331962),
                     n.e(910404),
                     n.e(326484),
                     n.e(319197),
@@ -177,12 +177,12 @@ let b = new (class extends y {
     };
     handleActivityClose = (e) => {
         let { applicationId: t, location: o, showFeedback: d } = e,
-            u = l.A.getApplication(t),
+            c = l.A.getApplication(t),
             E = (0, s.H)(o),
             A = _.A.getChannel(E),
             h = { rtc_connection_id: f.A.getRTCConnectionId(), media_session_id: f.A.getMediaSessionId() },
-            I = c.A.getWindowOpen(L.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
-        null != u &&
+            I = u.A.getWindowOpen(L.MLl.CHANNEL_CALL_POPOUT) ? "popout" : a.SY;
+        null != c &&
             d &&
             this.possiblyShowFeedbackModal(N.MW.ACTIVITY, () => {
                 (0, r.mM)(
@@ -195,7 +195,7 @@ let b = new (class extends y {
                             n.e(161379),
                             n.e(346102),
                             n.e(988295),
-                            n.e(42994),
+                            n.e(331962),
                             n.e(910404),
                             n.e(326484),
                             n.e(995068),
@@ -203,7 +203,7 @@ let b = new (class extends y {
                         return (t) =>
                             (0, i.jsx)(e, {
                                 ...t,
-                                activityApplication: u,
+                                activityApplication: c,
                                 channel: A,
                                 embeddedActivityLocation: o,
                                 analyticsData: h,
@@ -225,7 +225,7 @@ let b = new (class extends y {
                     n.e(161379),
                     n.e(346102),
                     n.e(988295),
-                    n.e(42994),
+                    n.e(331962),
                     n.e(910404),
                     n.e(326484),
                     n.e(87591),

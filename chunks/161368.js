@@ -20,12 +20,12 @@ var l = n(855986),
     p = n(145359),
     j = n(967535),
     S = n(336044),
-    b = n(262560),
-    E = n(455207),
-    N = n(471865),
+    E = n(262560),
+    N = n(455207),
+    b = n(471865),
     C = n(211824),
     I = n(236814),
-    k = n(464066),
+    k = n(296042),
     P = n(146587);
 function _(e) {
     let { type: t, iconSize: n = I.N8.SIZE_48, className: _ } = e,
@@ -60,10 +60,10 @@ function _(e) {
                                       color: O ? "text-default" : "text-strong",
                                       children: P.intl.string(k.default.EWenaG),
                                   }),
-                                  O && !B && (0, r.jsx)(b.A, { perk: C.vB.APP_ICON }),
+                                  O && !B && (0, r.jsx)(E.A, { perk: C.vB.APP_ICON }),
                               ],
                           }),
-                          (0, r.jsx)(E.A, {}),
+                          (0, r.jsx)(N.A, {}),
                       ],
                   }),
                   (0, r.jsx)("div", {
@@ -84,11 +84,11 @@ function _(e) {
                                                     t = (0, j.z9)(e);
                                                 (0, S.Rj)(!0);
                                                 try {
-                                                    if (!(await (0, N.Br)(C.vB.APP_ICON))) return !1;
+                                                    if (!(await (0, b.Br)(C.vB.APP_ICON))) return !1;
                                                     return (
-                                                        (0, N.Lo)(e),
+                                                        (0, b.Lo)(e),
                                                         (0, h.C)(d.aS.HEXAGON),
-                                                        (0, N.VN)(C.vB.APP_ICON),
+                                                        (0, b.VN)(C.vB.APP_ICON),
                                                         t ||
                                                             (0, A.Cy)({
                                                                 perks: [C.vB.APP_ICON],

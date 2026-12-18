@@ -19,7 +19,7 @@ var a = l(477900),
     b = l(587895),
     C = l(851767),
     y = l(596556),
-    N = l(258576),
+    N = l(817784),
     A = l(146587);
 function I(e) {
     return (0, y.dv)(e, A.intl.string(N.default.tMXUiV));
@@ -43,7 +43,7 @@ var E = l(260498),
     z = l(576705),
     W = l(287809),
     V = l(961553),
-    Y = l(838117),
+    Y = l(60498),
     B = l(233470),
     Q = l(277085),
     $ = l(29790),
@@ -704,7 +704,7 @@ function e0(e) {
 function e1(e, n) {
     return "settings" === e ? A.intl.string(N.default.Ob7znG) : A.intl.string(n ? N.default.Jozt2g : N.default.bf78Om);
 }
-function e5(e) {
+function e3(e) {
     let { step: n, personal: l } = e,
         t = i.useRef(null),
         s = eJ.indexOf(n);
@@ -764,7 +764,7 @@ function e5(e) {
         })
     );
 }
-function e3(e) {
+function e5(e) {
     let { review: n, project: l, revealCard: t, onConjureIcon: s, onConjureCover: r } = e,
         { identity: c } = n,
         { reducedMotion: d } = i.useContext(en.C),
@@ -925,7 +925,7 @@ function e2(e) {
 var e7 = l(315629),
     e8 = l(516521),
     e6 = l(99235);
-function e9(e) {
+function e4(e) {
     let { handleRef: n, children: l } = e,
         t = i.useRef(null);
     i.useImperativeHandle(n, () => ({ scrollToTop: () => t.current?.scrollToTop() }), []);
@@ -981,7 +981,7 @@ function e9(e) {
         })
     );
 }
-var e4 = l(787032);
+var e9 = l(787032);
 function ne(e) {
     let { projectId: n, publishOptions: l, entryPoint: t, savingRef: s, transitionState: c, onClose: o } = e,
         d = (0, T.Ay)(n, l),
@@ -1161,10 +1161,10 @@ function nn(e) {
         size: "md",
         "aria-label": e1(en, ee.personal),
         children: (0, a.jsxs)("div", {
-            className: e4.gY,
+            className: e9.gY,
             children: [
                 (0, a.jsx)("div", {
-                    className: e4.AS,
+                    className: e9.AS,
                     children: (0, a.jsx)(h.m, {
                         text: A.intl.string(A.t.cpT0Cq),
                         children: (0, a.jsx)(x.K, {
@@ -1177,25 +1177,25 @@ function nn(e) {
                         }),
                     }),
                 }),
-                (0, a.jsx)(e9, {
+                (0, a.jsx)(e4, {
                     handleRef: et,
                     children: (0, a.jsxs)("div", {
-                        className: e4.S8,
+                        className: e9.S8,
                         children: [
-                            (0, a.jsx)(e5, { step: en, personal: ee.personal }),
+                            (0, a.jsx)(e3, { step: en, personal: ee.personal }),
                             (0, a.jsx)("div", {
-                                className: e4.hP,
+                                className: e9.hP,
                                 children: (0, a.jsxs)(v.t, {
                                     activeSlide: en,
                                     width: "100%",
                                     centered: !1,
                                     shouldUseMediaQueriesForSizing: !0,
-                                    slideWrapperClassName: e4.M6,
+                                    slideWrapperClassName: e9.M6,
                                     onSlideReady: ei,
                                     children: [
                                         (0, a.jsx)(v.q, {
                                             id: "profile",
-                                            children: (0, a.jsx)(e3, {
+                                            children: (0, a.jsx)(e5, {
                                                 review: ee,
                                                 project: n,
                                                 revealCard: es,
@@ -1213,10 +1213,10 @@ function nn(e) {
                 eh,
                 (0, a.jsx)(u.H, {
                     leading: (0, a.jsxs)("div", {
-                        className: s()(e4.wu, { [e4.JY]: "settings" === en }),
+                        className: s()(e9.wu, { [e9.JY]: "settings" === en }),
                         children: [
                             (0, a.jsx)("div", {
-                                className: e4.G4,
+                                className: e9.G4,
                                 children: (0, a.jsx)(f.$, {
                                     variant: "secondary",
                                     text: A.intl.string(A.t["ETE/oC"]),

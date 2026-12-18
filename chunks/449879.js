@@ -35,7 +35,7 @@ function u(e) {
                                 let { openCaptureModal: t } = await Promise.all([
                                     n.e(948703),
                                     n.e(257197),
-                                    n.e(717829),
+                                    n.e(574365),
                                     n.e(454718),
                                     n.e(73039),
                                     n.e(64347),

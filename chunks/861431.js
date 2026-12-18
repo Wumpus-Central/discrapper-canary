@@ -874,7 +874,7 @@ var I = ({ state: l }) => {
     },
     P = !1,
     f = (0, e.c)(() =>
-        Promise.all([d.e(636066), d.e(763832)])
+        Promise.all([d.e(636066), d.e(541451)])
             .then(d.bind(d, 28870))
             .then((l) => ({ default: l.MandatoryConsent })),
     ),

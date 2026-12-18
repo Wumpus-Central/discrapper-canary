@@ -174,7 +174,7 @@ var et = n(915089),
     ec = n(976860),
     eu = n(746080),
     eh = n(49999),
-    em = n(53776),
+    em = n(629592),
     eg = n(146587),
     eA = n(275833),
     ep = n(964306);
@@ -309,7 +309,7 @@ var eT = n(503698),
     eO = n(313627),
     eP = n(43105),
     ew = n(480749),
-    eV = n(925440);
+    eV = n(760360);
 function eH(e) {
     let t,
         n,
@@ -449,8 +449,8 @@ var eF = n(581007),
     e2 = n(828162),
     e6 = n(517352),
     e4 = n(641436),
-    e5 = n(912510),
-    e9 = n(247806);
+    e9 = n(556406),
+    e5 = n(247806);
 function e7(e) {
     let { indicator: t } = e;
     if (null == t) return null;
@@ -526,16 +526,16 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
             children: [
                 (0, r.jsx)(ed.G, {
                     ref: A,
-                    className: e9.kL,
+                    className: e5.kL,
                     id: `skill-trees-${t}`,
                     renderIcon: (e) => (0, r.jsx)(eJ.BoostGemIcon, { size: "md", className: e, color: "currentColor" }),
                     background:
                         I &&
                         (0, r.jsx)("div", {
-                            className: e9.Fi,
+                            className: e5.Fi,
                             children: (0, r.jsx)(e$.t, {
                                 nextScene: null == x ? "animation" : "LOOP",
-                                className: e9.UU,
+                                className: e5.UU,
                                 sceneSegments: e8,
                                 importData: () => n.e(867807).then(n.t.bind(n, 217762, 19)),
                                 onScenePlay: b,
@@ -543,8 +543,8 @@ let e8 = { animation: { BEG: 0, END: 75 }, LOOP: { BEG: 76, END: 376 } },
                             }),
                         }),
                     text: (0, r.jsx)("span", {
-                        className: eR()({ [e9.A7]: l?.showUnread === !0 }),
-                        children: eg.intl.string(e5.default.yv3DJJ),
+                        className: eR()({ [e5.A7]: l?.showUnread === !0 }),
+                        children: eg.intl.string(e9.default.yv3DJJ),
                     }),
                     selected: i,
                     onClick: u,
@@ -633,7 +633,7 @@ let tA = (e) => {
                                 (0, r.jsx)(ti.E, {
                                     className: tg.Qq,
                                     variant: "body-xs/semibold",
-                                    children: eg.intl.string(e5.default.NI6Ihe),
+                                    children: eg.intl.string(e9.default.NI6Ihe),
                                 }),
                                 i >= n &&
                                     (0, r.jsx)(ti.E, {
@@ -650,8 +650,8 @@ let tA = (e) => {
                                     className: eR()(tg.Qq, tg.ue),
                                     variant: "body-xs/semibold",
                                     children: o
-                                        ? eg.intl.formatToPlainString(e5.default["Ehpq+7"], { appliedBoostCount: t })
-                                        : eg.intl.formatToPlainString(e5.default["/rbPDs"], {
+                                        ? eg.intl.formatToPlainString(e9.default["Ehpq+7"], { appliedBoostCount: t })
+                                        : eg.intl.formatToPlainString(e9.default["/rbPDs"], {
                                               appliedBoostCount: t,
                                               maxBoostCount: n,
                                           }),
@@ -756,8 +756,8 @@ var tB = n(41200),
     t2 = n(3026),
     t6 = n(43990),
     t4 = n(499373),
-    t5 = n(559106),
-    t9 = n(847374),
+    t9 = n(559106),
+    t5 = n(847374),
     t7 = n(285796),
     t8 = n(983851),
     ne = n(914430),
@@ -766,7 +766,7 @@ var tB = n(41200),
     ni = n(970853),
     nl = n(93055),
     ns = n(349828),
-    nr = n(714572),
+    nr = n(646580),
     na = n(551851),
     no = n(391507);
 function nd(e) {
@@ -855,9 +855,9 @@ let nu = F(
                                 n.e(460773),
                                 n.e(208018),
                                 n.e(589916),
-                                n.e(740524),
+                                n.e(833636),
                                 n.e(851359),
-                                n.e(28456),
+                                n.e(608),
                                 n.e(298107),
                                 n.e(258709),
                                 n.e(819193),
@@ -898,7 +898,7 @@ let nu = F(
                     className: t,
                     "data-dnd-name": C,
                     children: [
-                        (0, r.jsx)(t5.vN, {
+                        (0, r.jsx)(t9.vN, {
                             focusTarget: j,
                             ringTarget: v,
                             offset: { left: 4, right: 4 },
@@ -936,7 +936,7 @@ let nu = F(
                                                 : null,
                                             m
                                                 ? null
-                                                : (0, r.jsx)(t9.ChevronSmallDownIcon, {
+                                                : (0, r.jsx)(t5.ChevronSmallDownIcon, {
                                                       size: "md",
                                                       color: "currentColor",
                                                       className: no.Kk,
@@ -1298,7 +1298,7 @@ function nF(e) {
             });
     }
 }
-var nY = n(258576),
+var nY = n(817784),
     nz = n(672812),
     nW = n(512656),
     nK = n(447199),
@@ -1456,7 +1456,7 @@ let n$ = a.memo(function (e) {
             (0, r.jsx)(nF, {}),
             l ? null : (0, r.jsx)(nF, { inverted: !0, style: nZ }),
             h ? (0, r.jsx)("div", { className: eR()(nz.gy, nz.WS, nW.gy) }) : null,
-            (0, r.jsx)(t5.vN, {
+            (0, r.jsx)(t9.vN, {
                 focusTarget: A,
                 ringTarget: A,
                 offset: { top: 2, bottom: 2, right: 4 },
@@ -1551,8 +1551,8 @@ function n3(e) {
 var n2 = n(625903),
     n6 = n(283973),
     n4 = n(933832),
-    n5 = n(435183),
-    n9 = n(698441),
+    n9 = n(435183),
+    n5 = n(698441),
     n7 = n(855687),
     n8 = n(816662),
     ie = n(446600),
@@ -1586,7 +1586,7 @@ function is(e) {
               children: (0, r.jsx)(el.D, {
                   className: eR()(ep.Xs, { [ep.Tf]: l, [ep.bw]: s, [ep.UI]: !s }),
                   onClick: function () {
-                      n5.Ay.open(t.id);
+                      n9.Ay.open(t.id);
                   },
                   tabIndex: i,
                   "aria-label": eg.intl.string(eg.t["3gUsJb"]),
@@ -1606,7 +1606,7 @@ function ir(e) {
         } = e,
         c = (0, h.bG)([O.A], () => O.A.getGuild(t.getGuildId())),
         u = (0, h.bG)([ie.A], () => ie.A.getStageInstanceByChannel(t.id), [t.id]),
-        m = (0, h.bG)([n9.Ay], () => n9.Ay.getActiveEventByChannel(t.id), [t.id]),
+        m = (0, h.bG)([n5.Ay], () => n5.Ay.getActiveEventByChannel(t.id), [t.id]),
         g = (0, h.bG)([P.A], () => (0, n7.K)(P.A, c, t, u)),
         A = (0, h.bG)([], () =>
             t?.type === H.rbe.GUILD_VOICE ? eg.intl.string(eg.t["EE+P0H"]) : eg.intl.string(eg.t["0jeAXt"]),
@@ -2232,8 +2232,8 @@ function i6(e) {
           });
 }
 var i4 = n(308528),
-    i5 = n(534890),
-    i9 = n(262763),
+    i9 = n(534890),
+    i5 = n(262763),
     i7 = n(499211),
     i8 = n(406704),
     le = n(747926),
@@ -2252,7 +2252,7 @@ function ls(e) {
         i = (0, h.bG)([lt.A], () => lt.A.isInChannel(t.id), [t.id]),
         { needSubscriptionToAccess: l } = (0, i7.A)(t.id),
         s = a.useCallback(() => {
-            i9.A.handleVoiceConnect({ channel: t, connected: i, needSubscriptionToAccess: l, locked: !1 });
+            i5.A.handleVoiceConnect({ channel: t, connected: i, needSubscriptionToAccess: l, locked: !1 });
         }, [t, i, l]),
         o = a.useCallback(() => {
             (0, le.JA)(t, !0, li.H9.CHANNEL_LIST);
@@ -2278,7 +2278,7 @@ function ls(e) {
                     onClick: o,
                     tabIndex: n,
                     "aria-label": eg.intl.string(eg.t.ZXxLQg),
-                    children: (0, r.jsx)(i5.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
+                    children: (0, r.jsx)(i9.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
                 }),
             }),
         ],
@@ -2433,7 +2433,7 @@ let lE = a.memo(function (e) {
             className: eR()(ep.fx, { [ep.wH]: i }),
             children: [
                 (0, r.jsx)(nk, { isLast: s, withGuildIcon: o }),
-                (0, r.jsx)(t5.vN, {
+                (0, r.jsx)(t9.vN, {
                     focusTarget: b,
                     ringTarget: b,
                     offset: { top: 2, bottom: 2, right: 4 },
@@ -2707,7 +2707,7 @@ var l3 = n(863005),
     l2 = n(669715),
     l6 = n(769015),
     l4 = n(217223);
-function l5(e) {
+function l9(e) {
     let { className: t, embeddedApps: n, muted: i } = e;
     if (n.length <= 0) return null;
     {
@@ -2733,7 +2733,7 @@ function l5(e) {
         });
     }
 }
-var l9 = n(905695);
+var l5 = n(905695);
 function l7(e) {
     let {
             channel: t,
@@ -2782,7 +2782,7 @@ function l7(e) {
         return (0, r.jsx)(ti.E, {
             variant: "body-xs/semibold",
             color: "text-brand",
-            className: l9.O,
+            className: l5.O,
             children: eg.intl.format(eg.t.GkAbqY, { count: (0, eS.Gu)(x) }),
         });
     if (!u && t.isForumLikeChannel() && null != S && S > 0)
@@ -2795,7 +2795,7 @@ function l7(e) {
           : null != C
             ? (0, r.jsx)(lJ.z, { textColor: "text-feedback-positive", entry: { start: C } })
             : null != a && a && p.length > 0
-              ? (0, r.jsx)(l5, { embeddedApps: p, muted: u })
+              ? (0, r.jsx)(l9, { embeddedApps: p, muted: u })
               : null;
 }
 var l8 = n(714619);
@@ -2915,7 +2915,7 @@ let se = F(
                                 (lx.A.updateChatOpen(e.id, !0), this.handleClickChat());
                             },
                             "aria-label": eg.intl.string(eg.t.ZXxLQg),
-                            children: (0, r.jsx)(i5.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
+                            children: (0, r.jsx)(i9.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
                         }),
                     });
             };
@@ -3354,7 +3354,7 @@ function sR(e) {
             className: ep.Xs,
             onClick: () => (0, sT.A)(t, n ? lH.A.CHANNEL_LIST_SUGGESTED_SECTION : void 0),
             "aria-label": eg.intl.string(eg.t.ZXxLQg),
-            children: (0, r.jsx)(i5.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
+            children: (0, r.jsx)(i9.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
         }),
     });
 }
@@ -3963,7 +3963,7 @@ function s4(e) {
         l = V.Ay.isChannelMuted(n, t.id);
     return (!i || !l) && iD.Ay.getMentionCount(e) > 0;
 }
-function s5(e) {
+function s9(e) {
     return (
         !V.Ay.isChannelMuted(e.guild_id, e.id) &&
         (e.isGuildStageVoice()
@@ -3971,7 +3971,7 @@ function s5(e) {
             : t_.Ay.getVoiceStatesForChannel(e).length > 0)
     );
 }
-function s9(e) {
+function s5(e) {
     let { guildChannels: t } = tD.A.getGuildWithoutChangingGuildActionRows(e),
         n = t.getChannels(s2[e] ?? []);
     if (null == n || 0 === n.length) return !1;
@@ -4023,7 +4023,7 @@ function s9(e) {
         x = u?.getChannelRecords() ?? [];
     (a && C > 0
         ? (_ = { mode: "mentions", mentionCount: C, targetChannelId: s })
-        : !c && d().some(x, s5)
+        : !c && d().some(x, s9)
           ? (_ = { mode: "voice-channels", mentionCount: 0, targetChannelId: null })
           : o && E && (_ = { mode: "unread", mentionCount: 0, targetChannelId: r }),
         a && p > 0
@@ -4033,7 +4033,7 @@ function s9(e) {
         N = null != _ && ("mentions" === _.mode || !S);
     return ((s3[e] = { topBar: S ? (I ?? s0) : s0, bottomBar: N ? (_ ?? s0) : s0 }), !0);
 }
-let s7 = d().throttle(s9, 200);
+let s7 = d().throttle(s5, 200);
 function s8(e) {
     let { guildId: t } = e,
         n = O.A.getGuild(t);
@@ -4084,7 +4084,7 @@ let rs = new rl(tr.h, {
             !!i.features.has(H.GuildFeatures.COMMUNITY) &&
             null != n &&
             !d().isEqual(s2[t], n) &&
-            ((s2[t] = n), s9(t))
+            ((s2[t] = n), s5(t))
         );
     },
     BULK_ACK: function (e) {
@@ -4228,7 +4228,7 @@ function rd(e) {
                             onClick: C,
                             children: [
                                 "bottom" === t
-                                    ? (0, r.jsx)(t9.ChevronSmallDownIcon, {
+                                    ? (0, r.jsx)(t5.ChevronSmallDownIcon, {
                                           size: "custom",
                                           color: "currentColor",
                                           className: rr.z_,
@@ -4380,7 +4380,7 @@ var rC = n(350835),
     rT = n(26741),
     rR = n(493819),
     rL = n(722884),
-    rU = n(753270),
+    rU = n(487646),
     rD = n(176431);
 function rM(e) {
     let { channel: t, imageUrl: i, animatedUrl: l, bannerHash: s, canModifyHangout: o } = e,
@@ -4566,7 +4566,7 @@ let rK = F(
                 i && this.setState({ shouldShowGuildVerificationPopout: !0 });
                 let o = s > 0;
                 (o && lx.A.updateChatOpen(n.id, !0),
-                    i9.A.handleVoiceConnect({
+                    i5.A.handleVoiceConnect({
                         channel: n,
                         connected: t,
                         needSubscriptionToAccess: l,
@@ -4703,7 +4703,7 @@ let rK = F(
                             },
                             "aria-label": eg.intl.string(eg.t.ZXxLQg),
                             focusProps: { offset: 2 },
-                            children: (0, r.jsx)(i5.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
+                            children: (0, r.jsx)(i9.ChatIcon, { size: "xs", color: "currentColor", className: ep.gE }),
                         }),
                     });
             };

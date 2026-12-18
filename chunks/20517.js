@@ -5,10 +5,10 @@ var i = n(830845),
     l = n(746080);
 n(901123);
 var o = n(146587),
-    d = n(258576),
-    c = n(53776),
-    u = n(564382),
-    _ = n(912510);
+    d = n(817784),
+    u = n(629592),
+    c = n(687718),
+    _ = n(556406);
 let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
     f = s.BVt.CHANNEL(r.pv.guildId()),
     A = s.BVt.CHANNEL(r.pv.guildId(), ":page"),
@@ -35,7 +35,7 @@ let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
         message_requests: () => o.intl.string(o.t.e7GWjQ),
         icymi: () => o.intl.string(o.t["jnXV/V"]),
         library: () => o.intl.string(o.t.cw57ar),
-        family_center: () => o.intl.string(u.default.RZqaJn),
+        family_center: () => o.intl.string(c.default.RZqaJn),
         my_projects: () => o.intl.string(d.default.uk6jhJ),
         notifications: () => o.intl.string(o.t.HcoRu0),
         [l.VV.CONJURE]: () => o.intl.string(d.default.uk6jhJ),
@@ -49,7 +49,7 @@ let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
         [l.VV.CHANNEL_BROWSER]: () => o.intl.string(o.t.et6wav),
         [l.VV.CUSTOMIZE_COMMUNITY]: () => o.intl.string(o.t.h9mGOP),
         [l.VV.GUILD_BOOSTS]: () => o.intl.string(_.default.yv3DJJ),
-        [l.VV.GAME_SERVERS]: () => o.intl.string(c.default.vCzwM7),
+        [l.VV.GAME_SERVERS]: () => o.intl.string(u.default.vCzwM7),
         [l.VV.GUILD_OFFICIAL_MESSAGES]: () => o.intl.string(o.t.xHEzFh),
         [l.VV.GUILD_SPACE]: () => o.intl.string(o.t["04IVMq"]),
     };
@@ -91,8 +91,8 @@ n.d(
             if (null != o) return o;
             let d = (0, a.B)(t, { path: E, exact: !0 });
             if (null == d || (0, l.jq)(d.params.channelId)) return null;
-            let { guildId: c, channelId: u } = d.params;
-            return { kind: "channel", channelId: u, guildId: c === s.ME ? null : c };
+            let { guildId: u, channelId: c } = d.params;
+            return { kind: "channel", channelId: c, guildId: u === s.ME ? null : u };
         },
         nd: function (e) {
             let { page: t } = p(e);

@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(244284),
     o = n(219893),
     d = n(695515),
-    c = n(915405),
-    u = n(564382),
+    u = n(915405),
+    c = n(687718),
     _ = n(146587);
 function E() {
     return d.A.isCurrentUserInRestrictedHours();
@@ -40,7 +40,7 @@ function p() {
                       let a, s, d;
                       ((n = e.rule),
                           (r = e.startAtMs),
-                          (a = _.intl.string(u.default["0JlDg0"])),
+                          (a = _.intl.string(c.default["0JlDg0"])),
                           (s = l.bV[new Date(r).getDay()]),
                           (d = `${(0, o.n1)([s])} ${(0, o.li)(n)}`.trim()),
                           i.h.dispatch({ type: "RESTRICTED_HOURS_WARNING", title: a, subtitle: d }),
@@ -62,14 +62,14 @@ function m() {
     e !== f &&
         ((f = e),
         i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: f }),
-        f ? (0, c.openRestrictedHoursModal)() : (0, c.k)(),
+        f ? (0, u.openRestrictedHoursModal)() : (0, u.k)(),
         p());
 }
 function g() {
     ((f = !1),
         (I = null),
         i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: !1 }),
-        (0, c.k)(),
+        (0, u.k)(),
         null != h && (clearTimeout(h), (h = null)));
 }
 function T() {
@@ -89,7 +89,7 @@ class N extends r.A {
     _initialize() {
         ((f = E()),
             i.h.dispatch({ type: "RESTRICTED_HOURS_STATE_CHANGE", isInRestrictedHours: f }),
-            f && (0, c.openRestrictedHoursModal)(),
+            f && (0, u.openRestrictedHoursModal)(),
             (A = setInterval(m, 6e4)),
             p());
     }
@@ -97,7 +97,7 @@ class N extends r.A {
         (null != A && (clearInterval(A), (A = null)),
             null != h && (clearTimeout(h), (h = null)),
             (I = null),
-            (0, c.k)(),
+            (0, u.k)(),
             (f = !1));
     }
 }

@@ -41,11 +41,11 @@ function R(e) {
     }, [t?.entitlements]);
 }
 var k = n(146587),
-    L = n(912510),
+    L = n(556406),
     D = n(144977);
 n(628049);
 var P = n(568065),
-    O = n(53776),
+    O = n(629592),
     U = n(929729),
     B = n(517826);
 function V(e) {
@@ -700,7 +700,7 @@ function e5(e) {
         children: (0, l.jsx)(I.E, { variant: "body-sm/normal", children: t }),
     });
 }
-function e9(e) {
+function e4(e) {
     let { guildId: t } = e,
         n = (0, r.bG)([c.A], () => c.A.getGuild(t)?.features.has(eu.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0)
             ? { shouldShow: !0, text: k.intl.string(L.default.l9n4QZ) }
@@ -764,7 +764,7 @@ function e9(e) {
           })
         : null;
 }
-var e4 = n(652242);
+var e9 = n(652242);
 function e3(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
@@ -777,7 +777,7 @@ function e3(e) {
         powerup: n,
         badge: i,
         children: [
-            (0, l.jsx)(e4.l, { className: B.Sl, powerup: n, isHovering: a }),
+            (0, l.jsx)(e9.l, { className: B.Sl, powerup: n, isHovering: a }),
             (0, l.jsx)(_.Ft, {
                 title: n.title,
                 textColor: u,
@@ -794,8 +794,8 @@ function e3(e) {
     });
 }
 var e8 = n(862482),
-    e7 = n(721923),
-    e2 = n(975571),
+    e2 = n(721923),
+    e7 = n(975571),
     te = n(380572);
 function tt(e) {
     let { count: t, type: n } = e,
@@ -858,7 +858,7 @@ function tl(e) {
                             className: tn.C2,
                             variant: "body-sm/medium",
                             children: k.intl.format(L.default.fXE30d, {
-                                helpDeskArticle: e2.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
+                                helpDeskArticle: e7.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
                             }),
                         }),
                     ],
@@ -871,7 +871,7 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e7.A, {
+                (0, l.jsx)(e2.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
@@ -971,7 +971,7 @@ function tx(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e7.A, {
+                  (0, l.jsx)(e2.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {
@@ -1516,7 +1516,7 @@ function tL(e) {
                               children: [
                                   R
                                       ? (0, l.jsxs)(l.Fragment, {
-                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e9, { guildId: N })],
+                                            children: [(0, l.jsx)(tl, { guildId: N }), (0, l.jsx)(e4, { guildId: N })],
                                         })
                                       : (0, l.jsx)(tR, { guildId: N }),
                                   (0, l.jsx)(tG, { guildId: N }),

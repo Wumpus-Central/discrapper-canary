@@ -16,7 +16,7 @@ var u = n(456060),
     A = n(495867),
     f = n(762644),
     x = n(768349),
-    I = n(902435),
+    I = n(542443),
     E = n(146587);
 function v(e) {
     let { currentUserId: t, message: n, channel: s, analyticsLocations: o } = e,

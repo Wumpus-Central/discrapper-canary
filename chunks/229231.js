@@ -1,7 +1,7 @@
 var i = n(540185),
     r = n(587895),
     a = n(146587),
-    s = n(636107);
+    s = n(977715);
 let l = [
         i.x.CLIPS_GALLERY,
         i.x.APPLICATION,
@@ -19,7 +19,7 @@ let l = [
         [i.x.CLIPS_GALLERY]: () => a.intl.string(s.default.zY8Ghg),
     },
     d = [i.x.FAVORITE_GAMES],
-    c = [i.x.CURRENT_GAMES, i.x.FAVORITE_GAMES, i.x.CLIPS_GALLERY];
+    u = [i.x.CURRENT_GAMES, i.x.FAVORITE_GAMES, i.x.CLIPS_GALLERY];
 n.d(
     t,
     {},
@@ -27,7 +27,7 @@ n.d(
         Ok: o,
         Zc: l,
         mS: function (e) {
-            return c.includes(e);
+            return u.includes(e);
         },
         y9: function (e) {
             return d.includes(e);

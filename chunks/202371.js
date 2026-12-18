@@ -194,7 +194,7 @@ function Z(e) {
                       return (n) => (0, s.jsx)(e, { ...n, guild: a, source: H.PE1.GUILD_HEADER_INVITE_BUTTON });
                   })
                 : (0, j.mM)(async () => {
-                      let { default: e } = await t.e(962751).then(t.bind(t, 910229));
+                      let { default: e } = await t.e(962751).then(t.bind(t, 132610));
                       return (n) => (0, s.jsx)(e, { ...n });
                   });
         }, [v, a]),

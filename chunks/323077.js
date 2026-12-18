@@ -359,11 +359,11 @@ var L = {
             .then(d.bind(d, 21919))
             .then((l) => l.Consent),
     MANDATORY_CONSENT: () =>
-        Promise.all([d.e(636066), d.e(763832)])
+        Promise.all([d.e(636066), d.e(541451)])
             .then(d.bind(d, 28870))
             .then((l) => l.MandatoryConsent),
     ML_CONSENT: () =>
-        Promise.all([d.e(636066), d.e(763832)])
+        Promise.all([d.e(636066), d.e(541451)])
             .then(d.bind(d, 28870))
             .then((l) => l.MandatoryConsent),
     SIGNATURE: () =>
@@ -375,7 +375,7 @@ var L = {
             .then(d.bind(d, 432420))
             .then((l) => l.IdOcr),
     CPF_OCR: () =>
-        Promise.all([d.e(934377), d.e(567057), d.e(935206)])
+        Promise.all([d.e(934377), d.e(567057), d.e(712825)])
             .then(d.bind(d, 34208))
             .then((l) => l.CpfOcr),
     ANTIFRAUD: () =>
@@ -399,7 +399,7 @@ var L = {
             .then(d.bind(d, 442853))
             .then((l) => l.CustomWatchlist),
     AE_SIGNATURE: () =>
-        Promise.all([d.e(864805), d.e(253234), d.e(228368), d.e(643843), d.e(399791)])
+        Promise.all([d.e(864805), d.e(253234), d.e(228368), d.e(643843), d.e(622172)])
             .then(d.bind(d, 735127))
             .then((l) => l.AeSignature),
     QE_SIGNATURE: () =>

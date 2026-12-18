@@ -5,14 +5,14 @@ var i = n(477900),
     l = n(855986),
     o = n(834730),
     d = n(140735),
-    c = n(939249),
-    u = n(633861),
+    u = n(939249),
+    c = n(633861),
     _ = n(517905),
     E = n(287809),
     f = n(685073),
     A = n(743981),
     h = n(146587),
-    I = n(484134),
+    I = n(356510),
     p = n(830840);
 let m = r.memo(function (e) {
         let { src: t, className: n, size: a = A.Sl.SIZE_16 } = e,
@@ -54,7 +54,7 @@ let m = r.memo(function (e) {
                 guildBadge: r,
                 className: a,
                 textClassName: l,
-                badgeClassName: u,
+                badgeClassName: c,
                 onClick: _,
                 onMouseDown: E,
                 onMouseEnter: g,
@@ -76,7 +76,7 @@ let m = r.memo(function (e) {
                 className: s()(p.Qq, l),
                 children: [
                     null != r && "string" == typeof r
-                        ? (0, i.jsx)(m, { src: (0, f.gC)(t, r, R), size: R, className: u }, (0, f.gC)(t, r, R) ?? t)
+                        ? (0, i.jsx)(m, { src: (0, f.gC)(t, r, R), size: R, className: c }, (0, f.gC)(t, r, R) ?? t)
                         : r,
                     (0, i.jsx)(d.A, {
                         tag: "span",
@@ -87,7 +87,7 @@ let m = r.memo(function (e) {
             }),
             v = s()(p.nz, y && p.os, a);
         return b
-            ? (0, i.jsx)(c.D, {
+            ? (0, i.jsx)(u.D, {
                   tag: "span",
                   innerRef: L,
                   onClick: _,
@@ -111,7 +111,7 @@ let m = r.memo(function (e) {
                 contextGuildId: a,
                 className: o,
                 containerClassName: d,
-                textVariant: c,
+                textVariant: u,
                 textColor: A,
                 badgeSize: h,
                 disableGuildProfile: I = !1,
@@ -133,12 +133,12 @@ let m = r.memo(function (e) {
                       guildTag: b,
                       guildBadge: D,
                       className: s()(p.Zy, o, d),
-                      textVariant: c,
+                      textVariant: u,
                       textColor: A,
                       badgeSize: h,
                       inline: m,
                   })
-                : (0, i.jsx)(u.N.Provider, {
+                : (0, i.jsx)(c.N.Provider, {
                       value: null,
                       children: (0, i.jsx)(_.A, {
                           guildId: v,
@@ -158,7 +158,7 @@ let m = r.memo(function (e) {
                                       guildTag: b,
                                       guildBadge: D,
                                       className: o,
-                                      textVariant: c,
+                                      textVariant: u,
                                       textColor: A,
                                       badgeSize: h,
                                       inline: m,

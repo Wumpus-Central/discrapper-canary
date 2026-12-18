@@ -2067,7 +2067,7 @@ function nm(e, t) {
             return (n) => (0, l.jsx)(t, { guildId: e, ...n });
         }));
 }
-var np = n(522174),
+var np = n(877158),
     ng = n(54939);
 function nx(e) {
     let { channel: t, guildId: n, closePopout: r } = e,

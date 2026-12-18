@@ -29,7 +29,7 @@ let p = function (t) {
 };
 var I = n(652215),
     y = n(146587),
-    F = n(290782),
+    F = n(549462),
     U = n(367699);
 let N = function (t) {
     let { onClose: e, channelId: n } = t,

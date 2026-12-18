@@ -922,17 +922,17 @@ function e5(e) {
             });
 }
 var e4 = n(143129),
-    e6 = n(706712),
-    e8 = n(448388),
+    e8 = n(706712),
+    e6 = n(448388),
     e9 = n(321090),
     e7 = n(189953);
 function te(e) {
     let { locked: t, pinned: n, anchorLeft: i } = e,
-        r = (0, L.bG)([e8.A], () => e8.A.getSocket()),
+        r = (0, L.bG)([e6.A], () => e6.A.getSocket()),
         s = (0, L.bG)([e9.A], () => e9.A.isGPUBoosted());
-    (0, e6.ZX)();
+    (0, e8.ZX)();
     let a = (0, L.bG)([W.A], () => W.A.getWindow(e3.f)),
-        [o, d] = (0, e6.DQ)(r),
+        [o, d] = (0, e8.DQ)(r),
         {
             currentFPS: u,
             averageFrameTime: c,
@@ -942,9 +942,9 @@ function te(e) {
             renderedFrameCount: p,
             bufferFramecountRef: f,
             frameCheckerEffect: x,
-        } = (0, e6.Dj)(!0, o, !0),
-        [A, E, S] = (0, e6.F5)(r),
-        [I, v] = (0, e6.km)(A, x, a),
+        } = (0, e8.Dj)(!0, o, !0),
+        [A, E, S] = (0, e8.F5)(r),
+        [I, v] = (0, e8.km)(A, x, a),
         j = performance.now() - d.current < 5e3,
         C = E(c, f.current);
     (0, F.Ay)(
@@ -1018,7 +1018,7 @@ function te(e) {
                                       (0, l.jsxs)(O.E, {
                                           tag: "span",
                                           variant: "mono-md/bold",
-                                          color: c > 1.1 * e6.L6 ? "text-feedback-warning" : "text-strong",
+                                          color: c > 1.1 * e8.L6 ? "text-feedback-warning" : "text-strong",
                                           children: [c.toFixed(2), "ms"],
                                       }),
                                   ],
@@ -1183,7 +1183,7 @@ var tt = n(417098),
     tN = n(419490),
     tR = n(226640),
     tO = n(753070),
-    tM = n(636107);
+    tM = n(977715);
 function tD(e) {
     let { onClose: t } = e,
         n = (0, tb.E)(),
@@ -1479,7 +1479,7 @@ function t4(e) {
         },
     });
 }
-function t6(e) {
+function t8(e) {
     let { voiceChannel: t, locked: n } = e,
         i = y.useRef(null),
         r = (0, L.bG)([eI.Ay], () => eI.Ay.isVideoEnabled()),
@@ -1544,7 +1544,7 @@ function t6(e) {
         },
     });
 }
-function t8(e) {
+function t6(e) {
     let t,
         { voiceChannel: n, locked: i } = e,
         r = y.useRef(null),
@@ -1968,13 +1968,13 @@ function ns(e) {
                               children: [
                                   (0, l.jsx)(t5, { voiceChannel: s, locked: t }),
                                   (0, l.jsx)(t4, { voiceChannel: s, locked: t }),
-                                  (0, l.jsx)(t6, { voiceChannel: s, locked: t }),
+                                  (0, l.jsx)(t8, { voiceChannel: s, locked: t }),
                               ],
                           }),
                           (0, l.jsxs)("div", {
                               className: nr.qi,
                               children: [
-                                  (0, l.jsx)(t8, { voiceChannel: s, locked: t }),
+                                  (0, l.jsx)(t6, { voiceChannel: s, locked: t }),
                                   (0, l.jsx)(t9, { voiceChannel: s, locked: t }),
                                   r && (0, l.jsx)(ni, { voiceChannel: s, locked: t }),
                               ],
@@ -2081,7 +2081,7 @@ function nV(e) {
 var nL = n(350835),
     nG = n(429913),
     nU = n(34307),
-    nF = n(313855),
+    nF = n(950775),
     nY = n(276119);
 function nH(e) {
     return null != e && (e.isDM() || e.isMultiUserDM());
@@ -2510,8 +2510,8 @@ async function n5(e) {
     }
 }
 var n4 = n(835078),
-    n6 = (((r = {}).DEFAULT = "DEFAULT"), (r.CHANNEL_TYPE = "CHANNEL_TYPE"), r);
-let n8 = y.memo(function (e) {
+    n8 = (((r = {}).DEFAULT = "DEFAULT"), (r.CHANNEL_TYPE = "CHANNEL_TYPE"), r);
+let n6 = y.memo(function (e) {
     let { channelId: t, selectedVoiceChannelId: i, iconVariant: r = "DEFAULT" } = e,
         s = null != i && t === i,
         a = (0, L.bG)([I.A], () => I.A.getSelectedChannelId() === t, [t]),
@@ -2899,11 +2899,11 @@ function id(e) {
                                   ? (0, l.jsxs)(l.Fragment, {
                                         children: [
                                             (0, l.jsx)(
-                                                n8,
+                                                n6,
                                                 {
                                                     channelId: u,
                                                     selectedVoiceChannelId: u,
-                                                    iconVariant: n6.CHANNEL_TYPE,
+                                                    iconVariant: n8.CHANNEL_TYPE,
                                                 },
                                                 `tiv-${u}`,
                                             ),
@@ -2912,7 +2912,7 @@ function id(e) {
                                     })
                                   : null,
                               c.map((e) =>
-                                  (0, l.jsx)(n8, { channelId: e.channelId, selectedVoiceChannelId: u }, e.channelId),
+                                  (0, l.jsx)(n6, { channelId: e.channelId, selectedVoiceChannelId: u }, e.channelId),
                               ),
                           ],
                       }),
@@ -3183,7 +3183,7 @@ var iI = n(502812),
     iT = n(91242),
     i_ = n(481484),
     iw = n(165610),
-    iN = n(258576),
+    iN = n(817784),
     iR = n(408454),
     iO = n(697252);
 function iM(e) {
@@ -3322,8 +3322,8 @@ let i2 = new i3(n1.h, {
 });
 var i5 = n(260498),
     i4 = n(743082),
-    i6 = n(395771),
-    i8 = n(207228),
+    i8 = n(395771),
+    i6 = n(207228),
     i9 = n(760751),
     i7 = n(365010);
 let re = {
@@ -3361,11 +3361,11 @@ function ri(e) {
             gameName: r,
             targetedGames: s,
         } = (0, L.bG)(
-            [iU.Ay, tQ.A, i2, p.A, ik.A, iQ.A, i6.A, iG.A, i9.A],
+            [iU.Ay, tQ.A, i2, p.A, ik.A, iQ.A, i8.A, iG.A, i9.A],
             () => {
                 let e = (0, iL.V)(iU.Ay, tQ.A),
                     n = iQ.A.getDecision(t, "screen_capture"),
-                    i = i6.A.getFailure(t),
+                    i = i8.A.getFailure(t),
                     r = (0, iV.s)(t, p.A, iG.A),
                     l = (function (e) {
                         let {
@@ -3398,8 +3398,8 @@ function ri(e) {
                         return n && "hide" !== a && null != o ? "capture_failed" : null;
                     })({
                         frameState: i2.getState(t),
-                        usesCapture: null != n || null != i || i6.A.hasRequested(t),
-                        captureSupported: (0, i$.yG)("screen_capture") && (0, i8.y8)(),
+                        usesCapture: null != n || null != i || i8.A.hasRequested(t),
+                        captureSupported: (0, i$.yG)("screen_capture") && (0, i6.y8)(),
                         permission: n,
                         targeting: r,
                         game: e,
@@ -3649,7 +3649,7 @@ let rv = y.memo(function (e) {
               : (0, l.jsx)(Q.g, { emptyText: eb.intl.string(eb.t.O1Nbjq), icon: u.BellIcon, absolute: !0 })
           : null;
 });
-var rj = n(290782);
+var rj = n(549462);
 let ry = {
     [eC.uss.VIDEO]: {
         label: () => eb.intl.string(eb.t.UPvOia),

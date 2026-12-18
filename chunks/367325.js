@@ -218,7 +218,7 @@ function q(e) {
 var J = n(710434),
     ee = n(634156),
     et = n(652215),
-    en = n(230972);
+    en = n(741988);
 let er = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2],
     el = er[0],
     ea = er[er.length - 1];
@@ -346,18 +346,18 @@ function ei(e) {
         n !== eN && e0(n);
     }
     l.useEffect(() => () => window.clearTimeout(eD.current), []);
-    let e5 = (0, R.A)(ex);
+    let e8 = (0, R.A)(ex);
     l.useEffect(() => {
         if (e_)
             return (
                 ep(!0),
-                e5(!0),
+                e8(!0),
                 () => {
-                    (ep(!1), e5(!1));
+                    (ep(!1), e8(!1));
                 }
             );
-    }, [e_, ep, e5]);
-    let e8 = l.useCallback(
+    }, [e_, ep, e8]);
+    let e5 = l.useCallback(
         (e) => {
             if (!(e.metaKey || ((0, o.vq)(e.target) && (0, o.Cw)(e.target))))
                 switch (e.key) {
@@ -392,12 +392,12 @@ function ei(e) {
     }, [F]),
         l.useEffect(
             () => (
-                null != U && (U.current = e8),
+                null != U && (U.current = e5),
                 () => {
                     null != U && (U.current = null);
                 }
             ),
-            [e8, U],
+            [e5, U],
         ),
         l.useEffect(
             () => (

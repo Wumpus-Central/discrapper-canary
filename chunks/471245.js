@@ -7,13 +7,13 @@ var r = n(855986),
     l = n(955572),
     o = n(775602),
     d = n(406360),
-    c = n(129230),
-    u = n(964404),
+    u = n(129230),
+    c = n(964404),
     _ = n(873298),
     E = n(253932),
     f = n(146587),
     A = n(652215),
-    h = n(873909);
+    h = n(3853);
 function I() {
     let e,
         t,
@@ -99,7 +99,7 @@ function I() {
             switchIconsEnabled: o.Ay.isSwitchIconsEnabled,
         })),
         S = (0, r.bG)([o.Ay], () => o.Ay.displayNameStylesEnabled),
-        N = (0, r.bG)([u.Ay], () => u.Ay.hdrDynamicRange),
+        N = (0, r.bG)([c.Ay], () => c.Ay.hdrDynamicRange),
         C = (0, d.i)("useAccessibilityItems"),
         O = [
             { name: f.intl.string(f.t.D5Fma9), value: "no-limit" },
@@ -210,7 +210,7 @@ function I() {
                         label: f.intl.string(h.default["2gFUEw"]),
                         checked: S,
                         action: function () {
-                            (c.default.track(A.HAw.DISPLAY_NAME_STYLES_ACCESSIBILITY_TOGGLE, { enabled: !S }),
+                            (u.default.track(A.HAw.DISPLAY_NAME_STYLES_ACCESSIBILITY_TOGGLE, { enabled: !S }),
                                 (0, l.Dm)(!S));
                         },
                     }),

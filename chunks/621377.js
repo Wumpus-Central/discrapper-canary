@@ -660,13 +660,13 @@ function eQ(e) {
                                                         n.e(544571),
                                                         n.e(959880),
                                                         n.e(77333),
-                                                        n.e(633983),
+                                                        n.e(29159),
                                                         n.e(910471),
                                                         n.e(147662),
                                                         n.e(813451),
                                                         n.e(430858),
                                                         n.e(364827),
-                                                        n.e(540126),
+                                                        n.e(418646),
                                                         n.e(942374),
                                                         n.e(827789),
                                                         n.e(960235),
@@ -701,7 +701,7 @@ function eQ(e) {
                                                         n.e(305834),
                                                         n.e(745959),
                                                         n.e(858529),
-                                                        n.e(222887),
+                                                        n.e(190335),
                                                         n.e(481987),
                                                         n.e(595653),
                                                         n.e(958038),
@@ -778,11 +778,11 @@ function eQ(e) {
                                                         n.e(439480),
                                                         n.e(94575),
                                                         n.e(521574),
-                                                        n.e(951635),
+                                                        n.e(174016),
                                                         n.e(209729),
                                                         n.e(945699),
                                                         n.e(416519),
-                                                        n.e(374990),
+                                                        n.e(152609),
                                                         n.e(474907),
                                                         n.e(374758),
                                                         n.e(24922),
@@ -972,8 +972,8 @@ var e2 = n(34188),
     e8 = n(700623),
     e4 = n(177953),
     e7 = n(825484),
-    e3 = n(683071),
-    e9 = n(900797),
+    e9 = n(683071),
+    e3 = n(900797),
     e6 = n(847374),
     e5 = n(10716),
     te = n(164636),
@@ -1355,7 +1355,7 @@ function tT(e) {
             : s && !i && (0, I.Z$)(n)
               ? (0, r.jsx)("div", {
                     className: tI.ai,
-                    children: (0, r.jsx)(e3.w, {
+                    children: (0, r.jsx)(e9.w, {
                         type: "warning",
                         message: et.intl.format(et.t["s/3hjE"], {}),
                         role: "none",
@@ -1421,7 +1421,7 @@ function tL(e) {
                               children: h ? et.intl.string(et.t.u4YJ8g) : et.intl.string(et.t["N/tajD"]),
                           }),
                           h
-                              ? (0, r.jsx)(e9.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
+                              ? (0, r.jsx)(e3.ChevronSmallUpIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND })
                               : (0, r.jsx)(e6.ChevronSmallDownIcon, { size: "sm", color: e_.A.colors.TEXT_BRAND }),
                       ],
                   })
@@ -1531,7 +1531,7 @@ var tY = n(175070),
     t8 = n(661191),
     t4 = n(630248),
     t7 = n(355097);
-function t3(e, t) {
+function t9(e, t) {
     o.useEffect(() => {
         t2.bW.loadIfUncached(t7.oD.FRECENCY_AND_FAVORITES_SETTINGS);
     }, []);
@@ -1577,7 +1577,7 @@ function t3(e, t) {
         return [...r, ...o];
     }, [s, l, n, t]);
 }
-var t9 = n(785728),
+var t3 = n(785728),
     t6 = n(712440),
     t5 = n(733110),
     ne = n(73153);
@@ -2219,8 +2219,8 @@ var n2 = n(984516),
     n8 = n(935573),
     n4 = n(651753),
     n7 = n(485845),
-    n3 = n(994369),
-    n9 = n(240591),
+    n9 = n(994369),
+    n3 = n(240591),
     n6 = n(46477);
 function n5(e, t) {
     var n, l;
@@ -2478,7 +2478,7 @@ function lf(e) {
                             includeNonEmbeddedApps: a,
                         } = e,
                         r = "channel" === t.type ? t.channel : void 0,
-                        c = (0, n9.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
+                        c = (0, n3.MW)(r, [M.kc.CHAT]).hasBaseAccessPermissions,
                         d = (0, g.SD)(t, c, i),
                         u = (0, g.A4)(c, i),
                         m = o.useCallback(
@@ -2523,7 +2523,7 @@ function lf(e) {
                     return n5(c, {
                         limit: l,
                         filterPredicates: [
-                            ((m = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
+                            ((m = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [M.kc.CHAT])),
                             (p = {}),
                             (e) => {
                                 let { context: n, userId: l, roleIds: i, isImpersonating: s } = m;
@@ -2660,7 +2660,7 @@ function lf(e) {
                     return n5(u, {
                         limit: i,
                         filterPredicates: [
-                            ((d = (0, n9.Bh)("channel" === t.type ? t.channel : void 0, [
+                            ((d = (0, n3.Bh)("channel" === t.type ? t.channel : void 0, [
                                 M.kc.CHAT,
                                 M.kc.PRIMARY_ENTRY_POINT,
                             ])),
@@ -2742,7 +2742,7 @@ function lf(e) {
                             excludeAppsWithCustomInstallUrl: !0,
                             excludeNonEmbeddedApps: a,
                             excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                            source: n3.V.APP_LAUNCHER,
+                            source: n9.V.APP_LAUNCHER,
                         }),
                         totalPages:
                             n4.A.getSearchResults({
@@ -2754,7 +2754,7 @@ function lf(e) {
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n3.V.APP_LAUNCHER,
+                                source: n9.V.APP_LAUNCHER,
                             })?.totalPages ?? 0,
                     }),
                     [n, r, c, a],
@@ -2773,7 +2773,7 @@ function lf(e) {
                                     excludeAppsWithCustomInstallUrl: !0,
                                     excludeNonEmbeddedApps: a,
                                     excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                    source: n3.V.APP_LAUNCHER,
+                                    source: n9.V.APP_LAUNCHER,
                                 })?.results ?? [],
                         ),
                     [m, r, n, c, a],
@@ -2801,7 +2801,7 @@ function lf(e) {
                                 excludeAppsWithCustomInstallUrl: !0,
                                 excludeNonEmbeddedApps: a,
                                 excludeEmbeddedAppsWithoutPrimaryEntryPointAppCommand: !0,
-                                source: n3.V.APP_LAUNCHER,
+                                source: n9.V.APP_LAUNCHER,
                             },
                         });
                     },
@@ -3216,11 +3216,11 @@ function lL(e) {
                             let e = [];
                             return (c && e.push(ni.gq), e);
                         }, [c]),
-                        u = t3(r, a),
+                        u = t9(r, a),
                         m = (0, A.bG)([eB.default], () => eB.default.getCurrentUser()?.nsfwAllowed);
                     return o.useMemo(() => {
                         function e(e) {
-                            return !(!1 === m && (0, t9.A)(e.id));
+                            return !(!1 === m && (0, t3.A)(e.id));
                         }
                         return l
                             ? u
@@ -3395,7 +3395,7 @@ function lO(e) {
                         }, new Set()),
                     [s],
                 ),
-                c = t3(
+                c = t9(
                     o.useMemo(
                         () =>
                             Object.values(l.result?.sections ?? {})
@@ -3417,7 +3417,7 @@ function lO(e) {
                                     return t;
                                 }),
                             )
-                            .filter((e) => !(!1 === i && (0, t9.A)(e.id)))
+                            .filter((e) => !(!1 === i && (0, t3.A)(e.id)))
                             .map((e) => ({ application: e })),
                     [i, c],
                 ),

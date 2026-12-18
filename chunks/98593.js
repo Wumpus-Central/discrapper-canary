@@ -152,7 +152,7 @@ var ec = n(458350),
     eS = n(325137),
     e_ = n(964349),
     ef = n(49999),
-    eO = n(258576),
+    eO = n(817784),
     eL = n(693948),
     ev = n(915089),
     eM = n(375499),
@@ -172,7 +172,7 @@ var eD = n(778747),
     eR = n(219444);
 n(938796);
 var eP = n(279116),
-    ek = n(685415),
+    ek = n(33295),
     ew =
         (((i = {}).ALL_CONTENT = "all_content"),
         (i.SUMMARIES = "summaries"),
@@ -205,7 +205,7 @@ function e7(e) {
         n = (e & eP.D.SWP_CHANNEL_MESSAGES_EXCLUDED) == 0;
     return t && n ? ew.ALL_CONTENT : t ? ew.SUMMARIES : n ? ew.MESSAGES : ew.NONE;
 }
-function e5() {
+function e8() {
     return (0, l.jsx)(eX.D, {
         label: ee.intl.string(ek.default.uneDIi),
         icon: eY.GlobeEarthIcon,
@@ -219,7 +219,7 @@ function e5() {
         }),
     });
 }
-function e8(e) {
+function e5(e) {
     let { value: t, options: n, readOnly: i, onChange: s } = e,
         r = a.useMemo(() => n.map((e) => ({ id: e, value: e, label: ee.intl.string(eW[e]) })), [n]);
     return (0, l.jsx)(R.l, {
@@ -264,9 +264,9 @@ function e3(e) {
         case "hidden":
             return null;
         case "private":
-            return (0, l.jsx)(e5, {});
+            return (0, l.jsx)(e8, {});
         case "select":
-            return (0, l.jsx)(e8, {
+            return (0, l.jsx)(e5, {
                 value: u.value,
                 options: u.options,
                 readOnly: u.readOnly,
@@ -293,8 +293,8 @@ function e9(e) {
     return eK.lo.has(i) ? (0, l.jsx)(e3, { ...s, isPrivate: a || r }) : null;
 }
 var e4 = n(976860),
-    e6 = n(233993),
-    e2 = n(284738),
+    e2 = n(233993),
+    e6 = n(284738),
     te = n(841811),
     tt = n(95701),
     tn = n(696451),
@@ -336,7 +336,7 @@ var tg = n(746080),
     tp = n(290261),
     tA = n(307731),
     tm = n(818348),
-    tE = n(657371),
+    tE = n(593635),
     tC = n(236048);
 let tI = "GAME_INVITES_CHANNEL_OPTION";
 function tb(e) {
@@ -375,7 +375,7 @@ function tS(e) {
         b = a.useRef(null),
         N = (0, g.bG)([eJ.A], () => eJ.A.getGuild(u)),
         S = s === e0.rbe.GUILD_STAGE_VOICE,
-        { roles: _, members: f, getRichTag: O } = (0, eA.K)(N, null, S ? e6.QY : (0, tt.TA)(s), m, S),
+        { roles: _, members: f, getRichTag: O } = (0, eA.K)(N, null, S ? e2.QY : (0, tt.TA)(s), m, S),
         L = ep.A.useSections({ roles: _, members: f });
     return (a.useEffect(() => {
         p(C);
@@ -1159,7 +1159,7 @@ function tO(e) {
         ),
         p = new Set(u.memberRoles),
         { canManageRoles: A, canManageChannels: m } = u,
-        E = (0, e2.R)(s) && A && m,
+        E = (0, e6.R)(s) && A && m,
         C = (0, eR.V)(u?.guild),
         I = ey.useConfig({ guildId: s, location: "CreateChannel" }).enabled,
         b = eu.useConfig({ guildId: s, location: "CreateChannel web" }).enabled,

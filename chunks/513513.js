@@ -29,7 +29,7 @@ var l = n(477900),
     T = n(502493),
     y = n(758836),
     R = n(652215),
-    k = n(419619),
+    k = n(672891),
     M = n(146587),
     P = n(848913);
 let G = "collectibles-search-suggestions",
@@ -291,7 +291,7 @@ var z = n(278416),
     en = n(44724),
     el = n(486020),
     es = n(22007),
-    ea = n(53776);
+    ea = n(629592);
 let ei = [
     { tab: y.G2.OFFER_ELIGIBLE, labelKey: M.t.hY8Ft1 },
     { tab: y.G2.AVATAR_DECORATIONS, labelKey: M.t.dRZYNE },

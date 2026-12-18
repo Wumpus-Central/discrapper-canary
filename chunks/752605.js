@@ -6,8 +6,8 @@ var l = n(582128),
     u = n(959508),
     o = n(505807),
     s = n(29790),
-    c = n(722701),
-    d = n(984782),
+    d = n(722701),
+    c = n(984782),
     p = n(381991),
     f = n(134431),
     v = n(962998),
@@ -20,7 +20,7 @@ var y = n(477900),
     A = n(192308);
 let C = "conjure-publish";
 function _(e, t) {
-    return !0 === t.busy || (0, g.t8)(e) || c.A.isProjectPublishing(e);
+    return !0 === t.busy || (0, g.t8)(e) || d.A.isProjectPublishing(e);
 }
 function P(e, t, P) {
     let w = l.useContext(g.bI),
@@ -40,11 +40,11 @@ function P(e, t, P) {
                                   if ((0, m.EC)(t)) return ((0, m.GC)(), "shown");
                                   if (h(t)) return "cancelled";
                                   let n = r.Ay.getProject(t),
-                                      l = c.A.getPublishStatus(t);
+                                      l = d.A.getPublishStatus(t);
                                   if (
                                       null == n ||
                                       !(0, f.SB)(l) ||
-                                      (0, d.Qg)(n.install_scope, l, (0, a.AS)(n, n.guild_id ?? null))
+                                      (0, c.Qg)(n.install_scope, l, (0, a.AS)(n, n.guild_id ?? null))
                                   )
                                       return "not_listed";
                                   l?.publishState === "live_outdated" &&
@@ -66,14 +66,14 @@ function P(e, t, P) {
                             (function (e, t) {
                                 let n = r.Ay.getProject(e);
                                 if (null == n || _(e, t)) return !1;
-                                let l = c.A.getPublishStatus(e),
+                                let l = d.A.getPublishStatus(e),
                                     p = (0, a.P8)(
                                         n,
                                         null == n.guild_id ? null : i.A.getGuild(n.guild_id),
                                         r.Ay.getIntegrationStatus(e),
                                     );
                                 return (
-                                    null != (0, d.a1)(n, l, p) ||
+                                    null != (0, c.a1)(n, l, p) ||
                                     (l?.safetyHold !== !0 &&
                                         ((0, s.oH)(l?.views) ||
                                             (0, o.T)(l?.views, u.A.getPending(e), {
@@ -100,7 +100,7 @@ function P(e, t, P) {
                                         n.e(490960),
                                         n.e(991335),
                                         n.e(801342),
-                                        n.e(749354),
+                                        n.e(526973),
                                         n.e(425420),
                                         n.e(658603),
                                     ]).then(n.bind(n, 815526));

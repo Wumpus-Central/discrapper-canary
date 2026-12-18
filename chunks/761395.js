@@ -7,10 +7,10 @@ let l =
         "https://cdn.discordapp.com/assets/content/b68abdf7f0b79c135850ee225775b37bc5c0dacfb9b590bc3f1ea58db9cc936d.png",
     o = `${l} 1x, https://cdn.discordapp.com/assets/content/5809f70341bbef0e0ecb3f843e543908271bdf63dfb95ef89e61d9db1c84d1e9.png 2x, https://cdn.discordapp.com/assets/content/3a44b1a9c01ae23b5f8363cd164a8ca92a10d5170d80e89f2727b2a52a8a246e.png 3x`;
 function d(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: a, role: d, width: c, height: u, className: _, style: E } = e,
+    let { alt: t, ariaLabel: n, ariaHidden: a, role: d, width: u, height: c, className: _, style: E } = e,
         f = r.useMemo(
-            () => (0, s.H)({ width: c, height: u, intrinsicWidth: 24, intrinsicHeight: 24, style: E }),
-            [c, u, E],
+            () => (0, s.H)({ width: u, height: c, intrinsicWidth: 24, intrinsicHeight: 24, style: E }),
+            [u, c, E],
         );
     return (0, i.jsx)("img", {
         style: f,
@@ -23,8 +23,8 @@ function d(e) {
         role: d ?? "img",
     });
 }
-var c = n(125858),
-    u = n(855986),
+var u = n(125858),
+    c = n(855986),
     _ = n(534514),
     E = n(834730),
     f = n(43990),
@@ -43,7 +43,7 @@ var c = n(125858),
     y = n(251812),
     L = n(927813),
     b = n(518782),
-    D = n(925440),
+    D = n(760360),
     v = n(146587),
     P = n(32090),
     M = n(652215),
@@ -52,7 +52,7 @@ var c = n(125858),
     G = n(318626);
 function x(e) {
     let { variant: t, isStreak: n, placement: r } = e,
-        s = "leader" === t ? a.t : n ? d : c.b,
+        s = "leader" === t ? a.t : n ? d : u.b,
         l = "badge" === r ? 16 : 48;
     return (0, i.jsx)(s, { width: l, height: l, alt: "", ariaHidden: !0 });
 }
@@ -66,11 +66,11 @@ function k(e) {
             variant: l,
             isStreak: o,
             statName: d,
-            title: c,
+            title: u,
             detailText: A,
         } = e,
-        h = (0, u.bG)([T.Ay], () => T.Ay.getChannelId(t)),
-        p = (0, u.bG)([S.default], () => S.default.getUser(n)),
+        h = (0, c.bG)([T.Ay], () => T.Ay.getChannelId(t)),
+        p = (0, c.bG)([S.default], () => S.default.getUser(n)),
         g = C.Ay.useName(t, h, p),
         R = "winner" === l ? "Leaderboard Winner Badge Popout" : "Leaderboard Leader Badge Popout";
     (0, I.Ay)(() => {
@@ -94,7 +94,7 @@ function k(e) {
                     (0, i.jsxs)("div", {
                         className: w.C,
                         children: [
-                            (0, i.jsx)(_.D, { variant: "heading-sm/semibold", children: c }),
+                            (0, i.jsx)(_.D, { variant: "heading-sm/semibold", children: u }),
                             null != A
                                 ? (0, i.jsx)(E.E, { variant: "body-sm/normal", color: "text-muted", children: A })
                                 : null,
@@ -121,10 +121,10 @@ function k(e) {
 }
 function F(e) {
     let { guildId: t, userId: n, winnerData: a, leaderData: s } = e,
-        l = (0, u.bG)([g.A], () => g.A.getGuild(t), [t]),
+        l = (0, c.bG)([g.A], () => g.A.getGuild(t), [t]),
         o = (0, R.mN)(l),
         d = null != l && (0, R.W8)(l, o),
-        c = r.useRef(null),
+        u = r.useRef(null),
         { isHovered: _, setIsHovered: E, onMouseEnter: f, onMouseLeave: I, cancelTimers: m } = (0, p.A)(200, 100),
         T = r.useCallback(() => {
             (m(), E(!1));
@@ -183,7 +183,7 @@ function F(e) {
     let { variant: C, isStreak: O, title: P, detailText: M } = N,
         U = null != M ? `${P}. ${M}` : P;
     return (0, i.jsx)(A.Y, {
-        targetElementRef: c,
+        targetElementRef: u,
         animation: A.Y.Animation.TRANSLATE,
         align: "center",
         autoInvert: !0,
@@ -198,7 +198,7 @@ function F(e) {
         children: () =>
             (0, i.jsx)(h.D, {
                 tag: "span",
-                innerRef: c,
+                innerRef: u,
                 className: G.UT,
                 "aria-label": U,
                 "aria-haspopup": "dialog",

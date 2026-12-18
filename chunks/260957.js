@@ -162,7 +162,7 @@ let eA = (0, S.zD)(f.WebUserSettings.ENABLE_CUSTOM_CURSOR, {
     usePredicate: () => (0, em.t)("EnableCustomCursorSetting"),
 });
 var eE = n(143133),
-    eh = n(290782);
+    eh = n(549462);
 let eS = (0, S.zD)(f.WebUserSettings.ENABLE_SWITCH_ICONS, {
     useTitle: () => V.intl.string((0, eE.dU)(V.t["S3z+pV"], eh.default.MW38El)),
     useSubtitle: () => V.intl.string(V.t["3QuI9+"]),
@@ -288,7 +288,7 @@ let eO = (0, eC.D)(() => ({ syncEnabled: null, updateTimeout: null })),
     });
 var eR = n(397438),
     eL = n(355097),
-    eU = n(196644);
+    eU = n(685068);
 function eG(e) {
     return (0, I.bG)([eR.A], () =>
         (function (e) {
@@ -371,7 +371,7 @@ let eH = (0, S.sN)(f.WebUserSettings.TOAST_DURATION, {
     });
 var eK = n(688810),
     eq = n(259065),
-    eX = n(873909);
+    eX = n(3853);
 let eZ = (0, S.zD)(f.WebUserSettings.DISPLAY_NAME_STYLES, {
     useTitle: () => V.intl.string((0, eE.dU)(eX.default["2gFUEw"], eh.default.Y62YxC)),
     useSubtitle: () => {
@@ -610,7 +610,7 @@ var tl = n(650809),
     tc = n(269880),
     td = n(20619),
     tg = n(348279),
-    tm = n(347528),
+    tm = n(452512),
     tA = n(55619),
     tE = n(351906),
     th = n(129230),
@@ -815,7 +815,7 @@ var tq = n(526162),
     t$ = n(161368),
     t0 = n(236814),
     t1 = n(211824),
-    t2 = n(464066);
+    t2 = n(296042);
 let t3 = (0, S.E2)(f.WebUserSettings.APPEARANCE_HEXAGON_CAMPAIGN_APP_ICON, {
     useSearchTerms: () => [V.intl.string(V.t.gnwxvT), V.intl.string(t2.default.EWenaG)],
     Component: function () {
@@ -900,7 +900,7 @@ let ni = (0, S.zZ)(f.WebUserSettings.APPEARANCE_IN_APP_ICON_CATEGORY, {
 var nr = n(143129),
     na = n(794412),
     no = n(749884),
-    nu = n(714572);
+    nu = n(646580);
 let nc = ej.A.getArticleURL(_.MVz.FAVORITES_GUILD),
     nd = (0, S.E2)(f.WebUserSettings.CHAT_FAVORITES_TOGGLE, {
         useSearchTerms: () => [V.intl.string(nu.default.OT1NK5)],
@@ -1323,7 +1323,7 @@ var iR = n(503698),
     i4 = n(577383),
     i6 = n(121681),
     i8 = n(307731),
-    i7 = n(887017),
+    i7 = n(552609),
     i9 = n(887205);
 let se = [
     iU.EmojiAngryFaceWithHornsIcon,
@@ -1935,7 +1935,7 @@ let sL = (0, ic.mj)({
     variations: { 1: { enabled: !0, requiresNitro: !1 }, 2: { enabled: !0, requiresNitro: !0 } },
 });
 var sU = n(8620),
-    sG = n(473840);
+    sG = n(866856);
 let sM = "PhoenixClientSetting",
     sw = new sj.A("PhoenixClientSetting");
 function sV() {
@@ -2872,8 +2872,8 @@ async function rf() {
 }
 let rp = Object.fromEntries(re.Jc.map((e) => [e.labId, e.content])),
     rb = "https://support.discord.com";
-var rx = n(253626),
-    rT = n(593679),
+var rx = n(506482),
+    rT = n(183671),
     rI = n(292310);
 let r_ = new sj.A("DiscordLabsSettings");
 function ry(e) {
@@ -5011,7 +5011,7 @@ var oH = n(343446),
     oY = n(360729),
     oK = n(303227),
     oq = n(558076),
-    oX = n(467160);
+    oX = n(403616);
 let oZ = (0, S.zD)(f.WebUserSettings.GUILD_ROOMS_REMEMBER_LAST_VIEW_SETTING, {
         useTitle: () => V.intl.string(oX.default.qYzpsI),
         useSubtitle: () => V.intl.string(oX.default["+vMoL1"]),
@@ -5594,7 +5594,7 @@ let uv = (0, S.E2)(f.WebUserSettings.VOICE_PUSH_TO_TALK_KEYBIND_SETTING, {
     });
 var uO = n(833473),
     uD = n(844981),
-    uP = n(160100);
+    uP = n(204332);
 function uR() {
     return (0, uD.Ay)("VoiceSettings");
 }
@@ -6143,7 +6143,7 @@ let cg = [
 var cT = n(401843),
     cI = n(310685),
     c_ = n(929921),
-    cy = n(461571);
+    cy = n(572987);
 let cN = (0, S.zD)(f.WebUserSettings.STREAMING_STREAM_DRAWING, {
         useTitle: () => V.intl.string((0, eE.dU)(cy.default.rvEHMm, eh.default.coXxDN)),
         useSubtitle: () => V.intl.string(cy.default.JwDlGy),
@@ -6424,7 +6424,7 @@ function cJ(e) {
 }
 var c$ = n(218564),
     c0 = n(425565),
-    c1 = n(993),
+    c1 = n(585209),
     c2 = n(936564),
     c3 = n(669815),
     c5 = n(615405),
@@ -6778,7 +6778,7 @@ class dv extends T.PureComponent {
 let dj = I.Ay.connectStores([c5.A], () => ({ updateError: c5.A.editSourceError, removeError: c5.A.removeSourceError }))(
     dv,
 );
-var dO = n(227906),
+var dO = n(577370),
     dD = n(849405),
     dP = n(329693);
 function dR() {
@@ -8519,7 +8519,7 @@ var mm = n(982240),
     mA = n(284518),
     mE = n(620301),
     mh = n(914410),
-    mS = n(705440),
+    mS = n(369432),
     mf = n(573343);
 function mp(e) {
     let { tier: t, iconUrl: n, active: i = !1 } = e;
@@ -9274,8 +9274,8 @@ var An = n(428152),
     Ar = n(949192),
     Aa = n(803306),
     Ao = n(927813),
-    Au = n(60498),
-    Ac = n(67640);
+    Au = n(998058),
+    Ac = n(813408);
 function Ad(e) {
     let t = V.intl.string(V.t.lG6a5x),
         n = (0, An.Tr)(e.planId);
@@ -10424,7 +10424,7 @@ var Ec = n(194509),
     Eg = n(156601),
     Em = n(926239),
     EA = n(88001),
-    EE = n(707328),
+    EE = n(63240),
     Eh = n(487518),
     ES = n(956537),
     Ef = n(185062);
@@ -11605,7 +11605,7 @@ function hu() {
     });
 }
 var hc = n(182859),
-    hd = n(912510),
+    hd = n(556406),
     hg = n(416763);
 function hm() {
     let e = ej.A.getArticleURL(_.MVz.GUILD_SUBSCRIPTIONS);
@@ -11903,7 +11903,7 @@ var hG = n(196736),
     hF = n(269249),
     hW = n(758836),
     hB = n(49999),
-    hz = n(53776),
+    hz = n(629592),
     hH = n(439050);
 let hY = new sj.A("GameServerSubscriptionsSection");
 function hK(e) {
@@ -13615,7 +13615,7 @@ var fc = n(576100),
     fd = n(818946),
     fg = n(832946),
     fm = n(947418),
-    fA = n(888684),
+    fA = n(828868),
     fE = n(907970);
 let fh =
     "https://cdn.discordapp.com/assets/content/bc78760e7f580a14be5bcb5aad301fc92e5b09d89999bc50ae3b27495893dd73.svg";
@@ -17631,7 +17631,7 @@ let b0 = (0, S.AK)(f.WebUserSettings.ACTIVITY_PRIVACY_TO_REGISTERED_GAMES_NAVIGA
     b1 = (0, S.gN)(f.WebUserSettings.ACTIVITY_SHARING_RELATED_SETTINGS, { buildLayout: () => [b0] });
 var b2 = n(533440),
     b3 = n(406535),
-    b5 = n(478566);
+    b5 = n(845198);
 let b4 = (0, S.zD)(f.WebUserSettings.ACTIVITY_PRIVACY_NOTIFY_FRIENDS_ONLINE_SETTING, {
         useTitle: () => V.intl.string(b5.default.A0FVCV),
         useSubtitle: () => V.intl.string(b5.default.vHX6RG),
@@ -18228,8 +18228,8 @@ var xk = n(169869),
     xZ = n(631368),
     xQ = n(212739),
     xJ = n(417869),
-    x$ = n(246317),
-    x0 = n(336506),
+    x$ = n(162165),
+    x0 = n(67138),
     x1 = n(660594);
 function x2() {
     let e,
@@ -18446,7 +18446,7 @@ function Ti() {
 }
 var Ts = n(783419),
     Tl = n(534952),
-    Tr = n(810505),
+    Tr = n(921214),
     Ta = n(247259);
 function To(e) {
     let t,
@@ -20170,7 +20170,7 @@ var II = n(667419),
     IN = n(934058),
     IC = n(630398),
     Iv = n(233470),
-    Ij = n(313855);
+    Ij = n(950775);
 let IO = [],
     ID = {
         [_.uss.VOICE_V3]: f.WebUserSettings.OVERLAY_WIDGETS_VOICE,
@@ -20762,7 +20762,7 @@ var _n = n(176781),
     _l = n(572164),
     _r = n(415132),
     _a = n(696016),
-    _o = n(636107);
+    _o = n(977715);
 let _u = (0, S.sN)(f.WebUserSettings.CLIPS_BITRATE, {
     useTitle: () => V.intl.string((0, _i.H)() ? _o.default.i2xEfm : V.t["8bZyov"]),
     useSubtitle: () => V.intl.string((0, _i.H)() ? _o.default.sY70pa : V.t["h8DSx/"]),
@@ -23244,7 +23244,7 @@ var Cy = n(484051);
 function CN() {
     return (0, Cy.a)(CI.LI);
 }
-var CC = n(581694);
+var CC = n(201894);
 function Cv() {
     let e = CN(),
         t = (0, Ch.KX)();
@@ -23303,7 +23303,7 @@ function CW(e, t) {
             return e === (l ? "edit" : "info");
     }
 }
-var CB = n(46742);
+var CB = n(437854);
 function Cz() {
     let e = Cx();
     return (0, x.jsxs)(n5.E, {
@@ -24337,7 +24337,7 @@ var jm = n(738188),
     jh = n(822585),
     jS = n(840387),
     jf = n(555291),
-    jp = n(564382);
+    jp = n(687718);
 let jb = (0, S.E2)(f.WebUserSettings.FAMILY_CENTER_SETTING, {
         Component: jf.p,
         useSearchTerms: () => [
@@ -24467,7 +24467,7 @@ var jL = n(254138),
     jG = n(677166),
     jM = n(410310),
     jw = n(405018),
-    jV = n(685415);
+    jV = n(33295);
 let jk = "user_settings_data_usage",
     jF = [
         (0, S.zD)("pinot_member_setting", {
@@ -24822,7 +24822,7 @@ function OE() {
         if ((n && !i ? (e = "unconfirmed") : s && (e = "teen"), null != e) && (0, Cy.x)(CI.LI)) return e;
     }
 }
-var Oh = n(27379);
+var Oh = n(979947);
 let OS = (0, S.zD)(f.WebUserSettings.NOTIFY_FRIENDS_ON_PROFILE_UPDATE_SETTING, {
     useTitle: () => V.intl.string(Oh.default.F3llsQ),
     useSubtitle: () => V.intl.string(Oh.default["6goWcz"]),
@@ -24969,7 +24969,7 @@ let Op = (0, S.AK)(f.WebUserSettings.PROFILE_PRIVACY_TO_ACTIVITY_PRIVACY_NAVIGAT
         buildLayout: () => [Ox, OS, Ob],
     });
 var OI = n(952270),
-    O_ = n(613783);
+    O_ = n(486639);
 let Oy = { [e1.tR.REAL_MONEY_GAMING]: O_.default.pmIitA },
     ON = Object.keys(Oy).map(Number),
     OC = (0, S.E2)(f.WebUserSettings.MANAGE_SPONSORED_CONTENT_TOPICS_SETTING, {

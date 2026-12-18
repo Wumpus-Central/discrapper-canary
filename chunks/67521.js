@@ -20,7 +20,7 @@ _.d(
                             (a.h.dispatch({ type: "SAFETY_HUB_AUTOMATED_UNDERAGE_APPEAL_MODAL_OPEN" }),
                             await (0, s.L)(T.q1.AUTOMATED_UNDERAGE_APPEALS))
                         ) {
-                            let { default: e } = await Promise.all([_.e(787813), _.e(409609)]).then(_.bind(_, 475376));
+                            let { default: e } = await Promise.all([_.e(831085), _.e(409609)]).then(_.bind(_, 475376));
                             return (A) => (0, E.jsx)(e, { ...A });
                         }
                         let { default: e } = await Promise.all([

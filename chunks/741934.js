@@ -11,7 +11,7 @@ var n = i(477900),
     m = i(590251),
     p = i(219222),
     h = i(146587),
-    v = i(636107),
+    v = i(977715),
     g = i(869006);
 function f(e) {
     let { widgetClipId: t, size: i } = e,

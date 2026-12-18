@@ -9,12 +9,12 @@ n.d(
     {},
     {
         A: function (e) {
-            let { channelId: t, viewingChannelId: d, userId: c } = e,
-                u = (0, s.I)();
+            let { channelId: t, viewingChannelId: d, userId: u } = e,
+                c = (0, s.I)();
             return r.useCallback(
                 (e) => {
-                    if (null == c) return;
-                    let r = o.default.getUser(c),
+                    if (null == u) return;
+                    let r = o.default.getUser(u),
                         s = l.A.getChannel(t);
                     if (null == r || null == s)
                         return void (0, a.L3)(e, async () => {
@@ -24,7 +24,7 @@ n.d(
                                 n.e(482861),
                                 n.e(660829),
                             ]).then(n.bind(n, 446828));
-                            return (t) => (0, i.jsx)(e, { ...t, userId: c });
+                            return (t) => (0, i.jsx)(e, { ...t, userId: u });
                         });
                     let _ = s.getGuildId();
                     null != _
@@ -112,7 +112,7 @@ n.d(
                               ]).then(n.bind(n, 107632));
                               return (t) =>
                                   (0, i.jsx)(e, {
-                                      composerChannelId: u,
+                                      composerChannelId: c,
                                       ...t,
                                       viewingChannelId: d,
                                       user: r,
@@ -150,7 +150,7 @@ n.d(
                                   n.e(189673),
                                   n.e(88342),
                                   n.e(936320),
-                                  n.e(363709),
+                                  n.e(489749),
                                   n.e(311802),
                                   n.e(538887),
                                   n.e(698965),
@@ -201,7 +201,7 @@ n.d(
                                   n.e(275289),
                                   n.e(885533),
                                   n.e(836150),
-                                  n.e(602737),
+                                  n.e(672761),
                                   n.e(699011),
                                   n.e(717479),
                                   n.e(774021),
@@ -220,7 +220,7 @@ n.d(
                               return (t) => (0, i.jsx)(e, { ...t, user: r, channel: s, targetIsUser: !0 });
                           });
                 },
-                [t, d, c, u],
+                [t, d, u, c],
             );
         },
     },

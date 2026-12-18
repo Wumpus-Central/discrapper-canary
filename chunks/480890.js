@@ -1,51 +1,5 @@
-var i = n(46653),
-    r = n(734057),
-    a = n(495867),
-    s = n(129230),
-    l = n(806931),
-    o = n(652215);
-function d(e) {
-    let {
-            menuItemProps: { type: t },
-            menuName: n,
-            location: l,
-            entrypoint: d,
-            targetUserId: c,
-            tileType: u,
-        } = e,
-        _ = a.A.getChannelId(),
-        E = a.A.getGuildId(),
-        f = r.A.getChannel(_)?.type,
-        A = i.default.getId();
-    s.default.track(o.HAw.CALL_MENU_ITEM_INTERACTED, {
-        location: l,
-        menu_name: n,
-        menu_item_type: t,
-        entrypoint: d,
-        targets_self: null == c ? void 0 : c === A,
-        guild_id: E,
-        channel_id: _,
-        channel_type: f,
-        tile_type: u,
-    });
-}
-n.d(
-    t,
-    {},
-    {
-        Y: d,
-        s: function (e, t) {
-            let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                { targetUserId: i, tileType: r, entrypoint: a } = n;
-            return (n) =>
-                d({
-                    menuItemProps: n,
-                    menuName: e,
-                    location: t,
-                    entrypoint: a ?? l.GK.CONTEXT_MENU,
-                    targetUserId: i,
-                    tileType: r,
-                });
-        },
-    },
-);
+let { createLoader: i } = n(103324),
+    r = i({ "en-US": () => n.e(526512).then(n.bind(n, 264115)) }, "en-US"),
+    { makeMessagesProxy: a } = n(103324),
+    s = a(r);
+n.d(t, {}, { A: s });

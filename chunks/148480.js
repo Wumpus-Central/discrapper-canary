@@ -1,4 +1,4 @@
-n.d(t, { A: () => eu });
+n.d(t, { A: () => ec });
 var i,
     r = n(477900),
     a = n(582128),
@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(350835),
     d = n(855986),
-    c = n(319060),
-    u = n(866665),
+    u = n(319060),
+    c = n(866665),
     _ = n(329177),
     E = n(939249),
     f = n(104510),
@@ -135,7 +135,7 @@ let ei = (0, v.Fe)({
             n.e(209729),
             n.e(355949),
             n.e(932606),
-            n.e(804786),
+            n.e(927914),
             n.e(39038),
             n.e(655602),
             n.e(867160),
@@ -144,11 +144,11 @@ let ei = (0, v.Fe)({
     name: "QuestMembersListPopout",
     renderLoader: () => null,
 });
-(0, Q.xI)(c.A.MEMBER_LIST_ITEM_AVATAR_DECORATION_PADDING);
+(0, Q.xI)(u.A.MEMBER_LIST_ITEM_AVATAR_DECORATION_PADDING);
 let er = a.memo(function (e) {
         let { isOwner: t, lostPermissionTooltipText: n, ownerTooltipText: i } = e;
         return null != t && t && null == n
-            ? (0, r.jsx)(u.m, {
+            ? (0, r.jsx)(c.m, {
                   __unsupportedReactNodeAsText: i ?? et.intl.string(et.t.pclUFJ),
                   children: (0, r.jsx)(_.CrownIcon, {
                       size: "md",
@@ -163,7 +163,7 @@ let er = a.memo(function (e) {
         let { premiumSince: t, onClickPremiumGuildIcon: n } = e;
         if (null == t) return null;
         let i = et.intl.formatToPlainString(et.t.IWkAq7, { date: t });
-        return (0, r.jsx)(u.m, {
+        return (0, r.jsx)(c.m, {
             text: i,
             asContainer: !0,
             ariaHidden: !0,
@@ -212,15 +212,15 @@ let er = a.memo(function (e) {
                 guildId: o,
                 isHovering: d,
             } = e,
-            c = (0, U.A)({ userId: l?.id, guildId: o }),
-            u = (0, x.a)({ displayNameStyles: c }),
-            _ = null == o && null != c;
+            u = (0, U.A)({ userId: l?.id, guildId: o }),
+            c = (0, x.a)({ displayNameStyles: u }),
+            _ = null == o && null != u;
         return (0, r.jsxs)(r.Fragment, {
             children: [
                 _
                     ? (0, r.jsx)(G.A, {
                           userName: a ?? "",
-                          displayNameStyles: c,
+                          displayNameStyles: u,
                           effectDisplayType: d ? w.G.ANIMATED : w.G.STATIC,
                           loop: !0,
                       })
@@ -230,7 +230,7 @@ let er = a.memo(function (e) {
                           colorStrings: i,
                           name: a,
                           className: en.UU,
-                          displayNameStylesFont: u,
+                          displayNameStylesFont: c,
                           animateRoleGradient: d,
                       }),
                 !s &&
@@ -255,8 +255,8 @@ let er = a.memo(function (e) {
                 avatarSrc: l,
                 isMobile: o,
                 isVR: d,
-                isTyping: c,
-                avatarDecorationSrc: u,
+                isTyping: u,
+                avatarDecorationSrc: c,
                 handleSetTypingRef: _,
                 typingRef: E,
                 currentUser: f,
@@ -274,23 +274,23 @@ let er = a.memo(function (e) {
                         src: l,
                         isMobile: o,
                         isVR: d,
-                        isTyping: c,
+                        isTyping: u,
                         status: m,
                         "aria-label": t.username,
                         statusTooltip: !0,
-                        avatarDecoration: u,
+                        avatarDecoration: c,
                         typingIndicatorRef: _,
                     }),
                     (0, r.jsx)(Y, {
                         confettiSpawnRef: E,
-                        shouldFire: c && null != f && t.id !== f.id,
+                        shouldFire: u && null != f && t.id !== f.id,
                         confettiLocation: ee.k.MEMBER_USER,
                     }),
                 ],
             })
         );
     }),
-    ec = a.memo(function (e) {
+    eu = a.memo(function (e) {
         let {
                 hideSubtext: t,
                 hideTooltip: n = !1,
@@ -298,8 +298,8 @@ let er = a.memo(function (e) {
                 status: s,
                 applicationStream: l,
                 voiceStatusChannel: d,
-                user: c,
-                channel: u,
+                user: u,
+                channel: c,
                 isHoveringOrFocusing: _,
                 quest: E,
             } = e,
@@ -314,15 +314,15 @@ let er = a.memo(function (e) {
                             let { type: t } = e;
                             return t === o.$.CUSTOM_STATUS;
                         }),
-                        user: c,
-                        channel: u,
+                        user: u,
+                        channel: c,
                     }),
-                [i, c, u],
+                [i, u, c],
             );
         return t || !f
             ? null
             : (0, r.jsx)(N.A, {
-                  user: c,
+                  user: u,
                   activities: i,
                   applicationStream: l,
                   voiceChannel: d,
@@ -332,14 +332,14 @@ let er = a.memo(function (e) {
                   hideTooltip: n,
               });
     }),
-    eu = a.memo(function (e) {
+    ec = a.memo(function (e) {
         let {
                 selected: t = !1,
                 colorString: n,
                 colorStrings: i,
                 colorRoleName: s,
                 isOwner: o,
-                ownerTooltipText: c,
+                ownerTooltipText: u,
                 lostPermissionTooltipText: _,
                 isTyping: E = !1,
                 nick: f,
@@ -376,7 +376,7 @@ let er = a.memo(function (e) {
             er = A?.id,
             ea = J.Ay.useName(A),
             es = a.useRef(null),
-            eu = et ?? es,
+            ec = et ?? es,
             [e_, eE] = a.useState(!1),
             [ef, eA] = a.useState(!1),
             [eh, eI] = a.useState(null),
@@ -420,17 +420,17 @@ let er = a.memo(function (e) {
                         : (0, r.jsx)(ei, {
                               name: f ?? ea,
                               quest: eD,
-                              memberListItemRef: eu,
+                              memberListItemRef: ec,
                               applicationStream: g,
                               ...e,
                               closePopout: () => eR(!0),
                           }),
-                [eD, eu, g, f, ea],
+                [eD, ec, g, f, ea],
             );
         return null == A
             ? (0, r.jsx)(D, { avatarSize: p._3.SIZE_32, className: en.qf })
             : (0, r.jsx)(m.Y, {
-                  targetElementRef: eu,
+                  targetElementRef: ec,
                   renderPopout: ek,
                   position: "bottom",
                   shouldShow: eP,
@@ -440,7 +440,7 @@ let er = a.memo(function (e) {
                   spacing: -3,
                   children: () =>
                       (0, r.jsx)(P.A, {
-                          ref: eu,
+                          ref: ec,
                           selected: t,
                           className: l()(en.Dc, b, { [en.WK]: T === Z.clD.OFFLINE && !t, [en.PJ]: eP }),
                           innerClassName: en.Hz,
@@ -467,7 +467,7 @@ let er = a.memo(function (e) {
                                             isHovering: e_,
                                         }),
                                     })
-                                  : (0, r.jsx)(u.m, {
+                                  : (0, r.jsx)(c.m, {
                                         text: _,
                                         children: (0, r.jsx)("span", {
                                             className: l()(en.Xh, en.oj),
@@ -499,7 +499,7 @@ let er = a.memo(function (e) {
                               currentUser: h,
                           }),
                           nameplate: v,
-                          subText: (0, r.jsx)(ec, {
+                          subText: (0, r.jsx)(eu, {
                               hideSubtext: U,
                               activities: I,
                               status: T,
@@ -515,7 +515,7 @@ let er = a.memo(function (e) {
                               user: A,
                               isOwner: o,
                               lostPermissionTooltipText: _,
-                              ownerTooltipText: c,
+                              ownerTooltipText: u,
                               premiumSince: R,
                               onClickPremiumGuildIcon: B,
                           }),

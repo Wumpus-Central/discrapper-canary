@@ -528,7 +528,7 @@ function eD(e) {
                                   t.e(220507),
                                   t.e(727606),
                                   t.e(472627),
-                                  t.e(837811),
+                                  t.e(628971),
                                   t.e(488990),
                                   t.e(136015),
                                   t.e(662355),
@@ -543,9 +543,9 @@ function eD(e) {
                                   t.e(460773),
                                   t.e(208018),
                                   t.e(589916),
-                                  t.e(740524),
+                                  t.e(833636),
                                   t.e(851359),
-                                  t.e(28456),
+                                  t.e(608),
                                   t.e(2329),
                                   t.e(60086),
                                   t.e(298107),
@@ -941,9 +941,9 @@ var e0 = t(789645),
     e8 = t(279208),
     e5 = t(312556),
     e2 = t(489673),
-    e9 = t(958590),
-    e4 = t(129230),
-    e6 = t(957565),
+    e6 = t(958590),
+    e9 = t(129230),
+    e4 = t(957565),
     e3 = t(673707);
 let { INVITE_OPTIONS_7_DAYS: ne, INVITE_OPTIONS_UNLIMITED: nn } = I.Ay;
 function nt(e) {
@@ -953,10 +953,10 @@ function nt(e) {
         a = (0, s.bG)([C.A], () => C.A.getGuild(l), [l]),
         { channel_id: d, id: o } = t ?? {},
         u = (0, s.bG)(
-            [e9.A],
+            [e6.A],
             () => {
                 let e = d ?? r;
-                return null == e ? null : e9.A.getInvite(e);
+                return null == e ? null : e6.A.getInvite(e);
             },
             [d, r],
         );
@@ -1008,9 +1008,9 @@ function nt(e) {
                         autoFocus: !1,
                         onCopy: function (e) {
                             if (null == t || h) return;
-                            (0, e6.C)(e);
+                            (0, e4.C)(e);
                             let n = (0, M.dy)(t.entity_type);
-                            e4.default.track(eo.HAw.COPY_INSTANT_INVITE, {
+                            e9.default.track(eo.HAw.COPY_INSTANT_INVITE, {
                                 server: t.guild_id,
                                 channel: d,
                                 channel_type: n,

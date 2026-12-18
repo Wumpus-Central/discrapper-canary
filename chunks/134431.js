@@ -6,8 +6,8 @@ var l = n(582128),
     u = n(47167),
     o = n(734057),
     s = n(317525),
-    c = n(71393),
-    d = n(576705),
+    d = n(71393),
+    c = n(576705),
     p = n(994500),
     f = n(287809),
     v = n(233470),
@@ -23,7 +23,7 @@ var A = n(505807),
     w = n(814662),
     b = n(984782),
     I = n(652215),
-    S = n(258576),
+    S = n(817784),
     j = n(146587);
 let E = new Set([m.q7.APP_CHANNEL, m.q7.VOICE_CHANNEL, m.q7.ACTIVITY]),
     N = new Set([m.q7.BOT, m.q7.AUTOMOD, m.q7.OVERLAY]),
@@ -104,7 +104,7 @@ n.d(
                     previewCoverImage: R,
                     removedBotPermissions: G,
                 } = (0, r.cf)(
-                    [g.Ay, _.A, a.A, c.A, s.A, d.A],
+                    [g.Ay, _.A, a.A, d.A, s.A, c.A],
                     () =>
                         (function (e) {
                             let t = null == e ? null : g.Ay.getProject(e);
@@ -117,7 +117,7 @@ n.d(
                                 previewApplication: L(t.preview_application_id),
                                 pendingBotPermissions:
                                     "guild" === t.install_scope
-                                        ? (0, h.P8)(t, null == t.guild_id ? null : c.A.getGuild(t.guild_id), n)
+                                        ? (0, h.P8)(t, null == t.guild_id ? null : d.A.getGuild(t.guild_id), n)
                                         : null,
                                 liveCoverImage: n?.cover_image,
                                 previewCoverImage: n?.preview_cover_image,
@@ -138,12 +138,12 @@ n.d(
                 ),
                 V = (0, r.bG)([y.A], () => (null == e ? null : y.A.getPending(e)), [e]),
                 $ = (0, r.bG)(
-                    [o.A, d.A, f.default, p.A],
+                    [o.A, c.A, f.default, p.A],
                     () => {
                         var e, t, l, i;
                         return (
                             (e = o.A),
-                            (t = d.A),
+                            (t = c.A),
                             (l = f.default),
                             (i = p.A),
                             Object.fromEntries(
@@ -179,18 +179,18 @@ n.d(
                                       { project: i, status: r, pendingBotPermissions: a, removedBotPermissions: u } = e,
                                       o = q(i, r, e.pendingPlacement),
                                       s = r?.newAppChannels ?? [],
-                                      c = j.intl.string(S.default.xI4N6Q),
-                                      d = s.map((e) => ({
+                                      d = j.intl.string(S.default.xI4N6Q),
+                                      c = s.map((e) => ({
                                           key: `added:channel:${e}`,
                                           group: "added",
                                           icon: "app_channel",
                                           label: e,
-                                          detail: c,
+                                          detail: d,
                                       })),
                                       p = k(
                                           ((t = (0, b.DO)(i)), r?.views == null ? t : t.filter((e) => !E.has(e))),
                                           "added",
-                                      ).filter((e) => 0 === d.length || "app_channel" !== e.icon),
+                                      ).filter((e) => 0 === c.length || "app_channel" !== e.icon),
                                       f = j.intl.string(S.default.wf2TdZ),
                                       v = (null == a ? [] : (0, w.PR)(a)).map((e) => ({
                                           key: `modified:permission:${e}`,
@@ -239,7 +239,7 @@ n.d(
                                                   : [T("cover", a)];
                                       })(e);
                                   return [
-                                      ...d,
+                                      ...c,
                                       ...p,
                                       ...(function (e) {
                                           let { project: t, liveApplication: n, previewApplication: l } = e;
@@ -329,7 +329,7 @@ n.d(
                                           group: "cant_add",
                                           icon: "app_channel",
                                           label: r?.views?.views.find((t) => t.id === e)?.name ?? e,
-                                          detail: c,
+                                          detail: d,
                                       })),
                                   ];
                               })({
@@ -346,7 +346,7 @@ n.d(
                               }),
                     [t, n, v, A, P, O, R, G, V, $],
                 ),
-                U = l.useMemo(
+                W = l.useMemo(
                     () =>
                         (0, C.I8)(n?.views)?.dropped.appChannels.map((e) => {
                             let { id: t } = e;
@@ -354,7 +354,7 @@ n.d(
                         }) ?? [],
                     [n],
                 ),
-                W = l.useMemo(
+                U = l.useMemo(
                     () =>
                         (function (e, t, n) {
                             let l = e?.install_scope === "user",
@@ -394,9 +394,9 @@ n.d(
                 summaryLoading: J,
                 listed: D,
                 pendingBotPermissions: P,
-                viewPlacement: W,
+                viewPlacement: U,
                 appChannelsLimitCaption: K,
-                removedAppChannelIds: U,
+                removedAppChannelIds: W,
             };
         },
         ms: B,

@@ -26,7 +26,7 @@ function v(e, t) {
 }
 var x = l(635793),
     g = l(696016),
-    b = l(636107),
+    b = l(977715),
     j = l(146587);
 let y = (e, t, l, n) => (n([]), () => {}),
     C = a.createContext(null);
@@ -526,10 +526,10 @@ function k(e) {
                 return { ...l, mutedSpeakerIds: t ? [...n, e] : n };
             });
         }, []),
-        e6 = a.useCallback((e) => {
+        e2 = a.useCallback((e) => {
             H((t) => ({ ...t, applicationVolume: (0, c.pX)(e) }));
         }, []),
-        e2 = a.useCallback((e) => {
+        e7 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
         e4 = a.useMemo(
@@ -555,7 +555,7 @@ function k(e) {
                 },
             [er, ef],
         ),
-        e8 = a.useMemo(
+        e6 = a.useMemo(
             () => ({
                 useCurrentTime: e4,
                 duration: es,
@@ -593,9 +593,9 @@ function k(e) {
                 setSpeakerMuted: e9,
                 speakerMuteSupported: _,
                 applicationVolume: el,
-                setApplicationVolume: e6,
+                setApplicationVolume: e2,
                 soundboardVolume: en,
-                setSoundboardVolume: e2,
+                setSoundboardVolume: e7,
                 getEditedClip: e$,
                 tracks: eR,
                 addTextTrack: eM,
@@ -650,9 +650,9 @@ function k(e) {
                 e9,
                 _,
                 el,
-                e6,
-                en,
                 e2,
+                en,
+                e7,
                 e$,
                 eR,
                 eM,
@@ -668,7 +668,7 @@ function k(e) {
                 eI,
             ],
         );
-    return (0, n.jsx)(C.Provider, { value: e8, children: R });
+    return (0, n.jsx)(C.Provider, { value: e6, children: R });
 }
 function N() {
     let e = a.useContext(C);

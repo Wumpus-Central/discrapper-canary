@@ -23,7 +23,7 @@ n.d(
             no: () => n.e(785721).then(n.t.bind(n, 743712, 19)),
             pl: () => n.e(343370).then(n.t.bind(n, 600273, 19)),
             "pt-BR": () => n.e(355285).then(n.t.bind(n, 271604, 19)),
-            ro: () => n.e(946509).then(n.t.bind(n, 333660, 19)),
+            ro: () => n.e(946509).then(n.t.bind(n, 111279, 19)),
             ru: () => n.e(933167).then(n.t.bind(n, 680114, 19)),
             "sv-SE": () => n.e(114682).then(n.t.bind(n, 702017, 19)),
             th: () => n.e(974642).then(n.t.bind(n, 603593, 19)),

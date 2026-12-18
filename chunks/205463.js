@@ -8,7 +8,7 @@ var i = e(477900),
     c = e(682901),
     d = e(88001),
     f = e(652215),
-    m = e(707328),
+    m = e(63240),
     _ = e(146587);
 let p = { 1: "what_you_lose", 2: "confirmation" };
 function P(t) {

@@ -51,7 +51,7 @@ function D(l) {
 }
 var M = e(233470),
     F = e(200391),
-    k = e(258576),
+    k = e(817784),
     S = e(146587);
 let C = { remix: null, edit: null, settings: null, showOverlay: null, devicePermissions: null };
 function E(l, n) {

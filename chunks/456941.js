@@ -6,8 +6,8 @@ var i,
     l = n(323073),
     o = n(288254),
     d = n(734057),
-    c = n(309010),
-    u = n(406704),
+    u = n(309010),
+    c = n(406704),
     _ = n(747926),
     E = n(774603),
     f = n(980372),
@@ -76,14 +76,14 @@ var es = n(478437),
     el = n(367513),
     eo = n(604681),
     ed = n(628983),
-    ec = n(741534),
-    eu = n(527212),
+    eu = n(741534),
+    ec = n(527212),
     e_ = n(799704),
     eE = n(513291),
     ef = n(674272),
     eA = n(431804),
     eh = n(406975),
-    eI = n(290782),
+    eI = n(549462),
     ep =
         (((i = {}).NAVIGATION = "NAVIGATION"),
         (i.TABS = "TABS"),
@@ -159,7 +159,7 @@ let eS = {
             (!(function () {
                 let { notificationCenterVariant: e } = (0, er.GE)({ location: "TOGGLE_INBOX" });
                 if ("sidebar" !== e) return;
-                let t = c.Ay.getChannelId(),
+                let t = u.Ay.getChannelId(),
                     n = d.A.getChannel(t);
                 window.location.pathname.startsWith(D.BVt.CHANNEL(D.gNP)) && null != n
                     ? (0, v.i)(n.guild_id, t)
@@ -174,17 +174,17 @@ let eS = {
         comboKeysBindGlobal: !0,
         action() {
             let e = F.A.getGuildId(),
-                t = c.Ay.getChannelId(e),
+                t = u.Ay.getChannelId(e),
                 n = d.A.getChannel(t),
                 i = null != t && n?.isVocalThread() === !0 && ed.A.getUserParticipantCount(t) > 0;
             if (null != t && null != n && (n.type === es.r.GUILD_VOICE || i))
                 return (el.A.updateChatOpen(t, !ed.A.getChatOpen(t)), !1);
             if (null != t && null != n && n.type === es.r.DM) {
                 let e = e_.Ay.getSection(t, n?.isDM()),
-                    i = (0, eu.AP)(n.getRecipientId()),
+                    i = (0, ec.AP)(n.getRecipientId()),
                     r = e === D.YvQ.PROFILE;
                 return (
-                    (0, ec.am)({ displayProfile: i, isProfileOpen: !r }), eo.A.toggleUserProfileSidebarSection(), !1
+                    (0, eu.am)({ displayProfile: i, isProfileOpen: !r }), eo.A.toggleUserProfileSidebarSection(), !1
                 );
             }
             return (eo.A.toggleMembersSection(), !1);
@@ -216,10 +216,10 @@ let eS = {
         comboKeysBindGlobal: !0,
         action() {
             let e,
-                t = ((e = d.A.getChannel(c.Ay.getChannelId())), e?.isThread() === !0 ? d.A.getChannel(e.parent_id) : e);
+                t = ((e = d.A.getChannel(u.Ay.getChannelId())), e?.isThread() === !0 ? d.A.getChannel(e.parent_id) : e);
             return (
                 !(null == t || t.isForumLikeChannel() || (0, l.qR)(t) || (0, o.BV)(t)) &&
-                (!!(0, u.D1)(t) || !!(0, u.vy)(t)) &&
+                (!!(0, c.D1)(t) || !!(0, c.vy)(t)) &&
                 ((0, _.Tv)(t, void 0, "Keyboard Shortcut"), !1)
             );
         },
@@ -251,7 +251,7 @@ let eS = {
         binds: ["mod+shift+u"],
         comboKeysBindGlobal: !0,
         action() {
-            let e = d.A.getChannel(c.Ay.getChannelId());
+            let e = d.A.getChannel(u.Ay.getChannelId());
             return (null == e || e.isManaged() || b._.dispatch(D.jej.UPLOAD_FILE, { channelId: e.id }), !1);
         },
     },
@@ -331,7 +331,7 @@ let eS = {
         binds: ["mod+shift+l"],
         comboKeysBindGlobal: !0,
         action() {
-            let e = c.Ay.getChannelId();
+            let e = u.Ay.getChannelId();
             if (null == e) return !1;
             let t = d.A.getChannel(e);
             if (null == t) return !1;

@@ -31,7 +31,7 @@ var l,
     k = n(851023),
     _ = n(198554),
     j = n(146587),
-    R = n(636107),
+    R = n(977715),
     O = n(429955);
 let P = ["image/jpeg", "image/png", "image/webp", "image/gif", "image/avif", "video/quicktime", "video/mp4"];
 function w(e) {

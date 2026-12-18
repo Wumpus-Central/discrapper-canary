@@ -51,13 +51,13 @@ let i = {
 };
 var r = n(821578),
     a = n(750459),
-    s = n(467160),
+    s = n(403616),
     l = n(146587);
 let o =
     "https://cdn.discordapp.com/assets/content/7de81684192bd2bffb15960bbbd0c800452981c3c68d45da1eab9bd11d4354ac.png";
 var d = n(880872),
-    c = n(849351),
-    u = n(572316),
+    u = n(849351),
+    c = n(572316),
     _ = n(192063);
 let E =
         "https://cdn.discordapp.com/assets/content/8e37993ad6f8ec19df3a8b32fc1d3c7957fe1e2e8f1c81f6d9d6f7fbe6fec34b.webp",
@@ -168,7 +168,7 @@ let p = {
             [a.x.SEAT_22]: { name: "PC_SEAT_4", getLabel: h(s.default.ytIYuY, 4), position: i[r.I.DEFAULT][21] },
         },
         plants: [
-            { plantDeadAsset: d.A, plantDyingAsset: c.A, plantLiveAsset: u.A, plantVaseAsset: _.A, x: 45.57, y: 50.62 },
+            { plantDeadAsset: d.A, plantDyingAsset: u.A, plantLiveAsset: c.A, plantVaseAsset: _.A, x: 45.57, y: 50.62 },
         ],
         duck: {
             asset: "https://cdn.discordapp.com/assets/content/d9d44ce10fed728c82dc6c0b3b5aa0fdc8123f119ce8a9ac6e41b995e4e599c4.png",

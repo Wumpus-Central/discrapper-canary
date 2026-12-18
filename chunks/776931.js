@@ -106,7 +106,7 @@ let z = r.memo(function (e) {
           });
 });
 var q = n(270888),
-    Q = n(130496),
+    Q = n(867944),
     $ = n(768755);
 function Z(e) {
     let { sounds: t } = e,

@@ -150,7 +150,7 @@ function Q(e) {
     return (0, i.jsx)("div", { className: "top" === t ? q.sU : q._u, children: l });
 }
 var X = l(606072),
-    J = l(925440);
+    J = l(760360);
 function ee(e, t) {
     switch (e) {
         case X.kG.ACTIVITY_SHARING:
@@ -625,8 +625,8 @@ var eQ = l(83827),
     e0 = l(687966),
     e1 = l(683063),
     e2 = l(573435),
-    e3 = l(409626),
-    e6 = l(692969),
+    e6 = l(409626),
+    e3 = l(692969),
     e8 = l(396583),
     e4 = l(46653),
     e9 = l(994500);
@@ -868,10 +868,10 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e6.A)({
+        a = (0, e3.A)({
             location: "GameIconButton",
             applicationId: t.id,
-            source: e3.GameProfileSources.GuildSpaceLeaderboard,
+            source: e6.GameProfileSources.GuildSpaceLeaderboard,
         });
     return (0, i.jsx)(G.D, {
         className: tn.rO,
@@ -1737,7 +1737,7 @@ function t1(e, t, l) {
     return ("jpg" === i && (o.quality = "lossless"), "webp" === i && n && (o.animated = !0), (d += `?${tX.As(o)}`));
 }
 var t2 = l(868602);
-function t3(e) {
+function t6(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1753,7 +1753,7 @@ function t3(e) {
         role: r ?? "img",
     });
 }
-var t6 = l(22231),
+var t3 = l(22231),
     t8 = l(445187);
 function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
@@ -1870,10 +1870,10 @@ function lo(e) {
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
         { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = eh(n, l.application_id),
-        c = (0, e6.A)({
+        c = (0, e3.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
-            source: e3.GameProfileSources.GuildSpacePopularGames,
+            source: e6.GameProfileSources.GuildSpacePopularGames,
             trackEntryPointImpression: !0,
         }),
         u = null != c;
@@ -1926,7 +1926,7 @@ function lu(e) {
 function lm(e) {
     return lu(e) ? "empty_state" : "regular";
 }
-var lx = l(478566),
+var lx = l(845198),
     lf = l(560328);
 function lh(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
@@ -2460,7 +2460,7 @@ function lX(e) {
                                     l.e(784103),
                                     l.e(146566),
                                     l.e(444376),
-                                    l.e(146733),
+                                    l.e(599173),
                                     l.e(499941),
                                     l.e(32661),
                                     l.e(346102),
@@ -2488,7 +2488,7 @@ function lX(e) {
                                     l.e(73500),
                                     l.e(727606),
                                     l.e(472627),
-                                    l.e(837811),
+                                    l.e(628971),
                                     l.e(488990),
                                     l.e(136015),
                                     l.e(924862),
@@ -2526,9 +2526,9 @@ function lX(e) {
                                     l.e(995950),
                                     l.e(257197),
                                     l.e(115754),
-                                    l.e(129721),
+                                    l.e(888961),
                                     l.e(357462),
-                                    l.e(443946),
+                                    l.e(628066),
                                     l.e(744385),
                                     l.e(90373),
                                     l.e(797618),
@@ -2638,7 +2638,7 @@ function l0(e) {
 }
 var l1 = l(151869),
     l2 = l(915734);
-function l3(e) {
+function l6(e) {
     let { label: t, items: l, isCompact: n, getItemKey: a, renderItem: r, onScrollEndChange: d } = e,
         [o, c] = s.useState(null),
         u = l.length - 1;
@@ -2667,7 +2667,7 @@ function l3(e) {
         }),
     });
 }
-var l6 = l(742452);
+var l3 = l(742452);
 function l8(e) {
     return e.artist_external_id;
 }
@@ -2685,8 +2685,8 @@ function l4(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l6.U,
-              children: (0, i.jsx)(l3, {
+              className: l3.U,
+              children: (0, i.jsx)(l6, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
@@ -3430,10 +3430,10 @@ function nO(e) {
     if (0 === a.ranked_songs.length) return null;
     let h = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l6.U,
+        className: l3.U,
         ref: r,
         children: [
-            (0, i.jsx)(l3, {
+            (0, i.jsx)(l6, {
                 label: lR(lC.TOP_SONGS),
                 items: a.ranked_songs,
                 isCompact: n,
@@ -3481,15 +3481,15 @@ var nX = l(485845),
     n0 = l(435183),
     n1 = l(155718),
     n2 = l(991898),
-    n3 = l(933958),
-    n6 = l(627363),
+    n6 = l(933958),
+    n3 = l(627363),
     n8 = l(712440),
     n4 = l(733110),
     n9 = l(488926),
     n5 = l(487887);
 async function n7(e) {
-    null == ed.A.getApplication(n5.NW) && (await (0, n6.TA)(n5.NW));
-    let t = n3.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
+    null == ed.A.getApplication(n5.NW) && (await (0, n3.TA)(n5.NW));
+    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
     return await (0, n2.su)({ channelId: e, applicationId: n5.NW, isStart: t, renderInFramePool: !0 });
 }
 let ie = [];
@@ -3507,7 +3507,7 @@ let ir = {
                 c = void 0 !== o ? o : null != d ? t1(n, t.id, d) : null;
             return (null == r || 0 === r.length) && null == c
                 ? (0, i.jsx)(T, {
-                      illustration: t3,
+                      illustration: t6,
                       title: C.intl.string(J.default.rl3fNQ),
                       body: C.intl.string(J.default["a/oDbC"]),
                       action:
@@ -3515,7 +3515,7 @@ let ir = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t6.PencilIcon,
+                                    icon: t3.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -4043,9 +4043,9 @@ let ir = {
                     [n],
                 ),
                 d = (0, M.bG)(
-                    [n3.Ay],
+                    [n6.Ay],
                     () => {
-                        let e = n3.Ay.getCurrentEmbeddedActivity();
+                        let e = n6.Ay.getCurrentEmbeddedActivity();
                         return null == e ||
                             e.applicationId !== n5.NW ||
                             e.location.kind !== it.T.GUILD_CHANNEL ||
@@ -4055,7 +4055,7 @@ let ir = {
                     },
                     [n],
                 ),
-                o = (0, M.bG)([n3.Ay], () => n3.Ay.isLaunchingActivity(), []),
+                o = (0, M.bG)([n6.Ay], () => n6.Ay.isLaunchingActivity(), []),
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
                         [n4.A],
@@ -4077,7 +4077,7 @@ let ir = {
                     )),
                     s.useEffect(() => {
                         (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n5.NW]),
-                            null == ed.A.getApplication(n5.NW) && (0, n6.TA)(n5.NW));
+                            null == ed.A.getApplication(n5.NW) && (0, n3.TA)(n5.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);
