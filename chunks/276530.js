@@ -1,4 +1,4 @@
-n.d(t, { default: () => e7 });
+n.d(t, { default: () => e9 });
 var r = n(477900),
     l = n(582128),
     i = n(613412),
@@ -20,8 +20,8 @@ var r = n(477900),
     j = n(707554),
     S = n(964486);
 (n(667532), n(134528), n(947204));
-var b = n(503698),
-    E = n.n(b),
+var E = n(503698),
+    b = n.n(E),
     N = n(607399),
     C = n(408278),
     I = n(477155),
@@ -115,7 +115,7 @@ function V(e) {
         theme: l,
         children: (e) =>
             (0, r.jsxs)("div", {
-                className: E()(U.$Q, e, { [U.HW]: a || o }),
+                className: b()(U.$Q, e, { [U.HW]: a || o }),
                 children: [
                     (0, r.jsxs)(P.B, {
                         direction: "horizontal",
@@ -146,7 +146,7 @@ let X = l.memo(function (e) {
     let { onClose: t, setting: n } = e,
         l = D.A.useField("showNavigationMobile");
     return (0, r.jsxs)("div", {
-        className: E()(U.Qs, { [U.Hw]: N.Fr, [U.n7]: l }),
+        className: b()(U.Qs, { [U.Hw]: N.Fr, [U.n7]: l }),
         children: [
             (0, r.jsx)(V, { setting: n, onClose: t }),
             (0, r.jsx)("div", { className: U.yp, children: null != n && (0, r.jsx)(B.A, { node: n }) }),
@@ -217,7 +217,7 @@ function ex(e) {
                         O.D,
                         {
                             onClick: n,
-                            className: E()(eg.AS, { [eg.vu]: i }),
+                            className: b()(eg.AS, { [eg.vu]: i }),
                             ...e,
                             role: "link",
                             "aria-current": i ? "location" : void 0,
@@ -412,7 +412,7 @@ function ey(e) {
                 "aria-hidden": "true",
                 ref: u,
                 children: (0, r.jsx)(eo.animated.div, {
-                    className: E()(eg.FF, { [eg.R]: null == n }),
+                    className: b()(eg.FF, { [eg.R]: null == n }),
                     style: h,
                     ref: c,
                 }),
@@ -494,7 +494,7 @@ function eA(e) {
                 role: "link",
                 "aria-current": n ? "page" : void 0,
                 "aria-expanded": i,
-                className: E()(ev.AS, { [ev.vu]: n, [ev.RD]: "destructive" === f }),
+                className: b()(ev.AS, { [ev.vu]: n, [ev.RD]: "destructive" === f }),
                 onClick: t,
                 children: [
                     null != g
@@ -640,10 +640,10 @@ function eS(e) {
         }, [n.layout]),
         y = (0, R.NC)(),
         v = (0, $.A)("settings-sidebar", u, { orientation: q.Gl.VERTICAL, defaultFocused: t }),
-        [S, b] = l.useState(!1),
+        [S, E] = l.useState(!1),
         I = l.useCallback(() => {
             let e = u.current?.getScrollerNode();
-            b(null != e && e.scrollTop > 12);
+            E(null != e && e.scrollTop > 12);
         }, []),
         P = l.useId();
     return (0, r.jsx)(k.N, {
@@ -651,7 +651,7 @@ function eS(e) {
         children: (e) =>
             (0, r.jsxs)("aside", {
                 "aria-labelledby": P,
-                className: E()(ej.pz, e, { [ej.Hw]: N.Fr, [ej.n7]: c }),
+                className: b()(ej.pz, e, { [ej.Hw]: N.Fr, [ej.n7]: c }),
                 children: [
                     (0, r.jsx)(A.A, {
                         children: (0, r.jsx)(p.D, {
@@ -663,7 +663,7 @@ function eS(e) {
                     (0, r.jsxs)(j.F, {
                         children: [
                             (0, r.jsxs)("div", {
-                                className: E()(ej.gM, { [ej.to]: S }),
+                                className: b()(ej.gM, { [ej.to]: S }),
                                 children: [
                                     N.Fr &&
                                         (0, r.jsx)("div", {
@@ -679,7 +679,7 @@ function eS(e) {
                                     (0, r.jsx)("div", {
                                         children: x.map((e) =>
                                             (0, r.jsx)(
-                                                eb,
+                                                eE,
                                                 { section: e, visibleContent: m, dismissibleBadges: g },
                                                 e.key,
                                             ),
@@ -711,7 +711,7 @@ function eS(e) {
                                                         ref: t,
                                                         children: f.map((e) =>
                                                             (0, r.jsx)(
-                                                                eE,
+                                                                eb,
                                                                 { section: e, visibleContent: m, dismissibleBadges: g },
                                                                 e.key,
                                                             ),
@@ -730,7 +730,7 @@ function eS(e) {
             }),
     });
 }
-function eb(e) {
+function eE(e) {
     let { section: t, visibleContent: n, dismissibleBadges: l } = e;
     return (0, r.jsx)("div", {
         className: ej.uW,
@@ -742,7 +742,7 @@ function eb(e) {
         }),
     });
 }
-function eE(e) {
+function eb(e) {
     let { section: t, visibleContent: n, dismissibleBadges: i } = e,
         s = t.useTitle?.() ?? F.intl.string(F.t["3D5yo/"]),
         a = l.useId();
@@ -794,18 +794,18 @@ function ek(e) {
             let e = f.entry(g ?? y)?.parentPanelKey;
             if (null != e) return f.getPanelOrThrow(e);
         }, [g, f, y]),
-        { navigateWithValidation: b } = (0, eN.L_)(),
-        E = l.useMemo(() => () => b(s), [b, s]);
+        { navigateWithValidation: E } = (0, eN.L_)(),
+        b = l.useMemo(() => () => E(s), [E, s]);
     l.useEffect(() => {
         w.A.init({
             accessibleDirectory: f,
             onViewChange: c,
             navigateWithValidation: (e, t) => {
-                (null == x.entry(e) && h?.(), b(t));
+                (null == x.entry(e) && h?.(), E(t));
             },
-            closeWithValidation: E,
+            closeWithValidation: b,
         });
-    }, [f, b, c, h, x, E]);
+    }, [f, E, c, h, x, b]);
     let [N, C] = l.useState(!0);
     (0, S.Ay)(
         () => (
@@ -831,12 +831,12 @@ function ek(e) {
                         (0, r.jsx)(eS, {
                             currentPanelKey: g,
                             root: m,
-                            onClose: E,
+                            onClose: b,
                             footer: a,
                             emptyState: u,
                             searchBar: o,
                         }),
-                        (0, r.jsx)(X, { onClose: E, setting: P }),
+                        (0, r.jsx)(X, { onClose: b, setting: P }),
                     ],
                 }),
             ],
@@ -862,24 +862,24 @@ function eT(e) {
         } = e,
         [A, p] = l.useState(!1),
         [j, S] = l.useState(1.4),
-        b = l.useRef(null),
-        E = (0, g.bG)([f.Ay], () => f.Ay.useReducedMotion),
+        E = l.useRef(null),
+        b = (0, g.bG)([f.Ay], () => f.Ay.useReducedMotion),
         N = (0, g.bG)([y.A], () => y.A.isFocused());
     return (
         l.useEffect(() => {
             function e(e) {
                 let { intensity: t, duration: n } = e;
-                !E &&
+                !b &&
                     N &&
-                    (p(!0), S(t ?? 1.4), clearTimeout(b.current), (b.current = setTimeout(() => p(!1), n ?? 1e3)));
+                    (p(!0), S(t ?? 1.4), clearTimeout(E.current), (E.current = setTimeout(() => p(!1), n ?? 1e3)));
             }
             return (
                 v._.subscribe(e_.jej.SHAKE_SETTINGS_MODAL, e),
                 () => {
-                    (v._.unsubscribe(e_.jej.SHAKE_SETTINGS_MODAL, e), clearTimeout(b.current));
+                    (v._.unsubscribe(e_.jej.SHAKE_SETTINGS_MODAL, e), clearTimeout(E.current));
                 }
             );
-        }, [E, N]),
+        }, [b, N]),
         (0, r.jsx)(x.b, {
             isShaking: A,
             intensity: j,
@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698994",
-        l = "42c9e1b081320ba994ba0b1fcfe948bcf569b3ca".substring(0, 7),
+        n = "699003",
+        l = "ba6a9bc9db92aac6a9b20382c62d81850d200c81".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797618043535", !1) : null,
+        u = null != c ? (0, eQ.A)("1797618262655", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -960,7 +960,7 @@ function eJ() {
                         (0, r.jsxs)(O.D, {
                             ...u,
                             "aria-describedby": e,
-                            className: E()(eZ.vk, eZ.oE),
+                            className: b()(eZ.vk, eZ.oE),
                             children: [
                                 (0, r.jsxs)("div", {
                                     className: eZ.Cr,
@@ -1082,7 +1082,7 @@ function e1() {
                                 ...t,
                                 ref: e,
                                 useDefaultUnderlineStyles: !1,
-                                className: E()(e0.Mj, { [e0.vu]: n.isShown }),
+                                className: b()(e0.Mj, { [e0.vu]: n.isShown }),
                                 children: (0, r.jsx)(a.E, {
                                     tag: "span",
                                     variant: "footnote/normal",
@@ -1106,8 +1106,8 @@ let e4 = new Set([
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
         ew.WebUserSettings.POGGERMODE_PANEL,
     ]),
-    e9 = new Map([[ew.WebUserSettings.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
-function e7(e) {
+    e7 = new Map([[ew.WebUserSettings.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+function e9(e) {
     let { target: t, ...n } = e,
         s = eD.A.useField("query"),
         a = l.useCallback(() => {
@@ -1134,7 +1134,7 @@ function e7(e) {
               sidebarFooter: e1,
               onViewChange: function (e) {
                   e4.has(e) || (0, e2._)(e);
-                  let t = e9.get(e);
+                  let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
