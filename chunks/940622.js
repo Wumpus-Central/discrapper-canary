@@ -66,22 +66,6 @@ let E = (0, a.v)((e) => ({
                 );
             });
         }),
-    deleteAvatarDecorationAsset: (t) =>
-        (0, s.r)(() => {
-            e((e) => {
-                let n = e.avatarDecorationAssets[t];
-                if (null == n) return e;
-                URL.revokeObjectURL(n.src);
-                let { [t]: i, ...r } = e.avatarDecorationAssets,
-                    a = e.previewAvatarDecorationKey === t;
-                return {
-                    ...e,
-                    avatarDecorationAssets: r,
-                    previewAvatarDecorationKey: a ? null : e.previewAvatarDecorationKey,
-                    previewEnabled: _({ ...e, avatarDecorationAssets: r }),
-                };
-            });
-        }),
     upsertProfileFrame: (t, n) =>
         (0, s.r)(() => {
             e((e) => {
