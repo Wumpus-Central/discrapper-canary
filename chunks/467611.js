@@ -1,7 +1,7 @@
 var n = e(587895),
     i = e(723702),
     a = e(260498),
-    l = e(279293);
+    l = e(880449);
 let o = "discord.app-launch-trace";
 e.d(
     r,
@@ -23,8 +23,8 @@ e.d(
                             client: {
                                 platform: (0, i.uo)().toLowerCase(),
                                 channel: window.GLOBAL_ENV?.RELEASE_CHANNEL,
-                                build: "699135",
-                                commit: "b81dbfc6464807edde1de2f5de1fdcc5ffd315fd",
+                                build: "699139",
+                                commit: "9b84be236ace0f11c517763f0749955977377b55",
                             },
                         };
                     })(t),
