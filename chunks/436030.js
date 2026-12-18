@@ -10,8 +10,8 @@ var r = n(621466),
     u = n(142050);
 let _ = "openConjureProjectAbout",
     E = null,
-    A = null;
-function f(e, t) {
+    f = null;
+function A(e, t) {
     if (!(0, d.zN)(_)) return !1;
     let n = u.A.getStatus(e, t);
     return null == n || "loading" === n.type || "ready" === n.type;
@@ -23,7 +23,7 @@ function h(e, t, r) {
     return (
         (0, a.mM)(async () => {
             let { default: a } = await Promise.all([
-                n.e(534078),
+                n.e(593932),
                 n.e(63994),
                 n.e(929792),
                 n.e(41250),
@@ -51,15 +51,15 @@ n.d(
     t,
     {},
     {
-        canConjureProjectAboutOpen: f,
+        canConjureProjectAboutOpen: A,
         default: function (e, t, i, a) {
             let s = (0, r.vq)(e, HTMLElement) ? e : null;
             return (
-                (null == s || (s.ownerDocument === document && s !== A)) &&
+                (null == s || (s.ownerDocument === document && s !== f)) &&
                 !!(0, d.zN)(_) &&
                 (h(t, i, a)
                     ? ((E = null), !0)
-                    : !!f(t, i) &&
+                    : !!A(t, i) &&
                       ((null == s || s !== E) &&
                           (async function (e, t, i, r) {
                               let a = e ?? {};
@@ -75,11 +75,11 @@ n.d(
                                       !(e?.isConnected === !1 || l.Ay.getChannelId() !== s || h(t, i, r))) &&
                                       null != e
                                   ) {
-                                      A = e;
+                                      f = e;
                                       try {
                                           e.click();
                                       } finally {
-                                          A = null;
+                                          f = null;
                                       }
                                   }
                               }

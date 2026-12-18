@@ -11,8 +11,8 @@ var r = n(435558),
     u = n(967198),
     _ = n(711014),
     E = n(645959),
-    A = n(203982),
-    f = n(265422),
+    f = n(203982),
+    A = n(265422),
     h = n(652215),
     I = n(790782);
 function p(e, t) {
@@ -51,10 +51,10 @@ let m = a().throttle(function (e, t) {
         if (((E = y[L]), m(N)))
             for (; null != E && "" !== E;) {
                 if ("string" == typeof E) {
-                    if (I(N, E)) return (0, f.i)(N, E, !1, T(N, E));
+                    if (I(N, E)) return (0, A.i)(N, E, !1, T(N, E));
                 } else if ("object" == typeof E && g(E.resourceId, E.type))
                     return (
-                        N !== u.A.getGuildId() && (0, f.i)(N, c.A.getDefaultChannel(N)?.id),
+                        N !== u.A.getGuildId() && (0, A.i)(N, c.A.getDefaultChannel(N)?.id),
                         (0, s.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(670870),
@@ -83,8 +83,8 @@ let m = a().throttle(function (e, t) {
                                 n.e(349644),
                                 n.e(901922),
                                 n.e(940248),
-                                n.e(256373),
                                 n.e(752695),
+                                n.e(256373),
                                 n.e(908170),
                                 n.e(449347),
                                 n.e(853934),
@@ -103,7 +103,7 @@ let m = a().throttle(function (e, t) {
         if (((R += e), null == (N = O[R]) || "" === N)) break;
         ((y = p(N, S)), (L = e < 0 ? y.length - 1 : 0));
     }
-    A._.dispatch(h.jej.SHAKE_APP, { duration: 200, intensity: 2 });
+    f._.dispatch(h.jej.SHAKE_APP, { duration: 200, intensity: 2 });
 }, 50);
 var g = n(181079),
     T = n(5180),

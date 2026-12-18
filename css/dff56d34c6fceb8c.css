@@ -1,0 +1,81 @@
+.container_VF1s0- {
+    flex-direction: row;
+    gap: var(--space-16);
+    text-align: unset
+}
+
+.content_VF1s0- {
+    max-width: 320px
+}
+
+.buttonContainer_VF1s0- {
+    align-items: center;
+    display: flex;
+    margin-top: 16px
+}
+
+.primaryButton_VF1s0- {
+    margin-inline-end: 24px
+}
+
+.image_VF1s0- {
+    height: 64px;
+    width: 64px
+}
+
+.premiumChannelIcon_dnZW-o {
+    display: block
+}
+
+.icon20px_fDhvrm {
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    height: 20px;
+    width: 20px
+}
+
+.icon20px_fDhvrm:not(:last-child) {
+    margin-inline-end: 4px
+}
+
+.container_fDhvrm {
+    align-items: center;
+    display: flex;
+    height: 16px;
+    justify-content: end;
+    overflow: visible
+}
+
+.overflow_fDhvrm {
+    background-color: var(--background-base-lowest);
+    border-radius: 4px;
+    height: 20px;
+    line-height: 20px;
+    padding: 0 4px;
+    text-align: center;
+    vertical-align: middle
+}
+
+.modeMuted_fDhvrm {
+    opacity: .3
+}
+
+.newPostCount_NegOwU {
+    text-transform: uppercase
+}
+
+.liveIndicator_qSt1_x {
+    background-color: var(--green-360);
+    border-radius: 8px;
+    color: var(--white);
+    font-weight: var(--font-weight-semibold);
+    margin-inline-start: 10px;
+    padding-inline: 4px;
+    text-transform: uppercase
+}
+
+.iconLive_qSt1_x {
+    color: var(--green-360) !important
+}
+
+/*# sourceMappingURL=dff56d34c6fceb8c.css.map*/

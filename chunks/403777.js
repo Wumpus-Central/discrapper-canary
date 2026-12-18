@@ -10,13 +10,13 @@ var r = n(277057),
     u = n(415916),
     _ = n(652215);
 let E = new Set();
-async function A(e) {
+async function f(e) {
     let {
             userId: t,
             tabSection: r,
             scrollTarget: l,
-            guildId: A,
-            originGuildId: f,
+            guildId: f,
+            originGuildId: A,
             channelId: h,
             appContext: I,
             customStatusPrompt: p,
@@ -27,7 +27,7 @@ async function A(e) {
         S = d.default.getUser(t),
         N = d.default.getCurrentUser();
     if (null == S || null == N) return void g?.();
-    let C = (0, c.n)(t, A),
+    let C = (0, c.n)(t, f),
         O = a()();
     try {
         (E.add(
@@ -618,11 +618,11 @@ async function A(e) {
                             n.e(908081),
                             n.e(172883),
                             n.e(914248),
+                            n.e(568881),
                             n.e(169103),
                             n.e(902938),
                             n.e(829260),
                             n.e(825486),
-                            n.e(568881),
                             n.e(922606),
                             n.e(421060),
                             n.e(965061),
@@ -658,12 +658,12 @@ async function A(e) {
                             n.e(655552),
                             n.e(717479),
                             n.e(533391),
+                            n.e(280098),
                             n.e(639163),
                             n.e(582486),
                             n.e(664430),
                             n.e(375234),
                             n.e(841157),
-                            n.e(280098),
                             n.e(378626),
                             n.e(428967),
                             n.e(877999),
@@ -742,8 +742,8 @@ async function A(e) {
                             {
                                 user: S,
                                 currentUser: N,
-                                guildId: A,
-                                originGuildId: f ?? A,
+                                guildId: f,
+                                originGuildId: A ?? f,
                                 initialTabSection: r,
                                 initialScrollTarget: l,
                                 channelId: h,
@@ -773,7 +773,7 @@ async function A(e) {
         throw (g?.(), e);
     }
 }
-function f(e) {
+function A(e) {
     let { onClosed: t } = e;
     if (0 === E.size) return void t?.();
     let n = d.default.getCurrentUser();
@@ -791,7 +791,7 @@ function f(e) {
     }
 }
 class h extends l.A {
-    actions = { USER_PROFILE_MODAL_OPEN: A, USER_PROFILE_MODAL_CLOSE: f };
+    actions = { USER_PROFILE_MODAL_OPEN: f, USER_PROFILE_MODAL_CLOSE: A };
 }
 let I = new h();
 n.d(

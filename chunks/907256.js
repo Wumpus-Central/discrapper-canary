@@ -13,7 +13,7 @@ let d = {
         getDisplayName: () => o.intl.string(o.t.wMWyci),
     },
     availability: { isAvailable: () => !0, stores: [] },
-    navigation: { getEntryRoute: () => void 0, remembersSelection: !0 },
+    navigation: { getEntryRoute: () => void 0, remembersSelection: !0, resolveRoute: null },
     channels: {
         stores: [i.A],
         containsChannel: (e) => i.A.isChannelOrParentFavorited(e),

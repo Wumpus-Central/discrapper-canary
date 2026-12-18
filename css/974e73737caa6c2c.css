@@ -62,29 +62,9 @@
     width: 580px
 }
 
-.favoritesEmptyStateTitle_1Y3_kc {
-    color: var(--text-default);
-    text-transform: none
-}
-
-.favoritesEmptyStateBody_1Y3_kc,
-.favoritesEmptyStateTitle_1Y3_kc {
-    margin-inline: auto;
-    max-width: 321px;
-    text-align: center
-}
-
-.favoritesEmptyStateBody_1Y3_kc {}
-
-.noChannel_RvzdCg,
-.noChannelFavorites_RvzdCg {
+.noChannel_RvzdCg {
     flex: 1 1 auto;
     position: relative
 }
 
-.noChannelFavorites_RvzdCg {
-    background: var(--background-gradient-lower, var(--background-base-lower));
-    border-top: 1px solid var(--app-frame-border)
-}
-
-/*# sourceMappingURL=082afcf5b8da5e36.css.map*/
+/*# sourceMappingURL=974e73737caa6c2c.css.map*/

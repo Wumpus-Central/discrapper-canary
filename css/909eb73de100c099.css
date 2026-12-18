@@ -1,0 +1,231 @@
+.progressBarContainer_5nm40Y {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-block: -8px 0;
+    margin-inline: 8px 0;
+    padding: 8px
+}
+
+.progressBarText_5nm40Y {
+    align-items: center;
+    display: flex;
+    justify-content: space-between
+}
+
+.progressBar_5nm40Y {
+    height: 4px;
+    margin-top: 4px
+}
+
+.rightContainer_5nm40Y,
+.rightText_5nm40Y {
+    align-items: center;
+    display: flex
+}
+
+.rightText_5nm40Y {
+    gap: 2px
+}
+
+.arrow_5nm40Y {
+    color: var(--text-default);
+    flex-shrink: 0
+}
+
+.divider_5nm40Y {
+    background-color: var(--border-subtle);
+    height: 1px;
+    margin: 4px 0;
+    width: 100%
+}
+
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:focus-within .closeButton_Vs7hUh,
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:hover .closeButton_Vs7hUh {
+    display: block
+}
+
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:focus-within .money_Vs7hUh,
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:focus-within .newBadge_Vs7hUh,
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:hover .money_Vs7hUh,
+.previewChannelRow_Vs7hUh.selected_Vs7hUh:hover .newBadge_Vs7hUh {
+    display: none
+}
+
+.previewChannelRow_Vs7hUh.phantomPreview_Vs7hUh {
+    margin-inline-start: 7px;
+    overflow: hidden
+}
+
+.phantomPreview_Vs7hUh.selected_Vs7hUh .shopIcon_Vs7hUh,
+.phantomPreview_Vs7hUh.selected_Vs7hUh:hover .shopIcon_Vs7hUh {
+    color: var(--interactive-text-active)
+}
+
+.theme-light .phantomPreview_Vs7hUh .previewChannelRowContent_Vs7hUh {
+    background: hsla(0, 0%, 96%, .4);
+    border: 1px solid var(--border-muted)
+}
+
+.theme-light .phantomPreview_Vs7hUh .previewChannelRowContent_Vs7hUh:hover,
+.theme-light .phantomPreview_Vs7hUh .selected_Vs7hUh .previewChannelRowContent_Vs7hUh {
+    background: var(--white);
+    border: 1px solid var(--interactive-text-active)
+}
+
+.theme-dark .phantomPreview_Vs7hUh {
+    padding: 1px
+}
+
+.theme-dark .phantomPreview_Vs7hUh .previewChannelRowContent_Vs7hUh {
+    background: var(--custom-guild-shop-channel-row-gradient);
+    position: relative
+}
+
+.theme-dark .phantomPreview_Vs7hUh .previewChannelRowContent_Vs7hUh:before {
+    background: var(--custom-guild-shop-channel-row-border-gradient);
+    border-radius: inherit;
+    content: "";
+    position: absolute;
+    top: -1px;
+    inset-inline: -1px;
+    bottom: -1px;
+    z-index: -1
+}
+
+.theme-dark .phantomPreview_Vs7hUh .previewChannelRowContent_Vs7hUh:hover {
+    background: var(--custom-guild-shop-channel-row-gradient-hover);
+    box-shadow: var(--custom-guild-shop-channel-row-glow)
+}
+
+.gifSection_Vs7hUh {
+    align-items: center;
+    display: flex;
+    gap: 6px;
+    margin-inline-start: auto
+}
+
+.money_Vs7hUh {
+    display: none;
+    inset-inline-end: 4px;
+    max-height: 48px;
+    position: absolute
+}
+
+.closeButton_Vs7hUh {
+    align-items: center;
+    color: var(--interactive-text-default);
+    display: none;
+    margin-inline-start: auto
+}
+
+.phantomPreview_Vs7hUh .money_Vs7hUh {
+    display: block
+}
+
+.phantomPreview_Vs7hUh .newBadge_Vs7hUh {
+    display: flex
+}
+
+.newBadge_Vs7hUh {
+    display: none
+}
+
+.enable-forced-colors .closeButton_Vs7hUh {
+    background-color: ButtonFace;
+    color: ButtonText
+}
+
+.wrapper_QQRrAh {
+    align-items: stretch;
+    background-color: var(--background-base-low);
+    border: 1px solid var(--border-normal);
+    border-radius: var(--radius-md);
+    box-sizing: border-box;
+    display: grid;
+    flex: 0 0 auto;
+    grid-template-columns: 1fr auto;
+    height: 20px;
+    justify-content: center;
+    overflow: hidden
+}
+
+.total_QQRrAh,
+.users_QQRrAh {
+    display: block;
+    text-align: center
+}
+
+.users_QQRrAh {
+    align-items: center;
+    background-color: var(--background-base-low);
+    box-sizing: border-box;
+    display: flex;
+    font-variant-numeric: tabular-nums;
+    padding: 0 var(--space-4);
+    width: 28px
+}
+
+.users_QQRrAh.video_QQRrAh {
+    width: 48px
+}
+
+.users_QQRrAh.video_QQRrAh.extraLong_QQRrAh {
+    width: 56px
+}
+
+.users_QQRrAh.extraLong_QQRrAh {
+    width: auto
+}
+
+.total_QQRrAh {
+    align-items: center;
+    background-color: var(--background-mod-strong);
+    box-sizing: border-box;
+    display: flex;
+    font-variant-numeric: tabular-nums;
+    padding-block: 0;
+    padding-inline: 2px 4px;
+    position: relative;
+    width: 20px
+}
+
+.total_QQRrAh.extraLong_QQRrAh {
+    width: auto
+}
+
+.total_QQRrAh:after {
+    border-bottom: 0 solid transparent;
+    border-inline-end: 6px solid transparent;
+    border-inline-end-color: var(--background-mod-strong);
+    border-top: 20px solid transparent;
+    content: "";
+    height: 0;
+    inset-inline-start: -6px;
+    position: absolute;
+    top: 0;
+    width: 0
+}
+
+.videoIcon_QQRrAh {
+    height: 16px;
+    margin-inline-end: 4px;
+    width: 16px
+}
+
+.popoutHeaderContainer_QQRrAh .users_QQRrAh {
+    background-color: var(--background-mod-strong)
+}
+
+.iconBase_iclnS3 {
+    cursor: pointer;
+    line-height: 0;
+    position: relative
+}
+
+.mentionsBadge_iclnS3 {
+    pointer-events: none
+}
+
+/*# sourceMappingURL=909eb73de100c099.css.map*/

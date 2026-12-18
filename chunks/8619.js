@@ -1,4 +1,4 @@
-n.d(t, { A: () => f });
+n.d(t, { A: () => A });
 var i = n(439372),
     r = n(596344),
     a = n(309010),
@@ -12,7 +12,7 @@ var l = n(858899),
     _ = n(146587);
 function E(e) {
     var t;
-    let { message: i, thread: E, guildId: A } = e;
+    let { message: i, thread: E, guildId: f } = e;
     if (null != E || null == i || null == r.A.getAutomodRemovalNotice(i.id))
         (0, c.mM)(async () => {
             let { default: t } = await Promise.all([
@@ -213,8 +213,8 @@ function E(e) {
                 n.e(952068),
                 n.e(768289),
                 n.e(772565),
-                n.e(534078),
-                n.e(847313),
+                n.e(593932),
+                n.e(613538),
                 n.e(228263),
                 n.e(924526),
                 n.e(533781),
@@ -288,7 +288,7 @@ function E(e) {
                 n.e(918347),
                 n.e(102247),
                 n.e(689521),
-                n.e(110095),
+                n.e(237403),
                 n.e(942305),
                 n.e(147637),
                 n.e(84993),
@@ -310,7 +310,7 @@ function E(e) {
                 n.e(981059),
                 n.e(631323),
                 n.e(464452),
-                n.e(381673),
+                n.e(686398),
                 n.e(714144),
                 n.e(102717),
                 n.e(458855),
@@ -919,7 +919,7 @@ function E(e) {
                 }));
     }
 }
-class A extends i.A {
+class f extends i.A {
     actions = { AUTO_MODERATION_CONTENT_DELETED: E };
 }
-let f = new A();
+let A = new f();

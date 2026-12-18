@@ -1,0 +1,41 @@
+.notificationsIcon_CF-7-7 {
+    display: block
+}
+
+.full-motion .badgeTransition_CF-7-7 {
+    transition: all .2s cubic-bezier(0, 0, .2, 1.1)
+}
+
+.grayBadge_CF-7-7 {
+    background-color: var(--background-mod-strong) !important;
+    color: var(--white);
+    font-size: 10px
+}
+
+.grayBadge_CF-7-7.selected_CF-7-7 {
+    background-color: var(--interactive-text-active) !important;
+    color: var(--background-base-lowest)
+}
+
+.favoritesEmptyStateTitle_1Y3_kc {
+    color: var(--text-default);
+    text-transform: none
+}
+
+.favoritesEmptyStateBody_1Y3_kc,
+.favoritesEmptyStateTitle_1Y3_kc {
+    margin-inline: auto;
+    max-width: 321px;
+    text-align: center
+}
+
+.favoritesEmptyStateBody_1Y3_kc {}
+
+.container_z8gbfs {
+    background: var(--background-gradient-lower, var(--background-base-lower));
+    border-top: 1px solid var(--app-frame-border);
+    flex: 1 1 auto;
+    position: relative
+}
+
+/*# sourceMappingURL=37dbc806c28ead18.css.map*/

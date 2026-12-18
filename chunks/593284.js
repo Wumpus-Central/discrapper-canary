@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(545442),
     _ = n(265872),
     E = n(442433),
-    A = n(148480),
-    f = n(964486),
+    f = n(148480),
+    A = n(964486),
     h = n(775602),
     I = n(793574),
     p = n(688810),
@@ -53,7 +53,7 @@ function k(e) {
                   children: (e, r) => {
                       let { isShown: s } = r;
                       return (0, i.jsx)(
-                          A.A,
+                          f.A,
                           {
                               ref: d,
                               selected: s,
@@ -92,13 +92,13 @@ function k(e) {
                                           n.e(189673),
                                           n.e(88342),
                                           n.e(936320),
-                                          n.e(797558),
-                                          n.e(576432),
                                           n.e(311802),
                                           n.e(538887),
                                           n.e(698965),
-                                          n.e(451162),
+                                          n.e(797558),
+                                          n.e(576432),
                                           n.e(229787),
+                                          n.e(451162),
                                           n.e(576665),
                                           n.e(235313),
                                           n.e(41991),
@@ -111,28 +111,28 @@ function k(e) {
                                           n.e(624198),
                                           n.e(939171),
                                           n.e(830221),
-                                          n.e(245996),
                                           n.e(144472),
-                                          n.e(700792),
+                                          n.e(245996),
                                           n.e(60086),
-                                          n.e(552172),
                                           n.e(86169),
                                           n.e(834552),
+                                          n.e(700792),
                                           n.e(993103),
                                           n.e(856753),
                                           n.e(175938),
-                                          n.e(529422),
-                                          n.e(823427),
+                                          n.e(552172),
                                           n.e(649520),
                                           n.e(242204),
                                           n.e(468783),
+                                          n.e(529422),
+                                          n.e(823427),
                                           n.e(708757),
                                           n.e(493014),
-                                          n.e(309291),
                                           n.e(495861),
-                                          n.e(307059),
+                                          n.e(309291),
                                           n.e(349644),
                                           n.e(854037),
+                                          n.e(307059),
                                           n.e(522261),
                                           n.e(825486),
                                           n.e(678195),
@@ -165,10 +165,10 @@ function k(e) {
 function F(e) {
     let { popoutProps: t, roleId: n, guildId: a, channelId: l } = e,
         u = r.useRef(null);
-    ((0, f.Ay)(() => {
+    ((0, A.Ay)(() => {
         t.setPopoutRef?.(u.current);
     }),
-        (0, f.l0)(() => {
+        (0, A.l0)(() => {
             t.setPopoutRef?.(null);
         }));
     let _ = (0, T.A)(a),
@@ -180,7 +180,7 @@ function F(e) {
             },
             [a],
         ),
-        A = (0, o.yK)(
+        f = (0, o.yK)(
             [D.Ay, M.default],
             () => {
                 let e = D.Ay.getMembers(a),
@@ -204,9 +204,9 @@ function F(e) {
         p = r.useMemo(
             () =>
                 null != h
-                    ? A.map((e) => (0, i.jsx)(k, { member: e, guildId: a, channelId: l, role: h }, e.userId))
+                    ? f.map((e) => (0, i.jsx)(k, { member: e, guildId: a, channelId: l, role: h }, e.userId))
                     : [],
-            [l, a, h, A],
+            [l, a, h, f],
         );
     return null == h
         ? null
@@ -239,13 +239,13 @@ n.d(
         A: function (e) {
             let { roleId: t, channelId: n, roleName: a, guildId: s, children: d, inlinePreview: c = !1 } = e,
                 { analyticsLocations: E } = (0, p.Ay)(I.A.ROLE_MENTION),
-                A = (0, C.A)(s, t),
-                f = (0, o.bG)([h.Ay], () => h.Ay.roleStyle),
+                f = (0, C.A)(s, t),
+                A = (0, o.bG)([h.Ay], () => h.Ay.roleStyle),
                 m = (0, o.bG)([v.A], () => (null == s || null == t ? null : v.A.getRole(s, t))),
                 g = (0, R.jV)(s, m),
                 T = !c && null != m && !(0, O.Qv)(m),
-                y = T && "dot" === f,
-                L = T && "username" === f,
+                y = T && "dot" === A,
+                L = T && "username" === A,
                 b = g && null != m ? m.colorStrings : null,
                 D = r.useRef(null);
             function P(e) {
@@ -255,7 +255,7 @@ n.d(
                     color: L ? m.color : null,
                     roleColors: L ? b : null,
                     ...e,
-                    onContextMenu: c ? void 0 : A,
+                    onContextMenu: c ? void 0 : f,
                     children: [
                         y &&
                             null != m.color &&

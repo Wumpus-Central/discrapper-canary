@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(969151),
     _ = n(108959),
     E = n(449571),
-    A = n(628983),
-    f = n(71855),
+    f = n(628983),
+    A = n(71855),
     h = n(91242),
     I = n(326843),
     p = n(210954),
@@ -39,8 +39,8 @@ let G = (0, a.Fe)({
                 n.e(509793),
                 n.e(698547),
                 n.e(964602),
-                n.e(638114),
                 n.e(878741),
+                n.e(638114),
                 n.e(983884),
                 n.e(864905),
                 n.e(891559),
@@ -69,13 +69,13 @@ class B extends r.PureComponent {
                 inPopoutWindow: u,
                 activityPIPWindow: _,
                 chatOpen: E,
-                callChatSidebarWidth: A,
-                showConjureAppPictureInPictures: f,
+                callChatSidebarWidth: f,
+                showConjureAppPictureInPictures: A,
             } = this.props,
             { selectedPIPWindowHeight: h } = this.state,
             I = document.body.style.getPropertyValue("--custom-guild-sidebar-width"),
             p = "" !== I ? parseInt(I, 10) : 240,
-            S = c.width - p - (E ? A : 0);
+            S = c.width - p - (E ? f : 0);
         return (0, i.jsxs)(T.ic, {
             children: [
                 (0, i.jsx)(g.Ay, {
@@ -94,7 +94,7 @@ class B extends r.PureComponent {
                     resizeConfig: k,
                     getDockedRectPositionY: d,
                 }),
-                f
+                A
                     ? (0, i.jsx)(G, {
                           maxX: r,
                           maxY: a,
@@ -118,7 +118,7 @@ class B extends r.PureComponent {
         this.setState({ selectedPIPWindowHeight: e });
     };
 }
-let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e) => {
+let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, f.A, C.Ay, h.A], (e) => {
     let t,
         { popoutWindowKey: n, popoutWindowHasTitleBar: i = !1, showConjureAppPictureInPictures: r = !1 } = e,
         a = N.A.getWindowOpen(v.MLl.CHANNEL_CALL_POPOUT),
@@ -128,7 +128,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
         p = null != o && !(0, _.A)(E, R.A, L.Ay),
         m = d.Ay.getActivityPanelMode(),
         g = p && m === P.Gd.PANEL,
-        T = null != o && null != E && A.A.getSelectedParticipant(E)?.type === M.lp.ACTIVITY,
+        T = null != o && null != E && f.A.getSelectedParticipant(E)?.type === M.lp.ACTIVITY,
         O = (0, U.ny)(h.A.getMainFrame()),
         w = O?.data.layoutMode === U.y0.FOCUSED,
         G = null != n,
@@ -155,7 +155,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
         $ = C.Ay.callChatSidebarWidth,
         z = L.Ay.getVoiceChannelId(),
         X = L.Ay.getChannelId() === z,
-        q = null != z && A.A.getChatOpen(z),
+        q = null != z && f.A.getChatOpen(z),
         Q = g || T,
         J = Q && null != o && (0, c.q)(o.applicationId),
         Z = !Q && null != t && X;
@@ -167,7 +167,7 @@ let V = l.Ay.connectStores([N.A, d.Ay, b.A, R.A, L.Ay, y.A, A.A, C.Ay, h.A], (e)
         maxY: B.height,
         dockedRect: y.A.getDockedRect(t?.id ?? ""),
         getDockedRectPositionY: function (e) {
-            return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, f.LI)({ isPopoutWindow: G }) : e;
+            return G && (0, S.q)({ withTitleBar: i, isFullScreen: k }) ? e - (0, A.LI)({ isPopoutWindow: G }) : e;
         },
         appContext: V,
         roundCorners: !J,

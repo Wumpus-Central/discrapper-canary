@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(305866),
     _ = n(516521),
     E = n(534514),
-    A = n(866665),
-    f = n(39623),
+    f = n(866665),
+    A = n(39623),
     h = n(97808),
     I = n(778712),
     p = n(265872),
@@ -85,12 +85,12 @@ function M(e) {
                       lastUser: R.Ay.getName(n, r, t[t.length - 1]),
                   })
                 : d;
-    return (0, i.jsx)(A.m, {
+    return (0, i.jsx)(f.m, {
         text: c,
         children: (0, i.jsxs)("div", {
             className: s()(D.Mj, l),
             children: [
-                (0, i.jsx)(f.EyeIcon, { size: "xs", color: "currentColor", className: D.N0 }),
+                (0, i.jsx)(A.EyeIcon, { size: "xs", color: "currentColor", className: D.N0 }),
                 (0, i.jsx)("span", { "aria-hidden": "true", children: t.length }),
             ],
         }),
@@ -109,9 +109,9 @@ n.d(
                     className: u,
                     compact: _ = !1,
                     disableInteraction: E = !1,
-                    maxVisibleUsers: A = 3,
+                    maxVisibleUsers: f = 3,
                 } = e,
-                f = r.useRef(null),
+                A = r.useRef(null),
                 S = (0, T.A)(),
                 [R, b] = r.useState(!1),
                 v = r.useRef(new c.J_(150, () => b(!1))),
@@ -155,8 +155,8 @@ n.d(
                                         n.e(936320),
                                         n.e(797558),
                                         n.e(576432),
-                                        n.e(451162),
                                         n.e(229787),
+                                        n.e(451162),
                                         n.e(576665),
                                         n.e(715038),
                                         n.e(624198),
@@ -182,7 +182,7 @@ n.d(
             if (0 === w.length) return null;
             if (_)
                 return (0, i.jsx)(M, {
-                    maxVisibleUsers: A,
+                    maxVisibleUsers: f,
                     users: w,
                     guildId: a,
                     channelId: t,
@@ -190,7 +190,7 @@ n.d(
                     participantType: l.type,
                 });
             let F = o()(w)
-                .take(A)
+                .take(f)
                 .map((e) =>
                     (0, i.jsx)(
                         h.eu,
@@ -200,10 +200,10 @@ n.d(
                 )
                 .value();
             return (
-                w.length > A &&
+                w.length > f &&
                     (F[F.length - 1] = (0, i.jsxs)(
                         "div",
-                        { className: D.ju, children: ["+", w.length - A + 1] },
+                        { className: D.ju, children: ["+", w.length - f + 1] },
                         "overflow",
                     )),
                 (0, i.jsx)(g.A, {
@@ -212,7 +212,7 @@ n.d(
                         onMouseEnter: G,
                         onMouseLeave: x,
                         children: (0, i.jsx)(p.Y, {
-                            targetElementRef: f,
+                            targetElementRef: A,
                             renderPopout: () =>
                                 (0, i.jsx)(P, {
                                     participantType: l.type,
@@ -224,7 +224,7 @@ n.d(
                                 }),
                             shouldShow: R && !S,
                             position: "top",
-                            children: () => (0, i.jsx)("div", { ref: f, className: s()(D.Mj, u), children: F }),
+                            children: () => (0, i.jsx)("div", { ref: A, className: s()(D.Mj, u), children: F }),
                         }),
                     }),
                 })

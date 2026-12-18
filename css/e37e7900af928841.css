@@ -1,0 +1,67 @@
+.header_lqGeMc {
+    margin-top: -16px;
+    width: 100%
+}
+
+.headerArtWrapper_lqGeMc {
+    margin-inline: -16px -32px;
+    position: relative;
+    width: calc(100% + 32px)
+}
+
+.headerArt_lqGeMc {
+    background-position: 50%;
+    background-size: cover;
+    border-radius: 16px;
+    padding-top: 25%;
+    width: 100%
+}
+
+.headerArtPlaceholder_lqGeMc {
+    padding-top: 12%
+}
+
+.theme-dark .headerArtPlaceholder_lqGeMc {
+    background-color: var(--background-base-lowest)
+}
+
+.theme-light .headerArtPlaceholder_lqGeMc {
+    background-color: var(--background-base-lower)
+}
+
+.editButtonContainer_lqGeMc {
+    bottom: min(24px, 2vw);
+    inset-inline-end: min(24px, 2vw);
+    opacity: 0;
+    position: absolute;
+    transition: opacity .1s ease-in-out
+}
+
+.editButtonContainer_lqGeMc:focus-within,
+.headerArtWrapper_lqGeMc:hover .editButtonContainer_lqGeMc {
+    opacity: 1
+}
+
+.headerIcon_lqGeMc {
+    background-color: var(--background-base-low);
+    border: 4px solid var(--background-base-low);
+    margin-bottom: 16px;
+    margin-top: -50px
+}
+
+.headerName_lqGeMc {
+    align-items: center;
+    display: flex;
+    gap: 8px
+}
+
+.inviteButton_lqGeMc {
+    margin-inline-start: auto
+}
+
+.titleWrapper_lqGeMc {
+    display: flex;
+    flex-direction: column
+}
+
+/*# sourceMappingURL=e37e7900af928841.css.map*/

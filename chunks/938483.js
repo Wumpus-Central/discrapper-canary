@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(335180),
     _ = n(85109),
     E = n(594061),
-    A = n(617617),
-    f = n(203982),
+    f = n(617617),
+    A = n(203982),
     h = n(652215);
 let I = (0, c.Fe)({
     createPromise: () =>
@@ -101,8 +101,8 @@ let I = (0, c.Fe)({
             n.e(952068),
             n.e(768289),
             n.e(772565),
-            n.e(534078),
-            n.e(847313),
+            n.e(593932),
+            n.e(613538),
             n.e(228263),
             n.e(533781),
             n.e(328276),
@@ -163,7 +163,7 @@ let I = (0, c.Fe)({
             n.e(918347),
             n.e(102247),
             n.e(689521),
-            n.e(110095),
+            n.e(237403),
             n.e(942305),
             n.e(147637),
             n.e(84993),
@@ -179,7 +179,7 @@ let I = (0, c.Fe)({
             n.e(790484),
             n.e(631323),
             n.e(464452),
-            n.e(381673),
+            n.e(686398),
             n.e(714144),
             n.e(102717),
             n.e(458855),
@@ -519,7 +519,7 @@ n.d(
                 { analyticsLocations: C } = (0, d.Ay)(o.A.NOTIFICATION_CENTER),
                 [O, R] = r.useState(!1),
                 [y, L] = [
-                    (0, a.bG)([A.A], () => A.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
+                    (0, a.bG)([f.A], () => f.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
                     r.useCallback((e) => {
                         E.wc.updateAsync(
                             "inbox",
@@ -532,7 +532,7 @@ n.d(
                     }, []),
                 ],
                 { showTutorial: b, setSeenTutorial: D } =
-                    ((t = (0, a.bG)([A.A], () => A.A.settings.inbox?.viewedTutorial ?? !1)),
+                    ((t = (0, a.bG)([f.A], () => f.A.settings.inbox?.viewedTutorial ?? !1)),
                     (n = r.useCallback(() => {
                         E.wc.updateAsync(
                             "inbox",
@@ -554,9 +554,9 @@ n.d(
                 );
             r.useEffect(
                 () => (
-                    f._.subscribe(h.jej.TOGGLE_INBOX, P),
+                    A._.subscribe(h.jej.TOGGLE_INBOX, P),
                     () => {
-                        f._.unsubscribe(h.jej.TOGGLE_INBOX, P);
+                        A._.unsubscribe(h.jej.TOGGLE_INBOX, P);
                     }
                 ),
                 [P],

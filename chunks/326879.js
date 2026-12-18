@@ -1,1 +1,1 @@
-e.exports = { j: "noChannel_RvzdCg", A: "noChannelFavorites_RvzdCg" };
+e.exports = { j: "noChannel_RvzdCg" };

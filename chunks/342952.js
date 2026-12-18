@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(140735),
     _ = n(95362),
     E = n(939249),
-    A = n(97808),
-    f = n(305866),
+    f = n(97808),
+    A = n(305866),
     h = n(265872),
     I = n(442433),
     p = n(538451),
@@ -45,13 +45,13 @@ function O(e) {
         } = e,
         _ = C(l),
         E = c ? n - 1 : Math.min(t.length, n),
-        f = E - 1,
+        A = E - 1,
         h = o()(t)
             .take(E)
             .map((e, t) => {
                 let n = m.Ay.getNickname(r, a, e) ?? g.Ay.getName(e),
-                    o = s()(N.my, _, t === f && !c && N.NE),
-                    E = (0, i.jsx)(A.eu, { src: e.getAvatarURL(r, (0, T.FT)(l)), size: l, "aria-hidden": !0 });
+                    o = s()(N.my, _, t === A && !c && N.NE),
+                    E = (0, i.jsx)(f.eu, { src: e.getAvatarURL(r, (0, T.FT)(l)), size: l, "aria-hidden": !0 });
                 return (0, i.jsx)(
                     "li",
                     {
@@ -141,7 +141,7 @@ n.d(
                     channelId: d,
                     className: c,
                     size: u = T._3.SIZE_24,
-                    overflowCountVariant: A,
+                    overflowCountVariant: f,
                     overflowCountColor: g = "interactive-text-default",
                     overflowCountClassName: C,
                     popoutClassName: y,
@@ -204,7 +204,7 @@ n.d(
                                           "aria-label": S.intl.formatToPlainString(S.t.R8Z8Qr, { count: W }),
                                           children: (0, i.jsx)(R, {
                                               count: W,
-                                              textVariant: A,
+                                              textVariant: f,
                                               color: "interactive-text-default" === g ? "currentColor" : g,
                                               size: u,
                                               className: C,
@@ -216,7 +216,7 @@ n.d(
                               (0, i.jsx)(h.Y, {
                                   targetElementRef: H,
                                   renderPopout: () =>
-                                      (0, i.jsx)(f.l, {
+                                      (0, i.jsx)(A.l, {
                                           className: N.XM,
                                           "aria-label": G,
                                           "aria-labelledby": x,
@@ -250,8 +250,8 @@ n.d(
                                                                           n.e(936320),
                                                                           n.e(797558),
                                                                           n.e(576432),
-                                                                          n.e(451162),
                                                                           n.e(229787),
+                                                                          n.e(451162),
                                                                           n.e(576665),
                                                                           n.e(715038),
                                                                           n.e(624198),
