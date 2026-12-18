@@ -1,4 +1,4 @@
-n.d(t, { default: () => e7 });
+n.d(t, { default: () => e9 });
 var r = n(477900),
     l = n(582128),
     i = n(613412),
@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699052",
-        l = "dac46b8c0b9504165035cc133da3551e2c3c9c19".substring(0, 7),
+        n = "699054",
+        l = "df319acc2b42dffa253e8bd5d9806a44d351ed72".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797619593955", !1) : null,
+        u = null != c ? (0, eQ.A)("1797619797639", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1106,8 +1106,8 @@ let e4 = new Set([
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
         ew.WebUserSettings.POGGERMODE_PANEL,
     ]),
-    e9 = new Map([[ew.WebUserSettings.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
-function e7(e) {
+    e7 = new Map([[ew.WebUserSettings.SESSIONS_PANEL, i.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+function e9(e) {
     let { target: t, ...n } = e,
         s = eD.A.useField("query"),
         a = l.useCallback(() => {
@@ -1134,7 +1134,7 @@ function e7(e) {
               sidebarFooter: e1,
               onViewChange: function (e) {
                   e4.has(e) || (0, e2._)(e);
-                  let t = e9.get(e);
+                  let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
