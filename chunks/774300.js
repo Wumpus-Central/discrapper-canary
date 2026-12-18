@@ -3,11 +3,11 @@ var s,
     l = t(966608),
     a = t(626584),
     u = t(734057),
-    c = t(927813),
-    d = t(513391);
-let h = +c.A.Millis.SECOND + 10;
+    d = t(927813),
+    c = t(513391);
+let h = +d.A.Millis.SECOND + 10;
 var r = (((s = {})[(s.GROUP_DM = 0)] = "GROUP_DM"), (s[(s.USER = 1)] = "USER"), (s[(s.CHANNEL = 2)] = "CHANNEL"), s);
-class v extends d.A {
+class v extends c.A {
     constructor() {
         super(new a.A("InviteQueue"), h);
     }
@@ -25,7 +25,7 @@ class v extends d.A {
                 this._sendInvite(e.channel, e.inviteKey, t, s, n);
                 break;
             case 1:
-                i.A.ensurePrivateChannel(e.user.id).then(
+                i.default.ensurePrivateChannel(e.user.id).then(
                     (i) => {
                         let l = u.A.getChannel(i);
                         null != l ? this._sendInvite(l, e.inviteKey, t, s, n) : n(null, !1);

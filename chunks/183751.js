@@ -1,0 +1,15 @@
+e.exports = {
+    kL: "container_tPzYCm",
+    hw: "voiceInviteEmbed_tPzYCm",
+    rf: "body_tPzYCm",
+    Qs: "content_tPzYCm",
+    tE: "fullWidthContent_tPzYCm",
+    RE: "facecloud_tPzYCm",
+    WD: "labels_tPzYCm",
+    $B: "sublabel_tPzYCm",
+    xk: "chin_tPzYCm",
+    ys: "glow_tPzYCm",
+    r$: "dots_tPzYCm",
+    qr: "footer_tPzYCm",
+    Dq: "footerIcon_tPzYCm",
+};

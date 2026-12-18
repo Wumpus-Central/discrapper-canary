@@ -861,7 +861,8 @@ function tv(e) {
                     "aria-label": em.intl.string(em.t.oeb1vg),
                     tabIndex: i,
                     onClick: () => {
-                        ((0, el.WD)({ targetUserId: t, tab: I.ZS }), e6.A.openPrivateChannel({ recipientIds: t }));
+                        ((0, el.WD)({ targetUserId: t, tab: I.ZS }),
+                            e6.default.openPrivateChannel({ recipientIds: t }));
                     },
                 }),
             }),
@@ -1818,7 +1819,9 @@ function nL(e) {
         onMouseLeave: () => o(!1),
         onClick: function () {
             let e = tf.A.getDMFromUserId(t.user.id);
-            (null != e ? (0, nT.pX)(eh.BVt.CHANNEL(eh.ME, e)) : e6.A.openPrivateChannel({ recipientIds: t.user.id }),
+            (null != e
+                ? (0, nT.pX)(eh.BVt.CHANNEL(eh.ME, e))
+                : e6.default.openPrivateChannel({ recipientIds: t.user.id }),
                 (0, el.WD)({ targetUserId: t.user.id, tab: I.x3 }),
                 s?.());
         },

@@ -114,7 +114,7 @@ n.d(
             (n
                 ? ((d.allow = r.WQ(d.allow, e)), (d.deny = r.TF(d.deny, e)))
                 : ((d.allow = r.TF(d.allow, e)), (d.deny = r.WQ(d.deny, e))),
-                s.A.updatePermissionOverwrite(t.id, d));
+                s.default.updatePermissionOverwrite(t.id, d));
         },
         e7: p,
         gt: function (t, e) {

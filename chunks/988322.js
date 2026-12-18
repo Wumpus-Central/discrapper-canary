@@ -1,0 +1,15 @@
+e.exports = {
+    no: "board_W0dPG2",
+    KE: "toolbar_W0dPG2",
+    $P: "search_W0dPG2",
+    Eh: "projectFilter_W0dPG2",
+    Kr: "lanesScroller_W0dPG2",
+    YB: "columns_W0dPG2",
+    fi: "column_W0dPG2",
+    Xi: "laneHeading_W0dPG2",
+    su: "cardsScroller_W0dPG2",
+    kR: "cards_W0dPG2",
+    Nr: "card_W0dPG2",
+    yu: "metadata_W0dPG2",
+    p$: "cardLink_W0dPG2",
+};

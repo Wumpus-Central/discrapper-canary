@@ -1,101 +1,107 @@
 var i = n(830845),
-    r = n(463347),
-    a = n(334465),
-    s = n(652215),
-    l = n(746080);
+    r = n(648787),
+    a = n(463347),
+    s = n(334465),
+    l = n(652215),
+    o = n(746080);
 n(901123);
-var o = n(146587),
-    d = n(817784),
-    u = n(629592),
-    c = n(687718),
-    _ = n(556406);
-let E = s.BVt.CHANNEL(r.pv.guildId(), r.pv.channelId(), ":messageId?"),
-    f = s.BVt.CHANNEL(r.pv.guildId()),
-    A = s.BVt.CHANNEL(r.pv.guildId(), ":page"),
-    h = [
-        { page: "friends", path: s.BVt.FRIENDS, exact: !0 },
-        { page: "collectibles_shop", path: s.BVt.COLLECTIBLES_SHOP },
-        { page: "quests", path: s.BVt.QUEST_HOME },
-        { page: "nitro", path: s.BVt.APPLICATION_STORE },
-        { page: "discover", path: s.BVt.GLOBAL_DISCOVERY },
-        { page: "discover", path: s.BVt.GUILD_DISCOVERY },
-        { page: "message_requests", path: s.BVt.MESSAGE_REQUESTS },
-        { page: "icymi", path: s.BVt.ICYMI },
-        { page: "library", path: s.BVt.APPLICATION_LIBRARY },
-        { page: "family_center", path: s.BVt.FAMILY_CENTER },
-        { page: "my_projects", path: s.BVt.CONJURE },
-        { page: "notifications", path: s.BVt.CHANNEL("@inbox"), exact: !0 },
+var d = n(146587),
+    u = n(817784),
+    c = n(629592),
+    _ = n(687718),
+    E = n(556406);
+let f = l.BVt.CHANNEL(a.pv.guildId(), a.pv.channelId(), ":messageId?"),
+    A = l.BVt.CHANNEL(a.pv.guildId()),
+    h = l.BVt.CHANNEL(a.pv.guildId(), ":page"),
+    I = [
+        { page: "friends", path: l.BVt.FRIENDS, exact: !0 },
+        { page: "collectibles_shop", path: l.BVt.COLLECTIBLES_SHOP },
+        { page: "quests", path: l.BVt.QUEST_HOME },
+        { page: "nitro", path: l.BVt.APPLICATION_STORE },
+        { page: "discover", path: l.BVt.GLOBAL_DISCOVERY },
+        { page: "discover", path: l.BVt.GUILD_DISCOVERY },
+        { page: "message_requests", path: l.BVt.MESSAGE_REQUESTS },
+        { page: "icymi", path: l.BVt.ICYMI },
+        { page: "library", path: l.BVt.APPLICATION_LIBRARY },
+        { page: "family_center", path: l.BVt.FAMILY_CENTER },
+        { page: "my_projects", path: l.BVt.CONJURE },
+        { page: "notifications", path: l.BVt.CHANNEL("@inbox"), exact: !0 },
     ],
-    I = {
-        friends: () => o.intl.string(o.t.TdEu5X),
-        collectibles_shop: () => o.intl.string(o.t.pWG4ze),
-        quests: () => o.intl.string(o.t.JALI2K),
-        nitro: () => o.intl.string(o.t.Ipxkog),
-        discover: () => o.intl.string(o.t["4nEZLk"]),
-        message_requests: () => o.intl.string(o.t.e7GWjQ),
-        icymi: () => o.intl.string(o.t["jnXV/V"]),
-        library: () => o.intl.string(o.t.cw57ar),
-        family_center: () => o.intl.string(c.default.RZqaJn),
-        my_projects: () => o.intl.string(d.default.uk6jhJ),
-        notifications: () => o.intl.string(o.t.HcoRu0),
-        [l.VV.CONJURE]: () => o.intl.string(d.default.uk6jhJ),
-        [l.VV.CONJURE_PROJECT]: () => o.intl.string(d.default.uk6jhJ),
-        [l.VV.ROLE_SUBSCRIPTIONS]: () => o.intl.string(o.t["KzCF/6"]),
-        [l.VV.GAME_SHOP]: () => o.intl.string(o.t.vyaWs7),
-        [l.VV.GUILD_SHOP]: () => o.intl.string(o.t.al5EXL),
-        [l.VV.MEMBER_APPLICATIONS]: () => o.intl.string(o.t.oclz3Z),
-        [l.VV.MEMBER_SAFETY]: () => o.intl.string(o.t.oclz3Z),
-        [l.VV.GUILD_HOME]: () => o.intl.string(o.t.VbpLyU),
-        [l.VV.CHANNEL_BROWSER]: () => o.intl.string(o.t.et6wav),
-        [l.VV.CUSTOMIZE_COMMUNITY]: () => o.intl.string(o.t.h9mGOP),
-        [l.VV.GUILD_BOOSTS]: () => o.intl.string(_.default.yv3DJJ),
-        [l.VV.GAME_SERVERS]: () => o.intl.string(u.default.vCzwM7),
-        [l.VV.GUILD_OFFICIAL_MESSAGES]: () => o.intl.string(o.t.xHEzFh),
-        [l.VV.GUILD_SPACE]: () => o.intl.string(o.t["04IVMq"]),
+    p = {
+        friends: () => d.intl.string(d.t.TdEu5X),
+        collectibles_shop: () => d.intl.string(d.t.pWG4ze),
+        quests: () => d.intl.string(d.t.JALI2K),
+        nitro: () => d.intl.string(d.t.Ipxkog),
+        discover: () => d.intl.string(d.t["4nEZLk"]),
+        message_requests: () => d.intl.string(d.t.e7GWjQ),
+        icymi: () => d.intl.string(d.t["jnXV/V"]),
+        library: () => d.intl.string(d.t.cw57ar),
+        family_center: () => d.intl.string(_.default.RZqaJn),
+        my_projects: () => d.intl.string(u.default.uk6jhJ),
+        notifications: () => d.intl.string(d.t.HcoRu0),
+        [o.VV.CONJURE]: () => d.intl.string(u.default.uk6jhJ),
+        [o.VV.CONJURE_PROJECT]: () => d.intl.string(u.default.uk6jhJ),
+        [o.VV.ROLE_SUBSCRIPTIONS]: () => d.intl.string(d.t["KzCF/6"]),
+        [o.VV.GAME_SHOP]: () => d.intl.string(d.t.vyaWs7),
+        [o.VV.GUILD_SHOP]: () => d.intl.string(d.t.al5EXL),
+        [o.VV.MEMBER_APPLICATIONS]: () => d.intl.string(d.t.oclz3Z),
+        [o.VV.MEMBER_SAFETY]: () => d.intl.string(d.t.oclz3Z),
+        [o.VV.GUILD_HOME]: () => d.intl.string(d.t.VbpLyU),
+        [o.VV.CHANNEL_BROWSER]: () => d.intl.string(d.t.et6wav),
+        [o.VV.CUSTOMIZE_COMMUNITY]: () => d.intl.string(d.t.h9mGOP),
+        [o.VV.GUILD_BOOSTS]: () => d.intl.string(E.default.yv3DJJ),
+        [o.VV.GAME_SERVERS]: () => d.intl.string(c.default.vCzwM7),
+        [o.VV.GUILD_OFFICIAL_MESSAGES]: () => d.intl.string(d.t.xHEzFh),
+        [o.VV.GUILD_SPACE]: () => d.intl.string(d.t["04IVMq"]),
     };
-function p(e) {
+function m(e) {
     let { pathname: t = "" } = (0, i.Rr)(e),
-        n = (0, a.B)(t, { path: A });
-    if (null != n && (0, l.jq)(n.params.page)) return { page: n.params.page, guildId: n.params.guildId };
-    let r = h.find((e) => {
+        n = (0, s.B)(t, { path: h });
+    if (null != n && (0, o.jq)(n.params.page)) return { page: n.params.page, guildId: n.params.guildId };
+    let r = I.find((e) => {
         let { path: n, exact: i } = e;
         return !0 === i ? t === n : t === n || t.startsWith(`${n}/`);
     });
     return { page: r?.page ?? "other", guildId: null };
 }
-function m(e) {
+function g(e) {
     let { pathname: t, search: n = "", hash: i = "" } = e;
-    if (t === s.BVt.APP || t.startsWith(`${s.BVt.APP}/`)) return null;
-    let r = `${t}${n}${i}`,
-        { page: l } = p(r);
-    return "other" === l && null != (0, a.B)(t, { path: f })
-        ? null
-        : { kind: "route", routePath: r, routeLabel: I[l]?.() ?? o.intl.string(o.t["/7xJCF"]) };
+    if (t === l.BVt.APP || t.startsWith(`${l.BVt.APP}/`)) return null;
+    let a = `${t}${n}${i}`,
+        { page: o } = m(a);
+    if ("other" === o && null != (0, s.B)(t, { path: A })) {
+        let e = (0, s.B)(t, { path: A, exact: !0 }),
+            n = null == e ? void 0 : (0, r.Qp)(e.params.guildId);
+        return null == n || n.navigation.remembersSelection
+            ? null
+            : { kind: "route", routePath: a, routeLabel: n.identity.getDisplayName() };
+    }
+    return { kind: "route", routePath: a, routeLabel: p[o]?.() ?? d.intl.string(d.t["/7xJCF"]) };
 }
 n.d(
     t,
     {},
     {
         C2: function () {
-            return { kind: "route", routePath: s.BVt.FRIENDS, routeLabel: o.intl.string(o.t.TdEu5X) };
+            return { kind: "route", routePath: l.BVt.FRIENDS, routeLabel: d.intl.string(d.t.TdEu5X) };
         },
         Pp: function (e, t) {
             return "route" === e.kind
                 ? "route" === t.kind && e.routePath === t.routePath
                 : "channel" === t.kind && e.channelId === t.channelId;
         },
-        aZ: p,
+        aZ: m,
         dR: function (e) {
             let { pathname: t, search: n, hash: r } = (0, i.Rr)(e),
-                o = m({ pathname: t, search: n, hash: r });
-            if (null != o) return o;
-            let d = (0, a.B)(t, { path: E, exact: !0 });
-            if (null == d || (0, l.jq)(d.params.channelId)) return null;
+                a = g({ pathname: t, search: n, hash: r });
+            if (null != a) return a;
+            let d = (0, s.B)(t, { path: f, exact: !0 });
+            if (null == d || (0, o.jq)(d.params.channelId)) return null;
             let { guildId: u, channelId: c } = d.params;
-            return { kind: "channel", channelId: c, guildId: u === s.ME ? null : u };
+            return { kind: "channel", channelId: c, guildId: u === l.ME ? null : u };
         },
         nd: function (e) {
-            let { page: t } = p(e);
+            let { page: t } = m(e);
             switch (t) {
                 case "friends":
                 case "quests":
@@ -103,12 +109,12 @@ n.d(
                     return t;
                 case "collectibles_shop":
                     return "shop";
-                case l.VV.CONJURE:
+                case o.VV.CONJURE:
                     return "conjure";
                 default:
                     return "other";
             }
         },
-        rv: m,
+        rv: g,
     },
 );

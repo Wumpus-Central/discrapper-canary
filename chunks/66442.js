@@ -11,11 +11,11 @@ var a = n(477900),
     m = n(95477),
     _ = n(308528),
     A = n(964486),
-    p = n(793574),
-    v = n(688810),
-    y = n(571694),
-    x = n(47167),
-    f = n(734057),
+    f = n(793574),
+    p = n(688810),
+    v = n(571694),
+    y = n(47167),
+    x = n(734057),
     D = n(129230),
     g = n(396787),
     C = n(652215),
@@ -32,16 +32,16 @@ function E(e) {
             className: m,
             allowRemovingIcon: _ = !0,
         } = e,
-        A = void 0 !== n ? n : t?.icon != null ? (0, y.Y)(t, 120) : null,
-        { analyticsLocations: x } = (0, v.Ay)(o, p.A.GROUP_DM_ICON_EDITOR),
-        f = c ? 32 : 64;
+        A = void 0 !== n ? n : t?.icon != null ? (0, v.Y)(t, 120) : null,
+        { analyticsLocations: y } = (0, p.Ay)(o, f.A.GROUP_DM_ICON_EDITOR),
+        x = c ? 32 : 64;
     return (0, a.jsxs)("div", {
         className: s()(I.r2, m),
         children: [
             (0, a.jsxs)(r.D, {
                 className: s()(I.zc, { [I.ud]: c }),
                 "aria-label": j.intl.string(j.t["0qPSMV"]),
-                onClick: () => (0, g.F5)(i, x),
+                onClick: () => (0, g.F5)(i, y),
                 children: [
                     null != A
                         ? (0, a.jsx)("img", { src: A, alt: "", className: I.Dp })
@@ -49,8 +49,8 @@ function E(e) {
                               className: I.Pz,
                               children: (0, a.jsx)(d.GroupIcon, {
                                   size: "custom",
-                                  width: f,
-                                  height: f,
+                                  width: x,
+                                  height: x,
                                   color: "currentColor",
                               }),
                           }),
@@ -89,13 +89,13 @@ n.d(
                     closeOrShowDiscardChangesAlert: r,
                     location: d,
                 } = e,
-                u = (0, o.bG)([f.A], () => f.A.getChannel(t)),
+                u = (0, o.bG)([x.A], () => x.A.getChannel(t)),
                 h = u?.name,
-                y = (0, x.e5)(u),
+                v = (0, y.e5)(u),
                 [b, w] = i.useState(h ?? ""),
                 [T, k] = i.useState(void 0),
                 N = void 0 !== T,
-                { analyticsLocations: R } = (0, v.Ay)(d, p.A.GROUP_DM_EDIT_MODAL),
+                { analyticsLocations: R } = (0, p.Ay)(d, f.A.GROUP_DM_EDIT_MODAL),
                 G = {
                     channel_id: t,
                     channel_type: u?.type,
@@ -117,7 +117,7 @@ n.d(
             ),
             null == u)
                 ? null
-                : (0, a.jsx)(v.f5, {
+                : (0, a.jsx)(p.f5, {
                       value: R,
                       children: (0, a.jsx)("form", {
                           onSubmit: function (e) {
@@ -136,7 +136,7 @@ n.d(
                                   a || i)
                               ) {
                                   let e = {};
-                                  (a && (e.name = b), i && (e.icon = T), _.A.updateChannel(t, e, d).catch(g.XA));
+                                  (a && (e.name = b), i && (e.icon = T), _.default.updateChannel(t, e, d).catch(g.XA));
                               }
                               n();
                           },
@@ -165,7 +165,7 @@ n.d(
                                       }),
                                       (0, a.jsx)(m.k, {
                                           "aria-label": j.intl.string(j.t.GEGW3P),
-                                          placeholder: y ?? "",
+                                          placeholder: v ?? "",
                                           maxLength: 100,
                                           value: b,
                                           onChange: w,

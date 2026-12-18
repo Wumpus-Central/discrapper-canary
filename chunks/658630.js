@@ -1,0 +1,15 @@
+e.exports = {
+    kL: "container_-gheRb",
+    Gt: "gameIcon_-gheRb",
+    T_: "gameIconImage_-gheRb",
+    U_: "gameIconButton_-gheRb",
+    Fz: "extraGamesContainer_-gheRb",
+    ZS: "extraGameRow_-gheRb",
+    oL: "extraGameItem_-gheRb",
+    tJ: "extraGameIconImage_-gheRb",
+    Fg: "extraGameOverlay_-gheRb",
+    AZ: "extraGameText_-gheRb",
+    Sy: "gameActivityLevel_-gheRb",
+    _8: "gameActivityLevelInner_-gheRb",
+    E: "favoriteGameContainer_-gheRb",
+};

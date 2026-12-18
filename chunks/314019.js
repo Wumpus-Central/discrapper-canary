@@ -1,0 +1,16 @@
+e.exports = {
+    wG: "loader_TaDMX8",
+    X9: "customHeaderForMana_TaDMX8",
+    t4: "errorBody_TaDMX8",
+    rN: "promotionBodyWrapper_TaDMX8",
+    u5: "promotionBody_TaDMX8",
+    hb: "promotionImage_TaDMX8",
+    iZ: "promotionAccountIdentifier_TaDMX8",
+    FL: "promotionAccountIdentifierAvatar_TaDMX8",
+    KZ: "promotionAccountIdentifierBody_TaDMX8",
+    EF: "promotionAccountIdentifierError_TaDMX8",
+    ex: "promotionConfirmUpgrade_TaDMX8",
+    DD: "title_TaDMX8",
+    G3: "bodyText_TaDMX8",
+    M6: "errorImage_TaDMX8",
+};

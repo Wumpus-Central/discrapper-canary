@@ -29,34 +29,37 @@ function E(e) {
     return _(e) && t;
 }
 function f(e) {
-    let t,
-        n = isNaN((t = parseInt(e.searchParams.get("ex") ?? "", 16))) ? void 0 : t * s.A.Millis.SECOND;
-    return null == n || n <= Date.now() + u;
+    let t = parseInt(e.searchParams.get("ex") ?? "", 16);
+    return isNaN(t) ? void 0 : t * s.A.Millis.SECOND;
 }
 function A(e) {
-    let t = l.A.toURLSafe(e.url);
-    return null != t && f(t);
+    let t = f(e);
+    return null == t || t <= Date.now() + u;
 }
 function h(e) {
+    let t = l.A.toURLSafe(e.url);
+    return null != t && A(t);
+}
+function I(e) {
     if (null == e) return !1;
     let t = l.A.toURLSafe(e.url);
     return (
-        null != t && !!(!(!_(t) || t.pathname.startsWith("/external/")) && (t.searchParams.has("ex") || E(t))) && f(t)
+        null != t && !!(!(!_(t) || t.pathname.startsWith("/external/")) && (t.searchParams.has("ex") || E(t))) && A(t)
     );
 }
-function I(e) {
-    return h(e.image) || e.images?.some(h) || h(e.video);
+function p(e) {
+    return I(e.image) || e.images?.some(I) || I(e.video);
 }
 n.d(
     t,
     {},
     {
         $r: function (e) {
-            return e.attachments.some(A) || e.embeds.some(I);
+            return e.attachments.some(h) || e.embeds.some(p);
         },
         AN: async function (e) {
             let t = l.A.toURLSafe(e);
-            return null != t && f(t)
+            return null != t && A(t)
                 ? ((await (async function (e) {
                       return (
                           await i.Bo.post({
@@ -71,6 +74,7 @@ n.d(
         BX: function (e) {
             return (0, a.v4)(e);
         },
+        Dy: f,
         i: E,
         w6: function (e) {
             let t = l.A.toURLSafe(e);

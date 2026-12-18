@@ -46,7 +46,7 @@ async function O(e) {
                       let i = h.A.getVoiceStateForSession(t, n) ?? h.A.getVoiceStateForUser(t),
                           r = i?.channelId;
                       if (null == r) return null;
-                      let a = A.A.getChannel(r) ?? (await s.A.openChannel(r));
+                      let a = A.A.getChannel(r) ?? (await s.default.openChannel(r));
                       return a?.type === S.rbe.GUILD_VOICE && a.application_id === e ? a.id : null;
                   })(D, n, v?.session_id ?? R)
                 : null;

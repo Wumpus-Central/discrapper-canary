@@ -1,0 +1,66 @@
+.toggle_8NjhrI {
+    background: var(--background-base-lowest);
+    border-radius: var(--radius-sm);
+    gap: var(--space-4);
+    padding: var(--space-4)
+}
+
+.option_8NjhrI,
+.toggle_8NjhrI {
+    align-items: center;
+    display: flex
+}
+
+.option_8NjhrI {
+    border-radius: var(--radius-xs);
+    color: var(--text-muted);
+    cursor: pointer;
+    gap: var(--space-6);
+    justify-content: center;
+    padding: var(--space-4) var(--space-8);
+    position: relative;
+    white-space: nowrap
+}
+
+.option_8NjhrI[data-selected=true] {
+    background: var(--background-surface-high);
+    color: var(--text-strong)
+}
+
+.option_8NjhrI:has(input:disabled) {
+    color: var(--text-muted);
+    cursor: not-allowed
+}
+
+.option_8NjhrI:focus-within {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px
+}
+
+.input_8NjhrI {
+    cursor: inherit;
+    height: 100%;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    position: absolute;
+    width: 100%
+}
+
+@media (max-width:1100px) {
+    .toggle_8NjhrI {
+        display: none
+    }
+}
+
+@media (forced-colors:active) {
+    .toggle_8NjhrI {
+        border: 1px solid ButtonText
+    }
+
+    .option_8NjhrI[data-selected=true] {
+        outline: 1px solid Highlight
+    }
+}
+
+/*# sourceMappingURL=65295a64b585c2cf.css.map*/

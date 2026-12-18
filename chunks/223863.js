@@ -5,9 +5,9 @@ var n = t(435558),
     i = t(280157),
     d = t(174768),
     c = t(734057),
-    o = t(576705),
-    s = t(287809),
-    a = t(403362),
+    a = t(576705),
+    o = t(287809),
+    s = t(403362),
     p = t(507696),
     f = t(652215);
 t(146587);
@@ -20,7 +20,7 @@ function D(e) {
 function h(e) {
     if ("user" !== e.type) return (0, i.A)(e.id);
     {
-        let r = s.default.getUser(e.id);
+        let r = o.default.getUser(e.id);
         return null != r ? { type: u.rD.USER, record: r, score: 0 } : null;
     }
 }
@@ -41,8 +41,8 @@ function E(e, r) {
         (e.record.type !== f.rbe.GUILD_FORUM &&
             e.record.type !== f.rbe.GUILD_MEDIA &&
             e.record.type !== f.rbe.GUILD_DIRECTORY &&
-            o.A.can(f.xBc.VIEW_CHANNEL, e.record) &&
-            o.A.can(f.xBc.SEND_MESSAGES, e.record))
+            a.A.can(f.xBc.VIEW_CHANNEL, e.record) &&
+            a.A.can(f.xBc.SEND_MESSAGES, e.record))
     );
 }
 function A(e, r) {
@@ -61,7 +61,7 @@ function A(e, r) {
 }
 function U(e, r) {
     let t = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : E;
-    return e.filter((e) => (0, a.Vq)(e) && (e.type === u.rD.HEADER || ((0, p.N)(e) && t(e, r))));
+    return e.filter((e) => (0, s.Vq)(e) && (e.type === u.rD.HEADER || ((0, p.N)(e) && t(e, r))));
 }
 t.d(
     r,
@@ -74,20 +74,20 @@ t.d(
                 queryMode: l,
                 frequentChannels: u,
                 targetDestination: c,
-                selectedDestinations: o,
-                pinnedDestinations: s,
-                originDestination: a,
+                selectedDestinations: a,
+                pinnedDestinations: o,
+                originDestination: s,
                 channelFilter: p,
                 includeMissingDMs: f,
             } = e;
             if (t) return A(U(r, f, p));
-            let y = null != s && s.length > 0 ? s.map((e) => h(e)) : [],
+            let y = null != o && o.length > 0 ? o.map((e) => h(e)) : [],
                 D = d.A.getChannelHistory(),
                 E = D.length > 0 ? D.map((e) => (0, i.A)(e)) : [],
                 _ = u.length > 0 ? u.map((e) => (0, i.A)(e.id)) : [],
                 g = U([...y, null != c ? h(c) : null, ...E, ..._], f, p),
-                C = o?.find((e) => (0, n.isEqual)(e, a)) != null,
-                R = null == a || C ? [] : [a.id];
+                C = a?.find((e) => (0, n.isEqual)(e, s)) != null,
+                R = null == s || C ? [] : [s.id];
             return null != l
                 ? A(
                       g.filter((e) => e.type === l),
@@ -112,7 +112,7 @@ t.d(
             if (null != r) return r;
             if ("user" === e.type)
                 try {
-                    return await l.A.getOrEnsurePrivateChannel(e.id);
+                    return await l.default.getOrEnsurePrivateChannel(e.id);
                 } catch (e) {
                     return;
                 }

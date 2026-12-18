@@ -345,13 +345,13 @@ var eJ = n(808380),
     e3 = n(263577),
     e5 = n(790381),
     e2 = n(266080),
-    e6 = n(70191);
-let e4 = { [eJ.Y.XBOX]: e2.A, [eJ.Y.PLAYSTATION]: e5.A };
+    e4 = n(70191);
+let e6 = { [eJ.Y.XBOX]: e2.A, [eJ.Y.PLAYSTATION]: e5.A };
 function e9(e) {
     let { activities: t, gameProfileEntry: n, gameIconSize: l, platformIconSizePx: s } = e,
         a = (0, d.b4)(),
         o = r.useMemo(() => {
-            let e = t.find(e6.A);
+            let e = t.find(e4.A);
             if (null != a) {
                 let n = a.altId ?? a.id;
                 return t.find((e) => e.application_id === n) ?? e;
@@ -364,7 +364,7 @@ function e9(e) {
         : (function (e) {
               let { gameProfileEntry: t, gameApplication: n, gameIconSize: l, platformIconSizePx: r } = e,
                   s = t?.extra?.platform,
-                  a = null != s ? e4[s] : null,
+                  a = null != s ? e6[s] : null,
                   o =
                       null != a
                           ? (0, i.jsx)(a, { width: r, height: r, color: e0.A.colors.INTERACTIVE_ICON_DEFAULT })
@@ -510,7 +510,7 @@ function tt(e) {
             [c, g, x],
         ),
         C = (0, F.K)(_),
-        v = r.useMemo(() => n?.find(e6.A), [n]),
+        v = r.useMemo(() => n?.find(e4.A), [n]),
         D = (0, el.A)({ activity: v, user: t }),
         b = (0, et.zD)(D) ? D : void 0,
         j = r.useCallback(() => {
@@ -635,11 +635,11 @@ let tl = r.memo((e) => {
             },
             [l, c, t.id],
         ),
-        F = n.some(e6.A),
+        F = n.some(e4.A),
         G = (0, d.b4)(),
         L = r.useMemo(() => {
             let e = G?.altId ?? G?.id;
-            return null != e && n.some((t) => (0, e6.A)(t) && t.application_id === e);
+            return null != e && n.some((t) => (0, e4.A)(t) && t.application_id === e);
         }, [n, G]),
         U = C !== eZ.clD.ONLINE && C !== eZ.clD.IDLE && C !== eZ.clD.DND,
         V = (0, ey.h)(t.id),
@@ -1771,7 +1771,7 @@ let t2 = r.memo(function (e) {
     return (0, tW.fU)(s);
 });
 t2.displayName = "OverlayElapsedTime";
-let t6 = r.memo(function () {
+let t4 = r.memo(function () {
     let e = (0, t3.A)(),
         [t, n] = r.useState(() => Date.now());
     r.useEffect(() => {
@@ -1781,7 +1781,7 @@ let t6 = r.memo(function () {
     let l = (0, s.bG)([tQ.A], () => tQ.A.getDuration() ?? 0, [t]) ?? 0;
     return (0, tW.fU)(l / 1e3);
 });
-function t4(e) {
+function t6(e) {
     var t;
     let n,
         { currentUser: l, activity: a, currentGameName: o } = e,
@@ -1925,7 +1925,7 @@ function t4(e) {
                                     className: t5.p0,
                                     variant: "mono-md/bold",
                                     tag: "div",
-                                    children: (0, i.jsx)(t6, {}),
+                                    children: (0, i.jsx)(t4, {}),
                                 })
                           : null,
                 ],
@@ -1989,7 +1989,7 @@ function t9(e) {
     return (0, i.jsxs)("div", {
         className: t5.kL,
         children: [
-            (0, i.jsx)(t4, { currentUser: t, activity: n, currentGameName: l }),
+            (0, i.jsx)(t6, { currentUser: t, activity: n, currentGameName: l }),
             (0, i.jsx)("div", {
                 className: t5.vR,
                 role: "tablist",
@@ -2041,7 +2041,7 @@ function t7(e) {
         ],
     });
 }
-t6.displayName = "OverlayVoiceCallElapsedTime";
+t4.displayName = "OverlayVoiceCallElapsedTime";
 var t8 = n(594831),
     ne = n(645959),
     nt = n(812993),
@@ -2262,7 +2262,7 @@ var nE = n(814690),
     nC = n(46054),
     nv = n(997141),
     nR = n(146849),
-    nD = n(647660),
+    nD = n(953724),
     nb = n(448761),
     nj = n(470710),
     nk = n(628983),
@@ -2934,7 +2934,7 @@ var n5 = n(91868);
 function n2(e) {
     return Array.from(e).sort();
 }
-let n6 = (0, g.throttle)(
+let n4 = (0, g.throttle)(
         (e) => {
             (0, o.Y)(eZ.uss.FRIENDS, {
                 locked: b.default.isInstanceLocked(),
@@ -2946,7 +2946,7 @@ let n6 = (0, g.throttle)(
         3e3,
         { leading: !0, trailing: !1 },
     ),
-    n4 = {
+    n6 = {
         searchType: tC.n.REGEX,
         sortType: tC.r.JARO_WINKLER,
         searchStringGenerator: (e) => {
@@ -2989,7 +2989,7 @@ function n9() {
                 [e],
             )),
         [h, g] = r.useState([]);
-    (0, tv.RT)(l, c, g, n4);
+    (0, tv.RT)(l, c, g, n6);
     let m = r.useRef(null),
         E = (0, _.A)("friends-widget-messages", m),
         [f, S] = (0, s.bG)([tT.A], () => tT.A.getFavoriteTargetIdsForTab(u.x.MESSAGES), [], j.D),
@@ -3164,7 +3164,7 @@ function n9() {
         L = (0, o.Dk)(() => F, [F]),
         U = (0, o.Dk)(() => G, [G]);
     r.useEffect(() => {
-        (0 !== L.size || 0 !== U.size) && n6({ shownUserIds: n2(L), contentInventoryIds: n2(U) });
+        (0 !== L.size || 0 !== U.size) && n4({ shownUserIds: n2(L), contentInventoryIds: n2(U) });
     }, [L, U]);
     let P = r.useCallback((e) => b[e], [b]),
         V = r.useCallback(
@@ -3291,7 +3291,7 @@ let ls = r.memo(function (e) {
         })(t, l),
         I = (0, er.A)({ userId: l, guildId: n }),
         A = (0, s.bG)([eI.A], () => null != n && null != eI.A.getStreamForUser(l, n), [n, l]),
-        f = (0, s.bG)([R.A], () => R.A.findActivity(l, e6.A), [l]),
+        f = (0, s.bG)([R.A], () => R.A.findActivity(l, e4.A), [l]),
         S = (0, e1.h)(f?.application_id),
         N = (0, eN.tx)(n ?? void 0, t, g),
         T = r.useCallback(
@@ -3441,7 +3441,7 @@ function ld(e) {
             [eK.A, R.A],
             () => {
                 for (let e of Object.values(eK.A.getVoiceStatesForChannel(n))) {
-                    let t = R.A.findActivity(e.userId, e6.A);
+                    let t = R.A.findActivity(e.userId, e4.A);
                     if (t?.name != null) return t.name;
                 }
                 return null;
@@ -4217,7 +4217,7 @@ let lj = r.memo(function (e) {
                                     null == t)
                                 )
                                     return;
-                                let e = await lA.A.getOrEnsurePrivateChannel(n),
+                                let e = await lA.default.getOrEnsurePrivateChannel(n),
                                     l = eE.A.getChannel(e);
                                 if (null == l) return;
                                 !0 === t.extra.fake_inventory_item
@@ -4295,8 +4295,8 @@ let lj = r.memo(function (e) {
                                     n.e(463317),
                                     n.e(926132),
                                     n.e(723625),
-                                    n.e(893190),
                                     n.e(776273),
+                                    n.e(893190),
                                     n.e(146652),
                                     n.e(189673),
                                     n.e(797558),
@@ -4361,29 +4361,30 @@ let lj = r.memo(function (e) {
                                     n.e(926132),
                                     n.e(393336),
                                     n.e(723625),
-                                    n.e(893190),
                                     n.e(776273),
                                     n.e(713708),
+                                    n.e(893190),
                                     n.e(146652),
                                     n.e(391763),
-                                    n.e(571210),
                                     n.e(491001),
-                                    n.e(189673),
+                                    n.e(571210),
                                     n.e(88342),
+                                    n.e(189673),
                                     n.e(311802),
                                     n.e(698965),
                                     n.e(797558),
                                     n.e(576432),
                                     n.e(229787),
                                     n.e(451162),
-                                    n.e(576665),
                                     n.e(235313),
+                                    n.e(576665),
                                     n.e(579245),
+                                    n.e(319390),
                                     n.e(245996),
                                     n.e(700792),
+                                    n.e(242204),
                                     n.e(552172),
                                     n.e(838056),
-                                    n.e(242204),
                                     n.e(529422),
                                     n.e(823427),
                                     n.e(508829),
@@ -4391,8 +4392,8 @@ let lj = r.memo(function (e) {
                                     n.e(307059),
                                     n.e(581609),
                                     n.e(298199),
-                                    n.e(861649),
                                     n.e(960816),
+                                    n.e(861649),
                                     n.e(296443),
                                     n.e(123490),
                                     n.e(895049),
@@ -4422,8 +4423,9 @@ let lj = r.memo(function (e) {
                                     n.e(146652),
                                     n.e(391763),
                                     n.e(491001),
-                                    n.e(581609),
+                                    n.e(319390),
                                     n.e(146149),
+                                    n.e(581609),
                                     n.e(153416),
                                     n.e(777927),
                                 ]).then(n.bind(n, 320442));
@@ -4453,8 +4455,9 @@ let lj = r.memo(function (e) {
                                           n.e(391763),
                                           n.e(491001),
                                           n.e(676156),
-                                          n.e(550033),
                                           n.e(343266),
+                                          n.e(550033),
+                                          n.e(319390),
                                           n.e(581609),
                                           n.e(256985),
                                       ]).then(n.bind(n, 95616));
@@ -4469,8 +4472,9 @@ let lj = r.memo(function (e) {
                                           n.e(391763),
                                           n.e(491001),
                                           n.e(676156),
-                                          n.e(550033),
                                           n.e(343266),
+                                          n.e(550033),
+                                          n.e(319390),
                                           n.e(309004),
                                           n.e(544058),
                                           n.e(591377),
@@ -4500,13 +4504,15 @@ let lj = r.memo(function (e) {
                                     n.e(391763),
                                     n.e(491001),
                                     n.e(676156),
-                                    n.e(550033),
                                     n.e(343266),
+                                    n.e(550033),
+                                    n.e(319390),
                                     n.e(309004),
                                     n.e(544058),
                                     n.e(581609),
                                     n.e(694138),
-                                    n.e(958262),
+                                    n.e(314479),
+                                    n.e(788881),
                                     n.e(808540),
                                     n.e(318663),
                                     n.e(221905),

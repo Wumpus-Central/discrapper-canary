@@ -95,6 +95,9 @@ class h extends a.Ay.DeviceSettingsStore {
     get threadSidebarWidth() {
         return f.threadSidebarWidth ?? 480;
     }
+    get capDetailsSidebarWidth() {
+        return f.capDetailsSidebarWidth;
+    }
     get postSidebarWidth() {
         return f.postSidebarWidth ?? _;
     }

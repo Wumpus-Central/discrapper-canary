@@ -175,7 +175,7 @@ function Q(e) {
                 n = null != t && (0, N.Bs)(t, "QuickSwitcher");
             (n
                 ? (0, g.pX)(k.BVt.CHANNEL(k.YYv, t.id), { openChannel: !0, navigationReplace: !0 })
-                : a.A.openPrivateChannel({ recipientIds: [C.id], location: "Quickswitcher" }),
+                : a.default.openPrivateChannel({ recipientIds: [C.id], location: "Quickswitcher" }),
                 l.A.channelListScrollTo(n ? k.YYv : k.ME, v.A.getDMFromUserId(C.id)));
             break;
         }
@@ -265,7 +265,7 @@ n.d(
                     if ((s(), !(0, L.H)())) return;
                     let i = R.A.getActiveTabId();
                     (async () => {
-                        let r = await a.A.openPrivateChannel({
+                        let r = await a.default.openPrivateChannel({
                             recipientIds: [e.record.id],
                             location: "Quickswitcher",
                             navigateToChannel: !1,

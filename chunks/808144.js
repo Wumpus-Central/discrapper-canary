@@ -526,8 +526,8 @@ let ef = t.memo(function (e) {
                                               n.e(676156),
                                               n.e(848625),
                                               n.e(66580),
-                                              n.e(694529),
                                               n.e(956814),
+                                              n.e(694529),
                                               n.e(652748),
                                           ]).then(n.bind(n, 131527));
                                           return (i) => (0, l.jsx)(e, { ...i, guildId: ep.id });

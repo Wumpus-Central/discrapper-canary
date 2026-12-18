@@ -1,0 +1,13 @@
+.slot_f6ppW4 {
+    align-items: center;
+    display: flex
+}
+
+.attention_f6ppW4 {
+    bottom: 0;
+    inset-inline-end: calc(var(--space-8)*-1);
+    pointer-events: none;
+    position: absolute
+}
+
+/*# sourceMappingURL=384b7cef4c985a9d.css.map*/

@@ -49,36 +49,36 @@ function I(e) {
 }
 n(321073);
 var S = n(51906),
-    y = n(554146),
-    b = n(192308),
+    b = n(554146),
+    y = n(192308),
     _ = n(383669),
-    v = n(793574),
+    T = n(793574),
     j = n(149468),
     N = n(143133),
-    T = n(435558),
-    M = n.n(T),
+    v = n(435558),
+    M = n.n(v),
     R = n(855687),
     D = n(143413),
-    k = n(734057),
-    L = n(808728),
-    P = n(498642),
-    O = n(186111),
+    L = n(734057),
+    k = n(808728),
+    O = n(498642),
+    P = n(186111),
     U = n(596344),
     G = n(576705),
     w = n(661191),
     F = n(652215),
     H = n(727419),
     B = n(794967),
-    K = n(595818),
-    V = n(363487),
+    V = n(595818),
+    K = n(363487),
     z = n(828162),
     W = n(378570),
-    q = n(309010),
-    $ = n(287809),
-    J = n(203982),
-    Z = n(403362),
-    X = n(723702),
-    Y = n(936649),
+    $ = n(309010),
+    q = n(287809),
+    Z = n(203982),
+    X = n(403362),
+    Y = n(723702),
+    J = n(936649),
     Q = n(146587),
     ee = n(549462);
 let et = new S.Zy();
@@ -91,7 +91,7 @@ function en(e) {
         E = (0, o.bG)([h.default], () => C?.ownerId === h.default.getId(), [C]),
         {
             steps: S,
-            shouldAnimate: T,
+            shouldAnimate: v,
             isOldGuild: en,
         } = (function (e, t) {
             var s;
@@ -123,9 +123,9 @@ function en(e) {
                     }),
                     [t, e],
                 ),
-                T = (0, o.bG)(
-                    [$.default],
-                    () => $.default.getCurrentUser()?.desktop === !0 || $.default.getCurrentUser()?.mobile === !0,
+                v = (0, o.bG)(
+                    [q.default],
+                    () => q.default.getCurrentUser()?.desktop === !0 || q.default.getCurrentUser()?.mobile === !0,
                 ),
                 {
                     guildPopulated: en,
@@ -133,20 +133,20 @@ function en(e) {
                     guildPersonalized: ei,
                 } = {
                     guildPopulated:
-                        ((a = (0, o.bG)([k.A], () => k.A.getChannel(t?.systemChannelId))),
+                        ((a = (0, o.bG)([L.A], () => L.A.getChannel(t?.systemChannelId))),
                         (r = (0, o.yK)([U.A], () => (null != a ? U.A.getMessages(a.id).toArray() : []))),
                         (0, o.bG)(
-                            [P.A],
+                            [O.A],
                             () => {
-                                let e = P.A.getMemberCount(t?.id) ?? 0,
+                                let e = O.A.getMemberCount(t?.id) ?? 0,
                                     n = r.some((e) => e.type === F.lAJ.USER_JOIN);
                                 return e > 1 || n;
                             },
                             [t, r],
                         )),
                     guildMessaged:
-                        ((c = (0, o.bG)([k.A], () =>
-                            null != t ? k.A.getMutableBasicGuildChannelsForGuild(t.id) : null,
+                        ((c = (0, o.bG)([L.A], () =>
+                            null != t ? L.A.getMutableBasicGuildChannelsForGuild(t.id) : null,
                         )),
                         (s = i.useMemo(() => (null == c ? [] : M().values(c)), [c])),
                         (d = (0, o.bG)([h.default], () => h.default.getId())),
@@ -157,13 +157,13 @@ function en(e) {
                             }),
                         )),
                     guildPersonalized:
-                        ((u = (0, o.bG)([O.A], () => O.A.hasLayers())),
+                        ((u = (0, o.bG)([P.A], () => P.A.hasLayers())),
                         (g = (0, o.bG)([m.A], () => m.A.getGuild(t?.id))),
                         g?.icon != null && !u),
                     guildChannelCreated: (0, o.bG)(
-                        [L.A],
+                        [k.A],
                         () => {
-                            let e = L.A.getChannels(t?.id),
+                            let e = k.A.getChannels(t?.id),
                                 n = e.VOCAL;
                             function l(e) {
                                 return (
@@ -171,13 +171,13 @@ function en(e) {
                                     w.default.extractTimestamp(e.channel.id) - w.default.extractTimestamp(t.id) > 500
                                 );
                             }
-                            return e[L.I].some(l) || n.some(l);
+                            return e[k.I].some(l) || n.some(l);
                         },
                         [t],
                     ),
                 },
                 es = (t?.premiumSubscriberCount ?? 0) > 0,
-                ea = !0 === (0, V.A)(t?.id),
+                ea = !0 === (0, K.A)(t?.id),
                 {
                     handleInvite: er,
                     handleMessage: eo,
@@ -187,11 +187,11 @@ function en(e) {
                     handleBoost: eh,
                 } = ((p = i.useCallback(() => {
                     (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: Y.XT.CHANNEL_WELCOME,
-                        action: Y.AG.INVITE,
+                        setup_type: J.XT.CHANNEL_WELCOME,
+                        action: J.AG.INVITE,
                     }),
                         null != t &&
-                            (0, b.mM)(async () => {
+                            (0, y.mM)(async () => {
                                 let { default: e } = await Promise.all([
                                     n.e(683621),
                                     n.e(711162),
@@ -203,9 +203,9 @@ function en(e) {
                                     n.e(728136),
                                     n.e(680029),
                                     n.e(635864),
+                                    n.e(897073),
                                     n.e(447864),
                                     n.e(794704),
-                                    n.e(897073),
                                 ]).then(n.bind(n, 137811));
                                 return (n) =>
                                     (0, l.jsx)(e, {
@@ -218,27 +218,27 @@ function en(e) {
                 }, [t])),
                 (A = i.useCallback(() => {
                     (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: Y.XT.CHANNEL_WELCOME,
-                        action: Y.AG.SEND_MESSAGE,
+                        setup_type: J.XT.CHANNEL_WELCOME,
+                        action: J.AG.SEND_MESSAGE,
                     }),
                         null != e &&
-                            (q.Ay.getChannelId(t?.id) === e.id
-                                ? J._.dispatch(F.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
+                            ($.Ay.getChannelId(t?.id) === e.id
+                                ? Z._.dispatch(F.jej.TEXTAREA_FOCUS, { highlight: !0, channelId: e.id })
                                 : (0, W.iN)(e.id)));
                 }, [t?.id, e])),
                 (f = i.useCallback(() => {
                     (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: Y.XT.CHANNEL_WELCOME,
-                        action: Y.AG.PERSONALIZE_SERVER,
+                        setup_type: J.XT.CHANNEL_WELCOME,
+                        action: J.AG.PERSONALIZE_SERVER,
                     }),
-                        null != t && H.A.open(t.id, (0, K.x)(), { section: F.JJy.CHANNEL_WELCOME_CTA }));
+                        null != t && H.A.open(t.id, (0, V.x)(), { section: F.JJy.CHANNEL_WELCOME_CTA }));
                 }, [t])),
                 (C = i.useCallback(() => {
                     (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                        setup_type: Y.XT.CHANNEL_WELCOME,
-                        action: Y.AG.DOWNLOAD,
+                        setup_type: J.XT.CHANNEL_WELCOME,
+                        action: J.AG.DOWNLOAD,
                     }),
-                        (0, b.mM)(async () => {
+                        (0, y.mM)(async () => {
                             let { default: e } = await Promise.all([n.e(133780), n.e(944602), n.e(825280)]).then(
                                 n.bind(n, 987482),
                             );
@@ -253,10 +253,10 @@ function en(e) {
                     handleAddApplication: i.useCallback(() => {
                         null != t &&
                             (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                                setup_type: Y.XT.CHANNEL_WELCOME,
-                                action: Y.AG.ADD_APP,
+                                setup_type: J.XT.CHANNEL_WELCOME,
+                                action: J.AG.ADD_APP,
                             }),
-                            (0, b.mM)(async () => {
+                            (0, y.mM)(async () => {
                                 let { default: e } = await Promise.all([n.e(851503), n.e(300857), n.e(39846)]).then(
                                     n.bind(n, 633605),
                                 );
@@ -264,16 +264,16 @@ function en(e) {
                                     (0, l.jsx)(e, {
                                         guildId: t.id ?? "",
                                         ...n,
-                                        analyticsType: y.M.APP_DIRECTORY_SERVER_SETUP_UPSELL_MODAL,
+                                        analyticsType: b.M.APP_DIRECTORY_SERVER_SETUP_UPSELL_MODAL,
                                     });
                             }));
                     }, [t]),
                     handleBoost: i.useCallback(() => {
                         (j.Ay.trackWithMetadata(F.HAw.SERVER_SETUP_CTA_CLICKED, {
-                            setup_type: Y.XT.CHANNEL_WELCOME,
-                            action: Y.AG.BOOST,
+                            setup_type: J.XT.CHANNEL_WELCOME,
+                            action: J.AG.BOOST,
                         }),
-                            null != t && (0, z.A)(t.id, v.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
+                            null != t && (0, z.A)(t.id, T.A.GUILD_POWERUPS_CHANNEL_WELCOME_CTA));
                     }, [t]),
                 }),
                 [em, eg] = i.useState({ guildId: "", applicationIds: [] }),
@@ -294,7 +294,7 @@ function en(e) {
                     }
                 );
             }, [ep, I]);
-            let ef = !(T || en || el || ei || es),
+            let ef = !(v || en || el || ei || es),
                 eC = [];
             if (!E) {
                 (x &&
@@ -321,12 +321,12 @@ function en(e) {
                             completed: el,
                             onClick: eo,
                         }),
-                    (0, X.HZ)() &&
+                    (0, Y.HZ)() &&
                         eC.push({
                             key: "download",
                             iconUrl: "/assets/eea7561d0cfcff41.svg",
                             title: Q.intl.string(Q.t.pGVNI9),
-                            completed: T,
+                            completed: v,
                             onClick: ed,
                         }));
                 let e = I
@@ -342,7 +342,7 @@ function en(e) {
                               onClick: eh,
                           }
                         : null;
-                eC.push(...[e, t].filter(Z.Vq));
+                eC.push(...[e, t].filter(X.Vq));
             }
             return { steps: eC, shouldAnimate: ef, isOldGuild: E };
         })(f, C),
@@ -370,7 +370,7 @@ function en(e) {
                 ]).start();
             }, [s, t, A]),
             {
-                titleAnimatedStyle: T
+                titleAnimatedStyle: v
                     ? {
                           transform: [
                               { translateY: t.interpolate({ inputRange: [0, 1], outputRange: ["-20px", "0px"] }) },
@@ -386,7 +386,7 @@ function en(e) {
                 r.A.div,
                 {
                     className: x.cW,
-                    style: T ? { opacity: ei[t] } : {},
+                    style: v ? { opacity: ei[t] } : {},
                     children: (0, l.jsx)(I, {
                         iconUrl: e.iconUrl,
                         header: e.title,

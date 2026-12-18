@@ -893,7 +893,7 @@ function ea(e) {
                                       return (
                                           (e = s.id),
                                           void (Y.A.hasLayers() && (0, $.jH)(),
-                                          V.A.openPrivateChannel({ recipientIds: e }),
+                                          V.default.openPrivateChannel({ recipientIds: e }),
                                           l())
                                       );
                                   },

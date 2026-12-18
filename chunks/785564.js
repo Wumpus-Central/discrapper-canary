@@ -261,7 +261,7 @@ if (null == i)
     (l = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == s.release_channel || "" === s.release_channel) &&
         (s.release_channel = l.split("-")[0]),
-    isNaN((I = parseInt("699163", 10))) || (s.client_build_number = I),
+    isNaN((I = parseInt("699208", 10))) || (s.client_build_number = I),
     null == (a = y?.app.getBuildNumber()) || isNaN(a) || (s.native_build_number = a),
     (s.client_event_source = (function () {
         try {
@@ -802,7 +802,7 @@ var eu = (((L = {}).ABOUT = "about"), (L.STORE = "store"), L),
         (C.STORE = "store"),
         (C.PRIVACY = "privacy"),
         C);
-let eL = ["@me", "@favorites", "@guilds-empty-nux", "@inbox", "@guild-upsell-list", "@waterwheels"],
+let eL = ["@me", "@favorites", "@cap", "@guilds-empty-nux", "@inbox", "@guild-upsell-list", "@waterwheels"],
     eC = q(
         Object.freeze({
             INDEX: "/",

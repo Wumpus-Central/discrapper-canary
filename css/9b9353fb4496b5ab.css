@@ -1,0 +1,39 @@
+.spine_BDnZBk {
+    color: var(--spine-default);
+    top: var(--space-8)
+}
+
+.spine_BDnZBk,
+.spineBorder_BDnZBk {
+    inset-inline-start: 22px;
+    position: absolute
+}
+
+.spineBorder_BDnZBk {
+    background: var(--spine-default);
+    border-radius: 2px;
+    bottom: var(--space-24);
+    top: var(--space-10);
+    width: 2px
+}
+
+.spineWithGuildIcon_BDnZBk {}
+
+.spineBorderWithGuildIcon_BDnZBk,
+.spineWithGuildIcon_BDnZBk {
+    inset-inline-start: calc(22px + var(--space-10))
+}
+
+.spineBorderWithGuildIcon_BDnZBk {}
+
+.spine_BDnZBk,
+.spineBorder_BDnZBk {
+    inset-inline-start: var(--channels-spine-offset-left);
+    top: 0
+}
+
+.invertedSpine_BDnZBk {
+    top: var(--channels-spine-inverted-offset-top)
+}
+
+/*# sourceMappingURL=9b9353fb4496b5ab.css.map*/

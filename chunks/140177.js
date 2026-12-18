@@ -236,8 +236,8 @@ class N extends i.PureComponent {
                     let { default: e } = await Promise.all([
                             n.e(300867),
                             n.e(458273),
-                            n.e(414591),
                             n.e(896804),
+                            n.e(414591),
                             n.e(752516),
                             n.e(431917),
                             n.e(556025),

@@ -1,0 +1,15 @@
+e.exports = {
+    nd: "panel_sAYCbA",
+    wx: "header_sAYCbA",
+    vR: "tabs_sAYCbA",
+    Qs: "content_sAYCbA",
+    pq: "info_sAYCbA",
+    rf: "body_sAYCbA",
+    yJ: "links_sAYCbA " + n(505277).Qs,
+    nM: "row_sAYCbA",
+    OZ: "url_sAYCbA",
+    yX: "linkText_sAYCbA",
+    HL: "widget_sAYCbA",
+    U1: "headerRow_sAYCbA",
+    $s: "headerActions_sAYCbA",
+};

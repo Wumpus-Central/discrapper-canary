@@ -17,8 +17,8 @@ var s = n(477900),
     y = n(666654),
     T = n(990836),
     g = n(83107),
-    f = n(546861),
-    j = n(788120),
+    j = n(546861),
+    f = n(788120),
     S = n(609731),
     E = n(687966),
     N = n(943812),
@@ -48,8 +48,8 @@ var s = n(477900),
     F = n(73392),
     K = n(259264),
     Z = n(40056),
-    q = n(117029),
-    $ = n(130444),
+    $ = n(117029),
+    q = n(130444),
     ee = n(16833),
     el = n(881780),
     en = n(208603),
@@ -71,8 +71,8 @@ var s = n(477900),
     ey = n(46653),
     eT = n(111162),
     eg = n(24898),
-    ef = n(290863),
-    ej = n(485296),
+    ej = n(290863),
+    ef = n(485296),
     eS = n(977997),
     eE = n(712687),
     eN = n(790381),
@@ -111,8 +111,8 @@ let eJ = [ez.lp.ACTIVITY],
                 onDoubleClick: y,
                 onContextMenu: T,
                 onClick: g,
-                onMouseDown: f,
-                onKeyDown: j,
+                onMouseDown: j,
+                onKeyDown: f,
                 className: S,
                 style: E,
                 containerStyle: N,
@@ -133,8 +133,8 @@ let eJ = [ez.lp.ACTIVITY],
                 controlsBottom: Q,
             } = e,
             J = t.useContext(em.vG) || X,
-            [F, q] = t.useState(!1),
-            $ = eh.Q_.useSetting(),
+            [F, $] = t.useState(!1),
+            q = eh.Q_.useSetting(),
             ee = (0, r.bG)([eT.default], () => eT.default.isStreamInfoOverlayEnabled),
             [el, en] = t.useState(!1),
             ei = (0, r.bG)([ey.default], () => ey.default.getId()),
@@ -142,7 +142,7 @@ let eJ = [ez.lp.ACTIVITY],
             eo = ea?.id ?? null,
             [ed] = (0, w.A)(I.type === ez.lp.ACTIVITY ? [I.applicationId] : []),
             ep = (0, r.bG)([er.A], () => null != eo && er.A.isLocalSoundboardMuted(eo)),
-            ef = (0, r.bG)([eg.Ay], () => null != eo && eg.Ay.isLocalVideoDisabled(eo, (0, z.A)(I.type)), [eo, I.type]),
+            ej = (0, r.bG)([eg.Ay], () => null != eo && eg.Ay.isLocalVideoDisabled(eo, (0, z.A)(I.type)), [eo, I.type]),
             eE = (0, r.bG)(
                 [eg.Ay],
                 () => (null != eo ? eg.Ay.getVideoToggleState(eo, (0, z.A)(I.type)) : ew.bb8.NONE),
@@ -193,12 +193,12 @@ let eJ = [ez.lp.ACTIVITY],
             eF = (0, r.bG)([eS.A], () => eS.A.getVoicePlatformForChannel(b.id, eo ?? "")),
             eK = (0, ec.UF)({ userId: eo, channelId: b.id }),
             eZ = (0, ec.DY)({ streamKey: I.type === ez.lp.STREAM ? I.id : null, channelId: b.id }),
-            eq = t.useMemo(
+            e$ = t.useMemo(
                 () => (I.type === ez.lp.STREAM ? (eZ ?? !1) : I.type === ez.lp.USER && (eK ?? !1)),
                 [eZ, eK, I.type],
             );
         t.useEffect(() => {
-            q(D);
+            $(D);
         }, [D]);
         let e0 = t.useCallback(() => {
                 null != eo && k.default.toggleLocalMute(eo, eH.x.STREAM);
@@ -215,7 +215,7 @@ let eJ = [ez.lp.ACTIVITY],
                 },
                 [y, I],
             ),
-            e8 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e6, onMouseDown: f }),
+            e8 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e6, onMouseDown: j }),
             e5 = t.useCallback(
                 (e, l, n) => {
                     T?.(I, e, l, n);
@@ -286,7 +286,7 @@ let eJ = [ez.lp.ACTIVITY],
                 });
         }
         let { ref: e3, width: e9, height: le } = (0, U.Ay)(),
-            ll = (0, r.bG)([ej.A], () => (I.type === ez.lp.USER ? ej.A.getVoiceVolume(I.id) : -1 / 0)),
+            ll = (0, r.bG)([ef.A], () => (I.type === ez.lp.USER ? ef.A.getVoiceVolume(I.id) : -1 / 0)),
             ln = (0, B.v)({
                 voiceStatus: eP ? eY.T2.PLAYING_SOUNDBOARD : eb ? eY.T2.SPEAKING : null,
                 voiceDb: ll,
@@ -327,7 +327,7 @@ let eJ = [ez.lp.ACTIVITY],
                                     onContextMenu: (e) => e5(e, I.type === ez.lp.STREAM),
                                     onClick: e8.onClick,
                                     onMouseDown: e8.onMouseDown,
-                                    onKeyDown: j,
+                                    onKeyDown: f,
                                     focusProps: { offset: 1 },
                                     children: [
                                         null != eB && null != eo
@@ -362,7 +362,7 @@ let eJ = [ez.lp.ACTIVITY],
                                             : null,
                                         eJ.includes(I.type)
                                             ? null
-                                            : (0, s.jsx)(e$, {
+                                            : (0, s.jsx)(eq, {
                                                   focused: D,
                                                   width: C,
                                                   inCall: R,
@@ -375,14 +375,14 @@ let eJ = [ez.lp.ACTIVITY],
                                                   title: (0, eR.A)(b, I),
                                                   blocked: P,
                                                   ignored: L,
-                                                  localVideoDisabled: ef,
+                                                  localVideoDisabled: ej,
                                                   videoToggleState: eE,
                                                   hideAudioIcon: eL,
                                                   onContextMenu: e5,
                                                   onToggleMute: e0,
                                                   participantUserId: eo,
                                                   channel: b,
-                                                  secureFramesVerified: eq,
+                                                  secureFramesVerified: e$,
                                                   isHovered: el,
                                                   popoutType: x,
                                                   paused: W,
@@ -400,7 +400,7 @@ let eJ = [ez.lp.ACTIVITY],
                                     ],
                                 }),
                             }),
-                            $ && ee && el && (0, s.jsx)(eO.A, { currentUserId: ei, participant: I }),
+                            q && ee && el && (0, s.jsx)(eO.A, { currentUserId: ei, participant: I }),
                             (0, s.jsx)(es.A, { isFiring: F, callTileRef: e3 }),
                         ],
                     }),
@@ -440,14 +440,14 @@ function eZ(e) {
               pressed: c,
               "aria-label": eX.intl.string(eX.t.ZVGHwP),
               tooltipText: c ? eX.intl.string(eX.t.YdyDM9) : eX.intl.string(eX.t.ZVGHwP),
-              icon: j.PinUprightIcon,
+              icon: f.PinUprightIcon,
               selectedIcon: S.PinUprightSlashIcon,
               hideWhenInactive: i,
               idle: a,
           })
         : null;
 }
-function eq(e) {
+function e$(e) {
     let { stream: l, hideWhenInactive: n, idle: t } = e,
         i = (0, r.bG)([ey.default], () => ey.default.getId()),
         a = (0, en.A)(l.ownerId === i ? l : null),
@@ -458,7 +458,7 @@ function eq(e) {
         ? null
         : (0, s.jsx)(eP.A, {
               icon: E.GameControllerIcon,
-              "aria-label": null != a ? $.Q.PASS : $.Q.GRAB,
+              "aria-label": null != a ? q.Q.PASS : q.Q.GRAB,
               tooltipText: d.label,
               pressed: d.isActive,
               onClick: d.toggle,
@@ -468,7 +468,7 @@ function eq(e) {
           });
 }
 eF.displayName = "CallTile";
-let e$ = t.memo((e) => {
+let eq = t.memo((e) => {
     let {
             idle: l,
             title: n,
@@ -479,7 +479,7 @@ let e$ = t.memo((e) => {
             ignored: h,
             participantId: m,
             participantType: I,
-            participantUserId: j,
+            participantUserId: f,
             channel: S,
             platform: E,
             secureFramesVerified: k,
@@ -490,7 +490,7 @@ let e$ = t.memo((e) => {
             serverMuted: B,
             serverDeafened: K,
             hasVideo: Z,
-            hideAudioIcon: $,
+            hideAudioIcon: q,
             onToggleMute: ee,
             popoutType: el,
             paused: en,
@@ -501,15 +501,15 @@ let e$ = t.memo((e) => {
             stream: er,
         } = e,
         eu = (0, r.bG)([ey.default], () => ey.default.getId()),
-        eA = (0, r.bG)([ef.A], () =>
-            I === ez.lp.USER && null != j ? ef.A.getActivities(j).find(L.A)?.application_id : null,
+        eA = (0, r.bG)([ej.A], () =>
+            I === ez.lp.USER && null != f ? ej.A.getActivities(f).find(L.A)?.application_id : null,
         ),
-        eh = ei && I === ez.lp.STREAM && null != j && null != eu && j !== eu,
-        em = (0, ed.V)(j),
-        eI = (0, r.bG)([eg.Ay], () => null != j && eg.Ay.isLocalVideoAutoDisabled(j, (0, z.A)(I)), [j, I]),
-        ex = (0, J.A)({ userId: j, guildId: S.getGuildId() }),
+        eh = ei && I === ez.lp.STREAM && null != f && null != eu && f !== eu,
+        em = (0, ed.V)(f),
+        eI = (0, r.bG)([eg.Ay], () => null != f && eg.Ay.isLocalVideoAutoDisabled(f, (0, z.A)(I)), [f, I]),
+        ex = (0, J.A)({ userId: f, guildId: S.getGuildId() }),
         eT = (0, F.a)({ displayNameStyles: ex }),
-        ej = (0, eL.Yb)(i),
+        ef = (0, eL.Yb)(i),
         eS = (0, eL.VE)(i),
         eN = (0, eL.DO)(i),
         [eb, eC] = t.useState(!1);
@@ -520,7 +520,7 @@ let e$ = t.memo((e) => {
         }
         return (eE.A.addChangeListener(l), () => eE.A.removeChangeListener(l));
     }, []);
-    let ev = !$ && I === ez.lp.STREAM && Z && (!eS || Y),
+    let ev = !q && I === ez.lp.STREAM && Z && (!eS || Y),
         eR = (function (e) {
             let { localMuted: l, serverMuted: n, serverDeafened: s, deafened: t, muted: i, soundboardMuted: a } = e;
             return s
@@ -534,7 +534,7 @@ let e$ = t.memo((e) => {
                       : i
                         ? g.MicrophoneSlashIcon
                         : a
-                          ? f.SoundboardDenyIcon
+                          ? j.SoundboardDenyIcon
                           : null;
         })({ localMuted: Y, serverMuted: B, serverDeafened: K, deafened: w, muted: U, soundboardMuted: ec }),
         eM = (0, C.z)({ value: null != es ? es : 0, config: { ...o.config.stiff, clamp: !0 } }, "animate-always"),
@@ -542,8 +542,8 @@ let e$ = t.memo((e) => {
     (c &&
         I === ez.lp.STREAM &&
         (eO.push((0, s.jsx)(ep.A, { streamKey: m }, "stream-drawing")),
-        null != er && eO.push((0, s.jsx)(eq, { stream: er, hideWhenInactive: !1, idle: l }, "pass-the-controller")),
-        eO.push((0, s.jsx)(q.A, { streamId: et, paused: en }, "zoom-controls"))),
+        null != er && eO.push((0, s.jsx)(e$, { stream: er, hideWhenInactive: !1, idle: l }, "pass-the-controller")),
+        eO.push((0, s.jsx)($.A, { streamId: et, paused: en }, "zoom-controls"))),
         c
             ? el === W.N.CALL_TILE &&
               (eO.push(
@@ -566,19 +566,19 @@ let e$ = t.memo((e) => {
               ))
             : (eN ||
                   I !== ez.lp.USER ||
-                  null == j ||
-                  j === eu ||
+                  null == f ||
+                  f === eu ||
                   null == em ||
                   eO.push(
                       (0, s.jsx)(
                           ek.M,
-                          { userId: j, channel: S, applicationId: em, hideWhenInactive: !eb, idle: l },
+                          { userId: f, channel: S, applicationId: em, hideWhenInactive: !eb, idle: l },
                           "gift",
                       ),
                   ),
               I === ez.lp.STREAM &&
                   null != er &&
-                  eO.push((0, s.jsx)(eq, { stream: er, hideWhenInactive: !eb, idle: l }, "pass-the-controller")),
+                  eO.push((0, s.jsx)(e$, { stream: er, hideWhenInactive: !eb, idle: l }, "pass-the-controller")),
               eO.push(
                   (0, s.jsx)(
                       eP.A,
@@ -661,7 +661,7 @@ let e$ = t.memo((e) => {
             ));
     let eD = em ?? eA,
         eG =
-            (c && el !== W.N.CALL_TILE) || l || eN || I !== ez.lp.USER || null == j || null == eD
+            (c && el !== W.N.CALL_TILE) || l || eN || I !== ez.lp.USER || null == f || null == eD
                 ? null
                 : (0, s.jsx)(ek.X, { applicationId: eD, hideApplicationName: eS });
     return (0, s.jsxs)("div", {
@@ -692,7 +692,7 @@ let e$ = t.memo((e) => {
                               })
                         : null,
             }),
-            !ej &&
+            !ef &&
                 (0, s.jsxs)("div", {
                     className: a()(eQ.Qp, { [eQ.EX]: i < 195 }),
                     children: [
@@ -706,8 +706,8 @@ let e$ = t.memo((e) => {
                                         variant: eS ? "body-sm/normal" : "body-md/normal",
                                         children: eV,
                                     }),
-                                eh && null != j && !eS
-                                    ? (0, s.jsx)(eo.A, { streamerId: j, guildId: S.getGuildId(), idle: l })
+                                eh && null != f && !eS
+                                    ? (0, s.jsx)(eo.A, { streamerId: f, guildId: S.getGuildId(), idle: l })
                                     : null,
                                 eG,
                             ],
@@ -724,6 +724,6 @@ let e$ = t.memo((e) => {
         ],
     });
 });
-e$.displayName = "CallTileOverlay";
-let e0 = K.$;
+eq.displayName = "CallTileOverlay";
+let e0 = /^(221552|614256)$/.test(n.j) ? K.$ : null;
 n.d(l, {}, { Ay: eF, Yl: e0 });

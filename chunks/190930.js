@@ -10,8 +10,8 @@ var a = n(477900),
     p = n(683438),
     m = n(331322),
     h = n(308528),
-    A = n(966608),
-    g = n(732276),
+    g = n(966608),
+    A = n(732276),
     y = n(928039),
     f = n(139286),
     _ = n(429913),
@@ -159,18 +159,18 @@ n.d(
                         (await Promise.all(
                             ee.map(async function (e) {
                                 let n;
-                                n = "user" === e.type ? await h.A.ensurePrivateChannel(e.id) : e.id;
+                                n = "user" === e.type ? await h.default.ensurePrivateChannel(e.id) : e.id;
                                 let a = w.A.getChannel(n);
                                 if (null != Q) {
                                     let e = new File([Q], Q.name, { type: Q.type });
-                                    g.A.addFile({
+                                    A.A.addFile({
                                         file: { file: e, platform: E.x.WEB, origin: "unknown:activity_share" },
                                         channelId: n,
                                         draftType: M.C.ChannelMessage,
                                     });
                                 }
                                 let i = b.A.getUploads(n, M.C.ChannelMessage);
-                                (A.A.sendMessage(
+                                (g.A.sendMessage(
                                     n,
                                     null != q
                                         ? x.Ay.parse(
@@ -197,7 +197,7 @@ n.d(
                                         },
                                     },
                                 ),
-                                    g.A.clearAll(n, M.C.ChannelMessage));
+                                    A.A.clearAll(n, M.C.ChannelMessage));
                             }),
                         ),
                             null != q &&

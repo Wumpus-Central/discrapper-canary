@@ -7,18 +7,18 @@ var i = n(477900),
     a = n(287912),
     s = n(966608),
     c = n(855687),
-    A = n(734057),
-    o = n(808728),
+    o = n(734057),
+    A = n(808728),
     h = n(71393),
     I = n(576705),
     C = n(994500),
-    g = n(711014),
-    E = n(287809),
-    T = n(652215),
-    _ = n(146587);
-function f(e, t) {
-    r.A.ensurePrivateChannel(e).then((e) => {
-        null != A.A.getChannel(e) && s.A.sendInvite(e, t, "context_menu", { source: T.PE1.GUILD_CONTEXT_MENU });
+    f = n(711014),
+    g = n(287809),
+    E = n(652215),
+    T = n(146587);
+function _(e, t) {
+    r.default.ensurePrivateChannel(e).then((e) => {
+        null != o.A.getChannel(e) && s.A.sendInvite(e, t, "context_menu", { source: E.PE1.GUILD_CONTEXT_MENU });
     });
 }
 n.d(
@@ -27,11 +27,11 @@ n.d(
     {
         A: function (e) {
             let { user: t, guildId: n, onAction: r } = e,
-                s = (0, l.bG)([E.default], () => E.default.getCurrentUser(), []),
-                A = (0, l.yK)(
-                    [g.Ay, h.A, I.A],
+                s = (0, l.bG)([g.default], () => g.default.getCurrentUser(), []),
+                o = (0, l.yK)(
+                    [f.Ay, h.A, I.A],
                     () => {
-                        let e = g.Ay.getFlattenedGuildIds(),
+                        let e = f.Ay.getFlattenedGuildIds(),
                             t = [];
                         return (
                             e.forEach((e) => {
@@ -44,14 +44,14 @@ n.d(
                     [n],
                 ),
                 [p, v] = d.useState({});
-            return s?.id === t.id || t.bot || 0 === A.length || C.A.isBlockedOrIgnored(t.id)
+            return s?.id === t.id || t.bot || 0 === o.length || C.A.isBlockedOrIgnored(t.id)
                 ? null
                 : (0, i.jsx)(u.Dr, {
                       id: "invite-to-server",
-                      label: _.intl.string(_.t.Sd8Ixw),
-                      children: A.map((e) =>
+                      label: T.intl.string(T.t.Sd8Ixw),
+                      children: o.map((e) =>
                           p[e.id]
-                              ? (0, i.jsx)(u.Dr, { id: e.id, disabled: !0, label: _.intl.string(_.t.PuLLzP) }, e.id)
+                              ? (0, i.jsx)(u.Dr, { id: e.id, disabled: !0, label: T.intl.string(T.t.PuLLzP) }, e.id)
                               : (0, i.jsx)(
                                     u.Dr,
                                     {
@@ -60,23 +60,23 @@ n.d(
                                         action: () => {
                                             (r?.(),
                                                 (function (e, t) {
-                                                    let n = o.A.getDefaultChannel(
+                                                    let n = A.A.getDefaultChannel(
                                                         e.id,
                                                         !0,
-                                                        T.xBc.CREATE_INSTANT_INVITE,
+                                                        E.xBc.CREATE_INSTANT_INVITE,
                                                     );
                                                     if (null != n) {
                                                         if (
                                                             (v({ ...p, [e.id]: !0 }),
-                                                            !I.A.can(T.xBc.CREATE_INSTANT_INVITE, e) &&
+                                                            !I.A.can(E.xBc.CREATE_INSTANT_INVITE, e) &&
                                                                 null != e.vanityURLCode)
                                                         )
-                                                            return f(t, e.vanityURLCode);
+                                                            return _(t, e.vanityURLCode);
                                                         a.Ay.createInvite(
                                                             n.id,
                                                             { max_uses: 1, unique: !0 },
                                                             "User Invite Context Menu",
-                                                        ).then((e) => f(t, e.code));
+                                                        ).then((e) => _(t, e.code));
                                                     }
                                                 })(e, t.id));
                                         },

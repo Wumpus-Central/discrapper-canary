@@ -1,0 +1,55 @@
+.pageContainer_1Bvflh {
+    align-items: center;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    padding-top: 32px;
+    position: relative;
+    width: 100%;
+    z-index: 1
+}
+
+.placeholdersContainer_1Bvflh {
+    position: absolute;
+    top: 0;
+    inset-inline: 0;
+    bottom: 0;
+    opacity: .3;
+    overflow: hidden;
+    z-index: 0
+}
+
+.guildIconContainer_1Bvflh {
+    margin-bottom: 16px;
+    margin-top: 40px
+}
+
+.joinCtaTitle_1Bvflh {
+    color: var(--text-default);
+    font-family: var(--font-primary);
+    max-width: 640px;
+    text-align: center
+}
+
+.joinCtaTitle_1Bvflh strong {
+    color: var(--text-strong)
+}
+
+.joinCtaSubtitle_1Bvflh {
+    margin-bottom: 32px;
+    margin-top: 8px;
+    max-width: 640px
+}
+
+.tierPreviewsContainer_1Bvflh {
+    overflow-x: scroll;
+    width: 100%
+}
+
+.tierPreviews_1Bvflh {
+    display: flex;
+    flex-direction: row;
+    gap: 16px
+}
+
+/*# sourceMappingURL=4abece5cbae738ef.css.map*/

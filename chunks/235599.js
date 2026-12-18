@@ -7,7 +7,7 @@ var u = r(877413),
     l = r(582128),
     c = r(79962),
     f = r(719442),
-    d = r(41875),
+    d = r(406991),
     D = r(294106),
     h = r(333007);
 function C(e, t, r) {
@@ -77,8 +77,8 @@ var B = new WeakMap(),
         var t = e && e.anchorNode && q(e.anchorNode);
         return !!t && e instanceof t.Selection;
     },
-    J = (e) => H(e) && 3 === e.nodeType,
-    X = (e, t, r) => {
+    Y = (e) => H(e) && 3 === e.nodeType,
+    $ = (e, t, r) => {
         for (
             var { childNodes: u } = e, n = u[t], a = t, o = !1, i = !1;
             (V(n) || (Q(n) && 0 === n.childNodes.length) || (Q(n) && "false" === n.getAttribute("contenteditable"))) &&
@@ -96,15 +96,15 @@ var B = new WeakMap(),
         }
         return [n, t];
     },
-    Y = (e, t, r) => {
-        var [u] = X(e, t, r);
+    X = (e, t, r) => {
+        var [u] = $(e, t, r);
         return u;
     },
-    $ = (e) => {
+    J = (e) => {
         var t = "";
-        if (J(e) && e.nodeValue) return e.nodeValue;
+        if (Y(e) && e.nodeValue) return e.nodeValue;
         if (Q(e)) {
-            for (var r of Array.from(e.childNodes)) t += $(r);
+            for (var r of Array.from(e.childNodes)) t += J(r);
             var u = getComputedStyle(e).getPropertyValue("display");
             ("block" === u || "list" === u || "BR" === e.tagName) && (t += "\n");
         }
@@ -312,11 +312,11 @@ var B = new WeakMap(),
                               var u = r === t.childNodes.length,
                                   n = u ? r - 1 : r;
                               for (
-                                  [t, n] = X(t, n, u ? "backward" : "forward"), u = n < r;
+                                  [t, n] = $(t, n, u ? "backward" : "forward"), u = n < r;
                                   Q(t) && t.childNodes.length;
                               ) {
                                   var a = u ? t.childNodes.length - 1 : 0;
-                                  t = Y(t, a, u ? "backward" : "forward");
+                                  t = X(t, a, u ? "backward" : "forward");
                               }
                               r = u && null != t.textContent ? t.textContent.length : 0;
                           }
@@ -999,14 +999,14 @@ function eU(e, t) {
     }
     return { path: r, offset: u };
 }
-function eJ(e, t) {
+function eY(e, t) {
     var r = eU(e, t.anchor);
     if (!r) return null;
     if (f.Q6.isCollapsed(t)) return { anchor: r, focus: r };
     var u = eU(e, t.focus);
     return u ? { anchor: r, focus: u } : null;
 }
-function eX(e, t, r) {
+function e$(e, t, r) {
     var u = M.get(e),
         n =
             null == u
@@ -1030,14 +1030,14 @@ function eX(e, t, r) {
             : { path: l.path, offset: l.offset + a.text.length - a.end + a.start }
         : null;
 }
-function eY(e, t, r) {
-    var u = eX(e, t.anchor, r);
+function eX(e, t, r) {
+    var u = e$(e, t.anchor, r);
     if (!u) return null;
     if (f.Q6.isCollapsed(t)) return { anchor: u, focus: u };
-    var n = eX(e, t.focus, r);
+    var n = e$(e, t.focus, r);
     return n ? { anchor: u, focus: n } : null;
 }
-function e$(e, t) {
+function eJ(e, t) {
     var r = Object.keys(e);
     if (Object.getOwnPropertySymbols) {
         var u = Object.getOwnPropertySymbols(e);
@@ -1053,12 +1053,12 @@ function eZ(e) {
     for (var t = 1; t < arguments.length; t++) {
         var r = null != arguments[t] ? arguments[t] : {};
         t % 2
-            ? e$(Object(r), !0).forEach(function (t) {
+            ? eJ(Object(r), !0).forEach(function (t) {
                   C(e, t, r[t]);
               })
             : Object.getOwnPropertyDescriptors
               ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(r))
-              : e$(Object(r)).forEach(function (t) {
+              : eJ(Object(r)).forEach(function (t) {
                     Object.defineProperty(e, t, Object.getOwnPropertyDescriptor(r, t));
                 });
     }
@@ -1308,16 +1308,16 @@ r.d(
                     scrollSelectionIntoView: T = te,
                     style: I = {},
                     as: V = "div",
-                    disableDefaultStyles: J = !1,
+                    disableDefaultStyles: Y = !1,
                 } = e,
-                X = v(e, e2),
-                Y = (() => {
+                $ = v(e, e2),
+                X = (() => {
                     var e = (0, l.useContext)(eM);
                     if (!e) throw Error("The `useSlate` hook must be used inside the <Slate> component's context.");
                     var { editor: t } = e;
                     return t;
                 })(),
-                [$, Z] = (0, l.useState)(!1),
+                [J, Z] = (0, l.useState)(!1),
                 ee = (0, l.useRef)(null),
                 er = (0, l.useRef)([]),
                 { onUserInput: eo, receivedUserInput: es } =
@@ -1337,7 +1337,7 @@ r.d(
                     (0, l.useEffect)(() => () => cancelAnimationFrame(u.current), []),
                     { receivedUserInput: r, onUserInput: a }),
                 [, el] = (0, l.useReducer)((e) => e + 1, 0);
-            (_.set(Y, el), O.set(Y, B));
+            (_.set(X, el), O.set(X, B));
             var ev = (0, l.useMemo)(
                 () => ({
                     isDraggingInternally: !1,
@@ -1359,29 +1359,29 @@ r.d(
             var ep = (0, l.useCallback)(
                     s()(() => {
                         if (
-                            (eu || !eC.isComposing(Y)) &&
+                            (eu || !eC.isComposing(X)) &&
                             (!ev.isUpdatingSelection || (null != eE && eE.isFlushing())) &&
                             !ev.isDraggingInternally
                         ) {
-                            var e = eC.findDocumentOrShadowRoot(Y),
+                            var e = eC.findDocumentOrShadowRoot(X),
                                 { activeElement: t } = e,
-                                r = eC.toDOMNode(Y, Y),
+                                r = eC.toDOMNode(X, X),
                                 u = e.getSelection();
-                            if ((t === r ? ((ev.latestElement = t), k.set(Y, !0)) : k.delete(Y), !u))
-                                return f.gB.deselect(Y);
+                            if ((t === r ? ((ev.latestElement = t), k.set(X, !0)) : k.delete(X), !u))
+                                return f.gB.deselect(X);
                             var { anchorNode: n, focusNode: a } = u,
-                                o = eC.hasEditableTarget(Y, n) || eC.isTargetInsideNonReadonlyVoid(Y, n),
-                                i = eC.hasEditableTarget(Y, a) || eC.isTargetInsideNonReadonlyVoid(Y, a);
+                                o = eC.hasEditableTarget(X, n) || eC.isTargetInsideNonReadonlyVoid(X, n),
+                                i = eC.hasEditableTarget(X, a) || eC.isTargetInsideNonReadonlyVoid(X, a);
                             if (o && i) {
-                                var s = eC.toSlateRange(Y, u, { exactMatch: !1, suppressThrow: !0 });
+                                var s = eC.toSlateRange(X, u, { exactMatch: !1, suppressThrow: !0 });
                                 s &&
-                                    (eC.isComposing(Y) ||
+                                    (eC.isComposing(X) ||
                                     (null != eE && eE.hasPendingChanges()) ||
                                     (null != eE && eE.isFlushing())
                                         ? null == eE || eE.handleUserSelect(s)
-                                        : f.gB.select(Y, s));
+                                        : f.gB.select(X, s));
                             }
-                            !B || (o && i) || f.gB.deselect(Y);
+                            !B || (o && i) || f.gB.deselect(X);
                         }
                     }, 100),
                     [B],
@@ -1418,7 +1418,7 @@ r.d(
                                         var e = W.get(t);
                                         if ((W.delete(t), e)) {
                                             var { selection: r } = t,
-                                                u = eJ(t, e);
+                                                u = eY(t, e);
                                             !u || (r && f.Q6.equals(u, r)) || f.gB.select(t, u);
                                         }
                                     },
@@ -1491,7 +1491,7 @@ r.d(
                                                 var e = K.get(t);
                                                 if ((K.delete(t), e)) {
                                                     if (e.at) {
-                                                        var r = f.bR.isPoint(e.at) ? eU(t, e.at) : eJ(t, e.at);
+                                                        var r = f.bR.isPoint(e.at) ? eU(t, e.at) : eY(t, e.at);
                                                         if (!r) return;
                                                         var u = f.KE.range(t, r);
                                                         (t.selection && f.Q6.equals(t.selection, u)) ||
@@ -1814,27 +1814,27 @@ r.d(
                 })({ node: ee, onDOMSelectionChange: ep, scheduleOnDOMSelectionChange: eg });
             eB(() => {
                 ee.current && (e = q(ee.current))
-                    ? (A.set(Y, e), F.set(Y, ee.current), w.set(Y, ee.current), b.set(ee.current, Y))
-                    : w.delete(Y);
+                    ? (A.set(X, e), F.set(X, ee.current), w.set(X, ee.current), b.set(ee.current, X))
+                    : w.delete(X);
                 var e,
-                    { selection: t } = Y,
-                    r = eC.findDocumentOrShadowRoot(Y).getSelection();
-                if (!(!r || !eC.isFocused(Y) || (null != eE && eE.hasPendingAction()))) {
+                    { selection: t } = X,
+                    r = eC.findDocumentOrShadowRoot(X).getSelection();
+                if (!(!r || !eC.isFocused(X) || (null != eE && eE.hasPendingAction()))) {
                     var u = (e) => {
                             var u = "None" !== r.type;
                             if (t || u) {
-                                var n = F.get(Y),
+                                var n = F.get(X),
                                     a = !1;
                                 if (
                                     (n.contains(r.anchorNode) && n.contains(r.focusNode) && (a = !0), u && a && t && !e)
                                 ) {
-                                    var o = eC.toSlateRange(Y, r, { exactMatch: !0, suppressThrow: !0 }),
+                                    var o = eC.toSlateRange(X, r, { exactMatch: !0, suppressThrow: !0 }),
                                         i =
                                             (null == r.anchorNode ||
                                                 3 !== r.anchorNode.nodeType ||
                                                 null == r.focusNode ||
                                                 3 !== r.focusNode.nodeType) &&
-                                            !eC.isComposing(Y);
+                                            !eC.isComposing(X);
                                     if (o && f.Q6.equals(o, t) && !i) {
                                         if (!ev.hasMarkPlaceholder) return;
                                         var s,
@@ -1847,12 +1847,12 @@ r.d(
                                             return;
                                     }
                                 }
-                                if (t && !eC.hasRange(Y, t)) {
-                                    Y.selection = eC.toSlateRange(Y, r, { exactMatch: !1, suppressThrow: !0 });
+                                if (t && !eC.hasRange(X, t)) {
+                                    X.selection = eC.toSlateRange(X, r, { exactMatch: !1, suppressThrow: !0 });
                                     return;
                                 }
                                 ev.isUpdatingSelection = !0;
-                                var c = t && eC.toDOMRange(Y, t);
+                                var c = t && eC.toDOMRange(X, t);
                                 return (
                                     c
                                         ? (f.Q6.isBackward(t)
@@ -1868,7 +1868,7 @@ r.d(
                                                     c.endContainer,
                                                     c.endOffset,
                                                 ),
-                                          T(Y, c))
+                                          T(X, c))
                                         : r.removeAllRanges(),
                                     c
                                 );
@@ -1878,14 +1878,14 @@ r.d(
                         a = (null == eE ? void 0 : eE.isFlushing()) === "action";
                     if (!eu || !a)
                         return void setTimeout(() => {
-                            (n && en && eC.toDOMNode(Y, Y).focus(), (ev.isUpdatingSelection = !1));
+                            (n && en && eC.toDOMNode(X, X).focus(), (ev.isUpdatingSelection = !1));
                         });
                     var o = null,
                         i = requestAnimationFrame(() => {
                             if (a) {
                                 var e = (e) => {
                                     try {
-                                        (eC.toDOMNode(Y, Y).focus(), u(e));
+                                        (eC.toDOMNode(X, X).focus(), u(e));
                                     } catch (e) {}
                                 };
                                 (e(),
@@ -1904,7 +1904,7 @@ r.d(
                         if (
                             (eo(),
                             !B &&
-                                eC.hasEditableTarget(Y, e.target) &&
+                                eC.hasEditableTarget(X, e.target) &&
                                 !((e, t) => {
                                     if (!t) return !1;
                                     var r = t(e);
@@ -1913,11 +1913,11 @@ r.d(
                         ) {
                             if (eE) return eE.handleDOMBeforeInput(e);
                             (eg.flush(), ep.flush());
-                            var { selection: t } = Y,
+                            var { selection: t } = X,
                                 { inputType: r } = e,
                                 u = e.dataTransfer || e.data || void 0,
                                 n = "insertCompositionText" === r || "deleteCompositionText" === r;
-                            if (!(n && eC.isComposing(Y))) {
+                            if (!(n && eC.isComposing(X))) {
                                 var a = !1;
                                 if (
                                     "insertText" === r &&
@@ -1928,12 +1928,12 @@ r.d(
                                     /[a-z ]/i.test(e.data) &&
                                     0 !== t.anchor.offset
                                 ) {
-                                    ((a = !0), Y.marks && (a = !1));
+                                    ((a = !0), X.marks && (a = !1));
                                     var { anchor: o } = t,
-                                        [i, s] = eC.toDOMPoint(Y, o),
+                                        [i, s] = eC.toDOMPoint(X, o),
                                         l = null == (D = i.parentElement) ? void 0 : D.closest("a"),
-                                        c = eC.getWindow(Y);
-                                    if (a && l && eC.hasDOMNode(Y, l)) {
+                                        c = eC.getWindow(X);
+                                    if (a && l && eC.hasDOMNode(X, l)) {
                                         var d,
                                             D,
                                             h,
@@ -1951,9 +1951,9 @@ r.d(
                                             ? void 0
                                             : h.whiteSpace) === "pre"
                                     ) {
-                                        var g = f.KE.above(Y, {
+                                        var g = f.KE.above(X, {
                                             at: o.path,
-                                            match: (e) => f.Hg.isElement(e) && f.KE.isBlock(Y, e),
+                                            match: (e) => f.Hg.isElement(e) && f.KE.isBlock(X, e),
                                         });
                                         g && f.bP.string(g[0]).includes("	") && (a = !1);
                                     }
@@ -1961,60 +1961,60 @@ r.d(
                                 if (!r.startsWith("delete") || r.startsWith("deleteBy")) {
                                     var [E] = e.getTargetRanges();
                                     if (E) {
-                                        var A = eC.toSlateRange(Y, E, { exactMatch: !1, suppressThrow: !1 });
+                                        var A = eC.toSlateRange(X, E, { exactMatch: !1, suppressThrow: !1 });
                                         if (!t || !f.Q6.equals(t, A)) {
                                             a = !1;
-                                            var F = !n && Y.selection && f.KE.rangeRef(Y, Y.selection);
-                                            (f.gB.select(Y, A), F && S.set(Y, F));
+                                            var F = !n && X.selection && f.KE.rangeRef(X, X.selection);
+                                            (f.gB.select(X, A), F && S.set(X, F));
                                         }
                                     }
                                 }
                                 if (!n) {
                                     if ((a || e.preventDefault(), t && f.Q6.isExpanded(t) && r.startsWith("delete"))) {
                                         var m = r.endsWith("Backward") ? "backward" : "forward";
-                                        f.KE.deleteFragment(Y, { direction: m });
+                                        f.KE.deleteFragment(X, { direction: m });
                                         return;
                                     }
                                     switch (r) {
                                         case "deleteByComposition":
                                         case "deleteByCut":
                                         case "deleteByDrag":
-                                            f.KE.deleteFragment(Y);
+                                            f.KE.deleteFragment(X);
                                             break;
                                         case "deleteContent":
                                         case "deleteContentForward":
-                                            f.KE.deleteForward(Y);
+                                            f.KE.deleteForward(X);
                                             break;
                                         case "deleteContentBackward":
-                                            f.KE.deleteBackward(Y);
+                                            f.KE.deleteBackward(X);
                                             break;
                                         case "deleteEntireSoftLine":
-                                            (f.KE.deleteBackward(Y, { unit: "line" }),
-                                                f.KE.deleteForward(Y, { unit: "line" }));
+                                            (f.KE.deleteBackward(X, { unit: "line" }),
+                                                f.KE.deleteForward(X, { unit: "line" }));
                                             break;
                                         case "deleteHardLineBackward":
-                                            f.KE.deleteBackward(Y, { unit: "block" });
+                                            f.KE.deleteBackward(X, { unit: "block" });
                                             break;
                                         case "deleteSoftLineBackward":
-                                            f.KE.deleteBackward(Y, { unit: "line" });
+                                            f.KE.deleteBackward(X, { unit: "line" });
                                             break;
                                         case "deleteHardLineForward":
-                                            f.KE.deleteForward(Y, { unit: "block" });
+                                            f.KE.deleteForward(X, { unit: "block" });
                                             break;
                                         case "deleteSoftLineForward":
-                                            f.KE.deleteForward(Y, { unit: "line" });
+                                            f.KE.deleteForward(X, { unit: "line" });
                                             break;
                                         case "deleteWordBackward":
-                                            f.KE.deleteBackward(Y, { unit: "word" });
+                                            f.KE.deleteBackward(X, { unit: "word" });
                                             break;
                                         case "deleteWordForward":
-                                            f.KE.deleteForward(Y, { unit: "word" });
+                                            f.KE.deleteForward(X, { unit: "word" });
                                             break;
                                         case "insertLineBreak":
-                                            f.KE.insertSoftBreak(Y);
+                                            f.KE.insertSoftBreak(X);
                                             break;
                                         case "insertParagraph":
-                                            f.KE.insertBreak(Y);
+                                            f.KE.insertBreak(X);
                                             break;
                                         case "insertFromComposition":
                                         case "insertFromDrop":
@@ -2023,18 +2023,18 @@ r.d(
                                         case "insertReplacementText":
                                         case "insertText":
                                             ("insertFromComposition" === r &&
-                                                eC.isComposing(Y) &&
-                                                (Z(!1), P.set(Y, !1)),
+                                                eC.isComposing(X) &&
+                                                (Z(!1), P.set(X, !1)),
                                                 (null == u ? void 0 : u.constructor.name) === "DataTransfer"
-                                                    ? eC.insertData(Y, u)
+                                                    ? eC.insertData(X, u)
                                                     : "string" == typeof u &&
                                                       (a
-                                                          ? er.current.push(() => f.KE.insertText(Y, u))
-                                                          : f.KE.insertText(Y, u)));
+                                                          ? er.current.push(() => f.KE.insertText(X, u))
+                                                          : f.KE.insertText(X, u)));
                                     }
-                                    var b = null == (d = S.get(Y)) ? void 0 : d.unref();
-                                    (S.delete(Y),
-                                        !b || (Y.selection && f.Q6.equals(Y.selection, b)) || f.gB.select(Y, b));
+                                    var b = null == (d = S.get(X)) ? void 0 : d.unref();
+                                    (S.delete(X),
+                                        !b || (X.selection && f.Q6.equals(X.selection, b)) || f.gB.select(X, b));
                                 }
                             }
                         }
@@ -2046,8 +2046,8 @@ r.d(
                         (null == e
                             ? (ep.cancel(),
                               eg.cancel(),
-                              F.delete(Y),
-                              w.delete(Y),
+                              F.delete(X),
+                              w.delete(X),
                               ee.current && eh && ee.current.removeEventListener("beforeinput", eA))
                             : eh && e.addEventListener("beforeinput", eA),
                             (ee.current = e));
@@ -2055,7 +2055,7 @@ r.d(
                     [ee, eA, ep, eg],
                 );
             eB(() => {
-                var e = eC.getWindow(Y);
+                var e = eC.getWindow(X);
                 return (
                     e.document.addEventListener("selectionchange", eg),
                     () => {
@@ -2063,15 +2063,15 @@ r.d(
                     }
                 );
             }, [eg]);
-            var em = h([Y, []]);
-            if (g && 1 === Y.children.length && 1 === Array.from(f.bP.texts(Y)).length && "" === f.bP.string(Y) && !$) {
-                var eb = f.KE.start(Y, []);
+            var em = h([X, []]);
+            if (g && 1 === X.children.length && 1 === Array.from(f.bP.texts(X)).length && "" === f.bP.string(X) && !J) {
+                var eb = f.KE.start(X, []);
                 em.push({ [L]: !0, placeholder: g, anchor: eb, focus: eb });
             }
-            var { marks: ey } = Y;
-            if (((ev.hasMarkPlaceholder = !1), Y.selection && f.Q6.isCollapsed(Y.selection) && ey)) {
-                var { anchor: ex } = Y.selection,
-                    eO = f.bP.leaf(Y, ex.path),
+            var { marks: ey } = X;
+            if (((ev.hasMarkPlaceholder = !1), X.selection && f.Q6.isCollapsed(X.selection) && ey)) {
+                var { anchor: ex } = X.selection,
+                    eO = f.bP.leaf(X, ex.path),
                     ek = v(eO, e7);
                 if (!f.EY.equals(eO, ey, { loose: !0 })) {
                     ev.hasMarkPlaceholder = !0;
@@ -2081,16 +2081,16 @@ r.d(
             }
             (0, l.useEffect)(() => {
                 setTimeout(() => {
-                    var { selection: e } = Y;
+                    var { selection: e } = X;
                     if (e) {
                         var { anchor: t } = e,
-                            r = f.bP.leaf(Y, t.path);
-                        if (ey && !f.EY.equals(r, ey, { loose: !0 })) return void R.set(Y, ey);
+                            r = f.bP.leaf(X, t.path);
+                        if (ey && !f.EY.equals(r, ey, { loose: !0 })) return void R.set(X, ey);
                     }
-                    R.delete(Y);
+                    R.delete(X);
                 });
             });
-            var eT = null == (i = m.get(Y)) || null == (c = i.getBoundingClientRect()) ? void 0 : c.height;
+            var eT = null == (i = m.get(X)) || null == (c = i.getBoundingClientRect()) ? void 0 : c.height;
             return l.createElement(
                 eR.Provider,
                 { value: B },
@@ -2102,10 +2102,10 @@ r.d(
                         { node: ee, receivedUserInput: es },
                         l.createElement(
                             V,
-                            Object.assign({ role: B ? void 0 : "textbox", "aria-multiline": !B || void 0 }, X, {
-                                spellCheck: (!!eh || !eD) && X.spellCheck,
-                                autoCorrect: eh || !eD ? X.autoCorrect : "false",
-                                autoCapitalize: eh || !eD ? X.autoCapitalize : "false",
+                            Object.assign({ role: B ? void 0 : "textbox", "aria-multiline": !B || void 0 }, $, {
+                                spellCheck: (!!eh || !eD) && $.spellCheck,
+                                autoCorrect: eh || !eD ? $.autoCorrect : "false",
+                                autoCapitalize: eh || !eD ? $.autoCapitalize : "false",
                                 "data-slate-editor": !0,
                                 "data-slate-node": "value",
                                 contentEditable: !B,
@@ -2115,7 +2115,7 @@ r.d(
                                 style: e4(
                                     e4(
                                         {},
-                                        J
+                                        Y
                                             ? {}
                                             : e4(
                                                   {
@@ -2134,18 +2134,18 @@ r.d(
                                         if (
                                             !eh &&
                                             !B &&
-                                            !tt(e, X.onBeforeInput) &&
-                                            eC.hasSelectableTarget(Y, e.target) &&
-                                            (e.preventDefault(), !eC.isComposing(Y))
+                                            !tt(e, $.onBeforeInput) &&
+                                            eC.hasSelectableTarget(X, e.target) &&
+                                            (e.preventDefault(), !eC.isComposing(X))
                                         ) {
                                             var t = e.data;
-                                            f.KE.insertText(Y, t);
+                                            f.KE.insertText(X, t);
                                         }
                                     },
                                     [B],
                                 ),
                                 onInput: (0, l.useCallback)((e) => {
-                                    if (!tt(e, X.onInput)) {
+                                    if (!tt(e, $.onInput)) {
                                         if (eE) return void eE.handleInput();
                                         for (var t of er.current) t();
                                         er.current = [];
@@ -2156,282 +2156,282 @@ r.d(
                                         if (
                                             B ||
                                             ev.isUpdatingSelection ||
-                                            !eC.hasSelectableTarget(Y, e.target) ||
-                                            tt(e, X.onBlur)
+                                            !eC.hasSelectableTarget(X, e.target) ||
+                                            tt(e, $.onBlur)
                                         )
                                             return;
-                                        var t = eC.findDocumentOrShadowRoot(Y);
+                                        var t = eC.findDocumentOrShadowRoot(X);
                                         if (ev.latestElement !== t.activeElement) {
                                             var { relatedTarget: r } = e;
                                             if (
-                                                r !== eC.toDOMNode(Y, Y) &&
+                                                r !== eC.toDOMNode(X, X) &&
                                                 !(Q(r) && r.hasAttribute("data-slate-spacer"))
                                             ) {
-                                                if (null != r && H(r) && eC.hasDOMNode(Y, r)) {
-                                                    var u = eC.toSlateNode(Y, r);
-                                                    if (f.Hg.isElement(u) && !Y.isVoid(u)) return;
+                                                if (null != r && H(r) && eC.hasDOMNode(X, r)) {
+                                                    var u = eC.toSlateNode(X, r);
+                                                    if (f.Hg.isElement(u) && !X.isVoid(u)) return;
                                                 }
                                                 if (ea) {
                                                     var n = t.getSelection();
                                                     null == n || n.removeAllRanges();
                                                 }
-                                                k.delete(Y);
+                                                k.delete(X);
                                             }
                                         }
                                     },
-                                    [B, X.onBlur],
+                                    [B, $.onBlur],
                                 ),
                                 onClick: (0, l.useCallback)(
                                     (e) => {
-                                        if (eC.hasTarget(Y, e.target) && !tt(e, X.onClick) && H(e.target)) {
-                                            var t = eC.toSlateNode(Y, e.target),
-                                                r = eC.findPath(Y, t);
-                                            if (f.KE.hasPath(Y, r) && f.bP.get(Y, r) === t) {
+                                        if (eC.hasTarget(X, e.target) && !tt(e, $.onClick) && H(e.target)) {
+                                            var t = eC.toSlateNode(X, e.target),
+                                                r = eC.findPath(X, t);
+                                            if (f.KE.hasPath(X, r) && f.bP.get(X, r) === t) {
                                                 if (3 === e.detail && r.length >= 1) {
                                                     var u = r;
-                                                    if (!(f.Hg.isElement(t) && f.KE.isBlock(Y, t))) {
+                                                    if (!(f.Hg.isElement(t) && f.KE.isBlock(X, t))) {
                                                         var n,
-                                                            a = f.KE.above(Y, {
-                                                                match: (e) => f.Hg.isElement(e) && f.KE.isBlock(Y, e),
+                                                            a = f.KE.above(X, {
+                                                                match: (e) => f.Hg.isElement(e) && f.KE.isBlock(X, e),
                                                                 at: r,
                                                             });
                                                         u = null != (n = null == a ? void 0 : a[1]) ? n : r.slice(0, 1);
                                                     }
-                                                    var o = f.KE.range(Y, u);
-                                                    f.gB.select(Y, o);
+                                                    var o = f.KE.range(X, u);
+                                                    f.gB.select(X, o);
                                                     return;
                                                 }
                                                 if (!B) {
-                                                    var i = f.KE.start(Y, r),
-                                                        s = f.KE.end(Y, r),
-                                                        l = f.KE.void(Y, { at: i }),
-                                                        c = f.KE.void(Y, { at: s });
+                                                    var i = f.KE.start(X, r),
+                                                        s = f.KE.end(X, r),
+                                                        l = f.KE.void(X, { at: i }),
+                                                        c = f.KE.void(X, { at: s });
                                                     if (l && c && f.wA.equals(l[1], c[1])) {
-                                                        var d = f.KE.range(Y, i);
-                                                        f.gB.select(Y, d);
+                                                        var d = f.KE.range(X, i);
+                                                        f.gB.select(X, d);
                                                     }
                                                 }
                                             }
                                         }
                                     },
-                                    [B, X.onClick],
+                                    [B, $.onClick],
                                 ),
                                 onCompositionEnd: (0, l.useCallback)(
                                     (e) => {
                                         if (
-                                            eC.hasSelectableTarget(Y, e.target) &&
-                                            (eC.isComposing(Y) && (Z(!1), P.set(Y, !1)),
+                                            eC.hasSelectableTarget(X, e.target) &&
+                                            (eC.isComposing(X) && (Z(!1), P.set(X, !1)),
                                             null == eE || eE.handleCompositionEnd(e),
-                                            !tt(e, X.onCompositionEnd) && !eu && !ea && !ec && !et && !ed && !ef) &&
+                                            !tt(e, $.onCompositionEnd) && !eu && !ea && !ec && !et && !ed && !ef) &&
                                             e.data
                                         ) {
-                                            var t = R.get(Y);
-                                            (R.delete(Y),
-                                                void 0 !== t && (N.set(Y, Y.marks), (Y.marks = t)),
-                                                f.KE.insertText(Y, e.data));
-                                            var r = N.get(Y);
-                                            (N.delete(Y), void 0 !== r && (Y.marks = r));
+                                            var t = R.get(X);
+                                            (R.delete(X),
+                                                void 0 !== t && (N.set(X, X.marks), (X.marks = t)),
+                                                f.KE.insertText(X, e.data));
+                                            var r = N.get(X);
+                                            (N.delete(X), void 0 !== r && (X.marks = r));
                                         }
                                     },
-                                    [X.onCompositionEnd],
+                                    [$.onCompositionEnd],
                                 ),
                                 onCompositionUpdate: (0, l.useCallback)(
                                     (e) => {
-                                        !eC.hasSelectableTarget(Y, e.target) ||
-                                            tt(e, X.onCompositionUpdate) ||
-                                            eC.isComposing(Y) ||
-                                            (Z(!0), P.set(Y, !0));
+                                        !eC.hasSelectableTarget(X, e.target) ||
+                                            tt(e, $.onCompositionUpdate) ||
+                                            eC.isComposing(X) ||
+                                            (Z(!0), P.set(X, !0));
                                     },
-                                    [X.onCompositionUpdate],
+                                    [$.onCompositionUpdate],
                                 ),
                                 onCompositionStart: (0, l.useCallback)(
                                     (e) => {
                                         if (
-                                            eC.hasSelectableTarget(Y, e.target) &&
+                                            eC.hasSelectableTarget(X, e.target) &&
                                             (null == eE || eE.handleCompositionStart(e),
-                                            !tt(e, X.onCompositionStart) && !eu)
+                                            !tt(e, $.onCompositionStart) && !eu)
                                         ) {
                                             Z(!0);
-                                            var { selection: t } = Y;
+                                            var { selection: t } = X;
                                             if (t) {
-                                                if (f.Q6.isExpanded(t)) return void f.KE.deleteFragment(Y);
-                                                var r = f.KE.above(Y, {
-                                                    match: (e) => f.Hg.isElement(e) && f.KE.isInline(Y, e),
+                                                if (f.Q6.isExpanded(t)) return void f.KE.deleteFragment(X);
+                                                var r = f.KE.above(X, {
+                                                    match: (e) => f.Hg.isElement(e) && f.KE.isInline(X, e),
                                                     mode: "highest",
                                                 });
                                                 if (r) {
                                                     var [, u] = r;
-                                                    if (f.KE.isEnd(Y, t.anchor, u)) {
-                                                        var n = f.KE.after(Y, u);
-                                                        f.gB.setSelection(Y, { anchor: n, focus: n });
+                                                    if (f.KE.isEnd(X, t.anchor, u)) {
+                                                        var n = f.KE.after(X, u);
+                                                        f.gB.setSelection(X, { anchor: n, focus: n });
                                                     }
                                                 }
                                             }
                                         }
                                     },
-                                    [X.onCompositionStart],
+                                    [$.onCompositionStart],
                                 ),
                                 onCopy: (0, l.useCallback)(
                                     (e) => {
-                                        eC.hasSelectableTarget(Y, e.target) &&
-                                            !tt(e, X.onCopy) &&
-                                            (e.preventDefault(), eC.setFragmentData(Y, e.clipboardData, "copy"));
+                                        eC.hasSelectableTarget(X, e.target) &&
+                                            !tt(e, $.onCopy) &&
+                                            (e.preventDefault(), eC.setFragmentData(X, e.clipboardData, "copy"));
                                     },
-                                    [X.onCopy],
+                                    [$.onCopy],
                                 ),
                                 onCut: (0, l.useCallback)(
                                     (e) => {
-                                        if (!B && eC.hasSelectableTarget(Y, e.target) && !tt(e, X.onCut)) {
-                                            (e.preventDefault(), eC.setFragmentData(Y, e.clipboardData, "cut"));
-                                            var { selection: t } = Y;
+                                        if (!B && eC.hasSelectableTarget(X, e.target) && !tt(e, $.onCut)) {
+                                            (e.preventDefault(), eC.setFragmentData(X, e.clipboardData, "cut"));
+                                            var { selection: t } = X;
                                             if (t)
-                                                if (f.Q6.isExpanded(t)) f.KE.deleteFragment(Y);
+                                                if (f.Q6.isExpanded(t)) f.KE.deleteFragment(X);
                                                 else {
-                                                    var r = f.bP.parent(Y, t.anchor.path);
-                                                    f.KE.isVoid(Y, r) && f.gB.delete(Y);
+                                                    var r = f.bP.parent(X, t.anchor.path);
+                                                    f.KE.isVoid(X, r) && f.gB.delete(X);
                                                 }
                                         }
                                     },
-                                    [B, X.onCut],
+                                    [B, $.onCut],
                                 ),
                                 onDragOver: (0, l.useCallback)(
                                     (e) => {
-                                        if (eC.hasTarget(Y, e.target) && !tt(e, X.onDragOver)) {
-                                            var t = eC.toSlateNode(Y, e.target);
-                                            f.Hg.isElement(t) && f.KE.isVoid(Y, t) && e.preventDefault();
+                                        if (eC.hasTarget(X, e.target) && !tt(e, $.onDragOver)) {
+                                            var t = eC.toSlateNode(X, e.target);
+                                            f.Hg.isElement(t) && f.KE.isVoid(X, t) && e.preventDefault();
                                         }
                                     },
-                                    [X.onDragOver],
+                                    [$.onDragOver],
                                 ),
                                 onDragStart: (0, l.useCallback)(
                                     (e) => {
-                                        if (!B && eC.hasTarget(Y, e.target) && !tt(e, X.onDragStart)) {
-                                            var t = eC.toSlateNode(Y, e.target),
-                                                r = eC.findPath(Y, t);
+                                        if (!B && eC.hasTarget(X, e.target) && !tt(e, $.onDragStart)) {
+                                            var t = eC.toSlateNode(X, e.target),
+                                                r = eC.findPath(X, t);
                                             if (
-                                                (f.Hg.isElement(t) && f.KE.isVoid(Y, t)) ||
-                                                f.KE.void(Y, { at: r, voids: !0 })
+                                                (f.Hg.isElement(t) && f.KE.isVoid(X, t)) ||
+                                                f.KE.void(X, { at: r, voids: !0 })
                                             ) {
-                                                var u = f.KE.range(Y, r);
-                                                f.gB.select(Y, u);
+                                                var u = f.KE.range(X, r);
+                                                f.gB.select(X, u);
                                             }
                                             ((ev.isDraggingInternally = !0),
-                                                eC.setFragmentData(Y, e.dataTransfer, "drag"));
+                                                eC.setFragmentData(X, e.dataTransfer, "drag"));
                                         }
                                     },
-                                    [B, X.onDragStart],
+                                    [B, $.onDragStart],
                                 ),
                                 onDrop: (0, l.useCallback)(
                                     (e) => {
-                                        if (!B && eC.hasTarget(Y, e.target) && !tt(e, X.onDrop)) {
+                                        if (!B && eC.hasTarget(X, e.target) && !tt(e, $.onDrop)) {
                                             e.preventDefault();
-                                            var t = Y.selection,
-                                                r = eC.findEventRange(Y, e),
+                                            var t = X.selection,
+                                                r = eC.findEventRange(X, e),
                                                 u = e.dataTransfer;
-                                            (f.gB.select(Y, r),
+                                            (f.gB.select(X, r),
                                                 ev.isDraggingInternally &&
                                                     t &&
                                                     !f.Q6.equals(t, r) &&
-                                                    !f.KE.void(Y, { at: r, voids: !0 }) &&
-                                                    f.gB.delete(Y, { at: t }),
-                                                eC.insertData(Y, u),
-                                                eC.isFocused(Y) || eC.focus(Y));
+                                                    !f.KE.void(X, { at: r, voids: !0 }) &&
+                                                    f.gB.delete(X, { at: t }),
+                                                eC.insertData(X, u),
+                                                eC.isFocused(X) || eC.focus(X));
                                         }
                                         ev.isDraggingInternally = !1;
                                     },
-                                    [B, X.onDrop],
+                                    [B, $.onDrop],
                                 ),
                                 onDragEnd: (0, l.useCallback)(
                                     (e) => {
                                         (!B &&
                                             ev.isDraggingInternally &&
-                                            X.onDragEnd &&
-                                            eC.hasTarget(Y, e.target) &&
-                                            X.onDragEnd(e),
+                                            $.onDragEnd &&
+                                            eC.hasTarget(X, e.target) &&
+                                            $.onDragEnd(e),
                                             (ev.isDraggingInternally = !1));
                                     },
-                                    [B, X.onDragEnd],
+                                    [B, $.onDragEnd],
                                 ),
                                 onFocus: (0, l.useCallback)(
                                     (e) => {
                                         if (
                                             !B &&
                                             !ev.isUpdatingSelection &&
-                                            eC.hasEditableTarget(Y, e.target) &&
-                                            !tt(e, X.onFocus)
+                                            eC.hasEditableTarget(X, e.target) &&
+                                            !tt(e, $.onFocus)
                                         ) {
-                                            var t = eC.toDOMNode(Y, Y);
+                                            var t = eC.toDOMNode(X, X);
                                             if (
-                                                ((ev.latestElement = eC.findDocumentOrShadowRoot(Y).activeElement),
+                                                ((ev.latestElement = eC.findDocumentOrShadowRoot(X).activeElement),
                                                 en && e.target !== t)
                                             )
                                                 return void t.focus();
-                                            k.set(Y, !0);
+                                            k.set(X, !0);
                                         }
                                     },
-                                    [B, X.onFocus],
+                                    [B, $.onFocus],
                                 ),
                                 onKeyDown: (0, l.useCallback)(
                                     (e) => {
-                                        if (!B && eC.hasEditableTarget(Y, e.target)) {
+                                        if (!B && eC.hasEditableTarget(X, e.target)) {
                                             null == eE || eE.handleKeyDown(e);
                                             var { nativeEvent: t } = e;
                                             if (
-                                                (eC.isComposing(Y) && !1 === t.isComposing && (P.set(Y, !1), Z(!1)),
-                                                !(tt(e, X.onKeyDown) || eC.isComposing(Y)))
+                                                (eC.isComposing(X) && !1 === t.isComposing && (P.set(X, !1), Z(!1)),
+                                                !(tt(e, $.onKeyDown) || eC.isComposing(X)))
                                             ) {
-                                                var { selection: r } = Y,
-                                                    u = Y.children[null !== r ? r.focus.path[0] : 0],
+                                                var { selection: r } = X,
+                                                    u = X.children[null !== r ? r.focus.path[0] : 0],
                                                     a = "rtl" === n()(f.bP.string(u));
                                                 if (ez.isRedo(t)) {
-                                                    (e.preventDefault(), "function" == typeof Y.redo && Y.redo());
+                                                    (e.preventDefault(), "function" == typeof X.redo && X.redo());
                                                     return;
                                                 }
                                                 if (ez.isUndo(t)) {
-                                                    (e.preventDefault(), "function" == typeof Y.undo && Y.undo());
+                                                    (e.preventDefault(), "function" == typeof X.undo && X.undo());
                                                     return;
                                                 }
                                                 if (ez.isMoveLineBackward(t)) {
-                                                    (e.preventDefault(), f.gB.move(Y, { unit: "line", reverse: !0 }));
+                                                    (e.preventDefault(), f.gB.move(X, { unit: "line", reverse: !0 }));
                                                     return;
                                                 }
                                                 if (ez.isMoveLineForward(t)) {
-                                                    (e.preventDefault(), f.gB.move(Y, { unit: "line" }));
+                                                    (e.preventDefault(), f.gB.move(X, { unit: "line" }));
                                                     return;
                                                 }
                                                 if (ez.isExtendLineBackward(t)) {
                                                     (e.preventDefault(),
-                                                        f.gB.move(Y, { unit: "line", edge: "focus", reverse: !0 }));
+                                                        f.gB.move(X, { unit: "line", edge: "focus", reverse: !0 }));
                                                     return;
                                                 }
                                                 if (ez.isExtendLineForward(t)) {
-                                                    (e.preventDefault(), f.gB.move(Y, { unit: "line", edge: "focus" }));
+                                                    (e.preventDefault(), f.gB.move(X, { unit: "line", edge: "focus" }));
                                                     return;
                                                 }
                                                 if (ez.isMoveBackward(t)) {
                                                     (e.preventDefault(),
                                                         r && f.Q6.isCollapsed(r)
-                                                            ? f.gB.move(Y, { reverse: !a })
-                                                            : f.gB.collapse(Y, { edge: "start" }));
+                                                            ? f.gB.move(X, { reverse: !a })
+                                                            : f.gB.collapse(X, { edge: "start" }));
                                                     return;
                                                 }
                                                 if (ez.isMoveForward(t)) {
                                                     (e.preventDefault(),
                                                         r && f.Q6.isCollapsed(r)
-                                                            ? f.gB.move(Y, { reverse: a })
-                                                            : f.gB.collapse(Y, { edge: "end" }));
+                                                            ? f.gB.move(X, { reverse: a })
+                                                            : f.gB.collapse(X, { edge: "end" }));
                                                     return;
                                                 }
                                                 if (ez.isMoveWordBackward(t)) {
                                                     (e.preventDefault(),
-                                                        r && f.Q6.isExpanded(r) && f.gB.collapse(Y, { edge: "focus" }),
-                                                        f.gB.move(Y, { unit: "word", reverse: !a }));
+                                                        r && f.Q6.isExpanded(r) && f.gB.collapse(X, { edge: "focus" }),
+                                                        f.gB.move(X, { unit: "word", reverse: !a }));
                                                     return;
                                                 }
                                                 if (ez.isMoveWordForward(t)) {
                                                     (e.preventDefault(),
-                                                        r && f.Q6.isExpanded(r) && f.gB.collapse(Y, { edge: "focus" }),
-                                                        f.gB.move(Y, { unit: "word", reverse: a }));
+                                                        r && f.Q6.isExpanded(r) && f.gB.collapse(X, { edge: "focus" }),
+                                                        f.gB.move(X, { unit: "word", reverse: a }));
                                                     return;
                                                 }
                                                 if (eh) {
@@ -2441,14 +2441,14 @@ r.d(
                                                         (ez.isDeleteBackward(t) || ez.isDeleteForward(t)) &&
                                                         f.Q6.isCollapsed(r)
                                                     ) {
-                                                        var o = f.bP.parent(Y, r.anchor.path);
+                                                        var o = f.bP.parent(X, r.anchor.path);
                                                         if (
                                                             f.Hg.isElement(o) &&
-                                                            f.KE.isVoid(Y, o) &&
-                                                            (f.KE.isInline(Y, o) || f.KE.isBlock(Y, o))
+                                                            f.KE.isVoid(X, o) &&
+                                                            (f.KE.isInline(X, o) || f.KE.isBlock(X, o))
                                                         ) {
                                                             (e.preventDefault(),
-                                                                f.KE.deleteBackward(Y, { unit: "block" }));
+                                                                f.KE.deleteBackward(X, { unit: "block" }));
                                                             return;
                                                         }
                                                     }
@@ -2456,84 +2456,84 @@ r.d(
                                                     if (ez.isBold(t) || ez.isItalic(t) || ez.isTransposeCharacter(t))
                                                         return void e.preventDefault();
                                                     if (ez.isSoftBreak(t)) {
-                                                        (e.preventDefault(), f.KE.insertSoftBreak(Y));
+                                                        (e.preventDefault(), f.KE.insertSoftBreak(X));
                                                         return;
                                                     }
                                                     if (ez.isSplitBlock(t)) {
-                                                        (e.preventDefault(), f.KE.insertBreak(Y));
+                                                        (e.preventDefault(), f.KE.insertBreak(X));
                                                         return;
                                                     }
                                                     if (ez.isDeleteBackward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "backward" })
-                                                                : f.KE.deleteBackward(Y));
+                                                                ? f.KE.deleteFragment(X, { direction: "backward" })
+                                                                : f.KE.deleteBackward(X));
                                                         return;
                                                     }
                                                     if (ez.isDeleteForward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "forward" })
-                                                                : f.KE.deleteForward(Y));
+                                                                ? f.KE.deleteFragment(X, { direction: "forward" })
+                                                                : f.KE.deleteForward(X));
                                                         return;
                                                     }
                                                     if (ez.isDeleteLineBackward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "backward" })
-                                                                : f.KE.deleteBackward(Y, { unit: "line" }));
+                                                                ? f.KE.deleteFragment(X, { direction: "backward" })
+                                                                : f.KE.deleteBackward(X, { unit: "line" }));
                                                         return;
                                                     }
                                                     if (ez.isDeleteLineForward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "forward" })
-                                                                : f.KE.deleteForward(Y, { unit: "line" }));
+                                                                ? f.KE.deleteFragment(X, { direction: "forward" })
+                                                                : f.KE.deleteForward(X, { unit: "line" }));
                                                         return;
                                                     }
                                                     if (ez.isDeleteWordBackward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "backward" })
-                                                                : f.KE.deleteBackward(Y, { unit: "word" }));
+                                                                ? f.KE.deleteFragment(X, { direction: "backward" })
+                                                                : f.KE.deleteBackward(X, { unit: "word" }));
                                                         return;
                                                     }
                                                     if (ez.isDeleteWordForward(t)) {
                                                         (e.preventDefault(),
                                                             r && f.Q6.isExpanded(r)
-                                                                ? f.KE.deleteFragment(Y, { direction: "forward" })
-                                                                : f.KE.deleteForward(Y, { unit: "word" }));
+                                                                ? f.KE.deleteFragment(X, { direction: "forward" })
+                                                                : f.KE.deleteForward(X, { unit: "word" }));
                                                         return;
                                                     }
                                                 }
                                             }
                                         }
                                     },
-                                    [B, X.onKeyDown],
+                                    [B, $.onKeyDown],
                                 ),
                                 onPaste: (0, l.useCallback)(
                                     (e) => {
                                         let t;
                                         !B &&
-                                            eC.hasEditableTarget(Y, e.target) &&
-                                            !tt(e, X.onPaste) &&
+                                            eC.hasEditableTarget(X, e.target) &&
+                                            !tt(e, $.onPaste) &&
                                             (!eh ||
                                                 ((t = e.nativeEvent).clipboardData &&
                                                     "" !== t.clipboardData.getData("text/plain") &&
                                                     1 === t.clipboardData.types.length) ||
                                                 ea) &&
-                                            (e.preventDefault(), eC.insertData(Y, e.clipboardData));
+                                            (e.preventDefault(), eC.insertData(X, e.clipboardData));
                                     },
-                                    [B, X.onPaste],
+                                    [B, $.onPaste],
                                 ),
                             }),
                             l.createElement(e9, {
                                 decorations: em,
-                                node: Y,
+                                node: X,
                                 renderElement: E,
                                 renderPlaceholder: x,
                                 renderLeaf: y,
-                                selection: Y.selection,
+                                selection: X.selection,
                             }),
                         ),
                     ),
@@ -2677,10 +2677,10 @@ r.d(
                         M.set(e, o);
                     }
                     var i = W.get(e);
-                    i && W.set(e, eY(e, i, t));
+                    i && W.set(e, eX(e, i, t));
                     var s = K.get(e);
                     if (null != s && s.at) {
-                        var l = f.bR.isPoint(null == s ? void 0 : s.at) ? eX(e, s.at, t) : eY(e, s.at, t);
+                        var l = f.bR.isPoint(null == s ? void 0 : s.at) ? e$(e, s.at, t) : eX(e, s.at, t);
                         K.set(e, l ? ts(ts({}, s), {}, { at: l }) : null);
                     }
                     switch (t.type) {
@@ -2737,7 +2737,7 @@ r.d(
                                     var t = "n" === e.getAttribute("data-slate-zero-width");
                                     e.textContent = t ? "\n" : "";
                                 }),
-                                J(c))
+                                Y(c))
                             ) {
                                 var C = c.ownerDocument.createElement("span");
                                 ((C.style.whiteSpace = "pre"), C.appendChild(c), l.appendChild(C), (c = C));
@@ -2751,7 +2751,7 @@ r.d(
                                 g.setAttribute("hidden", "true"),
                                 l.ownerDocument.body.appendChild(g),
                                 r.setData("text/html", g.innerHTML),
-                                r.setData("text/plain", $(g)),
+                                r.setData("text/plain", J(g)),
                                 l.ownerDocument.body.removeChild(g),
                                 r
                             );

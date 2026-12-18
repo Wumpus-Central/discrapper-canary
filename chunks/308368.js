@@ -86,9 +86,11 @@ n.d(
             },
             sendActivityInviteUser(e) {
                 let { userId: t, type: n, activity: i, content: r, location: a } = e;
-                return d.A.ensurePrivateChannel(t).then((e) =>
-                    this.sendActivityInvite({ channelId: e, type: n, activity: i, content: r, location: a }),
-                );
+                return d.default
+                    .ensurePrivateChannel(t)
+                    .then((e) =>
+                        this.sendActivityInvite({ channelId: e, type: n, activity: i, content: r, location: a }),
+                    );
             },
             async getJoinSecret(e, t, n, i, a) {
                 let s = {};

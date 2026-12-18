@@ -337,15 +337,15 @@ let W =
                                     n.e(599173),
                                     n.e(346102),
                                     n.e(614784),
-                                    n.e(693832),
                                     n.e(187856),
+                                    n.e(693832),
                                     n.e(130674),
                                     n.e(68904),
                                     n.e(86721),
-                                    n.e(826240),
                                     n.e(919307),
                                     n.e(280371),
-                                    n.e(409843),
+                                    n.e(740519),
+                                    n.e(826240),
                                     n.e(455924),
                                     n.e(59413),
                                     n.e(421658),
@@ -883,8 +883,8 @@ var eq = n(964661),
     e6 = n(564785),
     e8 = n(765671),
     e7 = n(573999);
-function e4() {}
-function e5(e) {
+function e5() {}
+function e4(e) {
     let { icon: t, label: n, selected: l = !1, decoration: o, showHoverGradient: a = !1, ref: r } = e,
         { width: i, ref: s } = (0, e8.Ay)(),
         u = (0, eQ.A)(r, s);
@@ -892,7 +892,7 @@ function e5(e) {
         ref: u,
         type: "button",
         className: eZ()(e7.pc, { [e7.EV]: l }),
-        onClick: e4,
+        onClick: e5,
         children: [
             a && (0, d.jsx)(e6.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
             (0, d.jsxs)("span", {
@@ -920,7 +920,7 @@ function e9(e) {
             nitroRowRef: a,
             wrapNitroRow: r,
         } = e,
-        i = (0, d.jsx)(e5, {
+        i = (0, d.jsx)(e4, {
             ref: a,
             icon: e0.NitroWheelIcon,
             label: t,
@@ -931,10 +931,10 @@ function e9(e) {
     return (0, d.jsxs)("nav", {
         className: e7.C$,
         children: [
-            (0, d.jsx)(e5, { icon: e2.FriendsIcon, label: "Friends" }),
+            (0, d.jsx)(e4, { icon: e2.FriendsIcon, label: "Friends" }),
             null != r ? r(i) : i,
-            (0, d.jsx)(e5, { icon: e1.ShopIcon, label: "Shop" }),
-            (0, d.jsx)(e5, { icon: e3.QuestsIcon, label: "Quests" }),
+            (0, d.jsx)(e4, { icon: e1.ShopIcon, label: "Shop" }),
+            (0, d.jsx)(e4, { icon: e3.QuestsIcon, label: "Quests" }),
         ],
     });
 }
@@ -1202,15 +1202,15 @@ let tA = {
                                                 n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
-                                                n.e(693832),
                                                 n.e(187856),
+                                                n.e(693832),
                                                 n.e(130674),
                                                 n.e(68904),
                                                 n.e(86721),
-                                                n.e(826240),
                                                 n.e(919307),
                                                 n.e(280371),
-                                                n.e(409843),
+                                                n.e(740519),
+                                                n.e(826240),
                                                 n.e(455924),
                                                 n.e(59413),
                                                 n.e(421658),
@@ -1388,15 +1388,15 @@ let tA = {
                                                 n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
-                                                n.e(693832),
                                                 n.e(187856),
+                                                n.e(693832),
                                                 n.e(130674),
                                                 n.e(68904),
                                                 n.e(86721),
-                                                n.e(826240),
                                                 n.e(919307),
                                                 n.e(280371),
-                                                n.e(409843),
+                                                n.e(740519),
+                                                n.e(826240),
                                                 n.e(455924),
                                                 n.e(59413),
                                                 n.e(421658),

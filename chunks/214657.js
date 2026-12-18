@@ -1,5 +1,5 @@
 (n.d(t, {
-    $n: () => f,
+    $n: () => A,
     MQ: () => m,
     sx: () => "call",
     km: () => S,
@@ -23,14 +23,14 @@ var i,
 let c = /^[a-z][a-z0-9_]*$/,
     _ = /^[A-Za-z0-9._:-]+$/,
     E = /^-?\d+(?:\.\d+)?$/,
-    A = new Set(Object.values(u)),
-    f = "api.total";
+    f = new Set(Object.values(u)),
+    A = "api.total";
 function h(e) {
     return (function (e, t, n) {
-        if ("api" === e && "" === n) return { kind: "typed", name: f, dur: t, type: "s", start: null, fields: {} };
+        if ("api" === e && "" === n) return { kind: "typed", name: A, dur: t, type: "s", start: null, fields: {} };
         let i = (function (e) {
             let [t, ...n] = e.split(";");
-            if (!t.startsWith("@") || !A.has(t.slice(1))) return null;
+            if (!t.startsWith("@") || !f.has(t.slice(1))) return null;
             let i = t.slice(1),
                 r = {},
                 a = null;
@@ -100,7 +100,6 @@ var I =
         (a.APP_FETCH = "conjure.app.fetch"),
         (a.APP_FIRST_ASSET = "conjure.app.first_asset"),
         (a.ASSET_FETCH = "conjure.asset.fetch"),
-        (a.ASSET_R2 = "conjure.asset.r2"),
         (a.ASSET_CACHE = "conjure.asset.cache"),
         (a.ASSET_SOURCE = "conjure.asset.source"),
         (a.BUILD = "conjure.build"),
@@ -129,6 +128,7 @@ var I =
         (l.DURABLE_OBJECT_PROJECT_DATABASE_EXEC = "cf.durable_object.project_database.exec"),
         (l.CACHE_PROJECT_STATE_MATCH = "cf.cache.project_state.match"),
         (l.CACHE_SNAPSHOT_BLOBS_MATCH = "cf.cache.snapshot_blobs.match"),
+        (l.CACHE_SNAPSHOT_FILES_MATCH = "cf.cache.snapshot_files.match"),
         (l.CACHE_VERIFY_KEYS_MATCH = "cf.cache.verify_keys.match"),
         l),
     T = (((o = {}).USERS_GET = "discord_api.users.get"), o),

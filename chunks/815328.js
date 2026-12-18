@@ -1,0 +1,18 @@
+e.exports = {
+    I0: "blurb_-uIKIT",
+    _c: "giftSentMessage_-uIKIT",
+    jx: "giftRecipientContainer_-uIKIT",
+    yF: "divider_-uIKIT",
+    W$: "subtext_-uIKIT",
+    Sc: "subtextError_-uIKIT subtext_-uIKIT",
+    wx: "header_-uIKIT",
+    $A: "headerCustomGifting_-uIKIT",
+    vt: "giftRecipientSection_-uIKIT",
+    AQ: "giftRecipient_-uIKIT",
+    Qg: "giftRecipientButton_-uIKIT",
+    EL: "confirmation_-uIKIT",
+    L1: "seasonalConfirmationPadding_-uIKIT",
+    PN: "giftCodeSection_-uIKIT",
+    pP: "giftingBadgeFooter_-uIKIT",
+    Km: "giftingRewardBanner_-uIKIT",
+};

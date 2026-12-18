@@ -1,0 +1,124 @@
+.base_lMvXrQ {
+    box-sizing: border-box;
+    color: var(--white);
+    flex: 0 0 auto;
+    height: 16px;
+    min-height: 16px;
+    min-width: 16px;
+    text-align: center;
+    text-transform: uppercase
+}
+
+.baseShapeRound_lMvXrQ {
+    border-radius: var(--radius-round)
+}
+
+.baseShapeRoundLeft_lMvXrQ {
+    border-radius: var(--radius-xs) 0 0 var(--radius-xs)
+}
+
+.baseShapeRoundRight_lMvXrQ {
+    border-radius: 0 var(--radius-xs) var(--radius-xs) 0
+}
+
+.iconBadge_lMvXrQ,
+.numberBadge_lMvXrQ {
+    align-items: center;
+    display: flex;
+    justify-content: center
+}
+
+.iconBadge_lMvXrQ {
+    width: 16px
+}
+
+.icon_lMvXrQ {
+    height: 100%;
+    padding: 2px;
+    width: 100%
+}
+
+.limitedTimeText_lMvXrQ {
+    text-transform: uppercase
+}
+
+.enable-forced-colors .base_lMvXrQ {
+    background-color: Highlight !important;
+    color: HighlightText;
+    forced-color-adjust: none;
+    outline: 2px solid Canvas
+}
+
+.indicator_K0yYsf {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    height: var(--space-20);
+    justify-content: center;
+    width: var(--space-20)
+}
+
+.section_oUysNb,
+.tokens_oUysNb {
+    --custom-cap-details-item-gap: var(--space-4);
+    --custom-cap-details-card-padding: var(--space-8);
+    --custom-cap-details-content-inset: calc(var(--custom-cap-details-card-padding) + 1px)
+}
+
+.sections_oUysNb {
+    gap: var(--space-20)
+}
+
+.content_oUysNb,
+.section_oUysNb {
+    display: flex;
+    flex-direction: column;
+    gap: var(--custom-cap-details-item-gap, var(--space-4));
+    min-width: 0
+}
+
+.section_oUysNb {
+    position: relative
+}
+
+.content_oUysNb>[data-cap-details-disclosure-group=secondary] {
+    margin-block-start: var(--space-4)
+}
+
+.content_oUysNb>[data-cap-details-disclosure-group=secondary]+[data-cap-details-disclosure-group=secondary] {
+    margin-block-start: 0
+}
+
+.flash_oUysNb {
+    inset: 0;
+    pointer-events: none;
+    position: absolute
+}
+
+.header_oUysNb {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.heading_oUysNb {
+    flex: 1;
+    min-width: 0
+}
+
+.headingWithActions_oUysNb {
+    flex: 0 0 auto
+}
+
+.headerActions_oUysNb {
+    flex: 0 1 auto;
+    margin-inline-start: auto;
+    min-width: 0
+}
+
+.headerWithActions_oUysNb {
+    gap: var(--space-4)
+}
+
+/*# sourceMappingURL=aa1756ef21aca7b0.css.map*/

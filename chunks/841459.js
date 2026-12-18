@@ -38,7 +38,7 @@ let _ = {
         }
     },
     async sendInvite(t, i) {
-        let e = await d.A.getOrEnsurePrivateChannel(t);
+        let e = await d.default.getOrEnsurePrivateChannel(t);
         await s.A.sendMessage(
             e,
             {

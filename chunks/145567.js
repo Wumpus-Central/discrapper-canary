@@ -28,11 +28,11 @@ n.d(
                               if (null != i) return i;
                               if (t === l.default.getId()) return null;
                               try {
-                                  let e = await a.A.getDMChannel(t);
+                                  let e = await a.default.getDMChannel(t);
                                   if (null != e) return e;
                               } catch {}
                               try {
-                                  let e = await a.A.ensurePrivateChannel(t);
+                                  let e = await a.default.ensurePrivateChannel(t);
                                   if (null != e) return e;
                               } catch {}
                               return null;

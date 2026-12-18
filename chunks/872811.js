@@ -15,8 +15,8 @@ var f = r(855986),
     _ = r(308528),
     p = r(273626),
     I = r(793574),
-    A = r(688810),
-    E = r(909338),
+    E = r(688810),
+    A = r(909338),
     T = r(429913),
     x = r(143133),
     P = r(976860),
@@ -27,7 +27,7 @@ var f = r(855986),
 function C(t) {
     let { match: e } = t,
         r = (0, P.UC)() ?? [],
-        { analyticsLocations: a } = (0, A.Ay)([...r, I.A.ACTIVITY_DETAIL_PAGE]),
+        { analyticsLocations: a } = (0, E.Ay)([...r, I.A.ACTIVITY_DETAIL_PAGE]),
         { applicationId: n } = e.params,
         [s] = (0, T.A)([n]),
         l = s?.bot?.id,
@@ -38,7 +38,7 @@ function C(t) {
             let t = new URL(location.href);
             (async () => {
                 try {
-                    await _.A.openPrivateChannel({ recipientIds: l });
+                    await _.default.openPrivateChannel({ recipientIds: l });
                     let e = t.searchParams.get("referrer_id") ?? void 0,
                         { customId: r } = await (0, b.d9)(
                             n,
@@ -48,7 +48,7 @@ function C(t) {
                     await p.A.launch({
                         applicationId: n,
                         fromLink: !0,
-                        linkChannelId: (0, E.D)(t),
+                        linkChannelId: (0, A.D)(t),
                         customId: r,
                         referrerId: e,
                         analyticsLocations: a,
@@ -79,10 +79,10 @@ function j(t) {
         [f, m] = i.useState(!1),
         _ = i.useRef(!1),
         [p, I] = i.useState(null),
-        A = !h.isPlatformEmbedded && !s.Fr && !f,
-        E = i.useMemo(() => (0, n.A)(), []);
+        E = !h.isPlatformEmbedded && !s.Fr && !f,
+        A = i.useMemo(() => (0, n.A)(), []);
     return (i.useEffect(() => {
-        A &&
+        E &&
             !0 !== _.current &&
             (Promise.resolve()
                 .then(r.bind(r, 129014))
@@ -90,7 +90,7 @@ function j(t) {
                     let { default: r } = t;
                     r.request(w.e$_.DEEP_LINK, {
                         type: y.XK.ACTIVITIES,
-                        params: { applicationId: e, url: location.href, attemptId: E },
+                        params: { applicationId: e, url: location.href, attemptId: A },
                     })
                         .then((t) => {
                             let r = t ?? !1;
@@ -98,7 +98,7 @@ function j(t) {
                                 o.default.track(w.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
                                     application_id: e,
                                     source_url: location.href,
-                                    attempt_id: E,
+                                    attempt_id: A,
                                     rpc_success: r,
                                 }));
                         })
@@ -107,15 +107,15 @@ function j(t) {
                                 o.default.track(w.HAw.ACTIVITY_DEEP_LINK_ATTEMPTED, {
                                     application_id: e,
                                     source_url: location.href,
-                                    attempt_id: E,
+                                    attempt_id: A,
                                     rpc_success: !1,
                                 }));
                         })
                         .then(() => r.disconnect());
                 }),
             (_.current = !0));
-    }, [e, A, E]),
-    A && !1 !== p)
+    }, [e, E, A]),
+    E && !1 !== p)
         ? !0 === p
             ? (0, a.jsxs)("div", {
                   className: D.k,

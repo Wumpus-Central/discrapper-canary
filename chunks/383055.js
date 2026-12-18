@@ -117,7 +117,7 @@ var k = n(9578),
     F = n(611371),
     H = n(892414),
     V = n(453771),
-    B = n(153440);
+    B = n(282988);
 class G extends a.PureComponent {
     static contextType = H.nK;
     render() {
@@ -835,8 +835,8 @@ function e3(e) {
           });
 }
 var e4 = n(253932),
-    e6 = n(113494),
-    e2 = n(782134),
+    e2 = n(113494),
+    e6 = n(782134),
     e5 = n(775602),
     e7 = n(73153),
     e9 = n(713021),
@@ -1009,7 +1009,7 @@ let tc = a.memo(function (e) {
                 n !== t && R(!1);
             }
         }, [n, k, R]));
-    let eo = k ? e6.PauseIcon : e2.PlayIcon,
+    let eo = k ? e2.PauseIcon : e6.PlayIcon,
         ec = k ? eh.intl.string(eh.t["3XohGn"]) : eh.intl.string(eh.t.AlHqHT),
         eu = eh.intl.formatToPlainString(eh.t.LgCPMt, { playbackRate: N }),
         ed = `${N.toString().replace(/^0/, "")}X`;

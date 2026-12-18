@@ -1,0 +1,18 @@
+e.exports = {
+    Rm: "cardBrands_4D-4dI",
+    Ud: "cardFormHeader_4D-4dI",
+    CY: "jcb_4D-4dI",
+    m2: "jcb_monochrome_4D-4dI",
+    a3: "amex_4D-4dI",
+    qR: "amex_monochrome_4D-4dI",
+    DR: "mastercard_4D-4dI",
+    VX: "mastercard_monochrome_4D-4dI",
+    eo: "visa_4D-4dI",
+    aq: "visa_monochrome_4D-4dI",
+    k4: "discover_4D-4dI",
+    Yi: "discover_monochrome_4D-4dI",
+    Q5: "dinersclub_4D-4dI",
+    Ij: "dinersclub_monochrome_4D-4dI",
+    YA: "unionpay_4D-4dI",
+    _V: "unionpay_monochrome_4D-4dI",
+};

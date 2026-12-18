@@ -28,30 +28,30 @@ var i = s(477900),
     M = s(830543),
     U = s(63240),
     j = s(146587),
-    A = s(329476);
-function R(e) {
+    R = s(329476);
+function A(e) {
     let { recipient: t, isSuccess: s, onClose: a } = e,
         { avatarSrc: n, eventHandlers: l } = (0, y.A)({ userId: t?.id, size: x._3.SIZE_56 }),
         r = h.Ay.getName(t),
         c = !s;
     return (0, i.jsxs)("div", {
-        className: N()(A.nM, { [A.z3]: c }),
+        className: N()(R.nM, { [R.z3]: c }),
         children: [
             (0, i.jsx)(C.eu, { src: n, "aria-label": r, size: x._3.SIZE_32, ...l }),
             (0, i.jsxs)("div", {
-                className: A.Qs,
+                className: R.Qs,
                 children: [
                     (0, i.jsx)(E.D, {
                         variant: "heading-sm/semibold",
                         color: "text-strong",
-                        className: A.QC,
+                        className: R.QC,
                         children: r,
                     }),
                     c &&
                         (0, i.jsx)(v.E, {
                             variant: "body-xs/normal",
                             color: "text-strong",
-                            className: A.kc,
+                            className: R.kc,
                             children: j.intl.format(U.default["Y/oMwY"], { userName: r }),
                         }),
                 ],
@@ -64,7 +64,9 @@ function R(e) {
                     icon: P.ChatIcon,
                     onClick: () => {
                         var e;
-                        return ((e = t.id), void ((0, M.default)(), k.A.openPrivateChannel({ recipientIds: e }), a()));
+                        return (
+                            (e = t.id), void ((0, M.default)(), k.default.openPrivateChannel({ recipientIds: e }), a())
+                        );
                     },
                 }),
         ],
@@ -111,13 +113,13 @@ function L(e) {
             );
         })({ subscriptionId: c, searchQuery: x }),
         [y, M] = a.useState(!1),
-        A = a.useCallback(
+        R = a.useCallback(
             (e) => {
                 p((t) => t.filter((t) => !e.has(t.id)));
             },
             [p],
         ),
-        R = a.useMemo(() => m.map((e) => ({ id: e.id, label: h.Ay.getName(e) })), [m]);
+        A = a.useMemo(() => m.map((e) => ({ id: e.id, label: h.Ay.getName(e) })), [m]);
     return P
         ? (0, i.jsx)(l.a, {
               size: "sm",
@@ -146,8 +148,8 @@ function L(e) {
                         leading: {
                             type: "tags",
                             label: j.intl.string((0, f.dU)(U.default["Um/7BM"], T.default.upKFmx)),
-                            items: R,
-                            onRemove: A,
+                            items: A,
+                            onRemove: R,
                         },
                     }),
                 }),
@@ -223,7 +225,7 @@ function F(e) {
         ...a,
         children: (0, i.jsx)("div", {
             className: z.yk,
-            children: s.map((e) => (0, i.jsx)(R, { recipient: e.user, isSuccess: e.isSuccess, onClose: t }, e.user.id)),
+            children: s.map((e) => (0, i.jsx)(A, { recipient: e.user, isSuccess: e.isSuccess, onClose: t }, e.user.id)),
         }),
     });
 }

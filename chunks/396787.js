@@ -61,7 +61,7 @@ n.d(
         jv: function (e, t) {
             h(
                 (n) => {
-                    o.A.setIcon(e, n.imageUri, t).catch(m);
+                    o.default.setIcon(e, n.imageUri, t).catch(m);
                 },
                 [t],
             );

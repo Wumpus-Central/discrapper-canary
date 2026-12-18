@@ -1,0 +1,17 @@
+e.exports = {
+    Ix: "inviteDetailsContainer_tDgX5x",
+    vk: "clickable_tDgX5x",
+    Kp: "guildChannelInfoContainer_tDgX5x",
+    YG: "verticalContainer_tDgX5x",
+    xQ: "footerContainer_tDgX5x",
+    tj: "eventDescription_tDgX5x",
+    I0: "channelDescription_tDgX5x",
+    n2: "guildBadge_tDgX5x",
+    J5: "guildName_tDgX5x",
+    Nm: "guildNameClickable_tDgX5x",
+    ht: "guildNameLinkable_tDgX5x guildName_tDgX5x",
+    p: "channelIcon_tDgX5x",
+    Nj: "channelInfoContainer_tDgX5x",
+    tR: "channelLocationLink_tDgX5x",
+    vK: "banner_tDgX5x",
+};

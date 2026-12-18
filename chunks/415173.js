@@ -2501,11 +2501,11 @@ async function n5(e) {
     if (!n2.has(e)) {
         n2.add(e);
         try {
-            let t = await n3.A.fetchChannel(e),
+            let t = await n3.default.fetchChannel(e),
                 n = (0, nC.UE)(t);
             n1.h.dispatch({ type: "CHANNEL_CREATE", channel: n });
             let i = n.getGuildId?.() ?? n.guild_id ?? null;
-            if (null != i) return void n3.A.preload(i, n.id);
+            if (null != i) return void n3.default.preload(i, n.id);
         } catch {}
     }
 }
@@ -2637,8 +2637,8 @@ let n6 = y.memo(function (e) {
                                     n.e(576665),
                                     n.e(245996),
                                     n.e(700792),
-                                    n.e(552172),
                                     n.e(242204),
+                                    n.e(552172),
                                     n.e(529422),
                                     n.e(823427),
                                     n.e(309291),
@@ -2684,7 +2684,8 @@ let n6 = y.memo(function (e) {
                                     n.e(544058),
                                     n.e(581609),
                                     n.e(694138),
-                                    n.e(958262),
+                                    n.e(314479),
+                                    n.e(788881),
                                     n.e(808540),
                                     n.e(318663),
                                     n.e(221905),

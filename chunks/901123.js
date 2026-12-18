@@ -6,7 +6,7 @@ let s = "@favorites",
     l = "@guilds-empty-nux",
     o = "@guild-upsell-list",
     d = "@waterwheels",
-    u = ["@me", s, l, "@inbox", o, d],
+    u = ["@me", s, "@cap", l, "@inbox", o, d],
     c = Object.freeze({
         INDEX: "/",
         APP: "/app",

@@ -1,26 +1,26 @@
 var t = i(477900),
     e = i(582128),
     r = i(855986),
-    o = i(782603),
-    a = i(780338),
+    a = i(782603),
+    o = i(780338),
     s = i(165862),
     c = i(477782),
     d = i(609731),
     u = i(788120),
     g = i(625903),
-    p = i(473935),
-    j = i(265872),
-    x = i(866665),
-    b = i(408278),
-    h = i(365199),
-    f = i(957565),
+    j = i(473935);
+if (221552 == i.j) var p = i(265872);
+if (221552 == i.j) var x = i(866665);
+if (221552 == i.j) var b = i(408278);
+if (221552 == i.j) var f = i(365199);
+var h = i(957565),
     A = i(2177),
     m = i(827813),
     y = i(697712),
     D = i(137801),
     I = i(273569),
-    P = i(616334),
-    v = i(260498),
+    v = i(616334),
+    P = i(260498),
     C = i(530165),
     U = i(189714),
     X = i(733791),
@@ -36,10 +36,10 @@ function O(l) {
             projectId: n,
             projectName: i,
             guildId: e,
-            projectGuildId: j,
+            projectGuildId: p,
             isOwner: x,
             canRemix: b,
-            onPublish: h,
+            onPublish: f,
             publishLabel: G,
             publishDisabled: O = !1,
             onExport: N,
@@ -55,21 +55,21 @@ function O(l) {
         q = (0, X.nO)(n),
         B = (0, C.UC)(n),
         Q = (0, r.bG)(
-            [v.Ay],
+            [P.Ay],
             () => {
-                let l = v.Ay.getProject(n);
-                return null != l && (0, v.jf)(l);
+                let l = P.Ay.getProject(n);
+                return null != l && (0, P.jf)(l);
             },
             [n],
         ),
-        $ = (0, r.bG)([v.Ay], () => (0, y._)(v.Ay.getProject(n)), [n]),
+        $ = (0, r.bG)([P.Ay], () => (0, y._)(P.Ay.getProject(n)), [n]),
         J = (0, r.bG)([m.A], () => m.A.isPinned(n), [n]),
         L = (0, A.A)(n),
         T = (x || Q) && !L,
         Z = null != _ && b,
         ll = x && null != Y,
         ln = null != N || ll || null != H,
-        li = F ? o.BellIcon : a.BellSlashIcon;
+        li = F ? a.BellIcon : o.BellSlashIcon;
     return (0, t.jsxs)(s.W, {
         "data-menu-migrated": !0,
         navId: `conjure-project-actions-${n}`,
@@ -105,13 +105,13 @@ function O(l) {
                       ],
                   })
                 : null,
-            null != h
+            null != f
                 ? (0, t.jsx)(c.rX, {
                       children: (0, t.jsx)(c.Dr, {
                           id: "publish",
                           label: G ?? E.intl.string(w.default["120EFN"]),
                           disabled: O,
-                          action: h,
+                          action: f,
                       }),
                   })
                 : null,
@@ -135,7 +135,7 @@ function O(l) {
                                     icon: g.SettingsIcon,
                                     leadingAccessory: { type: "icon", icon: g.SettingsIcon },
                                     action: () =>
-                                        (0, P.A)(n, { guildId: j ?? e, initialTab: "project", isPreview: !0 }),
+                                        (0, v.A)(n, { guildId: p ?? e, initialTab: "project", isPreview: !0 }),
                                 })
                               : null,
                       ],
@@ -174,7 +174,7 @@ function O(l) {
                       ],
                   })
                 : null,
-            V || q || null != B || x || f.p5
+            V || q || null != B || x || h.p5
                 ? (0, t.jsxs)(c.rX, {
                       children: [
                           V
@@ -183,7 +183,7 @@ function O(l) {
                                     label: E.intl.string(w.default.jYAR58),
                                     color: "danger",
                                     action: () => {
-                                        let l = v.Ay.getProject(n);
+                                        let l = P.Ay.getProject(n);
                                         null != l && (0, W.A)({ project: l });
                                     },
                                 })
@@ -194,7 +194,7 @@ function O(l) {
                                     label: E.intl.string(w.default.mS61Dm),
                                     color: "danger",
                                     action: () => {
-                                        let l = v.Ay.getProject(n);
+                                        let l = P.Ay.getProject(n);
                                         null != l && (0, W.A)({ project: l });
                                     },
                                 })
@@ -205,7 +205,7 @@ function O(l) {
                                     label: E.intl.string(w.default.mS61Dm),
                                     color: "danger",
                                     action: () => {
-                                        let l = v.Ay.getProject(n);
+                                        let l = P.Ay.getProject(n);
                                         null != l && (0, S.A)({ project: l, target: B, action: "remove" });
                                     },
                                 })
@@ -218,12 +218,12 @@ function O(l) {
                                     action: M,
                                 })
                               : null,
-                          f.p5
+                          h.p5
                               ? (0, t.jsx)(c.Dr, {
                                     id: "copy-project-id",
                                     label: E.intl.string(w.default["nm/zuU"]),
-                                    icon: p.IdIcon,
-                                    leadingAccessory: { type: "icon", icon: p.IdIcon },
+                                    icon: j.IdIcon,
+                                    leadingAccessory: { type: "icon", icon: j.IdIcon },
                                     action: () => (0, z.o)(n),
                                 })
                               : null,
@@ -239,11 +239,11 @@ i.d(
     {
         A: function (l) {
             let n = e.useRef(null);
-            return (0, t.jsx)(j.Y, {
+            return (0, t.jsx)(p.Y, {
                 targetElementRef: n,
                 position: "bottom",
                 align: "right",
-                animation: j.Y.Animation.NONE,
+                animation: p.Y.Animation.NONE,
                 renderPopout: (n) => {
                     let { closePopout: i } = n;
                     return (0, t.jsx)(O, { ...l, onCloseMenu: i });
@@ -257,7 +257,7 @@ i.d(
                         children: (0, t.jsx)(x.m, {
                             text: E.intl.string(E.t["UKOtz+"]),
                             children: (0, t.jsx)(b.K, {
-                                icon: h.MoreHorizontalIcon,
+                                icon: f.MoreHorizontalIcon,
                                 size: "sm",
                                 variant: "icon-only",
                                 "aria-label": E.intl.string(E.t["UKOtz+"]),

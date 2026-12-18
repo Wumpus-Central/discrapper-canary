@@ -327,7 +327,7 @@ function eI(e, t, n) {
                 l.e(762831),
                 l.e(665509),
                 l.e(264236),
-                l.e(348471),
+                l.e(963829),
                 l.e(371482),
                 l.e(390213),
                 l.e(610943),
@@ -629,14 +629,14 @@ var eQ = l(83827),
     e3 = l(692969),
     e8 = l(396583),
     e4 = l(46653),
-    e7 = l(994500);
-function e9(e, t) {
+    e9 = l(994500);
+function e5(e, t) {
     let l = t.user_id,
         n = (0, M.bG)([e4.default], () => e4.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
-function e5(e) {
-    return (0, M.bG)([e7.A], () => (e7.A.isBlocked(e) ? "blocked" : e7.A.isIgnored(e) ? "ignored" : null), [e]);
+function e7(e) {
+    return (0, M.bG)([e9.A], () => (e9.A.isBlocked(e) ? "blocked" : e9.A.isIgnored(e) ? "ignored" : null), [e]);
 }
 function te(e) {
     switch (e) {
@@ -677,7 +677,7 @@ function ti(e) {
             onClick: u,
             metricWidth: m,
         } = e,
-        x = e9(t, l),
+        x = e5(t, l),
         f = l.application_ids[0],
         h = null != f ? eh(a, f) : void 0,
         g = l.user_id,
@@ -716,7 +716,7 @@ function ti(e) {
 }
 function ts(e) {
     let { guildId: t, entry: l, identity: n, lastPlayedGame: s, onClick: a } = e,
-        r = e5(l.user_id),
+        r = e7(l.user_id),
         d = null != r,
         c = (0, i.jsxs)(i.Fragment, {
             children: [
@@ -1047,8 +1047,8 @@ function tN(e) {
             onClick: u,
         } = e,
         m = eg(r, l.application_ids),
-        x = e9(t, l),
-        f = e5(l.user_id),
+        x = e5(t, l),
+        f = e7(l.user_id),
         h = null != f,
         { primary: g, secondaryShort: p } = eH(l, a),
         v = 1 === n ? B._3.SIZE_72 : B._3.SIZE_40,
@@ -1771,9 +1771,9 @@ function t4(e) {
         role: r ?? "img",
     });
 }
-var t7 = l(770178),
-    t9 = l(104171),
-    t5 = l(619019),
+var t9 = l(770178),
+    t5 = l(104171),
+    t7 = l(619019),
     le = l(165862),
     lt = l(477782),
     ll = l(950305),
@@ -1787,7 +1787,7 @@ var lr = l(948852),
 function lo(e) {
     let { guildId: t, applicationId: l, userIds: n, totalUsers: a, gameName: r } = e,
         d = s.useRef(null),
-        c = (0, M.yK)([e7.A], () => n.filter((e) => !e7.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
+        c = (0, M.yK)([e9.A], () => n.filter((e) => !e9.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
         u = (0, M.yK)([Y.default], () => c.map((e) => Y.default.getUser(e)).filter(em.Vq), [c]),
         m = (0, M.cf)(
             [es.Ay],
@@ -2003,10 +2003,10 @@ function lj(e) {
     let { guildId: t, memberIds: l, totalUsers: n, totalGames: s, isCompact: a } = e,
         r = a ? 2 : 4,
         d = (0, M.yK)(
-            [e7.A, Y.default],
+            [e9.A, Y.default],
             () =>
                 l
-                    .filter((e) => !e7.A.isBlockedOrIgnored(e))
+                    .filter((e) => !e9.A.isBlockedOrIgnored(e))
                     .map((e) => Y.default.getUser(e))
                     .filter(em.Vq)
                     .slice(0, r),
@@ -2026,13 +2026,13 @@ function lj(e) {
             d.length > 0 &&
                 (0, i.jsx)("div", {
                     className: lf.WM,
-                    children: (0, i.jsx)(t9.Ay, {
+                    children: (0, i.jsx)(t5.Ay, {
                         users: d,
                         guildId: t,
-                        size: t9.DN.SIZE_24,
+                        size: t5.DN.SIZE_24,
                         max: d.length,
                         renderUser: function (e) {
-                            return e instanceof t5.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
+                            return e instanceof t7.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
                         },
                         count: n,
                         hideMoreUsers: o <= 0,
@@ -2066,7 +2066,7 @@ function lv(e) {
                         i = t < 480;
                     l((e) => (e.visibleCount === n && e.isCompact === i ? e : { visibleCount: n, isCompact: i }));
                 }, []);
-            return ((0, t7.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
+            return ((0, t9.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
         })(),
         { requirement: u } = (0, X.T4)(t),
         m = lu(l),
@@ -2426,9 +2426,9 @@ function lX(e) {
                                     l.e(480156),
                                     l.e(416143),
                                     l.e(100611),
-                                    l.e(844780),
                                     l.e(902055),
                                     l.e(844695),
+                                    l.e(844780),
                                     l.e(988077),
                                     l.e(232551),
                                     l.e(561216),
@@ -2438,18 +2438,18 @@ function lX(e) {
                                     l.e(11237),
                                     l.e(526595),
                                     l.e(123216),
-                                    l.e(45072),
                                     l.e(592028),
                                     l.e(425906),
                                     l.e(422891),
+                                    l.e(45072),
                                     l.e(182408),
                                     l.e(894747),
+                                    l.e(592731),
                                     l.e(170653),
                                     l.e(790244),
                                     l.e(482861),
                                     l.e(121435),
                                     l.e(398793),
-                                    l.e(592731),
                                     l.e(317225),
                                     l.e(53374),
                                     l.e(834386),
@@ -2476,7 +2476,6 @@ function lX(e) {
                                     l.e(614784),
                                     l.e(360781),
                                     l.e(8563),
-                                    l.e(693832),
                                     l.e(509793),
                                     l.e(831145),
                                     l.e(187856),
@@ -2488,16 +2487,16 @@ function lX(e) {
                                     l.e(727606),
                                     l.e(472627),
                                     l.e(628971),
+                                    l.e(693832),
                                     l.e(488990),
                                     l.e(525750),
-                                    l.e(348471),
+                                    l.e(963829),
                                     l.e(924862),
                                     l.e(130674),
                                     l.e(912773),
                                     l.e(68904),
                                     l.e(138048),
                                     l.e(86721),
-                                    l.e(826240),
                                     l.e(919307),
                                     l.e(565617),
                                     l.e(662355),
@@ -2506,21 +2505,23 @@ function lX(e) {
                                     l.e(280371),
                                     l.e(237834),
                                     l.e(872648),
-                                    l.e(409843),
+                                    l.e(740519),
                                     l.e(565065),
+                                    l.e(826240),
                                     l.e(888050),
                                     l.e(464242),
                                     l.e(225622),
                                     l.e(126780),
-                                    l.e(455924),
                                     l.e(41991),
                                     l.e(88160),
                                     l.e(209518),
                                     l.e(851243),
                                     l.e(959669),
                                     l.e(446693),
+                                    l.e(455924),
                                     l.e(952577),
                                     l.e(18832),
+                                    l.e(59413),
                                     l.e(807771),
                                     l.e(995950),
                                     l.e(257197),
@@ -2532,34 +2533,34 @@ function lX(e) {
                                     l.e(744385),
                                     l.e(90373),
                                     l.e(797618),
-                                    l.e(59413),
                                     l.e(29664),
                                     l.e(106347),
                                     l.e(312610),
                                     l.e(421658),
                                     l.e(450048),
                                     l.e(587244),
-                                    l.e(250478),
                                     l.e(708692),
                                     l.e(680986),
+                                    l.e(250478),
                                     l.e(539319),
                                     l.e(948184),
                                     l.e(957506),
-                                    l.e(329004),
-                                    l.e(236946),
                                     l.e(303730),
+                                    l.e(329004),
+                                    l.e(636652),
                                     l.e(472786),
-                                    l.e(387933),
+                                    l.e(689389),
+                                    l.e(236946),
                                     l.e(260218),
                                     l.e(362422),
-                                    l.e(692639),
                                     l.e(789573),
+                                    l.e(692639),
+                                    l.e(935948),
+                                    l.e(732272),
                                     l.e(890480),
                                     l.e(440963),
-                                    l.e(732272),
-                                    l.e(935948),
-                                    l.e(766031),
                                     l.e(401518),
+                                    l.e(766031),
                                     l.e(394317),
                                     l.e(593020),
                                     l.e(334119),
@@ -2696,9 +2697,9 @@ function l4(e) {
               }),
           });
 }
-var l7 = l(803613),
-    l9 = l(682348),
-    l5 = l(73152),
+var l9 = l(803613),
+    l5 = l(682348),
+    l7 = l(73152),
     ne = l(280911);
 function nt(e) {
     let { guildId: t, isCompact: l } = e,
@@ -2718,7 +2719,7 @@ function nt(e) {
                             children: [
                                 (0, i.jsx)("span", {
                                     className: ne.eu,
-                                    children: (0, i.jsx)(l7.SpotifyBrandIcon, { size: "sm" }),
+                                    children: (0, i.jsx)(l9.SpotifyBrandIcon, { size: "sm" }),
                                 }),
                                 (0, i.jsxs)("span", {
                                     className: ne.r$,
@@ -2770,7 +2771,7 @@ function nl(e) {
                 (0, i.jsx)("span", {
                     className: ne.eu,
                     "aria-hidden": !0,
-                    children: (0, i.jsx)(l9.UserPlatformIcon, {
+                    children: (0, i.jsx)(l5.UserPlatformIcon, {
                         size: "sm",
                         color: o.A.colors.ICON_DEFAULT,
                         "aria-hidden": !0,
@@ -2805,7 +2806,7 @@ function nn(e) {
             (0, i.jsx)(H.$, {
                 variant: "secondary",
                 size: "sm",
-                icon: a ? void 0 : l5.LinkPlusIcon,
+                icon: a ? void 0 : l7.LinkPlusIcon,
                 text: a ? C.intl.string(C.t.KY0ilj) : C.intl.string(J.default.jB1fWC),
                 onClick: () => {
                     (r(),
@@ -2822,7 +2823,7 @@ function nn(e) {
                                     l.e(13566),
                                     l.e(665509),
                                     l.e(264236),
-                                    l.e(348471),
+                                    l.e(963829),
                                     l.e(371482),
                                     l.e(390213),
                                     l.e(610943),
@@ -2934,7 +2935,7 @@ function nj(e) {
 }
 function nv(e) {
     let { guildId: t, user: l, identity: n, rank: s, listener: a, onClick: r } = e,
-        d = (0, M.bG)([e7.A], () => (e7.A.isBlocked(l.id) ? "blocked" : e7.A.isIgnored(l.id) ? "ignored" : null), [
+        d = (0, M.bG)([e9.A], () => (e9.A.isBlocked(l.id) ? "blocked" : e9.A.isIgnored(l.id) ? "ignored" : null), [
             l.id,
         ]),
         c = null != d;
@@ -3485,12 +3486,12 @@ var nX = l(485845),
     n3 = l(627363),
     n8 = l(712440),
     n4 = l(733110),
-    n7 = l(488926),
-    n9 = l(487887);
-async function n5(e) {
-    null == ed.A.getApplication(n9.NW) && (await (0, n3.TA)(n9.NW));
-    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n9.NW);
-    return await (0, n2.su)({ channelId: e, applicationId: n9.NW, isStart: t, renderInFramePool: !0 });
+    n9 = l(488926),
+    n5 = l(487887);
+async function n7(e) {
+    null == ed.A.getApplication(n5.NW) && (await (0, n3.TA)(n5.NW));
+    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
+    return await (0, n2.su)({ channelId: e, applicationId: n5.NW, isStart: t, renderInFramePool: !0 });
 }
 let ie = [];
 var it = l(344351),
@@ -3888,7 +3889,7 @@ let ir = {
                         },
                         [t],
                     )),
-                    (0, t7.g)(l, n, [t], { fireOnMount: !0 }),
+                    (0, t9.g)(l, n, [t], { fireOnMount: !0 }),
                     s.useEffect(
                         () => () => {
                             lU.setState((e) => {
@@ -4047,7 +4048,7 @@ let ir = {
                     () => {
                         let e = n6.Ay.getCurrentEmbeddedActivity();
                         return null == e ||
-                            e.applicationId !== n9.NW ||
+                            e.applicationId !== n5.NW ||
                             e.location.kind !== it.T.GUILD_CHANNEL ||
                             e.location.channel_id !== n
                             ? null
@@ -4059,15 +4060,15 @@ let ir = {
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
                         [n4.A],
-                        () => n4.A.getFetchStateForApplication(n9.NW) === n4.FetchState.FETCHED,
+                        () => n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
                         [n4.A, ed.A],
                         () => {
-                            let e = n4.A.getNewestTokenForApplication(n9.NW);
+                            let e = n4.A.getNewestTokenForApplication(n5.NW);
                             if (null == e) return !1;
-                            let t = ed.A.getApplication(n9.NW),
+                            let t = ed.A.getApplication(n5.NW),
                                 l = t?.integrationTypesConfig?.[nX.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
                             if (null == l) return !0;
                             let n = new Set(e.scopes);
@@ -4076,16 +4077,16 @@ let ir = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n4.A.getFetchStateForApplication(n9.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n9.NW]),
-                            null == ed.A.getApplication(n9.NW) && (0, n3.TA)(n9.NW));
+                        (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n5.NW]),
+                            null == ed.A.getApplication(n5.NW) && (0, n3.TA)(n5.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);
             s.useEffect(() => {
-                null == d && null != n && a && c && u && !m.current && ((m.current = !0), n5(n));
+                null == d && null != n && a && c && u && !m.current && ((m.current = !0), n7(n));
             }, [a, n, d, c, u]);
             let x = s.useCallback(() => {
-                    null != n && ((m.current = !0), n5(n));
+                    null != n && ((m.current = !0), n7(n));
                 }, [n]),
                 f = null != n && c && !u;
             return null == n
@@ -4214,7 +4215,7 @@ let ir = {
                                                           for (let e of (n.push({
                                                               id: t.guild_id,
                                                               type: n1.r2.ROLE,
-                                                              allow: n7.x3,
+                                                              allow: n9.x3,
                                                               deny: ty.xBc.USE_EMBEDDED_ACTIVITIES,
                                                           }),
                                                           l))
@@ -4222,7 +4223,7 @@ let ir = {
                                                                   id: e,
                                                                   type: n1.r2.ROLE,
                                                                   allow: ty.xBc.USE_EMBEDDED_ACTIVITIES,
-                                                                  deny: n7.x3,
+                                                                  deny: n9.x3,
                                                               });
                                                       let i = await (0, n0.RT)(t.id, { permissionOverwrites: n });
                                                       if (!i.ok) throw i;

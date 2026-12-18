@@ -1,7 +1,7 @@
 var e = a(477900),
     n = a(582128),
-    s = a(234103),
-    l = a(20742),
+    l = a(234103),
+    s = a(20742),
     r = a(103557),
     c = a(707554),
     o = a(696208),
@@ -30,58 +30,61 @@ a.d(
                     analyticsLocationHistory: E,
                     recipient: _,
                 } = t,
-                [w, F] = n.useState(null),
-                [G, T] = n.useState(""),
-                f = n.useCallback(
+                [f, w] = n.useState(null),
+                [F, G] = n.useState(""),
+                T = n.useCallback(
                     (t) => {
-                        (F(t), m?.(t));
+                        (w(t), m?.(t));
                     },
                     [m],
                 ),
-                A = n.useCallback(async () => {
-                    if (null != w) {
-                        let t = null != _ ? await d.A.openPrivateChannel({ recipientIds: _.id }) : g.Ay.getChannelId();
+                b = n.useCallback(async () => {
+                    if (null != f) {
+                        let t =
+                            null != _
+                                ? await d.default.openPrivateChannel({ recipientIds: _.id })
+                                : g.Ay.getChannelId();
                         null != t &&
-                            ("" !== G &&
+                            ("" !== F &&
                                 (await u.A.sendMessage(
                                     t,
-                                    { content: G, tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] },
+                                    { content: F, tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] },
                                     !0,
                                     { location: v.Hx.GIFTING },
                                 )),
                             await u.A.sendMessage(
                                 t,
-                                { content: w.url, tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] },
+                                { content: f.url, tts: !1, invalidEmojis: [], validNonShortcutEmojis: [] },
                                 !0,
                                 { location: v.Hx.GIFTING },
                             ),
                             null != k &&
                                 j.default.track(p.HAw.GIFT_INTENT_MESSAGE_SENT, {
                                     gift_intent_type: k,
-                                    is_custom_message: "" !== G,
+                                    is_custom_message: "" !== F,
                                     location_stack: E,
                                 }),
                             await a());
                     }
-                }, [w, G, a, k, E, _]);
-            return (0, e.jsxs)(s.d, {
+                }, [f, F, a, k, E, _]);
+            return (0, e.jsxs)(l.d, {
                 transitionState: i,
                 onClose: a,
                 "aria-label": N,
                 size: "md",
                 children: [
-                    (0, e.jsx)(l.rQ, { title: N }),
+                    (0, e.jsx)(s.rQ, { title: N }),
                     (0, e.jsx)("div", {
                         className: C.ne,
-                        children: (0, e.jsx)(r.f, { value: G, onChange: (t) => T(t), placeholder: S }),
+                        children: (0, e.jsx)(r.f, { value: F, onChange: (t) => G(t), placeholder: S }),
                     }),
                     (0, e.jsx)("div", {
                         className: C.rf,
                         children: (0, e.jsx)(c.F, {
                             children: (0, e.jsx)(h.A, {
                                 hideFavorites: I,
-                                onSelectGIF: f,
-                                selectedGIF: w,
+                                onSelectGIF: T,
+                                selectedGIF: f,
                                 initialQuery: x.intl.string(x.t.jrtJi4),
                                 headerClassName: C.Hc,
                             }),
@@ -94,9 +97,9 @@ a.d(
                             {
                                 variant: "primary",
                                 text: x.intl.string(x.t.TXNS7S),
-                                onClick: A,
+                                onClick: b,
                                 loading: !1,
-                                disabled: null == w,
+                                disabled: null == f,
                             },
                         ],
                     }),

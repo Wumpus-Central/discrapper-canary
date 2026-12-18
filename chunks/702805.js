@@ -10,11 +10,11 @@ function u(t, e, n, i) {
                 if (e.length > 0) {
                     let n = e.pop();
                     if (null == n) return i();
-                    l.A.updatePermissionOverwrite(t, n).then(i, i);
+                    l.default.updatePermissionOverwrite(t, n).then(i, i);
                 } else {
                     let e = n.pop();
                     if (null == e) return i();
-                    l.A.clearPermissionOverwrite(t, e).then(i, i);
+                    l.default.clearPermissionOverwrite(t, e).then(i, i);
                 }
             })();
         }).then(() => {

@@ -1,0 +1,86 @@
+.icon_VaOhS3 {
+    align-items: center;
+    display: inline-flex;
+    flex: 0 0 auto;
+    height: var(--space-16);
+    justify-content: center;
+    width: var(--space-16)
+}
+
+.icon_VaOhS3[data-cap-status-header=true] {
+    height: var(--space-24);
+    width: var(--space-24)
+}
+
+.icon_VaOhS3[data-cap-status-color=text-brand] {
+    color: var(--text-brand)
+}
+
+.icon_VaOhS3[data-cap-status-color=custom-cap-pr-merged],
+.merged_VaOhS3[data-history-tone=merged] {
+    --custom-cap-pr-merged: var(--guild-boosting-purple)
+}
+
+.icon_VaOhS3[data-cap-status-color=custom-cap-pr-merged] {
+    color: var(--custom-cap-pr-merged)
+}
+
+.merged_VaOhS3[data-history-tone=merged] {
+    border-color: var(--custom-cap-pr-merged);
+    color: var(--text-default)
+}
+
+.icon_VaOhS3[data-cap-status-color=text-feedback-critical] {
+    color: var(--text-feedback-critical)
+}
+
+.icon_VaOhS3[data-cap-status-color=text-feedback-warning] {
+    color: var(--text-feedback-warning)
+}
+
+.icon_VaOhS3[data-cap-status-color=text-feedback-positive] {
+    color: var(--text-feedback-positive)
+}
+
+.icon_VaOhS3[data-cap-status-color=text-muted] {
+    color: var(--text-muted)
+}
+
+.spinner_VaOhS3,
+.spinner_VaOhS3>div {
+    height: 100%;
+    width: 100%
+}
+
+.spinnerPath_VaOhS3 {
+    stroke: currentColor
+}
+
+.customEmoji_VaOhS3 {
+    height: 100%;
+    -o-object-fit: contain;
+    object-fit: contain;
+    width: 100%
+}
+
+@keyframes cap-status-rotate_VaOhS3 {
+    to {
+        transform: rotate(1turn)
+    }
+}
+
+.full-motion.app-focused .icon_VaOhS3 .spinner_VaOhS3 {
+    animation: cap-status-rotate_VaOhS3 1.2s linear infinite
+}
+
+.icon_VaOhS3 .spinner_VaOhS3 svg {
+    animation: none
+}
+
+.icon_VaOhS3 .spinner_VaOhS3 .spinnerPath_VaOhS3 {
+    stroke-dasharray: 80 200;
+    stroke-dashoffset: 0;
+    animation: none
+}
+
+/*# sourceMappingURL=3879f2d5ecd699fa.css.map*/

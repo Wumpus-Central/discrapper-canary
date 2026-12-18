@@ -1,39 +1,40 @@
-var n,
-    a = r(477900),
+var a,
+    n = r(477900),
     i = r(582128),
     s = r(503698),
     u = r.n(s),
-    l = r(435558),
-    d = r(646514),
+    d = r(435558),
+    l = r(646514),
     c = r(602853),
     o = r(817281),
     b = r(761929),
     h = r(925166),
     f = r(76268),
     S = r(964404),
-    m = r(743898),
-    p = r(909735),
-    g = r(53569),
-    C =
-        (((n = {})[(n.PostSidebar = 0)] = "PostSidebar"),
-        (n[(n.ThreadSidebar = 1)] = "ThreadSidebar"),
-        (n[(n.CallChatSidebar = 2)] = "CallChatSidebar"),
-        (n[(n.MessageRequestSidebar = 3)] = "MessageRequestSidebar"),
-        (n[(n.HomeSidebar = 4)] = "HomeSidebar"),
-        (n[(n.StageAudienceSidebar = 5)] = "StageAudienceSidebar"),
-        n);
+    p = r(743898),
+    C = r(909735),
+    m = r(53569),
+    g =
+        (((a = {})[(a.PostSidebar = 0)] = "PostSidebar"),
+        (a[(a.ThreadSidebar = 1)] = "ThreadSidebar"),
+        (a[(a.CallChatSidebar = 2)] = "CallChatSidebar"),
+        (a[(a.MessageRequestSidebar = 3)] = "MessageRequestSidebar"),
+        (a[(a.HomeSidebar = 4)] = "HomeSidebar"),
+        (a[(a.StageAudienceSidebar = 5)] = "StageAudienceSidebar"),
+        (a[(a.CapDetailsSidebar = 6)] = "CapDetailsSidebar"),
+        a);
 function R(e) {
-    let { resizableNode: t, onApply: r, onEmit: n, onEnd: i, capturePointer: s } = e,
+    let { resizableNode: t, onApply: r, onEmit: a, onEnd: i, capturePointer: s } = e,
         u = (0, b.A)({
             resizableDomNodeRef: t,
             onApplyDimension: r,
-            onElementResize: n,
+            onElementResize: a,
             onElementResizeEnd: i,
             orientation: b.R.HORIZONTAL_LEFT,
             throttleDuration: 16,
             usePointerEvents: s,
         });
-    return s ? (0, a.jsx)(A, { handleResizeStart: u }) : (0, a.jsx)("div", { onMouseDown: u, className: g.Di });
+    return s ? (0, n.jsx)(A, { handleResizeStart: u }) : (0, n.jsx)("div", { onMouseDown: u, className: m.Di });
 }
 function A(e) {
     let { handleResizeStart: t } = e,
@@ -43,7 +44,7 @@ function A(e) {
             },
             [t],
         );
-    return (0, a.jsx)("div", { onPointerDown: r, className: g.Di });
+    return (0, n.jsx)("div", { onPointerDown: r, className: m.Di });
 }
 r.d(
     t,
@@ -53,18 +54,18 @@ r.d(
             let {
                     sidebarType: t,
                     maxWidth: r,
-                    onWidthChange: n,
+                    onWidthChange: a,
                     children: s,
                     floatingLayer: b,
-                    capturePointer: C = !1,
+                    capturePointer: g = !1,
                     minWidth: A = 450,
                     defaultWidth: x,
-                    persistOnResizeOnly: E = !1,
-                    canFloat: j = !0,
+                    persistOnResizeOnly: D = !1,
+                    canFloat: E = !0,
                 } = e,
+                j = i.useRef(null),
                 k = i.useRef(null),
                 y = i.useRef(null),
-                D = i.useRef(null),
                 N = (function (e) {
                     switch (e) {
                         case 0:
@@ -79,11 +80,13 @@ r.d(
                             return "homeSidebarWidth";
                         case 5:
                             return "stageAudienceSidebarWidth";
+                        case 6:
+                            return "capDetailsSidebarWidth";
                     }
                 })(t),
-                v = j && (0, m.P)({ maxWidth: r, minWidth: A }),
-                P = (0, c.r)(d.A.modules.chat.RESIZE_HANDLE_WIDTH),
-                W = (0, p.f4)("ChannelChatResizableSidebar") && (1 === t || 0 === t),
+                v = E && (0, p.P)({ maxWidth: r, minWidth: A }),
+                P = (0, c.r)(l.A.modules.chat.RESIZE_HANDLE_WIDTH),
+                W = (0, C.f4)("ChannelChatResizableSidebar") && (1 === t || 0 === t),
                 w = h.A.useConfig({ location: "ChannelChatResizableSidebar" }),
                 z = !((0, f.A)() && w.sidebarEnabled) || w.appBarToggleEnabled,
                 T = Math.max((null != x ? (S.Ay.getUserAgnosticState()[N] ?? x) : S.Ay[N]) ?? A, A),
@@ -92,11 +95,11 @@ r.d(
                 H = i.useRef(!1),
                 _ = i.useCallback(
                     (e) => {
-                        let t = (0, l.clamp)(e, A, r);
-                        ((L.current = t), null != k.current && (k.current.style.width = `${t}px`));
-                        let n = v || W ? t : t + P;
-                        (null != y.current && (y.current.style.minWidth = `${n}px`),
-                            null != D.current && (D.current.style.width = `${n}px`));
+                        let t = (0, d.clamp)(e, A, r);
+                        ((L.current = t), null != j.current && (j.current.style.width = `${t}px`));
+                        let a = v || W ? t : t + P;
+                        (null != k.current && (k.current.style.minWidth = `${a}px`),
+                            null != y.current && (y.current.style.width = `${a}px`));
                     },
                     [A, r, v, W, P],
                 ),
@@ -108,11 +111,11 @@ r.d(
                     [_],
                 ),
                 M = i.useCallback(() => {
-                    n?.(L.current, v);
-                }, [n, v]),
+                    a?.(L.current, v);
+                }, [a, v]),
                 q = i.useCallback(() => {
-                    (!E || H.current) && ((H.current = !1), o.Ay.updatedUnsyncedSettings({ [N]: L.current }));
-                }, [N, E]);
+                    (!D || H.current) && ((H.current = !1), o.Ay.updatedUnsyncedSettings({ [N]: L.current }));
+                }, [N, D]);
             (i.useLayoutEffect(() => {
                 (_(U.current), M());
             }, [_, M]),
@@ -120,29 +123,29 @@ r.d(
                     v && (H.current = !1);
                 }, [v]));
             let F = b ?? i.Fragment;
-            return (0, a.jsxs)(a.Fragment, {
+            return (0, n.jsxs)(n.Fragment, {
                 children: [
-                    !v && (0, a.jsx)("div", { ref: y }),
-                    (0, a.jsx)(F, {
-                        children: (0, a.jsxs)("div", {
-                            className: u()(g.PA, { [g.Nc]: W, [g.cg]: z }),
+                    !v && (0, n.jsx)("div", { ref: k }),
+                    (0, n.jsx)(F, {
+                        children: (0, n.jsxs)("div", {
+                            className: u()(m.PA, { [m.Nc]: W, [m.cg]: z }),
                             children: [
-                                (0, a.jsx)("div", { ref: D, className: u()(g.Uc, { [g.DU]: v, [g.iK]: !v }) }),
+                                (0, n.jsx)("div", { ref: y, className: u()(m.Uc, { [m.DU]: v, [m.iK]: !v }) }),
                                 !v &&
-                                    (0, a.jsx)(R, {
-                                        resizableNode: k,
+                                    (0, n.jsx)(R, {
+                                        resizableNode: j,
                                         onApply: I,
                                         onEmit: M,
                                         onEnd: q,
-                                        capturePointer: C,
+                                        capturePointer: g,
                                     }),
-                                (0, a.jsx)("div", { ref: k, className: u()(g.kL, { [g.DU]: v }), children: s }),
+                                (0, n.jsx)("div", { ref: j, className: u()(m.kL, { [m.DU]: v }), children: s }),
                             ],
                         }),
                     }),
                 ],
             });
         },
-        X: C,
+        X: g,
     },
 );

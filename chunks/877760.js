@@ -26,11 +26,11 @@ var C = n(309199),
     E = n(734057),
     P = n(217366),
     w = n(661191),
-    A = (((l = {}).NEWEST = "newest"), (l.OLDEST = "oldest"), l);
-function D(e, t) {
+    D = (((l = {}).NEWEST = "newest"), (l.OLDEST = "oldest"), l);
+function O(e, t) {
     return e.toSorted((e, n) => ("newest" === t ? n.lastActivity - e.lastActivity : e.lastActivity - n.lastActivity));
 }
-var O = n(974561),
+var A = n(974561),
     M = n(146587),
     z = n(443648);
 function N(e) {
@@ -39,7 +39,7 @@ function N(e) {
         className: z.k,
         children: (0, i.jsx)(T.W, {
             navId: "clean-up-gdms-sort",
-            "aria-label": M.intl.string(O.default.yySzqH),
+            "aria-label": M.intl.string(A.default.yySzqH),
             hideScroller: !0,
             onClose: l,
             onSelect: l,
@@ -48,19 +48,19 @@ function N(e) {
                     (0, i.jsx)(k.iD, {
                         id: "clean-up-gdms-sort-newest",
                         group: "clean-up-gdms-sort",
-                        label: M.intl.string(O.default.VHmOpK),
-                        checked: t === A.NEWEST,
+                        label: M.intl.string(A.default.VHmOpK),
+                        checked: t === D.NEWEST,
                         action: () => {
-                            (n(A.NEWEST), l());
+                            (n(D.NEWEST), l());
                         },
                     }),
                     (0, i.jsx)(k.iD, {
                         id: "clean-up-gdms-sort-oldest",
                         group: "clean-up-gdms-sort",
-                        label: M.intl.string(O.default.NLTGck),
-                        checked: t === A.OLDEST,
+                        label: M.intl.string(A.default.NLTGck),
+                        checked: t === D.OLDEST,
                         action: () => {
-                            (n(A.OLDEST), l());
+                            (n(D.OLDEST), l());
                         },
                     }),
                 ],
@@ -95,13 +95,13 @@ function G(e) {
                     })(e, n);
                     null != t && l.push({ channel: e, lastActivity: t });
                 }
-                return D(l, "oldest").slice(0, e);
+                return O(l, "oldest").slice(0, e);
             })(),
         ),
-        [g, h] = a.useState(A.OLDEST),
+        [g, h] = a.useState(D.OLDEST),
         [f, m] = a.useState(() => new Set(l.slice(0, 1e3).map((e) => e.channel.id))),
         [p, x] = a.useState(!1),
-        v = a.useMemo(() => D(l, g), [l, g]),
+        v = a.useMemo(() => O(l, g), [l, g]),
         j = 0 === l.length,
         y = f.size,
         T = Math.min(l.length, 1e3),
@@ -114,7 +114,7 @@ function G(e) {
                 (n && f.size >= 1e3) ||
                     (null != t &&
                         o.O.announce(
-                            M.intl.formatToPlainString(n ? O.default["SsUZo/"] : O.default.x03WqE, {
+                            M.intl.formatToPlainString(n ? A.default["SsUZo/"] : A.default.x03WqE, {
                                 name: t,
                                 count: n ? y + 1 : y - 1,
                             }),
@@ -131,7 +131,7 @@ function G(e) {
             let e = y >= T,
                 t = e ? 0 : T;
             (o.O.announce(
-                e ? M.intl.string(O.default.hhQnsH) : M.intl.formatToPlainString(O.default.GpUOWb, { count: t }),
+                e ? M.intl.string(A.default.hhQnsH) : M.intl.formatToPlainString(A.default.GpUOWb, { count: t }),
                 "polite",
             ),
                 m((e) => (e.size >= T ? new Set() : new Set(v.slice(0, 1e3).map((e) => e.channel.id)))));
@@ -139,22 +139,22 @@ function G(e) {
         B = a.useCallback(
             async (e) => {
                 try {
-                    await S.A.bulkLeaveGroupDMs(e);
+                    await S.default.bulkLeaveGroupDMs(e);
                 } catch (t) {
                     let e;
-                    if ((x(!1), t?.status === 409)) e = M.intl.string(O.default.ojlzko);
+                    if ((x(!1), t?.status === 409)) e = M.intl.string(A.default.ojlzko);
                     else if (t?.status === 429) {
                         let n = t.body?.retry_after;
                         e =
                             "number" == typeof n && Number.isFinite(n) && n > 0
-                                ? M.intl.formatToPlainString(O.default.SHTZTm, { seconds: Math.ceil(n) })
-                                : M.intl.string(O.default.f5Xg0V);
-                    } else e = M.intl.string(O.default["+HM0x2"]);
+                                ? M.intl.formatToPlainString(A.default.SHTZTm, { seconds: Math.ceil(n) })
+                                : M.intl.string(A.default.f5Xg0V);
+                    } else e = M.intl.string(A.default["+HM0x2"]);
                     (0, d.P0)({ text: e, variant: "critical" });
                     return;
                 }
                 ((0, d.P0)({
-                    text: M.intl.formatToPlainString(O.default.b2r81u, { count: e.length }),
+                    text: M.intl.formatToPlainString(A.default.b2r81u, { count: e.length }),
                     variant: "success",
                 }),
                     n().catch(() => {}));
@@ -165,7 +165,7 @@ function G(e) {
             let e = Array.from(f);
             0 !== e.length && (x(!0), B(e));
         }, [f, B]),
-        K = 0 === y ? M.intl.string(O.default.YBjUwi) : M.intl.formatToPlainString(O.default.SakG2D, { count: y }),
+        K = 0 === y ? M.intl.string(A.default.YBjUwi) : M.intl.formatToPlainString(A.default.SakG2D, { count: y }),
         U = (0, u.W)(16),
         q = a.useRef(null),
         V = (0, b.A)("clean-up-inactive-gdms-modal", q),
@@ -205,8 +205,8 @@ function G(e) {
                 return (0, i.jsx)(s.a, {
                     transitionState: t,
                     onClose: n,
-                    title: M.intl.string(O.default.FrCK4r),
-                    subtitle: M.intl.string(O.default["2Cgdhl"]),
+                    title: M.intl.string(A.default.FrCK4r),
+                    subtitle: M.intl.string(A.default["2Cgdhl"]),
                     input: j
                         ? void 0
                         : (0, i.jsxs)("div", {
@@ -218,10 +218,10 @@ function G(e) {
                                       textVariant: "body-sm/medium",
                                       onClick: _,
                                       text: z
-                                          ? M.intl.string(O.default.jxi9GF)
+                                          ? M.intl.string(A.default.jxi9GF)
                                           : k
-                                            ? M.intl.string(O.default.mKxGpP)
-                                            : M.intl.formatToPlainString(O.default["9oRyjg"], { count: 1e3 }),
+                                            ? M.intl.string(A.default.mKxGpP)
+                                            : M.intl.formatToPlainString(A.default["9oRyjg"], { count: 1e3 }),
                                   }),
                               ],
                           }),
@@ -257,11 +257,11 @@ function L() {
         className: H.p$,
         style: I,
         children: [
-            (0, i.jsx)(g.E, { variant: "body-md/medium", children: M.intl.string(O.default.s8TEkh) }),
+            (0, i.jsx)(g.E, { variant: "body-md/medium", children: M.intl.string(A.default.s8TEkh) }),
             (0, i.jsx)(g.E, {
                 variant: "body-sm/medium",
                 color: "text-muted",
-                children: M.intl.string(O.default["Y//IPC"]),
+                children: M.intl.string(A.default["Y//IPC"]),
             }),
         ],
     });
@@ -284,13 +284,13 @@ function R(e) {
                 innerRef: l,
                 className: H.$O,
                 onClick: n,
-                "aria-label": M.intl.string(O.default.yySzqH),
+                "aria-label": M.intl.string(A.default.yySzqH),
                 "aria-expanded": a,
                 children: [
                     (0, i.jsx)(g.E, {
                         variant: "body-sm/medium",
                         color: "currentColor",
-                        children: M.intl.string(O.default["FLgBG/"]),
+                        children: M.intl.string(A.default["FLgBG/"]),
                     }),
                     (0, i.jsx)(m.ArrowsUpDownIcon, { size: "xxs", color: "currentColor" }),
                 ],

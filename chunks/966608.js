@@ -137,7 +137,7 @@ var er = n(963852),
 function e_(e) {
     if ("131" !== e) return null;
     let t = z.A.getChannel(e);
-    return null == t ? null : ec.A.ensurePrivateChannel(t.recipients);
+    return null == t ? null : ec.default.ensurePrivateChannel(t.recipients);
 }
 var eE = n(561844),
     ef = n(710969);

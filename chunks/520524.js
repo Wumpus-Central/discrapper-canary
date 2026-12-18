@@ -1,5 +1,8 @@
 let i = new Map(),
-    l = new Set();
+    r = new Set();
+function a() {
+    for (let e of r) e();
+}
 n.d(
     t,
     {},
@@ -12,11 +15,19 @@ n.d(
         },
         c_: function (e) {
             return (
-                l.add(e),
+                r.add(e),
                 () => {
-                    l.delete(e);
+                    r.delete(e);
                 }
             );
+        },
+        rA: function (e, t) {
+            if (i.has(e)) throw Error("A pseudo-guild UI is already registered for this guild ID.");
+            (i.set(e, t), a());
+            let n = !0;
+            return () => {
+                n && ((n = !1), i.delete(e), a());
+            };
         },
     },
 );

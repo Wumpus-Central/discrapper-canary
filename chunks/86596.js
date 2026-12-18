@@ -1,5 +1,5 @@
 let i;
-n.d(t, { A: () => e_ });
+n.d(t, { A: () => ep });
 var r = n(284009),
     a = n.n(r),
     s = n(435558),
@@ -9,11 +9,14 @@ var r = n(284009),
     u = n(73153),
     c = n(787763);
 n(321073);
-var _ = n(499979),
-    E = n(451988),
-    f = n(673779),
-    A = n(507821);
-class h {
+var _ = n(635377),
+    E = n.n(_),
+    f = n(517846),
+    A = n(499979),
+    h = n(451988),
+    I = n(673779),
+    p = n(507821);
+class m {
     _report;
     _pids;
     constructor() {
@@ -76,16 +79,17 @@ class h {
         return { ...this._report, soundshare_unique_pids: this._pids.size };
     }
 }
-var I = n(419490),
-    p = n(572164),
-    m = n(680725),
-    g = n(973522),
-    T = n(945810);
-let S = { dtxEnabled: !1, avSyncDisabled: !1 },
-    N = (0, T.mj)({
+var g = n(183636),
+    T = n(419490),
+    S = n(572164),
+    N = n(680725),
+    C = n(973522),
+    O = n(945810);
+let R = { dtxEnabled: !1, avSyncDisabled: !1 },
+    y = (0, O.mj)({
         name: "2026-12-screen-share-dtx-av-sync",
         kind: "guild",
-        defaultConfig: S,
+        defaultConfig: R,
         variations: {
             0: { dtxEnabled: !1, avSyncDisabled: !1 },
             1: { dtxEnabled: !0, avSyncDisabled: !1 },
@@ -93,34 +97,35 @@ let S = { dtxEnabled: !1, avSyncDisabled: !1 },
             3: { dtxEnabled: !1, avSyncDisabled: !0 },
         },
     });
-function C(e, t) {
-    return null == e ? S : N.getConfig({ guildId: e, location: t });
+function L(e, t) {
+    return null == e ? R : y.getConfig({ guildId: e, location: t });
 }
-let O = (0, T.mj)({
+let b = (0, O.mj)({
     name: "2026-11-screen-share-dtx",
     kind: "user",
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var R = n(967347),
-    y = n(929921),
-    L = n(616356),
-    b = n(46653),
-    D = n(734057),
-    v = n(877717),
-    P = n(24898),
-    M = n(544180),
-    U = n(495867),
-    w = n(873985),
-    G = n(129230),
-    x = n(353835),
-    k = n(927813),
-    F = n(652215);
-function B(e) {
+var D = n(669700),
+    v = n(967347),
+    P = n(929921),
+    M = n(616356),
+    U = n(46653),
+    w = n(734057),
+    G = n(877717),
+    x = n(24898),
+    k = n(544180),
+    F = n(495867),
+    B = n(873985),
+    V = n(129230),
+    H = n(353835),
+    j = n(927813),
+    W = n(652215);
+function Y(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0;
     return null != e ? Math.round(e) : t;
 }
-class V {
+class K {
     _statInterval;
     _isSender;
     _streamEnd;
@@ -134,21 +139,21 @@ class V {
     _layoutBuckets;
     _automaticQualityChanges = 0;
     constructor(e, t) {
-        ((this._isSender = t), (this._statInterval = new E.IX()), (this._lastLayout = e), (this._layoutBuckets = {}));
+        ((this._isSender = t), (this._statInterval = new h.IX()), (this._lastLayout = e), (this._layoutBuckets = {}));
     }
     start() {
-        let { resolution: e, fps: t } = y.A.getState();
+        let { resolution: e, fps: t } = P.A.getState();
         ((this._targetResolution = e),
             (this._targetFPS = t),
             this._statInterval.start(1e3, this._sampleStats),
-            (this._lastLayoutChanged = (0, _.tB)()));
+            (this._lastLayoutChanged = (0, A.tB)()));
     }
     stop() {
-        (this._statInterval.stop(), this.pause(), (this._streamEnd = (0, _.tB)()));
+        (this._statInterval.stop(), this.pause(), (this._streamEnd = (0, A.tB)()));
     }
     pause() {
         if (this.layoutPaused || null != this._streamEnd) return;
-        let e = (0, _.tB)();
+        let e = (0, A.tB)();
         (this._incrementLayout(this._lastLayout, (e - this._lastLayoutChanged) / 1e3),
             (this._lastLayoutChanged = e),
             (this.layoutPaused = !0));
@@ -156,14 +161,14 @@ class V {
     resume() {
         this.layoutPaused &&
             null == this._streamEnd &&
-            ((this._lastLayoutChanged = (0, _.tB)()), (this.layoutPaused = !1));
+            ((this._lastLayoutChanged = (0, A.tB)()), (this.layoutPaused = !1));
     }
     autoQualityChange() {
         this._automaticQualityChanges += 1;
     }
     layoutChange(e) {
         if (e === this._lastLayout || null != this._streamEnd) return;
-        let t = (0, _.tB)();
+        let t = (0, A.tB)();
         (this.layoutPaused || this._incrementLayout(this._lastLayout, (t - this._lastLayoutChanged) / 1e3),
             this._layoutChanges++,
             (this._lastLayout = e),
@@ -179,22 +184,22 @@ class V {
         ((this._layoutChanges = 0),
             (this._layoutBuckets = {}),
             (this._automaticQualityChanges = 0),
-            (this._lastLayoutChanged = (0, _.tB)()));
+            (this._lastLayoutChanged = (0, A.tB)()));
     }
     getStats() {
         let e = { ...this._layoutBuckets };
         null != this._streamEnd ||
             this.layoutPaused ||
-            (e[this._lastLayout] = (e[this._lastLayout] ?? 0) + ((0, _.tB)() - this._lastLayoutChanged) / 1e3);
+            (e[this._lastLayout] = (e[this._lastLayout] ?? 0) + ((0, A.tB)() - this._lastLayoutChanged) / 1e3);
         let t = {
             num_layout_changes: this._layoutChanges,
-            duration_layout_fullscreen: B(e[F.SO9.FULL_SCREEN]),
-            duration_layout_theatre: B(e[F.SO9.THEATRE]),
-            duration_layout_pip: B(e[F.SO9.PIP]),
-            duration_layout_popout: B(e[F.SO9.POPOUT]),
-            duration_layout_portrait: B(e[F.SO9.PORTRAIT]),
-            duration_layout_landscape: B(e[F.SO9.LANDSCAPE]),
-            duration_layout_minimized: B(e[F.SO9.MINIMIZED]),
+            duration_layout_fullscreen: Y(e[W.SO9.FULL_SCREEN]),
+            duration_layout_theatre: Y(e[W.SO9.THEATRE]),
+            duration_layout_pip: Y(e[W.SO9.PIP]),
+            duration_layout_popout: Y(e[W.SO9.POPOUT]),
+            duration_layout_portrait: Y(e[W.SO9.PORTRAIT]),
+            duration_layout_landscape: Y(e[W.SO9.LANDSCAPE]),
+            duration_layout_minimized: Y(e[W.SO9.MINIMIZED]),
         };
         return this._isSender
             ? {
@@ -207,17 +212,17 @@ class V {
             : t;
     }
     _sampleStats = () => {
-        let { resolution: e, fps: t } = y.A.getState();
+        let { resolution: e, fps: t } = P.A.getState();
         this._streamSettingsChanged = e !== this._targetResolution || t !== this._targetFPS;
     };
 }
-var H = n(652896),
-    j = n(965025),
-    W = n(540305);
-let Y = n(815706).p;
-var K = n(731854);
-let $ = 5 * k.A.Millis.SECOND;
-class z {
+var $ = n(652896),
+    z = n(965025),
+    X = n(540305);
+let q = n(815706).p;
+var Q = n(731854);
+let J = 5 * j.A.Millis.SECOND;
+class Z {
     streamRegion;
     streamApplication;
     streamApplicationHistory;
@@ -279,17 +284,19 @@ class z {
         return (this.endTime ?? e) - this.startTime;
     }
 }
-class X extends f.A {
+let ee = new (E())({ max: 50 });
+class et extends I.A {
     analyticsContext;
     videoStreamStats;
     streamContext;
     streamKey;
-    soundshareStats = new h();
+    surveySessionKey;
+    soundshareStats = new m();
     updateVideoStreamId;
     _firstFrameDelivered = !1;
     screenshareFinishedCount = 0;
     soundshareFailuresReported = {};
-    errorTimer = new E.Ep();
+    errorTimer = new h.Ep();
     constructor({
         sessionId: e,
         streamKey: t,
@@ -299,14 +306,14 @@ class X extends f.A {
         parentMediaSessionId: a,
         channelId: s,
     }) {
-        let o = (0, H.Iy)(t),
+        let o = (0, $.Iy)(t),
             { guildId: d, channelId: c } = o;
         (super({
-            userId: b.default.getId(),
+            userId: U.default.getId(),
             sessionId: e,
             guildId: d,
             channelId: c,
-            context: K.x.STREAM,
+            context: Q.x.STREAM,
             streamServerId: n,
             streamChannelId: s,
             parentMediaSessionId: a,
@@ -314,10 +321,11 @@ class X extends f.A {
         }),
             (this.streamContext = o),
             (this.streamKey = t),
-            (this.videoStreamStats = new V(i, this.isOwner)),
+            (this.surveySessionKey = `${t}:${n}`),
+            (this.videoStreamStats = new K(i, this.isOwner)),
             (this.analyticsContext = r),
             (this.updateVideoStreamId = l().debounce((e, t) => {
-                let { guildId: n, channelId: i, ownerId: r } = (0, H.Iy)(this.streamKey);
+                let { guildId: n, channelId: i, ownerId: r } = (0, $.Iy)(this.streamKey);
                 u.h.dispatch({
                     type: "RTC_CONNECTION_VIDEO",
                     guildId: n,
@@ -326,16 +334,16 @@ class X extends f.A {
                     streamId: e,
                     rtcServerId: t,
                     mediaEngineConnectionId: this.getMediaEngineConnectionId(),
-                    context: K.x.STREAM,
+                    context: Q.x.STREAM,
                 });
             }, 200)),
             this.videoStreamStats.start(),
             this.initializeEvents(),
-            L.A.addChangeListener(this._handleDaveVoiceStatesChange));
+            M.A.addChangeListener(this._handleDaveVoiceStatesChange));
     }
     get isOwner() {
         let { ownerId: e } = this.streamContext;
-        return b.default.getId() === e;
+        return U.default.getId() === e;
     }
     destroy(e) {
         (this.videoStreamStats.stop(),
@@ -344,11 +352,11 @@ class X extends f.A {
             this.updateVideoStreamId(null, null),
             this.updateVideoStreamId.flush(),
             this.errorTimer.stop(),
-            L.A.removeChangeListener(this._handleDaveVoiceStatesChange),
+            M.A.removeChangeListener(this._handleDaveVoiceStatesChange),
             super.destroy());
     }
     _getDaveVoiceStateUserIds() {
-        return [this.userId, this.streamContext.ownerId, ...L.A.getViewerIds(this.streamKey).map((e) => e)];
+        return [this.userId, this.streamContext.ownerId, ...M.A.getViewerIds(this.streamKey).map((e) => e)];
     }
     _measuresDaveKeyHolderDisplay() {
         return !1;
@@ -428,36 +436,36 @@ class X extends f.A {
     }
     initializeEvents() {
         let e = !1;
-        (this.on(A.q.UsersMerged, (e) => {
+        (this.on(p.q.UsersMerged, (e) => {
             e.includes(this.streamContext.ownerId) && this.applyReceiverAvSync();
         }),
-            this.on(A.q.State, (e, t, n) => {
+            this.on(p.q.State, (e, t, n) => {
                 (u.h.dispatch({ type: "RTC_CONNECTION_STATE", state: e, ...t, ...n, streamKey: this.streamKey }),
-                    e === F.S7L.RTC_CONNECTED &&
+                    e === W.S7L.RTC_CONNECTED &&
                         (this.applyReceiverAvSync(),
                         this._connection?.on(
                             d.yq.ScreenshareFinish,
-                            (e, t, n, i, r, a, s, l, o, d, u, c, _, E, f, A, h, I, p, m, T, S, N, C, O, y) => {
-                                let L = this.analyticsContext.getStreamApplicationFromHistory(
+                            (e, t, n, i, r, a, s, l, o, d, u, c, _, E, f, A, h, I, p, m, g, T, S, N, O, R) => {
+                                let y = this.analyticsContext.getStreamApplicationFromHistory(
                                     this.screenshareFinishedCount,
                                 );
                                 this.screenshareFinishedCount++;
-                                let { gameName: b, gameId: D, exe: v, distributor: P } = (0, g.wH)(L),
+                                let { gameName: L, gameId: b, exe: D, distributor: P } = (0, C.wH)(y),
                                     M = this.getMediaSessionId(),
                                     U = this.getRTCConnectionId(),
                                     w = (d ?? 0) + (u ?? 0) + (c ?? 0) + (_ ?? 0) + (E ?? 0);
-                                (0, R.w)().then((g) => {
-                                    let R =
-                                            null != g
+                                (0, v.w)().then((C) => {
+                                    let y =
+                                            null != C
                                                 ? {
-                                                      cpu_brand: g.cpu_brand,
-                                                      cpu_vendor: g.cpu_vendor,
-                                                      cpu_memory: g.cpu_memory,
-                                                      gpu_brand: g.gpu_brand,
-                                                      gpu_memory: g.gpu_memory,
+                                                      cpu_brand: C.cpu_brand,
+                                                      cpu_vendor: C.cpu_vendor,
+                                                      cpu_memory: C.cpu_memory,
+                                                      gpu_brand: C.gpu_brand,
+                                                      gpu_memory: C.gpu_memory,
                                                   }
                                                 : null,
-                                        L =
+                                        v =
                                             (e ?? 0) +
                                             (t ?? 0) +
                                             (n ?? 0) +
@@ -468,8 +476,8 @@ class X extends f.A {
                                             (m ?? 0) +
                                             (p ?? 0) +
                                             (O ?? 0) +
-                                            (C ?? 0);
-                                    G.default.track(F.HAw.SCREENSHARE_FINISHED, {
+                                            (N ?? 0);
+                                    V.default.track(W.HAw.SCREENSHARE_FINISHED, {
                                         screenshare_frames: e,
                                         videohook_frames: t,
                                         hybrid_dxgi_frames: n,
@@ -488,61 +496,61 @@ class X extends f.A {
                                         quartz_frames: A,
                                         screencapturekit_frames: m,
                                         go_live_camera_frames: p,
-                                        total_frames: L,
+                                        total_frames: v,
                                         total_frames_unique: w,
                                         desktop_capturer_type: h,
                                         media_session_id: M,
                                         rtc_connection_id: U,
-                                        context: K.x.STREAM,
+                                        context: Q.x.STREAM,
                                         activity: I,
                                         soundshare_session: this.soundshareStats.getStats().soundshare_last_session,
                                         picker_type_used:
                                             null != this.analyticsContext.nativePickerStyleUsed ? "native" : "internal",
                                         duration: this.analyticsContext.getDuration(),
-                                        share_game_name: b,
-                                        share_game_id: D,
-                                        share_game_exe: v,
+                                        share_game_name: L,
+                                        share_game_id: b,
+                                        share_game_exe: D,
                                         share_game_distributor: P,
-                                        hdr_frames_capable: T,
-                                        hdr_frames: S,
-                                        discord_is_elevated: x.A.getDiscordIsElevated(),
-                                        target_window_elevated: N,
-                                        pipewire_frames: C,
+                                        hdr_frames_capable: g,
+                                        hdr_frames: T,
+                                        discord_is_elevated: H.A.getDiscordIsElevated(),
+                                        target_window_elevated: S,
+                                        pipewire_frames: N,
                                         x11_frames: O,
-                                        videohook_backend: y,
-                                        ...R,
+                                        videohook_backend: R,
+                                        ...y,
                                     });
                                 });
                             },
                         ),
                         this._connection?.on(d.yq.SoundshareAttached, () => {
-                            let e = P.Ay.getGoLiveSource();
+                            let e = x.Ay.getGoLiveSource();
                             e?.desktopSource != null &&
-                                G.default.track(F.HAw.SOUNDSHARE_ATTACHED, {
-                                    ...(0, W.A)(e?.desktopSource),
+                                V.default.track(W.HAw.SOUNDSHARE_ATTACHED, {
+                                    ...(0, X.A)(e?.desktopSource),
                                     ...this.getSoundshareAnalyticsProperties(),
                                 });
                         }),
                         this._connection?.on(d.yq.SoundshareFailed, (e) => {
                             let { failureCode: t, failureReason: n, willRetry: i } = e,
-                                r = P.Ay.getGoLiveSource();
+                                r = x.Ay.getGoLiveSource();
                             this.reportSoundshareFailure(r?.desktopSource, t, n, i);
                         }),
                         this._connection?.on(d.yq.SoundshareSpeaking, () => {
-                            let e = P.Ay.getGoLiveSource();
+                            let e = x.Ay.getGoLiveSource();
                             e?.desktopSource != null &&
-                                (G.default.track(F.HAw.SOUNDSHARE_TRANSMITTING, {
-                                    ...(0, W.A)(e?.desktopSource),
+                                (V.default.track(W.HAw.SOUNDSHARE_TRANSMITTING, {
+                                    ...(0, X.A)(e?.desktopSource),
                                     ...this.getSoundshareAnalyticsProperties(),
                                 }),
-                                null != v.A.getHookError(F.LU7.SOUND) &&
+                                null != G.A.getHookError(W.LU7.SOUND) &&
                                     u.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
                         }),
                         this._connection?.on(d.yq.SoundshareTrace, (e) => {
-                            let t = P.Ay.getGoLiveSource();
+                            let t = x.Ay.getGoLiveSource();
                             switch ((this.soundshareStats.traceEvent(t?.desktopSource?.soundshareSession, e), e.type)) {
                                 case "soundshare_attach_requested":
-                                    this.errorTimer.start($, () => {
+                                    this.errorTimer.start(J, () => {
                                         u.h.dispatch({
                                             type: "MEDIA_ENGINE_SOUNDSHARE_FAILED",
                                             errorMessage: "Sound Hook Failed",
@@ -572,16 +580,21 @@ class X extends f.A {
                         this._connection?.on(d.yq.FirstFrameStats, (e) => {
                             if (this._firstFrameDelivered) return;
                             this._firstFrameDelivered = !0;
-                            let t = this.getStreamAnalyticsProperties();
-                            G.default.track(F.HAw.RECEIVER_FIRST_FRAME_DELIVERED, {
-                                guild_id: t.guild_id,
-                                channel_id: t.channel_id,
-                                rtc_connection_id: t.rtc_connection_id,
-                                media_session_id: t.media_session_id,
-                                parent_media_session_id: t.parent_media_session_id,
+                            let t = `${U.default.getId()}:${this.surveySessionKey}`;
+                            this.isOwner ||
+                                "focused" !== g.A.getState() ||
+                                ee.has(t) ||
+                                (ee.set(t, !0), (0, D.hs)(f.w.STREAM_WATCH_STARTED));
+                            let n = this.getStreamAnalyticsProperties();
+                            V.default.track(W.HAw.RECEIVER_FIRST_FRAME_DELIVERED, {
+                                guild_id: n.guild_id,
+                                channel_id: n.channel_id,
+                                rtc_connection_id: n.rtc_connection_id,
+                                media_session_id: n.media_session_id,
+                                parent_media_session_id: n.parent_media_session_id,
                                 num_viewers: this.analyticsContext.numViewers,
                                 time_connected_to_first_frame_delivered: this.getDuration(),
-                                time_total_to_first_frame: (0, _.tB)() - this.getCreatedTime(),
+                                time_total_to_first_frame: (0, A.tB)() - this.getCreatedTime(),
                                 time_remote_user_to_video_stream_created:
                                     void 0 !== e.remoteVideoStreamCreatedTimestamp &&
                                     void 0 !== e.remoteUserCreatedTimestamp
@@ -624,7 +637,7 @@ class X extends f.A {
                         }),
                         this._connection?.on(d.yq.FirstFrameEncryptedStats, (e) => {
                             let t = this.getStreamAnalyticsProperties();
-                            G.default.track(F.HAw.STREAMER_FIRST_FRAME_ENCRYPTED, {
+                            V.default.track(W.HAw.STREAMER_FIRST_FRAME_ENCRYPTED, {
                                 guild_id: t.guild_id,
                                 channel_id: t.channel_id,
                                 rtc_connection_id: t.rtc_connection_id,
@@ -661,30 +674,30 @@ class X extends f.A {
                             this.errorTimer.stop();
                         })));
             }),
-            this.on(A.q.Video, (t, n, i, r, a) => {
-                let s = (0, H.Iy)(this.streamKey);
+            this.on(p.q.Video, (t, n, i, r, a) => {
+                let s = (0, $.Iy)(this.streamKey);
                 s.guildId === t &&
                     s.channelId === n &&
                     s.ownerId === i &&
                     (null == this.getMediaSessionId() || e || (this.trackVideoStartStats(), (e = !0)),
                     this.updateVideoStreamId(r, a));
             }),
-            this.on(A.q.VideoSourceQualityChanged, (e, t, n, i, r, a) => {
-                let s = n === b.default.getId();
+            this.on(p.q.VideoSourceQualityChanged, (e, t, n, i, r, a) => {
+                let s = n === U.default.getId();
                 u.h.dispatch({
                     type: "MEDIA_ENGINE_VIDEO_SOURCE_QUALITY_CHANGED",
                     guildId: e,
                     channelId: t,
                     senderUserId: n,
-                    maxResolution: s ? (0, j.A)("StreamRTCConnection", e, i, r) : i,
+                    maxResolution: s ? (0, z.A)("StreamRTCConnection", e, i, r) : i,
                     maxFrameRate: r,
                     context: a,
                 });
             }),
-            this.on(A.q.SecureFramesUpdate, () => {
+            this.on(p.q.SecureFramesUpdate, () => {
                 u.h.dispatch({ type: "RTC_CONNECTION_SECURE_FRAMES_UPDATE" });
             }),
-            this.on(A.q.RosterMapUpdate, (e) => {
+            this.on(p.q.RosterMapUpdate, (e) => {
                 u.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
             }));
     }
@@ -694,26 +707,26 @@ class X extends f.A {
         let a = null != t && !this.soundshareFailuresReported[r].has(t);
         (a && this.soundshareFailuresReported[r].add(t),
             (null == t || a) &&
-                G.default.track(F.HAw.SOUNDSHARE_FAILED, {
+                V.default.track(W.HAw.SOUNDSHARE_FAILED, {
                     soundshare_failure_code: t,
                     soundshare_failure_reason: n,
                     soundshare_failure_will_retry: i,
-                    ...(0, W.A)(e),
+                    ...(0, X.A)(e),
                     ...this.getSoundshareAnalyticsProperties(),
                 }));
     }
     getStreamAnalyticsProperties() {
         let { streamRegion: e, streamApplication: t, streamSourceType: n, actionContext: i } = this.analyticsContext,
             { ownerId: r, guildId: a } = this.streamContext,
-            s = w.A.getRegion(U.A.getHostname()),
-            { gameName: l, gameId: o, exe: d, distributor: u, sku: c, gameMetadata: _ } = (0, g.wH)(t);
+            s = B.A.getRegion(F.A.getHostname()),
+            { gameName: l, gameId: o, exe: d, distributor: u, sku: c, gameMetadata: _ } = (0, C.wH)(t);
         return {
             channel_id: this.channelId,
             rtc_connection_id: this.getRTCConnectionId(),
             media_session_id: this.getMediaSessionId(),
             parent_media_session_id: this.parentMediaSessionId,
             sender_user_id: r,
-            context: K.x.STREAM,
+            context: Q.x.STREAM,
             guild_id: a,
             stream_region: e,
             stream_source_type: n,
@@ -734,30 +747,30 @@ class X extends f.A {
     getSoundshareAnalyticsProperties() {
         return {
             rtc_connection_id: this.getRTCConnectionId(),
-            soundshare_experimental: P.Ay.getExperimentalSoundshare(),
+            soundshare_experimental: x.Ay.getExperimentalSoundshare(),
         };
     }
     trackVideoStartStats() {
-        let e = this.isOwner ? Y() : null;
-        G.default.track(F.HAw.VIDEO_STREAM_STARTED, {
+        let e = this.isOwner ? q() : null;
+        V.default.track(W.HAw.VIDEO_STREAM_STARTED, {
             ...this.getStreamAnalyticsProperties(),
             ...e,
-            connection_type: M.A.getType(),
-            effective_connection_speed: M.A.getEffectiveConnectionSpeed(),
-            service_provider: M.A.getServiceProvider(),
+            connection_type: k.A.getType(),
+            effective_connection_speed: k.A.getEffectiveConnectionSpeed(),
+            service_provider: k.A.getServiceProvider(),
             duration_go_live_modal: this.analyticsContext.goLiveModalDurationMs,
             source_location_stack: this.analyticsContext.analyticsLocations,
         });
     }
     _collectVideoStreamEndedEvents(e) {
         let t = { senders: [], receivers: new Map(), callEnded: null },
-            n = D.A.getChannel(this.channelId),
+            n = w.A.getChannel(this.channelId),
             i = null != n ? n.type : null,
             { ownerId: r } = this.streamContext,
             a = e.getNetworkStats(),
             s = this.isOwner ? e.getCodecUsageStats("streamer", this.userId) : e.getCodecUsageStats("receiver", r),
-            l = I.Ay.getSettings(),
-            o = this.isOwner ? { clips_enabled: (0, p.T)(), clips_buffer_length: l.clipsLength } : {},
+            l = T.Ay.getSettings(),
+            o = this.isOwner ? { clips_enabled: (0, S.T)(), clips_buffer_length: l.clipsLength } : {},
             d = this.isOwner ? { bandwidth_estimation_experiment: this.getBandwidthEstimationExperiment() } : {};
         return (
             e.getOutboundStats().forEach((e) => {
@@ -772,15 +785,15 @@ class X extends f.A {
                         ...this.getStreamAnalyticsProperties(),
                         ...o,
                         ...d,
-                        app_hardware_acceleration_enabled: x.A.getAppHardwareAccelerationEnabled(),
+                        app_hardware_acceleration_enabled: H.A.getAppHardwareAccelerationEnabled(),
                         channel_type: i,
                         max_viewers: this.analyticsContext.maxViewers,
                         hostname: this.hostname,
-                        hardware_enabled: P.Ay.getHardwareEncoding(),
-                        device_performance_class: this.isOwner ? (0, m.A)() : null,
-                        soundshare_experimental: P.Ay.getExperimentalSoundshare(),
-                        quality_preset: y.A.getState().preset,
-                        discord_is_elevated: x.A.getDiscordIsElevated(),
+                        hardware_enabled: x.Ay.getHardwareEncoding(),
+                        device_performance_class: this.isOwner ? (0, N.A)() : null,
+                        soundshare_experimental: x.Ay.getExperimentalSoundshare(),
+                        quality_preset: P.A.getState().preset,
+                        discord_is_elevated: H.A.getDiscordIsElevated(),
                     });
             }),
             e.getInboundParticipants().forEach((n) => {
@@ -796,29 +809,29 @@ class X extends f.A {
                         ...this.getStreamAnalyticsProperties(),
                         ...o,
                         ...d,
-                        app_hardware_acceleration_enabled: x.A.getAppHardwareAccelerationEnabled(),
+                        app_hardware_acceleration_enabled: H.A.getAppHardwareAccelerationEnabled(),
                         channel_type: i,
                         max_viewers: this.analyticsContext.maxViewers,
                         hostname: this.hostname,
-                        hardware_enabled: P.Ay.getHardwareEncoding(),
-                        device_performance_class: this.isOwner ? (0, m.A)() : null,
+                        hardware_enabled: x.Ay.getHardwareEncoding(),
+                        device_performance_class: this.isOwner ? (0, N.A)() : null,
                     });
             }),
             t
         );
     }
     getExtraConnectionOptions() {
-        return { streamUserId: (0, H.Iy)(this.streamKey).ownerId };
+        return { streamUserId: (0, $.Iy)(this.streamKey).ownerId };
     }
     configureMediaConnection(e) {
         if (!this.isOwner) return;
-        let t = O.getConfig({ location: "RTCConnection" }).enabled,
-            { dtxEnabled: n } = C(this.guildId, "RTCConnection");
-        e.setExperimentFlag(K.fd.STREAM_OPUS_DTX, t || n);
+        let t = b.getConfig({ location: "RTCConnection" }).enabled,
+            { dtxEnabled: n } = L(this.guildId, "RTCConnection");
+        e.setExperimentFlag(Q.fd.STREAM_OPUS_DTX, t || n);
     }
     applyReceiverAvSync() {
         if (this.isOwner) return;
-        let { avSyncDisabled: e } = C(this.guildId, "StreamRTCConnection");
+        let { avSyncDisabled: e } = L(this.guildId, "StreamRTCConnection");
         e && this.setAvSyncEnabled(this.streamContext.ownerId, !1);
     }
     getMediaStreamKey() {
@@ -836,144 +849,144 @@ class X extends f.A {
                 null != e.maxResolution && null != e.maxFrameRate
                     ? {
                           ...e,
-                          maxResolution: (0, j.A)("StreamRTCConnection", this.guildId, e.maxResolution, e.maxFrameRate),
+                          maxResolution: (0, z.A)("StreamRTCConnection", this.guildId, e.maxResolution, e.maxFrameRate),
                       }
                     : e,
             ),
         );
     }
 }
-var q = n(834757),
-    Q = n(254057),
-    J = n(723702),
-    Z = n(290863),
-    ee = n(55010);
-let et = {},
-    en = {},
-    ei = {},
-    er = {},
-    ea = {},
-    es = {},
-    el = F.SO9.THEATRE,
-    eo = {};
-function ed() {
-    l().forEach(eo, (e, t) => {
-        (e.destroy(e.isOwner ? "sender-disconnect" : "receiver-disconnect"), delete eo[t], delete es[t]);
+var en = n(834757),
+    ei = n(254057),
+    er = n(723702),
+    ea = n(290863),
+    es = n(55010);
+let el = {},
+    eo = {},
+    ed = {},
+    eu = {},
+    ec = {},
+    e_ = {},
+    eE = W.SO9.THEATRE,
+    ef = {};
+function eA() {
+    l().forEach(ef, (e, t) => {
+        (e.destroy(e.isOwner ? "sender-disconnect" : "receiver-disconnect"), delete ef[t], delete e_[t]);
     });
 }
-function eu() {
+function eh() {
     return !0;
 }
-class ec extends o.Ay.Store {
+class eI extends o.Ay.Store {
     initialize() {
-        this.waitFor(b.default, P.Ay, U.A, c.Ay);
+        this.waitFor(U.default, x.Ay, F.A, c.Ay);
     }
     static displayName = "StreamRTCConnectionStore";
     getRTCConnections() {
-        return eo;
+        return ef;
     }
     getAllActiveStreamKeys() {
-        return Object.keys(eo);
+        return Object.keys(ef);
     }
     getRTCConnection(e) {
-        return eo[e];
+        return ef[e];
     }
     getQuality(e) {
-        return (0, Q.A)(P.Ay) && null != e ? (eo[e]?.quality ?? F.bFR.UNKNOWN) : F.bFR.UNKNOWN;
+        return (0, ei.A)(x.Ay) && null != e ? (ef[e]?.quality ?? W.bFR.UNKNOWN) : W.bFR.UNKNOWN;
     }
     getMediaSessionId(e) {
         if (null == e) return null;
-        let t = eo[e];
+        let t = ef[e];
         if (null != t) return null != t ? t.getMediaSessionId() : null;
     }
     getRtcConnectionId(e) {
         if (null == e) return null;
-        let t = eo[e];
+        let t = ef[e];
         if (null != t) return null != t ? t.getRTCConnectionId() : null;
     }
     getVideoStats(e) {
         if (null == e) return null;
-        let t = eo[e];
+        let t = ef[e];
         return null != t ? t.getVideoStats() : null;
     }
     getHostname(e) {
         if (null == e) return "";
-        let t = eo[e];
+        let t = ef[e];
         return null != t && null != t.hostname ? t.hostname : "";
     }
     getRegion(e) {
         if (null == e) return null;
-        let t = eo[e];
+        let t = ef[e];
         return null != t ? t.getRegion() : null;
     }
     getMaxViewers(e) {
         if (null == e) return null;
-        let t = eo[e];
+        let t = ef[e];
         return null != t ? t.getMaxViewers() : null;
     }
     getStreamSourceId(e) {
-        return er[e];
+        return eu[e];
     }
     getLastNonZeroRemoteVideoSinkWantsTime(e) {
-        return es[e];
+        return e_[e];
     }
     getUserIds(e) {
-        let t = eo[e];
+        let t = ef[e];
         return t?.getUserIds();
     }
     isUserConnected(e, t) {
-        let n = eo[e];
+        let n = ef[e];
         return n?.getIsUserConnected(t);
     }
     getSecureFramesState(e) {
-        let t = eo[e];
+        let t = ef[e];
         return t?.getSecureFramesState();
     }
     getSecureFramesRosterMapEntry(e, t) {
-        let n = eo[e],
+        let n = ef[e],
             i = n?.getSecureFramesRosterMap();
         return i?.get(t);
     }
     getStreamPid(e) {
-        return ei[e];
+        return ed[e];
     }
 }
-let e_ = new ec(
+let ep = new eI(
     u.h,
-    !P.Ay.isSupported() || __OVERLAY__
+    !x.Ay.isSupported() || __OVERLAY__
         ? {}
         : {
               CONNECTION_OPEN: function (e) {
-                  ((i = e.sessionId), ed());
+                  ((i = e.sessionId), eA());
               },
               CONNECTION_CLOSED: function () {
-                  ((i = null), ed());
+                  ((i = null), eA());
               },
-              RTC_CONNECTION_STATE: eu,
-              RTC_CONNECTION_PING: eu,
-              RTC_CONNECTION_LOSS_RATE: eu,
+              RTC_CONNECTION_STATE: eh,
+              RTC_CONNECTION_PING: eh,
+              RTC_CONNECTION_LOSS_RATE: eh,
               RTC_CONNECTION_UPDATE_ID: function (e) {
-                  return l().some(eo, (t) => t === e.connection);
+                  return l().some(ef, (t) => t === e.connection);
               },
-              RTC_CONNECTION_SECURE_FRAMES_UPDATE: eu,
+              RTC_CONNECTION_SECURE_FRAMES_UPDATE: eh,
               RTC_CONNECTION_REMOTE_VIDEO_SINK_WANTS: function (e) {
                   let { context: t, wants: n, userId: i, guildId: r, channelId: a } = e,
-                      s = (0, H._z)({
-                          streamType: null == r ? ee.U4.CALL : ee.U4.GUILD,
+                      s = (0, $._z)({
+                          streamType: null == r ? es.U4.CALL : es.U4.GUILD,
                           guildId: r,
                           channelId: a,
                           ownerId: i,
                       });
                   if (
                       t !== d.x.STREAM ||
-                      null == eo[s] ||
+                      null == ef[s] ||
                       !Object.entries(n).some((e) => {
                           let [t, n] = e;
                           return "any" !== t && 0 !== n;
                       })
                   )
                       return !1;
-                  es[s] = performance.now();
+                  e_[s] = performance.now();
               },
               STREAM_START: function (e) {
                   let {
@@ -988,21 +1001,21 @@ let e_ = new ec(
                           goLiveModalDurationMs: u,
                           analyticsLocations: _,
                       } = e,
-                      E = (0, H._z)({ streamType: t, guildId: n, channelId: i, ownerId: b.default.getId() });
+                      E = (0, $._z)({ streamType: t, guildId: n, channelId: i, ownerId: U.default.getId() });
                   if (
-                      ((et[E] = { appContext: r, analyticsLocations: _ }),
-                      l().forEach(eo, (e) => {
+                      ((el[E] = { appContext: r, analyticsLocations: _ }),
+                      l().forEach(ef, (e) => {
                           let { analyticsContext: t, isOwner: n } = e;
                           (t.setActionContext(r), t.setNativePickerStyleUsed(d), n && t.trackStart());
                       }),
                       null == a && (a = o),
-                      (er[E] = s),
-                      (ei[E] = a),
+                      (eu[E] = s),
+                      (ed[E] = a),
                       null != a)
                   ) {
                       let e = c.Ay.getGameForPID(a);
                       (null != e &&
-                          (en[E] = {
+                          (eo[E] = {
                               name: e.name,
                               id: e.id,
                               exe: e.exeName,
@@ -1010,40 +1023,41 @@ let e_ = new ec(
                               sku: e.sku,
                               gameMetadata: e.gameMetadata,
                           }),
-                          eo[E]?.analyticsContext.updateStreamApplication(en[E]));
-                  } else eo[E]?.analyticsContext.updateStreamApplication(null);
-                  null != u ? (ea[E] = u) : delete ea[E];
+                          ef[E]?.analyticsContext.updateStreamApplication(eo[E]));
+                  } else ef[E]?.analyticsContext.updateStreamApplication(null);
+                  null != u ? (ec[E] = u) : delete ec[E];
               },
               STREAM_STOP: function (e) {
                   let { appContext: t, streamKey: n } = e;
-                  ((et[n] = { appContext: t, analyticsLocations: void 0 }),
-                      l().forEach(eo, (e) => {
+                  ((el[n] = { appContext: t, analyticsLocations: void 0 }),
+                      l().forEach(ef, (e) => {
                           let { analyticsContext: n, isOwner: i } = e;
                           (n.setActionContext(t), i && n.trackEnd());
                       }),
-                      (er[n] = null),
-                      (ei[n] = null),
-                      delete ea[n]);
+                      (eu[n] = null),
+                      (ed[n] = null),
+                      delete ec[n]);
               },
               STREAM_WATCH: function (e) {
                   let { streamKey: t, analyticsLocations: n } = e;
                   return (
-                      (0, H.Iy)(t).ownerId !== b.default.getId() &&
-                      ((et[t] = { appContext: et[t]?.appContext, analyticsLocations: n }), !1)
+                      (0, $.Iy)(t).ownerId !== U.default.getId() &&
+                      ((el[t] = { appContext: el[t]?.appContext, analyticsLocations: n }), !1)
                   );
               },
               STREAM_CREATE: function (e) {
                   let { streamKey: t, rtcServerId: n, rtcChannelId: r, region: s, viewerIds: l } = e,
-                      o = eo[t],
-                      d = (0, H.Iy)(t);
+                      o = ef[t],
+                      d = (0, $.Iy)(t);
                   if (null == o && null != n) {
-                      (null == ei[t] && (en[t] = null), null == en[t] && null == er[t] && (en[t] = (0, q.Ee)(d, Z.A)));
-                      let e = new z({
+                      (null == ed[t] && (eo[t] = null),
+                          null == eo[t] && null == eu[t] && (eo[t] = (0, en.Ee)(d, ea.A)));
+                      let e = new Z({
                           streamRegion: s,
-                          streamApplication: en[t],
+                          streamApplication: eo[t],
                           streamSourceType: (function (e) {
                               if (null == e) return "unknown";
-                              if (J.isPlatformEmbedded || platform?.name === "Chrome") {
+                              if (er.isPlatformEmbedded || platform?.name === "Chrome") {
                                   if (e.startsWith("web-contents-media-stream:")) return "tab";
                                   else if (e.startsWith("window:")) return "window";
                                   else if (e.startsWith("screen:")) return "screen";
@@ -1053,59 +1067,59 @@ let e_ = new ec(
                                   else return "screen";
                               else if (platform?.name === "Safari") return "window";
                               return "unknown";
-                          })(er[t]),
-                          actionContext: et[t]?.appContext,
+                          })(eu[t]),
+                          actionContext: el[t]?.appContext,
                           numViewers: null != l ? l.length : 0,
-                          goLiveModalDurationMs: ea[t],
-                          analyticsLocations: et[t]?.analyticsLocations,
+                          goLiveModalDurationMs: ec[t],
+                          analyticsLocations: el[t]?.analyticsLocations,
                       });
                       (a()(null != i, "Creating RTCConnection without session."),
-                          (o = new X({
+                          (o = new et({
                               sessionId: i,
                               streamKey: t,
                               serverId: n,
                               channelId: r,
-                              initialLayout: el,
+                              initialLayout: eE,
                               analyticsContext: e,
-                              parentMediaSessionId: U.A.getMediaSessionId(),
+                              parentMediaSessionId: F.A.getMediaSessionId(),
                           })),
-                          (eo[t] = o));
+                          (ef[t] = o));
                   }
-                  (delete es[t],
+                  (delete e_[t],
                       u.h.dispatch({
                           type: "MEDIA_ENGINE_CONNECTION_STATS_HISTORY_RESET",
                           mediaEngineConnectionId: o.getMediaEngineConnectionId(),
                       }));
               },
               STREAM_SERVER_UPDATE: function (e) {
-                  let t = eo[e.streamKey];
+                  let t = ef[e.streamKey];
                   if (null == t) return !1;
                   t.connect(e.endpoint, e.token);
               },
               STREAM_UPDATE: function (e) {
                   let { streamKey: t, viewerIds: n, paused: i } = e,
-                      r = eo[t];
+                      r = ef[t];
                   if (null == r) return !1;
                   (null != n && r.analyticsContext.trackViewerCount(n.length), r.streamUpdate(i));
               },
               STREAM_DELETE: function (e) {
                   let { streamKey: t } = e,
-                      n = eo[t];
+                      n = ef[t];
                   if (null == n) return !1;
                   (u.h.dispatch({
                       type: "MEDIA_ENGINE_CONNECTION_STATS_HISTORY_RESET",
                       mediaEngineConnectionId: n.getMediaEngineConnectionId(),
                   }),
                       n.destroy("stream-end"),
-                      delete eo[t]);
+                      delete ef[t]);
               },
               STREAM_LAYOUT_UPDATE: function (e) {
                   let { layout: t } = e;
-                  ((el = t), Object.values(eo).forEach((e) => e.layoutChange(t)));
+                  ((eE = t), Object.values(ef).forEach((e) => e.layoutChange(t)));
               },
               VIDEO_SIZE_UPDATE: function (e) {
                   let { streamId: t, dimensions: n, zoom: i } = e;
-                  l().forEach(eo, (e) => {
+                  l().forEach(ef, (e) => {
                       e?.setVideoSize(t, n, i);
                   });
               },

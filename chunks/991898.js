@@ -446,7 +446,7 @@ async function eh(e) {
     let t,
         { channelId: n, applicationId: i, userId: r, location: a, inviteAnalyticsMetadata: l, prefixedContent: o } = e,
         d = await E.Ay.createInvite(n, { target_type: s.y.EMBEDDED_APPLICATION, target_application_id: i }, a),
-        u = await c.A.ensurePrivateChannel(r),
+        u = await c.default.ensurePrivateChannel(r),
         _ = k.A.getChannel(u);
     if (null == _) throw Error("Private channel not found");
     (null != o && (t = M.Ay.parse(_, o).content), f.A.sendInvite(u, d.code, a, l, t));

@@ -1,0 +1,108 @@
+.popover_KloQyj {
+    --custom-popover-width: calc(var(--space-160)*2);
+    max-width: calc(100vw - var(--space-32));
+    overflow: visible;
+    pointer-events: auto;
+    text-align: start
+}
+
+.highlight_KloQyj {
+    outline: 2px solid var(--border-feedback-positive);
+    outline-offset: 2px
+}
+
+.close_KloQyj {
+    display: flex;
+    flex-shrink: 0
+}
+
+.illustration_KloQyj {
+    align-items: center;
+    background: var(--background-base-lowest);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-12);
+    text-align: center
+}
+
+.illustrationAction_KloQyj {
+    background: var(--background-base-low);
+    border-radius: var(--radius-sm);
+    padding: var(--space-8) var(--space-16)
+}
+
+.legend_KloQyj {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr 1fr
+}
+
+.actions_KloQyj,
+.header_KloQyj,
+.legendItem_KloQyj,
+.navigationActions_KloQyj {
+    align-items: center;
+    display: flex;
+    gap: var(--space-8)
+}
+
+.actions_KloQyj {
+    justify-content: space-between
+}
+
+.chapter_KloQyj {
+    flex: 1;
+    min-width: 0
+}
+
+.progress_KloQyj {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums
+}
+
+.caret_KloQyj {
+    color: var(--background-surface-high);
+    display: flex;
+    position: absolute
+}
+
+.caret_KloQyj[data-side=right] {
+    inset: auto auto auto calc(var(--space-16)*-1);
+    transform: translateY(-50%) rotate(90deg)
+}
+
+.caret_KloQyj[data-side=left] {
+    inset: auto calc(var(--space-16)*-1) auto auto;
+    transform: translateY(-50%) rotate(-90deg)
+}
+
+.caret_KloQyj[data-side=top] {
+    bottom: calc(var(--space-12)*-1);
+    transform: translateX(-50%)
+}
+
+.caret_KloQyj[data-side=bottom] {
+    top: calc(var(--space-12)*-1);
+    transform: translateX(-50%) rotate(180deg)
+}
+
+.content_KloQyj {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+    max-height: calc(100dvh - var(--space-64));
+    overflow-y: auto
+}
+
+.caret_KloQyj[hidden] {
+    visibility: hidden
+}
+
+.skipTour_KloQyj button {
+    color: var(--text-muted)
+}
+
+/*# sourceMappingURL=a44ec1815cc0277d.css.map*/

@@ -1,0 +1,22 @@
+n.r(
+    (e.exports = {
+        reactions: "reactions_UNkajC",
+        icon: "icon_UNkajC",
+        reactionBtn: "reactionBtn_UNkajC",
+        active: "active_UNkajC",
+        visible: "visible_UNkajC",
+        forceShow: "forceShow_UNkajC",
+        hideEmoji: "hideEmoji_UNkajC",
+        reaction: "reaction_UNkajC",
+        shakeReaction: "shakeReaction_UNkajC",
+        shake: "shake_UNkajC",
+        reactionReadOnly: "reactionReadOnly_UNkajC",
+        reactionCount: "reactionCount_UNkajC",
+        reactionMe: "reactionMe_UNkajC",
+        reactionInner: "reactionInner_UNkajC",
+        remainingReactions: "remainingReactions_UNkajC",
+        premiumIcon: "premiumIcon_UNkajC",
+        sparkles: "sparkles_UNkajC",
+        burstGlow: "burstGlow_UNkajC",
+    }),
+);

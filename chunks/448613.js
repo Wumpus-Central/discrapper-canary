@@ -1,43 +1,43 @@
-var l = n(308528),
-    r = n(966608),
-    i = n(355622),
-    a = n(428249),
-    o = n(451909),
-    s = n(138298),
-    u = n(940382),
-    c = n(799704),
-    d = n(734057),
-    f = n(710272),
-    h = n(381941);
-n.d(
-    t,
+var l = t(308528),
+    a = t(966608),
+    r = t(355622),
+    i = t(428249),
+    s = t(451909),
+    o = t(138298),
+    u = t(940382),
+    c = t(799704),
+    d = t(734057),
+    S = t(710272),
+    f = t(381941);
+t.d(
+    n,
     {},
     {
         p: async function (e) {
-            let { userId: t, content: n, location: A, openChannel: S = !0, whenReady: T = !1, entry: m, nonce: g } = e,
-                { valid: x, failureReason: E } = await (0, f.i)({ type: i.oU.NORMAL, content: n, channel: null });
-            if (!x) throw Error(E);
-            let p = S
-                    ? await l.A.openPrivateChannel({ recipientIds: t, location: A })
-                    : await l.A.getOrEnsurePrivateChannel(t),
-                R = d.A.getChannel(p);
-            if (null == R) throw Error("Failed to open private channel");
+            let { userId: n, content: t, location: A, openChannel: T = !0, whenReady: h = !1, entry: m, nonce: x } = e,
+                { valid: p, failureReason: R } = await (0, S.i)({ type: r.oU.NORMAL, content: t, channel: null });
+            if (!p) throw Error(R);
+            let g = T
+                    ? await l.default.openPrivateChannel({ recipientIds: n, location: A })
+                    : await l.default.getOrEnsurePrivateChannel(n),
+                E = d.A.getChannel(g);
+            if (null == E) throw Error("Failed to open private channel");
             let C = c.Ay.getSidebarState(c.fe);
             if (
-                (S && C?.type === u.PE.VIEW_MESSAGE_REQUEST && C.channelId === R.id && s.A.closeChannelSidebar(c.fe),
+                (T && C?.type === u.PE.VIEW_MESSAGE_REQUEST && C.channelId === E.id && o.A.closeChannelSidebar(c.fe),
                 null != m)
             )
-                (0, a.d)({
-                    channel: R,
-                    content: n,
+                (0, i.d)({
+                    channel: E,
+                    content: t,
                     entry: m,
-                    whenReady: T,
+                    whenReady: h,
                     doNotNotifyOnError: !1,
-                    location: h.Hx.USER_PROFILE,
+                    location: f.Hx.USER_PROFILE,
                 });
             else {
-                let e = o.Ay.parse(R, n);
-                return r.A.sendMessage(R.id, e, T, { location: h.Hx.USER_PROFILE, nonce: g });
+                let e = s.Ay.parse(E, t);
+                return a.A.sendMessage(E.id, e, h, { location: f.Hx.USER_PROFILE, nonce: x });
             }
         },
     },

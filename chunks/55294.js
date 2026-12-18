@@ -1,73 +1,73 @@
-var i = t(582128),
-    l = t(462180),
-    r = t(465532),
-    s = t(966608),
-    a = t(732276),
-    o = t(16407),
-    d = t(425059),
-    c = t(218152),
-    u = t(451909),
-    h = t(31717),
-    A = t(522602),
-    m = t(971389),
-    p = t(381941),
-    g = t(146587);
+var r = a(582128);
+if (221552 == a.j) var s = a(462180);
+var i = a(465532),
+    d = a(966608),
+    n = a(732276),
+    l = a(16407),
+    o = a(425059),
+    p = a(218152),
+    c = a(451909),
+    u = a(31717),
+    h = a(522602),
+    g = a(971389),
+    A = a(381941),
+    C = a(146587);
 async function f(e) {
-    let n = new d.A(),
-        t = await n.uploadFiles(e);
-    return { uploaderFile: n._file, files: t };
+    let t = new o.A(),
+        a = await t.uploadFiles(e);
+    return { uploaderFile: t._file, files: a };
 }
-t.d(
-    n,
+a.d(
+    t,
     {},
     {
         Ay: function (e) {
             let {
-                    parentChannel: n,
-                    parentMessageId: t,
-                    threadSettings: l,
-                    privateThreadMode: d,
-                    location: c,
+                    parentChannel: t,
+                    parentMessageId: a,
+                    threadSettings: s,
+                    privateThreadMode: o,
+                    location: p,
                     onThreadCreated: f,
-                    useDefaultThreadName: x,
+                    useDefaultThreadName: T,
                 } = e,
-                I = i.useCallback((e, n, t, i) => {
-                    s.A.sendMessage(e.id, u.Ay.parse(e, t), void 0, {
+                k = r.useCallback((e, t, a, r) => {
+                    d.A.sendMessage(e.id, c.Ay.parse(e, a), void 0, {
                         eagerDispatch: !1,
-                        location: p.Hx.THREAD_CREATION,
-                        stickerIds: i,
-                        attachmentsToUpload: n,
-                        onAttachmentUploadError: (i, l, s, d) => {
-                            ((0, o.openUploadError)({
-                                title: g.intl.string(g.t.B3vFdU),
-                                help: d?.message ?? g.intl.string(g.t.zMEjJg),
+                        location: A.Hx.THREAD_CREATION,
+                        stickerIds: r,
+                        attachmentsToUpload: t,
+                        onAttachmentUploadError: (r, s, d, o) => {
+                            ((0, l.openUploadError)({
+                                title: C.intl.string(C.t.B3vFdU),
+                                help: o?.message ?? C.intl.string(C.t.zMEjJg),
                             }),
-                                "" !== t &&
-                                    "" === h.A.getDraft(e.id, h.C.FirstThreadMessage) &&
-                                    r.A.saveDraft(e.id, t, h.C.FirstThreadMessage),
-                                0 === A.A.getUploadCount(e.id, h.C.FirstThreadMessage) &&
-                                    a.A.setUploads({ channelId: e.id, uploads: n, draftType: h.C.FirstThreadMessage }));
+                                "" !== a &&
+                                    "" === u.A.getDraft(e.id, u.C.FirstThreadMessage) &&
+                                    i.A.saveDraft(e.id, a, u.C.FirstThreadMessage),
+                                0 === h.A.getUploadCount(e.id, u.C.FirstThreadMessage) &&
+                                    n.A.setUploads({ channelId: e.id, uploads: t, draftType: u.C.FirstThreadMessage }));
                         },
                     });
                 }, []);
-            return (0, m.r$)({
-                parentChannel: n,
-                parentMessageId: t,
-                threadSettings: l,
-                privateThreadMode: d,
-                location: c,
+            return (0, g.r$)({
+                parentChannel: t,
+                parentMessageId: a,
+                threadSettings: s,
+                privateThreadMode: o,
+                location: p,
                 onThreadCreated: f,
-                useDefaultThreadName: x,
-                uploadHandler: I,
+                useDefaultThreadName: T,
+                uploadHandler: k,
             });
         },
         NV: function (e) {
-            let { parentChannel: n } = e,
-                { name: t, appliedTags: i } = (0, c.kU)((e) => {
-                    let { name: n, appliedTags: t } = e;
-                    return { name: n, appliedTags: t };
-                }, l.x);
-            return (0, m.w0)({ parentChannel: n, name: t, appliedTags: i, upload: f });
+            let { parentChannel: t } = e,
+                { name: a, appliedTags: r } = (0, p.kU)((e) => {
+                    let { name: t, appliedTags: a } = e;
+                    return { name: t, appliedTags: a };
+                }, s.x);
+            return (0, g.w0)({ parentChannel: t, name: a, appliedTags: r, upload: f });
         },
         Se: f,
     },

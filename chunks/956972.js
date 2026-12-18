@@ -2238,7 +2238,7 @@ function nm(e) {
                 disabled: T,
                 text: b.intl.string(b.t["g33r/P"]),
                 onClick: () => {
-                    (i?.(), nc.A.isOpen() && (0, ni.jH)(), na.A.openPrivateChannel({ recipientIds: t.id }));
+                    (i?.(), nc.A.isOpen() && (0, ni.jH)(), na.default.openPrivateChannel({ recipientIds: t.id }));
                 },
                 children: (0, a.jsx)(tU.ChatIcon, { size: "custom", color: "currentColor", width: 24, height: 24 }),
             }),
@@ -2252,13 +2252,14 @@ function nm(e) {
                                 n.e(304350),
                                 n.e(253335),
                                 n.e(916758),
-                                n.e(356664),
                                 n.e(691671),
+                                n.e(356664),
                                 n.e(807476),
                                 n.e(967874),
                                 n.e(899202),
                                 n.e(479971),
-                                n.e(376675),
+                                n.e(753376),
+                                n.e(806979),
                                 n.e(140243),
                             ]).then(n.bind(n, 547166));
                             return (n) => (0, a.jsx)(e, { ...n, location: A, guildId: r, user: t, modReportId: s });

@@ -106,7 +106,7 @@ let C = [
                     onConfirm: async function () {
                         if (null != n)
                             try {
-                                await s.A.closePrivateChannel(n.id, void 0, u);
+                                await s.default.closePrivateChannel(n.id, void 0, u);
                             } catch (e) {
                                 l.A.sendBotMessage(n.id, T.intl.string(T.t["YOsuT/"]));
                             }

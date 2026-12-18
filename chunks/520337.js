@@ -1,4 +1,4 @@
-n.d(t, { A: () => eV });
+n.d(t, { A: () => eK });
 var l,
     i,
     s = n(477900),
@@ -19,20 +19,20 @@ var l,
     x = n(419490),
     I = n(572164),
     S = n(111994),
-    y = n(352527),
-    b = n(267102),
+    b = n(352527),
+    y = n(267102),
     _ = n(969632),
-    v = n(554146),
+    T = n(554146),
     j = n(263775),
     N = n(287809),
-    T = n(92684),
+    v = n(92684),
     M = n(682901),
     R = (((l = {}).SUBSCRIBER = "subscriber"), (l.UPSELL = "upsell"), l),
     D = n(43105),
-    k = n(403581),
-    L = n(778705),
-    P = n(826673),
-    O = n(255438),
+    L = n(403581),
+    k = n(778705),
+    O = n(826673),
+    P = n(255438),
     U = n(997877),
     G = n(146587),
     w = n(49999),
@@ -51,12 +51,12 @@ function H(e) {
             [i],
         ),
         d = a.useCallback(() => {
-            ((0, P.Dr)(v.M.ECLAIR_ANNOUNCEMENT),
+            ((0, O.Dr)(T.M.ECLAIR_ANNOUNCEMENT),
                 i(w.i.TAKE_ACTION),
-                (0, L.A)({ subscriptionTier: M.pe.TIER_0, analyticsLocations: r }));
+                (0, k.A)({ subscriptionTier: M.pe.TIER_0, analyticsLocations: r }));
         }, [i, r]),
         { title: u, body: h } =
-            ((t = (0, O.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
+            ((t = (0, P.Xq)(M.ks / 1024, { useKibibytes: !0, useSpace: !1 })),
             n === R.SUBSCRIBER
                 ? {
                       title: G.intl.formatToPlainString(U.default.BZm6pe, { maxSize: t }),
@@ -69,7 +69,7 @@ function H(e) {
         m =
             n === R.SUBSCRIBER
                 ? { text: G.intl.string(G.t["NX+WJN"]), onClick: o }
-                : { text: G.intl.string(G.t["9CM5v9"]), variant: "expressive", icon: k.NitroWheelIcon, onClick: d };
+                : { text: G.intl.string(G.t["9CM5v9"]), variant: "expressive", icon: L.NitroWheelIcon, onClick: d };
     return (0, s.jsx)(D.A, {
         targetElementRef: l,
         graphic: { type: "image", src: F.A, aspectRatio: "6/4" },
@@ -85,9 +85,9 @@ function H(e) {
         actions: [m],
     });
 }
-let B = v.M.SCHEDULED_MESSAGES_DRAFT_COACHMARK;
-var K = n(566908),
-    V = n(474218);
+let B = T.M.SCHEDULED_MESSAGES_DRAFT_COACHMARK;
+var V = n(566908),
+    K = n(474218);
 function z(e) {
     let { targetElementRef: t, onDismiss: n } = e;
     return (0, s.jsx)(D.A, {
@@ -102,16 +102,16 @@ function z(e) {
         title: G.intl.string(G.t.ZT58S4),
         body: [G.intl.format(G.t.A2yQnt, {})],
         actions: [{ text: G.intl.string(G.t["NX+WJN"]), onClick: () => n(w.i.USER_DISMISS) }],
-        graphic: { type: "image", src: V.A },
+        graphic: { type: "image", src: K.A },
     });
 }
 var W = n(406704),
-    q = n(253932),
-    $ = n(951260),
-    J = n(74477),
-    Z = n(87207),
-    X = n(629016),
-    Y = n(576705),
+    $ = n(253932),
+    q = n(951260),
+    Z = n(74477),
+    X = n(87207),
+    Y = n(629016),
+    J = n(576705),
     Q = n(894768),
     ee = n(203982),
     et = n(723702),
@@ -137,20 +137,20 @@ var W = n(406704),
 n(321073);
 var eI = n(350835),
     eS = n(646514),
-    ey = n(81369),
-    eb = n(176781),
+    eb = n(81369),
+    ey = n(176781),
     e_ = n(523056),
-    ev = n(642846),
+    eT = n(642846),
     ej = n(323384),
     eN = n(111219),
-    eT = n(835723),
+    ev = n(835723),
     eM = n(39623),
     eR = n(365809),
     eD = n(831544),
-    ek = n(152367),
-    eL = n(55730),
-    eP = n(47167),
-    eO = n(994500),
+    eL = n(152367),
+    ek = n(55730),
+    eO = n(47167),
+    eP = n(994500),
     eU = n(652215),
     eG =
         (((i = {}).UPLOAD_A_FILE = "UPLOAD_A_FILE"),
@@ -193,22 +193,22 @@ function eH(e) {
     function S() {
         (eC.default.track(eU.HAw.CHANNEL_ATTACH_MENU_USE_APPS_CLICKED), m("/", (0, ex.x7)("/")));
     }
-    function y() {
+    function b() {
         (eC.default.track(eU.HAw.CHANNEL_ATTACH_MENU_USE_APPS_CLICKED), ec.R(ed.s4.TEXT, p, void 0, t.id));
     }
-    function b() {
+    function y() {
         g();
     }
     function _() {
         (0, d.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(669706), n.e(893019)]).then(n.bind(n, 50518));
+                let { default: e } = await Promise.all([n.e(669706), n.e(893019)]).then(n.bind(n, 828137));
                 return (n) => (0, s.jsx)(e, { ...n, channel: t });
             },
             { modalKey: ew.sm },
         );
     }
-    function v() {
+    function T() {
         let e = h,
             n = "txt",
             l = "",
@@ -251,7 +251,7 @@ function eH(e) {
                                 label: e.display,
                                 iconLeft: e.icon,
                                 leadingAccessory: { type: "icon", icon: e.icon },
-                                action: v,
+                                action: T,
                             },
                             "upload-text-as-file",
                         );
@@ -264,7 +264,7 @@ function eH(e) {
                                 iconLeft: e.icon,
                                 leadingAccessory: { type: "icon", icon: e.icon },
                                 badge: null != e.badgeVal && e.badgeVal > 0 ? { text: e.badgeVal.toString() } : void 0,
-                                action: b,
+                                action: y,
                             },
                             "clips",
                         );
@@ -381,7 +381,7 @@ function eH(e) {
                                 label: e.display,
                                 iconLeft: e.icon,
                                 leadingAccessory: { type: "icon", icon: e.icon },
-                                action: y,
+                                action: b,
                             },
                             "APP_LAUNCHER",
                         );
@@ -463,37 +463,37 @@ function eH(e) {
     );
 }
 var eB = n(696016),
-    eK = n(657851);
-let eV = a.memo(function (e) {
+    eV = n(657851);
+let eK = a.memo(function (e) {
     let {
             className: t,
             channel: l,
             draftType: i,
             editorTextContent: r,
             setValue: D,
-            canOnlyUseTextCommands: k,
-            chatInputType: L,
+            canOnlyUseTextCommands: L,
+            chatInputType: k,
         } = e,
-        P = (0, $.n)("ChannelAttachButton"),
-        O = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
-        U = (0, b.Us)(),
+        O = (0, q.n)("ChannelAttachButton"),
+        P = (0, c.bG)([g.Ay], () => g.Ay.isAppsButtonEnabled),
+        U = (0, y.Us)(),
         F = a.useRef(null),
-        V = a.useRef(null),
+        K = a.useRef(null),
         ei = (0, c.bG)([Q.A], () => Q.A.getActivities()),
         es = (0, I.E)(),
         ea = (0, c.yK)([x.Ay], () => x.Ay.getNewClipIds()),
         er = (0, c.yK)(
-            [X.A],
-            () => (l.type === eU.rbe.DM ? ei.filter((e) => !X.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
+            [Y.A],
+            () => (l.type === eU.rbe.DM ? ei.filter((e) => !Y.A.getParty(e.party?.id)?.has(l.getRecipientId())) : ei),
             [ei, l],
         ),
-        { onShareClick: eo } = (0, y.A)(l.id),
+        { onShareClick: eo } = (0, b.A)(l.id),
         ec = (0, c.bG)([x.Ay], () => x.Ay.hasClips()),
         [ed, eu] = a.useState(null),
         eh = (0, E.sw)() && (es || ec),
         { analyticsLocations: em } = (0, f.Ay)(A.A.CHANNEL_ATTACH_BUTTON),
         eg = l.isPrivate(),
-        ep = (0, c.bG)([Y.A], () => eg || (Y.A.can(eU.xBc.ATTACH_FILES, l) && Y.A.can(eU.xBc.SEND_MESSAGES, l)));
+        ep = (0, c.bG)([J.A], () => eg || (J.A.can(eU.xBc.ATTACH_FILES, l) && J.A.can(eU.xBc.SEND_MESSAGES, l)));
     function eA() {
         ((0, d.mM)(
             async () => {
@@ -518,8 +518,8 @@ let eV = a.memo(function (e) {
                     n.e(507406),
                     n.e(583518),
                     n.e(918024),
-                    n.e(466147),
                     n.e(16954),
+                    n.e(466147),
                     n.e(501962),
                     n.e(280559),
                     n.e(350681),
@@ -567,13 +567,13 @@ let eV = a.memo(function (e) {
     });
     let ef = (0, W.n)(l),
         eC = (0, W.Tb)(l),
-        eE = !q.D_.useSetting() && !(0, et.Ct)() && null != window.ResizeObserver,
+        eE = !$.D_.useSetting() && !(0, et.Ct)() && null != window.ResizeObserver,
         ex = (0, C.f)(l),
         eG = (0, _.I7)(l ?? void 0),
-        ew = (0, K.vK)(l),
+        ew = (0, V.vK)(l),
         eF = (0, p.b)(),
-        eV = (0, Z.A)(l, L),
-        { enabled: ez } = J.A.useConfig({ location: J.R }),
+        eK = (0, X.A)(l, k),
+        { enabled: ez } = Z.A.useConfig({ location: Z.R }),
         eW = (function (e) {
             let {
                     canAttachFiles: t,
@@ -594,10 +594,10 @@ let eV = a.memo(function (e) {
                 p = [];
             return (
                 t &&
-                    (p.push({ type: "UPLOAD_A_FILE", icon: ey.FileUpIcon, display: G.intl.string(G.t["d3+iYs"]) }),
+                    (p.push({ type: "UPLOAD_A_FILE", icon: eb.FileUpIcon, display: G.intl.string(G.t["d3+iYs"]) }),
                     p.push({
                         type: "UPLOAD_TEXT_AS_FILE",
-                        icon: ey.FileUpIcon,
+                        icon: eb.FileUpIcon,
                         display: G.intl.string(G.t["G9s+EM"]),
                     })),
                 s &&
@@ -606,49 +606,49 @@ let eV = a.memo(function (e) {
                     d !== eU.BRT.OVERLAY &&
                     p.push({
                         type: "CLIPS",
-                        icon: eb.ClipsIcon,
+                        icon: ey.ClipsIcon,
                         display: G.intl.string(G.t.o034cv),
                         badgeVal: o,
                         badgeColor: eS.A.colors.BACKGROUND_BRAND.css,
                     }),
                 n && p.push({ type: "CREATE_THREAD", icon: e_.ThreadPlusIcon, display: G.intl.string(G.t.rBIGBL) }),
-                c && p.push({ type: "POLL", icon: ev.PollsIcon, display: G.intl.string(G.t.Flr51u) }),
+                c && p.push({ type: "POLL", icon: eT.PollsIcon, display: G.intl.string(G.t.Flr51u) }),
                 l &&
                     i &&
                     (m
                         ? p.push({ type: "SLASH_COMMAND", icon: ej.AppsIcon, display: G.intl.string(G.t.Bbvp6G) })
                         : p.push({ type: "APP_LAUNCHER", icon: ej.AppsIcon, display: G.intl.string(G.t.hSQgW9) })),
                 r.forEach((e) => {
-                    !(0, eL.A)(e, eU.jUm.EMBEDDED) &&
+                    !(0, ek.A)(e, eU.jUm.EMBEDDED) &&
                         (e.type === eI.$.PLAYING &&
-                            (0, eL.A)(e, eU.jUm.JOIN) &&
+                            (0, ek.A)(e, eU.jUm.JOIN) &&
                             p.push({
                                 type: "INVITE_TO_GAME",
                                 icon: eN.DpadIcon,
                                 display: G.intl.formatToPlainString(G.t["KHLo+F"], {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
                                     game: null != e ? e.name : "",
                                 }),
                                 activity: e,
                             }),
                         e.type === eI.$.LISTENING &&
-                            (0, eL.A)(e, eU.jUm.SYNC) &&
+                            (0, ek.A)(e, eU.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_LISTEN",
-                                icon: eT.UserPlayIcon,
+                                icon: ev.UserPlayIcon,
                                 display: G.intl.formatToPlainString(G.t.I479px, {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
                             }),
                         e.type === eI.$.WATCHING &&
-                            (0, eL.A)(e, eU.jUm.SYNC) &&
+                            (0, ek.A)(e, eU.jUm.SYNC) &&
                             p.push({
                                 type: "INVITE_TO_WATCH",
                                 icon: eM.EyeIcon,
                                 display: G.intl.formatToPlainString(G.t["EvCP/g"], {
-                                    channel: (0, eP.m1)(a, N.default, eO.A, !0),
+                                    channel: (0, eO.m1)(a, N.default, eP.A, !0),
                                     name: null != e ? e.name : "",
                                 }),
                                 activity: e,
@@ -668,7 +668,7 @@ let eV = a.memo(function (e) {
                     }),
                 a.isThread() &&
                     h &&
-                    p.push({ type: "SUMMARIZE_THREAD", icon: ek.MagicWandIcon, display: G.intl.string(G.t.EXfguE) }),
+                    p.push({ type: "SUMMARIZE_THREAD", icon: eL.MagicWandIcon, display: G.intl.string(G.t.EXfguE) }),
                 p
             );
         })({
@@ -676,7 +676,7 @@ let eV = a.memo(function (e) {
             canStartThreads: ef || eC,
             useSlate: eE,
             hasClips: eh,
-            canUseApplicationCommands: !k && ex,
+            canUseApplicationCommands: !L && ex,
             channel: l,
             activities: er,
             newClipsCount: ea?.length ?? 0,
@@ -684,15 +684,15 @@ let eV = a.memo(function (e) {
             appContext: U,
             canSendScheduledMessages: ew,
             canSummarizeThreads: eF,
-            isAppsButtonEnabled: !P || O,
-            canRecordVoiceMessage: eV && ez,
+            isAppsButtonEnabled: !O || P,
+            canRecordVoiceMessage: eK && ez,
         }),
-        { isCoachmarkVisible: eq, dismissCoachmark: e$ } = (function (e) {
+        { isCoachmarkVisible: e$, dismissCoachmark: eq } = (function (e) {
             let { isEligible: t } = e,
                 [n, l] = (0, j.kn)(t ? [B] : []);
             return { isCoachmarkVisible: n === B, dismissCoachmark: l };
         })({ isEligible: ew }),
-        { eclairAnnouncementVariant: eJ, dismissEclairAnnouncement: eZ } = (function (e) {
+        { eclairAnnouncementVariant: eZ, dismissEclairAnnouncement: eX } = (function (e) {
             let { isEligible: t, location: n } = e,
                 l = (0, c.bG)([N.default], () => {
                     var e;
@@ -702,22 +702,22 @@ let eV = a.memo(function (e) {
                           ? "subscriber"
                           : "upsell";
                 }),
-                i = null != l ? (l === R.SUBSCRIBER ? v.M.ECLAIR_ANNOUNCEMENT : v.M.ECLAIR_UPSELL) : null,
-                { enabled: s } = T.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
+                i = null != l ? (l === R.SUBSCRIBER ? T.M.ECLAIR_ANNOUNCEMENT : T.M.ECLAIR_UPSELL) : null,
+                { enabled: s } = v.S.useConfig({ location: n }, { autoTrackExposure: t && null != i }),
                 [a, r] = (0, j.kn)(s && t && null != i ? [i] : []);
             return { eclairAnnouncementVariant: null != a ? l : null, dismissEclairAnnouncement: r };
-        })({ isEligible: ep && !eq, location: "ChannelAttachButton" });
+        })({ isEligible: ep && !e$, location: "ChannelAttachButton" });
     if (0 === eW.length) return null;
-    let eX = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eK.dW }),
-        eY = (0, s.jsx)(h.Y, {
-            targetElementRef: V,
+    let eY = (0, s.jsx)(u.PlusLargeIcon, { size: "refresh_sm", color: "currentColor", colorClass: eV.dW }),
+        eJ = (0, s.jsx)(h.Y, {
+            targetElementRef: K,
             shouldShow: null != ed,
             animation: h.Y.Animation.NONE,
             align: "left",
             position: "top",
             positionKey: ed ?? "null",
             onRequestOpen: () => {
-                (eu("attachMenu"), eq && e$(w.i.TAKE_ACTION), null != eJ && eZ(w.i.TAKE_ACTION));
+                (eu("attachMenu"), e$ && eq(w.i.TAKE_ACTION), null != eZ && eX(w.i.TAKE_ACTION));
             },
             onRequestClose: () => {
                 (0, d.ue)() || eu(null);
@@ -734,27 +734,27 @@ let eV = a.memo(function (e) {
                         editorTextContent: r,
                         setValue: D,
                         openClips: eA,
-                        chatInputType: L,
+                        chatInputType: k,
                     });
                 throw Error("Invalid popout type provided");
             },
             children: (e) =>
                 (0, s.jsx)(el.A, {
-                    ref: V,
-                    className: o()(eK.g$, t),
-                    childClassName: eK.wh,
+                    ref: K,
+                    className: o()(eV.g$, t),
+                    childClassName: eV.wh,
                     isActive: !1,
                     "aria-label": G.intl.string(G.t.d56gCa),
                     onDoubleClick: ep ? () => F.current?.activateUploadDialogue() : void 0,
                     "aria-haspopup": "menu",
                     ...e,
-                    children: eX,
+                    children: eY,
                 }),
         });
     return (0, s.jsxs)(s.Fragment, {
         children: [
             (0, s.jsx)("div", {
-                className: eK.EJ,
+                className: eV.EJ,
                 children: (0, s.jsx)(m.A, {
                     ref: F,
                     onChange: function (e) {
@@ -771,9 +771,9 @@ let eV = a.memo(function (e) {
                     "aria-hidden": !0,
                 }),
             }),
-            (0, s.jsx)("div", { className: eK.Jd, children: eY }),
-            eq && (0, s.jsx)(z, { targetElementRef: V, onDismiss: e$ }),
-            null != eJ && (0, s.jsx)(H, { variant: eJ, targetElementRef: V, onDismiss: eZ }),
+            (0, s.jsx)("div", { className: eV.Jd, children: eJ }),
+            e$ && (0, s.jsx)(z, { targetElementRef: K, onDismiss: eq }),
+            null != eZ && (0, s.jsx)(H, { variant: eZ, targetElementRef: K, onDismiss: eX }),
         ],
     });
 });

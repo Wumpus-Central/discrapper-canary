@@ -1,33 +1,33 @@
-var n = t(477900);
-t(582128);
-var s = t(855986),
-    a = t(477782),
-    c = t(192308),
-    d = t(308528),
-    l = t(267102),
-    r = t(474397),
-    p = t(46653),
-    u = t(652215),
-    o = t(146587);
-t.d(
-    i,
+var a = i(477900);
+i(582128);
+var n = i(855986),
+    s = i(477782),
+    d = i(192308),
+    l = i(308528),
+    c = i(267102),
+    r = i(474397),
+    u = i(46653),
+    p = i(652215),
+    o = i(146587);
+i.d(
+    t,
     {},
     {
-        A: function (e, i, t) {
-            let h = (0, l.aL)();
-            return (0, s.bG)([p.default], () => p.default.getId() === e) || i === u.BRT.POPOUT
+        A: function (e, t, i) {
+            let h = (0, c.aL)();
+            return (0, n.bG)([u.default], () => u.default.getId() === e) || t === p.BRT.POPOUT
                 ? null
-                : (0, n.jsx)(a.Dr, {
+                : (0, a.jsx)(s.Dr, {
                       id: "message-user",
                       label: o.intl.string(o.t.OAJQlP),
                       action: () => {
-                          ((0, r.A)(i, !0),
-                              d.A.openPrivateChannel({ recipientIds: e }),
-                              h.dispatch(u.jej.POPOUT_CLOSE),
-                              (0, c.s7)());
+                          ((0, r.A)(t, !0),
+                              l.default.openPrivateChannel({ recipientIds: e }),
+                              h.dispatch(p.jej.POPOUT_CLOSE),
+                              (0, d.s7)());
                       },
-                      icon: t,
-                      leadingAccessory: null != t ? { type: "icon", icon: t } : void 0,
+                      icon: i,
+                      leadingAccessory: null != i ? { type: "icon", icon: i } : void 0,
                   });
         },
     },

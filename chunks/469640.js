@@ -1,0 +1,17 @@
+e.exports = {
+    oO: "popover_d8EjQE " + n(489387).popover,
+    vW: "inner_d8EjQE",
+    p_: "list_d8EjQE",
+    nM: "row_d8EjQE",
+    vk: "clickable_d8EjQE",
+    SB: "userIconContainer_d8EjQE",
+    my: "avatar_d8EjQE",
+    Kk: "icon_d8EjQE",
+    R4: "leading_d8EjQE",
+    VW: "nameContainer_d8EjQE",
+    UU: "name_d8EjQE",
+    J2: "subLabel_d8EjQE",
+    RI: "activityIcon_d8EjQE",
+    r$: "dots_d8EjQE",
+    h5: "status_d8EjQE",
+};

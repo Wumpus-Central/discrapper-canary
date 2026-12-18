@@ -276,7 +276,7 @@ new tI(
                                   playSoundIfDisabled: !1,
                                   volume: 0.4,
                                   onClick() {
-                                      d.A.openPrivateChannel({ recipientIds: e });
+                                      d.default.openPrivateChannel({ recipientIds: e });
                                   },
                                   isUserAvatar: !0,
                               },

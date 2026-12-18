@@ -1,0 +1,18 @@
+e.exports = {
+    h_: "description_LlTAVD",
+    pq: "info_LlTAVD",
+    dS: "tagline_LlTAVD",
+    Ym: "timestampContainer_LlTAVD",
+    UF: "partyStatusWrapper_LlTAVD",
+    qr: "footer_LlTAVD",
+    E6: "footerSupportedPlatformIconsContainer_LlTAVD",
+    F2: "footerSupportedPlatformIconContainer_LlTAVD",
+    kB: "footerSupportedPlatformText_LlTAVD",
+    Xy: "compactEmbed_LlTAVD",
+    xn: "compactHeader_LlTAVD",
+    fi: "compactContent_LlTAVD",
+    V$: "compactIcon_LlTAVD",
+    Cr: "compactInfo_LlTAVD",
+    Qi: "compactAppName_LlTAVD",
+    Jl: "compactExpired_LlTAVD",
+};

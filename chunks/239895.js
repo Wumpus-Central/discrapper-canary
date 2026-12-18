@@ -1,0 +1,15 @@
+e.exports = {
+    mG: "noDrag_YGli6m",
+    kL: "container_YGli6m",
+    Nr: "card_YGli6m",
+    qr: "footer_YGli6m",
+    DD: "title_YGli6m noDrag_YGli6m",
+    LY: "asset_YGli6m noDrag_YGli6m",
+    M1: "stats_YGli6m",
+    dJ: "stat_YGli6m",
+    iY: "statImage_YGli6m noDrag_YGli6m",
+    KA: "statText_YGli6m",
+    hC: "powerContainer_YGli6m",
+    JA: "powerText_YGli6m",
+    TO: "powerBar_YGli6m",
+};

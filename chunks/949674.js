@@ -11,18 +11,18 @@ var i = t(477900),
     b = t(46653),
     A = t(734057),
     k = t(994500),
-    p = t(309010),
-    f = t(146587);
+    f = t(309010),
+    p = t(146587);
 function h(n) {
     let { user: e, context: h } = n,
         m = (0, l.bG)([b.default], () => b.default.getId() === e.id),
         C = (0, l.bG)([k.A], () => k.A.isBlocked(e.id)),
-        v = (0, l.bG)([p.Ay, A.A], () => p.Ay.getVoiceChannelId() === A.A.getDMFromUserId(e.id)),
+        v = (0, l.bG)([f.Ay, A.A], () => f.Ay.getVoiceChannelId() === A.A.getDMFromUserId(e.id)),
         { runVoiceCallAction: y } = (function (n) {
             let { userId: e, onClose: l } = n,
                 a = (0, u.aL)(),
                 b = r.useCallback(() => {
-                    (s.A.openPrivateChannel({ recipientIds: e, joinCall: !0 }),
+                    (s.default.openPrivateChannel({ recipientIds: e, joinCall: !0 }),
                         l?.(),
                         a.dispatch(o.jej.POPOUT_CLOSE),
                         (0, d.s7)());
@@ -40,5 +40,5 @@ function h(n) {
         })({ userId: e.id });
     return m || h === o.BRT.POPOUT || v || e.bot || e.isProvisional
         ? null
-        : (0, i.jsx)(a.Dr, { id: "call", label: f.intl.string(f.t["ZeP+kK"]), action: y, disabled: C });
+        : (0, i.jsx)(a.Dr, { id: "call", label: p.intl.string(p.t["ZeP+kK"]), action: y, disabled: C });
 }

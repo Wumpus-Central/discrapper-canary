@@ -499,7 +499,7 @@ var i = {
     "./NitroWheelIcon.web.tsx": ["403581", []],
     "./OrbsIcon.web.tsx": ["318254", []],
     "./EmojiNeutralFaceIcon.web.tsx": ["989888", [662681]],
-    "./PaintbrushThickRetryIcon.web.tsx": ["604519", [636652]],
+    "./PaintbrushThickRetryIcon.web.tsx": ["604519", [414271]],
     "./MobilePhoneSettingsIcon.web.tsx": ["894093", [840190]],
     "./PinUprightSlashIcon.web.tsx": ["609731", [528384]],
     "./PlaneIcon.web.tsx": ["499014", [649995]],

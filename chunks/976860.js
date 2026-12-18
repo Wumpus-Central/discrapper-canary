@@ -101,6 +101,9 @@ n.d(
             p(e, "replace") ||
                 (_.log(`Replacing route with ${e}`), "string" == typeof e ? i.replace(e, t) : i.replace(e), (r = n));
         },
+        dk: function (e) {
+            s = e;
+        },
         m: function (e) {
             return (null == e && (e = i.location.pathname ?? ""), !e.startsWith(c.BVt.HANDOFF));
         },

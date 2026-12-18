@@ -1,0 +1,16 @@
+e.exports = {
+    Du: "stepBody_k5WUYl",
+    mT: "bodyColumnLeft_k5WUYl",
+    Tc: "bodyColumnRight_k5WUYl",
+    T3: "skuCardImage_k5WUYl",
+    iX: "customGiftMessageWrapper_k5WUYl",
+    pt: "customGiftMessage_k5WUYl",
+    _T: "giftEffectsContainer_k5WUYl",
+    AN: "giftPreviewContainer_k5WUYl",
+    jr: "giftPreviewTitle_k5WUYl",
+    Wx: "giftPreviewContent_k5WUYl",
+    Xb: "giftPreviewImageContainer_k5WUYl",
+    Iy: "giftPreviewCardContainer_k5WUYl",
+    vz: "giftPreviewTextContainer_k5WUYl",
+    $O: "viewItemButton_k5WUYl",
+};

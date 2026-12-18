@@ -34,7 +34,7 @@ function D(t) {
                 let n = C.A.getDefaultChannel(N.id);
                 try {
                     let t = G.intl.formatToPlainString(G.t.V4lepJ, { topic: U });
-                    (await _.A.createTextChannel(N.id, U, n?.parent_id, t), u());
+                    (await _.default.createTextChannel(N.id, U, n?.parent_id, t), u());
                 } catch (t) {
                     x(new g.Wl(t));
                 }

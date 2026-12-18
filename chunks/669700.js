@@ -38,6 +38,8 @@ let i = {
     onboarding_responses_saved: 2,
     guild_invite_accepted: 1,
     checkout_succeeded: 100,
+    voice_connected: 0.45,
+    stream_watch_started: 1,
 };
 var r = n(620632),
     a = n(73153),

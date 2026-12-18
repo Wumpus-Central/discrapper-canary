@@ -1,0 +1,17 @@
+o.exports = {
+    oO: "popover_KloQyj",
+    Zt: "highlight_KloQyj",
+    VN: "close_KloQyj",
+    bm: "illustration_KloQyj",
+    di: "illustrationAction_KloQyj",
+    XD: "legend_KloQyj",
+    o1: "actions_KloQyj",
+    wx: "header_KloQyj",
+    fI: "legendItem_KloQyj",
+    YO: "navigationActions_KloQyj",
+    AI: "chapter_KloQyj",
+    qB: "progress_KloQyj",
+    OW: "caret_KloQyj",
+    Qs: "content_KloQyj",
+    yY: "skipTour_KloQyj",
+};

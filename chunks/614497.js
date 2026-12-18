@@ -1,0 +1,27 @@
+var i = n(477900),
+    r = n(582128),
+    a = n(503698),
+    s = n.n(a),
+    l = n(611635),
+    o = n(128539);
+let d = r.memo(function (e) {
+    let { dotRadius: t, x: n, y: r, spacing: a = 2.5, themed: d = !1, className: u, ref: c } = e,
+        { focused: _ } = (0, l.x)();
+    return (0, i.jsx)("svg", {
+        ref: c,
+        x: n,
+        y: r,
+        width: 2 * t * 3 + (t / 2) * 2,
+        height: 2 * t,
+        className: s()(u, o.r$, d ? o.Sp : null, _ ? null : o.Ft),
+        "aria-hidden": !0,
+        children: (0, i.jsx)("foreignObject", {
+            width: "100%",
+            height: "100%",
+            children: [0, 1, 2].map((e) =>
+                (0, i.jsx)("div", { className: o.Om, style: { left: e * t * a, width: 2 * t, height: 2 * t } }, e),
+            ),
+        }),
+    });
+});
+n.d(t, {}, { o: d });

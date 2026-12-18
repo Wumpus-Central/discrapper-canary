@@ -4261,9 +4261,10 @@ function aN(e) {
                             n.e(491001),
                             n.e(489749),
                             n.e(603998),
-                            n.e(691671),
                             n.e(947502),
+                            n.e(691671),
                             n.e(343266),
+                            n.e(319390),
                             n.e(965789),
                             n.e(412255),
                             n.e(63340),
@@ -4273,6 +4274,8 @@ function aN(e) {
                             n.e(697367),
                             n.e(699011),
                             n.e(536478),
+                            n.e(231140),
+                            n.e(771150),
                             n.e(703869),
                             n.e(426760),
                             n.e(420105),
@@ -6367,7 +6370,7 @@ function dQ(e) {
             let e = "noop";
             (null != t.inviter &&
                 null != L.A.getDMFromUserId(t.inviter.id) &&
-                ((e = "transition"), dJ.A.openPrivateChannel({ recipientIds: [t.inviter.id] })),
+                ((e = "transition"), dJ.default.openPrivateChannel({ recipientIds: [t.inviter.id] })),
                 (0, dk.he)(
                     {
                         invite: t,

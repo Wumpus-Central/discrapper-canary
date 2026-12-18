@@ -15,25 +15,27 @@ n(370876);
 var g = n(217366),
     A = n(661191),
     p = n(652215),
-    f = n(146587);
-let C = [
+    C = n(146587);
+let f = [
         {
             key: "JOIN_SERVERS",
             renderIcon: (e) => (0, i.jsx)(s.CompassIcon, { size: "md", color: "currentColor", className: e }),
-            getName: () => f.intl.string(f.t.K50GHd),
+            getName: () => C.intl.string(C.t.K50GHd),
             handler: (e, t) => (0, u.uh)(e.id, t.id),
         },
         {
             key: "ADD_SERVERS",
             renderIcon: (e) => (0, i.jsx)(r.PlusSmallIcon, { size: "md", color: "currentColor", className: e }),
-            getName: () => f.intl.string(f.t.emRpdS),
+            getName: () => C.intl.string(C.t.emRpdS),
             handler: (e, t) =>
                 (0, a.mM)(async () => {
                     let { default: l } = await Promise.all([
                         n.e(122326),
                         n.e(533651),
+                        n.e(790853),
                         n.e(554970),
                         n.e(140606),
+                        n.e(841157),
                         n.e(419580),
                         n.e(197804),
                         n.e(756856),
@@ -52,7 +54,7 @@ let C = [
         {
             key: "INVITE_MEMBERS",
             renderIcon: (e) => (0, i.jsx)(o.GroupPlusIcon, { className: e }),
-            getName: () => f.intl.string(f.t.MJQOuJ),
+            getName: () => C.intl.string(C.t.MJQOuJ),
             handler: (e, t) =>
                 (0, a.mM)(async () => {
                     let { default: l } = await Promise.all([
@@ -89,7 +91,7 @@ let C = [
                 [n],
             );
         return (0, i.jsx)(i.Fragment, {
-            children: C.map((e) => {
+            children: f.map((e) => {
                 let { key: l, getName: a, handler: o, renderIcon: u } = e,
                     h = s && "JOIN_SERVERS" === l,
                     m = `${l}-${t.id}`;

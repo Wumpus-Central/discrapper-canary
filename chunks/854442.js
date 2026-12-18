@@ -6,7 +6,7 @@ var r = n(477900),
     o = n(492428);
 async function d() {
     let { CapCaptureCodeBlock: e } = await (0, s.sq)({
-        createPromise: () => Promise.all([n.e(252344), n.e(357462), n.e(472786), n.e(228402)]).then(n.bind(n, 449879)),
+        createPromise: () => Promise.all([n.e(357462), n.e(472786), n.e(386090), n.e(228402)]).then(n.bind(n, 449879)),
         webpackId: 449879,
         name: "CapCaptureMention",
     });

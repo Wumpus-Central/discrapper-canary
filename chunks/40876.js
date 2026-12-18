@@ -34,6 +34,7 @@ let a = {
         inlineRequire: () => n(556193).A,
         neverLoadBeforeConnectionOpen: !0,
     },
+    CapManager: { inlineRequire: () => n(914686).A, hasStoreChangeListeners: !0, loadAfterConnectionOpen: !0 },
     ChannelCallManager: { inlineRequire: () => n(413528).A, hasStoreChangeListeners: !0 },
     ChannelSafetyWarningsManager: {
         actions: ["CHANNEL_SELECT", "CHANNEL_UPDATES"],

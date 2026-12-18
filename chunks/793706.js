@@ -528,7 +528,7 @@ function to(e) {
         { error: r, loaded: c, message: o } = (0, eZ.I)(t);
     if (null == o && (c || r)) return null;
     function d() {
-        (s?.(), tr.A.closePrivateChannel(t.id));
+        (s?.(), tr.default.closePrivateChannel(t.id));
     }
     return (0, l.jsx)(I.$, {
         variant: "critical-primary",

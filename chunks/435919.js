@@ -1,0 +1,15 @@
+e.exports = {
+    H1: "splashContainer_QpDdCx",
+    ZC: "splashContainerHorizontal_QpDdCx",
+    ED: "priceOs_QpDdCx",
+    iD: "platform_QpDdCx",
+    LJ: "exclusiveRegular_QpDdCx",
+    V9: "exclusivePlaying_QpDdCx",
+    NB: "splashPlaceholder_QpDdCx",
+    ZI: "splashVideo_QpDdCx",
+    Ek: "tilePrice_QpDdCx",
+    ae: "tilePriceWithVisibleBuyButton_QpDdCx tilePrice_QpDdCx",
+    A$: "socialLayerStorefrontCardContainer_QpDdCx",
+    iZ: "socialLayerStorefrontCardBackgroundImage_QpDdCx",
+    O7: "socialLayerStorefrontCardImage_QpDdCx",
+};

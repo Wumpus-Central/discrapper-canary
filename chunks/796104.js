@@ -22,7 +22,7 @@ a.d(
             (n.h.dispatch({ type: "CHECKPOINT_TOGGLE_MUTE" }), (0, b.d3)(f.A.isMuted));
         },
         fr: async function (e, t) {
-            let a = await s.A.getOrEnsurePrivateChannel(t),
+            let a = await s.default.getOrEnsurePrivateChannel(t),
                 r = o.A.getChannel(a);
             if (null == r) throw Error("Failed to open private channel");
             let i = d.Ay.parse(r, e),

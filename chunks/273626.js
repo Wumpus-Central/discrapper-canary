@@ -520,7 +520,7 @@ let eA = {
                                 let o = t.bot?.id;
                                 if (null == o) return !1;
                                 try {
-                                    n = await ea.A.openPrivateChannel({ recipientIds: o });
+                                    n = await ea.default.openPrivateChannel({ recipientIds: o });
                                 } catch {
                                     return !1;
                                 }

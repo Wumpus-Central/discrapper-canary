@@ -1,51 +1,54 @@
-var i = n(477900);
+var r = n(477900);
 n(582128);
-var r = n(503698),
-    a = n.n(r),
-    s = n(646514),
-    l = n(406810),
-    o = n(789645),
-    d = n(933832),
-    u = n(22231),
-    c = n(812993),
-    _ = n(565787),
-    E = n(81466),
-    f = n(451394),
-    A = n(31300),
-    h = n(428689),
-    I = n(983851),
-    p = n(323384),
-    m = n(152367),
-    g = n(513461),
-    T = n(791606),
-    S = n(260727);
-function N(e) {
+var o = n(503698),
+    a = n.n(o),
+    i = n(646514);
+if (221552 == n.j) var l = n(406810);
+if (221552 == n.j) var s = n(789645);
+if (221552 == n.j) var _ = n(933832);
+if (221552 == n.j) var c = n(22231);
+var d = n(812993);
+if (221552 == n.j) var p = n(565787);
+if (221552 == n.j) var u = n(81466);
+if (221552 == n.j) var m = n(451394);
+if (221552 == n.j) var g = n(31300);
+if (221552 == n.j) var h = n(428689);
+if (221552 == n.j) var x = n(983851);
+if (221552 == n.j) var C = n(323384);
+if (221552 == n.j) var f = n(152367);
+var b = n(513461),
+    v = n(791606),
+    A = n(260727);
+function I() {
+    return (0, r.jsx)(d.fk, { icon: (0, p.k)(v.A), disableColor: !0, className: A.yk });
+}
+function y(e) {
     let t,
         {
             audio: n,
-            video: i,
-            screenshare: r,
+            video: r,
+            screenshare: o,
             isCurrentUserConnected: a,
-            liveStage: s,
+            liveStage: i,
             activeEvent: l,
-            activity: o,
+            activity: s,
         } = e;
-    if (l) t = E.CalendarIcon;
-    else if (s) t = f.StageIcon;
-    else if (r) t = A.ScreenIcon;
-    else if (i) t = h.VideoIcon;
-    else if (n) t = I.VoiceNormalIcon;
+    if (l) t = u.CalendarIcon;
+    else if (i) t = m.StageIcon;
+    else if (o) t = g.ScreenIcon;
+    else if (r) t = h.VideoIcon;
+    else if (n) t = x.VoiceNormalIcon;
     else {
-        if (!o) return null;
-        t = p.AppsIcon;
+        if (!s) return null;
+        t = C.AppsIcon;
     }
-    return C({ icon: t, isCurrentUserConnected: a });
+    return k({ icon: t, isCurrentUserConnected: a });
 }
-function C(e) {
-    let { icon: t, color: n, isCurrentUserConnected: r, className: s } = e;
-    return (0, i.jsx)(c.fk, {
+function k(e) {
+    let { icon: t, color: n, isCurrentUserConnected: o, className: i } = e;
+    return (0, r.jsx)(d.fk, {
         icon: t,
-        className: a()(S.bG, s, { [S.gB]: r }),
+        className: a()(A.bG, i, { [A.gB]: o }),
         ...(null == n ? { disableColor: !0 } : { color: n }),
     });
 }
@@ -55,33 +58,28 @@ n.d(
     {
         eW: function (e) {
             let { guildJoinRequestStatus: t } = e,
-                [n, i] = (function (e) {
+                [n, r] = (function (e) {
                     switch (e) {
-                        case g.B5.SUBMITTED:
+                        case b.B5.SUBMITTED:
                             return [void 0, l.ClockIcon];
-                        case g.B5.REJECTED:
-                            return [s.A.unsafe_rawColors.RED_400.css, o.XSmallIcon];
-                        case g.B5.APPROVED:
-                            return [s.A.unsafe_rawColors.GREEN_360.css, d.CheckmarkLargeIcon];
+                        case b.B5.REJECTED:
+                            return [i.A.unsafe_rawColors.RED_400.css, s.XSmallIcon];
+                        case b.B5.APPROVED:
+                            return [i.A.unsafe_rawColors.GREEN_360.css, _.CheckmarkLargeIcon];
                         default:
-                            return [void 0, u.PencilIcon];
+                            return [void 0, c.PencilIcon];
                     }
                 })(t);
-            return C({ icon: i, color: n });
+            return k({ icon: r, color: n });
         },
+        em: I,
         hP: function (e) {
             let { unavailable: t, conjureWorking: n, mediaState: r } = e;
-            return t
-                ? (0, i.jsx)(c.fk, { icon: (0, _.k)(T.A), disableColor: !0, className: S.yk })
-                : n
-                  ? C({ icon: m.MagicWandIcon, className: S.lE })
-                  : null != r
-                    ? N(r)
-                    : void 0;
+            return t ? I() : n ? k({ icon: f.MagicWandIcon, className: A.lE }) : null != r ? y(r) : void 0;
         },
-        oi: N,
-        wN: function (e, t, n, r) {
-            return (0, i.jsx)(c.hV, { count: e, color: t, "aria-hidden": n, style: r });
+        oi: y,
+        wN: function (e, t, n, o) {
+            return (0, r.jsx)(d.hV, { count: e, color: t, "aria-hidden": n, style: o });
         },
     },
 );

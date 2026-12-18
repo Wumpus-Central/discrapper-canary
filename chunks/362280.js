@@ -110,7 +110,7 @@ async function x(e, t, n) {
             return (
                 (null != s ||
                     (await y.A.loadThread(n),
-                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await u.A.openChannel(n)),
+                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await u.default.openChannel(n)),
                     null != s)) &&
                 (0, v.A)(s)
             );

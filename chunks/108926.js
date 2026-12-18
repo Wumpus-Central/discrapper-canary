@@ -2,27 +2,27 @@
 var t = l(477900),
     i = l(582128),
     a = l(855986),
-    s = l(789645),
-    r = l(442433),
+    r = l(789645),
+    s = l(442433),
     c = l(738876),
     o = l(323073),
     u = l(149468),
     d = l(889812),
     h = l(973854),
     g = l(265872),
-    m = l(165862),
-    A = l(477782),
+    A = l(165862),
+    m = l(477782),
     p = l(365199),
-    j = l(58736),
-    f = l(287074),
-    x = l(976860),
+    x = l(58736),
+    j = l(287074),
+    f = l(976860),
     N = l(494208),
-    b = l(964167),
-    C = l(146587);
+    C = l(964167),
+    b = l(146587);
 function I() {
     let [e, n] = i.useState(!1),
         l = i.useRef(null),
-        a = C.intl.string(C.t["UKOtz+"]);
+        a = b.intl.string(b.t["UKOtz+"]);
     return (0, t.jsx)(g.Y, {
         targetElementRef: l,
         shouldShow: e,
@@ -33,31 +33,31 @@ function I() {
         onRequestClose: () => n(!1),
         renderPopout: (e) => {
             let { closePopout: n } = e;
-            return (0, t.jsx)(m.W, {
+            return (0, t.jsx)(A.W, {
                 "data-menu-migrated": !0,
                 navId: "app-channel-chat-panel-overflow",
                 onClose: n,
                 onSelect: n,
-                "aria-label": C.intl.string(C.t.Xm41aV),
-                children: (0, t.jsx)(A.rX, {
-                    children: (0, t.jsx)(A.Dr, {
+                "aria-label": b.intl.string(b.t.Xm41aV),
+                children: (0, t.jsx)(m.rX, {
+                    children: (0, t.jsx)(m.Dr, {
                         id: "app-channel-open-in-full-view",
-                        label: C.intl.string(C.t.IxVmZi),
-                        action: () => (0, x.pX)((0, b.gu)((0, x.JK)().location.pathname)),
+                        label: b.intl.string(b.t.IxVmZi),
+                        action: () => (0, f.pX)((0, C.gu)((0, f.JK)().location.pathname)),
                     }),
                 }),
             });
         },
         children: (e, i) => {
-            let { isShown: s } = i;
-            return (0, t.jsx)(j.Ay.Icon, {
+            let { isShown: r } = i;
+            return (0, t.jsx)(x.Ay.Icon, {
                 ...e,
                 ref: l,
                 onClick: () => n((e) => !e),
-                tooltip: s ? null : a,
+                tooltip: r ? null : a,
                 icon: p.MoreHorizontalIcon,
                 "aria-label": a,
-                selected: s,
+                selected: r,
             });
         },
     });
@@ -65,38 +65,38 @@ function I() {
 function E(e) {
     let { channel: n } = e;
     return (0, t.jsxs)(t.Fragment, {
-        children: [(0, t.jsx)(N.A, { channel: n }), (0, t.jsx)(f.A, { channel: n }), (0, t.jsx)(I, {})],
+        children: [(0, t.jsx)(N.A, { channel: n }), (0, t.jsx)(j.A, { channel: n }), (0, t.jsx)(I, {})],
     });
 }
-var _ = l(355622),
-    y = l(225142),
-    T = l(701785),
-    S = l(885071),
-    v = l(187360),
+var y = l(355622),
+    T = l(225142),
+    _ = l(701785),
+    v = l(885071),
+    S = l(187360),
     k = l(353428),
     R = l(857071),
     G = l(138298),
     L = l(288254),
-    P = l(873614),
-    O = l(522556),
-    w = l(734057),
-    D = l(31717),
-    B = l(71393),
-    H = l(596344),
-    F = l(203982),
-    U = l(47167),
-    V = l(5206),
-    Y = l(652215),
-    M = l(172039);
+    w = l(873614),
+    D = l(522556),
+    B = l(734057),
+    F = l(31717),
+    O = l(71393),
+    P = l(596344),
+    H = l(203982),
+    V = l(47167),
+    U = l(5206),
+    X = l(652215),
+    Y = l(172039);
 function q(e) {
-    let { channelId: n, baseChannelId: g, channelViewSource: m = "Split View", isResourceChannelView: A } = e,
-        p = (0, a.bG)([w.A], () => w.A.getChannel(n)),
-        f = (0, a.bG)([B.A], () => B.A.getGuild(p?.getGuildId())),
-        N = (0, U.Ay)(p),
-        b = (0, a.bG)([R.A], () => f?.id != null && R.A.isLurking(f.id), [f]),
-        I = (0, S.A)(n),
-        q = (0, a.bG)([T.h], () => T.h.getResourceForChannel(f?.id, n)?.title),
-        X = (0, o.vL)(p),
+    let { channelId: n, baseChannelId: g, channelViewSource: A = "Split View", isResourceChannelView: m } = e,
+        p = (0, a.bG)([B.A], () => B.A.getChannel(n)),
+        j = (0, a.bG)([O.A], () => O.A.getGuild(p?.getGuildId())),
+        N = (0, V.Ay)(p),
+        C = (0, a.bG)([R.A], () => j?.id != null && R.A.isLurking(j.id), [j]),
+        I = (0, v.A)(n),
+        q = (0, a.bG)([_.h], () => _.h.getResourceForChannel(j?.id, n)?.title),
+        M = (0, o.vL)(p),
         z = (0, L.Uf)(p),
         K = i.useRef(!1);
     if (
@@ -104,57 +104,57 @@ function q(e) {
             null == p ||
                 K.current ||
                 ((K.current = !0),
-                (0, u.zV)(Y.HAw.CHANNEL_OPENED, { ...(0, d.q)(p.id), channel_view: m }),
+                (0, u.zV)(X.HAw.CHANNEL_OPENED, { ...(0, d.q)(p.id), channel_view: A }),
                 (0, h.A)({ channelId: p.id }));
-        }, [p, m]),
-        null == p || (null == f && !p.isPrivate()))
+        }, [p, A]),
+        null == p || (null == j && !p.isPrivate()))
     )
         return null;
     let W = n === g,
         $ = [];
-    b || W || $.push((0, t.jsx)(v.A, { channel: p }, "notifications"));
-    let J = W && p.type === Y.rbe.GUILD_APP;
-    return (J && $.push((0, t.jsx)(E, { channel: p }, "app-channel")),
+    C || W || $.push((0, t.jsx)(S.A, { channel: p }, "notifications"));
+    let Z = W && p.type === X.rbe.GUILD_APP;
+    return (Z && $.push((0, t.jsx)(E, { channel: p }, "app-channel")),
     $.push(
         (0, t.jsx)(
-            j.Ay.Icon,
+            x.Ay.Icon,
             {
-                icon: s.XSmallIcon,
-                tooltip: C.intl.string(C.t.cpT0Cq),
+                icon: r.XSmallIcon,
+                tooltip: b.intl.string(b.t.cpT0Cq),
                 onClick: () => {
-                    (G.A.closeChannelSidebar(g), J && F._.dispatch(Y.jej.FOCUS_CHAT_BUTTON));
+                    (G.A.closeChannelSidebar(g), Z && H._.dispatch(X.jej.FOCUS_CHAT_BUTTON));
                 },
             },
             "close",
         ),
     ),
-    X)
-        ? (0, t.jsx)(O.A, { guild: f, channelId: p.id })
+    M)
+        ? (0, t.jsx)(D.A, { guild: j, channelId: p.id })
         : null != z
-          ? (0, t.jsx)(P.A, { guild: f, channelId: z })
+          ? (0, t.jsx)(w.A, { guild: j, channelId: z })
           : (0, t.jsxs)(t.Fragment, {
                 children: [
-                    (0, t.jsx)(c.A, { channel: p, draftType: D.C.ChannelMessage }),
-                    (0, t.jsx)(j.Ay, {
+                    (0, t.jsx)(c.A, { channel: p, draftType: F.C.ChannelMessage }),
+                    (0, t.jsx)(x.Ay, {
                         toolbar: $,
-                        "aria-label": C.intl.string(C.t.BIYAqa),
+                        "aria-label": b.intl.string(b.t.BIYAqa),
                         children: (0, k.zF)({
                             channel: p,
                             channelName: I ? q : N,
-                            guild: f,
+                            guild: j,
                             inSidebar: !0,
                             handleContextMenu: function (e) {
                                 null != p &&
-                                    null != f &&
-                                    (0, r.L3)(e, async () => {
+                                    null != j &&
+                                    (0, s.L3)(e, async () => {
                                         let { default: e } = await Promise.all([
                                             l.e(926132),
                                             l.e(489749),
                                             l.e(947502),
                                             l.e(343266),
-                                            l.e(309004),
                                             l.e(412255),
                                             l.e(63340),
+                                            l.e(309004),
                                             l.e(430997),
                                             l.e(379995),
                                             l.e(544058),
@@ -164,25 +164,25 @@ function q(e) {
                                             l.e(29542),
                                             l.e(135610),
                                         ]).then(l.bind(l, 834881));
-                                        return (n) => (0, t.jsx)(e, { ...n, channel: p, guild: f });
+                                        return (n) => (0, t.jsx)(e, { ...n, channel: p, guild: j });
                                     });
                             },
                             handleClick: W
                                 ? void 0
                                 : function () {
                                       if (null == p) return;
-                                      let e = H.A.getMessages(p.id);
-                                      if (A) {
-                                          ((0, x.pX)(Y.BVt.CHANNEL(p.guild_id, p.id)), (0, y.bN)(p.guild_id, null));
+                                      let e = P.A.getMessages(p.id);
+                                      if (m) {
+                                          ((0, f.pX)(X.BVt.CHANNEL(p.guild_id, p.id)), (0, T.bN)(p.guild_id, null));
                                           return;
                                       }
-                                      (0, x.uh)(p.guild_id, p.id, e.jumpTargetId);
+                                      (0, f.uh)(p.guild_id, p.id, e.jumpTargetId);
                                   },
                         }),
                     }),
                     (0, t.jsx)("div", {
-                        className: M.T,
-                        children: (0, t.jsx)(V.A, { channel: p, guild: f, chatInputType: _.oU.SIDEBAR }, n),
+                        className: Y.T,
+                        children: (0, t.jsx)(U.A, { channel: p, guild: j, chatInputType: y.oU.SIDEBAR }, n),
                     }),
                 ],
             });

@@ -653,7 +653,7 @@ let G = {
                 let i = w(e, "user"),
                     a = w(e, "message") ?? "";
                 (async function () {
-                    let e = await d.A.openPrivateChannel({ recipientIds: i }),
+                    let e = await d.default.openPrivateChannel({ recipientIds: i }),
                         t = S.A.getChannel(e);
                     (r()(null != t, "Newly created PrivateChannel is null"),
                         c.A.sendMessage(t.id, h.Ay.parse(t, a), !0, { location: P.Hx.PRIVATE_MESSAGE_COMMAND }));

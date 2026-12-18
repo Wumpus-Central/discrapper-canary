@@ -36,7 +36,7 @@ function f(e) {
     let { user: t } = e;
     (i.O.announce(c.intl.formatToPlainString(c.t["/+7xky"], { username: t.username })),
         _(t, c.intl.string(c.t.MYr3Ka), () => {
-            a.A.openPrivateChannel({ recipientIds: t.id });
+            a.default.openPrivateChannel({ recipientIds: t.id });
         }));
 }
 class A extends r.A {

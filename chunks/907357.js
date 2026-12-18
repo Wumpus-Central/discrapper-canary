@@ -8,8 +8,8 @@ var n = i(477900),
     u = i(974690),
     c = i(855986),
     d = i(534890),
-    A = i(820081),
-    f = i(241541),
+    f = i(820081),
+    A = i(241541),
     p = i(559647),
     y = i(866665),
     m = i(408278),
@@ -101,7 +101,7 @@ function to(t) {
         h = null != C,
         T = h ? tr.intl.string(tr.t["3fRySx"]) : tr.intl.string(tr.t.XHxDIV);
     return (
-        (e = "sent" === g ? (E ? d.ChatIcon : A.CheckmarkSmallBoldIcon) : h ? f.GroupPlusIcon : p.SendMessageIcon),
+        (e = "sent" === g ? (E ? d.ChatIcon : f.CheckmarkSmallBoldIcon) : h ? A.GroupPlusIcon : p.SendMessageIcon),
         (0, n.jsx)(y.m, {
             text: T,
             "aria-label": T,
@@ -112,7 +112,7 @@ function to(t) {
                 onClick: E
                     ? async function () {
                           if (null == u) return;
-                          let t = await N.A.getOrEnsurePrivateChannel(u.id),
+                          let t = await N.default.getOrEnsurePrivateChannel(u.id),
                               e = z.A.getChannel(t) ?? null;
                           (r()(null != e, "Send channel must be defined"),
                               (0, H.pX)(tl.BVt.CHANNEL(e.guild_id, e.id)),
@@ -131,7 +131,7 @@ function to(t) {
                                           location: tl.ThZ.UNLOCKED_OVERLAY,
                                       });
                                   else {
-                                      let t = await N.A.getOrEnsurePrivateChannel(u.id),
+                                      let t = await N.default.getOrEnsurePrivateChannel(u.id),
                                           e = z.A.getChannel(t) ?? null;
                                       (r()(null != e, "Send channel must be defined"),
                                           (0, H.pX)(tl.BVt.CHANNEL(e.guild_id, e.id)),
@@ -184,13 +184,13 @@ function tu(t) {
         o = (0, c.bG)([W.A], () => (null != r ? W.A.getApplicationActivity(r.id, s) : null), [s, r]),
         [u, d] = l.useState("unsent");
     if (!(null != o && (0, T.A)(o, tl.jUm.JOIN)) || (!(0, T.A)(o, tl.jUm.EMBEDDED) && !(0, v.Ay)(o))) return null;
-    let f = tr.intl.string(tr.t.OKsSCR);
+    let A = tr.intl.string(tr.t.OKsSCR);
     return (0, n.jsx)(y.m, {
-        text: f,
-        "aria-label": f,
+        text: A,
+        "aria-label": A,
         children: (0, n.jsx)(m.K, {
-            icon: "sent" === u ? A.CheckmarkSmallBoldIcon : g.HandRequestSpeakIcon,
-            "aria-label": f,
+            icon: "sent" === u ? f.CheckmarkSmallBoldIcon : g.HandRequestSpeakIcon,
+            "aria-label": A,
             loading: "sending" === u,
             onClick: async function (t) {
                 if (null != o && null != r && "unsent" === u) {
@@ -282,7 +282,7 @@ function tc(t) {
 function td(t) {
     return new Set(t.map((t) => t.author_id));
 }
-function tA(t) {
+function tf(t) {
     let { entries: e, currentUserActivity: i, className: a, hideHeader: r = !1, variant: s = "default" } = t,
         o = (0, te.Dk)(() => td(e), [e]),
         c = (0, te.Dk)(
@@ -333,7 +333,7 @@ function tA(t) {
               ],
           });
 }
-function tf(t) {
+function tA(t) {
     let { gamingId: e, maxUserShowCount: i, userAffinityThresholdV2: n = 0.0029 } = t,
         a = w(e);
     (0, h.Ay)(() => {
@@ -417,8 +417,8 @@ function tf(t) {
     );
 }
 function tp(t) {
-    let e = tf(t);
-    return (0, n.jsx)(tA, { ...e, className: t.className, variant: t.variant });
+    let e = tA(t);
+    return (0, n.jsx)(tf, { ...e, className: t.className, variant: t.variant });
 }
 function ty(t) {
     let { activity: e, currentUser: i, showInviteButton: l = !0 } = t,
@@ -463,14 +463,14 @@ function tm(t) {
         o = null != a ? a : l,
         u = (0, tn.xl)(o);
     (0, h.Ay)(() => (Y.O(), () => Y.v()));
-    let d = tf({ gamingId: o, userAffinityThresholdV2: 0.00145, maxUserShowCount: 12 });
+    let d = tA({ gamingId: o, userAffinityThresholdV2: 0.00145, maxUserShowCount: 12 });
     return e || (0 === r.length && null == u)
         ? null
         : (0, n.jsxs)("div", {
               className: ts.kL,
               children: [
                   (0, n.jsx)(ty, { activity: u, currentUser: s }),
-                  (0, n.jsx)(tA, { ...d, className: ts.l_, hideHeader: !0 }),
+                  (0, n.jsx)(tf, { ...d, className: ts.l_, hideHeader: !0 }),
               ],
           });
 }

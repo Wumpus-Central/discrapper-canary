@@ -1,0 +1,42 @@
+let s = {
+    subconversations: {},
+    collapsedSubconversations: {},
+    explicitThreadProjects: {},
+    manualStatuses: {},
+    statusObservations: {},
+    threadSummaries: {},
+    config: null,
+    channels: [],
+    pinned: !1,
+    listDensity: "compact",
+    listDensityVersion: 1,
+    historySettings: { maxEvents: 100, days: 30 },
+    defaultSendMode: "first",
+    channelSendModes: {},
+    channelSendModesVersion: 1,
+    openCapThreadsInCapArea: !0,
+    projects: [],
+    threadProjects: {},
+    threadOrder: [],
+    threadOrderKeys: {},
+    collapsedProjects: {},
+    collapsedHistorySections: {},
+    lastUsedChannelId: null,
+    historyFilters: r(725501).aR,
+    boardProjectIds: [],
+    rememberedThreads: {},
+    threadPullRequests: {},
+    threadDetails: {},
+    updatedAt: 0,
+};
+r.d(
+    t,
+    {},
+    {
+        Jo: s,
+        on: function (e) {
+            return String(e).padStart(12, "0");
+        },
+        yM: { context: "", channelId: null },
+    },
+);

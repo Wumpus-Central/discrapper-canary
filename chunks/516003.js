@@ -1,0 +1,15 @@
+e.exports = {
+    bR: "churnFooterContainer_L38cWJ",
+    v0: "churnFooterGlow_L38cWJ",
+    X2: "churnFooterTopBorder_L38cWJ",
+    Dg: "churnFooterContent_L38cWJ",
+    xt: "churnFooterContentBody_L38cWJ",
+    lR: "churnFooterIcon_L38cWJ",
+    t2: "churnFooterContentBodyInner_L38cWJ",
+    PU: "churnFooterCopy_L38cWJ",
+    $t: "churnFooterCTAs_L38cWJ",
+    Oy: "churnFooterClaimCTA_L38cWJ",
+    iO: "churnFooterClaimCTAInner_L38cWJ",
+    Fl: "churnFooterClaimIcon_L38cWJ",
+    H0: "churnFooterClaimCopy_L38cWJ",
+};
