@@ -738,7 +738,7 @@ function ea(e) {
     if ((0, o.rm)() || i?.appChannelClosed === !0 || (0, d.z)(n.frameId)) return;
     let { frameId: r, applicationId: a, surface: s } = n,
         l = H(p.cu.NAVIGATION, r, a, s);
-    (0, w._)(a, l, { autoTrackExposure: !1 });
+    ((0, w.HX)(l, a, s), (0, w._)(a, l, { autoTrackExposure: !1 }));
 }
 class es extends s.A {
     actions = {

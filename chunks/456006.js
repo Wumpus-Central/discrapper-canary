@@ -83,7 +83,7 @@ async function T(e) {
                             : await (0, a.Gt)(t, r, n.type, N);
                 return (s.prefetched && e.setStatus(h.xo.PREFETCHED), s.ticket);
             }),
-            s = (0, I.U)(L, t),
+            s = (0, I.UR)(L, t),
             [d] = await Promise.all([e, s]);
         return (
             r.h.dispatch({

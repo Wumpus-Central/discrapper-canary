@@ -1,25 +1,16 @@
-var i = n(51906),
-    r = n(730602),
-    a = n(197184),
-    s = n(91242),
-    l = n(731640),
-    o = n(182025),
-    d = n(143454),
-    c = n(700224),
-    u = n(165610);
+var i = n(91242),
+    r = n(731640),
+    a = n(143454),
+    s = n(700224),
+    l = n(165610);
 n.d(
     t,
     {},
     {
         a: function (e, t, n) {
-            let _ = (0, u.VA)(t, n),
-                E = null != s.A.getFrame(_) ? c.m : (0, l.U)(e, _, t, n),
-                f = E.span(o.aY.PROXY_TICKET, async (e) => {
-                    let i = (0, a.A)(n),
-                        { alreadyPrefetched: s } = await (0, r.M)(t, i, n.type);
-                    s && e.setStatus(o.xo.PREFETCHED);
-                });
-            ((0, i.yO)(f), (0, d._)(t, E, { autoTrackExposure: !0 }));
+            let o = (0, l.VA)(t, n),
+                d = null != i.A.getFrame(o) ? s.m : (0, r.U)(e, o, t, n);
+            ((0, a.HX)(d, t, n), (0, a._)(t, d, { autoTrackExposure: !0 }));
         },
     },
 );

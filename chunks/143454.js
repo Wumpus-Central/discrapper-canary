@@ -1,31 +1,42 @@
-var i = n(627363),
-    r = n(587895),
-    a = n(982844),
-    s = n(182025);
-let l = {
-    [a.jv.SKIPPED]: s.xo.SKIPPED,
-    [a.jv.CACHED]: s.xo.CACHED,
-    [a.jv.IN_FLIGHT]: s.xo.IN_FLIGHT,
-    [a.jv.FETCHED]: s.xo.OK,
-    [a.jv.HOVER_PREFETCHED]: s.xo.HOVER_PREFETCHED,
-    [a.jv.HOVER_IN_FLIGHT]: s.xo.HOVER_IN_FLIGHT,
+var i = n(51906),
+    r = n(730602),
+    a = n(627363),
+    s = n(587895),
+    l = n(982844),
+    o = n(197184),
+    d = n(182025);
+let c = {
+    [l.jv.SKIPPED]: d.xo.SKIPPED,
+    [l.jv.CACHED]: d.xo.CACHED,
+    [l.jv.IN_FLIGHT]: d.xo.IN_FLIGHT,
+    [l.jv.FETCHED]: d.xo.OK,
+    [l.jv.HOVER_PREFETCHED]: d.xo.HOVER_PREFETCHED,
+    [l.jv.HOVER_IN_FLIGHT]: d.xo.HOVER_IN_FLIGHT,
 };
-function o(e, t, n) {
-    return e.span(s.aY.CSP, async (e) => {
-        let i = await (0, a.Ay)(t, n);
-        e.setStatus(l[i]);
+function u(e, t, n) {
+    return e.span(d.aY.CSP, async (e) => {
+        let i = await (0, l.Ay)(t, n);
+        e.setStatus(c[i]);
     });
 }
 n.d(
     t,
     {},
     {
-        U: o,
+        HX: function (e, t, n) {
+            let a = e.span(d.aY.PROXY_TICKET, async (e) => {
+                let i = (0, o.A)(n),
+                    { alreadyPrefetched: a } = await (0, r.M)(t, i, n.type);
+                a && e.setStatus(d.xo.PREFETCHED);
+            });
+            (0, i.yO)(a);
+        },
+        UR: u,
         _: function (e, t, n) {
             Promise.allSettled([
-                o(t, e, n),
-                t.span(s.aY.APPLICATION, async (t) => {
-                    (r.A.isHydrated(e) && t.setStatus(s.xo.CACHED), await i.YY.fetchMany([e]));
+                u(t, e, n),
+                t.span(d.aY.APPLICATION, async (t) => {
+                    (s.A.isHydrated(e) && t.setStatus(d.xo.CACHED), await a.YY.fetchMany([e]));
                 }),
             ]);
         },
