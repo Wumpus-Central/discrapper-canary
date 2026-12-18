@@ -8,8 +8,8 @@ var i = n(855986),
     d = n(576705),
     c = n(290863),
     h = n(217366),
-    f = n(994500),
-    g = n(287809),
+    g = n(994500),
+    f = n(287809),
     A = n(914853),
     I = n(956753),
     m = n(652215);
@@ -23,8 +23,8 @@ let E = Number.MAX_SAFE_INTEGER,
         },
     ),
     S = new Set(Object.values(A.x)),
-    _ = new Map(),
-    C = !1;
+    C = new Map(),
+    _ = !1;
 function N(e, t, n) {
     return e < t ? t : e > n ? n : e;
 }
@@ -41,8 +41,8 @@ function M(e, t) {
     return `${e}:${t}`;
 }
 function D(e) {
-    let t = _.get(e);
-    return (null == t && ((t = new Map()), _.set(e, t)), t);
+    let t = C.get(e);
+    return (null == t && ((t = new Map()), C.set(e, t)), t);
 }
 function R(e) {
     return Array.from(D(e).values());
@@ -104,14 +104,14 @@ function U(e) {
         d
     );
 }
-function P(e) {
+function w(e) {
     let { tab: t, targetId: n, addedTimestampMs: i, guildAffinityNormalizationMax: l, pruneInvalid: r } = e;
     if (t === A.x.FRIENDS) {
-        if (null == g.default.getUser(n)) return { kind: "NOT_READY_YET" };
-        if (!f.A.isFriend(n)) return r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" };
+        if (null == f.default.getUser(n)) return { kind: "NOT_READY_YET" };
+        if (!g.A.isFriend(n)) return r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" };
         let e = (function (e, t, n) {
             var i;
-            if (e !== A.x.FRIENDS || null == g.default.getUser(t) || !f.A.isFriend(t)) return null;
+            if (e !== A.x.FRIENDS || null == f.default.getUser(t) || !g.A.isFriend(t)) return null;
             let l = (i = c.A.getStatus(t)) === m.clD.ONLINE || i === m.clD.IDLE || i === m.clD.DND,
                 r = s.A.getUserAffinity(t)?.communicationProbability ?? 0,
                 a = o.A.getDMFromUserId(t),
@@ -152,7 +152,7 @@ function P(e) {
     })(t, n, i, l);
     return null == d ? (r ? { kind: "INVALID" } : { kind: "NOT_READY_YET" }) : { kind: "BUILT", row: d };
 }
-function w(e, t) {
+function P(e, t) {
     return (
         e.rowId !== t.rowId ||
         e.tab !== t.tab ||
@@ -174,7 +174,7 @@ function b(e) {
         let r = D(e);
         for (let [s, a] of r.entries()) {
             let o = M(e, s),
-                u = P({
+                u = w({
                     tab: e,
                     targetId: s,
                     addedTimestampMs: a.addedTimestampMs,
@@ -185,7 +185,7 @@ function b(e) {
                 case "BUILT": {
                     let e = u.row,
                         t = p.get(e.rowId);
-                    (null == t || w(t, e)) && (l = p.set(e.rowId, e) || l);
+                    (null == t || P(t, e)) && (l = p.set(e.rowId, e) || l);
                     break;
                 }
                 case "NOT_READY_YET":
@@ -213,7 +213,7 @@ function F(e) {
         s = r.get(n),
         a = M(t, n);
     if (null == s) return p.delete(a);
-    let o = P({
+    let o = w({
         tab: t,
         targetId: n,
         addedTimestampMs: s.addedTimestampMs,
@@ -224,7 +224,7 @@ function F(e) {
         case "BUILT": {
             let e = o.row,
                 t = p.get(e.rowId);
-            return !!(null == t || w(t, e)) && p.set(e.rowId, e);
+            return !!(null == t || P(t, e)) && p.set(e.rowId, e);
         }
         case "NOT_READY_YET":
             return p.delete(a);
@@ -258,7 +258,7 @@ function k(e, t) {
     return r;
 }
 function V(e) {
-    let t = C,
+    let t = _,
         n = O(),
         i = !1;
     return (
@@ -268,15 +268,15 @@ function V(e) {
     );
 }
 function H() {
-    return ((C = !0), b({ pruneInvalid: !0 }));
+    return ((_ = !0), b({ pruneInvalid: !0 }));
 }
 class B extends i.Ay.PersistedStore {
     static displayName = "OverlayFriendsWidgetFavoritesStore";
     static persistKey = "OverlayFriendsWidgetFavoritesStore";
     initialize(e) {
-        (this.waitFor(o.A, u.A, d.A, c.A, h.Ay, f.A, s.A, g.default),
+        (this.waitFor(o.A, u.A, d.A, c.A, h.Ay, g.A, s.A, f.default),
             (function (e) {
-                ((_ = new Map()), p.clear());
+                ((C = new Map()), p.clear());
                 for (let t of S)
                     (function (e, t) {
                         let n = (function (e, t) {
@@ -338,18 +338,18 @@ let Y = new B(
                       i = D(e.tab);
                   i.set(e.targetId, { targetId: e.targetId, addedTimestampMs: n });
                   let l = O(),
-                      r = P({
+                      r = w({
                           tab: e.tab,
                           targetId: e.targetId,
                           addedTimestampMs: n,
                           guildAffinityNormalizationMax: l,
-                          pruneInvalid: C,
+                          pruneInvalid: _,
                       });
                   switch (r.kind) {
                       case "BUILT": {
                           let e = r.row,
                               t = p.get(e.rowId);
-                          (null == t || w(t, e)) && p.set(e.rowId, e);
+                          (null == t || P(t, e)) && p.set(e.rowId, e);
                           break;
                       }
                       case "NOT_READY_YET":
@@ -378,7 +378,7 @@ let Y = new B(
                       null != e &&
                           t.has(e) &&
                           (i =
-                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: C, guildAffinityNormalizationMax: n }) ||
+                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: _, guildAffinityNormalizationMax: n }) ||
                               i);
                   }
                   return i;
@@ -393,23 +393,23 @@ let Y = new B(
                       null != e &&
                           t.has(e) &&
                           (i =
-                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: C, guildAffinityNormalizationMax: n }) ||
+                              F({ tab: A.x.FRIENDS, targetId: e, pruneInvalid: _, guildAffinityNormalizationMax: n }) ||
                               i);
                   }
                   return i;
               }),
               LOAD_USER_AFFINITIES_V2_SUCCESS: W(function () {
-                  return j(A.x.FRIENDS, { pruneInvalid: C });
+                  return j(A.x.FRIENDS, { pruneInvalid: _ });
               }),
               LOAD_GUILD_AFFINITIES_SUCCESS: W(function () {
-                  let e = C;
+                  let e = _;
                   return j(A.x.MESSAGES, { pruneInvalid: e }) || j(A.x.VOICE, { pruneInvalid: e });
               }),
               MESSAGE_CREATE: W((e) => V(e.channelId)),
               MESSAGE_ACK: W((e) => V(e.channelId)),
               CHANNEL_ACK: W((e) => V(e.channelId)),
               CHANNEL_UPDATES: W(function (e) {
-                  let t = C,
+                  let t = _,
                       n = O(),
                       i = !1,
                       l = D(A.x.MESSAGES),
@@ -442,22 +442,22 @@ let Y = new B(
                   if (null == t) return !1;
                   let n = !1;
                   return (
-                      (n = G(A.x.MESSAGES, t) || n), (n = G(A.x.VOICE, t) || n), (n = k(t, { pruneInvalid: C }) || n)
+                      (n = G(A.x.MESSAGES, t) || n), (n = G(A.x.VOICE, t) || n), (n = k(t, { pruneInvalid: _ }) || n)
                   );
               }),
               RELATIONSHIP_ADD: W(function (e) {
                   let t = e.relationship?.id;
                   if (null == t || !D(A.x.FRIENDS).has(t)) return !1;
                   let n = O();
-                  return F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: C, guildAffinityNormalizationMax: n });
+                  return F({ tab: A.x.FRIENDS, targetId: t, pruneInvalid: _, guildAffinityNormalizationMax: n });
               }),
               RELATIONSHIP_REMOVE: W(function (e) {
                   let t = e.relationship?.id;
                   return null != t && G(A.x.FRIENDS, t);
               }),
               LOGOUT: W(function () {
-                  let e = p.size() > 0 || _.size > 0;
-                  return (p.clear(), (_ = new Map()), (C = !1), e);
+                  let e = p.size() > 0 || C.size > 0;
+                  return (p.clear(), (C = new Map()), (_ = !1), e);
               }),
           },
 );
