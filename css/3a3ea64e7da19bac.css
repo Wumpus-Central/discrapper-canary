@@ -228,7 +228,7 @@
     }
 }
 
-.thinkingPanelBody_E8xTnT[data-conjure-revealing=true]:has(>:is(ul, ol, pre, blockquote, table, h1, h2, h3):last-child):after {
+.thinkingPanelBody_E8xTnT[data-conjure-revealing=true]:has(>:is(ul, ol, pre, blockquote, table, [data-conjure-table], h1, h2, h3):last-child):after {
     content: none
 }
 
@@ -620,4 +620,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=8c5f7e7849b44d7d.css.map*/
+/*# sourceMappingURL=3a3ea64e7da19bac.css.map*/

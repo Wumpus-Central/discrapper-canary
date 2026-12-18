@@ -468,7 +468,7 @@
     }
 }
 
-.conjurMessage_QqE11p[data-conjure-revealing=true] .messageBody_QqE11p:has(>:is(ul, ol, pre, blockquote, table, h1, h2, h3):last-child):after {
+.conjurMessage_QqE11p[data-conjure-revealing=true] .messageBody_QqE11p:has(>:is(ul, ol, pre, blockquote, table, [data-conjure-table], h1, h2, h3):last-child):after {
     content: none
 }
 
@@ -529,4 +529,4 @@
     list-style-type: disc
 }
 
-/*# sourceMappingURL=4e7c5e33d106a149.css.map*/
+/*# sourceMappingURL=4cb28f8878d0535d.css.map*/

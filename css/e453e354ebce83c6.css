@@ -44,6 +44,201 @@
     width: 1em
 }
 
+.frame_SOn4FL {
+    background: var(--background-mod-muted);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    box-sizing: border-box;
+    display: block;
+    margin-block: var(--space-8);
+    max-width: 100%;
+    position: relative;
+    width: 100%
+}
+
+.frame_SOn4FL:first-child {
+    margin-block-start: var(--space-4)
+}
+
+.frame_SOn4FL:last-child {
+    margin-block-end: 0
+}
+
+.scrollerWrap_SOn4FL {
+    border-radius: calc(var(--radius-sm) - 1px);
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.scrollerWrap_SOn4FL[data-scroll-left=true]:before,
+.scrollerWrap_SOn4FL[data-scroll-right=true]:after {
+    content: "";
+    inset-block: 0;
+    pointer-events: none;
+    position: absolute;
+    width: var(--space-32);
+    z-index: 1
+}
+
+.scrollerWrap_SOn4FL[data-scroll-left=true]:before {
+    background: linear-gradient(90deg, var(--background-base-lower), transparent);
+    inset-inline-start: 0
+}
+
+.scrollerWrap_SOn4FL[data-scroll-right=true]:after {
+    background: linear-gradient(270deg, var(--background-base-lower), transparent);
+    inset-inline-end: 0
+}
+
+.scroller_SOn4FL {
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%
+}
+
+.no-webkit-scrollbar .scroller_SOn4FL {
+    scrollbar-width: thin
+}
+
+.scroller_SOn4FL[data-overflows=true]::-webkit-scrollbar {
+    height: var(--space-8)
+}
+
+.scroller_SOn4FL[data-overflows=true]::-webkit-scrollbar-track {
+    background: var(--background-mod-normal);
+    border-top: 1px solid var(--border-subtle)
+}
+
+.scroller_SOn4FL[data-overflows=true]::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-xs)
+}
+
+.expandOverlay_SOn4FL {
+    align-items: flex-end;
+    display: flex;
+    inset: 0;
+    justify-content: flex-end;
+    pointer-events: none;
+    position: absolute;
+    z-index: 2
+}
+
+.expandAction_SOn4FL {
+    bottom: var(--space-8);
+    opacity: 0;
+    padding: var(--space-8);
+    pointer-events: none;
+    position: sticky;
+    transition: opacity .15s ease
+}
+
+.frame_SOn4FL[data-overflows=true] .expandAction_SOn4FL {
+    bottom: var(--space-16)
+}
+
+.frame_SOn4FL:focus-within .expandAction_SOn4FL,
+.frame_SOn4FL:hover .expandAction_SOn4FL {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.table_SOn4FL {
+    border-collapse: collapse;
+    overflow-wrap: break-word;
+    table-layout: auto;
+    -webkit-user-select: text;
+    -moz-user-select: text;
+    user-select: text;
+    white-space: normal;
+    width: 100%;
+    word-break: normal
+}
+
+.headerRow_SOn4FL {
+    background: var(--background-mod-normal);
+    border-bottom: 1px solid var(--border-muted)
+}
+
+.bodyRow_SOn4FL {
+    border-bottom: 1px solid var(--border-subtle)
+}
+
+.bodyRow_SOn4FL:last-child {
+    border-bottom: none
+}
+
+.bodyCell_SOn4FL,
+.headerCell_SOn4FL {
+    padding: var(--space-8) var(--space-10);
+    text-align: start;
+    vertical-align: top
+}
+
+.modalTable_SOn4FL .bodyCell_SOn4FL,
+.modalTable_SOn4FL .headerCell_SOn4FL {
+    padding: var(--space-10) var(--space-12)
+}
+
+.alignLeft_SOn4FL {
+    text-align: start
+}
+
+.alignCenter_SOn4FL {
+    text-align: center
+}
+
+.alignRight_SOn4FL {
+    text-align: end
+}
+
+.modal_SOn4FL {
+    flex-direction: column;
+    max-height: 85vh;
+    min-height: 0;
+    padding: var(--space-16)
+}
+
+.modal_SOn4FL,
+.modalHeader_SOn4FL {
+    display: flex;
+    gap: var(--space-12)
+}
+
+.modalHeader_SOn4FL {
+    align-items: center;
+    justify-content: space-between
+}
+
+.modalScroller_SOn4FL {
+    background: var(--background-mod-muted);
+    border: 1px solid var(--border-muted);
+    border-radius: var(--radius-sm);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: auto
+}
+
+.no-webkit-scrollbar .modalScroller_SOn4FL {
+    scrollbar-width: thin
+}
+
+.modalScroller_SOn4FL::-webkit-scrollbar {
+    height: var(--space-8);
+    width: var(--space-8)
+}
+
+.modalScroller_SOn4FL::-webkit-scrollbar-track {
+    background: var(--background-mod-normal)
+}
+
+.modalScroller_SOn4FL::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-xs)
+}
+
 .heading_f43OPK {
     display: flex;
     flex-direction: column;
@@ -284,4 +479,4 @@
     animation: conjure-setup-ask-card-check-enter_zwAwyT var(--motion-spring-subtle-duration) var(--motion-spring-subtle) both
 }
 
-/*# sourceMappingURL=0690aa368bf8f642.css.map*/
+/*# sourceMappingURL=e453e354ebce83c6.css.map*/
