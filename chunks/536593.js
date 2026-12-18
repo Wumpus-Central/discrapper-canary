@@ -9,11 +9,11 @@ l.d(
             let t,
                 l = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 15e3;
             if (null == l) return n(e);
-            let i = new Promise((e) => {
+            let r = new Promise((e) => {
                 t = setTimeout(() => e({ answered: !1 }), l);
             });
             try {
-                return await Promise.race([n(e), i]);
+                return await Promise.race([n(e), r]);
             } finally {
                 clearTimeout(t);
             }

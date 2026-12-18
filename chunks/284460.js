@@ -1,4 +1,4 @@
-n.d(t, { hO: () => m });
+n.d(t, { hO: () => f });
 var i = n(435558),
     l = n.n(i),
     r = n(826059),
@@ -18,8 +18,8 @@ let g = (0, n(551965).A)([
         { image: d },
         (0, c.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
     ]),
-    f = r.aV(g);
-function m(e, t) {
-    return f(e, !0, { allowLinks: !0, ...t });
+    m = r.aV(g);
+function f(e, t) {
+    return m(e, !0, { allowLinks: !0, ...t });
 }
 r.X(g);

@@ -11,8 +11,8 @@ var i = n(477900),
     m = n(147964),
     A = n(146587),
     E = n(479381),
-    S = n(221851);
-let h = /^\d+$|^$/;
+    h = n(221851);
+let S = /^\d+$|^$/;
 n.d(
     t,
     {},
@@ -28,15 +28,15 @@ n.d(
                     authorizationError: m.A.error,
                     authorizing: m.A.isFetchingAuthorization,
                 })),
-                [T, x] = s.useState(f ?? ""),
+                [x, T] = s.useState(f ?? ""),
                 [I, _] = s.useState("8080"),
                 [y, N] = s.useState("localhost"),
-                C = h.test(T);
+                C = S.test(x);
             s.useEffect(() => c.SH, []);
-            let v = null != f && f === T,
+            let v = null != f && f === x,
                 j = v
                     ? function () {
-                          (c.cL(), x(""), N(null));
+                          (c.cL(), T(""), N(null));
                       }
                     : async function () {
                           c.SH();
@@ -48,20 +48,20 @@ n.d(
                                   case "proxy":
                                       return (0, d.Ay)(n);
                               }
-                          })(y, I, T);
-                          null != (await c.q1(T, e)) && t();
+                          })(y, I, x);
+                          null != (await c.q1(x, e)) && t();
                       },
                 O = s.useMemo(
                     () => [
                         {
                             loading: b,
-                            disabled: !C || 0 === T.length || ("localhost" === y && 0 === I.length),
+                            disabled: !C || 0 === x.length || ("localhost" === y && 0 === I.length),
                             variant: v ? "critical-primary" : "active",
                             text: v ? A.intl.string(A.t.d6TR3I) : A.intl.string(A.t.qwuK5I),
                             onClick: j,
                         },
                     ],
-                    [T.length, b, v, C, I.length, j, y],
+                    [x.length, b, v, C, I.length, j, y],
                 );
             return (0, i.jsxs)(r.a, {
                 title: A.intl.string(A.t.f8fzky),
@@ -73,7 +73,7 @@ n.d(
                     null == p
                         ? null
                         : (0, i.jsx)("div", {
-                              className: S.SX,
+                              className: h.SX,
                               children: (0, i.jsx)(a.w, { type: "critical", message: p, role: "alert" }),
                           }),
                     (0, i.jsxs)(g.A, {
@@ -85,11 +85,11 @@ n.d(
                                 children: (0, i.jsx)(o.k, {
                                     label: A.intl.string(A.t.P6TzgI),
                                     required: !0,
-                                    value: T,
+                                    value: x,
                                     maxLength: 19,
                                     error: C ? null : A.intl.string(A.t.gPNgKO),
                                     onChange: function (e) {
-                                        x(e);
+                                        T(e);
                                     },
                                     disabled: b,
                                 }),
@@ -99,7 +99,7 @@ n.d(
                                 children: (0, i.jsx)(u.l, {
                                     selectionMode: "single",
                                     label: A.intl.string(A.t["/GTqXG"]),
-                                    disabled: !C || "" === T,
+                                    disabled: !C || "" === x,
                                     value: y,
                                     options: [
                                         { value: "localhost", label: A.intl.string(A.t["+Y9Y6r"]), id: "localhost" },

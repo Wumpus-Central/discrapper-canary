@@ -1,6 +1,6 @@
 var n = l(258576),
-    i = l(146587);
-let r = {
+    r = l(146587);
+let i = {
         enable: ["sandbox", "files", "packages", "prepare", "build", "server", "reload"],
         disable: ["snapshot", "stopping", "reload"],
     },
@@ -25,11 +25,11 @@ function u(e, t) {
         d = o ?? u;
     if (null == d) return null;
     l = null == o ? "reload" : "starting" === e ? t : "stopping" === e ? "stopping" : "snapshot";
-    let c = r[d];
+    let c = i[d];
     return {
         direction: d,
-        title: i.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
-        stepLabel: null == l ? null : i.intl.string(a[l]),
+        title: r.intl.string("enable" === d ? n.default.NeoP8L : n.default["3+DCLs"]),
+        stepLabel: null == l ? null : r.intl.string(a[l]),
         stepIndex: null == l ? 0 : Math.max(0, c.indexOf(l)),
         stepCount: c.length,
     };
@@ -44,9 +44,9 @@ l.d(
         dv: s,
         h_: u,
         oV: function (e) {
-            let t = i.intl.string(n.default.xjblZt);
+            let t = r.intl.string(n.default.xjblZt);
             if ("error" === e.phase)
-                return i.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
+                return r.intl.formatToPlainString(e.enabled ? n.default["9YJAIN"] : n.default.JUqlqE, {
                     error: e.error ?? "",
                 });
             let l = u(e.phase, e.step);
@@ -55,7 +55,7 @@ l.d(
                     ? l.title
                     : `${l.title} \xb7 ${l.stepLabel}`
                 : "idle" === e.phase && e.enabled
-                  ? `${i.intl.string(n.default.gCey7s)} \xb7 ${t}`
+                  ? `${r.intl.string(n.default.gCey7s)} \xb7 ${t}`
                   : t;
         },
     },

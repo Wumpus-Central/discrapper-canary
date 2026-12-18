@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Nr: "card_zwAwyT",
     o1: "actions_zwAwyT",
     Ol: "savedStatus_zwAwyT",

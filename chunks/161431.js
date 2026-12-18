@@ -1,6 +1,6 @@
 var n = l(582128),
-    i = l(855986),
-    r = l(73153),
+    r = l(855986),
+    i = l(73153),
     a = l(183011),
     s = l(989145);
 let u = 221552 == l.j ? [] : null,
@@ -10,7 +10,7 @@ function d(e) {
         (o.add(e),
         (0, s.Y7)(e)
             .then((t) => {
-                r.h.dispatch({
+                i.h.dispatch({
                     type: "CONJURE_STORED_ATTACHMENTS_FETCHED",
                     projectId: e,
                     attachments: [...t].reverse(),
@@ -27,20 +27,20 @@ l.d(
     {
         IP: d,
         Od: function (e, t) {
-            let l = (0, i.bG)([a.A], () => a.A.getAttachment(t), [t]),
+            let l = (0, r.bG)([a.A], () => a.A.getAttachment(t), [t]),
                 s = null == l;
             return (
                 n.useEffect(() => {
                     !s ||
                         null == e ||
                         a.A.wasLookedUp(t) ||
-                        (r.h.dispatch({ type: "CONJURE_STORED_ATTACHMENT_LOOKUP", attachmentId: t }), d(e));
+                        (i.h.dispatch({ type: "CONJURE_STORED_ATTACHMENT_LOOKUP", attachmentId: t }), d(e));
                 }, [s, e, t]),
                 l
             );
         },
         rU: function (e) {
-            return (0, i.bG)([a.A], () => a.A.getAttachments(e) ?? u, [e]);
+            return (0, r.bG)([a.A], () => a.A.getAttachments(e) ?? u, [e]);
         },
     },
 );

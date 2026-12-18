@@ -1,4 +1,4 @@
-n.d(t, { U: () => T, _: () => p });
+n.d(t, { U: () => p, _: () => g });
 var i = n(477900),
     r = n(582128),
     s = n(858899),
@@ -10,8 +10,8 @@ var i = n(477900),
     u = n(834730),
     h = n(64585),
     C = n(906688),
-    A = n(857015);
-function E(e) {
+    E = n(857015);
+function A(e) {
     let { color: t } = e;
     return (0, i.jsxs)("svg", {
         width: "48",
@@ -26,7 +26,7 @@ function E(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 10.1968 7)",
-                className: A.__invalid_toastBG,
+                className: E.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "27.3936",
@@ -34,7 +34,7 @@ function E(e) {
                 width: "23.4851",
                 height: "23.4851",
                 transform: "rotate(45 27.3936 0.59021)",
-                className: A.__invalid_toastBG,
+                className: E.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "44.5903",
@@ -42,7 +42,7 @@ function E(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 44.5903 7)",
-                className: A.__invalid_toastBG,
+                className: E.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "10.1968",
@@ -69,8 +69,8 @@ function E(e) {
 }
 function _(e) {
     let { achievement: t, unlocked: n } = e,
-        { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: _, onAction: g } = t,
-        { color: p } = (0, a.ag)(o);
+        { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: _, onAction: T } = t,
+        { color: g } = (0, a.ag)(o);
     r.useEffect(() => {
         let e = setTimeout(() => {
             h.A.playAchievementUnlockSound();
@@ -79,20 +79,20 @@ function _(e) {
             clearTimeout(e);
         };
     }, []);
-    let T = null != g && n,
-        m = T ? d.D : "div";
-    return (0, i.jsxs)(m, {
-        className: c()(A.kL, T && A.b),
+    let p = null != T && n,
+        f = p ? d.D : "div";
+    return (0, i.jsxs)(f, {
+        className: c()(E.kL, p && E.b),
         onClick: function () {
-            T && g();
+            p && T();
         },
         children: [
             (0, i.jsx)("div", {
-                className: A.zc,
+                className: E.zc,
                 children: (0, i.jsx)(C.A, { achievementId: t.id, size: C.A.Sizes.SIZE_40, unlocked: n }),
             }),
             (0, i.jsxs)("div", {
-                className: A.__invalid_nameContainer,
+                className: E.__invalid_nameContainer,
                 children: [
                     (0, i.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: s() }),
                     (0, i.jsx)(u.E, {
@@ -102,19 +102,19 @@ function _(e) {
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: A.Db, children: (0, i.jsx)(E, { color: p }) }),
+            (0, i.jsx)("div", { className: E.Db, children: (0, i.jsx)(A, { color: g }) }),
         ],
     });
 }
-var g = n(146587);
-function p(e) {
+var T = n(146587);
+function g(e) {
     l.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
-function T(e, t) {
+function p(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
         (0, s.P0)({
-            text: g.intl.string(g.t.MPpEUA),
+            text: T.intl.string(T.t.MPpEUA),
             position: "bottom",
             duration: 6e3,
             __dangerouslyRenderContent: () => (0, i.jsx)(_, { achievement: n, unlocked: t }),

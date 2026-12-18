@@ -12,20 +12,20 @@ var s = n(534514),
     m = n(832946),
     A = n(392943),
     E = n(927578),
-    S = n(580630),
-    h = n(682901),
+    h = n(580630),
+    S = n(682901),
     f = n(652215),
     p = n(146587),
     b = n(267023),
-    T = n(907970);
-let x = { page: f.liQ.USER_SETTINGS, section: f.JJy.SETTINGS_PREMIUM, object: f.ZSU.CARD };
+    x = n(907970);
+let T = { page: f.liQ.USER_SETTINGS, section: f.JJy.SETTINGS_PREMIUM, object: f.ZSU.CARD };
 function I(e) {
     let { premiumSubscription: t, discountInfo: n } = e;
     if (null == n.duration || null == n.percentage) return null;
-    let r = (0, E.y8)(h.gD.PREMIUM_MONTH_TIER_2, !1, !1, { currency: t.currency, paymentSourceId: t.paymentSourceId }),
-        a = (0, S.$g)(r.amount, r.currency),
+    let r = (0, E.y8)(S.gD.PREMIUM_MONTH_TIER_2, !1, !1, { currency: t.currency, paymentSourceId: t.paymentSourceId }),
+        a = (0, h.$g)(r.amount, r.currency),
         o = Math.round(r.amount * (1 - n.percentage / 100)),
-        u = (0, S.$g)(o, r.currency);
+        u = (0, h.$g)(o, r.currency);
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(s.D, {
@@ -73,7 +73,7 @@ function _(e, t) {
                 });
         },
         switchPlans: function () {
-            (0, g.A)({ analyticsLocations: s, analyticsLocation: t, analyticsObject: x, subscription: e });
+            (0, g.A)({ analyticsLocations: s, analyticsLocation: t, analyticsObject: T, subscription: e });
         },
     };
 }
@@ -84,11 +84,11 @@ n.d(
         A: function (e) {
             var t;
             let { subscription: n, invoicePreview: s, isLoading: r, discountInfo: c, analyticsLocation: d } = e,
-                { unsubscribe: g, switchPlans: S } = _(n, d),
-                h = E.Ay.getPlanIdFromInvoice(n, s);
-            if ((0, m.m1)(h)) return null;
+                { unsubscribe: g, switchPlans: h } = _(n, d),
+                S = E.Ay.getPlanIdFromInvoice(n, s);
+            if ((0, m.m1)(S)) return null;
             let f = E.Ay.isSwitchingPlansDisabled(n),
-                x = E.Ay.getSwitchingPlansDisabledMessage(n),
+                T = E.Ay.getSwitchingPlansDisabledMessage(n),
                 y =
                     null == (t = n.metadata?.active_discount_expires_at)
                         ? null
@@ -131,15 +131,15 @@ n.d(
                                                     className: b.qK,
                                                     children: [
                                                         (0, i.jsx)(o.m, {
-                                                            text: x,
-                                                            shouldShow: f && null != x,
+                                                            text: T,
+                                                            shouldShow: f && null != T,
                                                             asContainer: !0,
                                                             children: (0, i.jsx)(u.$, {
                                                                 variant: "expressive",
                                                                 disabled: f,
                                                                 text: p.intl.string(p.t["dylp/7"]),
                                                                 size: "md",
-                                                                onClick: S,
+                                                                onClick: h,
                                                             }),
                                                         }),
                                                         (0, i.jsx)(u.$, {
@@ -154,7 +154,7 @@ n.d(
                                             }),
                                         ],
                                     }),
-                                    (0, i.jsx)("img", { className: b._e, src: T.A, alt: "", draggable: !1 }),
+                                    (0, i.jsx)("img", { className: b._e, src: x.A, alt: "", draggable: !1 }),
                                 ],
                             }),
                         ],

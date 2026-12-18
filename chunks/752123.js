@@ -24,7 +24,7 @@ function E() {
             errors: u.A.getErrors(u.A.selectedGuildId),
         })),
         [m, E] = s.useState(!1),
-        S = s.useMemo(
+        h = s.useMemo(
             () =>
                 n?.guild_tag !== void 0 && n.guild_tag.length > 0
                     ? n.guild_tag[0]
@@ -33,7 +33,7 @@ function E() {
                       : null,
             [n],
         ),
-        h = s.useCallback(async () => {
+        S = s.useCallback(async () => {
             E(!0);
             let t = u.A.getPendingChanges(e),
                 n = (0, a.C5)(t),
@@ -64,10 +64,10 @@ function E() {
         f = s.useCallback(() => {
             (0, A.IM)();
         }, []);
-    return (0, i.jsx)(r.A, { submitting: m, onSave: h, onReset: f, disabled: !t, errorMessage: S ?? void 0 });
+    return (0, i.jsx)(r.A, { submitting: m, onSave: S, onReset: f, disabled: !t, errorMessage: h ?? void 0 });
 }
-var S = n(631670),
-    h = n(933725),
+var h = n(631670),
+    S = n(933725),
     f = n(253932),
     p = n(774914);
 function b() {
@@ -82,7 +82,7 @@ function b() {
                 i = (0, a.yg)(e),
                 s = !0;
             if (Object.keys(t).length > 0) {
-                let n = await (0, S._L)(t);
+                let n = await (0, h._L)(t);
                 if (((s = s && (n?.ok ?? !1)), n?.ok)) {
                     let i = n.body;
                     (void 0 !== e.pendingAvatar &&
@@ -91,7 +91,7 @@ function b() {
                             avatarId: t.avatarId,
                             avatarAssetOrigin: e.pendingAvatar?.assetOrigin,
                         }),
-                        (0, S.pZ)());
+                        (0, h.pZ)());
                 } else n?.body?.username != null && (0, p.E)();
             }
             if (Object.keys(n).length > 0) {
@@ -101,26 +101,26 @@ function b() {
             }
             if (void 0 !== e.pendingLegacyUsernameDisabled)
                 try {
-                    (await f.m$.updateSetting(e.pendingLegacyUsernameDisabled), (0, S._e)());
+                    (await f.m$.updateSetting(e.pendingLegacyUsernameDisabled), (0, h._e)());
                 } catch {
                     (m(), (s = !1));
                 }
             if (Object.keys(i).length > 0) {
                 let { primaryGuildId: e } = i;
                 if (void 0 !== e) {
-                    let t = await (0, h.m)(e, null !== e);
-                    ((s = s && (t?.ok ?? !1)), t?.ok ? (0, S.fw)() : m());
+                    let t = await (0, S.m)(e, null !== e);
+                    ((s = s && (t?.ok ?? !1)), t?.ok ? (0, h.fw)() : m());
                 }
             }
-            (s && (0, S.x8)(), d(!1));
+            (s && (0, h.x8)(), d(!1));
         }, []),
         b = s.useCallback(() => {
-            (0, S.IM)();
+            (0, h.IM)();
         }, []);
     return (0, i.jsx)(r.A, { submitting: n, onSave: E, onReset: b, disabled: !e, errorMessage: A ?? void 0 });
 }
-var T = n(729934),
-    x = n(355097);
+var x = n(729934),
+    T = n(355097);
 function I() {
-    return T.A.useField("subsection") === x.Eq.GUILD ? (0, i.jsx)(E, {}) : (0, i.jsx)(b, {});
+    return x.A.useField("subsection") === T.Eq.GUILD ? (0, i.jsx)(E, {}) : (0, i.jsx)(b, {});
 }

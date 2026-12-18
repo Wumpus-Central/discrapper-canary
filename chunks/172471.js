@@ -1,4 +1,4 @@
-n.d(t, { F: () => x });
+n.d(t, { F: () => T });
 var i = n(419954),
     s = n(780964),
     l = n(477900),
@@ -12,11 +12,11 @@ var i = n(419954),
     m = n(941933),
     A = n(146587),
     E = n(536854),
-    S = n(72290);
-function h() {
+    h = n(72290);
+function S() {
     let e = (0, a.bG)([d.default], () => d.default.locale),
         [t, i] = r.useState(e),
-        h = r.useMemo(
+        S = r.useMemo(
             () =>
                 (0, A.getAvailableLocales)().map((e) => {
                     let t;
@@ -41,7 +41,7 @@ function h() {
         ),
         f = r.useCallback((e) => {
             (i(e),
-                S.nextTick(() => {
+                h.nextTick(() => {
                     (c.Ay.updateLocale(e),
                         (0, o.Oo)(m.y) && (0, g.openUserSettings)(s.WebUserSettings.LANGUAGE_AND_TIME_PANEL));
                 }));
@@ -51,17 +51,17 @@ function h() {
         label: A.intl.string(A.t["mx+sp7"]),
         description: A.intl.string(A.t.rTPlcq),
         value: t,
-        options: h,
+        options: S,
         onSelectionChange: f,
     });
 }
 let f = (0, i.E2)(s.WebUserSettings.LANGUAGE_SELECT_SETTING, {
     useSearchTerms: () => [A.intl.string(A.t.IHMsPn)],
-    Component: () => (0, l.jsx)(h, {}),
+    Component: () => (0, l.jsx)(S, {}),
 });
 var p = n(873298),
     b = n(253932);
-let T = (0, i.Qx)(s.WebUserSettings.TIME_FORMAT_SETTING, {
+let x = (0, i.Qx)(s.WebUserSettings.TIME_FORMAT_SETTING, {
         useSearchTerms: () => [A.intl.string(A.t.dyamEI), A.intl.string(A.t.p8NOwi), A.intl.string(A.t["+o/sOo"])],
         useTitle: () => A.intl.string(A.t.dyamEI),
         useValue: () => b.PZ.useSetting(),
@@ -74,4 +74,4 @@ let T = (0, i.Qx)(s.WebUserSettings.TIME_FORMAT_SETTING, {
             ];
         },
     }),
-    x = (0, i.zZ)(s.WebUserSettings.LANGUAGE_AND_TIME_CATEGORY, { buildLayout: () => [f, T] });
+    T = (0, i.zZ)(s.WebUserSettings.LANGUAGE_AND_TIME_CATEGORY, { buildLayout: () => [f, x] });

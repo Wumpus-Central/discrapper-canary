@@ -11,13 +11,13 @@ var i = n(477900),
     m = n(289873),
     A = n(683071),
     E = n(559201),
-    S = n(793574),
-    h = n(688810),
+    h = n(793574),
+    S = n(688810),
     f = n(669815),
     p = n(531260),
     b = n(725836),
-    T = n(169797),
-    x = n(543767),
+    x = n(169797),
+    T = n(543767),
     I = n(253390),
     _ = n(735164),
     y = n(24659),
@@ -26,14 +26,14 @@ var i = n(477900),
     v = n(166403),
     j = n(473145),
     O = n(927578),
-    P = n(580630),
-    D = n(682502),
+    D = n(580630),
+    P = n(682502),
     R = n(816571),
     L = n(682901),
     U = n(818348),
     G = n(146587),
     M = n(119757);
-function V(e) {
+function w(e) {
     let {
             premiumSubscription: t,
             fractionalPremiumInfo: n,
@@ -67,7 +67,7 @@ function V(e) {
         children: (0, i.jsx)("div", { className: M.rf, children: (0, i.jsx)("div", { children: u }) }),
     });
 }
-function w(e) {
+function V(e) {
     let {
             premiumSubscription: t,
             guildBoostSlotId: n,
@@ -75,10 +75,10 @@ function w(e) {
             transitionState: o,
             onBack: p,
             onNext: v,
-            onClose: D,
+            onClose: P,
         } = e,
         [R, U] = s.useState(!1),
-        [V, w] = s.useState(null),
+        [w, V] = s.useState(null),
         [k, F] = s.useMemo(() => {
             try {
                 return [(0, I.v)(t, -1), !1];
@@ -86,9 +86,9 @@ function w(e) {
                 return [[], !0];
             }
         }, [t]),
-        W = s.useRef(D);
+        W = s.useRef(P);
     (s.useEffect(() => {
-        W.current = D;
+        W.current = P;
     }),
         s.useEffect(() => {
             F && W.current();
@@ -101,30 +101,30 @@ function w(e) {
                     null != e ? C.A.getForSkuAndInterval((0, O.mH)(L.pe.GUILD), e.interval, e.intervalCount) : null,
             };
         }),
-        { analyticsLocations: H } = (0, h.Ay)(),
-        [Y] = (0, x.YV)({
+        { analyticsLocations: H } = (0, S.Ay)(),
+        [Y] = (0, T.YV)({
             subscriptionId: t.id,
             renewal: !0,
             currency: t.currency,
             paymentSourceId: t.paymentSourceId,
             analyticsLocations: H,
-            analyticsLocation: S.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_CURRENT_INVOICE_PREVIEW,
+            analyticsLocation: h.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_CURRENT_INVOICE_PREVIEW,
         }),
         K = null != z ? (0, O.Om)(t, k[0]?.quantity ?? 0, z.id) : null,
-        [q] = (0, x.YV)({
+        [q] = (0, T.YV)({
             subscriptionId: t.id,
             items: K,
             renewal: !0,
             analyticsLocations: H,
-            analyticsLocation: S.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_RENEWAL_INVOICE_PREVIEW,
+            analyticsLocation: h.A.GUILD_BOOST_SLOT_CANCELLATION_MODAL_RENEWAL_INVOICE_PREVIEW,
         });
     if (null == q || null == B || null == z || null == Y)
         return (0, i.jsxs)(u.d, {
             transitionState: o,
-            onClose: D,
+            onClose: P,
             "aria-label": G.intl.string(G.t.CRwE7n),
             children: [
-                (0, i.jsx)(b.e0, { children: (0, i.jsx)(T.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
+                (0, i.jsx)(b.e0, { children: (0, i.jsx)(x.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
                 (0, i.jsx)(c.c, { children: (0, i.jsx)("div", { className: M.Lq, children: (0, i.jsx)(m.y, {}) }) }),
             ],
         });
@@ -151,18 +151,18 @@ function w(e) {
             (ee = G.intl.format(G.t.eb0xgS, { expirationDate: l.endsAt.toDate() })),
         (0, i.jsxs)(u.d, {
             transitionState: o,
-            onClose: D,
+            onClose: P,
             "aria-label": G.intl.string(G.t.CRwE7n),
             children: [
-                (0, i.jsx)(b.e0, { children: (0, i.jsx)(T.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
+                (0, i.jsx)(b.e0, { children: (0, i.jsx)(x.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
                 (0, i.jsx)(c.c, {
                     children: (0, i.jsxs)("div", {
                         className: M.rf,
                         children: [
-                            null !== V &&
+                            null !== w &&
                                 (0, i.jsx)("div", {
                                     className: M.z3,
-                                    children: (0, i.jsx)(A.w, { type: "critical", message: V, role: "alert" }),
+                                    children: (0, i.jsx)(A.w, { type: "critical", message: w, role: "alert" }),
                                 }),
                             (0, i.jsx)("div", { children: ee }),
                             (0, i.jsxs)(_.Yx, {
@@ -171,7 +171,7 @@ function w(e) {
                                     (0, i.jsx)(_.Xd, { children: G.intl.string(G.t.iqhIp4) }),
                                     (0, i.jsx)(_.oR, {
                                         label: G.intl.format(G.t["Vg+LRr"], { subscriptionCount: 1 }),
-                                        value: (0, P.CE)((0, P.$g)(Q, t.currency), J, $),
+                                        value: (0, D.CE)((0, D.$g)(Q, t.currency), J, $),
                                         className: M.Au,
                                     }),
                                     null != K && K.length > 0
@@ -198,7 +198,7 @@ function w(e) {
                             onClick: async function () {
                                 try {
                                     (U(!0),
-                                        w(null),
+                                        V(null),
                                         await (async function (e, t, n, i) {
                                             let s,
                                                 l,
@@ -229,7 +229,7 @@ function w(e) {
                                         })(t, k, H, n),
                                         v());
                                 } catch (e) {
-                                    (w(G.intl.string(G.t["5mlOCW"])), U(!1));
+                                    (V(G.intl.string(G.t["5mlOCW"])), U(!1));
                                 }
                             },
                         },
@@ -258,7 +258,7 @@ function k(e) {
 }
 function F(e) {
     let { step: t } = e;
-    throw new D.f({ message: `Unexpected step: ${t}`, extraSentryInformation: { step: t } });
+    throw new P.f({ message: `Unexpected step: ${t}`, extraSentryInformation: { step: t } });
 }
 n.d(
     t,
@@ -273,14 +273,14 @@ n.d(
             let o = (0, a.bG)([v.A], () => v.A.getPremiumTypeSubscription()),
                 d = (0, p.A)(),
                 [g, A] = s.useState(1),
-                { analyticsLocations: E } = (0, h.Ay)(S.A.GUILD_BOOST_CANCELLATION_MODAL);
+                { analyticsLocations: E } = (0, S.Ay)(h.A.GUILD_BOOST_CANCELLATION_MODAL);
             if (null == o)
                 t = (0, i.jsxs)(u.d, {
                     transitionState: l,
                     onClose: r,
                     "aria-label": G.intl.string(G.t.CRwE7n),
                     children: [
-                        (0, i.jsx)(b.e0, { children: (0, i.jsx)(T.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
+                        (0, i.jsx)(b.e0, { children: (0, i.jsx)(x.s3, { title: G.intl.string(G.t.CRwE7n) }) }),
                         (0, i.jsx)(c.c, {
                             children: (0, i.jsx)("div", { className: M.Lq, children: (0, i.jsx)(m.y, {}) }),
                         }),
@@ -289,7 +289,7 @@ n.d(
             else
                 switch (g) {
                     case 1:
-                        t = (0, i.jsx)(V, {
+                        t = (0, i.jsx)(w, {
                             premiumSubscription: o,
                             fractionalPremiumInfo: d,
                             isInventory: null == n.premiumGuildSubscription,
@@ -299,7 +299,7 @@ n.d(
                         });
                         break;
                     case 2:
-                        t = (0, i.jsx)(w, {
+                        t = (0, i.jsx)(V, {
                             premiumSubscription: o,
                             guildBoostSlotId: n.id,
                             fractionalPremiumInfo: d,
@@ -320,7 +320,7 @@ n.d(
                     default:
                         t = (0, i.jsx)(F, { step: g });
                 }
-            return (0, i.jsx)(h.f5, {
+            return (0, i.jsx)(S.f5, {
                 value: E,
                 children: (0, i.jsx)(R.d, { errorHandlingBehavior: "close-and-alert", guildBoostSlot: n, children: t }),
             });

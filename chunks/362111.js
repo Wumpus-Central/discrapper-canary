@@ -18,11 +18,11 @@ function A(e) {
             onAddPaymentSource: u,
             toastContent: A,
             initialStep: E = c.pn.PAYMENT_ELEMENT,
-            overwriteSubscriptionPaymentSource: S = !1,
+            overwriteSubscriptionPaymentSource: h = !1,
         } = e,
-        h = (0, d.p)(),
+        S = (0, d.p)(),
         f = (0, d.Y)({
-            addPaymentMethodStepState: h,
+            addPaymentMethodStepState: S,
             initialStep: E,
             prependSteps: [],
             appendSteps: [],
@@ -36,7 +36,7 @@ function A(e) {
             header: (0, i.jsx)(r.rQ, { title: g.intl.string(g.t.eQ2bLp) }),
             analyticsLocation: n,
             toastContent: A,
-            overwriteSubscriptionPaymentSource: S,
+            overwriteSubscriptionPaymentSource: h,
         });
     return (0, i.jsx)(a.d, {
         transitionState: t,

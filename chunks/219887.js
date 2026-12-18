@@ -11,8 +11,8 @@ var i = n(477900),
     m = n(240248),
     A = n(146587),
     E = n(227906),
-    S = n(849405);
-function h(e) {
+    h = n(849405);
+function S(e) {
     let { children: t, className: n } = e;
     return (0, i.jsx)(l.E, { variant: "body-xs/semibold", color: "none", className: n, children: t });
 }
@@ -138,16 +138,16 @@ class f extends s.PureComponent {
                 r && this.renderIcon(),
                 (0, i.jsxs)(o.A, {
                     direction: o.A.Direction.VERTICAL,
-                    className: S.Wi,
+                    className: h.Wi,
                     children: [
                         (0, i.jsxs)(o.A, {
                             align: o.A.Align.CENTER,
                             children: [
                                 this.renderDescription(),
-                                a && e ? (0, i.jsx)(h, { className: S.Zn, children: A.intl.string(A.t.bBvAEH) }) : null,
-                                s ? (0, i.jsx)(h, { className: S.NV, children: A.intl.string(A.t.YCrcPL) }) : null,
+                                a && e ? (0, i.jsx)(S, { className: h.Zn, children: A.intl.string(A.t.bBvAEH) }) : null,
+                                s ? (0, i.jsx)(S, { className: h.NV, children: A.intl.string(A.t.YCrcPL) }) : null,
                                 a && t.invalid
-                                    ? (0, i.jsx)(h, { className: S.tG, children: A.intl.string(A.t["851k93"]) })
+                                    ? (0, i.jsx)(S, { className: h.tG, children: A.intl.string(A.t["851k93"]) })
                                     : null,
                             ],
                         }),
@@ -155,7 +155,7 @@ class f extends s.PureComponent {
                             ? (0, i.jsx)(l.E, {
                                   variant: "body-sm/normal",
                                   color: "text-subtle",
-                                  className: S.Sv,
+                                  className: h.Sv,
                                   children: u,
                               })
                             : null,

@@ -10,8 +10,8 @@ var i = n(477900),
     u = n.n(c),
     _ = n(855986),
     E = n(646514),
-    f = n(28863),
-    A = n(834730),
+    A = n(28863),
+    f = n(834730),
     h = n(866665),
     I = n(559106),
     p = n(7689),
@@ -148,7 +148,7 @@ function ee() {
             (0, i.jsx)("div", { className: Q.lv, children: Y.intl.string(Y.t.bpbATE) }),
             (0, i.jsx)("div", {
                 className: Q.PA,
-                children: (0, i.jsx)(f.Anchor, {
+                children: (0, i.jsx)(A.Anchor, {
                     href: F.A.getArticleURL(W.MVz.QUICK_SWITCHER_TUTORIAL),
                     children: Y.intl.string(Y.t["4iPfEO"]),
                 }),
@@ -162,7 +162,7 @@ class et extends r.Component {
         let e = P.A.getGuild(this.props.channel.guild_id);
         return (0, i.jsx)(B.c3, {
             ...this.props,
-            children: (0, i.jsx)(A.E, {
+            children: (0, i.jsx)(f.E, {
                 variant: "body-sm/medium",
                 color: "none",
                 className: Q.MD,
@@ -1280,7 +1280,7 @@ class eo extends r.PureComponent {
                 {
                     role: "presentation",
                     className: 0 === t ? Q.Gh : Q.qz,
-                    children: (0, i.jsx)(A.E, {
+                    children: (0, i.jsx)(f.E, {
                         variant: "body-sm/medium",
                         color: "text-muted",
                         lineClamp: 1,

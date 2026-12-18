@@ -1,6 +1,6 @@
 var n = l(477900),
-    i = l(582128),
-    r = l(646514),
+    r = l(582128),
+    i = l(646514),
     a = l(194261),
     s = l(534514),
     u = l(834730),
@@ -13,7 +13,7 @@ l.d(
     {
         A: function (e) {
             let { title: t, children: l } = e,
-                f = i.useId();
+                f = r.useId();
             return (0, n.jsxs)("section", {
                 className: c.nd,
                 "aria-labelledby": f,
@@ -25,7 +25,7 @@ l.d(
                                 className: c.oL,
                                 children: (0, n.jsx)(a.LockIcon, {
                                     size: "sm",
-                                    color: r.A.colors.ICON_SUBTLE,
+                                    color: i.A.colors.ICON_SUBTLE,
                                     "aria-hidden": !0,
                                 }),
                             }),

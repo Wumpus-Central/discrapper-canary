@@ -1,5 +1,5 @@
 var n = l(688954);
-async function i(e) {
+async function r(e) {
     let t = await (0, n.h)(e, "/agent/linked-apps");
     if (!t.ok) throw Error(`Linked apps request failed: ${t.status}`);
     return await t.json();
@@ -9,25 +9,25 @@ l.d(
     {},
     {
         LW: async function (e, t) {
-            let { callers: l, live: n, has_preview: r } = await i(e),
+            let { callers: l, live: n, has_preview: i } = await r(e),
                 a = l.find((e) => e.project_id === t);
             return {
                 live: !0 === n,
-                hasPreview: r,
+                hasPreview: i,
                 build: a?.build ?? (!0 === n ? "published" : "auto"),
                 purpose: a?.purpose ?? null,
                 flow: a?.flow ?? null,
             };
         },
         Ol: async function (e, t) {
-            let { build: l, purpose: i, flow: r } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
+            let { build: l, purpose: r, flow: i } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 a = await (0, n.h)(e, "/agent/linked-apps", {
                     method: "PUT",
-                    json: { caller_project_id: t, build: l, purpose: i, flow: r },
+                    json: { caller_project_id: t, build: l, purpose: r, flow: i },
                 });
             if (!a.ok) throw Error(`Linking apps failed: ${a.status}`);
         },
-        k_: i,
+        k_: r,
         n9: async function (e, t) {
             let l = await (0, n.h)(e, "/agent/linked-apps/targets", {
                 method: "POST",

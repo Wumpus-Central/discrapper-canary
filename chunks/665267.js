@@ -11,13 +11,13 @@ var i = n(477900),
     m = n(47671),
     A = n(292413),
     E = n(332132),
-    S = n(793943),
-    h = n(340479),
+    h = n(793943),
+    S = n(340479),
     f = n(248797),
     p = n(694080),
     b = n(82498),
-    T = n(620295),
-    x = n(423814),
+    x = n(620295),
+    T = n(423814),
     I = n(77528),
     _ = n(792656),
     y = n(511484),
@@ -26,32 +26,32 @@ var i = n(477900),
     v = n(830543),
     j = n(652215),
     O = n(385803),
-    P = n(211824),
-    D = n(682901),
+    D = n(211824),
+    P = n(682901),
     R = n(146587),
     L = n(510081);
 function U() {
-    ((0, S.nf)(S.HP.CLIENT_THEMES), (0, v.default)());
+    ((0, h.nf)(h.HP.CLIENT_THEMES), (0, v.default)());
 }
 function G() {
-    let e = T.R.useConfig({ location: "appearance_theme_trial_cta" }),
-        t = (0, x.O)(),
-        n = (0, y.U9)(t, D.pe.TIER_2)
+    let e = x.R.useConfig({ location: "appearance_theme_trial_cta" }),
+        t = (0, T.O)(),
+        n = (0, y.U9)(t, P.pe.TIER_2)
             ? R.intl.formatToPlainString(R.t.bkQ4bH, { percent: t?.discount.amount })
             : R.intl.string(R.t.mr4K7D);
     return e
         ? (0, i.jsx)(A.P, { premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY } })
         : (0, i.jsx)(_.A, {
-              subscriptionTier: D.pe.TIER_2,
+              subscriptionTier: P.pe.TIER_2,
               defaultTextOverride: n,
               premiumModalAnalyticsLocation: { object: j.ZSU.BUTTON_CTA, objectType: j.btD.BUY },
               fullWidth: !0,
           });
 }
 function M() {
-    let e = T.R.useConfig({ location: "appearance_theme_trial_actions" }),
+    let e = x.R.useConfig({ location: "appearance_theme_trial_actions" }),
         t = (0, l.bG)([m.A], () => m.A.isPreview),
-        n = (0, I.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
+        n = (0, I.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
     return t
         ? e
             ? (0, i.jsx)("div", { className: L.gY, children: (0, i.jsx)(G, {}) })
@@ -66,19 +66,19 @@ function M() {
                 })
         : null;
 }
-function V(e) {
+function w(e) {
     let { children: t } = e,
         { theme: n } = (0, a.wR)(),
-        r = T.R.useConfig({ location: "appearance_theme_trial_container" }),
+        r = x.R.useConfig({ location: "appearance_theme_trial_container" }),
         c = (0, l.bG)([m.A], () => m.A.isPreview),
         { analyticsLocations: A } = (0, g.Ay)(d.A.USER_SETTINGS);
     return (s.useEffect(() => {
         c &&
             (C.default.track(j.HAw.PREMIUM_UPSELL_VIEWED, {
-                type: D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
+                type: P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
                 location_stack: A,
             }),
-            (0, p.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, b.uq)(D.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
+            (0, p.sq)(j.U7l.PREMIUM_UPSELL_VIEWED, A, () => (0, b.uq)(P.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
     }, [c, A]),
     c && r)
         ? (0, o.q)(n)
@@ -88,10 +88,10 @@ function V(e) {
           ? (0, i.jsx)("div", { className: L._$, children: t })
           : t;
 }
-function w() {
-    let e = T.R.useConfig({ location: "appearance_theme_trial_upsell" }),
+function V() {
+    let e = x.R.useConfig({ location: "appearance_theme_trial_upsell" }),
         t = (0, l.bG)([m.A], () => m.A.isPreview),
-        n = (0, I.V)()?.subscriptionTrial?.skuId === D.pe.TIER_2;
+        n = (0, I.V)()?.subscriptionTrial?.skuId === P.pe.TIER_2;
     return t && n && !e
         ? (0, i.jsxs)("div", {
               children: [
@@ -105,15 +105,15 @@ function w() {
                       }),
                   }),
                   (0, i.jsx)("div", { className: L.BU }),
-                  (0, i.jsx)(N.Ay, { type: D.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: D.pe.TIER_2 }),
+                  (0, i.jsx)(N.Ay, { type: P.e.PREMIUM_CLIENT_THEME_SETTINGS_UPSELL, subscriptionTier: P.pe.TIER_2 }),
               ],
           })
         : null;
 }
 function k() {
-    return (0, f.R)() !== P.S9.LOCKED
+    return (0, f.R)() !== D.S9.LOCKED
         ? null
-        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(h.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
+        : (0, i.jsx)(c.B, { padding: { top: 32 }, children: (0, i.jsx)(S.A, { type: E.v0.SETTINGS, isLocked: !0 }) });
 }
 n.d(
     t,
@@ -123,7 +123,7 @@ n.d(
         sB: function () {
             return (0, i.jsx)(E.Ay, {
                 type: E.v0.SETTINGS,
-                children: (0, i.jsxs)(V, {
+                children: (0, i.jsxs)(w, {
                     children: [
                         (0, i.jsx)(E.ew, {
                             renderCTAButtons: () => (0, i.jsx)(M, {}),
@@ -140,7 +140,7 @@ n.d(
                             children: (0, i.jsx)(E.Zg, { disabled: !1, size: O.ni.SIZE_48 }),
                         }),
                         (0, i.jsx)(k, {}),
-                        (0, i.jsx)(w, {}),
+                        (0, i.jsx)(V, {}),
                     ],
                 }),
             });

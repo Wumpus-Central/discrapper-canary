@@ -1,5 +1,5 @@
 var n = l(989145);
-async function i(e, t) {
+async function r(e, t) {
     if (!(await (0, n.n6)(e, t, "no-store"))) return !1;
     let l = document.createElement("a");
     return (
@@ -16,9 +16,9 @@ l.d(
     {
         B: function (e, t) {
             return async () => {
-                if (!(await i(e, t))) throw Error("attachment unavailable");
+                if (!(await r(e, t))) throw Error("attachment unavailable");
             };
         },
-        c: i,
+        c: r,
     },
 );

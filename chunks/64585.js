@@ -10,27 +10,27 @@ var i = n(73153),
     u = n(3137),
     h = n(559908),
     C = n(652215);
-let A = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
-    E = !1,
+let E = (0, s.aN)("poggermode_applause", l.A.getSoundpack()),
+    A = !1,
     _ = !1,
-    g = [],
-    p = null;
-function T() {
-    (A.stop(), (E = !1));
+    T = [],
+    g = null;
+function p() {
+    (E.stop(), (A = !1));
 }
-function m() {
+function f() {
     let e = u.A.isEnabled(),
         t = u.A.comboSoundsEnabled;
     return !!e && !!t && null != c.Ay.getChannelId();
 }
-function f() {
-    if (0 === g.length || !m() || _) return;
+function m() {
+    if (0 === T.length || !f() || _) return;
     _ = !0;
-    let [e, t] = g[g.length - 1];
-    ((0, s.Ak)(e, t), (p = setTimeout(N, 1e3)));
+    let [e, t] = T[T.length - 1];
+    ((0, s.Ak)(e, t), (g = setTimeout(N, 1e3)));
 }
 function N() {
-    (g.pop(), (_ = !1), f());
+    (T.pop(), (_ = !1), m());
 }
 class I extends r.A {
     _initialize() {
@@ -48,35 +48,35 @@ class I extends r.A {
             i.h.unsubscribe("TYPING_STOP_LOCAL", this.stopAudio),
             i.h.unsubscribe("CHANNEL_SELECT", this.stopAudio),
             i.h.unsubscribe("POGGERMODE_SETTINGS_UPDATE", this.stopAudio),
-            clearTimeout(p));
+            clearTimeout(g));
     }
     setVolume(e) {
         let { state: t } = e;
-        t === C.S7L.RTC_CONNECTED ? (A.volume = 0.1) : (A.volume = 1);
+        t === C.S7L.RTC_CONNECTED ? (E.volume = 0.1) : (E.volume = 1);
     }
     handleTypingStop(e) {
         let { userId: t } = e;
-        a.default.getId() === t && T();
+        a.default.getId() === t && p();
     }
     stopAudio() {
-        T();
+        p();
     }
     startAudio() {
-        if (!m()) return;
+        if (!f()) return;
         let e = c.Ay.getChannelId();
         if (null == e) return;
         let t = a.default.getId(),
             n = d.A.isTyping(e, t),
             i = h.Ay.getUserCombo(t, e),
             r = i?.multiplier ?? 1;
-        n && r >= 7 ? E || (A.loop(), (E = !0)) : T();
+        n && r >= 7 ? A || (E.loop(), (A = !0)) : p();
     }
     playAchievementUnlockSound() {
-        m() &&
+        f() &&
             (function (e) {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                     n = o.A.isConnected();
-                (g.push([e, t * (n ? 0.1 : 1)]), f());
+                (T.push([e, t * (n ? 0.1 : 1)]), m());
             })("poggermode_achievement_unlock");
     }
 }

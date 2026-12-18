@@ -9,14 +9,14 @@ var i = n(435558),
     u = n(723702),
     h = n(792205),
     C = n(731854);
-let A = { ignoredDevices: {} },
-    E = A,
+let E = { ignoredDevices: {} },
+    A = E,
     _ = !1,
+    T = {},
     g = {},
     p = {},
-    T = {},
-    m = { id: null, justChanged: !1 },
     f = { id: null, justChanged: !1 },
+    m = { id: null, justChanged: !1 },
     N = /\((.+)\)\s*$/;
 function I(e) {
     if ((0, u.uo)() === u.fg.WINDOWS) {
@@ -33,115 +33,115 @@ function S(e, t, n) {
           : e;
 }
 function O() {
-    let e = !r().isEmpty(T);
-    return (e && (T = {}), e);
+    let e = !r().isEmpty(p);
+    return (e && (p = {}), e);
 }
-class x extends s.Ay.DeviceSettingsStore {
+class L extends s.Ay.DeviceSettingsStore {
     static displayName = "ConnectedDeviceStore";
     static persistKey = "ConnectedDeviceStore";
     static migrations = [(e) => (null == e.ignoredDevices ? { ...e, ignoredDevices: {} } : e)];
     initialize(e) {
-        (this.waitFor(c.Ay, o.A, d.A), (E = e ?? A));
+        (this.waitFor(c.Ay, o.A, d.A), (A = e ?? E));
     }
     getUserAgnosticState() {
-        return E;
+        return A;
     }
     get initialized() {
         return _;
     }
     get lastDeviceConnected() {
-        return T;
-    }
-    get inputDevices() {
-        return g;
-    }
-    get lastInputSystemDevice() {
-        return m;
-    }
-    get outputDevices() {
         return p;
     }
-    get lastOutputSystemDevice() {
+    get inputDevices() {
+        return T;
+    }
+    get lastInputSystemDevice() {
         return f;
     }
+    get outputDevices() {
+        return g;
+    }
+    get lastOutputSystemDevice() {
+        return m;
+    }
 }
-let v = new x(l.h, {
+let U = new L(l.h, {
     MEDIA_ENGINE_DEVICES: function (e) {
         let { inputDevices: t, outputDevices: n } = e,
             i = {};
-        ((m.justChanged = !1),
+        ((f.justChanged = !1),
             t.forEach((e) => {
                 if (e.id === C.dx) {
                     let t = e.originalId ?? e.originalName;
-                    (t !== m.id && (m.justChanged = !0), (m.id = t));
+                    (t !== f.id && (f.justChanged = !0), (f.id = t));
                     return;
                 }
                 i[I(e)] = e.id;
             }));
         let s = {};
         if (
-            ((f.justChanged = !1),
+            ((m.justChanged = !1),
             n.forEach((e) => {
                 if (e.id === C.dx) {
                     let t = e.originalId ?? e.originalName;
-                    (t !== f.id && (f.justChanged = !0), (f.id = t));
+                    (t !== m.id && (m.justChanged = !0), (m.id = t));
                     return;
                 }
                 s[I(e)] = e.id;
             }),
             !_)
         ) {
-            ((g = i), (p = s), (_ = !0));
+            ((T = i), (g = s), (_ = !0));
             return;
         }
-        let l = Object.keys(g),
+        let l = Object.keys(T),
             a = Object.keys(i),
-            o = Object.keys(p),
+            o = Object.keys(g),
             c = Object.keys(s),
             u = r().difference(l, a),
-            A = r().difference(o, c),
-            E = r().difference(a, l),
+            E = r().difference(o, c),
+            A = r().difference(a, l),
             N = r().difference(c, o);
         return (
-            (u.length > 0 || A.length > 0) && (T = {}),
+            (u.length > 0 || E.length > 0) && (p = {}),
             d.A.isConnected() &&
-                (E.forEach((e) => {
-                    T[e] = S(T[e], e, h.E.INPUT);
+                (A.forEach((e) => {
+                    p[e] = S(p[e], e, h.E.INPUT);
                 }),
                 N.forEach((e) => {
-                    T[e] = S(T[e], e, h.E.OUTPUT);
+                    p[e] = S(p[e], e, h.E.OUTPUT);
                 })),
-            !(r().isEqual(l, a) && r().isEqual(o, c)) && ((g = i), (p = s), !0)
+            !(r().isEqual(l, a) && r().isEqual(o, c)) && ((T = i), (g = s), !0)
         );
     },
     RTC_CONNECTION_STATE: function () {
-        let e = d.A.isDisconnected() && !r().isEmpty(T);
-        return (e && (T = {}), e);
+        let e = d.A.isDisconnected() && !r().isEmpty(p);
+        return (e && (p = {}), e);
     },
     AUDIO_SET_INPUT_DEVICE: O,
     AUDIO_SET_OUTPUT_DEVICE: O,
     CONNECTED_DEVICE_SWITCH: function (e) {
         let { displayName: t, connectedDevicePreference: n, location: i } = e;
         if (n === h.f.INPUT || n === h.f.INPUT_AND_OUTPUT) {
-            let e = g[t];
+            let e = T[t];
             null != e && a.default.setInputDevice(e, { location: i });
         }
         if (n === h.f.OUTPUT || n === h.f.INPUT_AND_OUTPUT) {
-            let e = p[t];
+            let e = g[t];
             null != e && a.default.setOutputDevice(e, { location: i });
         }
-        T = {};
+        p = {};
     },
     CONNECTED_DEVICE_DONT_SWITCH: function () {
-        T = {};
+        p = {};
     },
     CONNECTED_DEVICE_IGNORE: function (e) {
         let { displayName: t } = e;
-        ((E.ignoredDevices[t] = !0), (T = {}));
+        ((A.ignoredDevices[t] = !0), (p = {}));
     },
     CONNECTED_DEVICE_NEVER_SHOW_MODAL: function (e) {
         let { neverShowModal: t } = e;
-        (t && (T = {}), (E.neverShowModal = t));
+        (t && (p = {}), (A.neverShowModal = t));
     },
 });
-n.d(t, {}, { A: v, x: I });
+n.d(t, {}, { A: U, x: I });

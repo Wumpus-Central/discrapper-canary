@@ -1,6 +1,6 @@
 var n = r(477900),
-    a = r(503698),
-    o = r.n(a),
+    o = r(503698),
+    a = r.n(o),
     s = r(805251),
     l = r(534514),
     i = r(28863),
@@ -28,14 +28,14 @@ r.d(
     {},
     {
         D: function (e) {
-            let { title: t, body: r, badge: a, className: s, textLink: p } = e,
+            let { title: t, body: r, badge: o, className: s, textLink: p } = e,
                 m = p?.external ?? !0;
             return (0, n.jsxs)("div", {
-                className: o()(u.header, s),
+                className: a()(u.header, s),
                 children: [
                     (0, n.jsxs)("div", {
                         children: [
-                            (0, n.jsx)(d, { badge: a }),
+                            (0, n.jsx)(d, { badge: o }),
                             (0, n.jsx)(l.D, { variant: "heading-sm/semibold", className: u.title, children: t }),
                         ],
                     }),

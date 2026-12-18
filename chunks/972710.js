@@ -11,13 +11,13 @@ var i = n(477900),
     m = n(192308),
     A = n(123292),
     E = n(834730),
-    S = n(793574),
-    h = n(688810),
+    h = n(793574),
+    S = n(688810),
     f = n(701273),
     p = n(669815),
     b = n(780964),
-    T = n(766075),
-    x = n(287809),
+    x = n(766075),
+    T = n(287809),
     I = n(129230),
     _ = n(927578),
     y = n(327479),
@@ -26,7 +26,7 @@ var i = n(477900),
     v = n(146587),
     j = n(583690);
 let O = [N.Dmq.PAST_DUE, N.Dmq.ACCOUNT_HOLD, N.Dmq.BILLING_RETRY],
-    P = (e) => {
+    D = (e) => {
         let { transitionState: t, onClose: n, subscription: l, analyticsLocations: r, analyticsLocation: a } = e,
             [o, u] = s.useState(!1),
             [c, m] = s.useState(!1);
@@ -85,16 +85,16 @@ n.d(
                     fromStandaloneBillingPage: a = !0,
                     analyticsLocation: d,
                 } = e,
-                g = (0, c.bG)([x.default], () => {
-                    let e = x.default.getCurrentUser();
+                g = (0, c.bG)([T.default], () => {
+                    let e = T.default.getCurrentUser();
                     return (o()(null != e, "GuildBoostingHeader: currentUser cannot be undefined"), e);
                 }),
-                { analyticsLocations: p } = (0, h.Ay)(S.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
+                { analyticsLocations: p } = (0, S.Ay)(h.A.GUILD_BOOSTING_SUBSCRIPTION_HEADER);
             if (0 === (0, _.bx)(n.additionalPlans)) return null;
             let { status: I } = n,
-                D = (0, _.$k)(n),
-                R = !D && n.isBoostOnly && O.includes(n.status);
-            if (D) t = j.v2;
+                P = (0, _.$k)(n),
+                R = !P && n.isBoostOnly && O.includes(n.status);
+            if (P) t = j.v2;
             else
                 switch (I) {
                     case N.Dmq.PAST_DUE:
@@ -119,7 +119,7 @@ n.d(
                             (0, i.jsxs)("div", {
                                 className: j.eC,
                                 children: [
-                                    (0, i.jsx)("div", { className: r()(j.Ab, { [j.aD]: D }) }),
+                                    (0, i.jsx)("div", { className: r()(j.Ab, { [j.aD]: P }) }),
                                     (0, i.jsx)("div", {
                                         children: (0, _.Uf)({
                                             subscription: n,
@@ -143,7 +143,7 @@ n.d(
                                                         O.includes(n.status) &&
                                                             (0, m.mM)(
                                                                 async () => (e) =>
-                                                                    (0, i.jsx)(P, {
+                                                                    (0, i.jsx)(D, {
                                                                         ...e,
                                                                         subscription: n,
                                                                         analyticsLocations: p,
@@ -157,7 +157,7 @@ n.d(
                                             }),
                                         (0, i.jsx)(y.A, {
                                             onClick: () =>
-                                                (0, T.openUserSettings)(
+                                                (0, x.openUserSettings)(
                                                     b.WebUserSettings.PREMIUM_GUILD_SUBSCRIPTIONS_PANEL,
                                                 ),
                                             text: v.intl.string(v.t["NQ5g/U"]),

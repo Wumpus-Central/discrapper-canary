@@ -9,8 +9,8 @@ var i = n(477900),
     u = n(335180),
     _ = n(85109),
     E = n(594061),
-    f = n(617617),
-    A = n(203982),
+    A = n(617617),
+    f = n(203982),
     h = n(652215);
 let I = (0, c.Fe)({
     createPromise: () =>
@@ -519,7 +519,7 @@ n.d(
                 { analyticsLocations: C } = (0, d.Ay)(o.A.NOTIFICATION_CENTER),
                 [O, R] = r.useState(!1),
                 [y, L] = [
-                    (0, a.bG)([f.A], () => f.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
+                    (0, a.bG)([A.A], () => A.A.settings.inbox?.currentTab ?? s.Y2.UNREADS),
                     r.useCallback((e) => {
                         E.wc.updateAsync(
                             "inbox",
@@ -532,7 +532,7 @@ n.d(
                     }, []),
                 ],
                 { showTutorial: b, setSeenTutorial: D } =
-                    ((t = (0, a.bG)([f.A], () => f.A.settings.inbox?.viewedTutorial ?? !1)),
+                    ((t = (0, a.bG)([A.A], () => A.A.settings.inbox?.viewedTutorial ?? !1)),
                     (n = r.useCallback(() => {
                         E.wc.updateAsync(
                             "inbox",
@@ -554,9 +554,9 @@ n.d(
                 );
             r.useEffect(
                 () => (
-                    A._.subscribe(h.jej.TOGGLE_INBOX, P),
+                    f._.subscribe(h.jej.TOGGLE_INBOX, P),
                     () => {
-                        A._.unsubscribe(h.jej.TOGGLE_INBOX, P);
+                        f._.unsubscribe(h.jej.TOGGLE_INBOX, P);
                     }
                 ),
                 [P],

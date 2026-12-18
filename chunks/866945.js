@@ -9,26 +9,26 @@ if (221552 == n.j) var d = n(939249);
 if (221552 == n.j) var u = n(789645);
 var h = n(558001),
     C = n(835002),
-    A = n(146587),
-    E = n(323747);
+    E = n(146587),
+    A = n(323747);
 n.d(
     t,
     {},
     {
         e: function (e) {
-            let { label: t, labelHook: n, count: s, dismissNotice: _, className: g, noticeType: p } = e,
-                T = null != _;
+            let { label: t, labelHook: n, count: s, dismissNotice: _, className: T, noticeType: g } = e,
+                p = null != _;
             r.useEffect(() => {
-                (0, h.N)(p, C.YX.VIEWED);
-            }, [p]);
-            let m = r.useCallback(() => {
-                    null != _ && (_(), (0, h.N)(p, C.YX.DISMISS));
-                }, [p, _]),
-                f = r.useCallback(() => {
-                    (n(), (0, h.N)(p, C.YX.LEARN_MORE));
-                }, [p, n]);
+                (0, h.N)(g, C.YX.VIEWED);
+            }, [g]);
+            let f = r.useCallback(() => {
+                    null != _ && (_(), (0, h.N)(g, C.YX.DISMISS));
+                }, [g, _]),
+                m = r.useCallback(() => {
+                    (n(), (0, h.N)(g, C.YX.LEARN_MORE));
+                }, [g, n]);
             return (0, i.jsxs)("div", {
-                className: l()(E.I, g),
+                className: l()(A.I, T),
                 children: [
                     (0, i.jsx)(a.CircleInformationIcon, { size: "md" }),
                     (0, i.jsx)(o.E, {
@@ -36,15 +36,15 @@ n.d(
                         color: "interactive-text-active",
                         children:
                             null != s
-                                ? A.intl.format(t, {
-                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: f, children: e }, t),
+                                ? E.intl.format(t, {
+                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                       count: s,
                                   })
-                                : A.intl.format(t, {
-                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: f, children: e }, t),
+                                : E.intl.format(t, {
+                                      hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                   }),
                     }),
-                    T && (0, i.jsx)(d.D, { className: E.b, onClick: m, children: (0, i.jsx)(u.XSmallIcon, {}) }),
+                    p && (0, i.jsx)(d.D, { className: A.b, onClick: f, children: (0, i.jsx)(u.XSmallIcon, {}) }),
                 ],
             });
         },

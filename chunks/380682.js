@@ -1,12 +1,12 @@
 var n = l(477900);
 l(582128);
-var i = l(192308);
+var r = l(192308);
 l.d(
     t,
     {},
     {
         A: function (e) {
-            (0, i.mM)(async () => {
+            (0, r.mM)(async () => {
                 let { default: t } = await Promise.all([
                     l.e(808781),
                     l.e(323079),

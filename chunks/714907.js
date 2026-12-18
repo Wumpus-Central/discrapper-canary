@@ -22,13 +22,13 @@ let g = (0, i.E2)(s.WebUserSettings.APPEARANCE_CLIENT_THEMES, {
 var m = n(582128),
     A = n(503698),
     E = n.n(A),
-    S = n(613412),
-    h = n(43990),
+    h = n(613412),
+    S = n(43990),
     f = n(534514),
     p = n(834730),
     b = n(688810),
-    T = n(139286),
-    x = n(793943),
+    x = n(139286),
+    T = n(793943),
     I = n(996254),
     _ = n(830543),
     y = n(738419),
@@ -38,9 +38,9 @@ var m = n(582128),
 function j(e) {
     let { className: t } = e,
         { analyticsLocations: n } = (0, b.Ay)();
-    (0, T.A)({
-        name: S.ImpressionNames.CUSTOM_THEMES_APPEARANCE_SETTINGS_BANNER,
-        type: S.ImpressionTypes.VIEW,
+    (0, x.A)({
+        name: h.ImpressionNames.CUSTOM_THEMES_APPEARANCE_SETTINGS_BANNER,
+        type: h.ImpressionTypes.VIEW,
         properties: { location_stack: n },
     });
     let i = (0, I.X)({ "en-US": N.default["f/cLEi"], "en-GB": N.default["f/cLEi"] }, N.default.CARxAC);
@@ -57,12 +57,12 @@ function j(e) {
             }),
             (0, l.jsx)("div", {
                 className: C.UD,
-                children: (0, l.jsx)(h.$, {
+                children: (0, l.jsx)(S.$, {
                     variant: "primary",
                     text: d.intl.string(d.t.uw9zI7),
                     onClick: function () {
                         ((0, y.b0)(y.G8.APPEARANCE_SETTINGS),
-                            (0, x.nf)(x.HP.CUSTOM_THEME, { from: x.xv.SETTING }),
+                            (0, T.nf)(T.HP.CUSTOM_THEME, { from: T.xv.SETTING }),
                             (0, _.default)());
                     },
                 }),
@@ -73,7 +73,7 @@ function j(e) {
 function O() {
     return (0, l.jsx)(j, { className: C.YH });
 }
-let P = (0, i.E2)(s.WebUserSettings.APPEARANCE_CUSTOM_THEMES_UPSELL, {
+let D = (0, i.E2)(s.WebUserSettings.APPEARANCE_CUSTOM_THEMES_UPSELL, {
     useSearchTerms: () => [d.intl.string(d.t.Ksh3ik)],
     Component: function () {
         return (0, l.jsx)(a.F, { children: (0, l.jsx)(O, {}) });
@@ -84,14 +84,14 @@ let P = (0, i.E2)(s.WebUserSettings.APPEARANCE_CUSTOM_THEMES_UPSELL, {
         return !e || t;
     },
 });
-var D = n(366010),
+var P = n(366010),
     R = n(775602),
     L = n(875317),
     U = n(97469),
     G = n(413599),
     M = n(253932),
-    V = n(818348);
-let w = (0, i.zD)(s.WebUserSettings.APPEARANCE_DARK_SIDEBAR, {
+    w = n(818348);
+let V = (0, i.zD)(s.WebUserSettings.APPEARANCE_DARK_SIDEBAR, {
     useTitle: () => d.intl.string(d.t.EpSHAQ),
     useSearchTerms: () => [d.intl.string(d.t.Ksh3ik)],
     useValue: function () {
@@ -99,7 +99,7 @@ let w = (0, i.zD)(s.WebUserSettings.APPEARANCE_DARK_SIDEBAR, {
         return (0, r.bG)([G.A, R.Ay], () => {
             let t = G.A.theme,
                 n = R.Ay.useForcedColors;
-            return e && (0, D.q)(t) && !n;
+            return e && (0, P.q)(t) && !n;
         });
     },
     usePredicate: function () {
@@ -109,14 +109,14 @@ let w = (0, i.zD)(s.WebUserSettings.APPEARANCE_DARK_SIDEBAR, {
         return (0, r.bG)([G.A, o.A], () => {
             let i = G.A.theme,
                 s = o.A.gradientPreset;
-            return !n && (0, D.q)(i) && null == s && !e && !t;
+            return !n && (0, P.q)(i) && null == s && !e && !t;
         });
     },
     useDisabled: function () {
         return (0, r.bG)([G.A, R.Ay], () => {
             let e = G.A.theme,
                 t = R.Ay.useForcedColors;
-            return e !== V.NJ.LIGHT || t;
+            return e !== w.NJ.LIGHT || t;
         });
     },
     setValue: (e) => M.l$.updateSetting(e),
@@ -179,12 +179,12 @@ function er() {
         g = (0, r.bG)([ee.default], () => ee.default.getCurrentUser()?.premiumType),
         A = (0, J.YY)(es.vB.CLIENT_THEME, g),
         E = (0, J.oB)(a),
-        S = c === es.S9.SELECTABLE || (c === es.S9.HIDDEN && E && !A),
-        h = S && E,
-        [p, T] = m.useState(!1),
-        x = m.useRef(!1);
+        h = c === es.S9.SELECTABLE || (c === es.S9.HIDDEN && E && !A),
+        S = h && E,
+        [p, x] = m.useState(!1),
+        T = m.useRef(!1);
     function I(e, n, i) {
-        if (e === en.Fc.DARK && x.current) return;
+        if (e === en.Fc.DARK && T.current) return;
         ((0, et.NA)({ [e]: n }), (0, et.qX)(e, null != i ? { backgroundGradientPresetId: i } : { theme: n }));
         let s = null != i ? `${e}-mode-${z.ju[i]}` : `${e}-mode-${n}`;
         ((0, F.X8)({ isPersisted: !0, analyticsLocations: t, themeName: s }), (0, K.cO)(), (0, K.by)());
@@ -251,22 +251,22 @@ function er() {
                                     {
                                         theme: e,
                                         size: W.ni.SIZE_48,
-                                        isSelected: ((u && !h) || null == a || (E && A)) && i === e,
+                                        isSelected: ((u && !S) || null == a || (E && A)) && i === e,
                                         onSelect: () => I(en.Fc.DARK, e, void 0),
                                     },
                                     e,
                                 ),
                             ),
-                            S &&
+                            h &&
                                 (0, l.jsx)(q.MX, {
                                     preset: W.eJ,
                                     size: W.ni.SIZE_48,
-                                    isSelected: h,
+                                    isSelected: S,
                                     onSelect: async function () {
-                                        if (h || x.current) return;
-                                        ((x.current = !0), T(!0));
+                                        if (S || T.current) return;
+                                        ((T.current = !0), x(!0));
                                         let e = await (0, X.Br)(es.vB.CLIENT_THEME);
-                                        ((x.current = !1), T(!1), e)
+                                        ((T.current = !1), x(!1), e)
                                             ? (I(en.Fc.DARK, W.eJ.theme, W.eJ.id),
                                               (0, X.VN)(es.vB.CLIENT_THEME),
                                               (0, Z.Cy)({
@@ -336,5 +336,5 @@ let em = (0, i.zD)(s.WebUserSettings.APPEARANCE_SAME_AS_DEVICE_THEME, {
     eA = (0, i.FW)(s.WebUserSettings.APPEARANCE_THEME_FIELDSET, {
         useTitle: () => d.intl.string(d.t.Ksh3ik),
         isTitleHiddenVisually: !0,
-        buildLayout: () => [em, ea, B, w, P, ed, g],
+        buildLayout: () => [em, ea, B, V, D, ed, g],
     });

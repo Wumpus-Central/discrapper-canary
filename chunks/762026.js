@@ -1,6 +1,6 @@
 var n = l(258576),
-    i = l(146587);
-function r(e) {
+    r = l(146587);
+function i(e) {
     return "published" === e ? "live" : "preview";
 }
 function a(e) {
@@ -22,15 +22,15 @@ l.d(
                       testDataToggle: null,
                       legacyLiveUsesPreview: !0,
                       fixLiveBuild: s,
-                      note: i.intl.formatToPlainString(n.default["U+jxta"], l),
+                      note: r.intl.formatToPlainString(n.default["U+jxta"], l),
                   }
                 : e.targetLive
                   ? {
                         testDataToggle: e.callerHasPreview
                             ? {
-                                  label: i.intl.string(n.default["5mm4Eu"]),
-                                  description: i.intl.formatToPlainString(n.default["7PCPT1"], { target: e.target }),
-                                  checked: "preview" === r(t),
+                                  label: r.intl.string(n.default["5mm4Eu"]),
+                                  description: r.intl.formatToPlainString(n.default["7PCPT1"], { target: e.target }),
+                                  checked: "preview" === i(t),
                                   buildFor: (e) => (e ? "auto" : "published"),
                               }
                             : null,
@@ -38,17 +38,17 @@ l.d(
                         fixLiveBuild: s,
                         note: e.callerHasPreview
                             ? null
-                            : i.intl.formatToPlainString(n.default.QhPlAe, { target: e.target }),
+                            : r.intl.formatToPlainString(n.default.QhPlAe, { target: e.target }),
                     }
                   : {
                         testDataToggle: null,
                         legacyLiveUsesPreview: !1,
                         fixLiveBuild: s,
-                        note: i.intl.formatToPlainString(n.default.LDcVj4, { target: e.target }),
+                        note: r.intl.formatToPlainString(n.default.LDcVj4, { target: e.target }),
                     };
         },
         XK: function (e, t) {
-            return i.intl.formatToPlainString(null == t ? n.default.tkCyiM : u[t], {
+            return r.intl.formatToPlainString(null == t ? n.default.tkCyiM : u[t], {
                 caller: e.caller,
                 target: e.target,
             });
@@ -78,10 +78,10 @@ l.d(
         },
         ft: function (e, t) {
             if (!e.targetHasPreview) return null;
-            let l = (e) => i.intl.string(s[e]);
+            let l = (e) => r.intl.string(s[e]);
             return e.callerHasPreview
-                ? i.intl.formatToPlainString(n.default.MZuPO3, { preview: l(r(t)), live: l(a(t)) })
-                : i.intl.formatToPlainString(n.default.Tt5ih9, { live: l(a(t)) });
+                ? r.intl.formatToPlainString(n.default.MZuPO3, { preview: l(i(t)), live: l(a(t)) })
+                : r.intl.formatToPlainString(n.default.Tt5ih9, { live: l(a(t)) });
         },
         xP: function (e) {
             let t = e?.trim() ?? "";
