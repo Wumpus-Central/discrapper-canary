@@ -140,30 +140,33 @@ function eU(e) {
             analyticsContext: s,
             categories: o,
             category: a,
-            handleCategorySelect: c,
-            isWindowFocused: u,
-            useReducedMotion: m,
-            isViewingEmojiPacks: f,
+            emojiGuildId: c,
+            handleCategorySelect: u,
+            isWindowFocused: m,
+            useReducedMotion: f,
+            isViewingEmojiPacks: h,
         } = e,
-        h = (0, ec.rm)(ew(n)),
-        E = a.type === eT.s.FAVORITES,
-        p = (0, d.yK)([P.Ay], () => (E ? P.Ay.getDisambiguatedEmojiContext().favoriteEmojisWithoutFetchingLatest : eD)),
-        I = (0, eI.S5)(p, g.oF),
-        [A, y] = l.useState(!1);
-    null == I || A || y(!0);
-    let x = !f && t === n,
-        S = !m && u,
-        j = a.type === eT.s.GUILD ? a.guild : null,
-        C = a.type === eT.s.PACK ? a.pack : null,
-        N = a.type === eT.s.GUILD || a.type === eT.s.PACK ? null : a.id,
-        v = o[n + 1],
-        b = o[n - 1],
-        R = null != C && null != b && b.type !== eT.s.PACK,
-        O = null != C && v?.type !== eT.s.PACK,
-        T = null != v && null != j && v.type !== eT.s.GUILD;
+        E = (0, ec.rm)(ew(n)),
+        p = a.type === eT.s.FAVORITES,
+        I = (0, d.yK)([P.Ay], () =>
+            p ? P.Ay.getDisambiguatedEmojiContext(c).favoriteEmojisWithoutFetchingLatest : eD,
+        ),
+        A = (0, eI.S5)(I, g.oF),
+        [y, x] = l.useState(!1);
+    null == A || y || x(!0);
+    let S = !h && t === n,
+        j = !f && m,
+        C = a.type === eT.s.GUILD ? a.guild : null,
+        N = a.type === eT.s.PACK ? a.pack : null,
+        v = a.type === eT.s.GUILD || a.type === eT.s.PACK ? null : a.id,
+        b = o[n + 1],
+        R = o[n - 1],
+        O = null != N && null != R && R.type !== eT.s.PACK,
+        T = null != N && b?.type !== eT.s.PACK,
+        k = null != b && null != C && b.type !== eT.s.GUILD;
     return (0, i.jsxs)(l.Fragment, {
         children: [
-            R ? (0, i.jsx)(eE.iQ, {}) : null,
+            O ? (0, i.jsx)(eE.iQ, {}) : null,
             (0, i.jsxs)(eE.tC, {
                 label: (function (e) {
                     switch (e.type) {
@@ -177,9 +180,9 @@ function eU(e) {
                             return e.name;
                     }
                 })(a),
-                isSelected: x,
-                isGlyph: null != N,
-                listItemProps: h,
+                isSelected: S,
+                isGlyph: null != v,
+                listItemProps: E,
                 onClick: (e) => {
                     ((0, ep.t_)(e, {
                         location: s?.location,
@@ -187,48 +190,48 @@ function eU(e) {
                         section: (0, ep.m_)(a.type),
                         categoryIndex: n,
                         numCategories: o.length,
-                        guildId: j?.id ?? null,
+                        guildId: C?.id ?? null,
                     }),
-                        c(n));
+                        u(n));
                 },
                 children: [
-                    null != j
+                    null != C
                         ? (0, i.jsx)(eh.A, {
-                              guild: j,
-                              isSelected: x,
-                              shouldAnimate: S,
+                              guild: C,
+                              isSelected: S,
+                              shouldAnimate: j,
                               isLocked: a.type === eT.s.GUILD && a.isNitroLocked,
                           })
                         : null,
-                    null != C
+                    null != N
                         ? (0, i.jsx)(ed.A, {
                               alt: "",
-                              animated: !m,
-                              shouldAnimate: S,
+                              animated: !f,
+                              shouldAnimate: j,
                               className: eR.ty,
-                              emojiId: C.representativeEmojiId,
+                              emojiId: N.representativeEmojiId,
                           })
                         : null,
-                    null != N && null != I
+                    null != v && null != A
                         ? (0, i.jsx)(
                               "div",
                               {
                                   className: r()(eL.iF, eL.gl),
                                   children: (0, i.jsx)(ed.A, {
                                       alt: "",
-                                      animated: I.animated && !m,
-                                      shouldAnimate: S,
+                                      animated: A.animated && !f,
+                                      shouldAnimate: j,
                                       className: eR.ty,
-                                      emojiId: I.id,
-                                      src: null == I.id ? I.url : void 0,
+                                      emojiId: A.id,
+                                      src: null == A.id ? A.url : void 0,
                                   }),
                               },
-                              `favorited-${(0, g.oF)(I)}`,
+                              `favorited-${(0, g.oF)(A)}`,
                           )
-                        : null != N
+                        : null != v
                           ? (0, i.jsx)(em.A, {
-                                categoryId: N,
-                                className: r()(eE.FB.categoryIcon, { [eL.Rx]: A }),
+                                categoryId: v,
+                                className: r()(eE.FB.categoryIcon, { [eL.Rx]: y }),
                                 height: 20,
                                 width: 20,
                                 size: "custom",
@@ -236,7 +239,7 @@ function eU(e) {
                           : null,
                 ],
             }),
-            T || O ? (0, i.jsx)(eE.iQ, {}) : null,
+            k || T ? (0, i.jsx)(eE.iQ, {}) : null,
         ],
     });
 }
@@ -265,28 +268,30 @@ let eG = (e) => {
             [g, x],
         ),
         j = (0, E.p)(),
-        C = (0, _.ss)(o, a, { guildId: a?.guild_id ?? c }),
-        N = l.useMemo(() => (0, R.t)(m ? (0, _.CQ)() : C, u), [C, u, m]),
-        v = l.useRef(null),
-        b = (0, d.bG)([eg.A], () => eg.A.isFocused()),
-        O = (0, d.bG)([A.Ay], () => A.Ay.useReducedMotion, []),
-        k = l.useMemo(
+        C = a?.guild_id ?? c,
+        N = (0, _.ss)(o, a, { guildId: C }),
+        v = l.useMemo(() => (0, R.t)(m ? (0, _.CQ)() : N, u), [N, u, m]),
+        b = l.useRef(null),
+        O = (0, d.bG)([eg.A], () => eg.A.isFocused()),
+        k = (0, d.bG)([A.Ay], () => A.Ay.useReducedMotion, []),
+        L = l.useMemo(
             () =>
                 ea().memoize(
                     (e, t) => {
-                        let n = N[t];
+                        let n = v[t];
                         if (null != n)
                             return (0, i.jsx)(
                                 eU,
                                 {
                                     activeIndex: y,
                                     analyticsContext: j,
-                                    categories: N,
+                                    categories: v,
                                     category: n,
                                     categoryIndex: t,
+                                    emojiGuildId: C,
                                     handleCategorySelect: S,
-                                    isWindowFocused: b,
-                                    useReducedMotion: O,
+                                    isWindowFocused: O,
+                                    useReducedMotion: k,
                                     isViewingEmojiPacks: h,
                                 },
                                 t,
@@ -294,10 +299,10 @@ let eG = (e) => {
                     },
                     (e, t) => t,
                 ),
-            [y, j, N, S, b, O, h],
+            [y, j, v, C, S, O, k, h],
         ),
-        L = 65 * (null != f),
-        P = l.useMemo(() => {
+        P = 65 * (null != f),
+        w = l.useMemo(() => {
             if (null != f)
                 return function () {
                     return (0, i.jsx)(
@@ -307,67 +312,67 @@ let eG = (e) => {
                     );
                 };
         }, [f, h, p, I]),
-        w = l.useCallback(
+        M = l.useCallback(
             (e, t) => {
-                let n = N[t],
-                    i = N[t - 1],
-                    l = N[t + 1];
+                let n = v[t],
+                    i = v[t - 1],
+                    l = v[t + 1];
                 return n.type === eT.s.PACK
                     ? 52 + 13 * (Number(null != i && i.type !== eT.s.PACK) + Number(l?.type !== eT.s.PACK))
                     : n.type === eT.s.GUILD && null != l && l.type !== eT.s.GUILD
                       ? 65
                       : 52;
             },
-            [N],
+            [v],
         ),
         {
-            nonUnicodeCategoryCount: M,
-            firstUnicodeCategoryOffsetTop: D,
-            rowCountBySection: U,
+            nonUnicodeCategoryCount: D,
+            firstUnicodeCategoryOffsetTop: U,
+            rowCountBySection: G,
         } = l.useMemo(() => {
             let e = 0,
                 t = 0,
                 n = 0,
                 i = 0;
-            N.forEach((l) => {
+            v.forEach((l) => {
                 l.type === eT.s.GUILD || l.type === eT.s.PACK
                     ? ((t += 1), (n += 1))
                     : l.type === eT.s.UNICODE
                       ? (i += 1)
                       : ((e += 1), (t += 1));
             });
-            let l = N.some((e) => e.type === eT.s.PACK) ? (N[0]?.type === eT.s.PACK ? 1 : 2) : 0,
-                s = L + 52 * t + 13 + 13 * l;
+            let l = v.some((e) => e.type === eT.s.PACK) ? (v[0]?.type === eT.s.PACK ? 1 : 2) : 0,
+                s = P + 52 * t + 13 + 13 * l;
             return { nonUnicodeCategoryCount: t, firstUnicodeCategoryOffsetTop: s, rowCountBySection: [e, n, i] };
-        }, [N, L]),
-        G = l.useCallback(() => v.current?.getSectionDescriptors()[2]?.offset.top ?? D, [D]),
-        F = l.useCallback(
+        }, [v, P]),
+        F = l.useCallback(() => b.current?.getSectionDescriptors()[2]?.offset.top ?? U, [U]),
+        K = l.useCallback(
             (e) => {
-                let t = N[e],
-                    n = N[e + 1];
+                let t = v[e],
+                    n = v[e + 1];
                 return t?.type === eT.s.GUILD && null != n && n.type !== eT.s.GUILD;
             },
-            [N],
+            [v],
         ),
         {
-            railClassName: K,
-            isShowingShortcut: H,
-            updateScrollState: V,
-            getScrollOffsetForIndex: $,
+            railClassName: H,
+            isShowingShortcut: V,
+            updateScrollState: $,
+            getScrollOffsetForIndex: B,
         } = (0, eE.gc)({
-            categoryListRef: v,
-            categoryCount: N.length,
-            hasShortcut: M >= 7,
-            getShortcutTop: G,
-            hasSeparatorAt: F,
+            categoryListRef: b,
+            categoryCount: v.length,
+            hasShortcut: D >= 7,
+            getShortcutTop: F,
+            hasSeparatorAt: K,
         }),
-        B = l.useCallback(
+        W = l.useCallback(
             (e) => {
-                (g?.(), e(M), v.current?.scrollTo(G()));
+                (g?.(), e(D), b.current?.scrollTo(F()));
             },
-            [G, M, g],
+            [F, D, g],
         ),
-        W = l.useMemo(
+        z = l.useMemo(
             () =>
                 function (e, t) {
                     return (0, i.jsx)(l.Fragment, { children: t }, e);
@@ -375,26 +380,26 @@ let eG = (e) => {
             [],
         );
     return (0, i.jsx)(ef.A, {
-        categoryListRef: v,
+        categoryListRef: b,
         expressionsListRef: n,
-        className: r()(t, K),
+        className: r()(t, H),
         store: J.Om,
-        categories: N,
+        categories: v,
         listPadding: eE.yq,
-        onScroll: V,
-        renderCategoryListItem: k,
-        renderSection: W,
-        rowCount: N.length,
-        categoryHeight: w,
-        getScrollOffsetForIndex: $,
-        rowCountBySection: U,
+        onScroll: $,
+        renderCategoryListItem: L,
+        renderSection: z,
+        rowCount: v.length,
+        categoryHeight: M,
+        getScrollOffsetForIndex: B,
+        rowCountBySection: G,
         navId: "emoji-picker-categories",
         itemIdPrefix: eP,
-        renderListHeader: P,
-        listHeaderHeight: L,
+        renderListHeader: w,
+        listHeaderHeight: P,
         children: (e) =>
-            H
-                ? (0, i.jsx)(eE.V$, { icon: eu.ReactionIcon, label: eN.intl.string(eN.t.dT0ctw), onClick: () => B(e) })
+            V
+                ? (0, i.jsx)(eE.V$, { icon: eu.ReactionIcon, label: eN.intl.string(eN.t.dT0ctw), onClick: () => W(e) })
                 : null,
     });
 };
