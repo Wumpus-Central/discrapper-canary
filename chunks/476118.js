@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 699012, Version Hash: 57a06ac22a5ac724dfc8c9512ac8e5d2b7d5b8e9`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 699019, Version Hash: f06f2880adc382489bdd1af2e2642165926f2160`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "699012";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "699019";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -19050,7 +19050,7 @@ let p9 = "isHideDevBanner",
                     className: t_()(p7.Wz, p7.mr),
                     children: [
                         (0, D.jsx)(p8, { className: p7.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "699012" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "699019" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -35114,21 +35114,32 @@ let y$ = { x: 0, y: 0, z: -1 },
         focusSequence = 0;
         unsubscribeFrameLifecycle = null;
         getCapabilitiesForSocket(e) {
-            return ((0, yB.$b)(e), this.getCapabilities());
+            let { frame: t } = (0, yB.$b)(e),
+                n = this.getConnectedRTCConnection(),
+                i = null != n && this.canUseVoiceChannel(t, n.channelId);
+            return this.buildCapabilities(i);
         }
         getParticipantsForSession(e, t) {
             let n = this.validateSession(e, t);
             return this.getParticipants(n.channelId);
         }
         getCapabilities() {
-            let e = this.getSpatialCapabilities();
+            return this.buildCapabilities(null != this.getConnectedRTCConnection());
+        }
+        buildCapabilities(e) {
             return {
                 available: !0,
-                connected: null != this.getConnectedRTCConnection(),
+                connected: e,
                 participant_updates: !0,
                 binary_speaking: !0,
-                spatial: e,
+                spatial: this.getSpatialCapabilities(),
             };
+        }
+        canUseVoiceChannel(e, t) {
+            return (
+                (0, sj.A)(e.surface) === t ||
+                (!!(0, yF.Pc)(e.applicationId) && ((0, yF.OQ)(e.applicationId) || (0, yF.v8)(e, t)))
+            );
         }
         getSpatialCapabilities() {
             let { enabled: e } = yV.A.getConfig({ location: "ConjureVoiceSessionCoordinator" }),
@@ -35173,56 +35184,51 @@ let y$ = { x: 0, y: 0, z: -1 },
         }
         start(e) {
             var t;
-            let { frame: n, frameId: i, applicationId: r, channelId: a } = this.validateFrame(e),
-                s = this.getConnectedRTCConnection(),
-                l = s?.getMediaEngineConnectionId();
-            if (null == s || null == l)
+            let { frame: n, frameId: i, applicationId: r } = this.validateFrame(e),
+                a = this.getConnectedRTCConnection(),
+                s = a?.getMediaEngineConnectionId();
+            if (null == a || null == s)
                 throw new yk.A(
                     { errorCode: V.Lw6.INVALID_CHANNEL },
                     "Join a voice channel before starting a voice session",
                 );
-            if (a !== s.channelId) {
-                if (!(0, yF.Pc)(r))
-                    throw new yk.A(
-                        { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
-                        "Only an app running in your voice channel can start a voice session",
-                    );
-                if (!(0, yF.OQ)(r) && !(0, yF.v8)(n, s.channelId))
-                    throw new yk.A(
-                        { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
-                        "This app can only start a voice session in a voice channel in the server it is installed in",
-                    );
-            }
-            let o = this.sessions.get(i);
-            null != o && this.releaseSession(o);
-            let d = o?.focusSequence ?? (st.A.isFrameVisible(i) ? ++this.focusSequence : 0),
-                c = {
+            if (!this.canUseVoiceChannel(n, a.channelId))
+                throw new yk.A(
+                    { errorCode: V.Lw6.UNAUTHORIZED_FOR_APPLICATION },
+                    (0, yF.Pc)(r)
+                        ? "This app can only start a voice session in a voice channel in the server it is installed in"
+                        : "Only an app running in your voice channel can start a voice session",
+                );
+            let l = this.sessions.get(i);
+            null != l && this.releaseSession(l);
+            let o = l?.focusSequence ?? (st.A.isFrameVisible(i) ? ++this.focusSequence : 0),
+                d = {
                     id: (0, no.A)(),
                     socketId: e.id,
                     frameId: i,
                     applicationId: r,
-                    channelId: s.channelId,
-                    rtcConnectionId: s.getRTCConnectionId(),
-                    mediaEngineConnectionId: l,
+                    channelId: a.channelId,
+                    rtcConnectionId: a.getRTCConnectionId(),
+                    mediaEngineConnectionId: s,
                     spatialEnabled: !1,
                     acoustics: {},
-                    focusSequence: d,
+                    focusSequence: o,
                     backgrounded: !st.A.isFrameVisible(i),
                     pooled: st.A.isFramePooled(i),
                     sources: [],
                     appliedUserIds: new Set(),
                     updateTimer: null,
                 };
-            if (!this.hasMediaEngineConnection(c))
+            if (!this.hasMediaEngineConnection(d))
                 throw new yk.A({ errorCode: V.Lw6.INVALID_CHANNEL }, "The voice connection is unavailable");
             return (
-                this.sessions.set(i, c),
+                this.sessions.set(i, d),
                 (this.unsubscribeFrameLifecycle ??=
                     ((t = this.handleFrameLifecycleChange),
                     st.A.addChangeListener(t),
                     () => st.A.removeChangeListener(t))),
                 G.h.dispatch({ type: "CONJURE_VOICE_ACCESS_STARTED", frameId: i, applicationId: r }),
-                c
+                d
             );
         }
         enableSpatial(e, t) {
