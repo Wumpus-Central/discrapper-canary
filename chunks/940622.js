@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(816866),
     o = n(87558),
     d = n(163697),
-    c = n(455256);
-function u(e) {
+    u = n(455256);
+function c(e) {
     (null != e.previewSrc && URL.revokeObjectURL(e.previewSrc),
         Object.values(e.layerSrcByLayerId).forEach((e) => URL.revokeObjectURL(e)));
 }
@@ -56,7 +56,7 @@ let E = (0, a.v)((e) => ({
                 let i = URL.createObjectURL(t),
                     r = { ...e.avatarDecorationAssets };
                 return (
-                    (r[t.name] = { type: c.J.AVATAR_DECORATION, name: t.name, src: i }),
+                    (r[t.name] = { type: u.J.AVATAR_DECORATION, name: t.name, src: i }),
                     {
                         ...e,
                         avatarDecorationAssets: r,
@@ -71,7 +71,7 @@ let E = (0, a.v)((e) => ({
             e((e) => {
                 let i = e.profileFrameAssets[t];
                 return (
-                    null != i && u(i),
+                    null != i && c(i),
                     {
                         ...e,
                         profileFrameAssets: { ...e.profileFrameAssets, [t]: n },
@@ -81,29 +81,13 @@ let E = (0, a.v)((e) => ({
                 );
             });
         }),
-    deleteProfileFrame: (t) =>
-        (0, s.r)(() => {
-            e((e) => {
-                let n = e.profileFrameAssets[t];
-                if (null == n) return e;
-                u(n);
-                let { [t]: i, ...r } = e.profileFrameAssets,
-                    a = e.previewProfileFrameKey === t;
-                return {
-                    ...e,
-                    profileFrameAssets: r,
-                    previewProfileFrameKey: a ? null : e.previewProfileFrameKey,
-                    previewEnabled: _({ ...e, profileFrameAssets: r }),
-                };
-            });
-        }),
     clearAssets: () =>
         (0, s.r)(() => {
             e(
                 (e) => (
                     Object.values(e.collectionAssets).forEach((e) => URL.revokeObjectURL(e.src)),
                     Object.values(e.avatarDecorationAssets).forEach((e) => URL.revokeObjectURL(e.src)),
-                    Object.values(e.profileFrameAssets).forEach(u),
+                    Object.values(e.profileFrameAssets).forEach(c),
                     {
                         collectionAssets: {},
                         avatarDecorationAssets: {},
