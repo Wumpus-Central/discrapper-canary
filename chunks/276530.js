@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698453",
-        l = "46dd054d4cbb1797585621a24df3c147d2cf3994".substring(0, 7),
+        n = "698483",
+        l = "f792df99b84291b6549f4d7c65909b5046d91308".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797551073322", !1) : null,
+        u = null != c ? (0, eQ.A)("1797552754326", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1096,11 +1096,11 @@ function e1() {
         ],
     });
 }
-var e2 = n(402651),
-    e6 = n(669067),
-    e3 = n(830543),
+var e6 = n(402651),
+    e2 = n(669067),
+    e8 = n(830543),
     e4 = n(953056);
-let e8 = new Set([
+let e3 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
@@ -1116,12 +1116,12 @@ function e9(e) {
         [g, m] = l.useState(!1);
     return (l.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (m(!0), (0, e3.default)());
+            null == eM.default.getCurrentUser() && (m(!0), (0, e8.default)());
         }
         return (
             eR.default.addChangeListener(e),
             () => {
-                (eR.default.removeChangeListener(e), e2.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
+                (eR.default.removeChangeListener(e), e6.A.resetState(), d.A.resetState(), o.A.close(), (0, u.ZQ)());
             }
         );
     }, []),
@@ -1133,15 +1133,15 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e1,
               onViewChange: function (e) {
-                  e8.has(e) || (0, e6._)(e);
+                  e3.has(e) || (0, e2._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
                           type: i.ImpressionTypes.PANE,
                           name: t,
-                          properties: { source: e2.A.getField("source") },
+                          properties: { source: e6.A.getField("source") },
                       }),
-                      e2.A.setState({ source: void 0 }));
+                      e6.A.setState({ source: void 0 }));
               },
               target: t,
               defaultTarget: ew.WebUserSettings.ACCOUNT_PANEL,
