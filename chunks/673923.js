@@ -5132,9 +5132,13 @@ function aa(e) {
         d = u.useRef(null),
         g = u.useMemo(() => (r ? t.renderState.look : null), [r, t]),
         p = u.useRef(null),
-        w = u.useRef(null),
-        v = u.useRef(null),
-        x = (function (e) {
+        w = u.useRef(0);
+    u.useLayoutEffect(() => {
+        w.current = performance.now() + 350;
+    }, []);
+    let v = u.useRef(null),
+        x = u.useRef(null),
+        b = (function (e) {
             let [t] = u.useState(e0),
                 a = (0, m.bG)([y.Ay], () => y.Ay.useReducedMotion);
             return (
@@ -5179,40 +5183,45 @@ function aa(e) {
                 t
             );
         })(p),
-        b = u.useRef(null),
-        A = u.useCallback((e) => {
+        A = u.useRef(null),
+        S = u.useCallback((e) => {
             if (0 !== e.button) return;
             e.currentTarget.setPointerCapture(e.pointerId);
             let t = e.currentTarget.getBoundingClientRect();
-            ((b.current = t),
+            ((A.current = t),
                 d.current?.press(e.clientX - t.left, e.clientY - t.top),
-                (w.current = { releasedAt: null }));
+                (v.current = { releasedAt: null }));
         }, []),
-        S = u.useCallback((e) => {
-            let t = b.current;
+        k = u.useCallback((e) => {
+            let t = A.current;
             null != t && d.current?.move(e.clientX - t.left, e.clientY - t.top);
         }, []),
-        R = u.useCallback(() => {
-            (null != w.current && (w.current.releasedAt = performance.now()), (b.current = null), d.current?.release());
+        T = u.useCallback(() => {
+            (null != v.current && (v.current.releasedAt = performance.now()), (A.current = null), d.current?.release());
         }, []),
-        k = u.useCallback(() => {
-            ((w.current = null), (b.current = null), d.current?.release());
+        M = u.useCallback(() => {
+            ((v.current = null), (A.current = null), d.current?.release());
         }, []),
-        T = u.useCallback((e) => {
-            if (("Enter" !== e.key && " " !== e.key) || (e.preventDefault(), e.repeat || null != v.current)) return;
-            ((v.current = e.key), (w.current = null));
+        E = u.useCallback((e) => {
+            if (
+                ("Enter" !== e.key && " " !== e.key) ||
+                (e.preventDefault(),
+                e.repeat || null != x.current || (!R.A.hasConsented && performance.now() < w.current))
+            )
+                return;
+            ((x.current = e.key), (v.current = null));
             let [t, a] = at(e.currentTarget);
             d.current?.press(t, a);
         }, []),
-        M = u.useCallback((e) => {
-            e.key === v.current && (e.preventDefault(), (v.current = null), d.current?.release());
-        }, []),
-        E = u.useCallback(() => {
-            null != v.current && ((v.current = null), d.current?.release());
-        }, []),
         F = u.useCallback((e) => {
-            let t = w.current?.releasedAt;
-            if (null != t && ((w.current = null), performance.now() - t < 1e3)) return;
+            e.key === x.current && (e.preventDefault(), (x.current = null), d.current?.release());
+        }, []),
+        P = u.useCallback(() => {
+            null != x.current && ((x.current = null), d.current?.release());
+        }, []),
+        L = u.useCallback((e) => {
+            let t = v.current?.releasedAt;
+            if (null != t && ((v.current = null), performance.now() - t < 1e3)) return;
             let [a, i] = at(e.currentTarget);
             d.current?.tossOnce(a, i);
         }, []);
@@ -5221,18 +5230,19 @@ function aa(e) {
         offset: 4,
         children: (0, s.jsxs)("button", {
             type: "button",
+            autoFocus: !0,
             className: ae.D,
             ref: p,
             "aria-label": c,
-            onPointerDown: A,
-            onPointerMove: S,
-            onPointerUp: R,
-            onPointerCancel: k,
-            onLostPointerCapture: R,
-            onKeyDown: T,
-            onKeyUp: M,
-            onBlur: E,
-            onClick: F,
+            onPointerDown: S,
+            onPointerMove: k,
+            onPointerUp: T,
+            onPointerCancel: M,
+            onLostPointerCapture: T,
+            onKeyDown: E,
+            onKeyUp: F,
+            onBlur: P,
+            onClick: L,
             children: [
                 null != g
                     ? (0, s.jsx)(tF, { look: g })
@@ -5257,7 +5267,7 @@ function aa(e) {
                     pixelRatio: i.orbPixelRatio,
                     fixedCoreRadius: g?.core.radius ?? null,
                     view: l,
-                    cursor: x,
+                    cursor: b,
                     onToss: h,
                 }),
             ],
@@ -6265,7 +6275,7 @@ function aR(e) {
                                 onValueChange: S.DE,
                                 onToggleMute: S.wC,
                             }),
-                            (0, s.jsx)(x.J, { onClick: n, size: "sm", autoFocus: !0 }),
+                            (0, s.jsx)(x.J, { onClick: n, size: "sm" }),
                         ],
                     }),
                     null != z && (0, s.jsx)(eQ, { title: z.title, note: z.note, icon: z.icon, onDone: $ }, z.key),
