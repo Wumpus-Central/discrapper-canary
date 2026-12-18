@@ -6531,10 +6531,11 @@
     }
   },
   {
-    "name": "2026-12-steam-friend-matching",
+    "name": "2026-12-steam-friend-matching-desktop",
     "kind": "user",
     "defaultConfig": {
-      "enabled": false
+      "enabled": false,
+      "rowStyle": "default"
     },
     "variations": {
       "0": {
@@ -6542,7 +6543,12 @@
         "variant": 0
       },
       "1": {
-        "enabled": true
+        "enabled": true,
+        "rowStyle": "default"
+      },
+      "2": {
+        "enabled": true,
+        "rowStyle": "stacked"
       }
     }
   },

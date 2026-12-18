@@ -1,4 +1,4 @@
-n.d(t, { A: () => g });
+n.d(t, { A: () => L });
 var i = n(435558),
     r = n.n(i),
     l = n(855986),
@@ -14,11 +14,14 @@ let c = {},
     h = !1,
     f = !1,
     C = null,
-    I = [];
-function p() {
+    I = [],
+    p = {},
+    T = null,
+    A = p;
+function N() {
     I = Object.values(c).filter((e) => e.reasons.some((e) => e.platform_type === d.fg2.STEAM));
 }
-function T(e) {
+function g(e) {
     let t = null != e.contact_names && e.contact_names.length >= 2 ? e.contact_names.slice(0, 2) : [];
     return {
         key: e.suggested_user.id,
@@ -29,16 +32,19 @@ function T(e) {
         reasons: e.reasons,
     };
 }
-function A() {
-    ((C = null), (c = {}), (I = []), (S = 0), (E = !1), (_ = !1), (h = !1), (f = !1));
+function m() {
+    ((C = null), (c = {}), (I = []), (T = null), (A = p), (S = 0), (E = !1), (_ = !1), (h = !1), (f = !1));
 }
-class N extends l.Ay.Store {
+class O extends l.Ay.Store {
     static displayName = "FriendSuggestionStore";
     initialize() {
         this.waitFor(o.default);
     }
     getSteamSuggestions() {
         return I;
+    }
+    getSteamMatches(e) {
+        return e === T ? A : p;
     }
     hasLoaded() {
         return h;
@@ -62,9 +68,9 @@ class N extends l.Ay.Store {
         return c[e];
     }
 }
-let g = new N(a.h, {
+let L = new O(a.h, {
     CONNECTION_OPEN: function (e) {
-        (A(),
+        (m(),
             (h = 0 === (S = e.friendSuggestionCount)),
             S > 0
                 ? ((_ = !0), !E && _ && ((E = !0), (_ = !1), u.A.fetch()))
@@ -72,16 +78,20 @@ let g = new N(a.h, {
                       arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                   })());
     },
-    LOGOUT: A,
+    LOGOUT: m,
+    STEAM_FRIEND_MATCHES_SUCCESS: function (e) {
+        if (o.default.getCurrentUser()?.id !== e.userId) return !1;
+        ((T = e.accountId), (A = Object.fromEntries(e.matches.map((e) => [e.suggested_user_id, e]))));
+    },
     LOAD_FRIEND_SUGGESTIONS: function (e) {
         ((C = e.requestId), (E = !0), (f = !1));
     },
     FRIEND_SUGGESTION_CREATE: function (e) {
-        let t = T(e.suggestion);
-        (null == c[t.key] && S++, (c = { ...c, [t.key]: t }), p());
+        let t = g(e.suggestion);
+        (null == c[t.key] && S++, (c = { ...c, [t.key]: t }), N());
     },
     FRIEND_SUGGESTION_DELETE: function (e) {
-        ((S = Math.max(0, --S)), delete c[e.suggestedUserId], p());
+        ((S = Math.max(0, --S)), delete c[e.suggestedUserId], N());
     },
     LOAD_FRIEND_SUGGESTIONS_SUCCESS: function (e) {
         var t;
@@ -95,10 +105,10 @@ let g = new N(a.h, {
             (t = e.suggestions),
             (c = r()
                 .chain(t)
-                .map((e) => T(e))
+                .map((e) => g(e))
                 .keyBy((e) => e.key)
                 .value()),
-            p(),
+            N(),
             (S = r().keys(c).length));
     },
     LOAD_FRIEND_SUGGESTIONS_FAILURE: function (e) {

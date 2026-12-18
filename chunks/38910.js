@@ -8,6 +8,8 @@ n.d(
     {},
     {
         A: {
+            cacheSteamMatches: (e, t, n) =>
+                r.h.dispatch({ type: "STEAM_FRIEND_MATCHES_SUCCESS", userId: e, accountId: t, matches: n }),
             async fetch() {
                 let e = ++s,
                     t = l.default.getCurrentUser()?.id;

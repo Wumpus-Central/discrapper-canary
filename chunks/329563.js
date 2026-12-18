@@ -12,7 +12,7 @@ let a = new i.A("libdiscore");
     }
     setTimeout(() => {
         try {
-            n(457943);
+            n(800879);
         } finally {
             n(253400).Ay.indexLoadedAsync();
         }
