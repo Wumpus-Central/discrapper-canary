@@ -25,8 +25,8 @@ var i = n(477900),
     C = n(212031),
     P = n(975571);
 n(321073);
-var y = n(481613),
-    b = n.n(y),
+var b = n(481613),
+    y = n.n(b),
     T = n(939249),
     O = n(140735),
     R = n(77729),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699306",
-        r = "82ab8f7742178d588873cb22feeae80bcc98a5f1".substring(0, 7),
+        n = "699311",
+        r = "14c9fb8093cc3b308f8a7bdbb82ebbabe758623a".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797633962175", !1) : null,
+        d = null != c ? (0, L.A)("1797634258987", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = b()?.os?.toString();
+            let e = y()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
