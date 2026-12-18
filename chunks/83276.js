@@ -21,7 +21,7 @@ var l = n(477900),
     A = n(60498),
     v = n(146587),
     P = n(901645);
-let x = new Set([y.pp.DISCOUNT, y.pp.GIFT_CARD_ADJUSTMENT]);
+let x = new Set([y.pp.DISCOUNT, y.pp.GIFT_CARD_ADJUSTMENT, y.pp.ORBS_ADJUSTMENT]);
 function _(e) {
     let { orderSummary: t } = e,
         { lines: n, total_adjustments: i } = t,
