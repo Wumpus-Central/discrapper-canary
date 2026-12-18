@@ -209,7 +209,10 @@ function I(e, t, n, r) {
                     i = null != l && (a.name.startsWith(m) || a.name.startsWith("conjure.binding.")),
                     d = F(a.name, U(t, a.dur, a.start), e),
                     c = 2 * !P.has(a.name);
-                (i && N(d, r.get(l)), a.name === u.MQ.TOTAL && N(d, s), n.push({ tree: d, rank: c, call: l }));
+                (g.has(a.name) && (c = 3),
+                    i && N(d, r.get(l)),
+                    a.name === u.MQ.TOTAL && N(d, s),
+                    n.push({ tree: d, rank: c, call: l }));
             }
             return n;
         })(e, i),
@@ -248,30 +251,30 @@ function I(e, t, n, r) {
                         let { tree: t } = e;
                         return B(t);
                     })
-                    .sort(O),
+                    .sort(S),
                 r = [],
                 s = new Map();
-            for (let { tree: t, call: a } of n) {
+            for (let { tree: t, call: a, rank: l } of n) {
                 let n = null == a ? void 0 : s.get(a);
-                for (; null != n && n.length > 0 && !S(n[n.length - 1], t);) n.pop();
+                for (; null != n && n.length > 0 && !O(n[n.length - 1], t);) n.pop();
                 if (null != n && n.length > 0) {
                     (n[n.length - 1].children.push(t), n.push(t));
                     continue;
                 }
-                for (; r.length > 0 && !S(r[r.length - 1], t);) r.pop();
-                ((r[r.length - 1] ?? e).children.push(t), null == a ? r.push(t) : s.set(a, [t]));
+                for (; r.length > 0 && !O(r[r.length - 1], t);) r.pop();
+                ((r[r.length - 1] ?? e).children.push(t), null == a ? 3 !== l && r.push(t) : s.set(a, [t]));
             }
         })(d, c),
         { hop: l, conjure: d }
     );
 }
 let P = new Set([u.Bi.APP_REQUEST, u.Bi.PREWARM_PING]);
-function O(e, t) {
+function S(e, t) {
     if (e.tree.span.start !== t.tree.span.start) return e.tree.span.start - t.tree.span.start;
     let n = x(t.tree) - x(e.tree);
     return 0 !== n ? n : e.rank - t.rank;
 }
-function S(e, t) {
+function O(e, t) {
     return (
         !(t.span.start < e.span.start || k(t) > k(e)) &&
         (t.span.name !== e.span.name || t.span.start !== e.span.start || x(t) !== x(e))

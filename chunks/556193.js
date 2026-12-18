@@ -17,9 +17,9 @@ class _ extends a.A {
             let t = await r.A.fetchChangelogConfig(),
                 n = t.body,
                 a =
-                    ((e = parseInt("699139")),
+                    ((e = parseInt("699141")),
                     Number.isNaN(e) &&
-                        (u.A.captureMessage("Trying to open a changelog for an invalid build number 699139"), (e = 0)),
+                        (u.A.captureMessage("Trying to open a changelog for an invalid build number 699141"), (e = 0)),
                     e),
                 _ = (function (e, t) {
                     let n = 0,
@@ -33,13 +33,13 @@ class _ extends a.A {
             )
                 return;
             let E = d.A.lastSeenChangelogId(),
-                f = d.A.lastSeenChangelogDate();
+                A = d.A.lastSeenChangelogDate();
             if (null != E && 0 >= o.default.compare(_, E)) return;
-            let A = await r.A.fetchChangelog(_, s.default.locale);
-            if (null == A) return;
-            if (null == f || null == d.A.lastSeenChangelogDate()) return void r.A.markChangelogAsSeen(_, A.date);
+            let f = await r.A.fetchChangelog(_, s.default.locale);
+            if (null == f) return;
+            if (null == A || null == d.A.lastSeenChangelogDate()) return void r.A.markChangelogAsSeen(_, f.date);
             if (d.A.isLocked()) return;
-            new Date(A.date) > new Date(f) && (0, c.j)();
+            new Date(f.date) > new Date(A) && (0, c.j)();
         } finally {
             i.h.dispatch({ type: "CHANGE_LOG_RESOLVED" });
         }

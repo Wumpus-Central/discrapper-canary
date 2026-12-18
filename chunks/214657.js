@@ -1,5 +1,5 @@
 (n.d(t, {
-    $n: () => A,
+    $n: () => f,
     MQ: () => m,
     sx: () => "call",
     km: () => S,
@@ -23,14 +23,14 @@ var i,
 let c = /^[a-z][a-z0-9_]*$/,
     _ = /^[A-Za-z0-9._:-]+$/,
     E = /^-?\d+(?:\.\d+)?$/,
-    f = new Set(Object.values(u)),
-    A = "api.total";
+    A = new Set(Object.values(u)),
+    f = "api.total";
 function h(e) {
     return (function (e, t, n) {
-        if ("api" === e && "" === n) return { kind: "typed", name: A, dur: t, type: "s", start: null, fields: {} };
+        if ("api" === e && "" === n) return { kind: "typed", name: f, dur: t, type: "s", start: null, fields: {} };
         let i = (function (e) {
             let [t, ...n] = e.split(";");
-            if (!t.startsWith("@") || !f.has(t.slice(1))) return null;
+            if (!t.startsWith("@") || !A.has(t.slice(1))) return null;
             let i = t.slice(1),
                 r = {},
                 a = null;
@@ -127,6 +127,9 @@ var I =
         (l.R2_ARTIFACTS_LIST = "cf.r2.artifacts.list"),
         (l.DURABLE_OBJECT_PROJECT_DATABASE_QUERY = "cf.durable_object.project_database.query"),
         (l.DURABLE_OBJECT_PROJECT_DATABASE_EXEC = "cf.durable_object.project_database.exec"),
+        (l.CACHE_PROJECT_STATE_MATCH = "cf.cache.project_state.match"),
+        (l.CACHE_SNAPSHOT_BLOBS_MATCH = "cf.cache.snapshot_blobs.match"),
+        (l.CACHE_VERIFY_KEYS_MATCH = "cf.cache.verify_keys.match"),
         l),
     T = (((o = {}).USERS_GET = "discord_api.users.get"), o),
     S = (((d = {}).MEMORY = "memory"), (d.COLO = "colo"), (d.SOURCE = "source"), d);

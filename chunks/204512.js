@@ -13,9 +13,10 @@ var r,
         (r.UNATTRIBUTED = "unattributed"),
         r);
 let a = new Map([
-    ["network", 1],
-    ["app", 2],
-]);
+        ["network", 1],
+        ["app", 2],
+    ]),
+    l = new Set(["cloudflare", "api"]);
 n.d(
     t,
     {},
@@ -36,7 +37,11 @@ n.d(
             ],
             colorSlots: [0, 7, 2, 4, 5, 1, 6, 3, 8, 9],
             categorize: (e) => e.category ?? "unattributed",
-            sharedTime: { within: (e) => "request.wait" === e.name, rank: (e) => a.get(e.category) ?? 0 },
+            sharedTime: {
+                within: (e) => "request.wait" === e.name,
+                rank: (e) => a.get(e.category) ?? 0,
+                wins: (e) => l.has(e.category),
+            },
             summary: null,
         },
     },

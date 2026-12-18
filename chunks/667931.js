@@ -205,24 +205,46 @@ n.d(
                 for (let e of n.get(null) ?? [])
                     !(function e(r) {
                         if (t?.within(r) === !0)
-                            return void (function (e, t) {
-                                let r = (function e(t) {
-                                    return [t, ...(n.get(t.id) ?? []).flatMap(e)];
-                                })(e);
-                                for (let e of r) s.set(e.id, 0);
-                                let i = [...new Set(r.flatMap(l))].sort((e, t) => e - t);
-                                for (let e = 0; e + 1 < i.length; e++) {
-                                    let n = r.filter((t) => {
+                            return void (function (e, t, r) {
+                                let i = (function e(t) {
+                                        return [t, ...(n.get(t.id) ?? []).flatMap(e)];
+                                    })(e),
+                                    a = new Map(i.map((e) => [e.id, e]));
+                                function o(t) {
+                                    let n = t === e || null == t.parent ? void 0 : a.get(t.parent);
+                                    return null == n ? [t] : [...o(n), t];
+                                }
+                                function d(e) {
+                                    let [t, n] = l(e);
+                                    return n - t;
+                                }
+                                for (let e of i) s.set(e.id, 0);
+                                let u = [...new Set(i.flatMap(l))].sort((e, t) => e - t);
+                                for (let e = 0; e + 1 < u.length; e++) {
+                                    let n = i.filter((t) => {
                                             let [n, r] = l(t);
-                                            return n <= i[e] && r >= i[e + 1];
+                                            return n <= u[e] && r >= u[e + 1];
                                         }),
                                         a = new Set(n.map((e) => e.parent)),
-                                        o = n
+                                        c = n
                                             .filter((e) => !a.has(e.id))
-                                            .reduce((e, n) => (null == e || t(n) < t(e) ? n : e), null);
-                                    null != o && s.set(o.id, (s.get(o.id) ?? 0) + i[e + 1] - i[e]);
+                                            .reduce(
+                                                (e, n) =>
+                                                    null == e ||
+                                                    (function (e, n) {
+                                                        if (t(e) !== t(n)) return t(e) < t(n);
+                                                        let [l, s] = [o(e), o(n)],
+                                                            i = l.findIndex((e, t) => e !== s[t]),
+                                                            a = d(l[i] ?? e) - d(s[i] ?? n);
+                                                        return Math.abs(a) >= 0.001 ? a > 0 : r(e) && !r(n);
+                                                    })(n, e)
+                                                        ? n
+                                                        : e,
+                                                null,
+                                            );
+                                    null != c && s.set(c.id, (s.get(c.id) ?? 0) + u[e + 1] - u[e]);
                                 }
-                            })(r, t.rank ?? (() => 0));
+                            })(r, t.rank ?? (() => 0), t.wins ?? (() => !1));
                         for (let t of n.get(r.id) ?? []) e(t);
                     })(e);
             return s;
