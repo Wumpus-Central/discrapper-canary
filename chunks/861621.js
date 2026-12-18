@@ -21,6 +21,8 @@ n.d(
                             case o.e$_.AUTHENTICATE:
                             case o.e$_.GET_PROVIDER_ACCESS_TOKEN:
                                 return { ...e, args: { ...e.args, access_token: r } };
+                            case o.e$_.SAVE_LOCAL_CLIP_EXPORT:
+                                return { ...e, args: { ...e.args, edit: r } };
                             default:
                                 return { ...e };
                         }

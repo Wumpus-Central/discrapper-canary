@@ -58,6 +58,23 @@ function s(e) {
                           ? []
                           : [{ timestamp_ms: t - a, type: n.eventType, name: n.eventName, description: n.description }];
                   })),
+        is_favorite: !0 === e.isFavorite,
+        clip_method: e.clipMethod,
+        decision: (function (e) {
+            let { decision: t } = e;
+            if (null == t) return;
+            let { signal: n } = t;
+            return {
+                signal_type: n.type,
+                importance: n.importance,
+                score: n.type === r.Gy.GAME_EVENT ? n.score : void 0,
+            };
+        })(e),
+        guild_id: e.guildId,
+        channel_id: e.channelId,
+        activity: e.activity,
+        is_posted: !0 === e.isPosted,
+        max_participants: e.max_n_participants,
     };
 }
 n.d(
@@ -71,6 +88,8 @@ n.d(
                     .filter(
                         (e) =>
                             a(e) &&
+                            (!0 !== t.favorites_only || !0 === e.isFavorite) &&
+                            (null == t.guild_id || e.guildId === t.guild_id) &&
                             (null == t.application_id || e.applicationId === t.application_id) &&
                             (null == t.game_name || e.applicationName === t.game_name) &&
                             (null == t.created_after_ms || e.createdAt >= t.created_after_ms) &&

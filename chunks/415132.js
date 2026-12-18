@@ -1,12 +1,13 @@
 (n.d(t, {
     ef: () => ey,
+    CP: () => ex,
     TE: () => em,
     Su: () => eg,
-    Ts: () => eV,
-    l0: () => ej,
+    Ts: () => eH,
+    l0: () => eW,
     oH: () => eM,
     ep: () => ep,
-    $N: () => eH,
+    $N: () => ej,
     VO: () => eG,
     t9: () => eL,
     EM: () => ev,
@@ -20,19 +21,19 @@
     yd: () => e_,
     yT: () => eE,
     h5: () => eD,
-    mN: () => ek,
-    jE: () => eF,
-    H1: () => ex,
+    mN: () => eF,
+    jE: () => eB,
+    H1: () => ek,
     XK: () => eA,
     eQ: () => ee,
     j1: () => es,
     Yy: () => ef,
     yO: () => et,
-    h$: () => ec,
+    h$: () => eu,
     GS: () => ed,
     HU: () => eo,
     YP: () => ei,
-    uL: () => eB,
+    uL: () => eV,
     Mt: () => er,
     Uh: () => ea,
 }),
@@ -44,8 +45,8 @@ var i = n(517846),
     l = n(350835),
     o = n(253932),
     d = n(994500),
-    c = n(894768),
-    u = n(787763),
+    u = n(894768),
+    c = n(787763),
     _ = n(97770),
     E = n(886705),
     f = n(669700),
@@ -387,10 +388,10 @@ function eo(e) {
 function ed(e) {
     a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { clipsQuality: e } });
 }
-function ec(e) {
+function eu(e) {
     a.h.dispatch({ type: "CLIPS_SETTINGS_UPDATE", settings: { clipsLength: e } });
 }
-function eu(e) {
+function ec(e) {
     return "string" == typeof e
         ? { errorMessage: e }
         : null != e && "object" == typeof e
@@ -410,7 +411,7 @@ async function e_(e) {
         clipMethod: t,
         request: n,
         timeline: i,
-        decision: u,
+        decision: c,
         isCandidate: f,
         session: N,
         decisionSignals: C,
@@ -447,7 +448,7 @@ async function e_(e) {
         if (k) return G.Fv.DECOUPLED;
         throw Error("No clip type available");
     })();
-    a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: F, clipMethod: t, signal: u?.signal });
+    a.h.dispatch({ type: "CLIPS_SAVE_CLIP_START", clipType: F, clipMethod: t, signal: c?.signal });
     let B = "manual" === t ? (0, A.Ak)("clip_save", 0.5) : null,
         H = performance.now(),
         Y = setTimeout(() => {
@@ -465,11 +466,11 @@ async function e_(e) {
                         decision: l,
                         isCandidate: o,
                         clipsSessionId: d,
-                        decisionSignals: c,
+                        decisionSignals: u,
                     } = e,
-                    u = b.Ay.getSettings(),
+                    c = b.Ay.getSettings(),
                     f = (0, L.C5)(i),
-                    A = f ? (0, L.xT)(u.storageLocation) : u.storageLocation,
+                    A = f ? (0, L.xT)(c.storageLocation) : c.storageLocation,
                     m = (0, q.A)(i, G.nQ.CLIP, a, l, d),
                     T = null != m.syncTimestamp ? m.syncTimestamp - m.createdAt : void 0,
                     N = (0, j.p)(T);
@@ -511,7 +512,7 @@ async function e_(e) {
                         userId: null != h.A.getCurrentUserActiveStream() ? I.default.getId() : void 0,
                         freeSpaceRequiredBytes: "auto" === i ? 5 * G.cF : 0,
                     });
-                    if (o && null != c && b.Ay.getEnableAutoclipping())
+                    if (o && null != u && b.Ay.getEnableAutoclipping())
                         try {
                             e = (function (e, t, n, i, r) {
                                 let a = e.applicationId,
@@ -519,11 +520,11 @@ async function e_(e) {
                                     l = Math.floor((t.endMs - s) / 1e3) + 1,
                                     o = s + (l - 1) * 1e3,
                                     d = n.audioModelDataPerUser[I.default.getId()];
-                                function c() {
+                                function u() {
                                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : [];
                                     return (0, V.lq)((0, V.Tv)(e, s, o), s, l).map((e) => e.value);
                                 }
-                                let u = (0, V.Q4)(a, n.gameEventData),
+                                let c = (0, V.Q4)(a, n.gameEventData),
                                     _ = (0, W.pY)(n.gameEventData, s, o).filter((e) =>
                                         Number.isFinite(e.timestamp_ms + r),
                                     );
@@ -534,20 +535,20 @@ async function e_(e) {
                                     window_end_ms: o + r,
                                     trim_start_ms: Math.round(t.trimStartMs + r),
                                     trim_end_ms: Math.round(t.trimEndMs + r),
-                                    in_game: u?.getInGameState?.(s, o) ?? [],
+                                    in_game: c?.getInGameState?.(s, o) ?? [],
                                     game_event_ts_ms: _.map((e) => Math.round(e.timestamp_ms + r)),
                                     game_event_weight: _.map((e) => e.score ?? 0),
                                     game_event_name: _.map((e) => e.eventName ?? ""),
                                     ...i,
-                                    laughter: c(d?.laughterData),
-                                    shouting: c(d?.shoutingData),
-                                    rms: c(d?.rmsData),
+                                    laughter: u(d?.laughterData),
+                                    shouting: u(d?.shoutingData),
+                                    rms: u(d?.rmsData),
                                 };
-                            })(m, r, c, P, N);
+                            })(m, r, u, P, N);
                         } catch (e) {
                             G.GU.warn("Failed to build candidate clip analytics; emitting clip_saved without them:", e);
                         }
-                    let u = O.u2(v, a, m, e);
+                    let c = O.u2(v, a, m, e);
                     if (null != d) t = JSON.parse(d);
                     else {
                         if (((m.length = n), void 0 !== l)) m.thumbnail = l;
@@ -563,7 +564,7 @@ async function e_(e) {
                         t = m;
                     }
                     return (
-                        S.default.track(Z.HAw.CLIP_SAVED, u),
+                        S.default.track(Z.HAw.CLIP_SAVED, c),
                         G.GU.info(
                             `Clip save succeeded with ${n}ms and thumbnail ${t.thumbnail.length} bytes thumbnail.`,
                         ),
@@ -586,7 +587,7 @@ async function e_(e) {
                 clipMethod: t,
                 request: n,
                 timeline: i,
-                decision: u,
+                decision: c,
                 isCandidate: f,
                 clipsSessionId: N?.id,
                 decisionSignals: C,
@@ -626,7 +627,7 @@ async function e_(e) {
                 if (
                     null != n &&
                     (function (e) {
-                        if (!c.A.getActivities(!1).some((e) => e.type === l.$.PLAYING)) return !1;
+                        if (!u.A.getActivities(!1).some((e) => e.type === l.$.PLAYING)) return !1;
                         if (e.isPrivate()) return e.recipients.every((e) => d.A.isFriend(e));
                         if (e.isGuildVocalOrThread()) {
                             let t = e.guild_id;
@@ -656,7 +657,7 @@ async function e_(e) {
                     }
             })(e));
     } catch (r) {
-        let { errorAt: e, errorMessage: n } = eu(r),
+        let { errorAt: e, errorMessage: n } = ec(r),
             i =
                 e === G.RC.BUFFER_WARMING_UP
                     ? G.RC.BUFFER_WARMING_UP
@@ -693,14 +694,14 @@ async function eE(e) {
         l = (0, q.A)(e, G.nQ.SCREENSHOT),
         o = b.Ay.getSettings().storageLocation,
         d = `${(0, _.A)(l.applicationName.substring(0, 20))}_${l.id}.jpeg`,
-        c = s.A.fileManager.join(o, d);
+        u = s.A.fileManager.join(o, d);
     if (
         (null != l.applicationId &&
-            null != (n = u.Ay.getRunningGames().find((e) => e.id === l.applicationId)) &&
+            null != (n = c.Ay.getRunningGames().find((e) => e.id === l.applicationId)) &&
             G.GU.log("Matched application ID to running game:", l.applicationId, n.name),
         null == n &&
             null != l.applicationName &&
-            null != (n = u.Ay.getRunningGames().find((e) => e.name === l.applicationName)) &&
+            null != (n = c.Ay.getRunningGames().find((e) => e.name === l.applicationName)) &&
             G.GU.log("Matched application name to running game:", l.applicationName),
         null == n && null != (n = (0, z.av)()) && G.GU.log("Using visible game for screenshot:", n.name),
         n?.windowHandle != null)
@@ -715,19 +716,19 @@ async function eE(e) {
         f = performance.now();
     try {
         null != s.A.fileManager.createDirectoryIfNotExists && (await s.A.fileManager.createDirectoryIfNotExists(o, !1));
-        let e = { ...l, filepath: c, length: 0, thumbnail: "" },
+        let e = { ...l, filepath: u, length: 0, thumbnail: "" },
             n = M(e),
-            d = (await r.saveScreenshot(c, n, 90, void 0, t)).toString("base64");
+            d = (await r.saveScreenshot(u, n, 90, void 0, t)).toString("base64");
         ((e.thumbnail = `data:image/jpeg;base64,${d}`),
             a.h.dispatch({ type: "CLIPS_SAVE_CLIP", clip: e, session: i }),
             G.GU.info(`Screenshot save took ${Math.round(performance.now() - f)}ms`),
-            G.GU.log("Successfully saved screenshot to:", c));
+            G.GU.log("Successfully saved screenshot to:", u));
     } catch (t) {
         throw (
             G.GU.error("Failed to save screenshot:", t),
             E?.stop(),
             (0, A.Ak)("clip_error", 0.5),
-            a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: e ?? "manual", ...eu(t) }),
+            a.h.dispatch({ type: "CLIPS_SAVE_CLIP_ERROR", clipMethod: e ?? "manual", ...ec(t) }),
             t
         );
     }
@@ -940,15 +941,15 @@ function eG() {
             if (!(0, R.ri)(g.Ay)) throw Error("Clips export is not supported on this platform");
             let o = performance.now();
             try {
-                ex([e.id]);
+                ek([e.id]);
                 let t = g.Ay.getMediaEngine();
                 if (!(0, Q.t_)() && (await (0, Q.so)(), !(0, Q.t_)()))
                     throw Error("discord_clips module failed to load");
                 let { filepath: i, ...o } = e;
                 a || (await ef(e.id, o));
                 let d = l ? null : (0, G._1)(e.editMetadata?.crop),
-                    c = e.editMetadata?.start ?? 0,
-                    u = e.editMetadata?.end ?? e.length / 1e3,
+                    u = e.editMetadata?.start ?? 0,
+                    c = e.editMetadata?.end ?? e.length / 1e3,
                     _ = null;
                 if (r && !l && e.type === G.nQ.CLIP)
                     try {
@@ -970,8 +971,8 @@ function eG() {
                         tracks: l
                             ? []
                             : await (0, Y.N)(e.tracks ?? [], d, s.A.clips.getClipProtocolURLFromPath(e.filepath), {
-                                  trimStartSec: c,
-                                  trimEndSec: u,
+                                  trimStartSec: u,
+                                  trimEndSec: c,
                                   watermark: _,
                               }),
                     },
@@ -1004,15 +1005,10 @@ function eG() {
                         return new Blob([l, new Uint8Array([0, 0, 0, 24]), o], { type: e.type });
                     })(i);
                 } finally {
-                    await (async function (e) {
-                        if ((0, N.xl)())
-                            try {
-                                await s.A.clips.deleteClip(e);
-                            } catch {}
-                    })(p);
+                    await ex(p);
                 }
             } finally {
-                ex(null);
+                ek(null);
                 let t = performance.now();
                 S.default.track(Z.HAw.CLIP_EXPORTED, {
                     ...O.lc(),
@@ -1024,16 +1020,22 @@ function eG() {
         })(...t),
     );
 }
-function ex(e) {
-    (0, H.T)(e);
+async function ex(e) {
+    if ((0, N.xl)())
+        try {
+            await s.A.clips.deleteClip(e);
+        } catch {}
 }
 function ek(e) {
-    a.h.dispatch({ type: "CLIPS_SET_AUTO_STASH_ENABLED", enabled: e });
+    (0, H.T)(e);
 }
 function eF(e) {
-    a.h.dispatch({ type: "CLIPS_AUTOCLIPS_STAFF_BYPASS_OVERRIDE", disabled: e });
+    a.h.dispatch({ type: "CLIPS_SET_AUTO_STASH_ENABLED", enabled: e });
 }
 function eB(e) {
+    a.h.dispatch({ type: "CLIPS_AUTOCLIPS_STAFF_BYPASS_OVERRIDE", disabled: e });
+}
+function eV(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         n = arguments.length > 2 ? arguments[2] : void 0,
         i = (0, L.C5)("auto");
@@ -1045,13 +1047,13 @@ function eB(e) {
     }
     t && S.default.track(Z.HAw.CLIPS_SETTINGS_UPDATED, { ...O.lc(), autoclips_enabled: e, location: n });
 }
-function eV(e, t) {
+function eH(e, t) {
     a.h.dispatch({ type: "CLIPS_SIGNAL_CREATED", signal: e, timestamp: t });
 }
-function eH(e) {
+function ej(e) {
     a.h.dispatch({ type: "CLIPS_ML_DETECTION", detections: e });
 }
-function ej() {
+function eW() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-    eV({ type: G.Gy.MANUAL, ...e });
+    eH({ type: G.Gy.MANUAL, ...e });
 }
