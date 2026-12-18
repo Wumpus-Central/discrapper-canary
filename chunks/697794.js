@@ -1,4 +1,4 @@
-(n.d(t, { default: () => K }), n(323874), n(14289), n(35956), n(134528), n(947204));
+(n.d(t, { default: () => $ }), n(323874), n(14289), n(35956), n(134528), n(947204));
 var i = n(607399),
     r = n(696292),
     a = n(73153),
@@ -45,17 +45,20 @@ var P = n(46653),
 async function W(e, t, n) {
     await a.h.dispatch({ type: "INVITE_MODAL_OPEN", invite: e, code: t, context: j.BRT.APP, invite_instance_id: n });
 }
+function Y(e, t) {
+    return e?.replace(/\/+$/, "") === j.BVt.FEATURE(t);
+}
 (n(758836), n(188275));
-let Y = { skipExtensionCheck: void 0, analyticsLocations: [] };
-function K(e) {
+let K = { skipExtensionCheck: void 0, analyticsLocations: [] };
+function $(e) {
     let {
             skipExtensionCheck: t,
             analyticsLocations: a,
-            messageId: K,
-            channelId: $,
-        } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Y,
-        z = (0, h.br)(e);
-    if (null != z && (z.type === A.I.INVITE || z.type === A.I.EMBEDDED_ACTIVITY_INVITE))
+            messageId: $,
+            channelId: z,
+        } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : K,
+        X = (0, h.br)(e);
+    if (null != X && (X.type === A.I.INVITE || X.type === A.I.EMBEDDED_ACTIVITY_INVITE))
         return (e) => (
             e?.preventDefault(),
             !(async function (e, t) {
@@ -80,20 +83,20 @@ function K(e) {
                     d = r.roles.some((e) => !n.has(e.id));
                 }
                 l && !d ? o.Ay.transitionToInvite(r, { forceTransition: !0 }) : await W(r, n, i);
-            })(z, K),
+            })(X, $),
             !0
         );
     if (
-        null != z &&
-        (z.type === A.I.APP_DIRECTORY_PROFILE ||
-            z.type === A.I.APP_DIRECTORY_STOREFRONT ||
-            z.type === A.I.APP_DIRECTORY_STOREFRONT_SKU)
+        null != X &&
+        (X.type === A.I.APP_DIRECTORY_PROFILE ||
+            X.type === A.I.APP_DIRECTORY_STOREFRONT ||
+            X.type === A.I.APP_DIRECTORY_STOREFRONT_SKU)
     )
         return (t) => {
             t?.preventDefault();
-            let { code: r } = z,
+            let { code: r } = X,
                 { applicationId: a, skuId: s } =
-                    z.type === A.I.APP_DIRECTORY_PROFILE || z.type === A.I.APP_DIRECTORY_STOREFRONT
+                    X.type === A.I.APP_DIRECTORY_PROFILE || X.type === A.I.APP_DIRECTORY_STOREFRONT
                         ? { applicationId: r, skuId: void 0 }
                         : ((0, c.u)(r) ?? { applicationId: void 0, skuId: void 0 }),
                 l = k.A.getGuildId() ?? void 0;
@@ -115,17 +118,17 @@ function K(e) {
                               t({
                                   tab: i.APPS,
                                   applicationId: a,
-                                  section: (0, T.A)(r, z.type === A.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
+                                  section: (0, T.A)(r, X.type === A.I.APP_DIRECTORY_PROFILE ? r.ABOUT : r.STORE),
                                   skuId: s,
                               });
                           })),
                 !0
             );
         };
-    if (null != z && z.type === A.I.ACTIVITY_BOOKMARK)
+    if (null != X && X.type === A.I.ACTIVITY_BOOKMARK)
         return (e) => {
             e?.preventDefault();
-            let { code: t, url: n } = z,
+            let { code: t, url: n } = X,
                 i = _.A.getApplication(t),
                 r = new URL(n),
                 l = r.searchParams.get("referrer_id") ?? void 0,
@@ -150,10 +153,10 @@ function K(e) {
                 !0)
             );
         };
-    if (null != z && z.type === A.I.GUILD_PRODUCT)
+    if (null != X && X.type === A.I.GUILD_PRODUCT)
         return (e) => {
             e?.preventDefault();
-            let [t, i] = z.code.split("-");
+            let [t, i] = X.code.split("-");
             return (
                 Promise.all([n.e(521574), n.e(749607)])
                     .then(n.bind(n, 811546))
@@ -164,9 +167,9 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === A.I.SOCIAL_LAYER_STOREFRONT)
+    if (null != X && X.type === A.I.SOCIAL_LAYER_STOREFRONT)
         return (e) => {
-            let t = (0, b.rg)(z.code);
+            let t = (0, b.rg)(X.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -194,9 +197,9 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === A.I.SOCIAL_LAYER_STOREFRONT_APP)
+    if (null != X && X.type === A.I.SOCIAL_LAYER_STOREFRONT_APP)
         return (e) => {
-            let t = (0, b.rg)(z.code);
+            let t = (0, b.rg)(X.code);
             if (null == t) return !1;
             let i = t.scopeId;
             if (t.skuIds.length > 1)
@@ -226,22 +229,22 @@ function K(e) {
                     !0
                 );
         };
-    if (null != z && z.type === A.I.QUESTS_EMBED && (0, O.s)())
+    if (null != X && X.type === A.I.QUESTS_EMBED && (0, O.s)())
         return (e) => {
             e?.preventDefault();
-            let { search: t } = V.A.toURLSafe(z.url) ?? {};
+            let { search: t } = V.A.toURLSafe(X.url) ?? {};
             if (null != t) {
                 let e = new URLSearchParams(t);
                 (e.get("sort"), e.get("filter"));
             }
-            return ((0, R.m)({ fromContent: r.u.QUEST_SHARE_LINK, questId: z.code }), !0);
+            return ((0, R.m)({ fromContent: r.u.QUEST_SHARE_LINK, questId: X.code }), !0);
         };
-    if (null != z && z.type === A.I.GAME_PROFILE)
+    if (null != X && X.type === A.I.GAME_PROFILE)
         return (e) => {
             e?.preventDefault();
             let { GameProfileSources: t } = n(409626),
-                i = z.code,
-                r = null != $ && null != K ? G.A.getMessage($, K)?.author.id : void 0;
+                i = X.code,
+                r = null != z && null != $ ? G.A.getMessage(z, $)?.author.id : void 0;
             return (
                 Promise.resolve()
                     .then(n.bind(n, 60465))
@@ -257,23 +260,23 @@ function K(e) {
                 !0
             );
         };
-    if (null != z && z.type === A.I.CONJURE_PROJECT) {
+    if (null != X && X.type === A.I.CONJURE_PROJECT) {
         let { default: e, canConjureProjectAboutOpen: t } = n(436030),
-            i = (0, I.iW)(z.url);
-        if (t(z.code, i)) return (t) => !!e(t?.currentTarget, z.code, i, $) && (t?.preventDefault(), !0);
+            i = (0, I.iW)(X.url);
+        if (t(X.code, i)) return (t) => !!e(t?.currentTarget, X.code, i, z) && (t?.preventDefault(), !0);
     }
-    let { host: X, hostname: q, pathname: Q, search: J, hash: Z } = V.A.toURLSafe(e) ?? {},
-        ee = V.A.isDiscordHostname(q ?? null) || V.A.isDiscordLocalhost(X ?? null, q ?? null);
-    if (ee && (Q?.startsWith("/application-directory") || Q?.startsWith("/discovery/applications"))) {
-        let e = Q.split("/"),
-            t = Q?.startsWith("/discovery/applications"),
+    let { host: q, hostname: Q, pathname: J, search: Z, hash: ee } = V.A.toURLSafe(e) ?? {},
+        et = V.A.isDiscordHostname(Q ?? null) || V.A.isDiscordLocalhost(q ?? null, Q ?? null);
+    if (et && (J?.startsWith("/application-directory") || J?.startsWith("/discovery/applications"))) {
+        let e = J.split("/"),
+            t = J?.startsWith("/discovery/applications"),
             i = e[t ? 3 : 2],
             r = "search" === i,
             a = t && "categories" === i && "featured" !== e[4];
         return (t) => {
             let i, s, l;
             if ((t?.preventDefault(), r)) {
-                let e = new URLSearchParams(J);
+                let e = new URLSearchParams(Z);
                 ((i = e.get("q") ?? void 0), (s = e.get("category_id") ?? void 0), (l = e.get("page") ?? void 0));
             } else a && (s = e[4]);
             return (
@@ -293,14 +296,14 @@ function K(e) {
             );
         };
     }
-    if (null != Q && ee && V.A.isAppRoute(Q)) {
+    if (null != J && et && V.A.isAppRoute(J)) {
         let e = { navigationReplace: !1, openChannel: !0 };
         return (
-            null != J && (e.search = J), null != Z && (e.hash = Z), (t) => (t?.preventDefault(), (0, C.Q)(Q, e), !0)
+            null != Z && (e.search = Z), null != ee && (e.hash = ee), (t) => (t?.preventDefault(), (0, C.Q)(J, e), !0)
         );
     }
-    if (ee && Q?.startsWith("/users/")) {
-        let e = Q.match(/^\/users\/(\d+)/);
+    if (et && J?.startsWith("/users/")) {
+        let e = J.match(/^\/users\/(\d+)/);
         if (null != e) {
             let t = e[1];
             return (e) => (
@@ -315,24 +318,24 @@ function K(e) {
             );
         }
     }
-    if (null != Q && ee) {
+    if (null != J && et) {
         let { getOAuth2AuthorizeProps: t, openOAuth2ModalWithCreateGuildModal: i } = n(610056),
             r = t(e);
         if (null != r)
             return (e) => (
                 e?.preventDefault(),
-                null != z &&
-                    z.type === A.I.APP_OAUTH2_LINK &&
+                null != X &&
+                    X.type === A.I.APP_OAUTH2_LINK &&
                     u.Ay.trackWithMetadata(j.HAw.APP_OAUTH2_LINK_EMBED_URL_CLICKED, { application_id: r.clientId }),
                 i(r),
                 !0
             );
     }
-    let et = (0, N.SK)(Q);
-    if (null != Q && ee && null != et)
+    let en = (0, N.SK)(J);
+    if (null != J && et && null != en)
         return (e) => {
             e?.preventDefault();
-            let { guildId: t, guildEventId: i } = et;
+            let { guildId: t, guildEventId: i } = en;
             return (
                 !(async function (e, t) {
                     function i() {
@@ -365,18 +368,18 @@ function K(e) {
                 !0
             );
         };
-    if (ee && Q?.startsWith("/settings/")) {
+    if (et && J?.startsWith("/settings/")) {
         let { openUserSettings: e } = n(766075),
             { parseSettingsUrl: t, trackParseSettingsUrl: i } = n(718446);
         return (n) => {
             n?.preventDefault();
-            let r = t({ path: Q, search: J });
+            let r = t({ path: J, search: Z });
             return (
                 i(r, "link_click"), e(r.target, { analyticsLocations: a, path: r.path, searchParams: r.params }), !0
             );
         };
     }
-    if (ee && Q === j.BVt.FEATURE("badges"))
+    if (et && J === j.BVt.FEATURE("badges"))
         return (e) => (
             e?.preventDefault(),
             Promise.all([
@@ -388,13 +391,57 @@ function K(e) {
             }),
             !0
         );
-    let en = j.BVt.FEATURE("authorized-apps");
-    if (ee && (Q === en || Q === `${en}/`)) {
+    if (et && Y(J, "checkpoint"))
+        return (e) => (
+            e?.preventDefault(),
+            !(async function () {
+                let { openCheckpointFromLink: e } = await Promise.all([
+                    n.e(616090),
+                    n.e(796662),
+                    n.e(25343),
+                    n.e(125729),
+                    n.e(887093),
+                    n.e(264236),
+                    n.e(149522),
+                    n.e(287383),
+                    n.e(170653),
+                    n.e(398793),
+                    n.e(784103),
+                    n.e(499865),
+                    n.e(126780),
+                    n.e(88160),
+                    n.e(729012),
+                    n.e(230834),
+                    n.e(858337),
+                    n.e(366651),
+                    n.e(692484),
+                    n.e(97210),
+                    n.e(678050),
+                    n.e(3131),
+                    n.e(434691),
+                    n.e(778209),
+                    n.e(427527),
+                    n.e(593020),
+                    n.e(334119),
+                    n.e(901922),
+                    n.e(91145),
+                    n.e(288688),
+                    n.e(339325),
+                    n.e(407327),
+                    n.e(961531),
+                    n.e(47870),
+                ]).then(n.bind(n, 481741));
+                e();
+            })(),
+            !0
+        );
+    let ei = j.BVt.FEATURE("authorized-apps");
+    if (et && (J === ei || J === `${ei}/`)) {
         let { openUserSettings: e } = n(766075),
             { WebUserSettings: t } = n(780964);
         return (n) => (n?.preventDefault(), e(t.AUTHORIZED_APPS_CATEGORY, { analyticsLocations: a }), !0);
     }
-    if (ee && Q?.replace(/\/+$/, "") === j.BVt.FEATURE("gift"))
+    if (et && Y(J, "gift"))
         return (e) => (
             e?.preventDefault(),
             (async () => {
@@ -408,9 +455,9 @@ function K(e) {
             })(),
             !0
         );
-    if (ee && Q?.startsWith("/playground")) {
+    if (et && J?.startsWith("/playground")) {
         let { parsePlaygroundUrl: e } = n(682492),
-            { collection: t, story: i, controlOverrides: r } = e(Q, J);
+            { collection: t, story: i, controlOverrides: r } = e(J, Z);
         return (e) => (
             e?.preventDefault(),
             Promise.all([n.e(60800), n.e(129263)])
@@ -422,12 +469,12 @@ function K(e) {
             !0
         );
     }
-    if (ee && Q?.startsWith("/discovery/quests"))
+    if (et && J?.startsWith("/discovery/quests"))
         return (e) => (e?.preventDefault(), (0, R.m)({ fromContent: r.u.QUEST_BADGE }), !0);
-    if (ee && Q?.startsWith("/quest-home"))
-        return (e) => (e?.preventDefault(), (0, y.pX)(j.BVt.QUEST_HOME, { search: J, hash: Z }), !0);
-    if (ee && Q?.startsWith("/quest-bar-preview")) {
-        let e = new URLSearchParams(J ?? "").get("ad_creative_ids");
+    if (et && J?.startsWith("/quest-home"))
+        return (e) => (e?.preventDefault(), (0, y.pX)(j.BVt.QUEST_HOME, { search: Z, hash: ee }), !0);
+    if (et && J?.startsWith("/quest-bar-preview")) {
+        let e = new URLSearchParams(Z ?? "").get("ad_creative_ids");
         if (null != e)
             return (t) => (
                 t?.preventDefault(),
@@ -441,13 +488,13 @@ function K(e) {
                 !0
             );
     }
-    return ee && Q?.startsWith("/quest-preview")
+    return et && J?.startsWith("/quest-preview")
         ? (e) => (
               e?.preventDefault(),
-              (0, y.pX)(j.BVt.QUEST_HOME + `?tab=preview_tool&quest_id=${Q.split("/").at(-1)}`),
+              (0, y.pX)(j.BVt.QUEST_HOME + `?tab=preview_tool&quest_id=${J.split("/").at(-1)}`),
               !0
           )
-        : ee && Q?.startsWith("/discovery/servers")
+        : et && J?.startsWith("/discovery/servers")
           ? (e) => (
                 e?.preventDefault(),
                 Promise.resolve()

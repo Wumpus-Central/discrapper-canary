@@ -1,20 +1,20 @@
-var n = i(477900),
-    a = i(582128);
-if (221552 == i.j) var s = i(806163);
-var o = i(231723),
-    r = i(192308),
-    c = i(793574),
-    u = i(669815),
-    l = i(10088),
-    f = i(507263),
-    h = i(615405),
-    A = i(166403),
-    d = i(723702),
-    p = i(485140),
-    m = i(990820),
-    g = i(652215);
+var i = n(477900),
+    a = n(582128);
+if (221552 == n.j) var o = n(806163);
+var s = n(231723),
+    c = n(192308),
+    r = n(793574),
+    u = n(669815),
+    l = n(546577),
+    f = n(507263),
+    h = n(615405),
+    A = n(166403),
+    d = n(723702),
+    p = n(485140),
+    m = n(990820),
+    g = n(652215);
 function y() {
-    return [o.SY, "popout"].some((e) => (0, r.kB)(m.I, e));
+    return [s.SY, "popout"].some((e) => (0, c.kB)(m.I, e));
 }
 let L = null;
 function E() {
@@ -29,24 +29,24 @@ function E() {
                                   if (h.A.isSubscriptionFetching)
                                       return void (await new Promise((e) => {
                                           function t() {
-                                              (clearTimeout(n),
-                                                  A.A.removeChangeListener(i),
-                                                  h.A.removeChangeListener(i),
+                                              (clearTimeout(i),
+                                                  A.A.removeChangeListener(n),
+                                                  h.A.removeChangeListener(n),
                                                   e());
                                           }
-                                          function i() {
+                                          function n() {
                                               (A.A.hasFetchedSubscriptions() || !h.A.isSubscriptionFetching) && t();
                                           }
-                                          let n = setTimeout(t, 1e4);
-                                          (A.A.addChangeListener(i), h.A.addChangeListener(i), i());
+                                          let i = setTimeout(t, 1e4);
+                                          (A.A.addChangeListener(n), h.A.addChangeListener(n), n());
                                       }));
                                   await (async function (e) {
                                       let t,
-                                          i = new Promise((e) => {
+                                          n = new Promise((e) => {
                                               t = setTimeout(e, 1e4);
                                           });
                                       try {
-                                          await Promise.race([e, i]);
+                                          await Promise.race([e, n]);
                                       } catch {
                                       } finally {
                                           clearTimeout(t);
@@ -57,7 +57,7 @@ function E() {
                               y() ||
                                   (0, p.i)(() =>
                                       (0, m.A)({
-                                          analyticsLocations: [c.A.DEEPLINK],
+                                          analyticsLocations: [r.A.DEEPLINK],
                                           analyticsLocation: g.ThZ.DEEP_LINK,
                                           analyticsObject: { page: g.liQ.NITRO_HOME },
                                       }),
@@ -69,7 +69,7 @@ function E() {
               })()),
           L);
 }
-i.d(
+n.d(
     t,
     {},
     {
@@ -78,21 +78,14 @@ i.d(
             return (
                 a.useEffect(() => {
                     (0, f.B)(() => {
-                        var e;
                         (0, d.xl)()
                             ? E()
-                            : ((e = (e) => {
+                            : (0, l.z)(t, (e) => {
                                   e !== g.fAW.OPEN && E();
-                              }),
-                              l.A.getState(t) !== g.fAW.OPENING
-                                  ? e(l.A.getState(t))
-                                  : l.A.addChangeListener(function i() {
-                                        let n = l.A.getState(t);
-                                        n !== g.fAW.OPENING && (l.A.removeChangeListener(i), e(n));
-                                    }));
+                              });
                     });
                 }, [t]),
-                (0, n.jsx)(s.rd, { to: g.BVt.NITRO_HOME })
+                (0, i.jsx)(o.rd, { to: g.BVt.NITRO_HOME })
             );
         },
         openGiftSelectionModalFromLink: E,

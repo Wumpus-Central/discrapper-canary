@@ -313,7 +313,7 @@ let W =
                                     n.e(267526),
                                     n.e(441674),
                                     n.e(669174),
-                                    n.e(490514),
+                                    n.e(62393),
                                     n.e(967062),
                                     n.e(408734),
                                     n.e(306968),
@@ -325,21 +325,23 @@ let W =
                                     n.e(424199),
                                     n.e(125729),
                                     n.e(927719),
+                                    n.e(149522),
                                     n.e(893928),
-                                    n.e(480156),
+                                    n.e(398740),
                                     n.e(170653),
-                                    n.e(958428),
                                     n.e(398793),
+                                    n.e(958428),
+                                    n.e(784103),
                                     n.e(53374),
                                     n.e(834386),
                                     n.e(56021),
-                                    n.e(784103),
                                     n.e(599173),
                                     n.e(346102),
                                     n.e(614784),
                                     n.e(187856),
                                     n.e(693832),
                                     n.e(130674),
+                                    n.e(499865),
                                     n.e(68904),
                                     n.e(86721),
                                     n.e(919307),
@@ -356,9 +358,9 @@ let W =
                                     n.e(28852),
                                     n.e(356296),
                                     n.e(698547),
+                                    n.e(427527),
                                     n.e(562168),
                                     n.e(401518),
-                                    n.e(427527),
                                     n.e(24889),
                                     n.e(213924),
                                     n.e(902938),
@@ -883,8 +885,8 @@ var eq = n(964661),
     e6 = n(564785),
     e8 = n(765671),
     e7 = n(573999);
-function e5() {}
-function e4(e) {
+function e9() {}
+function e5(e) {
     let { icon: t, label: n, selected: l = !1, decoration: o, showHoverGradient: a = !1, ref: r } = e,
         { width: i, ref: s } = (0, e8.Ay)(),
         u = (0, eQ.A)(r, s);
@@ -892,7 +894,7 @@ function e4(e) {
         ref: u,
         type: "button",
         className: eZ()(e7.pc, { [e7.EV]: l }),
-        onClick: e5,
+        onClick: e9,
         children: [
             a && (0, d.jsx)(e6.ls, { eventTargetRef: s, isNitro: !0, contentWidth: i }),
             (0, d.jsxs)("span", {
@@ -911,7 +913,7 @@ function e4(e) {
         ],
     });
 }
-function e9(e) {
+function e4(e) {
     let {
             tabLabel: t = "Nitro",
             selected: n = !1,
@@ -920,7 +922,7 @@ function e9(e) {
             nitroRowRef: a,
             wrapNitroRow: r,
         } = e,
-        i = (0, d.jsx)(e4, {
+        i = (0, d.jsx)(e5, {
             ref: a,
             icon: e0.NitroWheelIcon,
             label: t,
@@ -931,10 +933,10 @@ function e9(e) {
     return (0, d.jsxs)("nav", {
         className: e7.C$,
         children: [
-            (0, d.jsx)(e4, { icon: e2.FriendsIcon, label: "Friends" }),
+            (0, d.jsx)(e5, { icon: e2.FriendsIcon, label: "Friends" }),
             null != r ? r(i) : i,
-            (0, d.jsx)(e4, { icon: e1.ShopIcon, label: "Shop" }),
-            (0, d.jsx)(e4, { icon: e3.QuestsIcon, label: "Quests" }),
+            (0, d.jsx)(e5, { icon: e1.ShopIcon, label: "Shop" }),
+            (0, d.jsx)(e5, { icon: e3.QuestsIcon, label: "Quests" }),
         ],
     });
 }
@@ -998,7 +1000,7 @@ let tn = "playground-premium-tab-popover",
                 F(tn, s.oW.PREMIUM_TAB_POPOVER, "playground-premium-tab-popover-promotion", l)),
             );
             let I = a.useRef(null);
-            return (0, d.jsx)(e9, {
+            return (0, d.jsx)(e4, {
                 selected: !0,
                 nitroRowRef: I,
                 wrapNitroRow: (e) => (0, d.jsx)(te.A, { targetElementRef: I, dismissPopover: tt, children: e }),
@@ -1178,7 +1180,7 @@ let tA = {
                                                 n.e(267526),
                                                 n.e(441674),
                                                 n.e(669174),
-                                                n.e(490514),
+                                                n.e(62393),
                                                 n.e(967062),
                                                 n.e(408734),
                                                 n.e(306968),
@@ -1190,21 +1192,23 @@ let tA = {
                                                 n.e(424199),
                                                 n.e(125729),
                                                 n.e(927719),
+                                                n.e(149522),
                                                 n.e(893928),
-                                                n.e(480156),
+                                                n.e(398740),
                                                 n.e(170653),
-                                                n.e(958428),
                                                 n.e(398793),
+                                                n.e(958428),
+                                                n.e(784103),
                                                 n.e(53374),
                                                 n.e(834386),
                                                 n.e(56021),
-                                                n.e(784103),
                                                 n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
                                                 n.e(187856),
                                                 n.e(693832),
                                                 n.e(130674),
+                                                n.e(499865),
                                                 n.e(68904),
                                                 n.e(86721),
                                                 n.e(919307),
@@ -1221,9 +1225,9 @@ let tA = {
                                                 n.e(28852),
                                                 n.e(356296),
                                                 n.e(698547),
+                                                n.e(427527),
                                                 n.e(562168),
                                                 n.e(401518),
-                                                n.e(427527),
                                                 n.e(24889),
                                                 n.e(213924),
                                                 n.e(902938),
@@ -1364,7 +1368,7 @@ let tA = {
                                                 n.e(267526),
                                                 n.e(441674),
                                                 n.e(669174),
-                                                n.e(490514),
+                                                n.e(62393),
                                                 n.e(967062),
                                                 n.e(408734),
                                                 n.e(306968),
@@ -1376,21 +1380,23 @@ let tA = {
                                                 n.e(424199),
                                                 n.e(125729),
                                                 n.e(927719),
+                                                n.e(149522),
                                                 n.e(893928),
-                                                n.e(480156),
+                                                n.e(398740),
                                                 n.e(170653),
-                                                n.e(958428),
                                                 n.e(398793),
+                                                n.e(958428),
+                                                n.e(784103),
                                                 n.e(53374),
                                                 n.e(834386),
                                                 n.e(56021),
-                                                n.e(784103),
                                                 n.e(599173),
                                                 n.e(346102),
                                                 n.e(614784),
                                                 n.e(187856),
                                                 n.e(693832),
                                                 n.e(130674),
+                                                n.e(499865),
                                                 n.e(68904),
                                                 n.e(86721),
                                                 n.e(919307),
@@ -1407,9 +1413,9 @@ let tA = {
                                                 n.e(28852),
                                                 n.e(356296),
                                                 n.e(698547),
+                                                n.e(427527),
                                                 n.e(562168),
                                                 n.e(401518),
-                                                n.e(427527),
                                                 n.e(24889),
                                                 n.e(213924),
                                                 n.e(902938),
@@ -1652,7 +1658,7 @@ let tA = {
                                 acknowledgedBadgeCopy: e.acknowledgedBadgeCopy,
                                 isDismissed: e.isDismissed,
                             });
-                            return (0, d.jsx)(e9, {
+                            return (0, d.jsx)(e4, {
                                 tabLabel: e.tabLabel,
                                 selected: e.selected,
                                 decoration: t,
@@ -1704,7 +1710,7 @@ let tA = {
                                     })),
                                     F(ta, s.oW.PREMIUM_TAB_TOOLTIP, "playground-premium-tab-tooltip-promotion", l)),
                                 ),
-                                (0, d.jsx)(e9, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(to.A, { children: e }) })
+                                (0, d.jsx)(e4, { selected: !0, wrapNitroRow: (e) => (0, d.jsx)(to.A, { children: e }) })
                             );
                         },
                         ControlsExtension: () => (0, d.jsx)(U, { componentType: s.oW.PREMIUM_TAB_TOOLTIP }),
