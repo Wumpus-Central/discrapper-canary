@@ -136,7 +136,7 @@ t.d(
                               appChannels: t.appChannels.slice(0, 5).map((e) => {
                                   let { id: n, name: t, view: l } = e,
                                       a = c(n) ?? t;
-                                  return { ...u(a, l), existing: { currentName: a, recordedName: t } };
+                                  return { ...u(a, l), existing: { id: n, currentName: a, recordedName: t } };
                               }),
                           })
                         : (function (e, n) {
