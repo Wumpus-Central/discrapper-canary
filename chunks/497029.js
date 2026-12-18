@@ -11,11 +11,11 @@ let u = new s.A("uploadRtcLogFiles");
 var _ = n(487329);
 (n(477900), n(582128));
 let E = {};
-function A(e, t) {
+function f(e, t) {
     let n = e.length > t ? t : e.length;
     return e.substring(0, n).padEnd(t, " ");
 }
-var f = n(734057),
+var A = n(734057),
     h = n(53943);
 n(321073);
 var I = n(435558),
@@ -95,8 +95,8 @@ ${s}`;
                     u,
                     _,
                     E,
-                    A,
                     f,
+                    A,
                     h,
                     { index: I, timestamp: m, logs: S, nativeLogs: N, serverTrace: C } = i,
                     O = 0 === I ? (p().find(S, (e) => e.log.indexOf("Logger loaded") >= 0)?.timestamp ?? e) : m,
@@ -160,7 +160,7 @@ ${s}`;
                                     !(E = (!l && e.emoji === `\u{1F3A8}`) || !1 === e.shouldKeep),
                             ))),
                         (d = O),
-                        (A = (function (e) {
+                        (f = (function (e) {
                             let t = [];
                             for (let n = 0; n < e.length; n++) {
                                 let i = e[n],
@@ -176,12 +176,14 @@ ${s}`;
                             log: `${e.emoji.length > 0 ? `${e.emoji} ` : ""}${e.prefix}${e.log}
 `,
                         }))),
-                        (f = p().max(A.map((e) => e.totalTime.length)) ?? 0),
-                        (h = p().max(A.map((e) => e.deltaTime.length)) ?? 0),
-                        A.map((e) => {
-                            let { totalTime: t, deltaTime: n, log: i } = e;
-                            return `${p().padStart(t, f)} ${p().padStart(n, h)} ${i}`;
-                        }).join("")),
+                        (A = p().max(f.map((e) => e.totalTime.length)) ?? 0),
+                        (h = p().max(f.map((e) => e.deltaTime.length)) ?? 0),
+                        f
+                            .map((e) => {
+                                let { totalTime: t, deltaTime: n, log: i } = e;
+                                return `${p().padStart(t, A)} ${p().padStart(n, h)} ${i}`;
+                            })
+                            .join("")),
                     y = `Trace #${I + 1} started ${(0, g.aK)(m)}
 ${R}`;
                 return (
@@ -198,24 +200,24 @@ ${R}`;
         if (0 === Object.keys(E).length) return "";
         let e = `Component Render Stats (microseconds):
 `,
-            t = `|${A("id", 20)}|${A("Mounts", 8)}|${A("Mount Mean", 20)}|${A("Updates", 8)}|${A("Update Mean", 20)}|${A("Nested", 8)}|${A("Nested Mean", 20)}|
+            t = `|${f("id", 20)}|${f("Mounts", 8)}|${f("Mount Mean", 20)}|${f("Updates", 8)}|${f("Update Mean", 20)}|${f("Nested", 8)}|${f("Nested Mean", 20)}|
 `;
         return (
             e +
             t +
             Object.entries(E).map((e) => {
                 let [t, n] = e;
-                return `|${A(t, 20)}|${A(n.mount.count.toString(), 8)}|${A(n.mount.mean.toString(), 20)}|${A(n.update.count.toString(), 8)}|${A(n.update.mean.toString(), 20)}|${A(n.nestedUpdate.count.toString(), 8)}|${A(n.nestedUpdate.mean.toString(), 20)}|
+                return `|${f(t, 20)}|${f(n.mount.count.toString(), 8)}|${f(n.mount.mean.toString(), 20)}|${f(n.update.count.toString(), 8)}|${f(n.update.mean.toString(), 20)}|${f(n.nestedUpdate.count.toString(), 8)}|${f(n.nestedUpdate.mean.toString(), 20)}|
 `;
             })
         );
     })()}
 
     Metadata:
-    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "698625", versionHash: "0d9f6b39ec44eb919a362c51b8cdddc81acb58d3" }, void 0, 2)}
+    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "698629", versionHash: "9f1aa68e97f7fc06d019ccf8a5f7934d714e5f49" }, void 0, 2)}
 
     ChannelStore:
-    ${JSON.stringify(f.A.getDebugInfo(), void 0, 2)}
+    ${JSON.stringify(A.A.getDebugInfo(), void 0, 2)}
 
     Logs:
     ${t}
