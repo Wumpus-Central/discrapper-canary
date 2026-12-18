@@ -6,9 +6,7 @@ t.exports = {
     e9: "steamMark_thjc4W",
     Ts: "steamMarkIcon_thjc4W",
     fF: "options_thjc4W",
-    wk: "state_thjc4W",
     zK: "compactState_thjc4W",
-    hZ: "stateIcon_thjc4W",
     AN: "stateDetails_thjc4W",
     cK: "matches_thjc4W",
     YW: "match_thjc4W",
@@ -23,4 +21,5 @@ t.exports = {
     zy: "platformAvatar_thjc4W",
     Bi: "platformBadge_thjc4W",
     R: "maskedAvatar_thjc4W",
+    v4: "introGraphic_thjc4W",
 };

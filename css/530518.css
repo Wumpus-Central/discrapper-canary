@@ -150,7 +150,7 @@
 }
 
 .eclipse_thjc4W {
-    --custom-eclipse-size: var(--space-96);
+    --custom-eclipse-size: min(var(--space-96), 12dvh);
     flex-shrink: 0;
     height: calc(var(--custom-eclipse-size)*1.25);
     position: relative;
@@ -198,30 +198,14 @@
 }
 
 .options_thjc4W {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-20);
     padding-block: var(--space-8)
 }
 
-.options_thjc4W,
-.state_thjc4W {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-20)
-}
-
-.state_thjc4W {
-    align-items: center;
-    justify-content: center;
-    min-height: calc(var(--space-192) + var(--space-48))
-}
-
-.compactState_thjc4W,
-.state_thjc4W {
+.compactState_thjc4W {
     text-align: center
-}
-
-.stateIcon_thjc4W {
-    color: var(--text-muted);
-    flex-shrink: 0
 }
 
 .stateDetails_thjc4W {
@@ -351,6 +335,12 @@
     --custom-steam-badge-center-x: 15%
 }
 
+.introGraphic_thjc4W {
+    display: flex;
+    justify-content: center;
+    padding-bottom: var(--space-16)
+}
+
 .header_OlkxSE {
     display: flex;
     flex-direction: column;
@@ -463,4 +453,4 @@
     position: relative
 }
 
-/*# sourceMappingURL=530518.0d4d6527e8d9ec6f.css.map*/
+/*# sourceMappingURL=530518.f2c6ed69481f36aa.css.map*/

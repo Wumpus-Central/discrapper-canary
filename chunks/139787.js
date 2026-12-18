@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698635, Version Hash: f02e9471c4be83e1c7ded018cf6b82301f8756bd`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698636, Version Hash: fac2059e33e4b2a5f63d42c8734bd5cd4a7ed485`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698635";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698636";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13922,33 +13922,55 @@ function E4(e) {
     });
 }
 var E8 = n(49381),
-    E7 = n(663417),
-    E9 = n(140735),
-    Ae = n(77468),
-    At = n(49229),
-    An = n(38910),
-    Ai = n(590053),
-    Ar = n(738104);
-function Aa() {
+    E7 = n(140735),
+    E9 = n(77468),
+    Ae = n(49229),
+    At = n(38910),
+    An = n(486720);
+function Ai() {
+    return (0, D.jsxs)("div", {
+        className: An.wU,
+        "aria-hidden": "true",
+        children: [
+            (0, D.jsx)("img", { className: An.iX, src: n(291071), alt: "" }),
+            (0, D.jsx)("span", {
+                className: An.PI,
+                children: (0, D.jsx)("span", {
+                    className: An.e9,
+                    children: (0, D.jsx)(E8.SteamNeutralIcon, {
+                        size: "custom",
+                        width: "100%",
+                        height: "100%",
+                        color: "currentColor",
+                        className: An.Ts,
+                    }),
+                }),
+            }),
+        ],
+    });
+}
+var Ar = n(590053),
+    Aa = n(738104);
+function As() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : cb.A.getAccounts(),
         t = arguments.length > 1 ? arguments[1] : void 0;
     return e.find((e) => e.type === V.fg2.STEAM && !e.revoked && (null == t || e.id === t));
 }
-async function As(e, t) {
-    (await Ae.A.update(V.fg2.STEAM, e, { visibility: t.displayOnProfile, friend_sync: t.syncFriends }),
-        await Ae.A.fetch());
+async function Al(e, t) {
+    (await E9.A.update(V.fg2.STEAM, e, { visibility: t.displayOnProfile, friend_sync: t.syncFriends }),
+        await E9.A.fetch());
 }
-class Al extends Error {
+class Ao extends Error {
     accountId;
     constructor(e) {
         (super("Steam connection settings could not be saved."), (this.accountId = e));
     }
 }
-function Ao(e) {
+function Ad(e) {
     return { id: e.id, name: e.name, revoked: e.revoked, verified: e.verified, twoWayLink: e.twoWayLink };
 }
-let Ad = !1,
-    Ac = [
+let Ac = !1,
+    Au = [
         "intro",
         "loading",
         "results",
@@ -13961,27 +13983,26 @@ let Ad = !1,
         "synced",
         "linked",
     ];
-function Au() {
+function A_() {
     if (!sI.A.isDeveloper) return null;
     let e = eF.w.get("steamSyncDesignMock");
-    return Ac.find((t) => t === e) ?? null;
+    return Au.find((t) => t === e) ?? null;
 }
-function A_(e) {
+function AE(e) {
     if ("string" != typeof e) return null;
     let t = e.trim();
     return t.replace(/[\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g, "").trim().length > 0 ? t : null;
 }
-var AE = n(337414),
-    AA = n(486720);
+var AA = n(337414);
 function Af(e) {
     let { user: t, avatarSrc: n, match: i } = e,
         [r, a] = em.useState(null),
         s = (function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null,
-                n = A_(e?.steam_display_name),
-                i = A_(e?.steam_name),
-                r = A_(e?.steam_avatar_url),
-                a = null == n ? A_(e?.friend_since) : null,
+                n = AE(e?.steam_display_name),
+                i = AE(e?.steam_name),
+                r = AE(e?.steam_avatar_url),
+                a = null == n ? AE(e?.friend_since) : null,
                 s = null != a ? oS().parseZone(a, oS().ISO_8601, !0) : null;
             return {
                 friendSince: s?.isValid() ? s.utc().locale("en").format("MMM YYYY") : null,
@@ -13990,28 +14011,28 @@ function Af(e) {
                 secondaryName: null != n ? i : null,
             };
         })(i, r),
-        l = s.primaryName ?? tR.intl.string(AE.default.uFYW8k),
+        l = s.primaryName ?? tR.intl.string(AA.default.uFYW8k),
         o =
             s.secondaryName ??
-            (null != s.friendSince ? tR.intl.formatToPlainString(AE.default["G+vX5Y"], { date: s.friendSince }) : null),
-        d = [tR.intl.string(AE.default["/CInos"]), l, o].filter((e) => null != e).join(", ");
+            (null != s.friendSince ? tR.intl.formatToPlainString(AA.default["G+vX5Y"], { date: s.friendSince }) : null),
+        d = [tR.intl.string(AA.default["/CInos"]), l, o].filter((e) => null != e).join(", ");
     return (0, D.jsxs)("div", {
-        className: AA.eG,
+        className: An.eG,
         children: [
             (0, D.jsxs)("div", {
-                className: AA.cj,
+                className: An.cj,
                 role: "group",
                 "aria-label": d,
                 children: [
                     (0, D.jsx)("div", {
-                        className: AA.zy,
+                        className: An.zy,
                         "aria-hidden": "true",
                         children:
                             null != s.avatarURL
                                 ? (0, D.jsxs)(D.Fragment, {
                                       children: [
                                           (0, D.jsx)("div", {
-                                              className: AA.R,
+                                              className: An.R,
                                               onErrorCapture: () => a(s.avatarURL),
                                               children: (0, D.jsx)(_c.eu, {
                                                   src: s.avatarURL,
@@ -14020,7 +14041,7 @@ function Af(e) {
                                               }),
                                           }),
                                           (0, D.jsx)("span", {
-                                              className: AA.Bi,
+                                              className: An.Bi,
                                               children: (0, D.jsx)(E8.SteamNeutralIcon, {
                                                   size: "xs",
                                                   color: ah.A.colors.TEXT_MUTED,
@@ -14040,7 +14061,7 @@ function Af(e) {
                                   }),
                     }),
                     (0, D.jsxs)("div", {
-                        className: AA.iJ,
+                        className: An.iJ,
                         "aria-hidden": "true",
                         children: [
                             (0, D.jsx)(r1.E, {
@@ -14062,12 +14083,12 @@ function Af(e) {
                 ],
             }),
             (0, D.jsxs)("div", {
-                className: AA.cj,
+                className: An.cj,
                 role: "group",
-                "aria-label": tR.intl.string(AE.default.N6YAzE),
+                "aria-label": tR.intl.string(AA.default.N6YAzE),
                 children: [
                     (0, D.jsx)("div", {
-                        className: AA.zy,
+                        className: An.zy,
                         "aria-hidden": "true",
                         children: (0, D.jsx)(_c.eu, {
                             src: n ?? t.getAvatarURL(void 0, 40, !1),
@@ -14076,7 +14097,7 @@ function Af(e) {
                         }),
                     }),
                     (0, D.jsxs)("div", {
-                        className: AA.iJ,
+                        className: An.iJ,
                         children: [
                             (0, D.jsx)(r1.E, {
                                 variant: "body-md/semibold",
@@ -14088,7 +14109,7 @@ function Af(e) {
                                 variant: "body-sm/normal",
                                 color: "text-muted",
                                 lineClamp: 1,
-                                children: tR.intl.format(AE.default.JG3LRv, { username: t.username }),
+                                children: tR.intl.format(AA.default.JG3LRv, { username: t.username }),
                             }),
                         ],
                     }),
@@ -14133,11 +14154,11 @@ function Ah(e) {
                 ? tR.intl.string(tR.t.TdEu5X)
                 : "incoming" === f
                   ? tR.intl.string(tR.t["6QQCQ+"])
-                  : tR.intl.string("sent" === f ? AE.default.KZNE8t : AE.default.gcpZbi);
+                  : tR.intl.string("sent" === f ? AA.default.KZNE8t : AA.default.gcpZbi);
     return "hidden" === f
         ? null
         : (0, D.jsxs)("li", {
-              className: "stacked" === a ? AA.F5 : AA.YW,
+              className: "stacked" === a ? An.F5 : An.YW,
               children: [
                   "stacked" === a
                       ? (0, D.jsx)(Af, { user: t, avatarSrc: i, match: r })
@@ -14149,10 +14170,10 @@ function Ah(e) {
                                     "aria-hidden": !0,
                                 }),
                                 (0, D.jsxs)("div", {
-                                    className: AA.D_,
+                                    className: An.D_,
                                     children: [
                                         (0, D.jsxs)("div", {
-                                            className: AA.bZ,
+                                            className: An.bZ,
                                             children: [
                                                 (0, D.jsx)(r1.E, {
                                                     variant: "body-md/semibold",
@@ -14164,14 +14185,14 @@ function Ah(e) {
                                                     variant: "body-sm/normal",
                                                     color: "text-muted",
                                                     lineClamp: 1,
-                                                    children: tR.intl.format(AE.default.JG3LRv, {
+                                                    children: tR.intl.format(AA.default.JG3LRv, {
                                                         username: t.username,
                                                     }),
                                                 }),
                                             ],
                                         }),
                                         (0, D.jsxs)("div", {
-                                            className: AA.Pv,
+                                            className: An.Pv,
                                             children: [
                                                 (0, D.jsx)(E8.SteamNeutralIcon, {
                                                     size: "xs",
@@ -14182,7 +14203,7 @@ function Ah(e) {
                                                     variant: "body-sm/normal",
                                                     color: "text-muted",
                                                     lineClamp: 1,
-                                                    children: n ?? tR.intl.string(AE.default.uFYW8k),
+                                                    children: n ?? tR.intl.string(AA.default.uFYW8k),
                                                 }),
                                             ],
                                         }),
@@ -14195,7 +14216,7 @@ function Ah(e) {
                       "aria-label":
                           "friend" === f || "incoming" === f
                               ? h
-                              : tR.intl.formatToPlainString("sent" === f ? AE.default["4COMor"] : AE.default.Lmo4d7, {
+                              : tR.intl.formatToPlainString("sent" === f ? AA.default["4COMor"] : AA.default.Lmo4d7, {
                                     name: A,
                                 }),
                       variant: "secondary",
@@ -14209,7 +14230,7 @@ function Ah(e) {
                           try {
                               if (
                                   (s ||
-                                      (await At.A.addRelationship({
+                                      (await Ae.A.addRelationship({
                                           userId: t.id,
                                           context: { location: "add_friend_steam_modal" },
                                           fromFriendSuggestion: !0,
@@ -14217,9 +14238,9 @@ function Ah(e) {
                                   !E.current)
                               )
                                   return;
-                              (u(!0), e(tR.intl.formatToPlainString(AE.default["4COMor"], { name: A })));
+                              (u(!0), e(tR.intl.formatToPlainString(AA.default["4COMor"], { name: A })));
                           } catch {
-                              E.current && e(tR.intl.string(AE.default.pbv3st));
+                              E.current && e(tR.intl.string(AA.default.pbv3st));
                           } finally {
                               E.current && d(!1);
                           }
@@ -14230,39 +14251,26 @@ function Ah(e) {
 }
 function AI() {
     return (0, D.jsx)("div", {
-        className: AA.ZK,
+        className: An.ZK,
         "aria-hidden": "true",
-        children: (0, D.jsxs)("div", {
-            className: AA.wU,
-            children: [
-                (0, D.jsx)("img", { className: AA.iX, src: n(291071), alt: "" }),
-                (0, D.jsx)("span", {
-                    className: AA.PI,
-                    children: (0, D.jsx)("span", {
-                        className: AA.e9,
-                        children: (0, D.jsx)(E8.SteamNeutralIcon, {
-                            size: "custom",
-                            width: "100%",
-                            height: "100%",
-                            color: "currentColor",
-                            className: AA.Ts,
-                        }),
-                    }),
-                }),
-            ],
+        children: (0, D.jsx)(E8.SteamNeutralIcon, {
+            size: "custom",
+            width: 96,
+            height: 96,
+            color: ah.A.colors.TEXT_STRONG,
         }),
     });
 }
 function Ap(e) {
     let { rowStyle: t = "default", ...i } = e,
         [r, a] = em.useState(),
-        s = (0, ef.bG)([cb.A], () => Aa(cb.A.getAccounts(), r)),
+        s = (0, ef.bG)([cb.A], () => As(cb.A.getAccounts(), r)),
         l = (0, ef.bG)([eV.default], () => eV.default.getCurrentUser()?.id),
         o = (0, ef.bG)([ux.A], () => ux.A.getSteamSuggestions()),
         d = (0, ef.bG)([ux.A], () => ux.A.hasLoaded()),
         c = (0, ef.bG)([ux.A], () => ux.A.hasFetchError()),
         u = (0, ef.bG)([ux.A], () => ux.A.isFetching()),
-        [_] = em.useState(Au),
+        [_] = em.useState(A_),
         [E, A] = em.useState(() => ("results_stacked" === _ ? "results" : _) ?? "saved"),
         { status: f, savedError: h } = (function (e, t, n, i) {
             let r = arguments.length > 4 && void 0 !== arguments[4] && arguments[4],
@@ -14308,14 +14316,14 @@ function Ap(e) {
         em.useEffect(() => {
             if (null == _)
                 return (
-                    Ae.A.fetch(), window.addEventListener("focus", e), () => window.removeEventListener("focus", e)
+                    E9.A.fetch(), window.addEventListener("focus", e), () => window.removeEventListener("focus", e)
                 );
             function e() {
-                Ae.A.fetch();
+                E9.A.fetch();
             }
         }, [_]),
         em.useEffect(() => {
-            null != _ || null == s || d || c || u || An.A.fetch();
+            null != _ || null == s || d || c || u || At.A.fetch();
         }, [s, _, d, c, u]),
         em.useEffect(() => {
             null == _ &&
@@ -14362,7 +14370,7 @@ function Ap(e) {
                               (n = e.reasons),
                               (i = T[e.user.id]),
                               (r = n.find((e) => e.platform_type === V.fg2.STEAM)?.name),
-                              { ...i, suggested_user_id: t, steam_name: A_(i?.steam_name) ?? A_(r) }),
+                              { ...i, suggested_user_id: t, steam_name: AE(i?.steam_name) ?? AE(r) }),
                           s = a?.steam_display_name?.trim();
                       return { user: e.user, steamMatch: a, steamName: null != s && s.length > 0 ? s : a?.steam_name };
                   }),
@@ -14378,7 +14386,7 @@ function Ap(e) {
                 R.current.active &&
                 t === R.current.request &&
                 eV.default.getCurrentUser()?.id === l &&
-                (null != _ || (null != e && null != Aa(void 0, e)))
+                (null != _ || (null != e && null != As(void 0, e)))
             );
         }
         if (
@@ -14391,7 +14399,7 @@ function Ap(e) {
             return void A("results");
         if (null == e) return void A("intro");
         try {
-            if (!Aa(void 0, e)?.friendSync && (await Ae.A.setFriendSync(V.fg2.STEAM, e, !0), !n())) return;
+            if (!As(void 0, e)?.friendSync && (await E9.A.setFriendSync(V.fg2.STEAM, e, !0), !n())) return;
             let t = await w.Bo.post({
                 url: "/users/@me/connections/steam/friend-matches",
                 timeout: 2e4,
@@ -14405,8 +14413,8 @@ function Ap(e) {
             if ("ok" === i.status) {
                 if (
                     null == l ||
-                    (await An.A.cacheSteamMatches(l, e, i.steam_matches ?? []), !n()) ||
-                    (await An.A.fetch(), !n())
+                    (await At.A.cacheSteamMatches(l, e, i.steam_matches ?? []), !n()) ||
+                    (await At.A.fetch(), !n())
                 )
                     return;
                 (O(0),
@@ -14435,45 +14443,40 @@ function Ap(e) {
     }
     let B = null == _ && h,
         H = {
-            loading: [AE.default.KRiQCD, AE.default["4rR1sH"]],
-            linking: [AE.default.QzSq6z, AE.default.rj5OyB],
-            zero: [AE.default.aR4B1d, AE.default["5e9MdS"]],
-            private: [AE.default.ApvBgn, AE.default.qQpO9G],
-            error: [AE.default["7w5Kmm"], AE.default.tYsYUY],
-            rate_limited: [AE.default.TdobFh, AE.default.DFGY2A],
-            exhausted: [AE.default.CUrTVb, AE.default.pJQaOg],
-            synced: [AE.default.qnDz2l, AE.default["G+il9Q"]],
-            linked: [AE.default.TBqrra, AE.default.ZtosOq],
-            settings_failed: [AE.default["7w5Kmm"], AE.default.Hpy1gj],
+            loading: [AA.default.KRiQCD, AA.default["4rR1sH"]],
+            linking: [AA.default.QzSq6z, AA.default.rj5OyB],
+            zero: [AA.default.aR4B1d, AA.default["5e9MdS"]],
+            private: [AA.default.ApvBgn, AA.default.qQpO9G],
+            error: [AA.default["7w5Kmm"], AA.default.tYsYUY],
+            rate_limited: [AA.default.TdobFh, AA.default.DFGY2A],
+            exhausted: [AA.default.CUrTVb, AA.default.pJQaOg],
+            synced: [AA.default.qnDz2l, AA.default["G+il9Q"]],
+            linked: [AA.default.TBqrra, AA.default.ZtosOq],
+            settings_failed: [AA.default["7w5Kmm"], AA.default.Hpy1gj],
         },
         j = B
-            ? null
-            : G || "loading" === f || "linking" === f
-              ? rF.MagnifyingGlassIcon
-              : "synced" === f || "linked" === f
-                ? E7.RefreshIcon
-                : null,
-        W = B
-            ? tR.intl.string(AE.default["7w5Kmm"])
+            ? tR.intl.string(AA.default["7w5Kmm"])
             : U
-              ? tR.intl.string(AE.default["58irhM"])
+              ? tR.intl.string(AA.default["58irhM"])
               : "results" === f
-                ? tR.intl.formatToPlainString(AE.default["2r/xkl"], { count: v.length })
+                ? tR.intl.formatToPlainString(AA.default["2r/xkl"], { count: v.length })
                 : tR.intl.string(H[f][0]),
+        W = B
+            ? tR.intl.string(AA.default["A/MeT6"])
+            : G
+              ? tR.intl.string(AA.default.VVdl9I)
+              : U
+                ? tR.intl.string(AA.default.uAokJy)
+                : "results" === f
+                  ? tR.intl.string(AA.default.ymZ7E3)
+                  : tR.intl.string(H[f][1]),
         Y = B
-            ? tR.intl.string(AE.default["A/MeT6"])
-            : U
-              ? tR.intl.string(AE.default.uAokJy)
-              : "results" === f
-                ? tR.intl.string(AE.default.ymZ7E3)
-                : tR.intl.string(H[f][1]),
-        K = B
             ? {
-                  text: tR.intl.string(AE.default.lzulc3),
+                  text: tR.intl.string(AA.default.lzulc3),
                   onClick: async function () {
                       let e = ++R.current.request;
                       (A("loading"),
-                          await An.A.fetch(),
+                          await At.A.fetch(),
                           R.current.active &&
                               e === R.current.request &&
                               A(ux.A.hasFetchError() ? "suggestions_failed" : "saved"));
@@ -14481,7 +14484,7 @@ function Ap(e) {
               }
             : U
               ? {
-                    text: tR.intl.string(AE.default.mJZBMU),
+                    text: tR.intl.string(AA.default.mJZBMU),
                     onClick: async function () {
                         if (M || y.current) return;
                         let e = "reconnect" === E || "reconnect_failed" === E;
@@ -14494,13 +14497,13 @@ function Ap(e) {
                                     n,
                                     { reconnectAccountId: i } =
                                         arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                                if (Ad) throw Error("Steam authorization is already in progress.");
+                                if (Ac) throw Error("Steam authorization is already in progress.");
                                 let r = eV.default.getCurrentUser()?.id;
                                 if (null == r) throw Error("Steam authorization requires a current account.");
-                                Ad = !0;
+                                Ac = !0;
                                 let a = cb.A.getAccounts()
                                         .filter((e) => e.type === V.fg2.STEAM)
-                                        .map(Ao),
+                                        .map(Ad),
                                     s = !0,
                                     l = new Promise((e, t) => {
                                         n = t;
@@ -14522,7 +14525,7 @@ function Ap(e) {
                                 try {
                                     let n = await Promise.race([
                                         (async function () {
-                                            let e = await (0, Ar.d)(V.fg2.STEAM, {
+                                            let e = await (0, Aa.d)(V.fg2.STEAM, {
                                                 location: "add_friend_steam_modal",
                                             });
                                             if ((o(), null == e)) throw Error("Steam authorization did not start.");
@@ -14531,22 +14534,22 @@ function Ap(e) {
                                             if (null == r || 0 === r.length)
                                                 throw Error("Steam authorization state is missing.");
                                             for (;;) {
-                                                let e = await Ae.A.getHandoffStatus(V.fg2.STEAM, r);
-                                                if ((o(), e.body.handoff_status === Ai.N.HANDOFF_SUCCESS)) break;
-                                                if (e.body.handoff_status !== Ai.N.HANDOFF_AUTHORIZED)
+                                                let e = await E9.A.getHandoffStatus(V.fg2.STEAM, r);
+                                                if ((o(), e.body.handoff_status === Ar.N.HANDOFF_SUCCESS)) break;
+                                                if (e.body.handoff_status !== Ar.N.HANDOFF_AUTHORIZED)
                                                     throw Error("Steam authorization failed.");
                                                 (await new Promise((e) => {
                                                     t = setTimeout(e, iE.A.Millis.SECOND);
                                                 }),
                                                     o());
                                             }
-                                            (await Ae.A.fetch(), o());
+                                            (await E9.A.fetch(), o());
                                             let s = cb.A.getAccounts().filter(
                                                     (e) => e.type === V.fg2.STEAM && !e.revoked,
                                                 ),
                                                 l = s.filter((e) => {
                                                     let t = a.find((t) => t.id === e.id),
-                                                        n = Ao(e);
+                                                        n = Ad(e);
                                                     return (
                                                         null == t ||
                                                         t.name !== n.name ||
@@ -14567,17 +14570,17 @@ function Ap(e) {
                                         })(),
                                         l,
                                     ]);
-                                    if ((o(), null == Aa(void 0, n.id)))
+                                    if ((o(), null == As(void 0, n.id)))
                                         throw Error("The Steam connection changed during authorization.");
                                     try {
-                                        await Promise.race([As(n.id, e), l]);
+                                        await Promise.race([Al(n.id, e), l]);
                                     } catch {
-                                        throw new Al(n.id);
+                                        throw new Ao(n.id);
                                     }
                                     return n;
                                 } finally {
                                     ((s = !1),
-                                        (Ad = !1),
+                                        (Ac = !1),
                                         clearTimeout(c),
                                         clearTimeout(t),
                                         eV.default.removeChangeListener(d));
@@ -14588,18 +14591,18 @@ function Ap(e) {
                         } catch (n) {
                             R.current.active &&
                                 t === R.current.request &&
-                                (n instanceof Al && a(n.accountId),
-                                A(n instanceof Al ? "settings_failed" : e ? "reconnect_failed" : "link_failed"));
+                                (n instanceof Ao && a(n.accountId),
+                                A(n instanceof Ao ? "settings_failed" : e ? "reconnect_failed" : "link_failed"));
                         } finally {
                             y.current = !1;
                         }
                     },
                 }
               : "private" === f
-                ? { text: tR.intl.string(AE.default.lzulc3), onClick: () => x() }
+                ? { text: tR.intl.string(AA.default.lzulc3), onClick: () => x() }
                 : "error" === f || "settings_failed" === f
                   ? {
-                        text: tR.intl.string(AE.default.lzulc3),
+                        text: tR.intl.string(AA.default.lzulc3),
                         onClick:
                             "settings_failed" === f
                                 ? async function () {
@@ -14607,7 +14610,7 @@ function Ap(e) {
                                       let e = ++R.current.request;
                                       A("loading");
                                       try {
-                                          if ((await As(s.id, b), !R.current.active || e !== R.current.request)) return;
+                                          if ((await Al(s.id, b), !R.current.active || e !== R.current.request)) return;
                                           b.syncFriends ? await x(s.id) : A("linked");
                                       } catch {
                                           R.current.active && e === R.current.request && A("settings_failed");
@@ -14615,50 +14618,48 @@ function Ap(e) {
                                   }
                                 : () => x(),
                     }
-                  : "results" === f || "synced" === f || "linked" === f
-                    ? {
-                          text: tR.intl.string("linked" === f ? AE.default["5Mt/U5"] : AE.default.o6K53X),
-                          onClick: () => x(),
-                      }
+                  : "linked" === f
+                    ? { text: tR.intl.string(AA.default["5Mt/U5"]), onClick: () => x() }
                     : null;
     return (0, D.jsxs)(nn.a, {
         ...i,
         size: "md",
-        title: W,
-        subtitle: Y,
+        title: j,
+        subtitle: W,
         actions: [
             {
-                text: tR.intl.string(U || M ? AE.default["3WXr4z"] : AE.default.lSdbWe),
+                text: tR.intl.string(U || M ? AA.default["3WXr4z"] : AA.default.lSdbWe),
                 variant: "secondary",
                 onClick: i.onClose,
                 autoFocus: !1,
             },
-            ...(null == K ? [] : [{ ...K, variant: "primary", autoFocus: !1, disabled: G, loading: G }]),
+            ...(null == Y ? [] : [{ ...Y, variant: "primary", autoFocus: !1, disabled: G, loading: G }]),
         ],
         children: [
+            "intro" === f ? (0, D.jsx)("div", { className: An.v4, children: (0, D.jsx)(Ai, {}) }) : null,
             (0, D.jsx)("div", {
                 "aria-live": "polite",
                 "aria-atomic": "true",
-                className: AA.mp,
+                className: An.mp,
                 children:
                     "" !== S ? (0, D.jsx)(r1.E, { variant: "body-sm/normal", color: "text-muted", children: S }) : null,
             }),
             U
                 ? (0, D.jsxs)(D.Fragment, {
                       children: [
-                          (0, D.jsx)(AI, {}),
+                          "link_failed" === f ? (0, D.jsx)(AI, {}) : null,
                           (0, D.jsxs)("div", {
-                              className: AA.fF,
+                              className: An.fF,
                               children: [
                                   (0, D.jsx)(d2.S, {
-                                      label: tR.intl.string(AE.default["70RjqC"]),
-                                      description: tR.intl.string(AE.default.OwGoQj),
+                                      label: tR.intl.string(AA.default["70RjqC"]),
+                                      description: tR.intl.string(AA.default.OwGoQj),
                                       checked: I,
                                       onChange: p,
                                   }),
                                   (0, D.jsx)(d2.S, {
-                                      label: tR.intl.string(AE.default.sZqDsh),
-                                      description: tR.intl.string(AE.default.QMF0hj),
+                                      label: tR.intl.string(AA.default.sZqDsh),
+                                      description: tR.intl.string(AA.default.QMF0hj),
                                       checked: m,
                                       onChange: g,
                                   }),
@@ -14667,7 +14668,7 @@ function Ap(e) {
                                             role: "status",
                                             variant: "body-sm/normal",
                                             color: "text-feedback-critical",
-                                            children: tR.intl.string(AE.default.I8GvNC),
+                                            children: tR.intl.string(AA.default.I8GvNC),
                                         })
                                       : null,
                               ],
@@ -14678,34 +14679,27 @@ function Ap(e) {
                       children: [
                           "results" !== f
                               ? (0, D.jsxs)("div", {
-                                    className: null != j ? AA.wk : AA.zK,
+                                    className: An.zK,
                                     role: "status",
                                     "aria-live": "polite",
-                                    "aria-label": W,
+                                    "aria-label": j,
                                     children: [
-                                        (0, D.jsxs)(E9.A, { children: [W, ". ", Y] }),
-                                        null != j
-                                            ? (0, D.jsx)(j, {
-                                                  size: "custom",
-                                                  width: 72,
-                                                  height: 72,
-                                                  color: ah.A.colors.TEXT_MUTED,
-                                                  className: AA.hZ,
-                                                  "aria-hidden": !0,
-                                              })
+                                        (0, D.jsxs)(E7.A, { children: [j, ". ", W] }),
+                                        "loading" === f || G
+                                            ? (0, D.jsx)(i9.y, { type: i9.y.Type.WANDERING_CUBES, "aria-hidden": !0 })
                                             : null,
                                         "private" === f
                                             ? (0, D.jsxs)("div", {
-                                                  className: AA.AN,
+                                                  className: An.AN,
                                                   children: [
                                                       (0, D.jsx)(r1.E, {
                                                           variant: "body-sm/normal",
                                                           color: "text-subtle",
-                                                          children: tR.intl.string(AE.default.npvTTS),
+                                                          children: tR.intl.string(AA.default.npvTTS),
                                                       }),
                                                       (0, D.jsx)(td.$, {
                                                           variant: "secondary",
-                                                          text: tR.intl.string(AE.default.dagd6w),
+                                                          text: tR.intl.string(AA.default.dagd6w),
                                                           onClick: () =>
                                                               window.open(
                                                                   "https://steamcommunity.com/my/edit/settings",
@@ -14716,19 +14710,12 @@ function Ap(e) {
                                                   ],
                                               })
                                             : null,
-                                        G
-                                            ? (0, D.jsx)(r1.E, {
-                                                  variant: "body-sm/normal",
-                                                  color: "text-muted",
-                                                  children: tR.intl.string(AE.default.VVdl9I),
-                                              })
-                                            : null,
                                     ],
                                 })
-                              : (0, D.jsx)("div", { role: "status", children: (0, D.jsx)(E9.A, { children: W }) }),
+                              : (0, D.jsx)("div", { role: "status", children: (0, D.jsx)(E7.A, { children: j }) }),
                           P
                               ? (0, D.jsx)("ul", {
-                                    className: AA.cK,
+                                    className: An.cK,
                                     children: v.map((e) =>
                                         (0, D.jsx)(
                                             Ah,
@@ -14751,7 +14738,7 @@ function Ap(e) {
 function Am(e) {
     let { renderEntry: t, rowStyle: n } = e,
         i = (0, ef.bG)([eV.default], () => eV.default.getCurrentUser()?.id),
-        r = (0, ef.bG)([cb.A], () => null != Aa(cb.A.getAccounts())) ? AE.default["zz9c/f"] : AE.default.mJZBMU;
+        r = (0, ef.bG)([cb.A], () => null != As(cb.A.getAccounts())) ? AA.default["zz9c/f"] : AA.default.mJZBMU;
     return t(E8.SteamNeutralIcon, tR.intl.string(r), (e) => {
         let t = { current: e.currentTarget };
         (0, tz.qf)((e) => (0, D.jsx)(Ap, { ...e, returnRef: t, rowStyle: n }, i));
@@ -15729,7 +15716,7 @@ function fy(e) {
         { analyticsLocations: a } = (0, r3.Ay)();
     function s(e) {
         (e?.stopPropagation(),
-            At.A.addRelationship({
+            Ae.A.addRelationship({
                 userId: t.id,
                 context: { location: "Friends" },
                 type: void 0,
@@ -15737,7 +15724,7 @@ function fy(e) {
             }));
     }
     function l(e) {
-        (e?.stopPropagation(), An.A.ignore(t.id));
+        (e?.stopPropagation(), At.A.ignore(t.id));
     }
     let o = i === V.clD.OFFLINE ? V.clD.UNKNOWN : i,
         d = Aq.A.getDisplayName(t);
@@ -15987,7 +15974,7 @@ let fv = function (e) {
                     className: ff.ON,
                     children: (0, D.jsx)(AD.I, { query: d[a], onChange: A, onClear: f }),
                 }),
-                (0, D.jsx)(E9.A, {
+                (0, D.jsx)(E7.A, {
                     "aria-live": "polite",
                     role: "status",
                     children: R ? tR.intl.formatToPlainString(tR.t.xIWGxu, { count: I.length }) : "",
@@ -18931,7 +18918,7 @@ let p6 = "isHideDevBanner",
                     className: t_()(p3.Wz, p3.mr),
                     children: [
                         (0, D.jsx)(p2, { className: p3.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698635" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698636" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -19746,7 +19733,7 @@ function gd() {
                             })(s.device);
                   return (0, D.jsxs)(D.Fragment, {
                       children: [
-                          (0, D.jsx)(E9.A, { "aria-live": "polite", role: "status", children: e }),
+                          (0, D.jsx)(E7.A, { "aria-live": "polite", role: "status", children: e }),
                           (0, D.jsx)(r1.E, { variant: "body-sm/medium", color: "text-strong", children: e }),
                       ],
                   });
@@ -21568,7 +21555,7 @@ function SV() {
                     direction: "vertical",
                     gap: 12,
                     children: [
-                        (0, D.jsx)(E9.A, { "aria-live": "polite", role: "status", children: i }),
+                        (0, D.jsx)(E7.A, { "aria-live": "polite", role: "status", children: i }),
                         (0, D.jsx)(r1.E, {
                             variant: "body-sm/normal",
                             color: "text-muted",
@@ -38399,7 +38386,7 @@ let b3 = {
                 let l = cb.A.getAccount(null, i);
                 return null != l
                     ? (async function (e, t) {
-                          let n = await Ae.A.refreshAccessToken(e, t);
+                          let n = await E9.A.refreshAccessToken(e, t);
                           if (null == n)
                               throw new yM.A(
                                   { errorCode: c1.Lw.OAUTH2_ERROR },
@@ -38461,7 +38448,7 @@ let b3 = {
                     );
                 let a = cb.A.getAccount(null, n);
                 if (null == a) throw new yM.A({ errorCode: c1.Lw.NO_CONNECTION_FOUND }, "No connection found");
-                let s = await Ae.A.refreshAccessToken(r.type, a.id);
+                let s = await E9.A.refreshAccessToken(r.type, a.id);
                 if (null == s)
                     throw new yM.A(
                         { errorCode: c1.Lw.OAUTH2_ERROR },
@@ -42761,7 +42748,7 @@ let PT = {
             try {
                 return (
                     cb.A.deletePendingAuthorizedState(a),
-                    await Ae.A.callback(t, { code: n, openid_params: i, iss: r, state: a })
+                    await E9.A.callback(t, { code: n, openid_params: i, iss: r, state: a })
                 );
             } catch (e) {
                 if (e?.status === 400)
@@ -50655,7 +50642,7 @@ function x2(e) {
                             (e.preventDefault(), e.stopPropagation(), N());
                     },
                     children: [
-                        (0, D.jsx)(E9.A, {
+                        (0, D.jsx)(E7.A, {
                             tag: "div",
                             role: "status",
                             children: I ? (S ? tR.intl.string(tR.t.kZbFIO) : n) : "",
