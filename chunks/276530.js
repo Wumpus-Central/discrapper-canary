@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698945",
-        l = "b0c7f70f4afed5cbf720f32c2cd2caf48a3ec40e".substring(0, 7),
+        n = "698959",
+        l = "1237a08b7947613d1ab7b2479c956d25d9f7f621".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797616056962", !1) : null,
+        u = null != c ? (0, eQ.A)("1797616497201", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1014,7 +1014,7 @@ function eJ() {
     );
 }
 var e0 = n(370658);
-function e5(e) {
+function e1(e) {
     let { onClose: t } = e;
     return (0, r.jsx)(eO.W, {
         "data-menu-migrated-auto": !0,
@@ -1039,7 +1039,7 @@ function e5(e) {
         }),
     });
 }
-function e1() {
+function e5() {
     let e = l.useRef(null);
     return (0, r.jsxs)("div", {
         children: [
@@ -1075,7 +1075,7 @@ function e1() {
                         animation: eG.Y.Animation.NONE,
                         renderPopout: (e) => {
                             let { closePopout: t } = e;
-                            return (0, r.jsx)(e5, { onClose: t });
+                            return (0, r.jsx)(e1, { onClose: t });
                         },
                         children: (t, n) =>
                             (0, r.jsx)(eF.Anchor, {
@@ -1099,8 +1099,8 @@ function e1() {
 var e6 = n(402651),
     e2 = n(669067),
     e8 = n(830543),
-    e4 = n(953056);
-let e3 = new Set([
+    e3 = n(953056);
+let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
         ew.WebUserSettings.SUBSCRIPTIONS_PANEL,
         ew.WebUserSettings.FAMILY_CENTER_PANEL,
@@ -1131,9 +1131,9 @@ function e9(e) {
               partialRoot: eB.D,
               searchBar: te,
               emptyState: tt,
-              sidebarFooter: e1,
+              sidebarFooter: e5,
               onViewChange: function (e) {
-                  e3.has(e) || (0, e2._)(e);
+                  e4.has(e) || (0, e2._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
@@ -1172,14 +1172,14 @@ function te() {
             [],
         ),
         (0, r.jsx)("div", {
-            className: e4.P,
+            className: e3.P,
             children: (0, r.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: i, onChange: t, onClear: a }),
         })
     );
 }
 function tt() {
     return (0, r.jsxs)("div", {
-        className: e4.t,
+        className: e3.t,
         children: [
             (0, r.jsx)(a.E, { variant: "body-sm/semibold", color: "text-strong", children: F.intl.string(F.t.zihbmv) }),
             (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: F.intl.string(F.t.XclvsB) }),

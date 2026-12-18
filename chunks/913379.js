@@ -1,4 +1,4 @@
-(n.d(t, { A: () => c }), n(321073));
+(n.d(t, { A: () => u }), n(321073));
 let i = {
     WEB_AND_IOS: new Set(["canary", "ptb", "stable"]),
     ANDROID: new Set(["betaRelease", "canaryRelease", "googleRelease"]),
@@ -26,7 +26,7 @@ var r = n(620632),
 let l = { design_id: n(689953).z.DESIGN_TABS_IA };
 var o = n(652215);
 let d = new Set(["darwin", "linux", "win32", "ios", "android"]),
-    c = new (class {
+    u = new (class {
         constructor() {
             ((this._metrics = []),
                 (this._intervalId = setInterval(() => {
@@ -36,21 +36,21 @@ let d = new Set(["darwin", "linux", "win32", "ios", "android"]),
         _getMetricWithDefaults(e, t) {
             let n,
                 { name: r, tags: o } = e,
-                c = { name: r, type: t, tags: Object.keys(l).map((e) => `${e}:${l[e]}`) };
+                u = { name: r, type: t, tags: Object.keys(l).map((e) => `${e}:${l[e]}`) };
             null != o &&
                 o.forEach((e) => {
-                    c.tags.push(e);
+                    u.tags.push(e);
                 });
-            let u = (function () {
+            let c = (function () {
                 if ((0, a.HZ)()) return "web";
                 {
                     let e = (0, a.t1)();
                     return d.has(e) ? e : null;
                 }
             })();
-            null != u && c.tags.push(`platform:${u}`);
+            null != c && u.tags.push(`platform:${c}`);
             let _ = null != (n = s.y) && i.ALL.has(n) ? n : null;
-            return (null != _ && c.tags.push(`release_channel:${_}`), c);
+            return (null != _ && u.tags.push(`release_channel:${_}`), u);
         }
         increment(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -67,7 +67,7 @@ let d = new Set(["darwin", "linux", "win32", "ios", "android"]),
                 let e = [...this._metrics];
                 r.Bo.post({
                     url: o.Rsh.METRICS_V2,
-                    body: { metrics: e, client_info: { built_at: "1797616056962", build_number: "698945" } },
+                    body: { metrics: e, client_info: { built_at: "1797616497201", build_number: "698959" } },
                     retries: 1,
                     rejectWithError: !0,
                 }).catch((t) => {
