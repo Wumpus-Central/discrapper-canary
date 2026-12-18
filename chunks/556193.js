@@ -6,8 +6,8 @@ var i = n(73153),
     l = n(403362),
     o = n(661191),
     d = n(883600),
-    c = n(856383),
-    u = n(212031);
+    u = n(856383),
+    c = n(212031);
 class _ extends a.A {
     actions = { POST_CONNECTION_OPEN: (e) => this.handleConnectionOpen(e) };
     handleConnectionOpen = async (e) => {
@@ -17,9 +17,9 @@ class _ extends a.A {
             let t = await r.A.fetchChangelogConfig(),
                 n = t.body,
                 a =
-                    ((e = parseInt("699019")),
+                    ((e = parseInt("699026")),
                     Number.isNaN(e) &&
-                        (c.A.captureMessage("Trying to open a changelog for an invalid build number 699019"), (e = 0)),
+                        (u.A.captureMessage("Trying to open a changelog for an invalid build number 699026"), (e = 0)),
                     e),
                 _ = (function (e, t) {
                     let n = 0,
@@ -39,7 +39,7 @@ class _ extends a.A {
             if (null == A) return;
             if (null == f || null == d.A.lastSeenChangelogDate()) return void r.A.markChangelogAsSeen(_, A.date);
             if (d.A.isLocked()) return;
-            new Date(A.date) > new Date(f) && (0, u.j)();
+            new Date(A.date) > new Date(f) && (0, c.j)();
         } finally {
             i.h.dispatch({ type: "CHANGE_LOG_RESOLVED" });
         }

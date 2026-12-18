@@ -878,8 +878,8 @@ var eL = a(115560),
     e2 = a(732820),
     e3 = a(435558),
     e6 = a.n(e3),
-    e5 = a(855915),
-    e8 = a(971217);
+    e8 = a(855915),
+    e5 = a(971217);
 let e4 = (e) => {
     let { profileEffect: t } = e,
         a = o.useMemo(() => (0, e3.cloneDeep)(t), [t]),
@@ -908,8 +908,8 @@ let e4 = (e) => {
             return a;
         }, [t.effects, a, n]),
         i = "debug",
-        { layerData: s } = (0, e5.A)({ skuId: i, layers: l.effects });
-    return (0, r.jsx)(e8.p, { profileEffect: l, skuId: i, layerData: s });
+        { layerData: s } = (0, e8.A)({ skuId: i, layers: l.effects });
+    return (0, r.jsx)(e5.p, { profileEffect: l, skuId: i, layerData: s });
 };
 var e7 = a(586886),
     e9 = a(778765);
@@ -2302,8 +2302,8 @@ function t2(e) {
 }
 var t3 = a(409626),
     t6 = a(692969),
-    t5 = a(760751),
-    t8 = a(403362),
+    t8 = a(760751),
+    t5 = a(403362),
     t4 = a(435738),
     t7 = a(99753),
     t9 = a(100663),
@@ -2451,8 +2451,8 @@ function ah() {
         s = (0, d.bG)([t7.A], () => t7.A.getFeedState(an.X1.GLOBAL_FEED)?.loading === !0),
         [c, u] = o.useState(""),
         m = (0, d.bG)(
-            [t5.A, tX.A],
-            () => (parseInt(c) > 0 ? c : (t5.A.searchGamesByName(c)[0] ?? tX.A.getApplicationByName(c)?.id)),
+            [t8.A, tX.A],
+            () => (parseInt(c) > 0 ? c : (t8.A.searchGamesByName(c)[0] ?? tX.A.getApplicationByName(c)?.id)),
             [c],
         ),
         h = (0, t6.A)({
@@ -2469,7 +2469,7 @@ function ah() {
                 let [t] = e;
                 return t;
             }),
-        v = (0, tZ.A)(b).filter(t8.Vq);
+        v = (0, tZ.A)(b).filter(t5.Vq);
     return (0, r.jsx)("div", {
         className: t1.nd,
         children: (0, r.jsxs)(x.Ip, {
@@ -2703,7 +2703,7 @@ function aT(e) {
 function aR() {
     let [e, t] = o.useState(null),
         [a, n] = o.useState(""),
-        l = (0, d.bG)([t5.A], () => t5.A.games),
+        l = (0, d.bG)([t8.A], () => t8.A.games),
         i = o.useMemo(
             () =>
                 l
@@ -3263,7 +3263,7 @@ function a1() {
 var a2 = a(976860),
     a3 = a(449010),
     a6 = a(786800);
-let a5 = function () {
+let a8 = function () {
     return (0, r.jsxs)("div", {
         className: a6.k,
         children: [
@@ -3288,7 +3288,7 @@ let a5 = function () {
         ],
     });
 };
-var a8 = a(271866),
+var a5 = a(271866),
     a4 = a(868511),
     a7 = a(147964),
     a9 = a(301270),
@@ -3331,7 +3331,7 @@ function ni() {
         ),
         S = (0, d.bG)([a7.A], () => null != a7.A.testModeApplicationId),
         _ = o.useCallback((e) => {
-            e ? (0, eQ.qf)((e) => (0, r.jsx)(a4.A, { ...e })) : a8.cL();
+            e ? (0, eQ.qf)((e) => (0, r.jsx)(a4.A, { ...e })) : a5.cL();
         }, []),
         N = (0, t6.A)({
             location: "DevToolsSlayerStorefrontPanel",
@@ -3935,7 +3935,7 @@ class n6 extends d.Ay.Store {
         return n3;
     }
 }
-let n5 = new n6(C.h, {
+let n8 = new n6(C.h, {
     TRACK: function (e) {
         let { event: t, properties: a, fingerprint: n } = e;
         ns.A.isDeveloper &&
@@ -3976,7 +3976,7 @@ let n5 = new n6(C.h, {
         ((n0 = []), n1++, (n2 = []));
     },
 });
-var n8 = a(658675);
+var n5 = a(658675);
 function n4(e) {
     let { className: t, children: a } = e;
     return (0, r.jsx)("dl", { className: X()(t1.qo, t), children: a });
@@ -4016,7 +4016,7 @@ function n7(e) {
 }
 function n9(e) {
     let { value: t } = e;
-    return (0, r.jsx)(n8.P, { checked: t });
+    return (0, r.jsx)(n5.P, { checked: t });
 }
 var le = a(412966);
 let lt = [
@@ -4235,13 +4235,13 @@ let ll = new Set(["client_performance_cpu", "client_performance_memory"]),
 function lo() {
     let e = o.useRef(null),
         [t, a] = o.useState(""),
-        n = (0, d.bG)([n5], () => n5.loggedEventsVersion),
+        n = (0, d.bG)([n8], () => n8.loggedEventsVersion),
         [l, i] = o.useState(() => Object.keys(ls)),
-        [s, c] = o.useState(n5.loggedEvents),
+        [s, c] = o.useState(n8.loggedEvents),
         u = o.useCallback((e) => {
             c(e);
         }, []);
-    (0, nY.RT)(t, n5.loggedEvents, u, lr, [n]);
+    (0, nY.RT)(t, n8.loggedEvents, u, lr, [n]);
     let m = s.filter((e) => {
             for (let t of l) if (ls[t].filter(e)) return !0;
             return !1;
@@ -5378,8 +5378,8 @@ function l6() {
         ],
     });
 }
-var l5 = a(516521),
-    l8 = a(199773);
+var l8 = a(516521),
+    l5 = a(199773);
 function l4() {
     let e = (0, o.useCallback)((e) => {
         let t = new Set(l7());
@@ -5495,11 +5495,11 @@ function io() {
             dailyCapOverridden: t,
             newUserMinAgeRequiredOverridden: a,
             upsellBackoffOverridden: n,
-        } = (0, d.cf)([l8.A], () => ({
-            dailyCapReached: l8.A.hasUserHitDCCap(),
-            dailyCapOverridden: l8.A.dailyCapOverridden,
-            newUserMinAgeRequiredOverridden: l8.A.newUserMinAgeRequiredOverridden,
-            upsellBackoffOverridden: l8.A.upsellBackoffOverridden,
+        } = (0, d.cf)([l5.A], () => ({
+            dailyCapReached: l5.A.hasUserHitDCCap(),
+            dailyCapOverridden: l5.A.dailyCapOverridden,
+            newUserMinAgeRequiredOverridden: l5.A.newUserMinAgeRequiredOverridden,
+            upsellBackoffOverridden: l5.A.upsellBackoffOverridden,
         })),
         [l, i] = o.useState(""),
         [s, c] = o.useState(20),
@@ -5517,7 +5517,7 @@ function io() {
             },
             [s, h.length],
         );
-    return (0, r.jsx)(l5.Ch, {
+    return (0, r.jsx)(l8.Ch, {
         onScroll: x,
         children: (0, r.jsxs)("div", {
             className: ir.KE,
@@ -5616,9 +5616,9 @@ function im() {
 }
 var ih = a(106839);
 function ip() {
-    let e = (0, d.bG)([t5.A], () => t5.A.detectableGamesEtag),
-        t = (0, d.bG)([t5.A], () => t5.A.lastFetched),
-        a = (0, d.bG)([t5.A], () => t5.A.games.length);
+    let e = (0, d.bG)([t8.A], () => t8.A.detectableGamesEtag),
+        t = (0, d.bG)([t8.A], () => t8.A.lastFetched),
+        a = (0, d.bG)([t8.A], () => t8.A.games.length);
     return (0, r.jsxs)(tQ.B, {
         gap: 4,
         children: [
@@ -5703,7 +5703,7 @@ function ig(e) {
 function ix() {
     let [e, t] = o.useState(null),
         [a, n] = o.useState(""),
-        l = (0, d.bG)([t5.A], () => t5.A.games),
+        l = (0, d.bG)([t8.A], () => t8.A.games),
         i = o.useMemo(
             () =>
                 l.filter((e) => null != e.name && "" !== e.name).map((e) => ({ id: e.id, value: e.id, label: e.name })),
@@ -5717,7 +5717,7 @@ function ix() {
         }, []),
         u = a.trim(),
         m = u.length > 0 ? u : (e ?? void 0),
-        h = (0, d.bG)([t5.A], () => (null != m ? (t5.A.getDetectableGame(m) ?? null) : null), [m]);
+        h = (0, d.bG)([t8.A], () => (null != m ? (t8.A.getDetectableGame(m) ?? null) : null), [m]);
     return (0, r.jsx)("div", {
         className: X()(t1.nd, ih.kL),
         children: (0, r.jsxs)(tQ.B, {
@@ -5828,7 +5828,7 @@ function iS() {
         );
     function i(e) {
         if (null == e || "" === e) return void (0, ij.x)(null);
-        let t = t5.A.getDetectableGame(e),
+        let t = t8.A.getDetectableGame(e),
             a = t?.executables[0],
             n = t?.thirdPartySkus[0]?.distributor;
         if (null == t || null == a) return (0, ib.P0)({ text: "Invalid Game ID", variant: "critical" });
@@ -6378,8 +6378,8 @@ var i0 = a(447732),
     i2 = a(334279),
     i3 = a(663417),
     i6 = a(147925),
-    i5 = a(557009);
-function i8() {
+    i8 = a(557009);
+function i5() {
     let [e, t] = o.useState([]),
         [a, n] = o.useState(!1),
         l = (0, o.useCallback)(async () => {
@@ -6393,7 +6393,7 @@ function i8() {
                             query: { exclude_consumed: !0, exclude_ended: !0 },
                             rejectWithError: !0,
                         })
-                    ).body.map((e) => i5.A.createFromServer(e));
+                    ).body.map((e) => i8.A.createFromServer(e));
                 })();
                 t(e);
             } finally {
@@ -6507,7 +6507,7 @@ function sa() {
             triggerNextEntitlementFulfillment: h,
             entitlements: b,
             loading: v,
-        } = i8();
+        } = i5();
     return (
         o.useEffect(() => {
             c();
@@ -7256,8 +7256,8 @@ function s3(e) {
 function s6(e, t) {
     return null != t ? `/users/@me/gift-intents/dismissals/${e}/${t}` : `/users/@me/gift-intents/dismissals/${e}`;
 }
-let s5 = tU.np.FRIEND_ANNIVERSARY;
-function s8(e) {
+let s8 = tU.np.FRIEND_ANNIVERSARY;
+function s5(e) {
     return 403 === e?.status
         ? "Forbidden (403). This account is likely not in the backend-persistence experiment; clearing also requires a staff account."
         : e instanceof Error
@@ -7292,7 +7292,7 @@ function s4() {
                 (m(e.dismissals ?? []), b(null), f(!1));
             } catch (t) {
                 let e = t.status;
-                (b(s8(t)), f(403 === e), 403 === e && m([]));
+                (b(s5(t)), f(403 === e), 403 === e && m([]));
             } finally {
                 E(!1);
             }
@@ -7302,7 +7302,7 @@ function s4() {
         try {
             (await e(), b(null), await k());
         } catch (e) {
-            b(s8(e));
+            b(s5(e));
         } finally {
             _(!1);
         }
@@ -7310,7 +7310,7 @@ function s4() {
     o.useEffect(() => {
         k();
     }, [k, c]);
-    let D = u.filter((e) => e.intent_type === s5),
+    let D = u.filter((e) => e.intent_type === s8),
         T = new Map(D.map((e) => [e.target_id, Number(e.dismissed_at_ms)])),
         R = Array.from(new Set([...Object.keys(a), ...T.keys()])),
         w = Array.from(new Set([...n, ...l])),
@@ -7568,7 +7568,7 @@ function s4() {
                                         variant: "primary",
                                         text: "Clear all",
                                         onClick: function () {
-                                            I(() => lO.Bo.del({ url: s6(s5), rejectWithError: !0 }));
+                                            I(() => lO.Bo.del({ url: s6(s8), rejectWithError: !0 }));
                                         },
                                         disabled: M || !i || v || 0 === D.length,
                                     }),
@@ -7597,7 +7597,7 @@ function s4() {
                                                 I(() =>
                                                     lO.Bo.post({
                                                         url: "/users/@me/gift-intents/dismiss",
-                                                        body: { intent_type: s5, target_id: N },
+                                                        body: { intent_type: s8, target_id: N },
                                                         rejectWithError: !0,
                                                     }),
                                                 );
@@ -7665,7 +7665,7 @@ function s4() {
                                                                 onClick: () => {
                                                                     I(() =>
                                                                         lO.Bo.del({
-                                                                            url: s6(s5, e),
+                                                                            url: s6(s8, e),
                                                                             rejectWithError: !0,
                                                                         }),
                                                                     );
@@ -8808,7 +8808,7 @@ function r1() {
 var r2 = a(989324),
     r3 = a(855522),
     r6 = a(37646);
-function r5() {
+function r8() {
     let e = (0, d.bG)([lL.default], () => lL.default.locale),
         [t, a] = o.useState(),
         n = (0, r2.runtimeHashMessageKey)(t ?? ""),
@@ -8860,9 +8860,9 @@ function r5() {
         ],
     });
 }
-var r8 = a(172471);
+var r5 = a(172471);
 function r4() {
-    let { node: e } = (0, ed.Ay)(r8.F, "");
+    let { node: e } = (0, ed.Ay)(r5.F, "");
     return (0, r.jsx)(x.Ip, {
         className: t1.nd,
         children: (0, r.jsx)("div", {
@@ -9504,6 +9504,7 @@ let oc = {
                     a.e(884063),
                     a.e(876401),
                     a.e(113446),
+                    a.e(881349),
                     a.e(606053),
                     a.e(229030),
                     a.e(700201),
@@ -9512,7 +9513,7 @@ let oc = {
                     a.e(694529),
                     a.e(303807),
                     a.e(995210),
-                    a.e(944846),
+                    a.e(804805),
                     a.e(317699),
                     a.e(204309),
                     a.e(772238),
@@ -11427,7 +11428,7 @@ function oZ() {
         A = o.useMemo(() => new Set([...b, ...h].map((e) => e.id)), [b, h]),
         k = o.useMemo(() => [...b, ...v.filter((e) => !A.has(e.id))], [b, v, A]),
         I = o.useMemo(() => [...h, ...y.filter((e) => !A.has(e.id))], [h, y, A]),
-        { entitlements: D, deleteFractionalPremium: T, refreshEntitlementList: R } = i8();
+        { entitlements: D, deleteFractionalPremium: T, refreshEntitlementList: R } = i5();
     return (
         o.useEffect(() => {
             R();
@@ -11686,7 +11687,7 @@ let o3 = {
         [o1.Re.SIGNING_FAILED]: "Signing Failed",
     },
     o6 = { [o1.BM.UNSPECIFIED]: "Unspecified", [o1.BM.ONE_TIME]: "One Time", [o1.BM.SUBSCRIPTION]: "Subscription" };
-function o5() {
+function o8() {
     let [e, t] = o.useState(null),
         [a, n] = o.useState(!0),
         [l, i] = o.useState(null),
@@ -11745,7 +11746,7 @@ function o5() {
                     null != e &&
                     0 === e.length &&
                     (0, r.jsx)(g.E, { variant: "body-sm/normal", color: "text-muted", children: "No orders found." }),
-                null != e && e.map((e) => (0, r.jsx)(o8, { order: e }, e.id)),
+                null != e && e.map((e) => (0, r.jsx)(o5, { order: e }, e.id)),
                 (0, r.jsxs)(tQ.B, {
                     direction: "vertical",
                     gap: 8,
@@ -11771,7 +11772,7 @@ function o5() {
         }),
     });
 }
-function o8(e) {
+function o5(e) {
     let { order: t } = e,
         [a, n] = o.useState(!1),
         [l, i] = o.useState(!1),
@@ -13241,10 +13242,10 @@ function d6(e) {
             return !0;
     }
 }
-function d5(e) {
+function d8(e) {
     return null == e ? "Disabled" : e ? "True" : "False";
 }
-let d8 = o.memo(function () {
+let d5 = o.memo(function () {
     let e = (0, dm.wW)(),
         t = (0, d.bG)([df.Ay], () => df.Ay.getOverlayKeybind());
     return (0, r.jsxs)("div", {
@@ -13263,7 +13264,7 @@ let d8 = o.memo(function () {
             (0, r.jsx)(j.l, {
                 label: "Overlay User Status",
                 description: "Override whether the current user was a new or existing user",
-                value: d5(e.overrideIsNewOverlayUser),
+                value: d8(e.overrideIsNewOverlayUser),
                 options: [
                     { label: "Disabled (no override)", value: "Disabled", id: "Disabled" },
                     { label: "Existing user", value: "False", id: "False" },
@@ -13278,7 +13279,7 @@ let d8 = o.memo(function () {
             (0, r.jsx)(j.l, {
                 label: "Override Previous Keybind Status",
                 description: "Override whether the user's pre-experiment keybind was the default keybind",
-                value: d5(e.overrideIsUsingDefaultOverlayKeybind),
+                value: d8(e.overrideIsUsingDefaultOverlayKeybind),
                 options: [
                     { label: "Disabled (no override)", value: "Disabled", id: "Disabled" },
                     { label: "Using default keybind", value: "True", id: "True" },
@@ -13298,7 +13299,7 @@ let d8 = o.memo(function () {
 });
 function d4() {
     return (0, r.jsx)(x.Ar, {
-        children: (0, r.jsx)("div", { className: X()(t1.nd, dA.rf), children: (0, r.jsx)(d8, {}) }),
+        children: (0, r.jsx)("div", { className: X()(t1.nd, dA.rf), children: (0, r.jsx)(d5, {}) }),
     });
 }
 function d7() {
@@ -15074,7 +15075,7 @@ var cX = a(706712),
     c1 = a(948325),
     c2 = a(55373);
 function c3() {
-    return (0, r.jsxs)(x.Ip, { className: c2.kL, children: [(0, r.jsx)(c6, {}), (0, r.jsx)(c8, {})] });
+    return (0, r.jsxs)(x.Ip, { className: c2.kL, children: [(0, r.jsx)(c6, {}), (0, r.jsx)(c5, {})] });
 }
 function c6() {
     let e = (0, d.bG)([eu.default], () => eu.default.getCurrentUser()?.perks ?? null),
@@ -15095,7 +15096,7 @@ function c6() {
     return (0, r.jsxs)(r.Fragment, {
         children: [
             (0, r.jsx)(et.D, { className: c2.wx, variant: "heading-lg/semibold", children: "Active Perks" }),
-            (0, r.jsx)(c5, { perks: e, activePerks: t }),
+            (0, r.jsx)(c8, { perks: e, activePerks: t }),
             (0, r.jsx)(et.D, { className: c2.m_, variant: "heading-sm/semibold", children: "Debug" }),
             (0, r.jsxs)("p", {
                 children: [
@@ -15114,7 +15115,7 @@ function c6() {
         ],
     });
 }
-function c5(e) {
+function c8(e) {
     let { perks: t, activePerks: a } = e;
     return null == t
         ? (0, r.jsx)("p", { className: c2.Qb, children: "No perks data available on the current user." })
@@ -15154,7 +15155,7 @@ function c5(e) {
                 ],
             });
 }
-function c8() {
+function c5() {
     let e = o.useCallback(() => {
             (0, aL._N)(aP.M.NITRO_TENURE_BADGE_LEVEL_UP);
         }, []),
@@ -15984,8 +15985,8 @@ function u2() {
 }
 var u3 = a(253400),
     u6 = a(327337),
-    u5 = a(431804),
-    u8 = a(377722),
+    u8 = a(431804),
+    u5 = a(377722),
     u4 = a(221851);
 function u7() {
     throw Error("Send help");
@@ -15999,18 +16000,18 @@ function u9() {
         ? {}
         : (0, r.jsxs)(x.Ip, {
               children: [
-                  (0, r.jsx)("div", { className: X()(u8.N, u4.SX), children: (0, r.jsx)(u2, {}) }),
+                  (0, r.jsx)("div", { className: X()(u5.N, u4.SX), children: (0, r.jsx)(u2, {}) }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
                           text: "Launch Vibing Wumpus",
-                          onClick: () => (0, u0.A)({ source: u5.y.KEYBIND }),
+                          onClick: () => (0, u0.A)({ source: u8.y.KEYBIND }),
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
@@ -16045,7 +16046,7 @@ function u9() {
                   }),
                   t &&
                       (0, r.jsx)("div", {
-                          className: X()(u8.N, u4.QB),
+                          className: X()(u5.N, u4.QB),
                           children: (0, r.jsx)(p.$, {
                               variant: "primary",
                               size: "sm",
@@ -16055,7 +16056,7 @@ function u9() {
                           }),
                       }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
@@ -16071,7 +16072,7 @@ function u9() {
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
@@ -16080,7 +16081,7 @@ function u9() {
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
@@ -16089,7 +16090,7 @@ function u9() {
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(p.$, {
                           variant: "primary",
                           size: "sm",
@@ -16103,7 +16104,7 @@ function u9() {
                       }),
                   }),
                   (0, r.jsx)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: (0, r.jsx)(m.d, {
                           label: "Ignore profile speedbump disabled",
                           checked: e,
@@ -16111,7 +16112,7 @@ function u9() {
                       }),
                   }),
                   (0, r.jsxs)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: [
                           (0, r.jsx)(p.$, {
                               variant: "primary",
@@ -16157,7 +16158,7 @@ function u9() {
                       ],
                   }),
                   (0, r.jsxs)("div", {
-                      className: X()(u8.N, u4.QB),
+                      className: X()(u5.N, u4.QB),
                       children: [
                           (0, r.jsx)(j.l, {
                               label: "Trigger native crash",
@@ -16426,7 +16427,7 @@ var mr = a(926919),
     md = a(111162);
 function mc() {
     let e = (0, d.bG)([md.default], () => md.default.routingKeyTags);
-    return (0, r.jsx)(l5.Ch, {
+    return (0, r.jsx)(l8.Ch, {
         children: (0, r.jsx)("div", {
             style: { padding: "var(--space-16)" },
             children: (0, r.jsxs)(u.n, {
@@ -16963,7 +16964,7 @@ function m3() {
           });
 }
 let m6 = new Set([e$.RN.HERO_BANNER_STATIC, e$.RN.HERO_BANNER_ANIMATED, e$.RN.HERO_BANNER_RIVE]);
-function m5(e) {
+function m8(e) {
     let { clearAssets: t, clearIgnoredFiles: a } = e,
         { collectionAssets: n } = (0, my.NE)(),
         {
@@ -17055,7 +17056,7 @@ function m5(e) {
               ],
           });
 }
-function m8(e) {
+function m5(e) {
     let { ignoredFiles: t, handleClearIgnoredFiles: a } = e;
     return 0 === t.length
         ? null
@@ -17452,8 +17453,8 @@ function m7() {
                 (0, r.jsx)(m1, {}),
                 (0, r.jsx)(m2, {}),
                 (0, r.jsx)(m3, {}),
-                (0, r.jsx)(m5, { clearAssets: l, clearIgnoredFiles: i }),
-                (0, r.jsx)(m8, { ignoredFiles: n, handleClearIgnoredFiles: i }),
+                (0, r.jsx)(m8, { clearAssets: l, clearIgnoredFiles: i }),
+                (0, r.jsx)(m5, { ignoredFiles: n, handleClearIgnoredFiles: i }),
             ],
         })
     );
@@ -18137,7 +18138,7 @@ let hJ = [
 function hX() {
     let [e, t] = o.useState(""),
         a = o.useRef(null),
-        n = (0, d.yK)([n5], () => n5.loggedTriggers),
+        n = (0, d.yK)([n8], () => n8.loggedTriggers),
         l = o.useMemo(
             () =>
                 n
@@ -18148,7 +18149,7 @@ function hX() {
         [i, s] = o.useState(void 0),
         c = l.find((e) => e.key === i),
         { TabBar: u, renderSelectedTab: m } = (0, np.A)({ tabs: hQ }, []),
-        h = (0, d.bG)([n5], () => n5.trackTriggers),
+        h = (0, d.bG)([n8], () => n8.trackTriggers),
         p = o.useCallback((e) => {
             C.h.dispatch({ type: "SET_TRACK_TRIGGERS", enabled: e });
         }, []),
@@ -18249,7 +18250,7 @@ let h1 = function () {
         ["bypassHybridGpuFpsRestriction", "bypass-hybrid-gpu-fps", "whenTrue"],
         ["allowHdr", "deny-hdr", "whenFalse"],
     ],
-    h5 = {
+    h8 = {
         codecH264: !0,
         codecH265: !0,
         codecAv1: !0,
@@ -18269,7 +18270,7 @@ let h1 = function () {
         bypassHybridGpuFpsRestriction: !1,
         allowHdr: !0,
     },
-    h8 = { ...h5 };
+    h5 = { ...h8 };
 function h4(e, t) {
     return t
         .filter((t) => {
@@ -18307,7 +18308,7 @@ function pe() {
         try {
             var e;
             let t =
-                    ((e = h8),
+                    ((e = h5),
                     {
                         overrideDeniedVideoCodecs: h4(e, h2),
                         overrideDeniedVideoEncoders: h4(e, h3),
@@ -18334,7 +18335,7 @@ class pt extends d.Ay.DeviceSettingsStore {
     static persistKey = "AudioVideoOverridesStore";
     initialize(e) {
         (this.waitFor(ns.A),
-            (h8 = null != e ? { ...h5, ...e } : { ...h5 }),
+            (h5 = null != e ? { ...h8, ...e } : { ...h8 }),
             pe(),
             h7 ||
                 k.Ay.addChangeListener(function e() {
@@ -18342,16 +18343,16 @@ class pt extends d.Ay.DeviceSettingsStore {
                 }));
     }
     getUserAgnosticState() {
-        return h8;
+        return h5;
     }
     getSnapshot() {
-        return h8;
+        return h5;
     }
 }
 let pa = new pt(C.h, {
     AUDIO_VIDEO_OVERRIDES_UPDATE: function (e) {
         if (!ns.A.isDeveloper) return !1;
-        ((h8 = { ...h8, ...e.partial }), pe());
+        ((h5 = { ...h5, ...e.partial }), pe());
     },
 });
 var pn = a(731854);
@@ -19332,8 +19333,8 @@ function p6() {
         ],
     });
 }
-let p5 = ["low", "mid", "high", "scattering"],
-    p8 = { low: "Absorb low", mid: "Absorb mid", high: "Absorb high", scattering: "Scattering" };
+let p8 = ["low", "mid", "high", "scattering"],
+    p5 = { low: "Absorb low", mid: "Absorb mid", high: "Absorb high", scattering: "Scattering" };
 function p4(e) {
     var t;
     let { path: a, label: n } = e,
@@ -19357,8 +19358,8 @@ function p4(e) {
                 fullWidth: !0,
             }),
             (0, r.jsx)(pQ, {
-                keys: p5,
-                labels: p8,
+                keys: p8,
+                labels: p5,
                 value: { ...i, scattering: s },
                 onChange: (e) => {
                     let { scattering: t, ...a } = e;
@@ -20955,8 +20956,8 @@ var gV = a(284009),
     g2 = a(557637),
     g3 = a(66246),
     g6 = a(717695),
-    g5 = a(425887),
-    g8 = a(127219),
+    g8 = a(425887),
+    g5 = a(127219),
     g4 = a(107543),
     g7 = a(862253),
     g9 = a(317097),
@@ -21820,7 +21821,7 @@ function xA() {
                                     adCreativeType: gH.p.QUEST,
                                     children: (0, r.jsx)("div", {
                                         className: xn.Jr,
-                                        children: (0, r.jsx)(g5.A, {
+                                        children: (0, r.jsx)(g8.A, {
                                             channelId: "123",
                                             previewQuest: t,
                                             isParticipatingOverride: d,
@@ -21845,7 +21846,7 @@ function xA() {
                         children: [
                             (0, r.jsx)(et.D, { variant: "heading-xs/semibold", children: "Quest Card Embed" }),
                             u
-                                ? (0, r.jsx)(g8.l, { questId: t.id })
+                                ? (0, r.jsx)(g5.l, { questId: t.id })
                                 : (0, r.jsx)(
                                       g4.M,
                                       {
@@ -22728,8 +22729,8 @@ function x2() {
 }
 var x3 = a(761508),
     x6 = a(36692),
-    x5 = a(808411),
-    x8 = a(624716),
+    x8 = a(808411),
+    x5 = a(624716),
     x4 = a(398590),
     x7 = a(101715),
     x9 = a(989451),
@@ -22766,7 +22767,7 @@ let ba = [
             });
         },
         nitro: function () {
-            return (0, r.jsxs)("div", { children: [(0, r.jsx)(x6.o, {}), (0, r.jsx)(x5.A, {}), (0, r.jsx)(x8.A, {})] });
+            return (0, r.jsxs)("div", { children: [(0, r.jsx)(x6.o, {}), (0, r.jsx)(x8.A, {}), (0, r.jsx)(x5.A, {})] });
         },
     };
 function bl() {
@@ -23188,7 +23189,7 @@ function bE() {
                 name: "Intl",
                 group: ng.fu.UI,
                 tags: ["i18n", "localization", "messages"],
-                render: () => (0, r.jsx)(r5, {}),
+                render: () => (0, r.jsx)(r8, {}),
             }),
             e.push({
                 id: "colors",
@@ -23315,7 +23316,7 @@ function bE() {
                     name: "Orders",
                     group: ng.fu.BILLING,
                     tags: ["orders"],
-                    render: () => (0, r.jsx)(o5, {}),
+                    render: () => (0, r.jsx)(o8, {}),
                 }),
                 e.push({
                     id: "subscriptions",
@@ -23398,7 +23399,7 @@ function bE() {
                 id: "quest_minor_reward_capping_config",
                 name: "Minor Reward Capping",
                 group: ng.fu.QUESTS,
-                render: () => (0, r.jsx)(a5, {}),
+                render: () => (0, r.jsx)(a8, {}),
             }),
             e.push({
                 id: "virtual_currency_config",
