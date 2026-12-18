@@ -8755,6 +8755,7 @@ class mW extends T.PureComponent {
 }
 class mB extends T.PureComponent {
     _loadedAt = null;
+    bodyId = (0, t6.Ld)();
     state = { isOpen: !1, isCreating: !1, isHovered: !1 };
     componentDidMount() {
         this._loadedAt = Date.now();
@@ -8849,6 +8850,8 @@ class mB extends T.PureComponent {
             children: [
                 (0, x.jsx)(i5.D, {
                     onClick: this.handleToggleOpen,
+                    "aria-expanded": a,
+                    "aria-controls": a ? this.bodyId : void 0,
                     className: mF.Nr,
                     onMouseEnter: () => this.setIsHovered(!0),
                     onMouseLeave: () => this.setIsHovered(!1),
@@ -8876,21 +8879,24 @@ class mB extends T.PureComponent {
                     }),
                 }),
                 a
-                    ? (0, x.jsx)(mP.Body, {
-                          children: l
-                              ? (0, x.jsx)(c4.y, { className: mF.u1 })
-                              : (0, x.jsxs)(T.Fragment, {
-                                    children: [
-                                        n.length < e.length ? this.renderGenerateGiftCodeRow() : null,
-                                        n.map((e) =>
-                                            (0, x.jsx)(
-                                                mW,
-                                                { giftCode: e, sku: s, hideCode: r, canRevoke: !(0, mR.mn)(e) },
-                                                e.code,
+                    ? (0, x.jsx)("div", {
+                          id: this.bodyId,
+                          children: (0, x.jsx)(mP.Body, {
+                              children: l
+                                  ? (0, x.jsx)(c4.y, { className: mF.u1 })
+                                  : (0, x.jsxs)(T.Fragment, {
+                                        children: [
+                                            n.length < e.length ? this.renderGenerateGiftCodeRow() : null,
+                                            n.map((e) =>
+                                                (0, x.jsx)(
+                                                    mW,
+                                                    { giftCode: e, sku: s, hideCode: r, canRevoke: !(0, mR.mn)(e) },
+                                                    e.code,
+                                                ),
                                             ),
-                                        ),
-                                    ],
-                                }),
+                                        ],
+                                    }),
+                          }),
                       })
                     : null,
             ],
