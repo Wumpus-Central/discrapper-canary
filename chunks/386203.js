@@ -53,6 +53,9 @@ function x() {
     return ((m = e), t);
 }
 class v extends a.Ay.Store {
+    isCurrentLabsRequest(e) {
+        return e === T;
+    }
     initialize() {
         this.waitFor(c.default);
     }
@@ -89,7 +92,7 @@ let R = new v(o.h, {
     DISCORD_LABS_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n, lockedLabIds: i } = e;
         if (t !== T) return !1;
-        ((h = n.filter(d.Z)), (C = new Set(i.filter(d.Z))), (E = 2));
+        ((h = n.filter(d.ZK)), (C = new Set(i.filter(d.ZK))), (E = 2));
     },
     DISCORD_LABS_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
@@ -103,7 +106,7 @@ let R = new v(o.h, {
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
         if (t !== g) return !1;
-        ((A = n.filter(d.Z)), (_ = 2), N.succeed());
+        ((A = n.filter(d.ZK)), (_ = 2), N.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;

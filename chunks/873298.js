@@ -10,8 +10,8 @@ var i,
     u,
     _,
     E,
-    A,
     f,
+    A,
     h,
     I,
     p,
@@ -98,17 +98,17 @@ var i,
         (E[(E.ON_FOR_NEW_GUILDS = 1)] = "ON_FOR_NEW_GUILDS"),
         E),
     K =
-        (((A = {})[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET = 0)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL = 1)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME = 2)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME"),
-        (A[(A.SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE = 3)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE"),
-        A),
-    $ =
-        (((f = {})[(f.UNSET = 0)] = "UNSET"),
-        (f[(f.FRIENDS_ONLY = 1)] = "FRIENDS_ONLY"),
-        (f[(f.FRIENDS_AND_SMALL_GUILDS = 2)] = "FRIENDS_AND_SMALL_GUILDS"),
-        (f[(f.FRIENDS_AND_ALL_GUILDS = 3)] = "FRIENDS_AND_ALL_GUILDS"),
+        (((f = {})[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET = 0)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_UNSET"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL = 1)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_ALL"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME = 2)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_USERS_WITH_GAME"),
+        (f[(f.SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE = 3)] = "SLAYER_SDK_RECEIVE_IN_GAME_DMS_NONE"),
         f),
+    $ =
+        (((A = {})[(A.UNSET = 0)] = "UNSET"),
+        (A[(A.FRIENDS_ONLY = 1)] = "FRIENDS_ONLY"),
+        (A[(A.FRIENDS_AND_SMALL_GUILDS = 2)] = "FRIENDS_AND_SMALL_GUILDS"),
+        (A[(A.FRIENDS_AND_ALL_GUILDS = 3)] = "FRIENDS_AND_ALL_GUILDS"),
+        A),
     z = (((h = {})[(h.UNSPECIFIED = 0)] = "UNSPECIFIED"), (h[(h.REAL_MONEY_GAMING = 1)] = "REAL_MONEY_GAMING"), h),
     X =
         (((I = {})[(I.UNSPECIFIED = 0)] = "UNSPECIFIED"),
@@ -224,6 +224,7 @@ class es extends v.G {
             { no: 25, name: "in_app_feedback_settings", kind: "message", T: () => t$ },
             { no: 26, name: "app_version_settings", kind: "message", T: () => tX },
             { no: 27, name: "conjure", kind: "message", T: () => tQ },
+            { no: 28, name: "labs", kind: "message", T: () => t1 },
         ]);
     }
     create(e) {
@@ -321,6 +322,9 @@ class es extends v.G {
                 case 27:
                     r.conjure = tQ.internalBinaryRead(e, e.uint32(), n, r.conjure);
                     break;
+                case 28:
+                    r.labs = t1.internalBinaryRead(e, e.uint32(), n, r.labs);
+                    break;
                 default:
                     let a = n.readUnknownField;
                     if ("throw" === a)
@@ -363,7 +367,8 @@ class es extends v.G {
                 t$.internalBinaryWrite(e.inAppFeedbackSettings, t.tag(25, L.O0.LengthDelimited).fork(), n).join(),
             e.appVersionSettings &&
                 tX.internalBinaryWrite(e.appVersionSettings, t.tag(26, L.O0.LengthDelimited).fork(), n).join(),
-            e.conjure && tQ.internalBinaryWrite(e.conjure, t.tag(27, L.O0.LengthDelimited).fork(), n).join());
+            e.conjure && tQ.internalBinaryWrite(e.conjure, t.tag(27, L.O0.LengthDelimited).fork(), n).join(),
+            e.labs && t1.internalBinaryWrite(e.labs, t.tag(28, L.O0.LengthDelimited).fork(), n).join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
@@ -422,7 +427,7 @@ let ed = new eo();
 class ec extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.AllGuildSettings", [
-            { no: 1, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => ef } },
+            { no: 1, name: "guilds", kind: "map", K: 6, V: { kind: "message", T: () => eA } },
         ]);
     }
     create(e) {
@@ -461,7 +466,7 @@ class ec extends v.G {
                     a = t.fixed64().toString();
                     break;
                 case 2:
-                    s = ef.internalBinaryRead(t, t.uint32(), n);
+                    s = eA.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -469,13 +474,13 @@ class ec extends v.G {
                     );
             }
         }
-        e[a ?? "0"] = s ?? ef.create();
+        e[a ?? "0"] = s ?? eA.create();
     }
     internalBinaryWrite(e, t, n) {
         for (let i of Object.keys(e.guilds))
             (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.Bit64).fixed64(i),
                 t.tag(2, L.O0.LengthDelimited).fork(),
-                ef.internalBinaryWrite(e.guilds[i], t, n),
+                eA.internalBinaryWrite(e.guilds[i], t, n),
                 t.join().join());
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
@@ -548,7 +553,7 @@ class e_ extends v.G {
     }
 }
 let eE = new e_();
-class eA extends v.G {
+class ef extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.GuildSettings", [
             { no: 1, name: "channels", kind: "map", K: 6, V: { kind: "message", T: () => em } },
@@ -739,7 +744,7 @@ class eA extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ef = new eA();
+let eA = new ef();
 class eh extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.ChannelIconEmoji", [
@@ -1191,7 +1196,7 @@ class eD extends v.G {
             { no: 6, name: "afk_timeout", kind: "message", T: () => P.ZQ },
             { no: 7, name: "stream_notifications_enabled", kind: "message", T: () => P._t },
             { no: 8, name: "native_phone_integration_enabled", kind: "message", T: () => P._t },
-            { no: 9, name: "soundboard_settings", kind: "message", T: () => tf },
+            { no: 9, name: "soundboard_settings", kind: "message", T: () => tA },
             { no: 10, name: "disable_stream_previews", kind: "message", T: () => P._t },
             { no: 11, name: "soundmoji_volume", kind: "message", T: () => P.uN },
         ]);
@@ -1253,7 +1258,7 @@ class eD extends v.G {
                     );
                     break;
                 case 9:
-                    r.soundboardSettings = tf.internalBinaryRead(e, e.uint32(), n, r.soundboardSettings);
+                    r.soundboardSettings = tA.internalBinaryRead(e, e.uint32(), n, r.soundboardSettings);
                     break;
                 case 10:
                     r.disableStreamPreviews = P._t.internalBinaryRead(e, e.uint32(), n, r.disableStreamPreviews);
@@ -1296,7 +1301,7 @@ class eD extends v.G {
                     .internalBinaryWrite(e.nativePhoneIntegrationEnabled, t.tag(8, L.O0.LengthDelimited).fork(), n)
                     .join(),
             e.soundboardSettings &&
-                tf.internalBinaryWrite(e.soundboardSettings, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
+                tA.internalBinaryWrite(e.soundboardSettings, t.tag(9, L.O0.LengthDelimited).fork(), n).join(),
             e.disableStreamPreviews &&
                 P._t.internalBinaryWrite(e.disableStreamPreviews, t.tag(10, L.O0.LengthDelimited).fork(), n).join(),
             e.soundmojiVolume &&
@@ -3702,7 +3707,7 @@ class t_ extends v.G {
     }
 }
 let tE = new t_();
-class tA extends v.G {
+class tf extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.SoundboardSettings", [{ no: 1, name: "volume", kind: "scalar", T: 2 }]);
     }
@@ -3736,7 +3741,7 @@ class tA extends v.G {
         return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tf = new tA();
+let tA = new tf();
 class th extends v.G {
     constructor() {
         super("discord_protos.discord_users.v1.CustomCallSound", [
@@ -4671,6 +4676,104 @@ class tJ extends v.G {
     }
 }
 let tZ = new tJ();
+class t0 extends v.G {
+    constructor() {
+        super("discord_protos.discord_users.v1.LabsSettings", [
+            { no: 1, name: "labs", kind: "map", K: 9, V: { kind: "message", T: () => t3 } },
+        ]);
+    }
+    create(e) {
+        let t = { labs: {} };
+        return (
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            a = e.pos + t;
+        for (; e.pos < a;) {
+            let [t, i] = e.tag();
+            if (1 === t) this.binaryReadMap1(r.labs, e, n);
+            else {
+                let a = n.readUnknownField;
+                if ("throw" === a)
+                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                let s = e.skip(i);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
+            }
+        }
+        return r;
+    }
+    binaryReadMap1(e, t, n) {
+        let i = t.uint32(),
+            r = t.pos + i,
+            a,
+            s;
+        for (; t.pos < r;) {
+            let [e, i] = t.tag();
+            switch (e) {
+                case 1:
+                    a = t.string();
+                    break;
+                case 2:
+                    s = t3.internalBinaryRead(t, t.uint32(), n);
+                    break;
+                default:
+                    throw new globalThis.Error(
+                        "unknown map entry field for field discord_protos.discord_users.v1.LabsSettings.labs",
+                    );
+            }
+        }
+        e[a ?? ""] = s ?? t3.create();
+    }
+    internalBinaryWrite(e, t, n) {
+        for (let i of Object.keys(e.labs))
+            (t.tag(1, L.O0.LengthDelimited).fork().tag(1, L.O0.LengthDelimited).string(i),
+                t.tag(2, L.O0.LengthDelimited).fork(),
+                t3.internalBinaryWrite(e.labs[i], t, n),
+                t.join().join());
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let t1 = new t0();
+class t2 extends v.G {
+    constructor() {
+        super("discord_protos.discord_users.v1.LabSettings", [{ no: 1, name: "seen_at", kind: "scalar", T: 4 }]);
+    }
+    create(e) {
+        let t = { seenAt: "0" };
+        return (
+            globalThis.Object.defineProperty(t, D.$, { enumerable: !1, value: this }),
+            void 0 !== e && (0, b.x)(this, t, e),
+            t
+        );
+    }
+    internalBinaryRead(e, t, n, i) {
+        let r = i ?? this.create(),
+            a = e.pos + t;
+        for (; e.pos < a;) {
+            let [t, i] = e.tag();
+            if (1 === t) r.seenAt = e.uint64().toString();
+            else {
+                let a = n.readUnknownField;
+                if ("throw" === a)
+                    throw new globalThis.Error(`Unknown field ${t} (wire type ${i}) for ${this.typeName}`);
+                let s = e.skip(i);
+                !1 !== a && (!0 === a ? L.f$.onRead : a)(this.typeName, r, t, i, s);
+            }
+        }
+        return r;
+    }
+    internalBinaryWrite(e, t, n) {
+        "0" !== e.seenAt && t.tag(1, L.O0.Varint).uint64(e.seenAt);
+        let i = n.writeUnknownFields;
+        return (!1 !== i && (!0 == i ? L.f$.onWrite : i)(this.typeName, e, t), t);
+    }
+}
+let t3 = new t2();
 n.d(
     t,
     {},
@@ -4681,6 +4784,7 @@ n.d(
         E: eY,
         F1: eX,
         GY: ev,
+        H$: t3,
         Ip: en,
         Ju: em,
         KJ: eu,
@@ -4706,7 +4810,7 @@ n.d(
         ju: J,
         kW: et,
         nT: el,
-        nx: ef,
+        nx: eA,
         oJ: eV,
         oP: td,
         tI: X,
