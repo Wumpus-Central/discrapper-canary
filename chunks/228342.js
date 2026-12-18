@@ -22,13 +22,13 @@ var r = n(855986),
     c = n(996308),
     _ = n(626584),
     E = n(343446),
-    A = n(787763);
-let f = [],
+    f = n(787763);
+let A = [],
     h = null;
 function I() {
-    0 !== f.length &&
-        (s.h.dispatch({ type: "OVERLAY_ADD_LOGS_BATCH", logs: f }),
-        (f = []),
+    0 !== A.length &&
+        (s.h.dispatch({ type: "OVERLAY_ADD_LOGS_BATCH", logs: A }),
+        (A = []),
         null != h && (clearTimeout(h), (h = null)));
 }
 var p = n(777334),
@@ -407,7 +407,7 @@ async function er(e) {
                     ? X.error(`Unexpected. ${i.pid} is being added twice?`, G, e)
                     : !(function (e) {
                           if (null != q[e]) return;
-                          let t = A.Ay.getGameOrTransformedSubgameForPID(e);
+                          let t = f.Ay.getGameOrTransformedSubgameForPID(e);
                           q[e] = {
                               overlay_method: g.Ue[g.Ue.Hook],
                               success: !1,
@@ -538,7 +538,7 @@ function ed(e) {
     o.A.setFocusedPID(0 === e ? null : e, null);
 }
 function eu(e, t, n) {
-    let i = A.Ay.getGameForPID(e),
+    let i = f.Ay.getGameForPID(e),
         r = null != i ? b.A.findGame(i) : null;
     (J(e, {
         ...{ game_name: i?.name, game_id: null == r ? null : r.id, success: t, overlay_method: g.Ue[g.Ue.Hook], ...n },
@@ -614,8 +614,8 @@ function eE(e) {
         case w.kGV.LOG_MESSAGES:
             var i;
             ((i = e.payload),
-                f.push(i),
-                f.length >= 100
+                A.push(i),
+                A.length >= 100
                     ? I()
                     : null == h &&
                       (h = setTimeout(() => {
@@ -623,7 +623,7 @@ function eE(e) {
                       }, 1e3)));
     }
 }
-async function eA(e, t) {
+async function ef(e, t) {
     let n = await (0, U.R)();
     if (null == n) return void X.error("setInputLocked: overlay module failed loaded");
     let i = t ?? H;
@@ -635,8 +635,8 @@ async function eA(e, t) {
         ((0, p.pj)(e, g.Ue.Hook), X.error("Error during input lock", e));
     }
 }
-function ef(e, t) {
-    e ? setTimeout(() => eA(e, t), 200) : eA(e, t);
+function eA(e, t) {
+    e ? setTimeout(() => ef(e, t), 200) : ef(e, t);
 }
 let eh = null;
 function eI() {
@@ -647,7 +647,7 @@ class ep extends r.Ay.Store {
     initialize() {
         !(0, M.kA)() ||
             __OVERLAY__ ||
-            (this.waitFor(L.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, A.Ay),
+            (this.waitFor(L.default, E.A, b.A, D.A, S.default, O.A, R.A, C.A, f.Ay),
             this.syncWith([E.A], eI),
             c.Le(eE, e_),
             L.default.addChangeListener(ec),
@@ -747,24 +747,24 @@ let em = new ep(
                           if ((t ? Y.delete(n) : Y.add(n), z.clear(), null != eh && (clearTimeout(eh), (eh = null), t)))
                               return;
                           t
-                              ? ef(t, n)
+                              ? eA(t, n)
                               : (eh = setTimeout(() => {
-                                    (ef(t, n), (eh = null));
+                                    (eA(t, n), (eh = null));
                                 }, 100));
                       }
                   },
                   OVERLAY_ACTIVATE_REGION: function (e) {
                       let { region: t } = e;
-                      (z.add(t), ef(!1, H));
+                      (z.add(t), eA(!1, H));
                   },
                   OVERLAY_DEACTIVATE_ALL_REGIONS: function () {
-                      (z.clear(), ef(!0, H));
+                      (z.clear(), eA(!0, H));
                   },
                   RPC_SERVER_READY: function (e) {
                       let { port: t } = e;
                       W = btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(8))));
                       let n = new URLSearchParams();
-                      (n.append("build_id", "ec3605b7d19fde826525015ccc33ad4f514c43b1"),
+                      (n.append("build_id", "ca89bbe04ba45728f069eb042781cf59bcea10c2"),
                           n.append("rpc", String(t)),
                           n.append("rpc_auth_token", W),
                           (i = `${location.protocol}//${location.host}/overlay?${n.toString()}`));

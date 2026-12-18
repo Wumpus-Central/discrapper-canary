@@ -14,7 +14,7 @@ let i, r, a, s, l, o, d, u, c;
         getBrowser: () => eh,
         getCampaignParams: () => em,
         getDevice: () => eI,
-        getOS: () => eA,
+        getOS: () => ef,
         getSuperProperties: () => eS,
         getSuperPropertiesBase64: () => eN,
         isThrottled: () => eR,
@@ -22,9 +22,9 @@ let i, r, a, s, l, o, d, u, c;
     }));
 var _,
     E = n(812729),
-    A = n.n(E),
-    f = n(284009),
-    h = n.n(f),
+    f = n.n(E),
+    A = n(284009),
+    h = n.n(A),
     I = n(264572).hp;
 function p(e) {
     try {
@@ -91,15 +91,15 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             submitEvents: _,
             sendUnloadRequest: E,
         } = e;
-        function A() {
+        function f() {
             return 0 !== z.length && (null != r ? null != i : null != a());
         }
-        function f(e) {
+        function A(e) {
             let { shouldFlushOnNextTick: t = !1 } = e;
-            null == X && A() && (X = t ? setTimeout(h, 0) : u(h, { timeout: b }));
+            null == X && f() && (X = t ? setTimeout(h, 0) : u(h, { timeout: b }));
         }
         function h() {
-            if (((X = null), !A())) return Promise.resolve();
+            if (((X = null), !f())) return Promise.resolve();
             let e = z.slice();
             ((z = []), (G = W(G)));
             let t = e.length;
@@ -139,7 +139,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             );
         }
         function p() {
-            if (null != _ || null == E || 0 === z.length || !A()) return !1;
+            if (null != _ || null == E || 0 === z.length || !f()) return !1;
             let e = z.slice(),
                 t = Date.now(),
                 n = e.map((e) => ({ ...e, properties: { ...e.properties, client_send_timestamp: t } }));
@@ -220,7 +220,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                             ),
                         };
                     })(),
-                    f({ shouldFlushOnNextTick: !1 }),
+                    A({ shouldFlushOnNextTick: !1 }),
                     !1
                 );
             }),
@@ -274,14 +274,14 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                             let e = z.length - 1e4;
                             ((v = W(v, e)), (z = z.slice(-1e4)));
                         }
-                        i ? f({ shouldFlushOnNextTick: !0 }) : f({ shouldFlushOnNextTick: !1 });
+                        i ? A({ shouldFlushOnNextTick: !0 }) : A({ shouldFlushOnNextTick: !1 });
                     }),
                     !1
                 );
             }),
             ($.handleSetAnalyticsToken = function (e) {
                 let { analyticsToken: t, userId: n } = e;
-                return (null == i && null != t && ((i = t), (r = n), f({ shouldFlushOnNextTick: !1 })), !1);
+                return (null == i && null != t && ((i = t), (r = n), A({ shouldFlushOnNextTick: !1 })), !1);
             }));
         class C extends T.Ay.Store {
             static displayName = "AnalyticsTrackingStore";
@@ -368,7 +368,7 @@ if (null != eE) {
         null != e && (a.os_build_revision = e.toString());
     }
 }
-function eA() {
+function ef() {
     let { userAgent: e } = window.navigator;
     if (/Windows/i.test(e)) return /Phone/.test(e) ? "Windows Mobile" : "Windows";
     if (/(iPhone|iPad|iPod)/.test(e)) return "iOS";
@@ -379,7 +379,7 @@ function eA() {
     else if (/Linux/i.test(e)) return "Linux";
     else return "";
 }
-function ef(e, t) {
+function eA(e, t) {
     if (null == e) return "";
     t = t.replace(/[[]/, "\\[").replace(/[\]]/, "\\]");
     let n = RegExp(`[\\?&]${t}=([^&#]*)`).exec(e);
@@ -434,7 +434,7 @@ function em(e) {
     let t = {};
     return (
         ep.forEach((n) => {
-            let i = ef(e, n);
+            let i = eA(e, n);
             i.length > 0 && (t[n] = i);
         }),
         t
@@ -465,7 +465,7 @@ function eg() {
                                   : null;
                 if (null != i) {
                     t.search_engine = i;
-                    let e = ef(n, "yahoo" !== i ? "q" : "p");
+                    let e = eA(n, "yahoo" !== i ? "q" : "p");
                     e.length > 0 && (t.mp_keyword = e);
                 }
                 return t;
@@ -479,7 +479,7 @@ if (null == a)
             let e = es.w.get(ed);
             if (null == e || 1 !== es.w.get(eu)) {
                 let t;
-                (((t = {}).os = eA()),
+                (((t = {}).os = ef()),
                     (t.browser = eh()),
                     (t.device = eI()),
                     (t.device_model_name = ""),
@@ -539,7 +539,7 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("699141", 10))) || (l.client_build_number = d),
+    isNaN((d = parseInt("699145", 10))) || (l.client_build_number = d),
     null == (u = eE?.app.getBuildNumber()) || isNaN(u) || (l.native_build_number = u),
     (l.client_event_source = (function () {
         try {
@@ -583,7 +583,7 @@ let ey = (e) => {
                     return Promise.resolve();
                 if (o.deduplicate) {
                     let e = eO[t];
-                    if (A()(e, l)) return Promise.resolve();
+                    if (f()(e, l)) return Promise.resolve();
                     eO[t] = l;
                 }
                 eC[t] = Date.now() + o.throttlePeriod;
