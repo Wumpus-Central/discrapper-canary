@@ -37,5 +37,6 @@ var i,
         (i.SOUNDBOARD_SOUND_SENT = "soundboard_sound_sent"),
         (i.ONBOARDING_RESPONSES_SAVED = "onboarding_responses_saved"),
         (i.GUILD_INVITE_ACCEPTED = "guild_invite_accepted"),
+        (i.CHECKOUT_SUCCEEDED = "checkout_succeeded"),
         i);
 n.d(t, {}, { w: r });

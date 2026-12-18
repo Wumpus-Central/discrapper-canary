@@ -37,6 +37,7 @@ let i = {
     soundboard_sound_sent: 0.75,
     onboarding_responses_saved: 2,
     guild_invite_accepted: 1,
+    checkout_succeeded: 100,
 };
 var r = n(620632),
     a = n(73153),
