@@ -1,22 +1,24 @@
 var i,
-    r = n(620632),
-    a = n(765178),
-    s = n(73153),
-    l = n(157559),
-    o = n(149468),
-    d = n(505527),
-    c = n(7909),
-    u = n(46653),
-    _ = n(734057),
-    E = n(596344),
-    f = n(129230),
-    A = n(203982),
-    h = n(927813),
-    I = n(690521),
-    p = n(673375),
-    m = n(652215),
-    g = n(146587),
-    T =
+    r = n(517846),
+    a = n(620632),
+    s = n(765178),
+    l = n(73153),
+    o = n(157559),
+    d = n(149468),
+    u = n(505527),
+    c = n(669700),
+    _ = n(7909),
+    E = n(46653),
+    f = n(734057),
+    A = n(596344),
+    h = n(129230),
+    I = n(203982),
+    p = n(927813),
+    m = n(690521),
+    g = n(673375),
+    T = n(652215),
+    S = n(146587),
+    N =
         (((i = {}).MESSAGE = "Message"),
         (i.FORUM_TOOLBAR = "Forum Toolbar"),
         (i.MOBILE_MEDIA_VIEWER = "Mobile Media Viewer"),
@@ -28,54 +30,54 @@ var i,
         (i.DOUBLE_TAP = "Double Tap"),
         (i.IN_APP_NOTIFICATION = "In App Notification"),
         i);
-function S(e, t, n) {
+function C(e, t, n) {
     let { headers: i, status: r, body: a } = e;
     if (429 === r) {
         if (n.isRetry) return !0;
         let e = parseInt(i["retry-after"]);
-        return (isNaN(e) || setTimeout(t, e * h.A.Millis.SECOND), !1);
+        return (isNaN(e) || setTimeout(t, e * p.A.Millis.SECOND), !1);
     }
     if (403 === r)
         switch (a && a.code) {
-            case m.t02.TOO_MANY_REACTIONS:
-                l.A.show({
-                    title: g.intl.string(g.t.lFddsR),
-                    body: g.intl.string(g.t.h27eIm),
-                    confirmText: g.intl.string(g.t.BddRzS),
+            case T.t02.TOO_MANY_REACTIONS:
+                o.A.show({
+                    title: S.intl.string(S.t.lFddsR),
+                    body: S.intl.string(S.t.h27eIm),
+                    confirmText: S.intl.string(S.t.BddRzS),
                 });
                 break;
-            case m.t02.REACTION_BLOCKED:
-                A._.dispatch(m.jej.SHAKE_APP, { duration: 200, intensity: 2 });
+            case T.t02.REACTION_BLOCKED:
+                I._.dispatch(T.jej.SHAKE_APP, { duration: 200, intensity: 2 });
         }
     else if (!n.isRetry) return (t(), !1);
     return !0;
 }
-function N(e, t, n, i, r) {
-    s.h.dispatch({
+function O(e, t, n, i, r) {
+    l.h.dispatch({
         type: e,
         channelId: t,
         messageId: n,
-        userId: r?.userId ?? u.default.getId(),
+        userId: r?.userId ?? E.default.getId(),
         emoji: i,
         optimistic: !0,
         colors: r?.colors ?? [],
-        reactionType: r?.burst ? d.v6.BURST : d.v6.NORMAL,
+        reactionType: r?.burst ? u.v6.BURST : u.v6.NORMAL,
     });
 }
-function C(e) {
-    let { channelId: t, messageId: n, emoji: i, userId: r, useTypeEndpoint: a = !1, type: s = d.v6.NORMAL } = e,
+function R(e) {
+    let { channelId: t, messageId: n, emoji: i, userId: r, useTypeEndpoint: a = !1, type: s = u.v6.NORMAL } = e,
         l = null != i.id ? `${i.name}:${i.id}` : i.name;
     return null == r
-        ? m.Rsh.REACTIONS(t, n, l)
+        ? T.Rsh.REACTIONS(t, n, l)
         : a
-          ? m.Rsh.REACTION_WITH_TYPE(t, n, l, r, s)
-          : m.Rsh.REACTION(t, n, l, r);
+          ? T.Rsh.REACTION_WITH_TYPE(t, n, l, r, s)
+          : T.Rsh.REACTION(t, n, l, r);
 }
-async function O(e, t) {
+async function y(e, t) {
     let n = [];
     if (t)
         try {
-            n = await (0, I.D_)(e);
+            n = await (0, m.D_)(e);
         } catch {}
     return n;
 }
@@ -84,165 +86,167 @@ n.d(
     {},
     {
         BB: async function e(t, n, i) {
-            var s, u, A, h;
-            let I,
-                T = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "Message",
-                R = arguments.length > 4 ? arguments[4] : void 0,
-                y = null != R && !!R.burst,
-                L = null != R && !!R.isRetry;
+            var l, E, I, p;
+            let m,
+                N = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "Message",
+                L = arguments.length > 4 ? arguments[4] : void 0,
+                b = null != L && !!L.burst,
+                D = null != L && !!L.isRetry;
             if (
-                !L &&
-                ((s = t),
-                (u = n),
-                (A = i),
-                (h = y),
-                null != (I = E.A.getMessage(s, u)) && I.userHasReactedWithEmoji(A, h))
+                !D &&
+                ((l = t),
+                (E = n),
+                (I = i),
+                (p = b),
+                null != (m = A.A.getMessage(l, E)) && m.userHasReactedWithEmoji(I, p))
             )
-                return void l.A.show({
-                    title: g.intl.string(g.t["uaUU/g"]),
-                    body: g.intl.string(g.t.psMorl),
-                    confirmText: g.intl.string(g.t["NX+WJN"]),
+                return void o.A.show({
+                    title: S.intl.string(S.t["uaUU/g"]),
+                    body: S.intl.string(S.t.psMorl),
+                    confirmText: S.intl.string(S.t["NX+WJN"]),
                 });
-            let b = await O(i, y);
+            let v = A.A.getMessage(t, n),
+                P = D ? L?.isNewReaction === !0 : null != v && null == v.getReaction({ ...i, animated: !1 }),
+                M = await y(i, b);
             return (
-                N("MESSAGE_REACTION_ADD", t, n, i, { burst: y, colors: b }),
-                await c.A.unarchiveThreadIfNecessary(t),
-                r.Bo.put({
-                    url: C({ channelId: t, messageId: n, emoji: i, userId: "@me" }),
-                    query: { location: T, type: y ? d.v6.BURST : d.v6.NORMAL },
+                O("MESSAGE_REACTION_ADD", t, n, i, { burst: b, colors: M }),
+                await _.A.unarchiveThreadIfNecessary(t),
+                a.Bo.put({
+                    url: R({ channelId: t, messageId: n, emoji: i, userId: "@me" }),
+                    query: { location: N, type: b ? u.v6.BURST : u.v6.NORMAL },
                     oldFormErrors: !0,
-                    rejectWithError: (0, r.fT)(),
+                    rejectWithError: (0, a.fT)(),
                 })
                     .then(() => {
-                        if ("Message Shortcut" === T) {
-                            let e = _.A.getChannel(t);
-                            f.default.track(m.HAw.MESSAGE_SHORTCUT_ACTION_SENT, {
+                        if ((P && (0, c.hs)(r.w.REACTION_ADDED), "Message Shortcut" === N)) {
+                            let e = f.A.getChannel(t);
+                            h.default.track(T.HAw.MESSAGE_SHORTCUT_ACTION_SENT, {
                                 channel_id: t,
                                 guild_id: e?.guild_id,
                                 original_message_id: n,
                                 emoji_id: i.id ?? i.name,
                                 action: "react",
-                                ...(0, o.H$)(e?.guild_id),
-                                ...(0, o.dI)(e),
+                                ...(0, d.H$)(e?.guild_id),
+                                ...(0, d.dI)(e),
                             });
                         }
-                        y
-                            ? (a.O.announce(g.intl.formatToPlainString(g.t["RJlG+R"], { name: i.name })),
-                              p.A.triggerFullscreenAnimation({
+                        b
+                            ? (s.O.announce(S.intl.formatToPlainString(S.t["RJlG+R"], { name: i.name })),
+                              g.A.triggerFullscreenAnimation({
                                   channelId: t,
                                   messageId: n,
                                   emoji: { ...i, animated: !1 },
                               }))
-                            : a.O.announce(g.intl.formatToPlainString(g.t.ol4acF, { name: i.name }));
+                            : s.O.announce(S.intl.formatToPlainString(S.t.ol4acF, { name: i.name }));
                     })
                     .catch((r) => {
-                        S(r, () => e(t, n, i, T, { burst: y, isRetry: !0 }), { isRetry: L }) &&
-                            (N("MESSAGE_REACTION_REMOVE", t, n, i, { burst: y }),
-                            y
-                                ? a.O.announce(g.intl.formatToPlainString(g.t.fJeu87, { name: i.name }))
-                                : a.O.announce(g.intl.formatToPlainString(g.t["UUn5V+"], { name: i.name })));
+                        C(r, () => e(t, n, i, N, { burst: b, isRetry: !0, isNewReaction: P }), { isRetry: D }) &&
+                            (O("MESSAGE_REACTION_REMOVE", t, n, i, { burst: b }),
+                            b
+                                ? s.O.announce(S.intl.formatToPlainString(S.t.fJeu87, { name: i.name }))
+                                : s.O.announce(S.intl.formatToPlainString(S.t["UUn5V+"], { name: i.name })));
                     })
             );
         },
         Go: async function e(t, n, i) {
-            let a = null != i && !!i.isRetry;
-            (await c.A.unarchiveThreadIfNecessary(t),
-                r.Bo.del({ url: m.Rsh.REMOVE_REACTIONS(t, n), oldFormErrors: !0, rejectWithError: (0, r.fT)() }).catch(
+            let r = null != i && !!i.isRetry;
+            (await _.A.unarchiveThreadIfNecessary(t),
+                a.Bo.del({ url: T.Rsh.REMOVE_REACTIONS(t, n), oldFormErrors: !0, rejectWithError: (0, a.fT)() }).catch(
                     (i) => {
-                        S(i, () => e(t, n, { isRetry: !0 }), { isRetry: a });
+                        C(i, () => e(t, n, { isRetry: !0 }), { isRetry: r });
                     },
                 ));
         },
-        Jf: async function e(t, n, i, a) {
-            let s = null != a && !!a.isRetry;
-            await c.A.unarchiveThreadIfNecessary(t);
+        Jf: async function e(t, n, i, r) {
+            let s = null != r && !!r.isRetry;
+            await _.A.unarchiveThreadIfNecessary(t);
             let l = null === i.id ? i.name : `${i.name}:${i.id}`;
-            r.Bo.del({
-                url: m.Rsh.REMOVE_EMOJI_REACTIONS(t, n, l),
+            a.Bo.del({
+                url: T.Rsh.REMOVE_EMOJI_REACTIONS(t, n, l),
                 oldFormErrors: !0,
-                rejectWithError: (0, r.fT)(),
+                rejectWithError: (0, a.fT)(),
             }).catch((r) => {
-                S(r, () => e(t, n, i, { isRetry: !0 }), { isRetry: s });
+                C(r, () => e(t, n, i, { isRetry: !0 }), { isRetry: s });
             });
         },
         ao: async function (e) {
             let t,
-                { channelId: n, messageId: i, emoji: a, limit: l, after: o, type: c } = e,
-                u =
-                    c === d.v6.VOTE
-                        ? ((t = a.id ?? a.name), m.Rsh.POLL_ANSWER_VOTERS(n, i, t))
-                        : C({ channelId: n, messageId: i, emoji: a }),
-                _ = await r.Bo.get({
-                    url: u,
-                    query: { limit: l, after: o, type: c },
+                { channelId: n, messageId: i, emoji: r, limit: s, after: o, type: d } = e,
+                c =
+                    d === u.v6.VOTE
+                        ? ((t = r.id ?? r.name), T.Rsh.POLL_ANSWER_VOTERS(n, i, t))
+                        : R({ channelId: n, messageId: i, emoji: r }),
+                _ = await a.Bo.get({
+                    url: c,
+                    query: { limit: s, after: o, type: d },
                     oldFormErrors: !0,
-                    rejectWithError: (0, r.fT)(),
+                    rejectWithError: (0, a.fT)(),
                 }),
-                E = c === d.v6.VOTE ? _.body.users : _.body;
+                E = d === u.v6.VOTE ? _.body.users : _.body;
             return (
-                s.h.dispatch({
+                l.h.dispatch({
                     type: "MESSAGE_REACTION_ADD_USERS",
                     channelId: n,
                     messageId: i,
                     users: E,
-                    emoji: a,
-                    reactionType: c,
+                    emoji: r,
+                    reactionType: d,
                 }),
                 E
             );
         },
         et: async function e(t) {
-            let { channelId: n, messageId: i, emoji: s, location: l = "Message", userId: o, options: u } = t,
-                _ = null != u && !!u.burst,
-                E = null != u && !!u.isRetry;
-            (N("MESSAGE_REACTION_REMOVE", n, i, s, { userId: o, burst: _ }),
-                await c.A.unarchiveThreadIfNecessary(n),
-                r.Bo.del({
-                    url: C({
+            let { channelId: n, messageId: i, emoji: r, location: l = "Message", userId: o, options: d } = t,
+                c = null != d && !!d.burst,
+                E = null != d && !!d.isRetry;
+            (O("MESSAGE_REACTION_REMOVE", n, i, r, { userId: o, burst: c }),
+                await _.A.unarchiveThreadIfNecessary(n),
+                a.Bo.del({
+                    url: R({
                         channelId: n,
                         messageId: i,
-                        emoji: s,
+                        emoji: r,
                         userId: o ?? "@me",
-                        type: _ ? d.v6.BURST : d.v6.NORMAL,
+                        type: c ? u.v6.BURST : u.v6.NORMAL,
                         useTypeEndpoint: !0,
                     }),
-                    query: { location: l, burst: _ },
+                    query: { location: l, burst: c },
                     oldFormErrors: !0,
-                    rejectWithError: (0, r.fT)(),
+                    rejectWithError: (0, a.fT)(),
                 })
                     .then(() => {
-                        u?.burst
-                            ? a.O.announce(g.intl.formatToPlainString(g.t["3l9f6u"], { name: s.name }))
-                            : a.O.announce(g.intl.formatToPlainString(g.t["DQxi+7"], { name: s.name }));
+                        d?.burst
+                            ? s.O.announce(S.intl.formatToPlainString(S.t["3l9f6u"], { name: r.name }))
+                            : s.O.announce(S.intl.formatToPlainString(S.t["DQxi+7"], { name: r.name }));
                     })
                     .catch(async (t) => {
                         if (
-                            S(
+                            C(
                                 t,
                                 () =>
                                     e({
                                         channelId: n,
                                         messageId: i,
-                                        emoji: s,
+                                        emoji: r,
                                         location: l,
                                         userId: o,
-                                        options: { burst: _, isRetry: !0 },
+                                        options: { burst: c, isRetry: !0 },
                                     }),
                                 { isRetry: E },
                             )
                         ) {
-                            let e = await O(s, _);
-                            (N("MESSAGE_REACTION_ADD", n, i, s, { userId: o, burst: _, colors: e }),
-                                u?.burst
-                                    ? a.O.announce(g.intl.formatToPlainString(g.t.OamVbV, { name: s.name }))
-                                    : a.O.announce(g.intl.formatToPlainString(g.t["tD9+b+"], { name: s.name })));
+                            let e = await y(r, c);
+                            (O("MESSAGE_REACTION_ADD", n, i, r, { userId: o, burst: c, colors: e }),
+                                d?.burst
+                                    ? s.O.announce(S.intl.formatToPlainString(S.t.OamVbV, { name: r.name }))
+                                    : s.O.announce(S.intl.formatToPlainString(S.t["tD9+b+"], { name: r.name })));
                         }
                     }));
         },
         on: function (e) {
             let { channelId: t, messageId: n, emoji: i, key: r } = e;
-            s.h.dispatch({ type: "BURST_REACTION_EFFECT_PLAY", channelId: t, messageId: n, emoji: i, key: r });
+            l.h.dispatch({ type: "BURST_REACTION_EFFECT_PLAY", channelId: t, messageId: n, emoji: i, key: r });
         },
-        qN: T,
+        qN: N,
     },
 );

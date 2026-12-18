@@ -3,11 +3,11 @@ var i = n(477900),
     r = n(477782),
     a = n(192308),
     s = n(465532),
-    l = n(138399),
+    l = n(966608),
     o = n(626584),
     d = n(151282),
-    c = n(859403),
-    u = n(551640),
+    u = n(859403),
+    c = n(551640),
     _ = n(566908),
     E = n(896455),
     f = n(23395),
@@ -20,10 +20,10 @@ function I(e) {
         message: s,
         onSubmit: o,
         onClear: d,
-        entryPoint: c,
-        isEditing: u = !1,
+        entryPoint: u,
+        isEditing: c = !1,
     } = e;
-    (0, _.q8)({ entryPoint: c, isEditing: u, channelId: t.id });
+    (0, _.q8)({ entryPoint: u, isEditing: c, channelId: t.id });
     let f =
         o ??
         (null != s
@@ -46,7 +46,7 @@ function I(e) {
         {
             CI: function (e) {
                 let { scheduledMessage: t } = e;
-                ((0, _.q8)({ entryPoint: u.t.INBOX, isEditing: !0, channelId: t.createArgs.channelId }),
+                ((0, _.q8)({ entryPoint: c.t.INBOX, isEditing: !0, channelId: t.createArgs.channelId }),
                     (0, a.mM)(
                         async () => {
                             let { default: e } = await Promise.resolve().then(n.bind(n, 23395));
@@ -58,17 +58,17 @@ function I(e) {
             XM: async function (e) {
                 let { scheduledMessageId: t, content: n, flags: i } = e;
                 try {
-                    (await (0, d.Eg)({ scheduledMessageId: t, content: n, flags: i }), (0, c.kb)());
+                    (await (0, d.Eg)({ scheduledMessageId: t, content: n, flags: i }), (0, u.kb)());
                 } catch (e) {
-                    (0, c.xP)(e.message);
+                    (0, u.xP)(e.message);
                 }
             },
             e0: I,
             fK: async function (e) {
                 try {
-                    (await (0, d.fK)(e), (0, c.Ki)());
+                    (await (0, d.fK)(e), (0, u.Ki)());
                 } catch (e) {
-                    (0, c.Do)(e.message);
+                    (0, u.Do)(e.message);
                 }
             },
             s: function (e) {
@@ -95,7 +95,7 @@ function I(e) {
                                     {
                                         id: "custom-time",
                                         label: h.intl.string(h.t.stHooC),
-                                        action: () => I({ channel: t, entryPoint: u.t.ATTACH_MENU }),
+                                        action: () => I({ channel: t, entryPoint: c.t.ATTACH_MENU }),
                                     },
                                     "custom-time",
                                 ),
@@ -107,9 +107,9 @@ function I(e) {
             },
             tu: async function (e) {
                 try {
-                    (await (0, d.mk)(e), (0, c.Re)());
+                    (await (0, d.mk)(e), (0, u.Re)());
                 } catch (e) {
-                    (0, c.kM)(e.message);
+                    (0, u.kM)(e.message);
                 }
             },
         },

@@ -1,4 +1,4 @@
-(n.d(t, { A: () => ez }), n(801541), n(938796));
+(n.d(t, { A: () => eq }), n(801541), n(938796));
 var i = n(889137),
     r = n(696292),
     a = n(665260),
@@ -6,8 +6,8 @@ var i = n(889137),
     l = n(765178),
     o = n(73153),
     d = n(155718),
-    c = n(755364),
-    u = n(870801),
+    u = n(755364),
+    c = n(870801),
     _ = n(149468),
     E = n(723176),
     f = n(154049),
@@ -116,69 +116,71 @@ class J extends j.Ay.Store {
     }
 }
 let Z = new J(o.h, {
-        MESSAGE_CREATE: function (e) {
-            let { optimistic: t, message: n } = e,
-                i = n.nonce;
-            t || null == i || Z.recordGatewayResponse(i);
-        },
-    }),
-    ee = { init() {}, donateSentMessage(e, t) {}, deleteAllInteractions() {} };
-var et = n(963852),
-    en = n(195880),
-    ei = n(488004),
-    er = n(591563),
-    ea = n(3137),
-    es = n(969632),
-    el = n(45787),
-    eo = n(308528);
-function ed(e) {
+    MESSAGE_CREATE: function (e) {
+        let { optimistic: t, message: n } = e,
+            i = n.nonce;
+        t || null == i || Z.recordGatewayResponse(i);
+    },
+});
+var ee = n(517846),
+    et = n(669700);
+let en = { init() {}, donateSentMessage(e, t) {}, deleteAllInteractions() {} };
+var ei = n(963852),
+    er = n(195880),
+    ea = n(488004),
+    es = n(591563),
+    el = n(3137),
+    eo = n(969632),
+    ed = n(45787),
+    eu = n(308528);
+function ec(e) {
     if ("131" !== e) return null;
     let t = K.A.getChannel(e);
-    return null == t ? null : eo.A.ensurePrivateChannel(t.recipients);
+    return null == t ? null : eu.A.ensurePrivateChannel(t.recipients);
 }
-var ec = n(561844),
-    eu = n(710969);
+var e_ = n(561844),
+    eE = n(710969);
 n(853145);
-var e_ = n(9842),
-    eE = n(208284),
-    ef = n(151282),
-    eA = n(859403),
-    eh = n(898578),
-    eI = n(677413),
-    ep = n(7909),
-    em = n(935564),
-    eg = n(616356),
-    eT = n(46653);
+var ef = n(9842),
+    eA = n(208284),
+    eh = n(151282),
+    eI = n(859403),
+    ep = n(898578),
+    em = n(677413),
+    eg = n(7909),
+    eT = n(935564),
+    eS = n(616356),
+    eN = n(46653);
 n(580745);
-var eS = n(71393),
-    eN = n(299091),
-    eC = n(596344),
-    eO = n(576705),
-    eR = n(290863),
-    ey = n(217366),
-    eL = n(101392),
-    eb = n(287809),
-    eD = n(927813),
-    ev = n(45938),
-    eP = n(975571),
-    eM = n(927578),
-    eU = n(661191),
-    ew = n(292348),
-    eG = n(157559),
-    ex = n(768349),
-    ek = n(401755),
-    eF = n(381941),
-    eB = n(146587);
-let eV = new S.A("MessageActionCreators"),
-    eH = new S.A("MessageQueue"),
-    ej = !1;
-class eW {
+var eC = n(71393),
+    eO = n(299091),
+    eR = n(596344),
+    ey = n(576705),
+    eL = n(290863),
+    eb = n(217366),
+    eD = n(101392),
+    ev = n(287809),
+    eP = n(927813),
+    eM = n(45938),
+    eU = n(975571),
+    ew = n(927578),
+    eG = n(661191),
+    ex = n(292348),
+    ek = n(157559),
+    eF = n(768349),
+    eB = n(401755),
+    eV = n(381941),
+    eH = n(146587);
+let ej = new S.A("MessageActionCreators"),
+    eW = new S.A("MessageQueue"),
+    eY = !1;
+class eK {
     completed = !1;
     markComplete() {
         this.completed = !0;
     }
 }
-function eY(e) {
+function e$(e) {
     let {
             inviteKey: t,
             channelId: n,
@@ -187,12 +189,12 @@ function eY(e) {
             inviteAnalyticsMetadata: a,
             overrideProperties: s = {},
         } = e,
-        l = eT.default.getId(),
-        o = eN.A.getInvite(t),
+        l = eN.default.getId(),
+        o = eO.A.getInvite(t),
         d = (0, G.y$)(t),
-        c = null != o && (0, x.oK)(o),
-        u = o?.target_application?.id;
-    null != u && c && (0, h.KL)(u, ex.J.ACTIVITY_INVITE, l);
+        u = null != o && (0, x.oK)(o),
+        c = o?.target_application?.id;
+    null != c && u && (0, h.KL)(c, eF.J.ACTIVITY_INVITE, l);
     let E = K.A.getChannel(n);
     if (null != E) {
         let e = null;
@@ -205,10 +207,10 @@ function eY(e) {
                 (t.invite_channel_type = n.type),
                 null != o.inviter && (t.invite_inviter_id = o.inviter.id),
                 null != o.target_application && (t.application_id = o.target_application.id));
-            let i = eg.A.getLastActiveStream();
+            let i = eS.A.getLastActiveStream();
             if (null != i && i.channelId === n.id) {
                 ((e = b.G2g.STREAM), (t.destination_user_id = i.ownerId));
-                let n = (0, v.Ee)(i, eR.A);
+                let n = (0, v.Ee)(i, eL.A);
                 t.application_id = null != n ? n.id : null;
             }
         }
@@ -255,85 +257,85 @@ function eY(e) {
             _.Ay.trackWithMetadata(b.HAw.INVITE_SENT, e));
     }
 }
-let eK = {
+let ez = {
         [b.t02.SLOWMODE_RATE_LIMITED]: {
             messageName: "SLOWMODE_RATE_LIMITED",
-            messageGetter: (e) => eB.intl.formatToPlainString(eB.t.IWntYg, { seconds: e.rateLimitPerUser }),
+            messageGetter: (e) => eH.intl.formatToPlainString(eH.t.IWntYg, { seconds: e.rateLimitPerUser }),
         },
         [b.t02.INVALID_MESSAGE_SEND_NO_MUTUAL_GUILDS]: {
             messageName: "INVALID_MESSAGE_SEND_NO_MUTUAL_GUILDS",
             messageGetter: (e) => {
-                let t = eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
+                let t = eU.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                     n = e.rawRecipients ?? [];
                 return e.isDM() && 1 === n.length && n.some((e) => e.bot)
-                    ? eB.intl.formatToPlainString(eB.t.SkGL7l, { helpUrl: t })
-                    : eB.intl.formatToPlainString(eB.t.llTkqr, { helpUrl: t });
+                    ? eH.intl.formatToPlainString(eH.t.SkGL7l, { helpUrl: t })
+                    : eH.intl.formatToPlainString(eH.t.llTkqr, { helpUrl: t });
             },
         },
         [b.t02.INVALID_MESSAGE_SEND_USER]: {
             messageName: "INVALID_MESSAGE_SEND_USER",
             messageGetter: () =>
-                eB.intl.formatToPlainString(eB.t.SkGL7l, {
-                    helpUrl: eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
+                eH.intl.formatToPlainString(eH.t.SkGL7l, {
+                    helpUrl: eU.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                 }),
         },
         [b.t02.TOO_MANY_THREADS]: {
             messageName: "TOO_MANY_THREADS",
             messageGetter: (e) =>
                 e.isForumLikeChannel() || e.isForumPost()
-                    ? eB.intl.string(eB.t["/jUd2+"])
-                    : eB.intl.string(eB.t["5EMPA7"]),
+                    ? eH.intl.string(eH.t["/jUd2+"])
+                    : eH.intl.string(eH.t["5EMPA7"]),
         },
         [b.t02.TOO_MANY_ANNOUNCEMENT_THREADS]: {
             messageName: "TOO_MANY_ANNOUNCEMENT_THREADS",
-            messageGetter: () => eB.intl.string(eB.t["aY+lLC"]),
+            messageGetter: () => eH.intl.string(eH.t["aY+lLC"]),
         },
         [b.t02.HARMFUL_LINK_MESSAGE_BLOCKED]: {
             messageName: "HARMFUL_LINK_MESSAGE_BLOCKED",
-            messageGetter: () => eB.intl.formatToPlainString(eB.t.zSG3Qy, { helpUrl: b.X7G.HARMFUL_LINKS }),
+            messageGetter: () => eH.intl.formatToPlainString(eH.t.zSG3Qy, { helpUrl: b.X7G.HARMFUL_LINKS }),
         },
         [b.t02.HARMFUL_URL_BLOCKED]: {
             messageName: "HARMFUL_URL_BLOCKED",
-            messageGetter: () => eB.intl.string(eB.t.WxX2Fd),
+            messageGetter: () => eH.intl.string(eH.t.WxX2Fd),
         },
         [b.t02.EMAIL_VERIFICATION_REQUIRED]: {
             messageName: "BOT_REQUIRES_EMAIL_VERIFICATION",
-            messageGetter: () => eB.intl.string(eB.t.k1Cjqr),
+            messageGetter: () => eH.intl.string(eH.t.k1Cjqr),
         },
         [b.t02.GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED]: {
             messageName: "GUILD_MESSAGE_UPDATE_RATE_LIMIT_EXCEEDED",
-            messageGetter: () => eB.intl.string(eB.t.Z5SUuv),
+            messageGetter: () => eH.intl.string(eH.t.Z5SUuv),
         },
         [b.t02.RATE_LIMIT_DM_OPEN]: {
             messageName: "BOT_DM_RATE_LIMITED",
-            messageGetter: () => eB.intl.string(eB.t.E8nbNb),
+            messageGetter: () => eH.intl.string(eH.t.E8nbNb),
         },
         [b.t02.SEND_MESSAGE_TEMPORARILY_DISABLED]: {
             messageName: "BOT_DM_SEND_MESSAGE_TEMPORARILY_DISABLED",
-            messageGetter: () => eB.intl.string(eB.t.aRUbah),
+            messageGetter: () => eH.intl.string(eH.t.aRUbah),
         },
         [b.t02.INVALID_MESSAGE_SEND_GAME_FRIEND_DM]: {
             messageName: "BOT_DM_SEND_MESSAGE_INVALID_FOR_GAME_FRIEND",
-            messageGetter: () => eB.intl.string(eB.t["/meGhR"]),
+            messageGetter: () => eH.intl.string(eH.t["/meGhR"]),
         },
         [b.t02.INVALID_MESSAGE_SEND_PROVISIONAL_ACCOUNT_OFFLINE]: {
             messageName: "BOT_DM_SEND_MESSAGE_INVALID_OFFLINE_PROVISIONAL_ACCOUNT",
-            messageGetter: () => eB.intl.string(eB.t.Oc1Zjw),
+            messageGetter: () => eH.intl.string(eH.t.Oc1Zjw),
         },
         [b.t02.TOTAL_ATTACHMENT_SIZE_TOO_LARGE]: {
             messageName: "TOTAL_ATTACHMENT_SIZE_TOO_LARGE",
-            messageGetter: () => eB.intl.formatToPlainString(eB.t.DYFPg2, { maxSizeMb: ew.YK }),
+            messageGetter: () => eH.intl.formatToPlainString(eH.t.DYFPg2, { maxSizeMb: ex.YK }),
         },
         [b.t02.CLOUD_UPLOAD_NOT_FOUND]: {
             messageName: "CLOUD_UPLOAD_NOT_FOUND",
-            messageGetter: () => eB.intl.string(eB.t.bQldfH),
+            messageGetter: () => eH.intl.string(eH.t.bQldfH),
         },
         [b.t02.INVALID_PERMISSIONS]: {
             messageName: "INVALID_PERMISSIONS",
-            messageGetter: () => eB.intl.string(eB.t.zl4Weq),
+            messageGetter: () => eH.intl.string(eH.t.zl4Weq),
         },
     },
-    e$ = {
+    eX = {
         receiveMessage(e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
                 i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
@@ -349,10 +351,10 @@ let eK = {
         sendBotMessage(e, t, n, i) {
             (null != n &&
                 _.Ay.trackWithMetadata(b.HAw.AUTOMATED_MESSAGE_RECEIVED, { message_author: "Clyde", message_name: n }),
-                e$.receiveMessage(e, (0, et.pO)({ messageId: i, channelId: e, content: t, loggingName: n })));
+                eX.receiveMessage(e, (0, ei.pO)({ messageId: i, channelId: e, content: t, loggingName: n })));
         },
         sendNitroSystemMessage(e, t, n) {
-            let i = (0, et.Ay)({
+            let i = (0, ei.Ay)({
                 channelId: e,
                 nonce: n,
                 type: b.lAJ.NITRO_NOTIFICATION,
@@ -360,10 +362,10 @@ let eK = {
                 flags: b.pr7.EPHEMERAL,
                 author: { id: "1", username: "Nitro Notification", discriminator: "0000", avatar: "nitro", bot: !0 },
             });
-            e$.receiveMessage(e, { ...i, state: b.cmJ.SENT, channel_id: e }, !0);
+            eX.receiveMessage(e, { ...i, state: b.cmJ.SENT, channel_id: e }, !0);
         },
         sendGiftingPromptSystemMessage(e, t) {
-            let n = (0, et.Ay)({
+            let n = (0, ei.Ay)({
                 channelId: e,
                 type: b.lAJ.GIFTING_PROMPT,
                 content: "",
@@ -377,41 +379,41 @@ let eK = {
                 },
                 giftingPrompt: t,
             });
-            e$.receiveMessage(e, { ...n, state: b.cmJ.SENT }, !0);
+            eX.receiveMessage(e, { ...n, state: b.cmJ.SENT }, !0);
         },
         sendClydeError(e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 0,
                 n = K.A.getChannel(e);
             if (null == n) return;
-            let i = eK[t];
+            let i = ez[t];
             null == i
-                ? e$.sendBotMessage(
+                ? eX.sendBotMessage(
                       e,
-                      eB.intl.formatToPlainString(eB.t.SkGL7l, {
-                          helpUrl: eP.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
+                      eH.intl.formatToPlainString(eH.t.SkGL7l, {
+                          helpUrl: eU.A.getArticleURL(b.MVz.DM_COULD_NOT_BE_DELIVERED),
                       }),
                       `SEND_FAILED (${t})`,
                   )
-                : e$.sendBotMessage(e, i.messageGetter(n), i.messageName);
+                : eX.sendBotMessage(e, i.messageGetter(n), i.messageName);
         },
         sendExplicitMediaClydeError(e, t, n) {
             let r = K.A.getChannel(e);
             if (null == r) return;
             let { message: a, messageName: s } = (0, i.YW)({ isDM: r.isDM(), isGDM: r.isGroupDM() })
                     .with({ isDM: !0 }, () => ({
-                        message: eB.intl.string(eB.t["mktny/"]),
+                        message: eH.intl.string(eH.t["mktny/"]),
                         messageName: "BOT_DM_EXPLICIT_CONTENT",
                     }))
                     .with({ isDM: !1, isGDM: !0 }, () => ({
-                        message: eB.intl.string(eB.t["mktny/"]),
+                        message: eH.intl.string(eH.t["mktny/"]),
                         messageName: "BOT_GDM_EXPLICIT_CONTENT",
                     }))
                     .otherwise(() => ({
-                        message: eB.intl.string(eB.t.i4AbAS),
+                        message: eH.intl.string(eH.t.i4AbAS),
                         messageName: "BOT_GUILD_EXPLICIT_CONTENT",
                     })),
-                l = (0, en.m)();
-            (e$.sendBotMessage(e, a, s, l),
+                l = (0, er.m)();
+            (eX.sendBotMessage(e, a, s, l),
                 (0, N.hv)({
                     action: N.rY.EXPLICIT_MEDIA_FALSE_POSITIVE_CLYDE_MESSAGE_SENT,
                     messageId: l,
@@ -434,11 +436,11 @@ let eK = {
             o.h.dispatch({ type: "CLEAR_MESSAGES", channelId: e });
         },
         jumpToPresent(e, t) {
-            e$.trackJump(e, null, "Present");
+            eX.trackJump(e, null, "Present");
             let n = { present: !0 };
-            eC.A.hasPresent(e)
+            eR.A.hasPresent(e)
                 ? o.h.dispatch({ type: "LOAD_MESSAGES_SUCCESS_CACHED", jump: n, channelId: e, limit: t })
-                : e$.fetchMessages({ channelId: e, limit: t, jump: n });
+                : eX.fetchMessages({ channelId: e, limit: t, jump: n });
         },
         trackJump(e, t, n, i) {
             _.Ay.trackWithMetadata(b.HAw.JUMP, { context: n, channel_id: e, message_id: t, ...i });
@@ -454,27 +456,27 @@ let eK = {
                 isPreload: l,
                 returnMessageId: o,
                 skipLocalFetch: d,
-                jumpType: c,
-                avoidInitialScroll: u,
+                jumpType: u,
+                avoidInitialScroll: c,
                 onJumpComplete: _,
                 nitroPrefetchKey: E,
             } = e;
             return (
-                "string" == typeof a && e$.trackJump(t, n, a, s),
-                e$.fetchMessages({
+                "string" == typeof a && eX.trackJump(t, n, a, s),
+                eX.fetchMessages({
                     channelId: t,
                     limit: 30,
-                    jump: { messageId: n, flash: i, offset: r, returnMessageId: o, jumpType: c, onJumpComplete: _ },
+                    jump: { messageId: n, flash: i, offset: r, returnMessageId: o, jumpType: u, onJumpComplete: _ },
                     isPreload: l,
                     skipLocalFetch: d,
-                    avoidInitialScroll: u,
+                    avoidInitialScroll: c,
                     nitroPrefetchKey: E,
                 })
             );
         },
         focusMessage(e) {
             let { channelId: t, messageId: n } = e;
-            e$.fetchMessages({ channelId: t, limit: 30, focus: { messageId: n } });
+            eX.fetchMessages({ channelId: t, limit: 30, focus: { messageId: n } });
         },
         async fetchMessage(e) {
             let { channelId: t, messageId: n } = e,
@@ -496,7 +498,7 @@ let eK = {
                     limit: a,
                     jump: l,
                     focus: d,
-                    isPreload: u,
+                    isPreload: c,
                     skipLocalFetch: _,
                     truncate: E,
                     forICYMI: f,
@@ -511,8 +513,8 @@ let eK = {
             if (null != m && m.type === b.rbe.GUILD_STORE) return !1;
             if (
                 "131" === n ||
-                (eV.log(`Fetching messages for ${n} between ${r} and ${i}. jump=${JSON.stringify(l)}`),
-                e$._tryFetchMessagesCached({
+                (ej.log(`Fetching messages for ${n} between ${r} and ${i}. jump=${JSON.stringify(l)}`),
+                eX._tryFetchMessagesCached({
                     channelId: n,
                     before: i,
                     after: r,
@@ -523,33 +525,33 @@ let eK = {
                 }))
             )
                 return;
-            (em.A.fetchMessages.recordStart(), F.A.recordChannelFetchStart(n, I ?? T, i, r, a));
+            (eT.A.fetchMessages.recordStart(), F.A.recordChannelFetchStart(n, I ?? T, i, r, a));
             let S = l ?? void 0;
             null == S && null != d && (S = { ...d });
-            let N = c.A.getOrCreate(n).loadStart(S);
-            (c.A.commit(N), o.h.dispatch({ type: "LOAD_MESSAGES" }));
+            let N = u.A.getOrCreate(n).loadStart(S);
+            (u.A.commit(N), o.h.dispatch({ type: "LOAD_MESSAGES" }));
             let O = S?.messageId;
             null != p && (O = void 0);
-            let R = new eW();
+            let R = new eK();
             return (
                 _ || this.fetchLocalMessages(n, I ?? T, i, r, a, R),
                 null != p && (t = { prefetchKey: p }),
                 s.Bo.get({
                     url: b.Rsh.MESSAGES(n),
-                    query: { before: i, after: r, limit: a, around: O, preload: u, feature: h },
+                    query: { before: i, after: r, limit: a, around: O, preload: c, feature: h },
                     headers: t,
                     retries: 2,
                     oldFormErrors: !0,
                     rejectWithError: (0, s.fT)(),
                 }).then(
                     (e) => (
-                        em.A.fetchMessages.recordEnd(),
-                        em.A.dispatchMessages.measure(() => {
+                        eT.A.fetchMessages.recordEnd(),
+                        eT.A.dispatchMessages.measure(() => {
                             let t = e.body,
                                 s = null != i,
                                 d = null != r,
-                                c = null == i && null == r,
-                                u = null != O || (t.length === a && (s || c)),
+                                u = null == i && null == r,
+                                c = null != O || (t.length === a && (s || u)),
                                 _ = null != O || (d && t.length === a);
                             if (null != O) {
                                 let e = Math.floor(a / 2),
@@ -562,14 +564,14 @@ let eK = {
                                         }),
                                     ]
                                         .filter((e, t, n) => n.indexOf(e) === t)
-                                        .sort(eU.default.compare)
+                                        .sort(eG.default.compare)
                                         .indexOf(O);
-                                if ((r < i - 1 && (u = !1), t.length - r < e && (_ = !1), _ && t.length > 0)) {
-                                    let e = ey.Ay.lastMessageId(n);
+                                if ((r < i - 1 && (c = !1), t.length - r < e && (_ = !1), _ && t.length > 0)) {
+                                    let e = eb.Ay.lastMessageId(n);
                                     t[0].id === e && (_ = !1);
                                 }
                             }
-                            (eV.log(`Fetched ${t.length} messages for ${n} isBefore:${s} isAfter:${d}`),
+                            (ej.log(`Fetched ${t.length} messages for ${n} isBefore:${s} isAfter:${d}`),
                                 R.markComplete(),
                                 o.h.dispatch({
                                     type: "LOAD_MESSAGES_SUCCESS",
@@ -579,7 +581,7 @@ let eK = {
                                     isAfter: d,
                                     before: i,
                                     after: r,
-                                    hasMoreBefore: u,
+                                    hasMoreBefore: c,
                                     hasMoreAfter: _,
                                     limit: a,
                                     jump: l,
@@ -594,7 +596,7 @@ let eK = {
                         !0
                     ),
                     () => (
-                        eV.log(`Failed to fetch messages for ${n}`),
+                        ej.log(`Failed to fetch messages for ${n}`),
                         o.h.dispatch({ type: "LOAD_MESSAGES_FAILURE", channelId: n, jump: l }),
                         !1
                     ),
@@ -603,28 +605,28 @@ let eK = {
         },
         async fetchLocalMessages(e, t, n, i, r, a) {
             let s = K.A.getBasicChannel(e),
-                l = c.A.getOrCreate(e),
+                l = u.A.getOrCreate(e),
                 d = E.A.database();
-            if (null == d || null == s || null != n || null != i) return void em.A.addLocalMessages(e, -1);
-            if (l.ready && !l.cached) return void em.A.addLocalMessages(e, -2);
-            let u = await (0, f.kk)(() => A.Ay.load(d, e, r));
-            if (null == u) return void em.A.addLocalMessages(e, -3);
+            if (null == d || null == s || null != n || null != i) return void eT.A.addLocalMessages(e, -1);
+            if (l.ready && !l.cached) return void eT.A.addLocalMessages(e, -2);
+            let c = await (0, f.kk)(() => A.Ay.load(d, e, r));
+            if (null == c) return void eT.A.addLocalMessages(e, -3);
             if (
-                (eV.log(
-                    `fetched ${u.messages.length} messages from local database (channel_id: ${e}, remote_fetch_completed: ${a.completed})`,
+                (ej.log(
+                    `fetched ${c.messages.length} messages from local database (channel_id: ${e}, remote_fetch_completed: ${a.completed})`,
                 ),
-                em.A.addLocalMessages(e, u.messages.length),
-                !a.completed && u.messages.length > 0)
+                eT.A.addLocalMessages(e, c.messages.length),
+                !a.completed && c.messages.length > 0)
             ) {
-                let a = u.messages.length >= r && u.connectionId === C.A.lastTimeConnectedChanged();
-                (F.A.recordChannelFetchedLocal(e, t, n, i, r, u.messages),
+                let a = c.messages.length >= r && c.connectionId === C.A.lastTimeConnectedChanged();
+                (F.A.recordChannelFetchedLocal(e, t, n, i, r, c.messages),
                     o.h.dispatch({
                         type: "LOCAL_MESSAGES_LOADED",
                         guildId: s.guild_id,
                         channelId: e,
-                        users: u.users,
-                        members: u.members,
-                        messages: u.messages,
+                        users: c.users,
+                        members: c.members,
+                        messages: c.messages,
                         stale: !a,
                     }));
             }
@@ -633,14 +635,14 @@ let eK = {
             let n = K.A.getBasicChannel(e),
                 i = E.A.database();
             if (null == i || null == n) return;
-            let r = c.A.getOrCreate(e);
+            let r = u.A.getOrCreate(e);
             if (r.hasMoreAfter) return;
             let a = await (0, f.kk)(() => A.Ay.load(i, e, t));
             if (null == a) return;
-            r = c.A.getOrCreate(e);
+            r = u.A.getOrCreate(e);
             let s = r.last()?.id,
-                l = null == s ? a.messages : a.messages.filter((e) => eU.default.compare(e.id, s) > 0);
-            (eV.log(`Fetched ${a.messages.length} messages from the cache after foregrounding. ${l.length} are new`),
+                l = null == s ? a.messages : a.messages.filter((e) => eG.default.compare(e.id, s) > 0);
+            (ej.log(`Fetched ${a.messages.length} messages from the cache after foregrounding. ${l.length} are new`),
                 0 !== l.length &&
                     o.h.dispatch({
                         type: "LOCAL_MESSAGES_LOADED",
@@ -654,7 +656,7 @@ let eK = {
         },
         _tryFetchMessagesCached(e) {
             let { channelId: t, before: n, after: i, limit: r, jump: a, focus: s, truncate: l } = e,
-                d = eC.A.getMessages(t);
+                d = eR.A.getMessages(t);
             if (d.cached || !d.ready) return !1;
             if (a?.messageId != null || s?.messageId != null) {
                 if (a?.messageId != null && d.has(a.messageId, !1))
@@ -681,16 +683,16 @@ let eK = {
                             !0
                         );
                     else a = { ...s };
-                let e = a?.messageId != null ? eU.default.extractTimestamp(a?.messageId) : 0,
+                let e = a?.messageId != null ? eG.default.extractTimestamp(a?.messageId) : 0,
                     n = d.first(),
                     i = d.last();
                 if (
-                    (!d.hasMoreBefore && null != n && eU.default.extractTimestamp(n.id) >= e) ||
-                    (!d.hasMoreAfter && null != i && eU.default.extractTimestamp(i.id) <= e) ||
+                    (!d.hasMoreBefore && null != n && eG.default.extractTimestamp(n.id) >= e) ||
+                    (!d.hasMoreAfter && null != i && eG.default.extractTimestamp(i.id) <= e) ||
                     (null != n &&
                         null != i &&
-                        eU.default.extractTimestamp(n.id) < e &&
-                        eU.default.extractTimestamp(i.id) > e)
+                        eG.default.extractTimestamp(n.id) < e &&
+                        eG.default.extractTimestamp(i.id) > e)
                 )
                     return (
                         o.h.dispatch({ type: "LOAD_MESSAGES_SUCCESS_CACHED", channelId: t, jump: a, limit: 30 }), !0
@@ -723,20 +725,20 @@ let eK = {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
                 i = arguments.length > 3 ? arguments[3] : void 0;
             if (t.reaction) return Promise.resolve();
-            let r = await ed(e);
-            if (null != r) return e$.sendMessage(r, t, n, i);
-            let a = i.nonce ?? (0, en.m)();
+            let r = await ec(e);
+            if (null != r) return eX.sendMessage(r, t, n, i);
+            let a = i.nonce ?? (0, er.m)();
             i = { ...i, nonce: a };
             let s = function () {
-                return e$._sendMessage(e, t, i);
+                return eX._sendMessage(e, t, i);
             };
-            return (null == i.scheduledTimestamp && Z.recordMessageSendAttempt(e, a, i), eC.A.isReady(e))
+            return (null == i.scheduledTimestamp && Z.recordMessageSendAttempt(e, a, i), eR.A.isReady(e))
                 ? s()
                 : n && "131" !== e
-                  ? (eH.info(`Waiting for channel ${e} to be ready before sending.`),
+                  ? (eW.info(`Waiting for channel ${e} to be ready before sending.`),
                     new Promise((t, n) => {
-                        eC.A.whenReady(e, () => {
-                            (eH.info(`Channel ${e} is ready for sending now.`), s().then(t, n));
+                        eR.A.whenReady(e, () => {
+                            (eW.info(`Channel ${e} is ready for sending now.`), s().then(t, n));
                         });
                     }))
                   : s();
@@ -762,9 +764,9 @@ let eK = {
             return null == t ? {} : { scheduledTimestamp: t };
         },
         getSendMessageOptions(e) {
-            let t = e$.getSendMessageOptionsForReply(e.pendingReply),
-                n = e$.getSendMessageOptionsForStickers({ ...e }),
-                i = e$.getSendMessageOptionsForScheduledMessage({ ...e });
+            let t = eX.getSendMessageOptionsForReply(e.pendingReply),
+                n = eX.getSendMessageOptionsForStickers({ ...e }),
+                i = eX.getSendMessageOptionsForScheduledMessage({ ...e });
             return { ...t, ...n, ...i };
         },
         sendInvite(e, t, n, i, r) {
@@ -773,7 +775,7 @@ let eK = {
                 null != r &&
                     (a = `${r}
 ${a}`),
-                e$._sendMessage(
+                eX._sendMessage(
                     e,
                     { content: a, tts: !1, validNonShortcutEmojis: [], invalidEmojis: [] },
                     { location: n, inviteAnalyticsMetadata: i },
@@ -781,7 +783,7 @@ ${a}`),
             );
         },
         sendActivityBookmark: (e, t, n, i) =>
-            e$._sendMessage(
+            eX._sendMessage(
                 e,
                 { content: t, tts: !1, validNonShortcutEmojis: [], invalidEmojis: [] },
                 { location: n, inviteAnalyticsMetadata: i },
@@ -794,7 +796,7 @@ ${a}`),
                     "string" == typeof n
                         ? { content: n, invalidEmojis: [], validNonShortcutEmojis: [], tts: r }
                         : { ...n, tts: n.tts ?? r };
-            return e$._sendMessage(e, a, { ...i, stickerIds: t });
+            return eX._sendMessage(e, a, { ...i, stickerIds: t });
         },
         sendGreetMessage(e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -805,18 +807,18 @@ ${a}`),
                 oldFormErrors: !0,
                 failImmediatelyWhenRateLimited: !0,
                 rejectWithError: (0, s.fT)(),
-                context: { location: eF.Hx.GREET },
+                context: { location: eV.Hx.GREET },
             }).then(
                 (n) => (
-                    ee.donateSentMessage(n.body.content, e),
-                    e$.receiveMessage(e, n.body),
+                    en.donateSentMessage(n.body.content, e),
+                    eX.receiveMessage(e, n.body),
                     o.h.dispatch({ type: "STICKER_TRACK_USAGE", stickerIds: [t] }),
                     n
                 ),
                 (t) => {
                     throw (
-                        eV.log("Failed to send greeting"),
-                        429 !== t.status && e$.sendClydeError(e, t.body.code),
+                        ej.log("Failed to send greeting"),
+                        429 !== t.status && eX.sendClydeError(e, t.body.code),
                         o.h.dispatch({ type: "MESSAGE_SEND_FAILED", messageId: t.body.id, channelId: e }),
                         t
                     );
@@ -825,35 +827,35 @@ ${a}`),
         },
         sendPollMessage(e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            return e$._sendMessage(
+            return eX._sendMessage(
                 e,
                 { content: "", tts: !1, validNonShortcutEmojis: [], invalidEmojis: [] },
-                { ...n, poll: t, location: eF.Hx.POLL_CREATION },
+                { ...n, poll: t, location: eV.Hx.POLL_CREATION },
             );
         },
         validateMessage(e, t, n) {
             let i, r;
             return (
-                e.some((e) => e.animated) && !eM.Ay.canUseAnimatedEmojis(t)
-                    ? ((i = eB.intl.string(eB.t.msFJy8)), (r = "INVALID_ANIMATED_EMOJI_BODY"))
-                    : eO.A.canWithPartialContext(b.xBc.USE_EXTERNAL_EMOJIS, { channelId: n })
-                      ? ((i = eB.intl.string(eB.t.FzugNl)), (r = "INVALID_EXTERNAL_EMOJI_BODY_UPGRADE"))
-                      : ((i = eB.intl.string(eB.t["Q87rI/"])), (r = "INVALID_EXTERNAL_EMOJI_BODY")),
+                e.some((e) => e.animated) && !ew.Ay.canUseAnimatedEmojis(t)
+                    ? ((i = eH.intl.string(eH.t.msFJy8)), (r = "INVALID_ANIMATED_EMOJI_BODY"))
+                    : ey.A.canWithPartialContext(b.xBc.USE_EXTERNAL_EMOJIS, { channelId: n })
+                      ? ((i = eH.intl.string(eH.t.FzugNl)), (r = "INVALID_EXTERNAL_EMOJI_BODY_UPGRADE"))
+                      : ((i = eH.intl.string(eH.t["Q87rI/"])), (r = "INVALID_EXTERNAL_EMOJI_BODY")),
                 { errorMessage: i, errorMessageName: r }
             );
         },
         async _sendMessage(e, t, n) {
             let i,
-                s = ed(e);
+                s = ec(e);
             if (null != s)
                 return (
-                    eH.info("Converting channel to a private channel"),
+                    eW.info("Converting channel to a private channel"),
                     s.then(
-                        (e) => (eH.info("Finished converting channel to a private channel"), e$._sendMessage(e, t, n)),
+                        (e) => (eW.info("Finished converting channel to a private channel"), eX._sendMessage(e, t, n)),
                     )
                 );
             let l = t.content,
-                { invalidEmojis: d, validNonShortcutEmojis: c, tts: E = !1 } = t,
+                { invalidEmojis: d, validNonShortcutEmojis: u, tts: E = !1 } = t,
                 {
                     activityAction: f,
                     location: A,
@@ -873,13 +875,13 @@ ${a}`),
                     scheduledTimestamp: $,
                 } = n,
                 z = n.flags ?? 0,
-                [X, q] = (0, eI.Ay)(l);
+                [X, q] = (0, em.Ay)(l);
             X && ((l = q), (z = (0, a.UI)(z, b.pr7.SUPPRESS_NOTIFICATIONS)));
             let Q = K.A.getChannel(e),
-                J = eS.A.getGuild(Q?.guild_id);
+                J = eC.A.getGuild(Q?.guild_id);
             (0, H.Zv)(J, Q, "_sendMessage") && (z = (0, a.UI)(z, b.pr7.IS_GUILD_OFFICIAL));
-            let el = !1,
-                eo = n.messageReference?.type === b.SH7.FORWARD;
+            let ed = !1,
+                eu = n.messageReference?.type === b.SH7.FORWARD;
             if (
                 "" === l &&
                 null == f &&
@@ -887,47 +889,47 @@ ${a}`),
                 null == y &&
                 null == v &&
                 null == G &&
-                !eo &&
+                !eu &&
                 (null == x || 0 === x.length) &&
                 null == W &&
                 (null == t.components || 0 === t.components.length)
             )
                 if (null == k || !(k.length > 0)) return Promise.resolve();
-                else el = !0;
-            let ep = null != O ? b.lAJ.REPLY : b.lAJ.DEFAULT,
-                em = n.nonce ?? (0, en.m)(),
-                eg = (0, et.Ay)({
+                else ed = !0;
+            let eg = null != O ? b.lAJ.REPLY : b.lAJ.DEFAULT,
+                eT = n.nonce ?? (0, er.m)(),
+                eS = (0, ei.Ay)({
                     channelId: e,
                     content: l,
                     tts: E,
-                    type: ep,
+                    type: eg,
                     messageReference: O,
                     allowedMentions: R,
                     flags: 0 !== z ? z : void 0,
-                    nonce: em,
-                    poll: (0, es.G8)(y),
+                    nonce: eT,
+                    poll: (0, eo.G8)(y),
                     sharedCustomTheme: v,
                     mediaMention: Y,
                 });
             if (
                 (!1 !== n.eagerDispatch &&
                     null == $ &&
-                    ((0, er.iq)(e, eg.id),
-                    null != C && (eg.sticker_items = C.map((e) => eh.A.getStickerById(e)).filter((e) => null != e)),
-                    e$.receiveMessage(e, eg, !0, n)),
-                !ej && null != d && d.length > 0)
+                    ((0, es.iq)(e, eS.id),
+                    null != C && (eS.sticker_items = C.map((e) => ep.A.getStickerById(e)).filter((e) => null != e)),
+                    eX.receiveMessage(e, eS, !0, n)),
+                !eY && null != d && d.length > 0)
             ) {
-                ej = !0;
-                let t = eb.default.getCurrentUser(),
-                    { errorMessage: n, errorMessageName: i } = e$.validateMessage(d, t, e);
-                e$.sendBotMessage(e, n, i);
+                eY = !0;
+                let t = ev.default.getCurrentUser(),
+                    { errorMessage: n, errorMessageName: i } = eX.validateMessage(d, t, e);
+                eX.sendBotMessage(e, n, i);
             }
-            let eN = {
-                type: null != j ? u.AZ.SEND_ANNOUNCEMENT : u.AZ.SEND,
+            let eO = {
+                type: null != j ? c.AZ.SEND_ANNOUNCEMENT : c.AZ.SEND,
                 message: {
                     channelId: e,
                     content: l,
-                    nonce: em,
+                    nonce: eT,
                     tts: E,
                     message_reference: O,
                     allowed_mentions: R,
@@ -936,15 +938,15 @@ ${a}`),
                 },
             };
             if (
-                (null != t.components && (eN.message.components = t.components),
+                (null != t.components && (eO.message.components = t.components),
                 null != j &&
-                    ((eN.message.create_thread = j.createThread),
-                    (eN.message.title = j.threadName),
-                    (eN.message.publish = j.publish ?? !1)),
+                    ((eO.message.create_thread = j.createThread),
+                    (eO.message.title = j.threadName),
+                    (eO.message.publish = j.publish ?? !1)),
                 null != f)
             ) {
                 let e,
-                    { enabled: t } = eE.A.getConfig({
+                    { enabled: t } = eA.A.getConfig({
                         guildId: Q?.guild_id ?? "",
                         location: "MessageActionCreators.sendMessage",
                     });
@@ -956,24 +958,24 @@ ${a}`),
                     (e =
                         f.type === b.xL.JOIN_REQUEST || (f.type === b.xL.STREAM_REQUEST && null != n) || null != n
                             ? n
-                            : eT.default.getSessionId())
+                            : eN.default.getSessionId())
                 ) {
                     let t = { type: f.type, session_id: e, target_user_id: f.targetUserId },
                         { activity: n } = f;
                     (n?.party != null && null != n.party.id && (t.party_id = n.party.id),
-                        (eN.message.application_id = n?.application_id),
-                        (eN.message.activity = t));
+                        (eO.message.application_id = n?.application_id),
+                        (eO.message.activity = t));
                 }
             }
             if (
-                (null != y && (eN.message.poll = y),
-                null != v && (eN.message.shared_client_theme = v),
-                null != C && (eN.message.sticker_ids = C),
-                ea.A.isEnabled() && (eN.message.has_poggermode_enabled = !0),
-                null != W && (eN.message.checkpoint_card_type = W),
-                null != G && (eN.message.content_inventory_entry = G),
-                null != Y && (eN.message.media_mention = Y),
-                null != x && x.length > 0 && (eN.message.attachments = x),
+                (null != y && (eO.message.poll = y),
+                null != v && (eO.message.shared_client_theme = v),
+                null != C && (eO.message.sticker_ids = C),
+                el.A.isEnabled() && (eO.message.has_poggermode_enabled = !0),
+                null != W && (eO.message.checkpoint_card_type = W),
+                null != G && (eO.message.content_inventory_entry = G),
+                null != Y && (eO.message.media_mention = Y),
+                null != x && x.length > 0 && (eO.message.attachments = x),
                 null != k && k.length > 0)
             )
                 try {
@@ -1011,28 +1013,28 @@ ${a}`),
                         if (!s._aborted) return { attachments: d, uploader: s };
                     })({
                         channelId: e,
-                        nonce: em,
+                        nonce: eT,
                         items: k,
                         pendingUploadId: n.pendingUploadId,
-                        message: eg,
+                        message: eS,
                         shouldUploadFailureSendNotification: !n.doNotNotifyOnError && void 0,
                     });
                     if (null == t) return;
                     let r = t.attachments;
-                    if (((i = t.uploader), el && (null == r || 0 === r.length))) return;
-                    null != r && (eN.message.attachments = r.map((e, t) => (0, ew.OW)(e, t)));
+                    if (((i = t.uploader), ed && (null == r || 0 === r.length))) return;
+                    null != r && (eO.message.attachments = r.map((e, t) => (0, ex.OW)(e, t)));
                 } catch (r) {
                     let { file: e, code: t, reason: n, responseBody: i } = r;
-                    ((0, ei.O)({ fileItems: e.items, failureCode: t, errorMessage: n?.msg }), F?.(e, t, n, i));
+                    ((0, ea.O)({ fileItems: e.items, failureCode: t, errorMessage: n?.msg }), F?.(e, t, n, i));
                     return;
                 }
             if (null != $)
                 try {
-                    let t = await (0, ef.pr)({ channelId: e, scheduledTimestamp: $, messageSendData: eN.message });
+                    let t = await (0, eh.pr)({ channelId: e, scheduledTimestamp: $, messageSendData: eO.message });
                     return (
                         null != i &&
                             o.h.dispatch({ type: "UPLOAD_COMPLETE", channelId: e, file: i._file, aborted: !1 }),
-                        (0, eA.c_)($),
+                        (0, eI.c_)($),
                         t
                     );
                 } catch (t) {
@@ -1042,34 +1044,68 @@ ${a}`),
                                 type: "UPLOAD_FAIL",
                                 channelId: e,
                                 file: i._file,
-                                messageId: em,
+                                messageId: eT,
                                 noSendFailed: !0,
                             }),
-                        !0 !== n.doNotNotifyOnError && (0, eA.vh)(t),
+                        !0 !== n.doNotNotifyOnError && (0, eI.vh)(t),
                         t
                     );
                 }
             return new Promise((t, a) => {
                 let s = Date.now(),
-                    d = u.Ay.length,
+                    d = c.Ay.length,
                     E = Math.floor(1e4 * Math.random());
-                (eH.info(`Queueing message to be sent LogId:${E}`),
-                    u.Ay.enqueue(
-                        eN,
+                (eW.info(`Queueing message to be sent LogId:${E}`),
+                    c.Ay.enqueue(
+                        eO,
                         (E) => {
                             let f = Date.now() - s;
                             if (E.ok) {
                                 var R, v, x, F, B, V, H;
                                 let a;
-                                (ee.donateSentMessage(l, e),
-                                    e$.receiveMessage(e, E.body, !0, {
+                                ((null == A ||
+                                    A === eV.Hx.CHAT_INPUT ||
+                                    A === eV.Hx.GIF_REPLY ||
+                                    A === eV.Hx.STICKER_REPLY ||
+                                    A === eV.Hx.OVERLAY) &&
+                                    (function (e) {
+                                        let t,
+                                            {
+                                                attachments: n,
+                                                validNonShortcutEmojis: i,
+                                                hasGifMetadata: r,
+                                                hasClipUpload: a,
+                                                hasStickers: s,
+                                            } = e;
+                                        if (a) t = ee.w.CLIP_SHARED;
+                                        else if (r) t = ee.w.GIF_MESSAGE_SENT;
+                                        else if (s) t = ee.w.STICKER_MESSAGE_SENT;
+                                        else if (n.length > 0) t = ee.w.MESSAGE_ATTACHMENT_SENT;
+                                        else {
+                                            if (!(i.length > 0)) return;
+                                            t = ee.w.EMOJI_MESSAGE_SENT;
+                                        }
+                                        (0, et.hs)(t);
+                                    })({
+                                        attachments: E.body.attachments ?? [],
+                                        validNonShortcutEmojis: u,
+                                        hasGifMetadata: null != n.gifMetadata,
+                                        hasClipUpload:
+                                            k?.some((e) => {
+                                                let { clip: t } = e;
+                                                return null != t;
+                                            }) ?? !1,
+                                        hasStickers: (C?.length ?? 0) > 0,
+                                    }),
+                                    en.donateSentMessage(l, e),
+                                    eX.receiveMessage(e, E.body, !0, {
                                         sendAnalytics: { duration: f, queueSize: d },
                                         poll: y,
                                     }));
-                                let s = eU.default.cast(e),
-                                    u = U.A.getRequest(s);
-                                if (null != u) {
-                                    let { guildId: t, userId: n, applicationStatus: i } = u;
+                                let s = eG.default.cast(e),
+                                    c = U.A.getRequest(s);
+                                if (null != c) {
+                                    let { guildId: t, userId: n, applicationStatus: i } = c;
                                     (0, M.cK)({
                                         guildId: t,
                                         channelId: e,
@@ -1078,17 +1114,17 @@ ${a}`),
                                         joinRequestUserId: n,
                                     });
                                 }
-                                (Z.recordMessageSendApiResponse(em),
+                                (Z.recordMessageSendApiResponse(eT),
                                     o.h.dispatch({
                                         type: "SLOWMODE_RESET_COOLDOWN",
-                                        slowmodeType: eL.R.SendMessage,
+                                        slowmodeType: eD.R.SendMessage,
                                         channelId: e,
                                     }),
-                                    o.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: c }),
+                                    o.h.dispatch({ type: "EMOJI_TRACK_USAGE", emojiUsed: u }),
                                     o.h.dispatch({ type: "STICKER_TRACK_USAGE", stickerIds: C }),
                                     o.h.dispatch({
                                         type: "LOCAL_MESSAGE_CREATE",
-                                        message: { channel_id: e, author: eb.default.getCurrentUser() },
+                                        message: { channel_id: e, author: ev.default.getCurrentUser() },
                                     }),
                                     (function (e) {
                                         let {
@@ -1099,16 +1135,16 @@ ${a}`),
                                                 inviteAnalyticsMetadata: s,
                                                 overrideProperties: l = {},
                                             } = e,
-                                            o = eT.default.getId();
+                                            o = eN.default.getId();
                                         (0, T.Ay)(t).forEach((e) => {
-                                            let { type: t, code: d, url: c } = e;
+                                            let { type: t, code: d, url: u } = e;
                                             if ((0, m.Yf)(t)) {
-                                                let e = (0, m.kK)(t, d, c);
+                                                let e = (0, m.kK)(t, d, u);
                                                 if (null == e) return;
                                                 let { applicationId: n } = e;
                                                 switch (e.type) {
                                                     case g.I.APP_DIRECTORY_PROFILE:
-                                                        (D(n), (0, h.KL)(d, ex.J.APP_DISCOVERY, o));
+                                                        (D(n), (0, h.KL)(d, eF.J.APP_DISCOVERY, o));
                                                         break;
                                                     case g.I.APP_DIRECTORY_STOREFRONT:
                                                         D(n, "storefront");
@@ -1118,11 +1154,11 @@ ${a}`),
                                                         break;
                                                     case g.I.ACTIVITY_BOOKMARK: {
                                                         let { params: t } = e;
-                                                        (0, h.KL)(n, ex.J.ACTIVITY, t.referrerId ?? o, t.customId);
+                                                        (0, h.KL)(n, eF.J.ACTIVITY, t.referrerId ?? o, t.customId);
                                                         break;
                                                     }
                                                     case g.I.APP_OAUTH2_LINK:
-                                                        ((0, h.KL)(n, ex.J.OAUTH, o),
+                                                        ((0, h.KL)(n, eF.J.OAUTH, o),
                                                             _.Ay.trackWithMetadata(
                                                                 b.HAw.APP_OAUTH2_LINK_EMBED_URL_SENT,
                                                                 { application_id: n },
@@ -1131,7 +1167,7 @@ ${a}`),
                                             } else
                                                 switch (t) {
                                                     case g.I.INVITE:
-                                                        eY({
+                                                        e$({
                                                             inviteKey: d,
                                                             channelId: n,
                                                             messageId: i,
@@ -1142,7 +1178,7 @@ ${a}`),
                                                         break;
                                                     case g.I.TEMPLATE: {
                                                         let e = w.A.getGuildTemplate(d);
-                                                        if (null == e || e.state === ek.QB.RESOLVING) return;
+                                                        if (null == e || e.state === eB.QB.RESOLVING) return;
                                                         _.Ay.trackWithMetadata(b.HAw.GUILD_TEMPLATE_LINK_SENT, {
                                                             guild_template_code: d,
                                                             guild_template_name: e.name,
@@ -1158,7 +1194,7 @@ ${a}`),
                                                     case g.I.CHANNEL_LINK:
                                                         break;
                                                     case g.I.EMBEDDED_ACTIVITY_INVITE:
-                                                        (0, h.KL)(d, ex.J.ACTIVITY_INVITE, o);
+                                                        (0, h.KL)(d, eF.J.ACTIVITY_INVITE, o);
                                                         break;
                                                     case g.I.GUILD_PRODUCT:
                                                     case g.I.SERVER_SHOP:
@@ -1166,9 +1202,9 @@ ${a}`),
                                                     case g.I.SOCIAL_LAYER_STOREFRONT_APP:
                                                         break;
                                                     case g.I.QUESTS_EMBED: {
-                                                        let e = (0, eu.L4)(r.u.QUESTS_EMBED),
-                                                            t = (0, eu.Gp)(r.u.QUESTS_EMBED, d);
-                                                        (0, ec.av)({
+                                                        let e = (0, eE.L4)(r.u.QUESTS_EMBED),
+                                                            t = (0, eE.Gp)(r.u.QUESTS_EMBED, d);
+                                                        (0, e_.av)({
                                                             questId: d,
                                                             event: b.HAw.QUEST_LINK_SHARED,
                                                             properties: {
@@ -1215,7 +1251,7 @@ ${a}`),
                                     (v = E.body.id),
                                     (x = A ?? "chat_input"),
                                     (F = !!n.isGiftLinkSentOnBehalfOfUser),
-                                    (0, ev.e7)(R).forEach((t) => {
+                                    (0, eM.e7)(R).forEach((t) => {
                                         let n = K.A.getChannel(e);
                                         null != n &&
                                             _.Ay.trackWithMetadata(b.HAw.GIFT_CODE_SENT, {
@@ -1267,12 +1303,12 @@ ${a}`),
                                             return;
                                         let l = K.A.getChannel(t);
                                         if (null == l) return;
-                                        let d = e_.A.getMessageByReference(a);
+                                        let d = ef.A.getMessageByReference(a);
                                         r.forEach((e, r) => {
                                             let { clip: a } = e;
                                             if (null == a) return;
                                             let s =
-                                                d.state === e_.a.LOADED &&
+                                                d.state === ef.a.LOADED &&
                                                 d.message.attachments.some((e) => e.clip_remote_id === a.remoteClipId);
                                             L.default.track(b.HAw.CLIP_SHARED, {
                                                 ...I.Zy(a),
@@ -1305,7 +1341,7 @@ ${a}`),
                                     t(E));
                             } else {
                                 let t;
-                                eV.log("Failed to send message", {
+                                ej.log("Failed to send message", {
                                     hasErr: E.hasErr,
                                     status: E.hasErr ? void 0 : E.status,
                                     code: E.hasErr ? void 0 : E.body?.code,
@@ -1321,52 +1357,52 @@ ${a}`),
                                             o.h.dispatch({
                                                 type: "SLOWMODE_SET_COOLDOWN",
                                                 channelId: e,
-                                                slowmodeType: eL.R.SendMessage,
-                                                cooldownMs: t * eD.A.Millis.SECOND,
+                                                slowmodeType: eD.R.SendMessage,
+                                                cooldownMs: t * eP.A.Millis.SECOND,
                                             });
                                     } else
                                         P.yf.has(E.body.code)
                                             ? o.h.dispatch({
                                                   type: "MESSAGE_SEND_FAILED_AUTOMOD",
-                                                  messageData: eN,
+                                                  messageData: eO,
                                                   errorResponseBody: { code: E.body.code, message: E.body.message },
                                               })
                                             : E.body.code === b.t02.POGGERMODE_TEMPORARILY_DISABLED
                                               ? o.h.dispatch({ type: "POGGERMODE_TEMPORARILY_DISABLED" })
                                               : E.body.code === b.t02.EXPLICIT_CONTENT
-                                                ? (t = eF.ty.EXPLICIT_CONTENT)
-                                                : null != y || eo || null != G || e$.sendClydeError(e, E.body.code);
+                                                ? (t = eV.ty.EXPLICIT_CONTENT)
+                                                : null != y || eu || null != G || eX.sendClydeError(e, E.body.code);
                                 (r
-                                    ? null != eC.A.getMessage(e, em) && e$.deleteMessage(e, em, !0)
+                                    ? null != eR.A.getMessage(e, eT) && eX.deleteMessage(e, eT, !0)
                                     : (null != i &&
                                           o.h.dispatch({
                                               type: "UPLOAD_FAIL",
                                               channelId: e,
                                               file: i._file,
-                                              messageId: em,
+                                              messageId: eT,
                                               reason: t,
                                               noSendFailed: !0,
                                           }),
                                       E.hasErr ||
-                                          t !== eF.ty.EXPLICIT_CONTENT ||
-                                          e$.sendExplicitMediaClydeError(
+                                          t !== eV.ty.EXPLICIT_CONTENT ||
+                                          eX.sendExplicitMediaClydeError(
                                               e,
                                               E.body?.attachments,
                                               N.SW.EXPLICIT_MEDIA_MESSAGE_SEND_BLOCKED,
                                           ),
                                       o.h.dispatch({
                                           type: "MESSAGE_SEND_FAILED",
-                                          messageId: em,
+                                          messageId: eT,
                                           channelId: e,
                                           shouldNotify: !n.doNotNotifyOnError,
                                           reason: t,
                                       }),
-                                      (0, ei.O)({
+                                      (0, ea.O)({
                                           failureCode: E.hasErr ? void 0 : E.status,
                                           errorMessage: E.hasErr ? E.err.message : void 0,
                                       }),
-                                      u.Ay.cancelPendingSendRequests(e).forEach((e) => {
-                                          (eV.log("Cancelling pending message", e.nonce),
+                                      c.Ay.cancelPendingSendRequests(e).forEach((e) => {
+                                          (ej.log("Cancelling pending message", e.nonce),
                                               o.h.dispatch({
                                                   type: "MESSAGE_SEND_FAILED",
                                                   messageId: e.nonce,
@@ -1403,20 +1439,20 @@ ${a}`),
         async editMessage(e, t, n) {
             let i,
                 { content: r, components: a } = n;
-            await ep.A.unarchiveThreadIfNecessary(e);
+            await eg.A.unarchiveThreadIfNecessary(e);
             let s = (function (e, t) {
-                    let n = eC.A.getMessage(e, t);
+                    let n = eR.A.getMessage(e, t);
                     if (null == n || n.type !== b.lAJ.REPLY) return;
-                    let i = e_.A.getMessageByReference(n.messageReference);
-                    if (i.state === e_.a.LOADED && !n.mentions.includes(i.message.author.id))
+                    let i = ef.A.getMessageByReference(n.messageReference);
+                    if (i.state === ef.a.LOADED && !n.mentions.includes(i.message.author.id))
                         return { parse: Object.values(b.uw8), replied_user: !1 };
                 })(e, t),
-                d = null != (i = eC.A.getMessage(e, t)) && i.hasFlag(b.pr7.CROSSPOSTED),
-                c = { channelId: e, messageId: t, content: r, isCrossposted: d, allowed_mentions: s, components: a };
-            u.Ay.enqueue({ type: u.AZ.EDIT, message: c }, (n) => {
+                d = null != (i = eR.A.getMessage(e, t)) && i.hasFlag(b.pr7.CROSSPOSTED),
+                u = { channelId: e, messageId: t, content: r, isCrossposted: d, allowed_mentions: s, components: a };
+            c.Ay.enqueue({ type: c.AZ.EDIT, message: u }, (n) => {
                 let i = !n.hasErr && P.yf.has(n.body.code);
                 if (i) {
-                    let e = { type: u.AZ.EDIT, message: c };
+                    let e = { type: c.AZ.EDIT, message: u };
                     o.h.dispatch({
                         type: "MESSAGE_EDIT_FAILED_AUTOMOD",
                         messageData: e,
@@ -1424,17 +1460,17 @@ ${a}`),
                     });
                 }
                 (n.hasErr
-                    ? l.O.announce(eB.intl.string(eB.t.Atp7FP))
+                    ? l.O.announce(eH.intl.string(eH.t.Atp7FP))
                     : i
-                      ? l.O.announce(eB.intl.string(eB.t.Hym4ix))
-                      : l.O.announce(eB.intl.string(eB.t["0x1HBD"])),
-                    e$.endEditMessage(e, n.hasErr ? void 0 : n),
-                    e$.focusMessage({ channelId: e, messageId: t }));
+                      ? l.O.announce(eH.intl.string(eH.t.Hym4ix))
+                      : l.O.announce(eH.intl.string(eH.t["0x1HBD"])),
+                    eX.endEditMessage(e, n.hasErr ? void 0 : n),
+                    eX.focusMessage({ channelId: e, messageId: t }));
             });
         },
         async suppressEmbeds(e, t) {
-            await ep.A.unarchiveThreadIfNecessary(e);
-            let n = eC.A.getMessage(e, t);
+            await eg.A.unarchiveThreadIfNecessary(e);
+            let n = eR.A.getMessage(e, t);
             null != n &&
                 s.Bo.patch({
                     url: b.Rsh.MESSAGE(e, t),
@@ -1444,8 +1480,8 @@ ${a}`),
                 });
         },
         async patchMessageGuildOfficial(e, t, n) {
-            await ep.A.unarchiveThreadIfNecessary(e);
-            let i = eC.A.getMessage(e, t);
+            await eg.A.unarchiveThreadIfNecessary(e);
+            let i = eR.A.getMessage(e, t);
             null != i &&
                 s.Bo.patch({
                     url: b.Rsh.MESSAGE(e, t),
@@ -1455,7 +1491,7 @@ ${a}`),
                 });
         },
         patchMessageAttachments: async (e, t, n) => (
-            await ep.A.unarchiveThreadIfNecessary(e),
+            await eg.A.unarchiveThreadIfNecessary(e),
             s.Bo.patch({
                 url: b.Rsh.MESSAGE(e, t),
                 body: { attachments: n },
@@ -1467,12 +1503,12 @@ ${a}`),
             let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
             function i() {
                 o.h.dispatch({ type: "MESSAGE_DELETE", id: t, channelId: e, local: n }).then(() => {
-                    l.O.announce(eB.intl.string(eB.t.RYMs7s));
+                    l.O.announce(eH.intl.string(eH.t.RYMs7s));
                 });
             }
             n
                 ? i()
-                : (await ep.A.unarchiveThreadIfNecessary(e),
+                : (await eg.A.unarchiveThreadIfNecessary(e),
                   s.Bo.del({ url: b.Rsh.MESSAGE(e, t), oldFormErrors: !0, rejectWithError: (0, s.fT)() }).then(() => {
                       i();
                   }));
@@ -1483,7 +1519,7 @@ ${a}`),
                     message_name: e.loggingName,
                     message_author: e.author.username,
                 }),
-                (0, el.np)(e.channel_id, e.id),
+                (0, ed.np)(e.channel_id, e.id),
                 this.deleteMessage(e.channel_id, e.id, !0));
         },
         revealMessage(e, t) {
@@ -1501,17 +1537,17 @@ ${a}`),
                 let e;
                 ((e =
                     429 === t.status
-                        ? eB.intl.formatToPlainString(eB.t["77cuqz"], {
+                        ? eH.intl.formatToPlainString(eH.t["77cuqz"], {
                               retryAfter: Math.floor(t.body.retry_after / 60),
                           })
-                        : eB.intl.string(eB.t.z2gyNF)),
-                    eG.A.show({
-                        title: eB.intl.string(eB.t.Vd1hs6),
+                        : eH.intl.string(eH.t.z2gyNF)),
+                    ek.A.show({
+                        title: eH.intl.string(eH.t.Vd1hs6),
                         body: e,
-                        confirmText: eB.intl.string(eB.t.BddRzS),
+                        confirmText: eH.intl.string(eH.t.BddRzS),
                     }));
             }
         },
-        trackInvite: eY,
+        trackInvite: e$,
     },
-    ez = e$;
+    eq = eX;

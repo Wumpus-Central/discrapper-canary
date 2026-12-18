@@ -36,7 +36,7 @@ var l,
     E = n(534514),
     j = n(789645),
     _ = n(95362),
-    v = n(138399),
+    v = n(966608),
     N = n(334738),
     I = n(192308),
     y = n(267102),
@@ -836,8 +836,8 @@ function e3(e) {
 }
 var e4 = n(253932),
     e2 = n(113494),
-    e5 = n(782134),
-    e6 = n(775602),
+    e6 = n(782134),
+    e5 = n(775602),
     e7 = n(73153),
     e9 = n(713021),
     e8 = n(527388),
@@ -1009,7 +1009,7 @@ let tc = a.memo(function (e) {
                 n !== t && R(!1);
             }
         }, [n, k, R]));
-    let eo = k ? e2.PauseIcon : e5.PlayIcon,
+    let eo = k ? e2.PauseIcon : e6.PlayIcon,
         ec = k ? eh.intl.string(eh.t["3XohGn"]) : eh.intl.string(eh.t.AlHqHT),
         eu = eh.intl.formatToPlainString(eh.t.LgCPMt, { playbackRate: N }),
         ed = `${N.toString().replace(/^0/, "")}X`;
@@ -1044,7 +1044,7 @@ let tc = a.memo(function (e) {
                   playing: k && !D,
                   children: (0, s.jsx)("source", { src: n }),
               });
-    let em = (0, d.bG)([e6.Ay], () => e6.Ay.useReducedMotion);
+    let em = (0, d.bG)([e5.Ay], () => e5.Ay.useReducedMotion);
     return (0, s.jsx)("div", {
         className: r()(ti.iE, { [ti.DU]: _ }),
         children: (0, s.jsx)("div", {

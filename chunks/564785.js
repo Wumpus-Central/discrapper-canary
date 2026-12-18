@@ -42,7 +42,7 @@ var M = t(308528),
     F = t(571694),
     V = t(47167);
 if (588245 != t.j) var W = t(858899);
-var Y = t(138399),
+var Y = t(966608),
     J = t(976860),
     Q = t(330001),
     X = t(536637),
@@ -319,10 +319,10 @@ function eV(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
         (null != e && (e.preventDefault(), e.stopPropagation()), M.A.closePrivateChannel(n.id, s, t));
     }
-    function e3() {
+    function e9() {
         M.A.preload(ei.ME, n.id);
     }
-    function e9(e) {
+    function e3(e) {
         e.stopPropagation();
     }
     function e7(e) {
@@ -568,7 +568,7 @@ function eV(e) {
                 ref: eC,
                 onMouseEnter: e2,
                 onMouseLeave: e8,
-                onMouseDown: e3,
+                onMouseDown: e9,
                 onFocus: e1,
                 onBlur: e6,
                 onContextMenu: ne,
@@ -704,7 +704,7 @@ function eV(e) {
                                                   ? ea.intl.string(ea.t["26C4oi"])
                                                   : ea.intl.string(ea.t.jsvgc3),
                                               onClick: eD ? nn : e4,
-                                              onMouseDown: e9,
+                                              onMouseDown: e3,
                                               nameplate: x,
                                               visibleElementRef: eq,
                                           }),

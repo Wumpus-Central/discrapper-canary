@@ -1,13 +1,13 @@
 n.d(t, { A: () => I });
 var i = n(448761),
-    r = n(138399),
+    r = n(966608),
     a = n(439372),
     s = n(46653),
     l = n(734057),
     o = n(596344),
     d = n(576705),
-    c = n(309010),
-    u = n(287809),
+    u = n(309010),
+    c = n(287809),
     _ = n(233993),
     E = n(73153),
     f = n(661191),
@@ -19,14 +19,14 @@ class h extends a.A {
         t.forEach((e) => {
             let { channelId: t, userId: n, suppress: a, requestToSpeakTimestamp: h } = e;
             if (
-                c.Ay.getVoiceChannelId() === t &&
+                u.Ay.getVoiceChannelId() === t &&
                 a &&
                 null != t &&
                 n !== s.default.getId() &&
                 d.A.can(_.QY, l.A.getChannel(t))
             )
                 if (null != h) {
-                    let e = u.default.getUser(n);
+                    let e = c.default.getUser(n);
                     null != e &&
                         E.h.dispatch({
                             type: "MESSAGE_CREATE",

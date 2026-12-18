@@ -1,13 +1,13 @@
 n.d(t, { P: () => p });
-var i = n(138399),
+var i = n(966608),
     r = n(5180),
     a = n(873298),
     s = n(567035),
     l = n(863005),
     o = n(734057),
     d = n(217366),
-    c = n(661191),
-    u = n(181079),
+    u = n(661191),
+    c = n(181079),
     _ = n(458294),
     E = n(596344),
     f = n(309010),
@@ -23,9 +23,9 @@ let p = {
         if ((0, r.ai)(e)) {
             if (
                 !(function () {
-                    let e = u.A.getFavoriteChannels(),
+                    let e = c.A.getFavoriteChannels(),
                         t = new Set();
-                    for (let n of c.default.keys(e)) {
+                    for (let n of u.default.keys(e)) {
                         if (e[n].type === a.Ip.CATEGORY) continue;
                         let i = o.A.getChannel(n);
                         if (null == i) continue;

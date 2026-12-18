@@ -1,13 +1,13 @@
 n(321073);
-var i = n(138399),
+var i = n(966608),
     r = n(439372),
     a = n(451909),
     s = n(734057),
     l = n(309010),
     o = n(25201),
     d = n(46013),
-    c = n(381941),
-    u = n(146587);
+    u = n(381941),
+    c = n(146587);
 class _ extends r.A {
     actions = { CHANNEL_SELECT: (e) => this.handleChannelSelect(e), DICE_ROLL_START: (e) => this.handleStartRoll(e) };
     rollTimer = null;
@@ -42,17 +42,17 @@ class _ extends r.A {
         if (null == l) return;
         let o = l.getGuildId() ?? "@me",
             d = `${location.protocol}${window.GLOBAL_ENV.WEBAPP_ENDPOINT}/channels/${o}/${e}/roll-dice/${t}d${n}`,
-            _ = u.intl.formatToPlainString(u.t.uV5JaG, { count: t, sides: n }),
+            _ = c.intl.formatToPlainString(c.t.uV5JaG, { count: t, sides: n }),
             E = `[\`${_}\`](${d})`,
             f = r.reduce((e, t) => e + t, 0),
-            A = u.intl.formatToMarkdownString(u.t.tmSbYW, { total: f, count: t, sides: n }),
+            A = c.intl.formatToMarkdownString(c.t.tmSbYW, { total: f, count: t, sides: n }),
             h = `-# ${r.map((e) => `:game_die: ${e.toString()}`).join(" ")}`,
             I =
                 1 === t
                     ? `### ${A} ${E}`
                     : `### ${A} ${E}
 ${h}`;
-        i.A.sendMessage(e, a.Ay.parse(l, I), !0, { location: c.Hx.CHAT_INPUT });
+        i.A.sendMessage(e, a.Ay.parse(l, I), !0, { location: u.Hx.CHAT_INPUT });
     }
     dismiss() {
         (o.Ay.setState({ dismissing: !0 }),

@@ -9,7 +9,7 @@ var l = n(477900),
     d = n(602853),
     u = n(821609),
     p = n(367513),
-    h = n(138399),
+    h = n(966608),
     m = n(765671),
     A = n(793574),
     x = n(688810),
@@ -382,19 +382,19 @@ var eV = n(844222),
     eZ = n(616356),
     e0 = n(977997),
     e1 = n(312006),
-    e2 = n(175203),
-    e4 = n(24898),
-    e6 = n(756872);
+    e6 = n(175203),
+    e2 = n(24898),
+    e4 = n(756872);
 function e5(e) {
     let { aspectRatio: t, className: n, children: i, width: s, ...a } = e,
-        r = e4.Ay.getVideoComponent();
+        r = e2.Ay.getVideoComponent();
     return (0, l.jsx)("div", {
         style: { width: s },
-        className: e6.A,
+        className: e4.A,
         children: (0, l.jsxs)("div", {
-            className: e6.e,
+            className: e4.e,
             style: { aspectRatio: t },
-            children: [(0, l.jsx)(e2.Ay, { className: n, videoComponent: r, width: s, ...a }), i],
+            children: [(0, l.jsx)(e6.Ay, { className: n, videoComponent: r, width: s, ...a }), i],
         }),
     });
 }

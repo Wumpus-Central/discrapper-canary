@@ -23,5 +23,11 @@ var i,
         (i.REPORT_SUBMITTED = "report_submitted"),
         (i.GROUP_DM_CREATED = "group_dm_created"),
         (i.NPS_TRIGGER = "nps_trigger"),
+        (i.MESSAGE_ATTACHMENT_SENT = "message_attachment_sent"),
+        (i.REACTION_ADDED = "reaction_added"),
+        (i.GIF_MESSAGE_SENT = "gif_message_sent"),
+        (i.STICKER_MESSAGE_SENT = "sticker_message_sent"),
+        (i.EMOJI_MESSAGE_SENT = "emoji_message_sent"),
+        (i.CLIP_SHARED = "clip_shared"),
         i);
 n.d(t, {}, { w: r });
