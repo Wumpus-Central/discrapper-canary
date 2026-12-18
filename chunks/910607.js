@@ -21,9 +21,9 @@ var i = e(855986),
     N = e(939496),
     C = e(10862),
     h = e(652215),
-    v = e(996988),
+    S = e(996988),
     y = e(146587),
-    S = e(260155);
+    v = e(260155);
 e.d(
     n,
     {},
@@ -38,12 +38,12 @@ e.d(
                     canConnect: j.isPrivate() || I.A.can(h.xBc.CONNECT, j),
                 }));
             if (!U) return null;
-            let G = R !== v.d.MODAL_V2 && R !== v.d.SIDEBAR;
+            let G = R !== S.d.MODAL_V2 && R !== S.d.SIDEBAR;
             return (0, l.jsxs)(l.Fragment, {
                 children: [
-                    (0, l.jsx)(T.A, { className: S.Ph }),
+                    (0, l.jsx)(T.A, { className: v.Ph }),
                     (0, l.jsxs)("div", {
-                        className: S.gx,
+                        className: v.gx,
                         children: [
                             (0, l.jsx)(s.m, {
                                 asContainer: !0,
@@ -52,7 +52,7 @@ e.d(
                                 children: (0, l.jsx)(f.Ay, {
                                     guild: e,
                                     size: f.Ay.Sizes.SMOL,
-                                    className: S.$f,
+                                    className: v.$f,
                                     onClick: (t) => {
                                         (t.stopPropagation(),
                                             (0, _.u)(e.id),
@@ -63,13 +63,13 @@ e.d(
                             }),
                             (0, l.jsx)(u.ChevronSmallRightIcon, { size: "xxs", color: d.A.colors.TEXT_SUBTLE }),
                             (0, l.jsxs)("div", {
-                                className: S.FH,
+                                className: v.FH,
                                 children: [
                                     (0, l.jsx)(C.A, {
                                         channel: j,
                                         size: "xxs",
                                         color: d.A.colors.TEXT_SUBTLE,
-                                        className: S.Ow,
+                                        className: v.Ow,
                                     }),
                                     M
                                         ? (0, l.jsx)(c.D, {
@@ -80,7 +80,7 @@ e.d(
                                                       O?.({ action: "OPEN_VOICE_CHANNEL" }),
                                                       P?.());
                                               },
-                                              className: S.sd,
+                                              className: v.sd,
                                               "aria-label": (0, m.Ay)({ channel: j }),
                                               children: (0, l.jsx)(o.E, {
                                                   variant: "body-xs/normal",
@@ -104,7 +104,7 @@ e.d(
                                 maxUsers: 3,
                                 size: A._3.SIZE_16,
                                 overflowCountColor: "text-subtle",
-                                overflowCountClassName: S.NS,
+                                overflowCountClassName: v.NS,
                                 onClickOverflow: (t) => {
                                     (t.stopPropagation(), O?.({ action: "PRESS_VOICE_CHANNEL_AVATARS" }));
                                 },

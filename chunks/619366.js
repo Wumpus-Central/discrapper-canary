@@ -1,1 +1,1 @@
-c.exports = { l: "notice_DI23at" };
+e.exports = { l: "notice_DI23at" };

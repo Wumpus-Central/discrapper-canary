@@ -7,92 +7,94 @@ var i = n(477900),
     c = n(134294),
     d = n(468007),
     u = n(164617),
-    h = n(47167),
-    p = n(202384),
-    m = n(51758),
-    A = n(478752),
-    f = n(141035),
-    g = n(175203),
-    x = n(426660),
-    C = n(806931),
-    y = n(146587),
-    I = n(211164),
-    j = n(853325);
+    p = n(47167),
+    h = n(202384),
+    A = n(51758),
+    m = n(478752),
+    g = n(141035),
+    x = n(175203),
+    C = n(426660),
+    f = n(806931),
+    I = n(146587),
+    N = n(211164),
+    E = n(853325);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { participants: t, channel: n, hasConnectPermission: v } = e,
-                N = t.filter(C.Xw),
-                E = (0, m.H)(n.guild_id),
-                b = null != (0, c.DA)("ChannelCallEmpty", n.id, v),
-                S = l.useCallback(() => {
+            let { participants: t, channel: n, hasConnectPermission: y } = e,
+                j = t.filter(f.Xw),
+                T = (0, A.H)(n.guild_id),
+                _ = null != (0, c.DA)("ChannelCallEmpty", n.id, y),
+                v = l.useCallback(() => {
                     function e() {
-                        b ? (0, d.A)(n) : o.default.selectVoiceChannel(n.id);
+                        _ ? (0, d.A)(n) : o.default.selectVoiceChannel(n.id);
                     }
-                    E ? (0, p.Ze)(n.guild_id, e) : e();
-                }, [n, E, b]),
-                T = 4 === N.length ? 2 : 3,
-                _ = (0, h.Ay)(n),
-                R = (0, A.R)("ChannelCallEmpty");
+                    T ? (0, h.Ze)(n.guild_id, e) : e();
+                }, [n, T, _]),
+                S = 4 === j.length ? 2 : 3,
+                P = (0, p.Ay)(n),
+                O = (0, m.R)("ChannelCallEmpty");
             return (0, i.jsxs)("div", {
-                className: j.kL,
+                className: E.kL,
                 children: [
-                    (0, i.jsx)(x.A, { disableAnimation: R }),
+                    (0, i.jsx)(C.A, { disableAnimation: O }),
                     (0, i.jsx)("div", {
-                        className: j.os,
-                        style: { maxWidth: 168 * T },
-                        children: N.slice(0, 5).map((e) =>
-                            (0, i.jsx)(
-                                g.Ay,
-                                {
-                                    participant: e,
-                                    channel: n,
-                                    className: j.Vs,
-                                    inCall: !0,
-                                    noVideoRender: !0,
-                                    popoutType: u.N.NO_POPOUT,
-                                    width: 48,
-                                },
-                                e.id,
+                        className: E.os,
+                        style: { maxWidth: 168 * S },
+                        children: j
+                            .slice(0, 5)
+                            .map((e) =>
+                                (0, i.jsx)(
+                                    x.Ay,
+                                    {
+                                        participant: e,
+                                        channel: n,
+                                        className: E.Vs,
+                                        inCall: !0,
+                                        noVideoRender: !0,
+                                        popoutType: u.N.NO_POPOUT,
+                                        width: 48,
+                                    },
+                                    e.id,
+                                ),
                             ),
-                        ),
                     }),
-                    (0, i.jsx)(a.D, { className: j.HA, variant: "heading-xxl/semibold", children: _ }),
+                    (0, i.jsx)(a.D, { className: E.HA, variant: "heading-xxl/semibold", children: P }),
                     (0, i.jsx)("div", {
-                        className: j.Nu,
+                        className: E.Nu,
                         children: (0, i.jsx)(s.E, {
                             color: "text-default",
                             variant: "body-sm/normal",
                             children:
-                                0 === N.length
-                                    ? y.intl.string(y.t.zSqdrS)
-                                    : 1 === N.length
-                                      ? y.intl.formatToPlainString(y.t.BUyJIG, { a: (0, f.A)(n, N[0]) })
-                                      : 2 === N.length
-                                        ? y.intl.formatToPlainString(y.t["dcyZf/"], {
-                                              a: (0, f.A)(n, N[0]),
-                                              b: (0, f.A)(n, N[1]),
+                                0 === j.length
+                                    ? I.intl.string(I.t.zSqdrS)
+                                    : 1 === j.length
+                                      ? I.intl.formatToPlainString(I.t.BUyJIG, { a: (0, g.A)(n, j[0]) })
+                                      : 2 === j.length
+                                        ? I.intl.formatToPlainString(I.t["dcyZf/"], {
+                                              a: (0, g.A)(n, j[0]),
+                                              b: (0, g.A)(n, j[1]),
                                           })
-                                        : N.length > 2
-                                          ? y.intl.formatToPlainString(y.t["44/Obu"], {
-                                                a: (0, f.A)(n, N[0]),
-                                                b: (0, f.A)(n, N[1]),
-                                                n: N.length - 2,
+                                        : j.length > 2
+                                          ? I.intl.formatToPlainString(I.t["44/Obu"], {
+                                                a: (0, g.A)(n, j[0]),
+                                                b: (0, g.A)(n, j[1]),
+                                                n: j.length - 2,
                                             })
                                           : void 0,
                         }),
                     }),
                     (0, i.jsx)("div", {
-                        className: j.PD,
+                        className: E.PD,
                         children: (0, i.jsx)(r.$, {
                             variant: "overlay-primary",
-                            text: v
-                                ? y.intl.string(b ? I.default["4nIedb"] : y.t["96ANUN"])
-                                : y.intl.string(y.t.TVBCKZ),
-                            onClick: S,
-                            disabled: !v,
+                            text: y
+                                ? I.intl.string(_ ? N.default["4nIedb"] : I.t["96ANUN"])
+                                : I.intl.string(I.t.TVBCKZ),
+                            onClick: v,
+                            disabled: !y,
                         }),
                     }),
                 ],

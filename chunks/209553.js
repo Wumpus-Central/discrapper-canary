@@ -1,1 +1,1 @@
-p.exports = { B: "platforms_SgpU8W" };
+e.exports = { B: "platforms_SgpU8W" };

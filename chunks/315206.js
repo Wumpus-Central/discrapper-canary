@@ -1,6 +1,6 @@
 let i;
-var r = n(31728),
-    l = n(272355),
+var l = n(31728),
+    r = n(272355),
     s = n(869146),
     a = n(734057),
     o = n(186111),
@@ -8,47 +8,47 @@ var r = n(31728),
     d = n(495867),
     c = n(309010),
     h = n(967198),
-    f = n(977997),
-    g = n(646865),
+    g = n(977997),
+    f = n(646865),
     A = n(933958),
-    p = n(969151),
-    I = n(594007),
-    m = n(227042),
-    E = n(652215);
+    I = n(969151),
+    m = n(594007),
+    E = n(227042),
+    p = n(652215);
 function S(e) {
     let t = e ?? i;
-    null != t && u.A.isOpen(t) && r.jD(t);
+    null != t && u.A.isOpen(t) && l.jD(t);
 }
 function C(e) {
     let t = e ?? i;
-    null != t && u.A.isOpen(t) && r.WU(t);
+    null != t && u.A.isOpen(t) && l.WU(t);
 }
 function _() {
     let e = A.Ay.getConnectedActivityLocation(),
         t = null != e ? A.Ay.getSelfEmbeddedActivityForLocation(e) : null,
-        n = (0, p.H)(e),
-        l = a.A.getChannel(n);
-    if (null == t || null == l || !0 === t.renderInFramePool) {
+        n = (0, I.H)(e),
+        r = a.A.getChannel(n);
+    if (null == t || null == r || !0 === t.renderInFramePool) {
         let e;
-        return void (null != (e = i) && u.A.isOpen(e) && (r.VN(e), (i = null)));
+        return void (null != (e = i) && u.A.isOpen(e) && (l.VN(e), (i = null)));
     }
     {
-        let e = (0, I.A)(t.location.id, t.applicationId);
+        let e = (0, m.A)(t.location.id, t.applicationId);
         return (
-            !((0, g.f)() || u.A.isOpen(e)) &&
-            (null != i && r.VN(i), r.ho(e, E.o1q.ACTIVITY, { channel: l }), void (i = e))
+            !((0, f.f)() || u.A.isOpen(e)) &&
+            (null != i && l.VN(i), l.ho(e, p.o1q.ACTIVITY, { channel: r }), void (i = e))
         );
     }
 }
 function N() {
-    return (0, m.A)({ LayerStore: o.A, PopoutWindowStore: s.A }) ? S() : C();
+    return (0, E.A)({ LayerStore: o.A, PopoutWindowStore: s.A }) ? S() : C();
 }
-class T extends l.A {
+class T extends r.A {
     _initialize() {
         (c.Ay.addChangeListener(_),
             h.A.addChangeListener(_),
             d.A.addChangeListener(_),
-            f.A.addChangeListener(_),
+            g.A.addChangeListener(_),
             s.A.addChangeListener(_),
             A.Ay.addChangeListener(_),
             o.A.addChangeListener(N));
@@ -57,7 +57,7 @@ class T extends l.A {
         (c.Ay.removeChangeListener(_),
             h.A.removeChangeListener(_),
             d.A.removeChangeListener(_),
-            f.A.removeChangeListener(_),
+            g.A.removeChangeListener(_),
             s.A.removeChangeListener(_),
             A.Ay.removeChangeListener(_),
             o.A.removeChangeListener(N));

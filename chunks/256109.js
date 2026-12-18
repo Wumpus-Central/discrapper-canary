@@ -1,1 +1,1 @@
-t.exports = { kb: "left_VmGrWN", pG: "right_VmGrWN", TR: "down_VmGrWN", Nu: "downRight_VmGrWN", l0: "upLeft_VmGrWN" };
+e.exports = { kb: "left_VmGrWN", pG: "right_VmGrWN", TR: "down_VmGrWN", Nu: "downRight_VmGrWN", l0: "upLeft_VmGrWN" };

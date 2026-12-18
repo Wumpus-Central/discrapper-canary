@@ -5,7 +5,7 @@ var l = n(582128),
     o = n(927813),
     a = n(396400),
     c = n(146587);
-function s(e) {
+function d(e) {
     if (null == e) return null;
     let t = i()(e).diff(i()(), "seconds");
     if (t <= 0) return null;
@@ -18,8 +18,8 @@ function s(e) {
         seconds: t % o.A.Seconds.MINUTE,
     };
 }
-function d(e) {
-    let t = s(e);
+function s(e) {
+    let t = d(e);
     if (null == t) return null;
     let { days: n, hours: l, minutes: r } = t;
     return n > 0
@@ -32,14 +32,14 @@ n.d(
     t,
     {},
     {
-        ZH: s,
+        ZH: d,
         dA: function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                [n, r] = l.useState(() => d(e));
+                [n, r] = l.useState(() => s(e));
             return (
                 (0, u.A)(
                     () => {
-                        r(d(e));
+                        r(s(e));
                     },
                     t ? 1e3 : null,
                 ),
@@ -47,10 +47,10 @@ n.d(
             );
         },
         tm: function (e) {
-            let t = null != e && null == s(e),
+            let t = null != e && null == d(e),
                 [, n] = l.useReducer((e) => e + 1, 0);
             return ((0, u.A)(n, null == e || t ? null : o.A.Millis.SECOND), t);
         },
-        ur: d,
+        ur: s,
     },
 );

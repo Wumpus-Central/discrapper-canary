@@ -1,13 +1,13 @@
 var l = n(582128);
 let i = new Set(),
-    r = null;
+    a = null;
 n.d(
     t,
     {},
     {
         N: function (e) {
-            for (let t of ((r = e), [...i])) t(e);
-            return r !== e;
+            for (let t of ((a = e), [...i])) t(e);
+            return a !== e;
         },
         z: function (e, t) {
             let n = l.useRef(t);
@@ -17,7 +17,7 @@ n.d(
                 l.useEffect(() => {
                     if (null == e) return;
                     function t() {
-                        r === e && ((r = null), n.current());
+                        a === e && ((a = null), n.current());
                     }
                     t();
                     let l = (n) => {

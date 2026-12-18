@@ -1,7 +1,7 @@
 n(321073);
 var i,
-    r = n(855986),
-    l = n(713402),
+    l = n(855986),
+    r = n(713402),
     s = n(73153),
     a = n(174768),
     o = n(95701),
@@ -9,14 +9,14 @@ var i,
     d = n(217366),
     c = n(994500),
     h = n(645959),
-    f = n(661191),
-    g = n(914853),
+    g = n(661191),
+    f = n(914853),
     A = n(956753),
-    p = n(648427),
-    I = n(502088),
-    m = n(652215),
-    E = (((i = {}).ACTIVE_NOW = "ACTIVE_NOW"), (i.DMS = "DMS"), (i.RECENT_TEXT = "RECENT_TEXT"), i);
-let S = new l.J(
+    I = n(648427),
+    m = n(502088),
+    E = n(652215),
+    p = (((i = {}).ACTIVE_NOW = "ACTIVE_NOW"), (i.DMS = "DMS"), (i.RECENT_TEXT = "RECENT_TEXT"), i);
+let S = new r.J(
         function (e) {
             let t = [];
             return (
@@ -46,22 +46,22 @@ function T(e) {
             let e = t.getRecipientId?.();
             if (
                 null != e &&
-                c.A.getRelationshipType(e) === m.eA$.PENDING_INCOMING &&
+                c.A.getRelationshipType(e) === E.eA$.PENDING_INCOMING &&
                 (c.A.isIgnored(e) || c.A.isSpam(e))
             )
                 return null;
         }
-        let r = I.A.hasActiveNowChannelId({ kind: I.u.Text, channelId: e }),
-            l = i && (a.A.getChannelHistory().includes(e) || p.A.getTextChannelHistory().includes(e)),
+        let l = m.A.hasActiveNowChannelId({ kind: m.u.Text, channelId: e }),
+            r = i && (a.A.getChannelHistory().includes(e) || I.A.getTextChannelHistory().includes(e)),
             s = d.Ay.hasUnread(e) || d.Ay.getMentionCount(e) > 0,
-            h = null != t.lastMessageId ? f.default.extractTimestamp(t.lastMessageId) : 0,
-            g = (() => {
+            h = null != t.lastMessageId ? g.default.extractTimestamp(t.lastMessageId) : 0,
+            f = (() => {
                 var t;
                 if (n) return `DM\0${N(h)}\0${e}`;
-                if (r) {
+                if (l) {
                     let n;
                     return (
-                        (t = I.A.getScoreForChannelId(e) ?? 0),
+                        (t = m.A.getScoreForChannelId(e) ?? 0),
                         (n = Math.floor(Math.max(0, Math.min(0x2540be3ff, 1e6 * t)))),
                         `AN\0${String(0x2540be3ff - n).padStart(10, "0")}\0${e}`
                     );
@@ -71,18 +71,18 @@ function T(e) {
         return {
             id: e,
             channelId: e,
-            isInActiveNow: r,
+            isInActiveNow: l,
             isInDmsList: n,
-            isInRecentTextList: l,
+            isInRecentTextList: r,
             hasUnread: s,
             lastActivityAtMs: h,
-            sortKey: g,
+            sortKey: f,
         };
     })(e);
     return null == t ? S.delete(e) : S.set(e, t);
 }
 function y() {
-    let e = I.A.getActiveNowChannelIds({ kind: I.u.Text }),
+    let e = m.A.getActiveNowChannelIds({ kind: m.u.Text }),
         t = new Set(e),
         n = !1;
     for (let t of e) n = T(t) || n;
@@ -94,8 +94,8 @@ function v() {
     let e = !1;
     for (let t of h.A.getPrivateChannelIds()) e = T(t) || e;
     for (let t of a.A.getChannelHistory()) e = T(t) || e;
-    for (let t of p.A.getTextChannelHistory()) e = T(t) || e;
-    let t = I.A.getActiveNowChannelIds({ kind: I.u.Text });
+    for (let t of I.A.getTextChannelHistory()) e = T(t) || e;
+    let t = m.A.getActiveNowChannelIds({ kind: m.u.Text });
     for (let n of ((_ = new Set(t)), t)) e = T(n) || e;
     return e;
 }
@@ -103,10 +103,10 @@ function M(e) {
     let t = u.A.getDMFromUserId(e);
     return null != t && T(t);
 }
-class D extends r.Ay.Store {
+class D extends l.Ay.Store {
     static displayName = "FriendsWidgetMessagesStore";
     initialize() {
-        (this.waitFor(u.A, I.A, a.A, d.Ay, c.A, h.A, p.A), v());
+        (this.waitFor(u.A, m.A, a.A, d.Ay, c.A, h.A, I.A), v());
     }
     getRows(e) {
         return [S.values(e), S.version];
@@ -124,7 +124,7 @@ let O = new D(
         ? {}
         : {
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: R(function (e) {
-                  return e.tab === g.x.MESSAGES && T(e.targetId);
+                  return e.tab === f.x.MESSAGES && T(e.targetId);
               }),
               CHANNEL_SELECT: R(function (e) {
                   let t = e.channelId ?? null,
@@ -132,8 +132,8 @@ let O = new D(
                   C = t;
                   let i = !1;
                   (null != n && (i = T(n) || i), null != t && (i = T(t) || i));
-                  let r = y();
-                  return i || r;
+                  let l = y();
+                  return i || l;
               }),
               MESSAGE_CREATE: R(function (e) {
                   if (e.optimistic) return !1;
@@ -146,7 +146,7 @@ let O = new D(
               }),
               TYPING_START: R(function (e) {
                   var t = e.channelId;
-                  let n = new Set(I.A.getActiveNowChannelIds({ kind: I.u.Text })),
+                  let n = new Set(m.A.getActiveNowChannelIds({ kind: m.u.Text })),
                       i = !1;
                   for (let e of ((i = T(t) || i), n)) _.has(e) || (i = T(e) || i);
                   for (let e of _) n.has(e) || (i = T(e) || i);
@@ -189,4 +189,4 @@ let O = new D(
               }),
           },
 );
-n.d(t, {}, { A: O, Y: E });
+n.d(t, {}, { A: O, Y: p });

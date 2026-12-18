@@ -1,4 +1,4 @@
-t.d(l, { A: () => K });
+t.d(l, { A: () => X });
 var e = t(477900),
     n = t(582128),
     s = t(503698),
@@ -12,16 +12,16 @@ var e = t(477900),
     A = t(688810),
     x = t(47167),
     g = t(71393),
-    m = t(575731),
-    C = t(92240),
+    C = t(575731),
+    m = t(92240),
     j = t(257367),
     p = t(939496),
     N = t(584904),
     v = t(351638),
     _ = t(316770),
     f = t(435558),
-    y = t(3026),
-    I = t(834730),
+    I = t(3026),
+    y = t(834730),
     E = t(778712),
     b = t(562153),
     S = t(996988),
@@ -84,10 +84,10 @@ function P(i) {
                               a && n === r
                                   ? (0, e.jsx)("div", {
                                         className: O.mB,
-                                        children: (0, e.jsx)(I.E, {
+                                        children: (0, e.jsx)(y.E, {
                                             variant: "footnote/semibold",
                                             lineClamp: 1,
-                                            children: (0, e.jsx)(y.A, { children: o > 99 ? ">99" : `+${o}` }),
+                                            children: (0, e.jsx)(I.A, { children: o > 99 ? ">99" : `+${o}` }),
                                         }),
                                     })
                                   : (0, e.jsx)(d.m, {
@@ -167,11 +167,11 @@ function Y(i) {
 var $ = t(70963),
     Z = t(285909),
     q = t(260155);
-function K(i) {
-    let { user: l, currentUser: t, voiceChannel: s, className: f, onClose: y } = i,
-        { themeType: I } = (0, p.E)(),
+function X(i) {
+    let { user: l, currentUser: t, voiceChannel: s, className: f, onClose: I } = i,
+        { themeType: y } = (0, p.E)(),
         { analyticsLocations: E } = (0, A.Ay)(h.A.USER_PROFILE_VOICE_ACTIVITY_CARD),
-        b = (0, C.A)({
+        b = (0, m.A)({
             display: "voice",
             activity: { type: "VOICE" },
             voiceChannelId: s.id,
@@ -180,13 +180,13 @@ function K(i) {
         }),
         O = (0, j.A)({ userId: l.id, onAction: b }),
         V = (0, o.bG)([g.A], () => g.A.getGuild(s.guild_id)),
-        T = (0, m.A)(s),
+        T = (0, C.A)(s),
         w = (0, x.Ay)(s),
         D = n.useId();
     function L() {
         return (0, e.jsx)("div", {
             className: q.o1,
-            children: (0, e.jsx)($.Ay, { channel: s, onAction: b, onClose: y }),
+            children: (0, e.jsx)($.Ay, { channel: s, onAction: b, onClose: I }),
         });
     }
     let M =
@@ -201,7 +201,7 @@ function K(i) {
             ref: O,
             className: a()(q.Nr, f),
             onAction: b,
-            onClose: y,
+            onClose: I,
             "aria-labelledby": D,
             children: [
                 (0, e.jsx)(v.A, {
@@ -214,7 +214,7 @@ function K(i) {
                             children: (0, e.jsx)(r.CircleInformationIcon, { size: "xxs" }),
                         });
                     })(),
-                    contextMenu: (0, e.jsx)(Z.A, { display: "voice", user: l, onClose: y }),
+                    contextMenu: (0, e.jsx)(Z.A, { display: "voice", user: l, onClose: I }),
                 }),
                 (0, e.jsx)(c.A, { children: (0, e.jsx)(u.H, { id: D, children: `${M}, ${w}` }) }),
                 (0, e.jsx)("div", {
@@ -226,15 +226,15 @@ function K(i) {
                             (0, e.jsxs)("div", {
                                 className: q.zH,
                                 children: [
-                                    (0, e.jsx)(_.A, { channel: s, guild: V, onAction: b, onClose: y }),
-                                    s.isGuildVoice() && (0, e.jsx)(Y, { voiceChannel: s, onAction: b, onClose: y }),
-                                    I === S.d.MODAL_V2 && L(),
+                                    (0, e.jsx)(_.A, { channel: s, guild: V, onAction: b, onClose: I }),
+                                    s.isGuildVoice() && (0, e.jsx)(Y, { voiceChannel: s, onAction: b, onClose: I }),
+                                    y === S.d.MODAL_V2 && L(),
                                 ],
                             }),
                         ],
                     }),
                 }),
-                I !== S.d.MODAL_V2 && L(),
+                y !== S.d.MODAL_V2 && L(),
             ],
         }),
     });

@@ -1,1 +1,1 @@
-i.exports = { maxModalWidth: "480px" };
+e.exports = { maxModalWidth: "480px" };

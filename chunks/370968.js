@@ -1,6 +1,6 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(206248),
+var l = n(206248),
     s = n(403581),
     r = n(423814),
     o = n(77528),
@@ -27,7 +27,7 @@ n.d(
                         ? m.intl.formatToPlainString(m.t.bkQ4bH, { percent: E.discount.amount })
                         : (0, c.FY)({ intervalType: p?.interval, intervalCount: p?.intervalCount })
                     : m.intl.string(m.t.sEAnVH);
-            return (0, l.jsx)(a.A, {
+            return (0, i.jsx)(a.A, {
                 subscriptionTier: A,
                 premiumModalAnalyticsLocation: f,
                 onSubscribeModalClose: (e) => {
@@ -35,7 +35,7 @@ n.d(
                 },
                 children: (e) => {
                     let { onClick: r } = e;
-                    return (0, l.jsx)(i.H, {
+                    return (0, i.jsx)(l.H, {
                         targetElementRef: t,
                         shouldShow: n,
                         onRequestClose: u,

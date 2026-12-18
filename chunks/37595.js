@@ -1,19 +1,19 @@
 var i = n(787763),
-    r = n(887287);
-let l = [i.Ay, r.A];
+    l = n(887287);
+let r = [i.Ay, l.A];
 n.d(
     t,
     {},
     {
         V: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : i.Ay,
-                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : r.A,
+                t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A,
                 n = t.getTargetPID(),
-                l = n > 0 ? e.getGameOrTransformedSubgameForPID(n) : null;
-            if (null != l) return l;
+                r = n > 0 ? e.getGameOrTransformedSubgameForPID(n) : null;
+            if (null != r) return r;
             let s = e.getVisibleGame();
             return null != s ? e.getGameOrTransformedSubgameForPID(s.pid) : null;
         },
-        g: l,
+        g: r,
     },
 );

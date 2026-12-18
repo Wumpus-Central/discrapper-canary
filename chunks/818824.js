@@ -21,14 +21,14 @@ a.d(
                         e.getExpressCheckoutSubmitting() || e.purchaseState === i.h.PURCHASING,
                 })),
                 { enabled: c } = o.A.useConfig({ location: "useUnifiedCheckoutLegalState" }),
-                h = (0, r.bG)([s.A], () =>
+                d = (0, r.bG)([s.A], () =>
                     (c ? n.M.EEA_AND_UK_COUNTRIES : n.M.EEA_COUNTRIES).has(s.A.ipCountryCodeWithFallback),
                 );
             return (
                 l.useLayoutEffect(() => {
-                    t(!h);
-                }, [h, t]),
-                { immediateDelivery: h ? { value: e, onChange: t, disabled: a, hasStatutoryRefundCopy: c } : void 0 }
+                    t(!d);
+                }, [d, t]),
+                { immediateDelivery: d ? { value: e, onChange: t, disabled: a, hasStatutoryRefundCopy: c } : void 0 }
             );
         },
     },

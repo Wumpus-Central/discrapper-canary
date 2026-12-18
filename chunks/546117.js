@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(939249),
@@ -8,7 +8,7 @@ var l = n(477900),
     u = n(650583),
     d = n(628095);
 let m = "data-expression-section-heading",
-    f = i.memo(function (e) {
+    f = l.memo(function (e) {
         let {
                 children: t,
                 collapsedPreview: n,
@@ -23,15 +23,15 @@ let m = "data-expression-section-heading",
                 onClick: y,
                 "aria-label": x,
             } = e,
-            [S, C] = i.useState(null),
-            { isPinned: _, isReady: j } = (function (e) {
-                let [t, n] = i.useState(!1),
-                    [l, s] = i.useState(!1);
+            [S, j] = l.useState(null),
+            { isPinned: C, isReady: _ } = (function (e) {
+                let [t, n] = l.useState(!1),
+                    [i, s] = l.useState(!1);
                 return (
-                    i.useLayoutEffect(() => {
+                    l.useLayoutEffect(() => {
                         let t,
-                            l = e?.parentElement,
-                            i =
+                            i = e?.parentElement,
+                            l =
                                 null != e
                                     ? (function (e) {
                                           for (let t = e.parentElement; null != t; t = t.parentElement) {
@@ -41,29 +41,29 @@ let m = "data-expression-section-heading",
                                           return null;
                                       })(e)
                                     : null;
-                        if (null == e || null == l || null == i) return;
+                        if (null == e || null == i || null == l) return;
                         let r = null;
                         function o() {
                             ((r = null),
                                 null != e &&
-                                    null != l &&
-                                    n(e.getBoundingClientRect().top - l.getBoundingClientRect().top > 0.5));
+                                    null != i &&
+                                    n(e.getBoundingClientRect().top - i.getBoundingClientRect().top > 0.5));
                         }
                         function a() {
                             r ??= requestAnimationFrame(o);
                         }
                         o();
                         let c = requestAnimationFrame(() => s(!0));
-                        i.addEventListener("scroll", a, { passive: !0 });
+                        l.addEventListener("scroll", a, { passive: !0 });
                         let u = new ResizeObserver(function () {
                             (a(), clearTimeout(t), (t = setTimeout(a, 300)));
                         });
                         return (
-                            u.observe(l),
                             u.observe(i),
-                            null != i.firstElementChild && u.observe(i.firstElementChild),
+                            u.observe(l),
+                            null != l.firstElementChild && u.observe(l.firstElementChild),
                             () => {
-                                (i.removeEventListener("scroll", a),
+                                (l.removeEventListener("scroll", a),
                                     u.disconnect(),
                                     clearTimeout(t),
                                     cancelAnimationFrame(c),
@@ -71,18 +71,18 @@ let m = "data-expression-section-heading",
                             }
                         );
                     }, [e]),
-                    { isPinned: t, isReady: l }
+                    { isPinned: t, isReady: i }
                 );
             })(S);
-        return (0, l.jsxs)("div", {
-            ref: C,
+        return (0, i.jsxs)("div", {
+            ref: j,
             className: r()(d.iE, E),
             style: p,
             [m]: !0,
-            "data-expression-section-heading-pinned": !!_ || void 0,
-            "data-expression-section-heading-pin-ready": !!j || void 0,
+            "data-expression-section-heading-pinned": !!C || void 0,
+            "data-expression-section-heading-pin-ready": !!_ || void 0,
             children: [
-                (0, l.jsxs)(o.D, {
+                (0, i.jsxs)(o.D, {
                     onClick: y,
                     onKeyDown: (e) => {
                         e.key !== u.dh.ESCAPE && e.stopPropagation();
@@ -91,8 +91,8 @@ let m = "data-expression-section-heading",
                     "aria-expanded": null != A ? !A : void 0,
                     "aria-label": x,
                     children: [
-                        null != I && (0, l.jsx)("div", { "aria-hidden": !0, className: d.nr, children: I }),
-                        (0, l.jsx)(a.E, {
+                        null != I && (0, i.jsx)("div", { "aria-hidden": !0, className: d.nr, children: I }),
+                        (0, i.jsx)(a.E, {
                             tag: "span",
                             variant: "body-sm/semibold",
                             color: "none",
@@ -100,9 +100,9 @@ let m = "data-expression-section-heading",
                             className: d.Gp,
                             children: t,
                         }),
-                        null != g ? (0, l.jsx)("div", { className: d.b4, children: g }) : null,
+                        null != g ? (0, i.jsx)("div", { className: d.b4, children: g }) : null,
                         null != A
-                            ? (0, l.jsx)(c.ChevronSmallDownIcon, {
+                            ? (0, i.jsx)(c.ChevronSmallDownIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   className: r()(d.Cj, { [d.Tu]: A }),

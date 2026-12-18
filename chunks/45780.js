@@ -1,46 +1,46 @@
-var i = n(855986),
-    l = n(554146),
-    r = n(594061),
-    a = n(617617),
-    s = n(129230),
+var e = n(855986),
+    u = n(554146),
+    s = n(594061),
+    d = n(617617),
+    c = n(129230),
     o = n(460288),
-    u = n(652215),
-    c = n(49999),
-    d = n(355097);
-function m(e, t) {
-    let n = a.A.getDismissedGuildContent(t);
-    return null != n && (0, o.c0)(n, e);
+    r = n(652215),
+    N = n(49999),
+    S = n(355097);
+function _(t, i) {
+    let n = d.A.getDismissedGuildContent(i);
+    return null != n && (0, o.c0)(n, t);
 }
-function f(e, t, n, i, a) {
-    ((0, r.TG)(
+function l(t, i, n, e, d) {
+    ((0, s.TG)(
         n,
-        (i) => {
-            let l = m(t, n);
-            if ((e && l) || (!e && !l)) return !1;
-            i.dismissedGuildContent = (e ? o.Vf : o.We)(i.dismissedGuildContent, t);
+        (e) => {
+            let u = _(i, n);
+            if ((t && u) || (!t && !u)) return !1;
+            e.dismissedGuildContent = (t ? o.Vf : o.We)(e.dismissedGuildContent, i);
         },
-        e ? d.Sb.INFREQUENT_USER_ACTION : d.Sb.FREQUENT_USER_ACTION,
+        t ? S.Sb.INFREQUENT_USER_ACTION : S.Sb.FREQUENT_USER_ACTION,
     ),
-        i &&
-            s.default.track(u.HAw.DISMISSIBLE_CONTENT_DISMISSED, {
-                type: l.V[t],
+        e &&
+            c.default.track(r.HAw.DISMISSIBLE_CONTENT_DISMISSED, {
+                type: u.V[i],
                 guild_id: n,
-                action: a ?? c.i.UNKNOWN,
+                action: d ?? N.i.UNKNOWN,
             }));
 }
 n.d(
-    t,
+    i,
     {},
     {
-        G$: function (e, t) {
-            return (0, i.bG)([a.A], () => m(e, t));
+        G$: function (t, i) {
+            return (0, e.bG)([d.A], () => _(t, i));
         },
-        _$: function (e, t, n, i) {
-            f(!0, e, t, n, i);
+        _$: function (t, i, n, e) {
+            l(!0, t, i, n, e);
         },
-        hk: function (e, t) {
-            f(!1, e, t);
+        hk: function (t, i) {
+            l(!1, t, i);
         },
-        zs: m,
+        zs: _,
     },
 );

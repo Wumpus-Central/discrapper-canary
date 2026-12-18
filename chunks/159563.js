@@ -343,7 +343,7 @@ var j,
     (U.set = function (e, t, r) {
         return H.set.call(this, e[0], t, r, e[0]);
     }));
-var J = new ((function () {
+var Y = new ((function () {
         function e(e) {
             var t = this;
             ((this.O = W),
@@ -477,12 +477,12 @@ var J = new ((function () {
             e
         );
     })())(),
-    X = J.produce,
-    Y =
-        (J.produceWithPatches.bind(J),
-        J.setAutoFreeze.bind(J),
-        J.setUseProxies.bind(J),
-        J.applyPatches.bind(J),
-        J.createDraft.bind(J)),
-    $ = J.finishDraft.bind(J);
-r.d(t, {}, { Qx: n, jM: X, mq: Y, vD: $ });
+    $ = Y.produce,
+    X =
+        (Y.produceWithPatches.bind(Y),
+        Y.setAutoFreeze.bind(Y),
+        Y.setUseProxies.bind(Y),
+        Y.applyPatches.bind(Y),
+        Y.createDraft.bind(Y)),
+    J = Y.finishDraft.bind(Y);
+r.d(t, {}, { Qx: n, jM: $, mq: X, vD: J });

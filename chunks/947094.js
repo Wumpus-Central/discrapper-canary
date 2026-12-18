@@ -1,23 +1,23 @@
 var i = t(855986),
     l = t(73153);
-let r = new Set();
-class s extends i.Ay.PersistedStore {
+let s = new Set();
+class r extends i.Ay.PersistedStore {
     static displayName = "ForumChannelAdminOnboardingGuideStore";
     static persistKey = "ForumChannelAdminOnboardingGuideStore";
     initialize(e) {
-        null != e && (r = new Set(e));
+        null != e && (s = new Set(e));
     }
     hasHidden(e) {
-        return r.has(e);
+        return s.has(e);
     }
     getState() {
-        return r;
+        return s;
     }
 }
-let a = new s(l.h, {
+let a = new r(l.h, {
     ADMIN_ONBOARDING_GUIDE_HIDE: function (e) {
         let { channelId: n, hide: t } = e;
-        t ? r.add(n) : r.delete(n);
+        t ? s.add(n) : s.delete(n);
     },
 });
 t.d(n, {}, { A: a });

@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     gg: "nitroTopDividerContainer_KU0wA7",
     d6: "nitroTopDividerUpper_KU0wA7",
     FV: "nitroTopDividerShadow_KU0wA7",

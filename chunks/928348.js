@@ -4,9 +4,9 @@ var r = n(582128),
     u = n(882035),
     a = n(121894),
     l = n(627784),
-    o = n(179832),
-    E = n(904813),
-    A = n(890634);
+    E = n(179832),
+    A = n(904813),
+    o = n(890634);
 n(652215);
 let s = {},
     S = (0, u.h)((e, t) => ({
@@ -16,13 +16,13 @@ let s = {},
         updateRule: (n) => {
             let { guildId: r, id: i, triggerType: u } = n,
                 { rules: l } = t(),
-                o = l[r] ?? {},
-                A = o[u] ?? [],
-                s = A.some((e) => e.id === i),
-                S = A.filter((e) => !(0, E.R)(e.id) || e.triggerType !== u),
+                E = l[r] ?? {},
+                o = E[u] ?? [],
+                s = o.some((e) => e.id === i),
+                S = o.filter((e) => !(0, A.R)(e.id) || e.triggerType !== u),
                 c = s ? S.map((e) => (e.id === i ? n : e)) : [...S, n];
             (0, a.r)(() => {
-                e({ rules: { ...l, [r]: { ...o, [u]: c } }, error: null });
+                e({ rules: { ...l, [r]: { ...E, [u]: c } }, error: null });
             });
         },
         removeRule: (n, r) => {
@@ -45,15 +45,15 @@ let s = {},
                 try {
                     let i,
                         u =
-                            ((r = await (0, o.H0)(n)),
+                            ((r = await (0, E.H0)(n)),
                             (i = {
-                                [A.uh.KEYWORD]: [],
-                                [A.uh.ML_SPAM]: [],
-                                [A.uh.DEFAULT_KEYWORD_LIST]: [],
-                                [A.uh.MENTION_SPAM]: [],
-                                [A.uh.USER_PROFILE]: [],
-                                [A.uh.SERVER_POLICY]: [],
-                                [A.uh.APPLICATION]: [],
+                                [o.uh.KEYWORD]: [],
+                                [o.uh.ML_SPAM]: [],
+                                [o.uh.DEFAULT_KEYWORD_LIST]: [],
+                                [o.uh.MENTION_SPAM]: [],
+                                [o.uh.USER_PROFILE]: [],
+                                [o.uh.SERVER_POLICY]: [],
+                                [o.uh.APPLICATION]: [],
                             }),
                             r.forEach((e) => {
                                 let { triggerType: t } = e;

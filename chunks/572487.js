@@ -1,13 +1,13 @@
 var i = n(855986),
-    r = n(73153),
-    l = n(652215);
+    l = n(73153),
+    r = n(652215);
 let s = {};
 function a(e) {
     let t = s[(e = e ?? "null")];
     return (
         null == t &&
             (t = s[e] =
-                { state: l.S7L.DISCONNECTED, quality: l.bFR.UNKNOWN, pings: [], hostname: null, lossRate: null }),
+                { state: r.S7L.DISCONNECTED, quality: r.bFR.UNKNOWN, pings: [], hostname: null, lossRate: null }),
         t
     );
 }
@@ -24,7 +24,7 @@ class u extends i.Ay.Store {
                 let { state: t } = e;
                 return t;
             },
-            l.S7L.DISCONNECTED,
+            r.S7L.DISCONNECTED,
         );
     }
     getQuality(e) {
@@ -34,7 +34,7 @@ class u extends i.Ay.Store {
                 let { quality: t } = e;
                 return t;
             },
-            l.bFR.UNKNOWN,
+            r.bFR.UNKNOWN,
         );
     }
     getHostname(e) {
@@ -76,7 +76,7 @@ class u extends i.Ay.Store {
         );
     }
 }
-let d = new u(r.h, {
+let d = new u(l.h, {
     OVERLAY_INITIALIZE: function (e) {
         s = e.rtcConnectionStates;
     },

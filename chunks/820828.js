@@ -1,4 +1,4 @@
-n.d(t, { YG: () => A, bd: () => x, zp: () => C, jB: () => E, Oc: () => v, Zs: () => h, Td: () => g, bg: () => p });
+n.d(t, { YG: () => A, bd: () => x, zp: () => C, jB: () => E, Oc: () => v, Zs: () => g, Td: () => h, bg: () => p });
 var i = n(582128),
     l = n(196765),
     r = n(621466),
@@ -18,17 +18,17 @@ let d = "application/x-discord-clip",
 function p() {
     return f((e) => "idle" !== e.phase);
 }
-function g() {
+function h() {
     return f((e) => "dragging" === e.phase);
 }
-function h(e) {
+function g(e) {
     let t = p(),
         n = i.useRef(!1);
     return (
         i.useLayoutEffect(() => {
             t ? (n.current = !0) : n.current && ((n.current = !1), e());
         }, [t, e]),
-        g()
+        h()
     );
 }
 function A() {
@@ -53,14 +53,14 @@ function v(e) {
         { enabled: n } = s.useConfig({ location: "useClipDrag" }),
         l = (0, a.xl)() && n,
         p = l && !t && !0 !== e.pending,
-        g = i.useRef(null),
         h = i.useRef(null),
+        g = i.useRef(null),
         C = i.useCallback(
             (t) => {
                 let n = (0, r.vq)(t.target, Element)
                         ? t.target.closest('button, a, [role="button"], [data-clips-progress], [data-clips-avatars]')
                         : null,
-                    i = g.current,
+                    i = h.current,
                     l = null != n && n !== i && i?.contains(n) === !0;
                 if (!p || l || null == i || null == t.dataTransfer || o.Ay.getExportingClipIds().size > 0)
                     return void t.preventDefault();
@@ -88,11 +88,11 @@ function v(e) {
                             delete i.dataset.clipDragging,
                             (m = null),
                             f.setState({ phase: "idle" }),
-                            (h.current = null));
+                            (g.current = null));
                     };
                 ((m = { clipId: e.id, finish: x }),
                     f.setState({ phase: "starting" }),
-                    (h.current = x),
+                    (g.current = x),
                     s.addEventListener("dragover", c, !0),
                     s.addEventListener("dragend", E, !0),
                     s.addEventListener("keydown", C, !0));
@@ -104,20 +104,20 @@ function v(e) {
         );
     return (
         i.useEffect(() => {
-            let e = g.current;
+            let e = h.current;
             if (null != e && l)
                 return (
                     (e.draggable = p),
                     e.classList.add(c.sP),
                     e.addEventListener("dragstart", C),
                     () => {
-                        (h.current?.(),
+                        (g.current?.(),
                             (e.draggable = !1),
                             e.classList.remove(c.sP),
                             e.removeEventListener("dragstart", C));
                     }
                 );
         }, [l, p, C]),
-        g
+        h
     );
 }

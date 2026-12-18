@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     z: "summary_NgozOX",
     zH: "details_NgozOX",
     gz: "globalDetails_NgozOX",

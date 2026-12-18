@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     qS: "badge_cCA_BL",
     f7: "badgeVerifiedIcon_cCA_BL",
     S3: "roleName_cCA_BL",

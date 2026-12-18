@@ -1,1 +1,1 @@
-a.exports = { WG: "fadeInAvatarImg_yvwYgE", my: "avatar_yvwYgE" };
+e.exports = { WG: "fadeInAvatarImg_yvwYgE", my: "avatar_yvwYgE" };

@@ -1,22 +1,22 @@
-a.d(t, { l: () => o, b: () => d });
-var e = a(477900),
-    c = a(503698),
-    r = a.n(c),
+a.d(c, { l: () => l, b: () => d });
+var t = a(477900),
+    e = a(503698),
+    r = a.n(e),
     i = a(512750),
     n = a(990208),
     u = a(568065),
-    l = a(448527);
+    p = a(448527);
 function d(s) {
-    let { className: t } = s;
-    return (0, e.jsx)("img", { className: t, alt: "", src: "/assets/6cc7df94a1e18cbc.svg" });
+    let { className: c } = s;
+    return (0, t.jsx)("img", { className: c, alt: "", src: "/assets/6cc7df94a1e18cbc.svg" });
 }
-function o(s) {
-    let { className: t, powerup: a, isHovering: c, forceStaticImage: o } = s,
-        m = (0, n.A)(a, c, o);
+function l(s) {
+    let { className: c, powerup: a, isHovering: e, forceStaticImage: l } = s,
+        h = (0, n.A)(a, e, l);
     switch (a.type) {
         case u.o9.LEVEL:
-            return (0, e.jsx)(d, {});
+            return (0, t.jsx)(d, {});
         case u.o9.PERK:
-            return (0, e.jsx)("img", { alt: "", src: m, className: r()(l.T, { [l.W]: a.skuId === i.aN }, t) });
+            return (0, t.jsx)("img", { alt: "", src: h, className: r()(p.T, { [p.W]: a.skuId === i.aN }, c) });
     }
 }

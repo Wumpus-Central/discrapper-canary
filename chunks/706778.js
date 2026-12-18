@@ -65,11 +65,11 @@ function Y(e) {
         ],
     });
 }
-function D(e) {
+function w(e) {
     let { label: t } = e;
     return (0, a.jsx)(N.E, { variant: "body-xs/medium", color: "text-strong", children: t });
 }
-function w(e) {
+function D(e) {
     let { endsAt: t } = e,
         { days: n, hours: s, minutes: i } = (0, U.A)(t, 6e4);
     return (0, a.jsxs)("div", {
@@ -82,9 +82,9 @@ function w(e) {
                     (0, a.jsx)(Y, { value: n, hasColon: !0 }),
                     (0, a.jsx)(Y, { value: s, hasColon: !0 }),
                     (0, a.jsx)(Y, { value: i, hasColon: !1 }),
-                    (0, a.jsx)(D, { label: S.intl.string(L.default["7TxNKE"]) }),
-                    (0, a.jsx)(D, { label: S.intl.string(L.default["7pATiR"]) }),
-                    (0, a.jsx)(D, { label: S.intl.string(L.default.dXR9qI) }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default["7TxNKE"]) }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default["7pATiR"]) }),
+                    (0, a.jsx)(w, { label: S.intl.string(L.default.dXR9qI) }),
                 ],
             }),
             (0, a.jsx)(y.A, { children: S.intl.format(S.t.j6IyVe, { days: n, hours: s, minutes: i }) }),
@@ -108,7 +108,7 @@ function z(e) {
             claimed: B = !1,
             primaryAsset: V,
             primaryAssetClassName: Y,
-            backgroundAssetUrl: D,
+            backgroundAssetUrl: w,
             progress: z,
             ctaIcon: q,
             ctaIconPosition: $,
@@ -175,7 +175,7 @@ function z(e) {
     s.useEffect(() => {
         !er || ej.current || ee || eT || !eM || ((ej.current = !0), eI());
     }, [er, eM, ee, eI, eT]);
-    let ey = !(0, l.isEmpty)(D),
+    let ey = !(0, l.isEmpty)(w),
         eU = ey && (0, m.q)(ex),
         eL = (0, f.r)(p.A.colors.BACKGROUND_BASE_LOW).hex(),
         eS = null != Z || eT || !(0, l.isEmpty)(J),
@@ -206,11 +206,11 @@ function z(e) {
             onClick: eh?.subscribeAnalyticsLocations != null ? eP : void 0,
             tabIndex: eE?.tabIndex,
         }),
-        eD =
+        ew =
             eh?.subscribeAnalyticsLocations != null
                 ? (0, a.jsx)(_.f5, { value: eh.subscribeAnalyticsLocations, children: eY })
                 : eY,
-        ew = null == eV ? null : es ? (0, a.jsx)(j.A, { ...eV }) : (0, a.jsx)(u.$, { ...eV });
+        eD = null == eV ? null : es ? (0, a.jsx)(j.A, { ...eV }) : (0, a.jsx)(u.$, { ...eV });
     return (0, a.jsx)(b.N, {
         theme: eU ? W.NJ8.DARK : void 0,
         children: (e) =>
@@ -228,7 +228,7 @@ function z(e) {
                 className: r()(K.Ui, eb, { [K.Tn]: ey, [K.XN]: k }),
                 cardClassName: r()(K.Nr, e, eu, { [K.j8]: ed, [K.Sf]: B, [K._7]: ec === G.L.EXPIRED }),
                 cardStyle: {
-                    backgroundImage: null != D ? `url(${D})` : void 0,
+                    backgroundImage: null != w ? `url(${w})` : void 0,
                     backgroundSize: "cover",
                     backgroundOrigin: "padding-box",
                     backgroundClip: "padding-box",
@@ -340,12 +340,12 @@ function z(e) {
                                         }),
                                     ec === G.L.TEASER &&
                                         null != eo &&
-                                        (0, a.jsx)("div", { className: K.Gv, children: (0, a.jsx)(w, { endsAt: eo }) }),
+                                        (0, a.jsx)("div", { className: K.Gv, children: (0, a.jsx)(D, { endsAt: eo }) }),
                                     null != ep && (0, a.jsx)("div", { className: K.Gv, children: ep }),
                                     eS && (0, a.jsx)("div", { className: K.Cj }),
                                 ],
                             }),
-                            eS && (0, a.jsx)("div", { className: K.yk, children: Z ?? (eT ? eD : ew) }),
+                            eS && (0, a.jsx)("div", { className: K.yk, children: Z ?? (eT ? ew : eD) }),
                         ],
                     }),
                 ],

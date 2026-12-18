@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     iE: "wrapper_o7iJXS",
     Sl: "image_o7iJXS",
     QR: "infoWrapper_o7iJXS",

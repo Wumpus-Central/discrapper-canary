@@ -1,1 +1,1 @@
-o.exports = { q: "badge_1jaGB6" };
+e.exports = { q: "badge_1jaGB6" };

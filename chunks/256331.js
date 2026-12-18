@@ -1,5 +1,5 @@
-var l = n(855986),
-    i = n(73153);
+var l = t(855986),
+    i = t(73153);
 let s = !0;
 class a extends l.Ay.DeviceSettingsStore {
     static displayName = "ConversationVisibilityStore";
@@ -22,4 +22,4 @@ let r = new a(i.h, {
         s = !s;
     },
 });
-n.d(t, {}, { A: r });
+t.d(n, {}, { A: r });

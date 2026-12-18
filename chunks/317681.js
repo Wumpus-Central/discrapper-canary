@@ -3,8 +3,8 @@ var l = n(155718),
     r = n(721768),
     i = n(861382),
     a = n(300541),
-    o = n(31717),
-    u = n(522602),
+    u = n(31717),
+    o = n(522602),
     s = n(408018),
     c = n(323350),
     f = n(339200),
@@ -24,7 +24,7 @@ function m(e) {
 function g(e, t, n, r) {
     let i = n.children.map((n) => {
         if (t.type === l.n4.ATTACHMENT) {
-            let e = u.A.getUpload(r, t.name, o.C.SlashCommand);
+            let e = o.A.getUpload(r, t.name, u.C.SlashCommand);
             if (null != e) return { type: "text", text: e.filename ?? "" };
         }
         if (f.l5.isText(n)) return { type: "text", text: n.text };
@@ -75,22 +75,22 @@ n.d(
         },
         cd: function (e, t, n, l, i) {
             if (null == e.options) return {};
-            let o = Object.fromEntries(
+            let u = Object.fromEntries(
                 e.options.map((e) => [
                     e.name,
                     a.J({ option: e, content: l[e.name] ?? null, guildId: t, channelId: n, allowEmptyValues: i }),
                 ]),
             );
-            return (r._y(n, o), o);
+            return (r._y(n, u), u);
         },
-        ke: function (e, t, n, l, o) {
-            let [u] = l,
+        ke: function (e, t, n, l, u) {
+            let [o] = l,
                 s = i.A.getActiveCommand(n),
-                c = s?.options?.find((e) => e.name === u.optionName);
+                c = s?.options?.find((e) => e.name === o.optionName);
             if (null == c) return;
-            let f = g(e, c, u, n),
-                p = a.J({ option: c, content: f, guildId: t, channelId: n, allowEmptyValues: o });
-            return (r.H2(n, { [u.optionName]: { lastValidationResult: p } }), p);
+            let f = g(e, c, o, n),
+                p = a.J({ option: c, content: f, guildId: t, channelId: n, allowEmptyValues: u });
+            return (r.H2(n, { [o.optionName]: { lastValidationResult: p } }), p);
         },
         n$: h,
         pY: function (e, t) {
@@ -101,20 +101,20 @@ n.d(
                 i = {},
                 a = new Set();
             for (let e of t.options) ((i[e.displayName] = e), r.has(e.name) || a.add(e.displayName));
-            let o = null;
+            let u = null;
             for (let t = 0; t < n.length; t++) {
                 let r = n[t];
                 if ("line" === r.type || "applicationCommand" === r.type)
-                    for (let u = 0; u < r.children.length; u++) {
+                    for (let o = 0; o < r.children.length; o++) {
                         let s,
-                            p = r.children[u],
-                            h = [t, u];
+                            p = r.children[o],
+                            h = [t, o];
                         if (f.AS.isType(p, "applicationCommandOption")) {
-                            null != o &&
-                                ((o.valueRange.focus = f.VW.before(e, h) ?? f.VW.start(e, [])),
-                                (o.text = (0, c.WO)(n, { mode: "raw", range: o.valueRange }).trim()),
-                                l.push(o),
-                                (o = null));
+                            null != u &&
+                                ((u.valueRange.focus = f.VW.before(e, h) ?? f.VW.start(e, [])),
+                                (u.text = (0, c.WO)(n, { mode: "raw", range: u.valueRange }).trim()),
+                                l.push(u),
+                                (u = null));
                             continue;
                         }
                         if (f.l5.isText(p))
@@ -126,29 +126,29 @@ n.d(
                                 let t = i[e];
                                 if (null == t) continue;
                                 let r = { path: h, offset: s.index },
-                                    u = { path: h, offset: r.offset + s[0].length },
-                                    f = { path: h, offset: u.offset },
+                                    o = { path: h, offset: r.offset + s[0].length },
+                                    f = { path: h, offset: o.offset },
                                     d = {
                                         name: t.name,
                                         displayName: t.displayName,
                                         type: t.type,
-                                        keyRange: { anchor: r, focus: u },
+                                        keyRange: { anchor: r, focus: o },
                                         valueRange: { anchor: f, focus: f },
                                         text: "",
                                     };
-                                (null != o &&
-                                    ((o.valueRange.focus = d.keyRange.anchor),
-                                    (o.text = (0, c.WO)(n, { mode: "raw", range: o.valueRange }).trim()),
-                                    l.push(o)),
-                                    (o = d));
+                                (null != u &&
+                                    ((u.valueRange.focus = d.keyRange.anchor),
+                                    (u.text = (0, c.WO)(n, { mode: "raw", range: u.valueRange }).trim()),
+                                    l.push(u)),
+                                    (u = d));
                             }
                     }
             }
             return (
-                null != o &&
-                    ((o.valueRange.focus = f.VW.end(e, [])),
-                    (o.text = (0, c.WO)(n, { mode: "raw", range: o.valueRange }).trim()),
-                    l.push(o)),
+                null != u &&
+                    ((u.valueRange.focus = f.VW.end(e, [])),
+                    (u.text = (0, c.WO)(n, { mode: "raw", range: u.valueRange }).trim()),
+                    l.push(u)),
                 l
             );
         },

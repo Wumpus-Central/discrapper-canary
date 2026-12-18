@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     UX: "upsell_BttH2K",
     gm: "emojis_BttH2K",
     j3: "emojiMask_BttH2K",

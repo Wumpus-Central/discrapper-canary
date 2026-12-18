@@ -3,8 +3,8 @@ var i = r(477900);
 r(582128);
 var n = r(855986),
     l = r(477782),
-    s = r(287809),
-    a = r(620632),
+    a = r(287809),
+    s = r(620632),
     u = r(349435),
     d = r(652215),
     c = r(486227),
@@ -24,9 +24,9 @@ function x(t) {
         E,
         T,
         { channel: m } = t,
-        p = (0, n.bG)([s.default], () => s.default.getCurrentUser()),
+        p = (0, n.bG)([a.default], () => a.default.getCurrentUser()),
         I =
-            ((e = (0, n.bG)([s.default], () => s.default.getCurrentUser())),
+            ((e = (0, n.bG)([a.default], () => a.default.getCurrentUser())),
             e?.isStaff() !== !0
                 ? null
                 : (0, i.jsxs)(i.Fragment, {
@@ -47,14 +47,14 @@ function x(t) {
         C = (function (t) {
             var e;
             let r,
-                a,
+                s,
                 d,
                 c =
                     ((e = t),
                     (r = (0, _.Lc)({ location: "context-menu-item" })),
-                    (a = (0, n.bG)([s.default], () => s.default.getCurrentUser())),
+                    (s = (0, n.bG)([a.default], () => a.default.getCurrentUser())),
                     (d = (0, j.j)(e.id, "context-menu-item")),
-                    a?.isStaff() === !0 && r && e.isDM()
+                    s?.isStaff() === !0 && r && e.isDM()
                         ? {
                               isTier1: d?.type === u._j.INAPPROPRIATE_CONVERSATION_TIER_1,
                               isTier2: d?.type === u._j.INAPPROPRIATE_CONVERSATION_TIER_2,
@@ -81,7 +81,7 @@ function x(t) {
             });
         })(m),
         D =
-            ((r = (0, n.bG)([s.default], () => s.default.getCurrentUser())),
+            ((r = (0, n.bG)([a.default], () => a.default.getCurrentUser())),
             (x = (0, b.l)(m.id)),
             r?.isStaff() === !0 && m.isDM() && null == x
                 ? (0, i.jsx)(l.Dr, {
@@ -91,7 +91,7 @@ function x(t) {
                   })
                 : null),
         N =
-            ((R = (0, n.bG)([s.default], () => s.default.getCurrentUser())),
+            ((R = (0, n.bG)([a.default], () => a.default.getCurrentUser())),
             (h = (0, n.bG)([u.Ay], () => u.Ay.getChannelSafetyWarnings(m.id))),
             R?.isStaff() !== !0 || null == h || 0 === h.length
                 ? null
@@ -110,7 +110,7 @@ function x(t) {
                       ],
                   })),
         S =
-            ((E = (0, n.bG)([s.default], () => s.default.getCurrentUser())),
+            ((E = (0, n.bG)([a.default], () => a.default.getCurrentUser())),
             (T = (0, c.E)(m.id)),
             E?.isStaff() === !0 && m.isDM() && null == T
                 ? (0, i.jsx)(l.Dr, {
@@ -120,7 +120,7 @@ function x(t) {
                           var t;
                           return (
                               (t = m.id),
-                              a.Bo.post({
+                              s.Bo.post({
                                   url: d.Rsh.ADD_SAFETY_WARNING(t),
                                   body: { safety_warning_type: u._j.LIKELY_ATO },
                                   rejectWithError: !1,

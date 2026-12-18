@@ -13,9 +13,9 @@ async function p(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
         m = (0, r.LO)(n?.targetChannelId),
         p = (0, r.LO)(n?.targetMessageId),
-        g = (0, r.LO)(n?.guildScheduledEventId),
-        h = (0, r.WU)({ baseCode: e, targetChannelId: m, targetMessageId: p, guildScheduledEventId: g }),
-        { invite: A } = await l.Ay.resolveInvite(h, t);
+        h = (0, r.LO)(n?.guildScheduledEventId),
+        g = (0, r.WU)({ baseCode: e, targetChannelId: m, targetMessageId: p, guildScheduledEventId: h }),
+        { invite: A } = await l.Ay.resolveInvite(g, t);
     if (null == A) throw new d.A({ errorCode: f.Lw6.INVALID_INVITE }, `Invalid invite id: ${e}`);
     return (
         n?.installationId != null &&
@@ -27,18 +27,18 @@ async function p(e, t) {
             ? i.h.dispatch({
                   type: "INVITE_MODAL_OPEN",
                   invite: A,
-                  code: h,
+                  code: g,
                   context: f.BRT.APP,
                   received_installation_id: null != n.installationId ? String(n.installationId) : void 0,
               })
             : (n?.installationId != null &&
                   l.Ay.setReceivedInstallationIdForInviteCode(A.code, String(n.installationId)),
-              (0, a.bG)(f.BVt.INVITE(h))),
+              (0, a.bG)(f.BVt.INVITE(g))),
         u.isPlatformEmbedded && c.Ay.focus(),
         { invite: A, code: e }
     );
 }
-let g = {
+let h = {
     [f.e$_.OPEN_INVITE]: {
         scope: m.hj,
         async handler(e) {
@@ -48,4 +48,4 @@ let g = {
         },
     },
 };
-n.d(t, {}, { $: p, A: g });
+n.d(t, {}, { $: p, A: h });

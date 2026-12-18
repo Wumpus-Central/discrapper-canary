@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(855986),
     r = n(775602),
     o = n(750506),
@@ -18,15 +18,15 @@ n.d(
             let { emoji: t, channelId: n, messageId: h, isEnabled: E, children: p } = e,
                 I = (0, s.bG)([r.Ay], () => r.Ay.useReducedMotion, []),
                 A = d.Sf.useSetting(),
-                y = i.useRef(null),
-                [x, S] = i.useState(null),
-                [C, _] = i.useState(null),
-                [j, N] = i.useState(!1),
+                y = l.useRef(null),
+                [x, S] = l.useState(null),
+                [j, C] = l.useState(null),
+                [_, N] = l.useState(!1),
                 v = E && A && !I,
-                [b, R] = i.useState(v);
-            b !== v && (R(v), v || (_(null), N(!1)));
+                [b, R] = l.useState(v);
+            b !== v && (R(v), v || (C(null), N(!1)));
             let { id: O, name: T, animated: k } = (0, u.jq)(t);
-            (i.useEffect(() => {
+            (l.useEffect(() => {
                 if (!v) return;
                 let e = !0;
                 return (
@@ -43,12 +43,12 @@ n.d(
                     }
                 );
             }, [v, O, T]),
-                i.useEffect(() => {
+                l.useEffect(() => {
                     if (!v || null == x) return;
                     let e = setTimeout(() => {
                         let e = y.current?.firstElementChild?.getBoundingClientRect();
                         null == e ||
-                            _({
+                            C({
                                 effect: {
                                     ...(0, c.e)({ id: O, name: T, animated: k }, x, n, {
                                         emojiSize: a.x.LARGE,
@@ -62,29 +62,29 @@ n.d(
                     }, 200);
                     return () => clearTimeout(e);
                 }, [v, x, O, T, k, n, h]),
-                i.useEffect(() => {
-                    if (null == C || j) return;
-                    let e = setTimeout(() => _(null), 1500);
+                l.useEffect(() => {
+                    if (null == j || _) return;
+                    let e = setTimeout(() => C(null), 1500);
                     return () => clearTimeout(e);
-                }, [C, j]));
-            let L = i.useCallback(() => N(!0), []),
-                P = i.useCallback(() => {
-                    (_(null), N(!1));
+                }, [j, _]));
+            let L = l.useCallback(() => N(!0), []),
+                P = l.useCallback(() => {
+                    (C(null), N(!1));
                 }, []),
-                w = v && null != C;
-            return (0, l.jsxs)(l.Fragment, {
+                w = v && null != j;
+            return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, l.jsx)("span", { ref: y, className: w && j ? f.H : void 0, children: p }),
+                    (0, i.jsx)("span", { ref: y, className: w && _ ? f.H : void 0, children: p }),
                     w
-                        ? (0, l.jsx)(o.Ay, {
-                              children: (0, l.jsx)("div", {
+                        ? (0, i.jsx)(o.Ay, {
+                              children: (0, i.jsx)("div", {
                                   className: f.N,
-                                  style: { left: C.left, top: C.top, width: 40, height: 40 },
+                                  style: { left: j.left, top: j.top, width: 40, height: 40 },
                                   "aria-hidden": !0,
-                                  children: (0, l.jsx)(
+                                  children: (0, i.jsx)(
                                       a.A,
-                                      { className: "", effect: C.effect, emojiSize: g, onStart: L, onComplete: P },
-                                      C.effect.animationId,
+                                      { className: "", effect: j.effect, emojiSize: g, onStart: L, onComplete: P },
+                                      j.effect.animationId,
                                   ),
                               }),
                           })

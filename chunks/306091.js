@@ -1,4 +1,4 @@
-e.exports = {
+s.exports = {
     rS: "baseShapeRound_lMvXrQ",
     Q2: "baseShapeRoundLeft_lMvXrQ",
     Hg: "baseShapeRoundRight_lMvXrQ",

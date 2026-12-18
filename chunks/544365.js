@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     Zj: "upsellContainer_jFJVCQ",
     ww: "updatedStyling_jFJVCQ",
     tO: "upsellContainerFloating_jFJVCQ",

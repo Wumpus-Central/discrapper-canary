@@ -7,13 +7,13 @@ var i = n(477900),
     c = n(31728),
     d = n(164617),
     u = n(457864),
-    h = n(334463),
-    p = n(175203),
-    m = n(652215),
-    A = n(806931),
-    f = n(366700),
-    g = n(969426);
-let x = "CameraPreviewPosition";
+    p = n(334463),
+    h = n(175203),
+    A = n(652215),
+    m = n(806931),
+    g = n(366700),
+    x = n(969426);
+let C = "CameraPreviewPosition";
 n.d(
     t,
     {},
@@ -23,78 +23,78 @@ n.d(
                     width: t,
                     onContextMenuParticipant: n,
                     height: a,
-                    channel: C,
-                    participants: y,
-                    onSelectParticipant: I,
+                    channel: f,
+                    participants: I,
+                    onSelectParticipant: N,
                 } = e,
-                [j, v] = (function () {
-                    let [e, t] = l.useState(() => o.w.get(x, m.CUs.BOTTOM_RIGHT));
+                [E, y] = (function () {
+                    let [e, t] = l.useState(() => o.w.get(C, A.CUs.BOTTOM_RIGHT));
                     return [
                         e,
                         l.useCallback((e) => {
-                            (o.w.set(x, e), t(e));
+                            (o.w.set(C, e), t(e));
                         }, []),
                     ];
                 })(),
-                N = l.useRef(null),
-                E = null == C.getGuildId() ? 70 : 50,
-                b = (0, r.bG)([h.A], () => h.A.pipWidth(A.R8.CAMERA_PREVIEW)),
-                S = y.length,
-                T = b * S + 8 * (S - 1),
-                _ = l.useMemo(
+                j = l.useRef(null),
+                T = null == f.getGuildId() ? 70 : 50,
+                _ = (0, r.bG)([p.A], () => p.A.pipWidth(m.R8.CAMERA_PREVIEW)),
+                v = I.length,
+                S = _ * v + 8 * (v - 1),
+                P = l.useMemo(
                     () => ({
-                        minWidth: A.mn[A.R8.CAMERA_PREVIEW] * S + 8 * (S - 1),
-                        maxWidth: A.cF[A.R8.CAMERA_PREVIEW] * S + 8 * (S - 1),
+                        minWidth: m.mn[m.R8.CAMERA_PREVIEW] * v + 8 * (v - 1),
+                        maxWidth: m.cF[m.R8.CAMERA_PREVIEW] * v + 8 * (v - 1),
                     }),
-                    [S],
-                );
-            l.useLayoutEffect(() => {
-                N.current?.ensureIsInPosition();
-            }, [y.length]);
-            let R = l.useCallback(
-                    (e) => {
-                        let t = 0 === S ? e : (e - 8 * (S - 1)) / S;
-                        c.EB(t, A.R8.CAMERA_PREVIEW);
-                    },
-                    [S],
-                ),
-                O = l.useCallback(
-                    (e, t) => {
-                        v(t);
-                    },
                     [v],
                 );
+            l.useLayoutEffect(() => {
+                j.current?.ensureIsInPosition();
+            }, [I.length]);
+            let O = l.useCallback(
+                    (e) => {
+                        let t = 0 === v ? e : (e - 8 * (v - 1)) / v;
+                        c.EB(t, m.R8.CAMERA_PREVIEW);
+                    },
+                    [v],
+                ),
+                R = l.useCallback(
+                    (e, t) => {
+                        y(t);
+                    },
+                    [y],
+                );
             return (0, i.jsx)("div", {
-                className: f.kL,
+                className: g.kL,
                 children: (0, i.jsx)(u.S8, {
-                    position: j,
+                    position: E,
                     id: 0,
-                    width: T,
-                    ref: N,
-                    onMove: O,
-                    onResize: R,
+                    width: S,
+                    ref: j,
+                    onMove: R,
+                    onResize: O,
                     maxX: t,
                     maxY: a,
-                    edgeOffsetTop: E,
+                    edgeOffsetTop: T,
                     edgeOffsetBottom: 70,
                     edgeOffsetLeft: 16,
                     edgeOffsetRight: 16,
-                    resizeConfig: _,
+                    resizeConfig: P,
                     children: (0, i.jsx)("div", {
-                        className: f.iA,
-                        children: y.map((e) =>
+                        className: g.iA,
+                        children: I.map((e) =>
                             (0, i.jsx)(
-                                p.Ay,
+                                h.Ay,
                                 {
                                     participant: e,
-                                    channel: C,
+                                    channel: f,
                                     onContextMenu: n,
-                                    className: s()(f.Vs, g.a8),
-                                    fit: p.Yl.COVER,
+                                    className: s()(g.Vs, x.a8),
+                                    fit: h.Yl.COVER,
                                     inCall: !0,
                                     popoutType: d.N.NO_POPOUT,
                                     width: 160,
-                                    onClick: I,
+                                    onClick: N,
                                 },
                                 e.id,
                             ),

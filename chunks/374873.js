@@ -13,26 +13,26 @@ var i = t(477900),
     g = t(939249),
     C = t(778712),
     x = t(463930),
-    f = t(834730),
-    p = t(143129),
+    p = t(834730),
+    f = t(143129),
     E = t(475825),
     I = t(442433),
     N = t(730134),
-    v = t(964486),
-    j = t(80682),
+    j = t(964486),
+    v = t(80682),
     _ = t(58736),
     S = t(967144),
     T = t(342296),
-    b = t(696451),
-    O = t(576705),
+    O = t(696451),
+    b = t(576705),
     y = t(290863),
     R = t(849736),
     D = t(113783),
     M = t(925931),
     P = t(105530),
     L = t(699970),
-    G = t(345687),
-    U = t(818348),
+    U = t(345687),
+    G = t(818348),
     k = t(452501),
     V = t(146587),
     B = t(888299);
@@ -55,7 +55,7 @@ let w = l.memo(function (e) {
 function H(e) {
     let { channel: n, userId: t, awaitingUserAck: s } = e,
         [a, r] = l.useState(!0);
-    (0, v.Ay)(() => {
+    (0, j.Ay)(() => {
         let e = setTimeout(() => r(!1), 1e3);
         return () => clearTimeout(e);
     });
@@ -96,11 +96,11 @@ let K = l.memo(function (e) {
                 isMobile: y.A.isMobileOnline(s.user.id),
                 status: y.A.getStatus(s.user.id, r),
             })),
-            A = (0, c.bG)([b.Ay], () => b.Ay.getMember(r, s.user.id)),
+            A = (0, c.bG)([O.Ay], () => O.Ay.getMember(r, s.user.id)),
             h = (0, S.gn)(n.guild_id, A?.userId, A?.colorStrings ?? null),
             m = l.useMemo(() => ({ [r]: [s.user.id] }), [r, s.user.id]);
-        (0, j.Eq)(m, "RequestToSpeakSidebar");
-        let p = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
+        (0, v.Eq)(m, "RequestToSpeakSidebar");
+        let f = s.rtsState === P.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
         function E(e) {
             null != r &&
                 (0, I.L3)(e, async () => {
@@ -168,7 +168,7 @@ let K = l.memo(function (e) {
                                             colorStrings: h,
                                             className: B.F8,
                                         }),
-                                        (0, i.jsx)(f.E, {
+                                        (0, i.jsx)(p.E, {
                                             variant: "body-xs/normal",
                                             color: "text-default",
                                             children: (0, M.g)(s),
@@ -178,27 +178,27 @@ let K = l.memo(function (e) {
                             ],
                         }),
                 }),
-                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: p }),
+                (0, i.jsx)(H, { channel: n, userId: s.user.id, awaitingUserAck: f }),
             ],
         });
     }),
-    F = l.memo(function (e) {
+    Y = l.memo(function (e) {
         let { channel: n, useVerboseLabel: t = !1 } = e,
             [l, s] = (0, L.X)(n.id);
-        return (0, i.jsx)(p.d, { label: V.intl.string(t ? k.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
+        return (0, i.jsx)(f.d, { label: V.intl.string(t ? k.default.HUcd3y : V.t.GYCh0W), checked: l, onChange: s });
     }),
-    Y = l.memo(function () {
+    F = l.memo(function () {
         return (0, i.jsxs)("div", {
             className: B.y7,
             children: [
-                (0, i.jsx)(G.A, {}),
-                (0, i.jsx)(f.E, {
+                (0, i.jsx)(U.A, {}),
+                (0, i.jsx)(p.E, {
                     className: B.vo,
                     variant: "body-lg/semibold",
                     color: "text-strong",
                     children: V.intl.string(V.t["7R24mX"]),
                 }),
-                (0, i.jsx)(f.E, {
+                (0, i.jsx)(p.E, {
                     className: B.XG,
                     variant: "body-sm/normal",
                     color: "text-default",
@@ -215,7 +215,7 @@ t.d(
             let { channel: n, toggleRequestToSpeakSidebar: t, chatOpen: l } = e,
                 s = (0, D.J2)(n.id),
                 r = [
-                    +!!(0, c.bG)([O.A], () => O.A.can(U.xB.MANAGE_CHANNELS, n) || O.A.can(U.xB.MANAGE_ROLES, n)),
+                    +!!(0, c.bG)([b.A], () => b.A.can(G.xB.MANAGE_CHANNELS, n) || b.A.can(G.xB.MANAGE_ROLES, n)),
                     Math.max(1, s.length),
                 ];
             return (0, i.jsxs)("div", {
@@ -244,11 +244,11 @@ t.d(
                                 case 0:
                                     return (0, i.jsx)(
                                         "div",
-                                        { className: B.L$, children: (0, i.jsx)(F, { channel: n }) },
+                                        { className: B.L$, children: (0, i.jsx)(Y, { channel: n }) },
                                         "rts-toggle",
                                     );
                                 case 1: {
-                                    if (0 === s.length) return (0, i.jsx)(Y, {}, "participants-empty");
+                                    if (0 === s.length) return (0, i.jsx)(F, {}, "participants-empty");
                                     let e = s[l];
                                     return (0, i.jsx)(K, { channel: n, participant: e }, e.id);
                                 }
@@ -259,7 +259,7 @@ t.d(
                             let { section: n } = e;
                             return 1 === n
                                 ? (0, i.jsx)(
-                                      f.E,
+                                      p.E,
                                       {
                                           className: B.Vu,
                                           variant: "body-xs/semibold",
@@ -277,7 +277,7 @@ t.d(
                 ],
             });
         },
-        d1: F,
+        d1: Y,
         s6: H,
     },
 );

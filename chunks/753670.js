@@ -1,5 +1,5 @@
-var l = n(582128),
-    i = n(832628),
+var i = n(582128),
+    l = n(832628),
     s = n(378058),
     r = n(998304),
     o = n(515718),
@@ -14,39 +14,39 @@ n.d(
     {},
     {
         A: function (e) {
-            let t = e?.format_type === i.TG.LOTTIE,
+            let t = e?.format_type === l.TG.LOTTIE,
                 n = null != e ? (t ? (0, s.zg)(e) : (0, s.zg)(e, { isPreview: !0, size: 32 })) : null,
-                d = l.useCallback(async () => {
+                d = i.useCallback(async () => {
                     if (null == n) return [];
                     if (t) {
                         var e;
                         let t,
-                            l = await fetch(n);
+                            i = await fetch(n);
                         return (
-                            (e = await l.json()),
+                            (e = await i.json()),
                             (t = new Map()),
                             !(function e(n) {
                                 if (Array.isArray(n)) return void n.forEach(e);
                                 if (null != n && "object" == typeof n) {
                                     if ("string" == typeof n.ty && c.has(n.ty)) {
                                         let e = u(n.c),
-                                            l = u(n.o);
+                                            i = u(n.o);
                                         if (
-                                            !((Array.isArray(e) && 0 === e[3]) || 0 === l) &&
+                                            !((Array.isArray(e) && 0 === e[3]) || 0 === i) &&
                                             Array.isArray(e) &&
                                             e.length >= 3 &&
                                             e.every((e) => "number" == typeof e) &&
                                             !(function (e) {
-                                                let [t, n, l] = e;
-                                                return t > 250 / 255 && n > 250 / 255 && l > 250 / 255;
+                                                let [t, n, i] = e;
+                                                return t > 250 / 255 && n > 250 / 255 && i > 250 / 255;
                                             })(e)
                                         ) {
                                             let n = (function (e) {
-                                                let [t, n, l] = e;
-                                                function i(e) {
+                                                let [t, n, i] = e;
+                                                function l(e) {
                                                     return Math.round(255 * Math.min(Math.max(e, 0), 1));
                                                 }
-                                                return (0, r.Ob)(i(t), i(n), i(l));
+                                                return (0, r.Ob)(l(t), l(n), l(i));
                                             })(e);
                                             t.set(n, (t.get(n) ?? 0) + 1);
                                         }
@@ -63,8 +63,8 @@ n.d(
                         );
                     }
                     return ((await (0, o.S4)(n)) ?? []).map((e) => {
-                        let [t, n, l] = e;
-                        return (0, r.Ob)(t, n, l);
+                        let [t, n, i] = e;
+                        return (0, r.Ob)(t, n, i);
                     });
                 }, [n, t]);
             return (0, a.A)(n, d);

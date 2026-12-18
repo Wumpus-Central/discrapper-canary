@@ -12,14 +12,14 @@ n.d(
             let {
                     size: t = "md",
                     width: n,
-                    height: r,
-                    color: a = s.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: u = "",
+                    height: u,
+                    color: r = s.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: a = "",
                     ...c
                 } = e,
                 d = (0, l.J)(t),
                 E = d?.width ?? n,
-                _ = d?.height ?? r;
+                _ = d?.height ?? u;
             return (0, i.jsxs)("svg", {
                 ...(0, o.A)(c),
                 xmlns: "http://www.w3.org/2000/svg",
@@ -29,16 +29,16 @@ n.d(
                 viewBox: "0 0 24 24",
                 children: [
                     (0, i.jsx)("path", {
-                        fill: "string" == typeof a ? a : a.css,
+                        fill: "string" == typeof r ? r : r.css,
                         d: "M12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
-                        className: u,
+                        className: a,
                     }),
                     (0, i.jsx)("path", {
-                        fill: "string" == typeof a ? a : a.css,
+                        fill: "string" == typeof r ? r : r.css,
                         fillRule: "evenodd",
                         d: "M23 12a11 11 0 1 1-22 0 11 11 0 0 1 22 0ZM7.74 9.3A2 2 0 0 1 9.3 7.75l7.22-1.45a1 1 0 0 1 1.18 1.18l-1.45 7.22a2 2 0 0 1-1.57 1.57l-7.22 1.45a1 1 0 0 1-1.18-1.18L7.74 9.3Z",
                         clipRule: "evenodd",
-                        className: u,
+                        className: a,
                     }),
                 ],
             });

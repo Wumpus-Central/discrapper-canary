@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     SW: "popout_i44TZ4",
     B2: "popoutEmpty_i44TZ4",
     Qs: "content_i44TZ4",

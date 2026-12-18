@@ -20,80 +20,80 @@ var l = n(477900),
 function I(e) {
     var t, I;
     let S,
-        y,
         b,
+        y,
         _,
-        v,
+        T,
         j,
         N,
-        T,
+        v,
         { channel: M, children: R } = e,
         D = (0, s.bG)([A.A], () => A.A.isBlocked(M.getRecipientId()));
     ((I = t = M.id),
         (S = (0, s.bG)([m.A], () => m.A.getLastMessage(I))),
-        (y = S?.changelogId),
-        (b = (0, s.bG)([c.default], () => c.default.locale)),
-        (_ = (0, s.bG)([h.A], () => h.A.getChangelog(y ?? "", b), [y, b])),
-        (v = (0, g.A)(t)),
-        (j = i.useRef(v ? Date.now() : null)),
+        (b = S?.changelogId),
+        (y = (0, s.bG)([c.default], () => c.default.locale)),
+        (_ = (0, s.bG)([h.A], () => h.A.getChangelog(b ?? "", y), [b, y])),
+        (T = (0, g.A)(t)),
+        (j = i.useRef(T ? Date.now() : null)),
         (N = (0, s.bG)([d.Ay], () => d.Ay.getUnreadCount(t), [t])),
-        (T = i.useRef(N)),
+        (v = i.useRef(N)),
         i.useEffect(() => {
-            T.current = N;
+            v.current = N;
         }),
         i.useEffect(() => {
             j.current = Date.now();
-        }, [v]),
+        }, [T]),
         i.useEffect(() => {
-            v && null != y && o.A.fetchChangelog(y, b, !0);
-        }, [y, b, v]),
+            T && null != b && o.A.fetchChangelog(b, y, !0);
+        }, [b, y, T]),
         i.useEffect(() => {
-            v &&
+            T &&
                 null != _ &&
                 u.default.track(p.HAw.CHANGE_LOG_OPENED, {
                     change_log_id: `${_.date}:${_.revision}`,
-                    unread_count: T.current,
+                    unread_count: v.current,
                 });
-        }, [v, _]),
+        }, [T, _]),
         i.useEffect(() => {
             let e = j.current;
             return () => {
-                v &&
+                T &&
                     null != _ &&
                     null != e &&
                     (u.default.track(p.HAw.CHANGE_LOG_CLOSED, {
                         seconds_open: Math.round((Date.now() - e) / 1e3),
                         change_log_id: `${_.date}:${_.revision}`,
-                        unread_count: T.current,
+                        unread_count: v.current,
                     }),
                     (j.current = 0));
             };
-        }, [v, _]));
-    let k = (0, g.A)(M.id),
-        L = M.isSystemDM(),
-        P = D && !L && !M.isMultiUserDM(),
-        O = {};
-    if (L) {
-        let e = k ? x.intl.string(x.t["+KSnWX"]) : x.intl.string(x.t.hvVgAZ);
-        ((O.message = x.intl.string(x.t.Bt2N7D)),
-            (O.subtitle = x.intl.string(x.t["n/Vzkw"])),
-            (O.buttonText = e),
-            (O.buttonIcon = k ? a.WindowLaunchIcon : void 0),
-            (O.onButtonClick = function () {
-                if (k) {
+        }, [T, _]));
+    let L = (0, g.A)(M.id),
+        k = M.isSystemDM(),
+        O = D && !k && !M.isMultiUserDM(),
+        P = {};
+    if (k) {
+        let e = L ? x.intl.string(x.t["+KSnWX"]) : x.intl.string(x.t.hvVgAZ);
+        ((P.message = x.intl.string(x.t.Bt2N7D)),
+            (P.subtitle = x.intl.string(x.t["n/Vzkw"])),
+            (P.buttonText = e),
+            (P.buttonIcon = L ? a.WindowLaunchIcon : void 0),
+            (P.onButtonClick = function () {
+                if (L) {
                     (open(E.Do),
                         u.default.track(p.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "chat_blocker", target: E.Do }));
                     return;
                 }
                 open(f.A.getArticleURL(p.MVz.SYSTEM_DMS));
             }),
-            (O.imageSrc = n(388668)));
+            (P.imageSrc = n(388668)));
     } else
-        P &&
-            ((O.message = x.intl.string(x.t["9T6N5/"])),
-            (O.buttonText = x.intl.string(x.t.XyHpKH)),
-            (O.onButtonClick = function () {
+        O &&
+            ((P.message = x.intl.string(x.t["9T6N5/"])),
+            (P.buttonText = x.intl.string(x.t.XyHpKH)),
+            (P.onButtonClick = function () {
                 r.A.unblockUser(M.getRecipientId());
             }));
-    return (0, l.jsx)(C.A, { ...O, children: R });
+    return (0, l.jsx)(C.A, { ...P, children: R });
 }

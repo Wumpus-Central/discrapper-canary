@@ -1,46 +1,46 @@
-e.d(n, { A: () => d });
-var l = e(477900);
-e(582128);
-var a = e(683071),
-    u = e(5377),
-    i = e(817784),
-    r = e(146587),
-    s = e(60498);
-function d(t) {
+l.d(n, { A: () => c });
+var e = l(477900);
+l(582128);
+var r = l(683071),
+    a = l(5377),
+    u = l(817784),
+    i = l(146587),
+    s = l(60498);
+function c(t) {
     let { projectId: n } = t,
-        e = (0, s.Ay)(n),
-        { lastSync: d, manualPublish: f } = (0, s.cg)(n);
-    if (null == e) return null;
-    let c = e.updatesPaused,
-        o = (function (t, n) {
-            let { sourceName: e } = t;
-            return null == e
-                ? r.intl.string(n ? i.default["5wuDGB"] : i.default.rxvuqx)
-                : r.intl.formatToPlainString(n ? i.default.HHthpS : i.default.qpGg7d, { name: e });
-        })(e, c || f),
+        l = (0, s.Ay)(n),
+        { lastSync: c, manualPublish: o } = (0, s.cg)(n);
+    if (null == l) return null;
+    let f = l.updatesPaused,
+        d = (function (t, n) {
+            let { sourceName: l } = t;
+            return null == l
+                ? i.intl.string(n ? u.default["5wuDGB"] : u.default.rxvuqx)
+                : i.intl.formatToPlainString(n ? u.default.HHthpS : u.default.qpGg7d, { name: l });
+        })(l, f || o),
         g =
-            f && !c
+            o && !f
                 ? null
                 : (function (t, n) {
-                      if (n) return r.intl.string(i.default["uV/luq"]);
-                      if (null == t || null == t.atMs) return r.intl.string(i.default.gHndTq);
-                      let e = (0, u.i$)(new Date(t.atMs), "LLL");
+                      if (n) return i.intl.string(u.default["uV/luq"]);
+                      if (null == t || null == t.atMs) return i.intl.string(u.default.gHndTq);
+                      let l = (0, a.i$)(new Date(t.atMs), "LLL");
                       switch (t.status) {
                           case "updated":
-                              return r.intl.formatToPlainString(i.default["6rQ8So"], { time: e });
+                              return i.intl.formatToPlainString(u.default["6rQ8So"], { time: l });
                           case "failed":
-                              return r.intl.formatToPlainString(i.default.HZnsMq, { time: e });
+                              return i.intl.formatToPlainString(u.default.HZnsMq, { time: l });
                           case "held":
-                              return r.intl.string(i.default.AwPHix);
+                              return i.intl.string(u.default.AwPHix);
                           case "current":
                           case "paused":
-                              return r.intl.formatToPlainString(i.default.yc0AaP, { time: e });
+                              return i.intl.formatToPlainString(u.default.yc0AaP, { time: l });
                       }
-                  })(d, c);
-    return (0, l.jsx)(a.w, {
-        type: c || f || d?.status !== "failed" ? "info" : "critical",
+                  })(c, f);
+    return (0, e.jsx)(r.w, {
+        type: f || o || c?.status !== "failed" ? "info" : "critical",
         role: "none",
-        title: r.intl.string(i.default["+QBNDE"]),
-        message: null == g ? o : `${o} ${g}`,
+        title: i.intl.string(u.default["+QBNDE"]),
+        message: null == g ? d : `${d} ${g}`,
     });
 }

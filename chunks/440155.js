@@ -1,1 +1,1 @@
-o.exports = { or: "cursorPointer_eFbnrl" };
+e.exports = { or: "cursorPointer_eFbnrl" };

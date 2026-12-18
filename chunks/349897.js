@@ -11,8 +11,8 @@ var i = n(477900),
     m = n(713608),
     f = n(918715),
     p = n(717421),
-    g = n(762555),
-    h = n(608333),
+    h = n(762555),
+    g = n(608333),
     A = n(696016),
     C = n(977715),
     E = n(146587),
@@ -26,15 +26,15 @@ function v(e) {
         index: m,
         activated: f,
         expansionSpring: p,
-        icon: g,
-        title: h,
+        icon: h,
+        title: g,
         body: A,
     } = e;
     return (0, i.jsx)(c.N, {
         theme: o.NJ.ONYX,
         children: (e) =>
             (0, i.jsx)(d.u, {
-                title: h ?? void 0,
+                title: g ?? void 0,
                 body: A,
                 position: "top",
                 children: (0, i.jsx)(s.animated.div, {
@@ -47,7 +47,7 @@ function v(e) {
                         width: r ? p.to((e) => `${_ + 2 * e}px`) : _,
                         height: r ? p.to((e) => `${_ + 2 * e}px`) : _,
                     },
-                    children: (0, i.jsx)(g, {
+                    children: (0, i.jsx)(h, {
                         size: "custom",
                         width: "100%",
                         height: "100%",
@@ -58,12 +58,12 @@ function v(e) {
     });
 }
 let _ = 12,
-    b = { tension: 500, friction: 30, clamp: !0 };
-function T(e) {
+    T = { tension: 500, friction: 30, clamp: !0 };
+function b(e) {
     switch (e) {
-        case g.B.LAUGHTER:
+        case h.B.LAUGHTER:
             return A.Gy.LAUGHTER;
-        case g.B.SHOUTING:
+        case h.B.SHOUTING:
             return A.Gy.SHOUTING;
         default:
             return null;
@@ -71,27 +71,27 @@ function T(e) {
 }
 function y(e, t) {
     if (null != t.emotion) {
-        let n = T(t.emotion.type);
-        return null == n ? 0 : ((0, h.$b)(e, n) ?? 0);
+        let n = b(t.emotion.type);
+        return null == n ? 0 : ((0, g.$b)(e, n) ?? 0);
     }
     return null != t.game
         ? null == t.game.event_name
             ? 0
-            : ((0, h.$b)(e, A.Gy.GAME_EVENT, t.game.event_name) ?? 0)
+            : ((0, g.$b)(e, A.Gy.GAME_EVENT, t.game.event_name) ?? 0)
         : 0;
 }
 function I(e, t) {
     if (null != t.emotion) {
-        let n = T(t.emotion.type);
-        return null == n ? null : (0, h.u6)(e, n);
+        let n = b(t.emotion.type);
+        return null == n ? null : (0, g.u6)(e, n);
     }
     if (null != t.game) {
-        if (null != t.game.event_name) return (0, h.u6)(e, A.Gy.GAME_EVENT, t.game.event_name);
+        if (null != t.game.event_name) return (0, g.u6)(e, A.Gy.GAME_EVENT, t.game.event_name);
         switch (t.game.type) {
-            case g.Q_.MULTIKILL:
-            case g.Q_.KILL:
+            case h.Q_.MULTIKILL:
+            case h.Q_.KILL:
                 return m.ModerationIcon;
-            case g.Q_.DEATH:
+            case h.Q_.DEATH:
                 return f.SkullIcon;
         }
     }
@@ -106,7 +106,7 @@ n.d(
                 s = l.useRef(null),
                 [{ expansion: o }, u] = (0, p.z)(() => ({
                     expansion: 0,
-                    config: b,
+                    config: T,
                     onRest: () => {
                         null == s.current && a(null);
                     },
@@ -159,11 +159,11 @@ n.d(
                                   gapPx: 4,
                                   title: (function (e, t) {
                                       if (null != t.emotion) {
-                                          let n = T(t.emotion.type);
-                                          return null == n ? null : (0, h.PZ)(e, n);
+                                          let n = b(t.emotion.type);
+                                          return null == n ? null : (0, g.PZ)(e, n);
                                       }
                                       return null != t.game && null != t.game.event_name
-                                          ? (0, h.PZ)(e, A.Gy.GAME_EVENT, t.game.event_name)
+                                          ? (0, g.PZ)(e, A.Gy.GAME_EVENT, t.game.event_name)
                                           : null;
                                   })(t, a),
                                   body: m,

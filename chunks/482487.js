@@ -1,41 +1,41 @@
-var n = l(582128),
-    u = l(855986),
-    r = l(554146),
-    i = l(543862),
-    A = l(263775),
-    o = l(645619),
-    s = l(786173),
-    E = l(568065),
-    _ = l(49999);
-let a = r.M.GUILD_POWERUP_NEW_PERK_AVAILABLE_BADGE;
-function d(e) {
-    let t = (0, u.bG)([o.A], () => o.A.getStateForGuild(e)),
-        l = (0, s.A)(e, t ?? void 0);
-    return l >= E.QS.GUILD_THEME ? l : 0;
+var n = i(582128),
+    l = i(855986),
+    u = i(554146),
+    a = i(543862),
+    c = i(263775),
+    d = i(645619),
+    o = i(786173),
+    r = i(568065),
+    s = i(49999);
+let A = u.M.GUILD_POWERUP_NEW_PERK_AVAILABLE_BADGE;
+function _(t) {
+    let e = (0, l.bG)([d.A], () => d.A.getStateForGuild(t)),
+        i = (0, o.A)(t, e ?? void 0);
+    return i >= r.QS.GUILD_THEME ? i : 0;
 }
-l.d(
-    t,
+i.d(
+    e,
     {},
     {
-        A: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
-                l = d(e),
-                [u, r] = (0, A.RF)(l > 0 && !t ? a : null, l),
-                i = u === a,
-                o = n.useCallback(
+        A: function (t) {
+            let e = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+                i = _(t),
+                [l, u] = (0, c.RF)(i > 0 && !e ? A : null, i),
+                a = l === A,
+                d = n.useCallback(
                     function () {
-                        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.i.TAKE_ACTION;
-                        i && r(e);
+                        let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : s.i.TAKE_ACTION;
+                        a && u(t);
                     },
-                    [i, r],
+                    [a, u],
                 );
-            return { showNewBadgeOnRow: i, dismissNewBadgeIfShown: o };
+            return { showNewBadgeOnRow: a, dismissNewBadgeIfShown: d };
         },
-        m: function (e) {
-            let t = d(e);
+        m: function (t) {
+            let e = _(t);
             n.useEffect(() => {
-                t > 0 && (0, i.$l)(a, t, { dismissAction: _.i.AUTO_DISMISS, guildId: e });
-            }, [t, e]);
+                e > 0 && (0, a.$l)(A, e, { dismissAction: s.i.AUTO_DISMISS, guildId: t });
+            }, [e, t]);
         },
     },
 );

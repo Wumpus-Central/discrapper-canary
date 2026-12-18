@@ -1,66 +1,66 @@
-n.d(t, { Y: () => x, A: () => L });
-var i = n(477900),
-    r = n(582128),
-    l = n(503698),
-    s = n.n(l),
-    a = n(284009),
-    o = n.n(a),
-    u = n(621466),
-    d = n(855986),
-    c = n(939249),
-    h = n(186111),
-    f = n(531685),
-    g = n(43105),
-    A = n(129230),
-    p = n(652215),
-    I = n(146587);
-function m(e) {
+i.d(e, { Y: () => D, A: () => _ });
+var n = i(477900),
+    s = i(582128),
+    o = i(503698),
+    r = i.n(o),
+    l = i(284009),
+    a = i.n(l),
+    c = i(621466),
+    u = i(855986),
+    p = i(939249),
+    d = i(186111),
+    f = i(531685),
+    h = i(43105),
+    g = i(129230),
+    A = i(652215),
+    I = i(146587);
+function C(t) {
     let {
-            tutorialId: t,
-            targetElementRef: n,
-            position: l,
-            graphicSrc: s,
-            title: a,
-            body: o,
-            onClose: u,
-            onComplete: d,
-        } = e,
-        c = r.useRef(!1);
-    r.useEffect(
+            tutorialId: e,
+            targetElementRef: i,
+            position: o,
+            graphicSrc: r,
+            title: l,
+            body: a,
+            onClose: c,
+            onComplete: u,
+        } = t,
+        p = s.useRef(!1);
+    s.useEffect(
         () => (
-            A.default.track(p.HAw.SHOW_TUTORIAL, { tutorial: t }),
+            g.default.track(A.HAw.SHOW_TUTORIAL, { tutorial: e }),
             () => {
-                A.default.track(p.HAw.CLOSE_TUTORIAL, { tutorial: t, acknowledged: c.current });
+                g.default.track(A.HAw.CLOSE_TUTORIAL, { tutorial: e, acknowledged: p.current });
             }
         ),
-        [t],
+        [e],
     );
-    let h = r.useCallback(() => {
-        ((c.current = !0), u(), d());
-    }, [u, d]);
-    return (0, i.jsx)(g.A, {
-        targetElementRef: n,
+    let d = s.useCallback(() => {
+        ((p.current = !0), c(), u());
+    }, [c, u]);
+    return (0, n.jsx)(h.A, {
+        targetElementRef: i,
         shouldShow: !0,
-        position: l,
-        graphic: { type: "image", src: s },
-        title: a,
-        body: o,
-        actions: [{ text: I.intl.string(I.t["+IrDzN"]), variant: "primary", onClick: h }],
-        onRequestClose: u,
+        position: o,
+        graphic: { type: "image", src: r },
+        title: l,
+        body: a,
+        actions: [{ text: I.intl.string(I.t["+IrDzN"]), variant: "primary", onClick: d }],
+        onRequestClose: c,
     });
 }
-function E(e) {
-    let { children: t, ...n } = e,
-        [l, s] = r.useState(!1),
-        a = r.useCallback(() => s((e) => !e), []),
-        o = r.useCallback(() => s(!1), []);
-    return (0, i.jsxs)(i.Fragment, {
-        children: [t({ onClick: a, "aria-expanded": l }, l), l && (0, i.jsx)(m, { ...n, onClose: o })],
+function m(t) {
+    let { children: e, ...i } = t,
+        [o, r] = s.useState(!1),
+        l = s.useCallback(() => r((t) => !t), []),
+        a = s.useCallback(() => r(!1), []);
+    return (0, n.jsxs)(n.Fragment, {
+        children: [e({ onClick: l, "aria-expanded": o }, o), o && (0, n.jsx)(C, { ...i, onClose: a })],
     });
 }
-var S = n(787541),
-    C = n(244083);
-let _ = Object.freeze({
+var T = i(787541),
+    S = i(244083);
+let y = Object.freeze({
     "voice-conversations": { popoutPosition: "right", highPriority: !0 },
     "writing-messages": { popoutPosition: "top", highPriority: !0 },
     "direct-messages": { popoutPosition: "right" },
@@ -72,43 +72,43 @@ let _ = Object.freeze({
     "friends-list": { spacing: 8, popoutPosition: "right" },
     "create-more-servers": { spacing: 8, popoutPosition: "right" },
 });
-var N = n(241541),
-    T = n(851230);
-function y() {
-    return (0, i.jsx)(i.Fragment, {
+var E = i(241541),
+    N = i(851230);
+function O() {
+    return (0, n.jsx)(n.Fragment, {
         children: I.intl.format(I.t.ymkBti, {
             shareIcon: I.intl.string(I.t.VINpSK),
-            shareIconHook: () => (0, i.jsx)(N.GroupPlusIcon, { className: T.Kk }, "icon"),
+            shareIconHook: () => (0, n.jsx)(E.GroupPlusIcon, { className: N.Kk }, "icon"),
         }),
     });
 }
-var v = n(179913),
-    M = n(71393),
-    D = n(967198),
-    R = n(303634);
-let O = {
-    "voice-conversations": function (e) {
-        return (0, i.jsx)(E, {
-            ...e,
+var x = i(179913),
+    v = i(71393),
+    R = i(967198),
+    b = i(303634);
+let w = {
+    "voice-conversations": function (t) {
+        return (0, n.jsx)(m, {
+            ...t,
             graphicSrc:
                 "https://cdn.discordapp.com/assets/content/2fbf80a634ec810152549bc64cc498329014001bf81341a6fd08ca73f0370316.svg",
             title: I.intl.string(I.t.w5HAll),
             body: I.intl.string(I.t.Ww4hhq),
         });
     },
-    "writing-messages": function (e) {
-        let t = (0, d.bG)([M.A, D.A], () => M.A.getGuild(D.A.getGuildId()))?.name;
-        return (0, i.jsx)(E, {
-            ...e,
+    "writing-messages": function (t) {
+        let e = (0, u.bG)([v.A, R.A], () => v.A.getGuild(R.A.getGuildId()))?.name;
+        return (0, n.jsx)(m, {
+            ...t,
             graphicSrc:
                 "https://cdn.discordapp.com/assets/content/bdb4aa801d39492170cf3db05e482b46af127a4a87ba006b661eb376daeaee04.svg",
             title: I.intl.string(I.t.nkP0ly),
-            body: [I.intl.format(I.t.oQuG3K, { serverName: t })],
+            body: [I.intl.format(I.t.oQuG3K, { serverName: e })],
         });
     },
-    "organize-by-topic": function (e) {
-        return (0, i.jsx)(E, {
-            ...e,
+    "organize-by-topic": function (t) {
+        return (0, n.jsx)(m, {
+            ...t,
             graphicSrc:
                 "https://cdn.discordapp.com/assets/content/5d2fe3296aafdf78f5a3c44a803c714f1c90e3b0d6d1c7290aa5fdf2e79831e3.svg",
             title: I.intl.string(I.t["j/5+IX"]),
@@ -116,172 +116,172 @@ let O = {
         });
     },
 };
-class x extends r.PureComponent {
+class D extends s.PureComponent {
     state = { offsetX: null, offsetY: null };
-    contentRef = r.createRef();
+    contentRef = s.createRef();
     componentDidMount() {
         this.updateCache();
     }
-    componentDidUpdate(e) {
+    componentDidUpdate(t) {
         let {
-            tutorialId: t,
-            origin: { x: n, y: i },
-            targetWidth: r,
-            targetHeight: l,
-            position: s,
-            offset: a,
-        } = e;
-        (this.props.tutorialId !== t ||
-            this.props.origin.x !== n ||
-            this.props.origin.y !== i ||
-            this.props.targetWidth !== r ||
-            this.props.targetHeight !== l ||
-            this.props.position !== s ||
-            this.props.offset.x !== a.x ||
-            this.props.offset.y !== a.y) &&
+            tutorialId: e,
+            origin: { x: i, y: n },
+            targetWidth: s,
+            targetHeight: o,
+            position: r,
+            offset: l,
+        } = t;
+        (this.props.tutorialId !== e ||
+            this.props.origin.x !== i ||
+            this.props.origin.y !== n ||
+            this.props.targetWidth !== s ||
+            this.props.targetHeight !== o ||
+            this.props.position !== r ||
+            this.props.offset.x !== l.x ||
+            this.props.offset.y !== l.y) &&
             this.updateCache();
     }
     updateCache() {
-        let e = this.contentRef.current;
-        if (null == e || !(0, u.vq)(e, HTMLElement)) return;
-        let { offsetWidth: t, offsetHeight: n } = e,
-            i = { offsetX: (this.props.targetWidth - t) / 2, offsetY: (this.props.targetHeight - n) / 2 };
+        let t = this.contentRef.current;
+        if (null == t || !(0, c.vq)(t, HTMLElement)) return;
+        let { offsetWidth: e, offsetHeight: i } = t,
+            n = { offsetX: (this.props.targetWidth - e) / 2, offsetY: (this.props.targetHeight - i) / 2 };
         switch (this.props.position) {
             case "left":
-                i.offsetX = -t;
+                n.offsetX = -e;
                 break;
             case "right":
-                i.offsetX = this.props.targetWidth;
+                n.offsetX = this.props.targetWidth;
                 break;
             case "bottom":
-                i.offsetY = this.props.targetHeight;
+                n.offsetY = this.props.targetHeight;
                 break;
             default:
-                i.offsetY = -n;
+                n.offsetY = -i;
         }
-        ((i.offsetX += this.props.offset.x ?? 0), (i.offsetY += this.props.offset.y ?? 0), this.setState(i));
+        ((n.offsetX += this.props.offset.x ?? 0), (n.offsetY += this.props.offset.y ?? 0), this.setState(n));
     }
     handleSkipTips() {
-        S.n7();
+        T.n7();
     }
     handleDismiss = () => {
-        S.X8(this.props.tutorialId);
+        T.X8(this.props.tutorialId);
     };
     getTutorialPopoutText() {
-        let e,
-            { tutorialId: t } = this.props;
+        let t,
+            { tutorialId: e } = this.props;
         return {
-            title: (e =
+            title: (t =
                 {
                     WHOS_ONLINE: { title: I.intl.string(I.t.l2nSoI), body: I.intl.format(I.t.y6tbBB, {}) },
-                    INSTANT_INVITE: { title: I.intl.string(I.t.XcehY3), body: (0, i.jsx)(y, {}) },
+                    INSTANT_INVITE: { title: I.intl.string(I.t.XcehY3), body: (0, n.jsx)(O, {}) },
                     SERVER_SETTINGS: { title: I.intl.string(I.t.wc8wi5), body: I.intl.format(I.t.mIfDhc, {}) },
                     DIRECT_MESSAGES: { title: I.intl.string(I.t.V07x5y), body: I.intl.format(I.t.GEBBey, {}) },
                     CREATE_MORE_SERVERS: { title: I.intl.string(I.t["50FORo"]), body: I.intl.format(I.t.zVL4qa, {}) },
                     CREATE_FIRST_SERVER: { title: I.intl.string(I.t.CtOX9T), body: I.intl.format(I.t.TflqTe, {}) },
                     FRIENDS_LIST: { title: I.intl.string(I.t.Fnk9L4), body: I.intl.format(I.t.NTq0AZ, {}) },
-                }[t.replace(/-/g, "_").toUpperCase()] ?? {}).title,
-            body: e.body,
-            isLongText: e.isLongText ?? !1,
+                }[e.replace(/-/g, "_").toUpperCase()] ?? {}).title,
+            body: t.body,
+            isLongText: t.isLongText ?? !1,
         };
     }
     render() {
-        let { tutorialId: e, autoInvert: t, focused: n, origin: r } = this.props,
-            l = e in _ ? _[e] : null;
-        if (null == l) return null;
+        let { tutorialId: t, autoInvert: e, focused: i, origin: s } = this.props,
+            o = t in y ? y[t] : null;
+        if (null == o) return null;
         let {
-                media: a,
-                textAlign: o,
-                isLongText: u,
-                highPriority: d,
-                spacing: h,
-                arrowAlignment: f = C.oN.TOP,
-                popoutPosition: g,
-            } = l,
-            { offsetX: A, offsetY: p } = this.state,
-            m = { left: null != A ? r.x + A : void 0, top: null != p ? r.y + p : void 0 };
-        function E(e) {
-            let t = n && !e;
-            return { [R.bW]: t, [R.EO]: !t, [R.TX]: d };
+                media: l,
+                textAlign: a,
+                isLongText: c,
+                highPriority: u,
+                spacing: d,
+                arrowAlignment: f = S.oN.TOP,
+                popoutPosition: h,
+            } = o,
+            { offsetX: g, offsetY: A } = this.state,
+            C = { left: null != g ? s.x + g : void 0, top: null != A ? s.y + A : void 0 };
+        function m(t) {
+            let e = i && !t;
+            return { [b.bW]: e, [b.EO]: !e, [b.TX]: u };
         }
-        let S = (e, t) => {
-                let r;
-                return (0, i.jsx)(c.D, {
-                    ...e,
+        let T = (t, e) => {
+                let s;
+                return (0, n.jsx)(p.D, {
+                    ...t,
                     "aria-label": I.intl.string(I.t.IyCzIF),
-                    className: R.q3,
-                    style: m,
+                    className: b.q3,
+                    style: C,
                     innerRef: this.contentRef,
-                    children: (0, i.jsxs)("div", {
-                        className: s()(R.Mp, E(t)),
+                    children: (0, n.jsxs)("div", {
+                        className: r()(b.Mp, m(e)),
                         children: [
-                            ((r = n && !t),
-                            !0 !== d
+                            ((s = i && !e),
+                            !0 !== u
                                 ? null
-                                : (0, i.jsxs)("div", {
+                                : (0, n.jsxs)("div", {
                                       children: [
-                                          (0, i.jsx)("div", { className: s()(R.Mn, { [R.bW]: r, [R.EO]: !r }) }),
-                                          (0, i.jsx)("div", { className: s()(R.sQ, { [R.bW]: r, [R.EO]: !r }) }),
+                                          (0, n.jsx)("div", { className: r()(b.Mn, { [b.bW]: s, [b.EO]: !s }) }),
+                                          (0, n.jsx)("div", { className: r()(b.sQ, { [b.bW]: s, [b.EO]: !s }) }),
                                       ],
                                   })),
-                            (0, i.jsx)("div", { className: s()(R.r6, E(t)) }),
-                            (0, i.jsx)("div", { className: s()(R.CY, E(t)) }),
+                            (0, n.jsx)("div", { className: r()(b.r6, m(e)) }),
+                            (0, n.jsx)("div", { className: r()(b.CY, m(e)) }),
                         ],
                     }),
                 });
             },
-            N = O[e];
-        if (null != N)
-            return (0, i.jsx)(N, {
-                tutorialId: e,
+            E = w[t];
+        if (null != E)
+            return (0, n.jsx)(E, {
+                tutorialId: t,
                 targetElementRef: this.contentRef,
-                position: g,
+                position: h,
                 onComplete: this.handleDismiss,
-                children: S,
+                children: T,
             });
-        let T = this.getTutorialPopoutText();
-        return (0, i.jsx)(C.Ay, {
+        let N = this.getTutorialPopoutText();
+        return (0, n.jsx)(S.Ay, {
             innerRef: this.contentRef,
-            position: g,
-            renderMedia: a,
-            textAlign: o,
-            spacing: h,
-            isLongText: u,
-            uniqueId: e,
-            autoInvert: t,
+            position: h,
+            renderMedia: l,
+            textAlign: a,
+            spacing: d,
+            isLongText: c,
+            uniqueId: t,
+            autoInvert: e,
             arrowAlignment: f,
             onSkipAll: this.handleSkipTips,
             onComplete: this.handleDismiss,
-            ...T,
-            children: (e, t) => {
-                let { isShown: n } = t;
-                return S(e, n);
+            ...N,
+            children: (t, e) => {
+                let { isShown: i } = e;
+                return T(t, i);
             },
         });
     }
 }
-let L =
-    221552 == n.j
+let _ =
+    221552 == i.j
         ? function () {
               let {
-                  indicators: e,
-                  tutorialData: t,
-                  windowFocused: n,
-                  shouldShowAny: r,
-              } = (0, d.cf)([v.A, f.A, h.A], () => ({
-                  indicators: v.A.getIndicators(),
-                  tutorialData: v.A.getData(),
-                  shouldShowAny: v.A.shouldShowAnyIndicators() && !h.A.hasLayers(),
+                  indicators: t,
+                  tutorialData: e,
+                  windowFocused: i,
+                  shouldShowAny: s,
+              } = (0, u.cf)([x.A, f.A, d.A], () => ({
+                  indicators: x.A.getIndicators(),
+                  tutorialData: x.A.getData(),
+                  shouldShowAny: x.A.shouldShowAnyIndicators() && !d.A.hasLayers(),
                   windowFocused: f.A.isFocused(),
               }));
-              return r
-                  ? (0, i.jsx)(i.Fragment, {
-                        children: Object.entries(e).map((e) => {
-                            let [r, l] = e,
-                                s = t[r];
+              return s
+                  ? (0, n.jsx)(n.Fragment, {
+                        children: Object.entries(t).map((t) => {
+                            let [s, o] = t,
+                                r = e[s];
                             return (
-                                o()(null != s, `Missing tutorial definition for ${r}`),
-                                (0, i.jsx)(x, { tutorialId: r, tutorialDefinition: s, focused: n, ...l }, r)
+                                a()(null != r, `Missing tutorial definition for ${s}`),
+                                (0, n.jsx)(D, { tutorialId: s, tutorialDefinition: r, focused: i, ...o }, s)
                             );
                         }),
                     })

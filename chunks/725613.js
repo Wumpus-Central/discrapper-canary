@@ -1,47 +1,47 @@
-var i = n(478437),
-    r = n(855986),
+var r = n(478437),
+    o = n(855986),
     a = n(73153),
-    s = n(448388),
+    i = n(448388),
     l = n(927813);
-let o = new Set(),
-    d = {};
-function u(e) {
+let s = new Set(),
+    _ = {};
+function c(e) {
     return new Date(e * l.A.Millis.SECOND).getTime();
 }
-function c() {
-    o.clear();
+function d() {
+    s.clear();
 }
-function _(e) {
-    o.delete(e.guild.id);
+function p(e) {
+    s.delete(e.guild.id);
 }
-class E extends r.Ay.Store {
+class u extends o.Ay.Store {
     initialize() {
-        this.waitFor(s.A);
+        this.waitFor(i.A);
     }
     static displayName = "VoiceChannelStartTimeStore";
     getStartTime(e) {
-        if (null != e && null != e.guild_id && e.type === i.r.GUILD_VOICE) return d[e.guild_id]?.[e.id];
+        if (null != e && null != e.guild_id && e.type === r.r.GUILD_VOICE) return _[e.guild_id]?.[e.id];
     }
     hasRequestedStartTimes(e) {
-        return o.has(e);
+        return s.has(e);
     }
 }
-let f = new E(a.h, {
-    GUILD_CREATE: _,
-    GUILD_DELETE: _,
-    CONNECTION_RESUMED: c,
-    CONNECTION_OPEN: c,
+let m = new u(a.h, {
+    GUILD_CREATE: p,
+    GUILD_DELETE: p,
+    CONNECTION_RESUMED: d,
+    CONNECTION_OPEN: d,
     VOICE_CHANNEL_START_TIME_UPDATE: function (e) {
-        let { guildId: t, id: n, voiceStartTime: i } = e;
-        (null == d[t] && (d[t] = {}), (d[t][n] = null != i ? u(i) : void 0));
+        let { guildId: t, id: n, voiceStartTime: r } = e;
+        (null == _[t] && (_[t] = {}), (_[t][n] = null != r ? c(r) : void 0));
     },
     CHANNEL_INFO: function (e) {
         let { guildId: t, channels: n } = e;
-        for (let { id: e, voiceStartTime: i } of ((d[t] = {}), n)) d[t][e] = null != i ? u(i) : void 0;
+        for (let { id: e, voiceStartTime: r } of ((_[t] = {}), n)) _[t][e] = null != r ? c(r) : void 0;
     },
     FETCH_CHANNEL_INFO: function (e) {
         let { guildId: t } = e;
-        o.add(t);
+        s.add(t);
     },
 });
-n.d(t, {}, { A: f });
+n.d(t, {}, { A: m });

@@ -3,9 +3,9 @@ n(582128);
 var s = n(192308),
     o = n(287809),
     l = n(166403),
-    r = n(203982),
-    a = n(927578),
-    u = n(598653),
+    u = n(203982),
+    r = n(927578),
+    a = n(598653),
     c = n(682901),
     d = n(652215);
 n.d(
@@ -17,7 +17,7 @@ n.d(
                 p = !1,
                 f = null,
                 g = o.default.getCurrentUser(),
-                A = (0, a.CC)(g?.premiumType, c.PremiumTypes.TIER_0);
+                A = (0, r.CC)(g?.premiumType, c.PremiumTypes.TIER_0);
             (0, s.mM)(
                 async () => {
                     let { default: e } = await Promise.all([
@@ -46,7 +46,7 @@ n.d(
                                 ((f = e),
                                     t &&
                                         ((p = t),
-                                        e.isSubscription && null == l.A.getPremiumSubscription(!1) && (0, u.o)(!0)));
+                                        e.isSubscription && null == l.A.getPremiumSubscription(!1) && (0, a.o)(!0)));
                             },
                             ...n,
                         });
@@ -58,7 +58,7 @@ n.d(
                             !A &&
                             f.isSubscription &&
                             f?.subscriptionPlan?.premiumSubscriptionType === c.PremiumTypes.TIER_2 &&
-                            r._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);
+                            u._.dispatch(d.jej.PREMIUM_SUBSCRIPTION_CREATED);
                     },
                 },
             );

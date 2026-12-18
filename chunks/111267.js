@@ -1,13 +1,13 @@
-var i = n(582128),
-    r = n(941329);
+var r = n(582128),
+    o = n(941329);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let [n, a] = i.useState();
+            let [n, a] = r.useState();
             return {
-                colors: (0, r.A)(
+                colors: (0, o.A)(
                     "channel" === e
                         ? { channelId: "string" == typeof n ? n : "" }
                         : { guildIds: "string" == typeof n ? [n] : (n?.guildIds ?? []) },
@@ -15,9 +15,9 @@ n.d(
                     !1,
                     !0,
                 ),
-                onCalculate: i.useCallback(
-                    (e, n, i) => {
-                        (a(e), t?.(e, n, i));
+                onCalculate: r.useCallback(
+                    (e, n, r) => {
+                        (a(e), t?.(e, n, r));
                     },
                     [t],
                 ),

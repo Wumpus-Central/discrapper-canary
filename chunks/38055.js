@@ -1,7 +1,7 @@
 var i = t(477900),
     l = t(582128),
-    r = t(855986),
-    s = t(165862),
+    s = t(855986),
+    r = t(165862),
     a = t(477782),
     o = t(885574),
     d = t(192308),
@@ -16,8 +16,8 @@ var i = t(477900),
     x = t(569709);
 function I(e) {
     let { closePopout: n } = e,
-        l = (0, r.bG)([p.A], () => p.A.hidden);
-    return (0, i.jsx)(s.W, {
+        l = (0, s.bG)([p.A], () => p.A.hidden);
+    return (0, i.jsx)(r.W, {
         "data-menu-migrated": !0,
         onSelect: () => {},
         navId: "member-list-settings-menu",

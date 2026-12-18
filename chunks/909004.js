@@ -20,8 +20,8 @@ if (/^(221552|614256)$/.test(n.j)) var v = n(858899);
 var E = n(289873),
     C = n(793574),
     j = n(688810),
-    b = n(660298),
-    I = n(294323),
+    I = n(660298),
+    b = n(294323),
     S = n(409626),
     y = n(692969),
     N = n(980822),
@@ -98,7 +98,7 @@ function eC(e) {
         { isHoveringOrFocusing: E } = (0, ei.A)(A),
         { guildId: C } = (0, $.nG)(t.applicationId),
         j = (0, u.bG)([el.A], () => el.A.getApplication(t.applicationId)),
-        { primaryIconAsset: b, primaryIconLabel: I } = i.useMemo(() => (0, $.Cv)(t, t.applicationId), [t]),
+        { primaryIconAsset: I, primaryIconLabel: b } = i.useMemo(() => (0, $.Cv)(t, t.applicationId), [t]),
         {
             priceComponent: S,
             extendedHeight: y,
@@ -242,7 +242,7 @@ function eC(e) {
                             (0, l.jsxs)("div", {
                                 className: a()(eh.gn, { [eh.ov]: null == S, [eh.w4]: y }),
                                 children: [
-                                    null != b && (0, l.jsx)("img", { src: b.toString(), alt: I, className: eh.ye }),
+                                    null != I && (0, l.jsx)("img", { src: I.toString(), alt: b, className: eh.ye }),
                                     (0, l.jsx)(p.E, {
                                         color: "text-overlay-light",
                                         variant: "body-md/medium",
@@ -269,8 +269,8 @@ function eC(e) {
     });
 }
 var ej = n(661492),
-    eb = n(146423),
-    eI = n(662349);
+    eI = n(146423),
+    eb = n(662349);
 let eS = n(699976).Z.SIZE_90;
 function ey(e) {
     let {
@@ -306,8 +306,8 @@ function ey(e) {
                     { analyticsLocations: c, guildId: f },
                 ));
         }, [t, n, r, c, f, m]),
-        { label: x, icon: v } = (0, eI.h)({ wishlistOwner: n, isOwned: !1, shortText: !0 });
-    return (0, l.jsxs)(eb.A, {
+        { label: x, icon: v } = (0, eb.h)({ wishlistOwner: n, isOwned: !1, shortText: !0 });
+    return (0, l.jsxs)(eI.A, {
         sku: t,
         user: n,
         spec: eS,
@@ -315,7 +315,7 @@ function ey(e) {
         "aria-label": ef.intl.formatToPlainString(ef.t.ZBB4Ty, { productName: (0, ej.T)(t) }),
         onHoverOrFocusChange: g,
         children: [
-            (0, l.jsx)(eI.A, { spec: eS, onClick: A, isHoveringOrFocusing: p, label: x, icon: v }),
+            (0, l.jsx)(eb.A, { spec: eS, onClick: A, isHoveringOrFocusing: p, label: x, icon: v }),
             s && !r && a === G.uS.WISHLIST
                 ? (0, l.jsx)(eo.n, { spec: eS, user: n, guildId: o ?? void 0, channelId: u ?? void 0 })
                 : null,
@@ -526,13 +526,13 @@ function eW(e) {
                     application: c,
                     applicationWidgetConfig: d,
                     profileApplicationWidget: m,
-                } = (0, I.A)(a ? t : void 0, a ? n : void 0),
+                } = (0, b.A)(a ? t : void 0, a ? n : void 0),
                 {
                     fetched: p,
                     hasAlreadyLinked: g,
                     canStartAuthorization: f,
                     startAuthorization: h,
-                } = (0, b.RD)(a ? c : void 0),
+                } = (0, I.RD)(a ? c : void 0),
                 { analyticsLocations: A } = (0, j.Ay)(C.A.SLAYER_STOREFRONT_VC_GIFTING_PANEL),
                 x = i.useCallback(() => {
                     f && h({ analyticsLocations: A });
@@ -693,7 +693,7 @@ function ez(e) {
             hasBothSources: A,
         } = eG({ userId: n, applicationId: r, channel: a, numItems: 8 }),
         x = "loading" === g || null == c,
-        [v, b] = i.useMemo(() => {
+        [v, I] = i.useMemo(() => {
             if (null == c || 0 === f.length) return [null, []];
             let e = f.length > 7 ? f.slice(0, 7) : f,
                 t = (h[e[0].id] ?? {})[n] === F.j.WISHLIST;
@@ -731,11 +731,11 @@ function ez(e) {
                 }),
             ];
         }, [c, f, h, n, d, a.guild_id, a.id, A, o, s]),
-        I = i.useMemo(
+        b = i.useMemo(
             () =>
                 x
                     ? (0, l.jsx)(E.y, { className: ek.kc })
-                    : null != v || b.length > 0
+                    : null != v || I.length > 0
                       ? (0, l.jsxs)(m.B, {
                             direction: "vertical",
                             gap: 12,
@@ -745,11 +745,11 @@ function ez(e) {
                                     surface: d ? "vc_purchase_recommendations" : "vc_gift_recommendations",
                                 }),
                                 v,
-                                (0, l.jsx)("div", { className: ek.aS, children: b }),
+                                (0, l.jsx)("div", { className: ek.aS, children: I }),
                             ],
                         })
                       : (0, l.jsx)(eF, { className: ek.kc }),
-            [r, x, d, v, b],
+            [r, x, d, v, I],
         );
     return (0, l.jsxs)(eT, {
         className: t,
@@ -761,7 +761,7 @@ function ez(e) {
                 gap: 12,
                 children: [(0, l.jsx)(eL, { application: p }), (0, l.jsx)(eM, { user: c, isGift: !d })],
             }),
-            I,
+            b,
             (0, l.jsx)(eP, { application: p, onClose: s }),
         ],
     });

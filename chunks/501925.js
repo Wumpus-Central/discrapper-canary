@@ -62,8 +62,8 @@ function N(e) {
                       : (0, b.parseBioReact)(n, void 0, { guildId: N }),
             [g, n, N],
         ),
-        _ = r && !d,
-        C = a.useMemo(() => ({ disableAnimations: _, disableInteractions: !1 }), [_]);
+        C = r && !d,
+        _ = a.useMemo(() => ({ disableAnimations: C, disableInteractions: !1 }), [C]);
     return null == I
         ? null
         : (0, l.jsx)("div", {
@@ -73,7 +73,7 @@ function N(e) {
                   lineClamp: c ? u : void 0,
                   color: void 0 !== m ? m : void 0,
                   className: y.w,
-                  children: (0, l.jsx)(p.Y.Provider, { value: C, children: I }),
+                  children: (0, l.jsx)(p.Y.Provider, { value: _, children: I }),
               }),
           });
 }

@@ -1,4 +1,4 @@
-a.d(t, { A: () => d });
+a.d(t, { A: () => h });
 var l = a(477900);
 a(582128);
 var n = a(503698),
@@ -8,10 +8,10 @@ var n = a(503698),
     o = a(855986),
     u = a(121681),
     c = a(35275),
-    h = a(655756);
-function d(e) {
-    let { guildId: t, emojiId: a, emojiName: n, className: d } = e,
-        p = (0, o.bG)(
+    d = a(655756);
+function h(e) {
+    let { guildId: t, emojiId: a, emojiName: n, className: h } = e,
+        m = (0, o.bG)(
             [u.Ay],
             () => {
                 if (null == a) return null;
@@ -20,12 +20,12 @@ function d(e) {
             },
             [t, a],
         );
-    return null != p || null != n
+    return null != m || null != n
         ? (0, l.jsx)(s.A, {
-              emojiId: p?.id,
-              emojiName: n ?? p?.name,
-              animated: p?.animated ?? !1,
-              className: r()(h.m, d),
+              emojiId: m?.id,
+              emojiName: n ?? m?.name,
+              animated: m?.animated ?? !1,
+              className: r()(d.m, h),
           })
-        : (0, l.jsx)(c.A, { className: r()(h.m, d), color: i.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css });
+        : (0, l.jsx)(c.A, { className: r()(d.m, h), color: i.A.colors.CREATOR_REVENUE_LOCKED_CHANNEL_ICON.css });
 }

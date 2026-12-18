@@ -1,78 +1,78 @@
-(n(321073), n(477900));
-var i,
-    r = n(582128),
-    a = (((i = {})[(i.MOUNTED = 0)] = "MOUNTED"), (i[(i.ENTERED = 1)] = "ENTERED"), (i[(i.YEETED = 2)] = "YEETED"), i);
-let l = {};
-function s(t) {
-    return t;
+(r(321073), r(477900));
+var l,
+    n = r(582128),
+    u = (((l = {})[(l.MOUNTED = 0)] = "MOUNTED"), (l[(l.ENTERED = 1)] = "ENTERED"), (l[(l.YEETED = 2)] = "YEETED"), l);
+let s = {};
+function c(e) {
+    return e;
 }
-n.d(
-    e,
+r.d(
+    t,
     {},
     {
-        F: function (t) {
-            let { items: e, renderItem: n, getItemKey: i, wrapChildren: a = s, lazyCleanUpDelay: u } = t,
-                o = r.useRef(-1);
-            r.useLayoutEffect(() => {
-                -1 !== o.current && clearTimeout(o.current);
+        F: function (e) {
+            let { items: t, renderItem: r, getItemKey: l, wrapChildren: u = c, lazyCleanUpDelay: a } = e,
+                i = n.useRef(-1);
+            n.useLayoutEffect(() => {
+                -1 !== i.current && clearTimeout(i.current);
             }, []);
-            let [, c] = r.useState(l),
-                g = r.useRef(null),
-                h = r.useMemo(() => {
-                    let t = new Set(g.current?.keys()),
-                        r = new Map(g.current);
-                    for (let a of e) {
-                        let e = i(a),
-                            l = r.get(e);
-                        if (null == l) {
-                            let t = +(null != g.current),
-                                i = () => {
-                                    let t = g.current?.get(e);
-                                    null == t ||
-                                        (2 === t.state
-                                            ? (g.current?.delete(e),
-                                              null != u
-                                                  ? (clearTimeout(o.current), (o.current = setTimeout(() => c({}), u)))
-                                                  : c({}))
+            let [, o] = n.useState(s),
+                f = n.useRef(null),
+                E = n.useMemo(() => {
+                    let e = new Set(f.current?.keys()),
+                        n = new Map(f.current);
+                    for (let u of t) {
+                        let t = l(u),
+                            s = n.get(t);
+                        if (null == s) {
+                            let e = +(null != f.current),
+                                l = () => {
+                                    let e = f.current?.get(t);
+                                    null == e ||
+                                        (2 === e.state
+                                            ? (f.current?.delete(t),
+                                              null != a
+                                                  ? (clearTimeout(i.current), (i.current = setTimeout(() => o({}), a)))
+                                                  : o({}))
                                             : __DEV__ &&
                                               console.warn(
-                                                  `SimpleTransitionGroup.cleanUp: Attempted to remove an item that isn't yeetable: ${e}`,
+                                                  `SimpleTransitionGroup.cleanUp: Attempted to remove an item that isn't yeetable: ${t}`,
                                               ));
                                 },
-                                r = n(e, a, t, i);
-                            l = { item: a, children: r, state: t, cleanUp: i, renderItem: n };
-                        } else if (l.item !== a || l.renderItem !== n || 2 === l.state) {
-                            let { cleanUp: t } = l,
-                                i = 2 === l.state ? 1 : l.state,
-                                r = n(e, a, i, l.cleanUp);
-                            l = { item: a, children: r, state: i, cleanUp: t, renderItem: n };
+                                n = r(t, u, e, l);
+                            s = { item: u, children: n, state: e, cleanUp: l, renderItem: r };
+                        } else if (s.item !== u || s.renderItem !== r || 2 === s.state) {
+                            let { cleanUp: e } = s,
+                                l = 2 === s.state ? 1 : s.state,
+                                n = r(t, u, l, s.cleanUp);
+                            s = { item: u, children: n, state: l, cleanUp: e, renderItem: r };
                         }
-                        (r.set(e, l), t.delete(e));
+                        (n.set(t, s), e.delete(t));
                     }
-                    for (let e of t) {
-                        let t = r.get(e);
-                        if (null != t)
-                            if (2 !== t.state || t.renderItem !== n) {
-                                let { item: i, cleanUp: a } = t;
+                    for (let t of e) {
+                        let e = n.get(t);
+                        if (null != e)
+                            if (2 !== e.state || e.renderItem !== r) {
+                                let { item: l, cleanUp: u } = e;
                                 null !=
-                                (t = {
-                                    item: i,
-                                    children: n(e, t.item, 2, t.cleanUp),
+                                (e = {
+                                    item: l,
+                                    children: r(t, e.item, 2, e.cleanUp),
                                     state: 2,
-                                    cleanUp: a,
-                                    renderItem: n,
+                                    cleanUp: u,
+                                    renderItem: r,
                                 }).children
-                                    ? r.set(e, t)
-                                    : r.delete(e);
-                            } else r.set(e, t);
+                                    ? n.set(t, e)
+                                    : n.delete(t);
+                            } else n.set(t, e);
                     }
-                    return r;
-                }, [e, i, n, u]);
-            r.useInsertionEffect(() => ((g.current = h), () => g.current?.clear()), [h]);
-            let f = [];
-            for (let [, t] of h) f.push(t.children);
-            return f.length > 0 ? a(f, e) : null;
+                    return n;
+                }, [t, l, r, a]);
+            n.useInsertionEffect(() => ((f.current = E), () => f.current?.clear()), [E]);
+            let p = [];
+            for (let [, e] of E) p.push(e.children);
+            return p.length > 0 ? u(p, t) : null;
         },
-        wL: a,
+        wL: u,
     },
 );

@@ -20,12 +20,12 @@ var l = n(477900),
 function j(e) {
     (e.preventDefault(), e.stopPropagation());
 }
-function b(e) {
+function I(e) {
     return (1 & e.buttons) == 1;
 }
-let I = i.memo(function (e) {
+let b = i.memo(function (e) {
     let { mirror: t = !1, streamId: n, paused: r } = e,
-        { onActive: I, onPreventIdle: S, onAllowIdle: y } = i.useContext(h.k3),
+        { onActive: b, onPreventIdle: S, onAllowIdle: y } = i.useContext(h.k3),
         {
             enabled: N,
             zoomLevel: _,
@@ -70,7 +70,7 @@ let I = i.memo(function (e) {
         ),
         X = i.useCallback(
             (e) => {
-                b(e) && (e.preventDefault(), e.stopPropagation(), W(!0), Z({ x: e.clientX, y: e.clientY }));
+                I(e) && (e.preventDefault(), e.stopPropagation(), W(!0), Z({ x: e.clientX, y: e.clientY }));
             },
             [Z],
         ),
@@ -82,7 +82,7 @@ let I = i.memo(function (e) {
         ),
         q = i.useCallback(
             (e) => {
-                !U || b(e) || (e.preventDefault(), e.stopPropagation(), W(!1));
+                !U || I(e) || (e.preventDefault(), e.stopPropagation(), W(!1));
             },
             [U],
         ),
@@ -122,13 +122,13 @@ let I = i.memo(function (e) {
             (e) => {
                 (L(!0),
                     M(e, x.qd, "slider"),
-                    I(),
+                    b(),
                     null == el.current && (el.current = new o.Ep()),
                     el.current.start(100, () => {
                         L(!1);
                     }));
             },
-            [M, I, L],
+            [M, b, L],
         );
     return ((0, g.l0)(() => {
         el.current?.stop();
@@ -150,7 +150,7 @@ let I = i.memo(function (e) {
                               className: C.Wc,
                               style: Y,
                               onPointerDown: function (e) {
-                                  b(e) && e.currentTarget.setPointerCapture(e.pointerId);
+                                  I(e) && e.currentTarget.setPointerCapture(e.pointerId);
                               },
                               onMouseDown: X,
                               onMouseMove: Q,
@@ -211,4 +211,4 @@ let I = i.memo(function (e) {
           })
         : null;
 });
-n.d(t, {}, { A: I });
+n.d(t, {}, { A: b });

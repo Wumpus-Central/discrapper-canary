@@ -1,66 +1,66 @@
-(n.d(t, { i: () => R }), n(582128));
+(n.d(e, { i: () => w }), n(582128));
 var l = n(73153),
-    r = n(157559),
-    i = n(870801),
-    a = n(101392),
-    o = n(287809),
+    i = n(157559),
+    r = n(870801),
+    o = n(101392),
+    a = n(287809),
     s = n(129230),
     u = n(284009),
-    c = n.n(u),
-    d = n(451909),
+    d = n.n(u),
+    c = n(451909),
     f = n(963307),
-    h = n(576705),
-    A = n(652215);
-let S = new RegExp(/@(:?everyone|here)/);
-function T(e, t) {
+    g = n(576705),
+    h = n(652215);
+let p = new RegExp(/@(:?everyone|here)/);
+function y(t, e) {
     let n = 0;
-    return t.isThread()
-        ? (t.memberCount ?? 0)
-        : (f.Ay.getProps(t.getGuildId(), t.id).groups.forEach((t) => {
-              ("@everyone" === e || t.id !== A.clD.OFFLINE) && (n += t.count);
+    return e.isThread()
+        ? (e.memberCount ?? 0)
+        : (f.Ay.getProps(e.getGuildId(), e.id).groups.forEach((e) => {
+              ("@everyone" === t || e.id !== h.clD.OFFLINE) && (n += e.count);
           }),
           n);
 }
-let m = function (e, t) {
-        let n = t.getGuildId();
-        return (c()(null != n, "isGuildChannel with null guildId"), T(e, t) > 30 && h.A.can(A.xBc.MENTION_EVERYONE, t));
+let E = function (t, e) {
+        let n = e.getGuildId();
+        return (d()(null != n, "isGuildChannel with null guildId"), y(t, e) > 30 && g.A.can(h.xBc.MENTION_EVERYONE, e));
     },
-    g = function (e, t) {
-        for (let n of d.Ay.parsePreprocessor(t, e)) {
-            let e = (function e(t) {
-                if ("string" == typeof t.content) {
-                    if ("inlineCode" === t.type || "codeBlock" === t.type) return null;
-                    let e = t.content?.match(S);
-                    if (null != e) {
-                        let [t] = e;
-                        return t;
+    v = function (t, e) {
+        for (let n of c.Ay.parsePreprocessor(e, t)) {
+            let t = (function t(e) {
+                if ("string" == typeof e.content) {
+                    if ("inlineCode" === e.type || "codeBlock" === e.type) return null;
+                    let t = e.content?.match(p);
+                    if (null != t) {
+                        let [e] = t;
+                        return e;
                     }
-                } else if (Array.isArray(t.content))
-                    for (let n of t.content) {
-                        let t = e(n);
-                        if (null != t) return t;
+                } else if (Array.isArray(e.content))
+                    for (let n of e.content) {
+                        let e = t(n);
+                        if (null != e) return e;
                     }
                 return null;
             })(n);
-            if (null != e) return e;
+            if (null != t) return t;
         }
         return null;
     };
-var x = n(146587);
-let E = [
+var A = n(146587);
+let m = [
     {
-        check(e, t, n) {
-            if (!n || null == t.getGuildId()) return !1;
-            let l = g(e, t);
-            if (null == l || !m(l, t)) return !1;
-            let r = T(l, t),
-                i = Math.pow(10, Math.floor(Math.log10(r))),
-                a = x.t["47E5Rz"];
+        check(t, e, n) {
+            if (!n || null == e.getGuildId()) return !1;
+            let l = v(t, e);
+            if (null == l || !E(l, e)) return !1;
+            let i = y(l, e),
+                r = Math.pow(10, Math.floor(Math.log10(i))),
+                o = A.t["47E5Rz"];
             return (
-                t.isForumPost() ? (a = x.t.sYW2cy) : t.isThread() && (a = x.t["2YaiQ1"]),
+                e.isForumPost() ? (o = A.t.sYW2cy) : e.isThread() && (o = A.t["2YaiQ1"]),
                 {
-                    body: x.intl.formatToPlainString(a, { role: l, count: (Math.trunc(r / i) * i).toLocaleString() }),
-                    footer: x.intl.string(x.t.mVyrtu),
+                    body: A.intl.formatToPlainString(o, { role: l, count: (Math.trunc(i / r) * r).toLocaleString() }),
+                    footer: A.intl.string(A.t.mVyrtu),
                 }
             );
         },
@@ -70,96 +70,96 @@ let E = [
             light: () => n.e(892705).then(n.t.bind(n, 111992, 19)),
         },
     },
-    { check: (e) => !!A.AKn.test(e) && { body: x.intl.string(x.t.sTwS1a) }, analyticsType: "API Token Warning" },
+    { check: (t) => !!h.AKn.test(t) && { body: A.intl.string(A.t.sTwS1a) }, analyticsType: "API Token Warning" },
 ];
-var p = n(927578);
-function R(e) {
+var T = n(927578);
+function w(t) {
     let {
-            openWarningPopout: t,
+            openWarningPopout: e,
             type: n,
             content: u,
-            channel: c,
-            restrictMentions: d = !0,
+            channel: d,
+            restrictMentions: c = !0,
             respectCooldown: f = !0,
-            hasStickers: h = !1,
-            hasAttachments: S = !1,
-            hasComponents: T = !1,
-        } = e,
-        m = p.Ay.canUseIncreasedMessageLength(o.default.getCurrentUser());
-    return new Promise((e) =>
-        (function (e) {
+            hasStickers: g = !1,
+            hasAttachments: p = !1,
+            hasComponents: y = !1,
+        } = t,
+        E = T.Ay.canUseIncreasedMessageLength(a.default.getCurrentUser());
+    return new Promise((t) =>
+        (function (t) {
             let {
-                openWarningPopout: t,
+                openWarningPopout: e,
                 type: n,
-                content: o,
+                content: a,
                 channel: u,
-                restrictMentions: c,
-                respectCooldown: d,
+                restrictMentions: d,
+                respectCooldown: c,
                 userCanUsePremiumMessageLength: f,
-                hasStickers: h,
-                hasAttachments: S,
-                hasComponents: T,
-                resolve: m,
-            } = e;
-            if (0 === o.length && !n.submit?.allowEmptyMessage && !h && !S && !T)
-                return void m({ valid: !1, failureReason: A.X8x.EMPTY_MESSAGE });
-            let g = f ? 4e3 : 2e3;
-            if (o.length > g) {
+                hasStickers: g,
+                hasAttachments: p,
+                hasComponents: y,
+                resolve: E,
+            } = t;
+            if (0 === a.length && !n.submit?.allowEmptyMessage && !g && !p && !y)
+                return void E({ valid: !1, failureReason: h.X8x.EMPTY_MESSAGE });
+            let v = f ? 4e3 : 2e3;
+            if (a.length > v) {
                 if (f || null == u) {
-                    var p;
-                    ((p = o.length),
-                        r.A.show({
-                            title: x.intl.string(x.t.l8rYLt),
-                            body: x.intl.formatToPlainString(x.t.FfjF15, { currentLength: p, maxLength: g }),
-                            confirmText: x.intl.string(x.t.BddRzS),
+                    var T;
+                    ((T = a.length),
+                        i.A.show({
+                            title: A.intl.string(A.t.l8rYLt),
+                            body: A.intl.formatToPlainString(A.t.FfjF15, { currentLength: T, maxLength: v }),
+                            confirmText: A.intl.string(A.t.BddRzS),
                         }),
-                        s.default.track(A.HAw.OPEN_MODAL, {
+                        s.default.track(h.HAw.OPEN_MODAL, {
                             type: "Message Too Long Alert",
-                            message_content_length: p,
+                            message_content_length: T,
                         }));
-                } else l.h.dispatch({ type: "MESSAGE_LENGTH_UPSELL", channel: u, content: o });
-                m({ valid: !1, failureReason: A.X8x.MESSAGE_TOO_LONG });
+                } else l.h.dispatch({ type: "MESSAGE_LENGTH_UPSELL", channel: u, content: a });
+                E({ valid: !1, failureReason: h.X8x.MESSAGE_TOO_LONG });
                 return;
             }
             if (null != u) {
-                if (null != u.getGuildId() && d && a.A.getSlowmodeCooldownGuess(u.id) > 0)
-                    return void m({ valid: !1, failureReason: A.X8x.SLOWMODE_COOLDOWN });
-                if (null != t)
-                    for (let { check: e, analyticsType: n, animation: l } of E) {
-                        let r = e(o, u, c);
-                        if (!1 !== r)
-                            return void t({
+                if (null != u.getGuildId() && c && o.A.getSlowmodeCooldownGuess(u.id) > 0)
+                    return void E({ valid: !1, failureReason: h.X8x.SLOWMODE_COOLDOWN });
+                if (null != e)
+                    for (let { check: t, analyticsType: n, animation: l } of m) {
+                        let i = t(a, u, d);
+                        if (!1 !== i)
+                            return void e({
                                 analyticsType: n,
                                 channel: u,
-                                onCancel: () => m({ valid: !1, failureReason: A.X8x.SHOUTING_CANCELLED }),
-                                onConfirm: () => m({ valid: !0 }),
-                                popoutText: r,
+                                onCancel: () => E({ valid: !1, failureReason: h.X8x.SHOUTING_CANCELLED }),
+                                onConfirm: () => E({ valid: !0 }),
+                                popoutText: i,
                                 animation: l,
                             });
                     }
             }
-            if (i.Ay.isFull()) {
-                (r.A.show({
-                    title: x.intl.string(x.t["7Q4eo2"]),
-                    body: x.intl.string(x.t.gi6XHp),
-                    confirmText: x.intl.string(x.t["Z4U1g/"]),
+            if (r.Ay.isFull()) {
+                (i.A.show({
+                    title: A.intl.string(A.t["7Q4eo2"]),
+                    body: A.intl.string(A.t.gi6XHp),
+                    confirmText: A.intl.string(A.t["Z4U1g/"]),
                 }),
-                    m({ valid: !1, failureReason: A.X8x.RATE_LIMITED }));
+                    E({ valid: !1, failureReason: h.X8x.RATE_LIMITED }));
                 return;
             }
-            m({ valid: !0 });
+            E({ valid: !0 });
         })({
-            openWarningPopout: t,
+            openWarningPopout: e,
             type: n,
             content: u,
-            channel: c,
-            restrictMentions: d,
+            channel: d,
+            restrictMentions: c,
             respectCooldown: f,
-            userCanUsePremiumMessageLength: m,
-            hasStickers: h,
-            hasAttachments: S,
-            hasComponents: T,
-            resolve: e,
+            userCanUsePremiumMessageLength: E,
+            hasStickers: g,
+            hasAttachments: p,
+            hasComponents: y,
+            resolve: t,
         }),
     );
 }

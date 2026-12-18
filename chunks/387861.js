@@ -464,8 +464,8 @@ function e6(e) {
     let { className: t, color: n, ...i } = e;
     return (0, r.jsx)(B.E, { className: l()({ [e3.Q]: null == n }, t), color: n, ...i });
 }
-var e5 = n(976860),
-    e8 = n(95701),
+var e8 = n(976860),
+    e5 = n(95701),
     e4 = n(46653),
     e7 = n(734057),
     e9 = n(184989),
@@ -621,7 +621,7 @@ function t6(e, t, n) {
               (0, tN.A)(t, F.jUm.JOIN))
     );
 }
-let t5 = a.memo(function (e) {
+let t8 = a.memo(function (e) {
     var t;
     let {
             stream: i,
@@ -742,7 +742,7 @@ let t5 = a.memo(function (e) {
             let e = _?.id;
             (0, tk.pK)({ gameApplicationId: e, buttonVariant: "shop" });
             let t = F.BVt.COLLECTIBLES_SHOP_WITH_TAB(t0.G2.GAME_SERVERS);
-            (0, e5.pX)(null != e ? `${t}&${t0.tD}=${e}` : t);
+            (0, e8.pX)(null != e ? `${t}&${t0.tD}=${e}` : t);
         }, [_?.id]),
         q = a.useRef(null),
         [Q, Z] = a.useState(!1);
@@ -801,7 +801,7 @@ let t5 = a.memo(function (e) {
                       : ((e = !0),
                         (t = null),
                         (n = th.ScreenArrowIcon),
-                        null != u && (0, e8.gV)(u.type) && (i = J.intl.string(J.t.uQn9B8))),
+                        null != u && (0, e5.gV)(u.type) && (i = J.intl.string(J.t.uQn9B8))),
                 (0, r.jsx)("div", {
                     className: t3.IF,
                     children: (0, r.jsx)(tb.A, { tooltipText: i, disabled: e, onClick: t, icon: n }),
@@ -836,7 +836,7 @@ let t5 = a.memo(function (e) {
         el =
             !C || O
                 ? null
-                : (0, r.jsx)(t8, {
+                : (0, r.jsx)(t5, {
                       runningGame: _,
                       startAuthorization: function () {
                           N({ analyticsLocations: L }) === tZ._M.RPC &&
@@ -879,7 +879,7 @@ let t5 = a.memo(function (e) {
         ],
     });
 });
-function t8(e) {
+function t5(e) {
     let { runningGame: t, startAuthorization: n, connectionApp: i, ref: a } = e;
     return (0, r.jsx)(tb.A, {
         ref: a,
@@ -1661,12 +1661,12 @@ function n6(e) {
         (d()(null != a, "Channel cannot be null during navigation click"),
             S.A.channelListScrollTo(a.guild_id ?? F.ME, a.id),
             !E &&
-                ((0, e8.gV)(a.type) &&
+                ((0, e5.gV)(a.type) &&
                     T.A.selectParticipant(
                         a.id,
                         (0, ep.Qt)({ applicationId: i.applicationId, instanceId: i.compositeInstanceId }),
                     ),
-                (0, e8.pQ)(a.type) && (0, y.gk)(nW.Gd.PANEL)));
+                (0, e5.pQ)(a.type) && (0, y.gk)(nW.Gd.PANEL)));
     }
     null != l && null != a
         ? ((t = F.BVt.CHANNEL(l.id, a.id)), (A = `${A} / ${l.name}`))
@@ -1688,7 +1688,7 @@ function n6(e) {
                             },
                             children: (0, r.jsx)(tc.A, { className: nX._W, children: n.name }),
                         }),
-                        null != a && (0, e8.pQ)(a.type)
+                        null != a && (0, e5.pQ)(a.type)
                             ? (0, r.jsx)(eq.A, {
                                   href: t,
                                   onClick: h,
@@ -1702,7 +1702,7 @@ function n6(e) {
     });
     return (0, r.jsx)("div", { className: nX.cm, children: I });
 }
-function n5(e) {
+function n8(e) {
     let { frame: t, application: n, accountLinkUpsellTargetRef: i, isActivityPopoutOpen: s } = e,
         l = a.useMemo(() => ({ start: t.data.connectedSince }), [t.data.connectedSince]),
         o = (0, r.jsxs)(r.Fragment, {
@@ -1722,7 +1722,7 @@ function n5(e) {
                                 if (s) return void m.h.dispatch({ type: "ACTIVITY_POPOUT_WINDOW_OPEN" });
                                 if (t.intent !== t1.sV.MAIN) {
                                     let e = (0, ey.A)(t.surface);
-                                    null != e && (0, e5.pX)(F.BVt.CHANNEL((0, eL.A)(t.surface) ?? F.ME, e));
+                                    null != e && (0, e8.pX)(F.BVt.CHANNEL((0, eL.A)(t.surface) ?? F.ME, e));
                                     return;
                                 }
                                 eb.A.updateFrameLayoutMode({ frameId: t.id, layoutMode: t1.y0.FOCUSED });
@@ -1740,7 +1740,7 @@ function n5(e) {
         });
     return (0, r.jsx)("div", { className: nX.cm, children: o });
 }
-function n8(e) {
+function n5(e) {
     let { streamMetadata: t, accountLinkUpsellTargetRef: n, streamQualityIndicator: i } = e,
         { title: a, sanitizedTitle: s } = (0, e$.A)(t);
     return (0, r.jsxs)("div", {
@@ -1965,14 +1965,14 @@ let n4 = (0, C.A)(function (e) {
                               let { application: t, frame: n } = e;
                               return null != t && null != n && n.applicationId === t.id;
                           })({ application: P, frame: y })
-                        ? (0, r.jsx)(n5, {
+                        ? (0, r.jsx)(n8, {
                               application: P,
                               accountLinkUpsellTargetRef: s,
                               frame: y,
                               isActivityPopoutOpen: K,
                           })
                         : V
-                          ? (0, r.jsx)(n8, {
+                          ? (0, r.jsx)(n5, {
                                 streamMetadata: N,
                                 accountLinkUpsellTargetRef: s,
                                 streamQualityIndicator: j,
@@ -1991,7 +1991,7 @@ let n4 = (0, C.A)(function (e) {
                   className: nX.rf,
                   children: [
                       em,
-                      (0, r.jsx)(t5, {
+                      (0, r.jsx)(t8, {
                           stream: S,
                           canGoLive: k,
                           canGoLiveActivity: U,

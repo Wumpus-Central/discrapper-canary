@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(866665),
     r = n(408278),
     o = n(663341),
@@ -13,13 +13,13 @@ var l = n(477900),
     h = n(603109);
 function E(e) {
     let { channel: t, closePopout: n } = e,
-        s = i.useRef(null),
-        r = i.useRef(0),
-        [o, f] = i.useState(!1),
-        [g, E] = i.useState(!1),
+        s = l.useRef(null),
+        r = l.useRef(0),
+        [o, f] = l.useState(!1),
+        [g, E] = l.useState(!1),
         p = (0, d.Us)() === m.BRT.OVERLAY,
         I = g || o,
-        A = i.useCallback(
+        A = l.useCallback(
             function () {
                 let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "header";
                 (a.Ay.trackWithMetadata(m.HAw.EXPRESSION_PICKER_ADD_EMOJI_CLICKED, {
@@ -33,12 +33,12 @@ function E(e) {
             },
             [t],
         ),
-        y = i.useCallback(
-            async (e, l, i) => {
+        y = l.useCallback(
+            async (e, i, l) => {
                 (E(!0),
                     n(),
                     await (0, c.f)({
-                        userImage: { data: e, file: l, image: i },
+                        userImage: { data: e, file: i, image: l },
                         guildId: t?.guild_id ?? null,
                         analyticsLocation: {
                             section: m.JJy.EXPRESSION_PICKER,
@@ -50,9 +50,9 @@ function E(e) {
             },
             [t, n],
         ),
-        x = (0, l.jsx)("div", {
+        x = (0, i.jsx)("div", {
             className: h.F,
-            children: (0, l.jsx)(u.Ay, { ref: s, onChange: y, setLoading: f, disabled: I }, r.current),
+            children: (0, i.jsx)(u.Ay, { ref: s, onChange: y, setLoading: f, disabled: I }, r.current),
         });
     return { openFilePicker: A, loading: I, isOverlay: p, fileInput: x };
 }
@@ -62,22 +62,22 @@ n.d(
     {
         A: function (e) {
             let { channel: t, closePopout: n } = e,
-                { openFilePicker: i, loading: a, isOverlay: c, fileInput: u } = E({ channel: t, closePopout: n }),
+                { openFilePicker: l, loading: a, isOverlay: c, fileInput: u } = E({ channel: t, closePopout: n }),
                 d = c ? f.intl.string(f.t.RMbedC) : f.intl.string(f.t.iMJO37);
-            return (0, l.jsxs)(l.Fragment, {
+            return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, l.jsx)("div", {
+                    (0, i.jsx)("div", {
                         className: g.FW,
-                        children: (0, l.jsx)(s.m, {
+                        children: (0, i.jsx)(s.m, {
                             text: d,
                             position: "top",
                             ariaHidden: !c,
-                            children: (0, l.jsx)(r.K, {
+                            children: (0, i.jsx)(r.K, {
                                 icon: o.PlusLargeIcon,
                                 variant: "icon-only",
                                 size: "sm",
                                 "aria-label": d,
-                                onClick: () => i("header"),
+                                onClick: () => l("header"),
                                 disabled: a || c,
                             }),
                         }),

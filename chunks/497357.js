@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     LO: "game_M5fVqw",
     Ku: "globalGame_M5fVqw",
     zH: "details_M5fVqw",

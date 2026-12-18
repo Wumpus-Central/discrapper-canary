@@ -1,43 +1,43 @@
-var r = a(115560),
-    i = a(201779),
-    n = a(719718);
-function s() {
+var i = e(115560),
+    n = e(201779),
+    o = e(719718);
+function a() {
     return { completedMs: 0, startedAt: null };
 }
-function c(e) {
-    let { timer: t, isRunning: a } = e;
-    a && null == t.startedAt
-        ? (t.startedAt = Date.now())
-        : a || null == t.startedAt || ((t.completedMs += Date.now() - t.startedAt), (t.startedAt = null));
+function r(t) {
+    let { timer: s, isRunning: e } = t;
+    e && null == s.startedAt
+        ? (s.startedAt = Date.now())
+        : e || null == s.startedAt || ((s.completedMs += Date.now() - s.startedAt), (s.startedAt = null));
 }
-function d(e) {
-    return null != e.startedAt ? e.completedMs + Date.now() - e.startedAt : e.completedMs;
+function p(t) {
+    return null != t.startedAt ? t.completedMs + Date.now() - t.startedAt : t.completedMs;
 }
-let l = new (class {
+let m = new (class {
     sessionId = null;
     stepName = null;
     isForeground = !0;
     isStopped = !0;
-    sessionTimer = s();
-    customizationTimer = s();
-    initialize(e) {
-        let { isForeground: t } = e;
-        ((this.sessionId = (0, r.A)()),
+    sessionTimer = a();
+    customizationTimer = a();
+    initialize(t) {
+        let { isForeground: s } = t;
+        ((this.sessionId = (0, i.A)()),
             (this.stepName = null),
-            (this.isForeground = t),
+            (this.isForeground = s),
             (this.isStopped = !1),
-            (this.sessionTimer = s()),
-            (this.customizationTimer = s()),
+            (this.sessionTimer = a()),
+            (this.customizationTimer = a()),
             this.updateTimers());
     }
-    setStepName(e) {
-        ((this.stepName = e), this.updateTimers());
+    setStepName(t) {
+        ((this.stepName = t), this.updateTimers());
     }
     getStepName() {
         return this.stepName;
     }
-    setForeground(e) {
-        ((this.isForeground = e), this.updateTimers());
+    setForeground(t) {
+        ((this.isForeground = t), this.updateTimers());
     }
     stop() {
         ((this.isStopped = !0), this.updateTimers());
@@ -45,17 +45,17 @@ let l = new (class {
     getAnalyticsProperties() {
         return {
             checkpoint_session_id: this.sessionId,
-            has_personalized_data: null != n.A.stats,
-            checkpoint_availability: n.A.availability,
-            checkpoint_compact_assets: n.A.compactAssets,
-            time_spent_ms: d(this.sessionTimer),
-            customization_time_spent_ms: d(this.customizationTimer),
+            has_personalized_data: null != o.A.stats,
+            checkpoint_availability: o.A.availability,
+            checkpoint_compact_assets: o.A.compactAssets,
+            time_spent_ms: p(this.sessionTimer),
+            customization_time_spent_ms: p(this.customizationTimer),
         };
     }
     updateTimers() {
-        let e = !this.isStopped && this.isForeground;
-        (c({ timer: this.sessionTimer, isRunning: e }),
-            c({ timer: this.customizationTimer, isRunning: e && null != this.stepName && (0, i.Rq)(this.stepName) }));
+        let t = !this.isStopped && this.isForeground;
+        (r({ timer: this.sessionTimer, isRunning: t }),
+            r({ timer: this.customizationTimer, isRunning: t && null != this.stepName && (0, n.Rq)(this.stepName) }));
     }
 })();
-a.d(t, {}, { A: l });
+e.d(s, {}, { A: m });

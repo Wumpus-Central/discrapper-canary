@@ -21,18 +21,18 @@ t.d(
                     onMouseEnter: g,
                     onMouseLeave: C,
                     onClick: x,
-                    ...f
+                    ...p
                 } = e,
-                { parentAnalyticsLocation: p } = (0, r.Ay)(),
+                { parentAnalyticsLocation: f } = (0, r.Ay)(),
                 E = n || t || A,
                 I = h ? u.l : u.A,
                 N = (0, o.A)(n, t, A, m),
-                { events: v, play: j, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
+                { events: j, play: v, Component: _ } = (0, s.L)(E ? "unmute" : "mute"),
                 S = t || A ? a.MicrophoneDenyIcon : _;
             return (
-                l.useEffect(() => () => j(), [j, E]),
+                l.useEffect(() => () => v(), [v, E]),
                 (0, i.jsx)(I, {
-                    ...f,
+                    ...p,
                     iconComponent: S,
                     isTrayButton: !0,
                     caretColor: E ? "red" : "primaryDark",
@@ -40,13 +40,13 @@ t.d(
                     color: E ? "red" : void 0,
                     label: N,
                     onMouseEnter: (e) => {
-                        (g?.(e), v.onMouseEnter());
+                        (g?.(e), j.onMouseEnter());
                     },
                     onMouseLeave: (e) => {
-                        (C?.(e), v.onMouseLeave());
+                        (C?.(e), j.onMouseLeave());
                     },
                     onClick: (e) => {
-                        (x?.(e), (0, c.XJ)(p, c.OP.MIC, n));
+                        (x?.(e), (0, c.XJ)(f, c.OP.MIC, n));
                     },
                 })
             );

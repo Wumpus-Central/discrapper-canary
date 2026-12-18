@@ -19,8 +19,8 @@ var l = n(477900),
     E = n(866665),
     C = n(581925),
     j = n(591106),
-    b = n(79800),
-    I = n(123292),
+    I = n(79800),
+    b = n(123292),
     S = n(43990),
     y = n(775602),
     N = n(943935),
@@ -199,8 +199,8 @@ function Q(e) {
                 E = i.useRef(y.Ay.keyboardModeEnabled),
                 C = i.useRef(!1),
                 j = i.useRef(!1),
-                b = i.useId(),
-                { onPreventIdle: I, onAllowIdle: S } = i.useContext(P.k3),
+                I = i.useId(),
+                { onPreventIdle: b, onAllowIdle: S } = i.useContext(P.k3),
                 N = t && (s || null != u) && !n,
                 _ = m || g || null != u,
                 w = i.useCallback(() => c(null), []),
@@ -290,18 +290,18 @@ function Q(e) {
                 }, [t, n]),
                 i.useEffect(() => {
                     if (!m) return;
-                    let e = `stream-drawing-hover-${b}`;
-                    return (I(e), () => S(e));
-                }, [m, b, I, S]),
+                    let e = `stream-drawing-hover-${I}`;
+                    return (b(e), () => S(e));
+                }, [m, I, b, S]),
                 i.useEffect(() => {
                     if (!N) return;
-                    let e = `stream-drawing-${b}`;
-                    return (I(e), () => S(e));
-                }, [N, b, I, S]),
+                    let e = `stream-drawing-${I}`;
+                    return (b(e), () => S(e));
+                }, [N, I, b, S]),
                 {
                     rootRef: x,
                     entryRef: v,
-                    id: b,
+                    id: I,
                     picker: u,
                     setPicker: c,
                     openPickerWithKeyboard: R,
@@ -459,7 +459,7 @@ function Q(e) {
                                 (ej("pencil"), v("color"));
                             },
                             renderPopout: () =>
-                                (0, l.jsx)(b.H7, {
+                                (0, l.jsx)(I.H7, {
                                     value: (0, h.LX)(em),
                                     onChange: (e) => {
                                         null != n && (0, f.cW)(t, { color: e });
@@ -467,7 +467,7 @@ function Q(e) {
                                     footer: (0, l.jsxs)("div", {
                                         className: $.XR,
                                         children: [
-                                            (0, l.jsx)(I.Q, {
+                                            (0, l.jsx)(b.Q, {
                                                 text: V.intl.string(G.default.Fr1ZLG),
                                                 onClick: (e) => {
                                                     (e.stopPropagation(), null != n && (0, f.cW)(t, { color: void 0 }));
@@ -613,8 +613,8 @@ function J(e) {
             },
             [t],
         ),
-        b = (0, r.bG)([u.A], () => null != u.A.getGuestStreamKey()),
-        I = (0, r.bG)([d.A], () => d.A.getRTCConnection()),
+        I = (0, r.bG)([u.A], () => null != u.A.getGuestStreamKey()),
+        b = (0, r.bG)([d.A], () => d.A.getRTCConnection()),
         S = (0, r.bG)([m.default], () => m.default.getCurrentUser()),
         y = (0, a.Ay)(S?.getAvatarURL(null, 80), "#ffffff", !1);
     return (i.useEffect(() => {
@@ -628,13 +628,13 @@ function J(e) {
               Q,
               {
                   streamKey: t,
-                  connection: I ?? null,
+                  connection: b ?? null,
                   avatarColor: y,
-                  disabled: b || A || !E,
+                  disabled: I || A || !E,
                   zoomed: A,
                   disallowed: !E,
               },
-              b || A || !E ? "disabled" : "enabled",
+              I || A || !E ? "disabled" : "enabled",
           )
         : null;
 }

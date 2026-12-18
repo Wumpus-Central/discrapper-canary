@@ -1,5 +1,5 @@
-o.r(
-    (e.exports = {
+e.r(
+    (r.exports = {
         chip: "chip_DASouH",
         "with-icon": "with-icon_DASouH",
         icon: "icon_DASouH",

@@ -1,48 +1,48 @@
-var t = i(477900);
-i(582128);
-var l = i(503698),
-    a = i.n(l),
-    n = i(633018),
-    c = i(406810),
-    o = i(73510),
-    r = i(374248);
-i.d(
-    s,
+var a = s(477900);
+s(582128);
+var t = s(503698),
+    l = s.n(t),
+    c = s(633018),
+    n = s(406810),
+    o = s(73510),
+    r = s(374248);
+s.d(
+    i,
     {},
     {
         A: function (e) {
             let {
-                    section: s,
-                    className: i,
-                    width: l,
-                    height: d,
-                    padding: u,
+                    section: i,
+                    className: s,
+                    width: t,
+                    height: u,
+                    padding: d,
                     isSelected: h,
                     selectable: p = !1,
-                    ...A
+                    ...b
                 } = e,
-                b = (function (e) {
+                k = (function (e) {
                     switch (e.id) {
                         case o.Ik.BUILT_IN:
-                            return n.SlashBoxIcon;
+                            return c.SlashBoxIcon;
                         case o.Ik.FRECENCY:
-                            return c.ClockIcon;
+                            return n.ClockIcon;
                         default:
                             return;
                     }
-                })(s);
-            return (0, t.jsx)("div", {
-                className: a()(r.iE, i, { [r.rb]: p, [r.wH]: p && h }),
-                style: { width: l, height: d, padding: u ?? 0 },
+                })(i);
+            return (0, a.jsx)("div", {
+                className: l()(r.iE, s, { [r.rb]: p, [r.wH]: p && h }),
+                style: { width: t, height: u, padding: d ?? 0 },
                 children:
-                    null != b
-                        ? (0, t.jsx)(b, {
+                    null != k
+                        ? (0, a.jsx)(k, {
                               className: r.Kk,
                               color: "currentColor",
                               size: "custom",
-                              width: l,
-                              height: d,
-                              ...A,
+                              width: t,
+                              height: u,
+                              ...b,
                           })
                         : null,
             });

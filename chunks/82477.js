@@ -1,4 +1,4 @@
-c.exports = {
+e.exports = {
     $f: "guildIcon_WScet3",
     dK: "mask_WScet3",
     Hj: "guildAcronym_WScet3",

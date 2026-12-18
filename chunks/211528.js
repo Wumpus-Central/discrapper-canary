@@ -6,10 +6,10 @@ var l = a(477900),
     o = a(166532),
     u = a(287809),
     c = a(129230),
-    h = a(240248),
-    d = a(558740),
-    p = a(116673),
-    m = a(942340),
+    d = a(240248),
+    h = a(558740),
+    m = a(116673),
+    p = a(942340),
     C = a(648335),
     A = a(652215),
     E = a(818348),
@@ -20,10 +20,10 @@ let f = { type: "tabs" },
                 paymentMethodOrder: t,
                 wallets: a = [],
                 layout: s = f,
-                customPaymentMethodIdsToSourceTypes: h,
-                analyticsContext: d,
-                options: p,
-                onChange: m,
+                customPaymentMethodIdsToSourceTypes: d,
+                analyticsContext: h,
+                options: m,
+                onChange: p,
                 step: y,
                 ...g
             } = e,
@@ -38,9 +38,9 @@ let f = { type: "tabs" },
             T = n.useCallback(
                 (e) => {
                     if (y !== o.pn.PAYMENT_ELEMENT) return;
-                    let t = (0, C.Wn)(e.value.type, h);
-                    if ((null != m && m(e, t), null != d)) {
-                        let { contextMetadata: a, activitySessionId: l, analyticsData: n } = d,
+                    let t = (0, C.Wn)(e.value.type, d);
+                    if ((null != p && p(e, t), null != h)) {
+                        let { contextMetadata: a, activitySessionId: l, analyticsData: n } = h,
                             r = null != t && t !== E.he.PAYMENT_REQUEST ? C.mr[t] : e.value.type;
                         c.default.track(A.HAw.PAYMENT_ELEMENT_CHANGED, {
                             load_id: a.loadId,
@@ -53,7 +53,7 @@ let f = { type: "tabs" },
                         });
                     }
                 },
-                [m, d, y, h],
+                [p, h, y, d],
             ),
             S = n.useMemo(
                 () => ({
@@ -70,19 +70,19 @@ let f = { type: "tabs" },
             M = n.useMemo(
                 () => ({
                     id: "stripe-payment-element",
-                    options: { layout: s, wallets: S, defaultValues: x, paymentMethodOrder: t, ...p },
+                    options: { layout: s, wallets: S, defaultValues: x, paymentMethodOrder: t, ...m },
                     onChange: T,
                     ...g,
                 }),
-                [s, S, x, p, g, T, t],
+                [s, S, x, m, g, T, t],
             );
         return (0, l.jsx)(r.PaymentElement, { ...M });
     });
 function P(e) {
     let { children: t } = e,
         a = (0, s.S)(),
-        { elementsAppearance: n } = (0, m.E)(),
-        i = (0, d.PU)();
+        { elementsAppearance: n } = (0, p.E)(),
+        i = (0, h.PU)();
     return (0, l.jsx)(r.Elements, {
         stripe: a,
         options: { appearance: n, locale: i, mode: "setup", currency: "usd" },
@@ -90,7 +90,7 @@ function P(e) {
     });
 }
 function _(e) {
-    return null != e && null != e && (!(0, h.uJ)(e.line1) || !(0, h.uJ)(e.city));
+    return null != e && null != e && (!(0, d.uJ)(e.line1) || !(0, d.uJ)(e.city));
 }
 let T = n.memo(function (e) {
     let {
@@ -101,10 +101,10 @@ let T = n.memo(function (e) {
             internalKey: o,
             ...u
         } = e,
-        c = (0, p.z)(),
-        m = null != c && c.length > 0 ? c[0] : (0, h.uJ)(s.country) ? "" : s.country,
+        c = (0, m.z)(),
+        p = null != c && c.length > 0 ? c[0] : (0, d.uJ)(s.country) ? "" : s.country,
         C = n.useMemo(() => {
-            let { name: e, address: t } = (0, d._Z)({ ...s, country: m });
+            let { name: e, address: t } = (0, h._Z)({ ...s, country: p });
             return null != t && _(t)
                 ? {
                       ...(null != e && "" !== e && { name: e }),
@@ -118,9 +118,9 @@ let T = n.memo(function (e) {
                 : null != e && "" !== e
                   ? { name: e }
                   : null != t && null != t.country && i
-                    ? { address: { country: m } }
+                    ? { address: { country: p } }
                     : void 0;
-        }, [s, i, m]),
+        }, [s, i, p]),
         A = n.useMemo(() => (null != c && c.length > 0 ? c : void 0), [c]),
         E = n.useMemo(
             () =>

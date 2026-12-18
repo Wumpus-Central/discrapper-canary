@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     _W: "playback_E0Lm4d",
     ou: "waveform_E0Lm4d",
     RE: "timerGroup_E0Lm4d",

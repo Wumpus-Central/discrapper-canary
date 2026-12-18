@@ -1,62 +1,62 @@
-var a = t(740391),
-    n = t(626970),
-    o = t(9980),
-    s = Math.max,
-    c = Math.min;
-e.exports = function (e, r, t) {
-    var i,
-        u,
-        f,
+var r = n(740391),
+    i = n(626970),
+    a = n(9980),
+    o = Math.max,
+    u = Math.min;
+e.exports = function (e, t, n) {
+    var s,
         l,
-        p,
-        y,
-        h = 0,
-        d = !1,
-        v = !1,
-        b = !0;
+        c,
+        f,
+        d,
+        h,
+        p = 0,
+        m = !1,
+        y = !1,
+        v = !0;
     if ("function" != typeof e) throw TypeError("Expected a function");
-    function w(r) {
-        var t = i,
-            a = u;
-        return ((i = u = void 0), (h = r), (l = e.apply(a, t)));
+    function g(t) {
+        var n = s,
+            r = l;
+        return ((s = l = void 0), (p = t), (f = e.apply(r, n)));
     }
-    function g(e) {
-        var t = e - y,
-            a = e - h;
-        return void 0 === y || t >= r || t < 0 || (v && a >= f);
+    function b(e) {
+        var n = e - h,
+            r = e - p;
+        return void 0 === h || n >= t || n < 0 || (y && r >= c);
     }
-    function m() {
+    function _() {
         var e,
-            t,
-            a,
-            o = n();
-        if (g(o)) return x(o);
-        p = setTimeout(m, ((e = o - y), (t = o - h), (a = r - e), v ? c(a, f - t) : a));
+            n,
+            r,
+            a = i();
+        if (b(a)) return w(a);
+        d = setTimeout(_, ((e = a - h), (n = a - p), (r = t - e), y ? u(r, c - n) : r));
     }
-    function x(e) {
-        return ((p = void 0), b && i) ? w(e) : ((i = u = void 0), l);
+    function w(e) {
+        return ((d = void 0), v && s) ? g(e) : ((s = l = void 0), f);
     }
     function k() {
         var e,
-            t = n(),
-            a = g(t);
-        if (((i = arguments), (u = this), (y = t), a)) {
-            if (void 0 === p) return ((h = e = y), (p = setTimeout(m, r)), d ? w(e) : l);
-            if (v) return (clearTimeout(p), (p = setTimeout(m, r)), w(y));
+            n = i(),
+            r = b(n);
+        if (((s = arguments), (l = this), (h = n), r)) {
+            if (void 0 === d) return ((p = e = h), (d = setTimeout(_, t)), m ? g(e) : f);
+            if (y) return (clearTimeout(d), (d = setTimeout(_, t)), g(h));
         }
-        return (void 0 === p && (p = setTimeout(m, r)), l);
+        return (void 0 === d && (d = setTimeout(_, t)), f);
     }
     return (
-        (r = o(r) || 0),
-        a(t) &&
-            ((d = !!t.leading),
-            (f = (v = "maxWait" in t) ? s(o(t.maxWait) || 0, r) : f),
-            (b = "trailing" in t ? !!t.trailing : b)),
+        (t = a(t) || 0),
+        r(n) &&
+            ((m = !!n.leading),
+            (c = (y = "maxWait" in n) ? o(a(n.maxWait) || 0, t) : c),
+            (v = "trailing" in n ? !!n.trailing : v)),
         (k.cancel = function () {
-            (void 0 !== p && clearTimeout(p), (h = 0), (i = y = u = p = void 0));
+            (void 0 !== d && clearTimeout(d), (p = 0), (s = h = l = d = void 0));
         }),
         (k.flush = function () {
-            return void 0 === p ? l : x(n());
+            return void 0 === d ? f : w(i());
         }),
         k
     );

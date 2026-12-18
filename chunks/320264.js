@@ -8,10 +8,10 @@ n.d(t, {
     vw: () => Q,
     N_: () => Z,
     Q7: () => P,
-    KJ: () => H,
+    KJ: () => B,
     TT: () => q,
     Jv: () => W,
-    M2: () => B,
+    M2: () => H,
 });
 var i = n(477900),
     r = n(582128),
@@ -267,7 +267,7 @@ class F extends r.Component {
         });
     }
 }
-function B(e, t) {
+function H(e, t) {
     let n;
     return (
         ((n = t === e.tag || null == t || "" === t ? e.username : t) === e.username || n === e.id) &&
@@ -275,7 +275,7 @@ function B(e, t) {
         n
     );
 }
-class H extends r.Component {
+class B extends r.Component {
     renderIcon() {
         let { user: e, status: t, isMobile: n } = this.props;
         return (0, i.jsx)("div", {
@@ -290,7 +290,7 @@ class H extends r.Component {
         });
     }
     getDisplayNickname() {
-        return B(this.props.user, this.props.comparator);
+        return H(this.props.user, this.props.comparator);
     }
     renderName() {
         let e,

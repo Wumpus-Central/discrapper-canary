@@ -1,4 +1,4 @@
-let i = (0, n(945810).mj)({
+let r = (0, n(945810).mj)({
     name: "2026-02-game-server-tab-always-on",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -9,7 +9,7 @@ n.d(
     {},
     {
         N: function (e) {
-            return i.useConfig({ location: e }).enabled;
+            return r.useConfig({ location: e }).enabled;
         },
     },
 );

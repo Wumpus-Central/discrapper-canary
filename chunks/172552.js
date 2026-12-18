@@ -1,5 +1,5 @@
-var l = n(129230),
-    i = n(410558),
+var i = n(129230),
+    l = n(410558),
     s = n(361670),
     r = n(652215);
 n.d(
@@ -13,11 +13,11 @@ n.d(
                     a(t);
                     break;
                 case s.Ux.SENDABLE_WITH_PREMIUM:
-                    (l.default.track(r.HAw.PREMIUM_PROMOTION_OPENED, {
+                    (i.default.track(r.HAw.PREMIUM_PROMOTION_OPENED, {
                         location_section: r.JJy.STICKER_PICKER_UPSELL,
                         location_object: r.ZSU.STICKER,
                     }),
-                        (0, i.U)(!0));
+                        (0, l.U)(!0));
                 case s.Ux.SENDABLE_WITH_BOOSTED_GUILD:
                 case s.Ux.NONSENDABLE:
             }

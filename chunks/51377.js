@@ -1,11 +1,11 @@
-W.exports = {
+e.exports = {
     tJ: "contentNarrowWithMedia_KWWX2H contentWithMedia_KWWX2H content_KWWX2H",
     eV: "contentNarrowNoMedia_KWWX2H contentNoMedia_KWWX2H content_KWWX2H",
     HU: "contentWideWithMedia_KWWX2H contentWithMedia_KWWX2H content_KWWX2H",
     II: "contentWideNoMedia_KWWX2H contentNoMedia_KWWX2H content_KWWX2H",
     il: "mediaContainer_KWWX2H",
-    Av: "titleCenter_KWWX2H title_KWWX2H " + o(736541)["body-md/semibold"],
-    gH: "titleLeft_KWWX2H title_KWWX2H " + o(736541)["body-md/semibold"],
+    Av: "titleCenter_KWWX2H title_KWWX2H " + n(736541)["body-md/semibold"],
+    gH: "titleLeft_KWWX2H title_KWWX2H " + n(736541)["body-md/semibold"],
     IF: "bodyCenter_KWWX2H body_KWWX2H",
     If: "bodyLeft_KWWX2H body_KWWX2H",
     Sy: "popoutRoot_KWWX2H",

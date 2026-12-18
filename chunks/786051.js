@@ -26,14 +26,14 @@ n.d(
                     imageSrc: x,
                     animationSrc: I,
                     secondaryButtonText: S,
-                    onSecondaryButtonClick: y,
-                    children: b,
+                    onSecondaryButtonClick: b,
+                    children: y,
                     useReducedMotion: _ = !1,
-                    buttonVariant: v,
+                    buttonVariant: T,
                 } = e,
                 j = (0, a.bG)([m.Ay], () => m.Ay.getState().isMembersOpen);
             if (s.Fr && j) return null;
-            if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(b) });
+            if (null == t) return (0, l.jsx)(l.Fragment, { children: i.Children.only(y) });
             let N = null;
             return (
                 null != x
@@ -73,7 +73,7 @@ n.d(
                                         children: (0, l.jsx)(d.Q, {
                                             textVariant: "body-sm/semibold",
                                             text: S,
-                                            onClick: y,
+                                            onClick: b,
                                         }),
                                     }),
                                 null != A &&
@@ -82,7 +82,7 @@ n.d(
                                         children: (0, l.jsx)(u.$, {
                                             text: A,
                                             size: "sm",
-                                            variant: v ?? "secondary",
+                                            variant: T ?? "secondary",
                                             onClick: E,
                                             loading: C,
                                             icon: f,

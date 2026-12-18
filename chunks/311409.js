@@ -2,44 +2,44 @@ t.d(n, { G: () => E });
 var r = t(477900),
     a = t(582128),
     s = t(503698),
-    l = t.n(s),
-    i = t(148839),
+    i = t.n(s),
+    l = t(148839),
     o = t(140735),
     c = t(291747),
     u = t(406810),
     d = t(116711),
     m = t(834730);
-let f = { day: 86400, hour: 3600, minute: 60, second: 1 };
-function v(e, n) {
+let v = { day: 86400, hour: 3600, minute: 60, second: 1 };
+function f(e, n) {
     let t = e;
     return n.map((e) => {
-        let n = Math.floor(t / f[e]);
-        return ((t -= n * f[e]), { unit: e, value: n });
+        let n = Math.floor(t / v[e]);
+        return ((t -= n * v[e]), { unit: e, value: n });
     });
 }
-var h = t(512368);
-let p = { "overlay-secondary": h.overlaySecondary, "overlay-primary": h.overlayPrimary },
+var p = t(512368);
+let h = { "overlay-secondary": p.overlaySecondary, "overlay-primary": p.overlayPrimary },
     x = { md: "body-sm/semibold", sm: "body-xs/semibold" },
-    N = { md: "xs", sm: "xxs" },
-    y = { timer: c.TimerIcon, "days-left": u.ClockIcon };
+    y = { md: "xs", sm: "xxs" },
+    N = { timer: c.TimerIcon, "days-left": u.ClockIcon };
 function j(e, n, t) {
     let r = e.map((e) => new Intl.NumberFormat(n, { style: "unit", unit: e.unit, unitDisplay: t }).format(e.value));
     return new Intl.ListFormat(n, { style: t, type: "unit" }).format(r);
 }
 function g(e) {
     let { parts: n, locale: t, size: s } = e,
-        l = new Intl.NumberFormat(t, { minimumIntegerDigits: 2 });
+        i = new Intl.NumberFormat(t, { minimumIntegerDigits: 2 });
     return (0, r.jsx)(m.E, {
         tag: "span",
         variant: x[s],
         color: "none",
         tabularNumbers: !0,
-        className: h.digits,
+        className: p.digits,
         children: n.map((e, n) => {
             let { unit: t, value: s } = e;
             return (0, r.jsxs)(
                 a.Fragment,
-                { children: [0 === n ? null : (0, r.jsx)("span", { className: h.separator }), l.format(s)] },
+                { children: [0 === n ? null : (0, r.jsx)("span", { className: p.separator }), i.format(s)] },
                 t,
             );
         }),
@@ -61,22 +61,22 @@ function E(e) {
             let a;
             if ("days-left" === e) {
                 let e = (function (e) {
-                    if (e >= f.day) {
-                        let [n, t] = v(e, ["day", "hour"]);
+                    if (e >= v.day) {
+                        let [n, t] = f(e, ["day", "hour"]);
                         return 1 === n.value && 0 === t.value ? [{ unit: "hour", value: 24 }] : [n, t];
                     }
-                    let n = e >= f.hour || e <= 0 ? "hour" : e >= f.minute ? "minute" : "second";
-                    return v(e, [n]);
+                    let n = e >= v.hour || e <= 0 ? "hour" : e >= v.minute ? "minute" : "second";
+                    return f(e, [n]);
                 })(n);
                 return { visibleParts: e, spokenParts: e };
             }
             let s =
-                ((a = n > 0 && n < f.minute), [...(t ? ["day"] : []), "hour", "minute", ...(r || a ? ["second"] : [])]);
+                ((a = n > 0 && n < v.minute), [...(t ? ["day"] : []), "hour", "minute", ...(r || a ? ["second"] : [])]);
             return {
-                visibleParts: v(n, s),
+                visibleParts: f(n, s),
                 spokenParts: (function (e, n) {
-                    if (n.includes("second") && e < f.minute) return v(e, ["second"]);
-                    let t = v(
+                    if (n.includes("second") && e < v.minute) return f(e, ["second"]);
+                    let t = f(
                             e,
                             n.filter((e) => "second" !== e),
                         ),
@@ -104,17 +104,17 @@ function E(e) {
                         () => clearTimeout(e)
                     );
                 }, [t]);
-                let l = Math.max(0, Math.ceil((t - r) / 1e3)),
-                    o = (0, i.A)(() => n?.()),
+                let i = Math.max(0, Math.ceil((t - r) / 1e3)),
+                    o = (0, l.A)(() => n?.()),
                     c = a.useRef(!1);
                 return (
                     a.useEffect(() => {
                         t > Date.now() && (c.current = !1);
                     }, [t]),
                     a.useEffect(() => {
-                        0 !== l || c.current || ((c.current = !0), o());
-                    }, [l, o]),
-                    l
+                        0 !== i || c.current || ((c.current = !0), o());
+                    }, [i, o]),
+                    i
                 );
             })(n, b),
             s,
@@ -131,17 +131,17 @@ function E(e) {
                       tabularNumbers: !0,
                       children: C.GLOBAL_BANNER_COUNTDOWN_TIME_LEFT(j(_, A, "narrow")),
                   }),
-        B = y[t];
+        B = N[t];
     return (0, r.jsxs)("span", {
         role: "timer",
         "data-countdown-appearance": t,
-        className: h.countdown,
+        className: p.countdown,
         children: [
             (0, r.jsx)(o.A, { children: T }),
             (0, r.jsxs)("span", {
                 "aria-hidden": !0,
-                className: l()(h.pill, h[E], p[I], !u && h.withoutIcon),
-                children: [u ? (0, r.jsx)(B, { size: N[E], color: "currentColor", className: h.icon }) : null, L],
+                className: i()(p.pill, p[E], h[I], !u && p.withoutIcon),
+                children: [u ? (0, r.jsx)(B, { size: y[E], color: "currentColor", className: p.icon }) : null, L],
             }),
         ],
     });

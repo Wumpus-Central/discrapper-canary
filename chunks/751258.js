@@ -1,8 +1,8 @@
 var s = n(478676),
     i = n.n(s),
-    a = n(715943),
-    l = n(966608),
-    o = n(149468),
+    l = n(715943),
+    o = n(966608),
+    a = n(149468),
     r = n(121681),
     c = n(649963),
     u = n(815807),
@@ -23,7 +23,7 @@ let g = /\\([*?+/])/g,
         nick: {
             action(e, t) {
                 let { channel: n } = t;
-                if (null != n.guild_id) return (a.A.changeNickname(n.guild_id, n.id, p.ME, e), { content: "" });
+                if (null != n.guild_id) return (l.A.changeNickname(n.guild_id, n.id, p.ME, e), { content: "" });
             },
         },
         reaction: {
@@ -33,8 +33,8 @@ let g = /\\([*?+/])/g,
                 if (n || !h.A.hasPresent(s.id)) return;
                 let i = h.A.getMessages(s.id).last();
                 if (null == i || null == i.id) return;
-                let a = r.Ay.getDisambiguatedEmojiContext(s.guild_id).getByName(e.trim().slice(2, -1));
-                if (null != a) return ((0, c.BB)(s.id, i.id, (0, u.jq)(a)), { content: "" });
+                let l = r.Ay.getDisambiguatedEmojiContext(s.guild_id).getByName(e.trim().slice(2, -1));
+                if (null != l) return ((0, c.BB)(s.id, i.id, (0, u.jq)(l)), { content: "" });
             },
         },
         searchReplace: {
@@ -44,14 +44,14 @@ let g = /\\([*?+/])/g,
                 if (n) return;
                 let i = h.A.getLastEditableMessage(s.id);
                 if (null == i || null == i.id) return { content: "" };
-                let [a, o, r, c] = Array.from(e.match(this.match.regex) ?? []),
+                let [l, a, r, c] = Array.from(e.match(this.match.regex) ?? []),
                     u = c?.split("") ?? [];
-                ((o = o.replace(g, (e, t) => t)), (r = r.replace(g, (e, t) => t)));
-                let d = u.includes("g") ? i.content.replaceAll(o, r) : i.content.replace(o, r);
+                ((a = a.replace(g, (e, t) => t)), (r = r.replace(g, (e, t) => t)));
+                let d = u.includes("g") ? i.content.replaceAll(a, r) : i.content.replace(a, r);
                 return (
                     (null == d || "" === d.trim()) && 0 === i.attachments.length
-                        ? l.A.deleteMessage(s.id, i.id)
-                        : d !== i.content && l.A.editMessage(s.id, i.id, { content: d }),
+                        ? o.A.deleteMessage(s.id, i.id)
+                        : d !== i.content && o.A.editMessage(s.id, i.id, { content: d }),
                     { content: "" }
                 );
             },
@@ -59,7 +59,7 @@ let g = /\\([*?+/])/g,
         spoiler: { action: (e) => ({ content: (0, p.ZGg)(e).trim() }) },
     };
 function A(e, t, n, s) {
-    return (o.Ay.trackWithMetadata(p.HAw.SLASH_COMMAND_USED, { command: e }), t.action(n, s));
+    return (a.Ay.trackWithMetadata(p.HAw.SLASH_COMMAND_USED, { command: e }), t.action(n, s));
 }
 (Object.setPrototypeOf(m, null),
     n.d(

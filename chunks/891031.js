@@ -1,4 +1,4 @@
-_.r(
+r.r(
     (e.exports = {
         syntaxAfter: "syntaxAfter_nsjAhz",
         syntaxBefore: "syntaxBefore_nsjAhz",

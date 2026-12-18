@@ -18,30 +18,30 @@ var a = n(477900),
     p = n(652215),
     N = n(146587),
     y = n(809401),
-    v = n(379649);
-let T = "VoiceChannelStatusModal";
+    T = n(379649);
+let v = "VoiceChannelStatusModal";
 n.d(
     e,
     {},
     {
         default: function (t) {
-            let { channel: e, transitionState: n, sourceAnalyticsLocations: x, onClose: b } = t,
-                k = (0, h.l)(e),
-                I = (0, l.bG)([f.A], () => f.A.getMediaSessionId()),
-                [m, w] = i.useState(k ?? ""),
+            let { channel: e, transitionState: n, sourceAnalyticsLocations: x, onClose: k } = t,
+                m = (0, h.l)(e),
+                b = (0, l.bG)([f.A], () => f.A.getMediaSessionId()),
+                [w, I] = i.useState(m ?? ""),
                 [O, M] = i.useState(!1),
                 [V, L] = i.useState(null),
                 U = (0, l.bG)([E.default], () => E.default.getCurrentUser()),
                 H = (0, c.Ay)(e),
-                q = m.length > 500;
+                q = w.length > 500;
             function B(t) {
                 L(new s.LG(t, t.status).getAnyErrorMessage());
             }
-            async function G(t) {
-                (m === k && b(), t?.preventDefault(), L(null), M(!0));
-                let n = m.length,
-                    a = m.replace(/<(a)?:[^:]+:[0-9]+>/g, "--").length,
-                    i = A.Ay.parse(e, m),
+            async function R(t) {
+                (w === m && k(), t?.preventDefault(), L(null), M(!0));
+                let n = w.length,
+                    a = w.replace(/<(a)?:[^:]+:[0-9]+>/g, "--").length,
+                    i = A.Ay.parse(e, w),
                     { hasErrors: l } = (function (t) {
                         let { invalidEmojis: n } = t;
                         if (null != n && n.length > 0) {
@@ -57,12 +57,12 @@ n.d(
                             ? (S.default.track(p.HAw.VOICE_CHANNEL_TOPIC_SET, {
                                   guild_id: e.guild_id,
                                   channel_id: e.id,
-                                  media_session_id: I,
+                                  media_session_id: b,
                                   raw_length: n,
                                   text_length: a,
                                   location_stack: x,
                               }),
-                              b())
+                              k())
                             : B(t);
                     } catch (t) {
                         B(t);
@@ -77,29 +77,29 @@ n.d(
                     location_stack: x,
                 });
             }, [e.guild_id, x]);
-            let [R, D] = i.useState((0, g.x7)(m)),
+            let [D, G] = i.useState((0, g.x7)(w)),
                 j = (0, a.jsx)(r.D, {
                     label: N.intl.string(N.t.Fq5lwN),
                     errorMessage: V,
                     children: (0, a.jsx)(_.Ay, {
                         innerClassName: y.Tg,
                         characterCountClassName: y.Dq,
-                        textValue: m,
-                        richValue: R,
+                        textValue: w,
+                        richValue: D,
                         placeholder: N.intl.formatToPlainString(N.t.DUXxBh, { channelName: H }),
                         focused: !0,
                         channel: e,
                         onChange: function (t, e, n) {
-                            (w(e), D(n));
+                            (I(e), G(n));
                         },
                         onSubmit: async function () {
-                            return (q || O || (await G()), Promise.resolve({ shouldClear: !1, shouldRefocus: !0 }));
+                            return (q || O || (await R()), Promise.resolve({ shouldClear: !1, shouldRefocus: !0 }));
                         },
                         type: C.oU.VOICE_CHANNEL_STATUS,
                         canMentionRoles: !1,
                         canMentionChannels: !1,
                         allowNewLines: !1,
-                        parentModalKey: T,
+                        parentModalKey: v,
                         maxCharacterCount: 500,
                         showRemainingCharsAfterCount: 250,
                         emojiPickerCloseOnModalOuterClick: !0,
@@ -107,17 +107,17 @@ n.d(
                 });
             return (0, a.jsx)(u.k, {
                 transitionState: n,
-                onClose: b,
-                graphic: { type: "image", src: v },
+                onClose: k,
+                graphic: { type: "image", src: T },
                 title: N.intl.string(N.t["5CyJBd"]),
                 subtitle: N.intl.string(N.t.NRBYju),
                 actions: [
-                    { variant: "secondary", text: N.intl.string(N.t["ETE/oC"]), onClick: b },
-                    { variant: "primary", loading: O, disabled: q, text: N.intl.string(N.t.XqK2I2), onClick: G },
+                    { variant: "secondary", text: N.intl.string(N.t["ETE/oC"]), onClick: k },
+                    { variant: "primary", loading: O, disabled: q, text: N.intl.string(N.t.XqK2I2), onClick: R },
                 ],
                 children: j,
             });
         },
-        m: T,
+        m: v,
     },
 );

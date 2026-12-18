@@ -1,5 +1,5 @@
 r.r(
-    (i.exports = {
+    (e.exports = {
         indicatorDot: "indicatorDot_SUIihK",
         xs: "xs_SUIihK",
         sm: "sm_SUIihK",

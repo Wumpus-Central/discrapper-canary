@@ -12,8 +12,8 @@ n.d(
     {
         A: function (e) {
             let { attachment: t, messageId: n, channelId: d, guildId: m, width: f, height: p } = e,
-                g = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
-                h = i.useMemo(() => (0, u.Vi)(t), [t]),
+                h = (0, l.bG)([r.A], () => (null != d && null != n ? r.A.getMessage(d, n) : void 0), [d, n]),
+                g = i.useMemo(() => (0, u.Vi)(t), [t]),
                 { enableDistributedClips: A } = o.A.useConfig({ location: "useMultiSourceConfig" }),
                 C = (0, l.bG)([s.Ay], () => s.Ay.getMatchingPOVReferences(t.id), [t.id]),
                 E = (0, l.yK)([r.A], () =>
@@ -34,10 +34,10 @@ n.d(
                             width: t.width,
                             height: t.height,
                             label: t.title,
-                            owner: { avatarUrl: g?.author?.getAvatarURL(m, 48) ?? "", name: g?.author?.username ?? "" },
+                            owner: { avatarUrl: h?.author?.getAvatarURL(m, 48) ?? "", name: h?.author?.username ?? "" },
                         },
                         subSources: C.flatMap((e) => {
-                            if (null == h) return [];
+                            if (null == g) return [];
                             let t = E.find((t) => t.id === e.messageId && t.channel_id === e.channelId);
                             if (null == t) return [];
                             let n = t.attachments.find((t) => t.id === e.attachmentId);
@@ -47,7 +47,7 @@ n.d(
                                       id: n.id,
                                       url: n.url,
                                       durationSec: e.endTimestamp / 1e3 - e.startTimestamp / 1e3,
-                                      startSec: e.startTimestamp / 1e3 - h.startTimestamp / 1e3,
+                                      startSec: e.startTimestamp / 1e3 - g.startTimestamp / 1e3,
                                       poster: (0, c.s)(n.proxy_url, n, f, p, "webp"),
                                       width: n.width,
                                       height: n.height,
@@ -57,7 +57,7 @@ n.d(
                         }),
                         activeSourceId: t.id,
                     };
-            }, [C, t, m, E, g, h, A, f, p]);
+            }, [C, t, m, E, h, g, A, f, p]);
         },
     },
 );

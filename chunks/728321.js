@@ -1,96 +1,96 @@
-var i = n(477900),
-    r = n(582128),
-    l = n(621466),
-    s = n(855986),
-    a = n(531685),
-    o = n(787541),
-    u = n(600160),
-    d = n(179913);
-class c extends r.Component {
+var n = i(477900),
+    s = i(582128),
+    o = i(621466),
+    r = i(855986),
+    l = i(531685),
+    a = i(787541),
+    c = i(600160),
+    u = i(179913);
+class p extends s.Component {
     static defaultProps = { position: "top", offsetX: 0, offsetY: 0, autoInvert: !0 };
     componentDidMount() {
-        let { visible: e, inlineSpecs: t } = this.props;
-        null == t && this.show(e);
+        let { visible: t, inlineSpecs: e } = this.props;
+        null == e && this.show(t);
     }
     componentWillUnmount() {
-        let { inlineSpecs: e } = this.props;
-        null == e && this.show(!1);
+        let { inlineSpecs: t } = this.props;
+        null == t && this.show(!1);
     }
-    componentDidUpdate(e) {
-        let { position: t, offsetX: n, offsetY: i, tutorialId: r, visible: l, windowSize: s } = e;
-        r !== this.props.tutorialId
-            ? o.jD(r)
-            : (l !== this.props.visible ||
-                  t !== this.props.position ||
-                  n !== this.props.offsetX ||
-                  i !== this.props.offsetY ||
-                  s !== this.props.windowSize) &&
+    componentDidUpdate(t) {
+        let { position: e, offsetX: i, offsetY: n, tutorialId: s, visible: o, windowSize: r } = t;
+        s !== this.props.tutorialId
+            ? a.jD(s)
+            : (o !== this.props.visible ||
+                  e !== this.props.position ||
+                  i !== this.props.offsetX ||
+                  n !== this.props.offsetY ||
+                  r !== this.props.windowSize) &&
               this.show(this.props.visible);
     }
-    show(e) {
+    show(t) {
         let {
-            childRef: t,
-            tutorialId: n,
-            position: i,
-            offsetX: r,
-            offsetY: s,
-            visible: a,
-            inlineSpecs: u,
-            autoInvert: d,
+            childRef: e,
+            tutorialId: i,
+            position: n,
+            offsetX: s,
+            offsetY: r,
+            visible: l,
+            inlineSpecs: c,
+            autoInvert: u,
         } = this.props;
-        if (e && null == u) {
-            let e = t?.current;
-            if (!(0, l.vq)(e)) return;
-            let { top: a, left: u, right: c, bottom: h } = e.getBoundingClientRect();
-            o.WU(n, {
-                position: i,
-                targetWidth: c - u,
-                targetHeight: h - a,
-                autoInvert: d,
-                origin: { x: u, y: a },
-                offset: { x: r, y: s },
+        if (t && null == c) {
+            let t = e?.current;
+            if (!(0, o.vq)(t)) return;
+            let { top: l, left: c, right: p, bottom: d } = t.getBoundingClientRect();
+            a.WU(i, {
+                position: n,
+                targetWidth: p - c,
+                targetHeight: d - l,
+                autoInvert: u,
+                origin: { x: c, y: l },
+                offset: { x: s, y: r },
             });
-        } else a && o.jD(n);
+        } else l && a.jD(i);
     }
     render() {
         let {
-                inlineSpecs: e,
-                tutorialId: t,
-                children: n,
-                visible: l,
-                windowFocused: s,
-                position: a,
-                autoInvert: o,
+                inlineSpecs: t,
+                tutorialId: e,
+                children: i,
+                visible: o,
+                windowFocused: r,
+                position: l,
+                autoInvert: a,
             } = this.props,
-            c = d.A.getData()[t];
-        return null != e && null != c
-            ? (0, i.jsxs)(i.Fragment, {
+            p = u.A.getData()[e];
+        return null != t && null != p
+            ? (0, n.jsxs)(n.Fragment, {
                   children: [
-                      n,
-                      l &&
-                          (0, i.jsx)(u.Y, {
-                              autoInvert: o,
-                              position: a,
-                              tutorialId: t,
-                              tutorialDefinition: c,
-                              focused: s,
-                              ...e,
+                      i,
+                      o &&
+                          (0, n.jsx)(c.Y, {
+                              autoInvert: a,
+                              position: l,
+                              tutorialId: e,
+                              tutorialDefinition: p,
+                              focused: r,
+                              ...t,
                           }),
                   ],
               })
-            : r.Children.only(n);
+            : s.Children.only(i);
     }
 }
-n.d(
-    t,
+i.d(
+    e,
     {},
     {
-        A: function (e) {
-            let { tutorialId: t, disabled: n } = e,
-                r = (0, s.bG)([d.A], () => !n && d.A.shouldShow(t), [n, t]),
-                l = (0, s.bG)([a.A], () => a.A.isFocused()),
-                o = (0, s.bG)([a.A], () => a.A.windowSize(), []);
-            return (0, i.jsx)(c, { ...e, visible: r, windowFocused: l, windowSize: o });
+        A: function (t) {
+            let { tutorialId: e, disabled: i } = t,
+                s = (0, r.bG)([u.A], () => !i && u.A.shouldShow(e), [i, e]),
+                o = (0, r.bG)([l.A], () => l.A.isFocused()),
+                a = (0, r.bG)([l.A], () => l.A.windowSize(), []);
+            return (0, n.jsx)(p, { ...t, visible: s, windowFocused: o, windowSize: a });
         },
     },
 );

@@ -25,8 +25,8 @@ n.d(
                 {
                     joinRequest: I,
                     isModmin: S,
-                    guildId: y,
-                    maxMembers: b,
+                    guildId: b,
+                    maxMembers: y,
                 } = (0, i.cf)([m.A, d.A, u.A], () => {
                     let e = m.A.getRequest(x),
                         t = d.A.getGuild(e?.guildId);
@@ -37,12 +37,12 @@ n.d(
                         maxMembers: t?.maxMembers,
                     };
                 }),
-                _ = (0, i.bG)([c.A], () => (null != y ? c.A.getMemberCount(y) : 0)),
-                v = null != b && (_ ?? 0) >= b,
+                _ = (0, i.bG)([c.A], () => (null != b ? c.A.getMemberCount(b) : 0)),
+                T = null != y && (_ ?? 0) >= y,
                 {
                     approveRequest: j,
                     rejectRequest: N,
-                    submitting: T,
+                    submitting: v,
                 } = (0, p.W)(I?.guildId, I?.userId, I?.joinRequestId);
             return null != I && I.applicationStatus === g.B5.SUBMITTED && S
                 ? (0, l.jsxs)("div", {
@@ -50,14 +50,14 @@ n.d(
                       children: [
                           (0, l.jsx)(s.m, {
                               text: f.intl.string(f.t.cdPGbE),
-                              shouldShow: v,
+                              shouldShow: T,
                               children: (0, l.jsx)(a.$, {
                                   variant: "active",
                                   size: "sm",
                                   text: f.intl.string(f.t.BzjDQJ),
-                                  loading: T,
+                                  loading: v,
                                   onClick: j,
-                                  disabled: v,
+                                  disabled: T,
                               }),
                           }),
                           (0, l.jsx)(a.$, {
@@ -65,7 +65,7 @@ n.d(
                               size: "sm",
                               text: f.intl.string(f.t.hDtbsz),
                               onClick: N,
-                              disabled: T,
+                              disabled: v,
                           }),
                           n &&
                               (0, l.jsx)(a.$, {

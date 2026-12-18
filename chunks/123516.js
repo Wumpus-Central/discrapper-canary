@@ -1,6 +1,6 @@
 var i = n(778858),
-    r = n(648787),
-    l = n(463347),
+    l = n(648787),
+    r = n(463347),
     s = n(46653),
     a = n(71393);
 let o = new Map();
@@ -10,9 +10,9 @@ n.d(
     {
         A: function (e) {
             if (null != a.A.getGuild(e)) return Promise.resolve(!0);
-            if ((0, r.s8)(e)) return Promise.resolve(!1);
+            if ((0, l.s8)(e)) return Promise.resolve(!1);
             let t = s.default.getSessionId();
-            if (!(0, l.nn)(e) || null == t) return Promise.resolve(!1);
+            if (!(0, r.nn)(e) || null == t) return Promise.resolve(!1);
             let n = `${t}:${e}`,
                 u = o.get(n);
             return (

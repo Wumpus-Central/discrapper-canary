@@ -1,4 +1,4 @@
-r.exports = {
+e.exports = {
     qV: "inspector_1bDrGE",
     FZ: "graphicPrimary_1bDrGE",
     vK: "graphicSecondary_1bDrGE",

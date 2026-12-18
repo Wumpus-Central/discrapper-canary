@@ -1,141 +1,141 @@
-n(321073);
-var l = n(477900),
-    r = n(582128),
-    i = n(503698),
-    a = n.n(i),
-    o = n(621466),
-    s = n(123292),
-    u = n(770178),
-    c = n(688810),
-    d = n(183555),
-    f = n(100663),
-    h = n(501925),
-    A = n(900179),
-    S = n(146587),
-    T = n(975316);
-let m = r.memo(function (e) {
+t(321073);
+var l = t(477900),
+    a = t(582128),
+    r = t(503698),
+    i = t.n(r),
+    s = t(621466),
+    o = t(123292),
+    u = t(770178),
+    c = t(688810),
+    d = t(183555),
+    S = t(100663),
+    f = t(501925),
+    A = t(900179),
+    T = t(146587),
+    h = t(975316);
+let m = a.memo(function (e) {
     let {
-            userId: t,
-            userBio: n,
-            onClose: i,
+            userId: n,
+            userBio: t,
+            onClose: r,
             animateOnHoverOrFocusOnly: m = !1,
-            isHoveringOrFocusing: g = !1,
-            hidePersonalInformation: x = !1,
-            hideRestrictedProfile: E = !1,
-            viewFullBioDisabled: p = !1,
+            isHoveringOrFocusing: x = !1,
+            hidePersonalInformation: p = !1,
+            hideRestrictedProfile: R = !1,
+            viewFullBioDisabled: g = !1,
         } = e,
-        { context: R } = (0, d.NJ)(),
+        { context: E } = (0, d.NJ)(),
         { analyticsLocations: C } = (0, c.Ay)(),
-        [y, v] = r.useState(!1),
-        [j, N] = r.useState(null),
-        P = r.useRef(null),
-        b = r.useRef(null),
-        I = r.useRef(null),
-        _ = r.useCallback((e) => {
-            let t = e.style.maxHeight,
-                { scrollTop: n } = e;
+        [j, y] = a.useState(!1),
+        [N, b] = a.useState(null),
+        v = a.useRef(null),
+        P = a.useRef(null),
+        I = a.useRef(null),
+        _ = a.useCallback((e) => {
+            let n = e.style.maxHeight,
+                { scrollTop: t } = e;
             e.style.maxHeight = "";
             let l =
                     e.getBoundingClientRect().height > 57.75
                         ? (function (e) {
-                              let t = [],
-                                  n = e.ownerDocument.createRange(),
+                              let n = [],
+                                  t = e.ownerDocument.createRange(),
                                   l = e.ownerDocument.createTreeWalker(
                                       e,
                                       NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT,
                                   );
                               for (let e = l.nextNode(); null != e; e = l.nextNode())
                                   e.nodeType === Node.TEXT_NODE
-                                      ? (n.selectNodeContents(e), t.push(...Array.from(n.getClientRects())))
-                                      : (0, o.vq)(e, HTMLImageElement) && t.push(e.getBoundingClientRect());
-                              t.sort((e, t) => e.top - t.top);
-                              let r = 0,
-                                  i = -1 / 0;
-                              for (let n of t)
-                                  if (0 !== n.height) {
-                                      if (n.top < i - 1) {
-                                          i = Math.max(i, n.bottom);
+                                      ? (t.selectNodeContents(e), n.push(...Array.from(t.getClientRects())))
+                                      : (0, s.vq)(e, HTMLImageElement) && n.push(e.getBoundingClientRect());
+                              n.sort((e, n) => e.top - n.top);
+                              let a = 0,
+                                  r = -1 / 0;
+                              for (let t of n)
+                                  if (0 !== t.height) {
+                                      if (t.top < r - 1) {
+                                          r = Math.max(r, t.bottom);
                                           continue;
                                       }
-                                      if (3 === r) return n.top - e.getBoundingClientRect().top + e.scrollTop;
-                                      (r++, (i = n.bottom));
+                                      if (3 === a) return t.top - e.getBoundingClientRect().top + e.scrollTop;
+                                      (a++, (r = t.bottom));
                                   }
                               return null;
                           })(e)
                         : null,
-                r = null == l && e.scrollHeight - e.clientHeight > 1;
-            ((e.style.maxHeight = t), (e.scrollTop = n), N(l), v(r));
+                a = null == l && e.scrollHeight - e.clientHeight > 1;
+            ((e.style.maxHeight = n), (e.scrollTop = t), b(l), y(a));
         }, []),
-        L = r.useCallback((e) => {
-            P.current = e;
-            let t = e?.firstElementChild;
-            ((b.current = (0, o.vq)(t, HTMLElement) ? t : null), null == e && (I.current = null));
+        U = a.useCallback((e) => {
+            v.current = e;
+            let n = e?.firstElementChild;
+            ((P.current = (0, s.vq)(n, HTMLElement) ? n : null), null == e && (I.current = null));
         }, []),
-        M = r.useCallback(
+        L = a.useCallback(
             (e) => {
-                let { width: t, height: n } = e.contentRect,
+                let { width: n, height: t } = e.contentRect,
                     l = I.current;
-                (null == l || l.width !== t || l.height !== n) &&
-                    null != P.current &&
-                    ((I.current = { width: t, height: n }), _(P.current));
+                (null == l || l.width !== n || l.height !== t) &&
+                    null != v.current &&
+                    ((I.current = { width: n, height: t }), _(v.current));
             },
             [_],
         ),
-        U = !x && null != n && "" !== n;
+        V = !p && null != t && "" !== t;
     if (
-        ((0, u.g)(b, M, [U]),
-        r.useLayoutEffect(() => {
-            null != P.current && _(P.current);
-        }, [_, n, U]),
-        x || null == n || "" === n)
+        ((0, u.g)(P, L, [V]),
+        a.useLayoutEffect(() => {
+            null != v.current && _(v.current);
+        }, [_, t, V]),
+        p || null == t || "" === t)
     )
         return null;
-    let w = y || null != j;
+    let M = j || null != N;
     return (0, l.jsxs)(A.A, {
-        heading: S.intl.string(S.t.ZzAR2Y),
+        heading: T.intl.string(T.t.ZzAR2Y),
         hideHeading: !0,
         children: [
             (0, l.jsx)("div", {
-                ref: L,
-                className: a()(T.mA, w && T.ps),
-                style: null != j ? { maxHeight: j } : void 0,
+                ref: U,
+                className: i()(h.mA, M && h.ps),
+                style: null != N ? { maxHeight: N } : void 0,
                 onBlur: function (e) {
-                    null == P.current ||
-                        P.current.contains(e.relatedTarget) ||
-                        (null == P.current.querySelector('[aria-expanded="true"][aria-controls]') &&
-                            (P.current.scrollTop = 0));
+                    null == v.current ||
+                        v.current.contains(e.relatedTarget) ||
+                        (null == v.current.querySelector('[aria-expanded="true"][aria-controls]') &&
+                            (v.current.scrollTop = 0));
                 },
-                children: (0, l.jsx)(h.A, {
-                    userId: t,
-                    guildId: R?.guildId,
-                    userBio: n,
+                children: (0, l.jsx)(f.A, {
+                    userId: n,
+                    guildId: E?.guildId,
+                    userBio: t,
                     setLineClamp: !1,
                     textColor: "text-strong",
                     animateOnHoverOrFocusOnly: m,
-                    isHoveringOrFocusing: g,
+                    isHoveringOrFocusing: x,
                 }),
             }),
-            w &&
+            M &&
                 (0, l.jsx)("div", {
-                    className: T.HV,
-                    children: (0, l.jsx)(s.Q, {
+                    className: h.HV,
+                    children: (0, l.jsx)(o.Q, {
                         textVariant: "body-xs/normal",
                         size: "sm",
                         variant: "secondary",
-                        text: S.intl.string(S.t.YDiPq8),
+                        text: T.intl.string(T.t.YDiPq8),
                         onClick: function () {
-                            (i?.(),
-                                (0, f.openUserProfileModal)({
-                                    ...R,
-                                    userId: t,
-                                    hideRestrictedProfile: E,
+                            (r?.(),
+                                (0, S.openUserProfileModal)({
+                                    ...E,
+                                    userId: n,
+                                    hideRestrictedProfile: R,
                                     sourceAnalyticsLocations: C,
                                 }));
                         },
-                        disabled: p,
+                        disabled: g,
                     }),
                 }),
         ],
     });
 });
-n.d(t, {}, { A: m });
+t.d(n, {}, { A: m });

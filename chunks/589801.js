@@ -1,4 +1,4 @@
-l.exports = {
+e.exports = {
     Os: "group_3lradj",
     as: "large_3lradj",
     EX: "small_3lradj",

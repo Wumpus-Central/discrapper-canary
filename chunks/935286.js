@@ -1,36 +1,36 @@
-n.r(t);
-var l = n(477900);
-n(582128);
-var r = n(646514),
-    i = n(996682),
-    a = n(27989);
-n.d(
+h.r(t);
+var i = h(477900);
+h(582128);
+var l = h(646514),
+    a = h(996682),
+    r = h(27989);
+h.d(
     t,
     {},
     {
-        ArrowSmallRightIcon: function (e) {
+        ArrowSmallRightIcon: function (s) {
             let {
                     size: t = "md",
-                    width: n,
-                    height: o,
-                    color: u = r.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: s = "",
-                    ...c
-                } = e,
-                f = (0, a.J)(t),
-                p = f?.width ?? n,
-                d = f?.height ?? o;
-            return (0, l.jsx)("svg", {
-                ...(0, i.A)(c),
+                    width: h,
+                    height: e,
+                    color: c = l.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: n = "",
+                    ...o
+                } = s,
+                d = (0, r.J)(t),
+                p = d?.width ?? h,
+                w = d?.height ?? e;
+            return (0, i.jsx)("svg", {
+                ...(0, a.A)(o),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: p,
-                height: d,
+                height: w,
                 fill: "none",
                 viewBox: "0 0 24 24",
-                children: (0, l.jsx)("path", {
-                    fill: "string" == typeof u ? u : u.css,
+                children: (0, i.jsx)("path", {
+                    fill: "string" == typeof c ? c : c.css,
                     d: "M20.7 12.7a1 1 0 0 0 0-1.4l-5-5a1 1 0 1 0-1.4 1.4l3.29 3.3H4a1 1 0 1 0 0 2h13.59l-3.3 3.3a1 1 0 0 0 1.42 1.4l5-5Z",
-                    className: s,
+                    className: n,
                 }),
             });
         },

@@ -1,22 +1,22 @@
-var d = a(477900);
-a(582128);
-var e = a(534514),
-    r = a(834730),
-    n = a(331322),
-    c = a(187586);
-a.d(
-    i,
+var r = e(477900);
+e(582128);
+var t = e(534514),
+    a = e(834730),
+    u = e(331322),
+    s = e(187586);
+e.d(
+    n,
     {},
     {
-        A: function (s) {
-            let { title: i, description: a, titleId: l, trailing: t } = s,
-                h = (0, d.jsx)(e.D, { id: l, variant: "heading-md/semibold", children: i }),
-                o = (0, d.jsx)(r.E, { variant: "body-sm/normal", color: "text-subtle", children: a });
-            return null == t
-                ? (0, d.jsxs)(n.B, { gap: 4, children: [h, o] })
-                : (0, d.jsxs)("div", {
-                      className: c.L,
-                      children: [h, (0, d.jsx)("div", { className: c.Z, children: t }), o],
+        A: function (l) {
+            let { title: n, description: e, titleId: i, trailing: c } = l,
+                o = (0, r.jsx)(t.D, { id: i, variant: "heading-md/semibold", children: n }),
+                d = (0, r.jsx)(a.E, { variant: "body-sm/normal", color: "text-subtle", children: e });
+            return null == c
+                ? (0, r.jsxs)(u.B, { gap: 4, children: [o, d] })
+                : (0, r.jsxs)("div", {
+                      className: s.L,
+                      children: [o, (0, r.jsx)("div", { className: s.Z, children: c }), d],
                   });
         },
     },

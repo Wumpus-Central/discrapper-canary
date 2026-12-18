@@ -1,13 +1,13 @@
 n(321073);
 var i = n(855986),
-    r = n(451988),
-    l = n(73153),
+    l = n(451988),
+    r = n(73153),
     s = n(308368),
     a = n(290863),
     o = n(487887);
 let u = {},
     d = {},
-    c = new r.J_(3e3, function () {
+    c = new l.J_(3e3, function () {
         let e = [];
         for (let [t, n] of Object.entries(d)) (e.push(n), (u[t] = n), delete d[t]);
         0 !== e.length && s.A.subscribeActivities(e);
@@ -17,10 +17,10 @@ function h(e) {
     let i = ((t = e.applicationId), (n = e.partyId), `${t}:${n}`);
     return i in u || i in d;
 }
-function f() {
+function g() {
     ((u = {}), (d = {}));
 }
-class g extends i.Ay.Store {
+class f extends i.Ay.Store {
     static displayName = "PresenceSubscriptionsStore";
     initialize() {
         this.waitFor(a.A);
@@ -29,7 +29,7 @@ class g extends i.Ay.Store {
         return h(e);
     }
 }
-let A = new g(l.h, {
+let A = new f(r.h, {
     PRESENCE_SUBSCRIPTIONS_ADD: function (e) {
         let { subscription: t } = e,
             n = (function () {
@@ -39,18 +39,18 @@ let A = new g(l.h, {
                 for (let [n, i] of Object.entries(d)) i.expiresAt < t && (delete d[n], (e = !0));
                 return e;
             })(),
-            { userId: i, applicationId: r, partyId: l, messageId: s, channelId: a, inviteTime: f } = t;
-        if (h(t) || f + o.dm < Date.now()) return n;
-        let g = `${r}:${l}`,
+            { userId: i, applicationId: l, partyId: r, messageId: s, channelId: a, inviteTime: g } = t;
+        if (h(t) || g + o.dm < Date.now()) return n;
+        let f = `${l}:${r}`,
             A = o.dm + Date.now();
         return (
-            (d[g] = { userId: i, applicationId: r, partyId: l, messageId: s, channelId: a, expiresAt: A }),
+            (d[f] = { userId: i, applicationId: l, partyId: r, messageId: s, channelId: a, expiresAt: A }),
             c.delay(),
             !0
         );
     },
-    CONNECTION_OPEN: f,
-    CONNECTION_RESUMED: f,
+    CONNECTION_OPEN: g,
+    CONNECTION_RESUMED: g,
     LOGOUT: function () {
         ((u = {}), (d = {}));
     },

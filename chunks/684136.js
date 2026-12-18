@@ -1,34 +1,34 @@
-var t,
-    r = n(477900);
-n(582128);
-var i = n(503698),
-    o = n.n(i),
-    a = n(607399),
-    s = n(939249),
-    u = n(285796),
-    d = n(789645),
-    c = n(834730),
-    T = n(146587),
-    E = n(563744),
-    I = (((t = I || {}).DEFAULT = ""), (t.BOLD = "Bold"), (t.SOLID = "Solid"), t);
-function N(e) {
-    let { closeAction: l, variant: n = "", keybind: t, className: i } = e;
-    return (0, r.jsxs)("div", {
-        className: o()(E.kL, i),
+var l,
+    s = a(477900);
+a(582128);
+var d = a(503698),
+    n = a.n(d),
+    c = a(607399),
+    e = a(939249),
+    o = a(285796),
+    t = a(789645),
+    h = a(834730),
+    u = a(146587),
+    p = a(563744),
+    m = (((l = m || {}).DEFAULT = ""), (l.BOLD = "Bold"), (l.SOLID = "Solid"), l);
+function C(i) {
+    let { closeAction: r, variant: a = "", keybind: l, className: d } = i;
+    return (0, s.jsxs)("div", {
+        className: n()(p.kL, d),
         children: [
-            (0, r.jsx)(s.D, {
-                className: o()(E.b, { [E.EH]: "Bold" === n, [E.O3]: "Solid" === n }),
-                onClick: l,
-                "aria-label": T.intl.string(T.t.cpT0Cq),
+            (0, s.jsx)(e.D, {
+                className: n()(p.b, { [p.EH]: "Bold" === a, [p.O3]: "Solid" === a }),
+                onClick: r,
+                "aria-label": u.intl.string(u.t.cpT0Cq),
                 children:
-                    "Solid" === n
-                        ? (0, r.jsx)(u.CircleXIcon, { size: "md", color: "currentColor", "aria-hidden": !0 })
-                        : (0, r.jsx)(d.XSmallIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
+                    "Solid" === a
+                        ? (0, s.jsx)(o.CircleXIcon, { size: "md", color: "currentColor", "aria-hidden": !0 })
+                        : (0, s.jsx)(t.XSmallIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
             }),
-            a.Fr
+            c.Fr
                 ? null
-                : (0, r.jsx)(c.E, { variant: "body-xs/semibold", className: E.P, "aria-hidden": !0, children: t }),
+                : (0, s.jsx)(h.E, { variant: "body-xs/semibold", className: p.P, "aria-hidden": !0, children: l }),
         ],
     });
 }
-((N.Variants = I), n.d(l, {}, { A: N }));
+((C.Variants = m), a.d(r, {}, { A: C }));

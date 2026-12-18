@@ -1,13 +1,13 @@
-var i,
-    r =
-        (((i = {}).DIRECT = "direct"),
-        (i.ROLE = "role"),
-        (i.EVERYONE = "everyone"),
-        (i.UNKNOWN = "unknown"),
-        (i.LOW_IMPORTANCE = "lowImportance"),
-        i);
+var r,
+    o =
+        (((r = {}).DIRECT = "direct"),
+        (r.ROLE = "role"),
+        (r.EVERYONE = "everyone"),
+        (r.UNKNOWN = "unknown"),
+        (r.LOW_IMPORTANCE = "lowImportance"),
+        r);
 let a = ["direct", "everyone", "role", "lowImportance"];
-function s(e) {
+function i(e) {
     return a.find((t) => (e[t] ?? 0) > 0) ?? "unknown";
 }
 n.d(
@@ -17,9 +17,9 @@ n.d(
         U0: function (e) {
             let t = {};
             for (let n of e) t[n] = (t[n] ?? 0) + 1;
-            return s(t);
+            return i(t);
         },
-        eN: r,
-        wF: s,
+        eN: o,
+        wF: i,
     },
 );

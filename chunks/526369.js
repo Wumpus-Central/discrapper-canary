@@ -8,19 +8,19 @@ var i = n(477900),
     c = n(933958),
     d = n(782091),
     u = n(139286),
-    h = n(628983),
-    p = n(826673),
-    m = n(855687),
-    A = n(267102),
-    f = n(511205),
-    g = n(530804),
-    x = n(71393),
-    C = n(576705),
-    y = n(686502),
-    I = n(175203),
-    j = n(263854),
-    v = n(652215),
-    N = n(886179);
+    p = n(628983),
+    h = n(826673),
+    A = n(855687),
+    m = n(267102),
+    g = n(511205),
+    x = n(530804),
+    C = n(71393),
+    f = n(576705),
+    I = n(686502),
+    N = n(175203),
+    E = n(263854),
+    y = n(652215),
+    j = n(886179);
 n.d(
     t,
     {},
@@ -29,52 +29,52 @@ n.d(
             let {
                     participants: t,
                     onClick: n,
-                    onDoubleClick: E,
-                    onContextMenu: b,
-                    channel: S,
-                    className: T,
-                    inCall: _,
-                    totalNumberOfParticipants: R,
-                    popoutType: O,
+                    onDoubleClick: T,
+                    onContextMenu: _,
+                    channel: v,
+                    className: S,
+                    inCall: P,
+                    totalNumberOfParticipants: O,
+                    popoutType: R,
                 } = e,
-                L = (0, A.Us)() === v.BRT.POPOUT,
-                P = (0, r.bG)([x.A], () => x.A.getGuild(S.guild_id), [S.guild_id]),
-                { dismissedActivityEntryPointTileChannel: w } = (0, j.P)(),
-                M = (0, r.bG)([h.A], () => h.A.getUserParticipantCount(S.id), [S]),
-                U = (0, g.vp)(S.id, t),
+                L = (0, m.Us)() === y.BRT.POPOUT,
+                b = (0, r.bG)([C.A], () => C.A.getGuild(v.guild_id), [v.guild_id]),
+                { dismissedActivityEntryPointTileChannel: U } = (0, E.P)(),
+                M = (0, r.bG)([p.A], () => p.A.getUserParticipantCount(v.id), [v]),
+                w = (0, x.vp)(v.id, t),
                 D = l.useCallback(() => {
                     (0, s.r)(() => {
-                        j.P.setState({ dismissedActivityEntryPointTileChannel: S.id });
+                        E.P.setState({ dismissedActivityEntryPointTileChannel: v.id });
                     });
-                }, [S.id]);
+                }, [v.id]);
             l.useEffect(() => {
-                null != w &&
-                    S.id !== w &&
+                null != U &&
+                    v.id !== U &&
                     (0, s.r)(() => {
-                        j.P.setState({ dismissedActivityEntryPointTileChannel: null });
+                        E.P.setState({ dismissedActivityEntryPointTileChannel: null });
                     });
-            }, [S.id, w]);
-            let V = (0, r.bG)([C.A], () => S.isPrivate() || (0, m.K)(C.A, P, S), [P, S]),
-                G = P?.afkChannelId === S.id,
-                k = S.userLimit <= 0 || S.userLimit > 1,
-                B = (0, r.bG)([c.Ay], () => c.Ay.getEmbeddedActivitiesForChannel(S.id).length <= 0),
-                F = (0, p.HX)(o.M.VC_TILE_ACTIVITIES_ENTRY_POINT),
-                z = (0, d.et)(S.id) !== d.xy.CAN_LAUNCH,
-                H = null != w && w === S.id,
-                W = U.map(
+            }, [v.id, U]);
+            let V = (0, r.bG)([f.A], () => v.isPrivate() || (0, A.K)(f.A, b, v), [b, v]),
+                G = b?.afkChannelId === v.id,
+                k = v.userLimit <= 0 || v.userLimit > 1,
+                B = (0, r.bG)([c.Ay], () => c.Ay.getEmbeddedActivitiesForChannel(v.id).length <= 0),
+                F = (0, h.HX)(o.M.VC_TILE_ACTIVITIES_ENTRY_POINT),
+                H = (0, d.et)(v.id) !== d.xy.CAN_LAUNCH,
+                z = null != U && U === v.id,
+                W = w.map(
                     (e) => (t) =>
                         (0, i.jsx)(
-                            I.Ay,
+                            N.Ay,
                             {
                                 participant: e,
-                                channel: S,
-                                className: N.V,
+                                channel: v,
+                                className: j.V,
                                 onClick: n,
-                                onDoubleClick: E,
-                                onContextMenu: b,
-                                inCall: _,
+                                onDoubleClick: T,
+                                onContextMenu: _,
+                                inCall: P,
                                 width: t,
-                                popoutType: O,
+                                popoutType: R,
                             },
                             e.id,
                         ),
@@ -84,24 +84,24 @@ n.d(
                     type: a.ImpressionTypes.VIEW,
                     name: a.ImpressionNames.CHANNEL_CALL_VIDEO_GRID_VIEW,
                     properties: {
-                        total_participants: R,
+                        total_participants: O,
                         can_invite: V,
                         is_afk_channel: G,
-                        channel_user_limit: S.userLimit,
+                        channel_user_limit: v.userLimit,
                     },
                 },
                 { trackOnInitialLoad: !0 },
                 [],
             );
-            let $ = B && !z;
-            null != P &&
+            let Y = B && !H;
+            null != b &&
                 !G &&
-                !S.isGuildStageVoice() &&
-                (M >= 2 && $ && !F && !H
+                !v.isGuildStageVoice() &&
+                (M >= 2 && Y && !F && !z
                     ? W.push((e) =>
-                          (0, i.jsx)(y.y, {
-                              channel: S,
-                              guild: P,
+                          (0, i.jsx)(I.y, {
+                              channel: v,
+                              guild: b,
                               width: e,
                               inPopout: L,
                               handleClose: D,
@@ -112,18 +112,18 @@ n.d(
                       1 === M &&
                       V &&
                       W.push((e) =>
-                          (0, i.jsx)(y.y, {
-                              channel: S,
-                              guild: P,
+                          (0, i.jsx)(I.y, {
+                              channel: v,
+                              guild: b,
                               width: e,
                               inPopout: L,
                               handleClose: D,
                               userParticipantCount: M,
-                              activitiesEnabled: $,
+                              activitiesEnabled: Y,
                           }),
                       ));
-            let Y = l.useCallback((e) => U[e]?.id ?? "empty-tile", [U]);
-            return (0, i.jsx)(f.A, { className: T, keyExtractor: Y, paddingTop: 64, paddingBottom: 64, children: W });
+            let X = l.useCallback((e) => w[e]?.id ?? "empty-tile", [w]);
+            return (0, i.jsx)(g.A, { className: S, keyExtractor: X, paddingTop: 64, paddingBottom: 64, children: W });
         },
     },
 );

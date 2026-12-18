@@ -1,13 +1,13 @@
-var a = n(855986),
-    i = n(46653),
-    l = n(977997);
-n.d(
-    e,
+var e = t(855986),
+    i = t(46653),
+    n = t(977997);
+t.d(
+    d,
     {},
     {
-        b: function (t) {
-            var e;
-            return ((e = t?.id), (0, a.bG)([l.A, i.default], () => l.A.isInChannel(e, i.default.getId())));
+        b: function (a) {
+            var d;
+            return ((d = a?.id), (0, e.bG)([n.A, i.default], () => n.A.isInChannel(d, i.default.getId())));
         },
     },
 );

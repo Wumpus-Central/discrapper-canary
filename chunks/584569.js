@@ -1,70 +1,70 @@
-var i = n(855986),
-    r = n(205693),
-    l = n(73153),
-    s = n(194862),
-    a = n(259464),
-    o = n(288737),
-    u = n(562153),
-    d = n(734057),
-    c = n(495867),
-    h = n(287809),
-    f = n(977997),
-    g = n(607567),
-    A = n(652215),
-    p = n(806931);
-let I = new s.A(),
-    m = new s.A(),
-    E = new Set();
-function S(e, t, n) {
-    let i = new o.A({ userId: e.id, channelId: n }),
-        r = (0, g.RQ)(i, t ?? A.ME, e.id);
-    I.set(e.id, r);
-    let l = {
-        type: p.lp.USER,
-        user: e,
-        id: e.id,
+var n = i(855986),
+    s = i(205693),
+    o = i(73153),
+    r = i(194862),
+    l = i(259464),
+    a = i(288737),
+    c = i(562153),
+    u = i(734057),
+    p = i(495867),
+    d = i(287809),
+    f = i(977997),
+    h = i(607567),
+    g = i(652215),
+    A = i(806931);
+let I = new r.A(),
+    C = new r.A(),
+    m = new Set();
+function T(t, e, i) {
+    let n = new a.A({ userId: t.id, channelId: i }),
+        s = (0, h.RQ)(n, e ?? g.ME, t.id);
+    I.set(t.id, s);
+    let o = {
+        type: A.lp.USER,
+        user: t,
+        id: t.id,
         streamId: null,
-        voiceState: i,
+        voiceState: n,
         voicePlatform: null,
         speaking: !1,
         playingSoundboard: !1,
         lastSpoke: 0,
         soundsharing: !1,
         ringing: !1,
-        userNick: u.Ay.getName(t, n, e),
-        userAvatarDecoration: (0, a.U)(e, t),
+        userNick: c.Ay.getName(e, i, t),
+        userAvatarDecoration: (0, l.U)(t, e),
         localVideoDisabled: !1,
         isPoppedOut: !1,
     };
-    m.set(e.id, l);
+    C.set(t.id, o);
 }
-function C(e) {
-    let t = I.delete(e),
-        n = m.delete(e),
-        i = E.delete(e);
-    return t || n || i;
+function S(t) {
+    let e = I.delete(t),
+        i = C.delete(t),
+        n = m.delete(t);
+    return e || i || n;
 }
-function _() {
-    let e = c.A.getChannelId();
-    if (null == e) return !1;
-    let t = d.A.getChannel(e)?.getGuildId(),
-        n = !1;
+function y() {
+    let t = p.A.getChannelId();
+    if (null == t) return !1;
+    let e = u.A.getChannel(t)?.getGuildId(),
+        i = !1;
     return (
-        E.forEach((i) => {
-            if (null != f.A.getVoiceStateForChannel(e, i)) return void E.delete(i);
-            let r = h.default.getUser(i);
-            null != r && ((n = !0), E.delete(i), S(r, t, e));
+        m.forEach((n) => {
+            if (null != f.A.getVoiceStateForChannel(t, n)) return void m.delete(n);
+            let s = d.default.getUser(n);
+            null != s && ((i = !0), m.delete(n), T(s, e, t));
         }),
-        n
+        i
     );
 }
-function N() {
-    (I.clear(), m.clear(), E.clear());
+function E() {
+    (I.clear(), C.clear(), m.clear());
 }
-class T extends i.Ay.Store {
+class N extends n.Ay.Store {
     static displayName = "RTCConnectionDesyncStore";
     initialize() {
-        (this.waitFor(f.A, h.default, d.A, c.A), this.syncWith([h.default], _));
+        (this.waitFor(f.A, d.default, u.A, p.A), this.syncWith([d.default], y));
     }
     get desyncedVoiceStatesCount() {
         return I.size();
@@ -76,44 +76,44 @@ class T extends i.Ay.Store {
         return I.values();
     }
     getDesyncedParticipants() {
-        return m.values();
+        return C.values();
     }
 }
-let y = new T(l.h, {
+let O = new N(o.h, {
     CONNECTION_OPEN: function () {
-        N();
+        E();
     },
-    VOICE_CHANNEL_SELECT: N,
-    RTC_CONNECTION_STATE: function (e) {
-        let { state: t, context: n } = e;
-        if (n !== r.x.DEFAULT || t !== A.S7L.DISCONNECTED) return !1;
-        N();
+    VOICE_CHANNEL_SELECT: E,
+    RTC_CONNECTION_STATE: function (t) {
+        let { state: e, context: i } = t;
+        if (i !== s.x.DEFAULT || e !== g.S7L.DISCONNECTED) return !1;
+        E();
     },
-    VOICE_STATE_UPDATES: function (e) {
-        let { voiceStates: t } = e,
-            n = c.A.getChannelId();
+    VOICE_STATE_UPDATES: function (t) {
+        let { voiceStates: e } = t,
+            i = p.A.getChannelId();
         return (
-            null != n &&
-            t.reduce((e, t) => {
-                let { userId: i, channelId: r } = t;
-                return (r === n && !!C(i)) || e;
+            null != i &&
+            e.reduce((t, e) => {
+                let { userId: n, channelId: s } = e;
+                return (s === i && !!S(n)) || t;
             }, !1)
         );
     },
-    RTC_CONNECTION_CLIENT_CONNECT: function (e) {
-        let { userIds: t, guildId: n, channelId: i, context: l } = e;
+    RTC_CONNECTION_CLIENT_CONNECT: function (t) {
+        let { userIds: e, guildId: i, channelId: n, context: o } = t;
         return (
-            l === r.x.DEFAULT &&
-            t.reduce((e, t) => {
-                if (null != f.A.getVoiceStateForChannel(i, t)) return e;
-                let r = h.default.getUser(t);
-                return null == r ? (E.add(t), e) : (S(r, n, i), !0);
+            o === s.x.DEFAULT &&
+            e.reduce((t, e) => {
+                if (null != f.A.getVoiceStateForChannel(n, e)) return t;
+                let s = d.default.getUser(e);
+                return null == s ? (m.add(e), t) : (T(s, i, n), !0);
             }, !1)
         );
     },
-    RTC_CONNECTION_CLIENT_DISCONNECT: function (e) {
-        let { userId: t, context: n } = e;
-        return n === r.x.DEFAULT && C(t);
+    RTC_CONNECTION_CLIENT_DISCONNECT: function (t) {
+        let { userId: e, context: i } = t;
+        return i === s.x.DEFAULT && S(e);
     },
 });
-n.d(t, {}, { A: y });
+i.d(e, {}, { A: O });

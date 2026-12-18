@@ -29,11 +29,11 @@ l.d(
                         l
                     );
                 })(u, null != d),
-                f = i.useMemo(
+                h = i.useMemo(
                     () => ({ guildId: t, widget: l, loadId: d, column: o, order: c, isVisible: x }),
                     [t, l, d, o, c, x],
                 );
-            return (0, n.jsx)(r.Provider, { value: f, children: m });
+            return (0, n.jsx)(r.Provider, { value: h, children: m });
         },
     },
 );

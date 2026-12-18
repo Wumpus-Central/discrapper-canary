@@ -8,8 +8,8 @@ var l = n(503698),
     c = n(834730),
     d = n(775602),
     u = n(433061),
-    h = n(146587),
-    p = n(336494);
+    p = n(146587),
+    h = n(336494);
 n.d(
     t,
     {},
@@ -18,7 +18,7 @@ n.d(
             let { height: t } = e,
                 l = (0, s.bG)([d.Ay], () => d.Ay.useReducedMotion);
             return (0, i.jsxs)("div", {
-                className: p.zr,
+                className: h.zr,
                 children: [
                     (0, i.jsx)(r.a, {
                         importData: function () {
@@ -31,17 +31,17 @@ n.d(
                                 });
                         },
                         shouldAnimate: !l,
-                        className: a()(p.Qw, { [p.R]: t <= 280 }),
+                        className: a()(h.Qw, { [h.R]: t <= 280 }),
                     }),
                     (0, i.jsx)(o.D, {
-                        className: p.wx,
+                        className: h.wx,
                         variant: "heading-sm/semibold",
-                        children: h.intl.string(h.t["C+tj1c"]),
+                        children: p.intl.string(p.t["C+tj1c"]),
                     }),
                     (0, i.jsx)(c.E, {
                         variant: "body-md/normal",
                         color: "text-default",
-                        children: h.intl.format(h.t["nNHd/y"], { onCancel: u.ZG }),
+                        children: p.intl.format(p.t["nNHd/y"], { onCancel: u.ZG }),
                     }),
                 ],
             });

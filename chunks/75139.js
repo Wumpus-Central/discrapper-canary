@@ -7,31 +7,31 @@ var i = n(477900),
     c = n(613412),
     d = n(855986),
     u = n(646514),
-    h = n(939249),
-    p = n(97808),
-    m = n(778712),
-    A = n(834730),
-    f = n(428678),
-    g = n(952270),
-    x = n(104510),
-    C = n(789645),
-    y = n(177953),
-    I = n(683438),
-    j = n(475825),
-    v = n(367513),
-    N = n(442433),
-    E = n(793574),
-    b = n(688810),
-    S = n(139286),
-    T = n(43189),
-    _ = n(258509),
-    R = n(812771),
-    O = n(58736),
+    p = n(939249),
+    h = n(97808),
+    A = n(778712),
+    m = n(834730),
+    g = n(428678),
+    x = n(952270),
+    C = n(104510),
+    f = n(789645),
+    I = n(177953),
+    N = n(683438),
+    E = n(475825),
+    y = n(367513),
+    j = n(442433),
+    T = n(793574),
+    _ = n(688810),
+    v = n(139286),
+    S = n(43189),
+    P = n(258509),
+    O = n(812771),
+    R = n(58736),
     L = n(267102),
-    P = n(342296),
-    w = n(46653),
+    b = n(342296),
+    U = n(46653),
     M = n(696451),
-    U = n(113783),
+    w = n(113783),
     D = n(776781),
     V = n(105530),
     G = n(224648),
@@ -39,27 +39,27 @@ var i = n(477900),
 n(276831);
 var B = n(806931),
     F = n(452501),
-    z = n(146587),
-    H = n(645265);
+    H = n(146587),
+    z = n(645265);
 let W = l.memo(function (e) {
     let { participant: t, channel: a, guildId: r, showRequestToSpeakActions: o = !1 } = e,
-        { user: C, userNick: y, blocked: I, ignored: j, rtsState: v } = t,
-        T = l.useRef(null),
-        R = (0, L.Us)(),
-        { newestAnalyticsLocation: O } = (0, b.Ay)(E.A.AUDIENCE_TILE),
-        U = (0, d.bG)([M.Ay], () => M.Ay.getMember(r, C.id)?.premiumSince != null, [r, C.id]),
-        D = v === V.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
+        { user: f, userNick: I, blocked: N, ignored: E, rtsState: y } = t,
+        S = l.useRef(null),
+        O = (0, L.Us)(),
+        { newestAnalyticsLocation: R } = (0, _.Ay)(T.A.AUDIENCE_TILE),
+        w = (0, d.bG)([M.Ay], () => M.Ay.getMember(r, f.id)?.premiumSince != null, [r, f.id]),
+        D = y === V.zF.REQUESTED_TO_SPEAK_AND_AWAITING_USER_ACK;
     function G(e) {
-        ((0, S.x)({
+        ((0, v.x)({
             type: c.ImpressionTypes.MENU,
             name: c.ImpressionNames.CALL_TILE_CONTEXT_MENU,
             properties: {
                 location: "StageAudienceSidebar",
-                is_tile_owner: C.id === w.default.getId(),
+                is_tile_owner: f.id === U.default.getId(),
                 tile_type: B.qs.USER,
             },
         }),
-            (0, N.L3)(
+            (0, j.L3)(
                 e,
                 async () => {
                     let { default: e } = await Promise.all([
@@ -92,24 +92,24 @@ let W = l.memo(function (e) {
                     return (t) =>
                         (0, i.jsx)(e, {
                             ...t,
-                            user: C,
+                            user: f,
                             guildId: r,
                             channel: a,
                             showMediaItems: !0,
                             showStageChannelItems: !0,
                             showChatItems: !1,
-                            onInteraction: (0, _.s)("GuildChannelUserContextMenu", O, {
-                                targetUserId: C.id,
+                            onInteraction: (0, P.s)("GuildChannelUserContextMenu", R, {
+                                targetUserId: f.id,
                                 tileType: B.qs.USER,
                             }),
                         });
                 },
-                { context: R },
+                { context: O },
             ));
     }
-    return (0, i.jsx)(P.A, {
-        targetElementRef: T,
-        user: C,
+    return (0, i.jsx)(b.A, {
+        targetElementRef: S,
+        user: f,
         guildId: r,
         channelId: a.id,
         position: "left",
@@ -117,37 +117,37 @@ let W = l.memo(function (e) {
         clickTrap: !0,
         children: (e) =>
             (0, i.jsxs)("div", {
-                className: H.Z8,
+                className: z.Z8,
                 children: [
-                    (0, i.jsxs)(h.D, {
-                        innerRef: T,
-                        className: H.VU,
+                    (0, i.jsxs)(p.D, {
+                        innerRef: S,
+                        className: z.VU,
                         onContextMenu: G,
                         ...e,
                         children: [
-                            (0, i.jsx)(p.eu, {
-                                src: C.getAvatarURL(r, 32, !1),
-                                size: m._3.SIZE_32,
-                                className: s()(H.e$, { [H.zj]: I || j }),
+                            (0, i.jsx)(h.eu, {
+                                src: f.getAvatarURL(r, 32, !1),
+                                size: A._3.SIZE_32,
+                                className: s()(z.e$, { [z.zj]: N || E }),
                                 "aria-hidden": !0,
                             }),
-                            (0, i.jsx)(A.E, {
-                                className: H.wR,
+                            (0, i.jsx)(m.E, {
+                                className: z.wR,
                                 variant: "body-sm/medium",
                                 color: "text-strong",
-                                children: y,
+                                children: I,
                             }),
-                            I ? (0, i.jsx)(f.DenyIcon, { size: "xs", color: u.A.colors.TEXT_FEEDBACK_CRITICAL }) : null,
-                            j ? (0, i.jsx)(g.EyeSlashIcon, { size: "xs", color: u.A.colors.ICON_MUTED }) : null,
-                            U
-                                ? (0, i.jsx)(x.BoostGemIcon, {
+                            N ? (0, i.jsx)(g.DenyIcon, { size: "xs", color: u.A.colors.TEXT_FEEDBACK_CRITICAL }) : null,
+                            E ? (0, i.jsx)(x.EyeSlashIcon, { size: "xs", color: u.A.colors.ICON_MUTED }) : null,
+                            w
+                                ? (0, i.jsx)(C.BoostGemIcon, {
                                       size: "xs",
                                       color: u.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
                                   })
                                 : null,
                         ],
                     }),
-                    o ? (0, i.jsx)(k.s6, { channel: a, userId: C.id, awaitingUserAck: D }) : null,
+                    o ? (0, i.jsx)(k.s6, { channel: a, userId: f.id, awaitingUserAck: D }) : null,
                 ],
             }),
     });
@@ -160,67 +160,67 @@ n.d(
             let { channel: t, guildId: n, maxWidth: a } = e,
                 s = (0, D.Ni)(t.id),
                 r = (0, D.Oq)(t),
-                c = (0, U.J2)(t.id),
+                c = (0, w.J2)(t.id),
                 d = (0, G.wB)(t.id),
-                [u, h] = l.useState(""),
-                p = l.useDeferredValue(u),
-                m = s ? p.trim() : "",
-                f = "" !== m,
-                g = l.useMemo(() => {
-                    if ("" === m) return d;
-                    let e = m.toLowerCase();
+                [u, p] = l.useState(""),
+                h = l.useDeferredValue(u),
+                A = s ? h.trim() : "",
+                g = "" !== A,
+                x = l.useMemo(() => {
+                    if ("" === A) return d;
+                    let e = A.toLowerCase();
                     return d.filter(
                         (t) =>
                             o()(e, t.user.username.toLowerCase()) ||
                             (null != t.user.globalName && o()(e, t.user.globalName.toLowerCase())) ||
                             o()(e, t.userNick.toLowerCase()),
                     );
-                }, [d, m]),
-                x = [c.length, Math.max(1, g.length)],
-                N = (0, i.jsx)(O.Ay.Icon, {
-                    icon: C.XSmallIcon,
-                    tooltip: z.intl.string(z.t.cpT0Cq),
-                    onClick: () => v.A.updateStageAudienceSidebarOpen(t.id, !1),
+                }, [d, A]),
+                C = [c.length, Math.max(1, x.length)],
+                j = (0, i.jsx)(R.Ay.Icon, {
+                    icon: f.XSmallIcon,
+                    tooltip: H.intl.string(H.t.cpT0Cq),
+                    onClick: () => y.A.updateStageAudienceSidebarOpen(t.id, !1),
                 });
-            return (0, i.jsx)(R.A, {
-                sidebarType: R.X.StageAudienceSidebar,
+            return (0, i.jsx)(O.A, {
+                sidebarType: O.X.StageAudienceSidebar,
                 maxWidth: a,
                 minWidth: 240,
-                floatingLayer: T.Ay,
+                floatingLayer: S.Ay,
                 children: (0, i.jsxs)("div", {
-                    className: H.kL,
+                    className: z.kL,
                     children: [
-                        (0, i.jsxs)(O.Ay, {
-                            toolbar: N,
-                            "aria-label": z.intl.string(z.t.suRApw),
+                        (0, i.jsxs)(R.Ay, {
+                            toolbar: j,
+                            "aria-label": H.intl.string(H.t.suRApw),
                             children: [
-                                (0, i.jsx)(O.Ay.ChannelIcon, {
-                                    icon: y.GroupIcon,
-                                    "aria-label": z.intl.string(z.t.suRApw),
+                                (0, i.jsx)(R.Ay.ChannelIcon, {
+                                    icon: I.GroupIcon,
+                                    "aria-label": H.intl.string(H.t.suRApw),
                                 }),
-                                (0, i.jsx)(O.Ay.Title, { children: z.intl.string(z.t.suRApw) }),
+                                (0, i.jsx)(R.Ay.Title, { children: H.intl.string(H.t.suRApw) }),
                             ],
                         }),
                         r || s
                             ? (0, i.jsxs)("div", {
-                                  className: H.ne,
+                                  className: z.ne,
                                   children: [
                                       r ? (0, i.jsx)(k.d1, { useVerboseLabel: !0, channel: t }) : null,
                                       s
-                                          ? (0, i.jsx)(I.I, {
+                                          ? (0, i.jsx)(N.I, {
                                                 query: u,
-                                                onChange: h,
-                                                onClear: () => h(""),
-                                                "aria-label": z.intl.string(F.default.sFXd49),
-                                                placeholder: z.intl.string(F.default.sFXd49),
+                                                onChange: p,
+                                                onClear: () => p(""),
+                                                "aria-label": H.intl.string(F.default.sFXd49),
+                                                placeholder: H.intl.string(F.default.sFXd49),
                                             })
                                           : null,
                                   ],
                               })
                             : null,
-                        (0, i.jsx)(j.OZ, {
-                            className: H.p_,
-                            sections: x,
+                        (0, i.jsx)(E.OZ, {
+                            className: z.p_,
+                            sections: C,
                             sectionHeight: function (e) {
                                 switch (e) {
                                     case 0:
@@ -235,7 +235,7 @@ n.d(
                                     case 0:
                                         return 40;
                                     case 1:
-                                        return g.length > 0 ? 40 : 88;
+                                        return x.length > 0 ? 40 : 88;
                                 }
                                 return 0;
                             },
@@ -251,32 +251,32 @@ n.d(
                                         );
                                     }
                                     case 1: {
-                                        if (0 === g.length)
+                                        if (0 === x.length)
                                             return (0, i.jsxs)(
                                                 "div",
                                                 {
-                                                    className: H.p$,
+                                                    className: z.p$,
                                                     children: [
-                                                        (0, i.jsx)(A.E, {
+                                                        (0, i.jsx)(m.E, {
                                                             variant: "body-lg/semibold",
                                                             color: "text-strong",
-                                                            children: f
-                                                                ? z.intl.string(F.default.Hn6jKn)
-                                                                : z.intl.string(z.t.FsP3VU),
+                                                            children: g
+                                                                ? H.intl.string(F.default.Hn6jKn)
+                                                                : H.intl.string(H.t.FsP3VU),
                                                         }),
-                                                        (0, i.jsx)(A.E, {
-                                                            className: H.XG,
+                                                        (0, i.jsx)(m.E, {
+                                                            className: z.XG,
                                                             variant: "body-sm/normal",
                                                             color: "text-default",
-                                                            children: f
-                                                                ? z.intl.format(F.default["0lYpuQ"], { query: m })
-                                                                : z.intl.string(F.default.eo2IxJ),
+                                                            children: g
+                                                                ? H.intl.format(F.default["0lYpuQ"], { query: A })
+                                                                : H.intl.string(F.default.eo2IxJ),
                                                         }),
                                                     ],
                                                 },
                                                 "audience-empty",
                                             );
-                                        let e = g[a];
+                                        let e = x[a];
                                         return (0, i.jsx)(
                                             W,
                                             { participant: e, channel: t, guildId: n },
@@ -292,12 +292,12 @@ n.d(
                                     case 0:
                                         if (0 === c.length) break;
                                         return (0, i.jsx)(
-                                            A.E,
+                                            m.E,
                                             {
-                                                className: H.bV,
+                                                className: z.bV,
                                                 variant: "body-xs/semibold",
                                                 color: "text-muted",
-                                                children: z.intl.formatToPlainString(z.t["5z7q5a"], {
+                                                children: H.intl.formatToPlainString(H.t["5z7q5a"], {
                                                     numHands: c.length,
                                                 }),
                                             },
@@ -305,17 +305,17 @@ n.d(
                                         );
                                     case 1:
                                         return (0, i.jsx)(
-                                            A.E,
+                                            m.E,
                                             {
-                                                className: H.bV,
+                                                className: z.bV,
                                                 variant: "body-xs/semibold",
                                                 color: "text-muted",
-                                                children: f
-                                                    ? z.intl.formatToPlainString(F.default.C6rvri, {
-                                                          filteredSize: g.length,
+                                                children: g
+                                                    ? H.intl.formatToPlainString(F.default.C6rvri, {
+                                                          filteredSize: x.length,
                                                           totalSize: d.length,
                                                       })
-                                                    : z.intl.formatToPlainString(z.t.vUrsZ9, {
+                                                    : H.intl.formatToPlainString(H.t.vUrsZ9, {
                                                           audienceSize: d.length,
                                                       }),
                                             },

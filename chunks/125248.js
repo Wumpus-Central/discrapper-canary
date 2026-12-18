@@ -7,17 +7,17 @@ var i = n(477900),
     c = n(855986),
     d = n(73153),
     u = n(565645),
-    h = n(775602),
-    p = n(213160);
-let m = [p.u8, p.n$, p.uN, p.no],
-    A = l.memo(function (e) {
+    p = n(775602),
+    h = n(213160);
+let A = [h.u8, h.n$, h.uN, h.no],
+    m = l.memo(function (e) {
         let { emoji: t, onAnimationEnd: n } = e,
-            a = (0, r.sample)(m),
+            a = (0, r.sample)(A),
             o = l.useCallback(() => {
                 n(t.key);
             }, [t.key, n]);
         return (0, i.jsx)("div", {
-            className: s()(p.Zg, a),
+            className: s()(h.Zg, a),
             onAnimationEnd: o,
             children: (0, i.jsx)(u.A, { emojiId: t.id, emojiName: t.name, animated: t.animated ?? !1 }),
         });
@@ -28,7 +28,7 @@ n.d(
     {
         A: function (e) {
             let { channelId: t, callHeight: n } = e,
-                a = (0, c.bG)([h.Ay], () => h.Ay.useReducedMotion),
+                a = (0, c.bG)([p.Ay], () => p.Ay.useReducedMotion),
                 [s, r] = l.useState([]);
             l.useEffect(() => {
                 function e(e) {
@@ -48,10 +48,10 @@ n.d(
             return a
                 ? null
                 : (0, i.jsx)("div", {
-                      className: p.kL,
+                      className: h.kL,
                       style: { top: n - 50, left: "52%" },
                       "aria-hidden": !0,
-                      children: s.map((e) => (0, i.jsx)(A, { emoji: e, onAnimationEnd: u }, e.key)),
+                      children: s.map((e) => (0, i.jsx)(m, { emoji: e, onAnimationEnd: u }, e.key)),
                   });
         },
     },

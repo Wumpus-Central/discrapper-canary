@@ -21,9 +21,9 @@ t.d(
                     onMouseLeave: g,
                     renderNUXHighlight: C,
                     buttonRef: x,
-                    ...f
+                    ...p
                 } = e,
-                p = h ? r.l : r.A;
+                f = h ? r.l : r.A;
             t = A
                 ? o.intl.string(o.t.GFr0GR)
                 : u
@@ -34,15 +34,15 @@ t.d(
                     ? o.intl.string(o.t.fjBNo1)
                     : o.intl.string(o.t.uQn9B8);
             let { Component: E, events: I, play: N } = (0, s.c)(u ? "disable" : "enable"),
-                v = A ? a.ScreenDenyIcon : E;
+                j = A ? a.ScreenDenyIcon : E;
             return (
                 l.useEffect(() => () => N(), [u, N]),
-                (0, i.jsx)(p, {
+                (0, i.jsx)(f, {
                     buttonRef: x,
                     isTrayButton: !0,
                     label: t,
                     disabled: !c,
-                    iconComponent: v,
+                    iconComponent: j,
                     isActive: u,
                     color: (C ? (n = "premiumGradient") : u && (n = "green"), n),
                     onMouseEnter: (e) => {
@@ -51,7 +51,7 @@ t.d(
                     onMouseLeave: (e) => {
                         (g?.(e), I.onMouseLeave());
                     },
-                    ...f,
+                    ...p,
                 })
             );
         },

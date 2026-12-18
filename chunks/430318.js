@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     mI: "badgeImageContainer_tilrm-",
     oE: "compact_tilrm-",
     pq: "badgeImage_tilrm-",

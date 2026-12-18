@@ -10,8 +10,8 @@ var i = n(343032),
     m = n(977715),
     f = n(146587);
 let p = { ...(0, a.pv)(), ...(0, s.PC)(), ...(0, o.mk)(), ...(0, u.IR)() },
-    g = { ...(0, a.HM)(), ...(0, s.dP)(), ...(0, o.K7)(), ...(0, u._n)() },
-    h = { ...(0, a.aQ)(), ...(0, s.kv)(), ...(0, o.P3)(), ...(0, u.$l)() };
+    h = { ...(0, a.HM)(), ...(0, s.dP)(), ...(0, o.K7)(), ...(0, u._n)() },
+    g = { ...(0, a.aQ)(), ...(0, s.kv)(), ...(0, o.P3)(), ...(0, u.$l)() };
 function A(e, t, n) {
     switch (t) {
         case d.Gy.LAUGHTER:
@@ -41,7 +41,7 @@ n.d(
                     return 1;
                 case d.Gy.GAME_EVENT:
                     if (null == A(e, t, n)) return 0;
-                    return 1e3 + ((null != e && null != n ? g[e]?.[n] : void 0) ?? 0);
+                    return 1e3 + ((null != e && null != n ? h[e]?.[n] : void 0) ?? 0);
                 default:
                     return 0;
             }
@@ -53,7 +53,7 @@ n.d(
                 case d.Gy.SHOUTING:
                     return f.intl.string(m.default["3gqpuo"]);
                 case d.Gy.GAME_EVENT: {
-                    let t = null != e && null != n ? h[e]?.[n] : void 0;
+                    let t = null != e && null != n ? g[e]?.[n] : void 0;
                     return null != t ? f.intl.string(t) : null;
                 }
                 default:

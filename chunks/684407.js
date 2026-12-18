@@ -4,9 +4,9 @@ let l = {},
     E = {},
     a = {},
     d = !1,
-    s = !1,
+    S = !1,
     u = !1;
-function S(e) {
+function s(e) {
     let { guild: t } = e.invite;
     return t?.welcome_screen != null && ((E[t.id] = t.welcome_screen), !0);
 }
@@ -20,7 +20,7 @@ class _ extends i.Ay.Store {
         if (null != e) return E[e];
     }
     isFetching() {
-        return s;
+        return S;
     }
     hasError() {
         return u;
@@ -36,8 +36,8 @@ class _ extends i.Ay.Store {
     }
 }
 let T = new _(r.h, {
-    INVITE_RESOLVE_SUCCESS: S,
-    INVITE_ACCEPT_SUCCESS: S,
+    INVITE_RESOLVE_SUCCESS: s,
+    INVITE_ACCEPT_SUCCESS: s,
     WELCOME_SCREEN_SUBMIT_SUCCESS: o,
     WELCOME_SCREEN_UPDATE: o,
     WELCOME_SCREEN_VIEW: function (e) {
@@ -54,15 +54,15 @@ let T = new _(r.h, {
         a[t] = !1;
     },
     WELCOME_SCREEN_FETCH_START: function () {
-        ((s = !0), (u = !1));
+        ((S = !0), (u = !1));
     },
     WELCOME_SCREEN_FETCH_SUCCESS: function (e) {
-        ((s = !1), (u = !1));
+        ((S = !1), (u = !1));
         let { welcomeScreen: t, guildId: n } = e;
         E[n] = t ?? l;
     },
     WELCOME_SCREEN_FETCH_FAIL: function () {
-        ((s = !1), (u = !0));
+        ((S = !1), (u = !0));
     },
 });
 n.d(t, {}, { A: T, E: l });

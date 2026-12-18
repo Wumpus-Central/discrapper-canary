@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(175203),
     C = t(426660),
     x = t(403362),
-    f = t(597886),
-    p = t(110618),
+    p = t(597886),
+    f = t(110618),
     E = t(743115),
     I = t(146587),
     N = t(853325);
@@ -23,39 +23,41 @@ t.d(
     {},
     {
         A: function (e) {
-            let { participants: n, channel: t, hasConnectPermission: v } = e,
-                j = (0, m.H)(t.guild_id),
+            let { participants: n, channel: t, hasConnectPermission: j } = e,
+                v = (0, m.H)(t.guild_id),
                 _ = l.useCallback(() => {
-                    j
+                    v
                         ? (0, h.Ze)(t.guild_id, () => c.default.selectVoiceChannel(t.id))
                         : c.default.selectVoiceChannel(t.id);
-                }, [t.id, t.guild_id, j]),
-                S = n.filter((e) => e.type === f.wY.VOICE),
+                }, [t.id, t.guild_id, v]),
+                S = n.filter((e) => e.type === p.wY.VOICE),
                 T = (0, A.Ay)(t),
-                b = 4 === S.length ? 2 : 3,
-                O = (0, s.yK)([u.A], () => S.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, S]);
+                O = 4 === S.length ? 2 : 3,
+                b = (0, s.yK)([u.A], () => S.map((e) => u.A.getParticipant(t.id, e.id)).filter(x.Vq), [t.id, S]);
             return (0, i.jsxs)("div", {
                 className: N.kL,
                 children: [
                     (0, i.jsx)(C.A, {}),
                     (0, i.jsx)("div", {
                         className: N.os,
-                        style: { maxWidth: 168 * b },
-                        children: O.slice(0, 5).map((e) =>
-                            (0, i.jsx)(
-                                g.Ay,
-                                {
-                                    participant: e,
-                                    channel: t,
-                                    className: N.Vs,
-                                    inCall: !0,
-                                    noVideoRender: !0,
-                                    popoutType: d.N.NO_POPOUT,
-                                    width: 48,
-                                },
-                                e.id,
+                        style: { maxWidth: 168 * O },
+                        children: b
+                            .slice(0, 5)
+                            .map((e) =>
+                                (0, i.jsx)(
+                                    g.Ay,
+                                    {
+                                        participant: e,
+                                        channel: t,
+                                        className: N.Vs,
+                                        inCall: !0,
+                                        noVideoRender: !0,
+                                        popoutType: d.N.NO_POPOUT,
+                                        width: 48,
+                                    },
+                                    e.id,
+                                ),
                             ),
-                        ),
                     }),
                     (0, i.jsx)(a.D, { className: N.HA, variant: "heading-xxl/medium", children: T }),
                     (0, i.jsx)("div", {
@@ -64,7 +66,7 @@ t.d(
                             tag: "div",
                             color: "text-default",
                             variant: "heading-lg/medium",
-                            children: (0, p.DO)(t, S),
+                            children: (0, f.DO)(t, S),
                         }),
                     }),
                     (0, i.jsxs)("div", {
@@ -74,9 +76,9 @@ t.d(
                                 className: N.PD,
                                 children: (0, i.jsx)(o.$, {
                                     variant: "overlay-primary",
-                                    text: v ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
+                                    text: j ? I.intl.string(I.t["7vb2cc"]) : I.intl.string(I.t.TVBCKZ),
                                     onClick: _,
-                                    disabled: !v,
+                                    disabled: !j,
                                 }),
                             }),
                             (0, i.jsx)(E.l, { channel: t }),

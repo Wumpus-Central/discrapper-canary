@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     iE: "wrapper_oITdBA",
     oE: "compact_oITdBA",
     E: "cozy_oITdBA",

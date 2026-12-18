@@ -11,16 +11,16 @@ var e = t(477900),
     A = t(111159),
     x = t(778712),
     g = t(140735),
-    m = t(707554),
-    C = t(597798),
+    C = t(707554),
+    m = t(597798),
     j = t(401843),
     p = t(475743),
     N = t(672979),
     v = t(717306),
     _ = t(323073),
     f = t(597306),
-    y = t(793574),
-    I = t(688810),
+    I = t(793574),
+    y = t(688810),
     E = t(47167),
     b = t(402216),
     S = t(450149),
@@ -49,9 +49,9 @@ t.d(
     {
         A: function (i) {
             let l,
-                { user: t, currentUser: s, stream: Z, className: q, onClose: K } = i,
-                { themeType: X } = (0, M.E)(),
-                J = (0, o.bG)([V.A], () => V.A.getGuild(Z?.guildId)),
+                { user: t, currentUser: s, stream: Z, className: q, onClose: X } = i,
+                { themeType: J } = (0, M.E)(),
+                K = (0, o.bG)([V.A], () => V.A.getGuild(Z?.guildId)),
                 { actionString: W, actionAriaLabel: ii, canWatch: il, channel: it } = (0, O.K)(Z),
                 ie = (0, E.Ay)(it),
                 is = (0, o.yK)([w.Ay], () =>
@@ -63,7 +63,7 @@ t.d(
                         : [],
                 ),
                 ia = (0, o.bG)([P.A], () => P.A.findActivity(t.id, (i) => (0, N.A)(i) && !(0, v.A)(i))),
-                { analyticsLocations: io } = (0, I.Ay)(y.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
+                { analyticsLocations: io } = (0, y.Ay)(I.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
                 id = (0, D.A)({ display: "live", voiceChannelId: it?.id, user: t, stream: Z, analyticsLocations: io }),
                 ir = (0, L.A)({ userId: t.id, onAction: id }),
                 { previewUrl: ic, isLoading: iu } = (0, S.A)(Z?.guildId, Z?.channelId, Z?.ownerId),
@@ -71,35 +71,35 @@ t.d(
                 iA = (0, o.bG)([T.A], () => null != it && !ih && T.A.canBasicChannel(H.hVb.CONNECT, it)),
                 ix = (0, p.Ay)(iu ? null : ic),
                 ig = iu || null == ic ? ix : ic,
-                im = n.useId();
-            if (null == J || null == it || !1 === Z.discoverable) return null;
-            function iC() {
+                iC = n.useId();
+            if (null == K || null == it || !1 === Z.discoverable) return null;
+            function im() {
                 return null == it || t.id === s.id
                     ? null
                     : (0, e.jsx)("div", {
                           className: Y.o1,
-                          children: (0, e.jsx)(R.Ay, { channel: it, onAction: id, onClose: K }),
+                          children: (0, e.jsx)(R.Ay, { channel: it, onAction: id, onClose: X }),
                       });
             }
             let ij =
                 null != ia
                     ? Q.intl.formatToPlainString(Q.t["4CQq9Q"], { name: ia.name })
                     : Q.intl.string(Q.t["Jpkr/q"]);
-            return (0, e.jsx)(I.f5, {
+            return (0, e.jsx)(y.f5, {
                 value: io,
                 children: (0, e.jsxs)(G.A, {
                     ref: ir,
                     className: q,
                     onAction: id,
-                    onClose: K,
-                    "aria-labelledby": im,
+                    onClose: X,
+                    "aria-labelledby": iC,
                     children: [
                         (0, e.jsx)(U.A, {
                             text: ij,
                             tags: (0, e.jsx)(b.Ay, { size: b.ed.SMALL }),
-                            contextMenu: (0, e.jsx)(B.A, { display: "live", user: t, onClose: K }),
+                            contextMenu: (0, e.jsx)(B.A, { display: "live", user: t, onClose: X }),
                         }),
-                        (0, e.jsx)(g.A, { children: (0, e.jsx)(m.H, { id: im, children: `${ij}, ${ie}` }) }),
+                        (0, e.jsx)(g.A, { children: (0, e.jsx)(C.H, { id: iC, children: `${ij}, ${ie}` }) }),
                         (0, e.jsxs)("div", {
                             className: Y.rf,
                             children: [
@@ -110,9 +110,9 @@ t.d(
                                             (i.stopPropagation(),
                                                 il &&
                                                     (id({ action: "PRESS_IMAGE" }),
-                                                    C.default.selectVoiceChannel(Z.channelId),
+                                                    m.default.selectVoiceChannel(Z.channelId),
                                                     (0, j.Nl)(Z),
-                                                    K?.()));
+                                                    X?.()));
                                         }),
                                         null == ig && iu
                                             ? (0, e.jsx)("div", { className: $.VH, children: (0, e.jsx)(c.y, {}) })
@@ -129,7 +129,7 @@ t.d(
                                                             width: "100%",
                                                             className: $.bm,
                                                         }),
-                                                        X !== z.d.MODAL_V2 &&
+                                                        J !== z.d.MODAL_V2 &&
                                                             (0, e.jsxs)(e.Fragment, {
                                                                 children: [
                                                                     (0, e.jsx)(h.E, {
@@ -155,7 +155,7 @@ t.d(
                                                     "aria-disabled": !il,
                                                     children: [
                                                         (0, e.jsx)("img", { alt: "", src: ig, className: $.Sl }),
-                                                        X !== z.d.MODAL_V2 &&
+                                                        J !== z.d.MODAL_V2 &&
                                                             (0, e.jsxs)(e.Fragment, {
                                                                 children: [
                                                                     (0, e.jsx)(h.E, {
@@ -173,20 +173,20 @@ t.d(
                                                             }),
                                                     ],
                                                 })),
-                                        null == J || null == it || X !== z.d.MODAL_V2
+                                        null == K || null == it || J !== z.d.MODAL_V2
                                             ? null
                                             : (0, e.jsxs)("div", {
                                                   className: Y.zH,
                                                   children: [
                                                       (0, e.jsx)(k.A, {
                                                           channel: it,
-                                                          guild: J,
+                                                          guild: K,
                                                           onAction: id,
-                                                          onClose: K,
+                                                          onClose: X,
                                                       }),
                                                       (0, e.jsx)(r.A, {
                                                           users: is,
-                                                          guildId: J.id,
+                                                          guildId: K.id,
                                                           channelId: it.id,
                                                           maxUsers: 3,
                                                           size: x._3.SIZE_16,
@@ -199,17 +199,17 @@ t.d(
                                                           overflowCountColor: "text-muted",
                                                           "aria-label": Q.intl.string(Q.t["jNqDh/"]),
                                                       }),
-                                                      iC(),
+                                                      im(),
                                                   ],
                                               }),
                                     ],
                                 }),
-                                null == J || null == it || X === z.d.MODAL_V2
+                                null == K || null == it || J === z.d.MODAL_V2
                                     ? null
-                                    : (0, e.jsx)(F.A, { user: t, guild: J, channel: it, onAction: id, onClose: K }),
+                                    : (0, e.jsx)(F.A, { user: t, guild: K, channel: it, onAction: id, onClose: X }),
                             ],
                         }),
-                        X !== z.d.MODAL_V2 && iC(),
+                        J !== z.d.MODAL_V2 && im(),
                     ],
                 }),
             });

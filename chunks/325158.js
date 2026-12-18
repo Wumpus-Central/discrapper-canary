@@ -27,9 +27,9 @@ var _ = e(454908),
     N = e(486020),
     C = e(20805),
     h = e(327098),
-    v = e(652215),
+    S = e(652215),
     y = e(487887),
-    S = e(146587);
+    v = e(146587);
 function j(t) {
     let n = t?.getIconURL(y.iu.LARGE),
         e = t?.name;
@@ -38,8 +38,8 @@ function j(t) {
             src: n,
             alt:
                 null == e
-                    ? S.intl.string(S.t["2B/phM"])
-                    : S.intl.formatToPlainString(S.t.tiKyYg, { applicationName: e }),
+                    ? v.intl.string(v.t["2B/phM"])
+                    : v.intl.formatToPlainString(v.t.tiKyYg, { applicationName: e }),
         };
 }
 function O(t) {
@@ -91,12 +91,12 @@ function P(t, n) {
         }
         if ((0, o.A)(n))
             return {
-                largeImage: { src: a.A.get(v.fg2.XBOX).icon.customPNG, alt: S.intl.string(S.t.Nfvo72) },
+                largeImage: { src: a.A.get(S.fg2.XBOX).icon.customPNG, alt: v.intl.string(v.t.Nfvo72) },
                 smallImage: void 0,
             };
         if (null == i && (0, s.A)(n))
             return {
-                largeImage: { src: a.A.get(v.fg2.PLAYSTATION).icon.lightPNG, alt: S.intl.string(S.t.fFl4jo) },
+                largeImage: { src: a.A.get(S.fg2.PLAYSTATION).icon.lightPNG, alt: v.intl.string(v.t.fFl4jo) },
                 smallImage: void 0,
             };
         if ((0, d.$_)(n)) return { largeImage: { src: r, alt: n?.name }, smallImage: void 0 };
@@ -131,7 +131,7 @@ function L(t) {
         I &&
             A &&
             m &&
-            E.default.track(v.HAw.ACTIVITY_DEFAULT_ICON_SHOWN, {
+            E.default.track(S.HAw.ACTIVITY_DEFAULT_ICON_SHOWN, {
                 source: r,
                 application_id: s,
                 activity_name: g,
@@ -171,7 +171,7 @@ function b(t, n) {
             (function (t) {
                 let n = t?.getIconURL(y.iu.LARGE);
                 if (null != t && null != n)
-                    return { src: n, alt: S.intl.formatToPlainString(S.t.tiKyYg, { applicationName: t.name }) };
+                    return { src: n, alt: v.intl.formatToPlainString(v.t.tiKyYg, { applicationName: t.name }) };
             })(i) ??
             j(l),
         smallImage: c,

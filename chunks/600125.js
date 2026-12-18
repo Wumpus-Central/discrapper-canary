@@ -62,8 +62,8 @@ function U(e) {
         Y = (0, l.bG)([A.A], () => A.A.getState().soundshareEnabled),
         $ = y.Ay.supports(D.O5.DESKTOP_CAPTURE_APPLICATIONS),
         J = (0, l.bG)([y.Ay], () => y.Ay.supports(D.O5.SOUNDSHARE)),
-        Z = (0, l.bG)([y.Ay], () => y.Ay.supportsScreenSoundshare()),
-        Q = (function (e, t) {
+        Q = (0, l.bG)([y.Ay], () => y.Ay.supportsScreenSoundshare()),
+        Z = (function (e, t) {
             let { preset: a, resolution: o, fps: u, soundshareEnabled: d } = (0, l.cf)([A.A], () => A.A.getState()),
                 h = (0, l.bG)([y.Ay], () => y.Ay.getGoLiveSource()),
                 m = (0, l.bG)([P.default], () => P.default.getCurrentUser()),
@@ -157,7 +157,7 @@ function U(e) {
             });
         })(t, F),
         ee = (0, S.A)(t, F, j.FX),
-        et = null != V && J && (!V.startsWith("screen") || Z),
+        et = null != V && J && (!V.startsWith("screen") || Q),
         en = (0, l.bG)([y.Ay], () => y.Ay.getUseSystemScreensharePicker() && (0, C.j9)()),
         ei = (0, f.A)(t),
         er = r.useCallback(() => {
@@ -193,7 +193,7 @@ function U(e) {
             action: U,
         });
     let ec = C.isPlatformEmbedded
-            ? (0, i.jsx)(s.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Q })
+            ? (0, i.jsx)(s.Dr, { id: "stream-settings", label: N.intl.string(N.t.ytAD9d), children: Z })
             : null,
         ed = et
             ? (0, i.jsx)(s.sL, {

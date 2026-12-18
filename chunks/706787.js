@@ -24,7 +24,7 @@ n.d(
                 v = (0, a.bG)([u.Ay], () => u.Ay.useReducedMotion),
                 [E, C] = i.useState(!0),
                 j = !v,
-                b = (0, s.p)(E, {
+                I = (0, s.p)(E, {
                     from: { rotate: -120 },
                     enter: { rotate: 0 },
                     leave: { rotate: -120 },
@@ -52,7 +52,7 @@ n.d(
             }, [x, t, j]),
             j)
                 ? null
-                : b((e, t) => {
+                : I((e, t) => {
                       let { rotate: n } = e;
                       return (
                           t &&

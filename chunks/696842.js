@@ -23,22 +23,22 @@ t.d(
                     appContext: g,
                     analyticsLocation: C,
                     className: x,
-                    size: f = "sm",
+                    size: p = "sm",
                 } = e,
-                p = l?.getGuildId(),
+                f = l?.getGuildId(),
                 E = l?.id,
-                I = (0, a.bG)([u.A], () => (null != p ? u.A.getGuild(p) : null), [p]),
+                I = (0, a.bG)([u.A], () => (null != f ? u.A.getGuild(f) : null), [f]),
                 N = (0, a.bG)([o.Ay], () => o.Ay.getActiveEventByChannel(E), [E]);
             if (!(null != I && null != l && d.A.can(A.xBc.CREATE_INSTANT_INVITE, l))) return null;
-            let v = h.intl.string(h.t.VINpSK);
+            let j = h.intl.string(h.t.VINpSK);
             return (
-                null != n ? (v = h.intl.string(h.t["6VQaqd"])) : null != t && (v = h.intl.string(h.t["OzOM/q"])),
+                null != n ? (j = h.intl.string(h.t["6VQaqd"])) : null != t && (j = h.intl.string(h.t["OzOM/q"])),
                 (0, i.jsx)("div", {
                     className: x,
                     children: (0, i.jsx)(r.$, {
-                        size: f,
+                        size: p,
                         variant: "secondary",
-                        text: v,
+                        text: j,
                         onClick: () => {
                             (s()(null != I, "guild cannot be null"),
                                 s()(null != l, "channel cannot be null"),

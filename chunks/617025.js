@@ -1,11 +1,11 @@
-let l;
+let r;
 n(321073);
-var r = n(306327),
+var l = n(306327),
     i = n(646514);
 let a = new Map();
-function o(e, t, n, l) {
-    return l < 1
-        ? `rgba(${e}, ${t}, ${n}, ${Number(l.toFixed(2))})`
+function o(e, t, n, r) {
+    return r < 1
+        ? `rgba(${e}, ${t}, ${n}, ${Number(r.toFixed(2))})`
         : `#${[e, t, n].map((e) => e.toString(16).padStart(2, "0")).join("")}`;
 }
 function s(e) {
@@ -13,20 +13,20 @@ function s(e) {
     if (null != t) return t;
     let n = e;
     try {
-        let t = new r.A(e).to("srgb").toGamut(),
-            [l, i, a] = t.coords.map((e) => Math.round(255 * e));
-        n = o(l, i, a, t.alpha);
+        let t = new l.A(e).to("srgb").toGamut(),
+            [r, i, a] = t.coords.map((e) => Math.round(255 * e));
+        n = o(r, i, a, t.alpha);
     } catch {
         if ("u" > typeof CSS && !/(?:var\(|currentcolor|light-dark\()/i.test(e) && CSS.supports("color", e)) {
             let t = document.createElement("canvas");
             t.width = t.height = 1;
-            let l = t.getContext("2d", { willReadFrequently: !0 });
-            if (null != l) {
-                if ((l.clearRect(0, 0, 1, 1), (l.fillStyle = "#010203"), (l.fillStyle = e), "#010203" === l.fillStyle))
+            let r = t.getContext("2d", { willReadFrequently: !0 });
+            if (null != r) {
+                if ((r.clearRect(0, 0, 1, 1), (r.fillStyle = "#010203"), (r.fillStyle = e), "#010203" === r.fillStyle))
                     return e;
-                l.fillRect(0, 0, 1, 1);
-                let [t, r, i, a] = l.getImageData(0, 0, 1, 1).data;
-                n = o(t, r, i, a / 255);
+                r.fillRect(0, 0, 1, 1);
+                let [t, l, i, a] = r.getImageData(0, 0, 1, 1).data;
+                n = o(t, l, i, a / 255);
             }
         }
     }
@@ -46,14 +46,14 @@ n.d(
     {},
     {
         KM: function (e, t, n) {
-            let r = s(t);
-            if (/^rgba\(.*, 0\)$/.test(r)) return;
+            let l = s(t);
+            if (/^rgba\(.*, 0\)$/.test(l)) return;
             let a = (function (e) {
                     let t = p.map((t) => e.getPropertyValue(t).trim()).join("|"),
                         n = f.get(t);
                     if (null != n) return n;
                     n = new Map();
-                    let { semantic: r, palette: a } = (l ??= {
+                    let { semantic: l, palette: a } = (r ??= {
                             semantic: Object.keys(i.A.colors).map(u),
                             palette: Object.keys(i.A.unsafe_rawColors).map(u),
                         }),
@@ -63,27 +63,27 @@ n.d(
                         (o.style.cssText = `position:fixed;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;contain:strict;color:${g}`));
                     let c = [];
                     for (let [t, n] of [
-                        [r, !1],
+                        [l, !1],
                         [a, !0],
                     ])
-                        for (let l of t) {
-                            let t = e.getPropertyValue(l).trim();
+                        for (let r of t) {
+                            let t = e.getPropertyValue(r).trim();
                             if ("" === t) continue;
-                            o.style.setProperty(l, t);
-                            let r = document.createElement("span");
-                            ((r.style.color = `var(${l})`),
-                                o.append(r),
-                                c.push({ name: l, palette: n, value: t, span: r }));
+                            o.style.setProperty(r, t);
+                            let l = document.createElement("span");
+                            ((l.style.color = `var(${r})`),
+                                o.append(l),
+                                c.push({ name: r, palette: n, value: t, span: l }));
                         }
                     document.body.append(o);
                     try {
-                        for (let { name: e, palette: t, value: l, span: r } of c) {
-                            let i = getComputedStyle(r).color,
-                                a = "" === i || i.includes("var(") ? l : i;
+                        for (let { name: e, palette: t, value: r, span: l } of c) {
+                            let i = getComputedStyle(l).color,
+                                a = "" === i || i.includes("var(") ? r : i;
                             if (a !== g)
-                                for (let l of new Set([a, s(a)])) {
-                                    let r = n.get(l) ?? [];
-                                    (r.push({ name: e, palette: t }), n.set(l, r));
+                                for (let r of new Set([a, s(a)])) {
+                                    let l = n.get(r) ?? [];
+                                    (l.push({ name: e, palette: t }), n.set(r, l));
                                 }
                         }
                     } finally {
@@ -91,32 +91,32 @@ n.d(
                     }
                     return (f.size >= 8 && f.clear(), f.set(t, n), n);
                 })(e),
-                o = a.get(t) ?? a.get(r);
+                o = a.get(t) ?? a.get(l);
             if (null == o) return;
             let m = [],
                 h = 1 / 0;
             for (let { name: e, palette: t } of o) {
-                let l = (function (e, t, n) {
-                    let l = d[t];
-                    if (n) return l.length + 1;
-                    let r = l.findIndex((t, n) => t.test(e) && (n < l.length - 1 || !c.test(e)));
-                    return -1 === r ? l.length : r;
+                let r = (function (e, t, n) {
+                    let r = d[t];
+                    if (n) return r.length + 1;
+                    let l = r.findIndex((t, n) => t.test(e) && (n < r.length - 1 || !c.test(e)));
+                    return -1 === l ? r.length : l;
                 })(e, n, t);
-                l < h ? ((h = l), (m = [e])) : l !== h || m.includes(e) || m.push(e);
+                r < h ? ((h = r), (m = [e])) : r !== h || m.includes(e) || m.push(e);
             }
             return 0 === m.length ? void 0 : m.slice(0, 2).join(" / ");
         },
         S$: function (e, t, n) {
             if (null == e) return;
-            let l = s(e),
-                r = t.split(" \xb7 ").flatMap((e) => {
+            let r = s(e),
+                l = t.split(" \xb7 ").flatMap((e) => {
                     let t = m.exec(e);
                     return null == t ? [] : [{ property: t[1], name: t[2], value: t[3] }];
                 }),
-                i = r.find((e) => e.property === n);
+                i = l.find((e) => e.property === n);
             if (null != i) return i.name;
-            let a = r.filter((e) => null == e.property && s(e.value) === l);
-            return 1 === a.length ? a[0].name : l;
+            let a = l.filter((e) => null == e.property && s(e.value) === r);
+            return 1 === a.length ? a[0].name : r;
         },
         SG: s,
     },

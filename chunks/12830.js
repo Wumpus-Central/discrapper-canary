@@ -7,53 +7,53 @@ var i = n(477900),
     c = n(144399),
     d = n(240666),
     u = n(343030),
-    h = n(11411),
-    p = n(378859),
-    m = n(269094),
-    A = n(206600),
-    f = n(130745),
-    g = n(267102),
-    x = n(51082),
-    C = n(46653),
-    y = n(488947),
-    I = n(806931),
-    j = n(556709),
-    v = n(146587),
-    N = n(649914);
-function E(e) {
+    p = n(11411),
+    h = n(378859),
+    A = n(269094),
+    m = n(206600),
+    g = n(130745),
+    x = n(267102),
+    C = n(51082),
+    f = n(46653),
+    I = n(488947),
+    N = n(806931),
+    E = n(556709),
+    y = n(146587),
+    j = n(649914);
+function T(e) {
     let { applicationId: t, channelId: n, guildId: s, overlay: r } = e,
         o = l.useMemo(() => ({ type: a.U.VOICE_CHANNEL, channelId: n, guildId: s }), [n, s]),
-        x = (0, y.w)((0, g.Us)()),
-        C = (0, A.A)({ applicationId: t, surface: o, hostWindowKey: x });
-    switch (((0, d.A)(t, null == x ? o : null), (0, f.A)(n), C.state)) {
-        case A.n.Launched:
-            if (null != x && C.frame.data.proxyTicketRefreshing) return (0, i.jsx)(p.j, {});
-            return null != x
+        C = (0, I.w)((0, x.Us)()),
+        f = (0, m.A)({ applicationId: t, surface: o, hostWindowKey: C });
+    switch (((0, d.A)(t, null == C ? o : null), (0, g.A)(n), f.state)) {
+        case m.n.Launched:
+            if (null != C && f.frame.data.proxyTicketRefreshing) return (0, i.jsx)(h.j, {});
+            return null != C
                 ? (0, i.jsxs)("div", {
-                      className: N.oI,
+                      className: j.oI,
                       children: [
-                          (0, i.jsx)(m.A, { frame: C.frame, application: C.application, className: N.Z7 }),
+                          (0, i.jsx)(A.A, { frame: f.frame, application: f.application, className: j.Z7 }),
                           r,
-                          (0, i.jsx)(c.A, { frameId: C.frame.id }),
+                          (0, i.jsx)(c.A, { frameId: f.frame.id }),
                       ],
                   })
-                : (0, i.jsx)(h.A, {
-                      frameId: C.frame.id,
+                : (0, i.jsx)(p.A, {
+                      frameId: f.frame.id,
                       level: u.A.WithinCallContent,
-                      className: N.Z7,
-                      overlay: (0, i.jsxs)(i.Fragment, { children: [r, (0, i.jsx)(c.A, { frameId: C.frame.id })] }),
+                      className: j.Z7,
+                      overlay: (0, i.jsxs)(i.Fragment, { children: [r, (0, i.jsx)(c.A, { frameId: f.frame.id })] }),
                   });
-        case A.n.RenderingElsewhere:
-            return (0, i.jsx)(p.A, { description: v.intl.string(v.t["2KIDX+"]) });
-        case A.n.NoApplication:
-            return (0, i.jsx)(p.A, { description: v.intl.string(j.default.TQptZV) });
-        case A.n.DoesNotSupportSurface:
-            return (0, i.jsx)(p.A, { description: v.intl.string(j.default["13FYwI"]) });
-        case A.n.Error:
-            return (0, i.jsx)(p.A, { heading: v.intl.string(v.t.VquUff), error: v.intl.string(v.t["Sd9D/R"]) });
-        case A.n.AwaitingLaunch:
-        case A.n.Loading:
-            return (0, i.jsx)(p.j, {});
+        case m.n.RenderingElsewhere:
+            return (0, i.jsx)(h.A, { description: y.intl.string(y.t["2KIDX+"]) });
+        case m.n.NoApplication:
+            return (0, i.jsx)(h.A, { description: y.intl.string(E.default.TQptZV) });
+        case m.n.DoesNotSupportSurface:
+            return (0, i.jsx)(h.A, { description: y.intl.string(E.default["13FYwI"]) });
+        case m.n.Error:
+            return (0, i.jsx)(h.A, { heading: y.intl.string(y.t.VquUff), error: y.intl.string(y.t["Sd9D/R"]) });
+        case m.n.AwaitingLaunch:
+        case m.n.Loading:
+            return (0, i.jsx)(h.j, {});
         default:
             return null;
     }
@@ -66,25 +66,25 @@ n.d(
             var t, n;
             let l,
                 a,
-                { applicationId: c, channelId: d, guildId: u, renderPipOverlay: h } = e,
-                p =
+                { applicationId: c, channelId: d, guildId: u, renderPipOverlay: p } = e,
+                h =
                     ((t = (0, s.bG)([o.A], () => o.A.getParticipants(d), [d])),
-                    (n = C.default.getId()),
+                    (n = f.default.getId()),
                     null !=
                     (a =
-                        (l = t.filter((e) => e.type !== I.lp.ACTIVITY && e.user?.id !== n && (0, x.Ay)(e))).find(
-                            (e) => e.type === I.lp.STREAM,
+                        (l = t.filter((e) => e.type !== N.lp.ACTIVITY && e.user?.id !== n && (0, C.Ay)(e))).find(
+                            (e) => e.type === N.lp.STREAM,
                         ) ?? l[0])
                         ? [a]
                         : []),
-                { ref: m, width: A, height: f } = (0, r.Ay)(),
-                g = p.length > 0 && null != A && null != f ? h?.(p, { width: A, height: f }) : null;
+                { ref: A, width: m, height: g } = (0, r.Ay)(),
+                x = h.length > 0 && null != m && null != g ? p?.(h, { width: m, height: g }) : null;
             return (0, i.jsx)("div", {
-                className: N.MT,
+                className: j.MT,
                 children: (0, i.jsx)("div", {
-                    ref: m,
-                    className: N.dw,
-                    children: (0, i.jsx)(E, { applicationId: c, channelId: d, guildId: u, overlay: g }),
+                    ref: A,
+                    className: j.dw,
+                    children: (0, i.jsx)(T, { applicationId: c, channelId: d, guildId: u, overlay: x }),
                 }),
             });
         },

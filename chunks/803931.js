@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     kL: "container_YUQhib",
     jj: "gifFavoriteButton_YUQhib",
     zv: "giftCodeContainer_YUQhib",

@@ -20,7 +20,7 @@ function m() {
             d.A.getSection() === o.BEX.ONBOARDING &&
             ((E = a.A.getOnboardingPrompts(u)), (S = a.A.isAdvancedMode(u))));
 }
-class g extends s.Ay.Store {
+class h extends s.Ay.Store {
     static displayName = "GuildSettingsOnboardingPromptsStore";
     initialize() {
         this.waitFor(d.A, a.A);
@@ -52,7 +52,7 @@ class g extends s.Ay.Store {
         return S;
     }
 }
-let h = new g(r.h, {
+let g = new h(r.h, {
     GUILD_SETTINGS_INIT: m,
     GUILD_SETTINGS_SET_SECTION: m,
     GUILD_ONBOARDING_PROMPTS_FETCH_SUCCESS: m,
@@ -77,4 +77,4 @@ let h = new g(r.h, {
         S = e === c.SD.ONBOARDING_ADVANCED;
     },
 });
-n.d(e, {}, { A: h });
+n.d(e, {}, { A: g });

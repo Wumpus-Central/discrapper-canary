@@ -14,20 +14,20 @@ a.d(
                     guildId: t,
                     children: a,
                     refetchOnMount: c,
-                    includeSoftDeleted: h,
-                    countryCode: d,
-                    dontFetchWhileTrue: p,
+                    includeSoftDeleted: d,
+                    countryCode: h,
+                    dontFetchWhileTrue: m,
                 } = e,
-                m = (0, r.bG)([i.A], () => i.A.isConnected()),
+                p = (0, r.bG)([i.A], () => i.A.isConnected()),
                 C = (0, r.bG)([o.A], () =>
                     null != t ? o.A.getSubscriptionGroupListingsForGuildFetchState(t) : o.e.FETCHED,
                 ),
                 [A, E] = n.useState(!0 === c),
                 y = n.useCallback(() => {
-                    if (null == t || !m || !0 === p) return;
+                    if (null == t || !p || !0 === m) return;
                     let e = o.A.getSubscriptionGroupListingsForGuildFetchState(t);
-                    (A || e === o.e.NOT_FETCHED) && (E(!1), s.WA(t, { includeSoftDeleted: h, countryCode: d }));
-                }, [m, t, h, d, p, A]),
+                    (A || e === o.e.NOT_FETCHED) && (E(!1), s.WA(t, { includeSoftDeleted: d, countryCode: h }));
+                }, [p, t, d, h, m, A]),
                 f = C === o.e.FETCHED && !A,
                 g = n.useMemo(() => ({ listingsLoaded: f, fetchGroupListingsForGuild: y }), [f, y]);
             return (0, l.jsx)(u.Provider, { value: g, children: a });

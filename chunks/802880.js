@@ -21,9 +21,9 @@ var l = e(477900),
     N = e(365185),
     C = e(915089),
     h = e(932413),
-    v = e(345942),
+    S = e(345942),
     y = e(82149),
-    S = e(92240),
+    v = e(92240),
     j = e(257367),
     O = e(770689),
     P = e(53257),
@@ -34,8 +34,8 @@ var l = e(477900),
     M = e(55730),
     G = e(682261),
     D = e(874546),
-    V = e(141639),
-    Y = e(61330),
+    Y = e(141639),
+    V = e(61330),
     w = e(73963),
     k = e(359549);
 e(270544);
@@ -47,9 +47,9 @@ var W = e(540185),
     F = e(527212),
     X = e(993401),
     Q = e(46653),
-    J = e(518477),
-    Z = e(146587);
-function q(t) {
+    q = e(518477),
+    J = e(146587);
+function K(t) {
     let { application: n, onAction: e, onClose: a } = t,
         r = (0, U.bG)([Q.default], () => Q.default.getId()),
         s = (0, F.Ay)(r, null),
@@ -75,21 +75,21 @@ function q(t) {
                     !(0, $.ew)({ widgetType: W.x.CURRENT_GAMES, game: { gameId: o }, ignoreMaxGames: !0 }) &&
                         (0, $.NL)(W.x.CURRENT_GAMES))
                         ? (0, z.P0)({
-                              text: Z.intl.formatToPlainString(Z.t.PnKwcR, { maxWidgets: 10 }),
+                              text: J.intl.formatToPlainString(J.t.PnKwcR, { maxWidgets: 10 }),
                               variant: "critical",
                           })
                         : ((0, R.openUserProfileModal)({
                               userId: r,
-                              tabSection: J.RP.WIDGETS,
+                              tabSection: q.RP.WIDGETS,
                               scrollTarget: W.x.CURRENT_GAMES,
                           }),
                           a?.()));
             },
             [o, r, e, a],
         );
-    return u ? (0, l.jsx)(X.FD, { text: Z.intl.string(Z.t.BjYzmC), onClick: d, fullWidth: !0 }) : null;
+    return u ? (0, l.jsx)(X.FD, { text: J.intl.string(J.t.BjYzmC), onClick: d, fullWidth: !0 }) : null;
 }
-var K = e(607781),
+var Z = e(607781),
     tt = e(660298),
     tn = e(308335),
     te = e(790381),
@@ -123,7 +123,7 @@ function tu(t) {
                   (0, l.jsx)(
                       X.FD,
                       {
-                          text: r ? Z.intl.string(Z.t.I6JG46) : t,
+                          text: r ? J.intl.string(J.t.I6JG46) : t,
                           onClick: (t) => {
                               (t.stopPropagation(),
                                   i?.({ action: r ? "PRESS_WATCH_ON_CRUNCHYROLL_BUTTON" : "PRESS_CUSTOM_BUTTON" }),
@@ -140,7 +140,7 @@ function tu(t) {
                   (0, l.jsx)(
                       X.FD,
                       {
-                          text: r ? Z.intl.string(Z.t.I6JG46) : t,
+                          text: r ? J.intl.string(J.t.I6JG46) : t,
                           fullWidth: !0,
                           onClick: (t) => {
                               (t.stopPropagation(),
@@ -174,7 +174,7 @@ function tN(t) {
     if (null == o && null != e && (0, x.A)(e))
         return (0, l.jsx)(X.FD, {
             icon: td.AppsIcon,
-            text: Z.intl.string(Z.t.RscU7I),
+            text: J.intl.string(J.t.RscU7I),
             fullWidth: r !== ts.d.MODAL_V2,
             onClick: (t) => {
                 (t.stopPropagation(),
@@ -216,27 +216,27 @@ function th(t) {
         r = a === ts.d.MODAL_V2;
     return (0, l.jsx)(X.FD, {
         icon: () => (0, l.jsx)(tC.ExperimentalGameControllerLinkIcon, {}),
-        text: Z.intl.string(Z.t.sbdnpw),
+        text: J.intl.string(J.t.sbdnpw),
         fullWidth: !r,
         onClick: (t) => {
             (t.stopPropagation(), e?.({ action: "PRESS_CONNECT_ACCOUNT_BUTTON" }), n({ analyticsLocations: [i] }));
         },
     });
 }
-var tv = e(626584),
+var tS = e(626584),
     ty = e(652215);
-function tS(t) {
+function tv(t) {
     let { user: n, activity: e, onAction: i } = t,
         { themeType: a } = (0, L.E)(),
         r = a === ts.d.MODAL_V2;
     return (0, M.A)(e, ty.jUm.INSTANCE)
         ? (0, l.jsx)(X.FD, {
-              text: Z.intl.string(Z.t.vwl1PK),
+              text: J.intl.string(J.t.vwl1PK),
               fullWidth: !r,
               onClick: (t) => {
                   (t.stopPropagation(),
                       i?.({ action: "PRESS_NOTIFY_BUTTON" }),
-                      new tv.A("UserActivityActions").log("notify", n.id, e));
+                      new tS.A("UserActivityActions").log("notify", n.id, e));
               },
           })
         : null;
@@ -253,7 +253,7 @@ function tR(t) {
         ? null
         : (0, l.jsx)(X.FD, {
               icon: e,
-              text: Z.intl.formatToPlainString(Z.t.XWSHTb, { platform: tj.A.get(n).name }),
+              text: J.intl.formatToPlainString(J.t.XWSHTb, { platform: tj.A.get(n).name }),
               fullWidth: !s,
               onClick: (t) => {
                   t.stopPropagation();
@@ -269,7 +269,7 @@ var tL = e(890615),
     tM = e(734057),
     tG = e(576705),
     tD = e(977997);
-function tV(t) {
+function tY(t) {
     let { activity: n, onAction: e, onClose: i } = t,
         { themeType: a } = (0, L.E)(),
         r = a === ts.d.MODAL_V2,
@@ -285,7 +285,7 @@ function tV(t) {
         );
     return (0, y.Cy)(n) && u && null != o && null != s
         ? (0, l.jsx)(X.FD, {
-              text: Z.intl.string(Z.t.ZYO5OK),
+              text: J.intl.string(J.t.ZYO5OK),
               fullWidth: !r,
               disabled: c,
               onClick: function (t) {
@@ -300,15 +300,15 @@ function tV(t) {
           })
         : null;
 }
-var tY = e(908289);
+var tV = e(908289);
 function tw(t) {
     let { activity: n, onAction: e } = t,
         { themeType: i } = (0, L.E)(),
         a = i === ts.d.MODAL_V2,
-        r = (0, tY.A)(n);
+        r = (0, tV.A)(n);
     return (0, g.A)(n) && null != r
         ? (0, l.jsx)(X.FD, {
-              text: Z.intl.string(Z.t.I6JG46),
+              text: J.intl.string(J.t.I6JG46),
               fullWidth: !a,
               onClick: (t) => (t.stopPropagation(), e?.({ action: "PRESS_WATCH_BUTTON" }), window.open(r)),
           })
@@ -326,10 +326,10 @@ function tW(t) {
         { fetched: I, canStartAuthorization: E, hasAlreadyLinked: T, startAuthorization: N } = (0, tt.RD)(r),
         C = c === ts.d.MODAL_V2,
         h = c === ts.d.POPOUT,
-        v = C ? to.g6 : to.Zu,
-        S =
+        S = C ? to.g6 : to.Zu,
+        v =
             _.length > 0
-                ? (0, l.jsx)(K.A, {
+                ? (0, l.jsx)(Z.A, {
                       distributorCTAConfigs: _,
                       applicationId: e?.application_id ?? "",
                       analyticsLocations: m,
@@ -343,32 +343,32 @@ function tW(t) {
         j = (function () {
             if (u)
                 return h && e?.type === s.$.PLAYING && null != r
-                    ? (0, l.jsx)(q, { application: r, onAction: i, onClose: a })
+                    ? (0, l.jsx)(K, { application: r, onAction: i, onClose: a })
                     : null;
             if (e?.buttons != null && e?.buttons.length >= 1)
-                return null != S
+                return null != v
                     ? (0, l.jsxs)("div", {
-                          className: v,
-                          children: [(0, l.jsx)(tu, { user: n, activity: e, onAction: i }), S],
+                          className: S,
+                          children: [(0, l.jsx)(tu, { user: n, activity: e, onAction: i }), v],
                       })
                     : (0, l.jsx)(tu, { user: n, activity: e, onAction: i });
             if (!A && d && null != r && !C) {
                 let t = (0, l.jsx)(tk.A, { application: r, onAction: i, onClose: a, analyticsLocations: m });
-                return null != S ? (0, l.jsxs)("div", { className: v, children: [t, S] }) : t;
+                return null != v ? (0, l.jsxs)("div", { className: S, children: [t, v] }) : t;
             }
             if ((0, x.A)(e) || ((0, D.Ay)(e) && A)) {
                 let t = (0, l.jsx)(tN, { user: n, activity: e, onAction: i, onClose: a });
-                return null != S ? (0, l.jsxs)("div", { className: v, children: [t, S] }) : t;
+                return null != v ? (0, l.jsxs)("div", { className: S, children: [t, v] }) : t;
             }
             if (I && E && !T) {
                 let t = (0, l.jsx)(th, { startAuthorization: N, onAction: i });
-                return null != S ? (0, l.jsxs)("div", { className: v, children: [t, S] }) : t;
+                return null != v ? (0, l.jsxs)("div", { className: S, children: [t, v] }) : t;
             }
-            if (null != S) return S;
+            if (null != v) return v;
             if (!(0, G.A)(e)) {
-                if ((0, Y.A)(e))
-                    return (0, l.jsx)(tR, { platformType: ty.fg2.XBOX, icon: () => (0, l.jsx)(tl.A, {}), onAction: i });
                 if ((0, V.A)(e))
+                    return (0, l.jsx)(tR, { platformType: ty.fg2.XBOX, icon: () => (0, l.jsx)(tl.A, {}), onAction: i });
+                if ((0, Y.A)(e))
                     return (0, l.jsx)(tR, {
                         platformType: ty.fg2.PLAYSTATION,
                         icon: () => (0, l.jsx)(te.A, {}),
@@ -380,9 +380,9 @@ function tW(t) {
                 : (0, D.Ay)(e)
                   ? (0, l.jsx)(tN, { user: n, activity: e, onAction: i, onClose: a })
                   : (0, M.A)(e, ty.jUm.INSTANCE)
-                    ? (0, l.jsx)(tS, { user: n, activity: e, onAction: i })
+                    ? (0, l.jsx)(tv, { user: n, activity: e, onAction: i })
                     : (0, y.Cy)(e)
-                      ? (0, l.jsx)(tV, { activity: e, onAction: i, onClose: a })
+                      ? (0, l.jsx)(tY, { activity: e, onAction: i, onClose: a })
                       : null;
         })();
     return null == j ? null : (0, l.jsx)("div", { className: o, children: j });
@@ -394,10 +394,10 @@ var tz = e(282197),
     tF = e(531648),
     tX = e(910607),
     tQ = e(753713),
-    tJ = e(285909),
-    tZ = e(409626),
-    tq = e(692969),
-    tK = e(534465),
+    tq = e(285909),
+    tJ = e(409626),
+    tK = e(692969),
+    tZ = e(534465),
     t0 = e(487887);
 function t6(t) {
     let {
@@ -409,26 +409,26 @@ function t6(t) {
             voiceChannel: M,
             className: G,
             onClose: D,
-            appContext: V,
+            appContext: Y,
         } = t,
-        Y = (0, C.GV)(),
+        V = (0, C.GV)(),
         w = (0, C.GV)(),
         { analyticsLocations: k } = (0, p.Ay)(f.A.USER_PROFILE_LIVE_ACTIVITY_CARD),
         { themeType: W } = (0, L.E)(),
         z = (0, N.A)({ activity: i, user: n }),
-        B = (0, S.A)({ display: "live", user: n, activity: i, entry: z, analyticsLocations: k }),
+        B = (0, v.A)({ display: "live", user: n, activity: i, entry: z, analyticsLocations: k }),
         H = (0, j.A)({ userId: n.id, onAction: B }),
         $ = (0, _.Ay)(M),
         F = (0, O.A)(i),
         X = null != F.text && "" !== F.text,
-        { largeImage: Q, smallImage: q } = (0, I.XN)(i, a, "user_profile_activity_card"),
-        K = (function (t) {
+        { largeImage: Q, smallImage: K } = (0, I.XN)(i, a, "user_profile_activity_card"),
+        Z = (function (t) {
             let { location: n, user: e, currentUser: l, activity: i, application: a, entry: r, onClose: s } = t,
-                o = (0, tq.A)({
+                o = (0, tK.A)({
                     location: n,
-                    source: tZ.GameProfileSources.UserProfile,
+                    source: tJ.GameProfileSources.UserProfile,
                     trackEntryPointImpression: !0,
-                    ...(0, tK.UE)({ user: e, activity: i, entry: r }),
+                    ...(0, tZ.UE)({ user: e, activity: i, entry: r }),
                 }),
                 c = (0, tT.A)({ applicationId: a?.id, onClose: s }),
                 u = (0, x.A)(i);
@@ -454,17 +454,17 @@ function t6(t) {
                   className: to.FH,
                   children: [
                       (0, l.jsx)(c.VoiceNormalIcon, { size: "xxs", color: u.A.colors.TEXT_DEFAULT, className: to.Ow }),
-                      (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: $, id: Y }),
+                      (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: $, id: V }),
                   ],
               })
             : (0, m.A)(i) || (0, y.Cy)(i)
-              ? (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.name, id: Y })
+              ? (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.name, id: V })
               : null != i.details
                 ? (0, l.jsx)(E.O, {
                       href: i.details_url,
-                      children: (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.details, id: Y }),
+                      children: (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.details, id: V }),
                   })
-                : (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.name, id: Y });
+                : (0, l.jsx)(tF.Q, { variant: "heading-xs/semibold", text: i.name, id: V });
     }
     function tn() {
         return i.type === s.$.HANG_STATUS
@@ -472,9 +472,9 @@ function t6(t) {
             : (0, g.A)(i) && null != U
               ? (0, l.jsx)(tF.A, {
                     variant: "body-xs/normal",
-                    text: Z.intl.formatToPlainString(Z.t["hq/Qze"], { guildName: U.name }),
+                    text: J.intl.formatToPlainString(J.t["hq/Qze"], { guildName: U.name }),
                     onClick: () => {
-                        ((0, v.u)(U.id), B({ action: "OPEN_VOICE_GUILD" }), D?.());
+                        ((0, S.u)(U.id), B({ action: "OPEN_VOICE_GUILD" }), D?.());
                     },
                 })
               : (0, m.A)(i)
@@ -502,7 +502,7 @@ function t6(t) {
                           }),
                           (0, l.jsx)(tF.A, {
                               variant: "body-xs/normal",
-                              text: Z.intl.formatToPlainString(Z.t["u//9By"], {
+                              text: J.intl.formatToPlainString(J.t["u//9By"], {
                                   count: "0",
                                   max: a?.getMaxParticipants() ?? 0,
                               }),
@@ -521,8 +521,8 @@ function t6(t) {
                                 variant: "body-xs/normal",
                                 text:
                                     0 === i.party.size[1]
-                                        ? Z.intl.formatToPlainString(Z.t.IM4J4e, { count: i.party.size[0] })
-                                        : Z.intl.formatToPlainString(Z.t["u//9By"], {
+                                        ? J.intl.formatToPlainString(J.t.IM4J4e, { count: i.party.size[0] })
+                                        : J.intl.formatToPlainString(J.t["u//9By"], {
                                               count: i.party.size[0],
                                               max: i.party.size[1],
                                           }),
@@ -536,7 +536,7 @@ function t6(t) {
                       })
                     : null;
         if ((0, y.Cy)(i) && i.party?.size != null && i.party?.size.length >= 2) {
-            let t = Z.intl.formatToPlainString(Z.t["JC/3xw"], {
+            let t = J.intl.formatToPlainString(J.t["JC/3xw"], {
                 numSpeakers: i.party?.size[0],
                 numListeners: i.party?.size[1] - i.party?.size[0],
             });
@@ -566,18 +566,18 @@ function t6(t) {
             className: r()(to.Nr, G),
             onAction: B,
             onClose: D,
-            "aria-labelledby": X ? `${w} ${Y}` : Y,
+            "aria-labelledby": X ? `${w} ${V}` : V,
             children: [
                 (0, l.jsx)(t$.A, {
                     textId: w,
                     ...F,
-                    contextMenu: (0, l.jsx)(tJ.A, {
+                    contextMenu: (0, l.jsx)(tq.A, {
                         display: "live",
                         user: n,
                         activity: i,
                         entry: z,
                         onClose: D,
-                        appContext: V,
+                        appContext: Y,
                     }),
                 }),
                 (0, l.jsx)(h.A, {
@@ -595,33 +595,33 @@ function t6(t) {
                                         !n.bot &&
                                             ((e = (0, A.A)(i) ? "crunchyroll" : "default"),
                                             (a = W === ts.d.MODAL_V2 ? T.w.SIZE_100 : T.w.SIZE_60),
-                                            null == K
+                                            null == Z
                                                 ? (0, l.jsx)(T.d, {
                                                       image: Q,
-                                                      smallImage: q,
+                                                      smallImage: K,
                                                       size: a,
                                                       aspectRatio: e,
                                                       className: to.Sl,
                                                   })
                                                 : (0, l.jsx)(T.d, {
                                                       image: Q,
-                                                      smallImage: q,
+                                                      smallImage: K,
                                                       size: a,
                                                       className: to.mM,
                                                       aspectRatio: e,
                                                       onClick: (t) => {
-                                                          (B({ action: "PRESS_IMAGE" }), K(t));
+                                                          (B({ action: "PRESS_IMAGE" }), Z(t));
                                                       },
                                                   })),
                                         (0, l.jsxs)("div", {
                                             className: to.zH,
                                             children: [
-                                                null == K
+                                                null == Z
                                                     ? (0, l.jsxs)("div", { children: [tt(), tn(), te()] })
                                                     : (0, l.jsxs)(d.D, {
                                                           className: to.sd,
                                                           onClick: (t) => {
-                                                              (B({ action: "PRESS_TEXT" }), K(t));
+                                                              (B({ action: "PRESS_TEXT" }), Z(t));
                                                           },
                                                           children: [tt(), tn(), te()],
                                                       }),
@@ -655,7 +655,7 @@ function t6(t) {
                                     (t.stopPropagation(),
                                         B({ action: "PRESS_APPLICATION_WIDGET_PREVIEW_VIEW_MORE" }),
                                         D?.(),
-                                        (0, R.openUserProfileModal)({ userId: n.id, tabSection: J.RP.WIDGETS }));
+                                        (0, R.openUserProfileModal)({ userId: n.id, tabSection: q.RP.WIDGETS }));
                                 },
                             }),
                         ],

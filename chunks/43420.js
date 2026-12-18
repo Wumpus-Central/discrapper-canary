@@ -6,7 +6,7 @@ var l = a(477900),
     o = a(834981),
     u = a(327919),
     c = a(146587),
-    h = a(687718);
+    d = a(687718);
 a.d(
     t,
     {},
@@ -16,7 +16,7 @@ a.d(
                 t = n.useCallback(() => {
                     (0, u.A)(e, r.s7, () =>
                         (0, i.P0)({
-                            text: c.intl.formatToPlainString(h.default.D1BwNC, { count: e.length }),
+                            text: c.intl.formatToPlainString(d.default.D1BwNC, { count: e.length }),
                             variant: "critical",
                         }),
                     );

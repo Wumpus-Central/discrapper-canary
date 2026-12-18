@@ -3,8 +3,8 @@ var n = l(582128),
     r = l(855986),
     i = l(831617);
 l(162113);
-var A = l(71393),
-    o = l(576705),
+var o = l(71393),
+    A = l(576705),
     s = l(568065),
     E = l(652215);
 l.d(
@@ -13,8 +13,8 @@ l.d(
     {
         A: function (e, t) {
             let l = (0, i.C$)(e, "useGuildPowerupNewPerkMarketingVersion"),
-                _ = (0, r.bG)([A.A], () => A.A.getGuild(e)?.features.has(E.GuildFeatures.GAME_SERVERS)),
-                a = (0, r.bG)([o.A, A.A], () => o.A.can(E.xBc.MANAGE_GUILD, A.A.getGuild(e)));
+                _ = (0, r.bG)([o.A], () => o.A.getGuild(e)?.features.has(E.GuildFeatures.GAME_SERVERS)),
+                a = (0, r.bG)([A.A, o.A], () => A.A.can(E.xBc.MANAGE_GUILD, o.A.getGuild(e)));
             return n.useMemo(() => {
                 (t?.allPowerups?.[u.SL], t?.unlockedPowerups?.[u.SL]);
                 let e = t?.allPowerups?.[u.zY] != null,

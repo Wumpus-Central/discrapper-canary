@@ -1,4 +1,4 @@
-i.d(t, { A: () => g });
+i.d(t, { A: () => x });
 var n = i(477900);
 i(582128);
 var s = i(503698),
@@ -10,10 +10,10 @@ var s = i(503698),
     d = i(65470),
     u = i(146587),
     m = i(719126),
-    x = i(956537);
-let g = function (e) {
-    let { className: t, location: i, analyticsLocation: s, variant: g = "default", onGiftClick: h } = e,
-        f = "settings" === g,
+    g = i(956537);
+let x = function (e) {
+    let { className: t, location: i, analyticsLocation: s, variant: x = "default", onGiftClick: h } = e,
+        f = "settings" === x,
         { analyticsLocations: p } = (0, o.Ay)(i);
     return (0, n.jsx)(o.f5, {
         value: p,
@@ -47,7 +47,7 @@ let g = function (e) {
                 }),
                 (0, n.jsx)("img", {
                     src: f
-                        ? x
+                        ? g
                         : "https://cdn.discordapp.com/assets/content/577cd1f06ad2e0559c8a531a20a840448c66d6a6251f5c0bac311ceba4d37396.png",
                     className: m._e,
                     alt: f ? "" : "gift nitro banner",

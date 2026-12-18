@@ -37,21 +37,21 @@ n.d(
                     };
                 })(r);
             E = null != C ? `${t} ${C}` : t;
-            let [b] = i.useState(new s.Ep()),
-                [I, S] = i.useState(!1),
+            let [I] = i.useState(new s.Ep()),
+                [b, S] = i.useState(!1),
                 [y, N] = i.useState(!1),
                 _ = i.useCallback(() => {
-                    b.start(
+                    I.start(
                         250,
                         () => {
                             S(!1);
                         },
                         !1,
                     );
-                }, [b, S]),
+                }, [I, S]),
                 w = i.useCallback(() => {
-                    (b.stop(), S(!0));
-                }, [b, S]),
+                    (I.stop(), S(!0));
+                }, [I, S]),
                 k = i.useCallback(() => {
                     N(!0);
                 }, []),
@@ -78,7 +78,7 @@ n.d(
                         }),
                     }),
                 targetElementRef: v,
-                shouldShow: y || I,
+                shouldShow: y || b,
                 position: "bottom",
                 children: (e) =>
                     (0, l.jsx)(f.A, {

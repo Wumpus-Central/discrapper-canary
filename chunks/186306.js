@@ -23,8 +23,8 @@ let r = new WeakMap(),
                 r.set(e, n);
             }
         },
-        withSingleEntry: (e, t) => o(e, "other", !1, t),
-        withMergedEntry: (e, t) => o(e, "other", !0, t),
+        withSingleEntry: (e, t) => u(e, "other", !1, t),
+        withMergedEntry: (e, t) => u(e, "other", !0, t),
         currentEntry: (e) => (e.history.stack.length > 0 ? e.history.stack[e.history.index] : null),
         insertOrMergeEntry(e, t) {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
@@ -36,15 +36,15 @@ let r = new WeakMap(),
                 r = arguments.length > 3 ? arguments[3] : void 0,
                 i = arguments.length > 4 ? arguments[4] : void 0;
             ((i = i ?? e.selection), (r = r ?? l.VW.richValue(e)));
-            let { history: o } = e,
-                u = a.currentEntry(e);
+            let { history: u } = e,
+                o = a.currentEntry(e);
             for (
-                null != u && (u.mergeable = !1), o.stack.length > 0 && (o.stack.length = o.index + 1);
-                o.stack.length >= 250;
+                null != o && (o.mergeable = !1), u.stack.length > 0 && (u.stack.length = u.index + 1);
+                u.stack.length >= 250;
             )
-                o.stack.shift();
-            (o.stack.push({ type: t, mergeable: n, createdAt: Date.now(), value: r, selection: i }),
-                (o.index = o.stack.length - 1));
+                u.stack.shift();
+            (u.stack.push({ type: t, mergeable: n, createdAt: Date.now(), value: r, selection: i }),
+                (u.index = u.stack.length - 1));
         },
         mergeEntry(e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
@@ -54,9 +54,9 @@ let r = new WeakMap(),
             null != i && ((i.value = r), (i.selection = n), t || (i.mergeable = !1));
         },
     };
-function o(e, t, n, i) {
-    let o = e.children,
-        u = e.selection,
+function u(e, t, n, i) {
+    let u = e.children,
+        o = e.selection,
         s = a.isSaving(e);
     r.set(e, !1);
     try {
@@ -65,11 +65,11 @@ function o(e, t, n, i) {
             s &&
                 (n
                     ? a.mergeEntry(e)
-                    : e.children !== o
+                    : e.children !== u
                       ? a.insertEntry(e, t, !1)
                       : a.isMerging(e) &&
                         null != e.selection &&
-                        (null == u || !l.ZF.equals(e.selection, u)) &&
+                        (null == o || !l.ZF.equals(e.selection, o)) &&
                         a.mergeEntry(e)),
             r
         );

@@ -6,10 +6,10 @@ if (529845 == a.j) var s = a(815390);
 var o = a(683071),
     u = a(725836),
     c = a(176702),
-    h = a(580133),
-    d = a(169797),
-    p = a(744615),
-    m = a(652215),
+    d = a(580133),
+    h = a(169797),
+    m = a(744615),
+    p = a(652215),
     C = a(998058),
     A = a(146587),
     E = a(66414);
@@ -17,8 +17,8 @@ function y(e) {
     let { className: t, shouldShowUnifiedHeader: a, headerBadgeConfig: n } = e;
     return (0, l.jsxs)(l.Fragment, {
         children: [
-            a ? (0, l.jsx)(u.UY, { children: (0, l.jsx)(h.f, { headerBadgeConfig: n }) }) : null,
-            (0, l.jsx)(d.DJ, { className: i()(E.g4, t) }),
+            a ? (0, l.jsx)(u.UY, { children: (0, l.jsx)(d.f, { headerBadgeConfig: n }) }) : null,
+            (0, l.jsx)(h.DJ, { className: i()(E.g4, t) }),
         ],
     });
 }
@@ -105,8 +105,8 @@ a.d(
                     purchaseItemContent: s,
                     subscriptionDetailsContent: o,
                     isStepLoading: c,
-                    paymentMethodContent: d,
-                    invoiceSummaryContent: m,
+                    paymentMethodContent: h,
+                    invoiceSummaryContent: p,
                     promotionalNoticeContent: f,
                     tenantProvidesPromotionalNoticeContainer: g,
                     legalContent: P,
@@ -115,8 +115,8 @@ a.d(
                     shouldShowGlobalNotices: I,
                     showUpperNoticesAboveGlobalNotices: v,
                     footerInlineNoticeProps: R,
-                    footerInlineNoticeContent: k,
-                    headerBadgeConfig: N,
+                    footerInlineNoticeContent: N,
+                    headerBadgeConfig: k,
                     className: O,
                 } = e,
                 { setCheckoutFooterLineItemNode: L } = (0, u.ck)(),
@@ -126,7 +126,7 @@ a.d(
                 : (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsxs)("div", {
-                              className: i()(O, { [E.pg]: null == m }),
+                              className: i()(O, { [E.pg]: null == p }),
                               children: [
                                   null != a
                                       ? a
@@ -139,18 +139,18 @@ a.d(
                                   null != r && null != s && (0, l.jsx)("div", { className: E.ls }),
                                   s,
                                   null != o && (0, l.jsx)("div", { className: E.P3, children: o }),
-                                  (0, l.jsx)("div", { className: E.Jv, children: d }),
-                                  null != m && (0, l.jsx)("div", { className: E.ZF, children: m }),
+                                  (0, l.jsx)("div", { className: E.Jv, children: h }),
+                                  null != p && (0, l.jsx)("div", { className: E.ZF, children: p }),
                               ],
                           }),
-                          (0, l.jsx)(u.UY, { children: (0, l.jsx)(h.f, { headerBadgeConfig: N }) }),
+                          (0, l.jsx)(u.UY, { children: (0, l.jsx)(d.f, { headerBadgeConfig: k }) }),
                           (0, l.jsxs)(u.bx, {
                               children: [
                                   (0, l.jsx)("div", { ref: L }),
-                                  null != _ && null != M && (0, l.jsx)(p.Qf, { className: E.NR, label: _, value: M }),
+                                  null != _ && null != M && (0, l.jsx)(m.Qf, { className: E.NR, label: _, value: M }),
                                   j,
                                   P,
-                                  null != k ? k : (0, l.jsx)(T, { footerInlineNoticeProps: R }),
+                                  null != N ? N : (0, l.jsx)(T, { footerInlineNoticeProps: R }),
                               ],
                           }),
                       ],
@@ -159,9 +159,9 @@ a.d(
         Wl: T,
         iA: x,
         yg: function () {
-            return (0, l.jsx)(d.Jg, {
+            return (0, l.jsx)(h.Jg, {
                 transitionState: s.i.ENTERED,
-                onClose: m.tEg,
+                onClose: p.tEg,
                 size: "md",
                 isModalContentLoading: !0,
                 children: (0, l.jsx)(y, { shouldShowUnifiedHeader: !0 }),

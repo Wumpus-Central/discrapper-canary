@@ -1,4 +1,4 @@
-t.r(
+r.r(
     (e.exports = {
         emojiButton: "emojiButton_SjG8Ug",
         emojiButtonHovered: "emojiButtonHovered_SjG8Ug emojiButton_SjG8Ug",

@@ -919,8 +919,8 @@ let e1 = ["left", "middle", "right"],
     },
     e3 = "data-native-frame-view-cursor",
     e6 = null,
-    e5 = new Map(),
-    e8 = 1;
+    e8 = new Map(),
+    e5 = 1;
 function e4() {
     return window.DiscordNative?.frameView ?? null;
 }
@@ -1054,16 +1054,16 @@ n.d(
                         let n = o.get(e)?.inputTarget;
                         null != n &&
                             (function (e, t, n) {
-                                let i = e5.get(e);
+                                let i = e8.get(e);
                                 if (null == i) {
                                     null == e6 &&
                                         ((e6 = document.createElement("style")), document.head.appendChild(e6));
                                     let n = e6.sheet;
                                     if (null == n) return;
-                                    let r = e8++;
+                                    let r = e5++;
                                     t.setAttribute(e3, String(r));
                                     let a = n.insertRule(`[${e3}="${r}"] {}`, n.cssRules.length);
-                                    ((i = n.cssRules[a]), e5.set(e, i));
+                                    ((i = n.cssRules[a]), e8.set(e, i));
                                 }
                                 i.style.cursor = n;
                             })(e, n, Object.hasOwn(e2, t) ? e2[t] : t.includes("-panning") ? "all-scroll" : "default");
@@ -1260,9 +1260,9 @@ n.d(
                                   r.addEventListener("abort", () => {
                                       ((u = null),
                                           (function (e, t) {
-                                              let n = e5.get(e);
+                                              let n = e8.get(e);
                                               if (null == n) return;
-                                              (e5.delete(e), t.removeAttribute(e3));
+                                              (e8.delete(e), t.removeAttribute(e3));
                                               let i = e6?.sheet;
                                               if (null == i) return;
                                               let r = [...i.cssRules].indexOf(n);

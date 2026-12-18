@@ -1,1 +1,1 @@
-t.exports = { D: "title_5hyplo", Q: "text_5hyplo" };
+e.exports = { D: "title_5hyplo", Q: "text_5hyplo" };

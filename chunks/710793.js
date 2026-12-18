@@ -16,8 +16,8 @@ function o(e) {
             placeholder: l,
             placeholderVersion: o,
             placeholderStyle: m,
-            children: x,
-            disableSpinner: g = !1,
+            children: g,
+            disableSpinner: x = !1,
         } = e,
         f = t === h.Rv1.LOADING,
         [p] = s.useState(f),
@@ -54,19 +54,19 @@ function o(e) {
         R = t === h.Rv1.READY && Date.now() - y < 200;
     return (
         s.useEffect(() => {
-            if (g) return;
+            if (x) return;
             let e = setTimeout(() => {
                 b(!0);
             }, 2e3);
             return () => {
                 clearTimeout(e);
             };
-        }, [g, p]),
+        }, [x, p]),
         (0, a.jsxs)("div", {
             className: u.bX,
             style: { aspectRatio: i },
             children: [
-                x,
+                g,
                 null != N &&
                     (0, a.jsx)("img", {
                         style: m,
@@ -74,7 +74,7 @@ function o(e) {
                         src: N,
                         alt: "",
                     }),
-                g || !f
+                x || !f
                     ? null
                     : (0, a.jsx)("div", {
                           "aria-hidden": !v,

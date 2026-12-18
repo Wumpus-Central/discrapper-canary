@@ -1,9 +1,9 @@
-var l,
-    i = n(741918),
+var i,
+    l = n(741918),
     s =
-        (((l = {}).UPDATE_COLUMN_COUNTS = "UPDATE_COLUMN_COUNTS"),
-        (l.SET_FOCUSED_POSITION = "SET_FOCUSED_POSITION"),
-        l);
+        (((i = {}).UPDATE_COLUMN_COUNTS = "UPDATE_COLUMN_COUNTS"),
+        (i.SET_FOCUSED_POSITION = "SET_FOCUSED_POSITION"),
+        i);
 function r(e, t) {
     return Number.isNaN(e) ? t : Number.isNaN(t) ? e : Math.max(e, t);
 }
@@ -16,19 +16,19 @@ n.d(
     {
         A: function (e, t) {
             switch (t.type) {
-                case i.X2.NAVIGATE_UP:
+                case l.X2.NAVIGATE_UP:
                     let n;
                     return (
                         (n = r(0, e.focusedY - 1)),
                         { ...e, focusedX: o(e.columnCounts[n] - 1, e.focusedX), focusedY: n }
                     );
-                case i.X2.NAVIGATE_DOWN:
-                    let l;
+                case l.X2.NAVIGATE_DOWN:
+                    let i;
                     return (
-                        (l = o(e.focusedY + 1, e.columnCounts.length - 1)),
-                        { ...e, focusedX: o(e.columnCounts[l] - 1, e.focusedX), focusedY: l }
+                        (i = o(e.focusedY + 1, e.columnCounts.length - 1)),
+                        { ...e, focusedX: o(e.columnCounts[i] - 1, e.focusedX), focusedY: i }
                     );
-                case i.X2.NAVIGATE_RIGHT:
+                case l.X2.NAVIGATE_RIGHT:
                     let s, a, c;
                     return (
                         (a = (s =
@@ -38,40 +38,40 @@ n.d(
                         (c = s ? e.focusedY + 1 : e.focusedY),
                         { ...e, focusedX: a, focusedY: c }
                     );
-                case i.X2.NAVIGATE_LEFT:
+                case l.X2.NAVIGATE_LEFT:
                     let u, d, m;
                     return (
                         (d = (u = 0 !== e.focusedY && 0 === e.focusedX) ? e.focusedY - 1 : e.focusedY),
                         (m = u ? e.columnCounts[d] - 1 : r(0, e.focusedX - 1)),
                         { ...e, focusedX: m, focusedY: d }
                     );
-                case i.X2.NAVIGATE_INLINE_START:
+                case l.X2.NAVIGATE_INLINE_START:
                     return { ...e, focusedX: 0 };
-                case i.X2.NAVIGATE_INLINE_END:
+                case l.X2.NAVIGATE_INLINE_END:
                     return { ...e, focusedX: e.columnCounts[e.focusedY] - 1 };
-                case i.X2.NAVIGATE_START:
+                case l.X2.NAVIGATE_START:
                     return { ...e, focusedX: 0, focusedY: 0 };
-                case i.X2.NAVIGATE_END:
+                case l.X2.NAVIGATE_END:
                     let f;
                     return ((f = e.columnCounts.length - 1), { ...e, focusedX: e.columnCounts[f] - 1, focusedY: f });
                 case "UPDATE_COLUMN_COUNTS":
                     return (function (e, t) {
                         let { columnCounts: n } = t,
-                            l = o(r(0, n.length - 1), e.focusedY);
+                            i = o(r(0, n.length - 1), e.focusedY);
                         return {
                             ...e,
                             columnCounts: n,
-                            focusedX: o(null == n[l] ? 0 : n[l] - 1, e.focusedX),
-                            focusedY: l,
+                            focusedX: o(null == n[i] ? 0 : n[i] - 1, e.focusedX),
+                            focusedY: i,
                         };
                     })(e, t);
                 case "SET_FOCUSED_POSITION":
                     return (function (e, t) {
-                        let { x: n, y: l } = t,
-                            i = r(0, o(l, e.columnCounts.length - 1));
-                        return { ...e, focusedX: r(0, o(n, e.columnCounts[i] - 1)), focusedY: i };
+                        let { x: n, y: i } = t,
+                            l = r(0, o(i, e.columnCounts.length - 1));
+                        return { ...e, focusedX: r(0, o(n, e.columnCounts[l] - 1)), focusedY: l };
                     })(e, t);
-                case i.X2.SELECT_FOCUSED_ITEM:
+                case l.X2.SELECT_FOCUSED_ITEM:
                     break;
                 default:
                     console.warn(`Grid navigator was given an unhandled action ${t.type}`);

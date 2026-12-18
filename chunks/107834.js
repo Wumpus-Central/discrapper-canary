@@ -9,8 +9,8 @@ var s = i(855986),
     d = i(742589),
     u = i(65470),
     m = i(521440),
-    x = i(46653),
-    g = i(652215),
+    g = i(46653),
+    x = i(652215),
     h = i(146587),
     f = i(906367);
 i.d(
@@ -18,10 +18,10 @@ i.d(
     {},
     {
         A: function () {
-            let e = (0, s.bG)([x.default], () => x.default.isAuthenticated()),
+            let e = (0, s.bG)([g.default], () => g.default.isAuthenticated()),
                 t = (0, c.Ay)();
             return (0, n.jsx)(r.A, {
-                section: g.JJy.NAVIGATION,
+                section: x.JJy.NAVIGATION,
                 children: (0, n.jsx)(a.N, {
                     theme: t,
                     children: (t) =>

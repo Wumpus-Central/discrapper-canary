@@ -1,6 +1,6 @@
 n.d(t, { o: () => p, A: () => I });
-var l,
-    i = n(477900),
+var i,
+    l = n(477900),
     s = n(646514),
     r = n(860430),
     o = n(519396),
@@ -12,34 +12,34 @@ var l,
 n(582128);
 var f = n(953727);
 function g(e) {
-    let { width: t = 18, height: n = 22, color: l = "currentColor", ...s } = e;
-    return (0, i.jsx)("svg", {
+    let { width: t = 18, height: n = 22, color: i = "currentColor", ...s } = e;
+    return (0, l.jsx)("svg", {
         ...(0, f.A)(s),
         width: t,
         height: n,
         viewBox: "0 0 18 22",
         xmlns: "http://www.w3.org/2000/svg",
-        children: (0, i.jsx)("path", {
+        children: (0, l.jsx)("path", {
             fillRule: "evenodd",
             clipRule: "evenodd",
             d: "M2 0H13.414L18 4.586V20C18 21.103 17.103 22 16 22H2C0.897 22 0 21.103 0 20V2C0 0.898 0.897 0 2 0ZM12 1V6H17L12 1ZM11.9444 10.2778L10.6667 9H14V12.3333L12.7222 11.0556L11.1278 12.6611L10.3389 11.8722L11.9444 10.2778ZM5.27778 11.0556L4 12.3333V9H7.33333L6.05556 10.2778L7.66111 11.8722L6.87222 12.6611L5.27778 11.0556ZM6.05556 17.7222L7.33333 19H4V15.6667L5.27778 16.9444L6.87222 15.3389L7.66111 16.1278L6.05556 17.7222ZM12.7222 16.9444L14 15.6667V19H10.6667L11.9444 17.7222L10.3389 16.1278L11.1278 15.3389L12.7222 16.9444Z",
-            fill: l,
+            fill: i,
         }),
     });
 }
 var h = n(146587),
     E = n(21693),
     p =
-        (((l = {})[(l.TOO_BIG = 0)] = "TOO_BIG"),
-        (l[(l.RATE_LIMIT = 1)] = "RATE_LIMIT"),
-        (l[(l.TOO_MANY_EMOJI = 2)] = "TOO_MANY_EMOJI"),
-        (l[(l.TOO_MANY_ANIMATED_EMOJI = 3)] = "TOO_MANY_ANIMATED_EMOJI"),
-        (l[(l.WRONG_TYPE = 4)] = "WRONG_TYPE"),
-        (l[(l.RESIZE_ANIMATED = 5)] = "RESIZE_ANIMATED"),
-        l);
+        (((i = {})[(i.TOO_BIG = 0)] = "TOO_BIG"),
+        (i[(i.RATE_LIMIT = 1)] = "RATE_LIMIT"),
+        (i[(i.TOO_MANY_EMOJI = 2)] = "TOO_MANY_EMOJI"),
+        (i[(i.TOO_MANY_ANIMATED_EMOJI = 3)] = "TOO_MANY_ANIMATED_EMOJI"),
+        (i[(i.WRONG_TYPE = 4)] = "WRONG_TYPE"),
+        (i[(i.RESIZE_ANIMATED = 5)] = "RESIZE_ANIMATED"),
+        i);
 let I = function (e) {
     let { error: t } = e,
-        { type: n, filename: l } = t,
+        { type: n, filename: i } = t,
         {
             icon: f,
             description: p,
@@ -83,22 +83,22 @@ let I = function (e) {
                 tooltip: h.intl.string(h.t.PanA4J),
             },
         }[n];
-    return (0, i.jsxs)("div", {
+    return (0, l.jsxs)("div", {
         className: E._Z,
         children: [
-            (0, i.jsx)(f, { className: E.Yg, color: s.A.unsafe_rawColors.PRIMARY_300.css }),
-            (0, i.jsxs)("div", {
+            (0, l.jsx)(f, { className: E.Yg, color: s.A.unsafe_rawColors.PRIMARY_300.css }),
+            (0, l.jsxs)("div", {
                 className: E.XE,
                 children: [
-                    (0, i.jsx)(u.E, { variant: "body-md/normal", className: E.Md, children: l }),
-                    (0, i.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: p }),
+                    (0, l.jsx)(u.E, { variant: "body-md/normal", className: E.Md, children: i }),
+                    (0, l.jsx)(u.E, { variant: "body-sm/normal", color: "text-subtle", children: p }),
                 ],
             }),
-            (0, i.jsx)(d.m, {
+            (0, l.jsx)(d.m, {
                 asContainer: !0,
                 position: "right",
                 text: A,
-                children: (0, i.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: I }),
+                children: (0, l.jsx)(m.CircleErrorIcon, { size: "custom", width: 20, height: 20, color: I }),
             }),
         ],
     });

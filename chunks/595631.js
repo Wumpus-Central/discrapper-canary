@@ -1,11 +1,11 @@
-var l = n(582128);
+var i = n(582128);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let n = l.useRef(e);
-            l.useEffect(() => {
+            let n = i.useRef(e);
+            i.useEffect(() => {
                 (n.current && !e && document.activeElement === document.body && t(), (n.current = e));
             }, [e, t]);
         },

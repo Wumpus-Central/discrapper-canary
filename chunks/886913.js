@@ -11,10 +11,10 @@ function a(e, t) {
         a = (0, u.Z)(r, t),
         d = (0, s.r)({ user: r, guildId: t }),
         _ = a?.skuId,
-        E = d?.skuId,
-        T = c?.profileEffect?.skuId,
+        T = d?.skuId,
+        E = c?.profileEffect?.skuId,
         O = c?.profileFrame?.skuId;
-    return l.useMemo(() => [_, E, T, O].filter((e) => null != e), [_, E, T, O]);
+    return l.useMemo(() => [_, T, E, O].filter((e) => null != e), [_, T, E, O]);
 }
 r.d(
     t,

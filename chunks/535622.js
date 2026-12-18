@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(406810),
     r = n(27232),
     o = n(369606),
@@ -13,9 +13,9 @@ var l = n(477900),
     h = n(138134),
     E = n(403581),
     p = n(732139);
-let I = i.memo(function (e) {
+let I = l.memo(function (e) {
     let { categoryId: t, ...n } = e,
-        i = (function (e) {
+        l = (function (e) {
             switch (e) {
                 case p.R2.RECENT:
                     return s.ClockIcon;
@@ -45,6 +45,6 @@ let I = i.memo(function (e) {
                     return;
             }
         })(t);
-    return null == i ? null : (0, l.jsx)(i, { color: "currentColor", ...n });
+    return null == l ? null : (0, i.jsx)(l, { color: "currentColor", ...n });
 });
 n.d(t, {}, { A: I });

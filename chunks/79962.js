@@ -92,9 +92,9 @@ var i = function (e, t) {
             Q = 0,
             H = 0,
             U = "offsetWidth" in T ? T.offsetWidth - T.clientWidth - z - q : 0,
-            J = "offsetHeight" in T ? T.offsetHeight - T.clientHeight - I - V : 0,
-            X = "offsetWidth" in T ? (0 === T.offsetWidth ? 0 : N / T.offsetWidth) : 0,
-            Y = "offsetHeight" in T ? (0 === T.offsetHeight ? 0 : R / T.offsetHeight) : 0;
+            Y = "offsetHeight" in T ? T.offsetHeight - T.clientHeight - I - V : 0,
+            $ = "offsetWidth" in T ? (0 === T.offsetWidth ? 0 : N / T.offsetWidth) : 0,
+            X = "offsetHeight" in T ? (0 === T.offsetHeight ? 0 : R / T.offsetHeight) : 0;
         if (h === T)
             ((Q =
                 "start" === i
@@ -119,10 +119,10 @@ var i = function (e, t) {
                 "start" === i
                     ? O - M - I
                     : "end" === i
-                      ? O - W + V + J
+                      ? O - W + V + Y
                       : "nearest" === i
-                        ? o(M, W, R, I, V + J, O, O + F, F)
-                        : O - (M + R / 2) + J / 2),
+                        ? o(M, W, R, I, V + Y, O, O + F, F)
+                        : O - (M + R / 2) + Y / 2),
                 (H =
                     "start" === s
                         ? k - _ - z
@@ -131,10 +131,10 @@ var i = function (e, t) {
                           : "end" === s
                             ? k - K + q + U
                             : o(_, K, N, z, q + U, k, k + m, m)));
-            var $ = T.scrollLeft,
+            var J = T.scrollLeft,
                 Z = T.scrollTop;
-            ((O += Z - (Q = Math.max(0, Math.min(Z + Q / Y, T.scrollHeight - R / Y + J)))),
-                (k += $ - (H = Math.max(0, Math.min($ + H / X, T.scrollWidth - N / X + U)))));
+            ((O += Z - (Q = Math.max(0, Math.min(Z + Q / X, T.scrollHeight - R / X + Y)))),
+                (k += J - (H = Math.max(0, Math.min(J + H / $, T.scrollWidth - N / $ + U)))));
         }
         P.push({ el: T, top: Q, left: H });
     }

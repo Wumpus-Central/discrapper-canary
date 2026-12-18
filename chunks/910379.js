@@ -1,5 +1,5 @@
-var I = {
-    maxModalWidth: a(353486).maxModalWidth,
+var r = {
+    maxModalWidth: n(353486).maxModalWidth,
     video: "video_XFAI1O",
     container: "container_XFAI1O",
     paragraph: "paragraph_XFAI1O",
@@ -22,4 +22,4 @@ var I = {
     premiumIcon: "premiumIcon_XFAI1O",
     date: "date_XFAI1O",
 };
-a.r((i.exports = I));
+n.r((e.exports = r));

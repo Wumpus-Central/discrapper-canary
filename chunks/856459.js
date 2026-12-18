@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(646514),
     r = n(331322),
     o = n(403581),
@@ -23,8 +23,8 @@ n.d(
     {
         A: function (e) {
             let { onViewEmojiPacks: t, onDismiss: n } = e,
-                h = i.useId();
-            return (0, l.jsxs)(r.B, {
+                h = l.useId();
+            return (0, i.jsxs)(r.B, {
                 as: "section",
                 "aria-labelledby": h,
                 className: A.vK,
@@ -34,7 +34,7 @@ n.d(
                 padding: { left: 16, right: 12 },
                 fullWidth: !1,
                 children: [
-                    (0, l.jsxs)(r.B, {
+                    (0, i.jsxs)(r.B, {
                         className: A.C,
                         direction: "vertical",
                         align: "start",
@@ -42,32 +42,32 @@ n.d(
                         padding: { top: 16, bottom: 16 },
                         fullWidth: !1,
                         children: [
-                            (0, l.jsxs)(r.B, {
+                            (0, i.jsxs)(r.B, {
                                 direction: "vertical",
                                 gap: 4,
                                 fullWidth: !1,
                                 children: [
-                                    (0, l.jsxs)(r.B, {
+                                    (0, i.jsxs)(r.B, {
                                         className: A.$,
                                         direction: "horizontal",
                                         align: "center",
                                         gap: 4,
                                         fullWidth: !1,
                                         children: [
-                                            (0, l.jsx)(o.NitroWheelIcon, {
+                                            (0, i.jsx)(o.NitroWheelIcon, {
                                                 color: s.A.colors.ICON_DEFAULT,
                                                 size: "xs",
                                             }),
-                                            (0, l.jsx)(a.D, {
+                                            (0, i.jsx)(a.D, {
                                                 id: h,
                                                 variant: "body-sm/semibold",
                                                 color: "text-default",
                                                 children: I.intl.string(p.default["0+5+Oy"]),
                                             }),
-                                            (0, l.jsx)(c.E, { type: "beta", variant: "primary" }),
+                                            (0, i.jsx)(c.E, { type: "beta", variant: "primary" }),
                                         ],
                                     }),
-                                    (0, l.jsx)(u.E, {
+                                    (0, i.jsx)(u.E, {
                                         variant: "body-sm/medium",
                                         color: "text-default",
                                         lineClamp: 2,
@@ -75,7 +75,7 @@ n.d(
                                     }),
                                 ],
                             }),
-                            (0, l.jsx)(d.$, {
+                            (0, i.jsx)(d.$, {
                                 size: "sm",
                                 variant: "secondary",
                                 text: I.intl.string(p.default.Nj8Y3C),
@@ -85,15 +85,15 @@ n.d(
                             }),
                         ],
                     }),
-                    (0, l.jsx)("div", {
+                    (0, i.jsx)("div", {
                         className: A.Sl,
-                        children: (0, l.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
+                        children: (0, i.jsx)("img", { alt: "", className: A.Qw, src: y.A }),
                     }),
-                    (0, l.jsx)("div", {
+                    (0, i.jsx)("div", {
                         className: A.VN,
-                        children: (0, l.jsx)(m.m, {
+                        children: (0, i.jsx)(m.m, {
                             text: I.intl.string(I.t.WAI6xu),
-                            children: (0, l.jsx)(f.K, {
+                            children: (0, i.jsx)(f.K, {
                                 "aria-label": I.intl.string(I.t.WAI6xu),
                                 icon: g.XSmallIcon,
                                 size: "sm",

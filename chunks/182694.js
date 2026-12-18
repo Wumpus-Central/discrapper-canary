@@ -1,5 +1,5 @@
-var l = n(582128),
-    i = n(855986),
+var i = n(582128),
+    l = n(855986),
     s = n(775602),
     r = n(524177);
 let o = "data-expression-section-index",
@@ -26,18 +26,18 @@ n.d(
     {
         Ay: function (e) {
             let { listRef: t, collapsedSections: n, setCollapsedSections: o } = e,
-                E = (0, i.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
-                [p, I] = l.useState(() => new Map()),
-                A = l.useRef(new Map()),
-                y = l.useRef(new Set()),
-                x = l.useRef(null),
-                S = l.useRef(new Map()),
-                C = l.useRef(null),
-                _ = l.useRef(n);
-            l.useLayoutEffect(() => {
-                _.current = n;
+                E = (0, l.bG)([s.Ay], () => s.Ay.useReducedMotion, []),
+                [p, I] = i.useState(() => new Map()),
+                A = i.useRef(new Map()),
+                y = i.useRef(new Set()),
+                x = i.useRef(null),
+                S = i.useRef(new Map()),
+                j = i.useRef(null),
+                C = i.useRef(n);
+            i.useLayoutEffect(() => {
+                C.current = n;
             }, [n]);
-            let j = l.useCallback((e) => {
+            let _ = i.useCallback((e) => {
                     (clearTimeout(A.current.get(e)),
                         A.current.delete(e),
                         I((t) => {
@@ -46,41 +46,41 @@ n.d(
                             return (n.delete(e), n);
                         }));
                 }, []),
-                N = l.useCallback((e, t, n, l) => {
+                N = i.useCallback((e, t, n, i) => {
                     (clearTimeout(A.current.get(e)),
                         I((n) => new Map(n).set(e, t)),
                         A.current.set(
                             e,
                             setTimeout(() => {
-                                (A.current.delete(e), l());
+                                (A.current.delete(e), i());
                             }, n),
                         ));
                 }, []),
-                v = l.useCallback(
+                v = i.useCallback(
                     (e, n) => {
-                        let l = t.current;
-                        if (null == l) return;
-                        let i = g(l.getScrollerNode(), e)[0];
+                        let i = t.current;
+                        if (null == i) return;
+                        let l = g(i.getScrollerNode(), e)[0];
                         x.current = {
                             sectionIndex: e,
-                            nextSectionIndex: null == i ? null : f(i),
-                            nextSectionTopBefore: null == i ? null : i.getBoundingClientRect().top - m(i),
-                            totalHeightBefore: l.getListDimensions().totalHeight,
+                            nextSectionIndex: null == l ? null : f(l),
+                            nextSectionTopBefore: null == l ? null : l.getBoundingClientRect().top - m(l),
+                            totalHeightBefore: i.getListDimensions().totalHeight,
                             isClosing: n,
                         };
                     },
                     [t],
                 ),
-                b = l.useCallback(
+                b = i.useCallback(
                     (e) => {
                         let n = t.current,
-                            l = n?.getScrollerNode(),
-                            i = h(l, e);
+                            i = n?.getScrollerNode(),
+                            l = h(i, e);
                         if (
                             null == n ||
-                            null == l ||
                             null == i ||
-                            i.getBoundingClientRect().top >= l.getBoundingClientRect().top - 1
+                            null == l ||
+                            l.getBoundingClientRect().top >= i.getBoundingClientRect().top - 1
                         )
                             return;
                         let s = n.getSectionDescriptors()[e]?.offset.top;
@@ -88,30 +88,30 @@ n.d(
                     },
                     [t],
                 );
-            (l.useLayoutEffect(() => {
+            (i.useLayoutEffect(() => {
                 var e, n;
-                let l = x.current;
+                let i = x.current;
                 x.current = null;
-                let i = t.current;
-                if (null == l || null == i) return;
-                let s = i.getScrollerNode(),
-                    r = null == l.nextSectionIndex ? null : h(s, l.nextSectionIndex),
+                let l = t.current;
+                if (null == i || null == l) return;
+                let s = l.getScrollerNode(),
+                    r = null == i.nextSectionIndex ? null : h(s, i.nextSectionIndex),
                     o =
-                        null != r && null != l.nextSectionTopBefore
-                            ? r.getBoundingClientRect().top - m(r) - l.nextSectionTopBefore
-                            : i.getListDimensions().totalHeight - l.totalHeightBefore;
+                        null != r && null != i.nextSectionTopBefore
+                            ? r.getBoundingClientRect().top - m(r) - i.nextSectionTopBefore
+                            : l.getListDimensions().totalHeight - i.totalHeightBefore;
                 if (0 === o) return;
                 let f = s?.clientHeight ?? 1 / 0,
                     E = Math.max(-f, Math.min(f, -o)),
                     { duration: p, easing: I } =
                         ((e = Math.abs(E)),
-                        l.isClosing
+                        i.isClosing
                             ? {
                                   duration: Math.min(150 + 0.25 * Math.max(e - 100, 0), 160),
                                   easing: e > 300 ? "cubic-bezier(0.3, 0.7, 0.4, 1)" : d,
                               }
                             : { duration: 250, easing: d }),
-                    A = h(s, l.sectionIndex);
+                    A = h(s, i.sectionIndex);
                 if (null != A) {
                     let e = null != r ? m(r) : 0;
                     if (!u && "u" > typeof CSS && null != CSS.registerProperty) {
@@ -120,14 +120,14 @@ n.d(
                             CSS.registerProperty({ name: c, syntax: "<length>", inherits: !0, initialValue: "0px" });
                         } catch {}
                     }
-                    (C.current?.cancel(),
-                        (C.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
+                    (j.current?.cancel(),
+                        (j.current = A.animate([{ [c]: `${E + e}px` }, { [c]: "0px" }], {
                             duration: p,
                             easing: I,
                             fill: "backwards",
                         })));
                 }
-                for (let e of ((n = l.sectionIndex),
+                for (let e of ((n = i.sectionIndex),
                 [...(h(s, n)?.querySelectorAll(`:scope > [${a}]`) ?? []), ...g(s, n)])) {
                     let t = m(e);
                     (S.current.get(e)?.cancel(),
@@ -141,7 +141,7 @@ n.d(
                         ));
                 }
             }, [n, t]),
-                l.useEffect(() => {
+                i.useEffect(() => {
                     let e = A.current,
                         t = S.current,
                         n = y.current;
@@ -149,39 +149,39 @@ n.d(
                         (e.forEach((e) => clearTimeout(e)),
                             e.clear(),
                             t.forEach((e) => e.cancel()),
-                            C.current?.cancel(),
-                            n.size > 0 && (o(new Set([..._.current, ...n])), n.clear()));
+                            j.current?.cancel(),
+                            n.size > 0 && (o(new Set([...C.current, ...n])), n.clear()));
                     };
                 }, [o]));
-            let R = l.useCallback(
+            let R = i.useCallback(
                     function (e, t) {
-                        let l = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : t;
-                        if ("closing" === p.get(e)) return (y.current.delete(e), N(e, "opening", 370, () => j(e)), !0);
-                        let i = n.has(e),
+                        let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : t;
+                        if ("closing" === p.get(e)) return (y.current.delete(e), N(e, "opening", 370, () => _(e)), !0);
+                        let l = n.has(e),
                             s = !E && t >= 0;
-                        if (i) {
+                        if (l) {
                             let t = new Set(n);
-                            return (t.delete(e), s && (v(l, !1), N(e, "opening", 370, () => j(e))), o(t), !0);
+                            return (t.delete(e), s && (v(i, !1), N(e, "opening", 370, () => _(e))), o(t), !0);
                         }
                         let r = () => {
                             t >= 0 && b(t);
-                            let n = new Set(_.current);
+                            let n = new Set(C.current);
                             (n.add(e), o(n));
                         };
                         return (
                             s
                                 ? (y.current.add(e),
                                   N(e, "closing", 100, () => {
-                                      (y.current.delete(e), v(l, !0), r(), N(e, "closed", 190, () => j(e)));
+                                      (y.current.delete(e), v(i, !0), r(), N(e, "closed", 190, () => _(e)));
                                   }))
                                 : r(),
                             !1
                         );
                     },
-                    [n, p, E, v, b, N, j, o],
+                    [n, p, E, v, b, N, _, o],
                 ),
-                O = l.useCallback((e) => n.has(e) || "closing" === p.get(e), [n, p]),
-                T = l.useCallback(
+                O = i.useCallback((e) => n.has(e) || "closing" === p.get(e), [n, p]),
+                T = i.useCallback(
                     (e) => {
                         switch (p.get(e)) {
                             case "opening":
@@ -194,7 +194,7 @@ n.d(
                     },
                     [p],
                 ),
-                k = l.useCallback(
+                k = i.useCallback(
                     (e) => {
                         let t = p.get(e);
                         return {
@@ -208,7 +208,7 @@ n.d(
                 toggleSection: R,
                 isHeaderCollapsed: O,
                 getSectionClassName: T,
-                getSectionTransition: l.useCallback((e) => p.get(e), [p]),
+                getSectionTransition: i.useCallback((e) => p.get(e), [p]),
                 getPreview: k,
             };
         },

@@ -1,8 +1,8 @@
 var t = l(477900),
     i = l(582128),
     a = l(305866),
-    s = l(265872),
-    r = l(163328),
+    r = l(265872),
+    s = l(163328),
     c = l(323073),
     o = l(58736),
     u = l(707539),
@@ -15,26 +15,26 @@ l.d(
     {
         A: function (e) {
             let { channel: n } = e,
-                [l, m] = i.useState(!1),
-                A = i.useRef(null),
+                [l, A] = i.useState(!1),
+                m = i.useRef(null),
                 p = (0, c.ni)(n),
-                j = i.useCallback(() => {
-                    m(!1);
+                x = i.useCallback(() => {
+                    A(!1);
                 }, []),
-                f = i.useCallback(() => {
-                    (l || (0, u.D3)("Popout"), m(!l));
+                j = i.useCallback(() => {
+                    (l || (0, u.D3)("Popout"), A(!l));
                 }, [l]);
-            return (0, t.jsx)(s.Y, {
-                targetElementRef: A,
-                animation: s.Y.Animation.NONE,
+            return (0, t.jsx)(r.Y, {
+                targetElementRef: m,
+                animation: r.Y.Animation.NONE,
                 position: "bottom",
                 align: "right",
                 autoInvert: !1,
                 shouldShow: l,
-                onRequestClose: j,
+                onRequestClose: x,
                 renderPopout: function () {
                     return (0, t.jsx)(a.l, {
-                        children: (0, t.jsx)(d.A, { className: g.T, channel: n, onClose: j, context: "popout" }),
+                        children: (0, t.jsx)(d.A, { className: g.T, channel: n, onClose: x, context: "popout" }),
                     });
                 },
                 clickTrap: !0,
@@ -42,10 +42,10 @@ l.d(
                     let { isShown: l } = n;
                     return (0, t.jsx)(o.In, {
                         ...e,
-                        ref: A,
+                        ref: m,
                         className: g.Kk,
-                        onClick: f,
-                        icon: r.ThreadIcon,
+                        onClick: j,
+                        icon: s.ThreadIcon,
                         "aria-label": h.intl.string(h.t.B2panI),
                         tooltip: l ? null : h.intl.string(h.t.B2panI),
                         disabled: p,

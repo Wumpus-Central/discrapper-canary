@@ -12,18 +12,18 @@ a.d(
     {},
     {
         A: function (e) {
-            let { benefit: t, guildId: a, onClick: h } = e,
-                d = (0, u.A)(a, t.ref_id),
-                p = (0, l.jsx)(s.A, { guildId: a, emojiId: t.emoji_id, emojiName: t.emoji_name });
+            let { benefit: t, guildId: a, onClick: d } = e,
+                h = (0, u.A)(a, t.ref_id),
+                m = (0, l.jsx)(s.A, { guildId: a, emojiId: t.emoji_id, emojiName: t.emoji_name });
             return (0, l.jsxs)(n.D, {
                 className: c.kL,
                 onClick: function () {
-                    (d?.navigateToChannel(), h());
+                    (h?.navigateToChannel(), d());
                 },
-                "aria-label": d?.ariaLabel,
+                "aria-label": h?.ariaLabel,
                 role: "link",
                 children: [
-                    (0, l.jsx)("div", { className: c.qq, children: p }),
+                    (0, l.jsx)("div", { className: c.qq, children: m }),
                     (0, l.jsxs)("div", {
                         className: c.op,
                         children: [

@@ -1,33 +1,33 @@
-var i = t(477900),
-    a = t(582128),
-    n = t(935399),
-    c = t(664499),
-    d = t(22856),
-    r = t(234103),
-    l = t(315629),
-    o = t(20742),
-    h = t(534514),
-    x = t(834730),
-    m = t(43990),
-    p = t(403581),
-    b = t(543862),
-    g = t(975571),
-    u = t(87719),
-    j = t(652215),
-    v = t(49999),
-    f = t(146587),
-    k = t(431901);
-t.d(
-    e,
+var i = e(477900),
+    a = e(582128),
+    n = e(935399),
+    d = e(664499),
+    c = e(22856),
+    r = e(234103),
+    l = e(315629),
+    o = e(20742),
+    h = e(534514),
+    x = e(834730),
+    m = e(43990),
+    p = e(403581),
+    b = e(543862),
+    g = e(975571),
+    u = e(87719),
+    j = e(652215),
+    v = e(49999),
+    f = e(146587),
+    k = e(431901);
+e.d(
+    t,
     {},
     {
         default: function (s) {
-            let { renderModalProps: e, dismissibleContent: t, markAsDismissed: N } = s,
-                { onClose: S, transitionState: w } = e,
-                { headingId: y } = (0, d.k)();
+            let { renderModalProps: t, dismissibleContent: e, markAsDismissed: N } = s,
+                { onClose: w, transitionState: S } = t,
+                { headingId: y } = (0, c.k)();
             return (
                 (0, n.Ay)(() => {
-                    (0, b.Wx)(t);
+                    (0, b.Wx)(e);
                 }),
                 a.useEffect(
                     () => () => {
@@ -36,8 +36,8 @@ t.d(
                     [N],
                 ),
                 (0, i.jsx)(r.d, {
-                    transitionState: w,
-                    onClose: S,
+                    transitionState: S,
+                    onClose: w,
                     size: "md",
                     paddingSize: "lg",
                     children: (0, i.jsxs)(l.h, {
@@ -47,7 +47,7 @@ t.d(
                             (0, i.jsx)("div", { className: k.cG, children: (0, i.jsx)(o.s_, { shouldColorMix: !0 }) }),
                             (0, i.jsx)("div", {
                                 className: k.JS,
-                                children: (0, i.jsx)(c.D, { alt: "", width: 360, height: "auto" }),
+                                children: (0, i.jsx)(d.D, { alt: "", width: 360, height: "auto" }),
                             }),
                             (0, i.jsxs)("div", {
                                 className: k.Qs,
@@ -80,7 +80,7 @@ t.d(
                                                 size: "md",
                                                 icon: p.NitroWheelIcon,
                                                 text: f.intl.string(f.t["mHF+AF"]),
-                                                onClick: () => (0, u.x)(S),
+                                                onClick: () => (0, u.x)(w),
                                             }),
                                         ],
                                     }),

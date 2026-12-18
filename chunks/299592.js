@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     CR: "modalRoot_1FzWi5",
     Hc: "modalHeader_1FzWi5",
     PV: "closeBtn_1FzWi5",

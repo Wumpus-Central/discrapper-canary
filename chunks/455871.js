@@ -1,4 +1,4 @@
-p.exports = {
+e.exports = {
     M0: "bar_Rp_Lxb",
     gm: "emojis_Rp_Lxb",
     pd: "minimized_Rp_Lxb",

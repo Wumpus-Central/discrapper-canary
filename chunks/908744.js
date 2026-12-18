@@ -1,6 +1,6 @@
 var i = n(855986),
-    s = n(73153),
-    l = n(155718),
+    l = n(73153),
+    s = n(155718),
     r = n(734057),
     a = n(446146),
     o = n(972150);
@@ -8,20 +8,20 @@ function u(e) {
     null != e.stop ? e.stop() : e.media?.pause();
 }
 let h = new Map();
-function c(e) {
+function d(e) {
     let t = h.get(e);
     (h.delete(e), null != t && u(t));
 }
-function d(e) {
-    null == e.target ? c(e.id) : (h.set(e.id, { ...e, playing: !1, retained: !1 }), u(e));
+function c(e) {
+    null == e.target ? d(e.id) : (h.set(e.id, { ...e, playing: !1, retained: !1 }), u(e));
 }
 function m() {
     if (0 === h.size) return !1;
-    for (let e of h.keys()) c(e);
+    for (let e of h.keys()) d(e);
 }
 function E(e) {
     let t = !1;
-    for (let n of h.values()) e(n) && (c(n.id), (t = !0));
+    for (let n of h.values()) e(n) && (d(n.id), (t = !0));
     return t;
 }
 function f(e) {
@@ -40,17 +40,17 @@ class p extends i.Ay.Store {
         return [...h.keys()];
     }
 }
-let S = new p(s.h, {
+let S = new p(l.h, {
     MEDIA_PIP_SESSION_REGISTER: function (e) {
         let { session: t } = e,
             n = h.get(t.id),
             i = n?.node ?? new a.M(),
-            s = null == n ? r.A.getChannel(t.channelId) : null;
+            l = null == n ? r.A.getChannel(t.channelId) : null;
         h.set(t.id, {
             ...n,
             playing: n?.playing ?? !1,
             node: i,
-            ...(null != s && { guildId: s.guild_id, parentId: s.parent_id }),
+            ...(null != l && { guildId: l.guild_id, parentId: l.parent_id }),
             ...t,
         });
     },
@@ -62,14 +62,14 @@ let S = new p(s.h, {
             let e = o.BC.isFrozen(i.node.element);
             (!e && n.contains(i.node.element) && i.node.park(),
                 h.set(t, { ...i, target: null, retained: i.retained || e }));
-        } else c(t);
+        } else d(t);
     },
     MEDIA_PIP_SESSION_RETAIN: function (e) {
         let { id: t } = e,
             n = h.get(t);
         if (null == n) return !1;
         for (let e of h.values())
-            e.id !== t && e.retained && (null == e.target ? c(e.id) : h.set(e.id, { ...e, retained: !1 }));
+            e.id !== t && e.retained && (null == e.target ? d(e.id) : h.set(e.id, { ...e, retained: !1 }));
         h.set(t, { ...n, retained: !0 });
     },
     MEDIA_PIP_SESSION_RESEAT: function (e) {
@@ -82,7 +82,7 @@ let S = new p(s.h, {
         let { id: t } = e,
             n = h.get(t);
         if (null == n) return !1;
-        d(n);
+        c(n);
     },
     MEDIA_PIP_SESSION_LAYOUT_UPDATE: function (e) {
         let { id: t, layout: n } = e,
@@ -97,11 +97,11 @@ let S = new p(s.h, {
     },
     MEDIA_PIP_SESSION_PLAYBACK_UPDATE: function (e) {
         let { id: t, media: n, playing: i } = e,
-            s = h.get(t);
-        if (null == s) return !1;
-        if ((h.set(t, { ...s, media: n, playing: i }), i))
-            for (let e of h.values()) e.id !== t && (e.playing || e.retained) && d(e);
-        else null != s.target || s.retained || c(t);
+            l = h.get(t);
+        if (null == l) return !1;
+        if ((h.set(t, { ...l, media: n, playing: i }), i))
+            for (let e of h.values()) e.id !== t && (e.playing || e.retained) && c(e);
+        else null != l.target || l.retained || d(t);
     },
     MEDIA_PIP_SESSIONS_CLEAR: m,
     MESSAGE_DELETE: function (e) {
@@ -130,7 +130,7 @@ let S = new p(s.h, {
                                 !(function e(t, n) {
                                     return t.some(
                                         (t) =>
-                                            (t.type === l.I5.MEDIA_GALLERY && t.items.some((e) => e.media.url === n)) ||
+                                            (t.type === s.I5.MEDIA_GALLERY && t.items.some((e) => e.media.url === n)) ||
                                             ("components" in t && Array.isArray(t.components) && e(t.components, n)),
                                     );
                                 })(t.components, i)

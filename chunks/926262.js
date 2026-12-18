@@ -1,126 +1,126 @@
-var l = n(477900),
-    i = n(582128),
-    s = n(646514),
-    a = n(462887),
-    r = n(305866),
-    o = n(834730),
-    c = n(43990),
-    d = n(885574),
-    u = n(149468),
-    h = n(413599),
-    m = n(129230),
-    g = n(652215),
-    p = n(146587),
-    A = n(548426),
-    f = n(165648);
-n.d(
-    t,
+var e = l(477900),
+    n = l(582128),
+    r = l(646514),
+    t = l(462887),
+    i = l(305866),
+    c = l(834730),
+    o = l(43990),
+    d = l(885574),
+    m = l(149468),
+    u = l(413599),
+    x = l(129230),
+    h = l(652215),
+    j = l(146587),
+    f = l(548426),
+    v = l(165648);
+l.d(
+    a,
     {},
     {
-        A: function (e) {
+        A: function (s) {
             let {
-                onClose: t,
-                onConfirm: C,
-                onCancel: E,
-                channel: x,
-                analyticsType: I,
-                popoutText: S,
-                animation: y,
-            } = e;
-            i.useEffect(() => {
-                m.default.track(g.HAw.OPEN_POPOUT, { type: I, ...(0, u.dI)(x) });
-            }, [I, x]);
-            let b = i.useCallback(() => {
-                    (C?.(), t());
-                }, [C, t]),
-                _ = i.useCallback(() => {
-                    (E?.(), t());
-                }, [E, t]),
-                v = i.useRef(null);
+                onClose: a,
+                onConfirm: N,
+                onCancel: b,
+                channel: p,
+                analyticsType: k,
+                popoutText: y,
+                animation: w,
+            } = s;
+            n.useEffect(() => {
+                x.default.track(h.HAw.OPEN_POPOUT, { type: k, ...(0, m.dI)(p) });
+            }, [k, p]);
+            let C = n.useCallback(() => {
+                    (N?.(), a());
+                }, [N, a]),
+                g = n.useCallback(() => {
+                    (b?.(), a());
+                }, [b, a]),
+                E = n.useRef(null);
             return (
-                i.useEffect(() => {
-                    let e,
-                        t = h.A.theme,
-                        l = !1;
+                n.useEffect(() => {
+                    let s,
+                        a = u.A.theme,
+                        e = !1;
                     return (
-                        null != y &&
+                        null != w &&
                             (async () => {
-                                let [{ default: i }, s] = await Promise.all([
-                                    n.e(996382).then(n.t.bind(n, 883885, 23)),
-                                    (0, a.M)(t) ? y.dark() : y.light(),
+                                let [{ default: n }, r] = await Promise.all([
+                                    l.e(996382).then(l.t.bind(l, 883885, 23)),
+                                    (0, t.M)(a) ? w.dark() : w.light(),
                                 ]);
-                                l ||
-                                    null == v.current ||
-                                    (e = i.loadAnimation({
-                                        container: v.current,
+                                e ||
+                                    null == E.current ||
+                                    (s = n.loadAnimation({
+                                        container: E.current,
                                         renderer: "svg",
                                         loop: !0,
                                         autoplay: !0,
-                                        animationData: s,
+                                        animationData: r,
                                     }));
                             })(),
                         () => {
-                            ((l = !0), null != e && (e.destroy(), (e = void 0)));
+                            ((e = !0), null != s && (s.destroy(), (s = void 0)));
                         }
                     );
-                }, [y]),
-                (0, l.jsx)(r.l, {
+                }, [w]),
+                (0, e.jsx)(i.l, {
                     "aria-labelledby": "content-warning-popout-label",
-                    children: (0, l.jsxs)("form", {
-                        className: A.$,
-                        onSubmit: b,
+                    children: (0, e.jsxs)("form", {
+                        className: f.$,
+                        onSubmit: C,
                         children: [
-                            (0, l.jsxs)("div", {
-                                className: A.rf,
+                            (0, e.jsxs)("div", {
+                                className: f.rf,
                                 children: [
-                                    null != y && (0, l.jsx)("div", { className: A.lY, ref: v }),
-                                    (0, l.jsxs)("div", {
-                                        className: A.Qs,
+                                    null != w && (0, e.jsx)("div", { className: f.lY, ref: E }),
+                                    (0, e.jsxs)("div", {
+                                        className: f.Qs,
                                         children: [
-                                            (0, l.jsx)("div", { className: A.wx, children: p.intl.string(p.t.mY3Y38) }),
-                                            (0, l.jsx)(o.E, {
+                                            (0, e.jsx)("div", { className: f.wx, children: j.intl.string(j.t.mY3Y38) }),
+                                            (0, e.jsx)(c.E, {
                                                 id: "content-warning-popout-label",
-                                                className: f.PT,
+                                                className: v.PT,
                                                 variant: "body-sm/normal",
-                                                children: S.body,
+                                                children: y.body,
                                             }),
-                                            (0, l.jsxs)("div", {
-                                                className: A._o,
+                                            (0, e.jsxs)("div", {
+                                                className: f._o,
                                                 children: [
-                                                    (0, l.jsxs)("div", {
-                                                        className: A.UD,
+                                                    (0, e.jsxs)("div", {
+                                                        className: f.UD,
                                                         children: [
-                                                            (0, l.jsx)("div", {
-                                                                className: A.x6,
-                                                                children: (0, l.jsx)(c.$, {
+                                                            (0, e.jsx)("div", {
+                                                                className: f.x6,
+                                                                children: (0, e.jsx)(o.$, {
                                                                     variant: "secondary",
-                                                                    onClick: _,
-                                                                    text: p.intl.string(p.t.fsBWmS),
+                                                                    onClick: g,
+                                                                    text: j.intl.string(j.t.fsBWmS),
                                                                 }),
                                                             }),
-                                                            (0, l.jsx)(o.E, {
+                                                            (0, e.jsx)(c.E, {
                                                                 variant: "body-xs/normal",
-                                                                className: A.uK,
-                                                                children: p.intl.format(p.t["0LzVPZ"], {}),
+                                                                className: f.uK,
+                                                                children: j.intl.format(j.t["0LzVPZ"], {}),
                                                             }),
                                                         ],
                                                     }),
-                                                    (0, l.jsxs)("div", {
-                                                        className: A.UD,
+                                                    (0, e.jsxs)("div", {
+                                                        className: f.UD,
                                                         children: [
-                                                            (0, l.jsx)("div", {
-                                                                className: A.x6,
-                                                                children: (0, l.jsx)(c.$, {
+                                                            (0, e.jsx)("div", {
+                                                                className: f.x6,
+                                                                children: (0, e.jsx)(o.$, {
                                                                     variant: "primary",
-                                                                    onClick: b,
-                                                                    text: p.intl.string(p.t.KJnHq3),
+                                                                    onClick: C,
+                                                                    text: j.intl.string(j.t.KJnHq3),
                                                                     autoFocus: !0,
                                                                 }),
                                                             }),
-                                                            (0, l.jsx)(o.E, {
+                                                            (0, e.jsx)(c.E, {
                                                                 variant: "body-xs/normal",
-                                                                className: A.uK,
-                                                                children: p.intl.format(p.t.khjqdH, {}),
+                                                                className: f.uK,
+                                                                children: j.intl.format(j.t.khjqdH, {}),
                                                             }),
                                                         ],
                                                     }),
@@ -130,16 +130,16 @@ n.d(
                                     }),
                                 ],
                             }),
-                            null != S.footer && "" !== S.footer
-                                ? (0, l.jsxs)("div", {
-                                      className: A.qr,
+                            null != y.footer && "" !== y.footer
+                                ? (0, e.jsxs)("div", {
+                                      className: f.qr,
                                       children: [
-                                          (0, l.jsx)(d.CircleInformationIcon, {
+                                          (0, e.jsx)(d.CircleInformationIcon, {
                                               size: "xs",
-                                              color: s.A.unsafe_rawColors.PRIMARY_400.css,
-                                              className: A.Kk,
+                                              color: r.A.unsafe_rawColors.PRIMARY_400.css,
+                                              className: f.Kk,
                                           }),
-                                          (0, l.jsx)(o.E, { variant: "body-sm/normal", children: S.footer }),
+                                          (0, e.jsx)(c.E, { variant: "body-sm/normal", children: y.footer }),
                                       ],
                                   })
                                 : null,

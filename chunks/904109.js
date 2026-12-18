@@ -10,8 +10,8 @@ var n = l(477900),
     u = l(241326),
     m = l(331322),
     x = l(834730),
-    f = l(104510),
-    h = l(646514),
+    h = l(104510),
+    f = l(646514),
     g = l(43990),
     p = l(645619),
     j = l(915667),
@@ -81,8 +81,8 @@ function L(e) {
         disabled: r = !1,
         dragHandleRef: m,
         canEdit: x = !1,
-        onEdit: f,
-        onRemove: h,
+        onEdit: h,
+        onRemove: f,
     } = e;
     return (0, n.jsxs)("div", {
         className: a()(M.wx, { [M.kZ]: null != m }),
@@ -120,10 +120,10 @@ function L(e) {
                                 icon: c.PencilIcon,
                                 "aria-label": D.intl.string(D.t.bt75uw),
                                 disabled: r,
-                                onClick: f,
+                                onClick: h,
                             }),
                         }),
-                    null != h &&
+                    null != f &&
                         (0, n.jsx)(d.m, {
                             text: D.intl.string(D.t.Mm07Yc),
                             children: (0, n.jsx)(o.K, {
@@ -135,7 +135,7 @@ function L(e) {
                                         ? D.intl.string(D.t.Mm07Yc)
                                         : D.intl.formatToPlainString(R.default.hmNYxk, { widgetName: l }),
                                 disabled: r,
-                                onClick: h,
+                                onClick: f,
                             }),
                         }),
                 ],
@@ -200,9 +200,9 @@ function P(e) {
                                     justify: "center",
                                     gap: 4,
                                     children: [
-                                        (0, n.jsx)(f.BoostGemIcon, {
+                                        (0, n.jsx)(h.BoostGemIcon, {
                                             size: "sm",
-                                            color: h.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
+                                            color: f.A.unsafe_rawColors.GUILD_BOOSTING_PINK,
                                         }),
                                         (0, n.jsx)(x.E, {
                                             variant: "body-sm/normal",
@@ -218,7 +218,7 @@ function P(e) {
             (0, n.jsx)(g.$, {
                 variant: "expressive",
                 size: "sm",
-                icon: f.BoostGemIcon,
+                icon: h.BoostGemIcon,
                 text: D.intl.string(D.t["+7XY31"]),
                 disabled: null == d,
                 loading: null != i && null == d,
@@ -242,12 +242,12 @@ function O(e) {
             lock: u,
             loadId: m,
             column: x,
-            order: f,
+            order: h,
         } = e,
-        h = T.m[l.type],
+        f = T.m[l.type],
         g = i.useRef(null),
         p = i.useCallback(() => {
-            h?.Edit != null &&
+            f?.Edit != null &&
                 null != d &&
                 null == u &&
                 ((0, b.Nv)(t, l.type, l.id),
@@ -269,10 +269,10 @@ function O(e) {
                                 }),
                             });
                     (0, k.mM)(() => Promise.resolve(s), { modalKey: "guild-space-widget-edit" });
-                })({ widget: l, Edit: h.Edit, onCommit: d }));
-        }, [l, h, d, u, t]);
-    if (null == h) return null;
-    let { View: j, Edit: v, HeaderAccessory: _, HeaderActions: N, Title: y, TitleIcon: A, ViewHeaderTrailing: I } = h,
+                })({ widget: l, Edit: f.Edit, onCommit: d }));
+        }, [l, f, d, u, t]);
+    if (null == f) return null;
+    let { View: j, Edit: v, HeaderAccessory: _, HeaderActions: N, Title: y, TitleIcon: A, ViewHeaderTrailing: I } = f,
         w = "edit" === s,
         R = null != v && null != d && null == u,
         D = null != _ ? (0, n.jsx)(_, { hydration: a, guildId: t }) : null,
@@ -317,7 +317,7 @@ function O(e) {
                     widget: l,
                     loadId: "view" === s ? m : void 0,
                     column: x,
-                    order: f,
+                    order: h,
                     elementRef: g,
                     children: [
                         (0, n.jsx)(U, {}),
@@ -326,7 +326,7 @@ function O(e) {
                                   title: F,
                                   boostPrice: u.boostPrice,
                                   powerupSkuId: u.powerupSkuId,
-                                  LockedPreview: h.LockedPreview,
+                                  LockedPreview: f.LockedPreview,
                                   guildId: t,
                               })
                             : (0, n.jsx)(j, {

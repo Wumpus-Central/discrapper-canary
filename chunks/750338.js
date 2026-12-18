@@ -44,8 +44,8 @@ n.d(
                     size: B,
                     backgroundVideoUrl: V,
                     previewImageStyle: Y = R.Tb.CONTAINED,
-                    actions: D,
-                    mediaRef: w,
+                    actions: w,
+                    mediaRef: D,
                     boxArtContainerClassName: H,
                     containerClassName: G,
                 } = e,
@@ -73,18 +73,18 @@ n.d(
                 });
             function et() {
                 (null == W.current || U || ((W.current.currentTime = K.current), W.current.play()),
-                    U || w?.current?.play());
+                    U || D?.current?.play());
             }
             function en() {
                 (null == W.current || U || ((K.current = W.current.currentTime), W.current.pause()),
-                    U || w?.current?.pause());
+                    U || D?.current?.pause());
             }
             let ea = B === R.A0.LARGE ? "heading-xxl/semibold" : "heading-xl/semibold";
             function es() {
                 let e = null != C && null != L,
-                    t = null != D && D.length > 0;
+                    t = null != w && w.length > 0;
                 if (!e && !t) return null;
-                let n = e ? [{ variant: "secondary", onClick: L, text: C }] : D;
+                let n = e ? [{ variant: "secondary", onClick: L, text: C }] : w;
                 return (0, a.jsx)("div", {
                     className: O.bentoBoxButton,
                     children: (0, a.jsx)(f.e, {

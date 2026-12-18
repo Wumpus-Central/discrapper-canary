@@ -1,18 +1,18 @@
-var e = t(477900),
-    n = t(192308),
-    s = t(136523);
-t.d(
-    l,
+var t = a(477900),
+    n = a(192308),
+    c = a(136523);
+a.d(
+    s,
     {},
     {
-        A: function (i) {
-            let { channel: l, sourceAnalyticsLocations: a } = i;
+        A: function (e) {
+            let { channel: s, sourceAnalyticsLocations: i } = e;
             (0, n.mM)(
                 async () => {
-                    let { default: i } = await Promise.resolve().then(t.bind(t, 136523));
-                    return (t) => (0, e.jsx)(i, { channel: l, sourceAnalyticsLocations: a, ...t });
+                    let { default: e } = await Promise.resolve().then(a.bind(a, 136523));
+                    return (a) => (0, t.jsx)(e, { channel: s, sourceAnalyticsLocations: i, ...a });
                 },
-                { modalKey: s.m },
+                { modalKey: c.m },
             );
         },
     },

@@ -7,8 +7,8 @@ var n = t(477900),
     o = t(576705),
     u = t(977997),
     c = t(607567),
-    A = t(652215);
-let m = "DRAGGABLE_USER";
+    m = t(652215);
+let A = "DRAGGABLE_USER";
 t.d(
     i,
     {},
@@ -18,7 +18,7 @@ t.d(
                 let { channel: t } = i,
                     [l, a] = (0, s.H)(
                         () => ({
-                            accept: m,
+                            accept: A,
                             canDrop: () => {
                                 let e, i, n, l;
                                 return (
@@ -26,7 +26,7 @@ t.d(
                                     (i = d.A.getGuild(e)?.maxVideoChannelUsers ?? -1),
                                     (n = c.Ay.countVoiceStatesForChannel(t.id)),
                                     (l = null != e && u.A.hasVideo(t.id) && i > 0 && n >= i + 1),
-                                    o.A.can(A.xBc.MOVE_MEMBERS, t) && o.A.can(A.xBc.CONNECT, t) && !l
+                                    o.A.can(m.xBc.MOVE_MEMBERS, t) && o.A.can(m.xBc.CONNECT, t) && !l
                                 );
                             },
                             drop(e) {
@@ -44,7 +44,7 @@ t.d(
         J: function (e) {
             return l.memo(function (i) {
                 let { user: t, canDrag: l } = i,
-                    [, s] = (0, a.i)(() => ({ type: m, item: { user: t }, canDrag: () => l ?? !1 }), [t, l]);
+                    [, s] = (0, a.i)(() => ({ type: A, item: { user: t }, canDrag: () => l ?? !1 }), [t, l]);
                 return (0, n.jsx)(e, { ...i, connectUserDragSource: s });
             });
         },

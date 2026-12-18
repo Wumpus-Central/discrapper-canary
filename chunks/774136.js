@@ -660,8 +660,8 @@ function B(e) {
         Y = r.useRef(null),
         $ = r.useRef(null),
         J = r.useRef(new I()),
-        Z = r.useRef(null),
         Q = r.useRef(null),
+        Z = r.useRef(null),
         ee = r.useRef(n),
         et = r.useRef(null),
         { rtc: en, user: ei } = (0, o.cf)([m.A, p.default], () => ({
@@ -753,11 +753,11 @@ function B(e) {
                                 e.on(S, h));
                         },
                         onDisconnect: (e) => {
-                            let n = Y.current?.pointerId ?? $.current?.pointerId ?? Z.current?.pointerId;
+                            let n = Y.current?.pointerId ?? $.current?.pointerId ?? Q.current?.pointerId;
                             ((Y.current = null),
                                 ($.current = null),
-                                (Z.current = null),
                                 (Q.current = null),
+                                (Z.current = null),
                                 null != et.current &&
                                     (et.current.window.clearInterval(et.current.id), (et.current = null)),
                                 null != W.current && (W.current.hidden = !0),
@@ -805,9 +805,9 @@ function B(e) {
                     let e = $.current;
                     (($.current = null),
                         e?.growing && a?.sendPoint({ ...e.point, sequence: e.point.sequence + 1, end: !0 }));
-                    let t = Q.current;
+                    let t = Z.current;
                     (null == t || t.point.end || a?.sendPoint({ ...t.point, sequence: t.point.sequence + 1, end: !0 }),
-                        (Q.current = null));
+                        (Z.current = null));
                     let n = Y.current;
                     (null != n && a?.sendPoint({ ...n.point, sequence: n.point.sequence + 1, end: !0 }),
                         (Y.current = null),
@@ -825,7 +825,7 @@ function B(e) {
         }, []),
         ep = r.useCallback(() => {
             (null != W.current && (W.current.hidden = !0), null != er && K.current?.hideLocalCursor(BigInt(er)));
-            let e = Q.current;
+            let e = Z.current;
             null == e ||
                 e.point.end ||
                 ((e.point = { ...e.point, sequence: e.point.sequence + 1, end: !0 }), ef(e.point));
@@ -835,7 +835,7 @@ function B(e) {
         if (((_.current = { x: e, y: i }), !ec || null == n || null == er || null != $.current)) return;
         let l = K.current?.normalize(e, i);
         null == l && ep();
-        let s = Q.current,
+        let s = Z.current,
             a = performance.now(),
             o = {
                 streamKey: t,
@@ -872,13 +872,13 @@ function B(e) {
         ) {
             if (!r && null != s && !s.point.end && (a - s.sentAt < 40 || (s.point.x === l.x && s.point.y === l.y)))
                 return;
-            ((Q.current = { point: o, sentAt: a }), ef(o));
+            ((Z.current = { point: o, sentAt: a }), ef(o));
         }
     }
     (r.useLayoutEffect(() => {
         R.current = () => {
             let e = _.current;
-            null != e && Q.current?.point.end === !1 && eg(e.x, e.y, !0);
+            null != e && Z.current?.point.end === !1 && eg(e.x, e.y, !0);
         };
     }),
         r.useEffect(() => {
@@ -891,8 +891,8 @@ function B(e) {
                 n = $.current;
             $.current = null;
             let i = Y.current,
-                r = Z.current;
-            ((Z.current = null),
+                r = Q.current;
+            ((Q.current = null),
                 null != et.current && (et.current.window.clearInterval(et.current.id), (et.current = null)),
                 (Y.current = null),
                 null != i && ef({ ...i.point, sequence: i.point.sequence + 1, end: !0 }),
@@ -1025,7 +1025,7 @@ function B(e) {
                             !ec ||
                             0 !== e.button ||
                             (e.currentTarget.focus({ preventScroll: !0 }),
-                            null != Y.current || null != Z.current || null != $.current || null == n)
+                            null != Y.current || null != Q.current || null != $.current || null == n)
                         )
                             return;
                         (e.preventDefault(), e.stopPropagation());
@@ -1034,7 +1034,7 @@ function B(e) {
                         let r = i.normalize(e.clientX, e.clientY);
                         if (null == r || null == X.current) return;
                         if (e.altKey || "ping" === el) {
-                            ((Z.current = { pointerId: e.pointerId }),
+                            ((Q.current = { pointerId: e.pointerId }),
                                 e.currentTarget.setPointerCapture(e.pointerId),
                                 (function (e, i, r) {
                                     if (!ec || null == er || null == n) return;
@@ -1143,7 +1143,7 @@ function B(e) {
                     onPointerMove: (e) => {
                         if (
                             (eg(e.clientX, e.clientY),
-                            Z.current?.pointerId === e.pointerId || $.current?.pointerId === e.pointerId)
+                            Q.current?.pointerId === e.pointerId || $.current?.pointerId === e.pointerId)
                         ) {
                             (e.preventDefault(), e.stopPropagation());
                             return;
@@ -1159,7 +1159,7 @@ function B(e) {
                         if (
                             0 !== e.button ||
                             (Y.current?.pointerId !== e.pointerId &&
-                                Z.current?.pointerId !== e.pointerId &&
+                                Q.current?.pointerId !== e.pointerId &&
                                 $.current?.pointerId !== e.pointerId)
                         )
                             return;

@@ -7,34 +7,34 @@ var i = n(477900),
     c = n(939249),
     d = n(834730),
     u = n(805251),
-    h = n(687966),
-    p = n(34188),
-    m = n(597770),
-    A = n(821609),
-    f = n(265872),
-    g = n(660298),
-    x = n(294323),
-    C = n(429913),
-    y = n(643421),
-    I = n(263775),
-    j = n(409626),
-    v = n(692969),
-    N = n(980822),
-    E = n(834757),
-    b = n(682163),
-    S = n(832163),
-    T = n(909004),
-    _ = n(46653),
-    R = n(240248),
-    O = n(49999),
+    p = n(687966),
+    h = n(34188),
+    A = n(597770),
+    m = n(821609),
+    g = n(265872),
+    x = n(660298),
+    C = n(294323),
+    f = n(429913),
+    I = n(643421),
+    N = n(263775),
+    E = n(409626),
+    y = n(692969),
+    j = n(980822),
+    T = n(834757),
+    _ = n(682163),
+    v = n(832163),
+    S = n(909004),
+    P = n(46653),
+    O = n(240248),
+    R = n(49999),
     L = n(818348),
-    P = n(146587),
-    w = n(472344);
+    b = n(146587),
+    U = n(472344);
 function M(e) {
-    let [t, n] = (0, I.RF)(e, (0, y.c)(e), void 0, !0);
+    let [t, n] = (0, N.RF)(e, (0, I.c)(e), void 0, !0);
     return [t === e, n];
 }
-function U(e) {
+function w(e) {
     let {
         className: t,
         containerRef: n,
@@ -42,21 +42,21 @@ function U(e) {
         isAppIcon: a = !1,
         text: r,
         showBadge: o = !1,
-        onClick: h,
-        "aria-expanded": p,
-        "aria-haspopup": m,
+        onClick: p,
+        "aria-expanded": h,
+        "aria-haspopup": A,
     } = e;
     return (0, i.jsxs)("div", {
-        className: s()(t, w.kL),
+        className: s()(t, U.kL),
         ref: n,
         children: [
             (0, i.jsxs)(c.D, {
-                className: w.BQ,
-                onClick: h,
-                "aria-expanded": p,
-                "aria-haspopup": m,
+                className: U.BQ,
+                onClick: p,
+                "aria-expanded": h,
+                "aria-haspopup": A,
                 children: [
-                    null != l && (0, i.jsx)("div", { className: s()(w.zc, { [w.RT]: a }), children: l }),
+                    null != l && (0, i.jsx)("div", { className: s()(U.zc, { [U.RT]: a }), children: l }),
                     (0, i.jsx)(d.E, { variant: "body-sm/normal", color: "text-strong", lineClamp: 1, children: r }),
                 ],
             }),
@@ -66,18 +66,18 @@ function U(e) {
 }
 function D(e) {
     let { className: t, applicationId: n } = e,
-        { gameId: l, gameRecord: a } = (0, N.A)({ applicationId: n }),
-        r = (0, v.A)({ gameId: l ?? void 0, source: j.GameProfileSources.VcHeaderActivity });
+        { gameId: l, gameRecord: a } = (0, j.A)({ applicationId: n }),
+        r = (0, y.A)({ gameId: l ?? void 0, source: E.GameProfileSources.VcHeaderActivity });
     if (null == r) return null;
-    let o = a?.getIconURL(b.iu.MEDIUM),
-        c = (0, R.uJ)(o)
-            ? (0, i.jsx)(h.GameControllerIcon, { className: w.Kk })
-            : (0, i.jsx)("img", { className: w.Kk, src: o, alt: "", "aria-hidden": !0 });
-    return (0, i.jsx)(U, {
-        className: s()(t, w.LM),
+    let o = a?.getIconURL(_.iu.MEDIUM),
+        c = (0, O.uJ)(o)
+            ? (0, i.jsx)(p.GameControllerIcon, { className: U.Kk })
+            : (0, i.jsx)("img", { className: U.Kk, src: o, alt: "", "aria-hidden": !0 });
+    return (0, i.jsx)(w, {
+        className: s()(t, U.LM),
         icon: c,
-        isAppIcon: !(0, R.uJ)(o),
-        text: P.intl.string(P.t.f7aVGn),
+        isAppIcon: !(0, O.uJ)(o),
+        text: b.intl.string(b.t.f7aVGn),
         onClick: r,
     });
 }
@@ -89,40 +89,40 @@ n.d(
             let t,
                 { user: n, stream: a, channel: s } = e,
                 [c, d] = l.useState(!1),
-                u = (0, E.AO)(a),
-                y = u?.id,
-                I = (0, r.bG)([S.A], () => S.A.getDetectableIdsToApplicationIds()),
-                j = null != y ? I[y] : null,
-                v = (0, C.h)(j),
-                N = j ?? y ?? null,
-                R = (0, C.h)(N),
+                u = (0, T.AO)(a),
+                I = u?.id,
+                N = (0, r.bG)([v.A], () => v.A.getDetectableIdsToApplicationIds()),
+                E = null != I ? N[I] : null,
+                y = (0, f.h)(E),
+                j = E ?? I ?? null,
+                O = (0, f.h)(j),
                 {
                     isLoading: V,
                     applicationWidgetConfig: G,
                     profileApplicationWidget: k,
                     userApplicationIdentity: B,
-                } = (0, x.A)(n.id, N),
-                F = (0, r.bG)([_.default], () => _.default.getId()),
-                z = l.useRef(null),
-                [H, W] = M(o.M.SLAYER_STOREFRONT_VC_GIFTING_STREAM_HEADER_NEW_BADGE),
-                [$, Y] = M(o.M.SLAYER_STOREFRONT_VC_GIFTING_PANEL_APP_WIDGET_CTA),
-                { hasAlreadyLinked: K, canStartAuthorization: X, fetched: q } = (0, g.RD)(F === n.id ? R : null),
-                Z = F === n.id && X && !q,
-                Q = l.useCallback(() => {
+                } = (0, C.A)(n.id, j),
+                F = (0, r.bG)([P.default], () => P.default.getId()),
+                H = l.useRef(null),
+                [z, W] = M(o.M.SLAYER_STOREFRONT_VC_GIFTING_STREAM_HEADER_NEW_BADGE),
+                [Y, X] = M(o.M.SLAYER_STOREFRONT_VC_GIFTING_PANEL_APP_WIDGET_CTA),
+                { hasAlreadyLinked: K, canStartAuthorization: q, fetched: Z } = (0, x.RD)(F === n.id ? O : null),
+                Q = F === n.id && q && !Z,
+                J = l.useCallback(() => {
                     d(!1);
                 }, []),
-                J = l.useCallback(() => {
-                    Y(O.i.USER_DISMISS);
-                }, [Y]),
-                ee = $ && null != G && (K || X),
+                $ = l.useCallback(() => {
+                    X(R.i.USER_DISMISS);
+                }, [X]),
+                ee = Y && null != G && (K || q),
                 et = null != k || ee,
                 { rankIconUrl: en, rankText: ei } =
                     ((t = B?.profile),
                     l.useMemo(() => {
-                        if (null == t || "1346069614634864772" !== N) return {};
+                        if (null == t || "1346069614634864772" !== j) return {};
                         let e = t.data?.primary?.rank_name;
                         return { rankIconUrl: t.data?.primary?.rank_image?.proxy_url, rankText: e };
-                    }, [N, t])),
+                    }, [j, t])),
                 {
                     isAppIcon: el,
                     icon: ea,
@@ -130,83 +130,83 @@ n.d(
                     renderPopout: er,
                     positionKey: eo,
                 } = l.useMemo(() => {
-                    if (et && null != N) {
-                        let e = en ?? R?.getIconURL(b.iu.SMALL),
+                    if (et && null != j) {
+                        let e = en ?? O?.getIconURL(_.iu.SMALL),
                             t = null != e && null == en,
                             l =
                                 null != e
-                                    ? (0, i.jsx)("img", { className: w.Kk, src: e, alt: "", "aria-hidden": !0 })
-                                    : (0, i.jsx)(h.GameControllerIcon, { className: w.Kk });
+                                    ? (0, i.jsx)("img", { className: U.Kk, src: e, alt: "", "aria-hidden": !0 })
+                                    : (0, i.jsx)(p.GameControllerIcon, { className: U.Kk });
                         return {
                             isAppIcon: t,
                             icon: l,
-                            text: ei ?? P.intl.string(P.t["9njbm2"]),
+                            text: ei ?? b.intl.string(b.t["9njbm2"]),
                             renderPopout: function (e) {
-                                return null == N
+                                return null == j
                                     ? null
-                                    : (0, i.jsx)(T.V, {
+                                    : (0, i.jsx)(S.V, {
                                           className: e,
                                           userId: n.id,
                                           channel: s,
-                                          applicationId: N,
-                                          onClose: Q,
-                                          canShowCTA: $,
-                                          onDismissCTA: J,
+                                          applicationId: j,
+                                          onClose: J,
+                                          canShowCTA: Y,
+                                          onDismissCTA: $,
                                       });
                             },
                             positionKey: "widget-version",
                         };
                     }
-                    if (null == v || null == j) return { isAppIcon: !1 };
+                    if (null == y || null == E) return { isAppIcon: !1 };
                     let { icon: e, text: t } =
                         F === n.id
-                            ? { icon: (0, i.jsx)(p.ShopIcon, { className: w.Kk }), text: P.intl.string(P.t.e6S76Q) }
-                            : { icon: (0, i.jsx)(m.GiftIcon, { className: w.Kk }), text: P.intl.string(P.t["8ZzYIv"]) };
+                            ? { icon: (0, i.jsx)(h.ShopIcon, { className: U.Kk }), text: b.intl.string(b.t.e6S76Q) }
+                            : { icon: (0, i.jsx)(A.GiftIcon, { className: U.Kk }), text: b.intl.string(b.t["8ZzYIv"]) };
                     return {
                         isAppIcon: !1,
                         icon: e,
                         text: t,
                         renderPopout: function (e) {
-                            return null == j
+                            return null == E
                                 ? null
-                                : (0, i.jsx)(T.Z, {
+                                : (0, i.jsx)(S.Z, {
                                       className: e,
                                       userId: n.id,
                                       channel: s,
-                                      applicationId: j,
-                                      onClose: Q,
+                                      applicationId: E,
+                                      onClose: J,
                                   });
                         },
                         positionKey: "feature-card-version",
                     };
-                }, [et, N, R, v, j, F, n.id, s, Q, $, J, en, ei]);
-            return V || Z
+                }, [et, j, O, y, E, F, n.id, s, J, Y, $, en, ei]);
+            return V || Q
                 ? null
-                : (0, i.jsx)(A.N, {
+                : (0, i.jsx)(m.N, {
                       theme: L.NJ.DARK,
                       children: (e) =>
                           null == er
-                              ? (0, i.jsx)(D, { className: e, applicationId: y })
-                              : (0, i.jsx)(f.Y, {
-                                    targetElementRef: z,
+                              ? (0, i.jsx)(D, { className: e, applicationId: I })
+                              : (0, i.jsx)(g.Y, {
+                                    targetElementRef: H,
                                     shouldShow: c,
-                                    animation: f.Y.Animation.FADE,
+                                    animation: g.Y.Animation.FADE,
                                     position: "bottom",
                                     positionKey: eo,
                                     align: "center",
                                     spacing: 8,
-                                    onRequestClose: Q,
+                                    onRequestClose: J,
                                     renderPopout: () => er(e),
                                     children: () =>
-                                        (0, i.jsx)(U, {
+                                        (0, i.jsx)(w, {
                                             className: e,
-                                            containerRef: z,
+                                            containerRef: H,
                                             icon: ea,
                                             isAppIcon: el,
                                             text: es,
-                                            showBadge: H,
+                                            showBadge: z,
                                             onClick: () => {
-                                                (W(O.i.TAKE_ACTION), d((e) => !e));
+                                                (W(R.i.TAKE_ACTION), d((e) => !e));
                                             },
                                             "aria-expanded": c,
                                             "aria-haspopup": "dialog",

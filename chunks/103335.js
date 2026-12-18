@@ -1,4 +1,4 @@
-n.exports = {
+e.exports = {
     Gb: "directionDown_nndRlE",
     kL: "directionRight_nndRlE",
     PI: "directionLeft_nndRlE",

@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     d1: "pulseIcon_hfM7yP",
     s0: "pulseButton_hfM7yP",
     x6: "button_hfM7yP",

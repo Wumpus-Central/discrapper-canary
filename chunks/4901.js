@@ -1,13 +1,13 @@
-var n = i(744700);
+var s = i(744700);
 i.d(
-    t,
+    e,
     {},
     {
-        S: function (e, t, i) {
-            return (null != t ? (0, n.A)(t.id, t.icon, { size: i }) : null) ?? e.iconUrl;
+        S: function (t, e, i) {
+            return (null != e ? (0, s.A)(e.id, e.icon, { size: i }) : null) ?? t.iconUrl;
         },
-        z: function (e, t) {
-            return t?.name ?? e.name;
+        z: function (t, e) {
+            return e?.name ?? t.name;
         },
     },
 );

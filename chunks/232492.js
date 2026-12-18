@@ -12,13 +12,13 @@ a.d(
     {
         A: function (e, t) {
             let a = (0, l.bG)([s.A], () => s.A.getChannel(t)),
-                { needSubscriptionToAccess: h } = (0, u.A)(a?.id);
-            if (null == a || h || a.isObfuscated()) return null;
-            let d = a.isGuildVocal();
+                { needSubscriptionToAccess: d } = (0, u.A)(a?.id);
+            if (null == a || d || a.isObfuscated()) return null;
+            let h = a.isGuildVocal();
             return {
                 navigateToChannel: function () {
                     null != a &&
-                        (d
+                        (h
                             ? r.A.handleVoiceConnect({
                                   channel: a,
                                   connected: o.A.isInChannel(a.id),

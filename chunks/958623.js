@@ -1,4 +1,4 @@
-a.exports = {
+e.exports = {
     Us: "tileContent_sZfgY6",
     Vs: "tile_sZfgY6",
     aP: "soundEmoji_sZfgY6",

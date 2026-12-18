@@ -1,5 +1,5 @@
 var i = n(435558);
-function s(e) {
+function l(e) {
     return Number.isFinite(e) ? (0, i.clamp)(e, 0, 1) : 0.1;
 }
 n.d(
@@ -11,11 +11,11 @@ n.d(
             return { minWidth: Math.min(200, i), maxWidth: i };
         },
         LI: function (e, t) {
-            return t.maxWidth === t.minWidth ? 0 : s((e - t.minWidth) / (t.maxWidth - t.minWidth));
+            return t.maxWidth === t.minWidth ? 0 : l((e - t.minWidth) / (t.maxWidth - t.minWidth));
         },
-        Us: s,
+        Us: l,
         ce: function (e, t) {
-            return t.minWidth + s(e) * (t.maxWidth - t.minWidth);
+            return t.minWidth + l(e) * (t.maxWidth - t.minWidth);
         },
     },
 );

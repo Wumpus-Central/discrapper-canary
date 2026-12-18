@@ -7,7 +7,7 @@ var l,
         (l[(l.HORIZONTAL_LEFT = 2)] = "HORIZONTAL_LEFT"),
         (l[(l.HORIZONTAL_RIGHT = 3)] = "HORIZONTAL_RIGHT"),
         l);
-function o(e) {
+function u(e) {
     return +(2 === e || 3 === e);
 }
 n.d(
@@ -20,7 +20,7 @@ n.d(
                     resizableDomNodeRef: n,
                     maxDimension: l,
                     minDimension: a,
-                    onElementResize: u,
+                    onElementResize: o,
                     onElementResizeStart: s,
                     onElementResizeEnd: c,
                     throttleDuration: f = 300,
@@ -32,22 +32,22 @@ n.d(
                 [g, y] = r.useState(!1),
                 v = r.useRef(0),
                 E = r.useRef(!1),
-                w = r.useRef(null == t ? 0 : t);
+                L = r.useRef(null == t ? 0 : t);
             return (
                 r.useLayoutEffect(() => {
                     if (!g || null == n.current) return;
                     function e(e) {
-                        let t = 1 === o(p) ? e.screenX : e.screenY,
+                        let t = 1 === u(p) ? e.screenX : e.screenY,
                             n = 0 === p || 2 === p,
                             l = (t - v.current) * (n ? -1 : 1);
-                        return w.current + l;
+                        return L.current + l;
                     }
                     function t(e) {
                         return h(e, a ?? 0, l ?? e);
                     }
-                    let r = null != u ? (0, i.throttle)(u, f) : null,
-                        x = 1 === o(p) ? "width" : "height",
-                        L =
+                    let r = null != o ? (0, i.throttle)(o, f) : null,
+                        x = 1 === u(p) ? "width" : "height",
+                        w =
                             m ??
                             ((e) => {
                                 null != n.current && (n.current.style[x] = `${e}px`);
@@ -58,33 +58,33 @@ n.d(
                         T = l;
                         let i = e(l),
                             a = t(i);
-                        (L(a), E.current || ((E.current = !0), s?.(a)), r?.(a, i));
+                        (w(a), E.current || ((E.current = !0), s?.(a)), r?.(a, i));
                     }
-                    function N(n) {
+                    function R(n) {
                         y(!1);
-                        let l = "pointercancel" === n.type ? (null != T ? e(T) : w.current) : e(n),
+                        let l = "pointercancel" === n.type ? (null != T ? e(T) : L.current) : e(n),
                             r = t(l);
-                        (L(r), u?.(r, l), c?.(r), (E.current = !1));
+                        (w(r), o?.(r, l), c?.(r), (E.current = !1));
                     }
-                    let R = d ? "pointerup" : "mouseup",
-                        A = d ? "pointermove" : "mousemove",
-                        S = n.current.ownerDocument;
+                    let N = d ? "pointerup" : "mouseup",
+                        S = d ? "pointermove" : "mousemove",
+                        A = n.current.ownerDocument;
                     return (
-                        S.addEventListener(R, N),
-                        S.addEventListener(A, C),
-                        d && S.addEventListener("pointercancel", N),
+                        A.addEventListener(N, R),
+                        A.addEventListener(S, C),
+                        d && A.addEventListener("pointercancel", R),
                         () => {
-                            (S.removeEventListener(R, N),
-                                S.removeEventListener(A, C),
-                                d && S.removeEventListener("pointercancel", N),
+                            (A.removeEventListener(N, R),
+                                A.removeEventListener(S, C),
+                                d && A.removeEventListener("pointercancel", R),
                                 r?.cancel());
                         }
                     );
-                }, [g, u, a, l, p, n, f, c, d, h, s, m]),
+                }, [g, o, a, l, p, n, f, c, d, h, s, m]),
                 r.useCallback(
                     (e) => {
-                        let t = 1 === o(p);
-                        (null != n.current && (w.current = t ? n.current.offsetWidth : n.current.offsetHeight),
+                        let t = 1 === u(p);
+                        (null != n.current && (L.current = t ? n.current.offsetWidth : n.current.offsetHeight),
                             (v.current = t ? e.screenX : e.screenY),
                             y(!0));
                     },

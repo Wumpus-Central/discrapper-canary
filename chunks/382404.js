@@ -1,30 +1,30 @@
 n.d(t, { A: () => O });
 var i = n(477900),
-    r = n(582128),
-    l = n(503698),
-    s = n.n(l),
+    l = n(582128),
+    r = n(503698),
+    s = n.n(r),
     a = n(200192),
     o = n(526701),
     u = n(522937),
     d = n(653766),
     c = n(265872),
     h = n(866665),
-    f = n(939249),
-    g = n(793574),
+    g = n(939249),
+    f = n(793574),
     A = n(384059),
-    p = n(917592),
-    I = n(926641),
-    m = n(834730),
-    E = n(29160),
+    I = n(917592),
+    m = n(926641),
+    E = n(834730),
+    p = n(29160),
     S = n(146587),
     C = n(177129);
 let _ = function (e) {
-    let { className: t, hasVideo: n, text: r, hasConnectedChannel: l, textVariant: a = "body-md/medium" } = e,
+    let { className: t, hasVideo: n, text: l, hasConnectedChannel: r, textVariant: a = "body-md/medium" } = e,
         o = n ? S.intl.string(S.t.IlHdW8) : S.intl.string(S.t.WsOisp);
-    return (0, i.jsx)(E.A, {
+    return (0, i.jsx)(p.A, {
         className: s()(t, C.H),
-        hoverText: l ? (0, i.jsx)(m.E, { variant: a, color: "currentColor", className: C.Q, children: o }) : null,
-        children: (0, i.jsx)(m.E, { variant: a, color: "currentColor", className: C.Q, children: r }),
+        hoverText: r ? (0, i.jsx)(E.E, { variant: a, color: "currentColor", className: C.Q, children: o }) : null,
+        children: (0, i.jsx)(E.E, { variant: a, color: "currentColor", className: C.Q, children: l }),
     });
 };
 var N = n(652215),
@@ -38,9 +38,9 @@ let y = { [N.vkP.CONNECTED]: T.nf, [N.vkP.CONNECTING]: T._6, [N.vkP.ERROR]: T.Il
         [N.bFR.UNKNOWN]: d.ConnectionUnknownIcon,
     };
 function D(e) {
-    let { quality: t, largePing: n, ...r } = e,
-        l = M[t];
-    return (0, i.jsx)(l, { className: s()(T.hU, { [T.kV]: n }), ...r });
+    let { quality: t, largePing: n, ...l } = e,
+        r = M[t];
+    return (0, i.jsx)(r, { className: s()(T.hU, { [T.kV]: n }), ...l });
 }
 function R(e) {
     let { accessory: t, children: n } = e;
@@ -50,19 +50,19 @@ function O(e) {
     let {
             quality: t,
             lastPing: n,
-            state: l,
+            state: r,
             className: a,
             children: o,
             channelId: u,
             childrenAsSubtitle: d,
-            connectionStatusTextVariant: m,
-            hasVideo: E,
+            connectionStatusTextVariant: E,
+            hasVideo: p,
             statusAccessory: S,
         } = e,
-        C = r.useRef(null),
-        M = l === N.S7L.RTC_CONNECTED,
-        O = r.useCallback((e) => (0, i.jsx)(I.A, { ...e, channelId: u }), [u]),
-        { connectionStatus: x, connectionStatusText: L } = p.A.getStatus(l, E);
+        C = l.useRef(null),
+        M = r === N.S7L.RTC_CONNECTED,
+        O = l.useCallback((e) => (0, i.jsx)(m.A, { ...e, channelId: u }), [u]),
+        { connectionStatus: x, connectionStatusText: L } = I.A.getStatus(r, p);
     return (0, i.jsxs)("div", {
         className: T.pe,
         children: [
@@ -74,16 +74,16 @@ function O(e) {
                     renderPopout: O,
                     position: "top",
                     children: (e) => {
-                        let { onClick: r } = e;
+                        let { onClick: l } = e;
                         return (0, i.jsxs)(i.Fragment, {
                             children: [
                                 M &&
                                     (0, i.jsx)(h.m, {
                                         text: t !== N.bFR.UNKNOWN && null != n ? `${n.toFixed(0)} ms` : null,
-                                        children: (0, i.jsx)(f.D, {
+                                        children: (0, i.jsx)(g.D, {
                                             className: s()(T.xr, { [T.YJ]: d }),
                                             onClick: (e) => {
-                                                ((0, A.XJ)(g.A.RTC_PANEL, A.OP.CONNECTION_STATUS), r(e));
+                                                ((0, A.XJ)(f.A.RTC_PANEL, A.OP.CONNECTION_STATUS), l(e));
                                             },
                                             children: (0, i.jsx)(D, { quality: t, largePing: d }),
                                         }),
@@ -93,14 +93,14 @@ function O(e) {
                                     children: [
                                         (0, i.jsx)(R, {
                                             accessory: S,
-                                            children: (0, i.jsx)(f.D, {
+                                            children: (0, i.jsx)(g.D, {
                                                 onClick: (e) => {
-                                                    ((0, A.XJ)(g.A.RTC_PANEL, A.OP.CONNECTION_STATUS), r(e));
+                                                    ((0, A.XJ)(f.A.RTC_PANEL, A.OP.CONNECTION_STATUS), l(e));
                                                 },
                                                 children: (0, i.jsx)(_, {
                                                     text: L,
-                                                    textVariant: m,
-                                                    hasVideo: E,
+                                                    textVariant: E,
+                                                    hasVideo: p,
                                                     className: y[x],
                                                     hasConnectedChannel: null != u,
                                                 }),

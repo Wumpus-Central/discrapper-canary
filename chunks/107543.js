@@ -12,8 +12,8 @@ var n = s(477900),
     x = s(717421),
     h = s(834730),
     f = s(604121),
-    E = s(534514),
-    g = s(825484),
+    g = s(534514),
+    E = s(825484),
     j = s(43990),
     C = s(775602),
     v = s(438457),
@@ -28,8 +28,8 @@ var n = s(477900),
     _ = s(646917),
     T = s(590202),
     D = s(651892),
-    M = s(710969),
-    w = s(977416),
+    w = s(710969),
+    M = s(977416),
     L = s(576761),
     Q = s(417404),
     k = s(792620),
@@ -62,7 +62,7 @@ function Z(e) {
         es = (0, _.z)(),
         en = (0, I.SD)(t, es),
         ei = es === L.MA.NITRO && en,
-        ea = (0, w.Ic)(t),
+        ea = (0, M.Ic)(t),
         el = (0, I.In)(t),
         er = (0, m.bG)([b.default], () => b.default.getCurrentUser()),
         eo = (0, Q.mq)(t.config, er),
@@ -73,7 +73,7 @@ function Z(e) {
         ex = (0, Q.ks)(t.config),
         eh = t.userStatus?.orbQuantityClaimed ?? (0, Q._Z)(t.config),
         ef = (0, Q.wo)(t.config, er),
-        { completedRatio: eE, completedRatioDisplay: eg } = (0, I.O9)(t),
+        { completedRatio: eg, completedRatioDisplay: eE } = (0, I.O9)(t),
         ej = (0, q.A9)(t, o, H.rE.EMBED_DESKTOP, y.GameProfileSources.QuestEmbed, k),
         eC = (0, W.Pd)(t),
         ev = i.useMemo(
@@ -126,7 +126,7 @@ function Z(e) {
                 });
         }, [ej]),
         ey = (0, m.bG)([C.Ay], () => C.Ay.useReducedMotion),
-        eA = i.useMemo(() => (0, w.Ic)(t) && !(0, M.GR)(t.userStatus), [t]),
+        eA = i.useMemo(() => (0, M.Ic)(t) && !(0, w.GR)(t.userStatus), [t]),
         eb = (0, I.do)({ quest: t, content: s, ctaContent: T.Cy.OPEN_GAME_LINK, sourceQuestContent: o }),
         eS = (0, D.wr)(t),
         ep = i.useCallback(() => {
@@ -172,8 +172,8 @@ function Z(e) {
                                               }),
                                           (0, n.jsx)(R.A, {
                                               size: 76,
-                                              percentComplete: eE,
-                                              overlayText: a && !ea ? eg : void 0,
+                                              percentComplete: eg,
+                                              overlayText: a && !ea ? eE : void 0,
                                               children: (0, n.jsx)(z.A, {
                                                   quest: t,
                                                   location: H.rE.EMBED_DESKTOP,
@@ -201,7 +201,7 @@ function Z(e) {
                         ref: B,
                         className: l()(V.FS, { [V.wq]: !Z }),
                         children: [
-                            (0, n.jsx)(E.D, {
+                            (0, n.jsx)(g.D, {
                                 variant: "body-sm/medium",
                                 color: "text-brand",
                                 className: V.G$,
@@ -239,7 +239,7 @@ function Z(e) {
             (0, n.jsx)("div", {
                 className: Y.kL,
                 children: eq
-                    ? (0, n.jsxs)(g.e, {
+                    ? (0, n.jsxs)(E.e, {
                           direction: "horizontal",
                           fullWidth: !0,
                           wrap: !1,
@@ -252,7 +252,7 @@ function Z(e) {
                               }),
                           ],
                       })
-                    : (0, n.jsxs)(g.e, {
+                    : (0, n.jsxs)(E.e, {
                           direction: "horizontal",
                           fullWidth: !0,
                           wrap: !1,
@@ -293,7 +293,7 @@ let J = i.memo(function (e) {
     );
 });
 function ee(e) {
-    return (0, w.Ic)(e.quest) || e.progressState !== I.F3.COMPLETED
+    return (0, M.Ic)(e.quest) || e.progressState !== I.F3.COMPLETED
         ? (0, n.jsx)(es, { ...e })
         : (0, n.jsx)(et, { ...e });
 }
@@ -314,7 +314,7 @@ function es(e) {
         r = (0, m.bG)([S.A], () => S.A.isEnrolling(t.id)),
         o = (0, k.vv)(t),
         c = (0, k.Cr)(t),
-        d = (0, w.Ic)(t),
+        d = (0, M.Ic)(t),
         u = (0, B._c)({
             progressState: s,
             quest: t,
@@ -356,7 +356,7 @@ var en = s(646514),
     eh = s(322335);
 function ef(e) {
     let { quest: t, isInteracting: s, location: i, sourceQuestContent: a } = e,
-        l = (0, w.Ic)(t),
+        l = (0, M.Ic)(t),
         r = t.userStatus?.claimedAt != null,
         o = (0, I.S5)(t.config.expiresAt, { month: "numeric", day: "numeric" }),
         c = (0, ec.Ay)(),
@@ -470,8 +470,8 @@ function ef(e) {
         ],
     });
 }
-var eE = s(989673),
-    eg = s(175926);
+var eg = s(989673),
+    eE = s(175926);
 function ej(e) {
     let { quest: t, location: s, questContentPosition: a, sourceQuestContent: c } = e,
         [d, u] = i.useState(!1);
@@ -492,7 +492,7 @@ function ej(e) {
                 ref: (t) => {
                     e.current = t;
                 },
-                className: l()(eE.k, eg.A),
+                className: l()(eg.k, eE.A),
                 onMouseEnter: m,
                 onMouseLeave: x,
                 onFocus: m,

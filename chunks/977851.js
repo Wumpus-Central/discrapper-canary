@@ -14,8 +14,8 @@ var i = t(477900),
     g = t(741961),
     C = t(234320),
     x = t(20465),
-    f = t(108460),
-    p = t(693409),
+    p = t(108460),
+    f = t(693409),
     E = t(652215),
     I = t(146587);
 function N(e) {
@@ -28,10 +28,10 @@ function N(e) {
         );
     return { unreadCount: i, mentionCount: l, voiceChannelIsSelected: t, isTyping: n };
 }
-function v(e) {
+function j(e) {
     let { className: n, channelId: t } = e,
         { unreadCount: l, mentionCount: s, isTyping: a, voiceChannelIsSelected: r } = N(t);
-    return (0, i.jsx)(f.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
+    return (0, i.jsx)(p.A, { className: n, unreadCount: l, mentionCount: s, isTyping: a, canBadge: r });
 }
 t.d(
     n,
@@ -46,15 +46,15 @@ t.d(
                     onClick: h,
                     inPopout: m,
                     showRequestToSpeakSidebar: g,
-                    toggleRequestToSpeakSidebar: f,
-                    ...j
+                    toggleRequestToSpeakSidebar: p,
+                    ...v
                 } = e,
                 { parentAnalyticsLocation: _ } = (0, u.Ay)(),
-                { disabled: S } = j,
+                { disabled: S } = v,
                 T = l.useRef(null),
-                b = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
+                O = (0, o.bG)([d.A], () => d.A.getChatOpen(t), [t]),
                 {
-                    isShowing: O,
+                    isShowing: b,
                     unreadCount: y,
                     mentionCount: R,
                 } = (function (e) {
@@ -74,12 +74,12 @@ t.d(
                     );
                 })(t),
                 D = l.useCallback(() => {
-                    ((0, A.XJ)(_, A.OP.CHAT, !b), h?.(), !b && g && f?.(), c.A.updateChatOpen(t, !b));
-                }, [t, b, h, g, f, _]),
+                    ((0, A.XJ)(_, A.OP.CHAT, !O), h?.(), !O && g && p?.(), c.A.updateChatOpen(t, !O));
+                }, [t, O, h, g, p, _]),
                 M = l.useCallback(
                     (e) => {
                         let { className: n } = e;
-                        return (0, i.jsx)(v, { className: n, channelId: t });
+                        return (0, i.jsx)(j, { className: n, channelId: t });
                     },
                     [t],
                 ),
@@ -87,17 +87,17 @@ t.d(
                     T.current?.focus();
                 }, []);
             (0, C.Vo)({ event: E.jej.FOCUS_CHAT_BUTTON, handler: S ? null : P });
-            let [L, G] = l.useState(!1),
-                U = l.useCallback(() => {
-                    m && G(!0);
+            let [L, U] = l.useState(!1),
+                G = l.useCallback(() => {
+                    m && U(!0);
                 }, [m]);
-            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: U }),
+            ((0, C.Vo)({ event: E.jej.SHOW_TEXT_IN_VOICE_POPOUT_COMING_SOON_TIP, handler: G }),
                 l.useEffect(() => {
                     let e;
                     return (
                         L &&
                             (e = setTimeout(() => {
-                                G(!1);
+                                U(!1);
                             }, 3e3)),
                         () => {
                             clearTimeout(e);
@@ -105,21 +105,21 @@ t.d(
                     );
                 }, [L]));
             let k = [
-                (n = m && S ? I.intl.string(I.t.DPgc5h) : b ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
+                (n = m && S ? I.intl.string(I.t.DPgc5h) : O ? I.intl.string(I.t.nthdxB) : I.intl.string(I.t["5KxXrK"])),
             ];
             return (
                 R > 0 && k.push(I.intl.formatToPlainString(I.t["3l1GOx"], { mentionCount: R })),
                 y > 0 && k.push(I.intl.string(I.t.x5zAGZ)),
-                (0, i.jsx)(p.A, {
+                (0, i.jsx)(f.A, {
                     buttonRef: T,
                     onClick: D,
                     label: n,
                     "aria-label": k.join(", "),
                     iconComponent: M,
                     tooltipPosition: "bottom",
-                    wrapperClassName: a()(s, null != r && { [r]: O }),
+                    wrapperClassName: a()(s, null != r && { [r]: b }),
                     forceTooltipOpen: L,
-                    ...j,
+                    ...v,
                 })
             );
         },

@@ -14,27 +14,27 @@ var l = t(855986),
     g = t(974930),
     C = t(47868),
     x = t(146587),
-    f = t(410476);
+    p = t(410476);
 t.d(
     n,
     {},
     {
         A: function (e) {
-            let { channelId: n, showDismiss: p = !0 } = e,
+            let { channelId: n, showDismiss: f = !0 } = e,
                 E = (0, l.bG)([c.A], () => c.A.getChannel(n), [n]),
                 I = (0, m.RO)(n),
                 N = null != (0, m.Qs)(n),
-                { canManageGuildEvent: v } = (0, o.nr)(E),
-                j = (0, l.bG)([u.A], () => I.filter((e) => !u.A.isEventDismissed(e.id)), [I]),
+                { canManageGuildEvent: j } = (0, o.nr)(E),
+                v = (0, l.bG)([u.A], () => I.filter((e) => !u.A.isEventDismissed(e.id)), [I]),
                 _ = (0, l.cf)(
                     [A.Ay],
-                    () => j.reduce((e, n) => ((e[n.id] = A.Ay.getUserCount(n.id, (0, g.G3)(n))), e), {}),
-                    [j],
+                    () => v.reduce((e, n) => ((e[n.id] = A.Ay.getUserCount(n.id, (0, g.G3)(n))), e), {}),
+                    [v],
                 );
-            return j.length < 1 || N
+            return v.length < 1 || N
                 ? null
                 : (0, i.jsx)(i.Fragment, {
-                      children: j.map((e) =>
+                      children: v.map((e) =>
                           (0, i.jsx)(
                               C.A,
                               {
@@ -45,14 +45,14 @@ t.d(
                                       width: 20,
                                   }),
                                   color: s.A.unsafe_rawColors.GREEN_360.css,
-                                  title: x.intl.formatToPlainString(v(e) ? x.t["1vGXqM"] : x.t.xMJyla, {
+                                  title: x.intl.formatToPlainString(j(e) ? x.t["1vGXqM"] : x.t.xMJyla, {
                                       eventName: e.name,
                                   }),
                                   description: x.intl.formatToPlainString(x.t.PTebCR, {
                                       startTime: (0, g.CC)(e.scheduled_start_time).startDateTimeString,
                                   }),
                                   onClick: () => {
-                                      v(e)
+                                      j(e)
                                           ? (0, a.mM)(async () => {
                                                 let { default: n } = await Promise.all([
                                                     t.e(896368),
@@ -66,14 +66,14 @@ t.d(
                                             })
                                           : (0, d.uR)({ eventId: e.id });
                                   },
-                                  onDismiss: p
+                                  onDismiss: f
                                       ? () => {
                                             var n;
                                             return ((n = e.id), void (0, h.Nt)(n));
                                         }
                                       : void 0,
                                   userCount: _[e.id],
-                                  className: f.f,
+                                  className: p.f,
                               },
                               e.id,
                           ),

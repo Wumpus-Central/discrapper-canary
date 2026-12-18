@@ -1,11 +1,11 @@
-var a = t(732787),
-    n = t(740391);
-e.exports = function (e, r, t) {
-    var o = !0,
-        s = !0;
+var r = n(732787),
+    i = n(740391);
+e.exports = function (e, t, n) {
+    var a = !0,
+        o = !0;
     if ("function" != typeof e) throw TypeError("Expected a function");
     return (
-        n(t) && ((o = "leading" in t ? !!t.leading : o), (s = "trailing" in t ? !!t.trailing : s)),
-        a(e, r, { leading: o, maxWait: r, trailing: s })
+        i(n) && ((a = "leading" in n ? !!n.leading : a), (o = "trailing" in n ? !!n.trailing : o)),
+        r(e, t, { leading: a, maxWait: t, trailing: o })
     );
 };

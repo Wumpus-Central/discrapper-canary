@@ -19,19 +19,19 @@ var l = n(477900),
     x = n(480900),
     I = n(311043),
     S = n(60465),
-    y = n(409626),
-    b = n(422069),
+    b = n(409626),
+    y = n(422069),
     _ = n(652215),
-    v = n(624458),
+    T = n(624458),
     j = n(821124),
     N = n(202384),
-    T = n(513461),
+    v = n(513461),
     M = n(709977),
     R = n(212455),
     D = n(617020),
-    k = n(116833),
-    L = n(146587);
-let P = function (e) {
+    L = n(116833),
+    k = n(146587);
+let O = function (e) {
     let { guild: t, onAccept: n, onClose: i, ...s } = e;
     return (0, l.jsx)(D.k, {
         ...s,
@@ -40,14 +40,14 @@ let P = function (e) {
         },
         graphic: {
             type: "dynamic",
-            component: k.DynamicGraphicComponent.MEMBER_VERIFICATION_SUCCESS,
+            component: L.DynamicGraphicComponent.MEMBER_VERIFICATION_SUCCESS,
             props: { guild: t },
         },
-        title: L.intl.formatToPlainString(L.t.TMNpew, { guildName: t.name }),
-        subtitle: L.intl.string(L.t.cLuoAc),
+        title: k.intl.formatToPlainString(k.t.TMNpew, { guildName: t.name }),
+        subtitle: k.intl.string(k.t.cLuoAc),
     });
 };
-var O = n(73153),
+var P = n(73153),
     U = n(857071);
 let G = null,
     w = null;
@@ -64,12 +64,12 @@ class H extends r.Ay.Store {
         return w === e;
     }
 }
-let B = new H(O.h);
-var K = n(534514),
-    V = n(834730),
+let B = new H(P.h);
+var V = n(534514),
+    K = n(834730),
     z = n(43990),
     W = n(521790);
-let q = function (e) {
+let $ = function (e) {
     let { guild: t, onClose: i } = e;
     return (0, l.jsxs)("div", {
         className: W.kL,
@@ -78,29 +78,29 @@ let q = function (e) {
             (0, l.jsxs)("div", {
                 className: W.Qs,
                 children: [
-                    (0, l.jsx)(K.D, {
+                    (0, l.jsx)(V.D, {
                         variant: "heading-sm/semibold",
-                        children: L.intl.format(L.t.THgVCC, { guild: t.name }),
+                        children: k.intl.format(k.t.THgVCC, { guild: t.name }),
                     }),
-                    (0, l.jsx)(V.E, {
+                    (0, l.jsx)(K.E, {
                         color: "text-default",
                         variant: "body-sm/normal",
-                        children: L.intl.string(L.t["1yq3nO"]),
+                        children: k.intl.string(k.t["1yq3nO"]),
                     }),
                     (0, l.jsx)("div", {
                         className: W.UD,
-                        children: (0, l.jsx)(z.$, { variant: "primary", text: L.intl.string(L.t.hLw0wc), onClick: i }),
+                        children: (0, l.jsx)(z.$, { variant: "primary", text: k.intl.string(k.t.hLw0wc), onClick: i }),
                     }),
                 ],
             }),
         ],
     });
 };
-var $ = n(698405),
-    J = n(557722),
-    Z = n(976860),
-    X = n(413599),
-    Y = n(560010),
+var q = n(698405),
+    Z = n(557722),
+    X = n(976860),
+    Y = n(413599),
+    J = n(560010),
     Q = n(696451),
     ee = n(71393),
     et = n(834942),
@@ -114,8 +114,8 @@ var $ = n(698405),
     ec = n(514559);
 function ed(e, t) {
     (null != t.gameIconUrl && (e.imageSrc = t.gameIconUrl),
-        (e.message = L.intl.format(L.t["qxH/YE"], { gameName: t.gameName })),
-        (e.buttonText = L.intl.string(L.t.DjifDP)),
+        (e.message = k.intl.format(k.t["qxH/YE"], { gameName: t.gameName })),
+        (e.buttonText = k.intl.string(k.t.DjifDP)),
         (e.buttonIcon = d.ArrowSmallLeftIcon),
         (e.buttonVariant = "primary"),
         (e.onButtonClick = t.onReturnToGameProfile));
@@ -139,17 +139,17 @@ class eu extends i.PureComponent {
     renderSuccessPopout = (e) => {
         let { closePopout: t } = e,
             { guild: n } = this.props;
-        return (a()(null != n, "This guildID cannot be null"), (0, l.jsx)(q, { onClose: t, guild: n }));
+        return (a()(null != n, "This guildID cannot be null"), (0, l.jsx)($, { onClose: t, guild: n }));
     };
     handleCancelApplication = () => {
         let { guild: e } = this.props;
         null != e &&
             (0, c.A)({
-                title: L.intl.string(L.t.aIz1oV),
-                subtitle: L.intl.string(L.t["13tjTU"]),
+                title: k.intl.string(k.t.aIz1oV),
+                subtitle: k.intl.string(k.t["13tjTU"]),
                 variant: "primary",
-                confirmText: L.intl.string(L.t["cY+Oob"]),
-                onConfirm: () => v.A.removeGuildJoinRequest(e.id),
+                confirmText: k.intl.string(k.t["cY+Oob"]),
+                onConfirm: () => T.A.removeGuildJoinRequest(e.id),
             });
     };
     handleViewApplicationRejection = () => {
@@ -180,7 +180,7 @@ class eu extends i.PureComponent {
                     n.e(84704),
                     n.e(286197),
                 ]).then(n.bind(n, 615715));
-                return (t) => (0, l.jsx)(e, { reason: J.d.GUILD_PHONE_REQUIRED, ...t });
+                return (t) => (0, l.jsx)(e, { reason: Z.d.GUILD_PHONE_REQUIRED, ...t });
             },
             { modalKey: eo.V },
         );
@@ -188,7 +188,7 @@ class eu extends i.PureComponent {
     handleResendVerification = () => {
         p.A.verifyResend();
         let e = el.default.getCurrentUser()?.email;
-        null != e && (0, o.A)({ title: L.intl.string(L.t.LykQYk), subtitle: L.intl.format(L.t.azKEPy, { email: e }) });
+        null != e && (0, o.A)({ title: k.intl.string(k.t.LykQYk), subtitle: k.intl.format(k.t.azKEPy, { email: e }) });
     };
     handleTextAreaClick = () => {
         let { showLurkerModeUpsellPopout: e } = this.props;
@@ -204,7 +204,7 @@ class eu extends i.PureComponent {
         }
     };
     handleGoBack = () => {
-        (this.setState({ submitting: !0 }), (0, Z.JK)().goBack());
+        (this.setState({ submitting: !0 }), (0, X.JK)().goBack());
     };
     handleFollowAnnouncement = () => {
         let { channel: e } = this.props;
@@ -220,18 +220,18 @@ class eu extends i.PureComponent {
         let { guild: e } = this.props;
         return (
             a()(null != e, "GuildVerification.renderLurkerModeUpsellPopout - guild cannot be undefined"),
-            (0, l.jsx)($.A, { type: $.w.CHAT, guild: e, closePopout: this.closeLurkerModeUpsellPopout })
+            (0, l.jsx)(q.A, { type: q.w.CHAT, guild: e, closePopout: this.closeLurkerModeUpsellPopout })
         );
     };
     renderMemberVerificationSuccessModal = () => {
         let { guild: e, guildJoinRequest: t } = this.props,
-            n = t?.applicationStatus === T.B5.APPROVED;
+            n = t?.applicationStatus === v.B5.APPROVED;
         if (null == e || null == t || !n || (0, j.NK)(t)) return null;
         function i() {
-            null != e && null != t && v.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
+            null != e && null != t && T.A.ackUserGuildJoinRequest(e.id, t.joinRequestId);
         }
         return (0, l.jsx)(h.aF, {
-            renderModal: (t) => (0, l.jsx)(P, { ...t, onAccept: i, guild: e }),
+            renderModal: (t) => (0, l.jsx)(O, { ...t, onAccept: i, guild: e }),
             onCloseRequest: i,
         });
     };
@@ -256,78 +256,78 @@ class eu extends i.PureComponent {
                 verificationRole: E,
                 useReducedMotion: I,
                 isStaff: S,
-                guildJoinRequest: y,
-                showLinkedLobbyApplicationLoadingIndicator: b,
-                requiredLinkedLobbyApplication: v,
+                guildJoinRequest: b,
+                showLinkedLobbyApplicationLoadingIndicator: y,
+                requiredLinkedLobbyApplication: T,
                 shouldRelaunchLinkedLobbyApplication: j,
                 pendingGameProfileReturn: N,
                 guild: M,
             } = this.props,
             { shouldShowLurkerModeUpsellPopout: R, shouldShowLurkerModeSuccessPopout: D } = this.state,
-            k = { theme: d, useReducedMotion: I };
-        if (null != N && ((e && !h) || t)) ed(k, N);
+            L = { theme: d, useReducedMotion: I };
+        if (null != N && ((e && !h) || t)) ed(L, N);
         else if (e && !h) {
-            if (((k.message = L.intl.string(L.t.Hl0Mqh)), null != p && p >= 1e3)) {
+            if (((L.message = k.intl.string(k.t.Hl0Mqh)), null != p && p >= 1e3)) {
                 let e = 1e3 * Math.floor(p / 1e3);
-                k.subtitle = L.intl.formatToPlainString(L.t.C5bgrC, { count: e.toLocaleString() });
+                L.subtitle = k.intl.formatToPlainString(k.t.C5bgrC, { count: e.toLocaleString() });
             }
-            ((k.buttonText = L.intl.string(L.t["3aOv+h"])),
-                (k.onButtonClick = this.handleFollowAnnouncement),
+            ((L.buttonText = k.intl.string(k.t["3aOv+h"])),
+                (L.onButtonClick = this.handleFollowAnnouncement),
                 t &&
-                    ((k.onSecondaryButtonClick = this.handleJoinServer),
-                    (k.secondaryButtonText = L.intl.string(L.t.RLch70))));
+                    ((L.onSecondaryButtonClick = this.handleJoinServer),
+                    (L.secondaryButtonText = k.intl.string(k.t.RLch70))));
         } else if (n)
-            ((k.message = L.intl.string(L.t["Eg3/c9"])),
-                (k.buttonText = L.intl.string(L.t.fiNVin)),
-                (k.onButtonClick = f ? this.handleShowMemberVerification : this.handleClaimAccount));
+            ((L.message = k.intl.string(k.t["Eg3/c9"])),
+                (L.buttonText = k.intl.string(k.t.fiNVin)),
+                (L.onButtonClick = f ? this.handleShowMemberVerification : this.handleClaimAccount));
         else if (f)
-            switch (y?.applicationStatus) {
-                case T.B5.SUBMITTED:
-                    ((k.message = L.intl.string(L.t["5iLvSx"])),
-                        (k.subtitle = L.intl.string(L.t.FdsK4h)),
-                        (k.buttonText = L.intl.string(L.t.mqtdmQ)),
-                        (k.onButtonClick = this.handleCancelApplication));
+            switch (b?.applicationStatus) {
+                case v.B5.SUBMITTED:
+                    ((L.message = k.intl.string(k.t["5iLvSx"])),
+                        (L.subtitle = k.intl.string(k.t.FdsK4h)),
+                        (L.buttonText = k.intl.string(k.t.mqtdmQ)),
+                        (L.onButtonClick = this.handleCancelApplication));
                     break;
-                case T.B5.REJECTED:
-                    ((k.message = L.intl.string(L.t.lk30cY)),
-                        (k.buttonText = L.intl.string(L.t["8RrsHr"])),
-                        (k.onButtonClick = this.handleViewApplicationRejection));
+                case v.B5.REJECTED:
+                    ((L.message = k.intl.string(k.t.lk30cY)),
+                        (L.buttonText = k.intl.string(k.t["8RrsHr"])),
+                        (L.onButtonClick = this.handleViewApplicationRejection));
                     break;
                 default:
-                    ((k.message = L.intl.string(L.t.rEBKvg)),
-                        (k.buttonText = L.intl.string(L.t["r8/DT+"])),
-                        (k.buttonVariant = "primary"),
-                        (k.onButtonClick = this.handleShowMemberVerification));
+                    ((L.message = k.intl.string(k.t.rEBKvg)),
+                        (L.buttonText = k.intl.string(k.t["r8/DT+"])),
+                        (L.buttonVariant = "primary"),
+                        (L.onButtonClick = this.handleShowMemberVerification));
             }
         else
             null != M && null != E && C
-                ? ((k.message = L.intl.format(L.t.HbivnU, { roleName: `@${E.name}` })),
+                ? ((L.message = k.intl.format(k.t.HbivnU, { roleName: `@${E.name}` })),
                   null === E.tags.guild_connections &&
-                      ((k.buttonText = L.intl.string(L.t["6Ge2LG"])), (k.onButtonClick = () => (0, x.b)(E, M.id))))
-                : b || null == v
+                      ((L.buttonText = k.intl.string(k.t["6Ge2LG"])), (L.onButtonClick = () => (0, x.b)(E, M.id))))
+                : y || null == T
                   ? i && !S
-                      ? ((k.message = L.intl.string(L.t["2dThMM"])),
-                        (k.buttonText = L.intl.string(L.t["50gfOv"])),
-                        (k.onButtonClick = this.handleVerifyPhone))
+                      ? ((L.message = k.intl.string(k.t["2dThMM"])),
+                        (L.buttonText = k.intl.string(k.t["50gfOv"])),
+                        (L.onButtonClick = this.handleVerifyPhone))
                       : s
-                        ? ((k.message = L.intl.string(L.t.FkGPS5)),
-                          (k.buttonText = L.intl.string(L.t.lm1UKt)),
-                          (k.onButtonClick = this.handleResendVerification))
+                        ? ((L.message = k.intl.string(k.t.FkGPS5)),
+                          (L.buttonText = k.intl.string(k.t.lm1UKt)),
+                          (L.onButtonClick = this.handleResendVerification))
                         : a
-                          ? ((k.message = L.intl.formatToPlainString(L.t.IH7RMF, { min: _.$8o.MEMBER_AGE })),
-                            (k.countdown = r))
+                          ? ((L.message = k.intl.formatToPlainString(k.t.IH7RMF, { min: _.$8o.MEMBER_AGE })),
+                            (L.countdown = r))
                           : o
-                            ? ((k.message = L.intl.formatToPlainString(L.t["2JA2GH"], { min: _.$8o.ACCOUNT_AGE })),
-                              (k.countdown = c))
-                            : null != N && ed(k, N)
-                  : ((k.imageSrc = v.getIconURL(er.iu.SMALL) ?? void 0),
+                            ? ((L.message = k.intl.formatToPlainString(k.t["2JA2GH"], { min: _.$8o.ACCOUNT_AGE })),
+                              (L.countdown = c))
+                            : null != N && ed(L, N)
+                  : ((L.imageSrc = T.getIconURL(er.iu.SMALL) ?? void 0),
                     j
-                        ? (k.message = L.intl.format(L.t["SU2mY/"], { name: v.name }))
-                        : ((k.message = L.intl.format(L.t.EvDn1D, { name: v.name })),
-                          null != v.connectionEntrypointUrl &&
-                              ((k.buttonText = L.intl.string(L.t.S0W8Z5)),
-                              (k.onButtonClick = () => {
-                                  window.open(v.connectionEntrypointUrl, "_blank");
+                        ? (L.message = k.intl.format(k.t["SU2mY/"], { name: T.name }))
+                        : ((L.message = k.intl.format(k.t.EvDn1D, { name: T.name })),
+                          null != T.connectionEntrypointUrl &&
+                              ((L.buttonText = k.intl.string(k.t.S0W8Z5)),
+                              (L.onButtonClick = () => {
+                                  window.open(T.connectionEntrypointUrl, "_blank");
                               }))));
         return (0, l.jsx)(m.Y, {
             targetElementRef: this.textAreaContainerRef,
@@ -338,7 +338,7 @@ class eu extends i.PureComponent {
             renderPopout: this.renderSuccessPopout,
             children: (e) =>
                 (0, l.jsx)(ea.A, {
-                    ...k,
+                    ...L,
                     children: (0, l.jsxs)("div", {
                         ref: this.textAreaContainerRef,
                         children: [
@@ -371,7 +371,7 @@ function eh(e) {
         a = (0, r.bG)([ee.A], () => ee.A.getGuild(s)),
         o = (0, r.bG)([et.A], () => et.A.getCheck(s)),
         c = t.type === _.rbe.GUILD_ANNOUNCEMENT && null != a && a.features.has(_.GuildFeatures.NEWS),
-        d = (0, r.bG)([Y.A], () => (c ? Y.A.getFollowerStatsForChannel(t.id) : null)),
+        d = (0, r.bG)([J.A], () => (c ? J.A.getFollowerStatsForChannel(t.id) : null)),
         u = (0, r.bG)([U.A], () => U.A.isLurking(s)),
         h = (0, r.bG)([el.default], () => el.default.getCurrentUser()),
         m = h?.isStaff() ?? !1,
@@ -382,13 +382,13 @@ function eh(e) {
         E = (0, r.bG)([R.A], () => R.A.getRequest(s)),
         {
             showLinkedLobbyApplicationLoadingIndicator: x,
-            requiredLinkedLobbyApplication: v,
+            requiredLinkedLobbyApplication: T,
             shouldRelaunchLinkedLobbyApplication: j,
         } = (0, es.A)(t.linkedLobby),
         N = (function (e) {
             let { channelId: t } = e,
-                n = (0, r.bG)([b.A], () => {
-                    let e = b.A.getPendingReturn();
+                n = (0, r.bG)([y.A], () => {
+                    let e = y.A.getPendingReturn();
                     return null == e || e.channelId !== t ? null : e;
                 }),
                 [l, s] = i.useState(null),
@@ -399,7 +399,7 @@ function eh(e) {
                         (s(n),
                         S.default.returnToGameProfile({
                             gameId: n.gameId,
-                            source: n.source ?? y.GameProfileSources.AnnouncementChannelReturn,
+                            source: n.source ?? b.GameProfileSources.AnnouncementChannelReturn,
                             initialScrollOffset: n.initialScrollOffset,
                             initialTab: n.tab,
                         }));
@@ -420,15 +420,15 @@ function eh(e) {
             isFollowable: c,
             shouldShowLurkerModeSuccessPopout: A,
             showLurkerModeUpsellPopout: u && null != a && ei.MJ(_.xBc.SEND_MESSAGES, t),
-            theme: X.A.theme,
+            theme: Y.A.theme,
             canSendMessages: f,
             channelFollowingUsersSeen: null != d ? d.usersSeenEver : null,
             hasVerificationGate: p,
             showMemberVerificationModal: g && p,
-            guildJoinRequestStatus: E?.applicationStatus ?? T.B5.STARTED,
+            guildJoinRequestStatus: E?.applicationStatus ?? v.B5.STARTED,
             guildJoinRequest: E,
             showLinkedLobbyApplicationLoadingIndicator: x,
-            requiredLinkedLobbyApplication: v,
+            requiredLinkedLobbyApplication: T,
             shouldRelaunchLinkedLobbyApplication: j,
             useReducedMotion: C.Ay.useReducedMotion,
             isStaff: m,

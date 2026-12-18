@@ -1,73 +1,73 @@
-var n = r(582128),
-    u = r(855986),
-    l = r(738601);
-r.d(
+var r = n(582128),
+    o = n(855986),
+    a = n(738601);
+n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let r = (function (e) {
-                    let [t, r] = n.useState({ open: e, left: null }),
-                        u = t.open !== e ? t.open : t.left;
+            let n = (function (e) {
+                    let [t, n] = r.useState({ open: e, left: null }),
+                        o = t.open !== e ? t.open : t.left;
                     return (
-                        t.open !== e && r({ open: e, left: u }),
-                        n.useEffect(() => {
-                            null != u && r((e) => ({ ...e, left: null }));
-                        }, [u]),
-                        u
+                        t.open !== e && n({ open: e, left: o }),
+                        r.useEffect(() => {
+                            null != o && n((e) => ({ ...e, left: null }));
+                        }, [o]),
+                        o
                     );
                 })(t),
-                s = (function (e, t) {
-                    let [r, u] = n.useState(() => new Set(e));
-                    if (e.some((e) => !r.has(e)) || (null != t && r.has(t))) {
-                        let n = new Set([...r, ...e]);
-                        (null != t && n.delete(t), u(n));
+                i = (function (e, t) {
+                    let [n, o] = r.useState(() => new Set(e));
+                    if (e.some((e) => !n.has(e)) || (null != t && n.has(t))) {
+                        let r = new Set([...n, ...e]);
+                        (null != t && r.delete(t), o(r));
                     }
-                    let l = n.useRef(new Map());
+                    let a = r.useRef(new Map());
                     return (
-                        n.useEffect(() => {
+                        r.useEffect(() => {
                             let t = new Set(e);
-                            for (let [e, n] of l.current)
-                                (t.has(e) || !r.has(e)) && (clearTimeout(n), l.current.delete(e));
-                            for (let e of r)
+                            for (let [e, r] of a.current)
+                                (t.has(e) || !n.has(e)) && (clearTimeout(r), a.current.delete(e));
+                            for (let e of n)
                                 t.has(e) ||
-                                    l.current.has(e) ||
-                                    l.current.set(
+                                    a.current.has(e) ||
+                                    a.current.set(
                                         e,
                                         setTimeout(() => {
-                                            (l.current.delete(e),
-                                                u((t) => {
-                                                    let r = new Set(t);
-                                                    return (r.delete(e), r);
+                                            (a.current.delete(e),
+                                                o((t) => {
+                                                    let n = new Set(t);
+                                                    return (n.delete(e), n);
                                                 }));
                                         }, 5e3),
                                     );
-                        }, [e, r, 5e3]),
-                        n.useEffect(() => {
-                            let e = l.current;
+                        }, [e, n, 5e3]),
+                        r.useEffect(() => {
+                            let e = a.current;
                             return () => {
                                 for (let t of e.values()) clearTimeout(t);
                                 e.clear();
                             };
                         }, []),
-                        r
+                        n
                     );
                 })(
-                    (0, u.yK)(
-                        l.Nl,
+                    (0, o.yK)(
+                        a.Nl,
                         () =>
                             e
                                 .filter((e) => {
                                     if (e.id === t) return !1;
-                                    let n = (0, l.AK)(e.id);
-                                    return "working" === n || ("unread" === n && e.id !== r);
+                                    let r = (0, a.AK)(e.id);
+                                    return "working" === r || ("unread" === r && e.id !== n);
                                 })
                                 .map((e) => e.id),
-                        [e, t, r],
+                        [e, t, n],
                     ),
                     t,
                 );
-            return n.useMemo(() => e.filter((e) => s.has(e.id)), [e, s]);
+            return r.useMemo(() => e.filter((e) => i.has(e.id)), [e, i]);
         },
     },
 );

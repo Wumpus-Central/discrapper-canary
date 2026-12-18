@@ -1,20 +1,20 @@
 var i = n(582128),
-    s = n(333007),
-    l = n(972150),
+    l = n(333007),
+    s = n(972150),
     r = n(132977);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { node: t, target: n, floating: l, floatingTarget: r, frozen: a = !1, children: o } = e,
+            let { node: t, target: n, floating: s, floatingTarget: r, frozen: a = !1, children: o } = e,
                 u = i.useRef(new Set());
             return (
                 i.useLayoutEffect(() => {
                     if (a) return;
-                    let e = l ? r.current : n;
+                    let e = s ? r.current : n;
                     null != e && t.moveTo(e);
-                }, [t, n, l, r, a]),
+                }, [t, n, s, r, a]),
                 i.useEffect(() => {
                     let e = u.current;
                     return (
@@ -27,7 +27,7 @@ n.d(
                         }
                     );
                 }, [t]),
-                (0, s.createPortal)(o, t.element)
+                (0, l.createPortal)(o, t.element)
             );
         },
         M: class {
@@ -37,7 +37,7 @@ n.d(
             }
             moveTo(e) {
                 if (this.element.parentElement === e) return !0;
-                if (l.BC.isFrozen(this.element)) return !1;
+                if (s.BC.isFrozen(this.element)) return !1;
                 try {
                     return (
                         this.element.isConnected ? e.moveBefore(this.element, null) : e.appendChild(this.element), !0

@@ -1,37 +1,37 @@
-var l = t(151754),
-    u = t.n(l),
-    s = t(855986),
-    a = t(648787),
-    i = t(253932),
-    r = t(734057),
-    d = t(71393),
-    c = t(967198),
-    g = t(652215);
-t.d(
-    n,
+var n = s(151754),
+    r = s.n(n),
+    l = s(855986),
+    i = s(648787),
+    a = s(253932),
+    o = s(734057),
+    c = s(71393),
+    u = s(967198),
+    d = s(652215);
+s.d(
+    t,
     {},
     {
         J: function (e) {
-            let { guildId: n, channelId: t } = e,
-                l = i.Hu.useSetting();
-            return (0, s.bG)(
-                [d.A, r.A, c.A],
+            let { guildId: t, channelId: s } = e,
+                n = a.Hu.useSetting();
+            return (0, l.bG)(
+                [c.A, o.A, u.A],
                 () => {
-                    let e = d.A.getGuild(n),
-                        u = r.A.getChannel(t),
-                        s = c.A.getGuildId();
-                    return (0, a.s8)(s)
-                        ? ((0, a.Qp)(s)?.channels.getSearchContext(u) ?? null)
-                        : null != n && null != e
-                          ? { type: g.I4_.GUILD, guildId: n }
-                          : null != t && null != u && u.isPrivate()
-                            ? l
-                                ? { type: g.I4_.DMS }
-                                : { type: g.I4_.CHANNEL, channelId: t }
+                    let e = c.A.getGuild(t),
+                        r = o.A.getChannel(s),
+                        l = u.A.getGuildId();
+                    return (0, i.s8)(l)
+                        ? ((0, i.Qp)(l)?.channels.getSearchContext(r) ?? null)
+                        : null != t && null != e
+                          ? { type: d.I4_.GUILD, guildId: t }
+                          : null != s && null != r && r.isPrivate()
+                            ? n
+                                ? { type: d.I4_.DMS }
+                                : { type: d.I4_.CHANNEL, channelId: s }
                             : null;
                 },
-                [t, n, l],
-                u(),
+                [s, t, n],
+                r(),
             );
         },
     },

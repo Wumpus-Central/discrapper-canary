@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     ij: "wishlistButton_-SUGNi",
     hd: "sectionContainer_-SUGNi",
     Jb: "sectionContainerNitroLocked_-SUGNi",

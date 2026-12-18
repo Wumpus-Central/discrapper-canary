@@ -7,20 +7,20 @@ var i = n(477900),
     c = n(866323),
     d = n(475743),
     u = n(216418),
-    h = n(80051),
-    p = n(46653),
-    m = n(24898),
-    A = n(203982),
-    f = n(220144),
-    g = n(175203),
-    x = n(306852),
-    C = n(947580),
-    y = n(163432),
-    I = n(652215),
-    j = n(806931),
-    v = n(804273),
-    N = n(517689);
-let E = 16 / 9;
+    p = n(80051),
+    h = n(46653),
+    A = n(24898),
+    m = n(203982),
+    g = n(220144),
+    x = n(175203),
+    C = n(306852),
+    f = n(947580),
+    I = n(163432),
+    N = n(652215),
+    E = n(806931),
+    y = n(804273),
+    j = n(517689);
+let T = 16 / 9;
 n.d(
     t,
     {},
@@ -30,53 +30,53 @@ n.d(
                 {
                     onSelectParticipant: n,
                     onContextMenuParticipant: a,
-                    onFullscreenParticipant: b,
-                    participants: S,
-                    filteredParticipants: T,
-                    popoutType: _,
-                    inCall: R,
-                    channel: O,
+                    onFullscreenParticipant: _,
+                    participants: v,
+                    filteredParticipants: S,
+                    popoutType: P,
+                    inCall: O,
+                    channel: R,
                     selectedParticipant: L,
-                    showParticipants: P = !0,
-                    className: w,
+                    showParticipants: b = !0,
+                    className: U,
                     width: M,
-                    height: U,
+                    height: w,
                     layout: D,
                     idle: V,
                 } = e,
-                G = m.Ay.getVideoComponent(),
-                k = p.default.getId(),
+                G = A.Ay.getVideoComponent(),
+                k = h.default.getId(),
                 [B, F] = l.useState(null),
-                z = (0, d.Ay)(B),
-                [H, W] = l.useState(!0),
-                [$, Y] = l.useState(!1),
-                K = L.type === j.lp.ACTIVITY,
-                X = (0, u.A)(K ? L.applicationId : void 0),
-                q = !K && null != L.streamId,
-                Z = U <= 384,
-                Q = P && !Z,
-                J = (0, d.Ay)(Q),
-                ee = D === I.DUB.MINIMUM || D === I.DUB.NORMAL,
-                et = !Z && (!ee || K),
-                en = (0, f.A)(et, 100),
+                H = (0, d.Ay)(B),
+                [z, W] = l.useState(!0),
+                [Y, X] = l.useState(!1),
+                K = L.type === E.lp.ACTIVITY,
+                q = (0, u.A)(K ? L.applicationId : void 0),
+                Z = !K && null != L.streamId,
+                Q = w <= 384,
+                J = b && !Q,
+                $ = (0, d.Ay)(J),
+                ee = D === N.DUB.MINIMUM || D === N.DUB.NORMAL,
+                et = !Q && (!ee || K),
+                en = (0, g.A)(et, 100),
                 ei = ((0, d.Ay)(L.id) ?? L.id) !== L.id,
                 el = 0;
-            ((K || Q) && (el += 72), K && !Q && (et ? (el += 48) : (el += 8)), Q && (el += 68));
+            ((K || J) && (el += 72), K && !J && (et ? (el += 48) : (el += 8)), J && (el += 68));
             let ea = l.useMemo(
                     () =>
-                        K && X
-                            ? M / (U - 2 * el)
-                            : q && null != B && B.width > 0 && B.height > 0
+                        K && q
+                            ? M / (w - 2 * el)
+                            : Z && null != B && B.width > 0 && B.height > 0
                               ? B.width / B.height
-                              : E,
-                    [q, B, K, M, U, el, X],
+                              : T,
+                    [Z, B, K, M, w, el, q],
                 ),
-                es = U - 2 * el,
-                er = K && X ? M : es * ea,
+                es = w - 2 * el,
+                er = K && q ? M : es * ea,
                 eo = Math.floor(Math.min(M, er) / ea),
-                ec = U > M / ea + 72 + 120 + 8;
-            t = Q || K ? (Q ? -16 : -8) : 40 + Math.max(0, 72 - (U - eo) / 2);
-            let ed = Math.max(0, 72 - (U - eo) / 2);
+                ec = w > M / ea + 72 + 120 + 8;
+            t = J || K ? (J ? -16 : -8) : 40 + Math.max(0, 72 - (w - eo) / 2);
+            let ed = Math.max(0, 72 - (w - eo) / 2);
             l.useEffect(() => {
                 let e = setTimeout(() => {
                     W(!1);
@@ -85,28 +85,28 @@ n.d(
                     clearTimeout(e);
                 };
             }, []);
-            let eu = H || null == z,
-                eh = eu ? "animate-never" : "animate-always",
-                ep = (0, o.z)(
+            let eu = z || null == H,
+                ep = eu ? "animate-never" : "animate-always",
+                eh = (0, o.z)(
                     {
-                        value: +!!Q,
-                        delay: ec || !Q ? 0 : 100,
+                        value: +!!J,
+                        delay: ec || !J ? 0 : 100,
                         config: { ...r.config.stiff, clamp: !0 },
-                        onStart: () => Y(!0),
-                        onChange: () => A._.dispatch(I.jej.REMEASURE_TARGET),
+                        onStart: () => X(!0),
+                        onChange: () => m._.dispatch(N.jej.REMEASURE_TARGET),
                         onRest: () => {
-                            (Y(!1), A._.dispatch(I.jej.REMEASURE_TARGET));
+                            (X(!1), m._.dispatch(N.jej.REMEASURE_TARGET));
                         },
                     },
-                    eh,
+                    ep,
                 ),
-                em = (0, o.z)({ value: +!!Q, config: { ...r.config.stiff, clamp: !0 } }, eh),
-                eA = (0, o.z)(
+                eA = (0, o.z)({ value: +!!J, config: { ...r.config.stiff, clamp: !0 } }, ep),
+                em = (0, o.z)(
                     { value: er, config: { ...r.config.stiff, clamp: !0 } },
-                    (J === Q && em.value.idle && !en) || ei || eu ? "animate-never" : "animate-always",
+                    ($ === J && eA.value.idle && !en) || ei || eu ? "animate-never" : "animate-always",
                 ),
-                ef = (0, o.z)({ value: t, config: { ...r.config.stiff, clamp: !0 } }, eh),
-                eg = (0, c.p)(
+                eg = (0, o.z)({ value: t, config: { ...r.config.stiff, clamp: !0 } }, ep),
+                ex = (0, c.p)(
                     L,
                     {
                         keys: (e) => e?.id,
@@ -116,52 +116,52 @@ n.d(
                         enter: { opacity: 1 },
                         leave: { opacity: 0 },
                     },
-                    eh,
+                    ep,
                 ),
-                ex = l.useCallback((e) => {
+                eC = l.useCallback((e) => {
                     (F(e), W(!1));
                 }, []),
-                eC = Q ? [] : (0, C.Cf)(S, L, k),
-                { visibleParticipants: ey, participantTileWidth: eI } = (0, y.i)(M, T);
+                ef = J ? [] : (0, f.Cf)(v, L, k),
+                { visibleParticipants: eI, participantTileWidth: eN } = (0, I.i)(M, S);
             return (0, i.jsxs)("div", {
-                className: s()(N.zr, v.tR, w),
+                className: s()(j.zr, y.tR, U),
                 children: [
                     (0, i.jsxs)("div", {
-                        className: N.QX,
-                        style: { opacity: q && H ? 0 : 1 },
+                        className: j.QX,
+                        style: { opacity: Z && z ? 0 : 1 },
                         children: [
                             (0, i.jsxs)(r.animated.div, {
-                                className: N.pc,
-                                style: { top: em.value.to((e) => -(120 * e) / 2) },
+                                className: j.pc,
+                                style: { top: eA.value.to((e) => -(120 * e) / 2) },
                                 children: [
                                     (0, i.jsx)(r.animated.div, {
-                                        style: { width: eA.value },
-                                        className: N.tN,
+                                        style: { width: em.value },
+                                        className: j.tN,
                                         children: (0, i.jsx)("div", {
-                                            className: v.xS,
+                                            className: y.xS,
                                             style: { aspectRatio: ea },
-                                            children: eg((e, t, l) => {
+                                            children: ex((e, t, l) => {
                                                 let { key: s } = l;
                                                 return null != t
                                                     ? (0, i.jsx)(
                                                           r.animated.div,
                                                           {
-                                                              className: v.qX,
+                                                              className: y.qX,
                                                               style: e,
-                                                              children: (0, i.jsx)(g.Ay, {
+                                                              children: (0, i.jsx)(x.Ay, {
                                                                   focused: !0,
-                                                                  noBorder: er >= M || es >= U,
-                                                                  channel: O,
-                                                                  className: v.JS,
+                                                                  noBorder: er >= M || es >= w,
+                                                                  channel: R,
+                                                                  className: y.JS,
                                                                   videoComponent: G,
                                                                   width: M,
                                                                   participant: t,
                                                                   onClick: n,
-                                                                  onDoubleClick: b,
+                                                                  onDoubleClick: _,
                                                                   onContextMenu: a,
-                                                                  onVideoResize: ex,
-                                                                  inCall: R,
-                                                                  popoutType: _,
+                                                                  onVideoResize: eC,
+                                                                  inCall: O,
+                                                                  popoutType: P,
                                                                   controlsBottom: ed,
                                                               }),
                                                           },
@@ -173,11 +173,11 @@ n.d(
                                     }),
                                     et
                                         ? (0, i.jsx)(r.animated.div, {
-                                              className: s()(N.$l, { [N.N7]: V }),
-                                              style: { bottom: ef.value },
-                                              children: (0, i.jsx)(h.A, {
-                                                  channelId: O.id,
-                                                  isParticipantsOpen: P,
+                                              className: s()(j.$l, { [j.N7]: V }),
+                                              style: { bottom: eg.value },
+                                              children: (0, i.jsx)(p.A, {
+                                                  channelId: R.id,
+                                                  isParticipantsOpen: b,
                                                   isVertical: !0,
                                               }),
                                           })
@@ -185,34 +185,34 @@ n.d(
                                 ],
                             }),
                             (0, i.jsx)(r.animated.div, {
-                                className: N.Vx,
+                                className: j.Vx,
                                 style: {
-                                    translateY: ep.value.to((e) => (120 * e) / 2),
-                                    opacity: ep.value,
-                                    visibility: ep.value.to((e) => (0 === e ? "hidden" : "visible")),
+                                    translateY: eh.value.to((e) => (120 * e) / 2),
+                                    opacity: eh.value,
+                                    visibility: eh.value.to((e) => (0 === e ? "hidden" : "visible")),
                                 },
-                                children: (0, i.jsx)(y.A, {
-                                    channel: O,
+                                children: (0, i.jsx)(I.A, {
+                                    channel: R,
                                     onClick: n,
                                     onContextMenu: a,
-                                    onDoubleClick: b,
-                                    participants: ey,
-                                    participantTileWidth: eI,
+                                    onDoubleClick: _,
+                                    participants: eI,
+                                    participantTileWidth: eN,
                                     selectedParticipantId: L.id,
-                                    inCall: R,
-                                    popoutType: _,
-                                    paused: $ || !P,
+                                    inCall: O,
+                                    popoutType: P,
+                                    paused: Y || !b,
                                 }),
                             }),
                         ],
                     }),
-                    eC.length > 0
-                        ? (0, i.jsx)(x.A, {
+                    ef.length > 0
+                        ? (0, i.jsx)(C.A, {
                               onContextMenuParticipant: a,
                               width: M,
-                              height: U,
-                              channel: O,
-                              participants: eC,
+                              height: w,
+                              channel: R,
+                              participants: ef,
                               onSelectParticipant: n,
                           })
                         : null,

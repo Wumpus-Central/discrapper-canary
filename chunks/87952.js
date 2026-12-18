@@ -1,16 +1,16 @@
-var l = a(582128),
-    n = a(708146),
-    r = a(558740);
-a.d(
-    t,
+var l = t(582128),
+    n = t(708146),
+    r = t(558740);
+t.d(
+    a,
     {},
     {
         A: function () {
-            let [e, t] = l.useState(null);
+            let [e, a] = l.useState(null);
             return (
                 l.useEffect(() => {
                     (0, r.Cv)()
-                        .then((e) => t(e))
+                        .then((e) => a(e))
                         .catch((e) => {
                             n.r.report({ site: "stripe_load" }, e);
                         });

@@ -206,7 +206,7 @@ var O =
         var t = e.match(z);
         return null !== t && (t[0].length / 2) % 2 == 1;
     },
-    q = (e) => (0, a.Q)(e) && et.isNodeList(e.children) && !Y.isEditor(e),
+    q = (e) => (0, a.Q)(e) && et.isNodeList(e.children) && !X.isEditor(e),
     V = {
         isAncestor: (e) => (0, a.Q)(e) && et.isNodeList(e.children),
         isElement: q,
@@ -235,7 +235,7 @@ function U(e, t) {
     }
     return r;
 }
-function J(e) {
+function Y(e) {
     for (var t = 1; t < arguments.length; t++) {
         var r = null != arguments[t] ? arguments[t] : {};
         t % 2
@@ -250,14 +250,14 @@ function J(e) {
     }
     return e;
 }
-var X = new WeakMap(),
-    Y = {
+var $ = new WeakMap(),
+    X = {
         above(e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { voids: r = !1, mode: u = "lowest", at: n = e.selection, match: a } = t;
             if (n) {
-                var o = Y.path(e, n);
-                for (var [i, s] of Y.levels(e, { at: o, voids: r, match: a, reverse: "lowest" === u }))
+                var o = X.path(e, n);
+                for (var [i, s] of X.levels(e, { at: o, voids: r, match: a, reverse: "lowest" === u }))
                     if (!eF.isText(i)) {
                         if (eD.isRange(n)) {
                             if (ea.isAncestor(s, n.anchor.path) && ea.isAncestor(s, n.focus.path)) return [i, s];
@@ -271,11 +271,11 @@ var X = new WeakMap(),
         after(e, t) {
             var r,
                 u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                n = Y.point(e, t, { edge: "end" }),
-                a = Y.end(e, []),
+                n = X.point(e, t, { edge: "end" }),
+                a = X.end(e, []),
                 { distance: o = 1 } = u,
                 i = 0;
-            for (var s of Y.positions(e, J(J({}, u), {}, { at: { anchor: n, focus: a } }))) {
+            for (var s of X.positions(e, Y(Y({}, u), {}, { at: { anchor: n, focus: a } }))) {
                 if (i > o) break;
                 (0 !== i && (r = s), i++);
             }
@@ -284,11 +284,11 @@ var X = new WeakMap(),
         before(e, t) {
             var r,
                 u = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                n = Y.start(e, []),
-                a = Y.point(e, t, { edge: "start" }),
+                n = X.start(e, []),
+                a = X.point(e, t, { edge: "start" }),
                 { distance: o = 1 } = u,
                 i = 0;
-            for (var s of Y.positions(e, J(J({}, u), {}, { at: { anchor: n, focus: a }, reverse: !0 }))) {
+            for (var s of X.positions(e, Y(Y({}, u), {}, { at: { anchor: n, focus: a }, reverse: !0 }))) {
                 if (i > o) break;
                 (0 !== i && (r = s), i++);
             }
@@ -309,18 +309,18 @@ var X = new WeakMap(),
                 { direction: r = "forward" } = t;
             e.deleteFragment(r);
         },
-        edges: (e, t) => [Y.start(e, t), Y.end(e, t)],
-        end: (e, t) => Y.point(e, t, { edge: "end" }),
+        edges: (e, t) => [X.start(e, t), X.end(e, t)],
+        end: (e, t) => X.point(e, t, { edge: "end" }),
         first(e, t) {
-            var r = Y.path(e, t, { edge: "start" });
-            return Y.node(e, r);
+            var r = X.path(e, t, { edge: "start" });
+            return X.node(e, r);
         },
         fragment(e, t) {
-            var r = Y.range(e, t);
+            var r = X.range(e, t);
             return et.fragment(e, r);
         },
-        hasBlocks: (e, t) => t.children.some((t) => V.isElement(t) && Y.isBlock(e, t)),
-        hasInlines: (e, t) => t.children.some((t) => eF.isText(t) || Y.isInline(e, t)),
+        hasBlocks: (e, t) => t.children.some((t) => V.isElement(t) && X.isBlock(e, t)),
+        hasInlines: (e, t) => t.children.some((t) => eF.isText(t) || X.isInline(e, t)),
         hasTexts: (e, t) => t.children.every((e) => eF.isText(e)),
         insertBreak(e) {
             e.insertBreak();
@@ -339,7 +339,7 @@ var X = new WeakMap(),
         },
         isBlock: (e, t) => !e.isInline(t),
         isEditor(e) {
-            var t = X.get(e);
+            var t = $.get(e);
             if (void 0 !== t) return t;
             if (!(0, a.Q)(e)) return !1;
             var r =
@@ -363,13 +363,13 @@ var X = new WeakMap(),
                 (null === e.selection || eD.isRange(e.selection)) &&
                 et.isNodeList(e.children) &&
                 en.isOperationList(e.operations);
-            return (X.set(e, r), r);
+            return ($.set(e, r), r);
         },
         isEnd(e, t, r) {
-            var u = Y.end(e, r);
+            var u = X.end(e, r);
             return el.equals(t, u);
         },
-        isEdge: (e, t, r) => Y.isStart(e, t, r) || Y.isEnd(e, t, r),
+        isEdge: (e, t, r) => X.isStart(e, t, r) || X.isEnd(e, t, r),
         isEmpty(e, t) {
             var { children: r } = t,
                 [u] = r;
@@ -382,17 +382,17 @@ var X = new WeakMap(),
         },
         isStart(e, t, r) {
             if (0 !== t.offset) return !1;
-            var u = Y.start(e, r);
+            var u = X.start(e, r);
             return el.equals(t, u);
         },
         isVoid: (e, t) => e.isVoid(t),
         last(e, t) {
-            var r = Y.path(e, t, { edge: "end" });
-            return Y.node(e, r);
+            var r = X.path(e, t, { edge: "end" });
+            return X.node(e, r);
         },
         leaf(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                u = Y.path(e, t, r);
+                u = X.path(e, t, r);
             return [et.leaf(e, u), u];
         },
         *levels(e) {
@@ -401,9 +401,9 @@ var X = new WeakMap(),
                 { match: a } = t;
             if ((null == a && (a = () => !0), r)) {
                 var o = [],
-                    i = Y.path(e, r);
+                    i = X.path(e, r);
                 for (var [s, l] of et.levels(e, i))
-                    if (a(s, l) && (o.push([s, l]), !n && V.isElement(s) && Y.isVoid(e, s))) break;
+                    if (a(s, l) && (o.push([s, l]), !n && V.isElement(s) && X.isVoid(e, s))) break;
                 (u && o.reverse(), yield* o);
             }
         },
@@ -412,18 +412,18 @@ var X = new WeakMap(),
             if (!r) return null;
             if (t) return t;
             if (eD.isExpanded(r)) {
-                var [u] = Y.nodes(e, { match: eF.isText });
+                var [u] = X.nodes(e, { match: eF.isText });
                 if (!u) return {};
                 var [n] = u;
                 return p(n, Q);
             }
             var { anchor: a } = r,
                 { path: o } = a,
-                [i] = Y.leaf(e, o);
+                [i] = X.leaf(e, o);
             if (0 === a.offset) {
-                var s = Y.previous(e, { at: o, match: eF.isText });
-                if (!Y.above(e, { match: (t) => V.isElement(t) && Y.isVoid(e, t) && e.markableVoid(t) })) {
-                    var l = Y.above(e, { match: (t) => V.isElement(t) && Y.isBlock(e, t) });
+                var s = X.previous(e, { at: o, match: eF.isText });
+                if (!X.above(e, { match: (t) => V.isElement(t) && X.isVoid(e, t) && e.markableVoid(t) })) {
+                    var l = X.above(e, { match: (t) => V.isElement(t) && X.isBlock(e, t) });
                     if (s && l) {
                         var [c, f] = s,
                             [, d] = l;
@@ -438,24 +438,24 @@ var X = new WeakMap(),
                 { mode: r = "lowest", voids: u = !1 } = t,
                 { match: n, at: a = e.selection } = t;
             if (a) {
-                var o = Y.after(e, a, { voids: u });
+                var o = X.after(e, a, { voids: u });
                 if (o) {
-                    var [, i] = Y.last(e, []),
+                    var [, i] = X.last(e, []),
                         s = [o.path, i];
                     if (ea.isPath(a) && 0 === a.length) throw Error("Cannot get the next node from the root node!");
                     if (null == n)
                         if (ea.isPath(a)) {
-                            var [l] = Y.parent(e, a);
+                            var [l] = X.parent(e, a);
                             n = (e) => l.children.includes(e);
                         } else n = () => !0;
-                    var [c] = Y.nodes(e, { at: s, match: n, mode: r, voids: u });
+                    var [c] = X.nodes(e, { at: s, match: n, mode: r, voids: u });
                     return c;
                 }
             }
         },
         node(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                u = Y.path(e, t, r);
+                u = X.path(e, t, r);
             return [et.get(e, u), u];
         },
         *nodes(e) {
@@ -466,10 +466,10 @@ var X = new WeakMap(),
                 { at: a = e.selection, mode: o = "all", universal: i = !1, reverse: s = !1, voids: l = !1 } = n,
                 { match: c } = n;
             if ((c || (c = () => !0), a)) {
-                if ($.isSpan(a)) ((t = a[0]), (r = a[1]));
+                if (J.isSpan(a)) ((t = a[0]), (r = a[1]));
                 else {
-                    var f = Y.path(e, a, { edge: "start" }),
-                        d = Y.path(e, a, { edge: "end" });
+                    var f = X.path(e, a, { edge: "start" }),
+                        d = X.path(e, a, { edge: "end" });
                     ((t = s ? d : f), (r = s ? f : d));
                 }
                 var D = et.nodes(e, {
@@ -478,7 +478,7 @@ var X = new WeakMap(),
                         to: r,
                         pass: (t) => {
                             var [r] = t;
-                            return !l && V.isElement(r) && Y.isVoid(e, r);
+                            return !l && V.isElement(r) && X.isVoid(e, r);
                         },
                     }),
                     h = [];
@@ -508,7 +508,7 @@ var X = new WeakMap(),
                         r = t.join(",");
                     return ((l.get(e) || new Set()).delete(r), t);
                 };
-            if (Y.isNormalizing(e)) {
+            if (X.isNormalizing(e)) {
                 if (r) {
                     var o = Array.from(et.nodes(e), (e) => {
                             var [, t] = e;
@@ -518,10 +518,10 @@ var X = new WeakMap(),
                     (s.set(e, o), l.set(e, i));
                 }
                 0 !== n(e).length &&
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         for (var t of n(e))
                             if (et.has(e, t)) {
-                                var r = Y.node(e, t),
+                                var r = X.node(e, t),
                                     [o, i] = r;
                                 V.isElement(o) && 0 === o.children.length && e.normalizeNode(r, { operation: u });
                             }
@@ -537,7 +537,7 @@ var X = new WeakMap(),
                                 return;
                             var f = a(e);
                             if (et.has(e, f)) {
-                                var d = Y.node(e, f);
+                                var d = X.node(e, f);
                                 e.normalizeNode(d, { operation: u });
                             }
                             (c++, (s = n(e)));
@@ -547,9 +547,9 @@ var X = new WeakMap(),
         },
         parent(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                u = Y.path(e, t, r),
+                u = X.path(e, t, r),
                 n = ea.parent(u);
-            return Y.node(e, n);
+            return X.node(e, n);
         },
         path(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -581,10 +581,10 @@ var X = new WeakMap(),
                     affinity: u,
                     unref() {
                         var { current: t } = n;
-                        return (Y.pathRefs(e).delete(n), (n.current = null), t);
+                        return (X.pathRefs(e).delete(n), (n.current = null), t);
                     },
                 };
-            return (Y.pathRefs(e).add(n), n);
+            return (X.pathRefs(e).add(n), n);
         },
         pathRefs(e) {
             var t = d.get(e);
@@ -626,10 +626,10 @@ var X = new WeakMap(),
                     affinity: u,
                     unref() {
                         var { current: t } = n;
-                        return (Y.pointRefs(e).delete(n), (n.current = null), t);
+                        return (X.pointRefs(e).delete(n), (n.current = null), t);
                     },
                 };
-            return (Y.pointRefs(e).add(n), n);
+            return (X.pointRefs(e).add(n), n);
         },
         pointRefs(e) {
             var t = D.get(e);
@@ -639,7 +639,7 @@ var X = new WeakMap(),
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { at: r = e.selection, unit: u = "offset", reverse: n = !1, voids: a = !1 } = t;
             if (r) {
-                var o = Y.range(e, r),
+                var o = X.range(e, r),
                     [i, s] = eD.edges(o),
                     l = n ? s : i,
                     c = !1,
@@ -647,17 +647,17 @@ var X = new WeakMap(),
                     d = 0,
                     D = 0,
                     h = 0;
-                for (var [C, v] of Y.nodes(e, { at: r, reverse: n, voids: a })) {
+                for (var [C, v] of X.nodes(e, { at: r, reverse: n, voids: a })) {
                     if (V.isElement(C)) {
                         if (!a && e.isVoid(C)) {
-                            yield Y.start(e, v);
+                            yield X.start(e, v);
                             continue;
                         }
                         if (e.isInline(C)) continue;
-                        if (Y.hasInlines(e, C)) {
-                            var p = ea.isAncestor(v, s.path) ? s : Y.end(e, v),
-                                B = ea.isAncestor(v, i.path) ? i : Y.start(e, v);
-                            ((f = Y.string(e, { anchor: B, focus: p }, { voids: a })), (c = !0));
+                        if (X.hasInlines(e, C)) {
+                            var p = ea.isAncestor(v, s.path) ? s : X.end(e, v),
+                                B = ea.isAncestor(v, i.path) ? i : X.start(e, v);
+                            ((f = X.string(e, { anchor: B, focus: p }, { voids: a })), (c = !0));
                         }
                     }
                     if (eF.isText(C)) {
@@ -705,22 +705,22 @@ var X = new WeakMap(),
                 { mode: r = "lowest", voids: u = !1 } = t,
                 { match: n, at: a = e.selection } = t;
             if (a) {
-                var o = Y.before(e, a, { voids: u });
+                var o = X.before(e, a, { voids: u });
                 if (o) {
-                    var [, i] = Y.first(e, []),
+                    var [, i] = X.first(e, []),
                         s = [o.path, i];
                     if (ea.isPath(a) && 0 === a.length) throw Error("Cannot get the previous node from the root node!");
                     if (null == n)
                         if (ea.isPath(a)) {
-                            var [l] = Y.parent(e, a);
+                            var [l] = X.parent(e, a);
                             n = (e) => l.children.includes(e);
                         } else n = () => !0;
-                    var [c] = Y.nodes(e, { reverse: !0, at: s, match: n, mode: r, voids: u });
+                    var [c] = X.nodes(e, { reverse: !0, at: s, match: n, mode: r, voids: u });
                     return c;
                 }
             }
         },
-        range: (e, t, r) => (eD.isRange(t) && !r ? t : { anchor: Y.start(e, t), focus: Y.end(e, r || t) }),
+        range: (e, t, r) => (eD.isRange(t) && !r ? t : { anchor: X.start(e, t), focus: X.end(e, r || t) }),
         rangeRef(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 { affinity: u = "forward" } = r,
@@ -729,10 +729,10 @@ var X = new WeakMap(),
                     affinity: u,
                     unref() {
                         var { current: t } = n;
-                        return (Y.rangeRefs(e).delete(n), (n.current = null), t);
+                        return (X.rangeRefs(e).delete(n), (n.current = null), t);
                     },
                 };
-            return (Y.rangeRefs(e).add(n), n);
+            return (X.rangeRefs(e).add(n), n);
         },
         rangeRefs(e) {
             var t = h.get(e);
@@ -744,14 +744,14 @@ var X = new WeakMap(),
         setNormalizing(e, t) {
             f.set(e, t);
         },
-        start: (e, t) => Y.point(e, t, { edge: "start" }),
+        start: (e, t) => X.point(e, t, { edge: "start" }),
         string(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
                 { voids: u = !1 } = r,
-                n = Y.range(e, t),
+                n = X.range(e, t),
                 [a, o] = eD.edges(n),
                 i = "";
-            for (var [s, l] of Y.nodes(e, { at: n, match: eF.isText, voids: u })) {
+            for (var [s, l] of X.nodes(e, { at: n, match: eF.isText, voids: u })) {
                 var c = s.text;
                 (ea.equals(l, o.path) && (c = c.slice(0, o.offset)),
                     ea.equals(l, a.path) && (c = c.slice(a.offset)),
@@ -764,11 +764,11 @@ var X = new WeakMap(),
                 { voids: u = !1 } = r,
                 [n, a] = eD.edges(t);
             if (0 !== n.offset || 0 !== a.offset || eD.isCollapsed(t) || ea.hasPrevious(a.path)) return t;
-            var o = Y.above(e, { at: a, match: (t) => V.isElement(t) && Y.isBlock(e, t), voids: u }),
+            var o = X.above(e, { at: a, match: (t) => V.isElement(t) && X.isBlock(e, t), voids: u }),
                 i = o ? o[1] : [],
-                s = { anchor: Y.start(e, n), focus: a },
+                s = { anchor: X.start(e, n), focus: a },
                 l = !0;
-            for (var [c, f] of Y.nodes(e, { at: s, match: eF.isText, reverse: !0, voids: u })) {
+            for (var [c, f] of X.nodes(e, { at: s, match: eF.isText, reverse: !0, voids: u })) {
                 if (l) {
                     l = !1;
                     continue;
@@ -782,20 +782,20 @@ var X = new WeakMap(),
         },
         void(e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            return Y.above(e, J(J({}, t), {}, { match: (t) => V.isElement(t) && Y.isVoid(e, t) }));
+            return X.above(e, Y(Y({}, t), {}, { match: (t) => V.isElement(t) && X.isVoid(e, t) }));
         },
         withoutNormalizing(e, t) {
-            var r = Y.isNormalizing(e);
-            Y.setNormalizing(e, !1);
+            var r = X.isNormalizing(e);
+            X.setNormalizing(e, !1);
             try {
                 t();
             } finally {
-                Y.setNormalizing(e, r);
+                X.setNormalizing(e, r);
             }
-            Y.normalize(e);
+            X.normalize(e);
         },
     },
-    $ = { isSpan: (e) => Array.isArray(e) && 2 === e.length && e.every(ea.isPath) },
+    J = { isSpan: (e) => Array.isArray(e) && 2 === e.length && e.every(ea.isPath) },
     Z = ["children"],
     G = ["text"],
     ee = new WeakMap(),
@@ -843,7 +843,7 @@ var X = new WeakMap(),
         },
         descendant(e, t) {
             var r = et.get(e, t);
-            if (Y.isEditor(r))
+            if (X.isEditor(r))
                 throw Error(
                     "Cannot get the descendant node at path ["
                         .concat(t, "] because it refers to the root editor node instead: ")
@@ -899,7 +899,7 @@ var X = new WeakMap(),
                         s.text = s.text.slice(r.offset);
                     }
                 }
-                Y.isEditor(e) && (e.selection = null);
+                X.isEditor(e) && (e.selection = null);
             }).children;
         },
         get(e, t) {
@@ -919,7 +919,7 @@ var X = new WeakMap(),
             }
             return !0;
         },
-        isNode: (e) => eF.isText(e) || V.isElement(e) || Y.isEditor(e),
+        isNode: (e) => eF.isText(e) || V.isElement(e) || X.isEditor(e),
         isNodeList(e) {
             if (!Array.isArray(e)) return !1;
             var t = ee.get(e);
@@ -1635,9 +1635,9 @@ function eO(e) {
     return e;
 }
 var ek = (e, t) =>
-        V.isElement(t) ? !!Y.isVoid(e, t) || (1 === t.children.length && ek(e, t.children[0])) : !Y.isEditor(t) && !0,
+        V.isElement(t) ? !!X.isVoid(e, t) || (1 === t.children.length && ek(e, t.children[0])) : !X.isEditor(t) && !0,
     eP = (e, t) => {
-        var [r] = Y.node(e, t);
+        var [r] = X.node(e, t);
         return (e) => e === r;
     };
 function eS(e, t) {
@@ -1799,11 +1799,11 @@ var eN = eR(
                                     case "remove_text":
                                         var { path: Q, offset: H, text: U } = r;
                                         if (0 === U.length) break;
-                                        var J = et.leaf(e, Q),
-                                            X = J.text.slice(0, H),
-                                            Y = J.text.slice(H + U.length);
-                                        if (((J.text = X + Y), t))
-                                            for (var [$, Z] of eD.points(t)) t[Z] = el.transform($, r);
+                                        var Y = et.leaf(e, Q),
+                                            $ = Y.text.slice(0, H),
+                                            X = Y.text.slice(H + U.length);
+                                        if (((Y.text = $ + X), t))
+                                            for (var [J, Z] of eD.points(t)) t[Z] = el.transform(J, r);
                                         break;
                                     case "set_node":
                                         var { path: G, properties: ee, newProperties: er } = r;
@@ -1880,22 +1880,22 @@ var eN = eR(
             {
                 insertNodes(e, t) {
                     var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { hanging: u = !1, voids: n = !1, mode: a = "lowest" } = r,
                             { at: o, match: i, select: s } = r;
                         if ((et.isNode(t) && (t = [t]), 0 !== t.length)) {
                             var [l] = t;
                             if (
                                 (o ||
-                                    ((o = e.selection ? e.selection : e.children.length > 0 ? Y.end(e, []) : [0]),
+                                    ((o = e.selection ? e.selection : e.children.length > 0 ? X.end(e, []) : [0]),
                                     (s = !0)),
                                 null == s && (s = !1),
                                 eD.isRange(o))
                             )
-                                if ((u || (o = Y.unhangRange(e, o, { voids: n })), eD.isCollapsed(o))) o = o.anchor;
+                                if ((u || (o = X.unhangRange(e, o, { voids: n })), eD.isCollapsed(o))) o = o.anchor;
                                 else {
                                     var [, c] = eD.edges(o),
-                                        f = Y.pointRef(e, c);
+                                        f = X.pointRef(e, c);
                                     (eN.delete(e, { at: o }), (o = f.unref()));
                                 }
                             if (el.isPoint(o)) {
@@ -1903,26 +1903,26 @@ var eN = eR(
                                     (i = eF.isText(l)
                                         ? (e) => eF.isText(e)
                                         : e.isInline(l)
-                                          ? (t) => eF.isText(t) || Y.isInline(e, t)
-                                          : (t) => V.isElement(t) && Y.isBlock(e, t));
-                                var [d] = Y.nodes(e, { at: o.path, match: i, mode: a, voids: n });
+                                          ? (t) => eF.isText(t) || X.isInline(e, t)
+                                          : (t) => V.isElement(t) && X.isBlock(e, t));
+                                var [d] = X.nodes(e, { at: o.path, match: i, mode: a, voids: n });
                                 if (!d) return;
                                 var [, D] = d,
-                                    h = Y.pathRef(e, D),
-                                    C = Y.isEnd(e, o, D);
+                                    h = X.pathRef(e, D),
+                                    C = X.isEnd(e, o, D);
                                 eN.splitNodes(e, { at: o, match: i, mode: a, voids: n });
                                 var v = h.unref();
                                 o = C ? ea.next(v) : v;
                             }
                             var p = ea.parent(o),
                                 g = o[o.length - 1];
-                            if (!(!n && Y.void(e, { at: p }))) {
+                            if (!(!n && X.void(e, { at: p }))) {
                                 for (var B of t) {
                                     var E = p.concat(g);
                                     (g++, e.apply({ type: "insert_node", path: E, node: B }), (o = ea.next(o)));
                                 }
                                 if (((o = ea.previous(o)), s)) {
-                                    var A = Y.end(e, o);
+                                    var A = X.end(e, o);
                                     A && eN.select(e, A);
                                 }
                             }
@@ -1931,13 +1931,13 @@ var eN = eR(
                 },
                 liftNodes(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { at: r = e.selection, mode: u = "lowest", voids: n = !1 } = t,
                             { match: a } = t;
-                        if ((null == a && (a = ea.isPath(r) ? eP(e, r) : (t) => V.isElement(t) && Y.isBlock(e, t)), r))
-                            for (var o of Array.from(Y.nodes(e, { at: r, match: a, mode: u, voids: n }), (t) => {
+                        if ((null == a && (a = ea.isPath(r) ? eP(e, r) : (t) => V.isElement(t) && X.isBlock(e, t)), r))
+                            for (var o of Array.from(X.nodes(e, { at: r, match: a, mode: u, voids: n }), (t) => {
                                 var [, r] = t;
-                                return Y.pathRef(e, r);
+                                return X.pathRef(e, r);
                             })) {
                                 var i = o.unref();
                                 if (i.length < 2)
@@ -1947,7 +1947,7 @@ var eN = eR(
                                             "] because it has a depth of less than `2`.",
                                         ),
                                     );
-                                var [s, l] = Y.node(e, ea.parent(i)),
+                                var [s, l] = X.node(e, ea.parent(i)),
                                     c = i[i.length - 1],
                                     { length: f } = s.children;
                                 if (1 === f) {
@@ -1969,7 +1969,7 @@ var eN = eR(
                 },
                 mergeNodes(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var r,
                             u,
                             { match: n, at: a = e.selection } = t,
@@ -1977,18 +1977,18 @@ var eN = eR(
                         if (a) {
                             if (null == n)
                                 if (ea.isPath(a)) {
-                                    var [l] = Y.parent(e, a);
+                                    var [l] = X.parent(e, a);
                                     n = (e) => l.children.includes(e);
-                                } else n = (t) => V.isElement(t) && Y.isBlock(e, t);
-                            if ((!o && eD.isRange(a) && (a = Y.unhangRange(e, a, { voids: i })), eD.isRange(a)))
+                                } else n = (t) => V.isElement(t) && X.isBlock(e, t);
+                            if ((!o && eD.isRange(a) && (a = X.unhangRange(e, a, { voids: i })), eD.isRange(a)))
                                 if (eD.isCollapsed(a)) a = a.anchor;
                                 else {
                                     var [, c] = eD.edges(a),
-                                        f = Y.pointRef(e, c);
+                                        f = X.pointRef(e, c);
                                     (eN.delete(e, { at: a }), (a = f.unref()), null == t.at && eN.select(e, a));
                                 }
-                            var [d] = Y.nodes(e, { at: a, match: n, voids: i, mode: s }),
-                                D = Y.previous(e, { at: a, match: n, voids: i, mode: s });
+                            var [d] = X.nodes(e, { at: a, match: n, voids: i, mode: s }),
+                                D = X.previous(e, { at: a, match: n, voids: i, mode: s });
                             if (d && D) {
                                 var [h, C] = d,
                                     [v, g] = D;
@@ -1996,18 +1996,18 @@ var eN = eR(
                                     var B = ea.next(g),
                                         E = ea.common(C, g),
                                         A = ea.isSibling(C, g),
-                                        F = Array.from(Y.levels(e, { at: C }), (e) => {
+                                        F = Array.from(X.levels(e, { at: C }), (e) => {
                                             var [t] = e;
                                             return t;
                                         })
                                             .slice(E.length)
                                             .slice(0, -1),
-                                        m = Y.above(e, {
+                                        m = X.above(e, {
                                             at: C,
                                             mode: "highest",
                                             match: (t) => F.includes(t) && ek(e, t),
                                         }),
-                                        b = m && Y.pathRef(e, m[1]);
+                                        b = m && X.pathRef(e, m[1]);
                                     if (eF.isText(h) && eF.isText(v)) {
                                         var w = p(h, ew);
                                         ((u = v.text.length), (r = w));
@@ -2026,7 +2026,7 @@ var eN = eR(
                                         );
                                     (A || eN.moveNodes(e, { at: C, to: B, voids: i }),
                                         b && eN.removeNodes(e, { at: b.current, voids: i }),
-                                        (V.isElement(v) && Y.isEmpty(e, v)) ||
+                                        (V.isElement(v) && X.isEmpty(e, v)) ||
                                         (eF.isText(v) && "" === v.text && 0 !== g[g.length - 1])
                                             ? eN.removeNodes(e, { at: g, voids: i })
                                             : e.apply({ type: "merge_node", path: B, position: u, properties: r }),
@@ -2037,15 +2037,15 @@ var eN = eR(
                     });
                 },
                 moveNodes(e, t) {
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { to: r, at: u = e.selection, mode: n = "lowest", voids: a = !1 } = t,
                             { match: o } = t;
                         if (u) {
-                            null == o && (o = ea.isPath(u) ? eP(e, u) : (t) => V.isElement(t) && Y.isBlock(e, t));
-                            var i = Y.pathRef(e, r);
-                            for (var s of Array.from(Y.nodes(e, { at: u, match: o, mode: n, voids: a }), (t) => {
+                            null == o && (o = ea.isPath(u) ? eP(e, u) : (t) => V.isElement(t) && X.isBlock(e, t));
+                            var i = X.pathRef(e, r);
+                            for (var s of Array.from(X.nodes(e, { at: u, match: o, mode: n, voids: a }), (t) => {
                                 var [, r] = t;
-                                return Y.pathRef(e, r);
+                                return X.pathRef(e, r);
                             })) {
                                 var l = s.unref(),
                                     c = i.current;
@@ -2061,20 +2061,20 @@ var eN = eR(
                 },
                 removeNodes(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { hanging: r = !1, voids: u = !1, mode: n = "lowest" } = t,
                             { at: a = e.selection, match: o } = t;
                         if (a)
                             for (var i of (null == o &&
-                                (o = ea.isPath(a) ? eP(e, a) : (t) => V.isElement(t) && Y.isBlock(e, t)),
-                            !r && eD.isRange(a) && (a = Y.unhangRange(e, a, { voids: u })),
-                            Array.from(Y.nodes(e, { at: a, match: o, mode: n, voids: u }), (t) => {
+                                (o = ea.isPath(a) ? eP(e, a) : (t) => V.isElement(t) && X.isBlock(e, t)),
+                            !r && eD.isRange(a) && (a = X.unhangRange(e, a, { voids: u })),
+                            Array.from(X.nodes(e, { at: a, match: o, mode: n, voids: u }), (t) => {
                                 var [, r] = t;
-                                return Y.pathRef(e, r);
+                                return X.pathRef(e, r);
                             }))) {
                                 var s = i.unref();
                                 if (s) {
-                                    var [l] = Y.node(e, s);
+                                    var [l] = X.node(e, s);
                                     e.apply({ type: "remove_node", path: s, node: l });
                                 }
                             }
@@ -2082,28 +2082,28 @@ var eN = eR(
                 },
                 setNodes(e, t) {
                     var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { match: u, at: n = e.selection, compare: a, merge: o } = r,
                             { hanging: i = !1, mode: s = "lowest", split: l = !1, voids: c = !1 } = r;
                         if (n) {
                             if (
-                                (null == u && (u = ea.isPath(n) ? eP(e, n) : (t) => V.isElement(t) && Y.isBlock(e, t)),
-                                !i && eD.isRange(n) && (n = Y.unhangRange(e, n, { voids: c })),
+                                (null == u && (u = ea.isPath(n) ? eP(e, n) : (t) => V.isElement(t) && X.isBlock(e, t)),
+                                !i && eD.isRange(n) && (n = X.unhangRange(e, n, { voids: c })),
                                 l && eD.isRange(n))
                             ) {
-                                if (eD.isCollapsed(n) && Y.leaf(e, n.anchor)[0].text.length > 0) return;
-                                var f = Y.rangeRef(e, n, { affinity: "inward" }),
+                                if (eD.isCollapsed(n) && X.leaf(e, n.anchor)[0].text.length > 0) return;
+                                var f = X.rangeRef(e, n, { affinity: "inward" }),
                                     [d, D] = eD.edges(n),
                                     h = "lowest" === s ? "lowest" : "highest",
-                                    C = Y.isEnd(e, D, D.path);
+                                    C = X.isEnd(e, D, D.path);
                                 eN.splitNodes(e, { at: D, match: u, mode: h, voids: c, always: !C });
-                                var v = Y.isStart(e, d, d.path);
+                                var v = X.isStart(e, d, d.path);
                                 (eN.splitNodes(e, { at: d, match: u, mode: h, voids: c, always: !v }),
                                     (n = f.unref()),
                                     null == r.at && eN.select(e, n));
                             }
                             for (var [p, g] of (a || (a = (e, t) => e !== t),
-                            Y.nodes(e, { at: n, match: u, mode: s, voids: c }))) {
+                            X.nodes(e, { at: n, match: u, mode: s, voids: c }))) {
                                 var B = {},
                                     E = {};
                                 if (0 !== g.length) {
@@ -2123,61 +2123,61 @@ var eN = eR(
                 },
                 splitNodes(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var r,
                             u,
                             { mode: n = "lowest", voids: a = !1 } = t,
                             { match: o, at: i = e.selection, height: s = 0, always: l = !1 } = t;
                         if (
-                            (null == o && (o = (t) => V.isElement(t) && Y.isBlock(e, t)),
+                            (null == o && (o = (t) => V.isElement(t) && X.isBlock(e, t)),
                             eD.isRange(i) &&
                                 (i = ((e, t) => {
                                     if (eD.isCollapsed(t)) return t.anchor;
                                     var [, r] = eD.edges(t),
-                                        u = Y.pointRef(e, r);
+                                        u = X.pointRef(e, r);
                                     return (eN.delete(e, { at: t }), u.unref());
                                 })(e, i)),
                             ea.isPath(i))
                         ) {
                             var c = i,
-                                f = Y.point(e, c),
-                                [d] = Y.parent(e, c);
+                                f = X.point(e, c),
+                                [d] = X.parent(e, c);
                             ((o = (e) => e === d), (s = f.path.length - c.length + 1), (i = f), (l = !0));
                         }
                         if (i) {
-                            var D = Y.pointRef(e, i, { affinity: "backward" });
+                            var D = X.pointRef(e, i, { affinity: "backward" });
                             try {
-                                var [h] = Y.nodes(e, { at: i, match: o, mode: n, voids: a });
+                                var [h] = X.nodes(e, { at: i, match: o, mode: n, voids: a });
                                 if (!h) return;
-                                var C = Y.void(e, { at: i, mode: "highest" });
+                                var C = X.void(e, { at: i, mode: "highest" });
                                 if (!a && C) {
                                     var [v, p] = C;
                                     if (V.isElement(v) && e.isInline(v)) {
-                                        var g = Y.after(e, p);
+                                        var g = X.after(e, p);
                                         if (!g) {
                                             var B = ea.next(p);
-                                            (eN.insertNodes(e, { text: "" }, { at: B, voids: a }), (g = Y.point(e, B)));
+                                            (eN.insertNodes(e, { text: "" }, { at: B, voids: a }), (g = X.point(e, B)));
                                         }
                                         ((i = g), (l = !0));
                                     }
                                     ((s = i.path.length - p.length + 1), (l = !0));
                                 }
-                                r = Y.pointRef(e, i);
+                                r = X.pointRef(e, i);
                                 var E = i.path.length - s,
                                     [, A] = h,
                                     F = i.path.slice(0, E),
                                     m = 0 === s ? i.offset : i.path[E] + 0;
-                                for (var [b, w] of Y.levels(e, { at: F, reverse: !0, voids: a })) {
+                                for (var [b, w] of X.levels(e, { at: F, reverse: !0, voids: a })) {
                                     var y = !1;
                                     if (
                                         w.length < A.length ||
                                         0 === w.length ||
-                                        (!a && V.isElement(b) && Y.isVoid(e, b))
+                                        (!a && V.isElement(b) && X.isVoid(e, b))
                                     )
                                         break;
                                     var x = D.current,
-                                        O = Y.isEnd(e, x, w);
-                                    if (l || !D || !Y.isEdge(e, x, w)) {
+                                        O = X.isEnd(e, x, w);
+                                    if (l || !D || !X.isEdge(e, x, w)) {
                                         y = !0;
                                         var k = et.extractProps(b);
                                         e.apply({ type: "split_node", path: w, position: m, properties: k });
@@ -2185,7 +2185,7 @@ var eN = eR(
                                     m = w[w.length - 1] + (y || O ? 1 : 0);
                                 }
                                 if (null == t.at) {
-                                    var P = r.current || Y.end(e, []);
+                                    var P = r.current || X.end(e, []);
                                     eN.select(e, P);
                                 }
                             } finally {
@@ -2203,21 +2203,21 @@ var eN = eR(
                 },
                 unwrapNodes(e) {
                     var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { mode: r = "lowest", split: u = !1, voids: n = !1 } = t,
                             { at: a = e.selection, match: o } = t;
                         if (a) {
-                            (null == o && (o = ea.isPath(a) ? eP(e, a) : (t) => V.isElement(t) && Y.isBlock(e, t)),
-                                ea.isPath(a) && (a = Y.range(e, a)));
-                            var i = eD.isRange(a) ? Y.rangeRef(e, a) : null;
-                            for (var s of Array.from(Y.nodes(e, { at: a, match: o, mode: r, voids: n }), (t) => {
+                            (null == o && (o = ea.isPath(a) ? eP(e, a) : (t) => V.isElement(t) && X.isBlock(e, t)),
+                                ea.isPath(a) && (a = X.range(e, a)));
+                            var i = eD.isRange(a) ? X.rangeRef(e, a) : null;
+                            for (var s of Array.from(X.nodes(e, { at: a, match: o, mode: r, voids: n }), (t) => {
                                 var [, r] = t;
-                                return Y.pathRef(e, r);
+                                return X.pathRef(e, r);
                             }).reverse())
                                 !(function (t) {
                                     var r = t.unref(),
-                                        [a] = Y.node(e, r),
-                                        o = Y.range(e, r);
+                                        [a] = X.node(e, r),
+                                        o = X.range(e, r);
                                     (u && i && (o = eD.intersection(i.current, o)),
                                         eN.liftNodes(e, {
                                             at: o,
@@ -2231,7 +2231,7 @@ var eN = eR(
                 },
                 wrapNodes(e, t) {
                     var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                    Y.withoutNormalizing(e, () => {
+                    X.withoutNormalizing(e, () => {
                         var { mode: u = "lowest", split: n = !1, voids: a = !1 } = r,
                             { match: o, at: i = e.selection } = r;
                         if (i) {
@@ -2240,30 +2240,30 @@ var eN = eR(
                                     (o = ea.isPath(i)
                                         ? eP(e, i)
                                         : e.isInline(t)
-                                          ? (t) => (V.isElement(t) && Y.isInline(e, t)) || eF.isText(t)
-                                          : (t) => V.isElement(t) && Y.isBlock(e, t)),
+                                          ? (t) => (V.isElement(t) && X.isInline(e, t)) || eF.isText(t)
+                                          : (t) => V.isElement(t) && X.isBlock(e, t)),
                                 n && eD.isRange(i))
                             ) {
                                 var [s, l] = eD.edges(i),
-                                    c = Y.rangeRef(e, i, { affinity: "inward" });
+                                    c = X.rangeRef(e, i, { affinity: "inward" });
                                 (eN.splitNodes(e, { at: l, match: o, voids: a }),
                                     eN.splitNodes(e, { at: s, match: o, voids: a }),
                                     (i = c.unref()),
                                     null == r.at && eN.select(e, i));
                             }
                             for (var [, f] of Array.from(
-                                Y.nodes(e, {
+                                X.nodes(e, {
                                     at: i,
                                     match: e.isInline(t)
-                                        ? (t) => V.isElement(t) && Y.isBlock(e, t)
-                                        : (e) => Y.isEditor(e),
+                                        ? (t) => V.isElement(t) && X.isBlock(e, t)
+                                        : (e) => X.isEditor(e),
                                     mode: "lowest",
                                     voids: a,
                                 }),
                             )) {
-                                var d = eD.isRange(i) ? eD.intersection(i, Y.range(e, f)) : i;
+                                var d = eD.isRange(i) ? eD.intersection(i, X.range(e, f)) : i;
                                 if (d) {
-                                    var D = Array.from(Y.nodes(e, { at: d, match: o, mode: u, voids: a }));
+                                    var D = Array.from(X.nodes(e, { at: d, match: o, mode: u, voids: a }));
                                     if (
                                         D.length > 0 &&
                                         "continue" ===
@@ -2274,8 +2274,8 @@ var eN = eR(
                                                     [, o] = u;
                                                 if (0 === n.length && 0 === o.length) return "continue";
                                                 var i = ea.equals(n, o) ? ea.parent(n) : ea.common(n, o),
-                                                    s = Y.range(e, n, o),
-                                                    [l] = Y.node(e, i),
+                                                    s = X.range(e, n, o),
+                                                    [l] = X.node(e, i),
                                                     c = i.length + 1,
                                                     f = ea.next(o.slice(0, c)),
                                                     d = eO(eO({}, t), {}, { children: [] });
@@ -2329,11 +2329,11 @@ var eN = eR(
                         l = { distance: u, unit: n },
                         c = {};
                     if (null == o || "anchor" === o) {
-                        var f = a ? Y.before(e, i, l) : Y.after(e, i, l);
+                        var f = a ? X.before(e, i, l) : X.after(e, i, l);
                         f && (c.anchor = f);
                     }
                     if (null == o || "focus" === o) {
-                        var d = a ? Y.before(e, s, l) : Y.after(e, s, l);
+                        var d = a ? X.before(e, s, l) : X.after(e, s, l);
                         d && (c.focus = d);
                     }
                     eN.setSelection(e, c);
@@ -2341,7 +2341,7 @@ var eN = eR(
             },
             select(e, t) {
                 var { selection: r } = e;
-                if (((t = Y.range(e, t)), r)) return void eN.setSelection(e, t);
+                if (((t = X.range(e, t)), r)) return void eN.setSelection(e, t);
                 if (!eD.isRange(t))
                     throw Error(
                         "When setting the selection and the current selection is `null` you must provide at least an `anchor` and `focus`, but you passed: ".concat(
@@ -2380,20 +2380,20 @@ var eN = eR(
     {
         delete(e) {
             var t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            Y.withoutNormalizing(e, () => {
+            X.withoutNormalizing(e, () => {
                 var r,
                     { reverse: u = !1, unit: n = "character", distance: a = 1, voids: o = !1 } = t,
                     { at: i = e.selection, hanging: s = !1 } = t;
                 if (i) {
                     var l = !1;
                     if ((eD.isRange(i) && eD.isCollapsed(i) && ((l = !0), (i = i.anchor)), el.isPoint(i))) {
-                        var c = Y.void(e, { at: i, mode: "highest" });
+                        var c = X.void(e, { at: i, mode: "highest" });
                         if (!o && c) {
                             var [, f] = c;
                             i = f;
                         } else {
                             var d = { unit: n, distance: a },
-                                D = u ? Y.before(e, i, d) || Y.start(e, []) : Y.after(e, i, d) || Y.end(e, []);
+                                D = u ? X.before(e, i, d) || X.start(e, []) : X.after(e, i, d) || X.end(e, []);
                             ((i = { anchor: i, focus: D }), (s = !0));
                         }
                     }
@@ -2401,42 +2401,42 @@ var eN = eR(
                     if (!eD.isCollapsed(i)) {
                         if (!s) {
                             var [, h] = eD.edges(i),
-                                C = Y.end(e, []);
-                            el.equals(h, C) || (i = Y.unhangRange(e, i, { voids: o }));
+                                C = X.end(e, []);
+                            el.equals(h, C) || (i = X.unhangRange(e, i, { voids: o }));
                         }
                         var [v, p] = eD.edges(i),
-                            g = Y.above(e, { match: (t) => V.isElement(t) && Y.isBlock(e, t), at: v, voids: o }),
-                            B = Y.above(e, { match: (t) => V.isElement(t) && Y.isBlock(e, t), at: p, voids: o }),
+                            g = X.above(e, { match: (t) => V.isElement(t) && X.isBlock(e, t), at: v, voids: o }),
+                            B = X.above(e, { match: (t) => V.isElement(t) && X.isBlock(e, t), at: p, voids: o }),
                             E = g && B && !ea.equals(g[1], B[1]),
                             A = ea.equals(v.path, p.path),
-                            F = o ? null : Y.void(e, { at: v, mode: "highest" }),
-                            m = o ? null : Y.void(e, { at: p, mode: "highest" });
+                            F = o ? null : X.void(e, { at: v, mode: "highest" }),
+                            m = o ? null : X.void(e, { at: p, mode: "highest" });
                         if (F) {
-                            var b = Y.before(e, v);
+                            var b = X.before(e, v);
                             b && g && ea.isAncestor(g[1], b.path) && (v = b);
                         }
                         if (m) {
-                            var w = Y.after(e, p);
+                            var w = X.after(e, p);
                             w && B && ea.isAncestor(B[1], w.path) && (p = w);
                         }
                         var y = [];
-                        for (var x of Y.nodes(e, { at: i, voids: o })) {
+                        for (var x of X.nodes(e, { at: i, voids: o })) {
                             var [O, k] = x;
                             (!r || 0 !== ea.compare(k, r)) &&
-                                ((!o && V.isElement(O) && Y.isVoid(e, O)) ||
+                                ((!o && V.isElement(O) && X.isVoid(e, O)) ||
                                     (!ea.isCommon(k, v.path) && !ea.isCommon(k, p.path))) &&
                                 (y.push(x), (r = k));
                         }
                         var P = Array.from(y, (t) => {
                                 var [, r] = t;
-                                return Y.pathRef(e, r);
+                                return X.pathRef(e, r);
                             }),
-                            S = Y.pointRef(e, v),
-                            T = Y.pointRef(e, p),
+                            S = X.pointRef(e, v),
+                            T = X.pointRef(e, p),
                             j = "";
                         if (!A && !F) {
                             var R = S.current,
-                                [N] = Y.leaf(e, R),
+                                [N] = X.leaf(e, R),
                                 { path: M } = R,
                                 { offset: K } = v,
                                 W = N.text.slice(K);
@@ -2450,7 +2450,7 @@ var eN = eR(
                             !m)
                         ) {
                             var _ = T.current,
-                                [L] = Y.leaf(e, _),
+                                [L] = X.leaf(e, _),
                                 { path: z } = _,
                                 I = A ? v.offset : 0,
                                 q = L.text.slice(I, p.offset);
@@ -2477,39 +2477,39 @@ var eN = eR(
         },
         insertFragment(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            Y.withoutNormalizing(e, () => {
+            X.withoutNormalizing(e, () => {
                 var u,
                     { hanging: n = !1, voids: a = !1 } = r,
                     { at: o = e.selection } = r;
                 if (t.length) {
                     if (o) {
                         if (eD.isRange(o))
-                            if ((n || (o = Y.unhangRange(e, o, { voids: a })), eD.isCollapsed(o))) o = o.anchor;
+                            if ((n || (o = X.unhangRange(e, o, { voids: a })), eD.isCollapsed(o))) o = o.anchor;
                             else {
                                 var [, i] = eD.edges(o);
-                                if (!a && Y.void(e, { at: i })) return;
-                                var s = Y.pointRef(e, i);
+                                if (!a && X.void(e, { at: i })) return;
+                                var s = X.pointRef(e, i);
                                 (eN.delete(e, { at: o }), (o = s.unref()));
                             }
-                        else ea.isPath(o) && (o = Y.start(e, o));
-                        if (!(!a && Y.void(e, { at: o }))) {
-                            var l = Y.above(e, {
+                        else ea.isPath(o) && (o = X.start(e, o));
+                        if (!(!a && X.void(e, { at: o }))) {
+                            var l = X.above(e, {
                                 at: o,
-                                match: (t) => V.isElement(t) && Y.isInline(e, t),
+                                match: (t) => V.isElement(t) && X.isInline(e, t),
                                 mode: "highest",
                                 voids: a,
                             });
                             if (l) {
                                 var [, c] = l;
-                                Y.isEnd(e, o, c) ? (o = Y.after(e, c)) : Y.isStart(e, o, c) && (o = Y.before(e, c));
+                                X.isEnd(e, o, c) ? (o = X.after(e, c)) : X.isStart(e, o, c) && (o = X.before(e, c));
                             }
-                            var [, f] = Y.above(e, {
-                                    match: (t) => V.isElement(t) && Y.isBlock(e, t),
+                            var [, f] = X.above(e, {
+                                    match: (t) => V.isElement(t) && X.isBlock(e, t),
                                     at: o,
                                     voids: a,
                                 }),
-                                d = Y.isStart(e, o, f),
-                                D = Y.isEnd(e, o, f),
+                                d = X.isStart(e, o, f),
+                                D = X.isEnd(e, o, f),
                                 h = d && D,
                                 C = !d || (d && D),
                                 v = !D,
@@ -2547,43 +2547,43 @@ var eN = eR(
                                     : w
                                       ? F.push(x)
                                       : b.push(x);
-                            var [O] = Y.nodes(e, {
+                            var [O] = X.nodes(e, {
                                     at: o,
-                                    match: (t) => eF.isText(t) || Y.isInline(e, t),
+                                    match: (t) => eF.isText(t) || X.isInline(e, t),
                                     mode: "highest",
                                     voids: a,
                                 }),
                                 [, k] = O,
-                                P = Y.isStart(e, o, k),
-                                S = Y.isEnd(e, o, k),
-                                T = Y.pathRef(e, D && !b.length ? ea.next(f) : f),
-                                j = Y.pathRef(e, S ? ea.next(k) : k);
+                                P = X.isStart(e, o, k),
+                                S = X.isEnd(e, o, k),
+                                T = X.pathRef(e, D && !b.length ? ea.next(f) : f),
+                                j = X.pathRef(e, S ? ea.next(k) : k);
                             eN.splitNodes(e, {
                                 at: o,
                                 match: (t) =>
-                                    y ? V.isElement(t) && Y.isBlock(e, t) : eF.isText(t) || Y.isInline(e, t),
+                                    y ? V.isElement(t) && X.isBlock(e, t) : eF.isText(t) || X.isInline(e, t),
                                 mode: y ? "lowest" : "highest",
                                 always: y && (!d || F.length > 0) && (!D || b.length > 0),
                                 voids: a,
                             });
-                            var R = Y.pathRef(e, !P || (P && S) ? ea.next(k) : k);
+                            var R = X.pathRef(e, !P || (P && S) ? ea.next(k) : k);
                             if (
                                 (eN.insertNodes(e, F, {
                                     at: R.current,
-                                    match: (t) => eF.isText(t) || Y.isInline(e, t),
+                                    match: (t) => eF.isText(t) || X.isInline(e, t),
                                     mode: "highest",
                                     voids: a,
                                 }),
                                 h && !F.length && m.length && !b.length && eN.delete(e, { at: f, voids: a }),
                                 eN.insertNodes(e, m, {
                                     at: T.current,
-                                    match: (t) => V.isElement(t) && Y.isBlock(e, t),
+                                    match: (t) => V.isElement(t) && X.isBlock(e, t),
                                     mode: "lowest",
                                     voids: a,
                                 }),
                                 eN.insertNodes(e, b, {
                                     at: j.current,
-                                    match: (t) => eF.isText(t) || Y.isInline(e, t),
+                                    match: (t) => eF.isText(t) || X.isInline(e, t),
                                     mode: "highest",
                                     voids: a,
                                 }),
@@ -2595,7 +2595,7 @@ var eN = eR(
                                           : R.current && (u = ea.previous(R.current)),
                                     u))
                             ) {
-                                var N = Y.end(e, u);
+                                var N = X.end(e, u);
                                 eN.select(e, N);
                             }
                             (R.unref(), T.unref(), j.unref());
@@ -2606,24 +2606,24 @@ var eN = eR(
         },
         insertText(e, t) {
             var r = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-            Y.withoutNormalizing(e, () => {
+            X.withoutNormalizing(e, () => {
                 var { voids: u = !1 } = r,
                     { at: n = e.selection } = r;
                 if (n) {
-                    if ((ea.isPath(n) && (n = Y.range(e, n)), eD.isRange(n)))
+                    if ((ea.isPath(n) && (n = X.range(e, n)), eD.isRange(n)))
                         if (eD.isCollapsed(n)) n = n.anchor;
                         else {
                             var a = eD.end(n);
-                            if (!u && Y.void(e, { at: a })) return;
+                            if (!u && X.void(e, { at: a })) return;
                             var o = eD.start(n),
-                                i = Y.pointRef(e, o),
-                                s = Y.pointRef(e, a);
+                                i = X.pointRef(e, o),
+                                s = X.pointRef(e, a);
                             eN.delete(e, { at: n, voids: u });
                             var l = i.unref(),
                                 c = s.unref();
                             ((n = l || c), eN.setSelection(e, { anchor: n, focus: n }));
                         }
-                    if (!(!u && Y.void(e, { at: n }))) {
+                    if (!(!u && X.void(e, { at: n }))) {
                         var { path: f, offset: d } = n;
                         t.length > 0 && e.apply({ type: "insert_text", path: f, offset: d, text: t });
                     }
@@ -2638,7 +2638,7 @@ r.d(
     {
         EY: eF,
         Hg: V,
-        KE: Y,
+        KE: X,
         Q6: eD,
         bP: et,
         bR: el,
@@ -2655,9 +2655,9 @@ r.d(
                 markableVoid: () => !1,
                 onChange: () => {},
                 apply: (t) => {
-                    for (var r of Y.pathRefs(e)) eo.transform(r, t);
-                    for (var u of Y.pointRefs(e)) ec.transform(u, t);
-                    for (var n of Y.rangeRefs(e)) eh.transform(n, t);
+                    for (var r of X.pathRefs(e)) eo.transform(r, t);
+                    for (var u of X.pointRefs(e)) ec.transform(u, t);
+                    for (var n of X.rangeRefs(e)) eh.transform(n, t);
                     var a,
                         o,
                         i = s.get(e) || [],
@@ -2676,7 +2676,7 @@ r.d(
                         l.set(e, o),
                         eN.transform(e, t),
                         e.operations.push(t),
-                        Y.normalize(e, { operation: t }),
+                        X.normalize(e, { operation: t }),
                         "set_selection" === t.type && (e.marks = null),
                         c.get(e) ||
                             (c.set(e, !0),
@@ -2689,21 +2689,21 @@ r.d(
                     if (u) {
                         var a = (t, r) => {
                                 if (!eF.isText(t)) return !1;
-                                var [u, n] = Y.parent(e, r);
+                                var [u, n] = X.parent(e, r);
                                 return !e.isVoid(u) || e.markableVoid(u);
                             },
                             o = eD.isExpanded(u),
                             i = !1;
                         if (!o) {
-                            var [s, l] = Y.node(e, u);
+                            var [s, l] = X.node(e, u);
                             if (s && a(s, l)) {
-                                var [f] = Y.parent(e, l);
+                                var [f] = X.parent(e, l);
                                 i = f && e.markableVoid(f);
                             }
                         }
                         if (o || i) eN.setNodes(e, { [t]: r }, { match: a, split: !0, voids: !0 });
                         else {
-                            var d = v(v({}, Y.marks(e) || {}), {}, { [t]: r });
+                            var d = v(v({}, X.marks(e) || {}), {}, { [t]: r });
                             ((e.marks = d), c.get(e) || e.onChange());
                         }
                     }
@@ -2753,7 +2753,7 @@ r.d(
                             return void eN.insertNodes(e, { text: "" }, { at: u.concat(0), voids: !0 });
                         for (
                             var n =
-                                    !Y.isEditor(r) &&
+                                    !X.isEditor(r) &&
                                     V.isElement(r) &&
                                     (e.isInline(r) ||
                                         0 === r.children.length ||
@@ -2800,21 +2800,21 @@ r.d(
                     if (r) {
                         var u = (t, r) => {
                                 if (!eF.isText(t)) return !1;
-                                var [u, n] = Y.parent(e, r);
+                                var [u, n] = X.parent(e, r);
                                 return !e.isVoid(u) || e.markableVoid(u);
                             },
                             n = eD.isExpanded(r),
                             a = !1;
                         if (!n) {
-                            var [o, i] = Y.node(e, r);
+                            var [o, i] = X.node(e, r);
                             if (o && u(o, i)) {
-                                var [s] = Y.parent(e, i);
+                                var [s] = X.parent(e, i);
                                 a = s && e.markableVoid(s);
                             }
                         }
                         if (n || a) eN.unsetNodes(e, t, { match: u, split: !0, voids: !0 });
                         else {
-                            var l = v({}, Y.marks(e) || {});
+                            var l = v({}, X.marks(e) || {});
                             (delete l[t], (e.marks = l), c.get(e) || e.onChange());
                         }
                     }

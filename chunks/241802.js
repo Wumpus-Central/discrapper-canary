@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Nr: "card_bcgTHb",
     Q9: "characterAndStats_bcgTHb",
     Ss: "wordmark_bcgTHb",

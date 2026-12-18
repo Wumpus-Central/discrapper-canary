@@ -1,16 +1,16 @@
 var i = n(621380);
-let r = [i.m.VOICE_ISOLATION, i.m.STUDIO, i.m.CUSTOM];
+let l = [i.m.VOICE_ISOLATION, i.m.STUDIO, i.m.CUSTOM];
 n.d(
     t,
     {},
     {
         _: function (e) {
             let { location: t } = e;
-            return { enabledInputProfiles: r };
+            return { enabledInputProfiles: l };
         },
         d: function (e) {
             let { location: t } = e;
-            return { enabledInputProfiles: r };
+            return { enabledInputProfiles: l };
         },
     },
 );

@@ -1,36 +1,36 @@
-var l = t(477900),
-    u = t(582128),
-    s = t(503698),
-    a = t.n(s),
-    i = t(535185),
-    r = t(834730),
-    d = t(832706);
-let c = d.nM;
-t.d(
+var t = s(477900),
+    l = s(582128),
+    u = s(503698),
+    a = s.n(u),
+    i = s(535185),
+    r = s(834730),
+    c = s(832706);
+let d = c.nM;
+s.d(
     n,
     {},
     {
         b: function (e) {
-            let { children: n, variant: t, className: s } = e,
-                c = u.useRef(null),
-                g = u.useRef(null),
-                [o, h] = u.useState(null),
-                p = u.useCallback(() => {
-                    let e = c.current,
+            let { children: n, variant: s, className: u } = e,
+                d = l.useRef(null),
+                g = l.useRef(null),
+                [o, h] = l.useState(null),
+                p = l.useCallback(() => {
+                    let e = d.current,
                         n = g.current;
                     if (null == e || null == n) return;
-                    let t = n.getBoundingClientRect().width;
-                    h(t > e.clientWidth ? t + 32 : null);
+                    let s = n.getBoundingClientRect().width;
+                    h(s > e.clientWidth ? s + 32 : null);
                 }, []);
-            (0, i.g)(c, p, [n]);
-            let v = null != o;
-            return (0, l.jsx)("div", {
-                ref: c,
-                className: a()(d.kL, s),
-                "data-overflowing": v,
-                children: (0, l.jsxs)("div", {
-                    className: d.u4,
-                    style: v
+            (0, i.g)(d, p, [n]);
+            let f = null != o;
+            return (0, t.jsx)("div", {
+                ref: d,
+                className: a()(c.kL, u),
+                "data-overflowing": f,
+                children: (0, t.jsxs)("div", {
+                    className: c.u4,
+                    style: f
                         ? {
                               gap: 32,
                               "--custom-suggestion-marquee-distance": `${o}px`,
@@ -38,20 +38,20 @@ t.d(
                           }
                         : void 0,
                     children: [
-                        (0, l.jsx)(r.E, {
+                        (0, t.jsx)(r.E, {
                             ref: g,
                             tag: "span",
-                            variant: t,
+                            variant: s,
                             color: "none",
-                            className: d.Qq,
+                            className: c.Qq,
                             children: n,
                         }),
-                        v &&
-                            (0, l.jsx)(r.E, {
+                        f &&
+                            (0, t.jsx)(r.E, {
                                 tag: "span",
-                                variant: t,
+                                variant: s,
                                 color: "none",
-                                className: d.Qq,
+                                className: c.Qq,
                                 "aria-hidden": !0,
                                 children: n,
                             }),
@@ -59,6 +59,6 @@ t.d(
                 }),
             });
         },
-        u: c,
+        u: d,
     },
 );

@@ -1895,7 +1895,7 @@ var ez = n(33282),
     e2 = n(144367),
     e3 = n(428420),
     e6 = n(505816);
-class e5 extends e6.G {
+class e8 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.QosToken", [
             { no: 1, name: "client_provided", kind: "message", T: () => e7 },
@@ -1939,7 +1939,7 @@ class e5 extends e6.G {
         return (!1 !== i && (!0 == i ? e1.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e5();
+let e5 = new e8();
 class e4 extends e6.G {
     constructor() {
         super("discord_protos.qos_token.v1.ClientProvidedQosData", [
@@ -2612,7 +2612,7 @@ class tA extends e$ {
                     } catch (e) {
                         tr.warn(`Failed to decode derived QOS data: ${e}`);
                     }
-                return (0, tn.ob)(e8, { clientProvided: r, derived: n });
+                return (0, tn.ob)(e5, { clientProvided: r, derived: n });
             })(e.userId, this.getIsUserActive());
         if (this.connectionState !== R.A.IDENTIFYING || this.identifyStartTime !== t)
             return void ta.warn("Skipping identify because connectionState or identifyStartTime has changed");

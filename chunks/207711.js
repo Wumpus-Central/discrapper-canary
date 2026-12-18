@@ -1,1 +1,1 @@
-i.exports = { U: "upsell_jPuskz", t: "upsellText_jPuskz" };
+e.exports = { U: "upsell_jPuskz", t: "upsellText_jPuskz" };

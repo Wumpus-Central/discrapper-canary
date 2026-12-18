@@ -13,8 +13,8 @@ var i = t(477900),
     g = t(233993),
     C = t(533233),
     x = t(652215),
-    f = t(682901),
-    p = t(146587),
+    p = t(682901),
+    f = t(146587),
     E = t(391203);
 function I() {
     return (0, i.jsxs)("svg", {
@@ -71,34 +71,34 @@ t.d(
             let { channel: n } = e,
                 t = (0, h.uy)(n.id),
                 N = (0, h.zy)(n.id, m.ip.AUDIENCE),
-                v = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
-                j = v?.maxStageVideoChannelUsers ?? 0,
+                j = (0, s.bG)([u.A], () => u.A.getGuild(n.guild_id), [n.guild_id]),
+                v = j?.maxStageVideoChannelUsers ?? 0,
                 _ =
-                    null != v && v.features.has(x.GuildFeatures.COMMUNITY)
-                        ? j < 1e4
-                        : v?.premiumTier !== x.TVA.TIER_3 && j <= 150,
+                    null != j && j.features.has(x.GuildFeatures.COMMUNITY)
+                        ? v < 1e4
+                        : j?.premiumTier !== x.TVA.TIER_3 && v <= 150,
                 S = (0, C.A)(n),
                 T = (0, s.bG)([d.A], () => d.A.can(g.QY, n));
-            function b() {
+            function O() {
                 (o.A.updateStageVideoLimitBoostUpsellDismissed(n.id, !0),
                     A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                         guild_id: n.guild_id,
-                        type: f.e.VIDEO_STAGE_LIMIT,
+                        type: p.e.VIDEO_STAGE_LIMIT,
                         is_moderator: T,
-                        action: f.pd.DISMISS,
+                        action: p.pd.DISMISS,
                     }));
             }
-            let O = { canModerate: T, audienceCount: N, channel: n, speakerCount: t },
-                y = l.useRef(O);
+            let b = { canModerate: T, audienceCount: N, channel: n, speakerCount: t },
+                y = l.useRef(b);
             return (l.useEffect(() => {
-                y.current = O;
+                y.current = b;
             }),
             l.useEffect(() => {
                 let { canModerate: e, audienceCount: n, channel: t, speakerCount: i } = y.current;
                 S &&
                     A.default.track(x.HAw.BOOSTING_UPSELL_VIEWED, {
                         guild_id: t.guild_id,
-                        type: f.e.VIDEO_STAGE_LIMIT,
+                        type: p.e.VIDEO_STAGE_LIMIT,
                         is_moderator: e,
                         listener_count: i + n,
                     });
@@ -114,12 +114,12 @@ t.d(
                                   (0, i.jsx)(a.E, {
                                       variant: "body-md/medium",
                                       color: "text-strong",
-                                      children: _ ? p.intl.string(p.t["T+zF9M"]) : p.intl.string(p.t["IZ+SVv"]),
+                                      children: _ ? f.intl.string(f.t["T+zF9M"]) : f.intl.string(f.t["IZ+SVv"]),
                                   }),
                                   (0, i.jsx)(a.E, {
                                       variant: "body-xs/medium",
                                       color: "text-default",
-                                      children: _ ? p.intl.string(p.t.Izgpmv) : p.intl.string(p.t["7FHbPG"]),
+                                      children: _ ? f.intl.string(f.t.Izgpmv) : f.intl.string(f.t["7FHbPG"]),
                                   }),
                               ],
                           }),
@@ -129,10 +129,10 @@ t.d(
                                   ? (0, i.jsxs)(i.Fragment, {
                                         children: [
                                             (0, i.jsx)(r.$, {
-                                                onClick: b,
+                                                onClick: O,
                                                 size: "sm",
                                                 variant: "secondary",
-                                                text: p.intl.string(p.t.L5eIZ2),
+                                                text: f.intl.string(f.t.L5eIZ2),
                                             }),
                                             (0, i.jsx)(r.$, {
                                                 variant: "expressive",
@@ -143,21 +143,21 @@ t.d(
                                                     }),
                                                         A.default.track(x.HAw.BOOSTING_UPSELL_CLICKED, {
                                                             guild_id: n.guild_id,
-                                                            type: f.e.VIDEO_STAGE_LIMIT,
+                                                            type: p.e.VIDEO_STAGE_LIMIT,
                                                             is_moderator: T,
-                                                            action: f.pd.BOOST,
+                                                            action: p.pd.BOOST,
                                                         }));
                                                 },
                                                 size: "sm",
-                                                text: p.intl.string(p.t.Uj0md3),
+                                                text: f.intl.string(f.t.Uj0md3),
                                             }),
                                         ],
                                     })
                                   : (0, i.jsx)(r.$, {
                                         variant: "primary",
-                                        onClick: b,
+                                        onClick: O,
                                         size: "sm",
-                                        text: p.intl.string(p.t.WAI6xu),
+                                        text: f.intl.string(f.t.WAI6xu),
                                     }),
                           }),
                       ],

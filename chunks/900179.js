@@ -37,19 +37,19 @@ t.d(
                     className: N,
                     scrollTargetId: I,
                 } = e,
-                _ = (0, x.GV)(),
-                C = a.useRef(null),
+                C = (0, x.GV)(),
+                _ = a.useRef(null),
                 E = (0, p.g)(),
                 S = null != I && E === I;
-            (0, h.A)(C, S);
+            (0, h.A)(_, S);
             let R = "function" == typeof u ? { icon: u } : u;
             return (0, l.jsxs)("section", {
-                ref: S ? C : void 0,
+                ref: S ? _ : void 0,
                 className: i()(b.uW, N),
-                "aria-labelledby": _,
+                "aria-labelledby": C,
                 children: [
                     y
-                        ? (0, l.jsx)(c.A, { children: (0, l.jsx)(m.H, { id: _, children: t }) })
+                        ? (0, l.jsx)(c.A, { children: (0, l.jsx)(m.H, { id: C, children: t }) })
                         : (0, l.jsxs)("div", {
                               className: b.so,
                               children: [
@@ -61,7 +61,7 @@ t.d(
                                               variant: s,
                                               color: "currentColor",
                                               className: r,
-                                              id: _,
+                                              id: C,
                                               children: t,
                                           }),
                                           null != R && (0, l.jsx)(v, { ...R }),

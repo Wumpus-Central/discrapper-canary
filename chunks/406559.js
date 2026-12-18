@@ -15,18 +15,18 @@ t.d(
         A: function (e) {
             let { markAsDismissed: n, targetElementRef: t, premiumSoundCount: h, isSuppressed: m, onTryItOut: g } = e,
                 { preventIdle: C, allowIdle: x } = (0, a.o)("popup"),
-                f = !m;
+                p = !m;
             l.useEffect(() => {
-                if (f) return (C(), () => x());
-            }, [f, C, x]);
-            let p = (0, r.TM)() ? d.A : A.A;
+                if (p) return (C(), () => x());
+            }, [p, C, x]);
+            let f = (0, r.TM)() ? d.A : A.A;
             return (0, i.jsx)(s.A, {
                 targetElementRef: t,
                 shouldShow: !m,
                 title: c.intl.formatToPlainString(u.default.DNhduu, { count: h }),
                 body: c.intl.string(u.default.LC5GUk),
                 badge: { text: c.intl.string(c.t.oW0eUd) },
-                graphic: { type: "video", src: p, loop: !0, loopAt: 5 },
+                graphic: { type: "video", src: f, loop: !0, loopAt: 5 },
                 actions: [
                     {
                         text: c.intl.string(u.default.sMaBDv),

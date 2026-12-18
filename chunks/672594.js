@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(462180),
     r = n(602034),
     o = n(683438),
@@ -8,7 +8,7 @@ var l = n(477900),
 n(732139);
 var u = n(650583),
     d = n(146587);
-let m = i.memo(function (e) {
+let m = l.memo(function (e) {
     let {
             emojiListRef: t,
             gridNavigatorId: n,
@@ -19,10 +19,10 @@ let m = i.memo(function (e) {
             activeDescendant: E,
             ref: p,
         } = e,
-        I = i.useRef(null),
+        I = l.useRef(null),
         A = (0, c.RQ)((e) => e.searchQuery),
         [y, x, S] = a.Om.useStore((e) => [e.inspectedExpressionPosition, e.searchPlaceholder, e.hasInteracted], s.x),
-        C = i.useCallback(
+        j = l.useCallback(
             (e) => {
                 (a.Om.setActiveCategoryIndex("" === e ? 0 : -1),
                     a.Om.setInspectedExpressionPosition(0, 0),
@@ -32,17 +32,17 @@ let m = i.memo(function (e) {
             },
             [t],
         ),
-        _ = i.useCallback(() => {
-            C("");
-        }, [C]);
+        C = l.useCallback(() => {
+            j("");
+        }, [j]);
     return (
-        i.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
-        (0, l.jsx)(o.I, {
+        l.useImperativeHandle(p, () => ({ focus: () => I.current?.focus() })),
+        (0, i.jsx)(o.I, {
             autoFocus: g,
             query: A,
             ref: I,
             placeholder: x ?? h,
-            onClear: _,
+            onClear: C,
             onKeyDown: function (e) {
                 switch (e.key) {
                     case u.dh.ARROW_LEFT:
@@ -54,7 +54,7 @@ let m = i.memo(function (e) {
                 m(e);
             },
             onFocus: f,
-            onChange: C,
+            onChange: j,
             inputProps: {
                 role: "combobox",
                 "aria-label": d.intl.string(d.t.tCauZX),

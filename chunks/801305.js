@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     lW: "rive_Gv2-5Z",
     Qs: "content_Gv2-5Z",
     kY: "transition_Gv2-5Z",

@@ -3,8 +3,8 @@ var n = l(582128),
     u = l(512750),
     r = l(855986),
     i = l(71393),
-    A = l(645619),
-    o = l(864310),
+    o = l(645619),
+    A = l(864310),
     s = l(568065),
     E = l(652215);
 let _ = [
@@ -21,8 +21,8 @@ l.d(
     {},
     {
         A: function (e) {
-            let t = (0, r.bG)([A.A], () => A.A.getStateForGuild(e)),
-                { available: l } = (0, o.A)(e),
+            let t = (0, r.bG)([o.A], () => o.A.getStateForGuild(e)),
+                { available: l } = (0, A.A)(e),
                 u = (0, r.bG)(
                     [i.A],
                     () => i.A.getGuild(e)?.features.has(E.GuildFeatures.PREMIUM_TIER_3_OVERRIDE) === !0,
@@ -33,12 +33,12 @@ l.d(
                 let { allPowerups: e, unlockedPowerups: n } = t,
                     r = [];
                 for (let t of _) {
-                    let { skuId: i, threshold: A } = t,
-                        o = e[i];
-                    if (null == o || (u && s.o2.has(i)) || null != n[i] || !o.dependencies.every((e) => null != n[e]))
+                    let { skuId: i, threshold: o } = t,
+                        A = e[i];
+                    if (null == A || (u && s.o2.has(i)) || null != n[i] || !A.dependencies.every((e) => null != n[e]))
                         continue;
-                    let E = o.cost - l;
-                    E > 0 && E <= A && r.push(o);
+                    let E = A.cost - l;
+                    E > 0 && E <= o && r.push(A);
                 }
                 if (r.length > 0) {
                     let e = Math.floor(a * r.length);

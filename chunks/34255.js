@@ -7,16 +7,16 @@ var e = s(477900),
     d = s(315629),
     o = s(20742),
     x = s(534514),
-    m = s(834730),
-    h = s(43990),
+    h = s(834730),
+    m = s(43990),
     p = s(403581),
     u = s(543862),
     g = s(927578),
     f = s(580630),
     j = s(87719),
-    v = s(783420),
-    b = s(682901),
-    k = s(49999),
+    k = s(783420),
+    v = s(682901),
+    b = s(49999),
     N = s(146587),
     S = s(431901);
 s.d(
@@ -25,7 +25,7 @@ s.d(
     {
         default: function (i) {
             let { renderModalProps: t, dismissibleContent: s, markAsDismissed: y } = i,
-                { onClose: C, transitionState: w } = t,
+                { onClose: w, transitionState: C } = t,
                 { headingId: D } = (0, r.k)(),
                 M = (0, f.$g)(0, (0, g.Rr)(), { minimumFractionDigits: 0, maximumFractionDigits: 0 });
             return (
@@ -34,17 +34,17 @@ s.d(
                 }),
                 a.useEffect(
                     () => () => {
-                        y(k.i.AUTO_DISMISS);
+                        y(b.i.AUTO_DISMISS);
                     },
                     [y],
                 ),
-                (0, e.jsx)(v.A, {
-                    subscriptionTier: b.pe.TIER_2,
+                (0, e.jsx)(k.A, {
+                    subscriptionTier: v.pe.TIER_2,
                     children: (i) => {
                         let { onClick: t } = i;
                         return (0, e.jsx)(l.d, {
-                            transitionState: w,
-                            onClose: C,
+                            transitionState: C,
+                            onClose: w,
                             size: "md",
                             paddingSize: "lg",
                             children: (0, e.jsxs)(d.h, {
@@ -69,7 +69,7 @@ s.d(
                                                 className: S.wx,
                                                 children: N.intl.string(N.t["M/ytwa"]),
                                             }),
-                                            (0, e.jsx)(m.E, {
+                                            (0, e.jsx)(h.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-subtle",
                                                 className: S.rf,
@@ -78,19 +78,19 @@ s.d(
                                             (0, e.jsxs)("div", {
                                                 className: S.v0,
                                                 children: [
-                                                    (0, e.jsx)(h.$, {
+                                                    (0, e.jsx)(m.$, {
                                                         variant: "secondary",
                                                         size: "md",
-                                                        onClick: () => (0, j.x)(C),
+                                                        onClick: () => (0, j.x)(w),
                                                         text: N.intl.string(N.t.j7LkaR),
                                                     }),
-                                                    (0, e.jsx)(h.$, {
+                                                    (0, e.jsx)(m.$, {
                                                         variant: "expressive",
                                                         size: "md",
                                                         icon: p.NitroWheelIcon,
                                                         text: N.intl.formatToPlainString(N.t.mPWeSh, { price: M }),
                                                         onClick: async (i) => {
-                                                            (await C(), t(i));
+                                                            (await w(), t(i));
                                                         },
                                                     }),
                                                 ],

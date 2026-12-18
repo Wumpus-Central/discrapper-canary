@@ -1,6 +1,6 @@
 n.d(t, { A: () => k });
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(935462),
@@ -19,9 +19,9 @@ var l = n(477900),
     y = n(676279),
     x = n(927578),
     S = n(694080),
-    C = n(82498),
-    _ = n(77528),
-    j = n(369805),
+    j = n(82498),
+    C = n(77528),
+    _ = n(369805),
     N = n(792656),
     v = n(682901),
     b = n(652215),
@@ -43,16 +43,16 @@ function k(e) {
             useNitroGradient: G = !1,
             fillsPanel: F = !1,
         } = e;
-    i.useEffect(() => {
+    l.useEffect(() => {
         (A.default.track(b.HAw.PREMIUM_UPSELL_VIEWED, L),
             (0, S.sq)(b.U7l.PREMIUM_UPSELL_VIEWED, L.location_stack, () =>
-                (0, C.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
+                (0, j.uq)(L.type, L.has_premium_stream_fps, L.has_premium_stream_resolution),
             ),
             w?.());
     }, [w, L]);
-    let K = (0, _.V)(),
-        J = i.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
-        H = (0, j.A)(v.pe.TIER_2);
+    let K = (0, C.V)(),
+        J = l.useCallback(() => (0, x.LE)(K, v.pe.TIER_2) ?? R.intl.string(R.t.pj0XBN), [K]),
+        H = (0, _.A)(v.pe.TIER_2);
     return (
         (t = D
             ? (0, y.TM)()
@@ -61,37 +61,37 @@ function k(e) {
             : (0, y.TM)()
               ? "https://cdn.discordapp.com/assets/content/f1a56c8da8561a47006a76435c179b24321640c79e997c64a71ef7a84c960829.mov"
               : "https://cdn.discordapp.com/assets/content/c6188b952b5f1901da6986f4f06d690db24c805dfed5df35db3537ed5efb35a5.webm"),
-        (0, l.jsxs)(l.Fragment, {
+        (0, i.jsxs)(i.Fragment, {
             children: [
-                (0, l.jsx)(a.p, { onClick: P, isVisible: !0 }),
-                (0, l.jsx)(c.h, {
+                (0, i.jsx)(a.p, { onClick: P, isVisible: !0 }),
+                (0, i.jsx)(c.h, {
                     color: D || G ? "nitro-pink" : "green",
                     className: r()(O.kL, { [O.Uz]: F }),
-                    children: (0, l.jsxs)(u.l, {
+                    children: (0, i.jsxs)(u.l, {
                         "aria-label": n,
                         className: O.r3,
                         children: [
-                            (0, l.jsxs)("div", {
+                            (0, i.jsxs)("div", {
                                 className: O.Qs,
                                 children: [
-                                    (0, l.jsx)(o.s_, { "data-migration-pending": !0, onClick: P, className: O.b }),
-                                    (0, l.jsxs)("div", {
+                                    (0, i.jsx)(o.s_, { "data-migration-pending": !0, onClick: P, className: O.b }),
+                                    (0, i.jsxs)("div", {
                                         className: O.hQ,
                                         children: [
-                                            (0, l.jsx)("div", {
+                                            (0, i.jsx)("div", {
                                                 className: T.headerGraphic,
                                                 children:
                                                     U ??
-                                                    (0, l.jsx)(d.v, { type: "video", src: t, loop: !0, loopAt: 5 }),
+                                                    (0, i.jsx)(d.v, { type: "video", src: t, loop: !0, loopAt: 5 }),
                                             }),
-                                            null != H && (0, l.jsx)(m.E, { type: { text: H }, variant: "primary" }),
-                                            (0, l.jsx)(f.D, {
+                                            null != H && (0, i.jsx)(m.E, { type: { text: H }, variant: "primary" }),
+                                            (0, i.jsx)(f.D, {
                                                 className: r()(O.DD, { [O.GU]: null != H }),
                                                 variant: "heading-xl/semibold",
                                                 color: "text-strong",
                                                 children: n,
                                             }),
-                                            (0, l.jsx)(g.E, {
+                                            (0, i.jsx)(g.E, {
                                                 variant: "body-md/medium",
                                                 color: "text-subtle",
                                                 className: O.rf,
@@ -101,12 +101,12 @@ function k(e) {
                                     }),
                                 ],
                             }),
-                            (0, l.jsx)("div", {
+                            (0, i.jsx)("div", {
                                 className: O.qr,
-                                children: (0, l.jsxs)("div", {
+                                children: (0, i.jsxs)("div", {
                                     className: O.UD,
                                     children: [
-                                        (0, l.jsx)(h.$, {
+                                        (0, i.jsx)(h.$, {
                                             variant: "secondary",
                                             onClick: function () {
                                                 (A.default.track(b.HAw.PREMIUM_PROMOTION_OPENED, {
@@ -122,7 +122,7 @@ function k(e) {
                                             text: R.intl.string(R.t.ZnqyZ2),
                                             fullWidth: !0,
                                         }),
-                                        (0, l.jsx)(N.A, {
+                                        (0, i.jsx)(N.A, {
                                             premiumModalAnalyticsLocation: { section: k, object: b.ZSU.BUTTON_CTA },
                                             subscriptionTier: v.pe.TIER_2,
                                             onClick: () => {

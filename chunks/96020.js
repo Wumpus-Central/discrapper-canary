@@ -1,7 +1,7 @@
 n.d(t, { A: () => L });
 var i = n(477900),
-    r = n(582128),
-    l = n(613412),
+    l = n(582128),
+    r = n(613412),
     s = n(855986),
     a = n(205693),
     o = n(165862),
@@ -9,23 +9,23 @@ var i = n(477900),
     d = n(827343),
     c = n(820284),
     h = n(688810),
-    f = n(139286),
-    g = n(270816),
+    g = n(139286),
+    f = n(270816),
     A = n(833473),
-    p = n(844981),
-    I = n(486487),
-    m = n(110027),
-    E = n(298242),
+    I = n(844981),
+    m = n(486487),
+    E = n(110027),
+    p = n(298242),
     S = n(24898),
     C = n(495867),
     _ = n(532624),
     N = n(782600);
 function T(e) {
     let { ref: t, ...n } = e,
-        { "aria-label": l, location: s, containerClassName: a, notchClassName: o } = n,
-        u = r.useRef(null);
+        { "aria-label": r, location: s, containerClassName: a, notchClassName: o } = n,
+        u = l.useRef(null);
     return (
-        r.useImperativeHandle(
+        l.useImperativeHandle(
             t,
             () => ({ focus: () => u.current?.focus(), blur: () => u.current?.blur(), activate: () => !1 }),
             [],
@@ -34,7 +34,7 @@ function T(e) {
             ref: u,
             tabIndex: -1,
             role: "img",
-            "aria-label": l,
+            "aria-label": r,
             children: (0, i.jsx)(N.A, {
                 notchBackground: N.V.BLACK,
                 location: s,
@@ -56,7 +56,7 @@ function L(e) {
     let {
             appContext: t,
             onInteraction: n,
-            onSelect: r,
+            onSelect: l,
             onClose: N,
             maybeRenderPTTCheckbox: L = !1,
             renderDeafenCheckbox: U = !1,
@@ -70,21 +70,21 @@ function L(e) {
             maybeRenderSpatialAudioCheckbox: V = !1,
         } = e,
         { analyticsLocations: H } = (0, h.Ay)();
-    (0, f.A)({
-        type: l.ImpressionTypes.MENU,
-        name: l.ImpressionNames.AUDIO_DEVICE_MENU,
+    (0, g.A)({
+        type: r.ImpressionTypes.MENU,
+        name: r.ImpressionNames.AUDIO_DEVICE_MENU,
         properties: { location_stack: H },
     });
     let B = (0, y.A)(t),
-        W = (0, g.H)({ deviceType: D.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
-        Y = (0, g.H)({ deviceType: D.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
+        W = (0, f.H)({ deviceType: D.oh.AUDIO_INPUT, analyticsLocations: H, asSubmenu: !0 }),
+        Y = (0, f.H)({ deviceType: D.oh.AUDIO_OUTPUT, analyticsLocations: H, asSubmenu: !0 }),
         z = (0, s.bG)([S.Ay], () => S.Ay.getActiveInputProfile()),
-        K = (0, m.A)(H),
-        $ = (0, I.A)(H),
-        q = (0, E.A)(H),
-        J = a.x.DEFAULT,
-        Z = S.Ay.isSelfDeaf(J),
-        X = (0, p.Ay)("AudioDeviceMenu"),
+        K = (0, E.A)(H),
+        $ = (0, m.A)(H),
+        J = (0, p.A)(H),
+        Z = a.x.DEFAULT,
+        q = S.Ay.isSelfDeaf(Z),
+        X = (0, I.Ay)("AudioDeviceMenu"),
         Q = (0, s.bG)([A.A], () => A.A.isSpatialAudioEnabled()),
         ee = (0, s.bG)([S.Ay], () => S.Ay.getMode()),
         et = ee === v.TBI.VOICE_ACTIVITY ? v.TBI.PUSH_TO_TALK : v.TBI.VOICE_ACTIVITY,
@@ -99,7 +99,7 @@ function L(e) {
         object: v.ZSU.CONTEXT_MENU,
         children: (0, i.jsxs)(o.W, {
             "data-menu-migrated": !0,
-            onSelect: r,
+            onSelect: l,
             onInteraction: n,
             onClose: N,
             navId: "audio-device-context",
@@ -127,7 +127,7 @@ function L(e) {
                                         notchClassName: x.CO,
                                     }),
                             }),
-                        b && q,
+                        b && J,
                     ],
                 }),
                 (0, i.jsxs)(u.rX, {
@@ -147,22 +147,22 @@ function L(e) {
                                 {
                                     id: "deafen",
                                     label: R.intl.string(R.t.wjcRFX),
-                                    action: () => d.default.toggleSelfDeaf({ context: J, location: "AudioDeviceMenu" }),
-                                    checked: Z,
+                                    action: () => d.default.toggleSelfDeaf({ context: Z, location: "AudioDeviceMenu" }),
+                                    checked: q,
                                 },
                                 "self-deafen",
                             ),
                         V &&
-                            X !== p.L3.HIDDEN &&
+                            X !== I.L3.HIDDEN &&
                             (0, i.jsx)(u.sL, {
                                 id: "spatial-audio",
                                 label: R.intl.string(O.default.EWQJcc),
                                 checked: Q,
-                                disabled: (0, p.Xt)(X),
+                                disabled: (0, I.Xt)(X),
                                 subtext: (function (e) {
-                                    if ((0, p.Xt)(e))
+                                    if ((0, I.Xt)(e))
                                         return R.intl.format(
-                                            e === p.L3.BLOCKED_MONO_OUTPUT ? O.default.rOXfEw : O.default.O7Aa3Y,
+                                            e === I.L3.BLOCKED_MONO_OUTPUT ? O.default.rOXfEw : O.default.O7Aa3Y,
                                             {},
                                         );
                                 })(X),

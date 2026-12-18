@@ -1,4 +1,4 @@
-o.exports = {
+e.exports = {
     uF: "profileFrameContainer_v8co33",
     VH: "preview_v8co33",
     hH: "profileFrame_v8co33",

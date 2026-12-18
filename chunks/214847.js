@@ -1,5 +1,5 @@
-_.r(
-    (t.exports = {
+n.r(
+    (e.exports = {
         wordmark: "wordmark_53vI71",
         sm: "sm_53vI71",
         lg: "lg_53vI71",

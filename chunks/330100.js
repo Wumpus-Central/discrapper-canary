@@ -4,7 +4,7 @@ var i = n(435558),
     E = n(476931),
     a = n(679787),
     d = n(71393);
-let s = {
+let S = {
     guildId: null,
     draftThemeSettings: null,
     draftEnabled: !1,
@@ -15,22 +15,22 @@ let s = {
     saveError: null,
 };
 function u(e, t) {
-    if ((0, i.isEqual)(e, s.originalThemeSettings) && t === s.originalEnabled) return !1;
-    let n = (0, i.isEqual)(s.draftThemeSettings, s.originalThemeSettings) && s.draftEnabled === s.originalEnabled;
+    if ((0, i.isEqual)(e, S.originalThemeSettings) && t === S.originalEnabled) return !1;
+    let n = (0, i.isEqual)(S.draftThemeSettings, S.originalThemeSettings) && S.draftEnabled === S.originalEnabled;
     return (
-        (s = {
-            ...s,
+        (S = {
+            ...S,
             originalThemeSettings: (0, a.z_)(e),
             originalEnabled: t,
-            draftThemeSettings: n ? (0, a.z_)(e) : s.draftThemeSettings,
-            draftEnabled: n ? t : s.draftEnabled,
+            draftThemeSettings: n ? (0, a.z_)(e) : S.draftThemeSettings,
+            draftEnabled: n ? t : S.draftEnabled,
         }),
         !0
     );
 }
-function S() {
-    if (!s.initialized || null == s.guildId) return !1;
-    let e = d.A.getGuild(s.guildId);
+function s() {
+    if (!S.initialized || null == S.guildId) return !1;
+    let e = d.A.getGuild(S.guildId);
     return null != e && u(e.guildTheme?.themeSettings ?? null, e.guildTheme?.enabled ?? !1);
 }
 class o extends r.Ay.Store {
@@ -39,33 +39,33 @@ class o extends r.Ay.Store {
         this.waitFor(d.A);
     }
     get guildId() {
-        return s.guildId;
+        return S.guildId;
     }
     get draftThemeSettings() {
-        return s.draftThemeSettings;
+        return S.draftThemeSettings;
     }
     get draftEnabled() {
-        return s.draftEnabled;
+        return S.draftEnabled;
     }
     get originalThemeSettings() {
-        return s.originalThemeSettings;
+        return S.originalThemeSettings;
     }
     get originalEnabled() {
-        return s.originalEnabled;
+        return S.originalEnabled;
     }
     get isInitialized() {
-        return s.initialized;
+        return S.initialized;
     }
     get isSaving() {
-        return s.isSaving;
+        return S.isSaving;
     }
     get saveError() {
-        return s.saveError;
+        return S.saveError;
     }
     hasChanges() {
         return (
-            !!s.initialized &&
-            (s.draftEnabled !== s.originalEnabled || !(0, i.isEqual)(s.draftThemeSettings, s.originalThemeSettings))
+            !!S.initialized &&
+            (S.draftEnabled !== S.originalEnabled || !(0, i.isEqual)(S.draftThemeSettings, S.originalThemeSettings))
         );
     }
     showNotice() {
@@ -78,7 +78,7 @@ let _ = new o(l.h, {
             n = (0, a.z_)(t.guildTheme?.themeSettings ?? null),
             i = t.guildTheme?.enabled ?? !1;
         return (
-            (s = {
+            (S = {
                 guildId: t.id,
                 draftThemeSettings: (0, a.z_)(n),
                 draftEnabled: i,
@@ -93,18 +93,18 @@ let _ = new o(l.h, {
     },
     GUILD_SETTINGS_GUILD_THEME_SET_ENABLED: function (e) {
         let { enabled: t } = e,
-            n = t && null == s.draftThemeSettings ? (0, E.Qy)() : s.draftThemeSettings;
+            n = t && null == S.draftThemeSettings ? (0, E.Qy)() : S.draftThemeSettings;
         return (
-            !(s.draftEnabled === t && (0, i.isEqual)(s.draftThemeSettings, n)) &&
-            ((s = { ...s, draftEnabled: t, draftThemeSettings: n, saveError: null }), !0)
+            !(S.draftEnabled === t && (0, i.isEqual)(S.draftThemeSettings, n)) &&
+            ((S = { ...S, draftEnabled: t, draftThemeSettings: n, saveError: null }), !0)
         );
     },
     GUILD_SETTINGS_GUILD_THEME_SELECT_PRESET: function (e) {
         let { presetId: t } = e,
             n = { presetId: t, customUserThemeSettings: void 0 };
         return (
-            !(s.draftEnabled && (0, i.isEqual)(s.draftThemeSettings, n)) &&
-            ((s = { ...s, draftThemeSettings: n, draftEnabled: !0, saveError: null }), !0)
+            !(S.draftEnabled && (0, i.isEqual)(S.draftThemeSettings, n)) &&
+            ((S = { ...S, draftThemeSettings: n, draftEnabled: !0, saveError: null }), !0)
         );
     },
     GUILD_SETTINGS_GUILD_THEME_UPDATE_CUSTOM: function (e) {
@@ -114,32 +114,32 @@ let _ = new o(l.h, {
                 customUserThemeSettings: { colors: [...t], gradientColorStops: [], gradientAngle: n, baseMix: r },
             };
         return (
-            !(s.draftEnabled && (0, i.isEqual)(s.draftThemeSettings, l)) &&
-            ((s = { ...s, draftThemeSettings: l, draftEnabled: !0, saveError: null }), !0)
+            !(S.draftEnabled && (0, i.isEqual)(S.draftThemeSettings, l)) &&
+            ((S = { ...S, draftThemeSettings: l, draftEnabled: !0, saveError: null }), !0)
         );
     },
     GUILD_SETTINGS_GUILD_THEME_RESET_DRAFT: function () {
         return (
-            (s = {
-                ...s,
-                draftThemeSettings: (0, a.z_)(s.originalThemeSettings),
-                draftEnabled: s.originalEnabled,
+            (S = {
+                ...S,
+                draftThemeSettings: (0, a.z_)(S.originalThemeSettings),
+                draftEnabled: S.originalEnabled,
                 saveError: null,
             }),
             !0
         );
     },
     GUILD_SETTINGS_GUILD_THEME_SAVE_START: function () {
-        return ((s = { ...s, isSaving: !0, saveError: null }), !0);
+        return ((S = { ...S, isSaving: !0, saveError: null }), !0);
     },
     GUILD_SETTINGS_GUILD_THEME_SAVE_SUCCESS: function (e) {
         let { guildId: t, guildTheme: n } = e;
-        if (!s.initialized || s.guildId !== t) return !1;
+        if (!S.initialized || S.guildId !== t) return !1;
         let i = (0, a.z_)(n?.themeSettings ?? null),
             r = n?.enabled ?? !1;
         return (
-            (s = {
-                ...s,
+            (S = {
+                ...S,
                 draftThemeSettings: (0, a.z_)(i),
                 draftEnabled: r,
                 originalThemeSettings: i,
@@ -152,20 +152,20 @@ let _ = new o(l.h, {
     },
     GUILD_SETTINGS_GUILD_THEME_SAVE_FAILURE: function (e) {
         let { guildId: t, error: n } = e;
-        return !!s.initialized && s.guildId === t && ((s = { ...s, isSaving: !1, saveError: n }), !0);
+        return !!S.initialized && S.guildId === t && ((S = { ...S, isSaving: !1, saveError: n }), !0);
     },
-    CONNECTION_OPEN: S,
-    GUILD_CREATE: S,
+    CONNECTION_OPEN: s,
+    GUILD_CREATE: s,
     GUILD_UPDATE: function (e) {
         let { guild: t } = e;
-        if (!s.initialized || s.guildId !== t.id || void 0 === t.theme) return !1;
+        if (!S.initialized || S.guildId !== t.id || void 0 === t.theme) return !1;
         let n = t.theme;
         return u((0, a.L8)(n ?? null), n?.enabled ?? !1);
     },
     GUILD_SETTINGS_CLOSE: function () {
         return (
-            !!s.initialized &&
-            ((s = {
+            !!S.initialized &&
+            ((S = {
                 guildId: null,
                 draftThemeSettings: null,
                 draftEnabled: !1,

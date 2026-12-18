@@ -1,6 +1,6 @@
 var i = n(477900),
-    r = n(582128),
-    l = n(855986),
+    l = n(582128),
+    r = n(855986),
     s = n(31728),
     a = n(203982),
     o = n(91242),
@@ -12,54 +12,54 @@ n.d(
     {
         A: function (e) {
             let { embedId: t, className: n, style: c, currentWindow: h } = e,
-                f = (0, l.bG)([o.A], () => (0, u.ny)(o.A.getMainFrame())),
-                g = null != f && f.data.layoutMode === u.y0.FOCUSED ? window : (h ?? window),
-                A = r.useRef(null),
-                p = r.useCallback(() => {
+                g = (0, r.bG)([o.A], () => (0, u.ny)(o.A.getMainFrame())),
+                f = null != g && g.data.layoutMode === u.y0.FOCUSED ? window : (h ?? window),
+                A = l.useRef(null),
+                I = l.useCallback(() => {
                     if (null == A.current) return;
                     let e = A.current.getBoundingClientRect();
                     (0, s.I_)(t, e);
                 }, [t]);
-            r.useLayoutEffect(() => {
-                p();
+            l.useLayoutEffect(() => {
+                I();
             });
-            let I = r.useMemo(
+            let m = l.useMemo(
                 () =>
                     new ResizeObserver(() => {
-                        p();
+                        I();
                     }),
-                [p],
+                [I],
             );
             return (
-                r.useLayoutEffect(() => {
+                l.useLayoutEffect(() => {
                     let e = A.current;
-                    if (null != e) return (I.observe(e), () => I.unobserve(e));
-                }, [I]),
-                r.useLayoutEffect(() => {
+                    if (null != e) return (m.observe(e), () => m.unobserve(e));
+                }, [m]),
+                l.useLayoutEffect(() => {
                     function e() {
-                        return p();
+                        return I();
                     }
                     function t() {
-                        return p();
+                        return I();
                     }
                     return (
-                        g.addEventListener("scroll", e, !0),
-                        g.addEventListener("resize", t),
+                        f.addEventListener("scroll", e, !0),
+                        f.addEventListener("resize", t),
                         () => {
-                            (g.removeEventListener("scroll", e, !0), g.removeEventListener("resize", t));
+                            (f.removeEventListener("scroll", e, !0), f.removeEventListener("resize", t));
                         }
                     );
-                }, [p, g]),
-                r.useLayoutEffect(
+                }, [I, f]),
+                l.useLayoutEffect(
                     () => (
-                        a._.subscribe(d.jej.MANUAL_IFRAME_RESIZING, p),
+                        a._.subscribe(d.jej.MANUAL_IFRAME_RESIZING, I),
                         () => {
-                            a._.unsubscribe(d.jej.MANUAL_IFRAME_RESIZING, p);
+                            a._.unsubscribe(d.jej.MANUAL_IFRAME_RESIZING, I);
                         }
                     ),
-                    [p],
+                    [I],
                 ),
-                r.useLayoutEffect(
+                l.useLayoutEffect(
                     () => () => {
                         (0, s.I_)(t, null);
                     },

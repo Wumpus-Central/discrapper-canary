@@ -7,54 +7,54 @@ var i = n(477900),
     c = n(866665),
     d = n(939249),
     u = n(323384),
-    h = n(821609),
-    p = n(285796),
-    m = n(192308),
-    A = n(231723),
-    f = n(825484),
-    g = n(43990),
-    x = n(283973),
-    C = n(834730),
-    y = n(789645),
-    I = n(964486),
-    j = n(994428),
-    v = n(855446),
-    N = n(793574),
-    E = n(688810),
-    b = n(975412),
-    S = n(392054),
-    T = n(143133),
-    _ = n(826673),
-    R = n(757293),
-    O = n(129230),
+    p = n(821609),
+    h = n(285796),
+    A = n(192308),
+    m = n(231723),
+    g = n(825484),
+    x = n(43990),
+    C = n(283973),
+    f = n(834730),
+    I = n(789645),
+    N = n(964486),
+    E = n(994428),
+    y = n(855446),
+    j = n(793574),
+    T = n(688810),
+    _ = n(975412),
+    v = n(392054),
+    S = n(143133),
+    P = n(826673),
+    O = n(757293),
+    R = n(129230),
     L = n(272812),
-    P = n(652215),
-    w = n(146587),
+    b = n(652215),
+    U = n(146587),
     M = n(549462),
-    U = n(253802),
+    w = n(253802),
     D = n(867010);
 function V(e) {
     let { channel: t, inPopout: n, handleClose: l } = e,
-        { analyticsLocations: a, newestAnalyticsLocation: r } = (0, E.Ay)(N.A.VC_TILE_ACTIVITY_SHELF_BUTTON);
-    return (0, i.jsx)(E.f5, {
+        { analyticsLocations: a, newestAnalyticsLocation: r } = (0, T.Ay)(j.A.VC_TILE_ACTIVITY_SHELF_BUTTON);
+    return (0, i.jsx)(T.f5, {
         value: a,
         children: (0, i.jsxs)(L.A, {
-            className: U.zr,
+            className: w.zr,
             children: [
                 (0, i.jsx)(c.m, {
                     asContainer: !0,
-                    text: w.intl.string(w.t.qJvTKQ),
+                    text: U.intl.string(U.t.qJvTKQ),
                     children: (0, i.jsx)(d.D, {
                         onClick: () => {
-                            (0, b.A)({
+                            (0, _.A)({
                                 context: null != t ? { type: "channel", channel: t } : { type: "contextless" },
                                 openInPopout: n,
                                 analyticsLocation: r,
                             });
                         },
-                        className: U.F1,
+                        className: w.F1,
                         children: (0, i.jsx)("div", {
-                            className: U.zc,
+                            className: w.zc,
                             children: (0, i.jsx)(u.AppsIcon, {
                                 size: "custom",
                                 color: "currentColor",
@@ -64,16 +64,16 @@ function V(e) {
                         }),
                     }),
                 }),
-                (0, i.jsx)(h.N, {
-                    theme: P.NJ8.DARK,
+                (0, i.jsx)(p.N, {
+                    theme: b.NJ8.DARK,
                     children: (e) =>
                         (0, i.jsx)(d.D, {
                             onClick: l,
-                            className: s()(e, U.lg),
-                            children: (0, i.jsx)(p.CircleXIcon, {
+                            className: s()(e, w.lg),
+                            children: (0, i.jsx)(h.CircleXIcon, {
                                 size: "md",
                                 color: "currentColor",
-                                className: U.yP,
+                                className: w.yP,
                                 secondaryColor: o.A.colors.INTERACTIVE_TEXT_DEFAULT.css,
                             }),
                         }),
@@ -85,14 +85,14 @@ function V(e) {
 function G(e) {
     let { channel: t, guild: a, inPopout: r, activitiesEnabled: o = !0 } = e;
     l.useEffect(() => {
-        O.default.track(P.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_VIEWED, {
+        R.default.track(b.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_VIEWED, {
             tile_type: "activity invite",
             n_participants: 1,
         });
     }, []);
-    let { analyticsLocations: c, newestAnalyticsLocation: d } = (0, E.Ay)(N.A.VC_TILE_ACTIVITY_INVITE);
-    function p() {
-        (0, m.mM)(
+    let { analyticsLocations: c, newestAnalyticsLocation: d } = (0, T.Ay)(j.A.VC_TILE_ACTIVITY_INVITE);
+    function h() {
+        (0, A.mM)(
             async () => {
                 let { default: e } = await Promise.all([
                     n.e(683621),
@@ -105,44 +105,44 @@ function G(e) {
                     n.e(447864),
                     n.e(794704),
                 ]).then(n.bind(n, 137811));
-                return (n) => (0, i.jsx)(e, { ...n, guild: a, channel: t, source: P.PE1.ACTIVITY_ENTRY_POINT_TILE });
+                return (n) => (0, i.jsx)(e, { ...n, guild: a, channel: t, source: b.PE1.ACTIVITY_ENTRY_POINT_TILE });
             },
-            { contextKey: r ? "popout" : A.SY },
+            { contextKey: r ? "popout" : m.SY },
         );
     }
-    function C() {
-        (0, b.A)({
+    function f() {
+        (0, _.A)({
             context: null != t ? { type: "channel", channel: t } : { type: "contextless" },
             openInPopout: r,
             analyticsLocation: d,
         });
     }
-    return (0, i.jsx)(E.f5, {
+    return (0, i.jsx)(T.f5, {
         value: c,
-        children: (0, i.jsx)(h.N, {
+        children: (0, i.jsx)(p.N, {
             disableAdaptiveTheme: !0,
-            theme: P.NJ8.ONYX,
+            theme: b.NJ8.ONYX,
             children: (e) =>
                 (0, i.jsxs)(L.A, {
-                    className: s()(U.zr, U.co, e),
+                    className: s()(w.zr, w.co, e),
                     children: [
-                        (0, i.jsx)("img", { src: D, className: U.Qw, alt: "" }),
-                        (0, i.jsxs)(f.e, {
+                        (0, i.jsx)("img", { src: D, className: w.Qw, alt: "" }),
+                        (0, i.jsxs)(g.e, {
                             justify: "center",
                             align: "center",
                             children: [
-                                (0, i.jsx)(g.$, {
+                                (0, i.jsx)(x.$, {
                                     variant: "secondary",
-                                    icon: x.UserPlusIcon,
-                                    text: w.intl.string(w.t["EE+P0H"]),
-                                    onClick: p,
+                                    icon: C.UserPlusIcon,
+                                    text: U.intl.string(U.t["EE+P0H"]),
+                                    onClick: h,
                                 }),
                                 o &&
-                                    (0, i.jsx)(g.$, {
+                                    (0, i.jsx)(x.$, {
                                         variant: "secondary",
                                         icon: u.AppsIcon,
-                                        text: w.intl.string(w.t.qnFavR),
-                                        onClick: C,
+                                        text: U.intl.string(U.t.qnFavR),
+                                        onClick: f,
                                     }),
                             ],
                         }),
@@ -153,72 +153,72 @@ function G(e) {
 }
 function k(e) {
     let { channel: t, guild: n, handleClose: a, width: o, userParticipantCount: c } = e;
-    (0, I.Ay)(() => {
-        O.default.track(P.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_VIEWED, {
+    (0, N.Ay)(() => {
+        R.default.track(b.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_VIEWED, {
             tile_type: "activity suggestion",
             n_participants: c,
         });
     });
-    let u = (0, j.A)({ guildId: n.id }).slice(0, 3),
-        { analyticsLocations: h } = (0, E.Ay)(N.A.VC_TILE_ACTIVITY_SUGGESTION),
-        p = l.useMemo(() => ({ channel: t, type: "channel" }), [t]);
-    return (0, i.jsx)(E.f5, {
-        value: h,
+    let u = (0, E.A)({ guildId: n.id }).slice(0, 3),
+        { analyticsLocations: p } = (0, T.Ay)(j.A.VC_TILE_ACTIVITY_SUGGESTION),
+        h = l.useMemo(() => ({ channel: t, type: "channel" }), [t]);
+    return (0, i.jsx)(T.f5, {
+        value: p,
         children: (0, i.jsxs)(L.A, {
-            className: U.zr,
+            className: w.zr,
             children: [
                 o > 300
-                    ? (0, i.jsx)(C.E, {
-                          className: U.R_,
+                    ? (0, i.jsx)(f.E, {
+                          className: w.R_,
                           variant: o > 550 ? "body-md/semibold" : "body-sm/semibold",
-                          children: w.intl.string(w.t["7BKMcG"]),
+                          children: U.intl.string(U.t["7BKMcG"]),
                       })
                     : null,
                 (0, i.jsx)("div", {
-                    className: s()(U.Di, { [U.qy]: o <= 300 }),
+                    className: s()(w.Di, { [w.qy]: o <= 300 }),
                     children: u.map((e) =>
                         (0, i.jsx)(
-                            v.C,
+                            y.C,
                             {
-                                context: p,
+                                context: h,
                                 activityItem: e,
-                                aspectRatio: v.C.AspectRatio.SIXTEEN_BY_NINE,
-                                animatedDivClass: U.KU,
-                                commandOrigin: S.iw.VOICE_TILE_ACTIVITY_SUGGESTIONS,
+                                aspectRatio: y.C.AspectRatio.SIXTEEN_BY_NINE,
+                                animatedDivClass: w.KU,
+                                commandOrigin: v.iw.VOICE_TILE_ACTIVITY_SUGGESTIONS,
                             },
                             e.application.id,
                         ),
                     ),
                 }),
                 (0, i.jsxs)(d.D, {
-                    className: U.HI,
+                    className: w.HI,
                     onClick: function () {
-                        (O.default.track(P.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_CLOSED, {
+                        (R.default.track(b.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_CLOSED, {
                             tile_type: "activity suggestion",
                             close_type: "permanent",
                             n_participants: c,
                         }),
-                            (0, _.Dr)(r.M.VC_TILE_ACTIVITIES_ENTRY_POINT));
+                            (0, P.Dr)(r.M.VC_TILE_ACTIVITIES_ENTRY_POINT));
                     },
                     children: [
-                        (0, i.jsx)(R.A, {}),
-                        (0, i.jsx)(C.E, {
+                        (0, i.jsx)(O.A, {}),
+                        (0, i.jsx)(f.E, {
                             variant: "body-sm/medium",
-                            children: w.intl.string((0, T.dU)(w.t["5E9SB9"], M.default["2gSvVx"])),
+                            children: U.intl.string((0, S.dU)(U.t["5E9SB9"], M.default["2gSvVx"])),
                         }),
                     ],
                 }),
                 (0, i.jsx)(d.D, {
-                    className: U.cG,
+                    className: w.cG,
                     onClick: function () {
-                        (O.default.track(P.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_CLOSED, {
+                        (R.default.track(b.HAw.VC_TILE_ACTIVITIES_ENTRY_POINT_CLOSED, {
                             tile_type: "activity suggestion",
                             close_type: "temporary",
                             n_participants: c,
                         }),
                             a());
                     },
-                    children: (0, i.jsx)(y.XSmallIcon, { size: "md", color: "currentColor", className: U.b }),
+                    children: (0, i.jsx)(I.XSmallIcon, { size: "md", color: "currentColor", className: w.b }),
                 }),
             ],
         }),

@@ -1,5 +1,5 @@
-var l = a(734057),
-    t = a(129230),
+var t = a(734057),
+    r = a(129230),
     i = a(652215);
 a.d(
     e,
@@ -8,10 +8,10 @@ a.d(
         W: function (n) {
             var e;
             let a;
-            t.default.track(i.HAw.WAVE_CTA_CLICKED, {
+            r.default.track(i.HAw.WAVE_CTA_CLICKED, {
                 channel_id: n.channelId,
                 source: n.source,
-                dm_has_message_history: ((e = n.channelId), (a = l.A.getChannel(e)), a?.lastMessageId != null),
+                dm_has_message_history: ((e = n.channelId), (a = t.A.getChannel(e)), a?.lastMessageId != null),
             });
         },
     },

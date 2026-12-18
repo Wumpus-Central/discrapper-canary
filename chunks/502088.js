@@ -1,7 +1,7 @@
 (n.d(t, { u: () => G, A: () => ea }), n(321073));
 var i,
-    r,
-    l = n(855986),
+    l,
+    r = n(855986),
     s = n(73153),
     a = n(812020),
     o = n(95701),
@@ -9,13 +9,13 @@ var i,
     d = n(504047),
     c = n(576705),
     h = n(495867),
-    f = n(217366),
-    g = n(543465),
+    g = n(217366),
+    f = n(543465),
     A = n(287809),
-    p = n(977997),
-    I = n(927813),
-    m = n(661191),
-    E = n(914853),
+    I = n(977997),
+    m = n(927813),
+    E = n(661191),
+    p = n(914853),
     S = n(41984),
     C = n(956753),
     _ = n(861862),
@@ -26,14 +26,14 @@ var i,
         (i.GroupDM = "GROUP_DM"),
         i);
 function T(e, t, n, i) {
-    let r = 0;
-    for (let [l, s] of e.entries()) {
-        let e = i(l);
+    let l = 0;
+    for (let [r, s] of e.entries()) {
+        let e = i(r);
         if (e <= 0) continue;
         let a = e * M(s, t, n);
-        a > r && (r = a);
+        a > l && (l = a);
     }
-    return r;
+    return l;
 }
 class y {
     signals;
@@ -170,21 +170,21 @@ class v {
         let t = this._computeTextualScore(e),
             n = this._computeVoiceUsersScore(e),
             i = this._computeVoiceActivityScore(e),
-            r = this._computeStreamUsersScore(e),
-            l = O(e, this.lastActivityAtMs);
+            l = this._computeStreamUsersScore(e),
+            r = O(e, this.lastActivityAtMs);
         return (
-            (this.scoreInfo.penalty = l),
+            (this.scoreInfo.penalty = r),
             (this.scoreInfo.voiceUsersScore = n),
             (this.scoreInfo.voiceActivityScore = i),
-            (this.scoreInfo.streamUsersScore = r),
-            (t + n + i + r) * (1 - l)
+            (this.scoreInfo.streamUsersScore = l),
+            (t + n + i + l) * (1 - r)
         );
     }
     pruneSignals(e) {
         function t(t) {
             if (0 === t.size) return t;
             let n = new Map();
-            for (let [i, r] of t.entries()) e - r <= 12e4 && n.set(i, r);
+            for (let [i, l] of t.entries()) e - l <= 12e4 && n.set(i, l);
             return n;
         }
         (this._textualScore.pruneSignals(e),
@@ -282,7 +282,7 @@ class U {
 var w = n(406595),
     P = n(240516),
     b = n(652215),
-    G = (((r = {}).Text = "TEXT"), (r.Voice = "VOICE"), r);
+    G = (((l = {}).Text = "TEXT"), (l.Voice = "VOICE"), l);
 class F {
     _maxItems;
     _channelsByChannelId = new Map();
@@ -311,8 +311,8 @@ class F {
         if (!this._isDirty) return;
         let t = [];
         for (let [n, i] of this._channelsByChannelId.entries()) {
-            let r = e(i);
-            r > 0 && t.push({ channelId: n, score: r });
+            let l = e(i);
+            l > 0 && t.push({ channelId: n, score: l });
         }
         t.sort((e, t) => (e.score !== t.score ? t.score - e.score : e.channelId < t.channelId ? -1 : 1));
         let n = t.slice(0, this._maxItems);
@@ -359,7 +359,7 @@ function z() {
     return t?.getGuildId?.() ?? null;
 }
 function K(e) {
-    let { isAlreadyTracked: t, guildId: n, updatingUserId: i, providers: r } = e;
+    let { isAlreadyTracked: t, guildId: n, updatingUserId: i, providers: l } = e;
     return (
         !!(
             t ||
@@ -368,8 +368,8 @@ function K(e) {
                 if (null != k && e === k) return !0;
                 let n = z();
                 return (null != n && e === n) || t.getNormalizedGuildAffinity(e) > P.u.MINIMUM_GUILD_AFFINITY;
-            })(n, r)
-        ) || !!(null != i && r.getNormalizedUserAffinity(i) > P.u.MINIMUM_USER_AFFINITY)
+            })(n, l)
+        ) || !!(null != i && l.getNormalizedUserAffinity(i) > P.u.MINIMUM_USER_AFFINITY)
     );
 }
 function $(e) {
@@ -390,13 +390,13 @@ function $(e) {
                 let n = a.A.getUserAffinity(t);
                 if (n?.isFriend) return P.u.FRIEND_BASE_COMMUNICATION_AFFINITY;
                 let i = n?.communicationProbability ?? 0,
-                    r = e.includeVcProbability ? Math.max(i, n?.vcProbability ?? 0) : i;
-                return r <= 0 ? 0 : r >= 1 ? 1 : r;
+                    l = e.includeVcProbability ? Math.max(i, n?.vcProbability ?? 0) : i;
+                return l <= 0 ? 0 : l >= 1 ? 1 : l;
             },
         }
     );
 }
-function q(e, t) {
+function J(e, t) {
     let n = x(e.candidate, { voiceGuildId: z(), mostRecentGuildId: k });
     return (
         e.score *
@@ -404,12 +404,12 @@ function q(e, t) {
         (e.candidate.kind === N.DirectMessage || e.candidate.kind === N.GroupDM ? 1 : 1 + L(e.candidate, t))
     );
 }
-function J() {
+function Z() {
     let e = $({ includeVcProbability: !1 }),
         t = $({ includeVcProbability: !0 });
-    (H.rebuildSortedIndexIfDirty((t) => q(t, e)), B.rebuildSortedIndexIfDirty((e) => q(e, t)));
+    (H.rebuildSortedIndexIfDirty((t) => J(t, e)), B.rebuildSortedIndexIfDirty((e) => J(e, t)));
 }
-function Z() {
+function q() {
     return {
         mentionCount: 0,
         lastDirectMentionAtMs: null,
@@ -427,7 +427,7 @@ function Z() {
 }
 function X() {
     return {
-        ...Z(),
+        ...q(),
         voiceUsersWithJoinTimestampMs: new Map(),
         lastVoiceJoinAtMs: null,
         lastUnmuteActivityAtMs: new Map(),
@@ -439,11 +439,11 @@ function X() {
 function Q(e, t) {
     let n = u.A.getChannel(e);
     if (null == n) return !1;
-    let [i] = w.A.isFavorite(E.x.MESSAGES, e);
+    let [i] = w.A.isFavorite(p.x.MESSAGES, e);
     if (i || n.isPrivate?.()) return !1;
-    let r = n.getGuildId?.() ?? null;
+    let l = n.getGuildId?.() ?? null;
     return (
-        !(null == r || g.Ay.isGuildOrCategoryOrChannelMuted(r, n.id)) &&
+        !(null == l || f.Ay.isGuildOrCategoryOrChannelMuted(l, n.id)) &&
         !!c.A.can(b.xBc.READ_MESSAGE_HISTORY, n) &&
         ("TEXT" === t ? (0, o.ke)(n.type) : n.isVocal?.() === !0)
     );
@@ -452,7 +452,7 @@ function ee(e, t, n) {
     if (!Q(e, "TEXT")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let r = R({
+    let l = R({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,
@@ -461,17 +461,17 @@ function ee(e, t, n) {
         recipients: i.recipients ?? [],
         isVocal: () => i.isVocal?.() ?? !1,
     });
-    if (null == r || r.kind !== N.GuildText) return null;
-    let l = H.getChannel(e);
-    if (null != l) return l;
-    let s = new U(r, t, n);
+    if (null == l || l.kind !== N.GuildText) return null;
+    let r = H.getChannel(e);
+    if (null != r) return r;
+    let s = new U(l, t, n);
     return (H.upsert(s), s);
 }
 function et(e, t, n) {
     if (!Q(e, "VOICE")) return null;
     let i = u.A.getChannel(e);
     if (null == i) return null;
-    let r = R({
+    let l = R({
         id: i.id,
         getGuildId: () => i.getGuildId?.() ?? null,
         isDM: () => i.isDM?.() ?? !1,
@@ -480,13 +480,13 @@ function et(e, t, n) {
         recipients: i.recipients ?? [],
         isVocal: () => i.isVocal?.() ?? !1,
     });
-    if (null == r || r.kind !== N.GuildVoice) return null;
-    let l = B.getChannel(e);
-    if (null != l) return l;
-    let s = new U(r, t, n);
+    if (null == l || l.kind !== N.GuildVoice) return null;
+    let r = B.getChannel(e);
+    if (null != r) return r;
+    let s = new U(l, t, n);
     return (B.upsert(s), s);
 }
-let en = 30 * I.A.Millis.MINUTE;
+let en = 30 * m.A.Millis.MINUTE;
 function ei() {
     let e = Date.now(),
         t = e - en,
@@ -496,8 +496,8 @@ function ei() {
             .map((e) => e.guildId),
         i = z();
     null == i || n.includes(i) || n.push(i);
-    let r = $({ includeVcProbability: !1 }),
-        l = $({ includeVcProbability: !0 });
+    let l = $({ includeVcProbability: !1 }),
+        r = $({ includeVcProbability: !0 });
     for (let i of n) {
         let n = u.A.getMutableGuildChannelsForGuild(i);
         for (let i in n) {
@@ -506,42 +506,42 @@ function ei() {
                 if ((0, o.ke)(s.type)) {
                     let e = s.lastMessageId;
                     if (null == e) continue;
-                    let n = m.default.extractTimestamp(e);
+                    let n = E.default.extractTimestamp(e);
                     if (n < t || null != H.getChannel(i)) continue;
-                    let l = Z();
-                    ((l.lastMessageAtMs = n),
-                        (l.unread = f.Ay.hasUnread(i)),
-                        (l.mentionCount = f.Ay.getMentionCount(i)),
-                        l.unread && (l.lastUnreadAtMs = n),
-                        l.mentionCount > 0 && (l.lastDirectMentionAtMs = n),
-                        ee(i, l, r));
+                    let r = q();
+                    ((r.lastMessageAtMs = n),
+                        (r.unread = g.Ay.hasUnread(i)),
+                        (r.mentionCount = g.Ay.getMentionCount(i)),
+                        r.unread && (r.lastUnreadAtMs = n),
+                        r.mentionCount > 0 && (r.lastDirectMentionAtMs = n),
+                        ee(i, r, l));
                 }
                 if (s.isVocal()) {
                     if (null != B.getChannel(i)) continue;
-                    let t = Object.entries(p.A.getVoiceStatesForChannel(i));
+                    let t = Object.entries(I.A.getVoiceStatesForChannel(i));
                     if (0 === t.length) continue;
                     let n = new Map();
                     for (let [i] of t) n.set(i, e);
-                    et(i, { ...X(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, l);
+                    et(i, { ...X(), voiceUsersWithJoinTimestampMs: n, lastVoiceJoinAtMs: e }, r);
                 }
             }
         }
     }
-    J();
+    Z();
 }
-function er(e) {
+function el(e) {
     let t = u.A.getChannel(e);
     if (null == t) return !1;
     let n = t.getGuildId?.() ?? null;
-    if (null == n || !g.Ay.isGuildOrCategoryOrChannelMuted(n, e)) return !1;
+    if (null == n || !f.Ay.isGuildOrCategoryOrChannelMuted(n, e)) return !1;
     let i = null != H.getChannel(e),
-        r = null != B.getChannel(e);
-    return (i && H.delete(e), r && B.delete(e), i || r);
+        l = null != B.getChannel(e);
+    return (i && H.delete(e), l && B.delete(e), i || l);
 }
-class el extends l.Ay.Store {
+class er extends r.Ay.Store {
     static displayName = "OverlayActiveNowStore";
     initialize() {
-        this.waitFor(u.A, d.A, w.A, _.default, c.A, f.Ay, h.A, a.A, A.default, g.Ay, p.A);
+        this.waitFor(u.A, d.A, w.A, _.default, c.A, g.Ay, h.A, a.A, A.default, f.Ay, I.A);
     }
     getActiveNowChannelByChannelId(e, t) {
         return "TEXT" === t ? H.getChannel(e) : B.getChannel(e);
@@ -562,24 +562,24 @@ class el extends l.Ay.Store {
         let t = H.getChannel(e) ?? B.getChannel(e);
         if (null == t) return null;
         let n = $({ includeVcProbability: t.candidate.kind === N.GuildVoice });
-        return q(t, n);
+        return J(t, n);
     }
     getScoreBreakdownForChannelId(e) {
         let t = H.getChannel(e) ?? B.getChannel(e) ?? null;
         if (null == t) return null;
         let n = t.candidate.kind === N.GuildVoice ? "VOICE" : "TEXT",
             i = $({ includeVcProbability: t.candidate.kind === N.GuildVoice }),
-            r = x(t.candidate, { voiceGuildId: z(), mostRecentGuildId: k }),
-            l = t.candidate.kind === N.DirectMessage || t.candidate.kind === N.GroupDM,
-            s = l ? 0 : L(t.candidate, i),
+            l = x(t.candidate, { voiceGuildId: z(), mostRecentGuildId: k }),
+            r = t.candidate.kind === N.DirectMessage || t.candidate.kind === N.GroupDM,
+            s = r ? 0 : L(t.candidate, i),
             a = t.score;
         return {
             channelId: e,
             kind: n,
             baseScore: a,
-            contextBoost: r,
+            contextBoost: l,
             guildAffinity: null != t.candidate.guildId ? i.getNormalizedGuildAffinity(t.candidate.guildId) : 0,
-            finalScore: a * (1 + r) * (l ? 1 : 1 + s),
+            finalScore: a * (1 + l) * (r ? 1 : 1 + s),
             scoreInfo: t.lastScoreInfo,
         };
     }
@@ -587,13 +587,13 @@ class el extends l.Ay.Store {
 function es(e) {
     return (0, C.v$)(e, "OverlayActiveNowStore");
 }
-let ea = new el(
+let ea = new er(
     s.h,
     __OVERLAY__
         ? {}
         : {
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: es(function (e) {
-                  if (e.tab !== E.x.MESSAGES) return !1;
+                  if (e.tab !== p.x.MESSAGES) return !1;
                   let t = e.targetId;
                   if (e.isFavorite) {
                       let e = null != H.getChannel(t),
@@ -608,14 +608,14 @@ let ea = new el(
               OVERLAY_UPDATE_OVERLAY_METHOD: es(function (e) {
                   let { overlayMethod: t } = e;
                   return t === S.Ue.OutOfProcess || t === S.Ue.OutOfProcessLimitedInteraction
-                      ? (Y(!0), J(), !0)
+                      ? (Y(!0), Z(), !0)
                       : !W() && Y(!1);
               }),
               OVERLAY_CRASHED: es(function (e) {
                   return !W() && Y(!1);
               }),
               OVERLAY_SET_INPUT_LOCKED: es(function (e) {
-                  return !e.locked && (Y(!0), J(), !0);
+                  return !e.locked && (Y(!0), Z(), !0);
               }),
               FRIENDS_LIST_POPOUT_MOUNTED: es(function () {
                   return ((V = !0), Y(!0), ei(), !0);
@@ -627,46 +627,46 @@ let ea = new el(
                   if (null == t || null == n || n === t) return !1;
                   let i = u.A.getChannel(e.channelId);
                   if (null == i || i.isPrivate() || !(0, o.ke)(i.type)) return !1;
-                  let r = (function (e) {
+                  let l = (function (e) {
                           let t = e.timestamp;
                           if (null == t) return Date.now();
                           let n = new Date(t).getTime();
                           return Number.isFinite(n) ? n : Date.now();
                       })(e.message),
-                      l = $({ includeVcProbability: !1 }),
+                      r = $({ includeVcProbability: !1 }),
                       s = i.getGuildId?.() ?? null;
                   if (
                       !K({
                           isAlreadyTracked: null != H.getChannel(e.channelId),
                           guildId: s,
                           updatingUserId: n,
-                          providers: l,
+                          providers: r,
                       })
                   )
                       return !1;
-                  let a = ee(e.channelId, Z(), l);
+                  let a = ee(e.channelId, q(), r);
                   if (null == a) return !1;
                   let d = (e.message?.mentions ?? []).some((e) => e?.id === t),
                       c = e.message?.mention_roles,
                       h = Array.isArray(c) && c.length > 0,
-                      f = a.prepareForUpdate(r),
-                      g = new Map(f.recentMessageAuthorIds);
-                  g.set(n, r);
-                  let p = {
-                      lastMessageAtMs: r,
+                      g = a.prepareForUpdate(l),
+                      f = new Map(g.recentMessageAuthorIds);
+                  f.set(n, l);
+                  let I = {
+                      lastMessageAtMs: l,
                       unread: !0,
-                      lastUnreadAtMs: r,
+                      lastUnreadAtMs: l,
                       recentMessageAuthorId: n,
-                      recentMessageAuthorIds: g,
+                      recentMessageAuthorIds: f,
                   };
                   return (
                       (d || h) &&
-                          ((p.mentionCount = Math.max(f.mentionCount, +!!d + +!!h)),
-                          d && (p.lastDirectMentionAtMs = r),
-                          h && (p.lastRoleMentionAtMs = r)),
-                      a.updateSignalsAndRescore(p, r),
+                          ((I.mentionCount = Math.max(g.mentionCount, +!!d + +!!h)),
+                          d && (I.lastDirectMentionAtMs = l),
+                          h && (I.lastRoleMentionAtMs = l)),
+                      a.updateSignalsAndRescore(I, l),
                       a.prunable && H.delete(e.channelId),
-                      J(),
+                      Z(),
                       !0
                   );
               }),
@@ -686,7 +686,7 @@ let ea = new el(
                                 (i.lastRoleMentionAtMs = null))),
                       t.updateSignalsAndRescore(i, n),
                       t.prunable && H.delete(e.channelId),
-                      J(),
+                      Z(),
                       !0
                   );
               }),
@@ -697,18 +697,18 @@ let ea = new el(
                   let n = u.A.getChannel(e.channelId);
                   if (null == n || n.isPrivate() || !(0, o.ke)(n.type)) return !1;
                   let i = Date.now(),
-                      r = $({ includeVcProbability: !1 }),
-                      l = n.getGuildId?.() ?? null;
+                      l = $({ includeVcProbability: !1 }),
+                      r = n.getGuildId?.() ?? null;
                   if (
                       !K({
                           isAlreadyTracked: null != H.getChannel(e.channelId),
-                          guildId: l,
+                          guildId: r,
                           updatingUserId: e.userId,
-                          providers: r,
+                          providers: l,
                       })
                   )
                       return !1;
-                  let s = ee(e.channelId, Z(), r);
+                  let s = ee(e.channelId, q(), l);
                   if (null == s) return !1;
                   let a = new Map(s.prepareForUpdate(i).typingUserIdsWithTimestampMs);
                   a.set(e.userId, i);
@@ -719,7 +719,7 @@ let ea = new el(
                           i,
                       ),
                       s.prunable && H.delete(e.channelId),
-                      J(),
+                      Z(),
                       !0
                   );
               }),
@@ -730,28 +730,28 @@ let ea = new el(
                       i = !1;
                   return (
                       B.applyBatch(() => {
-                          for (let r of e.voiceStates) {
-                              let e = r.userId,
-                                  l = r.channelId ?? null,
-                                  s = r.oldChannelId ?? null;
+                          for (let l of e.voiceStates) {
+                              let e = l.userId,
+                                  r = l.channelId ?? null,
+                                  s = l.oldChannelId ?? null;
                               if (
                                   (null != s &&
-                                      s !== l &&
+                                      s !== r &&
                                       (function (n) {
-                                          let r = B.getChannel(n);
-                                          if (null == r) return;
-                                          let l = r.signals,
-                                              s = new Map(l.voiceUsersWithJoinTimestampMs);
+                                          let l = B.getChannel(n);
+                                          if (null == l) return;
+                                          let r = l.signals,
+                                              s = new Map(r.voiceUsersWithJoinTimestampMs);
                                           s.delete(e);
-                                          let a = new Map(l.streamUsersWithTimestampMs);
+                                          let a = new Map(r.streamUsersWithTimestampMs);
                                           a.delete(e);
-                                          let o = new Map(l.videoUsersWithTimestampMs);
+                                          let o = new Map(r.videoUsersWithTimestampMs);
                                           o.delete(e);
-                                          let u = new Map(l.lastUnmuteActivityAtMs);
+                                          let u = new Map(r.lastUnmuteActivityAtMs);
                                           u.delete(e);
-                                          let d = new Map(l.lastUndeafenActivityAtMs);
+                                          let d = new Map(r.lastUndeafenActivityAtMs);
                                           (d.delete(e),
-                                              r.updateSignalsAndRescore(
+                                              l.updateSignalsAndRescore(
                                                   {
                                                       voiceUsersWithJoinTimestampMs: s,
                                                       streamUsersWithTimestampMs: a,
@@ -761,93 +761,93 @@ let ea = new el(
                                                   },
                                                   t,
                                               ),
-                                              r.prunable && B.delete(n),
+                                              l.prunable && B.delete(n),
                                               (i = !0));
                                       })(s),
-                                  null != l)
+                                  null != r)
                               ) {
-                                  let a = u.A.getChannel(l),
+                                  let a = u.A.getChannel(r),
                                       o = a?.getGuildId?.() ?? null;
                                   if (
                                       !K({
-                                          isAlreadyTracked: null != B.getChannel(l),
+                                          isAlreadyTracked: null != B.getChannel(r),
                                           guildId: o,
                                           updatingUserId: e,
                                           providers: n,
                                       })
                                   )
                                       continue;
-                                  let d = et(l, X(), n);
+                                  let d = et(r, X(), n);
                                   if (null == d) continue;
                                   let c = d.prepareForUpdate(t),
-                                      h = null == s || s !== l,
-                                      f = new Map(c.voiceUsersWithJoinTimestampMs);
-                                  h && !f.has(e) && f.set(e, t);
-                                  let g = new Map(c.streamUsersWithTimestampMs);
-                                  r.selfStream ? g.has(e) || g.set(e, t) : g.delete(e);
+                                      h = null == s || s !== r,
+                                      g = new Map(c.voiceUsersWithJoinTimestampMs);
+                                  h && !g.has(e) && g.set(e, t);
+                                  let f = new Map(c.streamUsersWithTimestampMs);
+                                  l.selfStream ? f.has(e) || f.set(e, t) : f.delete(e);
                                   let A = new Map(c.videoUsersWithTimestampMs);
-                                  r.selfVideo ? A.has(e) || A.set(e, t) : A.delete(e);
-                                  let p = new Map(c.lastUnmuteActivityAtMs);
-                                  if (!r.selfMute && !r.mute) {
-                                      let n = p.get(e) ?? null;
-                                      (null == n || t - n >= 15e3) && p.set(e, t);
-                                  }
-                                  let I = new Map(c.lastUndeafenActivityAtMs);
-                                  if (!r.selfDeaf && !r.deaf) {
+                                  l.selfVideo ? A.has(e) || A.set(e, t) : A.delete(e);
+                                  let I = new Map(c.lastUnmuteActivityAtMs);
+                                  if (!l.selfMute && !l.mute) {
                                       let n = I.get(e) ?? null;
                                       (null == n || t - n >= 15e3) && I.set(e, t);
                                   }
+                                  let m = new Map(c.lastUndeafenActivityAtMs);
+                                  if (!l.selfDeaf && !l.deaf) {
+                                      let n = m.get(e) ?? null;
+                                      (null == n || t - n >= 15e3) && m.set(e, t);
+                                  }
                                   (d.updateSignalsAndRescore(
                                       {
-                                          voiceUsersWithJoinTimestampMs: f,
+                                          voiceUsersWithJoinTimestampMs: g,
                                           lastVoiceJoinAtMs: h ? t : c.lastVoiceJoinAtMs,
-                                          streamUsersWithTimestampMs: g,
+                                          streamUsersWithTimestampMs: f,
                                           videoUsersWithTimestampMs: A,
-                                          lastUnmuteActivityAtMs: p,
-                                          lastUndeafenActivityAtMs: I,
+                                          lastUnmuteActivityAtMs: I,
+                                          lastUndeafenActivityAtMs: m,
                                       },
                                       t,
                                   ),
-                                      d.prunable && B.delete(l),
+                                      d.prunable && B.delete(r),
                                       (i = !0));
                               }
                           }
                       }),
-                      i && J(),
+                      i && Z(),
                       i
                   );
               }),
               VOICE_CHANNEL_SELECT: es(function (e) {
-                  return (J(), !0);
+                  return (Z(), !0);
               }),
               RTC_CONNECTION_STATE: es(function (e) {
-                  return (J(), !0);
+                  return (Z(), !0);
               }),
               CHANNEL_SELECT: es(function (e) {
                   let { channelId: t } = e;
                   if (null == t) return !1;
                   let n = u.A.getChannel(t);
-                  return !(null == n || n.isPrivate()) && ((k = n.getGuildId?.() ?? null), J(), !0);
+                  return !(null == n || n.isPrivate()) && ((k = n.getGuildId?.() ?? null), Z(), !0);
               }),
               USER_GUILD_SETTINGS_CHANNEL_UPDATE: es(function (e) {
-                  return er(e.channelId);
+                  return el(e.channelId);
               }),
               USER_GUILD_SETTINGS_GUILD_UPDATE: es(function (e) {
                   let t = e.guildId,
                       n = !1;
                   for (let e of H.getSortedChannels())
-                      e.candidate.guildId === t && (n = er(e.candidate.channelId) || n);
+                      e.candidate.guildId === t && (n = el(e.candidate.channelId) || n);
                   for (let e of B.getSortedChannels())
-                      e.candidate.guildId === t && (n = er(e.candidate.channelId) || n);
+                      e.candidate.guildId === t && (n = el(e.candidate.channelId) || n);
                   return n;
               }),
               USER_GUILD_SETTINGS_GUILD_AND_CHANNELS_UPDATE: es(function (e) {
                   let t = e.guildId,
                       n = !1;
                   for (let e of H.getSortedChannels())
-                      e.candidate.guildId === t && (n = er(e.candidate.channelId) || n);
+                      e.candidate.guildId === t && (n = el(e.candidate.channelId) || n);
                   for (let e of B.getSortedChannels())
-                      e.candidate.guildId === t && (n = er(e.candidate.channelId) || n);
+                      e.candidate.guildId === t && (n = el(e.candidate.channelId) || n);
                   return n;
               }),
               LOGOUT: es(function () {

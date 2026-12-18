@@ -22,17 +22,17 @@ t.d(
                     description: g,
                     userCount: C,
                     onClick: x,
-                    highlight: f,
-                    onDismiss: p,
+                    highlight: p,
+                    onDismiss: f,
                 } = e,
                 E = l.useCallback(
                     (e) => {
-                        (e.stopPropagation(), p?.());
+                        (e.stopPropagation(), f?.());
                     },
-                    [p],
+                    [f],
                 );
             return (0, i.jsxs)(o.D, {
-                className: a()(h.kL, n, null != f && { [h.U6]: f }),
+                className: a()(h.kL, n, null != p && { [h.U6]: p }),
                 onClick: x,
                 children: [
                     (0, i.jsx)("div", { className: a()(h.Kk, t), children: s }),
@@ -66,7 +66,7 @@ t.d(
                                 : null,
                         ],
                     }),
-                    null != p
+                    null != f
                         ? (0, i.jsx)("div", { className: h.r, children: (0, i.jsx)(r.J, { size: "xs", onClick: E }) })
                         : (0, i.jsx)(d.ChevronSmallRightIcon, { size: "xs", color: "currentColor", className: h.OW }),
                 ],

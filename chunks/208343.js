@@ -1,13 +1,13 @@
-var i = n(855986),
-    r = n(531685),
-    l = n(3137);
-n.d(
-    t,
+var n = i(855986),
+    s = i(531685),
+    o = i(3137);
+i.d(
+    e,
     {},
     {
-        A: function (e) {
-            let t = (0, i.bG)([r.A], () => r.A.isFocused());
-            return (0, i.bG)([l.A], () => (l.A.isEnabled({ shakeLocation: e }) && t ? l.A.shakeIntensity : 0));
+        A: function (t) {
+            let e = (0, n.bG)([s.A], () => s.A.isFocused());
+            return (0, n.bG)([o.A], () => (o.A.isEnabled({ shakeLocation: t }) && e ? o.A.shakeIntensity : 0));
         },
     },
 );

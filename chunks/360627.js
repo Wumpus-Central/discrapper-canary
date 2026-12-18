@@ -1,5 +1,5 @@
-var l = n(621466),
-    i = n(832628),
+var i = n(621466),
+    l = n(832628),
     s = n(129230),
     r = n(415078),
     o = n(652215),
@@ -13,14 +13,14 @@ n.d(
     {
         V$: function (e) {
             switch (e) {
-                case i.Z2.FAVORITE:
+                case l.Z2.FAVORITE:
                     return "favorites";
-                case i.Z2.RECENT:
+                case l.Z2.RECENT:
                     return "recent";
-                case i.Z2.GUILD:
-                case i.Z2.EMPTY_GUILD_UPSELL:
+                case l.Z2.GUILD:
+                case l.Z2.EMPTY_GUILD_UPSELL:
                     return "guild";
-                case i.Z2.PACK:
+                case l.Z2.PACK:
                     return "pack";
                 default:
                     return e.toLowerCase();
@@ -48,8 +48,8 @@ n.d(
             let {
                 location: t,
                 tab: n,
-                collapsed: l,
-                section: i,
+                collapsed: i,
+                section: l,
                 sectionIndex: r,
                 source: a,
                 guildId: c = null,
@@ -59,11 +59,11 @@ n.d(
             s.default.track(o.HAw.EXPRESSION_PICKER_CATEGORY_COLLAPSE_TOGGLED, {
                 location: t,
                 tab: n,
-                collapsed: l,
+                collapsed: i,
                 guild_id: c,
                 sticker_pack_id: u,
                 num_expressions: d,
-                section: i,
+                section: l,
                 section_index: r,
                 source: a,
             });
@@ -71,8 +71,8 @@ n.d(
         t_: function (e, t) {
             let {
                 location: n,
-                tab: l,
-                section: i,
+                tab: i,
+                section: l,
                 categoryIndex: r,
                 numCategories: a,
                 guildId: u = null,
@@ -81,22 +81,22 @@ n.d(
             } = t;
             s.default.track(o.HAw.EXPRESSION_PICKER_CATEGORY_SELECTED, {
                 location: n,
-                tab: l,
+                tab: i,
                 guild_id: u,
                 sticker_pack_id: d,
                 num_expressions: m,
-                section: i,
+                section: l,
                 category_index: r,
                 num_categories: a,
                 num_visible_categories: (function (e) {
                     let t = e.closest('[role="list"]'),
                         n = t?.parentElement;
                     if (null == t || null == n) return null;
-                    let { top: l, bottom: i } = n.getBoundingClientRect(),
+                    let { top: i, bottom: l } = n.getBoundingClientRect(),
                         s = 0;
                     for (let e of t.querySelectorAll('[role="listitem"]')) {
                         let t = e.getBoundingClientRect();
-                        0 !== t.height && t.top >= l - 1 && t.bottom <= i + 1 && (s += 1);
+                        0 !== t.height && t.top >= i - 1 && t.bottom <= l + 1 && (s += 1);
                     }
                     return s;
                 })(e.currentTarget),
@@ -105,7 +105,7 @@ n.d(
         },
         zs: function (e) {
             if ("keyboard" === c(e)) return "keyboard";
-            let t = (0, l.vq)(e.target, Element) ? e.target : null;
+            let t = (0, i.vq)(e.target, Element) ? e.target : null;
             return t?.closest(`[${r.Q}]`) != null ? "preview" : "header";
         },
     },

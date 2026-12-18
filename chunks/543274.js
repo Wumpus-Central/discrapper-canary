@@ -13,13 +13,13 @@ var i = t(477900),
     g = t(688810),
     C = t(975412),
     x = t(384059),
-    f = t(379848),
-    p = t(267102),
+    p = t(379848),
+    f = t(267102),
     E = t(421773),
     I = t(168754),
     N = t(376086),
-    v = t(652215),
-    j = t(49999),
+    j = t(652215),
+    v = t(49999),
     _ = t(146587);
 t.d(
     n,
@@ -27,13 +27,13 @@ t.d(
     {
         K: function (e) {
             let { channel: n, idle: t, whichPopoutIsOpen: S, setWhichPopoutIsOpen: T } = e,
-                b = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
-                O = (0, A.et)(n.id),
-                y = (0, A.dL)(O),
-                R = O !== A.xy.CAN_LAUNCH || b,
+                O = (0, s.bG)([u.Ay], () => u.Ay.isLaunchingActivity()),
+                b = (0, A.et)(n.id),
+                y = (0, A.dL)(b),
+                R = b !== A.xy.CAN_LAUNCH || O,
                 { isHovered: D, setIsHovered: M, onMouseEnter: P, onMouseLeave: L } = (0, E.A)(200, 300),
-                G = (0, d.b)({ surface: c.YI.VOICE_LAUNCHER }),
-                U = (0, s.bG)(
+                U = (0, d.b)({ surface: c.YI.VOICE_LAUNCHER }),
+                G = (0, s.bG)(
                     [u.Ay],
                     () => null != u.Ay.getSelfEmbeddedActivityForLocation(u.Ay.getConnectedActivityLocation()),
                 ),
@@ -44,7 +44,7 @@ t.d(
                     },
                     [P],
                 ),
-                B = (0, p.Us)() === v.BRT.POPOUT,
+                B = (0, f.Us)() === j.BRT.POPOUT,
                 { parentAnalyticsLocation: w, newestAnalyticsLocation: H } = (0, g.Ay)(),
                 K = l.useCallback(() => {
                     ((0, x.XJ)(w, x.OP.ACTIVITY),
@@ -54,17 +54,17 @@ t.d(
                             analyticsLocation: H,
                         }));
                 }, [n, B, H, w]),
-                F = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
-                Y = l.useRef(!1),
+                Y = R ? [] : [a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP],
+                F = l.useRef(!1),
                 X = l.useRef(null);
-            return (0, i.jsx)(f.Ay, {
-                contentTypes: F,
+            return (0, i.jsx)(p.Ay, {
+                contentTypes: Y,
                 children: (e) => {
                     let { visibleContent: l, markAsDismissed: s } = e,
                         c = l === a.M.VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP && !t && !D;
                     return (
-                        Y.current && !c && s(j.i.AUTO_DISMISS),
-                        Y.current !== c && (Y.current = c),
+                        F.current && !c && s(v.i.AUTO_DISMISS),
+                        F.current !== c && (F.current = c),
                         (0, i.jsx)(r.Y, {
                             targetElementRef: X,
                             fixed: !0,
@@ -89,14 +89,14 @@ t.d(
                                           onMouseEnter: P,
                                           onMouseLeave: L,
                                           isHovered: D,
-                                          onClick: () => s(j.i.UNKNOWN),
+                                          onClick: () => s(v.i.UNKNOWN),
                                       })
                                     : (0, i.jsx)(i.Fragment, {});
                             },
                             children: () =>
-                                (0, i.jsx)(f.GY, {
+                                (0, i.jsx)(p.GY, {
                                     contentType: a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE,
-                                    latestVersion: G,
+                                    latestVersion: U,
                                     children: (e) => {
                                         let { visibleContent: n, markAsDismissed: t } = e;
                                         return (0, i.jsxs)(i.Fragment, {
@@ -111,15 +111,15 @@ t.d(
                                                             disabled: R,
                                                             "aria-label": y,
                                                             label: k ? void 0 : y,
-                                                            isActivityActive: U,
+                                                            isActivityActive: G,
                                                             onClick: () => {
                                                                 (K(),
                                                                     l ===
                                                                         a.M
                                                                             .VOICE_PANEL_ACTIVITIES_SHAPES_BUTTON_EDUCATION_TOOLTIP &&
-                                                                        s(j.i.TAKE_ACTION),
+                                                                        s(v.i.TAKE_ACTION),
                                                                     n === a.M.ACTIVITIES_VOICE_LAUNCHER_BADGE &&
-                                                                        t(j.i.TAKE_ACTION));
+                                                                        t(v.i.TAKE_ACTION));
                                                             },
                                                             onMouseEnter: V,
                                                             onMouseLeave: L,

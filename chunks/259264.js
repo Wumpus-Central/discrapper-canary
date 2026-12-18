@@ -27,8 +27,8 @@ let v = r.memo(function (e) {
             paused: E = !1,
             hidden: C = !1,
             children: j,
-            onVideoElement: b,
-            streamPreviewURL: I,
+            onVideoElement: I,
+            streamPreviewURL: b,
             videoSpinnerContext: S,
             userId: y,
             streamKey: N,
@@ -88,7 +88,7 @@ let v = r.memo(function (e) {
                     streamId: t,
                     onResize: T,
                     onReady: P,
-                    onVideoElement: b,
+                    onVideoElement: I,
                     paused: E,
                 }),
             j,
@@ -100,8 +100,8 @@ let v = r.memo(function (e) {
                           w &&
                           (0, i.jsxs)(r.Fragment, {
                               children: [
-                                  null != I
-                                      ? (0, i.jsx)("img", { src: I, alt: "", className: A.previewImage })
+                                  null != b
+                                      ? (0, i.jsx)("img", { src: b, alt: "", className: A.previewImage })
                                       : (0, i.jsx)("div", {
                                             className: A.emptyPreviewWrapper,
                                             style: { aspectRatio: _ },

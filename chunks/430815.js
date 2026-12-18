@@ -1,4 +1,4 @@
-p.exports = {
+e.exports = {
     iE: "wrapper_RcIw1d",
     iJ: "innerWrapper_RcIw1d",
     OA: "guildInfo_RcIw1d",

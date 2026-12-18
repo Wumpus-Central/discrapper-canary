@@ -17,12 +17,12 @@ function c(e) {
         }),
         n = (0, r.bG)([o.A], () => o.A.getMarketingPromotionForEligibility(t?.promotionId ?? "")),
         c = n?.endDate,
-        s = l.useMemo(() => {
+        d = l.useMemo(() => {
             let e = { endDate: c, expired: !1 },
                 t = { endDate: c, expired: !0 };
             return () => (null != c && c.getTime() <= Date.now() ? t : e);
         }, [c]),
-        d = l.useCallback(
+        s = l.useCallback(
             (e) => {
                 let t;
                 if (null == c) return () => {};
@@ -37,7 +37,7 @@ function c(e) {
             },
             [c],
         );
-    return l.useSyncExternalStore(d, s, s).expired ? null : t;
+    return l.useSyncExternalStore(s, d, d).expired ? null : t;
 }
 n.d(
     t,

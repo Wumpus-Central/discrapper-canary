@@ -40,8 +40,8 @@ var P = n(362280),
     B = n(920050),
     V = n(852218),
     Y = n(52530),
-    D = n(824614),
-    w = n(398523),
+    w = n(824614),
+    D = n(398523),
     H = n(881373),
     G = n(116420),
     X = n(652215),
@@ -107,7 +107,7 @@ let eE = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
             eg = r.useRef(null),
             eN = (0, T.b)("bento_box"),
             ex = (function () {
-                let { enabled: e } = w.A.useConfig({ location: "useRecurring3PModalEligiblePartnerIds" }),
+                let { enabled: e } = D.A.useConfig({ location: "useRecurring3PModalEligiblePartnerIds" }),
                     t = (0, H.YS)({ location: "useRecurring3PModalEligiblePartnerIds" }).functionalityEnabled,
                     { enabled: n } = G.A.useConfig({ location: "useRecurring3PModalEligiblePartnerIds" });
                 return r.useMemo(() => {
@@ -316,7 +316,7 @@ let eE = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     previewImage: eR[p.N.THREE_P_PROMOTIONS].thumbnail,
                     videoUrl: eR[p.N.THREE_P_PROMOTIONS].assetUrl,
                     onClick: () =>
-                        (0, D.P)({
+                        (0, w.P)({
                             analyticsLocations: f,
                             partnerIds: ex,
                             isLocked: !0,
@@ -358,7 +358,7 @@ let eE = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     descriptionCta: _.intl.string(W.default.VwLXyT),
                     containerClassName: ec.youtubeGradient,
                     onClick: () => {
-                        (0, D.P)({
+                        (0, w.P)({
                             analyticsLocations: f,
                             partnerIds: [V.NC],
                             isLocked: !0,
@@ -381,7 +381,7 @@ let eE = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                     descriptionCta: _.intl.string(ea.default.WMK6Pg),
                     containerClassName: ec.voicemodGradient,
                     onClick: () =>
-                        (0, D.P)({
+                        (0, w.P)({
                             analyticsLocations: f,
                             partnerIds: [V.uV],
                             isLocked: !0,
@@ -442,7 +442,7 @@ let eE = new Set([p.N.YOUTUBE, p.N.XBOX_PARTNER_PASS, p.N.CODE_BLURPLE, p.N.THRE
                 let t = (0, H.YS)({ location: "bento_box" }).functionalityEnabled,
                     n = (0, Q.m)({ location: "bento_box" }),
                     a = (0, T.b)("bento_box"),
-                    { enabled: s } = w.A.useConfig({ location: "bento_box" }),
+                    { enabled: s } = D.A.useConfig({ location: "bento_box" }),
                     i = null != (0, Y.qN)("bento_box"),
                     r = (0, x.A)("bento_box"),
                     { enabled: l } = G.A.useConfig({ location: "bento_box" }),

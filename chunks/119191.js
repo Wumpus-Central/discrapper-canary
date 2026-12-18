@@ -8,8 +8,8 @@ var l = i(855986),
     u = i(780964),
     c = i(766075),
     d = i(22802),
-    A = i(146587),
-    f = i(414981);
+    f = i(146587),
+    A = i(414981);
 function p(t) {
     let {
             keybind: e,
@@ -28,25 +28,25 @@ function p(t) {
               variant: "footnote/semibold",
               color: p ? "text-feedback-warning" : "text-muted",
               children: I
-                  ? A.intl.format(A.t.MVS9pV, {
+                  ? f.intl.format(f.t.MVS9pV, {
                         onSettingsClick: (t) => {
                             (t.stopPropagation(),
                                 (0, s.A)(void 0, !0),
                                 (0, c.openUserSettings)(u.WebUserSettings.OVERLAY_PANEL));
                         },
                     })
-                  : A.intl.string(A.t.PIeSHF),
+                  : f.intl.string(f.t.PIeSHF),
           })
         : y
           ? (0, n.jsx)("div", {
-                className: f.FH,
-                children: A.intl.format(i, {
+                className: A.FH,
+                children: f.intl.format(i, {
                     keybind: e,
                     keybindHook: (t) => (0, n.jsx)(d.G, { keybind: e, className: m }, e.join("+")),
                 }),
             })
           : (0, n.jsx)(n.Fragment, {
-                children: A.intl.format(i, {
+                children: f.intl.format(i, {
                     keybind: e,
                     keybindHook: (t) => (0, n.jsx)(d.b, { keybind: e }, e.join("+")),
                 }),

@@ -1,4 +1,4 @@
-t.d(n, { K: () => C, A: () => E });
+t.d(n, { K: () => _, A: () => E });
 var l = t(477900);
 t(582128);
 var a = t(503698),
@@ -47,8 +47,8 @@ function N(e) {
 }
 var I = t(713290);
 t(518477);
-var _ = t(881518);
-function C(e) {
+var C = t(881518);
+function _(e) {
     let {
             children: n,
             title: t,
@@ -59,34 +59,34 @@ function C(e) {
             badgeImage: v,
             badgeName: y,
             progressCircle: j,
-            rarity: C,
+            rarity: _,
             isAnimated: E = !1,
             unlock: S,
             isUnlockPending: R = !1,
             targetElementRef: O,
-            onShow: B,
-            position: D = "top",
-            shouldShow: P,
+            onShow: P,
+            position: B = "top",
+            shouldShow: D,
         } = e,
         T = E && null == j && null == S,
-        U = r()({ [_.ce]: null != S || R, [_.Yb]: S?.isStarted }),
+        U = r()({ [C.ce]: null != S || R, [C.Yb]: S?.isStarted }),
         {
             tooltipId: w,
             isVisible: k,
             targetElementRef: G,
             trigger: M,
-        } = (0, s.D)({ children: n, targetElementRef: O, delay: 300, onTooltipShow: B, shouldShow: P }),
-        $ = null != C && C !== i.x.COMMON,
+        } = (0, s.D)({ children: n, targetElementRef: O, delay: 300, onTooltipShow: P, shouldShow: D }),
+        $ = null != _ && _ !== i.x.COMMON,
         L = (0, l.jsxs)(
             "div",
             {
-                className: _.Qs,
+                className: C.Qs,
                 style: S?.timingStyle,
                 "data-mana-component": "mini-premium-tooltip",
                 children: [
-                    $ && (0, l.jsx)("div", { className: _.xV, children: (0, l.jsx)(N, { rarity: C }) }),
+                    $ && (0, l.jsx)("div", { className: C.xV, children: (0, l.jsx)(N, { rarity: _ }) }),
                     (0, l.jsx)("div", {
-                        className: r()(_.fA, { [_.qJ]: T, [_.yH]: R }),
+                        className: r()(C.fA, { [C.qJ]: T, [C.yH]: R }),
                         "aria-hidden": !0,
                         children:
                             null != S
@@ -103,31 +103,31 @@ function C(e) {
                     (0, l.jsxs)(o.B, {
                         gap: 4,
                         align: "center",
-                        className: _.i8,
+                        className: C.i8,
                         children: [
                             null != a &&
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/medium",
                                     color: "text-subtle",
-                                    className: r()(_.UP, U),
+                                    className: r()(C.UP, U),
                                     children: a,
                                 }),
                             (0, l.jsx)(u.D, {
                                 variant: "display-sm",
                                 color: "text-strong",
-                                className: r()(_.DD, { [_.x$]: "nitro" === A }, U),
+                                className: r()(C.DD, { [C.x$]: "nitro" === A }, U),
                                 children: t,
                             }),
                             null != p &&
                                 (0, l.jsx)(d.E, {
                                     variant: "body-sm/medium",
                                     color: "text-subtle",
-                                    className: r()(_.rf, U),
+                                    className: r()(C.rf, U),
                                     children: p,
                                 }),
                             null != S &&
                                 (0, l.jsx)("div", {
-                                    className: r()(_.BI, { [_.Dp]: S.isStarted }),
+                                    className: r()(C.BI, { [C.Dp]: S.isStarted }),
                                     children: (0, l.jsx)(d.E, {
                                         variant: "body-sm/normal",
                                         color: "text-default",
@@ -138,7 +138,7 @@ function C(e) {
                     }),
                     null != S &&
                         (0, l.jsxs)("div", {
-                            className: _.VU,
+                            className: C.VU,
                             children: [
                                 (0, l.jsx)(c.N, {}),
                                 (0, l.jsx)(d.E, {
@@ -162,7 +162,7 @@ function C(e) {
                           isRendered: !0,
                           targetElementRef: G,
                           content: L,
-                          position: D,
+                          position: B,
                           align: "center",
                           animationStyle: e,
                           positionKey: (0, x.Xj)(t),
@@ -172,4 +172,4 @@ function C(e) {
         );
     return (0, l.jsxs)(l.Fragment, { children: [M, (0, l.jsx)(h.A, { id: w, children: H }), V] });
 }
-let E = C;
+let E = _;

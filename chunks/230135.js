@@ -1,13 +1,13 @@
-var i = n(73153);
-n.d(
+var c = _(73153);
+_.d(
     t,
     {},
     {
         O: function () {
-            i.h.dispatch({ type: "APPLIED_GUILD_BOOST_COUNT_RESET" });
+            c.h.dispatch({ type: "APPLIED_GUILD_BOOST_COUNT_RESET" });
         },
-        u: function (e, t) {
-            i.h.dispatch({ type: "APPLIED_GUILD_BOOST_COUNT_UPDATE", guildId: e, premiumCount: t });
+        u: function (p, t) {
+            c.h.dispatch({ type: "APPLIED_GUILD_BOOST_COUNT_UPDATE", guildId: p, premiumCount: t });
         },
     },
 );

@@ -24,12 +24,12 @@ e.d(
                 { data: N } = (0, u.YY)(n),
                 C = (0, s.JC)(N),
                 { themeType: h } = (0, m.E)(),
-                v = h === f.d.MODAL_V2,
+                S = h === f.d.MODAL_V2,
                 y = (0, A.o)(E?.application_id ?? n),
-                S = C && v && null != N && !y,
-                j = S ? [i.M.CLOUD_PLAY_NEW_BADGE] : [],
+                v = C && S && null != N && !y,
+                j = v ? [i.M.CLOUD_PLAY_NEW_BADGE] : [],
                 [O] = (0, d.kn)(j);
-            return S
+            return v
                 ? (0, l.jsxs)(l.Fragment, {
                       children: [
                           (0, l.jsx)(x.A, { className: _.Xl }),

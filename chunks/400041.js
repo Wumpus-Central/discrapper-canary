@@ -1,7 +1,7 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(503698),
-    s = n.n(i),
+var l = n(503698),
+    s = n.n(l),
     r = n(206471),
     o = n(834730),
     a = n(194261),
@@ -19,7 +19,7 @@ n.d(
             let t,
                 n,
                 {
-                    className: i,
+                    className: l,
                     guild: r,
                     isSelected: h = !0,
                     shouldAnimate: E = !0,
@@ -28,14 +28,14 @@ n.d(
                 } = e,
                 A = (0, u.Iv)(r, I, E && h),
                 y = (0, u.Rb)(r);
-            return (0, l.jsxs)("div", {
-                className: s()(d.Vs, i),
+            return (0, i.jsxs)("div", {
+                className: s()(d.Vs, l),
                 children: [
-                    (0, l.jsx)("div", {
+                    (0, i.jsx)("div", {
                         className: d.Kk,
                         children:
                             null == A
-                                ? (0, l.jsx)(o.E, {
+                                ? (0, i.jsx)(o.E, {
                                       variant: m,
                                       color: "text-default",
                                       className: d.Hj,
@@ -46,12 +46,12 @@ n.d(
                                       },
                                       children: y,
                                   })
-                                : (0, l.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
+                                : (0, i.jsx)("img", { alt: r.name, src: A, className: d.Sl }),
                     }),
                     p
-                        ? (0, l.jsx)("div", {
+                        ? (0, i.jsx)("div", {
                               className: d.NE,
-                              children: (0, l.jsx)(a.LockIcon, {
+                              children: (0, i.jsx)(a.LockIcon, {
                                   size: "custom",
                                   color: "currentColor",
                                   width: 10,

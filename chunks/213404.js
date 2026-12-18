@@ -1,77 +1,77 @@
-var t = i(477900),
-    l = i(582128),
-    a = i(503698),
-    n = i.n(a),
-    c = i(855986),
-    o = i(573435),
-    r = i(696451),
-    d = i(486020),
-    u = i(392054),
-    h = i(125805),
-    p = i(532406);
-i.d(
-    s,
+var a = s(477900),
+    t = s(582128),
+    l = s(503698),
+    c = s.n(l),
+    n = s(855986),
+    o = s(573435),
+    r = s(696451),
+    u = s(486020),
+    d = s(392054),
+    h = s(125805),
+    p = s(532406);
+s.d(
+    i,
     {},
     {
         A: function (e) {
             let {
-                    section: s,
-                    channel: { guild_id: i },
-                    isSelected: a,
-                    width: A,
-                    height: b,
-                    className: g,
-                    selectable: w = !1,
+                    section: i,
+                    channel: { guild_id: s },
+                    isSelected: l,
+                    width: b,
+                    height: k,
+                    className: A,
+                    selectable: C = !1,
                     isSquircle: I,
-                    onFocus: k,
-                    onBlur: C,
-                    onMouseOver: m,
-                    onMouseLeave: v,
-                    ...N
+                    onFocus: m,
+                    onBlur: g,
+                    onMouseOver: w,
+                    onMouseLeave: N,
+                    ...v
                 } = e,
-                [x, f] = l.useState(!1),
-                E = l.useCallback(() => {
-                    (f(!0), k?.());
-                }, [k]),
-                L = l.useCallback(() => {
-                    (f(!1), C?.());
-                }, [C]),
-                y = l.useCallback(() => {
-                    (f(!0), m?.());
+                [y, x] = t.useState(!1),
+                E = t.useCallback(() => {
+                    (x(!0), m?.());
                 }, [m]),
-                j = l.useCallback(() => {
-                    (f(!1), v?.());
-                }, [v]),
-                T = (0, c.bG)([r.Ay], () =>
-                    s.application?.bot?.id != null ? r.Ay.getMember(i, s.application?.bot?.id) : null,
+                L = t.useCallback(() => {
+                    (x(!1), g?.());
+                }, [g]),
+                f = t.useCallback(() => {
+                    (x(!0), w?.());
+                }, [w]),
+                j = t.useCallback(() => {
+                    (x(!1), N?.());
+                }, [N]),
+                _ = (0, n.bG)([r.Ay], () =>
+                    i.application?.bot?.id != null ? r.Ay.getMember(s, i.application?.bot?.id) : null,
                 ),
-                _ = l.useMemo(
+                F = t.useMemo(
                     () =>
-                        s.type === u.Hf.APPLICATION
-                            ? d.Ay.getApplicationIconURL({
-                                  id: s.id,
-                                  icon: s.icon,
-                                  bot: s.application?.bot,
+                        i.type === d.Hf.APPLICATION
+                            ? u.Ay.getApplicationIconURL({
+                                  id: i.id,
+                                  icon: i.icon,
+                                  bot: i.application?.bot,
                                   botIconFirst: !0,
-                                  guildMember: T,
-                                  size: A,
+                                  guildMember: _,
+                                  size: b,
                               })
                             : p,
-                    [s, A, T],
+                    [i, b, _],
                 );
-            return (0, t.jsx)("div", {
-                ...N,
-                className: n()(h.iE, g, { [h.rb]: w, [h.wH]: w && a }),
+            return (0, a.jsx)("div", {
+                ...v,
+                className: c()(h.iE, A, { [h.rb]: C, [h.wH]: C && l }),
                 onFocus: E,
                 onBlur: L,
-                onMouseOver: y,
+                onMouseOver: f,
                 onMouseLeave: j,
-                children: (0, t.jsx)(o.Ay, {
+                children: (0, a.jsx)(o.Ay, {
                     className: h.dK,
-                    mask: I || (w && (a || x)) ? o.hW.SQUIRCLE : o.hW.AVATAR_DEFAULT,
-                    width: A,
-                    height: b,
-                    children: (0, t.jsx)("img", { alt: "", className: h.Kk, style: { width: A, height: b }, src: _ }),
+                    mask: I || (C && (l || y)) ? o.hW.SQUIRCLE : o.hW.AVATAR_DEFAULT,
+                    width: b,
+                    height: k,
+                    children: (0, a.jsx)("img", { alt: "", className: h.Kk, style: { width: b, height: k }, src: F }),
                 }),
             });
         },

@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     uM: "share_xvJRtY",
     wx: "header_xvJRtY",
     R_: "heading_xvJRtY",

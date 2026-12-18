@@ -1,4 +1,4 @@
-n.exports = {
+a.exports = {
     EJ: "uploadInput_YeZ5Kj",
     T3: "uploadIcon_YeZ5Kj",
     Fg: "fileInput_YeZ5Kj",

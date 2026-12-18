@@ -1,7 +1,7 @@
 var i = t(477900),
     l = t(582128),
-    a = t(855986),
-    r = t(206248),
+    r = t(855986),
+    a = t(206248),
     o = t(597770),
     s = t(406810),
     c = t(475743),
@@ -18,15 +18,15 @@ t.d(
         A: function (e) {
             let { onComplete: n, onCheckItOutClick: t, markAsDismissed: A, coachmarkConfig: b, children: p } = e,
                 h = (0, d.T)(b?.asset),
-                { enabled: k } = C.J.useConfig({ location: "GiftPromotionPopout" }),
-                I = (0, a.bG)([f.A], () => f.A.getGiftPromotion()),
-                T = (0, u.dA)(I?.endDate),
+                { enabled: I } = C.J.useConfig({ location: "GiftPromotionPopout" }),
+                k = (0, r.bG)([f.A], () => f.A.getGiftPromotion()),
+                T = (0, u.dA)(k?.endDate),
                 N = null != T,
-                j = (0, c.Ay)(N),
-                x = l.useRef(null);
+                x = (0, c.Ay)(N),
+                j = l.useRef(null);
             l.useEffect(() => {
-                !0 !== j || N || (n(), A(g.i.AUTO_DISMISS));
-            }, [j, N, n, A]);
+                !0 !== x || N || (n(), A(g.i.AUTO_DISMISS));
+            }, [x, N, n, A]);
             let _ = {
                 text: m.intl.string(m.t.Ve9Ge6),
                 icon: o.GiftIcon,
@@ -36,9 +36,9 @@ t.d(
             };
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    (0, i.jsx)("div", { ref: x, children: p }),
-                    (0, i.jsx)(r.H, {
-                        targetElementRef: x,
+                    (0, i.jsx)("div", { ref: j, children: p }),
+                    (0, i.jsx)(a.H, {
+                        targetElementRef: j,
                         shouldShow: !0,
                         disableMediaViewer: !0,
                         position: "top",
@@ -47,7 +47,7 @@ t.d(
                         body: b?.body ?? "",
                         assetUrl: h ?? "",
                         badge:
-                            k && null != T
+                            I && null != T
                                 ? { type: { text: T.toUpperCase() }, variant: "primary", icon: s.ClockIcon }
                                 : void 0,
                         action: _,

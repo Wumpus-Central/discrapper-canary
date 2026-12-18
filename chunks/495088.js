@@ -1,4 +1,4 @@
-n.exports = {
+e.exports = {
     gM: "channelTextArea_2x8-Qn",
     mr: "highlighted_2x8-Qn",
     z3: "error_2x8-Qn",

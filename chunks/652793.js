@@ -22,15 +22,15 @@ n.d(
                     selected: g,
                     trailing: A,
                     background: p,
-                    showUnread: f = !1,
-                    ref: C,
+                    showUnread: C = !1,
+                    ref: f,
                     "aria-label": E,
                     ..._
                 } = e,
                 I = (0, r.rm)(t),
                 x = E ?? (0, a.O)(m) ?? "";
             return (0, i.jsx)("li", {
-                ref: C,
+                ref: f,
                 children: (0, i.jsxs)(o.s, {
                     ..._,
                     buttonProps: { ...I, id: t, role: "button" },
@@ -48,7 +48,7 @@ n.d(
                     className: s()(c.fx, u.iE, { [u.J1]: g }, n),
                     children: [
                         p,
-                        f ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
+                        C ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
                         (0, i.jsxs)("div", {
                             className: s()([u.nf, u.ae, l]),
                             children: [

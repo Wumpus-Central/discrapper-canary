@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Qs: "content_d6Z3Ps",
     wx: "header_d6Z3Ps",
     Qq: "text_d6Z3Ps",

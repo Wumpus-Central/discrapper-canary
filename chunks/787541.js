@@ -1,23 +1,23 @@
-var i = n(620632),
-    r = n(73153),
-    l = n(652215);
-n.d(
-    t,
+var n = i(620632),
+    s = i(73153),
+    o = i(652215);
+i.d(
+    e,
     {},
     {
-        WU: function (e, t) {
-            r.h.dispatch({ type: "TUTORIAL_INDICATOR_SHOW", tutorialId: e, renderData: t });
+        WU: function (t, e) {
+            s.h.dispatch({ type: "TUTORIAL_INDICATOR_SHOW", tutorialId: t, renderData: e });
         },
-        X8: function (e) {
-            (r.h.dispatch({ type: "TUTORIAL_INDICATOR_DISMISS", tutorialId: e }),
-                i.Bo.put({ url: l.Rsh.TUTORIAL_INDICATOR(e), oldFormErrors: !0, rejectWithError: !0 }));
+        X8: function (t) {
+            (s.h.dispatch({ type: "TUTORIAL_INDICATOR_DISMISS", tutorialId: t }),
+                n.Bo.put({ url: o.Rsh.TUTORIAL_INDICATOR(t), oldFormErrors: !0, rejectWithError: !0 }));
         },
-        jD: function (e) {
-            r.h.dispatch({ type: "TUTORIAL_INDICATOR_HIDE", tutorialId: e });
+        jD: function (t) {
+            s.h.dispatch({ type: "TUTORIAL_INDICATOR_HIDE", tutorialId: t });
         },
         n7: function () {
-            (r.h.dispatch({ type: "TUTORIAL_INDICATOR_SUPPRESS_ALL" }),
-                i.Bo.post({ url: l.Rsh.TUTORIAL_INDICATORS_SUPPRESS, oldFormErrors: !0, rejectWithError: !0 }));
+            (s.h.dispatch({ type: "TUTORIAL_INDICATOR_SUPPRESS_ALL" }),
+                n.Bo.post({ url: o.Rsh.TUTORIAL_INDICATORS_SUPPRESS, oldFormErrors: !0, rejectWithError: !0 }));
         },
     },
 );

@@ -1,5 +1,5 @@
 let i, r, a, s, l, o, d, u, c, _, E, f;
-(n.d(t, { fc: () => e5, Ay: () => nk, hp: () => no }), n(323874), n(14289), n(35956), n(321073));
+(n.d(t, { fc: () => e8, Ay: () => nk, hp: () => no }), n(323874), n(14289), n(35956), n(321073));
 var A,
     h = n(823598),
     I = n(626584),
@@ -304,14 +304,14 @@ let eq = new I.A("MediaEngineStore"),
     e2 = 30 * ew.A.Millis.SECOND,
     e3 = "https://ciscobinary.openh264.org/libopenh264-2.7.0-linux64.8.so.bz2",
     e6 = 0;
-var e5 =
+var e8 =
     (((A = {}).WEBCAM = "WEBCAM"),
     (A.INTEGRATED = "INTEGRATED"),
     (A.BLUETOOTH = "BLUETOOTH"),
     (A.AIRPLAY = "AIRPLAY"),
     (A.HEADSET = "HEADSET"),
     A);
-function e8() {
+function e5() {
     return {
         mode: eb.TBI.VOICE_ACTIVITY,
         modeOptions: {
@@ -458,7 +458,7 @@ function t2(e) {
 function t3() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT,
         t = tt[e];
-    return (null == t && ((t = e8()), (tt[e] = t)), t);
+    return (null == t && ((t = e5()), (tt[e] = t)), t);
 }
 function t6() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT,
@@ -473,7 +473,7 @@ function t6() {
         { ...t, ...n, ...i, modeOptions: r }
     );
 }
-function t5(e) {
+function t8(e) {
     let t = t6(e.context),
         n = t.mode;
     (e.context === ez.x.DEFAULT && (0, ed.N)(e9, !1, !1),
@@ -487,7 +487,7 @@ function t5(e) {
             pttReleaseDelay: Math.round(t.modeOptions.delay),
         }));
 }
-function t8(e) {
+function t5(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 100;
     return N().clamp(e, 0, t);
 }
@@ -1017,7 +1017,7 @@ class nG extends L.Ay.Store {
             }),
             e9.on(b.bg.Connection, (e) => {
                 let t;
-                (nv(), t5(e), t4(e), nl(e));
+                (nv(), t8(e), t4(e), nl(e));
                 let n = t6();
                 (e.setAttenuation(n.attenuation, n.attenuateWhileSpeakingSelf, n.attenuateWhileSpeakingOthers),
                     e.setQoS(n.qos),
@@ -1336,7 +1336,7 @@ class nG extends L.Ay.Store {
             null != (e = D.w.get("audio")) && (D.w.set(eQ, { [ez.x.DEFAULT]: e }), D.w.remove("audio")),
             (tt = D.w.get(eQ) ?? {}),
             N().each(tt, (e) => {
-                (N().defaultsDeep(e, e8()),
+                (N().defaultsDeep(e, e5()),
                     null != e.modeOptions &&
                         "string" == typeof e.modeOptions.shortcut &&
                         (e.modeOptions.shortcut = (0, ex.OH)(e.modeOptions.shortcut)),
@@ -2122,11 +2122,11 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_SET_MODE: function (e) {
         let { context: t, mode: n, options: i } = e;
-        (n_({ mode: n, modeOptions: { ...i, updatedAt: Date.now() } }, t), e9.eachConnection(t5));
+        (n_({ mode: n, modeOptions: { ...i, updatedAt: Date.now() } }, t), e9.eachConnection(t8));
     },
     AUDIO_SET_INPUT_VOLUME: function (e) {
         let { volume: t } = e;
-        (n_({ inputVolume: t8(t) }), e9.setInputVolume(t));
+        (n_({ inputVolume: t5(t) }), e9.setInputVolume(t));
     },
     AUDIO_SET_OUTPUT_VOLUME: function (e) {
         let { volume: t } = e;
@@ -2154,7 +2154,7 @@ let nk = (i = new nG(P.h, {
         n_({ activeInputProfile: t });
         let n = t6();
         (e9.eachConnection((e) => {
-            (t5(e), nl(e));
+            (t8(e), nl(e));
         }),
             e9.setAudioInputBypassSystemProcessing(n.bypassSystemInputProcessing),
             nv());
@@ -2266,7 +2266,7 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_VOLUME_CHANGE: function (e) {
         let { inputVolume: t, outputVolume: n } = e;
-        n_({ inputVolume: t8(t), outputVolume: n });
+        n_({ inputVolume: t5(t), outputVolume: n });
     },
     AUDIO_RESET: function () {
         (D.w.remove(eQ), location.reload());
@@ -2424,7 +2424,7 @@ let nk = (i = new nG(P.h, {
         let { overrides: t } = e;
         if (__OVERLAY__) return !1;
         ((tt = Object.values(ez.x).reduce((e, n) => {
-            let i = e8();
+            let i = e5();
             return ((e[n] = N().merge(i, t[n])), e);
         }, {})),
             D.w.set(eQ, tt),
@@ -2445,7 +2445,7 @@ let nk = (i = new nG(P.h, {
     MEDIA_ENGINE_VOICE_ACTIVITY_DETECTION_ERROR: function (e) {
         return (
             e.code === ez.CO.KRISP_VAD_CPU_OVERUSE &&
-            ((t1.modeOptions = { vadUseKrisp: !1 }), e9.eachConnection((e) => t5(e)), !0)
+            ((t1.modeOptions = { vadUseKrisp: !1 }), e9.eachConnection((e) => t8(e)), !0)
         );
     },
     MEDIA_ENGINE_NOISE_CANCELLATION_ERROR_RESET: function () {

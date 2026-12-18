@@ -1,4 +1,4 @@
-o.exports = {
+t.exports = {
     zr: "root_RmOtW7",
     aV: "infoText_RmOtW7",
     OQ: "ctaContainer_RmOtW7",

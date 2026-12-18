@@ -1,6 +1,6 @@
 var i = n(582128),
-    s = n(723702),
-    l = n(475815);
+    l = n(723702),
+    s = n(475815);
 function r(e, t) {
     return null != t && (e.contains(t) || t.contains(e));
 }
@@ -10,7 +10,7 @@ let a = new (class {
     listeners = new Set();
     frame = null;
     settleTimer = null;
-    constructor(e = s.isPlatformEmbedded) {
+    constructor(e = l.isPlatformEmbedded) {
         this.desktop = e;
     }
     getSnapshot = () => this.snapshot;
@@ -21,7 +21,7 @@ let a = new (class {
         }
     );
     isFrozen(e) {
-        return this.snapshot.viewportSettling || r(e, (0, l.UE)()) || r(e, this.snapshot.frozenElement);
+        return this.snapshot.viewportSettling || r(e, (0, s.UE)()) || r(e, this.snapshot.frozenElement);
     }
     emit() {
         this.listeners.forEach((e) => e());
@@ -34,11 +34,11 @@ let a = new (class {
     }
     release = () => {
         ((this.settleTimer = null),
-            null == (0, l.UE)() &&
+            null == (0, s.UE)() &&
                 (this.frame = requestAnimationFrame(() => {
                     this.frame = requestAnimationFrame(() => {
                         ((this.frame = null),
-                            null == (0, l.UE)() &&
+                            null == (0, s.UE)() &&
                                 ((this.snapshot = { element: null, frozenElement: null, viewportSettling: !1 }),
                                 this.emit()));
                     });
@@ -46,7 +46,7 @@ let a = new (class {
     };
     update = () => {
         this.cancelSettle();
-        let e = (0, l.UE)();
+        let e = (0, s.UE)();
         ((this.snapshot = { ...this.snapshot, element: e, frozenElement: e ?? this.snapshot.frozenElement }),
             this.emit(),
             null == e &&
@@ -55,14 +55,14 @@ let a = new (class {
     };
     handleResize = () => {
         this.cancelSettle();
-        let e = (0, l.UE)(),
+        let e = (0, s.UE)(),
             t = e ?? this.snapshot.frozenElement;
         ((e === this.snapshot.element && t === this.snapshot.frozenElement && this.snapshot.viewportSettling) ||
             ((this.snapshot = { element: e, frozenElement: t, viewportSettling: !0 }), this.emit()),
             null == e && (this.settleTimer = setTimeout(this.release, 500)));
     };
     connect() {
-        let e = (0, l.a3)(document, this.update);
+        let e = (0, s.a3)(document, this.update);
         return (
             this.desktop && window.addEventListener("resize", this.handleResize, !0),
             this.update(),

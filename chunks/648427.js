@@ -1,7 +1,7 @@
 n(667532);
 var i = n(855986),
-    r = n(73153),
-    l = n(95701),
+    l = n(73153),
+    r = n(95701),
     s = n(734057),
     a = n(696451),
     o = n(71393);
@@ -9,19 +9,19 @@ let u = [],
     d = new Set(),
     c = [],
     h = new Set();
-function f(e) {
+function g(e) {
     let { channelId: t, history: n, historySet: i } = e;
     if (i.has(t)) {
         let e = n.filter((e) => e !== t);
         return (e.unshift(t), { didChange: !0, history: e, historySet: new Set([...e]) });
     }
-    let r = [t, ...n],
-        l = new Set(i);
-    return (l.add(t), r.length > 10)
-        ? ((r.length = 10), { didChange: !0, history: r, historySet: new Set([...r]) })
-        : { didChange: !0, history: r, historySet: l };
+    let l = [t, ...n],
+        r = new Set(i);
+    return (r.add(t), l.length > 10)
+        ? ((l.length = 10), { didChange: !0, history: l, historySet: new Set([...l]) })
+        : { didChange: !0, history: l, historySet: r };
 }
-class g extends i.Ay.PersistedStore {
+class f extends i.Ay.PersistedStore {
     static displayName = "RecentVoiceChannelStore";
     static persistKey = "RecentVoiceChannelStore";
     static migrations = [
@@ -50,22 +50,22 @@ class g extends i.Ay.PersistedStore {
         return c;
     }
 }
-let A = new g(r.h, {
+let A = new f(l.h, {
     POST_CONNECTION_OPEN: function () {
         ((d = new Set([...u])), (h = new Set([...c])));
     },
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         if (null == t || !s.A.getChannel(t)?.isVocal()) return !1;
-        let n = f({ channelId: t, history: u, historySet: d });
+        let n = g({ channelId: t, history: u, historySet: d });
         return ((u = n.history), (d = n.historySet), n.didChange);
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         if (null == t) return !1;
         let n = s.A.getChannel(t);
-        if (null == n || n.isVocal() || n.isPrivate() || !(0, l.ke)(n.type)) return !1;
-        let i = f({ channelId: t, history: c, historySet: h });
+        if (null == n || n.isVocal() || n.isPrivate() || !(0, r.ke)(n.type)) return !1;
+        let i = g({ channelId: t, history: c, historySet: h });
         return ((c = i.history), (h = i.historySet), i.didChange);
     },
 });

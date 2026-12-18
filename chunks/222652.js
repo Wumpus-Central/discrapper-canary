@@ -9,33 +9,33 @@ var c = i(727811),
     d = i(102488),
     u = i(631368),
     m = i(67138),
-    x = i(146587),
-    g = (((n = {}).DEFAULT = "default"), (n.SUBSCRIBE = "subscribe"), n);
+    g = i(146587),
+    x = (((n = {}).DEFAULT = "default"), (n.SUBSCRIBE = "subscribe"), n);
 i.d(
     t,
     {},
     {
-        N: g,
+        N: x,
         z: function () {
             let e,
                 t = (0, u.$)(),
-                { status: i, requestInProgress: n, redirect: g } = (0, d.L)(),
-                h = (0, o.A)(g),
+                { status: i, requestInProgress: n, redirect: x } = (0, d.L)(),
+                h = (0, o.A)(x),
                 f = (0, r.M)("xbox");
-            if (t === u.C.NO_ACCESS) return { kind: "subscribe", text: x.intl.string(x.t.sEAnVH) };
+            if (t === u.C.NO_ACCESS) return { kind: "subscribe", text: g.intl.string(g.t.sEAnVH) };
             let p = (function (e) {
                 switch (e) {
                     case c.P.NOT_CLAIMED:
                     case c.P.CLAIM_IN_PROGRESS:
-                        return { text: x.intl.string(m.default.EL3rU4) };
+                        return { text: g.intl.string(m.default.EL3rU4) };
                     case c.P.CLAIMED:
                         return {
-                            text: x.intl.string(m.default["0mQ2U6"]),
+                            text: g.intl.string(m.default["0mQ2U6"]),
                             icon: s.LinkExternalMediumIcon,
                             iconPosition: "end",
                         };
                     case c.P.CANCELLATION_IN_PROGRESS:
-                        return { text: x.intl.string(m.default.wBz9aO), disabled: !0 };
+                        return { text: g.intl.string(m.default.wBz9aO), disabled: !0 };
                 }
             })(i);
             if (t === u.C.NONE)

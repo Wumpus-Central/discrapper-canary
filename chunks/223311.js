@@ -1,12 +1,12 @@
-var n = p(855986),
-    o = p(918467);
-p.d(
-    i,
+var l = n(855986),
+    i = n(918467);
+n.d(
+    t,
     {},
     {
-        A: function (t) {
-            let i = (0, n.bG)([o.A], () => o.A.getPromotionsForApplication(t));
-            return i?.[0] ?? null;
+        A: function (e) {
+            let t = (0, l.bG)([i.A], () => i.A.getPromotionsForApplication(e));
+            return t?.[0] ?? null;
         },
     },
 );

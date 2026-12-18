@@ -18,11 +18,11 @@ function C(e) {
     let { user: t, onAcceptSuccess: i, onRejectSuccess: C, onError: E } = e,
         x = (0, f.A)(),
         [I, S] = l.useState(!1),
-        [y, b] = l.useState(!1),
-        [_, v] = l.useState(!1),
+        [b, y] = l.useState(!1),
+        [_, T] = l.useState(!1),
         [j, N] = l.useState(!1),
-        [T, M] = l.useState(!1),
-        R = I || y || _,
+        [v, M] = l.useState(!1),
+        R = I || b || _,
         D = l.useCallback(
             async (e) => {
                 if (!R) {
@@ -39,26 +39,26 @@ function C(e) {
             },
             [R, i, E],
         ),
-        k = l.useCallback(
+        L = l.useCallback(
             async (e) => {
                 if (!R) {
-                    b(!0);
+                    y(!0);
                     try {
                         (await (0, h.UK)(e), M(!0), C?.());
                     } catch (t) {
                         let e = new a.LG(t);
                         E?.(e);
                     } finally {
-                        b(!1);
+                        y(!1);
                     }
                 }
             },
             [R, C, E],
         ),
-        L = l.useCallback(
+        k = l.useCallback(
             async (e) => {
                 if (R) return;
-                b(!0);
+                y(!0);
                 let t = s()(e, 50);
                 try {
                     for (let e of t) await (0, h.ST)(e);
@@ -67,16 +67,16 @@ function C(e) {
                     let e = new a.LG(t);
                     E?.(e);
                 } finally {
-                    b(!1);
+                    y(!1);
                 }
             },
             [R, C, E],
         ),
-        P = l.useCallback(
+        O = l.useCallback(
             async (e) => {
                 if (!R) {
                     if (null != t && null == o.A.getMutualGuilds(t.id)) {
-                        v(!0);
+                        T(!0);
                         try {
                             await (0, c.A)(t.id, t.getAvatarURL(void 0, 80), {
                                 withMutualGuilds: !0,
@@ -84,7 +84,7 @@ function C(e) {
                             });
                         } catch (e) {
                         } finally {
-                            v(!1);
+                            T(!1);
                         }
                     }
                     !(function (e) {
@@ -120,7 +120,7 @@ function C(e) {
             },
             [D, R, t],
         ),
-        O = l.useCallback(
+        P = l.useCallback(
             (e, t, l) => {
                 function i(n, i) {
                     (i && d.WY.updateSetting(n),
@@ -157,14 +157,14 @@ function C(e) {
             [D],
         );
     return {
-        acceptMessageRequest: x ? P : D,
-        rejectMessageRequest: k,
-        rejectAll: L,
-        markAsNotSpam: O,
+        acceptMessageRequest: x ? O : D,
+        rejectMessageRequest: L,
+        rejectAll: k,
+        markAsNotSpam: P,
         isAcceptLoading: I,
-        isRejectLoading: y,
+        isRejectLoading: b,
         isUserProfileLoading: _,
         isOptimisticAccepted: j,
-        isOptimisticRejected: T,
+        isOptimisticRejected: v,
     };
 }

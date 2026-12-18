@@ -12,8 +12,8 @@ var i = n(73153),
     S = n(71393),
     N = n(403362),
     m = n(727419),
-    g = n(863694),
-    h = n(107795),
+    h = n(863694),
+    g = n(107795),
     _ = n(400812),
     T = n(746080),
     A = n(539916),
@@ -30,12 +30,12 @@ n.d(
         },
         CP: async function (t, e) {
             let n = a.A.getEnabled(t),
-                r = Array.from(g.A.editedDefaultChannelIds).filter((t) => null != E.A.getChannel(t)),
+                r = Array.from(h.A.editedDefaultChannelIds).filter((t) => null != E.A.getChannel(t)),
                 [d] = (0, o.ui)(t, [...r]);
             if (n && e === A.SD.ONBOARDING_DEFAULT && d.length < 0)
                 return void l.A.show({ title: f.intl.string(f.t.iLdiqY), body: f.intl.string(f.t.JOT74c) });
             try {
-                await (0, h.YN)(t, { mode: e });
+                await (0, g.YN)(t, { mode: e });
             } catch (n) {
                 let { fieldName: t, error: e } = new s.A(n).getAnyErrorMessageAndField() ?? {};
                 l.A.show({ title: f.intl.string(f.t.iLdiqY), body: [t, e].filter(N.Vq).join(": ") });

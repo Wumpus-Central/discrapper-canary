@@ -1,22 +1,22 @@
-var l = n(73153),
+var i = n(73153),
     r = n(127334),
-    i = n(365951);
-function s(e) {
-    l.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", enabled: e });
+    s = n(365951);
+function a(e) {
+    i.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", enabled: e });
 }
 n.d(
     t,
     {},
     {
         CS: function (e) {
-            l.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", size: e });
+            i.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", size: e });
         },
-        Xu: s,
+        Xu: a,
         _h: function (e) {
-            l.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", position: e });
+            i.h.dispatch({ type: "MEDIA_PIP_SETTINGS_UPDATE", position: e });
         },
         ci: function (e) {
-            ((0, r.Ly)(e), i.A.shouldShowEducation() && s(!1));
+            ((0, r.Ly)(e), s.A.shouldShowEducation() && a(!1));
         },
     },
 );

@@ -1,20 +1,20 @@
 var i = n(477900),
-    r = n(582128),
-    l = n(503698),
-    s = n.n(l),
+    l = n(582128),
+    r = n(503698),
+    s = n.n(r),
     a = n(855986),
     o = n(778712),
     u = n(866665),
     d = n(834730),
     c = n(43990),
     h = n(212245),
-    f = n(933958),
-    g = n(211449),
+    g = n(933958),
+    f = n(211449),
     A = n(878549),
-    p = n(969151),
-    I = n(550151),
-    m = n(902439),
-    E = n(283488),
+    I = n(969151),
+    m = n(550151),
+    E = n(902439),
+    p = n(283488),
     S = n(732637),
     C = n(315206),
     _ = n(104171),
@@ -41,17 +41,17 @@ var i = n(477900),
     B = n(782660);
 let W = ["embedded_background"];
 function Y(e) {
-    let { avatarSize: t, guildId: n, channelId: r, users: l } = e,
+    let { avatarSize: t, guildId: n, channelId: l, users: r } = e,
         s = t ?? o._3.SIZE_32,
         a = (0, o.FT)(s);
     return (0, i.jsx)(_.Ay, {
         size: a,
         guildId: n,
-        users: l,
+        users: r,
         max: 4,
         renderUser: function (e) {
             if (null == e || e === _.mt) return null;
-            let t = j.Ay.getName(n, r, e);
+            let t = j.Ay.getName(n, l, e);
             return (0, i.jsx)(
                 u.m,
                 { text: t, children: (0, i.jsx)("img", { src: e.getAvatarURL(n, a), alt: t, className: B.my }, e.id) },
@@ -61,40 +61,40 @@ function Y(e) {
     });
 }
 function z(e) {
-    let { participants: t, application: n, channel: l, width: u } = e,
-        p = u > 400 ? 2 : +(u > 300),
-        [m] = u > 400 ? [o._3.SIZE_56, 56] : u > 300 ? [o._3.SIZE_32, 32] : [o._3.SIZE_24, 24],
-        E = (0, a.yK)([G.default, P.default], () =>
+    let { participants: t, application: n, channel: r, width: u } = e,
+        I = u > 400 ? 2 : +(u > 300),
+        [E] = u > 400 ? [o._3.SIZE_56, 56] : u > 300 ? [o._3.SIZE_32, 32] : [o._3.SIZE_24, 24],
+        p = (0, a.yK)([G.default, P.default], () =>
             Array.from(t)
                 .map((e) => ((0, A.S)(e, P.default) ? null : G.default.getUser(e.userId)))
                 .filter(F.Vq),
         ),
-        S = (0, a.bG)([f.Ay], () =>
-            f.Ay.getEmbeddedActivitiesForChannelIncludingHidden(l.id).find((e) => e.applicationId === n.id),
+        S = (0, a.bG)([g.Ay], () =>
+            g.Ay.getEmbeddedActivitiesForChannelIncludingHidden(r.id).find((e) => e.applicationId === n.id),
         ),
         { analyticsLocations: C } = (0, v.Ay)(),
         _ = (0, h.p)(),
-        N = j.Ay.getName(l.getGuildId(), l.id, E?.[0]),
-        T = (0, I.vG)({ userId: G.default.getCurrentUser()?.id, channelId: l.id, application: n }) === I.Gy.CAN_JOIN,
-        y = l.getGuildId() ?? void 0,
-        D = r.useId(),
+        N = j.Ay.getName(r.getGuildId(), r.id, p?.[0]),
+        T = (0, m.vG)({ userId: G.default.getCurrentUser()?.id, channelId: r.id, application: n }) === m.Gy.CAN_JOIN,
+        y = r.getGuildId() ?? void 0,
+        D = l.useId(),
         R = n.id,
-        O = r.useMemo(() => ({ channel: l, type: "channel" }), [l]),
+        O = l.useMemo(() => ({ channel: r, type: "channel" }), [r]),
         { submitting: x } = (0, M.A)({ applicationId: R, context: O, launchingComponentId: D });
     return (0, i.jsxs)("div", {
         className: B.Yi,
         children: [
-            (0, i.jsx)(Y, { avatarSize: m, guildId: y, channelId: l.id, users: E }),
+            (0, i.jsx)(Y, { avatarSize: E, guildId: y, channelId: r.id, users: p }),
             (0, i.jsx)(d.E, {
-                className: s()(B.m_, { [B.EX]: 0 === p, [B.Y]: 1 === p }),
+                className: s()(B.m_, { [B.EX]: 0 === I, [B.Y]: 1 === I }),
                 variant: "body-sm/normal",
                 children:
-                    E.length > 1
-                        ? H.intl.formatToPlainString(H.t.cpe6CK, { username: N, count: E.length - 1 })
+                    p.length > 1
+                        ? H.intl.formatToPlainString(H.t.cpe6CK, { username: N, count: p.length - 1 })
                         : H.intl.formatToPlainString(H.t["7Uuia2"], { username: N }),
             }),
             (0, i.jsx)(d.E, {
-                className: s()(B.wx, { [B.EX]: 0 === p, [B.Y]: 1 === p }),
+                className: s()(B.wx, { [B.EX]: 0 === I, [B.Y]: 1 === I }),
                 variant: "body-sm/normal",
                 children: n.name,
             }),
@@ -106,16 +106,16 @@ function z(e) {
                           onClick: function (e) {
                               (e.stopPropagation(),
                                   null != S &&
-                                      (0, g.A)({
+                                      (0, f.A)({
                                           applicationId: S.applicationId,
-                                          activityChannelId: l.id,
+                                          activityChannelId: r.id,
                                           locationObject: _.location,
                                           analyticsLocations: C,
                                           componentId: D,
                                       }));
                           },
                           loading: x,
-                          size: 2 === p ? "md" : "sm",
+                          size: 2 === I ? "md" : "sm",
                           variant: "overlay-primary",
                       })
                     : null,
@@ -128,50 +128,50 @@ n.d(
     {},
     {
         Ay: function (e) {
-            let { participant: t, width: n, selected: l, interactible: s, channel: o } = e,
+            let { participant: t, width: n, selected: r, interactible: s, channel: o } = e,
                 { analyticsLocations: u } = (0, v.Ay)(y.A.ACTIVITY_TILE),
                 { applicationId: d, frameId: c } = t,
-                h = (0, m.A)(),
-                f = (0, a.bG)([O.A], () => (0, V.ny)(O.A.getFrame(c)), [c]),
-                g = (0, U.Us)() === k.BRT.APP,
-                A = null != h && (0, p.H)(h.location) === o.id && h.applicationId === d,
-                I = f?.id,
-                _ = f?.data.layoutMode,
-                M = null != I || A,
-                P = null != I ? g : A,
+                h = (0, E.A)(),
+                g = (0, a.bG)([O.A], () => (0, V.ny)(O.A.getFrame(c)), [c]),
+                f = (0, U.Us)() === k.BRT.APP,
+                A = null != h && (0, I.H)(h.location) === o.id && h.applicationId === d,
+                m = g?.id,
+                _ = g?.data.layoutMode,
+                M = null != m || A,
+                P = null != m ? f : A,
                 [G] = (0, D.A)([d]),
-                { url: F } = (0, E.A)({ applicationId: d, names: W, size: 1024 }),
-                j = !l && P,
+                { url: F } = (0, p.A)({ applicationId: d, names: W, size: 1024 }),
+                j = !r && P,
                 H = !P,
                 Y = (0, a.bG)([b.A, w.A], () => (0, T.A)({ LayerStore: b.A, PopoutWindowStore: w.A }));
             return (
-                r.useEffect(() => {
-                    if (j && null == I && null != h && !Y) {
+                l.useEffect(() => {
+                    if (j && null == m && null != h && !Y) {
                         let e = (0, N.A)(h.location.id, h.applicationId);
                         (0, C.cK)(e);
                     }
-                }, [j, I, h, Y]),
-                r.useEffect(() => {
+                }, [j, m, h, Y]),
+                l.useEffect(() => {
                     j &&
-                        null != I &&
+                        null != m &&
                         _ !== V.y0.FOCUSED &&
-                        R.A.updateFrameLayoutMode({ frameId: I, layoutMode: V.y0.FOCUSED });
-                }, [j, I, _]),
+                        R.A.updateFrameLayoutMode({ frameId: m, layoutMode: V.y0.FOCUSED });
+                }, [j, m, _]),
                 (0, i.jsx)(v.f5, {
                     value: u,
                     children: (0, i.jsxs)("div", {
                         className: B.kL,
                         children: [
-                            j && null != f && (0, i.jsx)(x.A, { className: B.pU, embedId: (0, L.YY)(f) }),
+                            j && null != g && (0, i.jsx)(x.A, { className: B.pU, embedId: (0, L.YY)(g) }),
                             j &&
-                                null == f &&
+                                null == g &&
                                 null != h &&
                                 (0, i.jsx)(S.A, { className: B.pU, embedId: (0, N.A)(h.location.id, d) }),
                             H && null != G && null != F && "" !== F
                                 ? (0, i.jsx)("img", { className: B.j0, alt: G.name, src: F })
                                 : null,
                             !M &&
-                                !l &&
+                                !r &&
                                 null != G &&
                                 (0, i.jsx)(z, { width: n, channel: o, participants: t.participants, application: G }),
                             s || H ? null : (0, i.jsx)("div", { className: B.OB }),

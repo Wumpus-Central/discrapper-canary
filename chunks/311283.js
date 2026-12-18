@@ -1,47 +1,47 @@
 var s = n(582128);
-let i = new Map(),
-    a = new Map(),
-    l = new Map();
-function o(e) {
-    return (i.has(e) || i.set(e, !1), i.get(e));
+let r = new Map(),
+    d = new Map(),
+    i = new Map();
+function u(e) {
+    return (r.has(e) || r.set(e, !1), r.get(e));
 }
-function r(e) {
+function o(e) {
     var t;
-    let n, s, i, o;
+    let n, s, r, u;
     return (
-        a.has(e) ||
-            (a.set(e, new Set()),
-            l.set(
+        d.has(e) ||
+            (d.set(e, new Set()),
+            i.set(
                 e,
                 ((t = e),
                 (n = (e) => {
-                    c(e.shiftKey, t);
+                    a(e.shiftKey, t);
                 }),
                 (s = (e) => {
-                    c(e.shiftKey, t);
+                    a(e.shiftKey, t);
                 }),
-                (i = (e) => {
-                    c(e.shiftKey, t);
+                (r = (e) => {
+                    a(e.shiftKey, t);
                 }),
-                (o = () => {
-                    c(!1, t);
+                (u = () => {
+                    a(!1, t);
                 }),
                 t.addEventListener("keydown", n),
                 t.addEventListener("keyup", s),
-                t.addEventListener("mousemove", i),
-                t.addEventListener("blur", o),
+                t.addEventListener("mousemove", r),
+                t.addEventListener("blur", u),
                 () => {
                     (t.removeEventListener("keydown", n),
                         t.removeEventListener("keyup", s),
-                        t.removeEventListener("mousemove", i),
-                        t.removeEventListener("blur", o));
+                        t.removeEventListener("mousemove", r),
+                        t.removeEventListener("blur", u));
                 }),
             )),
-        a.get(e)
+        d.get(e)
     );
 }
-function c(e, t) {
-    e !== o(t) && (i.set(t, e), r(t).forEach((t) => t(e)));
+function a(e, t) {
+    e !== u(t) && (r.set(t, e), o(t).forEach((t) => t(e)));
 }
 n.d(
     t,
@@ -49,16 +49,16 @@ n.d(
     {
         A: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : window,
-                [t, n] = s.useState(o(e));
+                [t, n] = s.useState(u(e));
             return (
                 s.useEffect(() => {
                     let t = (e) => {
                         n(e);
                     };
                     return (
-                        r(e).add(t),
+                        o(e).add(t),
                         () => {
-                            (r(e).delete(t), 0 === r(e).size && (l.get(e)?.(), l.delete(e), a.delete(e), i.delete(e)));
+                            (o(e).delete(t), 0 === o(e).size && (i.get(e)?.(), i.delete(e), d.delete(e), r.delete(e)));
                         }
                     );
                 }, [e]),

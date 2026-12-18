@@ -10,16 +10,16 @@ var i = n(477900),
     m = n(646514),
     f = n(565645),
     p = n(287809),
-    g = n(562153),
-    h = n(401381);
+    h = n(562153),
+    g = n(401381);
 function A(e) {
     let { avatarURL: t, avatarLabel: n, text: l, leading: r } = e;
     return (0, i.jsxs)("div", {
-        className: h.AB,
+        className: g.AB,
         children: [
             (0, i.jsx)(o.eu, { "aria-label": n, size: u._3.SIZE_24, src: t }),
             (0, i.jsxs)(c.E, {
-                className: h.PW,
+                className: g.PW,
                 color: "text-overlay-light",
                 variant: "body-sm/normal",
                 children: [r, l],
@@ -29,7 +29,7 @@ function A(e) {
 }
 function C(e) {
     let { user: t, guildId: n, channelId: l } = e,
-        r = (0, g.tx)(n, l, t);
+        r = (0, h.tx)(n, l, t);
     return null == t ? null : (0, i.jsx)(A, { avatarURL: t.getAvatarURL(n, 24, !1), avatarLabel: r, text: r });
 }
 function E(e) {
@@ -51,7 +51,7 @@ let x = l.memo(function (e) {
     let { speakingUserIds: t, activeSoundboards: n, userIds: l, guildId: r, channelId: o } = e,
         u = (0, s.cf)([p.default], () => a().pick(p.default.getUsers(), l));
     return (0, i.jsxs)("div", {
-        className: h.zr,
+        className: g.zr,
         children: [
             t.map((e) => {
                 let t = u[e];

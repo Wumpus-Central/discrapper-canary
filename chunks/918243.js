@@ -20,10 +20,10 @@ n.d(
     {
         Rz: function (e, t, n) {
             let i = Math.max(0, Math.min(t.right, n.right) - Math.max(t.left, n.left)),
-                s = Math.max(0, Math.min(t.bottom, n.bottom) - Math.max(t.top, n.top)),
-                l = Math.min(t.width, n.width) * Math.min(t.height, n.height);
-            if (l <= 0) return !1;
-            let r = (i * s) / l;
+                l = Math.max(0, Math.min(t.bottom, n.bottom) - Math.max(t.top, n.top)),
+                s = Math.min(t.width, n.width) * Math.min(t.height, n.height);
+            if (s <= 0) return !1;
+            let r = (i * l) / s;
             return e ? r > 0 : r >= 0.5;
         },
         bf: function (e) {

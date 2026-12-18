@@ -1,7 +1,7 @@
 let i;
 n(321073);
-var r = n(855986),
-    l = n(73153),
+var l = n(855986),
+    r = n(73153),
     s = n(450827),
     a = n(343446),
     o = n(812020),
@@ -9,13 +9,13 @@ var r = n(855986),
     d = n(95701),
     c = n(695184),
     h = n(240248),
-    f = n(427262),
-    g = n(734057),
+    g = n(427262),
+    f = n(734057),
     A = n(153488),
-    p = n(205761),
-    I = n(696451),
-    m = n(71393),
-    E = n(994500),
+    I = n(205761),
+    m = n(696451),
+    E = n(71393),
+    p = n(994500),
     S = n(287809),
     C = n(652215);
 let _ = !1,
@@ -38,50 +38,50 @@ function L(e) {
 function U() {
     let e, t, n;
     if (!_) return !1;
-    let r = g.A.getChannel(R);
+    let l = f.A.getChannel(R);
     if (0 === N.trim().length)
         return (
             null != i && i.clearQuery(),
             (y = (function (e) {
                 let t = S.default.getCurrentUser(),
-                    n = [...E.A.getFriendIDs()];
+                    n = [...p.A.getFriendIDs()];
                 if (t?.isStaff()) {
                     let e = S.default.filter((e) => e.isStaff() && e.id !== t.id, !1).map((e) => e.id);
                     n = Array.from(new Set([...n, ...e]));
                 }
                 let i = null;
                 {
-                    i = new Set(m.A.getGuildIds());
+                    i = new Set(E.A.getGuildIds());
                     let e = o.A.getUserAffinities()
                         .map((e) => e.otherUserId)
                         .filter((e) => e !== t?.id)
-                        .filter((e) => !E.A.isBlockedOrIgnored(e))
-                        .filter((e) => !E.A.isFriend(e));
+                        .filter((e) => !p.A.isBlockedOrIgnored(e))
+                        .filter((e) => !p.A.isFriend(e));
                     n = Array.from(new Set([...n, ...e]));
                 }
                 return (
                     e?.isGroupDM() && (n = n.filter((t) => !e.recipients.includes(t))),
                     n
                         .reduce((e, n) => {
-                            let r = S.default.getUser(n);
-                            if (null == r || r.isProvisional || (r.bot && !(r.isStaff() && t?.isStaff()))) return e;
-                            let l = { user: r, comparator: f.Ay.getName(r) };
-                            if (null != i && !E.A.isFriend(r.id)) {
-                                let n = b(r.id, i);
-                                if (0 === n.length && !(r.isStaff() && t?.isStaff())) return e;
-                                n.length > 0 && (l.mutualGuilds = n);
+                            let l = S.default.getUser(n);
+                            if (null == l || l.isProvisional || (l.bot && !(l.isStaff() && t?.isStaff()))) return e;
+                            let r = { user: l, comparator: g.Ay.getName(l) };
+                            if (null != i && !p.A.isFriend(l.id)) {
+                                let n = b(l.id, i);
+                                if (0 === n.length && !(l.isStaff() && t?.isStaff())) return e;
+                                n.length > 0 && (r.mutualGuilds = n);
                             }
-                            return (e.push(l), e);
+                            return (e.push(r), e);
                         }, [])
                         .sort(P)
                 );
-            })(r)),
+            })(l)),
             x(!1),
             !0
         );
-    let l = S.default.getCurrentUser();
-    (l?.isStaff(), c.A.requestMembers(null, N));
-    let s = null != r ? r.recipients : [];
+    let r = S.default.getCurrentUser();
+    (r?.isStaff(), c.A.requestMembers(null, N));
+    let s = null != l ? l.recipients : [];
     return (
         null != i &&
             i.setQuery({
@@ -90,20 +90,20 @@ function U() {
                 blacklist: s,
                 boosters:
                     ((t = Math.max(
-                        ...(e = p.A.getFrequentlyWithoutFetchingLatest().filter(
+                        ...(e = I.A.getFrequentlyWithoutFetchingLatest().filter(
                             (e) => e instanceof d.cq && e.isDM(),
                         )).map((e) => {
                             let { id: t } = e;
-                            return p.A.getScoreWithoutFetchingLatest(t);
+                            return I.A.getScoreWithoutFetchingLatest(t);
                         }),
                     )),
                     (n = {}),
                     e.forEach((e) => {
-                        let i = p.A.getScoreWithoutFetchingLatest(e.id),
-                            r = e.getRecipientId(),
-                            l = 0.2 * !!E.A.isFriend(r),
-                            s = 0.1 * (null != g.A.getDMFromUserId(r));
-                        n[r] = 1 + i / t + l + s;
+                        let i = I.A.getScoreWithoutFetchingLatest(e.id),
+                            l = e.getRecipientId(),
+                            r = 0.2 * !!p.A.isFriend(l),
+                            s = 0.1 * (null != f.A.getDMFromUserId(l));
+                        n[l] = 1 + i / t + r + s;
                     }),
                     n),
             }),
@@ -113,7 +113,7 @@ function U() {
 function w() {
     if (!_) return !1;
     let e = v;
-    return (v = E.A.getFriendCount() > 0) !== e;
+    return (v = p.A.getFriendCount() > 0) !== e;
 }
 function P(e, t) {
     if (A.A.hasConsented(C.YAq.PERSONALIZATION)) {
@@ -121,16 +121,16 @@ function P(e, t) {
             i = o.A.getUserAffinity(t.user.id)?.communicationProbability ?? 0;
         if (n !== i) return i - n;
     }
-    return (0, h.sS)(f.Ay.getName(e.user).toLocaleLowerCase()).localeCompare(
-        (0, h.sS)(f.Ay.getName(t.user).toLocaleLowerCase()),
+    return (0, h.sS)(g.Ay.getName(e.user).toLocaleLowerCase()).localeCompare(
+        (0, h.sS)(g.Ay.getName(t.user).toLocaleLowerCase()),
     );
 }
 function b(e, t) {
     let n = u.$s.getSetting(),
         i = [];
-    for (let r of t) {
-        if (n.includes(r) || !I.Ay.isMember(r, e)) continue;
-        let t = m.A.getGuild(r);
+    for (let l of t) {
+        if (n.includes(l) || !m.Ay.isMember(l, e)) continue;
+        let t = E.A.getGuild(l);
         null != t && i.push(t);
     }
     return i;
@@ -139,21 +139,21 @@ function G(e) {
     let { results: t } = e;
     if (!_ || "" === N) return;
     let n = S.default.getCurrentUser(),
-        i = new Set(m.A.getGuildIds()),
-        r = [];
-    for (let { id: e, comparator: l } of t) {
+        i = new Set(E.A.getGuildIds()),
+        l = [];
+    for (let { id: e, comparator: r } of t) {
         if (null != n && e === n.id) continue;
         let t = S.default.getUser(e);
         if (null == t || t.isProvisional || (t.bot && !(t.isStaff() && n?.isStaff()))) continue;
-        let s = { user: t, comparator: l };
-        if (null != i && !E.A.isFriend(t.id)) {
+        let s = { user: t, comparator: r };
+        if (null != i && !p.A.isFriend(t.id)) {
             let e = b(t.id, i);
             if (0 === e.length && !(t.isStaff() && n?.isStaff())) continue;
             e.length > 0 && (s.mutualGuilds = e);
         }
-        r.push(s);
+        l.push(s);
     }
-    ((y = r), W.emitChange());
+    ((y = l), W.emitChange());
 }
 function F() {
     return (null != i && (i.destroy(), (i = null)), s.A.getUserSearchContext(G, 1e3));
@@ -172,13 +172,13 @@ function V() {
 function H() {
     return !!_ && U();
 }
-class B extends r.Ay.Store {
+class B extends l.Ay.Store {
     static displayName = "PrivateChannelRecipientsInviteStore";
     initialize() {
-        (this.waitFor(g.A, A.A, a.A, p.A, I.Ay, m.A, E.A, o.A, S.default),
-            this.syncWith([S.default, g.A], U),
+        (this.waitFor(f.A, A.A, a.A, I.A, m.Ay, E.A, p.A, o.A, S.default),
+            this.syncWith([S.default, f.A], U),
             this.syncWith([o.A], H),
-            this.syncWith([E.A], w));
+            this.syncWith([p.A], w));
     }
     getResults() {
         return y;
@@ -196,7 +196,7 @@ class B extends r.Ay.Store {
         return { query: N, selectedRow: T, selectedUsers: D, results: y, hasFriends: v, isLoading: M };
     }
 }
-let W = new B(l.h, {
+let W = new B(r.h, {
     CONNECTION_OPEN: function () {
         O();
     },

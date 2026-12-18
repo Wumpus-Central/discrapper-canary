@@ -1,9 +1,9 @@
-n.d(t, { A: () => A });
-var i = n(607399),
-    r = n(855986),
-    l = n(73153),
-    s = n(448388);
-let a = Object.freeze({
+i.d(e, { A: () => g });
+var n = i(607399),
+    s = i(855986),
+    o = i(73153),
+    r = i(448388);
+let l = Object.freeze({
     "voice-conversations": { popoutOffset: { x: 45, y: 0 } },
     "writing-messages": { prerequisites: ["voice-conversations"], popoutOffset: { x: -36, y: 0 } },
     "direct-messages": { popoutOffset: { x: 50, y: 0 } },
@@ -15,63 +15,63 @@ let a = Object.freeze({
     "friends-list": { prerequisites: ["instant-invite"], popoutOffset: { x: 45, y: 0 } },
     "create-more-servers": { prerequisites: ["server-settings"], popoutOffset: { x: 45, y: 0 } },
 });
-n(436317);
-let o = {},
-    u = {},
-    d = !0,
+i(436317);
+let a = {},
     c = {},
-    h = !1;
+    u = !0,
+    p = {},
+    d = !1;
 function f() {
-    if (((c = {}), !d))
-        for (let [e, t] of Object.entries(a)) {
-            let n = !1 !== o[e];
-            if (((c[e] = n), n && null != t.prerequisites)) for (let n of t.prerequisites) !1 !== o[n] && (c[e] = !1);
+    if (((p = {}), !u))
+        for (let [t, e] of Object.entries(l)) {
+            let i = !1 !== a[t];
+            if (((p[t] = i), i && null != e.prerequisites)) for (let i of e.prerequisites) !1 !== a[i] && (p[t] = !1);
         }
 }
-class g extends r.Ay.Store {
+class h extends s.Ay.Store {
     static displayName = "TutorialIndicatorStore";
     initialize() {
-        (f(), this.mustEmitChanges((e) => "CONNECTION_OPEN" !== e.type), this.waitFor(s.A));
+        (f(), this.mustEmitChanges((t) => "CONNECTION_OPEN" !== t.type), this.waitFor(r.A));
     }
-    shouldShow(e) {
-        return !(!h || d || (i.Fr && ["writing-messages", "organize-by-topic"].includes(e))) && (c[e] || !1);
+    shouldShow(t) {
+        return !(!d || u || (n.Fr && ["writing-messages", "organize-by-topic"].includes(t))) && (p[t] || !1);
     }
     shouldShowAnyIndicators() {
-        return !d;
+        return !u;
     }
     getIndicators() {
-        return u;
+        return c;
     }
     getData() {
-        return a;
+        return l;
     }
-    getDefinition(e) {
-        let t = this.getData();
-        return null != t ? t[e] : null;
+    getDefinition(t) {
+        let e = this.getData();
+        return null != e ? e[t] : null;
     }
 }
-let A = new g(l.h, {
-    CONNECTION_OPEN: function (e) {
-        let { tutorial: t } = e;
-        ((h = !0),
-            (d = !0),
-            (o = {}),
-            null != t && ((d = t.indicators_suppressed), t.indicators_confirmed.forEach((e) => (o[e] = !1))),
+let g = new h(o.h, {
+    CONNECTION_OPEN: function (t) {
+        let { tutorial: e } = t;
+        ((d = !0),
+            (u = !0),
+            (a = {}),
+            null != e && ((u = e.indicators_suppressed), e.indicators_confirmed.forEach((t) => (a[t] = !1))),
             f());
     },
     CONNECTION_CLOSED: function () {
-        h = !1;
+        d = !1;
     },
-    TUTORIAL_INDICATOR_DISMISS: function (e) {
-        ((o = { ...o, [e.tutorialId]: !1 }), (u = { ...u }), delete u[e.tutorialId], f());
+    TUTORIAL_INDICATOR_DISMISS: function (t) {
+        ((a = { ...a, [t.tutorialId]: !1 }), (c = { ...c }), delete c[t.tutorialId], f());
     },
-    TUTORIAL_INDICATOR_SHOW: function (e) {
-        u = { ...u, [e.tutorialId]: e.renderData };
+    TUTORIAL_INDICATOR_SHOW: function (t) {
+        c = { ...c, [t.tutorialId]: t.renderData };
     },
-    TUTORIAL_INDICATOR_HIDE: function (e) {
-        ((u = { ...u }), delete u[e.tutorialId]);
+    TUTORIAL_INDICATOR_HIDE: function (t) {
+        ((c = { ...c }), delete c[t.tutorialId]);
     },
     TUTORIAL_INDICATOR_SUPPRESS_ALL: function () {
-        d = !0;
+        u = !0;
     },
 });

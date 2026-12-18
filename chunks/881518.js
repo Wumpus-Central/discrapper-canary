@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     Qs: "content_2dzrtJ",
     xV: "rarityCorner_2dzrtJ",
     rf: "body_2dzrtJ",

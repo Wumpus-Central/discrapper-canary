@@ -1,11 +1,11 @@
-var n = i(855986),
-    s = i(157686);
+var s = i(855986),
+    a = i(157686);
 i.d(
-    t,
+    e,
     {},
     {
-        A: function (e) {
-            return (0, n.bG)([s.A], () => s.A.getGame(e), [e]);
+        A: function (t) {
+            return (0, s.bG)([a.A], () => a.A.getGame(t), [t]);
         },
     },
 );

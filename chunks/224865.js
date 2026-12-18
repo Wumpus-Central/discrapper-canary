@@ -1,1 +1,1 @@
-t.exports = { K: "icon_CMaBak", J: "acronymCharacter_CMaBak" };
+e.exports = { K: "icon_CMaBak", J: "acronymCharacter_CMaBak" };

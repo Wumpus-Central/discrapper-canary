@@ -1,4 +1,4 @@
-i.exports = {
+e.exports = {
     EO: "oneByOneGrid_idVBIj",
     Gj: "oneByOneGridSingle_idVBIj",
     Kv: "oneByOneGridMosaic_idVBIj",

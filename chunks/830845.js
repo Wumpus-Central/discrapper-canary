@@ -68,7 +68,7 @@ function d(t, e, n, o) {
         a
     );
 }
-function g() {
+function p() {
     var t = null,
         e = [];
     return {
@@ -109,7 +109,7 @@ function g() {
         },
     };
 }
-var p = !!("u" > typeof window && window.document && window.document.createElement);
+var g = !!("u" > typeof window && window.document && window.document.createElement);
 function v(t, e) {
     e(window.confirm(t));
 }
@@ -147,7 +147,7 @@ function I() {
 function T(t) {
     window.location.replace(_(window.location.href) + "#" + t);
 }
-function S(t, e, n) {
+function E(t, e, n) {
     return Math.min(Math.max(t, e), n);
 }
 n.d(
@@ -166,7 +166,7 @@ n.d(
         },
         Rr: f,
         TM: function (t) {
-            (void 0 === t && (t = {}), p || (0, a.A)(!1));
+            (void 0 === t && (t = {}), g || (0, a.A)(!1));
             var e = window.history;
             window.navigator.userAgent.indexOf("Firefox");
             var n = t,
@@ -177,23 +177,23 @@ n.d(
                 y = O[void 0 === s ? "slash" : s],
                 b = y.encodePath,
                 m = y.decodePath;
-            function S() {
+            function E() {
                 var t = m(I());
                 return (f && (t = u(t, f)), d(t));
             }
-            var E = g();
+            var S = p();
             function k(t) {
-                ((0, r.A)(H, t), (H.length = e.length), E.notifyListeners(H.location, H.action));
+                ((0, r.A)(H, t), (H.length = e.length), S.notifyListeners(H.location, H.action));
             }
             var P = !1,
                 A = null;
-            function C() {
+            function D() {
                 var t = I(),
                     e = b(t);
                 if (t !== e) T(e);
                 else {
                     var n,
-                        r = S(),
+                        r = E(),
                         i = H.location;
                     if ((!P && i.pathname === r.pathname && i.search === r.search && i.hash === r.hash) || A === h(r))
                         return;
@@ -201,35 +201,35 @@ n.d(
                         (n = r),
                         P
                             ? ((P = !1), k())
-                            : E.confirmTransitionTo(n, "POP", o, function (t) {
+                            : S.confirmTransitionTo(n, "POP", o, function (t) {
                                   var e, r, i, o, a;
                                   t
                                       ? k({ action: "POP", location: n })
                                       : ((e = n),
                                         (r = H.location),
-                                        -1 === (i = x.lastIndexOf(h(r))) && (i = 0),
-                                        -1 === (o = x.lastIndexOf(h(e))) && (o = 0),
+                                        -1 === (i = M.lastIndexOf(h(r))) && (i = 0),
+                                        -1 === (o = M.lastIndexOf(h(e))) && (o = 0),
                                         (a = i - o) && ((P = !0), N(a)));
                               }));
                 }
             }
-            var D = I(),
-                M = b(D);
-            D !== M && T(M);
-            var R = S(),
-                x = [h(R)];
+            var C = I(),
+                R = b(C);
+            C !== R && T(R);
+            var x = E(),
+                M = [h(x)];
             function N(t) {
                 e.go(t);
             }
             var j = 0;
             function L(t) {
-                1 === (j += t) && 1 === t ? window.addEventListener(w, C) : 0 === j && window.removeEventListener(w, C);
+                1 === (j += t) && 1 === t ? window.addEventListener(w, D) : 0 === j && window.removeEventListener(w, D);
             }
             var B = !1,
                 H = {
                     length: e.length,
                     action: "POP",
-                    location: R,
+                    location: x,
                     createHref: function (t) {
                         var e = document.querySelector("base"),
                             n = "";
@@ -238,15 +238,15 @@ n.d(
                     push: function (t, e) {
                         var n = "PUSH",
                             r = d(t, void 0, void 0, H.location);
-                        E.confirmTransitionTo(r, n, o, function (t) {
+                        S.confirmTransitionTo(r, n, o, function (t) {
                             if (t) {
                                 var e = h(r),
                                     i = b(f + e);
                                 if (I() !== i) {
                                     ((A = e), (window.location.hash = i));
-                                    var o = x.lastIndexOf(h(H.location)),
-                                        a = x.slice(0, o + 1);
-                                    (a.push(e), (x = a), k({ action: n, location: r }));
+                                    var o = M.lastIndexOf(h(H.location)),
+                                        a = M.slice(0, o + 1);
+                                    (a.push(e), (M = a), k({ action: n, location: r }));
                                 } else k();
                             }
                         });
@@ -254,13 +254,13 @@ n.d(
                     replace: function (t, e) {
                         var n = "REPLACE",
                             r = d(t, void 0, void 0, H.location);
-                        E.confirmTransitionTo(r, n, o, function (t) {
+                        S.confirmTransitionTo(r, n, o, function (t) {
                             if (t) {
                                 var e = h(r),
                                     i = b(f + e);
                                 I() !== i && ((A = e), T(i));
-                                var o = x.indexOf(h(H.location));
-                                (-1 !== o && (x[o] = e), k({ action: n, location: r }));
+                                var o = M.indexOf(h(H.location));
+                                (-1 !== o && (M[o] = e), k({ action: n, location: r }));
                             }
                         });
                     },
@@ -273,7 +273,7 @@ n.d(
                     },
                     block: function (t) {
                         void 0 === t && (t = !1);
-                        var e = E.setPrompt(t);
+                        var e = S.setPrompt(t);
                         return (
                             B || (L(1), (B = !0)),
                             function () {
@@ -282,7 +282,7 @@ n.d(
                         );
                     },
                     listen: function (t) {
-                        var e = E.appendListener(t);
+                        var e = S.appendListener(t);
                         return (
                             L(1),
                             function () {
@@ -302,19 +302,19 @@ n.d(
                 a = e.initialIndex,
                 c = e.keyLength,
                 s = void 0 === c ? 6 : c,
-                u = g();
+                u = p();
             function l(t) {
                 ((0, r.A)(b, t), (b.length = b.entries.length), u.notifyListeners(b.location, b.action));
             }
             function f() {
                 return Math.random().toString(36).substr(2, s);
             }
-            var p = S(void 0 === a ? 0 : a, 0, o.length - 1),
+            var g = E(void 0 === a ? 0 : a, 0, o.length - 1),
                 v = o.map(function (t) {
                     return "string" == typeof t ? d(t, void 0, f()) : d(t, void 0, t.key || f());
                 });
             function y(t) {
-                var e = S(b.index + t, 0, b.entries.length - 1),
+                var e = E(b.index + t, 0, b.entries.length - 1),
                     r = b.entries[e];
                 u.confirmTransitionTo(r, "POP", n, function (t) {
                     t ? l({ action: "POP", location: r, index: e }) : l();
@@ -323,8 +323,8 @@ n.d(
             var b = {
                 length: v.length,
                 action: "POP",
-                location: v[p],
-                index: p,
+                location: v[g],
+                index: g,
                 entries: v,
                 createHref: h,
                 push: function (t, e) {
@@ -368,7 +368,7 @@ n.d(
         },
         yJ: d,
         zR: function (t) {
-            (void 0 === t && (t = {}), p || (0, a.A)(!1));
+            (void 0 === t && (t = {}), g || (0, a.A)(!1));
             var e,
                 n = window.history,
                 i =
@@ -387,47 +387,47 @@ n.d(
                 _ = void 0 === O ? v : O,
                 I = s.keyLength,
                 T = void 0 === I ? 6 : I,
-                S = t.basename ? l(c(t.basename)) : "";
-            function E(t) {
+                E = t.basename ? l(c(t.basename)) : "";
+            function S(t) {
                 var e = t || {},
                     n = e.key,
                     r = e.state,
                     i = window.location,
                     o = i.pathname + i.search + i.hash;
-                return (S && (o = u(o, S)), d(o, r, n));
+                return (E && (o = u(o, E)), d(o, r, n));
             }
             function k() {
                 return Math.random().toString(36).substr(2, T);
             }
-            var P = g();
+            var P = p();
             function A(t) {
-                ((0, r.A)(W, t), (W.length = n.length), P.notifyListeners(W.location, W.action));
+                ((0, r.A)(z, t), (z.length = n.length), P.notifyListeners(z.location, z.action));
             }
-            function C(t) {
-                (void 0 !== t.state || -1 !== navigator.userAgent.indexOf("CriOS")) && R(E(t.state));
+            function D(t) {
+                (void 0 !== t.state || -1 !== navigator.userAgent.indexOf("CriOS")) && x(S(t.state));
             }
-            function D() {
-                R(E(m()));
+            function C() {
+                x(S(m()));
             }
-            var M = !1;
-            function R(t) {
-                M
-                    ? ((M = !1), A())
+            var R = !1;
+            function x(t) {
+                R
+                    ? ((R = !1), A())
                     : P.confirmTransitionTo(t, "POP", _, function (e) {
                           var n, r, i, o, a;
                           e
                               ? A({ action: "POP", location: t })
                               : ((n = t),
-                                (r = W.location),
+                                (r = z.location),
                                 -1 === (i = N.indexOf(r.key)) && (i = 0),
                                 -1 === (o = N.indexOf(n.key)) && (o = 0),
-                                (a = i - o) && ((M = !0), L(a)));
+                                (a = i - o) && ((R = !0), L(a)));
                       });
             }
-            var x = E(m()),
-                N = [x.key];
+            var M = S(m()),
+                N = [M.key];
             function j(t) {
-                return S + h(t);
+                return E + h(t);
             }
             function L(t) {
                 n.go(t);
@@ -435,18 +435,18 @@ n.d(
             var B = 0;
             function H(t) {
                 1 === (B += t) && 1 === t
-                    ? (window.addEventListener(y, C), o && window.addEventListener(b, D))
-                    : 0 === B && (window.removeEventListener(y, C), o && window.removeEventListener(b, D));
+                    ? (window.addEventListener(y, D), o && window.addEventListener(b, C))
+                    : 0 === B && (window.removeEventListener(y, D), o && window.removeEventListener(b, C));
             }
             var U = !1,
-                W = {
+                z = {
                     length: n.length,
                     action: "POP",
-                    location: x,
+                    location: M,
                     createHref: j,
                     push: function (t, e) {
                         var r = "PUSH",
-                            o = d(t, e, k(), W.location);
+                            o = d(t, e, k(), z.location);
                         P.confirmTransitionTo(o, r, _, function (t) {
                             if (t) {
                                 var e = j(o),
@@ -455,7 +455,7 @@ n.d(
                                 if (i)
                                     if ((n.pushState({ key: a, state: c }, null, e), w)) window.location.href = e;
                                     else {
-                                        var s = N.indexOf(W.location.key),
+                                        var s = N.indexOf(z.location.key),
                                             u = N.slice(0, s + 1);
                                         (u.push(o.key), (N = u), A({ action: r, location: o }));
                                     }
@@ -465,7 +465,7 @@ n.d(
                     },
                     replace: function (t, e) {
                         var r = "REPLACE",
-                            o = d(t, e, k(), W.location);
+                            o = d(t, e, k(), z.location);
                         P.confirmTransitionTo(o, r, _, function (t) {
                             if (t) {
                                 var e = j(o),
@@ -474,7 +474,7 @@ n.d(
                                 if (i)
                                     if ((n.replaceState({ key: a, state: c }, null, e), w)) window.location.replace(e);
                                     else {
-                                        var s = N.indexOf(W.location.key);
+                                        var s = N.indexOf(z.location.key);
                                         (-1 !== s && (N[s] = o.key), A({ action: r, location: o }));
                                     }
                                 else window.location.replace(e);
@@ -508,7 +508,7 @@ n.d(
                         );
                     },
                 };
-            return W;
+            return z;
         },
     },
 );

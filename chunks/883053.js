@@ -1,1 +1,1 @@
-t.exports = { T: "rank_DeLaSu" };
+e.exports = { T: "rank_DeLaSu" };

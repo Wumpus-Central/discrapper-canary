@@ -1,6 +1,6 @@
-var l = n(477900);
+var i = n(477900);
 n(582128);
-var i = n(126136),
+var l = n(126136),
     s = n(703305);
 n.d(
     t,
@@ -8,7 +8,7 @@ n.d(
     {
         A: function (e) {
             let { children: t } = e;
-            return (0, l.jsx)("div", { className: s.gG, [i.se]: !0, children: t });
+            return (0, i.jsx)("div", { className: s.gG, [l.se]: !0, children: t });
         },
     },
 );

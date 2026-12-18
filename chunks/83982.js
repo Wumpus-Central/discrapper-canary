@@ -18,8 +18,8 @@ var l = n(477900),
     E = n(550946),
     C = n(697682),
     j = n(259264),
-    b = n(869146),
-    I = n(718734),
+    I = n(869146),
+    b = n(718734),
     S = n(854627),
     y = n(912630),
     N = n(530804),
@@ -62,7 +62,7 @@ n.d(
                 Y = $.id === z,
                 Z = (0, D.Ay)(t),
                 X = (0, s.bG)([k.A], () => k.A.isFocused()),
-                Q = (0, s.bG)([b.A], () => b.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
+                Q = (0, s.bG)([I.A], () => I.A.getWindowFocused(M.MLl.CHANNEL_CALL_POPOUT)),
                 q = (0, s.bG)([w.Ay], () => null != $.id && w.Ay.isLocalVideoDisabled($.id, (0, h.A)(t.type)), [
                     $.id,
                     t.type,
@@ -80,7 +80,7 @@ n.d(
                 er = (0, s.bG)([f.A], () => f.A.getSelectedParticipant(n.id)),
                 ea = (0, v.A)(P.x.DEFAULT, t.user.id),
                 es = (0, x.A)(t.user.id),
-                eo = (0, I.e)(n, "UserTile"),
+                eo = (0, b.e)(n, "UserTile"),
                 eu = { channel: n, selectedParticipant: er, user: $, isStageUnifiedCall: eo },
                 ec = i.useRef(eu);
             return (i.useEffect(() => {

@@ -1,4 +1,4 @@
-a.exports = {
+e.exports = {
     Dk: "carousel_izcIPa",
     K2: "next_izcIPa",
     kn: "previous_izcIPa",

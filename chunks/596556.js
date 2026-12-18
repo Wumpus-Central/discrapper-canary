@@ -147,8 +147,8 @@ var J = n(649121),
     M = n(975189),
     H = n(77729),
     L = n(209489),
-    G = n(723702);
-let x = !1;
+    x = n(723702);
+let G = !1;
 (n(643210),
     n(315780),
     n(209695),
@@ -320,9 +320,9 @@ function en(e) {
             j.set(e, t),
             (0, M.Sm)(e, t.ws),
             (n = er),
-            !x &&
-                ((x = !0),
-                (0, G.xl)() && H.A.powerMonitor.on("resume", n),
+            !G &&
+                ((G = !0),
+                (0, x.xl)() && H.A.powerMonitor.on("resume", n),
                 L.A.addOnlineCallback(n),
                 "u" > typeof document &&
                     document.addEventListener("visibilitychange", () => {

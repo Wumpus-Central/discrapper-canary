@@ -1,8 +1,8 @@
 t.d(n, { $: () => d });
 var i = t(582128),
     l = t(778705),
-    a = t(634110),
-    r = t(95369),
+    r = t(634110),
+    a = t(95369),
     o = t(945810);
 let s = (0, o.mj)({
         name: "2026-02-gifting-modal-redesign",
@@ -31,9 +31,9 @@ function d(e) {
         } = e,
         { enabled: b } = s.useConfig({ location: A }),
         { enabled: p } = c.useConfig({ location: A }),
-        h = (0, a.tA)({ isGift: !0, giftRecipient: n }),
-        k = b && null != n,
-        I = p && null == n,
+        h = (0, r.tA)({ isGift: !0, giftRecipient: n }),
+        I = b && null != n,
+        k = p && null == n,
         T = h && null != n;
     return {
         openGiftModal: i.useCallback(() => {
@@ -48,7 +48,7 @@ function d(e) {
                       giftMessage: g,
                   })
                 : T
-                  ? (0, r.A)({
+                  ? (0, a.A)({
                         giftRecipient: n,
                         analyticsLocations: t,
                         analyticsLocation: C,
@@ -64,6 +64,6 @@ function d(e) {
                     });
         }, [T, n, t, C, o, d, f, g, m]),
         shouldShowWishlistModal: T,
-        shouldShowGiftSelectionModal: k || I,
+        shouldShowGiftSelectionModal: I || k,
     };
 }

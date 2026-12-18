@@ -1,1 +1,1 @@
-s.exports = { O: "baseCardOutline_Ok2rPi" };
+e.exports = { O: "baseCardOutline_Ok2rPi" };

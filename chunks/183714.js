@@ -1,4 +1,4 @@
-t.exports = {
+e.exports = {
     gP: "statsOverlay_WrOgGp",
     wx: "header_WrOgGp",
     Pz: "headerButtons_WrOgGp",

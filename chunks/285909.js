@@ -21,9 +21,9 @@ var l = e(477900),
     N = e(261020),
     C = e(83971),
     h = e(780964),
-    v = e(766075),
+    S = e(766075),
     y = e(417869),
-    S = e(652215),
+    v = e(652215),
     j = e(146587),
     O = e(754495),
     P = e(534465),
@@ -34,8 +34,8 @@ var l = e(477900),
     M = e(647092),
     G = e(20805),
     D = e(655116),
-    V = e(287809),
-    Y = e(272984),
+    Y = e(287809),
+    V = e(272984),
     w = e(695311),
     k = e(518477),
     W = e(996988);
@@ -54,10 +54,10 @@ function z(t) {
         [$, F] = i.useState(!1),
         { analyticsLocations: X } = (0, x.Ay)(A.A.USER_PROFILE_ACTIVITY_CONTEXT_MENU),
         Q = (0, g.A)({ display: s, user: e, activity: a, entry: r, analyticsLocations: X }),
-        J = (0, f.NR)(),
-        Z = i.useRef(null),
-        q = J?.interactionPopoutTargetRef ?? Z,
-        K = (function (t) {
+        q = (0, f.NR)(),
+        J = i.useRef(null),
+        K = q?.interactionPopoutTargetRef ?? J,
+        Z = (function (t) {
             let { onAction: n } = t,
                 { themeType: e } = (0, _.E)(),
                 i = (0, p.A)({
@@ -70,23 +70,23 @@ function z(t) {
                 e === W.d.POPOUT ? i : null,
                 (function (t) {
                     let { user: n, entry: e, display: i, onAction: a, onClose: r } = t,
-                        s = (0, I.bG)([V.default], () => V.default.getCurrentUser()?.id === n.id),
+                        s = (0, I.bG)([Y.default], () => Y.default.getCurrentUser()?.id === n.id),
                         o = (0, I.bG)([D.A], () => D.A.hasConnectedAccount());
                     if ("recent" !== i || !(0, C.F3)(e)) return null;
                     if (!o)
                         return (0, l.jsx)(d.Dr, {
                             id: "connect-spotify",
-                            label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: Y.HD }),
+                            label: j.intl.formatToPlainString(j.t.XWSHTb, { platform: V.HD }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_SPOTIFY_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
+                                    (0, S.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
                     if (s) return null;
                     let c = (0, G.Tq)(e) ? e.extra.entries[0]?.media : e.extra.media;
                     if (null == c) return null;
-                    let u = c.media_type === M.M.PODCAST ? Y.M0.EPISODE : Y.M0.TRACK;
+                    let u = c.media_type === M.M.PODCAST ? V.M0.EPISODE : V.M0.TRACK;
                     return (0, l.jsx)(d.Dr, {
                         id: "play-on-spotify",
                         label: j.intl.string(j.t.rRffNz),
@@ -114,17 +114,17 @@ function z(t) {
                 (0, U.A)(t),
                 (function (t) {
                     let { activity: n, entry: e, display: i, onAction: a, onClose: r } = t,
-                        s = (0, I.bG)([y.A], () => null != y.A.getAccount(null, S.fg2.CRUNCHYROLL));
+                        s = (0, I.bG)([y.A], () => null != y.A.getAccount(null, v.fg2.CRUNCHYROLL));
                     if (!(0, T.A)(n) && !(0, C.CU)(e)) return null;
                     if (!s)
                         return (0, l.jsx)(d.Dr, {
                             id: "connect-crunchyroll",
                             label: j.intl.formatToPlainString(j.t.XWSHTb, {
-                                platform: E.A.get(S.fg2.CRUNCHYROLL).name,
+                                platform: E.A.get(v.fg2.CRUNCHYROLL).name,
                             }),
                             action: () => {
                                 (a?.({ action: "PRESS_CONNECT_CRUNCHYROLL_MENU_ITEM" }),
-                                    (0, v.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
+                                    (0, S.openUserSettings)(h.WebUserSettings.CONNECTIONS_CATEGORY),
                                     r?.());
                             },
                         });
@@ -155,10 +155,10 @@ function z(t) {
                 })(t),
             ].filter((t) => null != t);
         })({ entry: r, activity: a, user: e, display: s, onClose: z, onAction: Q, isMenuOpen: $, appContext: B });
-    return 0 === K.length || e.bot
+    return 0 === Z.length || e.bot
         ? null
         : (0, l.jsx)(c.Y, {
-              targetElementRef: H ?? q,
+              targetElementRef: H ?? K,
               align: "top",
               position: "right",
               disablePointerEvents: !1,
@@ -177,7 +177,7 @@ function z(t) {
                           },
                           "aria-label": j.intl.string(j.t.PlAQz1),
                           onSelect: o,
-                          children: (0, l.jsx)(d.rX, { children: K }),
+                          children: (0, l.jsx)(d.rX, { children: Z }),
                       }),
                   });
               },

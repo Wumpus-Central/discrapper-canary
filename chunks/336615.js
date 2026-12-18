@@ -1,5 +1,5 @@
-var l = n(477900),
-    i = n(582128),
+var i = n(477900),
+    l = n(582128),
     s = n(503698),
     r = n.n(s),
     o = n(703413);
@@ -10,12 +10,12 @@ n.d(
     {
         A: (e) => {
             let { src: t, alt: n, size: s, "aria-label": c, className: u } = e,
-                d = i.useRef(null),
-                m = i.useRef(!1),
-                [f, g] = i.useState(!1),
+                d = l.useRef(null),
+                m = l.useRef(!1),
+                [f, g] = l.useState(!1),
                 h = m.current ? o.S : o.Y,
                 E = h === o.Y && !f;
-            return (0, l.jsx)("img", {
+            return (0, i.jsx)("img", {
                 className: r()(h, u),
                 alt: n,
                 src: t,

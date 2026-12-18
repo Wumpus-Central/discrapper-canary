@@ -538,8 +538,8 @@ var eZ = n(554146),
     e2 = n(533129),
     e3 = n(837057),
     e6 = n(488995),
-    e5 = n(772177),
-    e8 = n(768942);
+    e8 = n(772177),
+    e5 = n(768942);
 function e4(e, t, n) {
     let i = t.getBoundingClientRect(),
         r = n.getBoundingClientRect();
@@ -598,7 +598,7 @@ function e7(e) {
         }, [a]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)("div", { ref: o, className: e8.Y }),
+            (0, i.jsx)("div", { ref: o, className: e5.Y }),
             d
                 ? (0, i.jsx)(L.A, {
                       targetElementRef: l,
@@ -606,8 +606,8 @@ function e7(e) {
                       alignmentStrategy: "edge",
                       align: "bottom",
                       caretConfig: { align: "end" },
-                      title: W.intl.string(e5.default.fr7A8J),
-                      body: W.intl.string(e5.default.d52k7Y),
+                      title: W.intl.string(e8.default.fr7A8J),
+                      body: W.intl.string(e8.default.d52k7Y),
                       graphic: {
                           type: "image",
                           src: "https://cdn.discordapp.com/assets/content/7cac91fa7947d949e265315fad6d550d743b3e422de7c61a36bdf58228e55903.svg",
@@ -1153,8 +1153,8 @@ function t1() {
 var t2 = n(245604),
     t3 = n(630685),
     t6 = n(272613),
-    t5 = n(398884),
-    t8 = n(772366),
+    t8 = n(398884),
+    t5 = n(772366),
     t4 = n(728321),
     t7 = n(260509),
     t9 = n(531053),
@@ -1186,8 +1186,8 @@ function nr(e) {
                 (0, i.jsx)(x, {
                     ...u,
                     onClick: function () {
-                        if ((0, t5.Sn)())
-                            (0, t8.A)({
+                        if ((0, t8.Sn)())
+                            (0, t5.A)({
                                 analyticsSource: { page: eW.ThZ.CREATE_JOIN_GUILD_MODAL },
                                 analyticsLocation: {
                                     page: eW.ThZ.CREATE_JOIN_GUILD_MODAL,
@@ -1507,8 +1507,8 @@ function n6(e) {
         [e],
     );
 }
-var n5 = n(36412),
-    n8 = n(283001),
+var n8 = n(36412),
+    n5 = n(283001),
     n4 = n(354583);
 let n7 = r.memo(function (e) {
     let t,
@@ -1527,7 +1527,7 @@ let n7 = r.memo(function (e) {
         S = r.useMemo(() => T.map((e) => e.id), [T]),
         N = (0, eh.A)((e) => e.guildId),
         C = (0, _.bG)([tE.A], () => tE.A.isFolderExpanded(p)),
-        O = (0, n5.y)(h),
+        O = (0, n8.y)(h),
         R =
             ((t = (0, _.bG)([tL.A], () => tL.A.getGuildId())),
             (a = h.children.map((e) => e.id)),
@@ -1568,7 +1568,7 @@ let n7 = r.memo(function (e) {
             },
             [p, m, g, b, v],
         );
-    return (0, i.jsx)(n8.A, {
+    return (0, i.jsx)(n5.A, {
         ...I,
         folderNode: h,
         expanded: C,
@@ -3069,7 +3069,7 @@ function i6(e) {
         ? null
         : (0, i.jsx)(i3, {
               onActivate: t,
-              children: (0, i.jsx)(n8.A, {
+              children: (0, i.jsx)(n5.A, {
                   folderNode: u,
                   expanded: n,
                   selected: c,
@@ -3091,7 +3091,7 @@ function i6(e) {
               }),
           });
 }
-function i5(e) {
+function i8(e) {
     let { guildId: t } = e,
         n = r.useMemo(() => (0, td.EL)(t), [t]),
         a = (0, _.bG)([ta.A], () => ta.A.getGuild(t)),
@@ -3107,7 +3107,7 @@ function i5(e) {
         ? null
         : (0, i.jsx)(iH, { guildNode: n, guild: a, animatable: s, selected: l, draggable: !1, mediaState: o });
 }
-var i8 = n(987566);
+var i5 = n(987566);
 let i4 = (0, ea.Fe)({
         createPromise: () =>
             Promise.all([
@@ -3421,7 +3421,7 @@ function rn(e) {
             o ? u : null,
             !t && (0, i.jsx)(tJ, {}),
             (0, i.jsx)($, {}),
-            E.map((e) => (0, i.jsx)(i5, { guildId: e }, e)),
+            E.map((e) => (0, i.jsx)(i8, { guildId: e }, e)),
             (0, i.jsx)(i6, { onActivate: n }),
         ],
     });
@@ -3640,7 +3640,7 @@ function rr(e) {
             },
             [v, P, D, es.setNodeRef, N.version],
         ),
-        eI = (0, i.jsx)(nh, { ref: eu, selected: eo, className: i8.ai, onClick: e_ }),
+        eI = (0, i.jsx)(nh, { ref: eu, selected: eo, className: i5.ai, onClick: e_ }),
         ep = er === tt.RK.SERVER_RAIL_BOTTOM;
     return (0, i.jsx)(O.f5, {
         value: el,
@@ -3648,15 +3648,15 @@ function rr(e) {
             theme: T,
             children: (e) =>
                 (0, i.jsxs)("nav", {
-                    className: s()(i8.iE, h, e, { [i8.R]: b }),
+                    className: s()(i5.iE, h, e, { [i5.R]: b }),
                     "aria-label": W.intl.string(W.t.PjnF2t),
                     children: [
                         (0, i.jsx)(tR, {
                             ref: w,
                             isVisible: es.isItemVisible,
                             onJumpTo: es.handleJumpToGuild,
-                            className: i8.Xl,
-                            barClassName: i8.Sh,
+                            className: i5.Xl,
+                            barClassName: i5.Sh,
                         }),
                         (0, i.jsxs)("div", {
                             ref: x,
@@ -3664,10 +3664,10 @@ function rr(e) {
                             ...F,
                             role: "tree",
                             "aria-multiselectable": !1,
-                            className: i8.B2,
+                            className: i5.B2,
                             children: [
                                 (0, i.jsxs)(g.Ch, {
-                                    className: s()({ [i8.XG]: !0, [i8.qw]: B }),
+                                    className: s()({ [i5.XG]: !0, [i5.qw]: B }),
                                     fade: !0,
                                     experimental_useStack: !0,
                                     gap: "xs",
@@ -3695,7 +3695,7 @@ function rr(e) {
                                     (0, i.jsxs)("div", {
                                         children: [
                                             (0, i.jsx)(nW, { fullWidth: !0 }),
-                                            (0, i.jsx)("div", { className: i8.JU, children: (0, i.jsx)(i4, {}) }),
+                                            (0, i.jsx)("div", { className: i5.JU, children: (0, i.jsx)(i4, {}) }),
                                         ],
                                     }),
                             ],
@@ -3713,8 +3713,8 @@ function rr(e) {
                             ref: G,
                             isVisible: es.isItemVisible,
                             onJumpTo: es.handleJumpToGuild,
-                            className: s()(i8.LZ, { [i8.CH]: !E && !ep, [i8.c0]: !E && ep }),
-                            barClassName: i8.Sh,
+                            className: s()(i5.LZ, { [i5.CH]: !E && !ep, [i5.c0]: !E && ep }),
+                            barClassName: i5.Sh,
                         }),
                     ],
                 }),

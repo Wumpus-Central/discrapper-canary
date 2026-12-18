@@ -1,4 +1,4 @@
-n.exports = {
+a.exports = {
     iT: "thumbnailContainer_AJc0X5",
     Nr: "uploadThumbnailContainer_AJc0X5",
     zL: "uploadFileInputContainer_AJc0X5",
