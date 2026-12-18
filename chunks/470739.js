@@ -4,8 +4,8 @@ var l = a(477900),
     i = a.n(n),
     r = a(192308),
     d = a(287809),
-    s = a(861304);
-let o = null;
+    o = a(861304);
+let s = null;
 a.d(
     t,
     {},
@@ -17,15 +17,16 @@ a.d(
                 targetUsername: n,
                 viewingCurrentUserBadges: c,
                 stackingBehavior: u,
+                onCloseProfilePopout: g,
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
-            null != o && (0, r.CT)(o);
-            let g = i()("badge-directory-modal");
-            o = g;
-            let C = d.default.getCurrentUser()?.id,
-                h = null != t && t !== C && !0 !== c,
-                p = { displayedUserId: h ? t : C, isSociallyNavigated: h };
-            function k(e) {
-                p = e;
+            null != s && (0, r.CT)(s);
+            let C = i()("badge-directory-modal");
+            s = C;
+            let p = d.default.getCurrentUser()?.id,
+                h = null != t && t !== p && !0 !== c,
+                k = { displayedUserId: h ? t : p, isSociallyNavigated: h };
+            function y(e) {
+                k = e;
             }
             return (0, r.mM)(
                 async () => {
@@ -48,14 +49,15 @@ a.d(
                             targetUserId: t,
                             targetUsername: n,
                             viewingCurrentUserBadges: c,
-                            onCloseAnalyticsContextChange: k,
+                            onCloseProfilePopout: g,
+                            onCloseAnalyticsContextChange: y,
                         });
                 },
                 {
-                    modalKey: g,
+                    modalKey: C,
                     stackingBehavior: u ?? "stack",
                     onCloseCallback: () => {
-                        ((0, s.default)({ actionName: "badge_directory_closed", ...p }), o === g && (o = null));
+                        ((0, o.default)({ actionName: "badge_directory_closed", ...k }), s === C && (s = null));
                     },
                 },
             );
