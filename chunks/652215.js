@@ -2529,7 +2529,6 @@ var nF =
         (eo.SETTINGS_SOUNDS = "Sounds"),
         (eo.SETTINGS_CLIENT_THEMES = "Client Themes"),
         (eo.CUSTOM_THEMES_FOOTER = "Custom Themes Footer"),
-        (eo.CUSTOM_THEMES_COACHMARK_FOOTER = "Custom Themes Coachmark Footer"),
         (eo.DISPLAY_NAME_STYLES_MODAL_FOOTER = "Display Name Styles Modal Footer"),
         (eo.SETTINGS_WEBAUTHN_VIEW = "View Security Keys"),
         (eo.SETTINGS_WEBAUTHN_REGISTER = "Register Security Key"),

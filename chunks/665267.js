@@ -10,7 +10,7 @@ var i = n(477900),
     g = n(688810),
     m = n(47671),
     A = n(292413),
-    E = n(270746),
+    E = n(332132),
     S = n(793943),
     h = n(340479),
     f = n(248797),
@@ -126,7 +126,6 @@ n.d(
                 children: (0, i.jsxs)(V, {
                     children: [
                         (0, i.jsx)(E.ew, {
-                            isCoachmark: !1,
                             renderCTAButtons: () => (0, i.jsx)(M, {}),
                             headingClassName: L.EK,
                             titleTextVariant: "body-md/semibold",

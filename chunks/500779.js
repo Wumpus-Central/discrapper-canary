@@ -1,129 +1,128 @@
-(n.r(t), n.d(t, { default: () => ew }));
-var s,
-    l = n(477900),
-    i = n(582128),
-    a = n(503698),
-    r = n.n(a),
+(n.r(t), n.d(t, { default: () => eL }));
+var l,
+    s = n(477900),
+    a = n(582128),
+    i = n(503698),
+    r = n.n(i),
     o = n(855986),
     c = n(554146),
     u = n(815021),
     d = n(43990),
-    m = n(834730),
-    h = n(534514),
-    x = n(205513),
+    h = n(834730),
+    m = n(205513),
     g = n(893007),
-    f = n(926321),
-    E = n(90302),
-    T = n(646514),
-    j = n(683063),
-    S = n(866665),
+    x = n(926321),
+    f = n(90302),
+    j = n(646514),
+    N = n(683063),
+    E = n(866665),
     p = n(95362),
-    A = n(817281),
-    C = n(964486),
-    v = n(793574),
-    M = n(688810),
-    N = n(793943),
-    b = n(826673),
-    _ = n(792656),
+    v = n(817281),
+    S = n(964486),
+    b = n(793574),
+    T = n(688810),
+    A = n(793943),
+    C = n(826673),
+    M = n(792656),
     y = n(757036),
-    k = n(521440),
-    I = n(450232),
-    O = n(973654),
-    R = n(413599),
-    H = n(780964),
-    D = n(843010),
-    U = n(766075),
-    L = n(129230),
-    P = n(467135),
-    G = n(823459),
-    J = n(935444),
-    V = n(462887),
+    _ = n(521440),
+    k = n(450232),
+    I = n(973654),
+    O = n(413599),
+    R = n(780964),
+    H = n(843010),
+    G = n(766075),
+    P = n(129230),
+    J = n(467135),
+    L = n(823459),
+    D = n(935444),
+    U = n(462887),
     $ = n(253932),
-    w = n(74396),
-    W = n(385803),
-    K = n(818348),
-    F = (((s = {}).RESET_BUTTON = "reset_button"), (s.EDITOR_CLOSE = "editor_close"), s);
+    V = n(74396),
+    w = n(385803),
+    W = n(818348),
+    F = (((l = {}).RESET_BUTTON = "reset_button"), (l.EDITOR_CLOSE = "editor_close"), l);
 function X(e) {
-    return (0, V.M)(e) ? K.NJ.DARK : K.NJ.LIGHT;
+    return (0, U.M)(e) ? W.NJ.DARK : W.NJ.LIGHT;
 }
 function z(e) {
     let t = $.eh.getSetting(),
         n =
             null != t.backgroundGradientPresetId &&
-            t.backgroundGradientPresetId in W.ag &&
-            W.ag[t.backgroundGradientPresetId].theme !== e;
-    ((0, O.GQ)(e), n && (0, G.S8)());
+            t.backgroundGradientPresetId in w.ag &&
+            w.ag[t.backgroundGradientPresetId].theme !== e;
+    ((0, I.GQ)(e), n && (0, L.S8)());
 }
-function Q() {
-    let e = X(R.A.theme);
-    e !== R.A.theme && z(e);
+function Y() {
+    let e = X(O.A.theme);
+    e !== O.A.theme && z(e);
 }
-function Y(e, t, n) {
-    (0 === e.length && n([t]), Q());
+function K(e, t, n) {
+    (0 === e.length && n([t]), Y());
 }
-function B(e, t) {
+function Q(e, t) {
     let n = $.eh.getSetting().customUserThemeSettings,
-        s = w.A.getSavedCustomTheme(),
-        l = "reset_button" === e ? [P.O] : [],
-        i = 0,
-        a = 74,
+        l = V.A.getSavedCustomTheme(),
+        s = "reset_button" === e ? [J.O] : [],
+        a = 0,
+        i = 74,
         r = t;
     return (
         n?.colors != null
-            ? ((l = n.colors), (i = n.gradientAngle ?? 0), (a = n.baseMix ?? 74))
+            ? ((s = n.colors), (a = n.gradientAngle ?? 0), (i = n.baseMix ?? 74))
             : "reset_button" === e &&
-              null != s &&
-              ((l = s.colors), (i = s.gradient_angle ?? 0), (a = s.base_mix ?? 74), (r = s.base_theme)),
-        { resetColors: l, resetGradientAngle: i, resetChassisMixAmount: a, resetBaseTheme: r }
+              null != l &&
+              ((s = l.colors), (a = l.gradient_angle ?? 0), (i = l.base_mix ?? 74), (r = l.base_theme)),
+        { resetColors: s, resetGradientAngle: a, resetChassisMixAmount: i, resetBaseTheme: r }
     );
 }
-var q = n(738419),
-    Z = n(310784),
-    ee = n.n(Z),
-    et = n(156828),
-    en = n(317097),
-    es = n(714385),
+var B = n(738419),
+    q = n(310784),
+    Z = n.n(q),
+    ee = n(156828),
+    et = n(317097),
+    en = n(714385),
     el = n(408278),
-    ei = n(289873),
+    es = n(289873),
     ea = n(939249),
-    er = n(834040),
-    eo = n(499373),
-    ec = n(971745),
-    eu = n(40694),
-    ed = n(146587),
-    em = n(480160);
-let eh = (0, et.Fe)({
+    ei = n(834040),
+    er = n(499373),
+    eo = n(971745),
+    ec = n(40694),
+    eu = n(146587),
+    ed = n(480160);
+let eh = (0, ee.Fe)({
     createPromise: () => Promise.all([n.e(721929), n.e(593279), n.e(573927), n.e(486537)]).then(n.bind(n, 33136)),
     webpackId: 33136,
     name: "CustomThemeColorPickerControlV2",
     renderLoader: function () {
-        return (0, l.jsx)("div", { className: em.wG, children: (0, l.jsx)(ei.y, {}) });
+        return (0, s.jsx)("div", { className: ed.wG, children: (0, s.jsx)(es.y, {}) });
     },
 });
-function ex(e) {
-    let { colors: t, selectedIndex: n, onColorSelect: s } = e,
-        [a, o] = i.useMemo(() => {
+function em(e) {
+    let { colors: t, selectedIndex: n, onColorSelect: l } = e,
+        [i, o] = a.useMemo(() => {
             let e = t.map((e, n) => (t.length < 1 ? 0 : (n / (t.length - 1)) * 80 + 10)),
                 n = t.map((t, n) => `${t} ${e[n]}%`).join(", ");
             return [e, { background: `linear-gradient(to right, ${n})` }];
         }, [t]);
-    return (0, l.jsx)("div", {
-        className: em.wS,
+    return (0, s.jsx)("div", {
+        className: ed.wS,
         style: o,
         children: t.map((e, t) => {
-            let o = a[t],
+            let o = i[t],
                 c = t === n;
-            return (0, l.jsxs)(
-                i.Fragment,
+            return (0, s.jsxs)(
+                a.Fragment,
                 {
                     children: [
-                        (0, l.jsx)(ea.D, {
-                            className: r()(em.pX, { [em.wH]: c }),
+                        (0, s.jsx)(ea.D, {
+                            className: r()(ed.pX, { [ed.wH]: c }),
                             style: { left: `${o}%`, backgroundColor: e },
-                            onClick: () => s(t),
-                            children: (0, l.jsx)("div", { className: em.Px }),
+                            onClick: () => l(t),
+                            children: (0, s.jsx)("div", { className: ed.Px }),
                         }),
-                        c && (0, l.jsx)("div", { className: em.gQ, style: { left: `${o}%` } }),
+                        c && (0, s.jsx)("div", { className: ed.gQ, style: { left: `${o}%` } }),
                     ],
                 },
                 t,
@@ -133,146 +132,146 @@ function ex(e) {
 }
 function eg(e) {
     let { color: t } = e,
-        n = i.useMemo(() => ({ backgroundColor: (0, en.qt)(t) ? t : "#000000" }), [t]);
-    return (0, l.jsx)("div", { className: em.ld, style: n, "aria-label": "Color preview" });
+        n = a.useMemo(() => ({ backgroundColor: (0, et.qt)(t) ? t : "#000000" }), [t]);
+    return (0, s.jsx)("div", { className: ed.ld, style: n, "aria-label": "Color preview" });
 }
-function ef(e) {
-    let { value: t, onChange: n, className: s, colors: a, setColors: o } = e,
-        c = (0, ec.A)(),
-        [u, m] = i.useState(0),
-        [h, x] = i.useState(t);
-    function g(e) {
+function ex(e) {
+    let { value: t, onChange: n, className: l, colors: i, setColors: o } = e,
+        c = (0, eo.A)(),
+        [u, h] = a.useState(0),
+        [m, g] = a.useState(t);
+    function x(e) {
         let t,
-            s = (t = e.trim()).startsWith("#") ? t : t.length > 0 ? `#${t}` : t;
-        if ((x(s), (0, en.qt)(s) && ((0, q.CE)(), n(s), a.length > 0))) {
-            let e = [...a];
-            ((e[u] = s), o(e));
+            l = (t = e.trim()).startsWith("#") ? t : t.length > 0 ? `#${t}` : t;
+        if ((g(l), (0, et.qt)(l) && ((0, B.CE)(), n(l), i.length > 0))) {
+            let e = [...i];
+            ((e[u] = l), o(e));
         }
     }
-    i.useEffect(() => {
-        if (a.length > 0 && u < a.length) {
-            let e = a[u];
-            (0, en.qt)(e) && (x(e), n(e));
+    a.useEffect(() => {
+        if (i.length > 0 && u < i.length) {
+            let e = i[u];
+            (0, et.qt)(e) && (g(e), n(e));
         }
-        u >= a.length && m(0);
-    }, [u, a, n]);
-    let f = i.useCallback((e) => {
-            x(e.hex);
+        u >= i.length && h(0);
+    }, [u, i, n]);
+    let f = a.useCallback((e) => {
+            g(e.hex);
         }, []),
-        E = a.length > 1;
-    return (0, l.jsxs)("div", {
-        className: r()(em.kL, s),
+        j = i.length > 1;
+    return (0, s.jsxs)("div", {
+        className: r()(ed.kL, l),
         children: [
-            E &&
-                (0, l.jsx)(ex, {
-                    colors: a,
+            j &&
+                (0, s.jsx)(em, {
+                    colors: i,
                     selectedIndex: u,
                     onColorSelect: function (e) {
-                        (m(e), (0, q.mx)());
+                        (h(e), (0, B.mx)());
                     },
                 }),
-            (0, l.jsx)(eh, {
+            (0, s.jsx)(eh, {
                 onChange: f,
                 onChangeComplete: function (e) {
-                    if (((0, q.VE)(), n(e.hex), a.length > 0)) {
-                        let t = [...a];
+                    if (((0, B.VE)(), n(e.hex), i.length > 0)) {
+                        let t = [...i];
                         ((t[u] = e.hex), o(t));
                     }
                 },
-                color: h,
+                color: m,
             }),
-            (0, l.jsxs)("div", {
-                className: em.Xr,
+            (0, s.jsxs)("div", {
+                className: ed.Xr,
                 children: [
-                    (0, l.jsx)(eg, { color: h }),
-                    (0, l.jsx)("input", {
-                        className: em.Im,
-                        value: h.toUpperCase(),
-                        onChange: (e) => g(e.target.value),
+                    (0, s.jsx)(eg, { color: m }),
+                    (0, s.jsx)("input", {
+                        className: ed.Im,
+                        value: m.toUpperCase(),
+                        onChange: (e) => x(e.target.value),
                         maxLength: 7,
-                        placeholder: P.O,
+                        placeholder: J.O,
                         type: "text",
                     }),
-                    (0, l.jsxs)("div", {
-                        className: em.hE,
+                    (0, s.jsxs)("div", {
+                        className: ed.hE,
                         children: [
                             null != c &&
-                                (0, l.jsx)(S.m, {
-                                    text: ed.intl.string(eu.default["NCFz+N"]),
-                                    children: (0, l.jsx)(el.K, {
+                                (0, s.jsx)(E.m, {
+                                    text: eu.intl.string(ec.default["NCFz+N"]),
+                                    children: (0, s.jsx)(el.K, {
                                         variant: "icon-only",
                                         size: "sm",
                                         onClick: async function () {
                                             if (null != c)
                                                 try {
                                                     let { sRGBHex: e } = await c.open();
-                                                    ((0, q.AL)(), g(e));
+                                                    ((0, B.AL)(), x(e));
                                                 } catch {}
                                         },
-                                        icon: es.EyeDropperIcon,
-                                        "aria-label": ed.intl.string(eu.default["NCFz+N"]),
+                                        icon: en.EyeDropperIcon,
+                                        "aria-label": eu.intl.string(ec.default["NCFz+N"]),
                                     }),
                                 }),
-                            E &&
-                                (0, l.jsx)(S.m, {
-                                    text: ed.intl.string(ed.t.N86XcP),
-                                    children: (0, l.jsx)(el.K, {
+                            j &&
+                                (0, s.jsx)(E.m, {
+                                    text: eu.intl.string(eu.t.N86XcP),
+                                    children: (0, s.jsx)(el.K, {
                                         variant: "icon-only",
                                         size: "sm",
                                         onClick: () =>
                                             (function (e) {
-                                                if (a.length > 1) {
-                                                    (0, q.f1)();
-                                                    let t = a.filter((t, n) => n !== e);
-                                                    (o(t), u >= t.length ? m(t.length - 1) : u > e && m(u - 1));
+                                                if (i.length > 1) {
+                                                    (0, B.f1)();
+                                                    let t = i.filter((t, n) => n !== e);
+                                                    (o(t), u >= t.length ? h(t.length - 1) : u > e && h(u - 1));
                                                 }
                                             })(u),
-                                        icon: er.MinusIcon,
-                                        "aria-label": ed.intl.string(ed.t.N86XcP),
+                                        icon: ei.MinusIcon,
+                                        "aria-label": eu.intl.string(eu.t.N86XcP),
                                     }),
                                 }),
                         ],
                     }),
                 ],
             }),
-            a.length < 5 &&
-                (0, l.jsx)(d.$, {
+            i.length < 5 &&
+                (0, s.jsx)(d.$, {
                     variant: "secondary",
                     size: "md",
                     onClick: function () {
-                        if (5 === a.length) return;
-                        (0 === a.length && Q(), (0, q.HU)());
-                        let e = a.length > 0 ? a[a.length - 1] : h,
+                        if (5 === i.length) return;
+                        (0 === i.length && Y(), (0, B.HU)());
+                        let e = i.length > 0 ? i[i.length - 1] : m,
                             t =
-                                a.length > 0
+                                i.length > 0
                                     ? (function (e) {
-                                          if (!(0, en.qt)(e)) return e;
-                                          let t = ee()(e);
+                                          if (!(0, et.qt)(e)) return e;
+                                          let t = Z()(e);
                                           return t.set("hsl.h", (t.get("hsl.h") + 15) % 360).hex();
                                       })(e)
                                     : e,
-                            n = [...a, t];
-                        (o(n), m(n.length - 1));
+                            n = [...i, t];
+                        (o(n), h(n.length - 1));
                     },
-                    icon: eo.PlusMediumIcon,
-                    text: ed.intl.string(eu.default.JUQcdT),
+                    icon: er.PlusMediumIcon,
+                    text: eu.intl.string(ec.default.JUQcdT),
                     fullWidth: !0,
                 }),
         ],
     });
 }
-var eE = n(192308),
-    eT = n(405433),
-    ej = n(457417);
-function eS() {
-    return (0, l.jsx)(S.m, {
-        text: ed.intl.string(ed.t.RDE0Sc),
-        children: (0, l.jsx)(el.K, {
-            "aria-label": ed.intl.string(eu.default.zgFs8C),
-            icon: eT.ShareIcon,
+var ef = n(192308),
+    ej = n(405433),
+    eN = n(457417);
+function eE() {
+    return (0, s.jsx)(E.m, {
+        text: eu.intl.string(eu.t.RDE0Sc),
+        children: (0, s.jsx)(el.K, {
+            "aria-label": eu.intl.string(ec.default.zgFs8C),
+            icon: ej.ShareIcon,
             variant: "icon-only",
             onClick: () => {
-                (0, eE.mM)(
+                (0, ef.mM)(
                     async () => {
                         let { CustomThemesShareModalWrapper: e } = await Promise.all([
                             n.e(701406),
@@ -451,169 +450,137 @@ function eS() {
                             n.e(194199),
                             n.e(390718),
                         ]).then(n.bind(n, 213453));
-                        return (t) => (0, l.jsx)(e, { ...t });
+                        return (t) => (0, s.jsx)(e, { ...t });
                     },
-                    { modalKey: ej.dJ },
+                    { modalKey: eN.dJ },
                 );
             },
         }),
     });
 }
 var ep = n(943255),
-    eA = n(575181),
-    eC = n(366010),
-    ev = n(629584),
-    eM = n(356110);
-function eN(e, t) {
-    return e === t ? eM.HE : void 0;
+    ev = n(575181),
+    eS = n(366010),
+    eb = n(629584),
+    eT = n(356110);
+function eA(e, t) {
+    return e === t ? eT.HE : void 0;
 }
-function eb() {
-    let e = (0, o.bG)([R.A], () => R.A.theme),
-        t = (0, eC.M)(e) ? K.NJ.ASH : K.NJ.LIGHT,
+function eC() {
+    let e = (0, o.bG)([O.A], () => O.A.theme),
+        t = (0, eS.M)(e) ? W.NJ.ASH : W.NJ.LIGHT,
         n = [
             {
                 name: "",
-                value: K.NJ.ASH,
+                value: W.NJ.ASH,
                 icon: ep.ThemeDarkIcon,
-                className: eN(t, K.NJ.ASH),
-                tooltip: ed.intl.string(eu.default["Dk+OWY"]),
-                tooltipAriaLabel: ed.intl.string(eu.default["Dk+OWY"]),
+                className: eA(t, W.NJ.ASH),
+                tooltip: eu.intl.string(ec.default["Dk+OWY"]),
+                tooltipAriaLabel: eu.intl.string(ec.default["Dk+OWY"]),
             },
             {
                 name: "",
-                value: K.NJ.LIGHT,
-                icon: eA.ThemeLightIcon,
-                className: eN(t, K.NJ.LIGHT),
-                tooltip: ed.intl.string(eu.default["5vlJkY"]),
-                tooltipAriaLabel: ed.intl.string(eu.default["5vlJkY"]),
+                value: W.NJ.LIGHT,
+                icon: ev.ThemeLightIcon,
+                className: eA(t, W.NJ.LIGHT),
+                tooltip: eu.intl.string(ec.default["5vlJkY"]),
+                tooltipAriaLabel: eu.intl.string(ec.default["5vlJkY"]),
             },
         ];
-    return (0, l.jsx)(ev.I, {
-        className: eM.t7,
-        optionClassName: eM.aF,
+    return (0, s.jsx)(eb.I, {
+        className: eT.t7,
+        optionClassName: eT.aF,
         options: n,
         value: t,
         onChange: (e) => {
             let { value: t } = e;
-            ((0, q.dR)(), z(t));
+            ((0, B.dR)(), z(t));
         },
         look: "pill",
     });
 }
-var e_ = n(652215),
-    ey = n(49999),
-    ek = n(682901),
-    eI = n(748284);
-function eO(e) {
-    let [t, n] = i.useState(0),
-        [s, l] = i.useState(!1),
-        a = i.useRef(e);
+var eM = n(652215),
+    ey = n(682901),
+    e_ = n(748284);
+function ek(e) {
+    let [t, n] = a.useState(0),
+        [l, s] = a.useState(!1),
+        i = a.useRef(e);
     return (
-        i.useEffect(() => {
-            (e === a.current || s || n((e) => e + 1), (a.current = e), l(!1));
-        }, [e, s]),
-        { key: t, handleInternalChange: i.useCallback((e) => (l(!0), e), []) }
+        a.useEffect(() => {
+            (e === i.current || l || n((e) => e + 1), (i.current = e), s(!1));
+        }, [e, l]),
+        { key: t, handleInternalChange: a.useCallback((e) => (s(!0), e), []) }
     );
 }
-function eR(e) {
-    let { markAsDismissed: t } = e;
-    return (0, l.jsx)("div", {
-        className: eI.b,
-        children: (0, l.jsx)(u.J, {
+function eI() {
+    return (0, s.jsx)("div", {
+        className: e_.b,
+        children: (0, s.jsx)(u.J, {
             size: "sm",
             onClick: () => {
-                (t?.(ey.i.USER_DISMISS), (0, N.Jp)(), (0, G.S8)());
+                ((0, A.Jp)(), (0, L.S8)());
             },
         }),
     });
 }
-function eH() {
-    return (0, l.jsxs)("div", {
-        className: eI.N1,
+function eO() {
+    return (0, s.jsxs)("div", {
+        className: e_.N1,
         children: [
-            (0, l.jsx)(m.E, { variant: "body-md/semibold", children: ed.intl.string(eu.default.AsmU85) }),
-            (0, l.jsx)(I.A, { size: "refresh_sm", color: "strong" }),
-            (0, l.jsx)(eR, {}),
+            (0, s.jsx)(h.E, { variant: "body-md/semibold", children: eu.intl.string(ec.default.AsmU85) }),
+            (0, s.jsx)(k.A, { size: "refresh_sm", color: "strong" }),
+            (0, s.jsx)(eI, {}),
         ],
     });
 }
-function eD(e) {
-    let { markAsDismissed: t, isCoachmark: n } = e;
-    return (0, b.HX)(c.M.CUSTOM_THEME_COACHMARK)
-        ? n
-            ? (0, l.jsx)(eU, { markAsDismissed: t })
-            : (0, l.jsx)(eH, {})
-        : (0, l.jsx)(eU, { markAsDismissed: () => (0, b.Dr)(c.M.CUSTOM_THEME_COACHMARK) });
-}
-function eU(e) {
-    let { markAsDismissed: t } = e,
-        n = (0, y.L)(ek.PremiumTypes.TIER_2);
-    return (0, l.jsxs)("div", {
-        className: eI.CG,
-        children: [
-            (0, l.jsxs)("div", {
-                className: eI.dI,
-                children: [
-                    (0, l.jsx)(h.D, { variant: "heading-lg/semibold", children: ed.intl.string(eu.default["23QUzv"]) }),
-                    (0, l.jsx)(eR, { markAsDismissed: t }),
-                ],
-            }),
-            (0, l.jsx)(m.E, {
-                className: eI.VA,
-                variant: "body-sm/medium",
-                color: "text-muted",
-                children: ed.intl.string(n ? eu.default.TRCE4g : eu.default["UV/Vtv"]),
-            }),
-        ],
-    });
-}
-function eL(e) {
+function eR(e) {
     let { gradientAngle: t, setGradientAngle: n } = e,
-        { key: s, handleInternalChange: a } = eO(t),
-        [o, c] = i.useState(`${Math.round(t)}\xb0`);
+        { key: l, handleInternalChange: i } = ek(t),
+        [o, c] = a.useState(`${Math.round(t)}\xb0`);
     return (
-        i.useEffect(() => {
+        a.useEffect(() => {
             c(`${Math.round(t)}\xb0`);
         }, [t]),
-        (0, l.jsxs)("div", {
-            className: r()(eI.xJ, eI.Gz),
+        (0, s.jsxs)("div", {
+            className: r()(e_.xJ, e_.Gz),
             children: [
-                (0, l.jsxs)("div", {
-                    className: eI.Vt,
+                (0, s.jsxs)("div", {
+                    className: e_.Vt,
                     children: [
-                        (0, l.jsx)(m.E, { variant: "body-md/medium", children: ed.intl.string(eu.default.dZkwgx) }),
-                        (0, l.jsx)("input", {
+                        (0, s.jsx)(h.E, { variant: "body-md/medium", children: eu.intl.string(ec.default.dZkwgx) }),
+                        (0, s.jsx)("input", {
                             type: "text",
                             value: o,
                             onChange: (e) =>
                                 (function (e) {
                                     let t = e.replace(/\xb0/g, "").trim();
                                     if ("" === t) return void c("");
-                                    let s = parseInt(t, 10);
-                                    if (isNaN(s)) return;
-                                    let l = Math.max(0, Math.min(360, s));
-                                    (c(`${l}\xb0`), (0, q.l6)(), n(l));
+                                    let l = parseInt(t, 10);
+                                    if (isNaN(l)) return;
+                                    let s = Math.max(0, Math.min(360, l));
+                                    (c(`${s}\xb0`), (0, B.l6)(), n(s));
                                 })(e.target.value),
                             placeholder: "0\xb0",
-                            className: eI.A9,
+                            className: e_.A9,
                         }),
                     ],
                 }),
-                (0, l.jsxs)("div", {
-                    className: eI.Zp,
+                (0, s.jsxs)("div", {
+                    className: e_.Zp,
                     children: [
-                        (0, l.jsxs)("div", {
-                            className: eI.p1,
+                        (0, s.jsxs)("div", {
+                            className: e_.p1,
                             children: [
-                                (0, l.jsx)("div", { className: eI.uu }),
-                                (0, l.jsx)("div", { className: eI.uu }),
-                                (0, l.jsx)("div", { className: eI.VD }),
-                                (0, l.jsx)("div", { className: eI.uu }),
-                                (0, l.jsx)("div", { className: eI.uu }),
+                                (0, s.jsx)("div", { className: e_.uu }),
+                                (0, s.jsx)("div", { className: e_.uu }),
+                                (0, s.jsx)("div", { className: e_.VD }),
+                                (0, s.jsx)("div", { className: e_.uu }),
+                                (0, s.jsx)("div", { className: e_.uu }),
                             ],
                         }),
-                        (0, l.jsx)(
-                            x.G,
+                        (0, s.jsx)(
+                            m.G,
                             {
                                 initialValue: t,
                                 defaultValue: 0,
@@ -621,17 +588,17 @@ function eL(e) {
                                 maxValue: 360,
                                 fillStyles: { display: "none" },
                                 onValueChange: (e) => {
-                                    (0, q.PT)();
+                                    (0, B.PT)();
                                     let t = (function (e) {
                                         for (let t of [90, 180, 270]) if (10 >= Math.abs(e - t)) return t;
                                         return e;
                                     })(e);
-                                    (t !== e || a(e), n(t));
+                                    (t !== e || i(e), n(t));
                                 },
                                 onValueRender: () => null,
                                 keyboardStep: 1,
                             },
-                            s,
+                            l,
                         ),
                     ],
                 }),
@@ -639,27 +606,27 @@ function eL(e) {
         })
     );
 }
-function eP(e) {
+function eH(e) {
     let { chassisMixAmount: t, setChassisMixAmount: n } = e,
-        { key: s, handleInternalChange: a } = eO(t),
-        r = i.useId(),
-        [o, c] = i.useState(`${Math.round(t)}%`);
+        { key: l, handleInternalChange: i } = ek(t),
+        r = a.useId(),
+        [o, c] = a.useState(`${Math.round(t)}%`);
     return (
-        i.useEffect(() => {
+        a.useEffect(() => {
             c(`${Math.round(t)}%`);
         }, [t]),
-        (0, l.jsxs)("div", {
-            className: eI.xJ,
+        (0, s.jsxs)("div", {
+            className: e_.xJ,
             children: [
-                (0, l.jsxs)("div", {
-                    className: eI.Vt,
+                (0, s.jsxs)("div", {
+                    className: e_.Vt,
                     children: [
-                        (0, l.jsx)(m.E, {
+                        (0, s.jsx)(h.E, {
                             id: r,
                             variant: "body-md/medium",
-                            children: ed.intl.string(eu.default.xlXkaL),
+                            children: eu.intl.string(ec.default.xlXkaL),
                         }),
-                        (0, l.jsx)("input", {
+                        (0, s.jsx)("input", {
                             type: "text",
                             "aria-labelledby": r,
                             value: o,
@@ -667,17 +634,17 @@ function eP(e) {
                                 (function (e) {
                                     let t = e.replace(/%/g, "").trim();
                                     if ("" === t) return void c("");
-                                    let s = parseInt(t, 10);
-                                    if (isNaN(s)) return;
-                                    let l = Math.max(0, Math.min(100, s));
-                                    (c(`${l}%`), (0, q.Cq)(), n(l));
+                                    let l = parseInt(t, 10);
+                                    if (isNaN(l)) return;
+                                    let s = Math.max(0, Math.min(100, l));
+                                    (c(`${s}%`), (0, B.Cq)(), n(s));
                                 })(e.target.value),
                             placeholder: "74%",
-                            className: eI.A9,
+                            className: e_.A9,
                         }),
                     ],
                 }),
-                (0, l.jsx)(
+                (0, s.jsx)(
                     g.A,
                     {
                         "aria-labelledby": r,
@@ -685,334 +652,268 @@ function eP(e) {
                         minValue: 0,
                         maxValue: 100,
                         onChangeEnd: (e) => {
-                            ((0, q.QJ)(), a(e), n(e));
+                            ((0, B.QJ)(), i(e), n(e));
                         },
                         formatValue: (e) => `${Math.round(e)}%`,
                         hideTooltip: !0,
                     },
-                    s,
+                    l,
                 ),
             ],
         })
     );
 }
 function eG(e) {
-    let { isCoachmark: t, isMobile: n } = e,
-        [s, a] = i.useState(!1),
-        r = i.useRef(!1),
-        [o, c] = i.useState(!1),
-        u = i.useRef(null),
-        m = i.useRef(null),
-        h = i.useCallback(() => {
-            (0, q.y4)();
-            let e = (0, J.mf)();
-            P.k
+    let { isMobile: t } = e,
+        n = a.useRef(null),
+        l = a.useCallback(() => {
+            (0, B.y4)();
+            let e = (0, D.mf)();
+            J.k
                 .getState()
                 .setAll({
                     colors: e.colors,
-                    gradientAngle: e.angle ?? P.k.getState().gradientAngle,
+                    gradientAngle: e.angle ?? J.k.getState().gradientAngle,
                     chassisMixAmount: e.intensity,
                 });
         }, []);
-    i.useEffect(() => {
-        if (t)
-            return (
-                (r.current = !1),
-                (u.current = setTimeout(() => {
-                    r.current || a(!0);
-                }, 5e3)),
-                () => {
-                    null != u.current && clearTimeout(u.current);
-                }
-            );
-    }, [t]);
-    let x = i.useCallback(() => {
-            r.current = !0;
-        }, []),
-        g = i.useCallback(() => {
-            a(!1);
-        }, []),
-        S = s && !o;
-    function p() {
-        return (0, l.jsx)(d.$, {
-            buttonRef: m,
+    function i() {
+        return (0, s.jsx)(d.$, {
+            buttonRef: n,
             variant: "secondary",
-            onClick: h,
-            onMouseEnter: () => c(!0),
-            onMouseLeave: () => c(!1),
-            icon: n
-                ? { type: "icon", asset: f.DiceIcon }
+            onClick: l,
+            icon: t
+                ? { type: "icon", asset: x.DiceIcon }
                 : {
                       type: "rive",
-                      asset: E.m,
-                      riveProps: { dataBinding: { fill: T.A.colors.ICON_STRONG }, eventTargetRef: m },
+                      asset: f.m,
+                      riveProps: { dataBinding: { fill: j.A.colors.ICON_STRONG }, eventTargetRef: n },
                   },
-            text: ed.intl.string(eu.default.c9MBEH),
+            text: eu.intl.string(ec.default.c9MBEH),
             fullWidth: !0,
         });
     }
-    return n
-        ? p()
-        : (0, l.jsx)(j.u, {
-              title: ed.intl.string(eu.default.NJ9m8Y),
-              body: ed.intl.string(eu.default["6pabtR"]),
+    return t
+        ? i()
+        : (0, s.jsx)(N.u, {
+              title: eu.intl.string(ec.default.NJ9m8Y),
+              body: eu.intl.string(ec.default["6pabtR"]),
               position: "left",
-              asset: S ? (0, l.jsx)(f.DiceIcon, {}) : void 0,
-              forceOpen: s,
-              onTooltipShow: x,
-              onTooltipHide: g,
-              targetElementRef: m,
-              children: p(),
+              targetElementRef: n,
+              children: i(),
           });
 }
-function eJ(e) {
-    let { onApply: t, disabled: n, fullWidth: s } = e;
-    return (0, l.jsx)(S.m, {
-        text: ed.intl.string(eu.default.SFyHIP),
+function eP(e) {
+    let { onApply: t, disabled: n } = e;
+    return (0, s.jsx)(E.m, {
+        text: eu.intl.string(ec.default.SFyHIP),
         shouldShow: n,
-        children: (0, l.jsx)(d.$, {
+        children: (0, s.jsx)(d.$, {
             variant: "primary",
             onClick: t,
             disabled: n,
-            text: ed.intl.string(ed.t["1Qm822"]),
-            fullWidth: s,
+            text: eu.intl.string(eu.t["1Qm822"]),
         }),
     });
 }
-function eV(e) {
-    let { onSaveTheme: t, canApply: n } = e,
-        s = (0, y.L)(ek.PremiumTypes.TIER_2);
-    return (
-        (0, q.wb)(s, v.A.CUSTOM_THEMES_EDITOR_COACHMARK),
-        (0, l.jsx)("div", {
-            className: eI.M0,
-            children: s
-                ? (0, l.jsx)(eJ, { disabled: !n, onApply: t, fullWidth: !0 })
-                : (0, l.jsx)(_.A, {
-                      subscriptionTier: ek.pe.TIER_2,
-                      buttonTextOverride: ed.intl.string(ed.t.JST6jl),
-                      premiumModalAnalyticsLocation: {
-                          page: e_.liQ.PREMIUM_UPSELL_CUSTOM_THEMES,
-                          section: e_.JJy.CUSTOM_THEMES_COACHMARK_FOOTER,
-                      },
-                      fullWidth: !0,
-                  }),
-        })
-    );
-}
-function e$(e) {
-    let { onSaveTheme: t, canApply: n, metadata: s } = e,
-        i = (0, y.L)(ek.PremiumTypes.TIER_2),
-        a = s?.from === N.xv.SHARE_MESSAGE;
+function eJ(e) {
+    let { onSaveTheme: t, canApply: n, metadata: l } = e,
+        a = (0, y.L)(ey.PremiumTypes.TIER_2),
+        i = l?.from === A.xv.SHARE_MESSAGE;
     function o() {
-        ((0, G.S8)(),
-            (0, q.uk)(),
-            (0, b.Dr)(c.M.CUSTOM_THEME_COACHMARK),
-            s?.from === N.xv.SETTING
-                ? ((0, U.openUserSettings)(H.WebUserSettings.APPEARANCE_THEME_CATEGORY), (0, N.Jp)())
-                : s?.from === N.xv.CLIENT_THEMES_EDITOR
-                  ? (0, N.nf)(N.HP.CLIENT_THEMES)
-                  : (0, N.Jp)());
+        ((0, L.S8)(),
+            (0, B.uk)(),
+            l?.from === A.xv.SETTING
+                ? ((0, G.openUserSettings)(R.WebUserSettings.APPEARANCE_THEME_CATEGORY), (0, A.Jp)())
+                : l?.from === A.xv.CLIENT_THEMES_EDITOR
+                  ? (0, A.nf)(A.HP.CLIENT_THEMES)
+                  : (0, A.Jp)());
     }
-    (0, q.wb)(i, v.A.CUSTOM_THEMES_EDITOR);
-    let u = r()(eI.xQ, { [eI.NI]: !i }),
-        m = (0, l.jsx)(_.A, {
-            subscriptionTier: ek.pe.TIER_2,
-            defaultTextOverride: ed.intl.string(ed.t.pj0XBN),
+    (0, B.wb)(a, b.A.CUSTOM_THEMES_EDITOR);
+    let c = r()(e_.xQ, { [e_.NI]: !a }),
+        u = (0, s.jsx)(M.A, {
+            subscriptionTier: ey.pe.TIER_2,
+            defaultTextOverride: eu.intl.string(eu.t.pj0XBN),
             premiumModalAnalyticsLocation: {
-                page: e_.liQ.PREMIUM_UPSELL_CUSTOM_THEMES,
-                section: e_.JJy.CUSTOM_THEMES_FOOTER,
+                page: eM.liQ.PREMIUM_UPSELL_CUSTOM_THEMES,
+                section: eM.JJy.CUSTOM_THEMES_FOOTER,
             },
             fullWidth: !0,
         });
-    return (0, l.jsx)("div", {
-        className: u,
-        children: i
-            ? (0, l.jsxs)(l.Fragment, {
+    return (0, s.jsx)("div", {
+        className: c,
+        children: a
+            ? (0, s.jsxs)(s.Fragment, {
                   children: [
-                      (0, l.jsx)(eS, {}),
-                      (0, l.jsx)(d.$, { variant: "secondary", onClick: o, text: ed.intl.string(ed.t["13/7kX"]) }),
-                      (0, l.jsx)(eJ, {
+                      (0, s.jsx)(eE, {}),
+                      (0, s.jsx)(d.$, { variant: "secondary", onClick: o, text: eu.intl.string(eu.t["13/7kX"]) }),
+                      (0, s.jsx)(eP, {
                           disabled: !n,
                           onApply: () => {
-                              (a && L.default.track(e_.HAw.CUSTOM_THEME_SHARE_APPLIED, {}), t());
+                              (i && P.default.track(eM.HAw.CUSTOM_THEME_SHARE_APPLIED, {}), t());
                           },
                       }),
                   ],
               })
-            : (0, l.jsxs)(l.Fragment, {
+            : (0, s.jsxs)(s.Fragment, {
                   children: [
-                      (0, l.jsxs)("div", {
-                          className: eI.rV,
+                      (0, s.jsxs)("div", {
+                          className: e_.rV,
                           children: [
-                              (0, l.jsx)(k.l, {
+                              (0, s.jsx)(_.l, {
                                   size: "md",
-                                  className: eI.Tf,
-                                  location: v.A.PREMIUM_WISHLIST_CUSTOM_THEMES_EDITOR,
+                                  className: e_.Tf,
+                                  location: b.A.PREMIUM_WISHLIST_CUSTOM_THEMES_EDITOR,
                               }),
-                              m,
+                              u,
                           ],
                       }),
-                      (0, l.jsx)(d.$, {
+                      (0, s.jsx)(d.$, {
                           variant: "secondary",
                           onClick: o,
-                          text: a ? ed.intl.string(ed.t["13/7kX"]) : ed.intl.string(ed.t.Olc2K3),
+                          text: i ? eu.intl.string(eu.t["13/7kX"]) : eu.intl.string(eu.t.Olc2K3),
                           fullWidth: !0,
                       }),
                   ],
               }),
     });
 }
-function ew(e) {
-    let { metadata: t, markAsDismissed: n, isCoachmark: s, isMobile: a } = e,
-        r = (function () {
-            let [e] = i.useState(() => R.A.theme);
-            return i.useCallback(
+function eL(e) {
+    let { metadata: t, isMobile: n } = e,
+        l = (function () {
+            let [e] = a.useState(() => O.A.theme);
+            return a.useCallback(
                 (t) => {
                     let {
                         resetColors: n,
-                        resetGradientAngle: s,
-                        resetChassisMixAmount: l,
-                        resetBaseTheme: i,
-                    } = B(t, e);
-                    (P.k.getState().setAll({ colors: n, gradientAngle: s, chassisMixAmount: l }),
-                        "reset_button" === t ? z(X(i ?? R.A.theme)) : (0, O.XG)());
-                    let a = $.eh.getSetting().backgroundGradientPresetId;
-                    null != a && (0, G.bc)(a);
+                        resetGradientAngle: l,
+                        resetChassisMixAmount: s,
+                        resetBaseTheme: a,
+                    } = Q(t, e);
+                    (J.k.getState().setAll({ colors: n, gradientAngle: l, chassisMixAmount: s }),
+                        "reset_button" === t ? z(X(a ?? O.A.theme)) : (0, I.XG)());
+                    let i = $.eh.getSetting().backgroundGradientPresetId;
+                    null != i && (0, L.bc)(i);
                 },
                 [e],
             );
         })(),
-        u = (function () {
-            let { colors: e, chassisMixAmount: t, gradientAngle: n } = (0, P.k)(),
-                s = (0, o.bG)([R.A], () => R.A.theme),
-                [l] = i.useState(() => R.A.theme),
+        i = (function () {
+            let { colors: e, chassisMixAmount: t, gradientAngle: n } = (0, J.k)(),
+                l = (0, o.bG)([O.A], () => O.A.theme),
+                [s] = a.useState(() => O.A.theme),
                 {
-                    resetColors: a,
+                    resetColors: i,
                     resetGradientAngle: r,
                     resetChassisMixAmount: c,
                     resetBaseTheme: u,
-                } = B("reset_button", l);
-            return JSON.stringify(e) === JSON.stringify(a) && t === c && n === r && s === u;
+                } = Q("reset_button", s);
+            return JSON.stringify(e) === JSON.stringify(i) && t === c && n === r && l === u;
         })(),
-        h = i.useRef(!1),
+        r = a.useRef(!1),
         {
-            colors: x,
-            chassisMixAmount: g,
-            gradientAngle: f,
-            setColors: E,
-            setChassisMixAmount: T,
+            colors: u,
+            chassisMixAmount: m,
+            gradientAngle: g,
+            setColors: x,
+            setChassisMixAmount: f,
             setGradientAngle: j,
-        } = (0, P.k)(),
-        [S, _] = i.useState(x[0] ?? P.O),
-        y = (0, o.bG)([R.A], () => R.A.theme),
-        k = (0, b.HX)(c.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
-        { analyticsLocations: I } = (0, M.Ay)(v.A.CUSTOM_THEMES_EDITOR),
-        H = (0, o.bG)([w.A], () => w.A.getSavedCustomTheme());
-    async function U() {
-        ((h.current = !0),
-            await (0, A.u_)({
-                theme: X(y),
-                customUserThemeSettings: { colors: x, gradientColorStops: [], gradientAngle: f, baseMix: g },
-            }),
-            (0, q.Yl)(x, g, f, y, I),
-            n?.(ey.i.TAKE_ACTION),
-            k || (0, b.Dr)(c.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
-            (0, N.Jp)(),
-            (0, O.XG)());
-    }
-    let L = x.length > 0;
-    i.useEffect(
+        } = (0, J.k)(),
+        [N, E] = a.useState(u[0] ?? J.O),
+        M = (0, o.bG)([O.A], () => O.A.theme),
+        y = (0, C.HX)(c.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
+        { analyticsLocations: _ } = (0, T.Ay)(b.A.CUSTOM_THEMES_EDITOR),
+        k = (0, o.bG)([V.A], () => V.A.getSavedCustomTheme()),
+        R = u.length > 0;
+    a.useEffect(
         () => () => {
-            h.current || r(F.EDITOR_CLOSE);
+            r.current || l(F.EDITOR_CLOSE);
         },
-        [r],
+        [l],
     );
-    let J = (0, D.G)(),
-        V = X(y);
+    let G = (0, H.G)(),
+        P = X(M);
     return (
-        i.useEffect(() => {
-            J ? (0, O.XG)() : y !== V && z(V);
-        }, [J, y, V]),
-        (0, C.Ay)(() => {
-            if (!s) {
-                let e = (x?.length ?? 0) > 0,
-                    t = null != H;
-                !e && t
-                    ? (P.k
-                          .getState()
-                          .setAll({ colors: H.colors, gradientAngle: H.gradient_angle, chassisMixAmount: H.base_mix }),
-                      z(H.base_theme))
-                    : Y(x, S, E);
-            }
+        a.useEffect(() => {
+            G ? (0, I.XG)() : M !== P && z(P);
+        }, [G, M, P]),
+        (0, S.Ay)(() => {
+            let e = (u?.length ?? 0) > 0,
+                t = null != k;
+            !e && t
+                ? (J.k
+                      .getState()
+                      .setAll({ colors: k.colors, gradientAngle: k.gradient_angle, chassisMixAmount: k.base_mix }),
+                  z(k.base_theme))
+                : K(u, N, x);
         }),
-        (0, l.jsxs)("div", {
-            className: a ? eI.AA : eI.kL,
-            "data-app-right-panel": !a,
+        (0, s.jsxs)("div", {
+            className: n ? e_.AA : e_.kL,
+            "data-app-right-panel": !n,
             children: [
-                (0, l.jsx)(p.Ip, {
-                    className: eI.Kt,
-                    children: (0, l.jsxs)("div", {
-                        className: eI.sV,
+                (0, s.jsx)(p.Ip, {
+                    className: e_.Kt,
+                    children: (0, s.jsxs)("div", {
+                        className: e_.sV,
                         children: [
-                            (0, l.jsx)(eD, { markAsDismissed: n, isCoachmark: s }),
-                            (0, l.jsxs)("div", {
-                                className: eI.uW,
+                            (0, s.jsx)(eO, {}),
+                            (0, s.jsxs)("div", {
+                                className: e_.uW,
                                 children: [
-                                    (0, l.jsx)(m.E, {
+                                    (0, s.jsx)(h.E, {
                                         variant: "body-sm/semibold",
                                         color: "text-subtle",
-                                        children: ed.intl.string(eu.default.o2NfLF),
+                                        children: eu.intl.string(ec.default.o2NfLF),
                                     }),
-                                    (0, l.jsx)(eb, {}),
+                                    (0, s.jsx)(eC, {}),
                                 ],
                             }),
-                            (0, l.jsxs)("div", {
-                                className: eI.uW,
+                            (0, s.jsxs)("div", {
+                                className: e_.uW,
                                 children: [
-                                    (0, l.jsx)(m.E, {
+                                    (0, s.jsx)(h.E, {
                                         variant: "body-sm/semibold",
                                         color: "text-subtle",
-                                        children: ed.intl.string(eu.default.uSL2Gy),
+                                        children: eu.intl.string(ec.default.uSL2Gy),
                                     }),
-                                    (0, l.jsx)(ef, {
+                                    (0, s.jsx)(ex, {
                                         onChange: (e) => {
-                                            (_(e), 0 === x.length && Y(x, e, E));
+                                            (E(e), 0 === u.length && K(u, e, x));
                                         },
-                                        value: S,
-                                        colors: x,
-                                        setColors: E,
+                                        value: N,
+                                        colors: u,
+                                        setColors: x,
                                     }),
                                 ],
                             }),
-                            (0, l.jsxs)("div", {
-                                className: eI.uW,
+                            (0, s.jsxs)("div", {
+                                className: e_.uW,
                                 children: [
-                                    (0, l.jsx)(m.E, {
+                                    (0, s.jsx)(h.E, {
                                         variant: "body-sm/semibold",
                                         color: "text-subtle",
-                                        children: ed.intl.string(eu.default.F1t0c8),
+                                        children: eu.intl.string(ec.default.F1t0c8),
                                     }),
-                                    x.length > 1 && (0, l.jsx)(eL, { gradientAngle: f, setGradientAngle: j }),
-                                    (0, l.jsx)(eP, {
-                                        chassisMixAmount: g,
+                                    u.length > 1 && (0, s.jsx)(eR, { gradientAngle: g, setGradientAngle: j }),
+                                    (0, s.jsx)(eH, {
+                                        chassisMixAmount: m,
                                         setChassisMixAmount: (e) => {
-                                            (T(e), 0 === x.length && Y(x, S, E));
+                                            (f(e), 0 === u.length && K(u, N, x));
                                         },
                                     }),
                                 ],
                             }),
-                            (0, l.jsxs)("div", {
-                                className: eI.WA,
+                            (0, s.jsxs)("div", {
+                                className: e_.WA,
                                 children: [
-                                    (0, l.jsx)(eG, { isCoachmark: s, isMobile: a }),
-                                    (0, l.jsx)(d.$, {
+                                    (0, s.jsx)(eG, { isMobile: n }),
+                                    (0, s.jsx)(d.$, {
                                         variant: "secondary",
                                         onClick: function () {
-                                            (r(F.RESET_BUTTON), (0, q.G_)());
+                                            (l(F.RESET_BUTTON), (0, B.G_)());
                                         },
-                                        disabled: u,
-                                        text: ed.intl.string(ed.t.yBZMsQ),
+                                        disabled: i,
+                                        text: eu.intl.string(eu.t.yBZMsQ),
                                         fullWidth: !0,
                                     }),
                                 ],
@@ -1020,9 +921,26 @@ function ew(e) {
                         ],
                     }),
                 }),
-                s
-                    ? (0, l.jsx)(eV, { onSaveTheme: U, canApply: L })
-                    : (0, l.jsx)(e$, { onSaveTheme: U, canApply: L, metadata: t }),
+                (0, s.jsx)(eJ, {
+                    onSaveTheme: async function () {
+                        ((r.current = !0),
+                            await (0, v.u_)({
+                                theme: X(M),
+                                customUserThemeSettings: {
+                                    colors: u,
+                                    gradientColorStops: [],
+                                    gradientAngle: g,
+                                    baseMix: m,
+                                },
+                            }),
+                            (0, B.Yl)(u, m, g, M, _),
+                            y || (0, C.Dr)(c.M.CUSTOM_THEME_ENTRYPOINT_GRADIENT),
+                            (0, A.Jp)(),
+                            (0, I.XG)());
+                    },
+                    canApply: R,
+                    metadata: t,
+                }),
             ],
         })
     );

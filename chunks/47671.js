@@ -1,141 +1,132 @@
 let i, r;
 var a = n(855986),
-    s = n(554146),
-    l = n(73153),
-    o = n(826673),
-    d = n(145359),
-    c = n(967535),
-    u = n(284016),
-    _ = n(973654),
-    E = n(413599),
-    A = n(964404),
-    f = n(253932),
-    h = n(617617),
-    I = n(859034),
-    p = n(95701),
-    m = n(734057),
-    g = n(287809),
-    T = n(927578),
-    S = n(427262),
-    N = n(644235),
-    C = n(385803),
-    O = n(211824),
-    R = n(185928);
-let y = !0,
-    L = !1,
-    b = !1;
-function D(e) {
-    return !(0, c.oB)(e.id) || null == g.default.getCurrentUser() || !(0, d.$X)(O.vB.CLIENT_THEME);
+    s = n(73153),
+    l = n(145359),
+    o = n(967535),
+    d = n(284016),
+    c = n(973654),
+    u = n(413599),
+    _ = n(964404),
+    E = n(253932),
+    A = n(617617),
+    f = n(859034),
+    h = n(287809),
+    I = n(927578),
+    p = n(644235),
+    m = n(385803),
+    g = n(211824),
+    T = n(185928);
+let S = !0,
+    N = !1;
+function C(e) {
+    return !(0, o.oB)(e.id) || null == h.default.getCurrentUser() || !(0, l.$X)(g.vB.CLIENT_THEME);
 }
-function v(e) {
+function O(e) {
     if (null == e) return;
-    let t = C.ag[e];
-    return null != t && D(t) ? t : void 0;
+    let t = m.ag[e];
+    return null != t && C(t) ? t : void 0;
 }
-function P() {
-    let e = f.eh.getSetting().backgroundGradientPresetId;
-    return (0, c.oB)(e) ? v(e) : void 0;
+function R() {
+    let e = E.eh.getSetting().backgroundGradientPresetId;
+    return (0, o.oB)(e) ? O(e) : void 0;
 }
-function M() {
-    (y && (i = P()), (b = !1), (L = !1));
+function y() {
+    (S && (i = R()), (N = !1));
 }
-function U() {
+function L() {
     let e = !1;
-    if (null == i || b || D(i)) {
+    if (null == i || N || C(i)) {
         if (null == i) {
-            let t = P();
+            let t = R();
             null != t && ((i = t), (e = !0));
         }
     } else ((i = void 0), (e = !0));
-    let t = !T.Ay.canUseClientThemes(g.default.getCurrentUser());
-    if (t === y) return e;
-    ((y = t), (b = !1));
+    let t = !I.Ay.canUseClientThemes(h.default.getCurrentUser());
+    if (t === S) return e;
+    ((S = t), (N = !1));
 }
-function w() {
-    let e = f.eh.getSetting().backgroundGradientPresetId;
+function b() {
+    let e = E.eh.getSetting().backgroundGradientPresetId;
     if (null == e) {
         if (null == i) return !1;
         i = void 0;
     } else {
-        let t = v(e);
+        let t = O(e);
         if (t === i) return !1;
         i = t;
     }
 }
-function G() {
-    return (0, I.v)();
+function D() {
+    return (0, f.v)();
 }
-function x() {
+function v() {
     return !0;
 }
-function k() {
-    let e = f.eh.getSetting().backgroundGradientPresetId;
-    if ((A.Ay.useSystemTheme !== R.Q_.ON || null == e || (0, I.v)() || (0, _.k7)(R.Q_.OFF), null == e)) {
+function P() {
+    let e = E.eh.getSetting().backgroundGradientPresetId;
+    if ((_.Ay.useSystemTheme !== T.Q_.ON || null == e || (0, f.v)() || (0, c.k7)(T.Q_.OFF), null == e)) {
         null != i && (i = void 0);
         return;
     }
-    let t = C.ag[e];
+    let t = m.ag[e];
     if (null != t) {
-        if (!D(t)) {
+        if (!C(t)) {
             i = void 0;
             return;
         }
         i?.id !== t.id && (i = t);
     }
 }
-class F extends a.Ay.PersistedStore {
+class M extends a.Ay.PersistedStore {
     static displayName = "ClientThemesBackgroundStore";
     static persistKey = "ClientThemesBackgroundStore";
     migrations = [(e) => ({ gradientPresetId: e?.gradientPreset?.id })];
     initialize(e) {
-        ((b = !1),
-            null != e && ((i = v(e.gradientPresetId)), (y = !0 !== e.canUseClientThemes)),
-            this.waitFor(m.A, u.A, E.A, A.Ay, h.A, g.default),
-            this.syncWith([g.default], U),
-            this.syncWith([u.A], w));
+        ((N = !1),
+            null != e && ((i = O(e.gradientPresetId)), (S = !0 !== e.canUseClientThemes)),
+            this.waitFor(d.A, u.A, _.Ay, A.A, h.default),
+            this.syncWith([h.default], L),
+            this.syncWith([d.A], b));
     }
     getState() {
-        return y
-            ? !b && null != i && (0, c.oB)(i.id)
+        return S
+            ? !N && null != i && (0, o.oB)(i.id)
                 ? { gradientPresetId: i.id }
                 : {}
             : { gradientPresetId: i?.id, canUseClientThemes: !0 };
     }
     get gradientPreset() {
-        if ((0, I.v)()) {
-            let e = v(E.A.getSyncedClientTheme(E.A.systemTheme)?.backgroundGradientPresetId);
-            return y ? (b ? i : null != e && (0, c.oB)(e.id) ? e : void 0) : e;
+        if ((0, f.v)()) {
+            let e = O(u.A.getSyncedClientTheme(u.A.systemTheme)?.backgroundGradientPresetId);
+            return S ? (N ? i : null != e && (0, o.oB)(e.id) ? e : void 0) : e;
         }
-        return null != i && (b || D(i)) ? i : void 0;
+        return null != i && (N || C(i)) ? i : void 0;
     }
     getLinearGradient() {
-        return null == this.gradientPreset ? null : (0, N.FK)(this.gradientPreset);
+        return null == this.gradientPreset ? null : (0, p.FK)(this.gradientPreset);
     }
     get hasHiddenHexagonCampaignPreset() {
-        let e = f.eh.getSetting().backgroundGradientPresetId;
-        return (0, c.oB)(e) && null == this.gradientPreset;
+        let e = E.eh.getSetting().backgroundGradientPresetId;
+        return (0, o.oB)(e) && null == this.gradientPreset;
     }
     get isPreview() {
-        return y;
+        return S;
     }
     get isUpsellGradientPreview() {
-        return b;
-    }
-    get isCoachmark() {
-        return L;
+        return N;
     }
     get mobilePendingThemeIndex() {
         return r;
     }
 }
-let B = new F(l.h, {
+let U = new M(s.h, {
     UPDATE_BACKGROUND_GRADIENT_PRESET: function (e) {
         let { presetId: t } = e;
-        if (((b = y && null != t && (!(0, c.oB)(t) || !!(0, d.$X)(O.vB.CLIENT_THEME))), null == t)) {
+        if (((N = S && null != t && (!(0, o.oB)(t) || !!(0, l.$X)(g.vB.CLIENT_THEME))), null == t)) {
             i = void 0;
             return;
         }
-        i = C.ag[t];
+        i = m.ag[t];
     },
     UPDATE_MOBILE_PENDING_THEME_INDEX: function (e) {
         let { mobileThemesIndex: t } = e;
@@ -146,26 +137,19 @@ let B = new F(l.h, {
         r = t;
     },
     RESET_PREVIEW_CLIENT_THEME: function (e) {
-        ((i = y ? P() : void 0), (b = !1));
+        ((i = S ? R() : void 0), (N = !1));
     },
-    CLIENT_THEMES_EDITOR_CLOSE: M,
-    CHANNEL_SELECT: function (e) {
-        let { channelId: t, guildId: n } = e,
-            i = g.default.getCurrentUser();
-        if (null == t || null == n || (0, o.k8)(s.M.CLIENT_THEMES_COACHMARK) || !(0, S.G2)(i)) return;
-        let r = m.A.getChannel(t);
-        null != r && (0, p.ke)(r.type) && (L = !0);
-    },
-    LOGOUT: M,
-    CACHE_LOADED: k,
-    CONNECTION_OPEN: k,
-    OVERLAY_INITIALIZE: k,
-    SELECTIVELY_SYNCED_USER_SETTINGS_UPDATE: k,
-    UNSYNCED_USER_SETTINGS_UPDATE: k,
-    USER_SETTINGS_PROTO_UPDATE: k,
-    SYSTEM_THEME_CHANGE: G,
-    UPDATE_SYNCED_CLIENT_THEME: G,
-    SET_SAME_AS_DEVICE_THEME_ENABLED: x,
-    CLEAR_SYNCED_CLIENT_THEMES: x,
+    CLIENT_THEMES_EDITOR_CLOSE: y,
+    LOGOUT: y,
+    CACHE_LOADED: P,
+    CONNECTION_OPEN: P,
+    OVERLAY_INITIALIZE: P,
+    SELECTIVELY_SYNCED_USER_SETTINGS_UPDATE: P,
+    UNSYNCED_USER_SETTINGS_UPDATE: P,
+    USER_SETTINGS_PROTO_UPDATE: P,
+    SYSTEM_THEME_CHANGE: D,
+    UPDATE_SYNCED_CLIENT_THEME: D,
+    SET_SAME_AS_DEVICE_THEME_ENABLED: v,
+    CLEAR_SYNCED_CLIENT_THEMES: v,
 });
-n.d(t, {}, { A: B });
+n.d(t, {}, { A: U });

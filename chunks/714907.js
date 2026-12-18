@@ -122,7 +122,7 @@ let w = (0, i.zD)(s.WebUserSettings.APPEARANCE_DARK_SIDEBAR, {
     setValue: (e) => M.l$.updateSetting(e),
 });
 var k = n(331322),
-    F = n(270746),
+    F = n(332132),
     W = n(385803);
 let B = (0, i.E2)(s.WebUserSettings.APPEARANCE_DEFAULT_THEMES, {
     useSearchTerms: () => [d.intl.string(d.t.Ksh3ik)],

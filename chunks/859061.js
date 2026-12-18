@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698529, Version Hash: ecaec11c50aa9bb8639e0f43c2ee16c75ed42573`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698546, Version Hash: a2c45a0572c3425d3eb83cec57723feababbd24b`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698529";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698546";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -18928,7 +18928,7 @@ let p6 = "isHideDevBanner",
                     className: t_()(p3.Wz, p3.mr),
                     children: [
                         (0, D.jsx)(p2, { className: p3.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698529" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698546" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -51735,61 +51735,31 @@ let k3 = (0, rn.Fe)({
     k8 = function (e) {
         let { mobile: t } = e,
             n = (0, ef.bG)([eV.default], () => oi.Ay.canUseClientThemes(eV.default.getCurrentUser())),
-            i = (0, ef.bG)([hj.A], () => hj.A.isCoachmark),
-            r =
-                null != (0, ef.bG)([nT.A, nN.Ay], () => nT.A.getChannel(nN.Ay.getChannelId())) &&
-                !!(function () {
-                    try {
-                        return CSS.supports("selector(:has(*))");
-                    } catch (e) {
-                        return !1;
-                    }
-                })(),
-            a = (0, kJ.V)(),
-            { activePanel: s, metadata: l } = (0, lJ.fy)(),
-            o = (0, ef.bG)([Tz.A], () => Tz.A.hasLayers()),
-            d = [];
-        null == s &&
-            !o &&
-            !a &&
-            (i && !n && d.push(r0.M.CLIENT_THEMES_COACHMARK), r && n && d.push(r0.M.CUSTOM_THEME_COACHMARK));
-        let [c, u] = (0, rI.kn)(d, { groupName: rg.m.SIDEBAR, bypassAutoDismiss: !0 }),
-            _ = c === r0.M.CLIENT_THEMES_COACHMARK,
-            E = c === r0.M.CUSTOM_THEME_COACHMARK,
-            A = a && n,
-            f = s === lJ.HP.CLIENT_THEMES || s === lJ.HP.CUSTOM_THEME;
+            i = (0, kJ.V)(),
+            { activePanel: r, metadata: a } = (0, lJ.fy)(),
+            s = i && n,
+            l = r === lJ.HP.CLIENT_THEMES || r === lJ.HP.CUSTOM_THEME;
         em.useEffect(() => {
-            A && f && (0, lJ.Jp)();
-        }, [A, f]);
-        let h = !A && (s === lJ.HP.CLIENT_THEMES || _),
-            I = s === lJ.HP.APP_ICON,
-            p = !A && (s === lJ.HP.CUSTOM_THEME || E),
-            m = s === lJ.HP.GUILD_THEME_PREVIEW,
-            g = s === lJ.HP.APPLICATION_TEST_MODE_DEBUG;
-        if (!(h || I || p || m || g)) return null;
-        function T() {
+            s && l && (0, lJ.Jp)();
+        }, [s, l]);
+        let o = !s && r === lJ.HP.CLIENT_THEMES,
+            d = r === lJ.HP.APP_ICON,
+            c = !s && r === lJ.HP.CUSTOM_THEME,
+            u = r === lJ.HP.GUILD_THEME_PREVIEW,
+            _ = r === lJ.HP.APPLICATION_TEST_MODE_DEBUG;
+        if (!(o || d || c || u || _)) return null;
+        function E() {
             return (0, D.jsxs)(D.Fragment, {
                 children: [
-                    h &&
-                        (0, D.jsx)(k3, {
-                            markAsDismissed: _
-                                ? u
-                                : () => {
-                                      (0, oN.Dr)(r0.M.CLIENT_THEMES_COACHMARK, {
-                                          dismissAction: rg.i.INDIRECT_ACTION,
-                                          forceTrack: !0,
-                                      });
-                                  },
-                            showClientThemesCoachmark: _,
-                        }),
-                    I && (0, D.jsx)(kQ, { isCoachmark: !1, markAsDismissed: u }),
-                    p && (0, D.jsx)(k6, { metadata: l ?? {}, markAsDismissed: u, isCoachmark: E, isMobile: t }),
-                    m && (0, D.jsx)(k5, { isMobile: t }),
-                    g && (0, D.jsx)(k4, {}),
+                    o && (0, D.jsx)(k3, {}),
+                    d && (0, D.jsx)(kQ, { isCoachmark: !1 }),
+                    c && (0, D.jsx)(k6, { metadata: a ?? {}, isMobile: t }),
+                    u && (0, D.jsx)(k5, { isMobile: t }),
+                    _ && (0, D.jsx)(k4, {}),
                 ],
             });
         }
-        return t ? (0, D.jsx)("div", { className: kZ.A, children: T() }) : T();
+        return t ? (0, D.jsx)("div", { className: kZ.A, children: E() }) : E();
     };
 var k7 = n(404374),
     k9 = n(573435),

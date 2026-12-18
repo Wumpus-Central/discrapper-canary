@@ -1,113 +1,109 @@
-(t.r(s), t.d(s, { default: () => eA }), t(801541));
-var i = t(477900),
-    n = t(582128),
-    r = t(503698),
-    a = t.n(r),
-    l = t(889137),
-    c = t(855986),
-    o = t(873298),
-    d = t(43990),
-    u = t(462887),
-    E = t(534514),
-    m = t(939249),
-    T = t(285796),
-    _ = t(707554),
-    A = t(95362),
-    I = t(817281),
-    h = t(82495),
-    S = t(775602),
-    f = t(793574),
-    x = t(688810),
-    N = t(793943),
-    j = t(340479),
-    p = t(248797),
-    v = t(996254),
-    C = t(694080),
-    M = t(82498),
-    P = t(620295),
-    y = t(77528),
-    D = t(792656),
-    R = t(521440),
-    b = t(450232),
-    g = t(973654),
-    k = t(780964),
-    H = t(141343),
-    L = t(766075),
-    U = t(186111),
-    O = t(287809),
-    w = t(129230),
-    G = t(927578),
-    V = t(823459),
-    W = t(47671),
-    z = t(292413),
-    Y = t(11029),
-    X = t(964404),
-    B = t(617617),
-    $ = t(652215),
-    q = t(682901),
-    K = t(185928);
-function F() {
-    let { previewPaneVariant: e } = (0, c.cf)([W.A], () => ({
-            previewPaneVariant: W.A.isPreview ? q.tz.FREE : q.tz.PREMIUM_STANDARD,
+(s.r(t), s.d(t, { default: () => eE }), s(801541));
+var i = s(477900),
+    n = s(582128),
+    r = s(889137),
+    a = s(855986),
+    l = s(873298),
+    c = s(43990),
+    o = s(462887),
+    E = s(939249),
+    d = s(285796),
+    u = s(534514),
+    T = s(707554),
+    _ = s(95362),
+    m = s(817281),
+    I = s(82495),
+    A = s(793574),
+    S = s(688810),
+    h = s(340479),
+    p = s(248797),
+    f = s(996254),
+    x = s(694080),
+    N = s(82498),
+    j = s(620295),
+    v = s(77528),
+    C = s(792656),
+    M = s(521440),
+    b = s(973654),
+    P = s(780964),
+    y = s(141343),
+    R = s(766075),
+    D = s(186111),
+    g = s(287809),
+    H = s(129230),
+    L = s(927578),
+    k = s(823459),
+    U = s(47671),
+    G = s(292413),
+    O = s(11029),
+    w = s(964404),
+    V = s(617617),
+    W = s(652215),
+    z = s(682901),
+    X = s(185928);
+function Y() {
+    let { previewPaneVariant: e } = (0, a.cf)([U.A], () => ({
+            previewPaneVariant: U.A.isPreview ? z.tz.FREE : z.tz.PREMIUM_STANDARD,
         })),
-        s = (0, c.bG)([B.A], () => {
-            let e = B.A.settings.appearance?.theme;
-            return `default ${e === o.Sx.LIGHT ? $.NJ8.LIGHT : $.NJ8.DARK}`;
+        t = (0, a.bG)([V.A], () => {
+            let e = V.A.settings.appearance?.theme;
+            return `default ${e === l.Sx.LIGHT ? W.NJ8.LIGHT : W.NJ8.DARK}`;
         });
     return (0, n.useCallback)(
-        (t) => {
-            w.default.track(t, { preview_pane_variant: e, original_theme: s });
+        (s) => {
+            H.default.track(s, { preview_pane_variant: e, original_theme: t });
         },
-        [e, s],
+        [e, t],
     );
 }
-var J = t(613412),
-    Z = t(834730),
-    Q = t(139286),
-    ee = t(738419),
-    es = t(40694),
-    et = t(146587),
-    ei = t(663635),
-    en = t(114149);
-function er() {
-    let { analyticsLocations: e } = (0, x.Ay)();
+var B = s(613412),
+    $ = s(834730),
+    q = s(139286),
+    K = s(793943),
+    F = s(738419),
+    J = s(40694),
+    Z = s(146587),
+    Q = s(663635),
+    ee = s(114149);
+function et() {
+    let { analyticsLocations: e } = (0, S.Ay)();
     return (
-        (0, Q.A)({
-            name: J.ImpressionNames.CUSTOM_THEMES_PREVIEW_THEMES_BANNER,
-            type: J.ImpressionTypes.VIEW,
+        (0, q.A)({
+            name: B.ImpressionNames.CUSTOM_THEMES_PREVIEW_THEMES_BANNER,
+            type: B.ImpressionTypes.VIEW,
             properties: { location_stack: e },
         }),
         (0, i.jsxs)("div", {
-            className: ei.kL,
+            className: Q.kL,
             children: [
                 (0, i.jsxs)("div", {
-                    className: ei.r$,
+                    className: Q.r$,
                     children: [
-                        (0, i.jsx)("img", { src: en.A, className: ei._e, alt: "" }),
+                        (0, i.jsx)("img", { src: ee.A, className: Q._e, alt: "" }),
                         (0, i.jsxs)("div", {
-                            className: ei.P_,
+                            className: Q.P_,
                             children: [
-                                (0, i.jsx)(Z.E, {
+                                (0, i.jsx)($.E, {
                                     variant: "body-md/semibold",
                                     color: "text-strong",
-                                    children: et.intl.string(es.default.XP4jzJ),
+                                    children: Z.intl.string(J.default.XP4jzJ),
                                 }),
-                                (0, i.jsx)(Z.E, {
+                                (0, i.jsx)($.E, {
                                     variant: "body-sm/medium",
                                     color: "text-muted",
-                                    children: et.intl.string(es.default.MJYvmG),
+                                    children: Z.intl.string(J.default.MJYvmG),
                                 }),
                             ],
                         }),
                     ],
                 }),
-                (0, i.jsx)(d.$, {
+                (0, i.jsx)(c.$, {
                     variant: "secondary",
                     size: "sm",
-                    text: et.intl.string(es.default.eGxkmm),
+                    text: Z.intl.string(J.default.eGxkmm),
                     onClick: function () {
-                        ((0, ee.b0)(ee.G8.PREVIEW_THEMES),
-                            (0, N.nf)(N.HP.CUSTOM_THEME, { from: N.xv.CLIENT_THEMES_EDITOR }));
+                        ((0, F.b0)(F.G8.PREVIEW_THEMES),
+                            (0, K.nf)(K.HP.CUSTOM_THEME, { from: K.xv.CLIENT_THEMES_EDITOR }));
                     },
                     fullWidth: !0,
                 }),
@@ -115,212 +111,180 @@ function er() {
         })
     );
 }
-var ea = t(270746),
-    el = t(385803),
-    ec = t(49999),
-    eo = t(211824),
-    ed = t(737440);
-function eu(e) {
-    let { iconSize: s } = e,
-        t = (0, p.R)();
-    return t === eo.S9.HIDDEN
+var es = s(332132),
+    ei = s(385803),
+    en = s(211824),
+    er = s(737440);
+function ea(e) {
+    let { iconSize: t } = e,
+        s = (0, p.R)();
+    return s === en.S9.HIDDEN
         ? null
-        : (0, i.jsx)(j.A, { type: ea.v0.EDITOR, isLocked: t === eo.S9.LOCKED, iconSize: s, className: ed.Gg });
+        : (0, i.jsx)(h.A, { type: es.v0.EDITOR, isLocked: s === en.S9.LOCKED, iconSize: t, className: er.Gg });
 }
-function eE() {
-    return (0, i.jsx)("div", {
-        className: ed.nV,
-        children: (0, i.jsxs)("div", {
-            className: ed.mR,
-            children: [
-                (0, i.jsx)(b.A, { className: ed.PC, size: "md" }),
-                (0, i.jsx)(E.D, {
-                    variant: "heading-sm/semibold",
-                    color: "text-overlay-light",
-                    children: et.intl.string(et.t.POSLGY),
-                }),
-            ],
-        }),
-    });
-}
-function em(e) {
-    let { markAsDismissed: s } = e,
-        t = F();
+function el() {
+    let e = Y();
     return (0, i.jsxs)("div", {
-        className: ed.nV,
+        className: er.nV,
         children: [
-            (0, i.jsx)(m.D, {
-                className: ed.VV,
+            (0, i.jsx)(E.D, {
+                className: er.VV,
                 onClick: function () {
-                    (null != s && s(ec.i.DISMISS), t($.HAw.CLIENT_THEME_PREVIEW_CLOSED), (0, Y.DS)());
+                    (e(W.HAw.CLIENT_THEME_PREVIEW_CLOSED), (0, O.DS)());
                 },
-                children: (0, i.jsx)(T.CircleXIcon, { size: "md", color: "currentColor", className: ed.P0 }),
+                children: (0, i.jsx)(d.CircleXIcon, { size: "md", color: "currentColor", className: er.P0 }),
             }),
-            (0, i.jsx)(E.D, { variant: "heading-lg/semibold", children: et.intl.string(et.t["xSR+a/"]) }),
+            (0, i.jsx)(u.D, { variant: "heading-lg/semibold", children: Z.intl.string(Z.t["xSR+a/"]) }),
         ],
     });
 }
-function eT(e) {
-    let { onSubscribeSuccess: s, markAsDismissed: t } = e,
-        { analyticsLocations: n } = (0, x.Ay)(f.A.CLIENT_THEMES_EDITOR),
-        [r, a] = (0, c.yK)([O.default, W.A], () => [W.A.gradientPreset, G.Ay.isPremium(O.default.getCurrentUser())]),
-        l = (0, H.V)(),
-        d = (0, y.V)(),
-        E = P.R.useConfig({ location: "theme_preview_trial_cta" }),
-        m = (0, G.FY)({
-            intervalType: d?.subscriptionTrial?.interval,
-            intervalCount: d?.subscriptionTrial?.intervalCount,
+function ec(e) {
+    let { onSubscribeSuccess: t } = e,
+        { analyticsLocations: s } = (0, S.Ay)(A.A.CLIENT_THEMES_EDITOR),
+        [n, r] = (0, a.yK)([g.default, U.A], () => [U.A.gradientPreset, L.Ay.isPremium(g.default.getCurrentUser())]),
+        c = (0, y.V)(),
+        E = (0, v.V)(),
+        d = j.R.useConfig({ location: "theme_preview_trial_cta" }),
+        u = (0, L.FY)({
+            intervalType: E?.subscriptionTrial?.interval,
+            intervalCount: E?.subscriptionTrial?.intervalCount,
         }),
-        T = a
-            ? et.intl.string(et.t.IJI7yk)
-            : d?.subscriptionTrial?.skuId === q.pe.TIER_2
-              ? m
-              : et.intl.string(et.t.mr4K7D);
+        T = r ? Z.intl.string(Z.t.IJI7yk) : E?.subscriptionTrial?.skuId === z.pe.TIER_2 ? u : Z.intl.string(Z.t.mr4K7D);
     function _(e) {
-        if (e && (s?.(), null != t && t(ec.i.PRIMARY), null != r)) {
-            if (l) {
-                let e = (0, u.M)(r.theme) ? K.Fc.DARK : K.Fc.LIGHT;
-                ((0, ea.X8)({ isPersisted: !0, themeName: `${e}-mode-${o.ju[r.id]}`, analyticsLocations: n }),
-                    (0, g.NA)({ [e]: r.theme }),
-                    (0, g.qX)(e, { backgroundGradientPresetId: r.id }),
-                    (0, V.S8)(),
-                    (0, Y.DS)());
+        if (e && (t?.(), null != n)) {
+            if (c) {
+                let e = (0, o.M)(n.theme) ? X.Fc.DARK : X.Fc.LIGHT;
+                ((0, es.X8)({ isPersisted: !0, themeName: `${e}-mode-${l.ju[n.id]}`, analyticsLocations: s }),
+                    (0, b.NA)({ [e]: n.theme }),
+                    (0, b.qX)(e, { backgroundGradientPresetId: n.id }),
+                    (0, k.S8)(),
+                    (0, O.DS)());
                 return;
             }
-            ((0, ea.X8)({ isPersisted: !0, themeName: o.ju[r.id], analyticsLocations: n }),
-                (0, I.u_)({ backgroundGradientPresetId: r.id, theme: r.theme }),
-                (0, g.XG)());
+            ((0, es.X8)({ isPersisted: !0, themeName: l.ju[n.id], analyticsLocations: s }),
+                (0, m.u_)({ backgroundGradientPresetId: n.id, theme: n.theme }),
+                (0, b.XG)());
         }
     }
-    return E
-        ? (0, i.jsx)(z.P, {
-              premiumModalAnalyticsLocation: { object: $.ZSU.BUTTON_CTA, objectType: $.btD.BUY },
+    return d
+        ? (0, i.jsx)(G.P, {
+              premiumModalAnalyticsLocation: { object: W.ZSU.BUTTON_CTA, objectType: W.btD.BUY },
               onSubscribeModalClose: _,
           })
-        : (0, i.jsx)(D.A, {
-              subscriptionTier: q.pe.TIER_2,
+        : (0, i.jsx)(C.A, {
+              subscriptionTier: z.pe.TIER_2,
               defaultTextOverride: T,
-              premiumModalAnalyticsLocation: { object: $.ZSU.BUTTON_CTA, objectType: $.btD.BUY },
+              premiumModalAnalyticsLocation: { object: W.ZSU.BUTTON_CTA, objectType: W.btD.BUY },
               onSubscribeModalClose: _,
               fullWidth: !0,
           });
 }
-function e_(e) {
-    let { markAsDismissed: s, isCoachmark: t } = e,
-        { isPreview: r } = (0, c.cf)([W.A], () => ({ isPreview: W.A.isPreview })),
-        [a, o] = n.useState(!1),
-        u = F(),
-        E = (0, v.X)(
-            { no: et.t["3D5yo/"], "sv-SE": et.t["3D5yo/"], uk: et.t["3D5yo/"], de: et.t["3D5yo/"] },
-            et.t["dqH+qr"],
+function eo() {
+    let { isPreview: e } = (0, a.cf)([U.A], () => ({ isPreview: U.A.isPreview })),
+        [t, s] = n.useState(!1),
+        l = Y(),
+        o = (0, f.X)(
+            { no: Z.t["3D5yo/"], "sv-SE": Z.t["3D5yo/"], uk: Z.t["3D5yo/"], de: Z.t["3D5yo/"] },
+            Z.t["dqH+qr"],
         ),
-        m = (0, l.YW)({ isPreview: r, isCoachmark: t, forceShowCloseButton: a })
-            .with({ isCoachmark: !0 }, { forceShowCloseButton: !0 }, () => et.intl.string(et.t.cpT0Cq))
-            .with({ isPreview: !0 }, () => E)
-            .otherwise(() => et.intl.string(et.t.Olc2K3)),
-        T = (0, i.jsx)(eT, {
+        E = (0, r.YW)({ isPreview: e, forceShowCloseButton: t })
+            .with({ forceShowCloseButton: !0 }, () => Z.intl.string(Z.t.cpT0Cq))
+            .with({ isPreview: !0 }, () => o)
+            .otherwise(() => Z.intl.string(Z.t.Olc2K3)),
+        d = (0, i.jsx)(ec, {
             onSubscribeSuccess: () => {
-                o(!0);
+                s(!0);
             },
-            markAsDismissed: s,
         });
     return (0, i.jsxs)("div", {
-        className: ed.N3,
+        className: er.N3,
         children: [
-            r &&
+            e &&
                 (0, i.jsxs)("div", {
-                    className: ed.rV,
+                    className: er.rV,
                     children: [
-                        (0, i.jsx)(R.l, {
+                        (0, i.jsx)(M.l, {
                             size: "md",
-                            className: ed.Tf,
-                            location: f.A.PREMIUM_WISHLIST_CLIENT_THEMES_EDITOR,
+                            className: er.Tf,
+                            location: A.A.PREMIUM_WISHLIST_CLIENT_THEMES_EDITOR,
                         }),
-                        T,
+                        d,
                     ],
                 }),
-            (0, i.jsx)(d.$, {
+            (0, i.jsx)(c.$, {
                 fullWidth: !0,
                 onClick: function () {
-                    (null != s && s(ec.i.DISMISS),
-                        u($.HAw.CLIENT_THEME_PREVIEW_CLOSED),
-                        (0, Y.DS)(),
-                        t || (0, L.openUserSettings)(k.WebUserSettings.APPEARANCE_THEME_CATEGORY));
+                    (l(W.HAw.CLIENT_THEME_PREVIEW_CLOSED),
+                        (0, O.DS)(),
+                        (0, R.openUserSettings)(P.WebUserSettings.APPEARANCE_THEME_CATEGORY));
                 },
                 variant: "secondary",
-                text: m,
+                text: E,
             }),
         ],
     });
 }
-function eA(e) {
-    let { markAsDismissed: s, showClientThemesCoachmark: t, iconSize: r = el.ni.SIZE_60 } = e,
-        { analyticsLocations: l } = (0, x.Ay)(f.A.CLIENT_THEMES_EDITOR),
-        o = (0, c.bG)([U.A], () => U.A.hasLayers()),
-        { isPreview: d, shouldEditorAnimate: u } = (0, c.cf)([W.A, S.Ay], () => ({
-            isPreview: W.A.isPreview,
-            shouldEditorAnimate: t && !S.Ay.useReducedMotion,
-        })),
-        E = (0, N.fy)().activePanel === N.HP.CLIENT_THEMES,
-        m = F();
-    (n.useEffect(() => m($.HAw.CLIENT_THEME_PREVIEW_VIEWED), [m]),
+function eE(e) {
+    let { iconSize: t = ei.ni.SIZE_60 } = e,
+        { analyticsLocations: s } = (0, S.Ay)(A.A.CLIENT_THEMES_EDITOR),
+        r = (0, a.bG)([D.A], () => D.A.hasLayers()),
+        l = (0, a.bG)([U.A], () => U.A.isPreview),
+        c = Y();
+    (n.useEffect(() => c(W.HAw.CLIENT_THEME_PREVIEW_VIEWED), [c]),
         n.useEffect(() => {
-            d &&
-                (w.default.track($.HAw.PREMIUM_UPSELL_VIEWED, {
-                    type: q.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
-                    location_stack: l,
+            l &&
+                (H.default.track(W.HAw.PREMIUM_UPSELL_VIEWED, {
+                    type: z.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT,
+                    location_stack: s,
                 }),
-                (0, C.sq)($.U7l.PREMIUM_UPSELL_VIEWED, l, () => (0, M.uq)(q.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
-        }, [d, l]));
-    let T = (() => {
-            let e = (0, c.bG)([W.A], () => W.A.gradientPreset),
-                s = (0, c.bG)([X.Ay], () => X.Ay.useSystemTheme === K.Q_.ON),
-                [t, i] = (0, n.useState)(s);
+                (0, x.sq)(W.U7l.PREMIUM_UPSELL_VIEWED, s, () => (0, N.uq)(z.e.PREMIUM_CLIENT_THEME_TRY_IT_OUT)));
+        }, [l, s]));
+    let o = (() => {
+            let e = (0, a.bG)([U.A], () => U.A.gradientPreset),
+                t = (0, a.bG)([w.Ay], () => w.Ay.useSystemTheme === X.Q_.ON),
+                [s, i] = (0, n.useState)(t);
             return (
                 (0, n.useEffect)(() => {
-                    null == e && i(s);
-                }, [e, s]),
+                    null == e && i(t);
+                }, [e, t]),
                 (0, n.useCallback)(() => {
-                    null == e || ((0, V.S8)(), (0, g.XG)(), t && (0, g.k7)(K.Q_.ON));
-                }, [e, t])
+                    null == e || ((0, k.S8)(), (0, b.XG)(), s && (0, b.k7)(X.Q_.ON));
+                }, [e, s])
             );
         })(),
-        I = (0, h.A)(null, d ? T : $.tEg);
-    n.useEffect(() => {
-        if (d && !E) return T;
-    }, [d, E, T]);
-    let j = n.useMemo(
-        () => ({
-            "--custom-client-themes-editor-content-width": `${3 * r + 48}px`,
-            "--custom-client-themes-editor-padding": "16px",
-        }),
-        [r],
-    );
-    return o
+        E = (0, I.A)(null, l ? o : W.tEg),
+        d = n.useMemo(
+            () => ({
+                "--custom-client-themes-editor-content-width": `${3 * t + 48}px`,
+                "--custom-client-themes-editor-padding": "16px",
+            }),
+            [t],
+        );
+    return r
         ? null
-        : (0, i.jsx)(x.f5, {
-              value: l,
+        : (0, i.jsx)(S.f5, {
+              value: s,
               children: (0, i.jsx)("div", {
-                  ref: I,
+                  ref: E,
                   "data-app-right-panel": !0,
-                  className: a()(ed.HS, u ? ed.hP : null),
-                  style: j,
-                  children: (0, i.jsxs)(_.F, {
+                  className: er.HS,
+                  style: d,
+                  children: (0, i.jsxs)(T.F, {
                       children: [
-                          t ? (0, i.jsx)(eE, {}) : (0, i.jsx)(em, { markAsDismissed: s }),
-                          (0, i.jsx)(er, {}),
-                          (0, i.jsx)(A.Ip, {
-                              className: ed.sV,
-                              children: (0, i.jsxs)(ea.Ay, {
-                                  type: ea.v0.EDITOR,
+                          (0, i.jsx)(el, {}),
+                          (0, i.jsx)(et, {}),
+                          (0, i.jsx)(_.Ip, {
+                              className: er.sV,
+                              children: (0, i.jsxs)(es.Ay, {
+                                  type: es.v0.EDITOR,
                                   children: [
-                                      !d && (0, i.jsx)(ea.Ay.Basic, { className: ed.Gg, iconSize: r }),
-                                      (0, i.jsx)(eu, { iconSize: r }),
-                                      (0, i.jsx)(ea.Ay.Gradient, { className: ed.Gg, isCoachmark: t, iconSize: r }),
+                                      !l && (0, i.jsx)(es.Ay.Basic, { className: er.Gg, iconSize: t }),
+                                      (0, i.jsx)(ea, { iconSize: t }),
+                                      (0, i.jsx)(es.Ay.Gradient, { className: er.Gg, iconSize: t }),
                                   ],
                               }),
                           }),
-                          (0, i.jsx)(e_, { markAsDismissed: s, isCoachmark: t }),
+                          (0, i.jsx)(eo, {}),
                       ],
                   }),
               }),

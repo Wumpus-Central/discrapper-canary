@@ -28,21 +28,6 @@
     gap: 2px
 }
 
-.editorAnimate_sLUoDH {
-    animation: slidein_sLUoDH .5s ease-in 1s forwards;
-    margin-inline-end: calc((var(--custom-client-themes-editor-content-width) + (var(--custom-client-themes-editor-padding)*2))*-1)
-}
-
-@keyframes slidein_sLUoDH {
-    0% {
-        margin-inline-end: calc((var(--custom-client-themes-editor-content-width) + (var(--custom-client-themes-editor-padding)*2))*-1)
-    }
-
-    to {
-        margin-inline-end: 0
-    }
-}
-
 .themeEditor_sLUoDH {
     background: var(--background-base-low);
     border-inline-start: 6px solid var(--background-base-lower);
@@ -114,19 +99,4 @@
     border: 1px solid var(--control-secondary-border-hover)
 }
 
-.bannerUpsell_sLUoDH {
-    align-items: center;
-    background-image: var(--custom-premium-colors-premium-gradient-tier-2);
-    border-radius: 8px;
-    box-sizing: border-box;
-    display: flex;
-    gap: 10px;
-    padding: 10px
-}
-
-.bannerUpsell_sLUoDH .premiumIcon_sLUoDH {
-    color: var(--white);
-    flex-shrink: 0
-}
-
-/*# sourceMappingURL=7a20c0692e92d832.css.map*/
+/*# sourceMappingURL=34800df7cd7360de.css.map*/

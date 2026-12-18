@@ -16,5 +16,4 @@ e.exports = {
     dG: "stickersNavItem_58b0l2",
     z: "soundboardContainer_58b0l2",
     BG: "soundboardHeader_58b0l2",
-    sd: "soundmojiLabelContainer_58b0l2",
 };

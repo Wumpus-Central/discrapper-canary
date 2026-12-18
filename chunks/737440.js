@@ -1,5 +1,4 @@
-o.exports = {
-    hP: "editorAnimate_sLUoDH",
+t.exports = {
     HS: "themeEditor_sLUoDH",
     nV: "editorHeader_sLUoDH",
     sV: "editorBody_sLUoDH",
@@ -9,6 +8,4 @@ o.exports = {
     P0: "closeCircle_sLUoDH",
     rV: "footerUpsellRow_sLUoDH",
     Tf: "footerWishlistButton_sLUoDH",
-    mR: "bannerUpsell_sLUoDH",
-    PC: "premiumIcon_sLUoDH",
 };
