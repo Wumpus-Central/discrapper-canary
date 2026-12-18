@@ -5,7 +5,6 @@ t.exports = {
     PI: "steamMask_thjc4W",
     e9: "steamMark_thjc4W",
     Ts: "steamMarkIcon_thjc4W",
-    fF: "options_thjc4W",
     zK: "compactState_thjc4W",
     AN: "stateDetails_thjc4W",
     cK: "matches_thjc4W",
