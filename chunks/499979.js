@@ -1,6 +1,6 @@
 n(140667);
 var i,
-    r = n(218948),
+    r = n(633547),
     a = n.n(r),
     s = n(162252);
 let l = () => Math.floor(s.u5 + s.FO.now()),
@@ -35,7 +35,7 @@ class d {
     static fromMinutes = (e) => new d(0, e);
     static fromHours = (e) => new d(e);
 }
-class c {
+class u {
     timestampProducer;
     startTime = void 0;
     timePassed = 0;
@@ -73,11 +73,11 @@ class c {
         return null != this.startTime;
     }
     static startNew() {
-        let e = new c();
+        let e = new u();
         return (e.start(), e);
     }
 }
-var u =
+var c =
     (((i = {}).NONE = "NONE"),
     (i.SECONDS = "SECONDS"),
     (i.MINUTES = "MINUTES"),
@@ -149,15 +149,15 @@ n.d(
         },
         TF: o,
         Ul: f,
-        W0: c,
+        W0: u,
         eZ: _,
-        pJ: u,
+        pJ: c,
         tB: l,
         w6: class {
             stopwatch;
             state;
             constructor(e, t = o) {
-                ((this.stopwatch = new c(t)), (this.state = e), this.stopwatch.toggle(e));
+                ((this.stopwatch = new u(t)), (this.state = e), this.stopwatch.toggle(e));
             }
             set value(e) {
                 (this.stopwatch.toggle(e), (this.state = e));

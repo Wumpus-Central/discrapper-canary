@@ -1,13 +1,13 @@
 n.d(t, { A: () => Z });
-var i = n(515029),
+var i = n(397524),
     r = n.n(i),
-    a = n(226782),
+    a = n(842709),
     s = n.n(a),
     l = n(731738),
     o = n(73153),
     d = n(439372),
-    c = n(432005),
-    u = n(913379),
+    u = n(432005),
+    c = n(913379),
     _ = n(9842),
     E = n(46653),
     f = n(799704),
@@ -99,7 +99,7 @@ function x(e, t) {
     r.forEach((e) => {
         let t = P(e);
         null == v[t] &&
-            (u.A.increment({ name: l.K.EXPLICIT_MEDIA_SCAN_CLIENT_TIMEOUT_CREATE }),
+            (c.A.increment({ name: l.K.EXPLICIT_MEDIA_SCAN_CLIENT_TIMEOUT_CREATE }),
             (v[t] = {
                 setAt: Date.now(),
                 timeout: setTimeout(() => {
@@ -192,7 +192,7 @@ function F(e, t) {
         {
             messagesPendingScan: o,
             attributesByChannelId: d,
-            attributesByMessageId: c,
+            attributesByMessageId: u,
         } = ((n = e.filter((e) => {
             let t = S(e),
                 n = 0 !== (0, L.Fg)(e);
@@ -229,7 +229,7 @@ function F(e, t) {
                 numOfEmbedsPendingScan: n.numOfEmbedsPendingScan,
             });
         }),
-        m.default.entries(c).forEach((e) => {
+        m.default.entries(u).forEach((e) => {
             let [t, n] = e;
             (0, O.bz)({
                 messageId: t,
@@ -262,7 +262,7 @@ function B(e) {
             h.A.getMessage(t.channel_id, t.id) ??
             R.A.getMessage(t.id, t.channel_id) ??
             _.A.getMessage(t.channel_id, t.id)?.message;
-        null == e || (0, L.mS)((0, c.IU)(e, t)) || U(e, O.VL.UPDATE);
+        null == e || (0, L.mS)((0, u.IU)(e, t)) || U(e, O.VL.UPDATE);
     }
     let n = I.Ay.getChannelId(),
         i = f.Ay.getCurrentSidebarChannelId(n);

@@ -1,8 +1,20 @@
-e.exports = function (e, t, n, r, i) {
-    return (
-        i(e, function (e, i, a) {
-            n = r ? ((r = !1), e) : t(n, e, i, a);
-        }),
-        n
-    );
+e.exports = {
+    XG: "scroller_cXmH6r",
+    Ei: "colorPicker_cXmH6r",
+    yF: "divider_cXmH6r",
+    U9: "noticeContainer_cXmH6r",
+    i1: "previewContainer_cXmH6r",
+    XN: "disableInteraction_cXmH6r",
+    $O: "messageWrapper_cXmH6r",
+    zC: "messageContainer_cXmH6r",
+    W_: "lightThemeNotice_cXmH6r",
+    p6: "roleStyleContainer_cXmH6r",
+    Al: "roleStyleMessageContainer_cXmH6r",
+    ZQ: "roleStylePreviewContainer_cXmH6r",
+    wH: "selected_cXmH6r",
+    C2: "roleStyleLabel_cXmH6r",
+    r9: "disabled_cXmH6r",
+    FB: "roleStyleUpsell_cXmH6r",
+    Md: "roleStyleUpsellMesssages_cXmH6r",
+    u: "holographicInfoBox_cXmH6r",
 };

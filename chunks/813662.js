@@ -701,7 +701,7 @@ var tP = n(435558),
     t_ = n(408278),
     tL = n(5373),
     tb = n(834730),
-    tE = n(797424),
+    tE = n(443073),
     tD = n.n(tE),
     tM = n(228118),
     tB = (((i = tB || {}).XSMALL = "xsmall"), (i.SMALL = "small"), (i.LARGE = "large"), i);
@@ -885,11 +885,11 @@ let t4 = function (t) {
     });
 };
 var t6 = n(307304);
-function t2(t) {
+function t3(t) {
     let { className: e, children: n, onContextMenu: i, item: s } = t;
     return (0, l.jsx)("div", { className: e, onContextMenu: (t) => i(t, s), children: n });
 }
-let t3 = [tv.A.unsafe_rawColors.BLUE_345.css, tv.A.colors.INTERACTIVE_TEXT_DEFAULT.css];
+let t2 = [tv.A.unsafe_rawColors.BLUE_345.css, tv.A.colors.INTERACTIVE_TEXT_DEFAULT.css];
 function t7(t) {
     let { tooltip: e, onClick: n, icon: i } = t;
     return (0, l.jsx)(z.m, {
@@ -1006,7 +1006,7 @@ class en extends s.PureComponent {
         return (0, l.jsxs)($.A, {
             direction: $.A.Direction.VERTICAL,
             children: [
-                (0, l.jsx)(tO, { percents: e, size: tO.Sizes.SMALL, foregroundColors: t3, animate: this.isFocused }),
+                (0, l.jsx)(tO, { percents: e, size: tO.Sizes.SMALL, foregroundColors: t2, animate: this.isFocused }),
                 (0, l.jsx)(tb.E, {
                     variant: "body-xs/medium",
                     color: "text-muted",
@@ -1271,7 +1271,7 @@ class eo extends s.PureComponent {
                           data: t,
                           className: t6.tp,
                           rowClassName: t6.nM,
-                          rowComponent: t2,
+                          rowComponent: t3,
                           cellProps: { paused: e, isFocused: i, theme: s },
                           rowProps: {
                               onContextMenu: (t, e) => {

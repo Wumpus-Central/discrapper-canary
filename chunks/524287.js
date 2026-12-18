@@ -1,4 +1,4 @@
-var r = n(980320),
+var r = n(740391),
     i = Object.create;
 e.exports = (function () {
     function e() {}

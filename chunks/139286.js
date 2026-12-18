@@ -1,12 +1,12 @@
 var i = n(582128),
     r = n(812729),
     a = n.n(r),
-    s = n(277057),
+    s = n(240810),
     l = n.n(s),
     o = n(613412),
     d = n(73153),
-    c = n(964486),
-    u = n(734057),
+    u = n(964486),
+    c = n(734057),
     _ = n(309010),
     E = n(967198),
     f = n(129230),
@@ -26,7 +26,7 @@ function p(e) {
             impression_type: r,
             location: (0, h.g$)(),
             ...(0, A.H$)(s),
-            ...(0, A.dI)(u.A.getChannel(l)),
+            ...(0, A.dI)(c.A.getChannel(l)),
             ...a,
         });
     t ? (0, h.eE)(null, null) : (null != i && null != r && ((0, f.Qe)(i, d), I(i, d)), (0, h.eE)(i, d));
@@ -47,25 +47,25 @@ n.d(
             function d() {
                 (o.current?.(), (o.current = void 0));
             }
-            function u() {
+            function c() {
                 let i = !a()(r.current, e);
                 i && (r.current = e);
-                let c = !a()(s.current, n);
-                if ((c && (s.current = n), !i && !c)) return;
+                let u = !a()(s.current, n);
+                if ((u && (s.current = n), !i && !u)) return;
                 d();
-                let u = { ...e, sequenceId: l()("impression_") };
+                let c = { ...e, sequenceId: l()("impression_") };
                 try {
-                    p(u, t.disableTrack, t.omitFromImpressionStack);
+                    p(c, t.disableTrack, t.omitFromImpressionStack);
                 } catch (e) {
-                    throw ((0, h.u5)(u), e);
+                    throw ((0, h.u5)(c), e);
                 }
-                t.omitFromImpressionStack || (o.current = () => (0, h.u5)(u));
+                t.omitFromImpressionStack || (o.current = () => (0, h.u5)(c));
             }
-            ((0, c.Ay)(() => {
-                t.trackOnInitialLoad && u();
+            ((0, u.Ay)(() => {
+                t.trackOnInitialLoad && c();
             }),
                 i.useEffect(() => {
-                    t.trackOnInitialLoad || u();
+                    t.trackOnInitialLoad || c();
                 }),
                 i.useEffect(
                     () => () => {

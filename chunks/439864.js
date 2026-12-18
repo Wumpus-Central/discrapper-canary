@@ -1,4 +1,4 @@
-var i = n(649852),
+var i = n(732787),
     r = n.n(i),
     a = n(243264),
     s = n(929396),
@@ -22,8 +22,8 @@ n.d(
             if (null == r) return null;
             d(r, t);
             let o = a.A.getClosestResults(r, t),
-                c = (o?.results ?? []).filter(s.qS);
-            return (null != o && i?.onResults(o.query, c), c);
+                u = (o?.results ?? []).filter(s.qS);
+            return (null != o && i?.onResults(o.query, u), u);
         },
     },
 );

@@ -539,7 +539,7 @@ var eJ = n(554146),
     e3 = n(488995),
     e6 = n(772177),
     e5 = n(768942);
-function e4(e, t, n) {
+function e8(e, t, n) {
     let i = t.getBoundingClientRect(),
         r = n.getBoundingClientRect();
     if (Math.min(i.bottom, r.bottom) - Math.max(i.top, r.top) >= 0.5 * i.height) {
@@ -547,7 +547,7 @@ function e4(e, t, n) {
         ((e.style.top = `${i.top - t}px`), (e.style.bottom = "auto"));
     } else (e.style.removeProperty("top"), e.style.removeProperty("bottom"));
 }
-function e8(e) {
+function e4(e) {
     let { discoverButtonRef: t, scrollerRef: n, onClick: a, onRequestClose: s } = e,
         {
             anchorRef: l,
@@ -561,7 +561,7 @@ function e8(e) {
                         n.current = i;
                         let r = e.current,
                             s = t.current?.getScrollerNode();
-                        null != i && null != r && null != s && (e4(i, r, s), a(!0));
+                        null != i && null != r && null != s && (e8(i, r, s), a(!0));
                     },
                     [e, t],
                 );
@@ -571,7 +571,7 @@ function e8(e) {
                         a = e.current,
                         s = t.current?.getScrollerNode();
                     if (!i || null == r || null == a || null == s) return;
-                    let l = () => e4(r, a, s),
+                    let l = () => e8(r, a, s),
                         o = new ResizeObserver(() => {
                             let e = r.getBoundingClientRect().top;
                             (l(), r.getBoundingClientRect().top !== e && window.dispatchEvent(new Event("resize")));
@@ -1152,8 +1152,8 @@ var t1 = n(245604),
     t3 = n(272613),
     t6 = n(398884),
     t5 = n(772366),
-    t4 = n(728321),
-    t8 = n(260509),
+    t8 = n(728321),
+    t4 = n(260509),
     t7 = n(531053),
     t9 = n(819638),
     ne = n(260727);
@@ -1168,13 +1168,13 @@ function ni(e) {
     let { disableTooltip: t, lastTargetNode: n } = e,
         a = (0, _.yK)([tr.A], () => tr.A.getGuildsArray()),
         s = (0, _.bG)([eB.default], () => eB.default.getCurrentUser()),
-        l = r.useMemo(() => a.some((e) => (0, t8.bM)(e, s)), [a, s]),
+        l = r.useMemo(() => a.some((e) => (0, t4.bM)(e, s)), [a, s]),
         o = (0, L.re)((e) => (0, L.fD)(e, t9.fc)),
         { analyticsLocations: d } = (0, O.Ay)(),
         u = { showPill: !1, id: "create-join-button", selected: o, onContextMenu: nn, icon: t1.CirclePlusIcon };
     return (0, i.jsx)("div", {
         className: ne.Uq,
-        children: (0, i.jsxs)(t4.A, {
+        children: (0, i.jsxs)(t8.A, {
             tutorialId: l ? "create-more-servers" : "create-first-server",
             inlineSpecs: nt,
             position: "right",
@@ -1385,7 +1385,7 @@ function nB(e) {
     return (0, i.jsx)("div", {
         className: nk.Uq,
         "data-guilds-bar-home": !0,
-        children: (0, i.jsx)(t4.A, {
+        children: (0, i.jsx)(t8.A, {
             inlineSpecs: nF,
             tutorialId: "friends-list",
             position: "right",
@@ -1506,8 +1506,8 @@ function n3(e) {
 }
 var n6 = n(36412),
     n5 = n(283001),
-    n4 = n(354583);
-let n8 = r.memo(function (e) {
+    n8 = n(354583);
+let n4 = r.memo(function (e) {
     let t,
         a,
         s,
@@ -1533,7 +1533,7 @@ let n8 = r.memo(function (e) {
             (o = !1),
             (d = !1),
             (u = (0, _.bG)([ty.A], () => ty.A.getChannelId())),
-            (E = null != (c = (0, n4.A)()?.guild_id) && a.includes(c)),
+            (E = null != (c = (0, n8.A)()?.guild_id) && a.includes(c)),
             (f = (0, _.bG)([em.A], () => null != u && em.A.hasVideo(u), [u])),
             (A = (0, _.bG)([eh.A], () => eh.A.getCurrentUserActiveStream())),
             s && ((l = !f), (o = f), (d = null != A && null != A.guildId && a.includes(A.guildId))),
@@ -2201,9 +2201,9 @@ function iB(e, t) {
             n.e(665509),
             n.e(70379),
             n.e(417333),
-            n.e(905581),
+            n.e(736058),
             n.e(62052),
-            n.e(122218),
+            n.e(230305),
             n.e(863232),
             n.e(332447),
             n.e(11301),
@@ -2797,7 +2797,7 @@ let iV = r.memo(function (e) {
                   onMouseDown: et,
                   onContextMenu: ei,
                   onKeyDown: er,
-                  icon: (0, t8.Iv)(d, 2 * eu, Y && c, !0),
+                  icon: (0, t4.Iv)(d, 2 * eu, Y && c, !0),
                   selected: _ || Y,
                   ...V,
                   "aria-setsize": L,
@@ -2824,7 +2824,7 @@ let iV = r.memo(function (e) {
                           onMouseDown: et,
                           onContextMenu: ei,
                           onKeyDown: er,
-                          icon: (0, t8.Iv)(d, 2 * eu, Y && c, !0),
+                          icon: (0, t4.Iv)(d, 2 * eu, Y && c, !0),
                           selected: _ || Y,
                           ...V,
                           "aria-setsize": L,
@@ -3105,7 +3105,7 @@ function i6(e) {
         : (0, i.jsx)(iV, { guildNode: n, guild: a, animatable: s, selected: l, draggable: !1, mediaState: o });
 }
 var i5 = n(987566);
-let i4 = (0, er.Fe)({
+let i8 = (0, er.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(601523),
@@ -3257,7 +3257,7 @@ let i4 = (0, er.Fe)({
         webpackId: 489555,
         name: "NotificationsInboxButton",
     }),
-    i8 = (0, ts.uF)() ? 4 : 12 * !(0, ts.cX)();
+    i4 = (0, ts.uF)() ? 4 : 12 * !(0, ts.cX)();
 function i7(e, t, n) {
     let i = e + t,
         r = 2 + t;
@@ -3266,7 +3266,7 @@ function i7(e, t, n) {
         iconTotalSize: i,
         badgeVisibleBuffer: i - 16,
         separatorSize: r,
-        heightBeforeGuilds: i8 + r + n * i,
+        heightBeforeGuilds: i4 + r + n * i,
         bottomInset: 16,
     };
 }
@@ -3398,7 +3398,7 @@ function rt(e) {
             (0, i.jsx)(nV, {}),
             l ? null : o,
             l ? null : d,
-            E === te.RK.SERVER_RAIL_TOP && (0, i.jsx)(i4, {}),
+            E === te.RK.SERVER_RAIL_TOP && (0, i.jsx)(i8, {}),
             l ? (0, i.jsx)(eQ, {}) : null,
             l ? o : null,
             l ? d : null,
@@ -3586,7 +3586,7 @@ function ri(e) {
                 switch (t.type) {
                     case to.PJ.FOLDER:
                         return (0, i.jsx)(
-                            n8,
+                            n4,
                             {
                                 folderNode: t,
                                 treeVersion: N.version,
@@ -3676,13 +3676,13 @@ function ri(e) {
                                     (0, i.jsxs)("div", {
                                         children: [
                                             (0, i.jsx)(nj, { fullWidth: !0 }),
-                                            (0, i.jsx)("div", { className: i5.JU, children: (0, i.jsx)(i4, {}) }),
+                                            (0, i.jsx)("div", { className: i5.JU, children: (0, i.jsx)(i8, {}) }),
                                         ],
                                     }),
                             ],
                         }),
                         ed && !b
-                            ? (0, i.jsx)(e8, {
+                            ? (0, i.jsx)(e4, {
                                   discoverButtonRef: el,
                                   scrollerRef: er.scrollerRef,
                                   onClick: eu,

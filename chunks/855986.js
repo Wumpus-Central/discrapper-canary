@@ -20,8 +20,8 @@ var s = n(284009),
     o = n(61090);
 (n(423034), n.g.performance);
 var d = n(611599),
-    c = n(390225),
-    u = n(39304),
+    u = n(390225),
+    c = n(39304),
     _ = n(294997);
 let E = new Set([
         "APP_STATE_UPDATE",
@@ -89,11 +89,11 @@ class I {
     flushWaitQueue() {
         if (!this._processingWaitQueue)
             try {
-                ((this._processingWaitQueue = !0), (c.A.isDispatching = !0));
+                ((this._processingWaitQueue = !0), (u.A.isDispatching = !0));
                 let e = 0;
                 for (; this._waitQueue.length > 0;) {
                     if (++e > 100) {
-                        let e = u.lK();
+                        let e = c.lK();
                         throw (
                             f.error("LastFewActions", e),
                             this._sentryUtils?.addBreadcrumb({
@@ -104,10 +104,10 @@ class I {
                         );
                     }
                     for (; this._waitQueue.length > 0;) this._waitQueue.shift()();
-                    c.A.emit();
+                    u.A.emit();
                 }
             } finally {
-                ((this._processingWaitQueue = !1), (c.A.isDispatching = !1));
+                ((this._processingWaitQueue = !1), (u.A.isDispatching = !1));
             }
     }
     _dispatchWithDevtools(e) {
@@ -121,7 +121,7 @@ class I {
             l()(null != e.type && "" !== e.type, "Dispatch.dispatch(...) called without an action type"),
             E.has(e.type) && f.log(`Dispatching ${e.type}`),
             e.type,
-            u.WQ(e.type));
+            c.WQ(e.type));
         let t = this.actionLogger.log(e, (t) => {
             try {
                 ((this._currentDispatchActionType = e.type), this._dispatch(e, t));
@@ -247,7 +247,7 @@ class p {
 function m(e, t) {
     Object.defineProperty(e, "name", { value: t });
 }
-var g = n(64015),
+var g = n(500764),
     T = n.n(g),
     S = n(506774);
 n(142703);
@@ -305,7 +305,7 @@ class y {
     }
     static initialized = R;
     static destroy() {
-        ((C.length = 0), c.A.destroy());
+        ((C.length = 0), u.A.destroy());
     }
     static getAll() {
         return C;
@@ -323,8 +323,8 @@ class y {
     }
     doEmitChanges = (e) => {
         (this._changeCallbacks.hasAny() || this._reactChangeCallbacks.hasAny() || this._syncWiths.length > 0) &&
-            (c.A.markChanged(this),
-            c.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && c.A.resume(!1));
+            (u.A.markChanged(this),
+            u.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && u.A.resume(!1));
     };
     getName() {
         return this.constructor.displayName ?? this.constructor.name;
@@ -344,7 +344,7 @@ class y {
             let a,
                 s = 0,
                 l = () => {
-                    s !== c.A.getChangeSentinel() && ((s = c.A.getChangeSentinel()), !1 !== t() && this.emitChange());
+                    s !== u.A.getChangeSentinel() && ((s = u.A.getChangeSentinel()), !1 !== t() && this.emitChange());
                 };
             ((i = n ?? 0),
                 (r = l),
@@ -385,7 +385,7 @@ class y {
         );
     }
     emitChange() {
-        c.A.markChanged(this);
+        u.A.markChanged(this);
     }
     addChangeListener = this._changeCallbacks.add;
     removeChangeListener = this._changeCallbacks.remove;
@@ -660,8 +660,8 @@ function X(e, t) {
             getIsLoading: a,
             getError: s,
             retryConfig: { maxRetries: l = 5, backoff: o = $, retryableErrors: d = K } = {},
-            staleAfter: c,
-            failureStaleAfter: u,
+            staleAfter: u,
+            failureStaleAfter: c,
         } = t,
         _ = new Map();
     function E(e) {
@@ -694,7 +694,7 @@ function X(e, t) {
                             if (null == t) return !1;
                             let { lastSuccessAt: n } = e.getState();
                             return null == n || Date.now() - n > 1e3 * t;
-                        })(o, c))
+                        })(o, u))
                 )
                     return;
                 let { failureLockedUntil: t } = o.getState();
@@ -730,7 +730,7 @@ function X(e, t) {
                     let i;
                     (await _.failAsync(null == (i = W(e.retryAfter)) ? 0 : 1e3 * i),
                         await f({ queryId: t, args: n, useStoreState: o, refetch: s }));
-                } else null != u && o.setState({ failureLockedUntil: Date.now() + 1e3 * u });
+                } else null != c && o.setState({ failureLockedUntil: Date.now() + 1e3 * c });
             }
         }
     }
@@ -741,24 +741,24 @@ function X(e, t) {
                 return (e === t || (0, G.v)(e, t) || n(e), t);
             })(r),
             d = Array.isArray(e) ? e : [e],
-            c = n(...o),
-            u = E(c),
+            u = n(...o),
+            c = E(u),
             _ = (0, V.bG)(d, () => a?.(...o), [o]),
-            A = u((e) => null == a && e.isLoading),
+            A = c((e) => null == a && e.isLoading),
             h = (0, V.bG)(d, () => s?.(...o), [o]),
-            I = u((e) => (null == s ? e.error : null)),
+            I = c((e) => (null == s ? e.error : null)),
             p = (0, V.bG)(d, () => i(...o), [o], Y);
         return (
             (0, w.useEffect)(() => {
-                f({ queryId: c, args: o, useStoreState: u });
-            }, [c, o, u]),
+                f({ queryId: u, args: o, useStoreState: c });
+            }, [u, o, c]),
             {
                 data: p === H ? null : p,
                 error: h ?? I,
                 isLoading: _ ?? A,
                 refetch: (0, w.useCallback)(() => {
-                    f({ queryId: c, args: o, useStoreState: u, refetch: !0 });
-                }, [c, o, u]),
+                    f({ queryId: u, args: o, useStoreState: c, refetch: !0 });
+                }, [u, o, c]),
             }
         );
     }
@@ -798,7 +798,7 @@ function X(e, t) {
     );
 }
 let q = {
-    Emitter: c.A,
+    Emitter: u.A,
     Store: y,
     PersistedStore: P,
     DeviceSettingsStore: class extends M {},

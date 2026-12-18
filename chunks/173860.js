@@ -3,11 +3,11 @@ var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
-    l = n(649852),
+    l = n(732787),
     o = n.n(l),
     d = n(615300),
-    c = n(52133),
-    u = n(844222),
+    u = n(52133),
+    c = n(844222),
     _ = n(146916);
 let E = { friction: 10, tension: 300 };
 class f extends r.Component {
@@ -16,7 +16,7 @@ class f extends r.Component {
         (super(e), (this.state = { translateY: new d.A.Value(), reduceMotion: !1 }));
     }
     shouldComponentUpdate(e, t) {
-        return !(0, c.A)(this.props, e, ["animate"]) || !(0, c.A)(this.state, t);
+        return !(0, u.A)(this.props, e, ["animate"]) || !(0, u.A)(this.state, t);
     }
     componentDidMount() {
         let { hide: e } = this.props;
@@ -67,7 +67,7 @@ class f extends r.Component {
     }
 }
 class A extends r.PureComponent {
-    static contextType = u.C;
+    static contextType = c.C;
     static defaultProps = { className: _.kL, reverse: !1, hide: !1, animate: !0 };
     state = { unread: null, mention: null };
     componentDidMount() {
@@ -92,7 +92,7 @@ class A extends r.PureComponent {
             l = null,
             o = null,
             d = [];
-        function c(e) {
+        function u(e) {
             (null == l && r(e, a, d) && (l = e), null == o && i(e, a, d) && (o = e));
         }
         e.forEach((e) => {
@@ -104,12 +104,12 @@ class A extends r.PureComponent {
                       : d.push(e.guildIds)
                   : d.push(e.guildIds[0]);
         });
-        let u = a ? d.length - 1 : 0,
-            _ = d[u];
+        let c = a ? d.length - 1 : 0,
+            _ = d[c];
         for (; null != _;) {
             if ("string" == typeof _) {
                 if (n(_, a, d)) break;
-                c(_);
+                u(_);
             } else {
                 let e = !1;
                 for (let t of _) {
@@ -117,11 +117,11 @@ class A extends r.PureComponent {
                         e = !0;
                         break;
                     }
-                    c(t);
+                    u(t);
                 }
                 if (e) break;
             }
-            ((u += a ? -1 : 1), (_ = d[u]));
+            ((c += a ? -1 : 1), (_ = d[c]));
         }
         (null != s && s(l, o, a), this.setState({ mention: l, unread: o }));
     }, 200);
@@ -141,8 +141,8 @@ class A extends r.PureComponent {
                 className: l,
                 barClassName: o,
                 hide: d,
-                animate: c,
-                mentionColor: u,
+                animate: u,
+                mentionColor: c,
                 mentionTextColor: E,
             } = this.props,
             { reducedMotion: A } = this.context;
@@ -150,11 +150,11 @@ class A extends r.PureComponent {
             className: l ?? void 0,
             children: (0, i.jsx)(f, {
                 hide: !0 === d || (null == e && null == t),
-                className: s()(o, null != t ? _.lE : _.gy, { [_.tm]: null != t && null != u }),
+                className: s()(o, null != t ? _.lE : _.gy, { [_.tm]: null != t && null != c }),
                 text: null != t ? n : r,
                 reverse: a,
-                animate: c && !A.enabled,
-                mentionColor: null != t ? u : void 0,
+                animate: u && !A.enabled,
+                mentionColor: null != t ? c : void 0,
                 mentionTextColor: null != t ? E : void 0,
                 onClick: this.handleClick,
             }),

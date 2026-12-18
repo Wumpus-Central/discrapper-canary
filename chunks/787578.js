@@ -1,7 +1,7 @@
 t(321073);
 var n = t(91871),
     a = t.n(n),
-    i = t(649852),
+    i = t(732787),
     l = t.n(i);
 t(621466);
 let o = /[\u0300-\u036f]/g,
@@ -37,23 +37,23 @@ let u = Object.freeze({
         DEBUG_STATE: "DEBUG_STATE",
     }),
     p = new Map(),
-    E = new Map(),
-    d = new Set(),
+    d = new Map(),
+    E = new Set(),
     m = l()(
         () => {
-            0 !== d.size &&
-                (d.forEach((e) => {
-                    let r = E.get(e);
+            0 !== E.size &&
+                (E.forEach((e) => {
+                    let r = d.get(e);
                     null != r && S(e, r);
                 }),
-                d.clear());
+                E.clear());
         },
         100,
         { leading: !0, trailing: !0 },
     );
 function S(e, r) {
-    let { query: t, limit: n, filters: i, blacklist: l, whitelist: o, boosters: u, boosterFallback: E } = r,
-        d = null != i && i.strict ? (i.guild ?? null) : null,
+    let { query: t, limit: n, filters: i, blacklist: l, whitelist: o, boosters: u, boosterFallback: d } = r,
+        E = null != i && i.strict ? (i.guild ?? null) : null,
         m = RegExp(`^${t.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&")}`, "i"),
         S = RegExp(t.replace(/[-[\]/{}()*+?.\\^$|]/g, "\\$&"), "i"),
         g = [];
@@ -82,24 +82,24 @@ function S(e, r) {
         let { username: f } = e;
         if (r === t) {
             var p;
-            n = { id: r, username: f, comparator: r, score: ((p = u[r]), 10 * (p ?? E)) };
+            n = { id: r, username: f, comparator: r, score: ((p = u[r]), 10 * (p ?? d)) };
         } else {
             let t = [e.username, e.friendNickname, e.globalName].filter((e) => null != e);
-            if (null != d) {
-                let r = e.nicknames[d];
+            if (null != E) {
+                let r = e.nicknames[E];
                 null != r && t.push(r);
             } else t.push(...Object.values(e.nicknames).filter((e) => null != e));
             t.forEach((e) => {
                 var t, i, l, o;
                 let p,
-                    d = s(e.toLocaleLowerCase());
+                    E = s(e.toLocaleLowerCase());
                 (m.test(e)
-                    ? (p = { comparator: e, score: ((t = u[r]), 10 * (t ?? E)) })
+                    ? (p = { comparator: e, score: ((t = u[r]), 10 * (t ?? d)) })
                     : S.test(e)
-                      ? (p = { comparator: e, score: ((i = u[r]), 5 * (i ?? E)) })
-                      : a()(v, d)
-                        ? (p = { comparator: e, score: ((l = u[r]), +(l ?? E)) })
-                        : a()(U, c(d)) && (p = { comparator: e, score: ((o = u[r]), +(o ?? E)) }),
+                      ? (p = { comparator: e, score: ((i = u[r]), 5 * (i ?? d)) })
+                      : a()(v, E)
+                        ? (p = { comparator: e, score: ((l = u[r]), +(l ?? d)) })
+                        : a()(U, c(E)) && (p = { comparator: e, score: ((o = u[r]), +(o ?? d)) }),
                     null != p && (null == n || n.score < p.score) && (n = { ...p, id: r, username: f }));
             });
         }
@@ -139,7 +139,7 @@ self.addEventListener("message", (e) => {
                                       nicknames: { ...r.nicknames, ...e.nicknames },
                                   };
                     (p.set(e.id, a),
-                        E.size > 0 &&
+                        d.size > 0 &&
                             ((a.isFriend !== r?.isFriend ||
                                 a.friendNickname !== r?.friendNickname ||
                                 a.isStaff !== r?.isStaff) &&
@@ -148,21 +148,21 @@ self.addEventListener("message", (e) => {
                                 n.add(e);
                             })));
                 }),
-                    E.forEach((e, r) => {
+                    d.forEach((e, r) => {
                         let { filters: a } = e;
-                        (null == a || a.friends === t || a.staff === t || n.has(a.guild)) && d.add(r);
+                        (null == a || a.friends === t || a.staff === t || n.has(a.guild)) && E.add(r);
                     }),
                     m());
             })(r);
         case u.QUERY_SET:
             return (function (e) {
                 let { uuid: r, payload: t } = e;
-                (E.set(r, t), S(r, t));
+                (d.set(r, t), S(r, t));
             })(r);
         case u.QUERY_CLEAR:
             return (function (e) {
                 let { uuid: r } = e;
-                (E.delete(r), d.delete(r), 0 === d.size && m.cancel());
+                (d.delete(r), E.delete(r), 0 === E.size && m.cancel());
             })(r);
         case u.REQUEST_DEBUG_STATE:
             return (function (e) {

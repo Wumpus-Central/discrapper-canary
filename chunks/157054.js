@@ -1,6 +1,6 @@
 var r = n(484847),
-    i = n(59471),
-    a = n(326487),
+    i = n(631488),
+    a = n(58304),
     o = {};
 ((o["[object Float32Array]"] =
     o["[object Float64Array]"] =

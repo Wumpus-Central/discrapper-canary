@@ -5,14 +5,14 @@ let a = new Map(),
     l = Promise.resolve(null),
     o = null,
     d = 0;
-function c(e, t) {
+function u(e, t) {
     return t && (null == o || o.has(e)) ? "v2" : "v1";
 }
-function u() {
+function c() {
     (d++, a.clear());
 }
 function _(e, t) {
-    if ("v1" === c(e, t)) return (0, r.W9)(e);
+    if ("v1" === u(e, t)) return (0, r.W9)(e);
     if ("" === e) return l;
     let _ = a.get(e);
     return (
@@ -25,10 +25,10 @@ function _(e, t) {
                     l = null;
                 try {
                     let { loadGrammarInventory: t, loadHighlighter: i } = await Promise.all([
-                        n.e(992093),
+                        n.e(378556),
                         n.e(752007),
                     ]).then(n.bind(n, 466874));
-                    (o = await t()).has(e) && (l = await i(e, u));
+                    (o = await t()).has(e) && (l = await i(e, c));
                 } catch (n) {
                     return (
                         i === d
@@ -52,9 +52,9 @@ n.d(
     {},
     {
         Ct: _,
-        F0: c,
+        F0: u,
         Hv: function (e, t) {
-            return "v1" === c(e, t) ? (0, r.F)(e) : (a.get(e)?.highlighter ?? null);
+            return "v1" === u(e, t) ? (0, r.F)(e) : (a.get(e)?.highlighter ?? null);
         },
         cP: function (e) {
             s.add(e);

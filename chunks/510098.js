@@ -6,8 +6,8 @@ var r,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _ = n(477900),
     E = n(214958),
     f = n.n(E);
@@ -52,7 +52,7 @@ var A = n(582128),
     C = n(70909),
     O = n(782425),
     R = n(143236),
-    y = n(737005),
+    y = n(231332),
     L = n.n(y),
     b = n(731854);
 let D = null != navigator.mediaDevices && null != navigator.mediaDevices.enumerateDevices,
@@ -357,9 +357,9 @@ class j extends R.EventEmitter {
 }
 var W = n(935172);
 n(142703);
-var Y = n(434933),
+var Y = n(989948),
     K = n.n(Y),
-    $ = n(811315),
+    $ = n(151754),
     z = n.n($),
     X = n(201327);
 let q = new k();
@@ -746,8 +746,8 @@ function eo(e) {
 class ed {
     jitterStatsMap = new Map();
 }
-var ec = n(396574),
-    eu =
+var eu = n(396574),
+    ec =
         (((l = {})[(l.AUDIO_BITRATE = 0)] = "AUDIO_BITRATE"),
         (l[(l.VIDEO_RESOLUTION_SCALE = 1)] = "VIDEO_RESOLUTION_SCALE"),
         (l[(l.VIDEO_BITRATE = 2)] = "VIDEO_BITRATE"),
@@ -794,7 +794,7 @@ class e_ extends S.A {
         this.input.destroy(e);
     }
     async getStats() {
-        if (!ec.fA) return null;
+        if (!eu.fA) return null;
         let e = await this.getRawStats(),
             t = null !== this.input.getVideoStreamId();
         return (function (e, t, n, i, r, a) {
@@ -816,9 +816,9 @@ class e_ extends S.A {
                     case "outbound-rtp":
                         d.push(t);
                 }
-            let c = Object.values(s).find((e) => "succeeded" === e.state);
-            if (void 0 === c) return null;
-            let u = [];
+            let u = Object.values(s).find((e) => "succeeded" === e.state);
+            if (void 0 === u) return null;
+            let c = [];
             for (let e of d) {
                 let t = l[e.codecId];
                 if (null == t) continue;
@@ -834,7 +834,7 @@ class e_ extends S.A {
                     bitrateTarget: e.targetBitrate,
                 };
                 if ("audio" === e.kind)
-                    u.push({
+                    c.push({
                         ...i,
                         type: "audio",
                         retransmittedPacketsSent: e.retransmittedPacketsSent,
@@ -844,7 +844,7 @@ class e_ extends S.A {
                 else if ("video" === e.kind && r) {
                     var _;
                     let t = null !== e.frameWidth ? { width: e.frameWidth, height: e.frameHeight } : void 0;
-                    u.push({
+                    c.push({
                         ...i,
                         framesEncoded: e.framesEncoded,
                         keyFramesEncoded: e.keyFramesEncoded,
@@ -964,15 +964,15 @@ class e_ extends S.A {
             let A =
                     "firefox" === (platform.name ?? "unknown").toLowerCase() &&
                     142 === parseInt(platform.version ?? "", 10),
-                h = (c.currentRoundTripTime ?? 0) * (A ? 1 : 1e3);
+                h = (u.currentRoundTripTime ?? 0) * (A ? 1 : 1e3);
             return {
                 transport: {
-                    availableOutgoingBitrate: c.availableOutgoingBitrate ?? 0,
-                    bytesReceived: c.bytesReceived,
-                    bytesSent: c.bytesSent,
+                    availableOutgoingBitrate: u.availableOutgoingBitrate ?? 0,
+                    bytesReceived: u.bytesReceived,
+                    bytesSent: u.bytesSent,
                     ping: h,
                 },
-                rtp: { inbound: E, outbound: u },
+                rtp: { inbound: E, outbound: c },
             };
         })(e, this.getUserIdBySsrc, this.remoteVideoSinkWants, this.localVideoSinkWants, t, this.transformStatsState);
     }
@@ -1258,9 +1258,9 @@ class e_ extends S.A {
     processMLSWelcome(e, t, n) {}
 }
 n(775443);
-var eE = n(800754),
+var eE = n(196075),
     ef = n.n(eE),
-    eA = n(226782),
+    eA = n(842709),
     eh = n.n(eA),
     eI = n(316179);
 let ep = new T.Vy("SDP");
@@ -1330,13 +1330,13 @@ function eC(e) {
         payload: l,
         bitrate: o,
         ssrcs: d,
-        extensions: c,
-        rtxPayload: u,
+        extensions: u,
+        rtxPayload: c,
         dtx: _,
         stereo: E,
         enableAudioNack: A,
     } = e;
-    if ("inactive" === r && !ec.PF)
+    if ("inactive" === r && !eu.PF)
         return {
             connection: { ip: "0.0.0.0", version: 4 },
             direction: "inactive",
@@ -1361,7 +1361,7 @@ function eC(e) {
         (h.direction = r),
         (h.ssrcs = d),
         d.length > 0 &&
-            (null != u &&
+            (null != c &&
                 ((h.ssrcGroups = ef()(d, 4).map((e) => {
                     let t = e[0].id;
                     return { semantics: "FID", ssrcs: `${t} ${t + 1}` };
@@ -1372,7 +1372,7 @@ function eC(e) {
                         return [...e, ...t];
                     })
                     .flat())),
-            ec.PF || "Firefox" === f().name))
+            eu.PF || "Firefox" === f().name))
     ) {
         let e = d.find((e) => "msid" === e.attribute);
         if (null == e) throw Error("msid missing");
@@ -1381,8 +1381,8 @@ function eC(e) {
     switch (n) {
         case "audio":
             ("Firefox" === f().name
-                ? (h.ext = c.filter((e) => "urn:ietf:params:rtp-hdrext:ssrc-audio-level" === e.uri))
-                : ((h.ext = c.filter(
+                ? (h.ext = u.filter((e) => "urn:ietf:params:rtp-hdrext:ssrc-audio-level" === e.uri))
+                : ((h.ext = u.filter(
                       (e) =>
                           "urn:ietf:params:rtp-hdrext:ssrc-audio-level" === e.uri ||
                           "http://www.ietf.org/id/draft-holmer-rmcat-transport-wide-cc-extensions-01" === e.uri,
@@ -1398,7 +1398,7 @@ function eC(e) {
                 (h.maxptime = 60));
             break;
         case "video":
-            ((h.ext = c.filter(
+            ((h.ext = u.filter(
                 (e) =>
                     "urn:ietf:params:rtp-hdrext:toffset" === e.uri ||
                     "http://www.webrtc.org/experiments/rtp-hdrext/abs-send-time" === e.uri ||
@@ -1419,10 +1419,10 @@ function eC(e) {
                     { type: "goog-remb", payload: l },
                     { type: "transport-cc", payload: l },
                 ]),
-                null != u &&
-                    (h.rtp.push({ codec: "rtx", payload: u, rate: 9e4 }),
-                    h.fmtp.push({ config: `apt=${l}`, payload: u }),
-                    (h.payloads = `${h.payloads} ${u}`)));
+                null != c &&
+                    (h.rtp.push({ codec: "rtx", payload: c, rate: 9e4 }),
+                    h.fmtp.push({ config: `apt=${l}`, payload: c }),
+                    (h.payloads = `${h.payloads} ${c}`)));
     }
     return h;
 }
@@ -1606,16 +1606,16 @@ class eD extends R.EventEmitter {
                     videoCodec: l,
                     videoPayloadType: o,
                     videoBitRate: d,
-                    rtxPayloadType: c,
-                    ssrcs: u,
+                    rtxPayloadType: u,
+                    ssrcs: c,
                     extensions: _,
                 } = e,
                 E = [];
-            if ((ep.info(`generateSessionDescription: ${JSON.stringify(u)}`), "Firefox" === f().name)) {
+            if ((ep.info(`generateSessionDescription: ${JSON.stringify(c)}`), "Firefox" === f().name)) {
                 let e = "answer" === t ? "passive" : "active";
-                u.forEach((t) => {
-                    let [i, u, f, A, h] = t;
-                    ("video" === f && (0 === o || 0 === c)) ||
+                c.forEach((t) => {
+                    let [i, c, f, A, h] = t;
+                    ("video" === f && (0 === o || 0 === u)) ||
                         E.push(
                             eC({
                                 mid: h,
@@ -1626,14 +1626,14 @@ class eD extends R.EventEmitter {
                                 codec: "audio" === f ? r : l,
                                 payload: "audio" === f ? a : o,
                                 bitrate: "audio" === f ? s : d,
-                                ssrcs: eS(u, i, "audio" === f ? "a" : "v"),
+                                ssrcs: eS(c, i, "audio" === f ? "a" : "v"),
                                 extensions: _,
                             }),
                         );
                 });
             } else {
                 let e = "answer" === t ? "passive" : "actpass",
-                    f = u
+                    f = c
                         .filter((e) => {
                             let [t, n, i, r, a] = e;
                             return "inactive" !== r && "audio" === i;
@@ -1659,7 +1659,7 @@ class eD extends R.EventEmitter {
                     ),
                     o > 0)
                 ) {
-                    let t = u
+                    let t = c
                         .filter((e) => {
                             let [t, n, i, r, a] = e;
                             return "inactive" !== r && "video" === i;
@@ -1680,7 +1680,7 @@ class eD extends R.EventEmitter {
                             bitrate: d,
                             ssrcs: t.flat(),
                             extensions: _,
-                            rtxPayload: c,
+                            rtxPayload: u,
                         }),
                     );
                 }
@@ -1714,7 +1714,7 @@ class eP extends R.EventEmitter {
     constructor(e) {
         (super(), (this.bitrate = e));
         let t = (this.pc = new RTCPeerConnection({ sdpSemantics: "plan-b" }));
-        (ec.LU
+        (eu.LU
             ? ((t.onconnectionstatechange = this.handlePeerConnectionStateChange),
               (t.oniceconnectionstatechange = this.handlePeerConnectionStateChange))
             : (t.oniceconnectionstatechange = this.handleIceConnectionStateChange),
@@ -1807,7 +1807,7 @@ class eP extends R.EventEmitter {
         return this.pc.getStats();
     }
     makeOfferAnswerOptions() {
-        return { offerToReceiveAudio: !0, offerToReceiveVideo: ec.g7, iceRestart: !1 };
+        return { offerToReceiveAudio: !0, offerToReceiveVideo: eu.g7, iceRestart: !1 };
     }
     mungeLocalDescription(e) {
         let t = e.sdp.split("\n");
@@ -1853,9 +1853,9 @@ class eP extends R.EventEmitter {
     };
 }
 n(667532);
-var eM = n(429874),
+var eM = n(578419),
     eU = n.n(eM),
-    ew = n(480664),
+    ew = n(464701),
     eG = n.n(ew);
 (n(323874), n(14289), n(35956));
 var ex =
@@ -1866,11 +1866,11 @@ var ex =
         (d[(d.UPDATE_CODECS = 4)] = "UPDATE_CODECS"),
         (d[(d.DESTROY_USER = 5)] = "DESTROY_USER"),
         d),
-    ek = (((c = {})[(c.ENCRYPT = 0)] = "ENCRYPT"), (c[(c.DECRYPT = 1)] = "DECRYPT"), c),
+    ek = (((u = {})[(u.ENCRYPT = 0)] = "ENCRYPT"), (u[(u.DECRYPT = 1)] = "DECRYPT"), u),
     eF =
-        (((u = {})[(u.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"),
-        (u[(u.KEY_RATCHET_SET = 1)] = "KEY_RATCHET_SET"),
-        u),
+        (((c = {})[(c.PROTOCOL_VERSION_CHANGED = 0)] = "PROTOCOL_VERSION_CHANGED"),
+        (c[(c.KEY_RATCHET_SET = 1)] = "KEY_RATCHET_SET"),
+        c),
     eB = n(264572).hp;
 function eV(e) {
     return null != e ? Array.from(e, String) : null;
@@ -2098,7 +2098,7 @@ let ej = new T.Vy("LibDaveManager"),
         },
     };
 function ez() {
-    return ("Firefox" !== f().name || !(ec.It < 142)) && ec.PF && ec.zU;
+    return ("Firefox" !== f().name || !(eu.It < 142)) && eu.PF && eu.zU;
 }
 function eX() {
     if (null == eY) throw Error("DAVE module not loaded");
@@ -2161,13 +2161,13 @@ class eZ extends e_ {
                 this.daveSessionManager.on(W.y.SecureFramesUpdate, (e) => {
                     this.emit(W.y.SecureFramesUpdate, e);
                 })),
-            (this.videoSupported = ec.g7));
+            (this.videoSupported = eu.g7));
         let n = (this.pc = new RTCPeerConnection({
             bundlePolicy: "max-bundle",
             sdpSemantics: "unified-plan",
             encodedInsertableStreams: null != this.daveSessionManager,
         }));
-        (ec.LU
+        (eu.LU
             ? ((n.onconnectionstatechange = this.handlePeerConnectionStateChange),
               (n.oniceconnectionstatechange = this.handlePeerConnectionStateChange))
             : (n.oniceconnectionstatechange = this.handleIceConnectionStateChange),
@@ -2323,7 +2323,7 @@ class eZ extends e_ {
     setBitRate(e) {
         this.voiceBitrate !== e &&
             (super.setBitRate(e),
-            this.setAudioEncoderParameters([{ parameter: eu.AUDIO_BITRATE, value: this.getAudioSendBitrate(e) }]));
+            this.setAudioEncoderParameters([{ parameter: ec.AUDIO_BITRATE, value: this.getAudioSendBitrate(e) }]));
     }
     getAudioSendBitrate(e) {
         return this.isScreenShareAudioEnabled() ? Math.max(128e3, e) : e;
@@ -2569,7 +2569,7 @@ class eZ extends e_ {
         }
     }
     setAudioEncoderParameters(e) {
-        let t = { [eu.AUDIO_BITRATE]: "maxBitrate" },
+        let t = { [ec.AUDIO_BITRATE]: "maxBitrate" },
             n = [];
         for (let { parameter: i, value: r } of e) {
             let e = t[i];
@@ -2581,16 +2581,16 @@ class eZ extends e_ {
     }
     setVideoEncoderParameters(e) {
         let t = {
-                [eu.VIDEO_BITRATE]: "maxBitrate",
-                [eu.VIDEO_RESOLUTION_SCALE]: "scaleResolutionDownBy",
-                [eu.VIDEO_FRAMERATE]: "maxFramerate",
+                [ec.VIDEO_BITRATE]: "maxBitrate",
+                [ec.VIDEO_RESOLUTION_SCALE]: "scaleResolutionDownBy",
+                [ec.VIDEO_FRAMERATE]: "maxFramerate",
             },
             n = [];
         for (let { parameter: i, value: r } of e) {
             let e = t[i];
             if (null == e)
                 return void this.logger.info(`UnifiedConnection.setEncoderParameter: Unable to set parameter "${i}"`);
-            if (i === eu.VIDEO_RESOLUTION_SCALE) {
+            if (i === ec.VIDEO_RESOLUTION_SCALE) {
                 ((this.requestedVideoScale = r), n.push({ propertyName: e, value: this.getVideoScale(r) }));
                 continue;
             }
@@ -2641,12 +2641,12 @@ class eZ extends e_ {
                 }
                 let o = "audio" === a ? t : n,
                     d = this.inactiveTransceivers[a],
-                    c = d.indexOf(r);
+                    u = d.indexOf(r);
                 return (
                     null == l &&
                         o.length > 0 &&
-                        -1 !== c &&
-                        ((l = o.pop()), d.splice(c, 1), this.assignedStreams.set(r, l)),
+                        -1 !== u &&
+                        ((l = o.pop()), d.splice(u, 1), this.assignedStreams.set(r, l)),
                     null == l && (l = { ssrc: -1, cname: "" }),
                     { ssrc: l.ssrc, cname: l.cname, type: a, direction: eT(s), mid: r }
                 );
@@ -2662,13 +2662,13 @@ class eZ extends e_ {
             l = this.videoPayloadType,
             o = this.videoSupported && this.videoTransceiver?.sender?.track != null,
             d = this.rtxPayloadType,
-            c = this.sdp;
-        if (null == r || null == a || null == s || null == l || null == d || null == c)
+            u = this.sdp;
+        if (null == r || null == a || null == s || null == l || null == d || null == u)
             throw Error(
-                `Invalid payload: audioCodec: ${r}, audioPayloadType: ${null == a ? "null" : a}, videoCodec: ${s}, videoCodecPayloadType: ${null == l ? "null" : l}, rtxPayloadType: ${null == d ? "null" : d}, sdp: ${null == c ? "null" : c}`,
+                `Invalid payload: audioCodec: ${r}, audioPayloadType: ${null == a ? "null" : a}, videoCodec: ${s}, videoCodecPayloadType: ${null == l ? "null" : l}, rtxPayloadType: ${null == d ? "null" : d}, sdp: ${null == u ? "null" : u}`,
             );
         let {
-            ssrcs: u,
+            ssrcs: c,
             remainingAudioStreams: _,
             remainingVideoStreams: E,
         } = this.buildSSRCsFromOutboundStreams(e, t, n, i);
@@ -2686,8 +2686,8 @@ class eZ extends e_ {
                         videoPayloadType: l,
                         videoBitRate: o,
                         dtx: d,
-                        stereo: c,
-                        rtxPayloadType: u,
+                        stereo: u,
+                        rtxPayloadType: c,
                         ssrcs: _,
                         extensions: E,
                         enableAudioNack: f,
@@ -2713,9 +2713,9 @@ class eZ extends e_ {
                                     bitrate: "audio" === p ? a : o,
                                     ssrcs: t,
                                     extensions: E,
-                                    rtxPayload: "audio" === p ? null : u,
+                                    rtxPayload: "audio" === p ? null : c,
                                     dtx: d,
-                                    stereo: c,
+                                    stereo: u,
                                     enableAudioNack: f,
                                 }),
                             ));
@@ -2724,7 +2724,7 @@ class eZ extends e_ {
                 );
             })({
                 type: "answer",
-                baseSDP: c,
+                baseSDP: u,
                 audioCodec: r,
                 audioPayloadType: a,
                 audioBitRate: this.voiceBitrate,
@@ -2734,7 +2734,7 @@ class eZ extends e_ {
                 dtx: !o || (this.context === b.x.STREAM && this.experimentFlags.has(b.fd.STREAM_OPUS_DTX)),
                 stereo: this.isScreenShareAudioEnabled(),
                 rtxPayloadType: d,
-                ssrcs: u,
+                ssrcs: c,
                 extensions: this.extensions,
                 enableAudioNack: this.enableAudioNack,
             }),
@@ -2800,28 +2800,28 @@ class eZ extends e_ {
             outboundStreams: l,
             codecs: o,
             audioSSRC: d,
-            videoSSRC: c,
-            rtxSSRC: u,
+            videoSSRC: u,
+            rtxSSRC: c,
             extensions: _,
         } = this.parseLocalDescription();
         ((this.codecs = o),
             (this.extensions = _),
             (this.audioSSRC = d),
-            (this.videoSSRC = c),
-            (this.videoReady = c > 0 && u > 0),
-            (this.videoStreamParameters[0].ssrc !== c ||
-                this.videoStreamParameters[0].rtxSsrc !== u ||
+            (this.videoSSRC = u),
+            (this.videoReady = u > 0 && c > 0),
+            (this.videoStreamParameters[0].ssrc !== u ||
+                this.videoStreamParameters[0].rtxSsrc !== c ||
                 this.videoReady) &&
-                ((this.videoStreamParameters[0].ssrc = 0 === c ? this.videoStreamParameters[0].ssrc : c),
-                (this.videoStreamParameters[0].rtxSsrc = 0 === u ? this.videoStreamParameters[0].rtxSsrc : u),
+                ((this.videoStreamParameters[0].ssrc = 0 === u ? this.videoStreamParameters[0].ssrc : u),
+                (this.videoStreamParameters[0].rtxSsrc = 0 === c ? this.videoStreamParameters[0].rtxSsrc : c),
                 (this.videoStreamParameters[0].active = this.videoReady),
                 this.emit(
                     W.y.Video,
                     this.userId,
                     this.input.getVideoStreamId(),
                     this.audioSSRC,
-                    c,
                     u,
+                    c,
                     this.videoStreamParameters,
                 )),
             null == this.sdp ? this.emit(W.y.Connected, "webrtc", ey(s)) : this.setRemoteAnswer(l, t, n, i));
@@ -3143,7 +3143,7 @@ class e5 extends R.EventEmitter {
         );
     }
 }
-class e4 {
+class e8 {
     pool = {};
     async acquire(e, t) {
         let n = await e5.get(e, t, this);
@@ -3158,7 +3158,7 @@ class e4 {
         this.pool[e.id] = e;
     }
 }
-var e8 = n(935399),
+var e4 = n(935399),
     e7 = n(503698),
     e9 = n.n(e7),
     te = n(51906);
@@ -3187,7 +3187,7 @@ function tt(e) {
             ),
             [n],
         ));
-    let c = A.useCallback(() => {
+    let u = A.useCallback(() => {
         let { width: e, height: t } = d.current,
             n = o.current?.videoWidth ?? 0,
             i = o.current?.videoHeight ?? 0;
@@ -3198,9 +3198,9 @@ function tt(e) {
     }, [r]);
     A.useLayoutEffect(() => {
         let e = o.current;
-        if (null != e) return (e.addEventListener("resize", c), () => e.removeEventListener("resize", c));
-    }, [c]);
-    let u = A.useCallback(() => {
+        if (null != e) return (e.addEventListener("resize", u), () => e.removeEventListener("resize", u));
+    }, [u]);
+    let c = A.useCallback(() => {
             i?.();
         }, [i]),
         E = A.useCallback(
@@ -3214,7 +3214,7 @@ function tt(e) {
         ref: o,
         autoPlay: !0,
         onPause: E,
-        onCanPlayThrough: u,
+        onCanPlayThrough: c,
         muted: !0,
         ...l,
     });
@@ -3234,7 +3234,7 @@ function tn(e) {
             ),
             [o, a],
         ),
-        (0, e8.l0)(() => {
+        (0, e4.l0)(() => {
             o.destroy();
         }),
         A.useEffect(() => {
@@ -3265,7 +3265,7 @@ class tr extends p.A {
     interacted = !1;
     loopback = null;
     voiceActivityInput = null;
-    desktopInputPool = new e4();
+    desktopInputPool = new e8();
     enablePromise = null;
     dave = null;
     maxSupportedProtocolVersion = null;
@@ -3290,7 +3290,7 @@ class tr extends p.A {
     static supported() {
         return (
             !__OVERLAY__ &&
-            (ec.Hz && null != window.AudioContext && null != window.RTCPeerConnection
+            (eu.Hz && null != window.AudioContext && null != window.RTCPeerConnection
                 ? (n(528416), !0)
                 : (ti.info("WebRTC is not supported on", f().name, f().version), !1))
         );
@@ -3305,14 +3305,14 @@ class tr extends p.A {
             case b.O5.AUDIO_OUTPUT_DEVICE:
                 return v;
             case b.O5.VIDEO:
-                return ec.g7;
+                return eu.g7;
             case b.O5.DESKTOP_CAPTURE:
                 return navigator.mediaDevices?.getDisplayMedia != null;
             case b.O5.VOICE_PROCESSING:
                 return "Chrome" === f().name;
             case b.O5.NATIVE_PING:
             case b.O5.DIAGNOSTICS:
-                return ec.fA;
+                return eu.fA;
             case b.O5.DESKTOP_CAPTURE_APPLICATIONS:
             case b.O5.LOOPBACK:
             case b.O5.NOISE_SUPPRESSION:
@@ -3348,22 +3348,22 @@ class tr extends p.A {
         var i;
         let r,
             a,
-            { ssrc: s, address: l, port: o, modes: d, streamUserId: c, streamParameters: u, experiments: _ } = n,
+            { ssrc: s, address: l, port: o, modes: d, streamUserId: u, streamParameters: c, experiments: _ } = n,
             E =
                 ((i = {
                     context: e,
                     userId: t,
                     audioContext: this.getAudioContext(),
-                    streamParameters: u,
+                    streamParameters: c,
                     dave: this.dave,
                     transientKeys: null != this.dave ? eX() : null,
                     experiments: _,
                 }),
                 (r = `${null != f().name && "" !== f().name ? f().name : "unknown"} ${null != f().version && "" !== f().version ? f().version : "unknown"}`),
                 (a = new T.Vy(`Connection(${i.context})`)),
-                ec.PF ? (a.info(`Using Unified Plan (${r})`), new eZ(i)) : (a.info(`Using Plan B (${r})`), new e1(i)));
+                eu.PF ? (a.info(`Using Unified Plan (${r})`), new eZ(i)) : (a.info(`Using Plan B (${r})`), new e1(i)));
         return (
-            (E.streamUserId = c),
+            (E.streamUserId = u),
             E.setOutputVolume(this.outputVolume),
             E.setSinkId(this.sinkId),
             E.once(S.y.Destroy, (e) => {

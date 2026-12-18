@@ -3,11 +3,11 @@ var i = n(477900),
     r = n(582128),
     a = n(503698),
     s = n.n(a),
-    l = n(515029),
+    l = n(397524),
     o = n.n(l),
     d = n(330573),
-    c = n(448539),
-    u = n(154327),
+    u = n(448539),
+    c = n(154327),
     _ = n(715828),
     E = n(484702),
     f = n(403431);
@@ -23,7 +23,7 @@ function T(e, t, n, a) {
     let l = new Map(),
         T =
             "u" < typeof document
-                ? c.F
+                ? u.F
                 : new a((e) => {
                       e.forEach((e) => {
                           let { target: t } = e;
@@ -73,7 +73,7 @@ function T(e, t, n, a) {
             ea = r.useRef(null),
             es = r.useRef(null),
             [el, eo] = r.useState(!1),
-            { scrollerRef: ed, scrollerState: ec, getScrollerState: eu } = (0, u.A)(),
+            { scrollerRef: ed, scrollerState: eu, getScrollerState: ec } = (0, c.A)(),
             {
                 spacerTop: e_,
                 totalHeight: eE,
@@ -92,8 +92,8 @@ function T(e, t, n, a) {
                         listHeaderHeight: l,
                         chunkSize: o = 256,
                         paddingTop: d = 0,
-                        paddingBottom: c = 0,
-                        getScrollerState: u,
+                        paddingBottom: u = 0,
+                        getScrollerState: c,
                         getAnchorId: h,
                     } = e,
                     I = (0, E.A)(),
@@ -104,10 +104,10 @@ function T(e, t, n, a) {
                         chunkStart: T,
                         chunkEnd: S,
                         forceUpdateOnChunkChange: N,
-                    } = (0, f.A)({ chunkSize: o, getScrollerState: u, forceUpdate: I }),
+                    } = (0, f.A)({ chunkSize: o, getScrollerState: c, forceUpdate: I }),
                     { items: C } = p.current,
                     O = null,
-                    { scrollTop: R } = u();
+                    { scrollTop: R } = c();
                 for (let e of C) {
                     if (0 === R) break;
                     if ("footer" === e.type || "header" === e.type || null == e.anchorId) continue;
@@ -130,13 +130,13 @@ function T(e, t, n, a) {
                                       rowHeight: i,
                                       footerHeight: a,
                                       listHeaderHeight: l,
-                                      paddingBottom: c,
+                                      paddingBottom: u,
                                       paddingTop: d,
                                       sections: t,
                                       getAnchorId: h,
                                   }),
                                   m.compute(Math.max(0, T * o), S * o)),
-                        [g, T, S, n, i, a, l, c, d, t, m, o, h],
+                        [g, T, S, n, i, a, l, u, d, t, m, o, h],
                     );
                 return (
                     (0, r.useLayoutEffect)(() => {
@@ -154,7 +154,7 @@ function T(e, t, n, a) {
                 paddingTop: H,
                 paddingBottom: j,
                 chunkSize: $,
-                getScrollerState: eu,
+                getScrollerState: ec,
                 getAnchorId: V,
             }),
             em = (0, h.A)(ed),
@@ -166,13 +166,13 @@ function T(e, t, n, a) {
         let eS = r.useCallback(
                 function () {
                     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 2;
-                    (e > ec.current.dirty && (ec.current.dirty = e), 2 === e && eg.current?.(), eI(e));
+                    (e > eu.current.dirty && (eu.current.dirty = e), 2 === e && eg.current?.(), eI(e));
                 },
-                [eI, ec],
+                [eI, eu],
             ),
             eN = r.useCallback(() => eS(), [eS]);
-        ((0, c.A)({ ref: ed, onUpdate: eN, key: "container", resizeObserver: T, listenerMap: l }),
-            (0, c.A)({ ref: es, onUpdate: () => eT.current?.(), key: "content", resizeObserver: T, listenerMap: l }));
+        ((0, u.A)({ ref: ed, onUpdate: eN, key: "container", resizeObserver: T, listenerMap: l }),
+            (0, u.A)({ ref: es, onUpdate: () => eT.current?.(), key: "content", resizeObserver: T, listenerMap: l }));
         let eC =
                 ((S = r.useRef(ef)),
                 r.useEffect(() => {
@@ -198,7 +198,7 @@ function T(e, t, n, a) {
             ei,
             () => ({
                 getScrollerNode: () => ed.current,
-                getScrollerState: eu,
+                getScrollerState: ec,
                 getItems: eC,
                 getSectionRowFromIndex: eO,
                 ...(function (e, t, n, i) {
@@ -223,9 +223,9 @@ function T(e, t, n, a) {
                             r.scrollIntoViewRect({ start: o, end: o + d, padding: l, animate: i, callback: s });
                         },
                     };
-                })(ed, eu, eh, em),
+                })(ed, ec, eh, em),
             }),
-            [ed, eu, eO, eC, eh, em],
+            [ed, ec, eO, eC, eh, em],
         );
         let eR = r.useCallback(
             (e) => {
@@ -240,8 +240,8 @@ function T(e, t, n, a) {
         );
         return (
             r.useLayoutEffect(() => {
-                2 !== ec.current.dirty && (ec.current.dirty = 2);
-            }, [U, w, G, B, eE, e_, ec]),
+                2 !== eu.current.dirty && (eu.current.dirty = 2);
+            }, [U, w, G, B, eE, e_, eu]),
             !(function (e) {
                 let {
                     scrollerRef: t,
@@ -278,7 +278,7 @@ function T(e, t, n, a) {
             })({
                 scrollerRef: ed,
                 anchor: ep,
-                getScrollerState: eu,
+                getScrollerState: ec,
                 listComputer: eh,
                 getAnchorId: V,
                 totalHeight: eE,
@@ -317,8 +317,8 @@ function T(e, t, n, a) {
                                                 renderFooter: s,
                                                 renderListHeader: l,
                                                 stickyListHeader: d,
-                                                wrapSection: c,
-                                                items: u,
+                                                wrapSection: u,
+                                                items: c,
                                                 spacerTop: _,
                                             } = e,
                                             E = [
@@ -329,19 +329,19 @@ function T(e, t, n, a) {
                                                 ),
                                             ],
                                             f = [];
-                                        null != c && (t = g());
+                                        null != u && (t = g());
                                         let A = 0;
                                         function h() {
                                             0 !== f.length &&
-                                                (null != c && null != t ? E.push(c(A, f, t) ?? f) : E.push(f),
+                                                (null != u && null != t ? E.push(u(A, f, t) ?? f) : E.push(f),
                                                 (f = []),
-                                                null != c && (t = g()));
+                                                null != u && (t = g()));
                                         }
                                         return (
                                             !0 === d &&
                                                 null != l &&
                                                 E.push((0, i.jsx)(r.Fragment, { children: l() }, "---sticky-header")),
-                                            u.forEach((e) => {
+                                            c.forEach((e) => {
                                                 switch (
                                                     (e.section !== A && f.length > 0 && h(),
                                                     (A = e.section ?? 0),

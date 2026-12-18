@@ -92,7 +92,8 @@ var B = n(738419),
     eu = n(146587),
     ed = n(480160);
 let eh = (0, ee.Fe)({
-    createPromise: () => Promise.all([n.e(721929), n.e(593279), n.e(573927), n.e(486537)]).then(n.bind(n, 33136)),
+    createPromise: () =>
+        Promise.all([n.e(721929), n.e(321676), n.e(593279), n.e(573927), n.e(486537)]).then(n.bind(n, 33136)),
     webpackId: 33136,
     name: "CustomThemeColorPickerControlV2",
     renderLoader: function () {

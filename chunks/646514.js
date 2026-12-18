@@ -1,43 +1,43 @@
 n.d(t, { A: () => k, Q: () => D });
 var i = n(310784),
     r = n.n(i),
-    a = n(404144),
+    a = n(639905),
     s = n.n(a),
-    l = n(956759),
+    l = n(395102),
     o = n.n(l),
     d = n(680049);
-let { Themes: c } = d.zv,
-    u = {
+let { Themes: u } = d.zv,
+    c = {
         BADGE_EXPRESSIVE_BORDER: {
             "mana-badge-refresh": {
-                [c.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
             },
         },
         BADGE_INVERTED_BORDER: {
             "mana-badge-refresh": {
-                [c.ASH]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
-                [c.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.ONYX]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
-                [c.DARK]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
+                [u.ASH]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
+                [u.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ONYX]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
+                [u.DARK]: { raw: "OPACITY_BLACK_8", opacity: 0.0784313725490196 },
             },
         },
         BADGE_PRIMARY_BORDER: {
             "mana-badge-refresh": {
-                [c.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
             },
         },
         BADGE_SECONDARY_BORDER: {
             "mana-badge-refresh": {
-                [c.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
-                [c.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ASH]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.LIGHT]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.ONYX]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
+                [u.DARK]: { raw: "OPACITY_WHITE_8", opacity: 0.0784313725490196 },
             },
         },
     },
@@ -8277,7 +8277,7 @@ let { Themes: c } = d.zv,
             YELLOW_NEW_99: "#240000",
         },
     },
-    { SemanticColorExperiments: T } = { SemanticColorExperiments: u },
+    { SemanticColorExperiments: T } = { SemanticColorExperiments: c },
     { SemanticColorHighContrast: S } = { SemanticColorHighContrast: A },
     { Shadows: N } = { Shadows: I },
     { Spacing: C } = {

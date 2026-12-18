@@ -6,13 +6,13 @@ var i = n(855986),
     l = n(71393),
     o = n(287809),
     d = n(403362),
-    c = n(661191),
-    u = n(435558),
+    u = n(661191),
+    c = n(435558),
     _ = n(927813),
     E = n(157347),
     f = n(551816),
     A = n(233693),
-    h = n(811315),
+    h = n(151754),
     I = n.n(h),
     p = n(229527),
     m = n(316031),
@@ -71,7 +71,7 @@ class C {
             selectedJoinDateOption: l,
             selectedAccountAgeOption: o,
             selectedSourceInviteCode: d,
-            selectedJoinSourceType: u,
+            selectedJoinSourceType: c,
         } = this._searchState;
         return (
             !(
@@ -90,10 +90,10 @@ class C {
                 (s.size > 0 && !(0 !== s.size && Array.from(s).every((t) => e.roles.includes(t)))) ||
                 (null != l.afterDate && e.joinedAtTimestamp < l.afterDate) ||
                 (null != l.beforeDate && e.joinedAtTimestamp > l.beforeDate) ||
-                (null != o.afterDate && c.default.extractTimestamp(e.userId) < o.afterDate) ||
-                (null != o.beforeDate && c.default.extractTimestamp(e.userId) > o.beforeDate) ||
+                (null != o.afterDate && u.default.extractTimestamp(e.userId) < o.afterDate) ||
+                (null != o.beforeDate && u.default.extractTimestamp(e.userId) > o.beforeDate) ||
                 (null != d && e.sourceInviteCode !== d) ||
-                (null != u && e.joinSourceType !== u)
+                (null != c && e.joinSourceType !== c)
             ) &&
             ((!n && !i && !r && !a) ||
                 !!(
@@ -263,8 +263,8 @@ class y {
     }
     updateMembersSort(e) {
         return new Promise((t) => {
-            let n = (0, u.cloneDeep)(this.getMembersByIndex(f.Tu.CURRENT_GUILD_MEMBER)[0]),
-                i = (0, u.cloneDeep)(this.getMembersByIndex(f.Tu.NEW_GUILD_MEMBER)[0]);
+            let n = (0, c.cloneDeep)(this.getMembersByIndex(f.Tu.CURRENT_GUILD_MEMBER)[0]),
+                i = (0, c.cloneDeep)(this.getMembersByIndex(f.Tu.NEW_GUILD_MEMBER)[0]);
             ([...n, ...i].forEach((t) => {
                 let n = (0, O.R)(t, e),
                     i = this._search?.isMemberIncludedInSearchResults(t) ?? !1;
@@ -308,7 +308,7 @@ class y {
         if (null == this._search || null == this._members || !this._initialized) return !1;
         let e = Number(Date.now());
         this._scheduleRefresh(e);
-        let t = (0, u.cloneDeep)(this._members.values(f.Tu.NEW_GUILD_MEMBER)),
+        let t = (0, c.cloneDeep)(this._members.values(f.Tu.NEW_GUILD_MEMBER)),
             n = !1;
         for (let i of t)
             n =
@@ -332,7 +332,7 @@ class y {
             this.sortMembersBySelectedSort(e.selectedSort);
         let n = this._search.updateSearchState(e);
         if (this._search.hasDefaultQuery && t) return this.updatePaginationChunks();
-        let i = (0, u.cloneDeep)(this._members.values(f.Tu.CURRENT_GUILD_MEMBER)),
+        let i = (0, c.cloneDeep)(this._members.values(f.Tu.CURRENT_GUILD_MEMBER)),
             r = t !== this._search.hasDefaultQuery;
         for (let e of i) {
             if (!e.isCurrentGuildMemberByTimestamp) continue;
@@ -527,7 +527,7 @@ let F = new k(r.h, {
             n = !1;
         return (
             (v = !0),
-            c.default.entries(t).forEach((e) => {
+            u.default.entries(t).forEach((e) => {
                 let [t, i] = e;
                 n = M(t).updateClientMembers(Object.values(i)) || n;
             }),
@@ -684,9 +684,9 @@ let F = new k(r.h, {
             ),
             d = (0, b.Ob)(i, o);
         (0, D.uY)(i, l);
-        let c = s.updateSearchedMembersByMemberIds(l);
+        let u = s.updateSearchedMembersByMemberIds(l);
         r.length > 0 && ((t = r[0]), (n = r[r.length - 1]));
-        let [u] = s.updatePaginationState(
+        let [c] = s.updatePaginationState(
             {
                 totalResultsCount: a,
                 elasticSearchCursor: {
@@ -696,7 +696,7 @@ let F = new k(r.h, {
             },
             !1,
         );
-        return d || c || u;
+        return d || u || c;
     },
     MEMBER_SAFETY_GUILD_MEMBER_UPDATE_BATCH: function (e) {
         let { guildId: t, userIds: n } = e;

@@ -1,11 +1,11 @@
-var r = n(272454),
-    i = n(667349);
+var n = r(272454),
+    o = r(311168);
 e.exports = function (e, t) {
-    var n = -1,
-        a = i(e) ? Array(e.length) : [];
+    var r = -1,
+        a = o(e) ? Array(e.length) : [];
     return (
-        r(e, function (e, r, i) {
-            a[++n] = t(e, r, i);
+        n(e, function (e, n, o) {
+            a[++r] = t(e, n, o);
         }),
         a
     );

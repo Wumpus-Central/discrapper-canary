@@ -2,12 +2,12 @@ var i = n(477900);
 n(582128);
 var r = n(503698),
     a = n.n(r),
-    s = n(282802),
+    s = n(439047),
     l = n.n(s),
     o = n(646514),
     d = n(108306),
-    c = n(736541);
-let u = Object.fromEntries(Object.keys(o.A.colors).map((e) => [l()(e), e]));
+    u = n(736541);
+let c = Object.fromEntries(Object.keys(o.A.colors).map((e) => [l()(e), e]));
 n.d(
     t,
     {},
@@ -40,12 +40,12 @@ n.d(
                         t = void 0;
                         break;
                     default:
-                        t = o.A.colors[u[E]]?.css;
+                        t = o.A.colors[c[E]]?.css;
                 }
             let g = { color: t, ...m, ...I.style };
             return (0, i.jsx)(r, {
                 ref: h,
-                className: a()({ [d.fT]: void 0 === E, [d.rb]: s, [d.w9]: f, [c.fontScaling]: A }, p, c[n], l),
+                className: a()({ [d.fT]: void 0 === E, [d.rb]: s, [d.w9]: f, [u.fontScaling]: A }, p, u[n], l),
                 ...I,
                 style: Object.values(g).filter(Boolean).length > 0 ? g : void 0,
                 "data-text-variant": n,

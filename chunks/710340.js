@@ -952,8 +952,8 @@ var e5 = n(918467),
     e3 = n(223311),
     e6 = n(65238),
     e9 = n(643306),
-    e4 = n(39196),
-    e7 = n(808598),
+    e7 = n(39196),
+    e4 = n(808598),
     te = n(686471),
     tt = n(331322),
     tn = n(773669),
@@ -1010,8 +1010,8 @@ let tc = function (e) {
             c = (0, Y.bG)([tn.default], () => tn.default.locale),
             d = (0, p.uM)(),
             { analyticsLocations: m } = (0, U.Ay)(H.A.COLLECTIBLES_SHOP_HERO),
-            g = a.useMemo(() => (0, e4.HF)(t, n), [t, n]),
-            h = a.useMemo(() => (0, e4.O8)(t, n, i, c), [t, n, i, c]),
+            g = a.useMemo(() => (0, e7.HF)(t, n), [t, n]),
+            h = a.useMemo(() => (0, e7.O8)(t, n, i, c), [t, n, i, c]),
             {
                 bannerDisplayConfig: f,
                 logoDisplayConfig: x,
@@ -1122,8 +1122,8 @@ let tc = function (e) {
                     : null != e &&
                         null != (0, e6.XF)(e) &&
                         null != e.rewardStatus &&
-                        (0, e4.HF)(e, n)?.subtype === e8.h5.TAKEOVER &&
-                        (null == e.endsAt || null != (0, e7.X)(e.endsAt))
+                        (0, e7.HF)(e, n)?.subtype === e8.h5.TAKEOVER &&
+                        (null == e.endsAt || null != (0, e4.X)(e.endsAt))
                       ? { type: "COLLECT_AND_CLAIM_TAKEOVER", promotion: e }
                       : null;
             })(r, i, t);
@@ -1150,7 +1150,7 @@ let tc = function (e) {
         }
     };
 var tm = n(700444),
-    tg = n(199510),
+    tg = n(695751),
     th = n.n(tg),
     tf = n(575593),
     tE = n(531142),

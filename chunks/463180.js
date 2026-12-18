@@ -3,7 +3,7 @@ var l = n(477900),
     i = n(582128),
     s = n(503698),
     r = n.n(s),
-    o = n(649852),
+    o = n(732787),
     a = n.n(o),
     c = n(196765),
     u = n(621466),
@@ -351,7 +351,7 @@ let e3 = i.memo(function (e) {
             children: (0, l.jsx)(M.A, { sticker: t, size: 96, isInteracting: c, disableAnimation: !c }),
         });
     }),
-    e4 = i.memo(function (e) {
+    e8 = i.memo(function (e) {
         let {
                 gif: t,
                 index: n,
@@ -407,7 +407,7 @@ let e3 = i.memo(function (e) {
                     : null,
         });
     });
-function e8(e) {
+function e4(e) {
     let {
         gifs: t,
         isPending: n,
@@ -435,7 +435,7 @@ function e8(e) {
                     )
                   : t.map((e, t) =>
                         (0, l.jsx)(
-                            e4,
+                            e8,
                             {
                                 gif: e,
                                 index: i + t,
@@ -547,9 +547,9 @@ function ts(e) {
         }, [eF]));
     let e$ = (0, m.bG)([H.A], () => H.A.getResultQuery()),
         eB = (0, m.bG)([H.A], () => H.A.getResultItems()),
-        e4 = eF && e$ !== eo,
+        e8 = eF && e$ !== eo,
         ts = i.useMemo(() => (eF ? eB : []), [eF, eB]),
-        tr = e4 && 0 === ts.length;
+        tr = e8 && 0 === ts.length;
     (i.useEffect(() => {
         null == v.Om.getAnalyticsId() && (0, C.V$)({ intention: c, location: eu });
     }, [c, eu]),
@@ -612,7 +612,7 @@ function ts(e) {
         tv = i.useMemo(() => [Z, ...ew.filter((e) => e !== Z)], [Z]),
         tb = ef.length > 0 || eg.length > 0,
         tR = eC.length + eO.length > 0,
-        tO = eF && (e4 || ts.length > 0),
+        tO = eF && (e8 || ts.length > 0),
         tT = i.useMemo(() => tv.filter((e) => ("emoji" === e ? tb : "sticker" === e ? tR : tO)), [tv, tb, tR, tO]),
         tk = i.useMemo(() => {
             var e;
@@ -975,9 +975,9 @@ function ts(e) {
                     return;
             }
         }, [Z, ef, eg, eC, eO]),
-        t4 = null == t5 ? null : (tH.get(eq(t5)) ?? null);
-    i.useLayoutEffect(() => (eH.setState({ defaultIndex: t4 }), () => eH.setState({ defaultIndex: null })), [t4]);
-    let t8 = i.useCallback(
+        t8 = null == t5 ? null : (tH.get(eq(t5)) ?? null);
+    i.useLayoutEffect(() => (eH.setState({ defaultIndex: t8 }), () => eH.setState({ defaultIndex: null })), [t8]);
+    let t4 = i.useCallback(
             (e) => {
                 let t = Math.max(0, Math.min(tL.length - 1, e)),
                     n = tL[t];
@@ -1016,15 +1016,15 @@ function ts(e) {
                     s = e - l.start,
                     r = Math.floor(s / i),
                     o = Math.floor((l.count - 1) / i);
-                if (1 === t && r < o) return void t8(l.start + Math.min(s + i, l.count - 1));
-                if (-1 === t && r > 0) return void t8(l.start + s - i);
+                if (1 === t && r < o) return void t4(l.start + Math.min(s + i, l.count - 1));
+                if (-1 === t && r > 0) return void t4(l.start + s - i);
                 let a = tP[n + t];
                 if (null == a) return;
                 let c = a.columns,
                     u = Math.floor((a.count - 1) / c) * c;
-                t8(a.start + Math.min((1 === t ? 0 : u) + Math.min(s % i, c - 1), a.count - 1));
+                t4(a.start + Math.min((1 === t ? 0 : u) + Math.min(s % i, c - 1), a.count - 1));
             },
-            [tP, t8],
+            [tP, t4],
         ),
         t7 = i.useCallback(
             (e) => {
@@ -1032,16 +1032,16 @@ function ts(e) {
                     l = t ?? n;
                 switch (e.key) {
                     case eR.dh.ARROW_RIGHT:
-                        (e.preventDefault(), t8(null == l ? 0 : l + 1));
+                        (e.preventDefault(), t4(null == l ? 0 : l + 1));
                         break;
                     case eR.dh.ARROW_LEFT:
-                        (e.preventDefault(), t8(null == l ? 0 : l - 1));
+                        (e.preventDefault(), t4(null == l ? 0 : l - 1));
                         break;
                     case eR.dh.ARROW_DOWN:
-                        (e.preventDefault(), null == l ? t8(0) : t6(l, 1));
+                        (e.preventDefault(), null == l ? t4(0) : t6(l, 1));
                         break;
                     case eR.dh.ARROW_UP:
-                        (e.preventDefault(), null == l ? t8(0) : t6(l, -1));
+                        (e.preventDefault(), null == l ? t4(0) : t6(l, -1));
                         break;
                     case eR.dh.ENTER: {
                         let t = null == l ? t5 : tL[l];
@@ -1050,7 +1050,7 @@ function ts(e) {
                     }
                 }
             },
-            [tL, t8, t6, tW, t5],
+            [tL, t4, t6, tW, t5],
         );
     i.useImperativeHandle(
         es,
@@ -1167,7 +1167,7 @@ function ts(e) {
                 if (null == s || null == r) return null;
                 if ("gif" === r.kind)
                     return (0, l.jsx)(
-                        e8,
+                        e4,
                         {
                             gifs: ts,
                             isPending: tr,

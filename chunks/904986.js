@@ -1,14 +1,14 @@
-var i = n(480664),
+var i = n(464701),
     r = n.n(i),
-    a = n(656742),
+    a = n(353005),
     s = n.n(a),
     l = n(972347),
     o = n(935172),
     d = n(466376),
-    c = n(731854);
-let u = 0;
+    u = n(731854);
+let c = 0;
 class _ extends l.A {
-    mediaEngineConnectionId = `WebRTC-${u++}`;
+    mediaEngineConnectionId = `WebRTC-${c++}`;
     context;
     userId;
     streamUserId;
@@ -35,7 +35,7 @@ class _ extends l.A {
     videoStreamParameters = [];
     remoteVideoSinkWants = { any: 100 };
     localVideoSinkWants = { any: 100 };
-    connectionState = c.$I.CONNECTING;
+    connectionState = u.$I.CONNECTING;
     stats;
     onDesktopEncodingOptionsSet = (e, t, n) => {};
     experimentFlags = new Set();
@@ -49,7 +49,7 @@ class _ extends l.A {
     destroy() {
         ((this.destroyed = !0),
             this.framerateReducer.destroy(),
-            this.setConnectionState(c.$I.DISCONNECTED),
+            this.setConnectionState(u.$I.DISCONNECTED),
             this.emit(o.y.Destroy, this),
             this.removeAllListeners());
     }
@@ -122,7 +122,7 @@ class _ extends l.A {
         (this.logger.verbose(`updateVideoQuality: ${JSON.stringify(l)}`), this.updateVideoQualityCore(l, n));
     }
     applyVideoQualityMode(e) {
-        if (this.context !== c.x.DEFAULT) return;
+        if (this.context !== u.x.DEFAULT) return;
         let t = d.Cx[e];
         (this.videoQualityManager.setQualityOverwrite(t), this.updateVideoQuality());
     }
@@ -136,7 +136,7 @@ class _ extends l.A {
     }
     initializeStreamParameters(e) {
         this.videoStreamParameters = e
-            .filter((e) => (e.type === c.mI.VIDEO || e.type === c.mI.SCREEN) && "string" == typeof e.rid)
+            .filter((e) => (e.type === u.mI.VIDEO || e.type === u.mI.SCREEN) && "string" == typeof e.rid)
             .map((e) => {
                 let t = this.videoQualityManager.getQuality(e.ssrc);
                 return {
@@ -148,13 +148,13 @@ class _ extends l.A {
                     quality: e.quality,
                     maxBitrate: (e.quality ?? 100) < 100 ? t.bitrateMax / 4 : t.bitrateMax,
                     maxFrameRate: t.capture?.framerate,
-                    maxResolution: { type: c.ei.FIXED, width: t.capture?.width, height: t.capture?.height },
+                    maxResolution: { type: u.ei.FIXED, width: t.capture?.width, height: t.capture?.height },
                 };
             });
     }
     getLocalWant(e) {
         let t = this.videoStreamParameters.some((t) => t.ssrc === e && 100 === t.quality) || void 0 === e,
-            n = this.context === c.x.DEFAULT || t,
+            n = this.context === u.x.DEFAULT || t,
             i = this.remoteVideoSinkWants[e ?? this.videoStreamParameters[0]?.ssrc ?? 0];
         if (null != i && i > 0) return i;
         let r = this.remoteVideoSinkWants.any;
@@ -174,13 +174,13 @@ class _ extends l.A {
         return this.spatialAudioEnabled;
     }
     setSpatialAudioEnabled(e) {
-        this.spatialAudioEnabled = e && this.context === c.x.DEFAULT;
+        this.spatialAudioEnabled = e && this.context === u.x.DEFAULT;
     }
     getSpatialAudioActive() {
         return this.spatialAudioActive;
     }
     setSpatialAudioActive(e) {
-        this.spatialAudioActive = e && this.context === c.x.DEFAULT;
+        this.spatialAudioActive = e && this.context === u.x.DEFAULT;
     }
     setCalcMaxBitrateFunc(e) {
         this.calcMaxBitrateFunc = e;
