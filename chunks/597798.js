@@ -10,8 +10,8 @@ var i = n(73153),
     u = n(24898),
     _ = n(115560),
     E = n(192308),
-    A = n(890615),
-    f = n(51758),
+    f = n(890615),
+    A = n(51758),
     h = n(776781),
     I = n(96566),
     p = n(854325),
@@ -78,7 +78,7 @@ let U = {
                       o = c.A.getChannel(e),
                       d = D.A.getCurrentClientVoiceChannelId(t ?? null) === e,
                       P = null != o ? L.A.getCheck(o.guild_id) : null;
-                  if (!(null != t && (0, f.V)(t)) && (null == P || P.canChat || (0, h.pC)(o))) {
+                  if (!(null != t && (0, A.V)(t)) && (null == P || P.canChat || (0, h.pC)(o))) {
                       if (null != o && !d) {
                           let e = (0, v.Pd)(o, D.A, y.A);
                           if (e && o.isGuildStageVoice() && (0, I.xn)(o.id))
@@ -92,7 +92,8 @@ let U = {
                                       n.e(893928),
                                       n.e(480156),
                                       n.e(416143),
-                                      n.e(594692),
+                                      n.e(100611),
+                                      n.e(902055),
                                       n.e(844695),
                                       n.e(988077),
                                       n.e(232551),
@@ -111,7 +112,7 @@ let U = {
                                   let { default: e } = await n.e(354207).then(n.bind(n, 361698));
                                   return (t) => e(t);
                               });
-                          if (!(0, A.A)(o, b.A)) return;
+                          if (!(0, f.A)(o, b.A)) return;
                       }
                       (r && (0, p.PX)(),
                           (function (e, t, n) {

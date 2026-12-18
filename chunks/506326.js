@@ -5,12 +5,12 @@ var i,
     l = n.n(s),
     o = n(536637),
     d = n.n(o),
-    c = n(886100),
+    c = n(30740),
     u = n(598748),
     _ = n(681154),
     E = n(974690),
-    A = n(379834),
-    f = n(866665),
+    f = n(379834),
+    A = n(866665),
     h = n(140735),
     I = n(834730),
     p = n(983851),
@@ -73,7 +73,7 @@ function q(e) {
 function Q(e) {
     let { Icon: t, text: n, iconColor: i, tooltipText: a, showTooltip: s, a11yText: l } = e,
         { defaultTextColor: o, defaultIconColor: d, location: c } = X();
-    return (0, r.jsx)(f.m, {
+    return (0, r.jsx)(A.m, {
         text: a,
         shouldShow: s,
         children: (0, r.jsxs)(q, {
@@ -211,7 +211,7 @@ function el(e) {
         { location: n } = X();
     if (3 === n) return null;
     let i = (0, V.CZ)(t);
-    return null == i || i === A.m.TRENDING_TYPE_UNSPECIFIED
+    return null == i || i === f.m.TRENDING_TYPE_UNSPECIFIED
         ? null
         : (0, r.jsx)(Q, { Icon: D.FireIcon, text: W.intl.string(W.t.kAlUsy) });
 }

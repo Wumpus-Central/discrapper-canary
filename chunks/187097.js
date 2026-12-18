@@ -2,43 +2,38 @@ var i = n(477900),
     r = n(582128),
     l = n(503698),
     a = n.n(l),
-    u = n(598748),
-    o = n(855986),
-    s = n(284460),
-    d = n(531913),
-    c = n(587895),
-    f = n(633075),
-    h = n(139730),
-    m = n(591410),
+    u = n(855986),
+    o = n(284460),
+    s = n(531913),
+    d = n(587895),
+    c = n(633075),
+    f = n(139730),
+    h = n(268925),
     p = n(287809),
-    g = n(238490),
-    w = n(685364),
-    b = n(9039),
-    v = n(178630),
-    x = n(844474);
-function y(e) {
+    m = n(238490),
+    g = n(685364),
+    w = n(9039),
+    b = n(178630),
+    v = n(844474);
+function x(e) {
     let { applicationId: t, user: n } = e,
-        l = (0, o.bG)([c.A], () => c.A.getApplication(t)),
-        a = r.useMemo(() => new f.R({ applicationId: t }), [t]),
-        p = (0, d.A)(n.id, t),
-        w = p.surfaceConfigs,
-        v = (0, g.yZ)({
-            widgetTop: null != w[u.m.WIDGET_TOP],
-            widgetBottom: null != w[u.m.WIDGET_BOTTOM],
-            miniProfile: null != w[u.m.MINI_PROFILE],
-        }),
-        y = v.hasPopoutCard && null != l;
-    return v.hasMainCard || y
+        l = (0, u.bG)([d.A], () => d.A.getApplication(t)),
+        a = r.useMemo(() => new c.R({ applicationId: t }), [t]),
+        p = (0, s.A)(n.id, t),
+        g = p.surfaceConfigs,
+        b = (0, m.yZ)(g),
+        x = b.hasPopoutCard && null != l;
+    return b.hasMainCard || x
         ? (0, i.jsx)("div", {
-              className: x.$C,
+              className: v.$C,
               children: (0, i.jsxs)("div", {
-                  className: x.PV,
+                  className: v.PV,
                   children: [
-                      !p.isLoading && p.hasIdentity ? (0, i.jsx)(b.Sl, {}) : null,
-                      v.hasMainCard
-                          ? (0, i.jsx)(A, {
-                                className: x.a9,
-                                children: (0, i.jsx)(m.A, {
+                      !p.isLoading && p.hasIdentity ? (0, i.jsx)(w.Sl, {}) : null,
+                      b.hasMainCard
+                          ? (0, i.jsx)(y, {
+                                className: v.a9,
+                                children: (0, i.jsx)(h.A, {
                                     user: n,
                                     widget: a,
                                     allowEditing: !1,
@@ -48,10 +43,10 @@ function y(e) {
                                 }),
                             })
                           : null,
-                      y
-                          ? (0, i.jsx)(A, {
-                                className: x.ql,
-                                children: (0, i.jsx)(h.A, { application: l, rendererProps: p, renderText: s.hO }),
+                      x
+                          ? (0, i.jsx)(y, {
+                                className: v.ql,
+                                children: (0, i.jsx)(f.A, { application: l, rendererProps: p, renderText: o.hO }),
                             })
                           : null,
                   ],
@@ -59,15 +54,15 @@ function y(e) {
           })
         : null;
 }
-function A(e) {
+function y(e) {
     let { className: t, children: n } = e,
         l = r.useRef(null);
     return (
-        (0, w.Ay)(l),
+        (0, g.Ay)(l),
         (0, i.jsx)("div", {
             ref: l,
-            className: a()(t, v.Gt, v.kH),
-            children: (0, i.jsx)("div", { className: v.hv, children: n }),
+            className: a()(t, b.Gt, b.kH),
+            children: (0, i.jsx)("div", { className: b.hv, children: n }),
         })
     );
 }
@@ -77,8 +72,8 @@ n.d(
     {
         A: function (e) {
             let { applicationId: t } = e,
-                n = (0, o.bG)([p.default], () => p.default.getCurrentUser());
-            return null == n ? null : (0, i.jsx)(y, { applicationId: t, user: n });
+                n = (0, u.bG)([p.default], () => p.default.getCurrentUser());
+            return null == n ? null : (0, i.jsx)(x, { applicationId: t, user: n });
         },
     },
 );

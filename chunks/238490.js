@@ -1,7 +1,9 @@
-var l = n(951178),
-    u = n(696645),
+var l = n(598748),
+    u = n(142288),
+    a = n(951178),
+    r = n(696645),
     i = n(373677);
-let r =
+let o =
     221552 == n.j
         ? {
               frame: (e) => e.hasFrame,
@@ -10,7 +12,7 @@ let r =
               bot: (e) => !0 === e.hasBotDm,
           }
         : null;
-function a(e) {
+function d(e) {
     let { installScope: t, previewReady: n, integrationInstalled: l, botPermissionsChanged: u } = e;
     return !!n && null != l && (!!u || ("user" !== t && !l));
 }
@@ -19,21 +21,21 @@ n.d(
     {},
     {
         P5: function (e, t) {
-            let { legacy: n, widgetResolvable: u, botDmResolvable: r } = t;
+            let { legacy: n, widgetResolvable: l, botDmResolvable: u } = t;
             return null == e || 0 === e.length
                 ? n
                 : {
                       hasFrame: (0, i.Hc)(e),
-                      hasProfileWidget: u && e.includes(l.q7.PROFILE_WIDGET),
-                      hasBotDm: r && (e.includes(l.q7.BOT) || e.includes(l.q7.APPLICATION_COMMANDS)),
+                      hasProfileWidget: l && e.includes(a.q7.PROFILE_WIDGET),
+                      hasBotDm: u && (e.includes(a.q7.BOT) || e.includes(a.q7.APPLICATION_COMMANDS)),
                   };
         },
-        Qg: a,
+        Qg: d,
         Qs: function (e, t) {
             return null != e && t.modes.includes(e) ? e : t.defaultMode;
         },
         Xm: function (e) {
-            let t = u.N.filter((t) => r[t](e));
+            let t = r.N.filter((t) => o[t](e));
             return {
                 modes: t,
                 defaultMode: t[0] ?? null,
@@ -49,11 +51,12 @@ n.d(
             };
         },
         aN: function (e, t) {
-            return "bot" === e && a({ ...t, botPermissionsChanged: !1 });
+            return "bot" === e && d({ ...t, botPermissionsChanged: !1 });
         },
-        yZ: function (e) {
-            let t = e.widgetTop && e.widgetBottom,
-                n = e.miniProfile;
+        yZ: function () {
+            let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
+                t = (0, u.n)(e),
+                n = null != e[l.m.MINI_PROFILE];
             return { hasMainCard: t, hasPopoutCard: n, hasAny: t || n };
         },
         yf: function (e, t) {

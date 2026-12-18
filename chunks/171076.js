@@ -9,8 +9,8 @@ var i = n(684013),
     u = n(543465),
     _ = n(287809),
     E = n(856383),
-    A = n(288641),
-    f = n(41984),
+    f = n(288641),
+    A = n(41984),
     h = n(267355),
     I = n(956753),
     p = n(861862),
@@ -133,7 +133,8 @@ async function L() {
                 n.e(893928),
                 n.e(480156),
                 n.e(416143),
-                n.e(594692),
+                n.e(100611),
+                n.e(902055),
                 n.e(844695),
                 n.e(988077),
                 n.e(161379),
@@ -197,6 +198,7 @@ async function L() {
                 n.e(220507),
                 n.e(271244),
                 n.e(73500),
+                n.e(727606),
                 n.e(472627),
                 n.e(837811),
                 n.e(488990),
@@ -325,7 +327,7 @@ async function D(e) {
 function v() {
     !(function () {
         if (!p.default.isAnyOverlayRendering()) return;
-        let e = A.A.getSelectedChannelId();
+        let e = f.A.getSelectedChannelId();
         if (null == e || e === R) return;
         let t = o.A.getChannel(e);
         null != t &&
@@ -339,11 +341,11 @@ function P(e) {
     let i = o.A.getChannel(t);
     if (null == i) return;
     let r = _.default.getCurrentUser()?.id;
-    if ((null != r && n.author?.id === r && D(t), A.A.isChannelTracked(t))) return;
+    if ((null != r && n.author?.id === r && D(t), f.A.isChannelTracked(t))) return;
     if (i.isPrivate()) {
         if (u.Ay.isChannelMuted(null, t)) return;
     } else if (u.Ay.isChannelMuted(i.getGuildId(), t) || !(0, s.lx)(n, t, !0)) return;
-    let a = i.isPrivate() ? f.B9.INCOMING_DM_MESSAGE : f.B9.INCOMING_MENTION_MESSAGE,
+    let a = i.isPrivate() ? A.B9.INCOMING_DM_MESSAGE : A.B9.INCOMING_MENTION_MESSAGE,
         l = (function (e) {
             if (null == e.timestamp) return Date.now();
             let t = new Date(e.timestamp).getTime();
@@ -358,14 +360,14 @@ function M(e) {
 }
 function U(e) {
     let { channelId: t, guildId: n, messageId: i, source: r } = e;
-    (r !== f.B9.AUTOMATIC_CHANNEL_SELECT && ((y = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
+    (r !== A.B9.AUTOMATIC_CHANNEL_SELECT && ((y = !0), D(t)), b({ channelId: t, guildId: n, messageId: i }));
 }
 function w(e) {
     let { channelId: t } = e,
         n = O.get(t);
     (null != n && (clearTimeout(n), O.delete(t)),
         setTimeout(() => {
-            let e = A.A.getSelectedChannelId();
+            let e = f.A.getSelectedChannelId();
             if ((null == e && (y = !1), null == e || e === t)) return;
             let n = o.A.getChannel(e);
             b({ channelId: e, guildId: n?.getGuildId?.() ?? n?.guild_id ?? null, messageId: null });
@@ -378,7 +380,7 @@ function G() {
 function x(e) {
     let { minimized: t } = e;
     if (!t) return;
-    let n = A.A.getSelectedChannelId();
+    let n = f.A.getSelectedChannelId();
     if (null == n) return;
     let i = o.A.getChannel(n);
     b({ channelId: n, guildId: i?.getGuildId?.() ?? i?.guild_id ?? null, messageId: null });
@@ -387,10 +389,10 @@ function k(e) {
     let t = o.A.getChannel(e);
     null != t &&
         (0, l.pQ)(t.type) &&
-        A.A.getSelectedChannelId() !== e &&
+        f.A.getSelectedChannelId() !== e &&
         (0, S.D$)({
             target: { kind: S.bB.CHANNEL, channelId: e, guildId: t.getGuildId(), messageId: null },
-            source: f.B9.AUTOMATIC_CHANNEL_SELECT,
+            source: A.B9.AUTOMATIC_CHANNEL_SELECT,
             widgetType: null,
         });
 }
@@ -400,13 +402,13 @@ function F(e) {
 }
 async function B(e) {
     if (e.locked) {
-        let e = A.A.getSelectedChannelId();
+        let e = f.A.getSelectedChannelId();
         null != e && i.A.ackTextChatChannel(e);
         return;
     }
     let t = await L();
     if (null == t || !p.default.isAnyOverlayRendering()) return;
-    let n = A.A.getSelectedChannelId();
+    let n = f.A.getSelectedChannelId();
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();

@@ -10,8 +10,8 @@ var i = n(277057),
     u = n(590180),
     _ = n(61750),
     E = n(573359),
-    A = n(412260),
-    f = n(203982),
+    f = n(412260),
+    A = n(203982),
     h = n(927578);
 n(327113);
 var I = n(652215),
@@ -50,13 +50,13 @@ function g(e) {
         } = e,
         K = r()("payment-modal"),
         $ = (0, h.mH)(P),
-        z = L || $ !== (0, h.mH)(m.pe.TIER_2) ? null : A.A.getMarketingMomentPromotion(),
+        z = L || $ !== (0, h.mH)(m.pe.TIER_2) ? null : f.A.getMarketingMomentPromotion(),
         X = z?.rewardSkuIds[0] ?? null,
         q = !1;
     function Q() {
         q ||
             ((q = !0),
-            f._.dispatch(I.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED),
+            A._.dispatch(I.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED),
             E.A.isDisplayingWowMomentConfirmation && E.A.isAnimated
                 ? setTimeout(() => {
                       (0, a.Oo)(K);
@@ -317,7 +317,8 @@ function g(e) {
         n.e(893928),
         n.e(480156),
         n.e(416143),
-        n.e(594692),
+        n.e(100611),
+        n.e(902055),
         n.e(844695),
         n.e(988077),
         n.e(161379),
@@ -381,6 +382,7 @@ function g(e) {
         n.e(220507),
         n.e(271244),
         n.e(73500),
+        n.e(727606),
         n.e(472627),
         n.e(837811),
         n.e(488990),
@@ -529,7 +531,7 @@ function g(e) {
                         (function (e, t) {
                             q ||
                                 ((q = !0),
-                                f._.dispatch(I.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED),
+                                A._.dispatch(I.jej.WOW_MOMENT_CONFIRMATION_MODAL_CLOSED),
                                 E.A.isDisplayingWowMomentConfirmation && E.A.isAnimated
                                     ? setTimeout(() => {
                                           n();
