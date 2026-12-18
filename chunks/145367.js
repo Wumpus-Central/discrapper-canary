@@ -701,7 +701,7 @@ class R {
                         comparisonComplete: this.candidateClipsSavedCount === this.testReport.candidates.size,
                         reportedCandidateCount: this.testReport.candidates.size,
                         reportStartedAtMs: this.testReport.startedAtMs,
-                        appBuild: "e6dcfe25d125ba9c7817d667a0a0612fbf9609da",
+                        appBuild: "ecaec11c50aa9bb8639e0f43c2ee16c75ed42573",
                         releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL ?? null,
                     },
                 },

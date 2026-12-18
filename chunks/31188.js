@@ -1,9 +1,9 @@
 r.d(t, { F: () => p });
 var n = r(477900),
-    a = r(582128),
-    o = r(503698),
-    s = r.n(o),
-    l = r(195118),
+    o = r(582128),
+    a = r(503698),
+    s = r.n(a),
+    l = r(499462),
     i = r(489387);
 function c() {
     return (0, n.jsxs)("svg", {
@@ -54,10 +54,10 @@ function f(e) {
 }
 function p(e) {
     let { className: t } = e,
-        r = a.useContext(l.eq);
+        r = o.useContext(l.eq);
     if (null == r) throw Error("PopoverCaret must be used within a BasePopover");
-    let { position: o, caretConfig: i } = r,
-        p = (0, u.g)(o),
+    let { position: a, caretConfig: i } = r,
+        p = (0, u.g)(a),
         { align: m, customOffset: h } = i,
         x =
             "custom" === m && void 0 !== h
@@ -66,6 +66,6 @@ function p(e) {
                       "--custom-caret-offset-y": ["left", "right"].includes(p) ? `${f(h)}px` : "0px",
                   }
                 : void 0,
-        g = s()(d.caret, d[`caret--${p}`], d[`caret--${m}`], t);
-    return (0, n.jsx)("div", { className: g, style: x, children: (0, n.jsx)(c, {}) });
+        v = s()(d.caret, d[`caret--${p}`], d[`caret--${m}`], t);
+    return (0, n.jsx)("div", { className: v, style: x, children: (0, n.jsx)(c, {}) });
 }

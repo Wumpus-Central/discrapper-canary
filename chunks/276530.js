@@ -925,13 +925,13 @@ var eR = n(46653),
 function eJ() {
     let e = (0, eq.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "698525",
-        l = "e6dcfe25d125ba9c7817d667a0a0612fbf9609da".substring(0, 7),
+        n = "698529",
+        l = "ecaec11c50aa9bb8639e0f43c2ee16c75ed42573".substring(0, 7),
         i = eX.A?.app.getVersion(),
         s = eX.A?.app.getBuildNumber(),
         o = eX.A?.app.getAppArch(),
         c = eW.A.getCurrentBuildOverride().overrides?.discord_web,
-        u = null != c ? (0, eQ.A)("1797555989448", !1) : null,
+        u = null != c ? (0, eQ.A)("1797556183381", !1) : null,
         d = null != u ? ` (built ${u})` : "",
         h = (function () {
             let e = eV()?.os?.toString();
@@ -1097,8 +1097,8 @@ function e1() {
     });
 }
 var e6 = n(402651),
-    e2 = n(669067),
-    e8 = n(830543),
+    e8 = n(669067),
+    e2 = n(830543),
     e3 = n(953056);
 let e4 = new Set([
         ew.WebUserSettings.PROFILE_PANEL,
@@ -1116,7 +1116,7 @@ function e9(e) {
         [g, m] = l.useState(!1);
     return (l.useLayoutEffect(() => {
         function e() {
-            null == eM.default.getCurrentUser() && (m(!0), (0, e8.default)());
+            null == eM.default.getCurrentUser() && (m(!0), (0, e2.default)());
         }
         return (
             eR.default.addChangeListener(e),
@@ -1133,7 +1133,7 @@ function e9(e) {
               emptyState: tt,
               sidebarFooter: e1,
               onViewChange: function (e) {
-                  e4.has(e) || (0, e2._)(e);
+                  e4.has(e) || (0, e8._)(e);
                   let t = e7.get(e);
                   (null != t &&
                       (0, c.x)({
