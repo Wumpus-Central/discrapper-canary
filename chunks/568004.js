@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(485967),
     d = n(356645),
-    c = n(92077),
-    u = n(587895),
+    u = n(92077),
+    c = n(587895),
     _ = n(253932),
     E = n(617617),
     f = n(189081),
@@ -46,8 +46,8 @@ function P(e, t) {
             a.shouldPatch &&
             (a.buildId !== n.id || !r().isEqual(a.manifestIds, i)) &&
             l.h.wait(() => {
-                let r = u.A.getApplication(e);
-                null != r ? (C.delete((0, p.gW)(e, t)), (0, c.K3)(r, t, n.id, i, !0)) : C.add((0, p.gW)(e, t));
+                let r = c.A.getApplication(e);
+                null != r ? (C.delete((0, p.gW)(e, t)), (0, u.K3)(r, t, n.id, i, !0)) : C.add((0, p.gW)(e, t));
             });
     }
 }
@@ -57,7 +57,7 @@ function M() {
 class U extends a.Ay.Store {
     static displayName = "ApplicationBuildStore";
     initialize() {
-        (this.syncWith([f.A], v), this.waitFor(u.A, A.A, h.A, f.A, E.A));
+        (this.syncWith([f.A], v), this.waitFor(c.A, A.A, h.A, f.A, E.A));
     }
     getTargetBuildId(e, t) {
         return null == T[t] ? null : T[t].id;
@@ -86,7 +86,7 @@ let w = new U(l.h, {
         if (!(0, m.S)()) return !1;
         for (let e of C) {
             let { applicationId: t, branchId: n } = (0, p.r0)(e);
-            null != u.A.getApplication(t) && (C.delete(e), P(t, n));
+            null != c.A.getApplication(t) && (C.delete(e), P(t, n));
         }
     },
     APPLICATION_BUILD_FETCH_START: function (e) {

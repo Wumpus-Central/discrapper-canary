@@ -1,17 +1,17 @@
-var n = i(477900);
-i(582128);
-var r = i(834730),
-    a = i(146587),
-    s = i(302662);
-i.d(
-    t,
+var i = n(477900);
+n(582128);
+var r = n(834730),
+    o = n(146587),
+    _ = n(302662);
+n.d(
+    e,
     {},
     {
-        V: function (e) {
-            let { textColor: t = "text-muted" } = e;
-            return (0, n.jsx)("div", {
-                className: s.k,
-                children: (0, n.jsx)(r.E, { variant: "body-sm/medium", color: t, children: a.intl.string(a.t.V91tvy) }),
+        V: function (t) {
+            let { textColor: e = "text-muted" } = t;
+            return (0, i.jsx)("div", {
+                className: _.k,
+                children: (0, i.jsx)(r.E, { variant: "body-sm/medium", color: e, children: o.intl.string(o.t.V91tvy) }),
             });
         },
     },

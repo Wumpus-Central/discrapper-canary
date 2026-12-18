@@ -272,8 +272,8 @@ function E(e) {
             walletBalanceAmount: q,
         } = C({ giftCardsEnabled: E }),
         z = null != q && q > 0,
-        Q = null != q && q <= 0,
-        $ = (v ?? P) === !0,
+        $ = null != q && q <= 0,
+        Q = (v ?? P) === !0,
         J = null != g && null != R && g === R.id,
         X = (0, a.t4)((e) => e.getWalletSettlesCheckoutAlone({ isSplitPaymentMode: j, walletCoversTotal: Y }));
     (l.useEffect(() => {
@@ -295,7 +295,7 @@ function E(e) {
                 : j
                   ? {
                         giftCardWallet: R,
-                        checked: !Q && $,
+                        checked: !$ && Q,
                         onChange: W,
                         loading: !1,
                         disabled: !z,
@@ -309,7 +309,7 @@ function E(e) {
                         disabled: !Z && !V,
                         disabledTooltip: Z || V ? void 0 : h.intl.string(f.default.ccWIdu),
                     },
-        [R, j, $, W, k, H, V, Z, Q, z],
+        [R, j, Q, W, k, H, V, Z, $, z],
     );
     return {
         giftCardsEnabled: E,

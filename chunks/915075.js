@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(334463),
     d = n(531685),
-    c = n(127334),
-    u = n(892414),
+    u = n(127334),
+    c = n(892414),
     _ = n(908744),
     E = n(446146),
     f = n(972150),
@@ -63,7 +63,7 @@ function R(e) {
                 W(e.videoWidth / e.videoHeight);
         }, []),
         X = r.useRef(null),
-        { start: q, cancel: Q } = (0, S.A)(() => (0, c.Ly)(n)),
+        { start: q, cancel: Q } = (0, S.A)(() => (0, u.Ly)(n)),
         J = r.useCallback(() => {
             (Q(), null != X.current ? X.current.pause() : _.A.getSession(n)?.media?.pause());
         }, [n, Q]),
@@ -81,13 +81,13 @@ function R(e) {
                     t && z(e);
                     let i = _.A.getSession(n)?.playing,
                         r = t && !e.paused && !e.ended;
-                    ((0, c.iD)(n, e, r), r && !1 === i && q());
+                    ((0, u.iD)(n, e, r), r && !1 === i && q());
                 },
             }),
             [n, z, G, q],
         );
     r.useEffect(() => {
-        (0, c.jE)(n, J);
+        (0, u.jE)(n, J);
     }, [n, J]);
     let ee = !F && (R || !0 === t.retained);
     r.useEffect(() => {
@@ -117,7 +117,7 @@ function R(e) {
             (es.current && !k.active && X.current?.onFullscreenExit?.(), (es.current = k.active));
         }, [k.frozen, k.active]),
         r.useLayoutEffect(() => {
-            !k.frozen && (ee && !t.retained && (0, c.ob)(n), F && null != d && t.retained && (0, c.Z0)(n));
+            !k.frozen && (ee && !t.retained && (0, u.ob)(n), F && null != d && t.retained && (0, u.Z0)(n));
         }, [ee, F, n, t.retained, k.frozen, d]),
         (0, i.jsxs)(i.Fragment, {
             children: [
@@ -163,13 +163,13 @@ function R(e) {
                             onPauseCapture: (e) => el(e, !1),
                             onEndedCapture: (e) => el(e, !1),
                             onErrorCapture: (e) => el(e, !1),
-                            children: (0, i.jsx)(u.zR.Provider, {
+                            children: (0, i.jsx)(c.zR.Provider, {
                                 value: Z,
-                                children: (0, i.jsx)(u.wH.Provider, {
+                                children: (0, i.jsx)(c.wH.Provider, {
                                     value: ee && !k.active,
-                                    children: (0, i.jsx)(u.oH.Provider, {
+                                    children: (0, i.jsx)(c.oH.Provider, {
                                         value: ee && !k.active,
-                                        children: (0, i.jsx)(u.nK.Provider, { value: ea, children: t.content }),
+                                        children: (0, i.jsx)(c.nK.Provider, { value: ea, children: t.content }),
                                     }),
                                 }),
                             }),
@@ -194,7 +194,7 @@ n.d(
             (r.useEffect(() => (e ? f.BC.connect() : void 0), [e]),
                 (0, l.bG)([d.A], () => d.A.windowSize()),
                 r.useEffect(() => {
-                    e || (0, c.JF)();
+                    e || (0, u.JF)();
                 }, [e]));
             let t = (0, l.yK)([_.A], () => _.A.getSessionIds());
             return e

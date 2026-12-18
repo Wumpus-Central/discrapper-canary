@@ -5,14 +5,14 @@ var i = n(855986),
     l = n(576705),
     o = n(120747),
     d = n(652215),
-    c = n(146587);
+    u = n(146587);
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { guildId: t, roleId: n, targetChannelId: u } = e,
-                _ = (0, r.A)({ id: n, label: c.intl.string(c.t.sMsaLg) }),
+            let { guildId: t, roleId: n, targetChannelId: c } = e,
+                _ = (0, r.A)({ id: n, label: u.intl.string(u.t.sMsaLg) }),
                 { role: E, canManageRoles: f } = (0, i.cf)(
                     [a.A, s.A, l.A],
                     () => {
@@ -25,7 +25,7 @@ n.d(
                     [t, n],
                 ),
                 A = (0, o.A)({
-                    targetChannelId: u,
+                    targetChannelId: c,
                     mention: null != E && null != n ? { display: `@${E.name}`, raw: `<@&${n}>` } : null,
                 });
             return {

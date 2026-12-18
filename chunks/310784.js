@@ -1,4 +1,5 @@
 e.exports = (function () {
+    "use strict";
     for (
         var e = function (e, t, n) {
                 return (void 0 === t && (t = 0), void 0 === n && (n = 1), e < t ? t : e > n ? n : e);
@@ -208,8 +209,8 @@ e.exports = (function () {
         z = /^rgba\(\s*(-?\d+(?:\.\d+)?)%,\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
         N = /^hsl\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*\)$/,
         L = /^hsla\(\s*(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)%\s*,\s*(-?\d+(?:\.\d+)?)%\s*,\s*([01]|[01]?\.\d+)\)$/,
-        U = Math.round,
-        I = function (e) {
+        I = Math.round,
+        U = function (e) {
             if (((e = e.toLowerCase().trim()), s.format.named))
                 try {
                     return s.format.named(e);
@@ -223,11 +224,11 @@ e.exports = (function () {
                 return i;
             }
             if ((t = e.match(D))) {
-                for (var o = t.slice(1, 4), u = 0; u < 3; u++) o[u] = U(2.55 * o[u]);
+                for (var o = t.slice(1, 4), u = 0; u < 3; u++) o[u] = I(2.55 * o[u]);
                 return ((o[3] = 1), o);
             }
             if ((t = e.match(z))) {
-                for (var l = t.slice(1, 5), c = 0; c < 3; c++) l[c] = U(2.55 * l[c]);
+                for (var l = t.slice(1, 5), c = 0; c < 3; c++) l[c] = I(2.55 * l[c]);
                 return ((l[3] = +l[3]), l);
             }
             if ((t = e.match(N))) {
@@ -243,7 +244,7 @@ e.exports = (function () {
                 return ((p[3] = +t[4]), p);
             }
         };
-    I.test = function (e) {
+    U.test = function (e) {
         return j.test(e) || M.test(e) || D.test(e) || z.test(e) || N.test(e) || L.test(e);
     };
     var F = u.type,
@@ -266,12 +267,12 @@ e.exports = (function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             return new (Function.prototype.bind.apply(d, [null].concat(e, ["css"])))();
         }),
-        (s.format.css = I),
+        (s.format.css = U),
         s.autodetect.push({
             p: 5,
             test: function (e) {
                 for (var t = [], n = arguments.length - 1; n-- > 0;) t[n] = arguments[n + 1];
-                if (!t.length && "string" === F(e) && I.test(e)) return "css";
+                if (!t.length && "string" === F(e) && U.test(e)) return "css";
             },
         }));
     var $ = u.unpack;
@@ -595,7 +596,7 @@ e.exports = (function () {
         eL = function (e) {
             return e > eM ? ez(e, 1 / 3) : e / ej + eC;
         },
-        eU = function () {
+        eI = function () {
             for (var e, t, n, r = [], i = arguments.length; i--;) r[i] = arguments[i];
             var a = eD(r, "rgb"),
                 o =
@@ -613,7 +614,7 @@ e.exports = (function () {
                 c = 116 * s - 16;
             return [c < 0 ? 0 : c, 500 * (u - s), 200 * (s - l)];
         },
-        eI = u.unpack,
+        eU = u.unpack,
         eF = Math.pow,
         eY = function (e) {
             return 255 * (e <= 0.00304 ? 12.92 * e : 1.055 * eF(e, 1 / 2.4) - 0.055);
@@ -623,7 +624,7 @@ e.exports = (function () {
         },
         eZ = function () {
             for (var e, t, n, r, i = [], a = arguments.length; a--;) i[a] = arguments[a];
-            var o = (i = eI(i, "lab"))[0],
+            var o = (i = eU(i, "lab"))[0],
                 u = i[1],
                 s = i[2];
             return (
@@ -643,7 +644,7 @@ e.exports = (function () {
         eW = u.unpack,
         eB = u.type;
     ((d.prototype.lab = function () {
-        return eU(this._rgb);
+        return eI(this._rgb);
     }),
         (h.lab = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
@@ -698,7 +699,7 @@ e.exports = (function () {
         e7 = function () {
             for (var e = [], t = arguments.length; t--;) e[t] = arguments[t];
             var n = eQ(e, "rgb"),
-                r = eU(n[0], n[1], n[2]);
+                r = eI(n[0], n[1], n[2]);
             return eK(r[0], r[1], r[2]);
         };
     ((d.prototype.lch = function () {
@@ -1165,16 +1166,16 @@ e.exports = (function () {
             return (e /= 255) <= 0.03928 ? e / 12.92 : tD((e + 0.055) / 1.055, 2.4);
         },
         tL = {},
-        tU = u.type,
-        tI = function (e, t, n) {
+        tI = u.type,
+        tU = function (e, t, n) {
             void 0 === n && (n = 0.5);
             for (var r = [], i = arguments.length - 3; i-- > 0;) r[i] = arguments[i + 3];
             var a = r[0] || "lrgb";
             if ((tL[a] || r.length || (a = Object.keys(tL)[0]), !tL[a]))
                 throw Error("interpolation mode " + a + " is not defined");
             return (
-                "object" !== tU(e) && (e = new d(e)),
-                "object" !== tU(t) && (t = new d(t)),
+                "object" !== tI(e) && (e = new d(e)),
+                "object" !== tI(t) && (t = new d(t)),
                 tL[a](e, t, n).alpha(e.alpha() + n * (t.alpha() - e.alpha()))
             );
         };
@@ -1182,7 +1183,7 @@ e.exports = (function () {
         function (e, t) {
             void 0 === t && (t = 0.5);
             for (var n = [], r = arguments.length - 2; r-- > 0;) n[r] = arguments[r + 2];
-            return tI.apply(void 0, [this, e, t].concat(n));
+            return tU.apply(void 0, [this, e, t].concat(n));
         }),
         (d.prototype.premultiply = function (e) {
             void 0 === e && (e = !1);
@@ -1789,14 +1790,14 @@ e.exports = (function () {
                         ((k = R), ++w > 200 && (_ = !1));
                     }
                     for (var N = {}, L = 0; L < n; L++) N[L] = [];
-                    for (var U = 0; U < v; U++) N[(y = g[U])].push(o[U]);
-                    for (var I = [], F = 0; F < n; F++) (I.push(N[F][0]), I.push(N[F][N[F].length - 1]));
-                    ((I = I.sort(function (e, t) {
+                    for (var I = 0; I < v; I++) N[(y = g[I])].push(o[I]);
+                    for (var U = [], F = 0; F < n; F++) (U.push(N[F][0]), U.push(N[F][N[F].length - 1]));
+                    ((U = U.sort(function (e, t) {
                         return e - t;
                     })),
-                        u.push(I[0]));
-                    for (var Y = 1; Y < I.length; Y += 2) {
-                        var $ = I[Y];
+                        u.push(U[0]));
+                    for (var Y = 1; Y < U.length; Y += 2) {
+                        var $ = U[Y];
                         isNaN($) || -1 !== u.indexOf($) || u.push($);
                     }
                 }
@@ -2312,7 +2313,7 @@ e.exports = (function () {
                 u
             );
         }),
-        (h.mix = h.interpolate = tI),
+        (h.mix = h.interpolate = tU),
         (h.random = function () {
             for (var e = "#", t = 0; t < 6; t++) e += "0123456789abcdef".charAt(nr(16 * ni()));
             return new d(e, "hex");

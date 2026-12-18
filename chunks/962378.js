@@ -1,4 +1,4 @@
-n.d(t, { u: () => c });
+n.d(t, { u: () => u });
 var i = n(477900),
     r = n(582128),
     a = n(116711),
@@ -10,8 +10,8 @@ function o(e) {
             cancelText: n,
             checkboxProps: o,
             onConfirm: d,
-            onCancel: c,
-            onCloseCallback: u,
+            onCancel: u,
+            onCloseCallback: c,
             variant: _ = "critical",
             children: E,
             ...f
@@ -20,9 +20,9 @@ function o(e) {
         h = A.CANCEL,
         I = A.INLINE_NOTICE_GENERIC_ERROR,
         [p, m] = r.useState(!1),
-        g = r.useRef(u);
+        g = r.useRef(c);
     (r.useLayoutEffect(() => {
-        g.current = u;
+        g.current = c;
     }),
         r.useLayoutEffect(
             () => () => {
@@ -40,7 +40,7 @@ function o(e) {
                 text: n ?? h,
                 variant: "secondary",
                 onClick: () => {
-                    (c?.(), f.onClose());
+                    (u?.(), f.onClose());
                 },
             },
             {
@@ -68,7 +68,7 @@ function o(e) {
     });
 }
 var d = n(588454);
-function c(e) {
+function u(e) {
     let { trackingProps: t, ...n } = e;
     return (0, i.jsxs)(i.Fragment, { children: [(0, i.jsx)(d.A, { trackingProps: t }), (0, i.jsx)(o, { ...n })] });
 }

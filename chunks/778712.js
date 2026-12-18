@@ -22,8 +22,8 @@ var i,
         i),
     o = (((r = {}).SPEAKING = "speaking"), (r.PLAYING_SOUNDBOARD = "soundboard"), r),
     d = (((a = {}).BLACK = "black"), (a.WHITE = "white"), a),
-    c = (((s = {})[(s.HIGH = 0.7)] = "HIGH"), (s[(s.LOW = 0.45)] = "LOW"), s);
-let u = Object.freeze({
+    u = (((s = {})[(s.HIGH = 0.7)] = "HIGH"), (s[(s.LOW = 0.45)] = "LOW"), s);
+let c = Object.freeze({
     SIZE_16: Object.freeze({ size: 16, status: 6, stroke: 2, offset: 0 }),
     SIZE_20: Object.freeze({ size: 20, status: 6, stroke: 2, offset: 0 }),
     SIZE_24: Object.freeze({ size: 24, status: 8, stroke: 3, offset: 0 }),
@@ -42,7 +42,7 @@ let u = Object.freeze({
     DEPRECATED_SIZE_100: Object.freeze({ size: 100, status: 0, stroke: 0, offset: 0 }),
 });
 function _(e) {
-    return u[e];
+    return c[e];
 }
 n.d(
     t,
@@ -52,13 +52,13 @@ n.d(
             return "number" != typeof e ? _(e).size : e;
         },
         F_: d,
-        Iq: c,
+        Iq: u,
         Kj: _,
         T2: o,
         _3: l,
         n$: function (e, t) {
             return t ? "soundboard" : e ? "speaking" : null;
         },
-        vC: u,
+        vC: c,
     },
 );

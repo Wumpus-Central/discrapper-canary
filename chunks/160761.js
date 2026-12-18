@@ -6,8 +6,8 @@ var i = n(582128),
     o = n(967198),
     d = n(129230);
 n(460288);
-var c = n(898660),
-    u = n(199773),
+var u = n(898660),
+    c = n(199773),
     _ = n(825272),
     E = n(771781),
     f = n(543862),
@@ -45,18 +45,18 @@ function T(e, t, n) {
             }),
         ),
         C = (0, r.bG)([l.A], () => l.A.hasLoaded(p.oD.PRELOADED_USER_SETTINGS)),
-        O = T.find((e) => (!g(e) || N.includes(e.content)) && (0, c.z)(e, S, C)) ?? null,
+        O = T.find((e) => (!g(e) || N.includes(e.content)) && (0, u.z)(e, S, C)) ?? null,
         { version: R, snowflakeId: y } = null != O ? (0, _.JK)(O) : m,
         L = T.some((e) => !(0, _.vv)(e)),
         b = (0, r.bG)([o.A], () => (L ? o.A.getGuildId() : null)),
         D = null != O && (0, _.vv)(O) ? O.scope.guildId : b,
         v = O?.content ?? null,
         P = (function (e, t, n, o) {
-            let { version: c, snowflakeId: _, deduplicateImpressions: A } = o,
+            let { version: u, snowflakeId: _, deduplicateImpressions: A } = o,
                 h = (0, E.Ay)((t) => null != e && t.currentlyShown.has(e)),
                 [m, g] = (0, s.eK)(),
                 T = null != e && (0, f.NZ)(e, m, g),
-                S = (0, r.bG)([u.A], () => null != e && u.A.hasUserHitDCCap(e, t)),
+                S = (0, r.bG)([c.A], () => null != e && c.A.hasUserHitDCCap(e, t)),
                 N = i.useRef(t);
             return (
                 (N.current = t),
@@ -69,7 +69,7 @@ function T(e, t, n) {
                                 d.default.track(I.HAw.DISMISSIBLE_CONTENT_SHOWN_BEFORE_CONNECTION_OPEN, {
                                     content_type: a.M[e],
                                     group_name: n ?? null,
-                                    latest_version: c ?? null,
+                                    latest_version: u ?? null,
                                     guild_id: t ?? null,
                                     snowflake_id: _ ?? null,
                                 })),
@@ -78,7 +78,7 @@ function T(e, t, n) {
                                 {
                                     groupName: n,
                                     guildId: N.current,
-                                    version: c,
+                                    version: u,
                                     snowflakeId: _,
                                     deduplicateImpressions: A,
                                 },
@@ -87,12 +87,12 @@ function T(e, t, n) {
                             ),
                             () => {
                                 if (null == e) return;
-                                let t = !u.A.hasUserHitDCCap();
+                                let t = !c.A.hasUserHitDCCap();
                                 (0, E.pd)({ content: e, groupName: n }, t);
                             }
                         );
                     }
-                }, [e, n, S, T, c, _, A]),
+                }, [e, n, S, T, u, _, A]),
                 h && null != e ? e : null
             );
         })(v, D, t, { version: R, snowflakeId: y, deduplicateImpressions: n }),

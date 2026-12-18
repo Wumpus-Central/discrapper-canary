@@ -6,9 +6,9 @@ var i = n(582128),
     l = n(616356),
     o = n(46653),
     d = n(486350),
-    c = n(208284),
-    u = n(435558),
-    _ = n.n(u),
+    u = n(208284),
+    c = n(435558),
+    _ = n.n(c),
     E = n(734057),
     f = n(696451),
     A = n(317525),
@@ -18,7 +18,7 @@ var i = n(582128),
     m = n(25528);
 function g(e, t) {
     var n;
-    let { enabled: u } = c.A.useConfig({ guildId: t?.guild_id ?? "", location: "useRequestToStreamData" }),
+    let { enabled: c } = u.A.useConfig({ guildId: t?.guild_id ?? "", location: "useRequestToStreamData" }),
         g = (0, r.bG)([o.default], () => o.default.getId()),
         T = (0, m.Ay)(e, t?.guild_id)[0],
         S = (0, r.bG)([l.A], () => null != l.A.getStreamForUser(e, t?.getGuildId())),
@@ -51,6 +51,6 @@ function g(e, t) {
             },
             [t, T, e],
         ),
-        R = g !== e && (null != T || u) && (null != N || u) && C && !S;
+        R = g !== e && (null != T || c) && (null != N || c) && C && !S;
     return i.useMemo(() => (R ? { playingApplication: N, handleRequestToStream: O } : null), [R, N, O]);
 }

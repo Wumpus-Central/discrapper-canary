@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(920268),
     d = n(317525),
-    c = n(71393),
-    u = n(998218),
+    u = n(71393),
+    c = n(998218),
     _ = n(783419),
     E = n(652215),
     f = n(146587),
@@ -232,12 +232,12 @@ n.d(
         },
         _g: function (e) {
             let { guildMember: t, guild: n, sortedGuildRoles: i, channel: r, onlyChannelConnectionRoles: a = !1 } = e;
-            if (null == t || (null == n && null != r && (n = c.A.getGuild(r.getGuildId())), null == n)) return null;
+            if (null == t || (null == n && null != r && (n = u.A.getGuild(r.getGuildId())), null == n)) return null;
             let { id: s } = n;
             null == i && (i = d.A.getSortedRoles(s));
-            let u = i.filter((e) => null === e.tags.guild_connections && t.roles.includes(e.id)),
-                _ = l().intersection(u, (0, o.A)(r));
-            return _.length > 0 ? (_[0] ?? null) : a ? null : (u[0] ?? null);
+            let c = i.filter((e) => null === e.tags.guild_connections && t.roles.includes(e.id)),
+                _ = l().intersection(c, (0, o.A)(r));
+            return _.length > 0 ? (_[0] ?? null) : a ? null : (c[0] ?? null);
         },
         iC: [
             "426537812993638400",
@@ -249,7 +249,7 @@ n.d(
         ],
         jO: A,
         vA: function (e) {
-            let { searchParams: t } = u.A.toURLSafe(e) ?? { searchParams: new URLSearchParams() },
+            let { searchParams: t } = c.A.toURLSafe(e) ?? { searchParams: new URLSearchParams() },
                 { code: n, state: i, error: r, error_description: s } = Object.fromEntries(t);
             return (
                 a()(!Array.isArray(n), "Received multiple query param values for code"),

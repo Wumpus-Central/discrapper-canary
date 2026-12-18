@@ -47,10 +47,10 @@ n.d(
                                       return i;
                                   })(o)
                                 : 1,
-                        c =
+                        u =
                             ((s = Math.max(Math.min(i(Math.abs((a = e / d))) - 1, 0), -15)),
                             (Math.floor(a * (l = 10 ** -s)) / l) * d);
-                    return n.format(Number.isFinite(c) ? c : e);
+                    return n.format(Number.isFinite(u) ? u : e);
                 },
             };
         },

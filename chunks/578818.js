@@ -7,23 +7,23 @@ var r = n(192308),
     l = n(734057),
     o = n(309010),
     d = n(287809),
-    c = n(716371),
-    u = n(652215);
+    u = n(716371),
+    c = n(652215);
 let _ = !1;
 function E(e) {
     if (__OVERLAY__) return;
     let t = d.default.getCurrentUser();
     if (null == t) return;
     let n = o.Ay.getChannelId(),
-        i = l.A.getDMFromUserId(c.K);
+        i = l.A.getDMFromUserId(u.K);
     if (!t.hasUrgentMessages() || i === n) return f({ channelId: n });
     _ || ((_ = !0), e());
 }
 function f(e) {
     let { channelId: t } = e,
         n = d.default.getCurrentUser(),
-        i = t === l.A.getDMFromUserId(c.K);
-    null != n && n.hasUrgentMessages() && i && ((_ = !1), a.lA(u.nhx.HAS_UNREAD_URGENT_MESSAGES, !1));
+        i = t === l.A.getDMFromUserId(u.K);
+    null != n && n.hasUrgentMessages() && i && ((_ = !1), a.lA(c.nhx.HAS_UNREAD_URGENT_MESSAGES, !1));
 }
 class A extends s.A {
     handleShowUrgentMessageAlert;
@@ -42,6 +42,6 @@ let h = new A(() =>
             let { default: e } = await Promise.all([n.e(689913), n.e(758114)]).then(n.bind(n, 752313));
             return (t) => (0, i.jsx)(e, { ...t });
         },
-        { modalKey: c.r, onCloseRequest: u.FXj },
+        { modalKey: u.r, onCloseRequest: c.FXj },
     ),
 );

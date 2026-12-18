@@ -14,13 +14,13 @@ var o =
         (i.VOICE_AUTO_OPEN = "Voice Auto Open"),
         i),
     d = (((r = {}).LATEST_ACTIVITY = "Last Message"), (r.CREATION_DATE = "Creation"), r);
-let c = new Set([a.t02.TOO_MANY_ATTACHMENTS, a.t02.EXPLICIT_CONTENT, a.t02.ENTITY_TOO_LARGE, a.t02.EXPLICIT_CONTENT]),
-    u = new Set([a.t02.AUTOMOD_MESSAGE_BLOCKED, a.t02.AUTOMOD_TITLE_BLOCKED]);
+let u = new Set([a.t02.TOO_MANY_ATTACHMENTS, a.t02.EXPLICIT_CONTENT, a.t02.ENTITY_TOO_LARGE, a.t02.EXPLICIT_CONTENT]),
+    c = new Set([a.t02.AUTOMOD_MESSAGE_BLOCKED, a.t02.AUTOMOD_TITLE_BLOCKED]);
 n.d(
     t,
     {},
     {
-        $j: u,
+        $j: c,
         CP: l,
         EU: function () {
             return [
@@ -29,7 +29,7 @@ n.d(
                 { setting: l.NO_MESSAGES, label: s.intl.string(s.t.CtVGyQ) },
             ];
         },
-        F4: c,
+        F4: u,
         H9: o,
         az: d,
     },

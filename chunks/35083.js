@@ -6,8 +6,8 @@ var i = n(92077),
     l = n.n(s),
     o = n(855986),
     d = n(935462),
-    c = n(939249),
-    u = n(43990),
+    u = n(939249),
+    c = n(43990),
     _ = n(534514),
     E = n(192308),
     f = n(54827),
@@ -42,7 +42,7 @@ class C extends a.PureComponent {
         e.type === g.VX0.CONFLICT && this.handlePlay(!0, e.next.hash);
     };
     renderConflictButton(e, t, n, i) {
-        return (0, r.jsx)(c.D, {
+        return (0, r.jsx)(u.D, {
             className: S.fe,
             onClick: i,
             "aria-label": e,
@@ -82,7 +82,7 @@ class C extends a.PureComponent {
                     children: (0, r.jsxs)(I.A, {
                         justify: I.A.Justify.BETWEEN,
                         children: [
-                            (0, r.jsx)(u.$, {
+                            (0, r.jsx)(c.$, {
                                 variant: "secondary",
                                 text: T.intl.string(T.t["ETE/oC"]),
                                 onClick: this.onClose,
@@ -94,13 +94,13 @@ class C extends a.PureComponent {
                                     (0, r.jsx)("div", {
                                         "data-button-hoisted-classname-wrapper": !0,
                                         className: S.ft,
-                                        children: (0, r.jsx)(u.$, {
+                                        children: (0, r.jsx)(c.$, {
                                             variant: "secondary",
                                             text: T.intl.string(T.t["5911Lb"]),
                                             onClick: () => this.handlePlay(),
                                         }),
                                     }),
-                                    (0, r.jsx)(u.$, {
+                                    (0, r.jsx)(c.$, {
                                         variant: "primary",
                                         text: T.intl.string(T.t["359Pbd"]),
                                         onClick: () => this.handlePlay(!1),

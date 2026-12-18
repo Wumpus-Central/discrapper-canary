@@ -1,12 +1,12 @@
-var n = r(36986),
-    a = r(204512);
-let s = { agent: n.S, launch: a.s };
-r.d(
+var r = n(36986),
+    s = n(204512);
+let a = { agent: r.S, launch: s.s };
+n.d(
     t,
     {},
     {
         p: function (e) {
-            return s[e.category_set];
+            return a[e.category_set];
         },
     },
 );

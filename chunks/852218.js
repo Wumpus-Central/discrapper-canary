@@ -14,15 +14,15 @@ var i,
 let l = "steelseries",
     o = "logitech",
     d = "youtube",
-    c = "call_of_duty",
-    u = "voicemod",
-    _ = new Set([o, d, "best_buy", c]),
-    E = [o, l, u];
+    u = "call_of_duty",
+    c = "voicemod",
+    _ = new Set([o, d, "best_buy", u]),
+    E = [o, l, c];
 n.d(
     t,
     {},
     {
-        Bt: c,
+        Bt: u,
         CD: {
             steelseries: { id: "steelseries", label: "SteelSeries" },
             logitech: { id: "logitech", label: "Logitech" },
@@ -35,6 +35,6 @@ n.d(
         mY: E,
         pt: s,
         qn: a,
-        uV: u,
+        uV: c,
     },
 );

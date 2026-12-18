@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(597798),
     d = n(183636),
-    c = n(626584),
-    u = n(652896),
+    u = n(626584),
+    c = n(652896),
     _ = n(771011),
     E = n(308877),
     f = n(617617),
@@ -75,7 +75,7 @@ var w = n(665260),
     V = n(652215),
     H = n(55010),
     j = n(469177);
-let W = new c.A("ConnectionStore"),
+let W = new u.A("ConnectionStore"),
     Y = new v.A(),
     K = new (class extends U {
         socket;
@@ -136,7 +136,7 @@ let W = new c.A("ConnectionStore"),
                     V.Ajs.PASS_THE_CONTROLLER_HOST,
                     null != t &&
                         _.A.isSelfPassingController(
-                            (0, u._z)({
+                            (0, c._z)({
                                 streamType: null != e ? H.U4.GUILD : H.U4.CALL,
                                 guildId: e,
                                 channelId: t,
@@ -282,7 +282,7 @@ var ee = n(821956),
     el = n(505527),
     eo = n(894139),
     ed = n(761821);
-function ec(e) {
+function eu(e) {
     return (0, ed.ii)(eo.ej, e);
 }
 ((0, n(945810).mj)({
@@ -293,7 +293,7 @@ function ec(e) {
 }),
     n(499724),
     n(405018));
-var eu = n(159993),
+var ec = n(159993),
     e_ = n(756377),
     eE = n(736130),
     ef = n(935564),
@@ -471,7 +471,7 @@ function eF(e) {
     return t;
 }
 var eB = n(877166);
-let eV = new c.A("ConnectionStore");
+let eV = new u.A("ConnectionStore");
 function eH(e) {
     return e.map((e) => {
         let t = e.timestamps?.end,
@@ -566,8 +566,8 @@ function eJ(e, t, n) {
             avatar_decoration_data: l,
             flags: o,
             premium_since: d,
-            pending: c,
-            joined_at: u,
+            pending: u,
+            joined_at: c,
             communication_disabled_until: _,
             unusual_dm_activity_until: E,
             collectibles: f,
@@ -584,8 +584,8 @@ function eJ(e, t, n) {
         r().isEqual(I.roles, i) &&
         (0, ee.kn)(I.avatarDecoration ?? null, l ?? null) &&
         I.premiumSince === d &&
-        I.isPending === c &&
-        I.joinedAt === u &&
+        I.isPending === u &&
+        I.joinedAt === c &&
         I.communicationDisabledUntil === _ &&
         I.flags === o &&
         (I.unusualDMActivityUntil ?? null) === (E ?? null) &&
@@ -601,8 +601,8 @@ function eJ(e, t, n) {
             avatar: s,
             avatarDecoration: l,
             premiumSince: d,
-            isPending: c,
-            joinedAt: u,
+            isPending: u,
+            joinedAt: c,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
             flags: o,
@@ -639,7 +639,7 @@ function e2(e, t) {
     let n = (function (e, t) {
         let n = [],
             i = [];
-        for (let t of e) (0, eu.Q)(t.content_classification) ? i.push(t) : n.push(t);
+        for (let t of e) (0, ec.Q)(t.content_classification) ? i.push(t) : n.push(t);
         return 0 === i.length
             ? { activities: e, hiddenActivities: t }
             : { activities: n, hiddenActivities: [...t, ...i] };
@@ -813,9 +813,9 @@ function e3(e) {
                                               l?.map((e, t) =>
                                                   !0 === e.unavailable ? e : ((e.members = eG(eU, s?.[t])), ex(e)),
                                               ) ?? [],
-                                          c = ew(t, l, (e) => ex(e));
+                                          u = ew(t, l, (e) => ex(e));
                                       return (
-                                          null != c && d.push(c),
+                                          null != u && d.push(u),
                                           { ...o, users: i, presences: [], guilds: d, private_channels: a ?? [] }
                                       );
                                   })(e, Y.identifyStartTime, n),
@@ -826,10 +826,10 @@ function e3(e) {
                               l = e.guilds.filter((e) => !0 !== e.unavailable),
                               o = e.guilds.filter((e) => !0 === e.geo_restricted),
                               d = null == e.user_settings_proto ? void 0 : (0, ed.Gd)(e.user_settings_proto),
-                              c =
+                              u =
                                   e.notification_settings?.declarative_settings_proto == null
                                       ? void 0
-                                      : ec(e.notification_settings.declarative_settings_proto);
+                                      : eu(e.notification_settings.declarative_settings_proto);
                           (ef.A.dispatchReady.measure(() => {
                               eQ({
                                   type: "CONNECTION_OPEN",
@@ -864,7 +864,7 @@ function e3(e) {
                                   auth: e.auth,
                                   notificationSettings: {
                                       flags: e.notification_settings.flags,
-                                      declarativeSettings: c,
+                                      declarativeSettings: u,
                                   },
                                   geoRestrictedGuilds: o,
                                   explicitContentScanVersion: e.explicit_content_scan_version,
@@ -1987,7 +1987,7 @@ function e3(e) {
         eQ({ type: "AUTHENTICATOR_DELETE", credential: e });
     }),
     ez(["NOTIFICATION_SETTINGS_UPDATE"], (e) => {
-        let t = e?.declarative_settings_proto == null ? void 0 : ec(e.declarative_settings_proto);
+        let t = e?.declarative_settings_proto == null ? void 0 : eu(e.declarative_settings_proto);
         eQ({ type: "NOTIFICATION_SETTINGS_UPDATE", settings: { flags: e.flags, declarativeSettings: t } });
     }),
     ez(["CONVERSATION_SUMMARY_UPDATE"], (e) => {
@@ -2079,11 +2079,11 @@ function e3(e) {
     }));
 var e6 = n(355097),
     e5 = n(731854);
-let e4 = window.DiscordNative;
+let e8 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return e$[e];
 };
-let e8 = new c.A("ConnectionStore"),
+let e4 = new u.A("ConnectionStore"),
     e7 = 0,
     e9 = null,
     te = !0,
@@ -2127,17 +2127,17 @@ class tl extends a.Ay.Store {
 let to = new tl(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e8.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e8.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e4.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e4.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e8.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e4.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e8.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e4.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2165,7 +2165,7 @@ let to = new tl(l.h, {
                         window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e4?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                        (await e8?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
                         te) ||
                         0)
@@ -2183,7 +2183,7 @@ let to = new tl(l.h, {
         tn = null;
     },
     CONNECTION_CLOSED: function () {
-        (e8.verbose("connection closed dispatched"), (e7 = Date.now()));
+        (e4.verbose("connection closed dispatched"), (e7 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e5.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && ti(), e.state !== V.S7L.DISCONNECTED))
@@ -2206,7 +2206,7 @@ let to = new tl(l.h, {
             if (h.default.getId() !== t.userId) return e;
             if (t.sessionId === e9) {
                 if (null != tn)
-                    return (e8.verbose("Ignoring voice state for own session due to VSU lock on channel:", tn), e);
+                    return (e4.verbose("Ignoring voice state for own session due to VSU lock on channel:", tn), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;
@@ -2301,7 +2301,7 @@ let to = new tl(l.h, {
             if (n);
             else {
                 let e;
-                ((e = C.A.getAllActiveStreamKeys().find((e) => (0, u.Iy)(e).ownerId === h.default.getId())),
+                ((e = C.A.getAllActiveStreamKeys().find((e) => (0, c.Iy)(e).ownerId === h.default.getId())),
                     C.A.getAllActiveStreamKeys()
                         .filter((t) => t !== e)
                         .forEach((e) => ts(e)));

@@ -25,7 +25,7 @@ function d(e, t) {
     let n = s.get(e);
     return null != n ? t(n) : null;
 }
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "GlobalDiscoveryServersSearchCountStore";
     getIsInitialFetchComplete(e) {
         return d(e, (e) => e.isInitialFetchComplete);
@@ -37,7 +37,7 @@ class c extends i.Ay.Store {
         return d(e, (e) => e.counts);
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     CONNECTION_OPEN: function () {
         s.clear();
     },
@@ -61,4 +61,4 @@ let u = new c(r.h, {
         });
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

@@ -1,42 +1,42 @@
-var n = r(659813),
-    a = r(667931);
-function s(e, t) {
-    let r = (0, a.W7)(e, t.sharedTime),
-        n = new Map();
-    for (let s of e.spans) {
-        let { service: e } = (0, a.N5)(s),
-            l = t.categorize(s, e),
-            u = r.get(s.id) ?? 0;
-        n.set(l, (n.get(l) ?? 0) + u);
+var r = n(659813),
+    s = n(667931);
+function a(e, t) {
+    let n = (0, s.W7)(e, t.sharedTime),
+        r = new Map();
+    for (let a of e.spans) {
+        let { service: e } = (0, s.N5)(a),
+            l = t.categorize(a, e),
+            i = n.get(a.id) ?? 0;
+        r.set(l, (r.get(l) ?? 0) + i);
     }
     return t.categories.map((e) => {
         let { id: t } = e;
-        return { category: t, ms: n.get(t) ?? 0 };
+        return { category: t, ms: r.get(t) ?? 0 };
     });
 }
 function l(e) {
     return e.reduce((e, t) => e + t.ms, 0);
 }
-r.d(
+n.d(
     t,
     {},
     {
         J: function (e, t) {
-            let r = t.map((t) => s(t, e)),
-                n = e.categories.map((e, t) => {
-                    let { id: n } = e;
-                    return { category: n, ms: r.reduce((e, r) => e + r[t].ms, 0) };
+            let n = t.map((t) => a(t, e)),
+                r = e.categories.map((e, t) => {
+                    let { id: r } = e;
+                    return { category: r, ms: n.reduce((e, n) => e + n[t].ms, 0) };
                 }),
-                a = r.reduce((e, t) => e + l(t), 0),
-                u = null;
-            return (null != e.summary && (u = e.summary(t)), { categorySet: e, categories: n, busyMs: a, summary: u });
+                s = n.reduce((e, t) => e + l(t), 0),
+                i = null;
+            return (null != e.summary && (i = e.summary(t)), { categorySet: e, categories: r, busyMs: s, summary: i });
         },
         k: function (e) {
-            let t = (0, n.p)(e),
-                r = s(e, t),
-                a = null;
+            let t = (0, r.p)(e),
+                n = a(e, t),
+                s = null;
             return (
-                null != t.summary && (a = t.summary([e])), { categorySet: t, categories: r, busyMs: l(r), summary: a }
+                null != t.summary && (s = t.summary([e])), { categorySet: t, categories: n, busyMs: l(n), summary: s }
             );
         },
     },

@@ -10,7 +10,7 @@ let s = "614380482620293151",
         [l]: "h_01KQJNEWWGZ6CB48FP9VBE2MD1",
         [s]: "h_01KZ49EKXDR078KV47FBG58PYP",
     },
-    c = new Set(["1560340689907089505", "1560711732412940429", "1560711810007699506"]);
+    u = new Set(["1560340689907089505", "1560711732412940429", "1560711810007699506"]);
 n.d(
     t,
     {},
@@ -31,6 +31,6 @@ n.d(
         e2: "Social Layer Claim Purchased Item Modal",
         nI: "Social Layer Storefront Coupon Purchase Complete Modal",
         uy: "https://docs.discord.com/partners/commerce/overview",
-        xO: c,
+        xO: u,
     },
 );

@@ -6,8 +6,8 @@ var i = n(115560),
     l = n(439372),
     o = n(77729),
     d = n(626584),
-    c = n(973522),
-    u = n(787763),
+    u = n(973522),
+    c = n(787763),
     _ = n(41984),
     E = n(861862),
     f = n(592598),
@@ -320,7 +320,7 @@ class P {
     constructor(e) {
         ((this.game = e),
             (this.screenAnalytics = new v(e)),
-            (this.overlayStatus = (0, u.hw)(e)),
+            (this.overlayStatus = (0, c.hw)(e)),
             (this.overlayMethod = this.overlayStatus?.overlayMethod ?? null),
             (this.overlayMethodStats = this.buildOverlayMethodStats(this.overlayMethod, e)),
             P.desktopMainWindowHasFocus && this.desktopFocusedTimer.start(),
@@ -368,8 +368,8 @@ class P {
     }
     static getByName(e) {
         if (null == e) return null;
-        let t = u.Ay.getRunningGames().find((t) => {
-            let n = (0, u.Zh)(t);
+        let t = c.Ay.getRunningGames().find((t) => {
+            let n = (0, c.Zh)(t);
             return n.name?.toLowerCase() === e.toLowerCase();
         })?.pid;
         return null != t ? P.gamesByPid[t] : null;
@@ -419,8 +419,8 @@ class P {
                 setting_notification_position: I.default.getNotificationPositionMode(),
                 setting_chat_notification: f.A.isNotificationDisabled(R.KS.TextChat) ? "DISABLED" : "ENABLED",
             },
-            n = (0, u.hw)(this.game),
-            i = (0, c.wH)(this.game),
+            n = (0, c.hw)(this.game),
+            i = (0, u.wH)(this.game),
             r = this.overlayMethodStats ?? this.buildOverlayMethodStats(e, this.game),
             a = null != r.any_other_method ? _.Ue[r.any_other_method] : null,
             s = null != r.current_method ? _.Ue[r.current_method] : null,

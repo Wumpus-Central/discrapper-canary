@@ -6,8 +6,8 @@ var i = n(991690),
     l = n(729937),
     o = n(181658),
     d = n(872142),
-    c = n(90804),
-    u = n(85982),
+    u = n(90804),
+    c = n(85982),
     _ = n(587895),
     E = n(378570),
     f = n(843002),
@@ -54,11 +54,11 @@ async function O(e) {
         return (r.h.dispatch({ type: "ACTIVITY_JOIN_FAILED", applicationId: D }), !1);
     }
     if (null == w && null == G && !M.has(i.U.MAIN)) {
-        if (!U) return ((0, u.A)(C.intl.string(C.t["7XR9+7"])), x());
+        if (!U) return ((0, c.A)(C.intl.string(C.t["7XR9+7"])), x());
         null == P && (w = await (0, m.A)(D));
     }
     if (null != G) {
-        if (!(await (0, c.A)({ channelId: G }))) return x();
+        if (!(await (0, u.A)({ channelId: G }))) return x();
         (0, E.iN)(G);
     }
     let k = null;
@@ -67,7 +67,7 @@ async function O(e) {
             ({ secret: k } = await a.A.getJoinSecret(n, R, D, null != L ? y : (G ?? w?.channelId ?? y), L));
         } catch (t) {
             let e = await (0, d.f)(new o.A(t), D);
-            return ((0, u.A)(e.errorCode === S.t02.UNKNOWN_SESSION ? C.intl.string(C.t["7XR9+7"]) : e.message), x());
+            return ((0, c.A)(e.errorCode === S.t02.UNKNOWN_SESSION ? C.intl.string(C.t["7XR9+7"]) : e.message), x());
         }
     let { frameId: F, launched: B } =
         null != G

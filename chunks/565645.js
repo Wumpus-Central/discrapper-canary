@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(724442),
     d = n(692051),
-    c = n(39738),
-    u = n(498924),
+    u = n(39738),
+    c = n(498924),
     _ = n(776231),
     E = n(830178),
     f = n(253932),
@@ -42,7 +42,7 @@ function T(e) {
         [P, M] = r.useState(!1),
         [U, w] = r.useState(void 0),
         G = r.useRef(void 0),
-        { triggerAnimation: x, untriggerAnimation: k } = r.useContext(u.w),
+        { triggerAnimation: x, untriggerAnimation: k } = r.useContext(c.w),
         F = f.Sf.useSetting(),
         B = g(),
         V = null == y ? F : y,
@@ -100,7 +100,7 @@ function T(e) {
         ? (0, i.jsx)("span", { ...z, ref: X, className: s()("emoji", "emoji-text"), children: D ?? d })
         : (0, i.jsxs)(i.Fragment, {
               children: [
-                  (0, i.jsx)(c.q, {
+                  (0, i.jsx)(u.q, {
                       channelId: E,
                       messageId: A,
                       emojiName: d,

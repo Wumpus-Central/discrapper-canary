@@ -1,26 +1,26 @@
-r(41797);
-var n,
-    a =
-        (((n = {}).CLIENT = "client"),
-        (n.API = "api"),
-        (n.APPLICATION_ROUTER = "application_router"),
-        (n.CONJURE_ROUTER = "conjure_router"),
-        (n.CLOUDFLARE = "cloudflare"),
-        (n.APP = "app"),
-        (n.NETWORK = "network"),
-        (n.BROWSER_CACHE = "browser_cache"),
-        (n.CONJURE_MARK = "conjure_mark"),
-        (n.UNATTRIBUTED = "unattributed"),
-        n);
-let s = new Map([
+n(41797);
+var r,
+    s =
+        (((r = {}).CLIENT = "client"),
+        (r.API = "api"),
+        (r.APPLICATION_ROUTER = "application_router"),
+        (r.CONJURE_ROUTER = "conjure_router"),
+        (r.CLOUDFLARE = "cloudflare"),
+        (r.APP = "app"),
+        (r.NETWORK = "network"),
+        (r.BROWSER_CACHE = "browser_cache"),
+        (r.CONJURE_MARK = "conjure_mark"),
+        (r.UNATTRIBUTED = "unattributed"),
+        r);
+let a = new Map([
     ["network", 1],
     ["app", 2],
 ]);
-r.d(
+n.d(
     t,
     {},
     {
-        C: a,
+        C: s,
         s: {
             categories: [
                 { id: "client", label: "Discord client" },
@@ -36,7 +36,7 @@ r.d(
             ],
             colorSlots: [0, 7, 2, 4, 5, 1, 6, 3, 8, 9],
             categorize: (e) => e.category ?? "unattributed",
-            sharedTime: { within: (e) => "request.wait" === e.name, rank: (e) => s.get(e.category) ?? 0 },
+            sharedTime: { within: (e) => "request.wait" === e.name, rank: (e) => a.get(e.category) ?? 0 },
             summary: null,
         },
     },

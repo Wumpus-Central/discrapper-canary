@@ -5,10 +5,10 @@ var i = n(478437),
     l = n(927813);
 let o = new Set(),
     d = {};
-function c(e) {
+function u(e) {
     return new Date(e * l.A.Millis.SECOND).getTime();
 }
-function u() {
+function c() {
     o.clear();
 }
 function _(e) {
@@ -29,15 +29,15 @@ class E extends r.Ay.Store {
 let f = new E(a.h, {
     GUILD_CREATE: _,
     GUILD_DELETE: _,
-    CONNECTION_RESUMED: u,
-    CONNECTION_OPEN: u,
+    CONNECTION_RESUMED: c,
+    CONNECTION_OPEN: c,
     VOICE_CHANNEL_START_TIME_UPDATE: function (e) {
         let { guildId: t, id: n, voiceStartTime: i } = e;
-        (null == d[t] && (d[t] = {}), (d[t][n] = null != i ? c(i) : void 0));
+        (null == d[t] && (d[t] = {}), (d[t][n] = null != i ? u(i) : void 0));
     },
     CHANNEL_INFO: function (e) {
         let { guildId: t, channels: n } = e;
-        for (let { id: e, voiceStartTime: i } of ((d[t] = {}), n)) d[t][e] = null != i ? c(i) : void 0;
+        for (let { id: e, voiceStartTime: i } of ((d[t] = {}), n)) d[t][e] = null != i ? u(i) : void 0;
     },
     FETCH_CHANNEL_INFO: function (e) {
         let { guildId: t } = e;

@@ -6,8 +6,8 @@ var r = n(435558),
     l = n(73153),
     o = n(451988),
     d = n(648787),
-    c = n(36124),
-    u = n(626584),
+    u = n(36124),
+    c = n(626584),
     _ = n(927813),
     E = n(661191);
 let f = +_.A.Millis.MINUTE;
@@ -50,7 +50,7 @@ class A {
     checkForLeaks(e, t) {
         let n = (this._subscriptions[e]?.[t] ?? 0) - (this._unsubscriptions[e]?.[t] ?? 0);
         n > 5 &&
-            new u.A("GuildMemberSubscriptions").warn(
+            new c.A("GuildMemberSubscriptions").warn(
                 `GuildMemberSubscriptions.subscribe(...): Potential reference leak! (${n} subscriptions)`,
             );
     }
@@ -128,7 +128,7 @@ var O = n(799704),
     M = n(967198);
 let U = new (class {
     _members = new A((e, t) => this._enqueue(e, { members: t }));
-    _channels = new c.A((e, t) => this._enqueue(e, { channels: t }));
+    _channels = new u.A((e, t) => this._enqueue(e, { channels: t }));
     _threadMemberLists = new p((e, t) => this._enqueue(e, { thread_member_lists: t }));
     _typing = new Set();
     _threads = new Set();
@@ -254,7 +254,7 @@ function G(e, t) {
 function x(e, t) {
     for (let t of w(e)) U.subscribeToGuild(t);
     let n = (0, d.s8)(e) && null != t ? (R.A.getChannel(t)?.getGuildId() ?? e) : e;
-    return (U.subscribeToGuild(n), null != t && O.Ay.getSection(t) === m.YvQ.MEMBERS && k(e, t, c.L, !0));
+    return (U.subscribeToGuild(n), null != t && O.Ay.getSection(t) === m.YvQ.MEMBERS && k(e, t, u.L, !0));
 }
 function k(e, t, n) {
     let i = arguments.length > 3 && void 0 !== arguments[3] && arguments[3];

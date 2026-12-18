@@ -5,8 +5,8 @@ var i = n(439372),
     l = n(777334),
     o = n(41984),
     d = n(392164);
-let c = new a.A("OverlayContentProtectionManagerV3");
-class u extends i.A {
+let u = new a.A("OverlayContentProtectionManagerV3");
+class c extends i.A {
     shouldEnable = !1;
     enabled = !1;
     setContentProtection = (e) => {
@@ -24,7 +24,7 @@ class u extends i.A {
             if (this.enabled === this.shouldEnable) return;
             (r.A?.window.setWindowContentProtection?.(d.f, this.shouldEnable), (this.enabled = this.shouldEnable));
         } catch (e) {
-            (c.error("Error setting content protection:", e), (0, l.pj)(e, o.Ue.OutOfProcess));
+            (u.error("Error setting content protection:", e), (0, l.pj)(e, o.Ue.OutOfProcess));
         }
     };
     actions = {
@@ -38,5 +38,5 @@ class u extends i.A {
         },
     };
 }
-let _ = new u();
+let _ = new c();
 n.d(t, {}, { A: _ });

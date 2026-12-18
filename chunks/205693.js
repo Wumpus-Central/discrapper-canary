@@ -5,12 +5,12 @@ var i,
     l = n(651139),
     o = n(731854),
     d = (((i = {}).INPUT_DEVICE = "input_device"), (i.STREAM = "stream"), i),
-    c =
+    u =
         (((r = {}).NONE = ""),
         (r.BACKGROUND_BLUR = "background_blur"),
         (r.BACKGROUND_REPLACEMENT = "background_replacement"),
         r),
-    u =
+    c =
         (((a = {}).CAMERA_BACKGROUND_PREVIEW = "cameraBackgroundPreview"),
         (a.CAMERA_BACKGROUND_LIVE = "cameraBackgroundLive"),
         a);
@@ -30,11 +30,11 @@ n.d(
     { bg: () => l.b, x: () => o.x, yq: () => s.y },
     {
         Qo: d,
-        Tr: u,
+        Tr: c,
         WI: function () {
             return [o.Ku.NATIVE, o.Ku.WEBRTC].find((e) => _(e).supported()) ?? o.Ku.DUMMY;
         },
-        gO: c,
+        gO: u,
         hB: function (e) {
             return new (_(e))();
         },

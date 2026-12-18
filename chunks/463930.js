@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(834730),
     o = n(28863),
     d = n(855986),
-    c = n(473193),
-    u = n(775602),
+    u = n(473193),
+    c = n(775602),
     _ = n(36075),
     E = n(545442),
     f = n(400590);
@@ -17,7 +17,7 @@ function A(e) {
             colorString: a,
             roleName: o,
             colorStrings: d,
-            dotAlignment: u = "left",
+            dotAlignment: c = "left",
             className: A,
             nameTextClassName: h,
             animateRoleGradient: I,
@@ -25,7 +25,7 @@ function A(e) {
             displayNameStylesFont: m = "",
             displayInline: g = !1,
         } = e,
-        T = r.useContext(c.C),
+        T = r.useContext(u.C),
         [S, N] = r.useState(!1),
         C = r.useCallback(() => {
             N(!0);
@@ -50,7 +50,7 @@ function A(e) {
                       color: a,
                       colors: y ? d : null,
                       name: o,
-                      className: "left" === u ? f.Hf : f.WN,
+                      className: "left" === c ? f.Hf : f.WN,
                       hoverOverride: I || S || T?.animate,
                   })
                 : null;
@@ -59,7 +59,7 @@ function A(e) {
         onMouseEnter: C,
         onMouseLeave: O,
         children: [
-            "left" === u && w,
+            "left" === c && w,
             (0, i.jsxs)("span", {
                 className: s()(f.VW, { [f.mO]: g }),
                 style: { color: R && !y && null != a ? a : void 0, ...(L ? b : {}) },
@@ -79,7 +79,7 @@ function A(e) {
                             : (0, i.jsx)("span", { "aria-hidden": !0, ...U })),
                 ],
             }),
-            "right" === u && w,
+            "right" === c && w,
         ],
     });
 }
@@ -95,12 +95,12 @@ n.d(
                     dotAlignment: a,
                     className: s,
                     colorStrings: l,
-                    animateRoleGradient: c,
+                    animateRoleGradient: u,
                     displayInline: _,
                     ref: E,
                     ...f
                 } = e,
-                h = (0, d.bG)([u.Ay], () => u.Ay.roleStyle),
+                h = (0, d.bG)([c.Ay], () => c.Ay.roleStyle),
                 I = "username" === h,
                 p = (0, i.jsx)(A, {
                     roleStyle: h,
@@ -110,14 +110,14 @@ n.d(
                     dotAlignment: a,
                     className: s,
                     colorStrings: l,
-                    animateRoleGradient: c,
+                    animateRoleGradient: u,
                     displayInline: _,
                 }),
                 m = I && null != n ? { color: n } : void 0;
             return (0, i.jsx)(o.Anchor, { ...f, children: p, style: m, ref: E });
         },
         g: function (e) {
-            let t = (0, d.bG)([u.Ay], () => u.Ay.roleStyle);
+            let t = (0, d.bG)([c.Ay], () => c.Ay.roleStyle);
             return (0, i.jsx)(A, { ...e, roleStyle: t });
         },
     },

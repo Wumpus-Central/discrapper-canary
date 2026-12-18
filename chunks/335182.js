@@ -6,8 +6,8 @@ var i = n(106983),
     l = n(107823),
     o = n(405956),
     d = n(395378),
-    c = n(45926),
-    u = n(557329);
+    u = n(45926),
+    c = n(557329);
 let _ = ["laughter", "shouting"],
     E = { laughter: "laughterData", shouting: "shoutingData" };
 function f(e, t, n) {
@@ -232,15 +232,15 @@ let w = {
                                         return { round: e, score: n[i] - n[t] };
                                     })
                                     .sort((e, t) => t.score - e.score)),
-                            c = o[0];
-                        if (c.score <= 0.3)
+                            u = o[0];
+                        if (u.score <= 0.3)
                             return (
                                 A.GU.info(
-                                    `automontage: best CS2 round ${c.round.number} scored ${c.score.toFixed(3)}, not above the 0.3 minimum - skipping round summary`,
+                                    `automontage: best CS2 round ${u.round.number} scored ${u.score.toFixed(3)}, not above the 0.3 minimum - skipping round summary`,
                                 ),
                                 null
                             );
-                        let u = (function (e, t) {
+                        let c = (function (e, t) {
                                 let n = e.startMs + 23e3,
                                     r = [(0, g.Wp)({ startMs: n, endMs: n }, S, { label: `r${e.number} context` })],
                                     a = R(t, n, !1),
@@ -274,19 +274,19 @@ let w = {
                                     r.sort((e, t) => e.srcStartMs - t.srcStartMs),
                                     r
                                 );
-                            })(c.round, a),
-                            _ = (0, g.X0)(u),
+                            })(u.round, a),
+                            _ = (0, g.X0)(c),
                             { resolved: E, skipped: f } = (0, g.z2)(_, e.clipCandidates);
                         return 0 === E.length
                             ? (A.GU.info(
-                                  `automontage: no candidate clip covers any of the ${_.length} sections of best round ${c.round.number} (candidates=${e.clipCandidates.length}) - skipping round summary`,
+                                  `automontage: no candidate clip covers any of the ${_.length} sections of best round ${u.round.number} (candidates=${e.clipCandidates.length}) - skipping round summary`,
                               ),
                               null)
                             : {
                                   durationMs: (0, g.s_)(E, e.config.blendMs),
                                   resolved: E,
                                   skipped: f,
-                                  bestRound: c,
+                                  bestRound: u,
                                   rankedRounds: o,
                               };
                     })({
@@ -508,18 +508,18 @@ function W(e) {
                                               f,
                                           ).map((e) => e.value);
                                       }
-                                      let h = (0, c.A)(),
+                                      let h = (0, u.A)(),
                                           I = {
                                               laughter: a ?? h.laughterEventThreshold,
                                               shouting: s ?? h.shoutingEventThreshold,
                                           },
                                           p = l.map((t) => A(e[t].rmsData)),
-                                          m = (0, u.kV)(p, h),
+                                          m = (0, c.kV)(p, h),
                                           g = [];
                                       for (let t of i) {
                                           let n = l.map((n) => A(e[n][E[t]])),
-                                              i = (0, u.br)(n, h, I[t]),
-                                              r = null != m ? (0, u.ei)(i, m) : i;
+                                              i = (0, c.br)(n, h, I[t]),
+                                              r = null != m ? (0, c.ei)(i, m) : i;
                                           l.forEach((e, n) => {
                                               for (let i of (function (e) {
                                                   let t = [],
@@ -638,7 +638,7 @@ function W(e) {
                                       maxDurationMs: o,
                                       scoreSection: d,
                                   } = e,
-                                  c = (function (e, t, n, i) {
+                                  u = (function (e, t, n, i) {
                                       let r = [];
                                       for (let a of e) {
                                           let e = (0, g.Wp)(a, a.padding, {
@@ -678,8 +678,8 @@ function W(e) {
                                       a,
                                       s,
                                   ),
-                                  u = (0, g.X0)(c),
-                                  _ = l ? u.filter((e) => !0 === e.hasGame && !0 === e.hasAudio) : u,
+                                  c = (0, g.X0)(u),
+                                  _ = l ? c.filter((e) => !0 === e.hasGame && !0 === e.hasAudio) : c,
                                   E = [],
                                   h = [];
                               for (let e of _) e.srcEndMs - e.srcStartMs < 1e3 ? E.push(e) : h.push(e);

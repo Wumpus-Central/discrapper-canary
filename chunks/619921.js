@@ -5,12 +5,12 @@ var i = n(855986),
     l = n(71393),
     o = n(309010),
     d = n(645959),
-    c = n(652215);
-let u = (window?.location?.pathname ?? "").startsWith(c.BVt.ACTIVITIES) ? c.BVt.ACTIVITIES : null;
+    u = n(652215);
+let c = (window?.location?.pathname ?? "").startsWith(u.BVt.ACTIVITIES) ? u.BVt.ACTIVITIES : null;
 function _(e) {
     let { link: t } = e;
-    if (u === t) return !1;
-    u = t;
+    if (c === t) return !1;
+    c = t;
 }
 class E extends i.Ay.Store {
     static displayName = "AppViewStore";
@@ -18,14 +18,14 @@ class E extends i.Ay.Store {
         this.waitFor(s.A, d.A, o.Ay, l.A, a.A);
     }
     getHomeLink() {
-        return u ?? s.A.fallbackRoute;
+        return c ?? s.A.fallbackRoute;
     }
 }
 let f = new E(r.h, {
     OVERLAY_INITIALIZE: function () {
         let e = d.A.getPrivateChannelIds(),
-            t = o.Ay.getChannelId(c.ME);
-        (null != t || null != e[0]) && (u = c.BVt.CHANNEL(c.ME, t ?? e[0]));
+            t = o.Ay.getChannelId(u.ME);
+        (null != t || null != e[0]) && (c = u.BVt.CHANNEL(u.ME, t ?? e[0]));
     },
     APP_VIEW_SET_HOME_LINK: _,
     APPLICATION_STORE_LOCATION_CHANGE: function (e) {
@@ -33,20 +33,20 @@ let f = new E(r.h, {
         _({ link: t.pathname, type: "APP_VIEW_SET_HOME_LINK" });
     },
     APPLICATION_STORE_RESET_NAVIGATION: function () {
-        if (null == u || !u.startsWith(c.BVt.APPLICATION_STORE)) return !1;
-        u = c.BVt.APPLICATION_STORE;
+        if (null == c || !c.startsWith(u.BVt.APPLICATION_STORE)) return !1;
+        c = u.BVt.APPLICATION_STORE;
     },
     CHANNEL_SELECT: function (e) {
         let { guildId: t, channelId: n } = e;
         if (null == t && null != n) {
-            let e = c.BVt.CHANNEL(c.ME, n);
-            if (e !== u) return ((u = e), !0);
+            let e = u.BVt.CHANNEL(u.ME, n);
+            if (e !== c) return ((c = e), !0);
         }
         return !1;
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        null == t.guild_id && null != t.id && null != u && u === c.BVt.CHANNEL(c.ME, t.id) && (u = null);
+        null == t.guild_id && null != t.id && null != c && c === u.BVt.CHANNEL(u.ME, t.id) && (c = null);
     },
 });
 n.d(t, {}, { A: f });

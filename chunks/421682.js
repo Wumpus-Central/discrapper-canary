@@ -10,16 +10,16 @@ function o(e) {
     s.h.dispatch({ type: "MASKED_LINK_ADD_TRUSTED_PROTOCOL", url: e });
 }
 var d = n(975807),
-    c = n(477900);
+    u = n(477900);
 n(582128);
-var u = n(192308);
+var c = n(192308);
 let _ = {
     show(e) {
-        (0, u.mM)(async () => {
+        (0, c.mM)(async () => {
             let { default: t } = await Promise.all([n.e(364956), n.e(420577), n.e(335681), n.e(690611)]).then(
                 n.bind(n, 443198),
             );
-            return (n) => (0, c.jsx)(t, { ...n, url: e });
+            return (n) => (0, u.jsx)(t, { ...n, url: e });
         });
     },
 };
@@ -39,7 +39,7 @@ var I = n(343328),
 let T = new Set(),
     S = {
         show(e) {
-            let { url: t, trustUrl: i, onConfirm: r, onCancel: a, isProtocol: s, contextKey: l = (0, u.lx)() } = e,
+            let { url: t, trustUrl: i, onConfirm: r, onCancel: a, isProtocol: s, contextKey: l = (0, c.lx)() } = e,
                 o = `masked-link-${t}`;
             if (T.has(o)) return void a();
             T.add(o);
@@ -50,13 +50,13 @@ let T = new Set(),
             }
             !(async function () {
                 try {
-                    await (0, u.mM)(
+                    await (0, c.mM)(
                         async () => {
                             let { default: e } = await Promise.all([n.e(384540), n.e(335681), n.e(914782)]).then(
                                 n.bind(n, 885293),
                             );
                             return (n) =>
-                                (0, c.jsx)(e, {
+                                (0, u.jsx)(e, {
                                     ...n,
                                     url: t,
                                     isProtocol: s,
@@ -162,7 +162,7 @@ function K(e, t) {
 function $(e, t) {
     let i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
         s = arguments.length > 3 ? arguments[3] : void 0,
-        { trusted: c, onClick: u, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: b, channelId: D } = e,
+        { trusted: u, onClick: c, onConfirm: E, onCancel: g, shouldConfirm: T, messageId: b, channelId: D } = e,
         v = g ?? (() => {}),
         M = r().sanitizeUrl(e.href);
     if (null == M) {
@@ -215,8 +215,8 @@ function $(e, t) {
             f.default.track(A.HAw.URL_CLICKED, { url_domain: (0, P.E)(U), guild_id: t.id, channel_id: e.id }),
             (0, I.A)(D) && f.default.track(A.HAw.CHANGE_LOG_CTA_CLICKED, { cta_type: "inline_link", target: U }));
     }
-    if ((p.A.trackLinkClicked(U), null != u)) {
-        if (u(t)) return;
+    if ((p.A.trackLinkClicked(U), null != c)) {
+        if (c(t)) return;
     } else {
         let { default: e } = n(697794),
             r = e(U, { skipExtensionCheck: void 0, analyticsLocations: i, messageId: b, channelId: D });
@@ -244,7 +244,7 @@ function $(e, t) {
         return;
     }
     let j =
-            ("function" == typeof c ? c() : c) ||
+            ("function" == typeof u ? u() : u) ||
             N.has(U) ||
             (function (e) {
                 let t;

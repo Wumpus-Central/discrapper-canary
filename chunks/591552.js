@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(164956),
     o = n(734057),
     d = n(927813),
-    c = n(661191),
-    u = n(112389),
+    u = n(661191),
+    c = n(112389),
     _ = n(713125),
     E = n(539916);
 let f = {},
@@ -118,9 +118,9 @@ class O extends a.Ay.Store {
         return (
             t.forEach((e) => {
                 (e.options.forEach((e) => {
-                    c.default.compare(e.id, n) > 0 && (n = e.id);
+                    u.default.compare(e.id, n) > 0 && (n = e.id);
                 }),
-                    c.default.compare(e.id, n) > 0 && (n = e.id));
+                    u.default.compare(e.id, n) > 0 && (n = e.id));
             }),
             n
         );
@@ -163,7 +163,7 @@ let R = new O(s.h, {
             onboardingResponsesSeen: l,
             mode: o,
             belowRequirements: d,
-            connections: c,
+            connections: u,
             additionalConnections: E,
         } = e;
         I = !1;
@@ -175,11 +175,11 @@ let R = new O(s.h, {
             belowRequirements: d,
             prompts: m,
             onboardingPrompts: m.filter((e) => e.inOnboarding),
-            defaultChannelIds: i.filter((e) => (0, u.S)(t, e)),
+            defaultChannelIds: i.filter((e) => (0, c.S)(t, e)),
             responses: A ? [] : a,
             onboardingPromptsSeen: s,
             onboardingResponsesSeen: l,
-            connections: c ?? [],
+            connections: u ?? [],
             additionalConnections: E ?? [],
         }),
             A || g(t, a),

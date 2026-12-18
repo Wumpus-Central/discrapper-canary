@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(723176),
     d = n(154049),
-    c = n(531743),
-    u = n(453001),
+    u = n(531743),
+    c = n(453001),
     _ = n(736400),
     E = n(311016),
     f = n(626584),
@@ -57,7 +57,7 @@ class H {
                     .map((e) => {
                         if (G.has(e)) return null;
                         if (null != x[e]) return (C.fileOnly(`Skipping loading ${e} because a load is pending`), null);
-                        let t = c.A.getAsync(n, e).then(
+                        let t = u.A.getAsync(n, e).then(
                             (t) => (
                                 C.fileOnly(`Lazy loaded channels for ${e} #:${t.length}`),
                                 { guildId: e, channels: t }
@@ -85,20 +85,20 @@ class H {
     }
 }
 function j(e, t, n) {
-    if (null == e || "null" === e || G.has(e) || (0 === t && u.A.hasGuild(e))) return;
+    if (null == e || "null" === e || G.has(e) || (0 === t && c.A.hasGuild(e))) return;
     let i = o.A.database();
     if (null == i) return;
     C.verbose(`hydrating guild (guild: ${e}, trace: ${n})`);
-    let r = (0, d.Ek)(`ensureGuildLoaded(${e})`, () => c.A.getSync(i, e), "ensureGuildLoaded");
+    let r = (0, d.Ek)(`ensureGuildLoaded(${e})`, () => u.A.getSync(i, e), "ensureGuildLoaded");
     if (null == r) {
-        (G.add(e), u.A.restored(e), C.log(`load returned null; early returning (guild: ${e}, database: ${i})`));
+        (G.add(e), c.A.restored(e), C.log(`load returned null; early returning (guild: ${e}, database: ${i})`));
         return;
     }
     let [s, l] = r;
     for (let n of ((0, _.Ay)(s),
     0 !== t && (V += 1),
     G.add(e),
-    u.A.restored(e),
+    c.A.restored(e),
     a.A.mark("\u2757", `loaded guild channels (guild: ${e})`, l),
     s))
         Object.hasOwn(R, n.id) || Q((0, h.oh)(n));
@@ -106,7 +106,7 @@ function j(e, t, n) {
 }
 function W(e, t, n) {
     if (!Object.hasOwn(R, e) && !Object.hasOwn(L, e) && !Object.hasOwn(D, e) && !Object.hasOwn(w, e) && 1 === t) {
-        let i = u.A.getBasicChannel(e);
+        let i = c.A.getBasicChannel(e);
         i?.guild_id != null && j(i.guild_id, t, n);
     }
 }
@@ -118,7 +118,7 @@ function Y(e) {
     null != v[e] && delete v[e];
 }
 function K(e) {
-    return (W(e, 0, "getBasicChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? u.A.getBasicChannel(e));
+    return (W(e, 0, "getBasicChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? c.A.getBasicChannel(e));
 }
 function $(e) {
     return (W(e, 1, "getChannel"), R[e] ?? L[e] ?? D[e] ?? w[e] ?? F[e]);
@@ -156,12 +156,12 @@ function J(e) {
             for (let e of (C.fileOnly(`ConnectionOpen contained full channels for ${t} #:${n.items.length}`),
             Y(t),
             G.add(t),
-            u.A.restored(t),
+            c.A.restored(t),
             n.items))
                 Q(e);
             break;
         case "update":
-            for (let e of ((n.writes.length > 0 || n.deletes.length > 0) && u.A.invalidate(t), n.deletes)) et(R[e]);
+            for (let e of ((n.writes.length > 0 || n.deletes.length > 0) && c.A.invalidate(t), n.deletes)) et(R[e]);
             for (let e of n.writes) Q(e);
     }
     if (null != i) for (let e of i) q(e);
@@ -232,7 +232,7 @@ function es() {
 class el extends s.Ay.Store {
     static displayName = "ChannelStore";
     initialize() {
-        (this.waitFor(m.default, u.A, g.A, T.default), this.syncWith((0, A.IY)(), es));
+        (this.waitFor(m.default, c.A, g.A, T.default), this.syncWith((0, A.IY)(), es));
     }
     hasChannel(e) {
         return null != K(e);
@@ -250,13 +250,13 @@ class el extends s.Ay.Store {
     getChannelIds(e) {
         return (j(e, 0, "getChannelIds"), null == e)
             ? p.default.keys(L)
-            : p.default.keys(u.A.getGuildBasicChannels(e) ?? y[e] ?? O);
+            : p.default.keys(c.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutablePrivateChannels() {
         return L;
     }
     getMutableBasicGuildChannelsForGuild(e) {
-        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), u.A.getGuildBasicChannels(e) ?? y[e] ?? O);
+        return (j(e, 0, "getMutableBasicGuildChannelsForGuild"), c.A.getGuildBasicChannels(e) ?? y[e] ?? O);
     }
     getMutableGuildChannelsForGuild(e) {
         return (j(e, 1, "getMutableGuildChannelsForGuild"), y[e] ?? O);
@@ -339,7 +339,7 @@ let ed = new el(l.h, {
                     (C.fileOnly(`BG sync contained full channels for ${e.id} #:${e.channels.length}`),
                         Y(e.id),
                         G.add(e.id),
-                        u.A.restored(e.id),
+                        c.A.restored(e.id),
                         e.channels.forEach((t) => Q((0, h.UE)(t, e.id))));
             }));
     },
@@ -416,7 +416,7 @@ let ed = new el(l.h, {
         J(e.guild);
     },
     GUILD_DELETE: function (e) {
-        (C.fileOnly(`GuildDelete of ${e.guild.id}`), Y(e.guild.id), G.delete(e.guild.id), u.A.invalidate(e.guild.id));
+        (C.fileOnly(`GuildDelete of ${e.guild.id}`), Y(e.guild.id), G.delete(e.guild.id), c.A.invalidate(e.guild.id));
     },
     LOAD_ARCHIVED_THREADS_SUCCESS: ee,
     LOAD_CHANNELS: function (e) {
@@ -424,7 +424,7 @@ let ed = new el(l.h, {
             for (let e of (C.fileOnly(`Lazy loaded guild channels for ${t}`),
             (0, _.Ay)(n),
             G.add(t),
-            u.A.restored(t),
+            c.A.restored(t),
             n))
                 Object.hasOwn(R, e.id) || Q((0, h.oh)(e));
         return !1;

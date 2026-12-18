@@ -5,8 +5,8 @@ var i,
     l = n.n(s),
     o = n(536637),
     d = n.n(o),
-    c = n(30740),
-    u = n(598748),
+    u = n(30740),
+    c = n(598748),
     _ = n(681154),
     E = n(974690),
     f = n(379834),
@@ -46,7 +46,7 @@ let K = {
     [_.ContentInventoryEntryType.TOP_ARTIST]: [es],
     [_.ContentInventoryEntryType.PLAYED_GAME]: [Z, ee, J, eo, et, er, el, ei, en],
     [_.ContentInventoryEntryType.TOP_GAME]: [ea],
-    [_.ContentInventoryEntryType.WATCHED_MEDIA]: [ed, ec],
+    [_.ContentInventoryEntryType.WATCHED_MEDIA]: [ed, eu],
     [_.ContentInventoryEntryType.LAUNCHED_ACTIVITY]: [Z, ee, J, eo, el, en],
 };
 var $ =
@@ -72,7 +72,7 @@ function q(e) {
 }
 function Q(e) {
     let { Icon: t, text: n, iconColor: i, tooltipText: a, showTooltip: s, a11yText: l } = e,
-        { defaultTextColor: o, defaultIconColor: d, location: c } = X();
+        { defaultTextColor: o, defaultIconColor: d, location: u } = X();
     return (0, r.jsx)(A.m, {
         text: a,
         shouldShow: s,
@@ -84,7 +84,7 @@ function Q(e) {
                     variant: "body-xs/normal",
                     color: o,
                     className: Y.KT,
-                    scaleFontToUserSetting: 5 === c,
+                    scaleFontToUserSetting: 5 === u,
                     "aria-hidden": null != l || void 0,
                     children: n,
                 }),
@@ -105,10 +105,10 @@ function Z(e) {
         l = (0, V.Hd)(t) && (0, x.S1)(s, [0, 4, 7, 9]),
         o = l ? m.A.colors.TEXT_FEEDBACK_POSITIVE : a,
         { streamPreviewUrl: d } = (0, B.A)(t),
-        c = null != d ? g.ScreenArrowIcon : (0, F.yl)(t) ? T.AppsIcon : S.GameControllerIcon;
+        u = null != d ? g.ScreenArrowIcon : (0, F.yl)(t) ? T.AppsIcon : S.GameControllerIcon;
     return (0, r.jsxs)(q, {
         children: [
-            (0, r.jsx)(c, { size: "xxs", color: o }),
+            (0, r.jsx)(u, { size: "xxs", color: o }),
             (0, r.jsx)(j.A, {
                 entry: t,
                 textColor: l ? "text-feedback-positive" : i,
@@ -237,23 +237,23 @@ function ed(e) {
         ],
     });
 }
-function ec(e) {
+function eu(e) {
     let { entry: t } = e,
         n = (0, V.kR)(t.extra.media_assets_large_text);
     if (null == n) return null;
     let i = (0, V.WC)(t.extra.media_assets_large_text);
     return (0, r.jsx)(Q, { Icon: M.TopicsIcon, text: n, a11yText: i });
 }
-function eu(e) {
+function ec(e) {
     let { userId: t, widgetApplicationId: n } = e,
         { defaultTextColor: i } = X(),
         a = (0, U.A)(t, n),
-        s = a.surfaceConfigs[u.m.ACTIVITY_ACCESSORY];
+        s = a.surfaceConfigs[c.m.ACTIVITY_ACCESSORY];
     return null != s && a.hasIdentity
         ? (0, r.jsx)(q, {
-              children: (0, r.jsx)(c.kH, {
+              children: (0, r.jsx)(u.kH, {
                   ...a,
-                  surface: u.m.ACTIVITY_ACCESSORY,
+                  surface: c.m.ACTIVITY_ACCESSORY,
                   surfaceConfig: s,
                   layoutProps: { variant: "badge", textColor: i },
               }),
@@ -309,14 +309,14 @@ n.d(
                 ],
             });
         },
-        Rq: ec,
+        Rq: eu,
         Xr: ea,
         Xy: J,
         Y8: es,
         Yq: function (e) {
             let { entry: t } = e;
             return "applicationWidgetPreview" in t && null != t.applicationWidgetPreview
-                ? (0, r.jsx)(eu, {
+                ? (0, r.jsx)(ec, {
                       userId: t.author_id,
                       widgetApplicationId: t.applicationWidgetPreview.widgetApplicationId,
                   })

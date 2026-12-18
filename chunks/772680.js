@@ -5,7 +5,7 @@ var i = n(620632),
     l = n(878118),
     o = n(652215);
 let d = 20 * s.A.Millis.MINUTE;
-class c extends r.A {
+class u extends r.A {
     static displayName = "AccountLinkManager";
     actions = {
         OAUTH2_TOKEN_CREATE: (e) => this.handleOAuth2TokenCreate(e),
@@ -40,12 +40,12 @@ class c extends r.A {
         e.state === o.g6G.ACTIVE && this.evaluatePending();
     }
 }
-let u = new c();
+let c = new u();
 n.d(
     t,
     {},
     {
-        Ay: u,
+        Ay: c,
         RI: async function (e) {
             let { applicationId: t, onSuccess: n, onError: r } = e;
             try {

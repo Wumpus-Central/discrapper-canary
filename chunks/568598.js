@@ -6,8 +6,8 @@ var i,
     l = n(717558),
     o = n(240583),
     d = n(933958),
-    c = n(259464),
-    u = n(333807),
+    u = n(259464),
+    c = n(333807),
     _ = n(159993),
     E = n(91242),
     f = n(652896),
@@ -221,7 +221,7 @@ n.d(
                     n = (0, D.ny)(E.A.getMainFrame());
                 return (
                     null != n &&
-                        (0, u.A)(n.applicationId) &&
+                        (0, c.A)(n.applicationId) &&
                         (0, D.VZ)(n) === this.channelId &&
                         !e.some((e) => e.applicationId === n.applicationId) &&
                         t.push({
@@ -248,8 +248,8 @@ n.d(
                     s = O.A.getVoicePlatformForChannel(this.channelId, e),
                     o = g.A.getChannel(this.channelId),
                     d = o?.getGuildId(),
-                    u = this.call?.ringing?.includes(e) ?? !1;
-                (null != a || u) &&
+                    c = this.call?.ringing?.includes(e) ?? !1;
+                (null != a || c) &&
                     ((t = {
                         type: L.lp.USER,
                         ...C.A.getUserStreamData(e, d),
@@ -261,9 +261,9 @@ n.d(
                         lastSpoke: this.lastSpoke[e] ?? 0,
                         playingSoundboard: A.A.isUserPlayingSounds(e),
                         soundsharing: S.A.isSoundSharing(e),
-                        ringing: u,
+                        ringing: c,
                         userNick: R.Ay.getName(d, this.channelId, r),
-                        userAvatarDecoration: (0, c.U)(r, d),
+                        userAvatarDecoration: (0, u.U)(r, d),
                         localVideoDisabled: T.Ay.isLocalVideoDisabled(r.id),
                         isPoppedOut: this.poppedOutParticipants.has(r.id),
                     }),

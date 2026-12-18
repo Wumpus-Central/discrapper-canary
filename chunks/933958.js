@@ -6,8 +6,8 @@ var r = n(855986),
     l = n(159993),
     o = n(46653),
     d = n(734057),
-    c = n(309010),
-    u = n(287809),
+    u = n(309010),
+    c = n(287809),
     _ = n(203982),
     E = n(723702),
     f = n(646865),
@@ -161,7 +161,7 @@ function z(e) {
                       let b = (0, p.H)(s),
                           D = d.A.getChannel(b),
                           v = D?.getGuildId();
-                      if (null == u.default.getCurrentUser() || (null == v && !D?.isPrivate())) return;
+                      if (null == c.default.getCurrentUser() || (null == v && !D?.isPrivate())) return;
                       i = s;
                       let P = {
                           applicationId: t,
@@ -192,7 +192,7 @@ function z(e) {
                           ? (H = S.Gd.DISCONNECTED)
                           : M
                             ? ((H = S.Gd.ACTIVITY_POPOUT_WINDOW), a.h.dispatch({ type: "ACTIVITY_POPOUT_WINDOW_OPEN" }))
-                            : (H = b !== c.Ay.getChannelId() || (0, g.A)(b) ? S.Gd.PIP : S.Gd.PANEL),
+                            : (H = b !== u.Ay.getChannelId() || (0, g.A)(b) ? S.Gd.PIP : S.Gd.PANEL),
                           V.set(
                               (function (e, t) {
                                   return `${e}:${t}`;
@@ -234,7 +234,7 @@ class J extends r.Ay.PersistedStore {
     static displayName = "EmbeddedActivitiesStore";
     static persistKey = "EmbeddedActivities";
     initialize(e) {
-        this.waitFor(o.default, d.A, c.Ay, u.default);
+        this.waitFor(o.default, d.A, u.Ay, c.default);
         let t = new Set(e?.everLaunchedActivities ?? []);
         null != e && (C = { ...e, everLaunchedActivities: t });
     }

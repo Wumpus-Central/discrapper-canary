@@ -1,4 +1,4 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var i = n(582128),
     r = n(11043),
     a = n(46653),
@@ -8,17 +8,17 @@ var i = n(582128),
 function d(e, t, n) {
     return "guild" === e ? l.A.getGuildExperimentDescriptor(t, n.guildId) : l.A.getUserExperimentDescriptor(t);
 }
-function c(e, t, n, i) {
+function u(e, t, n, i) {
     return i?.aaMode ? e.defaultConfig : (n.get(t)?.config ?? e.defaultConfig);
 }
-function u(e) {
+function c(e) {
     var t, n;
     (e.id, e.label, e.commonTriggerPoint);
-    let u = new Map();
-    (u.set(o.RE.NOT_ELIGIBLE, { description: "Not Eligible", config: e.defaultConfig }),
-        u.set(o.RE.CONTROL, { description: "Control Bucket", config: e.defaultConfig }),
+    let c = new Map();
+    (c.set(o.RE.NOT_ELIGIBLE, { description: "Not Eligible", config: e.defaultConfig }),
+        c.set(o.RE.CONTROL, { description: "Control Bucket", config: e.defaultConfig }),
         e.treatments.forEach((e) => {
-            u.set(e.id, { description: `Treatment ${e.id}: ${e.label}`, config: e.config });
+            c.set(e.id, { description: `Treatment ${e.id}: ${e.label}`, config: e.config });
         }));
     let _ =
         ((t = e.kind),
@@ -26,8 +26,8 @@ function u(e) {
             id: e.id,
             title: e.label,
             commonTriggerPoint: e.commonTriggerPoint,
-            description: [...u.values()].map((e) => e.description),
-            buckets: [...u.keys()],
+            description: [...c.values()].map((e) => e.description),
+            buckets: [...c.keys()],
         }),
         "guild" === t ? (0, s.Ut)(n) : (0, s.wh)(n));
     function E(e) {
@@ -66,10 +66,10 @@ function u(e) {
             let i = d(e.kind, e.id, t),
                 a = null == i || r ? o.RE.NOT_ELIGIBLE : i.bucket,
                 l = null == i ? -1 : i.revision;
-            (a !== s || _ !== l) && (n(c(e, a, u, i), a, l), (s = a), (_ = l));
+            (a !== s || _ !== l) && (n(u(e, a, c, i), a, l), (s = a), (_ = l));
         }
         return (
-            n(c(e, s, u, a), s, _),
+            n(u(e, s, c, a), s, _),
             l.A.addReactChangeListener(E),
             () => {
                 l.A.removeReactChangeListener(E);
@@ -86,7 +86,7 @@ function u(e) {
                 f = l?.triggerDebuggingEnabled ?? !1,
                 [[A, I, p], m] = (0, i.useState)(() => {
                     let t = null == l || a ? o.RE.NOT_ELIGIBLE : l.bucket;
-                    return [c(e, t, u, l), t, null == l ? -1 : l.revision];
+                    return [u(e, t, c, l), t, null == l ? -1 : l.revision];
                 }),
                 g = (0, r.A)(t);
             return (
@@ -112,12 +112,12 @@ function u(e) {
         getCurrentConfig: function (t) {
             let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : { autoTrackExposure: !0 },
                 i = d(e.kind, e.id, t);
-            if (null == i || n.disable) return c(e, o.RE.NOT_ELIGIBLE, u, i);
+            if (null == i || n.disable) return u(e, o.RE.NOT_ELIGIBLE, c, i);
             if ((!1 !== n.autoTrackExposure || i.triggerDebuggingEnabled) && null == e.commonTriggerPoint) {
                 let e = !1 === n.autoTrackExposure;
                 E(t, n.trackExposureOptions, e, i);
             }
-            return c(e, i.bucket, u, i);
+            return u(e, i.bucket, c, i);
         },
         definition: e,
         isAAMode: function (t) {

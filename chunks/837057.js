@@ -6,8 +6,8 @@ var i = n(310419),
     l = n(976860),
     o = n(287809),
     d = n(129230),
-    c = n(726845),
-    u = n(488995),
+    u = n(726845),
+    c = n(488995),
     _ = n(652215),
     E = n(435220),
     f = n(324580);
@@ -17,8 +17,8 @@ n.d(
     {
         transitionToGlobalDiscovery: function e(t) {
             let n = t.tab;
-            switch ((n !== u.GlobalDiscoveryTab.QUESTS && c.A.setState({ selectedTab: n }), n)) {
-                case u.GlobalDiscoveryTab.SERVERS:
+            switch ((n !== c.GlobalDiscoveryTab.QUESTS && u.A.setState({ selectedTab: n }), n)) {
+                case c.GlobalDiscoveryTab.SERVERS:
                     let A = t.selectedServersTab;
                     return (
                         null != A
@@ -26,7 +26,7 @@ n.d(
                             : a.A.setState({ entrypoint: t.entrypoint ?? f.J8.UNKNOWN }),
                         (0, l.pX)(_.BVt.GLOBAL_DISCOVERY_SERVERS, t.extra)
                     );
-                case u.GlobalDiscoveryTab.APPS:
+                case c.GlobalDiscoveryTab.APPS:
                     if (null != t.newSessionState) {
                         let n = (0, r.YP)(),
                             { guildId: a, entrypoint: s } = t.newSessionState;
@@ -52,24 +52,24 @@ n.d(
                                         switch (e.type) {
                                             case i.ev.APPLICATION:
                                                 return {
-                                                    tab: u.GlobalDiscoveryTab.APPS,
+                                                    tab: c.GlobalDiscoveryTab.APPS,
                                                     applicationId: e.applicationId,
                                                     section: e.section,
                                                 };
                                             case i.ev.CATEGORY:
                                                 return {
-                                                    tab: u.GlobalDiscoveryTab.APPS,
+                                                    tab: c.GlobalDiscoveryTab.APPS,
                                                     categoryId: Number(e.categoryId),
                                                 };
                                             case i.ev.SEARCH:
                                                 return {
-                                                    tab: u.GlobalDiscoveryTab.APPS,
+                                                    tab: c.GlobalDiscoveryTab.APPS,
                                                     query: e.query ?? "",
                                                     page: e.page,
                                                     categoryId: null != e.categoryId ? Number(e.categoryId) : void 0,
                                                 };
                                         }
-                                    return { tab: u.GlobalDiscoveryTab.APPS };
+                                    return { tab: c.GlobalDiscoveryTab.APPS };
                                 })(),
                             );
                     }
@@ -100,9 +100,9 @@ n.d(
                     if (null != t.categoryId)
                         return (0, l.pX)(_.BVt.GLOBAL_DISCOVERY_APPS_CATEGORY(t.categoryId.toString()));
                     else return (0, l.pX)(_.BVt.GLOBAL_DISCOVERY_APPS);
-                case u.GlobalDiscoveryTab.QUESTS:
+                case c.GlobalDiscoveryTab.QUESTS:
                     return (0, s.m)({ fromContent: t.questContent, questId: t.questId });
-                case u.GlobalDiscoveryTab.GAMES:
+                case c.GlobalDiscoveryTab.GAMES:
                     return (0, l.pX)(_.BVt.GLOBAL_DISCOVERY_GAMES);
                 default:
                     throw Error(`[transitionToGlobalDiscovery] Unhandled tab type: ${n}`);

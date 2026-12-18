@@ -6,12 +6,12 @@ var i = n(855986),
     l = n(734057),
     o = n(495867),
     d = n(549022),
-    c = n(227724);
-let u = {},
+    u = n(227724);
+let c = {},
     _ = {},
     E = new Set();
 function f() {
-    ((u = {}), (_ = {}));
+    ((c = {}), (_ = {}));
 }
 function A(e) {
     let { relationship: t } = e,
@@ -22,17 +22,17 @@ function h(e, t) {
     let n,
         i = !1,
         r = !1,
-        s = new Set(u[e]),
+        s = new Set(c[e]),
         E = a.A.isBlocked(t);
     (E && !s.has(t) ? (s.add(t), (r = !0), (i = !0)) : E || (i = s.delete(t)),
-        0 === s.size && i ? delete u[e] : i && (u[e] = s));
+        0 === s.size && i ? delete c[e] : i && (c[e] = s));
     let f = !1,
         A = new Set(_[e]),
         h = a.A.isIgnored(t);
     return (
         h && !A.has(t) ? (A.add(t), (r = !0), (f = !0)) : h || (f = A.delete(t)),
         0 === A.size && f ? delete _[e] : f && (_[e] = A),
-        r && (e !== (n = o.A.getChannelId()) || (null != l.A.getChannel(e) && ((0, d.a0)(t) || (0, c.k)(n, t)))),
+        r && (e !== (n = o.A.getChannelId()) || (null != l.A.getChannel(e) && ((0, d.a0)(t) || (0, u.k)(n, t)))),
         i || f
     );
 }
@@ -41,7 +41,7 @@ class I extends i.Ay.Store {
         this.waitFor(a.A, s.A);
     }
     getBlockedUsersForVoiceChannel(e) {
-        return u[e] ?? E;
+        return c[e] ?? E;
     }
     getIgnoredUsersForVoiceChannel(e) {
         return _[e] ?? E;
@@ -64,7 +64,7 @@ let p = new I(r.h, {
         return (
             t.forEach((e) => {
                 (null != e.oldChannelId &&
-                    (null != u[e.oldChannelId] && (u[e.oldChannelId]?.delete(e.userId), (n = !0)),
+                    (null != c[e.oldChannelId] && (c[e.oldChannelId]?.delete(e.userId), (n = !0)),
                     null != _[e.oldChannelId] && (_[e.oldChannelId]?.delete(e.userId), (n = !0))),
                     null != e.channelId && (n = h(e.channelId, e.userId) || n));
             }),

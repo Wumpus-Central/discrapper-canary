@@ -6,8 +6,8 @@ var i = n(439372),
     l = n(71393),
     o = n(576705),
     d = n(994500),
-    c = n(309010),
-    u = n(287809),
+    u = n(309010),
+    c = n(287809),
     _ = n(486020),
     E = n(403362),
     f = n(427262),
@@ -92,16 +92,16 @@ function N(e) {
 }
 function C(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
-        i = (0, a.m1)(e, u.default, d.A, !0),
-        l = (0, a.m1)(e, u.default, d.A, !1),
+        i = (0, a.m1)(e, c.default, d.A, !0),
+        l = (0, a.m1)(e, c.default, d.A, !1),
         o = [],
-        c = [i, l],
+        u = [i, l],
         _ = [];
-    e.isGuildVocal() && c.push(`!${l}`);
+    e.isGuildVocal() && u.push(`!${l}`);
     let E = s.A.getChannel(e.parent_id);
     if (null != E) {
-        let e = (0, a.m1)(E, u.default, d.A, !0),
-            t = (0, a.m1)(E, u.default, d.A, !1);
+        let e = (0, a.m1)(E, c.default, d.A, !0),
+            t = (0, a.m1)(E, c.default, d.A, !1);
         (_.push(e), _.push(t), o.push(e));
     }
     null != t && (_.push(t.name), o.push(t.name));
@@ -116,7 +116,7 @@ function C(e, t) {
         thumbnailURL: N((0, r.Y)(e, 128, !1)),
         rankingHint: e.type === g.rbe.DM ? 75 : 50,
         keywords: _,
-        alternateNames: c,
+        alternateNames: u,
         isUpdate: n,
     };
 }
@@ -157,7 +157,7 @@ function y(e) {
     let t = null != e ? s.A.getChannel(e) : void 0;
     if (null == t) return void p.resignActivity();
     let n = l.A.getGuild(t.guild_id),
-        i = (0, a.m1)(t, u.default, d.A, !0),
+        i = (0, a.m1)(t, c.default, d.A, !0),
         r = i + (null != n ? ` (${n.name})` : ""),
         o = [
             ...new Set([
@@ -169,7 +169,7 @@ function y(e) {
                         null != e.nicks && t.push(...Object.values(e.nicks)),
                         e.type === g.rbe.DM)
                     ) {
-                        let [n] = e.recipients.map(u.default.getUser).filter(E.Vq);
+                        let [n] = e.recipients.map(c.default.getUser).filter(E.Vq);
                         if (null != n) {
                             let e = f.Ay.getGlobalName(n);
                             (null != e && t.push(e), t.push(n.username), t.push("@" + n.username));
@@ -183,10 +183,10 @@ function y(e) {
                 })(t),
             ]),
         ],
-        c = g.BVt.CHANNEL(t.guild_id, t.id),
+        u = g.BVt.CHANNEL(t.guild_id, t.id),
         _ = {
-            webpageURL: `${g.qF7.BASE_URL}${c}`,
-            relatedUniqueIdentifier: c,
+            webpageURL: `${g.qF7.BASE_URL}${u}`,
+            relatedUniqueIdentifier: u,
             eligibleForHandoff: !0,
             eligibleForSearch: !0,
             title: r,
@@ -240,7 +240,7 @@ class D extends i.A {
         USER_UPDATE: this.handleUserUpdate,
     };
     handleInit() {
-        (y(c.Ay.getCurrentlySelectedChannelId()),
+        (y(u.Ay.getCurrentlySelectedChannelId()),
             S() && p.clearSearchIndex(),
             T() &&
                 (function () {

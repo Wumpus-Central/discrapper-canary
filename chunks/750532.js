@@ -52,8 +52,8 @@ function M(e) {
         Z = G?.productLine === _.EZt.SOCIAL_LAYER_GAME_ITEM,
         q = F === x.pn.CONFIRM && Y && (0, C.MW)({ isGift: B, giftRecipient: W, selectedPlanId: c }),
         z = (0, g.J)({ location: "PremiumUnifiedCheckoutCustomHeader", trackExposure: !1 }),
-        Q = F === x.pn.CONFIRM && z,
-        $ = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
+        $ = F === x.pn.CONFIRM && z,
+        Q = B && (0, A.Ik)(W) && F === x.pn.CONFIRM && null != H && !K && !Z,
         J = [x.pn.SKU_SELECT, x.pn.SELECT_FREE_SKU],
         X = null != F && !J.includes(F) && null != n,
         ee = i.useCallback(() => t(!1), [t]);
@@ -73,7 +73,7 @@ function M(e) {
                           skuName: null != c ? (0, v.RH)(c) : "",
                       }),
                   }))
-                : Q
+                : $
                   ? (e = (0, l.jsx)(s.rQ, {
                         alignCenter: !0,
                         gradientColor: "blue",
@@ -81,7 +81,7 @@ function M(e) {
                         title: b.intl.formatToPlainString(N.default.qDxWRO, { count: M }),
                         titleTextVariant: "heading-xl/semibold",
                     }))
-                  : $
+                  : Q
                     ? (e = (0, l.jsxs)("div", {
                           className: R.kL,
                           children: [
@@ -119,7 +119,7 @@ function M(e) {
                                 : (0, l.jsx)(s.rQ, { title: b.intl.string(b.t.q9EGps) })),
             e
         );
-    }, [H, ee, S, n, F, D, U, M, c, q, Q, $, V, X, B, W, k, L, w]);
+    }, [H, ee, S, n, F, D, U, M, c, q, $, Q, V, X, B, W, k, L, w]);
 }
 function L(e) {
     let { premiumDiscountPercent: t, isPremiumDiscountAppliedToCheckoutInvoice: n } = (0, d.t4)((e) => ({

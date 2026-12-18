@@ -1,4 +1,4 @@
-n.d(t, { PL: () => J, kO: () => Q, r3: () => $ });
+n.d(t, { PL: () => J, kO: () => $, r3: () => Q });
 var l = n(477900),
     i = n(582128),
     r = n(166532),
@@ -213,8 +213,8 @@ function z(e) {
           ? (0, l.jsx)(_.oO, {})
           : null;
 }
-let Q = { key: null, renderStep: (e) => (0, l.jsx)(q, { ...e }), options: { modalSizeGetter: () => "md" } },
-    $ = { key: null, renderStep: (e) => (0, l.jsx)(z, { ...e }) },
+let $ = { key: null, renderStep: (e) => (0, l.jsx)(q, { ...e }), options: { modalSizeGetter: () => "md" } },
+    Q = { key: null, renderStep: (e) => (0, l.jsx)(z, { ...e }) },
     J = [
         { key: r.pn.AWAITING_PURCHASE_TOKEN_AUTH, renderStep: () => (0, l.jsx)(y, {}) },
         { key: r.pn.AWAITING_AUTHENTICATION, renderStep: () => (0, l.jsx)(c, {}), options: { renderHeader: !0 } },

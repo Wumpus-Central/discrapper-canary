@@ -17,11 +17,11 @@ n.d(
             if (t) return null;
             let { dontShowAgain: o, lastShownAt: d } = r.Ay.getLargeLibraryPromptState();
             if (o) return null;
-            let c = Date.now();
-            if (!e && null != d && c - d < a.$c) return null;
-            let u = Object.values(r.Ay.getClips());
-            if (s(u) < a.yC) return null;
-            let _ = s((0, i.jD)(u, { scope: n, afterDays: l, now: c, excludedClipIds: r.Ay.getExportingClipIds() }));
+            let u = Date.now();
+            if (!e && null != d && u - d < a.$c) return null;
+            let c = Object.values(r.Ay.getClips());
+            if (s(c) < a.yC) return null;
+            let _ = s((0, i.jD)(c, { scope: n, afterDays: l, now: u, excludedClipIds: r.Ay.getExportingClipIds() }));
             return _ < a.qc ? null : { freedGb: Math.floor(_ / a.cF), afterDays: l };
         },
     },

@@ -22,18 +22,18 @@ n.d(
                 };
             let o = n.assets?.large_image != null || n.assets?.small_image != null,
                 d = n.assets?.large_text != null || n.assets?.small_text != null,
-                c = n.name ?? ("game_name" in e.extra ? e.extra.game_name : void 0),
-                u = n.details,
+                u = n.name ?? ("game_name" in e.extra ? e.extra.game_name : void 0),
+                c = n.details,
                 _ = n.state,
                 E = n.party;
             return {
-                isRich: o || d || null != u || null != _ || null != E,
+                isRich: o || d || null != c || null != _ || null != E,
                 user: t,
                 activity: n,
                 state: _,
-                details: u,
+                details: c,
                 party: E,
-                appName: c,
+                appName: u,
                 embeddedActivity: l,
             };
         },

@@ -15,7 +15,7 @@ function o(e, t, n) {
     };
 }
 let d = [l.TWILIGHT, l.DENIM, l.OCEAN, l.BLURPLE, l.OBSIDIAN, l.PLUM, l.FIRE, l.GOLD_DUST, l.MOSS, l.JADE],
-    c = {
+    u = {
         [l.TWILIGHT]: {
             id: l.TWILIGHT,
             darkAppearance: o("#69426A", "#111731", 100),
@@ -67,8 +67,8 @@ let d = [l.TWILIGHT, l.DENIM, l.OCEAN, l.BLURPLE, l.OBSIDIAN, l.PLUM, l.FIRE, l.
             lightAppearance: o("#C5F0D2", "#60ADB2", 50),
         },
     },
-    u = new Set(Object.values(l)),
-    _ = d.map((e) => c[e]);
+    c = new Set(Object.values(l)),
+    _ = d.map((e) => u[e]);
 function E(e, t) {
     return t === s.NJ.LIGHT ? e.lightAppearance : e.darkAppearance;
 }
@@ -116,7 +116,7 @@ n.d(
             return { color: A(h(e, t)), baseMix: f(70, 80) };
         },
         Yt: function (e) {
-            return null != e && u.has(e) ? c[e] : null;
+            return null != e && c.has(e) ? u[e] : null;
         },
         Z8: l,
         Zq: _,

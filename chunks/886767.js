@@ -233,8 +233,8 @@ function R(e) {
             priceOptions: Z,
             setCurrency: q,
             expressCheckoutVisibilityState: z,
-            isOrderLocked: Q,
-            refetchInvoicePreviews: $,
+            isOrderLocked: $,
+            refetchInvoicePreviews: Q,
         } = (0, C.t4)((e) => ({
             priceOptions: e.checkoutPriceOptions,
             setCurrency: e.setCheckoutCurrency,
@@ -250,9 +250,9 @@ function R(e) {
         } = z,
         { dropdownCurrencies: en, displayCurrency: el } = (0, P.Jn)(),
         ei = i.useCallback(() => {
-            (U(!0), $());
-        }, [$]),
-        er = i.useMemo(() => Q || ee || (h ?? !1), [Q, ee, h]),
+            (U(!0), Q());
+        }, [Q]),
+        er = i.useMemo(() => $ || ee || (h ?? !1), [$, ee, h]),
         { giftCardCheckboxProps: ea, disabled: es } = i.useMemo(
             () =>
                 null != M

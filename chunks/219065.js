@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(734057),
     o = n(696451),
     d = n(661670),
-    c = n(290863),
-    u = n(894768),
+    u = n(290863),
+    c = n(894768),
     _ = n(287809),
     E = n(403362),
     f = n(488926),
@@ -109,7 +109,7 @@ class m {
         let n = o.Ay.getMember(this.guildId, e),
             i = _.default.getUser(e),
             r = _.default.getCurrentUser(),
-            a = i?.id === r?.id ? u.A.getStatus() : c.A.getStatus(e, this.guildId),
+            a = i?.id === r?.id ? c.A.getStatus() : u.A.getStatus(e, this.guildId),
             s = null != i && null != t && f.$3({ permission: I.xBc.VIEW_CHANNEL, user: i, context: t }),
             l = a !== I.clD.OFFLINE && a !== I.clD.INVISIBLE ? (n?.hoistRoleId ?? "online") : "offline",
             d = n?.nick ?? h.Ay.getName(i);
@@ -134,14 +134,14 @@ function S(e) {
 class N extends a.Ay.Store {
     static displayName = "ThreadMemberListStore";
     initialize() {
-        (this.waitFor(l.A, o.Ay, d.A, c.A, u.A, _.default),
+        (this.waitFor(l.A, o.Ay, d.A, u.A, c.A, _.default),
             this.syncWith([d.A], () => {
                 let e = d.A.getSubscribedThreadIds(),
                     t = !1;
                 for (let n in p) e.has(n) || (delete p[n], (t = !0));
                 return t;
             }),
-            this.syncWith([u.A], () => T(_.default.getCurrentUser()?.id)));
+            this.syncWith([c.A], () => T(_.default.getCurrentUser()?.id)));
     }
     getMemberListVersion(e) {
         return p[e]?.version;

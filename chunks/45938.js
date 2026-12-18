@@ -7,8 +7,8 @@ var i,
     o = n(491509);
 n(153626);
 var d = n(419212),
-    c = n(287809),
-    u = n(129230),
+    u = n(287809),
+    c = n(129230),
     _ = n(403362),
     E = n(927578),
     f = n(257120),
@@ -44,7 +44,7 @@ function L(e) {
 }
 function b(e, t, n, i, r) {
     let a = p.intl.format(p.t["5zyz9y"], { onGoToLibrary: r });
-    return null != (n || i ? void 0 : e) ? a : null == t ? null : D(t, c.default.getCurrentUser());
+    return null != (n || i ? void 0 : e) ? a : null == t ? null : D(t, u.default.getCurrentUser());
 }
 function D(e, t) {
     if (429 === e.status) return p.intl.string(p.t.GX91jv);
@@ -79,7 +79,7 @@ n.d(
     {},
     {
         AK: function (e, t) {
-            u.default.track(h.HAw.GIFT_CODE_COPIED, { ...(0, o.A)(t, !1, !1), ...e.analyticsData });
+            c.default.track(h.HAw.GIFT_CODE_COPIED, { ...(0, o.A)(t, !1, !1), ...e.analyticsData });
         },
         GM: async function (e) {
             let {
@@ -97,7 +97,7 @@ n.d(
                     })
                 ).body;
                 return (
-                    u.default.track(
+                    c.default.track(
                         h.HAw.GIFT_CODE_RESOLVED,
                         {
                             resolved: !0,
@@ -113,7 +113,7 @@ n.d(
                     r
                 );
             } catch (t) {
-                throw (u.default.track(h.HAw.GIFT_CODE_RESOLVED, { resolved: !1, gift_code: e }), new l.A(t));
+                throw (c.default.track(h.HAw.GIFT_CODE_RESOLVED, { resolved: !1, gift_code: e }), new l.A(t));
             }
         },
         Ik: function (e) {

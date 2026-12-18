@@ -7,7 +7,7 @@ var i = n(561573),
 function d() {
     return "loading" === a.A.getFetchState(o.FYj);
 }
-function c() {
+function u() {
     if ("success" !== a.A.getFetchState(o.FYj)) return;
     let e = Date.now(),
         t = (function (e, t) {
@@ -23,7 +23,7 @@ n.d(
     t,
     {},
     {
-        X: c,
+        X: u,
         s: async function () {
             (d() &&
                 (await new Promise((e) => {
@@ -31,7 +31,7 @@ n.d(
                         d() || (a.A.removeChangeListener(t), e());
                     });
                 })),
-                c());
+                u());
         },
     },
 );

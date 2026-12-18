@@ -12,8 +12,8 @@ var i,
         (i.SIGN_FAILED = "sign_failed"),
         (i.NO_TOKEN = "no_token"),
         i),
-    c = (((r = {}).ATTRIBUTED = "attributed"), (r.NO_IMPRESSION = "no_impression"), (r.NOT_READY = "not_ready"), r);
-function u(e) {
+    u = (((r = {}).ATTRIBUTED = "attributed"), (r.NO_IMPRESSION = "no_impression"), (r.NOT_READY = "not_ready"), r);
+function c(e) {
     return `framework:${e ?? "none"}`;
 }
 n.d(
@@ -21,17 +21,17 @@ n.d(
     {},
     {
         $8: function (e, t, n) {
-            (s.A.increment({ name: a.K.IOS_ATTRIBUTION_IMPRESSION, tags: [`result:${e}`, u(t)] }),
+            (s.A.increment({ name: a.K.IOS_ATTRIBUTION_IMPRESSION, tags: [`result:${e}`, c(t)] }),
                 l.default.track(o.HAw.IOS_ATTRIBUTION_VIEW_RESOLVED, {
                     impression_id: n,
                     attribution_framework: t ?? "none",
                     attribution_result: e,
                 }));
         },
-        s5: c,
+        s5: u,
         vI: d,
         y9: function (e, t, n) {
-            (s.A.increment({ name: a.K.IOS_ATTRIBUTION_CLICK, tags: [`result:${e}`, u(t)] }),
+            (s.A.increment({ name: a.K.IOS_ATTRIBUTION_CLICK, tags: [`result:${e}`, c(t)] }),
                 l.default.track(o.HAw.IOS_ATTRIBUTION_CLICK_RESOLVED, {
                     impression_id: n,
                     attribution_framework: t ?? "none",

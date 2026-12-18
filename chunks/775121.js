@@ -6,8 +6,8 @@ var i = n(507392),
     l = n(549205),
     o = n(129230),
     d = n(723702),
-    c = n(649334),
-    u = n(652215);
+    u = n(649334),
+    c = n(652215);
 let _ = {},
     E = [],
     f = !1,
@@ -29,22 +29,22 @@ let _ = {},
         "mod+minus",
         "mod+0",
         "cmd+shift+/",
-    ].map((e) => e.replace("mod", c.Mu)),
+    ].map((e) => e.replace("mod", u.Mu)),
     I = () => [],
     p = [];
 function m(e) {
     let t = [];
     for (let n of Object.values(e)) null != n && t.push(...n.binds);
-    return t.map((e) => e.replace("mod", c.Mu));
+    return t.map((e) => e.replace("mod", u.Mu));
 }
 function g(e, t) {
-    return (n, i) => (o.default.track(u.HAw.KEYBOARD_SHORTCUT_USED, { shortcut_name: e, shortcut_combo: i }), t(n, i));
+    return (n, i) => (o.default.track(c.HAw.KEYBOARD_SHORTCUT_USED, { shortcut_name: e, shortcut_combo: i }), t(n, i));
 }
 function T(e) {
     let t = I();
     return (
         d.isPlatformEmbedded || (t = t.concat(h)),
-        e.binds.filter((e) => ((e = e.replace("mod", c.Mu)), 0 > t.indexOf(e)))
+        e.binds.filter((e) => ((e = e.replace("mod", u.Mu)), 0 > t.indexOf(e)))
     );
 }
 function S(e) {
@@ -75,9 +75,9 @@ function S(e) {
 (0, d.xl)() && new (r())(document.documentElement).bind("backspace", (e) => e.preventDefault());
 let N = {
     combokeys: A,
-    modKey: c.Mu,
-    altKey: c.Pe,
-    returnKey: c.wY,
+    modKey: u.Mu,
+    altKey: u.Pe,
+    returnKey: u.wY,
     getRegistrableBinds: T,
     setGetKeybindList(e) {
         I = e;

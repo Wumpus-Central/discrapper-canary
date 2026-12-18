@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(544743),
     d = n(164956),
-    c = n(152007),
-    u = n(95701),
+    u = n(152007),
+    c = n(95701),
     _ = n(661191),
     E = n(734057),
     f = n(71393),
@@ -146,7 +146,7 @@ class z extends s.Ay.PersistedStore {
     static displayName = "UserGuildSettingsStore";
     static persistKey = "collapsedGuilds";
     initialize(e) {
-        (this.waitFor(E.A, f.A, d.A, c.A, A.default),
+        (this.waitFor(E.A, f.A, d.A, u.A, A.default),
             null != e &&
                 ((S = e.useNewNotifications ?? !1),
                 "userGuildSettings" in e &&
@@ -228,7 +228,7 @@ class z extends s.Ay.PersistedStore {
         return this.getMessageNotifications(e.guild_id);
     }
     resolveUnreadSetting(e) {
-        if (u.Le.has(e.type) || (0, u.Gw)(e.type) || !S) return p.e.ALL_MESSAGES;
+        if (c.Le.has(e.type) || (0, c.Gw)(e.type) || !S) return p.e.ALL_MESSAGES;
         let t = this.getChannelUnreadSetting(e.guild_id, e.id);
         if (t !== p.e.UNSET) return t;
         if (null != e.parent_id) {

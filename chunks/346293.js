@@ -13,7 +13,7 @@ n.d(
                 postCompressionFileSizes: l,
                 postCompressionAggregateSize: o,
                 attachmentMimeTypes: d,
-                errorType: c,
+                errorType: u,
             } = e;
             return {
                 ...(void 0 !== n ? { channel_id: n } : {}),
@@ -25,7 +25,7 @@ n.d(
                 post_compression_file_sizes: l,
                 post_compression_aggregate_file_size: o,
                 attachment_mimetypes: d,
-                error_type: c,
+                error_type: u,
             };
         },
     },

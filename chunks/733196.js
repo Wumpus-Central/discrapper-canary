@@ -18,7 +18,7 @@ function d(e) {
         (e.status === l.Dmq.ACTIVE || e.status === l.Dmq.CANCELED)
     );
 }
-function c(e) {
+function u(e) {
     return e.currentPeriodEnd.getTime() - Date.now();
 }
 n.d(
@@ -26,10 +26,10 @@ n.d(
     {},
     {
         ZK: function (e) {
-            let t = c(e);
+            let t = u(e);
             return t > 0 && t <= s.b;
         },
-        cc: c,
+        cc: u,
         vY: d,
         zY: function (e, t) {
             return !e.hasFreePremium() && (0, i.YE)(e, a.PremiumTypes.TIER_2) && d(t);

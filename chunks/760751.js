@@ -6,14 +6,14 @@ var r = n(855986),
     l = n(194862),
     o = n(223273),
     d = n(327891),
-    c = n(129230),
-    u = n(927813),
+    u = n(129230),
+    c = n(927813),
     _ = n(403362),
     E = n(723702),
     f = n(661191),
     A = n(652215),
     h = n(705751);
-let I = u.A.Millis.DAY,
+let I = c.A.Millis.DAY,
     p = new l.A(),
     m = new Map(),
     g = new Map(),
@@ -26,7 +26,7 @@ let I = u.A.Millis.DAY,
     y = [],
     L = [],
     b = new Map(),
-    D = u.A.Millis.HOUR,
+    D = c.A.Millis.HOUR,
     v = new Set(),
     P = new Set(),
     M = (0, E.uF)() ? "win32" : (0, E.cX)() ? "darwin" : (0, E.j9)() ? "linux" : null,
@@ -225,7 +225,7 @@ class V extends r.Ay.PersistedStore {
         let i = e.id;
         v.has(i) ||
             (v.add(i),
-            c.default.track(A.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
+            u.default.track(A.HAw.GAME_APPLICATION_LOOKUP_FALLTHROUGH, {
                 application_id: i,
                 application_name: e.name ?? null,
                 match_type: t,
@@ -238,7 +238,7 @@ class V extends r.Ay.PersistedStore {
         if (P.has(i)) return;
         P.add(i);
         let r = null != n && "" !== n;
-        c.default.track(A.HAw.GAME_NAME_MATCH_FALLBACK, {
+        u.default.track(A.HAw.GAME_NAME_MATCH_FALLBACK, {
             matched_name: e,
             matched_game_id: t.id,
             exe_name: r ? (x(n) ?? null) : null,
@@ -251,7 +251,7 @@ class V extends r.Ay.PersistedStore {
             a = Date.now();
         (null == r || a - r >= D) &&
             (b.set(i, a),
-            c.default.track(A.HAw.GAME_BLOCKLIST_TRIGGERED, {
+            u.default.track(A.HAw.GAME_BLOCKLIST_TRIGGERED, {
                 block_type: t,
                 matched_entry: n,
                 game_name: e.gameName ?? e.origGameName,

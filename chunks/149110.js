@@ -179,7 +179,7 @@ function L(e) {
     let t = (0, j.zk)(e);
     return (0, j.Tc)() && t.visualViewport ? { x: t.visualViewport.offsetLeft, y: t.visualViewport.offsetTop } : N;
 }
-function U(e, t, n, r) {
+function I(e, t, n, r) {
     var i;
     (void 0 === t && (t = !1), void 0 === n && (n = !1));
     let a = e.getBoundingClientRect(),
@@ -214,13 +214,13 @@ function U(e, t, n, r) {
     }
     return E({ width: d, height: h, x: c, y: f });
 }
-function I(e, t) {
+function U(e, t) {
     let n = (0, j.CP)(e).scrollLeft;
-    return t ? t.left + n : U((0, j.ep)(e)).left + n;
+    return t ? t.left + n : I((0, j.ep)(e)).left + n;
 }
 function F(e, t) {
     let n = e.getBoundingClientRect();
-    return { x: n.left + t.scrollLeft - I(e, n), y: n.top + t.scrollTop };
+    return { x: n.left + t.scrollLeft - U(e, n), y: n.top + t.scrollTop };
 }
 let Y = new Set(["absolute", "fixed"]);
 function $(e, t, n) {
@@ -240,7 +240,7 @@ function $(e, t, n) {
                 let e = (0, j.Tc)();
                 (!e || (e && "fixed" === t)) && ((u = i.offsetLeft), (s = i.offsetTop));
             }
-            let l = I(r);
+            let l = U(r);
             if (l <= 0) {
                 let e = r.ownerDocument,
                     t = e.body,
@@ -259,13 +259,13 @@ function $(e, t, n) {
             (a = r.ownerDocument.body),
             (u = o(t.scrollWidth, t.clientWidth, a.scrollWidth, a.clientWidth)),
             (s = o(t.scrollHeight, t.clientHeight, a.scrollHeight, a.clientHeight)),
-            (l = -n.scrollLeft + I(r)),
+            (l = -n.scrollLeft + U(r)),
             (c = -n.scrollTop),
             "rtl" === (0, j.L9)(a).direction && (l += o(t.clientWidth, a.clientWidth) - u),
             (i = { width: u, height: s, x: l, y: c }));
     } else if ((0, j.vq)(t)) {
         let e, r, a, o, u, s;
-        ((r = (e = U(t, !0, "fixed" === n)).top + t.clientTop),
+        ((r = (e = I(t, !0, "fixed" === n)).top + t.clientTop),
             (a = e.left + t.clientLeft),
             (o = (0, j.sb)(t) ? z(t) : l(1)),
             (u = t.clientWidth * o.x),
@@ -313,7 +313,7 @@ let H = {
             f = l(0),
             d = (0, j.sb)(r);
         if ((d || (!d && !a)) && (("body" !== (0, j.mq)(r) || (0, j.ZU)(o)) && (s = (0, j.CP)(r)), (0, j.sb)(r))) {
-            let e = U(r);
+            let e = I(r);
             ((c = z(r)), (f.x = e.x + r.clientLeft), (f.y = e.y + r.clientTop));
         }
         let h = !o || d || a ? l(0) : F(o, s);
@@ -391,15 +391,15 @@ let H = {
                 let r = (0, j.sb)(t),
                     i = (0, j.ep)(t),
                     a = "fixed" === n,
-                    o = U(e, !0, a, t),
+                    o = I(e, !0, a, t),
                     u = { scrollLeft: 0, scrollTop: 0 },
                     s = l(0);
                 if (r || (!r && !a))
                     if ((("body" !== (0, j.mq)(t) || (0, j.ZU)(i)) && (u = (0, j.CP)(t)), r)) {
-                        let e = U(t, !0, a, t);
+                        let e = I(t, !0, a, t);
                         ((s.x = e.x + t.clientLeft), (s.y = e.y + t.clientTop));
-                    } else i && (s.x = I(i));
-                a && !r && i && (s.x = I(i));
+                    } else i && (s.x = U(i));
+                a && !r && i && (s.x = U(i));
                 let c = !i || r || a ? l(0) : F(i, u);
                 return {
                     x: o.left + u.scrollLeft - s.x - c.x,
@@ -512,11 +512,11 @@ function V(e, t, n, r) {
         })),
         h && !d && v.observe(h),
         v.observe(t));
-    let g = d ? U(e) : null;
+    let g = d ? I(e) : null;
     return (
         d &&
             (function t() {
-                let r = U(e);
+                let r = I(e);
                 (g && !q(g, r) && n(), (g = r), (i = requestAnimationFrame(t)));
             })(),
         n(),
@@ -705,12 +705,12 @@ let G = function (e) {
                     let z = h(c),
                         N = g(y),
                         L = h(y) === y,
-                        U = await (null == v.isRTL ? void 0 : v.isRTL(E.floating)),
-                        I = C || (L || !M ? [O(y)] : ((u = O(y)), [_(y), u, _(u)])),
+                        I = await (null == v.isRTL ? void 0 : v.isRTL(E.floating)),
+                        U = C || (L || !M ? [O(y)] : ((u = O(y)), [_(y), u, _(u)])),
                         F = "none" !== j;
                     !C &&
                         F &&
-                        I.push(
+                        U.push(
                             ...((s = p(y)),
                             (l = (function (e, t, n) {
                                 switch (e) {
@@ -724,16 +724,16 @@ let G = function (e) {
                                     default:
                                         return [];
                                 }
-                            })(h(y), "start" === j, U)),
+                            })(h(y), "start" === j, I)),
                             s && ((l = l.map((e) => e + "-" + s)), M && (l = l.concat(l.map(_)))),
                             l),
                         );
-                    let Y = [y, ...I],
+                    let Y = [y, ...U],
                         $ = await A(t, D),
                         Z = [],
                         W = (null == (r = f.flip) ? void 0 : r.overflows) || [];
                     if ((T && Z.push($[z]), P)) {
-                        let e = b(c, m, U);
+                        let e = b(c, m, I);
                         Z.push($[e[0]], $[e[1]]);
                     }
                     if (((W = [...W, { placement: c, overflows: Z }]), !Z.every((e) => e <= 0))) {

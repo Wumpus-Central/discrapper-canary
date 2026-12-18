@@ -1,26 +1,26 @@
-var n = r(477900),
-    a = r(582128),
-    s = r(305866),
-    l = r(192308),
-    u = r(858899),
-    o = r(43990),
-    i = r(331322),
-    c = r(866665),
-    d = r(408278),
-    p = r(32880),
-    f = r(564218),
-    h = r(817784),
-    m = r(146587);
-function _() {
-    let e = a.useRef(null),
-        t = a.useRef(null),
-        { setFocusLockDisabled: i } = a.useContext(s.M),
-        [c, d] = a.useState(!1),
-        p = a.useCallback(() => {
-            (window.removeEventListener("focus", p), i?.(!1));
-        }, [i]);
+var r = n(477900),
+    s = n(582128),
+    a = n(305866),
+    l = n(192308),
+    i = n(858899),
+    u = n(43990),
+    o = n(331322),
+    d = n(866665),
+    c = n(408278),
+    p = n(32880),
+    h = n(564218),
+    f = n(817784),
+    m = n(146587);
+function g() {
+    let e = s.useRef(null),
+        t = s.useRef(null),
+        { setFocusLockDisabled: o } = s.useContext(a.M),
+        [d, c] = s.useState(!1),
+        p = s.useCallback(() => {
+            (window.removeEventListener("focus", p), o?.(!1));
+        }, [o]);
     return (
-        a.useEffect(() => {
+        s.useEffect(() => {
             let t = e.current;
             return (
                 t?.addEventListener("cancel", p),
@@ -29,19 +29,19 @@ function _() {
                 }
             );
         }, [p]),
-        (0, n.jsxs)(n.Fragment, {
+        (0, r.jsxs)(r.Fragment, {
             children: [
-                (0, n.jsx)(o.$, {
+                (0, r.jsx)(u.$, {
                     buttonRef: t,
                     variant: "secondary",
                     size: "sm",
-                    text: m.intl.string(h.default.YOqDDO),
-                    loading: c,
+                    text: m.intl.string(f.default.YOqDDO),
+                    loading: d,
                     onClick: function () {
-                        (i?.(!0), window.addEventListener("focus", p, { once: !0 }), e.current?.click());
+                        (o?.(!0), window.addEventListener("focus", p, { once: !0 }), e.current?.click());
                     },
                 }),
-                (0, n.jsx)("input", {
+                (0, r.jsx)("input", {
                     ref: e,
                     hidden: !0,
                     "aria-hidden": !0,
@@ -50,30 +50,30 @@ function _() {
                     accept: ".json,application/json",
                     onChange: async function (e) {
                         p();
-                        let a = e.target.files?.[0];
-                        if (((e.target.value = ""), null != a)) {
-                            d(!0);
+                        let s = e.target.files?.[0];
+                        if (((e.target.value = ""), null != s)) {
+                            c(!0);
                             try {
-                                let { importLaunchTrace: e } = await r.e(436584).then(r.bind(r, 467611)),
-                                    s = await e(a);
+                                let { importLaunchTrace: e } = await n.e(436584).then(n.bind(n, 467611)),
+                                    a = await e(s);
                                 if (null == t.current) return;
                                 (0, l.mM)(async () => {
-                                    let { ConjurePerfTraceModalView: e } = await r.e(510016).then(r.bind(r, 918723));
-                                    return (r) =>
-                                        (0, n.jsx)(e, {
-                                            ...r,
-                                            trace: s,
+                                    let { ConjurePerfTraceModalView: e } = await n.e(510016).then(n.bind(n, 918723));
+                                    return (n) =>
+                                        (0, r.jsx)(e, {
+                                            ...n,
+                                            trace: a,
                                             returnRef: t,
-                                            headerAction: (0, n.jsx)(_, {}),
+                                            headerAction: (0, r.jsx)(g, {}),
                                         });
                                 });
                             } catch (e) {
-                                (0, u.P0)({
+                                (0, i.P0)({
                                     text: e instanceof Error ? e.message : "Could not open this launch trace.",
                                     variant: "critical",
                                 });
                             } finally {
-                                d(!1);
+                                c(!1);
                             }
                         }
                     },
@@ -82,37 +82,37 @@ function _() {
         })
     );
 }
-r.d(
+n.d(
     t,
     {},
     {
         A: function (e) {
-            let { record: t, children: a } = e,
-                s = m.intl.string(h.default.PS0IEO);
-            return (0, n.jsxs)(i.B, {
+            let { record: t, children: s } = e,
+                a = m.intl.string(f.default.PS0IEO);
+            return (0, r.jsxs)(o.B, {
                 direction: "horizontal",
                 align: "center",
                 gap: 8,
                 fullWidth: !1,
                 children: [
-                    (0, n.jsx)(_, {}),
+                    (0, r.jsx)(g, {}),
                     null != t
-                        ? (0, n.jsx)(c.m, {
-                              text: s,
+                        ? (0, r.jsx)(d.m, {
+                              text: a,
                               ariaHidden: !0,
-                              children: (0, n.jsx)(d.K, {
+                              children: (0, r.jsx)(c.K, {
                                   icon: p.DownloadIcon,
                                   size: "sm",
                                   variant: "icon-only",
-                                  "aria-label": s,
+                                  "aria-label": a,
                                   onClick: () =>
                                       (async function (e) {
                                           try {
-                                              let { exportLaunchTrace: t } = await r.e(436584).then(r.bind(r, 467611)),
-                                                  n = new Blob([t(e)], { type: "application/json" });
-                                              await (0, f.H)(n, "app-launch-trace.json");
+                                              let { exportLaunchTrace: t } = await n.e(436584).then(n.bind(n, 467611)),
+                                                  r = new Blob([t(e)], { type: "application/json" });
+                                              await (0, h.H)(r, "app-launch-trace.json");
                                           } catch {
-                                              (0, u.P0)({
+                                              (0, i.P0)({
                                                   text: "Could not save this launch trace. Try exporting it again.",
                                                   variant: "critical",
                                               });
@@ -121,10 +121,10 @@ r.d(
                               }),
                           })
                         : null,
-                    a,
+                    s,
                 ],
             });
         },
-        y: _,
+        y: g,
     },
 );

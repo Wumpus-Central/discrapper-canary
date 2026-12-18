@@ -18,8 +18,8 @@ var i = n(582128),
     l = n(306173),
     o = n(73153),
     d = n(686757),
-    c = n(53943);
-let u = [
+    u = n(53943);
+let c = [
     "notification_clicked",
     "experiment_user_triggered",
     "experiment_dm_triggered",
@@ -161,7 +161,7 @@ let O = {
     },
     R = () => h.O.NONE;
 function y(e) {
-    u.includes(e) || f.A.addBreadcrumb({ category: "analytics", message: e });
+    c.includes(e) || f.A.addBreadcrumb({ category: "analytics", message: e });
 }
 let L = (0, a.trackMaker)({ addBreadcrumb: y, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
 function b(e) {
@@ -218,7 +218,7 @@ function b(e) {
 function D(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
     (_.default.isLoggingAnalyticsEvents && console.info("AnalyticsUtils.track(...):", e, t),
-        n ? c.z8("Analytics", e, t) : c.z8("Analytics", e));
+        n ? u.z8("Analytics", e, t) : u.z8("Analytics", e));
 }
 let v = (0, a.trackMaker)({ addBreadcrumb: y, analyticEventConfigs: O, dispatcher: o.h, TRACK_ACTION_NAME: "TRACK" });
 function P(e) {

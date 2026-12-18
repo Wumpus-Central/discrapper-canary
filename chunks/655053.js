@@ -9,16 +9,16 @@ n.d(
         i: function (e) {
             let { message: t, type: n, role: l } = e,
                 o = null == t || 0 === t.length || null == n,
-                [d, c] = r.useState(n ?? "info"),
-                [u, _] = r.useState(t ?? ""),
+                [d, u] = r.useState(n ?? "info"),
+                [c, _] = r.useState(t ?? ""),
                 [E, f] = r.useState(l ?? "status");
             return (
                 r.useEffect(() => {
-                    (null != n && c(n), null != t && _(t), null != l && f(l));
+                    (null != n && u(n), null != t && _(t), null != l && f(l));
                 }, [n, t, l]),
                 (0, i.jsx)("div", {
                     className: o ? s.sectionHidden : s.section,
-                    children: (0, i.jsx)(a.w, { type: d, hidden: o, message: u, role: E }),
+                    children: (0, i.jsx)(a.w, { type: d, hidden: o, message: c, role: E }),
                 })
             );
         },

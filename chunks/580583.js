@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(673383);
 let o = new Map(),
     d = new Set();
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "GameOrganizationInviteStore";
     getInvite(e) {
         return o.get(e) ?? null;
@@ -20,7 +20,7 @@ class c extends i.Ay.Store {
         return d;
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     GAME_ORGANIZATION_INVITE_RESOLVE: function (e) {
         let { code: t } = e;
         if (o.has(t)) return !1;
@@ -63,4 +63,4 @@ let u = new c(r.h, {
         (n ? i.add(t) : i.delete(t), (d = i));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

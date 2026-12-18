@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(115560),
     o = n(683063),
     d = n(939249),
-    c = n(265872),
-    u = n(565645),
+    u = n(265872),
+    c = n(565645),
     _ = n(149468),
     E = n(189551),
     f = n(129230),
@@ -46,7 +46,7 @@ n.d(
                 I = t.originalMatch?.[0],
                 [p, m] = r.useState(!1);
             function g(e) {
-                return (0, i.jsx)(u.A, {
+                return (0, i.jsx)(c.A, {
                     emojiName: t.name,
                     size: e ?? (t.jumboable ? "jumbo" : "default"),
                     src: t.src,
@@ -83,8 +83,8 @@ n.d(
                 });
             }
             return a
-                ? (0, i.jsx)(c.Y, {
-                      animation: c.Y.Animation.TRANSLATE,
+                ? (0, i.jsx)(u.Y, {
+                      animation: u.Y.Animation.TRANSLATE,
                       scrollBehavior: "close",
                       align: "center",
                       autoInvert: !0,
@@ -114,7 +114,7 @@ n.d(
                 [D, v] = r.useState(!1),
                 P = r.useRef(null);
             function M(e) {
-                return (0, i.jsx)(u.A, {
+                return (0, i.jsx)(c.A, {
                     emojiName: t.name,
                     size: e ?? (t.jumboable ? "jumbo" : "default"),
                     emojiId: t.emojiId,
@@ -163,8 +163,8 @@ n.d(
                 });
             }
             return a
-                ? (0, i.jsx)(c.Y, {
-                      animation: c.Y.Animation.FADE,
+                ? (0, i.jsx)(u.Y, {
+                      animation: u.Y.Animation.FADE,
                       scrollBehavior: "close",
                       align: "center",
                       onRequestClose: () => {

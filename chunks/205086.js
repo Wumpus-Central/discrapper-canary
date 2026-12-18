@@ -11,11 +11,11 @@ n.d(
     {
         n: function (e) {
             let { value: t, maxLength: n } = e,
-                { i18n: c } = (0, o.G9)(),
-                u = r.useContext(s._),
+                { i18n: u } = (0, o.G9)(),
+                c = r.useContext(s._),
                 _ = t?.length ?? 0;
             return (
-                (0, a.$)({ currentLength: _, maxLength: n, message: c.CHARACTER_COUNT_LIMIT_REACHED }),
+                (0, a.$)({ currentLength: _, maxLength: n, message: u.CHARACTER_COUNT_LIMIT_REACHED }),
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsxs)(d.E, {
@@ -27,8 +27,8 @@ n.d(
                         }),
                         null != n &&
                             (0, i.jsx)(l.A, {
-                                id: u?.trailingAuxiliaryContentId,
-                                children: c.CHARACTER_COUNT_A11Y_LABEL(n - _),
+                                id: c?.trailingAuxiliaryContentId,
+                                children: u.CHARACTER_COUNT_A11Y_LABEL(n - _),
                             }),
                     ],
                 })

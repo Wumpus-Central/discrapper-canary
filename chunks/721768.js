@@ -5,8 +5,8 @@ var i = n(284009),
     l = n(73153),
     o = n(46653),
     d = n(661191),
-    c = n(166862),
-    u = n(392054),
+    u = n(166862),
+    c = n(392054),
     _ = n(168186),
     E = n(652215);
 function f(e, t) {
@@ -25,13 +25,13 @@ n.d(
                 initialValues: s,
                 triggerSection: o,
                 queryLength: d,
-                sectionName: c,
+                sectionName: u,
                 query: _,
                 searchResultsPosition: E,
                 source: f,
                 commandOrigin: A,
             } = e;
-            (null != n && r()(n.inputType !== u.y$.PLACEHOLDER, "command should not be placeholder"),
+            (null != n && r()(n.inputType !== c.y$.PLACEHOLDER, "command should not be placeholder"),
                 l.h.dispatch({
                     type: "APPLICATION_COMMAND_SET_ACTIVE_COMMAND",
                     channelId: t,
@@ -41,7 +41,7 @@ n.d(
                     location: a,
                     triggerSection: o,
                     queryLength: d,
-                    sectionName: c,
+                    sectionName: u,
                     query: _,
                     searchResultsPosition: E,
                     source: f,
@@ -51,7 +51,7 @@ n.d(
         H2: f,
         WL: function (e, t, n) {
             r()(null != t.autocomplete, "Missing autocomplete context");
-            let { query: i, name: u } = t.autocomplete,
+            let { query: i, name: c } = t.autocomplete,
                 f = "";
             for (let e of (0, _.Ez)(n).interactionOptions ?? [])
                 ("focused" in e && e.focused) || (f += `${e.name}=${String(e.value)}\0`);
@@ -62,10 +62,10 @@ n.d(
                     nonce: A,
                     channelId: t.channel.id,
                     query: i,
-                    name: u,
+                    name: c,
                     contextKey: f,
                 }),
-                null == c.A.getAutocompleteChoices(t.channel.id, u, i) &&
+                null == u.A.getAutocompleteChoices(t.channel.id, c, i) &&
                     s.Bo.post({
                         url: E.Rsh.INTERACTIONS,
                         body: {

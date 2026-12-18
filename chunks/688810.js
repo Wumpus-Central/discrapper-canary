@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(435558),
     o = n.n(l);
 let d = r.createContext([]);
-function c(e, t) {
+function u(e, t) {
     if (0 === t.length) return e;
     let n = o().flatten(t);
     return [...e, ...n];
@@ -18,16 +18,16 @@ n.d(
             for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
             let [i, a] = r.useState(t),
                 l = r.useContext(d),
-                o = r.useMemo(() => c(l, i), [i, l]),
-                u = r.useMemo(() => c(l, i.slice(0, i.length - 1)), [i, l]);
+                o = r.useMemo(() => u(l, i), [i, l]),
+                c = r.useMemo(() => u(l, i.slice(0, i.length - 1)), [i, l]);
             return (
                 r.useEffect(() => {
                     s()(t, i) || a(t);
                 }, [t, i]),
                 {
                     analyticsLocations: o,
-                    sourceAnalyticsLocations: u,
-                    parentAnalyticsLocation: u[u.length - 1],
+                    sourceAnalyticsLocations: c,
+                    parentAnalyticsLocation: c[c.length - 1],
                     newestAnalyticsLocation: o[o.length - 1],
                 }
             );

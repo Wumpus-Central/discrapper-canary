@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(855986),
     o = n(866665),
     d = n(939249),
-    c = n(534514),
-    u = n(672979),
+    u = n(534514),
+    c = n(672979),
     _ = n(90644),
     E = n(432166),
     f = n(587895),
@@ -70,7 +70,7 @@ n.d(
                   : {
                         isSpotify: !1,
                         isEmbedded: !1,
-                        isGame: (0, u.A)(t),
+                        isGame: (0, c.A)(t),
                         name: t?.name ?? "",
                         type: t?.type ?? s.$.PLAYING,
                         applicationId: t?.application_id,
@@ -105,11 +105,11 @@ n.d(
                     : s
                       ? (0, i.jsx)(A.A, { game: r ?? n, className: N.Sl })
                       : null;
-            let c = a.large_image ?? a.small_image;
-            return null != c
+            let u = a.large_image ?? a.small_image;
+            return null != u
                 ? (0, i.jsx)("img", {
                       alt: a.large_text ?? "",
-                      src: (0, m.uD)(t.applicationId, c, [128, 128]),
+                      src: (0, m.uD)(t.applicationId, u, [128, 128]),
                       className: N.Sl,
                   })
                 : null;
@@ -121,7 +121,7 @@ n.d(
                     assets: r,
                     applicationId: s,
                     name: l,
-                    state: u,
+                    state: c,
                     syncId: _,
                     timestamps: f,
                     userId: A,
@@ -155,7 +155,7 @@ n.d(
                                 children: [
                                     null != l &&
                                         l.length > 0 &&
-                                        (0, i.jsx)(c.D, {
+                                        (0, i.jsx)(u.D, {
                                             variant: "heading-xs/medium",
                                             color: "text-strong",
                                             lineClamp: 1,
@@ -168,12 +168,12 @@ n.d(
                                                       })
                                                     : l,
                                         }),
-                                    null != u &&
-                                        u.length > 0 &&
+                                    null != c &&
+                                        c.length > 0 &&
                                         (0, i.jsx)("div", {
                                             className: a()(N.QJ, N.p9, N.Mo),
                                             children: (0, i.jsx)(p.A, {
-                                                artists: u,
+                                                artists: c,
                                                 canOpen: null != _,
                                                 linkClassName: N.QJ,
                                                 onOpenSpotifyArtist: (e) => (0, I.mN)(h, A, e),

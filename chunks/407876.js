@@ -5,8 +5,8 @@ var i = n(143236),
     l = n(509929),
     o = n(313034),
     d = n(972711),
-    c = n(652215),
-    u = n(381941);
+    u = n(652215),
+    c = n(381941);
 let _ = new s.A("UploaderBase.tsx");
 class E extends i.EventEmitter {
     id;
@@ -44,7 +44,7 @@ class E extends i.EventEmitter {
             t = (0, o.B)(this.files[0]?.item?.target);
         return this.files.length > t.getMaxAttachmentsCount()
             ? (_.log(`Too many attachments for ${this.id}`),
-              this._handleError({ code: c.t02.TOO_MANY_ATTACHMENTS }),
+              this._handleError({ code: u.t02.TOO_MANY_ATTACHMENTS }),
               !1)
             : e || this.checkTotalAttachmentSize();
     }
@@ -53,7 +53,7 @@ class E extends i.EventEmitter {
         return (
             !(this._fileSize() > e.getMaxTotalAttachmentSize()) ||
             (this.setUploadingTextForUI(),
-            this._handleError({ code: c.t02.ENTITY_TOO_LARGE, reason: { type: u.ty.POSTCOMPRESSION_SUM_TOO_LARGE } }),
+            this._handleError({ code: u.t02.ENTITY_TOO_LARGE, reason: { type: c.ty.POSTCOMPRESSION_SUM_TOO_LARGE } }),
             !1)
         );
     }
@@ -115,7 +115,7 @@ class E extends i.EventEmitter {
             this.emit("progress", this._file));
     };
     _handleException = (e, t) => {
-        this._handleError({ code: t, reason: { type: u.ty.ERROR_SOURCE_UNKNOWN, msg: e.toString() } });
+        this._handleError({ code: t, reason: { type: c.ty.ERROR_SOURCE_UNKNOWN, msg: e.toString() } });
     };
     _handleAborted = () => {
         this.clearProcessingMessageInterval();

@@ -12,54 +12,54 @@ var i,
 function d(e) {
     return null != e && ["started", "ready"].includes(e);
 }
-let c = {},
-    u = {};
+let u = {},
+    c = {};
 class _ extends r.Ay.Store {
     static displayName = "GuildOnboardingStore";
     shouldShowOnboarding(e) {
-        return !(e === l.ME || (0, s.s8)(e)) && !!d(c[e]);
+        return !(e === l.ME || (0, s.s8)(e)) && !!d(u[e]);
     }
     getOnboardingStatus(e) {
-        return c[e];
+        return u[e];
     }
     resetOnboardingStatus(e) {
-        ((c[e] = "started"), (u[e] = "cover"));
+        ((u[e] = "started"), (c[e] = "cover"));
     }
     getCurrentOnboardingStep(e) {
-        return u[e] ?? "cover";
+        return c[e] ?? "cover";
     }
 }
 let E = new _(a.h, {
     LOGOUT: function () {
-        ((c = {}), (u = {}));
+        ((u = {}), (c = {}));
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        (delete c[t.id], delete u[t.id]);
+        (delete u[t.id], delete c[t.id]);
     },
     GUILD_ONBOARDING_START: function (e) {
         let { guildId: t } = e;
-        c[t] = "started";
+        u[t] = "started";
     },
     GUILD_ONBOARDING_PROMPTS_FETCH_SUCCESS: function (e) {
         let { guildId: t, enabled: n } = e;
-        if ("started" !== c[t]) return !1;
-        n ? (c[t] = "ready") : (c[t] = "not_applicable");
+        if ("started" !== u[t]) return !1;
+        n ? (u[t] = "ready") : (u[t] = "not_applicable");
     },
     GUILD_ONBOARDING_PROMPTS_FETCH_FAILURE: function (e) {
         let { guildId: t } = e;
-        c[t] = "not_applicable";
+        u[t] = "not_applicable";
     },
     GUILD_ONBOARDING_COMPLETE: function (e) {
         let { guildId: t } = e;
-        c[t] = "completed";
+        u[t] = "completed";
     },
     GUILD_ONBOARDING_SET_STEP: function (e) {
         let { guildId: t, step: n } = e;
-        u[t] = n;
+        c[t] = n;
     },
     CONNECTION_OPEN: function () {
-        u = {};
+        c = {};
     },
 });
 n.d(t, {}, { $o: o, Ay: E, eg: d });

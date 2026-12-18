@@ -297,8 +297,8 @@ function Z(e) {
 }
 var q = n(503698),
     z = n.n(q),
-    Q = n(778712),
-    $ = n(123292),
+    $ = n(778712),
+    Q = n(123292),
     J = n(103557),
     X = n(966327),
     ee = n(7584),
@@ -327,7 +327,7 @@ function el(e) {
                             (0, l.jsxs)("div", {
                                 className: en.MT,
                                 children: [
-                                    (0, l.jsx)(X.A, { user: n, size: Q._3.SIZE_24 }),
+                                    (0, l.jsx)(X.A, { user: n, size: $._3.SIZE_24 }),
                                     (0, l.jsxs)("div", {
                                         className: en.rG,
                                         children: [
@@ -346,12 +346,12 @@ function el(e) {
                                         ],
                                     }),
                                     r
-                                        ? (0, l.jsx)($.Q, {
+                                        ? (0, l.jsx)(Q.Q, {
                                               variant: "critical",
                                               text: U.intl.string(U.t.MhoLHy),
                                               onClick: () => s(void 0),
                                           })
-                                        : (0, l.jsx)($.Q, {
+                                        : (0, l.jsx)(Q.Q, {
                                               text: U.intl.string(U.t.RoS6FI),
                                               onClick: () => s(U.intl.string(U.t.ZkOo1U)),
                                           }),
@@ -528,9 +528,9 @@ function ey(e) {
         Z = null != v && l.some((e) => K?.includes(e)) && null != v.discount,
         q = null != P && l.includes(P) ? (0, y.y8)(P, !1, x, Y) : void 0,
         z = null != V ? V.id : void 0,
-        Q = null != z && l.includes(z);
+        $ = null != z && l.includes(z);
     (i.useEffect(() => {
-        if (Q) return void d(z, { shouldUpdateQuantity: !1 });
+        if ($) return void d(z, { shouldUpdateQuantity: !1 });
         let e = !x && null != P && l.includes(P) ? P : null;
         if (null == G || x) d(e ?? l[0]);
         else if (null != G) {
@@ -538,11 +538,11 @@ function ey(e) {
             let e = ((t = G.id), (U ? l.find((e) => e === t) : void 0) ?? l.find((e) => e !== t));
             null != e && d(e);
         }
-    }, [Q, x, l, G, d, z, P, U]),
+    }, [$, x, l, G, d, z, P, U]),
         i.useEffect(() => {
             D && null != M && M.length > 0 && L(M);
         }, [M, L, D]));
-    let { ref: $, ...J } = (0, o._u)(),
+    let { ref: Q, ...J } = (0, o._u)(),
         X = V?.id != null ? (0, y.y8)(V.id, !1, x, Y) : void 0,
         { ipCountryCode: ee } = (0, ei.A)(),
         et = "HR" === ee && null != X && X.currency === eC.Yr.EUR,
@@ -558,10 +558,10 @@ function ey(e) {
         thePriceOptions: Y,
         shouldShowTrialOrDiscountLayout: el,
         shouldShowHRKEuroWarning: et,
-        shouldShowTotalInSubscriptionFlow: !A && !Z && Q && u,
-        canContinue: Q,
+        shouldShowTotalInSubscriptionFlow: !A && !Z && $ && u,
+        canContinue: $,
         isPrepaid: en,
-        radioGroupRef: $,
+        radioGroupRef: Q,
         radioGroupProps: J,
         isGift: x,
         giftRecipient: _,
@@ -858,7 +858,7 @@ function ej(e) {
             canContinue: q,
             trialPeriodCopy: z,
         } = ey({ selectedPlanId: n, priceOptions: a, planOptions: s, subscriptionPeriodEnd: o, showTotal: u }),
-        { discountAmountOff: Q, applicablePlan: $, discountOffer: J } = (0, h.t4)((e) => e.premiumDiscountInfo),
+        { discountAmountOff: $, applicablePlan: Q, discountOffer: J } = (0, h.t4)((e) => e.premiumDiscountInfo),
         X = (0, x.Cu)({ isGift: P, giftRecipient: R, planOptions: s }),
         ee = T.A.useConfig({ location: "PremiumSwitchPlanSelectBody" }, { autoTrackExposure: X }),
         et = X && ee;
@@ -960,9 +960,9 @@ function ej(e) {
                                 (0, l.jsx)("hr", { className: eg.RA }),
                             ],
                         });
-                    if (i && null != Q && null != D && null != $ && n === $) {
+                    if (i && null != $ && null != D && null != Q && n === Q) {
                         let e = f?.interval === w.WT.YEAR,
-                            t = (0, A.$g)(D.amount - Q, D.currency),
+                            t = (0, A.$g)(D.amount - $, D.currency),
                             n = (0, A.$g)(D.amount, D.currency);
                         return (0, l.jsxs)("div", {
                             children: [

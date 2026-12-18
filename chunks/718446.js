@@ -7,7 +7,7 @@ let o = /[_\s]|%20/g;
 function d(e) {
     return null == e ? "" : e.toLowerCase().replace(o, "-");
 }
-function c(e) {
+function u(e) {
     return Object.values(s.od).includes(e);
 }
 n.d(
@@ -22,7 +22,7 @@ n.d(
             let { path: t, search: n } = e,
                 [, , r, l] = t.split("?")[0].split("/"),
                 o = d(r),
-                u = [o, d(l)].filter(Boolean).join("/"),
+                c = [o, d(l)].filter(Boolean).join("/"),
                 _ = {
                     [s.od.ACCOUNT]: a.WebUserSettings.ACCOUNT_PANEL,
                     [s.od.ACCOUNT_STANDING]: a.WebUserSettings.ACCOUNT_STANDING_PANEL,
@@ -66,8 +66,8 @@ n.d(
                     [s.od.DEVELOPER_OPTIONS]: a.WebUserSettings.DEVELOPER_OPTIONS_PANEL,
                 };
             return {
-                target: (c(u) ? _[u] : void 0) ?? (c(o) ? _[o] : void 0),
-                path: u,
+                target: (u(c) ? _[c] : void 0) ?? (u(o) ? _[o] : void 0),
+                path: c,
                 params: (0, i.qg)(n ?? location.search),
             };
         },

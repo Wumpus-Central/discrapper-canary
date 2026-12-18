@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(949192),
     o = n(818348),
     d = n(146587);
-let c = new s.A("ClientBillingError"),
-    u = "staging" === window.GLOBAL_ENV.RELEASE_CHANNEL,
+let u = new s.A("ClientBillingError"),
+    c = "staging" === window.GLOBAL_ENV.RELEASE_CHANNEL,
     _ = {
         payment_method_confirmation: "PaymentMethodConfirmation",
         payment_confirmation: "PaymentConfirmation",
@@ -109,11 +109,11 @@ class O extends Error {
         let i = new O(e, t);
         "function" == typeof Error.captureStackTrace && Error.captureStackTrace(i, O.report);
         let r = i.getSentryOptions(n),
-            a = { fingerprint: r.fingerprint, tags: r.tags, ...(u ? { extra: r.extra } : {}) };
+            a = { fingerprint: r.fingerprint, tags: r.tags, ...(c ? { extra: r.extra } : {}) };
         return (
             i.shouldReport
-                ? (c.error("reporting error to Sentry:", i.name, a), (0, l.pM)(i, r))
-                : c.info("skipping Sentry report:", i.name, a),
+                ? (u.error("reporting error to Sentry:", i.name, a), (0, l.pM)(i, r))
+                : u.info("skipping Sentry report:", i.name, a),
             i
         );
     }

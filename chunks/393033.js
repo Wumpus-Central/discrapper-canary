@@ -5,8 +5,8 @@ var i = n(536637),
     l = n(46653),
     o = n(927813),
     d = n(661191),
-    c = n(739010),
-    u = n(239093),
+    u = n(739010),
+    c = n(239093),
     _ = n(652215),
     E = n(146587);
 let f = 182 * o.A.Millis.DAY;
@@ -15,7 +15,7 @@ n.d(
     {},
     {
         $r: function (e) {
-            if (e.actions.some((e) => e.action_type === c.X2.BAN)) return null;
+            if (e.actions.some((e) => e.action_type === u.X2.BAN)) return null;
             let t = e.max_expiration_time;
             if (null == t || !0 === e.has_indefinite_suspension) return null;
             try {
@@ -25,7 +25,7 @@ n.d(
             }
         },
         Jn: function (e) {
-            return e.type !== c.Xo.MESSAGE || ("" === e.content && 0 === e.attachments.length);
+            return e.type !== u.Xo.MESSAGE || ("" === e.content && 0 === e.attachments.length);
         },
         Q7: function (e) {
             return (0, s.u)(e.filename) || (0, s.AE)(e.filename) ? _.sbO.IS_SPOILER : 0;
@@ -53,22 +53,22 @@ n.d(
             if (null == e.fields) return;
             let t = e.fields.reduce((e, t) => ((e[t.rawName] = t.rawValue), e), {});
             return {
-                header: t[u.g0.HEADER] ?? "",
-                icon: t[u.g0.ICON_TYPE],
-                body: t[u.g0.BODY] ?? "",
-                ctas: (t[u.g0.CTAS] ?? "").split(",").filter((e) => "" !== e),
-                timestamp: parseFloat(t[u.g0.TIMESTAMP] ?? 0),
-                theme: t[u.g0.THEME],
-                learn_more_link: t[u.g0.LEARN_MORE_LINK],
-                classification_id: t[u.g0.CLASSIFICATION_ID],
+                header: t[c.g0.HEADER] ?? "",
+                icon: t[c.g0.ICON_TYPE],
+                body: t[c.g0.BODY] ?? "",
+                ctas: (t[c.g0.CTAS] ?? "").split(",").filter((e) => "" !== e),
+                timestamp: parseFloat(t[c.g0.TIMESTAMP] ?? 0),
+                theme: t[c.g0.THEME],
+                learn_more_link: t[c.g0.LEARN_MORE_LINK],
+                classification_id: t[c.g0.CLASSIFICATION_ID],
             };
         },
         l0: function (e) {
             return {
-                [u.Iv.DIDNT_VIOLATE_POLICY]: E.intl.string(E.t.mZffAi),
-                [u.Iv.TOO_STRICT_UNFAIR]: E.intl.string(E.t.wgZVAn),
-                [u.Iv.DONT_AGREE_PENALTY]: E.intl.string(E.t.eu8G4k),
-                [u.Iv.SOMETHING_ELSE]: E.intl.string(E.t.XU3s6r),
+                [c.Iv.DIDNT_VIOLATE_POLICY]: E.intl.string(E.t.mZffAi),
+                [c.Iv.TOO_STRICT_UNFAIR]: E.intl.string(E.t.wgZVAn),
+                [c.Iv.DONT_AGREE_PENALTY]: E.intl.string(E.t.eu8G4k),
+                [c.Iv.SOMETHING_ELSE]: E.intl.string(E.t.XU3s6r),
             }[e];
         },
         lr: function (e) {

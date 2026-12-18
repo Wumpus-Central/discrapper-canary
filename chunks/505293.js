@@ -7,8 +7,8 @@ var r = n(192308),
     l = n(495867),
     o = n(435558),
     d = n(451988),
-    c = n(73153),
-    u = n(401843),
+    u = n(73153),
+    c = n(401843),
     _ = n(439372),
     E = n(487329),
     f = n(601900),
@@ -23,7 +23,7 @@ var r = n(192308),
     N = n(652896),
     C = n(55010),
     O = n(652215);
-let R = (0, o.debounce)(u.a8, 1e3),
+let R = (0, o.debounce)(c.a8, 1e3),
     y = {},
     L = {},
     b = 3 * S.A.Millis.MINUTE,
@@ -50,18 +50,18 @@ function x(e, t) {
     let i = a.A.getStreamForUser(t, n.getGuildId());
     if (null == i) return !1;
     let r = (0, N._z)(i);
-    return !(r === P || a.A.isStreamMarkedFull(r)) && ((P = r), (0, u.A9)(i, { noFocus: !0 }), !0);
+    return !(r === P || a.A.isStreamMarkedFull(r)) && ((P = r), (0, c.A9)(i, { noFocus: !0 }), !0);
 }
 function k(e, t) {
     let n = t ?? p.A.getPreferredRegion();
-    null != n && n !== p.A.getRegion(g.A.getHostname(e)) && (0, u.dA)(e, n);
+    null != n && n !== p.A.getRegion(g.A.getHostname(e)) && (0, c.dA)(e, n);
 }
 function F(e, t) {
     if (g.A.getAllActiveStreamKeys().includes(e)) return;
     let n = L[e] ?? new d.Ep();
     ((L[e] = n),
         n.start(t ? v : D, () => {
-            c.h.dispatch({ type: "STREAM_TIMED_OUT", streamKey: e });
+            u.h.dispatch({ type: "STREAM_TIMED_OUT", streamKey: e });
         }));
 }
 class B extends _.A {
@@ -74,7 +74,7 @@ class B extends _.A {
             n ||
                 a.A.getAllActiveStreams().forEach((e) => {
                     let n = (0, N._z)(e);
-                    e.ownerId === s.default.getId() || (n !== t && (0, u.vN)(n, !1));
+                    e.ownerId === s.default.getId() || (n !== t && (0, c.vN)(n, !1));
                 }));
     };
     handleStreamStart = (e) => {
@@ -98,7 +98,7 @@ class B extends _.A {
             U(),
             i ||
                 (null != (t = g.A.getRTCConnection(n)?.getMediaEngineConnectionId()) &&
-                    c.h.dispatch({
+                    u.h.dispatch({
                         type: "MEDIA_ENGINE_CONNECTION_USER_STATS_RESET",
                         mediaEngineConnectionId: t,
                         userId: (0, N.Iy)(n).ownerId,
@@ -109,7 +109,7 @@ class B extends _.A {
         (G(n),
             t === O.H2B.STREAM_FULL &&
                 ((0, E.QW)({ type: E.iy.STREAM_FULL, ...(0, f.id)(n) }),
-                (0, u.Xi)(n, !1),
+                (0, c.Xi)(n, !1),
                 M.has(n) || (M.add(n), this.platformShowStreamFull())));
     };
     handleStreamClose = (e) => {
@@ -139,13 +139,13 @@ class B extends _.A {
                     if (!r && e.state !== O.XYD.ENDED) {
                         let t = (0, N._z)(e),
                             n = y[t] ?? new d.Ep();
-                        (n.start(b, () => (0, u.Xi)(t, !1)), (y[t] = n));
+                        (n.start(b, () => (0, c.Xi)(t, !1)), (y[t] = n));
                     }
                     if (r && e.state === O.XYD.ENDED) {
                         w((0, N._z)(e));
                         let n = a.A.getStreamForUser(t, i);
                         if (null == n || a.A.isStreamMarkedFull((0, N._z)(n))) return;
-                        (0, u.A9)(n);
+                        (0, c.A9)(n);
                     }
                 }
             }

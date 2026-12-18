@@ -5,8 +5,8 @@ var i = n(613412),
     l = n(46653),
     o = n(71393),
     d = n(129230),
-    c = n(4274),
-    u = n(499785),
+    u = n(4274),
+    c = n(499785),
     _ = n(21599),
     E = n(346542),
     f = n(555456),
@@ -74,7 +74,7 @@ n.d(
                     with_games: !!n?.withGames || void 0,
                     with_guild_experiments: !!n?.withGuildExperiments || void 0,
                 },
-                y = u.A.get({
+                y = c.A.get({
                     url: h.Rsh.INVITE(r),
                     signal: S.signal,
                     onRequestCreated: () => {
@@ -139,8 +139,8 @@ n.d(
                     },
                     (i) => {
                         let s = null != i.body && i.body.code === h.t02.USER_BANNED,
-                            o = (0, c.MU)(i.status),
-                            u = !O.started;
+                            o = (0, u.MU)(i.status),
+                            c = !O.started;
                         return (
                             429 === i.status && O.started && (0, f.R)((0, a.Cp)(i.headers, i.body)),
                             null != t &&
@@ -158,7 +158,7 @@ n.d(
                                     },
                                     { flush: !0 },
                                 ),
-                            { invite: null, code: e, banned: s, transient: o, status: i.status, rateLimitedLocally: u }
+                            { invite: null, code: e, banned: s, transient: o, status: i.status, rateLimitedLocally: c }
                         );
                     },
                 );

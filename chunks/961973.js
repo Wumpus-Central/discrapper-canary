@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(734057),
     o = n(417869),
     d = n(808728),
-    c = n(71393),
-    u = n(576705),
+    u = n(71393),
+    c = n(576705),
     _ = n(403362),
     E = n(488926),
     f = n(240248),
@@ -74,11 +74,11 @@ n.d(
             return i.Lt(n, p.D.STARTED_ONBOARDING) && !i.Lt(n, p.D.COMPLETED_ONBOARDING);
         },
         A2: function (e) {
-            return (0, r.bG)([c.A, u.A], () => {
-                let t = c.A.getGuild(e),
+            return (0, r.bG)([u.A, c.A], () => {
+                let t = u.A.getGuild(e),
                     n = !!t?.features.has(I.GuildFeatures.COMMUNITY),
-                    i = u.A.can(I.xBc.MANAGE_GUILD, t),
-                    r = u.A.can(I.xBc.MANAGE_ROLES, t);
+                    i = c.A.can(I.xBc.MANAGE_GUILD, t),
+                    r = c.A.can(I.xBc.MANAGE_ROLES, t);
                 return n && i && r;
             });
         },
@@ -175,10 +175,10 @@ n.d(
             );
         },
         rs: function (e) {
-            let t = c.A.getGuild(e),
+            let t = u.A.getGuild(e),
                 n = !!t?.features.has(I.GuildFeatures.COMMUNITY),
-                i = u.A.can(I.xBc.MANAGE_GUILD, t),
-                r = u.A.can(I.xBc.MANAGE_ROLES, t);
+                i = c.A.can(I.xBc.MANAGE_GUILD, t),
+                r = c.A.can(I.xBc.MANAGE_ROLES, t);
             return n && i && r;
         },
         sZ: T,

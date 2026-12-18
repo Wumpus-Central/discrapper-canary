@@ -12,8 +12,8 @@ var o = n(684013),
     E = n(613057),
     g = n(652215),
     p = n(392164);
-let C = ["207646673902501888"];
-function _(e) {
+let _ = ["207646673902501888"];
+function C(e) {
     return null != e && !!r.default.isOverlayOOPEnabledForPid(e) && s.A.isReady(e);
 }
 n.d(
@@ -36,7 +36,7 @@ n.d(
         d5: function (e) {
             return null == e
                 ? { lock: g.FXj, context: g.BRT.APP }
-                : _(e)
+                : C(e)
                   ? (o.A.setInputLocked(!1, e),
                     {
                         lock() {
@@ -57,10 +57,10 @@ n.d(
                 return ((e.authorization.scopes = new Set([E.LQ, E.kw])), Promise.resolve());
             if (null == n || "" === n)
                 return Promise.reject(new d.A({ closeCode: g.YI$.INVALID_CLIENTID }, "No Client ID Specified"));
-            let o = c.Ay.releaseChannel !== g.BIo.CANARY && !C.includes(n) && e.transport !== E.z4.POST_MESSAGE;
+            let o = c.Ay.releaseChannel !== g.BIo.CANARY && !_.includes(n) && e.transport !== E.z4.POST_MESSAGE;
             return (await (0, u.e2)(n, o, e.abortController.signal), (0, u.uM)(e, n, t));
         },
-        kS: _,
+        kS: C,
         l6: () =>
             (0, u.BB)((e) => {
                 let t = [];

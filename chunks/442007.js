@@ -101,16 +101,16 @@ n.d(
                         updated_at: l,
                         unpublished_at: o,
                         unpublish_settings: d,
-                        tenant_metadata: c,
-                        is_orbs_exclusive: u,
+                        tenant_metadata: u,
+                        is_orbs_exclusive: c,
                         ..._
                     } = t,
-                    E = c.collectibles ?? {};
+                    E = u.collectibles ?? {};
                 return new e({
                     ..._,
                     applicationId: n,
                     products: (_.products ?? []).map(a.A.fromServer),
-                    isOrbsExclusive: u,
+                    isOrbsExclusive: c,
                     createdAt: new Date(s),
                     updatedAt: new Date(l),
                     unpublishedAt: null != o ? new Date(o) : void 0,

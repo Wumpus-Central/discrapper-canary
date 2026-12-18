@@ -5,7 +5,7 @@ var i = n(439372),
     l = n(360729);
 let o = null,
     d = null;
-class c extends i.A {
+class u extends i.A {
     actions = {
         VOICE_STATE_UPDATES: (e) => this.handleVoiceStateUpdates(e),
         CONNECTION_RESUMED: () => this.handleConnectionResumed(),
@@ -16,9 +16,9 @@ class c extends i.A {
     handleVoiceStateUpdates(e) {
         let { voiceStates: t } = e;
         for (let e of t) {
-            let { userId: t, guildId: n, channelId: i, sessionId: l, oldChannelId: c } = e;
+            let { userId: t, guildId: n, channelId: i, sessionId: l, oldChannelId: u } = e;
             if (t !== r.default.getId()) {
-                null != c && c !== i && (0, a.WQ)(t, c);
+                null != u && u !== i && (0, a.WQ)(t, u);
                 continue;
             }
             if (l === r.default.getSessionId() && i !== o) {
@@ -38,5 +38,5 @@ class c extends i.A {
         null == o || null == d || (this.isExperimentEnabled(d, "CONNECTION_RESUMED") && (0, a.z5)(d, o));
     }
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

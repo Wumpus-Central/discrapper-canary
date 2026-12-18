@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(323384),
     o = n(602853),
     d = n(646514),
-    c = n(310784),
-    u = n.n(c),
+    u = n(310784),
+    c = n.n(u),
     _ = n(308050),
     E = n(998304),
     f = n(282435);
@@ -18,7 +18,7 @@ function h(e, t) {
 var I = n(59123);
 function p(e) {
     let t,
-        { applicationId: n, name: a, glyphSize: c, className: E, "aria-label": p } = e,
+        { applicationId: n, name: a, glyphSize: u, className: E, "aria-label": p } = e,
         {
             character: m,
             backgroundColor: g,
@@ -47,13 +47,13 @@ function p(e) {
             return {
                 character: i,
                 ...(function (e, t) {
-                    let n = u()(t);
+                    let n = c()(t);
                     function i(e, t) {
-                        return u().mix(n, e, t, "rgb");
+                        return c().mix(n, e, t, "rgb");
                     }
-                    let r = h(u()(e), i(u()(e), A)),
+                    let r = h(c()(e), i(c()(e), A)),
                         a = A;
-                    for (; a < 0.4 && 7 > u().deltaE(i(r, a), n);) a += 0.04;
+                    for (; a < 0.4 && 7 > c().deltaE(i(r, a), n);) a += 0.04;
                     return { backgroundColor: r.alpha(a).css(), foregroundColor: h(r, i(r, a)).hex() };
                 })(e, t),
             };
@@ -64,6 +64,6 @@ function p(e) {
         role: null != p ? "img" : void 0,
         "aria-label": p,
         "aria-hidden": null == p || void 0,
-        children: m ?? (0, i.jsx)(l.AppsIcon, { size: "custom", width: c, height: c, color: "currentColor" }),
+        children: m ?? (0, i.jsx)(l.AppsIcon, { size: "custom", width: u, height: u, color: "currentColor" }),
     });
 }

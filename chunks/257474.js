@@ -11,7 +11,7 @@ var i,
         (i[(i.DISPLAYS_ADVERTISEMENTS = 2)] = "DISPLAYS_ADVERTISEMENTS"),
         (i[(i.PARTNER_SDK_DATA_SHARING_MESSAGE = 3)] = "PARTNER_SDK_DATA_SHARING_MESSAGE"),
         i);
-class c extends l.G {
+class u extends l.G {
     constructor() {
         super("discord_protos.discord_kkv_store_value_models.v1.ApplicationUserRoleConnection", [
             { no: 1, name: "metadata", kind: "map", K: 9, V: { kind: "scalar", T: 9 } },
@@ -94,8 +94,8 @@ class c extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-new c();
-class u extends l.G {
+new u();
+class c extends l.G {
     constructor() {
         super("discord_protos.discord_kkv_store_value_models.v1.AcknowledgedApplicationDisclosure", [
             {
@@ -144,7 +144,7 @@ class u extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let _ = new u();
+let _ = new c();
 class E extends l.G {
     constructor() {
         super("discord_protos.discord_kkv_store_value_models.v1.AcknowledgedApplicationDisclosures", [

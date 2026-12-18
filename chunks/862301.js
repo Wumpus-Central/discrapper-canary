@@ -15,19 +15,19 @@ n.d(
                     fullWidth: l = !1,
                     children: o,
                     validation: d,
-                    className: c,
-                    ref: u,
+                    className: u,
+                    ref: c,
                     containerClassName: _,
                     ...E
                 } = e,
                 f = d?.hasError;
             return (0, i.jsx)(t ?? "div", {
-                ref: u,
+                ref: c,
                 className: a()(s.kL, _),
                 "data-full-width": l,
                 ...E,
                 children: (0, i.jsx)("div", {
-                    className: a()(s.iE, c),
+                    className: a()(s.iE, u),
                     "data-error": f,
                     "data-read-only": n,
                     "data-disabled": r,

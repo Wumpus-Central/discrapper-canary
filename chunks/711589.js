@@ -12,7 +12,7 @@ n.d(
         K: function (e) {
             let t = e?.channelId,
                 n = (0, i.bG)([s.A], () => s.A.getChannel(t), [t]),
-                [c, u] = (0, l.zP)(n),
+                [u, c] = (0, l.zP)(n),
                 { activeStream: _, isOwnStream: E } = (0, i.cf)(
                     [r.A, a.default],
                     () => ({
@@ -45,8 +45,8 @@ n.d(
                     }
                     let r = d.intl.string(d.t["7Xq/nV"]);
                     return { actionString: i ?? r, actionAriaLabel: `${r}: ${i ?? d.intl.string(d.t["9C444m"])}` };
-                })(E, f, u),
-                canWatch: c,
+                })(E, f, c),
+                canWatch: u,
                 isWatching: f,
                 channel: n,
             };

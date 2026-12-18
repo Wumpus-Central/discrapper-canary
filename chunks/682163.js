@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(561028),
     o = n(855986),
     d = n(646514),
-    c = n(939249),
-    u = n(866665);
+    u = n(939249),
+    c = n(866665);
 n(321073);
 var _ = n(113144),
     E = n.n(_),
@@ -82,7 +82,7 @@ class y extends r.PureComponent {
                 style: l = {},
                 textScale: o,
                 showTooltip: d,
-                tooltipPosition: u,
+                tooltipPosition: c,
                 onClick: _,
                 to: E,
                 badgeStrokeColor: f,
@@ -95,7 +95,7 @@ class y extends r.PureComponent {
                 ...C
             } = this.props,
             O = R[a],
-            y = null != _ ? c.D : "div",
+            y = null != _ ? u.D : "div",
             L = (0, m.Rb)(e);
         return (0, i.jsxs)(y, {
             className: s()(N.icon, t, (0, S.t)(N, "iconSize", a), {
@@ -114,7 +114,7 @@ class y extends r.PureComponent {
     renderTooltip() {
         let { guild: e, showTooltip: t, tooltipPosition: n } = this.props;
         return t
-            ? (0, i.jsx)(u.m, { text: e.name, position: n, "aria-label": !1, children: this.renderIcon() })
+            ? (0, i.jsx)(c.m, { text: e.name, position: n, "aria-label": !1, children: this.renderIcon() })
             : this.renderIcon();
     }
     render() {

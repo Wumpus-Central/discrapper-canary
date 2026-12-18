@@ -7,7 +7,7 @@ var i = n(613412),
 function d(e) {
     return (0, s.Ny)(e) ? { is_new_widget: !0 } : { is_new_widget: !1, widget_id: e };
 }
-function c(e) {
+function u(e) {
     let { guildId: t, widget: n, loadId: i, column: r, order: a } = e;
     return {
         guild_id: t,
@@ -23,7 +23,7 @@ n.d(
     {},
     {
         $c: function (e) {
-            a.default.track(l.HAw.SERVER_HUB_WIDGET_EMPTY_VIEWED, c(e));
+            a.default.track(l.HAw.SERVER_HUB_WIDGET_EMPTY_VIEWED, u(e));
         },
         Fh: function (e, t, n) {
             let { widgetCount: i, isNewHub: r } = n;
@@ -80,7 +80,7 @@ n.d(
             WHITEBOARD_SYSTEM_MESSAGE: "whiteboard_system_message",
         },
         b_: function (e) {
-            (0, r.x)({ type: o.z.VIEW, name: i.ImpressionNames.SERVER_HUB_WIDGET, properties: c(e) }, !1, !0);
+            (0, r.x)({ type: o.z.VIEW, name: i.ImpressionNames.SERVER_HUB_WIDGET, properties: u(e) }, !1, !0);
         },
         jM: function (e, t, n) {
             let { widget: i, widgetCount: r } = n;

@@ -5,8 +5,8 @@ var i = n(613412),
     l = n(403362),
     o = n(499785),
     d = n(933958),
-    c = n(652215);
-function u(e, t, n) {
+    u = n(652215);
+function c(e, t, n) {
     let { guildId: i } = n;
     (i === e || (null == i && null == e)) && t();
 }
@@ -23,10 +23,10 @@ n.d(
                     let e,
                         n,
                         i = new Promise((n) => {
-                            ((e = u.bind(null, t, n)), r.h.subscribe("EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS", e));
+                            ((e = c.bind(null, t, n)), r.h.subscribe("EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS", e));
                         }),
                         a = new Promise((e) => {
-                            ((n = u.bind(null, t, e)), r.h.subscribe("EMBEDDED_ACTIVITY_FETCH_SHELF_FAIL", n));
+                            ((n = c.bind(null, t, e)), r.h.subscribe("EMBEDDED_ACTIVITY_FETCH_SHELF_FAIL", n));
                         });
                     (await Promise.race([i, a]),
                         null != e && (r.h.unsubscribe("EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS", e), (e = void 0)),
@@ -38,7 +38,7 @@ n.d(
                 r.h.dispatch({ type: "EMBEDDED_ACTIVITY_FETCH_SHELF", guildId: t });
                 let e = void 0 !== t && "" !== t ? { guild_id: t } : void 0,
                     n = await o.A.get({
-                        url: c.Rsh.ACTIVITY_SHELF,
+                        url: u.Rsh.ACTIVITY_SHELF,
                         query: e,
                         trackedActionData: {
                             event: i.NetworkActionNames.EMBEDDED_ACTIVITIES_FETCH_SHELF,

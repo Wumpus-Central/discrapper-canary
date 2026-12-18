@@ -7,7 +7,7 @@ var r = n(206885),
 let l = { width: 768, height: 432 },
     o = !1,
     d = { development: [0, 0, 0, 0], canary: [1, 0, 30, 10], ptb: [1, 0, 1005, 2], stable: [1, 0, 9001, 2] };
-function c() {
+function u() {
     return !s.Ay?.isModuleVersionAtLeast?.("discord_hook", d);
 }
 n.d(
@@ -21,7 +21,7 @@ n.d(
         },
         Ty: l,
         YU: "overlay_default",
-        Zi: c,
+        Zi: u,
         db: function (e) {
             return !a.isPlatformEmbedded || (e.width >= l.width && e.height >= l.height);
         },
@@ -35,7 +35,7 @@ n.d(
         },
         kA: function () {
             let e = (0, a.uF)() && "arm64" === s.Ay.architecture;
-            return r.O && !e && !c();
+            return r.O && !e && !u();
         },
         sN: function (e) {
             return null != e && 0 !== e && -1 !== e;

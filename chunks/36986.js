@@ -1,5 +1,5 @@
-var n = r(488412);
-let a = {
+var r = n(488412);
+let s = {
     op: "op",
     ws: "op",
     turn: "op",
@@ -37,27 +37,27 @@ let a = {
     remix: "setup",
     repo: "setup",
 };
-function s(e, t) {
-    let r = e.attrs?.[t];
-    return "number" == typeof r ? r : 0;
+function a(e, t) {
+    let n = e.attrs?.[t];
+    return "number" == typeof n ? n : 0;
 }
 function l(e) {
     let t = { calls: 0, input: 0, output: 0, cacheRead: 0, cacheWrite: 0, costUsd: 0 };
-    for (let r of e.spans)
+    for (let n of e.spans)
         "model" ===
             (function (e) {
                 let t = e.name.search(/[.:]/);
                 return -1 === t ? e.name : e.name.slice(0, t);
-            })(r) &&
+            })(n) &&
             ((t.calls += 1),
-            (t.input += s(r, "in")),
-            (t.output += s(r, "out")),
-            (t.cacheRead += s(r, "cache_read")),
-            (t.cacheWrite += s(r, "cache_write")),
-            (t.costUsd += s(r, "cost_usd")));
+            (t.input += a(n, "in")),
+            (t.output += a(n, "out")),
+            (t.cacheRead += a(n, "cache_read")),
+            (t.cacheWrite += a(n, "cache_write")),
+            (t.costUsd += a(n, "cost_usd")));
     return t;
 }
-r.d(
+n.d(
     t,
     {},
     {
@@ -73,31 +73,31 @@ r.d(
                 { id: "platform", label: "Platform" },
                 { id: "other", label: "Other" },
             ],
-            categorize: (e, t) => a[t] ?? "other",
+            categorize: (e, t) => s[t] ?? "other",
             summary: function (e) {
                 let t = (function (e) {
                     let t = e.map(l);
-                    function r(e) {
-                        return t.reduce((t, r) => t + e(r), 0);
+                    function n(e) {
+                        return t.reduce((t, n) => t + e(n), 0);
                     }
                     return {
-                        calls: r((e) => e.calls),
-                        input: r((e) => e.input),
-                        output: r((e) => e.output),
-                        cacheRead: r((e) => e.cacheRead),
-                        cacheWrite: r((e) => e.cacheWrite),
-                        costUsd: r((e) => e.costUsd),
+                        calls: n((e) => e.calls),
+                        input: n((e) => e.input),
+                        output: n((e) => e.output),
+                        cacheRead: n((e) => e.cacheRead),
+                        cacheWrite: n((e) => e.cacheWrite),
+                        costUsd: n((e) => e.costUsd),
                     };
                 })(e);
                 return 0 === t.calls
                     ? null
                     : [
-                          (0, n.xo)(t.calls, "model call"),
-                          `${(0, n._y)(t.input)} in`,
-                          `${(0, n._y)(t.output)} out`,
-                          `${(0, n._y)(t.cacheRead)} cache read`,
-                          `${(0, n._y)(t.cacheWrite)} cache write`,
-                          (0, n.UK)(t.costUsd),
+                          (0, r.xo)(t.calls, "model call"),
+                          `${(0, r._y)(t.input)} in`,
+                          `${(0, r._y)(t.output)} out`,
+                          `${(0, r._y)(t.cacheRead)} cache read`,
+                          `${(0, r._y)(t.cacheWrite)} cache write`,
+                          (0, r.UK)(t.costUsd),
                       ].join(" \xb7 ");
             },
         },

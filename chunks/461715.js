@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(71393),
     o = n(994500),
     d = n(287809),
-    c = n(486020),
-    u = n(562153),
+    u = n(486020),
+    c = n(562153),
     _ = n(304162),
     E = n(652215),
     f = n(146587);
@@ -44,10 +44,10 @@ n.d(
             let I = (0, _.et)(t.thumbnail),
                 p = !h && t.has_media_attachment,
                 m = h ? f.intl.string(f.t.UsZEBI) : f.intl.string(f.t.ReFzYZ),
-                g = null != l ? u.Ay.getName(t.guild_id, t.channel_id, l) : void 0,
+                g = null != l ? c.Ay.getName(t.guild_id, t.channel_id, l) : void 0,
                 T = l?.getAvatarURL(n?.id, 40);
             (null == T || A !== t.guild_id) &&
-                (T = c.Ay.getGuildIconURL({ id: t.guild_id, icon: t.guild_icon, size: 40, canAnimate: !1 }));
+                (T = u.Ay.getGuildIconURL({ id: t.guild_id, icon: t.guild_icon, size: 40, canAnimate: !1 }));
             let S =
                     (function (e) {
                         if (null == e) return !1;

@@ -12,10 +12,10 @@ n.d(
         A: function (e) {
             let { node: t, showTooltip: n = !0, className: r } = e,
                 d = (0, l.A)(t),
-                c = (0, i.jsx)("span", { className: a()(o.vE, r), children: d });
+                u = (0, i.jsx)("span", { className: a()(o.vE, r), children: d });
             return !0 !== n
-                ? c
-                : (0, i.jsx)(s.m, { __unsupportedReactNodeAsText: t.full, ariaHidden: !0, children: c });
+                ? u
+                : (0, i.jsx)(s.m, { __unsupportedReactNodeAsText: t.full, ariaHidden: !0, children: u });
         },
     },
 );

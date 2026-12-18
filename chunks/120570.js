@@ -5,10 +5,10 @@ let s = null,
     l = 0,
     o = 0,
     d = null;
-function c() {
+function u() {
     ((s = null), (o = l));
 }
-class u extends a.A {
+class c extends a.A {
     static displayName = "SelectedConversationStore";
     initialize() {
         this.waitFor(r.A);
@@ -27,7 +27,7 @@ class u extends a.A {
         return ((o = l), e);
     }
 }
-let _ = new u(i.h, {
+let _ = new c(i.h, {
     SET_SELECTED_CONVERSATION: function (e) {
         let { channelId: t, conversationId: n } = e;
         s = { channelId: t, conversationId: n };
@@ -35,29 +35,29 @@ let _ = new u(i.h, {
     CLEAR_CONVERSATION_SELECTION: function (e) {
         let { channelId: t, conversationId: n } = e;
         if (s?.channelId !== t || (null != n && s.conversationId !== n)) return !1;
-        c();
+        u();
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         if (null == s || s.channelId === t) return !1;
-        c();
+        u();
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
         if (s?.channelId !== t.id) return !1;
-        c();
+        u();
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
         if (("unavailable" in t && !0 === t.unavailable) || null == s || null != r.A.getChannel(s.channelId)) return !1;
-        c();
+        u();
     },
     CONVERSATION_FOCUS_REQUEST: function (e) {
         let { messageId: t } = e;
         (l++, (d = { messageId: t ?? null }));
     },
     LOGOUT: function () {
-        c();
+        u();
     },
 });
 n.d(t, {}, { A: _ });

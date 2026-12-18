@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(73153),
     o = n(734057),
     d = n(661191),
-    c = n(207777),
-    u = n(969043);
+    u = n(207777),
+    c = n(969043);
 n(246943);
 var _ = n(652215);
 class E {
@@ -63,7 +63,7 @@ let f = new (class {
 function h(e, t) {
     let n = !1;
     (t.forEach((t) => {
-        let { loaded: i, firstMessage: r } = u.A.getMessage(t);
+        let { loaded: i, firstMessage: r } = c.A.getMessage(t);
         i || null != r || (f.request(e.id, t), (n = !0));
     }),
         n && null == A && (A = setTimeout(I, 0)));
@@ -97,7 +97,7 @@ n.d(
         OA: function (e) {
             let { enabled: t = !0, allowArchived: n = !1 } =
                     arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                { loaded: i, firstMessage: r } = (0, a.cf)([u.A], () => u.A.getMessage(e.id)),
+                { loaded: i, firstMessage: r } = (0, a.cf)([c.A], () => c.A.getMessage(e.id)),
                 s = (0, a.bG)([o.A], () => o.A.getChannel(e.parent_id));
             return (
                 t &&
@@ -108,7 +108,7 @@ n.d(
                         ? h(s, [e.id])
                         : (function (e, t) {
                               if (f.hasRequested(e.id, t)) return;
-                              let n = (0, c.S)(e.id),
+                              let n = (0, u.S)(e.id),
                                   i = n.findIndex((e) => e === t),
                                   r = n.slice(i, i + 5).filter((t) => !f.hasRequested(e.id, t));
                               h(e, r);
@@ -117,7 +117,7 @@ n.d(
             );
         },
         kB: function (e) {
-            h(e, (0, c.S)(e.id).slice(0, 10));
+            h(e, (0, u.S)(e.id).slice(0, 10));
         },
     },
 );

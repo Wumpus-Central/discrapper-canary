@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(334279),
     o = n(855986),
     d = n(73153),
-    c = n(557009),
-    u = n(189081),
+    u = n(557009),
+    c = n(189081),
     _ = n(674378),
     E = n(67480),
     f = n(682901);
@@ -22,7 +22,7 @@ let A = {},
     N = new Set(),
     C = {};
 function O(e) {
-    ((A[e.id] = c.A.createFromServer(e)),
+    ((A[e.id] = u.A.createFromServer(e)),
         null == I[e.sku_id] && (I[e.sku_id] = new Set()),
         null == p[e.application_id] && (p[e.application_id] = new Set()),
         null != e.subscription_id &&
@@ -31,7 +31,7 @@ function O(e) {
         I[e.sku_id].add(e.id));
 }
 function R(e) {
-    h[e.id] = c.A.createFromServer(e);
+    h[e.id] = u.A.createFromServer(e);
 }
 function y(e) {
     let { entitlements: t } = e;
@@ -43,7 +43,7 @@ function L(e) {
 class b extends o.il {
     static displayName = "EntitlementStore";
     initialize() {
-        this.syncWith([u.A], () => !0);
+        this.syncWith([c.A], () => !0);
     }
     get(e) {
         return A[e];
@@ -102,7 +102,7 @@ class b extends o.il {
                 if (null != n && n.isValid(e, E.A, i)) return !0;
             }
         if (N.has(n)) return !1;
-        let a = null != i ? u.A.getLibraryApplication(n, i) : u.A.getActiveLibraryApplication(n);
+        let a = null != i ? c.A.getLibraryApplication(n, i) : c.A.getActiveLibraryApplication(n);
         return !!(null != a && a.sku.id === t && (0, _.XZ)(a)) || null;
     }
     hasFetchedForApplicationIds(e) {

@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(626584),
     o = n(432005),
     d = n(661191),
-    c = n(636889);
-let u = (0, n(945810).mj)({
+    u = n(636889);
+let c = (0, n(945810).mj)({
     name: "2026-04-ensure-received-messages-added-in-order",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -19,7 +19,7 @@ function f(e) {
     return e.state === _.cmJ.SENDING || e.state === _.cmJ.SEND_FAILED;
 }
 function A() {
-    return u.getConfig({ location: "receiveMessage" }).enabled;
+    return c.getConfig({ location: "receiveMessage" }).enabled;
 }
 function h(e) {
     return f(e) || e.author?.id === "1";
@@ -614,8 +614,8 @@ class m {
             i = e.isAfter ?? !1,
             s = e.jump ?? null,
             l = e.hasMoreBefore ?? !1,
-            c = e.hasMoreAfter ?? !1,
-            u = e.avoidInitialScroll ?? !1,
+            u = e.hasMoreAfter ?? !1,
+            c = e.avoidInitialScroll ?? !1,
             f = e.cached ?? !1,
             A = r()(t)
                 .reverse()
@@ -650,9 +650,9 @@ class m {
                                   d.default.compare(e.id, a) > 0 &&
                                   d.default.extractTimestamp(e.id) >= l,
                           ),
-                c = t.length > 0 || r.length > 0 || o.length > 0;
+                u = t.length > 0 || r.length > 0 || o.length > 0;
             ((I = this.reset(A)),
-                !c || n || i || s?.messageId != null || s?.offset != null
+                !u || n || i || s?.messageId != null || s?.offset != null
                     ? E.info(
                           `loadComplete: resetting state for channelId=${this.channelId}, sending.length=${t.length}`,
                       )
@@ -668,7 +668,7 @@ class m {
                           (E.info(`loadComplete: merging with SENDING messages for channelId=${this.channelId}`),
                           (I = I.merge(t)))));
         }
-        let p = !f && I.cached && !u;
+        let p = !f && I.cached && !c;
         return I.mutate({
             ready: !0,
             loadingMore: !1,
@@ -678,11 +678,11 @@ class m {
             jumpedToPresent: s?.present ?? !1,
             jumpTargetId: s?.messageId ?? null,
             jumpTargetOffset: null != s && null != s.messageId && null != s.offset ? s.offset : 0,
-            jumpSequenceId: null == s || u ? I.jumpSequenceId : I.jumpSequenceId + 1,
+            jumpSequenceId: null == s || c ? I.jumpSequenceId : I.jumpSequenceId + 1,
             jumpReturnTargetId: s?.returnMessageId ?? null,
             onJumpComplete: s?.onJumpComplete ?? null,
             hasMoreBefore: null == s && i ? I.hasMoreBefore : l,
-            hasMoreAfter: null == s && n ? I.hasMoreAfter : c,
+            hasMoreAfter: null == s && n ? I.hasMoreAfter : u,
             cached: f,
             hasFetched: e.hasFetched,
             error: !1,
@@ -694,7 +694,7 @@ class m {
         (0, s.D)(e);
         let n = e.map((e) => I(this, e)).reverse(),
             i = this._array.filter((e) => !n.some((t) => t.id === e.id));
-        (i.filter((e) => !f(e)).forEach((e) => c.Yr(n, e, (e, t) => d.default.compare(e.id, t.id))),
+        (i.filter((e) => !f(e)).forEach((e) => u.Yr(n, e, (e, t) => d.default.compare(e.id, t.id))),
             n.push(...i.filter(f)));
         let r = !t && this.cached;
         return this.reset(n).mutate({

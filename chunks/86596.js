@@ -6,8 +6,8 @@ var r = n(284009),
     l = n.n(s),
     o = n(855986),
     d = n(205693),
-    c = n(73153),
-    u = n(787763);
+    u = n(73153),
+    c = n(787763);
 n(321073);
 var _ = n(499979),
     E = n(451988),
@@ -300,12 +300,12 @@ class X extends f.A {
         channelId: s,
     }) {
         let o = (0, H.Iy)(t),
-            { guildId: d, channelId: u } = o;
+            { guildId: d, channelId: c } = o;
         (super({
             userId: b.default.getId(),
             sessionId: e,
             guildId: d,
-            channelId: u,
+            channelId: c,
             context: K.x.STREAM,
             streamServerId: n,
             streamChannelId: s,
@@ -318,7 +318,7 @@ class X extends f.A {
             (this.analyticsContext = r),
             (this.updateVideoStreamId = l().debounce((e, t) => {
                 let { guildId: n, channelId: i, ownerId: r } = (0, H.Iy)(this.streamKey);
-                c.h.dispatch({
+                u.h.dispatch({
                     type: "RTC_CONNECTION_VIDEO",
                     guildId: n,
                     channelId: i,
@@ -432,12 +432,12 @@ class X extends f.A {
             e.includes(this.streamContext.ownerId) && this.applyReceiverAvSync();
         }),
             this.on(A.q.State, (e, t, n) => {
-                (c.h.dispatch({ type: "RTC_CONNECTION_STATE", state: e, ...t, ...n, streamKey: this.streamKey }),
+                (u.h.dispatch({ type: "RTC_CONNECTION_STATE", state: e, ...t, ...n, streamKey: this.streamKey }),
                     e === F.S7L.RTC_CONNECTED &&
                         (this.applyReceiverAvSync(),
                         this._connection?.on(
                             d.yq.ScreenshareFinish,
-                            (e, t, n, i, r, a, s, l, o, d, c, u, _, E, f, A, h, I, p, m, T, S, N, C, O, y) => {
+                            (e, t, n, i, r, a, s, l, o, d, u, c, _, E, f, A, h, I, p, m, T, S, N, C, O, y) => {
                                 let L = this.analyticsContext.getStreamApplicationFromHistory(
                                     this.screenshareFinishedCount,
                                 );
@@ -445,7 +445,7 @@ class X extends f.A {
                                 let { gameName: b, gameId: D, exe: v, distributor: P } = (0, g.wH)(L),
                                     M = this.getMediaSessionId(),
                                     U = this.getRTCConnectionId(),
-                                    w = (d ?? 0) + (c ?? 0) + (u ?? 0) + (_ ?? 0) + (E ?? 0);
+                                    w = (d ?? 0) + (u ?? 0) + (c ?? 0) + (_ ?? 0) + (E ?? 0);
                                 (0, R.w)().then((g) => {
                                     let R =
                                             null != g
@@ -480,8 +480,8 @@ class X extends f.A {
                                         hybrid_gdi_bitblt_frames: l,
                                         hybrid_gdi_printwindow_frames: o,
                                         hybrid_graphics_capture_frames_unique: d,
-                                        hybrid_dxgi_frames_unique: c,
-                                        hybrid_videohook_frames_unique: u,
+                                        hybrid_dxgi_frames_unique: u,
+                                        hybrid_videohook_frames_unique: c,
                                         hybrid_gdi_bitblt_frames_unique: _,
                                         hybrid_gdi_printwindow_frames_unique: E,
                                         skip_history_json: f,
@@ -536,14 +536,14 @@ class X extends f.A {
                                     ...this.getSoundshareAnalyticsProperties(),
                                 }),
                                 null != v.A.getHookError(F.LU7.SOUND) &&
-                                    c.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
+                                    u.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
                         }),
                         this._connection?.on(d.yq.SoundshareTrace, (e) => {
                             let t = P.Ay.getGoLiveSource();
                             switch ((this.soundshareStats.traceEvent(t?.desktopSource?.soundshareSession, e), e.type)) {
                                 case "soundshare_attach_requested":
                                     this.errorTimer.start($, () => {
-                                        c.h.dispatch({
+                                        u.h.dispatch({
                                             type: "MEDIA_ENGINE_SOUNDSHARE_FAILED",
                                             errorMessage: "Sound Hook Failed",
                                         });
@@ -557,7 +557,7 @@ class X extends f.A {
                                         (this.reportSoundshareFailure(t?.desktopSource, i, n, r),
                                         r ||
                                             (this.errorTimer.stop(),
-                                            c.h.dispatch({
+                                            u.h.dispatch({
                                                 type: "MEDIA_ENGINE_SOUNDSHARE_FAILED",
                                                 errorMessage: n,
                                                 errorCode: i,
@@ -566,7 +566,7 @@ class X extends f.A {
                                 case "soundshare_state_transition":
                                     4 === e.newState &&
                                         (this.errorTimer.stop(),
-                                        c.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
+                                        u.h.dispatch({ type: "MEDIA_ENGINE_SOUNDSHARE_TRANSMITTING" }));
                             }
                         }),
                         this._connection?.on(d.yq.FirstFrameStats, (e) => {
@@ -671,7 +671,7 @@ class X extends f.A {
             }),
             this.on(A.q.VideoSourceQualityChanged, (e, t, n, i, r, a) => {
                 let s = n === b.default.getId();
-                c.h.dispatch({
+                u.h.dispatch({
                     type: "MEDIA_ENGINE_VIDEO_SOURCE_QUALITY_CHANGED",
                     guildId: e,
                     channelId: t,
@@ -682,10 +682,10 @@ class X extends f.A {
                 });
             }),
             this.on(A.q.SecureFramesUpdate, () => {
-                c.h.dispatch({ type: "RTC_CONNECTION_SECURE_FRAMES_UPDATE" });
+                u.h.dispatch({ type: "RTC_CONNECTION_SECURE_FRAMES_UPDATE" });
             }),
             this.on(A.q.RosterMapUpdate, (e) => {
-                c.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
+                u.h.dispatch({ type: "RTC_CONNECTION_ROSTER_MAP_UPDATE", userIds: e });
             }));
     }
     reportSoundshareFailure(e, t, n, i) {
@@ -706,7 +706,7 @@ class X extends f.A {
         let { streamRegion: e, streamApplication: t, streamSourceType: n, actionContext: i } = this.analyticsContext,
             { ownerId: r, guildId: a } = this.streamContext,
             s = w.A.getRegion(U.A.getHostname()),
-            { gameName: l, gameId: o, exe: d, distributor: c, sku: u, gameMetadata: _ } = (0, g.wH)(t);
+            { gameName: l, gameId: o, exe: d, distributor: u, sku: c, gameMetadata: _ } = (0, g.wH)(t);
         return {
             channel_id: this.channelId,
             rtc_connection_id: this.getRTCConnectionId(),
@@ -722,8 +722,8 @@ class X extends f.A {
             share_application_name: l,
             share_application_id: o,
             share_application_executable: d,
-            share_application_distributor: c,
-            share_application_distributor_game_id: u,
+            share_application_distributor: u,
+            share_application_distributor_game_id: c,
             share_application_game_metadata: _,
             video_layout: this.videoStreamStats.getLayout(),
             client_event_source: i,
@@ -861,12 +861,12 @@ function ed() {
         (e.destroy(e.isOwner ? "sender-disconnect" : "receiver-disconnect"), delete eo[t], delete es[t]);
     });
 }
-function ec() {
+function eu() {
     return !0;
 }
-class eu extends o.Ay.Store {
+class ec extends o.Ay.Store {
     initialize() {
-        this.waitFor(b.default, P.Ay, U.A, u.Ay);
+        this.waitFor(b.default, P.Ay, U.A, c.Ay);
     }
     static displayName = "StreamRTCConnectionStore";
     getRTCConnections() {
@@ -938,8 +938,8 @@ class eu extends o.Ay.Store {
         return ei[e];
     }
 }
-let e_ = new eu(
-    c.h,
+let e_ = new ec(
+    u.h,
     !P.Ay.isSupported() || __OVERLAY__
         ? {}
         : {
@@ -949,13 +949,13 @@ let e_ = new eu(
               CONNECTION_CLOSED: function () {
                   ((i = null), ed());
               },
-              RTC_CONNECTION_STATE: ec,
-              RTC_CONNECTION_PING: ec,
-              RTC_CONNECTION_LOSS_RATE: ec,
+              RTC_CONNECTION_STATE: eu,
+              RTC_CONNECTION_PING: eu,
+              RTC_CONNECTION_LOSS_RATE: eu,
               RTC_CONNECTION_UPDATE_ID: function (e) {
                   return l().some(eo, (t) => t === e.connection);
               },
-              RTC_CONNECTION_SECURE_FRAMES_UPDATE: ec,
+              RTC_CONNECTION_SECURE_FRAMES_UPDATE: eu,
               RTC_CONNECTION_REMOTE_VIDEO_SINK_WANTS: function (e) {
                   let { context: t, wants: n, userId: i, guildId: r, channelId: a } = e,
                       s = (0, H._z)({
@@ -985,7 +985,7 @@ let e_ = new eu(
                           sourceId: s,
                           sourcePid: o,
                           nativePickerStyleUsed: d,
-                          goLiveModalDurationMs: c,
+                          goLiveModalDurationMs: u,
                           analyticsLocations: _,
                       } = e,
                       E = (0, H._z)({ streamType: t, guildId: n, channelId: i, ownerId: b.default.getId() });
@@ -1000,7 +1000,7 @@ let e_ = new eu(
                       (ei[E] = a),
                       null != a)
                   ) {
-                      let e = u.Ay.getGameForPID(a);
+                      let e = c.Ay.getGameForPID(a);
                       (null != e &&
                           (en[E] = {
                               name: e.name,
@@ -1012,7 +1012,7 @@ let e_ = new eu(
                           }),
                           eo[E]?.analyticsContext.updateStreamApplication(en[E]));
                   } else eo[E]?.analyticsContext.updateStreamApplication(null);
-                  null != c ? (ea[E] = c) : delete ea[E];
+                  null != u ? (ea[E] = u) : delete ea[E];
               },
               STREAM_STOP: function (e) {
                   let { appContext: t, streamKey: n } = e;
@@ -1072,7 +1072,7 @@ let e_ = new eu(
                           (eo[t] = o));
                   }
                   (delete es[t],
-                      c.h.dispatch({
+                      u.h.dispatch({
                           type: "MEDIA_ENGINE_CONNECTION_STATS_HISTORY_RESET",
                           mediaEngineConnectionId: o.getMediaEngineConnectionId(),
                       }));
@@ -1092,7 +1092,7 @@ let e_ = new eu(
                   let { streamKey: t } = e,
                       n = eo[t];
                   if (null == n) return !1;
-                  (c.h.dispatch({
+                  (u.h.dispatch({
                       type: "MEDIA_ENGINE_CONNECTION_STATS_HISTORY_RESET",
                       mediaEngineConnectionId: n.getMediaEngineConnectionId(),
                   }),

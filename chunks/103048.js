@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(613412),
     o = n(855986),
     d = n(3026),
-    c = n(305866),
-    u = n(834730),
+    u = n(305866),
+    c = n(834730),
     _ = n(939249),
     E = n(534514),
     f = n(43990),
@@ -64,7 +64,7 @@ function en(e) {
             (a = ":pizza:" === n && r ? Q.intl.formatToPlainString(Q.t["1knDPI"], { emojiName: n }) : n),
             ":pizza:" === t ? a : t),
         d = l !== s.name;
-    return (0, i.jsx)(c.l, {
+    return (0, i.jsx)(u.l, {
         children: (0, i.jsx)(J.Uq, {
             className: et.Os,
             children: (0, i.jsxs)(S.A, {
@@ -76,12 +76,12 @@ function en(e) {
                         justify: S.A.Justify.CENTER,
                         className: et.bM,
                         children: [
-                            (0, i.jsx)(u.E, {
+                            (0, i.jsx)(c.E, {
                                 className: et.cC,
                                 variant: "body-md/semibold",
                                 children: d ? (0, i.jsx)("div", { className: et.Gl, children: l }) : l,
                             }),
-                            (0, i.jsx)(u.E, {
+                            (0, i.jsx)(c.E, {
                                 variant: "body-sm/normal",
                                 className: et.t,
                                 children: Q.intl.string(Q.t.sXdH8c),
@@ -101,8 +101,8 @@ let ei = (e) => {
             isDisplayingJoinGuildButtonInPopout: a,
             closePopout: l,
         } = e,
-        { id: o, icon: c, name: f } = n,
-        A = K.Ay.getGuildIconURL({ id: o, icon: c, size: 32, canAnimate: !0 }),
+        { id: o, icon: u, name: f } = n,
+        A = K.Ay.getGuildIconURL({ id: o, icon: u, size: 32, canAnimate: !0 }),
         h = (r = r ?? !0) || n.isDiscoverable();
     function I() {
         n.isDiscoverable() ? (l(), (0, $.Z2)(o, {})) : r && (l(), (0, V.pX)(P.BVt.CHANNEL(o, H.Ay.getChannelId(o))));
@@ -155,7 +155,7 @@ let ei = (e) => {
                             ? ((t = !a && !r),
                               (0, i.jsxs)(i.Fragment, {
                                   children: [
-                                      (0, i.jsx)(u.E, {
+                                      (0, i.jsx)(c.E, {
                                           variant: "body-xs/normal",
                                           color: "text-default",
                                           children: Q.intl.format(Q.t["LC+S+m"], { membersOnline: n.presenceCount }),
@@ -165,20 +165,20 @@ let ei = (e) => {
                                           ? (0, i.jsx)(_.D, {
                                                 className: et.Ki,
                                                 onClick: I,
-                                                children: (0, i.jsx)(u.E, {
+                                                children: (0, i.jsx)(c.E, {
                                                     variant: "body-xs/normal",
                                                     color: "text-link",
                                                     children: Q.intl.string(Q.t.riu2R5),
                                                 }),
                                             })
-                                          : (0, i.jsx)(u.E, {
+                                          : (0, i.jsx)(c.E, {
                                                 variant: "body-xs/normal",
                                                 color: "text-default",
                                                 children: Q.intl.string(Q.t.inyJqO),
                                             }),
                                   ],
                               }))
-                            : (0, i.jsx)(u.E, {
+                            : (0, i.jsx)(c.E, {
                                   variant: "body-xs/normal",
                                   color: "text-default",
                                   children: Q.intl.string(Q.t.H29mx4),
@@ -195,7 +195,7 @@ function er(e) {
             expressionSourceGuild: l,
             expressionSourceApplication: o,
             expressionSourcePack: d,
-            sourceType: u,
+            sourceType: c,
             joinedEmojiSourceGuildRecord: _,
             emoji: E,
             isFetching: f,
@@ -216,7 +216,7 @@ function er(e) {
                 l = null != a,
                 o = null != a && a.features.has(P.GuildFeatures.DISCOVERABLE),
                 d = null != t && !(i && null != s) && (!l || o),
-                [c, u] = r.useState(d),
+                [u, c] = r.useState(d),
                 [_, E] = r.useState(null),
                 f = null != a ? v.GO.createFromGuildRecord(a) : null,
                 [A, h] = r.useState(f),
@@ -242,7 +242,7 @@ function er(e) {
                                       case v.rV.PACK:
                                           g(e.pack);
                                   }
-                              (u(!1), T.current?.());
+                              (c(!1), T.current?.());
                           })()
                         : T.current?.();
                 }, [t, d]),
@@ -254,17 +254,17 @@ function er(e) {
                     joinedEmojiSourceGuildRecord: a,
                     hasJoinedEmojiSourceGuild: l,
                     emoji: s,
-                    isFetching: c,
+                    isFetching: u,
                 }
             );
         })({ emojiId: t.emojiId, refreshPositionKey: a });
     return f
         ? (0, i.jsx)(J.Y0, {})
-        : (0, i.jsx)(c.l, {
+        : (0, i.jsx)(u.l, {
               "aria-label": t.name,
               children: (0, i.jsx)(ea, {
                   node: t,
-                  sourceType: u,
+                  sourceType: c,
                   expressionSourceApplication: o,
                   expressionSourcePack: d,
                   guildEmoji: E ?? void 0,
@@ -283,7 +283,7 @@ function ea(e) {
         {
             node: a,
             sourceType: d,
-            expressionSourceApplication: c,
+            expressionSourceApplication: u,
             expressionSourcePack: E,
             expressionSourceGuild: h,
             joinedEmojiSourceGuildRecord: N,
@@ -321,19 +321,19 @@ function ea(e) {
             [b, H],
         ),
         ed = !!el && (0, C.tE)(b?.guildId),
-        { analyticsLocations: ec } = (0, g.Ay)(m.A.GUILD_ROLE_SUBSCRIPTION_EMOJI_TEXT_POPOVER_UPSELL);
+        { analyticsLocations: eu } = (0, g.Ay)(m.A.GUILD_ROLE_SUBSCRIPTION_EMOJI_TEXT_POPOVER_UPSELL);
     (0, T.A)(
         {
             type: l.ImpressionTypes.MODAL,
             name: l.ImpressionNames.ROLE_SUBSCRIPTION_EMOJI_UPSELL,
-            properties: { location_stack: ec, emoji_guild_id: b?.guildId ?? null, emoji_id: b?.id ?? null },
+            properties: { location_stack: eu, emoji_guild_id: b?.guildId ?? null, emoji_id: b?.id ?? null },
         },
         { disableTrack: !ea },
     );
-    let eu = j.A.getGuildId(),
+    let ec = j.A.getGuildId(),
         e_ = (0, X.O)({
             sourceType: d,
-            expressionSourceApplication: c,
+            expressionSourceApplication: u,
             isPremium: K,
             hasJoinedEmojiSourceGuild: q,
             isRoleSubscriptionEmoji: ea,
@@ -356,7 +356,7 @@ function ea(e) {
         eA = e_.emojiDescription,
         eh = (0, M.i)({
             emojiId: a.emojiId,
-            currentGuildId: eu,
+            currentGuildId: ec,
             popoutData: e_,
             emojiSourceGuildId: h?.id,
             nonce: U,
@@ -396,14 +396,14 @@ function ea(e) {
                                     justify: S.A.Justify.CENTER,
                                     className: et.bM,
                                     children: [
-                                        (0, i.jsx)(u.E, {
+                                        (0, i.jsx)(c.E, {
                                             variant: "body-md/semibold",
                                             className: et.cC,
                                             children: a.name,
                                         }),
                                         !ef &&
                                             null != eA &&
-                                            (0, i.jsx)(u.E, {
+                                            (0, i.jsx)(c.E, {
                                                 variant: "body-sm/normal",
                                                 className: et.t,
                                                 children: eA,
@@ -473,7 +473,7 @@ function ea(e) {
                 (0, i.jsxs)("div", {
                     className: et.tl,
                     children: [
-                        (0, i.jsx)(u.E, {
+                        (0, i.jsx)(c.E, {
                             className: et.YW,
                             variant: "body-sm/medium",
                             color: "text-subtle",
@@ -501,7 +501,7 @@ function ea(e) {
                                         className: et.wK,
                                         children: (0, i.jsxs)(S.A, {
                                             children: [
-                                                (0, i.jsx)(u.E, {
+                                                (0, i.jsx)(c.E, {
                                                     className: et.__invalid_showMoreEmojisLabel,
                                                     "aria-label": t,
                                                     variant: "body-xs/normal",
@@ -546,7 +546,7 @@ function es(e) {
             .slice(0, 13)
             .filter((e) => e.id !== t)
             .slice(0, 12),
-        { type: d, description: c } = a;
+        { type: d, description: u } = a;
     return (0, i.jsxs)("div", {
         className: et.LX,
         children: [
@@ -577,13 +577,13 @@ function es(e) {
                                       onClick: () => s(),
                                   }),
                               }),
-                              null != c &&
+                              null != u &&
                                   (0, i.jsx)("div", {
                                       className: et.vd,
-                                      children: (0, i.jsx)(u.E, {
+                                      children: (0, i.jsx)(c.E, {
                                           variant: "body-sm/medium",
-                                          "aria-label": c,
-                                          children: c,
+                                          "aria-label": u,
+                                          children: u,
                                       }),
                                   }),
                           ],

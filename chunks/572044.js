@@ -12,8 +12,8 @@ class o extends i.A {
             r = i && !this.prevConnected,
             o = a.A.getChannel(n),
             d = o?.getGuildId(),
-            c = this.tempMutedChannel === n;
-        (r && null != d && (c ? (this.tempMutedChannel = null) : (0, s.fh)(d)), (this.prevConnected = i));
+            u = this.tempMutedChannel === n;
+        (r && null != d && (u ? (this.tempMutedChannel = null) : (0, s.fh)(d)), (this.prevConnected = i));
     };
     handleMute = (e) => {
         let { channelId: t } = e;

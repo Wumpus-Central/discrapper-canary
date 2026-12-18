@@ -11,14 +11,14 @@ n.d(
                 l = null,
                 o = 0,
                 d = null;
-            function c() {
+            function u() {
                 return `/${e.name}-gsi-${e.channel}`;
             }
-            function u(e, t) {
+            function c(e, t) {
                 (e.setHeader("Connection", "close"), e.writeHead(t), e.end());
             }
             return {
-                getGsiPath: c,
+                getGsiPath: u,
                 ensureGsiConfigInstalled: async function (i) {
                     e.isEnabled() &&
                         (null != d && (await d),
@@ -34,7 +34,7 @@ n.d(
                                 l = a.getPort();
                             if (null == l) return void t.info("RPC server not ready yet; deferring GSI config install");
                             s = (await e.readToken()) ?? window.crypto.randomUUID().replace(/-/g, "");
-                            let o = `http://127.0.0.1:${l}${c()}`;
+                            let o = `http://127.0.0.1:${l}${u()}`;
                             try {
                                 let n = await e.writeConfig(o, s);
                                 t.info(`GSI config install ${n ? "succeeded" : "skipped"}`);
@@ -52,39 +52,39 @@ n.d(
                 },
                 handleGsiRequest: function (e, n) {
                     let i = l;
-                    if (null == i) return void u(n, 403);
-                    if (null == s) return void u(n, 503);
+                    if (null == i) return void c(n, 403);
+                    if (null == s) return void c(n, 503);
                     let r = e.headers();
-                    if (!(r["user-agent"] ?? "").startsWith("Valve/Steam HTTP Client")) return void u(n, 403);
+                    if (!(r["user-agent"] ?? "").startsWith("Valve/Steam HTTP Client")) return void c(n, 403);
                     let d = Number(r["content-length"] ?? 0 / 0);
-                    if (!Number.isFinite(d) || d > 524288) return void u(n, 413);
-                    let c = "",
+                    if (!Number.isFinite(d) || d > 524288) return void c(n, 413);
+                    let u = "",
                         _ = 0,
                         E = !1;
                     (e.on("data", (e) => {
                         if (E) return;
                         let t = String(e);
                         if ((_ += a.byteLength(t)) > 524288) {
-                            ((E = !0), u(n, 413));
+                            ((E = !0), c(n, 413));
                             return;
                         }
-                        c += t;
+                        u += t;
                     }),
                         e.on("error", () => {}),
                         e.on("end", () => {
                             let e;
                             if (!E) {
                                 try {
-                                    e = JSON.parse(c);
+                                    e = JSON.parse(u);
                                 } catch (e) {
-                                    u(n, 400);
+                                    c(n, 400);
                                     return;
                                 }
                                 if ("string" != typeof e?.auth?.token || e.auth.token !== s) {
                                     (++o >= 5 &&
                                         (t.warn("Too many bad GSI requests; unregistering handler for this session"),
                                         (l = null)),
-                                        u(n, 401));
+                                        c(n, 401));
                                     return;
                                 }
                                 (n.writeHead(200), n.end());

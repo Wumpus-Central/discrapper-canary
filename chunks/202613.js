@@ -53,9 +53,9 @@ class l extends r.A {
                 return new m({ ...n, username: e.username });
             case s.hes.SEPA_DEBIT:
             case s.hes.SOFORT:
-                return new c({ ...n, email: e.email });
+                return new u({ ...n, email: e.email });
             case s.hes.GIROPAY:
-                return new u({ ...n });
+                return new c({ ...n });
             case s.hes.PRZELEWY24:
                 return new _({ ...n, email: e.email, bank: e.bank });
             case s.hes.EPS:
@@ -97,9 +97,9 @@ class l extends r.A {
                 return new d(e);
             case s.hes.SOFORT:
             case s.hes.SEPA_DEBIT:
-                return new c(e);
-            case s.hes.GIROPAY:
                 return new u(e);
+            case s.hes.GIROPAY:
+                return new c(e);
             case s.hes.PRZELEWY24:
                 return new _(e);
             case s.hes.PAYSAFE_CARD:
@@ -182,7 +182,7 @@ class d extends l {
         this.email = e.email || "";
     }
 }
-class c extends l {
+class u extends l {
     email;
     constructor(e) {
         if ((super(e), e.type !== s.hes.SOFORT && e.type !== s.hes.SEPA_DEBIT))
@@ -193,7 +193,7 @@ class c extends l {
         this.email = e.email || "";
     }
 }
-class u extends l {
+class c extends l {
     constructor(e) {
         if ((super(e), e.type !== s.hes.GIROPAY))
             throw Error(`Cannot instantiate GiropaySourceRecord with type: ${e.type}, must be ${s.hes.GIROPAY}`);
@@ -306,7 +306,7 @@ n.d(
     t,
     {},
     {
-        A0: c,
+        A0: u,
         Ay: l,
         EE: f,
         FQ: N,
@@ -330,7 +330,7 @@ n.d(
                     throw Error(`Cannot instantiate AppleSourceRecord with type: ${e.type}, must be ${s.hes.APPLE}`);
             }
         },
-        Qh: u,
+        Qh: c,
         SJ: d,
         Tu: _,
         UG: S,

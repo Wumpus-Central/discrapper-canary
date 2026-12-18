@@ -11,28 +11,28 @@ n.d(
     {
         k: function (e) {
             let t = (0, r.bG)([l.A], () => l.A.getUserTrialOffer(e)),
-                [n, c] = i.useState(t?.hasExpired === !0 ? e : null),
-                u = null != e && n === e,
+                [n, u] = i.useState(t?.hasExpired === !0 ? e : null),
+                c = null != e && n === e,
                 _ =
                     !(0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())) ||
                     l.A.canFractionalPremiumUserUseOffer();
             return (
                 i.useEffect(() => {
-                    if (!u && null != t && t.hasAcknowledged) {
+                    if (!c && null != t && t.hasAcknowledged) {
                         let e = new a.Ep();
                         return (
                             !(function n() {
                                 if (null == t) return;
                                 let i = null != t.expiresAt ? t.expiresAt.getTime() - Date.now() : 0;
                                 e?.start(Math.min(i, d.mnr), () => {
-                                    t.hasExpired ? c(t.trialId) : n();
+                                    t.hasExpired ? u(t.trialId) : n();
                                 });
                             })(),
                             () => e.stop()
                         );
                     }
-                }, [u, t]),
-                !u && _ ? t : null
+                }, [c, t]),
+                !c && _ ? t : null
             );
         },
     },

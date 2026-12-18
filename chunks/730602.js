@@ -6,8 +6,8 @@ var i = n(991690),
     l = n(436845),
     o = n(46653),
     d = n(956518),
-    c = n(652215),
-    u = n(935213);
+    u = n(652215),
+    c = n(935213);
 let _ = new Map();
 async function E(e, t, n, r, a) {
     if (null != r || n === i.U.DEMO) return { ticket: await A(e, t, n, r, a), prefetched: !1 };
@@ -34,9 +34,9 @@ async function A(e, t, n, o, d) {
         null != n && ((E.surface = n), n === i.U.DEMO && null != d && (E.share_ticket = d)));
     let f = (function () {
         let e = (0, s.f)();
-        if (null != e) return { [u.T]: e };
+        if (null != e) return { [c.T]: e };
     })();
-    return (await a.Bo.post({ url: c.Rsh.APPLICATION_PROXY_TICKET(e), body: E, headers: f, rejectWithError: !0 })).body
+    return (await a.Bo.post({ url: u.Rsh.APPLICATION_PROXY_TICKET(e), body: E, headers: f, rejectWithError: !0 })).body
         .ticket;
 }
 function h(e) {
@@ -71,7 +71,7 @@ n.d(
             return { alreadyPrefetched: !1 };
         },
         SR: function (e) {
-            return (0, a.TP)() + c.Rsh.APPLICATION_PROXY_TICKET(e);
+            return (0, a.TP)() + u.Rsh.APPLICATION_PROXY_TICKET(e);
         },
         WL: function (e, t, n, i) {
             _.set(f(t, n, i), { ticket: Promise.resolve(e), expiresAt: Date.now() + 6e4 });

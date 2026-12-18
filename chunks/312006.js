@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(734057),
     o = n(696451),
     d = n(317525),
-    c = n(71393),
-    u = n(287809),
+    u = n(71393),
+    c = n(287809),
     _ = n(977997),
     E = n(488926),
     f = n(233993),
@@ -22,7 +22,7 @@ function m(e, t) {
             i = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
             r = l.A.getChannel(t),
             a = r?.getGuildId(),
-            s = c.A.getGuild(a);
+            s = u.A.getGuild(a);
         return null != s && null != r && r.isGuildStageVoice()
             ? {
                   speaker: ((n = _.A.getVoiceStateForChannel(t, e)), (0, A.eY)(n) === A.zF.ON_STAGE),
@@ -65,7 +65,7 @@ function S(e) {
 class N extends a.Ay.Store {
     static displayName = "StageChannelRoleStore";
     initialize() {
-        this.waitFor(o.Ay, l.A, c.A, u.default, _.A, d.A);
+        this.waitFor(o.Ay, l.A, u.A, c.default, _.A, d.A);
     }
     isSpeaker(e, t) {
         return this.getPermissionsForUser(e, t).speaker;
@@ -79,7 +79,7 @@ class N extends a.Ay.Store {
     }
     getPermissionsForUser(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2];
-        if (null == e || null == t || (e === u.default.getCurrentUser()?.id && (0, h.o$)())) return p;
+        if (null == e || null == t || (e === c.default.getCurrentUser()?.id && (0, h.o$)())) return p;
         let i = I[t]?.[e];
         if (null != i)
             if (n && null == i.moderator) return m(e, t, !0);

@@ -7,8 +7,8 @@ var i = n(477900),
     o = n(521502),
     d = n(380610);
 (n(323874), n(14289), n(35956));
-var c = n(536637),
-    u = n.n(c),
+var u = n(536637),
+    c = n.n(u),
     _ = n(331322),
     E = n(834730),
     f = n(404778),
@@ -63,7 +63,7 @@ let m = r.memo(function (e) {
                                   title: n.expiresAt,
                                   children: I.intl.formatToPlainString(
                                       Date.parse(n.expiresAt) <= l ? I.t["4OJ/F8"] : I.t.BKITAL,
-                                      { time: u()(n.expiresAt).from(l) },
+                                      { time: c()(n.expiresAt).from(l) },
                                   ),
                               }),
                       ],
@@ -188,12 +188,12 @@ function H(e) {
 }
 let j = function (e) {
     let { loading: t = !1, currentOverrides: n, linkMeta: a, url: s, applyBuildOverride: l, clearBuildOverride: o } = e,
-        [d, c] = r.useState(!1),
-        u = r.useCallback(() => {
-            d || (c(!0), l().catch(() => c(!1)));
+        [d, u] = r.useState(!1),
+        c = r.useCallback(() => {
+            d || (u(!0), l().catch(() => u(!1)));
         }, [l, d]),
         _ = r.useCallback(() => {
-            d || (c(!0), o().catch(() => c(!1)));
+            d || (u(!0), o().catch(() => u(!1)));
         }, [o, d]);
     return (0, i.jsxs)("div", {
         className: B.iE,
@@ -252,7 +252,7 @@ let j = function (e) {
                                   } = e,
                                   d = ["discord_web"];
                               U.isPlatformEmbedded || d.push("discord_marketing", "discord_developers");
-                              let c = (function (e, t) {
+                              let u = (function (e, t) {
                                   if (null == e || null == t) return { valid: !1, reason: I.intl.string(I.t.d34xi4) };
                                   let {
                                           releaseChannel: n,
@@ -295,15 +295,15 @@ let j = function (e) {
                                         ? { valid: !1, reason: I.intl.string(I.t.qZgV0a) }
                                         : { valid: !0 };
                               })(a, d);
-                              if (!c.valid) {
-                                  var u;
+                              if (!u.valid) {
+                                  var c;
                                   return (
-                                      (u = c.reason),
+                                      (c = u.reason),
                                       H({
                                           subHead: I.intl.string(I.t.ODXApH),
                                           variant: "secondary",
                                           buttonText: "Invalid",
-                                          buildDetails: u,
+                                          buildDetails: c,
                                           disabled: !0,
                                       })
                                   );
@@ -347,7 +347,7 @@ let j = function (e) {
                           })({
                               currentOverrides: n,
                               linkMeta: a,
-                              applyBuildOverride: u,
+                              applyBuildOverride: c,
                               clearBuildOverride: _,
                               submitting: d,
                           }),
@@ -364,7 +364,7 @@ let K = r.memo(function (e) {
         let { url: t } = e,
             n = (0, a.cf)([o.A], () => o.A.getCurrentBuildOverride()),
             s = (0, a.bG)([o.A], () => o.A.getBuildOverride(t)),
-            { payload: c, validatedURL: u } = s,
+            { payload: u, validatedURL: c } = s,
             _ = n.state === o.U.Resolving || s.state === o.U.Resolving,
             E = r.useCallback(
                 () =>
@@ -373,23 +373,23 @@ let K = r.memo(function (e) {
                               if (200 !== (await (0, l.Zk)(e)).status) throw Error("Build override couldn't apply");
                               window.location.reload(!0);
                           })(s.override?.targetBuildOverride)
-                        : null == c
+                        : null == u
                           ? Promise.reject(Error("Invalid override payload"))
-                          : ((0, W.R6)(s.override, c),
+                          : ((0, W.R6)(s.override, u),
                             (async function (e) {
                                 if (200 !== (await (0, l.oA)(e)).status) throw Error("Build override couldn't apply");
                                 window.location.reload(!0);
-                            })(c)),
-                [c, s],
+                            })(u)),
+                [u, s],
             );
-        return null != u
+        return null != c
             ? (0, i.jsx)(j, {
                   loading: _,
                   linkMeta: s.override,
                   currentOverrides: n.overrides,
                   applyBuildOverride: E,
                   clearBuildOverride: Y,
-                  url: u,
+                  url: c,
               })
             : null;
     }),

@@ -6,9 +6,9 @@ var r = n(506774),
     l = n(966608),
     o = n(56562),
     d = n(439372),
-    c = n(755364);
+    u = n(755364);
 n(628983);
-var u = n(343328),
+var c = n(343328),
     _ = n(626584),
     E = n(448388),
     f = n(334465),
@@ -53,13 +53,13 @@ function M(e) {
     let S,
         N = m.A.getChannel(n);
     if (N?.type === L.rbe.GUILD_STORE || (N?.type != null && L.kvI.GUILD_THREADS_ONLY.has(N.type))) return;
-    let C = c.A.getOrCreate(n);
+    let C = u.A.getOrCreate(n);
     (C.some(O.$r) &&
-        (P.log("Found expired attachment link, clearing messages"), c.A.clear(n), (C = c.A.getOrCreate(n))),
+        (P.log("Found expired attachment link, clearing messages"), u.A.clear(n), (C = u.A.getOrCreate(n))),
         null != C.jumpTargetId &&
             null == a &&
-            ((C = C.mutate({ jumpTargetId: null, jumped: !1, jumpType: o.vx.ANIMATED })), c.A.commit(C)),
-        null != C.focusTargetId && null == a && ((C = C.mutate({ focusTargetId: null })), c.A.commit(C)));
+            ((C = C.mutate({ jumpTargetId: null, jumped: !1, jumpType: o.vx.ANIMATED })), u.A.commit(C)),
+        null != C.focusTargetId && null == a && ((C = C.mutate({ focusTargetId: null })), u.A.commit(C)));
     let D = !(
             null == a &&
             !d &&
@@ -80,10 +80,10 @@ function M(e) {
                 ? null != a && (M = !0)
                 : (null == t || null != g.A.getGuild(t)) && (M = !0)
             : (M = !0),
-        (0, u.A)(n) && T.Ay.hasUnread(n) && (M = !0),
+        (0, c.A)(n) && T.Ay.hasUnread(n) && (M = !0),
         M || v)
     )
-        if ((c.A.commit(C.mutate({ loadingMore: !0, isRecoveringFirstUnread: v })), null != a))
+        if ((u.A.commit(C.mutate({ loadingMore: !0, isRecoveringFirstUnread: v })), null != a))
             l.A.jumpToMessage({
                 channelId: n,
                 messageId: a,
@@ -168,7 +168,7 @@ function k() {
     let t = m.A.getChannel(e);
     if (null == t) return;
     if (!(0, I.pQ)(t.type)) return void H(t.getGuildId(), t.id);
-    let n = c.A.getOrCreate(e);
+    let n = u.A.getOrCreate(e);
     (n.loadingMore ||
         (n.ready && n.hasFetched) ||
         M({ guildId: t.getGuildId(), channelId: t.id, messageId: G(t.id).messageId }),

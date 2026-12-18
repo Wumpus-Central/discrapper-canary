@@ -7,12 +7,12 @@ let s = {},
 function d(e) {
     return { guildId: e, scrollTop: null, scrollTo: null };
 }
-function c(e) {
+function u(e) {
     if (null == s[e]) return;
     let { scrollTop: t, scrollHeight: n, offsetHeight: i } = s[e];
     return t === n - i;
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "DimensionStore";
     percentageScrolled(e) {
         if (null != s[e]) {
@@ -31,10 +31,10 @@ class u extends i.Ay.Store {
         return o;
     }
     isAtBottom(e) {
-        return c(e);
+        return u(e);
     }
 }
-let _ = new u(a.h, {
+let _ = new c(a.h, {
     UPDATE_CHANNEL_DIMENSIONS: function (e) {
         let { channelId: t, scrollTop: n, scrollHeight: i, offsetHeight: a } = e,
             l = s[t];
@@ -59,7 +59,7 @@ let _ = new u(a.h, {
     },
     CALL_CREATE: function (e) {
         let { channelId: t } = e;
-        c(t) && delete s[t];
+        u(t) && delete s[t];
     },
 });
 n.d(t, {}, { A: _ });

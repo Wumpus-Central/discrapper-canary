@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(289873),
     d = n(73153),
-    c = n(367513),
-    u = n(951001),
+    u = n(367513),
+    c = n(951001),
     _ = n(398590),
     E = n(793574),
     f = n(688810),
@@ -78,19 +78,19 @@ function Y(e) {
         el = (0, l.bG)([g.A], () => null != er && g.A.isVisible(er), [er]),
         eo = ei && es && el,
         ed = ei && ee?.type !== B.lp.ACTIVITY,
-        ec = !ei && K === k.Gd.PIP,
-        eu = (!en || (en && (ed || ec || eo) && null == q)) && !Q,
-        e_ = eu && null != O.A.pipVideoWindow && null != O.A.pipActivityWindow;
+        eu = !ei && K === k.Gd.PIP,
+        ec = (!en || (en && (ed || eu || eo) && null == q)) && !Q,
+        e_ = ec && null != O.A.pipVideoWindow && null != O.A.pipActivityWindow;
     function eE() {
         if (null != t) {
             (null != f &&
-                c.A.selectParticipant(
+                u.A.selectParticipant(
                     t.id,
                     (0, h.Qt)({ applicationId: f.applicationId, instanceId: f.compositeInstanceId }),
                 ),
                 eo && (0, m.UV)(!0, t.id));
             let e = t.getGuildId() ?? F.ME;
-            (u.A.channelListScrollTo(e, t.id), (0, S.uh)(e, t.id));
+            (c.A.channelListScrollTo(e, t.id), (0, S.uh)(e, t.id));
         }
         null == J && (0, _.bz)();
     }
@@ -100,10 +100,10 @@ function Y(e) {
     if (
         (r.useEffect(() => {
             if (null != v) {
-                let e = eu ? V.b.PIP : V.b.FOCUSED;
+                let e = ec ? V.b.PIP : V.b.FOCUSED;
                 d.h.dispatch({ type: "ACTIVITY_LAYOUT_MODE_UPDATE", layoutMode: e, applicationId: v });
             }
-        }, [v, eu]),
+        }, [v, ec]),
         null == f || null == z || ((0, M.A)(t?.id) && null == Z) || null == $ || !0 === f.renderInFramePool)
     )
         return null;
@@ -117,21 +117,21 @@ function Y(e) {
             let { idle: r, onActive: l, onForceIdle: d } = e;
             return (0, i.jsxs)(N.A, {
                 className: s()(H.zr, {
-                    [H.NW]: eu,
-                    [W.a8]: eu,
+                    [H.NW]: ec,
+                    [W.a8]: ec,
                     [j.N7]: r && !f.config?.useInteractivePIP,
-                    [H.p0]: eu && !a,
-                    [H.ST]: eu && a,
+                    [H.p0]: ec && !a,
+                    [H.ST]: ec && a,
                     [H.R]: Q,
                     [H.Gq]: e_,
                 }),
-                noBorder: !eu,
+                noBorder: !ec,
                 children: [
                     (0, i.jsx)("div", {
                         className: "theme-dark",
                         children: (function (e) {
                             let { onActive: n, onForceIdle: r, idle: s, isActivityInTextChannel: l, users: o } = e;
-                            return eu && null != f && (Z?.type === B.lp.ACTIVITY || l)
+                            return ec && null != f && (Z?.type === B.lp.ACTIVITY || l)
                                 ? f.config?.useInteractivePIP
                                     ? (0, i.jsx)(w.tM, {
                                           onJumpToChannel: eE,
@@ -185,10 +185,10 @@ function Y(e) {
                                               ],
                                           })
                                 : null;
-                        })({ onActive: l, onForceIdle: d, idle: r, isActivityInTextChannel: ec, users: eA }),
+                        })({ onActive: l, onForceIdle: d, idle: r, isActivityInTextChannel: eu, users: eA }),
                     }),
                     n || Y
-                        ? (0, i.jsx)(o.y, { className: s()(H.pU, { [H.p0]: eu && !a, [H.ST]: eu && a }) })
+                        ? (0, i.jsx)(o.y, { className: s()(H.pU, { [H.p0]: ec && !a, [H.ST]: ec && a }) })
                         : (0, i.jsx)(U.oI, {
                               allowPopups: (0, P.b)($),
                               referrerPolicy: "origin",
@@ -196,15 +196,15 @@ function Y(e) {
                               contextSource: { type: p.f.ACTIVITY, applicationId: f.applicationId },
                               queryParams: eh,
                               className: s()(H.pU, {
-                                  [H.p0]: eu && !a,
-                                  [H.ST]: eu && a,
-                                  [H.v8]: eu && !f.config?.useInteractivePIP,
+                                  [H.p0]: ec && !a,
+                                  [H.ST]: ec && a,
+                                  [H.v8]: ec && !f.config?.useInteractivePIP,
                               }),
-                              shouldRefocus: !eu && X,
+                              shouldRefocus: !ec && X,
                               onIframeMount: (e) => (0, G.hN)(f.applicationId, e),
                               onIframeUnmount: (e) => (0, G.WO)(f.applicationId, e),
                           }),
-                    !eu &&
+                    !ec &&
                         null != t &&
                         (0, i.jsx)(w.ll, { participantsOpen: et, showToggleParticipants: !1, channelId: t.id }),
                 ],

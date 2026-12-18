@@ -7,8 +7,8 @@ var i,
     o = n(643501),
     d = n(95701);
 n(808728);
-var c = n(71393),
-    u = n(576705),
+var u = n(71393),
+    c = n(576705),
     _ = n(977997),
     E = n(147036),
     f = n(652215),
@@ -21,14 +21,14 @@ var c = n(71393),
 function h(e, t, n, i, r) {
     let o;
     if (null == e) return [!1, 2];
-    let c = t.isInChannel(e.id),
-        u = e instanceof d.YB && (0, E.Pd)(e, t, n),
+    let u = t.isInChannel(e.id),
+        c = e instanceof d.YB && (0, E.Pd)(e, t, n),
         _ = (0, l.A)(e, i),
         f = null != r.getAwaitingRemoteSessionInfo() || null != r.getRemoteSessionId(),
         A = (0, s.r)() && (0, a.UK)(e.id);
     return (
-        f ? (o = 0) : A ? (o = 3) : _ || c ? u && !c && (o = 1) : (o = 2),
-        [!__OVERLAY__ && !f && !A && (c || (_ && !u)), o]
+        f ? (o = 0) : A ? (o = 3) : _ || u ? c && !u && (o = 1) : (o = 2),
+        [!__OVERLAY__ && !f && !A && (u || (_ && !c)), o]
     );
 }
 n.d(
@@ -51,7 +51,7 @@ n.d(
             );
         },
         zP: function (e) {
-            return (0, r.yK)([_.A, c.A, u.A, o.default], () => h(e, _.A, c.A, u.A, o.default));
+            return (0, r.yK)([_.A, u.A, c.A, o.default], () => h(e, _.A, u.A, c.A, o.default));
         },
     },
 );

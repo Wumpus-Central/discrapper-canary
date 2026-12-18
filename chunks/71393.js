@@ -5,8 +5,8 @@ var i = n(357758),
     l = n(648787),
     o = n(260509),
     d = n(537975),
-    c = n(661191),
-    u = n(46653);
+    u = n(661191),
+    c = n(46653);
 function _(e) {
     return (0, r.yE)("Guild", {
         ...e,
@@ -36,7 +36,7 @@ class f extends s.yW {
     };
     getGuilds = this.database.memoized((e) => ({ ...e }));
     getGuildsArray = this.database.memoized((e) => Object.values(e));
-    getGuildIds = this.database.memoized((e) => c.default.keys(e));
+    getGuildIds = this.database.memoized((e) => u.default.keys(e));
     getGuildCount() {
         return this.database.length();
     }
@@ -114,7 +114,7 @@ let A = new f(
         },
         GUILD_MEMBER_ADD: (e, t) => {
             let { guildId: n, joinedAt: i, user: r } = e,
-                a = u.default.getId(),
+                a = c.default.getId(),
                 s = t.get(n);
             if (a !== r.id || null == s) return;
             let l = "string" == typeof i ? new Date(i) : i;

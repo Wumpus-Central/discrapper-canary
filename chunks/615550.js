@@ -17,7 +17,7 @@ var i,
         (a.JOIN_RAID = "JOIN_RAID"),
         (a.OTHER = "OTHER"),
         a),
-    c =
+    u =
         (((s = {}).DM_SPAM = "DM_SPAM"),
         (s.MENTION_SPAM = "MENTION_SPAM"),
         (s.CHANNEL_SPAM = "CHANNEL_SPAM"),
@@ -40,7 +40,7 @@ n.d(
                     ? "JOIN_RAID"
                     : "OTHER";
         },
-        n7: c,
+        n7: u,
         no: d,
     },
 );

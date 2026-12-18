@@ -6,8 +6,8 @@ var i = n(310953),
     l = n(157550),
     o = n(366811),
     d = n(253932),
-    c = n(189081),
-    u = n(839067),
+    u = n(189081),
+    c = n(839067),
     _ = n(645959),
     E = n(403362),
     f = n(265422),
@@ -18,7 +18,7 @@ let I = () => {
     return [
         A.BVt.FRIENDS,
         (0, a.HF)("navigateToChannel") ? A.BVt.ICYMI : null,
-        c.A.hasLibraryApplication() && !d.l_.getSetting() ? A.BVt.APPLICATION_LIBRARY : null,
+        u.A.hasLibraryApplication() && !d.l_.getSetting() ? A.BVt.APPLICATION_LIBRARY : null,
         e ? A.BVt.MESSAGE_REQUESTS : null,
         A.BVt.APPLICATION_STORE,
         A.BVt.COLLECTIBLES_SHOP,
@@ -39,11 +39,11 @@ function p() {
                     (null == i ? ((t = r ?? a), I().findIndex((e) => t.startsWith(e))) : null != i ? l.indexOf(i) : 0) +
                     e;
             d >= l.length ? (d = 0) : d < 0 && (d = l.length - 1);
-            let c = l[d];
-            if (I().includes(c)) {
+            let u = l[d];
+            if (I().includes(u)) {
                 let e;
-                ((e = u.A.getCurrentRoute()), c === A.BVt.APPLICATION_STORE && null != e ? (0, f.a)(e) : (0, f.a)(c));
-            } else ((n = A.ME), (0, f.i)(n, c));
+                ((e = c.A.getCurrentRoute()), u === A.BVt.APPLICATION_STORE && null != e ? (0, f.a)(e) : (0, f.a)(u));
+            } else ((n = A.ME), (0, f.i)(n, u));
         })(e);
     else {
         var n, a, s;

@@ -9,14 +9,14 @@ n.d(
     {},
     {
         A: function (e) {
-            let { containerDimensions: t, effect: d, onComplete: c } = e,
-                u = r.useRef(null);
+            let { containerDimensions: t, effect: d, onComplete: u } = e,
+                c = r.useRef(null);
             return (
                 r.useEffect(() => {
                     let e;
                     return (
                         !(async function () {
-                            if (null != u.current) {
+                            if (null != c.current) {
                                 let t = await (async function (e) {
                                         let { animationType: t, animationId: n, url: i, shouldResize: r } = e,
                                             o = s.Bf[t] ?? s.Bf[l.B.BASIC],
@@ -26,9 +26,9 @@ n.d(
                                         return ((d.assets[0].p = r ? await (0, s.tm)(i) : i), d);
                                     })(d),
                                     { default: i } = await n.e(996382).then(n.t.bind(n, 883885, 23));
-                                null != u.current &&
+                                null != c.current &&
                                     ((e = i.loadAnimation({
-                                        container: u.current,
+                                        container: c.current,
                                         renderer: "svg",
                                         loop: !1,
                                         autoplay: !0,
@@ -36,15 +36,15 @@ n.d(
                                         rendererSettings: { preserveAspectRatio: "xMidYMax slice" },
                                     })),
                                     d.animationType === l.B.PREMIUM && e.setSpeed(0.8),
-                                    e.addEventListener("complete", () => c?.(d.id)));
+                                    e.addEventListener("complete", () => u?.(d.id)));
                             }
                         })(),
                         () => {
                             e?.destroy();
                         }
                     );
-                }, [c, d]),
-                (0, i.jsx)("div", { className: o.Q, style: { height: t.height, width: t.width }, ref: u })
+                }, [u, d]),
+                (0, i.jsx)("div", { className: o.Q, style: { height: t.height, width: t.width }, ref: c })
             );
         },
     },

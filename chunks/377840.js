@@ -18,10 +18,10 @@ n.d(
             } catch {
                 return;
             }
-            let c = (0, i.t)(a.A.getApplication(n));
-            if (null == c) return;
-            let u = c.parentId ?? c.id;
-            l.A.getFetchStateForApplication(u) === l.FetchState.NOT_FETCHED && s.A.fetch([u]);
+            let u = (0, i.t)(a.A.getApplication(n));
+            if (null == u) return;
+            let c = u.parentId ?? u.id;
+            l.A.getFetchStateForApplication(c) === l.FetchState.NOT_FETCHED && s.A.fetch([c]);
         },
     },
 );

@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(976860),
     o = n(46653),
     d = n(650048),
-    c = n(309010),
-    u = n(967198),
+    u = n(309010),
+    c = n(967198),
     _ = n(287809),
     E = n(20517),
     f = n(858760),
@@ -93,8 +93,8 @@ function W(e) {
 function Y() {
     let e = (0, E.rv)(window.location);
     if (null != e) return e;
-    let t = c.Ay.getCurrentlySelectedChannelId();
-    return null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: u.A.getGuildId() ?? null };
+    let t = u.Ay.getCurrentlySelectedChannelId();
+    return null == t || (0, h.jq)(t) ? null : { kind: "channel", channelId: t, guildId: c.A.getGuildId() ?? null };
 }
 function K(e) {
     return `tab:${e}:`;
@@ -266,7 +266,7 @@ class ed extends i.Ay.PersistedStore {
         },
     ];
     initialize(e) {
-        (this.waitFor(s.A, o.default, d.A, c.Ay, u.A, _.default),
+        (this.waitFor(s.A, o.default, d.A, u.Ay, c.A, _.default),
             this.syncWith([s.A], () => et("ChannelTabsStore.syncWith")),
             (er = e ?? {}),
             (ea = null),
@@ -338,7 +338,7 @@ class ed extends i.Ay.PersistedStore {
         return D.get(e);
     }
 }
-let ec = new ed(r.h, {
+let eu = new ed(r.h, {
     CHANNEL_TABS_OPEN: function (e) {
         if (!R || p.length >= I()) return !1;
         let t = !0 === e.pinned,
@@ -472,4 +472,4 @@ let ec = new ed(r.h, {
         return eo(t);
     },
 });
-n.d(t, {}, { A: ec });
+n.d(t, {}, { A: eu });

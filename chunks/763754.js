@@ -5,8 +5,8 @@ var i = n(284009),
     l = n(734057),
     o = n(696451),
     d = n(317525),
-    c = n(71393),
-    u = n(994500),
+    u = n(71393),
+    c = n(994500),
     _ = n(287809),
     E = n(427262);
 function f(e) {
@@ -16,10 +16,10 @@ function f(e) {
         r = (0, a.bG)([o.Ay], () => (null == i || null == n ? null : o.Ay.getMember(i, n))),
         f = (0, a.bG)([_.default], () => _.default.getUser(n), [n]),
         A = E.Ay.useName(e?.author.bot ? e?.author : f),
-        h = (0, a.bG)([c.A], () => c.A.getGuild(i), [i]),
+        h = (0, a.bG)([u.A], () => u.A.getGuild(i), [i]),
         p = r?.colorRoleId,
         m = (0, a.bG)([d.A], () => (null != i && null != p ? d.A.getRole(i, p) : void 0), [i, p]),
-        g = (0, a.bG)([u.A], () => (null != n && t?.isPrivate() ? u.A.getNickname(n) : null)),
+        g = (0, a.bG)([c.A], () => (null != n && t?.isPrivate() ? c.A.getNickname(n) : null)),
         T = (0, s.A)({ userId: n, guildId: i });
     return null == e
         ? null
@@ -38,10 +38,10 @@ function A(e, t) {
     let n = e?.id,
         i = t?.guild_id,
         r = (0, a.bG)([o.Ay], () => (null == i || null == n ? null : o.Ay.getMember(i, n))),
-        l = (0, a.bG)([c.A], () => c.A.getGuild(i), [i]),
+        l = (0, a.bG)([u.A], () => u.A.getGuild(i), [i]),
         _ = r?.colorRoleId,
         f = (0, a.bG)([d.A], () => (null != i && null != _ ? d.A.getRole(i, _) : void 0), [i, _]),
-        A = (0, a.bG)([u.A], () => (null != n && t?.isPrivate() ? u.A.getNickname(n) : null)),
+        A = (0, a.bG)([c.A], () => (null != n && t?.isPrivate() ? c.A.getNickname(n) : null)),
         h = E.Ay.useName(e);
     return I({
         user: e,
@@ -57,10 +57,10 @@ function A(e, t) {
 function h(e, t) {
     let n = e?.id,
         i = t?.guild_id,
-        r = c.A.getGuild(i),
+        r = u.A.getGuild(i),
         a = null == i || null == n ? null : o.Ay.getMember(i, n),
         s = null != i && a?.colorRoleId != null ? d.A.getRole(i, a.colorRoleId) : void 0,
-        l = null != n && null != t && t.isPrivate() ? u.A.getNickname(n) : null;
+        l = null != n && null != t && t.isPrivate() ? c.A.getNickname(n) : null;
     return I({
         user: e,
         channel: t,

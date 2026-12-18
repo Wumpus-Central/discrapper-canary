@@ -86,7 +86,7 @@ class d {
         return (i.A.mark(this.emoji, `Finish ${this.name}`, Date.now() - t), this.recordEnd_(), s(), n);
     }
 }
-class c {
+class u {
     emoji;
     name;
     onlyOnce;
@@ -122,7 +122,7 @@ class c {
         return o(e, this.time_);
     }
 }
-class u {
+class c {
     time_ = 0;
     get time() {
         return this.time_;
@@ -143,16 +143,16 @@ class _ {
     fetchGuildCache = new d("\uD83D\uDCBE", "Fetch Guild Cache");
     fetchGuildChannelsCache = new d("\uD83D\uDCBE", "Fetch Initial Guild Channels Cache");
     loadCachedMessages = new d("\uD83D\uDCBE", "Load Cached Messages");
-    renderApp = new c("\uD83C\uDFA8", "First React Render");
-    renderAppEffect = new c("\uD83C\uDFA8", "First React Render useEffect");
-    firstContentfulPaint = new c("\uD83C\uDFA8", "First Contentful Paint", !1, !0);
-    renderMessages = new c("\uD83C\uDFA8", "React Render Messages", !0);
-    renderMessagesWithCache = new c("\uD83C\uDFA8", "React Render Cached Messages", !0);
+    renderApp = new u("\uD83C\uDFA8", "First React Render");
+    renderAppEffect = new u("\uD83C\uDFA8", "First React Render useEffect");
+    firstContentfulPaint = new u("\uD83C\uDFA8", "First Contentful Paint", !1, !0);
+    renderMessages = new u("\uD83C\uDFA8", "React Render Messages", !0);
+    renderMessagesWithCache = new u("\uD83C\uDFA8", "React Render Cached Messages", !0);
     firstRowGenerator = new d("\uD83C\uDFA8", "RowGenerator.generate()");
-    displayMessagesWithCache = new c("\uD83D\uDDA5\uFE0F", "Display Cached Messages", !1, !0);
-    firstRenderAfterReadyPayload = new c("\uD83C\uDFA8", "First Render after Ready Payload", !0);
-    renderLatestMessages = new c("\uD83C\uDFA8", "React Render Latest Messages");
-    displayLatestMessages = new c("\uD83D\uDDA5\uFE0F", "Display Latest Messages");
+    displayMessagesWithCache = new u("\uD83D\uDDA5\uFE0F", "Display Cached Messages", !1, !0);
+    firstRenderAfterReadyPayload = new u("\uD83C\uDFA8", "First Render after Ready Payload", !0);
+    renderLatestMessages = new u("\uD83C\uDFA8", "React Render Latest Messages");
+    displayLatestMessages = new u("\uD83D\uDDA5\uFE0F", "Display Latest Messages");
     initialGuild = new d("\uD83C\uDF10", "Initial Guild");
     loadLazyCache = new d("\uD83D\uDCBE", "Load Lazy Cache");
     fetchLazyCache = new d("\uD83D\uDCBE", "Fetch Lazy Cache");
@@ -171,13 +171,13 @@ class _ {
     fetchMessages = new d("\uD83C\uDF10", "Fetch messages");
     dispatchMessages = new d("\uD83C\uDF10", "Dispatch messages");
     imports = {
-        polyfillsEnd: new u(),
-        sentryEnd: new u(),
-        appStateChangeStart: new u(),
-        appStateChangeEnd: new u(),
-        loadMiniCacheStart: new u(),
-        loadStorageStart: new u(),
-        loadStorageEnd: new u(),
+        polyfillsEnd: new c(),
+        sentryEnd: new c(),
+        appStateChangeStart: new c(),
+        appStateChangeEnd: new c(),
+        loadMiniCacheStart: new c(),
+        loadStorageStart: new c(),
+        loadStorageEnd: new c(),
     };
 }
 let E = new (class extends _ {

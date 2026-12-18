@@ -6,10 +6,10 @@ var r = n(635377),
     l = n(778858),
     o = n(71393),
     d = n(287809),
-    c = n(927813),
-    u = n(427262),
+    u = n(927813),
+    c = n(427262),
     _ = n(146587);
-let E = new (a())({ maxAge: +c.A.Millis.MINUTE });
+let E = new (a())({ maxAge: +u.A.Millis.MINUTE });
 function f(e, t, n) {
     (null != i && clearTimeout(i),
         (i = setTimeout(() => {
@@ -46,7 +46,7 @@ function A(e, t) {
             A: {
                 getGuildNameSuggestion: function (e) {
                     let t = d.default.getCurrentUser(),
-                        n = u.mG(t);
+                        n = c.mG(t);
                     return null == n || 0 === n.length
                         ? ""
                         : _.intl.formatToPlainString(_.t.Y6Qfju, {

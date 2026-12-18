@@ -83,7 +83,7 @@ function l(e) {
 }
 var o = n(412703),
     d = n(668824);
-function c(e) {
+function u(e) {
     return {
         url: e.url,
         width: e.width,
@@ -93,7 +93,7 @@ function c(e) {
         transcript: e.transcript,
     };
 }
-function u(e) {
+function c(e) {
     if (null != e)
         return {
             name: e.name,
@@ -157,9 +157,9 @@ function E(e) {
                                                     type: o.n.WATCH_VIDEO,
                                                     target: e.target,
                                                     assets:
-                                                        ((i = { video: c((t = e.assets).video) }),
-                                                        null != t.video_low_res && (i.videoLowRes = c(t.video_low_res)),
-                                                        null != t.video_hls && (i.videoHls = c(t.video_hls)),
+                                                        ((i = { video: u((t = e.assets).video) }),
+                                                        null != t.video_low_res && (i.videoLowRes = u(t.video_low_res)),
+                                                        null != t.video_hls && (i.videoHls = u(t.video_hls)),
                                                         i),
                                                     messages: { videoTitle: e.messages.video_title },
                                                 };
@@ -169,9 +169,9 @@ function E(e) {
                                                     type: o.n.WATCH_VIDEO_ON_MOBILE,
                                                     target: e.target,
                                                     assets:
-                                                        ((r = { video: c((n = e.assets).video) }),
-                                                        null != n.video_low_res && (r.videoLowRes = c(n.video_low_res)),
-                                                        null != n.video_hls && (r.videoHls = c(n.video_hls)),
+                                                        ((r = { video: u((n = e.assets).video) }),
+                                                        null != n.video_low_res && (r.videoLowRes = u(n.video_low_res)),
+                                                        null != n.video_hls && (r.videoHls = u(n.video_hls)),
                                                         r),
                                                     messages: { videoTitle: e.messages.video_title },
                                                 };
@@ -259,7 +259,7 @@ function E(e) {
                     rewardsExpireAt: t.rewards_expire_at,
                     platforms: t.platforms,
                 },
-                cosponsorMetadata: u(e.cosponsor_metadata),
+                cosponsorMetadata: c(e.cosponsor_metadata),
                 sharePolicy: e.share_policy,
                 ctaConfig: {
                     android: null != (n = e.cta_config).android ? { androidAppId: n.android.android_app_id } : void 0,
@@ -362,7 +362,7 @@ function p(e) {
             },
             colors: { primary: t.colors.primary, secondary: t.colors.secondary },
             rewards: t.rewards.map(I),
-            cosponsorMetadata: u(t.cosponsor_metadata),
+            cosponsorMetadata: c(t.cosponsor_metadata),
         },
         userStatus: null == e.user_status ? null : f(e.user_status),
     };

@@ -11,8 +11,8 @@ let s = (0, n(945810).mj)({
 var l = n(430593),
     o = n(652215);
 let d = null,
-    c = 0;
-function u() {
+    u = 0;
+function c() {
     (null != d && clearTimeout(d), (d = null));
 }
 class _ extends a.A {
@@ -22,14 +22,14 @@ class _ extends a.A {
         (null == e || e - 6e5 <= Date.now()) &&
             (async function e() {
                 if (!s.getConfig({ location: "FrameTraceGrantManager" }).enabled) return;
-                let t = c;
+                let t = u;
                 try {
                     let { grant: n, expires_at: a } = (
                             await i.Bo.post({ url: o.Rsh.ACTIVITY_TRACE_GRANT, rejectWithError: !0 })
                         ).body,
                         s = 1e3 * a;
-                    if (c !== t) return;
-                    (r.h.dispatch({ type: "FRAME_TRACE_GRANT_FETCH_SUCCESS", grant: n, expiresAt: s }), u());
+                    if (u !== t) return;
+                    (r.h.dispatch({ type: "FRAME_TRACE_GRANT_FETCH_SUCCESS", grant: n, expiresAt: s }), c());
                     let l = s - 6e5 - Date.now(),
                         _ = Math.max(l, 6e4);
                     d = setTimeout(() => {
@@ -39,7 +39,7 @@ class _ extends a.A {
             })();
     }
     handleLogout() {
-        (c++, u());
+        (u++, c());
     }
 }
 let E = new _();

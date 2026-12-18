@@ -7,8 +7,8 @@ n(677313);
 var o = n(185928),
     d = n(355097);
 n(652215);
-var c = n(698279),
-    u = n(627167);
+var u = n(698279),
+    c = n(627167);
 n(276831);
 let _ = (window.innerWidth - 240) / 2,
     E = null,
@@ -72,7 +72,7 @@ class h extends a.Ay.DeviceSettingsStore {
         return f.dataSavingMode ?? f.lowQualityImageMode ?? !1;
     }
     get expressionPickerWidth() {
-        return f.expressionPickerWidth ?? c.wp.MIN;
+        return f.expressionPickerWidth ?? u.wp.MIN;
     }
     get expressionPickerHeight() {
         return f.expressionPickerHeight;
@@ -87,7 +87,7 @@ class h extends a.Ay.DeviceSettingsStore {
     }
     get emojiPickerSortOrder() {
         let e = f.emojiPickerSortOrder;
-        return null != e && Object.values(u.h).includes(e) ? e : u.h.DEFAULT;
+        return null != e && Object.values(c.h).includes(e) ? e : c.h.DEFAULT;
     }
     get messageRequestSidebarWidth() {
         return f.messageRequestSidebarWidth ?? 650;

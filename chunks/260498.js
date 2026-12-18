@@ -10,8 +10,8 @@ function o(e) {
     return (0, s.pL)(e) && null != e.guild_id && (0, s.O8)(e);
 }
 let d = new Map(),
-    c = new Map(),
     u = new Map(),
+    c = new Map(),
     _ = null,
     E = new Map(),
     f = new Set(),
@@ -92,7 +92,7 @@ class P extends i.Ay.Store {
         return Array.from(d.values()).filter((e) => !l(e) && o(e));
     }
     getIntegrationStatus(e) {
-        return c.get(e) ?? null;
+        return u.get(e) ?? null;
     }
     isCreatedProjectPendingList(e) {
         return A.has(e);
@@ -101,7 +101,7 @@ class P extends i.Ay.Store {
         return f.has(e);
     }
     getSelectedProjectId(e) {
-        return u.get(e) ?? null;
+        return c.get(e) ?? null;
     }
     getGlobalSelectedProjectId() {
         return _;
@@ -130,8 +130,8 @@ let M = new P(r.h, {
         if (
             (N++,
             0 === d.size &&
-                0 === c.size &&
                 0 === u.size &&
+                0 === c.size &&
                 null == _ &&
                 0 === E.size &&
                 0 === f.size &&
@@ -147,8 +147,8 @@ let M = new P(r.h, {
         )
             return !1;
         (d.clear(),
-            c.clear(),
             u.clear(),
+            c.clear(),
             (_ = null),
             E.clear(),
             f.clear(),
@@ -179,9 +179,9 @@ let M = new P(r.h, {
         for (let e of ((function (e) {
             for (let t of e) !0 === t.running ? I.add(t.id) : I.delete(t.id);
         })(t),
-        c.keys()))
-            d.has(e) || c.delete(e);
-        for (let [e, t] of u) d.has(t) || u.delete(e);
+        u.keys()))
+            d.has(e) || u.delete(e);
+        for (let [e, t] of c) d.has(t) || c.delete(e);
         if (null != n) {
             (L.add(n), b.set(n, "success"));
             return;
@@ -237,7 +237,7 @@ let M = new P(r.h, {
     },
     CONJURE_PROJECT_INTEGRATION_STATUS_UPDATE: function (e) {
         let { projectId: t, integrationStatus: n } = e;
-        c.set(t, n);
+        u.set(t, n);
     },
     CONJURE_PROJECT_DELETE_START: function (e) {
         let { projectId: t } = e;
@@ -245,7 +245,7 @@ let M = new P(r.h, {
     },
     CONJURE_PROJECT_DELETE_SUCCESS: function (e) {
         let { projectId: t } = e;
-        for (let [e, n] of (f.delete(t), d.delete(t), A.delete(t), c.delete(t), u)) n === t && u.delete(e);
+        for (let [e, n] of (f.delete(t), d.delete(t), A.delete(t), u.delete(t), c)) n === t && c.delete(e);
         (_ === t && (_ = null), E.delete(t), h.delete(t), I.delete(t));
     },
     CONJURE_PROJECT_DELETE_FAIL: function (e) {
@@ -256,12 +256,12 @@ let M = new P(r.h, {
         let { projectId: t } = e,
             n = d.get(t);
         if (null == n || l(n)) return !1;
-        (d.delete(t), I.delete(t), c.delete(t));
+        (d.delete(t), I.delete(t), u.delete(t));
     },
     CONJURE_PROJECT_SELECT: function (e) {
         let { guildId: t, projectId: n } = e;
-        if ((u.get(t) ?? null) === n) return !1;
-        null == n ? u.delete(t) : u.set(t, n);
+        if ((c.get(t) ?? null) === n) return !1;
+        null == n ? c.delete(t) : c.set(t, n);
     },
     CONJURE_PROJECT_GLOBAL_SELECT: function (e) {
         let { projectId: t } = e;

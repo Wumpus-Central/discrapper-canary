@@ -5,13 +5,13 @@ var i = n(620632),
     l = n(998218),
     o = n(256964),
     d = n(652215);
-let c = +s.A.Millis.HOUR,
-    u = [window.GLOBAL_ENV.CDN_HOST, window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT?.substring(2)]
+let u = +s.A.Millis.HOUR,
+    c = [window.GLOBAL_ENV.CDN_HOST, window.GLOBAL_ENV.MEDIA_PROXY_ENDPOINT?.substring(2)]
         .map(r.K)
         .filter((e) => null != e && "" !== e);
 function _(e) {
     return (
-        u.some((t) =>
+        c.some((t) =>
             (function (e, t) {
                 if (e === t || e.endsWith(`.${t}`)) return !0;
                 let n = t.indexOf("."),
@@ -31,7 +31,7 @@ function E(e) {
 function f(e) {
     let t,
         n = isNaN((t = parseInt(e.searchParams.get("ex") ?? "", 16))) ? void 0 : t * s.A.Millis.SECOND;
-    return null == n || n <= Date.now() + c;
+    return null == n || n <= Date.now() + u;
 }
 function A(e) {
     let t = l.A.toURLSafe(e.url);

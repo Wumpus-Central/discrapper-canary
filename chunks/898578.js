@@ -76,8 +76,8 @@ let o = new (n(626584).A)("GuildStickers"),
             for (let i of (r.putAll(e, t), n)) r.delete(e, i);
         }
     })();
-var c = n(184989),
-    u = n(71393),
+var u = n(184989),
+    c = n(71393),
     _ = n(41237),
     E = n(514983);
 let f = 1;
@@ -94,7 +94,7 @@ async function A() {
 class h extends r.Ay.Store {
     static displayName = "StickersStore";
     initialize() {
-        (this.waitFor(c.A, _.A, u.A, E.A), this.syncWith([_.A, E.A], () => !0));
+        (this.waitFor(u.A, _.A, c.A, E.A), this.syncWith([_.A, E.A], () => !0));
     }
     get isLoaded() {
         return 0 !== f;

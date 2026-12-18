@@ -6,12 +6,12 @@ var i = n(477900),
     l = n(330573),
     o = n(518898),
     d = n(751591),
-    c = n(6095);
-function u(e, t) {
+    u = n(6095);
+function c(e, t) {
     return function (n) {
         let {
                 children: a,
-                className: u,
+                className: c,
                 dir: _ = "ltr",
                 orientation: E = "vertical",
                 scrollbarGutter: f = "stable",
@@ -23,13 +23,13 @@ function u(e, t) {
                 ...g
             } = n,
             T = r.useRef(null),
-            S = (0, o.A)({ scrollbarGutter: f, orientation: E, className: u, scrollerRef: T }),
-            N = !1 === f || "vertical" !== E ? void 0 : "stable" === f ? c.x2 : c.GV;
+            S = (0, o.A)({ scrollbarGutter: f, orientation: E, className: c, scrollerRef: T }),
+            N = !1 === f || "vertical" !== E ? void 0 : "stable" === f ? u.x2 : u.GV;
         return (0, i.jsx)("div", {
             ref: (e) => {
                 ("function" == typeof m ? m(e) : null != m && (m.current = e), (T.current = e));
             },
-            className: s()(u, N, { [e]: !0, [t]: A }),
+            className: s()(c, N, { [e]: !0, [t]: A }),
             style: (0, d.Ay)(p, E),
             dir: _ ?? void 0,
             ...g,
@@ -37,6 +37,6 @@ function u(e, t) {
         });
     };
 }
-let _ = u(c.yL, c.Rv),
-    E = u(c.qZ, c.Rv),
-    f = u(c.dv, c.Rv);
+let _ = c(u.yL, u.Rv),
+    E = c(u.qZ, u.Rv),
+    f = c(u.dv, u.Rv);

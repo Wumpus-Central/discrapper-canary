@@ -13,12 +13,12 @@ function d(e) {
     if (!l.has(t) && null == s[t]) return !1;
     ((l = new Set(l)).delete(t), (s = { ...s }), delete s[t]);
 }
-function c(e) {
+function u(e) {
     let { scheduledMessageId: t } = e;
     if (!l.has(t)) return !1;
     (l = new Set(l)).delete(t);
 }
-function u() {
+function c() {
     ((a = !1), (s = {}), (l = new Set()));
 }
 class _ extends i.Ay.Store {
@@ -44,10 +44,10 @@ let E = new _(r.h, {
     },
     SCHEDULED_MESSAGES_DELETE_START: o,
     SCHEDULED_MESSAGES_DELETE_SUCCESS: d,
-    SCHEDULED_MESSAGES_DELETE_FAILURE: c,
+    SCHEDULED_MESSAGES_DELETE_FAILURE: u,
     SCHEDULED_MESSAGES_SEND_NOW_START: o,
     SCHEDULED_MESSAGES_SEND_NOW_SUCCESS: d,
-    SCHEDULED_MESSAGES_SEND_NOW_FAILURE: c,
+    SCHEDULED_MESSAGES_SEND_NOW_FAILURE: u,
     FETCH_SCHEDULED_MESSAGES: function (e) {
         let {} = e;
         a = !0;
@@ -61,7 +61,7 @@ let E = new _(r.h, {
         let {} = e;
         a = !1;
     },
-    LOGOUT: u,
-    CONNECTION_OPEN: u,
+    LOGOUT: c,
+    CONNECTION_OPEN: c,
 });
 n.d(t, {}, { A: E });

@@ -5,11 +5,11 @@ var i = n(477900),
     s = n(452027),
     l = n(489718);
 function o(e) {
-    let { checked: t, disabled: n, displayOnly: r, id: a, onChange: o, focusProps: d, hasIcon: c = !1, ...u } = e;
+    let { checked: t, disabled: n, displayOnly: r, id: a, onChange: o, focusProps: d, hasIcon: u = !1, ...c } = e;
     return r
-        ? (0, i.jsx)(l.I, { checked: t, disabled: n, displayOnly: !0, hasIcon: c })
+        ? (0, i.jsx)(l.I, { checked: t, disabled: n, displayOnly: !0, hasIcon: u })
         : (0, i.jsx)(s.D, {
-              ...u,
+              ...c,
               id: a,
               disabled: n,
               layout: "horizontal",
@@ -22,7 +22,7 @@ function o(e) {
                       checked: t,
                       disabled: n,
                       onChange: o,
-                      hasIcon: c,
+                      hasIcon: u,
                       describedBy: e.describedById,
                       labelledBy: e.labelId,
                   }),

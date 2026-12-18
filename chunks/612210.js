@@ -49,7 +49,7 @@ n.d(
                               })(e) ?? [],
                       )
                     : [],
-                c = l(e.views_without_app_channel);
+                u = l(e.views_without_app_channel);
             return {
                 views: r,
                 mounts: {
@@ -74,7 +74,7 @@ n.d(
                     renamableAppChannelIds: l(e.renamable_app_channel_ids),
                 }),
                 ...(d.length > 0 ? { newViewChannels: d } : {}),
-                ...(c.length > 0 ? { viewsWithoutAppChannel: c } : {}),
+                ...(u.length > 0 ? { viewsWithoutAppChannel: u } : {}),
             };
         },
         t: function (e, t) {

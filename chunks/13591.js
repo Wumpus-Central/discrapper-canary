@@ -6,7 +6,7 @@ var i = n(439372),
     l = n(620632),
     o = n(627784),
     d = n(652215);
-function c(e) {
+function u(e) {
     let { game: t } = e,
         n = r.Ay.isDetectionEnabled(t),
         i = t.id ?? a.A.findGame(t)?.id;
@@ -29,7 +29,7 @@ function c(e) {
             }
         })(i, n);
 }
-class u extends i.A {
-    actions = { RUNNING_GAME_TOGGLE_DETECTION: c, RUNNING_GAME_DELETE_ENTRY: c };
+class c extends i.A {
+    actions = { RUNNING_GAME_TOGGLE_DETECTION: u, RUNNING_GAME_DELETE_ENTRY: u };
 }
-let _ = new u();
+let _ = new c();

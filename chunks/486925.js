@@ -8,10 +8,10 @@ var i = n(77729),
 function d() {
     return (0, a.xl)() && i.A.features.supports("clips_storage_size");
 }
-function c(e) {
+function u(e) {
     return i.A.fileManager.join(e, o.SC);
 }
-function u(e, t) {
+function c(e, t) {
     let { scope: n, afterDays: i, now: a, excludedClipIds: s } = t,
         l = a - i * r.A.Millis.DAY;
     return e.filter(
@@ -45,7 +45,7 @@ n.d(
             return "auto" === e && d() && (0, l.s)() && s.Ay.getEnableAutoclipping();
         },
         Fk: function (e, t) {
-            return i.A.fileManager.dirname(e) === c(t);
+            return i.A.fileManager.dirname(e) === u(t);
         },
         SF: function (e, t, n) {
             let i = e.reduce((e, t) => e + (t.sizeBytes ?? 0), 0);
@@ -58,10 +58,10 @@ n.d(
             }
             return a;
         },
-        jD: u,
+        jD: c,
         rG: function (e) {
             let { autoDeleteScope: t, autoDeleteAfterDays: n } = e;
-            return u(Object.values(s.Ay.getClips()), {
+            return c(Object.values(s.Ay.getClips()), {
                 scope: t,
                 afterDays: n,
                 now: Date.now(),
@@ -69,6 +69,6 @@ n.d(
             });
         },
         rX: d,
-        xT: c,
+        xT: u,
     },
 );

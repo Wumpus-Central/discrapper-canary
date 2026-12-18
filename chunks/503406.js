@@ -6,9 +6,9 @@ var i,
     l = n(994369),
     o = n(620632),
     d = n(73153),
-    c = n(254160);
+    u = n(254160);
 n(865116);
-var u = n(773669),
+var c = n(773669),
     _ = n(111162),
     E = n(723702),
     f = n(212534),
@@ -29,7 +29,7 @@ function C(e) {
             return;
         (T.set(t, i), d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_APPLICATION", applicationId: t }));
         let a = S;
-        (0, c.fZ)(async () => {
+        (0, u.fZ)(async () => {
             if (a === S)
                 try {
                     let e = await o.Bo.get({
@@ -78,7 +78,7 @@ async function O(e) {
         try {
             let t = await o.Bo.get({
                 url: g.Rsh.APPLICATION_DIRECTORY_APPLICATION(e),
-                query: { locale: u.default.locale, nocache: s },
+                query: { locale: c.default.locale, nocache: s },
                 rejectWithError: !0,
             });
             d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_APPLICATION_SUCCESS", application: t.body });
@@ -97,7 +97,7 @@ async function R() {
     if (null != t && t + 6e5 > e) return;
     let n = await o.Bo.get({
         url: g.Rsh.APPLICATION_DIRECTORY_CATEGORIES,
-        query: { locale: u.default.locale },
+        query: { locale: c.default.locale },
         rejectWithError: (0, o.fT)(),
     });
     d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_CATEGORIES_SUCCESS", categories: n.body });
@@ -118,7 +118,7 @@ async function y(e) {
         try {
             let e = await o.Bo.get({
                 url: g.Rsh.APPLICATION_DIRECTORY_SIMILAR(t),
-                query: { guild_id: n, page: r, locale: u.default.locale },
+                query: { guild_id: n, page: r, locale: c.default.locale },
                 rejectWithError: !0,
             });
             d.h.dispatch({
@@ -145,7 +145,7 @@ async function L(e) {
         {
             page: a,
             pageSize: s,
-            categoryId: c,
+            categoryId: u,
             integrationType: _,
             minUserInstallCommandCount: E,
             excludeAppsWithCustomInstallUrl: f,
@@ -154,9 +154,9 @@ async function L(e) {
             source: p = l.V.APP_DIRECTORY,
         } = i ?? {},
         m = Date.now(),
-        T = I.A.getFetchState({ query: t, guildId: n, page: a, pageSize: s, categoryId: c, integrationType: _ }),
+        T = I.A.getFetchState({ query: t, guildId: n, page: a, pageSize: s, categoryId: u, integrationType: _ }),
         { lastFetchTimeMs: S } =
-            I.A.getSearchResults({ query: t, guildId: n, page: a, pageSize: s, categoryId: c, integrationType: _ }) ??
+            I.A.getSearchResults({ query: t, guildId: n, page: a, pageSize: s, categoryId: u, integrationType: _ }) ??
             {};
     if (T !== I.e.FETCHING && (null == S || !(S + 6e5 > m))) {
         d.h.dispatch({
@@ -165,7 +165,7 @@ async function L(e) {
             guildId: n,
             page: a,
             pageSize: s,
-            categoryId: c,
+            categoryId: u,
             integrationType: _,
             minUserInstallCommandCount: E,
             excludeAppsWithCustomInstallUrl: f,
@@ -181,8 +181,8 @@ async function L(e) {
                     guild_id: n,
                     page: a,
                     page_size: s,
-                    category_id: c,
-                    locale: u.default.locale,
+                    category_id: u,
+                    locale: c.default.locale,
                     integration_type: _,
                     min_user_install_command_count: E,
                     exclude_apps_with_custom_install_url: f,
@@ -198,7 +198,7 @@ async function L(e) {
                 guildId: n,
                 page: a,
                 pageSize: s,
-                categoryId: c,
+                categoryId: u,
                 integrationType: _,
                 result: {
                     results: e.body.results,
@@ -222,7 +222,7 @@ async function L(e) {
                 guildId: n,
                 page: a,
                 pageSize: s,
-                categoryId: c,
+                categoryId: u,
                 integrationType: _,
                 minUserInstallCommandCount: E,
                 excludeAppsWithCustomInstallUrl: f,
@@ -239,10 +239,10 @@ async function b() {
         n = _.default.disableAppCollectionsCache,
         i = Date.now(),
         l = h.A.getFetchState({ surface: e, activeState: t }),
-        c = h.A.getLastFetchTimeMs({ surface: e, activeState: t });
+        u = h.A.getLastFetchTimeMs({ surface: e, activeState: t });
     if (l === h.e.FETCHING) return;
     let f = !n && t === r.W.ACTIVE;
-    if (!f || null == c || !(c + 6e5 > i)) {
+    if (!f || null == u || !(u + 6e5 > i)) {
         d.h.dispatch({ type: "APPLICATION_DIRECTORY_FETCH_COLLECTIONS", surface: e, activeState: t });
         try {
             let n = await o.Bo.get({
@@ -251,7 +251,7 @@ async function b() {
                     surface: e,
                     active_state: t,
                     platform: (0, E.m0)() ? a.ANDROID : (0, E.un)() ? a.IOS : a.WEB,
-                    locale: u.default.locale,
+                    locale: c.default.locale,
                     cache: f,
                 },
                 rejectWithError: !0,

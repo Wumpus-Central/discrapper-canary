@@ -6,8 +6,8 @@ var i = n(613412),
     l = n(888363),
     o = n(306677),
     d = n(626584),
-    c = n(417869),
-    u = n(129230),
+    u = n(417869),
+    c = n(129230),
     _ = n(499785),
     E = n(652215);
 let f = new d.A("ConnectedAccounts"),
@@ -22,7 +22,7 @@ let f = new d.A("ConnectedAccounts"),
                 successRedirect: l,
                 handle: o,
             } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-            u.default.track(E.HAw.CONNECTED_ACCOUNT_INITIATED, { platform_type: e, location: t });
+            c.default.track(E.HAw.CONNECTED_ACCOUNT_INITIATED, { platform_type: e, location: t });
             let d = E.Rsh.CONNECTIONS_AUTHORIZE(e),
                 _ = new URLSearchParams();
             (null != i && _.append("two_way_user_code", i),
@@ -34,7 +34,7 @@ let f = new d.A("ConnectedAccounts"),
                 (d = d + "?" + _.toString()));
             let f = await r.Bo.get({ url: d, oldFormErrors: !0, rejectWithError: (0, r.fT)() }),
                 { state: A } = (0, s.vA)(f.body.url ?? "");
-            return (null != A && c.A.addPendingAuthorizedState(A), f);
+            return (null != A && u.A.addPendingAuthorizedState(A), f);
         },
         callback: o.Q,
         connect: (e, t, n, a, s) =>

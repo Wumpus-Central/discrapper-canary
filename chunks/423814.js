@@ -13,8 +13,8 @@ function d() {
             t = (0, s.A)(l.TU, e),
             n = (0, s.A)(l.KG, e),
             d = (0, s.A)(l.lj, e),
-            c = (0, s.A)(l.HF, e),
-            u = (0, s.A)(l.V2, e),
+            u = (0, s.A)(l.HF, e),
+            c = (0, s.A)(l.V2, e),
             _ = (0, s.A)(l.UX, e),
             E = (0, s.A)(l.RG, e),
             f = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
@@ -23,8 +23,8 @@ function d() {
                 o(t, void 0) ??
                 o(n, void 0) ??
                 o(d, void 0) ??
-                o(c, void 0) ??
                 o(u, void 0) ??
+                o(c, void 0) ??
                 o(_, void 0) ??
                 o(E, void 0),
             I = A ?? _ ?? E,

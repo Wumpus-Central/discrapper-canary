@@ -5,11 +5,11 @@ var i = n(582128),
     l = n(122760),
     o = n(590202),
     d = n(653819);
-function c() {
+function u() {
     return i.useContext(d.n);
 }
-function u() {
-    return c()?.current;
+function c() {
+    return u()?.current;
 }
 n.d(
     t,
@@ -38,18 +38,18 @@ n.d(
             }, [a, e.questContent, s]);
         },
         go: function () {
-            return u()?.getId();
+            return c()?.getId();
         },
         iY: function (e) {
             let { adContentIds: t, adCreativeType: n } = e,
                 d = (0, a.bG)([l.A], () => (n !== r.p.QUEST || 1 !== t.length ? null : l.A.getQuest(t[0])), [t, n]),
-                c = i.useMemo(() => (null == d ? null : (0, o.NI)(d)), [d]),
-                u = (0, s.Ay)(c);
-            return c !== u;
+                u = i.useMemo(() => (null == d ? null : (0, o.NI)(d)), [d]),
+                c = (0, s.Ay)(u);
+            return u !== c;
         },
-        vU: u,
+        vU: c,
         wW: function () {
-            let e = c();
+            let e = u();
             return i.useCallback(() => e?.current?.getId(), [e]);
         },
     },

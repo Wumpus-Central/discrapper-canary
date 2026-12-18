@@ -6,8 +6,8 @@ var i,
     l = n(439372),
     o = n(793574),
     d = n(129230),
-    c = n(403362),
-    u = n(652215),
+    u = n(403362),
+    c = n(652215),
     _ =
         (((i = {}).ANNOUNCEMENT = "announcement"),
         (i.APP_EMBED = "app_embed"),
@@ -67,7 +67,7 @@ class f extends l.A {
                 switch (e.type) {
                     case "announcement":
                         return {
-                            event: u.HAw.ANNOUNCEMENT_MESSAGE_VIEWED,
+                            event: c.HAw.ANNOUNCEMENT_MESSAGE_VIEWED,
                             properties: {
                                 message_id: e.messageId,
                                 channel_id: e.channelId,
@@ -78,7 +78,7 @@ class f extends l.A {
                         };
                     case "app_embed":
                         return {
-                            event: u.HAw.APP_EMBED_VIEWED,
+                            event: c.HAw.APP_EMBED_VIEWED,
                             properties: {
                                 application_id: e.applicationId,
                                 link_type: e.linkType,
@@ -89,7 +89,7 @@ class f extends l.A {
                         };
                     case "official_message":
                         return {
-                            event: u.HAw.OFFICIAL_MESSAGE_VIEWED,
+                            event: c.HAw.OFFICIAL_MESSAGE_VIEWED,
                             properties: { message_id: e.messageId, channel_id: e.channelId, guild_id: e.guildId },
                         };
                     case "voice_invite_embed":
@@ -123,7 +123,7 @@ class f extends l.A {
                             },
                         };
                     default:
-                        return (0, c.xb)(e);
+                        return (0, u.xb)(e);
                 }
             })(e);
             d.default.track(t.event, t.properties);

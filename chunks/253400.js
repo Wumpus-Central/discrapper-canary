@@ -6,7 +6,7 @@ var i,
     l = n.n(s),
     o = n(279194),
     d = n(141931),
-    c =
+    u =
         (((i = {}).ACCESSIBILITY_GET_ENABLED = "DISCORD_ACCESSIBILITY_GET_ENABLED"),
         (i.ACTIVITY_CAPTURE_STREAM_START = "DISCORD_ACTIVITY_CAPTURE_STREAM_START"),
         (i.ACTIVITY_CAPTURE_STREAM_STOP = "DISCORD_ACTIVITY_CAPTURE_STREAM_STOP"),
@@ -227,7 +227,7 @@ var i,
         (i.WINDOW_SET_FRAME_RATE = "DISCORD_WINDOW_SET_FRAME_RATE"),
         (i.GET_MOUSE_COORDINATES = "DISCORD_GET_MOUSE_COORDINATES"),
         i),
-    u = n(620632),
+    c = n(620632),
     _ = n(611599),
     E = n(506774),
     f = n(56562),
@@ -466,20 +466,20 @@ let Y = {
                 (-1 === e ? (t = "\u2022") : e > 0 && (t = `${e}`), S.app.dock.setBadge(t));
             } else
                 "win32" === (0, p.t1)()
-                    ? this.sendIPC(c.APP_BADGE_SET, e)
+                    ? this.sendIPC(u.APP_BADGE_SET, e)
                     : "linux" === (0, p.t1)() && S.app.setBadgeCount(e >= 0 ? e : 0);
         },
         setSystemTrayIcon(e) {
-            p.isPlatformEmbedded && this.sendIPC(c.SYSTEM_TRAY_SET_ICON, e);
+            p.isPlatformEmbedded && this.sendIPC(u.SYSTEM_TRAY_SET_ICON, e);
         },
         setSystemTrayApplications(e) {
-            p.isPlatformEmbedded && this.sendIPC(c.SYSTEM_TRAY_SET_APPLICATIONS, e);
+            p.isPlatformEmbedded && this.sendIPC(u.SYSTEM_TRAY_SET_APPLICATIONS, e);
         },
         setSystemTrayStates(e) {
-            W(c.SYSTEM_TRAY_SET_STATES, e);
+            W(u.SYSTEM_TRAY_SET_STATES, e);
         },
         setSystemTrayStrings(e) {
-            W(c.SYSTEM_TRAY_SET_STRINGS, e);
+            W(u.SYSTEM_TRAY_SET_STRINGS, e);
         },
         setThumbarButtons(e) {
             p.isPlatformEmbedded && S.thumbar?.setThumbarButtons?.(e, this.isSystemDarkMode());
@@ -582,15 +582,15 @@ let Y = {
                 s = `${s}.${i}`;
             }
             let d = await H(e),
-                c = T.from(d),
-                u = E.w.get(U);
-            if (("string" != typeof u && (u = void 0), "function" == typeof S.fileManager.saveWithDialog2)) {
-                if (null == (i = await S.fileManager.saveWithDialog2(c, s, u ?? void 0))) return "errored";
+                u = T.from(d),
+                c = E.w.get(U);
+            if (("string" != typeof c && (c = void 0), "function" == typeof S.fileManager.saveWithDialog2)) {
+                if (null == (i = await S.fileManager.saveWithDialog2(u, s, c ?? void 0))) return "errored";
                 if (i.canceledByUser) return "canceled";
                 r = i.directory;
             } else
                 try {
-                    r = await S.fileManager.saveWithDialog(c, s, u ?? void 0);
+                    r = await S.fileManager.saveWithDialog(u, s, c ?? void 0);
                 } catch (e) {
                     return "errored";
                 }
@@ -739,7 +739,7 @@ let Y = {
             S.window.close(e);
         },
         clearNavigationHistory() {
-            W(c.NAVIGATION_HISTORY_CLEAR);
+            W(u.NAVIGATION_HISTORY_CLEAR);
         },
         setAlwaysOnTop(e, t) {
             "function" == typeof S.window.setAlwaysOnTop && S.window.setAlwaysOnTop(e, t);
@@ -757,13 +757,13 @@ let Y = {
         setTrafficLightPosition(e) {
             if (p.isPlatformEmbedded && "darwin" === (0, p.t1)())
                 try {
-                    this.sendIPC(c.WINDOW_SET_TRAFFIC_LIGHT_POSITION, e);
+                    this.sendIPC(u.WINDOW_SET_TRAFFIC_LIGHT_POSITION, e);
                 } catch (e) {}
         },
         setTrafficLightAppearance(e, t) {
             if (p.isPlatformEmbedded && "darwin" === (0, p.t1)())
                 try {
-                    this.sendIPC(c.WINDOW_SET_TRAFFIC_LIGHT_APPEARANCE, e, t);
+                    this.sendIPC(u.WINDOW_SET_TRAFFIC_LIGHT_APPEARANCE, e, t);
                 } catch {}
         },
         purgeMemory() {
@@ -937,7 +937,7 @@ let Y = {
             p.isPlatformEmbedded && S.app.relaunch();
         },
         makeChunkedRequest(e, t, n) {
-            let i = `${(0, u.TP)()}${e}`;
+            let i = `${(0, c.TP)()}${e}`;
             if (!p.isPlatformEmbedded) return Promise.reject(Error("Not embedded!"));
             if (null == S.http) return Promise.reject(Error("HTTP module not available"));
             let {
@@ -949,12 +949,12 @@ let Y = {
                 } = { maxBps: 8e3, chunkInterval: 50, contentType: "application/json", ...n },
                 d = t;
             "application/json" === o && (d = JSON.stringify(t));
-            let c = (l / 1e3) * a,
-                _ = Math.ceil(d.length / c),
+            let u = (l / 1e3) * a,
+                _ = Math.ceil(d.length / u),
                 E = Array(_);
             for (let e = 0; e < _; e++) {
-                let t = e * c;
-                E[e] = d.substring(t, t + c);
+                let t = e * u;
+                E[e] = d.substring(t, t + u);
             }
             return new Promise((e, t) => {
                 null != S.http &&
@@ -978,7 +978,7 @@ let Y = {
             return null != t && (t(e), !0);
         },
         setApplicationBackgroundColor(e) {
-            this.sendIPC(c.SETTINGS_UPDATE_BACKGROUND_COLOR, e);
+            this.sendIPC(u.SETTINGS_UPDATE_BACKGROUND_COLOR, e);
         },
         initializeExitHook() {
             let { initializeExitHook: e } = this.getDiscordUtils();
@@ -1150,18 +1150,18 @@ let Y = {
                 ? (S.rocketLeagueStatsApi?.debugLogRocketLeagueStatsApiMessage(e) ?? Promise.resolve())
                 : Promise.resolve(),
         appViewed() {
-            (0, p.xl)() && (performance.mark("app_viewed"), this.sendIPC(c.APP_VIEWED));
+            (0, p.xl)() && (performance.mark("app_viewed"), this.sendIPC(u.APP_VIEWED));
         },
         appFirstRenderAfterReadyPayload(e) {
             (0, p.xl)() &&
                 (performance.mark("app_first_render_after_ready_payload"),
-                this.sendIPC(c.APP_FIRST_RENDER_AFTER_READY_PAYLOAD, e));
+                this.sendIPC(u.APP_FIRST_RENDER_AFTER_READY_PAYLOAD, e));
         },
         appLoaded() {
-            W(c.APP_LOADED);
+            W(u.APP_LOADED);
         },
         indexLoadedAsync() {
-            W(c.APP_ASYNC_INDEX_TSX_LOADED);
+            W(u.APP_ASYNC_INDEX_TSX_LOADED);
         },
         async GetSystemGpuStats(e) {
             if (!p.isPlatformEmbedded) return [];

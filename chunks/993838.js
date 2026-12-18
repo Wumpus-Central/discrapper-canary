@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(46653),
     o = n(312006),
     d = n(571909),
-    c = n(366098),
-    u = n(652215);
+    u = n(366098),
+    c = n(652215);
 n.d(
     t,
     {},
@@ -20,7 +20,7 @@ n.d(
                     );
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
         E9: function (e, t) {
@@ -57,13 +57,13 @@ n.d(
                     );
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
         j6: function (e) {
             let t = l.default.getId(),
-                n = (0, c.G1)(e),
-                i = (0, c.Gc)(e);
+                n = (0, u.G1)(e),
+                i = (0, u.Gc)(e);
             return !o.Ay.isModerator(t, e) && (n > 0 || i > 0);
         },
         jA: function (e, t) {
@@ -98,7 +98,7 @@ n.d(
                     ]).then(n.bind(n, 128347));
                     return (n) => (0, i.jsx)(t, { ...n, channel: e });
                 },
-                { contextKey: t === u.BRT.POPOUT ? "popout" : a.SY },
+                { contextKey: t === c.BRT.POPOUT ? "popout" : a.SY },
             );
         },
     },

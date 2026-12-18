@@ -5,12 +5,12 @@ var i = n(570138),
     l = n(977416),
     o = n(792620),
     d = n(814793),
-    c = n(577090),
-    u = n(487887);
+    u = n(577090),
+    c = n(487887);
 function _(e, t) {
     if (null == e) return !1;
     if (
-        e.application_id === u.$W ||
+        e.application_id === c.$W ||
         e.platform === i.y.XBOX ||
         (n = e).platform === i.y.PLAYSTATION_4 ||
         n.platform === i.y.PLAYSTATION_5
@@ -23,7 +23,7 @@ function _(e, t) {
         return null != s && a === s.name.toLowerCase();
     }
     return (
-        (null != t && t.id === c.gB && e.application_id === c.hK) ||
+        (null != t && t.id === u.gB && e.application_id === u.hK) ||
         (null != e.application_id && f(e.application_id, t))
     );
 }
@@ -45,7 +45,7 @@ function A(e, t) {
                   (0, d.vA)(e) &&
                   !(0, l.Ic)(e) &&
                   i === t &&
-                  i !== c.ej &&
+                  i !== u.ej &&
                   (e.userStatus?.completedAt == null || n) &&
                   (e.userStatus?.enrolledAt == null || n)
               );

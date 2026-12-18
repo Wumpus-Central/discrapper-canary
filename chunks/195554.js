@@ -134,7 +134,7 @@ function v(e, t, n, r) {
             z,
             N = 0,
             L = new a.Buf8(4),
-            U = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+            I = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
         if (!e || !e.state || !e.output || (!e.input && 0 !== e.avail_in)) return -2;
         (12 === (n = e.state).mode && (n.mode = 13),
             (p = e.next_out),
@@ -409,9 +409,9 @@ function v(e, t, n, r) {
                             if (0 === m) break n;
                             (m--, (b += f[h++] << _), (_ += 8));
                         }
-                        ((n.lens[U[n.have++]] = 7 & b), (b >>>= 3), (_ -= 3));
+                        ((n.lens[I[n.have++]] = 7 & b), (b >>>= 3), (_ -= 3));
                     }
-                    for (; n.have < 19;) n.lens[U[n.have++]] = 0;
+                    for (; n.have < 19;) n.lens[I[n.have++]] = 0;
                     if (
                         ((n.lencode = n.lendyn),
                         (n.lenbits = 7),

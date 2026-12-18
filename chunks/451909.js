@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(551639),
     o = n(47167),
     d = n(555424),
-    c = n(121681),
-    u = n(7584),
+    u = n(121681),
+    c = n(7584),
     _ = n(620181),
     E = n(605275),
     f = n(704726),
@@ -158,16 +158,16 @@ let V = E.Ay.RULES,
         emoticon: {
             match(e, t, n) {
                 if (!p.j7.getSetting() || (0 !== n.length && !/\s$/.test(n))) return null;
-                let i = u.Ay.EMOJI_SHORTCUT_RE.exec(e);
+                let i = c.Ay.EMOJI_SHORTCUT_RE.exec(e);
                 return null == i || (i[0].length !== e.length && " " !== e[i[0].length] && "\n" !== e[i[0].length])
                     ? null
                     : i;
             },
-            parse: (e) => ({ type: "emoticon", content: u.Ay.convertShortcutToName(e[1]), isShortcut: !0 }),
+            parse: (e) => ({ type: "emoticon", content: c.Ay.convertShortcutToName(e[1]), isShortcut: !0 }),
         },
         emoji: {
             order: V.emoji.order,
-            match: (e) => u.Ay.EMOJI_NAME_RE.exec(e),
+            match: (e) => c.Ay.EMOJI_NAME_RE.exec(e),
             parse(e, t, n) {
                 let [i, r] = e,
                     { customEmoji: a, emojiContext: s } = n,
@@ -256,7 +256,7 @@ let V = E.Ay.RULES,
             parse(e, t, n) {
                 let [i, r, a] = e,
                     { guild: s } = n,
-                    l = c.Ay.getDisambiguatedEmojiContext(s ? s.id : null).getById(a),
+                    l = u.Ay.getDisambiguatedEmojiContext(s ? s.id : null).getById(a),
                     o = null != l ? l.name : r;
                 return { content: `:${o}:`, id: a };
             },
@@ -269,10 +269,10 @@ let V = E.Ay.RULES,
             },
         },
         unicodeEmoji: {
-            match: s().anyScopeRegex(u.Ay.EMOJI_NAME_RE),
+            match: s().anyScopeRegex(c.Ay.EMOJI_NAME_RE),
             parse(e) {
                 let [t, n] = e,
-                    i = u.Ay.convertNameToSurrogate(n);
+                    i = c.Ay.convertNameToSurrogate(n);
                 return { content: "" !== i ? i : t };
             },
         },
@@ -315,12 +315,12 @@ function J(e, t, n, i) {
                 ("customEmoticon" === e.type && i(e.emoji, !1), "emoticon" === e.type || "text" === e.type)
             ) {
                 let n,
-                    r = u.Ay.translateSurrogatesToInlineEmoji(e.content);
+                    r = c.Ay.translateSurrogatesToInlineEmoji(e.content);
                 for (; null !== (n = Q.exec(r));) {
                     let r;
                     (null != n[1] && "" !== n[1]
                         ? t.emojiContext && (r = t.emojiContext.getById(n[1]))
-                        : (r = u.Ay.getByName(n[2])),
+                        : (r = c.Ay.getByName(n[2])),
                         r && i(r, e.isShortcut || !1));
                 }
             }
@@ -382,7 +382,7 @@ function Z(e, t) {
                 let { id: t, name: n } = e;
                 return { id: t, text: n };
             }),
-        u = r()(g.A.getTextChannelNameDisambiguations(i)).map((e) => {
+        c = r()(g.A.getTextChannelNameDisambiguations(i)).map((e) => {
             let { id: t, name: n } = e;
             return { id: t, text: n };
         }),
@@ -404,7 +404,7 @@ function Z(e, t) {
             null != i
                 ? I.A.computeAllActiveJoinedThreads(i).map((e) => ({ id: e.id, text: (0, o.m1)(e, y.default, O.A) }))
                 : [],
-        f = c.Ay.getDisambiguatedEmojiContext(i),
+        f = u.Ay.getDisambiguatedEmojiContext(i),
         A = f.getEscapedCustomEmoticonNames(),
         h = f.getCustomEmoji(),
         p = f.getCustomEmoticonRegex();
@@ -417,7 +417,7 @@ function Z(e, t) {
             let { id: t, name: n } = e;
             return { id: t, text: n };
         }),
-        channels: u.concat(_).concat(E),
+        channels: c.concat(_).concat(E),
         emojiContext: f,
         customEmoticonsRegex: p,
         customEmoji: h,
@@ -433,10 +433,10 @@ function et(e, t, n) {
         a = null != i ? i.getGuildId() : null,
         l = null != a ? N.A.getGuild(a) : null,
         o = n ? X : r().omit(X, ["spoiler", "timestamp", "unicodeEmoji"]),
-        d = n ? ee : u.Ay.translateSurrogatesToInlineEmoji,
-        c = s().parserFor(o),
+        d = n ? ee : c.Ay.translateSurrogatesToInlineEmoji,
+        u = s().parserFor(o),
         _ = { inline: !0, guild: l, channelId: t, isNotification: n };
-    return J(c(e, _), _, d);
+    return J(u(e, _), _, d);
 }
 n.d(
     t,
@@ -456,7 +456,7 @@ n.d(
                             ? l.invalidEmojis.push(t)
                             : n || l.validNonShortcutEmojis.push(t);
                     }),
-                    (l.content = J(q(n, s), s, u.Ay.translateInlineEmojiToSurrogates, i).content),
+                    (l.content = J(q(n, s), s, c.Ay.translateInlineEmojiToSurrogates, i).content),
                     l
                 );
             },

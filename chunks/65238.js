@@ -5,8 +5,8 @@ var i = n(248295),
     l = n(805974),
     o = n(665414),
     d = n(315069),
-    c = n(604913);
-class u extends d.A {
+    u = n(604913);
+class c extends d.A {
     id;
     applicationId;
     name;
@@ -24,7 +24,7 @@ class u extends d.A {
     tenantMetadata;
     static createFromServer(e) {
         var t, n, d;
-        return new u({
+        return new c({
             id: e.id,
             applicationId: e.application_id,
             name: e.name ?? null,
@@ -73,14 +73,14 @@ class u extends d.A {
                                         let t = (function (e) {
                                             var t, n, i;
                                             switch (e.type) {
-                                                case c.hE.COLLECT_AND_CLAIM:
+                                                case u.hE.COLLECT_AND_CLAIM:
                                                     switch (e.subtype) {
-                                                        case c.h5.TAKEOVER:
+                                                        case u.h5.TAKEOVER:
                                                             return (
                                                                 (t = e),
                                                                 {
-                                                                    type: c.hE.COLLECT_AND_CLAIM,
-                                                                    subtype: c.h5.TAKEOVER,
+                                                                    type: u.hE.COLLECT_AND_CLAIM,
+                                                                    subtype: u.h5.TAKEOVER,
                                                                     collectionId: t.collection_id,
                                                                     shopHome: {
                                                                         title: t.shop_home.title,
@@ -110,12 +110,12 @@ class u extends d.A {
                                                                     shared: f(t.shared),
                                                                 }
                                                             );
-                                                        case c.h5.BASIC:
+                                                        case u.h5.BASIC:
                                                             return (
                                                                 (n = e),
                                                                 {
-                                                                    type: c.hE.COLLECT_AND_CLAIM,
-                                                                    subtype: c.h5.BASIC,
+                                                                    type: u.hE.COLLECT_AND_CLAIM,
+                                                                    subtype: u.h5.BASIC,
                                                                     collectionId: n.collection_id,
                                                                     shopHome: {
                                                                         title: n.shop_home.title,
@@ -145,8 +145,8 @@ class u extends d.A {
                                                             );
                                                     }
                                                     break;
-                                                case c.hE.TARGETED_OFFER:
-                                                    let r, s, l, d, u;
+                                                case u.hE.TARGETED_OFFER:
+                                                    let r, s, l, d, c;
                                                     return (
                                                         (i = e.reward),
                                                         (r = i?.storefront?.nagbar),
@@ -155,11 +155,11 @@ class u extends d.A {
                                                             null == (l = i?.collected?.override_title) || "" === l
                                                                 ? void 0
                                                                 : l),
-                                                        (u = i?.flavor),
-                                                        null == r && null == s && null == d && null == u
-                                                            ? { type: c.hE.TARGETED_OFFER }
+                                                        (c = i?.flavor),
+                                                        null == r && null == s && null == d && null == c
+                                                            ? { type: u.hE.TARGETED_OFFER }
                                                             : {
-                                                                  type: c.hE.TARGETED_OFFER,
+                                                                  type: u.hE.TARGETED_OFFER,
                                                                   reward: {
                                                                       storefront:
                                                                           null != r
@@ -192,15 +192,15 @@ class u extends d.A {
                                                                               : void 0,
                                                                       collected:
                                                                           null != d ? { overrideTitle: d } : void 0,
-                                                                      flavor: u ?? void 0,
+                                                                      flavor: c ?? void 0,
                                                                   },
                                                               }
                                                     );
-                                                case c.hE.COLLECTION_SALE:
+                                                case u.hE.COLLECTION_SALE:
                                                     return (function (e) {
                                                         let { navigation: t } = e;
                                                         return {
-                                                            type: c.hE.COLLECTION_SALE,
+                                                            type: u.hE.COLLECTION_SALE,
                                                             collectionId: e.collection_id,
                                                             countdownStyle: e.countdown_style,
                                                             showCountdownCta: e.show_countdown_cta ?? !0,
@@ -212,11 +212,11 @@ class u extends d.A {
                                                                     : void 0,
                                                         };
                                                     })(e);
-                                                case c.hE.COLLECTION_SEQUENCED_OFFER:
+                                                case u.hE.COLLECTION_SEQUENCED_OFFER:
                                                     return (function (e) {
                                                         let { navigation: t } = e;
                                                         return {
-                                                            type: c.hE.COLLECTION_SEQUENCED_OFFER,
+                                                            type: u.hE.COLLECTION_SEQUENCED_OFFER,
                                                             collectionId: e.collection_id,
                                                             position: e.position,
                                                             countdownStyle: e.countdown_style ?? o.i.DARK,
@@ -335,25 +335,25 @@ n.d(
     t,
     {},
     {
-        Ay: u,
+        Ay: c,
         NN: function (e) {
             let t = e?.tenantMetadata?.collectibles;
-            return t?.type === c.hE.COLLECTION_SALE ? t : void 0;
+            return t?.type === u.hE.COLLECTION_SALE ? t : void 0;
         },
         TX: function (e, t) {
             return e.appliesToAllSkus || (null != t && e.skuIds?.includes(t) === !0);
         },
         XF: function (e) {
             let t = e?.tenantMetadata?.collectibles;
-            return t?.type === c.hE.COLLECT_AND_CLAIM ? t : void 0;
+            return t?.type === u.hE.COLLECT_AND_CLAIM ? t : void 0;
         },
         d3: function (e) {
             let t = e?.tenantMetadata?.collectibles;
-            return t?.type === c.hE.COLLECTION_SEQUENCED_OFFER ? t : void 0;
+            return t?.type === u.hE.COLLECTION_SEQUENCED_OFFER ? t : void 0;
         },
         ml: function (e) {
             let t = e?.tenantMetadata?.collectibles;
-            return t?.type === c.hE.TARGETED_OFFER ? t : void 0;
+            return t?.type === u.hE.TARGETED_OFFER ? t : void 0;
         },
     },
 );

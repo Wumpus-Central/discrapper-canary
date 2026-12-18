@@ -19,13 +19,13 @@ var i,
     l = n(998218),
     o = n(835517),
     d = n(417404),
-    c = n(577090),
-    u = n(652215),
+    u = n(577090),
+    c = n(652215),
     _ = n(427483),
     E = n(371822),
     f = n(970908);
 function A(e) {
-    if (null != e) return e === u.NJ8.LIGHT || "light" === e ? "light" : "dark";
+    if (null != e) return e === c.NJ8.LIGHT || "light" === e ? "light" : "dark";
 }
 let h = /\.([a-zA-Z0-9]+)$/,
     I = ["video/mp4", "video/webm"];
@@ -72,7 +72,7 @@ let T = {
         4: "https://cdn.discordapp.com/assets/content/926d445a2ed98a4feaf27f2eda8553aeca4d16f70bd6c2adc90f891c1805eade.webm",
     };
 function N(e, t, n, i, r) {
-    var l, o, u;
+    var l, o, c;
     let f,
         h,
         p,
@@ -167,18 +167,18 @@ function N(e, t, n, i, r) {
     let O =
         ((l = e.id),
         (o = g),
-        (u = { theme: N ? A(n) : void 0 }),
+        (c = { theme: N ? A(n) : void 0 }),
         (f = (function (e, t, n) {
             if (t.startsWith("blob:")) return t.split("?", 1).at(0) ?? t;
-            let i = c.CI;
-            return t.includes("/") ? ((i = c.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
-        })(l, o, { theme: A(u?.theme) })),
+            let i = u.CI;
+            return t.includes("/") ? ((i = u.GD), `${i}${t}`) : `${i}${e}${n?.theme != null ? `/${n.theme}` : ""}/${t}`;
+        })(l, o, { theme: A(c?.theme) })),
         (p = null != (h = y(o)) && I.includes(h)),
         { url: f, mimetype: h, isAnimated: p });
     return C && null == O.mimetype ? null : O;
 }
 function C(e) {
-    return e.startsWith("http://") || e.startsWith("https://") || e.startsWith("blob:") ? e : `${c.GD}${e}`;
+    return e.startsWith("http://") || e.startsWith("https://") || e.startsWith("blob:") ? e : `${u.GD}${e}`;
 }
 function O(e) {
     if (null != e) return C(e);

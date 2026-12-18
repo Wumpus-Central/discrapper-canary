@@ -6,8 +6,8 @@ n(695870);
 var l = n(927813),
     o = n(46653),
     d = n(734057),
-    c = n(101392),
-    u = n(652215);
+    u = n(101392),
+    c = n(652215);
 let _ = 10 * l.A.Millis.SECOND,
     E = 1.5 * l.A.Millis.SECOND,
     f = {},
@@ -22,16 +22,16 @@ function g(e) {
     var t, n, i, r;
     let a,
         l,
-        { channelId: o, userId: d, guildId: c, customTypingIndicatorConfig: u } = e,
+        { channelId: o, userId: d, guildId: u, customTypingIndicatorConfig: c } = e,
         E = { ...(f[o] ?? I) };
     clearTimeout(E[d]);
     let m = setTimeout(() => {
-        s.h.dispatch({ type: "TYPING_STOP", channelId: o, userId: d, guildId: c });
+        s.h.dispatch({ type: "TYPING_STOP", channelId: o, userId: d, guildId: u });
     }, _);
     ((E[d] = m),
         (f[o] = E),
-        null != c &&
-            ((t = c),
+        null != u &&
+            ((t = u),
             (n = o),
             (i = d),
             (r = m),
@@ -39,7 +39,7 @@ function g(e) {
             (l[i] = r),
             (a[n] = l),
             (A[t] = a)),
-        void 0 !== u && h[d] !== u && (h = { ...h, [d]: u }));
+        void 0 !== c && h[d] !== c && (h = { ...h, [d]: c }));
 }
 function T(e) {
     let { channelId: t, userId: n, guildId: i } = e,
@@ -109,7 +109,7 @@ let C = new N(s.h, {
                     null == i.timeout ||
                     ((i.timeout = null),
                     ((e = f[t] ?? I) === I ? 0 : Object.keys(e).length) > 5 ||
-                        a.Bo.post({ url: u.Rsh.TYPING(t), oldFormErrors: !0, rejectWithError: !0 }).then((e) => {
+                        a.Bo.post({ url: c.Rsh.TYPING(t), oldFormErrors: !0, rejectWithError: !0 }).then((e) => {
                             if (200 === e.status) {
                                 let n = e.body.message_send_cooldown_ms ?? 0,
                                     i = e.body.thread_create_cooldown_ms ?? 0;
@@ -117,14 +117,14 @@ let C = new N(s.h, {
                                     s.h.dispatch({
                                         type: "SLOWMODE_SET_COOLDOWN",
                                         channelId: t,
-                                        slowmodeType: c.R.SendMessage,
+                                        slowmodeType: u.R.SendMessage,
                                         cooldownMs: n,
                                     }),
                                     i > 0 &&
                                         s.h.dispatch({
                                             type: "SLOWMODE_SET_COOLDOWN",
                                             channelId: t,
-                                            slowmodeType: c.R.CreateThread,
+                                            slowmodeType: u.R.CreateThread,
                                             cooldownMs: i,
                                         }));
                             }

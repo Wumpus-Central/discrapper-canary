@@ -5,17 +5,17 @@ var i = n(435558),
     l = n(448388),
     o = n(417869),
     d = n(885576),
-    c = n(531685),
-    u = n(927813),
+    u = n(531685),
+    c = n(927813),
     _ = n(99066),
     E = n(86070),
     f = n(435738),
     A = n(99753),
     h = n(424994),
     I = n(652215);
-let p = 2 * u.A.Millis.MINUTE,
+let p = 2 * c.A.Millis.MINUTE,
     m = h.X1.GLOBAL_FEED,
-    g = 15 * u.A.Millis.MINUTE,
+    g = 15 * c.A.Millis.MINUTE,
     T = new Map(),
     S = new Set(),
     N = new Map(),
@@ -34,7 +34,7 @@ function L(e) {
         if (
             !(0, _.VS)("ContentInventoryManager") ||
             (f.A.hidden && null != A.A.getFeed(e)) ||
-            !c.A.isFocused() ||
+            !u.A.isFocused() ||
             !l.A.isConnected()
         )
             return !1;
@@ -76,7 +76,7 @@ async function v(e) {
         } catch (r) {
             let e = N.get(t) ?? 0;
             if (e < 4) {
-                let r = u.A.Millis.MINUTE * Math.pow(2, e),
+                let r = c.A.Millis.MINUTE * Math.pow(2, e),
                     a = R(e);
                 (T.set(
                     t,

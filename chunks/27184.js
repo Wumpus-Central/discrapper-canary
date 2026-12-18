@@ -13,9 +13,9 @@ var i = n(141931),
     l = n(24898),
     o = n(420928),
     d = n(192888),
-    c = n(965528);
+    u = n(965528);
 n(321073);
-var u = n(508382),
+var c = n(508382),
     _ = n(365912),
     E = n(192308),
     f = n(186111),
@@ -34,7 +34,7 @@ function I(e, t) {
         (0, E.ue)() ||
         f.A.hasLayers() ||
         (function (e, t) {
-            let n = [...document.getElementsByClassName(_.Pb), ...document.querySelectorAll(`[${u.IP}]`)],
+            let n = [...document.getElementsByClassName(_.Pb), ...document.querySelectorAll(`[${c.IP}]`)],
                 i = [],
                 r = 0;
             for (let s of n)
@@ -143,9 +143,9 @@ async function D(e, t, n) {
     try {
         let o, d;
         if (T(t.signal)) return l("aborted");
-        let c = e.getBoundingClientRect();
-        if (c.width < 40 || c.height < 40) return l("frame too small");
-        let u = C(t);
+        let u = e.getBoundingClientRect();
+        if (u.width < 40 || u.height < 40) return l("frame too small");
+        let c = C(t);
         r = performance.now();
         let _ = `capture-prepare-${t.captureId}`;
         try {
@@ -165,7 +165,7 @@ async function D(e, t, n) {
         }
         if ((s("image"), d.data.byteLength > 5242880))
             return l("encoded capture too large", { bytes: d.data.byteLength });
-        let f = await u;
+        let f = await c;
         if (T(t.signal)) return l("aborted");
         if (null == f) return l("no upload url");
         let A = new Blob([d.data], { type: d.mimeType }),
@@ -203,7 +203,7 @@ async function D(e, t, n) {
 let v = 0;
 async function P(e) {
     if (null == S()) return g("frame surface capture unavailable");
-    let t = (0, c.B0)(e);
+    let t = (0, u.B0)(e);
     if (null == t) return g("frame identity unknown");
     let n = `capture-prepare-sketch-${++v}`;
     try {
@@ -229,7 +229,7 @@ async function M(e, t) {
             x: Math.max(0, window.outerWidth - window.innerWidth),
             y: Math.max(0, window.outerHeight - window.innerHeight),
         },
-        c =
+        u =
             d.x > 2 || d.y > 2
                 ? await (async function () {
                       let e = document.createElement("div");
@@ -256,35 +256,35 @@ async function M(e, t) {
                     Math.sqrt(115e4 / (e.width * e.height)),
                 ),
                 d = Math.ceil(window.outerWidth * o),
-                c = Math.ceil(window.outerHeight * o),
-                u = l.Ay.getMediaEngine();
-            if (!t && u.supports(p.O5.WINDOW_PREVIEWS))
+                u = Math.ceil(window.outerHeight * o),
+                c = l.Ay.getMediaEngine();
+            if (!t && c.supports(p.O5.WINDOW_PREVIEWS))
                 try {
                     let e = s.O.getConfig({ location: "conjureNativeCapture" }).enabled,
-                        t = await u.getSingleWindowPreview(a, d, c, e);
+                        t = await c.getSingleWindowPreview(a, d, u, e);
                     if (null != t && "" !== t.url) return t.url;
                 } catch {}
             let _ = await n?.desktopCapture?.getDesktopCaptureSources({
                     types: [i.fS.WINDOW],
-                    thumbnailSize: { width: d, height: c },
+                    thumbnailSize: { width: d, height: u },
                 }),
                 E = _?.find((e) => e.id.split(":")[1] === a);
             return null == E || "" === E.url ? g("own window missing from capture sources") : E.url;
         })(o, r);
     } finally {
-        (c?.(), a?.());
+        (u?.(), a?.());
     }
     if (null == n) return null;
-    let u = N(e);
+    let c = N(e);
     if (
-        null == u ||
-        Math.abs(u.left - o.left) > 1 ||
-        Math.abs(u.top - o.top) > 1 ||
-        Math.abs(u.width - o.width) > 1 ||
-        Math.abs(u.height - o.height) > 1
+        null == c ||
+        Math.abs(c.left - o.left) > 1 ||
+        Math.abs(c.top - o.top) > 1 ||
+        Math.abs(c.width - o.width) > 1 ||
+        Math.abs(c.height - o.height) > 1
     )
         return g("frame moved or resized during capture");
-    if (I(e, u)) return g("Discord UI covered the frame during capture");
+    if (I(e, c)) return g("Discord UI covered the frame during capture");
     let _ = await (async function (e, t, n, i) {
         let r = new Image();
         if (((r.decoding = "async"), (r.src = e), await r.decode(), 0 === r.naturalWidth || 0 === r.naturalHeight))
@@ -319,17 +319,17 @@ async function M(e, t) {
         if (null == l) return g("document not found inside the window still", { inset: n });
         let o = Math.max(0, Math.floor((l.x + t.left) * a)),
             d = Math.max(0, Math.floor((l.y + t.top) * s)),
-            c = Math.min(r.naturalWidth - o, Math.round(t.width * a)),
-            u = Math.min(r.naturalHeight - d, Math.round(t.height * s));
-        if (c < 1 || u < 1) return g("crop resolved empty");
-        let _ = Math.min(1, 1568 / Math.max(c, u), Math.sqrt(115e4 / (c * u))),
-            E = Math.max(1, Math.round(c * _)),
-            f = Math.max(1, Math.round(u * _)),
+            u = Math.min(r.naturalWidth - o, Math.round(t.width * a)),
+            c = Math.min(r.naturalHeight - d, Math.round(t.height * s));
+        if (u < 1 || c < 1) return g("crop resolved empty");
+        let _ = Math.min(1, 1568 / Math.max(u, c), Math.sqrt(115e4 / (u * c))),
+            E = Math.max(1, Math.round(u * _)),
+            f = Math.max(1, Math.round(c * _)),
             A = document.createElement("canvas");
         ((A.width = E), (A.height = f));
         let h = A.getContext("2d");
         if (null == h) return g("no 2d context");
-        h.drawImage(r, o, d, c, u, 0, 0, E, f);
+        h.drawImage(r, o, d, u, c, 0, 0, E, f);
         let I = `image/${i?.format ?? "webp"}`,
             p = Math.min(1, Math.max(0, (i?.quality ?? 92) / 100)),
             m = await new Promise((e) => A.toBlob(e, I, p));
@@ -360,7 +360,7 @@ async function w(e, t) {
 }
 async function G(e, t) {
     if (T(t.signal)) return g("aborted");
-    let n = (0, c.B0)(e);
+    let n = (0, u.B0)(e);
     if ((null == n && g("frame identity unknown"), null != S() && null != n)) {
         let i = await D(e, t, (e) => b(n, e, t.spec));
         if (null != i) return i;
@@ -443,8 +443,8 @@ async function G(e, t) {
                           ...(null == t.build ? {} : { build: t.build }),
                           source: "native",
                       },
-                      c = await O(o, t, s.blob, encodeURIComponent(JSON.stringify(d)));
-                  if (!c.ok) return g("upload refused", { status: c.status });
+                      u = await O(o, t, s.blob, encodeURIComponent(JSON.stringify(d)));
+                  if (!u.ok) return g("upload refused", { status: u.status });
                   return (
                       m.verbose("native capture uploaded", { id: t.captureId, bytes: s.blob.size, scale: d.scale }),
                       { status: "accepted" }

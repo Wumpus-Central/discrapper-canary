@@ -5,8 +5,8 @@ var i = n(613412),
     l = n(903063),
     o = n(129230),
     d = n(46653),
-    c = n(652215);
-let u = (0, i.analyticsTrackingStoreMaker)({
+    u = n(652215);
+let c = (0, i.analyticsTrackingStoreMaker)({
     dispatcher: a.h,
     actionHandler: {
         CONNECTION_OPEN: (e) => i.AnalyticsActionHandlers.handleConnectionOpen(e),
@@ -17,7 +17,7 @@ let u = (0, i.analyticsTrackingStoreMaker)({
         TRACK: (e) => i.AnalyticsActionHandlers.handleTrack(e),
         SET_ANALYTICS_TOKEN: (e) => i.AnalyticsActionHandlers.handleSetAnalyticsToken(e),
     },
-    TRACKING_URL: c.Rsh.TRACK,
+    TRACKING_URL: u.Rsh.TRACK,
     waitFor: [d.default],
     getFingerprint: d.default.getFingerprint,
     getSessionId: () => (0, l.Ht)().then((e) => ({ sessionId: e?.uuid })),
@@ -25,4 +25,4 @@ let u = (0, i.analyticsTrackingStoreMaker)({
     scheduleWhenIdle: r.O,
     sendUnloadRequest: s.L,
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

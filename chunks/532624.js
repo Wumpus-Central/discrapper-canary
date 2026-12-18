@@ -6,8 +6,8 @@ var i = n(812729),
     l = n(855986),
     o = n(73153),
     d = n(775121),
-    c = n(626584),
-    u = n(994778),
+    u = n(626584),
+    c = n(994778),
     _ = n(579370),
     E = n(549205),
     f = n(24898),
@@ -21,7 +21,7 @@ var i = n(812729),
 (n(696016), n(980504));
 var S = n(650583),
     N = n(72290);
-let C = new c.A("KeybindsStore");
+let C = new u.A("KeybindsStore");
 function O() {
     let e = (0, p.Ze)(!1).get("Backquote") ?? "`";
     return ("+" === e ? (e = "plus") : 0 === e.length && (e = "`"), `shift+${e}`);
@@ -158,7 +158,7 @@ function Y(e) {
         });
     let a = U[n].keyEvents;
     e.action === T.hCu.TOGGLE_OVERLAY_INPUT_LOCK && H();
-    let s = (0, u.B)(n),
+    let s = (0, c.B)(n),
         l = (0, _.yB)(n);
     (!(function (e, t, n, i) {
         if (h.isPlatformEmbedded)

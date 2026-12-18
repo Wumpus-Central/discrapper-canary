@@ -5,8 +5,8 @@ var i = n(517352),
     l = n(787763),
     o = n(11044),
     d = n(412260),
-    c = n(153488),
-    u = n(832163),
+    u = n(153488),
+    c = n(832163),
     _ = n(716761),
     E = n(301270),
     f = n(566365),
@@ -26,7 +26,7 @@ class p extends r.A {
         if (0 === t.length && 0 === n.length) return;
         let r = ++this.exitSequence;
         (t.length > 0 && (0, h.ik)({ type: "game_launched" }),
-            n.length > 0 && c.A.hasConsented(I.YAq.PERSONALIZATION) && (0, f.ov)());
+            n.length > 0 && u.A.hasConsented(I.YAq.PERSONALIZATION) && (0, f.ov)());
         let { campaign: p, wasShown: m } = h.M6.getState();
         if (null != p) {
             if (null == p.marketingComponent || m || 0 === n.length) return;
@@ -37,9 +37,9 @@ class p extends r.A {
             let t = g ? await (0, f.jM)(e) : null;
             if (r !== this.exitSequence || null != h.M6.getState().campaign) return;
             let n = null != t ? (0, f.Mt)(t) : null,
-                i = null != n ? (0, f.Qj)(n) : (0, E.CG)(u.A.getApplicationIdFromDetectableId(e.id) ?? e.id);
+                i = null != n ? (0, f.Qj)(n) : (0, E.CG)(c.A.getApplicationIdFromDetectableId(e.id) ?? e.id);
             if (null == i) continue;
-            let d = c.A.hasConsented(I.YAq.PERSONALIZATION)
+            let d = u.A.hasConsented(I.YAq.PERSONALIZATION)
                 ? l.Ay.isDetectionEnabled(e)
                     ? null == i.marketingComponent && (0, a.k8)(i.dismissibleContent)
                         ? A.Lp.ALREADY_DISMISSED

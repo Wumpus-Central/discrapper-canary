@@ -202,8 +202,8 @@ let K = i.memo(function (e) {
     });
 var q = n(770020),
     z = n(531260),
-    Q = n(71804),
-    $ = n(841907),
+    $ = n(71804),
+    Q = n(841907),
     J = n(436102),
     X = n(45938),
     ee = n(750532),
@@ -408,9 +408,9 @@ function eP(e) {
                     giftSubscriptionPlanId: e.getGiftSubscriptionPlanId(),
                 })),
                 { selectedPlanFromFluxStore: a, selectedPlanId: s } = (0, E.D)(),
-                { isLoaded: o, hasFetchFailed: u } = (0, $.r)(l);
+                { isLoaded: o, hasFetchFailed: u } = (0, Q.r)(l);
             if (l && u)
-                throw new Q.v({
+                throw new $.v({
                     message: "Failed to fetch gift subscription plans (usePremiumCheckoutReviewStepState)",
                     extraSentryInformation: { selectedPlanId: s, giftSubscriptionPlanId: r },
                 });

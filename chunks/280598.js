@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(71393),
     o = n(967198),
     d = n(927813),
-    c = n(817818),
-    u = n(591552),
+    u = n(817818),
+    c = n(591552),
     _ = n(197463),
     E = n(652215),
     f = n(746080),
@@ -29,8 +29,8 @@ class p extends r.A {
         let i = l.A.getGuild(t);
         (null != i &&
             i.features.has(E.GuildFeatures.COMMUNITY) &&
-            u.A.shouldFetchPrompts(h, 8 * d.A.Millis.HOUR) &&
-            (0, c.Tg)(h),
+            c.A.shouldFetchPrompts(h, 8 * d.A.Millis.HOUR) &&
+            (0, u.Tg)(h),
             this._openOnboardingIfIncomplete(h, n));
     };
     handleGuildDelete = (e) => {

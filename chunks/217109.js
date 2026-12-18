@@ -94,7 +94,7 @@ let f = l.createContext(void 0);
 function p(e, t, r, n) {
     return null == t || null == r ? e : n ? e.slice(0, r) : e.slice(r * t, r * (t + 1));
 }
-function g(e, t, r) {
+function v(e, t, r) {
     let {
             paginationStrategy: n = u.oV.PAGINATE,
             perPage: a,
@@ -105,15 +105,15 @@ function g(e, t, r) {
         [o, d] = l.useState(0),
         [h, m] = l.useState(a),
         [f, p] = l.useState(e),
-        g = null == a || a < 1 ? 0 : Math.ceil(e / a),
-        v = null != a && a > 0;
+        v = null == a || a < 1 ? 0 : Math.ceil(e / a),
+        g = null != a && a > 0;
     return (
         (h !== a || f !== e) && (m(a), p(e), d(0)),
         {
             page: o,
-            pages: g,
-            paginate: v,
-            showPagination: !s && v && g > 1,
+            pages: v,
+            paginate: g,
+            showPagination: !s && g && v > 1,
             paginationPosition: i,
             truncate: s,
             perPage: a,
@@ -139,17 +139,17 @@ r.d(
                 {
                     page: o,
                     pages: h,
-                    paginate: v,
-                    showPagination: b,
-                    paginationPosition: E,
-                    truncate: x,
+                    paginate: g,
+                    showPagination: x,
+                    paginationPosition: b,
+                    truncate: E,
                     perPage: A,
                     setPage: y,
-                } = g(s, r, u),
-                T = l.useMemo(() => p(l.Children.toArray(a), v ? o : void 0, A, x), [o, A, a, v, x]);
+                } = v(s, r, u),
+                T = l.useMemo(() => p(l.Children.toArray(a), g ? o : void 0, A, E), [o, A, a, g, E]);
             return (0, n.jsxs)(n.Fragment, {
                 children: [
-                    b && "top" === E && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
+                    x && "top" === b && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
                     (0, n.jsx)(f.Provider, {
                         value: r,
                         children: (0, n.jsx)("div", {
@@ -158,14 +158,14 @@ r.d(
                             children: (0, n.jsx)("div", { className: i()(d.grid, d[`columns${c}`]), children: T }),
                         }),
                     }),
-                    b && "bottom" === E && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
+                    x && "bottom" === b && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
                 ],
             });
         },
         JZ: function () {
             return l.useContext(f);
         },
-        Wk: g,
+        Wk: v,
         hi: m,
         oP: p,
     },

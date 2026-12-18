@@ -15,7 +15,7 @@ class d extends i.Ay.Store {
         return l.windowHandleSentToNative;
     }
 }
-let c = new d(
+let u = new d(
     r.h,
     __OVERLAY__ || !a.O
         ? {}
@@ -47,4 +47,4 @@ let c = new d(
               },
           },
 );
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

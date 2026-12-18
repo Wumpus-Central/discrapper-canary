@@ -6,23 +6,23 @@ var i = n(477900),
     l = n(582128),
     o = n(62617);
 function d(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: r, role: a, width: s, height: d, className: c, style: u } = e,
+    let { alt: t, ariaLabel: n, ariaHidden: r, role: a, width: s, height: d, className: u, style: c } = e,
         _ = l.useMemo(
-            () => (0, o.H)({ width: s, height: d, intrinsicWidth: 360, intrinsicHeight: 202, style: u }),
-            [s, d, u],
+            () => (0, o.H)({ width: s, height: d, intrinsicWidth: 360, intrinsicHeight: 202, style: c }),
+            [s, d, c],
         );
     return (0, i.jsx)("img", {
         style: _,
         src: "https://cdn.discordapp.com/assets/content/7f91e02f291cb7fc2672f07bee633c6d72c06a898cd751e57448b3609e91fa8c.svg",
-        className: (0, o.Z)(c),
+        className: (0, o.Z)(u),
         alt: t,
         "aria-label": n,
         "aria-hidden": r,
         role: a ?? "img",
     });
 }
-var c = n(963736),
-    u = n(834730),
+var u = n(963736),
+    c = n(834730),
     _ = n(734057),
     E = n(576705),
     f = n(450149),
@@ -51,10 +51,10 @@ function p(e) {
                   className: a()(I.C5, { [I.M_]: o }, n),
                   "data-stream-preview-fallback": !0,
                   children: [
-                      (0, i.jsx)(c.s, { alt: "", ariaHidden: !0, width: "auto", className: I.Su }),
+                      (0, i.jsx)(u.s, { alt: "", ariaHidden: !0, width: "auto", className: I.Su }),
                       o
                           ? null
-                          : (0, i.jsx)(u.E, {
+                          : (0, i.jsx)(c.E, {
                                 variant: "body-sm/normal",
                                 color: "text-default",
                                 className: I.d6,

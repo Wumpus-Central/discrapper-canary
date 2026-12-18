@@ -120,8 +120,8 @@ let Z = new B.A("PremiumGroupPrice.tsx"),
             ],
         });
     };
-var Q = n(795269),
-    $ = n(926239),
+var $ = n(795269),
+    Q = n(926239),
     J = n(824069),
     X = n(222719),
     ee = n(174788),
@@ -165,7 +165,7 @@ function er(e) {
         x = (0, i.jsxs)(ei, {
             footer: t,
             children: [
-                A && (0, i.jsx)(Q.R, { text: y, className: ee.pill }),
+                A && (0, i.jsx)($.R, { text: y, className: ee.pill }),
                 (0, i.jsx)(d.D, {
                     variant: "nitro-md",
                     color: v ? "text-strong" : "text-overlay-light",
@@ -185,7 +185,7 @@ function er(e) {
                     headerClassName: ee.priceHeader,
                 }),
                 (0, i.jsx)("hr", { className: ee.divider }),
-                (0, i.jsx)($.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u, showEclairUploadLimit: !r }),
+                (0, i.jsx)(Q.nH, { enablePremiumBrandRefresh: !0, isApplicationHome: u, showEclairUploadLimit: !r }),
             ],
         }),
         _ = s()(ee.card, ee.tier0, l, { [ee.pillMargin]: !u && A });
@@ -227,7 +227,7 @@ function es(e) {
                           }),
                       ],
                   }),
-                  (0, i.jsx)(Q.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
+                  (0, i.jsx)($.R, { text: j.intl.formatToPlainString(j.t.v5WSns, { percent: t.discount.amount }) }),
               ],
           });
 }
@@ -235,7 +235,7 @@ function eo(e) {
     let {
             ctaButton: t,
             showYearlyPrice: n,
-            featureSet: l = $.Nz.DEFAULT,
+            featureSet: l = Q.Nz.DEFAULT,
             className: r,
             isGift: a = !1,
             isModal: u = !1,
@@ -294,7 +294,7 @@ function eo(e) {
                     }, {}),
                 A &&
                     !V &&
-                    (0, i.jsx)(Q.R, {
+                    (0, i.jsx)($.R, {
                         text:
                             K ??
                             (Z
@@ -323,7 +323,7 @@ function eo(e) {
                 V
                     ? (0, i.jsx)(es, { discountOffer: R, priceOptions: m, isGift: a, narrowLayout: v })
                     : (0, i.jsx)("hr", { className: ee.divider }),
-                (0, i.jsx)($.ZP, {
+                (0, i.jsx)(Q.ZP, {
                     featureSet: l,
                     isModal: u,
                     isGift: a,
@@ -353,11 +353,11 @@ function eu(e) {
                             className: ee.cardTitle,
                             children: j.intl.string(V.default.eSKiXk),
                         }),
-                        (0, i.jsx)(Q.R, { text: j.intl.string(j.t.oW0eUd), className: ee.betaPill }),
+                        (0, i.jsx)($.R, { text: j.intl.string(j.t.oW0eUd), className: ee.betaPill }),
                     ],
                 }),
                 (0, i.jsx)(z, { priceOptions: r }),
-                (0, i.jsx)($.Lg, { isApplicationHome: l }),
+                (0, i.jsx)(Q.Lg, { isApplicationHome: l }),
             ],
         });
     return (0, i.jsx)("div", { className: s()(ee.card, ee.borderGradient, t), children: o });

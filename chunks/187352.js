@@ -5,10 +5,10 @@ var a = n(143236),
     l = n.n(s),
     o = n(175259),
     d = n(478676),
-    c = n.n(d);
-let { newline: u, paragraph: _, url: E, link: f, strong: A, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
+    u = n.n(d);
+let { newline: c, paragraph: _, url: E, link: f, strong: A, u: h, br: I, em: p, image: m, text: g } = d.defaultRules,
     T = {
-        newline: u,
+        newline: c,
         paragraph: _,
         url: E,
         link: {
@@ -81,13 +81,13 @@ class R {
 }
 function y(e) {
     let t, n, a;
-    ((t = c().parserFor(e(T))),
-        (n = c().reactFor(c().ruleOutput(T, "react"))),
+    ((t = u().parserFor(e(T))),
+        (n = u().reactFor(u().ruleOutput(T, "react"))),
         (i = (e, i, r) => {
             let a = !e.includes("\n\n");
             return (a || (e += "\n\n"), n(t(e, { inline: a, context: i, unsafeContext: r })));
         }),
-        (a = c().parserFor(T)),
+        (a = u().parserFor(T)),
         (r = (e, t, n) => a(e + "\n\n", { inline: !1, context: t, unsafeContext: n })));
 }
 function L(e, t) {

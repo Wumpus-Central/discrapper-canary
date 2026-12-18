@@ -98,8 +98,8 @@ n.d(
                     });
             },
             react(e, t, n) {
-                let { userId: r, channelId: l, parsedUserId: o, roleId: d, roleName: c, viewingChannelId: u } = e;
-                return null == r && (null != d || "@everyone" === c || "@here" === c)
+                let { userId: r, channelId: l, parsedUserId: o, roleId: d, roleName: u, viewingChannelId: c } = e;
+                return null == r && (null != d || "@everyone" === u || "@here" === u)
                     ? (0, i.jsx)(
                           a.A,
                           { inlinePreview: n.noStyleAndInteraction, ...e, children: t(e.content, n) },
@@ -111,7 +111,7 @@ n.d(
                               className: "mention",
                               userId: r,
                               channelId: l,
-                              viewingChannelId: u,
+                              viewingChannelId: c,
                               parsedUserId: o,
                               content: t(e.content, n),
                               inlinePreview: n.noStyleAndInteraction,

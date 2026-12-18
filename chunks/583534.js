@@ -5,7 +5,7 @@ var i = n(141931),
     l = n(253400),
     o = n(652215);
 let d = new Set();
-function c(e) {
+function u(e) {
     switch (e) {
         case r.x.DEFAULT:
             return i.du.VideoMediaSessionId;
@@ -13,8 +13,8 @@ function c(e) {
             return i.du.StreamMediaSessionId;
     }
 }
-function u(e) {
-    l.Ay.setCrashInformation(c(e.context), e.mediaSessionId ?? null);
+function c(e) {
+    l.Ay.setCrashInformation(u(e.context), e.mediaSessionId ?? null);
 }
 function _(e) {
     let t = (e.channelId ?? "unknown") + e.context;
@@ -23,7 +23,7 @@ function _(e) {
             (d.add(t), l.Ay.setCrashInformation(i.du.HasRTCConnection, 1));
             break;
         case o.S7L.DISCONNECTED:
-            (l.Ay.setCrashInformation(c(e.context), null),
+            (l.Ay.setCrashInformation(u(e.context), null),
                 d.delete(t),
                 0 === d.size &&
                     (function () {
@@ -52,7 +52,7 @@ function E(e) {
     l.Ay.setCrashInformation(a, +!!n);
 }
 class f extends a.A {
-    actions = { RTC_CONNECTION_STATE: _, RTC_CONNECTION_VIDEO: E, MEDIA_SESSION_JOINED: u };
+    actions = { RTC_CONNECTION_STATE: _, RTC_CONNECTION_VIDEO: E, MEDIA_SESSION_JOINED: c };
 }
 let A = new f();
 n.d(t, {}, { A: A });

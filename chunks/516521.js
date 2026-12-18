@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(331322),
     o = n(330573),
     d = n(536804),
-    c = n(354730),
-    u = n(584648),
+    u = n(354730),
+    c = n(584648),
     _ = n(518898),
     E = n(751591),
     f = n(6095);
@@ -30,10 +30,10 @@ function A(e, t, n) {
                 ...L
             } = a,
             { scrollerRef: b, getScrollerState: D } = (0, d.A)(),
-            v = (0, c.A)(b, p);
+            v = (0, u.A)(b, p);
         r.useImperativeHandle(
             y,
-            () => ({ getScrollerNode: () => b.current, getScrollerState: D, ...(0, u.A)(b, D, v, p) }),
+            () => ({ getScrollerNode: () => b.current, getScrollerState: D, ...(0, c.A)(b, D, v, p) }),
             [b, D, p, v],
         );
         let P = (0, _.A)({ scrollbarGutter: S, orientation: p, className: h, scrollerRef: b }),

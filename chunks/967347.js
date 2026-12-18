@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(723702),
     o = n(253400),
     d = n(652215);
-let c = { hashes: {} };
-function u(e) {
+let u = { hashes: {} };
+function c(e) {
     let t = (e >>> 0).toString(16);
     return t.length >= 4 ? t : t.padStart(4, "0");
 }
@@ -26,8 +26,8 @@ async function _() {
                 o = i.map((e) => ({
                     brand: s,
                     memory: 0,
-                    vendor_id: u(e.vendorId),
-                    device_id: u(e.deviceId),
+                    vendor_id: c(e.vendorId),
+                    device_id: c(e.deviceId),
                     sub_sys_id: null,
                     revision: null,
                     driver_version: "string" == typeof e.driverVersion && "" !== e.driverVersion ? e.driverVersion : "",
@@ -47,8 +47,8 @@ async function _() {
                     gpu_brand: s,
                     gpu_memory: null,
                     gpu_count: i.length,
-                    gpu_device_vendor_id: null != r ? u(r.vendorId) : null,
-                    gpu_device_device_id: null != r ? u(r.deviceId) : null,
+                    gpu_device_vendor_id: null != r ? c(r.vendorId) : null,
+                    gpu_device_device_id: null != r ? c(r.deviceId) : null,
                     gpu_device_sub_sys_id: null,
                     gpu_device_revision: null,
                     gpu_driver_version: l,
@@ -108,10 +108,10 @@ class E extends i.Ay.PersistedStore {
     static persistKey = "SystemAnalyticsStore";
     cachedHardwareInfo;
     initialize(e) {
-        ((c = null != e && "object" == typeof e.hashes ? e : { hashes: {} }), this.waitFor(a.A));
+        ((u = null != e && "object" == typeof e.hashes ? e : { hashes: {} }), this.waitFor(a.A));
     }
     getState() {
-        return c;
+        return u;
     }
     async info() {
         if (void 0 !== this.cachedHardwareInfo) return this.cachedHardwareInfo;
@@ -127,11 +127,11 @@ let f = new E(r.h, {
         return (
             !(async function () {
                 try {
-                    let e = (await _()).filter((e) => c.hashes[e.name] !== e.hash);
+                    let e = (await _()).filter((e) => u.hashes[e.name] !== e.hash);
                     for (let { name: t, hash: n, data: i } of e) {
                         let e = { ...i, gpus: i.gpus?.map((e) => JSON.stringify(e)) };
                         (s.default.track(d.HAw.HARDWARE_DETECTED, e),
-                            ((c = { hashes: { ...c.hashes } }).hashes[t] = n));
+                            ((u = { hashes: { ...u.hashes } }).hashes[t] = n));
                     }
                     e.length > 0 && f.emitChange();
                 } catch (e) {}

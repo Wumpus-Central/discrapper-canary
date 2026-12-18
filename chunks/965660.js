@@ -5,7 +5,7 @@ var i = n(115560),
     l = n(449054),
     o = n(324580),
     d = n(652215),
-    c = n(146587);
+    u = n(146587);
 n.d(
     t,
     {},
@@ -40,19 +40,19 @@ n.d(
         Ot: function (e) {
             switch (e) {
                 case o.o.FEATURED:
-                    return c.intl.string(c.t.SdMhrk);
+                    return u.intl.string(u.t.SdMhrk);
                 case o.o.GAMING:
-                    return c.intl.string(c.t.AAJ5ov);
+                    return u.intl.string(u.t.AAJ5ov);
                 case o.o.MUSIC:
-                    return c.intl.string(c.t["SOio+D"]);
+                    return u.intl.string(u.t["SOio+D"]);
                 case o.o.ENTERTAINMENT:
-                    return c.intl.string(c.t.R09vf0);
+                    return u.intl.string(u.t.R09vf0);
                 case o.o.TECH:
-                    return c.intl.string(c.t.Ew4d56);
+                    return u.intl.string(u.t.Ew4d56);
                 case o.o.EDUCATION:
-                    return c.intl.string(c.t.sasIWU);
+                    return u.intl.string(u.t.sasIWU);
                 case o.o.HUBS:
-                    return c.intl.string(c.t["F/IQCI"]);
+                    return u.intl.string(u.t["F/IQCI"]);
                 default:
                     throw Error(`[getGlobalDiscoveryServerTabTitle] Unsupported tab: ${e}`);
             }
@@ -60,17 +60,17 @@ n.d(
         UW: function (e) {
             switch (e) {
                 case o.o.FEATURED:
-                    return c.intl.string(c.t.crt84X);
+                    return u.intl.string(u.t.crt84X);
                 case o.o.GAMING:
-                    return c.intl.string(c.t.fWbIpf);
+                    return u.intl.string(u.t.fWbIpf);
                 case o.o.MUSIC:
-                    return c.intl.string(c.t.nfgDzz);
+                    return u.intl.string(u.t.nfgDzz);
                 case o.o.ENTERTAINMENT:
-                    return c.intl.string(c.t.k1CYxv);
+                    return u.intl.string(u.t.k1CYxv);
                 case o.o.TECH:
-                    return c.intl.string(c.t["4dawps"]);
+                    return u.intl.string(u.t["4dawps"]);
                 case o.o.EDUCATION:
-                    return c.intl.string(c.t.uexPgT);
+                    return u.intl.string(u.t.uexPgT);
                 default:
                     return null;
             }
@@ -97,8 +97,8 @@ n.d(
         },
         Wl: async function (e) {
             let { loadId: t, guildId: n, index: i, categoryId: r, analyticsLocation: s, options: o } = e,
-                c = { ...o, loadId: t };
-            (await l.Z2(n, s, c),
+                u = { ...o, loadId: t };
+            (await l.Z2(n, s, u),
                 a.default.track(d.HAw.GUILD_DISCOVERY_GUILD_SELECTED, {
                     guild_id: n,
                     load_id: t,
@@ -113,37 +113,37 @@ n.d(
         jR: function (e) {
             switch (e) {
                 case o.o.FEATURED:
-                    return c.intl.string(c.t["RU+DCe"]);
+                    return u.intl.string(u.t["RU+DCe"]);
                 case o.o.GAMING:
-                    return c.intl.string(c.t["CD/USA"]);
+                    return u.intl.string(u.t["CD/USA"]);
                 case o.o.MUSIC:
-                    return c.intl.string(c.t["nt9PL+"]);
+                    return u.intl.string(u.t["nt9PL+"]);
                 case o.o.ENTERTAINMENT:
-                    return c.intl.string(c.t.gSbmdt);
+                    return u.intl.string(u.t.gSbmdt);
                 case o.o.TECH:
-                    return c.intl.string(c.t["0A0By5"]);
+                    return u.intl.string(u.t["0A0By5"]);
                 case o.o.EDUCATION:
-                    return c.intl.string(c.t.Gy9woq);
+                    return u.intl.string(u.t.Gy9woq);
                 case o.o.HUBS:
-                    return c.intl.string(c.t["q469/Z"]);
+                    return u.intl.string(u.t["q469/Z"]);
             }
         },
         kc: function (e) {
             switch (e) {
                 case o.o.FEATURED:
-                    return c.intl.string(c.t.OlDfzP);
+                    return u.intl.string(u.t.OlDfzP);
                 case o.o.GAMING:
-                    return c.intl.string(c.t["CD/USA"]);
+                    return u.intl.string(u.t["CD/USA"]);
                 case o.o.MUSIC:
-                    return c.intl.string(c.t["nt9PL+"]);
+                    return u.intl.string(u.t["nt9PL+"]);
                 case o.o.ENTERTAINMENT:
-                    return c.intl.string(c.t.gSbmdt);
+                    return u.intl.string(u.t.gSbmdt);
                 case o.o.TECH:
-                    return c.intl.string(c.t["0A0By5"]);
+                    return u.intl.string(u.t["0A0By5"]);
                 case o.o.EDUCATION:
-                    return c.intl.string(c.t.Gy9woq);
+                    return u.intl.string(u.t.Gy9woq);
                 case o.o.HUBS:
-                    return c.intl.string(c.t.X5xPlb);
+                    return u.intl.string(u.t.X5xPlb);
                 default:
                     throw Error(`[getGlobalDiscoveryServerTabTitle] Unsupported tab: ${e}`);
             }

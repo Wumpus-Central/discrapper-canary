@@ -6,8 +6,8 @@ var i = n(681154),
     l = n(20805),
     o = n(583846),
     d = n(343446),
-    c = n(598476),
-    u = n(698441),
+    u = n(598476),
+    c = n(698441),
     _ = n(432005),
     E = n(841643),
     f = n(562815),
@@ -60,8 +60,8 @@ let F = +O.A.Millis.DAY,
     el = [],
     eo = 0,
     ed = [],
-    ec = 0,
-    eu = !0,
+    eu = 0,
+    ec = !0,
     e_ = !1,
     eE = new Set(),
     ef = !1,
@@ -129,7 +129,7 @@ function eD() {
     let e = "recommendedGuilds",
         t = p.A.getGuildsArray().filter((e) => e.features.has(x.GuildFeatures.COMMUNITY)).length >= 5,
         n = v.A.getReadTimestamp(e);
-    if (t && null != n && Date.now() - ec > F && Date.now() - n < V) return;
+    if (t && null != n && Date.now() - eu > F && Date.now() - n < V) return;
     let i = { id: e, type: D.Mm.RECOMMENDED_GUILDS, score: 50 };
     if (((X[i.id] = i), (z[i.id] = i), 0 === es.length)) el = [i, ...el];
     else if ((!t && es.length < 5) || (t && es.length < 10)) es = [...es, i];
@@ -170,16 +170,16 @@ function eP(e) {
             t = [];
         for (let n of e) {
             if (null != Q[n] && Q[n] < 0) continue;
-            let e = u.Ay.getGuildScheduledEventsForGuild(n),
+            let e = c.Ay.getGuildScheduledEventsForGuild(n),
                 i = 0;
             for (let n of e)
-                if (!(0, u.AZ)(n)) {
+                if (!(0, c.AZ)(n)) {
                     if (null != n.channel_id) {
                         let e = h.A.getChannel(n.channel_id);
                         if (!g.A.can(x.xBc.VIEW_CHANNEL, e)) continue;
                     }
                     if (
-                        ((0, u.W$)(n, 2 * O.A.Seconds.DAY) || (0, u.Fd)(n)) &&
+                        ((0, c.W$)(n, 2 * O.A.Seconds.DAY) || (0, c.Fd)(n)) &&
                         (null == X[n.id] && (X[n.id] = { id: n.id, type: D.Mm.GUILD_EVENT, score: 10, event_id: n.id }),
                         t.push({
                             id: n.id,
@@ -318,8 +318,8 @@ class eV extends r.Ay.PersistedStore {
     static displayName = "ICYMIStore";
     static persistKey = "ICYMIStore";
     initialize(e) {
-        (this.waitFor(c.A, A.default, h.A, s.A, d.A, I.A, u.Ay, p.A, b.A, v.A, m.A, g.A, T.Ay, S.A, N.Ay, C.default),
-            this.syncWith([c.A, A.default, C.default], eO),
+        (this.waitFor(u.A, A.default, h.A, s.A, d.A, I.A, c.Ay, p.A, b.A, v.A, m.A, g.A, T.Ay, S.A, N.Ay, C.default),
+            this.syncWith([u.A, A.default, C.default], eO),
             null != e &&
                 ((H = e.dehydratedItems ?? []).forEach((e) => {
                     z[e.id] = e;
@@ -328,7 +328,7 @@ class eV extends r.Ay.PersistedStore {
                 (J = e.customChannelScoresByGuild ?? {}),
                 (ea = e.numOpens ?? 0),
                 (W = e.lastOpened ?? 0),
-                (ec = e.lastJoinedRecommendedGuild ?? 0),
+                (eu = e.lastJoinedRecommendedGuild ?? 0),
                 (eI = e.lastTakenICYMISurvey ?? 0)));
     }
     getDiscoverSnapshot() {
@@ -410,7 +410,7 @@ class eV extends r.Ay.PersistedStore {
         return ed;
     }
     videosMuted() {
-        return eu;
+        return ec;
     }
     isRefreshing() {
         return e_;
@@ -445,7 +445,7 @@ class eV extends r.Ay.PersistedStore {
             customGuildScores: Q,
             customChannelScoresByGuild: J,
             lastOpened: W,
-            lastJoinedRecommendedGuild: ec,
+            lastJoinedRecommendedGuild: eu,
             lastTakenICYMISurvey: eI,
         };
     }
@@ -471,8 +471,8 @@ let eH = new eV(a.h, {
             (el = []),
             (eo = 0),
             (W = 0),
-            (ec = 0),
-            (eu = !0),
+            (eu = 0),
+            (ec = !0),
             (e_ = !1),
             (eE = new Set()),
             (er = null),
@@ -563,8 +563,8 @@ let eH = new eV(a.h, {
                 isInitialLoad: l,
                 isReloading: o,
                 discoverRequest: d,
-                announcement: c = null,
-                announcement_eligible: u = !1,
+                announcement: u = null,
+                announcement_eligible: c = !1,
             } = e;
         if (null != d && !eR(d)) return !1;
         let _ =
@@ -619,8 +619,8 @@ let eH = new eV(a.h, {
             null != d &&
                 ((eg = null),
                 _.discoverItems.length > 0 &&
-                    u &&
-                    (eg = { announcement: c, expiresAt: Date.now() + (c?.expiresInMs ?? f.sr), loadId: a }),
+                    c &&
+                    (eg = { announcement: u, expiresAt: Date.now() + (u?.expiresInMs ?? f.sr), loadId: a }),
                 (ep = (0, y.Sw)(ep, { type: "success", items: _.discoverItems, loadId: a })),
                 (em = d)),
             ev(),
@@ -759,11 +759,11 @@ let eH = new eV(a.h, {
     CHANNEL_ACK: eB,
     MESSAGE_ACK: eB,
     ICYMI_JOINED_RECOMMENDED_GUILD: function () {
-        ec = Date.now();
+        eu = Date.now();
     },
     ICYMI_SET_VIDEOS_MUTED: function (e) {
         let { muted: t } = e;
-        eu = t;
+        ec = t;
     },
     ICYMI_SET_REFRESHING: function (e) {
         let { refreshing: t } = e;

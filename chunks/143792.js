@@ -159,7 +159,7 @@ var p = function (e, t, n) {
             t ? "Z" : "",
         ].join("");
     },
-    U = function (e) {
+    I = function (e) {
         var t = /^(\d{4})(\d{2})(\d{2})(T(\d{2})(\d{2})(\d{2})Z?)?$/.exec(e);
         if (!t) throw Error("Invalid UNTIL value: ".concat(e));
         return new Date(
@@ -173,12 +173,12 @@ var p = function (e, t, n) {
             ),
         );
     },
-    I = function (e, t) {
+    U = function (e, t) {
         return e.toLocaleString("sv-SE", { timeZone: t }).replace(" ", "T") + "Z";
     },
     F = function (e, t) {
-        var n = new Date(I(e, Intl.DateTimeFormat().resolvedOptions().timeZone)),
-            r = new Date(I(e, null != t ? t : "UTC")).getTime() - n.getTime();
+        var n = new Date(U(e, Intl.DateTimeFormat().resolvedOptions().timeZone)),
+            r = new Date(U(e, null != t ? t : "UTC")).getTime() - n.getTime();
         return new Date(e.getTime() - r);
     },
     Y = (function () {
@@ -1025,7 +1025,7 @@ function ei(e) {
     if (!n) return t;
     var r = n[1],
         i = n[2];
-    return (r && (t.tzid = r), (t.dtstart = U(i)), t);
+    return (r && (t.tzid = r), (t.dtstart = I(i)), t);
 }
 function ea(e) {
     if (!(e = e.replace(/^\s+|\s+$/, "")).length) return null;
@@ -1089,7 +1089,7 @@ function eo(e) {
                         ((t.tzid = c.tzid), (t.dtstart = c.dtstart));
                         break;
                     case "UNTIL":
-                        t.until = U(u);
+                        t.until = I(u);
                         break;
                     case "BYEASTER":
                         t.byeaster = Number(u);
@@ -2176,14 +2176,14 @@ function eL(e, t) {
                                     break;
                                 case "RDATE":
                                     var f = (null != (t = /RDATE(?:;TZID=([^:=]+))?/i.exec(e)) ? t : [])[1];
-                                    (f && !s && (s = f), (r = r.concat(eI(c, l))));
+                                    (f && !s && (s = f), (r = r.concat(eU(c, l))));
                                     break;
                                 case "EXRULE":
                                     if (l.length) throw Error("unsupported EXRULE parm: ".concat(l.join(",")));
                                     i.push(er(c));
                                     break;
                                 case "EXDATE":
-                                    a = a.concat(eI(c, l));
+                                    a = a.concat(eU(c, l));
                                     break;
                                 case "DTSTART":
                                     break;
@@ -2209,13 +2209,13 @@ function eL(e, t) {
                     g.dtstart(m),
                     g.tzid(y || void 0),
                     c.forEach(function (e) {
-                        g.rrule(new ez(eU(e, m, y), v));
+                        g.rrule(new ez(eI(e, m, y), v));
                     }),
                     f.forEach(function (e) {
                         g.rdate(e);
                     }),
                     d.forEach(function (e) {
-                        g.exrule(new ez(eU(e, m, y), v));
+                        g.exrule(new ez(eI(e, m, y), v));
                     }),
                     h.forEach(function (e) {
                         g.exdate(e);
@@ -2225,7 +2225,7 @@ function eL(e, t) {
                 );
             }
             var b = c[0] || {};
-            return new ez(eU(b, b.dtstart || t.dtstart || m, b.tzid || t.tzid || y), v);
+            return new ez(eI(b, b.dtstart || t.dtstart || m, b.tzid || t.tzid || y), v);
         })(
             e,
             (function (e) {
@@ -2244,16 +2244,16 @@ function eL(e, t) {
         )
     );
 }
-function eU(e, t, n) {
+function eI(e, t, n) {
     return (0, $.Cl)((0, $.Cl)({}, e), { dtstart: t, tzid: n });
 }
-function eI(e, t) {
+function eU(e, t) {
     return (
         t.forEach(function (e) {
             if (!/(VALUE=DATE(-TIME)?)|(TZID=)/.test(e)) throw Error("unsupported RDATE/EXDATE parm: " + e);
         }),
         e.split(",").map(function (e) {
-            return U(e);
+            return I(e);
         })
     );
 }

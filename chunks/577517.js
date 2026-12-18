@@ -33,19 +33,19 @@ class d extends i.Ay.PersistedStore {
         return { lastWarningFetchDayStart: a, lastModalShownDayStart: s, warning: l };
     }
 }
-let c = new d(r.h, {
+let u = new d(r.h, {
     PARENTAL_CONSENT_WARNING_FETCH_SUCCESS: function (e) {
         let { warning: t } = e;
-        ((l = t), (a = o()), c.persist());
+        ((l = t), (a = o()), u.persist());
     },
     PARENTAL_CONSENT_WARNING_MODAL_SHOWN: function () {
-        ((s = o()), c.persist());
+        ((s = o()), u.persist());
     },
     PARENTAL_CONSENT_WARNING_CLEARED: function () {
-        ((l = null), c.persist());
+        ((l = null), u.persist());
     },
     LOGOUT: function () {
-        ((a = null), (s = null), (l = null), c.persist());
+        ((a = null), (s = null), (l = null), u.persist());
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

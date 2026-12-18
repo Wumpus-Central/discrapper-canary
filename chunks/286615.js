@@ -4,7 +4,7 @@ n.d(t, {
     zR: () => eT,
     XF: () => em,
     P6: () => V,
-    iB: () => eI,
+    iB: () => eU,
     s9: () => eR,
     we: () => ej,
     fI: () => H,
@@ -167,19 +167,19 @@ var j = n(477900),
 let z = "active",
     N = "selected",
     L = { ...i },
-    U = !1,
-    I = 0,
-    F = () => "floating-ui-" + Math.random().toString(36).slice(2, 6) + I++,
+    I = !1,
+    U = 0,
+    F = () => "floating-ui-" + Math.random().toString(36).slice(2, 6) + U++,
     Y =
         L.useId ||
         function () {
-            let [e, t] = r.useState(() => (U ? F() : void 0));
+            let [e, t] = r.useState(() => (I ? F() : void 0));
             return (
                 k(() => {
                     null == e && t(F());
                 }, []),
                 r.useEffect(() => {
-                    U = !0;
+                    I = !0;
                 }, []),
                 e
             );
@@ -326,13 +326,13 @@ function ee(e, t) {
         L = O(() => {
             (M.current(), (P.current = void 0));
         }),
-        U = O(() => {
+        I = O(() => {
             if (j.current) {
                 let e = m(s.floating).body;
                 ((e.style.pointerEvents = ""), e.removeAttribute(K), (j.current = !1));
             }
         }),
-        I = O(() => !!o.current.openEvent && ["click", "mousedown"].includes(o.current.openEvent.type));
+        U = O(() => !!o.current.openEvent && ["click", "mousedown"].includes(o.current.openEvent.type));
     (r.useEffect(() => {
         if (l && (0, a.vq)(s.domReference)) {
             let i = s.domReference,
@@ -368,7 +368,7 @@ function ee(e, t) {
                 : n || i(!0, e, "hover");
         }
         function t(e) {
-            if (I()) return void U();
+            if (U()) return void I();
             M.current();
             let t = m(s.floating);
             if ((X(C), (D.current = !1), b.current && o.current.floatingContext)) {
@@ -379,7 +379,7 @@ function ee(e, t) {
                         x: e.clientX,
                         y: e.clientY,
                         onClose() {
-                            (U(), L(), I() || N(e, !0, "safe-polygon"));
+                            (I(), L(), U() || N(e, !0, "safe-polygon"));
                         },
                     })));
                 let r = P.current;
@@ -392,7 +392,7 @@ function ee(e, t) {
             ("touch" === T.current && d(s.floating, e.relatedTarget)) || N(e);
         }
         function r(e) {
-            I() ||
+            U() ||
                 (o.current.floatingContext &&
                     (null == b.current ||
                         b.current({
@@ -401,7 +401,7 @@ function ee(e, t) {
                             x: e.clientX,
                             y: e.clientY,
                             onClose() {
-                                (U(), L(), I() || N(e));
+                                (I(), L(), U() || N(e));
                             },
                         })(e)));
         }
@@ -409,9 +409,9 @@ function ee(e, t) {
             X(A);
         }
         function c(e) {
-            I() || N(e, !1);
+            U() || N(e, !1);
         }
-    }, [s, l, e, h, y, N, L, U, i, n, S, v, _, b, o, I, E]),
+    }, [s, l, e, h, y, N, L, I, i, n, S, v, _, b, o, U, E]),
         k(() => {
             var e, t;
             if (l && n && null != (e = b.current) && null != (e = e.__options) && e.blockPointerEvents && z()) {
@@ -440,13 +440,13 @@ function ee(e, t) {
             }
         }, [l, n, g, s, v, b, z]),
         k(() => {
-            n || ((T.current = void 0), (D.current = !1), L(), U());
-        }, [n, L, U]),
+            n || ((T.current = void 0), (D.current = !1), L(), I());
+        }, [n, L, I]),
         r.useEffect(
             () => () => {
-                (L(), X(A), X(C), U());
+                (L(), X(A), X(C), I());
             },
-            [l, s.domReference, L, U],
+            [l, s.domReference, L, I],
         ));
     let F = r.useMemo(() => {
         function e(e) {
@@ -768,13 +768,13 @@ function ex(e) {
         {
             open: N,
             onOpenChange: L,
-            events: U,
-            dataRef: I,
+            events: I,
+            dataRef: U,
             elements: { domReference: F, floating: Y },
         } = t,
         $ = O(() => {
             var e;
-            return null == (e = I.current.floatingContext) ? void 0 : e.nodeId;
+            return null == (e = U.current.floatingContext) ? void 0 : e.nodeId;
         }),
         Z = O(z),
         B = "number" == typeof p && p < 0,
@@ -887,8 +887,8 @@ function ex(e) {
                             n = t[e] || t[t.length - 1] || ep;
                         (0, a.sb)(n) && n.focus();
                     }
-                    if (I.current.insideReactTree) {
-                        I.current.insideReactTree = !1;
+                    if (U.current.insideReactTree) {
+                        U.current.insideReactTree = !1;
                         return;
                     }
                     (H || !T) && t && o && !eu.current && t !== e_() && ((eo.current = !0), L(!1, e, "focus-out"));
@@ -897,9 +897,9 @@ function ex(e) {
             let n = !!(!et && er);
             function r() {
                 (X(el),
-                    (I.current.insideReactTree = !0),
+                    (U.current.insideReactTree = !0),
                     (el.current = window.setTimeout(() => {
-                        I.current.insideReactTree = !1;
+                        U.current.insideReactTree = !1;
                     })));
             }
             if (Y && (0, a.sb)(F))
@@ -915,7 +915,7 @@ function ex(e) {
                             n && Y.removeEventListener("focusout", r, !0));
                     }
                 );
-        }, [i, F, Y, ep, T, et, er, L, M, S, em, H, $, Q, I]));
+        }, [i, F, Y, ep, T, et, er, L, M, S, em, H, $, Q, U]));
     let eS = r.useRef(null),
         eO = r.useRef(null),
         eE = ev([eS, null == er ? void 0 : er.beforeInsideRef]),
@@ -1015,7 +1015,7 @@ function ex(e) {
             ((e = f(t)),
                 eb(),
                 e && "body" !== (0, a.mq)(e) && (eg.push(e), eg.length > 20 && (eg = eg.slice(-20))),
-                U.on("openchange", n));
+                I.on("openchange", n));
             let r = t.createElement("span");
             return (
                 r.setAttribute("tabindex", "-1"),
@@ -1023,7 +1023,7 @@ function ex(e) {
                 Object.assign(r.style, ef),
                 eh && F && F.insertAdjacentElement("afterend", r),
                 () => {
-                    U.off("openchange", n);
+                    I.off("openchange", n);
                     let e = f(t),
                         i =
                             d(Y, e) ||
@@ -1051,7 +1051,7 @@ function ex(e) {
                     });
                 }
             );
-        }, [i, Y, ep, ee, I, U, et, eh, F, $]),
+        }, [i, Y, ep, ee, U, I, et, eh, F, $]),
         r.useEffect(
             () => (
                 queueMicrotask(() => {
@@ -1613,7 +1613,7 @@ function eL(e, t) {
         { isMounted: y, styles: p }
     );
 }
-function eU(e, t) {
+function eI(e, t) {
     let [n, r] = e,
         i = !1,
         a = t.length;
@@ -1624,7 +1624,7 @@ function eU(e, t) {
     }
     return i;
 }
-function eI(e) {
+function eU(e) {
     void 0 === e && (e = {});
     let { buffer: t = 0.5, blockPointerEvents: n = !1, requireIntent: r = !0 } = e,
         i = { current: -1 },
@@ -1719,7 +1719,7 @@ function eI(e) {
                             [O.left + 1, z],
                         ];
                 }
-                if (!eU([v, g], N)) {
+                if (!eI([v, g], N)) {
                     if (o && !P) return y();
                     if (!w && r) {
                         let t = (function (e, t) {
@@ -1733,7 +1733,7 @@ function eI(e) {
                         })(e.clientX, e.clientY);
                         if (null !== t && t < 0.1) return y();
                     }
-                    eU(
+                    eI(
                         [v, g],
                         (function (e) {
                             let [n, r] = e;

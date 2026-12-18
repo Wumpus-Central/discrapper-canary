@@ -106,7 +106,7 @@ let o = l
               return e instanceof s;
           },
     d = {},
-    c = l
+    u = l
         ? function (e) {
               return BigInt(e);
           }
@@ -115,47 +115,47 @@ let o = l
                   ? e
                   : ("number" == typeof e && (e = e.toString()), null != d[e] || (d[e] = s.fromString(e)), d[e]);
           },
-    u = c(0),
+    c = u(0),
     _ = l
         ? function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e & t;
           }
         : function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e.and(t);
           },
     E = l
         ? function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e | t;
           }
         : function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e.or(t);
           },
     f = l
         ? function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e ^ t;
           }
         : function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u,
-                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c,
+                  t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c;
               return e.xor(t);
           },
     A = l
         ? function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c;
               return ~e;
           }
         : function () {
-              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u;
+              let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c;
               return e.not();
           },
     h = l
@@ -184,19 +184,19 @@ n.d(
     {},
     {
         B8: A,
-        BY: u,
+        BY: c,
         H0: o,
         TF: function (e, t) {
-            return t === u ? e : f(e, _(e, t));
+            return t === c ? e : f(e, _(e, t));
         },
         WQ: function (e, t) {
-            return t === u ? e : E(e, t);
+            return t === c ? e : E(e, t);
         },
         X8: function (e, t) {
-            return !h(_(e, t), u);
+            return !h(_(e, t), c);
         },
         aI: h,
-        iu: c,
+        iu: u,
         jB: I,
         kg: function () {
             for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];

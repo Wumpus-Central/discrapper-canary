@@ -62,14 +62,14 @@ n.d(
                     subscriptionPeriodEnd: b,
                     showTotal: R,
                 }),
-                { shouldShowPremiumSwitchPlanSelectText: z, premiumSwitchPlanSelectText: Q } = i.useMemo(() => {
+                { shouldShowPremiumSwitchPlanSelectText: z, premiumSwitchPlanSelectText: $ } = i.useMemo(() => {
                     let e = (0, g.U_)(K, { isEligibleForBOGOPromotion: V, hasGiftExpirationContext: Y });
                     return {
                         shouldShowPremiumSwitchPlanSelectText: e,
                         premiumSwitchPlanSelectText: e ? (0, g.yq)(K, q) : null,
                     };
                 }, [K, V, Y, q]),
-                $ = i.useMemo(
+                Q = i.useMemo(
                     () => (R && W ? (0, g.Ct)(B, { subscriptionPeriodEnd: b, trialPeriodCopy: H }) : O),
                     [R, W, B, b, H, O],
                 ),
@@ -228,11 +228,11 @@ n.d(
                                   variant: "body-md/medium",
                                   color: "text-subtle",
                                   className: T.S,
-                                  children: Q,
+                                  children: $,
                               }),
                           (0, l.jsx)(d.me, {
                               headingComponent: (0, l.jsx)(d.ec, { size: "sm", color: "text-strong", premiumType: J }),
-                              headingSubText: $,
+                              headingSubText: Q,
                               planRadioOptions: et,
                               value: L?.id ?? "",
                               onChange: ee,

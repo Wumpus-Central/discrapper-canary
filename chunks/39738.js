@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(7584),
     o = n(267102),
     d = n(596344),
-    c = n(520535),
-    u = n(552122);
+    u = n(520535),
+    c = n(552122);
 let _ = (0, n(196765).v)(() => ({ hasFiredFromMessage: new Set() }));
 var E = n(498924),
     f = n(776310),
@@ -49,14 +49,14 @@ function S(e) {
         [n, a] = r.useState(!1),
         s = (0, o.Us)(),
         [l, d] = r.useState(null),
-        { confettiCanvas: c } = r.useContext(A.x),
-        u = (0, f.f9)(c, l),
+        { confettiCanvas: u } = r.useContext(A.x),
+        c = (0, f.f9)(u, l),
         _ = r.useMemo(() => ({ triggerAnimation: () => a(!0), untriggerAnimation: () => a(!1) }), []),
         h = r.useCallback(() => {
-            let e = c?.getCanvas();
+            let e = u?.getCanvas();
             if (null == e) return;
             let t = e.getBoundingClientRect();
-            u.createConfetti({
+            c.createConfetti({
                 ...m,
                 position: {
                     type: "static-random",
@@ -64,7 +64,7 @@ function S(e) {
                     maxValue: { x: t.width, y: -24 },
                 },
             });
-        }, [u, c]);
+        }, [c, u]);
     return (r.useEffect(() => {
         let e = n ? setInterval(h, p) : null;
         return () => clearInterval(e);
@@ -140,28 +140,28 @@ function M(e) {
             }
         })(a),
         d = r.useRef(null),
-        [c, u] = r.useState(!1),
+        [u, c] = r.useState(!1),
         _ = r.useRef("jack_o_lantern"),
         f = (0, o.Us)(),
         A = r.useCallback(
             (e) => {
-                if (!c) {
+                if (!u) {
                     let t = (function (e) {
                         if (null == e) return null;
                         for (let t of L) if (null != e.match(RegExp(`:${t}(_tone[1-9])?`))) return t;
                         return null;
                     })(e);
-                    null != t && ((_.current = t), u(!0), s(null));
+                    null != t && ((_.current = t), c(!0), s(null));
                 }
             },
-            [c],
+            [u],
         ),
         h = r.useMemo(() => ({ triggerAnimation: A, untriggerAnimation: () => {} }), [A]),
         p = r.useCallback((e) => {
             s(e);
         }, []),
         m = r.useCallback((e) => {
-            "exit" === e && u(!1);
+            "exit" === e && c(!1);
         }, []),
         g = r.useCallback((e) => {
             d.current = e;
@@ -195,7 +195,7 @@ function M(e) {
                           e,
                       );
                   }),
-                  c
+                  u
                       ? (0, i.jsx)(C.Ay, {
                             children: (0, i.jsx)("div", {
                                 className: R.k,
@@ -216,8 +216,8 @@ function M(e) {
           });
 }
 function U(e) {
-    if (null == e || null == c.A.emojiAnimationTriggers) return !1;
-    for (let t of c.A.emojiAnimationTriggers) {
+    if (null == e || null == u.A.emojiAnimationTriggers) return !1;
+    for (let t of u.A.emojiAnimationTriggers) {
         let n = l.Ay.getByName(t);
         if (null != n) {
             if (`:${n.uniqueName}:` === e) return !0;
@@ -248,16 +248,16 @@ function w(e) {
 }
 function G(e) {
     let { children: t } = e,
-        n = u.A.useIsEligible(),
+        n = c.A.useIsEligible(),
         a = r.useCallback((e, t) => {
             switch (t) {
-                case c.n.THROW_EMOJI:
+                case u.n.THROW_EMOJI:
                     return (0, i.jsx)(M, { children: e });
-                case c.n.SNOW:
+                case u.n.SNOW:
                     return (0, i.jsx)(S, { children: e });
             }
         }, []);
-    return n && null != c.A.emojiAnimationType ? a((0, i.jsx)(w, { children: t }), c.A.emojiAnimationType) : t;
+    return n && null != u.A.emojiAnimationType ? a((0, i.jsx)(w, { children: t }), u.A.emojiAnimationType) : t;
 }
 function x(e) {
     let { emojiRef: t, channelId: n, messageId: i, emojiName: s } = e,
@@ -266,7 +266,7 @@ function x(e) {
     return (
         r.useEffect(() => {
             if (
-                !c.A.triggerEmojiAnimationFromSentMessage ||
+                !u.A.triggerEmojiAnimationFromSentMessage ||
                 l?.state !== I.cmJ.SENT ||
                 (function (e) {
                     let { hasFiredFromMessage: t } = _.getState();
@@ -288,10 +288,10 @@ function x(e) {
 }
 function k(e) {
     let { channelId: t, messageId: n, emojiName: r, disable: l, emojiRef: d } = e,
-        c = (0, a.bG)([s.Ay], () => s.Ay.useReducedMotion),
-        _ = u.A.useIsEligible(),
+        u = (0, a.bG)([s.Ay], () => s.Ay.useReducedMotion),
+        _ = c.A.useIsEligible(),
         E = (0, o.Us)();
-    return l || E === I.BRT.OVERLAY || !_ || null == n || null == t || c || null == d || !U(r)
+    return l || E === I.BRT.OVERLAY || !_ || null == n || null == t || u || null == d || !U(r)
         ? null
         : (0, i.jsx)(x, { emojiRef: d, channelId: t, messageId: n, emojiName: r });
 }

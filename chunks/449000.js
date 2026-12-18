@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(3030);
 let o = 7 * a.A.Millis.DAY,
     d = { readIdToTimestampMap: {} };
-class c extends i.Ay.DeviceSettingsStore {
+class u extends i.Ay.DeviceSettingsStore {
     static displayName = "ICYMIUnreadStateStore";
     static persistKey = "ICYMIUnreadStateStore";
     initialize(e) {
@@ -27,7 +27,7 @@ class c extends i.Ay.DeviceSettingsStore {
         return d;
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     ICYMI_ACK_ITEMS: function (e) {
         let { items: t, override: n } = e;
         t.forEach((e) => {
@@ -44,4 +44,4 @@ let u = new c(r.h, {
                 (d.readIdToTimestampMap[e.id] = 0);
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

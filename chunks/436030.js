@@ -6,19 +6,19 @@ var r = n(621466),
     l = n(309010),
     o = n(967198),
     d = n(499466),
-    c = n(260498),
-    u = n(142050);
+    u = n(260498),
+    c = n(142050);
 let _ = "openConjureProjectAbout",
     E = null,
     f = null;
 function A(e, t) {
     if (!(0, d.zN)(_)) return !1;
-    let n = u.A.getStatus(e, t);
+    let n = c.A.getStatus(e, t);
     return null == n || "loading" === n.type || "ready" === n.type;
 }
 function h(e, t, r) {
-    let l = u.A.getStatus(e, t);
-    if (l?.type !== "ready" || null == c.Ay.getProject(l.projectId)) return !1;
+    let l = c.A.getStatus(e, t);
+    if (l?.type !== "ready" || null == u.Ay.getProject(l.projectId)) return !1;
     let d = null != r ? (s.A.getChannel(r)?.guild_id ?? null) : (o.A.getGuildId() ?? null);
     return (
         (0, a.mM)(async () => {

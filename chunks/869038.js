@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(627363),
     o = n(587895),
     d = n(197111),
-    c = n(969935),
-    u = n(590180),
+    u = n(969935),
+    c = n(590180),
     _ = n(166590),
     E = n(45938),
     f = n(856383),
@@ -25,8 +25,8 @@ async function I(e) {
                 } catch (e) {}
         }
         if (n.application_id === A.FYj) {
-            await (0, c.Jp)(n.sku_id);
-            let e = u.A.getProduct(n.sku_id);
+            await (0, u.Jp)(n.sku_id);
+            let e = c.A.getProduct(n.sku_id);
             if (e?.items.some(_.g) === !0) throw new a.eR("Client update required to redeem this gift");
         }
         return (r.h.dispatch({ type: "GIFT_CODE_RESOLVE_SUCCESS", giftCode: n }), { giftCode: n });

@@ -441,9 +441,9 @@ n.d(
             var i;
             let a,
                 d,
-                c = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
+                u = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
             if (t === s.Yr.DISCORD_ORB) return e.toString();
-            let { convertToMajorUnits: u = !0, ..._ } = c,
+            let { convertToMajorUnits: c = !0, ..._ } = u,
                 E = t === s.Yr.IDR ? o[t] : void 0;
             return ((i = {
                 style: "currency",
@@ -454,7 +454,7 @@ n.d(
             (a = `${n}|${JSON.stringify(i)}`),
             null == (d = l.get(a)) && ((d = Intl.NumberFormat(n, i)), l.set(a, d)),
             d).format(
-                u
+                c
                     ? ((e, t) => {
                           let n = o[t];
                           if (null == n) throw Error(`Unexpected currency ${t}`);

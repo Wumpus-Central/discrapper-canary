@@ -20,8 +20,8 @@ var i = n(73153),
 function d(e) {
     return { balance: e.balance, totalBurned: e.total_burned };
 }
-var c = n(475489);
-let u = { failImmediatelyWhenRateLimited: !0 };
+var u = n(475489);
+let c = { failImmediatelyWhenRateLimited: !0 };
 var _ = n(422533),
     E = n(164562);
 function f(e) {
@@ -52,7 +52,7 @@ async function T() {
             var e;
             let t;
             try {
-                t = (await o.Bo.get({ url: c.ir.VOID, ...u, rejectWithError: !1 })).body;
+                t = (await o.Bo.get({ url: u.ir.VOID, ...c, rejectWithError: !1 })).body;
             } catch (e) {
                 throw new r.A(e);
             }
@@ -96,9 +96,9 @@ async function C() {
             try {
                 t = (
                     await o.Bo.post({
-                        url: c.ir.VOID,
+                        url: u.ir.VOID,
                         body: { sink_id: e.sinkId, quantity: e.quantity, batch_timestamp: e.batchTimestamp },
-                        ...u,
+                        ...c,
                         rejectWithError: !1,
                     })
                 ).body;

@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(827343),
     o = n(439372),
     d = n(626584),
-    c = n(46653),
-    u = n(24898),
+    u = n(46653),
+    c = n(24898),
     _ = n(495867),
     E = n(528767),
     f = n(977997),
@@ -24,8 +24,8 @@ let C = new d.A("GameConsoleManager");
 async function O(e) {
     let t = _.A.getChannelId();
     (r()(null == t, "Syncing to remote while in voice!"),
-        e.selfMute !== u.Ay.isSelfMute() && (await l.default.toggleSelfMute({ syncRemote: !1 })),
-        e.selfDeaf !== u.Ay.isSelfDeaf() && l.default.toggleSelfDeaf({ syncRemote: !1 }));
+        e.selfMute !== c.Ay.isSelfMute() && (await l.default.toggleSelfMute({ syncRemote: !1 })),
+        e.selfDeaf !== c.Ay.isSelfDeaf() && l.default.toggleSelfDeaf({ syncRemote: !1 }));
 }
 class R extends o.A {
     rollbackCommandTimeout = new a.Ep();
@@ -47,21 +47,21 @@ class R extends o.A {
                 ((t = p.default.getAwaitingRemoteSessionInfo()),
                 e.find((e) => {
                     let n = T.hv.has(e.clientInfo.os),
-                        i = null != f.A.getVoiceStateForSession(c.default.getId(), e.sessionId),
+                        i = null != f.A.getVoiceStateForSession(u.default.getId(), e.sessionId),
                         r = null == t || (0, m.X)(t.type) === e.clientInfo.os;
                     return n && r && i;
                 }));
         if (null == n) return null;
         (this.awaitRemoteTimeout.stop(), (0, h.m9)(n.sessionId));
-        let i = f.A.getVoiceStateForSession(c.default.getId(), n.sessionId);
+        let i = f.A.getVoiceStateForSession(u.default.getId(), n.sessionId);
         null != i && O(i);
     };
     handleAudioStateToggle = (e) => {
         let { syncRemote: t, context: n } = e;
         if (!t || n !== N.x.DEFAULT) return;
-        let i = u.Ay.isSelfDeaf(),
-            r = u.Ay.isSelfMute(),
-            a = c.default.getId(),
+        let i = c.Ay.isSelfDeaf(),
+            r = c.Ay.isSelfMute(),
+            a = u.default.getId(),
             s = p.default.getRemoteSessionId();
         if (null == s) return;
         let l = f.A.getVoiceStateForSession(a, s);

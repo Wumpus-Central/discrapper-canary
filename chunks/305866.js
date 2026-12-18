@@ -5,15 +5,15 @@ var i = n(477900),
     l = n(707554),
     o = n(559106),
     d = n(989395);
-let c = r.createContext({ inDialog: void 0 });
+let u = r.createContext({ inDialog: void 0 });
 n.d(
     t,
     {},
     {
-        M: c,
+        M: u,
         l: function (e) {
             let { ref: t, ...n } = e,
-                { children: u, impressionType: _, impression: E, disableTrack: f, returnRef: A, ...h } = n,
+                { children: c, impressionType: _, impression: E, disableTrack: f, returnRef: A, ...h } = n,
                 I = r.useRef(null),
                 p = r.useRef(null),
                 [m, g] = r.useState(!1),
@@ -36,7 +36,7 @@ n.d(
                     [m],
                 ),
                 C = r.useMemo(() => ({ inDialog: !0, setFocusLockDisabled: N }), [N]);
-            return (0, i.jsx)(c.Provider, {
+            return (0, i.jsx)(u.Provider, {
                 value: C,
                 children: (0, i.jsxs)("div", {
                     ...h,
@@ -48,7 +48,7 @@ n.d(
                         (0, i.jsx)(a.zR, {}),
                         (0, i.jsx)(l.F, {
                             forceLevel: 1,
-                            children: (0, i.jsx)(o.xp, { containerRef: I, children: u }),
+                            children: (0, i.jsx)(o.xp, { containerRef: I, children: c }),
                         }),
                     ],
                 }),

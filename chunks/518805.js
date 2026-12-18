@@ -1,4 +1,4 @@
-n.d(t, { J: () => _, Y: () => u });
+n.d(t, { J: () => _, Y: () => c });
 var i = n(582128),
     r = n(855986),
     a = n(620632),
@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(243264),
     o = n(929396),
     d = n(652215),
-    c = n(649079);
-let u = (0, r.UT)(l.A, {
+    u = n(649079);
+let c = (0, r.UT)(l.A, {
     getQueryId: (e, t) => d.fic.GAME_AUTOCOMPLETE((0, o.C7)(e), t),
     get: (e, t) => l.A.getResults(e, t) ?? null,
     load: (e, t) =>
@@ -68,14 +68,14 @@ function _(e, t) {
                 t
             );
         })(a),
-        { data: l, error: d, isLoading: _ } = u(s, r),
+        { data: l, error: d, isLoading: _ } = c(s, r),
         [E, f] = i.useState(null),
         A = null != l && null != s ? { query: s, results: l } : null;
     null == a ? null != E && f(null) : null != A && A.results !== E?.results && f(A);
     let h = null != a ? (A ?? E) : null,
         I = h?.query ?? null,
         p = h?.results ?? null,
-        [m] = i.useState(() => new c.vn(n, r));
+        [m] = i.useState(() => new u.vn(n, r));
     return (
         i.useEffect(() => {
             m.onQuery(a);

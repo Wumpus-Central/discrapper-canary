@@ -11,33 +11,33 @@ n.d(
                 l = new Set(),
                 o = new Map(),
                 d = new Map();
-            function c(e) {
+            function u(e) {
                 let n = d.get(e);
                 null != n && (clearTimeout(n), d.delete(e));
                 let i = o.get(e);
                 null == i || (o.delete(e), l.has(e) && (s?.(), i.forEach((e) => t(e))));
             }
-            function u(e) {
+            function c(e) {
                 let { channelId: t } = e;
-                null != t && (l.add(t), c(t));
+                null != t && (l.add(t), u(t));
             }
             function _(e) {
                 let n,
-                    { message: u } = e,
-                    { id: _, channel_id: E } = u;
+                    { message: c } = e,
+                    { id: _, channel_id: E } = c;
                 if (null == _ || null == E || !l.has(E)) return;
                 if (null != (n = r.Ay.getChannelId()) && (n === E || i.Ay.getCurrentSidebarChannelId(n) === E)) {
-                    (s?.(), t(u));
+                    (s?.(), t(c));
                     return;
                 }
                 let f = o.get(E);
                 (null == f && ((f = new Map()), o.set(E, f)),
-                    f.set(_, u),
+                    f.set(_, c),
                     (function (e) {
                         if (d.has(e)) return;
                         let t = setTimeout(
                             () => {
-                                (d.delete(e), c(e));
+                                (d.delete(e), u(e));
                             },
                             Math.floor(Math.random() * a),
                         );
@@ -85,8 +85,8 @@ n.d(
                 },
                 SEARCH_MESSAGES_SUCCESS: f,
                 MOD_VIEW_SEARCH_MESSAGES_SUCCESS: f,
-                CHANNEL_SELECT: { callback: u, autoSubscribe: !1 },
-                SIDEBAR_VIEW_CHANNEL: { callback: u, autoSubscribe: !1 },
+                CHANNEL_SELECT: { callback: c, autoSubscribe: !1 },
+                SIDEBAR_VIEW_CHANNEL: { callback: c, autoSubscribe: !1 },
             };
         },
     },

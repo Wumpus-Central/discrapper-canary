@@ -13,12 +13,12 @@ function o() {
 function d() {
     return o()?.getAttribute("data-frame-id") ?? null;
 }
-function c(e) {
+function u(e) {
     return null != e && d() === e;
 }
-let u = !1;
+let c = !1;
 function _(e) {
-    if (!c(e)) return;
+    if (!u(e)) return;
     let t = l(e);
     null != t && (0, s.sP)(t);
 }
@@ -34,11 +34,11 @@ n.d(
             let t = l(e);
             null != t &&
                 (0, s.Ub)(t) &&
-                (c(e)
+                (u(e)
                     ? (0, s.sP)(t)
                     : ((function () {
-                          if (u) return;
-                          u = !0;
+                          if (c) return;
+                          c = !0;
                           let e = (0, a.JK)(),
                               { pathname: t } = e.location;
                           e.listen((e) => {
@@ -54,7 +54,7 @@ n.d(
             return i.useSyncExternalStore(E, o);
         },
         cR: function (e) {
-            return i.useSyncExternalStore(E, () => c(e));
+            return i.useSyncExternalStore(E, () => u(e));
         },
         fl: l,
     },

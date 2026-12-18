@@ -7,7 +7,7 @@ let o = (0, i.L_)((e) => new Intl.Collator(e, { sensitivity: "base", numeric: !0
 function d(e) {
     return e === l.clD.OFFLINE || e === l.clD.UNKNOWN;
 }
-let c = { [s.Vj.ACTIVE_NOW]: "active_now", [s.Vj.GAME]: "game", [s.Vj.ALPHABETICAL]: "alphabetical" };
+let u = { [s.Vj.ACTIVE_NOW]: "active_now", [s.Vj.GAME]: "game", [s.Vj.ALPHABETICAL]: "alphabetical" };
 n.d(
     t,
     {},
@@ -22,7 +22,7 @@ n.d(
             return 0 !== n ? n : e.key < t.key ? -1 : +(e.key > t.key);
         },
         c7: function (e) {
-            return c[e];
+            return u[e];
         },
         fz: function (e, t, n) {
             if (!n) {

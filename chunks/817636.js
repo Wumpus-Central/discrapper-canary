@@ -14,9 +14,9 @@ n.d(
         A: async function (e, t) {
             let n = i.A.getApplication(e);
             if (d(n)) return n;
-            let c = s.A.getChannel(t)?.guild_id,
-                { activityConfigs: u, applications: _ } = await (0, l.L)({ guildId: c }),
-                E = (0, o.A)({ applicationId: e, activityConfigs: u, applications: _ });
+            let u = s.A.getChannel(t)?.guild_id,
+                { activityConfigs: c, applications: _ } = await (0, l.L)({ guildId: u }),
+                E = (0, o.A)({ applicationId: e, activityConfigs: c, applications: _ });
             if (d(E?.application)) return E?.application;
             {
                 let t = await (0, r.TA)(e);

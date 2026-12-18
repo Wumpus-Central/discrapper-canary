@@ -6,16 +6,16 @@ var i = n(477900),
     l = n.n(s),
     o = n(611635),
     d = n(128539);
-let c = r.memo(function (e) {
-    let { dotRadius: t, x: n, y: r, spacing: a = 2.5, themed: s = !1, className: c, ref: u } = e,
+let u = r.memo(function (e) {
+    let { dotRadius: t, x: n, y: r, spacing: a = 2.5, themed: s = !1, className: u, ref: c } = e,
         { focused: _ } = (0, o.x)();
     return (0, i.jsx)("svg", {
-        ref: u,
+        ref: c,
         x: n,
         y: r,
         width: 2 * t * 3 + (t / 2) * 2,
         height: 2 * t,
-        className: l()(c, d.r$, s ? d.Sp : null, _ ? null : d.Ft),
+        className: l()(u, d.r$, s ? d.Sp : null, _ ? null : d.Ft),
         "aria-hidden": !0,
         children: (0, i.jsx)("foreignObject", {
             width: "100%",
@@ -26,8 +26,8 @@ let c = r.memo(function (e) {
         }),
     });
 });
-var u = n(863610);
+var c = n(863610);
 let _ = r.memo(function (e) {
     let { location: t, hide: n = !1, ...r } = e;
-    return (0, a.v)(t) ? (n ? null : (0, i.jsx)(c, { ...r })) : (0, i.jsx)(u.n, { ...r, hide: n });
+    return (0, a.v)(t) ? (n ? null : (0, i.jsx)(u, { ...r })) : (0, i.jsx)(c.n, { ...r, hide: n });
 });

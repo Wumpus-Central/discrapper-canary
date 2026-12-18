@@ -6,9 +6,9 @@ var i = n(826171),
     l = n(873298),
     o = n(813827),
     d = n(767589),
-    c = n(355097);
+    u = n(355097);
 n(652215);
-let u = { [c.oD.PRELOADED_USER_SETTINGS]: l.nT, [c.oD.FRECENCY_AND_FAVORITES_SETTINGS]: s.aw };
+let c = { [u.oD.PRELOADED_USER_SETTINGS]: l.nT, [u.oD.FRECENCY_AND_FAVORITES_SETTINGS]: s.aw };
 function _(e, t) {
     if (null == t) return null;
     try {
@@ -72,10 +72,10 @@ n.d(
         },
         VB: A,
         Y5: function (e, t) {
-            return null != t && e in u ? _(u[e], t) : null;
+            return null != t && e in c ? _(c[e], t) : null;
         },
         aw: function (e, t) {
-            return E(u[e], t);
+            return E(c[e], t);
         },
         gc: function (e, t, n, i) {
             var r;

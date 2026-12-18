@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(696451),
     o = n(317525),
     d = n(71393),
-    c = n(287809),
-    u = n(98318),
+    u = n(287809),
+    c = n(98318),
     _ = n(652215);
 let E = new Set(),
     f = new Map(),
@@ -15,7 +15,7 @@ let E = new Set(),
     I = new Map(),
     p = null;
 function m(e) {
-    let t = c.default.getCurrentUser(),
+    let t = u.default.getCurrentUser(),
         n = d.A.getGuild(e);
     if (null == n || null == t) return !1;
     let i = new Set(),
@@ -25,7 +25,7 @@ function m(e) {
         let a = l.Ay.getMember(e, t.id),
             d = new Set(a?.roles ?? []);
         for (let t of o.A.getSortedRoles(n.id))
-            ((0, u.U)(t) && (i.add(t.id), (0, u.X)(t) && (r.add(t.id), d.has(t.id) && E.add(t.id))),
+            ((0, c.U)(t) && (i.add(t.id), (0, c.X)(t) && (r.add(t.id), d.has(t.id) && E.add(t.id))),
                 d.has(t.id) && (0, s._m)(t, _.xBc.ADMINISTRATOR) && I.set(e, !0));
     }
     return (f.set(e, i), h.set(e, E), A.set(e, r), !0);
@@ -58,7 +58,7 @@ function S(e) {
 class N extends i.Ay.Store {
     static displayName = "SubscriptionRoleStore";
     initialize() {
-        this.waitFor(d.A, o.A, c.default, l.Ay);
+        this.waitFor(d.A, o.A, u.default, l.Ay);
     }
     getGuildIdsWithPurchasableRoles() {
         if (null != p) return p;
@@ -101,7 +101,7 @@ let C = new N(r.h, {
     GUILD_ROLE_DELETE: S,
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e,
-            i = c.default.getCurrentUser();
+            i = u.default.getCurrentUser();
         return !!(n.id === i?.id && f.has(t)) && m(t);
     },
 });

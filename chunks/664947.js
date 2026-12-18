@@ -5,8 +5,8 @@ var i = n(613412),
     l = n(181658),
     o = n(993304),
     d = n(499785),
-    c = n(85506),
-    u = n(580583),
+    u = n(85506),
+    c = n(580583),
     _ = n(673383),
     E = n(652215);
 n(157686);
@@ -56,7 +56,7 @@ let f = {
                     properties: (t) => {
                         let n, i, r, s, l;
                         return (
-                            (n = u.A.getInvite(e)),
+                            (n = c.A.getInvite(e)),
                             (i = n?.state === _.Zb.RESOLVED ? n : null),
                             (r = t.ok ? t.body : null),
                             (s = r?.game_organization_join_failure_reason),
@@ -66,7 +66,7 @@ let f = {
                                 inviter_id: i?.inviterId,
                                 character_mode:
                                     null != i ? _.Wy[o.A.getConfig(i.application.id).characterMode] : void 0,
-                                eligible_characters: c.A.getCharacters(e)?.filter((e) => e.eligible).length,
+                                eligible_characters: u.A.getCharacters(e)?.filter((e) => e.eligible).length,
                                 join_status: null != r ? _.Ti[r.game_organization_join_status] : void 0,
                                 join_failure_reason: null != s ? _.z1[s] : void 0,
                                 guild_join_status: null != l ? _.gc[l] : void 0,

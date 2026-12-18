@@ -5,8 +5,8 @@ var i = n(284009),
     l = n(732276),
     o = n(149468),
     d = n(964167),
-    c = n(9588),
-    u = n(267102),
+    u = n(9588),
+    c = n(267102),
     _ = n(374710),
     E = n(976860),
     f = n(378570),
@@ -21,8 +21,8 @@ var i = n(284009),
     N = n(652215),
     C = n(746080);
 function O(e, t, n) {
-    if (!(0, _.C$)(e.id)) return void (0, c.E)();
-    u.Uw.dispatch(N.jej.POPOUT_CLOSE);
+    if (!(0, _.C$)(e.id)) return void (0, u.E)();
+    c.Uw.dispatch(N.jej.POPOUT_CLOSE);
     let i = { state: { hideThreadCallUI: !0 } };
     if (t || !I.SY.getSetting() || __OVERLAY__) {
         (a.h.dispatch({ type: "SIDEBAR_CLOSE", baseChannelId: e.parent_id }),
@@ -63,7 +63,7 @@ n.d(
                 (r()(!e.isForumLikeChannel(), "cannot open thread creation sidebar in forums"),
                 r()(!__OVERLAY__, "Cannot create threads in the overlay."),
                 (0, o.zV)(N.HAw.THREAD_CREATION_STARTED, { location: n, channel_id: e.id, guild_id: e.guild_id }),
-                u.Uw.dispatch(N.jej.POPOUT_CLOSE),
+                c.Uw.dispatch(N.jej.POPOUT_CLOSE),
                 g.Ay.getChannelId() !== e.id && (0, f.iN)(e.id),
                 "" === m.A.getDraft(e.id, m.C.FirstThreadMessage))
             ) {

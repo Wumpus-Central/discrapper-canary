@@ -9,11 +9,11 @@ n.d(
     {},
     {
         A: function (e) {
-            let { centerButton: t = !1, onClick: n, onMouseEnter: o, onMouseLeave: d, ...c } = e,
-                u = t ? s.l : s.A,
+            let { centerButton: t = !1, onClick: n, onMouseEnter: o, onMouseLeave: d, ...u } = e,
+                c = t ? s.l : s.A,
                 { Component: _, events: E } = (0, r.O)();
-            return (0, i.jsx)(u, {
-                ...c,
+            return (0, i.jsx)(c, {
+                ...u,
                 isTrayButton: !1,
                 onClick: function () {
                     (n?.(), a.default.disconnect());

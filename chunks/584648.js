@@ -16,19 +16,19 @@ n.d(
             function s(e) {
                 let i,
                     { to: s, animate: l, callback: o } = e,
-                    { scrollPosition: d, scrollSize: c, offsetSize: u } = r(t(), a);
-                n.to({ to: s >= (i = c - u + 1) - 1 ? i : Math.max(0, s), from: d, animate: l, callback: o });
+                    { scrollPosition: d, scrollSize: u, offsetSize: c } = r(t(), a);
+                n.to({ to: s >= (i = u - c + 1) - 1 ? i : Math.max(0, s), from: d, animate: l, callback: o });
             }
             function l(e) {
-                let { start: n, end: i, shouldScrollToStart: l = !1, padding: o = 0, animate: d, callback: c } = e,
-                    { scrollPosition: u, offsetSize: _ } = r(t(), a);
+                let { start: n, end: i, shouldScrollToStart: l = !1, padding: o = 0, animate: d, callback: u } = e,
+                    { scrollPosition: c, offsetSize: _ } = r(t(), a);
                 ((n -= o),
                     (i += o),
-                    n >= u && i <= u + _ && !l
-                        ? null != c && c()
-                        : n < u || l
-                          ? s({ to: n, animate: d, callback: c })
-                          : s({ to: i - _, animate: d, callback: c }));
+                    n >= c && i <= c + _ && !l
+                        ? null != u && u()
+                        : n < c || l
+                          ? s({ to: n, animate: d, callback: u })
+                          : s({ to: i - _, animate: d, callback: u }));
             }
             return {
                 spring: n,
@@ -37,9 +37,9 @@ n.d(
                 scrollIntoViewRect: l,
                 scrollIntoViewNode(t) {
                     let { node: n, shouldScrollToStart: r = !1, padding: s = 0, animate: o = !1, callback: d } = t,
-                        { current: c } = e;
-                    if (null == c) return;
-                    let { offset: u, offsetSize: _ } = (function (e, t, n) {
+                        { current: u } = e;
+                    if (null == u) return;
+                    let { offset: c, offsetSize: _ } = (function (e, t, n) {
                         let r = "horizontal" === t ? e.offsetWidth : e.offsetHeight,
                             a = "horizontal" === t ? e.offsetLeft : e.offsetTop,
                             s = e.offsetParent;
@@ -49,8 +49,8 @@ n.d(
                                 ((a += "horizontal" === t ? e.offsetLeft : e.offsetTop), (s = e.offsetParent));
                             } else s = s.parentNode;
                         return { offset: a, offsetSize: r };
-                    })(n, a, c);
-                    l({ start: u, end: u + _, shouldScrollToStart: r, padding: s, animate: o, callback: d });
+                    })(n, a, u);
+                    l({ start: c, end: c + _, shouldScrollToStart: r, padding: s, animate: o, callback: d });
                 },
                 scrollPageUp() {
                     let { animate: e = !1, callback: n } =

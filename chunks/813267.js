@@ -189,7 +189,7 @@ function B(e) {
         })),
         { giftRecipient: q } = (0, C.Pv)(),
         z = Z && (0, S.Ik)(q),
-        { discountOffer: Q, discountAmountOff: $, applicablePlan: J } = V,
+        { discountOffer: $, discountAmountOff: Q, applicablePlan: J } = V,
         X = (0, c.bG)([E.A], () => E.A.get(u));
     o()(null != X, "Missing subscriptionPlan");
     let ee = (0, I.m6)(X.id),
@@ -246,8 +246,8 @@ function B(e) {
     let eh = R
             ? T.intl.format(T.t.hXcaLT, {
                   price:
-                      O && null != $ && em
-                          ? (0, y.$g)(ea.amount - $, ea.currency)
+                      O && null != Q && em
+                          ? (0, y.$g)(ea.amount - Q, ea.currency)
                           : k
                             ? (0, y.$g)(0, ea.currency, { minimumFractionDigits: 0, maximumFractionDigits: 0 })
                             : (0, y.$g)(ea.amount, ea.currency),
@@ -357,8 +357,8 @@ function B(e) {
                                 price: ea,
                                 isEligibleForDiscount: O,
                                 isEligibleForTrial: k,
-                                discountAmountOff: $,
-                                discountOffer: Q,
+                                discountAmountOff: Q,
+                                discountOffer: $,
                                 isDiscountApplicableToPlan: em,
                                 savingsPercent: er,
                             }),

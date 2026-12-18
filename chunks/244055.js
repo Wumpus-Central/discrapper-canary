@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(9302),
     o = n(211753),
     d = n(206885),
-    c = n(682763),
-    u = n(77729),
+    u = n(682763),
+    c = n(77729),
     _ = n(626584),
     E = n(384077),
     f = n(869146),
@@ -22,26 +22,26 @@ var i = n(855986),
 let N = new r.Vy("OverlayV3NativeModuleUtils"),
     C = new _.A("OverlayV3NativeModule");
 function O(e, t, n) {
-    ((0, c._r)(e, "renderer_window_focus_changed", {
+    ((0, u._r)(e, "renderer_window_focus_changed", {
         windowHandle: t,
         popoutInitializationStages: p.A.getPopoutInitializationStages(),
     }),
-        (0, c.cS)(e, null != t ? (0, m.Oy)(t) : null, n));
+        (0, u.cS)(e, null != t ? (0, m.Oy)(t) : null, n));
 }
 function R(e) {
-    ((0, c._r)(e, "renderer_window_focus_lost", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
-        (0, c.C7)(e));
+    ((0, u._r)(e, "renderer_window_focus_lost", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
+        (0, u.C7)(e));
 }
 function y(e) {
-    ((0, c._r)(e, "successfully_shown", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
-        (0, c.oW)(e));
+    ((0, u._r)(e, "successfully_shown", { popoutInitializationStages: p.A.getPopoutInitializationStages() }),
+        (0, u.oW)(e));
 }
 function L(e) {
-    ((0, c._r)(null, "window_handle_initialized", {
+    ((0, u._r)(null, "window_handle_initialized", {
         real_initialized: e,
         popoutInitializationStages: p.A.getPopoutInitializationStages(),
     }),
-        (0, c.i0)(e));
+        (0, u.i0)(e));
 }
 class b {
     static instance = null;
@@ -89,22 +89,22 @@ class b {
                     (e) => this.refreshOutOfProcessOverlayHostWindow(e),
                 ),
                 (this.module = t),
-                (0, c._r)(null, "module_loaded"),
+                (0, u._r)(null, "module_loaded"),
                 (0, l.wJ)(!0),
                 (e = this.module),
                 e.setFocusCallback?.(O),
                 e.setFocusLostCallback?.(R),
                 e.setSuccessfullyShownCallback?.(y),
                 e.setOnWindowHandleInitializedCallback?.(L),
-                (0, c._r)(null, "native_module_callbacks_setup"),
+                (0, u._r)(null, "native_module_callbacks_setup"),
                 C.verbose("Native module callbacks setup"),
-                (0, c.Mi)(),
+                (0, u.Mi)(),
                 C.info("OverlayV3 Module Loaded"));
         } catch (e) {
             throw (
                 C.error("failed loading overlay module", e),
                 (0, l.wJ)(!1),
-                (0, c.wK)(e),
+                (0, u.wK)(e),
                 (this.module = null),
                 (this.modulePromise = null),
                 e
@@ -112,10 +112,10 @@ class b {
         }
     }
     async createOutOfProcessOverlayHostWindow(e) {
-        (C.verbose(`Creating OOP Host Window for pid ${e}`), (0, c.wX)(e));
+        (C.verbose(`Creating OOP Host Window for pid ${e}`), (0, u.wX)(e));
         let t = null;
         try {
-            ((0, c._r)(e, "host_window_mounting_started", {
+            ((0, u._r)(e, "host_window_mounting_started", {
                 popoutInitializationStages: p.A.getPopoutInitializationStages(),
             }),
                 await (async function () {
@@ -141,37 +141,37 @@ class b {
                     null != T.A.getWindow(S.f) && N.error("Previous overlay popout was not destroyed after 5 seconds!");
                 })(),
                 (t = await this.openOverlayPopout()),
-                await (0, c.hJ)(e),
-                (0, c._r)(e, "host_window_created", {
+                await (0, u.hJ)(e),
+                (0, u._r)(e, "host_window_created", {
                     hasWindow: null != t,
                     popoutInitializationStages: p.A.getPopoutInitializationStages(),
                 }));
         } catch (t) {
             (C.error("Error creating OOP host window:", t),
-                (0, c._r)(e, "host_window_mounting_failed", { error: t }, h.QJ.Error));
+                (0, u._r)(e, "host_window_mounting_failed", { error: t }, h.QJ.Error));
         }
         if (!(0, E.ZT)("overlay_v3_native_module"))
             try {
-                u.A?.window?.setBackgroundThrottling(!1);
+                c.A?.window?.setBackgroundThrottling(!1);
             } catch (t) {
                 (C.error("Error setting background throttling:", t),
-                    (0, c._r)(e, "background_throttling_setting_failed", { error: t }, h.QJ.Error));
+                    (0, u._r)(e, "background_throttling_setting_failed", { error: t }, h.QJ.Error));
             }
         let n = null;
         try {
             ((n = await this.getNativeWindowHandleWithRetry()),
                 I.A.resetWindowState(),
-                (0, c._r)(e, "native_window_handle_retrieved", {
+                (0, u._r)(e, "native_window_handle_retrieved", {
                     handle: n,
                     hasWindow: null != n,
                     popoutInitializationStages: p.A.getPopoutInitializationStages(),
                 }),
-                await (0, c.pi)(e, n),
-                this.module?.setOnWindowHandleInitializedCallback == null && (await (0, c.i0)(!0)));
+                await (0, u.pi)(e, n),
+                this.module?.setOnWindowHandleInitializedCallback == null && (await (0, u.i0)(!0)));
         } catch (t) {
             (C.error("Error getting native window handle:", t),
-                (0, c.lo)(e, t, n),
-                (0, c._r)(
+                (0, u.lo)(e, t, n),
+                (0, u._r)(
                     e,
                     "native_window_handle_retrieval_failed",
                     {
@@ -185,26 +185,26 @@ class b {
         }
         return (
             null == n
-                ? (0, c.mD)(e, Error("Native window handle not found"), { crashType: "native", isCrashedDisabled: !0 })
+                ? (0, u.mD)(e, Error("Native window handle not found"), { crashType: "native", isCrashedDisabled: !0 })
                 : (this.lastAssociatedPID = e),
             n ?? ""
         );
     }
     destroyOutOfProcessOverlayHostWindow() {
-        (C.verbose("Destroying OOP host window"), (0, c._r)(this.lastAssociatedPID, "host_window_destroyed"));
+        (C.verbose("Destroying OOP host window"), (0, u._r)(this.lastAssociatedPID, "host_window_destroyed"));
         try {
-            (u.A?.window?.close(S.f), u.A?.window?.setBackgroundThrottling(!0), I.A.resetWindowState(!1));
+            (c.A?.window?.close(S.f), c.A?.window?.setBackgroundThrottling(!0), I.A.resetWindowState(!1));
         } catch (e) {
             C.error("Error closing overlay window:", e);
         }
-        ((0, c.bF)(this.lastAssociatedPID), (this.lastAssociatedPID = null));
+        ((0, u.bF)(this.lastAssociatedPID), (this.lastAssociatedPID = null));
     }
     refreshOutOfProcessOverlayHostWindow(e) {
         (C.verbose(`Refreshing OOP host window for pid ${e}`),
-            (0, c._r)(e, "host_window_refreshing_started", {
+            (0, u._r)(e, "host_window_refreshing_started", {
                 popoutInitializationStages: p.A.getPopoutInitializationStages(),
             }),
-            (0, c.ot)(e, this.lastAssociatedPID),
+            (0, u.ot)(e, this.lastAssociatedPID),
             (this.lastAssociatedPID = e));
     }
     async openOverlayPopout() {
@@ -244,7 +244,7 @@ class b {
             t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 3;
         return await this.getWithRetry(
             async () => {
-                let e = await u.A?.window?.getNativeHandle(S.f);
+                let e = await c.A?.window?.getNativeHandle(S.f);
                 return null != e ? (0, m.Oy)(e) : null;
             },
             e,
@@ -285,7 +285,7 @@ class b {
         this.module?.readyToShow?.(e);
     }
     trackGame(e) {
-        null != this.module && (this.module.trackGame(e), this.trackedGamePids.add(e), (0, c.wb)(e));
+        null != this.module && (this.module.trackGame(e), this.trackedGamePids.add(e), (0, u.wb)(e));
     }
     untrackGame(e) {
         if (null == this.module) return;
@@ -294,7 +294,7 @@ class b {
         (this.lastAssociatedPID === e && null != t
             ? (this.lastAssociatedPID = t)
             : this.lastAssociatedPID === e && null == t && (this.lastAssociatedPID = null),
-            (0, c.Lt)(e));
+            (0, u.Lt)(e));
     }
 }
 n(672396);
@@ -312,9 +312,9 @@ let D = new r.Vy("OverlayV3NativeModuleStore"),
                 try {
                     (await M.initialize(), (v = !0));
                 } catch (e) {
-                    ((0, c._r)(null, "module_initialization_failed", { error: e }),
+                    ((0, u._r)(null, "module_initialization_failed", { error: e }),
                         (v = !1),
-                        (0, c.mD)(-1, e, { crashType: "native" }));
+                        (0, u.mD)(-1, e, { crashType: "native" }));
                 } finally {
                     V.emitChange();
                 }

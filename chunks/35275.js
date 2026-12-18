@@ -14,13 +14,13 @@ n.d(
                     height: l,
                     color: o = r.A.colors.INTERACTIVE_TEXT_DEFAULT,
                     colorClass: d = "",
-                    ...c
+                    ...u
                 } = e,
-                u = (0, a.J)(t),
-                _ = u?.width ?? n,
-                E = u?.height ?? l;
+                c = (0, a.J)(t),
+                _ = c?.width ?? n,
+                E = c?.height ?? l;
             return (0, i.jsx)("svg", {
-                ...(0, s.A)(c),
+                ...(0, s.A)(u),
                 width: _,
                 height: E,
                 viewBox: "0 0 16 16",

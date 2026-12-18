@@ -6,11 +6,11 @@ var i = n(852015),
     l = n(85042),
     o = n(308588),
     d = n(991023),
-    c = n(453360);
-class u extends s.G {
+    u = n(453360);
+class c extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.AnnouncementModalTwoPanel", [
-            { no: 1, name: "asset", kind: "message", T: () => c.i },
+            { no: 1, name: "asset", kind: "message", T: () => u.i },
             { no: 2, name: "title_localized", kind: "message", T: () => d.X },
             { no: 3, name: "body_localized", kind: "message", T: () => d.X },
             { no: 4, name: "legalese_localized", kind: "message", T: () => d.X },
@@ -39,7 +39,7 @@ class u extends s.G {
             let [t, r] = e.tag();
             switch (t) {
                 case 1:
-                    a.asset = c.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 2:
                     a.titleLocalized = d.X.internalBinaryRead(e, e.uint32(), n, a.titleLocalized);
@@ -78,14 +78,14 @@ class u extends s.G {
                     let s = n.readUnknownField;
                     if ("throw" === s)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${r}) for ${this.typeName}`);
-                    let u = e.skip(r);
-                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, u);
+                    let c = e.skip(r);
+                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, c);
             }
         }
         return a;
     }
     internalBinaryWrite(e, t, n) {
-        (e.asset && c.i.internalBinaryWrite(e.asset, t.tag(1, i.O0.LengthDelimited).fork(), n).join(),
+        (e.asset && u.i.internalBinaryWrite(e.asset, t.tag(1, i.O0.LengthDelimited).fork(), n).join(),
             e.titleLocalized &&
                 d.X.internalBinaryWrite(e.titleLocalized, t.tag(2, i.O0.LengthDelimited).fork(), n).join(),
             e.bodyLocalized &&
@@ -106,5 +106,5 @@ class u extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let _ = new u();
+let _ = new c();
 n.d(t, {}, { J: _ });

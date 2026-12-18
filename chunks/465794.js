@@ -13,8 +13,8 @@ n.d(
                     postSuccessGuild: l,
                     onSubscribeModalClose: o,
                     onSubscriptionConfirmation: d,
-                    premiumModalAnalyticsLocation: c,
-                    applicationId: u,
+                    premiumModalAnalyticsLocation: u,
+                    applicationId: c,
                     confirmationFooter: _,
                     buttonTextOverride: E,
                     defaultTextOverride: f,
@@ -39,8 +39,8 @@ n.d(
                 postSuccessGuild: l,
                 onSubscribeModalClose: o,
                 onSubscriptionConfirmation: d,
-                premiumModalAnalyticsLocation: c,
-                applicationId: u,
+                premiumModalAnalyticsLocation: u,
+                applicationId: c,
                 confirmationFooter: _,
                 children: (e) => {
                     let { onClick: t } = e;

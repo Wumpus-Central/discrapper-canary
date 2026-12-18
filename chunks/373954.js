@@ -7,8 +7,8 @@ var i = n(855986),
     o = n(211753);
 n(321073);
 var d = n(611599),
-    c = n(92277),
-    u = n(9302),
+    u = n(92277),
+    c = n(9302),
     _ = n(652215);
 let E = new d.Vy("LegacyOverlayLogger"),
     f = null,
@@ -28,7 +28,7 @@ async function m(e, t) {
         a = null;
     if (null != r)
         try {
-            a = (0, c.g)(r);
+            a = (0, u.g)(r);
         } catch (e) {
             try {
                 a = { _error: "Failed to serialize context", _type: Object.prototype.toString.call(r) };
@@ -39,7 +39,7 @@ async function m(e, t) {
     let s = {
         type: _.kGV.LOG_MESSAGES,
         token: t,
-        pid: (0, u.getPID)(),
+        pid: (0, c.getPID)(),
         payload: { level: n, message: i, timestamp: Date.now(), context: a },
     };
     try {
@@ -267,7 +267,7 @@ __OVERLAY__ &&
                 }, 1e4)),
                 I.log("Overlay error handlers and console interception set up"));
         }
-    })((0, u.tQ)());
+    })((0, c.tQ)());
 let H = { ...v },
     j = new Set([
         "AUDIO_SET_INPUT_DEVICE",
@@ -363,16 +363,16 @@ let H = { ...v },
     ]);
 function Y() {
     if (!__OVERLAY__) return !1;
-    let e = P === (0, u.getPID)(),
-        t = w.has((0, u.getPID)()) || F.size > 0;
+    let e = P === (0, c.getPID)(),
+        t = w.has((0, c.getPID)()) || F.size > 0;
     e && t ? (0, s.XC)(window, !0) : (0, s.XC)(window, !1);
 }
 function K() {
-    if (P !== (0, u.getPID)()) return !1;
+    if (P !== (0, c.getPID)()) return !1;
     F.clear();
 }
 function $(e) {
-    let t = (0, u.getPID)();
+    let t = (0, c.getPID)();
     if (null == e.pid || e.pid === t)
         switch (e.type) {
             case _.kGV.STORAGE_SYNC:
@@ -472,7 +472,7 @@ class X extends i.Ay.PersistedStore {
                 let e = C.default.getId();
                 H = null != e ? V(e) : { ...v };
             }),
-            __OVERLAY__ && w.delete((0, u.getPID)()),
+            __OVERLAY__ && w.delete((0, c.getPID)()),
             null != e)
         ) {
             M = e;
@@ -490,16 +490,16 @@ class X extends i.Ay.PersistedStore {
         return !w.has(e);
     }
     isInstanceLocked() {
-        return !w.has((0, u.getPID)());
+        return !w.has((0, c.getPID)());
     }
     isInstanceFocused() {
-        return P === (0, u.getPID)();
+        return P === (0, c.getPID)();
     }
     isFocused(e) {
         return P === e;
     }
     isPinned(e) {
-        let t = y.A.getLayout(u.YU);
+        let t = y.A.getLayout(c.YU);
         return (
             null != t &&
             null !=
@@ -583,8 +583,8 @@ let q = new X(a.h, {
                     null != n &&
                     ((0, l.tN)({
                         type: _.kGV.DISPATCH,
-                        pid: (0, u.getPID)(),
-                        token: (0, u.tQ)(),
+                        pid: (0, c.getPID)(),
+                        token: (0, c.tQ)(),
                         payloads: [
                             { type: "CHANNEL_PRELOAD", guildId: t === _.ME ? null : t, channelId: n, context: _.QCW },
                             { type: "OVERLAY_SELECT_CHANNEL", guildId: t, channelId: n },
@@ -594,13 +594,13 @@ let q = new X(a.h, {
                 );
             }
             return (
-                (0, l.tN)({ type: _.kGV.DISPATCH, pid: (0, u.getPID)(), token: (0, u.tQ)(), payloads: [e] }),
+                (0, l.tN)({ type: _.kGV.DISPATCH, pid: (0, c.getPID)(), token: (0, c.tQ)(), payloads: [e] }),
                 !j.has(e.type)
             );
         }),
-            (0, l.QZ)($, (0, u.tQ)()),
+            (0, l.QZ)($, (0, c.tQ)()),
             (0, l.Ng)(),
-            (0, l.tN)({ type: _.kGV.CONNECT, pid: (0, u.getPID)(), token: (0, u.tQ)() }));
+            (0, l.tN)({ type: _.kGV.CONNECT, pid: (0, c.getPID)(), token: (0, c.tQ)() }));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { focusedPID: t, trackedGames: n, overlayStoredSettings: i } = e;
@@ -693,7 +693,7 @@ let q = new X(a.h, {
     },
     OVERLAY_ACTIVATE_REGION: function (e) {
         let { region: t } = e;
-        if (P !== (0, u.getPID)() || F.has(t)) return !1;
+        if (P !== (0, c.getPID)() || F.has(t)) return !1;
         F.add(t);
     },
     OVERLAY_DEACTIVATE_ALL_REGIONS: K,
@@ -703,7 +703,7 @@ let q = new X(a.h, {
     WINDOW_RESIZED: function () {
         if (__OVERLAY__) {
             let e = b.A.windowSize();
-            (0, u.db)(e) || (B = !1);
+            (0, c.db)(e) || (B = !1);
         }
     },
     OVERLAY_SET_ASSOCIATED_GAME: function (e) {

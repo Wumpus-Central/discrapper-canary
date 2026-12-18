@@ -5,8 +5,8 @@ let s = new Map(),
     l = new Set(),
     o = null,
     d = !1,
-    c = !1;
-function u() {
+    u = !1;
+function c() {
     ((s = new Map()), (l = new Set()), (o = null), (d = !1));
 }
 class _ extends i.Ay.Store {
@@ -29,15 +29,15 @@ class _ extends i.Ay.Store {
         return d;
     }
     get hasInitialized() {
-        return c;
+        return u;
     }
 }
 let E = new _(r.h, {
     CONNECTION_OPEN: function () {
-        (u(), (c = !0));
+        (c(), (u = !0));
     },
     LOGOUT: function () {
-        u();
+        c();
     },
     CONTENT_INVENTORY_FETCH_OUTBOX_START: function (e) {
         let { userId: t } = e;

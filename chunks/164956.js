@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(71393),
     o = n(583613),
     d = n(661191),
-    c = n(209700),
-    u = n(652215),
+    u = n(209700),
+    c = n(652215),
     _ = n(355097);
 let E = {};
 class f extends r.Ay.Store {
@@ -31,34 +31,34 @@ class f extends r.Ay.Store {
         return E[e];
     }
     isFullServerPreview(e) {
-        return E[e]?.type === c._.NEW_MEMBER;
+        return E[e]?.type === u._.NEW_MEMBER;
     }
     isOptInEnabled(e) {
         let t = E[e];
-        return null != t && t.type === c._.NEW_MEMBER && t.optInEnabled;
+        return null != t && t.type === u._.NEW_MEMBER && t.optInEnabled;
     }
     isOnboardingEnabled(e) {
         let t = E[e];
-        return null != t && t.type === c._.NEW_MEMBER && t.onboardingEnabled;
+        return null != t && t.type === u._.NEW_MEMBER && t.onboardingEnabled;
     }
     getViewingChannels(e) {
         let t = E[e];
-        return null == t || t.type !== c._.NEW_MEMBER ? null : t.optInChannels;
+        return null == t || t.type !== u._.NEW_MEMBER ? null : t.optInChannels;
     }
     getOnboardingResponses(e) {
         let t = E[e];
-        return null == t || t.type !== c._.NEW_MEMBER ? null : t.onboardingResponses;
+        return null == t || t.type !== u._.NEW_MEMBER ? null : t.onboardingResponses;
     }
     getMemberOptions(e) {
         let t = E[e];
-        return null == t || t.type !== c._.NEW_MEMBER ? null : t.memberOptions;
+        return null == t || t.type !== u._.NEW_MEMBER ? null : t.memberOptions;
     }
     isChannelOptedIn(e, t) {
         let n = this.getViewingChannels(e);
         return null != n && n.has(t);
     }
     isViewingServerShop(e) {
-        return null != e && E[e]?.type === c._.SERVER_SHOP;
+        return null != e && E[e]?.type === u._.SERVER_SHOP;
     }
     getImpersonateType(e) {
         if (null == e) return null;
@@ -66,17 +66,17 @@ class f extends r.Ay.Store {
         return null == t ? null : t.type;
     }
     getBackNavigationSection(e) {
-        if (null == e) return u.BEX.ROLES;
+        if (null == e) return c.BEX.ROLES;
         let t = E[e];
-        if (null == t) return u.BEX.ROLES;
+        if (null == t) return c.BEX.ROLES;
         switch (t.type) {
-            case c._.ROLES:
-            case c._.SERVER_SHOP:
+            case u._.ROLES:
+            case u._.SERVER_SHOP:
                 return t.returnToSection;
-            case c._.NEW_MEMBER:
-                return u.BEX.ONBOARDING;
+            case u._.NEW_MEMBER:
+                return c.BEX.ONBOARDING;
             default:
-                return u.BEX.ROLES;
+                return c.BEX.ROLES;
         }
     }
 }
@@ -99,7 +99,7 @@ let A = new f(a.h, {
         let { guildId: t, overrides: n } = e;
         if (null == t || null == E[t]) return !1;
         let r = E[t];
-        if (null == r || r.type !== c._.NEW_MEMBER) return !1;
+        if (null == r || r.type !== u._.NEW_MEMBER) return !1;
         let a = r.optInChannels ?? new Set();
         return (
             d.default.keys(n).forEach((e) => {
@@ -114,7 +114,7 @@ let A = new f(a.h, {
         let { guildId: t, optionId: n, selected: i, removedOptionIds: r } = e;
         if (null == t || null == E[t]) return !1;
         let a = E[t];
-        if (null == a || a.type !== c._.NEW_MEMBER) return !1;
+        if (null == a || a.type !== u._.NEW_MEMBER) return !1;
         let s = a.onboardingResponses ?? new Set();
         return (
             null != r && r.length > 0 && r.forEach((e) => s.delete(e)),
@@ -134,7 +134,7 @@ let A = new f(a.h, {
                     let i = s.A.getRole(t, n);
                     return (null != i && (e[n] = i), e);
                 }, {})),
-            null != i && r.type === c._.NEW_MEMBER && (r.memberOptions.flags = i),
+            null != i && r.type === u._.NEW_MEMBER && (r.memberOptions.flags = i),
             !0)
         );
     },

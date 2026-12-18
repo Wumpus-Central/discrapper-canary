@@ -9,7 +9,7 @@ function o(e) {
     return e.some((e) => s.some((t) => t[0] === e[0] && t[1] === e[1]));
 }
 let d = !1;
-function c() {
+function u() {
     let e = {};
     for (let t of l)
         if (o(t.gpus)) {
@@ -18,7 +18,7 @@ function c() {
         }
     a.Ay.setChromiumSwitches(e);
 }
-class u extends i.A {
+class c extends i.A {
     actions = {
         POST_CONNECTION_OPEN: async () => {
             try {
@@ -27,11 +27,11 @@ class u extends i.A {
                 for (let t of ((s = (e.electronGPUInfo?.gpuDevice ?? []).map((e) => [e.vendorId, e.deviceId])),
                 (d = !0),
                 l))
-                    o(t.gpus) && t.experiment.subscribe({ location: "GPU experiment subscription" }, c);
-                c();
+                    o(t.gpus) && t.experiment.subscribe({ location: "GPU experiment subscription" }, u);
+                u();
             } catch (e) {}
         },
     };
 }
-let _ = new u();
+let _ = new c();
 n.d(t, {}, { A: _ });

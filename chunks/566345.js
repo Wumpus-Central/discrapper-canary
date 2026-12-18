@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(51906),
     o = n(941861),
     d = n(844222),
-    c = n(604121),
-    u = n(116711),
+    u = n(604121),
+    c = n(116711),
     _ = n(649050),
     E = n(978495),
     f = n(234978);
@@ -18,7 +18,7 @@ function A(e) {
 function h(e) {
     let { lottie: t, props: n } = e,
         { reducedMotion: a } = r.useContext(d.C);
-    return (0, i.jsx)(c.a, { className: f.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
+    return (0, i.jsx)(u.a, { className: f.lottie, importData: t, autoplay: !0, shouldAnimate: !a.enabled, ...n });
 }
 function I(e) {
     let { rive: t, props: n } = e;
@@ -32,7 +32,7 @@ function I(e) {
     });
 }
 function p(e) {
-    let { ref: t, src: n, fallbackImageSrc: a, loop: s, loopAt: o = 0, playbackRate: c, isWindowFocused: u } = e,
+    let { ref: t, src: n, fallbackImageSrc: a, loop: s, loopAt: o = 0, playbackRate: u, isWindowFocused: c } = e,
         { reducedMotion: _ } = r.useContext(d.C),
         E = r.useRef(null);
     return (r.useImperativeHandle(t, () => E.current),
@@ -40,7 +40,7 @@ function p(e) {
         let e = E.current;
         if (null != e)
             return (
-                null != c && (e.playbackRate = c),
+                null != u && (e.playbackRate = u),
                 null != s && (e.loop = 0 === o && s),
                 e.addEventListener("ended", t),
                 () => {
@@ -50,17 +50,17 @@ function p(e) {
         function t() {
             null != e && !0 === s && 0 !== o && ((e.currentTime = o), e.play());
         }
-    }, [s, o, c]),
+    }, [s, o, u]),
     r.useEffect(() => {
-        null != E.current && (!_.enabled && u ? (0, l.yO)(E.current?.play()) : E.current?.pause());
-    }, [u, _.enabled]),
+        null != E.current && (!_.enabled && c ? (0, l.yO)(E.current?.play()) : E.current?.pause());
+    }, [c, _.enabled]),
     _.enabled && null != a)
         ? (0, i.jsx)(A, { type: "image", src: a })
         : (0, i.jsx)("video", {
               className: f.video,
               ref: E,
               src: n,
-              autoPlay: !_.enabled && u,
+              autoPlay: !_.enabled && c,
               muted: !0,
               playsInline: !0,
               controls: !1,
@@ -96,14 +96,14 @@ function g(e) {
 }
 function T(e) {
     let { aspectRatio: t, ...n } = e,
-        a = (0, u.G9)(),
+        a = (0, c.G9)(),
         l = (0, o.Rs)(),
         d = a.isWindowFocused?.() ?? l;
     if (null == n) return null;
-    let c = null == t ? (0, E.OZ)(n) : void 0;
+    let u = null == t ? (0, E.OZ)(n) : void 0;
     return (0, i.jsx)("div", {
-        className: s()(f.container, null == c && f[`aspect-ratio-${t ?? "16/9"}`]),
-        style: null != c ? { aspectRatio: c } : void 0,
+        className: s()(f.container, null == u && f[`aspect-ratio-${t ?? "16/9"}`]),
+        style: null != u ? { aspectRatio: u } : void 0,
         children: (function () {
             if ((0, E.wu)(n)) return (0, i.jsx)(A, { ...n });
             if ((0, E.al)(n)) return (0, i.jsx)(h, { ...n });

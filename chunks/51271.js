@@ -11,14 +11,14 @@ n.d(
         },
         cK: function (e) {
             let { guildId: t, messageId: n, channelId: l, joinRequestStatus: o, joinRequestUserId: d } = e,
-                c = i.default.getId(),
-                u = r.Ay.getMember(t, c)?.joinedAt != null;
+                u = i.default.getId(),
+                c = r.Ay.getMember(t, u)?.joinedAt != null;
             a.default.track(s.HAw.GUILD_MEMBER_APPLICATION_INTERVIEW_MESSAGE, {
                 guild_id: t,
                 channel_id: l,
                 message_id: n,
-                message_user_id: c,
-                is_member: u,
+                message_user_id: u,
+                is_member: c,
                 join_request_status: o,
                 join_request_user_id: d,
             });

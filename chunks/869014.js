@@ -5,18 +5,18 @@ var i = n(439372),
     l = n(531685),
     o = n(365971),
     d = n(777334),
-    c = n(41984),
-    u = n(861862),
+    u = n(41984),
+    c = n(861862),
     _ = n(887287),
     E = n(392164);
 let f = new r.A("OverlayWindowRAFManager"),
     A = window.requestAnimationFrame.bind(window),
     h = window.cancelAnimationFrame.bind(window),
-    I = new Set([c.Ue.OutOfProcess, c.Ue.OutOfProcessLimitedInteraction]),
-    p = new Set([c.AR.OVERLAY_CRASHED, c.AR.OVERLAY_CRASHED_DISABLED]);
+    I = new Set([u.Ue.OutOfProcess, u.Ue.OutOfProcessLimitedInteraction]),
+    p = new Set([u.AR.OVERLAY_CRASHED, u.AR.OVERLAY_CRASHED_DISABLED]);
 function m(e) {
-    for (let t of Object.values(u.default.getTrackedGames()))
-        if (!(!I.has(t.overlayMethod) || p.has(t.state)) && (!e || t.state === c.AR.OVERLAY_RENDERING)) return !0;
+    for (let t of Object.values(c.default.getTrackedGames()))
+        if (!(!I.has(t.overlayMethod) || p.has(t.state)) && (!e || t.state === u.AR.OVERLAY_RENDERING)) return !0;
     return !1;
 }
 let g = null,
@@ -77,7 +77,7 @@ function M(e) {
             return ((g = n ? "OverlayGameFocused" : "OverlayWindowFocused"), D(e, t));
     } catch (e) {
         (f.error("RAF redirect failed, falling back to original. Cause:", e),
-            (0, d.pj)(e, u.default.getOverlayMethod(_.A.getTargetPID())));
+            (0, d.pj)(e, c.default.getOverlayMethod(_.A.getTargetPID())));
     }
     return ((g = "None"), v(e));
 }
@@ -131,7 +131,7 @@ class F extends i.A {
     }
     handleOverlayRenderDebugMode(e) {
         let { enabled: t, mode: n } = e;
-        n === c.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = A), G()));
+        n === u.x7.OverlayRafManagerForceEnabled && ((T = t), t ? U() : S || ((window.requestAnimationFrame = A), G()));
     }
     actions = {
         OVERLAY_UPDATE_OVERLAY_METHOD: this.handleUpdateOverlayMethod,

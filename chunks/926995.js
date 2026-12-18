@@ -5,28 +5,28 @@ var i = n(95701),
     l = n(484051),
     o = n(961943),
     d = n(652215);
-function c(e) {
+function u(e) {
     let { guild: t, ageGroup: n, isAdmin: i } = e;
     return n !== s.P2.ADULT && i && (0, r.Ns)(t) && (0, l.x)(o.pp) ? n : null;
 }
-function u(e) {
+function c(e) {
     return null != e && (0, i.ke)(e.type);
 }
 n.d(
     t,
     {},
     {
-        Mn: u,
+        Mn: c,
         Tw: function (e, t) {
             return (
                 null != e &&
                 null != t &&
                 t.guild_id === e.id &&
-                !!u(t) &&
+                !!c(t) &&
                 null != e &&
-                null != c({ guild: e, ageGroup: (0, s.DP)(), isAdmin: a.A.can(d.xBc.MANAGE_GUILD, e) })
+                null != u({ guild: e, ageGroup: (0, s.DP)(), isAdmin: a.A.can(d.xBc.MANAGE_GUILD, e) })
             );
         },
-        xG: c,
+        xG: u,
     },
 );

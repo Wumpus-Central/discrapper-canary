@@ -88,7 +88,7 @@ n.d(
                     (z.current && (e.platform = z.current),
                         (0, r.rD)(C.current, R.current, e).then((e) => {
                             let t = { ...e, isPositioned: !1 !== N.current };
-                            U.current &&
+                            I.current &&
                                 !u(j.current, t) &&
                                 ((j.current = t),
                                 a.flushSync(() => {
@@ -101,12 +101,12 @@ n.d(
                     j.current.isPositioned &&
                     ((j.current.isPositioned = !1), b((e) => ({ ...e, isPositioned: !1 })));
             }, [v]);
-            let U = i.useRef(!1);
+            let I = i.useRef(!1);
             (o(
                 () => (
-                    (U.current = !0),
+                    (I.current = !0),
                     () => {
-                        U.current = !1;
+                        I.current = !1;
                     }
                 ),
                 [],
@@ -117,7 +117,7 @@ n.d(
                         L();
                     }
                 }, [A, P, L, D, M]));
-            let I = i.useMemo(() => ({ reference: C, floating: R, setReference: E, setFloating: T }), [E, T]),
+            let U = i.useMemo(() => ({ reference: C, floating: R, setReference: E, setFloating: T }), [E, T]),
                 F = i.useMemo(() => ({ reference: A, floating: P }), [A, P]),
                 Y = i.useMemo(() => {
                     let e = { position: n, left: 0, top: 0 };
@@ -132,7 +132,7 @@ n.d(
                           }
                         : { position: n, left: t, top: r };
                 }, [n, m, F.floating, g.x, g.y]);
-            return i.useMemo(() => ({ ...g, update: L, refs: I, elements: F, floatingStyles: Y }), [g, L, I, F, Y]);
+            return i.useMemo(() => ({ ...g, update: L, refs: U, elements: F, floatingStyles: Y }), [g, L, U, F, Y]);
         },
     },
 );

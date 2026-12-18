@@ -6,9 +6,9 @@ var i,
     l = n(166295),
     o = n(598748),
     d = n(894279),
-    c = n(500620);
-let u = l.Ikc({ value_type: l.k5n(c.o), presentation_type: l.k5n(d.P), value: l.YjP() }),
-    _ = l.Ikc({ value_type: l.k5n(c.o), presentation_type: l.k5n(d.P), value: l.YjP(), fallback: u.nullish() }),
+    u = n(500620);
+let c = l.Ikc({ value_type: l.k5n(u.o), presentation_type: l.k5n(d.P), value: l.YjP() }),
+    _ = l.Ikc({ value_type: l.k5n(u.o), presentation_type: l.k5n(d.P), value: l.YjP(), fallback: c.nullish() }),
     E = l.Ikc({ fields: l.jgl(l.YjP(), _) }),
     f = l.Ikc({ layout: l.YjP(), components: l.jgl(l.YjP(), E) }),
     A = l.jgl(l.k5n(o.m), f);

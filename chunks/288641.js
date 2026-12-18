@@ -6,8 +6,8 @@ var i,
     l = n(73153),
     o = n(380335),
     d = n(293432),
-    c = n(734057),
-    u = n(596344),
+    u = n(734057),
+    c = n(596344),
     _ = n(495867),
     E = n(217366),
     f = n(309010),
@@ -45,7 +45,7 @@ let L = new s.J(
     P = null,
     M = 30 * I.A.Millis.MINUTE;
 function U(e) {
-    let t = c.A.getChannel(e),
+    let t = u.A.getChannel(e),
         n = t?.lastMessageId;
     return null != n ? p.default.extractTimestamp(n) : Date.now();
 }
@@ -57,7 +57,7 @@ function w(e, t, n, i, r) {
         addedOnMs: n,
         lastActivityAtMs: i,
         lastMessageId: r,
-        isPrivateChannel: ((a = c.A.getChannel(e)), a?.isPrivate() ?? !1),
+        isPrivateChannel: ((a = u.A.getChannel(e)), a?.isPrivate() ?? !1),
         mentionCount: E.Ay.getMentionCount(e),
         hasUnread: E.Ay.hasUnread(e),
     };
@@ -72,10 +72,10 @@ function x() {
         (P = _.A.getChannelId() ?? null),
         (function (e) {
             let t = f.Ay.getChannelId();
-            if (null != t && null != c.A.getChannel(t)) {
+            if (null != t && null != u.A.getChannel(t)) {
                 if (((b = t), !L.has(t))) {
                     let n = U(t),
-                        i = c.A.getChannel(t)?.lastMessageId ?? void 0,
+                        i = u.A.getChannel(t)?.lastMessageId ?? void 0,
                         r = w(t, g.B9.MANUAL, e, n, i);
                     L.set(t, r);
                 }
@@ -87,7 +87,7 @@ function x() {
             for (let i of t) {
                 if (n >= 3) return;
                 if (L.has(i)) continue;
-                let t = c.A.getChannel(i);
+                let t = u.A.getChannel(i);
                 if (null == t || !t.isPrivate() || A.Ay.isChannelMuted(null, i) || o.A.isMessageRequest(i)) continue;
                 let r = t.lastMessageId;
                 if (null == r) continue;
@@ -136,7 +136,7 @@ function j(e) {
 class W extends a.Ay.Store {
     static displayName = "Overlay-v3-Text-Chat-Store";
     initialize() {
-        (this.waitFor(C.A, N.A, S.A, d.A, c.A, u.A, o.A, _.A, h.A, E.Ay, f.Ay, A.Ay), x());
+        (this.waitFor(C.A, N.A, S.A, d.A, u.A, c.A, o.A, _.A, h.A, E.Ay, f.Ay, A.Ay), x());
     }
     isChannelTracked(e) {
         return L.has(e);
@@ -188,7 +188,7 @@ let K = new W(
                       if ((null != n && e === n && v && (v = !1), null != b && !L.has(b))) {
                           let e = Date.now(),
                               n = U(b),
-                              i = c.A.getChannel(b)?.lastMessageId ?? void 0,
+                              i = u.A.getChannel(b)?.lastMessageId ?? void 0,
                               r = w(b, t, e, n, i);
                           L.set(b, r);
                       }

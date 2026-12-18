@@ -1,4 +1,4 @@
-n.d(t, { A: () => c });
+n.d(t, { A: () => u });
 var i = n(668279),
     r = n(39304),
     a = n(73153);
@@ -26,7 +26,7 @@ function d() {
             sentry: { user: { id: e.id ?? "", username: e.username ?? "", email: e.email ?? "" } },
         });
 }
-let c = {
+let u = {
     setUser(e, t, n, i) {
         let r = { id: e, username: t, email: n, staff: i };
         (window.DiscordSentry?.getCurrentScope().setUser(r), d(r));

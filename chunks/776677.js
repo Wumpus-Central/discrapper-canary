@@ -5,8 +5,8 @@ var i,
     l = n(170148),
     o = n(454292),
     d = n(550151),
-    c = n(206589),
-    u = n(125017),
+    u = n(206589),
+    c = n(125017),
     _ = n(55730),
     E = n(287613),
     f = n(874546),
@@ -40,7 +40,7 @@ n.d(
                     EmbeddedActivitiesStore: P,
                 } = e;
             if (
-                (!S && null != (t = (0, o.A)(D, v, I?.application_id)) && (0, c.w)(t, I)) ||
+                (!S && null != (t = (0, o.A)(D, v, I?.application_id)) && (0, u.w)(t, I)) ||
                 (S && null != (n = P.getCurrentEmbeddedActivity()) && n.applicationId === I?.application_id)
             )
                 return "joined";
@@ -82,7 +82,7 @@ n.d(
                 (!S && (!(0, f.Ay)(I) || !(0, s.Ls)()))
             )
                 return "cannot_join";
-            let M = (0, u._)(I);
+            let M = (0, c._)(I);
             if (!(0, E.A)(M) || (0, A.U)(M)) return "cannot_join";
             if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_FRIENDS) && R.isFriend(i.id)) return "can_join";
             if ((0, _.A)(I, h.jUm.PARTY_PRIVACY_VOICE_CHANNEL)) {

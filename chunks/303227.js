@@ -24,8 +24,8 @@ var i = n(750459),
     l = n(669700),
     o = n(46653),
     d = n(661191),
-    c = n(920639),
-    u = n(538638),
+    u = n(920639),
+    c = n(538638),
     _ = n(558076),
     E = n(872772),
     f = n(996512),
@@ -34,7 +34,7 @@ var i = n(750459),
 let I = { x: 0, y: 0 };
 function p(e, t) {
     (s.h.dispatch({ type: "GUILD_ROOM_DISCONNECT", userId: o.default.getId(), roomId: t }),
-        t !== e && (0, c.e6)({ guildId: e, channelId: t }));
+        t !== e && (0, u.e6)({ guildId: e, channelId: t }));
 }
 function m(e, t) {
     s.h.dispatch({ type: "GUILD_ROOM_DISCONNECT", userId: e, roomId: t });
@@ -56,17 +56,17 @@ async function g(e, t, n) {
         if (e !== t) {
             if (
                 (n?.user_position != null &&
-                    (0, c.U8)({
+                    (0, u.U8)({
                         channelId: t,
                         update: { updateType: "position", updateReason: "user_selected", position: n.user_position },
                     }),
                 n?.user_status_id != null &&
-                    (0, c.U8)({
+                    (0, u.U8)({
                         channelId: t,
                         update: { updateType: "status_id", updateReason: "user_selected", statusId: n.user_status_id },
                     }),
                 n?.user_status_text != null &&
-                    (0, c.U8)({
+                    (0, u.U8)({
                         channelId: t,
                         update: {
                             updateType: "status_text",
@@ -78,7 +78,7 @@ async function g(e, t, n) {
             ) {
                 let i = l.users.get(o.default.getId());
                 null != i &&
-                    (0, c.Yv)({
+                    (0, u.Yv)({
                         guildId: e,
                         channelId: t,
                         actualSeatPosition: i.position,
@@ -88,7 +88,7 @@ async function g(e, t, n) {
                     });
             }
             n?.background != null &&
-                (0, c.JF)({ guildId: e, channelId: t, update: { updateType: "background", background: n.background } });
+                (0, u.JF)({ guildId: e, channelId: t, update: { updateType: "background", background: n.background } });
         }
     } catch (t) {
         throw (
@@ -131,7 +131,7 @@ async function L(e, t, n, i) {
         (await (async function (e, t, n) {
             return await a.Bo.post({ url: h.Rsh.GUILD_ROOM_OBJECT_CREATE(e, t), body: n, rejectWithError: !0 });
         })(e, t, { object_type: E.N.NOTE, content: n, position: i }),
-            t !== e && (0, c.Ql)({ interactionType: "note_created", guildId: e, channelId: t }));
+            t !== e && (0, u.Ql)({ interactionType: "note_created", guildId: e, channelId: t }));
     } catch (e) {
         throw (s.h.dispatch({ type: "GUILD_ROOM_NOTE_CREATE_FAILURE", roomId: t, localId: r }), e);
     }
@@ -140,7 +140,7 @@ async function b(e, t, n) {
     (await (async function (e, t, n, i) {
         return await a.Bo.del({ url: h.Rsh.GUILD_ROOM_OBJECT_DELETE(e, t, n), body: i, rejectWithError: !0 });
     })(e, t, n, { object_type: E.N.NOTE }),
-        t !== e && (0, c.Ql)({ interactionType: "note_deleted", guildId: e, channelId: t }));
+        t !== e && (0, u.Ql)({ interactionType: "note_deleted", guildId: e, channelId: t }));
 }
 async function D(e, t) {
     try {
@@ -148,30 +148,30 @@ async function D(e, t) {
             i = (0, f.S)(n.body);
         s.h.dispatch({ type: "GUILD_ROOM_FETCH_SUCCESS", guildId: e, room: i });
     } catch (e) {
-        (0, u.b)({ silent: !0 });
+        (0, c.b)({ silent: !0 });
     }
 }
 function v(e, t) {
     let n = _.A.getVideoOverlayVisibility();
     (s.h.dispatch({ type: "GUILD_ROOM_SET_VIDEO_OVERLAY_VISIBILITY", value: e }),
-        e !== n && (0, c.n0)({ interactionType: e ? "video_overlay_opened" : "video_overlay_closed", channelId: t }));
+        e !== n && (0, u.n0)({ interactionType: e ? "video_overlay_opened" : "video_overlay_closed", channelId: t }));
 }
 function P(e, t, n) {
     (0, A.W8)({ guildId: t, location: "maybeSetGuildRoomVideoOverlay" }, { autoTrackExposure: !1 }).enabled && v(e, n);
 }
 function M(e) {
     (s.h.dispatch({ type: "GUILD_ROOM_SET_REMEMBER_VIDEO_OVERLAY_VISIBILITY", rememberVideoOverlayVisibility: e }),
-        (0, c.iY)({ rememberVideoOverlayVisibility: e }));
+        (0, u.iY)({ rememberVideoOverlayVisibility: e }));
 }
 async function U(e, t, n, d) {
     try {
         await (async function (e, t, n, d) {
             try {
-                let u = n ?? I,
+                let c = n ?? I,
                     _ = d ?? i.x.UNSET,
                     E = await a.Bo.post({
                         url: h.Rsh.GUILD_ROOM_CONNECT(e, t),
-                        body: { position: u, seat: _ },
+                        body: { position: c, seat: _ },
                         rejectWithError: !0,
                     }),
                     A = (0, f.S)(E.body);
@@ -180,12 +180,12 @@ async function U(e, t, n, d) {
                         type: "GUILD_ROOM_CONNECT",
                         room: A,
                         guildId: e,
-                        pendingPosition: u,
+                        pendingPosition: c,
                         pendingSeat: _,
                     }),
                     t !== e)
                 ) {
-                    ((0, c.E2)({ guildId: e, channelId: t }), (0, l.hs)(r.w.GUILD_ROOM_JOINED));
+                    ((0, u.E2)({ guildId: e, channelId: t }), (0, l.hs)(r.w.GUILD_ROOM_JOINED));
                     let i = A.users.get(o.default.getId());
                     if (null != i) {
                         for (let e of [
@@ -194,8 +194,8 @@ async function U(e, t, n, d) {
                             { updateType: "status_id", updateReason: "default", statusId: i.statusId },
                             { updateType: "status_text", updateReason: "default", statusText: i.statusText },
                         ])
-                            (0, c.U8)({ channelId: t, update: e });
-                        (0, c.Yv)({
+                            (0, u.U8)({ channelId: t, update: e });
+                        (0, u.Yv)({
                             guildId: e,
                             channelId: t,
                             actualSeatPosition: i.position,
@@ -210,6 +210,6 @@ async function U(e, t, n, d) {
             }
         })(e, t, n, d);
     } catch (e) {
-        (0, u.b)();
+        (0, c.b)();
     }
 }

@@ -9,7 +9,7 @@ var i,
         (i[(i.BLURPLE = 1)] = "BLURPLE"),
         (i[(i.NITRO_PINK = 2)] = "NITRO_PINK"),
         i);
-class c extends l.G {
+class u extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PaymentModalBanner", [
             { no: 1, name: "asset_url", kind: "scalar", T: 9 },
@@ -84,5 +84,5 @@ class c extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let u = new c();
-n.d(t, {}, { Y: u, y: d });
+let c = new u();
+n.d(t, {}, { Y: c, y: d });

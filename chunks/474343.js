@@ -16,8 +16,8 @@ function d(e) {
               (0, l.h)(t) &&
               (0, l.W)(t.id));
 }
-class c extends a.A {
+class u extends a.A {
     actions = { INVITE_ACCEPT_SUCCESS: d };
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

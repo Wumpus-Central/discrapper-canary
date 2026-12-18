@@ -39,12 +39,12 @@ n.d(
                         imageConversionEvaluated: !0,
                         imageConversionAnalytics: d?.analytics,
                     };
-                let c = (await a.fromBlob(l).catch(() => null)) ?? void 0;
+                let u = (await a.fromBlob(l).catch(() => null)) ?? void 0;
                 return {
                     ...e,
                     file: d.convertedFile,
                     compressionMetadata: o,
-                    originalMd5: c,
+                    originalMd5: u,
                     imageConversionEvaluated: !0,
                     imageConversionAnalytics: d.analytics,
                 };

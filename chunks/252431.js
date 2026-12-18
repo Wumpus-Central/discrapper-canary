@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(432005),
     o = n(383233),
     d = n(994500),
-    c = n(287809),
-    u = n(661191),
+    u = n(287809),
+    c = n(661191),
     _ = n(322387),
     E = n(995273),
     f = n(652215);
@@ -61,7 +61,7 @@ function g(e) {
     if (!A.initialized || !h(t) || A.notifCenterIds.has(t.id)) return !1;
     (A.notifCenterIds.add(t.id),
         (A.notifCenterItems = [t, ...A.notifCenterItems]),
-        A.notifCenterItems.sort((e, t) => u.default.compare(t.id, e.id)));
+        A.notifCenterItems.sort((e, t) => c.default.compare(t.id, e.id)));
 }
 function T(e, t) {
     A.notifCenterItems = A.notifCenterItems.map((n) => (e.includes(n.id) ? { ...n, acked: t } : n)).filter(h);
@@ -78,7 +78,7 @@ function C(e) {
     if (i === f.eA$.PENDING_INCOMING && !r && !a) {
         if (null == l) return null;
         if (null != s) {
-            let e = c.default.getUser(s.id);
+            let e = u.default.getUser(s.id);
             null != e && (A.notifCenterLocalItems = [...A.notifCenterLocalItems, (0, E.Qi)(e, l, o)]);
         }
     }
@@ -117,7 +117,7 @@ class R extends i.Ay.PersistedStore {
     static displayName = "NotificationCenterItemsStore";
     static persistKey = "NotificationCenterItemsStore_v2";
     initialize(e) {
-        if ((this.waitFor(c.default, d.A, a.A), null != e)) {
+        if ((this.waitFor(u.default, d.A, a.A), null != e)) {
             let t = e.notifCenterItems.map(function (e) {
                 return { ...e, message: null != e.message ? new o.Ay(e.message) : void 0 };
             });
@@ -171,14 +171,14 @@ let y = new R(r.h, {
         (e.relationships.forEach((e) => {
             let { id: i, type: r, since: a, is_spam_request: s, user_ignored: l, origin_application_id: o } = e;
             if ((l && n.add(i), r !== f.eA$.PENDING_INCOMING || s || l || null == a)) return null;
-            let d = c.default.getUser(i);
+            let d = u.default.getUser(i);
             if (null == d) return null;
             t.push((0, E.Qi)(d, a, o));
         }),
             e.gameRelationships.forEach((e) => {
                 let { type: i, id: r, application_id: a, since: s } = e;
                 if (i !== f.eA$.PENDING_INCOMING || n.has(r)) return;
-                let l = c.default.getUser(r);
+                let l = u.default.getUser(r);
                 null != l && t.push((0, E.KS)(l, s, a));
             }),
             e.guilds.forEach((e) => {
@@ -224,7 +224,7 @@ let y = new R(r.h, {
             (null != i && A.notifCenterIds.has(i)) ||
                 ((A.paginationHasMore = t.length > 0 && n), (A.paginationCursor = t.length > 0 ? i : void 0)),
             (A.notifCenterItems = [...A.notifCenterItems, ...t.map(m).filter((e) => !A.notifCenterIds.has(e.id))]),
-            A.notifCenterItems.sort((e, t) => u.default.compare(t.id, e.id)),
+            A.notifCenterItems.sort((e, t) => c.default.compare(t.id, e.id)),
             t.forEach((e) => A.notifCenterIds.add(e.id)));
     },
     RESET_NOTIFICATION_CENTER: () => p(),
@@ -250,7 +250,7 @@ let y = new R(r.h, {
             { id: n, type: i, since: r, applicationId: a } = t;
         if (d.A.isBlockedOrIgnored(n)) return !1;
         if (i === f.eA$.PENDING_INCOMING) {
-            let e = c.default.getUser(n);
+            let e = u.default.getUser(n);
             null != r && null != e && (A.notifCenterLocalItems = [...A.notifCenterLocalItems, (0, E.KS)(e, r, a)]);
         } else {
             if (i !== f.eA$.FRIEND) return !1;

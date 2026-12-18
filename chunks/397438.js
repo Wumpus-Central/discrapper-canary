@@ -12,10 +12,10 @@ function d() {
         animateStickers: e.textAndImages?.animateStickers?.value,
     };
 }
-function c() {
+function u() {
     return ((o = d()), !1);
 }
-class u extends i.Ay.PersistedStore {
+class c extends i.Ay.PersistedStore {
     static displayName = "UserSettingsOverridesStore";
     static persistKey = "UserSettingsOverridesStore";
     static migrations = [
@@ -25,7 +25,7 @@ class u extends i.Ay.PersistedStore {
         },
     ];
     initialize(e) {
-        ((l = e ?? {}), this.syncWith([s.A], c));
+        ((l = e ?? {}), this.syncWith([s.A], u));
     }
     getState() {
         return l;
@@ -37,7 +37,7 @@ class u extends i.Ay.PersistedStore {
         return l[e];
     }
 }
-let _ = new u(a.h, {
+let _ = new c(a.h, {
     USER_SETTINGS_PROTO_UPDATE: function () {
         let e = d(),
             t = !1;

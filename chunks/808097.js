@@ -9,8 +9,8 @@ var i,
     l = n(73153),
     o = n(439372),
     d = n(449054),
-    c = n(351022),
-    u = n(965660);
+    u = n(351022),
+    c = n(965660);
 n(324580);
 var _ = n(652215);
 class E extends o.A {
@@ -26,8 +26,8 @@ class E extends o.A {
     fetchFeaturedGuilds = async (e) => {
         if (!this.isFetchEnabled) return void this.queue.add(-1);
         let t = e?.forceRefresh ?? !1,
-            n = c.A.getLastFetchTimestamp({ categoryId: -1 });
-        if (t || (0, u.M9)(n)) {
+            n = u.A.getLastFetchTimestamp({ categoryId: -1 });
+        if (t || (0, c.M9)(n)) {
             l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_START", categoryId: -1, reset: !0 });
             try {
                 let e = await s.Bo.get({
@@ -37,7 +37,7 @@ class E extends o.A {
                         rejectWithError: (0, s.fT)(),
                     }),
                     t = e.body.total,
-                    n = e.body.guilds.map(u.MC);
+                    n = e.body.guilds.map(c.MC);
                 l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_SUCCESS", categoryId: -1, guilds: n, total: t });
             } catch (e) {
                 (l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_FAILURE", categoryId: -1, error: e }),
@@ -48,8 +48,8 @@ class E extends o.A {
     fetchCategoryFeaturedGuilds = async (e) => {
         let { categoryId: t, forceRefresh: n = !1 } = e;
         if (!this.isFetchEnabled) return void this.queue.add(t);
-        let i = c.A.getLastFetchTimestamp({ categoryId: t });
-        if (n || (0, u.M9)(i)) {
+        let i = u.A.getLastFetchTimestamp({ categoryId: t });
+        if (n || (0, c.M9)(i)) {
             l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_START", categoryId: t, reset: !0 });
             try {
                 let e = await s.Bo.get({
@@ -59,7 +59,7 @@ class E extends o.A {
                         rejectWithError: (0, s.fT)(),
                     }),
                     n = e.body.total,
-                    i = e.body.guilds.map(u.MC);
+                    i = e.body.guilds.map(c.MC);
                 l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_SUCCESS", categoryId: t, guilds: i, total: n });
             } catch (e) {
                 (l.h.dispatch({ type: "GLOBAL_DISCOVERY_SERVERS_SEARCH_FAILURE", categoryId: t, error: e }),

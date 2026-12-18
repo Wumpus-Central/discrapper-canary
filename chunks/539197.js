@@ -6,10 +6,10 @@ let s = null,
 function d(e) {
     for (let t of ((s = e), o)) t();
 }
-function c(e) {
+function u(e) {
     null != s && d({ ...s, ...e });
 }
-function u(e) {
+function c(e) {
     return (o.add(e), () => o.delete(e));
 }
 n.d(
@@ -30,14 +30,14 @@ n.d(
         NL: function (e, t) {
             let { x: n, y: i, type: a } = t;
             if (s?.projectId === e) {
-                if ("mousePressed" !== a) return void c({ x: n, y: i, shown: !0, dipping: !1 });
-                (c({ x: n, y: i, pressX: n, pressY: i, shown: !0, pressed: !0, presses: s.presses + 1, dipping: !0 }),
+                if ("mousePressed" !== a) return void u({ x: n, y: i, shown: !0, dipping: !1 });
+                (u({ x: n, y: i, pressX: n, pressY: i, shown: !0, pressed: !0, presses: s.presses + 1, dipping: !0 }),
                     clearTimeout(r),
-                    (r = setTimeout(() => c({ pressed: !1 }), 140)));
+                    (r = setTimeout(() => u({ pressed: !1 }), 140)));
             }
         },
         W8: function (e, t) {
-            if (((l = !0), clearTimeout(i), s?.projectId === e && s.iframe === t)) return void c({ shown: !0 });
+            if (((l = !0), clearTimeout(i), s?.projectId === e && s.iframe === t)) return void u({ shown: !0 });
             let n = Math.round(t.clientWidth / 2),
                 r = Math.round(t.clientHeight / 2);
             d({
@@ -54,7 +54,7 @@ n.d(
             });
         },
         X2: function (e) {
-            let t = a.useSyncExternalStore(u, () => s);
+            let t = a.useSyncExternalStore(c, () => s);
             return t?.projectId === e ? t : null;
         },
         bq: function (e) {
@@ -62,7 +62,7 @@ n.d(
                 ((l = !1),
                 clearTimeout(i),
                 (i = setTimeout(() => {
-                    l || c({ shown: !1 });
+                    l || u({ shown: !1 });
                 }, 8e3)));
         },
         nI: function (e) {

@@ -22,7 +22,7 @@ function o(e, t) {
     return null != e && t.includes(e) ? e : (t[0] ?? i.U.APP_CHANNEL);
 }
 let d = [i.U.APP_CHANNEL];
-function c(e, t, n) {
+function u(e, t, n) {
     return t !== i.U.APP_CHANNEL || n.length < 2 ? null : null != e && n.includes(e) ? e : n[0];
 }
 n.d(
@@ -39,7 +39,7 @@ n.d(
             });
         },
         PH: o,
-        hH: c,
+        hH: u,
         hR: l,
         hv: function (e, t, n, i) {
             let r = o(e?.frameSurface ?? null, t);
@@ -53,7 +53,7 @@ n.d(
                         }) ?? i[0],
                     appChannel: null,
                 };
-            let a = c(e?.appChannel ?? null, r, n);
+            let a = u(e?.appChannel ?? null, r, n);
             return { frameSurface: r, view: null, appChannel: a };
         },
         ku: function (e, t) {

@@ -5,7 +5,7 @@ var i = n(855986),
 let l = !1,
     o = {},
     d = {};
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "FamilyCenterControlledSettingsStore";
     getSettings(e) {
         return o[e];
@@ -28,7 +28,7 @@ class c extends i.Ay.Store {
         return l;
     }
 }
-let u = new c(a.h, {
+let c = new u(a.h, {
     FAMILY_CENTER_TEEN_SETTINGS_FETCH_START: function () {
         l = !0;
     },
@@ -49,4 +49,4 @@ let u = new c(a.h, {
         ((o = {}), (d = {}), (l = !1));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

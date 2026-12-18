@@ -6,8 +6,8 @@ var i,
     l,
     o,
     d,
-    c,
     u,
+    c,
     _,
     E,
     f,
@@ -246,14 +246,14 @@ class V extends b.G {
             { no: 20, name: "user_premium_type", kind: "message", oneof: "filter", T: () => tn },
             { no: 21, name: "unit_id_matches_filter_snapshot", kind: "message", oneof: "filter", T: () => tr },
             { no: 22, name: "guild_ids", kind: "message", oneof: "filter", T: () => ts },
-            { no: 23, name: "guild_id_range", kind: "message", oneof: "filter", T: () => tc },
+            { no: 23, name: "guild_id_range", kind: "message", oneof: "filter", T: () => tu },
             { no: 25, name: "guild_member_count_range", kind: "message", oneof: "filter", T: () => to },
             { no: 26, name: "guild_has_feature", kind: "message", oneof: "filter", T: () => t_ },
-            { no: 27, name: "user_location", kind: "message", oneof: "filter", T: () => ec },
+            { no: 27, name: "user_location", kind: "message", oneof: "filter", T: () => eu },
             { no: 28, name: "user_ip", kind: "message", oneof: "filter", T: () => eh },
             { no: 29, name: "installation_ids", kind: "message", oneof: "filter", T: () => tf },
             { no: 31, name: "user_store_country", kind: "message", oneof: "filter", T: () => e_ },
-            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e4 },
+            { no: 32, name: "client_design_id", kind: "message", oneof: "filter", T: () => e8 },
             { no: 30, name: "negate", kind: "scalar", T: 8 },
         ]);
     }
@@ -399,7 +399,7 @@ class V extends b.G {
                 case 23:
                     r.filter = {
                         oneofKind: "guildIdRange",
-                        guildIdRange: tc.internalBinaryRead(e, e.uint32(), n, r.filter.guildIdRange),
+                        guildIdRange: tu.internalBinaryRead(e, e.uint32(), n, r.filter.guildIdRange),
                     };
                     break;
                 case 25:
@@ -417,7 +417,7 @@ class V extends b.G {
                 case 27:
                     r.filter = {
                         oneofKind: "userLocation",
-                        userLocation: ec.internalBinaryRead(e, e.uint32(), n, r.filter.userLocation),
+                        userLocation: eu.internalBinaryRead(e, e.uint32(), n, r.filter.userLocation),
                     };
                     break;
                 case 28:
@@ -441,7 +441,7 @@ class V extends b.G {
                 case 32:
                     r.filter = {
                         oneofKind: "clientDesignId",
-                        clientDesignId: e4.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
+                        clientDesignId: e8.internalBinaryRead(e, e.uint32(), n, r.filter.clientDesignId),
                     };
                     break;
                 case 30:
@@ -507,7 +507,7 @@ class V extends b.G {
             "guildIds" === e.filter.oneofKind &&
                 ts.internalBinaryWrite(e.filter.guildIds, t.tag(22, R.O0.LengthDelimited).fork(), n).join(),
             "guildIdRange" === e.filter.oneofKind &&
-                tc.internalBinaryWrite(e.filter.guildIdRange, t.tag(23, R.O0.LengthDelimited).fork(), n).join(),
+                tu.internalBinaryWrite(e.filter.guildIdRange, t.tag(23, R.O0.LengthDelimited).fork(), n).join(),
             "guildMemberCountRange" === e.filter.oneofKind &&
                 to
                     .internalBinaryWrite(e.filter.guildMemberCountRange, t.tag(25, R.O0.LengthDelimited).fork(), n)
@@ -515,7 +515,7 @@ class V extends b.G {
             "guildHasFeature" === e.filter.oneofKind &&
                 t_.internalBinaryWrite(e.filter.guildHasFeature, t.tag(26, R.O0.LengthDelimited).fork(), n).join(),
             "userLocation" === e.filter.oneofKind &&
-                ec.internalBinaryWrite(e.filter.userLocation, t.tag(27, R.O0.LengthDelimited).fork(), n).join(),
+                eu.internalBinaryWrite(e.filter.userLocation, t.tag(27, R.O0.LengthDelimited).fork(), n).join(),
             "userIp" === e.filter.oneofKind &&
                 eh.internalBinaryWrite(e.filter.userIp, t.tag(28, R.O0.LengthDelimited).fork(), n).join(),
             "installationIds" === e.filter.oneofKind &&
@@ -523,7 +523,7 @@ class V extends b.G {
             "userStoreCountry" === e.filter.oneofKind &&
                 e_.internalBinaryWrite(e.filter.userStoreCountry, t.tag(31, R.O0.LengthDelimited).fork(), n).join(),
             "clientDesignId" === e.filter.oneofKind &&
-                e4.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, R.O0.LengthDelimited).fork(), n).join(),
+                e8.internalBinaryWrite(e.filter.clientDesignId, t.tag(32, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.negate && t.tag(30, R.O0.Varint).bool(e.negate));
         let i = n.writeUnknownFields;
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
@@ -1030,8 +1030,8 @@ class ed extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ec = new ed();
-class eu extends b.G {
+let eu = new ed();
+class ec extends b.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.UserStoreCountry",
@@ -1069,7 +1069,7 @@ class eu extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e_ = new eu();
+let e_ = new ec();
 class eE extends b.G {
     constructor() {
         super(
@@ -2204,8 +2204,8 @@ class e5 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e4 = new e5();
-class e8 extends b.G {
+let e8 = new e5();
+class e4 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.Always", [{ no: 1, name: "value", kind: "scalar", T: 8 }], {
             "discord_protos.discord_experimentation.v1.filter_category": "FILTER_CATEGORY_UTILITY",
@@ -2241,7 +2241,7 @@ class e8 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e7 = new e8();
+let e7 = new e4();
 class e9 extends b.G {
     constructor() {
         super(
@@ -2554,8 +2554,8 @@ class td extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tc = new td();
-class tu extends b.G {
+let tu = new td();
+class tc extends b.G {
     constructor() {
         super(
             "discord_protos.discord_experimentation.v1.GuildHasFeature",
@@ -2596,7 +2596,7 @@ class tu extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t_ = new tu();
+let t_ = new tc();
 class tE extends b.G {
     constructor() {
         super(
@@ -2679,16 +2679,16 @@ var tA = n(335871),
         o),
     tg = (((d = {})[(d.ENABLED = 0)] = "ENABLED"), (d[(d.DISABLED = 1)] = "DISABLED"), d),
     tT =
-        (((c = {})[(c.FULL = 0)] = "FULL"),
-        (c[(c.FORCE_CONTROL = 3)] = "FORCE_CONTROL"),
-        (c[(c.OVERRIDES_ONLY = 4)] = "OVERRIDES_ONLY"),
-        (c[(c.OFF = 5)] = "OFF"),
-        c),
-    tS =
-        (((u = {})[(u.DEFAULT = 0)] = "DEFAULT"),
-        (u[(u.HOLDOUT = 1)] = "HOLDOUT"),
-        (u[(u.NUMBERLINE = 2)] = "NUMBERLINE"),
+        (((u = {})[(u.FULL = 0)] = "FULL"),
+        (u[(u.FORCE_CONTROL = 3)] = "FORCE_CONTROL"),
+        (u[(u.OVERRIDES_ONLY = 4)] = "OVERRIDES_ONLY"),
+        (u[(u.OFF = 5)] = "OFF"),
         u),
+    tS =
+        (((c = {})[(c.DEFAULT = 0)] = "DEFAULT"),
+        (c[(c.HOLDOUT = 1)] = "HOLDOUT"),
+        (c[(c.NUMBERLINE = 2)] = "NUMBERLINE"),
+        c),
     tN =
         (((_ = {})[(_.CUSTOM_UNIT_PREFIX_UNSPECIFIED = 0)] = "CUSTOM_UNIT_PREFIX_UNSPECIFIED"),
         (_[(_.SEO_URL_SLUG = 1)] = "SEO_URL_SLUG"),
@@ -3858,7 +3858,7 @@ let t3 = new t2();
 class t6 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.RampStep", [
-            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t8 },
+            { no: 1, name: "variation_buckets", kind: "message", repeat: 1, T: () => t4 },
             { no: 2, name: "hold_duration", kind: "message", T: () => M },
             { no: 3, name: "require_manual_approval", kind: "scalar", T: 8 },
             { no: 4, name: "started_at", kind: "message", T: () => tA.D },
@@ -3887,7 +3887,7 @@ class t6 extends b.G {
             let [t, i] = e.tag();
             switch (t) {
                 case 1:
-                    r.variationBuckets.push(t8.internalBinaryRead(e, e.uint32(), n));
+                    r.variationBuckets.push(t4.internalBinaryRead(e, e.uint32(), n));
                     break;
                 case 2:
                     r.holdDuration = M.internalBinaryRead(e, e.uint32(), n, r.holdDuration);
@@ -3919,7 +3919,7 @@ class t6 extends b.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let i = 0; i < e.variationBuckets.length; i++)
-            t8.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
+            t4.internalBinaryWrite(e.variationBuckets[i], t.tag(1, R.O0.LengthDelimited).fork(), n).join();
         (e.holdDuration && M.internalBinaryWrite(e.holdDuration, t.tag(2, R.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.requireManualApproval && t.tag(3, R.O0.Varint).bool(e.requireManualApproval),
             e.startedAt && tA.D.internalBinaryWrite(e.startedAt, t.tag(4, R.O0.LengthDelimited).fork(), n).join(),
@@ -3932,7 +3932,7 @@ class t6 extends b.G {
     }
 }
 let t5 = new t6();
-class t4 extends b.G {
+class t8 extends b.G {
     constructor() {
         super("discord_protos.discord_experimentation.v1.LifecyclePlan.VariationBuckets", [
             { no: 1, name: "variation_id", kind: "scalar", T: 5 },
@@ -3977,4 +3977,4 @@ class t4 extends b.G {
         return (!1 !== i && (!0 == i ? R.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t8 = new t4();
+let t4 = new t8();

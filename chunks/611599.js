@@ -1,7 +1,7 @@
 function i(e) {
     for (var t = arguments.length, n = Array(t > 1 ? t - 1 : 0), i = 1; i < t; i++) n[i - 1] = arguments[i];
 }
-n.d(t, { Vy: () => c, gZ: () => d, $o: () => s, si: () => o });
+n.d(t, { Vy: () => u, gZ: () => d, $o: () => s, si: () => o });
 let r = `
 font-weight: bold;
 color: purple;
@@ -18,7 +18,7 @@ function d(e, t, n) {
     for (var i = arguments.length, a = Array(i > 3 ? i - 3 : 0), s = 3; s < i; s++) a[s - 3] = arguments[s];
     "file-only" !== t && console[t](`%c[${e}]`, r, n, ...a);
 }
-class c {
+class u {
     name;
     nativeLoggerEnabled;
     constructor(e = "default") {

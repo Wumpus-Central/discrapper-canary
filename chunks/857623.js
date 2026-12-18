@@ -16,24 +16,24 @@ function s(e) {
             perPage: f,
             truncate: p,
         } = e,
-        g = (0, i.D)(t, !0),
-        { purchases: v, isFetching: b } = (0, a.b5)(),
-        E = (0, l.useMemo)(() => {
+        v = (0, i.D)(t, !0),
+        { purchases: g, isFetching: x } = (0, a.b5)(),
+        b = (0, l.useMemo)(() => {
             if (!u) return h;
-            let e = [...t].sort((e, t) => (null != v.get(e)) - (null != v.get(t)));
+            let e = [...t].sort((e, t) => (null != g.get(e)) - (null != g.get(t)));
             return (0, c.oP)(e, m, f, p);
-        }, [t, h, u, v, m, f, p]),
-        x = d[r],
+        }, [t, h, u, g, m, f, p]),
+        E = d[r],
         A = d.Skeleton;
-    return null == x
+    return null == E
         ? null
-        : (g || (u && b)) && o
-          ? E.map((e, t) =>
+        : (v || (u && x)) && o
+          ? b.map((e, t) =>
                 null != A
-                    ? (0, n.jsx)(A, { children: (0, n.jsx)(x, { ...s, skuId: e, productId: e }) }, `${e}-${t}`)
+                    ? (0, n.jsx)(A, { children: (0, n.jsx)(E, { ...s, skuId: e, productId: e }) }, `${e}-${t}`)
                     : null,
             )
-          : E.map((e, t) => (0, n.jsx)(x, { ...s, skuId: e, productId: e }, `${e}-${t}`));
+          : b.map((e, t) => (0, n.jsx)(E, { ...s, skuId: e, productId: e }, `${e}-${t}`));
 }
 r.d(
     t,
@@ -54,18 +54,18 @@ r.d(
                 f = h ?? m,
                 p = l.useRef(null),
                 {
-                    page: g,
-                    pages: v,
-                    paginate: b,
-                    showPagination: E,
-                    paginationPosition: x,
+                    page: v,
+                    pages: g,
+                    paginate: x,
+                    showPagination: b,
+                    paginationPosition: E,
                     truncate: A,
                     perPage: y,
                     setPage: T,
                 } = (0, c.Wk)(t.length, f, p),
-                S = (0, l.useMemo)(() => (0, c.oP)(t, b ? g : void 0, y, A), [t, b, g, y, A]),
-                j = E && "top" === x,
-                C = E && "bottom" === x,
+                C = (0, l.useMemo)(() => (0, c.oP)(t, x ? v : void 0, y, A), [t, x, v, y, A]),
+                S = b && "top" === E,
+                j = b && "bottom" === E,
                 k =
                     null != f
                         ? (0, n.jsx)("div", {
@@ -78,7 +78,7 @@ r.d(
                 return (0, n.jsxs)(n.Fragment, {
                     children: [
                         k,
-                        j && (0, n.jsx)(c.hi, { page: g, pages: v, setPage: T }),
+                        S && (0, n.jsx)(c.hi, { page: v, pages: g, setPage: T }),
                         (0, n.jsx)(s, {
                             skuIds: t,
                             skuBlock: r,
@@ -86,12 +86,12 @@ r.d(
                             sortPurchased: i,
                             showSkeleton: o,
                             componentMap: d,
-                            pagedSkuIds: S,
-                            page: b ? g : void 0,
-                            perPage: b ? y : void 0,
+                            pagedSkuIds: C,
+                            page: x ? v : void 0,
+                            perPage: x ? y : void 0,
                             truncate: A,
                         }),
-                        C && (0, n.jsx)(c.hi, { page: g, pages: v, setPage: T }),
+                        j && (0, n.jsx)(c.hi, { page: v, pages: g, setPage: T }),
                     ],
                 });
             let L = d[r];
@@ -100,9 +100,9 @@ r.d(
                 : (0, n.jsxs)(n.Fragment, {
                       children: [
                           k,
-                          j && (0, n.jsx)(c.hi, { page: g, pages: v, setPage: T }),
-                          S.map((e, t) => (0, n.jsx)(L, { ...a, skuId: e, productId: e }, `${e}-${t}`)),
-                          C && (0, n.jsx)(c.hi, { page: g, pages: v, setPage: T }),
+                          S && (0, n.jsx)(c.hi, { page: v, pages: g, setPage: T }),
+                          C.map((e, t) => (0, n.jsx)(L, { ...a, skuId: e, productId: e }, `${e}-${t}`)),
+                          j && (0, n.jsx)(c.hi, { page: v, pages: g, setPage: T }),
                       ],
                   });
         },

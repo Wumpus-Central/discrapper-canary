@@ -15,12 +15,12 @@ var i,
         (a[(a.COMMAND = 1)] = "COMMAND"),
         (a[(a.ACTIVITY = 2)] = "ACTIVITY"),
         a),
-    c = (((s = {}).OPEN_APP_DM = "open_app_dm"), (s.USE_APP_COMMAND = "use_app_command"), s);
+    u = (((s = {}).OPEN_APP_DM = "open_app_dm"), (s.USE_APP_COMMAND = "use_app_command"), s);
 n.d(
     t,
     {},
     {
-        F5: c,
+        F5: u,
         Se: d,
         W8: { HOME: "home", APP_DETAIL: "app_detail" },
         s4: l,

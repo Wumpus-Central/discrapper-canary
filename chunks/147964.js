@@ -4,8 +4,8 @@ var s = n(855986),
     l = n(73153),
     o = n(284016),
     d = n(253932),
-    c = n(617617),
-    u = n(189081);
+    u = n(617617),
+    c = n(189081);
 let _ = { applicationId: null, originURL: null },
     E = _,
     f = new Set(),
@@ -22,9 +22,9 @@ class p extends s.Ay.PersistedStore {
     initialize(e) {
         ((i = (E = { ...(e ?? _) }).applicationId),
             (r = E.originURL),
-            this.waitFor(u.A, o.A, c.A),
-            this.syncWith([c.A, o.A], () => !0),
-            u.A.whenInitialized(() => {
+            this.waitFor(c.A, o.A, u.A),
+            this.syncWith([u.A, o.A], () => !0),
+            c.A.whenInitialized(() => {
                 A = !0;
             }));
     }

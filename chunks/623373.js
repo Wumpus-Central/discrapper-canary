@@ -23,10 +23,10 @@ function o(e) {
 function d(e) {
     return null != l({ product: e, hasShopDiscount: !1 });
 }
-function c(e) {
+function u(e) {
     return e.type === i.R.VARIANTS_GROUP && null != e.variants && 0 !== e.variants.length;
 }
-function u(e) {
+function c(e) {
     if (null == e) return null;
     if (e.type === i.R.VARIANTS_GROUP) {
         if (null == e.variants || 0 === e.variants.length) return null;
@@ -48,12 +48,12 @@ n.d(
                 n = d(e);
             return t && !n;
         },
-        B1: c,
+        B1: u,
         CW: s,
         JQ: function (e) {
             return (
                 null != e &&
-                u(e) === i.R.PROFILE_EFFECT &&
+                c(e) === i.R.PROFILE_EFFECT &&
                 e.items.some(
                     (e) =>
                         (0, r.C3)(e) &&
@@ -62,13 +62,13 @@ n.d(
             );
         },
         Vx: o,
-        YW: u,
+        YW: c,
         go: d,
         rb: function (e, t) {
-            return c(e) && null != t ? (e.variants[t] ?? e) : e;
+            return u(e) && null != t ? (e.variants[t] ?? e) : e;
         },
         v8: function (e) {
-            return c(e) ? e.variants.map((e) => e.skuId) : [e.skuId];
+            return u(e) ? e.variants.map((e) => e.skuId) : [e.skuId];
         },
     },
 );

@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(323073),
     o = n(598476),
     d = n(849171),
-    c = n(432005),
-    u = n(863005),
+    u = n(432005),
+    c = n(863005),
     _ = n(152007),
     E = n(607508),
     f = n(95701),
@@ -145,7 +145,7 @@ function X() {
 function q() {
     let { notifyingChannelIds: e, staleChannelIds: t } = (function () {
         let e = T.Ay.getFlattenedGuildIds().flatMap((e) => I.A.getSelectableChannelIds(e)),
-            t = u.A.getAllActiveJoinedThreads();
+            t = c.A.getAllActiveJoinedThreads();
         function n(e) {
             if (P.kvI.ALL_DMS.has(e.type)) {
                 if (S.Ay.isGuildOrCategoryOrChannelMuted(null, e.id)) return !1;
@@ -296,7 +296,7 @@ function et(e) {
 class en extends a.Ay.Store {
     static displayName = "NotificationsInboxStore";
     initialize() {
-        this.waitFor(o.A, u.A, h.A, I.A, _.A, p.A, C.A, m.Ay, d.Ay, g.A, T.Ay, S.Ay, N.default);
+        this.waitFor(o.A, c.A, h.A, I.A, _.A, p.A, C.A, m.Ay, d.Ay, g.A, T.Ay, S.Ay, N.default);
     }
     canLoadMore(e) {
         let { preload: t } = e;
@@ -381,7 +381,7 @@ let ei = new en(s.h, {
         let r = (function (e) {
                 if (e instanceof A.Ay) return e;
                 let t = p.A.getMessage(e.channel_id, e.id);
-                return null != t ? t : (0, c.rh)(e);
+                return null != t ? t : (0, u.rh)(e);
             })(n),
             a = r.mentioned;
         if (!i) {

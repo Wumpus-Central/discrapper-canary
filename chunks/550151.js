@@ -5,8 +5,8 @@ var i,
     l = n(71393),
     o = n(576705),
     d = n(287809),
-    c = n(977997),
-    u = n(147036),
+    u = n(977997),
+    c = n(147036),
     _ = n(170148),
     E = n(166352),
     f = n(652215),
@@ -35,7 +35,7 @@ function h(e) {
         isActivitiesEnabledForCurrentPlatform: l,
         ChannelStore: o,
         VoiceStateStore: d,
-        PermissionStore: c,
+        PermissionStore: u,
         GuildStore: _,
     } = e;
     if (null == t) return 8;
@@ -52,9 +52,9 @@ function h(e) {
         let t = _.getGuild(e);
         if (t?.afkChannelId === h.id) return 9;
         let n = d.getCurrentClientVoiceChannelId(h.getGuildId()) === A,
-            i = (0, u.Pd)(h, d, _),
-            r = c.can(f.xBc.CONNECT, h);
-        if (!c.can(f.xBc.USE_EMBEDDED_ACTIVITIES, h)) return 1;
+            i = (0, c.Pd)(h, d, _),
+            r = u.can(f.xBc.CONNECT, h);
+        if (!u.can(f.xBc.USE_EMBEDDED_ACTIVITIES, h)) return 1;
         if (s) return 11;
         if (h.isVocal() && !n) {
             if (i) return 3;
@@ -70,28 +70,28 @@ n.d(
         Ay: h,
         Gy: A,
         vG: function (e) {
-            let { userId: t, activity: n, channelId: i, application: u } = e,
+            let { userId: t, activity: n, channelId: i, application: c } = e,
                 E = (0, _.z)(),
                 f = (0, r.bG)([d.default], () => d.default.getCurrentUser()),
                 A = (0, r.bG)([s.A], () => s.A.getChannel(i), [i]),
                 I = (0, a.vL)(A);
             return (0, r.bG)(
-                [s.A, c.A, o.A, l.A],
+                [s.A, u.A, o.A, l.A],
                 () =>
                     h({
                         userId: t,
                         activity: n,
-                        application: u,
+                        application: c,
                         channelId: i,
                         currentUser: f,
                         isContentGated: I,
                         isActivitiesEnabledForCurrentPlatform: E,
                         ChannelStore: s.A,
-                        VoiceStateStore: c.A,
+                        VoiceStateStore: u.A,
                         PermissionStore: o.A,
                         GuildStore: l.A,
                     }),
-                [n, u, i, f, I, E, t],
+                [n, c, i, f, I, E, t],
             );
         },
     },

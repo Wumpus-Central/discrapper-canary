@@ -6,8 +6,8 @@ var r = n(403581),
     l = n(423814),
     o = n(77528),
     d = n(363075),
-    c = n(783420),
-    u = n(511484),
+    u = n(783420),
+    c = n(511484),
     _ = n(832608),
     E = n(682901),
     f = n(146587),
@@ -40,7 +40,7 @@ n.d(
                 P = (0, o.V)(),
                 M = (0, l.O)(),
                 U = (0, d.r6)(),
-                w = !L && (P?.subscriptionTrial?.skuId === y || (0, u.U9)(M, y)) && !v,
+                w = !L && (P?.subscriptionTrial?.skuId === y || (0, c.U9)(M, y)) && !v,
                 G = b
                     ? (0, _.A)({ trialOffer: P, discountOffer: M, subscriptionTier: y, hidePremiumOfferUpsell: L || v })
                     : f.intl.string(f.t.pj0XBN);
@@ -53,7 +53,7 @@ n.d(
                       }))
                     : null != M && (G = f.intl.formatToPlainString(f.t.bkQ4bH, { percent: M.discount.amount })));
             let x = "beta" === C ? "beta" : null != P ? "free_trial" : C;
-            return (0, i.jsx)(c.A, {
+            return (0, i.jsx)(u.A, {
                 subscriptionTier: y,
                 onSubscribeModalClose: T,
                 premiumModalAnalyticsLocation: R,

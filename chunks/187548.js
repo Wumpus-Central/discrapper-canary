@@ -5,8 +5,8 @@ var i = n(367513),
     l = n(652896),
     o = n(616356),
     d = n(309010),
-    c = n(945041),
-    u = n(806931);
+    u = n(945041),
+    c = n(806931);
 class _ extends a.A {
     actions = {
         VOICE_CHANNEL_SELECT: (e) => this.handleVoiceChannelSelect(e),
@@ -14,11 +14,11 @@ class _ extends a.A {
     };
     handleVoiceChannelSelect(e) {
         let { channelId: t } = e;
-        c.Uq.getState().isEnabled && null != t && this.findAndWatchStream();
+        u.Uq.getState().isEnabled && null != t && this.findAndWatchStream();
     }
     handleVoiceStateUpdates(e) {
         let { voiceStates: t } = e;
-        if (!c.Uq.getState().isEnabled) return;
+        if (!u.Uq.getState().isEnabled) return;
         let n = d.Ay.getVoiceChannelId();
         null != n &&
             t.forEach((e) => {
@@ -32,7 +32,7 @@ class _ extends a.A {
                 }
                 if (null == t && null != a) {
                     let e = s.A.getSelectedParticipant(n),
-                        t = e?.type === u.lp.STREAM && e?.id === (0, l._z)(a);
+                        t = e?.type === c.lp.STREAM && e?.id === (0, l._z)(a);
                     if (((0, r.vN)((0, l._z)(a), !1, !0), !t)) return;
                     let d = o.A.getAllActiveStreamsForChannel(n).find((e) => e.ownerId !== a.ownerId);
                     if (null == d) return;

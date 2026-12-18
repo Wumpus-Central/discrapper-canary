@@ -6,27 +6,27 @@ var i = n(582128),
     l = n(253932),
     o = n(974873),
     d = n(538544),
-    c = n(230771),
-    u = n(646514);
+    u = n(230771),
+    c = n(646514);
 function _(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.A.colors.TEXT_OVERLAY_LIGHT.css;
+    let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.A.colors.TEXT_OVERLAY_LIGHT.css;
     return { background: e, text: t, style: { backgroundColor: e }, textStyle: { color: t } };
 }
-let E = _(u.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css),
+let E = _(c.A.colors.BACKGROUND_FEEDBACK_NOTIFICATION.css),
     f = {
-        light: _(u.A.colors.BORDER_STRONG.css, u.A.colors.TEXT_OVERLAY_DARK.css),
-        dark: _(u.A.colors.BORDER_STRONG.css),
+        light: _(c.A.colors.BORDER_STRONG.css, c.A.colors.TEXT_OVERLAY_DARK.css),
+        dark: _(c.A.colors.BORDER_STRONG.css),
     },
     A = {
-        [c.eN.DIRECT]: E,
-        [c.eN.ROLE]: _(u.A.unsafe_rawColors.TEAL_NEW_60.css),
-        [c.eN.UNKNOWN]: E,
-        [c.eN.EVERYONE]: _(u.A.colors.BACKGROUND_BRAND.css),
-        [c.eN.LOW_IMPORTANCE]: f.dark,
+        [u.eN.DIRECT]: E,
+        [u.eN.ROLE]: _(c.A.unsafe_rawColors.TEAL_NEW_60.css),
+        [u.eN.UNKNOWN]: E,
+        [u.eN.EVERYONE]: _(c.A.colors.BACKGROUND_BRAND.css),
+        [u.eN.LOW_IMPORTANCE]: f.dark,
     };
 var h = n(652215);
 function I(e, t) {
-    var n, u;
+    var n, c;
     let _ = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         E = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
         I = (0, a.Ay)(),
@@ -41,14 +41,14 @@ function I(e, t) {
             [o.A],
             () => {
                 if (!S) return null;
-                let e = null != O ? o.A.getGuildsKind(O) : null != N ? o.A.getChannelKind(N) : c.eN.UNKNOWN;
-                return _ ? (0, c.U0)([e, c.eN.LOW_IMPORTANCE]) : e;
+                let e = null != O ? o.A.getGuildsKind(O) : null != N ? o.A.getChannelKind(N) : u.eN.UNKNOWN;
+                return _ ? (0, u.U0)([e, u.eN.LOW_IMPORTANCE]) : e;
             },
             [S, _, N, O],
         );
     return null == R
         ? void 0
-        : ((n = g ? c.eN.DIRECT : R),
-          (u = { lightTheme: I === h.NJ8.LIGHT }),
-          n === c.eN.LOW_IMPORTANCE ? (u?.lightTheme ? f.light : f.dark) : A[n]);
+        : ((n = g ? u.eN.DIRECT : R),
+          (c = { lightTheme: I === h.NJ8.LIGHT }),
+          n === u.eN.LOW_IMPORTANCE ? (c?.lightTheme ? f.light : f.dark) : A[n]);
 }

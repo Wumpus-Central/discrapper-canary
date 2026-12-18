@@ -319,8 +319,8 @@ var C = (function (e) {
     z = /^(5[0-3]|[0-4]?\d)/,
     N = /^(2[0-3]|[0-1]?\d)/,
     L = /^(2[0-4]|[0-1]?\d)/,
-    U = /^(1[0-1]|0?\d)/,
-    I = /^(1[0-2]|0?\d)/,
+    I = /^(1[0-1]|0?\d)/,
+    U = /^(1[0-2]|0?\d)/,
     F = /^[0-5]?\d/,
     Y = /^[0-5]?\d/,
     $ = /^\d/,
@@ -892,14 +892,14 @@ function eL(e) {
                       : typeof e;
               })(e);
 }
-function eU(e, t) {
-    return (eU =
+function eI(e, t) {
+    return (eI =
         Object.setPrototypeOf ||
         function (e, t) {
             return ((e.__proto__ = t), e);
         })(e, t);
 }
-function eI(e) {
+function eU(e) {
     if (void 0 === e) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
     return e;
 }
@@ -919,7 +919,7 @@ function eY(e, t, n) {
 var e$ = (function (e) {
     if ("function" != typeof e && null !== e) throw TypeError("Super expression must either be null or a function");
     ((i.prototype = Object.create(e && e.prototype, { constructor: { value: i, writable: !0, configurable: !0 } })),
-        e && eU(i, e));
+        e && eI(i, e));
     var t,
         n,
         r =
@@ -940,7 +940,7 @@ var e$ = (function (e) {
                 return (
                     (r = t ? Reflect.construct(a, arguments, eF(this).constructor) : a.apply(this, arguments)),
                     (e = this),
-                    (n = r) && ("object" === eL(n) || "function" == typeof n) ? n : eI(e)
+                    (n = r) && ("object" === eL(n) || "function" == typeof n) ? n : eU(e)
                 );
             });
     function i() {
@@ -948,8 +948,8 @@ var e$ = (function (e) {
         if (!(this instanceof i)) throw TypeError("Cannot call a class as a function");
         for (var t = arguments.length, n = Array(t), a = 0; a < t; a++) n[a] = arguments[a];
         return (
-            eY(eI((e = r.call.apply(r, [this].concat(n)))), "priority", 120),
-            eY(eI(e), "incompatibleTokens", ["Y", "R", "q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]),
+            eY(eU((e = r.call.apply(r, [this].concat(n)))), "priority", 120),
+            eY(eU(e), "incompatibleTokens", ["Y", "R", "q", "M", "L", "w", "I", "d", "D", "i", "e", "c", "t", "T"]),
             e
         );
     }
@@ -2100,7 +2100,7 @@ function tL(e, t, n) {
         e
     );
 }
-var tU = (function (e) {
+var tI = (function (e) {
     if ("function" != typeof e && null !== e) throw TypeError("Super expression must either be null or a function");
     ((i.prototype = Object.create(e && e.prototype, { constructor: { value: i, writable: !0, configurable: !0 } })),
         e && tD(i, e));
@@ -2216,8 +2216,8 @@ var tU = (function (e) {
         i
     );
 })(S);
-function tI(e) {
-    return (tI =
+function tU(e) {
+    return (tU =
         "function" == typeof Symbol && "symbol" == typeof Symbol.iterator
             ? function (e) {
                   return typeof e;
@@ -2276,7 +2276,7 @@ var tW = (function (e) {
                 return (
                     (r = t ? Reflect.construct(a, arguments, t$(this).constructor) : a.apply(this, arguments)),
                     (e = this),
-                    (n = r) && ("object" === tI(n) || "function" == typeof n) ? n : tY(e)
+                    (n = r) && ("object" === tU(n) || "function" == typeof n) ? n : tY(e)
                 );
             });
     function i() {
@@ -2960,7 +2960,7 @@ var nc = (function (e) {
                 value: function (e, t, n) {
                     switch (t) {
                         case "h":
-                            return er(I, e);
+                            return er(U, e);
                         case "ho":
                             return n.ordinalNumber(e, { unit: "hour" });
                         default:
@@ -3194,7 +3194,7 @@ var nk = (function (e) {
                 value: function (e, t, n) {
                     switch (t) {
                         case "K":
-                            return er(U, e);
+                            return er(I, e);
                         case "Ko":
                             return n.ordinalNumber(e, { unit: "hour" });
                         default:
@@ -3478,14 +3478,14 @@ function nL(e) {
     if (void 0 === e) throw ReferenceError("this hasn't been initialised - super() hasn't been called");
     return e;
 }
-function nU(e) {
-    return (nU = Object.setPrototypeOf
+function nI(e) {
+    return (nI = Object.setPrototypeOf
         ? Object.getPrototypeOf
         : function (e) {
               return e.__proto__ || Object.getPrototypeOf(e);
           })(e);
 }
-function nI(e, t, n) {
+function nU(e, t, n) {
     return (
         t in e ? Object.defineProperty(e, t, { value: n, enumerable: !0, configurable: !0, writable: !0 }) : (e[t] = n),
         e
@@ -3511,9 +3511,9 @@ var nF = (function (e) {
                 var e,
                     n,
                     r,
-                    a = nU(i);
+                    a = nI(i);
                 return (
-                    (r = t ? Reflect.construct(a, arguments, nU(this).constructor) : a.apply(this, arguments)),
+                    (r = t ? Reflect.construct(a, arguments, nI(this).constructor) : a.apply(this, arguments)),
                     (e = this),
                     (n = r) && ("object" === nz(n) || "function" == typeof n) ? n : nL(e)
                 );
@@ -3523,8 +3523,8 @@ var nF = (function (e) {
         if (!(this instanceof i)) throw TypeError("Cannot call a class as a function");
         for (var t = arguments.length, n = Array(t), a = 0; a < t; a++) n[a] = arguments[a];
         return (
-            nI(nL((e = r.call.apply(r, [this].concat(n)))), "priority", 50),
-            nI(nL(e), "incompatibleTokens", ["t", "T"]),
+            nU(nL((e = r.call.apply(r, [this].concat(n)))), "priority", 50),
+            nU(nL(e), "incompatibleTokens", ["t", "T"]),
             e
         );
     }
@@ -4103,7 +4103,7 @@ var ro = (function (e) {
         d: new tg(),
         D: new tS(),
         E: new tj(),
-        e: new tU(),
+        e: new tI(),
         c: new tW(),
         i: new tX(),
         a: new t2(),
@@ -4274,8 +4274,8 @@ function rv(e, t, n, f) {
         z,
         N,
         L,
-        U = { firstWeekContainsDate: y, weekStartsOn: v, locale: m },
-        I = [new x()],
+        I = { firstWeekContainsDate: y, weekStartsOn: v, locale: m },
+        U = [new x()],
         F = h
             .match(rd)
             .map(function (e) {
@@ -4311,9 +4311,9 @@ function rv(e, t, n, f) {
                             "The format string mustn't contain `".concat(t, "` and any other token at the same time"),
                         );
                     Y.push({ token: n, fullToken: t });
-                    var o = r.run(d, t, m.match, U);
+                    var o = r.run(d, t, m.match, I);
                     if (!o) return { v: new Date(0 / 0) };
-                    (I.push(o.setter), (d = o.rest));
+                    (U.push(o.setter), (d = o.rest));
                 } else {
                     if (n.match(ry))
                         throw RangeError("Format string contains an unescaped latin alphabet character `" + n + "`");
@@ -4333,7 +4333,7 @@ function rv(e, t, n, f) {
         $.f();
     }
     if (d.length > 0 && rm.test(d)) return new Date(0 / 0);
-    var W = I.map(function (e) {
+    var W = U.map(function (e) {
             return e.priority;
         })
             .sort(function (e, t) {
@@ -4343,7 +4343,7 @@ function rv(e, t, n, f) {
                 return n.indexOf(e) === t;
             })
             .map(function (e) {
-                return I.filter(function (t) {
+                return U.filter(function (t) {
                     return t.priority === e;
                 }).sort(function (e, t) {
                     return t.subPriority - e.subPriority;
@@ -4361,8 +4361,8 @@ function rv(e, t, n, f) {
     try {
         for (G.s(); !(H = G.n()).done;) {
             var X = H.value;
-            if (!X.validate(q, U)) return new Date(0 / 0);
-            var K = X.set(q, V, U);
+            if (!X.validate(q, I)) return new Date(0 / 0);
+            var K = X.set(q, V, I);
             Array.isArray(K)
                 ? ((q = K[0]),
                   (function (e, t) {

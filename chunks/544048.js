@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(941861),
     o = n(844222),
     d = n(116711),
-    c = n(471544);
-class u extends r.PureComponent {
+    u = n(471544);
+class c extends r.PureComponent {
     static defaultProps = { pauseWhileUnfocused: !0, pause: !1 };
     animationRef = null;
     animation;
@@ -85,7 +85,7 @@ class u extends r.PureComponent {
         null != t && t(e);
     };
     render() {
-        return (0, i.jsx)("div", { ref: this.handleSetRef, className: s()(this.props.className, c.i) });
+        return (0, i.jsx)("div", { ref: this.handleSetRef, className: s()(this.props.className, u.i) });
     }
 }
 n.d(
@@ -95,11 +95,11 @@ n.d(
         t: function (e) {
             let { componentRef: t, ignoreReducedMotion: n = !1, ...a } = e,
                 { isWindowFocused: s } = (0, d.G9)(),
-                c = (0, l.Rs)(),
+                u = (0, l.Rs)(),
                 { reducedMotion: _ } = r.useContext(o.C),
                 E = _.enabled && !n,
-                f = { ...a, isWindowFocused: s?.() ?? c, useReducedMotion: E };
-            return (0, i.jsx)(u, { ...f, ref: t });
+                f = { ...a, isWindowFocused: s?.() ?? u, useReducedMotion: E };
+            return (0, i.jsx)(c, { ...f, ref: t });
         },
     },
 );

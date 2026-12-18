@@ -5,8 +5,8 @@ var i = n(412703),
     l = n(91242),
     o = n(973522),
     d = n(787763),
-    c = n(652896),
-    u = n(227309),
+    u = n(652896),
+    c = n(227309),
     _ = n(977556),
     E = n(616356),
     f = n(760751),
@@ -67,7 +67,7 @@ class G extends a.A {
                 let l = s.get(e),
                     o = l?.applicationId ?? n?.applicationId,
                     d = l?.executableFingerprint,
-                    u = l?.executablePath ?? n?.executablePath;
+                    c = l?.executablePath ?? n?.executablePath;
                 if (t === i.n.STREAM_ON_DESKTOP) {
                     let n = E.A.getCurrentUserActiveStream();
                     if (null == n) {
@@ -77,18 +77,18 @@ class G extends a.A {
                             this.terminateHeartbeat(e, t));
                         return;
                     }
-                    let i = (0, c._z)(n);
+                    let i = (0, u._z)(n);
                     (P.log(`~ initiateHeartbeat -> Sending heartbeat for questId: ${e}`),
                         (0, p.R2)({
                             questId: e,
                             streamKey: i,
                             applicationId: o,
-                            executablePath: u,
+                            executablePath: c,
                             executableFingerprint: d,
                         }));
                 } else
                     (P.log(`~ initiateHeartbeat -> Sending heartbeat for questId: ${e}`),
-                        (0, p.R2)({ questId: e, applicationId: o, executablePath: u, executableFingerprint: d }));
+                        (0, p.R2)({ questId: e, applicationId: o, executablePath: c, executableFingerprint: d }));
                 let _ = this.calculateHeartbeatDurationMs(e),
                     f = window.setTimeout(a, _);
                 r.set(e, f);
@@ -183,10 +183,10 @@ class G extends a.A {
                     });
                 else
                     null != n &&
-                        i.some((e) => e === u.a7) &&
+                        i.some((e) => e === c.a7) &&
                         (0, _.n1)(n) &&
                         e.set(r.id, {
-                            applicationId: u.a7,
+                            applicationId: c.a7,
                             executablePath: a,
                             executableFingerprint: n.executableFingerprint,
                         });

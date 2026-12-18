@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(343446),
     o = n(598476),
     d = n(812020),
-    c = n(253932),
-    u = n(617617),
+    u = n(253932),
+    c = n(617617),
     _ = n(153488),
     E = n(994500);
 function f(e) {
@@ -68,7 +68,7 @@ function D() {
 }
 function v() {
     if (null != R) return void U(R);
-    if ((P(), !_.A.hasConsented(p.YAq.PERSONALIZATION) || !c.oz.getSetting())) return;
+    if ((P(), !_.A.hasConsented(p.YAq.PERSONALIZATION) || !u.oz.getSetting())) return;
     for (let e of E.A.getFriendIDs()) {
         let t = E.A.getSince(e),
             n = d.A.getUserAffinity(e);
@@ -99,7 +99,7 @@ function M(e) {
 function U(e) {
     P();
     let { enabled: t } = f({ location: "PremiumGiftingIntentStore generateFriendAnniversaries" });
-    if (!t || !c.oz.getSetting()) return;
+    if (!t || !u.oz.getSetting()) return;
     R = e;
     let n = E.A.getFriendIDs().filter((e) => !E.A.isIgnored(e)),
         i = new Set(n),
@@ -161,7 +161,7 @@ class w extends a.Ay.PersistedStore {
                 (T.lastShownFriendsListGiftIntents = Array.from(e.lastShownFriendsListGiftIntents)),
                 (T.messageGiftIntentLastShownMap = { ...e.messageGiftIntentLastShownMap }),
                 (T.lastKnownGiftIntentDismissedAtMs = e.lastKnownGiftIntentDismissedAtMs ?? 0)),
-            this.syncWith([E.A, d.A, _.A, l.A, o.A, u.A], v),
+            this.syncWith([E.A, d.A, _.A, l.A, o.A, c.A], v),
             (T.messageGiftIntentLastShownMap = I(T.messageGiftIntentLastShownMap, b(), 12096e5)));
     }
     getState() {

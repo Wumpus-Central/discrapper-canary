@@ -5,7 +5,7 @@ var i = n(387755),
     l = n(439372),
     o = n(228342),
     d = n(456797);
-class c extends l.A {
+class u extends l.A {
     actions = __OVERLAY__
         ? { OVERLAY_RELAY_CLICK_ZONE_CLICKED: this.handleRelayClickZoneClicked }
         : { OVERLAY_CALL_PRIVATE_CHANNEL: this.handleCallPrivateChannel, OVERLAY_JOIN_GAME: this.handleJoinGame };
@@ -29,5 +29,5 @@ class c extends l.A {
         null != d && a.A.setInputLocked(!0, d);
     }
 }
-let u = new c();
-n.d(t, {}, { A: u });
+let c = new u();
+n.d(t, {}, { A: c });

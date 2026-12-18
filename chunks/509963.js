@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(615300),
     o = n(855986),
     d = n(646514),
-    c = n(628274),
-    u = n(590251),
+    u = n(628274),
+    c = n(590251),
     _ = n(866665),
     E = n(32880),
     f = n(587895),
@@ -47,11 +47,11 @@ class O extends r.PureComponent {
         if (null == a || null == s || null == r) return null;
         let o = (e[e.length - 1] / t) * 1e3,
             d = 0 !== o ? Math.max(1, (s - a) / o) : null,
-            c = C[l],
-            u = null != c ? Object.keys(c) : [],
-            { unit: _, time: E } = (0, A.$l)(null != d ? d / 60 : null, u);
-        if (null != c && null != _) {
-            let e = c[_];
+            u = C[l],
+            c = null != u ? Object.keys(u) : [],
+            { unit: _, time: E } = (0, A.$l)(null != d ? d / 60 : null, c);
+        if (null != u && null != _) {
+            let e = u[_];
             return null != e ? e(i.name, E) : null;
         }
         return null;
@@ -75,7 +75,7 @@ class O extends r.PureComponent {
     }
 }
 class R extends r.PureComponent {
-    static defaultProps = { strokeSize: u.a.StrokeSizes.MEDIUM };
+    static defaultProps = { strokeSize: c.a.StrokeSizes.MEDIUM };
     state = { animationScale: new l.A.Value(0) };
     componentWillAppear(e) {
         (this.state.animationScale.setValue(1), e());
@@ -107,7 +107,7 @@ class R extends r.PureComponent {
                 position: "right",
                 "aria-label": !1,
                 children: (0, i.jsx)("div", {
-                    children: (0, i.jsx)(u.a, {
+                    children: (0, i.jsx)(c.a, {
                         percent: e,
                         colorOverride: t ? d.A.unsafe_rawColors.PRIMARY_500.css : null,
                         children: (0, i.jsx)(E.DownloadIcon, { size: "md", color: "currentColor", className: N.k }),
@@ -137,7 +137,7 @@ let L = o.Ay.connectStores([p.A, I.A, f.A], () => {
 })(function (e) {
     let { determineOwnVisibility: t = !0, ...n } = e;
     return t
-        ? (0, i.jsx)(c.F, {
+        ? (0, i.jsx)(u.F, {
               component: r.Fragment,
               children: n.percent > 0 && n.percent < 100 ? (0, i.jsx)(R, { ...n }) : null,
           })

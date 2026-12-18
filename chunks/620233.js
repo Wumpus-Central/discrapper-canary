@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(46653),
     o = n(598476),
     d = n(375441),
-    c = n(652215);
+    u = n(652215);
 n.d(
     t,
     {},
@@ -20,7 +20,7 @@ n.d(
                     try {
                         let n = l.default.getInstallationForTracking(),
                             d = await r.Bo.get({
-                                url: c.Rsh.APEX_EXPERIMENTS,
+                                url: u.Rsh.APEX_EXPERIMENTS,
                                 query: { surface: a.Um.APP },
                                 ...(null != n ? { headers: { "X-Installation-ID": n } } : {}),
                                 rejectWithError: !1,
@@ -52,7 +52,7 @@ n.d(
         s: async function (e) {
             try {
                 let t = (
-                    await r.Bo.get({ url: c.Rsh.APEX_EXPERIMENTS_METADATA, query: { surface: e }, rejectWithError: !0 })
+                    await r.Bo.get({ url: u.Rsh.APEX_EXPERIMENTS_METADATA, query: { surface: e }, rejectWithError: !0 })
                 ).body.experiments.map((e) => ({
                     id: e.id,
                     name: e.name,

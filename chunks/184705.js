@@ -402,8 +402,8 @@ function C(e, t, n) {
         z,
         N,
         L = String(t),
-        U = (0, x.q)(),
-        I = null != (u = null != (s = null == n ? void 0 : n.locale) ? s : U.locale) ? u : S.A,
+        I = (0, x.q)(),
+        U = null != (u = null != (s = null == n ? void 0 : n.locale) ? s : I.locale) ? u : S.A,
         F = (0, k.A)(
             null !=
                 (l =
@@ -417,9 +417,9 @@ function C(e, t, n) {
                                   ? void 0
                                   : p.firstWeekContainsDate)
                             ? f
-                            : U.firstWeekContainsDate)
+                            : I.firstWeekContainsDate)
                         ? c
-                        : null == (m = U.locale) || null == (y = m.options)
+                        : null == (m = I.locale) || null == (y = m.options)
                           ? void 0
                           : y.firstWeekContainsDate)
                 ? l
@@ -439,26 +439,26 @@ function C(e, t, n) {
                               ? void 0
                               : D.weekStartsOn)
                         ? R
-                        : U.weekStartsOn)
+                        : I.weekStartsOn)
                     ? C
-                    : null == (z = U.locale) || null == (N = z.options)
+                    : null == (z = I.locale) || null == (N = z.options)
                       ? void 0
                       : N.weekStartsOn)
             ? v
             : 0,
     );
     if (!(Y >= 0 && Y <= 6)) throw RangeError("weekStartsOn must be between 0 and 6 inclusively");
-    if (!I.localize) throw RangeError("locale must contain localize property");
-    if (!I.formatLong) throw RangeError("locale must contain formatLong property");
+    if (!U.localize) throw RangeError("locale must contain localize property");
+    if (!U.formatLong) throw RangeError("locale must contain formatLong property");
     var $ = (0, a.default)(e);
     if (!(0, r.default)($)) throw RangeError("Invalid time value");
     var Z = (0, _.A)($),
         W = (0, i.A)($, Z),
-        B = { firstWeekContainsDate: F, weekStartsOn: Y, locale: I, _originalDate: $ };
+        B = { firstWeekContainsDate: F, weekStartsOn: Y, locale: U, _originalDate: $ };
     return L.match(E)
         .map(function (e) {
             var t = e[0];
-            return "p" === t || "P" === t ? (0, b.A[t])(e, I.formatLong) : e;
+            return "p" === t || "P" === t ? (0, b.A[t])(e, U.formatLong) : e;
         })
         .join("")
         .match(O)
@@ -475,7 +475,7 @@ function C(e, t, n) {
                 return (
                     !(null != n && n.useAdditionalWeekYearTokens) && (0, w.xM)(r) && (0, w.lJ)(r, t, String(e)),
                     !(null != n && n.useAdditionalDayOfYearTokens) && (0, w.ef)(r) && (0, w.lJ)(r, t, String(e)),
-                    u(W, r, I.localize, B)
+                    u(W, r, U.localize, B)
                 );
             if (o.match(P))
                 throw RangeError("Format string contains an unescaped latin alphabet character `" + o + "`");

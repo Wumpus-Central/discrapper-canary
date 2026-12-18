@@ -5,8 +5,8 @@ var i = n(284009),
     l = n(855986),
     o = n(803805),
     d = n(873298),
-    c = n(335871),
-    u = n(73153),
+    u = n(335871),
+    c = n(73153),
     _ = n(350503),
     E = n(405892),
     f = n(761821),
@@ -118,7 +118,7 @@ class O extends l.Ay.PersistedStore {
     getGuildRecentsDismissedAt(e) {
         if (null == e) return 0;
         let t = this.settings.guilds?.guilds[e]?.guildRecentsDismissedAt;
-        return null == t ? 0 : c.D.toDate(t).getTime();
+        return null == t ? 0 : u.D.toDate(t).getTime();
     }
     getDismissedGuildContent(e) {
         return null == e ? null : this.settings.guilds?.guilds?.[e]?.dismissedGuildContent;
@@ -141,7 +141,7 @@ class O extends l.Ay.PersistedStore {
         return (0, _.p)(this.getGuildThemeSourcePreferenceOverride(e), this.getDefaultGuildThemePreference());
     }
 }
-let R = new O(u.h, {
+let R = new O(c.h, {
     CACHE_LOADED: function (e) {
         let { userSettings: t } = e;
         C(t);

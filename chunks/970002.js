@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(611361),
     o = n(799226),
     d = n(752540);
-let c = {
+let u = {
         Base: { EntryTrigger: "trigger", ExitTrigger: "trigger", PosX: "number", PosY: "number" },
         "Nitro Illustration \u2014 Star": {},
         "Nitro Illustration \u2014 Key": {},
@@ -16,7 +16,7 @@ let c = {
         "Nitro Illustration \u2014 Lightning": {},
         "Nitro Illustration \u2014 Spaceship": {},
     },
-    u = {
+    c = {
         Base: ["Instance"],
         "Nitro Illustration \u2014 Star": [],
         "Nitro Illustration \u2014 Key": [],
@@ -66,8 +66,8 @@ function f(e) {
               buffer: h,
               artboard: t,
               stateMachine: n,
-              artboardProperties: c,
-              artboardViewModelInstances: u,
+              artboardProperties: u,
+              artboardViewModelInstances: c,
               artboardStateMachines: _,
               renderDataBinding: p,
               ...f,

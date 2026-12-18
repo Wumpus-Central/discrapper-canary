@@ -6,13 +6,13 @@ var i = n(477900),
     l = n(908804),
     o = n(108089);
 let d = r.createContext(null);
-function c() {
+function u() {
     let e = r.useContext(d);
     if (null == e) throw Error("useLayoutRendererContext must be used within a LayoutRenderer");
     return e;
 }
-var u = n(503698),
-    _ = n.n(u),
+var c = n(503698),
+    _ = n.n(c),
     E = n(834730),
     f = n(779300),
     A = n(835792);
@@ -55,8 +55,8 @@ function g(e) {
             imagePosition: o = "right",
             hideLabel: d = !1,
         } = e,
-        { resolveFieldValue: u, numberFormat: A, renderText: I } = c(),
-        g = (0, f.Hx)(t, u, A, a, d);
+        { resolveFieldValue: c, numberFormat: A, renderText: I } = u(),
+        g = (0, f.Hx)(t, c, A, a, d);
     if ("hidden" === g.status) return null;
     if ("skeleton" === g.status) return (0, i.jsx)(p, { variant: n, className: s });
     let T = null != g.icon ? (0, i.jsx)(h, { media: g.icon, variant: n }) : null;
@@ -72,7 +72,7 @@ function g(e) {
 var T = n(640056);
 function S(e) {
     let { variant: t = "default", textColor: n } = e,
-        { surfaceConfig: r } = c(),
+        { surfaceConfig: r } = u(),
         a = "badge" === t;
     return (0, i.jsx)("div", {
         className: T.z,
@@ -125,7 +125,7 @@ function y(e) {
 var L = n(170118);
 function b(e) {
     let { small: t = !1 } = e,
-        { surfaceConfig: n, resolveFieldValue: r } = c(),
+        { surfaceConfig: n, resolveFieldValue: r } = u(),
         a = r(n.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(y, {
         small: t,
@@ -150,7 +150,7 @@ function D(e) {
 var v = n(506619),
     P = n(15555);
 function M(e) {
-    let { surfaceConfig: t, resolveFieldValue: n } = c(),
+    let { surfaceConfig: t, resolveFieldValue: n } = u(),
         r = n(t.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(y, {
         ...e,
@@ -167,7 +167,7 @@ var U = n(123292),
     w = n(402233);
 function G(e) {
     let { image: t } = e,
-        { header: n, surfaceConfig: r, onClick: a } = c();
+        { header: n, surfaceConfig: r, onClick: a } = u();
     return (0, i.jsxs)("div", {
         className: w.zr,
         children: [
@@ -200,7 +200,7 @@ function G(e) {
 }
 var x = n(425367);
 function k() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = t(e.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(G, {
         image: (0, i.jsx)("div", {
@@ -214,7 +214,7 @@ function k() {
 }
 var F = n(853512);
 function B() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = t(e.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsx)(G, {
         image:
@@ -228,7 +228,7 @@ function B() {
 }
 var V = n(193396);
 function H(e) {
-    let { resolveFieldValue: t } = c(),
+    let { resolveFieldValue: t } = u(),
         n = t(e.componentConfig?.fields.image, [O.o.MEDIA]),
         r = t(e.componentConfig?.fields.name, [O.o.STRING]),
         a = (0, f.Mn)(e.componentConfig, "description", t, !1);
@@ -260,7 +260,7 @@ function H(e) {
     });
 }
 function j() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: V.zr,
         children: [
@@ -273,14 +273,14 @@ function j() {
 }
 var W = n(141255);
 function Y() {
-    let { surfaceConfig: e, resolveFieldValue: t } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t } = u(),
         n = r.useId(),
         a = t(e.components.objective?.fields.image, [O.o.MEDIA]),
         s = t(e.components.objective?.fields.name, [O.o.STRING]),
         l = (0, f.Mn)(e.components.objective, "description", t, !1),
         o = t(e.components.progress?.fields.current, [O.o.NUMBER]),
         d = t(e.components.progress?.fields.max, [O.o.NUMBER]),
-        u = (0, f.eq)(o, d);
+        c = (0, f.eq)(o, d);
     return (0, i.jsxs)("div", {
         className: W.zr,
         children: [
@@ -297,7 +297,7 @@ function Y() {
                         "aria-valuenow": o?.value ?? 0,
                         "aria-valuemax": d?.value ?? 1,
                         "aria-valuetext": null != d && null != o ? `${o.value} of ${d.value}` : void 0,
-                        children: (0, i.jsx)("div", { className: W.qB, style: { "--custom-progress": `${u}%` } }),
+                        children: (0, i.jsx)("div", { className: W.qB, style: { "--custom-progress": `${c}%` } }),
                     }),
                     (0, i.jsxs)("div", {
                         className: W.P_,
@@ -344,7 +344,7 @@ function Y() {
 var K = n(620376);
 function $(e) {
     let { component: t, required: n = !1 } = e,
-        { resolveFieldValue: r, numberFormat: a, durationFormat: s, renderText: l } = c(),
+        { resolveFieldValue: r, numberFormat: a, durationFormat: s, renderText: l } = u(),
         o = (0, f.CZ)(
             t,
             r,
@@ -397,7 +397,7 @@ function $(e) {
 }
 var z = n(374205);
 function X() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: z.w,
         children: [
@@ -412,7 +412,7 @@ function X() {
 }
 var q = n(892203);
 function Q() {
-    let { surfaceConfig: e } = c();
+    let { surfaceConfig: e } = u();
     return (0, i.jsxs)("div", {
         className: q.Q,
         children: [
@@ -446,7 +446,7 @@ function Q() {
 }
 var J = n(828575);
 function Z() {
-    let { surfaceConfig: e, resolveFieldValue: t, header: n } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t, header: n } = u(),
         r = t(e.components.contained_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsxs)("div", {
         className: J.zr,
@@ -461,7 +461,7 @@ function Z() {
 }
 var ee = n(775176);
 function et() {
-    let { surfaceConfig: e, resolveFieldValue: t, header: n } = c(),
+    let { surfaceConfig: e, resolveFieldValue: t, header: n } = u(),
         r = t(e.components.hero_image?.fields.image, [O.o.MEDIA]);
     return (0, i.jsxs)("div", {
         className: ee.zr,
@@ -506,8 +506,8 @@ function ei(e) {
             surfaceConfig: n,
             resolutionContext: s,
             locale: l,
-            header: c,
-            onClick: u,
+            header: u,
+            onClick: c,
             renderText: _,
             layoutProps: E,
         } = e,
@@ -523,8 +523,8 @@ function ei(e) {
                   locale: l,
                   numberFormat: f,
                   durationFormat: A,
-                  header: c,
-                  onClick: u,
+                  header: u,
+                  onClick: c,
                   renderText: _,
                   resolutionContext: s,
                   resolveFieldValue: (0, O.J)(s),

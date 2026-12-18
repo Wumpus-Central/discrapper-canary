@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(787763),
     o = n(46653),
     d = n(83880),
-    c = n(9302),
-    u = n(206885),
+    u = n(9302),
+    c = n(206885),
     _ = n(41984);
 let E = new Set(["SplashScreenClass"]);
 var f = n(661886),
@@ -49,7 +49,7 @@ class y extends i.Ay.Store {
 }
 let L = new y(
     r.h,
-    __OVERLAY__ || !u.O
+    __OVERLAY__ || !c.O
         ? {}
         : {
               OVERLAY_V3_PRE_CREATE_POPOUT: function (e) {
@@ -202,7 +202,7 @@ class X extends i.Ay.Store {
 }
 let q = new X(
     r.h,
-    __OVERLAY__ || !u.O
+    __OVERLAY__ || !c.O
         ? {}
         : {
               OVERLAY_V3_LOAD_NATIVE_MODULE_SUCCESS: function () {
@@ -294,8 +294,8 @@ let en = new s.A("OverlayV3Store"),
     el = null,
     eo = null,
     ed = null,
-    ec = null,
     eu = null,
+    ec = null,
     e_ = null,
     eE = {},
     ef = {},
@@ -329,20 +329,20 @@ function ep(e) {
         if (null == ea) return;
         (ea.untrackGame(e), en.verbose(`Removing tracked game ${e}`));
         let t = ei.values().next().value;
-        eu === e && (eu = t ?? null);
+        ec === e && (ec = t ?? null);
     } catch (t) {
         (en.error("Error removing tracked game:", t), (0, A.mD)(e, t, { crashType: "native" }));
     }
 }
 function em(e) {
     let t = l.Ay.getGameOrTransformedSubgameForPID(e);
-    a.A.setAssociatedGame(eu ?? -1, e, t);
+    a.A.setAssociatedGame(ec ?? -1, e, t);
 }
 function eg() {
-    null == ec ||
-        ed !== ec ||
+    null == eu ||
+        ed !== eu ||
         (null != ea &&
-            ((ec = null),
+            ((eu = null),
             (0, A.dK)(ed, "renderer_window_refreshing_finished"),
             ea.readyToShow?.(ed),
             a.A.updateOverlayState(ed, _.AR.OVERLAY_RENDERING, "checkPopoutRefresh"),
@@ -442,7 +442,7 @@ class eR extends i.Ay.Store {
         return null != t && t.pinned;
     }
     getTargetPID() {
-        return (0, ee.LK)() && (-1 === eo || null == eo) ? c.DEV_PID : (eo ?? -1);
+        return (0, ee.LK)() && (-1 === eo || null == eo) ? u.DEV_PID : (eo ?? -1);
     }
     getFocusedPID() {
         return es;
@@ -457,7 +457,7 @@ class eR extends i.Ay.Store {
         return null == eA[e] ? null : eA[e];
     }
     isFocused(e) {
-        return null != es && -1 !== e && (!!ei.has(e) || e === c.DEV_PID) && es === e;
+        return null != es && -1 !== e && (!!ei.has(e) || e === u.DEV_PID) && es === e;
     }
     getFocusedRunningGame() {
         return null == es ? null : (l.Ay.getGameOrTransformedSubgameForPID(es) ?? null);
@@ -478,7 +478,7 @@ class eR extends i.Ay.Store {
 }
 let ey = new eR(
         r.h,
-        __OVERLAY__ || !u.O
+        __OVERLAY__ || !c.O
             ? { OVERLAY_FOCUSED: eO }
             : {
                   OVERLAY_UPDATE_OVERLAY_METHOD: function (e) {
@@ -517,7 +517,7 @@ let ey = new eR(
                   },
                   OVERLAY_V3_POST_CREATE_POPOUT: function (e) {
                       let { createWindowTriggeringPID: t } = e;
-                      (em(t), (eu = t), (eo = t), (0, c.is)(t));
+                      (em(t), (ec = t), (eo = t), (0, u.is)(t));
                   },
                   OVERLAY_V3_CREATE_WINDOW_HANDLE_SUCCESS: function (e) {
                       let { createWindowTriggeringPID: t, nativeWindowHandle: n } = e;
@@ -570,10 +570,10 @@ let ey = new eR(
                       let { refreshingPID: t } = e;
                       return (
                           en.verbose(`Refreshing OOP host window for pid ${t}`),
-                          (ec = t),
                           (eu = t),
+                          (ec = t),
                           (eo = t),
-                          (0, c.is)(t),
+                          (0, u.is)(t),
                           em(t),
                           eg(),
                           !0
@@ -582,10 +582,10 @@ let ey = new eR(
                   OVERLAY_V3_NATIVE_DESTROY_HOST_WINDOW: function () {
                       var e;
                       (eS(),
-                          null != eu && null != eA[(e = eu)] && (eA[e] = new Set()),
-                          (eu = null),
+                          null != ec && null != eA[(e = ec)] && (eA[e] = new Set()),
+                          (ec = null),
                           (eo = null),
-                          (0, c.is)(-1),
+                          (0, u.is)(-1),
                           (e_ = null));
                   },
                   OVERLAY_V3_NATIVE_FOCUS_GAINED: function (e) {

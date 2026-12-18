@@ -13,7 +13,7 @@ n.d(
             if (null == e) return l ? { value: { status: "skeleton" }, label: { status: "skeleton" } } : null;
             let o = t(e.fields.value, [r.o.STRING, r.o.NUMBER]),
                 d = t(e.fields.label, [r.o.STRING]),
-                c = t(e.fields.icon, [r.o.MEDIA]);
+                u = t(e.fields.icon, [r.o.MEDIA]);
             if (null == o) s = { status: "skeleton" };
             else
                 s = {
@@ -24,7 +24,7 @@ n.d(
                             : o.presentationType === i.P.DURATION
                               ? a(o.value)
                               : n.format(o.value),
-                    icon: c?.media ?? null,
+                    icon: u?.media ?? null,
                 };
             return {
                 value: s,
@@ -45,8 +45,8 @@ n.d(
             if (null == s && null == l) return { status: "skeleton" };
             let o = t(e.fields.icon, [r.o.MEDIA]),
                 d = null == l || "" === l.value ? "" : `${"number" == typeof l.value ? n.format(l.value) : l.value}: `,
-                c = null == s || "" === s.value ? "\u2013" : "number" == typeof s.value ? n.format(s.value) : s.value;
-            return { status: "value", text: `${d}${c}`, icon: o?.media ?? null };
+                u = null == s || "" === s.value ? "\u2013" : "number" == typeof s.value ? n.format(s.value) : s.value;
+            return { status: "value", text: `${d}${u}`, icon: o?.media ?? null };
         },
         Mn: function (e, t, n) {
             let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3],

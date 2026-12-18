@@ -41,7 +41,7 @@ e.exports = function (e, t, n, s, l, c, f, d) {
         z = new r.Buf16(16),
         N = new r.Buf16(16),
         L = null,
-        U = 0;
+        I = 0;
     for (x = 0; x <= 15; x++) z[x] = 0;
     for (S = 0; S < s; S++) z[t[n + S]]++;
     for (T = k, E = 15; E >= 1 && 0 === z[E]; E--);
@@ -55,7 +55,7 @@ e.exports = function (e, t, n, s, l, c, f, d) {
         (0 === e
             ? ((M = L = f), (g = 19))
             : 1 === e
-              ? ((M = i), (D -= 257), (L = a), (U -= 257), (g = 256))
+              ? ((M = i), (D -= 257), (L = a), (I -= 257), (g = 256))
               : ((M = o), (L = u), (g = -1)),
         (j = 0),
         (S = 0),
@@ -70,7 +70,7 @@ e.exports = function (e, t, n, s, l, c, f, d) {
         return 1;
     for (;;) {
         ((b = x - P),
-            f[S] < g ? ((_ = 0), (w = f[S])) : f[S] > g ? ((_ = L[U + f[S]]), (w = M[D + f[S]])) : ((_ = 96), (w = 0)),
+            f[S] < g ? ((_ = 0), (w = f[S])) : f[S] > g ? ((_ = L[I + f[S]]), (w = M[D + f[S]])) : ((_ = 96), (w = 0)),
             (h = 1 << (x - P)),
             (O = p = 1 << A));
         do l[v + (j >> P) + (p -= h)] = (b << 24) | (_ << 16) | w;

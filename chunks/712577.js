@@ -23,7 +23,7 @@ class o extends r.PureComponent {
         return null;
     }
     renderVideo(e, t) {
-        let { children: n, mirror: a, paused: s, component: o, onResize: d, onVideoElement: c } = this.props;
+        let { children: n, mirror: a, paused: s, component: o, onResize: d, onVideoElement: u } = this.props;
         if (null == e) {
             if (null == n) return null;
             let e = r.Children.only(n);
@@ -32,7 +32,7 @@ class o extends r.PureComponent {
         return (0, i.jsx)(o, {
             paused: s,
             onResize: d,
-            onVideoElement: c,
+            onVideoElement: u,
             className: l.$_,
             streamId: e,
             onReady: t ? null : this.handleReady,

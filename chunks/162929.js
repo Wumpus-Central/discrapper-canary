@@ -562,7 +562,7 @@ function T(e, t, n) {
         }),
     (x.naturalExponential = x.exp =
         function () {
-            return I(this);
+            return U(this);
         }),
     (x.naturalLogarithm = x.ln =
         function () {
@@ -879,10 +879,10 @@ function T(e, t, n) {
                 : ((l = !1),
                   (s.rounding = u.s = 1),
                   (n = Math.min(12, (t + "").length)),
-                  (i = I(e.times(F(u, r + n)), r)).d &&
+                  (i = U(e.times(F(u, r + n)), r)).d &&
                       E((i = P(i, r + 5, 1)).d, r, a) &&
                       ((t = r + 10),
-                      +S((i = P(I(e.times(F(u, t + n)), t), t + 5, 1)).d).slice(r + 1, r + 15) + 1 == 1e14 &&
+                      +S((i = P(U(e.times(F(u, t + n)), t), t + 5, 1)).d).slice(r + 1, r + 15) + 1 == 1e14 &&
                           (i = P(i, r + 1, 0))),
                   (i.s = o),
                   (l = !0),
@@ -1165,7 +1165,7 @@ function N(e, t, n, r) {
 function L(e) {
     return 1 & e.d[e.d.length - 1];
 }
-function U(e, t, n) {
+function I(e, t, n) {
     for (var r, i, a = new e(t[0]), o = 0; ++o < t.length;) {
         if (!(i = new e(t[o])).s) {
             a = i;
@@ -1175,7 +1175,7 @@ function U(e, t, n) {
     }
     return a;
 }
-function I(e, t) {
+function U(e, t) {
     var n,
         r,
         i,
@@ -1544,10 +1544,10 @@ function ev(e) {
     return new this(e).log(10);
 }
 function eg() {
-    return U(this, arguments, -1);
+    return I(this, arguments, -1);
 }
 function eb() {
-    return U(this, arguments, 1);
+    return I(this, arguments, 1);
 }
 function e_(e, t) {
     return new this(e).mod(t);

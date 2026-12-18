@@ -119,8 +119,8 @@ var L = n(744615),
     Z = n(223311),
     q = n(65238),
     z = n(436912),
-    Q = n(306396),
-    $ = n(664749),
+    $ = n(306396),
+    Q = n(664749),
     J = n(518865),
     X = n(536572),
     ee = n(652215),
@@ -151,14 +151,14 @@ function ep(e) {
                 c = (0, q.d3)(u)?.collectionId,
                 d = (0, s.bG)([z.A], () => (null != c ? z.A.getSequencedOffersForCollection(c) : null));
             (0, i.useEffect)(() => {
-                let e = (0, $.AD)(u, t);
+                let e = (0, Q.AD)(u, t);
                 switch (e?.type) {
                     case K.hE.COLLECT_AND_CLAIM: {
                         if (null == n) break;
-                        let t = (0, $.L0)(n, u),
+                        let t = (0, Q.L0)(n, u),
                             i = t?.progress;
                         if (null == i) break;
-                        let s = Math.min(i.current + (0, Q.oO)(n, e.collectionId), i.target);
+                        let s = Math.min(i.current + (0, $.oO)(n, e.collectionId), i.target);
                         t?.rewardStatus === Y.GM.IN_PROGRESS
                             ? l(v.intl.formatToPlainString(v.t.Jkxtln, { current: s, target: i.target }))
                             : l(void 0);
@@ -482,7 +482,7 @@ function eM(e) {
                         })(r, n?.orbsReward ?? null, eu.default.locale);
                         if (null != e) return (0, l.jsx)(eo.Q, { ...e });
                         let t = (function (e, t, n) {
-                            let l = (0, $.AD)(e, n);
+                            let l = (0, Q.AD)(e, n);
                             switch (l?.type) {
                                 case K.hE.TARGETED_OFFER:
                                     var i;

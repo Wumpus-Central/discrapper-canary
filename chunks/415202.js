@@ -5,8 +5,8 @@ var i = n(439372),
     l = n(921894),
     o = n(26508),
     d = n(216238);
-let c = 5 * r.A.Millis.MINUTE,
-    u = 30 * r.A.Millis.SECOND;
+let u = 5 * r.A.Millis.MINUTE,
+    c = 30 * r.A.Millis.SECOND;
 class _ extends i.A {
     intervalId;
     newSubscriptionTimeoutId;
@@ -30,14 +30,14 @@ class _ extends i.A {
         (null != this.virtualCurrencyUpdateTimeoutId && clearTimeout(this.virtualCurrencyUpdateTimeoutId),
             (this.virtualCurrencyUpdateTimeoutId = setTimeout(() => {
                 ((0, a.uM)(), (this.virtualCurrencyUpdateTimeoutId = void 0));
-            }, u)));
+            }, c)));
     }
     _handleNewSubscription() {
         ((0, a.uM)(),
             null != this.newSubscriptionTimeoutId && clearTimeout(this.newSubscriptionTimeoutId),
             (this.newSubscriptionTimeoutId = setTimeout(() => {
                 ((0, a.uM)(), (this.newSubscriptionTimeoutId = void 0));
-            }, c)));
+            }, u)));
     }
     _initializeProgramRewards() {
         if (!(0, o.CC)()) return;

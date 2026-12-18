@@ -5,15 +5,15 @@ var i = n(855986),
     l = n(598476),
     o = n(929921),
     d = n(753070);
-let c = { allowAutoQuality: !1, defaultAutoQuality: !1, migrateAutoQuality: !1 },
-    u = "GoLiveAutoQualityMigrationVersion",
+let u = { allowAutoQuality: !1, defaultAutoQuality: !1, migrateAutoQuality: !1 },
+    c = "GoLiveAutoQualityMigrationVersion",
     _ = (0, s.Ay)({
         name: "2025-10-go-live-auto-quality",
         kind: "user",
-        defaultConfig: c,
+        defaultConfig: u,
         variations: {
-            1: { ...c, allowAutoQuality: !0, migrateAutoQuality: !0 },
-            2: { ...c, allowAutoQuality: !0, defaultAutoQuality: !0 },
+            1: { ...u, allowAutoQuality: !0, migrateAutoQuality: !0 },
+            2: { ...u, allowAutoQuality: !0, defaultAutoQuality: !0 },
         },
     });
 function E(e) {
@@ -31,7 +31,7 @@ n.d(
         eO: E,
         pn: function () {
             let e = _.getConfig({ location: "maybeMigrateToAutoQuality" }).migrateAutoQuality,
-                t = Number(r.w.get(u) ?? 0);
+                t = Number(r.w.get(c) ?? 0);
             if (!e || t >= 1) return;
             let n = o.A.getState();
             if (n.preset !== d.jQ.PRESET_CUSTOM) {
@@ -42,7 +42,7 @@ n.d(
                     soundshareEnabled: n.soundshareEnabled,
                     noTrack: !0,
                 }),
-                    r.w.set(u, 1));
+                    r.w.set(c, 1));
                 return;
             }
         },

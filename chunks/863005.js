@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(323073),
     o = n(95701),
     d = n(734057),
-    c = n(71393),
-    u = n(217366),
+    u = n(71393),
+    c = n(217366),
     _ = n(309010),
     E = n(661191),
     f = n(970278),
@@ -47,7 +47,7 @@ function L(e) {
                 (V(p, e, n, !1), V(S, e, r ? n : null, !1), V(m, e, i ? n : null, !1), a && F(e, !0));
             } else {
                 V(g, e, e, !1);
-                let t = u.Ay.isForumPostUnread(e.id);
+                let t = c.Ay.isForumPostUnread(e.id);
                 V(T, e, t ? e : null, !1);
             }
         }
@@ -67,9 +67,9 @@ function v(e, t) {
         (null == N[e] && (N[e] = {}), (N[e][t] = 0), null == g[e] || null == g[e][t])
     )
         return;
-    let i = c.A.getGuild(e);
+    let i = u.A.getGuild(e);
     if (null == i) return;
-    let r = u.Ay.getTrackedAckMessageId(t);
+    let r = c.Ay.getTrackedAckMessageId(t);
     if (null == r) {
         let e = Date.now();
         (null != i.joinedAt &&
@@ -80,8 +80,8 @@ function v(e, t) {
     }
     for (let n in g[e][t])
         t === C
-            ? u.Ay.isNewForumThread(n, t, i) && N[e][t]++
-            : E.default.compare(n, r) > 0 && !u.Ay.hasOpenedThread(n) && N[e][t]++;
+            ? c.Ay.isNewForumThread(n, t, i) && N[e][t]++
+            : E.default.compare(n, r) > 0 && !c.Ay.hasOpenedThread(n) && N[e][t]++;
 }
 function P(e, t, n) {
     if (null == t) return !1;
@@ -98,7 +98,7 @@ function P(e, t, n) {
                 V(T, i, null, !0),
                 F(i, a));
         } else {
-            let e = u.Ay.isForumPostUnread(i.id);
+            let e = c.Ay.isForumPostUnread(i.id);
             (V(p, i, null, !0),
                 V(m, i, null, !0),
                 V(S, i, null, !0),
@@ -133,11 +133,11 @@ function w(e) {
             if (i === s && r === l) return !1;
             let o = p[e][n][t.id],
                 d = i ? o : null,
-                c = r ? o : null;
-            (V(m, t, d, !0), V(S, t, c, !0), v(e, n));
+                u = r ? o : null;
+            (V(m, t, d, !0), V(S, t, u, !0), v(e, n));
         } else {
             let e = j(T, t),
-                n = u.Ay.isForumPostUnread(t.id);
+                n = c.Ay.isForumPostUnread(t.id);
             if (n === e) return !1;
             V(T, t, n ? t : null, !0);
         }
@@ -155,7 +155,7 @@ function G() {
         for (let t in g[e])
             for (let n in g[e][t]) {
                 let i = g[e][t][n];
-                u.Ay.isForumPostUnread(n) && V(T, i, i, !1);
+                c.Ay.isForumPostUnread(n) && V(T, i, i, !1);
             }
     b();
 }
@@ -165,8 +165,8 @@ function x() {
     (D(e), D(C));
 }
 function k(e) {
-    let t = u.Ay.getMentionCount(e.id) > 0,
-        n = u.Ay.hasUnread(e.id) && !A.A.isMuted(e.id),
+    let t = c.Ay.getMentionCount(e.id) > 0,
+        n = c.Ay.hasUnread(e.id) && !A.A.isMuted(e.id),
         i = e.hasFlag(I.lx.PINNED),
         r = e.isActiveThread(),
         a = r && (0, h.A)(e) > Date.now(),
@@ -219,7 +219,7 @@ let Y = {},
 class q extends a.Ay.Store {
     static displayName = "ActiveJoinedThreadsStore";
     initialize() {
-        (this.waitFor(f.A, d.A, c.A, A.A, u.Ay, _.Ay), this.syncWith([_.Ay], x));
+        (this.waitFor(f.A, d.A, u.A, A.A, c.Ay, _.Ay), this.syncWith([_.Ay], x));
     }
     hasActiveJoinedUnreadThreads(e, t) {
         return e in m && t in m[e];

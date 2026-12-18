@@ -10,8 +10,8 @@ n.d(
     {},
     {
         A: async function (e, t, d) {
-            let { hasSpotifyAccount: c, activity: u, user: _ } = e;
-            if ((0, o.A)(c) && null != u && null != u.sync_id) {
+            let { hasSpotifyAccount: u, activity: c, user: _ } = e;
+            if ((0, o.A)(u) && null != c && null != c.sync_id) {
                 await (0, s.dM)();
                 try {
                     await (0, s.G8)();
@@ -24,7 +24,7 @@ n.d(
                         e
                     );
                 }
-                (a.OH(u, _.id), (0, l.A)(t, _, u, d));
+                (a.OH(c, _.id), (0, l.A)(t, _, c, d));
             }
         },
     },

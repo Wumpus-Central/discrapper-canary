@@ -12,12 +12,12 @@ n.d(
             let t = (0, r.bG)([l.A], () => l.A.getGuild(e)?.premiumSubscriberCount) ?? 0,
                 n = (0, a.C$)(e, "GuildPowerupsBoostCount"),
                 d = (0, r.bG)([o.A], () => o.A.getStateForGuild(e)?.appliedBoosts),
-                c = (0, r.bG)([s.A], () => s.A.getStateForGuild(e)?.appliedBoosts);
+                u = (0, r.bG)([s.A], () => s.A.getStateForGuild(e)?.appliedBoosts);
             return i.useMemo(() => {
-                if (null == d || (n && null == c)) return { available: 0, spent: 0, total: t, isLoading: !0 };
-                let e = d + (c ?? 0);
+                if (null == d || (n && null == u)) return { available: 0, spent: 0, total: t, isLoading: !0 };
+                let e = d + (u ?? 0);
                 return { available: Math.max(0, t - e), spent: e, total: t, isLoading: !1 };
-            }, [t, d, c, n]);
+            }, [t, d, u, n]);
         },
         Z: function (e) {
             let t = l.A.getGuild(e)?.premiumSubscriberCount ?? 0,

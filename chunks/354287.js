@@ -40,7 +40,7 @@ n.d(
                                 guildId: a,
                                 channelId: l,
                                 messageId: d,
-                                appEmbedState: c,
+                                appEmbedState: u,
                             } = e;
                             s.default.track(o.HAw.APP_EMBED_VIEWED, {
                                 application_id: t,
@@ -50,7 +50,7 @@ n.d(
                                 guild_id: a,
                                 channel_id: l,
                                 message_id: d,
-                                app_embed_state: c,
+                                app_embed_state: u,
                             });
                         })({
                             appId: t.id,
@@ -83,7 +83,7 @@ n.d(
                 customId: a,
                 isDeadEnd: l,
                 messageId: d,
-                analyticsLocations: c,
+                analyticsLocations: u,
             } = e;
             s.default.track(o.HAw.APP_EMBED_CLICKED, {
                 application_id: t,
@@ -93,7 +93,7 @@ n.d(
                 custom_id: a,
                 is_dead_end: l,
                 message_id: d,
-                location_stack: c,
+                location_stack: u,
             });
         },
         kY: d,

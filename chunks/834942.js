@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(661191),
     o = n(696451),
     d = n(317525),
-    c = n(71393),
-    u = n(287809),
+    u = n(71393),
+    c = n(287809),
     _ = n(652215),
     E = n(340837);
 let f = {
@@ -24,8 +24,8 @@ let f = {
 function I(e) {
     let t, n;
     (p(e), A.add(e));
-    let r = c.A.getGuild(e),
-        l = u.default.getCurrentUser(),
+    let r = u.A.getGuild(e),
+        l = c.default.getCurrentUser(),
         f = null != r && r.verificationLevel !== _.PvD.NONE,
         I = null != r && null != r.verificationRoleId;
     if (null == r || null == l || (!f && !I) || (0, s.bM)(r, l)) return;
@@ -92,7 +92,7 @@ function m(e) {
 class g extends r.Ay.Store {
     static displayName = "GuildVerificationStore";
     initialize() {
-        this.waitFor(o.Ay, d.A, c.A, u.default);
+        this.waitFor(o.Ay, d.A, u.A, c.default);
     }
     getCheck(e) {
         return null == e ? f : (A.has(e) || I(e), h[e] ?? f);
@@ -119,7 +119,7 @@ let T = new g(a.h, {
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { guildId: t, user: n } = e;
-        if (n.id !== u.default.getCurrentUser()?.id) return !1;
+        if (n.id !== c.default.getCurrentUser()?.id) return !1;
         (A.delete(t), I(t));
     },
     GUILD_VERIFICATION_CHECK: function (e) {

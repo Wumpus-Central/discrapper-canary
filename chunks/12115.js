@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(478437),
     o = n(715943),
     d = n(308528),
-    c = n(778858),
-    u = n(966608),
+    u = n(778858),
+    c = n(966608),
     _ = n(155718),
     E = n(121197);
 let f = (0, n(945810).mj)({
@@ -341,7 +341,7 @@ let G = {
                     i = w(e, "name") ?? "",
                     r = w(e, "message") ?? "",
                     a = await (0, m.Nw)(n, i, l.r.PUBLIC_THREAD, (0, p.Gl)(n, null), "Slash Command");
-                u.A.sendMessage(a.id, h.Ay.parse(a, r), !0, { location: P.Hx.THREAD_CREATION });
+                c.A.sendMessage(a.id, h.Ay.parse(a, r), !0, { location: P.Hx.THREAD_CREATION });
             },
         },
         {
@@ -396,15 +396,15 @@ let G = {
                           if (null == n || null == i) return;
                           let t = C.default.getUser(r);
                           if (null == t) throw Error();
-                          (await c.A.kickUser(n.id, r, w(e, "reason") ?? ""),
-                              u.A.sendBotMessage(
+                          (await u.A.kickUser(n.id, r, w(e, "reason") ?? ""),
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t["9wzHDV"], { user: R.Ay.getUserTag(t) }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t.l0gNlp));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t.l0gNlp));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t["6RIwPI"]));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t["6RIwPI"]));
             },
         },
         {
@@ -508,15 +508,15 @@ let G = {
                           let t = w(e, "delete_messages") ?? 0,
                               a = w(e, "reason") ?? "",
                               s = C.default.getUser(r);
-                          (await c.A.banUser(n.id, r, t, a),
-                              u.A.sendBotMessage(
+                          (await u.A.banUser(n.id, r, t, a),
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t.YflWdM, { user: null != s ? R.Ay.getUserTag(s) : r }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t.w2J6Qs));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t.w2J6Qs));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t.R27LJl));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t.R27LJl));
             },
         },
         {
@@ -588,21 +588,21 @@ let G = {
                               a = w(e, "reason") ?? "",
                               l = C.default.getUser(r);
                           if (null == l) throw Error();
-                          (await c.A.setCommunicationDisabledUntil({
+                          (await u.A.setCommunicationDisabledUntil({
                               guildId: n.id,
                               userId: r,
                               communicationDisabledUntilTimestamp: s()().add(t, "s").toISOString(),
                               duration: t,
                               reason: a,
                           }),
-                              u.A.sendBotMessage(
+                              c.A.sendBotMessage(
                                   i.id,
                                   M.intl.formatToPlainString(M.t.BbRV6o, { user: R.Ay.getUserTag(l), duration: t }),
                               ));
                       })().catch(() => {
-                          u.A.sendBotMessage(i.id, M.intl.string(M.t["+mWyVq"]));
+                          c.A.sendBotMessage(i.id, M.intl.string(M.t["+mWyVq"]));
                       })
-                    : u.A.sendBotMessage(i.id, M.intl.string(M.t.F5pqSf));
+                    : c.A.sendBotMessage(i.id, M.intl.string(M.t.F5pqSf));
             },
         },
         {
@@ -656,9 +656,9 @@ let G = {
                     let e = await d.A.openPrivateChannel({ recipientIds: i }),
                         t = S.A.getChannel(e);
                     (r()(null != t, "Newly created PrivateChannel is null"),
-                        u.A.sendMessage(t.id, h.Ay.parse(t, a), !0, { location: P.Hx.PRIVATE_MESSAGE_COMMAND }));
+                        c.A.sendMessage(t.id, h.Ay.parse(t, a), !0, { location: P.Hx.PRIVATE_MESSAGE_COMMAND }));
                 })().catch(() => {
-                    u.A.sendBotMessage(n.id, M.intl.string(M.t["3XaE95"]));
+                    c.A.sendBotMessage(n.id, M.intl.string(M.t["3XaE95"]));
                 });
             },
         },

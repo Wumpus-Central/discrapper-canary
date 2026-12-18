@@ -6,7 +6,7 @@ var i = n(855986),
 n(682901);
 let o = "OverridePremiumTypeStore",
     d = { premiumTypeOverride: void 0, premiumTypeActual: void 0, createdAtOverride: void 0, perksActual: null };
-function c(e) {
+function u(e) {
     let t = (function (e) {
             let { user: t, type: n } = e;
             if ("CURRENT_USER_UPDATE" === n && void 0 === t.premium_type) return !1;
@@ -20,7 +20,7 @@ function c(e) {
         })(e);
     if (!1 === t && !1 === n) return !1;
 }
-class u extends i.Ay.PersistedStore {
+class c extends i.Ay.PersistedStore {
     static displayName = o;
     static persistKey = o;
     static migrations = [
@@ -62,7 +62,7 @@ class u extends i.Ay.PersistedStore {
         return d.premiumTypeOverride;
     }
 }
-let _ = new u(r.h, {
+let _ = new c(r.h, {
     SET_PREMIUM_TYPE_OVERRIDE: function (e) {
         let { premiumType: t } = e;
         d.premiumTypeOverride = t;
@@ -71,7 +71,7 @@ let _ = new u(r.h, {
         let { createdAt: t } = e;
         d.createdAtOverride = t;
     },
-    CURRENT_USER_UPDATE: c,
-    CONNECTION_OPEN: c,
+    CURRENT_USER_UPDATE: u,
+    CONNECTION_OPEN: u,
 });
 n.d(t, {}, { A: _ });

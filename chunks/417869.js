@@ -39,8 +39,8 @@ class d extends o.A {
         return this.name;
     }
 }
-var c = n(537975);
-let u = new Set([n(652215).fg2.CONTACTS]),
+var u = n(537975);
+let c = new Set([n(652215).fg2.CONTACTS]),
     _ = !0,
     E = [],
     f = [],
@@ -49,7 +49,7 @@ let u = new Set([n(652215).fg2.CONTACTS]),
     I = {},
     p = {};
 function m(e) {
-    ((E = e.filter((e) => !u.has(e.type) && a.A.isSupported(e.type))), (f = e.filter((e) => u.has(e.type))), (_ = !1));
+    ((E = e.filter((e) => !c.has(e.type) && a.A.isSupported(e.type))), (f = e.filter((e) => c.has(e.type))), (_ = !1));
 }
 class g extends i.Ay.Store {
     static displayName = "ConnectedAccountsStore";
@@ -100,7 +100,7 @@ let T = new g(r.h, {
                               ...e,
                               integrations: e.integrations.map((e) => ({
                                   ...e,
-                                  guild: (0, c.yF)({ ...e.guild, features: [] }),
+                                  guild: (0, u.yF)({ ...e.guild, features: [] }),
                               })),
                           }),
                   ),

@@ -1,4 +1,4 @@
-n.d(t, { EG: () => c, HB: () => d, BC: () => u });
+n.d(t, { EG: () => u, HB: () => d, BC: () => c });
 var i = n(855986),
     r = n(652896),
     a = n(734057),
@@ -20,12 +20,12 @@ function d(e, t) {
         return !1;
     }
 }
-function c(e) {
+function u(e) {
     let { guildId: t, channelId: n } = (0, r.Iy)(e),
         i = null == t ? void 0 : s.A.getGuild(t);
     return d(a.A.getChannel(n), i);
 }
-function u(e) {
+function c(e) {
     let { guildId: t, channelId: n } = (0, r.Iy)(e);
     return (0, i.bG)(
         [a.A, s.A, l.A],

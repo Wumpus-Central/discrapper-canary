@@ -5,8 +5,8 @@ var i = n(284009),
     l = n(73153),
     o = n(643501),
     d = n(652896),
-    c = n(346846),
-    u = n(303227),
+    u = n(346846),
+    c = n(303227),
     _ = n(293432),
     E = n(384200),
     f = n(929921),
@@ -41,7 +41,7 @@ function b(e, t) {
                 return t !== h.default.getId();
             }).length >= 2;
     (l.h.dispatch({ type: "STREAM_WATCH", streamKey: r, allowMultiple: a, analyticsLocations: t?.analyticsLocations }),
-        null != n && (0, u.c6)(!0, n, i),
+        null != n && (0, c.c6)(!0, n, i),
         (t?.forceFocus !== !0 && (a || t?.noFocus)) || O.A.selectParticipant(e.channelId, r));
 }
 function D(e) {
@@ -68,7 +68,7 @@ n.d(
             b(e, t);
             let r = _.A.getWindowOpen(R.MLl.CHANNEL_CALL_POPOUT),
                 a = m.Ay.getVoiceChannelId();
-            (r && a === i) || (0, c.A)(e);
+            (r && a === i) || (0, u.A)(e);
         },
         TZ: function (e, t) {
             let n = (0, d._z)(e);

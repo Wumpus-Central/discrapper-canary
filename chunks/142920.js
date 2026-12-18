@@ -1,4 +1,4 @@
-(n.d(t, { YW: () => e4, NE: () => tf, Ay: () => th, Jz: () => tc }), n(321073));
+(n.d(t, { YW: () => e6, NE: () => tf, Ay: () => th, Jz: () => tc }), n(321073));
 var i = n(477900),
     r = n(582128),
     l = n(435558),
@@ -524,8 +524,8 @@ function e9(e) {
 var e7 = n(650583),
     e8 = n(872330);
 let e3 = (0, z.Ld)(),
-    e6 = "PrivateChannelRecipientsInvite",
-    e4 = { ADD_FRIENDS_TO_DM: "Add Friends to DM", NEW_GROUP_DM: "New Group DM", MEMBER_LIST: "Member List" };
+    e4 = "PrivateChannelRecipientsInvite",
+    e6 = { ADD_FRIENDS_TO_DM: "Add Friends to DM", NEW_GROUP_DM: "New Group DM", MEMBER_LIST: "Member List" };
 function te(e) {
     if (ej.A.isFriend(e)) return !0;
     let t = eT.default.getCurrentUser(),
@@ -622,8 +622,8 @@ class ta extends r.PureComponent {
             i = "";
         return (
             null != e
-                ? ((n = t ?? e4.ADD_FRIENDS_TO_DM), (i = e.isDM() ? "DM" : "Group DM"))
-                : ((n = e4.NEW_GROUP_DM), (i = "Friends List")),
+                ? ((n = t ?? e6.ADD_FRIENDS_TO_DM), (i = e.isDM() ? "DM" : "Group DM"))
+                : ((n = e6.NEW_GROUP_DM), (i = "Friends List")),
             { entryPointType: n, entryPointSource: i }
         );
     }
@@ -872,7 +872,7 @@ class ta extends r.PureComponent {
                   className: e8.qu,
                   children: (0, i.jsx)(em, {
                       ref: this.nitroUpsellBannerRef,
-                      location: e6,
+                      location: e4,
                       memberCount: this.getTotalSelectedMemberCount(),
                       recipientLimit: (0, J.A)(),
                   }),
@@ -1153,7 +1153,7 @@ class ta extends r.PureComponent {
     }
     renderNitroCapFullState() {
         let { transitionState: e, onClose: t, nitroAudience: n } = this.props;
-        if ((0, ee.yh)(n)) return (0, i.jsx)(ed, { transitionState: e, onClose: t, location: e6, nitroAudience: n });
+        if ((0, ee.yh)(n)) return (0, i.jsx)(ed, { transitionState: e, onClose: t, location: e4, nitroAudience: n });
         let r = (0, J.A)();
         return (0, i.jsx)(d.a, {
             transitionState: e ?? v.ip.ENTERED,
@@ -1518,7 +1518,7 @@ function tu(e) {
             [t],
         ),
         u = (0, ee.qH)(),
-        { enabled: d } = q.useConfig({ location: e6 }),
+        { enabled: d } = q.useConfig({ location: e4 }),
         c = (function (e) {
             let { location: t } = e,
                 { inviteMaxAgeSeconds: n } = eN.useConfig({ location: t });
@@ -1598,7 +1598,7 @@ function th(e) {
                   }),
                   null != t &&
                       t.isMultiUserDM() &&
-                      (0, i.jsx)(ei, { targetElementRef: c, channelId: t.id, location: e6, onAddToGroup: f }, t.id),
+                      (0, i.jsx)(ei, { targetElementRef: c, channelId: t.id, location: e4, onAddToGroup: f }, t.id),
               ],
           });
 }

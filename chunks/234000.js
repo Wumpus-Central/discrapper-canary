@@ -25,7 +25,7 @@ function d(e) {
         r = null != n && ((t = n.displayOrder), e.length === t.length && e.every((e, n) => e === t[n]));
     i.h.dispatch({ type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES", pendingBadgeDisplayOrder: r ? void 0 : [...e] });
 }
-function c(e, t) {
+function u(e, t) {
     let { pendingBadgeDisplayOrder: n, pendingBadgeHiddenBadges: i } = t;
     if (null == n && null == i) return [...e];
     let r = null != i ? new Set(i) : null,
@@ -43,12 +43,12 @@ function c(e, t) {
         let t = (0, s.w0)(e.id);
         null == t || (0, l.A)(t) || d.has(t) ? o.push(e) : d.set(t, e);
     }
-    let c = [];
+    let u = [];
     for (let e of n) {
         let t = d.get(e);
-        null != t && (c.push(t), d.delete(e));
+        null != t && (u.push(t), d.delete(e));
     }
-    return [...o, ...c, ...d.values()];
+    return [...o, ...u, ...d.values()];
 }
 n.d(
     t,
@@ -65,9 +65,9 @@ n.d(
             var t, n;
             let r,
                 a,
-                { badgeId: s, hidden: l, reorderableBadgeIds: c, hiddenBadgeIds: u, canReorder: _ } = e;
-            (_ && d(l ? c.filter((e) => e !== s) : [...c, s]),
-                (t = l ? [...u, s] : u.filter((e) => e !== s)),
+                { badgeId: s, hidden: l, reorderableBadgeIds: u, hiddenBadgeIds: c, canReorder: _ } = e;
+            (_ && d(l ? u.filter((e) => e !== s) : [...u, s]),
+                (t = l ? [...c, s] : c.filter((e) => e !== s)),
                 (a = null != (r = o()) && ((n = r.hiddenBadges), t.length === n.size && t.every((e) => n.has(e)))),
                 i.h.dispatch({
                     type: "USER_PROFILE_SETTINGS_SET_PENDING_CHANGES",
@@ -76,7 +76,7 @@ n.d(
         },
         Rr: function (e, t, n) {
             let { pendingBadgeDisplayOrder: i, pendingBadgeHiddenBadges: r } = n;
-            if (null == r) return c(e, n);
+            if (null == r) return u(e, n);
             let a = new Set(e.map((e) => (0, s.w0)(e.id))),
                 l = new Set(r),
                 o = new Set(i ?? []),
@@ -92,7 +92,7 @@ n.d(
                         let t = (0, s.I)(e.badge_id);
                         return { id: t, icon: t, iconSrc: e.simple_icon_raster_url, description: e.name };
                     });
-            return c([...e, ...d], n);
+            return u([...e, ...d], n);
         },
         S0: function (e, t) {
             let { pendingBadgeDisplayOrder: n, pendingBadgeHiddenBadges: i } = t,

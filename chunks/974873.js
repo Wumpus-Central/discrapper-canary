@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(734057),
     o = n(696451),
     d = n(458294),
-    c = n(596344),
-    u = n(217366),
+    u = n(596344),
+    c = n(217366),
     _ = n(994500),
     E = n(543465),
     f = n(287809),
@@ -23,24 +23,24 @@ let g = new p.I(),
 function O() {
     ((N = d.default.getStoreChangeSentinel()), (C = a.Ay.getMentions()));
     let e = !1;
-    for (let t of new Set([...g.keys(), ...u.Ay.getMentionChannelIds()]))
+    for (let t of new Set([...g.keys(), ...c.Ay.getMentionChannelIds()]))
         e =
-            (0 === u.Ay.getMentionCount(t)
+            (0 === c.Ay.getMentionCount(t)
                 ? (T.delete(t), g.delete(t))
                 : g.set(t, {
                       guildId: l.A.getChannel(t)?.getGuildId() ?? null,
                       kind: (function (e) {
-                          let t = u.Ay.getIsMentionLowImportance(e),
+                          let t = c.Ay.getIsMentionLowImportance(e),
                               n = f.default.getCurrentUser();
                           if (null == n) return t ? m.eN.LOW_IMPORTANCE : m.eN.UNKNOWN;
                           let i = l.A.getChannel(e)?.getGuildId(),
                               r = null != i ? o.Ay.getSelfMember(i)?.roles : void 0,
                               s = E.Ay.isSuppressEveryoneEnabled(i),
                               d = E.Ay.isSuppressRolesEnabled(i),
-                              _ = u.Ay.ackMessageId(e),
-                              h = c.A.getMessages(e),
+                              _ = c.Ay.ackMessageId(e),
+                              h = u.A.getMessages(e),
                               I = T.recentFor(e, a.Ay.getMentions());
-                          return T.get(e, [h, I, u.Ay.getMentionCount(e), _, r, l.A.getChannel(e), t, s, d], () => {
+                          return T.get(e, [h, I, c.Ay.getMentionCount(e), _, r, l.A.getChannel(e), t, s, d], () => {
                               let i = new Set(r),
                                   a = new Map(
                                       [...h.toArray(), ...(I ?? [])]
@@ -49,11 +49,11 @@ function O() {
                                                   t.channel_id === e &&
                                                   t.author.id !== n.id &&
                                                   (null == _ || A.default.compare(t.id, _) > 0) &&
-                                                  (0, u.Wm)(t, n),
+                                                  (0, c.Wm)(t, n),
                                           )
                                           .map((e) => [e.id, e]),
                                   ),
-                                  l = { lowImportance: +!!t, unknown: Math.max(0, u.Ay.getMentionCount(e) - a.size) };
+                                  l = { lowImportance: +!!t, unknown: Math.max(0, c.Ay.getMentionCount(e) - a.size) };
                               for (let e of a.values()) {
                                   let t = (0, m.wF)({
                                       direct: +!!e.mentions.includes(n.id),
@@ -85,8 +85,8 @@ function L() {
 class b extends i.Ay.Store {
     static displayName = "MentionBadgeColorStore";
     initialize() {
-        (this.waitFor(l.A, o.Ay, d.default, c.A, u.Ay, a.Ay, _.A, E.Ay, f.default),
-            this.syncWith([d.default, u.Ay, a.Ay], y));
+        (this.waitFor(l.A, o.Ay, d.default, u.A, c.Ay, a.Ay, _.A, E.Ay, f.default),
+            this.syncWith([d.default, c.Ay, a.Ay], y));
     }
     getChannelKind(e) {
         return (L(), g.getChannel(e));

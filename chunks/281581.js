@@ -1,4 +1,4 @@
-n.d(t, { A: () => c });
+n.d(t, { A: () => u });
 var i = n(855986),
     r = n(73153),
     a = n(526218),
@@ -41,7 +41,7 @@ class d extends i.Ay.Store {
         if (null != o[e]) return o[e][t];
     }
 }
-let c = new d(r.h, {
+let u = new d(r.h, {
     CUSTOM_ACTIVITY_LINK_FETCH_SUCCESS: function (e) {
         let { applicationId: t, link: n } = e;
         (null == o[t] && (o[t] = Object.create(null)), (o[t][n.link_id] = new l(n)));

@@ -6,7 +6,7 @@ var i = n(284009),
     l = n(287809),
     o = n(195880),
     d = n(652215);
-function c(e) {
+function u(e) {
     let { id: t, username: n, avatar: i, discriminator: r, bot: a, globalName: s, primaryGuild: l } = e;
     return { id: t, username: n, avatar: i, discriminator: r, bot: a, global_name: s, primary_guild: l };
 }
@@ -19,7 +19,7 @@ n.d(
                     channelId: t,
                     content: n,
                     tts: i = !1,
-                    type: u = d.lAJ.DEFAULT,
+                    type: c = d.lAJ.DEFAULT,
                     messageReference: _,
                     allowedMentions: E,
                     author: f,
@@ -34,19 +34,19 @@ n.d(
                 } = e,
                 N = [];
             if (
-                u === d.lAJ.REPLY &&
+                c === d.lAJ.REPLY &&
                 (r()(null != _, "Replies must have a message reference"), null == E || E.replied_user)
             ) {
                 let e = a.A.getMessageByReference(_);
-                e?.state === a.a.LOADED && N.push(c(e.message.author));
+                e?.state === a.a.LOADED && N.push(u(e.message.author));
             }
             return (
                 null == f && (f = l.default.getCurrentUser()),
-                f instanceof s.A && (f = c(f)),
+                f instanceof s.A && (f = u(f)),
                 r()(null != f, "createMessage: author cannot be undefined"),
                 {
                     id: h ?? (0, o.m)(),
-                    type: u,
+                    type: c,
                     content: n,
                     channel_id: t,
                     author: f,
@@ -72,7 +72,7 @@ n.d(
                 }
             );
         },
-        Vi: c,
+        Vi: u,
         pO: function (e) {
             let { messageId: t, channelId: n, content: i, embeds: r, loggingName: a } = e;
             return {

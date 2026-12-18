@@ -5,7 +5,7 @@ var i = n(582128),
     l = n(7584),
     o = n(956396),
     d = n(253932);
-function c(e, t) {
+function u(e, t) {
     let n = null;
     if (null != t) n = { id: t.id, name: t.name, animated: t.animated };
     else if (null != e.emojiName && "" !== e.emojiName) {
@@ -24,7 +24,7 @@ function c(e, t) {
         metadata: { label: a },
     };
 }
-function u(e) {
+function c(e) {
     if (null == e || "0" === e) return null;
     let t = o.A.getEmoji(e);
     return s.Ay.getUsableCustomEmojiById(e) ?? (null != t && o.A.isPackEmojiUsable(t) ? t : null);
@@ -34,13 +34,13 @@ n.d(
     {},
     {
         F: function (e) {
-            return c(e, u(e.emojiId));
+            return u(e, c(e.emojiId));
         },
         K: function () {
             let e = d.G2.useSetting(),
                 t = e?.emojiId,
-                n = (0, a.bG)([s.Ay, o.A], () => u(t), [t]);
-            return (0, i.useMemo)(() => (null != e ? c(e, n) : null), [e, n]);
+                n = (0, a.bG)([s.Ay, o.A], () => c(t), [t]);
+            return (0, i.useMemo)(() => (null != e ? u(e, n) : null), [e, n]);
         },
     },
 );

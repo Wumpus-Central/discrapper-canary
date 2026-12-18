@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(309010),
     o = n(872772);
 let d = new Map(),
-    c = {},
-    u = [],
+    u = {},
+    c = [],
     _ = new Map(),
     E = {},
     f = {},
@@ -51,7 +51,7 @@ class b extends i.Ay.PersistedStore {
         return { videoOverlayVisibility: g, rememberVideoOverlayVisibility: T };
     }
     getRoom(e) {
-        return E[e] ?? c;
+        return E[e] ?? u;
     }
     getRoomUsers(e) {
         return f[e] ?? d;
@@ -78,7 +78,7 @@ class b extends i.Ay.PersistedStore {
         return C[e] ?? O;
     }
     getNotes(e) {
-        return this.getRoomObjects(e).get(o.N.NOTE) ?? u;
+        return this.getRoomObjects(e).get(o.N.NOTE) ?? c;
     }
     getVideoOverlayVisibility() {
         return g;
@@ -208,4 +208,4 @@ let D = new b(r.h, {
         T = t;
     },
 });
-n.d(t, {}, { A: D, i: c });
+n.d(t, {}, { A: D, i: u });

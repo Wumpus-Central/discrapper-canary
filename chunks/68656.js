@@ -15,8 +15,8 @@ let d = (0, l.mj)({
         3: { newUserCooldownMs: 7 * o.A.Millis.DAY },
     },
 });
-var c = n(199773);
-let u = {
+var u = n(199773);
+let c = {
     [r.M.MJ_NEW_USER_CHAT_BAR]: 0,
     [r.M.REFERRAL_PROGRAM_PROGRESS_BAR_TOGGLE]: 0,
     [r.M.WHATS_NEW_APP_STYLES_JUNE_2024_FLIP]: 0,
@@ -42,18 +42,18 @@ let u = {
 };
 function _(e) {
     let t = d.useConfig({ location: "useDcfNewUserCooldown" }).newUserCooldownMs,
-        { userId: n, newUserMinAgeRequiredOverridden: r } = (0, i.cf)([a.default, c.A], () => ({
+        { userId: n, newUserMinAgeRequiredOverridden: r } = (0, i.cf)([a.default, u.A], () => ({
             userId: a.default.getId(),
-            newUserMinAgeRequiredOverridden: c.A.newUserMinAgeRequiredOverridden,
+            newUserMinAgeRequiredOverridden: u.A.newUserMinAgeRequiredOverridden,
         }));
     return r ? [...e] : e.filter((e) => f(n, e, t));
 }
 function E(e) {
     return (
-        !c.A.newUserMinAgeRequiredOverridden &&
+        !u.A.newUserMinAgeRequiredOverridden &&
         !f(a.default.getId(), e, d.getConfig({ location: "getDcfNewUserCooldown" }).newUserCooldownMs)
     );
 }
 function f(e, t, n) {
-    return null != e && s.default.age(e) >= (u[t] ?? n);
+    return null != e && s.default.age(e) >= (c[t] ?? n);
 }

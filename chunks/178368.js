@@ -8,15 +8,15 @@ function d(e) {
     let { guildBoostSlot: t } = e;
     o = { ...o, [t.id]: t };
 }
-function c() {
+function u() {
     let e = {};
     for (let t of Object.values(o)) ((e[t.id] = t), (t.subscription = a.A.getSubscriptionById(t.subscriptionId)));
     o = e;
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "GuildBoostSlotStore";
     initialize() {
-        this.syncWith([a.A], c);
+        this.syncWith([a.A], u);
     }
     get hasFetched() {
         return s;
@@ -31,7 +31,7 @@ class u extends i.Ay.Store {
         return o[e];
     }
 }
-let _ = new u(r.h, {
+let _ = new c(r.h, {
     GUILD_BOOST_SLOTS_FETCH: function () {
         l = !0;
     },

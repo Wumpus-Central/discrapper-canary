@@ -7,8 +7,8 @@ n(873298);
 var o = n(36149);
 n(865116);
 var d = n(913379),
-    c = n(207560),
-    u = n(203389),
+    u = n(207560),
+    c = n(203389),
     _ = n(734057),
     E = n(129230);
 n(705833);
@@ -39,7 +39,7 @@ var h =
         r),
     p = (((a = {}).UPDATE = "update"), (a.TIMEOUT = "timeout"), a);
 function m() {
-    let e = (0, c.aX)(s.t.SENSITIVE_CONTENT_SHOW_SETTING),
+    let e = (0, u.aX)(s.t.SENSITIVE_CONTENT_SHOW_SETTING),
         t = (0, o.n2)();
     return e && t;
 }
@@ -95,12 +95,12 @@ n.d(
                     numOfExplicitAttachments: l,
                     numOfSelfHarmEmbeds: o,
                     numOfGoreEmbeds: d,
-                    numOfExplicitEmbeds: c,
+                    numOfExplicitEmbeds: u,
                 } = e,
-                u = l > 0 || c > 0,
+                c = l > 0 || u > 0,
                 f = s > 0 || d > 0,
                 h = r > 0 || o > 0;
-            if (null == n || null == t || (!u && !f && !h)) return;
+            if (null == n || null == t || (!c && !f && !h)) return;
             let I = _.A.getChannel(n);
             E.default.track(A.HAw.REDACTABLE_MESSAGE_LOADED, {
                 message_id: t,
@@ -113,9 +113,9 @@ n.d(
                 num_of_self_harm_attachments: r,
                 num_of_embeds: a,
                 num_of_gore_embeds: d,
-                num_of_explicit_embeds: c,
+                num_of_explicit_embeds: u,
                 num_of_self_harm_embeds: o,
-                has_redactable_explicit: u,
+                has_redactable_explicit: c,
                 has_redactable_gore: f,
                 has_redactable_self_harm: h,
             });
@@ -129,7 +129,7 @@ n.d(
                 guild_id: a?.guild_id,
                 message_id: n,
                 embed_ids: r,
-                user_is_underage: (0, u.L)(),
+                user_is_underage: (0, c.L)(),
                 scan_timeout_duration: 3e3,
                 attachment_ids_v2: i,
             }),
@@ -140,7 +140,7 @@ n.d(
                 ));
         },
         hK: function () {
-            let e = (0, c.d6)(s.t.SENSITIVE_CONTENT_SHOW_SETTING),
+            let e = (0, u.d6)(s.t.SENSITIVE_CONTENT_SHOW_SETTING),
                 t = (0, o.u5)();
             return e && t;
         },
@@ -153,7 +153,7 @@ n.d(
                 guild_id: a?.guild_id,
                 channel_id: n,
                 message_id: i,
-                user_is_underage: (0, u.L)(),
+                user_is_underage: (0, c.L)(),
                 context: r,
             });
         },

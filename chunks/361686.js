@@ -6,13 +6,13 @@ var i = n(477900),
     l = n(534514),
     o = n(734057),
     d = n(129095),
-    c = n(82149),
-    u = n(446600),
+    u = n(82149),
+    c = n(446600),
     _ = n(146587);
 function E(e) {
     let { activity: t } = e,
-        { channelId: n } = (0, c.UW)(t) ?? {},
-        E = (0, a.bG)([u.A], () => u.A.getStageInstanceByChannel(n), [n]),
+        { channelId: n } = (0, u.UW)(t) ?? {},
+        E = (0, a.bG)([c.A], () => c.A.getStageInstanceByChannel(n), [n]),
         f = r.useRef(null),
         A = r.useCallback(() => {
             let e = o.A.getChannel(n);
@@ -34,7 +34,7 @@ var f = n(516607),
 let h = {
     [f.SS]: new (class {
         shouldShow(e) {
-            return (0, c.IS)(e);
+            return (0, u.IS)(e);
         }
         createHeader(e) {
             return { subtitle: _.intl.string(_.t["+AJFJy"]), icon: null };

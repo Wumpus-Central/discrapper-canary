@@ -7,8 +7,8 @@ var l = n(491009),
     o = n(894768),
     d = n(887287);
 n(392164);
-var c = n(652215);
-function u() {
+var u = n(652215);
+function c() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : s.Ay,
         t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A,
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : d.A,
@@ -23,8 +23,8 @@ function _(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : o.A,
         n = t.getActivities(!0);
     return (
-        (null != e ? n.find((t) => (0, a.A)(t, c.jUm.JOIN) && t.application_id === e) : void 0) ??
-        n.find((e) => (0, a.A)(e, c.jUm.JOIN)) ??
+        (null != e ? n.find((t) => (0, a.A)(t, u.jUm.JOIN) && t.application_id === e) : void 0) ??
+        n.find((e) => (0, a.A)(e, u.jUm.JOIN)) ??
         null
     );
 }
@@ -42,7 +42,7 @@ n.d(
             return !0;
         },
         b4: function () {
-            return (0, i.bG)([s.Ay, l.A, d.A], () => u(s.Ay, l.A, d.A), [], r.A);
+            return (0, i.bG)([s.Ay, l.A, d.A], () => c(s.Ay, l.A, d.A), [], r.A);
         },
         oQ: function (e, t) {
             if (e === t) return !0;
@@ -52,7 +52,7 @@ n.d(
                     return !1;
             return !0;
         },
-        qv: u,
+        qv: c,
         tg: _,
         xl: function (e) {
             return (0, i.bG)(

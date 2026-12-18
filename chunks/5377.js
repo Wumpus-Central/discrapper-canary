@@ -27,8 +27,8 @@ let o =
           }
         : void 0;
 var d = n(253932),
-    c = n(773669),
-    u = n(146587);
+    u = n(773669),
+    c = n(146587);
 function _(e, t) {
     try {
         return Intl.DateTimeFormat(e, t).format;
@@ -52,7 +52,7 @@ let A = new (n(626584).A)("DateUtils"),
 function I() {
     let e = d.PZ.getSetting(),
         t = e !== a.PZ.AUTO;
-    for (let n of Object.values(u.intl.formatConfig.time))
+    for (let n of Object.values(c.intl.formatConfig.time))
         null != n &&
             "hour" in n &&
             (t && e === a.PZ.H12
@@ -89,7 +89,7 @@ function N() {
     return (
         e === a.PZ.H12 ||
         (e !== a.PZ.H23 &&
-            (new Intl.DateTimeFormat(c.default.locale, { hour: "numeric" }).resolvedOptions().hour12 ?? !1))
+            (new Intl.DateTimeFormat(u.default.locale, { hour: "numeric" }).resolvedOptions().hour12 ?? !1))
     );
 }
 function C(e, t, n) {
@@ -404,10 +404,10 @@ function C(e, t, n) {
                                             (r = (function (e, t) {
                                                 if (null == o) return null;
                                                 try {
-                                                    let n = e === u.initialLocale,
+                                                    let n = e === c.initialLocale,
                                                         i =
                                                             null != e &&
-                                                            e.split("-")[0] === u.systemLocale?.split("-")[0],
+                                                            e.split("-")[0] === c.systemLocale?.split("-")[0],
                                                         r = o(n && i ? void 0 : e, t);
                                                     if (null == r) return null;
                                                     let a = null;
@@ -420,7 +420,7 @@ function C(e, t, n) {
                                                 } catch (e) {
                                                     return null;
                                                 }
-                                            })((i = c.default.locale), s))
+                                            })((i = u.default.locale), s))
                                             ? r
                                             : _(i, s);
                                     })(t),
@@ -550,7 +550,7 @@ function b(e) {
         ? C(e, "LLL")
         : C(e, n.calendar(t, r()(e), r()(i)));
 }
-(c.default.addChangeListener(function () {
+(u.default.addChangeListener(function () {
     h = Object.create(null);
 }),
     s.h.subscribe("USER_SETTINGS_PROTO_UPDATE", I),
@@ -576,10 +576,10 @@ function v(e, t) {
 }
 function P(e, t) {
     return e.days > 0
-        ? u.intl.formatToPlainString(t.days, { days: e.days, hours: e.hours })
+        ? c.intl.formatToPlainString(t.days, { days: e.days, hours: e.hours })
         : e.hours > 0
-          ? u.intl.formatToPlainString(t.hours, { hours: e.hours, minutes: e.minutes })
-          : u.intl.formatToPlainString(t.minutes, { minutes: Math.max(1, e.minutes) });
+          ? c.intl.formatToPlainString(t.hours, { hours: e.hours, minutes: e.minutes })
+          : c.intl.formatToPlainString(t.minutes, { minutes: Math.max(1, e.minutes) });
 }
 function M() {
     return new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));

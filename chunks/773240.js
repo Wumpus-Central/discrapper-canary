@@ -5,9 +5,9 @@ var i = n(535229),
     l = n(413599),
     o = n(859034),
     d = n(287809),
-    c = n(927578);
+    u = n(927578);
 n(471865);
-var u = n(739776),
+var c = n(739776),
     _ = n(967535),
     E = n(858412),
     f = n(114862),
@@ -34,7 +34,7 @@ function I(e, t) {
                 (0, _.Qv)({
                     currentDisplayNameStyles: e?.displayNameStyles,
                     previousDisplayNameStyles: n.displayNameStyles,
-                    canUsePremiumProfileCustomization: c.Ay.canUsePremiumProfileCustomization(e),
+                    canUsePremiumProfileCustomization: u.Ay.canUsePremiumProfileCustomization(e),
                 }),
             );
         }
@@ -46,7 +46,7 @@ n.d(
     {
         ZG: I,
         d_: async function (e) {
-            let t = { previousPerkValues: u.A.previousPerkValues, analyticsLocations: e },
+            let t = { previousPerkValues: c.A.previousPerkValues, analyticsLocations: e },
                 n = d.default.getCurrentUser()?.premiumType,
                 i = {
                     [h.vB.CLIENT_THEME]: (0, E.qi)(),

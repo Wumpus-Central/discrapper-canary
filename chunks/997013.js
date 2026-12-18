@@ -7,7 +7,7 @@ var i = n(155718),
 function d(e) {
     if (null != e) return { rating: e.rating, ratingCount: e.rating_count ?? e.global_rating_count };
 }
-class c extends r.A {
+class u extends r.A {
     id;
     name;
     description;
@@ -135,4 +135,4 @@ class c extends r.A {
         return this.companies?.filter((t) => t.roles.includes(e)) ?? [];
     }
 }
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

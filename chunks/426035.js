@@ -5,8 +5,8 @@ var i = n(136722),
     l = n(808728),
     o = n(317525),
     d = n(71393),
-    c = n(576705),
-    u = n(814662),
+    u = n(576705),
+    c = n(814662),
     _ = n(246338),
     E = n(951178),
     f = n(652215);
@@ -28,7 +28,7 @@ function I(e, t) {
           });
 }
 function p(e, t) {
-    if (!c.A.can(f.xBc.MANAGE_GUILD, t) || !c.A.can(f.xBc.MANAGE_ROLES, t)) return !1;
+    if (!u.A.can(f.xBc.MANAGE_GUILD, t) || !u.A.can(f.xBc.MANAGE_ROLES, t)) return !1;
     let n = (function (e, t) {
         let n = o.A.getSortedRoles(t.id);
         function i(e) {
@@ -36,12 +36,12 @@ function p(e, t) {
         }
         return i(A(e)) ?? i(h(e));
     })(e, t);
-    return null == n || c.A.isRoleHigher(t, c.A.getHighestRole(t), n);
+    return null == n || u.A.isRoleHigher(t, u.A.getHighestRole(t), n);
 }
 function m(e, t, n) {
     if (!p(e, t)) return null;
-    let r = c.A.getGuildPermissions(t) ?? i.BY;
-    return (0, u.JV)(n, r.toString());
+    let r = u.A.getGuildPermissions(t) ?? i.BY;
+    return (0, c.JV)(n, r.toString());
 }
 function g(e, t) {
     return l.A.getChannels(e)
@@ -58,7 +58,7 @@ n.d(
         AS: I,
         Du: A,
         P8: function (e, t, n) {
-            let i = (0, u.Zu)(n);
+            let i = (0, c.Zu)(n);
             return null == i || null == t ? null : m(e, t, i);
         },
         cC: async function (e, t) {
@@ -95,7 +95,7 @@ n.d(
         sD: m,
         ug: h,
         wv: function (e, t) {
-            return (null != t && c.A.canManageUser(f.xBc.KICK_MEMBERS, t, e)) || c.A.can(f.xBc.MANAGE_GUILD, e);
+            return (null != t && u.A.canManageUser(f.xBc.KICK_MEMBERS, t, e)) || u.A.can(f.xBc.MANAGE_GUILD, e);
         },
         xI: g,
     },

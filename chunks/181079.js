@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(617617),
     o = n(95701),
     d = n(349828),
-    c = n(652215);
-let u = {},
+    u = n(652215);
+let c = {},
     _ = 0,
     E = 0,
     f = !1,
@@ -36,15 +36,15 @@ function g() {
                     parentId: "0" !== t.parentId ? t.parentId : null,
                 }));
         }
-    let c = e?.guildVisible?.value ?? !(0, i.isEmpty)(n),
+    let u = e?.guildVisible?.value ?? !(0, i.isEmpty)(n),
         g = "never";
     e?.autoAddJoinedThreads === !0 && (g = e.autoAddJoinedThreadsPerGuild ? d.Gv : d.AK);
     let T = e?.pruneInactiveThreads?.value ?? !0,
         S = e?.pruneInactiveThreadsDays ?? 0,
         N = e?.pruneAllFavoritedThreads === !0 ? "all" : d.l0;
     return (
-        !(f === t && A === c && h === g && I === T && p === S && m === N && (0, i.isEqual)(u, n)) &&
-        ((f = t), (A = c), (h = g), (I = T), (p = S), (m = N), (u = n), (_ = r), (E = s), !0)
+        !(f === t && A === u && h === g && I === T && p === S && m === N && (0, i.isEqual)(c, n)) &&
+        ((f = t), (A = u), (h = g), (I = T), (p = S), (m = N), (c = n), (_ = r), (E = s), !0)
     );
 }
 class T extends r.Ay.Store {
@@ -53,7 +53,7 @@ class T extends r.Ay.Store {
         (this.waitFor(l.A), g(), this.syncWith([l.A], g));
     }
     getFavoriteChannels() {
-        return u;
+        return c;
     }
     get favoriteGuildMuted() {
         return f;
@@ -74,25 +74,25 @@ class T extends r.Ay.Store {
         return m;
     }
     isFavorite(e) {
-        return null != e && null != u[e];
+        return null != e && null != c[e];
     }
     isChannelOrParentFavorited(e) {
         return this.isFavorite(e.id) || (e.isThread() && this.isFavorite(e.parent_id));
     }
     getFavorite(e) {
-        if (null != e) return u[e];
+        if (null != e) return c[e];
     }
     getCategoryRecord(e) {
-        if (e in u && u[e].type === a.Ip.CATEGORY) {
+        if (e in c && c[e].type === a.Ip.CATEGORY) {
             var t;
             return (
-                (t = u[e]),
+                (t = c[e]),
                 (0, o.createChannelRecord)({
                     id: t.id,
                     name: t.nickname ?? "",
-                    type: c.rbe.GUILD_CATEGORY,
+                    type: u.rbe.GUILD_CATEGORY,
                     position: t.order,
-                    guild_id: c.YYv,
+                    guild_id: u.YYv,
                 })
             );
         }

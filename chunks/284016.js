@@ -5,7 +5,7 @@ var i = n(435558),
     l = n(73153),
     o = n(652215);
 let d = {};
-class c extends a.Ay.PersistedStore {
+class u extends a.Ay.PersistedStore {
     static displayName = "SelectivelySyncedUserSettingsStore";
     static persistKey = "SelectivelySyncedUserSettingsStore";
     static migrations = [
@@ -61,7 +61,7 @@ class c extends a.Ay.PersistedStore {
         return d.appearance?.settings;
     }
 }
-let u = new c(l.h, {
+let c = new u(l.h, {
     SELECTIVELY_SYNCED_USER_SETTINGS_UPDATE: function (e) {
         let { changes: t } = e;
         for (let e in t) {
@@ -78,4 +78,4 @@ let u = new c(l.h, {
         d = {};
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

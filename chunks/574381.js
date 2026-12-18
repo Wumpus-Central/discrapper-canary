@@ -9,17 +9,17 @@ function o() {
 function d() {
     return "darwin" === l;
 }
-function c() {
+function u() {
     return "linux" === l;
 }
-function u() {
-    return o() || d() || c();
+function c() {
+    return o() || d() || u();
 }
 function _() {
     return navigator.userAgent?.match(/OculusBrowser/i) != null;
 }
 function E() {
-    return o() ? "WINDOWS" : d() ? "OSX" : c() ? "LINUX" : "WEB";
+    return o() ? "WINDOWS" : d() ? "OSX" : u() ? "LINUX" : "WEB";
 }
 n.d(
     t,
@@ -33,7 +33,7 @@ n.d(
             return "WEB" === E();
         },
         Ls: function () {
-            return u() || _() || s;
+            return c() || _() || s;
         },
         R0: function () {
             let { userAgent: e } = window.navigator;
@@ -53,7 +53,7 @@ n.d(
             return o() ? "win" : d() ? "osx" : void 0;
         },
         fg: r,
-        j9: c,
+        j9: u,
         m0: function () {
             return "android" === l;
         },
@@ -78,6 +78,6 @@ n.d(
             return "ios" === l;
         },
         uo: E,
-        xl: u,
+        xl: c,
     },
 );

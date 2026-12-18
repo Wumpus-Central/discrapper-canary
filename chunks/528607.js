@@ -9,8 +9,8 @@ var l = n(477900);
 n(582128);
 var o = n(192308),
     d = n(129230),
-    c = n(105600),
-    u = n(64175),
+    u = n(105600),
+    c = n(64175),
     _ = n(652215);
 function E(e) {
     let { channelId: t } = e;
@@ -54,11 +54,11 @@ function E(e) {
                     },
                     {
                         onCloseCallback: () => {
-                            ((0, c.U)(t),
+                            ((0, u.U)(t),
                                 d.default.track(_.HAw.GDM_BLOCKED_USER_WARNING_ENGAGEMENT, {
-                                    action: u.Qi.DISMISS,
+                                    action: c.Qi.DISMISS,
                                     channel_id: t,
-                                    warning_medium: u.W_.MODAL,
+                                    warning_medium: c.W_.MODAL,
                                     blocked_user_ids: i,
                                     ignored_user_ids: r,
                                 }));

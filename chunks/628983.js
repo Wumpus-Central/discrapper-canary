@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(855986),
     o = n(73153),
     d = n(933958),
-    c = n(587895),
-    u = n(260498),
+    u = n(587895),
+    c = n(260498),
     _ = n(333807),
     E = n(626584),
     f = n(91242),
@@ -177,13 +177,13 @@ function ed(e) {
     let { channelId: t } = e;
     return X((e) => e.rebuild(), [t]);
 }
-function ec(e) {
+function eu(e) {
     let {
         channel: { id: t },
     } = e;
     return (G.delete(t), delete W[t], en(t));
 }
-function eu(e) {
+function ec(e) {
     let { streamKey: t } = e,
         { channelId: n, ownerId: i } = (0, h.Iy)(t);
     return q(i, [n]);
@@ -196,12 +196,12 @@ class eE extends l.Ay.PersistedStore {
     static persistKey = "ChannelRTCStore";
     initialize(e) {
         (this.waitFor(
-            c.A,
+            u.A,
             m.A,
             g.default,
             T.A,
             S.A,
-            u.Ay,
+            c.Ay,
             d.Ay,
             f.A,
             A.default,
@@ -355,8 +355,8 @@ let ef = new eE(o.h, {
         }
         return !1;
     },
-    CHANNEL_DELETE: ec,
-    THREAD_DELETE: ec,
+    CHANNEL_DELETE: eu,
+    THREAD_DELETE: eu,
     CALL_CREATE: ed,
     CALL_UPDATE: ed,
     CALL_DELETE: function (e) {
@@ -459,8 +459,8 @@ let ef = new eE(o.h, {
         let { channelId: t, senderUserId: n, maxResolution: i, maxFrameRate: r } = e;
         return X((e) => e.updateParticipantQuality(n, i, r), [t]);
     },
-    STREAM_CLOSE: eu,
-    STREAM_DELETE: eu,
+    STREAM_CLOSE: ec,
+    STREAM_DELETE: ec,
     STREAM_WATCH: function (e) {
         let { streamKey: t } = e,
             { channelId: n, ownerId: i } = (0, h.Iy)(t);

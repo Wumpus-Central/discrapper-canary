@@ -19,7 +19,7 @@ class d extends r.Ay.Store {
         return { analyticsLocations: l, analyticsSource: o };
     }
 }
-let c = new d(a.h, {
+let u = new d(a.h, {
     COLLECTIBLES_SHOP_OPEN: function (e) {
         ((l = e.analyticsLocations ?? s), (o = e.analyticsSource ?? null), (i = e.initialProductSkuId));
     },
@@ -33,4 +33,4 @@ let c = new d(a.h, {
         ((l = s), (o = null), (i = void 0));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

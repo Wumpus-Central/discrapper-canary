@@ -5,7 +5,7 @@ n.d(t, {
     xG: () => S,
     vl: () => _,
     AA: () => E,
-    tK: () => u,
+    tK: () => c,
     j: () => f,
     Fg: () => N,
     pp: () => g,
@@ -22,8 +22,8 @@ var i,
     l = n(873298),
     o = n(76573),
     d = n(350972),
-    c = n(682901);
-let u = "/quests/special-events/1549285425984831508/enroll",
+    u = n(682901);
+let c = "/quests/special-events/1549285425984831508/enroll",
     _ = s.x.HEXAGON,
     E = Object.freeze({ fontId: _, effectId: a.z.SOLID, colors: [] }),
     f = "https://dis.gd/vice-city-theme-available-in-discord",
@@ -47,7 +47,7 @@ Date.parse("2026-11-16T18:00:00+00:00");
 let N = Date.parse("2026-12-13T18:00:00+00:00"),
     C = Date.parse("2027-02-20T18:00:00+00:00"),
     O = Object.freeze({
-        display_name_style: c.PremiumTypes.TIER_2,
-        client_theme: c.PremiumTypes.TIER_2,
-        app_icon: c.PremiumTypes.TIER_2,
+        display_name_style: u.PremiumTypes.TIER_2,
+        client_theme: u.PremiumTypes.TIER_2,
+        app_icon: u.PremiumTypes.TIER_2,
     });

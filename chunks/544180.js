@@ -5,16 +5,16 @@ var i = n(855986),
 let l = s.wY_.UNKNOWN,
     o = s.NKC.UNKNOWN,
     d = null;
-function c(e) {
+function u(e) {
     ((l = null != e.type ? e.type : s.wY_.UNKNOWN),
         (o = e.effectiveSpeed ?? s.NKC.UNKNOWN),
         (d = e.serviceProvider),
         _.emitChange());
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "NetworkStore";
     initialize() {
-        (a.A.getNetworkInformation().then(c), a.A.addChangeCallback(c));
+        (a.A.getNetworkInformation().then(u), a.A.addChangeCallback(u));
     }
     getType() {
         return l;
@@ -26,5 +26,5 @@ class u extends i.Ay.Store {
         return d;
     }
 }
-let _ = new u(r.h, {});
+let _ = new c(r.h, {});
 n.d(t, {}, { A: _ });

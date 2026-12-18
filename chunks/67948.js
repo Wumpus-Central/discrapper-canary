@@ -5,8 +5,8 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(453360),
-    c = n(414525),
-    u =
+    u = n(414525),
+    c =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.NORMAL = 1)] = "NORMAL"),
         (i[(i.LARGE_TILTED = 2)] = "LARGE_TILTED"),
@@ -17,7 +17,7 @@ class _ extends l.G {
             { no: 1, name: "asset_url", kind: "scalar", T: 9 },
             { no: 2, name: "desktop_body", kind: "scalar", T: 9 },
             { no: 3, name: "mobile_body", kind: "scalar", T: 9 },
-            { no: 4, name: "gradient", kind: "message", T: () => c.H },
+            { no: 4, name: "gradient", kind: "message", T: () => u.H },
             { no: 5, name: "background_asset_url", kind: "scalar", T: 9 },
             { no: 6, name: "asset", kind: "message", T: () => d.i },
             { no: 7, name: "background_asset", kind: "message", T: () => d.i },
@@ -28,7 +28,7 @@ class _ extends l.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.premium_marketing.v1.GiftCustomizationBanner.AssetVariant",
-                    u,
+                    c,
                     "ASSET_VARIANT_",
                 ],
             },
@@ -60,7 +60,7 @@ class _ extends l.G {
                     a.mobileBody = e.string();
                     break;
                 case 4:
-                    a.gradient = c.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
+                    a.gradient = u.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
                     break;
                 case 5:
                     a.backgroundAssetUrl = e.string();
@@ -97,7 +97,7 @@ class _ extends l.G {
         ("" !== e.assetUrl && t.tag(1, r.O0.LengthDelimited).string(e.assetUrl),
             "" !== e.desktopBody && t.tag(2, r.O0.LengthDelimited).string(e.desktopBody),
             "" !== e.mobileBody && t.tag(3, r.O0.LengthDelimited).string(e.mobileBody),
-            e.gradient && c.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.gradient && u.H.internalBinaryWrite(e.gradient, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.backgroundAssetUrl && t.tag(5, r.O0.LengthDelimited).string(e.backgroundAssetUrl),
             e.asset && d.i.internalBinaryWrite(e.asset, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.backgroundAsset &&
@@ -114,4 +114,4 @@ class _ extends l.G {
     }
 }
 let E = new _();
-n.d(t, {}, { E: E, u: u });
+n.d(t, {}, { E: E, u: c });

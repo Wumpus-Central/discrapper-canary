@@ -71,10 +71,10 @@ n.d(
                 })),
                 q = Z ?? d.id,
                 z = H && Y,
-                Q = i.useMemo(() => {
+                $ = i.useMemo(() => {
                     if (z && null != F) return () => F(v.pn.PLAN_SELECT);
                 }, [z, F]),
-                $ = (function (e) {
+                Q = (function (e) {
                     let {
                             invoiceSummaryType: t,
                             invoicePreview: n,
@@ -255,7 +255,7 @@ n.d(
                 ),
                 eu = ((0, y.ys)(d.id) ? (0, y.m6)(d.id) : void 0) === _.PremiumTypes.TIER_2;
             return (0, l.jsx)(c.f7, {
-                label: $,
+                label: Q,
                 description: X,
                 price: er,
                 priceStrikethroughText: ea,
@@ -268,7 +268,7 @@ n.d(
                 headerIconSrc: et,
                 headerIconComponent: el,
                 bottomSubText: G,
-                onClick: Q,
+                onClick: $,
             });
         },
     },

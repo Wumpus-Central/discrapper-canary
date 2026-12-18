@@ -13,10 +13,10 @@ class d extends i.Ay.Store {
         return !(null == e || (0, s.r)()) && (o[e] || !1);
     }
 }
-let c = new d(a.h, {
+let u = new d(a.h, {
     GUILD_NSFW_AGREE: function (e) {
         let { guildId: t } = e;
         ((o[t] = !0), r.w.set(l, o));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

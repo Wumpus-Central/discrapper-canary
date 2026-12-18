@@ -74,11 +74,11 @@ n.d(
                 onClose: l,
                 onCreateTag: o,
                 returnRef: d,
-                targetElementRef: c,
-                ...u
+                targetElementRef: u,
+                ...c
             } = e;
             return (0, i.jsx)(a.Y, {
-                targetElementRef: c,
+                targetElementRef: u,
                 position: r,
                 clickTrap: !0,
                 renderPopout: (e) =>
@@ -92,7 +92,7 @@ n.d(
                         guildId: t,
                         name: n,
                     }),
-                ...u,
+                ...c,
             });
         },
     },

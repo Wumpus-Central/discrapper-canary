@@ -25,7 +25,7 @@
     YW: () => eU,
     S5: () => eR,
     Nb: () => e2,
-    t9: () => e8,
+    t9: () => e4,
     XD: () => e3,
     $P: () => e6,
     UX: () => eF,
@@ -55,8 +55,8 @@ var i,
     l = n(435558),
     o = n(181370),
     d = n.n(o),
-    c = n(889137),
-    u = n(323889),
+    u = n(889137),
+    c = n(323889),
     _ = n(412703),
     E = n(114046),
     f = n(334951);
@@ -179,11 +179,11 @@ function el(e, t, n, i) {
     let l = !(0, z.Ic)(e),
         o = e.userStatus?.claimedAt != null,
         d = t.userStatus?.claimedAt != null,
-        c = e.userStatus?.enrolledAt != null,
-        u = t.userStatus?.enrolledAt != null,
+        u = e.userStatus?.enrolledAt != null,
+        c = t.userStatus?.enrolledAt != null,
         _ = 20 * D.A.Millis.MINUTE,
-        E = e4(e, _),
-        f = e4(t, _);
+        E = e8(e, _),
+        f = e8(t, _);
     if (l) {
         var A, h, I;
         let r,
@@ -202,8 +202,8 @@ function el(e, t, n, i) {
               ? o
                   ? 1
                   : -1
-              : c !== u
-                ? c
+              : u !== c
+                ? u
                     ? -1
                     : 1
                 : ((A = e),
@@ -224,7 +224,7 @@ function el(e, t, n, i) {
                           ? 1
                           : eh(A.config.expiresAt, h.config.expiresAt, 1));
     }
-    return o !== d ? (o ? -1 : 1) : c !== u ? (c ? -1 : 1) : eh(e.config.expiresAt, t.config.expiresAt, 0);
+    return o !== d ? (o ? -1 : 1) : u !== c ? (u ? -1 : 1) : eh(e.config.expiresAt, t.config.expiresAt, 0);
 }
 function eo(e, t, n) {
     return eh(e.config.startsAt, t.config.startsAt, 0);
@@ -240,10 +240,10 @@ function ed(e, t, n) {
             ? 1
             : eh(i, r, 0);
 }
-function ec(e, t, n) {
+function eu(e, t, n) {
     return eh(e.config.expiresAt, t.config.expiresAt, 1);
 }
-function eu(e, t) {
+function ec(e, t) {
     switch (t) {
         case en.Pc.VIDEO:
             return (0, Z.vv)(e);
@@ -292,7 +292,7 @@ function eA(e) {
                                   (n = (function (e) {
                                       switch (e) {
                                           case "task":
-                                              return eu;
+                                              return ec;
                                           case "reward":
                                               return e_;
                                       }
@@ -311,7 +311,7 @@ function eA(e) {
             }
             return i;
         })(s, i.currentUserId, i.isRenewableEndDateSortEnabled),
-        c =
+        u =
             ((t = (function (e) {
                 switch (e) {
                     case en.kL.MOST_RECENT:
@@ -319,7 +319,7 @@ function eA(e) {
                     case en.kL.RECENTLY_ENROLLED:
                         return ed;
                     case en.kL.EXPIRING_SOON:
-                        return ec;
+                        return eu;
                     case en.kL.SUGGESTED:
                     default:
                         return el;
@@ -329,7 +329,7 @@ function eA(e) {
                 let r = !(0, z.Ic)(e);
                 return r !== !(0, z.Ic)(n) ? (r ? -1 : 1) : t(e, n, i, o);
             });
-    return s.sort(c);
+    return s.sort(u);
 }
 function eh(e, t, n) {
     return e.localeCompare(t) * (0 === n ? -1 : 1);
@@ -351,18 +351,18 @@ function em(e) {
         l,
         o,
         d,
-        c = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eE,
+        u = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : eE,
         {
-            quests: u,
+            quests: c,
             excludedQuests: _,
             isFetchingCurrentQuests: E,
             hasFetched: f,
         } = es({ fetchPolicy: "cache-and-network", callerSource: "use_filtered_quests" }),
-        A = new Map(u.map((e) => [e.id, e])),
+        A = new Map(c.map((e) => [e.id, e])),
         h =
             ((t = (function () {
                 let e = (0, p.bG)([T.A], () => T.A.getQuestHomeHero()),
-                    { isShelfEnabled: t } = e8(e),
+                    { isShelfEnabled: t } = e4(e),
                     n = (0, p.bG)([L.default], () => L.default.getCurrentUser()?.id ?? null),
                     { enabled: i } = V.useConfig({ location: en.rE.QUEST_HOME_MOBILE }),
                     { enabled: r } = F.NN.useConfig({ location: en.rE.QUEST_HOME_MOBILE });
@@ -378,39 +378,39 @@ function em(e) {
                 );
             })()),
             (n = s.useRef([])),
-            (i = s.useRef(c.sortMethod)),
-            (r = s.useRef(c.filters)),
+            (i = s.useRef(u.sortMethod)),
+            (r = s.useRef(u.filters)),
             (a = s.useRef(0)),
             (l = s.useRef(t)),
             s.useMemo(() => {
-                if (0 === u.length) return [];
+                if (0 === c.length) return [];
                 if (
                     n.current.length > 0 &&
-                    a.current === u.length &&
-                    i.current === c.sortMethod &&
-                    r.current === c.filters &&
+                    a.current === c.length &&
+                    i.current === u.sortMethod &&
+                    r.current === u.filters &&
                     l.current === t
                 )
                     return n.current;
-                let e = eA(u, c, t).map((e) => e.id);
+                let e = eA(c, u, t).map((e) => e.id);
                 return (
                     (n.current = e),
-                    (i.current = c.sortMethod),
-                    (r.current = c.filters),
-                    (a.current = u.length),
+                    (i.current = u.sortMethod),
+                    (r.current = u.filters),
+                    (a.current = c.length),
                     (l.current = t),
                     e
                 );
-            }, [u, c, t])),
+            }, [c, u, t])),
         I =
             ((o = s.useMemo(
                 () =>
-                    u.filter((e) => {
+                    c.filter((e) => {
                         let t = e.userStatus?.completedAt != null,
                             n = e.userStatus?.claimedAt != null;
                         return t && n;
                     }),
-                [u],
+                [c],
             )),
             (d = s.useRef([])),
             s.useMemo(() => {
@@ -426,7 +426,7 @@ function em(e) {
         m = [];
     for (let t of "all" === e ? h : I) {
         let n = A.get(t),
-            i = null != n && "all" === e && c.removeExpiredQuests && (0, z.Ic)(n) && !(0, $.GR)(n.userStatus);
+            i = null != n && "all" === e && u.removeExpiredQuests && (0, z.Ic)(n) && !(0, $.GR)(n.userStatus);
         null == n || i || m.push(n);
     }
     return { quests: m, excludedQuests: _, isFetchingCurrentQuests: E, hasFetched: f };
@@ -559,7 +559,7 @@ function ew(e) {
             handleResetStatusClick: () => (0, G.UZ)(e),
             handleResetDismissibilityClick: () => (0, G.Gt)(e),
             handleOverridePreviewClick: (t) => (0, G.L4)(t, e),
-            handleResetHasBeenSeenClick: () => (0, G.qV)(u.p.QUEST, [e]),
+            handleResetHasBeenSeenClick: () => (0, G.qV)(c.p.QUEST, [e]),
         }),
         [e],
     );
@@ -587,7 +587,7 @@ function ex(e) {
         [a, l] = s.useState(!1),
         o = (0, p.bG)([y.A], () => y.A.getAccounts()),
         d = (0, w.O)((e) => e.clearErrorHintsByType),
-        c = s.useCallback((e) => w.O.getState().setErrorHints(t, e), [t]);
+        u = s.useCallback((e) => w.O.getState().setErrorHints(t, e), [t]);
     return (
         s.useEffect(() => {
             d(t, E._.EXPIRED_CREDENTIAL);
@@ -598,11 +598,11 @@ function ex(e) {
                 (i?.(), l(!0));
                 let e = null;
                 try {
-                    ((e = await (0, G.vD)(t, n)), c(e.errorHints));
+                    ((e = await (0, G.vD)(t, n)), u(e.errorHints));
                 } finally {
                     (l(!1), r?.());
                 }
-            }, [a, i, r, n, t, c]),
+            }, [a, i, r, n, t, u]),
             startingConsoleQuest: a,
         }
     );
@@ -658,9 +658,9 @@ function eW(e, t) {
         l = r.includes(en.fO.CONSOLE),
         o = eL(e),
         d = eb(e),
-        u = s.useMemo(
+        c = s.useMemo(
             () =>
-                (0, c.YW)(t)
+                (0, u.YW)(t)
                     .with({ percentComplete: 0 }, () => null)
                     .with({ taskType: _.n.PLAY_ON_DESKTOP }, () => en.fO.DESKTOP)
                     .with({ taskType: _.n.PLAY_ACTIVITY }, () => en.fO.DESKTOP)
@@ -679,7 +679,7 @@ function eW(e, t) {
     return [
         s.useMemo(
             () =>
-                (0, c.YW)({ lastPlatformProgress: u, currentProgressingPlatform: E, selectedPlatform: n })
+                (0, u.YW)({ lastPlatformProgress: c, currentProgressingPlatform: E, selectedPlatform: n })
                     .with({ currentProgressingPlatform: en.fO.CONSOLE }, () => k.X0.CONSOLE)
                     .with({ currentProgressingPlatform: en.fO.DESKTOP }, () => k.X0.DESKTOP)
                     .with({ currentProgressingPlatform: null, lastPlatformProgress: en.fO.CONSOLE }, () => k.X0.CONSOLE)
@@ -705,7 +705,7 @@ function eW(e, t) {
                         () => (l && a ? k.X0.SELECT : l ? k.X0.CONSOLE : k.X0.DESKTOP),
                     )
                     .exhaustive(),
-            [l, a, u, E, n],
+            [l, a, c, E, n],
         ),
         r,
         i,
@@ -721,10 +721,10 @@ function eY(e) {
         l = _.o.DESKTOP.has(n.taskType) && n.percentComplete > 0,
         o = 0 === n.percentComplete,
         d = a && !s && !r && null == t && (l || (o && i === k.X0.DESKTOP)),
-        c = (0, M.HZ)() && d && !(0, Q.W1)(e),
-        u = (0, M.cX)() && n.taskType === _.n.STREAM_ON_DESKTOP && d,
+        u = (0, M.HZ)() && d && !(0, Q.W1)(e),
+        c = (0, M.cX)() && n.taskType === _.n.STREAM_ON_DESKTOP && d,
         E = [];
-    return (u && E.push(ea.intl.string(ea.t.MFGxFM)), c && E.push(ea.intl.string(ea.t.BV6xDm)), E);
+    return (c && E.push(ea.intl.string(ea.t.MFGxFM)), u && E.push(ea.intl.string(ea.t.BV6xDm)), E);
 }
 function eK(e) {
     return (0, p.bG)([x.A], () => x.A.quests).get(e) ?? null;
@@ -765,14 +765,14 @@ function ez(e) {
             [a, l, t, n, i],
         ),
         d = t ?? n,
-        c = s.useRef(null);
+        u = s.useRef(null);
     (s.useEffect(() => {
-        null != d && c.current !== r && (o(r, c.current), (c.current = r));
+        null != d && u.current !== r && (o(r, u.current), (u.current = r));
     }, [r, d, o]),
         s.useEffect(() => {
             if (null != d)
                 return () => {
-                    o(null, c.current);
+                    o(null, u.current);
                 };
         }, [d, o]));
 }
@@ -796,16 +796,16 @@ function eq(e) {
     if (null == i) return ea.intl.formatToPlainString(ea.t.l9uXL8, { decorationName: n });
     let o = ea.intl.formatToPlainString(ea.t.o97tNn, { rewardName: n }),
         d = ea.intl.formatToPlainString(ea.t.PkyRZo, { rewardName: n, expirationDate: r }),
-        c = ea.intl.formatToPlainString(ea.t.ie4YK0, { rewardName: n, duration: i }),
-        u = ea.intl.formatToPlainString(ea.t.yCpc0U, { duration: i, rewardName: n });
+        u = ea.intl.formatToPlainString(ea.t.ie4YK0, { rewardName: n, duration: i }),
+        c = ea.intl.formatToPlainString(ea.t.yCpc0U, { duration: i, rewardName: n });
     return s
         ? a
             ? l
                 ? o
-                : c
+                : u
             : l
               ? d
-              : u
+              : c
         : ea.intl.formatToPlainString(ea.t.tTlItm, { duration: i, decorationName: n });
 }
 function eQ(e) {
@@ -864,11 +864,11 @@ function e6(e) {
 function e5(e) {
     return s.useMemo(() => L.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
 }
-function e4(e, t) {
+function e8(e, t) {
     let n = e.userStatus?.completedAt != null;
     return e.userStatus?.enrolledAt != null && !n && Date.now() - new Date(e.userStatus?.enrolledAt).getTime() > t;
 }
-function e8(e) {
+function e4(e) {
     let t = (0, p.bG)([x.A], () => x.A.quests),
         n = e?.questIds;
     return s.useMemo(() => {

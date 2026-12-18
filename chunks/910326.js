@@ -1,13 +1,13 @@
-var r = n(173260),
-    i = Math.max;
-e.exports = function (e, t, n) {
+var e = n(173260),
+    a = Math.max;
+r.exports = function (r, t, n) {
     return (
-        (t = i(void 0 === t ? e.length - 1 : t, 0)),
+        (t = a(void 0 === t ? r.length - 1 : t, 0)),
         function () {
-            for (var a = arguments, o = -1, u = i(a.length - t, 0), s = Array(u); ++o < u;) s[o] = a[t + o];
+            for (var u = arguments, o = -1, c = a(u.length - t, 0), i = Array(c); ++o < c;) i[o] = u[t + o];
             o = -1;
-            for (var l = Array(t + 1); ++o < t;) l[o] = a[o];
-            return ((l[t] = n(s)), r(e, this, l));
+            for (var s = Array(t + 1); ++o < t;) s[o] = u[o];
+            return ((s[t] = n(i)), e(r, this, s));
         }
     );
 };

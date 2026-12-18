@@ -7,16 +7,16 @@ var i,
     l = n(157559),
     o = n(386723),
     d = n(495867),
-    c = n(528767),
-    u = n(129230),
+    u = n(528767),
+    c = n(129230),
     _ = n(856383),
     E = n(643501),
     f = n(652215),
     A = n(146587);
 function h(e, t) {
-    u.default.track(f.HAw.REMOTE_COMMAND_SENT, {
+    c.default.track(f.HAw.REMOTE_COMMAND_SENT, {
         command_type: e,
-        remote_platform: c.A.getSessionById(t)?.clientInfo?.os,
+        remote_platform: u.A.getSessionById(t)?.clientInfo?.os,
     });
 }
 async function I() {

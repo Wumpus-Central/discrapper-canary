@@ -6,8 +6,8 @@ var i = n(858899),
     l = n(625180),
     o = n(991690),
     d = n(439372),
-    c = n(462972),
-    u = n(308277),
+    u = n(462972),
+    c = n(308277),
     _ = n(95701),
     E = n(129230),
     f = n(91242),
@@ -23,15 +23,15 @@ class m extends d.A {
         },
         FRAME_LAUNCH: (e) => {
             let { applicationId: t, analyticsContext: n, surface: i } = e;
-            (0, I.A)(i) || (0, c.Pd)(t, n);
+            (0, I.A)(i) || (0, u.Pd)(t, n);
         },
         FRAME_LAUNCH_FAIL: (e) => {
             let { applicationId: t, error: n, analyticsContext: i, surface: r } = e;
-            (0, I.A)(r) || (0, c.ms)(t, n, i);
+            (0, I.A)(r) || (0, u.ms)(t, n, i);
         },
         FRAME_STOP: (e) => {
             let { applicationId: t, surface: n } = e;
-            (0, I.A)(n) || (0, c.iG)(t);
+            (0, I.A)(n) || (0, u.iG)(t);
         },
         VOICE_CHANNEL_SELECT: (e) => {
             this.handleVoiceChannelSelect(e);
@@ -64,7 +64,7 @@ class m extends d.A {
     };
     handleRPCDisconnect = (e) => {
         let { reason: t } = e;
-        if (null == t || !(0, u.A)(e)) return;
+        if (null == t || !(0, c.A)(e)) return;
         let n = f.A.getFrameByEmbeddedContext(e.context, e.source.iframeId);
         null != n &&
             ((0, A.A)(n.id),

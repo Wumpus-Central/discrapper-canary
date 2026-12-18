@@ -17,12 +17,12 @@ var i = n(284009),
     l = n(786661),
     o = n(510373),
     d = n(107823),
-    c = n(405956),
-    u = n(45926),
+    u = n(405956),
+    c = n(45926),
     _ = n(557329),
     E = n(781183),
     f = n(696016);
-let A = [l.E, o.e, d.S, c.P];
+let A = [l.E, o.e, d.S, u.P];
 function h(e, t) {
     if (null == e) return;
     let n = A.find((t) => t.applicationIds.includes(e));
@@ -41,8 +41,8 @@ function p(e) {
 function m(e, t, n, i) {
     let l,
         o = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-        { requestedCount: d = 3, preTrimmedSignalsByFilepath: c, debug: A = !1 } = o,
-        I = { ...(0, u.A)(), ...o.config },
+        { requestedCount: d = 3, preTrimmedSignalsByFilepath: u, debug: A = !1 } = o,
+        I = { ...(0, c.A)(), ...o.config },
         m = [],
         g = [...t.gameEventData].sort((e, t) => e.timestamp_ms - t.timestamp_ms),
         T = h(i, g),
@@ -72,7 +72,7 @@ function m(e, t, n, i) {
         let l = i.decision.timestamp,
             o = l - i.length;
         function v(e, n) {
-            let a = c?.[i.filepath],
+            let a = u?.[i.filepath],
                 s = {};
             if (null != a) {
                 let t = 1e3 * Math.floor(o / 1e3);
@@ -120,19 +120,19 @@ function m(e, t, n, i) {
                     }
                     return a;
                 })(s),
-                u = Object.keys(d),
+                c = Object.keys(d),
                 _ = [],
                 E = [],
                 f = [];
-            for (let e of u) {
+            for (let e of c) {
                 let t = d[e];
                 (_.push(t.laughterData.map((e) => e.value)),
                     E.push(t.shoutingData.map((e) => e.value)),
                     f.push(t.rmsData.map((e) => e.value)));
             }
-            let A = u.length > 0 ? d[u[0]] : void 0;
+            let A = c.length > 0 ? d[c[0]] : void 0;
             return {
-                userIds: u,
+                userIds: c,
                 pLaughter: _,
                 pShouting: E,
                 rms: f,
@@ -140,16 +140,16 @@ function m(e, t, n, i) {
                 chunkCount: A?.laughterData.length ?? 0,
             };
         }
-        let { startMs: d, endMs: u } = p(i),
-            { userIds: h, pLaughter: g, pShouting: T, rms: S, gridStartMs: R, chunkCount: y } = v(d, u),
+        let { startMs: d, endMs: c } = p(i),
+            { userIds: h, pLaughter: g, pShouting: T, rms: S, gridStartMs: R, chunkCount: y } = v(d, c),
             P = h.indexOf(n),
-            M = (0, s.pY)(O, d, u),
+            M = (0, s.pY)(O, d, c),
             U = M.filter(D);
         null != R &&
             y > 0 &&
             U.length > 0 &&
             (e = U.map((e) => Math.max(0, Math.min(y - 1, Math.round((e.timestamp_ms - R) / 1e3)))));
-        let w = (0, a.C0)(t.participationByClipId[i.id], { startMs: d, endMs: u }),
+        let w = (0, a.C0)(t.participationByClipId[i.id], { startMs: d, endMs: c }),
             G = (function (e, t) {
                 let n,
                     { pLaughter: i, pShouting: r, rms: a, main: s, gameEventChunks: l } = e,
@@ -170,10 +170,10 @@ function m(e, t, n, i) {
                         },
                     };
                 let d = (0, _.br)(i, t, t.laughterEventThreshold),
-                    c = (0, _.br)(r, t, t.shoutingEventThreshold),
-                    u = t.requireAttribution ? (0, _.bU)(a, t) : void 0,
-                    E = null != u ? (0, _.ei)(d, u) : d,
-                    f = null != u ? (0, _.ei)(c, u) : c,
+                    u = (0, _.br)(r, t, t.shoutingEventThreshold),
+                    c = t.requireAttribution ? (0, _.bU)(a, t) : void 0,
+                    E = null != c ? (0, _.ei)(d, c) : d,
+                    f = null != c ? (0, _.ei)(u, c) : u,
                     A = (0, _.v$)(a, t),
                     h = (0, _.Dk)(E, A),
                     I = (0, _.Dk)(f, A),
@@ -185,7 +185,7 @@ function m(e, t, n, i) {
                     T = t.gameEventsAsReactionAnchors && null != l ? l.map((e) => ({ tStart: e, tEnd: e })) : [],
                     S = (0, _.Mf)([...m, ...T], t.eventChainGapChunks),
                     N = (0, _.tf)(S, h, I, s, t),
-                    { laughter: C, shouting: O } = (0, _.Lj)(d, c, a, t),
+                    { laughter: C, shouting: O } = (0, _.Lj)(d, u, a, t),
                     { coOccurrenceScore: R, coContribPerChunk: y } = (0, _.k0)(C, O, t),
                     L = p,
                     b = N;

@@ -1,4 +1,4 @@
-n.d(t, { AU: () => u, DH: () => _, xb: () => E });
+n.d(t, { AU: () => c, DH: () => _, xb: () => E });
 var i = n(319060),
     r = n(155718);
 (n(323874), n(14289), n(35956));
@@ -6,19 +6,19 @@ var a = n(776231),
     s = n(486020),
     l = n(652215);
 let { API_ENDPOINT: o, CDN_HOST: d } = window.GLOBAL_ENV;
-var c = n(146587);
-function u() {
-    return { id: 0, name: c.intl.string(c.t.E407b7) };
+var u = n(146587);
+function c() {
+    return { id: 0, name: u.intl.string(u.t.E407b7) };
 }
 function _(e) {
     let { itemId: t, hash: n, containerWidth: r = parseFloat(i.A.APPLICATION_DIRECTORY_CONTENT_MAX_WIDTH) } = e;
     return (function (e) {
         let { itemId: t, hash: n, containerWidth: i = 1024 } = e,
             r = new URLSearchParams({ size: (0, a.kr)(i * (0, a.mZ)()).toString() }).toString(),
-            c = s.QB ? "webp" : "png";
+            u = s.QB ? "webp" : "png";
         return null != d
-            ? `https://${d}/app-assets/application-directory/collection-items/${t}/${n}.${c}?${r}`
-            : `${location.protocol}${o}${l.Rsh.APPLICATION_DIRECTORY_COLLECTION_ITEM_IMAGE(t, n, c)}?${r}`;
+            ? `https://${d}/app-assets/application-directory/collection-items/${t}/${n}.${u}?${r}`
+            : `${location.protocol}${o}${l.Rsh.APPLICATION_DIRECTORY_COLLECTION_ITEM_IMAGE(t, n, u)}?${r}`;
     })({ itemId: t, hash: n, containerWidth: r });
 }
 function E(e) {

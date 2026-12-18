@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(919395),
     o = n(486020),
     d = n(927578),
-    c = n(289173),
-    u = n(682901);
+    u = n(289173),
+    c = n(682901);
 function _(e, t) {
     return null == t || "" === t ? e : t;
 }
@@ -58,13 +58,13 @@ class E {
         return this._userProfile.widgets;
     }
     get gameWidgets() {
-        return this._userProfile.widgets?.filter(c.fu);
+        return this._userProfile.widgets?.filter(u.fu);
     }
     get primaryColor() {
         return this.themeColors?.[0] ?? this.accentColor;
     }
     get canUsePremiumProfileCustomization() {
-        return d.Ay.isPremiumAtLeast(this.premiumType, u.PremiumTypes.TIER_2);
+        return d.Ay.isPremiumAtLeast(this.premiumType, c.PremiumTypes.TIER_2);
     }
     get canEditThemes() {
         return this.canUsePremiumProfileCustomization;

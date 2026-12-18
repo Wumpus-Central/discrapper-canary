@@ -6,20 +6,20 @@ var i = n(821578),
     l = n(495867),
     o = n(977997),
     d = n(129230),
-    c = n(558076),
-    u = n(996512),
+    u = n(558076),
+    c = n(996512),
     _ = n(652215);
 function E(e) {
     let { userId: t, guildId: n, channelId: r } = e,
         l = t ?? a.default.getId(),
-        o = c.A.getRoomUsers(r);
+        o = u.A.getRoomUsers(r);
     return {
         user_id: l,
         guild_id: null != n ? n : (s.A.getChannel(r)?.getGuildId() ?? void 0),
         channel_id: r,
         guild_room_user_count: o.size,
         guild_room_user_connected: o.has(l),
-        guild_room_background: c.A.getRoom(r)?.background ?? i.I.DEFAULT,
+        guild_room_background: u.A.getRoom(r)?.background ?? i.I.DEFAULT,
     };
 }
 function f(e, t) {
@@ -106,7 +106,7 @@ n.d(
                 let o, d, f, A;
                 r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_SEAT_SELECTED, {
                     ...E(s),
-                    seat_name: (0, u.r)(i, t, s.channelId)?.name ?? "",
+                    seat_name: (0, c.r)(i, t, s.channelId)?.name ?? "",
                     seat_position_v2: [t.x, t.y],
                     seat_id: i,
                     update_reason: t.x !== n?.x || t.y !== n?.y || i !== a ? "default" : "user_selected",
@@ -115,9 +115,9 @@ n.d(
                     (d = []),
                     (f = []),
                     (A = []),
-                    c.A.getRoomUsers(l).forEach((e, t) => {
+                    u.A.getRoomUsers(l).forEach((e, t) => {
                         (o.push(t),
-                            d.push((0, u.r)(e.seat, e.position, l)?.name ?? ""),
+                            d.push((0, c.r)(e.seat, e.position, l)?.name ?? ""),
                             f.push(e.position.x),
                             A.push(e.position.y));
                     }),
@@ -135,7 +135,7 @@ n.d(
             r.Ay.trackWithMetadata(_.HAw.GUILD_ROOM_USER_DISCONNECTED, {
                 ...E(e),
                 voice_state_count: Object.keys(o.A.getVoiceStatesForChannel(e.channelId)).length,
-                voice_media_session_id: c.A.getMediaSessionId(e.channelId),
+                voice_media_session_id: u.A.getMediaSessionId(e.channelId),
             });
         },
         iY: function (e) {

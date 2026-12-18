@@ -5,27 +5,27 @@ var i = n(855986),
     l = n(287809),
     o = n(661191);
 let d = {};
-function c(e) {
+function u(e) {
     let { threads: t, firstMessages: n } = e;
     if (null == n) return !1;
     for (let e of t) d[e.id] = { loaded: !0, firstMessage: null };
-    for (let e of n) u(e.channel_id, e);
+    for (let e of n) c(e.channel_id, e);
 }
-function u(e, t) {
+function c(e, t) {
     let n = null == t ? null : (0, a.rh)(t);
     d[e] = { loaded: !0, firstMessage: n };
 }
 function _(e) {
     let { type: t, channelId: n, messageId: i, userId: r, emoji: a, optimistic: s, reactionType: o } = e,
-        c = d[n];
-    if (null == c || null == c.firstMessage || i !== c.firstMessage.id) return !1;
-    let u = l.default.getCurrentUser(),
-        _ = null != u && u.id === r;
+        u = d[n];
+    if (null == u || null == u.firstMessage || i !== u.firstMessage.id) return !1;
+    let c = l.default.getCurrentUser(),
+        _ = null != c && c.id === r;
     if (s && !_) return !1;
-    ((d[n] = { ...c }),
+    ((d[n] = { ...u }),
         "MESSAGE_REACTION_ADD" === t
-            ? (d[n].firstMessage = c.firstMessage.addReaction(a, _, { colors: e.colors, reactionType: o }))
-            : (d[n].firstMessage = c.firstMessage.removeReaction(a, _, o)));
+            ? (d[n].firstMessage = u.firstMessage.addReaction(a, _, { colors: e.colors, reactionType: o }))
+            : (d[n].firstMessage = u.firstMessage.removeReaction(a, _, o)));
 }
 class E extends i.Ay.Store {
     static displayName = "ForumPostMessagesStore";
@@ -46,7 +46,7 @@ let f = new E(r.h, {
     MESSAGE_CREATE: function (e) {
         if (e.isPushNotification || e.message.id !== o.default.castChannelIdAsMessageId(e.message.channel_id))
             return !1;
-        u(e.message.channel_id, e.message);
+        c(e.message.channel_id, e.message);
     },
     MESSAGE_UPDATE: function (e) {
         if (e.message.id !== e.message.channel_id) return !1;
@@ -89,10 +89,10 @@ let f = new E(r.h, {
     },
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e;
-        for (let e in t) u(e, t[e].first_message);
+        for (let e in t) c(e, t[e].first_message);
     },
-    LOAD_THREADS_SUCCESS: c,
-    LOAD_ARCHIVED_THREADS_SUCCESS: c,
+    LOAD_THREADS_SUCCESS: u,
+    LOAD_ARCHIVED_THREADS_SUCCESS: u,
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { channelId: t, messages: n } = e,
             i = n[n.length - 1];

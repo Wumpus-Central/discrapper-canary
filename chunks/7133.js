@@ -6,8 +6,8 @@ var i = n(536637),
     l = n(310507),
     o = n(835095),
     d = n(832946),
-    c = n(682901);
-let u = Object.freeze({
+    u = n(682901);
+let c = Object.freeze({
     PAYMENT_SOURCE_REQUIRED: 1,
     EXISTING_PREMIUM_SUBSCRIPTION_DISALLOWED: 2,
     NOT_SELF_REDEEMABLE: 4,
@@ -91,13 +91,13 @@ class _ extends s.A {
         return null != this.subscriptionPlanId;
     }
     get premiumSubscriptionType() {
-        return this.isSubscription ? (c.WN[this.skuId] ?? null) : null;
+        return this.isSubscription ? (u.WN[this.skuId] ?? null) : null;
     }
     get isSelfRedeemable() {
-        return !(0, a.Lt)(this.flags, u.NOT_SELF_REDEEMABLE);
+        return !(0, a.Lt)(this.flags, c.NOT_SELF_REDEEMABLE);
     }
     get isExistingPremiumSubscriptionDisallowed() {
-        return (0, a.Lt)(this.flags, u.EXISTING_PREMIUM_SUBSCRIPTION_DISALLOWED);
+        return (0, a.Lt)(this.flags, c.EXISTING_PREMIUM_SUBSCRIPTION_DISALLOWED);
     }
     get analyticsData() {
         return { gift_code: this.code, gift_code_max_uses: this.maxUses };

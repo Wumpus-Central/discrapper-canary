@@ -6,8 +6,8 @@ var i = n(882035),
     l = n(620632),
     o = n(451988),
     d = n(73153),
-    c = n(715314),
-    u = n(45143),
+    u = n(715314),
+    c = n(45143),
     _ = n(870570),
     E = n(392121),
     f = n(199773),
@@ -210,10 +210,10 @@ function U() {
 class w extends s.Ay.Store {
     static displayName = "DismissibleContentShownStateStore";
     initialize() {
-        (this.waitFor(f.A, c.A, _.A), this.syncWith([c.A, _.A], () => this.setHasRequiredAction()));
+        (this.waitFor(f.A, u.A, _.A), this.syncWith([u.A, _.A], () => this.setHasRequiredAction()));
     }
     setHasRequiredAction() {
-        T = (0, u.A)(c.A, _.A);
+        T = (0, c.A)(u.A, _.A);
     }
 }
 (new w(d.h, { CONNECTION_OPEN: () => U(), LOGOUT: () => U() }),

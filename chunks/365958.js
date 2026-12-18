@@ -6,8 +6,8 @@ var i = n(90644),
     l = n(587895),
     o = n(71393),
     d = n(287809),
-    c = n(499466),
-    u = n(201718),
+    u = n(499466),
+    c = n(201718),
     _ = n(253932),
     E = n(619019),
     f = n(46653),
@@ -21,7 +21,7 @@ async function m() {
         S = (0, p.A)(m, g, { withMutualFriends: !0, withMutualGuilds: !0, waitForRefetch: !1, ...T });
     if (T?.type !== "popout" && T?.type !== "account_popout") return void (await S);
     !(function (e) {
-        if (d.default.getUser(e)?.bot !== !0 || !(0, c.OC)(Object.values(o.A.getGuilds()), "preloadConjureBotProfile"))
+        if (d.default.getUser(e)?.bot !== !0 || !(0, u.OC)(Object.values(o.A.getGuilds()), "preloadConjureBotProfile"))
             return;
         let t = l.A.getAppIdForBotUserId(e) ?? e;
         l.A.isHydrated(t) ||
@@ -33,7 +33,7 @@ async function m() {
                 } catch {}
             })(t);
     })(m);
-    let N = u.P.fetchMany([m]),
+    let N = c.P.fetchMany([m]),
         C = (async function () {
             let e = _.Q_.getSetting(),
                 t = [(0, r.Wq)()];

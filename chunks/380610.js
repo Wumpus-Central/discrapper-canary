@@ -6,9 +6,9 @@ var i = n(664294),
     l = n(723702),
     o = n(998218),
     d = n(94977),
-    c = n(986238);
-let u,
-    _ = (0, l.m0)() ? u.Version.split(" - ")[0] : (0, l.un)() ? u.Version : void 0;
+    u = n(986238);
+let c,
+    _ = (0, l.m0)() ? c.Version.split(" - ")[0] : (0, l.un)() ? c.Version : void 0;
 function E(e) {
     return `${location.protocol}//${location.host}${e}`;
 }
@@ -32,7 +32,7 @@ n.d(
     {
         DI: function () {
             try {
-                let e = i.q(window.document.cookie)[c.ZR];
+                let e = i.q(window.document.cookie)[u.ZR];
                 if (null == e) return {};
                 return JSON.parse(atob(e.substring(e.indexOf(".") + 1))).$meta.experiments ?? {};
             } catch (e) {
@@ -82,7 +82,7 @@ n.d(
                   ));
         },
         kK: function () {
-            return -1 !== window.document.cookie.indexOf(`${c.ZR}=`);
+            return -1 !== window.document.cookie.indexOf(`${u.ZR}=`);
         },
         qU: function (e) {
             if ((0, d.e)(e)) return { payload: new URL(e).searchParams.get("s"), url: e };

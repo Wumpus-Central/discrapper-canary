@@ -7,12 +7,12 @@ var a = n(594061),
     l = n(287809),
     o = n(329551),
     d = n(965162),
-    c = n(146587);
-class u extends i.$F {
+    u = n(146587);
+class c extends i.$F {
     constructor(e, t) {
-        super(e, t, c.intl.string(c.t.Mt8yDB));
+        super(e, t, u.intl.string(u.t.Mt8yDB));
         let n = this.getFieldErrors("asset");
-        null != n && n[0]?.code === "BINARY_TYPE_MAX_SIZE" && (this.message = c.intl.string(c.t.mrlScX));
+        null != n && n[0]?.code === "BINARY_TYPE_MAX_SIZE" && (this.message = u.intl.string(u.t.mrlScX));
     }
 }
 var _ = n(652215);
@@ -33,7 +33,7 @@ async function f(e, t, n) {
         });
         return (r.h.dispatch({ type: "VIDEO_FILTER_ASSET_UPLOAD_SUCCESS", videoFilterAsset: a.body }), a.body);
     } catch (e) {
-        throw new u(e);
+        throw new c(e);
     }
 }
 async function A(e) {

@@ -18,13 +18,13 @@ function d(e) {
             });
         }));
 }
-class c extends i.Ay.Store {
+class u extends i.Ay.Store {
     static displayName = "SearchMessageStore";
     getMessage(e, t) {
         return l[o({ id: e, channel_id: t })];
     }
 }
-let u = new c(r.h, {
+let c = new u(r.h, {
     SEARCH_MESSAGES_SUCCESS: d,
     MOD_VIEW_SEARCH_MESSAGES_SUCCESS: d,
     MESSAGE_UPDATE: function (e) {
@@ -47,4 +47,4 @@ let u = new c(r.h, {
         null != r && (l[i] = (0, s.T)(r));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });
