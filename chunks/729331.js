@@ -53,42 +53,47 @@ function Y(t) {
         [d, x] = l.useState(!1),
         m = "mode_picker" === n,
         f = "expressive_non_nitro" === n,
-        { markActedOn: h, logUpsellAction: g } = (function (t, n) {
+        {
+            analyticsLocations: h,
+            markActedOn: g,
+            logUpsellAction: v,
+        } = (function (t, n) {
             let e = "expressive_non_nitro" === t,
-                { trackViewed: i, trackInteracted: r } = (0, O.r)(
-                    z.e.AUTOCLIPS_EA_LAUNCH_ANNOUNCEMENT_UPSELL,
-                    y.A.CLIPS_EA_LAUNCH_ANNOUNCEMENT,
-                ),
-                s = l.useRef(!1);
+                {
+                    analyticsLocations: i,
+                    trackViewed: r,
+                    trackInteracted: s,
+                } = (0, O.r)(z.e.AUTOCLIPS_EA_LAUNCH_ANNOUNCEMENT_UPSELL, y.A.CLIPS_EA_LAUNCH_ANNOUNCEMENT),
+                a = l.useRef(!1);
             l.useEffect(() => {
                 if (e)
                     return (
-                        i(n),
+                        r(n),
                         () => {
-                            s.current || r("close");
+                            a.current || s("close");
                         }
                     );
-            }, [e, n, i, r]);
-            let a = l.useCallback(() => {
-                    s.current = !0;
+            }, [e, n, r, s]);
+            let o = l.useCallback(() => {
+                    a.current = !0;
                 }, []),
-                o = l.useCallback(
+                c = l.useCallback(
                     function (t) {
                         let n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : null;
-                        (a(), e && r(t, n));
+                        (o(), e && s(t, n));
                     },
-                    [e, a, r],
+                    [e, o, s],
                 );
-            return { markActedOn: a, logUpsellAction: o };
+            return { analyticsLocations: i, markActedOn: o, logUpsellAction: c };
         })(n, e);
-    async function v() {
-        (h(), await r(), (0, k.openUserSettings)(_.WebUserSettings.CLIPS_PANEL));
+    async function j() {
+        (g(), await r(), (0, k.openUserSettings)(_.WebUserSettings.CLIPS_PANEL));
     }
     return (0, i.jsxs)(i.Fragment, {
         children: [
             (0, i.jsx)(Z, {
                 onPlay: function () {
-                    g("watch_video");
+                    v("watch_video");
                 },
             }),
             (0, i.jsxs)("div", {
@@ -109,18 +114,20 @@ function Y(t) {
                                   }
                                   c(!1);
                               },
-                              onSettings: v,
+                              onSettings: j,
                           })
                         : (0, i.jsx)(K, {}),
                     (0, i.jsx)(J, {
                         variant: n,
                         onConfirm: async function () {
-                            (h(), await r());
+                            (g(), await r());
                         },
                         onCheckItOut: async function () {
-                            (g("nitro_home", "nitro_home"), await r(), f ? (0, E.x)() : (0, M.p)());
+                            (v("nitro_home", "nitro_home"),
+                                await r(),
+                                f ? (0, E.x)() : (0, M.p)({ analyticsLocations: h }));
                         },
-                        onSettings: v,
+                        onSettings: j,
                     }),
                 ],
             }),

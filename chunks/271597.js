@@ -7,15 +7,14 @@ n.d(
     t,
     {},
     {
-        p: function () {
-            let { initialEditingClipId: e, selectedGameId: t } =
-                    arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-                { resetAll: a, setGameFacet: o } = s.P.getState();
-            (a(),
-                null != t && o(t),
+        p: function (e) {
+            let { analyticsLocations: t, initialEditingClipId: a, selectedGameId: o } = e,
+                { resetAll: c, setGameFacet: d } = s.P.getState();
+            (c(),
+                null != o && d(o),
                 (0, r.mM)(
                     async () => {
-                        let { default: t } = await Promise.all([
+                        let { default: e } = await Promise.all([
                             n.e(409495),
                             n.e(685432),
                             n.e(224529),
@@ -59,7 +58,7 @@ n.d(
                             n.e(520342),
                             n.e(270933),
                         ]).then(n.bind(n, 526452));
-                        return (n) => (0, i.jsx)(t, { initialEditingClipId: e, ...n });
+                        return (n) => (0, i.jsx)(e, { analyticsLocations: t, initialEditingClipId: a, ...n });
                     },
                     { modalKey: l.nm },
                 ));

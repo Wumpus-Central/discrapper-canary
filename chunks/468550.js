@@ -25,13 +25,8 @@ function u(e) {
 function _() {
     o.setState({ isOpen: !1, openedAt: null, applicationId: null, storageNoticeTrigger: null });
 }
-function E(e, t) {
-    a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_ACTION, {
-        ...(0, s.lc)(),
-        prompt_type: e,
-        trigger: t,
-        action: "dismiss",
-    });
+function E(e, t, n) {
+    a.default.track(l.HAw.CLIPS_STORAGE_PROMPT_ACTION, { ...(0, s.lc)(), prompt_type: e, trigger: t, action: n });
 }
 n.d(
     t,
@@ -50,10 +45,10 @@ n.d(
         },
         I: function () {
             let { isOpen: e, storageNoticeTrigger: t } = o.getState();
-            (e && null != t && E("post_session_disk_space_notice", t), _());
+            (e && null != t && E("post_session_disk_space_notice", t, "dismiss"), _());
         },
         Lg: function () {
-            (o.getState().showDiskFullPopover && E("disk_full_popover", "free_space"), d());
+            (o.getState().showDiskFullPopover && E("disk_full_popover", "free_space", "dismiss"), d());
         },
         M8: function (e) {
             let { storageNoticeTrigger: t = null } =
@@ -83,6 +78,7 @@ n.d(
         XD: function () {
             o.setState({ showDiskFullPopover: !0 });
         },
+        aQ: E,
         fk: c,
         h8: function () {
             o.setState({ largeLibraryPopover: null, largeLibraryPopoverShownInfo: null });

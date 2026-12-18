@@ -21080,7 +21080,10 @@ let _V = (0, S.E2)(f.WebUserSettings.CLIPS_CAPTURE_MODE, {
                               id: "clips-library",
                               text: V.intl.string(_o.default["5pE8FG"]),
                               variant: "secondary",
-                              onClick: () => void ((0, rJ.kB)(_a.nm) ? (0, _x.g)() : (0, _T.p)()),
+                              onClick: () =>
+                                  void ((0, rJ.kB)(_a.nm)
+                                      ? (0, _x.g)()
+                                      : (0, _T.p)({ analyticsLocations: [tH.A.CLIPS_SETTINGS] })),
                           },
                       ],
                   }

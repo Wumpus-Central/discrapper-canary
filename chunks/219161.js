@@ -1,38 +1,39 @@
-var i = e(477900),
-    a = e(582128),
-    n = e(855986),
-    p = e(419490),
-    o = e(111994),
-    c = e(526452),
-    s = e(311043),
-    u = e(288366);
-e.d(
+var i = a(477900),
+    e = a(582128),
+    n = a(855986),
+    o = a(419490),
+    c = a(111994),
+    p = a(526452),
+    s = a(311043),
+    u = a(288366);
+a.d(
     t,
     {},
     {
         default: function (l) {
-            let { onPick: t, ...e } = l,
-                d = (0, n.cf)([p.Ay, s.A], () => {
+            let { onPick: t, analyticsLocations: a, ...d } = l,
+                r = (0, n.cf)([o.Ay, s.A], () => {
                     let l = {};
-                    for (let t of Object.values(p.Ay.getClips()))
+                    for (let t of Object.values(o.Ay.getClips()))
                         null != t.applicationId && (l[t.applicationId] = s.A.getGame(t.applicationId) ?? null);
                     return l;
                 }),
-                r = (0, n.bG)([p.Ay], () => p.Ay.getSettings().showPovClipsInGallery),
-                A = a.useCallback(
-                    (l) => (0, u.A)(l, null != l.applicationId ? (d[l.applicationId] ?? null) : null, r),
-                    [d, r],
+                A = (0, n.bG)([o.Ay], () => o.Ay.getSettings().showPovClipsInGallery),
+                k = e.useCallback(
+                    (l) => (0, u.A)(l, null != l.applicationId ? (r[l.applicationId] ?? null) : null, A),
+                    [r, A],
                 ),
-                [k] = a.useState(() => (Object.values(p.Ay.getClips()).some(A) ? o.oH.ALL_CLIPS : o.oH.HOME));
-            return (0, i.jsx)(c.default, {
-                ...e,
-                initialMainLink: k,
+                [C] = e.useState(() => (Object.values(o.Ay.getClips()).some(k) ? c.oH.ALL_CLIPS : c.oH.HOME));
+            return (0, i.jsx)(p.default, {
+                ...d,
+                analyticsLocations: a,
+                initialMainLink: C,
                 picker: {
                     onPick: (l) => {
-                        (t(l), e.onClose());
+                        (t(l), d.onClose());
                     },
-                    action: o.qh.UPLOAD,
-                    filterClip: A,
+                    action: c.qh.UPLOAD,
+                    filterClip: k,
                     allowMultiSelect: !1,
                 },
             });

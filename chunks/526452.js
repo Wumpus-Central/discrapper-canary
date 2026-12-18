@@ -26,8 +26,8 @@ var n = l(477900),
     I = l(429913),
     S = l(769015),
     L = l(287809),
-    w = l(723702),
-    _ = l(419490),
+    _ = l(723702),
+    w = l(419490),
     P = l(424739),
     M = l(415132),
     D = l(554146),
@@ -244,7 +244,7 @@ var eI = l(783977),
 function eL() {
     ek(ej.WebUserSettings.CLIPS_PANEL);
 }
-function ew(e) {
+function e_(e) {
     let { icon: t, title: l, body: a } = e;
     return (0, n.jsxs)("div", {
         className: eS.Lw,
@@ -260,22 +260,22 @@ function ew(e) {
         ],
     });
 }
-function e_(e) {
+function ew(e) {
     let { className: t } = e;
     return (0, n.jsxs)("div", {
         className: s()(eS.Mh, t),
         children: [
-            (0, n.jsx)(ew, {
+            (0, n.jsx)(e_, {
                 icon: U.ClipsAutoIcon,
                 title: $.default["0+BIHX"],
                 body: B.intl.string($.default["tCTA+W"]),
             }),
-            (0, n.jsx)(ew, {
+            (0, n.jsx)(e_, {
                 icon: em.GameControllerIcon,
                 title: $.default["x/w6AN"],
                 body: B.intl.string($.default.D4abD6),
             }),
-            (0, n.jsx)(ew, {
+            (0, n.jsx)(e_, {
                 icon: eI.FiltersHorizontalIcon,
                 title: $.default.EA8ENs,
                 body: B.intl.format($.default.PvfGzE, { onClipsSettingsClick: eL }),
@@ -371,7 +371,7 @@ function eO(e) {
                               className: eD.SO,
                               children: (0, n.jsx)(eC.A, { onEnableClips: i ? r : void 0 }),
                           }),
-                      l && !t && (i ? (0, n.jsx)(e_, { className: eD.Mh }) : (0, n.jsx)(eR, {})),
+                      l && !t && (i ? (0, n.jsx)(ew, { className: eD.Mh }) : (0, n.jsx)(eR, {})),
                   ],
               }),
           });
@@ -514,7 +514,7 @@ function tg(e) {
     let { actionsDisabled: t, isNew: i, onClick: r, onEdit: o, gridItemProps: d } = e,
         u = (0, e7.Y_)(),
         m = !0 === u.pending,
-        h = (0, c.bG)([_.Ay], () => _.Ay.isClipExporting(u.id)),
+        h = (0, c.bG)([w.Ay], () => w.Ay.isClipExporting(u.id)),
         f = t || m || h,
         x = m || h,
         { analyticsLocations: g } = (0, E.Ay)(N.A.CLIPS_GALLERY_ITEM),
@@ -523,14 +523,14 @@ function tg(e) {
         C = null != v ? (0, th.$)(v.action).label : void 0,
         [k, I] = a.useState(!1),
         [S, L] = a.useState(!1),
-        [w, P] = a.useState(!1),
+        [_, P] = a.useState(!1),
         [M, D] = a.useState(!1),
         [T, R] = a.useState(0),
         O = p.has(u.id),
         U = u.type === eE.nQ.SCREENSHOT,
         H = "auto" === u.clipMethod,
         G = (0, c.bG)([A.Ay], () => A.Ay.keyboardModeEnabled),
-        F = (S || k || (w && G)) && !O,
+        F = (S || k || (_ && G)) && !O,
         z = a.useCallback(() => P(!0), []),
         V = a.useCallback((e) => {
             e.currentTarget.contains(e.relatedTarget) || P(!1);
@@ -562,7 +562,7 @@ function tg(e) {
                 let t =
                     y && p.size > 0
                         ? Array.from(p)
-                              .map((e) => _.Ay.getClipById(e))
+                              .map((e) => w.Ay.getClipById(e))
                               .filter(e9.Vq)
                         : [u];
                 (0, eW.L3)(
@@ -1012,8 +1012,8 @@ var tN = l(91440),
 function tk(e) {
     let { filteredClips: t, totalClipCount: l, onClipClick: i, onEdit: s, isLoading: r, topInset: o = 0 } = e,
         [d, u] = a.useState({ width: 0, height: 0 }),
-        m = (0, c.yK)([_.Ay], () => _.Ay.getNewClipIds()),
-        f = (0, c.bG)([_.Ay], () => _.Ay.getExportingClipIds().size > 0),
+        m = (0, c.yK)([w.Ay], () => w.Ay.getNewClipIds()),
+        f = (0, c.bG)([w.Ay], () => w.Ay.getExportingClipIds().size > 0),
         x = (0, eP.P)((e) => e.activeMainLink),
         p = (0, eP.P)((e) => e.gameFacet),
         j = (0, eP.P)((e) => e.clippedWithFacet),
@@ -1090,7 +1090,7 @@ function tk(e) {
         ),
         {
             getContainerProps: L,
-            getItemProps: w,
+            getItemProps: _,
             getRowProps: P,
         } = (0, ei.A)({ navId: E, columnCounts: I, prepareFocus: S }),
         M = a.useMemo(() => y.map((e) => Math.ceil(e.clips.length / N)), [y, N]),
@@ -1138,7 +1138,7 @@ function tk(e) {
                                             onClick: i ?? s,
                                             onEdit: s,
                                             clip: t,
-                                            gridItemProps: w(l, e),
+                                            gridItemProps: _(l, e),
                                         }),
                                     },
                                     `${R ?? "static"}:${t.id}`,
@@ -1149,7 +1149,7 @@ function tk(e) {
                     `row-${l}-${a}`,
                 );
             },
-            [y, N, C, f, m, i, s, P, w, O, R],
+            [y, N, C, f, m, i, s, P, _, O, R],
         ),
         H = a.useCallback(
             (e) => {
@@ -1208,8 +1208,8 @@ function tk(e) {
 var tI = l(405433),
     tS = l(241326),
     tL = l(27232),
-    tw = l(505930),
-    t_ = l(322911);
+    t_ = l(505930),
+    tw = l(322911);
 function tP(e) {
     let {
             selectedCount: t,
@@ -1235,19 +1235,19 @@ function tP(e) {
     return (0, n.jsxs)("div", {
         "aria-label": B.intl.string(B.t.z2jK6X),
         role: "region",
-        className: t_.M0,
+        className: tw.M0,
         children: [
             (0, n.jsxs)("div", {
-                className: t_.h5,
+                className: tw.h5,
                 children: [
                     (0, n.jsx)(g.E, {
                         variant: "body-sm/medium",
                         color: "text-default",
                         children: B.intl.format($.default.cSfYIv, { count: t }),
                     }),
-                    (0, n.jsx)("span", { className: t_.Om, "aria-hidden": "true" }),
+                    (0, n.jsx)("span", { className: tw.Om, "aria-hidden": "true" }),
                     (0, n.jsx)(eV.D, {
-                        className: t_.IU,
+                        className: tw.IU,
                         onClick: a,
                         children: (0, n.jsx)(g.E, {
                             variant: "body-sm/medium",
@@ -1258,7 +1258,7 @@ function tP(e) {
                 ],
             }),
             (0, n.jsxs)("div", {
-                className: t_.o1,
+                className: tw.o1,
                 children: [
                     (0, n.jsx)(p.m, {
                         text: B.intl.string(B.t.oyYWHE),
@@ -1277,7 +1277,7 @@ function tP(e) {
                             text: u,
                             children: (0, n.jsx)(j.K, {
                                 onClick: i,
-                                icon: l ? tL.StarIcon : tw.StarOutlineIcon,
+                                icon: l ? tL.StarIcon : t_.StarOutlineIcon,
                                 size: "sm",
                                 variant: "secondary",
                                 disabled: c,
@@ -1916,7 +1916,7 @@ function lc(e) {
     a.useEffect(() => {
         o && (d.current?.focus(), c(!1));
     }, [o, c]);
-    let w = a.useRef(null);
+    let _ = a.useRef(null);
     a.useEffect(() => {
         let e = {
             type_filter: "all" !== m ? m : "",
@@ -1938,14 +1938,14 @@ function lc(e) {
                 e.filtered_by_activity
             )
         ) {
-            w.current = null;
+            _.current = null;
             return;
         }
         let t = JSON.stringify(e);
-        t !== w.current && ((w.current = t), e2.default.track(eM.HAw.CLIPS_FILTER_CHANGED, e));
+        t !== _.current && ((_.current = t), e2.default.track(eM.HAw.CLIPS_FILTER_CHANGED, e));
     }, [m, f, g, v, j, x, p, u, y]);
-    let _ = a.useMemo(() => l.map((e) => e.key), [l]),
-        P = (0, I.A)(_),
+    let w = a.useMemo(() => l.map((e) => e.key), [l]),
+        P = (0, I.A)(w),
         M = a.useMemo(() => new Map(P.map((e) => [e?.id, e])), [P]),
         D = a.useMemo(
             () =>
@@ -2302,14 +2302,14 @@ var lp = l(65154),
 function lL() {
     (0, lb.z)("ClipsHomeEducation");
 }
-function lw(e, t) {
+function l_(e, t) {
     e2.default.track(eM.HAw.CLIPS_HOME_EDUCATION_CTA_CLICKED, {
         location: N.A.CLIPS_EA_CLIPS_HOME_EDUCATION,
         cta: e,
         education_state: t,
     });
 }
-function l_(e) {
+function lw(e) {
     let { className: t, educationState: l } = e;
     return (0, n.jsxs)("div", {
         className: s()(lI.GX, t),
@@ -2330,7 +2330,7 @@ function l_(e) {
                             textVariant: "body-sm/medium",
                             text: B.intl.string($.default["2axqmn"]),
                             onClick: () => {
-                                (lw("watch_video", l), lL());
+                                (l_("watch_video", l), lL());
                             },
                         }),
                     ],
@@ -2433,7 +2433,7 @@ function l$() {
                 children: [
                     (0, n.jsx)("div", {
                         className: lI.dw,
-                        children: (0, n.jsx)(l_, { className: lI.RV, educationState: "no_clips" }),
+                        children: (0, n.jsx)(lw, { className: lI.RV, educationState: "no_clips" }),
                     }),
                     (0, n.jsxs)("div", {
                         className: lI.oY,
@@ -2464,7 +2464,7 @@ function l$() {
                                         iconPosition: "end",
                                         text: B.intl.string(B.t.hvVgAZ),
                                         onClick: () => {
-                                            (lw("learn_more", "no_clips"),
+                                            (l_("learn_more", "no_clips"),
                                                 window.open(
                                                     lh.A.getArticleURL(eM.MVz.CLIPS),
                                                     "_blank",
@@ -2478,7 +2478,7 @@ function l$() {
                                               icon: lp.CirclePlayIcon,
                                               text: B.intl.string($.default.caOprb),
                                               onClick: () => {
-                                                  (lw("how_it_works", "no_clips"), lL());
+                                                  (l_("how_it_works", "no_clips"), lL());
                                               },
                                           })
                                         : (0, n.jsx)(eq.$, {
@@ -2492,7 +2492,7 @@ function l$() {
                     }),
                 ],
             }),
-            (0, n.jsx)(e_, { className: lI.Vh }),
+            (0, n.jsx)(ew, { className: lI.Vh }),
         ],
     });
 }
@@ -2519,7 +2519,7 @@ function lB() {
             (0, n.jsxs)("div", {
                 className: lI.LF,
                 children: [
-                    (0, n.jsx)(l_, { educationState: "no_auto_clips" }),
+                    (0, n.jsx)(lw, { educationState: "no_auto_clips" }),
                     (0, n.jsx)(lM, { tags: lF }),
                     (0, n.jsx)(lM, { tags: lz }),
                 ],
@@ -2563,13 +2563,13 @@ function lQ(e) {
             return Array.from(e, (e) => L.default.getUser(e)).filter(e9.Vq);
         }),
         I = a.useMemo(() => t.clips.filter((e) => "auto" === e.clipMethod).length, [t.clips]),
-        w = e1({ timestamp: t.startedAt }),
-        [_, P] = a.useState(800),
+        _ = e1({ timestamp: t.startedAt }),
+        [w, P] = a.useState(800),
         M = (0, C.A)((e) => {
             P(e.target.clientWidth);
         }),
         D = (0, lq.w)(M),
-        T = Math.max(1, (_ - 40) / 3),
+        T = Math.max(1, (w - 40) / 3),
         R = a.useMemo(() => {
             let e = t.clips.slice(0, 6),
                 l = [];
@@ -2666,7 +2666,7 @@ function lQ(e) {
                                             ],
                                         }),
                                     (0, n.jsx)("span", { className: lX.TG, "aria-hidden": "true" }),
-                                    (0, n.jsx)(g.E, { variant: "body-xs/normal", color: "text-muted", children: w }),
+                                    (0, n.jsx)(g.E, { variant: "body-xs/normal", color: "text-muted", children: _ }),
                                     k.length > 0 &&
                                         (0, n.jsxs)(n.Fragment, {
                                             children: [
@@ -2817,8 +2817,8 @@ function l6(e) {
         d = (0, t$.H)(),
         u = a.useMemo(() => lf(t), [t]),
         m = d && u.length > 0,
-        f = (0, c.yK)([_.Ay], () => _.Ay.getNewClipIds()),
-        x = (0, c.bG)([_.Ay], () => _.Ay.getExportingClipIds().size > 0),
+        f = (0, c.yK)([w.Ay], () => w.Ay.getNewClipIds()),
+        x = (0, c.bG)([w.Ay], () => w.Ay.getExportingClipIds().size > 0),
         g = (0, eP.P)((e) => e.setActiveMainLink),
         p = a.useCallback(() => {
             g(ea.oH.ALL_CLIPS);
@@ -2884,14 +2884,14 @@ function l6(e) {
             return t ? (a ? "auto_clips" : "no_auto_clips") : l || n > 0 ? null : "no_clips";
         })({ hasContent: I, isLoading: r, totalClipCount: l, showCarousel: m }),
         L = (0, P.H)("autoclips_ea:clips_home_education", null != S) ? S : null,
-        w = null != L ? l9[L] : void 0,
+        _ = null != L ? l9[L] : void 0,
         M =
-            null != w
+            null != _
                 ? (0, n.jsx)(lu.h, {
                       ref: N,
                       color: "nitro-pink",
                       className: l2.zP,
-                      style: { "--custom-clips-home-gradient-height": `${w}px` },
+                      style: { "--custom-clips-home-gradient-height": `${_}px` },
                       "aria-hidden": !0,
                   })
                 : null;
@@ -3045,11 +3045,11 @@ function ni(e) {
         E = a.useMemo(() => new Map(N.map((e) => [e?.id, e])), [N]),
         k = (0, eo.GV)(),
         L = (0, nl.A)(k),
-        { setFocus: w } = L,
-        _ = o ?? r;
+        { setFocus: _ } = L,
+        w = o ?? r;
     a.useEffect(() => {
-        w(_);
-    }, [w, _]);
+        _(w);
+    }, [_, w]);
     let { ref: P, onKeyDown: M, ...D } = (0, l7.LT)(L),
         T = a.useCallback(
             (e) => {
@@ -3164,48 +3164,49 @@ function nu(e) {
         R,
         O,
         {
-            channelId: U,
-            onClose: H,
-            picker: G,
-            transitionState: F,
-            initialEditingClipId: z,
-            initialMainLink: V = ea.oH.HOME,
-            ...K
+            analyticsLocations: U,
+            channelId: H,
+            onClose: G,
+            picker: F,
+            transitionState: z,
+            initialEditingClipId: V,
+            initialMainLink: K = ea.oH.HOME,
+            ...q
         } = e;
     (0, en.A)();
-    let { analyticsLocations: q } = (0, E.Ay)(N.A.CLIPS_GALLERY),
-        Y = G?.onPick,
-        X = (0, P.H)("autoclips_ea:library_mode_selector", null == G),
-        Q = G?.allowMultiSelect ?? !0,
-        [ei, es] = a.useState(new Set()),
-        er = a.useRef(null),
-        eo = (0, C.A)((e) => {
-            let t = er.current;
+    let { analyticsLocations: Y } = (0, E.Ay)(U, N.A.CLIPS_GALLERY),
+        X = F?.onPick,
+        Q = (0, P.H)("autoclips_ea:library_mode_selector", null == F),
+        ei = F?.allowMultiSelect ?? !0,
+        [es, er] = a.useState(new Set()),
+        eo = a.useRef(null),
+        ec = (0, C.A)((e) => {
+            let t = eo.current;
             if (null == t) return;
             let l = Math.min(1, Math.max(0, e) / 40);
             t.style.setProperty("--custom-clips-header-solid-opacity", `${l}`);
         }),
         {
-            gamesFacet: ec,
-            participantsFacet: ed,
-            filteredClips: eu,
-            mainLinkCounts: em,
-            mainLinkNewCounts: eh,
-            allClips: ef,
-        } = (0, nc.ad)(G?.filterClip),
-        ex = (0, c.bG)([_.Ay], () => _.Ay.getSettings().storageLocation),
-        [eg, ep] = a.useState(!0);
+            gamesFacet: ed,
+            participantsFacet: eu,
+            filteredClips: em,
+            mainLinkCounts: eh,
+            mainLinkNewCounts: ef,
+            allClips: ex,
+        } = (0, nc.ad)(F?.filterClip),
+        eg = (0, c.bG)([w.Ay], () => w.Ay.getSettings().storageLocation),
+        [ep, ej] = a.useState(!0);
     a.useEffect(() => {
         (async function () {
-            ep(!0);
+            ej(!0);
             try {
-                await (0, M.Fb)(ex);
+                await (0, M.Fb)(eg);
             } finally {
-                ep(!1);
+                ej(!1);
             }
         })().catch(() => {});
-    }, [ex]);
-    let { onShareClick: ej } = (0, el.A)(U);
+    }, [eg]);
+    let { onShareClick: ey } = (0, el.A)(H);
     (a.useEffect(
         () => () => {
             (eP.P.getState().resetAll(), (0, M.Su)());
@@ -3214,18 +3215,18 @@ function nu(e) {
     ),
         a.useEffect(() => {
             let e = eP.P.getState();
-            null == e.gameFacet && null == e.clippedWithFacet && e.setActiveMainLink(V);
-        }, [V]),
+            null == e.gameFacet && null == e.clippedWithFacet && e.setActiveMainLink(K);
+        }, [K]),
         (0, o.l0)(M._o));
-    let ey = (0, c.bG)([_.Ay], () => _.Ay.getExportingClipIds().size > 0),
-        ev = (0, c.bG)([_.Ay], () => Array.from(ei).some((e) => _.Ay.isClipExporting(e)), [ei]),
-        [eb, eC] = a.useState(null != z ? "editing" : "gallery"),
-        [eA, eN] = a.useState(z ?? null),
-        ek = (0, c.bG)([_.Ay], () => (null != eA ? _.Ay.getClipById(eA) : null), [eA]),
-        eI = (0, d.LA)(eE.nm),
-        [eS, eL] = a.useState(!1);
-    ((t = a.useCallback(() => eL(!0), [])),
-        (i = eI && "gallery" === eb && !eS),
+    let ev = (0, c.bG)([w.Ay], () => w.Ay.getExportingClipIds().size > 0),
+        eb = (0, c.bG)([w.Ay], () => Array.from(es).some((e) => w.Ay.isClipExporting(e)), [es]),
+        [eC, eA] = a.useState(null != V ? "editing" : "gallery"),
+        [eN, ek] = a.useState(V ?? null),
+        eI = (0, c.bG)([w.Ay], () => (null != eN ? w.Ay.getClipById(eN) : null), [eN]),
+        eS = (0, d.LA)(eE.nm),
+        [eL, e_] = a.useState(!1);
+    ((t = a.useCallback(() => e_(!0), [])),
+        (i = eS && "gallery" === eC && !eL),
         (T = a.useRef(Array(tT.length).fill(""))),
         (R = a.useRef(0)),
         (O = a.useRef(t)),
@@ -3258,53 +3259,53 @@ function nu(e) {
             );
         }, [i]),
         a.useEffect(() => {
-            if (eS)
+            if (eL)
                 return (
                     document.addEventListener("keydown", e, !0), () => document.removeEventListener("keydown", e, !0)
                 );
             function e(e) {
                 "Escape" === e.key && (e.preventDefault(), e.stopPropagation());
             }
-        }, [eS]));
-    let ew = a.useRef(eb);
-    ((ew.current = eb), (a.useRef(eA).current = eA));
-    let [e_, eD] = a.useState(null != z ? m.ip.ENTERED : m.ip.HIDDEN),
-        eT = a.useRef(null),
-        eR = (0, eP.P)((e) => e.gameFacet),
-        eO = (0, eP.P)((e) => e.clippedWithFacet),
-        eU = (0, eP.P)((e) => e.activeMainLink),
-        eH = (0, eP.P)((e) => e.currentPage),
-        eG = eH === ea.fB.HOME,
-        { ref: eF, height: ez = 64 } = (0, b.Ay)(eH),
-        eV = 68 + ez,
-        eK = eG ? 68 : eV - 16;
+        }, [eL]));
+    let ew = a.useRef(eC);
+    ((ew.current = eC), (a.useRef(eN).current = eN));
+    let [eD, eT] = a.useState(null != V ? m.ip.ENTERED : m.ip.HIDDEN),
+        eR = a.useRef(null),
+        eO = (0, eP.P)((e) => e.gameFacet),
+        eU = (0, eP.P)((e) => e.clippedWithFacet),
+        eH = (0, eP.P)((e) => e.activeMainLink),
+        eG = (0, eP.P)((e) => e.currentPage),
+        eF = eG === ea.fB.HOME,
+        { ref: ez, height: eV = 64 } = (0, b.Ay)(eG),
+        eK = 68 + eV,
+        e$ = eF ? 68 : eK - 16;
     a.useLayoutEffect(() => {
-        eo(0);
-    }, [eH, eo]);
-    let e$ = (0, eP.P)((e) => e.pendingContentFocus),
-        eB = (0, eP.P)((e) => e.setPendingContentFocus),
-        eq = a.useRef(null);
+        ec(0);
+    }, [eG, ec]);
+    let eB = (0, eP.P)((e) => e.pendingContentFocus),
+        eq = (0, eP.P)((e) => e.setPendingContentFocus),
+        eY = a.useRef(null);
     a.useEffect(() => {
-        if (!e$) return;
+        if (!eB) return;
         let e = 0,
             t = 0;
         return (
             (t = requestAnimationFrame(function l() {
-                let n = eq.current?.querySelector('[role="grid"] [role="button"]');
+                let n = eY.current?.querySelector('[role="grid"] [role="button"]');
                 if (null != n) {
-                    (n.focus(), eB(!1));
+                    (n.focus(), eq(!1));
                     return;
                 }
                 if (e++ < 10) {
                     t = requestAnimationFrame(l);
                     return;
                 }
-                eB(!1);
+                eq(!1);
             })),
             () => cancelAnimationFrame(t)
         );
-    }, [e$, eB]);
-    let eY = (0, eP.P)(
+    }, [eB, eq]);
+    let eX = (0, eP.P)(
         (e) =>
             "" !== e.query.trim() ||
             e.selectedGameIds.size > 0 ||
@@ -3315,15 +3316,15 @@ function nu(e) {
             "all" !== e.clipMethodFilter,
     );
     a.useEffect(() => {
-        eU === ea.oH.HOME && eY && eP.P.getState().setActiveMainLink(ea.oH.ALL_CLIPS);
-    }, [eU, eY]);
-    let eX = a.useMemo(() => (null != eR ? [eR] : []), [eR]),
-        eQ = (0, I.A)(eX)[0] ?? null,
-        eW = (0, c.bG)([L.default], () => (null != eO ? L.default.getUser(eO) : null), [eO]),
-        eZ = a.useMemo(() => {
-            if (null != eR) return ec.find((e) => e.key === eR)?.name ?? B.intl.string(B.t.dPVrEv);
-            if (null != eO) return null != eW ? (eW.globalName ?? eW.username) : eO;
-            switch (eU) {
+        eH === ea.oH.HOME && eX && eP.P.getState().setActiveMainLink(ea.oH.ALL_CLIPS);
+    }, [eH, eX]);
+    let eQ = a.useMemo(() => (null != eO ? [eO] : []), [eO]),
+        eW = (0, I.A)(eQ)[0] ?? null,
+        eZ = (0, c.bG)([L.default], () => (null != eU ? L.default.getUser(eU) : null), [eU]),
+        eJ = a.useMemo(() => {
+            if (null != eO) return ed.find((e) => e.key === eO)?.name ?? B.intl.string(B.t.dPVrEv);
+            if (null != eU) return null != eZ ? (eZ.globalName ?? eZ.username) : eU;
+            switch (eH) {
                 case ea.oH.FAVORITES:
                     return B.intl.string(B.t["9rlCk1"]);
                 case ea.oH.AUTO_CLIPS:
@@ -3333,64 +3334,64 @@ function nu(e) {
                 default:
                     return B.intl.string(B.t.dPVrEv);
             }
-        }, [eR, eO, eU, ec, eW]),
-        eJ = a.useMemo(() => {
-            if (null != eR) return ec.find((e) => e.key === eR)?.count ?? 0;
+        }, [eO, eU, eH, ed, eZ]),
+        e0 = a.useMemo(() => {
             if (null != eO) return ed.find((e) => e.key === eO)?.count ?? 0;
-            switch (eU) {
+            if (null != eU) return eu.find((e) => e.key === eU)?.count ?? 0;
+            switch (eH) {
                 case ea.oH.HOME:
                     return null;
                 case ea.oH.AUTO_CLIPS:
-                    return em.autoClips;
+                    return eh.autoClips;
                 case ea.oH.FAVORITES:
-                    return em.favorites;
+                    return eh.favorites;
                 default:
-                    return em.allClips;
+                    return eh.allClips;
             }
-        }, [eR, eO, eU, ec, ed, em]),
-        e0 = a.useCallback(() => {
-            (eC("editing"), A.Ay.useReducedMotion && eD(m.ip.ENTERED));
+        }, [eO, eU, eH, ed, eu, eh]),
+        e1 = a.useCallback(() => {
+            (eA("editing"), A.Ay.useReducedMotion && eT(m.ip.ENTERED));
         }, []),
-        e1 = a.useCallback((e) => {
-            es((t) => {
+        e3 = a.useCallback((e) => {
+            er((t) => {
                 let l = new Set(t);
                 return (l.has(e) ? l.delete(e) : l.add(e), l);
             });
         }, []),
-        e3 = a.useCallback(
+        e2 = a.useCallback(
             (e) => {
-                (eN(e.id), e0());
+                (ek(e.id), e1());
             },
-            [e0],
+            [e1],
         ),
-        e2 = a.useRef(null != z),
-        e9 = a.useCallback(() => {
-            ((e2.current = !1), A.Ay.useReducedMotion && eN(null), eC("gallery"));
-        }, []),
+        e9 = a.useRef(null != V),
         e6 = a.useCallback(() => {
-            e2.current ? H() : e9();
-        }, [e9, H]);
+            ((e9.current = !1), A.Ay.useReducedMotion && ek(null), eA("gallery"));
+        }, []),
+        e7 = a.useCallback(() => {
+            e9.current ? G() : e6();
+        }, [e6, G]);
     (a.useEffect(() => {
-        "editing" === eb && null == ek && e6();
-    }, [eb, ek, e6]),
-        (D = "editing" === eb && eI),
+        "editing" === eC && null == eI && e7();
+    }, [eC, eI, e7]),
+        (D = "editing" === eC && eS),
         a.useEffect(() => {
             if (D) return (document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e));
             function e(e) {
                 "Escape" !== e.key ||
                     no._.hasSubscribers(eM.jej.CALL_DECLINE) ||
                     nr.A.isOpen() ||
-                    ((0, ns.wp)(e)?.hasSubscribers(eM.jej.POPOUT_CLOSE) !== !0 && (e.stopPropagation(), e6()));
+                    ((0, ns.wp)(e)?.hasSubscribers(eM.jej.POPOUT_CLOSE) !== !0 && (e.stopPropagation(), e7()));
             }
-        }, [D, e6]),
+        }, [D, e7]),
         a.useEffect(() => {
             function e(e) {
                 if (
                     ("f" !== e.key && "F" !== e.key) ||
                     e.altKey ||
                     e.shiftKey ||
-                    ((0, w.cX)() ? !e.metaKey || e.ctrlKey : !e.ctrlKey || e.metaKey) ||
-                    !eI ||
+                    ((0, _.cX)() ? !e.metaKey || e.ctrlKey : !e.ctrlKey || e.metaKey) ||
+                    !eS ||
                     "gallery" !== ew.current
                 )
                     return;
@@ -3399,23 +3400,23 @@ function nu(e) {
                 (t.currentPage === ea.fB.HOME && t.setActiveMainLink(ea.oH.ALL_CLIPS), t.setPendingSearchFocus(!0));
             }
             return (document.addEventListener("keydown", e, !0), () => document.removeEventListener("keydown", e, !0));
-        }, [eI]),
+        }, [eS]),
         a.useEffect(
             () =>
-                "editing" === eb && null != eA
-                    ? void (0, M.YK)(eA)
+                "editing" === eC && null != eN
+                    ? void (0, M.YK)(eN)
                     : ((0, M.TE)(),
                       () => {
                           (0, M.TE)();
                       }),
-            [eb, eA],
+            [eC, eN],
         ));
-    let e7 = a.useCallback(() => {
-            es(new Set());
+    let e4 = a.useCallback(() => {
+            er(new Set());
         }, []),
-        e4 = ei.size > 0,
-        e5 = a.useCallback(() => {
-            let e = ef.filter((e) => ei.has(e.id));
+        e5 = es.size > 0,
+        e8 = a.useCallback(() => {
+            let e = ex.filter((e) => es.has(e.id));
             (0, d.mM)(
                 async () => {
                     let { default: t } = await l.e(913367).then(l.bind(l, 223818));
@@ -3424,46 +3425,46 @@ function nu(e) {
                             ...l,
                             clips: e,
                             onAfterDelete: () => {
-                                (e7(), l.onClose());
+                                (e4(), l.onClose());
                             },
                         });
                 },
                 { stackingBehavior: "stack" },
             );
-        }, [ef, ei, e7]),
-        e8 = a.useCallback(async () => {
-            let e = ef.filter((e) => ei.has(e.id));
-            await ej({ clips: e, onShared: e7 });
-        }, [ef, ei, ej, e7]),
-        te = a.useCallback(
+        }, [ex, es, e4]),
+        te = a.useCallback(async () => {
+            let e = ex.filter((e) => es.has(e.id));
+            await ey({ clips: e, onShared: e4 });
+        }, [ex, es, ey, e4]),
+        tt = a.useCallback(
             async (e) => {
-                0 !== e.length && (es(new Set(e.map((e) => e.id))), await ej({ clips: e }), e7());
+                0 !== e.length && (er(new Set(e.map((e) => e.id))), await ey({ clips: e }), e4());
             },
-            [ej, e7],
+            [ey, e4],
         ),
-        tt = a.useCallback(() => {
+        tl = a.useCallback(() => {
             let e = eP.P.getState();
             (e.setGameFacet(null),
                 e.setClippedWithFacet(null),
                 e.setActiveMainLink(ea.oH.ALL_CLIPS),
                 e.setPendingSearchFocus(!0));
         }, []),
-        tl = a.useMemo(() => {
-            let e = ef.filter((e) => ei.has(e.id));
+        tn = a.useMemo(() => {
+            let e = ex.filter((e) => es.has(e.id));
             return e.length > 0 && e.every((e) => e.isFavorite);
-        }, [ef, ei]),
-        tn = a.useCallback(async () => {
-            let e = ef.filter((e) => ei.has(e.id)),
-                t = !tl;
+        }, [ex, es]),
+        ta = a.useCallback(async () => {
+            let e = ex.filter((e) => es.has(e.id)),
+                t = !tn;
             (await Promise.all(e.filter((e) => e.isFavorite !== t).map((e) => (0, M.Yy)(e.id, { isFavorite: t }, !0))),
-                e7());
-        }, [ef, ei, tl, e7]),
-        ta = a.useMemo(() => {
+                e4());
+        }, [ex, es, tn, e4]),
+        ti = a.useMemo(() => {
             let e = 0,
                 t = 0,
                 l = 0;
             return (
-                ef.forEach((n) => {
+                ex.forEach((n) => {
                     switch (n.decision?.signal?.type) {
                         case eE.Gy.MANUAL:
                             l++;
@@ -3478,68 +3479,69 @@ function nu(e) {
                     }
                 }),
                 {
-                    number_of_clips_loaded: ef.length,
+                    number_of_clips_loaded: ex.length,
                     num_autoclips_loaded: e,
                     num_distributed_clips_loaded: t,
                     num_manual_clips_loaded: l,
-                    gallery_page: eU,
+                    gallery_page: eH,
+                    location_stack: Y,
                 }
             );
-        }, [ef, eU]);
+        }, [ex, eH, Y]);
     (0, k.A)(
-        { type: r.ImpressionTypes.MODAL, name: r.ImpressionNames.CLIP_GALLERY_VIEWED, properties: ta },
-        { disableTrack: eg },
-        [ta, eg],
+        { type: r.ImpressionTypes.MODAL, name: r.ImpressionNames.CLIP_GALLERY_VIEWED, properties: ti },
+        { disableTrack: ep },
+        [ti, ep],
     );
-    let ti = a.useMemo(
+    let ts = a.useMemo(
         () => ({
-            selectedClipIds: ei,
-            toggleClipSelection: e1,
-            clearSelection: e7,
-            isMultiSelectMode: e4,
-            picker: G,
-            onShareSession: Q ? te : void 0,
+            selectedClipIds: es,
+            toggleClipSelection: e3,
+            clearSelection: e4,
+            isMultiSelectMode: e5,
+            picker: F,
+            onShareSession: ei ? tt : void 0,
         }),
-        [ei, e1, e7, e4, G, Q, te],
+        [es, e3, e4, e5, F, ei, tt],
     );
     return (0, n.jsx)(E.f5, {
-        value: q,
+        value: Y,
         children: (0, n.jsx)(tm.$.Provider, {
-            value: ti,
+            value: ts,
             children: (0, n.jsx)(u.N, {
-                onClose: H,
-                transitionState: F,
-                "aria-label": eS ? "Doggo Game" : void 0,
-                ...K,
-                children: eS
-                    ? (0, n.jsx)(tD, { onClose: H })
+                onClose: G,
+                transitionState: z,
+                "aria-label": eL ? "Doggo Game" : void 0,
+                ...q,
+                children: eL
+                    ? (0, n.jsx)(tD, { onClose: G })
                     : (0, n.jsxs)("div", {
                           className: nd.jT,
-                          ref: eT,
+                          ref: eR,
                           children: [
                               (0, n.jsxs)("div", {
-                                  className: s()(nd.PD, "gallery" === eb && nd.vu),
-                                  inert: "gallery" !== eb,
+                                  className: s()(nd.PD, "gallery" === eC && nd.vu),
+                                  inert: "gallery" !== eC,
                                   children: [
-                                      (0, n.jsx)(ni, { gamesFacet: ec, mainLinkCounts: em, mainLinkNewCounts: eh }),
+                                      (0, n.jsx)(ni, { gamesFacet: ed, mainLinkCounts: eh, mainLinkNewCounts: ef }),
                                       (0, n.jsxs)("div", {
                                           className: nd.Qs,
-                                          ref: eq,
+                                          ref: eY,
                                           style: {
                                               "--custom-clips-header-height": "68px",
-                                              "--custom-clips-scroll-inset": `${eK}px`,
+                                              "--custom-clips-scroll-inset": `${e$}px`,
                                           },
                                           children: [
                                               (0, n.jsxs)("div", {
-                                                  ref: er,
-                                                  className: s()(nd.$Q, !eG && nd.iF),
+                                                  ref: eo,
+                                                  className: s()(nd.$Q, !eF && nd.iF),
                                                   children: [
                                                       (0, n.jsxs)("div", {
                                                           className: nd.ev,
                                                           children: [
-                                                              null != eR &&
+                                                              null != eO &&
                                                                   (0, n.jsx)(S.A, {
-                                                                      game: eQ,
+                                                                      game: eW,
                                                                       size: S.M.SMALL,
                                                                       className: nd.Ve,
                                                                       "aria-hidden": !0,
@@ -3548,19 +3550,19 @@ function nu(e) {
                                                                   variant: "heading-sm/semibold",
                                                                   color: "text-default",
                                                                   className: nd.Yn,
-                                                                  children: eZ,
+                                                                  children: eJ,
                                                               }),
-                                                              null == eR &&
-                                                                  null == eO &&
-                                                                  (eU === ea.oH.AUTO_CLIPS ||
-                                                                      (X && eU === ea.oH.HOME)) &&
+                                                              null == eO &&
+                                                                  null == eU &&
+                                                                  (eH === ea.oH.AUTO_CLIPS ||
+                                                                      (Q && eH === ea.oH.HOME)) &&
                                                                   (0, n.jsx)(f.E, {
                                                                       icon: x.NitroWheelIcon,
                                                                       type: "early_access",
                                                                       variant: "expressive",
                                                                   }),
-                                                              null != eJ &&
-                                                                  !eY &&
+                                                              null != e0 &&
+                                                                  !eX &&
                                                                   (0, n.jsxs)("div", {
                                                                       className: nd.Vl,
                                                                       children: [
@@ -3573,7 +3575,7 @@ function nu(e) {
                                                                               color: "text-muted",
                                                                               children: B.intl.format(
                                                                                   $.default["+YIqQM"],
-                                                                                  { count: eJ },
+                                                                                  { count: e0 },
                                                                               ),
                                                                           }),
                                                                       ],
@@ -3583,9 +3585,9 @@ function nu(e) {
                                                       (0, n.jsxs)("div", {
                                                           className: nd.o5,
                                                           children: [
-                                                              X &&
+                                                              Q &&
                                                                   (0, n.jsx)(W, {
-                                                                      showOffEducation: "gallery" === eb && eI,
+                                                                      showOffEducation: "gallery" === eC && eS,
                                                                   }),
                                                               (0, n.jsxs)("div", {
                                                                   className: nd.$s,
@@ -3594,7 +3596,7 @@ function nu(e) {
                                                                           position: "bottom",
                                                                           text: B.intl.string(B.t["5h0QOP"]),
                                                                           children: (0, n.jsx)(j.K, {
-                                                                              onClick: tt,
+                                                                              onClick: tl,
                                                                               icon: y.MagnifyingGlassIcon,
                                                                               size: "sm",
                                                                               variant: "icon-only",
@@ -3607,7 +3609,7 @@ function nu(e) {
                                                                           position: "bottom",
                                                                           text: B.intl.string(B.t.cpT0Cq),
                                                                           children: (0, n.jsx)(j.K, {
-                                                                              onClick: H,
+                                                                              onClick: G,
                                                                               icon: v.XLargeIcon,
                                                                               size: "sm",
                                                                               variant: "icon-only",
@@ -3620,84 +3622,84 @@ function nu(e) {
                                                       }),
                                                   ],
                                               }),
-                                              eG
+                                              eF
                                                   ? (0, n.jsx)(l6, {
-                                                        filteredClips: eu,
-                                                        totalClipCount: ef.length,
-                                                        onEdit: e3,
-                                                        onClipClick: Y,
-                                                        isLoading: eg,
-                                                        onScroll: eo,
+                                                        filteredClips: em,
+                                                        totalClipCount: ex.length,
+                                                        onEdit: e2,
+                                                        onClipClick: X,
+                                                        isLoading: ep,
+                                                        onScroll: ec,
                                                     })
                                                   : (0, n.jsxs)("div", {
                                                         className: nd.LG,
                                                         children: [
                                                             (0, n.jsx)("div", {
                                                                 className: nd.oP,
-                                                                ref: eF,
+                                                                ref: ez,
                                                                 children: (0, n.jsx)(lc, {
-                                                                    allClips: ef,
-                                                                    gamesFacet: ec,
-                                                                    participantsFacet: ed,
+                                                                    allClips: ex,
+                                                                    gamesFacet: ed,
+                                                                    participantsFacet: eu,
                                                                 }),
                                                             }),
                                                             (0, n.jsx)(tk, {
-                                                                onEdit: e3,
-                                                                channelId: U,
-                                                                filteredClips: eu,
-                                                                totalClipCount: ef.length,
-                                                                onClipClick: Y,
-                                                                isLoading: eg,
-                                                                topInset: eV,
+                                                                onEdit: e2,
+                                                                channelId: H,
+                                                                filteredClips: em,
+                                                                totalClipCount: ex.length,
+                                                                onClipClick: X,
+                                                                isLoading: ep,
+                                                                topInset: eK,
                                                             }),
                                                         ],
                                                     }),
-                                              Q &&
-                                                  e4 &&
+                                              ei &&
+                                                  e5 &&
                                                   (0, n.jsx)(tP, {
-                                                      selectedCount: ei.size,
-                                                      allSelectedFavorited: tl,
-                                                      onClear: e7,
-                                                      onFavorite: tn,
-                                                      onDelete: e5,
-                                                      onShare: e8,
-                                                      isSharing: ey,
-                                                      actionsDisabled: ev,
+                                                      selectedCount: es.size,
+                                                      allSelectedFavorited: tn,
+                                                      onClear: e4,
+                                                      onFavorite: ta,
+                                                      onDelete: e8,
+                                                      onShare: te,
+                                                      isSharing: ev,
+                                                      actionsDisabled: eb,
                                                   }),
                                           ],
                                       }),
                                   ],
                               }),
                               (0, n.jsx)("div", {
-                                  className: s()(nd.jN, "editing" === eb && nd.vu),
-                                  inert: "editing" !== eb,
+                                  className: s()(nd.jN, "editing" === eC && nd.vu),
+                                  inert: "editing" !== eC,
                                   onTransitionEnd: () => {
-                                      switch (eb) {
+                                      switch (eC) {
                                           case "gallery":
-                                              (eN(null), eD(m.ip.HIDDEN));
+                                              (ek(null), eT(m.ip.HIDDEN));
                                               break;
                                           case "editing":
-                                              eD(m.ip.ENTERED);
+                                              eT(m.ip.ENTERED);
                                       }
                                   },
                                   children:
-                                      null != ek &&
+                                      null != eI &&
                                       (0, n.jsx)(Z.p, {
-                                          clip: ek,
-                                          modalContainerRef: eT,
+                                          clip: eI,
+                                          modalContainerRef: eR,
                                           children: (0, n.jsxs)(
                                               et.JQ,
                                               {
                                                   children: [
                                                       (0, n.jsx)(ee.A, {
-                                                          transitionState: e_,
-                                                          onClose: e6,
-                                                          onBack: e9,
+                                                          transitionState: eD,
+                                                          onClose: e7,
+                                                          onBack: e6,
                                                       }),
-                                                      (0, n.jsx)(J.A, { channelId: U, onClose: e6, onExit: H }),
+                                                      (0, n.jsx)(J.A, { channelId: H, onClose: e7, onExit: G }),
                                                   ],
                                               },
-                                              ek.id,
+                                              eI.id,
                                           ),
                                       }),
                               }),
