@@ -1,4 +1,4 @@
-(t.r(n), t.d(n, { default: () => ef }));
+(t.r(n), t.d(n, { default: () => ej }));
 var i = t(477900),
     l = t(582128),
     a = t(855986),
@@ -11,35 +11,35 @@ var i = t(477900),
     m = t(933958),
     p = t(969151),
     A = t(824613),
-    I = t(833147),
-    x = t(503698),
-    h = t.n(x),
+    x = t(833147),
+    I = t(503698),
+    h = t.n(I),
     f = t(3026),
     j = t(862482),
     y = t(866665),
     v = t(821609),
     C = t(834730),
     T = t(265872),
-    b = t(149468),
-    g = t(717048),
+    g = t(149468),
+    b = t(717048),
     P = t(293432),
     N = t(574172),
     O = t(253932),
     k = t(246356),
     _ = t(365199),
-    w = t(688810),
-    E = t(384059),
-    L = t(693409),
-    R = t(146587);
+    E = t(688810),
+    w = t(384059),
+    R = t(693409),
+    L = t(146587);
 function U(e) {
     let { onClick: n, ...t } = e,
-        { parentAnalyticsLocation: l } = (0, w.Ay)();
-    return (0, i.jsx)(L.A, {
-        label: R.intl.string(R.t["UKOtz+"]),
+        { parentAnalyticsLocation: l } = (0, E.Ay)();
+    return (0, i.jsx)(R.A, {
+        label: L.intl.string(L.t["UKOtz+"]),
         iconComponent: _.MoreHorizontalIcon,
         tooltipPosition: "bottom",
         onClick: (e) => {
-            ((0, E.XJ)(l, E.OP.MORE), n(e));
+            ((0, w.XJ)(l, w.OP.MORE), n(e));
         },
         ...t,
     });
@@ -82,7 +82,7 @@ function et(e) {
             () => (null == m || null == c ? [] : Array.from(c ?? []).map((e) => D.Ay.getMember(m.guild_id, e))),
             [m, c],
         ),
-        I = l.useMemo(() => {
+        x = l.useMemo(() => {
             let e = new Map();
             return (
                 A.forEach((n) => {
@@ -91,10 +91,10 @@ function et(e) {
                 e
             );
         }, [A]),
-        x = l.useCallback(
+        I = l.useCallback(
             (e, n) => {
                 if (null == e || e === $.mt) return null;
-                let t = I.get(e.id),
+                let t = x.get(e.id),
                     l = t?.nick ?? V.Ay.getName(e);
                 return (0, i.jsx)(
                     y.m,
@@ -111,7 +111,7 @@ function et(e) {
                     e.id,
                 );
             },
-            [I],
+            [x],
         ),
         _ = (0, a.yK)(
             [z.default],
@@ -122,9 +122,9 @@ function et(e) {
             [c],
         ),
         {
-            canStayOnTop: w,
-            popoutWindowAlwaysOnTop: E,
-            handleStayOnTop: L,
+            canStayOnTop: E,
+            popoutWindowAlwaysOnTop: w,
+            handleStayOnTop: R,
         } = ((n = (0, a.bG)([P.A], () => P.A.getIsAlwaysOnTop(Z.MLl.ACTIVITY_POPOUT))),
         (t = l.useCallback((e) => {
             N.uR(Z.MLl.ACTIVITY_POPOUT, e);
@@ -175,7 +175,7 @@ function et(e) {
             );
         })(),
         el = l.useRef(null),
-        ea = (0, i.jsx)(g.A, { application: r, size: 24, className: ee.Z2 });
+        ea = (0, i.jsx)(b.A, { application: r, size: 24, className: ee.Z2 });
     return (
         p && null != o && (ea = (0, i.jsx)(y.m, { asContainer: !0, text: o, position: "bottom", children: ea })),
         (0, i.jsx)(v.N, {
@@ -210,7 +210,7 @@ function et(e) {
                                                   users: _,
                                                   size: en,
                                                   max: 6,
-                                                  renderUser: (e) => x(e, m),
+                                                  renderUser: (e) => I(e, m),
                                               }),
                                           ],
                                       })
@@ -233,18 +233,18 @@ function et(e) {
                                             iconClassName: ee.NS,
                                             size: j.$n.Sizes.TINY,
                                             look: j.$n.Looks.FILLED,
-                                            buttonText: R.intl.string(R.t["6F9ivu"]),
+                                            buttonText: L.intl.string(L.t["6F9ivu"]),
                                             color: j.$n.Colors.TRANSPARENT,
                                         }),
-                                        w
-                                            ? (0, i.jsx)(W.A, { popoutWindowAlwaysOnTop: E, onToggleStayOnTop: L })
+                                        E
+                                            ? (0, i.jsx)(W.A, { popoutWindowAlwaysOnTop: w, onToggleStayOnTop: R })
                                             : null,
                                         H
                                             ? (0, i.jsx)(G.A, {
                                                   popoutOpen: !0,
                                                   onOpenPopout: () => {},
                                                   onClosePopout: () => {
-                                                      ((0, b.zV)(Z.HAw.ACTIVITY_POPOUT_POP_IN_BUTTON_CLICKED),
+                                                      ((0, g.zV)(Z.HAw.ACTIVITY_POPOUT_POP_IN_BUTTON_CLICKED),
                                                           (0, q.A)({ onConfirm: u }));
                                                   },
                                               })
@@ -358,7 +358,7 @@ function er() {
                     null != t && "" !== t && (r.guild_id = t),
                     null != n && "" !== n && (r.channel_id = n));
                 let s = e?.url;
-                return (0, i.jsx)(I.A, {
+                return (0, i.jsx)(x.A, {
                     application: a,
                     queryParams: r,
                     url: s,
@@ -373,45 +373,46 @@ function er() {
 }
 var es = t(144399),
     eo = t(625180),
-    ec = t(567245);
-function ed(e) {
+    ec = t(456006),
+    ed = t(567245);
+function eu(e) {
     let { frame: n, application: t } = e,
         a = l.useCallback(async () => {
-            (await eo.A.refreshProxyTicket(n.id), (0, ec.E)());
+            (await ((0, ec.getPendingExplicitRefresh)(n.id) ?? eo.A.refreshProxyTicket(n.id)), (0, ed.E)());
         }, [n.id]);
     return (0, i.jsx)(et, { application: t, isRichPresenceInvite: !0, onConfirmClosePopout: a, channelId: void 0 });
 }
-var eu = t(269094),
-    em = t(165610),
-    ep = t(193342);
-function eA() {
-    let e = (0, a.bG)([s.A], () => (0, em.ny)(s.A.getMainFrame())),
+var em = t(269094),
+    ep = t(165610),
+    eA = t(193342);
+function ex() {
+    let e = (0, a.bG)([s.A], () => (0, ep.ny)(s.A.getMainFrame())),
         n = e?.data.proxyTicketRefreshing ?? !1;
     return (0, i.jsx)(ea, {
         activity: e,
         isLoading: n,
         renderHeader: (e) => {
             let { activity: n, application: t } = e;
-            return (0, i.jsx)(ed, { frame: n, application: t });
+            return (0, i.jsx)(eu, { frame: n, application: t });
         },
         renderActivityIFrameWithLoadedData: (e) => {
             let { activity: n, application: t } = e;
             return (0, i.jsxs)("div", {
-                className: ep.G,
-                children: [(0, i.jsx)(eu.A, { frame: n, application: t }), (0, i.jsx)(es.A, { frameId: n.id })],
+                className: eA.G,
+                children: [(0, i.jsx)(em.A, { frame: n, application: t }), (0, i.jsx)(es.A, { frameId: n.id })],
             });
         },
     });
 }
 var eI = t(853757),
-    ex = t(902439),
-    eh = t(620148);
-function ef(e) {
+    eh = t(902439),
+    ef = t(620148);
+function ej(e) {
     var n;
     let t,
         { windowKey: o } = e,
-        c = (0, ex.A)(),
-        d = (0, eh.A)(),
+        c = (0, eh.A)(),
+        d = (0, ef.A)(),
         u = (0, a.bG)([s.A], () => s.A.getMainFrame()),
         { data: m } = (0, r.YY)(u?.applicationId);
     ((n = null != c || null != u),
@@ -427,11 +428,11 @@ function ef(e) {
             }, 5e3);
             return () => window.clearTimeout(e);
         }, [n]));
-    let p = d?.name ?? m?.name ?? R.intl.string(R.t.IC5Ann);
+    let p = d?.name ?? m?.name ?? L.intl.string(L.t.IC5Ann);
     return (0, i.jsx)(eI.A, {
         withTitleBar: !0,
         windowKey: o,
         title: p,
-        children: null != d ? (0, i.jsx)(er, {}) : (0, i.jsx)(eA, {}),
+        children: null != d ? (0, i.jsx)(er, {}) : (0, i.jsx)(ex, {}),
     });
 }

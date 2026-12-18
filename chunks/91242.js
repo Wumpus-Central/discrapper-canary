@@ -132,6 +132,7 @@ let O = new C(r.h, {
                 activityPanelMode: c.Gd.PANEL,
                 proxyTicket: n,
                 proxyTicketRefreshing: !1,
+                proxyTicketRequestId: null,
                 proxyTicketForRefresh: h(g),
                 orientationLock: null,
                 pipOrientationLock: null,
@@ -194,8 +195,10 @@ let O = new C(r.h, {
         return m(t, (e) => ({ ...e, pictureInPictureInteractive: n }));
     },
     FRAME_SET_PROXY_TICKET_REFRESHING: function (e) {
-        let { frameId: t, refreshing: n } = e;
-        return m(t, (e) => ({ ...e, proxyTicketRefreshing: n }));
+        let { frameId: t, refreshing: n, requestId: i } = e;
+        return m(t, (e) =>
+            n ? { ...e, proxyTicketRefreshing: !0, proxyTicketRequestId: i } : { ...e, proxyTicketRefreshing: !1 },
+        );
     },
     FRAME_UPDATE_PROXY_TICKET: function (e) {
         let { applicationId: t, frameId: n, proxyTicket: i, refresh: r } = e;
