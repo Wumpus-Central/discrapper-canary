@@ -3160,6 +3160,7 @@
   "JrOki0": "Reorder badges with Nitro",
   "v01Jn+": "{count, plural,one {# gift}other {# gifts}",
   "0GsO43": "<1 month",
+  "IMO6EL": "{count, number} {count, plural,one {Orb}other {Orbs} thrown",
   "X3Qd8c": "{years, plural,one {# year}other {# years}, {months, plural,one {# month}other {# months}",
   "ZzNZM2": "{count, plural,one {Orb Thrown}other {Orbs Thrown}",
   "SXPtrb": "{count, number}",

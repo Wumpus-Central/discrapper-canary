@@ -29,16 +29,16 @@ function p(e) {
 }
 var N = t(620143),
     E = t(988341),
-    A = t(861304),
-    I = t(248284),
+    I = t(861304),
+    A = t(248284),
     C = t(737667);
 t(321073);
 var T = t(503698),
     U = t.n(T),
     S = t(70283),
     O = t(536001),
-    w = t(805251),
-    B = t(683071),
+    B = t(805251),
+    w = t(683071),
     R = t(707554),
     D = t(95362),
     M = t(404778),
@@ -228,9 +228,9 @@ function ef(e) {
         { earnable: v, owned: f } = n.useMemo(() => (0, E.in)(h), [h]),
         j = n.useMemo(() => [...f, ...v], [f, v]),
         { badgeIndicatorIds: p } = (0, C.Vv)({ badges: j, enabled: x }),
-        A = n.useMemo(() => new Set(x ? j.filter((e) => !0 === e.has_updates).map((e) => e.badge_id) : []), [x, j]),
-        I = (0, N.e)({ location: "BadgeDirectoryPanel", hasUnread: A.size > 0 }),
-        T = n.useMemo(() => (I ? new Set([...p, ...A]) : p), [I, p, A]),
+        I = n.useMemo(() => new Set(x ? j.filter((e) => !0 === e.has_updates).map((e) => e.badge_id) : []), [x, j]),
+        A = (0, N.e)({ location: "BadgeDirectoryPanel", hasUnread: I.size > 0 }),
+        T = n.useMemo(() => (A ? new Set([...p, ...I]) : p), [A, p, I]),
         U = (function (e, a) {
             let t = (0, s.bG)([_.default], () => (null != e ? _.default.getUser(e) : void 0), [e]);
             if (null != t && a)
@@ -238,14 +238,14 @@ function ef(e) {
         })(r, d),
         S = null != o ? ((a = Array.from(o)).length > 19 ? `${a.slice(0, 19).join("")}...` : o) : null,
         O = null != o && S !== o,
-        w =
+        B =
             null != S && O && null != U
                 ? (0, l.jsxs)("span", {
                       className: ex._p,
                       children: [(0, l.jsx)(ee.eu, { src: U, size: eb._3.SIZE_24, "aria-hidden": !0 }), S],
                   })
                 : S,
-        B = d && null != w ? Y.intl.format(Y.t.EIcwoe, { username: w }) : Y.intl.string(Y.t.UqnlQF),
+        w = d && null != B ? Y.intl.format(Y.t.EIcwoe, { username: B }) : Y.intl.string(Y.t.UqnlQF),
         M = d && null != o ? Y.intl.string(Y.t["75s2Rq"]) : Y.intl.string(Y.t["62xU4E"]),
         k = d && null != o ? Y.intl.formatToPlainString(Y.t.BCjSZy, { username: o }) : Y.intl.string(Y.t.UqnlQF);
     return (0, l.jsx)("div", {
@@ -258,7 +258,7 @@ function ef(e) {
                         className: ex.kc,
                         children: [
                             !O && null != U && (0, l.jsx)(ee.eu, { src: U, size: eb._3.SIZE_24, "aria-hidden": !0 }),
-                            (0, l.jsx)(u.D, { variant: "heading-lg/semibold", color: "text-strong", children: B }),
+                            (0, l.jsx)(u.D, { variant: "heading-lg/semibold", color: "text-strong", children: w }),
                         ],
                     }),
                     (0, l.jsx)(g.E, { variant: "body-sm/medium", color: "text-subtle", children: M }),
@@ -361,10 +361,16 @@ function ep(e) {
 }
 var eN = t(824114),
     eE = t(725859);
-function eA(e) {
+function eI(e) {
     return e === S.$.GAME_VARIETY || e === S.$.STREAMING || e === S.$.GAME_TIME;
 }
-function eI(e) {
+function eA(e) {
+    let a = (function (e) {
+        if (e.badge_id !== S.$.ORB_VOID) return;
+        let a = e.stats?.find((e) => e.unit === eN.m.BURNT_ORBS)?.value;
+        if (null != a) return Y.intl.formatToPlainString(Y.t.IMO6EL, { count: a });
+    })(e);
+    if (null != a) return a;
     if (e.badge_id === S.$.PREMIUM_TENURE || e.badge_id === S.$.GUILD_BOOSTER)
         return (function (e) {
             if ((e.badge_id !== S.$.PREMIUM_TENURE && e.badge_id !== S.$.GUILD_BOOSTER) || null == e.obtained_at)
@@ -387,9 +393,9 @@ function eI(e) {
                     ? Y.intl.formatToPlainString(Y.t.kridzK, { months: r })
                     : Y.intl.string(Y.t["0GsO43"]);
         })(e);
-    if (eA(e.badge_id)) {
+    if (eI(e.badge_id)) {
         let a = (function (e) {
-            if (!eA(e.badge_id)) return;
+            if (!eI(e.badge_id)) return;
             let a = e.badge_id === S.$.GAME_VARIETY ? eN.m.GAMES : eN.m.HOURS;
             return e.stats?.find((e) => e.unit === a)?.value;
         })(e);
@@ -463,8 +469,8 @@ function eT(e) {
         u = (0, s.bG)([_.default], () => _.default.getCurrentUser()),
         g = (0, s.bG)([_.default], () => (null != n ? _.default.getUser(n) : void 0), [n]);
     if (!c) return null;
-    let m = eI(t),
-        b = eI(a);
+    let m = eA(t),
+        b = eA(a);
     return null == m || null == b
         ? null
         : (0, l.jsxs)("div", {
@@ -496,8 +502,8 @@ function eU(e) {
 }
 var eS = t(647729),
     eO = t(873571),
-    ew = t(194261),
-    eB = t(140735),
+    eB = t(194261),
+    ew = t(140735),
     eR = t(836825);
 function eD(e) {
     let { badge: a, isViewingOtherUser: t, targetUsername: i, isViewerOnUpgradeableNitro: s = !1 } = e,
@@ -561,7 +567,7 @@ function eD(e) {
                                                 className: eR.nU,
                                                 children: [
                                                     !n &&
-                                                        (0, l.jsx)(ew.LockIcon, {
+                                                        (0, l.jsx)(eB.LockIcon, {
                                                             size: "xxs",
                                                             color: "currentColor",
                                                             className: eR.Ks,
@@ -572,7 +578,7 @@ function eD(e) {
                                             }),
                                     ],
                                 }),
-                                (0, l.jsx)(eB.A, { children: Y.intl.string(n ? Y.t.sTFApF : Y.t.uHtDcT) }),
+                                (0, l.jsx)(ew.A, { children: Y.intl.string(n ? Y.t.sTFApF : Y.t.uHtDcT) }),
                             ],
                         },
                         e.key,
@@ -620,7 +626,7 @@ function eV(e) {
             showNewTag: p = !1,
         } = e,
         N = j ?? a,
-        I = j ?? t,
+        A = j ?? t,
         C = (0, E.DW)(N),
         T = (0, s.bG)([G.Ay], () => G.Ay.useReducedMotion),
         [L, H] = n.useState(null),
@@ -718,13 +724,13 @@ function eV(e) {
                 children: e_,
             }),
         }),
-        ef && ey.push({ key: "rarity", node: (0, l.jsx)(w.E, { ...es }) }));
+        ef && ey.push({ key: "rarity", node: (0, l.jsx)(B.E, { ...es }) }));
     let ej = _.default.getCurrentUser()?.premiumType,
         eN = (0, z.Rt)(N, ej),
-        eE = (0, z.JV)({ badge: N, viewerBadge: I, isViewerOnUpgradeableNitro: eN }),
-        eA = n.useCallback(() => {
+        eE = (0, z.JV)({ badge: N, viewerBadge: A, isViewerOnUpgradeableNitro: eN }),
+        eI = n.useCallback(() => {
             null != er &&
-                ((0, A.default)({
+                ((0, I.default)({
                     actionName: "primary_badge_action_clicked",
                     badge: N,
                     displayedUserId: b,
@@ -738,24 +744,24 @@ function eV(e) {
                 er.ctaAction());
         }, [N, b, d, er, i, r]),
         eC = (0, z.eJ)({ badge: N, isViewingOtherUser: d, viewerOwnsBadge: x })
-            ? (0, l.jsx)(B.w, { type: "info", message: Y.intl.format(Y.t.vFekBs, { onViewBadges: f }), role: "none" })
+            ? (0, l.jsx)(w.w, { type: "info", message: Y.intl.format(Y.t.vFekBs, { onViewBadges: f }), role: "none" })
             : null,
         eT = (function (e) {
             let { badge: a, isViewingOtherUser: t } = e,
                 l = (0, s.bG)([Z.A], () => Z.A.hasConsented(J.YAq.PERSONALIZATION));
             return (0, E.Jn)(a.badge_id) && !t && !l;
         })({ badge: N, isViewingOtherUser: d }),
-        ew =
+        eB =
             d &&
             N.owned &&
             null != N.current_tier &&
-            I?.owned === !0 &&
-            null != I.current_tier &&
+            A?.owned === !0 &&
+            null != A.current_tier &&
             eb &&
-            null != (0, E.YU)(I, I.current_tier) &&
+            null != (0, E.YU)(A, A.current_tier) &&
             null != (0, E.YU)(N, N.current_tier),
-        eB = h && ew && null != I && null != eI(N) && null != eI(I),
-        eR = eB && !ed,
+        ew = h && eB && null != A && null != eA(N) && null != eA(A),
+        eR = ew && !ed,
         eP = (function (e) {
             let { badge: a, viewerBadge: t, isViewingOtherUser: l } = e,
                 n = (0, s.bG)([Z.A], () => Z.A.hasConsented(J.YAq.PERSONALIZATION)),
@@ -763,10 +769,10 @@ function eV(e) {
                 r = null != (0, E.YU)(i, i.next_tier),
                 d = (0, E.Jn)(a.badge_id) && !n;
             return !l && i.owned && r && !d;
-        })({ badge: N, viewerBadge: I, isViewingOtherUser: d }),
+        })({ badge: N, viewerBadge: A, isViewingOtherUser: d }),
         eV = !(0, V.uJ)(eE),
         ez = eP || eV || eb,
-        eY = d ? N : (I ?? N),
+        eY = d ? N : (A ?? N),
         eH = er?.ctaButtonProps?.fullWidth === !0;
     return (0, l.jsx)(R.F, {
         forceLevel: 2,
@@ -774,7 +780,7 @@ function eV(e) {
             id: em,
             role: "tabpanel",
             "aria-labelledby": eh(N.badge_id),
-            className: U()(e$.SV, eB && e$.lo),
+            className: U()(e$.SV, ew && e$.lo),
             style: ea,
             children: [
                 (0, l.jsx)("div", { className: e$.Gw, children: (0, l.jsx)(o.J, { onClick: i, size: "sm" }) }),
@@ -784,9 +790,9 @@ function eV(e) {
                         (0, l.jsx)("div", {
                             className: U()(e$.Rm, eR && e$._c),
                             children: p
-                                ? (0, l.jsx)(w.E, { type: "new", variant: "primary" })
-                                : eB
-                                  ? (0, l.jsx)(w.E, { type: "beta" })
+                                ? (0, l.jsx)(B.E, { type: "new", variant: "primary" })
+                                : ew
+                                  ? (0, l.jsx)(B.E, { type: "beta" })
                                   : null,
                         }),
                         null != j
@@ -852,17 +858,17 @@ function eV(e) {
                                 (0, l.jsxs)("div", {
                                     className: e$.oA,
                                     children: [
-                                        ew &&
-                                            null != I &&
+                                        eB &&
+                                            null != A &&
                                             (0, l.jsx)(eU, {
                                                 badge: N,
-                                                viewerBadge: I,
+                                                viewerBadge: A,
                                                 displayedUserId: b,
                                                 targetUsername: c,
                                                 onViewOwnBadge: v,
                                             }),
                                         eT &&
-                                            (0, l.jsx)(B.w, {
+                                            (0, l.jsx)(w.w, {
                                                 type: "info",
                                                 message: Y.intl.format(Y.t.Zh44ni, {
                                                     onGoToSettings: () =>
@@ -879,7 +885,7 @@ function eV(e) {
                                                     eP &&
                                                         (0, l.jsxs)(l.Fragment, {
                                                             children: [
-                                                                (0, l.jsx)(ep, { badge: N, viewerBadge: I }),
+                                                                (0, l.jsx)(ep, { badge: N, viewerBadge: A }),
                                                                 (0, l.jsx)(M.c, {}),
                                                             ],
                                                         }),
@@ -913,7 +919,7 @@ function eV(e) {
                                                                             viewerOwnsBadge: x,
                                                                         }),
                                                                         size: "sm",
-                                                                        onClick: eA,
+                                                                        onClick: eI,
                                                                         text: er.ctaLabel({
                                                                             owned: x,
                                                                             isViewerOnUpgradeableNitro: eN,
@@ -956,12 +962,12 @@ function eY(e) {
             targetUsername: U,
             viewingCurrentUserBadges: S,
             onCloseProfilePopout: O,
-            onCloseAnalyticsContextChange: w,
+            onCloseAnalyticsContextChange: B,
         } = e,
-        B = (0, s.bG)([_.default], () => _.default.getCurrentUser()?.id),
-        R = null == T || T === B,
+        w = (0, s.bG)([_.default], () => _.default.getCurrentUser()?.id),
+        R = null == T || T === w,
         D = !R && null != T && !0 !== S,
-        M = D ? T : B,
+        M = D ? T : w,
         k = null != M ? `viewed_user:${D ? "other" : "self"}` : void 0,
         [G, L] = n.useState(j ?? null),
         $ = (0, s.yK)([y.Ay], () => (null != M ? y.Ay.getBadges(M) : []), [M]),
@@ -973,9 +979,9 @@ function eY(e) {
         K = p({ location: "BadgeDirectoryModal", autoTrackExposure: !1 });
     (n.useEffect(() => {
         null != M && (!y.Ay.hasCatalogFor(M) || y.Ay.isCatalogStaleFor(M)) && (0, v.RS)(M, { isAutomatic: !0 });
-        let e = D ? B : T;
+        let e = D ? w : T;
         !R && null != e && (!y.Ay.hasCatalogFor(e) || y.Ay.isCatalogStaleFor(e)) && (0, v.RS)(e, { isAutomatic: !0 });
-    }, [M, R, D, B, T]),
+    }, [M, R, D, w, T]),
         n.useEffect(() => {
             null != k && b.A.increment({ name: i.K.BADGE_DIRECTORY_MODAL_OPEN, tags: [k] });
         }, [k]));
@@ -989,15 +995,15 @@ function eY(e) {
         q = null != Z && null != M ? y.Ay.getBadgeById(Z, M) : void 0,
         W = J ?? q;
     n.useLayoutEffect(() => {
-        w({ badge: W, displayedUserId: M, isSociallyNavigated: D });
-    }, [M, D, w, W]);
+        B({ badge: W, displayedUserId: M, isSociallyNavigated: D });
+    }, [M, D, B, W]);
     let Q = !P && !F,
         X = !P && F,
         ee = !D;
     n.useEffect(() => {
         X && null != k && b.A.increment({ name: i.K.BADGE_DIRECTORY_ERROR_STATE_VIEWED, tags: [k] });
     }, [X, k]);
-    let ea = (0, s.bG)([y.Ay], () => (null != B && null != W ? y.Ay.getBadgeById(W.badge_id, B) : void 0), [W, B]),
+    let ea = (0, s.bG)([y.Ay], () => (null != w && null != W ? y.Ay.getBadgeById(W.badge_id, w) : void 0), [W, w]),
         et = ea?.owned ?? !1,
         el = n.useCallback(
             function () {
@@ -1011,20 +1017,20 @@ function eY(e) {
             [t, O],
         ),
         en = n.useCallback(() => {
-            null != B &&
+            null != w &&
                 null != T &&
-                ((0, A.default)({
+                ((0, I.default)({
                     actionName: "view_your_badges_pressed",
                     badge: W,
                     displayedUserId: M,
                     isSociallyNavigated: D,
                 }),
                 el({ targetUserId: T, targetUsername: U, viewingCurrentUserBadges: !0 }));
-        }, [B, M, D, W, el, T, U]),
+        }, [w, M, D, W, el, T, U]),
         ei = n.useCallback(() => {
             null != T &&
                 null != W &&
-                ((0, A.default)({
+                ((0, I.default)({
                     actionName: "view_your_badges_pressed",
                     badge: W,
                     displayedUserId: M,
@@ -1039,17 +1045,17 @@ function eY(e) {
             t();
         }, [t]),
         ed = n.useCallback(() => {
-            null != B &&
-                ((0, A.default)({
+            null != w &&
+                ((0, I.default)({
                     actionName: "customize_your_badges_pressed",
                     badge: W,
                     displayedUserId: M,
                     isSociallyNavigated: D,
                 }),
                 er(),
-                I.A.setState({ isOpen: !0 }),
-                (0, h.kN)(B) || (0, x.openUserProfileModal)({ userId: B }));
-        }, [B, M, er, D, W]),
+                A.A.setState({ isOpen: !0 }),
+                (0, h.kN)(w) || (0, x.openUserProfileModal)({ userId: w }));
+        }, [w, M, er, D, W]),
         eo = W?.badge_id;
     (0, C.G5)({ badgeId: eo, enabled: ee });
     let ec = H && !D && W?.has_updates === !0,
@@ -1070,7 +1076,7 @@ function eY(e) {
         }, [ev]),
         n.useEffect(() => {
             null != W &&
-                (0, A.default)({
+                (0, I.default)({
                     actionName: "badge_detail_viewed",
                     badge: W,
                     displayedUserId: M,
