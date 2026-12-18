@@ -8,14 +8,14 @@ var a = n(73153),
     u = n(723702),
     _ = n(253400),
     E = n(652215),
-    A = n(613057);
-let f = new l.A("NativeDispatchUtils");
+    f = n(613057);
+let A = new l.A("NativeDispatchUtils");
 function h() {
-    return (null == r && f.warn("Tried getting Dispatch instance before instantiated"), r);
+    return (null == r && A.warn("Tried getting Dispatch instance before instantiated"), r);
 }
 function I(e) {
     let t = JSON.parse(e);
-    return (f.log("Native Dispatch error", t), new s.A(t));
+    return (A.log("Native Dispatch error", t), new s.A(t));
 }
 function p(e, t) {
     "" !== e && I(e);
@@ -41,7 +41,7 @@ n.d(
                             })
                           : Promise.reject(Error("not desktop client"))
                     ).then((e) => {
-                        let i = { environment: window.GLOBAL_ENV.RELEASE_CHANNEL, build_number: "698572" },
+                        let i = { environment: window.GLOBAL_ENV.RELEASE_CHANNEL, build_number: "698591" },
                             u = o.default.getCurrentUser();
                         null != u &&
                             ((i.user_id = u.id), (i.user_name = u.tag), null != u.email && (i.email = u.email));
@@ -202,7 +202,7 @@ n.d(
                                             a.h.dispatch({ type: "DISPATCH_APPLICATION_LAUNCH_SETUP_COMPLETE" });
                                             let t = I(e);
                                             (a.h.dispatch({ type: "DISPATCH_APPLICATION_ERROR", error: t }),
-                                                null != t.code && t.code === A.Hi.POST_INSTALL_CANCELLED ? i(t) : n());
+                                                null != t.code && t.code === f.Hi.POST_INSTALL_CANCELLED ? i(t) : n());
                                             return;
                                         }
                                         if ("" !== t) {

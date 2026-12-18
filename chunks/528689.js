@@ -1,4 +1,4 @@
-t.d(n, { A: () => e2 });
+t.d(n, { A: () => e9 });
 var r = t(477900),
     l = t(582128),
     i = t(963935),
@@ -40,7 +40,7 @@ function m(e) {
 }
 var f = t(834730),
     g = t(43990),
-    h = t(374193),
+    h = t(274065),
     p = t(176524);
 t(321073);
 var v = t(771781);
@@ -1096,11 +1096,11 @@ function e8(e) {
     });
 }
 var e4 = t(187707);
-let e3 = l.memo(function (e) {
+let e2 = l.memo(function (e) {
     let { node: n, renderSetting: t } = e;
     return (0, r.jsx)("div", { className: e4.l, children: n.layout.map(t) });
 });
-function e9(e) {
+function e3(e) {
     var n;
     let { node: t } = e;
     switch (
@@ -1132,7 +1132,7 @@ function e9(e) {
         case i.Z6.ACCORDION:
             return (0, r.jsx)(eu, { node: t, renderSetting: ne });
         case i.Z6.SPLIT:
-            return (0, r.jsx)(e3, { node: t, renderSetting: ne });
+            return (0, r.jsx)(e2, { node: t, renderSetting: ne });
         case i.Z6.TOGGLE:
             return (0, r.jsx)(Q, { node: t });
         case i.Z6.STATIC:
@@ -1153,12 +1153,12 @@ function e9(e) {
             return (0, r.jsx)(m, { children: (0, r.jsx)(t.Component, {}) });
     }
 }
-function e2(e) {
+function e9(e) {
     let { node: n } = e;
     return n.type === i.Z6.PANEL
-        ? (0, r.jsx)(e9, { node: n })
-        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e9, { node: n }) });
+        ? (0, r.jsx)(e3, { node: n })
+        : (0, r.jsx)(d, { node: n, children: (0, r.jsx)(e3, { node: n }) });
 }
 function ne(e) {
-    return (0, r.jsx)(e2, { node: e }, e.key);
+    return (0, r.jsx)(e9, { node: e }, e.key);
 }

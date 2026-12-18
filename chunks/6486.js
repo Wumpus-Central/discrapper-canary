@@ -334,7 +334,7 @@ function eI(e, t, n) {
                 l.e(16954),
                 l.e(944602),
                 l.e(421778),
-                l.e(646191),
+                l.e(802183),
                 l.e(784170),
                 l.e(758219),
             ]).then(l.bind(l, 499334));
@@ -625,14 +625,14 @@ var eQ = l(83827),
     e0 = l(687966),
     e1 = l(683063),
     e2 = l(573435),
-    e6 = l(409626),
-    e3 = l(692969),
-    e4 = l(396583),
-    e8 = l(46653),
+    e3 = l(409626),
+    e6 = l(692969),
+    e8 = l(396583),
+    e4 = l(46653),
     e9 = l(994500);
 function e5(e, t) {
     let l = t.user_id,
-        n = (0, M.bG)([e8.default], () => e8.default.getId() === l, [l]);
+        n = (0, M.bG)([e4.default], () => e4.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
 function e7(e) {
@@ -868,10 +868,10 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e3.A)({
+        a = (0, e6.A)({
             location: "GameIconButton",
             applicationId: t.id,
-            source: e6.GameProfileSources.GuildSpaceLeaderboard,
+            source: e3.GameProfileSources.GuildSpaceLeaderboard,
         });
     return (0, i.jsx)(G.D, {
         className: tn.rO,
@@ -1560,7 +1560,7 @@ function tF(e) {
                 a = i <= 0,
                 r = i - (Math.ceil(i / ep.A.Millis.DAY) - 1) * ep.A.Millis.DAY;
             return (
-                (0, e4.A)(() => n(Date.now()), a ? null : r),
+                (0, e8.A)(() => n(Date.now()), a ? null : r),
                 s.useMemo(
                     () => ({
                         ended: a,
@@ -1737,7 +1737,7 @@ function t1(e, t, l) {
     return ("jpg" === i && (o.quality = "lossless"), "webp" === i && n && (o.animated = !0), (d += `?${tX.As(o)}`));
 }
 var t2 = l(868602);
-function t6(e) {
+function t3(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1753,9 +1753,9 @@ function t6(e) {
         role: r ?? "img",
     });
 }
-var t3 = l(22231),
-    t4 = l(445187);
-function t8(e) {
+var t6 = l(22231),
+    t8 = l(445187);
+function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
             () => (0, a.H)({ width: d, height: o, intrinsicWidth: 288, intrinsicHeight: 192, style: u }),
@@ -1870,10 +1870,10 @@ function lo(e) {
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
         { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = eh(n, l.application_id),
-        c = (0, e3.A)({
+        c = (0, e6.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
-            source: e6.GameProfileSources.GuildSpacePopularGames,
+            source: e3.GameProfileSources.GuildSpacePopularGames,
             trackEntryPointImpression: !0,
         }),
         u = null != c;
@@ -1932,7 +1932,7 @@ function lh(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
     return (0, i.jsx)(T, {
         className: lf.p$,
-        illustration: t8,
+        illustration: t4,
         title: C.intl.string(J.default.ULK65a),
         body: C.intl.format(null != l ? J.default.JDAHQV : J.default.LeSGal, { memberCount: 3 }),
         action:
@@ -2636,7 +2636,7 @@ function l0(e) {
 }
 var l1 = l(151869),
     l2 = l(915734);
-function l6(e) {
+function l3(e) {
     let { label: t, items: l, isCompact: n, getItemKey: a, renderItem: r, onScrollEndChange: d } = e,
         [o, c] = s.useState(null),
         u = l.length - 1;
@@ -2665,11 +2665,11 @@ function l6(e) {
         }),
     });
 }
-var l3 = l(742452);
-function l4(e) {
+var l6 = l(742452);
+function l8(e) {
     return e.artist_external_id;
 }
-function l8(e) {
+function l4(e) {
     let { guildId: t, widgetId: l, isCompact: n, data: a } = e,
         [r, d] = lW(a.ranked_artists.length),
         o = lz({ guildId: t, widgetId: l, data: a });
@@ -2683,12 +2683,12 @@ function l8(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l3.U,
-              children: (0, i.jsx)(l6, {
+              className: l6.U,
+              children: (0, i.jsx)(l3, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l4,
+                  getItemKey: l8,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -2827,7 +2827,7 @@ function nn(e) {
                                     l.e(16954),
                                     l.e(944602),
                                     l.e(421778),
-                                    l.e(646191),
+                                    l.e(802183),
                                     l.e(784170),
                                     l.e(32820),
                                 ]).then(l.bind(l, 70111));
@@ -3428,10 +3428,10 @@ function nO(e) {
     if (0 === a.ranked_songs.length) return null;
     let h = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l3.U,
+        className: l6.U,
         ref: r,
         children: [
-            (0, i.jsx)(l6, {
+            (0, i.jsx)(l3, {
                 label: lR(lC.TOP_SONGS),
                 items: a.ranked_songs,
                 isCompact: n,
@@ -3479,15 +3479,15 @@ var nX = l(485845),
     n0 = l(435183),
     n1 = l(155718),
     n2 = l(991898),
-    n6 = l(933958),
-    n3 = l(627363),
-    n4 = l(712440),
-    n8 = l(733110),
+    n3 = l(933958),
+    n6 = l(627363),
+    n8 = l(712440),
+    n4 = l(733110),
     n9 = l(488926),
     n5 = l(487887);
 async function n7(e) {
-    null == ed.A.getApplication(n5.NW) && (await (0, n3.TA)(n5.NW));
-    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
+    null == ed.A.getApplication(n5.NW) && (await (0, n6.TA)(n5.NW));
+    let t = n3.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
     return await (0, n2.su)({ channelId: e, applicationId: n5.NW, isStart: t, renderInFramePool: !0 });
 }
 let ie = [];
@@ -3505,7 +3505,7 @@ let ir = {
                 c = void 0 !== o ? o : null != d ? t1(n, t.id, d) : null;
             return (null == r || 0 === r.length) && null == c
                 ? (0, i.jsx)(T, {
-                      illustration: t6,
+                      illustration: t3,
                       title: C.intl.string(J.default.rl3fNQ),
                       body: C.intl.string(J.default["a/oDbC"]),
                       action:
@@ -3513,7 +3513,7 @@ let ir = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t3.PencilIcon,
+                                    icon: t6.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -3521,14 +3521,14 @@ let ir = {
                               : null,
                   })
                 : (0, i.jsxs)("div", {
-                      className: t4.kL,
+                      className: t8.kL,
                       children: [
-                          null != c && (0, i.jsx)("img", { className: t4.Sl, src: c, alt: "" }),
+                          null != c && (0, i.jsx)("img", { className: t8.Sl, src: c, alt: "" }),
                           null != r &&
                               (0, i.jsx)(_.E, {
                                   variant: "body-md/normal",
                                   color: "text-subtle",
-                                  className: t4.Qq,
+                                  className: t8.Qq,
                                   children: r,
                               }),
                       ],
@@ -3844,7 +3844,7 @@ let ir = {
                     "edit" === r && null == n
                         ? (0, i.jsx)(D, {
                               minHeight: 273,
-                              graphic: (0, i.jsx)(t8, { alt: "", ariaHidden: !0, width: 200 }),
+                              graphic: (0, i.jsx)(t4, { alt: "", ariaHidden: !0, width: 200 }),
                               title: C.intl.string(J.default.v59XPT),
                               subtitle: C.intl.string(J.default.Bayri1),
                           })
@@ -3976,7 +3976,7 @@ let ir = {
                                     case lC.TOP_SONGS:
                                         return (0, i.jsx)(nO, { guildId: a, widgetId: r.id, isCompact: u, data: j });
                                     case lC.TOP_ARTISTS:
-                                        return (0, i.jsx)(l8, { guildId: a, widgetId: r.id, isCompact: u, data: j });
+                                        return (0, i.jsx)(l4, { guildId: a, widgetId: r.id, isCompact: u, data: j });
                                     case lC.TOP_LISTENERS:
                                         return (0, i.jsx)(nI, {
                                             guildId: a,
@@ -4041,9 +4041,9 @@ let ir = {
                     [n],
                 ),
                 d = (0, M.bG)(
-                    [n6.Ay],
+                    [n3.Ay],
                     () => {
-                        let e = n6.Ay.getCurrentEmbeddedActivity();
+                        let e = n3.Ay.getCurrentEmbeddedActivity();
                         return null == e ||
                             e.applicationId !== n5.NW ||
                             e.location.kind !== it.T.GUILD_CHANNEL ||
@@ -4053,17 +4053,17 @@ let ir = {
                     },
                     [n],
                 ),
-                o = (0, M.bG)([n6.Ay], () => n6.Ay.isLaunchingActivity(), []),
+                o = (0, M.bG)([n3.Ay], () => n3.Ay.isLaunchingActivity(), []),
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
-                        [n8.A],
-                        () => n8.A.getFetchStateForApplication(n5.NW) === n8.FetchState.FETCHED,
+                        [n4.A],
+                        () => n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
-                        [n8.A, ed.A],
+                        [n4.A, ed.A],
                         () => {
-                            let e = n8.A.getNewestTokenForApplication(n5.NW);
+                            let e = n4.A.getNewestTokenForApplication(n5.NW);
                             if (null == e) return !1;
                             let t = ed.A.getApplication(n5.NW),
                                 l = t?.integrationTypesConfig?.[nX.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
@@ -4074,8 +4074,8 @@ let ir = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n8.A.getFetchStateForApplication(n5.NW) === n8.FetchState.NOT_FETCHED && n4.A.fetch([n5.NW]),
-                            null == ed.A.getApplication(n5.NW) && (0, n3.TA)(n5.NW));
+                        (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n5.NW]),
+                            null == ed.A.getApplication(n5.NW) && (0, n6.TA)(n5.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);

@@ -22877,7 +22877,7 @@ function bh() {
     });
 }
 var bp = a(963935),
-    bg = a(34746),
+    bg = a(499471),
     bx = a(333357);
 function bb(e) {
     let { title: t, initExpanded: a, highlightMode: n = "none", children: l } = e,
