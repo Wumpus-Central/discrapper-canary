@@ -629,14 +629,14 @@ var eQ = l(83827),
     e3 = l(692969),
     e8 = l(396583),
     e4 = l(46653),
-    e9 = l(994500);
-function e7(e, t) {
+    e7 = l(994500);
+function e9(e, t) {
     let l = t.user_id,
         n = (0, M.bG)([e4.default], () => e4.default.getId() === l, [l]);
     return er(e, l, { showYouSuffix: n });
 }
 function e5(e) {
-    return (0, M.bG)([e9.A], () => (e9.A.isBlocked(e) ? "blocked" : e9.A.isIgnored(e) ? "ignored" : null), [e]);
+    return (0, M.bG)([e7.A], () => (e7.A.isBlocked(e) ? "blocked" : e7.A.isIgnored(e) ? "ignored" : null), [e]);
 }
 function te(e) {
     switch (e) {
@@ -677,7 +677,7 @@ function ti(e) {
             onClick: u,
             metricWidth: m,
         } = e,
-        x = e7(t, l),
+        x = e9(t, l),
         f = l.application_ids[0],
         h = null != f ? eh(a, f) : void 0,
         g = l.user_id,
@@ -1047,7 +1047,7 @@ function tN(e) {
             onClick: u,
         } = e,
         m = eg(r, l.application_ids),
-        x = e7(t, l),
+        x = e9(t, l),
         f = e5(l.user_id),
         h = null != f,
         { primary: g, secondaryShort: p } = eH(l, a),
@@ -1771,8 +1771,8 @@ function t4(e) {
         role: r ?? "img",
     });
 }
-var t9 = l(770178),
-    t7 = l(104171),
+var t7 = l(770178),
+    t9 = l(104171),
     t5 = l(619019),
     le = l(165862),
     lt = l(477782),
@@ -1787,7 +1787,7 @@ var lr = l(948852),
 function lo(e) {
     let { guildId: t, applicationId: l, userIds: n, totalUsers: a, gameName: r } = e,
         d = s.useRef(null),
-        c = (0, M.yK)([e9.A], () => n.filter((e) => !e9.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
+        c = (0, M.yK)([e7.A], () => n.filter((e) => !e7.A.isBlockedOrIgnored(e)).slice(0, 5), [n]),
         u = (0, M.yK)([Y.default], () => c.map((e) => Y.default.getUser(e)).filter(em.Vq), [c]),
         m = (0, M.cf)(
             [es.Ay],
@@ -2003,10 +2003,10 @@ function lj(e) {
     let { guildId: t, memberIds: l, totalUsers: n, totalGames: s, isCompact: a } = e,
         r = a ? 2 : 4,
         d = (0, M.yK)(
-            [e9.A, Y.default],
+            [e7.A, Y.default],
             () =>
                 l
-                    .filter((e) => !e9.A.isBlockedOrIgnored(e))
+                    .filter((e) => !e7.A.isBlockedOrIgnored(e))
                     .map((e) => Y.default.getUser(e))
                     .filter(em.Vq)
                     .slice(0, r),
@@ -2026,10 +2026,10 @@ function lj(e) {
             d.length > 0 &&
                 (0, i.jsx)("div", {
                     className: lf.WM,
-                    children: (0, i.jsx)(t7.Ay, {
+                    children: (0, i.jsx)(t9.Ay, {
                         users: d,
                         guildId: t,
-                        size: t7.DN.SIZE_24,
+                        size: t9.DN.SIZE_24,
                         max: d.length,
                         renderUser: function (e) {
                             return e instanceof t5.A ? (0, i.jsx)(lp, { guildId: t, user: e }) : null;
@@ -2066,7 +2066,7 @@ function lv(e) {
                         i = t < 480;
                     l((e) => (e.visibleCount === n && e.isCompact === i ? e : { visibleCount: n, isCompact: i }));
                 }, []);
-            return ((0, t9.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
+            return ((0, t7.g)(e, n, [], { fireOnMount: !0 }), { ref: e, ...t });
         })(),
         { requirement: u } = (0, X.T4)(t),
         m = lu(l),
@@ -2372,7 +2372,7 @@ function lX(e) {
                                     l.e(191931),
                                     l.e(953032),
                                     l.e(192985),
-                                    l.e(180801),
+                                    l.e(483246),
                                     l.e(595044),
                                     l.e(325619),
                                     l.e(669287),
@@ -2489,7 +2489,7 @@ function lX(e) {
                                     l.e(472627),
                                     l.e(628971),
                                     l.e(488990),
-                                    l.e(136015),
+                                    l.e(525750),
                                     l.e(348471),
                                     l.e(924862),
                                     l.e(130674),
@@ -2696,8 +2696,8 @@ function l4(e) {
               }),
           });
 }
-var l9 = l(803613),
-    l7 = l(682348),
+var l7 = l(803613),
+    l9 = l(682348),
     l5 = l(73152),
     ne = l(280911);
 function nt(e) {
@@ -2718,7 +2718,7 @@ function nt(e) {
                             children: [
                                 (0, i.jsx)("span", {
                                     className: ne.eu,
-                                    children: (0, i.jsx)(l9.SpotifyBrandIcon, { size: "sm" }),
+                                    children: (0, i.jsx)(l7.SpotifyBrandIcon, { size: "sm" }),
                                 }),
                                 (0, i.jsxs)("span", {
                                     className: ne.r$,
@@ -2770,7 +2770,7 @@ function nl(e) {
                 (0, i.jsx)("span", {
                     className: ne.eu,
                     "aria-hidden": !0,
-                    children: (0, i.jsx)(l7.UserPlatformIcon, {
+                    children: (0, i.jsx)(l9.UserPlatformIcon, {
                         size: "sm",
                         color: o.A.colors.ICON_DEFAULT,
                         "aria-hidden": !0,
@@ -2934,7 +2934,7 @@ function nj(e) {
 }
 function nv(e) {
     let { guildId: t, user: l, identity: n, rank: s, listener: a, onClick: r } = e,
-        d = (0, M.bG)([e9.A], () => (e9.A.isBlocked(l.id) ? "blocked" : e9.A.isIgnored(l.id) ? "ignored" : null), [
+        d = (0, M.bG)([e7.A], () => (e7.A.isBlocked(l.id) ? "blocked" : e7.A.isIgnored(l.id) ? "ignored" : null), [
             l.id,
         ]),
         c = null != d;
@@ -3485,12 +3485,12 @@ var nX = l(485845),
     n3 = l(627363),
     n8 = l(712440),
     n4 = l(733110),
-    n9 = l(488926),
-    n7 = l(487887);
+    n7 = l(488926),
+    n9 = l(487887);
 async function n5(e) {
-    null == ed.A.getApplication(n7.NW) && (await (0, n3.TA)(n7.NW));
-    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n7.NW);
-    return await (0, n2.su)({ channelId: e, applicationId: n7.NW, isStart: t, renderInFramePool: !0 });
+    null == ed.A.getApplication(n9.NW) && (await (0, n3.TA)(n9.NW));
+    let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n9.NW);
+    return await (0, n2.su)({ channelId: e, applicationId: n9.NW, isStart: t, renderInFramePool: !0 });
 }
 let ie = [];
 var it = l(344351),
@@ -3888,7 +3888,7 @@ let ir = {
                         },
                         [t],
                     )),
-                    (0, t9.g)(l, n, [t], { fireOnMount: !0 }),
+                    (0, t7.g)(l, n, [t], { fireOnMount: !0 }),
                     s.useEffect(
                         () => () => {
                             lU.setState((e) => {
@@ -4047,7 +4047,7 @@ let ir = {
                     () => {
                         let e = n6.Ay.getCurrentEmbeddedActivity();
                         return null == e ||
-                            e.applicationId !== n7.NW ||
+                            e.applicationId !== n9.NW ||
                             e.location.kind !== it.T.GUILD_CHANNEL ||
                             e.location.channel_id !== n
                             ? null
@@ -4059,15 +4059,15 @@ let ir = {
                 { authResolved: c, isAuthorized: u } =
                     ((t = (0, M.bG)(
                         [n4.A],
-                        () => n4.A.getFetchStateForApplication(n7.NW) === n4.FetchState.FETCHED,
+                        () => n4.A.getFetchStateForApplication(n9.NW) === n4.FetchState.FETCHED,
                         [],
                     )),
                     (l = (0, M.bG)(
                         [n4.A, ed.A],
                         () => {
-                            let e = n4.A.getNewestTokenForApplication(n7.NW);
+                            let e = n4.A.getNewestTokenForApplication(n9.NW);
                             if (null == e) return !1;
-                            let t = ed.A.getApplication(n7.NW),
+                            let t = ed.A.getApplication(n9.NW),
                                 l = t?.integrationTypesConfig?.[nX.b.USER_INSTALL]?.oauth2InstallParams?.scopes;
                             if (null == l) return !0;
                             let n = new Set(e.scopes);
@@ -4076,8 +4076,8 @@ let ir = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n4.A.getFetchStateForApplication(n7.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n7.NW]),
-                            null == ed.A.getApplication(n7.NW) && (0, n3.TA)(n7.NW));
+                        (n4.A.getFetchStateForApplication(n9.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n9.NW]),
+                            null == ed.A.getApplication(n9.NW) && (0, n3.TA)(n9.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);
@@ -4214,7 +4214,7 @@ let ir = {
                                                           for (let e of (n.push({
                                                               id: t.guild_id,
                                                               type: n1.r2.ROLE,
-                                                              allow: n9.x3,
+                                                              allow: n7.x3,
                                                               deny: ty.xBc.USE_EMBEDDED_ACTIVITIES,
                                                           }),
                                                           l))
@@ -4222,7 +4222,7 @@ let ir = {
                                                                   id: e,
                                                                   type: n1.r2.ROLE,
                                                                   allow: ty.xBc.USE_EMBEDDED_ACTIVITIES,
-                                                                  deny: n9.x3,
+                                                                  deny: n7.x3,
                                                               });
                                                       let i = await (0, n0.RT)(t.id, { permissionOverwrites: n });
                                                       if (!i.ok) throw i;

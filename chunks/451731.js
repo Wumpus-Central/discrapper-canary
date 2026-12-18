@@ -7,19 +7,22 @@ n.d(
     {},
     {
         l2: function (e) {
-            (0, a.tZ)(e) ||
-                (r.h.dispatch({ type: "TOP_EMOJIS_FETCH", guildId: e }),
-                i.Bo.get({ url: s.Rsh.TOP_EMOJIS_FOR_GUILD(e), oldFormErrors: !0, rejectWithError: !0 }).then(
-                    (t) =>
-                        r.h.dispatch({
-                            type: "TOP_EMOJIS_FETCH_SUCCESS",
-                            guildId: e,
-                            topEmojisMetadata: t.body.items
-                                .map((e) => ({ emojiId: e.emoji_id, rank: e.emoji_rank }))
-                                .sort((e, t) => e.rank - t.rank),
-                        }),
-                    () => r.h.dispatch({ type: "TOP_EMOJIS_FETCH_FAILURE", guildId: e }),
-                ));
+            return (0, a.tZ)(e)
+                ? Promise.resolve(!1)
+                : (r.h.dispatch({ type: "TOP_EMOJIS_FETCH", guildId: e }),
+                  i.Bo.get({ url: s.Rsh.TOP_EMOJIS_FOR_GUILD(e), oldFormErrors: !0, rejectWithError: !0 }).then(
+                      (t) => (
+                          r.h.dispatch({
+                              type: "TOP_EMOJIS_FETCH_SUCCESS",
+                              guildId: e,
+                              topEmojisMetadata: t.body.items
+                                  .map((e) => ({ emojiId: e.emoji_id, rank: e.emoji_rank }))
+                                  .sort((e, t) => e.rank - t.rank),
+                          }),
+                          !0
+                      ),
+                      () => (r.h.dispatch({ type: "TOP_EMOJIS_FETCH_FAILURE", guildId: e }), !1),
+                  ));
         },
         mz: function (e, t) {
             null != e &&

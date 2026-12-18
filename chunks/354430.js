@@ -31,5 +31,9 @@ let d = new o(r.h, {
         let { guildId: t, topEmojisMetadata: n } = e;
         ((s.topEmojisByGuildId[t] = n.map((e) => e.emojiId)), (l[t] = !1));
     },
+    TOP_EMOJIS_FETCH_FAILURE: function (e) {
+        let { guildId: t } = e;
+        l[t] = !1;
+    },
 });
 n.d(t, {}, { A: d });

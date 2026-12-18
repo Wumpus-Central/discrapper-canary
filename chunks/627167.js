@@ -2,7 +2,7 @@ var i,
     r =
         (((i = {}).DEFAULT = "default"),
         (i.NEWEST = "newest"),
-        (i.FREQUENT = "frequent"),
+        (i.POPULAR = "popular"),
         (i.RECENT = "recent"),
         (i.ALPHABETICAL = "alphabetical"),
         i);
