@@ -2219,6 +2219,7 @@ function n_(e) {
         role: i ?? "img",
     });
 }
+n_.asset = { kind: "illocon", width: 64, height: 64 };
 var nT = n(771800);
 function nj(e) {
     let { header: t, description: n, onDismiss: l, buttons: i, dismissible: s = !0 } = e,

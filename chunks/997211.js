@@ -1,4 +1,4 @@
-n.d(e, { M: () => k, A: () => z });
+n.d(e, { M: () => F, A: () => z });
 var i = n(477900),
     l = n(582128),
     s = n(503698),
@@ -21,6 +21,7 @@ function o(t) {
         role: r ?? "img",
     });
 }
+o.asset = { kind: "illustration", width: 288, height: 192 };
 var c = n(778492),
     I = n(276293),
     u = n(56059),
@@ -28,8 +29,8 @@ var c = n(778492),
     S = n(534514),
     N = n(933832),
     m = n(43990),
-    g = n(404778),
-    h = n(149468),
+    h = n(404778),
+    g = n(149468),
     _ = n(156150),
     T = n(97808),
     A = n(778712),
@@ -145,8 +146,8 @@ var v = n(283012),
     w = n(527678),
     B = n(400812),
     H = n(652215),
-    F = n(511741);
-function k(t) {
+    k = n(511741);
+function F(t) {
     let { isTooltip: e = !1 } = t,
         n = [
             {
@@ -180,27 +181,27 @@ function k(t) {
             ? (0, i.jsx)(E.E, { variant: "footnote/normal", children: L.intl.format(L.t.hGwDPV, {}) })
             : (0, i.jsx)(E.E, { variant: "body-xs/normal", children: L.intl.format(L.t["8XLD3r"], {}) });
     return (0, i.jsxs)("div", {
-        className: r()(F.SI, F.f5, { [F.YL]: e }),
+        className: r()(k.SI, k.f5, { [k.YL]: e }),
         children: [
             l,
             (0, i.jsx)("div", {
-                className: F.Pf,
+                className: k.Pf,
                 children: n.map((t, e) => {
                     let { emoji: n, emojiDescription: l, title: s, selected: a } = t;
                     return (0, i.jsxs)(
                         "div",
                         {
-                            className: r()(F.CQ, { [F.wH]: a }),
+                            className: r()(k.CQ, { [k.wH]: a }),
                             children: [
                                 (0, i.jsx)("span", { role: "img", "aria-label": l, children: n }),
                                 (0, i.jsx)(E.E, { variant: "body-sm/medium", color: "text-strong", children: s }),
                                 a &&
                                     (0, i.jsx)("div", {
-                                        className: F.ct,
+                                        className: k.ct,
                                         children: (0, i.jsx)(N.CheckmarkLargeIcon, {
                                             size: "md",
                                             color: "currentColor",
-                                            className: F.AI,
+                                            className: k.AI,
                                         }),
                                     }),
                             ],
@@ -249,14 +250,14 @@ function z() {
     return null == t || null == e || null == n
         ? null
         : (0, i.jsxs)("div", {
-              className: F.Zj,
+              className: k.Zj,
               children: [
                   (0, i.jsxs)("div", {
-                      className: F.$P,
+                      className: k.$P,
                       children: [
                           (0, i.jsx)(o, { alt: "", ariaHidden: !0 }),
                           (0, i.jsxs)("div", {
-                              className: F.KF,
+                              className: k.KF,
                               children: [
                                   (0, i.jsx)(S.D, {
                                       variant: "heading-xl/semibold",
@@ -266,7 +267,7 @@ function z() {
                               ],
                           }),
                           (0, i.jsx)("div", {
-                              className: F.JO,
+                              className: k.JO,
                               children: (0, i.jsx)(m.$, {
                                   variant: "primary",
                                   text: L.intl.string(L.t.RzWDqY),
@@ -274,7 +275,7 @@ function z() {
                                       null != t &&
                                           (U.default.track(
                                               H.HAw.GUILD_SETTINGS_ONBOARDING_WIZARD_PROGRESS_CTA_CLICKED,
-                                              { ...(0, h.H$)(t), step: B.Hy[B.Hy.LANDING], back: !1, skip: !1 },
+                                              { ...(0, g.H$)(t), step: B.Hy[B.Hy.LANDING], back: !1, skip: !1 },
                                           ),
                                           (0, w._k)(t, B.Hy.LANDING));
                                   },
@@ -283,18 +284,18 @@ function z() {
                           }),
                       ],
                   }),
-                  (0, i.jsx)(g.c, {}),
+                  (0, i.jsx)(h.c, {}),
                   (0, i.jsx)(V, {}),
-                  (0, i.jsx)(g.c, {}),
+                  (0, i.jsx)(h.c, {}),
                   (0, i.jsxs)("div", {
-                      className: F.a7,
+                      className: k.a7,
                       children: [
                           (0, i.jsxs)("div", {
-                              className: F.fP,
+                              className: k.fP,
                               children: [
-                                  (0, i.jsx)(k, {}),
+                                  (0, i.jsx)(F, {}),
                                   (0, i.jsxs)("div", {
-                                      className: F.Ru,
+                                      className: k.Ru,
                                       children: [
                                           (0, i.jsx)(S.D, {
                                               variant: "heading-sm/semibold",
@@ -309,10 +310,10 @@ function z() {
                               ],
                           }),
                           (0, i.jsxs)("div", {
-                              className: F.fP,
+                              className: k.fP,
                               children: [
                                   (0, i.jsxs)("div", {
-                                      className: F.Ru,
+                                      className: k.Ru,
                                       children: [
                                           (0, i.jsx)(S.D, {
                                               variant: "heading-sm/semibold",
@@ -325,7 +326,7 @@ function z() {
                                       ],
                                   }),
                                   (0, i.jsxs)("div", {
-                                      className: r()(F.SI, F.f5),
+                                      className: r()(k.SI, k.f5),
                                       children: [
                                           (0, i.jsx)(R.A, {
                                               guildId: t,
@@ -350,17 +351,17 @@ function z() {
                               ],
                           }),
                           (0, i.jsxs)("div", {
-                              className: F.fP,
+                              className: k.fP,
                               children: [
                                   (0, i.jsx)("div", {
-                                      className: r()(F.SI, F.f5),
+                                      className: r()(k.SI, k.f5),
                                       children: [
                                           {
                                               channelIcon: () =>
                                                   (0, i.jsx)(c.AnnouncementsIcon, {
                                                       size: "xs",
                                                       color: "currentColor",
-                                                      className: F.p,
+                                                      className: k.p,
                                                   }),
                                               channel: L.intl.string(L.t.MXJozL),
                                               selected: !0,
@@ -370,7 +371,7 @@ function z() {
                                                   (0, i.jsx)(I.TextIcon, {
                                                       size: "md",
                                                       color: "currentColor",
-                                                      className: F.p,
+                                                      className: k.p,
                                                   }),
                                               channel: L.intl.string(L.t.Pkj0f6),
                                               selected: !0,
@@ -380,7 +381,7 @@ function z() {
                                                   (0, i.jsx)(I.TextIcon, {
                                                       size: "md",
                                                       color: "currentColor",
-                                                      className: F.p,
+                                                      className: k.p,
                                                   }),
                                               channel: L.intl.string(L.t["imVD+u"]),
                                               selected: !1,
@@ -390,7 +391,7 @@ function z() {
                                                   (0, i.jsx)(u.ForumIcon, {
                                                       size: "md",
                                                       color: "currentColor",
-                                                      className: F.p,
+                                                      className: k.p,
                                                   }),
                                               channel: L.intl.string(L.t["Pj/Wpt"]),
                                               selected: !0,
@@ -400,10 +401,10 @@ function z() {
                                           return (0, i.jsxs)(
                                               "div",
                                               {
-                                                  className: r()(F.CQ, F.p9, { [F.wH]: s }),
+                                                  className: r()(k.CQ, k.p9, { [k.wH]: s }),
                                                   children: [
                                                       (0, i.jsxs)("div", {
-                                                          className: F.Ix,
+                                                          className: k.Ix,
                                                           children: [
                                                               n(),
                                                               (0, i.jsx)(E.E, {
@@ -414,13 +415,13 @@ function z() {
                                                           ],
                                                       }),
                                                       (0, i.jsx)("div", {
-                                                          className: r()(F.kv, { [F.wH]: s }),
+                                                          className: r()(k.kv, { [k.wH]: s }),
                                                           children:
                                                               s &&
                                                               (0, i.jsx)(N.CheckmarkLargeIcon, {
                                                                   size: "md",
                                                                   color: "currentColor",
-                                                                  className: F.AI,
+                                                                  className: k.AI,
                                                               }),
                                                       }),
                                                   ],
@@ -430,7 +431,7 @@ function z() {
                                       }),
                                   }),
                                   (0, i.jsxs)("div", {
-                                      className: F.Ru,
+                                      className: k.Ru,
                                       children: [
                                           (0, i.jsx)(S.D, {
                                               variant: "heading-sm/semibold",

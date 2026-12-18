@@ -481,6 +481,7 @@ function eL(e) {
         role: l ?? "img",
     });
 }
+eL.asset = { kind: "illustration", width: 288, height: 162 };
 var eO = n(154672),
     ek = n(331322),
     eD = n(289873),
@@ -566,7 +567,7 @@ var eJ = n(21599),
     e3 = n(993077),
     e8 = n(235986),
     e7 = n(408738);
-function e4(e) {
+function e5(e) {
     let { text: t, buttonCta: i, onClick: l } = e;
     return (0, u.jsxs)(u.Fragment, {
         children: [
@@ -603,9 +604,9 @@ function e4(e) {
         ],
     });
 }
-function e5(e) {
+function e4(e) {
     let { text: t, buttonCta: n, theme: i = L.NJ8.DARK, onClick: l } = e;
-    return (0, u.jsx)(w.Ay, { theme: i, children: (0, u.jsx)(e4, { text: t, buttonCta: n, onClick: l }) });
+    return (0, u.jsx)(w.Ay, { theme: i, children: (0, u.jsx)(e5, { text: t, buttonCta: n, onClick: l }) });
 }
 var e6 = n(765671),
     e9 = n(71393),
@@ -1006,8 +1007,8 @@ var tJ = n(153488),
     t3 = n(627784),
     t8 = n(934337),
     t7 = n(15552),
-    t4 = n(536637),
-    t5 = n.n(t4),
+    t5 = n(536637),
+    t4 = n.n(t5),
     t6 = n(955437),
     t9 = n(295562),
     ne = n(831167);
@@ -1033,7 +1034,7 @@ function ni(e) {
         let e;
         ((0, nt.A)(o, L.JJy.REGISTER),
             b.default.track(L.HAw.AGE_GATE_ACTION, { source: nn.w_.REGISTER, action: nn.AM.AGE_GATE_SUBMITTED }),
-            (e = t5()().diff(o, "years")) < 13 ||
+            (e = t4()().diff(o, "years")) < 13 ||
                 b.default.track(L.HAw.USER_AGE_SUBMITTED, {
                     age_bucket: e >= 13 && e <= 17 ? "13-17" : e >= 18 && e <= 22 ? "18-22" : "23+",
                 }));
@@ -1672,8 +1673,8 @@ function nb(e) {
 function nR(e) {
     let { invite: t, onAcceptInvite: n } = e;
     return t?.state === L.elq.BANNED
-        ? (0, u.jsx)(e4, { text: K.intl.string(K.t["5AkWAd"]), buttonCta: K.intl.string(K.t["8osdkn"]), onClick: n })
-        : (0, u.jsx)(e4, { text: K.intl.string(K.t["usP+Mb"]), buttonCta: K.intl.string(K.t["8osdkn"]), onClick: n });
+        ? (0, u.jsx)(e5, { text: K.intl.string(K.t["5AkWAd"]), buttonCta: K.intl.string(K.t["8osdkn"]), onClick: n })
+        : (0, u.jsx)(e5, { text: K.intl.string(K.t["usP+Mb"]), buttonCta: K.intl.string(K.t["8osdkn"]), onClick: n });
 }
 function nL(e) {
     let { children: t, cardChildren: n, startAnimHeightPx: i, sectionClassName: l, inviteCardClassName: s = nS.qF } = e,
@@ -1790,6 +1791,7 @@ function nU(e) {
         role: l ?? "img",
     });
 }
+nU.asset = { kind: "illustration", width: 288, height: 192 };
 var nB = n(474545),
     nF = n(604880);
 function nV(e) {
@@ -2013,7 +2015,7 @@ let n8 = { [nz.tY.MESSAGE]: K.t.fuqnBC, [nz.tY.USER]: K.t.F4jrRW, [nz.tY.GUILD]:
             ],
         });
     },
-    n4 = (e) => {
+    n5 = (e) => {
         let { dsaCapabilities: t, onReopen: n } = e;
         return (0, u.jsx)(ek.B, {
             gap: 16,
@@ -2027,7 +2029,7 @@ let n8 = { [nz.tY.MESSAGE]: K.t.fuqnBC, [nz.tY.USER]: K.t.F4jrRW, [nz.tY.GUILD]:
             }),
         });
     };
-var n5 = n(347704),
+var n4 = n(347704),
     n6 = n(881636);
 let n9 = "https://stopncii.org/partners/global-network-of-partners/",
     ie = {
@@ -2057,7 +2059,7 @@ var ii = (((s = {}).SELECTION = "selection"), (s.DSA = "dsa"), (s.TIDA = "tida")
     il = n(138658);
 let is = (e) => {
     let { mediaTakedownRegulation: t } = e,
-        { goToStep: n } = (0, n5.n)(),
+        { goToStep: n } = (0, n4.n)(),
         { selectionLabel: i, selectionDescription: l } = it(t),
         s = c.useCallback(() => {
             n(ii.DSA);
@@ -2269,7 +2271,7 @@ let iu = (e) => {
                     transitionState: t,
                     onClose: n,
                     dismissable: !1,
-                    children: (0, u.jsx)(n4, { dsaCapabilities: A, onReopen: C }),
+                    children: (0, u.jsx)(n5, { dsaCapabilities: A, onReopen: C }),
                 });
             if (j)
                 return (0, u.jsx)(nQ.a, {
@@ -2295,7 +2297,7 @@ let iu = (e) => {
                         supportURL: n$.A.getArticleURL(L.MVz.COPYRIGHT_AND_IP_POLICY),
                     }),
                 },
-                body: (0, u.jsx)(n4, { dsaCapabilities: A, onReopen: C }),
+                body: (0, u.jsx)(n5, { dsaCapabilities: A, onReopen: C }),
             },
             {
                 stepKey: ii.TIDA,
@@ -2699,17 +2701,17 @@ function i8(e) {
     });
 }
 var i7 = n(700156),
-    i4 = n(785161),
-    i5 = n(228916);
+    i5 = n(785161),
+    i4 = n(228916);
 function i6(e) {
     let { children: t, className: n, ...i } = e,
         l = t();
     return (0, u.jsx)(w.Ay, {
         ...i,
-        className: B()(n, i5.kL),
-        contentClassName: i5.Qs,
+        className: B()(n, i4.kL),
+        contentClassName: i4.Qs,
         children: l.map((e, t) =>
-            (0, u.jsx)("div", { className: i5.fi, style: { flexBasis: `${100 / l.length}%` }, children: e }, t),
+            (0, u.jsx)("div", { className: i4.fi, style: { flexBasis: `${100 / l.length}%` }, children: e }, t),
         ),
     });
 }
@@ -3093,7 +3095,7 @@ function lE(e) {
                                 children: (0, u.jsx)(ec.Q, {
                                     text: K.intl.string(K.t["/kpMDt"]),
                                     textVariant: "body-sm/normal",
-                                    onClick: () => (0, i4.w)(x),
+                                    onClick: () => (0, i5.w)(x),
                                     disabled: T,
                                 }),
                             }),
@@ -3164,7 +3166,7 @@ function lE(e) {
                               gap: r ? 24 : 64,
                               children: [
                                   M,
-                                  (0, u.jsx)(i4.A, {
+                                  (0, u.jsx)(i5.A, {
                                       horizontal: r,
                                       onAuthenticateSuccess: O,
                                       conditionalMediationAbortController: x,
@@ -4597,8 +4599,8 @@ function l3(e) {
 }
 var l8 = n(584265),
     l7 = n(833397),
-    l4 = n(894778),
-    l5 = n(315290),
+    l5 = n(894778),
+    l4 = n(315290),
     l6 = n(396574),
     l9 = n(838697);
 f.Ay.initialize();
@@ -4671,7 +4673,7 @@ class se extends c.PureComponent {
                     location: l,
                     onRegister: () => {
                         ((0, nu.C)(nc.zY.ORGANIC_REGISTERED_GUILD_TEMPLATE),
-                            l4.A.flowStart(l5.do.ORGANIC_GUILD_TEMPLATES, l5.ju.NUF_STARTED));
+                            l5.A.flowStart(l4.do.ORGANIC_GUILD_TEMPLATES, l4.ju.NUF_STARTED));
                     },
                 });
             case lp.QB.EXPIRED:
@@ -4684,7 +4686,7 @@ class se extends c.PureComponent {
 function st(e) {
     let { guildTemplate: t } = e,
         { form: n, handleSubmit: i } = (0, l8.A)(t, !1);
-    l4.A.flowStep(l5.do.ORGANIC_GUILD_TEMPLATES, l5.jC.GUILD_CREATE);
+    l5.A.flowStep(l4.do.ORGANIC_GUILD_TEMPLATES, l4.jC.GUILD_CREATE);
     let l = (0, u.jsxs)(u.Fragment, {
         children: [
             (0, u.jsx)(w.hE, { className: l9.wx, children: K.intl.string(K.t.UNFvtM) }),
@@ -4737,7 +4739,7 @@ function si(e) {
                     }),
                 ],
             })
-          : (0, u.jsx)(e5, {
+          : (0, u.jsx)(e4, {
                 text: K.intl.string(K.t["e/rZ2n"]),
                 buttonCta: K.intl.string(K.t.HAvYn0),
                 onClick: (e) => sn(e, t, n),
@@ -5795,7 +5797,7 @@ let sF = iC(lT),
         );
     }),
     s7 = iC(en),
-    s4 = iC(function (e) {
+    s5 = iC(function (e) {
         let { match: t, location: i } = e,
             l = (0, d.qg)(i.search).token,
             [s, r] = c.useState("loading"),
@@ -5916,7 +5918,7 @@ let sF = iC(lT),
         }
         return (0, u.jsx)(w.Ay, { children: (0, u.jsx)(w.CK, {}) });
     });
-class s5 extends c.PureComponent {
+class s4 extends c.PureComponent {
     state = { splash: null, redirectTo: null, backgroundId: null };
     hasTriggeredInviteResolve = !1;
     experimentFallbackTimeout = null;
@@ -6027,7 +6029,7 @@ class s5 extends c.PureComponent {
             splash: e,
             children: [
                 (0, u.jsx)(ei.A, { path: L.BVt.LOGIN_HANDOFF, render: (e) => (0, u.jsx)(sV, { ...e, redirectTo: t }) }),
-                (0, u.jsx)(ei.A, { path: L.BVt.LOGIN_ONE_TIME, render: (e) => (0, u.jsx)(s4, { ...e }) }),
+                (0, u.jsx)(ei.A, { path: L.BVt.LOGIN_ONE_TIME, render: (e) => (0, u.jsx)(s5, { ...e }) }),
                 (0, u.jsx)(ei.A, {
                     impressionName: h.ImpressionNames.USER_LOGIN,
                     path: L.BVt.LOGIN,
@@ -6153,4 +6155,4 @@ let s6 = f.Ay.connectStores([e$.default, te.A, id.A, eC.A, ey.A], (e) => {
         guildTemplate: null != r ? ey.A.getGuildTemplate(r) : null,
         hasLoadedExperiments: eC.A.hasLoadedExperiments,
     };
-})(s5);
+})(s4);

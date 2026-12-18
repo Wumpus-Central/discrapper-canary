@@ -1797,6 +1797,7 @@ function tD(e) {
         role: a ?? "img",
     });
 }
+tD.asset = { kind: "illustration", width: 288, height: 162 };
 var tH = n(881636),
     tV = n(184940),
     tz = n(289873),

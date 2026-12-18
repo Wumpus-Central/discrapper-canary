@@ -21,6 +21,7 @@ function d(e) {
         role: a ?? "img",
     });
 }
+d.asset = { kind: "illustration", width: 360, height: 202 };
 var u = n(963736),
     c = n(834730),
     _ = n(734057),

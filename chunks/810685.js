@@ -1,26 +1,21 @@
-var t = e(477900),
-    a = e(582128),
-    r = e(62617),
-    c = e(700129);
-e.d(
-    s,
-    {},
-    {
-        M: function (i) {
-            let { alt: s, ariaLabel: e, ariaHidden: n, role: l, width: d, height: h, className: p, style: u } = i,
-                o = a.useMemo(
-                    () => (0, r.H)({ width: d, height: h, intrinsicWidth: 288, intrinsicHeight: 162, style: u }),
-                    [d, h, u],
-                );
-            return (0, t.jsx)("img", {
-                style: o,
-                src: c.A,
-                className: (0, r.Z)(p),
-                alt: s,
-                "aria-label": e,
-                "aria-hidden": n,
-                role: l ?? "img",
-            });
-        },
-    },
-);
+var e = t(477900),
+    a = t(582128),
+    r = t(62617),
+    n = t(700129);
+function h(i) {
+    let { alt: s, ariaLabel: t, ariaHidden: h, role: l, width: c, height: d, className: u, style: p } = i,
+        o = a.useMemo(
+            () => (0, r.H)({ width: c, height: d, intrinsicWidth: 288, intrinsicHeight: 162, style: p }),
+            [c, d, p],
+        );
+    return (0, e.jsx)("img", {
+        style: o,
+        src: n.A,
+        className: (0, r.Z)(u),
+        alt: s,
+        "aria-label": t,
+        "aria-hidden": h,
+        role: l ?? "img",
+    });
+}
+((h.asset = { kind: "illustration", width: 288, height: 162 }), t.d(s, {}, { M: h }));

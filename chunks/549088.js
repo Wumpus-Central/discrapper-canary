@@ -26,6 +26,7 @@ function _(e) {
         role: s ?? "img",
     });
 }
+_.asset = { kind: "illustration", width: 288, height: 162 };
 var E = n(815390),
     f = n(289873),
     A = n(534514),

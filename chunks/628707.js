@@ -2,8 +2,8 @@ n.d(t, { A: () => $ });
 var s = n(477900),
     l = n(582128),
     a = n(503698),
-    r = n.n(a),
-    i = n(855986),
+    i = n.n(a),
+    r = n(855986),
     c = n(43990),
     o = n(815021),
     d = n(707554),
@@ -17,10 +17,10 @@ var s = n(477900),
     T = n(475825),
     v = n(62617);
 function b(e) {
-    let { alt: t, ariaLabel: n, ariaHidden: a, role: r, width: i, height: c, className: o, style: d } = e,
+    let { alt: t, ariaLabel: n, ariaHidden: a, role: i, width: r, height: c, className: o, style: d } = e,
         h = l.useMemo(
-            () => (0, v.H)({ width: i, height: c, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
-            [i, c, d],
+            () => (0, v.H)({ width: r, height: c, intrinsicWidth: 288, intrinsicHeight: 162, style: d }),
+            [r, c, d],
         );
     return (0, s.jsx)("img", {
         style: h,
@@ -29,30 +29,31 @@ function b(e) {
         alt: t,
         "aria-label": n,
         "aria-hidden": a,
-        role: r ?? "img",
+        role: i ?? "img",
     });
 }
+b.asset = { kind: "illustration", width: 288, height: 162 };
 var p = n(834730),
-    N = n(146587),
-    w = n(116379);
+    w = n(146587),
+    N = n(116379);
 function S(e) {
     let { channel: t, header: n, startThread: l } = e,
         a = (0, j.n)(t),
-        r = (0, j.Tb)(t);
+        i = (0, j.Tb)(t);
     return (0, s.jsxs)("div", {
-        className: w.kL,
+        className: N.kL,
         children: [
             (0, s.jsx)("div", {
-                className: w.bm,
+                className: N.bm,
                 children: (0, s.jsx)(b, { alt: "", ariaHidden: !0, width: 256, height: 144 }),
             }),
-            (0, s.jsx)(u.D, { className: w.wx, variant: "heading-xl/semibold", children: n }),
-            (0, s.jsx)(p.E, { color: "text-default", variant: "body-md/normal", children: N.intl.string(N.t.jmq9GC) }),
-            a || r
+            (0, s.jsx)(u.D, { className: N.wx, variant: "heading-xl/semibold", children: n }),
+            (0, s.jsx)(p.E, { color: "text-default", variant: "body-md/normal", children: w.intl.string(w.t.jmq9GC) }),
+            a || i
                 ? (0, s.jsx)("div", {
                       "data-button-hoisted-classname-wrapper": !0,
-                      className: w.lO,
-                      children: (0, s.jsx)(c.$, { variant: "primary", text: N.intl.string(N.t.rBIGBL), onClick: l }),
+                      className: N.lO,
+                      children: (0, s.jsx)(c.$, { variant: "primary", text: w.intl.string(w.t.rBIGBL), onClick: l }),
                   })
                 : null,
         ],
@@ -61,15 +62,15 @@ function S(e) {
 var k = n(28579),
     C = n(798393);
 function H(e) {
-    let { channel: t, threadIds: n, startThread: a, goToThread: i } = e,
+    let { channel: t, threadIds: n, startThread: a, goToThread: r } = e,
         c = l.useCallback(
-            (e) => (0, s.jsx)(k.A, { threadId: n[e.row], goToThread: i }, `${e.section}-${e.row}`),
-            [n, i],
+            (e) => (0, s.jsx)(k.A, { threadId: n[e.row], goToThread: r }, `${e.section}-${e.row}`),
+            [n, r],
         );
     return 0 === n.length
-        ? (0, s.jsx)(S, { channel: t, header: N.intl.string(N.t.HgTQ8p), startThread: a })
+        ? (0, s.jsx)(S, { channel: t, header: w.intl.string(w.t.HgTQ8p), startThread: a })
         : (0, s.jsx)(T.OZ, {
-              className: r()(C.p_, C.uW),
+              className: i()(C.p_, C.uW),
               fade: !0,
               sections: [n.length],
               sectionHeight: 0,
@@ -86,7 +87,7 @@ var y = n(392421),
 let _ = new Set();
 function R(e) {
     let { channel: t, startThread: n, goToThread: a } = e,
-        { joinedThreadIds: r, unjoinedThreadIds: i } = (0, I.jO)(t),
+        { joinedThreadIds: i, unjoinedThreadIds: r } = (0, I.jO)(t),
         {
             threadIds: c,
             canLoadMore: o,
@@ -97,23 +98,23 @@ function R(e) {
     (0, I.Kk)();
     let g = l.useCallback(
             (e) => {
-                let t = 0 === e.section ? r : 1 === e.section ? i : c;
+                let t = 0 === e.section ? i : 1 === e.section ? r : c;
                 return (0, s.jsx)(k.A, { threadId: t[e.row], goToThread: a }, `${e.section}-${e.row}`);
             },
-            [c, r, i, a],
+            [c, i, r, a],
         ),
         x = l.useCallback(
             (e) =>
                 0 === e.section
-                    ? (0, s.jsx)(z, { text: N.intl.formatToPlainString(N.t["4E27fz"], { count: r.length }) }, e.section)
+                    ? (0, s.jsx)(z, { text: w.intl.formatToPlainString(w.t["4E27fz"], { count: i.length }) }, e.section)
                     : 1 === e.section
-                      ? (0, s.jsx)(z, { text: N.intl.formatToPlainString(N.t.csPc4D, { count: i.length }) }, e.section)
-                      : (0, s.jsx)(z, { text: N.intl.string(N.t["wUNQ+w"]) }, e.section),
-            [r.length, i.length],
+                      ? (0, s.jsx)(z, { text: w.intl.formatToPlainString(w.t.csPc4D, { count: r.length }) }, e.section)
+                      : (0, s.jsx)(z, { text: w.intl.string(w.t["wUNQ+w"]) }, e.section),
+            [i.length, r.length],
         ),
         m = l.useCallback(
-            (e) => ((1 === e && r.length > 0) || (2 === e && (r.length > 0 || i.length > 0)) ? 64 : 32),
-            [r.length, i.length],
+            (e) => ((1 === e && i.length > 0) || (2 === e && (i.length > 0 || r.length > 0)) ? 64 : 32),
+            [i.length, r.length],
         ),
         j = l.useCallback(() => {
             let e = u.current?.getScrollerState();
@@ -121,18 +122,18 @@ function R(e) {
             let t = e.scrollTop + e.offsetHeight;
             e.scrollHeight - t < 200 && h();
         }, [h]);
-    if (0 === r.length && 0 === i.length && 0 === c.length)
+    if (0 === i.length && 0 === r.length && 0 === c.length)
         if (d) return (0, s.jsx)("div", { className: C.p_, children: (0, s.jsx)(A.y, { className: C.u1 }) });
         else
             return (0, s.jsx)("div", {
                 className: C.p_,
-                children: (0, s.jsx)(S, { channel: t, header: N.intl.string(N.t.HgTQ8p), startThread: n }),
+                children: (0, s.jsx)(S, { channel: t, header: w.intl.string(w.t.HgTQ8p), startThread: n }),
             });
     return (0, s.jsx)(T.OZ, {
         ref: u,
         className: C.p_,
         fade: !0,
-        sections: [r.length, i.length, c.length],
+        sections: [i.length, r.length, c.length],
         sectionHeight: m,
         rowHeight: 80,
         renderRow: g,
@@ -151,7 +152,7 @@ var D = n(747926),
     Q = n(37977);
 function $(e) {
     let { channel: t, className: n, onClose: a, context: g } = e,
-        T = (0, i.bG)([x.A], () => x.A.can(B.xBc.READ_MESSAGE_HISTORY, t)),
+        T = (0, r.bG)([x.A], () => x.A.can(B.xBc.READ_MESSAGE_HISTORY, t)),
         v = (0, j.AI)(t);
     function b() {
         (a(), (0, D.Tv)(t, void 0, "Thread Browser Empty State"));
@@ -162,10 +163,10 @@ function $(e) {
             },
             [a],
         ),
-        w = (function (e, t) {
+        N = (function (e, t) {
             let [n, s] = l.useState(""),
-                [a, r] = l.useState(!1),
-                [i, c] = l.useState(!1),
+                [a, i] = l.useState(!1),
+                [r, c] = l.useState(!1),
                 [o, d] = l.useState([]);
             return {
                 query: n,
@@ -173,15 +174,15 @@ function $(e) {
                     (s(e), 0 === e.length && c(!1));
                 },
                 isLoading: a,
-                hasResults: i,
+                hasResults: r,
                 submit: async function () {
                     if (null != n && "" !== n && !a) {
-                        r(!0);
+                        i(!0);
                         try {
                             let s = await m.A.searchThreads(e, t, n);
                             (c(!0), d(s));
                         } finally {
-                            r(!1);
+                            i(!1);
                         }
                     }
                 },
@@ -193,7 +194,7 @@ function $(e) {
             (0, f.ju)();
         }, []),
         (0, s.jsx)("div", {
-            className: r()(n, Q.kL),
+            className: i()(n, Q.kL),
             children: (0, s.jsx)(d.F, {
                 component: (0, s.jsxs)("div", {
                     className: Q.wx,
@@ -202,11 +203,11 @@ function $(e) {
                         (0, s.jsx)(u.D, {
                             variant: "heading-sm/semibold",
                             className: Q.DD,
-                            children: N.intl.string(N.t.E3H5lE),
+                            children: w.intl.string(w.t.E3H5lE),
                         }),
                         T
                             ? (0, s.jsxs)(s.Fragment, {
-                                  children: [(0, s.jsx)("div", { className: Q.yF }), (0, s.jsx)(F, { ...w })],
+                                  children: [(0, s.jsx)("div", { className: Q.yF }), (0, s.jsx)(F, { ...N })],
                               })
                             : null,
                         (0, s.jsx)("div", { className: Q.jH }),
@@ -218,7 +219,7 @@ function $(e) {
                                       onClick: function () {
                                           (a(), (0, D.Tv)(t, void 0, "Thread Browser Toolbar"));
                                       },
-                                      text: N.intl.string(N.t.CumH4u),
+                                      text: w.intl.string(w.t.CumH4u),
                                   }),
                               })
                             : null,
@@ -230,8 +231,8 @@ function $(e) {
                             : null,
                     ],
                 }),
-                children: w.hasResults
-                    ? (0, s.jsx)(H, { channel: t, startThread: b, goToThread: p, threadIds: w.results })
+                children: N.hasResults
+                    ? (0, s.jsx)(H, { channel: t, startThread: b, goToThread: p, threadIds: N.results })
                     : (0, s.jsx)(R, { channel: t, startThread: b, goToThread: p }),
             }),
         })
@@ -246,7 +247,7 @@ function F(e) {
         onChange: (e) => n(e),
         onClear: () => n(""),
         onKeyDown: (e) => "Enter" === e.key && l(),
-        placeholder: N.intl.string(N.t.h0JN7Q),
-        "aria-label": N.intl.string(N.t.h0JN7Q),
+        placeholder: w.intl.string(w.t.h0JN7Q),
+        "aria-label": w.intl.string(w.t.h0JN7Q),
     });
 }

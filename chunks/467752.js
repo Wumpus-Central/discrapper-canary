@@ -53,6 +53,7 @@ function $(e) {
         role: i ?? "img",
     });
 }
+$.asset = { kind: "illustration", width: 288, height: 162 };
 var W = t(28863),
     Y = t(188275),
     U = t(396400),

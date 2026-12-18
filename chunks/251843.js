@@ -23,10 +23,11 @@ function u(e) {
         role: n ?? "img",
     });
 }
+u.asset = { kind: "illustration", width: 288, height: 162 };
 var o = i(264927),
     m = i(515718),
-    x = i(835517),
-    g = i(710793),
+    g = i(835517),
+    x = i(710793),
     f = i(652215),
     p = i(838541),
     v = i(146587),
@@ -36,17 +37,17 @@ let y = (e) => {
     let h,
         {
             className: u,
-            imageClassName: x,
+            imageClassName: g,
             readyState: y = f.Rv1.READY,
             src: w,
             placeholder: j,
             placeholderVersion: I,
             alt: S,
             width: E,
-            height: A,
-            maxWidth: L = E,
-            maxHeight: W = A,
-            minWidth: k = 0,
+            height: k,
+            maxWidth: A = E,
+            maxHeight: L = k,
+            minWidth: W = 0,
             minHeight: C = 0,
             mediaLayoutType: D,
             limitResponsiveWidth: O = !0,
@@ -74,13 +75,13 @@ let y = (e) => {
         } = e,
         U = s.useRef(null),
         J = s.useRef(null);
-    if (1 === E && 1 === A) return null;
-    let K = (0, m.Uj)({ width: E, height: A, maxWidth: L, maxHeight: W, minWidth: k, minHeight: C }),
+    if (1 === E && 1 === k) return null;
+    let K = (0, m.Uj)({ width: E, height: k, maxWidth: A, maxHeight: L, minWidth: W, minHeight: C }),
         Z = 0 !== K.width ? K.width / K.height : 1;
     ("" !== w && y !== f.Rv1.ERROR
-        ? (h = _({ src: w, size: K, alt: S, className: x, mediaLayoutType: D }))
+        ? (h = _({ src: w, size: K, alt: S, className: g, mediaLayoutType: D }))
         : y !== f.Rv1.LOADING && (h = (0, a.jsx)(N, { size: K, mediaLayoutType: D, alt: S })),
-        (h = (0, a.jsx)(g.y, {
+        (h = (0, a.jsx)(x.y, {
             disableSpinner: z,
             readyState: y,
             aspectRatio: Z,
@@ -186,7 +187,7 @@ function R(e, t) {
                 objectFit: "cover",
                 minWidth: "100%",
                 minHeight: "100%",
-                maxWidth: 1 === (0, x.A)() ? "calc(100% + 1px)" : "100%",
+                maxWidth: 1 === (0, g.A)() ? "calc(100% + 1px)" : "100%",
             };
         case p.d.RESPONSIVE:
             return w(e);

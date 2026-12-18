@@ -20,6 +20,7 @@ function o(e) {
         role: l ?? "img",
     });
 }
+o.asset = { kind: "illustration", width: 288, height: 192 };
 var c = s(43990),
     d = s(534514),
     u = s(834730),
@@ -27,8 +28,8 @@ var c = s(43990),
     x = s(144779),
     h = s(18437),
     f = s(590202),
-    E = s(321538),
-    g = s(770178),
+    g = s(321538),
+    E = s(770178),
     j = s(765548),
     C = s(146587),
     v = s(385872);
@@ -40,7 +41,7 @@ function N(e) {
             fullWidth: i,
             variant: "primary",
             onClick: function () {
-                ((0, E.mA)({ fromContent: s }),
+                ((0, g.mA)({ fromContent: s }),
                     (0, m.r)({
                         type: x.F.CLICK_INTERNAL,
                         questContentCTA: f.Cy.VIEW_QUESTS,
@@ -64,7 +65,7 @@ function y(e) {
                         i = e.contentRect.width;
                     return (n(s.scrollHeight), null == i || i > 460) ? t("lg") : i > 280 ? t("sm") : t("xs");
                 });
-            return { containerRef: (0, g.w)(a), size: e, height: s };
+            return { containerRef: (0, E.w)(a), size: e, height: s };
         })();
     return (
         (0, h.Ii)(s, t),

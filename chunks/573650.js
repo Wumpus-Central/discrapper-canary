@@ -15,3 +15,4 @@ function a(e) {
         role: l ?? "img",
     });
 }
+a.asset = { kind: "illocon", width: 64, height: 64 };

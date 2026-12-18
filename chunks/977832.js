@@ -8863,6 +8863,7 @@ function ds(e) {
         role: l ?? "img",
     });
 }
+ds.asset = { kind: "illustration", width: 100, height: 100 };
 let dr =
         "https://cdn.discordapp.com/assets/content/7cc20346278833649511cd825e38ec1771c0aaed09ace9825f91a5054d54108c.png",
     da = `${dr} 1x, https://cdn.discordapp.com/assets/content/78cba2443c05dc9f34e8ca3fb6e712bfdce5d53a13138c8e87bcadfbc15820ee.png 2x, https://cdn.discordapp.com/assets/content/e91b97071ee4c44b2449e044079b9d123fff64fdcc411e9db56a0be536b15ab3.png 3x`;
@@ -8883,6 +8884,7 @@ function dd(e) {
         role: l ?? "img",
     });
 }
+dd.asset = { kind: "illustration", width: 100, height: 100 };
 let dc =
         "https://cdn.discordapp.com/assets/content/93df5ee3beca827046a90dbd93968fc82a4b6058170696a239af130688fd0d62.png",
     du = `${dc} 1x, https://cdn.discordapp.com/assets/content/da3007963eae8eac5f873bcd2d7cdc73336d48f7ed1b29e932901e5959ec6e66.png 2x, https://cdn.discordapp.com/assets/content/631328643ab982b973faf81abfb49a118b52e9c6aa1c52f456c47555f2180f71.png 3x`;
@@ -8903,6 +8905,7 @@ function dm(e) {
         role: l ?? "img",
     });
 }
+dm.asset = { kind: "illustration", width: 100, height: 100 };
 let dg =
         "https://cdn.discordapp.com/assets/content/26b6bb2be2c3049480728bc75b1301b7669f48cf4a5e8d83a5cdf1c180489cb8.png",
     dh = `${dg} 1x, https://cdn.discordapp.com/assets/content/dac046ded407c84d01ed136fc87172386424c5a7557f2f9606ec6944c1f19433.png 2x, https://cdn.discordapp.com/assets/content/6841dbe3696a657c1427b36956bc7d7f270fe4f53cc67794c1a6ae5cb9345719.png 3x`;
@@ -8923,6 +8926,7 @@ function dx(e) {
         role: l ?? "img",
     });
 }
+dx.asset = { kind: "illustration", width: 100, height: 100 };
 let dE =
         "https://cdn.discordapp.com/assets/content/556dfdfdd4fe0e2cdc1a3f426514c5c9d2b16bf62e409d01cea219ccdbc2626d.png",
     dj = `${dE} 1x, https://cdn.discordapp.com/assets/content/9f5be3ad7fa0c976063e59ffa9538feec7afb18aa57d4801c0ef18aab1c1340d.png 2x, https://cdn.discordapp.com/assets/content/2395dfea93ba908a42ea1dfce31278abd27b9277c90f74221bc48be2f4380fec.png 3x`;
@@ -8975,6 +8979,9 @@ function dA(e) {
         role: l ?? "img",
     });
 }
+((df.asset = { kind: "illustration", width: 100, height: 100 }),
+    (dN.asset = { kind: "illustration", width: 288, height: 162 }),
+    (dA.asset = { kind: "illustration", width: 288, height: 162 }));
 var dp = n(462887),
     dI = n(736653),
     db = n(429547);
@@ -9526,6 +9533,9 @@ function dQ(e) {
         role: l ?? "img",
     });
 }
+((dJ.asset = { kind: "illustration", width: 288, height: 192 }),
+    (dZ.asset = { kind: "illustration", width: 288, height: 192 }),
+    (dQ.asset = { kind: "illustration", width: 288, height: 192 }));
 var d$ = n(177388);
 function d0(e) {
     let { Illustration: t, description: n } = e;
@@ -20677,6 +20687,7 @@ function EH(e) {
         role: l ?? "img",
     });
 }
+EH.asset = { kind: "illustration", width: 288, height: 192 };
 var EV = n(55811);
 function Ez(e) {
     let { role: t, onClick: n } = e;

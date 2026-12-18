@@ -19,6 +19,7 @@ function r(e) {
         role: r ?? "img",
     });
 }
+r.asset = { kind: "illustration", width: 288, height: 192 };
 var d = l(593673),
     o = l(646514);
 function c(e) {
@@ -37,11 +38,12 @@ function c(e) {
         role: r ?? "img",
     });
 }
+c.asset = { kind: "illustration", width: 288, height: 162 };
 var u = l(369606),
     m = l(866665),
     x = l(408278),
-    f = l(26430),
-    h = l(129230),
+    h = l(26430),
+    f = l(129230),
     g = l(562073),
     p = l(503698),
     j = l.n(p),
@@ -241,7 +243,7 @@ function ex(e, t) {
         isLoading: t,
     };
 }
-function ef(e) {
+function eh(e) {
     let t = (0, eo.A)(e),
         l = (0, M.yK)([ed.A], () => e.map((e) => ed.A.didFetchingApplicationFail(e))),
         n = s.useMemo(() => t.map((e) => e?.getCanonicalGameId() ?? void 0), [t]),
@@ -272,11 +274,11 @@ function ef(e) {
         );
     }, [e, t, l, n, a, r]);
 }
-function eh(e, t) {
+function ef(e, t) {
     return e.get(t) ?? ex(t, !1);
 }
 function eg(e, t) {
-    return t.map((t) => eh(e, t));
+    return t.map((t) => ef(e, t));
 }
 var ep = l(927813),
     ej = l(251812),
@@ -387,6 +389,7 @@ function ew(e) {
         role: r ?? "img",
     });
 }
+ew.asset = { kind: "illustration", width: 24, height: 24 };
 let eR =
         "https://cdn.discordapp.com/assets/content/e87b249cc95509b720aae7d01a178fa3b37853797f9ad0b87c93c78934854c1f.png",
     eD = `${eR} 1x, https://cdn.discordapp.com/assets/content/4b18fe6b4c48532112a9ea66da62f20f7690a0de57378da9d92f091eba06f2f5.png 2x, https://cdn.discordapp.com/assets/content/b1f5d190ed2b05b6cefd2d44fc875f383134d87d928e3422de92e5e19378a3ae.png 3x`;
@@ -407,6 +410,7 @@ function eM(e) {
         role: r ?? "img",
     });
 }
+eM.asset = { kind: "illustration", width: 24, height: 24 };
 var eL = l(428678),
     eG = l(952270),
     eU = l(607470),
@@ -626,8 +630,8 @@ var eQ = l(83827),
     e1 = l(683063),
     e2 = l(573435),
     e6 = l(409626),
-    e3 = l(692969),
-    e8 = l(396583),
+    e8 = l(692969),
+    e3 = l(396583),
     e4 = l(46653),
     e9 = l(994500);
 function e5(e, t) {
@@ -678,8 +682,8 @@ function ti(e) {
             metricWidth: m,
         } = e,
         x = e5(t, l),
-        f = l.application_ids[0],
-        h = null != f ? eh(a, f) : void 0,
+        h = l.application_ids[0],
+        f = null != h ? ef(a, h) : void 0,
         g = l.user_id,
         p = s.useCallback(() => {
             (u?.("row"),
@@ -700,7 +704,7 @@ function ti(e) {
                 guildId: t,
                 entry: l,
                 identity: x,
-                lastPlayedGame: h,
+                lastPlayedGame: f,
                 onClick: o ? void 0 : () => u?.("row"),
             }),
             (0, i.jsx)(td, { entry: l, stat: n, width: m, onClick: o ? void 0 : p }),
@@ -868,7 +872,7 @@ function to(e) {
 }
 function tc(e) {
     let { game: t, notched: l, onOpenActivity: n, onTrackClick: s } = e,
-        a = (0, e3.A)({
+        a = (0, e8.A)({
             location: "GameIconButton",
             applicationId: t.id,
             source: e6.GameProfileSources.GuildSpaceLeaderboard,
@@ -928,11 +932,11 @@ function tx(e) {
         ],
     });
 }
-function tf(e) {
+function th(e) {
     let { played: t, totalCount: l } = e;
     return (0, i.jsx)("div", { className: tn.Nw, children: (0, i.jsx)(tx, { played: t, totalCount: l }) });
 }
-function th(e) {
+function tf(e) {
     let { played: t, totalCount: l, children: n } = e,
         { visibleGames: s, overflowCount: a } = tu(t, l),
         r = Math.max(1, s.length + Number(a > 0));
@@ -955,7 +959,7 @@ function th(e) {
                             secondGame: t[1].name,
                             otherCount: l - 2,
                         }),
-        asset: s.length > 0 ? (0, i.jsx)(tf, { played: t, totalCount: l }) : void 0,
+        asset: s.length > 0 ? (0, i.jsx)(th, { played: t, totalCount: l }) : void 0,
         assetSize: 24 * r - 5 * (r - 1),
         children: n,
     });
@@ -964,10 +968,10 @@ function tg(e) {
     let { applicationIds: t, applicationCount: l, games: n, onOpenActivity: s, onTrackClick: a } = e,
         r = eg(n, t);
     return null == s
-        ? (0, i.jsx)("div", { className: tn.ag, children: (0, i.jsx)(tf, { played: r, totalCount: l }) })
+        ? (0, i.jsx)("div", { className: tn.ag, children: (0, i.jsx)(th, { played: r, totalCount: l }) })
         : (0, i.jsx)("div", {
               className: tn.ag,
-              children: (0, i.jsx)(th, {
+              children: (0, i.jsx)(tf, {
                   played: r,
                   totalCount: l,
                   children: (0, i.jsx)("div", {
@@ -1048,8 +1052,8 @@ function tN(e) {
         } = e,
         m = eg(r, l.application_ids),
         x = e5(t, l),
-        f = e7(l.user_id),
-        h = null != f,
+        h = e7(l.user_id),
+        f = null != h,
         { primary: g, secondaryShort: p } = eH(l, a),
         v = 1 === n ? B._3.SIZE_72 : B._3.SIZE_40,
         b =
@@ -1068,11 +1072,11 @@ function tN(e) {
                         (0, i.jsxs)("div", {
                             className: eW.R3,
                             children: [
-                                h
+                                f
                                     ? (0, i.jsx)("span", {
                                           className: eW.gt,
                                           children:
-                                              "blocked" === f
+                                              "blocked" === h
                                                   ? (0, i.jsx)(eL.DenyIcon, {
                                                         size: 1 === n ? "md" : "sm",
                                                         color: o.A.colors.ICON_SUBTLE,
@@ -1098,12 +1102,12 @@ function tN(e) {
                             children: [
                                 (0, i.jsx)(_.E, {
                                     variant: "body-sm/semibold",
-                                    color: h ? "text-subtle" : "text-default",
+                                    color: f ? "text-subtle" : "text-default",
                                     lineClamp: 1,
                                     className: eW.IY,
                                     children:
-                                        null != f
-                                            ? te(f)
+                                        null != h
+                                            ? te(h)
                                             : (0, i.jsx)(F.g, {
                                                   name: x.displayName,
                                                   colorString: x.member?.colorString ?? null,
@@ -1111,7 +1115,7 @@ function tN(e) {
                                                   displayNameStylesFont: x.displayNameStylesFont,
                                               }),
                                 }),
-                                (0, i.jsx)(th, {
+                                (0, i.jsx)(tf, {
                                     played: m,
                                     totalCount: l.application_count,
                                     children: (0, i.jsxs)("div", {
@@ -1185,8 +1189,8 @@ function tI(e) {
         }, [o, u]),
         x = s.useMemo(() => Array.from(new Set(m.map((e) => e.user_id))), [m]);
     (0, W.k6)(t, x);
-    let f = ey(d),
-        g = ef(s.useMemo(() => Array.from(new Set(m.flatMap((e) => e.application_ids))), [m])),
+    let h = ey(d),
+        g = eh(s.useMemo(() => Array.from(new Set(m.flatMap((e) => e.application_ids))), [m])),
         p = eb(l),
         v = eN(l),
         b = "podium" === v,
@@ -1255,7 +1259,7 @@ function tI(e) {
             m = s.useCallback(() => {
                 c.current !== u &&
                     ((c.current = u),
-                    h.default.track(ty.HAw.LEADERBOARD_END_IMPRESSION, {
+                    f.default.track(ty.HAw.LEADERBOARD_END_IMPRESSION, {
                         guild_id: t,
                         leaderboard_length: l,
                         leaderboard_state: n,
@@ -1271,7 +1275,7 @@ function tI(e) {
         leaderboardLength: p ? 0 : m.length,
         leaderboardState: v,
         leaderboardView: _,
-        metric: f,
+        metric: h,
         isAtEnd: D,
         isEmpty: p,
         disabled: r,
@@ -1279,15 +1283,15 @@ function tI(e) {
     let H = s.useCallback(
             (e) => {
                 r ||
-                    h.default.track(ty.HAw.LEADERBOARD_CLICK, {
+                    f.default.track(ty.HAw.LEADERBOARD_CLICK, {
                         location: e,
                         guild_id: t,
                         leaderboard_state: v,
                         leaderboard_view: _,
-                        metric: f,
+                        metric: h,
                     });
             },
-            [t, v, _, f, r],
+            [t, v, _, h, r],
         ),
         $ = s.useCallback(
             (e) => {
@@ -1435,10 +1439,10 @@ function tS(e) {
     let [u] = s.useState(null != a),
         [m] = s.useState(c),
         x = null == a && !c && u,
-        f = null == a && !c && m;
-    f ? (d = C.intl.string(J.default.cgRADC)) : x && (d = C.intl.string(J.default.dqYuni));
+        h = null == a && !c && m;
+    h ? (d = C.intl.string(J.default.cgRADC)) : x && (d = C.intl.string(J.default.dqYuni));
     let {
-        user: h,
+        user: f,
         member: g,
         name: p,
         roleColorStrings: j,
@@ -1447,7 +1451,7 @@ function tS(e) {
         t,
         (0, M.bG)([Y.default], () => Y.default.getCurrentUser()?.id ?? ""),
     );
-    return null == h
+    return null == f
         ? null
         : (0, i.jsxs)("div", {
               className: tA.Xx,
@@ -1469,7 +1473,7 @@ function tS(e) {
                           }),
                           (0, i.jsx)(O.eu, {
                               size: B._3.SIZE_32,
-                              src: h.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
+                              src: f.getAvatarURL(t, (0, B.FT)(B._3.SIZE_32)) ?? void 0,
                               className: tA.SA,
                               "aria-hidden": !0,
                               status: r ? ty.clD.INVISIBLE : void 0,
@@ -1491,7 +1495,7 @@ function tS(e) {
                                   (0, i.jsxs)("div", {
                                       className: tA.LF,
                                       children: [
-                                          x || f
+                                          x || h
                                               ? (0, i.jsx)(z.CheckmarkSmallIcon, {
                                                     size: "xs",
                                                     color: o.A.colors.ICON_FEEDBACK_POSITIVE,
@@ -1560,7 +1564,7 @@ function tF(e) {
                 a = i <= 0,
                 r = i - (Math.ceil(i / ep.A.Millis.DAY) - 1) * ep.A.Millis.DAY;
             return (
-                (0, e8.A)(() => n(Date.now()), a ? null : r),
+                (0, e3.A)(() => n(Date.now()), a ? null : r),
                 s.useMemo(
                     () => ({
                         ended: a,
@@ -1657,7 +1661,7 @@ function tH(e) {
             (e) => {
                 let { duration: s, flush: a } = e;
                 null != l &&
-                    h.default.track(
+                    f.default.track(
                         ty.HAw.LEADERBOARD_HOVER,
                         {
                             guild_id: t,
@@ -1753,8 +1757,9 @@ function t6(e) {
         role: r ?? "img",
     });
 }
-var t3 = l(22231),
-    t8 = l(445187);
+t6.asset = { kind: "illustration", width: 288, height: 192 };
+var t8 = l(22231),
+    t3 = l(445187);
 function t4(e) {
     let { alt: t, ariaLabel: l, ariaHidden: n, role: r, width: d, height: o, className: c, style: u } = e,
         m = s.useMemo(
@@ -1771,6 +1776,7 @@ function t4(e) {
         role: r ?? "img",
     });
 }
+t4.asset = { kind: "illustration", width: 288, height: 192 };
 var t9 = l(770178),
     t5 = l(104171),
     t7 = l(619019),
@@ -1799,14 +1805,14 @@ function lo(e) {
             [t, u],
         ),
         x = Math.max(0, a - u.length),
-        f = C.intl.formatToPlainString(J.default["XaT+x0"], { count: a, gameName: r }),
-        h = C.intl.formatToPlainString(C.t.F6iMs4, { count: x }),
+        h = C.intl.formatToPlainString(J.default["XaT+x0"], { count: a, gameName: r }),
+        f = C.intl.formatToPlainString(C.t.F6iMs4, { count: x }),
         g = s.useCallback(
             (e) => {
                 let { closePopout: n } = e;
                 return (0, i.jsxs)(le.W, {
                     navId: `popular-games-players-${l}`,
-                    "aria-label": f,
+                    "aria-label": h,
                     onClose: n,
                     onSelect: void 0,
                     children: [
@@ -1832,11 +1838,11 @@ function lo(e) {
                                 e.id,
                             ),
                         ),
-                        x > 0 ? (0, i.jsx)(lt.Dr, { id: `${l}-overflow`, label: h, disabled: !0 }) : null,
+                        x > 0 ? (0, i.jsx)(lt.Dr, { id: `${l}-overflow`, label: f, disabled: !0 }) : null,
                     ],
                 });
             },
-            [l, t, f, m, x, h, u],
+            [l, t, h, m, x, f, u],
         ),
         p = (0, i.jsxs)(i.Fragment, {
             children: [
@@ -1857,20 +1863,20 @@ function lo(e) {
             ],
         });
     return 0 === u.length
-        ? (0, i.jsx)("div", { className: lr.Fk, role: "img", "aria-label": f, children: p })
+        ? (0, i.jsx)("div", { className: lr.Fk, role: "img", "aria-label": h, children: p })
         : (0, i.jsx)(ln.Y, {
               targetElementRef: d,
               position: "bottom",
               align: "left",
               renderPopout: g,
               children: (e) =>
-                  (0, i.jsx)(G.D, { innerRef: d, className: j()(lr.Fk, lr.r6), ...e, "aria-label": f, children: p }),
+                  (0, i.jsx)(G.D, { innerRef: d, className: j()(lr.Fk, lr.r6), ...e, "aria-label": h, children: p }),
           });
 }
 function lc(e) {
     let { guildId: t, entry: l, games: n, onClick: s } = e,
-        { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = eh(n, l.application_id),
-        c = (0, e3.A)({
+        { name: a, coverUrl: r, coverFallbackIconUrl: d, isLoading: o } = ef(n, l.application_id),
+        c = (0, e8.A)({
             location: "PopularGamesGameCard",
             applicationId: l.application_id,
             source: e6.GameProfileSources.GuildSpacePopularGames,
@@ -1927,11 +1933,11 @@ function lm(e) {
     return lu(e) ? "empty_state" : "regular";
 }
 var lx = l(845198),
-    lf = l(560328);
-function lh(e) {
+    lh = l(560328);
+function lf(e) {
     let { guildId: t, requirement: l, onClick: n } = e;
     return (0, i.jsx)(T, {
-        className: lf.p$,
+        className: lh.p$,
         illustration: t4,
         title: C.intl.string(J.default.ULK65a),
         body: C.intl.format(null != l ? J.default.JDAHQV : J.default.LeSGal, { memberCount: 3 }),
@@ -1952,10 +1958,10 @@ function lg(e) {
     let { guildId: t, requirement: l, onClick: n } = e,
         s = ee(l, "popular_games");
     return (0, i.jsxs)("div", {
-        className: lf.UX,
+        className: lh.UX,
         children: [
             (0, i.jsxs)("div", {
-                className: lf.tD,
+                className: lh.tD,
                 children: [
                     (0, i.jsx)(y.D, {
                         variant: "heading-xs/semibold",
@@ -2014,10 +2020,10 @@ function lj(e) {
         ),
         o = n - d.length;
     return (0, i.jsxs)("div", {
-        className: lf.qr,
+        className: lh.qr,
         children: [
             (0, i.jsx)(_.E, {
-                className: lf.z,
+                className: lh.z,
                 variant: "body-xs/normal",
                 color: "text-muted",
                 lineClamp: 1,
@@ -2025,7 +2031,7 @@ function lj(e) {
             }),
             d.length > 0 &&
                 (0, i.jsx)("div", {
-                    className: lf.WM,
+                    className: lh.WM,
                     children: (0, i.jsx)(t5.Ay, {
                         users: d,
                         guildId: t,
@@ -2038,7 +2044,7 @@ function lj(e) {
                         hideMoreUsers: o <= 0,
                         renderMoreUsers: () =>
                             (0, i.jsx)("span", {
-                                className: lf.ju,
+                                className: lh.ju,
                                 children: (0, i.jsx)(_.E, {
                                     tag: "span",
                                     variant: "body-xs/semibold",
@@ -2072,14 +2078,14 @@ function lv(e) {
         m = lu(l),
         x = s.useMemo(() => (m ? [] : l.user_ids), [m, l.user_ids]);
     (0, W.k6)(t, x);
-    let f = s.useMemo(() => l.games.map((e) => e.application_id), [l.games]),
-        g = ef(f),
-        p = s.useMemo(() => f.map((e) => g.get(e)?.coverUrl).find(em.Vq) ?? null, [g, f]),
+    let h = s.useMemo(() => l.games.map((e) => e.application_id), [l.games]),
+        g = eh(h),
+        p = s.useMemo(() => h.map((e) => g.get(e)?.coverUrl).find(em.Vq) ?? null, [g, h]),
         j = s.useMemo(() => ({ "--custom-popular-games-columns": o }), [o]),
         v = s.useCallback(
             (e) => {
                 r ||
-                    h.default.track(ty.HAw.POPULAR_GAMES_CLICK, {
+                    f.default.track(ty.HAw.POPULAR_GAMES_CLICK, {
                         location: e,
                         guild_id: t,
                         popular_games_state: lm(l),
@@ -2091,20 +2097,20 @@ function lv(e) {
         b = null;
     return (
         (b = m
-            ? (0, i.jsx)(lh, { guildId: t, requirement: u, onClick: () => v("activity_sharing") })
+            ? (0, i.jsx)(lf, { guildId: t, requirement: u, onClick: () => v("activity_sharing") })
             : (0, i.jsxs)(i.Fragment, {
                   children: [
                       (0, i.jsxs)("div", {
-                          className: lf.Qs,
+                          className: lh.Qs,
                           children: [
                               null != p
                                   ? (0, i.jsx)("div", {
-                                        className: lf.G,
-                                        children: (0, i.jsx)("img", { className: lf.LZ, src: p, alt: "" }),
+                                        className: lh.G,
+                                        children: (0, i.jsx)("img", { className: lh.LZ, src: p, alt: "" }),
                                     })
                                   : null,
                               (0, i.jsx)("div", {
-                                  className: lf.ag,
+                                  className: lh.ag,
                                   role: "list",
                                   "aria-label": n,
                                   style: j,
@@ -2121,7 +2127,7 @@ function lv(e) {
                           ],
                       }),
                       (0, i.jsxs)("div", {
-                          className: lf.sQ,
+                          className: lh.sQ,
                           children: [
                               null != u &&
                                   (0, i.jsx)(lg, { guildId: t, requirement: u, onClick: () => v("activity_sharing") }),
@@ -2136,7 +2142,7 @@ function lv(e) {
                       }),
                   ],
               })),
-        (0, i.jsx)("div", { className: lf.rf, ref: d, children: b })
+        (0, i.jsx)("div", { className: lh.rf, ref: d, children: b })
     );
 }
 function lb(e) {
@@ -2255,7 +2261,7 @@ function lB(e) {
 }
 function lF(e) {
     let { guildId: t, data: l, view: n, isCompact: i, location: s } = e;
-    h.default.track(ty.HAw.POPULAR_MUSIC_CLICK, {
+    f.default.track(ty.HAw.POPULAR_MUSIC_CLICK, {
         location: s,
         guild_id: t,
         popular_music_state: null != l ? lT(l, n) : null,
@@ -2277,18 +2283,18 @@ function lH(e) {
         u = lw(o),
         m = "empty_state" === c,
         x = s.useRef(null),
-        f = `${t}:${i}:${c}:${d}:${u}`,
+        h = `${t}:${i}:${c}:${d}:${u}`,
         g = s.useCallback(() => {
-            x.current !== f &&
-                ((x.current = f),
-                h.default.track(ty.HAw.POPULAR_MUSIC_END_IMPRESSION, {
+            x.current !== h &&
+                ((x.current = h),
+                f.default.track(ty.HAw.POPULAR_MUSIC_END_IMPRESSION, {
                     guild_id: t,
                     popular_music_length: m ? 0 : i,
                     popular_music_state: c,
                     popular_music_view: d,
                     popular_music_layout: u,
                 }));
-        }, [t, f, m, i, c, d, u]);
+        }, [t, h, m, i, c, d, u]);
     s.useEffect(() => {
         !r && null != c && (m || a) && g();
     }, [r, c, m, a, g]);
@@ -2668,8 +2674,8 @@ function l6(e) {
         }),
     });
 }
-var l3 = l(742452);
-function l8(e) {
+var l8 = l(742452);
+function l3(e) {
     return e.artist_external_id;
 }
 function l4(e) {
@@ -2686,12 +2692,12 @@ function l4(e) {
     return 0 === a.ranked_artists.length
         ? null
         : (0, i.jsx)("div", {
-              className: l3.U,
+              className: l8.U,
               children: (0, i.jsx)(l6, {
                   label: lR(lC.TOP_ARTISTS),
                   items: a.ranked_artists,
                   isCompact: n,
-                  getItemKey: l8,
+                  getItemKey: l3,
                   renderItem: m,
                   onScrollEndChange: d,
               }),
@@ -2859,6 +2865,7 @@ function ni(e) {
         role: r ?? "img",
     });
 }
+ni.asset = { kind: "illustration", width: 288, height: 162 };
 var ns = l(625903),
     na = l(780964),
     nr = l(766075),
@@ -2895,8 +2902,8 @@ function nu() {
 }
 var nm = l(949744),
     nx = l(329177),
-    nf = l(432017),
-    nh = l(509434),
+    nh = l(432017),
+    nf = l(509434),
     ng = l(172710),
     np = l(242226);
 function nj(e) {
@@ -3035,7 +3042,7 @@ function nN(e) {
         null == l || r
             ? (0, i.jsx)("span", {
                   className: np.Ao,
-                  children: (0, i.jsx)(nf.MusicIcon, { size: "xxs", color: o.A.colors.ICON_SUBTLE, "aria-hidden": !0 }),
+                  children: (0, i.jsx)(nh.MusicIcon, { size: "xxs", color: o.A.colors.ICON_SUBTLE, "aria-hidden": !0 }),
               })
             : (0, i.jsx)("img", { className: np.hM, src: l, alt: "", loading: "lazy", onError: () => d(!0) })
     );
@@ -3091,7 +3098,7 @@ function ny(e) {
                                                     "aria-hidden": !0,
                                                 }),
                                                 e,
-                                                (0, i.jsx)(nh.LinkExternalSmallIcon, {
+                                                (0, i.jsx)(nf.LinkExternalSmallIcon, {
                                                     size: "xxs",
                                                     color: o.A.colors.ICON_SUBTLE,
                                                     "aria-hidden": !0,
@@ -3131,8 +3138,8 @@ function nI(e) {
         m = -1 === u ? null : d[u],
         x = s.useMemo(() => d.map((e) => e.user_id), [d]);
     (0, W.k6)(t, x);
-    let f = (0, M.bG)([Y.default], () => x.reduce((e, t) => (null != Y.default.getUser(t) ? e + 1 : e), 0), [x]),
-        h = (0, M.bG)(
+    let h = (0, M.bG)([Y.default], () => x.reduce((e, t) => (null != Y.default.getUser(t) ? e + 1 : e), 0), [x]),
+        f = (0, M.bG)(
             [Y.default, nm.A],
             () => x.every((e) => null != Y.default.getUser(e) || nm.A.isMemberRequestSettled(t, e)),
             [t, x],
@@ -3158,9 +3165,9 @@ function nI(e) {
                 }, [e, t]),
                 l?.contentKey === t && l.isAtEnd
             );
-        })(p, f),
+        })(p, h),
         _ = lz({ guildId: t, widgetId: l, data: n });
-    lH({ guildId: t, widgetId: l, data: n, length: d.length, isAtEnd: b, disabled: !h && !lk(n) });
+    lH({ guildId: t, widgetId: l, data: n, length: d.length, isAtEnd: b, disabled: !f && !lk(n) });
     let N = null != r,
         y = N ? null : v,
         A = null != y;
@@ -3416,7 +3423,7 @@ function nO(e) {
             [l, u],
         ),
         x = s.useCallback(() => u("forward"), [u]),
-        f = s.useCallback(
+        h = s.useCallback(
             (e, t, l) =>
                 (0, i.jsx)(nU, {
                     song: e,
@@ -3429,9 +3436,9 @@ function nO(e) {
             [d, m, x],
         );
     if (0 === a.ranked_songs.length) return null;
-    let h = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
+    let f = a.ranked_songs.find((e) => e.track_external_id === d) ?? null;
     return (0, i.jsxs)("div", {
-        className: l3.U,
+        className: l8.U,
         ref: r,
         children: [
             (0, i.jsx)(l6, {
@@ -3439,10 +3446,10 @@ function nO(e) {
                 items: a.ranked_songs,
                 isCompact: n,
                 getItemKey: nP,
-                renderItem: f,
+                renderItem: h,
                 onScrollEndChange: c,
             }),
-            (0, i.jsx)(nL, { song: h }),
+            (0, i.jsx)(nL, { song: f }),
         ],
     });
 }
@@ -3483,13 +3490,13 @@ var nX = l(485845),
     n1 = l(155718),
     n2 = l(991898),
     n6 = l(933958),
-    n3 = l(627363),
-    n8 = l(712440),
+    n8 = l(627363),
+    n3 = l(712440),
     n4 = l(733110),
     n9 = l(488926),
     n5 = l(487887);
 async function n7(e) {
-    null == ed.A.getApplication(n5.NW) && (await (0, n3.TA)(n5.NW));
+    null == ed.A.getApplication(n5.NW) && (await (0, n8.TA)(n5.NW));
     let t = n6.Ay.getEmbeddedActivitiesForChannel(e).every((e) => e.applicationId !== n5.NW);
     return await (0, n2.su)({ channelId: e, applicationId: n5.NW, isStart: t, renderInFramePool: !0 });
 }
@@ -3516,7 +3523,7 @@ let ir = {
                               ? (0, i.jsx)(H.$, {
                                     variant: "secondary",
                                     size: "sm",
-                                    icon: t3.PencilIcon,
+                                    icon: t8.PencilIcon,
                                     text: C.intl.string(C.t.bt75uw),
                                     disabled: a,
                                     onClick: s,
@@ -3524,14 +3531,14 @@ let ir = {
                               : null,
                   })
                 : (0, i.jsxs)("div", {
-                      className: t8.kL,
+                      className: t3.kL,
                       children: [
-                          null != c && (0, i.jsx)("img", { className: t8.Sl, src: c, alt: "" }),
+                          null != c && (0, i.jsx)("img", { className: t3.Sl, src: c, alt: "" }),
                           null != r &&
                               (0, i.jsx)(_.E, {
                                   variant: "body-md/normal",
                                   color: "text-subtle",
-                                  className: t8.Qq,
+                                  className: t3.Qq,
                                   children: r,
                               }),
                       ],
@@ -3542,10 +3549,10 @@ let ir = {
                 a = t.config,
                 [r, o] = s.useState(a.title ?? ""),
                 [c, u] = s.useState(a.text ?? ""),
-                [f, h] = s.useState(a.image),
+                [h, f] = s.useState(a.image),
                 [g, p] = s.useState(null),
                 j = (0, M.bG)([tM.A], () => tM.A.getGuildId()),
-                v = void 0 !== f ? f : null != a.image_hash && null != j ? t1(j, t.id, a.image_hash) : null;
+                v = void 0 !== h ? h : null != a.image_hash && null != j ? t1(j, t.id, a.image_hash) : null;
             return (0, i.jsxs)(N.B, {
                 gap: 16,
                 children: [
@@ -3575,7 +3582,7 @@ let ir = {
                                             variant: "secondary",
                                             text: C.intl.string(C.t["MsUY/S"]),
                                             onChange: function (e) {
-                                                (p(null), h(e));
+                                                (p(null), f(e));
                                             },
                                             maxFileSizeBytes: 0xa00000,
                                             onFileSizeError: () => (0, tZ.A)(0xa00000),
@@ -3588,7 +3595,7 @@ let ir = {
                                                     variant: "critical-secondary",
                                                     icon: tq.TrashIcon,
                                                     onClick: function () {
-                                                        (p(null), h(null));
+                                                        (p(null), f(null));
                                                     },
                                                     "aria-label": C.intl.string(C.t.N86XcP),
                                                 }),
@@ -3621,7 +3628,7 @@ let ir = {
                                 onClick: function () {
                                     let e;
                                     if (
-                                        ((e = void 0 !== f ? null !== f : null != a.image_hash),
+                                        ((e = void 0 !== h ? null !== h : null != a.image_hash),
                                         0 === c.length && !e && (p(C.intl.string(J.default.zleX9q)), 1))
                                     )
                                         return;
@@ -3631,7 +3638,7 @@ let ir = {
                                         text: c.length > 0 ? c : null,
                                         title: r.length > 0 ? r : null,
                                     };
-                                    (void 0 !== f && (t.image = f), l(t));
+                                    (void 0 !== h && (t.image = h), l(t));
                                 },
                             }),
                         ],
@@ -3682,10 +3689,10 @@ let ir = {
                 d = null != n ? n.systemChannelFlags : null,
                 [o, c] = s.useState(!1),
                 [u, m] = s.useState(null),
-                [x, f] = s.useState(!1),
-                h = s.useCallback(async () => {
+                [x, h] = s.useState(!1),
+                f = s.useCallback(async () => {
                     if (null == n || null == l || null == u || null == d) return void t();
-                    (f(!1), c(!0));
+                    (h(!1), c(!0));
                     try {
                         (await tk.Bo.patch({
                             url: ty.Rsh.GUILD(l),
@@ -3695,7 +3702,7 @@ let ir = {
                             (0, A.q9)(l, A.PY.LEADERBOARD_SYSTEM_MESSAGES, u),
                             t());
                     } catch (e) {
-                        f(!0);
+                        h(!0);
                     } finally {
                         c(!1);
                     }
@@ -3735,7 +3742,7 @@ let ir = {
                             (0, i.jsx)(H.$, {
                                 variant: "primary",
                                 text: C.intl.string(C.t["R3BPH+"]),
-                                onClick: h,
+                                onClick: f,
                                 disabled: g,
                                 loading: o,
                             }),
@@ -3770,13 +3777,13 @@ let ir = {
                       children: (0, i.jsx)(x.K, {
                           variant: "icon-only",
                           size: "sm",
-                          icon: f.MaximizeIcon,
+                          icon: h.MaximizeIcon,
                           "aria-label": C.intl.string(C.t.dcl9MQ),
                           disabled: null == a,
                           onClick: function () {
                               null != a &&
                                   null != s &&
-                                  (h.default.track(ty.HAw.LEADERBOARD_CLICK, {
+                                  (f.default.track(ty.HAw.LEADERBOARD_CLICK, {
                                       location: "expand",
                                       guild_id: l,
                                       leaderboard_state: eN(a),
@@ -3821,7 +3828,7 @@ let ir = {
                         (e) => {
                             let { duration: t, flush: n } = e;
                             null != d &&
-                                h.default.track(
+                                f.default.track(
                                     ty.HAw.POPULAR_GAMES_HOVER,
                                     {
                                         guild_id: a,
@@ -3903,7 +3910,7 @@ let ir = {
                     l),
                 u = lB(r.id),
                 m = lO(r.id),
-                { isContributing: x, isSpotifyConnected: f, hasFetchedConsents: g } = (0, nH.MX)(a),
+                { isContributing: x, isSpotifyConnected: h, hasFetchedConsents: g } = (0, nH.MX)(a),
                 p = d?.status === "success" ? d.data : void 0,
                 { data: j, shouldHideCurrentUser: v } = (0, nH.qL)(a, p),
                 b = "edit" === o,
@@ -3919,7 +3926,7 @@ let ir = {
                             (e) => {
                                 let { duration: l, flush: i } = e;
                                 null != n &&
-                                    h.default.track(
+                                    f.default.track(
                                         ty.HAw.POPULAR_MUSIC_HOVER,
                                         {
                                             guild_id: t,
@@ -3951,7 +3958,7 @@ let ir = {
                           guildId: a,
                           widgetName: n$(r),
                           isCompact: u,
-                          isSpotifyConnected: f,
+                          isSpotifyConnected: h,
                           onClick: () => y("contribution_upsell"),
                       })
                     : null;
@@ -4077,8 +4084,8 @@ let ir = {
                         [],
                     )),
                     s.useEffect(() => {
-                        (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n8.A.fetch([n5.NW]),
-                            null == ed.A.getApplication(n5.NW) && (0, n3.TA)(n5.NW));
+                        (n4.A.getFetchStateForApplication(n5.NW) === n4.FetchState.NOT_FETCHED && n3.A.fetch([n5.NW]),
+                            null == ed.A.getApplication(n5.NW) && (0, n8.TA)(n5.NW));
                     }, []),
                     { authResolved: t, isAuthorized: l }),
                 m = s.useRef(!1);
@@ -4088,7 +4095,7 @@ let ir = {
             let x = s.useCallback(() => {
                     null != n && ((m.current = !0), n7(n));
                 }, [n]),
-                f = null != n && c && !u;
+                h = null != n && c && !u;
             return null == n
                 ? (0, i.jsx)(N.B, {
                       className: ia.kL,
@@ -4107,7 +4114,7 @@ let ir = {
                                     className: ia.t$,
                                 }),
                             null == d &&
-                                f &&
+                                h &&
                                 (0, i.jsx)("div", {
                                     className: ia.P5,
                                     children: (0, i.jsx)(H.$, {
@@ -4157,8 +4164,8 @@ let ir = {
                         : [];
                 }, [r, o]),
                 [u, m] = s.useState(null),
-                [x, f] = s.useState(!1),
-                [h, g] = s.useState(!1),
+                [x, h] = s.useState(!1),
+                [f, g] = s.useState(!1),
                 p = u ?? c,
                 j = s.useMemo(() => o.map((e) => ({ id: e.id, label: e.name, value: e.id })), [o]);
             return null == r
@@ -4186,7 +4193,7 @@ let ir = {
                                   message: C.intl.string(J.default.UPLtlA),
                                   role: "none",
                               }),
-                          h &&
+                          f &&
                               (0, i.jsx)(tw.w, {
                                   type: "critical",
                                   message: C.intl.string(J.default.xyCJYs),
@@ -4206,7 +4213,7 @@ let ir = {
                                       text: C.intl.string(C.t["R3BPH+"]),
                                       onClick: async function () {
                                           if (null != r) {
-                                              (g(!1), f(!0));
+                                              (g(!1), h(!0));
                                               try {
                                                   (await (async function (e) {
                                                       let { channel: t, selectedRoleIds: l } = e,
@@ -4230,7 +4237,7 @@ let ir = {
                                                   })({ channel: r, selectedRoleIds: p }),
                                                       t());
                                               } catch {
-                                                  (f(!1), g(!0));
+                                                  (h(!1), g(!0));
                                               }
                                           }
                                       },

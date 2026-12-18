@@ -23,6 +23,7 @@ function d(e) {
         role: d ?? "img",
     });
 }
+d.asset = { kind: "illustration", width: 24, height: 24 };
 var u = n(125858),
     c = n(855986),
     _ = n(534514),

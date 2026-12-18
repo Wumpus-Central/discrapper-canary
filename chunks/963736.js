@@ -18,3 +18,4 @@ function s(e) {
         role: l ?? "img",
     });
 }
+s.asset = { kind: "illustration", width: 490, height: 202 };

@@ -22,3 +22,4 @@ function o(e) {
         role: d ?? "img",
     });
 }
+o.asset = { kind: "illustration", width: 24, height: 24 };
