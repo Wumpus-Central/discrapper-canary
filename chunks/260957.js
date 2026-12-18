@@ -25743,7 +25743,7 @@ let DP = (0, S.zD)(f.WebUserSettings.FRIEND_REQUESTS_NOTES_SETTING, {
         buildLayout: () => [DO, DP],
     });
 var DL = n(994500),
-    DU = n(49229),
+    DU = n(492366),
     DG = n(730134),
     DM = n(276573);
 function Dw(e) {

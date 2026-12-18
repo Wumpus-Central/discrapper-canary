@@ -1,12 +1,13 @@
-var i = n(49229),
+var i = n(492366),
     r = n(125233),
-    a = n(395422),
-    s = n(146587);
+    a = n(395422);
+n(235627);
+var s = n(146587);
 n.d(
     t,
-    { g: () => i.g },
+    { XG: () => 120, gB: () => i.g },
     {
-        A: function (e) {
+        Ay: function (e) {
             let { discordTag: t, note: n, location: l, errorUxConfig: o = i.g.SHOW_ALWAYS } = e;
             !(t = t.trim()).includes("#") && t.startsWith("@") && (t = t.substring(1));
             let d = (0, a.Ty)(t);

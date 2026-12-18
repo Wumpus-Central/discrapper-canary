@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698690, Version Hash: 4095bde8b5b00b4d4d8a7854795ae32594db3753`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698692, Version Hash: e2d844a2476393804c5a37b5e097aeb49553c38a`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698690";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698692";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -2690,7 +2690,7 @@ let ry = (0, rn.Fe)({
                 n.e(849162),
                 n.e(96922),
                 n.e(28636),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -3387,7 +3387,7 @@ let ry = (0, rn.Fe)({
                 n.e(849162),
                 n.e(96922),
                 n.e(28636),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -5014,7 +5014,7 @@ let sg = (0, rn.Fe)({
                 n.e(114526),
                 n.e(562255),
                 n.e(308378),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(411938),
@@ -12848,7 +12848,7 @@ let Ek =
                             n.e(860350),
                             n.e(774550),
                             n.e(923981),
-                            n.e(317446),
+                            n.e(578667),
                             n.e(71866),
                             n.e(891473),
                             n.e(101105),
@@ -13748,7 +13748,7 @@ function E3(e) {
             onSubmit: function (e) {
                 (e.preventDefault(),
                     tn()(null != n.current, "Input is submitted when not mounted"),
-                    (0, Ez.A)({ discordTag: n.current.value, note: c.length > 0 ? c : void 0, location: "Add Friend" })
+                    (0, Ez.Ay)({ discordTag: n.current.value, note: c.length > 0 ? c : void 0, location: "Add Friend" })
                         .then((e) => {
                             (a({ type: "SUCCESS", text: e }), u(""));
                         })
@@ -13844,7 +13844,7 @@ function E3(e) {
                                             u(e.target.value);
                                         },
                                         placeholder: tR.intl.string(tR.t.Yi6Mpu),
-                                        maxLength: 120,
+                                        maxLength: Ez.XG,
                                         onKeyDown: function (e) {
                                             if (e.key === lf.N$.Enter) return void e.preventDefault();
                                         },
@@ -13853,8 +13853,8 @@ function E3(e) {
                                         className: EX.Dq,
                                         children: (0, D.jsx)(r1.E, {
                                             variant: "body-sm/normal",
-                                            color: c.length >= 120 ? "text-feedback-critical" : "text-subtle",
-                                            children: 120 - c.length,
+                                            color: c.length >= Ez.XG ? "text-feedback-critical" : "text-subtle",
+                                            children: Ez.XG - c.length,
                                         }),
                                     }),
                                 ],
@@ -13929,7 +13929,7 @@ function E4(e) {
 var E8 = n(49381),
     E7 = n(140735),
     E9 = n(77468),
-    fe = n(49229),
+    fe = n(492366),
     ft = n(38910),
     fn = n(486720);
 function fi() {
@@ -14155,22 +14155,31 @@ function fm(e) {
     });
 }
 function fg(e) {
-    let { user: t, steamName: n, avatarSrc: i, steamMatch: r, rowStyle: a, mock: s, onRequestStart: l } = e,
-        [o, d] = em.useState(!1),
-        [c, u] = em.useState(!1),
-        _ = (0, eA.bG)([i$.A], () => i$.A.getRelationshipType(t.id)),
-        E = em.useRef(!1);
+    let {
+            user: t,
+            steamName: n,
+            avatarSrc: i,
+            steamMatch: r,
+            rowStyle: a,
+            mock: s,
+            onRequestStart: l,
+            steamAccountId: o,
+        } = e,
+        [d, c] = em.useState(!1),
+        [u, _] = em.useState(!1),
+        E = (0, eA.bG)([i$.A], () => i$.A.getRelationshipType(t.id)),
+        f = em.useRef(!1);
     em.useEffect(
         () => (
-            (E.current = !0),
+            (f.current = !0),
             () => {
-                E.current = !1;
+                f.current = !1;
             }
         ),
         [],
     );
-    let f = t.globalName ?? t.username,
-        A = (function (e, t) {
+    let A = t.globalName ?? t.username,
+        h = (function (e, t) {
             switch (e) {
                 case V.eA$.FRIEND:
                     return "friend";
@@ -14184,16 +14193,16 @@ function fg(e) {
                 default:
                     return "hidden";
             }
-        })(_, c),
-        h =
-            "friend" === A
+        })(E, u),
+        I =
+            "friend" === h
                 ? tR.intl.string(tR.t.TdEu5X)
-                : "incoming" === A
+                : "incoming" === h
                   ? tR.intl.string(tR.t["6QQCQ+"])
-                  : "sent" === A
+                  : "sent" === h
                     ? tR.intl.string(tR.t.dVT149)
                     : tR.intl.string(fp.default.gcpZbi);
-    return "hidden" === A
+    return "hidden" === h
         ? null
         : (0, D.jsxs)("li", {
               className: "stacked" === a ? fn.F5 : fn.YW,
@@ -14217,7 +14226,7 @@ function fg(e) {
                                                     variant: "body-md/semibold",
                                                     color: "text-strong",
                                                     lineClamp: 1,
-                                                    children: f,
+                                                    children: A,
                                                 }),
                                                 (0, D.jsx)(r1.E, {
                                                     variant: "body-sm/normal",
@@ -14250,37 +14259,38 @@ function fg(e) {
                             ],
                         }),
                   (0, D.jsx)(td.$, {
-                      text: h,
+                      text: I,
                       "aria-label":
-                          "friend" === A || "incoming" === A
-                              ? h
-                              : tR.intl.formatToPlainString("sent" === A ? fp.default["4COMor"] : fp.default.Lmo4d7, {
-                                    name: f,
+                          "friend" === h || "incoming" === h
+                              ? I
+                              : tR.intl.formatToPlainString("sent" === h ? fp.default["4COMor"] : fp.default.Lmo4d7, {
+                                    name: A,
                                 }),
                       variant: "secondary",
                       size: "sm",
-                      loading: o,
-                      disabled: o || "add" !== A,
+                      loading: d,
+                      disabled: d || "add" !== h,
                       onClick: async function () {
-                          if (o || "add" !== A) return;
+                          if (d || "add" !== h) return;
                           let e = l();
-                          (d(!0), e(""));
+                          (c(!0), e(""));
                           try {
                               if (
                                   (s ||
                                       (await fe.A.addRelationship({
                                           userId: t.id,
+                                          steamAccountId: o,
                                           context: { location: "add_friend_steam_modal" },
                                           fromFriendSuggestion: !0,
                                       })),
-                                  !E.current)
+                                  !f.current)
                               )
                                   return;
-                              (u(!0), e(tR.intl.formatToPlainString(fp.default["4COMor"], { name: f })));
+                              (_(!0), e(tR.intl.formatToPlainString(fp.default["4COMor"], { name: A })));
                           } catch {
-                              E.current && e(tR.intl.string(fp.default.pbv3st));
+                              f.current && e(tR.intl.string(fp.default.pbv3st));
                           } finally {
-                              E.current && d(!1);
+                              f.current && c(!1);
                           }
                       },
                   }),
@@ -14718,6 +14728,7 @@ function fS(e) {
                                             fg,
                                             {
                                                 ...e,
+                                                steamAccountId: s?.id,
                                                 rowStyle: "results_stacked" === _ ? "stacked" : t,
                                                 mock: null != _,
                                                 onRequestStart: k,
@@ -19026,7 +19037,7 @@ let p9 = "isHideDevBanner",
                     className: t_()(p7.Wz, p7.mr),
                     children: [
                         (0, D.jsx)(p8, { className: p7.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698690" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698692" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -22283,7 +22294,7 @@ let Ni = (0, t$.Fe)({
                 n.e(699250),
                 n.e(528311),
                 n.e(97191),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(411938),
@@ -23152,7 +23163,7 @@ let Ni = (0, t$.Fe)({
                 n.e(849162),
                 n.e(96922),
                 n.e(28636),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -23849,7 +23860,7 @@ let Ni = (0, t$.Fe)({
                 n.e(111576),
                 n.e(207117),
                 n.e(547827),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -24539,7 +24550,7 @@ let Ni = (0, t$.Fe)({
     N_ = (0, t$.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(317446),
+                n.e(578667),
                 n.e(301815),
                 n.e(30612),
                 n.e(139970),
@@ -24576,7 +24587,7 @@ let Ni = (0, t$.Fe)({
                 n.e(611899),
                 n.e(18420),
                 n.e(527552),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -25055,7 +25066,7 @@ let Ni = (0, t$.Fe)({
             Promise.all([
                 n.e(207117),
                 n.e(547827),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -26341,7 +26352,8 @@ let Ni = (0, t$.Fe)({
     NN = (0, t$.Fe)({
         createPromise: () =>
             Promise.all([
-                n.e(317446),
+                n.e(635664),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -26785,7 +26797,7 @@ let Ni = (0, t$.Fe)({
                 n.e(673950),
                 n.e(509292),
                 n.e(446860),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -27372,7 +27384,7 @@ let Ni = (0, t$.Fe)({
                     n.e(801071),
                     n.e(509292),
                     n.e(446860),
-                    n.e(317446),
+                    n.e(578667),
                     n.e(71866),
                     n.e(891473),
                     n.e(101105),
@@ -28159,7 +28171,7 @@ let Ni = (0, t$.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(97191),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -30373,7 +30385,7 @@ let C2 = (0, rn.Fe)({
                 n.e(860350),
                 n.e(774550),
                 n.e(923981),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -32564,7 +32576,7 @@ let yt = (0, rn.Fe)({
                 n.e(28094),
                 n.e(509292),
                 n.e(446860),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(411938),
@@ -33355,7 +33367,7 @@ let yt = (0, rn.Fe)({
                 n.e(547827),
                 n.e(509292),
                 n.e(446860),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),
@@ -34118,7 +34130,7 @@ let yt = (0, rn.Fe)({
                 n.e(28094),
                 n.e(509292),
                 n.e(446860),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(411938),
@@ -41837,7 +41849,7 @@ let Pr = {
                 return bN(f)
                     ? (N(async () => {
                           let { default: i } = await Promise.all([
-                              n.e(317446),
+                              n.e(578667),
                               n.e(24312),
                               n.e(622936),
                               n.e(216947),
@@ -49133,7 +49145,7 @@ let xm = (0, t$.Fe)({
             n.e(337375),
             n.e(970200),
             n.e(308378),
-            n.e(317446),
+            n.e(578667),
             n.e(71866),
             n.e(891473),
             n.e(411938),
@@ -52370,7 +52382,7 @@ let k7 = (0, rn.Fe)({
                 n.e(883221),
                 n.e(801071),
                 n.e(446860),
-                n.e(317446),
+                n.e(578667),
                 n.e(71866),
                 n.e(891473),
                 n.e(101105),

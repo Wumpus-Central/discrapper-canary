@@ -1336,11 +1336,11 @@ function ni() {
                 onSubmit: function (e) {
                     (e.preventDefault(),
                         t({ type: "SENDING" }),
-                        (0, t9.A)({
+                        (0, t9.Ay)({
                             discordTag: a,
                             note: "" !== c ? c : void 0,
                             location: "Add Friend Popout",
-                            errorUxConfig: t9.g.SHOW_ONLY_IF_ACTION_NEEDED,
+                            errorUxConfig: t9.gB.SHOW_ONLY_IF_ACTION_NEEDED,
                         })
                             .then((e) => {
                                 (t({ type: "SUCCESS", text: e }), o(""), u(""));
@@ -1375,7 +1375,7 @@ function ni() {
                                 (u(e), t({ type: "RESET" }));
                             },
                             helperText: em.intl.string(em.t.UtfQNw),
-                            maxLength: 120,
+                            maxLength: t9.XG,
                             showCharacterCount: !0,
                             rows: 3,
                             placeholder: em.intl.string(em.t.bTMtdN),

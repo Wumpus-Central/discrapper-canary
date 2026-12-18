@@ -6,10 +6,10 @@ var i = n(620632),
     o = n(287809),
     d = n(129230),
     c = n(157559),
-    u = n(49229),
+    u = n(492366),
     _ = n(597798),
     E = n(652215),
-    A = n(146587);
+    f = n(146587);
 n.d(
     t,
     {},
@@ -29,10 +29,10 @@ n.d(
                         () => {
                             (d.default.track(E.HAw.OPEN_POPOUT, { type: "Not Friend", source: "Call" }),
                                 c.A.show({
-                                    title: A.intl.string(A.t.My50nf),
-                                    body: A.intl.format(A.t.IdKo2z, { username: null != t ? t.username : "" }),
-                                    confirmText: A.intl.string(A.t["PMsq/b"]),
-                                    cancelText: A.intl.string(A.t.BddRzS),
+                                    title: f.intl.string(f.t.My50nf),
+                                    body: f.intl.format(f.t.IdKo2z, { username: null != t ? t.username : "" }),
+                                    confirmText: f.intl.string(f.t["PMsq/b"]),
+                                    cancelText: f.intl.string(f.t.BddRzS),
                                     onConfirm() {
                                         u.A.addRelationship({ userId: r, context: { location: "Call" } });
                                     },
