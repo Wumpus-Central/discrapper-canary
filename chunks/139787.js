@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698653, Version Hash: 4a1ffdbd7c19d18ab70884773751321d28a8cf43`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 698655, Version Hash: 66cef5b95b42d00024e5364e51dac5cfb344296e`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698653";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "698655";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13894,17 +13894,18 @@ function E3(e) {
         })
     );
 }
-var E6 = n(38021);
-let E5 = (0, B.mj)({
+let E6 = (0, B.mj)({
     name: "2026-12-steam-friend-matching-desktop",
     kind: "user",
-    defaultConfig: { enabled: !1, rowStyle: "default" },
+    defaultConfig: { enabled: !1, entrypoint: "tile", rowStyle: "default" },
     variations: {
-        0: { enabled: !1, rowStyle: "default" },
-        1: { enabled: !0, rowStyle: "default" },
-        2: { enabled: !0, rowStyle: "stacked" },
+        0: { enabled: !1, entrypoint: "tile", rowStyle: "default" },
+        1: { enabled: !0, entrypoint: "tile", rowStyle: "default" },
+        2: { enabled: !0, entrypoint: "tile", rowStyle: "stacked" },
+        3: { enabled: !0, entrypoint: "inline_card", rowStyle: "default" },
     },
 });
+var E5 = n(38021);
 function E4(e) {
     let { color: t = "currentColor", ...n } = e;
     return (0, D.jsx)("svg", {
@@ -14710,18 +14711,25 @@ function Ag(e) {
     });
 }
 function AT(e) {
-    let { renderEntry: t, rowStyle: n } = e,
-        i = (0, ef.bG)([eV.default], () => eV.default.getCurrentUser()?.id),
-        r = (0, ef.bG)([cb.A], () => null != As(cb.A.getAccounts())) ? Ah.default["zz9c/f"] : Ah.default.mJZBMU;
-    return t(E8.SteamNeutralIcon, tR.intl.string(r), (e) => {
-        let t = { current: e.currentTarget };
-        (0, tz.qf)((e) => (0, D.jsx)(Ag, { ...e, returnRef: t, rowStyle: n }, i));
+    let { renderEntry: t, rowStyle: n, hideWhenConnected: i = !1, returnFocusRef: r } = e,
+        a = (0, ef.bG)([eV.default], () => eV.default.getCurrentUser()?.id),
+        s = (0, ef.bG)([cb.A], () => null != As(cb.A.getAccounts()));
+    if (i && s) return null;
+    let l = s ? Ah.default["zz9c/f"] : Ah.default.mJZBMU;
+    return t(E8.SteamNeutralIcon, tR.intl.string(l), (e) => {
+        let t = e.currentTarget,
+            i = {
+                get current() {
+                    return t.isConnected ? t : (r?.current ?? null);
+                },
+            };
+        (0, tz.qf)((e) => (0, D.jsx)(Ag, { ...e, returnRef: i, rowStyle: n }, a));
     });
 }
 var AS = n(432530);
 function AN(e) {
     let { className: t } = e,
-        { theme: n } = (0, E6.wR)(),
+        { theme: n } = (0, E5.wR)(),
         i = lq.A.get(V.fg2.STEAM);
     return (0, D.jsx)("img", {
         alt: "",
@@ -14751,8 +14759,10 @@ function AC(e, t, n, i) {
         i ?? t,
     );
 }
-function AO() {
-    let { enabled: e, rowStyle: t } = E5.useConfig({ location: "add_friend_steam_card" });
+function AO(e) {
+    let { steamConfig: t } = e,
+        { enabled: n, entrypoint: i, rowStyle: r } = t,
+        a = n && "tile" === i;
     return (0, D.jsxs)(em.Fragment, {
         children: [
             (0, D.jsxs)("header", {
@@ -14771,11 +14781,11 @@ function AO() {
                 ],
             }),
             (0, D.jsxs)("div", {
-                className: t_()(AS.Vg, { [AS.jc]: e }),
+                className: t_()(AS.Vg, { [AS.jc]: a }),
                 children: [
-                    e
+                    a
                         ? (0, D.jsx)(AT, {
-                              rowStyle: t,
+                              rowStyle: r,
                               renderEntry: (e, t, n) =>
                                   (0, D.jsx)("div", { className: AS.Vu, children: AC(AN, t, n, "steam") }),
                           })
@@ -14790,9 +14800,11 @@ function AO() {
     });
 }
 var AR = n(540078);
-function Ay() {
+function Ay(e) {
+    let { returnRef: t } = e;
     return (0, D.jsxs)("header", {
         className: AR.wx,
+        ref: t,
         children: [
             (0, D.jsx)(li.D, {
                 variant: "heading-lg/semibold",
@@ -14804,7 +14816,47 @@ function Ay() {
     });
 }
 let AL = function () {
-    return (0, D.jsxs)(em.Fragment, { children: [(0, D.jsx)(Ay, {}), (0, D.jsx)(AO, {})] });
+    let e = E6.useConfig({ location: "add_friend_steam_card" }),
+        t = em.useRef(null),
+        n = em.useMemo(
+            () => ({
+                get current() {
+                    return t.current?.querySelector("input") ?? null;
+                },
+            }),
+            [],
+        );
+    return (0, D.jsxs)(em.Fragment, {
+        children: [
+            (0, D.jsx)(Ay, { returnRef: t }),
+            e.enabled && "inline_card" === e.entrypoint
+                ? (0, D.jsx)(AT, {
+                      rowStyle: e.rowStyle,
+                      hideWhenConnected: !0,
+                      returnFocusRef: n,
+                      renderEntry: (e, t, n) =>
+                          (0, D.jsx)("section", {
+                              className: AR.e9,
+                              "aria-labelledby": "steam-friend-matching-heading",
+                              children: (0, D.jsxs)("div", {
+                                  className: AR.DB,
+                                  children: [
+                                      (0, D.jsx)(e, { size: "lg", "aria-hidden": !0 }),
+                                      (0, D.jsx)(li.D, {
+                                          id: "steam-friend-matching-heading",
+                                          variant: "heading-md/semibold",
+                                          className: AR.h9,
+                                          children: tR.intl.string(Ah.default.mGvVi5),
+                                      }),
+                                      (0, D.jsx)(td.$, { text: t, variant: "primary", onClick: n }),
+                                  ],
+                              }),
+                          }),
+                  })
+                : null,
+            (0, D.jsx)(AO, { steamConfig: e }),
+        ],
+    });
 };
 var Ab = n(123292),
     AD = n(900797),
@@ -18922,7 +18974,7 @@ let p8 = "isHideDevBanner",
                     className: t_()(p4.Wz, p4.mr),
                     children: [
                         (0, D.jsx)(p5, { className: p4.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698653" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "698655" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })

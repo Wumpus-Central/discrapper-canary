@@ -437,6 +437,10 @@
     padding: 20px 30px
 }
 
+.header_zRLjtn:has(+.steamSection_zRLjtn) {
+    border-bottom: none
+}
+
 .title_zRLjtn {
     margin-bottom: var(--space-8)
 }
@@ -446,4 +450,23 @@
     position: relative
 }
 
-/*# sourceMappingURL=530518.6869a37a950b14df.css.map*/
+.steamSection_zRLjtn {
+    padding: var(--space-20) var(--space-32)
+}
+
+.steamCard_zRLjtn {
+    align-items: center;
+    background: var(--background-base-lower);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-16);
+    padding: var(--space-16)
+}
+
+.steamHeading_zRLjtn {
+    flex: 1 1 auto
+}
+
+/*# sourceMappingURL=530518.6e3ecbe736f3a9eb.css.map*/
