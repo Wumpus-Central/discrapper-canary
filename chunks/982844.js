@@ -22,7 +22,7 @@ async function E(e) {
         throw new a.A(a.A.Reasons.CSP_UNAVAILABLE);
     }
 }
-function A(e) {
+function f(e) {
     let t = (0, r.Ay)(e);
     return null != t ? (0, r.S)(t) : null;
 }
@@ -30,25 +30,25 @@ n.d(
     t,
     {},
     {
-        Ay: async function (e) {
-            if (!(0, o.ac)("loadEmbeddedAppCSPForLaunch")) return "skipped";
-            let t = A(e);
-            if (null == t) return "skipped";
-            let n = c.delete(t);
-            if (null != l.A.getPolicy(t)) return n ? "hover_prefetched" : "cached";
-            let i = (0, s.h2)(t),
-                r = u.has(t);
+        Ay: async function (e, t) {
+            if (!(0, o.ac)("loadEmbeddedAppCSPForLaunch", t)) return "skipped";
+            let n = f(e);
+            if (null == n) return "skipped";
+            let i = c.delete(n);
+            if (null != l.A.getPolicy(n)) return i ? "hover_prefetched" : "cached";
+            let r = (0, s.h2)(n),
+                a = u.has(n);
             try {
-                await E(t);
-            } catch (n) {
-                if (!r) throw n;
-                let e = (0, s.h2)(t);
-                return (await E(t), e ? "in_flight" : "fetched");
+                await E(n);
+            } catch (t) {
+                if (!a) throw t;
+                let e = (0, s.h2)(n);
+                return (await E(n), e ? "in_flight" : "fetched");
             }
-            return i ? (n ? "hover_in_flight" : "in_flight") : "fetched";
+            return r ? (i ? "hover_in_flight" : "in_flight") : "fetched";
         },
         eA: function (e) {
-            let t = A(e);
+            let t = f(e);
             null == t ||
                 _.has(t) ||
                 !(0, o.ac)("prefetchEmbeddedAppCSPOnHover", { autoTrackExposure: !1 }) ||
@@ -69,7 +69,7 @@ n.d(
         },
         jv: d,
         pl: function (e) {
-            let t = A(e);
+            let t = f(e);
             return null != t ? (0, s.Fb)(t) : null;
         },
     },

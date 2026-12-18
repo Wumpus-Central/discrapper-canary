@@ -31,10 +31,10 @@ var c = n(85982),
     u = n(627363),
     _ = n(197184),
     E = n(91242),
-    A = n(457827),
-    f = n(731640),
+    f = n(457827),
+    A = n(731640),
     h = n(182025),
-    I = n(534645),
+    I = n(143454),
     p = n(165610),
     m = n(5867);
 let g = 0;
@@ -44,7 +44,7 @@ async function T(e) {
             surface: n,
             launch: l,
             analyticsContext: o,
-            hostWindowKey: A,
+            hostWindowKey: f,
             shareTicket: m,
             showErrorModal: T = !0,
             invite: N,
@@ -52,23 +52,23 @@ async function T(e) {
         R = (0, p.VA)(t, n),
         y = E.A.getFrame(R);
     if (null != y) {
-        let e = (0, f.zN)(R);
+        let e = (0, A.zN)(R);
         return (
-            null == e && (e = (0, f.U)(h.cu.LAUNCH_FRAME, R, t, n)),
+            null == e && (e = (0, A.U)(h.cu.LAUNCH_FRAME, R, t, n)),
             e.finish({ type: h.Vj.REUSED }),
             y.intent === p.sV.MAIN && (C(R), O({ frameId: R, layoutMode: p.y0.FOCUSED })),
             R
         );
     }
     (0, p.Yf)(n) === p.sV.MAIN && (d(), S());
-    let L = (0, f.U)(h.cu.LAUNCH_FRAME, R, t, n),
+    let L = (0, A.U)(h.cu.LAUNCH_FRAME, R, t, n),
         b = ++g;
     r.h.dispatch({
         type: "FRAME_LAUNCH_START",
         applicationId: t,
         frameId: R,
         surface: n,
-        hostWindowKey: A,
+        hostWindowKey: f,
         launch: l,
         invite: N,
         launchRequestId: b,
@@ -95,7 +95,7 @@ async function T(e) {
                 analyticsContext: o,
                 launch: l ?? {},
                 invite: N,
-                hostWindowKey: A,
+                hostWindowKey: f,
                 launchRequestId: b,
             }),
             R
@@ -121,7 +121,7 @@ async function T(e) {
 }
 function S() {
     let e = E.A.getMainFrame();
-    null != e && (e.intent === p.sV.MAIN ? (0, A.r)(e.id) : N(e.id));
+    null != e && (e.intent === p.sV.MAIN ? (0, f.r)(e.id) : N(e.id));
 }
 function N(e) {
     E.A.getMainFrame()?.id === e && (v(e), r.h.dispatch({ type: "FRAME_CLEAR_MAIN_SLOT", frameId: e }));
