@@ -1,3 +1,8 @@
+.mediaBackdrop_irRAHU {
+    background: linear-gradient(135deg, var(--background-brand), var(--background-base-lowest));
+    border-radius: var(--radius-md)
+}
+
 .tabs_ydey4M {
     display: flex;
     flex-direction: column;
@@ -156,4 +161,4 @@
     }
 }
 
-/*# sourceMappingURL=76ae0e0072aa3783.css.map*/
+/*# sourceMappingURL=f949cf3c1916a622.css.map*/

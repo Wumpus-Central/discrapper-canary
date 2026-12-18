@@ -4157,7 +4157,13 @@
     --togglebutton-background-selected-active: hsla(240, 4%, 61%, .2);
     --togglebutton-background-selected-hover: rgba(89, 102, 242, .24);
     --togglebutton-border-active: rgba(89, 102, 242, .84);
+    --togglebutton-border-default: hsla(240, 4%, 61%, .04);
+    --togglebutton-border-hover: hsla(240, 4%, 61%, .04);
     --togglebutton-border-selected: #5966f2;
+    --togglebutton-brand-border-selected: #5966f2;
+    --togglebutton-brand-border-selected-hover: #5966f2;
+    --togglebutton-brand-overlay-background-selected: rgba(89, 102, 242, .8);
+    --togglebutton-brand-overlay-background-selected-hover: rgba(89, 102, 242, .92);
     --togglebutton-critical-background-selected: rgba(209, 46, 56, .12);
     --togglebutton-critical-background-selected-hover: rgba(209, 46, 56, .16);
     --togglebutton-critical-border-active: rgba(209, 46, 56, .32);
@@ -4176,6 +4182,12 @@
     --togglebutton-icon-only-icon-selected-hover: #fff;
     --togglebutton-icon-selected: #fff;
     --togglebutton-icon-selected-hover: #fff;
+    --togglebutton-overlay-background-active: rgba(0, 0, 0, .48);
+    --togglebutton-overlay-background-default: rgba(0, 0, 0, .52);
+    --togglebutton-overlay-background-hover: rgba(0, 0, 0, .64);
+    --togglebutton-overlay-icon-active: #fff;
+    --togglebutton-overlay-icon-default: #fff;
+    --togglebutton-overlay-icon-hover: #fff;
     --user-profile-about-me-heading-text: #fff;
     --user-profile-activity-toolbar-background: #404047;
     --user-profile-background-hover: hsla(240, 4%, 61%, .12);
@@ -4912,7 +4924,13 @@
     --togglebutton-background-selected-active: hsla(240, 4%, 61%, .24);
     --togglebutton-background-selected-hover: rgba(89, 102, 242, .24);
     --togglebutton-border-active: rgba(89, 102, 242, .84);
+    --togglebutton-border-default: hsla(240, 4%, 61%, .2);
+    --togglebutton-border-hover: hsla(240, 4%, 61%, .2);
     --togglebutton-border-selected: #5966f2;
+    --togglebutton-brand-border-selected: #5966f2;
+    --togglebutton-brand-border-selected-hover: #5966f2;
+    --togglebutton-brand-overlay-background-selected: rgba(89, 102, 242, .8);
+    --togglebutton-brand-overlay-background-selected-hover: rgba(89, 102, 242, .92);
     --togglebutton-critical-background-selected: rgba(209, 46, 56, .12);
     --togglebutton-critical-background-selected-hover: rgba(209, 46, 56, .16);
     --togglebutton-critical-border-active: rgba(209, 46, 56, .32);
@@ -4931,6 +4949,12 @@
     --togglebutton-icon-only-icon-selected-hover: #29292e;
     --togglebutton-icon-selected: #29292e;
     --togglebutton-icon-selected-hover: #29292e;
+    --togglebutton-overlay-background-active: rgba(0, 0, 0, .48);
+    --togglebutton-overlay-background-default: rgba(0, 0, 0, .52);
+    --togglebutton-overlay-background-hover: rgba(0, 0, 0, .64);
+    --togglebutton-overlay-icon-active: #fff;
+    --togglebutton-overlay-icon-default: #fff;
+    --togglebutton-overlay-icon-hover: #fff;
     --user-profile-about-me-heading-text: #29292e;
     --user-profile-activity-toolbar-background: #fff;
     --user-profile-background-hover: hsla(240, 4%, 61%, .12);
@@ -5667,7 +5691,13 @@
     --togglebutton-background-selected-active: hsla(240, 4%, 61%, .24);
     --togglebutton-background-selected-hover: rgba(89, 102, 242, .24);
     --togglebutton-border-active: rgba(89, 102, 242, .84);
+    --togglebutton-border-default: hsla(240, 4%, 61%, .16);
+    --togglebutton-border-hover: hsla(240, 4%, 61%, .16);
     --togglebutton-border-selected: #5966f2;
+    --togglebutton-brand-border-selected: #5966f2;
+    --togglebutton-brand-border-selected-hover: #5966f2;
+    --togglebutton-brand-overlay-background-selected: rgba(89, 102, 242, .8);
+    --togglebutton-brand-overlay-background-selected-hover: rgba(89, 102, 242, .92);
     --togglebutton-critical-background-selected: rgba(209, 46, 56, .12);
     --togglebutton-critical-background-selected-hover: rgba(209, 46, 56, .16);
     --togglebutton-critical-border-active: rgba(209, 46, 56, .32);
@@ -5686,6 +5716,12 @@
     --togglebutton-icon-only-icon-selected-hover: #dbdbde;
     --togglebutton-icon-selected: #dbdbde;
     --togglebutton-icon-selected-hover: #dbdbde;
+    --togglebutton-overlay-background-active: rgba(0, 0, 0, .48);
+    --togglebutton-overlay-background-default: rgba(0, 0, 0, .52);
+    --togglebutton-overlay-background-hover: rgba(0, 0, 0, .64);
+    --togglebutton-overlay-icon-active: #fff;
+    --togglebutton-overlay-icon-default: #fff;
+    --togglebutton-overlay-icon-hover: #fff;
     --user-profile-about-me-heading-text: #dbdbde;
     --user-profile-activity-toolbar-background: #17181c;
     --user-profile-background-hover: hsla(240, 4%, 61%, .12);
@@ -6422,7 +6458,13 @@
     --togglebutton-background-selected-active: hsla(240, 4%, 61%, .2);
     --togglebutton-background-selected-hover: rgba(89, 102, 242, .24);
     --togglebutton-border-active: rgba(89, 102, 242, .84);
+    --togglebutton-border-default: hsla(240, 4%, 61%, .04);
+    --togglebutton-border-hover: hsla(240, 4%, 61%, .04);
     --togglebutton-border-selected: #5966f2;
+    --togglebutton-brand-border-selected: #5966f2;
+    --togglebutton-brand-border-selected-hover: #5966f2;
+    --togglebutton-brand-overlay-background-selected: rgba(89, 102, 242, .8);
+    --togglebutton-brand-overlay-background-selected-hover: rgba(89, 102, 242, .92);
     --togglebutton-critical-background-selected: rgba(209, 46, 56, .12);
     --togglebutton-critical-background-selected-hover: rgba(209, 46, 56, .16);
     --togglebutton-critical-border-active: rgba(209, 46, 56, .32);
@@ -6441,6 +6483,12 @@
     --togglebutton-icon-only-icon-selected-hover: #fafafa;
     --togglebutton-icon-selected: #fafafa;
     --togglebutton-icon-selected-hover: #fafafa;
+    --togglebutton-overlay-background-active: rgba(0, 0, 0, .48);
+    --togglebutton-overlay-background-default: rgba(0, 0, 0, .52);
+    --togglebutton-overlay-background-hover: rgba(0, 0, 0, .64);
+    --togglebutton-overlay-icon-active: #fff;
+    --togglebutton-overlay-icon-default: #fff;
+    --togglebutton-overlay-icon-hover: #fff;
     --user-profile-about-me-heading-text: #fafafa;
     --user-profile-activity-toolbar-background: #2b2e33;
     --user-profile-background-hover: hsla(240, 4%, 61%, .12);
@@ -6461,4 +6509,4 @@
     --white: #fff
 }
 
-/*# sourceMappingURL=a4ca1bbafc9e76ef.css.map*/
+/*# sourceMappingURL=46b5387d0003bdcf.css.map*/
