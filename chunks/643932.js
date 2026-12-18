@@ -722,10 +722,10 @@ var eq = l(619517),
     e4 = l(516521),
     e7 = l(532197),
     e6 = l(837344);
-let e5 = { CENTER: e6.Hu, LEFT: e6.Vl };
-class e2 extends n.PureComponent {
-    static Align = e5;
-    static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e5.CENTER };
+let e2 = { CENTER: e6.Hu, LEFT: e6.Vl };
+class e5 extends n.PureComponent {
+    static Align = e2;
+    static defaultProps = { scrollToPadding: { top: 0, left: 0, bottom: 0, right: 0 }, align: e2.CENTER };
     _scrollerRef = null;
     _paginationItemRefs = [];
     componentDidUpdate(e) {
@@ -1046,14 +1046,14 @@ class tu extends n.PureComponent {
                 this.renderCarousel(),
                 (0, i.jsx)("div", {
                     className: tl.X$,
-                    children: (0, i.jsx)(e2, {
+                    children: (0, i.jsx)(e5, {
                         renderItem: this.renderPaginationItem,
                         scrollToPadding: 85,
                         items: e,
                         selectedIndex: s,
                         onSetItem: (e) => this.setItem(e, !0),
                         paginationContainerClass: tl.XG,
-                        align: e.length < 6 ? e2.Align.LEFT : e2.Align.CENTER,
+                        align: e.length < 6 ? e5.Align.LEFT : e5.Align.CENTER,
                     }),
                 }),
             ],
@@ -1609,8 +1609,8 @@ var t8 = l(449054),
     t4 = l(664343),
     t7 = l(950305),
     t6 = l(573435),
-    t5 = l(714991),
-    t2 = l(776231),
+    t2 = l(714991),
+    t5 = l(776231),
     t3 = l(537975),
     t9 = l(882553),
     le = l(937495),
@@ -1619,7 +1619,7 @@ function ll(e) {
     let { guild: t, className: l, onClick: n } = e,
         s = (0, tZ.Ay)(),
         r = (0, t3.dangerouslyConstructGuildRecordFromUntypedObject)({ name: t.name, icon: t.icon }),
-        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t2.mZ)() }),
+        o = eo.Ay.getGuildDiscoverySplashURL({ id: t.id, splash: t.discovery_splash, size: 192 * (0, t5.mZ)() }),
         c =
             null != o
                 ? o
@@ -1666,7 +1666,7 @@ function ll(e) {
                     (0, i.jsxs)("div", {
                         className: t9.Y_,
                         children: [
-                            (0, i.jsx)(t5.A, { className: t9.n2, guild: t, tooltipColor: t4.ST.Colors.PRIMARY }),
+                            (0, i.jsx)(t2.A, { className: t9.n2, guild: t, tooltipColor: t4.ST.Colors.PRIMARY }),
                             (0, i.jsx)(m.D, { variant: "heading-sm/semibold", className: t9.J5, children: t.name }),
                         ],
                     }),
@@ -1834,7 +1834,7 @@ var ld = l(478676),
     lh = l(847374),
     lp = l(558179),
     lg = l(28863),
-    lx = l(574332),
+    lx = l(287912),
     lv = l(167189),
     lj = l(780788),
     lA = l(481859),
@@ -2062,8 +2062,8 @@ var lU = l(607399),
     l4 = l(957565),
     l7 = l(692848),
     l6 = l(108861);
-let l5 = "start_application_install",
-    l2 = "launch_activity";
+let l2 = "start_application_install",
+    l5 = "launch_activity";
 function l3(e) {
     let { renderDropdown: t, size: l } = e,
         s = n.useRef(null);
@@ -2110,8 +2110,8 @@ function l9(e) {
             }, [t])),
             n.useEffect(() => {
                 let e = new URL(location.href);
-                if (l && "true" === e.searchParams.get(l5)) {
-                    e.searchParams.delete(l5);
+                if (l && "true" === e.searchParams.get(l2)) {
+                    e.searchParams.delete(l2);
                     let t = e.pathname + e.search;
                     ((0, N.bG)(t), s && a());
                 }
@@ -2140,7 +2140,7 @@ function l9(e) {
                             source: "product_page",
                             device_platform: lU.Fr ? "mobile_web" : "desktop_web",
                         }),
-                            w({ [l5]: "true" }));
+                            w({ [l2]: "true" }));
                     }
                 }, [t, a, l]),
                 canInstall: s,
@@ -2247,9 +2247,9 @@ let it = function (e) {
                 });
             n.useEffect(() => {
                 let e = new URL(location.href),
-                    t = "true" === e.searchParams.get(l2);
+                    t = "true" === e.searchParams.get(l5);
                 if (u && r && t && null != i && null != m) {
-                    e.searchParams.delete(l2);
+                    e.searchParams.delete(l5);
                     let t = e.pathname + e.search;
                     ((0, N.bG)(t), h());
                 }
@@ -2257,7 +2257,7 @@ let it = function (e) {
             let p = n.useCallback(async () => {
                 if (null != i) {
                     if ((k(O.HAw.APP_DIRECTORY_LAUNCH_CLICKED, { application_id: l }), !u))
-                        return void w({ [l2]: "true" });
+                        return void w({ [l5]: "true" });
                     await h();
                 }
             }, [l, i, u, h]);

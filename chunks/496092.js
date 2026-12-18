@@ -1,40 +1,42 @@
-var i = n(620632),
-    r = n(73153),
-    a = n(597798),
-    s = n(976860),
-    l = n(46653),
-    o = n(661191),
-    d = n(371794),
-    c = n(698441),
-    u = n(955817),
-    _ = n(444092),
-    E = n(794782),
-    f = n(929267),
-    A = n(988794),
-    h = n(652215);
+var i = n(517846),
+    r = n(620632),
+    a = n(73153),
+    s = n(597798),
+    l = n(669700),
+    o = n(976860),
+    d = n(46653),
+    u = n(661191),
+    c = n(371794),
+    _ = n(698441),
+    E = n(955817),
+    f = n(444092),
+    A = n(794782),
+    h = n(929267),
+    I = n(988794),
+    p = n(652215);
 n.d(
     t,
     {},
     {
         default: {
             startEvent: (e, t) =>
-                i.Bo.patch({
-                    url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: A.XG.ACTIVE },
-                    rejectWithError: (0, i.fT)(),
+                r.Bo.patch({
+                    url: p.Rsh.GUILD_EVENT(t, e),
+                    body: { status: I.XG.ACTIVE },
+                    rejectWithError: (0, r.fT)(),
                 }),
             endEvent: (e, t) =>
-                i.Bo.patch({
-                    url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: A.XG.COMPLETED },
-                    rejectWithError: (0, i.fT)(),
+                r.Bo.patch({
+                    url: p.Rsh.GUILD_EVENT(t, e),
+                    body: { status: I.XG.COMPLETED },
+                    rejectWithError: (0, r.fT)(),
                 }),
             joinVoiceEvent(e, t) {
-                (a.default.selectVoiceChannel(t), (0, s.pX)(h.BVt.CHANNEL(e, t)));
+                (s.default.selectVoiceChannel(t), (0, o.pX)(p.BVt.CHANNEL(e, t)));
             },
             saveEvent(e, t, n) {
-                let r = A.GW.has(t.entityType) ? t.channelId : null,
-                    a = A.o_.has(t.entityType) ? t.entityMetadata : null,
+                let i = I.GW.has(t.entityType) ? t.channelId : null,
+                    a = I.o_.has(t.entityType) ? t.entityMetadata : null,
                     s = null != t.image && !1 === /^data:/.test(t.image) ? void 0 : t.image,
                     l = {
                         name: t.name,
@@ -44,11 +46,11 @@ n.d(
                         scheduled_start_time: t.scheduledStartTime,
                         scheduled_end_time: t.scheduledEndTime,
                         entity_type: t.entityType,
-                        channel_id: r,
+                        channel_id: i,
                         entity_metadata: a,
-                        recurrence_rule: (0, E.RX)(t.recurrenceRule),
+                        recurrence_rule: (0, A.RX)(t.recurrenceRule),
                     };
-                return i.Bo.patch({ url: h.Rsh.GUILD_EVENT(n, e), body: l, rejectWithError: (0, i.fT)() });
+                return r.Bo.patch({ url: p.Rsh.GUILD_EVENT(n, e), body: l, rejectWithError: (0, r.fT)() });
             },
             createGuildEvent(e, t) {
                 let n = {
@@ -61,46 +63,46 @@ n.d(
                     entity_type: e.entityType,
                     channel_id: e.channelId,
                     entity_metadata: e.entityMetadata,
-                    recurrence_rule: (0, E.RX)(e.recurrenceRule),
+                    recurrence_rule: (0, A.RX)(e.recurrenceRule),
                 };
-                return i.Bo.post({ url: h.Rsh.GUILD_EVENTS_FOR_GUILD(t), body: n, rejectWithError: (0, i.fT)() });
+                return r.Bo.post({ url: p.Rsh.GUILD_EVENTS_FOR_GUILD(t), body: n, rejectWithError: (0, r.fT)() });
             },
             fetchGuildEvent(e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {};
-                async function a() {
-                    let { body: n } = await (0, d.aP)({ url: h.Rsh.GUILD_EVENT(e, t), rejectWithError: (0, i.fT)() });
-                    return (r.h.dispatch({ type: "FETCH_GUILD_EVENT", guildScheduledEvent: n }), n);
+                async function i() {
+                    let { body: n } = await (0, c.aP)({ url: p.Rsh.GUILD_EVENT(e, t), rejectWithError: (0, r.fT)() });
+                    return (a.h.dispatch({ type: "FETCH_GUILD_EVENT", guildScheduledEvent: n }), n);
                 }
-                return (0, _.bL)(
+                return (0, f.bL)(
                     e,
                     t,
                     () =>
                         "foreground" === n.priority
-                            ? a()
-                            : (0, u.xJ)(() => {
-                                  let e = c.Ay.getGuildScheduledEvent(t);
-                                  return null != e ? Promise.resolve(e) : a();
+                            ? i()
+                            : (0, E.xJ)(() => {
+                                  let e = _.Ay.getGuildScheduledEvent(t);
+                                  return null != e ? Promise.resolve(e) : i();
                               }),
                     n,
                 );
             },
             async fetchGuildEventsForGuild(e) {
-                let t = { url: h.Rsh.GUILD_EVENTS_FOR_GUILD(e), rejectWithError: (0, i.fT)() },
-                    { body: n } = await (0, d.aP)(t);
-                return (r.h.dispatch({ type: "FETCH_GUILD_EVENTS_FOR_GUILD", guildId: e, guildScheduledEvents: n }), n);
+                let t = { url: p.Rsh.GUILD_EVENTS_FOR_GUILD(e), rejectWithError: (0, r.fT)() },
+                    { body: n } = await (0, c.aP)(t);
+                return (a.h.dispatch({ type: "FETCH_GUILD_EVENTS_FOR_GUILD", guildId: e, guildScheduledEvents: n }), n);
             },
             async fetchGuildEventUserCounts(e, t, n) {
-                let a = {
-                        url: h.Rsh.GUILD_EVENT_USER_COUNTS(e, t),
+                let i = {
+                        url: p.Rsh.GUILD_EVENT_USER_COUNTS(e, t),
                         query: { guild_scheduled_event_exception_ids: n },
-                        rejectWithError: (0, i.fT)(),
+                        rejectWithError: (0, r.fT)(),
                     },
                     {
                         body: { guild_scheduled_event_count: s, guild_scheduled_event_exception_counts: l },
-                    } = await i.Bo.get(a),
+                    } = await r.Bo.get(i),
                     o = { eventCount: s, recurrenceCounts: l };
                 return (
-                    r.h.dispatch({
+                    a.h.dispatch({
                         type: "GUILD_SCHEDULED_EVENT_USER_COUNTS_FETCH_SUCCESS",
                         guildId: e,
                         eventId: t,
@@ -110,88 +112,88 @@ n.d(
                 );
             },
             cancelGuildEvent: (e, t) =>
-                i.Bo.patch({
-                    url: h.Rsh.GUILD_EVENT(t, e),
-                    body: { status: A.XG.CANCELED },
-                    rejectWithError: (0, i.fT)(),
+                r.Bo.patch({
+                    url: p.Rsh.GUILD_EVENT(t, e),
+                    body: { status: I.XG.CANCELED },
+                    rejectWithError: (0, r.fT)(),
                 }),
-            deleteGuildEvent: (e, t) => i.Bo.del({ url: h.Rsh.GUILD_EVENT(t, e), rejectWithError: (0, i.fT)() }),
+            deleteGuildEvent: (e, t) => r.Bo.del({ url: p.Rsh.GUILD_EVENT(t, e), rejectWithError: (0, r.fT)() }),
             async getGuildEventsForCurrentUser(e) {
-                let { body: t } = await i.Bo.get({
-                    url: h.Rsh.USER_GUILD_EVENTS,
+                let { body: t } = await r.Bo.get({
+                    url: p.Rsh.USER_GUILD_EVENTS,
                     query: { guild_ids: [e] },
-                    rejectWithError: (0, i.fT)(),
+                    rejectWithError: (0, r.fT)(),
                 });
-                r.h.dispatch({
+                a.h.dispatch({
                     type: "GUILD_SCHEDULED_EVENT_RSVPS_FETCH_SUCESS",
                     guildScheduledEventUsers: t,
                     guildId: e,
                 });
             },
-            async createRsvpForGuildEvent(e, t, n, a) {
-                let s = l.default.getId();
+            async createRsvpForGuildEvent(e, t, n, s) {
+                let o = d.default.getId(),
+                    u = _.Ay.getRsvp(e, t, o);
                 try {
-                    return (
-                        r.h.dispatch({
-                            type: "GUILD_SCHEDULED_EVENT_USER_ADD",
-                            userId: s,
-                            guildId: n,
-                            guildEventId: e,
-                            guildEventExceptionId: t,
-                            response: a,
-                        }),
-                        await i.Bo.put({
-                            url: h.Rsh.USER_GUILD_EVENT(n, e, t),
-                            body: { response: a },
-                            rejectWithError: (0, i.fT)(),
-                        })
-                    );
+                    a.h.dispatch({
+                        type: "GUILD_SCHEDULED_EVENT_USER_ADD",
+                        userId: o,
+                        guildId: n,
+                        guildEventId: e,
+                        guildEventExceptionId: t,
+                        response: s,
+                    });
+                    let d = await r.Bo.put({
+                        url: p.Rsh.USER_GUILD_EVENT(n, e, t),
+                        body: { response: s },
+                        rejectWithError: (0, r.fT)(),
+                    });
+                    return (u?.response !== s && (0, l.hs)(i.w.EVENT_RSVPED), d);
                 } catch (i) {
                     throw (
-                        r.h.dispatch({
+                        a.h.dispatch({
                             type: "GUILD_SCHEDULED_EVENT_USER_REMOVE",
-                            userId: s,
+                            userId: o,
                             guildId: n,
                             guildEventId: e,
                             guildEventExceptionId: t,
-                            response: a,
+                            response: s,
                         }),
                         i
                     );
                 }
             },
             async deleteRsvpForGuildEvent(e, t, n) {
-                let a = l.default.getId(),
-                    s = c.Ay.getRsvp(e, t, a);
+                let i = d.default.getId(),
+                    s = _.Ay.getRsvp(e, t, i);
                 if (null != s)
                     try {
                         return (
-                            r.h.dispatch({
+                            a.h.dispatch({
                                 type: "GUILD_SCHEDULED_EVENT_USER_REMOVE",
-                                userId: a,
+                                userId: i,
                                 guildId: n,
                                 guildEventId: e,
                                 guildEventExceptionId: t,
                                 response: s.response,
                             }),
-                            await i.Bo.del({ url: h.Rsh.USER_GUILD_EVENT(n, e, t), rejectWithError: (0, i.fT)() })
+                            await r.Bo.del({ url: p.Rsh.USER_GUILD_EVENT(n, e, t), rejectWithError: (0, r.fT)() })
                         );
-                    } catch (i) {
+                    } catch (r) {
                         throw (
-                            r.h.dispatch({
+                            a.h.dispatch({
                                 type: "GUILD_SCHEDULED_EVENT_USER_ADD",
-                                userId: a,
+                                userId: i,
                                 guildId: n,
                                 guildEventId: e,
                                 guildEventExceptionId: t,
                                 response: s.response,
                             }),
-                            i
+                            r
                         );
                     }
             },
             async updateRsvp(e, t, n, i, r) {
-                if (null != (0, f.TS)(e, t))
+                if (null != (0, h.TS)(e, t))
                     try {
                         (await this.deleteRsvpForGuildEvent(e, t, n), r?.());
                     } catch (e) {
@@ -205,15 +207,15 @@ n.d(
                     }
             },
             async fetchUsersForGuildEvent(e, t, n) {
-                let a = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 100;
+                let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 100;
                 if (null == e || null == n) return [];
-                let s = await i.Bo.get({
-                    url: h.Rsh.GUILD_EVENT_USERS(n, e, t),
-                    query: { limit: a, with_member: !0 },
-                    rejectWithError: (0, i.fT)(),
+                let s = await r.Bo.get({
+                    url: p.Rsh.GUILD_EVENT_USERS(n, e, t),
+                    query: { limit: i, with_member: !0 },
+                    rejectWithError: (0, r.fT)(),
                 });
                 return (
-                    r.h.dispatch({
+                    a.h.dispatch({
                         type: "GUILD_SCHEDULED_EVENT_USERS_FETCH_SUCCESS",
                         guildEventId: e,
                         guildScheduledEventUsers: s.body,
@@ -225,32 +227,32 @@ n.d(
             },
             createGuildEventException(e, t, n) {
                 let {
-                    original_scheduled_start_time: r,
+                    original_scheduled_start_time: i,
                     scheduled_start_time: a,
                     scheduled_end_time: s,
                     is_canceled: l,
                 } = e;
-                return i.Bo.post({
-                    url: h.Rsh.GUILD_EVENT_EXCEPTIONS(t, n),
+                return r.Bo.post({
+                    url: p.Rsh.GUILD_EVENT_EXCEPTIONS(t, n),
                     body: {
-                        original_scheduled_start_time: r,
+                        original_scheduled_start_time: i,
                         scheduled_start_time: a,
                         scheduled_end_time: s,
                         is_canceled: l,
                     },
-                    rejectWithError: (0, i.fT)(),
+                    rejectWithError: (0, r.fT)(),
                 });
             },
-            updateGuildEventException(e, t, n, r) {
+            updateGuildEventException(e, t, n, i) {
                 let { scheduled_start_time: a, scheduled_end_time: s, is_canceled: l } = e;
-                return i.Bo.patch({
-                    url: h.Rsh.GUILD_EVENT_EXCEPTION(t, n, r),
+                return r.Bo.patch({
+                    url: p.Rsh.GUILD_EVENT_EXCEPTION(t, n, i),
                     body: { scheduled_start_time: a, scheduled_end_time: s, is_canceled: l },
-                    rejectWithError: (0, i.fT)(),
+                    rejectWithError: (0, r.fT)(),
                 });
             },
             deleteGuildEventException: (e, t, n) =>
-                i.Bo.del({ url: h.Rsh.GUILD_EVENT_EXCEPTION(e, t, n), rejectWithError: (0, i.fT)() }),
+                r.Bo.del({ url: p.Rsh.GUILD_EVENT_EXCEPTION(e, t, n), rejectWithError: (0, r.fT)() }),
             deleteRecurrence(e, t, n, i) {
                 if (null != i)
                     return this.updateGuildEventException(
@@ -264,7 +266,7 @@ n.d(
                         n,
                     );
                 {
-                    let i = o.default.extractTimestamp(n);
+                    let i = u.default.extractTimestamp(n);
                     return this.createGuildEventException(
                         { original_scheduled_start_time: new Date(i).toISOString(), is_canceled: !0 },
                         e,

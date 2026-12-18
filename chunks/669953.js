@@ -1,72 +1,76 @@
 n(938796);
 var i = n(435558),
     r = n.n(i),
-    a = n(665260),
-    s = n(620632),
-    l = n(73153),
-    o = n(334738),
-    d = n(149468),
+    a = n(517846),
+    s = n(665260),
+    l = n(620632),
+    o = n(73153),
+    d = n(334738),
+    u = n(149468),
     c = n(445077),
-    u = n(529942),
-    _ = n(164956),
-    E = n(816662),
-    f = n(734057),
-    A = n(696451),
-    h = n(287809),
-    I = n(129230),
-    p = n(403362),
-    m = n(856383),
-    g = n(661191),
-    T = n(591552),
-    S = n(961973),
-    N = n(487626),
-    C = n(652215),
-    O = n(340837),
-    R = n(790782);
-function y(e) {
+    _ = n(529942),
+    E = n(164956),
+    f = n(816662),
+    A = n(669700),
+    h = n(734057),
+    I = n(696451),
+    p = n(287809),
+    m = n(129230),
+    g = n(403362),
+    T = n(856383),
+    S = n(661191),
+    N = n(591552),
+    C = n(961973),
+    O = n(487626),
+    R = n(652215),
+    y = n(340837),
+    L = n(790782);
+let b = new Set();
+function D(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    if (_.A.isFullServerPreview(e)) return;
-    let n = t ? T.A.getOnboardingPromptsForOnboarding(e) : T.A.getOnboardingPrompts(e),
-        i = T.A.getOnboardingResponses(e),
+    if (E.A.isFullServerPreview(e)) return;
+    let n = t ? N.A.getOnboardingPromptsForOnboarding(e) : N.A.getOnboardingPrompts(e),
+        i = N.A.getOnboardingResponses(e),
         r = n.map((e) => e.options.filter((e) => i.includes(e.id))).flat(),
-        a = {},
-        o = {};
+        s = {},
+        d = {};
     return (n.forEach((e) => {
-        ((a[e.id] = Date.now()), e.options.forEach((e) => (o[e.id] = Date.now())));
+        ((s[e.id] = Date.now()), e.options.forEach((e) => (d[e.id] = Date.now())));
     }),
     t)
-        ? s.Bo.post({
-              url: C.Rsh.GUILD_ONBOARDING_RESPONSES(e),
+        ? l.Bo.post({
+              url: R.Rsh.GUILD_ONBOARDING_RESPONSES(e),
               body: {
                   onboarding_responses: r.map((e) => e.id),
-                  onboarding_prompts_seen: a,
-                  onboarding_responses_seen: o,
+                  onboarding_prompts_seen: s,
+                  onboarding_responses_seen: d,
               },
               rejectWithError: !0,
           })
               .then((t) => {
                   null != t.body &&
-                      l.h.dispatch({
+                      (o.h.dispatch({
                           type: "GUILD_ONBOARDING_UPDATE_RESPONSES_SUCCESS",
                           guildId: e,
                           options: t.body.onboarding_responses,
                           prompts_seen: t.body.onboarding_prompts_seen,
                           options_seen: t.body.onboarding_responses_seen,
-                      });
+                      }),
+                      E.A.isViewingRoles(e) || b.has(e) || (b.add(e), (0, A.hs)(a.w.ONBOARDING_RESPONSES_SAVED)));
               })
-              .catch((e) => m.A.captureException(e))
-        : s.Bo.put({
-              url: C.Rsh.GUILD_ONBOARDING_RESPONSES(e),
+              .catch((e) => T.A.captureException(e))
+        : l.Bo.put({
+              url: R.Rsh.GUILD_ONBOARDING_RESPONSES(e),
               body: {
                   onboarding_responses: r.map((e) => e.id),
-                  onboarding_prompts_seen: a,
-                  onboarding_responses_seen: o,
+                  onboarding_prompts_seen: s,
+                  onboarding_responses_seen: d,
               },
               rejectWithError: !1,
           })
               .then((t) => {
                   null != t.body &&
-                      l.h.dispatch({
+                      o.h.dispatch({
                           type: "GUILD_ONBOARDING_UPDATE_RESPONSES_SUCCESS",
                           guildId: e,
                           options: t.body.onboarding_responses,
@@ -75,17 +79,17 @@ function y(e) {
                       });
               })
               .catch((t) => {
-                  m.A.captureException(
+                  T.A.captureException(
                       Error(`Failed to update onboarding responses for guild ${e}: ${t.statusCode}`, { cause: t }),
                   );
               });
 }
-let L = {
+let v = {
     selectOption(e, t, n, i) {
-        let a = T.A.getOnboardingPrompt(t);
+        let a = N.A.getOnboardingPrompt(t);
         if (null == a) return;
         let s = a.singleSelect ? r().without(r().map(a.options, "id"), n) : [];
-        l.h.dispatch({
+        o.h.dispatch({
             type: "GUILD_ONBOARDING_SELECT_OPTION",
             guildId: e,
             promptId: t,
@@ -94,13 +98,13 @@ let L = {
             removedOptionIds: s,
         });
     },
-    updateOnboardingResponses: r().debounce(y, 1e3),
+    updateOnboardingResponses: r().debounce(D, 1e3),
     updateRolesLocal: function (e, t, n) {
-        let i = A.Ay.getSelfMember(e)?.roles ?? [];
-        _.A.isViewingRoles(e)
-            ? (0, u.ID)(e, r().difference(r().union(i, t), n))
+        let i = I.Ay.getSelfMember(e)?.roles ?? [];
+        E.A.isViewingRoles(e)
+            ? (0, _.ID)(e, r().difference(r().union(i, t), n))
             : (t.length > 0 || n.length > 0) &&
-              l.h.dispatch({
+              o.h.dispatch({
                   type: "GUILD_MEMBER_UPDATE_LOCAL",
                   guildId: e,
                   roles: r().difference(r().union(i, t), n),
@@ -110,65 +114,65 @@ let L = {
     },
     completeOnboarding(e, t) {
         let n = t.length > 0 ? t[t.length - 1] : null,
-            i = T.A.getSelectedOptions(e),
-            r = (0, S.a)(i),
-            s = (0, S.vV)(i),
-            l = T.A.getEnabled(e) ? T.A.getDefaultChannelIds(e) : [],
-            [c, E] = (0, S._N)(e, t, l),
-            m = [...s, ...l],
-            L = m.map((e) => f.A.getChannel(e)).filter(p.Vq),
-            b = (0, N.w)(e, new Set(m), L, !0).length,
-            D = null == n ? [] : n.options.map((e) => e.id),
-            v = T.A.getConnections(e),
-            P = (0, S.H_)(v),
-            M = (0, S.OG)(v);
+            i = N.A.getSelectedOptions(e),
+            r = (0, C.a)(i),
+            a = (0, C.vV)(i),
+            l = N.A.getEnabled(e) ? N.A.getDefaultChannelIds(e) : [],
+            [o, c] = (0, C._N)(e, t, l),
+            f = [...a, ...l],
+            A = f.map((e) => h.A.getChannel(e)).filter(g.Vq),
+            T = (0, O.w)(e, new Set(f), A, !0).length,
+            b = null == n ? [] : n.options.map((e) => e.id),
+            v = N.A.getConnections(e),
+            P = (0, C.H_)(v),
+            M = (0, C.OG)(v);
         if (
-            (I.default.track(C.HAw.GUILD_ONBOARDING_STEP_COMPLETED, {
-                ...(0, d.H$)(e),
+            (m.default.track(R.HAw.GUILD_ONBOARDING_STEP_COMPLETED, {
+                ...(0, u.H$)(e),
                 step: t.length - 1,
-                options_selected: null == n ? 0 : i.filter((e) => D.includes(e.id)).length,
-                skipped: D.length > 0,
+                options_selected: null == n ? 0 : i.filter((e) => b.includes(e.id)).length,
+                skipped: b.length > 0,
                 back: !1,
                 in_onboarding: !0,
                 is_final_step: !0,
                 roles_granted: r.size,
-                channels_granted: b,
-                guild_onboarding_covered_channel_ids: c.map((e) => e.id),
-                guild_onboarding_uncovered_channel_ids: E.map((e) => e.id),
+                channels_granted: T,
+                guild_onboarding_covered_channel_ids: o.map((e) => e.id),
+                guild_onboarding_uncovered_channel_ids: c.map((e) => e.id),
                 provider_connections_connected: P.connected,
                 provider_connections_not_connected: P.notConnected,
                 application_connections_connected: M.connected,
                 application_connections_not_connected: M.notConnected,
             }),
-            (0, o.hK)(e, R.P.GUILD_ONBOARDING_QUESTION, g.default.fromTimestamp(Date.now())),
-            y(e, !0),
-            _.A.isFullServerPreview(e))
+            (0, d.hK)(e, L.P.GUILD_ONBOARDING_QUESTION, S.default.fromTimestamp(Date.now())),
+            D(e, !0),
+            E.A.isFullServerPreview(e))
         ) {
-            ((0, u.$u)(e, m, []), (0, u.Z$)(e, { optInEnabled: l.length > 0 }), (0, u.ID)(e, Array.from(r)));
-            let t = h.default.getCurrentUser();
+            ((0, _.$u)(e, f, []), (0, _.Z$)(e, { optInEnabled: l.length > 0 }), (0, _.ID)(e, Array.from(r)));
+            let t = p.default.getCurrentUser();
             if (null != t) {
-                let n = A.Ay.getMember(e, t.id)?.flags ?? 0;
-                (0, u.Z$)(e, { memberOptions: { flags: (0, a.lA)(n, O.D.COMPLETED_ONBOARDING, !0) } });
+                let n = I.Ay.getMember(e, t.id)?.flags ?? 0;
+                (0, _.Z$)(e, { memberOptions: { flags: (0, s.lA)(n, y.D.COMPLETED_ONBOARDING, !0) } });
             }
         }
     },
     onboardExistingMember(e, t) {
         let n = new Set(t);
-        ((T.A.getEnabled(e) ? T.A.getDefaultChannelIds(e) : []).forEach((e) => n.add(e)),
-            n.size > 0 && (0, E.Hb)(e, Array.from(n), !0, { page: C.liQ.GUILD_ONBOARDING }));
+        ((N.A.getEnabled(e) ? N.A.getDefaultChannelIds(e) : []).forEach((e) => n.add(e)),
+            n.size > 0 && (0, f.Hb)(e, Array.from(n), !0, { page: R.liQ.GUILD_ONBOARDING }));
     },
     finishOnboarding(e) {
-        l.h.dispatch({ type: "GUILD_ONBOARDING_COMPLETE", guildId: e });
+        o.h.dispatch({ type: "GUILD_ONBOARDING_COMPLETE", guildId: e });
     },
     setUserOnboardingStep(e, t) {
-        l.h.dispatch({ type: "GUILD_ONBOARDING_SET_STEP", guildId: e, step: t });
+        o.h.dispatch({ type: "GUILD_ONBOARDING_SET_STEP", guildId: e, step: t });
     },
     async resetOnboarding(e) {
-        let t = h.default.getCurrentUser();
+        let t = p.default.getCurrentUser();
         if (null != t) {
-            let n = A.Ay.getMember(e, t.id)?.flags ?? 0;
-            await (0, c.T)(e, { flags: (0, a.lA)(n, O.D.COMPLETED_ONBOARDING, !1) });
+            let n = I.Ay.getMember(e, t.id)?.flags ?? 0;
+            await (0, c.T)(e, { flags: (0, s.lA)(n, y.D.COMPLETED_ONBOARDING, !1) });
         }
     },
 };
-n.d(t, {}, { A: L });
+n.d(t, {}, { A: v });

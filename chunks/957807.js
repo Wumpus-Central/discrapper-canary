@@ -1,12 +1,12 @@
 var i = n(582128),
     r = n(505779),
     a = n(855986),
-    s = n(574332),
+    s = n(287912),
     l = n(311043),
     o = n(454908),
     d = n(184989),
-    c = n(299091),
-    u = n(927813),
+    u = n(299091),
+    c = n(927813),
     _ = n(652215);
 function E(e) {
     let t = e?.websites?.find((e) => {
@@ -25,17 +25,17 @@ function f(e) {
         (null != e.expires_at && new Date(e.expires_at).getTime() <= Date.now())
     );
 }
-let A = (0, a.UT)(c.A, {
+let A = (0, a.UT)(u.A, {
     getQueryId: _.fic.GAME_PROFILE_INVITE,
-    staleAfter: 5 * u.A.Seconds.MINUTE,
-    failureStaleAfter: 5 * u.A.Seconds.MINUTE,
+    staleAfter: 5 * c.A.Seconds.MINUTE,
+    failureStaleAfter: 5 * c.A.Seconds.MINUTE,
     get: (e) => {
         if (null == e) return null;
-        let t = c.A.getInvite(e);
+        let t = u.A.getInvite(e);
         return f(t) ? t : null;
     },
     load: async (e) => {
-        if (null != e && (await s.Ay.resolveInvite(e, "game_profile"), !f(c.A.getInvite(e))))
+        if (null != e && (await s.Ay.resolveInvite(e, "game_profile"), !f(u.A.getInvite(e))))
             throw Error(`Failed to resolve game profile invite: ${e}`);
     },
 });
@@ -50,13 +50,13 @@ n.d(
             }, [t]);
             let r = E(e),
                 { data: s, error: l, isLoading: o } = A(r),
-                c = null != r && null == s && (o || null == l),
-                u = (0, a.bG)([d.A], () => s?.guild?.id != null && d.A.isMember(s?.guild?.id));
+                u = null != r && null == s && (o || null == l),
+                c = (0, a.bG)([d.A], () => s?.guild?.id != null && d.A.isMember(s?.guild?.id));
             return (
                 i.useEffect(() => {
                     null != s && n.current?.(s);
                 }, [s]),
-                { invite: s, isMember: u, isResolving: c }
+                { invite: s, isMember: c, isResolving: u }
             );
         },
         UT: function (e) {

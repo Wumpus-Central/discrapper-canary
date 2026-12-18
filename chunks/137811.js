@@ -1,4 +1,4 @@
-(i.d(t, { default: () => e8 }), i(938796));
+(i.d(t, { default: () => e9 }), i(938796));
 var n = i(477900),
     l = i(582128),
     a = i(284009),
@@ -21,7 +21,7 @@ var n = i(477900),
     f = i(939249),
     E = i(625903),
     b = i(847374),
-    C = i(574332),
+    C = i(287912),
     _ = i(681579),
     T = i(475743),
     M = i(793574),
@@ -555,8 +555,8 @@ let e$ = l.memo(
 var eZ = i(172799),
     eJ = i(746080),
     eX = i(440155);
-let { INVITE_OPTIONS_FOREVER: e0, INVITE_OPTIONS_7_DAYS: e1, INVITE_OPTIONS_UNLIMITED: e3 } = Z.Ay;
-class e4 extends l.PureComponent {
+let { INVITE_OPTIONS_FOREVER: e0, INVITE_OPTIONS_7_DAYS: e1, INVITE_OPTIONS_UNLIMITED: e4 } = Z.Ay;
+class e3 extends l.PureComponent {
     _scroller = null;
     _headerId = o().uniqueId();
     static defaultProps = { analyticsLocation: ee.ThZ.GUILD_CREATE_INVITE_SUGGESTION, defaultMaxAge: e1.value };
@@ -983,7 +983,7 @@ function e2(e) {
         ],
     });
 }
-function e5(e) {
+function e8(e) {
     let t,
         i,
         {
@@ -1112,7 +1112,7 @@ function e5(e) {
             maxAgeOptions: O,
             maxAge: ev ?? G ?? et,
             savedMaxAge: ev === e0.value ? (G ?? e1.value) : e0.value,
-            maxUses: null != ex && 0 !== ex ? ex : e3.value,
+            maxUses: null != ex && 0 !== ex ? ex : e4.value,
             temporary: eI ?? !1,
             networkError: void 0,
             showVanityURL: ef,
@@ -1215,7 +1215,7 @@ function e5(e) {
         }, [eQ, eW, eY, ef]),
         (0, n.jsx)(N.f5, {
             value: y,
-            children: (0, n.jsx)(e4, {
+            children: (0, n.jsx)(e3, {
                 ref: I,
                 canCreateInvites: ea,
                 noInvitesAvailable: ed,
@@ -1254,6 +1254,6 @@ function e5(e) {
         })
     );
 }
-function e8(e) {
-    return (0, n.jsx)(e5, { ...e });
+function e9(e) {
+    return (0, n.jsx)(e8, { ...e });
 }

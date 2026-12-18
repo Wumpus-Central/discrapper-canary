@@ -29,5 +29,13 @@ var i,
         (i.STICKER_MESSAGE_SENT = "sticker_message_sent"),
         (i.EMOJI_MESSAGE_SENT = "emoji_message_sent"),
         (i.CLIP_SHARED = "clip_shared"),
+        (i.MESSAGE_EDITED = "message_edited"),
+        (i.FORUM_POST_CREATED = "forum_post_created"),
+        (i.THREAD_CREATED = "thread_created"),
+        (i.PROFILE_SAVED = "profile_saved"),
+        (i.EVENT_RSVPED = "event_rsvped"),
+        (i.SOUNDBOARD_SOUND_SENT = "soundboard_sound_sent"),
+        (i.ONBOARDING_RESPONSES_SAVED = "onboarding_responses_saved"),
+        (i.GUILD_INVITE_ACCEPTED = "guild_invite_accepted"),
         i);
 n.d(t, {}, { w: r });

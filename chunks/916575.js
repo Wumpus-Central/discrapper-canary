@@ -636,26 +636,26 @@ var eX = n(435558),
     e0 = n(60465),
     e1 = n(311043),
     e2 = n(620632),
-    e4 = n(73153);
-let e8 = {};
-class e3 extends m.Ay.Store {
+    e8 = n(73153);
+let e4 = {};
+class e6 extends m.Ay.Store {
     static displayName = "DiscoverableGuildsStore";
     initialize() {
         this.waitFor(eb.default);
     }
     getGuild(e) {
-        return e8[e]?.guild ?? null;
+        return e4[e]?.guild ?? null;
     }
     getGuilds(e) {
-        return e.map((e) => e8[e]?.guild).filter(eN.Vq);
+        return e.map((e) => e4[e]?.guild).filter(eN.Vq);
     }
     isFetching(e) {
-        return e.some((e) => e8[e]?.fetchState === "fetching");
+        return e.some((e) => e4[e]?.fetchState === "fetching");
     }
     getStaleGuildIds(e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : Date.now();
         return e.filter((e) => {
-            let n = e8[e];
+            let n = e4[e];
             return (
                 null == n ||
                 "failed" === n.fetchState ||
@@ -664,22 +664,22 @@ class e3 extends m.Ay.Store {
         });
     }
 }
-let e6 = new e3(e4.h, {
+let e3 = new e6(e8.h, {
     DISCOVERABLE_GUILDS_FETCH_START: function (e) {
         let { guildIds: t } = e;
         for (let e of t)
-            e8[e] = { guild: e8[e]?.guild ?? null, fetchState: "fetching", fetchedAt: e8[e]?.fetchedAt ?? null };
+            e4[e] = { guild: e4[e]?.guild ?? null, fetchState: "fetching", fetchedAt: e4[e]?.fetchedAt ?? null };
     },
     DISCOVERABLE_GUILDS_FETCH_SUCCESS: function (e) {
         let { guildIds: t, guilds: n } = e,
             l = Date.now(),
             i = new Map(n.map((e) => [e.id, (0, eZ.jE)(e)]));
-        for (let e of t) e8[e] = { guild: i.get(e) ?? null, fetchState: "succeeded", fetchedAt: l };
+        for (let e of t) e4[e] = { guild: i.get(e) ?? null, fetchState: "succeeded", fetchedAt: l };
     },
     DISCOVERABLE_GUILDS_FETCH_FAILURE: function (e) {
         let { guildIds: t } = e;
         for (let e of t)
-            e8[e] = { guild: e8[e]?.guild ?? null, fetchState: "failed", fetchedAt: e8[e]?.fetchedAt ?? null };
+            e4[e] = { guild: e4[e]?.guild ?? null, fetchState: "failed", fetchedAt: e4[e]?.fetchedAt ?? null };
     },
 });
 var e5 = n(652215);
@@ -689,14 +689,14 @@ let te = [];
 function tt(e) {
     return e1.A.getGame(e)?.communityGuildIds ?? te;
 }
-let tn = (0, m.UT)(e6, {
+let tn = (0, m.UT)(e3, {
     getQueryId: (e) => (tt(e).length > 0 ? `game-community-guilds/${e}` : null),
-    get: (e) => e6.getGuilds(tt(e)),
+    get: (e) => e3.getGuilds(tt(e)),
     load: async (e) => {
         let t = tt(e);
         t.length > 0 &&
             (await (async function (e) {
-                let t = e6.getStaleGuildIds(e),
+                let t = e3.getStaleGuildIds(e),
                     n = new Set();
                 for (let t of e) {
                     let e = e9.get(t);
@@ -704,7 +704,7 @@ let tn = (0, m.UT)(e6, {
                 }
                 if (t.length > 0) {
                     let e = (async function (e) {
-                        e4.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_START", guildIds: e });
+                        e8.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_START", guildIds: e });
                         try {
                             let t = await e2.Bo.get({
                                     url: e5.Rsh.GUILD_DISCOVERY,
@@ -713,9 +713,9 @@ let tn = (0, m.UT)(e6, {
                                     rejectWithError: !0,
                                 }),
                                 n = t.body?.guilds ?? [];
-                            e4.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_SUCCESS", guildIds: e, guilds: n });
+                            e8.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_SUCCESS", guildIds: e, guilds: n });
                         } catch (t) {
-                            throw (e4.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_FAILURE", guildIds: e }), t);
+                            throw (e8.h.dispatch({ type: "DISCOVERABLE_GUILDS_FETCH_FAILURE", guildIds: e }), t);
                         }
                     })(t).finally(() => {
                         for (let n of t) e9.get(n) === e && e9.delete(n);
@@ -914,7 +914,7 @@ function tN() {
             null != e &&
                 (a(k.Ws.JoinServer),
                 i(),
-                e4.h.dispatch({ type: "INVITE_MODAL_OPEN", invite: e, code: e.code, context: e5.BRT.APP }));
+                e8.h.dispatch({ type: "INVITE_MODAL_OPEN", invite: e, code: e.code, context: e5.BRT.APP }));
         }, [e, a, i]);
     return null == e || null == e.guild
         ? t && n
@@ -1279,9 +1279,9 @@ var t$ = n(707554),
     t0 = n(541830),
     t1 = n(459746);
 let t2 = "1552821538409939044";
-var t4 = n(175213);
-let t8 = n(892799);
-function t3(e) {
+var t8 = n(175213);
+let t4 = n(892799);
+function t6(e) {
     let { ref: t } = e,
         { game: n } = W(),
         l = (function (e) {
@@ -1298,12 +1298,12 @@ function t3(e) {
         : (0, r.jsxs)("div", {
               ref: t,
               children: [
-                  (0, r.jsx)("div", { className: t4.y1, style: { backgroundImage: `url("${l}")` } }),
-                  (0, r.jsx)("div", { className: t4.N4 }),
+                  (0, r.jsx)("div", { className: t8.y1, style: { backgroundImage: `url("${l}")` } }),
+                  (0, r.jsx)("div", { className: t8.N4 }),
               ],
           });
 }
-function t6() {
+function t3() {
     let { game: e } = W(),
         t = (e.genres ?? []).map(t0.du).join(", ");
     return (0, tu.uJ)(t) ? null : (0, r.jsx)(Y.E, { variant: "body-md/normal", color: "text-muted", children: t });
@@ -1311,7 +1311,7 @@ function t6() {
 function t5(e) {
     let { rank: t } = e;
     return (0, r.jsxs)("div", {
-        className: t4.Qc,
+        className: t8.Qc,
         children: [
             (0, r.jsx)(tJ.TrophyIcon, { size: "xxs", color: "currentColor", "aria-hidden": "true" }),
             (0, r.jsx)(Y.E, {
@@ -1323,7 +1323,7 @@ function t5(e) {
     });
 }
 function t9() {
-    return (0, r.jsx)(t7, { className: t4._M, imageClassName: t4.xe });
+    return (0, r.jsx)(t7, { className: t8._M, imageClassName: t8.xe });
 }
 function t7(e) {
     let { className: t, imageClassName: n } = e,
@@ -1339,7 +1339,7 @@ function ne(e) {
         i = (0, m.bG)([tq.Ay], () => tq.Ay.useReducedMotion),
         a = s.useRef({ count: 0, lastTime: 0 });
     return (0, r.jsx)(tG.D, {
-        className: u()(n, t4.b3),
+        className: u()(n, t8.b3),
         "aria-label": es.intl.string(es.t.M2b74O),
         onClick: function (e) {
             let t = Date.now(),
@@ -1360,28 +1360,28 @@ let nt = function () {
     let { game: e, isTwoColumn: t } = W(),
         n = e.name;
     return (0, r.jsxs)("div", {
-        className: t4.ap,
+        className: t8.ap,
         children: [
-            t && (0, r.jsx)(t7, { className: t4.Tf, imageClassName: t4.w$ }),
+            t && (0, r.jsx)(t7, { className: t8.Tf, imageClassName: t8.w$ }),
             (0, r.jsxs)("div", {
-                className: t4.lu,
+                className: t8.lu,
                 children: [
                     null != e.l30Rank && (0, r.jsx)(t5, { rank: e.l30Rank }),
                     (0, r.jsxs)("div", {
-                        className: t4.$,
+                        className: t8.$,
                         children: [
                             (0, r.jsx)(ts.D, { variant: "heading-xxl/semibold", children: n }),
                             e.id === t2 &&
                                 (0, r.jsx)("img", {
-                                    src: t8,
-                                    className: t4.IU,
+                                    src: t4,
+                                    className: t8.IU,
                                     alt: "",
                                     "aria-hidden": "true",
                                     draggable: !1,
                                 }),
                         ],
                     }),
-                    (0, r.jsx)(t6, {}),
+                    (0, r.jsx)(t3, {}),
                 ],
             }),
         ],
@@ -1542,7 +1542,7 @@ var nC = n(621466),
     nM = n(880405),
     nO = n(284009),
     nw = n.n(nO),
-    nP = n(574332),
+    nP = n(287912),
     nD = n(976860);
 async function nV(e) {
     let { invite: t, guildId: n, channelId: l, messageId: i, analyticsLocationStack: a } = e;
@@ -1988,28 +1988,28 @@ let n0 = s.memo(function (e) {
 var n1 = n(155718),
     n2 = n(505779);
 (n(323874), n(14289), n(35956));
-var n4 = n(989441);
-let n8 = {
+var n8 = n(989441);
+let n4 = {
         appStore: {
             websiteCategories: [n2.V1.IPHONE, n2.V1.IPAD],
             websiteHostnames: n2.FU,
-            distributor: n4.D.APPLE_APP_STORE,
+            distributor: n8.D.APPLE_APP_STORE,
             buildUrl: (e) => `https://${n2.FU["0"]}/app/id${e}`,
         },
         googlePlay: {
             websiteCategories: [n2.V1.ANDROID],
             websiteHostnames: n2.SX,
-            distributor: n4.D.GOOGLE_PLAY,
+            distributor: n8.D.GOOGLE_PLAY,
             buildUrl: (e) => `https://${n2.SX["0"]}/store/apps/details?id=${encodeURIComponent(e)}`,
         },
     },
-    n3 = new Set(
-        Object.values(n8).flatMap((e) => {
+    n6 = new Set(
+        Object.values(n4).flatMap((e) => {
             let { websiteCategories: t } = e;
             return t;
         }),
     );
-function n6(e, t) {
+function n3(e, t) {
     let n;
     return (
         (function (e, t) {
@@ -2238,10 +2238,10 @@ let lR = function () {
         u = s.useMemo(() => {
             let t = e.websites.filter((e) => {
                     let { category: t } = e;
-                    return n2.pF.includes(t) && !n3.has(t);
+                    return n2.pF.includes(t) && !n6.has(t);
                 }),
-                n = Object.values(n8)
-                    .map((t) => n6(e, t))
+                n = Object.values(n4)
+                    .map((t) => n3(e, t))
                     .filter(eN.Vq);
             return t.sort((e, t) => n2.pF.indexOf(e.category) - n2.pF.indexOf(t.category)).concat(n);
         }, [e]),
@@ -2819,7 +2819,7 @@ function l0() {
 }
 var l1 = n(49381),
     l2 = n(223273);
-function l4(e, t, n) {
+function l8(e, t, n) {
     if (null == e || null == t || t < 10) return l2.vI.NO_USER_REVIEWS;
     if (e >= 80)
         return t < 50 * !n
@@ -2834,12 +2834,12 @@ function l4(e, t, n) {
     else if (t < (n ? 100 : 500)) return l2.vI.VERY_NEGATIVE;
     return l2.vI.OVERWHELMINGLY_NEGATIVE;
 }
-var l8 = n(792216);
-let l3 = {
+var l4 = n(792216);
+let l6 = {
     appStore: { getTitle: () => es.intl.string(es.t.LVy7Ug), action: k.Ws.AppStoreReviews },
     googlePlay: { getTitle: () => es.intl.string(es.t.V6rllO), action: k.Ws.GooglePlayReviews },
 };
-function l6(e) {
+function l3(e) {
     switch (e) {
         case l2.vI.NO_USER_REVIEWS:
             return "text-subtle";
@@ -2937,8 +2937,8 @@ function ii(e) {
     let { url: t, title: n, rating: l, ratingCount: i, tooltipVariant: a = "all" } = e,
         { trackAction: o } = W(),
         c = (0, lf.A)(),
-        u = l4(l, i, "recent" === a),
-        d = l6(u),
+        u = l8(l, i, "recent" === a),
+        d = l3(u),
         m = s.useCallback(() => {
             (o(k.Ws.SteamReviews), c(t));
         }, [c, o, t]);
@@ -3059,7 +3059,7 @@ function ia(e) {
                         d
                             ? (0, r.jsx)(Y.E, {
                                   variant: "body-xs/medium",
-                                  color: l6(l2.vI.NO_USER_REVIEWS),
+                                  color: l3(l2.vI.NO_USER_REVIEWS),
                                   children: es.intl.string(es.t["0xYzpO"]),
                               })
                             : null,
@@ -3162,8 +3162,8 @@ let io = function () {
             mobileStoreReviews: m,
         } = s.useMemo(() => {
             let n = e.reviews?.steam,
-                l = e.steamReleaseStatus !== l8.Y.RETIRED_ABANDONED && null != t,
-                i = l4(n?.recentRating, n?.recentRatingCount, !0),
+                l = e.steamReleaseStatus !== l4.Y.RETIRED_ABANDONED && null != t,
+                i = l8(n?.recentRating, n?.recentRatingCount, !0),
                 a = l && i !== l2.vI.NO_USER_REVIEWS,
                 r =
                     null != n &&
@@ -3180,7 +3180,7 @@ let io = function () {
                 primarySteamRating: r ? n?.localizedRating : n?.rating,
                 primarySteamRatingCount: r ? n?.localizedRatingCount : n?.ratingCount,
                 primarySteamTitleKey: r ? es.t["aWb+V4"] : es.t["8e4LiB"],
-                mobileStoreReviews: Object.entries(l3).flatMap((t) => {
+                mobileStoreReviews: Object.entries(l6).flatMap((t) => {
                     var n;
                     let l,
                         i,
@@ -3189,7 +3189,7 @@ let io = function () {
                         o = s?.rating,
                         c = s?.ratingCount;
                     if (null == o || null == c) return [];
-                    let u = n6(e, n8[a]);
+                    let u = n3(e, n4[a]);
                     return null != u
                         ? [
                               ((n = u.url),
@@ -3215,7 +3215,7 @@ let io = function () {
             };
         }, [e, t]),
         h =
-            (e.steamReleaseStatus !== l8.Y.RETIRED_ABANDONED || m.length > 0) &&
+            (e.steamReleaseStatus !== l4.Y.RETIRED_ABANDONED || m.length > 0) &&
             e.reviews?.opencritic != null &&
             null != e.opencriticUrl;
     return i || h || 0 !== m.length
@@ -3551,11 +3551,11 @@ function iF(e) {
                     i?.filter(
                         (e) =>
                             (e.category !== n2.V1.EPICGAMES || !!iM.has(l)) &&
-                            (e.category !== n2.V1.STEAM || a !== l8.Y.RETIRED_ABANDONED) &&
+                            (e.category !== n2.V1.STEAM || a !== l4.Y.RETIRED_ABANDONED) &&
                             iO.includes(e.category),
                     ) ?? [];
                 null == t ||
-                    a === l8.Y.RETIRED_ABANDONED ||
+                    a === l4.Y.RETIRED_ABANDONED ||
                     e.some((e) => e.category === n2.V1.STEAM) ||
                     e.push({ category: n2.V1.STEAM, url: t });
                 let r = e.sort((e, t) => (e.category === n2.V1.STEAM ? -1 : +(t.category === n2.V1.STEAM)));
@@ -3629,10 +3629,10 @@ let iZ = /[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/,
     i0 = RegExp(iZ.source, "g"),
     i1 = /[\n\r\u001c-\u001e\u0085\u2029]/,
     i2 = RegExp(`(${i1.source})`),
-    i4 = RegExp(`${/[\u0000-\u001f\u007f]/.source}|${i1.source}`),
-    i8 = /[\p{M}\p{Default_Ignorable_Code_Point}]/gu,
-    i3 = new Set(["subject", "body"]),
-    i6 = /https?:\/\//i,
+    i8 = RegExp(`${/[\u0000-\u001f\u007f]/.source}|${i1.source}`),
+    i4 = /[\p{M}\p{Default_Ignorable_Code_Point}]/gu,
+    i6 = new Set(["subject", "body"]),
+    i3 = /https?:\/\//i,
     i5 = /\b(https?)(?::[/\\]+|[/\\]{2,})/gi,
     i9 = String.raw`https?:\/\/[^\s<]+[^<.,:;"'\]\s]`,
     i7 = RegExp(`^(${i9})`, "i"),
@@ -3785,7 +3785,7 @@ function ad(e, t) {
         ? n
         : t || "mailto:" !== n.protocol
           ? void 0
-          : Array.from(n.searchParams.keys()).every((e) => i3.has(e.toLowerCase()))
+          : Array.from(n.searchParams.keys()).every((e) => i6.has(e.toLowerCase()))
             ? n
             : void 0;
 }
@@ -3794,7 +3794,7 @@ function am(e) {
     return null != e ? ad(e, t)?.href : void 0;
 }
 function ah(e) {
-    return (0, iJ.El)(e.replace(i8, "").normalize("NFKC"));
+    return (0, iJ.El)(e.replace(i4, "").normalize("NFKC"));
 }
 function ag(e) {
     return ah((0, iJ.Fd)(e));
@@ -3863,7 +3863,7 @@ let av = {
             },
             parse(e) {
                 let t = e[1],
-                    n = t.search(i4),
+                    n = t.search(i8),
                     l = -1 === n ? t : t.slice(0, n),
                     i = ad(l, !0);
                 if (null == i) return { type: "text", content: t };
@@ -3935,7 +3935,7 @@ function aN(e) {
                             var a;
                             let n = r.replace(i0, "");
                             "" !== n &&
-                                ((a = e[l]), null != a.link ? "" !== a.link : t && (i6.test(n) || n.includes("]("))) &&
+                                ((a = e[l]), null != a.link ? "" !== a.link : t && (i3.test(n) || n.includes("]("))) &&
                                 i.add(s);
                         }
                     }),
@@ -3960,7 +3960,7 @@ function aN(e) {
               ? (function (e, t, n) {
                     let l = t.text.includes("["),
                         i = n && t.text.includes("](");
-                    (!i || l) && (i || i6.test(t.text))
+                    (!i || l) && (i || i3.test(t.text))
                         ? (function e(t, n, l) {
                               if (Array.isArray(n)) for (let i of n) e(t, i, l);
                               else
@@ -3977,7 +3977,7 @@ function aN(e) {
     for (let { rawURL: e, ...t } of (function (e) {
         if (!e.some((e) => null != e.link)) return e;
         let t = (function (e) {
-                let t = e.map((e) => e.text.split(i4).map(ag).join(" "));
+                let t = e.map((e) => e.text.split(i8).map(ag).join(" "));
                 for (let n = 0; n < e.length;) {
                     let l = e[n];
                     if (null == l.link || !0 === l.rawURL) {
@@ -4518,7 +4518,7 @@ let a1 = s.memo(function (e) {
     });
 });
 var a2 = n(164135);
-let a4 = s.memo(function (e) {
+let a8 = s.memo(function (e) {
     let { selectTab: t, getScrollOffset: n } = e;
     return (0, r.jsxs)("div", {
         className: a2.V,
@@ -4531,9 +4531,9 @@ let a4 = s.memo(function (e) {
         ],
     });
 });
-var a8 = n(881698),
-    a3 = n(928550),
-    a6 = n(613412),
+var a4 = n(881698),
+    a6 = n(928550),
+    a3 = n(613412),
     a5 = n(414499),
     a9 = n(359549),
     a7 = n(139286),
@@ -4542,8 +4542,8 @@ function rt(e) {
     let { onCloudPlayClick: t, analyticsLocations: n } = e,
         { closeModal: l, trackAction: i } = W();
     (0, a7.A)({
-        name: a6.ImpressionNames.CLOUD_PLAY_CTA,
-        type: a6.ImpressionTypes.VIEW,
+        name: a3.ImpressionNames.CLOUD_PLAY_CTA,
+        type: a3.ImpressionTypes.VIEW,
         properties: { location_stack: n },
     });
     let a = s.useCallback(() => {
@@ -4576,9 +4576,9 @@ var rl = n(768626);
 function ri(e) {
     let { analyticsLocations: t } = e,
         { game: n } = W(),
-        l = (0, a8.A)(n.linkedApplications)?.id,
-        [i] = (0, a3.L_)(n.getOfficialApplicationId()),
-        [a] = (0, a3.L_)(n.id),
+        l = (0, a4.A)(n.linkedApplications)?.id,
+        [i] = (0, a6.L_)(n.getOfficialApplicationId()),
+        [a] = (0, a6.L_)(n.id),
         { showsStoreLinks: s } = iF(n);
     return (0, r.jsxs)("div", {
         className: u()(rl.pz, aJ.fi, s ? rl.FJ : rl.dg),
@@ -4619,7 +4619,7 @@ function rr(e) {
         }, []);
     return (0, r.jsxs)(r.Fragment, {
         children: [
-            (0, r.jsx)(t3, { ref: o }),
+            (0, r.jsx)(t6, { ref: o }),
             (0, r.jsxs)(e$.Ch, {
                 ref: c,
                 className: ra.XG,
@@ -4632,7 +4632,7 @@ function rr(e) {
                             ? (0, r.jsxs)("div", {
                                   className: ra.jC,
                                   children: [
-                                      (0, r.jsx)(a4, { selectTab: n, getScrollOffset: d }),
+                                      (0, r.jsx)(a8, { selectTab: n, getScrollOffset: d }),
                                       (0, r.jsx)(ri, { analyticsLocations: a }),
                                   ],
                               })

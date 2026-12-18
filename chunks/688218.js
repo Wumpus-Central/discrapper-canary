@@ -10,7 +10,7 @@ var l,
     c = t(43990),
     g = t(192308),
     m = t(834730),
-    h = t(574332),
+    h = t(287912),
     x = t(775602),
     v = t(21161),
     f = t(503698),
@@ -941,8 +941,8 @@ var e0 = t(789645),
     e8 = t(279208),
     e5 = t(312556),
     e2 = t(489673),
-    e4 = t(958590),
-    e9 = t(129230),
+    e9 = t(958590),
+    e4 = t(129230),
     e6 = t(957565),
     e3 = t(673707);
 let { INVITE_OPTIONS_7_DAYS: ne, INVITE_OPTIONS_UNLIMITED: nn } = I.Ay;
@@ -953,10 +953,10 @@ function nt(e) {
         a = (0, s.bG)([C.A], () => C.A.getGuild(l), [l]),
         { channel_id: d, id: o } = t ?? {},
         u = (0, s.bG)(
-            [e4.A],
+            [e9.A],
             () => {
                 let e = d ?? r;
-                return null == e ? null : e4.A.getInvite(e);
+                return null == e ? null : e9.A.getInvite(e);
             },
             [d, r],
         );
@@ -1010,7 +1010,7 @@ function nt(e) {
                             if (null == t || h) return;
                             (0, e6.C)(e);
                             let n = (0, M.dy)(t.entity_type);
-                            e9.default.track(eo.HAw.COPY_INSTANT_INVITE, {
+                            e4.default.track(eo.HAw.COPY_INSTANT_INVITE, {
                                 server: t.guild_id,
                                 channel: d,
                                 channel_type: n,

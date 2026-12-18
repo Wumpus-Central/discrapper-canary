@@ -1,6 +1,6 @@
 n.d(t, {
     LK: () => eI,
-    rW: () => eu,
+    rW: () => ec,
     od: () => eT,
     su: () => e_,
     tk: () => eA,
@@ -18,10 +18,10 @@ var i = n(613412),
     l = n(620632),
     o = n(554146),
     d = n(73153),
-    c = n(157559),
-    u = n(308528),
+    u = n(157559),
+    c = n(308528),
     _ = n(367513),
-    E = n(574332),
+    E = n(287912),
     f = n(966608),
     A = n(181658),
     h = n(155718),
@@ -72,8 +72,8 @@ var i = n(613412),
     el = n(652215),
     eo = n(705751),
     ed = n(49999),
-    ec = n(146587);
-function eu(e) {
+    eu = n(146587);
+function ec(e) {
     let t = K.Ay.getSelfEmbeddedActivityForLocation(e);
     null != t && eE({ location: t.location, applicationId: t.applicationId, showFeedback: !1 });
 }
@@ -83,7 +83,7 @@ async function e_(e) {
             applicationId: s,
             isStart: l,
             analyticsLocations: o,
-            locationObject: u,
+            locationObject: c,
             componentId: _,
             commandOrigin: E,
             sectionName: f,
@@ -93,7 +93,7 @@ async function e_(e) {
             customId: M,
             inviterUserId: X,
             renderInFramePool: ed,
-            onConfirmActivityLaunchChecksAlertOpen: eu,
+            onConfirmActivityLaunchChecksAlertOpen: ec,
             launchApplication: e_,
         } = e,
         eE = k.A.getChannel(t),
@@ -159,7 +159,7 @@ async function e_(e) {
                     channelId: t,
                     channelType: eE?.type,
                     applicationId: s,
-                    locationObject: u,
+                    locationObject: c,
                     analyticsLocations: o ?? [],
                     source: C,
                     referrerId: y,
@@ -192,29 +192,29 @@ async function e_(e) {
                         onExecutedCallback: o,
                         onConfirmActivityLaunchChecksAlertOpen: d,
                     } = e,
-                    c = null;
+                    u = null;
                 try {
-                    c = await (0, g.Ay)(i, t);
+                    u = await (0, g.Ay)(i, t);
                 } catch (e) {
                     if (e.message === g.c5) return { result: "failure", reason: 1 };
                     throw e;
                 }
-                let u = c.handler !== h.Ys.APP_HANDLER;
-                if (!(u || eo.TR.includes(t))) {
+                let c = u.handler !== h.Ys.APP_HANDLER;
+                if (!(c || eo.TR.includes(t))) {
                     (null != i && (await (0, p.Zn)({ type: "channel", channelId: i })),
                         await (0, p.Zn)({ type: "user" }));
                     let e = k.A.getChannel(i),
                         { isAuthorized: n } = await (0, S.q)({
                             applicationId: t,
                             channel: e,
-                            commandIntegrationTypes: c.integration_types,
+                            commandIntegrationTypes: u.integration_types,
                         });
                     if (!n) return { result: "failure", reason: 2 };
                 }
                 let _ = k.A.getChannel(i),
                     E = null != r ? F.A.getGuild(r) : null;
                 if (null == _) return { result: "failure", reason: 3 };
-                if (u) {
+                if (c) {
                     let e,
                         n = T.A.getApplication(t),
                         i = K.Ay.getCurrentEmbeddedActivity();
@@ -237,7 +237,7 @@ async function e_(e) {
                 return (
                     await new Promise((e, d) => {
                         (0, m.A)({
-                            command: c,
+                            command: u,
                             optionValues: {},
                             context: { channel: _, guild: E },
                             commandOrigin: a,
@@ -281,7 +281,7 @@ async function e_(e) {
                 sectionName: f,
                 source: C,
                 onExecutedCallback: O,
-                onConfirmActivityLaunchChecksAlertOpen: eu,
+                onConfirmActivityLaunchChecksAlertOpen: ec,
             });
             if ("failure" === l.result)
                 if (4 === l.reason)
@@ -305,11 +305,11 @@ async function e_(e) {
                 let d = await (0, q.A)(n, r);
                 if (null == o || null == d) return { result: "failure", reason: 2 };
                 if (null == r) return { result: "failure", reason: 3 };
-                let u = k.A.getChannel(r);
-                if (null == u) return { result: "failure", reason: 3 };
+                let c = k.A.getChannel(r);
+                if (null == c) return { result: "failure", reason: 3 };
                 let _ = (0, Q.JH)({
                     channelId: r,
-                    isContentGated: (0, I.qR)(u),
+                    isContentGated: (0, I.qR)(c),
                     ChannelStore: k.A,
                     GuildStore: F.A,
                     PermissionStore: B.A,
@@ -322,16 +322,16 @@ async function e_(e) {
                             ? ((e = 5), (0, G.i)())
                             : _ === Q.xy.ACTIVITIES_FEATURE_NOT_ENABLED_FOR_OS
                               ? ((e = 6),
-                                c.A.show({
-                                    title: ec.intl.string(ec.t["IOy+I5"]),
-                                    body: ec.intl.string(ec.t.UXoQTp),
+                                u.A.show({
+                                    title: eu.intl.string(eu.t["IOy+I5"]),
+                                    body: eu.intl.string(eu.t.UXoQTp),
                                     hideActionSheet: !1,
                                 }))
                               : _ === Q.xy.CHANNEL_CONTENT_GATED &&
                                 ((e = 10),
-                                c.A.show({
-                                    title: ec.intl.string(ec.t["IOy+I5"]),
-                                    body: ec.intl.string(ec.t.pKLV22),
+                                u.A.show({
+                                    title: eu.intl.string(eu.t["IOy+I5"]),
+                                    body: eu.intl.string(eu.t.pKLV22),
                                     hideActionSheet: !1,
                                 })),
                         { result: "failure", reason: e }
@@ -345,20 +345,20 @@ async function e_(e) {
                         (await (0, z.O)({
                             applicationId: n,
                             application: d,
-                            channel: u,
+                            channel: c,
                             currentEmbeddedApplication: t,
                             user: o,
                         }))
                     ))
                 )
                     return { result: "failure", reason: 7 };
-                if (null != u) {
-                    let e = (0, et.A)(u.id),
-                        n = es.lk.includes(u.type);
+                if (null != c) {
+                    let e = (0, et.A)(c.id),
+                        n = es.lk.includes(c.type);
                     if (e) {
-                        if (!(await (0, ei.A)({ channelId: u.id, bypassChangeModal: null != t })))
+                        if (!(await (0, ei.A)({ channelId: c.id, bypassChangeModal: null != t })))
                             return { result: "failure", reason: 8 };
-                    } else if (!(0, Y.pE)(u) || !n) return { result: "failure", reason: 9 };
+                    } else if (!(0, Y.pE)(c) || !n) return { result: "failure", reason: 9 };
                 }
                 let f = {
                     trackedActionData: {
@@ -446,10 +446,10 @@ async function eh(e) {
     let t,
         { channelId: n, applicationId: i, userId: r, location: a, inviteAnalyticsMetadata: l, prefixedContent: o } = e,
         d = await E.Ay.createInvite(n, { target_type: s.y.EMBEDDED_APPLICATION, target_application_id: i }, a),
-        c = await u.A.ensurePrivateChannel(r),
-        _ = k.A.getChannel(c);
+        u = await c.A.ensurePrivateChannel(r),
+        _ = k.A.getChannel(u);
     if (null == _) throw Error("Private channel not found");
-    (null != o && (t = M.Ay.parse(_, o).content), f.A.sendInvite(c, d.code, a, l, t));
+    (null != o && (t = M.Ay.parse(_, o).content), f.A.sendInvite(u, d.code, a, l, t));
 }
 function eI() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ed.i.INDIRECT_ACTION;
