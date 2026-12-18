@@ -10,30 +10,30 @@ var i = n(620632),
     u = n(17683),
     _ = n(490203),
     E = n(545007),
-    A = n(46653),
-    f = n(927813),
+    f = n(46653),
+    A = n(927813),
     h = n(723702),
     I = n(253400),
     p = n(266665),
     m = n(176435),
     g = n(67762),
     T = n(125919);
-let S = +f.A.Millis.HOUR,
-    N = 5 * f.A.Millis.MINUTE,
-    C = 7 * f.A.Millis.DAY,
-    O = +f.A.Millis.DAY,
+let S = +A.A.Millis.HOUR,
+    N = 5 * A.A.Millis.MINUTE,
+    C = 7 * A.A.Millis.DAY,
+    O = +A.A.Millis.DAY,
     R = r.w.get("lastNonRequiredUpdateShown", Date.now()),
     y = ["win", "osx"],
     L = new o.A("AutoUpdateManager"),
     b = c.N.LEGACY,
     D = "AutoUpdateManager";
 function v(e) {
-    return A.default.getId() === e;
+    return f.default.getId() === e;
 }
 class P extends s.A {
     _checkInterval = null;
     _phoenixRetry = null;
-    _phoenixRetryDelay = f.A.Millis.SECOND;
+    _phoenixRetryDelay = A.A.Millis.SECOND;
     _phoenixUpdating = !1;
     _phoenixPassSkipped = !1;
     _terminated = !1;
@@ -208,7 +208,7 @@ class P extends s.A {
                 let e = await I.Ay.updatePhoenix();
                 ((0, p.ki)() && (0, T.aw)("updated" === e),
                     L.log("Phoenix update:", e ?? "unsupported"),
-                    (n = "preempted" === e) || (this._phoenixRetryDelay = f.A.Millis.SECOND));
+                    (n = "preempted" === e) || (this._phoenixRetryDelay = A.A.Millis.SECOND));
             } catch (e) {
                 L.warn("Phoenix update request failed", e);
             }
@@ -229,12 +229,12 @@ class P extends s.A {
             (this._phoenixRetry = setTimeout(() => {
                 ((this._phoenixRetry = null), this.syncPhoenixIfActive(Promise.resolve(!1)));
             }, this._phoenixRetryDelay)),
-            (this._phoenixRetryDelay = Math.min(2 * this._phoenixRetryDelay, 5 * f.A.Millis.MINUTE)));
+            (this._phoenixRetryDelay = Math.min(2 * this._phoenixRetryDelay, 5 * A.A.Millis.MINUTE)));
     }
     applyPhoenixRollout() {
         let e,
             t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : this._phoenixOfferEpoch,
-            n = A.default.getId();
+            n = f.default.getId();
         if (null == n || "" === n) return (this.withdrawPhoenixSwitchForPass(t), this._pendingRollout);
         try {
             e = { userId: n, ...(0, u.$)(n, D) };
@@ -275,7 +275,7 @@ class P extends s.A {
         }
         if (!0 !== t || !v(n) || ((0, p.ki)() && !(0, T.Oz)())) return !1;
         !(function () {
-            let e = A.default.getId();
+            let e = f.default.getId();
             if (null == e || "" === e) return;
             let { forcedClient: t } = (0, u.$)(e, D),
                 n = d.A.getUsers().every((t) => {
@@ -338,7 +338,7 @@ class P extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "ae725941ae5501e6a99e5ad375023668cd5cd9e6" === e.body.hash)
+                    if (null == e.body || "f170c8a755f04663b3a9cc49ea49e5d766ff7e12" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? C : O;
