@@ -5,8 +5,8 @@ var i = n(684013),
     l = n(95701),
     o = n(734057),
     d = n(596344),
-    c = n(309010),
-    u = n(543465),
+    u = n(309010),
+    c = n(543465),
     _ = n(287809),
     E = n(856383),
     f = n(288641),
@@ -289,9 +289,9 @@ async function L() {
                 n.e(699011),
                 n.e(482511),
                 n.e(533391),
-                n.e(561622),
                 n.e(664430),
                 n.e(375234),
+                n.e(561622),
                 n.e(143302),
                 n.e(549333),
                 n.e(499118),
@@ -343,8 +343,8 @@ function P(e) {
     let r = _.default.getCurrentUser()?.id;
     if ((null != r && n.author?.id === r && D(t), f.A.isChannelTracked(t))) return;
     if (i.isPrivate()) {
-        if (u.Ay.isChannelMuted(null, t)) return;
-    } else if (u.Ay.isChannelMuted(i.getGuildId(), t) || !(0, s.lx)(n, t, !0)) return;
+        if (c.Ay.isChannelMuted(null, t)) return;
+    } else if (c.Ay.isChannelMuted(i.getGuildId(), t) || !(0, s.lx)(n, t, !0)) return;
     let a = i.isPrivate() ? A.B9.INCOMING_DM_MESSAGE : A.B9.INCOMING_MENTION_MESSAGE,
         l = (function (e) {
             if (null == e.timestamp) return Date.now();
@@ -412,7 +412,7 @@ async function B(e) {
     if (null != n && t.hasNotificationForChannel(n)) return;
     let r = null,
         a = t.getMostRecentNotificationChannelId();
-    (null != a ? (r = a) : y || (r = c.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
+    (null != a ? (r = a) : y || (r = u.Ay.getChannelId() ?? null), null != r && (k(r), D(r)));
 }
 class V extends r.A {
     actions = {

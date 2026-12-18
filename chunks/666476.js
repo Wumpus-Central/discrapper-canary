@@ -1,23 +1,26 @@
-var n = u(255438);
-let t = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]),
-    a = 221552 == u.j ? 36e5 : null;
+var u = t(255438);
+let i = new Set(["image/png", "image/jpeg", "image/gif", "image/webp"]),
+    a = 221552 == t.j ? 36e5 : null;
 function p(e) {
-    return t.has(e) ? 5242880 : 0x3200000;
+    return i.has(e) ? 5242880 : 0x3200000;
 }
-u.d(
-    i,
+t.d(
+    n,
     {},
     {
         Ju: p,
-        Oq: function (e, i) {
-            return e <= p(i);
+        Oq: function (e, n) {
+            return e <= p(n);
         },
-        XB: t,
+        X9: function (e) {
+            return null != e.id && i.has(e.content_type);
+        },
+        XB: i,
         aI: 5242880,
         km: 0x3200000,
         o2: a,
         sM: function (e) {
-            return (0, n.up)(e, { useKibibytes: !0, useSpace: !0 });
+            return (0, u.up)(e, { useKibibytes: !0, useSpace: !0 });
         },
     },
 );

@@ -6,8 +6,8 @@ var r = n(156828),
     l = n(574172),
     o = n(83880),
     d = n(589051),
-    c = n(644434),
-    u = n(392164);
+    u = n(644434),
+    c = n(392164);
 let _ = { defaultWidth: 1280, defaultHeight: 720, focusable: !0 },
     E = { outOfProcessOverlay: !0, focusable: !1 };
 n.d(
@@ -50,7 +50,7 @@ n.d(
                 let { enabled: e, enableNVOverlay: n } = (0, d.Wu)("openOverlayPopout");
                 t = { ...E, outOfProcessOverlaySharedTexture: e, outOfProcessOverlayNVOverlay: n };
             }
-            (0, s.Vz)(c.GJ, o.A.getDefaultLayout(c.GJ, 4), 4);
+            (0, s.Vz)(u.GJ, o.A.getDefaultLayout(u.GJ, 4), 4);
             let a = (0, r.Fe)({
                 createPromise: () =>
                     Promise.all([
@@ -1159,10 +1159,12 @@ n.d(
                         n.e(74855),
                         n.e(288688),
                         n.e(512162),
+                        n.e(664430),
                         n.e(884601),
                         n.e(866008),
                         n.e(339325),
                         n.e(163918),
+                        n.e(375234),
                         n.e(150200),
                         n.e(998882),
                         n.e(285350),
@@ -1180,9 +1182,7 @@ n.d(
                         n.e(860003),
                         n.e(561622),
                         n.e(517583),
-                        n.e(664430),
                         n.e(655602),
-                        n.e(375234),
                         n.e(841157),
                         n.e(175644),
                         n.e(847158),
@@ -1292,7 +1292,7 @@ n.d(
                 webpackId: 198873,
                 name: "AppOverlay",
             });
-            await l.ho(u.f, (e) => (0, i.jsx)(a, { withTitleBar: !1, windowKey: e }), t);
+            await l.ho(c.f, (e) => (0, i.jsx)(a, { withTitleBar: !1, windowKey: e }), t);
         },
     },
 );

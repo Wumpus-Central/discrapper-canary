@@ -1,50 +1,58 @@
-t.d(n, { de: () => b, y$: () => P, D5: () => O, $l: () => j });
+t.d(n, { de: () => j, y$: () => w, D5: () => C, $l: () => D });
 var i = t(206885),
     r = t(100663),
     a = t(780964),
     d = t(766075),
     u = t(46653),
-    l = t(951465),
-    o = t(827813),
+    o = t(951465),
+    l = t(827813),
     c = t(137801),
-    p = t(51906),
-    s = t(308528),
+    s = t(51906),
+    p = t(308528),
     I = t(382483),
-    f = t(173912),
-    h = t(727419),
-    g = t(976860),
-    v = t(345942),
-    y = t(610197),
-    A = t(652215),
-    _ = t(518477);
-function b() {
+    g = t(173912),
+    f = t(727419),
+    h = t(976860),
+    y = t(345942),
+    A = t(633075),
+    v = t(61881),
+    _ = t(735321),
+    P = t(383134),
+    b = t(610197),
+    m = t(652215),
+    O = t(518477);
+function j() {
     return i.O;
 }
-function P() {
+function w() {
     return !0;
 }
-function O(e, n) {
+function C(e, n) {
     if (
         !(function (e, n) {
             switch (e.type) {
                 case "app_channel":
                 case "voice_channel":
-                    return ((0, g.pX)(A.BVt.CHANNEL(e.guildId, e.channelId)), !0);
+                    return ((0, h.pX)(m.BVt.CHANNEL(e.guildId, e.channelId)), !0);
                 case "server":
-                    return ((0, v.u)(e.guildId), !0);
+                    return ((0, y.u)(e.guildId), !0);
                 case "bot_dm":
-                    return (s.A.openPrivateChannel({ recipientIds: e.botUserId }), !0);
+                    return (p.A.openPrivateChannel({ recipientIds: e.botUserId }), !0);
                 case "activity":
-                    return ((0, p.yO)((0, f.A)({ applicationId: e.applicationId, channel: null }).launched), !0);
+                    return ((0, s.yO)((0, g.A)({ applicationId: e.applicationId, channel: null }).launched), !0);
                 case "automod":
-                    return (h.A.open(e.guildId, A.BEX.GUILD_AUTOMOD), !0);
+                    return (f.A.open(e.guildId, m.BEX.GUILD_AUTOMOD), !0);
                 case "profile_widget":
-                    var t, i;
                     return (
-                        n?.transitionToGuildFirst === !0 && null != e.guildId && (0, v.u)(e.guildId),
-                        (t = e.guildId),
-                        (i = e.applicationId),
-                        null != t ? (0, y.y)() : null != i && (0, p.yO)((0, I.un)(i, { force: !0 })),
+                        n?.transitionToGuildFirst === !0 && null != e.guildId && (0, y.u)(e.guildId),
+                        !(function (e, n) {
+                            if (null != e) return (0, b.y)();
+                            null != n &&
+                                ((v.A.hasPendingChanges() ? (v.A.getPendingWidgets() ?? []) : (0, _.BF)()).some((e) =>
+                                    (0, A.E)(e, n),
+                                ) || (0, P.D)(n, !0),
+                                (0, s.yO)((0, I.un)(n, { force: !0 })));
+                        })(e.guildId, e.applicationId),
                         !1
                     );
                 case "overlay":
@@ -59,15 +67,15 @@ function O(e, n) {
             (0, r.openUserProfileModal)({
                 userId: u.default.getId(),
                 guildId: t,
-                tabSection: _.RP.WIDGETS,
-                appContext: A.BRT.APP,
+                tabSection: O.RP.WIDGETS,
+                appContext: m.BRT.APP,
             }));
         }
         if ("overlay" === e.type && i.O) return void (0, d.openUserSettings)(a.WebUserSettings.OVERLAY_PANEL);
         "rail_pin" === e.type &&
-            (o.A.isPinned(e.projectId) ? (0, c.gD)(e.projectId) : (0, c.x9)(e.projectId, e.projectName));
+            (l.A.isPinned(e.projectId) ? (0, c.gD)(e.projectId) : (0, c.x9)(e.projectId, e.projectName));
     }
 }
-function j(e) {
-    (0, l.A)(e);
+function D(e) {
+    (0, o.A)(e);
 }

@@ -24,21 +24,21 @@ var a = l(477900),
 function I(e) {
     return (0, y.dv)(e, A.intl.string(N.default.tMXUiV));
 }
-function E(e) {
+function P(e) {
     return (0, y.dv)(e, A.intl.string(N.default["hOg/Uu"]));
 }
-var P = l(260498),
+var E = l(260498),
     S = l(426035),
-    k = l(959508),
-    w = l(73153),
+    w = l(959508),
+    k = l(73153),
     L = l(722701),
     R = l(811587),
     _ = l(505807),
     G = l(868193),
     U = l(984782),
     T = l(738604),
-    D = l(495273),
-    F = l(317525),
+    F = l(495273),
+    D = l(317525),
     M = l(71393),
     z = l(576705),
     W = l(287809),
@@ -81,7 +81,7 @@ var eo = l(104299),
     eN = l(946274),
     eA = l(535466),
     eI = l(502914);
-function eE(e) {
+function eP(e) {
     let {
             navId: n,
             label: t,
@@ -167,11 +167,11 @@ function eE(e) {
         ],
     });
 }
-function eP(e) {
+function eE(e) {
     let { projectId: n, coverURL: l, className: t, onUpload: c, onConjure: d, onScreenshot: u } = e,
-        m = (0, r.bG)([P.Ay], () => {
-            let e = P.Ay.getProject(n);
-            return null != e && (0, P.jf)(e) && P.Ay.getIntegrationStatus(n)?.has_activity === !0;
+        m = (0, r.bG)([E.Ay], () => {
+            let e = E.Ay.getProject(n);
+            return null != e && (0, E.jf)(e) && E.Ay.getIntegrationStatus(n)?.has_activity === !0;
         }),
         [h, x] = i.useState(!1),
         g = i.useCallback(async () => {
@@ -198,7 +198,7 @@ function eP(e) {
                   children: (0, a.jsx)(ed.y, { type: ed.t.SPINNING_CIRCLE_SIMPLE }),
               })
             : null;
-    return (0, a.jsx)(eE, {
+    return (0, a.jsx)(eP, {
         navId: "conjure-app-cover",
         label: v,
         onUpload: c,
@@ -254,17 +254,17 @@ function eS(e) {
     let { iconURL: n, onUpload: l, onConjure: i, fill: t = !1 } = e;
     return (0, a.jsx)("div", {
         className: s()(eI.My, { [eI.GS]: t }),
-        children: (0, a.jsx)(eE, {
+        children: (0, a.jsx)(eP, {
             navId: "conjure-app-icon",
             label: A.intl.string(A.t["6yrpFR"]),
             onUpload: l,
             onConjure: i,
             targetClassName: eI.aC,
-            children: (e) => (0, a.jsx)(ek, { iconURL: n, onClick: e }),
+            children: (e) => (0, a.jsx)(ew, { iconURL: n, onClick: e }),
         }),
     });
 }
-function ek(e) {
+function ew(e) {
     let { iconURL: n, onClick: l } = e;
     return null != n
         ? (0, a.jsxs)(eu.D, {
@@ -289,15 +289,15 @@ function ek(e) {
               children: (0, a.jsx)(em.ImagePlusIcon, { size: "md", color: "currentColor" }),
           });
 }
-var ew = l(31300),
+var ek = l(31300),
     eL = l(983851),
     eR = l(901117),
     e_ = l(231483),
     eG = l(143129),
     eU = l(150934),
     eT = l(323384),
-    eD = l(559106),
-    eF = l(805251),
+    eF = l(559106),
+    eD = l(805251),
     eM = l(47031),
     ez = l(885574),
     eW = l(981161);
@@ -320,7 +320,7 @@ function eV(e) {
                               text: l,
                               asContainer: !0,
                               ariaHidden: !0,
-                              children: (0, a.jsx)(eD.vN, {
+                              children: (0, a.jsx)(eF.vN, {
                                   children: (0, a.jsx)("span", {
                                       className: eW.pq,
                                       role: "img",
@@ -359,7 +359,7 @@ function eY(e) {
 }
 var eB = l(78921),
     eQ = l(229171);
-let e$ = { screen_capture: ew.ScreenIcon, connect_user_to_voice: eL.VoiceNormalIcon };
+let e$ = { screen_capture: ek.ScreenIcon, connect_user_to_voice: eL.VoiceNormalIcon };
 function eq(e) {
     let { review: n, addingToServer: l } = e,
         { appChannelsPrivate: i, placedChannelsPrivate: t, placement: s } = n,
@@ -637,7 +637,7 @@ function eZ(e) {
         className: eQ.nM,
         children: [
             "tooltip" === s && l !== u
-                ? (0, a.jsx)(eD.vN, {
+                ? (0, a.jsx)(eF.vN, {
                       within: !0,
                       children: (0, a.jsx)("div", {
                           className: eQ.xZ,
@@ -675,7 +675,7 @@ function eZ(e) {
                 ? (0, a.jsxs)("div", {
                       className: eQ.mA,
                       children: [
-                          i ? (0, a.jsx)(eF.E, { type: "new", variant: "primary" }) : null,
+                          i ? (0, a.jsx)(eD.E, { type: "new", variant: "primary" }) : null,
                           "cant_add" === c
                               ? (0, a.jsx)(o.E, {
                                     variant: "body-xs/medium",
@@ -886,7 +886,7 @@ function e3(e) {
                         coverURL: c.coverURL,
                         renderCover: n.editable
                             ? (e) =>
-                                  (0, a.jsx)(eP, {
+                                  (0, a.jsx)(eE, {
                                       projectId: l.id,
                                       coverURL: c.coverURL,
                                       className: e,
@@ -916,7 +916,7 @@ function e3(e) {
 }
 function e2(e) {
     let { review: n } = e,
-        l = !n.personal && "first_publish" === n.reason;
+        l = !n.personal && ("first_publish" === n.reason || !0 === n.placesViewsAsFirstPublish);
     return (0, a.jsx)("div", {
         className: n.personal ? eK.Du : eK.dI,
         children: (0, a.jsx)(eq, { review: n, addingToServer: l }),
@@ -985,7 +985,7 @@ var e4 = l(787032);
 function ne(e) {
     let { projectId: n, publishOptions: l, entryPoint: t, savingRef: s, transitionState: c, onClose: o } = e,
         d = (0, T.Ay)(n, l),
-        u = (0, r.bG)([P.Ay], () => P.Ay.getProject(n), [n]);
+        u = (0, r.bG)([E.Ay], () => E.Ay.getProject(n), [n]);
     return (i.useEffect(() => {
         (null == u || null == d) && o();
     }, [u, d, o]),
@@ -1014,14 +1014,14 @@ function nn(e) {
                 [u, m] = i.useState(e.name),
                 [p, h] = i.useState(!1),
                 [x, g] = i.useState(!1),
-                v = (0, P.PV)(e),
+                v = (0, E.PV)(e),
                 f = u.trim(),
                 j = v ? (0, Q.p)(f) : null,
                 b = "guild" === e.install_scope,
-                C = (0, r.bG)([P.Ay], () => P.Ay.getIntegrationStatus(e.id), [e.id]),
+                C = (0, r.bG)([E.Ay], () => E.Ay.getIntegrationStatus(e.id), [e.id]),
                 y = (0, O.Zu)(C),
                 N = (0, r.bG)(
-                    [M.A, F.A, z.A],
+                    [M.A, D.A, z.A],
                     () => {
                         let l = b && null != n ? M.A.getGuild(n) : null;
                         return null != l && null != y && z.A.can(Z.xBc.MANAGE_GUILD, l) ? (0, S.sD)(e, l, y) : null;
@@ -1030,15 +1030,15 @@ function nn(e) {
                 ),
                 A = i.useMemo(() => (null == N ? [] : (0, O.PR)(N)), [N]),
                 I = (0, U.a1)(e, d, N),
-                E = (0, r.bG)([k.A], () => k.A.getPending(e.id), [e.id]),
-                w = (0, q.Ay)(e, d, E, { asFirstPublish: a }),
-                R = null != w,
+                P = (0, r.bG)([w.A], () => w.A.getPending(e.id), [e.id]),
+                k = (0, q.Ay)(e, d, P, { asFirstPublish: a }),
+                R = null != k,
                 _ = i.useMemo(() => {
                     let n = (0, U.Dy)(e, d, I);
                     return R ? (0, U.Ig)(n) : n;
                 }, [e, d, I, R]),
                 G = d?.views?.mounts.appChannels,
-                T = null == w ? _.filter((e) => e.creates).length : (0, $.F7)(w.draft, G ?? []),
+                T = null == k ? _.filter((e) => e.creates).length : (0, $.F7)(k.draft, G ?? []),
                 K = T > 0 && "guild" === e.install_scope && e.guild_id === n,
                 J = v && K ? n : null,
                 { canNameAppChannels: ee, canCreatePrivate: en } = (0, r.cf)(
@@ -1050,7 +1050,7 @@ function nn(e) {
                             canNameAppChannels: n,
                             canCreatePrivate:
                                 n &&
-                                (0, D.n0)(Z.rbe.GUILD_APP, z.A.can(Z.xBc.VIEW_CHANNEL, e), z.A.can(Z.xBc.CONNECT, e)),
+                                (0, F.n0)(Z.rbe.GUILD_APP, z.A.can(Z.xBc.VIEW_CHANNEL, e), z.A.can(Z.xBc.CONNECT, e)),
                         };
                     },
                     [J],
@@ -1060,6 +1060,7 @@ function nn(e) {
             return {
                 projectId: e.id,
                 reason: I,
+                placesViewsAsFirstPublish: a,
                 personal: "user" === e.install_scope,
                 editable: v,
                 managedCopy: s,
@@ -1068,11 +1069,11 @@ function nn(e) {
                 setName: m,
                 nameError: j,
                 includes: _,
-                placement: w,
-                appChannelsPrivate: en && null == w ? { isPrivate: x, setPrivate: g, shared: T > 1 } : null,
+                placement: k,
+                appChannelsPrivate: en && null == k ? { isPrivate: x, setPrivate: g, shared: T > 1 } : null,
                 placedChannelsPrivate:
-                    en && null != w && w.createdAppChannels.length > 0
-                        ? { channels: w.createdAppChannels, setPrivate: w.setAppChannelPrivate }
+                    en && null != k && k.createdAppChannels.length > 0
+                        ? { channels: k.createdAppChannels, setPrivate: k.setAppChannelPrivate }
                         : null,
                 canNameAppChannels: ee,
                 appChannelsPrivateDenied: K && !en,
@@ -1198,7 +1199,7 @@ function nn(e) {
                                                 review: ee,
                                                 project: n,
                                                 revealCard: es,
-                                                onConjureIcon: () => eu(E),
+                                                onConjureIcon: () => eu(P),
                                                 onConjureCover: () => eu(I),
                                             }),
                                         }),
@@ -1257,7 +1258,7 @@ function nn(e) {
                                               if ((await ed(!0)) !== !0) return;
                                               let { placement: r } = ee;
                                               (null != r &&
-                                                  null != k.A.getPending(n.id) &&
+                                                  null != w.A.getPending(n.id) &&
                                                   ((e = n.id),
                                                   (a = r.draft),
                                                   (s =
@@ -1265,7 +1266,7 @@ function nn(e) {
                                                       (0, R.lE)(i.publishState) &&
                                                       null != i.views &&
                                                       !(0, _.T)(i.views, a)),
-                                                  w.h.dispatch({
+                                                  k.h.dispatch({
                                                       type: "CONJURE_PENDING_VIEW_PLACEMENT_SET",
                                                       projectId: e,
                                                       placement: s

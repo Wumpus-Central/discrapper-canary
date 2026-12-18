@@ -1,21 +1,24 @@
-var i = n(582128);
-let r = new Map(),
-    u = new Set();
-function h(e) {
-    return (u.add(e), () => u.delete(e));
+var r = n(582128);
+let u = new Map(),
+    a = new Set();
+function l(e) {
+    return (a.add(e), () => a.delete(e));
 }
 n.d(
     t,
     {},
     {
+        B6: function () {
+            return r.useSyncExternalStore(l, () => u);
+        },
         L1: function (e) {
-            return i.useSyncExternalStore(h, () => r.get(e) ?? null);
+            return r.useSyncExternalStore(l, () => u.get(e) ?? null);
         },
         Pn: function (e, t) {
-            let n = r.get(e);
+            let n = u.get(e);
             if (n?.width === t?.width && n?.height === t?.height) return;
-            let i = new Map(r);
-            (null != t ? i.set(e, t) : i.delete(e), (r = i), u.forEach((e) => e()));
+            let r = new Map(u);
+            (null != t ? r.set(e, t) : r.delete(e), (u = r), a.forEach((e) => e()));
         },
     },
 );

@@ -6,8 +6,8 @@ var l = n(858899),
     u = n(146587),
     o = n(373540),
     s = n(477900),
-    c = n(404938),
-    d = n(331322),
+    d = n(404938),
+    c = n(331322),
     p = n(771871),
     f = n(95477),
     v = n(834730),
@@ -22,7 +22,7 @@ function m(e) {
             return t === o;
         }),
         C = A?.needs_app_name === !0;
-    return (0, s.jsx)(c.a, {
+    return (0, s.jsx)(d.a, {
         transitionState: l,
         onClose: r,
         title: y,
@@ -38,7 +38,7 @@ function m(e) {
                 },
             },
         ],
-        children: (0, s.jsxs)(d.B, {
+        children: (0, s.jsxs)(c.B, {
             gap: 16,
             children: [
                 (0, s.jsx)(p.z, {
@@ -51,7 +51,7 @@ function m(e) {
                     onChange: g,
                 }),
                 C
-                    ? (0, s.jsxs)(d.B, {
+                    ? (0, s.jsxs)(c.B, {
                           gap: 8,
                           children: [
                               (0, s.jsx)(f.k, {
@@ -106,7 +106,7 @@ function C(e) {
                 ? { title: u.intl.string(a.default.vVnbEq), body: u.intl.string(a.default["qY/RLI"]) }
                 : { title: u.intl.string(a.default.ebqlWe), body: u.intl.string(a.default.UOr0cK) },
         o = { text: u.intl.string(u.t.BddRzS), onClick: n.onClose };
-    return (0, s.jsx)(c.a, {
+    return (0, s.jsx)(d.a, {
         ...n,
         title: r.title,
         subtitle: r.body,
@@ -151,18 +151,21 @@ let _ = {
     showConfirmation: (e) => (0, l.P0)({ text: e, variant: "success" }),
 };
 function P(e, t, n) {
-    let l, o, s, c;
+    let l, o, s, d, c;
     return (
         (l = i.useMemo(() => ({ guildId: t, platform: _, busy: n }), [t, _, n])),
         (o = (0, r.Ay)(e, l, !0)),
-        (c = "up_to_date" === (s = o?.state ?? "hidden") || "auto_synced" === s),
+        (s = o?.state ?? "hidden"),
+        (c = (d = o?.status?.safetyHold === !0) || "up_to_date" === s || "auto_synced" === s),
         {
             publishOptions: l,
             publish: o,
             state: s,
             variant: c ? "secondary" : "primary",
-            text: c ? u.intl.string(a.default.kAfbEN) : (o?.label ?? u.intl.string(a.default["120EFN"])),
-            hint: o?.failure ?? ("auto_synced" === s ? u.intl.string(a.default.W4LzCY) : null),
+            text: c && !d ? u.intl.string(a.default.kAfbEN) : (o?.label ?? u.intl.string(a.default["120EFN"])),
+            hint:
+                o?.failure ??
+                (d ? u.intl.string(a.default.ebqlWe) : "auto_synced" === s ? u.intl.string(a.default.W4LzCY) : null),
             pendingChanges: null != o && (o.isUpdate || o.status?.publishState === "not_live"),
         }
     );

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(790284),
     o = n(272053),
     d = n(46653),
-    c = n(843010),
-    u = n(402651),
+    u = n(843010),
+    c = n(402651),
     _ = n(80802),
     E = n(355097),
     f = n(941933);
@@ -25,9 +25,9 @@ n.d(
             if (d.default.isAuthenticated()) {
                 if (
                     (null != t && t === E.od.SUBSCRIPTIONS_ROLE_SUBSCRIPTIONS && l.A.setState({ subsection: E.nR }),
-                    u.A.setState({ source: h?.source, analyticsLocations: I ?? [] }),
+                    c.A.setState({ source: h?.source, analyticsLocations: I ?? [] }),
                     s.h.dispatch({ type: "USER_SETTINGS_MODAL_OPEN" }),
-                    (0, c.f)())
+                    (0, u.f)())
                 ) {
                     if (null == e) return;
                     o.A.navigate(e);
@@ -1240,10 +1240,12 @@ n.d(
                                 n.e(74855),
                                 n.e(288688),
                                 n.e(512162),
+                                n.e(664430),
                                 n.e(884601),
                                 n.e(866008),
                                 n.e(339325),
                                 n.e(163918),
+                                n.e(375234),
                                 n.e(150200),
                                 n.e(998882),
                                 n.e(285350),
@@ -1263,9 +1265,7 @@ n.d(
                                 n.e(860003),
                                 n.e(561622),
                                 n.e(517583),
-                                n.e(664430),
                                 n.e(655602),
-                                n.e(375234),
                                 n.e(841157),
                                 n.e(175644),
                                 n.e(847158),

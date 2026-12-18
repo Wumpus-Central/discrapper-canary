@@ -6,8 +6,8 @@ var r = n(646865),
     l = n(688810),
     o = n(429913),
     d = n(384059),
-    c = n(235986),
-    u = n(267102),
+    u = n(235986),
+    c = n(267102),
     _ = n(447404),
     E = n(271195),
     f = n(128286),
@@ -27,7 +27,7 @@ n.d(
             let { frame: t, idle: N, onMouseDown: C, onMouseMove: O, onMouseLeave: R } = e,
                 y = (0, o.h)(t.applicationId),
                 L = (0, p.A)(t),
-                b = (0, u.Us)() === g.BRT.POPOUT,
+                b = (0, c.Us)() === g.BRT.POPOUT,
                 { parentAnalyticsLocation: D } = (0, l.Ay)();
             function v() {
                 (L.isShownInCall &&
@@ -49,7 +49,10 @@ n.d(
                             title: y?.name ?? "",
                             onJumpToChannel: async function () {
                                 if (t.intent !== m.sV.INLINE) return void v();
-                                let { returnToConjureFrameSurface: e } = await n.e(891559).then(n.bind(n, 240666));
+                                let { returnToConjureFrameSurface: e } = await Promise.all([
+                                    n.e(866568),
+                                    n.e(891559),
+                                ]).then(n.bind(n, 240666));
                                 e(t) || v();
                             },
                             preventIdleComponent: _.A,
@@ -57,11 +60,11 @@ n.d(
                     }),
                     (0, i.jsx)("div", {
                         className: S.q6,
-                        children: (0, i.jsxs)(c.A, {
+                        children: (0, i.jsxs)(u.A, {
                             grow: 1,
                             shrink: 1,
-                            justify: c.A.Justify.END,
-                            align: c.A.Align.CENTER,
+                            justify: u.A.Justify.END,
+                            align: u.A.Align.CENTER,
                             children: [
                                 b || (0, r.f)()
                                     ? null

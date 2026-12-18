@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(73153),
     o = n(957807);
 let d = "GAME_PROFILE_MODAL";
-function c(e) {
+function u(e) {
     l.h.dispatch({ type: "GAME_PROFILE_CLEAR_PENDING_RETURN", gameId: e });
 }
 n.d(
@@ -14,7 +14,7 @@ n.d(
     {
         default: {
             openGameProfileModal: function (e) {
-                let { gameId: t, gameProfileModalChecks: r, source: l, sourceUserId: c, appContext: u } = e;
+                let { gameId: t, gameProfileModalChecks: r, source: l, sourceUserId: u, appContext: c } = e;
                 (a()(
                     r.shouldOpenGameProfile,
                     "Passed a false value for [gameProfileModalChecks]. Are you using the useShouldOpenGameProfile hook correctly?",
@@ -594,12 +594,12 @@ n.d(
                                 n.e(662829),
                                 n.e(53102),
                                 n.e(941394),
+                                n.e(664430),
+                                n.e(375234),
                                 n.e(775627),
                                 n.e(294653),
                                 n.e(414679),
-                                n.e(664430),
                                 n.e(915092),
-                                n.e(375234),
                                 n.e(841157),
                                 n.e(724637),
                                 n.e(289827),
@@ -649,14 +649,14 @@ n.d(
                                 n.e(921566),
                             ]).then(n.bind(n, 916575));
                             return (n) =>
-                                (0, i.jsx)(e, { gameId: t, source: l, sourceUserId: c, ...n, appContext: u }, t);
+                                (0, i.jsx)(e, { gameId: t, source: l, sourceUserId: u, ...n, appContext: c }, t);
                         },
-                        { modalKey: d, contextKey: null != u ? (0, s.TI)(u) : void 0 },
+                        { modalKey: d, contextKey: null != c ? (0, s.TI)(c) : void 0 },
                     ));
             },
             returnToGameProfile: function (e) {
                 let { gameId: t, source: r, initialScrollOffset: a, initialTab: l } = e;
-                (c(t),
+                (u(t),
                     (0, s.mM)(
                         async () => {
                             let { default: e } = await Promise.all([
@@ -1227,12 +1227,12 @@ n.d(
                                 n.e(662829),
                                 n.e(53102),
                                 n.e(941394),
+                                n.e(664430),
+                                n.e(375234),
                                 n.e(775627),
                                 n.e(294653),
                                 n.e(414679),
-                                n.e(664430),
                                 n.e(915092),
-                                n.e(375234),
                                 n.e(841157),
                                 n.e(724637),
                                 n.e(289827),
@@ -1298,7 +1298,7 @@ n.d(
                     source: a,
                 });
             },
-            clearGameProfilePendingReturn: c,
+            clearGameProfilePendingReturn: u,
         },
         p: function () {
             (0, s.CT)(d);
