@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(164956),
     o = n(378570),
     d = n(734057),
-    u = n(129230),
-    c = n(661191),
+    c = n(129230),
+    u = n(661191),
     _ = n(701785),
     E = n(374084),
     f = n(65995),
@@ -53,7 +53,7 @@ n.d(
                 l.A.isFullServerPreview(e) ||
                 null == i ||
                 null == r ||
-                u.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
+                c.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
                     guild_id: e,
                     channel_id: i.id,
                     server_guide_channel_type: "resource",
@@ -62,7 +62,7 @@ n.d(
                 n && (0, o.iN)(t, { navigationReplace: !1 }),
                 a.A.jumpToMessage({
                     channelId: t,
-                    messageId: c.default.castChannelIdAsMessageId(t),
+                    messageId: u.default.castChannelIdAsMessageId(t),
                     flash: !1,
                     jumpType: s.vx.INSTANT,
                 }));
@@ -76,9 +76,9 @@ n.d(
             let n = d.A.getChannel(t),
                 a = _.h.getActionForChannel(e, t);
             if (null != n && null != a) {
-                let t = c.default.keys(f.A.getCompletedActions(e) ?? {}),
+                let t = u.default.keys(f.A.getCompletedActions(e) ?? {}),
                     i = _.h.getNewMemberActions(e) ?? [];
-                u.default.track(A.HAw.SERVER_GUIDE_ACTION_COMPLETED, {
+                c.default.track(A.HAw.SERVER_GUIDE_ACTION_COMPLETED, {
                     guild_id: n.guild_id,
                     channel_id: n.id,
                     channel_action_type: a.actionType,
@@ -94,7 +94,7 @@ n.d(
                 l.A.isFullServerPreview(e) ||
                 null == n ||
                 null == i ||
-                u.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
+                c.default.track(A.HAw.SERVER_GUIDE_CHANNEL_SELECTED, {
                     guild_id: e,
                     channel_id: n.id,
                     server_guide_channel_type: "member action",

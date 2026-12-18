@@ -140,25 +140,25 @@ r.d(
                     page: o,
                     pages: h,
                     paginate: v,
-                    showPagination: E,
-                    paginationPosition: x,
-                    truncate: b,
+                    showPagination: b,
+                    paginationPosition: E,
+                    truncate: x,
                     perPage: A,
                     setPage: y,
                 } = g(s, r, u),
-                S = l.useMemo(() => p(l.Children.toArray(a), v ? o : void 0, A, b), [o, A, a, v, b]);
+                T = l.useMemo(() => p(l.Children.toArray(a), v ? o : void 0, A, x), [o, A, a, v, x]);
             return (0, n.jsxs)(n.Fragment, {
                 children: [
-                    E && "top" === x && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
+                    b && "top" === E && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
                     (0, n.jsx)(f.Provider, {
                         value: r,
                         children: (0, n.jsx)("div", {
                             ref: u,
                             className: d.gridContainer,
-                            children: (0, n.jsx)("div", { className: i()(d.grid, d[`columns${c}`]), children: S }),
+                            children: (0, n.jsx)("div", { className: i()(d.grid, d[`columns${c}`]), children: T }),
                         }),
                     }),
-                    E && "bottom" === x && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
+                    b && "bottom" === E && (0, n.jsx)(m, { page: o, pages: h, setPage: y }),
                 ],
             });
         },

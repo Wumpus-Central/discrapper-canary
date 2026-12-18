@@ -1,5 +1,5 @@
-var s = i(855986),
-    n = i(73153),
+var n = i(855986),
+    s = i(73153),
     a = i(297966),
     l = i(870975),
     r = i(682901);
@@ -14,7 +14,7 @@ function m(e) {
     let t = (0, l.MM)(e.entitlement);
     ((c = null == t ? null : { perk: a.n9.XGPP, state: t, entitlement_id: e.entitlement.id, redirect: null }), u());
 }
-class x extends s.Ay.Store {
+class x extends n.Ay.Store {
     static displayName = "PartnerActivationStore";
     getActivationStatus() {
         return c;
@@ -26,7 +26,7 @@ class x extends s.Ay.Store {
         return d;
     }
 }
-let g = new x(n.h, {
+let g = new x(s.h, {
     PARTNER_ACTIVATION_FETCH_START: function () {
         o = a.db.FETCHING;
     },

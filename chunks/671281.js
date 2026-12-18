@@ -15,7 +15,7 @@ let h = c,
     p = u,
     g = new Set(o),
     v = {};
-function E(e) {
+function b(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         r = Object.entries(t)
             .sort((e, t) => {
@@ -30,7 +30,7 @@ function E(e) {
             .join("-");
     return "" !== r ? `${e}-${r}` : e;
 }
-class x extends n.Ay.Store {
+class E extends n.Ay.Store {
     static displayName = "LayoutSystemStore";
     getLayout(e, t) {
         return null == e || null == t ? null : (h[e]?.[t] ?? null);
@@ -43,18 +43,18 @@ class x extends n.Ay.Store {
     }
     getTemplateLayout(e, t, r) {
         if (null == e || null == t) return null;
-        let n = E(t, r);
+        let n = b(t, r);
         return p[e]?.[n] ?? null;
     }
     isFetchingTemplate(e, t, r) {
-        let n = E(t ?? "", r);
+        let n = b(t ?? "", r);
         return null != e && null != t && g.has(d(e, n));
     }
     getTemplateFetchError(e, t, r) {
-        return null == e || null == t ? null : (v[d(e, E(t ?? "", r))] ?? null);
+        return null == e || null == t ? null : (v[d(e, b(t ?? "", r))] ?? null);
     }
 }
-let b = new x(l.h, {
+let x = new E(l.h, {
     LAYOUT_SYSTEM_FETCH: function (e) {
         let { tenantId: t, layoutId: r } = e;
         m.add(d(t, r));
@@ -69,20 +69,20 @@ let b = new x(l.h, {
     },
     LAYOUT_SYSTEM_TEMPLATE_FETCH: function (e) {
         let { tenantId: t, templateId: r, requestParams: n } = e;
-        g.add(d(t, E(r, n)));
+        g.add(d(t, b(r, n)));
     },
     LAYOUT_SYSTEM_TEMPLATE_FETCH_SUCCESS: function (e) {
         let { tenantId: t, templateId: r, requestParams: n, layout: l } = e,
-            a = E(r, n);
+            a = b(r, n);
         (((p[t] ??= {})[a] = l), delete v[d(t, a)], g.delete(d(t, a)));
     },
     LAYOUT_SYSTEM_TEMPLATE_FETCH_FAILURE: function (e) {
         let { tenantId: t, templateId: r, requestParams: n, apiError: l } = e,
-            a = E(r, n);
+            a = b(r, n);
         ((v[d(t, a)] = l), 403 === l.status && delete p[t]?.[a], g.delete(d(t, a)));
     },
     LOGOUT: function () {
         ((h = {}), (m = new Set()), (f = {}), (p = {}), (g = new Set()), (v = {}));
     },
 });
-r.d(t, {}, { A: b, t: E });
+r.d(t, {}, { A: x, t: b });

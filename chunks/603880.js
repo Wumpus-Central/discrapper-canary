@@ -26,13 +26,13 @@ function A(e) {
             locked: j = !1,
             disabled: S = !1,
         } = e,
-        [E, N] = l.useState((0, x.gG)(t).name),
-        b = t === g.Ic.PIRATE;
+        [b, E] = l.useState((0, x.gG)(t).name),
+        N = t === g.Ic.PIRATE;
     return (0, r.jsx)(c.m, {
-        text: E,
+        text: b,
         onTooltipShow: () =>
-            b &&
-            N(
+            N &&
+            E(
                 o().sample([
                     y.intl.string(y.t["EgWTY+"]),
                     y.intl.string(y.t.umBn5f),
@@ -47,7 +47,7 @@ function A(e) {
             children: [
                 (0, r.jsx)(u.D, {
                     role: "radio",
-                    "aria-label": E,
+                    "aria-label": b,
                     "aria-checked": m,
                     "aria-disabled": S,
                     tabIndex: A ?? (m ? 0 : -1),

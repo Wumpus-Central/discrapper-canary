@@ -1,5 +1,5 @@
-var s,
-    n = i(743368),
+var n,
+    s = i(743368),
     a = i(975807),
     l = i(723702),
     r = i(196099);
@@ -10,7 +10,7 @@ var c = i(727811),
     u = i(631368),
     m = i(336506),
     x = i(146587),
-    g = (((s = {}).DEFAULT = "default"), (s.SUBSCRIBE = "subscribe"), s);
+    g = (((n = {}).DEFAULT = "default"), (n.SUBSCRIBE = "subscribe"), n);
 i.d(
     t,
     {},
@@ -19,11 +19,11 @@ i.d(
         z: function () {
             let e,
                 t = (0, u.$)(),
-                { status: i, requestInProgress: s, redirect: g } = (0, d.L)(),
-                p = (0, o.A)(g),
-                h = (0, r.M)("xbox");
+                { status: i, requestInProgress: n, redirect: g } = (0, d.L)(),
+                h = (0, o.A)(g),
+                f = (0, r.M)("xbox");
             if (t === u.C.NO_ACCESS) return { kind: "subscribe", text: x.intl.string(x.t.sEAnVH) };
-            let f = (function (e) {
+            let p = (function (e) {
                 switch (e) {
                     case c.P.NOT_CLAIMED:
                     case c.P.CLAIM_IN_PROGRESS:
@@ -31,7 +31,7 @@ i.d(
                     case c.P.CLAIMED:
                         return {
                             text: x.intl.string(m.default["0mQ2U6"]),
-                            icon: n.LinkExternalMediumIcon,
+                            icon: s.LinkExternalMediumIcon,
                             iconPosition: "end",
                         };
                     case c.P.CANCELLATION_IN_PROGRESS:
@@ -42,32 +42,32 @@ i.d(
                 return {
                     kind: "default",
                     claimStatus: i,
-                    requestInProgress: s,
-                    text: f.text,
+                    requestInProgress: n,
+                    text: p.text,
                     disabled: !0,
                     loading: !0,
-                    icon: f.icon,
-                    iconPosition: f.iconPosition,
+                    icon: p.icon,
+                    iconPosition: p.iconPosition,
                 };
             if (i === c.P.NOT_CLAIMED || i === c.P.CLAIM_IN_PROGRESS)
                 e = () => {
-                    p();
+                    h();
                 };
             else if (i === c.P.CLAIMED) {
                 let t = (0, l.uF)() ? "msxbox://" : "https://xbox.com/play";
                 e = () => {
-                    ((0, a.A)(t), h(r.H.PARTNER_PAGE_REDIRECT, t));
+                    ((0, a.A)(t), f(r.H.PARTNER_PAGE_REDIRECT, t));
                 };
             }
             return {
                 kind: "default",
                 claimStatus: i,
-                requestInProgress: s,
-                text: f.text,
-                disabled: (f.disabled ?? !1) || s,
-                loading: s,
-                icon: f.icon,
-                iconPosition: f.iconPosition,
+                requestInProgress: n,
+                text: p.text,
+                disabled: (p.disabled ?? !1) || n,
+                loading: n,
+                icon: p.icon,
+                iconPosition: p.iconPosition,
                 onClick: e,
             };
         },

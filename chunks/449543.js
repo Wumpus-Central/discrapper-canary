@@ -13,7 +13,7 @@ var n = r(477900),
     p = r(968616),
     g = r(146587),
     v = r(619893);
-function E(e) {
+function b(e) {
     return `var(--space-${e})`;
 }
 r.d(
@@ -25,16 +25,16 @@ r.d(
                     children: t,
                     gap: r = 24,
                     edgeFade: a = "xl",
-                    hideActionsWhenDisabled: x = !0,
-                    className: b,
+                    hideActionsWhenDisabled: E = !0,
+                    className: x,
                     iconButtonSize: A,
                     scrollBehavior: y = p.Uf.PAGE,
-                    "aria-label": S,
-                    gridContainerProps: T,
+                    "aria-label": T,
+                    gridContainerProps: S,
                     gridRowProps: j,
                 } = e,
                 C = l.useId(),
-                k = null != T,
+                k = null != S,
                 L = l.useRef(0),
                 _ = l.useRef(0),
                 I = l.useRef(0),
@@ -209,13 +209,13 @@ r.d(
                 l.useEffect(() => {
                     z();
                 }, [P, z]));
-            let el = { "--custom-edge-fade-width": E(a) };
+            let el = { "--custom-edge-fade-width": b(a) };
             return (0, n.jsxs)("div", {
                 ref: K,
-                role: null != S ? "region" : void 0,
-                "aria-label": S,
+                role: null != T ? "region" : void 0,
+                "aria-label": T,
                 style: el,
-                className: i()(v.kL, b),
+                className: i()(v.kL, x),
                 children: [
                     Y &&
                         (0, n.jsxs)("div", {
@@ -223,7 +223,7 @@ r.d(
                             role: "group",
                             children: [
                                 (0, n.jsx)("div", {
-                                    className: i()(v.x6, { [v.r9]: !U && x }),
+                                    className: i()(v.x6, { [v.r9]: !U && E }),
                                     children: (0, n.jsx)(s.K, {
                                         icon: u.ArrowLargeLeftIcon,
                                         size: A,
@@ -231,12 +231,12 @@ r.d(
                                         onClick: Z,
                                         disabled: !U,
                                         "aria-label": g.intl.string(g.t.FQx1Ru),
-                                        "aria-hidden": !U && x,
+                                        "aria-hidden": !U && E,
                                         "aria-controls": C,
                                     }),
                                 }),
                                 (0, n.jsx)("div", {
-                                    className: i()(v.x6, { [v.r9]: !B && x }),
+                                    className: i()(v.x6, { [v.r9]: !B && E }),
                                     children: (0, n.jsx)(s.K, {
                                         icon: o.ArrowLargeRightIcon,
                                         size: A,
@@ -244,7 +244,7 @@ r.d(
                                         onClick: ee,
                                         disabled: !B,
                                         "aria-label": g.intl.string(g.t.H4hwjn),
-                                        "aria-hidden": !B && x,
+                                        "aria-hidden": !B && E,
                                         "aria-controls": C,
                                     }),
                                 }),
@@ -255,21 +255,21 @@ r.d(
                               direction: "horizontal",
                               gap: r,
                               id: C,
-                              "aria-label": S,
+                              "aria-label": T,
                               ref: Q,
                               className: i()(v.Y_, { [v.jL]: U, [v.w6]: B, [v.XG]: U && B, [v.DY]: P }),
-                              ...T,
+                              ...S,
                               tabIndex: -1,
                               onScroll: (e) => {
                                   M.current || ((I.current = e.target.scrollLeft), V());
                               },
-                              children: (0, n.jsx)("div", { ...j, className: v.lJ, style: { gap: E(r) }, children: t }),
+                              children: (0, n.jsx)("div", { ...j, className: v.lJ, style: { gap: b(r) }, children: t }),
                           })
                         : (0, n.jsx)(d.B, {
                               direction: "horizontal",
                               gap: r,
                               id: C,
-                              "aria-label": S,
+                              "aria-label": T,
                               ref: Q,
                               className: i()(v.Y_, { [v.jL]: U, [v.w6]: B, [v.XG]: U && B, [v.DY]: P }),
                               tabIndex: 0,

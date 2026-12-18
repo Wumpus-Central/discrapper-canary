@@ -5,8 +5,8 @@ var i = n(192308),
     l = n(334738),
     o = n(628983),
     d = n(202863),
-    u = n(267102),
-    c = n(118517),
+    c = n(267102),
+    u = n(118517),
     _ = n(853145),
     E = n(138298),
     f = n(940382),
@@ -36,7 +36,7 @@ function D(e) {
             if (L._.hasSubscribers(b.jej.MEDIA_MODAL_CLOSE)) return (L._.dispatch(b.jej.MEDIA_MODAL_CLOSE), !1);
             if (L._.hasSubscribers(b.jej.CLOSE_GIF_PICKER) && (0, i.ue)() && (0, d.q)("GIFPicker"))
                 return (L._.dispatch(b.jej.MODAL_CLOSE), !1);
-            let n = (0, u.wp)(t);
+            let n = (0, c.wp)(t);
             if (n?.hasSubscribers(b.jej.POPOUT_CLOSE)) return (n.dispatch(b.jej.POPOUT_CLOSE), !1);
             if (L._.hasSubscribers(b.jej.CLOSE_GIF_PICKER)) return (L._.dispatch(b.jej.CLOSE_GIF_PICKER), !1);
             if (L._.hasSubscribers(b.jej.MODAL_CLOSE)) return (L._.dispatch(b.jej.MODAL_CLOSE), !1);
@@ -48,18 +48,18 @@ function D(e) {
             let a = O.A.getGuildId(),
                 s = e ?? C.Ay.getChannelId(a),
                 l = p.A.getChannel(s),
-                c = I.Ay.getSection(s, l?.isDM()) === b.YvQ.SIDEBAR_CHAT ? I.Ay.getSidebarState(s) : null,
-                _ = c?.type === f.PE.VIEW_CHANNEL ? c.channelId : null;
+                u = I.Ay.getSection(s, l?.isDM()) === b.YvQ.SIDEBAR_CHAT ? I.Ay.getSidebarState(s) : null,
+                _ = u?.type === f.PE.VIEW_CHANNEL ? u.channelId : null;
             if (!1 === v(s) || !1 === v(_)) return !1;
             if (L._.hasSubscribers(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL))
                 return (L._.dispatch(b.jej.GUILD_ROOM_NOTE_PLACEMENT_CANCEL), !1);
             if (L._.hasSubscribers(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE))
                 return (L._.dispatch(b.jej.GUILD_ROOM_VIDEO_OVERLAY_CLOSE), !1);
-            if (null != s && c?.type === f.PE.CREATE_THREAD) return (E.A.closeChannelSidebar(s), !1);
+            if (null != s && u?.type === f.PE.CREATE_THREAD) return (E.A.closeChannelSidebar(s), !1);
             let A = P(s),
                 h = P(_);
             return (
-                null == s || A || h || null == c
+                null == s || A || h || null == u
                     ? null != s && !A && !1 !== m.A.isAtBottom(s) && o.A.getChatOpen(s)
                         ? r.A.updateChatOpen(s, !1)
                         : L._.dispatch(b.jej.SCROLLTO_PRESENT)
@@ -72,7 +72,7 @@ function D(e) {
 function v(e) {
     if (null != e) {
         if (T.A.isEditingAny(e)) return (s.A.endEditMessage(e), !1);
-        if (null != _.A.getPendingReply(e)) return ((0, c.Jx)(e), !1);
+        if (null != _.A.getPendingReply(e)) return ((0, u.Jx)(e), !1);
         if (null != g.A.getScheduledMessage(e)) return (a.A.clearDraft(e, g.C.ScheduledMessage), !1);
         if (null != A.A.getStickerPreview(e, g.C.ChannelMessage)) return ((0, h.x5)(e, g.C.ChannelMessage), !1);
     }

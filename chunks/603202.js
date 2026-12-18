@@ -1,4 +1,4 @@
-o.exports = {
+_.exports = {
     TQ: "navBar_jHfUxk",
     nE: "nitroWheelIcon_jHfUxk",
     oG: "nitroWheelIconColor_jHfUxk",

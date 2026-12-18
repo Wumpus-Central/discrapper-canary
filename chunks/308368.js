@@ -5,8 +5,8 @@ var i = n(350835),
     l = n(451909),
     o = n(734057),
     d = n(308528),
-    u = n(966608),
-    c = n(652215),
+    c = n(966608),
+    u = n(652215),
     _ = n(381941);
 n.d(
     t,
@@ -22,13 +22,13 @@ n.d(
                     duration: l = 0,
                     closed: o = !1,
                     exePath: d = null,
-                    voiceChannelId: u = null,
+                    voiceChannelId: c = null,
                     sessionId: _ = null,
                     mediaSessionId: E = null,
                 } = e;
                 (a.h.dispatch({ type: "ACTIVITY_UPDATE_START", applicationId: t, duration: l, distributor: n }),
                     r.Bo.post({
-                        url: c.Rsh.ACTIVITIES,
+                        url: u.Rsh.ACTIVITIES,
                         body: {
                             application_id: t,
                             token: s,
@@ -37,7 +37,7 @@ n.d(
                             distributor: n,
                             closed: o,
                             exePath: d,
-                            voice_channel_id: u,
+                            voice_channel_id: c,
                             session_id: _,
                             media_session_id: E,
                         },
@@ -66,14 +66,14 @@ n.d(
                     f = o.A.getChannel(t);
                 if (null == f) return Promise.resolve(null);
                 let A = l.Ay.parse(f, a ?? "");
-                return u.A.sendMessage(f.id, A, !1, {
+                return c.A.sendMessage(f.id, A, !1, {
                     activityAction: { type: n, activity: r, targetUserId: d },
                     location: _.Hx.ACTIVITY_SHARE,
                 }).then(
                     (e) => (
-                        s.Ay.trackWithMetadata(c.HAw.INVITE_SENT, {
+                        s.Ay.trackWithMetadata(u.HAw.INVITE_SENT, {
                             location: E,
-                            invite_type: r?.type === i.$.LISTENING ? c.G2g.SPOTIFY : c.G2g.APPLICATION,
+                            invite_type: r?.type === i.$.LISTENING ? u.G2g.SPOTIFY : u.G2g.APPLICATION,
                             application_id: r?.application_id,
                             guild_id: f.getGuildId(),
                             channel_id: f.id,
@@ -94,7 +94,7 @@ n.d(
                 let s = {};
                 (null != i && (s.channel_id = i), null != a && (s.message_id = a));
                 let l = await r.Bo.get({
-                    url: c.Rsh.USER_ACTIVITY_JOIN(e, t, n),
+                    url: u.Rsh.USER_ACTIVITY_JOIN(e, t, n),
                     retries: 3,
                     query: s,
                     rejectWithError: (0, r.fT)(),
@@ -108,7 +108,7 @@ n.d(
                 });
                 return (
                     await r.Bo.post({
-                        url: c.Rsh.USER_ACTIVITY_SUBSCRIBE,
+                        url: u.Rsh.USER_ACTIVITY_SUBSCRIBE,
                         body: { subscriptions: t },
                         retries: 1,
                         rejectWithError: (0, r.fT)(),

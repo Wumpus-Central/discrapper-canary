@@ -6,8 +6,8 @@ var i = n(487899),
     l = n(155718),
     o = n(847381),
     d = n(264322),
-    u = n(392054),
-    c = n(168186),
+    c = n(392054),
+    u = n(168186),
     _ = n(545152),
     E = n(20015),
     f = n(204776),
@@ -100,9 +100,9 @@ n.d(
                     commandTargetId: r,
                     maxSizeCallback: l,
                     sectionName: o,
-                    commandOrigin: d = u.iw.APPLICATION_LAUNCHER,
+                    commandOrigin: d = c.iw.APPLICATION_LAUNCHER,
                 } = e,
-                { channel: c } = i,
+                { channel: u } = i,
                 E = async () => {
                     try {
                         let e = await (0, _.A)({
@@ -115,8 +115,8 @@ n.d(
                             sectionName: o,
                             source: g.A.entrypoint(),
                         });
-                        if (t.inputType === u.y$.BUILT_IN_TEXT && null != e && null != i.channel) {
-                            let t = h.Ay.parse(c, e.content);
+                        if (t.inputType === c.y$.BUILT_IN_TEXT && null != e && null != i.channel) {
+                            let t = h.Ay.parse(u, e.content);
                             ((t.tts = e.tts ?? !1),
                                 s.A.sendMessage(i.channel.id, t, !0, { location: C.Hx.APP_COMMAND }));
                         }
@@ -145,7 +145,7 @@ n.d(
         },
         V1: function (e, t) {
             let n = null != t ? d.Ay.getGuildState(t) : null,
-                i = null != n && (0, c.gI)(e.id, n);
+                i = null != n && (0, u.gI)(e.id, n);
             return (0, f.Kp)(e) || i;
         },
         X2: function (e) {

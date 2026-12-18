@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(816866),
     o = n(87558),
     d = n(163697),
-    u = n(455256);
-function c(e) {
+    c = n(455256);
+function u(e) {
     (null != e.previewSrc && URL.revokeObjectURL(e.previewSrc),
         Object.values(e.layerSrcByLayerId).forEach((e) => URL.revokeObjectURL(e)));
 }
@@ -56,7 +56,7 @@ let E = (0, a.v)((e) => ({
                 let i = URL.createObjectURL(t),
                     r = { ...e.avatarDecorationAssets };
                 return (
-                    (r[t.name] = { type: u.J.AVATAR_DECORATION, name: t.name, src: i }),
+                    (r[t.name] = { type: c.J.AVATAR_DECORATION, name: t.name, src: i }),
                     {
                         ...e,
                         avatarDecorationAssets: r,
@@ -71,7 +71,7 @@ let E = (0, a.v)((e) => ({
             e((e) => {
                 let i = e.profileFrameAssets[t];
                 return (
-                    null != i && c(i),
+                    null != i && u(i),
                     {
                         ...e,
                         profileFrameAssets: { ...e.profileFrameAssets, [t]: n },
@@ -87,7 +87,7 @@ let E = (0, a.v)((e) => ({
                 (e) => (
                     Object.values(e.collectionAssets).forEach((e) => URL.revokeObjectURL(e.src)),
                     Object.values(e.avatarDecorationAssets).forEach((e) => URL.revokeObjectURL(e.src)),
-                    Object.values(e.profileFrameAssets).forEach(c),
+                    Object.values(e.profileFrameAssets).forEach(u),
                     {
                         collectionAssets: {},
                         avatarDecorationAssets: {},

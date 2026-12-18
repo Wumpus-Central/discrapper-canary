@@ -5,8 +5,8 @@ var i = n(508602),
     l = n(755364),
     o = n(626584),
     d = n(473503),
-    u = n(207560),
-    c = n(594061),
+    c = n(207560),
+    u = n(594061),
     _ = n(799704),
     E = n(734057),
     f = n(596344),
@@ -40,10 +40,10 @@ class C extends s.A {
         i && (0, m.a6)();
         try {
             if (a) {
-                ((0, u.To)(r.p.PROFILE_VISIBILITY_FRIENDS_ONLY) &&
+                ((0, c.To)(r.p.PROFILE_VISIBILITY_FRIENDS_ONLY) &&
                     (async function () {
                         try {
-                            await c.wc.loadIfNecessary(!0);
+                            await u.wc.loadIfNecessary(!0);
                         } catch (e) {
                             T.warn("Error reloading settings", e);
                         }

@@ -6,8 +6,8 @@ var i,
     l = n(765178),
     o = n(73153),
     d = n(157559),
-    u = n(465532),
-    c = n(966608),
+    c = n(465532),
+    u = n(966608),
     _ = n(732276),
     E = n(149468),
     f = n(207777),
@@ -118,8 +118,8 @@ function H(e) {
                     });
                 });
             (b !== y &&
-                (u.A.clearDraft(t.id, C.C.ThreadSettings),
-                u.A.clearDraft(t.id, C.C.FirstThreadMessage),
+                (c.A.clearDraft(t.id, C.C.ThreadSettings),
+                c.A.clearDraft(t.id, C.C.FirstThreadMessage),
                 o?.(b),
                 (T || e.length > 0 || (null != r && r.length > 0) || (null != f && f.length > 0)) &&
                     ((A = b),
@@ -129,8 +129,8 @@ function H(e) {
                     null != (g = E) && null != p && p.length > 0
                         ? g(A, p, h, I)
                         : null != I && I.length > 0
-                          ? c.A.sendStickers(A.id, I, m.Ay.parse(A, h), { location: w.Hx.THREAD_CREATION })
-                          : c.A.sendMessage(A.id, m.Ay.parse(A, h), void 0, { location: w.Hx.THREAD_CREATION }))),
+                          ? u.A.sendStickers(A.id, I, m.Ay.parse(A, h), { location: w.Hx.THREAD_CREATION })
+                          : u.A.sendMessage(A.id, m.Ay.parse(A, h), void 0, { location: w.Hx.THREAD_CREATION }))),
                 _.A.clearAll(t.id, C.C.FirstThreadMessage));
         },
         [t, n, i, o, a, l, d, E],
@@ -153,7 +153,7 @@ function W(e) {
         analyticsLocations: l,
         onThreadCreated: o,
         upload: d,
-        activityAction: c,
+        activityAction: u,
         applicationId: f,
         voiceChatEnabled: A,
     } = e;
@@ -176,8 +176,8 @@ function W(e) {
                     message: { content: e, sticker_ids: r, flags: 0 !== y ? y : void 0 },
                 },
                 x =
-                    null != c
-                        ? ((m = c),
+                    null != u
+                        ? ((m = u),
                           null == (N = null != (g = m.activity?.session_id) ? g : S.default.getSessionId())
                               ? null
                               : {
@@ -189,8 +189,8 @@ function W(e) {
                         : null;
             if (
                 (null != x &&
-                    null != c &&
-                    ((G.message.application_id = c.activity?.application_id), (G.message.activity = x)),
+                    null != u &&
+                    ((G.message.application_id = u.activity?.application_id), (G.message.activity = x)),
                 null != h && h.length > 0)
             )
                 try {
@@ -214,8 +214,8 @@ function W(e) {
                 else throw e;
             }
             return (
-                u.A.clearDraft(t.id, C.C.ThreadSettings),
-                u.A.clearDraft(t.id, C.C.FirstThreadMessage),
+                c.A.clearDraft(t.id, C.C.ThreadSettings),
+                c.A.clearDraft(t.id, C.C.FirstThreadMessage),
                 _.A.clearAll(t.id, C.C.FirstThreadMessage),
                 (0, I.Lj)({
                     guildId: t.guild_id,
@@ -237,7 +237,7 @@ function W(e) {
                 R
             );
         },
-        [t, n, i, o, l, d, c, A, f],
+        [t, n, i, o, l, d, u, A, f],
     );
 }
 async function Y(e, t, i, r) {
@@ -280,19 +280,19 @@ async function Y(e, t, i, r) {
                 if (r.body?.code === U.t02.EXPLICIT_CONTENT) {
                     let t = (0, g.m)();
                     if (null != r.body.attachments && r.body.attachments.length > 0) {
-                        var u;
+                        var c;
                         (o.h.dispatch({
                             type: "MESSAGE_EXPLICIT_CONTENT_FP_CREATE",
                             messageId: t,
                             channelId: e.id,
                             attachments: r.body.attachments,
                         }),
-                            (u = e.id),
+                            (c = e.id),
                             (0, h.mM)(async () => {
                                 let { default: e } = await Promise.all([n.e(328276), n.e(473384), n.e(666009)]).then(
                                     n.bind(n, 33216),
                                 );
-                                return (n) => (0, A.jsx)(e, { ...n, channelId: u, messageId: t });
+                                return (n) => (0, A.jsx)(e, { ...n, channelId: c, messageId: t });
                             }));
                     }
                 } else
@@ -323,7 +323,7 @@ async function Y(e, t, i, r) {
             }));
     });
     try {
-        await c.A.fetchMessages({ channelId: _.id, limit: 30 });
+        await u.A.fetchMessages({ channelId: _.id, limit: 30 });
     } catch (e) {}
     return _;
 }

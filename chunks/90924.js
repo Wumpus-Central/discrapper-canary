@@ -6,8 +6,8 @@ var i = n(567243),
     l = n(966608),
     o = n(956518),
     d = n(587895),
-    u = n(327891),
-    c = n(95701),
+    c = n(327891),
+    u = n(95701),
     _ = n(71393),
     E = n(24898),
     f = n(596344),
@@ -186,7 +186,7 @@ n.d(
                 r = e.getGuildId();
             return (
                 n &&
-                    ![y.rbe.GUILD_CATEGORY, ...c.OU].includes(e.type) &&
+                    ![y.rbe.GUILD_CATEGORY, ...u.OU].includes(e.type) &&
                     i.push(
                         new Promise((t) => {
                             (f.A.whenReady(e.id, () => t()), l.A.fetchMessages({ channelId: e.id, limit: 30 }));
@@ -255,18 +255,18 @@ n.d(
                         throw new S.A({ closeCode: y.YI$.INVALID_ORIGIN }, "Invalid Origin");
                 } else {
                     let e = await G(t);
-                    if (((i = u.Ay.createFromServer(e)), !M(n, e.rpc_origins)))
+                    if (((i = c.Ay.createFromServer(e)), !M(n, e.rpc_origins)))
                         throw new S.A({ closeCode: y.YI$.INVALID_ORIGIN }, "Invalid Origin");
                 }
             let r = e.transport === R.z4.POST_MESSAGE && !d.A.isHydrated(t);
-            (null == i || r) && (i = u.Ay.createFromServer(await G(t)));
-            let { id: a, name: s, icon: l, coverImage: c, flags: _, parentId: E, bot: f, embeddedSurfaces: A } = i;
+            (null == i || r) && (i = c.Ay.createFromServer(await G(t)));
+            let { id: a, name: s, icon: l, coverImage: u, flags: _, parentId: E, bot: f, embeddedSurfaces: A } = i;
             e.application = {
                 id: a,
                 parentId: E,
                 name: s,
                 icon: l,
-                coverImage: c,
+                coverImage: u,
                 flags: _,
                 bot: f,
                 embeddedSurfaces: A,
