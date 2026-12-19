@@ -11,13 +11,15 @@ var i = n(882035),
     _ = n(870570),
     E = n(392121),
     f = n(199773),
-    A = n(652215);
-let h = new r.A(1e3, 6e4),
-    I = {},
-    p = null;
-function m() {
+    A = n(49999),
+    h = n(652215);
+let I = new r.A(1e3, 6e4),
+    p = {},
+    m = null;
+function g() {
     return {
         candidates: new Map(),
+        deferredExclusiveCandidates: new Map(),
         shownFatigableCandidate: null,
         prevFatigableCandidate: null,
         recentlyShown: [],
@@ -27,17 +29,18 @@ function m() {
         postConnectionOpen: !1,
     };
 }
-let g = (0, i.h)(m),
-    T = !1;
-function S(e) {
+let T = (0, i.h)(g),
+    S = !1;
+function N(e) {
     return {
         ...e,
         candidates: new Map(e.candidates),
+        deferredExclusiveCandidates: new Map(e.deferredExclusiveCandidates),
         currentlyShown: new Set(e.currentlyShown),
         currentlyShownGroup: new Set(e.currentlyShownGroup),
     };
 }
-function N(e, t) {
+function C(e, t) {
     return (
         null == t ||
             (null != t.content && e.currentlyShown.delete(t.content),
@@ -46,7 +49,7 @@ function N(e, t) {
         e
     );
 }
-function C(e, t) {
+function O(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null;
     if (null == t) return e;
     e.currentlyShown.add(t.content);
@@ -64,26 +67,37 @@ function C(e, t) {
         e
     );
 }
-function O(e, t) {
+function R(e) {
+    return [...e.currentlyShown].some(E.Uj);
+}
+function y(e) {
+    let t = e.shownFatigableCandidate;
+    return (null != t && t.groupName !== A.m.NOTICE_BAR) || R(e);
+}
+function L(e) {
+    let [t] = e.deferredExclusiveCandidates.values();
+    return null == t || y(e) ? e : (e.deferredExclusiveCandidates.delete(t.content), O(e, t));
+}
+function b(e, t) {
     return (e.candidates.delete(t.content), e);
 }
-function R(e, t) {
+function D(e, t) {
     let n = [...e.candidates.keys()].filter((e) => e !== t?.content);
-    return C(N(e, e.shownFatigableCandidate), t, n);
+    return O(C(e, e.shownFatigableCandidate), t, n);
 }
-let y = new o.OC(
+let v = new o.OC(
     async (e) => {
-        let t = p;
-        if (((p = null), null == t || t.epoch !== I)) return;
-        if ("retry" === t.source && P()) return void h.succeed();
+        let t = m;
+        if (((m = null), null == t || t.epoch !== p)) return;
+        if ("retry" === t.source && G()) return void I.succeed();
         let n = await (async function (e, t) {
             let n = e.filter(E.K5),
                 i = e.filter((e) => !(0, E.K5)(e)).map((e) => ({ content: e, weight: 1 }));
             if (0 === n.length) return { context: t, candidates: i, outcome: "client-only" };
-            if (h.pending) return { context: t, candidates: i, outcome: "server-backoff" };
+            if (I.pending) return { context: t, candidates: i, outcome: "server-backoff" };
             try {
                 let e = await l.Bo.post({
-                        url: A.Rsh.DISMISSIBLE_CONTENT_ARBITRATE,
+                        url: h.Rsh.DISMISSIBLE_CONTENT_ARBITRATE,
                         body: { candidates: n.map((e) => ({ content: e })) },
                         oldFormErrors: !0,
                         rejectWithError: !0,
@@ -107,51 +121,52 @@ let y = new o.OC(
                 return { context: t, candidates: i, outcome: "server-failure" };
             }
         })(e, t);
-        if (n.context.epoch !== I) return;
-        if ("retry" === n.context.source && P()) return void h.succeed();
+        if (n.context.epoch !== p) return;
+        if ("retry" === n.context.source && G()) return void I.succeed();
         !(function (e) {
             if (
-                (("client-only" === e.outcome || "server-success" === e.outcome) && h.succeed(),
+                (("client-only" === e.outcome || "server-success" === e.outcome) && I.succeed(),
                 "server-failure" === e.outcome)
             ) {
-                if (M(g.getState())) return h.succeed();
-                h.fails >= 3
-                    ? h.cancel()
-                    : h.fail(() => {
-                          D([...g.getState().candidates.keys()], "retry", e.context.epoch);
+                if (x(T.getState())) return I.succeed();
+                I.fails >= 3
+                    ? I.cancel()
+                    : I.fail(() => {
+                          U([...T.getState().candidates.keys()], "retry", e.context.epoch);
                       });
             }
         })(n);
         let i = !1;
         ((0, a.r)(() => {
-            g.setState((e) => {
-                let t = S(e),
-                    r = (function (e, t) {
-                        let n = t.filter((t) => {
-                            let { content: n, weight: i } = t;
-                            return e.candidates.has(n) && i > 0;
-                        });
-                        null !== e.prevFatigableCandidate &&
-                            e.candidates.has(e.prevFatigableCandidate.content) &&
-                            n.length > 1 &&
-                            (n = n.filter((t) => {
-                                let { content: n } = t;
-                                return n !== e.prevFatigableCandidate?.content;
-                            }));
-                        let i = n.reduce((e, t) => e + t.weight, 0);
-                        if (!Number.isFinite(i) || i <= 0) return;
-                        let r = Math.random() * i;
-                        for (let t of n) if ((r -= t.weight) < 0) return e.candidates.get(t.content);
-                    })(t, n.candidates);
-                return h.pending && null == r ? t : ((i = null != r), R(t, r));
+            T.setState((e) => {
+                let t = N(e);
+                if (R(t)) return t;
+                let r = (function (e, t) {
+                    let n = t.filter((t) => {
+                        let { content: n, weight: i } = t;
+                        return e.candidates.has(n) && i > 0;
+                    });
+                    null !== e.prevFatigableCandidate &&
+                        e.candidates.has(e.prevFatigableCandidate.content) &&
+                        n.length > 1 &&
+                        (n = n.filter((t) => {
+                            let { content: n } = t;
+                            return n !== e.prevFatigableCandidate?.content;
+                        }));
+                    let i = n.reduce((e, t) => e + t.weight, 0);
+                    if (!Number.isFinite(i) || i <= 0) return;
+                    let r = Math.random() * i;
+                    for (let t of n) if ((r -= t.weight) < 0) return e.candidates.get(t.content);
+                })(t, n.candidates);
+                return I.pending && null == r ? t : ((i = null != r), L(D(t, r)));
             });
         }),
-            i && v());
+            i && w());
     },
     { delay: 250, maxConcurrentInvocations: 1 },
 );
-function L(e, t) {
-    if (0 === e.candidates.size) return { state: e, arbitration: { type: "settled" } };
+function P(e, t) {
+    if (0 === e.candidates.size || R(e)) return { state: e, arbitration: { type: "settled" } };
     let n = new Date().getTime() - e.lastWinnerTime > 3e5;
     if (
         null != e.prevFatigableCandidate &&
@@ -159,124 +174,129 @@ function L(e, t) {
         null == e.shownFatigableCandidate &&
         !n
     )
-        return y.isInvoking()
+        return v.isInvoking()
             ? { state: e, arbitration: null != t ? { type: "request", candidates: [t] } : { type: "unchanged" } }
             : {
-                  state: R(
+                  state: D(
                       e,
                       null != e.prevFatigableCandidate ? e.candidates.get(e.prevFatigableCandidate.content) : void 0,
                   ),
                   arbitration: { type: "settled" },
               };
     return null == e.shownFatigableCandidate || n
-        ? y.isPending()
+        ? v.isPending()
             ? { state: e, arbitration: null != t ? { type: "request", candidates: [t] } : { type: "unchanged" } }
-            : M(e)
+            : x(e)
               ? { state: e, arbitration: { type: "unchanged" } }
               : { state: e, arbitration: { type: "request", candidates: [...e.candidates.keys()] } }
         : { state: e, arbitration: { type: "settled" } };
 }
-function b(e) {
-    let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? v() : t && h.succeed(),
-        "request" === e.arbitration.type &&
-            (y.isPending() || y.isInvoking() || !(h.fails >= 3) || h.succeed(),
-            D(e.arbitration.candidates, "candidate")));
-}
-function D(e, t) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : I;
-    n === I && (y.isPending() || (p = { epoch: n, source: t }), y.queue(e).catch(A.tEg));
-}
-function v() {
-    ((I = {}), (p = null), h.succeed(), y.reset());
-}
-function P() {
-    return M(g.getState());
-}
 function M(e) {
+    let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
+    ("settled" === e.arbitration.type || ("request" === e.arbitration.type && t) ? w() : t && I.succeed(),
+        "request" === e.arbitration.type &&
+            (v.isPending() || v.isInvoking() || !(I.fails >= 3) || I.succeed(),
+            U(e.arbitration.candidates, "candidate")));
+}
+function U(e, t) {
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : p;
+    n === p && (v.isPending() || (m = { epoch: n, source: t }), v.queue(e).catch(h.tEg));
+}
+function w() {
+    ((p = {}), (m = null), I.succeed(), v.reset());
+}
+function G() {
+    return x(T.getState());
+}
+function x(e) {
     if (f.A.upsellBackoffOverridden) return !1;
     let t = new Date().getTime();
     return null == e.shownFatigableCandidate && t - e.lastWinnerTime < 36e5;
 }
-function U() {
+function k() {
     ((0, a.r)(() => {
-        g.setState(() => {
-            let e = m();
+        T.setState(() => {
+            let e = g();
             return ((e.postConnectionOpen = !0), e);
         });
     }),
-        v());
+        w());
 }
-class w extends s.Ay.Store {
+class F extends s.Ay.Store {
     static displayName = "DismissibleContentShownStateStore";
     initialize() {
         (this.waitFor(f.A, u.A, _.A), this.syncWith([u.A, _.A], () => this.setHasRequiredAction()));
     }
     setHasRequiredAction() {
-        T = (0, c.A)(u.A, _.A);
+        S = (0, c.A)(u.A, _.A);
     }
 }
-(new w(d.h, { CONNECTION_OPEN: () => U(), LOGOUT: () => U() }),
+(new F(d.h, { CONNECTION_OPEN: () => k(), LOGOUT: () => k() }),
     n.d(
         t,
         {},
         {
             Ay: function (e, t) {
-                return g(e, t);
+                return T(e, t);
             },
             Tc: function () {
-                return g.getState().postConnectionOpen;
+                return T.getState().postConnectionOpen;
             },
             _0: function () {
                 (0, a.r)(() => {
-                    g.setState((e) => {
-                        let t = S(e);
+                    T.setState((e) => {
+                        let t = N(e);
                         return ((t.prevFatigableCandidate = null), (t.lastWinnerTime = 0), t);
                     });
                 });
             },
             dD: function (e) {
-                return g.getState().currentlyShown.has(e);
+                return T.getState().currentlyShown.has(e);
             },
             mB: function (e) {
-                return g((t) => t.currentlyShown.has(e));
+                return T((t) => t.currentlyShown.has(e));
             },
             oF: function () {
-                let e = [...g.getState().currentlyShown].filter((e) => !(0, E.a9)(e)).length;
-                return [g.getState().currentlyShown.size, e];
+                let e = [...T.getState().currentlyShown].filter((e) => !(0, E.a9)(e)).length;
+                return [T.getState().currentlyShown.size, e];
             },
             oo: function (e) {
                 let t = (0, E.a9)(e.content),
                     n = null;
                 ((0, a.r)(() => {
-                    g.setState((i) => {
-                        let r = S(i);
-                        return T ? r : t ? C(r, e) : (n = L((r.candidates.set(e.content, e), r), e.content)).state;
+                    T.setState((i) => {
+                        let r = N(i);
+                        return S
+                            ? r
+                            : t
+                              ? (0, E.Uj)(e.content) && y(r)
+                                  ? (r.deferredExclusiveCandidates.set(e.content, e), r)
+                                  : O(r, e)
+                              : (n = P((r.candidates.set(e.content, e), r), e.content)).state;
                     });
                 }),
-                    null != n && b(n));
+                    null != n && M(n));
             },
             pd: function (e, t) {
                 let n = null,
                     i = !1,
                     r = !1;
                 ((0, a.r)(() => {
-                    g.setState((a) => {
-                        let s = S(a);
-                        if (t && !s.candidates.has(e.content)) return N(O(s, e), e);
-                        if (((i = s.shownFatigableCandidate?.content === e.content), t))
-                            return (n = L(N(O(s, e), e), null)).state;
-                        {
-                            let t = N(O(s, e), e);
-                            return ((r = i || 0 === t.candidates.size), t);
-                        }
+                    T.setState((a) => {
+                        let s = N(a);
+                        s.deferredExclusiveCandidates.delete(e.content);
+                        let l = (0, E.Uj)(e.content) && s.currentlyShown.has(e.content);
+                        if (t && !s.candidates.has(e.content) && !l) return C(b(s, e), e);
+                        i = s.shownFatigableCandidate?.content === e.content;
+                        let o = L(C(b(s, e), e));
+                        return t ? (n = P(o, null)).state : ((r = i || 0 === o.candidates.size), o);
                     });
                 }),
-                    null != n ? b(n, i) : r && v());
+                    null != n ? M(n, i) : r && w());
             },
-            rM: P,
+            rM: G,
             uW: function (e) {
-                return g((t) => e.some((e) => t.currentlyShown.has(e)));
+                return T((t) => e.some((e) => t.currentlyShown.has(e)));
             },
         },
     ));

@@ -1,4 +1,4 @@
-n.d(t, { Cq: () => a, a9: () => s, K5: () => o });
+n.d(t, { Cq: () => a, a9: () => s, Uj: () => o, K5: () => u });
 var i = n(554146);
 let r = (0, n(945810).mj)({
         name: "2026-10-shop-marketing-fatigue",
@@ -137,7 +137,17 @@ function s(e) {
             !r.getConfig({ location: "getShopMarketingEnforcesFatigue" }).enforceFatigue)
     );
 }
-let l = {
+let l = new Set([
+    i.M.PREMIUM_MARKETING_MOMENT_REMINDER_UPSELL,
+    i.M.PREMIUM_MARKETING_MOMENT_ANNOUNCEMENT_UPSELL,
+    i.M.DISCOUNT_OFFER_ACTION_SHEET,
+    i.M.MOBILE_PREMIUM_TRIAL_OFFER_ACTION_SHEET,
+    i.M.AUTOCLIPPING_EARLY_ACCESS_LAUNCH_ANNOUNCEMENT,
+]);
+function o(e) {
+    return l.has(e) && s(e);
+}
+let d = {
     6: { is_server_arbitrated: !1 },
     7: { is_server_arbitrated: !1 },
     8: { is_server_arbitrated: !1 },
@@ -443,6 +453,6 @@ let l = {
     927: { is_server_arbitrated: !1 },
     928: { is_server_arbitrated: !1 },
 };
-function o(e) {
-    return l[e]?.is_server_arbitrated === !0;
+function u(e) {
+    return d[e]?.is_server_arbitrated === !0;
 }
