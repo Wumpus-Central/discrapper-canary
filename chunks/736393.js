@@ -3,79 +3,78 @@ s(582128);
 var i = s(646514),
     t = s(534514),
     n = s(834730),
-    d = s(628284),
-    r = s(289873),
-    c = s(285796),
-    o = s(43990),
-    u = s(845079),
-    x = s(871643);
+    d = s(20742),
+    r = s(628284),
+    c = s(289873),
+    o = s(285796),
+    u = s(43990),
+    x = s(845079),
+    m = s(871643);
 s.d(
     l,
     {},
     {
         A: function (e) {
-            let { project: l, title: s, subtitle: m, steps: h, error: v, actions: p, cardRef: j } = e;
+            let { project: l, title: s, subtitle: h, steps: p, error: v, actions: j, cardRef: b } = e;
             return (0, a.jsxs)("div", {
-                ref: j,
-                className: x.Nr,
+                ref: b,
+                className: m.Nr,
                 children: [
                     (0, a.jsxs)("div", {
-                        className: x.wx,
+                        className: m.wx,
                         children: [
-                            (0, a.jsx)("div", {
-                                className: x.Kk,
-                                children: (0, a.jsx)(u.A, { project: l, size: "header" }),
-                            }),
+                            (0, a.jsx)(x.A, { project: l, size: "list" }),
                             (0, a.jsxs)("div", {
-                                className: x.R_,
+                                className: m.R_,
                                 children: [
                                     (0, a.jsx)(t.D, {
                                         variant: "heading-md/semibold",
                                         color: "text-strong",
-                                        className: x.DD,
+                                        className: m.DD,
                                         children: s,
                                     }),
-                                    (0, a.jsx)(n.E, { variant: "body-sm/normal", color: "text-subtle", children: m }),
+                                    (0, a.jsx)(n.E, { variant: "body-sm/normal", color: "text-subtle", children: h }),
                                 ],
                             }),
+                            (0, a.jsx)(d.s_, {}),
                         ],
                     }),
                     (0, a.jsx)("ol", {
-                        className: x.Ci,
+                        className: m.Ci,
                         "aria-live": "polite",
-                        children: h.map((e) =>
+                        children: p.map((e) =>
                             (0, a.jsxs)(
                                 "li",
                                 {
-                                    className: x.PM,
+                                    className: m.PM,
                                     children: [
                                         (0, a.jsx)("span", {
-                                            className: x.ap,
+                                            className: m.ap,
                                             "aria-hidden": !0,
                                             children:
                                                 "done" === e.status
                                                     ? (0, a.jsx)("span", {
-                                                          className: x.bZ,
-                                                          children: (0, a.jsx)(d.CircleCheckIcon, {
+                                                          className: m.bZ,
+                                                          children: (0, a.jsx)(r.CircleCheckIcon, {
                                                               size: "xs",
                                                               color: i.A.colors.ICON_FEEDBACK_POSITIVE,
                                                           }),
                                                       })
                                                     : "active" === e.status
-                                                      ? (0, a.jsx)(r.y, {
-                                                            type: r.t.SPINNING_CIRCLE_SIMPLE,
-                                                            className: x.u1,
-                                                            itemClassName: x.pu,
+                                                      ? (0, a.jsx)(c.y, {
+                                                            type: c.t.SPINNING_CIRCLE_SIMPLE,
+                                                            className: m.u1,
+                                                            itemClassName: m.pu,
                                                         })
                                                       : "failed" === e.status
-                                                        ? (0, a.jsx)(c.CircleXIcon, {
+                                                        ? (0, a.jsx)(o.CircleXIcon, {
                                                               size: "xs",
                                                               color: i.A.colors.ICON_FEEDBACK_CRITICAL,
                                                           })
-                                                        : (0, a.jsx)("span", { className: x.hd }),
+                                                        : (0, a.jsx)("span", { className: m.hd }),
                                         }),
                                         (0, a.jsxs)("div", {
-                                            className: x.uw,
+                                            className: m.uw,
                                             children: [
                                                 (0, a.jsx)(n.E, {
                                                     variant:
@@ -111,12 +110,12 @@ s.d(
                               children: v,
                           })
                         : null,
-                    null != p && p.length > 0
+                    null != j && j.length > 0
                         ? (0, a.jsx)("div", {
-                              className: x.o1,
-                              children: p.map((e) =>
+                              className: m.o1,
+                              children: j.map((e) =>
                                   (0, a.jsx)(
-                                      o.$,
+                                      u.$,
                                       { size: "sm", variant: e.variant, text: e.text, onClick: e.onClick },
                                       e.text,
                                   ),

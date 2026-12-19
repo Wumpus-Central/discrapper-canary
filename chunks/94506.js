@@ -644,7 +644,6 @@ function eP(e) {
         return (0, l.jsx)(r.d, {
             transitionState: I,
             onClose: C,
-            dismissable: !1,
             size: "sm",
             paddingSize: "sm",
             "aria-label": eR.title,

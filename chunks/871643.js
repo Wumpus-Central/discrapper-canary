@@ -1,7 +1,6 @@
 a.exports = {
     Nr: "card_gFJn6I",
     wx: "header_gFJn6I",
-    Kk: "icon_gFJn6I",
     R_: "heading_gFJn6I",
     DD: "title_gFJn6I",
     Ci: "steps_gFJn6I",

@@ -26,14 +26,14 @@
 }
 
 .header_gFJn6I {
-    align-items: center;
+    align-items: flex-start;
     display: flex;
     gap: var(--space-12);
     min-width: 0
 }
 
-.icon_gFJn6I {
-    flex-shrink: 0
+.header_gFJn6I>button {
+    margin: calc(var(--space-8)*-1) calc(var(--space-8)*-1) 0 0
 }
 
 .heading_gFJn6I {
@@ -194,4 +194,4 @@
     animation: slideFromStart_1a2dfO .2s ease-out
 }
 
-/*# sourceMappingURL=7d8a870f81852c14.css.map*/
+/*# sourceMappingURL=9bc613e9ba619480.css.map*/
