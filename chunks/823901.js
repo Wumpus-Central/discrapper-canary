@@ -1,92 +1,92 @@
 var l = n(477900),
-    o = n(582128),
-    a = n(517352),
-    r = n(855986),
-    i = n(417098),
-    d = n(597770),
-    s = n(28863),
+    a = n(582128),
+    o = n(517352),
+    i = n(855986),
+    r = n(417098),
+    s = n(597770),
+    d = n(28863),
     u = n(688810),
-    p = n(430783),
-    c = n(620301),
-    b = n(637706),
-    m = n(412260),
-    _ = n(49999),
-    A = n(652215),
-    I = n(146587),
-    E = n(971656);
+    c = n(430783),
+    p = n(620301),
+    m = n(637706),
+    b = n(412260),
+    f = n(49999),
+    g = n(652215),
+    _ = n(146587),
+    N = n(971656);
 n.d(
     t,
     {},
     {
         y: function (e) {
             let { markAsDismissed: t, className: n } = e,
-                { analyticsLocations: N } = (0, u.Ay)(),
-                { openGiftModal: f } = (0, c.$)({
+                { analyticsLocations: A } = (0, u.Ay)(),
+                { openGiftModal: I } = (0, p.$)({
                     giftRecipient: null,
-                    analyticsLocations: N,
-                    analyticsLocation: A.ThZ.SEASONAL_GIFTING_REMINDER_NAGBAR,
-                    analyticsObject: { page: A.liQ.PREMUIM_UPSELL_GIFTING_PROMOTION },
+                    analyticsLocations: A,
+                    analyticsLocation: g.ThZ.SEASONAL_GIFTING_REMINDER_NAGBAR,
+                    analyticsObject: { page: g.liQ.PREMUIM_UPSELL_GIFTING_PROMOTION },
                     location: "gift-promotion-reminder-nagbar",
                 }),
-                T = (0, r.bG)([m.A], () => {
-                    let e = m.A.getMarketingComponentBySurface(a.oW.GIFT_REMINDER_NAGBAR);
+                E = (0, i.bG)([b.A], () => {
+                    let e = b.A.getMarketingComponentBySurface(o.oW.GIFT_REMINDER_NAGBAR);
                     return e?.surface ?? null;
                 }),
-                g = (0, b.C)(T?.helpArticle, ""),
-                S = g?.url,
-                y = o.useCallback(() => {
-                    null != S && (0, p.Ux)(A.kqX.GIFTING_PROMOTION_REMINDER, S);
-                }, [S]);
-            if (null == T) return null;
-            let O = (0, l.jsxs)(i.$T, {
-                    color: i.Hv.PREMIUM_TIER_2,
+                T = (0, m.C)(E?.helpArticle, ""),
+                h = T?.url,
+                y = a.useCallback(() => {
+                    null != h && (0, c.Ux)(g.kqX.GIFTING_PROMOTION_REMINDER, h);
+                }, [h]);
+            if (null == E) return null;
+            let S = (0, l.jsxs)(r.$T, {
+                    color: r.Hv.PREMIUM_TIER_2,
                     className: n,
                     children: [
-                        (0, l.jsx)(i.PM, {
-                            onClick: () => t(_.i.USER_DISMISS),
-                            noticeType: A.kqX.GIFTING_PROMOTION_REMINDER,
+                        (0, l.jsx)(r.PM, {
+                            onClick: () => t(f.i.USER_DISMISS),
+                            noticeType: g.kqX.GIFTING_PROMOTION_REMINDER,
                         }),
-                        (0, l.jsx)(d.GiftIcon, {
+                        (0, l.jsx)(s.GiftIcon, {
                             size: "custom",
                             width: 20,
                             height: 20,
                             color: "currentColor",
-                            className: E.ez,
+                            className: N.ez,
                         }),
-                        T.body,
-                        null != g &&
+                        E.body,
+                        null != T &&
                             (0, l.jsxs)(l.Fragment, {
                                 children: [
                                     "\xa0",
-                                    (0, l.jsx)(s.Anchor, {
-                                        className: E.tJ,
-                                        href: g.url,
+                                    (0, l.jsx)(d.Anchor, {
+                                        className: N.tJ,
+                                        href: T.url,
                                         onClick: y,
-                                        children: g.linkText,
+                                        children: T.linkText,
                                     }),
                                 ],
                             }),
-                        (0, l.jsx)(i.Z_, {
-                            onClick: f,
-                            noticeType: A.kqX.GIFTING_PROMOTION_REMINDER,
-                            children: I.intl.string(I.t.RzWDqY),
+                        (0, l.jsx)(r.Z_, {
+                            onClick: I,
+                            noticeType: g.kqX.GIFTING_PROMOTION_REMINDER,
+                            children: _.intl.string(_.t.RzWDqY),
                         }),
                     ],
                 }),
-                M =
-                    null == g
+                x =
+                    null == T
                         ? void 0
-                        : { text: g.linkText, href: g.url, target: "_blank", rel: "noreferrer noopener" };
-            return (0, l.jsx)(p.qg, {
-                noticeType: A.kqX.GIFTING_PROMOTION_REMINDER,
+                        : { text: T.linkText, href: T.url, target: "_blank", rel: "noreferrer noopener" };
+            return (0, l.jsx)(c.qg, {
+                noticeType: g.kqX.GIFTING_PROMOTION_REMINDER,
                 variant: "promotion",
                 type: "nitro",
-                leadingAccessory: (0, l.jsx)(d.GiftIcon, { size: "md", color: "currentColor" }),
-                message: T.body,
-                link: M,
-                primaryAction: { text: I.intl.string(I.t.RzWDqY), onClick: f },
-                onDismiss: () => t(_.i.USER_DISMISS),
-                legacy: O,
+                leadingAccessory: (0, l.jsx)(s.GiftIcon, { size: "md", color: "currentColor" }),
+                message: E.body,
+                link: x,
+                primaryAction: { text: _.intl.string(_.t.RzWDqY), onClick: I },
+                onDismiss: () => t(f.i.USER_DISMISS),
+                legacy: S,
             });
         },
     },

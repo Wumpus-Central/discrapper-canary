@@ -1,7 +1,7 @@
 var i = n(582128),
     r = n(688810),
-    s = n(129230),
-    l = n(652215);
+    l = n(129230),
+    s = n(652215);
 n.d(
     t,
     {},
@@ -10,7 +10,7 @@ n.d(
             let { analyticsLocations: t } = (0, r.Ay)();
             return i.useCallback(
                 (n, i) => {
-                    s.default.track(l.HAw.GIFT_CARDS_MARKETING_BANNER_CTA_CLICKED, {
+                    l.default.track(s.HAw.GIFT_CARDS_MARKETING_BANNER_CTA_CLICKED, {
                         surface: e,
                         cta: n,
                         partner: i?.partner,

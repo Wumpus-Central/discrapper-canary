@@ -1,11 +1,11 @@
 var i = n(477900);
 n(582128);
 var r = n(192308),
-    s = n(419490),
-    l = n(572164),
+    l = n(419490),
+    s = n(572164),
     a = n(415132);
 function o(e, t) {
-    let o = "mode_picker" === e.variant && (0, l.T)();
+    let o = "mode_picker" === e.variant && (0, s.T)();
     return (0, r.mM)(
         async () => {
             let { default: t } = await Promise.all([
@@ -20,7 +20,7 @@ function o(e, t) {
         {
             modalKey: "clips-ea-announcement",
             onCloseCallback: () => {
-                let e = o && !s.Ay.getState().clipsSettings.clipsEnabled;
+                let e = o && !l.Ay.getState().clipsSettings.clipsEnabled;
                 try {
                     t?.();
                 } finally {

@@ -1,4 +1,4 @@
-l.d(t, { A: () => e7 });
+l.d(t, { A: () => e2 });
 var n = l(477900),
     a = l(582128),
     i = l(621466),
@@ -1348,7 +1348,7 @@ function e9(e) {
         n = es.intl.formatToPlainString(es.t.geSp4K, { seconds: e % 60 });
     return `${l} ${n}`;
 }
-function e2(e) {
+function e7(e) {
     let { voiceAudioTracks: t, transitionState: l } = e,
         {
             useCurrentTime: i,
@@ -1723,7 +1723,7 @@ function e2(e) {
         ],
     });
 }
-function e7(e) {
+function e2(e) {
     let { transitionState: t, onBack: l } = e,
         {
             cropStart: m,
@@ -1860,7 +1860,7 @@ function e7(e) {
                                       }),
                                       (0, n.jsx)("div", {
                                           className: ed.fL,
-                                          children: (0, n.jsx)(e2, { transitionState: t, voiceAudioTracks: R }),
+                                          children: (0, n.jsx)(e7, { transitionState: t, voiceAudioTracks: R }),
                                       }),
                                   ],
                               }),

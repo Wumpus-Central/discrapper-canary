@@ -1,9 +1,9 @@
-var i = n(839214);
-let r = Object.freeze({
+var a = r(839214);
+let l = Object.freeze({
         selectedTab: null,
         isSearchVisible: !1,
         entrypoint: null,
-        searchBarState: n(488995).Um.DEFAULT,
+        searchBarState: r(488995).Um.DEFAULT,
     }),
-    a = (0, i.D)(() => r);
-n.d(t, {}, { A: a });
+    n = (0, a.D)(() => l);
+r.d(t, {}, { A: n });

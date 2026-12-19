@@ -1,123 +1,123 @@
-var o = r(582128),
-    l = r(503698),
-    s = r.n(l),
-    n = r(435558),
-    i = r(855986),
-    a = r(793943),
-    c = r(476931),
-    u = r(875317),
-    m = r(413599),
-    h = r(253932),
-    d = r(141343),
-    E = r(843010),
-    _ = r(467135),
-    T = r(47671),
-    g = r(162772);
-function A(e) {
+var n = l(582128),
+    o = l(503698),
+    t = l.n(o),
+    i = l(435558),
+    s = l(855986),
+    u = l(793943),
+    a = l(476931),
+    c = l(875317),
+    d = l(413599),
+    m = l(253932),
+    h = l(141343),
+    A = l(843010),
+    f = l(467135),
+    g = l(47671),
+    E = l(162772);
+function T(e) {
     return { colors: e?.colors ?? [], gradientAngle: e?.gradientAngle ?? 0, chassisMixAmount: e?.baseMix ?? 74 };
 }
-function O(e) {
-    return { clientThemesCSS: e, clientThemesClassName: s()(g.Gc, g.hK) };
+function p(e) {
+    return { clientThemesCSS: e, clientThemesClassName: t()(E.Gc, E.hK) };
 }
-r.d(
-    t,
-    { Gc: () => g.Gc },
+l.d(
+    r,
+    { Gc: () => E.Gc },
     {
         Ay: function () {
             let e,
-                t = (0, i.bG)([m.A], () => m.A.theme),
-                r = (0, u.Q)(),
-                l = o.useMemo(() => {
-                    if (null == r) return null;
-                    if ("custom" === r.type) {
-                        let e = r.customUserThemeSettings,
-                            o = e.colors[0];
-                        return null == o
+                r = (0, s.bG)([d.A], () => d.A.theme),
+                l = (0, c.Q)(),
+                o = n.useMemo(() => {
+                    if (null == l) return null;
+                    if ("custom" === l.type) {
+                        let e = l.customUserThemeSettings,
+                            n = e.colors[0];
+                        return null == n
                             ? null
-                            : (0, g.dY)([...(0, c.kI)(o, t)], e.gradientAngle ?? 0, e.baseMix ?? 74, t);
+                            : (0, E.dY)([...(0, a.kI)(n, r)], e.gradientAngle ?? 0, e.baseMix ?? 74, r);
                     }
-                    let e = (0, c.oE)(r.preset, t);
-                    return (0, g.dY)(
+                    let e = (0, a.oE)(l.preset, r);
+                    return (0, E.dY)(
                         e.colors.map((e) => {
-                            let { hex: t } = e;
-                            return t;
+                            let { hex: r } = e;
+                            return r;
                         }),
                         e.angle,
                         e.baseMix,
-                        t,
+                        r,
                     );
-                }, [r, t]),
-                M = o.useMemo(() => (null == r ? "" : s()(g.Gc, g.hK)), [r]),
+                }, [l, r]),
+                v = n.useMemo(() => (null == l ? "" : t()(E.Gc, E.hK)), [l]),
                 b =
-                    ((e = (0, i.bG)([T.A], () => T.A.gradientPreset)),
-                    o.useMemo(() => {
+                    ((e = (0, s.bG)([g.A], () => g.A.gradientPreset)),
+                    n.useMemo(() => {
                         if (null == e) return null;
-                        let t = T.A.getLinearGradient();
-                        return null == t ? null : (0, g.hm)(e, t);
+                        let r = g.A.getLinearGradient();
+                        return null == r ? null : (0, E.hm)(e, r);
                     }, [e])),
-                f = (0, E.G)(),
-                R = (function (e) {
-                    let t = (0, i.bG)([m.A], () => m.A.theme),
-                        { colors: r, chassisMixAmount: l, gradientAngle: s, setAll: a } = (0, _.k)(),
-                        c = h.eh.useSetting().customUserThemeSettings,
-                        u = o.useRef(void 0);
+                O = (0, A.G)(),
+                _ = (function (e) {
+                    let r = (0, s.bG)([d.A], () => d.A.theme),
+                        { colors: l, chassisMixAmount: o, gradientAngle: t, setAll: u } = (0, f.k)(),
+                        a = m.eh.useSetting().customUserThemeSettings,
+                        c = n.useRef(void 0);
                     return (
-                        o.useEffect(() => {
-                            (0, n.isEqual)(c, u.current) || ((u.current = c), a(A(c)));
-                        }, [c, a]),
-                        o.useMemo(() => {
+                        n.useEffect(() => {
+                            (0, i.isEqual)(a, c.current) || ((c.current = a), u(T(a)));
+                        }, [a, u]),
+                        n.useMemo(() => {
                             let {
-                                colors: o,
-                                chassisMixAmount: n,
-                                gradientAngle: i,
+                                colors: n,
+                                chassisMixAmount: i,
+                                gradientAngle: s,
                             } = (function (e) {
-                                let { draft: t, customThemesSettings: r, isUserSettingsOpen: o } = e;
-                                return o ? A(r) : t;
+                                let { draft: r, customThemesSettings: l, isUserSettingsOpen: n } = e;
+                                return n ? T(l) : r;
                             })({
-                                draft: { colors: r, chassisMixAmount: l, gradientAngle: s },
-                                customThemesSettings: c,
+                                draft: { colors: l, chassisMixAmount: o, gradientAngle: t },
+                                customThemesSettings: a,
                                 isUserSettingsOpen: e,
                             });
-                            return 0 === o.length ? null : (0, g.dY)(o, i, n, t);
-                        }, [r, l, s, c, e, t])
+                            return 0 === n.length ? null : (0, E.dY)(n, s, i, r);
+                        }, [l, o, t, a, e, r])
                     );
-                })(f),
-                p = (0, a.fy)((e) => e.activePanel === a.HP.CUSTOM_THEME),
-                $ = (0, a.fy)((e) => e.activePanel === a.HP.CLIENT_THEMES);
+                })(O),
+                y = (0, u.fy)((e) => e.activePanel === u.HP.CUSTOM_THEME),
+                D = (0, u.fy)((e) => e.activePanel === u.HP.CLIENT_THEMES);
             return (function (e) {
                 let {
-                        guildCSS: t,
-                        guildClassName: r,
-                        customThemeColorCSS: o,
-                        backgroundGradientCSS: l,
-                        isCustomThemePreviewActive: s,
-                        isClientThemesEditorPreviewActive: n,
-                        isPerModeThemingActive: i,
-                        isNitroLocked: a,
-                        isUserSettingsOpen: c,
+                        guildCSS: r,
+                        guildClassName: l,
+                        customThemeColorCSS: n,
+                        backgroundGradientCSS: o,
+                        isCustomThemePreviewActive: t,
+                        isClientThemesEditorPreviewActive: i,
+                        isPerModeThemingActive: s,
+                        isNitroLocked: u,
+                        isUserSettingsOpen: a,
                     } = e,
-                    u = !(i && !a) && !c;
-                return s && u && null != o
-                    ? O(o)
-                    : n && u && null != l
-                      ? { clientThemesCSS: l, clientThemesClassName: g.Gc }
-                      : null != t
-                        ? { clientThemesCSS: t, clientThemesClassName: r }
-                        : null == o || i
-                          ? null == l
+                    c = !(s && !u) && !a;
+                return t && c && null != n
+                    ? p(n)
+                    : i && c && null != o
+                      ? { clientThemesCSS: o, clientThemesClassName: E.Gc }
+                      : null != r
+                        ? { clientThemesCSS: r, clientThemesClassName: l }
+                        : null == n || s
+                          ? null == o
                               ? { clientThemesCSS: "", clientThemesClassName: "" }
-                              : { clientThemesCSS: l, clientThemesClassName: g.Gc }
-                          : O(o);
+                              : { clientThemesCSS: o, clientThemesClassName: E.Gc }
+                          : p(n);
             })({
-                guildCSS: l,
-                guildClassName: M,
-                customThemeColorCSS: R,
+                guildCSS: o,
+                guildClassName: v,
+                customThemeColorCSS: _,
                 backgroundGradientCSS: b,
-                isCustomThemePreviewActive: p,
-                isClientThemesEditorPreviewActive: $,
-                isPerModeThemingActive: (0, d.V)(),
-                isNitroLocked: (0, i.bG)([T.A], () => T.A.isPreview),
-                isUserSettingsOpen: f,
+                isCustomThemePreviewActive: y,
+                isClientThemesEditorPreviewActive: D,
+                isPerModeThemingActive: (0, h.V)(),
+                isNitroLocked: (0, s.bG)([g.A], () => g.A.isPreview),
+                isUserSettingsOpen: O,
             });
         },
         Vg: "data-client-themes",

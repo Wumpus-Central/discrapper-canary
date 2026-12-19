@@ -1,12 +1,12 @@
 var i,
     r = n(151754),
-    s = n.n(r),
-    l = n(158390),
+    l = n.n(r),
+    s = n(158390),
     a = n(855986),
     o = n(73153),
     c = n(287809),
-    d = n(344693),
-    u =
+    u = n(344693),
+    d =
         (((i = {})[(i.NOT_FETCHED = 0)] = "NOT_FETCHED"),
         (i[(i.FETCHING = 1)] = "FETCHING"),
         (i[(i.FETCHED = 2)] = "FETCHED"),
@@ -14,17 +14,17 @@ var i,
         i);
 let h = [],
     C = new Set(),
-    E = 0,
-    A = [],
     _ = 0,
-    T = null,
-    p = null,
-    g = {},
-    f = {},
+    A = [],
+    E = 0,
+    f = null,
+    g = null,
+    T = {},
+    p = {},
     m = null,
-    N = new l.A(5e3, 3e5),
-    I = 0;
-function S(e) {
+    S = new s.A(5e3, 3e5),
+    N = 0;
+function I(e) {
     return c.default.getCurrentUser()?.labs?.[e]?.enabled === !0;
 }
 function O(e, t) {
@@ -36,25 +36,25 @@ function O(e, t) {
     );
 }
 function L(e) {
-    let t = Object.keys(f).filter((t) => null == g[t] && e(t));
-    return 0 !== t.length && ((f = t.reduce(O, f)), !0);
+    let t = Object.keys(p).filter((t) => null == T[t] && e(t));
+    return 0 !== t.length && ((p = t.reduce(O, p)), !0);
 }
 function U() {
-    return L((e) => S(e) === f[e]);
+    return L((e) => I(e) === p[e]);
 }
-function x() {
+function v() {
     let e = Object.fromEntries(
             Object.entries(c.default.getCurrentUser()?.labs ?? {}).map((e) => {
                 let [t, n] = e;
                 return [t, !0 === n.enabled];
             }),
         ),
-        t = null == m || !s()(e, m);
+        t = null == m || !l()(e, m);
     return ((m = e), t);
 }
-class v extends a.Ay.Store {
+class b extends a.Ay.Store {
     isCurrentLabsRequest(e) {
-        return e === T;
+        return e === f;
     }
     initialize() {
         this.waitFor(c.default);
@@ -66,90 +66,90 @@ class v extends a.Ay.Store {
         return !C.has(e);
     }
     getFetchState() {
-        return E;
+        return _;
     }
     getAvailableLabIds() {
         return A;
     }
     getAvailableFetchState() {
-        return _;
+        return E;
     }
     shouldFetchAvailableLabIds() {
-        return 0 === _ || (3 === _ && Date.now() >= I);
+        return 0 === E || (3 === E && Date.now() >= N);
     }
     isLabEnabled(e) {
-        return f[e] ?? S(e);
+        return p[e] ?? I(e);
     }
     isLabUpdating(e) {
-        return null != g[e];
+        return null != T[e];
     }
 }
-let R = new v(o.h, {
+let x = new b(o.h, {
     DISCORD_LABS_FETCH_START: function (e) {
         let { requestId: t } = e;
-        ((T = t), (E = 1));
+        ((f = t), (_ = 1));
     },
     DISCORD_LABS_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n, lockedLabIds: i } = e;
-        if (t !== T) return !1;
-        ((h = n.filter(d.ZK)), (C = new Set(i.filter(d.ZK))), (E = 2));
+        if (t !== f) return !1;
+        ((h = n.filter(u.ZK)), (C = new Set(i.filter(u.ZK))), (_ = 2));
     },
     DISCORD_LABS_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
-        if (t !== T) return !1;
-        E = 3;
+        if (t !== f) return !1;
+        _ = 3;
     },
     DISCORD_LABS_AVAILABLE_FETCH_START: function (e) {
         let { requestId: t } = e;
-        ((p = t), (_ = 1));
+        ((g = t), (E = 1));
     },
     DISCORD_LABS_AVAILABLE_FETCH_SUCCESS: function (e) {
         let { requestId: t, labIds: n } = e;
-        if (t !== p) return !1;
-        ((A = n.filter(d.ZK)), (_ = 2), N.succeed());
+        if (t !== g) return !1;
+        ((A = n.filter(u.ZK)), (E = 2), S.succeed());
     },
     DISCORD_LABS_AVAILABLE_FETCH_FAILURE: function (e) {
         let { requestId: t } = e;
-        if (t !== p) return !1;
-        ((_ = 3), (I = Date.now() + N.fail()));
+        if (t !== g) return !1;
+        ((E = 3), (N = Date.now() + S.fail()));
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e;
-        ((f = { ...f, [n]: i }), (g = { ...g, [n]: t }));
+        ((p = { ...p, [n]: i }), (T = { ...T, [n]: t }));
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e;
-        if (g[n] !== t) return !1;
-        ((g = O(g, n)), U());
+        if (T[n] !== t) return !1;
+        ((T = O(T, n)), U());
     },
     DISCORD_LABS_SET_ENABLED_FAILURE: function (e) {
         let { requestId: t, labId: n } = e;
-        if (g[n] !== t) return !1;
-        ((g = O(g, n)), (f = O(f, n)));
+        if (T[n] !== t) return !1;
+        ((T = O(T, n)), (p = O(p, n)));
     },
     CURRENT_USER_UPDATE: function () {
-        let e = x(),
+        let e = v(),
             t = U();
         return e || t;
     },
     CONNECTION_OPEN: function () {
-        let e = x(),
+        let e = v(),
             t = L(() => !0);
         return e || t;
     },
     LOGOUT: function () {
         ((h = []),
             (C = new Set()),
-            (E = 0),
-            (A = []),
             (_ = 0),
-            (T = null),
-            (p = null),
-            (g = {}),
-            (f = {}),
+            (A = []),
+            (E = 0),
+            (f = null),
+            (g = null),
+            (T = {}),
+            (p = {}),
             (m = null),
-            N.succeed(),
-            (I = 0));
+            S.succeed(),
+            (N = 0));
     },
 });
-n.d(t, {}, { A: R, e: u });
+n.d(t, {}, { A: x, e: d });

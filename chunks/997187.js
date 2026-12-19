@@ -1,10 +1,10 @@
 var i = n(855986),
     r = n(73153);
-let s = {},
-    l = null,
+let l = {},
+    s = null,
     a = !1;
 function o() {
-    ((s = {}), (l = null), (a = !1));
+    ((l = {}), (s = null), (a = !1));
 }
 class c extends i.Ay.Store {
     static displayName = "EmailSettingsStore";
@@ -12,10 +12,10 @@ class c extends i.Ay.Store {
         return a;
     }
     getEmailSettings() {
-        return { categories: s, initialized: l };
+        return { categories: l, initialized: s };
     }
 }
-let d = new c(r.h, {
+let u = new c(r.h, {
     CONNECTION_OPEN: o,
     LOGOUT: o,
     EMAIL_SETTINGS_FETCH_START: () => {
@@ -23,22 +23,22 @@ let d = new c(r.h, {
     },
     EMAIL_SETTINGS_FETCH_SUCCESS: function (e) {
         let { settings: t } = e;
-        ((s = t.categories), (l = t.initialized), (a = !1));
+        ((l = t.categories), (s = t.initialized), (a = !1));
     },
     EMAIL_SETTINGS_FETCH_FAILURE: () => {
         a = !1;
     },
     EMAIL_SETTINGS_UPDATE_SUCCESS: function (e) {
         let { settings: t } = e;
-        s = t.categories;
+        l = t.categories;
     },
     EMAIL_SETTINGS_UPDATE: function (e) {
         let { updates: t } = e;
-        s = { ...s, ...t };
+        l = { ...l, ...t };
     },
     EMAIL_SETTINGS_UPDATE_FAILURE: function (e) {
         let { previous: t } = e;
-        s = { ...s, ...t };
+        l = { ...l, ...t };
     },
 });
-n.d(t, {}, { A: d });
+n.d(t, {}, { A: u });

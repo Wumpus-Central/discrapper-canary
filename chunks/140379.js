@@ -1,7 +1,7 @@
 e.exports = {
     nj: "checkboxOption_vTUVyc",
     YK: "spacing_vTUVyc",
-    GA: "labeled_vTUVyc " + i(736541)["body-md/normal"],
+    GA: "labeled_vTUVyc " + n(736541)["body-md/normal"],
     Gu: "withLeadingIcon_vTUVyc",
     fb: "checkboxIndicator_vTUVyc",
     Ho: "checkStroke_vTUVyc",

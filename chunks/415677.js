@@ -1,16 +1,16 @@
-n.d(t, { U: () => g, _: () => p });
+n.d(t, { U: () => T, _: () => g });
 var i = n(477900),
     r = n(582128),
-    s = n(858899),
-    l = n(73153),
+    l = n(858899),
+    s = n(73153),
     a = n(927018),
     o = n(503698),
     c = n.n(o),
-    d = n(939249),
-    u = n(834730),
+    u = n(939249),
+    d = n(834730),
     h = n(64585),
     C = n(906688),
-    E = n(857015);
+    _ = n(857015);
 function A(e) {
     let { color: t } = e;
     return (0, i.jsxs)("svg", {
@@ -26,7 +26,7 @@ function A(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 10.1968 7)",
-                className: E.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "27.3936",
@@ -34,7 +34,7 @@ function A(e) {
                 width: "23.4851",
                 height: "23.4851",
                 transform: "rotate(45 27.3936 0.59021)",
-                className: E.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "44.5903",
@@ -42,7 +42,7 @@ function A(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 44.5903 7)",
-                className: E.__invalid_toastBG,
+                className: _.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "10.1968",
@@ -67,10 +67,10 @@ function A(e) {
         ],
     });
 }
-function _(e) {
+function E(e) {
     let { achievement: t, unlocked: n } = e,
-        { name: s, description: l, rarity: o, hideDescriptionUntilUnlock: _, onAction: T } = t,
-        { color: p } = (0, a.ag)(o);
+        { name: l, description: s, rarity: o, hideDescriptionUntilUnlock: E, onAction: f } = t,
+        { color: g } = (0, a.ag)(o);
     r.useEffect(() => {
         let e = setTimeout(() => {
             h.A.playAchievementUnlockSound();
@@ -79,44 +79,44 @@ function _(e) {
             clearTimeout(e);
         };
     }, []);
-    let g = null != T && n,
-        f = g ? d.D : "div";
-    return (0, i.jsxs)(f, {
-        className: c()(E.kL, g && E.b),
+    let T = null != f && n,
+        p = T ? u.D : "div";
+    return (0, i.jsxs)(p, {
+        className: c()(_.kL, T && _.b),
         onClick: function () {
-            g && T();
+            T && f();
         },
         children: [
             (0, i.jsx)("div", {
-                className: E.zc,
+                className: _.zc,
                 children: (0, i.jsx)(C.A, { achievementId: t.id, size: C.A.Sizes.SIZE_40, unlocked: n }),
             }),
             (0, i.jsxs)("div", {
-                className: E.__invalid_nameContainer,
+                className: _.__invalid_nameContainer,
                 children: [
-                    (0, i.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: s() }),
-                    (0, i.jsx)(u.E, {
+                    (0, i.jsx)(d.E, { variant: "body-md/semibold", color: "text-strong", children: l() }),
+                    (0, i.jsx)(d.E, {
                         variant: "body-xs/medium",
                         color: "text-default",
-                        children: _ && !n ? "?????" : l(),
+                        children: E && !n ? "?????" : s(),
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: E.Db, children: (0, i.jsx)(A, { color: p }) }),
+            (0, i.jsx)("div", { className: _.Db, children: (0, i.jsx)(A, { color: g }) }),
         ],
     });
 }
-var T = n(146587);
-function p(e) {
-    l.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
+var f = n(146587);
+function g(e) {
+    s.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
-function g(e, t) {
+function T(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
-        (0, s.P0)({
-            text: T.intl.string(T.t.MPpEUA),
+        (0, l.P0)({
+            text: f.intl.string(f.t.MPpEUA),
             position: "bottom",
             duration: 6e3,
-            __dangerouslyRenderContent: () => (0, i.jsx)(_, { achievement: n, unlocked: t }),
+            __dangerouslyRenderContent: () => (0, i.jsx)(E, { achievement: n, unlocked: t }),
         });
 }

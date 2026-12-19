@@ -14,8 +14,8 @@ var f = l(287809);
 l(562153);
 var h = l(488926);
 l(644968);
-var m = l(260498),
-    g = l(246338),
+var g = l(260498),
+    m = l(246338),
     p = l(652215),
     v = l(817784),
     b = l(146587);
@@ -27,29 +27,29 @@ l.d(
     t,
     {},
     {
-        Q_: function (e, t, l, g) {
+        Q_: function (e, t, l, m) {
             let y,
                 j = (0, i.bG)(
-                    [m.Ay, s.A],
+                    [g.Ay, s.A],
                     () => {
-                        let t = m.Ay.getProject(e);
+                        let t = g.Ay.getProject(e);
                         if (null == t) return null;
                         let n = (l ? t.preview_application_id : null) ?? t.application_id;
                         return s.A.getApplication(n)?.bot?.id ?? n;
                     },
                     [l, e],
                 ),
-                k = g.length > 0;
+                k = m.length > 0;
             n.useEffect(() => {
                 k && null != t && null != j && !o.Ay.isMember(t, j) && a.A.requestMembersById(t, [j]);
             }, [j, t, k]);
             let A = (0, i.bG)(
                     [u.A, o.Ay, d.A, c.A],
                     () => {
-                        if (null == t || 0 === g.length) return !1;
+                        if (null == t || 0 === m.length) return !1;
                         (c.A.getGuild(t), d.A.getSortedRoles(t));
                         let e = null != j && o.Ay.isMember(t, j);
-                        return g.some((l) => {
+                        return m.some((l) => {
                             let n = u.A.getChannel(l);
                             return (
                                 null != n &&
@@ -67,13 +67,13 @@ l.d(
                             );
                         });
                     },
-                    [j, g, t],
+                    [j, m, t],
                 ),
                 w = (0, i.bG)(
-                    [m.Ay, s.A, f.default],
+                    [g.Ay, s.A, f.default],
                     () => {
                         if (!A) return null;
-                        let t = m.Ay.getProject(e);
+                        let t = g.Ay.getProject(e);
                         if (null == t) return null;
                         let n = l ? t.preview_application_id : null,
                             r = n ?? t.application_id,
@@ -99,7 +99,7 @@ l.d(
         },
         TN: y,
         Tj: function (e, t) {
-            return (0, i.bG)([m.Ay], () => (0, g.Ux)(m.Ay.getProject(e), t), [t, e]);
+            return (0, i.bG)([g.Ay], () => (0, m.Ux)(g.Ay.getProject(e), t), [t, e]);
         },
         U5: function (e, t) {
             return t.length < 25 ? [...e] : e.map((e) => (t.includes(e.id) ? e : { ...e, disabled: !0 }));

@@ -1,11 +1,11 @@
-var o = r(855986),
-    l = r(413599);
-r.d(
-    t,
+var n = l(855986),
+    o = l(413599);
+l.d(
+    r,
     {},
     {
         V: function () {
-            return (0, o.bG)([l.A], () => l.A.isSameAsDeviceThemeEnabled());
+            return (0, n.bG)([o.A], () => o.A.isSameAsDeviceThemeEnabled());
         },
     },
 );

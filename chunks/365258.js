@@ -1,15 +1,15 @@
 var i,
     r = n(873298),
-    s = n(253932),
-    l = n(205761),
+    l = n(253932),
+    s = n(205761),
     a = n(498642),
     o = n(71393),
     c = n(711014),
-    d = n(115063),
-    u = n(146587),
+    u = n(115063),
+    d = n(146587),
     h = (((i = {}).RESTRICTING = "restricting"), (i.EXPANDING = "expanding"), i);
 let C = r.Qd;
-function E(e) {
+function _(e) {
     switch (e) {
         case C.ACTIVITY_STATUS_OFF:
             return 2;
@@ -26,18 +26,18 @@ let A = new Map([
     [r.KP.FRIENDS_AND_SMALL_GUILDS, C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS],
     [r.KP.FRIENDS_ONLY, C.ACTIVITY_STATUS_ON],
 ]);
-function _(e) {
+function E(e) {
     return A.get(e) ?? C.ACTIVITY_STATUS_OFF;
 }
-function T(e, t) {
+function f(e, t) {
     if (e === t) return null;
-    let n = E(e),
-        i = E(t);
+    let n = _(e),
+        i = _(t);
     if (n < 0 || i < 0) return null;
     let r = i < n ? "restricting" : "expanding",
-        s = (0, d.Kk)(),
-        l = c.Ay.getFlattenedGuildIds(),
-        u =
+        l = (0, u.Kk)(),
+        s = c.Ay.getFlattenedGuildIds(),
+        d =
             (e === C.ACTIVITY_STATUS_OFF && t === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS) ||
             (e === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === C.ACTIVITY_STATUS_OFF)
                 ? "large_only"
@@ -45,13 +45,13 @@ function T(e, t) {
                     (e === C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS && t === C.ACTIVITY_STATUS_ON)
                   ? "small_only"
                   : "all",
-        h = l.filter((e) => {
+        h = s.filter((e) => {
             if (null == o.A.getGuild(e)) return !1;
-            let t = s.has(e);
+            let t = l.has(e);
             if (("restricting" === r && t) || ("expanding" === r && !t)) return !1;
-            if ("all" === u) return !0;
+            if ("all" === d) return !0;
             let n = a.A.getMemberCount(e);
-            return null == n ? "restricting" === r : "large_only" === u ? n > 200 : n <= 200;
+            return null == n ? "restricting" === r : "large_only" === d ? n > 200 : n <= 200;
         });
     return 0 === h.length
         ? null
@@ -73,72 +73,72 @@ n.d(
     {},
     {
         AB: function (e) {
-            return [...e].sort((e, t) => l.A.getScoreWithoutFetchingLatest(t) - l.A.getScoreWithoutFetchingLatest(e));
+            return [...e].sort((e, t) => s.A.getScoreWithoutFetchingLatest(t) - s.A.getScoreWithoutFetchingLatest(e));
         },
         AI: h,
         Xc: function (e) {
             switch (e) {
                 case C.ACTIVITY_STATUS_OFF:
-                    return u.intl.string(u.t.FzgQna).toLowerCase();
+                    return d.intl.string(d.t.FzgQna).toLowerCase();
                 case C.ACTIVITY_STATUS_ON_FOR_LARGE_GUILDS:
-                    return u.intl.string(u.t["1hvuGH"]).toLowerCase();
+                    return d.intl.string(d.t["1hvuGH"]).toLowerCase();
                 case C.ACTIVITY_STATUS_ON:
-                    return u.intl.string(u.t.fQc5la).toLowerCase();
+                    return d.intl.string(d.t.fQc5la).toLowerCase();
                 default:
                     return "";
             }
         },
         ae: function (e, t) {
             return {
-                title: u.intl.string(e ? u.t.jRx1Aa : u.t.S0Y0bh),
-                subtitle: u.intl.format(e ? u.t.Fs96LO : u.t.GcoYX8, { settingName: t }),
-                confirmText: u.intl.string(e ? u.t["4DM5HJ"] : u.t.WRrDtI),
-                toastContent: u.intl.string(e ? u.t.AdpgML : u.t["Q7E+QF"]),
+                title: d.intl.string(e ? d.t.jRx1Aa : d.t.S0Y0bh),
+                subtitle: d.intl.format(e ? d.t.Fs96LO : d.t.GcoYX8, { settingName: t }),
+                confirmText: d.intl.string(e ? d.t["4DM5HJ"] : d.t.WRrDtI),
+                toastContent: d.intl.string(e ? d.t.AdpgML : d.t["Q7E+QF"]),
             };
         },
-        g8: T,
+        g8: f,
         gF: function (e, t) {
-            let n = (0, d.Kk)(),
+            let n = (0, u.Kk)(),
                 i = new Set(t);
             if ("restricting" === e) {
                 let e = new Set([...n, ...i]);
-                s.JG.updateSetting([...e]);
+                l.JG.updateSetting([...e]);
             } else {
                 let e = [...n].filter((e) => !i.has(e));
-                s.JG.updateSetting(e);
+                l.JG.updateSetting(e);
             }
         },
         gS: function (e, t) {
-            let n = _(t),
-                i = s._Z.getSetting();
-            if (i === n || E(_(e)) > E(n) != E(i) > E(n)) return null;
-            let l = T(i, n);
-            if (null == l) return null;
+            let n = E(t),
+                i = l._Z.getSetting();
+            if (i === n || _(E(e)) > _(n) != _(i) > _(n)) return null;
+            let s = f(i, n);
+            if (null == s) return null;
             let a = (function (e) {
                 switch (e) {
                     case r.KP.FRIENDS_AND_ALL_GUILDS:
-                        return u.intl.string(u.t.Boxc8R).toLowerCase();
+                        return d.intl.string(d.t.Boxc8R).toLowerCase();
                     case r.KP.FRIENDS_AND_SMALL_GUILDS:
-                        return u.intl.string(u.t.YOIKBt).toLowerCase();
+                        return d.intl.string(d.t.YOIKBt).toLowerCase();
                     case r.KP.FRIENDS_ONLY:
-                        return u.intl.string(u.t.u0nlJv).toLowerCase();
+                        return d.intl.string(d.t.u0nlJv).toLowerCase();
                     default:
                         return "";
                 }
             })(t);
             return {
-                affectedGuildIds: l.affectedGuildIds,
-                direction: l.direction,
+                affectedGuildIds: s.affectedGuildIds,
+                direction: s.direction,
                 settingName: a,
                 mappedActivityValue: n,
             };
         },
         vz: function (e, t) {
             return {
-                title: u.intl.string(e ? u.t.eYDA7D : u.t["9jYwjo"]),
-                subtitle: u.intl.format(e ? u.t["c5/jDc"] : u.t.ajzh8S, { settingName: t }),
-                confirmText: u.intl.string(e ? u.t["6uPZV1"] : u.t.a9PIyD),
-                toastContent: u.intl.string(e ? u.t.AdpgML : u.t["Q7E+QF"]),
+                title: d.intl.string(e ? d.t.eYDA7D : d.t["9jYwjo"]),
+                subtitle: d.intl.format(e ? d.t["c5/jDc"] : d.t.ajzh8S, { settingName: t }),
+                confirmText: d.intl.string(e ? d.t["6uPZV1"] : d.t.a9PIyD),
+                toastContent: d.intl.string(e ? d.t.AdpgML : d.t["Q7E+QF"]),
             };
         },
     },

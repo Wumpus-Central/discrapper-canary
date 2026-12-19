@@ -1,8 +1,8 @@
 n.d(t, { A: () => a });
 var i = n(448388),
     r = n(668279),
-    s = n(366811),
-    l = n(976860);
+    l = n(366811),
+    s = n(976860);
 n(652215);
 let a = new (class {
     unlistenHistory;
@@ -13,21 +13,21 @@ let a = new (class {
     timer = -1;
     connected = !1;
     initialize() {
-        (this.cleanup(), (this.unlistenHistory = (0, l.JK)().listen(this.handleRouteChange)));
-        let { pathname: e } = (0, l.JK)().location;
-        (s.A.getState().resetPath(e),
-            (this.unlistenKeyboardChange = s.A.subscribe(this.handleKeybindRouteChange)),
+        (this.cleanup(), (this.unlistenHistory = (0, s.JK)().listen(this.handleRouteChange)));
+        let { pathname: e } = (0, s.JK)().location;
+        (l.A.getState().resetPath(e),
+            (this.unlistenKeyboardChange = l.A.subscribe(this.handleKeybindRouteChange)),
             i.A.addChangeListener(this.handleConnectionChange));
     }
     handleConnectionChange = () => {
         let e = i.A.isConnected(),
             t = e && !this.connected;
         ((this.connected = e),
-            t && ((this.routeChangeCount = 0), this.executeRouteRewrites((0, l.JK)().location, "REPLACE")));
+            t && ((this.routeChangeCount = 0), this.executeRouteRewrites((0, s.JK)().location, "REPLACE")));
     };
     handleRouteChange = (e, t) => {
         if ("POP" !== t && this.executeRouteRewrites(e, t)) return;
-        let n = s.A.getState();
+        let n = l.A.getState();
         for (let i of (n.basePath !== e.pathname && n.resetPath(e.pathname), this.listeners))
             try {
                 i(e, t);
@@ -39,15 +39,15 @@ let a = new (class {
     executeRouteRewrites(e, t) {
         if (((this.routeChangeCount += 1), this.routeChangeCount < 10))
             for (let n of this.rewrites) {
-                let i = (0, l.JK)().location.pathname,
-                    s = n(e, t);
-                if (null != s)
+                let i = (0, s.JK)().location.pathname,
+                    l = n(e, t);
+                if (null != l)
                     return (
                         (0, r.A)({
                             message: "RouteManager.handleRouteChange: A route rewrite is replacing the current route",
-                            data: { replacePath: s.path, previousPath: i },
+                            data: { replacePath: l.path, previousPath: i },
                         }),
-                        (0, l.bG)(s.path, s.state),
+                        (0, s.bG)(l.path, l.state),
                         !0
                     );
             }
@@ -60,8 +60,8 @@ let a = new (class {
     };
     flushRoute = () => {
         clearTimeout(this.timer);
-        let e = s.A.getState();
-        null != e.path && (0, l.pX)(e.path);
+        let e = l.A.getState();
+        null != e.path && (0, s.pX)(e.path);
     };
     cleanup() {
         (this.unlistenHistory?.(),
@@ -72,15 +72,15 @@ let a = new (class {
     }
     addRouteChangeListener(e) {
         return (
-            null != this.unlistenHistory && e((0, l.JK)().location, "REPLACE"),
+            null != this.unlistenHistory && e((0, s.JK)().location, "REPLACE"),
             this.listeners.add(e),
             () => this.removeRouteChangeListener(e)
         );
     }
     addRouteRewriter(e) {
         if (null != this.unlistenHistory) {
-            let t = e((0, l.JK)().location, (0, l.JK)().action);
-            null != t && (0, l.bG)(t.path, t.state);
+            let t = e((0, s.JK)().location, (0, s.JK)().action);
+            null != t && (0, s.bG)(t.path, t.state);
         }
         return (this.rewrites.add(e), () => this.removeRouteRewriter(e));
     }
@@ -91,6 +91,6 @@ let a = new (class {
         this.rewrites.delete(e);
     }
     getHistory() {
-        return (0, l.JK)();
+        return (0, s.JK)();
     }
 })();

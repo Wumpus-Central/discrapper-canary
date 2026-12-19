@@ -1,7 +1,7 @@
 var i,
     r = n(945810),
-    s = (((i = {}).ORBS = "orbs"), (i.DISCOUNT = "discount"), i);
-let l = (0, r.mj)({
+    l = (((i = {}).ORBS = "orbs"), (i.DISCOUNT = "discount"), i);
+let s = (0, r.mj)({
     name: "2026-07-premium-referral-incentives",
     kind: "user",
     defaultConfig: { referralRewardType: null, useAltReferralCardArt: !1 },
@@ -18,13 +18,13 @@ n.d(
     {},
     {
         xR: function (e) {
-            let t = l.useConfig({ location: e });
+            let t = s.useConfig({ location: e });
             return {
                 referralRewardType: t.referralRewardType,
                 useAltReferralCardArt: t.useAltReferralCardArt,
                 isInReferralIncentivesTreatment: null != t.referralRewardType,
             };
         },
-        xb: s,
+        xb: l,
     },
 );

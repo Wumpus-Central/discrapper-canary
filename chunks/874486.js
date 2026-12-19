@@ -1,40 +1,40 @@
 var i = n(855986),
     r = n(73153),
-    s = n(46653),
-    l = n(415677),
+    l = n(46653),
+    s = n(415677),
     a = n(3137),
     o = n(559908);
 let c = { unlockedAchievements: {} },
-    d = { ...c };
-class u extends i.Ay.PersistedStore {
+    u = { ...c };
+class d extends i.Ay.PersistedStore {
     static displayName = "PoggermodeAchievementStore";
     static persistKey = "PoggermodeAchievementStore";
     initialize(e) {
-        this.waitFor(s.default, a.A, o.Ay);
+        this.waitFor(l.default, a.A, o.Ay);
         let t = e ?? { ...c };
-        for (let e in t) d[e] = t[e];
+        for (let e in t) u[e] = t[e];
     }
     getState() {
-        return d;
+        return u;
     }
     getAllUnlockedAchievements() {
-        return d.unlockedAchievements;
+        return u.unlockedAchievements;
     }
     getUnlocked(e) {
-        return d.unlockedAchievements[e] ?? null;
+        return u.unlockedAchievements[e] ?? null;
     }
 }
-let h = new u(r.h, {
+let h = new d(r.h, {
     POGGERMODE_ACHIEVEMENT_UNLOCK: function (e) {
         let { achievementId: t } = e;
         if (!a.A.isEnabled()) return !1;
-        null != d.unlockedAchievements[t] ||
-            ((d.unlockedAchievements = {
-                ...d.unlockedAchievements,
+        null != u.unlockedAchievements[t] ||
+            ((u.unlockedAchievements = {
+                ...u.unlockedAchievements,
                 [t]: { achievementId: t, dateUnlocked: Date.now() },
             }),
             setTimeout(() => {
-                (0, l.U)(t, !0);
+                (0, s.U)(t, !0);
             }, 2e3));
     },
 });

@@ -10,8 +10,8 @@ var n = l(477900),
     c = l(834730),
     f = l(43990),
     h = l(289873),
-    m = l(534514),
-    g = l(890497),
+    g = l(534514),
+    m = l(890497),
     p = l(300344),
     v = l(614733),
     b = l(904363),
@@ -28,8 +28,8 @@ function E(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return e?.required === !0 && ("secret" !== e.type || !t);
 }
-var P = l(934375),
-    I = l(513425),
+var I = l(934375),
+    P = l(513425),
     N = l(596556),
     T = l(817784),
     L = l(146587),
@@ -73,7 +73,7 @@ function F(e) {
                 return l;
             }, [t])),
             r.useMemo(() => ({ allOptions: a, runningIds: l.split(",") }), [a, l])),
-        [h, m] = r.useState(""),
+        [h, g] = r.useState(""),
         p = r.useMemo(() => {
             let e, t, l, n;
             return (
@@ -90,7 +90,7 @@ function F(e) {
                 (0, $.U5)([...t, ...n], s)
             );
         }, [c, h, f, s]);
-    return (0, n.jsx)(g.Z, {
+    return (0, n.jsx)(m.Z, {
         ...d,
         selectionMode: "multiple",
         wrapTags: !0,
@@ -99,9 +99,9 @@ function F(e) {
         options: p,
         maxOptionsVisible: o,
         customMatchSorter: H,
-        onQueryChange: (e) => m(e.target.value),
+        onQueryChange: (e) => g(e.target.value),
         onSelectionChange: (e) => {
-            (m(""), u(e));
+            (g(""), u(e));
         },
     });
 }
@@ -120,8 +120,8 @@ function B(e) {
             onPickingEmptyChange: f,
         } = e,
         h = r.useMemo(() => (Array.isArray(a) ? a : []), [a]),
-        m = Array.isArray(a) && 0 === a.length && !s,
-        g = r.useId(),
+        g = Array.isArray(a) && 0 === a.length && !s,
+        m = r.useId(),
         p = t.key === D.B;
     return (0, n.jsxs)(R.B, {
         gap: 8,
@@ -143,14 +143,14 @@ function B(e) {
                 value: h,
                 disabled: o,
                 "aria-invalid": s,
-                "aria-errormessage": s ? g : void 0,
+                "aria-errormessage": s ? m : void 0,
                 onChange: (e) => {
                     (f(0 === e.length), d(e));
                 },
             }),
             s
                 ? (0, n.jsx)(c.E, {
-                      id: g,
+                      id: m,
                       variant: "body-xs/normal",
                       color: "text-feedback-critical",
                       role: "alert",
@@ -159,7 +159,7 @@ function B(e) {
                 : null,
             (0, n.jsx)(u.S, {
                 label: L.intl.string(p ? T.default.dbuk9m : T.default["4I6yiG"]),
-                checked: m,
+                checked: g,
                 disabled: o,
                 onChange: (e) => {
                     (f(!e), d([]));
@@ -175,7 +175,7 @@ function Z(e) {
     let {
             projectId: t,
             scopeKeys: l,
-            note: g,
+            note: m,
             notifyAgent: p = !1,
             isPreview: v = !1,
             onSaved: b,
@@ -225,17 +225,17 @@ function Z(e) {
         eh = r.useCallback((e, t) => {
             (et(null), U((l) => ({ ...l, secrets: { ...l.secrets, [e]: t } })));
         }, []),
-        em = r.useMemo(() => q?.schema ?? [], [q]),
-        eg = (0, $.Tj)(t, v);
+        eg = r.useMemo(() => q?.schema ?? [], [q]),
+        em = (0, $.Tj)(t, v);
     function ep(e) {
         return G.values[e.key] ?? q?.values[e.key];
     }
     let ev = r.useMemo(
             () =>
-                (q?.secrets ?? []).map((e) => ({ ...e, def: em.find((t) => t.key === e.name && "secret" === t.type) })),
-            [em, q],
+                (q?.secrets ?? []).map((e) => ({ ...e, def: eg.find((t) => t.key === e.name && "secret" === t.type) })),
+            [eg, q],
         ),
-        eb = em.filter((e) => "secret" !== e.type),
+        eb = eg.filter((e) => "secret" !== e.type),
         ex = new Map(ev.map((e) => [e.name, e])),
         ey = (0, C.CK)(l).filter((e) => eb.some((t) => t.key === e) || ex.has(e)),
         ej = ey.length > 0,
@@ -243,8 +243,8 @@ function Z(e) {
         eA = r.useMemo(() => {
             let e = {};
             for (let [t, l] of Object.entries(G.secrets)) "" !== l.trim() && (e[t] = l.trim());
-            return { ...(0, _.DG)(q, G.values), ...(0, _.mU)(em, e) };
-        }, [G, em, q]),
+            return { ...(0, _.DG)(q, G.values), ...(0, _.mU)(eg, e) };
+        }, [G, eg, q]),
         ew = ej && null != q ? (0, M.ue)(ey, q, { values: G.values, secrets: G.secrets }) : null,
         e_ = (0, M.eX)((ew ?? []).filter((e) => e.needed).map((e) => e.label));
     function eS(e) {
@@ -258,11 +258,11 @@ function Z(e) {
     }
     let eC = (ek?.valueKeys ?? []).map((e) => eb.find((t) => t.key === e)).find((e) => null != e && null != eS(e)),
         eE = null == eC ? null : eC.key,
-        eP = null != eE,
-        eI = em.some((e) => "game" === e.type && !0 === eo[e.key]),
-        eN = (null != eA.values || null != eA.secrets || eP) && !eI,
+        eI = null != eE,
+        eP = eg.some((e) => "game" === e.type && !0 === eo[e.key]),
+        eN = (null != eA.values || null != eA.secrets || eI) && !eP,
         eT = r.useCallback(async () => {
-            if (eI) return !1;
+            if (eP) return !1;
             if (null != eE) return (er(!0), ea(eE), document.getElementById(`${es}-${eE}`)?.focus(), !1);
             if (!eN || J) return !0;
             (Y(!0), et(null));
@@ -271,7 +271,7 @@ function Z(e) {
             function n(e) {
                 (!(function (e, t) {
                     let { rebuildRequired: l, notifyAgent: n, incomplete: r = !1 } = t;
-                    n || I.A.hasPendingSettingsRequest(e)
+                    n || P.A.hasPendingSettingsRequest(e)
                         ? r || (0, N.dv)(e, L.intl.string(T.default["08bsJL"]), void 0, { queueBehindTurn: !0 })
                         : l && (0, S.ss)(e);
                 })(t, { rebuildRequired: e, notifyAgent: p, incomplete: l }),
@@ -319,11 +319,11 @@ function Z(e) {
                     );
                 return (n(t.value.rebuildRequired), U(z), V({}), er(!1), !0);
             } catch (e) {
-                return (et((0, P.qr)(e, em)), !1);
+                return (et((0, I.qr)(e, eg)), !1);
             } finally {
                 Y(!1);
             }
-        }, [eN, eE, G, es, eI, p, b, t, D, J, em, e_, eA]);
+        }, [eN, eE, G, es, eP, p, b, t, D, J, eg, e_, eA]);
     function eL(e) {
         let t = [
             e?.hint != null && "" !== e.hint ? e.hint : void 0,
@@ -433,7 +433,7 @@ function Z(e) {
                       {
                           projectId: t,
                           isPreview: v,
-                          guildId: eg,
+                          guildId: em,
                           def: e,
                           heading: l,
                           hint: i,
@@ -460,7 +460,7 @@ function Z(e) {
                 u = null != e.hint && "" !== e.hint,
                 { markId: c, helpId: f } = (0, k.x)(t),
                 h = [s ? null : c, u ? f : null].filter((e) => null != e).join(" "),
-                m = {
+                g = {
                     id: t,
                     name: e.key,
                     required: s,
@@ -478,7 +478,7 @@ function Z(e) {
                         (0, n.jsx)(k.A, { fieldId: t, label: e.label, help: e.hint, optional: !s }),
                         !0 === e.multiline
                             ? (0, n.jsx)(o.f, {
-                                  ...m,
+                                  ...g,
                                   error: a,
                                   value: "string" == typeof r ? r : "",
                                   rows: 6,
@@ -487,7 +487,7 @@ function Z(e) {
                                   showCharacterCount: !0,
                               })
                             : (0, n.jsx)(d.k, {
-                                  ...m,
+                                  ...g,
                                   autoComplete: "off",
                                   error: (en ? eS(e) : void 0) ?? a,
                                   value: Array.isArray(r) ? r.join(", ") : null == r ? "" : String(r),
@@ -644,8 +644,8 @@ function Z(e) {
         eF = (0, n.jsxs)("div", {
             className: ej ? K.kP : K.Ek,
             children: [
-                null != g && "" !== g
-                    ? (0, n.jsx)(A.A, { text: g, variant: "body-sm/normal", color: "text-default", shortLinks: ej })
+                null != m && "" !== m
+                    ? (0, n.jsx)(A.A, { text: m, variant: "body-sm/normal", color: "text-default", shortLinks: ej })
                     : null,
                 null == q
                     ? (0, n.jsx)("div", { className: K.kZ, children: (0, n.jsx)(h.y, {}) })
@@ -675,7 +675,7 @@ function Z(e) {
                                               (0, n.jsxs)("div", {
                                                   className: K.uT,
                                                   children: [
-                                                      (0, n.jsx)(m.D, {
+                                                      (0, n.jsx)(g.D, {
                                                           variant: "heading-sm/semibold",
                                                           id: eu,
                                                           children: L.intl.string(T.default["I+6HlE"]),
@@ -718,7 +718,7 @@ function Z(e) {
             valueCount: eb.length,
             secretCount: ev.length,
             canSave: eN,
-            invalid: eI,
+            invalid: eP,
             saving: J,
             isScoped: ej,
             progress: null == ew ? null : { filled: ew.filter((e) => e.filled).length, total: ew.length },
@@ -743,12 +743,12 @@ function V(e) {
             onQueryChange: f,
             matchSorterOptions: h,
         } = e,
-        m = (0, $.TN)(i),
+        g = (0, $.TN)(i),
         p = (0, $.Sj)(u, i, (e) => ({ id: e, value: e, label: e })),
         v = {
             label: t.label,
             hideLabel: null != l,
-            options: !0 === t.multiple ? (0, $.U5)(p, m) : p,
+            options: !0 === t.multiple ? (0, $.U5)(p, g) : p,
             placeholder: o,
             onQueryChange: f,
             matchSorterOptions: h,
@@ -761,14 +761,14 @@ function V(e) {
         children: [
             l,
             !0 === t.multiple
-                ? (0, n.jsx)(g.Z, {
+                ? (0, n.jsx)(m.Z, {
                       ...v,
                       selectionMode: "multiple",
                       wrapTags: !0,
-                      value: m,
+                      value: g,
                       onSelectionChange: (e) => s(e ?? []),
                   })
-                : (0, n.jsx)(g.Z, { ...v, selectionMode: "single", value: m[0], onSelectionChange: (e) => s(e ?? "") }),
+                : (0, n.jsx)(m.Z, { ...v, selectionMode: "single", value: g[0], onSelectionChange: (e) => s(e ?? "") }),
             null != d
                 ? (0, n.jsx)(c.E, { variant: "body-xs/normal", color: "text-feedback-warning", children: d })
                 : null,

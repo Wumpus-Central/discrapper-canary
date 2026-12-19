@@ -1,9 +1,9 @@
-var o,
-    l =
-        (((o = {}).POPOUT = "POPOUT"),
-        (o.MODAL_V2 = "MODAL_V2"),
-        (o.SIDEBAR = "SIDEBAR"),
-        (o.VIDEO_TILE_BACKGROUND = "VIDEO_TILE_BACKGROUND"),
-        (o.EMBED = "EMBED"),
-        o);
-r.d(t, {}, { d: l });
+var n,
+    o =
+        (((n = {}).POPOUT = "POPOUT"),
+        (n.MODAL_V2 = "MODAL_V2"),
+        (n.SIDEBAR = "SIDEBAR"),
+        (n.VIDEO_TILE_BACKGROUND = "VIDEO_TILE_BACKGROUND"),
+        (n.EMBED = "EMBED"),
+        n);
+l.d(r, {}, { d: o });

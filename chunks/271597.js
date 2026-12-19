@@ -1,17 +1,17 @@
 var i = n(477900);
 n(582128);
 var r = n(192308),
-    s = n(792852),
-    l = n(696016);
+    l = n(792852),
+    s = n(696016);
 n.d(
     t,
     {},
     {
         p: function (e) {
             let { analyticsLocations: t, initialEditingClipId: a, selectedGameId: o } = e,
-                { resetAll: c, setGameFacet: d } = s.P.getState();
+                { resetAll: c, setGameFacet: u } = l.P.getState();
             (c(),
-                null != o && d(o),
+                null != o && u(o),
                 (0, r.mM)(
                     async () => {
                         let { default: e } = await Promise.all([
@@ -60,7 +60,7 @@ n.d(
                         ]).then(n.bind(n, 526452));
                         return (n) => (0, i.jsx)(e, { analyticsLocations: t, initialEditingClipId: a, ...n });
                     },
-                    { modalKey: l.nm },
+                    { modalKey: s.nm },
                 ));
         },
     },

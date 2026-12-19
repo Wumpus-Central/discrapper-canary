@@ -1,4 +1,4 @@
-i.r(
+n.r(
     (e.exports = {
         badge: "badge_4guu7-",
         label: "label_4guu7-",

@@ -526,10 +526,10 @@ function k(e) {
                 return { ...l, mutedSpeakerIds: t ? [...n, e] : n };
             });
         }, []),
-        e2 = a.useCallback((e) => {
+        e7 = a.useCallback((e) => {
             H((t) => ({ ...t, applicationVolume: (0, c.pX)(e) }));
         }, []),
-        e7 = a.useCallback((e) => {
+        e2 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
         e4 = a.useMemo(
@@ -593,9 +593,9 @@ function k(e) {
                 setSpeakerMuted: e9,
                 speakerMuteSupported: _,
                 applicationVolume: el,
-                setApplicationVolume: e2,
+                setApplicationVolume: e7,
                 soundboardVolume: en,
-                setSoundboardVolume: e7,
+                setSoundboardVolume: e2,
                 getEditedClip: e$,
                 tracks: eR,
                 addTextTrack: eM,
@@ -650,9 +650,9 @@ function k(e) {
                 e9,
                 _,
                 el,
-                e2,
-                en,
                 e7,
+                en,
+                e2,
                 e$,
                 eR,
                 eM,
