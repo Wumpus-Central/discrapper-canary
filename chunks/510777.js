@@ -9522,7 +9522,7 @@ let cx = o.memo(function (e) {
             let e = requestAnimationFrame(() => {
                 ((ef.current = !0),
                     (function (e) {
-                        if (null == e) return !1;
+                        if (null == e || !e.ownerDocument.hasFocus()) return !1;
                         let t = e.ownerDocument.activeElement;
                         return (
                             null == t ||

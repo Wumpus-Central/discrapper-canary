@@ -1,11 +1,11 @@
-(n.d(t, { oI: () => eb, cT: () => eh }), n(323874), n(14289), n(35956));
+(n.d(t, { oI: () => ev, cT: () => eg }), n(323874), n(14289), n(35956));
 var r = n(477900),
     l = n(582128),
     u = n(503698),
     s = n.n(u),
     o = n(727522),
-    a = n(134559),
-    i = n(855986),
+    i = n(134559),
+    a = n(855986),
     c = n(289873),
     d = n(765548),
     f = n(477754),
@@ -13,7 +13,7 @@ var r = n(477900),
     p = n(559447),
     E = n(645131),
     h = n(296872);
-let g = (0, i.UT)(E.A, {
+let g = (0, a.UT)(E.A, {
     getQueryId: (e) => (null != e ? `embedded-app-csp:${e}` : null),
     get: (e) => (null != e ? E.A.getPolicy(e) : null),
     load: async (e) => {
@@ -25,8 +25,8 @@ var b = n(115560),
     S = n(534514),
     x = n(834730),
     y = n(43990),
-    j = n(146587),
-    A = n(919549);
+    A = n(146587),
+    j = n(919549);
 function w(e) {
     let { popup: t, onOpenPopup: n } = e,
         l = (function (e) {
@@ -34,38 +34,38 @@ function w(e) {
                 case "idle":
                     return null;
                 case "waiting":
-                    return j.intl.string(j.t.HQciZk);
+                    return A.intl.string(A.t.HQciZk);
                 case "closed":
-                    return j.intl.string(j.t.FCbNa3);
+                    return A.intl.string(A.t.FCbNa3);
                 case "blocked":
-                    return j.intl.string(j.t["3horqQ"]);
+                    return A.intl.string(A.t["3horqQ"]);
             }
         })(t);
     return (0, r.jsx)("div", {
-        className: A.G,
+        className: j.G,
         children: (0, r.jsxs)(v.B, {
-            className: A.Q,
+            className: j.Q,
             direction: "vertical",
             align: "center",
             gap: 12,
             children: [
-                (0, r.jsx)(S.D, { variant: "heading-lg/semibold", children: j.intl.string(j.t.WtSSb8) }),
+                (0, r.jsx)(S.D, { variant: "heading-lg/semibold", children: A.intl.string(A.t.WtSSb8) }),
                 (0, r.jsx)(x.E, {
                     variant: "body-md/normal",
                     color: "text-muted",
-                    children: j.intl.string(j.t.Jecn0l),
+                    children: A.intl.string(A.t.Jecn0l),
                 }),
                 (0, r.jsx)(y.$, {
                     variant: "primary",
                     text: (function (e) {
                         switch (e) {
                             case "idle":
-                                return j.intl.string(j.t.JR4xVI);
+                                return A.intl.string(A.t.JR4xVI);
                             case "waiting":
-                                return j.intl.string(j.t["4we2oA"]);
+                                return A.intl.string(A.t["4we2oA"]);
                             case "closed":
                             case "blocked":
-                                return j.intl.string(j.t["+AbHxM"]);
+                                return A.intl.string(A.t["+AbHxM"]);
                         }
                     })(t),
                     onClick: n,
@@ -90,28 +90,28 @@ let I = (0, R.mj)({
 });
 var O = n(676279);
 let N = new Set(),
-    C = new Set();
-function L(e) {
-    if (!N.has(e)) for (let t of (N.add(e), C)) t();
+    M = new Set();
+function T(e) {
+    if (!N.has(e)) for (let t of (N.add(e), M)) t();
 }
-function M(e) {
+function C(e) {
     return (
-        C.add(e),
+        M.add(e),
         () => {
-            C.delete(e);
+            M.delete(e);
         }
     );
 }
-function _(e, t, n) {
+function L(e, t, n) {
     return `${e}/.discord/storage-access/${t}?host=${encodeURIComponent(n.location.origin)}`;
 }
-let T = { status: "ready" },
+let _ = { status: "ready" },
     k = { status: "checking" };
 var P = n(731640),
-    U = n(182025),
-    $ = n(267102),
-    D = n(440454),
-    F = n(484697),
+    F = n(182025),
+    U = n(267102),
+    $ = n(440454),
+    D = n(484697),
     H = n(413599),
     W = n(203982);
 let G = (0, R.mj)({
@@ -127,25 +127,33 @@ var Q = n(851907),
     K = n(712687),
     V = n(652215),
     J = n(775602);
-let Z = new Set(["button", "checkbox", "color", "file", "image", "radio", "range", "reset", "submit"]),
-    q = (0, Y.debounce)((e) => {
-        setTimeout(() => {
-            e.current?.focus();
-        }, 0);
-    }, 50),
-    z = ["allow-pointer-lock", "allow-scripts", "allow-same-origin", "allow-forms"];
-var ee = n(333007),
-    et = n(866665),
-    en = n(955418),
-    er = n(533550);
-function el(e) {
-    let { iframeId: t } = e,
-        n = l.useSyncExternalStore(en.SV, en.NO);
-    if ((l.useEffect(() => () => (0, en.ny)(t), [t]), null == n || n.iframeId !== t)) return null;
-    let u = (0, F.fl)(t);
-    return null == u ? null : ee.createPortal((0, r.jsx)(eu, { tooltip: n, iframe: u }), u.ownerDocument.body);
+let Z = new Set(["button", "checkbox", "color", "file", "image", "radio", "range", "reset", "submit"]);
+function q(e) {
+    return (
+        null != e &&
+        "isContentEditable" in e &&
+        (!!e.isContentEditable ||
+            "textbox" === e.getAttribute("role") ||
+            "TEXTAREA" === e.tagName ||
+            ("INPUT" === e.tagName && !Z.has(e.type)))
+    );
 }
+let z = (0, Y.debounce)((e) => {
+        setTimeout(e, 0);
+    }, 50),
+    ee = ["allow-pointer-lock", "allow-scripts", "allow-same-origin", "allow-forms"];
+var et = n(333007),
+    en = n(866665),
+    er = n(955418),
+    el = n(533550);
 function eu(e) {
+    let { iframeId: t } = e,
+        n = l.useSyncExternalStore(er.SV, er.NO);
+    if ((l.useEffect(() => () => (0, er.ny)(t), [t]), null == n || n.iframeId !== t)) return null;
+    let u = (0, D.fl)(t);
+    return null == u ? null : et.createPortal((0, r.jsx)(es, { tooltip: n, iframe: u }), u.ownerDocument.body);
+}
+function es(e) {
     let { tooltip: t, iframe: n } = e,
         [, u] = l.useReducer((e) => e + 1, 0);
     l.useLayoutEffect(() => {
@@ -153,29 +161,29 @@ function eu(e) {
     }, []);
     let s = n.getBoundingClientRect(),
         o = s.left + Math.min(Math.max(t.x, 0), s.width),
-        a = s.top + Math.min(Math.max(t.y, 0), s.height);
-    return (0, r.jsx)(et.m, {
+        i = s.top + Math.min(Math.max(t.y, 0), s.height);
+    return (0, r.jsx)(en.m, {
         text: t.text,
         keyboardShortcut: t.shortcut,
         position: t.position ?? "top",
         align: t.align ?? "center",
         forceOpen: !0,
-        positionKey: `${o},${a}`,
-        children: (0, r.jsx)("span", { className: er.Y, style: { left: o, top: a } }),
+        positionKey: `${o},${i}`,
+        children: (0, r.jsx)("span", { className: el.Y, style: { left: o, top: i } }),
     });
 }
-var es = n(673953),
-    eo = n(342296),
+var eo = n(673953),
+    ei = n(342296),
     ea = n(777977),
-    ei = n(504115);
-function ec(e) {
+    ec = n(504115);
+function ed(e) {
     let { iframeId: t } = e,
         n = l.useSyncExternalStore(ea.$P, ea.Eh);
     if ((l.useEffect(() => () => (0, ea.OR)(t), [t]), null == n || n.iframeId !== t)) return null;
-    let u = (0, F.fl)(t);
-    return null == u ? null : ee.createPortal((0, r.jsx)(ed, { popout: n, iframe: u }), u.ownerDocument.body);
+    let u = (0, D.fl)(t);
+    return null == u ? null : et.createPortal((0, r.jsx)(ef, { popout: n, iframe: u }), u.ownerDocument.body);
 }
-function ed(e) {
+function ef(e) {
     let { popout: t, iframe: n } = e,
         u = l.useRef(null),
         [, s] = l.useReducer((e) => e + 1, 0);
@@ -190,9 +198,9 @@ function ed(e) {
             }
         }, [n, t.iframeId]));
     let o = n.getBoundingClientRect(),
-        a = o.left + Math.min(Math.max(t.x, 0), o.width),
-        i = o.top + Math.min(Math.max(t.y, 0), o.height);
-    return (0, r.jsx)(eo.A, {
+        i = o.left + Math.min(Math.max(t.x, 0), o.width),
+        a = o.top + Math.min(Math.max(t.y, 0), o.height);
+    return (0, r.jsx)(ei.A, {
         userId: t.userId,
         guildId: t.guildId,
         channelId: t.channelId,
@@ -200,44 +208,45 @@ function ed(e) {
         shouldShow: !0,
         position: "right",
         align: "top",
-        appContext: (0, es.cH)(n),
-        positionKey: `${a},${i}`,
+        appContext: (0, eo.cH)(n),
+        positionKey: `${i},${a}`,
         clickTrap: !0,
         onRequestClose: () => (0, ea.OR)(t.iframeId),
-        children: () => (0, r.jsx)("span", { ref: u, className: ei.Y, style: { left: a, top: i } }),
+        children: () => (0, r.jsx)("span", { ref: u, className: ec.Y, style: { left: i, top: a } }),
     });
 }
-var ef = n(809685),
-    em = n(429582),
-    ep = n(698398);
-let eE = "autoplay; encrypted-media",
-    eh = { background: "transparent", colorScheme: "normal" };
-function eg(e) {
+var em = n(809685),
+    ep = n(429582),
+    eE = n(698398);
+let eh = "autoplay; encrypted-media",
+    eg = { background: "transparent", colorScheme: "normal" };
+function eb(e) {
     let {
             url: t,
             className: n,
             style: u,
             shouldRefocus: s,
-            queryParams: c,
-            allowPopups: p = !1,
-            referrerPolicy: E = "origin",
-            onLoad: v,
-            onIframeMount: S,
-            onIframeUnmount: x,
-            onGuestReload: y,
+            closeLayersOnBlur: c = s,
+            queryParams: p,
+            allowPopups: E = !1,
+            referrerPolicy: v = "origin",
+            onLoad: S,
+            onIframeMount: x,
+            onIframeUnmount: y,
+            onGuestReload: A,
             contextSource: j,
-            nativeView: A = !1,
+            nativeView: w = !1,
         } = e,
-        w = (0, Q.xi)({}),
-        R = (0, o.useMemoOne)(() => (0, b.A)(), [t]),
-        I = l.useRef(null),
-        [O, N] = l.useState(!1),
-        C = G.useConfig({ location: "EmbedIFrame" }).enabled ? 2 : 1,
-        L = A && !O && (0, em.H9)(C),
-        M = (function (e, t) {
+        R = (0, Q.xi)({}),
+        I = (0, o.useMemoOne)(() => (0, b.A)(), [t]),
+        O = l.useRef(null),
+        [N, M] = l.useState(!1),
+        T = G.useConfig({ location: "EmbedIFrame" }).enabled ? 2 : 1,
+        C = w && !N && (0, ep.H9)(T),
+        L = (function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : window,
                 r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : t,
-                u = (0, i.bG)([J.Ay], () => J.Ay.keyboardModeEnabled),
+                u = (0, a.bG)([J.Ay], () => J.Ay.keyboardModeEnabled),
                 s = (function () {
                     let e = (0, B.re)(
                             (e) =>
@@ -246,10 +255,10 @@ function eg(e) {
                                     return 0 === n.length;
                                 }),
                         ),
-                        t = (0, i.bG)([K.A], () => K.A.isOpen()),
-                        n = (0, i.bG)([X.A], () => X.A.hasLayers()),
+                        t = (0, a.bG)([K.A], () => K.A.isOpen()),
+                        n = (0, a.bG)([X.A], () => X.A.hasLayers()),
                         [r, u] = l.useState(!1),
-                        s = (0, $.aL)();
+                        s = (0, U.aL)();
                     return (
                         l.useEffect(() => {
                             function e() {
@@ -269,8 +278,8 @@ function eg(e) {
                         e || t || r || n
                     );
                 })(),
-                [o, a] = l.useState(!1),
-                c = (0, $.aL)();
+                [o, i] = l.useState(!1),
+                c = (0, U.aL)();
             return (
                 l.useEffect(() => {
                     if (r) return (n.addEventListener("blur", e), () => n.removeEventListener("blur", e));
@@ -281,33 +290,34 @@ function eg(e) {
                 l.useEffect(() => {
                     if (u || !o || !t) return;
                     let { current: r } = e,
-                        l = s;
+                        l = s,
+                        i = null;
                     function a(t) {
-                        let n = t.relatedTarget;
-                        setTimeout(() => {
-                            (null != n && ("BUTTON" !== n.tagName || n.hasAttribute("aria-expanded"))) || l || q(e);
-                        }, 100);
+                        let r = t.relatedTarget;
+                        (null != i && clearTimeout(i),
+                            (i = setTimeout(() => {
+                                ((i = null),
+                                    (null != r && ("BUTTON" !== r.tagName || r.hasAttribute("aria-expanded"))) ||
+                                        l ||
+                                        z(() => {
+                                            if (l) return;
+                                            let { activeElement: t } = n.document;
+                                            t?.tagName === "IFRAME" || q(t) || e.current?.focus();
+                                        }));
+                            }, 100)));
                     }
                     r?.addEventListener("focusout", a);
-                    let { activeElement: i } = n.document;
+                    let { activeElement: c } = n.document;
                     return (
-                        i?.tagName === "IFRAME" ||
-                            (null != i &&
-                                "isContentEditable" in i &&
-                                (i.isContentEditable ||
-                                    "textbox" === i.getAttribute("role") ||
-                                    "TEXTAREA" === i.tagName ||
-                                    ("INPUT" === i.tagName && !Z.has(i.type)))) ||
-                            l ||
-                            r?.focus(),
+                        c?.tagName === "IFRAME" || q(c) || l || r?.focus(),
                         () => {
-                            (r?.removeEventListener("focusout", a), (l = !0));
+                            (null != i && clearTimeout(i), r?.removeEventListener("focusout", a), (l = !0));
                         }
                     );
                 }, [t, o, u, e, n, s]),
-                a
+                i
             );
-        })(I, s && !L, null == w ? window : w, s),
+        })(O, s && !C, null == R ? window : R, c),
         _ = (function (e) {
             let t = (0, h.XF)("useEmbeddedAppCSP"),
                 n = t && null != e ? (0, m.S)(e) : null,
@@ -322,62 +332,62 @@ function eg(e) {
                         : { status: "loading" }
                 : { status: "not-enforced" };
         })(t),
-        T = "ready" === _.status ? (_.policy.thirdPartyFrames ? void 0 : "object-src 'none'") : void 0,
-        k = { ...c, frame_id: R, platform: a.v.DESKTOP, discord_shim: `${C}` },
-        Y = null != t ? `${t}?${new URLSearchParams(k)}` : null,
-        ee = (function (e) {
+        k = "ready" === _.status ? (_.policy.thirdPartyFrames ? void 0 : "object-src 'none'") : void 0,
+        Y = { ...p, frame_id: I, platform: i.v.DESKTOP, discord_shim: `${T}` },
+        Z = null != t ? `${t}?${new URLSearchParams(Y)}` : null,
+        et = (function (e) {
             let { allowPopups: t } = e,
-                n = z;
-            return (t && (n = [...z, "allow-popups", "allow-popups-to-escape-sandbox"]), n.join(" "));
-        })({ allowPopups: p }),
-        [et, er] = l.useState(!1),
-        eu = (0, i.bG)([H.A], () => H.A.theme),
-        es = { ...u };
-    null == es.colorScheme && (es.colorScheme = eu === V.NJ8.LIGHT ? "light" : "dark");
-    let eo = l.useRef(null);
-    function ei(e) {
-        ((0, P.Ww)(R)?.event({ step: U.aY.IFRAME_LOAD }),
-            eo.current === R && ((0, en.ny)(R), (0, ef.ir)(R), (0, ea.OR)(R), y?.(R)),
-            (eo.current = R),
-            null != e.contentWindow && e.contentWindow.postMessage([D.A.HELLO, k], t ?? ""),
-            M(!0),
-            v?.(e));
+                n = ee;
+            return (t && (n = [...ee, "allow-popups", "allow-popups-to-escape-sandbox"]), n.join(" "));
+        })({ allowPopups: E }),
+        [en, el] = l.useState(!1),
+        es = (0, a.bG)([H.A], () => H.A.theme),
+        eo = { ...u };
+    null == eo.colorScheme && (eo.colorScheme = es === V.NJ8.LIGHT ? "light" : "dark");
+    let ei = l.useRef(null);
+    function ec(e) {
+        ((0, P.Ww)(I)?.event({ step: F.aY.IFRAME_LOAD }),
+            ei.current === I && ((0, er.ny)(I), (0, em.ir)(I), (0, ea.OR)(I), A?.(I)),
+            (ei.current = I),
+            null != e.contentWindow && e.contentWindow.postMessage([$.A.HELLO, Y], t ?? ""),
+            L(!0),
+            S?.(e));
     }
-    let ed = l.useRef(null),
-        { colorScheme: ep } = es,
-        eh = (0, d.A)(() =>
-            null != Y ? { src: Y, sandbox: ee, allow: eE, referrerPolicy: E, colorScheme: ep, csp: T } : null,
+    let ef = l.useRef(null),
+        { colorScheme: eE } = eo,
+        eg = (0, d.A)(() =>
+            null != Z ? { src: Z, sandbox: et, allow: eh, referrerPolicy: v, colorScheme: eE, csp: k } : null,
         ),
-        eg = (0, d.A)(ei),
-        eb = (0, d.A)(() => {
+        eb = (0, d.A)(ec),
+        ev = (0, d.A)(() => {
             j.type === f.f.FRAME &&
-                null != Y &&
-                (0, P.zN)(j.frameId)?.event({ step: U.aY.IFRAME_CREATED, iframeId: R, url: Y });
+                null != Z &&
+                (0, P.zN)(j.frameId)?.event({ step: F.aY.IFRAME_CREATED, iframeId: I, url: Z });
         }),
-        ev = l.useCallback(
+        eS = l.useCallback(
             (e) => {
-                if (((I.current = e), null == e)) {
-                    (ed.current?.destroy(), (ed.current = null), (0, F.$9)(R));
+                if (((O.current = e), null == e)) {
+                    (ef.current?.destroy(), (ef.current = null), (0, D.$9)(I));
                     return;
                 }
-                let t = eh();
-                (L &&
+                let t = eg();
+                (C &&
                     null != t &&
-                    ((ed.current = (0, em.xW)(
+                    ((ef.current = (0, ep.xW)(
                         e,
-                        R,
+                        I,
                         t,
-                        () => eg(e),
-                        () => N(!0),
+                        () => eb(e),
+                        () => M(!0),
                     )),
-                    null == ed.current && N(!0)),
-                    (0, F.M7)(R, e),
-                    null != e.contentWindow && (0, F.Yt)(e.contentWindow, R),
-                    eb());
+                    null == ef.current && M(!0)),
+                    (0, D.M7)(I, e),
+                    null != e.contentWindow && (0, D.Yt)(e.contentWindow, I),
+                    ev());
             },
-            [R, L, eh, eg, eb],
+            [I, C, eg, eb, ev],
         );
-    return (l.useEffect(() => () => (0, ef.ir)(R), [R]),
+    return (l.useEffect(() => () => (0, em.ir)(I), [I]),
     !(function (e, t) {
         let {
                 onIframeMount: n,
@@ -386,30 +396,30 @@ function eg(e) {
                 isIframeRetiring: s = !0,
                 contextSource: o,
             } = t,
-            a = l.useRef(n),
-            i = l.useRef(r),
+            i = l.useRef(n),
+            a = l.useRef(r),
             c = l.useRef(u),
             d = l.useRef(s),
             f = l.useRef(o);
         (l.useEffect(() => {
-            ((a.current = n), (i.current = r), (c.current = u), (d.current = s), (f.current = o));
+            ((i.current = n), (a.current = r), (c.current = u), (d.current = s), (f.current = o));
         }),
             l.useEffect(
                 () => (
                     c.current &&
                         (W._.dispatch(V.jej.IFRAME_MOUNT, { id: e, data: { contextSource: f.current } }),
-                        a.current?.(e)),
+                        i.current?.(e)),
                     () => {
-                        d.current && (W._.dispatch(V.jej.IFRAME_UNMOUNT, { id: e }), i.current?.(e));
+                        d.current && (W._.dispatch(V.jej.IFRAME_UNMOUNT, { id: e }), a.current?.(e));
                     }
                 ),
                 [e],
             ));
-    })(R, { onIframeMount: S, onIframeUnmount: x, contextSource: (0, o.useMemoOne)(() => j, [t]) }),
+    })(I, { onIframeMount: x, onIframeUnmount: y, contextSource: (0, o.useMemoOne)(() => j, [t]) }),
     l.useEffect(() => {
         function e(e) {
             let { resizing: t } = e;
-            er(t);
+            el(t);
         }
         return (
             W._.subscribe(V.jej.MANUAL_IFRAME_RESIZING, e),
@@ -419,23 +429,23 @@ function eg(e) {
         );
     }, []),
     l.useEffect(() => {
-        ed.current?.setInputSuspended(et);
-    }, [et, ev]),
+        ef.current?.setInputSuspended(en);
+    }, [en, eS]),
     l.useEffect(() => {
-        null != ep && ed.current?.setColorScheme(ep);
-    }, [ep, ev]),
-    et && (es.pointerEvents = "none"),
+        null != eE && ef.current?.setColorScheme(eE);
+    }, [eE, eS]),
+    en && (eo.pointerEvents = "none"),
     "loading" === _.status || "failed" === _.status)
         ? null
-        : null != Y
+        : null != Z
           ? (0, r.jsxs)(r.Fragment, {
                 children: [
-                    L
+                    C
                         ? (0, r.jsx)(
                               "iframe",
                               {
-                                  ref: ev,
-                                  style: { ...es, colorScheme: "normal", pointerEvents: "none" },
+                                  ref: eS,
+                                  style: { ...eo, colorScheme: "normal", pointerEvents: "none" },
                                   sandbox: "",
                                   className: n,
                               },
@@ -444,42 +454,42 @@ function eg(e) {
                         : (0, r.jsx)(
                               "iframe",
                               {
-                                  ref: ev,
-                                  csp: T,
-                                  style: es,
-                                  allow: eE,
-                                  referrerPolicy: E,
-                                  onLoad: (e) => ei(e.currentTarget),
-                                  sandbox: ee,
+                                  ref: eS,
+                                  csp: k,
+                                  style: eo,
+                                  allow: eh,
+                                  referrerPolicy: v,
+                                  onLoad: (e) => ec(e.currentTarget),
+                                  sandbox: et,
                                   className: n,
-                                  src: Y,
+                                  src: Z,
                               },
                               "page",
                           ),
-                    (0, r.jsx)(el, { iframeId: R }),
-                    (0, r.jsx)(ec, { iframeId: R }),
+                    (0, r.jsx)(eu, { iframeId: I }),
+                    (0, r.jsx)(ed, { iframeId: I }),
                 ],
             })
           : null;
 }
-function eb(e) {
+function ev(e) {
     var t;
     let {
             transparentWhileLoading: n = !1,
             spinnerWhileLoading: u = !1,
             placeholderClassName: o,
-            onWaitingOnUserChange: a,
-            ...i
+            onWaitingOnUserChange: i,
+            ...a
         } = e,
-        { onLoad: d, contextSource: p } = i,
+        { onLoad: d, contextSource: p } = a,
         [E, h] = l.useState(!1),
         g = E && p.type === f.f.FRAME ? p.frameId : null,
-        b = (0, $._o)();
+        b = (0, U._o)();
     l.useLayoutEffect(() => {
-        null != g && (0, P.zN)(g)?.event({ step: U.aY.FRAME_SHOWN, view: b });
+        null != g && (0, P.zN)(g)?.event({ step: F.aY.FRAME_SHOWN, view: b });
     }, [g, b]);
     let v =
-            ((t = i.url),
+            ((t = a.url),
             (0, O.nr)()
                 ? (function (e, t) {
                       let n =
@@ -488,7 +498,7 @@ function eb(e) {
                                   : null,
                           { cookiesWork: r, markCookiesWork: u } = (function (e, t) {
                               let [n, r] = l.useState(null),
-                                  u = l.useSyncExternalStore(M, () => null != e && N.has(e));
+                                  u = l.useSyncExternalStore(C, () => null != e && N.has(e));
                               l.useEffect(() => {
                                   if (null == e || N.has(e)) return;
                                   let n = !0;
@@ -510,14 +520,14 @@ function eb(e) {
                                                           t.data?.type === "DISCORD_STORAGE_ACCESS_PROBE" &&
                                                           l(!0 === t.data.cookiesWork);
                                                   }
-                                                  ((r.hidden = !0), (r.src = _(e, "probe", t)));
+                                                  ((r.hidden = !0), (r.src = L(e, "probe", t)));
                                                   let s = t.setTimeout(() => l(!0), 5e3);
                                                   (t.addEventListener("message", u), t.document.body.append(r));
                                               });
                                           } catch {
                                               l = !0;
                                           }
-                                          (l && L(e), n && r({ origin: e, cookiesWork: l }));
+                                          (l && T(e), n && r({ origin: e, cookiesWork: l }));
                                       })(e),
                                       () => {
                                           n = !1;
@@ -525,7 +535,7 @@ function eb(e) {
                                   );
                               }, [e, t]);
                               let s = l.useCallback(() => {
-                                      null != e && L(e);
+                                      null != e && T(e);
                                   }, [e]),
                                   o = null;
                               return (
@@ -573,7 +583,7 @@ function eb(e) {
                                                   (n = Math.round(t.screenX + (t.outerWidth - 440) / 2)),
                                                   (r = Math.round(t.screenY + (t.outerHeight - 460) / 2)),
                                                   (s.current = t.open(
-                                                      _(e, "continue", t),
+                                                      L(e, "continue", t),
                                                       "discord-embedded-app-storage-access",
                                                       `width=440,height=460,left=${n},top=${r}`,
                                                   )),
@@ -583,9 +593,9 @@ function eb(e) {
                                   }
                               );
                           })(!1 === r ? n : null, t, u);
-                      return null == n || !0 === r ? T : null == r ? k : { status: "needed", popup: s, openPopup: o };
+                      return null == n || !0 === r ? _ : null == r ? k : { status: "needed", popup: s, openPopup: o };
                   })(t, b)
-                : T),
+                : _),
         S = l.useCallback(
             (e) => {
                 (h(!0), d?.(e));
@@ -595,28 +605,29 @@ function eb(e) {
         x = "needed" === v.status;
     if (
         (l.useEffect(() => {
-            if (x && null != a) return (a(!0), () => a(!1));
-        }, [x, a]),
+            if (x && null != i) return (i(!0), () => i(!1));
+        }, [x, i]),
         "needed" === v.status)
     )
         return (0, r.jsx)("div", {
-            className: ep.Qf,
+            className: eE.Qf,
             children: (0, r.jsx)(w, { popup: v.popup, onOpenPopup: v.openPopup }),
         });
     let y = "ready" === v.status,
-        j = u || "checking" === v.status;
+        A = u || "checking" === v.status;
     return (0, r.jsxs)("div", {
-        className: ep.Qf,
+        className: eE.Qf,
         children: [
             E && y
                 ? null
                 : (0, r.jsx)("div", {
-                      className: s()(ep.Qf, !0 !== n ? ep.SL : void 0, j ? ep.k$ : void 0, o),
-                      children: j ? (0, r.jsx)(c.y, {}) : null,
+                      className: s()(eE.Qf, !0 !== n ? eE.SL : void 0, A ? eE.k$ : void 0, o),
+                      children: A ? (0, r.jsx)(c.y, {}) : null,
                   }),
             (0, r.jsx)("div", {
-                className: s()(ep.Qf, E ? void 0 : ep.Ar),
-                children: y ? (0, r.jsx)(eg, { ...i, onLoad: S }) : null,
+                className: s()(eE.Qf, E ? void 0 : eE.Ar),
+                inert: !E,
+                children: y ? (0, r.jsx)(eb, { ...a, onLoad: S }) : null,
             }),
         ],
     });
