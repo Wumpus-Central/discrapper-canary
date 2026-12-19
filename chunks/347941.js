@@ -27,24 +27,25 @@ l.d(
                     required: y = !1,
                     value: j,
                     onChange: k,
-                    disabled: A = !1,
+                    error: A,
+                    disabled: w = !1,
                 } = e,
-                w = v && !b && "" === j,
-                { labelId: S, helpId: _ } = (0, d.x)(t),
-                C = `${t}-hosts`,
-                E = null != m && "" !== m,
-                P = null != p && p.length > 0,
-                I = [E ? _ : null, P ? C : null].filter((e) => null != e).join(" ");
+                S = v && !b && "" === j,
+                { labelId: _, helpId: C } = (0, d.x)(t),
+                E = `${t}-hosts`,
+                P = null != m && "" !== m,
+                I = null != p && p.length > 0,
+                N = [P ? C : null, I ? E : null].filter((e) => null != e).join(" ");
             return (0, n.jsxs)("div", {
                 className: h.gd,
                 role: "group",
-                "aria-labelledby": S,
+                "aria-labelledby": _,
                 children: [
                     (0, n.jsx)(d.A, {
                         fieldId: t,
                         label: g,
                         help: m,
-                        labelsInput: !w,
+                        labelsInput: !S,
                         status: v
                             ? (0, n.jsxs)("span", {
                                   className: h.aW,
@@ -64,7 +65,7 @@ l.d(
                               })
                             : void 0,
                     }),
-                    w
+                    S
                         ? (0, n.jsxs)("div", {
                               className: h.su,
                               children: [
@@ -81,7 +82,7 @@ l.d(
                                       size: "sm",
                                       text: f.intl.string(c.default.du47JY),
                                       "aria-label": f.intl.formatToPlainString(c.default.hqR5SF, { label: g }),
-                                      disabled: A,
+                                      disabled: w,
                                       onClick: x,
                                   }),
                               ],
@@ -96,14 +97,15 @@ l.d(
                                   autoComplete: "off",
                                   autoFocus: b,
                                   required: y && !v,
-                                  "aria-describedby": "" === I ? void 0 : I,
+                                  "aria-describedby": "" === N ? void 0 : N,
                                   value: j,
+                                  error: A,
                                   onChange: k,
-                                  disabled: A,
+                                  disabled: w,
                                   fullWidth: !0,
                               }),
                           }),
-                    P
+                    I
                         ? (0, n.jsxs)("div", {
                               className: h.S,
                               children: [
@@ -115,7 +117,7 @@ l.d(
                                   (0, n.jsx)(a.E, {
                                       variant: "body-xs/normal",
                                       color: "text-muted",
-                                      id: C,
+                                      id: E,
                                       selectable: !0,
                                       children: f.intl.formatToPlainString(c.default.Ww9HFO, { hosts: p.join(", ") }),
                                   }),

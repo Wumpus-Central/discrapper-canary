@@ -1,4 +1,4 @@
-(l.d(t, { default: () => e8 }), l(321073));
+(l.d(t, { default: () => e7 }), l(321073));
 var n = l(477900),
     r = l(582128),
     a = l(503698),
@@ -592,7 +592,7 @@ function ef(e) {
         ],
     });
 }
-var eg = l(290713),
+var eg = l(564853),
     ev = l(516521),
     ej = l(132581);
 function ex(e) {
@@ -1067,7 +1067,7 @@ function e6(e, t) {
         ? (e.scrollLeft -= (l.left + i - n.left) / r)
         : n.right > l.right - i && (e.scrollLeft += (n.right - (l.right - i)) / r);
 }
-function e7(e) {
+function e8(e) {
     let { selectedTab: t, children: l } = e,
         a = r.useRef(null);
     return (
@@ -1078,7 +1078,7 @@ function e7(e) {
         (0, n.jsx)("div", { ref: a, className: eJ.OW, onFocus: (e) => e6(e.currentTarget, e.target), children: l })
     );
 }
-function e8(e) {
+function e7(e) {
     let {
             projectId: t,
             guildId: l,
@@ -1970,7 +1970,7 @@ function e8(e) {
                                         ],
                                     }),
                                     !o && null != s && r.length >= 2
-                                        ? (0, n.jsx)(e7, {
+                                        ? (0, n.jsx)(e8, {
                                               selectedTab: s,
                                               children: (0, n.jsx)(c.V, {
                                                   className: eJ.$H,

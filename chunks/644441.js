@@ -1,4 +1,4 @@
-l.d(t, { default: () => C });
+l.d(t, { default: () => E });
 var a = l(477900),
     s = l(582128),
     n = l(855986),
@@ -6,127 +6,153 @@ var a = l(477900),
     r = l(858899),
     d = l(834730),
     u = l(534514),
-    o = l(43990),
-    c = l(957565),
+    c = l(43990),
+    o = l(957565),
     m = l(596556),
     f = l(442331),
     h = l(44252),
     x = l(383668),
-    b = l(688954);
-class v extends Error {}
-var p = l(347941),
-    g = l(225446),
-    j = l(817784),
-    y = l(146587),
-    k = l(622344);
-function C(e) {
-    let { projectId: t, request: l, transitionState: C, onClose: w } = e,
-        [E, S] = s.useState({}),
-        [q, N] = s.useState({}),
-        [A, _] = s.useState(!1),
-        [T, I] = s.useState(!1),
-        [M, P] = s.useState(null),
-        B = s.useCallback((e) => {
-            (0, c.C)(e, () => P(e));
-        }, []),
-        U = s.useId(),
-        V = s.useId(),
-        $ = (0, n.bG)([f.A], () => f.A.getSettings(t));
-    function z(e) {
-        return $?.secrets.some((t) => t.name === e && t.set) === !0;
+    b = l(688954),
+    p = l(817784),
+    v = l(146587);
+let g = /^secret "([A-Z][A-Z0-9_]{0,63})" /;
+class j extends Error {}
+class y extends Error {
+    status;
+    detail;
+    constructor(e, t) {
+        (super(`secret submission failed (${e})`), (this.status = e), (this.detail = t));
     }
-    let D = s.useCallback((e, t) => {
-            (I(!1), S((l) => ({ ...l, [e]: t })));
+}
+var k = l(347941),
+    w = l(225446),
+    C = l(622344);
+function E(e) {
+    let { projectId: t, request: l, transitionState: E, onClose: A } = e,
+        [S, q] = s.useState({}),
+        [N, _] = s.useState({}),
+        [T, I] = s.useState(!1),
+        [$, M] = s.useState(null),
+        [P, B] = s.useState(null),
+        U = s.useCallback((e) => {
+            (0, o.C)(e, () => B(e));
         }, []),
-        G = l.fields.map((e) => e.name).filter((e) => "" !== (E[e] ?? "").trim()),
-        O = G.length > 0,
-        J = (0, h.eX)(l.fields.filter((e) => !G.includes(e.name) && !z(e.name)).map((e) => e.label)),
-        K = "" !== J,
-        Q = l.fields.filter((e) => G.includes(e.name) || z(e.name)).length,
-        Z = s.useCallback(
+        V = s.useId(),
+        Z = s.useId(),
+        z = (0, n.bG)([f.A], () => f.A.getSettings(t));
+    function D(e) {
+        return z?.secrets.some((t) => t.name === e && t.set) === !0;
+    }
+    let G = s.useCallback((e, t) => {
+            (M(null), q((l) => ({ ...l, [e]: t })));
+        }, []),
+        O = l.fields.map((e) => e.name).filter((e) => "" !== (S[e] ?? "").trim()),
+        J = O.length > 0,
+        K = (0, h.eX)(l.fields.filter((e) => !O.includes(e.name) && !D(e.name)).map((e) => e.label)),
+        Q = "" !== K,
+        L = l.fields.filter((e) => O.includes(e.name) || D(e.name)).length,
+        R = s.useCallback(
             async (e) => {
-                if ((e.preventDefault(), O && !A)) {
-                    (_(!0), I(!1));
+                if ((e.preventDefault(), J && !T)) {
+                    (I(!0), M(null));
                     try {
                         (await (async function (e, t) {
                             let l = await (0, b.h)(e, "/agent/secrets", { method: "PUT", json: t });
-                            if (410 === l.status) throw new v("secret request expired");
-                            if (!l.ok) throw Error(`secret submission failed (${l.status})`);
+                            if (410 === l.status) throw new j("secret request expired");
+                            if (!l.ok) {
+                                let e = null;
+                                if (400 === l.status || 409 === l.status)
+                                    try {
+                                        let t = (await l.text()).trim();
+                                        "" !== t && t.length <= 300 && !t.startsWith("<") && (e = t);
+                                    } catch {}
+                                throw new y(l.status, e);
+                            }
                         })(t, {
-                            secrets: Object.fromEntries(G.map((e) => [e, E[e].trim()])),
+                            secrets: Object.fromEntries(O.map((e) => [e, S[e].trim()])),
                             ...(null != l.request_id ? { request_id: l.request_id } : {}),
                         }),
-                            S({}),
-                            N({}),
-                            (0, m.dv)(t, y.intl.string(K ? j.default.sMQt5O : j.default.UGqnoV), void 0, {
+                            q({}),
+                            _({}),
+                            (0, m.dv)(t, v.intl.string(Q ? p.default.sMQt5O : p.default.UGqnoV), void 0, {
                                 queueBehindTurn: !0,
                             }),
-                            K &&
+                            Q &&
                                 (0, r.P0)({
-                                    text: y.intl.formatToPlainString(j.default["xfz7+k"], { items: J }),
+                                    text: v.intl.formatToPlainString(p.default["xfz7+k"], { items: K }),
                                     variant: "success",
                                 }),
-                            await w());
+                            await A());
                     } catch (e) {
-                        if (e instanceof v) {
-                            ((0, m.dv)(t, y.intl.string(j.default.KVBvVy), void 0, { queueBehindTurn: !0 }), await w());
+                        if (e instanceof j) {
+                            ((0, m.dv)(t, v.intl.string(p.default.KVBvVy), void 0, { queueBehindTurn: !0 }), await A());
                             return;
                         }
-                        I(!0);
+                        M(
+                            (function (e, t) {
+                                if (!(e instanceof y) || null == e.detail) return v.intl.string(p.default.IrMuew);
+                                let l = g.exec(e.detail);
+                                if (null != l && null != t) {
+                                    let a = t.find((e) => e.name === l[1]);
+                                    if (null != a) return `"${a.label}"${e.detail.slice(l[0].length - 1)}`;
+                                }
+                                return e.detail;
+                            })(e, l.fields),
+                        );
                     } finally {
-                        _(!1);
+                        I(!1);
                     }
                 }
             },
-            [O, G, K, w, t, l.request_id, A, J, E],
+            [J, O, Q, A, t, l.fields, l.request_id, T, K, S],
         ),
-        L = l.copy_values ?? [],
-        R = l.fields.map((e) =>
+        W = l.copy_values ?? [],
+        X = l.fields.map((e) =>
             (0, a.jsx)(
-                p.A,
+                k.A,
                 {
-                    fieldId: `${U}-${e.name}`,
+                    fieldId: `${V}-${e.name}`,
                     name: e.name,
                     label: e.label,
                     help: e.hint,
                     hosts: e.hosts,
-                    stored: z(e.name),
-                    replacing: !0 === q[e.name],
-                    onReplace: () => N((t) => ({ ...t, [e.name]: !0 })),
-                    value: E[e.name] ?? "",
-                    onChange: (t) => D(e.name, t),
-                    disabled: A,
+                    stored: D(e.name),
+                    replacing: !0 === N[e.name],
+                    onReplace: () => _((t) => ({ ...t, [e.name]: !0 })),
+                    value: S[e.name] ?? "",
+                    onChange: (t) => G(e.name, t),
+                    disabled: T,
                 },
                 e.name,
             ),
         ),
-        X = (0, h.xM)(
+        F = (0, h.xM)(
             l.fields.map((e) => {
-                let t = G.includes(e.name) || z(e.name);
+                let t = O.includes(e.name) || D(e.name);
                 return { key: e.name, label: e.label, filled: t, needed: !t };
             }),
         );
     return (0, a.jsx)("form", {
-        onSubmit: Z,
+        onSubmit: R,
         children: (0, a.jsx)(i.a, {
-            transitionState: C,
-            onClose: w,
-            title: y.intl.string(j.default.TuMGZp),
-            subtitle: y.intl.formatToPlainString(j.default.hoevP8, { filled: Q, total: l.fields.length }),
+            transitionState: E,
+            onClose: A,
+            title: v.intl.string(p.default.TuMGZp),
+            subtitle: v.intl.formatToPlainString(p.default.hoevP8, { filled: L, total: l.fields.length }),
             size: "md",
             actionBarInput: (0, a.jsx)(d.E, {
                 variant: "body-sm/normal",
                 color: "text-muted",
                 role: "status",
                 lineClamp: 2,
-                children: X,
+                children: F,
             }),
             actions: [
-                { text: y.intl.string(y.t["ETE/oC"]), variant: "secondary", onClick: w, disabled: A },
-                { text: y.intl.string(j.default.DUdtms), variant: "primary", type: "submit", loading: A, disabled: !O },
+                { text: v.intl.string(v.t["ETE/oC"]), variant: "secondary", onClick: A, disabled: T },
+                { text: v.intl.string(p.default.DUdtms), variant: "primary", type: "submit", loading: T, disabled: !J },
             ],
             children: (0, a.jsxs)("div", {
-                className: k._I,
+                className: C._I,
                 children: [
                     null != l.note && "" !== l.note
                         ? (0, a.jsx)(x.A, {
@@ -136,37 +162,37 @@ function C(e) {
                               shortLinks: !0,
                           })
                         : null,
-                    L.length > 0
+                    W.length > 0
                         ? (0, a.jsxs)("section", {
-                              className: k.Ci,
-                              "aria-labelledby": V,
+                              className: C.Ci,
+                              "aria-labelledby": Z,
                               children: [
                                   (0, a.jsxs)("div", {
-                                      className: k.xA,
+                                      className: C.xA,
                                       children: [
                                           (0, a.jsx)(u.D, {
                                               variant: "heading-sm/semibold",
-                                              id: V,
-                                              children: y.intl.string(j.default["6sN6pA"]),
+                                              id: Z,
+                                              children: v.intl.string(p.default["6sN6pA"]),
                                           }),
                                           (0, a.jsx)(d.E, {
                                               variant: "body-xs/normal",
                                               color: "text-muted",
                                               selectable: !0,
-                                              children: y.intl.string(j.default.u0vpJw),
+                                              children: v.intl.string(p.default.u0vpJw),
                                           }),
                                       ],
                                   }),
                                   (0, a.jsx)("ul", {
-                                      className: k.vU,
-                                      children: L.map((e) =>
+                                      className: C.vU,
+                                      children: W.map((e) =>
                                           (0, a.jsxs)(
                                               "li",
                                               {
-                                                  className: k.Jq,
+                                                  className: C.Jq,
                                                   children: [
                                                       (0, a.jsxs)("div", {
-                                                          className: k.ll,
+                                                          className: C.ll,
                                                           children: [
                                                               (0, a.jsx)(d.E, {
                                                                   variant: "body-xs/semibold",
@@ -175,7 +201,7 @@ function C(e) {
                                                                   children: e.label,
                                                               }),
                                                               (0, a.jsx)("span", {
-                                                                  className: k.Ml,
+                                                                  className: C.Ml,
                                                                   children: (0, a.jsx)(d.E, {
                                                                       variant: "body-xs/normal",
                                                                       color: "text-default",
@@ -185,11 +211,11 @@ function C(e) {
                                                               }),
                                                           ],
                                                       }),
-                                                      (0, a.jsx)(o.$, {
+                                                      (0, a.jsx)(c.$, {
                                                           variant: "secondary",
                                                           size: "sm",
-                                                          text: y.intl.string(M === e.value ? y.t.t5VZ88 : y.t.OpuAlK),
-                                                          onClick: () => B(e.value),
+                                                          text: v.intl.string(P === e.value ? v.t.t5VZ88 : v.t.OpuAlK),
+                                                          onClick: () => U(e.value),
                                                       }),
                                                   ],
                                               },
@@ -200,16 +226,16 @@ function C(e) {
                               ],
                           })
                         : null,
-                    (0, a.jsx)(g.A, {
-                        title: y.intl.string(L.length > 0 ? j.default.ekefN9 : j.default["xEfQj/"]),
-                        children: R,
+                    (0, a.jsx)(w.A, {
+                        title: v.intl.string(W.length > 0 ? p.default.ekefN9 : p.default["xEfQj/"]),
+                        children: X,
                     }),
-                    T
+                    null != $
                         ? (0, a.jsx)(d.E, {
                               variant: "body-xs/normal",
                               color: "text-feedback-critical",
                               role: "alert",
-                              children: y.intl.string(j.default.IrMuew),
+                              children: $,
                           })
                         : null,
                 ],
