@@ -17,7 +17,6 @@ var d = n(435220),
 let _ = (0, a.D)(() => ({}));
 var E =
     (((r = {}).EXTERNAL = "External"),
-    (r.KEYBOARD_SHORTCUT = "Keyboard Shortcut"),
     (r.APPLICATION_DIRECTORY_URL = "Application Directory URL"),
     (r.APPLICATION_MESSAGE_EMBED = "Application Message Embed"),
     (r.APPLICATION_DIRECTORY_UPSELL_MODAL = "Application Directory Upsell Modal"),

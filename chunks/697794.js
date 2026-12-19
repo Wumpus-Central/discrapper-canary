@@ -109,7 +109,8 @@ function $(e) {
                           guild_id: l,
                           channel_id: x.Ay.getChannelId(),
                       }),
-                      Promise.resolve()
+                      n
+                          .e(138042)
                           .then(n.bind(n, 837057))
                           .then((e) => {
                               let { transitionToGlobalDiscovery: t } = e,
@@ -280,7 +281,8 @@ function $(e) {
                 ((i = e.get("q") ?? void 0), (s = e.get("category_id") ?? void 0), (l = e.get("page") ?? void 0));
             } else a && (s = e[4]);
             return (
-                Promise.resolve()
+                n
+                    .e(138042)
                     .then(n.bind(n, 837057))
                     .then((e) => {
                         let { transitionToGlobalDiscovery: t } = e,
@@ -497,7 +499,8 @@ function $(e) {
         : et && J?.startsWith("/discovery/servers")
           ? (e) => (
                 e?.preventDefault(),
-                Promise.resolve()
+                n
+                    .e(138042)
                     .then(n.bind(n, 837057))
                     .then((e) => {
                         let { transitionToGlobalDiscovery: t } = e,
