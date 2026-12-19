@@ -3,14 +3,26 @@ var i = n(855986),
 let a = !1,
     s = !1,
     l = {},
-    o = null;
-class d extends i.Ay.Store {
+    o = null,
+    d = null,
+    u = 0;
+function c(e) {
+    if (d === e) return !1;
+    (null != d && _(), (d = e));
+}
+function _() {
+    ((l = {}), (a = !1), (s = !1), (o = null), (d = null), (u += 1));
+}
+class E extends i.Ay.Store {
     static displayName = "ConsentStore";
     hasConsented(e) {
         return null != l[e] && l[e].consented;
     }
     get consents() {
         return l;
+    }
+    get sessionVersion() {
+        return u;
     }
     get fetchedConsents() {
         return a;
@@ -22,24 +34,28 @@ class d extends i.Ay.Store {
         return o;
     }
 }
-let u = new d(r.h, {
+let f = new E(r.h, {
+    CURRENT_USER_UPDATE: (e) => {
+        let { user: t } = e;
+        return c(t.id);
+    },
     CONNECTION_OPEN: function (e) {
-        let { consents: t } = e;
-        null != t && ((l = { ...l, ...t }), (s = !0));
+        let { consents: t, user: n } = e;
+        (c(n.id), null != t && ((l = { ...l, ...t }), (s = !0)));
     },
     OVERLAY_INITIALIZE: function (e) {
-        let { consents: t } = e;
-        ((l = { ...t }), (a = !0));
+        let { consents: t, user: n } = e;
+        (c(n.id), (l = { ...t }), (a = !0));
     },
     UPDATE_CONSENTS: function (e) {
-        let { consents: t } = e;
-        ((l = { ...t }), (a = !0));
+        let { consents: t, userId: n } = e;
+        if (null == n) return !1;
+        (c(n), (l = { ...t }), (a = !0));
     },
     SET_CONSENT_REQUIRED: function (e) {
         o = e.consentRequired;
     },
-    LOGOUT: function () {
-        o = null;
-    },
+    LOGOUT: _,
+    MULTI_ACCOUNT_SWITCH_START: _,
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: f });

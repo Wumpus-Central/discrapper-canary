@@ -25,11 +25,18 @@ function f(e, t) {
     });
 }
 let g = null;
-function p() {
-    g = null;
+function p(e) {
+    g === e && (g = null);
 }
 function j() {
-    u.A.fetchedConsents || null != g || (g = (0, a.Q)().then(p, p));
+    let e = u.A.sessionVersion;
+    u.A.fetchedConsents ||
+        g === e ||
+        ((g = e),
+        (0, a.Q)().then(
+            () => p(e),
+            () => p(e),
+        ));
 }
 var v = (((n = {}).ACTIVITY_SHARING = "activity_sharing"), (n.PERSONALIZATION = "personalization"), (n.ALL = "all"), n);
 l.d(
