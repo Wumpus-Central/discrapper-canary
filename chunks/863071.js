@@ -35,6 +35,8 @@ function f(e) {
                         return { type: "server" };
                     case "pin":
                         return { type: "rail_pin" };
+                    case "settings":
+                        return { type: "settings" };
                 }
                 let l = t.indexOf("/");
                 if (-1 === l) return null;

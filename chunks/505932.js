@@ -21,18 +21,20 @@ var n = l(477900),
     k = l(260498),
     A = l(426035),
     w = l(722701),
-    S = l(521277),
-    _ = l(738604),
+    _ = l(521277),
+    S = l(738604),
     C = l(697712),
     E = l(899434),
-    P = l(652215),
-    I = l(817784),
+    I = l(652215),
+    P = l(817784),
     N = l(146587);
 function T(e, t) {
     if (e.kind !== t.kind) return !1;
     switch (e.kind) {
         case "destination":
             return "destination" === t.kind && (0, x.A)(e.destination, t.destination);
+        case "settings":
+            return "settings" === t.kind && e.projectId === t.projectId && e.guildId === t.guildId;
         case "patch_notes_offer":
             return "patch_notes_offer" === t.kind && (0, x.A)(e.editorProps, t.editorProps);
         case "patch_notes_sent":
@@ -48,14 +50,14 @@ function M(e) {
         n = (0, m.bG)([b.A], () => b.A.getChannel(t), [t]);
     return (0, v.Ay)(n, !0) ?? l;
 }
-function R(e) {
+function $(e) {
     var t;
     let l,
         a,
         { target: s, label: u } = e,
         o =
             ((t = r.useContext(c.Fu)),
-            (l = i.useContext(_.bI)?.guildId ?? null),
+            (l = i.useContext(S.bI)?.guildId ?? null),
             (a = (0, m.bG)(
                 [k.Ay, w.A, b.A, y.A, j.A],
                 () => {
@@ -70,7 +72,7 @@ function R(e) {
                         case "voice_channel": {
                             let t = b.A.getChannel(s.channelId),
                                 l = t?.guild_id ?? e?.guild_id ?? null;
-                            if (null == t || null == l || !j.A.can(P.xBc.VIEW_CHANNEL, t))
+                            if (null == t || null == l || !j.A.can(I.xBc.VIEW_CHANNEL, t))
                                 return { kind: "unavailable" };
                             return {
                                 kind: "destination",
@@ -100,7 +102,7 @@ function R(e) {
                             if (null == e || "guild" !== e.install_scope || null == e.guild_id)
                                 return { kind: "unavailable" };
                             let t = y.A.getGuild(e.guild_id);
-                            if (null == t || !j.A.can(P.xBc.MANAGE_GUILD, t)) return { kind: "unavailable" };
+                            if (null == t || !j.A.can(I.xBc.MANAGE_GUILD, t)) return { kind: "unavailable" };
                             return { kind: "destination", destination: { type: "automod", guildId: e.guild_id } };
                         }
                         case "server":
@@ -121,6 +123,11 @@ function R(e) {
                                 destination: { type: "rail_pin", projectId: e.id, projectName: e.name },
                             };
                         }
+                        case "settings": {
+                            if (null == e) return { kind: "unavailable" };
+                            let t = e.guild_id ?? l ?? void 0;
+                            return { kind: "settings", projectId: e.id, guildId: t };
+                        }
                         case "patch_notes": {
                             let n = w.A.getPublishStatus(t),
                                 r = n?.patchNotesSent?.find((e) => e.publishedRevision === s.revision) ?? null;
@@ -132,7 +139,7 @@ function R(e) {
                                 s.revision !== n?.publishedRevision
                             )
                                 return { kind: "hidden" };
-                            let i = e.guild_id ?? (null != l ? (0, _.KL)(e, l) : null);
+                            let i = e.guild_id ?? (null != l ? (0, S.KL)(e, l) : null);
                             if (null == i) return { kind: "hidden" };
                             return {
                                 kind: "patch_notes_offer",
@@ -154,14 +161,16 @@ function R(e) {
                 switch (a.kind) {
                     case "destination":
                         return { status: "ready", onPress: () => (0, E.D5)(a.destination) };
+                    case "settings":
+                        return { status: "ready", onPress: () => (0, E.tn)(a.projectId, a.guildId) };
                     case "patch_notes_offer":
                         return { status: "ready", onPress: () => (0, E.$l)(a.editorProps) };
                     case "patch_notes_sent":
                         return {
                             status: "ready",
                             muted: !0,
-                            labelOverride: N.intl.formatToPlainString(I.default["35VEu5"], { sentHook: (e) => e }),
-                            onPress: () => (0, S.Y0)(a.sent),
+                            labelOverride: N.intl.formatToPlainString(P.default["35VEu5"], { sentHook: (e) => e }),
+                            onPress: () => (0, _.Y0)(a.sent),
                         };
                     case "unavailable":
                         return { status: "unavailable" };
@@ -180,7 +189,7 @@ function R(e) {
         children: o.labelOverride ?? d,
     });
 }
-var $ = l(259691),
+var R = l(259691),
     D = l(621466),
     O = l(834730),
     q = l(234103),
@@ -190,17 +199,17 @@ var $ = l(259691),
     F = l(866665),
     H = l(408278),
     B = l(26430),
-    z = l(126522),
-    K = l(165648);
+    K = l(126522),
+    z = l(165648);
 let Z = { overflows: !1, canScrollLeft: !1, canScrollRight: !1 };
 function V(e) {
     switch (e) {
         case "left":
-            return z.Vl;
+            return K.Vl;
         case "center":
-            return z.Hu;
+            return K.Hu;
         case "right":
-            return z.Wk;
+            return K.Wk;
         default:
             return;
     }
@@ -208,17 +217,17 @@ function V(e) {
 function J(e) {
     let { table: t, output: l, state: r, className: i } = e;
     return (0, n.jsxs)("table", {
-        className: g()(z.tp, i),
+        className: g()(K.tp, i),
         children: [
             (0, n.jsx)("thead", {
                 children: (0, n.jsx)("tr", {
-                    className: z.U1,
+                    className: K.U1,
                     children: t.headers.map((e, i) =>
                         (0, n.jsx)(
                             "th",
                             {
                                 scope: "col",
-                                className: g()(z.e4, V(t.alignments[i])),
+                                className: g()(K.e4, V(t.alignments[i])),
                                 children: (0, n.jsx)(O.E, {
                                     variant: "body-sm/semibold",
                                     color: "text-strong",
@@ -238,12 +247,12 @@ function J(e) {
                           (0, n.jsx)(
                               "tr",
                               {
-                                  className: z.VR,
+                                  className: K.VR,
                                   children: e.map((e, i) =>
                                       (0, n.jsx)(
                                           "td",
                                           {
-                                              className: g()(z.hC, V(t.alignments[i])),
+                                              className: g()(K.hC, V(t.alignments[i])),
                                               children: (0, n.jsx)(O.E, {
                                                   variant: "body-sm/normal",
                                                   color: "text-default",
@@ -266,7 +275,7 @@ function J(e) {
 }
 function Y(e) {
     let { transitionState: t, onClose: l, returnRef: r, table: i, output: a, state: s } = e,
-        u = N.intl.string(I.default.l4EE7R);
+        u = N.intl.string(P.default.l4EE7R);
     return (0, n.jsx)(q.d, {
         transitionState: t,
         onClose: l,
@@ -274,18 +283,18 @@ function Y(e) {
         "aria-label": u,
         size: "xl",
         children: (0, n.jsxs)("div", {
-            className: z.yl,
+            className: K.yl,
             children: [
                 (0, n.jsxs)("div", {
-                    className: z.Hc,
+                    className: K.Hc,
                     children: [
                         (0, n.jsx)(G.D, { variant: "heading-lg/semibold", color: "text-strong", children: u }),
                         (0, n.jsx)(U.s_, {}),
                     ],
                 }),
                 (0, n.jsx)("div", {
-                    className: g()(K.PT, z.SW),
-                    children: (0, n.jsx)(J, { table: i, output: a, state: s, className: z.y1 }),
+                    className: g()(z.PT, K.SW),
+                    children: (0, n.jsx)(J, { table: i, output: a, state: s, className: K.y1 }),
                 }),
             ],
         }),
@@ -327,29 +336,29 @@ function X(e) {
             },
             [c],
         ),
-        h = N.intl.string(I.default.y0gNwM);
+        h = N.intl.string(P.default.y0gNwM);
     return (0, n.jsxs)("div", {
-        className: z.Gt,
+        className: K.Gt,
         "data-conjure-table": !0,
         "data-overflows": u.overflows ? "true" : void 0,
         onDoubleClick: f,
         children: [
             (0, n.jsx)("div", {
-                className: z.b,
+                className: K.b,
                 "data-scroll-left": u.canScrollLeft ? "true" : void 0,
                 "data-scroll-right": u.canScrollRight ? "true" : void 0,
                 children: (0, n.jsx)("div", {
                     ref: a,
-                    className: z.XG,
+                    className: K.XG,
                     "data-overflows": u.overflows ? "true" : void 0,
                     onScroll: d,
                     children: (0, n.jsx)(J, { table: t, output: l, state: i }),
                 }),
             }),
             (0, n.jsx)("div", {
-                className: z.h9,
+                className: K.h9,
                 children: (0, n.jsx)("span", {
-                    className: z.l1,
+                    className: K.l1,
                     children: (0, n.jsx)(F.m, {
                         text: h,
                         children: (0, n.jsx)(H.K, {
@@ -371,8 +380,8 @@ let Q = s().once(() =>
         ...o.A.defaultRules,
         text: { ...o.A.defaultRules.text, match: (0, u.anyScopeRegex)(f.rT) },
         conjureTable: (0, f.JF)((e, t, l) => (0, n.jsx)(X, { table: e, output: t, state: l }, l.key)),
-        conjureDeepLink: (0, d.p)((e, t, l) => (0, n.jsx)(R, { target: e, label: t }, l)),
-        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)($.A, { attachmentId: e }, t)),
+        conjureDeepLink: (0, d.p)((e, t, l) => (0, n.jsx)($, { target: e, label: t }, l)),
+        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)(R.A, { attachmentId: e }, t)),
     }),
 );
 function ee() {
