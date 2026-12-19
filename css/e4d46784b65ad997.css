@@ -458,6 +458,32 @@
     pointer-events: none
 }
 
+.checkIn_LykhGT {
+    background-color: var(--background-mod-muted);
+    border-radius: var(--radius-md);
+    flex-wrap: wrap;
+    gap: var(--space-10);
+    justify-content: space-between;
+    padding-block: var(--space-12);
+    padding-inline: var(--space-16) var(--space-12)
+}
+
+.checkIn_LykhGT,
+.checkInText_LykhGT {
+    align-items: center;
+    display: flex
+}
+
+.checkInText_LykhGT {
+    gap: var(--space-6);
+    min-width: 0
+}
+
+.checkInIcon_LykhGT {
+    color: var(--icon-subtle);
+    flex-shrink: 0
+}
+
 .cards_LykhGT {
     display: flex;
     flex-direction: column;
@@ -964,4 +990,4 @@
     width: var(--space-8)
 }
 
-/*# sourceMappingURL=790428bc24cc76a0.css.map*/
+/*# sourceMappingURL=e4d46784b65ad997.css.map*/

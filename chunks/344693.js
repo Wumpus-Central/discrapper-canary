@@ -1,11 +1,12 @@
-n.d(t, { Jc: () => o, bS: () => h, ZK: () => u });
+n.d(t, { Jc: () => c, bS: () => C, $2: () => _, ZK: () => h });
 var i = n(287809),
-    r = n(945810),
+    r = n(357878),
+    l = n(945810),
     s = n(254149);
-function l(e, t) {
+function a(e, t) {
     return {
         labId: e,
-        experiment: (0, r.mj)({
+        experiment: (0, l.mj)({
             name: t,
             kind: "user",
             defaultConfig: { enabled: !1 },
@@ -14,9 +15,9 @@ function l(e, t) {
         isTreatment: (e) => e.enabled,
     };
 }
-let a = [
+let o = [
         {
-            ...l("test-image", "2026-12-labs-test"),
+            ...a("test-image", "2026-12-labs-test"),
             content: {
                 name: s.default.xRffm6,
                 description: s.default.VRqob5,
@@ -33,7 +34,7 @@ let a = [
             },
         },
         {
-            ...l("test-long-copy", "2026-11-labs-test-long-copy"),
+            ...a("test-long-copy", "2026-11-labs-test-long-copy"),
             content: {
                 name: s.default.DJFf84,
                 description: s.default.lWLqMp,
@@ -43,10 +44,13 @@ let a = [
             },
         },
     ],
-    o = a,
-    c = new Set(o.map((e) => e.labId)),
-    d = new Set(a.map((e) => e.labId));
-function u(e) {
-    return !!c.has(e) && (!d.has(e) || (i.default.getCurrentUser()?.isStaff() ?? !1));
+    c = o,
+    u = new Set(c.map((e) => e.labId)),
+    d = new Set(o.map((e) => e.labId));
+function h(e) {
+    return !!u.has(e) && (!d.has(e) || (i.default.getCurrentUser()?.isStaff() ?? !1));
 }
-let h = new Set();
+let C = new Set();
+function _(e) {
+    return c.find((t) => t.labId === e)?.feedbackPrompt ?? r.j2;
+}
