@@ -11,7 +11,7 @@ n.d(
             (r.A.open(e, s.BEX.SOUNDBOARD),
                 (0, i.mM)(async () => {
                     let { default: t } = await Promise.all([
-                        n.e(860350),
+                        n.e(564787),
                         n.e(207998),
                         n.e(699733),
                         n.e(401295),

@@ -774,7 +774,7 @@ let ta = i.memo(function (e) {
                                         }),
                                         (0, h.mM)(async () => {
                                             let { default: t } = await Promise.all([
-                                                n.e(860350),
+                                                n.e(564787),
                                                 n.e(646103),
                                                 n.e(207998),
                                                 n.e(699733),
@@ -1560,7 +1560,7 @@ function tX(e) {
                             (G.default.track(eo.HAw.OPEN_MODAL, { type: eo.JJy.CREATE_STICKER_MODAL, location: u }),
                                 (0, h.mM)(async () => {
                                     let { default: t } = await Promise.all([
-                                        n.e(860350),
+                                        n.e(564787),
                                         n.e(646103),
                                         n.e(207998),
                                         n.e(699733),
@@ -2049,7 +2049,7 @@ function nm(e, t) {
     (G.default.track(eo.HAw.OPEN_MODAL, { type: eo.JJy.CREATE_STICKER_MODAL, location: t }),
         (0, h.mM)(async () => {
             let { default: t } = await Promise.all([
-                n.e(860350),
+                n.e(564787),
                 n.e(646103),
                 n.e(207998),
                 n.e(699733),
