@@ -11,8 +11,8 @@ var n = l(477900),
     f = l(943444),
     h = l(503698),
     g = l.n(h),
-    m = l(855986),
-    p = l(939249),
+    p = l(855986),
+    m = l(939249),
     v = l(47167),
     b = l(734057),
     x = l(52133),
@@ -47,10 +47,10 @@ function T(e, t) {
 var L = l(129223);
 function M(e) {
     let { channelId: t, label: l } = e,
-        n = (0, m.bG)([b.A], () => b.A.getChannel(t), [t]);
+        n = (0, p.bG)([b.A], () => b.A.getChannel(t), [t]);
     return (0, v.Ay)(n, !0) ?? l;
 }
-function $(e) {
+function R(e) {
     var t;
     let l,
         a,
@@ -58,7 +58,7 @@ function $(e) {
         o =
             ((t = r.useContext(c.Fu)),
             (l = i.useContext(S.bI)?.guildId ?? null),
-            (a = (0, m.bG)(
+            (a = (0, p.bG)(
                 [k.Ay, w.A, b.A, y.A, j.A],
                 () => {
                     if ("overlay" === s.type)
@@ -181,7 +181,7 @@ function $(e) {
     if ("hidden" === o.status) return null;
     if ("unavailable" === o.status) return u;
     let d = "app_channel" === s.type && u.startsWith("#") ? (0, n.jsx)(M, { channelId: s.channelId, label: u }) : u;
-    return (0, n.jsx)(p.D, {
+    return (0, n.jsx)(m.D, {
         tag: "a",
         role: "link",
         className: g()(L.n, { [L.o]: !0 === o.muted }),
@@ -189,7 +189,7 @@ function $(e) {
         children: o.labelOverride ?? d,
     });
 }
-var R = l(259691),
+var $ = l(259691),
     D = l(621466),
     O = l(834730),
     q = l(234103),
@@ -198,18 +198,18 @@ var R = l(259691),
     W = l(192308),
     F = l(866665),
     H = l(408278),
-    B = l(26430),
-    K = l(126522),
-    z = l(165648);
+    z = l(26430),
+    B = l(126522),
+    K = l(165648);
 let Z = { overflows: !1, canScrollLeft: !1, canScrollRight: !1 };
 function V(e) {
     switch (e) {
         case "left":
-            return K.Vl;
+            return B.Vl;
         case "center":
-            return K.Hu;
+            return B.Hu;
         case "right":
-            return K.Wk;
+            return B.Wk;
         default:
             return;
     }
@@ -217,17 +217,17 @@ function V(e) {
 function J(e) {
     let { table: t, output: l, state: r, className: i } = e;
     return (0, n.jsxs)("table", {
-        className: g()(K.tp, i),
+        className: g()(B.tp, i),
         children: [
             (0, n.jsx)("thead", {
                 children: (0, n.jsx)("tr", {
-                    className: K.U1,
+                    className: B.U1,
                     children: t.headers.map((e, i) =>
                         (0, n.jsx)(
                             "th",
                             {
                                 scope: "col",
-                                className: g()(K.e4, V(t.alignments[i])),
+                                className: g()(B.e4, V(t.alignments[i])),
                                 children: (0, n.jsx)(O.E, {
                                     variant: "body-sm/semibold",
                                     color: "text-strong",
@@ -247,12 +247,12 @@ function J(e) {
                           (0, n.jsx)(
                               "tr",
                               {
-                                  className: K.VR,
+                                  className: B.VR,
                                   children: e.map((e, i) =>
                                       (0, n.jsx)(
                                           "td",
                                           {
-                                              className: g()(K.hC, V(t.alignments[i])),
+                                              className: g()(B.hC, V(t.alignments[i])),
                                               children: (0, n.jsx)(O.E, {
                                                   variant: "body-sm/normal",
                                                   color: "text-default",
@@ -283,18 +283,18 @@ function Y(e) {
         "aria-label": u,
         size: "xl",
         children: (0, n.jsxs)("div", {
-            className: K.yl,
+            className: B.yl,
             children: [
                 (0, n.jsxs)("div", {
-                    className: K.Hc,
+                    className: B.Hc,
                     children: [
                         (0, n.jsx)(G.D, { variant: "heading-lg/semibold", color: "text-strong", children: u }),
                         (0, n.jsx)(U.s_, {}),
                     ],
                 }),
                 (0, n.jsx)("div", {
-                    className: g()(z.PT, K.SW),
-                    children: (0, n.jsx)(J, { table: i, output: a, state: s, className: K.y1 }),
+                    className: g()(K.PT, B.SW),
+                    children: (0, n.jsx)(J, { table: i, output: a, state: s, className: B.y1 }),
                 }),
             ],
         }),
@@ -338,32 +338,32 @@ function X(e) {
         ),
         h = N.intl.string(P.default.y0gNwM);
     return (0, n.jsxs)("div", {
-        className: K.Gt,
+        className: B.Gt,
         "data-conjure-table": !0,
         "data-overflows": u.overflows ? "true" : void 0,
         onDoubleClick: f,
         children: [
             (0, n.jsx)("div", {
-                className: K.b,
+                className: B.b,
                 "data-scroll-left": u.canScrollLeft ? "true" : void 0,
                 "data-scroll-right": u.canScrollRight ? "true" : void 0,
                 children: (0, n.jsx)("div", {
                     ref: a,
-                    className: K.XG,
+                    className: B.XG,
                     "data-overflows": u.overflows ? "true" : void 0,
                     onScroll: d,
                     children: (0, n.jsx)(J, { table: t, output: l, state: i }),
                 }),
             }),
             (0, n.jsx)("div", {
-                className: K.h9,
+                className: B.h9,
                 children: (0, n.jsx)("span", {
-                    className: K.l1,
+                    className: B.l1,
                     children: (0, n.jsx)(F.m, {
                         text: h,
                         children: (0, n.jsx)(H.K, {
                             buttonRef: s,
-                            icon: B.MaximizeIcon,
+                            icon: z.MaximizeIcon,
                             size: "sm",
                             variant: "overlay-secondary",
                             onClick: c,
@@ -380,8 +380,8 @@ let Q = s().once(() =>
         ...o.A.defaultRules,
         text: { ...o.A.defaultRules.text, match: (0, u.anyScopeRegex)(f.rT) },
         conjureTable: (0, f.JF)((e, t, l) => (0, n.jsx)(X, { table: e, output: t, state: l }, l.key)),
-        conjureDeepLink: (0, d.p)((e, t, l) => (0, n.jsx)($, { target: e, label: t }, l)),
-        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)(R.A, { attachmentId: e }, t)),
+        conjureDeepLink: (0, d.pl)((e, t, l) => (0, n.jsx)(R, { target: e, label: t }, l)),
+        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)($.A, { attachmentId: e }, t)),
     }),
 );
 function ee() {
