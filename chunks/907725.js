@@ -1,8 +1,8 @@
 n.d(t, { default: () => Q });
 var i = n(477900),
     r = n(582128),
-    a = n(613412),
-    s = n(683438),
+    s = n(613412),
+    a = n(683438),
     l = n(834730),
     o = n(252452),
     c = n(139286),
@@ -15,9 +15,9 @@ var i = n(477900),
     m = n(152056),
     p = n(780964),
     S = n(663289),
-    f = n(503698),
-    x = n.n(f),
-    N = n(165862),
+    x = n(503698),
+    N = n.n(x),
+    f = n(165862),
     v = n(477782),
     j = n(28863),
     I = n(265872),
@@ -40,13 +40,13 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699435",
-        r = "0ae1da75f3b0a5fffc91aa0e6839710ee83991ff".substring(0, 7),
-        a = R.A?.app.getVersion(),
-        s = R.A?.app.getBuildNumber(),
+        n = "699437",
+        r = "ff3d4afa987c3f0dd9167555282504dbc42ccaca".substring(0, 7),
+        s = R.A?.app.getVersion(),
+        a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797644718553", !1) : null,
+        d = null != c ? (0, L.A)("1797644964013", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
             let e = T()?.os?.toString();
@@ -61,7 +61,7 @@ function M() {
         })(),
         A = [t, n, `(${r})`];
     return (
-        null != a && (A.push(`Host ${a}`), null != o && A.push(o.toLowerCase()), null != s && A.push(`(${s})`)),
+        null != s && (A.push(`Host ${s}`), null != o && A.push(o.toLowerCase()), null != a && A.push(`(${a})`)),
         A.push(`Build Override: ${null != c ? c.id : "N/A"}${u}`),
         null != h && A.push(h),
         (0, i.jsxs)(i.Fragment, {
@@ -75,7 +75,7 @@ function M() {
                         (0, i.jsxs)(b.D, {
                             ...d,
                             "aria-describedby": e,
-                            className: x()(U.vk, U.oE),
+                            className: N()(U.vk, U.oE),
                             children: [
                                 (0, i.jsxs)("div", {
                                     className: U.Cr,
@@ -93,19 +93,19 @@ function M() {
                                                 (0, i.jsxs)("span", { className: U.Pc, children: ["(", r, ")"] }),
                                             ],
                                         }),
-                                        null != a &&
+                                        null != s &&
                                             (0, i.jsxs)(l.E, {
                                                 tag: "span",
                                                 variant: "footnote/normal",
                                                 color: "text-muted",
                                                 children: [
-                                                    a,
+                                                    s,
                                                     null != o &&
                                                         (0, i.jsxs)("span", {
                                                             className: U.GI,
                                                             children: [" ", o.toLowerCase()],
                                                         }),
-                                                    null != s && (0, i.jsxs)("span", { children: [" (", s, ")"] }),
+                                                    null != a && (0, i.jsxs)("span", { children: [" (", a, ")"] }),
                                                 ],
                                             }),
                                     ],
@@ -132,7 +132,7 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(N.W, {
+    return (0, i.jsx)(f.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
@@ -194,7 +194,7 @@ function V() {
                                 ...t,
                                 ref: e,
                                 useDefaultUnderlineStyles: !1,
-                                className: x()(z.Mj, { [z.vu]: n.isShown }),
+                                className: N()(z.Mj, { [z.vu]: n.isShown }),
                                 children: (0, i.jsx)(l.E, {
                                     tag: "span",
                                     variant: "footnote/normal",
@@ -218,17 +218,17 @@ let q = new Set([
         p.WebUserSettings.FAMILY_CENTER_PANEL,
         p.WebUserSettings.POGGERMODE_PANEL,
     ]),
-    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, a.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, s.ImpressionNames.USER_SETTINGS_SESSIONS]]);
 function Q(e) {
     let { target: t, ...n } = e,
-        s = m.A.useField("query"),
+        a = m.A.useField("query"),
         l = r.useCallback(() => {
             (m.A.setState({ query: "" }), h.A.terminate());
         }, []),
-        [f, x] = r.useState(!1);
+        [x, N] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == E.default.getCurrentUser() && (x(!0), (0, Y.default)());
+            null == E.default.getCurrentUser() && (N(!0), (0, Y.default)());
         }
         return (
             g.default.addChangeListener(e),
@@ -237,7 +237,7 @@ function Q(e) {
             }
         );
     }, []),
-    f)
+    x)
         ? null
         : (0, i.jsx)(A.A, {
               partialRoot: S.D,
@@ -249,7 +249,7 @@ function Q(e) {
                   let t = K.get(e);
                   (null != t &&
                       (0, c.x)({
-                          type: a.ImpressionTypes.PANE,
+                          type: s.ImpressionTypes.PANE,
                           name: t,
                           properties: { source: X.A.getField("source") },
                       }),
@@ -257,7 +257,7 @@ function Q(e) {
               },
               target: t,
               defaultTarget: p.WebUserSettings.ACCOUNT_PANEL,
-              searchQuery: s,
+              searchQuery: a,
               clearSearchQuery: l,
               ...n,
           });
@@ -270,7 +270,7 @@ function Z() {
         n = r.useCallback(() => {
             h.A.isSessionActive() || h.A.initialize();
         }, []),
-        a = r.useCallback(() => {
+        s = r.useCallback(() => {
             0 === m.A.getField("query").trim().length && h.A.terminate();
         }, []),
         l = r.useCallback(() => {
@@ -285,7 +285,7 @@ function Z() {
         ),
         (0, i.jsx)("div", {
             className: $.P,
-            children: (0, i.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: a, onChange: t, onClear: l }),
+            children: (0, i.jsx)(a.I, { size: "md", query: e, onFocus: n, onBlur: s, onChange: t, onClear: l }),
         })
     );
 }
