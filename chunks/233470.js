@@ -1,85 +1,83 @@
 (n.d(t, {
-    Ni: () => F,
-    A5: () => eA,
-    rj: () => eb,
-    gA: () => eE,
-    iR: () => ef,
-    gg: () => W,
-    xx: () => eN,
-    K: () => eC,
-    l5: () => eS,
-    $N: () => eI,
-    b8: () => er,
-    U1: () => eo,
-    r: () => ey,
-    qQ: () => eL,
-    GG: () => et,
-    su: () => ee,
-    a3: () => Y,
-    EY: () => V,
-    listMyProjects: () => B,
-    tF: () => en,
-    kY: () => eO,
-    tf: () => es,
-    hy: () => H,
-    GO: () => ev,
-    _b: () => em,
-    xo: () => eT,
-    dm: () => eP,
-    CG: () => el,
-    tp: () => eD,
-    CW: () => eg,
+    Ni: () => x,
+    A5: () => eE,
+    rj: () => ey,
+    gA: () => ec,
+    iR: () => e_,
+    gg: () => H,
+    xx: () => eT,
+    K: () => eS,
+    l5: () => eg,
+    $N: () => eA,
+    b8: () => en,
+    U1: () => es,
+    r: () => eO,
+    qQ: () => eR,
+    GG: () => Z,
+    su: () => J,
+    a3: () => j,
+    EY: () => F,
+    listMyProjects: () => k,
+    tF: () => ee,
+    kY: () => eN,
+    tf: () => er,
+    hy: () => B,
+    GO: () => eb,
+    _b: () => eI,
+    xo: () => em,
+    dm: () => eD,
+    CG: () => ea,
+    tp: () => eL,
+    CW: () => ep,
 }),
     n(938796),
     n(321073),
     n(134528),
     n(947204));
 var i = n(158390),
-    r = n(991690),
-    a = n(136722),
-    s = n(51906),
-    l = n(620632),
-    o = n(611599),
-    d = n(499979),
-    u = n(73153),
-    c = n(803306),
-    _ = n(730602),
-    E = n(382483),
-    f = n(385113),
-    A = n(627363),
-    h = n(201718),
-    I = n(71393),
-    p = n(217366),
-    m = n(287809),
-    g = n(404373),
-    T = n(382541),
-    S = n(975189),
-    N = n(639519),
-    C = n(754027),
-    O = n(869018),
-    R = n(326843),
-    y = n(457827),
-    L = n(964404),
-    b = n(880084),
-    D = n(369851),
-    v = n(153207),
-    P = n(260498),
-    M = n(951178),
-    U = n(426035),
-    w = n(652215),
-    G = n(790782);
-let x = new o.Vy("ConjureActionCreators");
-function k(e, t, n) {
-    u.h.dispatch({
+    r = n(136722),
+    a = n(51906),
+    s = n(620632),
+    l = n(611599),
+    o = n(499979),
+    d = n(73153),
+    u = n(803306),
+    c = n(382483),
+    _ = n(385113),
+    E = n(627363),
+    f = n(201718),
+    A = n(71393),
+    h = n(217366),
+    I = n(287809),
+    p = n(404373),
+    m = n(382541),
+    g = n(975189),
+    T = n(639519),
+    S = n(869018),
+    N = n(326843),
+    C = n(457827),
+    O = n(964404),
+    R = n(754027),
+    y = n(880084),
+    L = n(369851),
+    b = n(153207),
+    D = n(260498),
+    v = n(951178),
+    P = n(426035),
+    M = n(652215),
+    U = n(790782);
+let w = new l.Vy("ConjureActionCreators");
+function G(e, t, n) {
+    d.h.dispatch({
         type: "CONJURE_PROJECT_INTEGRATION_STATUS_UPDATE",
         projectId: e,
         integrationStatus: t,
         staleBotPermissions: n,
     });
 }
-function F(e, t) {
+function x(e, t) {
     let { project: n, hasActivity: i, integrationInstalled: r, botPermissionsChanged: a } = t,
-        s = P.Ay.getProject(e),
+        s = D.Ay.getProject(e),
         l =
             null == s
                 ? n
@@ -91,16 +89,16 @@ function F(e, t) {
                       install_scope: s.install_scope,
                       guild_id: s.guild_id,
                   };
-    u.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: l });
-    let o = ed.get(e);
-    (null != o && (o.applied = eu(e)), eR(s, l));
-    let d = P.Ay.getIntegrationStatus(e) ?? v.A.getIntegrationStatus(e);
-    k(
+    d.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: l });
+    let o = el.get(e);
+    (null != o && (o.applied = eo(e)), eC(s, l));
+    let u = D.Ay.getIntegrationStatus(e) ?? b.A.getIntegrationStatus(e);
+    G(
         e,
         {
-            ...d,
-            owner_authorization_revoked: d?.owner_authorization_revoked ?? !1,
-            test_app_authorization_missing: d?.test_app_authorization_missing ?? !1,
+            ...u,
+            owner_authorization_revoked: u?.owner_authorization_revoked ?? !1,
+            test_app_authorization_missing: u?.test_app_authorization_missing ?? !1,
             preview_ready: !0,
             has_activity: i,
             integration_installed: r,
@@ -109,179 +107,179 @@ function F(e, t) {
         !0,
     );
 }
-async function B() {
-    if ("loading" === P.Ay.getOwnedProjectsFetchState()) return;
-    u.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_START", guildId: null });
-    let e = P.Ay.getSavesCompleted();
+async function k() {
+    if ("loading" === D.Ay.getOwnedProjectsFetchState()) return;
+    d.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_START", guildId: null });
+    let e = D.Ay.getSavesCompleted();
     try {
-        let { body: t } = await l.Bo.get({ url: w.Rsh.CONJURE_USER_PROJECTS, rejectWithError: !0 });
-        (u.h.dispatch({
+        let { body: t } = await s.Bo.get({ url: M.Rsh.CONJURE_USER_PROJECTS, rejectWithError: !0 });
+        (d.h.dispatch({
             type: "CONJURE_PROJECTS_FETCH_SUCCESS",
             projects: t,
             guildId: null,
             savesCompletedAtRequest: e,
         }),
-            j(t.map((e) => e.id)),
+            V(t.map((e) => e.id)),
             (async function () {
-                let e = W(),
+                let e = H(),
                     { userId: t } = e;
-                if (null != t && P.Ay.getMissingProjectsCheckedUserId() !== t)
-                    for (let n of (u.h.dispatch({ type: "CONJURE_MISSING_PROJECTS_CHECK_START", userId: t }),
-                    p.Ay.getResourceIds(G.P.CONJURING_PROJECT))) {
-                        if (null != P.Ay.getProject(n)) continue;
-                        if (!(0, g.tz)(n)) {
-                            K(n);
+                if (null != t && D.Ay.getMissingProjectsCheckedUserId() !== t)
+                    for (let n of (d.h.dispatch({ type: "CONJURE_MISSING_PROJECTS_CHECK_START", userId: t }),
+                    h.Ay.getResourceIds(U.P.CONJURING_PROJECT))) {
+                        if (null != D.Ay.getProject(n)) continue;
+                        if (!(0, p.tz)(n)) {
+                            W(n);
                             continue;
                         }
-                        if ((await (0, d.yy)(5e3 * Math.random()), !Y(e))) return;
-                        if (null != P.Ay.getProject(n)) continue;
+                        if ((await (0, o.yy)(5e3 * Math.random()), !j(e))) return;
+                        if (null != D.Ay.getProject(n)) continue;
                         let t = null;
                         try {
-                            await eo(n, void 0, e);
+                            await es(n, void 0, e);
                         } catch (e) {
-                            t = (0, N.$k)(e);
+                            t = (0, T.$k)(e);
                         }
-                        if (!Y(e)) return;
-                        null == t ? j([n]) : (403 === t || 404 === t) && K(n);
+                        if (!j(e)) return;
+                        null == t ? V([n]) : (403 === t || 404 === t) && W(n);
                     }
             })());
     } catch {
-        u.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_FAIL", guildId: null });
+        d.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_FAIL", guildId: null });
     }
-    P.Ay.isReconnectListPending() && B();
+    D.Ay.isReconnectListPending() && k();
 }
-async function V(e) {
-    if ("loading" === P.Ay.getGuildProjectsFetchState(e)) return;
-    u.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_START", guildId: e });
-    let t = P.Ay.getSavesCompleted();
+async function F(e) {
+    if ("loading" === D.Ay.getGuildProjectsFetchState(e)) return;
+    d.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_START", guildId: e });
+    let t = D.Ay.getSavesCompleted();
     try {
-        let { body: n } = await l.Bo.get({ url: w.Rsh.CONJURE_PROJECTS, query: { guild_id: e }, rejectWithError: !0 });
-        (u.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_SUCCESS", projects: n, guildId: e, savesCompletedAtRequest: t }),
-            j(n.map((e) => e.id)));
+        let { body: n } = await s.Bo.get({ url: M.Rsh.CONJURE_PROJECTS, query: { guild_id: e }, rejectWithError: !0 });
+        (d.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_SUCCESS", projects: n, guildId: e, savesCompletedAtRequest: t }),
+            V(n.map((e) => e.id)));
     } catch {
-        u.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_FAIL", guildId: e });
+        d.h.dispatch({ type: "CONJURE_PROJECTS_FETCH_FAIL", guildId: e });
     }
+}
+function B() {
+    D.Ay.isReconnectListPending() && "loading" !== D.Ay.getOwnedProjectsFetchState() && k();
+}
+function V(e) {
+    let t = new Set(h.Ay.getResourceIds(U.P.CONJURING_PROJECT)),
+        n = e.filter((e) => t.has(e));
+    n.length > 0 && d.h.dispatch({ type: "CONJURE_PARTICIPATING_PROJECTS_MARK", projectIds: n });
 }
 function H() {
-    P.Ay.isReconnectListPending() && "loading" !== P.Ay.getOwnedProjectsFetchState() && B();
+    return { userId: I.default.getCurrentUser()?.id ?? null, generation: D.Ay.getSessionGeneration() };
 }
 function j(e) {
-    let t = new Set(p.Ay.getResourceIds(G.P.CONJURING_PROJECT)),
-        n = e.filter((e) => t.has(e));
-    n.length > 0 && u.h.dispatch({ type: "CONJURE_PARTICIPATING_PROJECTS_MARK", projectIds: n });
+    return e.generation === D.Ay.getSessionGeneration() && e.userId === (I.default.getCurrentUser()?.id ?? null);
 }
-function W() {
-    return { userId: m.default.getCurrentUser()?.id ?? null, generation: P.Ay.getSessionGeneration() };
+function W(e) {
+    d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e });
 }
-function Y(e) {
-    return e.generation === P.Ay.getSessionGeneration() && e.userId === (m.default.getCurrentUser()?.id ?? null);
-}
-function K(e) {
-    u.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e });
-}
-let $ = new i.A(3e4, 3e5),
-    z = null,
+let Y = new i.A(3e4, 3e5),
+    K = null,
+    $ = new Set(),
+    z = new Set(),
     X = new Set(),
-    q = new Set(),
-    Q = new Set(),
-    J = !1,
-    Z = null;
+    q = !1,
+    Q = null;
+function J(e) {
+    return z.has(e) && null == D.Ay.getProject(e);
+}
+function Z(e) {
+    return $.has(e) && Q !== e;
+}
 function ee(e) {
-    return q.has(e) && null == P.Ay.getProject(e);
-}
-function et(e) {
-    return X.has(e) && Z !== e;
-}
-function en(e) {
-    for (let t of ((null != z && Y(z)) || ((z = W()), X.clear(), q.clear(), Q.clear(), $.cancel()), e))
-        (X.has(t) && !q.has(t) && Z !== t && null == P.Ay.getProject(t) && X.delete(t), X.has(t) || Q.add(t));
-    J ||
-        $.pending ||
+    for (let t of ((null != K && j(K)) || ((K = H()), $.clear(), z.clear(), X.clear(), Y.cancel()), e))
+        ($.has(t) && !z.has(t) && Q !== t && null == D.Ay.getProject(t) && $.delete(t), $.has(t) || X.add(t));
+    q ||
+        Y.pending ||
         (async function e() {
-            J = !0;
+            q = !0;
             let t = [];
-            for (let e of Q)
-                (Q.delete(e),
-                    !X.has(e) &&
-                        (X.add(e),
-                        null == P.Ay.getProject(e) &&
+            for (let e of X)
+                (X.delete(e),
+                    !$.has(e) &&
+                        ($.add(e),
+                        null == D.Ay.getProject(e) &&
                             (await (async function (e) {
                                 let t,
-                                    n = W();
-                                Z = e;
+                                    n = H();
+                                Q = e;
                                 try {
-                                    (await eo(e, void 0, n), (t = 200));
+                                    (await es(e, void 0, n), (t = 200));
                                 } catch (e) {
-                                    t = (0, N.$k)(e);
+                                    t = (0, T.$k)(e);
                                 }
                                 return (
-                                    (Z = null),
+                                    (Q = null),
                                     200 !== t &&
-                                        !!Y(n) &&
-                                        (403 === t || 404 === t ? (q.add(e), K(e), !1) : (X.delete(e), !0))
+                                        !!j(n) &&
+                                        (403 === t || 404 === t ? (z.add(e), W(e), !1) : ($.delete(e), !0))
                                 );
                             })(e)) &&
                             t.push(e)));
-            ((J = !1), 0 === t.length)
-                ? $.succeed()
-                : $.fail(() => {
-                      for (let e of t) Q.add(e);
-                      J || e();
+            ((q = !1), 0 === t.length)
+                ? Y.succeed()
+                : Y.fail(() => {
+                      for (let e of t) X.add(e);
+                      q || e();
                   });
         })();
 }
-let ei = null;
-function er() {
-    let e = m.default.getCurrentUser()?.id ?? null;
-    if (null == e || P.Ay.hasFetchedProjectLimit()) return Promise.resolve();
-    if (ei?.userId === e) return ei.settled;
+let et = null;
+function en() {
+    let e = I.default.getCurrentUser()?.id ?? null;
+    if (null == e || D.Ay.hasFetchedProjectLimit()) return Promise.resolve();
+    if (et?.userId === e) return et.settled;
     let t = (async function (e) {
         let t = null;
         try {
-            let { body: e } = await l.Bo.get({ url: w.Rsh.CONJURE_PROJECT_LIMIT, rejectWithError: !0 });
+            let { body: e } = await s.Bo.get({ url: M.Rsh.CONJURE_PROJECT_LIMIT, rejectWithError: !0 });
             t = e.max_projects;
         } catch {}
-        (ei?.userId === e && (ei = null),
-            m.default.getCurrentUser()?.id === e &&
-                u.h.dispatch({ type: "CONJURE_PROJECT_LIMIT_FETCH_SETTLE", maxProjects: t }));
+        (et?.userId === e && (et = null),
+            I.default.getCurrentUser()?.id === e &&
+                d.h.dispatch({ type: "CONJURE_PROJECT_LIMIT_FETCH_SETTLE", maxProjects: t }));
     })(e);
-    return ((ei = { userId: e, settled: t }), t);
+    return ((et = { userId: e, settled: t }), t);
 }
-let ea = new Map();
-function es(e) {
-    null == (0, S.KY)(e) && (0, T.Et)(e);
-    let t = W(),
-        n = eo(e, void 0, t);
-    (n.catch(() => void 0), ea.set(e, { read: n, at: Date.now(), session: t }), (0, O.V)(e));
+let ei = new Map();
+function er(e) {
+    null == (0, g.KY)(e) && (0, m.Et)(e);
+    let t = H(),
+        n = es(e, void 0, t);
+    (n.catch(() => void 0), ei.set(e, { read: n, at: Date.now(), session: t }), (0, S.V)(e));
 }
-function el(e) {
-    let t = ea.get(e);
-    return (ea.delete(e), null != t && Y(t.session) && Date.now() - t.at < 5e3) ? t.read : null;
+function ea(e) {
+    let t = ei.get(e);
+    return (ei.delete(e), null != t && j(t.session) && Date.now() - t.at < 5e3) ? t.read : null;
 }
-async function eo(e, t, n, i) {
-    let r = eu(e),
-        a = P.Ay.getSavesCompleted(),
-        s = await l.Bo.get({
-            url: w.Rsh.CONJURE_PROJECT(e),
+async function es(e, t, n, i) {
+    let r = eo(e),
+        a = D.Ay.getSavesCompleted(),
+        l = await s.Bo.get({
+            url: M.Rsh.CONJURE_PROJECT(e),
             query: null != i ? { ticket: i } : void 0,
             rejectWithError: !1,
             signal: t,
         });
-    return ((null == n || Y(n)) && t?.aborted !== !0 && ec(e, s.body, r, { savesCompletedAtRequest: a }), s);
+    return ((null == n || j(n)) && t?.aborted !== !0 && ed(e, l.body, r, { savesCompletedAtRequest: a }), l);
 }
-let ed = new Map();
-function eu(e) {
-    let t = ed.get(e) ?? { started: 0, applied: 0 };
-    return ((t.started += 1), ed.set(e, t), t.started);
+let el = new Map();
+function eo(e) {
+    let t = el.get(e) ?? { started: 0, applied: 0 };
+    return ((t.started += 1), el.set(e, t), t.started);
 }
-function ec(e, t, n, i) {
-    let r = ed.get(e);
+function ed(e, t, n, i) {
+    let r = el.get(e);
     if (null == r || n < r.applied) return;
     r.applied = n;
-    let a = P.Ay.getProject(e);
-    (u.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: t.project, ...i }),
-        eR(a, "saved" in i ? t.project : P.Ay.getProject(e)),
-        k(e, {
+    let a = D.Ay.getProject(e);
+    (d.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: t.project, ...i }),
+        eC(a, "saved" in i ? t.project : D.Ay.getProject(e)),
+        G(e, {
             bot_permissions_changed: t.bot_permissions_changed,
             integration_installed: t.integration_installed,
             preview_ready: t.preview_ready,
@@ -297,22 +295,21 @@ function ec(e, t, n, i) {
             preview_cover_image: t.preview_cover_image,
         }));
 }
-function e_(e, t) {
-    ec(e, t, eu(e), { saved: !0 });
+function eu(e, t) {
+    ed(e, t, eo(e), { saved: !0 });
 }
-async function eE(e) {
-    let { ws_ticket: t, remix_preview: n, ...i } = await eh(e);
-    return (u.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: i }), i.id);
+async function ec(e) {
+    let { ws_ticket: t, remix_preview: n, ...i } = await ef(e);
+    return (d.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: i }), i.id);
 }
-async function ef(e) {
-    let t = await eh(e),
+async function e_(e) {
+    let t = await ef(e),
         { ws_ticket: n, remix_preview: i, remix_accepted: r, ...a } = t;
-    return (u.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: a }), t);
+    return (d.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: a }), t);
 }
-function eA(e, t) {
-    (u.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: t.application, isHydrated: !0 }),
-        null != t.proxy_ticket && (0, _.WL)(t.proxy_ticket, t.application.id, "0", r.U.APP_CHANNEL),
-        k(e, {
+function eE(e, t) {
+    (d.h.dispatch({ type: "APPLICATION_FETCH_SUCCESS", application: t.application, isHydrated: !0 }),
+        G(e, {
             preview_ready: !0,
             has_activity: t.has_activity,
             preview_app_channels: t.preview_app_channels,
@@ -320,7 +317,7 @@ function eA(e, t) {
             bot_permissions_changed: !1,
             owner_authorization_revoked: !1,
         }),
-        u.h.dispatch({
+        d.h.dispatch({
             type: "CONJURE_PROJECT_PUBLISH_STATUS_UPDATE",
             projectId: e,
             publishState: "not_live",
@@ -328,89 +325,89 @@ function eA(e, t) {
             previewAppChannels: t.preview_app_channels,
         }));
 }
-async function eh(e) {
+async function ef(e) {
     try {
-        let { body: t } = await l.Bo.post({
-            url: w.Rsh.CONJURE_PROJECTS,
-            body: { ...e, flags: e.flags ?? M.Zh.GUILD_COLLABORATION | M.Zh.PUBLIC },
+        let { body: t } = await s.Bo.post({
+            url: M.Rsh.CONJURE_PROJECTS,
+            body: { ...e, flags: e.flags ?? v.Zh.GUILD_COLLABORATION | v.Zh.PUBLIC },
             rejectWithError: !1,
         });
-        return (null != t.ws_ticket && (0, T.vG)(t.id, t.ws_ticket), t);
+        return (null != t.ws_ticket && (0, m.vG)(t.id, t.ws_ticket), t);
     } catch (e) {
-        throw new N.DS((0, N.hj)(e), (0, N.$k)(e));
+        throw new T.DS((0, T.hj)(e), (0, T.$k)(e));
     }
 }
-async function eI(e) {
-    let { bot: t } = await (0, A.TA)(e);
-    null != t && u.h.dispatch({ type: "USER_UPDATE", user: t });
+async function eA(e) {
+    let { bot: t } = await (0, E.TA)(e);
+    null != t && d.h.dispatch({ type: "USER_UPDATE", user: t });
 }
-async function ep(e) {
-    if (null == f.A.getConfig(e)) return;
-    let t = m.default.getCurrentUser()?.id;
+async function eh(e) {
+    if (null == _.A.getConfig(e)) return;
+    let t = I.default.getCurrentUser()?.id;
     await Promise.allSettled([
-        (0, E.un)(e, { force: !0 }),
-        ...(null != t ? [h.A.fetchUserApplicationIdentitiesWithProfiles(t)] : []),
+        (0, c.un)(e, { force: !0 }),
+        ...(null != t ? [f.A.fetchUserApplicationIdentitiesWithProfiles(t)] : []),
     ]);
 }
-async function em(e) {
-    let t = P.Ay.getProject(e)?.preview_application_id;
-    null != t && (await Promise.all([eI(t), ep(t)]));
+async function eI(e) {
+    let t = D.Ay.getProject(e)?.preview_application_id;
+    null != t && (await Promise.all([eA(t), eh(t)]));
 }
-async function eg(e, t) {
-    let n = P.Ay.getProject(e),
+async function ep(e, t) {
+    let n = D.Ay.getProject(e),
         i = await (async function (e, t) {
-            let n = await l.Bo.patch({ url: w.Rsh.CONJURE_PROJECT(e), body: t, rejectWithError: !1 });
-            return (u.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: n.body, saved: !0 }), n);
+            let n = await s.Bo.patch({ url: M.Rsh.CONJURE_PROJECT(e), body: t, rejectWithError: !1 });
+            return (d.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: n.body, saved: !0 }), n);
         })(e, t),
-        r = null != t.flags && (0, M.XE)(i.body) && (null == n || !(0, M.XE)(n));
-    i.ok && (r || !0 === t.share_links_enabled) && (0, D.g)(e);
-    let a = i.body.preview_application_id;
+        r = null != t.flags && (0, v.XE)(i.body) && (null == n || !(0, v.XE)(n));
+    i.ok && (r || !0 === t.share_links_enabled) && (0, L.g)(e);
+    let l = i.body.preview_application_id;
     return (
-        eR(n, i.body),
-        null != a &&
+        eC(n, i.body),
+        null != l &&
             (null != t.name || null != t.icon || null != t.description || "cover_image" in t) &&
-            (eI(a).catch(() => {}), (null != t.name || null != t.icon) && (0, s.yO)(ep(a))),
-        "cover_image" in t && (0, s.yO)(eo(e, void 0, W())),
+            (eA(l).catch(() => {}), (null != t.name || null != t.icon) && (0, a.yO)(eh(l))),
+        "cover_image" in t && (0, a.yO)(es(e, void 0, H())),
         i
     );
 }
-async function eT(e, t) {
-    await eg(e, { guild_id: t, preview_guild_id: t });
-    let n = ed.get(e);
-    (null != n && (n.applied = eu(e)), ev(e));
+async function em(e, t) {
+    await ep(e, { guild_id: t, preview_guild_id: t });
+    let n = el.get(e);
+    (null != n && (n.applied = eo(e)), eb(e));
 }
-async function eS(e) {
+async function eg(e) {
     try {
-        let { body: t } = await l.Bo.get({ url: w.Rsh.CONJURE_APPLICATION_CHANNELS(e), rejectWithError: !0 });
+        let { body: t } = await s.Bo.get({ url: M.Rsh.CONJURE_APPLICATION_CHANNELS(e), rejectWithError: !0 });
         return t;
     } catch {
         return [];
     }
 }
-async function eN(e) {
+async function eT(e) {
     let t;
-    u.h.dispatch({ type: "CONJURE_PROJECT_DELETE_START", projectId: e });
+    d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_START", projectId: e });
     try {
-        t = await l.Bo.del({ url: w.Rsh.CONJURE_PROJECT(e), rejectWithError: !1 });
+        t = await s.Bo.del({ url: M.Rsh.CONJURE_PROJECT(e), rejectWithError: !1 });
     } catch (t) {
-        throw (u.h.dispatch({ type: "CONJURE_PROJECT_DELETE_FAIL", projectId: e }), t);
+        throw (d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_FAIL", projectId: e }), t);
     }
-    let n = ed.get(e);
+    let n = el.get(e);
     return (
-        null != n && (n.applied = eu(e)),
-        u.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e }),
-        (0, b.i3)(e),
+        null != n && (n.applied = eo(e)),
+        d.h.dispatch({ type: "CONJURE_PROJECT_DELETE_SUCCESS", projectId: e }),
+        (0, y.i3)(e),
         t
     );
 }
+function eS(e, t) {
+    eT(e).then(() => void 0, t);
+}
+async function eN(e) {
+    let { body: t } = await s.Bo.del({ url: `${M.Rsh.CONJURE_PROJECT(e)}/server`, rejectWithError: !0 });
+    eu(e, t);
+}
 function eC(e, t) {
-    eN(e).then(() => void 0, t);
-}
-async function eO(e) {
-    let { body: t } = await l.Bo.del({ url: `${w.Rsh.CONJURE_PROJECT(e)}/server`, rejectWithError: !0 });
-    e_(e, t);
-}
-function eR(e, t) {
     if (null == e || null == t) return;
     let n = e.preview_application_id;
     if (null == n) return;
@@ -418,46 +415,46 @@ function eR(e, t) {
         r = t.preview_guild_id ?? t.guild_id;
     (n !== t.preview_application_id || i !== r) &&
         (function (e) {
-            for (let t of (0, C.Mm)(e)) (0, R.A)(t, L.Ay) || (0, y.r)(t.id);
+            for (let t of (0, R.Mm)(e)) (0, N.A)(t, O.Ay) || (0, C.r)(t.id);
         })(n);
 }
-async function ey(e) {
-    let { body: t } = await l.Bo.put({ url: `${w.Rsh.CONJURE_PROJECT(e)}/discord-mcp-access`, rejectWithError: !0 });
-    e_(e, t);
+async function eO(e) {
+    let { body: t } = await s.Bo.put({ url: `${M.Rsh.CONJURE_PROJECT(e)}/discord-mcp-access`, rejectWithError: !0 });
+    eu(e, t);
 }
-async function eL(e) {
-    let { body: t } = await l.Bo.put({ url: `${w.Rsh.CONJURE_PROJECT(e)}/collaborator-install`, rejectWithError: !0 });
-    e_(e, t);
+async function eR(e) {
+    let { body: t } = await s.Bo.put({ url: `${M.Rsh.CONJURE_PROJECT(e)}/collaborator-install`, rejectWithError: !0 });
+    eu(e, t);
 }
-function eb(e, t) {
-    let n = P.Ay.getProject(e),
-        i = n?.guild_id == null ? null : I.A.getGuild(n.guild_id);
-    if (null == n || null == i) return eD(e, { allow: t });
-    let r = (0, U.sD)(n, i, t);
-    return null == r ? Promise.reject(Error("The user can allow none of these permissions")) : eD(e, { allow: r });
+function ey(e, t) {
+    let n = D.Ay.getProject(e),
+        i = n?.guild_id == null ? null : A.A.getGuild(n.guild_id);
+    if (null == n || null == i) return eL(e, { allow: t });
+    let r = (0, P.sD)(n, i, t);
+    return null == r ? Promise.reject(Error("The user can allow none of these permissions")) : eL(e, { allow: r });
 }
-async function eD(e, t) {
-    let n = a.iu(P.Ay.getIntegrationStatus(e)?.approved_bot_permissions ?? "0"),
-        i = a.iu(t.allow ?? "0"),
-        r = a.iu(t.deny ?? "0");
-    await l.Bo.patch({
-        url: w.Rsh.CONJURE_PROJECT(e),
-        body: { approved_bot_permissions: a.TF(a.WQ(n, i), r).toString() },
+async function eL(e, t) {
+    let n = r.iu(D.Ay.getIntegrationStatus(e)?.approved_bot_permissions ?? "0"),
+        i = r.iu(t.allow ?? "0"),
+        a = r.iu(t.deny ?? "0");
+    await s.Bo.patch({
+        url: M.Rsh.CONJURE_PROJECT(e),
+        body: { approved_bot_permissions: r.TF(r.WQ(n, i), a).toString() },
         rejectWithError: !0,
     });
-    let s = ed.get(e);
-    (null != s && (s.applied = eu(e)), (0, b.z)(e, t));
-    let { body: o } = await eo(e);
+    let l = el.get(e);
+    (null != l && (l.applied = eo(e)), (0, y.z)(e, t));
+    let { body: o } = await es(e);
     return o;
 }
-function ev(e) {
-    let t = P.Ay.getProject(e);
+function eb(e) {
+    let t = D.Ay.getProject(e);
     null != t &&
-        (eo(e).catch((t) => x.warn("project refresh failed", { projectId: e, err: t })),
-        (0, c.eO)((0, U.Du)(t), { withMutualGuilds: !0 }).catch((t) =>
-            x.warn("bot server list refresh failed", { projectId: e, err: t }),
+        (es(e).catch((t) => w.warn("project refresh failed", { projectId: e, err: t })),
+        (0, u.eO)((0, P.Du)(t), { withMutualGuilds: !0 }).catch((t) =>
+            w.warn("bot server list refresh failed", { projectId: e, err: t }),
         ));
 }
-function eP(e, t) {
-    u.h.dispatch({ type: "CONJURE_PROJECT_SELECT", guildId: e, projectId: t });
+function eD(e, t) {
+    d.h.dispatch({ type: "CONJURE_PROJECT_SELECT", guildId: e, projectId: t });
 }

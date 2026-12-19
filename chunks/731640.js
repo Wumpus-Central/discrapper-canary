@@ -90,7 +90,7 @@ class D {
             (this.pageWindow = e.mainWindow),
             (this.isPageHidden = e.isPageHidden(this.pageWindow)),
             (this.wasBackgrounded = this.isPageHidden),
-            (this.timer = setTimeout(() => this.finish({ type: p.Vj.ABANDONED }), 6e4)));
+            (this.timer = setTimeout(() => this.finish({ type: p.Vj.ABANDONED }), 3e4)));
     }
     get phase() {
         return this.currentPhase;
