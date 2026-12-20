@@ -8,22 +8,30 @@ function a(e, t) {
             userId: r,
             attachments: a,
             turnId: s,
+            inReplyTo: l,
         } = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-        l = i ?? `m${++o}`;
+        d = i ?? `m${++o}`;
     return {
-        id: l,
-        render_id: l,
+        id: d,
+        render_id: d,
         role: e,
         content: t,
         ...(null != r ? { user_id: r } : {}),
         ...(null != s ? { turn_id: s } : {}),
+        ...(null != l ? { in_reply_to: l } : {}),
         steps: [],
         created_at: null != n ? Date.parse(n) : Date.now(),
         attachments: a,
     };
 }
 function s(e) {
-    let t = a(e.role, e.content, { ts: e.ts, id: e.id, userId: e.user_id, attachments: e.attachments }),
+    let t = a(e.role, e.content, {
+            ts: e.ts,
+            id: e.id,
+            userId: e.user_id,
+            attachments: e.attachments,
+            inReplyTo: e.in_reply_to,
+        }),
         n = d(e.id);
     if (
         (null != n && ("assistant" === e.role || null == e.ts) && (t.created_at = n),
@@ -90,7 +98,7 @@ n.d(
                     Number.isFinite(s) && a.push({ indices: r, at: s });
                     continue;
                 }
-                let u =
+                let c =
                     "publish_notice" === s.kind
                         ? null != s.ts
                             ? o.created_at
@@ -98,16 +106,16 @@ n.d(
                         : "user" === s.role
                           ? (s.steered_at ?? null)
                           : null;
-                if (null != u) {
-                    a.push({ indices: [e], at: u });
+                if (null != c) {
+                    a.push({ indices: [e], at: c });
                     continue;
                 }
-                let c = o.id.startsWith(l),
+                let u = o.id.startsWith(l),
                     _ =
-                        c || "assistant" !== s.role || null != s.ts || null != s.kind
+                        u || "assistant" !== s.role || null != s.ts || null != s.kind
                             ? void 0
                             : s.steps?.find((e) => null != e.turn_id)?.turn_id;
-                if (!c && null == _) continue;
+                if (!u && null == _) continue;
                 let E = _ ?? o.id.slice(l.length),
                     f = null != _ ? (d(_) ?? s.steps?.[0]?.ts ?? o.created_at) : o.created_at,
                     A = null != _ ? 1 / 0 : (o.settled_at ?? -1 / 0),
@@ -139,7 +147,7 @@ n.d(
                 if (null == m || (g && m.slice(0, -1).every((e) => 0 === e.length))) continue;
                 let T = f;
                 for (let [e, t] of I.entries()) {
-                    let a = `${c ? o.id : `${l}${E}`}:${e}`,
+                    let a = `${u ? o.id : `${l}${E}`}:${e}`,
                         s = {
                             id: a,
                             render_id: a,
@@ -152,8 +160,8 @@ n.d(
                             finished_at: t.at,
                         },
                         d = h[e].indices,
-                        u = t.indices.map((e) => n[e]);
-                    for (let t of (i.set(d[0], m[e].length > 0 ? [s, ...u] : u), d.slice(1))) i.set(t, []);
+                        c = t.indices.map((e) => n[e]);
+                    for (let t of (i.set(d[0], m[e].length > 0 ? [s, ...c] : c), d.slice(1))) i.set(t, []);
                     T = t.at;
                 }
                 n[e] = { ...o, turn_id: E, steps: (0, r.Zu)(m[I.length]), created_at: T };

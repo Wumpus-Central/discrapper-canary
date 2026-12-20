@@ -174,7 +174,7 @@ function $(e) {
 }
 let K = new Map();
 function z(e, t) {
-    let { content: n, nonce: r, attachments: l } = t;
+    let { content: n, nonce: r, inReplyTo: l, attachments: i } = t;
     (K.set(r, a.default.getCurrentUser()?.id),
         s.h.dispatch({
             type: "CONJURE_CHAT_MESSAGE_APPEND",
@@ -183,7 +183,8 @@ function z(e, t) {
             id: $(r),
             userId: a.default.getCurrentUser()?.id,
             timestamp: new Date().toISOString(),
-            attachments: l,
+            inReplyTo: l,
+            attachments: i,
         }));
 }
 function W(e, t, n) {
@@ -428,6 +429,7 @@ function en(e) {
                                                         queueBehindTurn: e.queueBehindTurn,
                                                         clarificationAnswers: e.clarificationAnswers,
                                                         linkEmbeds: e.linkEmbeds,
+                                                        inReplyTo: e.inReplyTo,
                                                     },
                                                 );
                                             } catch (n) {
@@ -455,6 +457,7 @@ function en(e) {
                                                 ...(o && null != r.nonce ? { optimisticId: $(r.nonce) } : {}),
                                                 userId: r.user_id,
                                                 timestamp: r.ts,
+                                                inReplyTo: r.in_reply_to,
                                                 attachments: r.attachments,
                                             }));
                                         return;
@@ -601,38 +604,41 @@ function eu(e, t, n) {
             copy: l,
             queueBehindTurn: s,
             clarificationAnswers: a,
-            nonce: o,
+            inReplyTo: o,
+            nonce: d,
         } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
-        d = t.trim(),
-        p = null != n && n.length > 0 ? n : void 0;
-    if ("" === d && null == p && !0 !== l) return !1;
-    let _ = (0, c.aN)(d),
-        h = {
-            content: d,
-            nonce: o ?? (0, i.m)(),
-            attachments: p,
+        p = t.trim(),
+        _ = null != n && n.length > 0 ? n : void 0;
+    if ("" === p && null == _ && !0 !== l) return !1;
+    let h = (0, c.aN)(p),
+        f = {
+            content: p,
+            nonce: d ?? (0, i.m)(),
+            attachments: _,
             remix: r,
             copy: l,
             queueBehindTurn: s,
             ...(null != a ? { clarificationAnswers: a } : {}),
-            ...(null != _ ? { linkEmbeds: _ } : {}),
+            ...(null != h ? { linkEmbeds: h } : {}),
+            ...(null != o ? { inReplyTo: o } : {}),
         },
-        f = j.get(e);
-    if (null != f && ("connecting" === B.get(e) || f.reconnectPending)) return (f.pendingSends.push(h), !0);
-    z(e, h);
+        g = j.get(e);
+    if (null != g && ("connecting" === B.get(e) || g.reconnectPending)) return (g.pendingSends.push(f), !0);
+    z(e, f);
     try {
-        if (null == f) throw Error("Not connected");
+        if (null == g) throw Error("Not connected");
         return (
-            f.ws.sendUserMessage(
-                h.content,
-                h.nonce,
-                h.attachments?.map((e) => e.id),
+            g.ws.sendUserMessage(
+                f.content,
+                f.nonce,
+                f.attachments?.map((e) => e.id),
                 {
-                    remix: h.remix,
-                    copy: h.copy,
-                    queueBehindTurn: h.queueBehindTurn,
-                    clarificationAnswers: h.clarificationAnswers,
-                    linkEmbeds: h.linkEmbeds,
+                    remix: f.remix,
+                    copy: f.copy,
+                    queueBehindTurn: f.queueBehindTurn,
+                    clarificationAnswers: f.clarificationAnswers,
+                    linkEmbeds: f.linkEmbeds,
+                    inReplyTo: f.inReplyTo,
                 },
             ),
             !0
@@ -640,14 +646,14 @@ function eu(e, t, n) {
     } catch (n) {
         console.error("[conjure] send failed", n);
         let t = n instanceof Error ? n.message : "send failed";
-        return (null == o && (0, u.Gu)(e, t), !1);
+        return (null == d && (0, u.Gu)(e, t), !1);
     }
 }
-function ec(e, t, n) {
-    let r = (0, i.m)();
+function ec(e, t, n, r) {
+    let l = (0, i.m)();
     return (
-        z(e, { content: t.trim(), nonce: r, attachments: null != n && n.length > 0 ? n : void 0 }),
-        { nonce: r, messageKey: $(r) }
+        z(e, { content: t.trim(), nonce: l, inReplyTo: r, attachments: null != n && n.length > 0 ? n : void 0 }),
+        { nonce: l, messageKey: $(l) }
     );
 }
 function ep(e, t) {

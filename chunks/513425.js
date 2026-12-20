@@ -298,33 +298,42 @@ let Y = new w(r.h, {
         E.set(t, F([...l, ...r]));
     },
     CONJURE_CHAT_MESSAGE_APPEND: function (e) {
-        let { projectId: t, content: n, id: i, optimisticId: r, userId: a, timestamp: l, attachments: c } = e,
-            u = E.get(t) ?? [];
-        if (u.some((e) => e.id === i) || O.get(t)?.some((e) => e.id === i) === !0) {
-            let e = null == r ? -1 : u.findIndex((e) => e.id === r);
+        let {
+                projectId: t,
+                content: n,
+                id: i,
+                optimisticId: r,
+                userId: a,
+                timestamp: l,
+                inReplyTo: c,
+                attachments: u,
+            } = e,
+            _ = E.get(t) ?? [];
+        if (_.some((e) => e.id === i) || O.get(t)?.some((e) => e.id === i) === !0) {
+            let e = null == r ? -1 : _.findIndex((e) => e.id === r);
             if (-1 === e) return !1;
             let n = -1;
-            for (let t = e + 1; t < u.length; t++)
-                if (!(0, d.B5)(u[t])) {
-                    V(u[t]) && (n = t);
+            for (let t = e + 1; t < _.length; t++)
+                if (!(0, d.B5)(_[t])) {
+                    V(_[t]) && (n = t);
                     break;
                 }
             return (
                 E.set(
                     t,
-                    u.filter((t, i) => i !== e && i !== n),
+                    _.filter((t, i) => i !== e && i !== n),
                 ),
                 void M(t)
             );
         }
-        let _ = (0, o.iW)("user", n, { ts: l, id: i, userId: a, attachments: c }),
-            f = null == r ? -1 : u.findIndex((e) => e.id === r);
-        if (-1 !== f) {
-            ((_.render_id = u[f].render_id), E.set(t, [...u.slice(0, f), _, ...u.slice(f + 1)]), M(t));
+        let f = (0, o.iW)("user", n, { ts: l, id: i, userId: a, inReplyTo: c, attachments: u }),
+            A = null == r ? -1 : _.findIndex((e) => e.id === r);
+        if (-1 !== A) {
+            ((f.render_id = _[A].render_id), E.set(t, [..._.slice(0, A), f, ..._.slice(A + 1)]), M(t));
             return;
         }
-        let A = [...u, _];
-        (s(n) || D(t) || (A = B(A)).push((0, o.iW)("assistant", "")), E.set(t, A), M(t));
+        let h = [..._, f];
+        (s(n) || D(t) || (h = B(h)).push((0, o.iW)("assistant", "")), E.set(t, h), M(t));
     },
     CONJURE_CHAT_MESSAGE_DISPOSITION: function (e) {
         let { projectId: t, id: n, activeTurnId: i, disposition: r } = e,

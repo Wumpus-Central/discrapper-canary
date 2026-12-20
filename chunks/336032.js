@@ -8198,7 +8198,7 @@ class c6 extends r.Component {
     handleEditAttachment = (e) => {
         let t = e.originalItem;
         (0, h.mM)(async () => {
-            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(547827), n.e(570698)]).then(
+            let { ModifyMosaicAttachmentModal: i } = await Promise.all([n.e(608733), n.e(570698)]).then(
                 n.bind(n, 427281),
             );
             return (n) =>

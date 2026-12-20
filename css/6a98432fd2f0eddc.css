@@ -1,0 +1,31 @@
+.textShimmer_0PRZrk {
+    -webkit-background-clip: text;
+    background-clip: text;
+    background-image: linear-gradient(90deg, var(--text-subtle) 0, var(--text-subtle) 40%, var(--text-default) 50%, var(--text-subtle) 60%, var(--text-subtle) 100%);
+    background-position: 100% 0;
+    background-repeat: no-repeat;
+    background-size: 400% 100%;
+    color: transparent
+}
+
+.full-motion .textShimmer_0PRZrk {
+    animation: conjure-text-shimmer_0PRZrk 2s linear infinite
+}
+
+@keyframes conjure-text-shimmer_0PRZrk {
+    0% {
+        background-position: 100% 0
+    }
+
+    to {
+        background-position: 0 0
+    }
+}
+
+.chatMessageSurface_0PRZrk {
+    background: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md)
+}
+
+/*# sourceMappingURL=6a98432fd2f0eddc.css.map*/

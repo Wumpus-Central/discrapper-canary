@@ -323,62 +323,6 @@
     color: var(--icon-default)
 }
 
-.panel_7LDgP1 {
-    width: 360px
-}
-
-.header_7LDgP1 {
-    align-items: baseline;
-    display: flex;
-    gap: var(--space-8);
-    justify-content: space-between
-}
-
-.scroller_7LDgP1 {
-    max-height: 280px
-}
-
-.list_7LDgP1 {
-    gap: var(--space-8);
-    list-style: none;
-    margin: 0;
-    padding: 0
-}
-
-.item_7LDgP1,
-.list_7LDgP1 {
-    display: flex;
-    flex-direction: column
-}
-
-.item_7LDgP1 {
-    align-items: flex-start;
-    gap: var(--space-4);
-    min-width: 0
-}
-
-.item_7LDgP1+.item_7LDgP1 {
-    border-block-start: 1px solid var(--border-muted);
-    padding-block-start: var(--space-8)
-}
-
-.content_7LDgP1 {
-    overflow-wrap: anywhere;
-    white-space: pre-wrap
-}
-
-.actions_7LDgP1 {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-12)
-}
-
-.preview_zDe0nB {
-    max-width: 240px;
-    min-width: 0;
-    overflow-wrap: anywhere
-}
-
 .statusRow_o2jgDU {
     align-items: center;
     display: flex;
@@ -390,8 +334,8 @@
     align-items: flex-end;
     align-self: stretch;
     display: flex;
-    flex: 1;
-    min-width: 0
+    flex: 1 0 auto;
+    min-width: 110px
 }
 
 .connStatus_o2jgDU {
@@ -411,16 +355,9 @@
     -webkit-backdrop-filter: blur(28px);
     backdrop-filter: blur(28px);
     background: var(--background-mod-subtle);
-    gap: var(--space-4)
-}
-
-.queuedCounter_o2jgDU {
-    cursor: pointer
-}
-
-.queuedCounter_o2jgDU:hover,
-.queuedCounter_o2jgDU[aria-expanded=true] {
-    background: var(--background-mod-normal)
+    flex: 0 0 auto;
+    gap: var(--space-4);
+    white-space: nowrap
 }
 
 .chat_ElNoP4 {
@@ -620,4 +557,4 @@
     flex: none
 }
 
-/*# sourceMappingURL=3a3ea64e7da19bac.css.map*/
+/*# sourceMappingURL=7a8363e1f4fcf20d.css.map*/

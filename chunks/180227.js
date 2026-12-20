@@ -6,6 +6,8 @@ e.exports = {
     Yq: "messageAccessories_QqE11p",
     x1: "messageAccessoriesUnderProse_QqE11p",
     st: "conjurBotAvatar_QqE11p",
+    UP: "conjureReplyTarget_QqE11p",
+    _E: "conjureReplyAvatar_QqE11p",
     OS: "messageBody_QqE11p",
     GV: "selectedMention_QqE11p",
     Rj: "selectedMentionIcon_QqE11p",

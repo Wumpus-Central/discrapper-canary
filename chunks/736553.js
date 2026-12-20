@@ -50,6 +50,7 @@ s.d(
                     queueBehindTurn: c,
                     clarificationAnswers: h,
                     linkEmbeds: a,
+                    inReplyTo: d,
                 } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
                 if (null == this.socket || this.socket.readyState !== WebSocket.OPEN) throw Error("WebSocket not open");
                 this.socket.send(
@@ -63,6 +64,7 @@ s.d(
                         queue_behind_turn: c,
                         clarification_answers: h,
                         link_embeds: a,
+                        in_reply_to: d,
                         theme: (0, o.M)(n.A.theme) ? "dark" : "light",
                     }),
                 );
