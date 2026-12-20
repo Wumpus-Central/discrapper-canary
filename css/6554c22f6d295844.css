@@ -2555,6 +2555,7 @@ span.clanTag_YUoOxm.isOverlay_YUoOxm {
 
 .attribution_djJpbL {
     flex: 1;
+    min-height: var(--space-32);
     min-width: 0;
     padding: 0 var(--space-4)
 }
@@ -34142,4 +34143,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=e2c0442550528f28.css.map*/
+/*# sourceMappingURL=6554c22f6d295844.css.map*/

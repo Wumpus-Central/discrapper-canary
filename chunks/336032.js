@@ -1418,8 +1418,8 @@ function nX(e) {
     return (0, s.jsx)(nw.s, {
         application: t,
         creator: d,
+        isCreatorLoading: !c,
         remixProject: null,
-        showCreator: null != n && !(c && null == d),
         notice: r,
         guildId: i,
         linkRemix: l,

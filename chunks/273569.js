@@ -13,8 +13,8 @@ n.d(
                     n.e(973610),
                     n.e(164623),
                     n.e(993408),
-                    n.e(673654),
-                ]).then(n.bind(n, 698389));
+                    n.e(721782),
+                ]).then(n.bind(n, 301525));
                 return (n) => (0, e.jsx)(i, { ...n, projectId: t, currentGuildId: l });
             });
         },
