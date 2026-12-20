@@ -73,7 +73,7 @@ function R(i) {
 var F = e(26095),
     H = e(351876),
     K = e(652215),
-    Y = e(470332);
+    Y = e(557270);
 function V(i) {
     let { classificationTypeText: n, guildMetadata: e } = i,
         s = l.useMemo(() => {

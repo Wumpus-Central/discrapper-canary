@@ -13,19 +13,19 @@ var d =
         (i[(i.INCREASED_CONTRAST_ENABLED = 32)] = "INCREASED_CONTRAST_ENABLED"),
         (i[(i.REDUCE_SATURATION_ENABLED = 64)] = "REDUCE_SATURATION_ENABLED"),
         i),
-    u = n(116711),
-    c = n(812743),
+    c = n(116711),
+    u = n(812743),
     _ = n(38021);
 function E(e) {
     let {
             children: t,
-            theme: n = c.NJ.DARK,
+            theme: n = u.NJ.DARK,
             primaryColor: i = null,
             secondaryColor: s = null,
             gradient: l = null,
             flags: o = 0,
             contrast: d = 1,
-            saturation: u = 1,
+            saturation: c = 1,
             density: E = "compact",
             disableAdaptiveTheme: f = !1,
             reduceAdaptiveTheme: A = !1,
@@ -39,12 +39,12 @@ function E(e) {
                     gradient: l,
                     flags: o,
                     contrast: d,
-                    saturation: u,
+                    saturation: c,
                     density: E,
                     disableAdaptiveTheme: f,
                     reduceAdaptiveTheme: A,
                 }),
-            [n, i, s, l, o, d, u, E, f, A],
+            [n, i, s, l, o, d, c, E, f, A],
         );
     return (0, r.jsx)(_.Dx.Provider, { value: h, children: t });
 }
@@ -86,8 +86,8 @@ function G(e) {
             rootClassName: i,
             lang: s,
             theme: d,
-            density: u,
-            focused: c,
+            density: c,
+            focused: u,
             fontScale: _,
             fontScaleClass: E,
             mouseMode: A,
@@ -156,7 +156,7 @@ function G(e) {
                     : (0, v.HZ)() && (t = "platform-web"),
             __OVERLAY__ ? `${t} platform-overlay` : t),
             (0, D.m)(d),
-            `density-${u}`,
+            `density-${c}`,
             E,
             {
                 "low-saturation": I <= 0.4,
@@ -168,7 +168,7 @@ function G(e) {
                 "reduce-motion": T,
                 "full-motion": !T,
                 "is-mobile": b.Fr,
-                "app-focused": c,
+                "app-focused": u,
                 "desaturate-user-colors": p,
                 "disable-forced-colors": !m && "active" === g,
                 "enable-forced-colors": m,
@@ -186,19 +186,19 @@ function G(e) {
             },
             i,
         ),
-        $ = a.useMemo(() => ({ lang: s, style: Y, className: K, focused: c }), [s, Y, K, c]);
+        $ = a.useMemo(() => ({ lang: s, style: Y, className: K, focused: u }), [s, Y, K, u]);
     return (0, r.jsx)(w.q.Provider, { value: $, children: R });
 }
-var x = n(103324),
+var x = n(724285),
     k = n(116833),
     F = n(449275),
     B = n(750506),
-    V = n(837692),
+    V = n(172094),
     H = n(146587);
 function j(e) {
     let { windowKey: t, themeOverride: n, children: i } = e,
         s = null != t,
-        [c] = a.useState(() => y.Ay.getEnableHardwareAcceleration()),
+        [u] = a.useState(() => y.Ay.getEnableHardwareAcceleration()),
         {
             locale: _,
             theme: g,
@@ -403,7 +403,7 @@ function j(e) {
         mainWindowVisible: D,
         locale: _,
     });
-    return (0, r.jsx)(u.GE, {
+    return (0, r.jsx)(c.GE, {
         value: ea,
         children: (0, r.jsx)(E, {
             theme: g,
@@ -425,7 +425,7 @@ function j(e) {
                 systemForcedColors: Y,
                 useReducedMotion: K,
                 alwaysShowLinkDecorations: $,
-                hardwareAccelerationEnabled: c,
+                hardwareAccelerationEnabled: u,
                 highContrastMode: z,
                 isPopoutWindow: s,
                 rootClassName: l()(er, {

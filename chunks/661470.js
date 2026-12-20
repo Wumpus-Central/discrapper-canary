@@ -1,4 +1,4 @@
-s.d(t, { x: () => p, D: () => v });
+s.d(t, { x: () => x, D: () => v });
 var r = s(477900),
     l = s(582128),
     i = s(503698),
@@ -9,11 +9,11 @@ var r = s(477900),
     u = s(789645),
     c = s(5377),
     g = s(73153),
-    f = s(817784),
-    m = s(146587),
+    m = s(334414),
+    f = s(146587),
     h = s(319313),
-    x = s(767059);
-function p(e) {
+    p = s(767059);
+function x(e) {
     let { note: t } = e,
         [s, i] = l.useState(!1);
     return (0, r.jsxs)(a.D, {
@@ -21,7 +21,7 @@ function p(e) {
         "aria-expanded": s,
         onClick: () => i((e) => !e),
         children: [
-            (0, r.jsx)("img", { className: h.my, src: x, alt: "" }),
+            (0, r.jsx)("img", { className: h.my, src: p, alt: "" }),
             (0, r.jsxs)("div", {
                 className: h.iU,
                 children: [
@@ -32,7 +32,7 @@ function p(e) {
                                 tag: "span",
                                 variant: "body-md/semibold",
                                 color: "text-brand",
-                                children: m.intl.string(f.default.uk6jhJ),
+                                children: f.intl.string(m.default.uk6jhJ),
                             }),
                             (0, r.jsx)(d.E, {
                                 tag: "span",
@@ -59,7 +59,7 @@ function v(e) {
             variant: "icon-only",
             size: "sm",
             icon: u.XSmallIcon,
-            text: m.intl.string(f.default.TQod19),
+            text: f.intl.string(m.default.TQod19),
             onClick: () => {
                 g.h.dispatch({ type: "CONJURE_PATCH_NOTE_DISMISS", noteId: t });
             },

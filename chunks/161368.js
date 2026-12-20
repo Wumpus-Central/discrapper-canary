@@ -25,7 +25,7 @@ var r = n(855986),
     _ = n(471865),
     C = n(211824),
     P = n(236814),
-    y = n(296042),
+    y = n(150532),
     b = n(146587);
 function T(e) {
     let { type: t, iconSize: n = P.N8.SIZE_48, className: T } = e,

@@ -5,7 +5,7 @@ var l = n(582128),
     s = n(296045),
     o = n(556766),
     u = n(459005),
-    c = n(396400),
+    c = n(803550),
     d = n(146587);
 function m(e) {
     let { surface: t, applicationId: n, skuId: m } = e,

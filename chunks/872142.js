@@ -7,8 +7,8 @@ var r = n(830215),
     l = n(113267),
     o = n(964363),
     d = n(121780),
-    u = n(253932),
-    c = n(975571),
+    c = n(253932),
+    u = n(975571),
     _ = n(10716),
     E = n(578983),
     f = n(28863);
@@ -18,7 +18,7 @@ function A(e) {
 }
 var h = n(652215),
     I = n(146587),
-    p = n(549462);
+    p = n(630448);
 async function m(e, t) {
     let n,
         f,
@@ -27,7 +27,7 @@ async function m(e, t) {
     if (e instanceof s.A) {
         ((n = 0), (m = e.reason));
         let i = _.A.getFetchState();
-        switch ((u.Q_.getSetting() && i !== _.$.LOADED && (await (0, E.S)()), e.reason)) {
+        switch ((c.Q_.getSetting() && i !== _.$.LOADED && (await (0, E.S)()), e.reason)) {
             case s.A.Reasons.PRIMARY_APP_COMMAND_NOT_FOUND:
                 _.A.inDevModeForApplication(t) && (g = I.intl.string(I.t.hXRXfz));
                 break;
@@ -66,7 +66,7 @@ async function m(e, t) {
             (2 === n && 20060 === m)) &&
         (null == d.A.getCountryCode() && (await r.A.getLocationMetadata()), d.A.getCountryCode()?.alpha2 === "BR")
     ) {
-        let e = c.A.getArticleURL("42704051358359");
+        let e = u.A.getArticleURL("42704051358359");
         g = I.intl.format(I.t.GJ27pD, {
             supportArticleUrl: (0, i.jsx)(A, { href: e, children: e }, "supportArticleUrl"),
         });

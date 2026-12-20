@@ -16,11 +16,11 @@ let s = (0, a.mj)({
     });
 var o = n(437614),
     d = n(69236),
-    u = n(948237),
-    c = n(146587);
+    c = n(10155),
+    u = n(146587);
 function _() {
     let e = (0, d.W8)();
-    return { body: c.intl.string(e ? u.default.zi2Lmo : u.default.gt4IWi), decideVisibility: () => "show" };
+    return { body: u.intl.string(e ? c.default.zi2Lmo : c.default.gt4IWi), decideVisibility: () => "show" };
 }
 var E = n(288106),
     f = n(871123),
@@ -28,12 +28,12 @@ var E = n(288106),
     h = n(429635),
     I = n(741899),
     p = n(188275),
-    m = n(396400);
+    m = n(803550);
 let g = "GameExitPromoPanel",
     T = "1288512934112264234",
     S = Date.parse("2026-12-01T07:59:59Z") + 1;
 function N(e) {
-    return c.intl.formatToPlainString(m.default["8OFeFD"], { applicationName: e });
+    return u.intl.formatToPlainString(m.default["8OFeFD"], { applicationName: e });
 }
 let C = {
     [o.Xb.BLOONS_2026_BF]: {
@@ -73,7 +73,7 @@ let C = {
         imageUrl:
             "https://cdn.discordapp.com/assets/content/b67b65e666d1350c52ff2abab5ac4eb205fa6545f63665aef16beeaa0efef060.webp",
         useContent: function () {
-            return { body: c.intl.string(m.default["93iWsv"]), decideVisibility: () => "show" };
+            return { body: u.intl.string(m.default["93iWsv"]), decideVisibility: () => "show" };
         },
     },
     [o.Xb.BLOONS_2026_11]: {
@@ -91,7 +91,7 @@ let C = {
             (0, h.A)({ applicationId: t && !n && null != i ? p.S3 : null });
             let r = i?.discountPercent ?? (n ? 10 : null);
             return {
-                body: null == r ? "" : c.intl.formatToPlainString(m.default.anpjzy, { discountPercent: r }),
+                body: null == r ? "" : u.intl.formatToPlainString(m.default.anpjzy, { discountPercent: r }),
                 decideVisibility: () => {
                     if (null == i) return ((0, I.s)(g), "hide");
                     let e = A.A.getStorefrontDataForApplicationId(p.S3);

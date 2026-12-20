@@ -17,7 +17,7 @@ var n = t(477900),
     j = t(888697),
     b = t(26741),
     y = t(620632),
-    I = t(487646),
+    I = t(532936),
     E = t(146587);
 function p(e) {
     if (!(e instanceof y.oh)) return E.intl.string(I.default.CqBvCr);
@@ -56,7 +56,7 @@ var k = t(522435),
     U = t(327143),
     L = t(131955),
     z = t(652215),
-    W = t(504124);
+    W = t(281743);
 let q = L.xP.map(function (e) {
     return { type: z.dD.TRENDING_CATEGORY, categoryType: e.type, name: e.name, src: e.previewUrl, format: P.TL.IMAGE };
 });

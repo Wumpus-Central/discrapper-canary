@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(966608),
     o = n(155718),
     d = n(47167),
-    u = n(143133),
-    c = n(451909),
+    c = n(143133),
+    u = n(451909),
     _ = n(135621),
     E = n(551640),
     f = n(566908),
@@ -17,7 +17,7 @@ var i = n(435558),
     m = n(73510),
     g = n(652215),
     T = n(146587),
-    S = n(549462);
+    S = n(630448);
 function N(e) {
     return e === g.Z86.GIF.title ? T.intl.string(T.t["0vrCgJ"]) : "";
 }
@@ -66,10 +66,10 @@ let C = [
         inputType: p.y$.BUILT_IN,
         applicationId: m.Ik.BUILT_IN,
         get untranslatedDescription() {
-            return T.intl.string((0, u.dU)(T.t["26C4oi"], S.default["8rory5"]));
+            return T.intl.string((0, c.dU)(T.t["26C4oi"], S.default["8rory5"]));
         },
         get displayDescription() {
-            return T.intl.string((0, u.dU)(T.t["26C4oi"], S.default["8rory5"]));
+            return T.intl.string((0, c.dU)(T.t["26C4oi"], S.default["8rory5"]));
         },
         options: [
             {
@@ -95,7 +95,7 @@ let C = [
             let i = (0, d.m1)(n, I.default, h.A),
                 r = T.intl.formatToPlainString(T.t.hJ5Ap4, { name: i }),
                 o = T.intl.format(T.t.SSIVOu, { name: i }),
-                u = e.find((e) => "silent" === e.name)?.value ?? !1;
+                c = e.find((e) => "silent" === e.name)?.value ?? !1;
             (n.isManaged() &&
                 ((r = T.intl.formatToPlainString(T.t.hVGjEW, { name: i })),
                 (o = T.intl.format(T.t.IK1Qvs, { name: i }))),
@@ -106,7 +106,7 @@ let C = [
                     onConfirm: async function () {
                         if (null != n)
                             try {
-                                await s.default.closePrivateChannel(n.id, void 0, u);
+                                await s.default.closePrivateChannel(n.id, void 0, c);
                             } catch (e) {
                                 l.A.sendBotMessage(n.id, T.intl.string(T.t["YOsuT/"]));
                             }
@@ -154,7 +154,7 @@ let C = [
             null != n &&
                 "string" == typeof i &&
                 "" !== i &&
-                (0, A.e0)({ channel: n, message: c.Ay.parse(n, i), entryPoint: E.t.SLASH_COMMAND });
+                (0, A.e0)({ channel: n, message: u.Ay.parse(n, i), entryPoint: E.t.SLASH_COMMAND });
         },
     },
     {

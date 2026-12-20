@@ -786,8 +786,8 @@ var e$ = n(452027),
     e5 = n(111159),
     e4 = n(241541),
     e7 = n(854378),
-    e9 = n(589935),
-    e8 = n(309010);
+    e8 = n(589935),
+    e9 = n(309010);
 function te(e) {
     let t,
         n,
@@ -931,12 +931,12 @@ function te(e) {
                               description: (0, a.jsx)(eE.E, {
                                   variant: "body-sm/medium",
                                   color: "text-default",
-                                  children: (0, a.jsx)(e9.Ay, {
+                                  children: (0, a.jsx)(e8.Ay, {
                                       userId: _.userId,
                                       guildId: _.guildId,
                                       showJoinMethodContextAsFooter: !0,
                                       onClickInviter: (e) => {
-                                          let t = e8.Ay.getChannelId();
+                                          let t = e9.Ay.getChannelId();
                                           (0, U.z)(_.guildId, e.id, t ?? "");
                                       },
                                   }),
@@ -1239,7 +1239,7 @@ var tU = n(534890),
     tf = n(173936),
     tx = n(477262),
     tp = n(143133),
-    tk = n(549462);
+    tk = n(630448);
 function tP(e) {
     let {
             userId: t,
@@ -2104,8 +2104,8 @@ function t7(e) {
         }),
     });
 }
-var t9 = n(97808),
-    t8 = n(778712),
+var t8 = n(97808),
+    t9 = n(778712),
     ne = n(789645),
     nt = n(192308),
     nn = n(905499),
@@ -2142,10 +2142,10 @@ function nO(e) {
                 children: [
                     (0, a.jsx)("div", {
                         className: nG.Wn,
-                        children: (0, a.jsx)(t9.eu, {
+                        children: (0, a.jsx)(t8.eu, {
                             src: t.getAvatarURL(n, 48),
                             "aria-label": t.username,
-                            size: t8._3.SIZE_48,
+                            size: t9._3.SIZE_48,
                             status: i,
                         }),
                     }),

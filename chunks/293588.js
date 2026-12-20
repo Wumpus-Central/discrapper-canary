@@ -14,8 +14,8 @@ n.d(
                 command: l,
                 previewMessage: o,
                 requireLaunchChannel: d,
-                contextKey: u,
-                onShareResult: c,
+                contextKey: c,
+                onShareResult: u,
             } = e;
             (0, r.mM)(
                 async () => {
@@ -125,13 +125,13 @@ n.d(
                         n.e(544571),
                         n.e(959880),
                         n.e(77333),
-                        n.e(29159),
+                        n.e(511181),
                         n.e(910471),
                         n.e(147662),
                         n.e(813451),
                         n.e(430858),
                         n.e(364827),
-                        n.e(418646),
+                        n.e(201204),
                         n.e(942374),
                         n.e(827789),
                         n.e(960235),
@@ -167,7 +167,7 @@ n.d(
                         n.e(305834),
                         n.e(745959),
                         n.e(858529),
-                        n.e(190335),
+                        n.e(168929),
                         n.e(481987),
                         n.e(595653),
                         n.e(958038),
@@ -232,16 +232,16 @@ n.d(
                             channel: s,
                             command: l,
                             previewMessage: o,
-                            onShareResult: c,
+                            onShareResult: u,
                             requireLaunchChannel: d,
                             ...n,
                         });
                 },
                 {
                     modalKey: a,
-                    contextKey: u,
+                    contextKey: c,
                     onCloseCallback: () => {
-                        c(!1);
+                        u(!1);
                     },
                 },
             );

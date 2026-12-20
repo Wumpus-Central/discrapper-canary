@@ -224,7 +224,7 @@ var eN = t(581487),
     ey = t(787844),
     eT = t(91556),
     eS = t(910200),
-    eO = t(396400),
+    eO = t(803550),
     eR = t(996712);
 function eL(e) {
     let { offer: l, applicationId: t, analyticsLocations: r, onUpsellClick: a } = e,
@@ -658,10 +658,10 @@ function ez(e) {
                     analyticsContext: A,
                 }));
         }, [eu, Q, eK, Z, A]),
-        e9 = s.useCallback(() => {
+        e5 = s.useCallback(() => {
             eK(ew.Jq.WISHLIST_BUTTON);
         }, [eK]),
-        e5 = s.useCallback(() => {
+        e9 = s.useCallback(() => {
             (0, J.G)({ applicationId: d });
         }, [d]),
         e7 = s.useCallback(() => {
@@ -684,7 +684,7 @@ function ez(e) {
                 !m &&
                     (0, n.jsxs)(eW, {
                         onClick: e7,
-                        onMouseDown: e5,
+                        onMouseDown: e9,
                         ariaLabel: ee.intl.string(ee.t["+v/1Dk"]),
                         className: eG.gW,
                         children: [
@@ -704,7 +704,7 @@ function ez(e) {
                                 sku: eu,
                                 isCardHovered: !0,
                                 className: a()(eG.jU, eG.ij),
-                                trackButtonClick: e9,
+                                trackButtonClick: e5,
                                 variant: K ? "secondary" : "overlay-secondary",
                                 location: "social_layer_storefront_product_details_modal",
                             }),

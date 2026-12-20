@@ -28,7 +28,7 @@ var l = e(582128),
     M = e(811587),
     N = e(238490),
     T = e(814662),
-    U = e(817784),
+    U = e(334414),
     D = e(146587);
 function L(t) {
     let { installScope: n, integrationStatus: e } = t,

@@ -58,9 +58,9 @@ var R = n(742534),
     O = n(746080),
     P = n(49999),
     V = n(628049),
-    H = n(556406),
+    H = n(170920),
     w = n(146587),
-    B = n(629592),
+    B = n(950250),
     k = n(120336);
 function F(e) {
     let { guildId: t, powerup: n, channelRowRef: l, markAsDismissed: s } = e;

@@ -4,7 +4,7 @@ var n = i(477900),
     u = i(858899),
     c = i(475743),
     l = i(942370),
-    r = i(280561),
+    r = i(89203),
     d = i(146587);
 let o = "in-game-auth-check-modal";
 i.d(

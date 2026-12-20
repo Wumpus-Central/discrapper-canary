@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(627784),
     o = n(143133),
     d = n(9994),
-    u = n(529942),
-    c = n(164956),
+    c = n(529942),
+    u = n(164956),
     _ = n(21599),
     E = n(696451),
     f = n(299091),
@@ -15,7 +15,7 @@ var i = n(620632),
     I = n(513461),
     p = n(652215),
     m = n(146587),
-    g = n(549462);
+    g = n(630448);
 n.d(
     t,
     {},
@@ -104,7 +104,7 @@ n.d(
             },
             submitVerificationForm: async function (e, t) {
                 let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : 200;
-                if (c.A.isFullServerPreview(e)) return void (0, u.Z$)(e, { memberOptions: { isPending: !1 } });
+                if (u.A.isFullServerPreview(e)) return void (0, c.Z$)(e, { memberOptions: { isPending: !1 } });
                 try {
                     let { body: a } = await i.Bo.put({
                         url: p.Rsh.GUILD_MEMBER_REQUEST_TO_JOIN(e),

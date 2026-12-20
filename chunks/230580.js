@@ -2,8 +2,8 @@ r.d(t, { A: () => F });
 var n = r(477900),
     a = r(582128),
     l = r(503698),
-    s = r.n(l),
-    i = r(855986),
+    i = r.n(l),
+    s = r(855986),
     o = r(834730),
     c = r(559106),
     u = r(783977),
@@ -18,29 +18,29 @@ var n = r(477900),
     b = r(287809),
     y = r(557744),
     j = r(652215);
-let w = { tiers: v.lO, choices: (0, v.Pu)() },
-    N = null,
+let N = { tiers: v.lO, choices: (0, v.Pu)() },
+    w = null,
     A = 0;
 x.h.subscribe("LOGOUT", () => {
-    ((A += 1), (N = null));
+    ((A += 1), (w = null));
 });
 var C = r(950189),
     S = r(591138),
-    E = r(817784),
-    I = r(146587),
-    R = r(200160),
+    R = r(334414),
+    E = r(146587),
+    I = r(200160),
     k = r(465410);
 function O(e) {
     let { prompts: t, paused: r } = e,
-        { index: l, length: s } = (function (e, t) {
+        { index: l, length: i } = (function (e, t) {
             let [r, n] = a.useState(() =>
                     t ? { index: 0, length: e[0].length, phase: "holding" } : { index: 0, length: 0, phase: "typing" },
                 ),
-                [l, s] = a.useState(t);
-            t !== l && (s(t), t && n((t) => ({ ...t, length: e[t.index].length, phase: "holding" })));
-            let i = a.useRef(r.length);
+                [l, i] = a.useState(t);
+            t !== l && (i(t), t && n((t) => ({ ...t, length: e[t.index].length, phase: "holding" })));
+            let s = a.useRef(r.length);
             a.useLayoutEffect(() => {
-                i.current = r.length;
+                s.current = r.length;
             });
             let { index: o, phase: c } = r;
             return (
@@ -52,15 +52,15 @@ function O(e) {
                         return () => window.clearTimeout(e);
                     }
                     let a = "typing" === c,
-                        l = i.current,
-                        s = null,
+                        l = s.current,
+                        i = null,
                         u = l,
                         d = 0,
                         m = 0;
                     return (
-                        (d = requestAnimationFrame(function t(i) {
-                            s ??= i;
-                            let c = Math.floor((i - s) / (a ? 14 : 4)),
+                        (d = requestAnimationFrame(function t(s) {
+                            i ??= s;
+                            let c = Math.floor((s - i) / (a ? 14 : 4)),
                                 h = a ? Math.min(r, l + c) : Math.max(0, l - c);
                             (h !== u && ((u = h), n((e) => ({ ...e, length: h }))),
                                 a && h === r
@@ -83,8 +83,8 @@ function O(e) {
     return (0, n.jsx)(o.E, {
         variant: "body-md/normal",
         color: "text-muted",
-        className: R.RC,
-        children: t[l].slice(0, s),
+        className: I.RC,
+        children: t[l].slice(0, i),
     });
 }
 function T(e) {
@@ -100,7 +100,7 @@ function T(e) {
                 r
             );
         })(t.length, r);
-    return (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: R.RC, children: t[l] });
+    return (0, n.jsx)(o.E, { variant: "body-md/normal", color: "text-muted", className: I.RC, children: t[l] });
 }
 function L(e) {
     let { boxFocused: t } = e,
@@ -112,11 +112,11 @@ function L(e) {
                 }),
             [],
         ),
-        l = (0, i.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        s = (0, i.bG)([m.A], () => m.A.isFocused()),
-        o = t || !s;
+        l = (0, s.bG)([d.Ay], () => d.Ay.useReducedMotion),
+        i = (0, s.bG)([m.A], () => m.A.isFocused()),
+        o = t || !i;
     return (0, n.jsx)("div", {
-        className: R.qf,
+        className: I.qf,
         "aria-hidden": !0,
         children: l ? (0, n.jsx)(T, { prompts: r, paused: o }) : (0, n.jsx)(O, { prompts: r, paused: o }),
     });
@@ -138,24 +138,24 @@ function F(e) {
             onImport: _,
             variant: M = "home",
             placeholder: H,
-            autoFocus: z,
+            autoFocus: D,
         } = e,
-        [D, q] = a.useState(!1),
+        [z, q] = a.useState(!1),
         B = a.useRef(null),
         X = a.useId(),
         K = "" !== l,
-        Q =
-            ((t = (0, i.bG)([b.default], () => {
+        J =
+            ((t = (0, s.bG)([b.default], () => {
                 let e = b.default.getCurrentUser();
                 return e?.isStaff() === !0 || e?.isStaffPersonal() === !0;
             })),
-            (r = (0, i.bG)([y.A], () => y.A.getLandingCatalog())),
+            (r = (0, s.bG)([y.A], () => y.A.getLandingCatalog())),
             a.useEffect(() => {
                 t &&
                     null == r &&
                     null == y.A.getLandingCatalog() &&
-                    null == N &&
-                    (N = (async function (e) {
+                    null == w &&
+                    (w = (async function (e) {
                         try {
                             let { body: t } = await p.Bo.get({
                                 url: j.Rsh.CONJURE_MODEL_SETTINGS,
@@ -165,49 +165,49 @@ function F(e) {
                             x.h.dispatch({ type: "CONJURE_MODEL_CATALOG_SET", catalog: t });
                         } catch {
                         } finally {
-                            A === e && (N = null);
+                            A === e && (w = null);
                         }
                     })(A));
             }, [t, r]),
-            t && null != r ? r : w),
-        { addFiles: V, pasteFiles: W, removeAttachment: $ } = U;
+            t && null != r ? r : N),
+        { addFiles: V, pasteFiles: W, removeAttachment: Q } = U;
     a.useLayoutEffect(() => {
         let e = d.current;
         null != e &&
             (e.scrollHeight <= e.clientHeight && (e.style.height = "auto"), (e.style.height = `${e.scrollHeight}px`));
     }, [l, d]);
-    let J = a.useCallback(
+    let Y = a.useCallback(
         (e) => {
             "Enter" !== e.key || e.shiftKey || e.nativeEvent.isComposing || (e.preventDefault(), T || S());
         },
         [T, S],
     );
     return (0, n.jsxs)("div", {
-        className: R.kL,
+        className: I.kL,
         children: [
             (0, n.jsxs)("div", {
                 ref: B,
-                className: s()(R.yk, { [R._m]: "serverHome" === M, [R.Sl]: null != F }),
+                className: i()(I.yk, { [I._m]: "serverHome" === M, [I.Sl]: null != F }),
                 children: [
                     (0, n.jsxs)(o.E, {
                         variant: "body-md/normal",
                         color: "text-default",
-                        className: R.Ox,
+                        className: I.Ox,
                         children: [
                             (0, n.jsx)(c.vN, {
                                 ringTarget: B,
-                                ringClassName: R.Rg,
+                                ringClassName: I.Rg,
                                 children: (0, n.jsx)("textarea", {
                                     ref: d,
-                                    className: s()(R.hF, k.yL),
+                                    className: i()(I.hF, k.yL),
                                     rows: 3,
                                     value: l,
-                                    autoFocus: z,
-                                    "aria-label": I.intl.string(E.default.cwrS1O),
+                                    autoFocus: D,
+                                    "aria-label": E.intl.string(R.default.cwrS1O),
                                     "aria-invalid": null != F,
                                     "aria-describedby": null != F ? X : void 0,
                                     onChange: (e) => m(e.currentTarget.value),
-                                    onKeyDown: J,
+                                    onKeyDown: Y,
                                     onPaste: (e) => W(e),
                                     onFocus: () => q(!0),
                                     onBlur: () => q(!1),
@@ -217,48 +217,48 @@ function F(e) {
                                 ? null
                                 : null != H
                                   ? (0, n.jsx)("div", {
-                                        className: R.qf,
+                                        className: I.qf,
                                         "aria-hidden": !0,
                                         children: (0, n.jsx)(o.E, {
                                             variant: "body-md/normal",
                                             color: "text-muted",
-                                            className: R.RC,
+                                            className: I.RC,
                                             children: H,
                                         }),
                                     })
-                                  : (0, n.jsx)(L, { boxFocused: D }),
+                                  : (0, n.jsx)(L, { boxFocused: z }),
                         ],
                     }),
                     U.attachments.length > 0
                         ? (0, n.jsx)("div", {
-                              className: R.ZO,
+                              className: I.ZO,
                               children: U.attachments.map((e) => {
                                   let { draft: t } = e;
-                                  return (0, n.jsx)(g.Nl, { draft: t, onRemove: $ }, t.localId);
+                                  return (0, n.jsx)(g.Nl, { draft: t, onRemove: Q }, t.localId);
                               }),
                           })
                         : null,
                     (0, n.jsxs)("div", {
-                        className: R.KE,
+                        className: I.KE,
                         children: [
                             (0, n.jsx)(h.A, {
                                 navId: "conjure-home-attach",
                                 disabled: O,
-                                buttonClassName: R.gb,
-                                iconClassName: R.Xv,
+                                buttonClassName: I.gb,
+                                iconClassName: I.Xv,
                                 onAddFiles: V,
                                 onImport: _,
                             }),
                             (0, n.jsxs)("div", {
-                                className: R.Rc,
+                                className: I.Rc,
                                 children: [
                                     (0, n.jsx)(C.A, {
                                         settings: G ?? v.A4,
-                                        tiers: Q.tiers,
-                                        choices: Q.choices,
+                                        tiers: J.tiers,
+                                        choices: J.choices,
                                         disabled: O,
                                         onChange: P,
-                                        className: R.gb,
+                                        className: I.gb,
                                         icon: (0, n.jsx)(u.FiltersHorizontalIcon, {
                                             size: "refresh_sm",
                                             color: "currentColor",

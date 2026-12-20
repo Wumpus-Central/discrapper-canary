@@ -17,7 +17,7 @@ l(644968);
 var g = l(260498),
     m = l(246338),
     p = l(652215),
-    v = l(817784),
+    v = l(334414),
     b = l(146587);
 let x = r.kg(p.xBc.VIEW_CHANNEL, p.xBc.SEND_MESSAGES);
 function y(e) {

@@ -5,14 +5,14 @@ var i = n(477900),
     l = n(265872),
     o = n(793574),
     d = n(688810),
-    u = n(268218),
-    c = n(335180),
+    c = n(268218),
+    u = n(335180),
     _ = n(85109),
     E = n(594061),
     f = n(617617),
     A = n(203982),
     h = n(652215);
-let I = (0, u.Fe)({
+let I = (0, c.Fe)({
     createPromise: () =>
         Promise.all([
             n.e(578667),
@@ -215,13 +215,13 @@ let I = (0, u.Fe)({
             n.e(544571),
             n.e(959880),
             n.e(77333),
-            n.e(29159),
+            n.e(511181),
             n.e(910471),
             n.e(147662),
             n.e(813451),
             n.e(430858),
             n.e(364827),
-            n.e(418646),
+            n.e(201204),
             n.e(942374),
             n.e(827789),
             n.e(960235),
@@ -258,7 +258,7 @@ let I = (0, u.Fe)({
             n.e(305834),
             n.e(745959),
             n.e(858529),
-            n.e(190335),
+            n.e(168929),
             n.e(481987),
             n.e(595653),
             n.e(958038),
@@ -344,7 +344,7 @@ let I = (0, u.Fe)({
             n.e(412743),
             n.e(631358),
             n.e(717602),
-            n.e(831085),
+            n.e(382619),
             n.e(459414),
             n.e(437065),
             n.e(891585),
@@ -442,11 +442,11 @@ let I = (0, u.Fe)({
             n.e(713567),
             n.e(141049),
             n.e(226863),
-            n.e(705533),
+            n.e(954179),
             n.e(92295),
             n.e(308674),
             n.e(444567),
-            n.e(608),
+            n.e(563822),
             n.e(147540),
             n.e(151820),
             n.e(695170),
@@ -498,7 +498,7 @@ let I = (0, u.Fe)({
         ]).then(n.bind(n, 713024)),
     webpackId: 713024,
     name: "InboxPopoutRenderer",
-    renderLoader: c.hc,
+    renderLoader: u.hc,
 });
 n.d(
     t,
@@ -508,8 +508,8 @@ n.d(
             let t,
                 n,
                 {
-                    onOpen: u,
-                    onClose: c,
+                    onOpen: c,
+                    onClose: u,
                     children: p,
                     popoutPosition: m,
                     popoutAlign: g,
@@ -545,13 +545,13 @@ n.d(
                     }, [])),
                     { showTutorial: !t && y === s.Y2.UNREADS, setSeenTutorial: n }),
                 v = r.useCallback(() => {
-                    (R(!1), O && c?.());
-                }, [c, O]),
+                    (R(!1), O && u?.());
+                }, [u, O]),
                 P = r.useCallback(
                     (e) => {
-                        (R(!O), null != e && "number" == typeof e && L(e), O ? c?.() : u?.());
+                        (R(!O), null != e && "number" == typeof e && L(e), O ? u?.() : c?.());
                     },
-                    [c, u, O, L],
+                    [u, c, O, L],
                 );
             r.useEffect(
                 () => (

@@ -1,6 +1,6 @@
 var i = n(927813),
     r = n(518782),
-    a = n(760360),
+    a = n(914618),
     s = n(146587);
 let l = {
     [r.zu.COMPETITION_ENDED]: {
@@ -48,16 +48,16 @@ let l = {
                 let n,
                     o,
                     d,
-                    u = (function (e) {
+                    c = (function (e) {
                         let { event: t, stat: n } = e;
                         return t === r.zu.UNSPECIFIED || n === r.RE.GAMING_LEADERBOARD_STAT_UNSPECIFIED
                             ? null
                             : { event: t, stat: n };
                     })(e);
-                return null == u
+                return null == c
                     ? null
                     : {
-                          message: l[u.event][u.stat],
+                          message: l[c.event][c.stat],
                           values:
                               ((o = Math.floor(
                                   (n = Math.floor(Math.max(e.secondaryValue, 0) / i.A.Millis.MINUTE)) /

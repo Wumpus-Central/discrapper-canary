@@ -19,7 +19,7 @@ var a = l(477900),
     b = l(587895),
     C = l(851767),
     N = l(596556),
-    y = l(817784),
+    y = l(334414),
     A = l(146587);
 function I(e) {
     return (0, N.dv)(e, A.intl.string(y.default.tMXUiV));
@@ -906,7 +906,7 @@ function e1(e) {
         ],
     });
 }
-function e2(e) {
+function e3(e) {
     let { review: n } = e,
         l = !n.personal && ("first_publish" === n.reason || !0 === n.placesViewsAsFirstPublish);
     return (0, a.jsx)("div", {
@@ -914,10 +914,10 @@ function e2(e) {
         children: (0, a.jsx)(eQ, { review: n, addingToServer: l }),
     });
 }
-var e3 = l(315629),
+var e2 = l(315629),
     e7 = l(516521),
-    e8 = l(99235);
-function e5(e) {
+    e5 = l(99235);
+function e8(e) {
     let { handleRef: n, children: l } = e,
         t = i.useRef(null);
     i.useImperativeHandle(n, () => ({ scrollToTop: () => t.current?.scrollToTop() }), []);
@@ -950,25 +950,25 @@ function e5(e) {
         (0, a.jsxs)(a.Fragment, {
             children: [
                 (0, a.jsxs)("div", {
-                    className: e8.Bi,
+                    className: e5.Bi,
                     children: [
                         (0, a.jsx)("div", {
-                            className: e8.Ob,
+                            className: e5.Ob,
                             "aria-hidden": !0,
-                            children: (0, a.jsx)(e3.h, { ref: c, color: "blue", className: e8.ys }),
+                            children: (0, a.jsx)(e2.h, { ref: c, color: "blue", className: e5.ys }),
                         }),
                         (0, a.jsx)(e7.Ch, {
                             ref: t,
-                            className: e8.XG,
+                            className: e5.XG,
                             disableFocusRingScope: !0,
                             children: (0, a.jsxs)("div", {
-                                className: e8.Qs,
+                                className: e5.Qs,
                                 children: [l, (0, a.jsx)("div", { ref: r })],
                             }),
                         }),
                     ],
                 }),
-                (0, a.jsx)("div", { className: s()(e8.Rv, { [e8.a0]: d }), "aria-hidden": !0 }),
+                (0, a.jsx)("div", { className: s()(e5.Rv, { [e5.a0]: d }), "aria-hidden": !0 }),
             ],
         })
     );
@@ -1169,7 +1169,7 @@ function e6(e) {
                         }),
                     }),
                 }),
-                (0, a.jsx)(e5, {
+                (0, a.jsx)(e8, {
                     handleRef: et,
                     children: (0, a.jsxs)("div", {
                         className: e9.S8,
@@ -1195,7 +1195,7 @@ function e6(e) {
                                                 onConjureCover: () => eu(I),
                                             }),
                                         }),
-                                        (0, a.jsx)(v.q, { id: "settings", children: (0, a.jsx)(e2, { review: ee }) }),
+                                        (0, a.jsx)(v.q, { id: "settings", children: (0, a.jsx)(e3, { review: ee }) }),
                                     ],
                                 }),
                             }),

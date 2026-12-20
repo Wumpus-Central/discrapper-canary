@@ -5,7 +5,7 @@ var i = n(554146),
     l = n(733391),
     o = n(832163);
 let d = new a.A("SocialLayerStorefrontAnnouncementManager");
-class u extends r.A {
+class c extends r.A {
     _didAttemptToOpenModal = !1;
     _didConnectionOpen = !1;
     _didFetchLaunchAnnouncement = !1;
@@ -129,7 +129,7 @@ class u extends r.A {
                     n.e(901992),
                     n.e(405714),
                     n.e(595044),
-                    n.e(192985),
+                    n.e(415366),
                     n.e(953032),
                     n.e(325619),
                     n.e(669287),
@@ -179,7 +179,7 @@ class u extends r.A {
                     n.e(866212),
                     n.e(706714),
                     n.e(711590),
-                    n.e(340341),
+                    n.e(562722),
                     n.e(918786),
                     n.e(352421),
                     n.e(970760),
@@ -234,13 +234,13 @@ class u extends r.A {
                     n.e(544571),
                     n.e(959880),
                     n.e(77333),
-                    n.e(29159),
+                    n.e(511181),
                     n.e(910471),
                     n.e(147662),
                     n.e(813451),
                     n.e(430858),
                     n.e(364827),
-                    n.e(418646),
+                    n.e(201204),
                     n.e(942374),
                     n.e(827789),
                     n.e(960235),
@@ -276,7 +276,7 @@ class u extends r.A {
                     n.e(305834),
                     n.e(745959),
                     n.e(858529),
-                    n.e(190335),
+                    n.e(168929),
                     n.e(481987),
                     n.e(595653),
                     n.e(958038),
@@ -336,7 +336,7 @@ class u extends r.A {
                     n.e(718573),
                     n.e(784103),
                     n.e(444376),
-                    n.e(599173),
+                    n.e(636355),
                     n.e(499941),
                     n.e(346102),
                     n.e(545587),
@@ -361,7 +361,7 @@ class u extends r.A {
                     n.e(73500),
                     n.e(472627),
                     n.e(727606),
-                    n.e(628971),
+                    n.e(718421),
                     n.e(693832),
                     n.e(237834),
                     n.e(488990),
@@ -398,7 +398,7 @@ class u extends r.A {
                     n.e(366931),
                     n.e(446693),
                     n.e(455924),
-                    n.e(888961),
+                    n.e(693891),
                     n.e(454625),
                     n.e(952577),
                     n.e(18832),
@@ -412,7 +412,7 @@ class u extends r.A {
                     n.e(371133),
                     n.e(294067),
                     n.e(357462),
-                    n.e(628066),
+                    n.e(154172),
                     n.e(744385),
                     n.e(797618),
                     n.e(29664),
@@ -487,7 +487,7 @@ class u extends r.A {
                     n.e(945699),
                     n.e(374758),
                     n.e(257776),
-                    n.e(152609),
+                    n.e(374990),
                     n.e(474907),
                 ]).then(n.bind(n, 306984));
                 e();
@@ -498,5 +498,5 @@ class u extends r.A {
     };
     _isAnnouncmentVersionDismissed = (e) => 0 === e || (0, s.En)(i.M.GAME_SHOP_ANNOUNCEMENT_MODAL, e).isDismissed;
 }
-let c = new u();
-n.d(t, {}, { A: c });
+let u = new c();
+n.d(t, {}, { A: u });

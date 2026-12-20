@@ -6,8 +6,8 @@ var i = n(306173),
     l = n(24898),
     o = n(453771),
     d = n(77729),
-    u = n(652215);
-let c = new s.A("uploadRtcLogFiles");
+    c = n(652215);
+let u = new s.A("uploadRtcLogFiles");
 var _ = n(487329);
 (n(477900), n(582128));
 let E = {};
@@ -51,8 +51,8 @@ async function C(e, t) {
                     r = await Promise.resolve([]).then((e) =>
                         (function (e, t) {
                             if (0 === e.length) return "No logs";
-                            let n = S.w.get(u.Xlh),
-                                i = S.w.get(u.Ahp),
+                            let n = S.w.get(c.Xlh),
+                                i = S.w.get(c.Ahp),
                                 r = null != n ? `Device Token: ${n}` : "",
                                 a = null != i ? `Device Voip Token: ${i}` : "",
                                 s = e
@@ -91,8 +91,8 @@ ${s}`;
         return m.A.logGroups
             .map((i) => {
                 var r, a, s, l, o, d;
-                let u,
-                    c,
+                let c,
+                    u,
                     _,
                     E,
                     f,
@@ -107,8 +107,8 @@ ${s}`;
                             (s = t),
                             (l = n),
                             (r = r.slice()),
-                            (u = new Set(a.map(T))),
-                            (c = ""),
+                            (c = new Set(a.map(T))),
+                            (u = ""),
                             (_ = []),
                             a.forEach((e) => {
                                 let t = T(e),
@@ -117,14 +117,14 @@ ${s}`;
                                     a =
                                         t.startsWith("Start ") &&
                                         !t.includes("RUN_JS_BUNDLE") &&
-                                        u.has(t.replace("Start ", "Finish "));
+                                        c.has(t.replace("Start ", "Finish "));
                                 if (
                                     t.startsWith("Finish ") &&
                                     !t.includes("RUN_JS_BUNDLE") &&
-                                    u.has(t.replace("Finish ", "Start "))
+                                    c.has(t.replace("Finish ", "Start "))
                                 ) {
                                     var l;
-                                    c = c.substring(2);
+                                    u = u.substring(2);
                                     let r = _.pop();
                                     null != r &&
                                         ((n = e.timestamp - r.timestamp),
@@ -139,7 +139,7 @@ ${s}`;
                                     emoji: "\u2615",
                                     timestamp: e.timestamp,
                                     delta: n > 0 ? n : void 0,
-                                    prefix: c,
+                                    prefix: u,
                                     log: t,
                                     shouldKeep: i,
                                 };
@@ -151,7 +151,7 @@ ${s}`;
                                     }
                                     e.splice(n, 0, t);
                                 })(r, o),
-                                    a && ((c += "| "), _.push(o)));
+                                    a && ((u += "| "), _.push(o)));
                             }),
                             (E = !1),
                             r.filter(
@@ -214,7 +214,7 @@ ${R}`;
     })()}
 
     Metadata:
-    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "699635", versionHash: "941e2a52754e02507bec67141fd17d8e3945ad41" }, void 0, 2)}
+    ${JSON.stringify({ logsUploaded: new Date().toISOString(), releaseChannel: window.GLOBAL_ENV.RELEASE_CHANNEL, buildNumber: "699638", versionHash: "e0fb3024f31166829b91f6d17e82b76d0a0b0965" }, void 0, 2)}
 
     ChannelStore:
     ${JSON.stringify(A.A.getDebugInfo(), void 0, 2)}
@@ -235,7 +235,7 @@ ${R}`;
                     await (function (e) {
                         let { category: t, filename: n, body: i } = e;
                         return a.Bo.post({
-                            url: u.Rsh.DEBUG_LOG(t, n),
+                            url: c.Rsh.DEBUG_LOG(t, n),
                             body: i,
                             headers: { "Content-Type": "text/plain; charset=utf-8" },
                             timeout: 6e4,
@@ -256,7 +256,7 @@ ${R}`;
                         (0, o.ww)(e, "application/octet-stream"),
                     );
                 } catch (e) {
-                    throw (c.error(`uploadDebugFiles: read error '${e}'`), new r._(r.ct.READ));
+                    throw (u.error(`uploadDebugFiles: read error '${e}'`), new r._(r.ct.READ));
                 }
                 if (0 === n.length) throw new r._(r.ct.NO_FILE);
                 let i = { extraInfo: e, mediaEngineState: l.Ay.getState() },
@@ -271,7 +271,7 @@ ${R}`;
                     _ = new Set();
                 try {
                     t = await a.Bo.post({
-                        url: u.Rsh.DEBUG_LOGS(u.Umv.RTC),
+                        url: c.Rsh.DEBUG_LOGS(c.Umv.RTC),
                         attachments: [
                             ...s.map((e) => {
                                 let t = (function (e, t) {
@@ -291,13 +291,13 @@ ${R}`;
                 } catch (e) {
                     if (429 === e.status) throw new r._(r.ct.PROGRESS);
                     throw (
-                        c.error(`Debug log upload error: status: ${e.status}, message: ${e.message}`),
+                        u.error(`Debug log upload error: status: ${e.status}, message: ${e.message}`),
                         new r._(r.ct.UPLOAD)
                     );
                 }
                 if ("success_count" in t.body && t.body.success_count !== s.length)
                     throw (
-                        c.error(`Debug log upload: stored files ${t.body.success_count} !== ${s.length}`),
+                        u.error(`Debug log upload: stored files ${t.body.success_count} !== ${s.length}`),
                         new r._(r.ct.GENERAL)
                     );
                 if (
@@ -306,7 +306,7 @@ ${R}`;
                     ("all_success" in t.body && !t.body.all_success)
                 )
                     throw (
-                        c.error(
+                        u.error(
                             `Debug log upload: store_success: ${t.body.store_success} / id_match: ${t.body.id_match} / all_success: ${t.body.all_success}`,
                         ),
                         new r._(r.ct.GENERAL)

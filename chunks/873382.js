@@ -16,7 +16,7 @@ n.d(
             fi: async () => (await n.e(290638).then(n.bind(n, 309469))).default,
             fr: async () => (await n.e(258067).then(n.bind(n, 928734))).default,
             hr: async () => (await n.e(551430).then(n.bind(n, 307237))).default,
-            hu: async () => (await n.e(418993).then(n.bind(n, 536365))).default,
+            hu: async () => (await n.e(641374).then(n.bind(n, 536365))).default,
             it: async () => (await Promise.all([n.e(986042), n.e(196647)]).then(n.bind(n, 420122))).default,
             ja: async () => (await n.e(456518).then(n.bind(n, 979685))).default,
             ko: async () => (await n.e(749788).then(n.bind(n, 27415))).default,

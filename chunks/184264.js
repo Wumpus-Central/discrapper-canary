@@ -24,7 +24,7 @@ var i = n(582128),
     L = n(758836),
     g = n(652215),
     P = n(682901),
-    S = n(715964),
+    S = n(719578),
     h = n(146587);
 function B(t) {
     return null != t ? h.intl.format(h.t["4kp0AB"], { itemName: t }) : null;

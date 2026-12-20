@@ -20,7 +20,7 @@ var u = n(582128),
     _ = n(536593),
     m = n(721927),
     L = n(277085),
-    A = n(817784),
+    A = n(334414),
     w = n(146587);
 let y = { mask: 0, value: 0 };
 function R(l, e, n, u) {
@@ -137,25 +137,25 @@ function I(l, e) {
         l1 = u.useCallback((l) => {
             (M(l), la(null), lc(null));
         }, []),
-        l7 = u.useCallback(
+        l2 = u.useCallback(
             (l, e) => {
                 (q((n) => R(n, l, e, lL)), ls(null), lc(null));
             },
             [lL],
         ),
-        l8 = u.useCallback(
+        l3 = u.useCallback(
             (l) => {
                 (q((e) => R(e, f.Zh.PUBLIC, "public" === l, lL)), H(l === lR ? null : l), lc(null));
             },
             [lL, lR],
         ),
-        l2 = u.useCallback(
+        l7 = u.useCallback(
             (l) => {
                 (lH(l), lc(null));
             },
             [lH],
         ),
-        l3 = u.useCallback(async () => {
+        l8 = u.useCallback(async () => {
             if (
                 null == O ||
                 null == e ||
@@ -180,13 +180,13 @@ function I(l, e) {
             async (l) => {
                 if (l.length > 25) return (ls(w.intl.formatToPlainString(A.default["dH7+/Z"], { max: 25 })), !1);
                 try {
-                    if (l.some((l) => !Q.includes(l)) && !(await l3())) return !1;
+                    if (l.some((l) => !Q.includes(l)) && !(await l8())) return !1;
                 } catch {
                     return !1;
                 }
                 return (V(l), ls(null), lc(null), !0);
             },
-            [l3, Q],
+            [l8, Q],
         ),
         l4 = u.useCallback(() => {
             (q(y), V([...lZ]), ls(null));
@@ -284,14 +284,14 @@ function I(l, e) {
         handleCoverRemove: l$,
         handleNameChange: l1,
         handleDescriptionChange: l0,
-        handleFlagChange: l7,
-        handleSharingModeChange: l8,
-        handleLiveReloadChange: l2,
+        handleFlagChange: l2,
+        handleSharingModeChange: l3,
+        handleLiveReloadChange: l7,
         handleRoleSelectionChange: l5,
         flagsChanged: lF,
         rolesChanged: lN,
         revertCollaboration: l4,
-        ensureAppInGuild: l3,
+        ensureAppInGuild: l8,
         handleRequireHostApprovalChange: l6,
         submit: l9,
     };

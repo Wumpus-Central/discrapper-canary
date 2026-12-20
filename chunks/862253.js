@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => e7, sT: () => e1 });
+n.d(t, { Ay: () => e8, sT: () => e1 });
 var s = n(477900),
     i = n(582128),
     l = n(503698),
@@ -355,7 +355,7 @@ var en = n(604121),
     eL = n(452411),
     eD = n(79545),
     eQ = n(577090),
-    eU = n(549462),
+    eU = n(630448),
     eb = n(336779);
 let e_ = [
     {
@@ -1057,7 +1057,7 @@ function e4(e) {
         }),
     });
 }
-let e7 = i.memo(function (e) {
+let e8 = i.memo(function (e) {
     let t = (0, a.bG)([o.A], () => (null != e.questId ? o.A.getQuest(e.questId) : void 0), [e.questId]),
         n = i.useMemo(() => (null != e.quest ? e.quest : t), [t, e.quest]);
     return null == n

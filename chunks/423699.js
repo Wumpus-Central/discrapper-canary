@@ -765,7 +765,7 @@ function eg(e, t, l, n) {
     return (180 * Math.atan2(n - t, l - e)) / Math.PI;
 }
 var eb = l(1093),
-    ej = l(977715),
+    ej = l(467597),
     ey = l(545052);
 function eC(e) {
     let { track: t, selected: l, onSelect: i } = e,
@@ -1333,7 +1333,7 @@ function e0(e) {
         }),
     });
 }
-var e1 = l(741988),
+var e1 = l(528462),
     e5 = l(503535);
 function e3(e) {
     ((e = Math.round(100 * e) / 100) < 0 || 0.01 > Math.abs(e)) && (e = 0);
@@ -1348,7 +1348,7 @@ function e9(e) {
         n = es.intl.formatToPlainString(es.t.geSp4K, { seconds: e % 60 });
     return `${l} ${n}`;
 }
-function e7(e) {
+function e4(e) {
     let { voiceAudioTracks: t, transitionState: l } = e,
         {
             useCurrentTime: i,
@@ -1860,7 +1860,7 @@ function e2(e) {
                                       }),
                                       (0, n.jsx)("div", {
                                           className: ed.fL,
-                                          children: (0, n.jsx)(e7, { transitionState: t, voiceAudioTracks: R }),
+                                          children: (0, n.jsx)(e4, { transitionState: t, voiceAudioTracks: R }),
                                       }),
                                   ],
                               }),

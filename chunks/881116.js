@@ -4,7 +4,7 @@ var r = e(477900),
     i = e(778712),
     s = e(834730),
     d = e(427262),
-    m = e(817784),
+    m = e(334414),
     o = e(146587);
 function l(a) {
     let { creator: n, guildId: e, color: l = "none", profileWidget: c = !1 } = a;

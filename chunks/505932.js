@@ -11,8 +11,8 @@ var n = l(477900),
     f = l(943444),
     h = l(503698),
     g = l.n(h),
-    p = l(855986),
-    m = l(939249),
+    m = l(855986),
+    p = l(939249),
     v = l(47167),
     b = l(734057),
     x = l(52133),
@@ -26,7 +26,7 @@ var n = l(477900),
     C = l(697712),
     E = l(899434),
     I = l(652215),
-    P = l(817784),
+    P = l(334414),
     N = l(146587);
 function T(e, t) {
     if (e.kind !== t.kind) return !1;
@@ -45,12 +45,12 @@ function T(e, t) {
     }
 }
 var L = l(129223);
-function M(e) {
+function D(e) {
     let { channelId: t, label: l } = e,
-        n = (0, p.bG)([b.A], () => b.A.getChannel(t), [t]);
+        n = (0, m.bG)([b.A], () => b.A.getChannel(t), [t]);
     return (0, v.Ay)(n, !0) ?? l;
 }
-function R(e) {
+function $(e) {
     var t;
     let l,
         a,
@@ -58,7 +58,7 @@ function R(e) {
         o =
             ((t = r.useContext(c.Fu)),
             (l = i.useContext(S.bI)?.guildId ?? null),
-            (a = (0, p.bG)(
+            (a = (0, m.bG)(
                 [k.Ay, w.A, b.A, y.A, j.A],
                 () => {
                     if ("overlay" === s.type)
@@ -180,8 +180,8 @@ function R(e) {
             }, [a]));
     if ("hidden" === o.status) return null;
     if ("unavailable" === o.status) return u;
-    let d = "app_channel" === s.type && u.startsWith("#") ? (0, n.jsx)(M, { channelId: s.channelId, label: u }) : u;
-    return (0, n.jsx)(m.D, {
+    let d = "app_channel" === s.type && u.startsWith("#") ? (0, n.jsx)(D, { channelId: s.channelId, label: u }) : u;
+    return (0, n.jsx)(p.D, {
         tag: "a",
         role: "link",
         className: g()(L.n, { [L.o]: !0 === o.muted }),
@@ -189,8 +189,8 @@ function R(e) {
         children: o.labelOverride ?? d,
     });
 }
-var $ = l(259691),
-    D = l(621466),
+var M = l(259691),
+    R = l(621466),
     O = l(834730),
     q = l(234103),
     G = l(534514),
@@ -214,7 +214,7 @@ function V(e) {
             return;
     }
 }
-function J(e) {
+function Y(e) {
     let { table: t, output: l, state: r, className: i } = e;
     return (0, n.jsxs)("table", {
         className: g()(B.tp, i),
@@ -273,7 +273,7 @@ function J(e) {
         ],
     });
 }
-function Y(e) {
+function J(e) {
     let { transitionState: t, onClose: l, returnRef: r, table: i, output: a, state: s } = e,
         u = N.intl.string(P.default.l4EE7R);
     return (0, n.jsx)(q.d, {
@@ -294,7 +294,7 @@ function Y(e) {
                 }),
                 (0, n.jsx)("div", {
                     className: g()(K.PT, B.SW),
-                    children: (0, n.jsx)(J, { table: i, output: a, state: s, className: B.y1 }),
+                    children: (0, n.jsx)(Y, { table: i, output: a, state: s, className: B.y1 }),
                 }),
             ],
         }),
@@ -328,11 +328,11 @@ function X(e) {
         return (null != l && t.observe(l), () => t.disconnect());
     }, [d, t]);
     let c = r.useCallback(() => {
-            (0, W.qf)((e) => (0, n.jsx)(Y, { ...e, returnRef: s, table: t, output: l, state: i }));
+            (0, W.qf)((e) => (0, n.jsx)(J, { ...e, returnRef: s, table: t, output: l, state: i }));
         }, [t, l, i]),
         f = r.useCallback(
             (e) => {
-                ((0, D.vq)(e.target) && null != e.target.closest("a, button")) || c();
+                ((0, R.vq)(e.target) && null != e.target.closest("a, button")) || c();
             },
             [c],
         ),
@@ -352,7 +352,7 @@ function X(e) {
                     className: B.XG,
                     "data-overflows": u.overflows ? "true" : void 0,
                     onScroll: d,
-                    children: (0, n.jsx)(J, { table: t, output: l, state: i }),
+                    children: (0, n.jsx)(Y, { table: t, output: l, state: i }),
                 }),
             }),
             (0, n.jsx)("div", {
@@ -380,8 +380,8 @@ let Q = s().once(() =>
         ...o.A.defaultRules,
         text: { ...o.A.defaultRules.text, match: (0, u.anyScopeRegex)(f.rT) },
         conjureTable: (0, f.JF)((e, t, l) => (0, n.jsx)(X, { table: e, output: t, state: l }, l.key)),
-        conjureDeepLink: (0, d.pl)((e, t, l) => (0, n.jsx)(R, { target: e, label: t }, l)),
-        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)($.A, { attachmentId: e }, t)),
+        conjureDeepLink: (0, d.pl)((e, t, l) => (0, n.jsx)($, { target: e, label: t }, l)),
+        conjureFile: (0, c.hL)((e, t) => (0, n.jsx)(M.A, { attachmentId: e }, t)),
     }),
 );
 function ee() {

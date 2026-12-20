@@ -13,7 +13,7 @@ var t = l(855986),
     g = l(287809),
     A = l(977997),
     f = l(652215),
-    m = l(950775),
+    m = l(813101),
     v = l(146587);
 let x = { channelId: null, channelName: null, channel: null, guild: null, canJoin: !1, isAlreadyConnected: !1 };
 l.d(

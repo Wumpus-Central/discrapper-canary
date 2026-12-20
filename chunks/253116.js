@@ -1,4 +1,4 @@
-(n.d(t, { mX: () => l, e8: () => c, t_: () => d, pc: () => o }),
+(n.d(t, { mX: () => l, e8: () => u, t_: () => d, pc: () => o }),
     n(508300),
     n(393431),
     n(532706),
@@ -9,7 +9,7 @@
     n(65162));
 var i = n(77729),
     r = n(696016),
-    a = n(977715),
+    a = n(467597),
     s = n(146587);
 class l extends Error {
     userMessage;
@@ -50,8 +50,8 @@ async function o(e, t) {
                 naturalWidth: n.width,
                 naturalHeight: n.height,
             };
-        let u = Math.max(1, Math.round(n.width * d)),
-            c = Math.max(1, Math.round(n.height * d)),
+        let c = Math.max(1, Math.round(n.width * d)),
+            u = Math.max(1, Math.round(n.height * d)),
             { src: _, mimeType: E } = (function (e, t, n) {
                 let i = document.createElement("canvas");
                 ((i.width = t), (i.height = n));
@@ -59,10 +59,10 @@ async function o(e, t) {
                 if (null == o) throw new l(s.intl.string(a.default.piRNeN));
                 o.drawImage(e, 0, 0, e.width, e.height, 0, 0, t, n);
                 let d = i.toDataURL(r.w6, 0.92),
-                    u = d.startsWith(`data:${r.w6}`) ? r.w6 : "image/png";
-                return { src: d, mimeType: u };
-            })(n, u, c);
-        return { src: _, mimeType: E, fileName: t, naturalWidth: u, naturalHeight: c };
+                    c = d.startsWith(`data:${r.w6}`) ? r.w6 : "image/png";
+                return { src: d, mimeType: c };
+            })(n, c, u);
+        return { src: _, mimeType: E, fileName: t, naturalWidth: c, naturalHeight: u };
     } finally {
         n.close();
     }
@@ -81,18 +81,18 @@ async function d() {
     let t = e[0];
     return null == t ? null : { bytes: t.data, fileName: t.filename };
 }
-let u = null;
-async function c() {
-    null == u &&
-        (u = (async function () {
+let c = null;
+async function u() {
+    null == c &&
+        (c = (async function () {
             let e = await fetch("/assets/133a685ac8633e25.png");
             if (!e.ok) throw Error(`loadClipShareWatermarkAsset: failed to fetch watermark (${e.status})`);
             return o(new Uint8Array(await e.arrayBuffer()), "discord_wordmark.png");
         })());
-    let e = u;
+    let e = c;
     try {
         return await e;
     } catch (t) {
-        throw (u === e && (u = null), t);
+        throw (c === e && (c = null), t);
     }
 }

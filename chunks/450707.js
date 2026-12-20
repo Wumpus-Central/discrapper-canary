@@ -3,7 +3,7 @@ var i,
     a = n(975571),
     s = n(652215),
     l = n(146587),
-    o = n(203494),
+    o = n(393700),
     d = (((i = {}).GET_PREMIUM = "GET_PREMIUM"), (i.JOIN_GUILD = "JOIN_GUILD"), (i.UNAVAILABLE = "UNAVAILABLE"), i);
 n.d(
     t,
@@ -29,8 +29,8 @@ n.d(
                         isUnusableRoleSubscriptionEmoji: s,
                         isDiscoverable: o,
                         emojiComesFromCurrentGuild: d,
-                        userIsRoleSubscriber: u,
-                        isRoleSubscriptionEmoji: c,
+                        userIsRoleSubscriber: c,
+                        isRoleSubscriptionEmoji: u,
                         shouldHideRoleSubscriptionCTA: _,
                         onOpenPremiumSettings: E,
                     } = e;
@@ -38,11 +38,11 @@ n.d(
                         ? l.intl.formatToPlainString(l.t.uERlTd, { appName: n.name })
                         : i
                           ? a
-                              ? c
+                              ? u
                                   ? _ && s
                                       ? l.intl.string(l.t.xFb68j)
                                       : s
-                                        ? u
+                                        ? c
                                             ? l.intl.string(l.t.vLklfF)
                                             : l.intl.string(l.t["g8i/bf"])
                                         : l.intl.string(l.t.Eoynp0)
@@ -56,7 +56,7 @@ n.d(
                             ? _ && s
                                 ? l.intl.string(l.t.xFb68j)
                                 : s
-                                  ? u
+                                  ? c
                                       ? l.intl.string(l.t.vLklfF)
                                       : l.intl.string(l.t["g8i/bf"])
                                   : d

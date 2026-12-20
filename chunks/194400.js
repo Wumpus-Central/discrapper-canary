@@ -27,7 +27,7 @@ var a = n(477900),
     E = n(323350),
     I = n(652215),
     X = n(146587),
-    k = n(549462),
+    k = n(630448),
     N = n(946190);
 function P(t) {
     let { text: e, editor: P, target: O, onHeightUpdate: R, onSelect: v, clipboardHasMixedContent: W } = t,
