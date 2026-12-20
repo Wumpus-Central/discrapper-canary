@@ -1,53 +1,62 @@
-var t = l(582128),
-    i = l(233470),
-    r = l(535466);
-l.d(
-    n,
+var i = n(582128),
+    t = n(233470),
+    u = n(535466);
+n.d(
+    l,
     {},
     {
         A: function (e) {
-            let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
-                l = (0, r.Ay)(e);
-            t.useEffect(() => {
-                n && (0, i._b)(e).catch(() => {});
-            }, [e, n]);
-            let [c, u] = t.useState(null),
-                [a, o] = t.useState(null),
-                s = t.useCallback((e) => o({ image: e, screenshot: !1 }), []),
-                p = t.useCallback((e) => o({ image: e, screenshot: !0 }), []),
-                [g, d] = t.useState(null),
-                [m, h] = t.useState(l.description);
-            m !== l.description && (h(l.description), g?.trim() === m.trim() && d(null));
-            let v = g ?? l.description,
-                b = v.trim(),
-                f = b !== l.description.trim() ? b : null,
-                k = t.useMemo(
+            let l = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
+                n = (0, u.Ay)(e);
+            i.useEffect(() => {
+                l && (0, t._b)(e).catch(() => {});
+            }, [e, l]);
+            let [c, a] = i.useState(null),
+                r = i.useCallback((e) => a({ image: e }), []),
+                o = n.iconURL,
+                s = i.useCallback(() => a(null == o ? null : { image: null }), [o]),
+                [g, m] = i.useState(null),
+                p = i.useCallback((e) => m({ image: e, screenshot: !1 }), []),
+                d = i.useCallback((e) => m({ image: e, screenshot: !0 }), []),
+                v = n.coverURL,
+                h = i.useCallback(() => m(null == v ? null : { image: null, screenshot: !1 }), [v]),
+                [b, L] = i.useState(null),
+                [R, U] = i.useState(n.description);
+            R !== n.description && (U(n.description), b?.trim() === R.trim() && L(null));
+            let k = b ?? n.description,
+                C = k.trim(),
+                f = C !== n.description.trim() ? C : null,
+                S = null != c && (null != c.image || null != n.iconURL),
+                _ = null != g && (null != g.image || null != n.coverURL),
+                w = i.useMemo(
                     () => ({
-                        ...(null != c ? { icon: c } : {}),
+                        ...(S ? { icon: c.image } : {}),
                         ...(null != f ? { description: f } : {}),
-                        ...(null != a ? { cover_image: a.image } : {}),
+                        ...(_ ? { cover_image: g.image } : {}),
                     }),
-                    [c, f, a],
+                    [S, c, f, _, g],
                 ),
-                L = l.description,
-                R = t.useCallback((e) => d(e === L ? null : e), [L]),
-                S = t.useCallback((e) => {
-                    (u((n) => (null == e || n === e.icon ? null : n)),
-                        o((n) => (null == e || n?.image === e.cover_image ? null : n)),
-                        d((n) => (null == e || n?.trim() === e.description ? null : n)));
+                A = n.description,
+                j = i.useCallback((e) => L(e === A ? null : e), [A]),
+                y = i.useCallback((e) => {
+                    (a((l) => (null == e || ("icon" in e && l?.image === e.icon) ? null : l)),
+                        m((l) => (null == e || ("cover_image" in e && l?.image === e.cover_image) ? null : l)),
+                        L((l) => (null == e || l?.trim() === e.description ? null : l)));
                 }, []);
             return {
-                iconURL: c ?? l.iconURL,
-                setIcon: u,
-                description: v,
-                setDescription: R,
-                coverURL: a?.image ?? l.coverURL,
-                setCover: s,
-                setScreenshotCover: p,
-                coverFromScreenshot: a?.screenshot === !0,
-                changes: k,
-                changed: null != c || null != f || null != a,
-                commit: S,
+                iconURL: null != c ? c.image : n.iconURL,
+                setIcon: r,
+                clearIcon: s,
+                description: k,
+                setDescription: j,
+                coverURL: null != g ? g.image : n.coverURL,
+                setCover: p,
+                setScreenshotCover: d,
+                clearCover: h,
+                coverFromScreenshot: g?.screenshot === !0,
+                changes: w,
+                changed: S || null != f || _,
+                commit: y,
             };
         },
     },

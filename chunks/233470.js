@@ -365,8 +365,8 @@ async function ep(e, t) {
     return (
         eC(n, i.body),
         null != l &&
-            (null != t.name || null != t.icon || null != t.description || "cover_image" in t) &&
-            (eA(l).catch(() => {}), (null != t.name || null != t.icon) && (0, a.yO)(eh(l))),
+            (null != t.name || "icon" in t || null != t.description || "cover_image" in t) &&
+            (eA(l).catch(() => {}), (null != t.name || "icon" in t) && (0, a.yO)(eh(l))),
         "cover_image" in t && (0, a.yO)(es(e, void 0, H())),
         i
     );

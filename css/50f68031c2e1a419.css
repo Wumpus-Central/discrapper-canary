@@ -1,0 +1,279 @@
+.scroller_csH089 {
+    flex: 0 1 auto;
+    min-height: 0
+}
+
+.content_csH089 {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-24);
+    overflow-wrap: break-word;
+    padding: var(--space-24)
+}
+
+.has-webkit-scrollbar .content_csH089 {
+    padding-inline-end: var(--space-16)
+}
+
+.fade_csH089 {
+    background: linear-gradient(to top, var(--background-base-low), transparent);
+    flex: none;
+    height: var(--space-48);
+    margin-top: calc(var(--space-48)*-1);
+    margin-inline-end: var(--space-8);
+    opacity: 0;
+    pointer-events: none;
+    position: relative;
+    transition: opacity .15s ease-out;
+    z-index: 1
+}
+
+.fadeShown_csH089 {
+    opacity: 1
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .fade_csH089 {
+        transition: none
+    }
+}
+
+.identity_qROSAv {
+    align-items: flex-start;
+    display: flex;
+    gap: var(--space-20);
+    min-width: 0
+}
+
+.mediaColumn_qROSAv {
+    flex-shrink: 0;
+    gap: var(--space-8);
+    width: 248px
+}
+
+.mediaColumn_qROSAv,
+.mediaStage_qROSAv {
+    display: flex;
+    flex-direction: column
+}
+
+.mediaStage_qROSAv {
+    position: relative
+}
+
+.fieldsColumn_qROSAv {
+    flex: 1;
+    gap: var(--space-16);
+    min-width: 0
+}
+
+.coverTile_qROSAv,
+.fieldsColumn_qROSAv {
+    display: flex;
+    flex-direction: column
+}
+
+.coverTile_qROSAv {
+    align-items: center;
+    aspect-ratio: 16/9;
+    background-color: var(--background-mod-subtle);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-lg);
+    color: var(--text-muted);
+    cursor: pointer;
+    gap: var(--space-4);
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    width: 100%
+}
+
+.coverTile_qROSAv:disabled {
+    cursor: default
+}
+
+.coverTile_qROSAv:focus-visible,
+.coverTile_qROSAv:hover:not(:disabled) {
+    background-color: var(--background-mod-normal);
+    border-color: var(--text-brand);
+    color: var(--text-strong)
+}
+
+.coverFrame_qROSAv {
+    aspect-ratio: 16/9;
+    background-color: var(--background-base-lowest);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    width: 100%
+}
+
+.coverImage_qROSAv {
+    display: block;
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.coverOverlay_qROSAv {
+    align-items: center;
+    background-color: var(--background-scrim);
+    color: var(--icon-overlay-light);
+    display: flex;
+    gap: var(--space-12);
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    position: absolute;
+    transition: opacity .15s ease
+}
+
+.coverFrame_qROSAv:focus-within .coverOverlay_qROSAv,
+.coverFrame_qROSAv:hover .coverOverlay_qROSAv {
+    opacity: 1
+}
+
+.coverBusy_qROSAv {
+    align-items: center;
+    background-color: var(--background-scrim);
+    color: var(--icon-overlay-light);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    position: absolute
+}
+
+.iconRow_qROSAv {
+    align-items: flex-end;
+    display: flex;
+    gap: var(--space-8);
+    justify-content: space-between;
+    margin-top: calc(var(--space-32)*-1);
+    padding-inline: var(--space-12) var(--space-4);
+    pointer-events: none;
+    position: relative;
+    z-index: 1
+}
+
+.iconSlot_qROSAv {
+    background-color: var(--background-base-low);
+    border-radius: var(--radius-lg);
+    flex-shrink: 0;
+    padding: var(--space-4);
+    pointer-events: auto
+}
+
+.iconSlot_qROSAv,
+.tile_qROSAv {
+    position: relative
+}
+
+.tile_qROSAv {
+    align-items: center;
+    background-color: var(--background-mod-subtle);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    cursor: pointer;
+    display: flex;
+    height: 56px;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+    width: 56px
+}
+
+.tile_qROSAv:disabled {
+    cursor: default
+}
+
+.tileEmpty_qROSAv {
+    border-color: var(--border-strong);
+    border-style: dashed
+}
+
+.tileEmpty_qROSAv:focus-visible,
+.tileEmpty_qROSAv:hover:not(:disabled) {
+    background-color: var(--background-mod-normal);
+    border-color: var(--text-brand);
+    color: var(--text-strong)
+}
+
+.tileImage_qROSAv {
+    height: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    width: 100%
+}
+
+.tileOverlay_qROSAv {
+    align-items: center;
+    background-color: var(--background-scrim);
+    color: var(--icon-overlay-light);
+    display: flex;
+    inset: 0;
+    justify-content: center;
+    opacity: 0;
+    position: absolute;
+    transition: opacity .15s ease
+}
+
+.tile_qROSAv:focus-visible .tileOverlay_qROSAv,
+.tile_qROSAv:hover:not(:disabled) .tileOverlay_qROSAv {
+    opacity: 1
+}
+
+.iconRemove_qROSAv {
+    inset-inline-end: calc(var(--space-6)*-1);
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: calc(var(--space-6)*-1);
+    transition: opacity .15s ease;
+    z-index: 2
+}
+
+.iconSlot_qROSAv:focus-within .iconRemove_qROSAv,
+.iconSlot_qROSAv:hover .iconRemove_qROSAv {
+    opacity: 1;
+    pointer-events: auto
+}
+
+.coverHint_qROSAv {
+    padding-bottom: var(--space-6);
+    pointer-events: auto
+}
+
+.fileInput_qROSAv {
+    display: none
+}
+
+@media (max-width:560px) {
+    .identity_qROSAv {
+        align-items: stretch;
+        flex-direction: column
+    }
+
+    .mediaColumn_qROSAv {
+        width: 100%
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    .coverOverlay_qROSAv,
+    .coverTile_qROSAv,
+    .iconRemove_qROSAv,
+    .tile_qROSAv,
+    .tileOverlay_qROSAv {
+        transition: none
+    }
+}
+
+/*# sourceMappingURL=50f68031c2e1a419.css.map*/

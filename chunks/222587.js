@@ -326,8 +326,9 @@ let V =
                                     n.e(125729),
                                     n.e(927719),
                                     n.e(149522),
+                                    n.e(849616),
                                     n.e(893928),
-                                    n.e(398740),
+                                    n.e(720646),
                                     n.e(170653),
                                     n.e(958428),
                                     n.e(398793),
@@ -681,7 +682,7 @@ function e1(e) {
         ],
     });
 }
-function e3(e) {
+function e6(e) {
     let { src: t, poster: n } = e,
         l = o.useRef(null),
         a = o.useRef(null),
@@ -752,9 +753,9 @@ function e3(e) {
         t,
     );
 }
-var e6 = n(633404);
+var e3 = n(633404);
 let e8 = [ej.XboxNeutralIcon, eU.GameControllerIcon, eG.OrbsIcon],
-    e7 = { 1: e6.m0, 2: e6.Bh, 3: e6.HT };
+    e7 = { 1: e3.m0, 2: e3.Bh, 3: e3.HT };
 function e4(e, t, n) {
     let l = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : "none";
     return { "data-announcement-spec": e, "data-spec-component": t, "data-spec-tokens": n, "data-spec-radius": l };
@@ -782,8 +783,8 @@ let e5 = o.memo(function (e) {
                 o ? "--space-24" : "--space-8 --space-32",
                 o ? "--radius-md" : "--radius-sm",
             ),
-            className: en()(o ? e6.vE : e6.ZK, { [e6.bm]: m }),
-            children: f ? (0, s.jsx)(e3, { poster: l, src: b }) : (0, s.jsx)("img", { src: b, alt: "" }),
+            className: en()(o ? e3.vE : e3.ZK, { [e3.bm]: m }),
+            children: f ? (0, s.jsx)(e6, { poster: l, src: b }) : (0, s.jsx)("img", { src: b, alt: "" }),
         }),
         h = (0, s.jsxs)(g.B, {
             gap: 8,
@@ -795,7 +796,7 @@ let e5 = o.memo(function (e) {
                     variant: c,
                     color: "text-strong",
                     lineClamp: i ? 2 : void 0,
-                    className: e6.ve,
+                    className: e3.ve,
                     children: d,
                 }),
                 (0, s.jsx)(em.E, {
@@ -818,7 +819,7 @@ let e5 = o.memo(function (e) {
             align: "center",
             justify: N,
             fullWidth: !1,
-            className: e6.aL,
+            className: e3.aL,
             children: [
                 "" !== t.legal &&
                     (0, s.jsx)(em.E, {
@@ -853,7 +854,7 @@ let e5 = o.memo(function (e) {
             align: "center",
             padding: { top: 32 },
             fullWidth: !1,
-            className: e6.KY,
+            className: e3.KY,
             ...e4(
                 "Footer",
                 'Stack gap={16} align="center" padding={{top: 32}} fullWidth={false}',
@@ -873,7 +874,7 @@ let e5 = o.memo(function (e) {
                         align: "center",
                         justify: I,
                         padding: 16,
-                        className: e6.Nr,
+                        className: e3.Nr,
                         ...e4(
                             "Perk card",
                             `Stack direction="${A}" gap={12} align="center" justify="${I}" padding={16}`,
@@ -884,7 +885,7 @@ let e5 = o.memo(function (e) {
                             (0, s.jsx)("img", { ...e4("Card art", "Custom: Card art", ""), src: e.art, alt: "" }),
                             (0, s.jsxs)(g.B, {
                                 gap: 4,
-                                className: e6.Mo,
+                                className: e3.Mo,
                                 ...e4("Card copy", "Stack gap={4}", "--space-4"),
                                 children: [
                                     (0, s.jsx)(e_.D, {
@@ -918,12 +919,12 @@ let e5 = o.memo(function (e) {
         O = Math.min(t.tiles.length, 3),
         C = t.tiles.length > 3,
         R = (0, s.jsx)("div", {
-            className: en()(e6.Fn, { [e6.kQ]: C }),
+            className: en()(e3.Fn, { [e3.kQ]: C }),
             role: "region",
             "aria-label": "Perk tiles",
             tabIndex: C ? 0 : void 0,
             children: (0, s.jsx)("div", {
-                className: en()(e6.os, e7[O]),
+                className: en()(e3.os, e7[O]),
                 ...e4("Perk tiles", "Custom: Tile grid", "--space-12"),
                 children: t.tiles.map((e, t) => {
                     let n = e8[t % e8.length];
@@ -935,7 +936,7 @@ let e5 = o.memo(function (e) {
                             justify: "center",
                             padding: { top: 12, bottom: 12, left: 8, right: 8 },
                             fullWidth: !1,
-                            className: e6.Vs,
+                            className: e3.Vs,
                             ...e4(
                                 "Perk tile",
                                 'Stack gap={12} align="center" justify="center" padding={{top: 12, bottom: 12, left: 8, right: 8}} fullWidth={false}',
@@ -962,7 +963,7 @@ let e5 = o.memo(function (e) {
             }),
         });
     return (0, s.jsxs)("div", {
-        className: en()(e6.MT, "panels" === n ? e6.Ti : "hero" === n ? e6.Vd : e6.ZJ, { [e6.$7]: _ }),
+        className: en()(e3.MT, "panels" === n ? e3.Ti : "hero" === n ? e3.Vd : e3.ZJ, { [e3.$7]: _ }),
         ...e4(
             "Modal",
             "Custom: Announcement surface",
@@ -978,10 +979,10 @@ let e5 = o.memo(function (e) {
                 theme: eq.NJ.ONYX,
                 disableAdaptiveTheme: !0,
                 children: (e) =>
-                    (0, s.jsx)(ek.h, { color: "nitro-pink", className: `${e} ${e6.D7}`, "aria-hidden": !0 }),
+                    (0, s.jsx)(ek.h, { color: "nitro-pink", className: `${e} ${e3.D7}`, "aria-hidden": !0 }),
             }),
             (0, s.jsx)("div", {
-                className: en()(e6.VN, { [e6.Gh]: "hero" === n }),
+                className: en()(e3.VN, { [e3.Gh]: "hero" === n }),
                 children: (0, s.jsx)(eB.m, {
                     text: null == a ? "Close (preview only)" : "Close preview",
                     children: (0, s.jsx)(eN.K, {
@@ -1005,7 +1006,7 @@ let e5 = o.memo(function (e) {
                               gap: 20,
                               padding: 24,
                               justify: E,
-                              className: e6.Y4,
+                              className: e3.Y4,
                               ...e4(
                                   "Left panel",
                                   `Stack gap={20} padding={24} justify="${E}"`,
@@ -1013,23 +1014,23 @@ let e5 = o.memo(function (e) {
                               ),
                               children: [
                                   (0, s.jsxs)("div", {
-                                      className: e6.SV,
+                                      className: e3.SV,
                                       role: "region",
                                       "aria-label": "Announcement content",
                                       tabIndex: 0,
                                       children: [T, h],
                                   }),
-                                  (0, s.jsxs)(g.B, { gap: 24, className: e6.Si, children: [y, S] }),
+                                  (0, s.jsxs)(g.B, { gap: 24, className: e3.Si, children: [y, S] }),
                               ],
                           }),
                           (0, s.jsxs)(g.B, {
                               gap: 0,
-                              className: e6.Bj,
+                              className: e3.Bj,
                               ...e4("Right panel", "Stack gap={0}", "--space-24 --space-26"),
                               children: [
                                   "" !== t.cardHeading &&
                                       (0, s.jsx)("div", {
-                                          className: e6.MY,
+                                          className: e3.MY,
                                           ...e4(
                                               "Card list title",
                                               "Custom: Card header",
@@ -1045,7 +1046,7 @@ let e5 = o.memo(function (e) {
                                           }),
                                       }),
                                   (0, s.jsx)("div", {
-                                      className: e6.YF,
+                                      className: e3.YF,
                                       role: "region",
                                       "aria-label": "Perk cards",
                                       tabIndex: _ ? 0 : void 0,
@@ -1059,25 +1060,25 @@ let e5 = o.memo(function (e) {
                       children: [
                           "hero" === n
                               ? (0, s.jsxs)("div", {
-                                    className: e6.tX,
+                                    className: e3.tX,
                                     role: "region",
                                     "aria-label": "Announcement content",
                                     tabIndex: 0,
                                     children: [
                                         T,
-                                        (0, s.jsx)("div", { className: e6.R_, children: h }),
+                                        (0, s.jsx)("div", { className: e3.R_, children: h }),
                                         t.showTiles && t.tiles.length > 0 && R,
                                     ],
                                 })
                               : (0, s.jsxs)(s.Fragment, {
                                     children: [
-                                        (0, s.jsx)("div", { className: e6.Qp }),
+                                        (0, s.jsx)("div", { className: e3.Qp }),
                                         (0, s.jsxs)("div", {
-                                            className: e6.R_,
+                                            className: e3.R_,
                                             children: [
                                                 h,
                                                 (0, s.jsx)("div", {
-                                                    className: e6._F,
+                                                    className: e3._F,
                                                     role: "region",
                                                     "aria-label": "Perk cards",
                                                     tabIndex: _ ? 0 : void 0,
@@ -2161,8 +2162,8 @@ let t1 = {
         },
     },
 };
-var t3 = n(754804);
-let t6 = "playground-nagbar",
+var t6 = n(754804);
+let t3 = "playground-nagbar",
     t8 = f.default.fromTimestamp(Date.UTC(2016, 0, 1));
 var t7 = n(709870),
     t4 = n(37126),
@@ -2540,8 +2541,9 @@ let nR = {
                                                 n.e(125729),
                                                 n.e(927719),
                                                 n.e(149522),
+                                                n.e(849616),
                                                 n.e(893928),
-                                                n.e(398740),
+                                                n.e(720646),
                                                 n.e(170653),
                                                 n.e(958428),
                                                 n.e(398793),
@@ -2725,8 +2727,9 @@ let nR = {
                                                 n.e(125729),
                                                 n.e(927719),
                                                 n.e(149522),
+                                                n.e(849616),
                                                 n.e(893928),
-                                                n.e(398740),
+                                                n.e(720646),
                                                 n.e(170653),
                                                 n.e(958428),
                                                 n.e(398793),
@@ -2869,7 +2872,7 @@ let nR = {
                                                   }
                                                 : void 0,
                                     }),
-                                    (l = G(t6, {
+                                    (l = G(t3, {
                                         oneofKind: "nagbar",
                                         nagbar:
                                             null != u
@@ -2881,9 +2884,9 @@ let nR = {
                                                       ...n,
                                                   },
                                     })),
-                                    k(t6, d.oW.NAGBAR, t8, l)),
+                                    k(t3, d.oW.NAGBAR, t8, l)),
                                 ),
-                                (0, s.jsx)("div", { className: F.MT, children: (0, s.jsx)(t3.A, {}) })
+                                (0, s.jsx)("div", { className: F.MT, children: (0, s.jsx)(t6.A, {}) })
                             );
                         },
                         ControlsExtension: () => (0, s.jsx)(D, { componentType: d.oW.NAGBAR }),
