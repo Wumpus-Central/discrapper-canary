@@ -53,9 +53,12 @@
     text-decoration: underline
 }
 
-.gridItem_aJHRQn,
 .itemWide_aJHRQn {
     --custom-conjure-project-hover-background: var(--background-surface-higher)
+}
+
+.gridItem_aJHRQn {
+    --custom-conjure-project-hover-background: var(--custom-conjure-tile-hover, var(--background-surface-higher))
 }
 
 .lightThemeHover_aJHRQn {
@@ -240,6 +243,15 @@
     translate: none
 }
 
+.homeList_aJHRQn .itemWide_aJHRQn {
+    grid-template-columns: auto minmax(0, max-content) 1fr
+}
+
+.homeList_aJHRQn .action_aJHRQn {
+    justify-self: start;
+    margin-inline-start: calc(var(--space-16) - var(--space-12))
+}
+
 .action_aJHRQn:has([aria-expanded=true]),
 .actionVisible_aJHRQn,
 .keyboard-mode .item_aJHRQn:focus-within .action_aJHRQn,
@@ -375,4 +387,4 @@
     transition: none
 }
 
-/*# sourceMappingURL=b50abee8780e5097.css.map*/
+/*# sourceMappingURL=458ef53222f355b3.css.map*/

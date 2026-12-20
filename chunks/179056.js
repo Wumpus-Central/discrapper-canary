@@ -14,11 +14,11 @@ var n = s(477900),
     m = s.n(h),
     f = s(855986),
     p = s(95362),
-    v = s(315629),
-    A = s(707554),
-    N = s(65593),
-    g = s(101766),
-    y = s(281635),
+    A = s(315629),
+    v = s(707554),
+    g = s(65593),
+    y = s(101766),
+    N = s(281635),
     b = s(661470),
     E = s(860770),
     k = s(233470),
@@ -31,34 +31,34 @@ var n = s(477900),
     O = s(443322),
     Q = s(11260),
     B = s(942393),
-    M = s(322303),
-    F = s(698638),
-    T = s(817784),
-    W = s(146587),
-    _ = s(606128),
-    H = s(260024),
+    F = s(322303),
+    H = s(698638),
+    M = s(817784),
+    T = s(146587),
+    W = s(606128),
+    _ = s(260024),
     L = s(584723);
 function U() {
-    let e = (0, g.A)("home"),
-        l = (0, y.A)(),
+    let e = (0, y.A)("home"),
+        l = (0, N.A)(),
         s = t.useMemo(() => (0, O.H)().slice(0, 10), []),
         { busy: i, promptBoxProps: a, importInput: d, addDroppedFiles: u, copyPrompt: o } = (0, Q.A)(null),
-        { ref: j, columns: x } = (0, M.A)(),
+        { ref: j, columns: x } = (0, F.A)(),
         { personal: h } = (0, E.A)(""),
         U = (0, f.bG)([w.Ay], () => w.Ay.getOwnedProjectsFetchState()),
         X = (0, B.A)(o, e);
     return (0, n.jsx)("div", {
-        className: m()(L.MY, _.TU),
+        className: m()(L.MY, W.TU),
         children: (0, n.jsxs)("main", {
             ref: j,
             className: L.iW,
             children: [
                 i
                     ? null
-                    : (0, n.jsx)(N.A, {
-                          title: W.intl.string(T.default.gy7byi),
-                          description: W.intl.string(T.default["dkv/WO"]),
-                          icons: F.ir,
+                    : (0, n.jsx)(g.A, {
+                          title: T.intl.string(M.default.gy7byi),
+                          description: T.intl.string(M.default["dkv/WO"]),
+                          icons: H.ir,
                           onDrop: u,
                       }),
                 (0, n.jsx)(p.Ip, {
@@ -67,24 +67,24 @@ function U() {
                     children: (0, n.jsxs)("div", {
                         className: L.Qs,
                         children: [
-                            (0, n.jsx)(v.h, { color: "blue", className: L.D7, "aria-hidden": !0 }),
+                            (0, n.jsx)(A.h, { color: "blue", className: L.D7, "aria-hidden": !0 }),
                             (0, n.jsx)("div", {
                                 className: L.fi,
-                                children: (0, n.jsxs)(A.F, {
+                                children: (0, n.jsxs)(v.F, {
                                     component: (0, n.jsxs)("div", {
                                         className: L.wx,
                                         children: [
                                             (0, n.jsx)(c.D, {
                                                 variant: "nitro-md",
                                                 color: "text-default",
-                                                className: H.D,
-                                                children: W.intl.string(T.default.ykCgos),
+                                                className: _.D,
+                                                children: T.intl.string(M.default.ykCgos),
                                             }),
                                             (0, n.jsx)(r.E, {
                                                 variant: "body-md/normal",
                                                 color: "text-strong",
                                                 className: L.h_,
-                                                children: W.intl.string(T.default.uCQOro),
+                                                children: T.intl.string(M.default.uCQOro),
                                             }),
                                         ],
                                     }),
@@ -97,39 +97,42 @@ function U() {
                                             ? (0, n.jsx)("div", {
                                                   className: L.sc,
                                                   children: (0, n.jsx)(I.A, {
-                                                      title: W.intl.string(T.default.CQoo1j),
+                                                      title: T.intl.string(M.default.CQoo1j),
                                                       action: (0, n.jsx)(b.D, { noteId: l.id }),
                                                       children: (0, n.jsx)(b.x, { note: l }, l.id),
                                                   }),
                                               })
                                             : null,
-                                        h.length > 0
-                                            ? (0, n.jsx)(G.A, {
-                                                  className: L.Nr,
-                                                  guildId: null,
-                                                  participating: h,
-                                                  columns: x,
-                                                  hideOwner: !0,
-                                              })
-                                            : "success" !== U
-                                              ? (0, n.jsx)("div", {
-                                                    className: L.Nr,
-                                                    children: (0, n.jsx)(C.A, {
-                                                        failed: "error" === U,
-                                                        onRetry: k.listMyProjects,
+                                        (0, n.jsxs)("div", {
+                                            className: L.Au,
+                                            children: [
+                                                h.length > 0
+                                                    ? (0, n.jsx)(G.A, {
+                                                          guildId: null,
+                                                          participating: h,
+                                                          columns: x,
+                                                          hideOwner: !0,
+                                                      })
+                                                    : "success" !== U
+                                                      ? (0, n.jsx)(C.A, {
+                                                            failed: "error" === U,
+                                                            onRetry: k.listMyProjects,
+                                                        })
+                                                      : null,
+                                                h.length > 0 || "success" !== U
+                                                    ? (0, n.jsx)("div", { className: L.yF, "aria-hidden": !0 })
+                                                    : null,
+                                                (0, n.jsx)(I.A, {
+                                                    projectHeader: !0,
+                                                    title: T.intl.string(M.default.sJEboV),
+                                                    children: (0, n.jsx)(P.A, {
+                                                        isHome: !0,
+                                                        inspirations: s,
+                                                        onCopyPrompt: X,
+                                                        columns: x,
                                                     }),
-                                                })
-                                              : null,
-                                        (0, n.jsx)("div", {
-                                            className: m()(L.Nr, L.Nq),
-                                            children: (0, n.jsx)(I.A, {
-                                                title: W.intl.string(T.default.sJEboV),
-                                                children: (0, n.jsx)(P.A, {
-                                                    inspirations: s,
-                                                    onCopyPrompt: X,
-                                                    columns: x,
                                                 }),
-                                            }),
+                                            ],
                                         }),
                                     ],
                                 }),
@@ -143,12 +146,12 @@ function U() {
 }
 var X = s(434279),
     Y = s(16619),
-    q = s(313537),
-    z = s(168543),
-    J = s(425853),
-    R = s(227007),
-    S = s(398773),
-    V = s(751841),
+    z = s(313537),
+    J = s(168543),
+    R = s(425853),
+    S = s(227007),
+    V = s(398773),
+    q = s(751841),
     K = s(374523),
     Z = s(159308);
 let $ = "ConjurePage";
@@ -158,12 +161,12 @@ function ee() {
         children: (0, n.jsx)(r.E, {
             variant: "body-md/normal",
             color: "text-muted",
-            children: W.intl.string(T.default.BGh3xB),
+            children: T.intl.string(M.default.BGh3xB),
         }),
     });
 }
 function el() {
-    (0, d.bG)((0, V.hU)(null));
+    (0, d.bG)((0, q.hU)(null));
 }
 function es(e) {
     let { projectId: l, workspaceGuildId: s } = e,
@@ -171,16 +174,16 @@ function es(e) {
     (0, j.wB)(l);
     let m = (null != r ? (0, X.wu)(r) : null) ?? s,
         f = (0, i.zy)().state,
-        p = (0, q.fL)(r),
-        v = (0, z.A)(p, $),
-        A = (0, u.r)(null == p ? l : null, f?.conjureEntryPoint);
+        p = (0, z.fL)(r),
+        A = (0, J.A)(p, $),
+        v = (0, u.r)(null == p ? l : null, f?.conjureEntryPoint);
     return (t.useEffect(() => {
-        (0, S.jQ)(l);
+        (0, V.jQ)(l);
     }, [l]),
     t.useEffect(() => {
-        null != p && v && (0, d.bG)({ pathname: (0, V.Oj)(p, l), state: { ...f, conjureOpenTracked: A(l) } });
-    }, [p, v, l, f, A]),
-    null == p || v)
+        null != p && A && (0, d.bG)({ pathname: (0, q.Oj)(p, l), state: { ...f, conjureOpenTracked: v(l) } });
+    }, [p, A, l, f, v]),
+    null == p || A)
         ? null != p || (null == r && (!x || h))
             ? (0, n.jsx)("div", {
                   className: Z.l,
@@ -188,17 +191,17 @@ function es(e) {
                       null == r && h
                           ? (0, n.jsx)(c.D, {
                                 variant: "heading-lg/semibold",
-                                children: W.intl.string(T.default.Y2sGrh),
+                                children: T.intl.string(M.default.Y2sGrh),
                             })
                           : (0, n.jsx)(a.y, {}),
               })
             : null == m
               ? (0, n.jsx)(ee, {})
-              : (0, n.jsx)(R.A.Provider, {
+              : (0, n.jsx)(S.A.Provider, {
                     value: l,
                     children: (0, n.jsx)(o.A, { project: r, projectsLoaded: x, onBack: el, guildId: m }),
                 })
-        : (0, n.jsx)(J.A, {});
+        : (0, n.jsx)(R.A, {});
 }
 function en(e) {
     let { projectId: l } = e,
@@ -207,9 +210,9 @@ function en(e) {
         w.Ay.hasFetchedOwnedProjects() || (0, k.listMyProjects)();
     }, []),
     t.useEffect(() => {
-        null == l && (0, S.jQ)(null);
+        null == l && (0, V.jQ)(null);
     }, [l]),
-    t.useEffect(() => S.mE, []),
+    t.useEffect(() => V.mE, []),
     null == l)
         ? (0, n.jsx)("div", { className: Z.i, children: null == s ? (0, n.jsx)(ee, {}) : (0, n.jsx)(U, {}) })
         : (0, n.jsx)(es, { projectId: l, workspaceGuildId: s }, l);

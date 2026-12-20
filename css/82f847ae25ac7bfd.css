@@ -29,6 +29,12 @@
     background: url("/assets/c5f4e4a8b3a2cad1.svg") 50%/cover
 }
 
+@media (forced-colors:none) {
+    :root:not(.custom-theme-background, .high-contrast-mode) .themedBackdrop_fBqsWL .coverImage_fBqsWL img {
+        background: var(--background-base-lowest)
+    }
+}
+
 .actions_fBqsWL {
     align-items: center;
     background: var(--background-scrim);
@@ -66,4 +72,4 @@
 
 .body_fBqsWL {}
 
-/*# sourceMappingURL=2ee22bffb0e1a99b.css.map*/
+/*# sourceMappingURL=82f847ae25ac7bfd.css.map*/

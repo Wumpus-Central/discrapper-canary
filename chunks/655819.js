@@ -1,41 +1,51 @@
 var n = r(477900),
     a = r(582128),
     l = r(707554),
-    s = r(534514),
-    i = r(817784),
-    o = r(146587),
-    c = r(540777);
+    i = r(534514),
+    s = r(834730),
+    o = r(817784),
+    c = r(146587),
+    u = r(540777);
 r.d(
     t,
     {},
     {
         A: function (e) {
-            let { title: t, count: r, action: u, children: d } = e,
-                m = a.useId();
+            let { title: t, projectHeader: r = !1, guildName: d, count: m, action: h, children: f } = e,
+                g = a.useId(),
+                v = null != d && "" !== d,
+                p = v ? c.intl.formatToPlainString(o.default.VDn7uf, { title: t, server: d }) : void 0;
             return (0, n.jsx)("section", {
-                className: c.u,
-                "aria-labelledby": m,
+                className: u.uW,
+                "aria-labelledby": g,
                 children: (0, n.jsx)(l.F, {
                     component: (0, n.jsxs)("div", {
-                        className: c.w,
+                        className: r ? u.p9 : u.wx,
                         children: [
-                            (0, n.jsx)(s.D, {
-                                id: m,
-                                variant: "body-sm/medium",
-                                color: "text-subtle",
+                            (0, n.jsx)(i.D, {
+                                id: g,
+                                className: r ? u.kf : void 0,
+                                variant: r ? "body-md/medium" : "body-sm/medium",
+                                color: r ? "text-default" : "text-subtle",
                                 "aria-label":
-                                    null != r
-                                        ? o.intl.formatToPlainString(i.default.HVQMYw, { title: t, count: r })
-                                        : void 0,
-                                children:
-                                    null != r
-                                        ? o.intl.formatToPlainString(i.default.zwEdDv, { title: t, count: r })
-                                        : t,
+                                    null != m
+                                        ? c.intl.formatToPlainString(o.default.HVQMYw, { title: p ?? t, count: m })
+                                        : p,
+                                children: t,
                             }),
-                            u,
+                            v
+                                ? (0, n.jsx)(s.E, {
+                                      variant: "body-sm/normal",
+                                      color: "text-subtle",
+                                      lineClamp: 1,
+                                      "aria-hidden": !0,
+                                      children: d,
+                                  })
+                                : null,
+                            h,
                         ],
                     }),
-                    children: d,
+                    children: f,
                 }),
             });
         },

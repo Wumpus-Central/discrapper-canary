@@ -1,0 +1,30 @@
+.section_RKZKkU {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    min-width: 0
+}
+
+.header_RKZKkU,
+.projectHeader_RKZKkU {
+    display: flex;
+    padding-inline: var(--space-12)
+}
+
+.header_RKZKkU {
+    align-items: center;
+    gap: var(--space-8);
+    justify-content: space-between
+}
+
+.projectHeader_RKZKkU {
+    align-items: baseline;
+    gap: var(--space-10)
+}
+
+.projectTitle_RKZKkU {
+    flex-shrink: 0;
+    white-space: nowrap
+}
+
+/*# sourceMappingURL=d966d57fa7d405e4.css.map*/
