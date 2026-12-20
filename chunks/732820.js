@@ -5602,6 +5602,7 @@ function oc(e) {
             (0, i.jsx)(nG.$, {
                 variant: "primary",
                 size: "sm",
+                icon: ng.PlusSmallIcon,
                 text: eB.intl.string(ot.default.j6ztO0),
                 loading: r,
                 disabled: a,
@@ -5649,8 +5650,17 @@ function og(e) {
 var om = n(150981),
     of = n(677324);
 function op(e) {
-    let { widget: t, currentUser: n, rendererProps: l, title: r, onDismiss: s, dismissDisabled: a, children: o } = e,
-        d = eB.intl.formatToPlainString(ot.default.HQDNpU, { applicationName: r });
+    let {
+            widget: t,
+            currentUser: n,
+            rendererProps: l,
+            applicationName: r,
+            header: s,
+            onDismiss: a,
+            dismissDisabled: o,
+            children: d,
+        } = e,
+        u = eB.intl.formatToPlainString(ot.default.HQDNpU, { applicationName: r });
     return (0, i.jsx)(az.A, {
         user: n,
         widget: t,
@@ -5658,25 +5668,25 @@ function op(e) {
         allowEditing: !1,
         disableCTA: !0,
         previewHeader: {
-            title: r,
+            title: s,
             action: (0, i.jsx)(
                 nd.m,
                 {
-                    text: d,
+                    text: u,
                     ariaHidden: !0,
                     asContainer: !0,
                     children: (0, i.jsx)(ts.D, {
                         className: of.X8,
-                        "aria-label": d,
-                        "aria-disabled": a,
-                        onClick: a ? void 0 : s,
+                        "aria-label": u,
+                        "aria-disabled": o,
+                        onClick: o ? void 0 : a,
                         children: (0, i.jsx)(aW.XLargeIcon, { size: "xs", color: "currentColor", "aria-hidden": !0 }),
                     }),
                 },
                 "dismiss",
             ),
         },
-        trailingContent: o,
+        trailingContent: d,
     });
 }
 function oh(e) {
@@ -5700,12 +5710,18 @@ function oh(e) {
         widget: t,
         currentUser: l,
         rendererProps: u,
-        title: o.name,
+        applicationName: o.name,
+        header: (0, i.jsx)(og, { guild: s, creator: d }),
         onDismiss: c,
         children: (0, i.jsx)(oc, {
             variant: "server",
             onAdd: () => (0, om.A)(t.applicationId, c),
-            children: (0, i.jsx)(og, { guild: s, creator: d }),
+            children: (0, i.jsx)(eZ.E, {
+                variant: "body-xs/normal",
+                color: "text-subtle",
+                lineClamp: 1,
+                children: eB.intl.string(ot.default["7RQEoP"]),
+            }),
         }),
     });
 }
@@ -5739,14 +5755,9 @@ function ox(e) {
                   widget: t,
                   currentUser: n,
                   rendererProps: l.rendererProps,
-                  title: l.applicationName,
-                  onDismiss: l.dismiss,
-                  dismissDisabled: l.dismissDisabled,
-                  children: (0, i.jsxs)(oc, {
-                      variant: "copy",
-                      onAdd: l.add,
-                      adding: l.adding,
-                      disabled: l.disabled,
+                  applicationName: l.applicationName,
+                  header: (0, i.jsxs)("div", {
+                      className: of.hA,
                       children: [
                           (0, i.jsx)(nD.D, {
                               variant: "heading-xs/medium",
@@ -5761,6 +5772,20 @@ function ox(e) {
                               children: l.description,
                           }),
                       ],
+                  }),
+                  onDismiss: l.dismiss,
+                  dismissDisabled: l.dismissDisabled,
+                  children: (0, i.jsx)(oc, {
+                      variant: "copy",
+                      onAdd: l.add,
+                      adding: l.adding,
+                      disabled: l.disabled,
+                      children: (0, i.jsx)(eZ.E, {
+                          variant: "body-xs/normal",
+                          color: "text-subtle",
+                          lineClamp: 1,
+                          children: eB.intl.string(ot.default["7RQEoP"]),
+                      }),
                   }),
               }),
           });

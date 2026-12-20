@@ -1,17 +1,15 @@
 .footer_T-ROCo {
     align-items: center;
-    box-shadow: inset 0 1px var(--border-muted);
+    background: var(--background-mod-subtle);
+    border-top: 1px dashed var(--border-subtle);
     display: flex;
     gap: var(--space-8);
-    padding-inline: var(--space-16)
+    padding: var(--space-12) var(--space-16)
 }
 
-.copy_T-ROCo {
-    padding-block: var(--space-8)
-}
-
+.copy_T-ROCo,
 .server_T-ROCo {
-    height: var(--space-64)
+    min-height: var(--space-48)
 }
 
 .attribution_T-ROCo {
@@ -47,6 +45,11 @@
 
 .cards_l1yrA- {
     margin-block-start: var(--space-12)
+}
+
+.copyHeader_l1yrA- {
+    display: grid;
+    gap: calc(var(--space-4)/2)
 }
 
 .dismiss_l1yrA- {
@@ -85,4 +88,4 @@
     margin: 0
 }
 
-/*# sourceMappingURL=a0de189d53ce7716.css.map*/
+/*# sourceMappingURL=4c2ee0282d75fdd7.css.map*/

@@ -55,7 +55,7 @@ n.d(
         },
         yZ: function () {
             let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-                t = (0, u.n)(e),
+                t = (0, u.n7)(e),
                 n = null != e[l.m.MINI_PROFILE];
             return { hasMainCard: t, hasPopoutCard: n, hasAny: t || n };
         },

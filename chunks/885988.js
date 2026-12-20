@@ -26,7 +26,7 @@ var d = a(633075),
     S = a(667049),
     w = a(229231);
 function G(e) {
-    return (0, I.n)(e.surfaces) && null != e.surfaces[n.m.ADD_WIDGET_PREVIEW];
+    return (0, I.n7)(e.surfaces) && null != e.surfaces[n.m.ADD_WIDGET_PREVIEW];
 }
 function C() {
     let e = u.Q_.useSetting(),
