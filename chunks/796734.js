@@ -1,9 +1,15 @@
-d.exports = {
+w.exports = {
     nd: "panel_dCcwgH",
     wk: "state_dCcwgH",
     $l: "dayHeading_dCcwgH",
     Ge: "rows_dCcwgH",
     nM: "row_dCcwgH",
+    Yx: "rowCompact_dCcwgH",
     qg: "rowText_dCcwgH",
+    en: "rowMeta_dCcwgH",
+    jr: "rowMetaText_dCcwgH",
+    j2: "rowTrailing_dCcwgH",
+    gq: "rowTrailingReveal_dCcwgH",
     $H: "historyCard_dCcwgH",
+    Ns: "cardStack_dCcwgH",
 };
