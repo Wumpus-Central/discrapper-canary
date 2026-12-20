@@ -28,9 +28,9 @@ var l = n(477900),
     D = n(429913),
     k = n(38145),
     O = n(100663),
-    R = n(316980),
+    P = n(316980),
     M = n(881116),
-    P = n(260498),
+    R = n(260498),
     G = n(95264),
     w = n(998194),
     W = n(325137),
@@ -41,8 +41,8 @@ let H = L.HL;
 function B(e) {
     let { user: t, application: n, guildId: a } = e,
         r = (0, W.A)(null, "ConjureProfileWidgetAttribution"),
-        { creator: s, project: o, isSettled: d } = (0, R.A)(r ? n : null, null, r),
-        u = null != o && (0, P.H_)(o) ? o : null,
+        { creator: s, project: o, isSettled: d } = (0, P.A)(r ? n : null, null, r),
+        u = null != o && (0, R.H_)(o) ? o : null,
         m = i.useCallback(() => {
             null != s && ((0, k.M)(), (0, O.openUserProfileModal)({ userId: s.id, guildId: a }));
         }, [s, a]),
@@ -86,7 +86,7 @@ function B(e) {
                               onClick: g,
                           })
                         : null,
-                    (0, l.jsx)(S.A, { text: _.intl.string(U.default.ewjRj6), variant: "secondary", onClick: h }),
+                    (0, l.jsx)(S.A, { text: _.intl.string(U.default["wjP/aC"]), variant: "secondary", onClick: h }),
                 ],
             }),
         ],
@@ -402,9 +402,9 @@ let ef = Object.assign(
                 previewHeader: j,
                 subtle: k = !1,
                 embedded: O = !1,
-                allowEditing: R,
+                allowEditing: P,
                 disableInteraction: M,
-                index: P,
+                index: R,
                 trailingContent: G,
                 interactiveLinks: w = !1,
             } = e,
@@ -437,7 +437,7 @@ let ef = Object.assign(
                         token: k,
                     } = (0, C.RD)(g),
                     { analyticsLocations: O } = (0, E.Ay)(I.A.USER_PROFILE_APPLICATION_WIDGET),
-                    R = i.useCallback(() => {
+                    P = i.useCallback(() => {
                         y &&
                             (t({
                                 action: A
@@ -448,7 +448,7 @@ let ef = Object.assign(
                             T({ analyticsLocations: O }));
                     }, [y, A, T, t, a.applicationId, O]),
                     M = null == s && N && !A && y,
-                    P =
+                    R =
                         null == s &&
                         N &&
                         A &&
@@ -484,9 +484,9 @@ let ef = Object.assign(
                     application: g,
                     game: h,
                     openGameProfileModal: b,
-                    handleConnect: R,
+                    handleConnect: P,
                     showConnectCta: M,
-                    showReconnectCta: P,
+                    showReconnectCta: R,
                     headerTitle: w,
                     labelId: j,
                     isGame: g?.getCanonicalGameId() != null,
@@ -541,15 +541,15 @@ let ef = Object.assign(
         let X = j?.title ?? (Z ? V.name : void 0),
             $ =
                 j?.action ??
-                (Z && W.isCurrentUser && R
+                (Z && W.isCurrentUser && P
                     ? (0, l.jsx)(ed.v, { widget: a, additionalMenuItems: F }, "manage")
                     : void 0);
         return (0, l.jsxs)(ec.A, {
             userId: n.id,
             widget: a,
-            allowEditing: R,
+            allowEditing: P,
             disableInteraction: M,
-            index: P,
+            index: R,
             trailingContent: G,
             className: r()(em.Y5, { [em.Ph]: Z && null == j, [H]: Y, [em.aK]: k, [em.VH]: null != j, [em.F9]: O }),
             headerClassName: null != j ? em.yl : Z ? em.Mc : em.JE,
