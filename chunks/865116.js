@@ -10,8 +10,10 @@ var i,
         (i[(i.SHOP = 5)] = "SHOP"),
         (i[(i.LIBDISCORE = 6)] = "LIBDISCORE"),
         (i[(i.CLIPS = 7)] = "CLIPS"),
+        (i[(i.LABS = 8)] = "LABS"),
         i);
 let l = {
+        labs_feedback_bypass_timing_and_limits: { label: "Bypass Labs feedback timing and limits", category: 8 },
         clips_ignore_platform_requirement: { label: "Ignore Clips platform requirement", category: 7 },
         visual_effect_view_overrides: { label: "Blur view overrides for designers to test with", category: 1 },
         obscure_blur_effect_explicit_content_enabled: {
@@ -96,9 +98,9 @@ class d extends r.Ay.DeviceSettingsStore {
             });
     }
 }
-let u = new d(a.h, {
+let c = new d(a.h, {
     DEV_TOOLS_DEV_SETTING_SET: function (e) {
         !1 === e.value ? delete o[e.toggle] : (o[e.toggle] = e.value);
     },
 });
-n.d(t, {}, { Ay: u, gO: l, xW: s });
+n.d(t, {}, { Ay: c, gO: l, xW: s });

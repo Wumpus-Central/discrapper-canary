@@ -1,35 +1,36 @@
 var i = n(927813),
-    r = n(815556);
-let l = 7 * i.A.Millis.DAY,
-    s = i.A.Millis.DAY,
-    a = 7 * i.A.Millis.DAY;
-function o(e, t, n) {
+    r = n(815556),
+    l = n(28032);
+let s = 7 * i.A.Millis.DAY,
+    a = i.A.Millis.DAY,
+    o = 7 * i.A.Millis.DAY;
+function c(e, t, n) {
     return `${e}:${t}:${n}`;
 }
-function c(e, t, n) {
-    let { labId: i, promptVersion: s, surface: a } = t;
+function u(e, t, n) {
+    let { labId: i, promptVersion: a, surface: o } = t;
     return (
-        !(0, r.Sl)(a) ||
-        (null == e.promptedAt[o(i, s, a)] && (null == e.lastActivePromptAt || n - e.lastActivePromptAt >= l))
+        !(!(0, l.A)() && (0, r.Sl)(o)) ||
+        (null == e.promptedAt[c(i, a, o)] && (null == e.lastActivePromptAt || n - e.lastActivePromptAt >= s))
     );
 }
 n.d(
     t,
     {},
     {
-        Cl: c,
-        GV: s,
+        Cl: u,
+        GV: a,
         Xm: function (e, t, n) {
-            return null != e && n - e > t;
+            return !!(0, l.A)() || (null != e && n - e > t);
         },
         _5: function (e, t, n) {
             function i(e) {
                 let t = r.Pb.indexOf(e.surface);
                 return -1 === t ? -1 : t;
             }
-            return [...t.filter((t) => c(e, t, n))].sort((e, t) => i(e) - i(t))[0] ?? null;
+            return [...t.filter((t) => u(e, t, n))].sort((e, t) => i(e) - i(t))[0] ?? null;
         },
-        fJ: a,
-        w5: o,
+        fJ: o,
+        w5: c,
     },
 );

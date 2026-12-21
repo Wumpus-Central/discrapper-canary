@@ -23220,6 +23220,13 @@ function bE() {
                 render: () => (0, r.jsx)(sp, { devSettingsCategory: S.xW.OVERLAYS }),
             }),
             e.push({
+                id: "labs",
+                name: "Labs",
+                group: ng.fu.PREMIUM,
+                tags: ["labs", "feedback", "discord labs"],
+                render: () => (0, r.jsx)(sp, { devSettingsCategory: S.xW.LABS }),
+            }),
+            e.push({
                 id: "messaging",
                 name: "Messaging",
                 group: ng.fu.USERS,

@@ -1,14 +1,17 @@
 var i = n(855986),
     r = n(73153),
-    l = n(287809),
-    s = n(962150),
-    a = n(815556);
-let o = { onSince: {}, promptedAt: {}, lastActivePromptAt: null },
-    c = o,
-    u = {},
-    d = null,
-    h = null;
-function C(e, t) {
+    l = n(865116),
+    s = n(540999),
+    a = n(287809),
+    o = n(962150),
+    c = n(815556),
+    u = n(28032);
+let d = { onSince: {}, promptedAt: {}, lastActivePromptAt: null },
+    h = d,
+    C = {},
+    A = null,
+    _ = null;
+function E(e, t) {
     return Object.fromEntries(
         Object.entries(e).filter((e) => {
             let [n] = e;
@@ -16,97 +19,94 @@ function C(e, t) {
         }),
     );
 }
-function _() {
-    return ((c = o), (u = {}), (h = null), (d = null), !0);
+function f() {
+    return ((h = d), (C = {}), (_ = null), (A = null), !0);
 }
-function A() {
-    let e = l.default.getCurrentUser()?.id ?? null,
-        t = null != d && d !== e;
-    return (t && _(), (d = e), t);
+function g() {
+    let e = a.default.getCurrentUser()?.id ?? null,
+        t = null != A && A !== e;
+    return (t && f(), (A = e), t);
 }
-function E() {
-    let e = l.default.getCurrentUser();
+function p() {
+    let e = a.default.getCurrentUser();
     if (e?.labs == null) return !1;
     let t = e.labs,
         n = Object.fromEntries(
-            Object.entries(c.onSince).filter((e) => {
+            Object.entries(h.onSince).filter((e) => {
                 let [n] = e;
                 return t[n]?.enabled === !0;
             }),
         );
-    return Object.keys(n).length !== Object.keys(c.onSince).length && ((c = { ...c, onSince: n }), !0);
+    return Object.keys(n).length !== Object.keys(h.onSince).length && ((h = { ...h, onSince: n }), !0);
 }
-class f extends i.Ay.PersistedStore {
+class T extends i.Ay.PersistedStore {
     static displayName = "LabsFeedbackStore";
     static persistKey = "LabsFeedbackStore";
     initialize(e) {
-        (this.waitFor(l.default),
-            (u = {}),
-            (h = null),
-            (d = l.default.getCurrentUser()?.id ?? null),
-            (c = null != e ? { ...o, ...e } : o),
-            E());
+        (this.waitFor(l.Ay, s.A, a.default),
+            (C = {}),
+            (_ = null),
+            (A = a.default.getCurrentUser()?.id ?? null),
+            (h = null != e ? { ...d, ...e } : d),
+            p());
     }
     getState() {
-        return c;
-    }
-    getOnSince(e) {
-        return c.onSince[e] ?? null;
-    }
-    getLastTypedAt() {
         return h;
     }
+    getOnSince(e) {
+        return h.onSince[e] ?? null;
+    }
+    getLastTypedAt() {
+        return _;
+    }
 }
-let g = new f(r.h, {
-    LOGOUT: _,
+let m = new T(r.h, {
+    LOGOUT: f,
     CONNECTION_OPEN: function () {
-        let e = A();
-        return E() || e;
+        let e = g();
+        return p() || e;
     },
     CURRENT_USER_UPDATE: function (e) {
         let { user: t } = e,
-            n = A();
-        return null == t.labs ? n : E() || n;
+            n = g();
+        return null == t.labs ? n : p() || n;
     },
     DISCORD_LABS_SET_ENABLED_START: function (e) {
         let { requestId: t, labId: n, enabled: i } = e,
-            r = A();
-        return (null == d || (u = { ...u, [n]: { requestId: t, enabled: i } }), r);
+            r = g();
+        return (null == A || (C = { ...C, [n]: { requestId: t, enabled: i } }), r);
     },
     DISCORD_LABS_SET_ENABLED_SUCCESS: function (e) {
         let { requestId: t, labId: n } = e,
-            i = A(),
-            r = u[n];
+            i = g(),
+            r = C[n];
         return r?.requestId !== t
             ? i
-            : ((u = C(u, n)),
-              (c = r.enabled
-                  ? { ...c, onSince: { ...c.onSince, [n]: Date.now() } }
-                  : { ...c, onSince: C(c.onSince, n) }),
+            : ((C = E(C, n)),
+              (h = r.enabled
+                  ? { ...h, onSince: { ...h.onSince, [n]: Date.now() } }
+                  : { ...h, onSince: E(h.onSince, n) }),
               !0);
     },
     DISCORD_LABS_SET_ENABLED_FAILURE: function (e) {
         let { requestId: t, labId: n } = e,
-            i = A();
-        return (u[n]?.requestId !== t || (u = C(u, n)), i);
+            i = g();
+        return (C[n]?.requestId !== t || (C = E(C, n)), i);
     },
     DISCORD_LABS_FEEDBACK_PROMPT_SHOWN: function (e) {
         let { labId: t, promptVersion: n, surface: i, shownAt: r } = e;
         return (
-            (c = {
-                ...c,
-                promptedAt: { ...c.promptedAt, [(0, s.w5)(t, n, i)]: r },
-                lastActivePromptAt: (0, a.Sl)(i) ? r : c.lastActivePromptAt,
+            !(0, u.A)() &&
+            ((h = {
+                ...h,
+                promptedAt: { ...h.promptedAt, [(0, o.w5)(t, n, i)]: r },
+                lastActivePromptAt: (0, c.Sl)(i) ? r : h.lastActivePromptAt,
             }),
-            !0
+            !0)
         );
     },
     TYPING_START_LOCAL: function () {
-        return ((h = Date.now()), !1);
-    },
-    DISCORD_LABS_FEEDBACK_DEV_OVERRIDE: function (e) {
-        let { onSince: t, forgetPrompts: n } = e;
-        return !1;
+        return ((_ = Date.now()), !1);
     },
 });
-n.d(t, {}, { A: g });
+n.d(t, {}, { A: m });
