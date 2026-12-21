@@ -49,7 +49,7 @@ let L = function (e) {
         z = (0, m.uM)(),
         Q = (0, g.A)(),
         $ = (0, a.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        { trinketAnimationUrl: X } =
+        { trinketAnimationUrl: X, tooltipText: W } =
             ((t = (0, v.uF)(h.oW.SHOP_GIFT_ICON)?.surface),
             (n = t?.trinketAnimation),
             (L = t?.gradient),
@@ -59,7 +59,7 @@ let L = function (e) {
                 gradient: null != L && L.colors.length >= 2 ? L : null,
                 tooltipText: (0, x.uJ)(O) ? null : O,
             });
-    function W(e) {
+    function Y(e) {
         (e.stopPropagation(),
             I.default.track(b.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
                 collectibles_shop_session_id: z?.sessionId,
@@ -92,29 +92,29 @@ let L = function (e) {
         return (0, r.jsx)(s.$, {
             variant: S ? "primary" : "secondary",
             icon: u.GiftIcon,
-            onClick: W,
+            onClick: Y,
             text: w ?? R.intl.string(R.t.gmnzqM),
             fullWidth: !0,
             tabIndex: H,
         });
-    let Y = R.intl.string(R.t["JCFN/y"]),
-        q = (0, r.jsx)(o.m, {
-            text: Y,
+    let q = R.intl.string(R.t["JCFN/y"]),
+        J = (0, r.jsx)(o.m, {
+            text: W ?? q,
             delay: V,
             children: (0, r.jsx)(c.K, {
-                "aria-label": R.intl.formatToPlainString(R.t["5UYoSr"], { ctaLabel: Y, productLabel: (0, C.s7)(T) }),
+                "aria-label": R.intl.formatToPlainString(R.t["5UYoSr"], { ctaLabel: q, productLabel: (0, C.s7)(T) }),
                 buttonRef: K,
                 variant: S ? "primary" : "secondary",
                 icon: u.GiftIcon,
                 size: "md",
-                onClick: W,
+                onClick: Y,
                 tabIndex: H,
             }),
         });
     return (0, r.jsxs)("div", {
         className: k.b,
         children: [
-            q,
+            J,
             F &&
                 null != X &&
                 ($
