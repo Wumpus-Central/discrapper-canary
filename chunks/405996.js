@@ -166,8 +166,8 @@ var eZ = t(110384),
     eY = t(517997),
     eQ = t(554146),
     e0 = t(111159),
-    e6 = t(138134),
-    e8 = t(964486),
+    e8 = t(138134),
+    e6 = t(964486),
     e2 = t(865116),
     e7 = t(263775),
     e1 = t(928658),
@@ -311,9 +311,9 @@ function nq(e) {
         nY,
         nQ,
         n0,
-        n6,
+        n8,
         {
-            message: n8,
+            message: n6,
             channel: n2,
             mediaItem: n7,
             textSelection: n1,
@@ -346,11 +346,11 @@ function nq(e) {
                         time_to_close_ms: e,
                         channel_id: n2.id,
                         guild_id: n2.getGuildId() ?? void 0,
-                        message_id: n8.id,
+                        message_id: n6.id,
                     });
                 }
             },
-            [n2, n8],
+            [n2, n6],
         ));
     let tA = a.useCallback(() => {
             if (null != tg.current) {
@@ -359,11 +359,11 @@ function nq(e) {
                     time_to_first_click_ms: e,
                     channel_id: n2.id,
                     guild_id: n2.getGuildId() ?? void 0,
-                    message_id: n8.id,
+                    message_id: n6.id,
                 });
             }
             tr?.();
-        }, [tr, n2, n8]),
+        }, [tr, n2, n6]),
         tm =
             ((i = (0, $.D6)(n2.guild_id).filter(
                 (e) =>
@@ -374,7 +374,7 @@ function nq(e) {
             (u = (0, ei.Id)(n2)),
             (0, _.bG)([ee.A, en.A], () => o && u && et(n2), [n2, u, o]) &&
             i.length > 0 &&
-            n8.type !== X.lAJ.MEDIA_MENTION_MESSAGE
+            n6.type !== X.lAJ.MEDIA_MENTION_MESSAGE
                 ? (0, l.jsx)(r.rX, {
                       className: eX.iE,
                       children: i.map((e, n) =>
@@ -387,7 +387,7 @@ function nq(e) {
                                       return (0, l.jsx)(eH, { emoji: e, isFocused: t });
                                   },
                                   action: () => {
-                                      (0, Y.BB)(n2.id, n8.id, (0, Q.jq)(e), Y.qN.MESSAGE_CONTEXT_MENU);
+                                      (0, Y.BB)(n2.id, n6.id, (0, Q.jq)(e), Y.qN.MESSAGE_CONTEXT_MENU);
                                   },
                                   dontCloseOnActionIfHoldingShiftKey: !0,
                               },
@@ -457,22 +457,22 @@ function nq(e) {
                     ],
                 }),
             });
-        })(n8, n2),
+        })(n6, n2),
         th =
             ((E = (0, _.bG)([j.default], () => j.default.getId())),
             (b = (0, ei.Id)(n2)),
             (S = (0, ei.s5)(n2)),
-            (0, eD.A)(n8, E) && b && !S
+            (0, eD.A)(n6, E) && b && !S
                 ? (0, l.jsx)(r.Dr, {
                       id: "edit",
                       label: M.intl.string(M.t.fsBWmS),
-                      action: () => eM.A.startEditMessageRecord(n2.id, n8),
+                      action: () => eM.A.startEditMessageRecord(n2.id, n6),
                       leadingAccessory: { type: "icon", icon: ex.PencilIcon },
                       icon: ex.PencilIcon,
                   })
                 : null),
         tI =
-            ((F = (0, eY.u)(n2, n8)),
+            ((F = (0, eY.u)(n2, n6)),
             (z = (0, e$.A)()),
             !F || z
                 ? null
@@ -482,28 +482,28 @@ function nq(e) {
                       leadingAccessory: { type: "icon", icon: eZ.ArrowAngleLeftUpIcon },
                       icon: eZ.ArrowAngleLeftUpIcon,
                       action: (e) => {
-                          (0, eg.$b)(n2, n8, e);
+                          (0, eg.$b)(n2, n6, e);
                       },
                   })),
-        tE = (0, eL.m)(n8)
+        tE = (0, eL.m)(n6)
             ? (0, l.jsx)(r.Dr, {
                   id: "forward",
                   label: M.intl.string(M.t.I3ltXO),
                   leadingAccessory: { type: "icon", icon: eN.A },
                   icon: eN.A,
                   action: () => {
-                      (0, eg.Z4)(n2, n8);
+                      (0, eg.Z4)(n2, n6);
                   },
               })
             : null,
-        tb = (0, ei.n)(n2, n8)
+        tb = (0, ei.n)(n2, n6)
             ? (0, l.jsx)(r.Dr, {
                   id: "thread",
                   label: M.intl.string(M.t.rBIGBL),
                   leadingAccessory: { type: "icon", icon: nd.ThreadIcon },
                   icon: nd.ThreadIcon,
                   action: () => {
-                      (0, eg.Nw)(n2, n8);
+                      (0, eg.Nw)(n2, n6);
                   },
               })
             : null,
@@ -522,7 +522,7 @@ function nq(e) {
                           (0, ey.C)(t);
                       },
                   });
-        })(n8),
+        })(n6),
         tj = (function (e) {
             let n,
                 {
@@ -625,14 +625,14 @@ function nq(e) {
                           children: d,
                       })
                 : null;
-        })(n8),
-        tS = (0, eU.A)(n8, n2),
-        tx = (0, ek.kn)(n8, n2, "MessageContextMenu")
-            ? (0, eR.Lt)(n8.flags, X.pr7.IS_GUILD_OFFICIAL)
+        })(n6),
+        tS = (0, eU.A)(n6, n2),
+        tx = (0, ek.kn)(n6, n2, "MessageContextMenu")
+            ? (0, eR.Lt)(n6.flags, X.pr7.IS_GUILD_OFFICIAL)
                 ? (0, l.jsx)(r.Dr, {
                       id: "guild-official-unset",
                       action: () => {
-                          eM.A.patchMessageGuildOfficial(n2.id, n8.id, !1);
+                          eM.A.patchMessageGuildOfficial(n2.id, n6.id, !1);
                       },
                       label: M.intl.string(M.t["2km5Gf"]),
                       leadingAccessory: { type: "icon", icon: ew.StampXIcon },
@@ -640,34 +640,34 @@ function nq(e) {
                 : (0, l.jsx)(r.Dr, {
                       id: "guild-official-set",
                       action: () => {
-                          eM.A.patchMessageGuildOfficial(n2.id, n8.id, !0);
+                          eM.A.patchMessageGuildOfficial(n2.id, n6.id, !0);
                       },
                       label: M.intl.string(M.t["lE/PG3"]),
                       leadingAccessory: { type: "icon", icon: eO.StampIcon },
                   })
             : null,
-        tM = (0, K.A)(n8, n2),
+        tM = (0, K.A)(n6, n2),
         tD = (0, v.A)({
             commandType: d.kc.MESSAGE,
-            commandTargetId: n8.id,
+            commandTargetId: n6.id,
             channel: n2,
             guildId: void 0,
             onHeightUpdate: to,
             showIcon: !0,
         }),
         tv =
-            n8.state !== X.cmJ.SEND_FAILED
+            n6.state !== X.cmJ.SEND_FAILED
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "resend",
                       label: M.intl.string(M.t.lXHojr),
                       leadingAccessory: { type: "icon", icon: nl.RefreshIcon },
-                      action: () => (0, no.A)(n2, n8, void 0, na.A.getOptions(n8.id)),
+                      action: () => (0, no.A)(n2, n6, void 0, na.A.getOptions(n6.id)),
                   }),
-        tC = (0, eP.A)(n8, n2),
+        tC = (0, eP.A)(n6, n2),
         tT =
             null != (V = n2.getGuildId()) &&
-            n8.type === X.lAJ.USER_JOIN &&
+            n6.type === X.lAJ.USER_JOIN &&
             en.A.canWithPartialContext(X.xBc.MANAGE_GUILD, { guildId: V })
                 ? (0, l.jsx)(r.Dr, {
                       id: "configure",
@@ -677,9 +677,9 @@ function nq(e) {
                       action: () => (0, eg.vc)(n2),
                   })
                 : null,
-        tG = (0, eA.A)(n8, n2),
+        tG = (0, eA.A)(n6, n2),
         tL =
-            (0, A.A)() && null != n8
+            (0, A.A)() && null != n6
                 ? (0, l.jsx)(r.rX, {
                       children: (0, l.jsx)(r.Dr, {
                           id: "ask-cap",
@@ -773,7 +773,6 @@ function nq(e) {
                                   t.e(481647),
                                   t.e(264236),
                                   t.e(749248),
-                                  t.e(929792),
                                   t.e(704434),
                                   t.e(268582),
                                   t.e(900361),
@@ -921,7 +920,6 @@ function nq(e) {
                                   t.e(437065),
                                   t.e(891585),
                                   t.e(509793),
-                                  t.e(415266),
                                   t.e(831145),
                                   t.e(187856),
                                   t.e(636373),
@@ -949,7 +947,7 @@ function nq(e) {
                                   t.e(488990),
                                   t.e(335395),
                                   t.e(698965),
-                                  t.e(651614),
+                                  t.e(570673),
                                   t.e(525750),
                                   t.e(882777),
                                   t.e(214285),
@@ -1311,7 +1309,6 @@ function nq(e) {
                                   t.e(724303),
                                   t.e(271217),
                                   t.e(396325),
-                                  t.e(277016),
                                   t.e(662829),
                                   t.e(288688),
                                   t.e(848583),
@@ -1324,9 +1321,9 @@ function nq(e) {
                                   t.e(533391),
                                   t.e(897073),
                                   t.e(774021),
-                                  t.e(209561),
                                   t.e(280098),
                                   t.e(86293),
+                                  t.e(170417),
                                   t.e(407327),
                                   t.e(966016),
                                   t.e(489949),
@@ -1335,6 +1332,7 @@ function nq(e) {
                                   t.e(824517),
                                   t.e(70008),
                                   t.e(74855),
+                                  t.e(277016),
                                   t.e(512162),
                                   t.e(884601),
                                   t.e(866008),
@@ -1491,8 +1489,8 @@ function nq(e) {
                               e({
                                   guildId: n2.guild_id,
                                   channelId: n2.id,
-                                  messageId: n8?.id,
-                                  quote: null != n1 && "" !== n1.trim() ? n1 : n8?.content,
+                                  messageId: n6?.id,
+                                  quote: null != n1 && "" !== n1.trim() ? n1 : n6?.content,
                               });
                           },
                       }),
@@ -1503,10 +1501,10 @@ function nq(e) {
             (ec = (0, _.bG)(
                 [nE.A, n_.A],
                 () => {
-                    let e = n_.A.getConversationForMessage(n2.id, n8.id);
+                    let e = n_.A.getConversationForMessage(n2.id, n6.id);
                     return null != e && nE.A.hasConversation(n2.id, e) ? e : null;
                 },
-                [n2.id, n8.id],
+                [n2.id, n6.id],
             )),
             (eB = a.useCallback(() => {
                 null != ec &&
@@ -1523,18 +1521,18 @@ function nq(e) {
                   })
                 : null),
         tR =
-            ((nH = (0, _.bG)([nc.A], () => nc.A.isSpeakingMessage(n2.id, n8.id), [n2, n8])),
-            "" === n8.content
+            ((nH = (0, _.bG)([nc.A], () => nc.A.isSpeakingMessage(n2.id, n6.id), [n2, n6])),
+            "" === n6.content
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "tts",
                       label: nH ? M.intl.string(M.t.CJ30BP) : M.intl.string(M.t.yGLjXF),
                       leadingAccessory: { type: "icon", icon: nr.ChatSpeakIcon },
                       icon: nr.ChatSpeakIcon,
-                      action: () => (nH ? (0, ns.pr)() : (0, ns.kP)(n2, n8)),
+                      action: () => (nH ? (0, ns.pr)() : (0, ns.kP)(n2, n6)),
                   })),
         tw =
-            null == n8.reactions || 0 === n8.reactions.length || (n8.isPoll() && !(0, eK.Gh)(n8))
+            null == n6.reactions || 0 === n6.reactions.length || (n6.isPoll() && !(0, eK.Gh)(n6))
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "reactions",
@@ -1546,7 +1544,7 @@ function nq(e) {
                               let { default: e } = await Promise.all([t.e(569080), t.e(998186)]).then(
                                   t.bind(t, 112753),
                               );
-                              return (n) => (0, l.jsx)(e, { ...n, message: n8 });
+                              return (n) => (0, l.jsx)(e, { ...n, message: n6 });
                           }),
                   }),
         tO =
@@ -1557,9 +1555,9 @@ function nq(e) {
                 if (!e.isPoll() || null == t) return x;
                 let i = [];
                 return (t.expiry.isSameOrBefore(Date.now()) || e.author.id !== n || i.push(0), i);
-            })(n8)).length
+            })(n6)).length
                 ? null
-                : (0, l.jsx)(l.Fragment, { children: nq.map((e) => D[e](n8)) }),
+                : (0, l.jsx)(l.Fragment, { children: nq.map((e) => D[e](n6)) }),
         tk = (function (e) {
             let { analyticsLocations: n } = (0, g.Ay)(),
                 t = e.interactionMetadata?.authorizing_integration_owners[nj.b.USER_INSTALL],
@@ -1629,7 +1627,7 @@ function nq(e) {
                         : null,
                 ],
             });
-        })(n8),
+        })(n6),
         tP = (function (e, n) {
             let { reducedMotion: t } = a.useContext(J.C),
                 i = (0, ei.Id)(n),
@@ -1682,13 +1680,13 @@ function nq(e) {
                           ),
                       ),
                   });
-        })(n8, n2),
+        })(n6, n2),
         tU =
             ((nK = (0, ei.Id)(n2)),
             !(0, _.bG)([en.A], () => en.A.can(X.xBc.MANAGE_MESSAGES, n2) && nK, [n2, nK]) ||
-            null == n8.reactions ||
-            0 === n8.reactions.length ||
-            (n8.isPoll() && !(0, eK.Gh)(n8))
+            null == n6.reactions ||
+            0 === n6.reactions.length ||
+            (n6.isPoll() && !(0, eK.Gh)(n6))
                 ? null
                 : (0, l.jsx)(r.Dr, {
                       id: "remove-reactions",
@@ -1696,7 +1694,7 @@ function nq(e) {
                       leadingAccessory: { type: "icon", icon: ez.ReactionMinusIcon },
                       action: function (e) {
                           e.shiftKey
-                              ? (0, Y.Go)(n2.id, n8.id)
+                              ? (0, Y.Go)(n2.id, n6.id)
                               : eV.A.show({
                                     title: M.intl.string(M.t.iz3vYX),
                                     body: M.intl.string(M.t.VpjOCo),
@@ -1704,36 +1702,36 @@ function nq(e) {
                                     confirmVariant: "critical-primary",
                                     cancelText: M.intl.string(M.t.gm1Vej),
                                     onConfirm: () => {
-                                        (0, Y.Go)(n2.id, n8.id);
+                                        (0, Y.Go)(n2.id, n6.id);
                                     },
                                 });
                       },
                       color: "danger",
                   })),
-        tB = (0, eh.A)(n8, n2),
+        tB = (0, eh.A)(n6, n2),
         tX =
             ((nz = (0, _.bG)([e5.A], () => e5.A.getGuildId())),
             (nV = (0, e9.Qo)(nz)),
-            (0, nn.ul)(n8)
+            (0, nn.ul)(n6)
                 ? (0, l.jsx)(r.Dr, {
                       id: "report",
                       label: nV ? M.intl.string(M.t.n5EBAJ) : M.intl.string(M.t.GwbdGe),
-                      action: () => (0, e1.V2)(n8, "web_message_context_menu"),
-                      icon: nV ? e0.ClydeIcon : e6.FlagIcon,
-                      leadingAccessory: { type: "icon", icon: nV ? e0.ClydeIcon : e6.FlagIcon },
+                      action: () => (0, e1.V2)(n6, "web_message_context_menu"),
+                      icon: nV ? e0.ClydeIcon : e8.FlagIcon,
+                      leadingAccessory: { type: "icon", icon: nV ? e0.ClydeIcon : e8.FlagIcon },
                       color: "danger",
                   })
                 : null),
         tF =
             ((nJ = (0, _.bG)([e2.Ay], () => e2.Ay.get("iar_testing"))),
             (nW = (0, _.bG)([ne.default], () => ne.default.getCurrentUser())),
-            (0, nn.ul)(n8) && null != nW && nW.isStaff() && nJ
+            (0, nn.ul)(n6) && null != nW && nW.isStaff() && nJ
                 ? (0, l.jsx)(r.Dr, {
                       id: "staff-test-message-report",
                       label: "[STAFF] Test Message Report",
-                      action: () => (0, e1.Rj)(n8, "web_message_context_menu"),
-                      icon: e6.FlagIcon,
-                      leadingAccessory: { type: "icon", icon: e6.FlagIcon },
+                      action: () => (0, e1.Rj)(n6, "web_message_context_menu"),
+                      icon: e8.FlagIcon,
+                      leadingAccessory: { type: "icon", icon: e8.FlagIcon },
                       color: "danger",
                   })
                 : null),
@@ -1742,7 +1740,7 @@ function nq(e) {
                 t = (0, e4.KB)(e),
                 i = t ? [eQ.M.REPORT_TO_MOD_NEW_TAG] : [],
                 [a, o] = (0, e7.kn)(i);
-            return ((0, e8.l0)(() => {
+            return ((0, e6.l0)(() => {
                 t && o(nt.i.AUTO_DISMISS);
             }),
             t)
@@ -1752,14 +1750,14 @@ function nq(e) {
                       action: () => {
                           (o(nt.i.USER_DISMISS), (0, e1.dy)(e));
                       },
-                      icon: e6.FlagIcon,
+                      icon: e8.FlagIcon,
                       disabled: n,
-                      leadingAccessory: { type: "icon", icon: e6.FlagIcon },
+                      leadingAccessory: { type: "icon", icon: e8.FlagIcon },
                       badge: a === eQ.M.REPORT_TO_MOD_NEW_TAG ? "new" : void 0,
                       color: "danger",
                   })
                 : null;
-        })(n8),
+        })(n6),
         tq = (0, eG.A)({ type: n3, id: n4, name: n9 }),
         tK = (function (e, n, t, i) {
             let l = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : "",
@@ -1769,7 +1767,7 @@ function nq(e) {
                 ),
                 r = null != o && (0, ev.q)("MessageContextMenu");
             return (0, eC.A)(r ? o : null);
-        })(n7, n8, tn ?? te, n5, n1),
+        })(n7, n6, tn ?? te, n5, n1),
         tz = (function (e, n) {
             let { perGuildMaxCount: t } = w.i$[q],
                 { isLoading: i, saveRule: o, errorMessage: s } = (0, O.S)(),
@@ -1884,13 +1882,13 @@ function nq(e) {
                 })
             );
         })(n1, n2.getGuildId()),
-        tV = (0, y.A)(tt, n8, {
+        tV = (0, y.A)(tt, n6, {
             shouldHideMediaOptions: tu,
             contentType: n7?.contentType,
             originalContentType: n7?.originalContentType,
         }),
         tJ =
-            ((nZ = (0, nO.Fg)(n8)),
+            ((nZ = (0, nO.Fg)(n6)),
             (n$ = null != n7 && (0, nO.qo)({ type: nw.D.GenericMedia, media: n7 }, nZ)),
             null != n7 && n$
                 ? (0, l.jsx)(
@@ -1904,8 +1902,8 @@ function nq(e) {
                                       let { default: e } = await t(652442);
                                       return (n) =>
                                           (0, l.jsx)(e, {
-                                              channelId: n8.channel_id,
-                                              messageId: n8.id,
+                                              channelId: n6.channel_id,
+                                              messageId: n6.id,
                                               mediaItemUrl: n7.url,
                                               ...n,
                                           });
@@ -1918,7 +1916,7 @@ function nq(e) {
                   )
                 : null),
         tW =
-            ((nY = n8.getContentMessage()),
+            ((nY = n6.getContentMessage()),
             (0, eR.Lt)(nY.flags, X.pr7.IS_VOICE_MESSAGE) && 0 !== nY.attachments.length
                 ? (0, l.jsx)(r.Dr, {
                       id: "save-voice-message-audio",
@@ -1935,7 +1933,7 @@ function nq(e) {
             ((n = { shouldHideMediaOptions: tu }),
             (nQ = n7?.url ?? ""),
             (n0 = (0, _.bG)([nB.Ay], () => nB.Ay.isVideoStatsEnabled(nQ))),
-            (n6 = a.useCallback(() => {
+            (n8 = a.useCallback(() => {
                 "" !== nQ && (0, nB.FM)(nQ);
             }, [nQ])),
             null != n7 && (0, nX.XB)(n7.contentType) && n?.shouldHideMediaOptions !== !0
@@ -1944,11 +1942,11 @@ function nq(e) {
                       label: "Stats for Nerds",
                       leadingAccessory: { type: "icon", icon: eI.CircleInformationIcon },
                       checked: n0,
-                      action: n6,
+                      action: n8,
                   })
                 : null),
-        t$ = (0, h.A)(n5 ?? te, ti, n8, { shouldHideMediaOptions: tu }),
-        tY = (0, f.A)({ id: n8.id, label: M.intl.string(M.t.zBoHlf), shiftId: `${n8.channel_id}-${n8.id}` }),
+        t$ = (0, h.A)(n5 ?? te, ti, n6, { shouldHideMediaOptions: tu }),
+        tY = (0, f.A)({ id: n6.id, label: M.intl.string(M.t.zBoHlf), shiftId: `${n6.channel_id}-${n6.id}` }),
         tQ = (0, f.A)({ id: tl, label: M.intl.string(nF.default["nm/zuU"]) }),
         t0 = (function (e) {
             let { messageId: n, itemId: t, type: i, imageSrc: o } = e,
@@ -2007,9 +2005,9 @@ function nq(e) {
                         }),
                 ],
             });
-        })({ messageId: n8.id, itemId: n4, type: n3, imageSrc: te }),
-        t6 = (0, l.jsxs)(r.rX, { children: [t0 ?? tY, tQ] }),
-        t8 = (0, l.jsxs)(r.rX, { children: [tq, tK, tz, tV, tJ, tW, tZ] });
+        })({ messageId: n6.id, itemId: n4, type: n3, imageSrc: te }),
+        t8 = (0, l.jsxs)(r.rX, { children: [t0 ?? tY, tQ] }),
+        t6 = (0, l.jsxs)(r.rX, { children: [tq, tK, tz, tV, tJ, tW, tZ] });
     return (0, l.jsxs)(s.W, {
         "data-menu-migrated": !0,
         navId: tc,
@@ -2024,8 +2022,8 @@ function nq(e) {
             tL,
             (0, l.jsxs)(r.rX, { children: [t_, tj, tS, tx, tM, tD, tv, tC, tT, tG, tN, tR, tO, tk] }),
             (0, l.jsxs)(r.rX, { children: [tP, tU, tB, ta && tX, ta && tF, tH] }),
-            t6,
             t8,
+            t6,
             null == t0 && (0, l.jsx)(r.rX, { children: t$ }),
         ],
     });

@@ -5,14 +5,14 @@ var i = n(477900),
     l = n(265872),
     o = n(793574),
     d = n(688810),
-    c = n(268218),
-    u = n(335180),
+    u = n(268218),
+    c = n(335180),
     _ = n(85109),
     E = n(594061),
     f = n(617617),
     A = n(203982),
     h = n(652215);
-let I = (0, c.Fe)({
+let I = (0, u.Fe)({
     createPromise: () =>
         Promise.all([
             n.e(578667),
@@ -270,7 +270,6 @@ let I = (0, c.Fe)({
             n.e(126437),
             n.e(481647),
             n.e(749248),
-            n.e(929792),
             n.e(704434),
             n.e(900361),
             n.e(913823),
@@ -348,7 +347,6 @@ let I = (0, c.Fe)({
             n.e(459414),
             n.e(437065),
             n.e(891585),
-            n.e(415266),
             n.e(636373),
             n.e(382465),
             n.e(294857),
@@ -360,7 +358,7 @@ let I = (0, c.Fe)({
             n.e(893917),
             n.e(491793),
             n.e(335395),
-            n.e(651614),
+            n.e(570673),
             n.e(882777),
             n.e(214285),
             n.e(945413),
@@ -498,7 +496,7 @@ let I = (0, c.Fe)({
         ]).then(n.bind(n, 713024)),
     webpackId: 713024,
     name: "InboxPopoutRenderer",
-    renderLoader: u.hc,
+    renderLoader: c.hc,
 });
 n.d(
     t,
@@ -508,8 +506,8 @@ n.d(
             let t,
                 n,
                 {
-                    onOpen: c,
-                    onClose: u,
+                    onOpen: u,
+                    onClose: c,
                     children: p,
                     popoutPosition: m,
                     popoutAlign: g,
@@ -545,13 +543,13 @@ n.d(
                     }, [])),
                     { showTutorial: !t && y === s.Y2.UNREADS, setSeenTutorial: n }),
                 v = r.useCallback(() => {
-                    (R(!1), O && u?.());
-                }, [u, O]),
+                    (R(!1), O && c?.());
+                }, [c, O]),
                 P = r.useCallback(
                     (e) => {
-                        (R(!O), null != e && "number" == typeof e && L(e), O ? u?.() : c?.());
+                        (R(!O), null != e && "number" == typeof e && L(e), O ? c?.() : u?.());
                     },
-                    [u, c, O, L],
+                    [c, u, O, L],
                 );
             r.useEffect(
                 () => (

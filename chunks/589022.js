@@ -189,7 +189,6 @@ let o = (0, a.Fe)({
                 n.e(8563),
                 n.e(437065),
                 n.e(509793),
-                n.e(415266),
                 n.e(831145),
                 n.e(187856),
                 n.e(636373),
@@ -433,7 +432,7 @@ let o = (0, a.Fe)({
         webpackId: 634409,
         renderLoader: s.Zm,
     }),
-    c = (0, a.Fe)({
+    u = (0, a.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(887141),
@@ -456,7 +455,7 @@ let o = (0, a.Fe)({
         webpackId: 101010,
         renderLoader: s.Zm,
     }),
-    u = (0, a.Fe)({
+    c = (0, a.Fe)({
         createPromise: () =>
             Promise.all([
                 n.e(437965),
@@ -922,12 +921,12 @@ n.d(
                 ),
                 [s, _] = (0, l.A)(t.id);
             return s
-                ? (0, i.jsx)(c, { ...e, onHide: _, onClickContainer: a })
+                ? (0, i.jsx)(u, { ...e, onHide: _, onClickContainer: a })
                 : t.isNonUserBot()
                   ? (0, i.jsx)(d, { ...e, onClickContainer: a })
                   : t.bot
                     ? (0, i.jsx)(o, { ...e, onClickContainer: a })
-                    : (0, i.jsx)(u, { ...e, onClickContainer: a });
+                    : (0, i.jsx)(c, { ...e, onClickContainer: a });
         },
     },
 );

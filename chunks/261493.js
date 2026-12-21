@@ -2,87 +2,96 @@ n.d(l, { A: () => H });
 var t = n(477900),
     r = n(582128),
     o = n(503698),
-    i = n.n(o),
-    a = n(191348),
+    a = n.n(o),
+    i = n(191348),
     s = n(939249),
     u = n(334414),
     d = n(146587);
 function c(e) {
-    let { preview: l, children: n, decorative: r = !1 } = e;
-    return null == l
-        ? n
-        : (0, t.jsx)(s.D, {
-              role: "button",
-              "aria-label": d.intl.formatToPlainString(u.default.tFVzHp, { app: l.name }),
-              tabIndex: r ? -1 : 0,
-              onClick: (e) => {
-                  (e.stopPropagation(), l.open());
-              },
-              children: n,
-          });
+    let { preview: l, children: n, decorative: r = !1, className: o } = e;
+    if (null == l) return n;
+    if (r)
+        return (0, t.jsx)("div", {
+            "aria-hidden": !0,
+            className: o,
+            onClick: (e) => {
+                (e.stopPropagation(), l.open());
+            },
+            children: n,
+        });
+    let a = l.label ?? d.intl.formatToPlainString(u.default.tFVzHp, { app: l.name });
+    return (0, t.jsx)(s.D, {
+        role: "button",
+        "aria-label": a,
+        className: o,
+        onClick: (e) => {
+            (e.stopPropagation(), l.open());
+        },
+        children: n,
+    });
 }
 var p = n(855986),
     v = n(821609),
     m = n(950305),
     g = n(834730),
-    h = n(260498),
-    f = n(951178);
-let A = {
-        [f.q7.APP_CHANNEL]: "app",
-        [f.q7.VOICE_CHANNEL]: "app",
-        [f.q7.ACTIVITY]: "app",
-        [f.q7.OVERLAY]: "overlay",
-        [f.q7.PROFILE_WIDGET]: "profile_widget",
-        [f.q7.BOT]: "bot",
-        [f.q7.APPLICATION_COMMANDS]: "bot",
-        [f.q7.AUTOMOD]: "automod",
+    f = n(260498),
+    j = n(951178);
+let x = {
+        [j.q7.APP_CHANNEL]: "app",
+        [j.q7.VOICE_CHANNEL]: "app",
+        [j.q7.ACTIVITY]: "app",
+        [j.q7.OVERLAY]: "overlay",
+        [j.q7.PROFILE_WIDGET]: "profile_widget",
+        [j.q7.BOT]: "bot",
+        [j.q7.APPLICATION_COMMANDS]: "bot",
+        [j.q7.AUTOMOD]: "automod",
     },
-    x = ["app", "bot", "profile_widget", "overlay", "automod"],
-    j = {
+    h = ["app", "bot", "profile_widget", "overlay", "automod"],
+    A = {
         app: u.default.BM4Ymz,
         overlay: u.default["0mGHfU"],
         profile_widget: u.default.Jipr29,
         bot: u.default.EbvC13,
         automod: u.default.tiMvei,
     };
-var I = n(323384),
-    C = n(757789),
-    _ = n(26137),
-    E = n(430392),
+var C = n(323384),
+    _ = n(757789),
+    E = n(26137),
+    I = n(430392),
     b = n(231483);
 let N = {
-    app: I.AppsIcon,
-    overlay: C.WindowTopIcon,
-    profile_widget: _.UserCircleIcon,
-    bot: E.RobotIcon,
+    app: C.AppsIcon,
+    overlay: _.WindowTopIcon,
+    profile_widget: E.UserCircleIcon,
+    bot: I.RobotIcon,
     automod: b.ShieldIcon,
 };
 var L = n(652215),
     P = n(98478);
 function R(e) {
     let { projectId: l, preview: n = !1, className: o } = e,
-        a = (0, p.bG)([h.Ay], () => (null != l ? h.Ay.getProject(l) : void 0), [l]),
-        s = n ? (a?.preview_supported_surfaces ?? a?.supported_surfaces) : a?.supported_surfaces,
+        i = (0, p.bG)([f.Ay], () => (null != l ? f.Ay.getProject(l) : void 0), [l]),
+        s = n ? (i?.preview_supported_surfaces ?? i?.supported_surfaces) : i?.supported_surfaces,
         c = r.useMemo(() => {
             let e;
-            return ((e = new Set((s ?? []).map((e) => A[e]))), x.filter((l) => e.has(l)))[0] ?? null;
+            return ((e = new Set((s ?? []).map((e) => x[e]))), h.filter((l) => e.has(l)))[0] ?? null;
         }, [s]),
-        g = a?.install_scope === "user";
+        g = i?.install_scope === "user";
     return null != c || g
         ? (0, t.jsx)(v.N, {
               theme: L.NJ8.DARK,
               children: (e) =>
                   (0, t.jsxs)("ul", {
-                      className: i()(P._A, e, o),
+                      className: a()(P._A, e, o),
                       children: [
-                          null != c ? (0, t.jsx)(w, { icon: N[c], label: d.intl.string(j[c]) }) : null,
-                          g ? (0, t.jsx)(w, { icon: m.UserIcon, label: d.intl.string(u.default.KxFFKT) }) : null,
+                          null != c ? (0, t.jsx)(S, { icon: N[c], label: d.intl.string(A[c]) }) : null,
+                          g ? (0, t.jsx)(S, { icon: m.UserIcon, label: d.intl.string(u.default.KxFFKT) }) : null,
                       ],
                   }),
           })
         : null;
 }
-function w(e) {
+function S(e) {
     let { icon: l, label: n } = e;
     return (0, t.jsxs)("li", {
         className: P.Tc,
@@ -92,7 +101,7 @@ function w(e) {
         ],
     });
 }
-var S = n(41799);
+var w = n(41799);
 function H(e) {
     let {
         projectId: l,
@@ -106,47 +115,48 @@ function H(e) {
         description: v,
         notice: m,
         footer: g,
-        inModal: h = !1,
-        cardRef: f,
-        onMouseEnter: A,
-        onMouseLeave: x,
-        onClick: j,
-        onMouseDown: I,
-        onContextMenu: C,
+        inModal: f = !1,
+        cardRef: j,
+        onMouseEnter: x,
+        onMouseLeave: h,
+        onClick: A,
+        onMouseDown: C,
+        onContextMenu: _,
     } = e;
     return (0, t.jsxs)("div", {
-        ref: f,
-        className: i()(S.Nr, { [S.nR]: h }),
+        ref: j,
+        className: a()(w.Nr, { [w.nR]: f, [w.PL]: null != s }),
         "data-conjure-project-id": l ?? void 0,
-        onMouseEnter: A,
-        onMouseLeave: x,
-        onClick: j,
-        onMouseDown: I,
-        onContextMenu: C,
+        onMouseEnter: x,
+        onMouseLeave: h,
+        onClick: A,
+        onMouseDown: C,
+        onContextMenu: _,
         children: [
             null != r
-                ? r(S.Iv)
+                ? r(w.Iv)
                 : (0, t.jsx)(c, {
                       preview: s,
-                      children: (0, t.jsx)(a.C, { coverURL: n ?? null, seedId: l ?? "", started: !0, className: S.Iv }),
+                      decorative: null != o,
+                      children: (0, t.jsx)(i.C, { coverURL: n ?? null, seedId: l ?? "", started: !0, className: w.Iv }),
                   }),
-            null != o ? (0, t.jsx)("div", { className: i()(S.Ag, { [S.H5]: null != s }), children: o }) : null,
-            (0, t.jsx)(R, { projectId: l, preview: u, className: S._A }),
+            null != o ? (0, t.jsx)("div", { className: a()(w.Ag, { [w.H5]: null != s }), children: o }) : null,
+            (0, t.jsx)(R, { projectId: l, preview: u, className: w._A }),
             (0, t.jsxs)("div", {
-                className: S.Qs,
+                className: w.Qs,
                 children: [
                     (0, t.jsx)("div", {
-                        className: S.Kk,
+                        className: w.Kk,
                         children: (0, t.jsx)(c, { preview: s, decorative: !0, children: d }),
                     }),
                     (0, t.jsxs)("div", {
-                        className: S.Qq,
-                        children: [(0, t.jsx)(c, { preview: s, decorative: !0, children: p }), v],
+                        className: w.Qq,
+                        children: [(0, t.jsx)(c, { preview: s, className: w.gz, children: p }), v],
                     }),
                     m,
                 ],
             }),
-            null != g ? (0, t.jsx)("div", { className: S.qr, children: g }) : null,
+            null != g ? (0, t.jsx)("div", { className: w.qr, children: g }) : null,
         ],
     });
 }

@@ -1,23 +1,25 @@
 var t = n(477900);
 n(582128);
 var r = n(43990),
-    o = n(616233),
-    i = n(146587);
+    o = n(32999),
+    a = n(146587);
 n.d(
     l,
     {},
     {
         A: function (e) {
-            let { project: l, application: n, guildId: a, channelId: s = null, onClose: u } = e,
-                d = (0, o.A)(l, n, { guildId: a, channelId: s });
-            return null == d
+            let { project: l, application: n, guildId: i, channelId: s = null, onClose: u } = e,
+                d = { guildId: i, channelId: s },
+                c = (0, o.Ay)(l, n, d),
+                p = (0, o.Sm)(l, n, d);
+            return null == c
                 ? null
                 : (0, t.jsx)(r.$, {
-                      variant: "overlay-primary",
+                      variant: "primary",
                       size: "sm",
-                      text: i.intl.string(i.t["Cia+A8"]),
-                      onClick: () => {
-                          (u?.(), d());
+                      text: p ?? a.intl.string(a.t["Cia+A8"]),
+                      onClick: (e) => {
+                          (e.stopPropagation(), u?.(), c());
                       },
                   });
         },

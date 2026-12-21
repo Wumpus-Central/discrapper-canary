@@ -6,8 +6,8 @@ var r = n(156828),
     l = n(574172),
     o = n(83880),
     d = n(589051),
-    c = n(644434),
-    u = n(392164);
+    u = n(644434),
+    c = n(392164);
 let _ = { defaultWidth: 1280, defaultHeight: 720, focusable: !0 },
     E = { outOfProcessOverlay: !0, focusable: !1 };
 n.d(
@@ -50,7 +50,7 @@ n.d(
                 let { enabled: e, enableNVOverlay: n } = (0, d.Wu)("openOverlayPopout");
                 t = { ...E, outOfProcessOverlaySharedTexture: e, outOfProcessOverlayNVOverlay: n };
             }
-            (0, s.Vz)(c.GJ, o.A.getDefaultLayout(c.GJ, 4), 4);
+            (0, s.Vz)(u.GJ, o.A.getDefaultLayout(u.GJ, 4), 4);
             let a = (0, r.Fe)({
                 createPromise: () =>
                     Promise.all([
@@ -560,7 +560,6 @@ n.d(
                         n.e(481647),
                         n.e(264236),
                         n.e(749248),
-                        n.e(929792),
                         n.e(704434),
                         n.e(268582),
                         n.e(900361),
@@ -706,7 +705,6 @@ n.d(
                         n.e(437065),
                         n.e(891585),
                         n.e(509793),
-                        n.e(415266),
                         n.e(831145),
                         n.e(187856),
                         n.e(636373),
@@ -734,7 +732,7 @@ n.d(
                         n.e(488990),
                         n.e(335395),
                         n.e(698965),
-                        n.e(651614),
+                        n.e(570673),
                         n.e(525750),
                         n.e(882777),
                         n.e(214285),
@@ -1148,7 +1146,6 @@ n.d(
                         n.e(841838),
                         n.e(396325),
                         n.e(800916),
-                        n.e(277016),
                         n.e(662829),
                         n.e(288688),
                         n.e(848583),
@@ -1163,8 +1160,8 @@ n.d(
                         n.e(533391),
                         n.e(897073),
                         n.e(774021),
-                        n.e(209561),
                         n.e(86293),
+                        n.e(170417),
                         n.e(407327),
                         n.e(946430),
                         n.e(489949),
@@ -1173,6 +1170,7 @@ n.d(
                         n.e(824517),
                         n.e(70008),
                         n.e(74855),
+                        n.e(277016),
                         n.e(124916),
                         n.e(512162),
                         n.e(664430),
@@ -1316,7 +1314,7 @@ n.d(
                 webpackId: 198873,
                 name: "AppOverlay",
             });
-            await l.ho(u.f, (e) => (0, i.jsx)(a, { withTitleBar: !1, windowKey: e }), t);
+            await l.ho(c.f, (e) => (0, i.jsx)(a, { withTitleBar: !1, windowKey: e }), t);
         },
     },
 );

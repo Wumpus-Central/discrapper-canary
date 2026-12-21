@@ -7,14 +7,14 @@ n(582128);
 var l = n(858899),
     o = n(231483),
     d = n(646514),
-    c = n(192308),
-    u = n(734057),
+    u = n(192308),
+    c = n(734057),
     _ = n(146587);
 function E(e) {
     var t;
     let { message: i, thread: E, guildId: f } = e;
     if (null != E || null == i || null == r.A.getAutomodRemovalNotice(i.id))
-        (0, c.mM)(async () => {
+        (0, u.mM)(async () => {
             let { default: t } = await Promise.all([
                 n.e(99965),
                 n.e(706073),
@@ -402,7 +402,6 @@ function E(e) {
                 n.e(481647),
                 n.e(264236),
                 n.e(749248),
-                n.e(929792),
                 n.e(704434),
                 n.e(268582),
                 n.e(900361),
@@ -544,7 +543,6 @@ function E(e) {
                 n.e(437065),
                 n.e(891585),
                 n.e(509793),
-                n.e(415266),
                 n.e(831145),
                 n.e(187856),
                 n.e(636373),
@@ -570,7 +568,7 @@ function E(e) {
                 n.e(538887),
                 n.e(488990),
                 n.e(335395),
-                n.e(651614),
+                n.e(570673),
                 n.e(525750),
                 n.e(882777),
                 n.e(214285),
@@ -860,7 +858,6 @@ function E(e) {
                 n.e(724303),
                 n.e(271217),
                 n.e(396325),
-                n.e(277016),
                 n.e(662829),
                 n.e(288688),
                 n.e(848583),
@@ -870,14 +867,15 @@ function E(e) {
                 n.e(655552),
                 n.e(717479),
                 n.e(533391),
-                n.e(209561),
                 n.e(86293),
+                n.e(170417),
                 n.e(407327),
                 n.e(489949),
                 n.e(639163),
                 n.e(824517),
                 n.e(70008),
                 n.e(74855),
+                n.e(277016),
                 n.e(512162),
                 n.e(884601),
                 n.e(866008),
@@ -921,7 +919,7 @@ function E(e) {
         let e;
         i.channel_id !== a.Ay.getCurrentlySelectedChannelId() &&
             ((t = i.channel_id),
-            null != (e = u.A.getChannel(t)?.name) &&
+            null != (e = c.A.getChannel(t)?.name) &&
                 (0, l.P0)({
                     text: _.intl.formatToPlainString(_.t["9U3Wb3"], { channel: `#${e}` }),
                     icon: o.ShieldIcon,

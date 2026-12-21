@@ -2,84 +2,86 @@ var i = n(477900);
 n(582128);
 var r = n(621466),
     a = n(192308),
-    s = n(734057),
-    l = n(309010),
-    o = n(967198),
-    d = n(499466),
-    u = n(260498),
-    c = n(142050);
-let _ = "openConjureProjectAbout",
-    E = null,
-    f = null;
-function A(e, t) {
-    if (!(0, d.zN)(_)) return !1;
-    let n = c.A.getStatus(e, t);
+    s = n(587895),
+    l = n(734057),
+    o = n(309010),
+    d = n(967198),
+    u = n(499466),
+    c = n(260498),
+    _ = n(142050),
+    E = n(32999);
+let f = "openConjureProjectAbout",
+    A = null,
+    h = null;
+function I(e, t) {
+    if (!(0, u.zN)(f)) return !1;
+    let n = _.A.getStatus(e, t);
     return null == n || "loading" === n.type || "ready" === n.type;
 }
-function h(e, t, r) {
-    let l = c.A.getStatus(e, t);
-    if (l?.type !== "ready" || null == u.Ay.getProject(l.projectId)) return !1;
-    let d = null != r ? (s.A.getChannel(r)?.guild_id ?? null) : (o.A.getGuildId() ?? null);
+function p(e, t, r) {
+    let o = _.A.getStatus(e, t),
+        u = o?.type === "ready" ? c.Ay.getProject(o.projectId) : null;
+    if (null == u) return !1;
+    let f = null != r ? (l.A.getChannel(r)?.guild_id ?? null) : (d.A.getGuildId() ?? null),
+        A = s.A.getApplication(e);
     return (
-        (0, a.mM)(async () => {
+        !!(null != A && (0, E.q8)(u, A, { guildId: f, channelId: r ?? null })) ||
+        ((0, a.mM)(async () => {
             let { default: a } = await Promise.all([
                 n.e(593932),
                 n.e(63994),
-                n.e(929792),
                 n.e(41250),
                 n.e(177102),
-                n.e(415266),
-                n.e(651614),
+                n.e(570673),
                 n.e(13974),
                 n.e(908834),
                 n.e(441602),
-                n.e(277016),
-                n.e(209561),
+                n.e(170417),
                 n.e(788064),
                 n.e(459506),
                 n.e(966021),
                 n.e(791235),
                 n.e(237584),
-                n.e(591975),
-            ]).then(n.bind(n, 762714));
-            return (n) => (0, i.jsx)(a, { ...n, applicationId: e, guildId: d, channelId: r, ticket: t });
+                n.e(53156),
+            ]).then(n.bind(n, 923215));
+            return (n) => (0, i.jsx)(a, { ...n, applicationId: e, guildId: f, channelId: r, ticket: t });
         }),
-        !0
+        !0)
     );
 }
 n.d(
     t,
     {},
     {
-        canConjureProjectAboutOpen: A,
+        canConjureProjectAboutOpen: I,
         default: function (e, t, i, a) {
             let s = (0, r.vq)(e, HTMLElement) ? e : null;
             return (
-                (null == s || (s.ownerDocument === document && s !== f)) &&
-                !!(0, d.zN)(_) &&
-                (h(t, i, a)
-                    ? ((E = null), !0)
-                    : !!A(t, i) &&
-                      ((null == s || s !== E) &&
+                (null == s || (s.ownerDocument === document && s !== h)) &&
+                !!(0, u.zN)(f) &&
+                (p(t, i, a)
+                    ? ((A = null), !0)
+                    : !!I(t, i) &&
+                      ((null == s || s !== A) &&
                           (async function (e, t, i, r) {
                               let a = e ?? {};
-                              E = a;
-                              let s = l.Ay.getChannelId();
+                              A = a;
+                              let s = o.Ay.getChannelId();
                               try {
                                   let { default: e } = await n.e(13974).then(n.bind(n, 76341));
                                   await e(t, i);
                               } catch {}
-                              if (E === a) {
+                              if (A === a) {
                                   if (
-                                      ((E = null),
-                                      !(e?.isConnected === !1 || l.Ay.getChannelId() !== s || h(t, i, r))) &&
+                                      ((A = null),
+                                      !(e?.isConnected === !1 || o.Ay.getChannelId() !== s || p(t, i, r))) &&
                                       null != e
                                   ) {
-                                      f = e;
+                                      h = e;
                                       try {
                                           e.click();
                                       } finally {
-                                          f = null;
+                                          h = null;
                                       }
                                   }
                               }
