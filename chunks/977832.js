@@ -10184,12 +10184,12 @@ function cz(e) {
                                         user: e,
                                         guildId: a,
                                         newAnalyticsLocations: [w.A.AVATAR],
-                                        children: (e) =>
+                                        children: (t) =>
                                             (0, p.jsx)(e6.eu, {
-                                                ...e,
+                                                ...t,
                                                 ref: x,
-                                                onClick: (t) => {
-                                                    (t.stopPropagation(), e.onClick(t));
+                                                onClick: (e) => {
+                                                    (e.stopPropagation(), t.onClick(e));
                                                 },
                                                 className: cH.avatar,
                                                 src:
@@ -10199,7 +10199,9 @@ function cz(e) {
                                                     l.action === em.F_X.AUTO_MODERATION_QUARANTINE_USER
                                                         ? (0, cB.q)()
                                                         : l.user?.getAvatarURL(a, 40),
-                                                "aria-hidden": !0,
+                                                "aria-label": ev.intl.formatToPlainString(ev.t["8yRya1"], {
+                                                    name: oz.Ay.getName(e),
+                                                }),
                                                 size: e4._3.SIZE_40,
                                             }),
                                     });
