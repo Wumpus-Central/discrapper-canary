@@ -322,8 +322,8 @@ function e$(e) {
 var eJ = n(613412),
     e0 = n(164636),
     e1 = n(139286),
-    e6 = n(727419),
-    e3 = n(146587),
+    e3 = n(727419),
+    e6 = n(146587),
     e8 = n(330766);
 function e5(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
@@ -340,15 +340,15 @@ function e5(e) {
         }),
         (0, s.jsx)(u.A, {
             targetElementRef: i,
-            title: e3.intl.string(e3.t.C0m4rQ),
-            body: e3.intl.string(e3.t.zOHfEX),
+            title: e6.intl.string(e6.t.C0m4rQ),
+            body: e6.intl.string(e6.t.zOHfEX),
             graphic: { type: "image", src: e8 },
             actions: [
                 {
-                    text: e3.intl.string(e3.t.OgQQbG),
+                    text: e6.intl.string(e6.t.OgQQbG),
                     variant: "primary",
                     onClick: function () {
-                        e6.A.open(t, j.BEX.ROLE_SUBSCRIPTIONS);
+                        e3.A.open(t, j.BEX.ROLE_SUBSCRIPTIONS);
                     },
                 },
             ],
@@ -362,14 +362,14 @@ function e4(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e;
     return (0, s.jsx)(eW.H, {
         targetElementRef: i,
-        title: e3.intl.string(e3.t.gCgirr),
-        body: e3.intl.string(e3.t.fLMZFw),
+        title: e6.intl.string(e6.t.gCgirr),
+        body: e6.intl.string(e6.t.fLMZFw),
         assetUrl: "https://cdn.discordapp.com/assets/server-subscription-tier-template/upsell.mov",
         action: {
-            text: e3.intl.string(e3.t.BQq86h),
+            text: e6.intl.string(e6.t.BQq86h),
             variant: "primary",
             onClick: function () {
-                e6.A.open(t, j.BEX.ROLE_SUBSCRIPTIONS, void 0, j.nd0.ROLE_SUBSCRIPTION_TIER_TEMPLATE);
+                e3.A.open(t, j.BEX.ROLE_SUBSCRIPTIONS, void 0, j.nd0.ROLE_SUBSCRIPTION_TIER_TEMPLATE);
             },
         },
         onRequestClose: () => n(ei.i.USER_DISMISS),
@@ -386,10 +386,10 @@ function te(e) {
         className: e9.kL,
         children: [
             (0, s.jsx)("div", { className: e9.Wn }),
-            (0, s.jsx)(e2.E, { variant: "body-sm/normal", className: e9.Qs, children: e3.intl.string(e3.t.rdzeVP) }),
+            (0, s.jsx)(e2.E, { variant: "body-sm/normal", className: e9.Qs, children: e6.intl.string(e6.t.rdzeVP) }),
             (0, s.jsx)(e7.$, {
                 variant: "overlay-primary",
-                text: e3.intl.string(e3.t["NX+WJN"]),
+                text: e6.intl.string(e6.t["NX+WJN"]),
                 fullWidth: !0,
                 onClick: function () {
                     t(ei.i.AUTO);
@@ -403,15 +403,15 @@ function tn(e) {
     let { guild: t, markAsDismissed: n, targetElementRef: i } = e;
     return (0, s.jsx)(u.A, {
         targetElementRef: i,
-        title: e3.intl.string(e3.t.Hgd22r),
-        body: e3.intl.string(e3.t.SorTPA),
+        title: e6.intl.string(e6.t.Hgd22r),
+        body: e6.intl.string(e6.t.SorTPA),
         graphic: { type: "image", src: "/assets/d611c6cf03ca4eff.svg" },
         actions: [
             {
-                text: e3.intl.string(e3.t["9l+df7"]),
+                text: e6.intl.string(e6.t["9l+df7"]),
                 variant: "primary",
                 onClick: function (e) {
-                    e6.A.open(t.id, j.BEX.DISCOVERY_LANDING_PAGE);
+                    e3.A.open(t.id, j.BEX.DISCOVERY_LANDING_PAGE);
                 },
             },
         ],
@@ -640,7 +640,7 @@ let tb = tN().debounce(tM.Ay.trackWithMetadata, 500),
                               (tM.Ay.trackWithMetadata(j.HAw.CHANNEL_NOTICE_CLOSED, { notice_type: r }), h?.());
                           },
                           className: tf.VN,
-                          "aria-label": e3.intl.string(e3.t.WAI6xu),
+                          "aria-label": e6.intl.string(e6.t.WAI6xu),
                           children: (0, s.jsx)(tS.XSmallIcon, { size: "md", color: "currentColor", className: tf.ut }),
                       }),
                 null != a &&
@@ -687,18 +687,18 @@ var ty = n(63142);
 function tH(e) {
     let { guild: t, markAsDismissed: n } = e,
         i = tm(t.id)[0] ?? null,
-        { coverImageUrl: l, gameName: a } = (0, tx.A)(i, e3.intl.string(e3.t.VQq92a));
+        { coverImageUrl: l, gameName: a } = (0, tx.A)(i, e6.intl.string(e6.t.VQq92a));
     if (null == l) return null;
-    let r = t.features.has(j.GuildFeatures.VERIFIED) ? e3.intl.string(e3.t.uUARXe) : e3.intl.string(e3.t["0Dx29f"]);
+    let r = t.features.has(j.GuildFeatures.VERIFIED) ? e6.intl.string(e6.t.uUARXe) : e6.intl.string(e6.t["0Dx29f"]);
     return (0, s.jsx)(tL, {
         guild: t,
         onDismissed: () => n(ei.i.USER_DISMISS),
-        title: e3.intl.format(e3.t.Q11WTQ, { gameName: a }),
+        title: e6.intl.format(e6.t.Q11WTQ, { gameName: a }),
         message: r,
         cta: (0, s.jsxs)("span", {
             className: ty.m,
             children: [
-                e3.intl.string(e3.t["2u6ZlY"]),
+                e6.intl.string(e6.t["2u6ZlY"]),
                 (0, s.jsx)(tg.LinkExternalSmallIcon, { size: "xs", color: "currentColor" }),
             ],
         }),
@@ -722,8 +722,8 @@ function tB(e) {
     return (0, s.jsx)(tL, {
         guild: t,
         onDismissed: () => n(ei.i.UNKNOWN),
-        cta: e3.intl.string(e3.t.oPAx73),
-        message: e3.intl.format(e3.t.AcaNYw, { boostsNeeded: i }),
+        cta: e6.intl.string(e6.t.oPAx73),
+        message: e6.intl.format(e6.t.AcaNYw, { boostsNeeded: i }),
         type: j.n5X.GUILD_BANNER,
         image: "/assets/f7ead7c3a969ed19.png",
         onClick: () =>
@@ -749,8 +749,8 @@ class tk extends l.PureComponent {
             guild: e,
             onDismissed: () => n(ei.i.USER_DISMISS),
             onClick: this.handleButtonClick,
-            message: null == t || t < 30 ? e3.intl.string(e3.t.hlitVQ) : e3.intl.string(e3.t.XHtaDD),
-            cta: e3.intl.string(e3.t["vqb+H1"]),
+            message: null == t || t < 30 ? e6.intl.string(e6.t.hlitVQ) : e6.intl.string(e6.t.XHtaDD),
+            cta: e6.intl.string(e6.t["vqb+H1"]),
             trackingSource: j.kZU.GUILD_SUBSCRIPTION_NOTICE,
             type: j.n5X.GUILD_BOOSTING,
             image: "/assets/9b7fadd75ade640d.svg",
@@ -775,8 +775,8 @@ var tV = n(503698),
     tJ = n(713654),
     t0 = n(976860),
     t1 = n(129095),
-    t6 = n(110618),
-    t3 = n(46653),
+    t3 = n(110618),
+    t6 = n(46653),
     t8 = n(309010),
     t5 = n(312006),
     t4 = n(403362),
@@ -818,7 +818,7 @@ let nr = l.memo(function (e) {
                         (0, s.jsx)(tp.D, {
                             onClick: o,
                             className: na.ut,
-                            "aria-label": e3.intl.string(e3.t.cpT0Cq),
+                            "aria-label": e6.intl.string(e6.t.cpT0Cq),
                             children: (0, s.jsx)(tS.XSmallIcon, { size: "xs", color: "currentColor" }),
                         }),
                 ],
@@ -875,7 +875,7 @@ function no(e) {
         a = (0, tJ.gU)(n);
     return (0, s.jsx)(nr, {
         onClickCloseIcon: () => (0, t9.iF)({ eventId: t?.id }),
-        heading: e3.intl.string(e3.t["X2K3/4"]),
+        heading: e6.intl.string(e6.t["X2K3/4"]),
         topic: t.name,
         location: i,
         locationIcon: null != a ? (0, s.jsx)(a, { size: "xs", color: "currentColor", className: na.uE }) : null,
@@ -894,7 +894,7 @@ function nd(e) {
                 ((0, nl.A)(t.id, null, t.guild_id, () => setTimeout(() => (0, t9.Lx)(t.id), 1e3)),
                     ea.default.track(j.HAw.CHANNEL_NOTICE_CTA_CLICKED, { guild_id: t.guild_id, notice_type: n }));
             },
-            text: e3.intl.string(e3.t.DlcqlU),
+            text: e6.intl.string(e6.t.DlcqlU),
             icon: l ? tK.CheckmarkLargeIcon : tW.BellIcon,
             variant: l ? "secondary" : "primary",
             size: "sm",
@@ -913,9 +913,9 @@ function nu(e) {
         { startDateTimeString: h, upcomingEvent: A, diffMinutes: m } = (0, ns.CC)(u.toISOString(), c?.toISOString()),
         E = A
             ? m > 0
-                ? e3.intl.formatToPlainString(e3.t.PQlCWk, { minutes: m })
-                : e3.intl.string(e3.t.WINqKV)
-            : e3.intl.formatToPlainString(e3.t.DC6h3G, { date: h });
+                ? e6.intl.formatToPlainString(e6.t.PQlCWk, { minutes: m })
+                : e6.intl.string(e6.t.WINqKV)
+            : e6.intl.formatToPlainString(e6.t.DC6h3G, { date: h });
     return (
         l.useEffect(() => {
             ea.default.track(j.HAw.CHANNEL_NOTICE_VIEWED, { notice_type: n, guild_id: t.guild_id });
@@ -946,7 +946,7 @@ function nu(e) {
                                     (0, t9.Lx)(t.id));
                             },
                             className: na.ut,
-                            "aria-label": e3.intl.string(e3.t.cpT0Cq),
+                            "aria-label": e6.intl.string(e6.t.cpT0Cq),
                             children: (0, s.jsx)(tS.XSmallIcon, { size: "xs", color: "currentColor" }),
                         }),
                     ],
@@ -1001,7 +1001,7 @@ function nc(e) {
         ? null
         : (0, s.jsx)(nr, {
               onClickCloseIcon: () => (0, t9.iF)({ eventId: t?.id }),
-              heading: e3.intl.string(e3.t["1+boPi"]),
+              heading: e6.intl.string(e6.t["1+boPi"]),
               topic: t.name,
               location: (0, nt.y)(n, !0),
               locationIcon: (0, s.jsx)(tz.LocationIcon, {
@@ -1025,7 +1025,7 @@ function nh(e) {
         children: (0, s.jsx)(e7.$, {
             variant: "active",
             size: "sm",
-            text: e3.intl.string(e3.t.z4FcDs),
+            text: e6.intl.string(e6.t.z4FcDs),
             fullWidth: !0,
             onClick: n,
         }),
@@ -1054,10 +1054,10 @@ function nm(e) {
             n.id,
         ]),
         a = (0, r.bG)([_.A], () => _.A.getParticipantCount(n.id, p.ip.AUDIENCE), [n.id]),
-        o = e3.intl.formatToPlainString(e3.t["+v2pN2"], { count: `${a}` });
+        o = e6.intl.formatToPlainString(e6.t["+v2pN2"], { count: `${a}` });
     return (0, s.jsx)(nr, {
         onClickCloseIcon: () => (0, t9.iF)({ stageId: t?.id }),
-        heading: e3.intl.string(e3.t["X2K3/4"]),
+        heading: e6.intl.string(e6.t["X2K3/4"]),
         location: i,
         details: o,
         detailsIcon: (0, s.jsx)(tQ.HeadphonesIcon, {
@@ -1087,24 +1087,24 @@ function nE(e) {
         c =
             ((t = n.id),
             (0, r.bG)(
-                [t3.default, t8.Ay, t5.Ay],
+                [t6.default, t8.Ay, t5.Ay],
                 () => {
-                    let e = t3.default.getId();
+                    let e = t6.default.getId();
                     return t8.Ay.getVoiceChannelId() === t ? t5.Ay.getPermissionsForUser(e, t) : null;
                 },
                 [t],
             )),
-        h = e3.intl.string(e3.t.VJlc0S);
+        h = e6.intl.string(e6.t.VJlc0S);
     switch (a) {
         case 1:
-            h = e3.intl.string(e3.t.VJlc0S);
+            h = e6.intl.string(e6.t.VJlc0S);
             break;
         case 2:
-            ((h = e3.intl.string(e3.t.ZYO5OK)),
-                c?.speaker ? (h = e3.intl.string(e3.t["/cnSFc"])) : null != c && (h = e3.intl.string(e3.t.btSGOj)));
+            ((h = e6.intl.string(e6.t.ZYO5OK)),
+                c?.speaker ? (h = e6.intl.string(e6.t["/cnSFc"])) : null != c && (h = e6.intl.string(e6.t.btSGOj)));
             break;
         case 3:
-            h = e3.intl.string(e3.t.wBoE6L);
+            h = e6.intl.string(e6.t.wBoE6L);
             break;
         default:
             (0, t4.xb)(a);
@@ -1122,7 +1122,7 @@ function nE(e) {
                                     color: "none",
                                     variant: "body-xs/normal",
                                     className: na.c8,
-                                    children: (0, t6.c)(o, d, n?.id, i.length),
+                                    children: (0, t3.c)(o, d, n?.id, i.length),
                                 }),
                             ],
                         })
@@ -1201,8 +1201,8 @@ function n_(e) {
                 return (t) => (0, s.jsx)(e, { ...t });
             });
         },
-        message: e3.intl.string(e3.t["1+hiP6"]),
-        cta: e3.intl.string(e3.t.hvVgAZ),
+        message: e6.intl.string(e6.t["1+hiP6"]),
+        cta: e6.intl.string(e6.t.hvVgAZ),
         trackingSource: j.kZU.HUB_LINK_NOTICE,
         type: j.n5X.HUB_LINK,
         image: (0, s.jsx)("div", { className: nN.b, children: (0, s.jsx)(nI, { alt: "", ariaHidden: !0 }) }),
@@ -1216,12 +1216,12 @@ function np(e) {
     return (0, s.jsx)(tL, {
         guild: t,
         onDismissed: n,
-        cta: e3.intl.string(e3.t.RzWDqY),
-        message: e3.intl.format(e3.t["kQ/MDl"], {}),
+        cta: e6.intl.string(e6.t.RzWDqY),
+        message: e6.intl.format(e6.t["kQ/MDl"], {}),
         type: j.n5X.COMMANDS_MIGRATION,
         image: "/assets/ab63b30e9bc8855c.svg",
         onClick: () => {
-            (n(), e6.A.open(t.id, j.BEX.INTEGRATIONS));
+            (n(), e3.A.open(t.id, j.BEX.INTEGRATIONS));
         },
         imageMarginTop: 15,
         imageMarginX: 22,
@@ -1253,12 +1253,12 @@ function nM(e) {
         ? null
         : ((t =
               1 === d.length
-                  ? e3.intl.formatToPlainString(e3.t["Egq+G/"], { a: d[0].name })
+                  ? e6.intl.formatToPlainString(e6.t["Egq+G/"], { a: d[0].name })
                   : 2 === d.length
-                    ? e3.intl.formatToPlainString(e3.t.LxU9R3, { a: d[0].name, b: d[1].name })
+                    ? e6.intl.formatToPlainString(e6.t.LxU9R3, { a: d[0].name, b: d[1].name })
                     : 3 === d.length
-                      ? e3.intl.formatToPlainString(e3.t.crKXMC, { a: d[0].name, b: d[1].name, c: d[2].name })
-                      : e3.intl.string(e3.t.MvfowF)),
+                      ? e6.intl.formatToPlainString(e6.t.crKXMC, { a: d[0].name, b: d[1].name, c: d[2].name })
+                      : e6.intl.string(e6.t.MvfowF)),
           (0, s.jsx)(tL, {
               guild: n,
               onDismissed: a,
@@ -1266,11 +1266,11 @@ function nM(e) {
               type: j.n5X.APPLICATION_SUBSCRIPTION_EXPIRATION,
               image: "/assets/eaaec668caed688e.svg",
               onClick: () => {
-                  (a(), e6.A.open(n.id, j.BEX.INTEGRATIONS));
+                  (a(), e3.A.open(n.id, j.BEX.INTEGRATIONS));
               },
               imageMarginTop: 6,
               imageMarginX: 46,
-              cta: e3.intl.string(e3.t.Rr3MAe),
+              cta: e6.intl.string(e6.t.Rr3MAe),
           }));
 }
 function nf(e) {
@@ -1299,12 +1299,12 @@ let nb = function (e) {
     return (0, s.jsx)(tL, {
         guild: t,
         onDismissed: n,
-        onClick: () => e6.A.open(t.id, j.BEX.COMMUNITY),
-        message: e3.intl.string(e3.t["2klD0Z"]),
+        onClick: () => e3.A.open(t.id, j.BEX.COMMUNITY),
+        message: e6.intl.string(e6.t["2klD0Z"]),
         trackingSource: j.kZU.ENABLE_PUBLIC_GUILD_UPSELL_NOTICE,
         type: j.n5X.PUBLIC_UPSELL,
         image: (0, s.jsx)(nf, { alt: "", ariaHidden: !0, width: "100%" }),
-        cta: e3.intl.string(e3.t.hvVgAZ),
+        cta: e6.intl.string(e6.t.hvVgAZ),
     });
 };
 var nL = n(536194),
@@ -1315,8 +1315,8 @@ class nG extends l.PureComponent {
         return (0, s.jsx)(tL, {
             guild: this.props.guild,
             onClick: () => (0, nD.openUserSettings)(nx.WebUserSettings.ACCOUNT_PANEL),
-            message: e3.intl.format(e3.t["oCd+at"], {}),
-            cta: e3.intl.string(e3.t["8dCrV9"]),
+            message: e6.intl.format(e6.t["oCd+at"], {}),
+            cta: e6.intl.string(e6.t["8dCrV9"]),
             trackingSource: j.kZU.GUILD_MFA_WARNING,
             type: j.n5X.MFA_WARNING,
             image: "/assets/74690dbe995fcda0.svg",
@@ -1363,18 +1363,18 @@ class ny extends l.PureComponent {
     };
     handleClose = () => {
         let e = t8.Ay.getChannelId(),
-            t = e3.intl.formatToPlainString(e3.t.DEn7nu, { invitePeople: e3.intl.string(e3.t.Sd8Ixw) });
+            t = e6.intl.formatToPlainString(e6.t.DEn7nu, { invitePeople: e6.intl.string(e6.t.Sd8Ixw) });
         (this.props.markAsDismissed(ei.i.UNKNOWN), null != e && nO.A.sendBotMessage(e, t));
     };
     render() {
-        let e = `${e3.intl.string(e3.t.VWqWZQ)}
-${e3.intl.string(e3.t["0Lgb/K"])}`;
+        let e = `${e6.intl.string(e6.t.VWqWZQ)}
+${e6.intl.string(e6.t["0Lgb/K"])}`;
         return (0, s.jsx)(tL, {
             guild: this.props.guild,
             onDismissed: this.handleClose,
             onClick: this.handleInvite,
             message: e,
-            cta: e3.intl.string(e3.t.Sd8Ixw),
+            cta: e6.intl.string(e6.t.Sd8Ixw),
             trackingSource: j.kZU.INVITE_NOTICE,
             type: j.n5X.INVITE,
             image: (0, s.jsx)("div", {
@@ -1395,7 +1395,7 @@ let nP = function (e) {
     return (0, s.jsx)(tL, {
         guild: t,
         onDismissed: n,
-        message: e3.intl.format(e3.t["+QqO3U"], {
+        message: e6.intl.format(e6.t["+QqO3U"], {
             maxMemberCount: t.maxMembers,
             maxMembersUrl: nH.A.getArticleURL(j.MVz.MAX_MEMBERS),
         }),
@@ -1413,7 +1413,7 @@ let nw = function (e) {
         guild: e.guild,
         onDismissed: () => e.markAsDismissed(ei.i.UNKNOWN),
         onClick: () => (0, nB.WU)("CHANNEL_NOTICE"),
-        message: e3.intl.string(e3.t.Qhk8cs),
+        message: e6.intl.string(e6.t.Qhk8cs),
         cta: t,
         trackingSource: j.kZU.QUICK_SWITCHER_NOTICE,
         type: j.n5X.QUICKSWITCHER,
@@ -1475,7 +1475,7 @@ function n0(e) {
     e.stopPropagation();
 }
 let n1 = [];
-function n6(e) {
+function n3(e) {
     var t, n;
     let i,
         a,
@@ -1547,7 +1547,7 @@ function n6(e) {
         })();
     return null == b ? null : (0, s.jsx)("div", { onContextMenu: n0, children: b });
 }
-let n3 = function (e) {
+let n6 = function (e) {
     let { guild: t } = e;
     switch (z(t)) {
         case Y.ENABLE_PUBLIC_GUILD:
@@ -1563,7 +1563,7 @@ let n3 = function (e) {
         case Y.APPLICATION_SUBSCRIPTION_EXPIRATION:
             return (0, s.jsx)(nM, { guild: t });
     }
-    return nL.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n6, { guild: e.guild });
+    return nL.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n3, { guild: e.guild });
 };
 var n8 = n(883476);
 function n5(e) {
@@ -1574,7 +1574,7 @@ function n5(e) {
             let e = i.current;
             null != e && n(e.childNodes.length > 0);
         }),
-        (0, s.jsx)("div", { className: n8.k, ref: i, children: (0, s.jsx)(n3, { guild: t }) })
+        (0, s.jsx)("div", { className: n8.k, ref: i, children: (0, s.jsx)(n6, { guild: t }) })
     );
 }
 var n4 = n(66933),
@@ -2265,7 +2265,7 @@ class it extends l.PureComponent {
                     n.e(694529),
                     n.e(303807),
                     n.e(995210),
-                    n.e(804805),
+                    n.e(324713),
                     n.e(317699),
                     n.e(204309),
                     n.e(845322),
@@ -2387,8 +2387,8 @@ class it extends l.PureComponent {
                               !a &&
                               (0, s.jsx)(u.A, {
                                   targetElementRef: this.guildHeaderDropdownButtonRef,
-                                  title: e3.intl.string(e3.t.Rk2RJk),
-                                  body: e3.intl.string(e3.t.sFSrFH),
+                                  title: e6.intl.string(e6.t.Rk2RJk),
+                                  body: e6.intl.string(e6.t.sFSrFH),
                                   onRequestClose: this.handleCloseTemplateDirtyTooltip,
                                   position: "bottom",
                                   caretConfig: { align: "center" },
@@ -2403,8 +2403,8 @@ class it extends l.PureComponent {
                               this.renderGuildHeaderDropdownButton(e),
                               (0, s.jsx)(u.A, {
                                   targetElementRef: this.guildHeaderDropdownButtonRef,
-                                  title: e3.intl.string(e3.t.Q3qa4x),
-                                  body: e3.intl.string(e3.t.UyHD4O),
+                                  title: e6.intl.string(e6.t.Q3qa4x),
+                                  body: e6.intl.string(e6.t.UyHD4O),
                                   onRequestClose: this.handleCloseSubscribeTooltip,
                                   position: "bottom",
                                   caretConfig: { align: "center" },
@@ -2530,7 +2530,7 @@ class it extends l.PureComponent {
         return (0, s.jsxs)("nav", {
             className: n7.kL,
             onContextMenu: this.handleContextMenu,
-            "aria-label": e3.intl.formatToPlainString(e3.t.nj5gAZ, { guildName: t ?? "" }),
+            "aria-label": e6.intl.formatToPlainString(e6.t.nj5gAZ, { guildName: t ?? "" }),
             children: [
                 null != e && this.renderGuildHeader(this.state.hasGuildSubheader),
                 null != e &&
@@ -2736,8 +2736,8 @@ function ii(e) {
             };
         })(eq ? null : L),
         [eJ, e0] = (0, q.kn)(eq ? [] : eQ, { groupName: ei.m.GUILD_HEADER_TOOLTIPS }),
-        [e1, e6] = (0, eL.vB)(eV && !1 === ej && !(0, en.s8)(L) && !eq, ei.m.GUILD_HEADER_TOOLTIPS),
-        [e3, e8] = (0, q.D8)(
+        [e1, e3] = (0, eL.vB)(eV && !1 === ej && !(0, en.s8)(L) && !eq, ei.m.GUILD_HEADER_TOOLTIPS),
+        [e6, e8] = (0, q.D8)(
             ez && !eq ? o.M.BOOST_TO_UNLOCK_COACHMARK : null,
             L,
             { cooldownDurationMs: eb.bW, numTimesToRecur: 5 },
@@ -2754,11 +2754,11 @@ function ii(e) {
                     : null != eJ
                       ? { contentType: eJ, data: null, markAsDismissed: e0 }
                       : e1 === o.M.GAME_SERVER_NEW_GAMES_COACHMARK
-                        ? { contentType: e1, data: null, markAsDismissed: e6 }
-                        : e3 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != eY
-                          ? { contentType: e3, data: { featuredPowerup: eY }, markAsDismissed: e8 }
+                        ? { contentType: e1, data: null, markAsDismissed: e3 }
+                        : e6 === o.M.BOOST_TO_UNLOCK_COACHMARK && null != eY
+                          ? { contentType: e6, data: { featuredPowerup: eY }, markAsDismissed: e8 }
                           : null,
-            [e$.shouldShow, e$.marketingComponent, e$.markAsDismissed, eJ, e1, e3, eY, e0, e6, e8],
+            [e$.shouldShow, e$.marketingComponent, e$.markAsDismissed, eJ, e1, e6, eY, e0, e3, e8],
         );
     return (0, s.jsx)(it, {
         pseudoGuildSidebar: G,

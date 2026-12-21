@@ -720,7 +720,7 @@ if (null == e7 || "0.0.0" !== e7.app.getVersion()) {
     n.e(859864).then(n.t.bind(n, 122123, 19)));
 let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
 (new ez.A().log(
-    `[BUILD INFO] Release Channel: ${e9}, Build Number: 699694, Version Hash: 71aade0c0e0592d173970fbc2f905e301b723451`,
+    `[BUILD INFO] Release Channel: ${e9}, Build Number: 699700, Version Hash: 9f01b8300052a0091ef04bfc9d7e4eb8c968057b`,
 ),
     U.A.setTags({ appContext: V.QCW }),
     eC.A.initBasic(),
@@ -792,7 +792,7 @@ let e9 = window.GLOBAL_ENV.RELEASE_CHANNEL;
         let n,
             i,
             r,
-            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "699694";
+            a = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "699700";
         if (__OVERLAY__) return;
         isNaN((r = parseInt(a ?? "", 10))) || ej.Ay.setCrashInformation(ek.du.BuildNumber, r);
         let s = eY?.processUtils?.getLastCrash;
@@ -13541,7 +13541,7 @@ let EF =
                             n.e(694529),
                             n.e(303807),
                             n.e(995210),
-                            n.e(804805),
+                            n.e(324713),
                             n.e(317699),
                             n.e(204309),
                             n.e(845322),
@@ -19072,7 +19072,7 @@ let me = "isHideDevBanner",
                     className: t_()(p9.Wz, p9.mr),
                     children: [
                         (0, D.jsx)(p7, { className: p9.Kk }),
-                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "699694" }),
+                        tR.intl.format(tR.t.uyrfYF, { buildNumber: "699700" }),
                         (0, D.jsx)(r, {}),
                     ],
                 })
@@ -31179,7 +31179,7 @@ let C5 = (0, rn.Fe)({
                 n.e(694529),
                 n.e(303807),
                 n.e(995210),
-                n.e(804805),
+                n.e(324713),
                 n.e(677602),
                 n.e(29360),
                 n.e(952831),
