@@ -1430,11 +1430,14 @@ let tR = function (e) {
                                     style: { color: t.bannerBodyTextColor ?? t.bannerTextColor ?? "var(--text-muted)" },
                                     lineClamp: 2,
                                     variant: L ? "body-md/medium" : "body-sm/medium",
-                                    children: L
-                                        ? R.intl.format(R.t.SFFP7K, {
-                                              helpdeskArticle: eA.A.getArticleURL(eh.MVz.VIRTUAL_CURRENCY_LEARN_MORE),
-                                          })
-                                        : t.body,
+                                    children:
+                                        L && !_
+                                            ? R.intl.format(R.t.SFFP7K, {
+                                                  helpdeskArticle: eA.A.getArticleURL(
+                                                      eh.MVz.VIRTUAL_CURRENCY_LEARN_MORE,
+                                                  ),
+                                              })
+                                            : t.body,
                                 }),
                                 I &&
                                     (0, s.jsxs)("div", {
