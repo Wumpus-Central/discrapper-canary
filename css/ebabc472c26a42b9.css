@@ -293,7 +293,7 @@
     min-height: 0
 }
 
-[data-mana-component=modal]:has(>.fixedHeight_rqE2lZ) {
+:where([data-mana-component=modal]):has(>*>.fixedHeight_rqE2lZ) {
     height: 800px
 }
 
@@ -401,4 +401,4 @@
     width: 400px
 }
 
-/*# sourceMappingURL=0a7f474b40b2d1fb.css.map*/
+/*# sourceMappingURL=ebabc472c26a42b9.css.map*/
