@@ -1,4 +1,4 @@
-n.d(t, { V: () => c });
+n.d(t, { V: () => u });
 var i = n(164636),
     r = n(875112),
     a = n(851746),
@@ -8,30 +8,23 @@ var i = n(164636),
 function d(e, t) {
     return null == t || null == e || t.has(e.trialId) ? e : null;
 }
-function c(e) {
-    return (function (e) {
-        let t = (0, l.k)(o.k4),
-            n = (0, l.k)(o.pX),
-            c = (0, i.bG)([r.A], () => r.A.getAnyOfUserTrialOfferId([o.Hp, o.fY, o.bi, o.MX])),
-            u = (0, l.k)(c),
-            _ = (0, l.k)(o.J7),
-            E = (0, l.k)(o.Tt),
-            f = (0, l.k)(o.Dw),
-            A = (0, l.k)(o.yo),
-            h = (0, i.bG)([r.A], () => r.A.getGenericUserTrialOfferId()),
-            I = (0, l.k)(h),
-            p = (0, i.bG)([a.A], () => (void 0 === e ? null : (a.A.getRelevantUserTrialOffer(e) ?? null))),
-            m =
-                d(f, void 0) ??
-                d(p, void 0) ??
-                d(A, void 0) ??
-                d(t, void 0) ??
-                d(n, void 0) ??
-                d(u, void 0) ??
-                d(_, void 0) ??
-                d(E, void 0),
-            g = f ?? p ?? A ?? I ?? E,
-            { enabled: T } = s.A.useConfig({ location: "usePremiumTrialOfferCandidates" });
-        return T ? g : m;
+function u(e) {
+    return (function (e, t) {
+        let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : s.A,
+            u = (0, l.k)(o.k4),
+            c = (0, l.k)(o.pX),
+            _ = (0, i.bG)([r.A], () => r.A.getAnyOfUserTrialOfferId([o.Hp, o.fY, o.bi, o.MX])),
+            E = (0, l.k)(_),
+            f = (0, l.k)(o.J7),
+            A = (0, l.k)(o.Tt),
+            h = (0, l.k)(o.Dw),
+            I = (0, l.k)(o.yo),
+            p = (0, i.bG)([r.A], () => r.A.getGenericUserTrialOfferId()),
+            m = (0, l.k)(p),
+            g = (0, i.bG)([a.A], () => (void 0 === e ? null : (a.A.getRelevantUserTrialOffer(e) ?? null))),
+            T = d(h, t) ?? d(g, t) ?? d(I, t) ?? d(u, t) ?? d(c, t) ?? d(E, t) ?? d(f, t) ?? d(A, t),
+            S = h ?? g ?? I ?? m ?? A,
+            { enabled: N } = n.useConfig({ location: "usePremiumTrialOfferCandidates" });
+        return N ? S : T;
     })(e);
 }

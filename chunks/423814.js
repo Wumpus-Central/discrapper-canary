@@ -8,27 +8,21 @@ function o(e, t) {
     return null == t || null == e || t.has(e.discountId) ? e : null;
 }
 function d() {
-    return (function () {
-        let e = r.A.canFractionalPremiumUserUseOffer(),
-            t = (0, s.A)(l.TU, e),
-            n = (0, s.A)(l.KG, e),
-            d = (0, s.A)(l.lj, e),
-            c = (0, s.A)(l.HF, e),
-            u = (0, s.A)(l.V2, e),
-            _ = (0, s.A)(l.UX, e),
-            E = (0, s.A)(l.RG, e),
-            f = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
-            A = (0, s.A)(f, e),
-            h =
-                o(t, void 0) ??
-                o(n, void 0) ??
-                o(d, void 0) ??
-                o(c, void 0) ??
-                o(u, void 0) ??
-                o(_, void 0) ??
-                o(E, void 0),
-            I = A ?? _ ?? E,
-            { enabled: p } = a.A.useConfig({ location: "usePremiumDiscountOfferCandidates" });
-        return p ? I : h;
+    return (function (e) {
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : a.A,
+            n = r.A.canFractionalPremiumUserUseOffer(),
+            d = (0, s.A)(l.TU, n),
+            u = (0, s.A)(l.KG, n),
+            c = (0, s.A)(l.lj, n),
+            _ = (0, s.A)(l.HF, n),
+            E = (0, s.A)(l.V2, n),
+            f = (0, s.A)(l.UX, n),
+            A = (0, s.A)(l.RG, n),
+            h = (0, i.bG)([r.A], () => r.A.getGenericUserDiscountOfferId(l.gD.PREMIUM_MONTH_TIER_2)),
+            I = (0, s.A)(h, n),
+            p = o(d, e) ?? o(u, e) ?? o(c, e) ?? o(_, e) ?? o(E, e) ?? o(f, e) ?? o(A, e),
+            m = I ?? f ?? A,
+            { enabled: g } = t.useConfig({ location: "usePremiumDiscountOfferCandidates" });
+        return g ? m : p;
     })();
 }
