@@ -1,9 +1,9 @@
-var e = n(587895),
-    a = n(723702),
-    i = n(260498),
-    l = n(880449);
+var n = e(587895),
+    i = e(723702),
+    a = e(260498),
+    l = e(880449);
 let o = "discord.app-launch-trace";
-n.d(
+e.d(
     r,
     {},
     {
@@ -13,18 +13,18 @@ n.d(
                     kind: o,
                     version: 1,
                     metadata: (function (t) {
-                        let { applicationId: r, startedAt: n, launchStartedMs: l } = t,
-                            o = e.A.getApplication(r)?.name ?? i.Ay.findProjectByApplicationId(r)?.name ?? null;
+                        let { applicationId: r, startedAt: e, launchStartedMs: l } = t,
+                            o = n.A.getApplication(r)?.name ?? a.Ay.findProjectByApplicationId(r)?.name ?? null;
                         return {
                             application: { id: r, name: o },
-                            startedAt: new Date(n).toISOString(),
-                            launchedAt: null == l ? null : new Date(n + l).toISOString(),
+                            startedAt: new Date(e).toISOString(),
+                            launchedAt: null == l ? null : new Date(e + l).toISOString(),
                             exportedAt: new Date().toISOString(),
                             client: {
-                                platform: (0, a.uo)().toLowerCase(),
+                                platform: (0, i.uo)().toLowerCase(),
                                 channel: window.GLOBAL_ENV?.RELEASE_CHANNEL,
-                                build: "700006",
-                                commit: "97053103f1f79b2d53db554122757aa1fa3c240d",
+                                build: "700010",
+                                commit: "c0682b3ead6ec6303675e8e765cc94b7715c0c0d",
                             },
                         };
                     })(t),
@@ -43,38 +43,38 @@ n.d(
             }
             if (r?.kind !== o) throw Error("Choose a JSON file exported from an app launch trace.");
             if (1 !== r.version) throw Error("This launch trace version is not supported.");
-            let { launch: n, metadata: e } = r;
-            if (null == n || "string" != typeof n.launchId) throw Error("Missing launch or launch ID.");
-            if (!Number.isFinite(n.startedAt) || Number.isNaN(new Date(n.startedAt).getTime()))
+            let { launch: e, metadata: n } = r;
+            if (null == e || "string" != typeof e.launchId) throw Error("Missing launch or launch ID.");
+            if (!Number.isFinite(e.startedAt) || Number.isNaN(new Date(e.startedAt).getTime()))
                 throw Error("Invalid launch start time (startedAt).");
-            if (!Number.isFinite(n.totalMs)) throw Error("Invalid launch duration (totalMs).");
-            if (!Array.isArray(n.steps)) throw Error("Missing launch steps.");
-            for (let [t, r] of n.steps.entries())
+            if (!Number.isFinite(e.totalMs)) throw Error("Invalid launch duration (totalMs).");
+            if (!Array.isArray(e.steps)) throw Error("Missing launch steps.");
+            for (let [t, r] of e.steps.entries())
                 if ("string" != typeof r?.step || !Number.isFinite(r.startMs) || !Array.isArray(r.resources))
                     throw Error(`Invalid launch step at steps[${t}]. Expected a step name, startMs and resources.`);
             try {
                 return {
-                    ...(0, l.x)(n),
+                    ...(0, l.x)(e),
                     name: "Imported App Launch",
                     launchInfo:
-                        null == e
+                        null == n
                             ? void 0
                             : (function (t) {
-                                  let { application: r, client: n, startedAt: e, launchedAt: a, exportedAt: i } = t;
+                                  let { application: r, client: e, startedAt: n, launchedAt: i, exportedAt: a } = t;
                                   return [
                                       r?.name,
                                       r?.id == null ? null : `App ID ${r.id}`,
-                                      n?.platform,
-                                      n?.channel,
-                                      n?.build == null ? null : `Build ${n.build}`,
-                                      n?.commit == null ? null : `Commit ${n.commit}`,
-                                      null == e || e === a ? null : `Trace started ${e}`,
-                                      null == a ? null : `Launched ${a}`,
-                                      null == i ? null : `Exported ${i}`,
+                                      e?.platform,
+                                      e?.channel,
+                                      e?.build == null ? null : `Build ${e.build}`,
+                                      e?.commit == null ? null : `Commit ${e.commit}`,
+                                      null == n || n === i ? null : `Trace started ${n}`,
+                                      null == i ? null : `Launched ${i}`,
+                                      null == a ? null : `Exported ${a}`,
                                   ]
                                       .filter((t) => null != t)
                                       .join(" \xb7 ");
-                              })(e),
+                              })(n),
                 };
             } catch {
                 throw Error("Could not build the launch timeline. Check the request and frame timings.");
