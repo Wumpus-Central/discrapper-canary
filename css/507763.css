@@ -23,10 +23,8 @@
 }
 
 .partnerContentContainer_IBNVLQ {
-    align-items: center;
     display: flex;
     flex-direction: row;
-    gap: var(--space-16);
     padding-inline: 24px
 }
 
@@ -41,7 +39,8 @@
 .partnerCopyContainer_IBNVLQ {
     display: flex;
     flex: 1;
-    flex-direction: column
+    flex-direction: column;
+    padding-inline-end: var(--space-16)
 }
 
 .partnerTitle_IBNVLQ {
@@ -451,4 +450,4 @@
     z-index: 1
 }
 
-/*# sourceMappingURL=507763.3a889b1220af01c0.css.map*/
+/*# sourceMappingURL=507763.3a10d9d59e6e041a.css.map*/

@@ -61,16 +61,6 @@ function T(e) {
     return (0, s.jsxs)("div", {
         className: b.Th,
         children: [
-            (0, s.jsx)(C._M, {
-                id: "SplitQuestModal_gameTile",
-                children: (e) =>
-                    (0, s.jsx)("img", {
-                        ref: e,
-                        className: b.rw,
-                        alt: f.intl.formatToPlainString(f.t.rtm15P, { name: t.config.messages.gameTitle }),
-                        src: (0, v.tW)(t, v.fY.GAME_TILE, a).url,
-                    }),
-            }),
             (0, s.jsxs)("div", {
                 className: b.Ly,
                 children: [
@@ -82,6 +72,16 @@ function T(e) {
                     }),
                     (0, s.jsx)(r.E, { variant: "body-sm/medium", color: "text-subtle", children: n }),
                 ],
+            }),
+            (0, s.jsx)(C._M, {
+                id: "SplitQuestModal_gameTile",
+                children: (e) =>
+                    (0, s.jsx)("img", {
+                        ref: e,
+                        className: b.rw,
+                        alt: f.intl.formatToPlainString(f.t.rtm15P, { name: t.config.messages.gameTitle }),
+                        src: (0, v.tW)(t, v.fY.GAME_TILE, a).url,
+                    }),
             }),
         ],
     });
