@@ -18135,6 +18135,13 @@ screen and (max-width:485px) {
     color: var(--interactive-text-default)
 }
 
+.group_Si_H15 {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-16);
+    padding: var(--space-8) 0 var(--space-4)
+}
+
 .image_GWiowN {
     border-radius: var(--radius-xs)
 }
@@ -21061,13 +21068,6 @@ screen and (max-width:485px) {
 
 .roleCountText_nqXfgO {
     margin: 0 4px
-}
-
-.group_Si_H15 {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-16);
-    padding: var(--space-8) 0 var(--space-4)
 }
 
 .container_kYsWla {
@@ -34203,4 +34203,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=84c93203a0b607b1.css.map*/
+/*# sourceMappingURL=7c7df8568c9212bb.css.map*/

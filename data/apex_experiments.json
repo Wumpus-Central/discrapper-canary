@@ -6292,6 +6292,21 @@
     }
   },
   {
+    "name": "2026-12-per-upload-sensitive-media-feedback",
+    "kind": "user",
+    "defaultConfig": {
+      "enabled": false
+    },
+    "variations": {
+      "0": {
+        "enabled": false
+      },
+      "1": {
+        "enabled": true
+      }
+    }
+  },
+  {
     "name": "2026-12-phoenix-nitro-marketing",
     "kind": "user",
     "defaultConfig": {
