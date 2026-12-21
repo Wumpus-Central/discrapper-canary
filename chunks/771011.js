@@ -6,8 +6,8 @@ var i,
     l = n(205693),
     o = n(73153),
     d = n(787763),
-    u = n(652896),
-    c = n(46653),
+    c = n(652896),
+    u = n(46653),
     _ = n(495867),
     E = n(86596);
 n(321073);
@@ -141,12 +141,12 @@ class g extends f.A {
 var T = n(129230),
     S = n(652215);
 function N(e, t, n) {
-    let i = (0, u.Iy)(e),
+    let i = (0, c.Iy)(e),
         r = E.A.getRTCConnection(e);
     return {
         participant_type: t,
         host_user_id: i.ownerId,
-        guest_user_id: "guest" === t ? c.default.getId() : null,
+        guest_user_id: "guest" === t ? u.default.getId() : null,
         guild_id: i.guildId ?? null,
         channel_id: i.channelId,
         ptc_session_id: null == n ? null : String(n),
@@ -492,7 +492,7 @@ class D {
             this.connection.off(p.Disconnect, this.disconnectHandler));
     }
 }
-var v = n(673779),
+var v = n(604090),
     P = n(719129),
     M = n(775456);
 class U {
@@ -711,7 +711,7 @@ let k = null,
     H = null,
     j = new Set();
 function W(e, t, n) {
-    return (0, u._z)({ streamType: null != t ? G.U4.GUILD : G.U4.CALL, guildId: t, channelId: n, ownerId: e });
+    return (0, c._z)({ streamType: null != t ? G.U4.GUILD : G.U4.CALL, guildId: t, channelId: n, ownerId: e });
 }
 function Y(e) {
     e !== H && ((H = e), et.emitChange());
@@ -723,7 +723,7 @@ function $() {
     if (null != k) return k;
     let e = _.A.getRTCConnection();
     if (null == e) return null;
-    let t = new g(e, c.default.getId());
+    let t = new g(e, u.default.getId());
     return (
         (F = () => {
             k === t &&
@@ -733,7 +733,7 @@ function $() {
                         type: "PASS_THE_CONTROLLER_UPDATE",
                         streamKey: B.streamKey,
                         isHost: !0,
-                        host: c.default.getId(),
+                        host: u.default.getId(),
                         active: !1,
                     })),
                 null != V &&
@@ -786,7 +786,7 @@ function Z(e) {
 }
 class ee extends s.Ay.Store {
     initialize() {
-        this.waitFor(c.default, _.A, d.Ay, E.A);
+        this.waitFor(u.default, _.A, d.Ay, E.A);
     }
     static displayName = "PassTheControllerStore";
     isSelfPassingController(e) {
@@ -860,7 +860,7 @@ let et = new ee(o.h, {
         },
         STREAM_START: function (e) {
             let { streamType: t, guildId: n, channelId: i } = e,
-                r = (0, u._z)({ streamType: t, guildId: n, channelId: i, ownerId: c.default.getId() });
+                r = (0, c._z)({ streamType: t, guildId: n, channelId: i, ownerId: u.default.getId() });
             return B?.streamKey === r && E.A.getStreamPid(r) !== B.inputHost.pid && X(r);
         },
         STREAM_STOP: function (e) {
