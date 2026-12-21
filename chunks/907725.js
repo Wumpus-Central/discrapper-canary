@@ -40,13 +40,13 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699662",
-        r = "cee239bc82496854ba462851474e6f274710e6ad".substring(0, 7),
+        n = "699673",
+        r = "27954e27b4c772e7be9b56efab826645ee1c46eb".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797810669968", !1) : null,
+        d = null != c ? (0, L.A)("1797826671835", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
             let e = b()?.os?.toString();

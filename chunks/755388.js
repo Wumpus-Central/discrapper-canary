@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(435558),
     o = n(350835),
     d = n(855986),
-    u = n(834730),
-    c = n(866665),
+    c = n(834730),
+    u = n(866665),
     _ = n(672979),
     E = n(87664),
     f = n(84804),
@@ -48,7 +48,7 @@ function T(e) {
     let R = C ? (null != O ? ` ${N}` : N) : null;
     return null == n
         ? null
-        : (0, i.jsx)(u.E, {
+        : (0, i.jsx)(c.E, {
               variant: `body-${_}/medium`,
               color: "none",
               className: s()(g.ps, l),
@@ -57,7 +57,7 @@ function T(e) {
                   A || t
                       ? (0, i.jsxs)(i.Fragment, { children: [O, R] })
                       : null != S.presence
-                        ? (0, i.jsx)(c.m, { delay: 150, children: (0, i.jsxs)("span", { children: [O, R] }) })
+                        ? (0, i.jsx)(u.m, { delay: 150, children: (0, i.jsxs)("span", { children: [O, R] }) })
                         : (0, i.jsxs)("span", { children: [O, R] })),
           });
 }
@@ -133,8 +133,8 @@ function F(e) {
             iconClassName: s,
             hideIcon: l = !1,
             hideText: o = !1,
-            hideTooltip: u = !1,
-            canTruncate: c = !0,
+            hideTooltip: c = !1,
+            canTruncate: u = !0,
             showChannelName: _ = !1,
         } = e,
         E = (0, d.bG)([G.A], () => G.A.getChannel(t.channelId)),
@@ -146,11 +146,11 @@ function F(e) {
     return (0, i.jsx)(k.A, {
         icon: l ? void 0 : (0, i.jsx)(x.A, { icon: U.TvIcon, className: s }),
         text: p,
-        tooltipText: u ? void 0 : o ? I : _ ? void 0 : (f ?? void 0),
+        tooltipText: c ? void 0 : o ? I : _ ? void 0 : (f ?? void 0),
         textVariant: r,
         className: a,
-        canTruncate: c,
-        hideTooltip: u,
+        canTruncate: u,
+        hideTooltip: c,
         "aria-label": I,
         hideText: o,
     });
@@ -166,25 +166,25 @@ function H(e) {
             textSize: l = "xs",
             animateEmoji: o = !0,
             hideEmoji: d = !1,
-            hideTooltip: c = !1,
+            hideTooltip: u = !1,
         } = e,
         _ = (0, V.G)(t?.state);
     if (null == t) return null;
     let E = t?.emoji,
         f = null != _ && "" !== _,
         A = null;
-    null == E || d || (A = (0, i.jsx)(I.A, { emoji: E, animate: o, className: r, hideTooltip: c || f }));
+    null == E || d || (A = (0, i.jsx)(I.A, { emoji: E, animate: o, className: r, hideTooltip: u || f }));
     let h = f && (null != A ? ` ${_}` : _);
-    return (0, i.jsx)(u.E, {
+    return (0, i.jsx)(c.E, {
         variant: `body-${l}/medium`,
         color: "none",
-        className: s()(g.ps, c && g.$9, n),
+        className: s()(g.ps, u && g.$9, n),
         children: (function () {
-            if (null != E && !d && !f && !c) return A;
+            if (null != E && !d && !f && !u) return A;
             let e = (0, i.jsxs)(i.Fragment, {
                 children: [A, !1 !== h && (0, i.jsx)("span", { className: g.ps, children: h })],
             });
-            return c
+            return u
                 ? (0, i.jsx)("span", { className: g.Nu, children: e })
                 : (0, i.jsx)(B.A, { delay: 150, tooltipClassName: a, className: g.Nu, children: e });
         })(),
@@ -204,14 +204,14 @@ function z(e) {
             hideText: l = !1,
             hideTooltip: o = !1,
             canTruncate: d = !0,
-            showChannelName: u = !1,
-            showPopout: c = !1,
+            showChannelName: c = !1,
+            showPopout: u = !1,
             isStreaming: _ = !1,
         } = e,
         E = (0, W.S3)(Y.clD.ONLINE),
         f = (0, w.Ay)(t),
         A = t.isDM() || t.isGroupDM(),
-        h = c && !o && t.isGuildVocal(),
+        h = u && !o && t.isGuildVocal(),
         I = _
             ? L.intl.string(L.t.eXan7B)
             : A
@@ -220,13 +220,13 @@ function z(e) {
                 ? L.intl.string(L.t.QygGCN)
                 : L.intl.string(L.t.msxteM),
         p = null != f ? `${I} (${f})` : I,
-        m = u ? p : I,
+        m = c ? p : I,
         T = (0, i.jsx)(k.A, {
             icon: _
                 ? (0, i.jsx)(x.A, { icon: U.TvIcon, className: a })
                 : (0, i.jsx)($.A, { size: "custom", color: E, channel: t, className: s()(g.Kk, a) }),
             text: m,
-            tooltipText: o ? void 0 : l ? p : A || u ? void 0 : (f ?? void 0),
+            tooltipText: o ? void 0 : l ? p : A || c ? void 0 : (f ?? void 0),
             textVariant: n,
             textClassName: r,
             hideTooltip: o || h,
@@ -238,7 +238,7 @@ function z(e) {
 }
 function X(e) {
     let { textVariant: t, className: n, hasCustomStatusText: r, totalActivityCount: a } = e;
-    return (0, i.jsxs)(u.E, {
+    return (0, i.jsxs)(c.E, {
         variant: t,
         className: s()(n, g.qi),
         color: r ? "status-positive" : "none",
@@ -247,32 +247,33 @@ function X(e) {
 }
 function q(e) {
     let { textVariant: t, className: n } = e;
-    return (0, i.jsx)(u.E, { variant: t, className: s()(g.Om, n), "aria-hidden": !0, children: "\u2022" });
+    return (0, i.jsx)(c.E, { variant: t, className: s()(g.Om, n), "aria-hidden": !0, children: "\u2022" });
 }
 function Q(e) {
     let {
         user: t,
         activities: n,
         applicationStream: a,
-        voiceChannel: u,
+        voiceChannel: c,
         textClassName: I,
         iconClassName: p,
         textSize: m = "xs",
         animateEmoji: C = !0,
-        hasQuest: O = !1,
-        hideEmoji: R = !1,
-        hideTooltip: y = !1,
+        showVoiceLabelWithActivity: O = !1,
+        hasQuest: R = !1,
+        hideEmoji: y = !1,
+        hideTooltip: L = !1,
     } = e;
     (0, E.A)(t?.id);
-    let L = a?.discoverable !== !1 ? a : null,
-        { enabled: b } = N.useConfig(
+    let b = a?.discoverable !== !1 ? a : null,
+        { enabled: v } = N.useConfig(
             { location: "ActivityStatus" },
-            { autoTrackExposure: null != u || null != L || (n?.length ?? 0) > 0 },
+            { autoTrackExposure: null != c || null != b || (n?.length ?? 0) > 0 },
         ),
-        v = b && null != u,
-        P = v ? null : L,
-        U = (0, A.AO)(P),
-        w = r.useMemo(() => {
+        P = v && null != c,
+        U = P ? null : b,
+        w = (0, A.AO)(U),
+        G = r.useMemo(() => {
             let e = n?.find((e) => {
                 let { type: t } = e;
                 return t === o.$.CUSTOM_STATUS;
@@ -281,14 +282,14 @@ function Q(e) {
             let t = e.state?.trim() ?? null;
             return null == ("" === t ? null : t) && null == e.emoji ? null : e;
         }, [n]),
-        G = (0, h.Uk)("ActivityStatus"),
-        x = r.useMemo(() => (null != w, null), [w, G]),
-        k = r.useMemo(
+        x = (0, h.Uk)("ActivityStatus"),
+        k = r.useMemo(() => (null != G, null), [G, x]),
+        B = r.useMemo(
             () =>
                 (0, l.uniqWith)(
                     n?.filter((e) => {
                         let { type: t, name: n } = e;
-                        return t !== o.$.CUSTOM_STATUS && t !== o.$.HANG_STATUS && n !== U?.name;
+                        return t !== o.$.CUSTOM_STATUS && t !== o.$.HANG_STATUS && n !== w?.name;
                     }) ?? [],
                     (e, t) =>
                         (null != e.application_id &&
@@ -296,78 +297,80 @@ function Q(e) {
                             e.application_id === t.application_id) ||
                         (null != e.name && null != t.name && e.name === t.name),
                 ),
-            [n, U?.name],
+            [n, w?.name],
         ),
-        B = n?.find((e) => e.name === U?.name),
-        V = t?.bot === !0,
-        W = (0, d.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
-        Y = w?.state != null,
-        K = null != P,
-        $ = !v && !K && null != u,
-        Q = k.length + (K || $ ? 1 : 0),
-        J = Q > 1,
-        Z = w?.state != null && "xs" === m,
-        ee = b && !y && !V && null != t && k.length > 0 && null == P;
-    if (W) return null;
-    function et(e) {
-        return null == u
+        V = n?.find((e) => e.name === w?.name),
+        W = t?.bot === !0,
+        Y = (0, d.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
+        K = G?.state != null,
+        $ = null != U,
+        Q = !P && !$ && null != c,
+        J = B.length + ($ || Q ? 1 : 0),
+        Z = J > 1,
+        ee = G?.state != null && "xs" === m,
+        et = J > 0 || (G?.state?.trim().length ?? 0) > 0 || (!y && G?.emoji != null),
+        en = O ? K : et,
+        ei = v && !L && !W && null != t && B.length > 0 && null == U;
+    if (Y) return null;
+    function er(e) {
+        return null == c
             ? null
             : (0, i.jsx)(z, {
-                  channel: u,
+                  channel: c,
                   textVariant: `body-${m}/medium`,
                   textClassName: I,
                   iconClassName: p,
-                  hideText: Z,
+                  hideText: P ? en : ee,
                   hideTooltip: e,
-                  showPopout: v,
-                  isStreaming: null != L,
+                  showPopout: P,
+                  isStreaming: null != b,
               });
     }
-    function en() {
+    function ea() {
         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0],
-            t = !0 === e || y || ee;
-        if (null != P)
+            t = !0 === e || L || ei;
+        if (null != U)
             return (0, i.jsx)(F, {
-                stream: P,
-                game: B,
+                stream: U,
+                game: V,
                 textVariant: `body-${m}/medium`,
                 textClassName: I,
                 iconClassName: p,
-                hideText: Z,
-                hideIcon: V,
+                hideText: ee,
+                hideIcon: W,
                 hideTooltip: t,
             });
-        let n = k?.[0];
+        let n = B?.[0];
         return null != n
             ? (0, i.jsx)(j.A, {
                   activity: n,
                   textVariant: `body-${m}/medium`,
                   textClassName: I,
                   iconClassName: p,
-                  hideText: Z,
-                  hideIcon: V,
+                  hideText: ee,
+                  hideIcon: W,
                   hideTooltip: t,
               })
-            : $
-              ? et(t)
+            : Q
+              ? er(t)
               : null;
     }
-    function ei() {
+    function es() {
         return (0, i.jsx)(X, {
             textVariant: `body-${m}/medium`,
             className: I,
-            hasCustomStatusText: Y,
-            totalActivityCount: Q,
+            hasCustomStatusText: K,
+            totalActivityCount: J,
         });
     }
-    function er(e) {
+    function el(e) {
         let r = (function () {
-            if (0 === Q) return null;
-            if (J && !V) {
+            if (0 === J) return null;
+            if (Z && !W) {
                 let e, t;
-                return y || ee
-                    ? (0, i.jsxs)("div", { className: s()(g.ht, Z && g.e7), children: [en(), ei()] })
-                    : (0, i.jsx)(c.m, {
+                return L || ei
+                    ? (0, i.jsxs)("div", { className: s()(g.ht, ee && g.e7), children: [ea(), es()] })
+                    : (0, i.jsx)(u.m, {
                           delay: 150,
                           __unsupportedReactNodeAsText:
                               ((e = []),
@@ -378,79 +381,79 @@ function Q(e) {
                                   hideText: !1,
                                   canTruncate: !1,
                               }),
-                              null != P &&
+                              null != U &&
                                   e.push(
                                       (0, i.jsx)(
                                           F,
-                                          { stream: P, game: n?.find(_.A), ...t, showChannelName: !0 },
+                                          { stream: U, game: n?.find(_.A), ...t, showChannelName: !0 },
                                           "stream",
                                       ),
                                   ),
-                              k.forEach((n, r) => {
+                              B.forEach((n, r) => {
                                   e.push((0, i.jsx)(j.A, { activity: n, ...t }, `activity-${r}`));
                               }),
-                              $ && e.push((0, i.jsx)(z, { channel: u, ...t, showChannelName: !0 }, "voice")),
+                              Q && e.push((0, i.jsx)(z, { channel: c, ...t, showChannelName: !0 }, "voice")),
                               e),
-                          children: (0, i.jsxs)("div", { className: s()(g.ht, Z && g.e7), children: [en(!0), ei()] }),
+                          children: (0, i.jsxs)("div", { className: s()(g.ht, ee && g.e7), children: [ea(!0), es()] }),
                       });
             }
-            return en();
+            return ea();
         })();
         return (0, i.jsxs)(i.Fragment, {
             children: [
-                v && et(y),
-                v && e && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
-                ee && null != t
+                P && er(L),
+                P && e && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
+                ei && null != t
                     ? (0, i.jsx)(f.A, {
-                          childWrapperClassName: s()(g.dU, J && g.dr),
-                          renderPopout: () => (0, i.jsx)(D, { user: t, activities: k, guildId: u?.guild_id }),
+                          childWrapperClassName: s()(g.dU, Z && g.dr),
+                          renderPopout: () => (0, i.jsx)(D, { user: t, activities: B, guildId: c?.guild_id }),
                           children: r,
                       })
                     : r,
             ],
         });
     }
-    let ea = s()(g.kL, { [g.Dk]: "xs" === m, [g.WV]: "sm" === m });
-    return null != x
+    let eo = s()(g.kL, { [g.Dk]: "xs" === m, [g.WV]: "sm" === m });
+    return null != k
         ? (0, i.jsxs)("div", {
-              className: ea,
+              className: eo,
               children: [
-                  null == x
+                  null == k
                       ? null
                       : (0, i.jsx)(T, {
-                            customStatusActivity: w,
+                            customStatusActivity: G,
                             textSize: m,
                             animateEmoji: C,
-                            hideEmoji: R,
-                            hideTooltip: y,
+                            hideEmoji: y,
+                            hideTooltip: L,
                             textClassName: I,
                             iconClassName: p,
-                            tooltipClassName: ea,
+                            tooltipClassName: eo,
                             userId: t?.id,
                         }),
-                  (Q > 0 || v) && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
-                  er(Q > 0),
-                  O && (0, i.jsx)(M, {}),
+                  (J > 0 || P) && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
+                  el(J > 0),
+                  R && (0, i.jsx)(M, {}),
               ],
           })
         : (0, i.jsxs)("div", {
-              className: ea,
+              className: eo,
               children: [
-                  er(Q > 0 || null != w),
-                  null != w && Q > 0 && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
-                  null == w
+                  el(J > 0 || null != G),
+                  null != G && J > 0 && (0, i.jsx)(q, { textVariant: `body-${m}/normal`, className: I }),
+                  null == G
                       ? null
                       : (0, i.jsx)(H, {
-                            customStatusActivity: w,
+                            customStatusActivity: G,
                             textSize: m,
                             animateEmoji: C,
-                            hideEmoji: R,
-                            hideTooltip: y,
+                            hideEmoji: y,
+                            hideTooltip: L,
                             textClassName: I,
                             iconClassName: p,
-                            tooltipClassName: ea,
+                            tooltipClassName: eo,
                         }),
-                  O && (0, i.jsx)(M, {}),
+                  R && (0, i.jsx)(M, {}),
               ],
           });
 }
