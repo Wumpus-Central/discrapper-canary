@@ -5,7 +5,7 @@ function s(e) {
     if (2 !== e.length) return null;
     let t = e.some((e) => e.pricing_option === i.u4.FIAT),
         n = e.find((e) => a.has(e.pricing_option));
-    return t && null != n ? n : null;
+    return t && n?.orb_amount != null ? n : null;
 }
 n.d(
     t,
@@ -14,18 +14,21 @@ n.d(
         F4: function (e) {
             return {
                 getPaymentOptionsDisplay: (t) => {
-                    let n,
-                        { isOneButtonOneCheckoutEnabled: i } = t;
-                    var a = e().get("checkoutPaymentOptions");
-                    if (!i || null == a) return null;
-                    let l = a.pricing_options ?? r;
-                    return {
-                        pricingOptions: l,
-                        showPricingOptionToggle: null != (n = s(l)) && null != n.orb_amount,
-                        showGiftCardToggle: a.allow_gift_card_payment,
-                        showPaymentSourceDropdown: a.allow_payment_source_dropdown,
-                        showCurrencySelect: a.allow_currency_selection,
-                    };
+                    let { isOneButtonOneCheckoutEnabled: n } = t;
+                    return (function (e, t) {
+                        if (null == e) return null;
+                        let n = e.pricing_options ?? r,
+                            a = s(n);
+                        if (!t && a?.pricing_option !== i.u4.SPLIT_FIAT_ORBS) return null;
+                        let l = t ? e : null;
+                        return {
+                            pricingOptions: n,
+                            showPricingOptionToggle: null != a,
+                            showGiftCardToggle: l?.allow_gift_card_payment ?? !0,
+                            showPaymentSourceDropdown: l?.allow_payment_source_dropdown ?? !0,
+                            showCurrencySelect: l?.allow_currency_selection ?? !0,
+                        };
+                    })(e().get("checkoutPaymentOptions"), n);
                 },
             };
         },
