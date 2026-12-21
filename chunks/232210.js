@@ -2,7 +2,7 @@
 var i,
     s = n(477900),
     l = n(582128),
-    a = n(156150),
+    a = n(534798),
     r = n(855986),
     o = n(554146),
     d = n(451988),
@@ -325,7 +325,7 @@ var eJ = n(613412),
     e3 = n(727419),
     e6 = n(146587),
     e8 = n(330766);
-function e5(e) {
+function e4(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e,
         l = (0, e0.bG)([P.A, eA.default], () => {
             let e = eA.default.getCurrentUser(),
@@ -358,7 +358,7 @@ function e5(e) {
         })
     );
 }
-function e4(e) {
+function e5(e) {
     let { guildId: t, markAsDismissed: n, targetElementRef: i } = e;
     return (0, s.jsx)(eW.H, {
         targetElementRef: i,
@@ -494,7 +494,7 @@ let ts = l.memo(function (e) {
                 }
                 case o.M.GUILD_HEADER_ROLE_SUBSCRIPTION_UPSELL:
                     return (0, s.jsx)(ti, {
-                        renderPopout: (e) => (0, s.jsx)(e5, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e4, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 case o.M.GUILD_DISCOVERY_LANDING_PAGE_SETTINGS_UPSELL:
@@ -509,7 +509,7 @@ let ts = l.memo(function (e) {
                     });
                 case o.M.SERVER_SUBSCRIPTION_TIER_TEMPLATE_UPSELL:
                     return (0, s.jsx)(ti, {
-                        renderPopout: (e) => (0, s.jsx)(e4, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
+                        renderPopout: (e) => (0, s.jsx)(e5, { guildId: n.id, markAsDismissed: r, targetElementRef: e }),
                         renderGuildHeaderDropdownButton: i,
                     });
                 default:
@@ -778,8 +778,8 @@ var tV = n(503698),
     t3 = n(110618),
     t6 = n(46653),
     t8 = n(309010),
-    t5 = n(312006),
-    t4 = n(403362),
+    t4 = n(312006),
+    t5 = n(403362),
     t2 = n(707592),
     t7 = n(698441),
     t9 = n(935159),
@@ -1087,10 +1087,10 @@ function nE(e) {
         c =
             ((t = n.id),
             (0, r.bG)(
-                [t6.default, t8.Ay, t5.Ay],
+                [t6.default, t8.Ay, t4.Ay],
                 () => {
                     let e = t6.default.getId();
-                    return t8.Ay.getVoiceChannelId() === t ? t5.Ay.getPermissionsForUser(e, t) : null;
+                    return t8.Ay.getVoiceChannelId() === t ? t4.Ay.getPermissionsForUser(e, t) : null;
                 },
                 [t],
             )),
@@ -1107,7 +1107,7 @@ function nE(e) {
             h = e6.intl.string(e6.t.wBoE6L);
             break;
         default:
-            (0, t4.xb)(a);
+            (0, t5.xb)(a);
     }
     return null == o
         ? null
@@ -1469,7 +1469,7 @@ let nQ = new nz(E.h),
         { type: j.n5X.QUICKSWITCHER, store: nk.A, dismissibleContentType: o.M.CHANNEL_NOTICE_QUICKSWITCHER },
         { type: j.n5X.GAME_CLAIM, dismissibleContentType: o.M.GAME_CLAIM_COACHMARK },
     ],
-    n$ = nq.map((e) => e.store).filter(t4.Vq),
+    n$ = nq.map((e) => e.store).filter(t5.Vq),
     nJ = new Set([o.M.CHANNEL_NOTICE_PREMIUM_GUILD_SUBSCRIPTION, o.M.CHANNEL_NOTICE_GUILD_BANNER]);
 function n0(e) {
     e.stopPropagation();
@@ -1566,7 +1566,7 @@ let n6 = function (e) {
     return nL.P.isDisallowPopupsSet() ? null : (0, s.jsx)(n3, { guild: e.guild });
 };
 var n8 = n(883476);
-function n5(e) {
+function n4(e) {
     let { guild: t, setHasSubheader: n } = e,
         i = l.useRef(null);
     return (
@@ -1577,7 +1577,7 @@ function n5(e) {
         (0, s.jsx)("div", { className: n8.k, ref: i, children: (0, s.jsx)(n6, { guild: t }) })
     );
 }
-var n4 = n(66933),
+var n5 = n(66933),
     n2 = n(846930),
     n7 = n(168095);
 let n9 = "server-settings",
@@ -2535,7 +2535,7 @@ class it extends l.PureComponent {
                 null != e && this.renderGuildHeader(this.state.hasGuildSubheader),
                 null != e &&
                     !(0, en.s8)(e.id) &&
-                    (0, s.jsx)(n5, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
+                    (0, s.jsx)(n4, { guild: e, setHasSubheader: (e) => this.setState({ hasGuildSubheader: e }) }),
                 this.renderChannelList(),
             ],
         });
@@ -2699,7 +2699,7 @@ function ii(e) {
         eU = (0, r.bG)([ew.A], () => ew.A.desyncedVoiceStatesCount),
         ey = (0, eD.A)(L),
         ej = (0, en.s8)(L) ? null : ey;
-    n4.A.useConfig({ guildId: L, location: "guild_sidebar" });
+    n5.A.useConfig({ guildId: L, location: "guild_sidebar" });
     let eV = (0, $.C$)(L, "GuildSidebar"),
         eF = (0, r.bG)([P.A], () => P.A.getGuild(L)?.features.has(j.GuildFeatures.GAME_SERVERS) ?? !1, [L]),
         eK = eV && !eF && !1 === ej,
@@ -2743,7 +2743,7 @@ function ii(e) {
             { cooldownDurationMs: eb.bW, numTimesToRecur: 5 },
             ei.m.GUILD_HEADER_TOOLTIPS,
         ),
-        e5 = l.useMemo(
+        e4 = l.useMemo(
             () =>
                 e$.shouldShow && null != e$.marketingComponent
                     ? {
@@ -2784,6 +2784,6 @@ function ii(e) {
         isGuildHeaderDismissibleTooltipShown: eZ,
         headerAnalyticsLocations: k,
         shouldRenderBurstCoachmark: !eN,
-        guildHeaderContentDescriptor: e5,
+        guildHeaderContentDescriptor: e4,
     });
 }

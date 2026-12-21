@@ -149,6 +149,7 @@ class A extends c {
     new _("2026-09-ios-callkit-connected-on-rtc", "iOS: show CallKit connected only once voice flows"),
     new _("2026-11-android-telecom", "Android: Support TelecomManager on Android"),
     new _("2026-10-ios-jank-per-screen", "iOS Per-Screen Jank Aggregation"),
+    new _("2026-12-ios-skip-image-paste-check", "iOS: skip the blocking image-paste check on text input focus"),
     new _(
         "2026-08-android-rn-reparenting-flag",
         "RN Flag, was false on RN 0.81 and true in RN 0.86, suspect of causing RMLE regressions",

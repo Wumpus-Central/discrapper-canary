@@ -494,7 +494,7 @@ function e4(e) {
 }
 var te = i(164636),
     tt = i(676279),
-    ti = i(156150),
+    ti = i(534798),
     tn = i(717421),
     ts = i(396583),
     ta = (((n = {}).SINE = "sine"), (n.COSINE = "cosine"), n),

@@ -3,7 +3,7 @@ var s = n(477900),
     t = n(582128),
     i = n(503698),
     a = n.n(i),
-    o = n(156150),
+    o = n(534798),
     c = n(738678),
     d = n(12470),
     r = n(855986),
@@ -209,13 +209,13 @@ let eJ = [ez.lp.ACTIVITY],
                 },
                 [g, I],
             ),
-            e6 = t.useCallback(
+            e8 = t.useCallback(
                 (e) => {
                     y?.(I, e);
                 },
                 [y, I],
             ),
-            e8 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e6, onMouseDown: j }),
+            e6 = (0, eA.A)(I.type === ez.lp.STREAM ? I.id : null, { onClick: e1, onDoubleClick: e8, onMouseDown: j }),
             e5 = t.useCallback(
                 (e, l, n) => {
                     T?.(I, e, l, n);
@@ -323,10 +323,10 @@ let eJ = [ez.lp.ACTIVITY],
                                 children: (0, s.jsxs)(m.s, {
                                     "aria-label": e7,
                                     className: eQ.lG,
-                                    onDoubleClick: e8.onDoubleClick,
+                                    onDoubleClick: e6.onDoubleClick,
                                     onContextMenu: (e) => e5(e, I.type === ez.lp.STREAM),
-                                    onClick: e8.onClick,
-                                    onMouseDown: e8.onMouseDown,
+                                    onClick: e6.onClick,
+                                    onMouseDown: e6.onMouseDown,
                                     onKeyDown: f,
                                     focusProps: { offset: 1 },
                                     children: [
