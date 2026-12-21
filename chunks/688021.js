@@ -3299,7 +3299,8 @@ function rk(e) {
         } = e,
         m = l.useRef(null),
         [f, p] = l.useState(!1),
-        h = (0, rg.uW)(o) || f;
+        h = (0, rg.uW)(o) || f,
+        { isQuestBarEmpty: g, hasLoadedQuestBar: A } = (0, ij.c9)();
     (0, l1.Ay)(() => {
         function e() {
             return p(!0);
@@ -3311,62 +3312,68 @@ function rk(e) {
             }
         );
     });
-    let g = l.useCallback(() => {
+    let C = l.useCallback(() => {
             (p(!1), a());
         }, [a]),
-        A = eg.A.coachmarkDismissibleContent;
+        E = eg.A.coachmarkDismissibleContent;
     if (null != r) {
-        let e = (0, rP.A)("1797878786817", !0);
+        let e = (0, rP.A)("1797878812488", !0);
         t =
             null != e
                 ? e$.intl.formatToPlainString(e$.t.wve4kg, { webBuildOverride: r.id, builtAt: e })
                 : e$.intl.formatToPlainString(e$.t.Gzh6ZP, { webBuildOverride: r.id });
     } else t = e$.intl.string(e$.t.cduTBL);
-    let C = tE.SettingsIcon,
-        E = (0, l2.w)();
+    let x = tE.SettingsIcon,
+        v = (0, l2.w)();
     return (
-        (C = null != r ? l8.SettingsInfoIcon : E.Component),
+        (x = null != r ? l8.SettingsInfoIcon : v.Component),
         (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)(lU.A, {
                     ref: m,
                     tooltipText: t,
                     tooltipPositionKey: n,
-                    onClick: g,
+                    onClick: C,
                     onContextMenu: s,
                     "aria-label": e$.intl.string(e$.t.cduTBL),
-                    icon: (0, i.jsx)(C, { size: "refresh_sm", color: "currentColor", className: u }),
-                    ...E.events,
+                    icon: (0, i.jsx)(x, { size: "refresh_sm", color: "currentColor", className: u }),
+                    ...v.events,
                     plated: null != c,
                 }),
-                (0, i.jsx)(ry, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
-                (0, i.jsx)(l5, { targetElementRef: m, suppressed: h }),
-                (0, i.jsx)(ri, { targetElementRef: m, suppressed: h }),
-                (0, i.jsx)(ln.Ay, {
-                    contentTypes: o,
-                    groupName: id.m.ACCOUNT_NAME_ZONE,
-                    children: (e) => {
-                        let { visibleContent: t, markAsDismissed: n } = e;
-                        return t === d.M.TINY_BRONCO && null != I.hm
-                            ? (0, i.jsx)(l.Suspense, {
-                                  fallback: null,
-                                  children: (0, i.jsx)(I.hm, { markAsDismissed: n, targetElementRef: m }),
-                              })
-                            : t === d.M.PRIVATE_PROFILE_COACHMARK
-                              ? (0, i.jsx)(rN, { markAsDismissed: n, targetElementRef: m })
-                              : t === d.M.GIFT_CARDS_HOLIDAY_MARKETING_COACHMARK
-                                ? (0, i.jsx)(rx, { markAsDismissed: n, targetElementRef: m })
-                                : t === d.M.CONSOLE_CONNECTION_COACHMARK
-                                  ? (0, i.jsx)(rf, { markAsDismissed: n, targetElementRef: m })
-                                  : t === d.M.CUSTOM_TYPING_INDICATOR_DESKTOP_MARKETING_POPOVER
-                                    ? (0, i.jsx)(rh, { markAsDismissed: n, targetElementRef: m })
-                                    : t === d.M.CLIPS_PROFILE_WIDGET_NUX_POPOUT
-                                      ? (0, i.jsx)(rM, { markAsDismissed: n, targetElementRef: m })
-                                      : null != A && t === A
-                                        ? (0, i.jsx)(rv, { markAsDismissed: n, targetElementRef: m })
-                                        : null;
-                    },
-                }),
+                A &&
+                    g &&
+                    (0, i.jsxs)(i.Fragment, {
+                        children: [
+                            (0, i.jsx)(ry, { targetElementRef: m, shouldShow: f, onDismiss: () => p(!1) }),
+                            (0, i.jsx)(l5, { targetElementRef: m, suppressed: h }),
+                            (0, i.jsx)(ri, { targetElementRef: m, suppressed: h }),
+                            (0, i.jsx)(ln.Ay, {
+                                contentTypes: o,
+                                groupName: id.m.ACCOUNT_NAME_ZONE,
+                                children: (e) => {
+                                    let { visibleContent: t, markAsDismissed: n } = e;
+                                    return t === d.M.TINY_BRONCO && null != I.hm
+                                        ? (0, i.jsx)(l.Suspense, {
+                                              fallback: null,
+                                              children: (0, i.jsx)(I.hm, { markAsDismissed: n, targetElementRef: m }),
+                                          })
+                                        : t === d.M.PRIVATE_PROFILE_COACHMARK
+                                          ? (0, i.jsx)(rN, { markAsDismissed: n, targetElementRef: m })
+                                          : t === d.M.GIFT_CARDS_HOLIDAY_MARKETING_COACHMARK
+                                            ? (0, i.jsx)(rx, { markAsDismissed: n, targetElementRef: m })
+                                            : t === d.M.CONSOLE_CONNECTION_COACHMARK
+                                              ? (0, i.jsx)(rf, { markAsDismissed: n, targetElementRef: m })
+                                              : t === d.M.CUSTOM_TYPING_INDICATOR_DESKTOP_MARKETING_POPOVER
+                                                ? (0, i.jsx)(rh, { markAsDismissed: n, targetElementRef: m })
+                                                : t === d.M.CLIPS_PROFILE_WIDGET_NUX_POPOUT
+                                                  ? (0, i.jsx)(rM, { markAsDismissed: n, targetElementRef: m })
+                                                  : null != E && t === E
+                                                    ? (0, i.jsx)(rv, { markAsDismissed: n, targetElementRef: m })
+                                                    : null;
+                                },
+                            }),
+                        ],
+                    }),
             ],
         })
     );
