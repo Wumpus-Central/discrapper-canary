@@ -47,8 +47,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -64,7 +63,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "sortType": true
       },
       "1": {
         "enabled": true,
@@ -84,8 +83,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true,
@@ -153,8 +151,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "externalAnalyticsEnabled": false
       },
       "1": {
         "externalAnalyticsEnabled": true
@@ -169,8 +166,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enableCustomCursors": false
       },
       "1": {
         "enableCustomCursors": true
@@ -201,8 +197,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -378,8 +373,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -723,8 +717,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "inviteMaxAgeSeconds": 86400
       },
       "1": {
         "inviteMaxAgeSeconds": 2419200
@@ -853,8 +846,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": true
       },
       "1": {
         "enabled": true
@@ -917,7 +909,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "impressionCappingEnabled": false
       }
     }
   },
@@ -948,8 +940,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -977,8 +968,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": false
@@ -1026,8 +1016,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1042,8 +1031,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1134,8 +1122,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1292,8 +1279,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1308,8 +1294,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1352,8 +1337,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1368,8 +1352,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1438,8 +1421,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "performanceAnalyticsEnabled": false
       },
       "1": {
         "performanceAnalyticsEnabled": true
@@ -1585,8 +1567,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "useDiscordVideoPlayer": false
       },
       "1": {
         "useDiscordVideoPlayer": true
@@ -1766,8 +1747,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1814,8 +1794,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1849,8 +1828,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1865,8 +1843,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -1897,8 +1874,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "surveyEmojiKind": "face"
       },
       "1": {
         "surveyEmojiKind": "face-refresh"
@@ -2108,8 +2084,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2124,8 +2099,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2140,8 +2114,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2220,8 +2193,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2269,8 +2241,8 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "referralRewardType": null,
+        "useAltReferralCardArt": false
       },
       "1": {
         "referralRewardType": "orbs",
@@ -2341,8 +2313,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2357,8 +2328,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "isEnabled": false
       },
       "1": {
         "isEnabled": true
@@ -2407,7 +2377,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "requiresUserExperiment": false
       },
       "1": {
         "enabled": true,
@@ -2427,8 +2397,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2612,8 +2581,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2644,8 +2612,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2692,8 +2659,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2708,8 +2674,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2724,8 +2689,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "maxLength": 190
       },
       "1": {
         "maxLength": 300
@@ -2867,8 +2831,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2883,8 +2846,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2899,8 +2861,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2915,8 +2876,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2931,8 +2891,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2982,8 +2941,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -2999,8 +2957,8 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "sidebarEnabled": false,
+        "appBarToggleEnabled": false
       },
       "1": {
         "sidebarEnabled": true,
@@ -3034,8 +2992,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3053,8 +3010,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3069,8 +3025,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3088,8 +3043,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3104,8 +3058,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3152,8 +3105,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "mode": "all"
       },
       "1": {
         "mode": "disable_nvidia"
@@ -3171,8 +3123,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3187,8 +3138,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3203,8 +3153,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3251,7 +3200,6 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
         "variant": 0
       },
       "1": {
@@ -3292,8 +3240,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3308,8 +3255,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3372,8 +3318,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "openGoLiveModal": false
       },
       "1": {
         "openGoLiveModal": true
@@ -3423,8 +3368,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3439,8 +3383,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "placement": null
       },
       "1": {
         "placement": "in_content"
@@ -3502,8 +3445,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "placement": null
       },
       "1": {
         "placement": "in_content"
@@ -3537,8 +3479,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "placement": null
       },
       "1": {
         "placement": null
@@ -3572,8 +3513,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3626,8 +3566,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3642,8 +3581,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3658,8 +3596,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3674,8 +3611,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3690,8 +3626,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3706,8 +3641,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3738,8 +3672,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "mode": "off"
       },
       "1": {
         "mode": "all"
@@ -3837,8 +3770,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3853,8 +3785,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3869,8 +3800,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3885,8 +3815,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3901,8 +3830,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "ttlMs": null
       },
       "1": {
         "ttlMs": 3600000
@@ -3928,7 +3856,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "fetchOnShopButtonPrefetch": false
       },
       "1": {
         "enabled": true,
@@ -3948,8 +3876,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -3999,8 +3926,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "showEmbed": false
       },
       "1": {
         "showEmbed": true
@@ -4015,8 +3941,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "showEmbed": false
       },
       "1": {
         "showEmbed": true
@@ -4031,8 +3956,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4052,8 +3976,12 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "nativeSystemCpuTimes": false,
+        "overlayOnlyAnimatesItself": false,
+        "fullscreenPopupOcclusion": false,
+        "overlayHiddenWavePaused": false,
+        "renderOverlayWhileMinimized": false,
+        "notificationIconCpuCanvas": false
       },
       "1": {
         "nativeSystemCpuTimes": true,
@@ -4076,8 +4004,10 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "skipSilentDelayEstimatorFfts": false,
+        "processPollingPerf": false,
+        "keepRendererLogFileOpen": false,
+        "questRingVisibleSteps": false
       },
       "1": {
         "skipSilentDelayEstimatorFfts": true,
@@ -4095,8 +4025,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "legacyOverlayWorker": false
       },
       "1": {
         "legacyOverlayWorker": true
@@ -4111,8 +4040,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4209,8 +4137,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4225,8 +4152,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4241,8 +4167,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4257,8 +4182,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4286,10 +4210,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -4317,8 +4238,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4333,8 +4253,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4349,8 +4268,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4381,8 +4299,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4397,8 +4314,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4413,8 +4329,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4445,8 +4360,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4499,8 +4413,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4515,8 +4428,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4531,8 +4443,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4547,8 +4458,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4563,8 +4473,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4595,8 +4504,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4611,8 +4519,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4672,8 +4579,8 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "discountPercent": null,
+        "offerSkuId": null
       },
       "1": {
         "discountPercent": 10,
@@ -4713,8 +4620,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4743,8 +4649,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4759,8 +4664,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4925,8 +4829,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": false
@@ -4965,8 +4868,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -4981,8 +4883,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "canSaveImages": false
       },
       "1": {
         "canSaveImages": true
@@ -4997,8 +4898,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5013,8 +4913,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5069,7 +4968,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "highlightChanges": false
       },
       "1": {
         "enabled": true,
@@ -5099,8 +4998,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5115,8 +5013,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5131,8 +5028,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5163,8 +5059,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5179,8 +5074,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5211,8 +5105,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": true
       },
       "1": {
         "enabled": false
@@ -5227,8 +5120,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5243,8 +5135,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5275,8 +5166,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5291,8 +5181,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5323,8 +5212,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "placement": null
       },
       "1": {
         "placement": null
@@ -5342,10 +5230,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -5357,8 +5242,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "showNitroUploadBadge": false
       },
       "1": {
         "showNitroUploadBadge": true
@@ -5405,8 +5289,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5523,10 +5406,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -5554,8 +5434,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": false
@@ -5594,8 +5473,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": false
@@ -5758,8 +5636,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5776,7 +5653,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "remoteControls": false
       },
       "1": {
         "enabled": true,
@@ -5796,8 +5673,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5836,8 +5712,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5849,10 +5724,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -5864,8 +5736,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5903,8 +5774,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5919,8 +5789,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5935,8 +5804,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5951,8 +5819,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -5964,10 +5831,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -5976,10 +5840,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -5988,10 +5849,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -6019,8 +5877,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6035,8 +5892,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6051,8 +5907,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6089,8 +5944,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6107,7 +5961,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "hideActivity": false
       },
       "1": {
         "enabled": true,
@@ -6127,8 +5981,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6175,8 +6028,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6191,8 +6043,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6204,10 +6055,7 @@
     "name": "2026-12-clear-fetching-offer-cache",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   },
@@ -6219,8 +6067,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6237,7 +6084,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "colorUnreadBar": false
       },
       "1": {
         "enabled": true,
@@ -6258,8 +6105,8 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "canSet": false,
+        "canView": false
       },
       "1": {
         "canSet": true,
@@ -6281,7 +6128,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "newTabExperience": "popout"
       },
       "1": {
         "enabled": true,
@@ -6317,8 +6164,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6349,8 +6195,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6365,8 +6210,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6399,7 +6243,7 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "primaryActionVariant": "expressive"
       },
       "1": {
         "enabled": true,
@@ -6478,8 +6322,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "showBanner": false
       },
       "1": {
         "showBanner": true
@@ -6492,8 +6335,8 @@
     "defaultConfig": null,
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "dtxEnabled": false,
+        "avSyncDisabled": false
       },
       "1": {
         "dtxEnabled": true,
@@ -6520,7 +6363,8 @@
     "variations": {
       "0": {
         "enabled": false,
-        "variant": 0
+        "entrypoint": "tile",
+        "rowStyle": "default"
       },
       "1": {
         "enabled": true,
@@ -6547,8 +6391,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6575,8 +6418,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "enabled": false
       },
       "1": {
         "enabled": true
@@ -6591,8 +6433,7 @@
     },
     "variations": {
       "0": {
-        "enabled": false,
-        "variant": 0
+        "contentTypes": []
       },
       "1": {
         "contentTypes": [
@@ -6606,10 +6447,7 @@
     "kind": "user",
     "defaultConfig": false,
     "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      },
+      "0": false,
       "1": true
     }
   }
