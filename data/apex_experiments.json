@@ -6234,6 +6234,21 @@
     }
   },
   {
+    "name": "2026-12-labs-encouragement",
+    "kind": "user",
+    "defaultConfig": {
+      "showNitroTabCoachmark": false
+    },
+    "variations": {
+      "0": {
+        "showNitroTabCoachmark": false
+      },
+      "1": {
+        "showNitroTabCoachmark": true
+      }
+    }
+  },
+  {
     "name": "2026-12-mana-global-banner-promotion",
     "kind": "user",
     "defaultConfig": {

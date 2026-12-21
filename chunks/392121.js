@@ -1,4 +1,4 @@
-n.d(t, { Cq: () => a, a9: () => s, Uj: () => o, K5: () => c });
+n.d(t, { Cq: () => a, a9: () => s, Uj: () => o, K5: () => u });
 var i = n(554146);
 let r = (0, n(945810).mj)({
         name: "2026-10-shop-marketing-fatigue",
@@ -441,7 +441,8 @@ let d = {
     926: { is_server_arbitrated: !1 },
     927: { is_server_arbitrated: !1 },
     928: { is_server_arbitrated: !1 },
+    929: { is_server_arbitrated: !1 },
 };
-function c(e) {
+function u(e) {
     return d[e]?.is_server_arbitrated === !0;
 }
