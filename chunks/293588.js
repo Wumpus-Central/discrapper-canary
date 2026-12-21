@@ -14,8 +14,8 @@ n.d(
                 command: l,
                 previewMessage: o,
                 requireLaunchChannel: d,
-                contextKey: u,
-                onShareResult: c,
+                contextKey: c,
+                onShareResult: u,
             } = e;
             (0, r.mM)(
                 async () => {
@@ -215,7 +215,7 @@ n.d(
                         n.e(903714),
                         n.e(455039),
                         n.e(556868),
-                        n.e(230129),
+                        n.e(980757),
                         n.e(713567),
                         n.e(236946),
                         n.e(692639),
@@ -232,16 +232,16 @@ n.d(
                             channel: s,
                             command: l,
                             previewMessage: o,
-                            onShareResult: c,
+                            onShareResult: u,
                             requireLaunchChannel: d,
                             ...n,
                         });
                 },
                 {
                     modalKey: a,
-                    contextKey: u,
+                    contextKey: c,
                     onCloseCallback: () => {
-                        c(!1);
+                        u(!1);
                     },
                 },
             );

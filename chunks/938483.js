@@ -5,14 +5,14 @@ var i = n(477900),
     l = n(265872),
     o = n(793574),
     d = n(688810),
-    u = n(268218),
-    c = n(335180),
+    c = n(268218),
+    u = n(335180),
     _ = n(85109),
     E = n(594061),
     f = n(617617),
     A = n(203982),
     h = n(652215);
-let I = (0, u.Fe)({
+let I = (0, c.Fe)({
     createPromise: () =>
         Promise.all([
             n.e(578667),
@@ -424,7 +424,7 @@ let I = (0, u.Fe)({
             n.e(531741),
             n.e(556868),
             n.e(691671),
-            n.e(230129),
+            n.e(980757),
             n.e(465157),
             n.e(660249),
             n.e(440142),
@@ -496,7 +496,7 @@ let I = (0, u.Fe)({
         ]).then(n.bind(n, 713024)),
     webpackId: 713024,
     name: "InboxPopoutRenderer",
-    renderLoader: c.hc,
+    renderLoader: u.hc,
 });
 n.d(
     t,
@@ -506,8 +506,8 @@ n.d(
             let t,
                 n,
                 {
-                    onOpen: u,
-                    onClose: c,
+                    onOpen: c,
+                    onClose: u,
                     children: p,
                     popoutPosition: m,
                     popoutAlign: g,
@@ -543,13 +543,13 @@ n.d(
                     }, [])),
                     { showTutorial: !t && y === s.Y2.UNREADS, setSeenTutorial: n }),
                 v = r.useCallback(() => {
-                    (R(!1), O && c?.());
-                }, [c, O]),
+                    (R(!1), O && u?.());
+                }, [u, O]),
                 P = r.useCallback(
                     (e) => {
-                        (R(!O), null != e && "number" == typeof e && L(e), O ? c?.() : u?.());
+                        (R(!O), null != e && "number" == typeof e && L(e), O ? u?.() : c?.());
                     },
-                    [c, u, O, L],
+                    [u, c, O, L],
                 );
             r.useEffect(
                 () => (

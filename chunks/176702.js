@@ -8,13 +8,13 @@ var l = n(582128),
     u = n(477900),
     c = n(900730);
 function d() {
-    let { error: e, errorMessage: t } = (0, a.j)({}),
-        n = (0, o.S)(),
-        d = l.useMemo(
-            () => (null != n ? { type: "critical", message: n, role: "alert", key: "order-constraint-notice" } : null),
-            [n],
+    let { error: e, errorMessage: t, errorAction: n } = (0, a.j)({}),
+        d = (0, o.S)(),
+        m = l.useMemo(
+            () => (null != d ? { type: "critical", message: d, role: "alert", key: "order-constraint-notice" } : null),
+            [d],
         ),
-        m = (function () {
+        p = (function () {
             let { paymentSourceId: e, checkoutPaymentSources: t } = (0, s.t4)((e) => ({
                     paymentSourceId: e.paymentSourceId,
                     checkoutPaymentSources: e.get("checkoutPaymentSources"),
@@ -47,21 +47,22 @@ function d() {
                 [n, i, r],
             );
         })(),
-        p = (0, s.t4)((e) => (null != e.orderRecord ? e.orderRecord.revision : null)),
-        h = e instanceof r.FY && null != p && e.order.revision < p ? "" : t;
+        h = (0, s.t4)((e) => (null != e.orderRecord ? e.orderRecord.revision : null)),
+        f = e instanceof r.FY && null != h && e.order.revision < h ? "" : t;
     return {
         errorMessage:
-            null != d &&
+            null != m &&
             (e instanceof r.FY ||
                 (e instanceof i.Ay &&
                     (e.code === i.tG.BILLING_SPENDING_LIMIT_REACHED ||
                         e.code === i.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED)))
                 ? ""
-                : h,
-        purchaseErrorMessage: h,
+                : f,
+        errorAction: n,
+        purchaseErrorMessage: f,
         richNotices: l.useMemo(() => {
             let e = [];
-            return (null != d && e.push(d), null != m && e.push(m), e);
-        }, [d, m]),
+            return (null != m && e.push(m), null != p && e.push(p), e);
+        }, [m, p]),
     };
 }

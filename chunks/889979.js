@@ -5,7 +5,7 @@ var i = n(554146),
     l = n(733391),
     o = n(832163);
 let d = new a.A("SocialLayerStorefrontAnnouncementManager");
-class u extends r.A {
+class c extends r.A {
     _didAttemptToOpenModal = !1;
     _didConnectionOpen = !1;
     _didFetchLaunchAnnouncement = !1;
@@ -453,7 +453,7 @@ class u extends r.A {
                     n.e(919726),
                     n.e(617823),
                     n.e(571180),
-                    n.e(415545),
+                    n.e(827889),
                     n.e(622324),
                     n.e(500823),
                     n.e(830221),
@@ -498,5 +498,5 @@ class u extends r.A {
     };
     _isAnnouncmentVersionDismissed = (e) => 0 === e || (0, s.En)(i.M.GAME_SHOP_ANNOUNCEMENT_MODAL, e).isDismissed;
 }
-let c = new u();
-n.d(t, {}, { A: c });
+let u = new c();
+n.d(t, {}, { A: u });

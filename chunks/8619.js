@@ -7,14 +7,14 @@ n(582128);
 var l = n(858899),
     o = n(231483),
     d = n(646514),
-    u = n(192308),
-    c = n(734057),
+    c = n(192308),
+    u = n(734057),
     _ = n(146587);
 function E(e) {
     var t;
     let { message: i, thread: E, guildId: f } = e;
     if (null != E || null == i || null == r.A.getAutomodRemovalNotice(i.id))
-        (0, u.mM)(async () => {
+        (0, c.mM)(async () => {
             let { default: t } = await Promise.all([
                 n.e(99965),
                 n.e(706073),
@@ -733,7 +733,7 @@ function E(e) {
                 n.e(571180),
                 n.e(472786),
                 n.e(226863),
-                n.e(415545),
+                n.e(827889),
                 n.e(689389),
                 n.e(622324),
                 n.e(500823),
@@ -919,7 +919,7 @@ function E(e) {
         let e;
         i.channel_id !== a.Ay.getCurrentlySelectedChannelId() &&
             ((t = i.channel_id),
-            null != (e = c.A.getChannel(t)?.name) &&
+            null != (e = u.A.getChannel(t)?.name) &&
                 (0, l.P0)({
                     text: _.intl.formatToPlainString(_.t["9U3Wb3"], { channel: `#${e}` }),
                     icon: o.ShieldIcon,

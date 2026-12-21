@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(272355),
     o = n(793322),
     d = n(174768),
-    u = n(503698),
-    c = n.n(u),
+    c = n(503698),
+    u = n.n(c),
     _ = n(855986),
     E = n(646514),
     f = n(28863),
@@ -82,19 +82,19 @@ class z extends r.PureComponent {
     }
     renderArrowGroup(e) {
         return (0, i.jsxs)("div", {
-            className: c()(K.XN, e),
+            className: u()(K.XN, e),
             children: [
                 (0, i.jsx)(V.A.div, {
-                    className: c()(K.Hf, K.xM),
+                    className: u()(K.Hf, K.xM),
                     style: this.getStyle(),
                     children: (0, i.jsx)("img", { alt: "", src: n(824829), className: K.D6 }),
                 }),
                 (0, i.jsx)("div", {
-                    className: c()(K.Hf, K.JM),
+                    className: u()(K.Hf, K.JM),
                     children: (0, i.jsx)("img", { alt: "", src: n(162206), className: K.D6 }),
                 }),
                 (0, i.jsx)("div", {
-                    className: c()(K.Hf, K.QJ),
+                    className: u()(K.Hf, K.QJ),
                     children: (0, i.jsx)("img", { alt: "", src: n(298607), className: K.D6 }),
                 }),
             ],
@@ -114,7 +114,7 @@ class z extends r.PureComponent {
             { shown: t } = this.state;
         return (0, i.jsxs)("div", {
             ref: this.rootRef,
-            className: c()(K.d$, { [K.SP]: t, [K.tG]: e }),
+            className: u()(K.d$, { [K.SP]: t, [K.tG]: e }),
             children: [this.renderContent(), this.renderArrowGroup(K.__invalid_left), this.renderArrowGroup(K.pG)],
         });
     }
@@ -746,7 +746,7 @@ class eo extends r.PureComponent {
                         n.e(455039),
                         n.e(531741),
                         n.e(556868),
-                        n.e(230129),
+                        n.e(980757),
                         n.e(356664),
                         n.e(465157),
                         n.e(660249),
@@ -1204,7 +1204,7 @@ class eo extends r.PureComponent {
             a = t.length > 0 && "" !== r,
             s = (0, i.jsx)(I.vN, {
                 children: (0, i.jsx)("input", {
-                    className: c()(Q.hF, J["body-lg/normal"]),
+                    className: u()(Q.hF, J["body-lg/normal"]),
                     "aria-label": Y.intl.string(Y.t.ZvKwYa),
                     ref: this.inputRef,
                     type: "text",
@@ -1460,7 +1460,7 @@ class eo extends r.PureComponent {
             helpdeskArticle: F.A.getArticleURL(W.MVz.QUICK_SWITCHER_TUTORIAL),
         };
         return (0, i.jsx)(R.A, {
-            className: c()(Q.PP, { [Q.ov]: this.state.query.length > 0 }),
+            className: u()(Q.PP, { [Q.ov]: this.state.query.length > 0 }),
             type: R.A.Types.INLINE,
             children: Y.intl.format(Y.t.BGHbLb, {
                 ...e,
@@ -1480,7 +1480,7 @@ class eo extends r.PureComponent {
             transitionState: this.props.transitionState,
             onClose: this.props.onClose,
             children: (0, i.jsxs)("div", {
-                className: c()(Q.rs, { [Q.GV]: this.props.twoLineRows }),
+                className: u()(Q.rs, { [Q.GV]: this.props.twoLineRows }),
                 onMouseMove: this.handleMouseMove,
                 children: [this.renderInput(), this.renderResults(), this.renderProtip(), this.renderTutorial()],
             }),
@@ -1492,8 +1492,8 @@ function ed(e) {
         n = (0, b.SU)("QuickSwitcherRows");
     return (0, i.jsx)(eo, { ...t, ...e, twoLineRows: n });
 }
-let eu = "QUICK_SWITCHER_MODAL_KEY";
-class ec extends l.A {
+let ec = "QUICK_SWITCHER_MODAL_KEY";
+class eu extends l.A {
     _initialize() {
         (s.h.subscribe("QUICKSWITCHER_SHOW", this.handleShow), s.h.subscribe("QUICKSWITCHER_HIDE", this.handleHide));
     }
@@ -1504,11 +1504,11 @@ class ec extends l.A {
     handleShow() {
         !d.A.isOpen() ||
             d.A.isTabPicker() ||
-            (0, a.kB)(eu) ||
-            (0, a.qf)((e) => (0, i.jsx)(ed, { ...e }), { modalKey: eu, instant: !0, onCloseCallback: o.jD });
+            (0, a.kB)(ec) ||
+            (0, a.qf)((e) => (0, i.jsx)(ed, { ...e }), { modalKey: ec, instant: !0, onCloseCallback: o.jD });
     }
     handleHide() {
-        (0, a.Oo)(eu);
+        (0, a.Oo)(ec);
     }
 }
-let e_ = new ec();
+let e_ = new eu();

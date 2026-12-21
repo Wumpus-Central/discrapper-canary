@@ -9,40 +9,46 @@ var i = n(683071),
     c = n(682689),
     d = n(166532),
     m = n(142313),
-    p = n(43420),
-    h = n(652215),
-    f = n(146587);
-function C(e) {
+    p = n(707045),
+    h = n(134502),
+    f = n(43420),
+    C = n(652215),
+    g = n(146587);
+function E(e) {
     let { planError: t, hasSelectedPaymentElementSourceType: n } = e,
         { paymentError: l } = (0, o.o)(),
         { dropdownCurrencies: i } = (0, u.Jn)(),
-        { purchaseError: C, purchasePreviewError: g } = (0, c.t4)((e) => ({
+        { purchaseError: E, purchasePreviewError: S } = (0, c.t4)((e) => ({
             purchaseError: e.purchaseError,
             purchasePreviewError: e.purchasePreviewError,
         })),
-        E = null;
-    null != g
-        ? (E = g)
+        I = null;
+    null != S
+        ? (I = S)
         : null != l && (0, d.h5)(l, n)
-          ? (E = l)
-          : null == C || s.r.isClosedCaptcha(C)
-            ? null != t && (E = t)
-            : (E = C);
-    let S = (0, p.s)(),
-        I = (0, m.F)(),
-        y = i.length > 1,
-        A = null != E ? E.message : "";
+          ? (I = l)
+          : null == E || s.r.isClosedCaptcha(E)
+            ? null != t && (I = t)
+            : (I = E);
+    let y = (0, f.s)(),
+        A = (0, m.F)(),
+        v = I instanceof r.Ey ? I.code : null,
+        P = (0, h.M7)(v),
+        x = (0, p.x)(v),
+        _ = i.length > 1,
+        T = null != I ? I.message : "";
     return (
-        null != E &&
-            E instanceof r.Ey &&
-            (E.code === a.tG.CARD_DECLINED && y && (A = `${E.message} ${f.intl.string(f.t.iWvwQS)}`),
-            E.code === a.tG.INVALID_GIFT_REDEMPTION_FRAUD_REJECTED && (A = f.intl.string(f.t.ypuSd8)),
-            E.code === h.t02.BILLING_NON_REFUNDABLE_PAYMENT_SOURCE && (A = f.intl.string(f.t.mXMmWE)),
-            E.code === a.tG.INVALID_CURRENCY_FOR_PAYMENT_SOURCE && (A = f.intl.string(f.t.mC1Fjz)),
-            (E.code === a.tG.BILLING_SPENDING_LIMIT_REACHED || E.code === a.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED) &&
-                (A = S),
-            E.code === a.tG.INVALID_BILLING_ADDRESS && (A = I)),
-        { error: E, errorMessage: A }
+        null != I &&
+            I instanceof r.Ey &&
+            (I.code === a.tG.CARD_DECLINED && _ && (T = `${I.message} ${g.intl.string(g.t.iWvwQS)}`),
+            I.code === a.tG.INVALID_GIFT_REDEMPTION_FRAUD_REJECTED && (T = g.intl.string(g.t.ypuSd8)),
+            I.code === C.t02.BILLING_NON_REFUNDABLE_PAYMENT_SOURCE && (T = g.intl.string(g.t.mXMmWE)),
+            I.code === a.tG.INVALID_CURRENCY_FOR_PAYMENT_SOURCE && (T = g.intl.string(g.t.mC1Fjz)),
+            (I.code === a.tG.BILLING_SPENDING_LIMIT_REACHED || I.code === a.tG.BILLING_SPENDING_LIMIT_WILL_EXCEED) &&
+                (T = y),
+            I.code === a.tG.INVALID_BILLING_ADDRESS && (T = A),
+            null != P && (T = P)),
+        { error: I, errorMessage: T, errorAction: x }
     );
 }
 n.d(
@@ -51,15 +57,19 @@ n.d(
     {
         A: function (e) {
             let { planError: t, purchaseErrorBlockRef: n, hasSelectedPaymentElementSourceType: r, className: a } = e,
-                { error: s, errorMessage: o } = C({ planError: t, hasSelectedPaymentElementSourceType: r });
+                {
+                    error: s,
+                    errorMessage: o,
+                    errorAction: u,
+                } = E({ planError: t, hasSelectedPaymentElementSourceType: r });
             return null == s
                 ? null
                 : (0, l.jsx)("div", {
                       ref: n,
                       className: a,
-                      children: (0, l.jsx)(i.w, { type: "critical", message: o, role: "alert" }),
+                      children: (0, l.jsx)(i.w, { type: "critical", message: o, role: "alert", action: u }),
                   });
         },
-        j: C,
+        j: E,
     },
 );
