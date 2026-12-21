@@ -6,8 +6,8 @@ var i = n(121197),
     l = n(431725),
     o = n(734057),
     d = n(376943),
-    c = n(308528),
-    u = n(246338),
+    u = n(308528),
+    c = n(246338),
     _ = n(41200),
     E = n(831617),
     f = n(496767),
@@ -57,7 +57,7 @@ async function x(e, t, n) {
                 switch (n) {
                     case M.VV.CONJURE:
                     case M.VV.CONJURE_PROJECT:
-                        return null != i && (0, u.N)(i, "isAccessibleChannelOrThreadPath");
+                        return null != i && (0, c.N)(i, "isAccessibleChannelOrThreadPath");
                     case M.VV.ROLE_SUBSCRIPTIONS:
                         return (0, p.l8)(t, r);
                     case M.VV.SERVER_MONETIZATION_ONBOARDING:
@@ -110,7 +110,7 @@ async function x(e, t, n) {
             return (
                 (null != s ||
                     (await y.A.loadThread(n),
-                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await c.default.openChannel(n)),
+                    null == (s = o.A.getChannel(n)) && t === P.ME && (s = await u.default.openChannel(n)),
                     null != s)) &&
                 (0, v.A)(s)
             );

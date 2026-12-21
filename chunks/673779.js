@@ -965,12 +965,12 @@ var eV = n(446685),
     e2 = n(77729),
     e3 = n(435558),
     e6 = n.n(e3);
-let e8 = [];
-class e5 {
+let e5 = [];
+class e8 {
     bytes = {};
     static create() {
-        let e = new e5();
-        return (e8.push(e), e.record);
+        let e = new e8();
+        return (e5.push(e), e.record);
     }
     record = (e) => {
         if (null != e) {
@@ -3102,17 +3102,17 @@ function t6(e, t, n, i) {
     for (let t of e) r[t] = i[t] - n.baseline[t];
     return r;
 }
-function t8(e, t) {
+function t5(e, t) {
     return (t < e.lastRaw && (e.baseline = 0), (e.lastRaw = t), t - e.baseline);
 }
-function t5(e, t) {
-    return null == t ? ((e.baseline = 0), (e.lastRaw = 0), t) : t8(e, t);
+function t8(e, t) {
+    return null == t ? ((e.baseline = 0), (e.lastRaw = 0), t) : t5(e, t);
 }
 function t4(e, t, n, i) {
     let r = {};
     for (let a of e) {
         let e = n[a];
-        r[a] = null == e ? i?.[a] : t8(t[a], e);
+        r[a] = null == e ? i?.[a] : t5(t[a], e);
     }
     return r;
 }
@@ -3564,8 +3564,8 @@ class ne extends C.A {
             }
         }),
             (this.transportStats = {
-                decryptionFailures: t5(this.transportBaseline.decryptionFailures, e.transport.decryptionFailures),
-                routingFailures: t5(this.transportBaseline.routingFailures, e.transport.routingFailures),
+                decryptionFailures: t8(this.transportBaseline.decryptionFailures, e.transport.decryptionFailures),
+                routingFailures: t8(this.transportBaseline.routingFailures, e.transport.routingFailures),
                 ...t4(tJ, this.transportBaseline, e.transport, this.transportStats),
             }),
             this.appendTargetRates(this.outboundStats, e.transport.availableOutgoingBitrate, t),
@@ -5172,7 +5172,7 @@ class nf extends C.A {
             c.on(O.yq.PingTimeout, this._handlePingTimeout.bind(this)),
             c.on(O.yq.OutboundLossRate, this._handleOutboundLossRate.bind(this)),
             c.on(O.yq.LocalVideoDisabled, this._handleLocalVideoDisabled.bind(this)),
-            c.on(O.yq.Stats, e5.create()),
+            c.on(O.yq.Stats, e8.create()),
             c.on(O.yq.RemoteStreamsReady, this._handleRemoteStreamsReady.bind(this)),
             c.on(O.yq.UsersMerged, this.handleUsersMerged.bind(this)),
             c.on(O.yq.NoiseCancellationError, (e) => {

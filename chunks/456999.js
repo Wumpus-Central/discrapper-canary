@@ -1,83 +1,83 @@
-n.d(t, { A: () => J });
-var l = n(477900),
-    i = n(582128),
-    a = n(503698),
-    r = n.n(a),
-    s = n(707554),
-    o = n(915089),
-    d = n(183555),
-    u = n(735321),
-    c = n(94343),
-    m = n(172218),
-    x = n(704824);
-n(456647);
-var g = n(633075),
-    f = n(451395),
-    h = n(716804),
-    j = n(19333),
-    v = n(855986),
-    p = n(534514),
-    b = n(329921),
-    I = n(834730),
-    E = n(46653),
-    C = n(939496),
-    N = n(527748),
-    A = n(265872),
-    y = n(165862),
-    T = n(477782),
-    _ = n(138134),
-    D = n(939249),
-    k = n(365199),
-    O = n(442433),
-    R = n(627363),
-    M = n(587895),
-    P = n(928658);
-function G(e, t, n) {
-    n?.conjureProjectId != null ? (0, P.r3)({ application: n, entrypoint: "user_profile_widget" }) : (0, P.GJ)(e, t);
+t.d(n, { A: () => q });
+var l = t(477900),
+    i = t(582128),
+    r = t(503698),
+    a = t.n(r),
+    s = t(707554),
+    o = t(915089),
+    d = t(183555),
+    c = t(735321),
+    u = t(94343),
+    g = t(172218),
+    m = t(704824);
+t(456647);
+var x = t(633075),
+    f = t(451395),
+    h = t(716804),
+    p = t(19333),
+    j = t(855986),
+    I = t(534514),
+    v = t(329921),
+    C = t(834730),
+    b = t(46653),
+    A = t(939496),
+    E = t(527748),
+    y = t(265872),
+    N = t(165862),
+    k = t(477782),
+    T = t(138134),
+    D = t(939249),
+    P = t(365199),
+    w = t(442433),
+    R = t(627363),
+    _ = t(587895),
+    M = t(928658);
+function W(e, n, t) {
+    t?.conjureProjectId != null ? (0, M.r3)({ application: t, entrypoint: "user_profile_widget" }) : (0, M.GJ)(e, n);
 }
-var w = n(146587),
-    W = n(216473);
+var O = t(146587),
+    G = t(216473);
 function S(e) {
-    let { widget: t, userId: n, className: a, menuItems: s } = e,
+    let { widget: n, userId: t, className: r, menuItems: s } = e,
         o = i.useRef(null);
     function d() {
-        !(function (e, t) {
-            if (!(t instanceof g.R)) return (0, P.GJ)(e, t);
-            let { applicationId: n } = t;
-            M.A.isHydrated(n)
-                ? G(e, t, M.A.getApplication(n))
-                : R.Ay.fetchApplication(n)
-                      .then(() => G(e, t, M.A.getApplication(n)))
-                      .catch(() => (0, P.GJ)(e, t));
-        })(n, t);
+        !(function (e, n) {
+            if (!(n instanceof x.R)) return (0, M.GJ)(e, n);
+            let { applicationId: t } = n;
+            _.A.isHydrated(t)
+                ? W(e, n, _.A.getApplication(t))
+                : R.Ay.fetchApplication(t)
+                      .then(() => W(e, n, _.A.getApplication(t)))
+                      .catch(() => (0, M.GJ)(e, n));
+        })(t, n);
     }
-    return (0, l.jsx)(A.Y, {
+    return (0, l.jsx)(y.Y, {
         targetElementRef: o,
         align: "top",
         position: "right",
         disablePointerEvents: !1,
         renderPopout: (e) => {
-            let { closePopout: t } = e;
-            return (0, l.jsx)(y.W, {
+            let { closePopout: n } = e;
+            return (0, l.jsx)(N.W, {
                 "data-menu-migrated": !0,
                 navId: "user-profile-widget-context-menu",
                 onClose: () => {
-                    ((0, O.Z_)(), t());
+                    ((0, w.Z_)(), n());
                 },
                 onSelect: () => {},
-                "aria-label": w.intl.string(w.t.xpSHSk),
-                children: (0, l.jsxs)(T.rX, {
+                "aria-label": O.intl.string(O.t.xpSHSk),
+                children: (0, l.jsxs)(k.rX, {
                     children: [
                         s,
                         (0, l.jsx)(
-                            T.Dr,
+                            k.Dr,
                             {
                                 id: "flag-widget",
-                                label: w.intl.string(w.t.D4GvHE),
+                                label: O.intl.string(O.t.D4GvHE),
                                 action: d,
                                 color: "danger",
-                                icon: _.FlagIcon,
-                                leadingAccessory: { type: "icon", icon: _.FlagIcon },
+                                icon: T.FlagIcon,
+                                leadingAccessory: { type: "icon", icon: T.FlagIcon },
                             },
                             "flag-widget",
                         ),
@@ -89,178 +89,178 @@ function S(e) {
             (0, l.jsx)(D.D, {
                 ...e,
                 innerRef: o,
-                "aria-label": w.intl.string(w.t.xpSHSk),
-                className: r()(W.x, a),
-                children: (0, l.jsx)(k.MoreHorizontalIcon, { size: "sm", color: "currentColor" }),
+                "aria-label": O.intl.string(O.t.xpSHSk),
+                className: a()(G.x, r),
+                children: (0, l.jsx)(P.MoreHorizontalIcon, { size: "sm", color: "currentColor" }),
             }),
     });
 }
-var U = n(948939);
-function L(e) {
+var L = t(948939);
+function H(e) {
     let {
-            userId: t,
-            headingId: n,
+            userId: n,
+            headingId: t,
             widget: i,
-            disableInteraction: a = !1,
+            disableInteraction: r = !1,
             title: s,
             subtitle: o,
             actionButtons: d = [],
-            className: u,
-            additionalMenuItems: c,
+            className: c,
+            additionalMenuItems: u,
         } = e,
-        m = (0, N.Z)(i.id),
-        { primaryColor: x } = (0, C.E)();
+        g = (0, E.Z)(i.id),
+        { primaryColor: m } = (0, A.E)();
     return (0, l.jsxs)("div", {
-        className: r()(U.U1, u),
+        className: a()(L.U1, c),
         children: [
             (0, l.jsxs)("div", {
-                className: U.DD,
+                className: L.DD,
                 children: [
-                    (0, l.jsxs)(p.D, {
+                    (0, l.jsxs)(I.D, {
                         variant: "heading-xs/medium",
                         color: "text-default",
-                        id: n,
-                        className: U.$D,
+                        id: t,
+                        className: L.$D,
                         children: [
                             s,
-                            m &&
+                            g &&
                                 null != s &&
-                                (0, l.jsx)(b.N, {
-                                    variant: null != x ? "neutral" : "primary",
-                                    className: U.Pf,
-                                    "aria-label": w.intl.string(w.t.ceMCll),
+                                (0, l.jsx)(v.N, {
+                                    variant: null != m ? "neutral" : "primary",
+                                    className: L.Pf,
+                                    "aria-label": O.intl.string(O.t.ceMCll),
                                 }),
                         ],
                     }),
-                    null != o && (0, l.jsx)(I.E, { variant: "body-xs/normal", color: "text-subtle", children: o }),
+                    null != o && (0, l.jsx)(C.E, { variant: "body-xs/normal", color: "text-subtle", children: o }),
                 ],
             }),
-            (0, l.jsx)(H, { widget: i, actionButtons: d, disabledInteraction: a, userId: t, additionalMenuItems: c }),
+            (0, l.jsx)(U, { widget: i, actionButtons: d, disabledInteraction: r, userId: n, additionalMenuItems: u }),
         ],
     });
 }
-function H(e) {
-    let { widget: t, actionButtons: n, disabledInteraction: i, userId: a, additionalMenuItems: r } = e,
-        s = (0, v.bG)([E.default], () => E.default.getId());
+function U(e) {
+    let { widget: n, actionButtons: t, disabledInteraction: i, userId: r, additionalMenuItems: a } = e,
+        s = (0, j.bG)([b.default], () => b.default.getId());
     return i
         ? null
-        : null != n && n.length > 0
-          ? (0, l.jsx)("div", { className: U.o1, children: n })
-          : s !== a
+        : null != t && t.length > 0
+          ? (0, l.jsx)("div", { className: L.o1, children: t })
+          : s !== r
             ? (0, l.jsx)("div", {
-                  className: U.o1,
+                  className: L.o1,
                   children: (0, l.jsx)(S, {
-                      widget: t,
-                      userId: a,
-                      className: U.AQ,
-                      menuItems: null != r ? [r] : void 0,
+                      widget: n,
+                      userId: r,
+                      className: L.AQ,
+                      menuItems: null != a ? [a] : void 0,
                   }),
               })
             : null;
 }
-var B = n(192),
-    F = n(518477),
-    z = n(223503);
+var F = t(192),
+    z = t(518477),
+    B = t(223503);
 function K(e) {
-    let { index: t, widget: n, additionalManageWidgetMenuItems: a, children: s, getWidth: d } = e,
-        c = i.useRef(null),
-        m = i.useRef(null),
-        { registerManageWidgetButtonRef: x, manageFocusOnReorder: g } = (0, B.r)(),
-        h = n.getUniqueKey();
+    let { index: n, widget: t, additionalManageWidgetMenuItems: r, children: s, getWidth: d } = e,
+        u = i.useRef(null),
+        g = i.useRef(null),
+        { registerManageWidgetButtonRef: m, manageFocusOnReorder: x } = (0, F.r)(),
+        h = t.getUniqueKey();
     i.useLayoutEffect(() => {
-        let e = x(n.type, h);
-        return (e(c.current), () => e(null));
-    }, [x, n.type, h]);
-    let v = i.useMemo(() => n.id ?? (0, o.Ld)(), [n.id]),
-        { isDragging: p, dragSourcePosition: b } = (0, f.gY)({
-            dragRef: c,
-            dropRef: m,
-            index: t,
+        let e = m(t.type, h);
+        return (e(u.current), () => e(null));
+    }, [m, t.type, h]);
+    let j = i.useMemo(() => t.id ?? (0, o.Ld)(), [t.id]),
+        { isDragging: I, dragSourcePosition: v } = (0, f.gY)({
+            dragRef: u,
+            dropRef: g,
+            index: n,
             listType: "WIDGETS",
             itemType: "WIDGET",
-            itemId: v,
-            itemPreviewProps: { widget: n, getWidth: d },
-            onReorder: u.R_,
-            onEnd: () => g(n.type),
+            itemId: j,
+            itemPreviewProps: { widget: t, getWidth: d },
+            onReorder: c.R_,
+            onEnd: () => x(t.type),
         }),
-        I = null != b,
-        E = I && t < b,
-        C = I && t > b;
+        C = null != v,
+        b = C && n < v,
+        A = C && n > v;
     return (0, l.jsxs)("div", {
-        ref: m,
-        className: r()(z.wX, { [z.A]: E, [z.Ze]: C, [z.Id]: p }),
-        "aria-label": w.intl.formatToPlainString(w.t.YLczh4, { positionNumber: t + 1 }),
-        children: [(0, l.jsx)(j.A, { buttonRef: c, widget: n, className: z.vn, additionalMenuItems: a }), s],
+        ref: g,
+        className: a()(B.wX, { [B.A]: b, [B.Ze]: A, [B.Id]: I }),
+        "aria-label": O.intl.formatToPlainString(O.t.YLczh4, { positionNumber: n + 1 }),
+        children: [(0, l.jsx)(p.A, { buttonRef: u, widget: t, className: B.vn, additionalMenuItems: r }), s],
     });
 }
-function J(e) {
+function q(e) {
     let {
-            userId: t,
-            widget: n,
-            children: a,
-            allowEditing: u,
+            userId: n,
+            widget: t,
+            children: r,
+            allowEditing: c,
             disableInteraction: f,
-            className: j,
-            index: v,
-            trailingContent: p,
-            headerTitle: b,
-            headerSubtitle: I,
-            headerActionButtons: E,
-            headerClassName: C,
-            additionalManageWidgetMenuItems: N,
-            labelId: A,
+            className: p,
+            index: j,
+            trailingContent: I,
+            headerTitle: v,
+            headerSubtitle: C,
+            headerActionButtons: b,
+            headerClassName: A,
+            additionalManageWidgetMenuItems: E,
+            labelId: y,
         } = e,
-        y = (0, o.GV)(),
-        T = i.useRef(null),
-        _ = (0, h.g)(),
+        N = (0, o.GV)(),
+        k = i.useRef(null),
+        T = (0, h.g)(),
         { trackUserProfileAction: D } = (0, d.NJ)(),
-        k = (function (e) {
-            let { widget: t, onAction: n } = e,
-                [l, a] = (0, i.useState)(!1),
-                r = t instanceof g.R ? t.applicationId : null,
-                { fetched: s } = (0, x.U)(r),
+        P = (function (e) {
+            let { widget: n, onAction: t } = e,
+                [l, r] = (0, i.useState)(!1),
+                a = n instanceof x.R ? n.applicationId : null,
+                { fetched: s } = (0, m.U)(a),
                 o = (0, i.useCallback)(
                     (e) => {
-                        e && (n({ action: "VIEW_WIDGET", ...t.getProfileAnalyticsOptions() }), a(!0));
+                        e && (t({ action: "VIEW_WIDGET", ...n.getProfileAnalyticsOptions() }), r(!0));
                     },
-                    [n, t],
+                    [t, n],
                 );
-            return (0, m.K)(o, void 0, !l && (null == r || s));
-        })({ widget: n, onAction: D }),
-        O = _ === n.type || (null != n.id && _ === (0, F.LT)(n.id));
-    (0, c.A)(k, O);
-    let R = u && null != v && !f;
-    function M() {
+            return (0, g.K)(o, void 0, !l && (null == a || s));
+        })({ widget: t, onAction: D }),
+        w = T === t.type || (null != t.id && T === (0, z.LT)(t.id));
+    (0, u.A)(P, w);
+    let R = c && null != j && !f;
+    function _() {
         return (0, l.jsxs)("div", {
-            ref: T,
-            className: r()(z.kL, j),
+            ref: k,
+            className: a()(B.kL, p),
             children: [
-                (0, l.jsx)(L, {
-                    userId: t,
-                    headingId: y,
-                    title: b,
-                    subtitle: I,
-                    actionButtons: E,
-                    widget: n,
+                (0, l.jsx)(H, {
+                    userId: n,
+                    headingId: N,
+                    title: v,
+                    subtitle: C,
+                    actionButtons: b,
+                    widget: t,
                     disableInteraction: f,
-                    className: C,
-                    additionalMenuItems: N,
+                    className: A,
+                    additionalMenuItems: E,
                 }),
-                (0, l.jsxs)(s.F, { children: [a, p] }),
+                (0, l.jsxs)(s.F, { children: [r, I] }),
             ],
         });
     }
     return (0, l.jsx)("section", {
-        ref: k,
-        "aria-labelledby": A ?? y,
+        ref: P,
+        "aria-labelledby": y ?? N,
         children: R
             ? (0, l.jsx)(K, {
-                  index: v ?? 0,
-                  widget: n,
-                  getWidth: () => T.current?.offsetWidth,
-                  additionalManageWidgetMenuItems: N,
-                  children: M(),
+                  index: j ?? 0,
+                  widget: t,
+                  getWidth: () => k.current?.offsetWidth,
+                  additionalManageWidgetMenuItems: E,
+                  children: _(),
               })
-            : M(),
+            : _(),
     });
 }

@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(933958),
     o = n(587895),
     d = n(309698),
-    c = n(717125),
-    u = n(473529),
+    u = n(717125),
+    c = n(473529),
     _ = n(698441),
     E = n(164956),
     f = n(855986),
@@ -263,7 +263,7 @@ class ei {
             (this.optedInChannels =
                 S.Ay.getOptedInChannelsWithPendingUpdates(this.id) ?? S.Ay.getOptedInChannels(this.id)),
             (this.optInEnabled = (0, P.WW)(this.id)),
-            (this.hideResourceChannels = (0, u.K)(this.id)),
+            (this.hideResourceChannels = (0, c.K)(this.id)),
             (this.favoriteChannelIds = new Set(S.Ay.getGuildFavorites(this.id) ?? [])),
             (this.suggestedFavoriteChannelId = L.getSuggestedChannelId(this.id)),
             (this.collapsedCategoryIds = F.A.getCollapsedCategories()));
@@ -278,7 +278,7 @@ class ei {
             let t = i[e];
             t.type === Q.rbe.GUILD_CATEGORY && ((l[t.id] = t), (d[t.id] = []));
         }
-        let c = [],
+        let u = [],
             _ = [],
             E = [],
             f = this.initializationData;
@@ -290,7 +290,7 @@ class ei {
                     continue;
                 }
                 (eN(this, t, f)
-                    ? c.push(t)
+                    ? u.push(t)
                     : (t.type === Q.rbe.GUILD_VOICE || t.type === Q.rbe.GUILD_STAGE_VOICE) &&
                       (null != t.parent_id && null != l[t.parent_id] && _.push(l[t.parent_id]), _.push(t)),
                     null != t.parent_id && t.parent_id in d ? d[t.parent_id].push(t) : o.push(t));
@@ -301,10 +301,10 @@ class ei {
             (this.favoritesSectionNumber = 2),
             (this.noParentCategory = new ea(this, o, f)),
             (this.favoritesCategory = new el(this, f)),
-            (this.recentsCategory = m.get("enable_recently_active") ? new eo(this, i, f) : new ed(this, c, f)),
-            (this.voiceChannelsCategory = new ec(this, _, l, f)),
+            (this.recentsCategory = m.get("enable_recently_active") ? new eo(this, i, f) : new ed(this, u, f)),
+            (this.voiceChannelsCategory = new eu(this, _, l, f)),
             (this.guildActionSection = new e_(t, E.length > 0)),
-            (this.channelNoticeSection = new eu(n)),
+            (this.channelNoticeSection = new ec(n)),
             r()(!("null" in this.categories), "somehow a null got into categories"),
             (this.voiceChannelsSectionNumber = 5 + s().size(this.categories)));
     }
@@ -436,13 +436,13 @@ class ei {
             return [{ section: s().findIndex(this.getSortedNamedCategories(), (e) => e.id === i?.id) + 5 }];
         let o = this.getCategory(i),
             d = o instanceof ea ? 4 : this.getSortedNamedCategories().indexOf(o) + 5,
-            c = o.getShownChannelIds().indexOf(i.id);
-        if (d >= 0 && c >= 0) {
+            u = o.getShownChannelIds().indexOf(i.id);
+        if (d >= 0 && u >= 0) {
             let t = r ? o.channels[i.id].threadIds.indexOf(e) : 0;
-            n.push({ section: d, row: c, threadOffset: t });
+            n.push({ section: d, row: u, threadOffset: t });
         }
-        let u = this.voiceChannelsCategory.getShownChannelIds().indexOf(i.id);
-        return (u >= 0 && n.push({ section: this.voiceChannelsSectionNumber, row: u }), n);
+        let c = this.voiceChannelsCategory.getShownChannelIds().indexOf(i.id);
+        return (c >= 0 && n.push({ section: this.voiceChannelsSectionNumber, row: c }), n);
     }
     getCategory(e) {
         return null != e.parent_id && e.parent_id in this.categories
@@ -796,7 +796,7 @@ class ed extends er {
         return this.shownChannelIds;
     }
 }
-class ec extends er {
+class eu extends er {
     categoriesById;
     hiddenChannelIds = null;
     constructor(e, t, n, i) {
@@ -866,7 +866,7 @@ class ec extends er {
         return null;
     }
 }
-class eu {
+class ec {
     rows;
     constructor(e) {
         this.rows = e;
@@ -957,7 +957,7 @@ class ef extends eE {
         } = e;
         if (!H.A.can(Z.xB.VIEW_CHANNEL, this.record)) {
             if (this.id === n) return { renderLevel: 4, threadIds: [] };
-            else if (!c.A.isChannelGatedAndVisible(this.record.guild_id, this.record.id))
+            else if (!u.A.isChannelGatedAndVisible(this.record.guild_id, this.record.id))
                 return { renderLevel: 1, threadIds: [] };
         }
         let a = this.record.parent_id,
@@ -965,8 +965,8 @@ class ef extends eE {
         if (eT(l, this.record)) return { renderLevel: 1, threadIds: [] };
         let o = t?.id === this.id || n === this.id,
             d = null != t && t.isThread() && t.parent_id === this.id,
-            u = (o || d || (!this.category.isCollapsed && !this.isMuted) ? i[this.id] : r[this.id]) ?? {},
-            _ = eg(this.record, u, t, n, l.hideMutedChannels);
+            c = (o || d || (!this.category.isCollapsed && !this.isMuted) ? i[this.id] : r[this.id]) ?? {},
+            _ = eg(this.record, c, t, n, l.hideMutedChannels);
         return this.id !== l.moderatorReportChannelId || l.moderatorReportChannelEnabled
             ? l.optInEnabled && l.hideResourceChannels && this.record.hasFlag(J.lx.IS_GUILD_RESOURCE_CHANNEL)
                 ? { renderLevel: o ? 4 : 1, threadIds: _ }

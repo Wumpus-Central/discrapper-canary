@@ -7,8 +7,8 @@ var a = n(336934),
 n(434564);
 var o = n(71393),
     d = n(287809),
-    c = n(178368),
-    u = n(166403);
+    u = n(178368),
+    c = n(166403);
 (n(255438), n(403362), n(975571));
 var _ = n(927578);
 n(856383);
@@ -65,17 +65,17 @@ function y(e) {
             I5: y,
             Nc: function (e) {
                 let { fractionalState: t } = e,
-                    n = u.A.getPremiumTypeSubscription(),
+                    n = c.A.getPremiumTypeSubscription(),
                     i = d.default.getCurrentUser();
-                c.A.hasFetched || c.A.isFetching || (0, s.CD)();
-                let r = C(c.A.boostSlots),
+                u.A.hasFetched || u.A.isFetching || (0, s.CD)();
+                let r = C(u.A.boostSlots),
                     a = n?.isPausedOrPausePending,
                     l = r.length > 0;
                 if (a && t === f.xc.NONE && !l) return h.intl.string(h.t.mOWsF1);
                 if (i?.isPremiumGroupMember())
                     return h.intl.formatToPlainString(I.default["5xN/C1"], { premiumGroupProductName: (0, A.DP)() });
                 let { numAvailableGuildBoostSlots: o, numCanceledGuildBoostSlots: p } = Object.values(
-                    c.A.boostSlots,
+                    u.A.boostSlots,
                 ).reduce(
                     (e, t) => (
                         y(t) && e.numCanceledGuildBoostSlots++,

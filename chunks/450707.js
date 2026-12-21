@@ -29,8 +29,8 @@ n.d(
                         isUnusableRoleSubscriptionEmoji: s,
                         isDiscoverable: o,
                         emojiComesFromCurrentGuild: d,
-                        userIsRoleSubscriber: c,
-                        isRoleSubscriptionEmoji: u,
+                        userIsRoleSubscriber: u,
+                        isRoleSubscriptionEmoji: c,
                         shouldHideRoleSubscriptionCTA: _,
                         onOpenPremiumSettings: E,
                     } = e;
@@ -38,11 +38,11 @@ n.d(
                         ? l.intl.formatToPlainString(l.t.uERlTd, { appName: n.name })
                         : i
                           ? a
-                              ? u
+                              ? c
                                   ? _ && s
                                       ? l.intl.string(l.t.xFb68j)
                                       : s
-                                        ? c
+                                        ? u
                                             ? l.intl.string(l.t.vLklfF)
                                             : l.intl.string(l.t["g8i/bf"])
                                         : l.intl.string(l.t.Eoynp0)
@@ -56,7 +56,7 @@ n.d(
                             ? _ && s
                                 ? l.intl.string(l.t.xFb68j)
                                 : s
-                                  ? c
+                                  ? u
                                       ? l.intl.string(l.t.vLklfF)
                                       : l.intl.string(l.t["g8i/bf"])
                                   : d

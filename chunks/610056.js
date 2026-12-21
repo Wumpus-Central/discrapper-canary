@@ -1,6 +1,6 @@
 (n.d(t, {
-    OAuth2AuthorizeModal: () => e5,
-    k: () => e8,
+    OAuth2AuthorizeModal: () => e8,
+    k: () => e5,
     getOAuth2AuthorizeProps: () => tr,
     openOAuth2Modal: () => ti,
     openOAuth2ModalWithCreateGuildModal: () => tn,
@@ -626,7 +626,7 @@ let e6 = (0, F.Fe)({
         ]).then(n.bind(n, 991054)),
     webpackId: 991054,
 });
-function e8() {
+function e5() {
     let e = (0, l.zy)(),
         t = r.useMemo(() => (0, Z._)(e.search), [e.search]);
     (0, P.A)();
@@ -714,7 +714,7 @@ function e8() {
     }
     return (0, i.jsx)(eZ.$, {
         removeChildWrapper: !0,
-        children: (0, i.jsx)(e5, {
+        children: (0, i.jsx)(e8, {
             transitionState: I.i.ENTERED,
             ...t,
             showLogout: !0,
@@ -723,7 +723,7 @@ function e8() {
         }),
     });
 }
-function e5(e) {
+function e8(e) {
     let {
             label: t,
             title: n,
@@ -944,8 +944,8 @@ function te(e) {
             return { requestedScopes: t, accountScopes: n };
         }, [eq?.scopes, b, e$]),
         e2 = r.useMemo(() => (e$ ? E.iu(eq?.permissions ?? 0) : P) ?? Q.x3, [eq?.permissions, P, e$]),
-        e8 = r.useRef(!1),
-        [e5, te] = r.useState(ed ?? []),
+        e5 = r.useRef(!1),
+        [e8, te] = r.useState(ed ?? []),
         [tt, tn] = r.useState(null != ed && ed.length > 0);
     ((0, d.Ay)(() => {
         let e = $.default.getAnalyticsToken();
@@ -954,10 +954,10 @@ function te(e) {
             : (0, L.rQ)({ withAnalyticsToken: !0 }).catch(et.tEg);
     }),
         r.useEffect(() => {
-            if (!e8.current && null == ed) {
+            if (!e5.current && null == ed) {
                 if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
                 !(async function () {
-                    e8.current = !0;
+                    e5.current = !0;
                     try {
                         let { disclosures: e, allAcked: t } = await (0, w.vG)(f);
                         (tn(!t), te(e));
@@ -966,7 +966,7 @@ function te(e) {
                         if (401 === e) return void (0, er.Vh)(eA, "oauth2_error_failed_disclosures");
                         eN(Error(null != t.message ? t.message : `${Object.keys(t)[0]}: ${Object.values(t)[0]}`));
                     } finally {
-                        e8.current = !1;
+                        e5.current = !1;
                     }
                 })();
             }
@@ -998,7 +998,7 @@ function te(e) {
                         guildId: eY === c.b.GUILD_INSTALL && null != eD ? eD : void 0,
                         channelId: eY === c.b.GUILD_INSTALL && null != eP ? eP : void 0,
                     });
-                    if ((e && (await (0, w.Yx)(f, e5)), null != q))
+                    if ((e && (await (0, w.Yx)(f, e8)), null != q))
                         (q({ application: eI?.application, location: n.location, guild: eW, scopes: eQ, canceled: t }),
                             eo?.());
                     else if (null != n.location) {
@@ -1016,12 +1016,12 @@ function te(e) {
                         eO(!1));
                 }
             },
-            [ee, q, eI?.application, eW, eo, f, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e5],
+            [ee, q, eI?.application, eW, eo, f, eQ, h, I, p, m, T, S, e2, ew, eD, eY, eE, eP, e8],
         ),
         ta = r.useRef(!1),
         ts = r.useCallback(async () => {
             if (!$.default.isAuthenticated()) return void (0, er.Vh)(eA, "oauth2_error_not_authenticated");
-            if (!e8.current && !ta.current) {
+            if (!e5.current && !ta.current) {
                 ta.current = !0;
                 try {
                     var e;
@@ -1242,7 +1242,7 @@ function te(e) {
                 (0, i.jsx)(em, {
                     application: eI.application,
                     scopes: eQ,
-                    disclosures: e5,
+                    disclosures: e8,
                     redirectUri: eI.redirect_uri ?? null,
                     approximateGuildCount: void 0 !== e ? e : null,
                     isEmbeddedFlow: W,
@@ -1322,7 +1322,7 @@ function tn(e, t) {
     (0, H._9)() ? B.A.openCreateGuildModal({ onSuccess: (n) => ti({ ...e, guildId: n }, t) }) : ti(e, t);
 }
 function ti(e, t) {
-    (0, O.qf)((t) => (0, i.jsx)(e5, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
+    (0, O.qf)((t) => (0, i.jsx)(e8, { ...t, ...e, callback: tt.bind(null, e) }), { onCloseCallback: t });
 }
 function tr(e) {
     let { hostname: t = "", host: n, pathname: i, search: r } = J.A.toURLSafe(e) ?? {};

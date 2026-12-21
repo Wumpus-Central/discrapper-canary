@@ -6,8 +6,8 @@ var i = n(240810),
     l = n(391048),
     o = n(158032),
     d = n(998312),
-    c = n(969935),
-    u = n(590180),
+    u = n(969935),
+    c = n(590180),
     _ = n(61750),
     E = n(573359),
     f = n(412260),
@@ -550,8 +550,8 @@ function g(e) {
                                     s.h.dispatch({ type: "PREMIUM_PAYMENT_MODAL_CLOSE", didSucceed: e }),
                                     e && null != X && z.endDate >= new Date())
                                 ) {
-                                    await (0, c.RE)(X);
-                                    let e = u.A.getProduct(X);
+                                    await (0, u.RE)(X);
+                                    let e = c.A.getProduct(X);
                                     null != e &&
                                         (0, _.A)({
                                             product: e,

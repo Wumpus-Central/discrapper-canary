@@ -1,7 +1,7 @@
 var n = r(582128),
     a = r(770178),
     l = r(611136);
-let s = { 1: l.Bp, 2: l.II, 3: l.B6, 4: l.IX, 5: l.Bj };
+let i = { 1: l.Bp, 2: l.II, 3: l.B6, 4: l.IX, 5: l.Bj };
 r.d(
     t,
     {},
@@ -15,7 +15,7 @@ r.d(
             return { ref: (0, a.w)(r, [], { fireOnMount: !0 }), columns: e };
         },
         o: function (e) {
-            return s[e];
+            return i[e];
         },
     },
 );

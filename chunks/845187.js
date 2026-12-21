@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(834730),
     o = n(817281),
     d = n(429913),
-    c = n(143133),
-    u = n(129230),
+    u = n(143133),
+    c = n(129230),
     _ = n(253400),
     E = n(652215),
     f = n(146587),
@@ -27,12 +27,12 @@ n.d(
                 (p &&
                     ((e = "permanent"),
                     o.Ay.updatedUnsyncedSettings({ disableActivityHardwareAccelerationPrompt: !0 })),
-                    u.default.track(E.HAw.MODAL_DISMISSED, { type: h, dismiss_type: e }),
+                    c.default.track(E.HAw.MODAL_DISMISSED, { type: h, dismiss_type: e }),
                     await I());
             }
             return (
                 r.useEffect(() => {
-                    u.default.track(E.HAw.OPEN_MODAL, { type: h });
+                    c.default.track(E.HAw.OPEN_MODAL, { type: h });
                 }, []),
                 (0, i.jsx)(a.a, {
                     size: "md",
@@ -43,7 +43,7 @@ n.d(
                     actionBarInput: (0, i.jsx)(s.S, {
                         checked: p,
                         onChange: () => m(!p),
-                        label: f.intl.string((0, c.dU)(f.t["5E9SB9"], A.default["2gSvVx"])),
+                        label: f.intl.string((0, u.dU)(f.t["5E9SB9"], A.default["2gSvVx"])),
                         labelType: "secondary",
                     }),
                     actions: [
@@ -52,7 +52,7 @@ n.d(
                             variant: "primary",
                             text: f.intl.string(f.t["/wlDqi"]),
                             onClick: async function () {
-                                (u.default.track(E.HAw.ACTIVITY_ENABLE_HARDWARE_ACCELERATION, { application_id: t }),
+                                (c.default.track(E.HAw.ACTIVITY_ENABLE_HARDWARE_ACCELERATION, { application_id: t }),
                                     _.Ay.setEnableHardwareAcceleration(!0),
                                     await S());
                             },

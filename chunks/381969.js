@@ -6,8 +6,8 @@ var l = n(477900),
     s = n(164636),
     a = n(554146),
     u = n(149468),
-    d = n(826673),
-    c = n(440293),
+    c = n(826673),
+    d = n(440293),
     v = n(599941),
     f = n(960253),
     p = n(164956),
@@ -30,12 +30,12 @@ n.d(
                 o = (0, s.bG)([_.A], () => _.A.getGuild(i)),
                 x = (0, s.bG)([p.A], () => p.A.isViewingServerShop(i)),
                 R = (0, h.P)(o),
-                j = (0, c.w)(i),
+                j = (0, d.w)(i),
                 P = o?.features.has(I.GuildFeatures.PRODUCTS_AVAILABLE_FOR_PURCHASE) === !0,
                 L = (0, f.Oh)(o?.id),
                 T = L && j,
                 b = (0, v.Tq)(i)?.server_shop_tab_order,
-                { categoryTabs: y, defaultInitialTab: N } = r.useMemo(() => {
+                { categoryTabs: N, defaultInitialTab: y } = r.useMemo(() => {
                     let e = [],
                         t = C.B.GUILD_SHOP_FULL_PREVIEW;
                     return (
@@ -53,7 +53,7 @@ n.d(
                         { categoryTabs: e, defaultInitialTab: t }
                     );
                 }, [x, P, L, b, R]);
-            n = n ?? N;
+            n = n ?? y;
             let [O, D] = r.useState(n),
                 M = (R && !T) || O === C.B.GUILD_PRODUCTS_PREVIEW;
             r.useEffect(() => {
@@ -61,7 +61,7 @@ n.d(
             }, [n]);
             let U = r.useCallback(
                     (e) => {
-                        (0, d.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
+                        (0, c.Dr)(a.M.SERVER_SHOP_PHANTOM_PREVIEW);
                         let t = { ...(0, u.H$)(i) };
                         (O === C.B.GUILD_PRODUCTS_PREVIEW
                             ? (e.stopPropagation(),
@@ -77,11 +77,11 @@ n.d(
                     () => ({
                         selectedTab: O,
                         setSelectedTab: D,
-                        categoryTabs: y,
+                        categoryTabs: N,
                         isPhantomPreview: M,
                         handlePreviewDismiss: U,
                     }),
-                    [O, y, M, U],
+                    [O, N, M, U],
                 );
             return (0, l.jsx)(w.Provider, { value: H, children: t });
         },

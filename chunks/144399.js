@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(559106),
     o = n(663417),
     d = n(625180),
-    c = n(828936),
-    u = n(334414),
+    u = n(828936),
+    c = n(334414),
     _ = n(146587),
     E = n(762653),
     f = n(959760);
@@ -22,7 +22,7 @@ function A(e) {
                     type: "button",
                     className: f.$I,
                     onClick: t,
-                    children: (0, i.jsx)("span", { className: f.Ln, children: _.intl.string(u.default["93nLLM"]) }),
+                    children: (0, i.jsx)("span", { className: f.Ln, children: _.intl.string(c.default["93nLLM"]) }),
                 }),
             }),
             (0, i.jsx)("div", {
@@ -34,7 +34,7 @@ function A(e) {
                         className: f.hQ,
                         onClick: t,
                         children: [
-                            (0, i.jsx)("span", { className: f.vE, children: _.intl.string(u.default["9091U0"]) }),
+                            (0, i.jsx)("span", { className: f.vE, children: _.intl.string(c.default["9091U0"]) }),
                             (0, i.jsx)(o.RefreshIcon, { size: "md", color: "currentColor", className: f.t3 }),
                         ],
                     }),
@@ -49,7 +49,7 @@ n.d(
     {
         A: function (e) {
             let { frameId: t } = e,
-                n = (0, c.l)(t),
+                n = (0, u.l)(t),
                 a = r.useCallback(
                     (e) => {
                         (e.stopPropagation(), d.A.refreshProxyTicket(t, { refresh: !0 }));

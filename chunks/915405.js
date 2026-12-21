@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(855986),
     o = n(331322),
     d = n(287172),
-    c = n(834730),
-    u = n(28863),
+    u = n(834730),
+    c = n(28863),
     _ = n(830215),
     E = n(976860),
     f = n(287809),
@@ -54,7 +54,7 @@ function g(e) {
                         stateMachine: "State Machine 1",
                         className: m.jw,
                     }),
-                    (0, i.jsx)(c.E, {
+                    (0, i.jsx)(u.E, {
                         variant: "body-lg/medium",
                         color: "text-overlay-light",
                         className: m.h_,
@@ -64,12 +64,12 @@ function g(e) {
             }),
             (0, i.jsx)("div", {
                 className: `${m.qr} ${m.vx}`,
-                children: (0, i.jsx)(c.E, {
+                children: (0, i.jsx)(u.E, {
                     variant: "body-sm/medium",
                     color: "text-subtle",
                     children: A.intl.format(p.default.iqeKDz, {
                         username: s,
-                        loginHook: (e, t) => (0, i.jsx)(u.Anchor, { onClick: T, children: e }, t),
+                        loginHook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: T, children: e }, t),
                     }),
                 }),
             }),

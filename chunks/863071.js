@@ -1,4 +1,4 @@
-l.d(t, { pl: () => p, mU: () => h, ON: () => g });
+l.d(t, { pl: () => m, mU: () => h, ON: () => g });
 var n = l(478676),
     r = l.n(n);
 let i = "conjure://",
@@ -18,7 +18,7 @@ function h(e) {
 function g(e) {
     return e.includes(i) ? e.replace(d, (e, t, l, n, r) => (null != t ? t : f(n ?? r ?? ""))) : e;
 }
-function p(e) {
+function m(e) {
     return {
         order: r().defaultRules.autolink.order - 0.5,
         requiredFirstCharacters: ["[", "<", "c"],

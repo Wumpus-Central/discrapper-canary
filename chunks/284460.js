@@ -1,25 +1,25 @@
-n.d(t, { hO: () => g });
-var l = n(435558),
-    i = n.n(l),
-    a = n(826059),
-    r = n(478676),
-    s = n.n(r),
-    o = n(182490);
+t.d(n, { hO: () => x });
+var l = t(435558),
+    i = t.n(l),
+    r = t(826059),
+    a = t(478676),
+    s = t.n(a),
+    o = t(182490);
 let d = {
     ...s().defaultRules.image,
     order: s().defaultRules.link.order - 0.5,
     requiredFirstCharacters: ["!"],
     parse: (e) => ({ type: o.D.TEXT, content: e[0] }),
 };
-var u = n(862316),
-    c = n(605275);
-let m = (0, n(551965).A)([
-        i().pick(c.Ay.RULES, ["text", "link"]),
+var c = t(862316),
+    u = t(605275);
+let g = (0, t(551965).A)([
+        i().pick(u.Ay.RULES, ["text", "link"]),
         { image: d },
-        (0, u.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
+        (0, c.Ay)({ enableBuildOverrides: !1, mustConfirmExternalLink: !0, enableEmojiClick: !1, emojiFocusable: !1 }),
     ]),
-    x = a.aV(m);
-function g(e, t) {
-    return x(e, !0, { allowLinks: !0, ...t });
+    m = r.aV(g);
+function x(e, n) {
+    return m(e, !0, { allowLinks: !0, ...n });
 }
-a.X(m);
+r.X(g);

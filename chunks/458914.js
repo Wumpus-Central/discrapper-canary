@@ -6,8 +6,8 @@ var i = n(139033),
     l = n(453771),
     o = n(125584),
     d = n(474090),
-    c = n(553625),
-    u = n(409481),
+    u = n(553625),
+    c = n(409481),
     _ = n(346293),
     E = n(292348),
     f = n(652215),
@@ -29,7 +29,7 @@ function T(e) {
             E,
             T,
             N = (0, l.o2)(n),
-            C = (0, u.C)(N),
+            C = (0, c.C)(N),
             O =
                 ((E = (e = t.items ?? []).map((e) => e.preCompressionSize)),
                 {
@@ -60,7 +60,7 @@ function T(e) {
             (0, r.zV)(f.HAw.FILE_UPLOAD_ALERT_VIEWED, {
                 channel_id: I(t),
                 guild_id: n,
-                alert_type: c.Y.OVER_MAX_SIZE,
+                alert_type: u.Y.OVER_MAX_SIZE,
                 num_attachments: O.numAttachments,
                 total_attachment_size: t.currentSize > 0 ? t.currentSize : O.postCompressionAggregateSize,
                 has_image: t.hasImage,

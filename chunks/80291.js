@@ -1,33 +1,33 @@
-var l = n(582128),
-    i = n(388664),
-    a = n(384739);
-n.d(
-    t,
+var l = t(582128),
+    i = t(388664),
+    r = t(384739);
+t.d(
+    n,
     {},
     {
         A: function (e) {
-            let [t, n] = l.useState(!1),
-                r = l.useRef(!0);
+            let [n, t] = l.useState(!1),
+                a = l.useRef(!0);
             l.useEffect(
                 () => (
-                    (r.current = !0),
+                    (a.current = !0),
                     () => {
-                        r.current = !1;
+                        a.current = !1;
                     }
                 ),
                 [],
             );
             let s = l.useCallback(() => {
-                t ||
+                n ||
                     null == e ||
-                    (n(!0),
-                    (0, a.i)(e)
+                    (t(!0),
+                    (0, r.i)(e)
                         .then(i.A)
                         .finally(() => {
-                            r.current && n(!1);
+                            a.current && t(!1);
                         }));
-            }, [e, t]);
-            return { pending: t, refresh: s };
+            }, [e, n]);
+            return { pending: n, refresh: s };
         },
     },
 );

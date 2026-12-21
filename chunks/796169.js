@@ -7,8 +7,8 @@ var r = n(192308),
     l = n(995802),
     o = n(673953),
     d = n(46653),
-    c = n(723702);
-let u = (0, n(945810).mj)({
+    u = n(723702);
+let c = (0, n(945810).mj)({
     name: "2026-10-conjure-clips-library",
     kind: "user",
     defaultConfig: { enabled: !1 },
@@ -22,8 +22,8 @@ let A = new WeakMap(),
     I = d.default.getId();
 function p(e) {
     let { iframeId: t } = (0, l.Ay)(e);
-    if (!u.getConfig({ location: "conjureLocalClips" }).enabled) return "permission_denied";
-    if (!(0, c.xl)() || a.A.clips?.getClipProtocolURLFromPath == null) return "unsupported";
+    if (!c.getConfig({ location: "conjureLocalClips" }).enabled) return "permission_denied";
+    if (!(0, u.xl)() || a.A.clips?.getClipProtocolURLFromPath == null) return "unsupported";
     let n = d.default.getId();
     if (null == n) return "permission_denied";
     let i = A.get(e);
@@ -39,16 +39,16 @@ function m(e) {
 async function g(e, t) {
     let a = p(e);
     if ("permission_required" !== a || h.has(e)) return { status: a };
-    let { frame: c, iframeId: u } = (0, l.Ay)(e),
+    let { frame: u, iframeId: c } = (0, l.Ay)(e),
         I = d.default.getId(),
         m = A,
-        g = (0, o.C6)(u);
+        g = (0, o.C6)(c);
     if (
         null == I ||
         null == g ||
         t.aborted ||
-        !s.A.isFrameVisible(c.id) ||
-        c.data.layoutMode === _.y0.PIP ||
+        !s.A.isFrameVisible(u.id) ||
+        u.data.layoutMode === _.y0.PIP ||
         null == e.application.name
     )
         return { status: a };
@@ -58,10 +58,10 @@ async function g(e, t) {
                 let { promise: s, resolve: l } = Promise.withResolvers(),
                     o = null,
                     d = `conjure-local-clips-${e.id}`;
-                function c() {
+                function u() {
                     ((0, r.Oo)(d, a), l(null));
                 }
-                t.addEventListener("abort", c, { once: !0 });
+                t.addEventListener("abort", u, { once: !0 });
                 try {
                     (await (0, r.mM)(
                         async () => {
@@ -81,18 +81,18 @@ async function g(e, t) {
                         },
                         { modalKey: d, contextKey: a, onCloseCallback: () => l(o) },
                     ),
-                        t.aborted && c());
+                        t.aborted && u());
                 } catch {
-                    c();
+                    u();
                 }
-                let u = await s;
-                return (t.removeEventListener("abort", c), t.aborted ? "aborted" : u);
+                let c = await s;
+                return (t.removeEventListener("abort", u), t.aborted ? "aborted" : c);
             })(e, t, g),
             s = (0, l.Ay)(e);
-        if ("aborted" === a || A !== m || d.default.getId() !== I || s.iframeId !== u)
+        if ("aborted" === a || A !== m || d.default.getId() !== I || s.iframeId !== c)
             return { status: "permission_denied" };
         if (null == a) return { status: "permission_required" };
-        return (A.set(e, { userId: I, iframeId: u, status: a ? "ok" : "permission_denied" }), { status: p(e) });
+        return (A.set(e, { userId: I, iframeId: c, status: a ? "ok" : "permission_denied" }), { status: p(e) });
     } finally {
         h.delete(e);
     }

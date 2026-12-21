@@ -6,9 +6,9 @@ var i = n(991690),
     l = n(129230),
     o = n(192308),
     d = n(73153),
-    c = n(477900);
+    u = n(477900);
 n(582128);
-var u = n(652215);
+var c = n(652215);
 let _ = "interaction_iframe_modal";
 class E extends r.A {
     iframeModalOpenTimeMs = void 0;
@@ -598,7 +598,7 @@ class E extends r.A {
                     n.e(594055),
                 ]).then(n.bind(n, 121338));
                 (t(e),
-                    l.default.track(u.HAw.OPEN_MODAL, { type: "interaction_modal", application_id: e.application.id }));
+                    l.default.track(c.HAw.OPEN_MODAL, { type: "interaction_modal", application_id: e.application.id }));
             })(e);
         },
         INTERACTION_IFRAME_MODAL_CREATE: (e) => {
@@ -617,7 +617,7 @@ class E extends r.A {
                                 n.e(429624),
                                 n.e(713245),
                             ]).then(n.bind(n, 949548));
-                            return (n) => (0, c.jsx)(t, { ...n, ...e });
+                            return (n) => (0, u.jsx)(t, { ...n, ...e });
                         },
                         {
                             onCloseCallback: () => {
@@ -630,13 +630,13 @@ class E extends r.A {
                     );
                     d.h.dispatch({ type: "INTERACTION_IFRAME_MODAL_KEY_CREATE", interactionId: e.id, modalKey: t });
                 })(e),
-                l.default.track(u.HAw.OPEN_MODAL, { type: _, application_id: e.application.id }));
+                l.default.track(c.HAw.OPEN_MODAL, { type: _, application_id: e.application.id }));
         },
         INTERACTION_IFRAME_MODAL_CLOSE: (e) => {
             var t;
             let n;
             ((n = null != (t = this.iframeModalOpenTimeMs) ? Date.now() - t : void 0),
-                l.default.track(u.HAw.MODAL_DISMISSED, {
+                l.default.track(c.HAw.MODAL_DISMISSED, {
                     type: _,
                     application_id: e.applicationId,
                     duration_open_ms: n,

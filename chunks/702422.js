@@ -64,8 +64,8 @@ function V(e) {
         onInteractionEnd: () => m(!1),
     });
 }
-var K = n(46653),
-    z = n(200035),
+var z = n(46653),
+    K = n(200035),
     W = n(603131),
     Y = n(587168),
     Z = n(193738),
@@ -75,12 +75,12 @@ function q(e) {
     return t.isNonUserBot()
         ? (0, i.jsx)(W.C, { user: t })
         : t.bot
-          ? (0, i.jsx)(z.$, { user: t, guildId: n })
+          ? (0, i.jsx)(K.$, { user: t, guildId: n })
           : (0, i.jsx)(X.yo, { user: t, guildId: n });
 }
 function J(e) {
     let { user: t, guildId: n } = e;
-    return (0, r.bG)([K.default], () => K.default.getId() === t.id)
+    return (0, r.bG)([z.default], () => z.default.getId() === t.id)
         ? null
         : (0, i.jsxs)(Y.A, {
               children: [
@@ -147,10 +147,10 @@ function ed(e) {
         [w, B] = (0, v.A)(),
         H = (0, s.A)(U, B),
         { isHovering: F } = (0, g.A)(U),
-        K = p.kt.useSetting(),
-        z = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
+        z = p.kt.useSetting(),
+        K = (0, r.bG)([o.Ay], () => o.Ay.useReducedMotion),
         W = y?.profileEffect?.skuId,
-        Y = !K && !z;
+        Y = !z && !K;
     function Z() {
         (0, C.openUserProfileModal)({
             userId: t.id,
@@ -176,7 +176,7 @@ function ed(e) {
                 headingRef: E,
                 headingText: ee.intl.formatToPlainString(ee.t["8yRya1"], { name: M }),
                 profileEffect:
-                    null != W ? (0, i.jsx)(u.A, { skuId: W, autoPlay: K, isHovering: F, useOpacityOnHover: !Y }) : null,
+                    null != W ? (0, i.jsx)(u.A, { skuId: W, autoPlay: z, isHovering: F, useOpacityOnHover: !Y }) : null,
                 profileFrame: null != O ? (0, i.jsx)(h.A, { frame: O, fadeIn: !1 }) : null,
                 children: [
                     G && (0, i.jsx)(b.A, { className: el.i9 }),

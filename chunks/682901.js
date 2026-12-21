@@ -4,12 +4,12 @@ n.d(t, {
     ly: () => eM,
     U4: () => eG,
     Ae: () => e6,
-    tz: () => e8,
+    tz: () => e5,
     FB: () => et,
     TG: () => e1,
     pd: () => tr,
     i_: () => ey,
-    XE: () => e5,
+    XE: () => e8,
     ON: () => eF,
     Ff: () => J,
     NL: () => tf,
@@ -674,8 +674,8 @@ var e6 =
         (f.TYPING_INDICATOR = "typing_indicator"),
         (f.PRESET = "preset"),
         f),
-    e8 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
-let e5 = {
+    e5 = (((A = {}).FREE = "free"), (A.PREMIUM_STANDARD = "premium-standard"), A);
+let e8 = {
     "1024422698568122368": 16,
     "511651876987469824": 16,
     "511651885459963904": 16,

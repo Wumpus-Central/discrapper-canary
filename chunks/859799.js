@@ -40,7 +40,7 @@
     tZ: () => ej,
     SD: () => eT,
     p5: () => eZ,
-    Ns: () => e8,
+    Ns: () => e5,
     sb: () => e0,
     Qo: () => eW,
     I3: () => eP,
@@ -182,8 +182,8 @@ function el(e, t, n, i) {
         u = e.userStatus?.enrolledAt != null,
         c = t.userStatus?.enrolledAt != null,
         _ = 20 * D.A.Millis.MINUTE,
-        E = e5(e, _),
-        f = e5(t, _);
+        E = e8(e, _),
+        f = e8(t, _);
     if (l) {
         var A, h, I;
         let r,
@@ -861,10 +861,10 @@ function e6(e) {
                 (a.current = e));
         }, [n, i]));
 }
-function e8(e) {
+function e5(e) {
     return s.useMemo(() => L.default.getCurrentUser()?.isStaff() === !0, []) || e.preview;
 }
-function e5(e, t) {
+function e8(e, t) {
     let n = e.userStatus?.completedAt != null;
     return e.userStatus?.enrolledAt != null && !n && Date.now() - new Date(e.userStatus?.enrolledAt).getTime() > t;
 }

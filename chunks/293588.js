@@ -14,8 +14,8 @@ n.d(
                 command: l,
                 previewMessage: o,
                 requireLaunchChannel: d,
-                contextKey: c,
-                onShareResult: u,
+                contextKey: u,
+                onShareResult: c,
             } = e;
             (0, r.mM)(
                 async () => {
@@ -232,16 +232,16 @@ n.d(
                             channel: s,
                             command: l,
                             previewMessage: o,
-                            onShareResult: u,
+                            onShareResult: c,
                             requireLaunchChannel: d,
                             ...n,
                         });
                 },
                 {
                     modalKey: a,
-                    contextKey: c,
+                    contextKey: u,
                     onCloseCallback: () => {
-                        u(!1);
+                        c(!1);
                     },
                 },
             );

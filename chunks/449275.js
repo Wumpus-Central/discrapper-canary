@@ -1,4 +1,4 @@
-(n.d(t, { Av: () => c, I: () => d, hs: () => o, QO: () => u }), n(321073));
+(n.d(t, { Av: () => u, I: () => d, hs: () => o, QO: () => c }), n(321073));
 var i = n(724285),
     r = n(882035),
     a = n(855522),
@@ -27,7 +27,7 @@ function d(e) {
         null == n.inProgressLocale || null != t.inProgressLocale || (null == t.error && e(n.inProgressLocale));
     });
 }
-async function c(e) {
+async function u(e) {
     let t = o.getState();
     t.setLoadingStarted(e);
     let r = [];
@@ -200,6 +200,6 @@ async function c(e) {
         await Promise.all(r).catch((n) => t.setLoadingFailed(n, e)),
         t.setLoadingSucceeded(e));
 }
-function u() {
+function c() {
     return o((e) => e.localeData) ?? l;
 }

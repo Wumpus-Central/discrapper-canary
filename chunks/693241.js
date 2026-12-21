@@ -1,20 +1,20 @@
-var e = i(734057),
-    t = i(576705),
-    u = i(652215);
-function a(n, l) {
-    return null != n && n.type === u.rbe.GUILD_APP && n.application_id === l && t.A.can(u.xBc.VIEW_CHANNEL, n);
+var i = n(734057),
+    r = n(576705),
+    a = n(652215);
+function s(e, t) {
+    return null != e && e.type === a.rbe.GUILD_APP && e.application_id === t && r.A.can(a.xBc.VIEW_CHANNEL, e);
 }
-i.d(
-    l,
+n.d(
+    t,
     {},
     {
-        A: function (n, l, i) {
-            let t = e.A.getChannel(i);
-            if (t?.guild_id === n && a(t, l)) return { guildId: n, channelId: t.id };
-            let u = null;
-            for (let i of Object.values(e.A.getMutableGuildChannelsForGuild(n)))
-                (null == u || i.position < u.position) && a(i, l) && (u = i);
-            return null != u ? { guildId: n, channelId: u.id } : null;
+        A: function (e, t, n) {
+            let r = i.A.getChannel(n);
+            if (r?.guild_id === e && s(r, t)) return { guildId: e, channelId: r.id };
+            let a = null;
+            for (let n of Object.values(i.A.getMutableGuildChannelsForGuild(e)))
+                (null == a || n.position < a.position) && s(n, t) && (a = n);
+            return null != a ? { guildId: e, channelId: a.id } : null;
         },
     },
 );

@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(500764),
     o = n.n(l),
     d = n(837381),
-    c = n(116903),
-    u = n(855986),
+    u = n(116903),
+    c = n(855986),
     _ = n(52133),
     E = n(499373),
     f = n(312138),
@@ -311,14 +311,14 @@ let Z = function (e) {
         o = r.Children.count(s),
         _ = Y.A.getMutablePrivateChannels(),
         E = (0, P.uX)(_),
-        f = (0, u.yK)([$.A, v.A, M.A], () => {
+        f = (0, c.yK)([$.A, v.A, M.A], () => {
             let e = $.A.getPrivateChannelIds();
             return (0, P.eh)(e, [v.A, M.A]);
         });
     (0, b.P)(L);
     let { analyticsLocations: A } = (0, T.Ay)(m.A.CONTACTS_LIST),
         I = (0, W.NC)(),
-        { keyboardModeEnabled: g, version: S } = (0, u.cf)([p.Ay, Y.A], () => ({
+        { keyboardModeEnabled: g, version: S } = (0, c.cf)([p.Ay, Y.A], () => ({
             keyboardModeEnabled: p.Ay.keyboardModeEnabled,
             version: null != n ? `${n}:${Y.A.getPrivateChannelsVersion()}` : Y.A.getPrivateChannelsVersion(),
         })),
@@ -362,7 +362,7 @@ let Z = function (e) {
             [C],
         ),
         U = (0, O.GV)(),
-        w = (0, c.Ay)({
+        w = (0, u.Ay)({
             id: `private-channels-${U}`,
             isEnabled: g,
             scrollToStart: y,

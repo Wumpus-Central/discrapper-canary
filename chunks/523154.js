@@ -48,16 +48,16 @@ let l = {
                 let n,
                     o,
                     d,
-                    c = (function (e) {
+                    u = (function (e) {
                         let { event: t, stat: n } = e;
                         return t === r.zu.UNSPECIFIED || n === r.RE.GAMING_LEADERBOARD_STAT_UNSPECIFIED
                             ? null
                             : { event: t, stat: n };
                     })(e);
-                return null == c
+                return null == u
                     ? null
                     : {
-                          message: l[c.event][c.stat],
+                          message: l[u.event][u.stat],
                           values:
                               ((o = Math.floor(
                                   (n = Math.floor(Math.max(e.secondaryValue, 0) / i.A.Millis.MINUTE)) /

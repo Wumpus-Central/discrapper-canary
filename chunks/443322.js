@@ -1,8 +1,8 @@
 var n = r(687966),
     a = r(323384),
     l = r(632015),
-    s = r(31300),
-    i = r(231483),
+    i = r(31300),
+    s = r(231483),
     o = r(430392),
     c = r(591138),
     u = r(188762),
@@ -32,12 +32,12 @@ let j =
                   "kd-tracker": u,
               }
             : null,
-    w = {
+    N = {
         games: n.GameControllerIcon,
         apps: a.AppsIcon,
         profile_widget: l.WidgetsIcon,
-        overlay_widget: s.ScreenIcon,
-        automod: i.ShieldIcon,
+        overlay_widget: i.ScreenIcon,
+        automod: s.ShieldIcon,
         chat_bot: o.RobotIcon,
     };
 r.d(
@@ -47,6 +47,6 @@ r.d(
         H: function () {
             return (0, c.cH)().map((e) => ({ ...e, image: j[e.id] }));
         },
-        z: w,
+        z: N,
     },
 );

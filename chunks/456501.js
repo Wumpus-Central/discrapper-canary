@@ -11,7 +11,7 @@ n.d(
     {
         A: function (e) {
             let { onKeyDown: t, onPointerDown: n } = e,
-                c = r.useId();
+                u = r.useId();
             return (0, i.jsxs)("div", {
                 className: d.BU,
                 "data-media-pip-drag": !0,
@@ -19,14 +19,14 @@ n.d(
                 tabIndex: 0,
                 "aria-label": l.intl.string(l.t.dmMqay),
                 "aria-roledescription": l.intl.string(o.default.jruV65),
-                "aria-describedby": c,
+                "aria-describedby": u,
                 onKeyDown: t,
                 onPointerDownCapture: (e) => {
                     0 === e.button && (e.preventDefault(), e.currentTarget.setPointerCapture?.(e.pointerId), n(e));
                 },
                 children: [
                     (0, i.jsx)(a.DragIcon, { size: "sm", color: "currentColor", "aria-hidden": !0 }),
-                    (0, i.jsx)("span", { id: c, hidden: !0, children: l.intl.string(s.default["Lnm/Gw"]) }),
+                    (0, i.jsx)("span", { id: u, hidden: !0, children: l.intl.string(s.default["Lnm/Gw"]) }),
                 ],
             });
         },

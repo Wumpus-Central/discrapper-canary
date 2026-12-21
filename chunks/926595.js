@@ -123,8 +123,8 @@ var X = n(370172),
     H = n(123292),
     K = n(314116),
     z = n(165862),
-    Z = n(477782),
-    J = n(782603),
+    J = n(477782),
+    Z = n(782603),
     Y = n(780338),
     $ = n(625903),
     ee = n(702860),
@@ -149,16 +149,16 @@ function eu(e) {
         onClose: n,
         onSelect: void 0,
         children: [
-            (0, a.jsx)(Z.rX, {
+            (0, a.jsx)(J.rX, {
                 children: r
-                    ? (0, a.jsx)(Z.Dr, {
+                    ? (0, a.jsx)(J.Dr, {
                           id: "cap-project-unmute",
                           label: "Unmute",
-                          icon: J.BellIcon,
-                          leadingAccessory: { type: "icon", icon: J.BellIcon },
+                          icon: Z.BellIcon,
+                          leadingAccessory: { type: "icon", icon: Z.BellIcon },
                           action: () => (0, v.Z8)(t.id, null),
                       })
-                    : (0, a.jsx)(Z.Dr, {
+                    : (0, a.jsx)(J.Dr, {
                           id: "cap-project-mute",
                           label: "Mute until",
                           icon: Y.BellSlashIcon,
@@ -166,7 +166,7 @@ function eu(e) {
                           children: (0, es.g)().map((e) => {
                               let { value: n, label: r } = e;
                               return (0, a.jsx)(
-                                  Z.Dr,
+                                  J.Dr,
                                   {
                                       id: `cap-project-mute-${n}`,
                                       label: r,
@@ -179,8 +179,8 @@ function eu(e) {
                           }),
                       }),
             }),
-            (0, a.jsx)(Z.rX, {
-                children: (0, a.jsx)(Z.Dr, {
+            (0, a.jsx)(J.rX, {
+                children: (0, a.jsx)(J.Dr, {
                     id: "cap-project-settings",
                     label: "Settings",
                     icon: $.SettingsIcon,
@@ -188,9 +188,9 @@ function eu(e) {
                     action: () => (0, ed.A)({ projectId: t.id }),
                 }),
             }),
-            (0, a.jsxs)(Z.rX, {
+            (0, a.jsxs)(J.rX, {
                 children: [
-                    (0, a.jsx)(Z.Dr, {
+                    (0, a.jsx)(J.Dr, {
                         id: "cap-project-archive",
                         label: null == t.archivedAt ? "Archive" : "Unarchive",
                         icon: null == t.archivedAt ? ee.CircleMinusIcon : et.CirclePlusIcon,
@@ -200,7 +200,7 @@ function eu(e) {
                         },
                         action: () => (0, v.oh)(t.id, null == t.archivedAt),
                     }),
-                    (0, a.jsx)(Z.Dr, {
+                    (0, a.jsx)(J.Dr, {
                         id: "cap-project-delete",
                         label: "Delete",
                         icon: en.TrashIcon,
@@ -537,8 +537,8 @@ var eX = n(873298),
     eH = n(217366),
     eK = n(371311),
     ez = n(329418),
-    eZ = n(840508),
-    eJ = n(126600);
+    eJ = n(840508),
+    eZ = n(126600);
 function eY(e) {
     return Object.values(e)
         .filter((e) => {
@@ -641,7 +641,7 @@ function ta(e) {
             isOver: p,
             isDragging: u,
         } = (function (e) {
-            let [{ isOver: t }, n] = (0, eZ.H)(
+            let [{ isOver: t }, n] = (0, eJ.H)(
                     () => ({
                         accept: tn,
                         canDrop: (t) => tr(t) && ("thread" === t.kind || (null != e && t.id !== e)),
@@ -667,7 +667,7 @@ function ta(e) {
                     }),
                     [e],
                 ),
-                [{ isDragging: r }, o] = (0, eJ.i)(
+                [{ isDragging: r }, o] = (0, eZ.i)(
                     () => ({
                         type: tn,
                         canDrag: () => null != e && tr({ kind: "project", id: e }),
@@ -987,7 +987,7 @@ let tb =
                     }
                 );
             })(t, e.renderTrailingAccessory?.(t)),
-            [l, c] = (0, eZ.H)(
+            [l, c] = (0, eJ.H)(
                 () => ({
                     accept: tn,
                     canDrop: (e) => "thread" === e.kind && tr(e) && null != e$((0, eK.G)(), e.id, t.id),
@@ -1009,7 +1009,7 @@ let tb =
                 }),
                 [t.id, n],
             ),
-            [{ isDragging: d }, p, u] = (0, eJ.i)(
+            [{ isDragging: d }, p, u] = (0, eZ.i)(
                 () => ({
                     type: tn,
                     canDrag: () => tr({ kind: "thread", id: t.id }),

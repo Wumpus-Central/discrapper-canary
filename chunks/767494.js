@@ -1,4 +1,4 @@
-i.r(
+t.r(
     (r.exports = {
         footer: "footer_T-ROCo",
         copy: "copy_T-ROCo",
