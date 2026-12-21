@@ -1,8 +1,8 @@
 n.d(t, { default: () => Q });
 var i = n(477900),
     r = n(582128),
-    s = n(613412),
-    a = n(683438),
+    a = n(613412),
+    s = n(683438),
     l = n(834730),
     o = n(252452),
     c = n(139286),
@@ -26,8 +26,8 @@ var i = n(477900),
     P = n(975571);
 n(321073);
 var y = n(481613),
-    b = n.n(y),
-    T = n(939249),
+    T = n.n(y),
+    b = n(939249),
     O = n(140735),
     R = n(77729),
     D = n(521502),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "699882",
-        r = "dbf532eb1b6a2c0509a382951cd019cce9c1dd0b".substring(0, 7),
-        s = R.A?.app.getVersion(),
-        a = R.A?.app.getBuildNumber(),
+        n = "699885",
+        r = "46a25a0387d7e68fc6f15466070a325826a0a948".substring(0, 7),
+        a = R.A?.app.getVersion(),
+        s = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797881211497", !1) : null,
+        d = null != c ? (0, L.A)("1797881537078", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = b()?.os?.toString();
+            let e = T()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -61,7 +61,7 @@ function M() {
         })(),
         A = [t, n, `(${r})`];
     return (
-        null != s && (A.push(`Host ${s}`), null != o && A.push(o.toLowerCase()), null != a && A.push(`(${a})`)),
+        null != a && (A.push(`Host ${a}`), null != o && A.push(o.toLowerCase()), null != s && A.push(`(${s})`)),
         A.push(`Build Override: ${null != c ? c.id : "N/A"}${u}`),
         null != h && A.push(h),
         (0, i.jsxs)(i.Fragment, {
@@ -72,7 +72,7 @@ function M() {
                     "aria-label": !1,
                     dataMeticulousIgnore: "true",
                     children: (d) =>
-                        (0, i.jsxs)(T.D, {
+                        (0, i.jsxs)(b.D, {
                             ...d,
                             "aria-describedby": e,
                             className: N()(U.vk, U.oE),
@@ -93,19 +93,19 @@ function M() {
                                                 (0, i.jsxs)("span", { className: U.Pc, children: ["(", r, ")"] }),
                                             ],
                                         }),
-                                        null != s &&
+                                        null != a &&
                                             (0, i.jsxs)(l.E, {
                                                 tag: "span",
                                                 variant: "footnote/normal",
                                                 color: "text-muted",
                                                 children: [
-                                                    s,
+                                                    a,
                                                     null != o &&
                                                         (0, i.jsxs)("span", {
                                                             className: U.GI,
                                                             children: [" ", o.toLowerCase()],
                                                         }),
-                                                    null != a && (0, i.jsxs)("span", { children: [" (", a, ")"] }),
+                                                    null != s && (0, i.jsxs)("span", { children: [" (", s, ")"] }),
                                                 ],
                                             }),
                                     ],
@@ -218,10 +218,10 @@ let q = new Set([
         p.WebUserSettings.FAMILY_CENTER_PANEL,
         p.WebUserSettings.POGGERMODE_PANEL,
     ]),
-    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, s.ImpressionNames.USER_SETTINGS_SESSIONS]]);
+    K = new Map([[p.WebUserSettings.SESSIONS_PANEL, a.ImpressionNames.USER_SETTINGS_SESSIONS]]);
 function Q(e) {
     let { target: t, ...n } = e,
-        a = m.A.useField("query"),
+        s = m.A.useField("query"),
         l = r.useCallback(() => {
             (m.A.setState({ query: "" }), h.A.terminate());
         }, []),
@@ -249,7 +249,7 @@ function Q(e) {
                   let t = K.get(e);
                   (null != t &&
                       (0, c.x)({
-                          type: s.ImpressionTypes.PANE,
+                          type: a.ImpressionTypes.PANE,
                           name: t,
                           properties: { source: X.A.getField("source") },
                       }),
@@ -257,7 +257,7 @@ function Q(e) {
               },
               target: t,
               defaultTarget: p.WebUserSettings.ACCOUNT_PANEL,
-              searchQuery: a,
+              searchQuery: s,
               clearSearchQuery: l,
               ...n,
           });
@@ -270,7 +270,7 @@ function Z() {
         n = r.useCallback(() => {
             h.A.isSessionActive() || h.A.initialize();
         }, []),
-        s = r.useCallback(() => {
+        a = r.useCallback(() => {
             0 === m.A.getField("query").trim().length && h.A.terminate();
         }, []),
         l = r.useCallback(() => {
@@ -285,7 +285,7 @@ function Z() {
         ),
         (0, i.jsx)("div", {
             className: $.P,
-            children: (0, i.jsx)(a.I, { size: "md", query: e, onFocus: n, onBlur: s, onChange: t, onClear: l }),
+            children: (0, i.jsx)(s.I, { size: "md", query: e, onFocus: n, onBlur: a, onChange: t, onClear: l }),
         })
     );
 }

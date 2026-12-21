@@ -13,8 +13,8 @@ var n = l(477900),
     h = l(369053),
     g = l(124321),
     p = l(2110),
-    v = l(826059),
-    _ = l(765178),
+    _ = l(826059),
+    v = l(765178),
     b = l(534514),
     j = l(815021),
     A = l(834730),
@@ -157,8 +157,8 @@ let H = (e) => {
 var W = l(855986),
     F = l(692617),
     z = l(573435),
-    K = l(973172),
-    Q = l(712440),
+    Q = l(973172),
+    K = l(712440),
     $ = l(733110),
     q = l(186272),
     Y = l(661191),
@@ -169,10 +169,10 @@ let X = (e) => {
         { name: l } = t,
         a = (0, W.bG)([$.A], () => $.A.getNewestTokenForApplication(t.id)),
         s = t.getIconURL(40) ?? J,
-        r = (0, K.A)({ application: t }),
+        r = (0, Q.A)({ application: t }),
         d = i.useRef(!1);
     i.useEffect(() => {
-        d.current || (Q.A.fetch(), (d.current = !0));
+        d.current || (K.A.fetch(), (d.current = !0));
     }, []);
     let o = null != a ? Y.default.extractTimestamp(a.id) : void 0;
     return (0, n.jsxs)("div", {
@@ -303,32 +303,32 @@ var ec = l(503698),
     eh = l(865116),
     eg = l(147925),
     ep = l(152673),
-    ev = l(169535);
-let e_ = (e) => {
+    e_ = l(169535);
+let ev = (e) => {
         let { child: t, onClick: l, nodeMap: i } = e,
             [a, s] = t,
             r = (0, W.bG)([eh.Ay], () => eh.Ay.get("iar_show_report_sub_type_labels")),
             d = i[s],
             o = d?.report_type;
         return (0, n.jsxs)(ex.D, {
-            className: em()(ev.Zm, ep.lD),
+            className: em()(e_.Zm, ep.lD),
             onClick: () => l(t),
             children: [
                 (0, n.jsxs)("div", {
-                    className: ev.OH,
+                    className: e_.OH,
                     children: [
-                        (0, n.jsx)(A.E, { className: ev.ix, variant: "body-md/normal", children: a }),
+                        (0, n.jsx)(A.E, { className: e_.ix, variant: "body-md/normal", children: a }),
                         r &&
                             null != o &&
                             (0, n.jsx)(A.E, {
-                                className: ev.Z$,
+                                className: e_.Z$,
                                 variant: "body-xs/normal",
                                 color: "text-muted",
                                 children: o,
                             }),
                     ],
                 }),
-                (0, n.jsx)(eg.A, { className: ev._2, direction: eg.A.Directions.RIGHT }),
+                (0, n.jsx)(eg.A, { className: e_._2, direction: eg.A.Directions.RIGHT }),
             ],
         });
     },
@@ -341,7 +341,7 @@ let e_ = (e) => {
         if (null == t || 0 === t.length) return null;
         let a = t.map((e) => {
             let [t, a] = e;
-            return (0, n.jsx)(e_, { child: e, onClick: l, nodeMap: i }, `${t}+${a}`);
+            return (0, n.jsx)(ev, { child: e, onClick: l, nodeMap: i }, `${t}+${a}`);
         });
         return (0, n.jsx)("div", { className: ep.E8, children: a });
     };
@@ -397,7 +397,7 @@ let eR = (e) => {
             m = i.useMemo(() => S.A.reactParserFor({ ...S.A.defaultRules, link: eS }), []),
             [x, h] = i.useState(""),
             [g, p] = i.useState(""),
-            [v, _] = i.useState(null),
+            [_, v] = i.useState(null),
             [b, j] = i.useState(null),
             [f, N] = i.useState(!1);
         i.useEffect(() => {
@@ -406,16 +406,16 @@ let eR = (e) => {
         let y = i.useCallback(
                 (e) => {
                     if ((h(e), "" === e)) {
-                        (_(null), N(!1), p(""), j(null), d({ value: e, isValid: !1 }));
+                        (v(null), N(!1), p(""), j(null), d({ value: e, isValid: !1 }));
                         return;
                     }
                     if (!eM(e)) {
-                        (_(D.intl.string(D.t["24xrGb"])), N(!1), p(""), j(null), d({ value: e, isValid: !1 }));
+                        (v(D.intl.string(D.t["24xrGb"])), N(!1), p(""), j(null), d({ value: e, isValid: !1 }));
                         return;
                     }
                     let t = eD(e);
                     (N(t),
-                        _(null),
+                        v(null),
                         t
                             ? "" === g
                                 ? d({ value: e, isValid: !1 })
@@ -453,7 +453,7 @@ let eR = (e) => {
                                             children: [t, c && (0, n.jsx)("span", { className: eE.m, children: "*" })],
                                         }),
                                     }),
-                                (0, n.jsx)(eA.k, { onChange: y, value: x, error: v, placeholder: a, autoFocus: !0 }),
+                                (0, n.jsx)(eA.k, { onChange: y, value: x, error: _, placeholder: a, autoFocus: !0 }),
                             ],
                         }),
                         f &&
@@ -551,7 +551,7 @@ let eB = (e) => {
     }, [r]);
     let d = i.useRef(!1);
     i.useEffect(() => {
-        d.current || (Q.A.fetch(), (d.current = !0));
+        d.current || (K.A.fetch(), (d.current = !0));
     }, []);
     let u = (0, W.bG)([eU.Ay], () => eU.Ay.getSelfEmbeddedActivities()),
         c = i.useCallback(() => {
@@ -564,7 +564,7 @@ let eB = (e) => {
                 null == r)
             )
                 return;
-            Q.A.delete(r.id);
+            K.A.delete(r.id);
             let e = u.get(t.id);
             null != e && (0, eP.d)({ location: e.location, applicationId: t.id, showFeedback: !1 });
         }, [t.id, r, u, l]);
@@ -614,7 +614,7 @@ let eF = (e) => {
         : null;
 };
 var ez = l(691885);
-let eK = (e) => {
+let eQ = (e) => {
         let { element: t, onChange: l, initialOption: a } = e,
             [s, r] = i.useState("");
         i.useEffect(() => {
@@ -646,12 +646,12 @@ let eK = (e) => {
             d,
         );
     },
-    eQ = (e) => {
+    eK = (e) => {
         let { elements: t, onChange: l, state: i } = e,
             a = t.map((e) => {
                 let t = e.name;
                 return (0, n.jsx)(
-                    eK,
+                    eQ,
                     { element: e, initialOption: i?.[t]?.value ?? void 0, onChange: (e) => l(t, e) },
                     t,
                 );
@@ -739,14 +739,14 @@ let e0 = (e) => {
             } = e,
             x = i.useMemo(() => S.A.reactParserFor({ ...S.A.defaultRules, link: eS }), []),
             [h, g] = i.useState(""),
-            [p, v] = i.useState(null);
+            [p, _] = i.useState(null);
         i.useEffect(() => {
             g(c?.value ?? "");
         }, [c]);
-        let _ = i.useCallback(
+        let v = i.useCallback(
             (e) => {
                 let t = null == o || new RegExp(o).test(e);
-                (g(e), v(t || "" === e ? null : D.intl.string(D.t["24xrGb"])), u({ value: e, isValid: t }));
+                (g(e), _(t || "" === e ? null : D.intl.string(D.t["24xrGb"])), u({ value: e, isValid: t }));
             },
             [u, o],
         );
@@ -773,8 +773,8 @@ let e0 = (e) => {
                     ],
                 }),
                 1 === r
-                    ? (0, n.jsx)(eA.k, { maxLength: d, onChange: _, value: h, error: p, placeholder: s })
-                    : (0, n.jsx)(eX.f, { maxLength: d, onChange: _, value: h, error: p, rows: r, placeholder: s }),
+                    ? (0, n.jsx)(eA.k, { maxLength: d, onChange: v, value: h, error: p, placeholder: s })
+                    : (0, n.jsx)(eX.f, { maxLength: d, onChange: v, value: h, error: p, rows: r, placeholder: s }),
                 null != l &&
                     (0, n.jsx)("div", {
                         className: eT.a5,
@@ -839,26 +839,26 @@ let e2 = (e) => {
           });
 };
 var e9 = l(486020),
-    e6 = l(695451);
-let e5 = (e) => {
+    e5 = l(695451);
+let e6 = (e) => {
     let { entry: t } = e,
         { id: l, icon: i, name: a } = t,
         s = e9.Ay.getGuildIconURL({ id: l, icon: i, size: 32 }) ?? void 0;
     return (0, n.jsxs)("div", {
-        className: e6.kL,
+        className: e5.kL,
         children: [
-            (0, n.jsx)(b.D, { className: e6.wx, variant: "heading-xs/medium", children: D.intl.string(D.t.nTe4HC) }),
+            (0, n.jsx)(b.D, { className: e5.wx, variant: "heading-xs/medium", children: D.intl.string(D.t.nTe4HC) }),
             (0, n.jsx)("div", {
-                className: e6.bo,
+                className: e5.bo,
                 children: (0, n.jsxs)("div", {
-                    className: e6.OA,
+                    className: e5.OA,
                     children: [
                         (0, n.jsx)(z.Ay, {
                             mask: z.Ay.Masks.SQUIRCLE,
                             width: 32,
                             height: 32,
-                            className: e6.$d,
-                            children: (0, n.jsx)("img", { src: s, alt: "", className: e6.$f }),
+                            className: e5.$d,
+                            children: (0, n.jsx)("img", { src: s, alt: "", className: e5.$f }),
                         }),
                         (0, n.jsx)(A.E, { color: "text-default", variant: "body-sm/normal", children: a }),
                     ],
@@ -1062,8 +1062,8 @@ let th = S.A.reactParserFor({ ...S.A.defaultRules, link: eS }),
         return null == s ? null : (0, n.jsx)(N.w, { type: i, message: s, role: null != a ? "status" : "none" });
     };
 var tp = l(314116),
-    tv = l(727419);
-let t_ = (e) => {
+    t_ = l(727419);
+let tv = (e) => {
     let { guildId: t, reportId: l, buttonIcon: a } = e,
         [s, r] = i.useState(!1),
         d = e4.A.getGuild(t),
@@ -1074,7 +1074,7 @@ let t_ = (e) => {
     let c = i.useCallback(() => {
         (r(!0),
             o.Ay.trackWithMetadata(es.HAw.IAR_LEAVE_GUILD_BUTTON_CLICKED, { guild_id: t, report_id: l }),
-            tv.A.leaveGuild(t));
+            t_.A.leaveGuild(t));
     }, [t, l]);
     return null == d
         ? null
@@ -1109,7 +1109,7 @@ function tN(e) {
     return (0, n.jsx)(el.PQ, {
         title: D.intl.string(D.t["UHz/AS"]),
         description: D.intl.formatToPlainString(D.t["TUtm8/"], { channelName: a }),
-        buttonText: D.intl.string(D.t["6vrfgt"]),
+        buttonText: D.intl.string(D.t["Hi1/aQ"]),
         buttonIcon: tb.PhoneHangUpIcon,
         buttonDisabled: u,
         buttonVariant: "critical-primary",
@@ -1276,7 +1276,7 @@ let tF = (e) => {
     });
 };
 var tz = l(692612);
-function tK(e) {
+function tQ(e) {
     let { children: t, title: l } = e;
     return (0, n.jsxs)("div", {
         className: tz.kL,
@@ -1290,7 +1290,7 @@ function tK(e) {
         ],
     });
 }
-var tQ = l(157559),
+var tK = l(157559),
     t$ = l(794967);
 let tq = (e) => {
     let { application: t, reportId: l } = e,
@@ -1328,8 +1328,8 @@ let tq = (e) => {
                 }),
                 null != u &&
                     null != c &&
-                    tv.A.disableIntegration(u, c.id).catch(() => {
-                        tQ.A.show({ title: D.intl.string(D.t.wYqMmI), body: D.intl.string(D.t.A4Mnst) });
+                    t_.A.disableIntegration(u, c.id).catch(() => {
+                        tK.A.show({ title: D.intl.string(D.t.wYqMmI), body: D.intl.string(D.t.A4Mnst) });
                     }));
         }, [t.id, u, c, l]),
         h = (0, W.bG)([eW.A, e4.A], () => {
@@ -1510,15 +1510,15 @@ let t9 = (e) => {
               ],
           });
 };
-var t6 = l(810685),
-    t5 = l(336621);
+var t5 = l(810685),
+    t6 = l(336621);
 let t7 = (e) => {
     let { element: t } = e;
     return t?.type !== "success"
         ? null
         : (0, n.jsx)("div", {
-              className: t5.t,
-              children: (0, n.jsx)(t6.M, { alt: "", ariaHidden: !0, role: "presentation" }),
+              className: t6.t,
+              children: (0, n.jsx)(t5.M, { alt: "", ariaHidden: !0, role: "presentation" }),
           });
 };
 var le = l(709531);
@@ -1712,14 +1712,14 @@ let lh = (e) => {
         "share_with_parents",
     ],
     lp = ["user_urf", "message_urf", "guild_urf", "media_takedown"];
-function lv(e, t) {
+function l_(e, t) {
     let { elements: l } = e;
     return l.find((e) => {
         let { type: l } = e;
         return l === t;
     });
 }
-function l_(e) {
+function lv(e) {
     return null != e && "" !== e;
 }
 function lb(e, t) {
@@ -1746,18 +1746,18 @@ let lj = (e) => {
             headerId: k,
             isSlideReady: M,
         } = e,
-        R = lv(t, "checkbox"),
-        O = lv(t, "text_line_resource"),
+        R = l_(t, "checkbox"),
+        O = l_(t, "text_line_resource"),
         w = lb(t, "external_link"),
         L = lb(t, "free_text"),
         G = lb(t, "dropdown"),
-        P = lv(t, "country_select"),
-        B = lv(t, "inline_notice"),
+        P = l_(t, "country_select"),
+        B = l_(t, "inline_notice"),
         W = lb(t, "radio_group"),
-        F = lv(t, "text"),
-        z = lv(t, "content_url_input"),
-        K = lv(t, "info_rows"),
-        Q = p.x.REPORT_TO_MOD.has(l.name),
+        F = l_(t, "text"),
+        z = l_(t, "content_url_input"),
+        Q = l_(t, "info_rows"),
+        K = p.x.REPORT_TO_MOD.has(l.name),
         $ = l.name === x.tY.MEDIA_TAKEDOWN,
         q = "voice_call" === l.name,
         [Y, Z] = i.useState(!1),
@@ -1793,14 +1793,14 @@ let lj = (e) => {
                 ),
             [L, G, P, W, R, z, ea, en],
         ),
-        ev = i.useCallback(
+        e_ = i.useCallback(
             (e, t) => {
                 let l = { ...en };
                 (e in en ? delete l[e] : (l[e] = t), ei(l));
             },
             [en],
         ),
-        e_ = i.useCallback(
+        ev = i.useCallback(
             function (e, t) {
                 let l = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
                     n = arguments.length > 3 ? arguments[3] : void 0,
@@ -1854,10 +1854,10 @@ let lj = (e) => {
                         el(D.intl.string(D.t.VjAAuP));
                         break;
                     default:
-                        Q ? el(D.intl.string(V.default.psKFdJ)) : el(D.intl.string(D.t.h6D8Vy));
+                        K ? el(D.intl.string(V.default.psKFdJ)) : el(D.intl.string(D.t.h6D8Vy));
                 }
             },
-            [Q, c],
+            [K, c],
         ),
         ef = i.useCallback(() => {
             let t = ["", e.successNodeId];
@@ -1915,17 +1915,17 @@ let lj = (e) => {
             return;
         }
         let l =
-            ((e = lv(t, "text")?.data),
+            ((e = l_(t, "text")?.data),
             [
                 "" !== t.header ? t.subheader : null,
                 t.info,
                 e?.is_localized === !0 ? e.header : null,
                 e?.is_localized === !0 ? e.body : null,
             ]
-                .filter(l_)
-                .map((e) => (0, v.$)(S.A.parseToAST(e)))
+                .filter(lv)
+                .map((e) => (0, _.$)(S.A.parseToAST(e)))
                 .join(". "));
-        ("" !== l && _.O.announce(l, "polite"), em.current?.focus());
+        ("" !== l && v.O.announce(l, "polite"), em.current?.focus());
     }, [M, et, t]),
         i.useEffect(() => {
             t.is_auto_submit && !J && (ee(!0), u(eh(["", t.id])));
@@ -1943,15 +1943,15 @@ let lj = (e) => {
                   0 === t.length ? null : t)
                 : null;
         }, [a]),
-        eE = null != lv(t, "ignore_users") && ("message" === l.name || "first_dm" === l.name || "user" === l.name),
+        eE = null != l_(t, "ignore_users") && ("message" === l.name || "first_dm" === l.name || "user" === l.name),
         eT = (0, T.Z)(),
         eI = (0, E.GR)(),
-        eC = eT && eI.length > 0 && null != lv(t, "share_with_parents"),
-        ek = lv(t, "success"),
+        eC = eT && eI.length > 0 && null != l_(t, "share_with_parents"),
+        ek = l_(t, "success"),
         eM = (0, n.jsxs)(n.Fragment, {
             children: [
                 (0, n.jsx)(t7, { element: ek }),
-                (0, n.jsx)(ti, { node: t, isModeratorReport: Q, isTidaReport: $, hideTitle: !0, hideSubmitInfo: q }),
+                (0, n.jsx)(ti, { node: t, isModeratorReport: K, isTidaReport: $, hideTitle: !0, hideSubmitInfo: q }),
                 (0, n.jsx)(tr, { node: t }),
             ],
         });
@@ -1988,15 +1988,15 @@ let lj = (e) => {
                     null != ek && (0, n.jsx)("div", { className: ep.lM, children: eM }),
                     null != O && (0, n.jsx)(li, { element: O }),
                     null != F && !q && (0, n.jsx)(lt, { element: F }),
-                    null != lv(t, "message_preview") &&
+                    null != l_(t, "message_preview") &&
                         ("message" === l.name || "first_dm" === l.name || "report_to_mod_message" === l.name) &&
                         (0, n.jsx)(tR, { message: l.record }),
-                    null != lv(t, "user_preview") && "user" === l.name ? (0, n.jsx)(ld, { user: l.record }) : null,
-                    null != lv(t, "widget_preview") && "widget" === l.name
+                    null != l_(t, "user_preview") && "user" === l.name ? (0, n.jsx)(ld, { user: l.record }) : null,
+                    null != l_(t, "widget_preview") && "widget" === l.name
                         ? (0, n.jsx)(lh, { widget: l.widget, userId: l.user_id })
                         : null,
-                    null != lv(t, "guild_preview") && "guild" === l.name ? (0, n.jsx)(te, { guild: l.record }) : null,
-                    null != lv(t, "channel_preview") &&
+                    null != l_(t, "guild_preview") && "guild" === l.name ? (0, n.jsx)(te, { guild: l.record }) : null,
+                    null != l_(t, "channel_preview") &&
                         "voice_call" === l.name &&
                         (0, n.jsx)(lu, { channel: l.record }),
                     null != F &&
@@ -2005,8 +2005,8 @@ let lj = (e) => {
                             className: ep.qF,
                             children: (0, n.jsx)(lt, { element: F, bodyVariant: "body-sm/normal" }),
                         }),
-                    null != K && (0, n.jsx)(tx, { element: K }),
-                    null != lv(t, "breadcrumbs") && (0, n.jsx)(eu, { isModeratorReport: Q, history: r }),
+                    null != Q && (0, n.jsx)(tx, { element: Q }),
+                    null != l_(t, "breadcrumbs") && (0, n.jsx)(eu, { isModeratorReport: K, history: r }),
                     q &&
                         t.button?.type === "submit" &&
                         (0, n.jsx)(A.E, {
@@ -2022,7 +2022,7 @@ let lj = (e) => {
                             return lg.includes(t);
                         });
                     })(t) &&
-                        (0, n.jsxs)(tK, {
+                        (0, n.jsxs)(tQ, {
                             children: [
                                 eE &&
                                     (0, n.jsx)(ta, {
@@ -2031,7 +2031,7 @@ let lj = (e) => {
                                         reportId: g,
                                     }),
                                 eC && (0, n.jsx)(t8, { parents: eI }),
-                                null != lv(t, "block_users") &&
+                                null != l_(t, "block_users") &&
                                     ("message" === l.name ||
                                         "first_dm" === l.name ||
                                         "user" === l.name ||
@@ -2049,7 +2049,7 @@ let lj = (e) => {
                                         reportType: l,
                                     }),
                                 !eE &&
-                                    null != lv(t, "mute_users") &&
+                                    null != l_(t, "mute_users") &&
                                     ("message" === l.name ||
                                         "first_dm" === l.name ||
                                         "user" === l.name ||
@@ -2059,32 +2059,32 @@ let lj = (e) => {
                                         channelId: ex,
                                         reportId: g,
                                     }),
-                                null != lv(t, "delete_message") &&
+                                null != l_(t, "delete_message") &&
                                     ("message" === l.name || "report_to_mod_message" === l.name) &&
                                     (0, n.jsx)(eF, { message: l.record, reportId: g }),
-                                null != lv(t, "leave_voice_call") &&
+                                null != l_(t, "leave_voice_call") &&
                                     "voice_call" === l.name &&
                                     (0, n.jsx)(tN, { channel: l.record, reportId: g }),
-                                null != lv(t, "leave_guild") &&
+                                null != l_(t, "leave_guild") &&
                                     "guild" === l.name &&
-                                    (0, n.jsx)(t_, { guildId: l.record.id, reportId: g }),
-                                null != lv(t, "leave_guild") &&
+                                    (0, n.jsx)(tv, { guildId: l.record.id, reportId: g }),
+                                null != l_(t, "leave_guild") &&
                                     "voice_call" === l.name &&
                                     null != l.record.guild_id &&
-                                    (0, n.jsx)(t_, {
+                                    (0, n.jsx)(tv, {
                                         guildId: l.record.guild_id,
                                         reportId: g,
                                         buttonIcon: f.DoorExitIcon,
                                     }),
-                                null != lv(t, "deauthorize_app") &&
+                                null != l_(t, "deauthorize_app") &&
                                     "application" === l.name &&
                                     (0, n.jsx)(eB, { application: l.record, reportId: g }),
-                                null != lv(t, "deauthorize_app") &&
+                                null != l_(t, "deauthorize_app") &&
                                     "application" === l.name &&
                                     (0, n.jsx)(tq, { application: l.record, reportId: g }),
                             ],
                         }),
-                    null != lv(t, "settings_upsells") &&
+                    null != l_(t, "settings_upsells") &&
                         ("message" === l.name || "report_to_mod_message" === l.name) &&
                         null != eS &&
                         (0, n.jsx)(t1, {
@@ -2095,26 +2095,26 @@ let lj = (e) => {
                             reportType: l,
                             reportSubType: a,
                         }),
-                    null != lv(t, "channel_preview") &&
+                    null != l_(t, "channel_preview") &&
                         "stage_channel" === l.name &&
                         (0, n.jsx)(t9, { stageInstance: l.record }),
-                    null != lv(t, "guild_scheduled_event_preview") &&
+                    null != l_(t, "guild_scheduled_event_preview") &&
                         "guild_scheduled_event" === l.name &&
                         (0, n.jsx)(tl, { event: l.record }),
-                    null != lv(t, "guild_directory_entry_preview") &&
+                    null != l_(t, "guild_directory_entry_preview") &&
                         "guild_directory_entry" === l.name &&
                         (0, n.jsx)(e2, { entry: l.record }),
-                    null != lv(t, "guild_discovery_preview") &&
+                    null != l_(t, "guild_discovery_preview") &&
                         "guild_discovery" === l.name &&
-                        (0, n.jsx)(e5, { entry: l.record }),
-                    null != lv(t, "app_preview") && "application" === l.name && (0, n.jsx)(X, { entry: l.record }),
-                    null != R && (0, n.jsx)(tG, { element: R, onChange: ev, state: en }),
-                    lp.includes(l.name) && null != z && (0, n.jsx)(eO, { element: z, onChange: e_, state: ea }),
+                        (0, n.jsx)(e6, { entry: l.record }),
+                    null != l_(t, "app_preview") && "application" === l.name && (0, n.jsx)(X, { entry: l.record }),
+                    null != R && (0, n.jsx)(tG, { element: R, onChange: e_, state: en }),
+                    lp.includes(l.name) && null != z && (0, n.jsx)(eO, { element: z, onChange: ev, state: ea }),
                     lp.includes(l.name) &&
                         null != G &&
                         G.length > 0 &&
-                        (0, n.jsx)("div", { children: (0, n.jsx)(eQ, { elements: G, onChange: e_, state: ea }) }),
-                    W.map((e) => (0, n.jsx)(tF, { element: e, onChange: e_, state: ea }, e.name)),
+                        (0, n.jsx)("div", { children: (0, n.jsx)(eK, { elements: G, onChange: ev, state: ea }) }),
+                    W.map((e) => (0, n.jsx)(tF, { element: e, onChange: ev, state: ea }, e.name)),
                     null != B &&
                         (function (e, t, l) {
                             let { visible_when: n } = e.data;
@@ -2125,15 +2125,15 @@ let lj = (e) => {
                                           let { name: t } = e;
                                           return t === n.element_name;
                                       })
-                                    : lv(t, n.element_type);
+                                    : l_(t, n.element_type);
                             return null != i && l?.[i.name]?.value === n.value;
                         })(B, t, ea) &&
                         (0, n.jsx)(tg, { element: B }),
-                    null != P && (0, n.jsx)(eG, { element: P, onChange: e_, state: ea }),
+                    null != P && (0, n.jsx)(eG, { element: P, onChange: ev, state: ea }),
                     lp.includes(l.name) &&
                         null != L &&
                         L.length > 0 &&
-                        (0, n.jsx)(e1, { elements: L, onChange: e_, state: ea }),
+                        (0, n.jsx)(e1, { elements: L, onChange: ev, state: ea }),
                     ((null != t.children && t.children.length > 0) || (null != w && w.length > 0)) &&
                         (0, n.jsxs)("div", {
                             className: ep.qI,
@@ -2154,7 +2154,7 @@ let lj = (e) => {
                 button: t.button,
                 submitting: Y,
                 disableNext: eg,
-                isModeratorReport: Q,
+                isModeratorReport: K,
                 onClick: eN,
                 onBackClicked: e.onNavigateBack,
                 canNavigateBack: r.length > 0,
@@ -2169,8 +2169,8 @@ let lf = (e) => {
             reportType: t,
             menu: l,
             voiceCallMediaSessionId: p,
-            initialReportId: v,
-            modalProps: _,
+            initialReportId: _,
+            modalProps: v,
             onSubmit: b,
             onNavigate: j,
             emailToken: A,
@@ -2183,7 +2183,7 @@ let lf = (e) => {
         [D, R] = i.useState(void 0),
         [O, w] = i.useState(void 0),
         [L, G] = i.useState([]),
-        [U, P] = i.useState(v),
+        [U, P] = i.useState(_),
         [B, V] = i.useState(void 0),
         [H, W] = i.useState(void 0);
     (0, d.Ay)(() => {
@@ -2219,7 +2219,7 @@ let lf = (e) => {
             i = n?.body?.report_id;
         (null != i && (P(i), (0, g.hi)(p, i)), V(y[e.nodeRef].report_type), b?.(i));
     }
-    function K() {
+    function Q() {
         if (L.length < 1) return;
         let e = [...L],
             l = e.pop(),
@@ -2236,7 +2236,7 @@ let lf = (e) => {
         }
         (R(l?.multiSelect?.state), w(l?.textInput), C(n), G(e), j?.(".."));
     }
-    let Q = i.useCallback(
+    let K = i.useCallback(
         (e, t) => {
             let l;
             for (let t in y) {
@@ -2281,7 +2281,7 @@ let lf = (e) => {
     }, [y, S, T, E]);
     return (0, n.jsx)(s.EO, {
         "data-migration-pending": !0,
-        transitionState: _.transitionState,
+        transitionState: v.transitionState,
         "aria-labelledby": N,
         parentComponent: "InAppReportModal",
         children: (0, n.jsx)(r.t, {
@@ -2301,10 +2301,10 @@ let lf = (e) => {
                                 reportType: t,
                                 reportSubType: B,
                                 history: L,
-                                onModalClose: _.onClose,
+                                onModalClose: v.onClose,
                                 onSelectChild: F,
-                                onNavigateBack: K,
-                                onNavigateToNode: Q,
+                                onNavigateBack: Q,
+                                onNavigateToNode: K,
                                 multiSelect: D,
                                 textInput: O,
                                 successNodeId: E,
