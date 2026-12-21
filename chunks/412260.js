@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(773669),
     d = n(617617),
-    u = n(835095),
-    c = n(287809),
+    c = n(835095),
+    u = n(287809),
     _ = n(583613),
     E = n(683760),
     f = n(822571),
@@ -49,9 +49,9 @@ let S = !1,
         return a(e.components, t, i, e.endDate, r);
     });
 function P() {
-    let e = c.default.getCurrentUser(),
+    let e = u.default.getCurrentUser(),
         t = [];
-    if (null != b && e?.isStaff() === !0) {
+    if (null != b && null != e) {
         let n = E.A.hasPremiumTypeOverride(e) ? E.A.getPremiumTypeOverride() : void 0;
         t = v(b, e, o.default.locale, n);
     }
@@ -62,14 +62,14 @@ function M() {
 }
 let U = null;
 function w(e) {
-    return null != b && c.default.getCurrentUser()?.isStaff() === !0
+    return null != b
         ? D.filter((t) => t.properties.properties.oneofKind === e)
         : U?.properties.properties.oneofKind === e
           ? [U]
           : null;
 }
 function G(e, t) {
-    let n = c.default.getCurrentUser(),
+    let n = u.default.getCurrentUser(),
         i = new Date();
     return t(L.get(e) ?? [], i, (e) => null != n && e.isIncludedInRollout(n.id, i));
 }
@@ -91,8 +91,8 @@ class W extends s.Ay.PersistedStore {
     static persistKey = "PromotionsPersistedStore";
     initialize(e) {
         (null != e && (g = e),
-            this.waitFor(d.A, c.default, o.default, E.A),
-            this.syncWith([c.default, o.default, E.A], M),
+            this.waitFor(d.A, u.default, o.default, E.A),
+            this.syncWith([u.default, o.default, E.A], M),
             this.syncWith([d.A], j));
     }
     get outboundPromotions() {
@@ -147,13 +147,13 @@ class W extends s.Ay.PersistedStore {
         return null != n ? n : (L.get(t) ?? []);
     }
     get campaignOverrideId() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? null : (b?.promotionId ?? null);
+        return b?.promotionId ?? null;
     }
     get campaignOverrideRows() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? [] : (b?.components ?? []);
+        return b?.components ?? [];
     }
     get campaignOverrideComponents() {
-        return c.default.getCurrentUser()?.isStaff() !== !0 ? [] : D;
+        return D;
     }
     getMarketingComponentBySurface(e) {
         return (0, A.Uy)(e) ? this.getMarketingComponentByKind(a.bt[e]) : null;
@@ -216,7 +216,7 @@ class W extends s.Ay.PersistedStore {
 }
 let Y = new W(l.h, {
     CAMPAIGN_OVERRIDE_SET: function (e) {
-        return c.default.getCurrentUser()?.isStaff() === !0 && ((b = null == e.promotionId ? null : e), P(), !0);
+        return ((b = null == e.promotionId ? null : e), P(), !0);
     },
     ACTIVE_PROMOTIONS_FETCH_SUCCESS: function (e) {
         let { promotions: t, consumedInboundPromotionId: n } = e;
@@ -224,7 +224,7 @@ let Y = new W(l.h, {
             (L = new Map()),
             (U = null),
             t.forEach((e) => {
-                let t = u.A.createFromServer(e);
+                let t = c.A.createFromServer(e);
                 ((R[e.promotion_type][e.id] = t),
                     e.marketing_components?.forEach((e) => {
                         let n = f.A.createFromServer(e, t),
@@ -306,7 +306,7 @@ let Y = new W(l.h, {
     },
     PREMIUM_MARKETING_PREVIEW: function (e) {
         let { data: t } = e,
-            n = null != t.promotion ? u.A.createFromServer(t.promotion) : null;
+            n = null != t.promotion ? c.A.createFromServer(t.promotion) : null;
         ((U = f.A.createFromServer(t, n)), null != n && (R[n.promotionType][n.id] = n));
     },
 });
