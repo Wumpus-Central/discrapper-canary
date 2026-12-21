@@ -5,68 +5,59 @@ var n = i(342442),
     r = i(287809),
     d = i(419731),
     o = i(851767),
-    u = i(695904),
-    c = i(280272),
-    g = i(419341);
-let A = {
-    hasNewWishlistItems: !1,
-    newWishlistItemCount: 0,
-    shouldLogExposure: !1,
-    hasNewWidgets: !1,
-    shouldLogWidgetExposure: !1,
-};
+    u = i(280272),
+    c = i(419341);
+let A = { hasNewWishlistItems: !1, newWishlistItemCount: 0, hasNewWidgets: !1, shouldLogWidgetExposure: !1 };
 i.d(
-    t,
+    e,
     {},
     {
-        A: function (e) {
-            let { isItemShown: t } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
-                i = (0, u.bq)(),
-                f = (0, c.jq)(),
-                m = (0, g.A)(e),
-                h = (0, l.bG)(
+        A: function (t) {
+            let { isItemShown: e } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
+                i = (0, u.jq)(),
+                g = (0, c.A)(t),
+                m = (0, l.bG)(
                     [o.A, r.default],
                     () => {
-                        if (null == i || e.id === r.default.getCurrentUser()?.id) return null;
-                        let t = o.A.getFirstWishlistId(e.id);
-                        if (null == t) return null;
-                        let l = o.A.getWishlistSettings(e.id, t),
-                            s = o.A.getProfileReadStateSectionAckedAt(e.id, n.o.WISHLIST);
-                        return (0, d.L2)(l, s) ? t : null;
+                        if (t.id === r.default.getCurrentUser()?.id) return null;
+                        let e = o.A.getFirstWishlistId(t.id);
+                        if (null == e) return null;
+                        let i = o.A.getWishlistSettings(t.id, e),
+                            l = o.A.getProfileReadStateSectionAckedAt(t.id, n.o.WISHLIST);
+                        return (0, d.L2)(i, l) ? e : null;
                     },
-                    [e, i],
+                    [t],
                 );
             return (
-                (0, a.fw)({ wishlistId: h, userId: e.id }),
+                (0, a.fw)({ wishlistId: m, userId: t.id }),
                 (0, l.cf)(
                     [o.A, r.default, s.A],
                     () => {
-                        if (e.id === r.default.getCurrentUser()?.id) return A;
+                        if (t.id === r.default.getCurrentUser()?.id) return A;
                         let l = 0,
-                            a = o.A.getProfileReadStateSectionAckedAt(e.id, n.o.WISHLIST);
-                        if (null != i && null != a) {
-                            let i = m ? o.A.getFirstWishlistId(e.id) : null;
+                            a = o.A.getProfileReadStateSectionAckedAt(t.id, n.o.WISHLIST);
+                        if (null != a) {
+                            let i = g ? o.A.getFirstWishlistId(t.id) : null;
                             l = (null != i ? (s.A.getWishlist(i)?.items ?? []) : []).filter(
-                                (e) => (t?.(e) ?? !0) && (0, d.f3)(e.addedAt, a),
+                                (t) => (e?.(t) ?? !0) && (0, d.f3)(t.addedAt, a),
                             ).length;
                         }
                         let u = 0;
                         return (
-                            null != f &&
+                            null != i &&
                                 (u = (0, d.QR)(
-                                    o.A.getWidgets(e.id),
-                                    o.A.getProfileReadStateSectionAckedAt(e.id, n.o.WIDGETS),
+                                    o.A.getWidgets(t.id),
+                                    o.A.getProfileReadStateSectionAckedAt(t.id, n.o.WIDGETS),
                                 ).length),
                             {
-                                hasNewWishlistItems: i?.enabled === !0 && l > 0,
+                                hasNewWishlistItems: l > 0,
                                 newWishlistItemCount: l,
-                                shouldLogExposure: l > 0,
-                                hasNewWidgets: f?.enabled === !0 && u > 0,
+                                hasNewWidgets: i?.enabled === !0 && u > 0,
                                 shouldLogWidgetExposure: u > 0,
                             }
                         );
                     },
-                    [e, i, f, m, t],
+                    [t, i, g, e],
                 )
             );
         },

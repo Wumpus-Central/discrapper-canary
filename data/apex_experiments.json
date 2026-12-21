@@ -4588,17 +4588,6 @@
     }
   },
   {
-    "name": "2026-10-profile-read-state",
-    "kind": "user",
-    "defaultConfig": null,
-    "variations": {
-      "0": {
-        "enabled": false,
-        "variant": 0
-      }
-    }
-  },
-  {
     "name": "2026-10-request-to-stream-non-games",
     "kind": "guild",
     "defaultConfig": {
