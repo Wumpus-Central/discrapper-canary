@@ -1,7 +1,8 @@
 var l,
     r = n(998218);
 n(652215);
-var i = (((l = {}).YOUTUBE = "YouTube"), (l.TIKTOK = "TikTok"), (l.TWITCH = "Twitch"), l);
+var i =
+    (((l = {}).YOUTUBE = "YouTube"), (l.TIKTOK = "TikTok"), (l.TWITCH = "Twitch"), (l.SOUNDCLOUD = "SoundCloud"), l);
 let s = {
     YouTube: {
         params: { autoplay: "1", auto_play: "1", pageType: "2" },
@@ -11,6 +12,7 @@ let s = {
         },
     },
     TikTok: { params: { utm_source: "discord.gg" } },
+    SoundCloud: { params: { auto_play: "true" } },
     Twitch: {
         stripParams: ["parent"],
         appendParams: {
