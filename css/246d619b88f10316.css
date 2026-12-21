@@ -179,7 +179,7 @@
     transition: margin-inline-end var(--motion-spring-subtle-duration) var(--motion-spring-subtle)
 }
 
-.row_riTqay:focus-within .trackCell_riTqay:not(:last-child),
+.row_riTqay:has(:focus-visible) .trackCell_riTqay:not(:last-child),
 .row_riTqay:hover .trackCell_riTqay:not(:last-child) {
     --custom-track-spacing: var(--space-4)
 }
@@ -657,4 +657,4 @@
     }
 }
 
-/*# sourceMappingURL=50744d9a66256d37.css.map*/
+/*# sourceMappingURL=246d619b88f10316.css.map*/
