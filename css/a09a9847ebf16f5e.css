@@ -5288,44 +5288,67 @@ screen and (max-width:485px) {
     width: auto
 }
 
-.container_02awqf {
+.container_Q4VxVo {
     align-items: center;
     background-color: var(--background-mod-subtle);
     border: 1px solid var(--border-subtle);
     border-radius: var(--radius-md);
     display: flex;
-    flex-direction: row;
-    gap: var(--space-12);
-    padding: var(--space-12) var(--space-16)
+    position: relative
 }
 
-.container_02awqf[aria-disabled=true] {
-    background: var(--background-mod-muted);
-    border: 1px solid var(--border-muted);
-    border-radius: var(--radius-md, 12px);
+.container_Q4VxVo>label {
+    border-radius: inherit;
+    padding: var(--space-12) var(--space-16);
+    padding-inline-start: calc(var(--space-16) + var(--custom-checkbox-text-start))
+}
+
+.container_Q4VxVo>label>[aria-hidden=true] {
+    inset-block: 0;
+    inset-inline-start: var(--space-16);
+    margin-block: auto
+}
+
+.container_Q4VxVo[data-disabled] {
+    background-color: var(--background-mod-muted);
+    border-color: var(--border-muted);
     opacity: .5
 }
 
-.container_02awqf:not([aria-disabled=true]):hover {
+.container_Q4VxVo[data-disabled]>label,
+.container_Q4VxVo[data-locked]>label {
+    opacity: 1
+}
+
+@media (forced-colors:none) {
+    .container_Q4VxVo[data-disabled]>label>[aria-hidden=true] {
+        opacity: .5
+    }
+}
+
+.container_Q4VxVo:not([data-disabled], [data-locked]):hover {
     background-color: var(--background-mod-muted)
 }
 
-.infoIcon_02awqf {
-    align-self: flex-start;
-    margin-inline-start: calc(var(--space-8)*-1)
+.trailing_Q4VxVo {
+    color: var(--text-muted);
+    margin-inline-end: var(--space-16)
 }
 
-.spinnerControl_02awqf {
-    align-items: center;
-    display: flex;
-    flex-shrink: 0;
-    height: 24px;
-    justify-content: center;
-    width: 24px
+.container_Q4VxVo:has(>.spinner_Q4VxVo)>label>[aria-hidden=true] {
+    visibility: hidden
 }
 
-.spinner_02awqf {
-    transform: scale(.66)
+.spinner_Q4VxVo {
+    height: var(--space-20);
+    inset-inline-start: var(--space-16);
+    position: absolute;
+    width: var(--space-20)
+}
+
+.spinner_Q4VxVo>div {
+    height: 100%;
+    width: 100%
 }
 
 .content_SbOgD9 ul {
@@ -7134,13 +7157,6 @@ screen and (max-width:485px) {
 
 .footerLineItemSpacing_gOJLua {
     margin-bottom: var(--space-8)
-}
-
-.container_iIwA5e {
-    background-color: var(--background-mod-subtle);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
-    padding: var(--space-12) var(--space-16)
 }
 
 .promotionProgress_LZTw4o {
@@ -34179,4 +34195,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=666322917cfd9461.css.map*/
+/*# sourceMappingURL=a09a9847ebf16f5e.css.map*/
