@@ -522,9 +522,9 @@ function e4(e, t, s) {
 var e2 = s(731355),
     e5 = s(621466),
     e8 = s(646514),
-    e6 = s(717421),
-    e7 = s(559106),
-    e3 = s(805251),
+    e3 = s(717421),
+    e6 = s(559106),
+    e7 = s(805251),
     e9 = s(406810),
     te = s(628284),
     tt = s(65154),
@@ -557,7 +557,7 @@ function t_(e) {
     i.useLayoutEffect(() => {
         l();
     }, [l, e]);
-    let { topFade: r, bottomFade: a } = (0, e6.z)({
+    let { topFade: r, bottomFade: a } = (0, e3.z)({
         topFade: +!!s.top,
         bottomFade: +!!s.bottom,
         config: { ...e1.config.gentle, duration: 100 },
@@ -610,7 +610,7 @@ function tp(e) {
         let e = l.current;
         (0, e5.vq)(e, HTMLVideoElement) && (a ? ((e.currentTime = 0), e.play().catch(tj.tE)) : e.pause());
     }, [a]);
-    let { hoverSpring: u } = (0, e6.z)({ hoverSpring: +!!a, config: e1.config.gentle }),
+    let { hoverSpring: u } = (0, e3.z)({ hoverSpring: +!!a, config: e1.config.gentle }),
         d = i.useCallback(() => {
             (0, em._Q)(
                 { adContentId: t.id, adCreativeType: m.p.QUEST_HOME_HERO, cta: t.cta },
@@ -785,7 +785,7 @@ function tN(e) {
                     (0, r.jsx)(e1.animated.div, {
                         className: tS.hX,
                         style: { maskImage: x },
-                        children: (0, r.jsx)(e7.vN, {
+                        children: (0, r.jsx)(e6.vN, {
                             children: (0, r.jsx)(eB.Ch, {
                                 ref: E,
                                 className: o()(tS.hw, tS.d1),
@@ -922,7 +922,7 @@ function tb(e) {
             hoverProps: N,
             handleClick: O,
         } = tT({ heroId: t, questId: s.id, contentPosition: l, onQuestCtaClick: n }),
-        { hoverSpring: T } = (0, e6.z)({ hoverSpring: +!!p, config: e1.config.gentle });
+        { hoverSpring: T } = (0, e3.z)({ hoverSpring: +!!p, config: e1.config.gentle });
     return (0, r.jsxs)(et.D, {
         tag: "div",
         className: o()(tS.FW, tS.$R),
@@ -936,10 +936,10 @@ function tb(e) {
                 direction: "horizontal",
                 gap: 4,
                 children: [
-                    (0, r.jsx)(e3.E, { type: { text: _ } }),
+                    (0, r.jsx)(e7.E, { type: { text: _ } }),
                     (0, r.jsx)(e1.animated.div, {
                         style: { opacity: (0, tx.a)(T.to([0, 1], [1, 0])) },
-                        children: (0, r.jsx)(e3.E, { type: { text: E }, icon: e9.ClockIcon }),
+                        children: (0, r.jsx)(e7.E, { type: { text: E }, icon: e9.ClockIcon }),
                     }),
                 ],
             }),
@@ -1280,9 +1280,9 @@ function tJ(e) {
         })(t);
     return null == n
         ? null
-        : (0, r.jsx)("div", { className: s, children: (0, r.jsx)(e3.E, { type: { text: n }, variant: "primary" }) });
+        : (0, r.jsx)("div", { className: s, children: (0, r.jsx)(e7.E, { type: { text: n }, variant: "primary" }) });
 }
-var tZ = s(265872),
+var tZ = s(954040),
     t0 = s(165862),
     t1 = s(477782),
     t4 = s(365199),
@@ -1337,9 +1337,9 @@ function t8(e) {
           })
         : null;
 }
-var t6 = s(926304),
-    t7 = s(869431);
-function t3(e) {
+var t3 = s(926304),
+    t6 = s(869431);
+function t7(e) {
     let { claimState: t, totalCount: s, isClaiming: n, onClick: l } = e;
     switch (t) {
         case tF.CLAIMED:
@@ -1407,11 +1407,11 @@ let t9 = i.memo(function (e) {
                       variant: "body-sm/normal",
                       color: "text-muted",
                       lineClamp: 1,
-                      className: t6.eI,
+                      className: t3.eI,
                       children: (0, tm.mq)(t.config, a),
                   });
     return (0, r.jsxs)(et.D, {
-        className: o()(t6.W0, t7.nM),
+        className: o()(t3.W0, t6.nM),
         "data-marquee-active": _,
         onClick: () => l(t.id),
         onMouseEnter: () => f(!0),
@@ -1420,7 +1420,7 @@ let t9 = i.memo(function (e) {
         onBlur: () => v(!1),
         children: [
             (0, r.jsx)("div", {
-                className: o()(t6.Sb, { [t6.Gt]: n && !j }),
+                className: o()(t3.Sb, { [t3.Gt]: n && !j }),
                 children: (0, r.jsx)(tE.A, {
                     size: 41,
                     style: "small",
@@ -1428,7 +1428,7 @@ let t9 = i.memo(function (e) {
                     overlayText: j ? d : void 0,
                     overlayTextVariant: "body-xs/medium",
                     children: (0, r.jsxs)("div", {
-                        className: t6.LL,
+                        className: t3.LL,
                         children: [
                             (0, r.jsx)(tg.A, {
                                 quest: t,
@@ -1440,7 +1440,7 @@ let t9 = i.memo(function (e) {
                             }),
                             n &&
                                 (0, r.jsx)("div", {
-                                    className: t6.Nd,
+                                    className: t3.Nd,
                                     children: (0, r.jsx)(tz.CheckmarkLargeBoldIcon, {
                                         size: "xs",
                                         color: e8.A.colors.STATUS_POSITIVE,
@@ -1451,19 +1451,19 @@ let t9 = i.memo(function (e) {
                 }),
             }),
             (0, r.jsxs)("div", {
-                className: t6.HG,
+                className: t3.HG,
                 children: [
                     (0, r.jsx)("div", {
-                        className: t6.Oj,
+                        className: t3.Oj,
                         children: (0, r.jsx)(tq.r, { variant: "body-sm/medium", children: g }),
                     }),
                     n
                         ? (0, r.jsxs)("div", {
-                              className: t6.Ki,
+                              className: t3.Ki,
                               "data-interacting": j,
                               children: [
                                   (0, r.jsx)("div", {
-                                      className: o()(t6.d1, t6.c3),
+                                      className: o()(t3.d1, t3.c3),
                                       "aria-hidden": j,
                                       children: (0, r.jsx)(ee.E, {
                                           variant: "body-sm/normal",
@@ -1471,10 +1471,10 @@ let t9 = i.memo(function (e) {
                                           children: eG.intl.string(eG.t.vlGTLf),
                                       }),
                                   }),
-                                  (0, r.jsx)("div", { className: o()(t6.d1, t6.tN), "aria-hidden": !j, children: S }),
+                                  (0, r.jsx)("div", { className: o()(t3.d1, t3.tN), "aria-hidden": !j, children: S }),
                               ],
                           })
-                        : (0, r.jsx)("div", { className: t6.d1, children: S }),
+                        : (0, r.jsx)("div", { className: t3.d1, children: S }),
                 ],
             }),
         ],
@@ -1495,46 +1495,46 @@ function se(e) {
         [S, C] = i.useState(!1),
         { scrollerRef: p, updateFadeEdges: N, maskImage: O } = t_(s.quests.length);
     return (0, r.jsxs)("div", {
-        className: t6.Nr,
+        className: t3.Nr,
         ...j,
         children: [
             (0, r.jsxs)("div", {
-                className: t6.Kg,
+                className: t3.Kg,
                 children: [
-                    null != g && (0, r.jsx)(tJ, { reward: g, className: t6.b7 }),
+                    null != g && (0, r.jsx)(tJ, { reward: g, className: t3.b7 }),
                     (0, r.jsxs)(v.B, {
                         align: "center",
                         justify: "center",
                         gap: 16,
-                        className: t6.IP,
+                        className: t3.IP,
                         children: [
                             (0, r.jsx)(tW.m, {
                                 text: eG.intl.string(eG.t.mNK32X),
                                 position: "top",
                                 children: (0, r.jsx)("div", {
-                                    className: t6.Aj,
+                                    className: t3.Aj,
                                     children: (0, r.jsx)(ty.A, {
                                         current: s.completedCount,
                                         target: s.totalCount,
                                         strokeWidth: 4,
                                         children: (0, r.jsxs)("div", {
-                                            className: t6.Du,
+                                            className: t3.Du,
                                             children: [
                                                 (0, r.jsx)(tg.A, {
                                                     quest: u,
                                                     location: tv.rE.QUEST_HOME_HERO_SHELF_DESKTOP,
                                                     questContent: ea.uF.QUEST_HOME_HERO_SHELF,
                                                     sourceQuestContent: ea.uF.QUEST_HOME_HERO_SHELF,
-                                                    className: t6.x6,
+                                                    className: t3.x6,
                                                     autoplay: _,
                                                     fullWidth: !0,
                                                 }),
                                                 (0, r.jsx)("div", {
-                                                    className: t6.B1,
+                                                    className: t3.B1,
                                                     children: (0, r.jsx)(ee.E, {
                                                         variant: "body-lg/medium",
                                                         color: "text-strong",
-                                                        className: t6.sh,
+                                                        className: t3.sh,
                                                         children: `${s.completedCount}/${s.totalCount}`,
                                                     }),
                                                 }),
@@ -1546,7 +1546,7 @@ function se(e) {
                             (0, r.jsxs)(v.B, {
                                 align: "center",
                                 gap: 4,
-                                className: t6.zN,
+                                className: t3.zN,
                                 children: [
                                     (0, r.jsxs)(v.B, {
                                         direction: "horizontal",
@@ -1565,7 +1565,7 @@ function se(e) {
                                                 variant: "body-md/semibold",
                                                 color: "text-strong",
                                                 lineClamp: 2,
-                                                className: t6.Ht,
+                                                className: t3.Ht,
                                                 children:
                                                     null != d
                                                         ? (0, r.jsxs)(r.Fragment, {
@@ -1606,7 +1606,7 @@ function se(e) {
                         ],
                     }),
                     (0, r.jsx)("div", {
-                        children: (0, r.jsx)(t3, {
+                        children: (0, r.jsx)(t7, {
                             claimState: f,
                             totalCount: s.totalCount,
                             isClaiming: s.isClaiming,
@@ -1616,16 +1616,16 @@ function se(e) {
                 ],
             }),
             (0, r.jsxs)("div", {
-                className: t6.Qw,
+                className: t3.Qw,
                 children: [
                     (0, r.jsxs)("div", {
-                        className: t6.J8,
+                        className: t3.J8,
                         children: [
                             (0, r.jsx)(v.B, {
                                 gap: 8,
                                 fullWidth: !1,
                                 padding: { left: 24, right: 24 },
-                                className: t6.Uy,
+                                className: t3.Uy,
                                 children: (0, r.jsx)(ef.D, {
                                     variant: "heading-lg/semibold",
                                     color: "text-strong",
@@ -1637,7 +1637,7 @@ function se(e) {
                             }),
                             (0, r.jsx)(t5, {
                                 heroId: t.id,
-                                className: o()(t6.sr, { [t6.e$]: _ || S }),
+                                className: o()(t3.sr, { [t3.e$]: _ || S }),
                                 onOpen: () => C(!0),
                                 onClose: () => C(!1),
                             }),
@@ -1646,15 +1646,15 @@ function se(e) {
                     (0, r.jsx)(ee.E, {
                         variant: "body-xs/semibold",
                         color: "text-subtle",
-                        className: t6.C7,
+                        className: t3.C7,
                         children: eG.intl.string(eG.t.tXrSEX),
                     }),
                     (0, r.jsx)(e1.animated.div, {
-                        className: t6.Ue,
+                        className: t3.Ue,
                         style: { maskImage: O },
                         children: (0, r.jsx)(eB.Ch, {
                             ref: p,
-                            className: o()(t6.ig, tS.d1),
+                            className: o()(t3.ig, tS.d1),
                             onScroll: N,
                             fade: !_,
                             children: (0, r.jsx)(v.B, {
@@ -1972,7 +1972,7 @@ function sv(e) {
             n > 0
                 ? eG.intl.formatToPlainString(eG.t["TuX+HW"], { days: n })
                 : eG.intl.formatToPlainString(eG.t.jvorWm, { hours: Math.max(l, 1) });
-    return (0, r.jsx)(e3.E, { type: { text: a }, icon: e9.ClockIcon, variant: "expressive" });
+    return (0, r.jsx)(e7.E, { type: { text: a }, icon: e9.ClockIcon, variant: "expressive" });
 }
 function sj(e) {
     let { series: t, onClick: s } = e,
@@ -2081,7 +2081,7 @@ function sp(e) {
         h = i.useRef(new Map()),
         [E, g] = i.useState(null),
         [x, f] = i.useState(0),
-        [{ highlightAnimationProgress: _ }, j] = (0, e6.z)(() => ({
+        [{ highlightAnimationProgress: _ }, j] = (0, e3.z)(() => ({
             highlightAnimationProgress: 1,
             config: { duration: sf },
         })),
@@ -2766,8 +2766,8 @@ let s4 = function (e) {
 var s2 = s(66246),
     s5 = s(717695),
     s8 = s(466209),
-    s6 = s(83978);
-let s7 = function (e) {
+    s3 = s(83978);
+let s6 = function (e) {
     let { quest: t } = e;
     return (0, r.jsx)("div", {
         className: s1.x3,
@@ -2784,7 +2784,7 @@ let s7 = function (e) {
                     children: (0, r.jsx)("div", {
                         className: s8.Z,
                         children: (0, r.jsx)("div", {
-                            className: s6.C3,
+                            className: s3.C3,
                             children: (0, r.jsx)(s5.A, {
                                 children: (0, r.jsx)(J.y5, {
                                     source: "preview",
@@ -2800,7 +2800,7 @@ let s7 = function (e) {
         }),
     });
 };
-var s3 = s(425887);
+var s7 = s(425887);
 function s9(e) {
     let { quest: t } = e;
     return (0, r.jsx)("div", {
@@ -2815,7 +2815,7 @@ function s9(e) {
                 }),
                 (0, r.jsx)("div", {
                     className: s1.YT,
-                    children: (0, r.jsx)(s3.A, {
+                    children: (0, r.jsx)(s7.A, {
                         channelId: "preview-channel-id",
                         previewQuest: t,
                         isParticipatingOverride: !1,
@@ -2983,7 +2983,7 @@ function nm(e) {
     }
     return (0, r.jsxs)(r.Fragment, {
         children: [
-            l("quest_bar") && (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(s7, { quest: n }), (0, r.jsx)(sZ, {})] }),
+            l("quest_bar") && (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(s6, { quest: n }), (0, r.jsx)(sZ, {})] }),
             l("home_card") && (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(nl, { quest: n }), (0, r.jsx)(sZ, {})] }),
             l("share_embed") &&
                 (0, r.jsxs)(r.Fragment, { children: [(0, r.jsx)(ns, { questId: n.id }), (0, r.jsx)(sZ, {})] }),
@@ -3275,7 +3275,7 @@ function nU(e) {
         E = i.useRef(null),
         [g, x] = i.useState(null),
         [f, _] = i.useState(0),
-        [{ highlightAnimationProgress: v }, j] = (0, e6.z)(() => ({
+        [{ highlightAnimationProgress: v }, j] = (0, e3.z)(() => ({
             highlightAnimationProgress: 1,
             config: { duration: nM },
         })),
@@ -3581,7 +3581,7 @@ let n0 = (0, i.memo)(function (e) {
     }
     return null == S || c
         ? null
-        : (0, r.jsx)(e7.vN, {
+        : (0, r.jsx)(e6.vN, {
               children: (0, r.jsxs)("div", {
                   ref: d,
                   tabIndex: 0,
@@ -3696,24 +3696,24 @@ let n8 = i.createContext({
     highlightCount: null,
     highlightAnimationProgress: null,
 });
-var n6 = s(915655);
-function n7(e) {
+var n3 = s(915655);
+function n6(e) {
     return (0, r.jsxs)("div", {
-        className: n6.kL,
+        className: n3.kL,
         ...e,
         children: [
-            (0, r.jsx)("div", { className: o()(tA.m, n6.Gf), "aria-hidden": !0 }),
+            (0, r.jsx)("div", { className: o()(tA.m, n3.Gf), "aria-hidden": !0 }),
             (0, r.jsx)("div", {
-                className: n6.Jm,
+                className: n3.Jm,
                 "aria-hidden": !0,
                 children: Array.from({ length: 6 }).map((e, t) =>
-                    (0, r.jsx)("div", { className: o()(tA.m, n6.Vr) }, t),
+                    (0, r.jsx)("div", { className: o()(tA.m, n3.Vr) }, t),
                 ),
             }),
         ],
     });
 }
-function n3(e) {
+function n7(e) {
     let { children: t, sectionIdentifier: s, questId: n, duplicate: l } = e,
         {
             targetQuestId: a,
@@ -3783,7 +3783,7 @@ function le(e) {
             children: [
                 s.map((e, s) =>
                     (0, r.jsx)(
-                        n3,
+                        n7,
                         {
                             questId: e,
                             sectionIdentifier: l,
@@ -3942,7 +3942,7 @@ function lh(e) {
             [O],
         );
     (0, eD.g)(x, b, [b], { fireOnMount: !0 });
-    let [{ highlightAnimationProgress: A }, H] = (0, e6.z)(() => ({
+    let [{ highlightAnimationProgress: A }, H] = (0, e3.z)(() => ({
             highlightAnimationProgress: 1,
             config: { duration: lm },
         })),
@@ -3993,7 +3993,7 @@ function lh(e) {
                 className: o()(lu.kL, u),
                 ref: x,
                 children: E
-                    ? (0, r.jsx)(n7, { role: "status", "aria-label": eG.intl.string(eG.t.ZTNur7) })
+                    ? (0, r.jsx)(n6, { role: "status", "aria-label": eG.intl.string(eG.t.ZTNur7) })
                     : h.length > 0
                       ? h.map((e, t) => {
                             let { identifier: s, questIds: n, title: l } = e;

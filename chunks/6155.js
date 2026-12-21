@@ -5,9 +5,9 @@ var i = n(477900),
     s = n(646514),
     l = n(477782),
     o = n(165862),
-    d = n(265872),
-    c = n(939249),
-    u = n(530005),
+    d = n(954040),
+    u = n(939249),
+    c = n(530005),
     _ = n(367513),
     E = n(31728),
     f = n(933958),
@@ -23,18 +23,18 @@ var i = n(477900),
 function C(e) {
     let t,
         n,
-        { closePopout: r, idle: s, pipWindows: d, voiceChannelId: c, onSelect: u } = e;
+        { closePopout: r, idle: s, pipWindows: d, voiceChannelId: u, onSelect: c } = e;
     s && r();
     let m = (0, a.bG)([f.Ay], () => f.Ay.getCurrentEmbeddedActivity()),
         N = (0, a.bG)([p.A], () => p.A.pipWindow),
-        C = (0, a.bG)([h.A], () => h.A.getSelectedParticipant(c)),
-        O = (0, a.bG)([h.A], () => h.A.getStreamParticipants(c));
+        C = (0, a.bG)([h.A], () => h.A.getSelectedParticipant(u)),
+        O = (0, a.bG)([h.A], () => h.A.getStreamParticipants(u));
     return (0, i.jsx)(o.W, {
         "data-menu-migrated": !0,
         navId: "pip-menu",
         "aria-label": "switch PIP",
         onClose: r,
-        onSelect: u,
+        onSelect: c,
         children: ((t = []),
         null != (n = d.find((e) => e.component === g.o1q.VIDEO)) &&
             O.forEach((e) => {
@@ -69,7 +69,7 @@ function C(e) {
                             void (
                                 null != (t = e.participant) &&
                                 t.type !== T.lp.ACTIVITY &&
-                                _.A.selectParticipant(c, t.id)
+                                _.A.selectParticipant(u, t.id)
                             )
                         );
                     },
@@ -101,11 +101,11 @@ n.d(
                       position: "bottom",
                       renderPopout: (e) => (0, i.jsx)(C, { voiceChannelId: t, pipWindows: o, idle: n, ...e }),
                       children: (e) =>
-                          (0, i.jsx)(c.D, {
+                          (0, i.jsx)(u.D, {
                               className: N.ro,
                               ...e,
                               innerRef: l,
-                              children: (0, i.jsx)(u.MoreVerticalIcon, {
+                              children: (0, i.jsx)(c.MoreVerticalIcon, {
                                   size: "md",
                                   color: s.A.unsafe_rawColors.WHITE.css,
                               }),

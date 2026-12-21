@@ -5,15 +5,15 @@ var i = n(477900),
     l = n(435558),
     o = n.n(l),
     d = n(855986),
-    c = n(451988),
-    u = n(305866),
+    u = n(451988),
+    c = n(305866),
     _ = n(516521),
     E = n(534514),
     f = n(866665),
     A = n(39623),
     h = n(97808),
     I = n(778712),
-    p = n(265872),
+    p = n(954040),
     m = n(442433),
     g = n(820284),
     T = n(942857),
@@ -39,7 +39,7 @@ function v(e, t) {
 function P(e) {
     let { users: t, disableInteraction: n, guildId: r, participantType: a, channelId: l, handleUserContextMenu: o } = e,
         d = v(a, t.length);
-    return (0, i.jsx)(u.l, {
+    return (0, i.jsx)(c.l, {
         "aria-label": d,
         className: D.XM,
         children: (0, i.jsxs)(_.Ch, {
@@ -72,7 +72,7 @@ function P(e) {
 function M(e) {
     let { users: t, guildId: n, channelId: r, maxVisibleUsers: a = 3, className: l, participantType: o } = e,
         d = v(o, t.length),
-        c =
+        u =
             t.length < a
                 ? b.intl.format(b.t["A+bT9O"], {
                       users: t.length,
@@ -86,7 +86,7 @@ function M(e) {
                   })
                 : d;
     return (0, i.jsx)(f.m, {
-        text: c,
+        text: u,
         children: (0, i.jsxs)("div", {
             className: s()(D.Mj, l),
             children: [
@@ -106,7 +106,7 @@ n.d(
                     channelId: t,
                     guildId: a,
                     participant: l,
-                    className: u,
+                    className: c,
                     compact: _ = !1,
                     disableInteraction: E = !1,
                     maxVisibleUsers: f = 3,
@@ -114,7 +114,7 @@ n.d(
                 A = r.useRef(null),
                 S = (0, T.A)(),
                 [R, b] = r.useState(!1),
-                v = r.useRef(new c.J_(150, () => b(!1))),
+                v = r.useRef(new u.J_(150, () => b(!1))),
                 w = (0, d.yK)(
                     [N.A, C.default],
                     () => {
@@ -186,7 +186,7 @@ n.d(
                     users: w,
                     guildId: a,
                     channelId: t,
-                    className: u,
+                    className: c,
                     participantType: l.type,
                 });
             let F = o()(w)
@@ -224,7 +224,7 @@ n.d(
                                 }),
                             shouldShow: R && !S,
                             position: "top",
-                            children: () => (0, i.jsx)("div", { ref: A, className: s()(D.Mj, u), children: F }),
+                            children: () => (0, i.jsx)("div", { ref: A, className: s()(D.Mj, c), children: F }),
                         }),
                     }),
                 })

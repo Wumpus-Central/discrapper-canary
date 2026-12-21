@@ -6,12 +6,12 @@ var i,
     l = n.n(s),
     o = n(855986),
     d = n(939249),
-    c = n(834730),
-    u = n(893007),
+    u = n(834730),
+    c = n(893007),
     _ = n(805251),
     E = n(403581),
     f = n(7807),
-    A = n(265872),
+    A = n(954040),
     h = n(866665),
     I = n(983851),
     p = n(885574),
@@ -77,7 +77,7 @@ function H(e) {
         n,
         i,
         s,
-        { sound: l, channel: d, closePopout: u, refreshPosition: E, renderSoundButton: f } = e,
+        { sound: l, channel: d, closePopout: c, refreshPosition: E, renderSoundButton: f } = e,
         A = "0" === l.guildId,
         h = (0, o.bG)([M.A], () => M.A.getGuild(l.guildId)),
         I = !A && null != h,
@@ -166,14 +166,14 @@ function H(e) {
                                       isSoundmoji: !0,
                                       onSelectItem: () => {},
                                   }),
-                                  (0, r.jsx)(c.E, { variant: "body-sm/normal", children: U }),
+                                  (0, r.jsx)(u.E, { variant: "body-sm/normal", children: U }),
                               ],
                           }),
                           null != H &&
                               (0, r.jsxs)("div", {
                                   className: B.Qe,
                                   children: [
-                                      (0, r.jsx)(c.E, {
+                                      (0, r.jsx)(u.E, {
                                           variant: "body-sm/medium",
                                           color: "text-muted",
                                           className: B.x$,
@@ -185,10 +185,10 @@ function H(e) {
                                               expressionSourceGuild: H,
                                               hasJoinedExpressionSourceGuild: I,
                                               isDisplayingJoinGuildButtonInPopout: k,
-                                              closePopout: u,
+                                              closePopout: c,
                                           }),
                                       }),
-                                      (0, r.jsx)(V, { buttonType: y, discoverableGuildId: p?.id, closePopout: u }),
+                                      (0, r.jsx)(V, { buttonType: y, discoverableGuildId: p?.id, closePopout: c }),
                                   ],
                               }),
                       ],
@@ -216,10 +216,10 @@ function W() {
         className: B.xJ,
         onClick: (e) => e.stopPropagation(),
         children: [
-            (0, r.jsx)(c.E, { variant: "body-sm/normal", children: G.intl.string(G.t["2JbvKw"]) }),
+            (0, r.jsx)(u.E, { variant: "body-sm/normal", children: G.intl.string(G.t["2JbvKw"]) }),
             (0, r.jsx)("div", {
                 className: B.aw,
-                children: (0, r.jsx)(u.A, {
+                children: (0, r.jsx)(c.A, {
                     "aria-label": G.intl.string(G.t["2JbvKw"]),
                     onChangeEnd: t,
                     defaultValue: (0, T.M)(e),
@@ -248,7 +248,7 @@ function Y(e) {
                       className: B.Pc,
                       children: [
                           (0, r.jsx)(E.NitroWheelIcon, { size: "xxs", color: "white", className: B.aJ }),
-                          (0, r.jsx)(c.E, {
+                          (0, r.jsx)(u.E, {
                               variant: "body-xs/medium",
                               color: "text-overlay-light",
                               className: B.sD,
@@ -273,12 +273,12 @@ function K(e) {
                         className: B.tn,
                         children: [
                             (0, r.jsx)(f.SoundboardIcon, { size: "sm", className: B.nR }),
-                            (0, r.jsx)(c.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
+                            (0, r.jsx)(u.E, { variant: "body-md/semibold", color: "text-strong", children: t.name }),
                         ],
                     }),
                     (0, r.jsx)("div", {
                         className: B.tn,
-                        children: (0, r.jsx)(c.E, { variant: "body-sm/normal", children: G.intl.string(G.t.D6eYmf) }),
+                        children: (0, r.jsx)(u.E, { variant: "body-sm/normal", children: G.intl.string(G.t.D6eYmf) }),
                     }),
                 ],
             }),
@@ -287,22 +287,22 @@ function K(e) {
 }
 function $(e) {
     let { renderPopout: t, position: n, tooltipText: i, children: s, setTooltipShowing: l, clickableClassName: o } = e,
-        [c, u] = a.useState(!1),
+        [u, c] = a.useState(!1),
         [_, E] = a.useState(String(Date.now())),
         f = a.useCallback(
             (e) => {
-                (e.stopPropagation(), u(!c));
+                (e.stopPropagation(), c(!u));
             },
-            [c],
+            [u],
         ),
         I = a.useCallback(() => {
             E(String(Date.now()));
         }, []),
         p = a.useRef(null);
     a.useEffect(() => {
-        (c ? p.current?.focus() : p.current?.blur(), l?.(c));
-    }, [c, l]);
-    let m = !c;
+        (u ? p.current?.focus() : p.current?.blur(), l?.(u));
+    }, [u, l]);
+    let m = !u;
     return (0, r.jsx)(A.Y, {
         targetElementRef: p,
         renderPopout: (e) =>
@@ -314,8 +314,8 @@ function $(e) {
         align: "center",
         nudgeAlignIntoViewport: !0,
         position: n,
-        shouldShow: c,
-        onRequestClose: () => u(!1),
+        shouldShow: u,
+        onRequestClose: () => c(!1),
         animationPosition: "bottom",
         positionKey: _,
         scrollBehavior: "close",

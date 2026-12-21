@@ -81,8 +81,8 @@ function w(e) {
 }
 var S = n(534798),
     A = n(765671),
-    k = n(267102),
-    E = n(700331);
+    E = n(267102),
+    k = n(700331);
 function I(e) {
     let { width: t, height: n, viewportWidth: i, viewportHeight: l, offset: a, delta: o } = e,
         r = (i - t) / 2 + a.x,
@@ -101,7 +101,7 @@ let W = l.memo(function (e) {
         { scale: n, x: a, y: o, setOffset: r, zoomed: u, setZoomed: s } = (0, y.Q)(),
         { ref: d, width: c, height: h } = (0, A.Ay)(),
         [m, g] = [c ?? 0, h ?? 0],
-        f = (0, k._o)(),
+        f = (0, E._o)(),
         p = l.useRef(!1),
         [x, M] = l.useState({ x: 0, y: 0 });
     function v(e, t) {
@@ -123,7 +123,7 @@ let W = l.memo(function (e) {
         onMouseUp: function (e) {
             if (!u) {
                 if (0 === e.button) {
-                    (E.l.markActionPerformed(E.N.ZOOM_IN_IMAGE_PRESSED), s(!0));
+                    (k.l.markActionPerformed(k.N.ZOOM_IN_IMAGE_PRESSED), s(!0));
                     let t = e.clientX - f.innerWidth / 2,
                         i = e.clientY - f.innerHeight / 2,
                         l = I({
@@ -139,7 +139,7 @@ let W = l.memo(function (e) {
                 return;
             }
             ((e.clientX - x.x) ** 2 + (e.clientY - x.y) ** 2 < 400 &&
-                (E.l.markActionPerformed(E.N.ZOOM_OUT_IMAGE_PRESSED), s(!1)),
+                (k.l.markActionPerformed(k.N.ZOOM_OUT_IMAGE_PRESSED), s(!1)),
                 (p.current = !1));
         },
         onMouseMove: (e) => p.current && v(e.movementX, e.movementY),
@@ -180,8 +180,8 @@ let T = l.memo(function (e) {
         { media: x, playbackRef: M, obscured: v = !1, maxWidth: P, maxHeight: C, onContextMenu: S } = e,
         {
             width: A,
-            height: k,
-            url: E,
+            height: E,
+            url: k,
             proxyUrl: I,
             alt: b,
             type: j,
@@ -195,13 +195,13 @@ let T = l.memo(function (e) {
         N = R(x),
         F =
             ((t = X),
-            (n = E),
+            (n = k),
             (a = I),
             (r = x.contentType),
             (f = x.originalContentType),
             t && g.A.isDiscordAssetUrl(n, r, f) ? (0, d.XW)(n, r, f) : (0, h.E)({ proxyURL: a, url: n })),
-        G = null != A && 0 !== A && null != k && 0 !== k,
-        Y = "VIDEO" === j && null != A && null != k && G && null != I && !v && (null != N || (0, V.T)(A, k)),
+        G = null != A && 0 !== A && null != E && 0 !== E,
+        Y = "VIDEO" === j && null != A && null != E && G && null != I && !v && (null != N || (0, V.T)(A, E)),
         Z = l.useRef(null),
         z = l.useRef(null);
     if (
@@ -247,12 +247,12 @@ let T = l.memo(function (e) {
                 ...U,
                 src: F,
                 width: A,
-                height: k,
+                height: E,
                 maxWidth: P,
                 maxHeight: C,
                 poster: e,
                 naturalWidth: A,
-                naturalHeight: k,
+                naturalHeight: E,
                 volume: m.v1,
                 autoMute: x.autoMute ?? m.uj,
                 onVolumeChange: m.ls,
@@ -263,10 +263,9 @@ let T = l.memo(function (e) {
                 onContextMenu: S,
                 disableArrowKeySeek: !0,
                 mediaPlayerRef: Z,
-                showPlaybackSpeedControl: x.sourceMetadata?.message != null,
             });
         }
-        return x.sourceMetadata?.identifier?.type === "attachment" && (0, V.T)(A, k)
+        return x.sourceMetadata?.identifier?.type === "attachment" && (0, V.T)(A, E)
             ? (0, i.jsx)(w, {
                   media: x,
                   src: F,
@@ -287,7 +286,7 @@ let T = l.memo(function (e) {
                       ...U,
                       src: F,
                       width: A,
-                      height: k,
+                      height: E,
                       maxWidth: P,
                       maxHeight: C,
                       useFullWidth: !0,

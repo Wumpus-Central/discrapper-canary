@@ -2600,7 +2600,7 @@ function aa(e) {
             : (0, i.jsx)(at, { customizationOption: a, lastColorwayIdByOutfitId: n, disabled: r }),
     });
 }
-var ar = a(265872),
+var ar = a(954040),
     ai = a(320448),
     an = a(315710),
     as = a(444927);

@@ -5,7 +5,7 @@ var l = n(477900),
     r = n(453771),
     o = n(892414),
     c = n(619517),
-    u = n(282988);
+    u = n(437507);
 n(739034);
 var d = n(838541),
     m = n(146587),
@@ -45,19 +45,18 @@ class p extends s.Component {
             disableClickToUnmute: P,
             onFullscreenChange: U,
             allowFullScreen: F,
-            showPlaybackSpeedControl: H,
-            videoRef: V,
-            mediaPlayerRef: B,
-            initialTimeSec: G,
-            alt: z = m.intl.string(m.t.FlNoSV),
-            ...K
+            videoRef: H,
+            mediaPlayerRef: V,
+            initialTimeSec: B,
+            alt: G = m.intl.string(m.t.FlNoSV),
+            ...z
         } = this.props;
         return (0, l.jsx)(c.A, {
-            alt: z,
+            alt: G,
             className: i()(n, { [h.D]: this.context }),
             src: a,
-            ...K,
-            useFullWidth: this.context || K.useFullWidth,
+            ...z,
+            useFullWidth: this.context || z.useFullWidth,
             minWidth: this.context ? 0 : u.Ay.minWidth,
             minHeight: this.context ? 0 : u.Ay.minHeight,
             shouldLink: !1,
@@ -73,8 +72,8 @@ class p extends s.Component {
                 return (0, l.jsx)(o.nK.Consumer, {
                     children: (n) =>
                         (0, l.jsx)(u.Ay, {
-                            ref: B,
-                            alt: z,
+                            ref: V,
+                            alt: G,
                             className: s,
                             forceExternal: m,
                             src: e,
@@ -108,9 +107,8 @@ class p extends s.Component {
                             disableClickToUnmute: P,
                             onFullscreenChange: U,
                             allowFullScreen: F,
-                            showPlaybackSpeedControl: H,
-                            videoRef: V,
-                            initialTimeSec: G,
+                            videoRef: H,
+                            initialTimeSec: B,
                         }),
                 });
             },

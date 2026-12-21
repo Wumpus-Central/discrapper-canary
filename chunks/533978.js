@@ -3,7 +3,7 @@ var i = t(477900),
     s = t(855986),
     a = t(554146),
     r = t(621956),
-    o = t(265872),
+    o = t(954040),
     c = t(442433),
     u = t(793574),
     d = t(688810),
@@ -149,7 +149,7 @@ t.d(
             function e1() {
                 eV && eG(F.i.USER_DISMISS);
             }
-            function e2() {
+            function e4() {
                 (e1(), ep());
             }
             function e7() {
@@ -165,10 +165,10 @@ t.d(
                 l.useEffect(() => {
                     ej || eM(null);
                 }, [ej]));
-            let e6 = l.useCallback(() => {
+            let e2 = l.useCallback(() => {
                     null == Q && $?.(z.P.SOUNDBOARD);
                 }, [Q, $]),
-                e4 = l.useRef(null),
+                e6 = l.useRef(null),
                 { usersInChannel: e9 } = (0, s.cf)(
                     [H.Ay],
                     () => ({ usersInChannel: H.Ay.countVoiceStatesForChannel(n.id) }),
@@ -185,7 +185,7 @@ t.d(
                 (0, i.jsxs)(i.Fragment, {
                     children: [
                         (0, i.jsx)(o.Y, {
-                            targetElementRef: e4,
+                            targetElementRef: e6,
                             shouldShow: ej,
                             animation: o.Y.Animation.FADE,
                             animationPosition: "top",
@@ -203,12 +203,12 @@ t.d(
                                           children: (0, i.jsx)("div", {
                                               onMouseEnter: eI,
                                               onMouseLeave: eN,
-                                              onMouseDown: e6,
+                                              onMouseDown: e2,
                                               children: eC
                                                   ? (0, i.jsx)(P.A, {
                                                         channel: n,
                                                         guildId: es,
-                                                        openFullPicker: e2,
+                                                        openFullPicker: e4,
                                                         onClose: t,
                                                         analyticsSource: "action bar button",
                                                         showEchoes: e$,
@@ -232,7 +232,7 @@ t.d(
                             },
                             children: () =>
                                 (0, i.jsx)(Y.l, {
-                                    ref: e4,
+                                    ref: e6,
                                     isTrayButton: !0,
                                     themeable: u,
                                     label: eZ(),
@@ -260,7 +260,7 @@ t.d(
                                 markAsDismissed: function (e) {
                                     (e === F.i.TAKE_ACTION && (0, U.Ru)(), ey(e));
                                 },
-                                targetElementRef: e4,
+                                targetElementRef: e6,
                                 premiumSoundCount: ev,
                                 isSuppressed: ej,
                                 onTryItOut: () => {
@@ -270,7 +270,7 @@ t.d(
                         e3 &&
                             !eB &&
                             (0, i.jsx)(R.A, {
-                                targetElementRef: e4,
+                                targetElementRef: e6,
                                 openSoundboardPicker: e5,
                                 shouldShowSoundboardPicker: ej,
                             }),

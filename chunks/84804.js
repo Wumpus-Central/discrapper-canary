@@ -1,7 +1,7 @@
 var i = n(477900),
     r = n(582128),
     a = n(451988),
-    s = n(265872);
+    s = n(954040);
 function l(e) {
     e.stopPropagation();
 }
@@ -12,15 +12,15 @@ n.d(
         A: function (e) {
             let { renderPopout: t, children: n, childWrapperClassName: o } = e,
                 d = r.useRef(null),
-                [c, u] = r.useState(!1),
+                [u, c] = r.useState(!1),
                 _ = r.useRef(
                     new a.J_(50, () => {
-                        u(!0);
+                        c(!0);
                     }),
                 ),
                 E = r.useRef(
                     new a.J_(175, () => {
-                        u(!1);
+                        c(!1);
                     }),
                 );
             r.useEffect(() => {
@@ -37,12 +37,12 @@ n.d(
                     (_.current.cancel(), E.current.delay());
                 }, []),
                 h = r.useCallback(() => {
-                    (_.current.cancel(), u(!1));
+                    (_.current.cancel(), c(!1));
                 }, []);
             return (0, i.jsx)(s.Y, {
                 targetElementRef: d,
                 animation: s.Y.Animation.TRANSLATE,
-                shouldShow: c,
+                shouldShow: u,
                 onRequestClose: h,
                 renderPopout: () =>
                     (0, i.jsx)("div", { onMouseEnter: f, onMouseLeave: A, onClick: l, onKeyPress: l, children: t() }),

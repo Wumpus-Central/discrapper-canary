@@ -563,8 +563,8 @@ var e3 = n(455234),
     e9 = n(734057),
     e7 = n(607567),
     e5 = n(403362),
-    e8 = n(996439),
-    e4 = n(661191),
+    e4 = n(996439),
+    e8 = n(661191),
     te = n(63995),
     tt = n(597886);
 function tn(e) {
@@ -1042,8 +1042,8 @@ var t1 = n(806163),
     t9 = n(722701),
     t7 = n(811587),
     t5 = n(731084),
-    t8 = n(966507),
-    t4 = n(751841),
+    t4 = n(966507),
+    t8 = n(751841),
     ne = n(381991),
     nt = n(845079),
     nn = n(738601),
@@ -1079,7 +1079,7 @@ function nm(e) {
                     }),
                     [e],
                 ),
-                o = (0, t8.A)(i),
+                o = (0, t4.A)(i),
                 d = t?.text ?? "",
                 c = a.useMemo(
                     () =>
@@ -1130,7 +1130,7 @@ function ng(e) {
         l = k.intl.string(nr.default.bWzWw9),
         s = a.useCallback(
             (e) => {
-                (e.stopPropagation(), (0, ni.tb)(t), i && (0, P.pX)((0, t4.EB)(n)));
+                (e.stopPropagation(), (0, ni.tb)(t), i && (0, P.pX)((0, t8.EB)(n)));
             },
             [t, n, i],
         );
@@ -1258,7 +1258,7 @@ let nA = a.memo(function (e) {
 });
 function np(e) {
     let { guildId: t, projects: n } = e,
-        i = (0, t4.Xj)((0, t1.zy)().pathname);
+        i = (0, t8.Xj)((0, t1.zy)().pathname);
     return 0 === n.length
         ? null
         : (0, r.jsx)("li", {
@@ -1582,7 +1582,7 @@ function nq(e) {
             let e = nW.A.lastFetchedAt(t.id),
                 n = nX.Ay.lastMessageId(t.id, nS.P.GUILD_ONBOARDING_QUESTION);
             if (null == n) return !1;
-            let i = e4.default.extractTimestamp(n);
+            let i = e8.default.extractTimestamp(n);
             return null != e && e > i;
         }),
         h = a.useCallback(() => {
@@ -1723,7 +1723,7 @@ function n7(e) {
     });
 }
 var n5 = n(514179);
-function n8(e) {
+function n4(e) {
     let { guild: t, selected: i } = e;
     return (0, r.jsx)(O.G, {
         id: `subscriptions-${t.id}`,
@@ -1742,7 +1742,7 @@ function n8(e) {
         },
     });
 }
-var n4 = n(506774),
+var n8 = n(506774),
     ie = n(149468),
     it = n(289397),
     ii = n(486418),
@@ -1756,7 +1756,7 @@ function id(e) {
         l = (0, is.w)(t),
         s = (0, nk.bG)([tj.A], () => tj.A.getGuild(t)),
         a = s?.features.has(V.GuildFeatures.ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE) === !0,
-        o = "false" === n4.w.get(ia.bJ, "false"),
+        o = "false" === n8.w.get(ia.bJ, "false"),
         d = (0, nk.bG)([S.Ay], () => S.Ay.useReducedMotion);
     return (0, r.jsx)(O.G, {
         id: `shop-${t}`,
@@ -1801,7 +1801,7 @@ function id(e) {
 function ic(e) {
     let { guild: t, selected: i } = e;
     function l() {
-        (n4.w.set(ia.bJ, "true"), (0, P.pX)(V.BVt.CHANNEL(t.id, H.VV.GUILD_SHOP)));
+        (n8.w.set(ia.bJ, "true"), (0, P.pX)(V.BVt.CHANNEL(t.id, H.VV.GUILD_SHOP)));
     }
     return (0, ii.P)(t)
         ? (0, r.jsx)(id, { guildId: t.id, selected: i, handleClick: l })
@@ -2072,7 +2072,7 @@ let iR = a.memo(function (e) {
             }),
         });
     });
-var iD = n(265872),
+var iD = n(954040),
     iM = n(296216),
     iO = n(963027),
     iP = n(202384),
@@ -2228,8 +2228,8 @@ var iZ = n(824865),
     i9 = n(312006),
     i7 = n(505543),
     i5 = n(994500),
-    i8 = n(875303),
-    i4 = n(714619);
+    i4 = n(875303),
+    i8 = n(714619);
 class le extends nI.Ay {
     channelItemRef = a.createRef();
     state = { shouldShowGuildVerificationPopout: !1 };
@@ -2404,7 +2404,7 @@ class le extends nI.Ay {
                                     ref: this.channelItemRef,
                                     className: Y.Ki,
                                     disableOverflowTooltip: null != E,
-                                    iconClassName: er()({ [i4.G]: null != u }),
+                                    iconClassName: er()({ [i8.G]: null != u }),
                                     channel: e,
                                     selected: !C && t,
                                     connected: n,
@@ -2489,7 +2489,7 @@ function ln(e) {
         { isSubscriptionGated: E, needSubscriptionToAccess: _ } = (0, ip.A)(s.id),
         I = (0, h.bG)([tL.Ay], () => tL.Ay.isFavorite(l.id, s.id)),
         x = (0, i2.xn)(s.id),
-        S = (0, i8.A)({
+        S = (0, i4.A)({
             channel: s,
             isChannelSelected: !1,
             isChannelCollapsed: d,
@@ -3104,7 +3104,7 @@ function l5(e) {
         ],
     });
 }
-function l8(e) {
+function l4(e) {
     let { channel: t } = e,
         n = (0, l3.dX)({ guildId: t.guild_id, channelId: t.id }),
         i = a.useCallback(() => {
@@ -3127,7 +3127,7 @@ function l8(e) {
         }),
     });
 }
-function l4(e) {
+function l8(e) {
     let { channel: t, isConnected: n } = e,
         { enableHangoutWindow: i } = (0, ef.Dm)({ guildId: t.guild_id, location: "HangoutWindow" }),
         l = (0, eE.W6)(t),
@@ -3149,7 +3149,7 @@ function l4(e) {
                   canModifyHangout: s,
               })
             : s
-              ? (0, r.jsx)(l8, { channel: t })
+              ? (0, r.jsx)(l4, { channel: t })
               : null
         : null;
 }
@@ -3340,7 +3340,7 @@ class sd extends nI.Ay {
     }
     renderHangoutWindow() {
         let { channel: e, connected: t, voiceStates: n, collapsed: i } = this.props;
-        return !(null != n && n.length > 0) || i ? null : (0, r.jsx)(l4, { channel: e, isConnected: t });
+        return !(null != n && n.length > 0) || i ? null : (0, r.jsx)(l8, { channel: e, isConnected: t });
     }
     renderPopout = () => {
         let { channel: e } = this.props,
@@ -3559,7 +3559,7 @@ function su(e) {
         G = null != o && o.length > 0,
         y = N && G,
         T = b && G,
-        j = (0, i8.A)({
+        j = (0, i4.A)({
             channel: n,
             isChannelSelected: s,
             isChannelCollapsed: a,
@@ -3996,7 +3996,7 @@ class sg extends a.PureComponent {
                     );
                 case t$.n.GUILD_ROLE_SUBSCRIPTIONS:
                     return (0, r.jsx)(
-                        n8,
+                        n4,
                         { guild: i, selected: s === H.VV.ROLE_SUBSCRIPTIONS },
                         t$.n.GUILD_ROLE_SUBSCRIPTIONS,
                     );
@@ -4392,7 +4392,7 @@ let sA = (e) => {
                 let t;
                 return [
                     (t = (0, e6.ai)(e)
-                        ? e4.default
+                        ? e8.default
                               .keys(e2.A.getFavoriteChannels())
                               .map((e) => e9.A.getChannel(e))
                               .filter(e5.Vq)
@@ -4408,7 +4408,7 @@ let sA = (e) => {
                 ];
             },
             [e],
-            e8.D,
+            e4.D,
         );
         return t;
     })(t);

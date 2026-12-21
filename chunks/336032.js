@@ -1,4 +1,4 @@
-(n.d(t, { iV: () => c9, OC: () => c7, Ay: () => c8 }), n(938796));
+(n.d(t, { iV: () => c4, OC: () => c8, Ay: () => c9 }), n(938796));
 var i,
     l,
     s = n(477900),
@@ -3738,7 +3738,7 @@ var rw = n(50777),
     rB = n(288254),
     rH = n(319060),
     rF = n(812282),
-    rV = n(265872),
+    rV = n(954040),
     rz = n(383055),
     rK = n(188645),
     rW = n(256449),
@@ -7803,13 +7803,10 @@ var cq = n(269849),
     c$ = n(371803),
     cQ = n(581619),
     c0 = n(803931);
-function c1(e) {
-    return (0, rz.$o)({ ...e, showPlaybackSpeedControl: !0 });
-}
-let c2 = [es.Auw.GIFV],
-    c3 = 15 * np.A.Millis.MINUTE,
-    c5 = new Set(["discord-developers", "discord-testers", "discord-townhall", "discordgameslab"]),
-    c6 = (e) => () => {
+let c1 = [es.Auw.GIFV],
+    c2 = 15 * np.A.Millis.MINUTE,
+    c3 = new Set(["discord-developers", "discord-testers", "discord-townhall", "discordgameslab"]),
+    c5 = (e) => () => {
         let t = (0, c$.A)(e);
         return null == t
             ? null
@@ -7822,12 +7819,12 @@ let c2 = [es.Auw.GIFV],
                   className: c0.jj,
               });
     };
-function c4(e) {
+function c6(e) {
     let { url: t, image: n, video: i, thumbnail: l, providerName: a, children: o } = e,
         d = r.useMemo(() => (0, cJ.bu)(t, n, i, l, a), [t, n, i, l, a]);
     return (0, s.jsx)(lG.G.Provider, { value: d, children: o });
 }
-class c9 extends r.Component {
+class c4 extends r.Component {
     static defaultProps = { renderEmbeds: !0, compact: !1, hideInviteEmbedBanner: !1, hideActivityInvite: !1 };
     state = { showSuppressModal: !1, showRemoveAttachmentModal: !1, attachmentToDelete: null };
     getAcceptInviteContext = (e, t) => {
@@ -7843,7 +7840,7 @@ class c9 extends r.Component {
     };
     shouldRenderInvite(e) {
         let { channel: t } = this.props;
-        return !(t.isDM() && !t.isSystemDM() && !t.isGroupDM() && c5.has(e));
+        return !(t.isDM() && !t.isSystemDM() && !t.isGroupDM() && c3.has(e));
     }
     shouldComponentUpdate(e, t) {
         var n, i;
@@ -8150,7 +8147,7 @@ class c9 extends r.Component {
                             duration: s,
                         });
                     },
-                    gifFavoriteButton: c6(n),
+                    gifFavoriteButton: c5(n),
                     allowFullScreen: this.props.allowFullScreen ?? !this.props.disableComponentInteractivity,
                 },
                 s = (0, aZ.E)({ proxyURL: t.proxy_url, url: t.url });
@@ -8173,9 +8170,9 @@ class c9 extends r.Component {
             } = this.props,
             u = (0, a$.sC)(e, i, o, d);
         if (e.type === es.Auw.GIFT) return null;
-        let m = c2.includes(e.type) ? e.url : (e.image?.url ?? e.video?.url);
+        let m = c1.includes(e.type) ? e.url : (e.image?.url ?? e.video?.url);
         return (0, s.jsx)(
-            c4,
+            c6,
             {
                 url: m,
                 image: e.image,
@@ -8304,7 +8301,7 @@ class c9 extends r.Component {
                                       components: t.components ?? [],
                                       message: e,
                                       gifAutoPlay: n,
-                                      getGifFavButton: c6,
+                                      getGifFavButton: c5,
                                       getOnMediaItemContextMenu:
                                           null == a
                                               ? void 0
@@ -8333,7 +8330,7 @@ class c9 extends r.Component {
                             )
                           : u();
                   }
-                  let r = { renderImageComponent: rz.LL, renderVideoComponent: c1, renderLinkComponent: rz.bU };
+                  let r = { renderImageComponent: rz.LL, renderVideoComponent: rz.$o, renderLinkComponent: rz.bU };
                   if (
                       t.type === es.Auw.ARTICLE &&
                       null != t.url &&
@@ -8366,7 +8363,7 @@ class c9 extends r.Component {
         } = this.props;
         return (0, s.jsx)(ot.N, {
             gifAutoPlay: t,
-            getGifFavButton: c6,
+            getGifFavButton: c5,
             getOnMediaItemContextMenu:
                 null == r
                     ? void 0
@@ -8413,7 +8410,7 @@ class c9 extends r.Component {
         if (
             e.hasFlag(es.pr7.FAILED_TO_MENTION_SOME_ROLES_IN_THREAD) &&
             this.props.isCurrentUser &&
-            !(Date.now() - iM.default.extractTimestamp(e.id) >= c3)
+            !(Date.now() - iM.default.extractTimestamp(e.id) >= c2)
         )
             return (0, s.jsx)("div", { className: c0.xM, children: K.intl.string(K.t.ma8Rs0) });
     }
@@ -8647,7 +8644,7 @@ class c9 extends r.Component {
               });
     }
 }
-function c8(e) {
+function c9(e) {
     let t,
         {
             channel: n,
@@ -8715,7 +8712,7 @@ function c8(e) {
         G = (0, aJ._f)(i.id, i.channel_id),
         U = (0, ig._R)(),
         w = (0, ib.U)();
-    return (0, s.jsx)(c9, {
+    return (0, s.jsx)(c4, {
         canSuppressEmbeds: N,
         canDeleteAttachments: y,
         ...S,
@@ -8743,7 +8740,7 @@ function c8(e) {
         restrictedPreview: w,
     });
 }
-function c7(e) {
+function c8(e) {
     let {
             message: t,
             channel: n,
@@ -8764,7 +8761,7 @@ function c7(e) {
         f = (0, iA.P)(t),
         x = (0, aJ._f)(t.id, t.channel_id),
         I = (0, sb.A)(t);
-    return (0, s.jsx)(c9, {
+    return (0, s.jsx)(c4, {
         ...d,
         message: t,
         channel: n,

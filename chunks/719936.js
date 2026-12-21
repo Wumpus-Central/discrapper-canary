@@ -1,4 +1,4 @@
-t.d(n, { Ay: () => l4, fD: () => l8 });
+t.d(n, { Ay: () => l4, fD: () => l2 });
 var l,
     r,
     i,
@@ -480,7 +480,7 @@ function eC(e) {
 }
 var eI = t(317097),
     ey = t(668639),
-    eN = t(265872),
+    eN = t(954040),
     eA = t(79800),
     eE = t(601973),
     eb = t(939249),
@@ -797,8 +797,8 @@ function e0(e) {
 }
 var e1 = t(97808),
     e5 = t(778712),
-    e2 = t(179866),
-    e8 = t(950305),
+    e8 = t(179866),
+    e2 = t(950305),
     e4 = t(297413),
     e3 = t(376304),
     e7 = t(462446);
@@ -885,7 +885,7 @@ function nr(e) {
                 let l = (0, e3.fm)(r, t) ? (0, nn.ox)(t, n) : null;
                 return null != l
                     ? (0, a.jsx)(nt.A, { ...l })
-                    : (0, a.jsx)(e2.ShieldUserIcon, {
+                    : (0, a.jsx)(e8.ShieldUserIcon, {
                           size: "custom",
                           color: t.colorString ?? w.TpD,
                           height: n,
@@ -913,7 +913,7 @@ function nr(e) {
                     (n = (0, a.jsxs)("div", {
                         className: ex.Ly,
                         children: [
-                            (0, a.jsx)(e8.UserIcon, { size: "sm", color: "currentColor", className: ex.jh }),
+                            (0, a.jsx)(e2.UserIcon, { size: "sm", color: "currentColor", className: ex.jh }),
                             (0, a.jsx)("span", { className: ex.NT, children: l }),
                         ],
                     }));
@@ -1355,7 +1355,7 @@ let n0 = {
 function n5() {
     return s.useContext(n1);
 }
-function n2(e) {
+function n8(e) {
     let { children: n, size: t, color: l, weight: r } = e,
         i = n5(),
         o = s.useMemo(() => {
@@ -1365,7 +1365,7 @@ function n2(e) {
         }, [t, l, r, i]);
     return (0, a.jsx)(n1.Provider, { value: o, children: n });
 }
-let n8 = { allowList: !0, allowHeading: !0, allowLinks: !0, allowGameMentions: !0, previewLinkTarget: !0 };
+let n2 = { allowList: !0, allowHeading: !0, allowLinks: !0, allowGameMentions: !0, previewLinkTarget: !0 };
 var n4 = t(738262),
     n3 = t(165648);
 function n7(e) {
@@ -1379,8 +1379,8 @@ function n7(e) {
                     ? null
                     : ((e =
                           null != n.message
-                              ? (0, nJ.ko)(n.message, n8)
-                              : (0, nJ.Le)({ channelId: n.channelId, renderOptions: n8 })),
+                              ? (0, nJ.ko)(n.message, n2)
+                              : (0, nJ.Le)({ channelId: n.channelId, renderOptions: n2 })),
                       nZ.A.parse(t, !0, e));
             }, [t, n])),
         i = n5();
@@ -1834,7 +1834,7 @@ function t$(e) {
         case tA.ContentInventoryEntryType.WATCHED_MEDIA:
             return (0, a.jsx)(t5, { entry: n, ...l });
         case tA.ContentInventoryEntryType.LISTENED_SESSION:
-            return (0, a.jsx)(t2, { entry: n, ...l });
+            return (0, a.jsx)(t8, { entry: n, ...l });
         case tA.ContentInventoryEntryType.LAUNCHED_ACTIVITY:
             return (0, a.jsx)(tJ, { entry: n, ...l });
         default:
@@ -1955,7 +1955,7 @@ function t5(e) {
         );
     return (0, a.jsx)(tq.Provider, { value: r, children: t });
 }
-function t2(e) {
+function t8(e) {
     let { entry: n, children: t, ...l } = e,
         r = tX(
             (function (e) {
@@ -1999,7 +1999,7 @@ function t2(e) {
         );
     return (0, a.jsx)(tq.Provider, { value: r, children: t });
 }
-var t8 = t(28863),
+var t2 = t(28863),
     t4 = t(531142),
     t3 = t(821609),
     t7 = t(696986),
@@ -2127,7 +2127,7 @@ function lC(e) {
         return (0, a.jsxs)(a.Fragment, {
             children: [
                 (0, a.jsx)(c.A, { id: i, children: e }),
-                (0, a.jsx)(t8.Anchor, { className: u()(n, t), href: s, "aria-describedby": i, children: r }),
+                (0, a.jsx)(t2.Anchor, { className: u()(n, t), href: s, "aria-describedby": i, children: r }),
             ],
         });
     }
@@ -2466,7 +2466,7 @@ function lz(e) {
                     ref: l,
                     className: u()(lB.kL, { [lB.dK]: e, [lB._7]: null != t }),
                     style: { "--__accent-color": null != t ? (0, eI.$k)(t, !0) : void 0 },
-                    children: (0, a.jsx)(lk, { children: (0, a.jsx)(n2, { size: "reduced", children: r(n) }) }),
+                    children: (0, a.jsx)(lk, { children: (0, a.jsx)(n8, { size: "reduced", children: r(n) }) }),
                 }),
         });
     }
@@ -2725,8 +2725,8 @@ function l5(e) {
     let { accessory: n, ...t } = e;
     return (0, a.jsx)(lQ, { ...t, type: d.I5.SECTION_V2, leadingAccessory: null, trailingAccessory: n });
 }
-var l2 = t(359886);
-function l8(e) {
+var l8 = t(359886);
+function l2(e) {
     let n = e.length - 1;
     return e.map((e, t) =>
         (0, a.jsxs)(
@@ -2736,7 +2736,7 @@ function l8(e) {
                     (function e(n, t) {
                         switch (n.type) {
                             case d.I5.ACTION_ROW:
-                                return (0, a.jsx)(lb, { ...n, renderComponents: l8 }, t);
+                                return (0, a.jsx)(lb, { ...n, renderComponents: l2 }, t);
                             case d.I5.BUTTON:
                                 return (0, a.jsx)(V, { ...n }, t);
                             case d.I5.STRING_SELECT:
@@ -2750,7 +2750,7 @@ function l8(e) {
                             case d.I5.CHANNEL_SELECT:
                                 return (0, a.jsx)(ef, { ...n }, t);
                             case d.I5.SECTION:
-                                return (0, a.jsx)(l5, { ...n, renderComponents: l8 }, t);
+                                return (0, a.jsx)(l5, { ...n, renderComponents: l2 }, t);
                             case d.I5.TEXT_DISPLAY:
                                 return (0, a.jsx)(n7, { ...n }, t);
                             case d.I5.THUMBNAIL:
@@ -2764,7 +2764,7 @@ function l8(e) {
                             case d.I5.CONTENT_INVENTORY_ENTRY:
                                 return (0, a.jsx)(lA, { ...n }, t);
                             case d.I5.CONTAINER:
-                                return (0, a.jsx)(lz, { ...n, renderComponents: l8 }, t);
+                                return (0, a.jsx)(lz, { ...n, renderComponents: l2 }, t);
                             case d.I5.LABEL:
                                 return (0, a.jsx)(lV, { ...n, renderComponent: e }, t);
                             case d.I5.FILE_UPLOAD:
@@ -2778,7 +2778,7 @@ function l8(e) {
                             case d.I5.CHECKBOX:
                                 return (0, a.jsx)(ev, { ...n }, t);
                             case d.I5.COLLAPSIBLE:
-                                return (0, a.jsx)(lU, { ...n, renderComponents: l8 }, t);
+                                return (0, a.jsx)(lU, { ...n, renderComponents: l2 }, t);
                             case d.I5.OVERFLOW_MENU:
                                 return (0, a.jsx)(lZ, { ...n }, t);
                             case d.I5.MENU_ACTION_ITEM:
@@ -2786,7 +2786,7 @@ function l8(e) {
                             case d.I5.COLOR_PICKER:
                                 return (0, a.jsx)(eL, { ...n }, t);
                             case d.I5.SECTION_V2:
-                                return (0, a.jsx)(lQ, { ...n, renderComponents: l8 }, t);
+                                return (0, a.jsx)(lQ, { ...n, renderComponents: l2 }, t);
                             default:
                                 return (0, a.jsx)(tt, {}, t);
                         }
@@ -2816,8 +2816,8 @@ function l4(e) {
                           children: (e) =>
                               (0, a.jsx)("div", {
                                   ref: e,
-                                  className: u()([l2.k, { [l2.z]: (0, m._c)(n) }]),
-                                  children: l8(l),
+                                  className: u()([l8.k, { [l8.z]: (0, m._c)(n) }]),
+                                  children: l2(l),
                               }),
                       }),
                   }),

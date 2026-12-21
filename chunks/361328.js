@@ -54,7 +54,7 @@ var t = n(477900),
 function el(e) {
     return ee.i.XBOX_APPLICATION_ID === e || ee.N.PLAYSTATION_APPLICATION_IDS.has(e);
 }
-var en = n(265872),
+var en = n(954040),
     et = n(365199),
     ei = n(165862),
     es = n(477782),

@@ -2,11 +2,11 @@ var i = n(477900),
     r = n(582128),
     a = n(855986),
     s = n(778712),
-    l = n(265872),
+    l = n(954040),
     o = n(335180),
     d = n(287809),
-    c = n(365958),
-    u = n(589022),
+    u = n(365958),
+    c = n(589022),
     _ = n(518477),
     E = n(818348);
 let f = (0, s.FT)(s._3.SIZE_80),
@@ -40,7 +40,7 @@ function I(e) {
             () =>
                 null != g
                     ? g()
-                    : (0, c.A)(n.id, m ?? n.getAvatarURL(s, f), {
+                    : (0, u.A)(n.id, m ?? n.getAvatarURL(s, f), {
                           type: "popout",
                           withMutualGuilds: n.id !== a.id,
                           withMutualFriends: !n.bot && n.id !== a.id,
@@ -53,7 +53,7 @@ function I(e) {
             (e) =>
                 ((b.current = Date.now()), null != T)
                     ? T(e, b.current)
-                    : (0, i.jsx)(u.A, {
+                    : (0, i.jsx)(c.A, {
                           ...e,
                           user: n,
                           currentUser: a,

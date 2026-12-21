@@ -34,7 +34,7 @@ var T = t(707554),
     I = t(331322),
     _ = t(323384),
     R = t(646514),
-    F = t(265872),
+    F = t(954040),
     z = t(165862),
     B = t(477782),
     $ = t(866665),
@@ -1202,7 +1202,7 @@ let e6 = {
         linked: x.default.fBEHdq,
         database: x.default["8sBs86"],
     },
-    e8 = {
+    e4 = {
         project: "project",
         permissions: "permissions",
         app: "app",
@@ -1210,7 +1210,7 @@ let e6 = {
         linked: "linked",
         database: "project",
     },
-    e4 = [],
+    e8 = [],
     e7 = new Set();
 function e9(e) {
     let { message: l, announce: t } = e,
@@ -1226,7 +1226,7 @@ function le(e) {
     let { errors: l, failureKey: t } = e,
         a = l.map((e) => `${t}:${e}`),
         i = a.join("\n"),
-        [s, o] = r.useState({ keyList: "", keys: e4, seen: e7 });
+        [s, o] = r.useState({ keyList: "", keys: e8, seen: e7 });
     return (s.keyList !== i && o({ keyList: i, keys: a, seen: new Set([...s.seen, ...s.keys]) }), 0 === l.length)
         ? null
         : (0, n.jsx)("div", {
@@ -2018,12 +2018,12 @@ function ln(e) {
                 })({ ...v, appInvalid: e.invalid });
             ep.current = Object.values(v).some(Boolean);
             let y = {
-                    project: !o && q ? eS.saveErrors : e4,
-                    permissions: o || eE?.failed !== !0 ? e4 : [b.intl.string(x.default["e/Ront"])],
-                    app: null != e.saveError ? [e.saveError] : e4,
-                    linked: !o && eA.view.failed ? [b.intl.string(x.default.dIEOrl)] : e4,
+                    project: !o && q ? eS.saveErrors : e8,
+                    permissions: o || eE?.failed !== !0 ? e8 : [b.intl.string(x.default["e/Ront"])],
+                    app: null != e.saveError ? [e.saveError] : e8,
+                    linked: !o && eA.view.failed ? [b.intl.string(x.default.dIEOrl)] : e8,
                 },
-                C = o ? "app" : null != s ? e8[s] : null;
+                C = o ? "app" : null != s ? e4[s] : null;
             function w(t) {
                 switch (t) {
                     case "project":
@@ -2185,7 +2185,7 @@ function ln(e) {
                                     (0, n.jsxs)("footer", {
                                         className: e5.qr,
                                         children: [
-                                            (0, n.jsx)(le, { errors: null != C ? y[C] : e4, failureKey: `${ec}:${C}` }),
+                                            (0, n.jsx)(le, { errors: null != C ? y[C] : e8, failureKey: `${ec}:${C}` }),
                                             o
                                                 ? (0, n.jsx)(u.E, {
                                                       variant: "body-sm/normal",

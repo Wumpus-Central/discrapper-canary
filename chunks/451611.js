@@ -2,7 +2,7 @@
 var l = n(477900),
     r = n(582128),
     i = n(855986),
-    a = n(265872),
+    a = n(954040),
     s = n(663341),
     o = n(189252),
     u = n(793322),
@@ -867,8 +867,8 @@ function e4(e) {
     );
 }
 var e2 = n(333007),
-    e8 = n(717421);
-function e9(e, t) {
+    e9 = n(717421);
+function e8(e, t) {
     ((e.style.flexGrow = "0"),
         (e.style.flexShrink = "0"),
         (e.style.flexBasis = `${t}px`),
@@ -920,7 +920,7 @@ function tr() {
             handleStripFocus: k,
             handleStripBlur: w,
         } = (function (e) {
-            let [, t] = (0, e8.z)(() => ({ progress: 0, config: { duration: 150 } })),
+            let [, t] = (0, e9.z)(() => ({ progress: 0, config: { duration: 150 } })),
                 n = r.useRef(null);
             r.useEffect(() => () => n.current?.(!1), []);
             let l = r.useRef(null),
@@ -994,7 +994,7 @@ function tr() {
                             (clearTimeout(t), e.set(n, n.getBoundingClientRect().width));
                         }),
                         e.forEach((e, t) => {
-                            ((t.style.transition = ""), e9(t, e));
+                            ((t.style.transition = ""), e8(t, e));
                         }),
                         R.current.clear(),
                         e
@@ -1010,9 +1010,9 @@ function tr() {
                         }),
                         0 !== t.length)
                     ) {
-                        for (let { node: e, from: n } of t) ((e.style.transition = ""), e9(e, n));
+                        for (let { node: e, from: n } of t) ((e.style.transition = ""), e8(e, n));
                         for (let { node: e, to: n } of (t[0].node.getBoundingClientRect(), t)) {
-                            ((e.style.transition = "flex-basis 150ms ease-out, max-width 150ms ease-out"), e9(e, n));
+                            ((e.style.transition = "flex-basis 150ms ease-out, max-width 150ms ease-out"), e8(e, n));
                             let t = setTimeout(() => {
                                 (R.current.delete(e), (e.style.transition = ""), te(e));
                             }, 150);
@@ -1065,7 +1065,7 @@ function tr() {
                     (i.current.forEach((t) => {
                         "" === t.style.flexBasis && e.set(t, t.getBoundingClientRect().width);
                     }),
-                        e.forEach((e, t) => e9(t, e)));
+                        e.forEach((e, t) => e8(t, e)));
                 }, [M, S, j, T]);
             r.useEffect(() => () => k.current?.abort(), []);
             let P = r.useRef(!1),

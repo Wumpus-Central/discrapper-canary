@@ -166,7 +166,7 @@ var ep = t(665260),
     ej = t(581925),
     eT = t(778492),
     eN = t(241326),
-    eD = t(265872),
+    eD = t(954040),
     ew = t(365199),
     eG = t(417270),
     eO = t(565645),
@@ -191,9 +191,9 @@ var ep = t(665260),
     e5 = t(194085),
     e7 = t(81612),
     e6 = t(607399),
-    e2 = t(460905),
-    e3 = t(146587);
-function e8(e) {
+    e9 = t(460905),
+    e2 = t(146587);
+function e3(e) {
     let { channel: n, message: t, togglePopout: s, renderEmojiPicker: a, shouldShow: r } = e,
         o = i.useRef(null);
     return (0, l.jsx)(eD.Y, {
@@ -211,13 +211,13 @@ function e8(e) {
         children: () =>
             (0, l.jsx)(
                 e5.qv,
-                { ref: o, label: e3.intl.string(e3.t.lfIHs4), icon: e2.ReactionIcon, onClick: s },
+                { ref: o, label: e2.intl.string(e2.t.lfIHs4), icon: e9.ReactionIcon, onClick: s },
                 "add-reaction",
             ),
     });
 }
-var e9 = t(405996),
-    e4 = t(307731),
+var e4 = t(405996),
+    e8 = t(307731),
     ne = t(338373);
 let nn = [eF.Ay.getByName("100"), eF.Ay.getByName("laughing"), eF.Ay.getByName("sparkling_heart")].filter(e0.Vq);
 function nt(e) {
@@ -225,7 +225,7 @@ function nt(e) {
 }
 function nl(e) {
     let { message: n, channel: t, canReport: l, onClose: i, updatePosition: s } = e;
-    return (0, e9.c)({
+    return (0, e4.c)({
         message: n,
         channel: t,
         textSelection: "",
@@ -240,7 +240,7 @@ function nl(e) {
         onHeightUpdate: s,
         onClose: i,
         navId: "message-actions",
-        ariaLabel: e3.intl.string(e3.t.Lv7LxN),
+        ariaLabel: e2.intl.string(e2.t.Lv7LxN),
     });
 }
 let ni = i.memo(function (e) {
@@ -250,7 +250,7 @@ let ni = i.memo(function (e) {
                 !eQ.Ay.isEmojiFilteredOrLocked({
                     emoji: e,
                     channel: n,
-                    intention: e4.EmojiIntention.REACTION,
+                    intention: e8.EmojiIntention.REACTION,
                     guildId: n.guild_id,
                 }),
         ),
@@ -259,12 +259,12 @@ let ni = i.memo(function (e) {
     return (0, l.jsx)(l.Fragment, {
         children: s.map((e) => {
             let i = a.find((n) => (0, e$.i6)(n.emoji, (0, e$.jq)(e))),
-                s = null != i ? e3.intl.string(e3.t.wunKKA) : e3.intl.string(e3.t.XVx5BN),
+                s = null != i ? e2.intl.string(e2.t.wunKKA) : e2.intl.string(e2.t.XVx5BN),
                 r = null == e.id ? e.uniqueName : e.name,
                 o =
                     null != i
-                        ? e3.intl.formatToPlainString(e3.t.vjeruO, { emojiName: r })
-                        : e3.intl.formatToPlainString(e3.t.L1JQwE, { emojiName: r });
+                        ? e2.intl.formatToPlainString(e2.t.vjeruO, { emojiName: r })
+                        : e2.intl.formatToPlainString(e2.t.L1JQwE, { emojiName: r });
             return (0, l.jsx)(
                 e5.qv,
                 {
@@ -461,7 +461,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t.zBoHlf),
+                                        label: e2.intl.string(e2.t.zBoHlf),
                                         icon: eI.IdIcon,
                                         onClick: (e) => (0, er.DT)(n, t, e),
                                     },
@@ -472,7 +472,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t.WqhZss),
+                                        label: e2.intl.string(e2.t.WqhZss),
                                         icon: eC.LinkIcon,
                                         onClick: () => (0, er.S)(n, t),
                                     },
@@ -483,7 +483,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t.NpHUi1),
+                                        label: e2.intl.string(e2.t.NpHUi1),
                                         icon: eb.CircleQuestionIcon,
                                         onClick: () => (0, er.vc)(n),
                                     },
@@ -494,7 +494,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t.RpE9k7),
+                                        label: e2.intl.string(e2.t.RpE9k7),
                                         icon: ev.ChatMarkUnreadIcon,
                                         onClick: () => (0, er.cl)(n, t),
                                     },
@@ -506,7 +506,7 @@ function ns(e) {
                               : (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: k ? e3.intl.string(e3.t.LHUP9D) : e3.intl.string(e3.t["9p3D9p"]),
+                                        label: k ? e2.intl.string(e2.t.LHUP9D) : e2.intl.string(e2.t["9p3D9p"]),
                                         icon: k ? ek.BookmarkIcon : eS.BookmarkOutlineIcon,
                                         onClick: () => {
                                             var e;
@@ -527,7 +527,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: t.pinned ? e3.intl.string(e3.t["Bse+F/"]) : e3.intl.string(e3.t.CvQ18w),
+                                        label: t.pinned ? e2.intl.string(e2.t["Bse+F/"]) : e2.intl.string(e2.t.CvQ18w),
                                         icon: eR.PinIcon,
                                         onClick: (e) => (0, er.rS)(n, t, e),
                                     },
@@ -538,7 +538,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t.rBIGBL),
+                                        label: e2.intl.string(e2.t.rBIGBL),
                                         icon: eM.ThreadIcon,
                                         onClick: () => (0, er.Nw)(n, t),
                                     },
@@ -549,7 +549,7 @@ function ns(e) {
                               ? (0, l.jsx)(
                                     e5.qv,
                                     {
-                                        label: e3.intl.string(e3.t["5IEsGx"]),
+                                        label: e2.intl.string(e2.t["5IEsGx"]),
                                         icon: ex.ArrowAngleLeftUpIcon,
                                         onClick: (e) => (0, er.$b)(n, t, e),
                                     },
@@ -567,7 +567,7 @@ function ns(e) {
                               : (0, l.jsxs)(l.Fragment, {
                                     children: [(0, l.jsx)(ni, { channel: n, message: t }), (0, l.jsx)(e5.$$, {})],
                                 }),
-                          (0, l.jsx)(e8, {
+                          (0, l.jsx)(e3, {
                               togglePopout: N,
                               renderEmojiPicker: no,
                               shouldShow: v,
@@ -582,7 +582,7 @@ function ns(e) {
                 ? (0, l.jsx)(
                       e5.qv,
                       {
-                          label: e3.intl.string(e3.t["5IEsGx"]),
+                          label: e2.intl.string(e2.t["5IEsGx"]),
                           icon: ex.ArrowAngleLeftUpIcon,
                           onClick: (e) => (0, er.$b)(n, t, e),
                       },
@@ -592,28 +592,28 @@ function ns(e) {
             c
                 ? (0, l.jsx)(
                       e5.qv,
-                      { label: e3.intl.string(e3.t.bt75uw), icon: eP.PencilIcon, onClick: () => (0, er.u_)(n, t) },
+                      { label: e2.intl.string(e2.t.bt75uw), icon: eP.PencilIcon, onClick: () => (0, er.u_)(n, t) },
                       "edit",
                   )
                 : null,
             y
                 ? (0, l.jsx)(
                       e5.qv,
-                      { label: e3.intl.string(e3.t.I3ltXO), icon: eK.A, onClick: () => (0, er.Z4)(n, t) },
+                      { label: e2.intl.string(e2.t.I3ltXO), icon: eK.A, onClick: () => (0, er.Z4)(n, t) },
                       "forward",
                   )
                 : null,
             f && !y
                 ? (0, l.jsx)(
                       e5.qv,
-                      { label: e3.intl.string(e3.t.rBIGBL), icon: eM.ThreadIcon, onClick: () => (0, er.Nw)(n, t) },
+                      { label: e2.intl.string(e2.t.rBIGBL), icon: eM.ThreadIcon, onClick: () => (0, er.Nw)(n, t) },
                       "thread",
                   )
                 : null,
             !f && h
                 ? (0, l.jsx)(
                       e5.qv,
-                      { label: e3.intl.string(e3.t["39d0Wj"]), icon: eM.ThreadIcon, onClick: () => (0, er.mF)(n, t) },
+                      { label: e2.intl.string(e2.t["39d0Wj"]), icon: eM.ThreadIcon, onClick: () => (0, er.mF)(n, t) },
                       "view-thread",
                   )
                 : null,
@@ -621,7 +621,7 @@ function ns(e) {
                 ? (0, l.jsx)(
                       e5.qv,
                       {
-                          label: I ? e3.intl.string(e3.t["2km5Gf"]) : e3.intl.string(e3.t["lE/PG3"]),
+                          label: I ? e2.intl.string(e2.t["2km5Gf"]) : e2.intl.string(e2.t["lE/PG3"]),
                           icon: I ? e_.StampXIcon : ej.StampIcon,
                           onClick: () => B.A.patchMessageGuildOfficial(n.id, t.id, !I),
                       },
@@ -632,7 +632,7 @@ function ns(e) {
                 ? (0, l.jsx)(
                       e5.qv,
                       {
-                          label: G ? e3.intl.string(e3.t["1kWJAr"]) : e3.intl.string(e3.t.MFGE51),
+                          label: G ? e2.intl.string(e2.t["1kWJAr"]) : e2.intl.string(e2.t.MFGE51),
                           icon: eT.AnnouncementsIcon,
                           onClick: () => (0, er.Le)(n, t),
                           disabled: G,
@@ -644,7 +644,7 @@ function ns(e) {
                 ? (0, l.jsx)(
                       e5.qv,
                       {
-                          label: e3.intl.string(e3.t.oyYWHE),
+                          label: e2.intl.string(e2.t.oyYWHE),
                           icon: eN.TrashIcon,
                           onClick: (e) => (0, er.RC)(n, t, e),
                           dangerous: !0,
@@ -679,7 +679,7 @@ function ns(e) {
                               e5.qv,
                               {
                                   ref: _,
-                                  label: e3.intl.string(e3.t["UKOtz+"]),
+                                  label: e2.intl.string(e2.t["UKOtz+"]),
                                   icon: ew.MoreHorizontalIcon,
                                   selected: s,
                                   onClick: T,
@@ -702,12 +702,12 @@ function na(e) {
                 s &&
                 (0, l.jsx)(
                     e5.qv,
-                    { label: e3.intl.string(e3.t["5911Lb"]), icon: eG.RetryIcon, onClick: () => (0, er.Io)(n, t) },
+                    { label: e2.intl.string(e2.t["5911Lb"]), icon: eG.RetryIcon, onClick: () => (0, er.Io)(n, t) },
                     "retry",
                 ),
             (0, l.jsx)(
                 e5.qv,
-                { label: e3.intl.string(e3.t.oyYWHE), icon: eN.TrashIcon, onClick: (e) => (0, er.RC)(n, t, e) },
+                { label: e2.intl.string(e2.t.oyYWHE), icon: eN.TrashIcon, onClick: (e) => (0, er.RC)(n, t, e) },
                 "delete-usent",
             ),
         ],
@@ -762,7 +762,7 @@ let nc = i.memo(function (e) {
               onClick: nt,
               onContextMenu: nt,
               role: "group",
-              "aria-label": e3.intl.string(e3.t.Lv7LxN),
+              "aria-label": e2.intl.string(e2.t.Lv7LxN),
               children: (0, l.jsxs)(e5.Ay, { className: e.innerClassName, children: [o, c] }),
           });
 });
@@ -890,7 +890,7 @@ let nN = i.memo(function (e) {
                 return e.author.bot
                     ? nx.A.getSystemMessageAppAdded(null != A ? A.nick : e.author.username, null != e.actor ? p : null)
                     : (0, nb.$)(
-                          e3.intl.formatToParts(nx.A.getSystemMessageUserJoin(e.id), {
+                          e2.intl.formatToParts(nx.A.getSystemMessageUserJoin(e.id), {
                               username: null != A ? A.nick : e.author.username,
                               usernameHook: (e) => e,
                           }),
@@ -1168,8 +1168,8 @@ function nF(e) {
             (0, l.jsx)(m.D, {
                 className: nu.lA,
                 onClick: et,
-                "aria-label": e3.intl.string(e3.t.k5WiPf),
-                children: e3.intl.string(e3.t.k5WiPf),
+                "aria-label": e2.intl.string(e2.t.k5WiPf),
+                children: e2.intl.string(e2.t.k5WiPf),
             }),
             (0, l.jsx)(O.A, {
                 ...E,
@@ -1343,7 +1343,7 @@ let nH = i.memo(function (e) {
             children: (0, l.jsx)(O.A, {
                 ...X,
                 "aria-setsize": -1,
-                "aria-roledescription": e3.intl.string(e3.t.BAB0yK),
+                "aria-roledescription": e2.intl.string(e2.t.BAB0yK),
                 "aria-labelledby": eR ? (0, L.CJ)(r) : eB,
                 "aria-describedby": eR ? void 0 : eK,
                 onFocus: eb,

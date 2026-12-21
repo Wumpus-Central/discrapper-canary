@@ -5,9 +5,9 @@ var i = n(477900),
     l = n(317097),
     o = n(855986),
     d = n(473193),
-    c = n(95362),
-    u = n(545442),
-    _ = n(265872),
+    u = n(95362),
+    c = n(545442),
+    _ = n(954040),
     E = n(442433),
     f = n(148480),
     A = n(964486),
@@ -36,10 +36,10 @@ var i = n(477900),
 function k(e) {
     let { member: t, guildId: a, channelId: s, role: l } = e,
         d = r.useRef(null),
-        c = (0, o.bG)([P.A], () => P.A.getGuild(a)?.ownerId, [a]),
-        u = (0, o.bG)([M.default], () => M.default.getUser(t.userId), [t.userId]),
+        u = (0, o.bG)([P.A], () => P.A.getGuild(a)?.ownerId, [a]),
+        c = (0, o.bG)([M.default], () => M.default.getUser(t.userId), [t.userId]),
         _ = (0, o.bG)([b.A], () => b.A.getChannel(s), [s]);
-    return null == u || null == _
+    return null == c || null == _
         ? null
         : (0, i.jsx)(
               y.A,
@@ -60,8 +60,8 @@ function k(e) {
                               colorString: t.colorString,
                               colorStrings: t.colorStrings,
                               colorRoleName: l.name,
-                              user: u,
-                              isOwner: t.userId === c,
+                              user: c,
+                              isOwner: t.userId === u,
                               nick: t.nick,
                               premiumSince: null == t.premiumSince ? null : new Date(t.premiumSince),
                               channel: _,
@@ -151,7 +151,7 @@ function k(e) {
                                           n.e(184841),
                                       ]).then(n.bind(n, 107632));
                                       return (t) =>
-                                          (0, i.jsx)(e, { ...t, user: u, guildId: a, channel: _, showMediaItems: !0 });
+                                          (0, i.jsx)(e, { ...t, user: c, guildId: a, channel: _, showMediaItems: !0 });
                                   });
                               },
                               ...e,
@@ -165,9 +165,9 @@ function k(e) {
 }
 function F(e) {
     let { popoutProps: t, roleId: n, guildId: a, channelId: l } = e,
-        u = r.useRef(null);
+        c = r.useRef(null);
     ((0, A.Ay)(() => {
-        t.setPopoutRef?.(u.current);
+        t.setPopoutRef?.(c.current);
     }),
         (0, A.l0)(() => {
             t.setPopoutRef?.(null);
@@ -215,9 +215,9 @@ function F(e) {
               value: void 0,
               children: (0, i.jsx)("div", {
                   className: G.qm,
-                  ref: u,
+                  ref: c,
                   ...t,
-                  children: (0, i.jsxs)(c.Ip, {
+                  children: (0, i.jsxs)(u.Ip, {
                       className: G.bY,
                       children: [
                           (0, i.jsx)(m.Y, { id: n, guildId: a, title: h.name, count: I, className: G.sd }),
@@ -238,13 +238,13 @@ n.d(
     {},
     {
         A: function (e) {
-            let { roleId: t, channelId: n, roleName: a, guildId: s, children: d, inlinePreview: c = !1 } = e,
+            let { roleId: t, channelId: n, roleName: a, guildId: s, children: d, inlinePreview: u = !1 } = e,
                 { analyticsLocations: E } = (0, p.Ay)(I.A.ROLE_MENTION),
                 f = (0, C.A)(s, t),
                 A = (0, o.bG)([h.Ay], () => h.Ay.roleStyle),
                 m = (0, o.bG)([v.A], () => (null == s || null == t ? null : v.A.getRole(s, t))),
                 g = (0, R.jV)(s, m),
-                T = !c && null != m && !(0, O.Qv)(m),
+                T = !u && null != m && !(0, O.Qv)(m),
                 y = T && "dot" === A,
                 L = T && "username" === A,
                 b = g && null != m ? m.colorStrings : null,
@@ -256,11 +256,11 @@ n.d(
                     color: L ? m.color : null,
                     roleColors: L ? b : null,
                     ...e,
-                    onContextMenu: c ? void 0 : f,
+                    onContextMenu: u ? void 0 : f,
                     children: [
                         y &&
                             null != m.color &&
-                            (0, i.jsx)(u.W, {
+                            (0, i.jsx)(c.W, {
                                 color: (0, l.Hl)(m.color),
                                 colors: b,
                                 className: x.m,
@@ -271,7 +271,7 @@ n.d(
                     ],
                 });
             }
-            return c || null == n || null == s || (null == t && "@everyone" !== a)
+            return u || null == n || null == s || (null == t && "@everyone" !== a)
                 ? (0, i.jsx)(p.f5, { value: E, children: P() })
                 : (0, i.jsx)(p.f5, {
                       value: E,

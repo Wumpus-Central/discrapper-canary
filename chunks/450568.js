@@ -16,8 +16,8 @@ var a = i(477900),
     I = i(644447),
     A = i(515718),
     x = i(587481),
-    S = i(998218),
-    f = i(465856);
+    f = i(998218),
+    S = i(465856);
 i(876230);
 var y = i(383055),
     v = i(447991);
@@ -52,14 +52,14 @@ function T(e) {
         disabled: !1 === e.playable,
         width: e.width,
         height: e.height,
-        children: (0, a.jsx)(b, { ...e }),
+        children: (0, a.jsx)(j, { ...e }),
     });
 }
-function b(e) {
+function j(e) {
     let t = (0, d.VT)(e),
         i = t.item.originalItem,
         n = (0, l.Lt)(i.flags ?? 0, _.sbO.IS_CLIP),
-        s = S.A.toURLSafe(i.proxy_url);
+        s = f.A.toURLSafe(i.proxy_url);
     return null == s
         ? null
         : (s.searchParams.append("format", "webp"), n)
@@ -92,19 +92,18 @@ function b(e) {
             })
           : (0, C.T)(t.naturalWidth, t.naturalHeight)
             ? (0, a.jsx)(k, { attachmentProps: t, posterUrl: s.toString() })
-            : j(t, s.toString());
+            : b(t, s.toString());
 }
-function j(e, t) {
+function b(e, t) {
     let { onOpenInMediaViewer: i, onPlay: a, ...n } = e,
         r = n.item.originalItem;
     return (0, y.$o)({
         ...n,
         onFirstFrame: a,
-        showPlaybackSpeedControl: !0,
         alt: r.description,
         poster: t,
         fileSize: r.size,
-        fileName: (0, f.A)(r),
+        fileName: (0, S.A)(r),
         src: r.url,
         placeholder: r.placeholder,
         placeholderVersion: r.placeholder_version,
@@ -226,7 +225,7 @@ function k(e) {
             ],
         });
     }
-    return j(t, i);
+    return b(t, i);
 }
 function E(e) {
     return (0, a.jsx)(m.A, {
@@ -243,7 +242,7 @@ function E(e) {
 function z(e) {
     let t = (0, d.VT)(e),
         i = t.item.originalItem;
-    return (0, y.gL)({ ...t, fileSize: i.size, fileName: (0, f.A)(i), src: i.url });
+    return (0, y.gL)({ ...t, fileSize: i.size, fileName: (0, S.A)(i), src: i.url });
 }
 function V(e) {
     return (0, a.jsx)(m.A, {
@@ -305,7 +304,7 @@ function O(e) {
     return (0, y.P$)({
         ...t,
         fileSize: l.size,
-        fileName: (0, f.A)(l),
+        fileName: (0, S.A)(l),
         src: l.url,
         durationSecs: l.duration_secs,
         waveform: l.waveform,
@@ -317,9 +316,9 @@ function O(e) {
 }
 function P(e) {
     let t = e.item.originalItem;
-    return (0, y._d)({ ...e, url: t.url, fileName: (0, f.A)(t), fileSize: t.size, contentType: t.content_type });
+    return (0, y._d)({ ...e, url: t.url, fileName: (0, S.A)(t), fileSize: t.size, contentType: t.content_type });
 }
 function H(e) {
     let t = e.item.originalItem;
-    return (0, y.Dk)({ ...e, url: t.url, fileName: (0, f.A)(t), fileSize: t.size });
+    return (0, y.Dk)({ ...e, url: t.url, fileName: (0, S.A)(t), fileSize: t.size });
 }

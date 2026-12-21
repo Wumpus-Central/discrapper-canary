@@ -723,7 +723,7 @@ function ed(e) {
           });
 }
 var eu = a(370172),
-    ec = a(265872),
+    ec = a(954040),
     eh = a(165862),
     ep = a(477782),
     em = a(43990),
@@ -1450,8 +1450,8 @@ var e1 = a(858899),
     e3 = a(843626),
     e6 = a(451909),
     e7 = a(195880),
-    e8 = a(135621),
-    e4 = a(596344),
+    e4 = a(135621),
+    e8 = a(596344),
     e9 = a(710272),
     te = a(973681),
     tt = a(381941);
@@ -1488,7 +1488,7 @@ async function ti(e, t) {
                 let e = a.messages[a.nextMessage],
                     t = 0 === a.nextMessage ? a.messageReference : void 0;
                 if (null != t) {
-                    let e = e4.A.getMessage(t.channel_id, t.message_id);
+                    let e = e8.A.getMessage(t.channel_id, t.message_id);
                     if (
                         null == e &&
                         a.forwardedMessageContext?.quoteTruncated &&
@@ -1507,7 +1507,7 @@ async function ti(e, t) {
                                 throw Error(
                                     "Could not load the full referenced message. Context is still saved for retry.",
                                 );
-                            let s = (0, te.dL)(a, (0, e8.a)());
+                            let s = (0, te.dL)(a, (0, e4.a)());
                             return {
                                 ...e,
                                 messages: [
@@ -1529,7 +1529,7 @@ async function ti(e, t) {
                     }
                 }
                 let { valid: n } = await (function (e, t, a) {
-                    if (t.length > (0, e8.a)()) throw Error("The project context exceeds the message limit.");
+                    if (t.length > (0, e4.a)()) throw Error("The project context exceeds the message limit.");
                     return (0, e9.i)({
                         type:
                             null == a
@@ -2161,8 +2161,8 @@ var t5 = a(805086),
     t3 = a(408018),
     t6 = a(931664),
     t7 = a(971389),
-    t8 = a(55294),
-    t4 = a(762230),
+    t4 = a(55294),
+    t8 = a(762230),
     t9 = a(392054),
     ae = a(545152),
     at = a(972995),
@@ -2187,9 +2187,9 @@ function ai(e, t) {
     }
     return (
         null != t && (0, e3.p)(t)
-            ? ((a = { type: t4.S.FORWARD, guild_id: s.guildId ?? void 0, channel_id: s.channelId, message_id: t.id }),
+            ? ((a = { type: t8.S.FORWARD, guild_id: s.guildId ?? void 0, channel_id: s.channelId, message_id: t.id }),
               (n = ["", ...n]))
-            : (n = [...(0, te.dL)(s, (0, e8.a)()), ...n]),
+            : (n = [...(0, te.dL)(s, (0, e4.a)()), ...n]),
         { hasMessageContext: r, messageContext: s, contextMessages: n, messageReference: a }
     );
 }
@@ -2491,7 +2491,7 @@ let ax = new (class {
     refreshAccount() {
         let e = af(),
             t = null != e && (0, M.L)(),
-            a = (0, e8.a)(),
+            a = (0, e4.a)(),
             s = e !== this.accountId || t !== this.allowed || a !== this.limit;
         if (e !== this.accountId || t !== this.allowed)
             for (let [e, t] of (this.projects.clear(), this.views)) ((t.context = ah), (t.snapshot = ag), this.emit(e));
@@ -2840,7 +2840,7 @@ class aH {
     }
     checkCachedReplies() {
         for (let e of [
-            ...e4.A.getMessages(this.pending.parentId).toArray(),
+            ...e8.A.getMessages(this.pending.parentId).toArray(),
             ...aG.A.getMessages(this.pending.parentId),
         ]) {
             if (this.finished || null != this.pending.threadId) break;
@@ -2881,7 +2881,7 @@ class aH {
         let a = t.id;
         A.h.wait(() => {
             let e =
-                e4.A.getMessage(this.pending.parentId, a) ??
+                e8.A.getMessage(this.pending.parentId, a) ??
                 aG.A.getMessages(this.pending.parentId).find((e) => e.id === a);
             null != e && this.observeReply(e);
         });
@@ -2998,7 +2998,7 @@ function az(e) {
                     parentChannel: t,
                     name: p.forumName,
                     appliedTags: n.useMemo(() => new Set(), []),
-                    upload: t8.Se,
+                    upload: t4.Se,
                 }),
                 f = (0, c.bG)(
                     [b.A],
@@ -3019,7 +3019,7 @@ function az(e) {
                             let t = null != e && r.current !== e;
                             ((r.current = e), t && e.focus());
                         }, []),
-                        o = (0, e8.A)(),
+                        o = (0, e4.A)(),
                         d = "first" !== t ? o : o - ar("").length - 2;
                     return {
                         focused: a,
@@ -3134,7 +3134,7 @@ function az(e) {
                                                     s =
                                                         t?.messageId == null
                                                             ? void 0
-                                                            : e4.A.getMessage(t.channelId, t.messageId);
+                                                            : e8.A.getMessage(t.channelId, t.messageId);
                                                 return t?.quoteTruncated && null == s && null != t.messageId
                                                     ? e2.A.fetchMessage({
                                                           channelId: t.channelId,

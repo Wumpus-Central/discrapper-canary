@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e9 }));
+(n.r(t), n.d(t, { default: () => e6 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -267,8 +267,8 @@ function eo() {
                                                         n.e(669287),
                                                         n.e(260373),
                                                         n.e(799357),
-                                                        n.e(50466),
-                                                        n.e(999272),
+                                                        n.e(973462),
+                                                        n.e(156032),
                                                         n.e(701406),
                                                         n.e(685611),
                                                         n.e(62393),
@@ -351,7 +351,6 @@ function eo() {
                                                         n.e(718573),
                                                         n.e(784103),
                                                         n.e(444376),
-                                                        n.e(256001),
                                                         n.e(499941),
                                                         n.e(545587),
                                                         n.e(310612),
@@ -374,6 +373,7 @@ function eo() {
                                                         n.e(472627),
                                                         n.e(727606),
                                                         n.e(9991),
+                                                        n.e(256001),
                                                         n.e(693832),
                                                         n.e(488990),
                                                         n.e(525750),
@@ -391,7 +391,7 @@ function eo() {
                                                         n.e(488934),
                                                         n.e(577084),
                                                         n.e(872648),
-                                                        n.e(740519),
+                                                        n.e(338282),
                                                         n.e(565065),
                                                         n.e(826240),
                                                         n.e(888050),
@@ -885,7 +885,7 @@ function e0(e) {
     r.w.set(eH, e);
 }
 let e1 = null;
-function e6(e) {
+function e8(e) {
     let { resizableNode: t, onResize: n, onResizeEnd: l } = e,
         s = (0, m.A)({
             minDimension: 320,
@@ -898,7 +898,7 @@ function e6(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e9() {
+function e6() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -941,21 +941,21 @@ function e9() {
         className: e$.nE,
         style: { width: E },
         children: [
-            (0, i.jsx)(e6, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
+            (0, i.jsx)(e8, { resizableNode: r, onResize: A, onResizeEnd: e0 }),
             (0, i.jsx)(c.F, {
                 component: v,
                 children: (0, i.jsx)("div", {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e8, { application: t }, t.id)
+                            ? (0, i.jsx)(e9, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e8(e) {
+function e9(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,
