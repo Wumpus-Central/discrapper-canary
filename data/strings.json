@@ -35424,6 +35424,7 @@
   "jlrwIu": "Back to Settings",
   "kD0uzP": "{displayNoun, select, ALLIANCE {Roles now sync with alliance rank, chat connects across {gameName} and Discord, and members with permission can send alliance invites.}CLAN {Roles now sync with clan rank, chat connects across {gameName} and Discord, and members with permission can send clan invites.}other {Roles now sync with guild rank, chat connects across {gameName} and Discord, and members with permission can send guild invites.}}",
   "LicF4i": "{gameOrganizationName} is linked to this server",
+  "caAN/Z": "{displayNoun, select, ALLIANCE {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} alliance get this role when they link their account. It cannot be manually assigned to members or deleted.}CLAN {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} clan get this role when they link their account. It cannot be manually assigned to members or deleted.}other {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} guild get this role when they link their account. It cannot be manually assigned to members or deleted.}}",
   "SwOlOR": "Linked Guild",
   "mhny0J": "Linked channels that connect chat across the game and Discord.",
   "2aSwl1": "Members with appropriate perms can send {displayNoun, select, ALLIANCE {alliance}CLAN {clan}other {guild}} invites from Discord.",
