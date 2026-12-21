@@ -1,3 +1,3 @@
 s.exports = JSON.parse(
-    '{"PmXq4H":["Discord, reconstruido en Rust. Se abre m\xe1s r\xe1pido y usa menos recursos, incluso en dispositivos antiguos. A\xfan es una versi\xf3n inicial, as\xed que puede que encuentres algunos errores, pero estamos trabajando r\xe1pido para corregirlos."],"JnpDLK":["Obt\xe9n Phoenix pronto con Nitro"],"hDwsMZ":["Prueba Phoenix"],"9Lypny":["Prueba Phoenix antes que los dem\xe1s con Nitro"]}',
+    '{"PmXq4H":["Discord, reconstruido en Rust. Se abre m\xe1s r\xe1pido y consume menos recursos, incluso en dispositivos m\xe1s antiguos. A\xfan est\xe1 en una etapa temprana, as\xed que podr\xedas encontrar algunos errores, pero estamos trabajando r\xe1pido para solucionarlos."],"JnpDLK":["Prueba Phoenix antes que los dem\xe1s con Nitro"],"hDwsMZ":["Probar Phoenix"],"9Lypny":["Prueba Phoenix antes que los dem\xe1s con Nitro"]}',
 );

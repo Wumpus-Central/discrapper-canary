@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Bureaublad"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Verbonden op ",[1,"deviceName"]],"zKgXUd":["Android-telefoon"],"SdgFJP":["Android-tablet"],"s4p+ge":["Browser"],"oRVh5u":["Pc"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Laptop"],"RwbjOr":["Linux-pc"],"Vg/Uvb":["Linux-laptop"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["Windows-pc"],"BqYryl":["Windows-laptop"],"KFXuiR":["Voor je gesprek op ",[1,"deviceName"]],"tz2XvI":["Je verlaat de spraakchat op ",[1,"deviceName"]],"4nIedb":["Naar dit apparaat overdragen"],"tiCyVr":["overgedragen naar dit apparaat"],"G9jQWL":["De overdracht naar dit apparaat is voltooid"],"dEp6yI":["overgedragen aan ",[1,"deviceName"]],"xLiOC0":["Je bent overgestapt naar ",[1,"deviceName"]]}',
+);

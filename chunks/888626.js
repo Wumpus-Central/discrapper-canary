@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Dator"],"Wm4OMS":["B\xe4rbar dator"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Ansluten den ",[1,"deviceName"]],"zKgXUd":["Android-telefon"],"SdgFJP":["Android-surfplatta"],"s4p+ge":["Webbl\xe4sare"],"oRVh5u":["Dator"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["B\xe4rbar dator"],"RwbjOr":["Linux-dator"],"Vg/Uvb":["B\xe4rbar Linux-dator"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["Windows-dator"],"BqYryl":["B\xe4rbar Windows-dator"],"KFXuiR":["F\xf6r ditt samtal p\xe5 ",[1,"deviceName"]],"tz2XvI":["Du l\xe4mnar r\xf6stchatten p\xe5 ",[1,"deviceName"]],"4nIedb":["\xd6verf\xf6r till den h\xe4r enheten"],"tiCyVr":["\xf6verf\xf6rd till den h\xe4r enheten"],"G9jQWL":["Du \xf6verf\xf6rde till den h\xe4r enheten"],"dEp6yI":["\xf6verf\xf6rde till ",[1,"deviceName"]],"xLiOC0":["Du \xf6verf\xf6rde till ",[1,"deviceName"]]}',
+);

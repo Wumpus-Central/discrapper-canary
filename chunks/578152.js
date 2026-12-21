@@ -6,8 +6,8 @@ var i = n(620632),
     l = n(380610),
     o = n(626584),
     d = n(274303),
-    u = n(93136),
-    c = n(17683),
+    c = n(93136),
+    u = n(17683),
     _ = n(490203),
     E = n(545007),
     f = n(46653),
@@ -25,7 +25,7 @@ let S = +A.A.Millis.HOUR,
     R = r.w.get("lastNonRequiredUpdateShown", Date.now()),
     y = ["win", "osx"],
     L = new o.A("AutoUpdateManager"),
-    b = u.N.LEGACY,
+    b = c.N.LEGACY,
     D = "AutoUpdateManager";
 function v(e) {
     return f.default.getId() === e;
@@ -132,7 +132,7 @@ class P extends s.A {
     canOfferPhoenixSwitch(e) {
         if (this._terminated || !v(e) || !0 !== this.canInstallPhoenix || !this.isPhoenixWorkEnabled()) return !1;
         try {
-            return (0, c.$)(e, D).forcedClient === u.N.PHOENIX && (0, m.oD)(D) === u.N.PHOENIX;
+            return (0, u.$)(e, D).forcedClient === c.N.PHOENIX && (0, m.oD)(D) === c.N.PHOENIX;
         } catch (e) {
             return (L.warn("Unable to read the Phoenix rollout", e), !1);
         }
@@ -143,7 +143,7 @@ class P extends s.A {
         } catch (e) {
             return (L.warn("Phoenix install check failed", e), !1);
         }
-        return (0, m.oD)(D) === u.N.PHOENIX;
+        return (0, m.oD)(D) === c.N.PHOENIX;
     }
     isPhoenixWorkEnabled() {
         return (0, p.IJ)({ location: "AutoUpdateManager" }, { autoTrackExposure: !1 });
@@ -237,7 +237,7 @@ class P extends s.A {
             n = f.default.getId();
         if (null == n || "" === n) return (this.withdrawPhoenixSwitchForPass(t), this._pendingRollout);
         try {
-            e = { userId: n, ...(0, c.$)(n, D) };
+            e = { userId: n, ...(0, u.$)(n, D) };
         } catch (e) {
             return (
                 L.warn("Unable to read the Phoenix rollout", e),
@@ -277,16 +277,16 @@ class P extends s.A {
         !(function () {
             let e = f.default.getId();
             if (null == e || "" === e) return;
-            let { forcedClient: t } = (0, c.$)(e, D),
+            let { forcedClient: t } = (0, u.$)(e, D),
                 n = d.A.getUsers().every((t) => {
                     let { id: n } = t;
                     return n === e;
                 });
-            (c.A.getConfig({ location: "rollout_applied" }),
-                n && c.A.getConfig({ location: "rollout_applied_single_account" }),
-                (t ?? u.N.LEGACY) === b &&
-                    (c.A.getConfig({ location: "client_started" }),
-                    n && c.A.getConfig({ location: "client_started_single_account" })));
+            (u.A.getConfig({ location: "rollout_applied" }),
+                n && u.A.getConfig({ location: "rollout_applied_single_account" }),
+                (t ?? c.N.LEGACY) === b &&
+                    (u.A.getConfig({ location: "client_started" }),
+                    n && u.A.getConfig({ location: "client_started_single_account" })));
         })();
         let a = (0, m.vl)(),
             s = (0, _.EC)(a, r);
@@ -294,8 +294,8 @@ class P extends s.A {
         let l = (0, _.Ko)(a, n, i, E.E);
         return (
             (!!l || a.ownerId === n) &&
-            (null == i || !!(await this.selectLauncherDistribution(i === u.N.PHOENIX ? "phoenix" : "app"))) &&
-            (l && (0, m.kh)({ ownerId: n, client: i, version: a.version }), i === u.N.PHOENIX)
+            (null == i || !!(await this.selectLauncherDistribution(i === c.N.PHOENIX ? "phoenix" : "app"))) &&
+            (l && (0, m.kh)({ ownerId: n, client: i, version: a.version }), i === c.N.PHOENIX)
         );
     }
     async selectLauncherDistribution(e) {
@@ -338,7 +338,7 @@ class P extends s.A {
                 rejectWithError: !0,
             }).then(
                 (e) => {
-                    if (null == e.body || "a261b31f0d2149f7fd4d7a7667104b9e75875e52" === e.body.hash)
+                    if (null == e.body || "b82264734652c5bfe81fa844b6d073a74e5c8843" === e.body.hash)
                         return this._handleUpdateNotAvailable();
                     if (e.body.required || (0, l.kK)()) return this._handleUpdateDownloaded(!1);
                     let t = "stable" === window.GLOBAL_ENV.RELEASE_CHANNEL ? C : O;

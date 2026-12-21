@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Desktop"],"Wm4OMS":["Portatile"]}');
+i.exports = JSON.parse(
+    '{"TeD6sn":["Collegato il ",[1,"deviceName"]],"zKgXUd":["Smartphone Android"],"SdgFJP":["Tablet Android"],"s4p+ge":["Browser"],"oRVh5u":["Desktop"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Portatile"],"RwbjOr":["PC Linux"],"Vg/Uvb":["Portatile Linux"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["PC Windows"],"BqYryl":["Portatile Windows"],"KFXuiR":["Per la tua chiamata su ",[1,"deviceName"]],"tz2XvI":["Lascerai la chat vocale su ",[1,"deviceName"]],"4nIedb":["Trasferisci su questo dispositivo"],"tiCyVr":["trasferita su questo dispositivo"],"G9jQWL":["Hai trasferito la chiamata su questo dispositivo"],"dEp6yI":["trasferita su ",[1,"deviceName"]],"xLiOC0":["Hai trasferito la chiamata su ",[1,"deviceName"]]}',
+);

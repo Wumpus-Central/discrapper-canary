@@ -1,3 +1,3 @@
 e.exports = JSON.parse(
-    '{"PmXq4H":["Discord, opnieuw gebouwd in Rust. De app start sneller op en gebruikt minder systeembronnen, zelfs op oudere apparaten. De ontwikkeling staat nog in de kinderschoenen, dus je kunt bugs verwachten. We werken snel om die op te lossen."],"JnpDLK":["Krijg Phoenix vroeg met Nitro"],"hDwsMZ":["Probeer Phoenix"],"9Lypny":["Probeer Phoenix eerder met Nitro"]}',
+    '{"PmXq4H":["Discord, maar dan opnieuw gebouwd in Rust. De app start sneller op en gebruikt minder geheugen, zelfs op oudere apparaten. Het is nog in ontwikkeling, dus bugs horen erbij, maar we werken er hard aan om ze snel op te lossen."],"JnpDLK":["Check Phoenix eerder met Nitro"],"hDwsMZ":["Probeer Phoenix"],"9Lypny":["Probeer Phoenix eerder met Nitro"]}',
 );

@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Ty\xf6p\xf6yt\xe4"],"Wm4OMS":["Kannettava"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Yhdistetty laitteella ",[1,"deviceName"]],"zKgXUd":["Android-puhelin"],"SdgFJP":["Android-tabletti"],"s4p+ge":["Selain"],"oRVh5u":["Ty\xf6p\xf6yt\xe4"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Kannettava"],"RwbjOr":["Linux-tietokone"],"Vg/Uvb":["Linux-kannettava"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["Windows-tietokone"],"BqYryl":["Windows-kannettava"],"KFXuiR":["Koskee puheluasi laitteella ",[1,"deviceName"]],"tz2XvI":["Poistu puhekanavalta laitteella ",[1,"deviceName"]],"4nIedb":["Siirr\xe4 t\xe4h\xe4n laitteeseen"],"tiCyVr":["siirretty t\xe4h\xe4n laitteeseen"],"G9jQWL":["Siirsit t\xe4h\xe4n laitteeseen"],"dEp6yI":["siirretty laitteeseen ",[1,"deviceName"]],"xLiOC0":["Siirsit laitteeseen ",[1,"deviceName"]]}',
+);

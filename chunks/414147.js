@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Desktop-Computer"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Am ",[1,"deviceName"]," vernetzt"],"zKgXUd":["Android-Smartphone"],"SdgFJP":["Android-Tablet"],"s4p+ge":["Browser"],"oRVh5u":["Desktop"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Laptop"],"RwbjOr":["Linux-PC"],"Vg/Uvb":["Linux-Laptop"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["Windows-PC"],"BqYryl":["Windows-Laptop"],"KFXuiR":["F\xfcr deinen Anruf auf ",[1,"deviceName"]],"tz2XvI":["Du verl\xe4sst den Sprachchat auf ",[1,"deviceName"]],"4nIedb":["\xdcbertragung auf dieses Ger\xe4t"],"tiCyVr":["auf dieses Ger\xe4t \xfcbertragen"],"G9jQWL":["Du hast den Anruf auf dieses Ger\xe4t \xfcbertragen"],"dEp6yI":["auf ",[1,"deviceName"]," \xfcbertragen"],"xLiOC0":["Du hast den Anruf auf ",[1,"deviceName"]," \xfcbertragen"]}',
+);

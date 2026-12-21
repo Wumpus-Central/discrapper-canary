@@ -1,1 +1,3 @@
-s.exports = JSON.parse('{"oRVh5u":["Desktop"],"Wm4OMS":["Prijenosno ra\u010Dunalo"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Povezan/a na dan ",[1,"deviceName"]],"zKgXUd":["Android telefon"],"SdgFJP":["Android tablet"],"s4p+ge":["Preglednik"],"oRVh5u":["Desktop"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Laptop"],"RwbjOr":["Linux ra\u010Dunalo"],"Vg/Uvb":["Linux prijenosno ra\u010Dunalo"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["Windows ra\u010Dunalo"],"BqYryl":["Windows prijenosno ra\u010Dunalo"],"KFXuiR":["Za tvoj poziv na ",[1,"deviceName"]],"tz2XvI":["Napustit \u0107e\u0161 glasovni na ",[1,"deviceName"]],"4nIedb":["Prenesi na ovaj ure\u0111aj"],"tiCyVr":["preneseno na ovaj ure\u0111aj"],"G9jQWL":["Izvr\u0161io/la si prijenos na ovaj ure\u0111aj"],"dEp6yI":["preneseno na ",[1,"deviceName"]],"xLiOC0":["Izvr\u0161io/la si prijenos na ",[1,"deviceName"]]}',
+);

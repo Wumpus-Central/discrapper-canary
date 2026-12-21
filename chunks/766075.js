@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(790284),
     o = n(272053),
     d = n(46653),
-    u = n(843010),
-    c = n(402651),
+    c = n(843010),
+    u = n(402651),
     _ = n(80802),
     E = n(355097),
     f = n(941933);
@@ -25,9 +25,9 @@ n.d(
             if (d.default.isAuthenticated()) {
                 if (
                     (null != t && t === E.od.SUBSCRIPTIONS_ROLE_SUBSCRIPTIONS && l.A.setState({ subsection: E.nR }),
-                    c.A.setState({ source: h?.source, analyticsLocations: I ?? [] }),
+                    u.A.setState({ source: h?.source, analyticsLocations: I ?? [] }),
                     s.h.dispatch({ type: "USER_SETTINGS_MODAL_OPEN" }),
-                    (0, u.f)())
+                    (0, c.f)())
                 ) {
                     if (null == e) return;
                     o.A.navigate(e);
@@ -1502,6 +1502,7 @@ n.d(
                                 n.e(710569),
                                 n.e(579306),
                                 n.e(767511),
+                                n.e(643945),
                                 n.e(702207),
                                 n.e(407321),
                                 n.e(299025),
@@ -1513,7 +1514,6 @@ n.d(
                                 n.e(654658),
                                 n.e(352435),
                                 n.e(227222),
-                                n.e(643945),
                                 n.e(484861),
                                 n.e(969324),
                                 n.e(80252),
@@ -1563,6 +1563,7 @@ n.d(
                                 n.e(218126),
                                 n.e(979783),
                                 n.e(785888),
+                                n.e(536006),
                                 n.e(571648),
                                 n.e(405797),
                                 n.e(627001),
@@ -1570,7 +1571,6 @@ n.d(
                                 n.e(224457),
                                 n.e(116694),
                                 n.e(669779),
-                                n.e(536006),
                                 n.e(682020),
                                 n.e(486381),
                                 n.e(567489),

@@ -1,1 +1,3 @@
-p.exports = JSON.parse('{"oRVh5u":["Escritorio"],"IOfV3x":["iPhone"],"Wm4OMS":["Laptop"],"PLgAGy":["Mac"]}');
+e.exports = JSON.parse(
+    '{"TeD6sn":["Se conect\xf3 el ",[1,"deviceName"]],"zKgXUd":["Tel\xe9fono Android"],"SdgFJP":["Tableta Android"],"s4p+ge":["Navegador"],"oRVh5u":["Escritorio"],"iDW5G5":["iPad"],"IOfV3x":["iPhone"],"Wm4OMS":["Laptop"],"RwbjOr":["PC con Linux"],"Vg/Uvb":["Laptop con Linux"],"PLgAGy":["Mac"],"bhO39t":["MacBook"],"lkFZEk":["PC con Windows"],"BqYryl":["Laptop con Windows"],"KFXuiR":["Para tu llamada en ",[1,"deviceName"]],"tz2XvI":["Saldr\xe1s del chat de voz en ",[1,"deviceName"]],"4nIedb":["Transferir a este dispositivo"],"tiCyVr":["transferida a este dispositivo"],"G9jQWL":["Te transferiste a este dispositivo"],"dEp6yI":["transferida a ",[1,"deviceName"]],"xLiOC0":["Te transferiste a ",[1,"deviceName"]]}',
+);
