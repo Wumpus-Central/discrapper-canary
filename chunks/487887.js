@@ -11,7 +11,7 @@ n.d(t, {
     xW: () => N,
     dm: () => U,
     iu: () => T,
-    NW: () => c,
+    NW: () => u,
     D4: () => f,
     I4: () => I,
     i6: () => P,
@@ -30,8 +30,8 @@ var i,
     l = n(397962),
     o = n(590166),
     d = n(155718),
-    u = n(652215);
-let c = "1070087967294631976",
+    c = n(652215);
+let u = "1070087967294631976",
     _ = /^https?:\/\/(?:www\.)?(twitch\.tv\/(.+)|youtube.com\/watch\?v=)/,
     E = "438122941302046720",
     f = "1417273808645259344",
@@ -86,8 +86,8 @@ let L = { label_type: d.Hr.NONE, release_phase: "", label_from: null, label_unti
         supported_locales: [],
         default_focused_layout: s.V.RESIZABLE,
     },
-    D = [u.rbe.GUILD_TEXT, u.rbe.DM, u.rbe.GROUP_DM, u.rbe.GUILD_SPACE],
-    v = [...D, u.rbe.GUILD_VOICE],
+    D = [c.rbe.GUILD_TEXT, c.rbe.DM, c.rbe.GROUP_DM, c.rbe.GUILD_SPACE],
+    v = [...D, c.rbe.GUILD_VOICE],
     P = "https://support-dev.discord.com/hc/en-us/articles/21692628851351-Private-Activity-Safety";
 var M = (((a = {}).NORMAL = "normal"), (a.FULL_SCREEN = "full-screen"), a);
 let U = 216e5;

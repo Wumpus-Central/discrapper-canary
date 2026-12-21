@@ -5,13 +5,13 @@ var i = n(620632),
     l = n(927813),
     o = n(652215);
 let d = {},
-    u = 0,
-    c = 15 * l.A.Millis.SECOND;
+    c = 0,
+    u = 15 * l.A.Millis.SECOND;
 function _() {
     d = { ...a.A.getCollapsedCategories() };
 }
 function E() {
-    __OVERLAY__ || (clearTimeout(u), (u = setTimeout(() => A({}), c)));
+    __OVERLAY__ || (clearTimeout(c), (c = setTimeout(() => A({}), u)));
 }
 async function f(e, t) {
     null == e || e === o.ME
@@ -19,7 +19,7 @@ async function f(e, t) {
         : await A(null != t ? { [e ?? o.ME]: t } : {});
 }
 async function A(e) {
-    clearTimeout(u);
+    clearTimeout(c);
     let t = 0 !== Object.keys(e).length,
         n = a.A.getCollapsedCategories(),
         r = (function () {

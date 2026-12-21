@@ -6,8 +6,8 @@ var r = n(350835),
     l = n(323384),
     o = n(432017),
     d = n(748562),
-    u = n(765379),
-    c = n(189117),
+    c = n(765379),
+    u = n(189117),
     _ = n(82149),
     E = n(566903),
     f = n(864436),
@@ -16,7 +16,7 @@ function h(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
     return (0, _.Cy)(e)
         ? a.StageIcon
-        : (0, u.A)(e) || (0, c.$_)(e)
+        : (0, c.A)(e) || (0, u.$_)(e)
           ? t
               ? s.GameControllerIcon
               : l.AppsIcon
@@ -45,17 +45,17 @@ n.d(
                     hideTooltip: o = !1,
                     canTruncate: d = !0,
                 } = e,
-                { text: u, tooltip: c } = (0, E.A)(t, !0),
+                { text: c, tooltip: u } = (0, E.A)(t, !0),
                 _ = h(t),
                 I = null != _ && !s;
             return (0, i.jsx)(A.A, {
                 icon: I ? (0, i.jsx)(f.A, { icon: _, className: a }) : void 0,
-                text: u ?? "",
+                text: c ?? "",
                 textVariant: n,
                 textClassName: r,
                 hideTooltip: o,
                 canTruncate: d,
-                "aria-label": c ?? "",
+                "aria-label": u ?? "",
                 hideText: l,
             });
         },

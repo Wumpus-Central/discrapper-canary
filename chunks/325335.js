@@ -99,22 +99,22 @@ n.d(
                         l = i / 255,
                         o = Math.max(a, s, l),
                         d = Math.min(a, s, l),
-                        u = o - d,
-                        c = (o + d) / 2,
-                        _ = u > 0 ? u / (1 - Math.abs(2 * c - 1)) : 0;
-                    if (0 === u) return { hue: 0, saturation: _, lightness: c, alpha: r };
+                        c = o - d,
+                        u = (o + d) / 2,
+                        _ = c > 0 ? c / (1 - Math.abs(2 * u - 1)) : 0;
+                    if (0 === c) return { hue: 0, saturation: _, lightness: u, alpha: r };
                     let E = 0;
                     switch (o) {
                         case a:
-                            E = ((s - l) / u) % 6;
+                            E = ((s - l) / c) % 6;
                             break;
                         case s:
-                            E = (l - a) / u + 2;
+                            E = (l - a) / c + 2;
                             break;
                         case l:
-                            E = (s - l) / u + 4;
+                            E = (s - l) / c + 4;
                     }
-                    return { hue: 60 * E, saturation: _, lightness: c, alpha: r };
+                    return { hue: 60 * E, saturation: _, lightness: u, alpha: r };
                 })({ red: this.red, green: this.green, blue: this.blue, alpha: this.alpha });
             }
             getRelativeLuminance() {

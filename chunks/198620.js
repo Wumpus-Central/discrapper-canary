@@ -21,12 +21,12 @@ function d(e, t, n) {
         );
     });
 }
-function u(e) {
+function c(e) {
     if (null == e) return;
     let t = a.A.fileManager.deleteVoiceMessageRecording?.(e);
     t?.catch((e) => o.warn("Failed to delete voice message recording temp file", e));
 }
-class c {
+class u {
     onSample = null;
     handleVoiceActivity = (e) => {
         this.onSample?.(Math.round(((Math.max(-100, Math.min(0, e)) - -100) / 100) * 255));
@@ -57,7 +57,7 @@ class c {
             n = new Promise((e) => {
                 l.Ay.getMediaEngine().stopLocalAudioRecording((n, i) => {
                     if (!t) {
-                        (o.warn("Ignoring late voice message stop callback"), u(n));
+                        (o.warn("Ignoring late voice message stop callback"), c(n));
                         return;
                     }
                     e({ fileName: n, durationMs: i });
@@ -90,16 +90,16 @@ class c {
                     })(e.filename),
                 }),
                 durationSecs: r / 1e3,
-                cleanup: () => u(i),
+                cleanup: () => c(i),
             };
         } catch (e) {
-            throw (u(i), e);
+            throw (c(i), e);
         }
     }
     cancel() {
         try {
             l.Ay.getMediaEngine().stopLocalAudioRecording((e) => {
-                u(e);
+                c(e);
             });
         } catch (e) {
             o.warn("Failed to stop media engine recording on cancel", e);
@@ -116,5 +116,5 @@ function _() {
 }
 function E() {
     if (!_()) throw Error("Voice message recording requires the supported desktop native bridge");
-    return new c();
+    return new u();
 }

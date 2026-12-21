@@ -11,8 +11,8 @@ function d(e, t, n) {
             l = n?.localeOverride ?? r.default.locale;
         ("en-US" === l && o.includes(r.default.systemLocale) && (s.currencyDisplay = "code"),
             "en-US" === l && (0, a.uF)() && "en-GB" === r.default.systemLocale && (s.currencyDisplay = "code"));
-        let { maximumFractionDigits: d, minimumFractionDigits: u } = s;
-        return (0 === d && null == u && (s.minimumFractionDigits = 0), (0, i.$g)(e, t, l, s));
+        let { maximumFractionDigits: d, minimumFractionDigits: c } = s;
+        return (0 === d && null == c && (s.minimumFractionDigits = 0), (0, i.$g)(e, t, l, s));
     })(e, t, n);
 }
 n.d(

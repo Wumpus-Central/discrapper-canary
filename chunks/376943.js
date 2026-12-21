@@ -6,12 +6,12 @@ var i = n(734057),
     l = n(661191),
     o = n(652215),
     d = n(746080),
-    u = n(575279);
-let c = Array.from(d.qW)
+    c = n(575279);
+let u = Array.from(d.qW)
         .map((e) => s.A.escape(e))
         .join("|"),
-    _ = RegExp(`^/channels/(\\d+|${o.ME})(?:/)?(\\d+|${c})?`),
-    E = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+|${c})(?:/)(\\d+)`),
+    _ = RegExp(`^/channels/(\\d+|${o.ME})(?:/)?(\\d+|${u})?`),
+    E = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+|${u})(?:/)(\\d+)`),
     f = RegExp("^/channels/(\\d+)(?:/)(\\d+)(?:/threads/)(\\d+)(?:/)(\\d+)"),
     A = RegExp(`^/channels/(\\d+|${o.ME})(?:/)(\\d+)/roll-dice(?:/(\\d+)d(\\d+))?$`),
     h = RegExp("^/guild-stages/(\\d+)(?:/)?(\\d+)?"),
@@ -64,7 +64,7 @@ n.d(
         },
         te: function (e) {
             if (null == e) return;
-            let t = new URLSearchParams(e).get(u.Nl);
+            let t = new URLSearchParams(e).get(c.Nl);
             if (null != t && l.default.isProbablyAValidSnowflake(t)) return l.default.cast(t);
         },
         vu: function (e) {

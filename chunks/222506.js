@@ -5,15 +5,15 @@ var i = n(855986),
     l = n(887287),
     o = n(682763),
     d = n(244055),
-    u = n(394072);
+    c = n(394072);
 n(672396);
-var c = n(652215);
+var u = n(652215);
 let _ = new Set(),
     E = null,
     f = null,
     A = null;
 function h(e) {
-    if ((0, u.LK)()) return !0;
+    if ((0, c.LK)()) return !0;
     if (null == f) return !1;
     let t = f?.isCrashedDisabled ?? !1;
     return !!e || !t;
@@ -21,8 +21,8 @@ function h(e) {
 function I(e, t) {
     if (e && null != A) {
         let e = Date.now() - A;
-        ((0, s.g)(c.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (A = null));
-    } else e || null != A || ((A = Date.now()), (0, s.g)(c.HAw.OVERLAY_UNLOCKED));
+        ((0, s.g)(u.HAw.OVERLAY_LOCKED, { unlocked_duration: e }), (A = null));
+    } else e || null != A || ((A = Date.now()), (0, s.g)(u.HAw.OVERLAY_UNLOCKED));
     (e ? _.delete(t) : _.add(t), (_ = new Set(_)));
 }
 function p(e, t) {

@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(696451),
     o = n(71393),
     d = n(994500),
-    u = n(287809),
-    c = n(432005),
+    c = n(287809),
+    u = n(432005),
     _ = n(652215);
 let E = {};
 function f(e, t) {
@@ -62,7 +62,7 @@ function m() {
 class g extends r.Ay.Store {
     static displayName = "GuildOfficialMessagesStore";
     initialize() {
-        this.waitFor(s.A, l.Ay, o.A, d.A, u.default);
+        this.waitFor(s.A, l.Ay, o.A, d.A, c.default);
     }
     getState(e) {
         return E[e];
@@ -104,7 +104,7 @@ let T = new g(a.h, {
             let t = null != r ? [...e.ids] : [],
                 a = null != r ? { ...e.messages } : {};
             for (let e of n) {
-                let n = (0, c.rh)(e);
+                let n = (0, u.rh)(e);
                 (null == a[n.id] && t.push(n.id), (a[n.id] = n));
             }
             return { ids: t, messages: a, hasMore: i, loading: !1, loaded: !0, error: !1 };
@@ -128,7 +128,7 @@ let T = new g(a.h, {
         if (r || a || null == n || !(0, i.Lt)(t.flags ?? 0, _.pr7.IS_GUILD_OFFICIAL)) return !1;
         let s = E[n];
         if (null == s || null != s.messages[t.id]) return !1;
-        h(n, (0, c.rh)(t));
+        h(n, (0, u.rh)(t));
     },
     MESSAGE_UPDATE: function (e) {
         let { message: t } = e;
@@ -139,9 +139,9 @@ let T = new g(a.h, {
         let a = E[r];
         if (null == a) return !1;
         let l = a.messages[t.id];
-        if (null == t.author) return null != l && void I(r, (0, c.IU)(l, t));
+        if (null == t.author) return null != l && void I(r, (0, u.IU)(l, t));
         let o = (0, i.Lt)(t.flags ?? 0, _.pr7.IS_GUILD_OFFICIAL);
-        if (o && null == l) return void h(r, (0, c.rh)(t));
+        if (o && null == l) return void h(r, (0, u.rh)(t));
         if (!o && null != l) {
             let e = t.id;
             A(r, (t) => {
@@ -150,20 +150,20 @@ let T = new g(a.h, {
             });
             return;
         }
-        return !!o && null != l && void I(r, (0, c.IU)(l, t));
+        return !!o && null != l && void I(r, (0, u.IU)(l, t));
     },
     MESSAGE_REACTION_ADD: function (e) {
         let { channelId: t, messageId: n, userId: i, emoji: r, optimistic: a, reactionType: s, colors: l } = e,
-            o = u.default.getCurrentUser()?.id === i;
+            o = c.default.getCurrentUser()?.id === i;
         if (a && !o) return !1;
         let d = f(t, n);
         if (null == d) return !1;
-        let c = d.message.addReaction(r, o, { colors: l, reactionType: s });
-        I(d.guildId, c);
+        let u = d.message.addReaction(r, o, { colors: l, reactionType: s });
+        I(d.guildId, u);
     },
     MESSAGE_REACTION_REMOVE: function (e) {
         let { channelId: t, messageId: n, userId: i, emoji: r, optimistic: a, reactionType: s } = e,
-            l = u.default.getCurrentUser()?.id === i;
+            l = c.default.getCurrentUser()?.id === i;
         if (a && !l) return !1;
         let o = f(t, n);
         if (null == o) return !1;

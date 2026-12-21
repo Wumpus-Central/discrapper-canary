@@ -5,14 +5,14 @@ var i = n(607399),
     l = n(648787),
     o = n(71393),
     d = n(576705),
-    u = n(967198),
-    c = n(533993),
+    c = n(967198),
+    u = n(533993),
     _ = n(645619),
     E = n(363487),
     f = n(342220);
 class A extends a.A {
     handleSelectedGuildChange() {
-        let e = u.A.getGuildId();
+        let e = c.A.getGuildId();
         if (null == e || (0, l.s8)(e)) return;
         let t = o.A.getGuild(e);
         if (null != t) {
@@ -21,7 +21,7 @@ class A extends a.A {
                     t = i.Fr && (0, f.X)();
                 if (!(i.Fr ? t : e)) return;
             }
-            (_.A.shouldFetchCatalogForGuild(e) && (0, c.AK)(e), _.A.shouldFetchPowerupsForGuild(e) && (0, c.Xd)(e));
+            (_.A.shouldFetchCatalogForGuild(e) && (0, u.AK)(e), _.A.shouldFetchPowerupsForGuild(e) && (0, u.Xd)(e));
         }
     }
     handleEntitlementUpdate(e) {
@@ -33,9 +33,9 @@ class A extends a.A {
         this.refreshGuildPowerups(t);
     }
     refreshGuildPowerups(e) {
-        !0 === (0, E.G)(d.A, o.A.getGuild(e)) && ((0, c.Xd)(e), (0, r.VU)(e, { includeEnded: !0 }));
+        !0 === (0, E.G)(d.A, o.A.getGuild(e)) && ((0, u.Xd)(e), (0, r.VU)(e, { includeEnded: !0 }));
     }
-    stores = new Map().set(u.A, this.handleSelectedGuildChange);
+    stores = new Map().set(c.A, this.handleSelectedGuildChange);
     actions = {
         GUILD_POWERUP_ENTITLEMENTS_CREATE: this.handleEntitlementUpdate.bind(this),
         GUILD_POWERUP_ENTITLEMENTS_DELETE: this.handleEntitlementUpdate.bind(this),

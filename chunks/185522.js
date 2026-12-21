@@ -5,8 +5,8 @@ var i = n(158390),
     l = n(309010),
     o = n(661191),
     d = n(181041),
-    u = n(828488),
-    c = n(461207),
+    c = n(828488),
+    u = n(461207),
     _ = n(856896),
     E = n(575279);
 class f extends r.A {
@@ -21,7 +21,7 @@ class f extends r.A {
                 n = l.Ay.getChannelId();
             if (null == n) return;
             let i = a.A.getChannel(n)?.guild_id;
-            if (null == i || !(0, u.Lc)(i, "visible_messages")) return;
+            if (null == i || !(0, c.Lc)(i, "visible_messages")) return;
             let r = this.visibleTopMessageId !== t;
             ((this.visibleTopMessageId = t ?? null),
                 this.isBackoffPending(n) ||
@@ -63,12 +63,12 @@ class f extends r.A {
             a && (0, _.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
             return;
         }
-        let { above: d, below: u } = this.countBuffer(e, l);
-        d < 10 && u < 10 && r && a
+        let { above: d, below: c } = this.countBuffer(e, l);
+        d < 10 && c < 10 && r && a
             ? (0, _.WF)({ channelId: e, guildId: t, direction: "around", anchor: l, limit: 25 })
             : d < 10 && r
               ? (0, _.WF)({ channelId: e, guildId: t, direction: "before", anchor: i[0].id, limit: 25 })
-              : u < 10 &&
+              : c < 10 &&
                 a &&
                 (0, _.WF)({ channelId: e, guildId: t, direction: "after", anchor: i[i.length - 1].id, limit: 25 });
     }
@@ -98,7 +98,7 @@ class f extends r.A {
     retryAfterBackoff(e) {
         if (l.Ay.getChannelId() !== e) return;
         let t = a.A.getChannel(e)?.guild_id;
-        null != t && (0, u.Lc)(t, "backoff_retry") && this.fetchForViewport(e, t, !0);
+        null != t && (0, c.Lc)(t, "backoff_retry") && this.fetchForViewport(e, t, !0);
     }
     reset() {
         for (let { backoff: e } of ((this.visibleTopMessageId = null), this.backoffStateByChannel.values())) e.cancel();
@@ -127,7 +127,7 @@ function h(e) {
     return null == t
         ? null
         : t.flatMap((e) => {
-              let t = c.A.getConversation(e);
+              let t = u.A.getConversation(e);
               return null == t ? [] : [t];
           });
 }

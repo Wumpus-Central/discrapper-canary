@@ -20,7 +20,7 @@ function d(e, t) {
     };
     i.h.dispatch({ type: "GUILD_MEMBER_UPDATE", ...o });
 }
-class u extends r.A {
+class c extends r.A {
     _initialize() {
         o = setInterval(() => {
             let e;
@@ -37,5 +37,5 @@ class u extends r.A {
     }
     clearGuildMemberTimeout = d;
 }
-let c = new u();
-n.d(t, {}, { A: c });
+let u = new c();
+n.d(t, {}, { A: u });

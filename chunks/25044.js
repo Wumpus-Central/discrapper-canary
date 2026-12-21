@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(477782),
     o = n(858899),
     d = n(241326),
-    u = n(583650),
-    c = n(100392),
+    c = n(583650),
+    u = n(100392),
     _ = n(102609),
     E = n(386976),
     f = n(32523),
@@ -43,7 +43,7 @@ function m(e) {
                                 id: "copy-link",
                                 label: "Copy Link",
                                 action: () => {
-                                    let e = (0, c.yA)(t);
+                                    let e = (0, u.yA)(t);
                                     (0, h.C)(e, () => {
                                         (0, o.P0)({ text: "Copied experiment link", variant: "success" });
                                     });
@@ -79,7 +79,7 @@ n.d(
                         return { id: t, experiment: n, currentBucket: r[t], system: n.system };
                     });
                 }, [e, t, n, a]),
-                [d, c] = r.useState(""),
+                [d, u] = r.useState(""),
                 [_, A] = r.useState([]);
             r.useEffect(() => {
                 0 === d.trim().length ? A(o) : A(o.filter((e) => s()(d, e.experiment.title.toLowerCase())));
@@ -107,10 +107,10 @@ n.d(
                     {
                         id: "experiments-search",
                         control: (e, t) =>
-                            (0, i.jsx)(u.V, {
+                            (0, i.jsx)(c.V, {
                                 ...e,
                                 query: d,
-                                onChange: c,
+                                onChange: u,
                                 ref: t,
                                 placeholder: p.intl.string(p.t["5h0QOP"]),
                             }),

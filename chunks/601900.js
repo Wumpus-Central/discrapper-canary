@@ -5,7 +5,7 @@ var i = n(205693),
     l = n(495867),
     o = n(309010),
     d = n(86596);
-function u() {
+function c() {
     let e = s.Ay.getInputDevices()[s.Ay.getInputDeviceId()],
         t = s.Ay.getOutputDevices()[s.Ay.getOutputDeviceId()];
     return {
@@ -30,7 +30,7 @@ n.d(
                 mediaContext: i.x.STREAM,
                 streamKey: e,
                 userId: n,
-                ...u(),
+                ...c(),
             };
         },
         jY: function () {
@@ -39,7 +39,7 @@ n.d(
                 mediaSessionId: l.A.getMediaSessionId() ?? void 0,
                 rtcConnectionId: l.A.getRTCConnectionId(),
                 mediaContext: i.x.DEFAULT,
-                ...u(),
+                ...c(),
             };
         },
     },

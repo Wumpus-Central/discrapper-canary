@@ -7,9 +7,9 @@ function o() {
     return { lastUsedObject: {}, useActivityUrlOverride: !1, activityUrlOverride: null, filter: "" };
 }
 let d = o();
-var u =
+var c =
     (((i = {}).INITIALIZED = "INITIALIZED"), (i.LOADING = "LOADING"), (i.LOADED = "LOADED"), (i.ERROR = "ERROR"), i);
-let c = "INITIALIZED",
+let u = "INITIALIZED",
     _ = [];
 class E extends a.Ay.PersistedStore {
     static displayName = "DeveloperActivityShelfStore";
@@ -34,7 +34,7 @@ class E extends a.Ay.PersistedStore {
         return this.getIsEnabled() ? d.activityUrlOverride : null;
     }
     getFetchState() {
-        return c;
+        return u;
     }
     getFilter() {
         return this.getIsEnabled() ? d.filter : "";
@@ -48,7 +48,7 @@ class E extends a.Ay.PersistedStore {
 }
 let f = new E(s.h, {
     LOGOUT: function () {
-        ((d = o()), (c = "INITIALIZED"), (_ = []));
+        ((d = o()), (u = "INITIALIZED"), (_ = []));
     },
     DEVELOPER_ACTIVITY_SHELF_TOGGLE_USE_ACTIVITY_URL_OVERRIDE: function () {
         d.useActivityUrlOverride = !d.useActivityUrlOverride;
@@ -63,15 +63,15 @@ let f = new E(s.h, {
         d.lastUsedObject[t] = n;
     },
     DEVELOPER_ACTIVITY_SHELF_FETCH_START() {
-        c = "LOADING";
+        u = "LOADING";
     },
     DEVELOPER_ACTIVITY_SHELF_FETCH_SUCCESS: function (e) {
         let { applications: t } = e;
-        ((c = "LOADED"), (_ = t.filter((e) => e.supportsEmbeddedSurface(r.U.MAIN))));
+        ((u = "LOADED"), (_ = t.filter((e) => e.supportsEmbeddedSurface(r.U.MAIN))));
     },
     DEVELOPER_ACTIVITY_SHELF_FETCH_FAIL: function (e) {
         let { type: t } = e;
-        c = "ERROR";
+        u = "ERROR";
     },
     DEVELOPER_ACTIVITY_SHELF_UPDATE_FILTER: function (e) {
         let { filter: t } = e;
@@ -79,4 +79,4 @@ let f = new E(s.h, {
     },
     USER_SETTINGS_PROTO_UPDATE() {},
 });
-n.d(t, {}, { $: u, A: f });
+n.d(t, {}, { $: c, A: f });

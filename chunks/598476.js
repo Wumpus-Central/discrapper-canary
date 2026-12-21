@@ -6,9 +6,9 @@ var i = n(181370),
     l = n(506774),
     o = n(967648),
     d = n(818348);
-let u = new s.Vy("ApexExperimentStore");
+let c = new s.Vy("ApexExperimentStore");
 "u" > typeof window && (null == window.TextEncoder || null == window.TextDecoder) && n(283346);
-let c = [o.ni.User, o.ni.Installation],
+let u = [o.ni.User, o.ni.Installation],
     _ = { user: {}, guild: {}, installation: {} },
     E = {},
     f = {},
@@ -46,7 +46,7 @@ class C extends a.Ay.PersistedStore {
         };
     }
     setGatewayExperimentAssignments(e, t, n) {
-        for (let t of c) {
+        for (let t of u) {
             let n = o.ag[t];
             for (let i of Object.keys(e?.assignments[t] ?? {}))
                 this.gatewayGenerations[n][i] = (this.gatewayGenerations[n][i] ?? 0) + 1;
@@ -81,7 +81,7 @@ class C extends a.Ay.PersistedStore {
         let i = !(arguments.length > 3) || void 0 === arguments[3] || arguments[3];
         if (null == e && null == t) return !1;
         if ((null != n && e?.assignments[o.ni.User]?.[n] != null && this.clearSessionOverrides(), null != e))
-            for (let t of c) {
+            for (let t of u) {
                 let n = o.ag[t],
                     r = e.assignments[t];
                 if (null == r || null == n) continue;
@@ -90,7 +90,7 @@ class C extends a.Ay.PersistedStore {
                     i && m.add(e);
                     let { evaluation_id: t, assignments: n } = r[e],
                         s = { evaluationId: t ?? void 0, assignments: {} };
-                    for (let [t, i, r, l, d, u] of ((a[e] = s), n))
+                    for (let [t, i, r, l, d, c] of ((a[e] = s), n))
                         ((r ??= 0),
                             (s.assignments[t] = {
                                 hashedName: t,
@@ -101,12 +101,12 @@ class C extends a.Ay.PersistedStore {
                                 revision: l,
                                 exposureTrackingEnabled: (r & o.fd.ExposureTrackingEnabled) != 0,
                                 useAsEligibility: (r & o.fd.UseAsEligibility) != 0,
-                                config: u,
+                                config: c,
                             }));
                 }
             }
         if (null != e)
-            for (let t of c) {
+            for (let t of u) {
                 let n = o.ag[t];
                 for (let i of Object.keys(e.assignments[t] ?? {})) this.onAssignmentsIngested(n, i, _[n][i]);
             }
@@ -343,7 +343,7 @@ class C extends a.Ay.PersistedStore {
         try {
             l.w.set(g, { version: 2, exposures: e });
         } catch (e) {
-            (u.error("Error saving tracked exposures", e),
+            (c.error("Error saving tracked exposures", e),
                 this.track(
                     d.sE.EXPERIMENT_SAVE_EXPOSURE_FAILED,
                     { module: this.surface, call: "ApexExperimentStore.saveTrackedExposures" },
@@ -385,7 +385,7 @@ class C extends a.Ay.PersistedStore {
         if (null != n && !this.isCurrentFetch(e, n)) return !1;
         if ((this.handleFetchFailure(e, n), null == n || null == t)) return void this.setExperimentAssignments(t);
         let i = {};
-        for (let e of c) {
+        for (let e of u) {
             let r = o.ag[e],
                 a = t.assignments[e];
             null != a &&
@@ -590,26 +590,26 @@ class B {
         }
         if (null == o) {
             let a = "user" === e ? this.launchUserId : t,
-                u = "user" === e ? this.launchUserEvaluation : null == a ? void 0 : this.active.units.installation[a],
-                c = u?.assignments[r().v3(n)],
-                _ = null == a || "" === a ? "latch_no_unit" : null == c ? "latch_no_record" : void 0;
+                c = "user" === e ? this.launchUserEvaluation : null == a ? void 0 : this.active.units.installation[a],
+                u = c?.assignments[r().v3(n)],
+                _ = null == a || "" === a ? "latch_no_unit" : null == u ? "latch_no_record" : void 0;
             ((o = {
                 kind: e,
                 unitId: a,
                 experimentName: n,
-                evaluationId: null == _ && c?.isOverride !== !0 ? u?.evaluationId : void 0,
-                assignment: null == _ ? c : void 0,
+                evaluationId: null == _ && u?.isOverride !== !0 ? c?.evaluationId : void 0,
+                assignment: null == _ ? u : void 0,
                 locations: [],
-                applied: i && (s || t === a) && null == _ && c?.isOverride !== !0,
+                applied: i && (s || t === a) && null == _ && u?.isOverride !== !0,
                 suppression: _,
             }),
                 this.frozen.set(l, o),
                 (d = !0));
         }
-        let u = s || t === o.unitId;
+        let c = s || t === o.unitId;
         return (
-            null != a && u && !o.locations.includes(a) && (o.locations.push(a), (d = !0)),
-            i && u && !o.applied && null != o.assignment && !o.assignment.isOverride && ((o.applied = !0), (d = !0)),
+            null != a && c && !o.locations.includes(a) && (o.locations.push(a), (d = !0)),
+            i && c && !o.applied && null != o.assignment && !o.assignment.isOverride && ((o.applied = !0), (d = !0)),
             d && this.backend.recordReceipt(o),
             o
         );

@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(46653),
     o = n(309010),
     d = n(203982),
-    u = n(3137),
-    c = n(103640),
+    c = n(3137),
+    u = n(103640),
     _ = n(31408),
     E = n(652215);
 let f = new Set(),
@@ -48,11 +48,11 @@ function p(e, t, n, i) {
 class m extends i.Ay.Store {
     static displayName = "PoggermodeStore";
     initialize() {
-        this.waitFor(l.default, u.A, o.Ay);
+        this.waitFor(l.default, c.A, o.Ay);
     }
     getComboScore(e, t) {
         let n = A.get(I({ userId: e, channelId: t }));
-        return null == n ? 0 : (0, c.RL)(n);
+        return null == n ? 0 : (0, u.RL)(n);
     }
     getUserCombo(e, t) {
         return A.get(I({ userId: e, channelId: t }));
@@ -60,7 +60,7 @@ class m extends i.Ay.Store {
     isComboing(e, t) {
         var n;
         let i = this.getUserCombo(e, t);
-        return null != i && i.value >= u.A.combosRequiredCount && null != (n = i) && (n.value > 0 || n?.multiplier > 1);
+        return null != i && i.value >= c.A.combosRequiredCount && null != (n = i) && (n.value > 0 || n?.multiplier > 1);
     }
     getMessageCombo(e) {
         let t = h.get(e);
@@ -72,13 +72,13 @@ class m extends i.Ay.Store {
     }
     getUserComboShakeIntensity(e, t, n, i) {
         let r = this.getUserCombo(e, t);
-        return null != r ? (0, c.U$)(r, i) * n : 0;
+        return null != r ? (0, u.U$)(r, i) * n : 0;
     }
 }
 let g = new m(s.h, {
     POGGERMODE_UPDATE_COMBO: function (e) {
         let { type: t, ...n } = e;
-        if (!u.A.isEnabled()) return !1;
+        if (!c.A.isEnabled()) return !1;
         !(function e(t) {
             let n = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
                 i = A.get(I(t)),
@@ -105,7 +105,7 @@ let g = new m(s.h, {
     },
     POGGERMODE_UPDATE_MESSAGE_COMBO: function (e) {
         let { comboMessage: t } = e;
-        if (!u.A.isEnabled()) return !1;
+        if (!c.A.isEnabled()) return !1;
         h.set(t.messageId, t);
     },
     MESSAGE_CREATE: function (e) {
@@ -113,17 +113,17 @@ let g = new m(s.h, {
             channelId: t,
             message: { mentions: n, author: i, nonce: r },
         } = e;
-        if (!u.A.isEnabled()) return !1;
+        if (!c.A.isEnabled()) return !1;
         let a = l.default.getId();
         if (!p(i?.id, a, r, f)) return !1;
         let s = A.get(I({ userId: i?.id ?? "???", channelId: t }));
         if (
-            u.A.screenshakeEnabled &&
-            u.A.screenshakeEnabledLocations[_.uD.MENTION] &&
+            c.A.screenshakeEnabled &&
+            c.A.screenshakeEnabledLocations[_.uD.MENTION] &&
             null != n &&
             null != n.find((e) => e.id === a)
         ) {
-            let e = null != s ? ((0, c.U$)(s, _.fZ.LEVEL_4) ?? 0.001) : 4 * Math.random();
+            let e = null != s ? ((0, u.U$)(s, _.fZ.LEVEL_4) ?? 0.001) : 4 * Math.random();
             return (d._.dispatch(E.jej.SHAKE_APP, { duration: 1e3, intensity: e }), !0);
         }
         return !1;

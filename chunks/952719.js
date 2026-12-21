@@ -10,17 +10,17 @@ function o(e, t) {
     return null == n || JSON.stringify(n) === JSON.stringify(e.defaultConfig);
 }
 let d = new Set();
-function u(e, t) {
+function c(e, t) {
     for (let n of (e.sort(), e)) (l.A.addFeatureFlag(n, !0), t?.add(n));
 }
-function c() {
+function u() {
     for (let e of d) l.A.addFeatureFlag(e, !1);
     d.clear();
     let e = [],
         t = [],
         n = [],
         i = [],
-        c = [],
+        u = [],
         _ = [],
         E = s.A.getGuildId(),
         f = r.A.getAllExperimentAssignments();
@@ -49,7 +49,7 @@ function c() {
                 let { variantId: r } = i[e];
                 if (null == r) continue;
                 let a = `${t}:${r}`;
-                (o(A[t], r) ? n : c).push(a);
+                (o(A[t], r) ? n : u).push(a);
             }
         }
     if (null != E) {
@@ -64,10 +64,10 @@ function c() {
                 (o(A[n], r) ? i : _).push(a);
             }
     }
-    (u(e), u(t, d), u(n), u(i, d), u(c), u(_, d));
+    (c(e), c(t, d), c(n), c(i, d), c(u), c(_, d));
 }
 class _ extends i.A {
-    stores = new Map().set(r.A, c).set(a.A, c).set(s.A, c);
+    stores = new Map().set(r.A, u).set(a.A, u).set(s.A, u);
 }
 let E = new _();
 n.d(t, {}, { A: E });

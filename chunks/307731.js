@@ -35,8 +35,8 @@ var i,
         (a[(a.NO_CUSTOM_EMOJI = 14)] = "NO_CUSTOM_EMOJI"),
         (a[(a.TYPING_INDICATOR = 15)] = "TYPING_INDICATOR"),
         a);
-let u = new Set([2, 4, 5, 6, 8]);
-var c =
+let c = new Set([2, 4, 5, 6, 8]);
+var u =
     (((s = {}).EmojiButtonMouseEntered = "EMOJI_BUTTON_MOUSE_ENTERED"),
     (s.EmojiButtonFocused = "EMOJI_BUTTON_FOCUSED"),
     (s.ChatInputExpressionPressed = "CHAT_INPUT_EXPRESSION_PRESSED"),
@@ -59,9 +59,9 @@ n.d(
         Am: o,
         EmojiIntention: d,
         Re: function (e) {
-            return !u.has(e);
+            return !c.has(e);
         },
-        Vl: c,
+        Vl: u,
         ZT: /[^a-zA-Z0-9_]/g,
         he: l,
     },

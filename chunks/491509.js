@@ -25,10 +25,10 @@ n.d(
                     regular_price: null != l ? l.amount : null,
                     currency: null != s ? s.currency : null,
                 });
-            let u = null;
+            let c = null;
             return (
                 t &&
-                    (u = {
+                    (c = {
                         has_single_player: e.hasFeature(r.x0t.SINGLE_PLAYER),
                         has_online_multiplayer: e.hasFeature(r.x0t.ONLINE_MULTIPLAYER),
                         has_local_multiplayer: e.hasFeature(r.x0t.LOCAL_MULTIPLAYER),
@@ -43,7 +43,7 @@ n.d(
                         has_cloud_saves: e.hasFeature(r.x0t.CLOUD_SAVES),
                         has_secure_networking: e.hasFeature(r.x0t.SECURE_NETWORKING),
                     }),
-                { ...o, ...d, ...u }
+                { ...o, ...d, ...c }
             );
         },
     },

@@ -6,7 +6,7 @@ var i = n(284009),
 let l = new Set(Object.values(s.n_));
 var o = n(861343),
     d = n(876474);
-let u = new Set([
+let c = new Set([
     s.n_.ChampionKill,
     s.n_.ChampionDeath,
     s.n_.DoubleKill,
@@ -17,7 +17,7 @@ let u = new Set([
     s.n_.ElderDragonSteal,
     s.n_.BaronSteal,
 ]);
-class c {
+class u {
     gameEvents;
     gameAxisScoreThreshold = 0.17;
     gameStateTimeline = [];
@@ -91,10 +91,10 @@ class c {
         return E(this.gameStateTimeline, e).in_game;
     }
     canAnchorReaction(e) {
-        return null != e.eventName && u.has(e.eventName);
+        return null != e.eventName && c.has(e.eventName);
     }
 }
-let _ = { applicationIds: [d.m], create: (e) => new c(e) };
+let _ = { applicationIds: [d.m], create: (e) => new u(e) };
 function E(e, t) {
     let n = e.findLast((e) => e.timestamp_ms <= t);
     return (r()(null != n, "bad timeline!"), n);

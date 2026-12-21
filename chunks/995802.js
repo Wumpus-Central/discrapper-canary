@@ -5,16 +5,16 @@ var i = n(485845),
     l = n(333807),
     o = n(734057),
     d = n(636401),
-    u = n(36810),
-    c = n(652215);
+    c = n(36810),
+    u = n(652215);
 n.d(
     t,
     { Pc: () => l.A },
     {
         Ay: function (e) {
-            let t = (0, u.Ay)(e);
+            let t = (0, c.Ay)(e);
             if (!(0, l.A)(t.frame.applicationId))
-                throw new d.A({ errorCode: c.Lw6.UNAUTHORIZED_FOR_APPLICATION }, "Only a Conjure app can use this API");
+                throw new d.A({ errorCode: u.Lw6.UNAUTHORIZED_FOR_APPLICATION }, "Only a Conjure app can use this API");
             return t;
         },
         OQ: function (e) {

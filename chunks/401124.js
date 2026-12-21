@@ -7,8 +7,8 @@ var r = n(862482),
     l = n(834730),
     o = n(73153),
     d = n(626584),
-    u = n(734057),
-    c = n(24898),
+    c = n(734057),
+    u = n(24898),
     _ = n(309010),
     E = n(532624),
     f = n(531685),
@@ -27,7 +27,7 @@ function S() {
 }
 function N() {
     return (
-        !c.Ay.isSupported() &&
+        !u.Ay.isSupported() &&
         ((0, a.qf)((e) =>
             (0, i.jsx)(s.a, {
                 header: g.intl.string(g.t.ilMTy0),
@@ -54,7 +54,7 @@ n.d(
             return N()
                 ? Promise.resolve(!1)
                 : (A.default.track(p.HAw.PERMISSIONS_REQUESTED, { type: "audio" }),
-                  c.Ay.getMediaEngine()
+                  u.Ay.getMediaEngine()
                       .enable()
                       .then(
                           () => {
@@ -84,9 +84,9 @@ n.d(
             let { usedKeybind: t = !1, location: n } = e,
                 i = E.Ay.getKeybindForAction(p.hCu.TOGGLE_DEAFEN, !1, !0),
                 r = _.Ay.getVoiceChannelId(),
-                a = null != r ? u.A.getChannel(r) : null;
+                a = null != r ? c.A.getChannel(r) : null;
             A.default.track(p.HAw.SELF_DEAFEN_TOGGLED, {
-                enabled: !c.Ay.isSelfDeaf(),
+                enabled: !u.Ay.isSelfDeaf(),
                 keybind_assigned: null != i ? (0, h.dI)(i.shortcut) : void 0,
                 used_keybind: t,
                 app_in_focus: f.A.isAppFocused(),
@@ -99,9 +99,9 @@ n.d(
             let { usedKeybind: t = !1, location: n } = e,
                 i = E.Ay.getKeybindForAction(p.hCu.TOGGLE_MUTE, !1, !0),
                 r = _.Ay.getVoiceChannelId(),
-                a = null != r ? u.A.getChannel(r) : null;
+                a = null != r ? c.A.getChannel(r) : null;
             A.default.track(p.HAw.INPUT_MUTE_TOGGLED, {
-                enabled: !c.Ay.isSelfMute(),
+                enabled: !u.Ay.isSelfMute(),
                 custom_keybind_assigned: null != i,
                 used_keybind: t,
                 app_in_focus: f.A.isAppFocused(),

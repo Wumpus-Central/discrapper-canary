@@ -6,8 +6,8 @@ var i = n(141931),
     l = n(31717),
     o = n(885576),
     d = n(24898),
-    u = n(495867),
-    c = n(129230),
+    c = n(495867),
+    u = n(129230),
     _ = n(927813),
     E = n(723702),
     f = n(321034),
@@ -110,7 +110,7 @@ class L extends a.A {
                 a.push(t.module_version ?? ""));
         let l = f.A.getPerfAttributedMemoryStats(),
             o = l?.events_dropped;
-        for (let e of (c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
+        for (let e of (u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
             memory_type: "native_heap",
             module_name: n,
             allocation_total_size_kb: i,
@@ -136,7 +136,7 @@ class L extends a.A {
                 callstack_frame_relative_offsets: e.frame_rel_offsets,
                 events_dropped: o,
             };
-            c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
+            u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
         }
         if (this._pushedNativeDeadlockMinidumpCount < 5) {
             let t = f.A.getMemoryHeapStats(),
@@ -165,7 +165,7 @@ class L extends a.A {
         let a = o.A.getIdleSince();
         null == a ||
             a > Date.now() - T ||
-            null != u.A.getRTCConnection() ||
+            null != c.A.getRTCConnection() ||
             (l.A.persist(),
             r.w.set(N, { timeSinceStartup: t, timestamp: Date.now() }),
             h.Ay.setCrashInformation(i.du.IntentionalCrashReason, "excessive-memory-usage"),
@@ -200,7 +200,7 @@ class L extends a.A {
             s.slice(0, 10)))
                 null != t &&
                     (n.push(e), i.push(t.total_allocation_kb ?? 0), r.push(t.allocation_count ?? 0), a.push(""));
-            for (let e of (c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
+            for (let e of (u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY, {
                 memory_type: "part_alloc",
                 module_name: n,
                 allocation_total_size_kb: i,
@@ -226,7 +226,7 @@ class L extends a.A {
                     callstack_frame_relative_offsets: e.frame_rel_offsets,
                     events_dropped: void 0,
                 };
-                c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
+                u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, t);
             }
         }
     }
@@ -269,7 +269,7 @@ class L extends a.A {
                             return i.length > 0 ? `at ${i} (${t}:${r}:${a})` : `at ${t}:${r}:${a}`;
                         }),
                     };
-                    c.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, n);
+                    u.default.track(I.HAw.DESKTOP_PERF_ATTRIBUTED_MODULE_MEMORY_CALLSTACK, n);
                 }
             }
         }
@@ -323,7 +323,7 @@ class L extends a.A {
                 let l = s.join("\n"),
                     o = await h.Ay.gzipAndBase64Encode(l),
                     d = null != o && o.length > 0 ? o : l,
-                    u = {
+                    c = {
                         sample_period_ms: 1,
                         sample_count: e.fg_sample_count,
                         fg_sample_data: d,
@@ -332,7 +332,7 @@ class L extends a.A {
                         fg_instr_rel_addr_high: e.fg_instr_rel_addr_high,
                         fg_instr_rel_addr_low: e.fg_instr_rel_addr_low,
                     };
-                (c.default.track(I.HAw.DESKTOP_PERF_CPU_PROFILE, u),
+                (u.default.track(I.HAw.DESKTOP_PERF_CPU_PROFILE, c),
                     (this._checkIntervalCPUProfiler = setTimeout(() => {
                         this.trackCPUProfiling();
                     }, R)));

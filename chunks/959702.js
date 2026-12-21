@@ -7,7 +7,7 @@ var s = n(506774),
     l = n(192308),
     o = n(386936);
 let d = "dmSettingsUpsellLastShown",
-    u = {
+    c = {
         openDmSettingsUpsellModal(e) {
             let t = s.w.get(d),
                 i = Date.now();
@@ -22,14 +22,14 @@ let d = "dmSettingsUpsellLastShown",
                 : (0, o.$)(o.s.SUPPRESSED_BY_COOLDOWN, e);
         },
     };
-var c = n(652215);
+var u = n(652215);
 class _ extends r.A {
     actions = { DM_SETTINGS_UPSELL_SHOW: this.handleDmSettingsUpsellShow };
     handleDmSettingsUpsellShow(e) {
-        u.openDmSettingsUpsellModal(e.guildId);
+        c.openDmSettingsUpsellModal(e.guildId);
     }
 }
 function E(e) {
-    return i.Bo.post({ url: c.Rsh.DM_SETTINGS_UPSELL_ACK(e), rejectWithError: !1 });
+    return i.Bo.post({ url: u.Rsh.DM_SETTINGS_UPSELL_ACK(e), rejectWithError: !1 });
 }
 let f = new _();

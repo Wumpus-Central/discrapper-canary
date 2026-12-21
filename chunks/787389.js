@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(625180),
     o = n(91242),
     d = n(933958),
-    u = n(748975),
-    c = n(165610);
+    c = n(748975),
+    u = n(165610);
 n.d(
     t,
     {},
@@ -20,10 +20,10 @@ n.d(
                 if (null == t || null == f) return;
                 let e = null != A && A.applicationId === t;
                 if (null != h && h.applicationId === t)
-                    return void l.A.updateFrameLayoutMode({ frameId: h.id, layoutMode: c.y0.FOCUSED });
+                    return void l.A.updateFrameLayoutMode({ frameId: h.id, layoutMode: u.y0.FOCUSED });
                 if (e) {
                     let e = A.location;
-                    (0, u.A)("guild_id" in e ? e.guild_id : null, e);
+                    (0, c.A)("guild_id" in e ? e.guild_id : null, e);
                     return;
                 }
                 _?.();

@@ -6,8 +6,8 @@ var i,
     l = n(620632),
     o = n(149468),
     d = n(626584),
-    u = n(865116),
-    c = n(409481),
+    c = n(865116),
+    u = n(409481),
     _ = n(322683),
     E = n(607399),
     f = n(652215);
@@ -136,14 +136,14 @@ class b extends g.A {
             a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
-        if (u.Ay.get("send_fail_100")) {
+        if (c.Ay.get("send_fail_100")) {
             (this.logger.log("Skipping message send because send_fail_100 is enabled"),
                 t(null, { ok: !1, hasErr: !1, status: 500, headers: {}, body: "{}", text: "Simulated failure" }));
             return;
         }
         let d = this.createResponseHandler(e.nonce, t),
-            c = new AbortController();
-        (null != e.nonce && this.requests.set(e.nonce, c),
+            u = new AbortController();
+        (null != e.nonce && this.requests.set(e.nonce, u),
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
@@ -152,7 +152,7 @@ class b extends g.A {
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
                     ...N.ZG,
-                    signal: c.signal,
+                    signal: u.signal,
                     rejectWithError: !0,
                 },
                 d,
@@ -163,14 +163,14 @@ class b extends g.A {
             a = A() ?? i,
             s = (0, _.O)(),
             o = { mobile_network_type: I.A.getType(), ...r, ...(null != s && { signal_strength: s }) };
-        if (u.Ay.get("send_fail_100")) {
+        if (c.Ay.get("send_fail_100")) {
             (this.logger.log("Skipping message send because send_fail_100 is enabled"),
                 t(null, { ok: !1, hasErr: !1, status: 500, headers: {}, body: "{}", text: "Simulated failure" }));
             return;
         }
         let d = this.createResponseHandler(e.nonce, t),
-            c = new AbortController();
-        (null != e.nonce && this.requests.set(e.nonce, c),
+            u = new AbortController();
+        (null != e.nonce && this.requests.set(e.nonce, u),
             this.startQueueMetricTimers(e.nonce),
             l.Bo.post(
                 {
@@ -179,7 +179,7 @@ class b extends g.A {
                     context: null != a ? { location: a } : void 0,
                     oldFormErrors: !0,
                     ...N.ZG,
-                    signal: c.signal,
+                    signal: u.signal,
                     rejectWithError: !0,
                 },
                 d,
@@ -209,7 +209,7 @@ class b extends g.A {
                 channelId: r,
                 data: o,
                 nonce: d,
-                attachments: u,
+                attachments: c,
                 maxSizeCallback: _,
                 analytics_location: E,
                 sectionName: A,
@@ -227,8 +227,8 @@ class b extends g.A {
                 section_name: A,
                 source: I,
             };
-        null != u &&
-            (p.data.attachments = u.map(
+        null != c &&
+            (p.data.attachments = c.map(
                 (e, t) => (
                     a()(e.status === S.jP.COMPLETED, "Uploads must be staged before trying to send a message"),
                     (0, T.OW)(e, t)
@@ -245,7 +245,7 @@ class b extends g.A {
                     onRequestCreated: (e) => {
                         e.on("progress", (e) => {
                             let { total: t } = e,
-                                n = (0, c.C)((0, m.o2)(i));
+                                n = (0, u.C)((0, m.o2)(i));
                             null != t && t > n && (this.cancelRequest(d), _?.(n));
                         });
                     },

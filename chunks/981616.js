@@ -6,8 +6,8 @@ var i = n(729937),
     l = n(107750),
     o = n(210528),
     d = n(655116),
-    u = n(272984),
-    c = n(652215);
+    c = n(272984),
+    u = n(652215);
 let _ = 30 * s.A.Millis.SECOND;
 function E(e) {
     if ("string" == typeof e) return e;
@@ -35,7 +35,7 @@ n.d(
             if (null != e) return Promise.resolve(e);
             if (!o.A.isProtocolRegistered()) return Promise.reject(Error("protocol is not registered"));
             let t = d.A.getPlayableComputerDevices();
-            if (a.Ay.isObservedAppRunning(r.A.get(c.fg2.SPOTIFY).name) && t.length > 0) {
+            if (a.Ay.isObservedAppRunning(r.A.get(u.fg2.SPOTIFY).name) && t.length > 0) {
                 let { socket: e, device: n } = t[0];
                 return ((0, l.VR)(e.accountId, n.id), Promise.resolve({ socket: e, device: n }));
             }
@@ -52,12 +52,12 @@ n.d(
                                 ((0, l.VR)(n.accountId, a.id), e({ socket: n, device: a }));
                             }));
                 }
-                (d.A.addChangeListener(r), window.open(`${u.gY}:`));
+                (d.A.addChangeListener(r), window.open(`${c.gY}:`));
             });
         },
         getSpotifyMetadataFromActivity: async function (e, t) {
             let n = await (0, i.yb)(e, t),
-                r = (0, u.NJ)(E(n.type ?? u.M0.TRACK));
+                r = (0, c.NJ)(E(n.type ?? c.M0.TRACK));
             if (null === r) throw Error(`invalid type ${n.type}`);
             return {
                 context_uri: "string" == typeof n.context_uri ? n.context_uri : void 0,

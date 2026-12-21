@@ -9,13 +9,13 @@ n.d(
         r: function (e, t) {
             let { theme: n, saturation: l, experiments: o } = (0, a.G9)(),
                 d = i.useContext(s.Dx),
-                u = d !== s.PQ,
-                c = u ? d.theme : n,
-                _ = u ? d.saturation : l,
+                c = d !== s.PQ,
+                u = c ? d.theme : n,
+                _ = c ? d.saturation : l,
                 { highContrastModeEnabled: E } = i.useContext(r.C),
                 f = o?.enabledExperiments ?? [];
             return e.resolve({
-                theme: t ?? c,
+                theme: t ?? u,
                 saturation: _,
                 enabledExperiments: f,
                 density: "compact",

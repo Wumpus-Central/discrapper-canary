@@ -60,7 +60,7 @@ n.d(
                         let r = Date.now(),
                             a = r + t;
                         function o(t) {
-                            (window.clearInterval(u),
+                            (window.clearInterval(c),
                                 n?.removeEventListener("abort", d),
                                 console.debug("[conjure] preview frame wait finished", {
                                     projectId: e,
@@ -72,7 +72,7 @@ n.d(
                         function d() {
                             o(null);
                         }
-                        let u = window.setInterval(() => {
+                        let c = window.setInterval(() => {
                             let t = s(e);
                             (null != t || Date.now() >= a || !l(e)) && o(t);
                         }, 100);

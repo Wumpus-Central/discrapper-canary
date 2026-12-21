@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(435558),
     o = n.n(l),
     d = n(855986),
-    u = n(205693),
-    c = n(834730),
+    c = n(205693),
+    u = n(834730),
     _ = n(778712),
     E = n(827343),
     f = n(367513),
@@ -59,7 +59,7 @@ var i = n(477900),
     el = n(806931),
     eo = n(211269),
     ed = n(969426);
-class eu extends r.PureComponent {
+class ec extends r.PureComponent {
     state = { screensharePopoutOpen: !1 };
     _ref = r.createRef();
     get viewProperties() {
@@ -215,7 +215,7 @@ class eu extends r.PureComponent {
         let { channel: e, participantOnScreen: t } = this.props;
         if (t?.type === el.lp.STREAM || t?.type === el.lp.USER) {
             let n = q.Ay.getNickname(e.getGuildId(), e.id, t.user) ?? Q.Ay.getName(t.user);
-            return (0, i.jsx)(c.E, {
+            return (0, i.jsx)(u.E, {
                 variant: "body-md/normal",
                 color: "text-overlay-light",
                 className: eo.F8,
@@ -231,13 +231,13 @@ class eu extends r.PureComponent {
             l = n?.id === j.default.getId() && r,
             o = this.renderStreamState(),
             d = this.activeStreamForSelectedParticipant,
-            u = null;
+            c = null;
         return (
             n?.type !== el.lp.ACTIVITY &&
                 (null != o
-                    ? (u = o)
+                    ? (c = o)
                     : (0, el.Ay)(n)
-                      ? (u = (0, i.jsx)(
+                      ? (c = (0, i.jsx)(
                             J.A,
                             {
                                 streamKey: n.id,
@@ -256,7 +256,7 @@ class eu extends r.PureComponent {
                             n.id,
                         ))
                       : n?.type === el.lp.USER &&
-                        (u = (0, i.jsx)(Z.A, {
+                        (c = (0, i.jsx)(Z.A, {
                             paused: this.streamerPaused,
                             streamId: t,
                             component: W.Ay.getVideoComponent(),
@@ -284,7 +284,7 @@ class eu extends r.PureComponent {
                         className: ed.a8,
                         videoControlsClassName: d?.state === es.XYD.ENDED ? eo._v : void 0,
                         ...e,
-                        children: u,
+                        children: c,
                     }),
             })
         );
@@ -307,18 +307,18 @@ n.d(
                             : null,
                     [a, t],
                 ),
-                c = null == s || s.disabled,
-                _ = !c,
-                E = (0, d.bG)([W.Ay], () => !c && W.Ay.isVideoEnabled(), [c]),
+                u = null == s || s.disabled,
+                _ = !u,
+                E = (0, d.bG)([W.Ay], () => !u && W.Ay.isVideoEnabled(), [u]),
                 f = (0, d.bG)([W.Ay], () => (0, L.A)(W.Ay)),
                 A = (0, d.bG)([j.default], () => j.default.getId()),
                 h = (0, d.bG)([H.A], () => H.A.getCurrentUserActiveStream()),
                 I = null != a && "user" in a ? a.user.id : "",
-                p = (0, R.A)(a?.type === el.lp.STREAM ? u.x.STREAM : u.x.DEFAULT, I),
+                p = (0, R.A)(a?.type === el.lp.STREAM ? c.x.STREAM : c.x.DEFAULT, I),
                 S = (0, O.A)(I),
                 N = (0, d.yK)([H.A], () => H.A.getAllActiveStreams()),
                 C = (0, d.bG)([z.A], () => z.A.isFocused());
-            return (0, i.jsx)(eu, {
+            return (0, i.jsx)(ec, {
                 channel: t,
                 streamId: l,
                 participantOnScreen: a,

@@ -14,8 +14,8 @@ n.d(
                     user: l,
                     onAction: o,
                     location: d,
-                    variant: u = "secondary",
-                    size: c = "sm",
+                    variant: c = "secondary",
+                    size: u = "sm",
                     ..._
                 } = e,
                 E = (0, s.l)({ activity: t ?? void 0, embeddedActivity: n, user: l, onGameJoin: o, location: d });
@@ -27,8 +27,8 @@ n.d(
                     text: I,
                     asContainer: !p,
                     children: (0, i.jsx)(a.$, {
-                        variant: u,
-                        size: c,
+                        variant: c,
+                        size: u,
                         text: h,
                         onClick: A,
                         disabled: !p,

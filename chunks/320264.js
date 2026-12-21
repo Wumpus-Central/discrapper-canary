@@ -24,13 +24,13 @@ var i = n(477900),
     d = n(173936),
     h = n(99677),
     C = n(194261),
-    _ = n(34188),
-    A = n(577473),
+    A = n(34188),
+    _ = n(577473),
     E = n(403581),
     f = n(323384),
     g = n(625903),
-    T = n(659421),
-    p = n(329308),
+    p = n(659421),
+    T = n(329308),
     m = n(571694),
     S = n(47167),
     N = n(713654),
@@ -44,9 +44,9 @@ let O = function (e) {
           : null;
 };
 var L = n(769015),
-    U = n(106191),
+    b = n(106191),
     v = n(682163),
-    b = n(376943),
+    U = n(376943),
     x = n(636585),
     R = n(71393),
     D = n(994500),
@@ -378,7 +378,7 @@ function K(e) {
             children: [
                 (0, i.jsx)("div", {
                     className: P.zc,
-                    children: (0, i.jsx)(U.A, { game: t, iconClassName: P.bN, withBackground: !0 }),
+                    children: (0, i.jsx)(b.A, { game: t, iconClassName: P.bN, withBackground: !0 }),
                 }),
                 (0, i.jsxs)("div", {
                     className: P.UU,
@@ -405,10 +405,10 @@ class z extends r.Component {
 }
 function W(e) {
     if (null != e.inviteCode) return { label: M.intl.string(M.t.w6QG3F), Icon: u.MagicDoorIcon };
-    let t = (0, b.vu)(e.path);
+    let t = (0, U.vu)(e.path);
     return null == t || void 0 === t.messageId
         ? { label: M.intl.string(M.t.qbSCqj), Icon: d.LinkIcon }
-        : (0, b.r9)(t)
+        : (0, U.r9)(t)
           ? { label: M.intl.string(M.t["6Fd/j1"]), Icon: h.ChatArrowRightIcon }
           : { label: M.intl.string(M.t.jQRwp4), Icon: C.LockIcon };
 }
@@ -441,22 +441,22 @@ class Z extends r.Component {
 }
 function q(e) {
     switch (e.type) {
-        case p.t1.SHOP:
-            return { label: M.intl.string(M.t.pWG4ze), Icon: _.ShopIcon };
-        case p.t1.SHOP_ORBS_TAB:
-            return { label: M.intl.string(M.t.fG3RIg), Icon: _.ShopIcon };
-        case p.t1.QUEST_ORBS:
-            return { label: `${M.intl.string(M.t.ElYQFS)} ${M.intl.string(M.t.JALI2K)}`, Icon: A.QuestsIcon };
-        case p.t1.NITRO_HOME:
+        case T.t1.SHOP:
+            return { label: M.intl.string(M.t.pWG4ze), Icon: A.ShopIcon };
+        case T.t1.SHOP_ORBS_TAB:
+            return { label: M.intl.string(M.t.fG3RIg), Icon: A.ShopIcon };
+        case T.t1.QUEST_ORBS:
+            return { label: `${M.intl.string(M.t.ElYQFS)} ${M.intl.string(M.t.JALI2K)}`, Icon: _.QuestsIcon };
+        case T.t1.NITRO_HOME:
             return { label: M.intl.string(M.t.Ipxkog), Icon: E.NitroWheelIcon };
-        case p.t1.QUEST_HOME:
-            return { label: M.intl.string(M.t.JALI2K), Icon: A.QuestsIcon };
-        case p.t1.APPS_HOME:
+        case T.t1.QUEST_HOME:
+            return { label: M.intl.string(M.t.JALI2K), Icon: _.QuestsIcon };
+        case T.t1.APPS_HOME:
             return { label: M.intl.string(M.t.PHjkRE), Icon: f.AppsIcon };
-        case p.t1.SETTINGS:
+        case T.t1.SETTINGS:
             return { label: e.label ?? M.intl.string(M.t["3D5yo/"]), Icon: g.SettingsIcon };
-        case p.t1.PLAYGROUND:
-            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? T.PotionIcon };
+        case T.t1.PLAYGROUND:
+            return { label: e.label ?? `${e.collectionId} Playground`, Icon: e.IconComponent ?? p.PotionIcon };
         default:
             return { label: e.id, Icon: d.LinkIcon };
     }

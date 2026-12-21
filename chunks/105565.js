@@ -17,7 +17,7 @@ class d extends r.Ay.Store {
         return l;
     }
 }
-let u = new d(a.h, {
+let c = new d(a.h, {
     LOGOUT: function () {
         l = [];
     },
@@ -34,4 +34,4 @@ let u = new d(a.h, {
         o({ eventType: 0, dismissibleContent: t });
     },
 });
-n.d(t, {}, { A: u, r: s });
+n.d(t, {}, { A: c, r: s });

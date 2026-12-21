@@ -6,8 +6,8 @@ var i,
     l = n(76573),
     o = n(948325),
     d = n(723702),
-    u = n(927578),
-    c = n(580630),
+    c = n(927578),
+    u = n(580630),
     _ = n(898461),
     E = n(837015),
     f = n(203632),
@@ -165,7 +165,7 @@ function x(e) {
             P_: b,
             R8: function (e, t, n) {
                 let i = N(e, t, n);
-                return null == i ? "" : (0, c.$g)(i?.amount, i?.currency);
+                return null == i ? "" : (0, u.$g)(i?.amount, i?.currency);
             },
             V6: function (e, t) {
                 switch (e) {
@@ -278,8 +278,8 @@ function x(e) {
             },
             x9: P,
             xM: function (e) {
-                if (!u.Ay.canUseShopDiscounts(e)) return null;
-                if (u.Ay.canUseCollectibles(e)) return "nitro";
+                if (!c.Ay.canUseShopDiscounts(e)) return null;
+                if (c.Ay.canUseCollectibles(e)) return "nitro";
                 let t = (0, o.kQ)(e?.perks, l.bb.SHOP_DISCOUNTS);
                 return t?.includes(l.g$.SOURCE_NITRO)
                     ? "nitro"

@@ -5,8 +5,8 @@ var i = n(179771),
     l = n(576705),
     o = n(488926),
     d = n(636401),
-    u = n(901092),
-    c = n(722306),
+    c = n(901092),
+    u = n(722306),
     _ = n(652215);
 function E(e, t) {
     let n = e.application.bot?.id;
@@ -15,7 +15,7 @@ function E(e, t) {
     return r.zy(i, _.xBc.VIEW_CHANNEL);
 }
 function f(e, t) {
-    if (!(0, u.A)(e))
+    if (!(0, c.A)(e))
         throw new d.A(
             { errorCode: _.Lw6.INVALID_COMMAND },
             "Access to guild data via BotScope only available for embedded apps",
@@ -49,7 +49,7 @@ n.d(
         mS: function (e, t) {
             if (!e.authorization.scopes.has(i.F.BOT)) return !1;
             let n = new Set(e.authorization.scopes);
-            return (n.delete(i.F.BOT), !(0, c.A)(n, t));
+            return (n.delete(i.F.BOT), !(0, u.A)(n, t));
         },
         sR: E,
     },

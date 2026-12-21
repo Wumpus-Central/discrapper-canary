@@ -5,11 +5,11 @@ var i = n(158390),
 let l = Date.UTC(2021, 0, 1),
     o = 15 * r.A.Millis.MINUTE;
 class d extends Error {}
-let u = new Set([400, 403, 404]);
-function c(e) {
+let c = new Set([400, 403, 404]);
+function u(e) {
     if (e instanceof d) return !0;
     let t = "object" == typeof e && null != e && "status" in e ? e.status : void 0;
-    return "number" == typeof t && u.has(t);
+    return "number" == typeof t && c.has(t);
 }
 function _() {
     let e = new Map(),
@@ -21,7 +21,7 @@ function _() {
         let t = l.get(e);
         null != t && (l.delete(e), t.forEach((e) => e()));
     }
-    function u(e, t) {
+    function c(e, t) {
         let n = a.get(e);
         for (a.delete(e), a.set(e, n?.request === t ? n : { startedAt: Date.now(), request: t }); a.size > 1024;) {
             let e = a.keys().next().value;
@@ -42,9 +42,9 @@ function _() {
                 h = `${l}/${E}`,
                 I = e.get(h);
             if (null != I && ("background" === A || "foreground" === I.priority))
-                return ("foreground" === A && u(h, I.request), I.request);
+                return ("foreground" === A && c(h, I.request), I.request);
             let p = a.get(h);
-            if ("foreground" === A && null != p && Date.now() - p.startedAt < 2e3) return (u(h, p.request), p.request);
+            if ("foreground" === A && null != p && Date.now() - p.startedAt < 2e3) return (c(h, p.request), p.request);
             if ("background" === A && n.has(h)) return Promise.reject(new d("guild event is unavailable"));
             let m = t.get(h);
             if (null != m && (_(h, m), "background" === A && m.pending))
@@ -59,7 +59,7 @@ function _() {
                 .then((e) => (g() && (t.get(h)?.succeed(), t.delete(h), n.delete(h)), e))
                 .catch((e) => {
                     if (e instanceof s.wH || !g()) throw e;
-                    if (c(e)) {
+                    if (u(e)) {
                         for (t.get(h)?.cancel(), t.delete(h), n.delete(h), n.add(h); n.size > 1024;) {
                             let e = n.values().next().value;
                             if (null == e) break;
@@ -73,7 +73,7 @@ function _() {
                 .finally(() => {
                     g() && e.delete(h);
                 });
-            return (e.set(h, { request: T, priority: A }), "foreground" === A && u(h, T), T);
+            return (e.set(h, { request: T, priority: A }), "foreground" === A && c(h, T), T);
         },
         onRetryable: function (e, t) {
             let n = l.get(e);
@@ -107,7 +107,7 @@ n.d(
         G9: function () {
             (E.forgetTransientFailures(), f.forgetTransientFailures());
         },
-        aI: c,
+        aI: u,
         bL: function (e, t, n) {
             let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
             return (i.priority ?? "background") === "background" &&

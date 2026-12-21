@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => c });
+n.d(t, { Ay: () => u });
 var i = n(582128),
     r = n(855986);
 let a = new (n(611599).Vy)("ApexExperiment");
@@ -6,11 +6,11 @@ var s = n(80703),
     l = n(46653),
     o = n(403362),
     d = n(598476),
-    u = n(319771);
-function c(e) {
+    c = n(319771);
+function u(e) {
     return (function (e, t, n, s) {
         let l,
-            { name: o, kind: d, variations: u, defaultConfig: c } = e;
+            { name: o, kind: d, variations: c, defaultConfig: u } = e;
         t.registerExperiment(e);
         let _ = null;
         function E(e) {
@@ -19,9 +19,9 @@ function c(e) {
                 : (e !== l &&
                       ((l = e),
                       (_ = (function (e) {
-                          let t = u[e.variantId] ?? c;
+                          let t = c[e.variantId] ?? u;
                           if ("function" != typeof t) return t;
-                          if (null == e.config) return c;
+                          if (null == e.config) return u;
                           try {
                               return t(e.config);
                           } catch (e) {
@@ -35,7 +35,7 @@ function c(e) {
             useConfig: function (e, n) {
                 let a = s(d, e),
                     l = s("user", e),
-                    [u, _] = (0, r.yK)([t], () => t.getConfigEvaluationAndAssignment(d, a, o, l), [a, l]),
+                    [c, _] = (0, r.yK)([t], () => t.getConfigEvaluationAndAssignment(d, a, o, l), [a, l]),
                     f = _?.variantId,
                     A = _?.trackedVariantId ?? f,
                     h = _?.revision,
@@ -48,25 +48,25 @@ function c(e) {
                 return ((0, i.useEffect)(() => {
                     (T || !0 === m || t.onConfigApplied(d, a, o),
                         S &&
-                            null != u &&
+                            null != c &&
                             null != A &&
                             null != h &&
                             !1 === I &&
                             !0 === p &&
                             !0 !== m &&
                             !T &&
-                            t.trackExperimentExposure(u, o, e.location, d, h, A, a));
-                }, [S, a, u, A, h, e.location, I, p, m, T]),
+                            t.trackExperimentExposure(c, o, e.location, d, h, A, a));
+                }, [S, a, c, A, h, e.location, I, p, m, T]),
                 null == f || !0 === m || null == g)
-                    ? c
+                    ? u
                     : g;
             },
             getConfig: function (e, i) {
                 let r = n(d, e),
                     a = "guild" === d ? n("user", { location: e.location }) : void 0,
                     [s, l] = t.getConfigEvaluationAndAssignment(d, r, o, a),
-                    u = l?.variantId,
-                    _ = l?.trackedVariantId ?? u,
+                    c = l?.variantId,
+                    _ = l?.trackedVariantId ?? c,
                     f = l?.revision,
                     A = l?.isOverride,
                     h = l?.exposureTrackingEnabled,
@@ -82,12 +82,12 @@ function c(e) {
                     !0 !== I &&
                     null != p &&
                     t.trackExperimentExposure(s, o, e.location, d, f, _, r),
-                null == u || !0 === I || null == p)
-                    ? c
+                null == c || !0 === I || null == p)
+                    ? u
                     : p;
             },
         };
-    })(e, d.A, u.c, _);
+    })(e, d.A, c.c, _);
 }
 function _(e, t) {
     let [n, i] = (0, r.yK)([l.default], () => [l.default.getId(), l.default.getInstallationForTracking()]);

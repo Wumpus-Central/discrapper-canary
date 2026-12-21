@@ -329,9 +329,9 @@ class H {
     connect = () => this.connection.connect();
 }
 n(508300);
-var _ = n(607470);
+var D = n(607470);
 n(739034);
-var D = n(146587);
+var _ = n(146587);
 function $(e) {
     let {
             poster: t,
@@ -355,7 +355,7 @@ function $(e) {
             : e?.pause();
     }, [d]),
     (a <= 6016 && o <= 3384) || (a <= 3384 && o <= 6016))
-        ? (0, l.jsx)(_.A, {
+        ? (0, l.jsx)(D.A, {
               ref: p,
               className: u,
               poster: t,
@@ -383,7 +383,7 @@ function K(e) {
         className: o,
         playable: d = !0,
         renderImageComponent: u,
-        alt: h = D.intl.string(D.t.I5gL2H),
+        alt: h = _.intl.string(_.t.I5gL2H),
         sourceMetadata: c,
         ...p
     } = e;
@@ -581,7 +581,7 @@ function ef(e) {
             if (null == n || !eg.includes(n) || 2 !== r.length) return null;
             let t = r[1];
             return {
-                embedUrl: ((e = D.intl.currentLocale), `https://${n}/embed/${t}?locale=${e}`),
+                embedUrl: ((e = _.intl.currentLocale), `https://${n}/embed/${t}?locale=${e}`),
                 style: { width: 400, height: 300, borderRadius: 6 },
             };
         }
@@ -641,10 +641,10 @@ function eC(e) {
     (0, L.vL)(U);
     let O = r.useContext(L.oH),
         H = null != r.useContext(L.zR) && V(d?.url),
-        _ = null != d && null == d.proxyURL,
-        { start: D } = (0, z.A)(() => W(!1), _ && !H);
+        D = null != d && null == d.proxyURL,
+        { start: _ } = (0, z.A)(() => W(!1), D && !H);
     function $(e) {
-        (e.preventDefault(), e.stopPropagation(), b?.(!1), W(!0), D());
+        (e.preventDefault(), e.stopPropagation(), b?.(!1), W(!0), _());
     }
     let { width: K, height: F } = o;
     null != d && ((K = d.width), (F = d.height));
@@ -837,7 +837,7 @@ function eA(e) {
                                     original: e.url,
                                     alt:
                                         null == e.description || "" === e.description
-                                            ? D.intl.string(D.t.X4IxWL)
+                                            ? _.intl.string(_.t.X4IxWL)
                                             : e.description,
                                     disableAltTextDisplay: null == e.description || "" === e.description,
                                     mosaicStyleAlt: !0,
@@ -1031,7 +1031,7 @@ class ej extends r.PureComponent {
                           placeholder: t.placeholder,
                           placeholderVersion: t.placeholderVersion,
                           alt:
-                              null == t.description || "" === t.description ? D.intl.string(D.t.X4IxWL) : t.description,
+                              null == t.description || "" === t.description ? _.intl.string(_.t.X4IxWL) : t.description,
                           disableAltTextDisplay: null == t.description || "" === t.description,
                           mosaicStyleAlt: !0,
                           sourceMetadata: a,
@@ -1109,7 +1109,7 @@ class ej extends r.PureComponent {
                 hiddenSpoiler: e = !1,
                 isVisible: t = !0,
                 image: n,
-                alt: r = D.intl.string(D.t.X4IxWL),
+                alt: r = _.intl.string(_.t.X4IxWL),
             } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
             { renderImageComponent: i, className: a, autoPlayGif: o } = this.props,
             { maxMediaWidth: d, maxMediaHeight: u, sourceMetadata: h } = this.state;
@@ -1414,7 +1414,7 @@ class ej extends r.PureComponent {
             focusProps: { offset: { bottom: 4 } },
             className: x.PP,
             onClick: e,
-            "aria-label": D.intl.string(D.t.GT3fNz),
+            "aria-label": _.intl.string(_.t.GT3fNz),
             children: (0, l.jsx)(u.XSmallIcon, { size: "xs", color: "currentColor" }),
         });
     }

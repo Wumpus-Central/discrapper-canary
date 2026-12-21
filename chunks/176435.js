@@ -5,14 +5,14 @@ var i = n(582128),
     l = n(490203),
     o = n(545007),
     d = n(46653);
-let u = "PhoenixInstallRollout",
-    c = { ownerId: null, client: null, version: 0 },
+let c = "PhoenixInstallRollout",
+    u = { ownerId: null, client: null, version: 0 },
     _ = new Set(),
     E = 0;
 function f() {
     var e;
-    let t = r.w.get(u);
-    if ("object" != typeof t || null == t) return c;
+    let t = r.w.get(c);
+    if ("object" != typeof t || null == t) return u;
     let { ownerId: n, client: i, version: s } = t,
         l = "string" == typeof n && "" !== n ? n : null;
     return {
@@ -33,7 +33,7 @@ n.d(
         },
         _S: A,
         kh: function (e) {
-            (r.w.set(u, { ownerId: e.ownerId, client: null != e.ownerId ? e.client : null, version: e.version }),
+            (r.w.set(c, { ownerId: e.ownerId, client: null != e.ownerId ? e.client : null, version: e.version }),
                 (E += 1),
                 _.forEach((e) => e()));
         },

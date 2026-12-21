@@ -7,7 +7,7 @@ let l = {},
 function d() {
     ((l = {}), o.clear());
 }
-class u extends r.Ay.Store {
+class c extends r.Ay.Store {
     static displayName = "CallTransferStore";
     getDeviceInfo(e) {
         return l[e];
@@ -16,7 +16,7 @@ class u extends r.Ay.Store {
         return o.has(e);
     }
 }
-let c = new u(a.h, {
+let u = new c(a.h, {
     CONNECTION_OPEN: d,
     LOGOUT: d,
     REMOTE_COMMAND_RECEIVED: function (e) {
@@ -41,4 +41,4 @@ let c = new u(a.h, {
         (d && (l = { ...l, [n]: r }), a ? o.add(n) : o.delete(n));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

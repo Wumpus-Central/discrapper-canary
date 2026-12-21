@@ -7,7 +7,7 @@ let l = null,
 function d() {
     l = null;
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "ContextMenuStore";
     isOpen() {
         return null != l;
@@ -22,7 +22,7 @@ class u extends i.Ay.Store {
         return !!this.isOpen() && (a._.dispatch(s.jej.CONTEXT_MENU_CLOSE), !0);
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     CONTEXT_MENU_OPEN: function (e) {
         let { contextMenu: t } = e;
         (o++, (l = t));
@@ -32,4 +32,4 @@ let c = new u(r.h, {
     OVERLAY_SET_INPUT_LOCKED: d,
     OVERLAY_DEACTIVATE_ALL_REGIONS: d,
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

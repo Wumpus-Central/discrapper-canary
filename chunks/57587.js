@@ -10,13 +10,13 @@ n.d(
                 l = i.useRef(null),
                 o = i.useRef(null != e),
                 d = i.useRef(!1),
-                u = i.useCallback((e) => {
+                c = i.useCallback((e) => {
                     e !== s.current && ((s.current = e), a(e));
                 }, []);
             return (
                 i.useLayoutEffect(() => {
-                    ((o.current = null != e), u(null != e ? e.current : l.current));
-                }, [e, u]),
+                    ((o.current = null != e), c(null != e ? e.current : l.current));
+                }, [e, c]),
                 {
                     targetElement: n,
                     setTargetElementRef: i.useCallback(
@@ -25,14 +25,14 @@ n.d(
                                 (0, r.cZ)(t, e),
                                 !o.current &&
                                     (null != e
-                                        ? u(e)
+                                        ? c(e)
                                         : d.current ||
                                           ((d.current = !0),
                                           queueMicrotask(() => {
-                                              ((d.current = !1), o.current || u(l.current));
+                                              ((d.current = !1), o.current || c(l.current));
                                           }))));
                         },
-                        [t, u],
+                        [t, c],
                     ),
                 }
             );

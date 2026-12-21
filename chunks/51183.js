@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(866665),
     o = n(565645),
     d = n(7584),
-    u = n(253932),
-    c = n(673375);
+    c = n(253932),
+    u = n(673375);
 n(851883);
 var _ = n(607013);
 n.d(
@@ -15,10 +15,10 @@ n.d(
     {
         A: function (e) {
             let { emoji: t, className: n, animate: a = !0, hideTooltip: E = !1, tooltipDelay: f = 150 } = e,
-                A = u.Sf.useSetting(),
+                A = c.Sf.useSetting(),
                 h = r.useRef(null),
                 I = null != t.id ? `:${t.name}:` : d.Ay.translateSurrogatesToInlineEmoji(t.name);
-            if (null == t.id && c.V.has(t.name))
+            if (null == t.id && u.V.has(t.name))
                 return (0, i.jsx)("span", { className: s()(_.Zg, n), children: t.name });
             let p = {
                 className: s()(_.Zg, n),

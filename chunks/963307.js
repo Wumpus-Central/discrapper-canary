@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(136722),
     d = n(855986),
-    u = n(73153),
-    c = n(343446),
+    c = n(73153),
+    u = n(343446),
     _ = n(488926),
     E = n(616356),
     f = n(46653),
@@ -233,7 +233,7 @@ function w() {
 class G extends d.Ay.Store {
     static displayName = "ChannelMemberStore";
     initialize() {
-        (this.waitFor(S.default, m.A, p.A, A.A, I.Ay, g.A, T.A, f.default, h.A, E.A, c.A),
+        (this.waitFor(S.default, m.A, p.A, A.A, I.Ay, g.A, T.A, f.default, h.A, E.A, u.A),
             this.syncWith([T.A], w),
             this.syncWith([E.A], U));
     }
@@ -245,7 +245,7 @@ class G extends d.Ay.Store {
         return v.get(e, b(t)).rows;
     }
 }
-let x = new G(u.h, {
+let x = new G(c.h, {
     CONNECTION_OPEN: P,
     OVERLAY_INITIALIZE: P,
     GUILD_MEMBER_LIST_UPDATE: function (e) {

@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(73153),
     o = n(627784),
     d = n(626584),
-    u = n(619019),
-    c = n(287809),
+    c = n(619019),
+    u = n(287809),
     _ = n(499785),
     E = n(652215),
     f = n(901123);
@@ -38,8 +38,8 @@ n.d(
                     withMutualFriends: r,
                     guildId: a,
                     connectionsRoleId: d,
-                    joinRequestId: u,
-                    abortSignal: c,
+                    joinRequestId: c,
+                    abortSignal: u,
                 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 _ = arguments.length > 2 ? arguments[2] : void 0,
                 h = Date.now();
@@ -55,9 +55,9 @@ n.d(
                             with_mutual_friends_count: i && (null == r || !r),
                             guild_id: o,
                             connections_role_id: d,
-                            join_request_id: u,
+                            join_request_id: c,
                         },
-                        signal: c,
+                        signal: u,
                         rejectWithError: !0,
                     });
                 (_?.(A.body, a),
@@ -90,13 +90,13 @@ n.d(
             }
         },
         lA: function (e, t) {
-            let n = c.default.getCurrentUser();
+            let n = u.default.getCurrentUser();
             r()(null != n, "setFlag: user cannot be undefined");
             let i = t ? n.flags | e : n.flags & ~e;
             return s.Bo.patch({ url: E.Rsh.ME, oldFormErrors: !0, body: { flags: i }, rejectWithError: (0, s.fT)() });
         },
         nj: function (e) {
-            return (l.h.dispatch({ type: "USER_UPDATE", user: e }), c.default.getUser(e.id));
+            return (l.h.dispatch({ type: "USER_UPDATE", user: e }), u.default.getUser(e.id));
         },
         q0: async function (e, t) {
             l.h.dispatch({ type: "MUTUAL_FRIENDS_FETCH_START", userId: e });
@@ -131,16 +131,16 @@ n.d(
                         user: e.body,
                         analyticsToken: t ? e.body.analytics_token : void 0,
                     }),
-                    new u.A(e.body)
+                    new c.A(e.body)
                 ),
             );
         },
         wz: function (e) {
-            let t = c.default.getUser(e);
+            let t = u.default.getUser(e);
             return null != t
                 ? Promise.resolve(t)
                 : s.Bo.get({ url: E.Rsh.USER(e), oldFormErrors: !0, rejectWithError: (0, s.fT)() }).then(
-                      (t) => (l.h.dispatch({ type: "USER_UPDATE", user: t.body }), c.default.getUser(e)),
+                      (t) => (l.h.dispatch({ type: "USER_UPDATE", user: t.body }), u.default.getUser(e)),
                   );
         },
     },

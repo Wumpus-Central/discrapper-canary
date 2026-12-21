@@ -9,12 +9,12 @@ n.d(
     {},
     {
         A: function (e) {
-            let { channelId: t, viewingChannelId: d, userId: u } = e,
-                c = (0, s.I)();
+            let { channelId: t, viewingChannelId: d, userId: c } = e,
+                u = (0, s.I)();
             return r.useCallback(
                 (e) => {
-                    if (null == u) return;
-                    let r = o.default.getUser(u),
+                    if (null == c) return;
+                    let r = o.default.getUser(c),
                         s = l.A.getChannel(t);
                     if (null == r || null == s)
                         return void (0, a.L3)(e, async () => {
@@ -24,7 +24,7 @@ n.d(
                                 n.e(482861),
                                 n.e(660829),
                             ]).then(n.bind(n, 446828));
-                            return (t) => (0, i.jsx)(e, { ...t, userId: u });
+                            return (t) => (0, i.jsx)(e, { ...t, userId: c });
                         });
                     let _ = s.getGuildId();
                     null != _
@@ -113,7 +113,7 @@ n.d(
                               ]).then(n.bind(n, 107632));
                               return (t) =>
                                   (0, i.jsx)(e, {
-                                      composerChannelId: c,
+                                      composerChannelId: u,
                                       ...t,
                                       viewingChannelId: d,
                                       user: r,
@@ -223,7 +223,7 @@ n.d(
                               return (t) => (0, i.jsx)(e, { ...t, user: r, channel: s, targetIsUser: !0 });
                           });
                 },
-                [t, d, u, c],
+                [t, d, c, u],
             );
         },
     },

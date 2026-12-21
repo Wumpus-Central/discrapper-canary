@@ -8,7 +8,7 @@ function d(e, t) {
     let n = new Map(t.map((e) => [e.application_id, e]));
     (l.set(e, { identities: t, byApplication: n }), o.set(e, "FETCHED"));
 }
-class u extends r.Ay.Store {
+class c extends r.Ay.Store {
     getUserIdentities(e) {
         return l.get(e)?.identities ?? null;
     }
@@ -22,7 +22,7 @@ class u extends r.Ay.Store {
         return "FETCHING" === this.getFetchState(e);
     }
 }
-let c = new u(a.h, {
+let u = new c(a.h, {
     USER_APPLICATION_IDENTITY_FETCH_USER_START: function (e) {
         o.set(e.userId, "FETCHING");
     },
@@ -41,4 +41,4 @@ let c = new u(a.h, {
         );
     },
 });
-n.d(t, {}, { A: c, e: s });
+n.d(t, {}, { A: u, e: s });

@@ -5,8 +5,8 @@ var r = n(435558),
     l = n(506774),
     o = n(73153),
     d = n(652215);
-let u = "GameLibraryViewStore",
-    c = d.tSW.ASCENDING,
+let c = "GameLibraryViewStore",
+    u = d.tSW.ASCENDING,
     _ = d.DpB.LAST_PLAYED,
     E = !1,
     f = a().debounce(() => {
@@ -15,11 +15,11 @@ let u = "GameLibraryViewStore",
 class A extends s.Ay.Store {
     static displayName = "GameLibraryViewStore";
     initialize() {
-        let e = l.w.get(u) ?? {};
-        null != e.sortDirection && null != e.sortKey && ((c = e.sortDirection), (_ = e.sortKey));
+        let e = l.w.get(c) ?? {};
+        null != e.sortDirection && null != e.sortKey && ((u = e.sortDirection), (_ = e.sortKey));
     }
     get sortDirection() {
-        return c;
+        return u;
     }
     get sortKey() {
         return _;
@@ -34,7 +34,7 @@ class A extends s.Ay.Store {
 let h = new A(o.h, {
     LIBRARY_TABLE_SORT_UPDATE: function (e) {
         let { direction: t, key: n } = e;
-        ((c = t), (_ = n), l.w.set(u, { sortDirection: c, sortKey: _ }));
+        ((u = t), (_ = n), l.w.set(c, { sortDirection: u, sortKey: _ }));
     },
     LIBRARY_TABLE_ACTIVE_ROW_ID_UPDATE: function (e) {
         let { key: t, isKeyboardEvent: n } = e;

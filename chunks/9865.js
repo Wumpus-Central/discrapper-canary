@@ -10,7 +10,7 @@ function o(e, t) {
     return n;
 }
 function d(e, t) {
-    return u({
+    return c({
         id: t.id,
         name: t.name,
         guildId: e,
@@ -31,7 +31,7 @@ function d(e, t) {
         version: t.version,
     });
 }
-function u(e) {
+function c(e) {
     return (0, a.yE)(l.xh, e);
 }
 n.d(
@@ -59,7 +59,7 @@ n.d(
             let n = {};
             for (let l in t) {
                 var a;
-                n[l] = u({
+                n[l] = c({
                     id: (a = t[l]).id,
                     name: a.name,
                     guildId: e,
@@ -82,6 +82,6 @@ n.d(
             }
             return n;
         },
-        np: u,
+        np: c,
     },
 );

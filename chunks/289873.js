@@ -5,8 +5,8 @@ var i,
     l = n.n(s),
     o = n(844222),
     d = n(116711),
-    u = n(244875),
-    c =
+    c = n(244875),
+    u =
         (((i = {}).WANDERING_CUBES = "wanderingCubes"),
         (i.CHASING_DOTS = "chasingDots"),
         (i.PULSING_ELLIPSIS = "pulsingEllipsis"),
@@ -15,7 +15,7 @@ var i,
         (i.LOW_MOTION = "lowMotion"),
         i);
 function _(e) {
-    let { type: t = "wanderingCubes", animated: n = !0, className: i, itemClassName: s, ...c } = e,
+    let { type: t = "wanderingCubes", animated: n = !0, className: i, itemClassName: s, ...u } = e,
         { i18n: _ } = (0, d.G9)(),
         { reducedMotion: E } = a.useContext(o.C),
         f = E.enabled
@@ -29,49 +29,49 @@ function _(e) {
                   }
               })(t)
             : t,
-        A = c["aria-label"] ?? _.SPINNER_LOADING_LABEL;
+        A = u["aria-label"] ?? _.SPINNER_LOADING_LABEL;
     if ("spinningCircle" === f || "spinningCircleSimple" === f)
         return (0, r.jsx)("div", {
-            className: l()(u.spinner, u[f], i, { [u.stopAnimation]: !n }),
+            className: l()(c.spinner, c[f], i, { [c.stopAnimation]: !n }),
             role: "img",
-            ...c,
+            ...u,
             "aria-label": A,
             children: (0, r.jsx)("div", {
-                className: u.spinningCircleInner,
+                className: c.spinningCircleInner,
                 children: (0, r.jsxs)("svg", {
-                    className: u.circular,
+                    className: c.circular,
                     viewBox: "25 25 50 50",
                     children: [
                         "spinningCircle" === f &&
                             (0, r.jsxs)(r.Fragment, {
                                 children: [
                                     (0, r.jsx)("circle", {
-                                        className: l()(u.path, u.path3, s),
+                                        className: l()(c.path, c.path3, s),
                                         cx: "50",
                                         cy: "50",
                                         r: "20",
                                     }),
                                     (0, r.jsx)("circle", {
-                                        className: l()(u.path, u.path2, s),
+                                        className: l()(c.path, c.path2, s),
                                         cx: "50",
                                         cy: "50",
                                         r: "20",
                                     }),
                                 ],
                             }),
-                        (0, r.jsx)("circle", { className: l()(u.path, s), cx: "50", cy: "50", r: "20" }),
+                        (0, r.jsx)("circle", { className: l()(c.path, s), cx: "50", cy: "50", r: "20" }),
                     ],
                 }),
             }),
         });
-    let h = l()(u.item, s);
+    let h = l()(c.item, s);
     return (0, r.jsx)("span", {
-        className: l()(u.spinner, i, { [u.stopAnimation]: !n }),
+        className: l()(c.spinner, i, { [c.stopAnimation]: !n }),
         role: "img",
         "aria-label": A,
-        ...c,
+        ...u,
         children: (0, r.jsxs)("span", {
-            className: l()(u.inner, u[f]),
+            className: l()(c.inner, c[f]),
             children: [
                 (0, r.jsx)("span", { className: h }),
                 (0, r.jsx)("span", { className: h }),
@@ -80,4 +80,4 @@ function _(e) {
         }),
     });
 }
-((_.Type = c), n.d(t, {}, { t: c, y: _ }));
+((_.Type = u), n.d(t, {}, { t: u, y: _ }));

@@ -5,7 +5,7 @@ let s = (0, n(400492).Qh)("vibing_wumpus", "vibing_wumpus", 0),
     l = 0,
     o = 0,
     d = null;
-function u(e, t) {
+function c(e, t) {
     let n = Math.round(100 * e),
         i = Math.round(100 * o),
         a = Math.round(100 * l);
@@ -13,13 +13,13 @@ function u(e, t) {
         ? (clearInterval(d), 0 === i && null != t && t())
         : ((a += n), (l = a / 100), (s.volume = r()(l, 0, 0.5)));
 }
-function c(e) {
+function u(e) {
     (null != d && clearInterval(d), (o = 0));
     let t = (function () {
         return 0.2 * (o - l);
     })();
     d = setInterval(() => {
-        u(t, e);
+        c(t, e);
     }, 100);
 }
 function _() {
@@ -27,13 +27,13 @@ function _() {
     let e = (function () {
         return 0.2 * (o - l);
     })();
-    d = setInterval(() => u(e), 100);
+    d = setInterval(() => c(e), 100);
 }
 function E() {
-    c(s.pause.bind(s));
+    u(s.pause.bind(s));
 }
 function f() {
-    c(s.stop.bind(s));
+    u(s.stop.bind(s));
 }
 class A extends a.A {
     actions = { VIBING_WUMPUS_PLAY_MUSIC: _, VIBING_WUMPUS_STOP_MUSIC: f, VIBING_WUMPUS_PAUSE_MUSIC: E };

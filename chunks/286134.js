@@ -6,7 +6,7 @@ var r = n(503698),
     l = n(834730),
     o = n(857722);
 let d = { LARGE: "large", SMALL: "small" },
-    u = { ROUND: o.LI, ROUND_LEFT: o.kI, ROUND_RIGHT: o.pT, SQUARE: "" };
+    c = { ROUND: o.LI, ROUND_LEFT: o.kI, ROUND_RIGHT: o.pT, SQUARE: "" };
 n.d(
     t,
     {},
@@ -16,8 +16,8 @@ n.d(
                 text: t,
                 color: n = s.A.colors.BADGE_NOTIFICATION_BACKGROUND.css,
                 disableColor: r = !1,
-                size: c = d.LARGE,
-                shape: _ = u.ROUND,
+                size: u = d.LARGE,
+                shape: _ = c.ROUND,
                 className: E,
                 style: f,
                 ...A
@@ -25,13 +25,13 @@ n.d(
             return (0, i.jsx)(l.E, {
                 variant: "body-xs/semibold",
                 color: "none",
-                className: a()(E, o.Io, _, o.qS, { [o.as]: c === d.LARGE }),
+                className: a()(E, o.Io, _, o.qS, { [o.as]: u === d.LARGE }),
                 style: { backgroundColor: r ? void 0 : n, ...f },
                 ...A,
                 children: t,
             });
         },
-        Qo: u,
+        Qo: c,
         oY: d,
     },
 );

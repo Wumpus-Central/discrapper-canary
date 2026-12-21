@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(534798),
     o = n(939249),
     d = n(866665),
-    u = n(717421),
-    c = n(98051),
+    c = n(717421),
+    u = n(98051),
     _ = n(935154),
     E = n(556525),
     f = n(573435),
@@ -27,9 +27,9 @@ function N(e) {
         l = s.status * (n && !r ? 1.5 : 1),
         o = s.status * (r ? 2.5 : 1),
         d = r ? (2.5 * s.status - s.status) / 2 : 0,
-        u = s.size - s.status - d - s.offset,
-        c = s.size - l - s.offset;
-    return (0, i.jsx)("rect", { x: u, y: c, width: o, height: l, fill: "transparent", "aria-hidden": !0, ...a });
+        c = s.size - s.status - d - s.offset,
+        u = s.size - l - s.offset;
+    return (0, i.jsx)("rect", { x: c, y: u, width: o, height: l, fill: "transparent", "aria-hidden": !0, ...a });
 }
 function C(e, t, n) {
     let { isTyping: i, isMobile: r, isVR: a } = n,
@@ -41,18 +41,18 @@ function O(e, t, n, r) {
     let { isMobile: a, isTyping: s, isVR: l } = r,
         o = C(t, n, { isMobile: a, isTyping: s, isVR: l }),
         d = (0, _.yi)(n, e),
-        u = n === I.clD.ONLINE && l;
-    if (!(a || u)) {
+        c = n === I.clD.ONLINE && l;
+    if (!(a || c)) {
         let n = o.height / 2 + t.stroke,
             r = o.x + t.status / 2;
         return (0, i.jsx)("circle", { style: { opacity: d }, fill: e, r: n, cx: r, cy: r });
     }
-    let c = o.height + 2 * t.stroke,
+    let u = o.height + 2 * t.stroke,
         E = o.width + 2 * t.stroke,
         f = o.x - t.stroke,
         A = o.y - t.stroke,
-        h = u ? c / 2 : t.stroke;
-    return (0, i.jsx)("rect", { fill: e, height: c, width: E, style: { opacity: d }, x: f, y: A, rx: h });
+        h = c ? u / 2 : t.stroke;
+    return (0, i.jsx)("rect", { fill: e, height: u, width: E, style: { opacity: d }, x: f, y: A, rx: h });
 }
 function R(e) {
     let { status: t, isMobile: n, isTyping: i, size: r } = e,
@@ -63,14 +63,14 @@ function R(e) {
             let { size: n, status: i, stroke: r, offset: a } = e,
                 { isTyping: s, isMobile: l, isVR: o } = t,
                 d = s ? 2.5 * i : i,
-                u = l && !o,
-                c = u ? 1.5 * i : i;
+                c = l && !o,
+                u = c ? 1.5 * i : i;
             return {
                 avatarCutoutX: n - d + (d - i) / 2 - r - a,
-                avatarCutoutY: n - c - r - a,
+                avatarCutoutY: n - u - r - a,
                 avatarCutoutWidth: d + 2 * r,
-                avatarCutoutHeight: c + 2 * r,
-                avatarCutoutRadius: u ? (c + 2 * r) * 0.2 : (i + 2 * r) / 2,
+                avatarCutoutHeight: u + 2 * r,
+                avatarCutoutRadius: c ? (u + 2 * r) * 0.2 : (i + 2 * r) / 2,
             };
         })(s, { isMobile: a, isTyping: i, isVR: !1 }),
         ...(0, _.v)({ status: t, size: s.status, isMobile: a, isTyping: i, topOffset: 2, leftOffset: 6 }),
@@ -84,8 +84,8 @@ function y(e) {
             onMouseDown: a,
             onKeyDown: l,
             onContextMenu: d,
-            onMouseEnter: u,
-            onMouseLeave: c,
+            onMouseEnter: c,
+            onMouseLeave: u,
             className: _,
             tabIndex: E,
             ariaLabel: T,
@@ -252,8 +252,8 @@ function y(e) {
               onContextMenu: d,
               onMouseDown: a,
               onKeyDown: l,
-              onMouseEnter: u ?? void 0,
-              onMouseLeave: c ?? void 0,
+              onMouseEnter: c ?? void 0,
+              onMouseLeave: u ?? void 0,
               "aria-label": v,
               "aria-hidden": S,
               children: [t, U],
@@ -262,8 +262,8 @@ function y(e) {
               className: s()(g.iE, _),
               style: D,
               onContextMenu: d ?? void 0,
-              onMouseEnter: u ?? void 0,
-              onMouseLeave: c ?? void 0,
+              onMouseEnter: c ?? void 0,
+              onMouseLeave: u ?? void 0,
               role: "img",
               "aria-label": v,
               "aria-hidden": S,
@@ -294,7 +294,7 @@ function b(e) {
             statusColor: a,
             isMobile: l = !1,
             isVR: o = !1,
-            isTyping: u = !1,
+            isTyping: c = !1,
             typingIndicatorRef: E,
             avatarContentRef: m,
             voiceStatus: T,
@@ -424,8 +424,8 @@ function b(e) {
                     return f.hW.AVATAR_STATUS_ROUND_120;
             }
             throw Error(`getMaskId(): Unsupported type, size: ${t}, status: ${e}, isMobile: ${n ? "true" : "false"}`);
-        })(w, r, l, u, o),
-        V = null != w ? (0, _.p8)(w, { isMobile: l, isTyping: u, isVR: o }) : null;
+        })(w, r, l, c, o),
+        V = null != w ? (0, _.p8)(w, { isMobile: l, isTyping: c, isVR: o }) : null;
     return (
         (0, A.HZ)(B),
         (0, A.HZ)(V),
@@ -459,7 +459,7 @@ function b(e) {
                             className: M,
                         }),
                     }),
-                    null != w && null != D ? O(D, G, w, { isMobile: l, isTyping: u, isVR: o }) : null,
+                    null != w && null != D ? O(D, G, w, { isMobile: l, isTyping: c, isVR: o }) : null,
                     null != w
                         ? (0, i.jsx)(d.m, {
                               text: R ? (0, h.MU)(w) : null,
@@ -470,13 +470,13 @@ function b(e) {
                               children: (0, i.jsxs)("g", {
                                   children: [
                                       (0, i.jsx)("rect", {
-                                          ...C(G, w, { isMobile: l, isTyping: u, isVR: o }),
+                                          ...C(G, w, { isMobile: l, isTyping: c, isVR: o }),
                                           fill: F,
-                                          mask: `url(#${(0, _.p8)(w, { isMobile: l, isTyping: u, isVR: o })})`,
+                                          mask: `url(#${(0, _.p8)(w, { isMobile: l, isTyping: c, isVR: o })})`,
                                           className: g.Hs,
                                       }),
-                                      u
-                                          ? (0, i.jsx)(c.C, {
+                                      c
+                                          ? (0, i.jsx)(u.C, {
                                                 ref: E,
                                                 location: "Avatar",
                                                 dotRadius: G.status / 4,
@@ -529,14 +529,14 @@ function D(e) {
             avatarCutoutRadius: z,
             fill: X,
             ...q
-        } = (0, u.z)({ config: T, from: H, to: j }, S() ? "animate-always" : "animate-never"),
+        } = (0, c.z)({ config: T, from: H, to: j }, S() ? "animate-always" : "animate-never"),
         Q = (0, p.FT)(C),
         J = (0, p.Kj)(C),
         Z = 2.5 * J.status,
         ee = 1.5 * J.status,
         et = null != D ? (2.5 * J.status - J.status) / 2 : 0,
         en = J.size + Math.ceil(et),
-        [ei, er, ea] = (0, u.z)(
+        [ei, er, ea] = (0, c.z)(
             {
                 config: { tension: 450, friction: 20, clamp: !0 },
                 from: { scale: 1 },
@@ -606,7 +606,7 @@ function D(e) {
                                 children: [
                                     (0, _.pF)(q, J.status, V),
                                     (0, i.jsx)(l.animated.rect, { fill: X, width: Z, height: ee, mask: `url(#${V})` }),
-                                    (0, i.jsx)(c.C, {
+                                    (0, i.jsx)(u.C, {
                                         ref: f,
                                         location: "Avatar",
                                         dotRadius: J.status / 4,
@@ -628,27 +628,27 @@ L.displayName = "AvatarImg";
 let v = r.memo(function (e) {
     var t, n;
     let { statusColor: a, status: s, ...l } = e,
-        { isMobile: o = !1, isTyping: d = !1, isVR: u = !1 } = l,
-        c = r.useRef(s),
+        { isMobile: o = !1, isTyping: d = !1, isVR: c = !1 } = l,
+        u = r.useRef(s),
         E = r.useRef(o),
         f = (0, _.S3)(s, a),
         A = r.useRef(f),
         h = r.useRef(!1),
         p =
             h.current ||
-            ((t = c.current),
+            ((t = u.current),
             (n = E.current),
             null != t && null != s && (!!d || s !== t || (s === I.clD.ONLINE && o !== n)));
     return (
         r.useLayoutEffect(() => {
-            ((h.current = p), (c.current = s), (E.current = o), (A.current = f));
+            ((h.current = p), (u.current = s), (E.current = o), (A.current = f));
         }, [s, o, f, p]),
-        !u && null != s && null != c.current && p
+        !c && null != s && null != u.current && p
             ? (0, i.jsx)(D, {
                   ...l,
                   status: s,
                   statusColor: f,
-                  fromStatus: c.current,
+                  fromStatus: u.current,
                   fromIsMobile: E.current,
                   fromColor: A.current,
               })

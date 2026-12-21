@@ -80,17 +80,17 @@ let r = [
         i.M.GUILD_THEME_POWERUP_ROLLBACK_NOTIFICATION,
     ],
     d = [i.M.BOOST_TO_UNLOCK_COACHMARK, i.M.NOTIFICATION_NUDGE_GUILD_OPEN_PER_GUILD];
-function u(e) {
+function c(e) {
     return a.includes(e);
 }
-function c(e) {
+function u(e) {
     return r.includes(e);
 }
 function _(e) {
     return s.includes(e);
 }
 function E(e) {
-    return u(e) || c(e) || _(e);
+    return c(e) || u(e) || _(e);
 }
 function f(e) {
     return !E(e) && !p(e);
@@ -110,4 +110,4 @@ function p(e) {
 let m = Object.keys(i.M)
     .map((e) => parseInt(e))
     .filter((e) => !isNaN(e));
-(m.filter(f), n.d(t, {}, { IL: _, Jq: f, L0: c, PN: I, XQ: h, Zm: E, ef: A, ki: u, vf: p, zd: m }));
+(m.filter(f), n.d(t, {}, { IL: _, Jq: f, L0: u, PN: I, XQ: h, Zm: E, ef: A, ki: c, vf: p, zd: m }));

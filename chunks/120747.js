@@ -6,10 +6,10 @@ var r = n(855986),
     l = n(734057),
     o = n(576705),
     d = n(203982),
-    u = n(652215),
-    c = n(146587);
+    c = n(652215),
+    u = n(146587);
 function _(e, t, n) {
-    (d._.dispatchToLastSubscribed(u.jej.INSERT_TEXT, { plainText: e, rawText: t }), null != n && s.A.startTyping(n));
+    (d._.dispatchToLastSubscribed(c.jej.INSERT_TEXT, { plainText: e, rawText: t }), null != n && s.A.startTyping(n));
 }
 n.d(
     t,
@@ -21,13 +21,13 @@ n.d(
                 [l.A, o.A],
                 () => {
                     let e = null != t ? l.A.getChannel(t) : null;
-                    return null != t && null != e && (e.isPrivate() || o.A.can(u.xBc.SEND_MESSAGES, e));
+                    return null != t && null != e && (e.isPrivate() || o.A.can(c.xBc.SEND_MESSAGES, e));
                 },
                 [t],
             ) && null != s
                 ? (0, i.jsx)(a.Dr, {
                       id: "mention",
-                      label: n ?? c.intl.string(c.t.P8tvKG),
+                      label: n ?? u.intl.string(u.t.P8tvKG),
                       action: () => _(s.display, s.raw, t),
                   })
                 : null;

@@ -6,8 +6,8 @@ var i = n(477450),
     l = n(567243),
     o = n(403362),
     d = n(998218),
-    u = n(652215);
-let c = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
+    c = n(652215);
+let u = /(?:^|\.)(?:discordapp|discord|discordmerch)\.com$/i,
     _ = /^.*\.discordapp\.net$/,
     E = /^.*\.media\.discordapp\.net$/,
     f = new Set([
@@ -34,7 +34,7 @@ function p(e, t) {
 }
 function m(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-    return null != e && (c.test(e) || (t && I.has(e.toLowerCase())));
+    return null != e && (u.test(e) || (t && I.has(e.toLowerCase())));
 }
 function g(e) {
     let t = (0, o.fb)();
@@ -112,14 +112,14 @@ let y = {
         let t = e.toLowerCase();
         return (
             t.startsWith("/channels/") ||
-            t.startsWith(u.BVt.APPLICATION_STORE) ||
-            t.startsWith(u.BVt.APPLICATION_LIBRARY) ||
-            t.startsWith(u.BVt.MESSAGE_REQUESTS) ||
-            t.startsWith(u.BVt.FAMILY_CENTER) ||
-            t.startsWith(u.BVt.ACTIVITIES) ||
-            t.startsWith(u.BVt.COLLECTIBLES_SHOP) ||
+            t.startsWith(c.BVt.APPLICATION_STORE) ||
+            t.startsWith(c.BVt.APPLICATION_LIBRARY) ||
+            t.startsWith(c.BVt.MESSAGE_REQUESTS) ||
+            t.startsWith(c.BVt.FAMILY_CENTER) ||
+            t.startsWith(c.BVt.ACTIVITIES) ||
+            t.startsWith(c.BVt.COLLECTIBLES_SHOP) ||
             t.startsWith("/feature/boost") ||
-            t.startsWith(u.BVt.ACTIVITY)
+            t.startsWith(c.BVt.ACTIVITY)
         );
     },
     format: (e) => l.GP(e),

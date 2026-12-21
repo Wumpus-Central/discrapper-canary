@@ -1,4 +1,4 @@
-(n.d(t, { V: () => c }), n(321073));
+(n.d(t, { V: () => u }), n(321073));
 var i = n(607399),
     r = n(499979),
     a = n(626584),
@@ -15,8 +15,8 @@ function o(e, t) {
     });
 }
 var d = n(927813),
-    u = n(652215);
-class c {
+    c = n(652215);
+class u {
     logger = new a.A("VideoHealthManager");
     windowLength;
     fpsThreshold;
@@ -75,15 +75,15 @@ class c {
                         this.fpsWindowBorderlineCount
                             ? (this.logger.info(`${e}: detected poor network quality, turning off video`),
                               this.streamDisabledUsers.add(e),
-                              (this.currentVideoAutoToggleState[e] = u.bb8.DISABLED),
-                              o(e, u.bb8.DISABLED),
+                              (this.currentVideoAutoToggleState[e] = c.bb8.DISABLED),
+                              o(e, c.bb8.DISABLED),
                               this.startReenableBackoffTimer(e))
-                            : this.currentVideoAutoToggleState[e] === u.bb8.AUTO_PROBING &&
-                              ((this.currentVideoAutoToggleState[e] = u.bb8.AUTO_ENABLED),
+                            : this.currentVideoAutoToggleState[e] === c.bb8.AUTO_PROBING &&
+                              ((this.currentVideoAutoToggleState[e] = c.bb8.AUTO_ENABLED),
                               this.logger.info(
                                   `acceptable conditions reached, will reset and send a AUTO_ENABLED for user ${e}`,
                               ),
-                              o(e, u.bb8.AUTO_ENABLED)),
+                              o(e, c.bb8.AUTO_ENABLED)),
                         this.probingUserId === e && ((this.probingUserId = void 0), this.tryReenableQueue())));
         }
     }
@@ -111,9 +111,9 @@ class c {
             e in this.perUserFpsWindow &&
             (this.logger.info(`reenableVideo called for user ${e} - time = ${(0, r.tB)()}`),
             this.stateCleanupBeforeEnable(e),
-            (this.currentVideoAutoToggleState[e] = u.bb8.AUTO_PROBING),
+            (this.currentVideoAutoToggleState[e] = c.bb8.AUTO_PROBING),
             (this.probingUserId = e),
-            o(e, u.bb8.AUTO_PROBING),
+            o(e, c.bb8.AUTO_PROBING),
             !0)
         );
     }
@@ -134,7 +134,7 @@ class c {
             e in this.perUserFpsWindow ||
                 ((this.perUserFpsWindow[e] = []),
                 (this.prevFramesCodec[e] = -1),
-                (this.currentVideoAutoToggleState[e] = u.bb8.NONE),
+                (this.currentVideoAutoToggleState[e] = c.bb8.NONE),
                 (this.retryBackoffCache[e] = { lastBackoffTime: null, expBackoffFactor: 1 })));
     }
     deleteUser(e) {

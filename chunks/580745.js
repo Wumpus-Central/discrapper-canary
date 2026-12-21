@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(253932),
     o = n(596344);
 let d = {},
-    u = {};
-class c extends i.Ay.Store {
+    c = {};
+class u extends i.Ay.Store {
     initialize() {
         this.waitFor(o.A);
     }
@@ -31,15 +31,15 @@ class c extends i.Ay.Store {
         return null != t && null != t.messageId ? o.A.getMessage(e, t.messageId) : null;
     }
     getEditActionSource(e) {
-        return u[e];
+        return c[e];
     }
 }
-let _ = new c(r.h, {
+let _ = new u(r.h, {
     MESSAGE_START_EDIT: function (e) {
         let { channelId: t, messageId: n, content: i, source: r } = e,
             o = l.D_.getSetting(),
-            c = s.Ay.unparse(i, t);
-        ((d[t] = { channelId: t, messageId: n, textValue: c, richValue: (0, a.x7)(o ? c : i) }), (u[t] = r));
+            u = s.Ay.unparse(i, t);
+        ((d[t] = { channelId: t, messageId: n, textValue: u, richValue: (0, a.x7)(o ? u : i) }), (c[t] = r));
     },
     MESSAGE_UPDATE_EDIT: function (e) {
         let { channelId: t, textValue: n, richValue: i } = e,
@@ -50,14 +50,14 @@ let _ = new c(r.h, {
     MESSAGE_END_EDIT: function (e) {
         let { channelId: t } = e;
         if (null == t || null == d[t]) return !1;
-        (delete d[t], delete u[t]);
+        (delete d[t], delete c[t]);
     },
     MESSAGE_DELETE: function (e) {
         let { channelId: t, id: n } = e;
-        d[t]?.messageId === n && (delete d[t], delete u[t]);
+        d[t]?.messageId === n && (delete d[t], delete c[t]);
     },
     LOGOUT: function () {
-        ((d = {}), (u = {}));
+        ((d = {}), (c = {}));
     },
 });
 n.d(t, {}, { A: _ });

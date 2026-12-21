@@ -6,21 +6,21 @@ var i = n(435558),
     l = n(77729),
     o = n(626584),
     d = n(723702);
-let u = new o.A("ProgressBarManager"),
-    c = new (class {
+let c = new o.A("ProgressBarManager"),
+    u = new (class {
         taskID;
         setProgress(e, t) {
             if (!(0, d.xl)()) throw Error("cannot set progress from non-native");
             null != this.taskID && this.taskID !== e
-                ? u.warn(`${this.taskID} is already running. cannot set ${e}`)
+                ? c.warn(`${this.taskID} is already running. cannot set ${e}`)
                 : ((this.taskID = e), l.A.window.setProgressBar(t));
         }
         clearProgress(e) {
             if (!(0, d.xl)()) throw Error("cannot clear progress from non-native");
             null == this.taskID
-                ? u.warn("cannot clear progress. No current progress running.")
+                ? c.warn("cannot clear progress. No current progress running.")
                 : this.taskID !== e
-                  ? u.warn(`cannot clear progress of ${e} when ${this.taskID} is running`)
+                  ? c.warn(`cannot clear progress of ${e} when ${this.taskID} is running`)
                   : ((this.taskID = null), l.A.window.setProgressBar(-1));
         }
     })();
@@ -146,9 +146,9 @@ let B = new F(s.h, {
             o = !1;
         for (let e in i)
             for (let t in i[e]) {
-                let u = (0, h.gW)(e, t);
+                let c = (0, h.gW)(e, t);
                 if (
-                    ((n[u] = (function (e) {
+                    ((n[c] = (function (e) {
                         let {
                                 build_id: t,
                                 target_build_id: n,
@@ -156,8 +156,8 @@ let B = new F(s.h, {
                                 target_manifest_ids: a,
                                 application_id: s,
                                 branch_id: o,
-                                launch_commands: u,
-                                launch_options: c,
+                                launch_commands: c,
+                                launch_options: u,
                                 storage: _,
                                 install_path: E,
                                 installed_size: A,
@@ -178,12 +178,12 @@ let B = new F(s.h, {
                                 else if (((e = g.WTw.UP_TO_DATE), null != E)) {
                                     let e = l.A.fileManager.join(E, "content"),
                                         t = (0, f.O)();
-                                    if (null != c && 0 !== c.length) {
+                                    if (null != u && 0 !== u.length) {
                                         var m;
                                         for (let n of (t !== g.lM6.WIN64 ||
-                                            ((m = t), c.some((e) => e.platforms.includes(m))) ||
+                                            ((m = t), u.some((e) => e.platforms.includes(m))) ||
                                             (t = g.lM6.WIN32),
-                                        c))
+                                        u))
                                             if (n.platforms.includes(t)) {
                                                 let t,
                                                     { executable: i, name: r, working_dir: a } = n,
@@ -196,9 +196,9 @@ let B = new F(s.h, {
                                                     (p[r] = { ...n, id: r, fullExecutablePath: s, fullWorkingDir: t }),
                                                     null == T && (T = r));
                                             }
-                                    } else if (null != u) {
-                                        t === g.lM6.WIN64 && null == u[t] && (t = g.lM6.WIN32);
-                                        let n = u[t];
+                                    } else if (null != c) {
+                                        t === g.lM6.WIN64 && null == c[t] && (t = g.lM6.WIN32);
+                                        let n = c[t];
                                         if (null != n) {
                                             let { executable: i } = n,
                                                 r = "Default";
@@ -235,8 +235,8 @@ let B = new F(s.h, {
                                         stage: r,
                                         disk_progress: l,
                                         network_progress: d,
-                                        reader_progress: u,
-                                        progress: c,
+                                        reader_progress: c,
+                                        progress: u,
                                         total: _,
                                         paused: f,
                                     } = e.state,
@@ -261,8 +261,8 @@ let B = new F(s.h, {
                                     installedSize: A,
                                     diskProgress: l,
                                     networkProgress: d,
-                                    readerProgress: u,
-                                    progress: c,
+                                    readerProgress: c,
+                                    progress: u,
                                     total: _,
                                     paused: f,
                                     shouldPatch: I,
@@ -271,15 +271,15 @@ let B = new F(s.h, {
                         }
                         throw Error(`Invalid Dispatch State. state=${p}`);
                     })(i[e][t])),
-                    null != S[u])
+                    null != S[c])
                 ) {
-                    let e = k(n, u, P);
+                    let e = k(n, c, P);
                     e > 0 && w((O += e));
-                    let i = k(n, u, M);
+                    let i = k(n, c, M);
                     i > 0 && x((R += i));
-                    let r = k(n, u, U);
+                    let r = k(n, c, U);
                     if ((r > 0 && G((y += r)), a === t)) {
-                        let e = n[u];
+                        let e = n[c];
                         if (
                             !0 !== e.paused &&
                             (e.type === g.WTw.UNINSTALLING || e.type === g.WTw.INSTALLING || e.type === g.WTw.UPDATING)
@@ -290,7 +290,7 @@ let B = new F(s.h, {
                                 case g.OQC.VERIFYING:
                                 case g.OQC.REPAIRING:
                                 case g.OQC.POST_INSTALL_SCRIPTS:
-                                    (c.setProgress(
+                                    (u.setProgress(
                                         "dispatch_application_progress",
                                         (0, h.uA)(e.progress, e.total) / 100,
                                     ),
@@ -299,7 +299,7 @@ let B = new F(s.h, {
                     }
                 }
                 if (!v) {
-                    let i = l.A.fileManager.dirname(n[u].installPath);
+                    let i = l.A.fileManager.dirname(n[c].installPath);
                     (m.A.getInstallationPath(e, t) !== i &&
                         s.h.dispatch({
                             type: "DISPATCH_APPLICATION_ADD_TO_INSTALLATIONS",
@@ -308,7 +308,7 @@ let B = new F(s.h, {
                             installationPath: i,
                         }),
                         -1 === p.A.getQueuePosition(e, t) &&
-                            (n[u].type === g.WTw.INSTALLING || n[u].type === g.WTw.UPDATING) &&
+                            (n[c].type === g.WTw.INSTALLING || n[c].type === g.WTw.UPDATING) &&
                             E.A.hasApplication(e, t) &&
                             m.A.shouldBeInstalled(e, t) &&
                             s.h.dispatch({
@@ -319,7 +319,7 @@ let B = new F(s.h, {
                             }));
                 }
             }
-        (o || "dispatch_application_progress" !== c.taskID || c.clearProgress("dispatch_application_progress"),
+        (o || "dispatch_application_progress" !== u.taskID || u.clearProgress("dispatch_application_progress"),
             (S = n),
             (v = !0));
     },

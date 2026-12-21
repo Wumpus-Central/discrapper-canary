@@ -19,11 +19,11 @@ var i,
 let l = { ALL: new Set([1, 2, 3, 4, 5, 6, 7]), IS_ADULT_ONLY: new Set([]) },
     o = { ALL: new Set([1, 2, 3, 4, 5, 6]), IS_ADULT_ONLY: new Set([5]) },
     d = { ALL: new Set([1]), IS_ADULT: new Set([1]) },
-    u = {
+    c = {
         ALL: new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]),
         ADULT_THEMES: new Set([21]),
     },
-    c = { ALL: new Set([1, 2, 3, 4, 5]), IS_ADULT_ONLY: new Set([]) },
+    u = { ALL: new Set([1, 2, 3, 4, 5]), IS_ADULT_ONLY: new Set([]) },
     _ = { ALL: new Set([1, 2, 3, 4, 5, 6, 7]), IS_ADULT_ONLY: new Set([]) };
 var E = n(136722);
 let f = Object.freeze({
@@ -87,7 +87,7 @@ function m(e) {
                 null != L.agency_ratings.pegi &&
                     R.push(
                         ((n = L.agency_ratings.pegi),
-                        (h = c.IS_ADULT_ONLY.has(n.rating) ? s.Y.ADULT : s.Y.EVERYONE),
+                        (h = u.IS_ADULT_ONLY.has(n.rating) ? s.Y.ADULT : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_PEGI, status: h }),
                     ),
                 null != L.agency_ratings.gop &&
@@ -98,7 +98,7 @@ function m(e) {
                     ),
                 null != L.agency_ratings.igdb &&
                     R.push(
-                        ((T = (L.agency_ratings.igdb.themes ?? []).some((e) => u.ADULT_THEMES.has(e))
+                        ((T = (L.agency_ratings.igdb.themes ?? []).some((e) => c.ADULT_THEMES.has(e))
                             ? s.Y.ADULT
                             : s.Y.EVERYONE),
                         { source: a.AGENCY_CLASSIFICATION_IGDB, status: T }),

@@ -11,16 +11,16 @@ let o = (0, n(400845).Ay)({
     variations: { 1: { allowPlayStationStaging: !0 } },
 });
 var d = n(417869),
-    u = n(287809),
-    c = n(927813),
+    c = n(287809),
+    u = n(927813),
     _ = n(652215),
     E = n(650583);
 let f = { [_.fg2.INSTAGRAM]: ["1036753656588017764"] },
     A = new Map([[_.fg2.INSTAGRAM, new Date(2023, 1, 18).getTime()]]),
-    h = 30 * c.A.Millis.DAY;
+    h = 30 * u.A.Millis.DAY;
 function I(e) {
     let { forUserProfile: t } = e,
-        n = (0, s.bG)([u.default], () => u.default.getCurrentUser()),
+        n = (0, s.bG)([c.default], () => c.default.getCurrentUser()),
         i = o.useConfig({ location: "f2f7ef_1" }).allowPlayStationStaging;
     return (e) =>
         e.type === _.fg2.PLAYSTATION_STAGING

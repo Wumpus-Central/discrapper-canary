@@ -5,8 +5,8 @@ var i,
     l = n(486020),
     o = n(537975),
     d = n(652215),
-    u = (((i = {}).GUILD = "GUILD"), (i.APPLICATION = "APPLICATION"), (i.PACK = "PACK"), i);
-async function c(e) {
+    c = (((i = {}).GUILD = "GUILD"), (i.APPLICATION = "APPLICATION"), (i.PACK = "PACK"), i);
+async function u(e) {
     let t = null;
     try {
         let n = (
@@ -76,7 +76,7 @@ class _ extends s.A {
         return this.hasFeature(d.GuildFeatures.DISCOVERABLE);
     }
     static async getGuildFromEmojiId(e) {
-        let t = await c(e);
+        let t = await u(e);
         return null != t && t?.type === "GUILD" ? t.guild : null;
     }
     static _mapCommon(e) {
@@ -126,4 +126,4 @@ class E extends s.A {
         return new E({ id: e.id, name: e.name });
     }
 }
-n.d(t, {}, { GO: _, g_: c, rV: u });
+n.d(t, {}, { GO: _, g_: u, rV: c });

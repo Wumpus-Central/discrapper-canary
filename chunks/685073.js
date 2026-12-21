@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(287809),
     o = n(743981),
     d = n(652215);
-function u(e) {
+function c(e) {
     return null != e && e.identityEnabled ? { guildId: e.identityGuildId, tag: e.tag, badge: e.badge } : {};
 }
 n.d(
@@ -26,10 +26,10 @@ n.d(
                     },
                     [t, e],
                 ),
-                { tag: d, guildId: c } = u(void 0 !== n ? n : s?.primaryGuild);
-            return null != c && null != d && !o;
+                { tag: d, guildId: u } = c(void 0 !== n ? n : s?.primaryGuild);
+            return null != u && null != d && !o;
         },
-        Zo: u,
+        Zo: c,
         gC: function (e, t) {
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : o.Sl.SIZE_12;
             if (null == t) return;

@@ -5,8 +5,8 @@ var i = n(47167),
     l = n(863005),
     o = n(734057),
     d = n(808728),
-    u = n(696451),
-    c = n(317525),
+    c = n(696451),
+    u = n(317525),
     _ = n(71393),
     E = n(576705),
     f = n(994500),
@@ -25,7 +25,7 @@ function S(e, t, n, m) {
                 let [a, s] = e.slice(1).split("#", 2),
                     l = null != t ? _.A.getGuild(t) : null;
                 if (r && null == s && null != l) {
-                    for (let e of c.A.getSortedRoles(l.id))
+                    for (let e of u.A.getSortedRoles(l.id))
                         if (a === e.name) return { type: "roleMention", roleId: e.id, children: [{ text: "" }] };
                 }
                 if (i) {
@@ -34,7 +34,7 @@ function S(e, t, n, m) {
                     let i = (
                         e.isPrivate()
                             ? e.recipients
-                            : u.Ay.getMembers(t).map((e) => {
+                            : c.Ay.getMembers(t).map((e) => {
                                   let { userId: t } = e;
                                   return t;
                               })
@@ -55,16 +55,16 @@ function S(e, t, n, m) {
                 if (null == i) return null;
                 let l = i[1],
                     d = r.Ay.getDisambiguatedEmojiContext(t),
-                    u = (0, s.A)(d, l),
-                    c = null != n ? o.A.getChannel(n) : null;
-                return null == u || I.Ay.isEmojiFiltered({ emoji: u, channel: c, intention: T.EmojiIntention.CHAT })
+                    c = (0, s.A)(d, l),
+                    u = null != n ? o.A.getChannel(n) : null;
+                return null == c || I.Ay.isEmojiFiltered({ emoji: c, channel: u, intention: T.EmojiIntention.CHAT })
                     ? null
                     : {
                           type: "customEmoji",
                           emoji: {
-                              emojiId: u.id,
-                              name: "require_colons" in u && u.require_colons ? `:${u.name}:` : u.name,
-                              animated: !0 === u.animated,
+                              emojiId: c.id,
+                              name: "require_colons" in c && c.require_colons ? `:${c.name}:` : c.name,
+                              animated: !0 === c.animated,
                               jumboable: !1,
                           },
                           children: [{ text: "" }],

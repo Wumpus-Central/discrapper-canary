@@ -6,14 +6,14 @@ let s = 8 * n(927813).A.Millis.HOUR,
     l = new Map(),
     o = !1,
     d = null,
-    u = null,
-    c = Object.freeze({ userAffinities: [], lastFetched: 0 }),
-    _ = { ...c };
+    c = null,
+    u = Object.freeze({ userAffinities: [], lastFetched: 0 }),
+    _ = { ...u };
 function E() {
     ((l = new Map(
         _.userAffinities.filter((e) => !a.A.isBlockedOrIgnored(e.otherUserId)).map((e) => [e.otherUserId, e]),
     )),
-        null != d && ((u = l.get(d.otherUserId) ?? null), l.set(d.otherUserId, d)));
+        null != d && ((c = l.get(d.otherUserId) ?? null), l.set(d.otherUserId, d)));
 }
 class f extends i.Ay.PersistedStore {
     static displayName = "UserAffinitiesV2Store";
@@ -72,10 +72,10 @@ let A = new f(r.h, {
             ((d = t), l.set(t.otherUserId, t));
             return;
         }
-        (null != d && (null != u ? l.set(d.otherUserId, u) : l.delete(d.otherUserId), (u = null), (d = null)),
-            null != t && ((u = l.get(t.otherUserId) ?? null), (d = t), l.set(t.otherUserId, t)));
+        (null != d && (null != c ? l.set(d.otherUserId, c) : l.delete(d.otherUserId), (c = null), (d = null)),
+            null != t && ((c = l.get(t.otherUserId) ?? null), (d = t), l.set(t.otherUserId, t)));
     },
     LOGOUT: function () {
-        ((_ = { ...c }), (l = new Map()), (o = !1), (d = null), (u = null));
+        ((_ = { ...u }), (l = new Map()), (o = !1), (d = null), (c = null));
     },
 });

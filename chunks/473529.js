@@ -5,14 +5,14 @@ var i = n(164636),
     l = n(734057),
     o = n(71393),
     d = n(701785),
-    u = n(374084),
-    c = n(707167),
+    c = n(374084),
+    u = n(707167),
     _ = n(978165),
     E = n(652215),
     f = n(746080);
 function A(e, t) {
     let n = e.id,
-        i = !(0, u.jJ)(t.getSettings(n)),
+        i = !(0, c.jJ)(t.getSettings(n)),
         r = t.getEnabled(n);
     return i && e.features.has(E.GuildFeatures.COMMUNITY) && !(e.features.has(E.GuildFeatures.GUILD_ONBOARDING) && !r);
 }
@@ -47,7 +47,7 @@ n.d(
                         !!n?.features.has(E.GuildFeatures.COMMUNITY) &&
                         (a.A.isFullServerPreview(e)
                             ? A(n, d.h)
-                            : !!(0, c.A)(n) &&
+                            : !!(0, u.A)(n) &&
                               (t ||
                                   (function (e, t) {
                                       let n = t.getMutableGuildChannelsForGuild(e);

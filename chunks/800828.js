@@ -6,12 +6,12 @@ var i = n(855986),
     l = n(652215);
 let o = (e, t) => `${t}-${e}`,
     d = (e) => `application-id-${e}`,
-    u = (e) => `user-id-${e}`,
-    c = (e) => `relationship-type-${e}`,
+    c = (e) => `user-id-${e}`,
+    u = (e) => `relationship-type-${e}`,
     _ = new r.J(
         function (e) {
             let t = [];
-            return (t.push(d(e.applicationId)), t.push(u(e.id)), t.push(c(e.type)), t);
+            return (t.push(d(e.applicationId)), t.push(c(e.id)), t.push(u(e.type)), t);
         },
         (e) => `${e.since}`,
     ),
@@ -59,7 +59,7 @@ class m extends i.Ay.Store {
         return _.values(d(e), !0).filter((e) => e.type === l.eA$.FRIEND);
     }
     getGameRelationshipsForUser(e) {
-        return _.values(u(e), !0);
+        return _.values(c(e), !0);
     }
     getGameRelationshipsForUserByType(e, t) {
         return this.getGameRelationshipsForUser(e).filter((e) => e.type === t);
@@ -74,7 +74,7 @@ class m extends i.Ay.Store {
         return _;
     }
     getGameRelationshipsByType(e) {
-        return _.values(c(e), !0);
+        return _.values(u(e), !0);
     }
     getGameRelationshipsVersion() {
         return _.version;

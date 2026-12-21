@@ -6,8 +6,8 @@ var i,
     l = n(620632),
     o = n(765178),
     d = n(73153),
-    u = n(157559),
-    c = n(465532),
+    c = n(157559),
+    u = n(465532),
     _ = n(966608),
     E = n(732276),
     f = n(149468),
@@ -87,7 +87,7 @@ function W(e) {
         privateThreadMode: s,
         location: o,
         onThreadCreated: d,
-        useDefaultThreadName: u,
+        useDefaultThreadName: c,
         uploadHandler: f,
     } = e;
     return r.useCallback(
@@ -96,7 +96,7 @@ function W(e) {
             let N = null == n || e.length > 0 || (r?.length ?? 0) > 0 || (A?.length ?? 0) > 0,
                 C = V(i, s),
                 y = i.name ?? "";
-            if ("" === y && u) {
+            if ("" === y && c) {
                 let e = j(t, n);
                 y = "" !== e ? e : k.intl.string(k.t["7Xm5QI"]);
             }
@@ -120,8 +120,8 @@ function W(e) {
                     });
                 });
             (v.id !== b?.id &&
-                (c.A.clearDraft(t.id, R.C.ThreadSettings),
-                c.A.clearDraft(t.id, R.C.FirstThreadMessage),
+                (u.A.clearDraft(t.id, R.C.ThreadSettings),
+                u.A.clearDraft(t.id, R.C.FirstThreadMessage),
                 d?.(v),
                 N &&
                     ((h = v),
@@ -136,7 +136,7 @@ function W(e) {
                     (0, S.hs)(a.w.THREAD_CREATED))),
                 E.A.clearAll(t.id, R.C.FirstThreadMessage));
         },
-        [t, n, i, d, s, o, u, f],
+        [t, n, i, d, s, o, c, f],
     );
 }
 function Y(e, t, n, i, r) {
@@ -156,7 +156,7 @@ function K(e) {
         analyticsLocations: a,
         onThreadCreated: o,
         upload: d,
-        activityAction: u,
+        activityAction: c,
         applicationId: _,
         voiceChatEnabled: A,
     } = e;
@@ -179,8 +179,8 @@ function K(e) {
                     message: { content: e, sticker_ids: r, flags: 0 !== y ? y : void 0 },
                 },
                 w =
-                    null != u
-                        ? ((I = u),
+                    null != c
+                        ? ((I = c),
                           null == (T = null != (g = I.activity?.session_id) ? g : C.default.getSessionId())
                               ? null
                               : {
@@ -192,8 +192,8 @@ function K(e) {
                         : null;
             if (
                 (null != w &&
-                    null != u &&
-                    ((U.message.application_id = u.activity?.application_id), (U.message.activity = w)),
+                    null != c &&
+                    ((U.message.application_id = c.activity?.application_id), (U.message.activity = w)),
                 null != h && h.length > 0)
             )
                 try {
@@ -217,8 +217,8 @@ function K(e) {
                 else throw e;
             }
             return (
-                c.A.clearDraft(t.id, R.C.ThreadSettings),
-                c.A.clearDraft(t.id, R.C.FirstThreadMessage),
+                u.A.clearDraft(t.id, R.C.ThreadSettings),
+                u.A.clearDraft(t.id, R.C.FirstThreadMessage),
                 E.A.clearAll(t.id, R.C.FirstThreadMessage),
                 (0, p.Lj)({
                     guildId: t.guild_id,
@@ -240,7 +240,7 @@ function K(e) {
                 O
             );
         },
-        [t, n, i, o, a, d, u, A, _],
+        [t, n, i, o, a, d, c, A, _],
     );
 }
 async function $(e, t, i, r) {
@@ -249,19 +249,19 @@ async function $(e, t, i, r) {
     try {
         ((s = await r()),
             null == s.body
-                ? u.A.show({ title: k.intl.string(k.t.j2d6Km), body: k.intl.string(k.t.fEptJP) })
+                ? c.A.show({ title: k.intl.string(k.t.j2d6Km), body: k.intl.string(k.t.fEptJP) })
                 : (d.h.dispatch({ type: "SLOWMODE_RESET_COOLDOWN", slowmodeType: L.R.CreateThread, channelId: e.id }),
                   l && null != s.body.message && (0, S.hs)(a.w.FORUM_POST_CREATED),
                   d.h.dispatch({ type: "THREAD_CREATE_LOCAL", channelId: s.body.id }),
                   o.O.announce(k.intl.string(l ? k.t.zDAG2N : k.t.XkUoBb))));
     } catch (r) {
         if (r.body?.code === G.t02.TOO_MANY_THREADS)
-            u.A.show({
+            c.A.show({
                 title: l ? k.intl.string(k.t.vWNFkx) : k.intl.string(k.t["1KEdvB"]),
                 body: l ? k.intl.string(k.t.KGaiEK) : k.intl.string(k.t.P0wT5S),
             });
         else if (r.body?.code === G.t02.TOO_MANY_ANNOUNCEMENT_THREADS)
-            u.A.show({ title: k.intl.string(k.t["1KEdvB"]), body: k.intl.string(k.t.jDMxz2) });
+            c.A.show({ title: k.intl.string(k.t["1KEdvB"]), body: k.intl.string(k.t.jDMxz2) });
         else if (r.body?.code === G.t02.SLOWMODE_RATE_LIMITED) {
             let t = r.body.retry_after ?? 0;
             t > 0 &&
@@ -272,7 +272,7 @@ async function $(e, t, i, r) {
                     cooldownMs: t * b.A.Millis.SECOND,
                 });
         } else if (429 === r.status)
-            u.A.show({
+            c.A.show({
                 title: l ? k.intl.string(k.t.vWNFkx) : k.intl.string(k.t["1KEdvB"]),
                 body: k.intl.string(k.t.Whhv4w),
             });
@@ -284,19 +284,19 @@ async function $(e, t, i, r) {
                 if (r.body?.code === G.t02.EXPLICIT_CONTENT) {
                     let t = (0, T.m)();
                     if (null != r.body.attachments && r.body.attachments.length > 0) {
-                        var c;
+                        var u;
                         (d.h.dispatch({
                             type: "MESSAGE_EXPLICIT_CONTENT_FP_CREATE",
                             messageId: t,
                             channelId: e.id,
                             attachments: r.body.attachments,
                         }),
-                            (c = e.id),
+                            (u = e.id),
                             (0, I.mM)(async () => {
                                 let { default: e } = await Promise.all([n.e(328276), n.e(473384), n.e(666009)]).then(
                                     n.bind(n, 33216),
                                 );
-                                return (n) => (0, h.jsx)(e, { ...n, channelId: c, messageId: t });
+                                return (n) => (0, h.jsx)(e, { ...n, channelId: u, messageId: t });
                             }));
                     }
                 } else
@@ -317,7 +317,7 @@ async function $(e, t, i, r) {
                         }
                     }));
             });
-        } else u.A.show({ title: k.intl.string(k.t.j2d6Km), body: k.intl.string(k.t.fEptJP) });
+        } else c.A.show({ title: k.intl.string(k.t.j2d6Km), body: k.intl.string(k.t.fEptJP) });
     }
     let E = await new Promise((e, t) => {
         (null == s.body && t(),

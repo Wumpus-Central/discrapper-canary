@@ -5,8 +5,8 @@ var i = n(873298),
     l = n(47671),
     o = n(284016),
     d = n(973654),
-    u = n(413599),
-    c = n(253932),
+    c = n(413599),
+    u = n(253932),
     _ = n(594061),
     E = n(652215),
     f = n(185928);
@@ -59,13 +59,13 @@ n.d(
                             settings: e
                                 ? {}
                                 : {
-                                      inlineAttachmentMedia: c.X6.getSetting(),
-                                      inlineEmbedMedia: c.hD.getSetting(),
-                                      renderEmbeds: c.rs.getSetting(),
-                                      renderReactions: c.jW.getSetting(),
-                                      animateEmoji: c.Sf.getSetting(),
-                                      animateStickers: c.S0.getSetting(),
-                                      gifAutoPlay: c.kt.getSetting(),
+                                      inlineAttachmentMedia: u.X6.getSetting(),
+                                      inlineEmbedMedia: u.hD.getSetting(),
+                                      renderEmbeds: u.rs.getSetting(),
+                                      renderReactions: u.jW.getSetting(),
+                                      animateEmoji: u.Sf.getSetting(),
+                                      animateStickers: u.S0.getSetting(),
+                                      gifAutoPlay: u.kt.getSetting(),
                                   },
                         },
                     },
@@ -77,10 +77,10 @@ n.d(
                         await _.wc.updateAsync(
                             "appearance",
                             (e) => {
-                                ((e.theme = A(u.A.theme)),
+                                ((e.theme = A(c.A.theme)),
                                     (e.clientThemeSettings = h({
                                         backgroundGradientPresetId: l.A.gradientPreset?.id,
-                                        customUserThemeSettings: c.eh.getSetting()?.customUserThemeSettings,
+                                        customUserThemeSettings: u.eh.getSetting()?.customUserThemeSettings,
                                     })));
                             },
                             _.Sb.INFREQUENT_USER_ACTION,
@@ -96,12 +96,12 @@ n.d(
                             settings: e
                                 ? {}
                                 : {
-                                      theme: u.A.theme,
+                                      theme: c.A.theme,
                                       clientThemeSettings: {
                                           backgroundGradientPresetId: l.A.gradientPreset?.id,
-                                          customUserThemeSettings: c.eh.getSetting().customUserThemeSettings,
+                                          customUserThemeSettings: u.eh.getSetting().customUserThemeSettings,
                                       },
-                                      developerMode: c.Q_.getSetting(),
+                                      developerMode: u.Q_.getSetting(),
                                   },
                         },
                     },
@@ -152,13 +152,13 @@ n.d(
                         },
                     },
                 }));
-            let c = "system" === i ? f.Q_.ON : f.Q_.OFF;
+            let u = "system" === i ? f.Q_.ON : f.Q_.OFF;
             if (
                 (s.h.dispatch({
                     type: "UNSYNCED_USER_SETTINGS_UPDATE",
-                    settings: { useSystemTheme: null != r ? r : c },
+                    settings: { useSystemTheme: null != r ? r : u },
                 }),
-                u.A.isSameAsDeviceThemeEnabled() && (0, d.ZM)(!1),
+                c.A.isSameAsDeviceThemeEnabled() && (0, d.ZM)(!1),
                 o.A.shouldSync("appearance"))
             )
                 return _.wc.updateAsync(

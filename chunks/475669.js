@@ -7,17 +7,17 @@ let l = {},
 function d(e) {
     return (null == l[e] && (l[e] = { catalog: {}, instances: {}, instructions: {}, entitlements: {} }), l[e]);
 }
-function u(e, t) {
+function c(e, t) {
     return Object.values(t).reduce((e, t) => e + ((0, a.A)(t) ?? 0), 0);
 }
-function c(e) {
+function u(e) {
     let { guildId: t, gameServer: n } = e;
     if (null == t) return;
     let i = d(t);
     l = { ...l, [t]: { ...i, instances: { ...i.instances, [n.id]: (0, s.A)(n) } } };
 }
 function _(e, t) {
-    let n = u(e, t.entitlements);
+    let n = c(e, t.entitlements);
     l = { ...l, [e]: { ...t, appliedBoosts: n } };
 }
 class E extends i.Ay.PersistedStore {
@@ -90,11 +90,11 @@ let f = new E(r.h, {
     },
     GUILD_BOOST_ENTITLEMENTS_FETCH_SUCCESS: function (e) {
         let { guildId: t, unlockedGameServers: n } = e,
-            i = u(t, n);
+            i = c(t, n);
         l = { ...l, [t]: { ...d(t), entitlements: n, appliedBoosts: i } };
     },
-    GAME_SERVER_CREATE: c,
-    GAME_SERVER_UPDATE: c,
+    GAME_SERVER_CREATE: u,
+    GAME_SERVER_UPDATE: u,
     GAME_SERVER_DELETE: function (e) {
         let { guildId: t, gameServerId: n } = e;
         if (null == t) return;

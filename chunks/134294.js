@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(495867),
     o = n(528767),
     d = n(977997),
-    u = n(957658),
-    c = n(544105);
+    c = n(957658),
+    u = n(544105);
 let _ = [a.default, s.A, r.default, l.A, o.A, d.A];
 function E(e) {
     if (__OVERLAY__ || null != l.A.getChannelId() || null != r.default.getAwaitingRemoteSessionInfo()) return null;
@@ -17,7 +17,7 @@ function E(e) {
         if (
             t.includes(i) ||
             null == r.channelId ||
-            c.hv.has(o.A.getSessionById(i)?.clientInfo.os ?? "") ||
+            u.hv.has(o.A.getSessionById(i)?.clientInfo.os ?? "") ||
             (null != e && r.channelId !== e)
         )
             continue;
@@ -33,7 +33,7 @@ n.d(
         DA: function (e, t) {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
                 r = (0, i.bG)(_, () => E(t), [t]),
-                { enabled: a } = u.p.useConfig({ location: e }, { autoTrackExposure: null != r && n });
+                { enabled: a } = c.p.useConfig({ location: e }, { autoTrackExposure: null != r && n });
             return a ? r : null;
         },
         hW: E,

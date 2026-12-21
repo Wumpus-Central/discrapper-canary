@@ -10,8 +10,8 @@ var i,
         i);
 let o = 0,
     d = null,
-    u = {};
-class c extends r.Ay.Store {
+    c = {};
+class u extends r.Ay.Store {
     static displayName = "BuildOverrideStore";
     getCurrentBuildOverride() {
         return (
@@ -26,28 +26,28 @@ class c extends r.Ay.Store {
     getBuildOverride(e) {
         return (
             !(function (e) {
-                if (e in u) return;
+                if (e in c) return;
                 let t = (0, s.qU)(e);
                 if (null == t) {
-                    u = { ...u, [e]: { url: e, state: 3 } };
+                    c = { ...c, [e]: { url: e, state: 3 } };
                     return;
                 }
-                ((u = { ...u, [e]: { url: e, validatedURL: t.url, payload: String(t.payload), state: 1 } }),
+                ((c = { ...c, [e]: { url: e, validatedURL: t.url, payload: String(t.payload), state: 1 } }),
                     (0, s.k9)(t.url).then((t) => {
                         a.h.dispatch({ type: "BUILD_OVERRIDE_RESOLVED", url: e, override: t });
                     }));
             })(e),
-            u[e]
+            c[e]
         );
     }
     getBuildOverrides() {
-        return u;
+        return c;
     }
 }
-let _ = new c(a.h, {
+let _ = new u(a.h, {
     BUILD_OVERRIDE_RESOLVED: function (e) {
         let { url: t, override: n } = e;
-        u = { ...u, [t]: { ...u[t], state: null == n ? 3 : 2, override: n } };
+        c = { ...c, [t]: { ...c[t], state: null == n ? 3 : 2, override: n } };
     },
     CURRENT_BUILD_OVERRIDE_RESOLVED: function (e) {
         let { overrides: t } = e;

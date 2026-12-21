@@ -12,9 +12,9 @@ n.d(
         OverlayToggledClientSettingType: d,
         Q: async function (e, t, i) {
             let d = null != i ? a.A.getDetectableGame(i) : null,
-                { default: u } = await Promise.resolve().then(n.bind(n, 861862)),
-                c = u?.getMostRecentOverlayRenderMethod() ?? void 0,
-                _ = null != c ? l.Ue[c] : void 0;
+                { default: c } = await Promise.resolve().then(n.bind(n, 861862)),
+                u = c?.getMostRecentOverlayRenderMethod() ?? void 0,
+                _ = null != u ? l.Ue[u] : void 0;
             (__OVERLAY__ && (_ = l.Ue[l.Ue.Hook]),
                 s.default.track(o.HAw.OVERLAY_TOGGLED, {
                     enabled: e,

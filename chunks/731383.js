@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(309010),
     o = n(129230),
     d = n(189551),
-    u = n(307731),
-    c = n(652215);
+    c = n(307731),
+    u = n(652215);
 n.d(
     t,
     {},
@@ -20,9 +20,9 @@ n.d(
                 });
             return (
                 (0, r.Ay)(() => {
-                    ((0, d.K)(u.Vl.TrackOpenPopoutUsed),
+                    ((0, d.K)(c.Vl.TrackOpenPopoutUsed),
                         f ||
-                            o.default.track(c.HAw.OPEN_POPOUT, {
+                            o.default.track(u.HAw.OPEN_POPOUT, {
                                 type: _?.analyticsType ?? "Standard Emoji Popout",
                                 nonce: E,
                                 ...A,

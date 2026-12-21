@@ -5,8 +5,8 @@ var i = n(582128),
     l = n.n(s),
     o = n(613412),
     d = n(73153),
-    u = n(964486),
-    c = n(734057),
+    c = n(964486),
+    u = n(734057),
     _ = n(309010),
     E = n(967198),
     f = n(129230),
@@ -26,7 +26,7 @@ function p(e) {
             impression_type: r,
             location: (0, h.g$)(),
             ...(0, A.H$)(s),
-            ...(0, A.dI)(c.A.getChannel(l)),
+            ...(0, A.dI)(u.A.getChannel(l)),
             ...a,
         });
     t ? (0, h.eE)(null, null) : (null != i && null != r && ((0, f.Qe)(i, d), I(i, d)), (0, h.eE)(i, d));
@@ -47,25 +47,25 @@ n.d(
             function d() {
                 (o.current?.(), (o.current = void 0));
             }
-            function c() {
+            function u() {
                 let i = !a()(r.current, e);
                 i && (r.current = e);
-                let u = !a()(s.current, n);
-                if ((u && (s.current = n), !i && !u)) return;
+                let c = !a()(s.current, n);
+                if ((c && (s.current = n), !i && !c)) return;
                 d();
-                let c = { ...e, sequenceId: l()("impression_") };
+                let u = { ...e, sequenceId: l()("impression_") };
                 try {
-                    p(c, t.disableTrack, t.omitFromImpressionStack);
+                    p(u, t.disableTrack, t.omitFromImpressionStack);
                 } catch (e) {
-                    throw ((0, h.u5)(c), e);
+                    throw ((0, h.u5)(u), e);
                 }
-                t.omitFromImpressionStack || (o.current = () => (0, h.u5)(c));
+                t.omitFromImpressionStack || (o.current = () => (0, h.u5)(u));
             }
-            ((0, u.Ay)(() => {
-                t.trackOnInitialLoad && c();
+            ((0, c.Ay)(() => {
+                t.trackOnInitialLoad && u();
             }),
                 i.useEffect(() => {
-                    t.trackOnInitialLoad || c();
+                    t.trackOnInitialLoad || u();
                 }),
                 i.useEffect(
                     () => () => {

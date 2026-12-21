@@ -6,12 +6,12 @@ var i = n(620632),
     l = n(46653),
     o = n(894768),
     d = n(927813),
-    u = n(856383),
-    c = n(855986);
+    c = n(856383),
+    u = n(855986);
 let _ = d.A.Millis.HOUR,
     E = { lastReportedAtMs: null },
     f = E;
-class A extends c.Ay.PersistedStore {
+class A extends u.Ay.PersistedStore {
     static displayName = "FriendOnlineTimerStore";
     static persistKey = "FriendOnlineTimerStore";
     initialize() {
@@ -67,7 +67,7 @@ class T extends a.A {
                                 await i.Bo.post({ url: I.Rsh.USER_MEANINGFULLY_ONLINE, rejectWithError: !0 });
                             } catch (e) {
                                 if (!(e instanceof i.oh) || 429 !== e.status)
-                                    return void u.A.captureException(e, { tags: { app_context: "session_timer" } });
+                                    return void c.A.captureException(e, { tags: { app_context: "session_timer" } });
                             }
                             r.h.dispatch({ type: "FRIEND_ONLINE_TIMER_REPORTED", timestampMs: Date.now() });
                         })());

@@ -1,7 +1,7 @@
 let i, r, a, s, l, o, d;
 n(321073);
-var u = n(855986),
-    c = n(73153),
+var c = n(855986),
+    u = n(73153),
     _ = n(643501),
     E = n(787763),
     f = n(652896),
@@ -55,7 +55,7 @@ function F(e) {
     return null != t && (0, A.eo)(t, L.A, N.A, O.A, _.default)[0];
 }
 U();
-class B extends u.Ay.PersistedStore {
+class B extends c.Ay.PersistedStore {
     static displayName = "ApplicationStreamingStore";
     static persistKey = "ApplicationStreamingStore";
     initialize(e) {
@@ -155,7 +155,7 @@ class B extends u.Ay.PersistedStore {
             : { activeStreams: [], streamsByUserAndGuild: {}, rtcStreams: {}, streamerActiveStreamMetadatas: {} };
     }
 }
-let V = new B(c.h, {
+let V = new B(u.h, {
     MEDIA_ENGINE_SET_GO_LIVE_SOURCE: function (e) {
         let { settings: t, endReason: n, errorCode: r } = e;
         if (t?.desktopSettings != null || t?.cameraSettings != null || null == r) return !1;
@@ -204,7 +204,7 @@ let V = new B(c.h, {
         let { voiceStates: t } = e;
         return t.reduce((e, t) => {
             var n;
-            let { userId: i, guildId: a, channelId: s, sessionId: o, selfStream: d, discoverable: u } = t;
+            let { userId: i, guildId: a, channelId: s, sessionId: o, selfStream: d, discoverable: c } = t;
             if (d && null != s)
                 return (
                     null ==
@@ -214,7 +214,7 @@ let V = new B(c.h, {
                                 ownerId: i,
                                 guildId: a,
                                 channelId: s,
-                                discoverable: u,
+                                discoverable: c,
                             }).ownerId
                         ] && (r[n.ownerId] = {}),
                     (r[n.ownerId][n.guildId ?? "null"] = n),
@@ -226,14 +226,14 @@ let V = new B(c.h, {
                     s = T.default.getId(),
                     d = T.default.getSessionId();
                 if (i === s && o !== d && null != R.A.getChannelId()) return e;
-                let u =
+                let c =
                     ((t = !1),
                     l.forEach((e, n) => {
                         let r = (0, f.Iy)(n);
                         r.ownerId === i && (r.guildId ?? null) === (a ?? null) && (t = l.delete(n) || t);
                     }),
                     t);
-                return ((n = a ?? "null"), (r[i]?.[n] != null && (delete r[i][n], !0)) || u || e);
+                return ((n = a ?? "null"), (r[i]?.[n] != null && (delete r[i][n], !0)) || c || e);
             }
         }, !1);
     },
@@ -251,26 +251,26 @@ let V = new B(c.h, {
                 channelId: r,
                 pid: a,
                 sourceName: l,
-                sourceId: u,
-                sourceIcon: c,
+                sourceId: c,
+                sourceIcon: u,
                 previewDisabled: _,
             } = e,
             A = (0, f._z)({ streamType: t, guildId: n, channelId: r, ownerId: T.default.getId() });
-        u?.startsWith("prepicked:") && null == a && (a = o);
+        c?.startsWith("prepicked:") && null == a && (a = o);
         let h =
-            (u?.startsWith("prepicked:") && null != d
+            (c?.startsWith("prepicked:") && null != d
                 ? d
                 : null != a
                   ? E.Ay.getGameForPID(a)
-                  : null != u
+                  : null != c
                     ? (function (e) {
                           let t = E.Ay.getRunningGames().find((t) => (0, p.A)(e, t.windowHandle));
                           if (null != t || !e.startsWith("window:")) return t ?? null;
                           let n = m.A.getPidFromDesktopSource(e);
                           return null != n ? E.Ay.getGameForPID(n) : null;
-                      })(u)
+                      })(c)
                     : null) ?? null;
-        ((s[A] = { id: h?.id, pid: a, gamePid: h?.pid, sourceName: l, previewDisabled: _, sourceIcon: c, sourceId: u }),
+        ((s[A] = { id: h?.id, pid: a, gamePid: h?.pid, sourceName: l, previewDisabled: _, sourceIcon: u, sourceId: c }),
             i.delete(A),
             i.set(A, { streamType: t, guildId: n, channelId: r, ownerId: T.default.getId(), state: b.XYD.CONNECTING }));
     },
@@ -292,11 +292,11 @@ let V = new B(c.h, {
         delete a[r];
         let d = !1;
         o === b.H2B.STREAM_FULL && ((t = !l.has(r)), l.set(r, Date.now()), (d = t));
-        let u = i.get(r);
-        if (null == u) return d;
-        let c = b.XYD.ENDED;
-        if (s) c = b.XYD.RECONNECTING;
-        else if (o === b.H2B.UNAUTHORIZED) c = b.XYD.FAILED;
+        let c = i.get(r);
+        if (null == c) return d;
+        let u = b.XYD.ENDED;
+        if (s) u = b.XYD.RECONNECTING;
+        else if (o === b.H2B.UNAUTHORIZED) u = b.XYD.FAILED;
         else if (o === b.H2B.SAFETY_GUILD_RATE_LIMITED) {
             let { guildId: e } = (0, f.Iy)(r);
             (n
@@ -306,9 +306,9 @@ let V = new B(c.h, {
                     let { default: n } = t;
                     n(e);
                 }),
-                (c = b.XYD.ENDED));
-        } else u.state === b.XYD.FAILED && o === b.H2B.USER_REQUESTED && (c = b.XYD.FAILED);
-        (i.set(r, { ...u, state: c }), c === b.XYD.ENDED && v !== r && w(r));
+                (u = b.XYD.ENDED));
+        } else c.state === b.XYD.FAILED && o === b.H2B.USER_REQUESTED && (u = b.XYD.FAILED);
+        (i.set(r, { ...c, state: u }), u === b.XYD.ENDED && v !== r && w(r));
     },
     STREAM_CLOSE: function (e) {
         let { streamKey: t } = e;

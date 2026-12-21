@@ -7,8 +7,8 @@ var i = n(535558),
     o = n(435558),
     d = n(332874);
 n(321073);
-var u = n(780594),
-    c = n.n(u),
+var c = n(780594),
+    u = n.n(c),
     _ = n(64460),
     E = n(179026),
     f = n(775121),
@@ -46,7 +46,7 @@ function C(e) {
         if (null == N) {
             N = new Map();
             for (let e = 1; e < 256; e++) {
-                let t = String(c()({ type: "keydown", which: e }));
+                let t = String(u()({ type: "keydown", which: e }));
                 N.set(t, [...(N.get(t) ?? []), e]);
             }
         }

@@ -14,14 +14,14 @@ n.d(
             let [t, n] = i.useState(!1);
             return i.useCallback(
                 async (i) => {
-                    let u;
+                    let c;
                     if (null == i) return;
                     try {
-                        u = new URL(i);
+                        c = new URL(i);
                     } catch {
                         return;
                     }
-                    let c = await (async function (e) {
+                    let u = await (async function (e) {
                         if ("store.steampowered.com" === e.hostname && (await s.A.isProtocolRegistered(l))) {
                             let t = e.pathname.match(o)?.[1];
                             if (null != t) return `${l}://store/${t}`;
@@ -31,18 +31,18 @@ n.d(
                             if (null != t) return (0, a.b9)(decodeURIComponent(t));
                         }
                         return null;
-                    })(u);
+                    })(c);
                     if (
-                        (null != c && t && (c = null),
-                        u.searchParams.set("utm_source", "discord"),
-                        (i = u.toString()),
+                        (null != u && t && (u = null),
+                        c.searchParams.set("utm_source", "discord"),
+                        (i = c.toString()),
                         null != e)
                     )
                         e(i);
-                    else if (null != c) {
+                    else if (null != u) {
                         var _;
                         let e;
-                        ((_ = c),
+                        ((_ = u),
                             (e = setTimeout(() => n(!0), 5e3)),
                             window.addEventListener("blur", () => clearTimeout(e), { once: !0 }),
                             (0, r.A)(_));

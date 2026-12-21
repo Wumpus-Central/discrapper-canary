@@ -4,8 +4,8 @@ var a = n(855986),
     l = n(73153),
     o = n(723702),
     d = n(652215);
-let u = null,
-    c = null,
+let c = null,
+    u = null,
     _ = null;
 (0, o.xl)() &&
     (window.popupBridge = {
@@ -20,10 +20,10 @@ let u = null,
 class E extends a.Ay.Store {
     static displayName = "BraintreeStore";
     getClient() {
-        return u;
+        return c;
     }
     getPayPalClient() {
-        return c;
+        return u;
     }
     getVenmoClient() {
         return _;
@@ -35,11 +35,11 @@ class E extends a.Ay.Store {
 let f = new E(l.h, {
     BRAINTREE_CREATE_CLIENT_SUCCESS: function (e) {
         let { client: t } = e;
-        u = t;
+        c = t;
     },
     BRAINTREE_CREATE_PAYPAL_CLIENT_SUCCESS: function (e) {
         let { paypalClient: t } = e;
-        c = t;
+        u = t;
     },
     BILLING_POPUP_BRIDGE_CALLBACK: function (e) {
         let { paymentSourceType: t, state: n, path: r, query: a } = e;
@@ -52,7 +52,7 @@ let f = new E(l.h, {
         t === d.hes.PAYPAL && (i = n);
     },
     BRAINTREE_TEARDOWN_PAYPAL_CLIENT: function () {
-        c = null;
+        u = null;
     },
     BRAINTREE_CREATE_VENMO_CLIENT_SUCCESS: function (e) {
         let { venmoClient: t } = e;

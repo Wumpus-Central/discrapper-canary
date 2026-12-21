@@ -104,10 +104,10 @@ let o = {
         13: 340357,
         14: 728908,
     };
-function u() {
+function c() {
     return null;
 }
-function c(e) {
+function u(e) {
     return r.lazy(() =>
         (0, a.sq)({ createPromise: o[e], webpackId: d[e], name: `DynamicGraphic:${l[e]}` }).catch((t) => {
             let i = l[e],
@@ -117,26 +117,26 @@ function c(e) {
                     tags: { dynamic_graphic: i, dynamic_graphic_failure_reason: r },
                     extra: { originalError: String(t) },
                 }),
-                { default: u }
+                { default: c }
             );
         }),
     );
 }
 let _ = {
-    0: c(0),
-    1: c(1),
-    2: c(2),
-    3: c(3),
-    4: c(4),
-    5: c(5),
-    6: c(6),
-    7: c(7),
-    8: c(8),
-    9: c(9),
-    10: c(10),
-    11: c(11),
-    12: c(12),
-    13: c(13),
-    14: c(14),
+    0: u(0),
+    1: u(1),
+    2: u(2),
+    3: u(3),
+    4: u(4),
+    5: u(5),
+    6: u(6),
+    7: u(7),
+    8: u(8),
+    9: u(9),
+    10: u(10),
+    11: u(11),
+    12: u(12),
+    13: u(13),
+    14: u(14),
 };
 n.d(t, {}, { DynamicGraphicComponent: l, Q: _ });

@@ -5,9 +5,9 @@ var i = n(477900),
     l = n(866665),
     o = n(36075),
     d = n(315886);
-function u(e) {
-    let { color: t, colors: n, className: a, background: l = !0, hoverOverride: u } = e,
-        [c, _] = r.useState(!1),
+function c(e) {
+    let { color: t, colors: n, className: a, background: l = !0, hoverOverride: c } = e,
+        [u, _] = r.useState(!1),
         E = n?.primaryColor ?? t,
         {
             hasGradient: f,
@@ -79,7 +79,7 @@ function u(e) {
                       cx: "10",
                       cy: "10",
                       r: "5",
-                      fill: f ? `url(#${u || c ? I : h})` : E,
+                      fill: f ? `url(#${c || u ? I : h})` : E,
                   }),
               ],
           });
@@ -92,9 +92,9 @@ n.d(
             let { color: t, colors: n, className: r } = e,
                 { gradientStyle: a, gradientClassname: l } = (0, o.v5)({ colorStrings: n, roleStyle: "dot" });
             if (null == t && null == n) return null;
-            let u = null != n && null != n.primaryColor && null != n.secondaryColor,
-                c = { ...(u ? a : { backgroundColor: t ?? void 0 }) };
-            return (0, i.jsx)("span", { className: s()(d.Ni, r, { [l]: u }), style: c });
+            let c = null != n && null != n.primaryColor && null != n.secondaryColor,
+                u = { ...(c ? a : { backgroundColor: t ?? void 0 }) };
+            return (0, i.jsx)("span", { className: s()(d.Ni, r, { [l]: c }), style: u });
         },
         W: function (e) {
             let { color: t, colors: n, name: r, tooltip: a = !0 } = e;
@@ -103,9 +103,9 @@ n.d(
                 : a
                   ? (0, i.jsx)(l.m, {
                         __unsupportedReactNodeAsText: r,
-                        children: (0, i.jsx)("span", { "aria-hidden": !0, children: (0, i.jsx)(u, { ...e }) }),
+                        children: (0, i.jsx)("span", { "aria-hidden": !0, children: (0, i.jsx)(c, { ...e }) }),
                     })
-                  : (0, i.jsx)(u, { ...e });
+                  : (0, i.jsx)(c, { ...e });
         },
     },
 );

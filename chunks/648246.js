@@ -9,7 +9,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let { activity: t, onAction: n, variant: o = "secondary", size: d = "sm", ...u } = e;
+            let { activity: t, onAction: n, variant: o = "secondary", size: d = "sm", ...c } = e;
             return (0, s.A)(t)
                 ? (0, i.jsx)(r.$, {
                       variant: o,
@@ -21,7 +21,7 @@ n.d(
                           return window.open(null != e ? e : void 0);
                       },
                       fullWidth: !0,
-                      ...u,
+                      ...c,
                   })
                 : null;
         },

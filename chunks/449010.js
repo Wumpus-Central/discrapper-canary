@@ -2,8 +2,8 @@
     WM: () => er,
     dF: () => es,
     UA: () => eD,
-    Yb: () => ec,
-    lk: () => eu,
+    Yb: () => eu,
+    lk: () => ec,
     Zb: () => ev,
     g5: () => ed,
     Oy: () => ea,
@@ -44,8 +44,8 @@ var s = n(517846),
     l = n(620632),
     o = n(73153),
     d = n(181658),
-    u = n(157695),
-    c = n(438457),
+    c = n(157695),
+    u = n(438457),
     _ = n(144779),
     E = n(196979),
     f = n(107195),
@@ -139,7 +139,7 @@ let k = new (class {
     recordQuestRequestAttempt(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : null,
             i = Symbol(),
-            r = null != n ? (u.A.getAdDecisionsForPlacement(n)[0] ?? null) : null,
+            r = null != n ? (c.A.getAdDecisionsForPlacement(n)[0] ?? null) : null,
             a = {
                 timeoutId: setTimeout(() => {
                     let e = this.pendingRequests.get(i);
@@ -320,10 +320,10 @@ async function en() {
             a = t.body.quest_access_suspended_until,
             s = i.filter((e) => e.userStatus?.claimedAt != null || e.config.rewardsConfig.platforms.length > 0),
             d = n.map((e) => e.id),
-            u = i.map((e) => e.id),
-            c = d.filter((e) => !u.includes(e)),
+            c = i.map((e) => e.id),
+            u = d.filter((e) => !c.includes(e)),
             _ = s.map((e) => e.id),
-            E = u.filter((e) => !_.includes(e)),
+            E = c.filter((e) => !_.includes(e)),
             f = e.filter((e) => !_.includes(e));
         b.A.addBreadcrumb({
             category: "quests.fetch",
@@ -334,7 +334,7 @@ async function en() {
                 validCount: _.length,
                 validIds: _,
                 prevQuestIds: e,
-                droppedByConfigVersion: c,
+                droppedByConfigVersion: u,
                 droppedByPlatformFilter: E,
                 removedFromStore: f,
             },
@@ -395,7 +395,7 @@ var er =
 async function ea(e, t) {
     if (null != t.questContentCTA) {
         let n = t.questContentCTA;
-        (0, c.r)({
+        (0, u.r)({
             type: _.F.CLICK_INTERNAL,
             adCreativeType: a.p.QUEST,
             adCreativeId: e,
@@ -453,7 +453,7 @@ async function ed(e, t) {
         r = (0, z.vy)(t);
     if (i || !r) return;
     o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_BEGIN", questId: e, content: t });
-    let u = !1;
+    let c = !1;
     try {
         let i = (0, z.Gp)(t, e),
             r = (0, z.Kc)(e, t),
@@ -463,13 +463,13 @@ async function ed(e, t) {
         try {
             r !== X.K3 && (n.metadataSealed = (0, z.L4)(t, e) ?? null);
         } catch {}
-        let c = await l.Bo.post({ url: M.Rsh.QUESTS_DISMISS_CONTENT(e, t), body: d, rejectWithError: !1 });
-        ((u = !0),
-            o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_SUCCESS", dismissedQuestUserStatus: (0, B.tp)(c.body) }),
+        let u = await l.Bo.post({ url: M.Rsh.QUESTS_DISMISS_CONTENT(e, t), body: d, rejectWithError: !1 });
+        ((c = !0),
+            o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_SUCCESS", dismissedQuestUserStatus: (0, B.tp)(u.body) }),
             J.has(t) && (0, T.hs)(s.w.QUEST_DISMISSED, { quest_id: e }));
     } catch (r) {
         let i = new d.A(r);
-        if ((o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_FAILURE", error: i, questId: e }), !u && null != n))
+        if ((o.h.dispatch({ type: "QUESTS_DISMISS_CONTENT_FAILURE", error: i, questId: e }), !c && null != n))
             try {
                 (0, $.j)(e, a.p.QUEST, t, n)(i);
             } catch {
@@ -479,10 +479,10 @@ async function ed(e, t) {
             }
     }
 }
-function eu(e) {
+function ec(e) {
     o.h.dispatch({ type: "QUESTS_DISMISS_PROGRESS_TRACKING_FAILURE_NOTICE", streamKey: e });
 }
-async function ec(e) {
+async function eu(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1;
     try {
         let n = await l.Bo.post({ url: M.Rsh.QUESTS_PREVIEW_COMPLETE(e), body: { percent: t }, rejectWithError: !1 });
@@ -548,8 +548,8 @@ async function eg(e, t) {
     try {
         let s,
             d,
-            u = await (0, h.Ht)(),
-            c = await (0, A.sN)(),
+            c = await (0, h.Ht)(),
+            u = await (0, A.sN)(),
             _ = (0, g.pc)(),
             I = null != _ ? _() : [],
             p = R.Ay.getGuildsTree(),
@@ -559,8 +559,8 @@ async function eg(e, t) {
                 return t?.parentId == null || C.A.isFolderExpanded(t.parentId);
             }).slice(0, 100),
             N = new URLSearchParams({ placement: String(e) });
-        (u?.uuid != null && N.append("client_heartbeat_session_id", u.uuid),
-            null != c.uuid && N.append("client_ad_session_id", c.uuid),
+        (c?.uuid != null && N.append("client_heartbeat_session_id", c.uuid),
+            null != u.uuid && N.append("client_ad_session_id", u.uuid),
             T.forEach((e) => N.append("visible_guild_ids", e)));
         let L = (
                 await l.Bo.get({
@@ -678,8 +678,8 @@ async function eT(e, t, n) {
             n = r.join(","),
             i = await l.Bo.get({ url: M.Rsh.QUEST_EARNED_DECISION(n, t, e?.uuid), rejectWithError: !1 }),
             d = i.body.quests,
-            u = i.body.response_ttl_seconds,
-            c = new Map(
+            c = i.body.response_ttl_seconds,
+            u = new Map(
                 r.map((e) => {
                     let t = d?.[e];
                     return [e, null != t && (0, B.s2)(t) ? t : null];
@@ -687,10 +687,10 @@ async function eT(e, t, n) {
             );
         (o.h.dispatch({
             type: "QUESTS_FETCH_EARNED_QUEST_TO_DELIVER_SUCCESS",
-            serverQuests: c,
+            serverQuests: u,
             content: t,
             fetchedAt: a,
-            responseTtlSeconds: u,
+            responseTtlSeconds: c,
         }),
             w.recordEarnedRequestApiResponse(s, {
                 wasSuccessful: !0,
@@ -743,12 +743,12 @@ async function eO(e) {
 let eR = 5 * L.A.Millis.MINUTE;
 async function ey() {
     let e = j.p9.QUEST_HOME_BANNER_DESKTOP;
-    if (u.A.isFetchingAdToDeliverByPlacement(e) || !u.A.canRefreshAd(e)) return;
+    if (c.A.isFetchingAdToDeliverByPlacement(e) || !c.A.canRefreshAd(e)) return;
     let { enabled: t } = K.Y.getConfig({ location: X.rE.QUEST_HOME_HERO }, { autoTrackExposure: !1 });
     if (t) {
-        if ("focused" !== I.A.getState() || (0, f.sv)(u.A.getAdDecisionsForPlacement(e)[0])) return;
+        if ("focused" !== I.A.getState() || (0, f.sv)(c.A.getAdDecisionsForPlacement(e)[0])) return;
     } else {
-        let e = u.A.getLastFetchedQuestHomeHero();
+        let e = c.A.getLastFetchedQuestHomeHero();
         if (null != e && Date.now() - e <= eR) return;
     }
     let n = Date.now();
@@ -768,12 +768,12 @@ async function ey() {
         ).body;
         s.batch_ttl_seconds;
         let d = s.decisions?.[0] ?? null,
-            u = d?.creative ?? null,
-            c = null;
-        (null != u && u.creative_type === a.p.QUEST_HOME_HERO && (c = V(u)),
+            c = d?.creative ?? null,
+            u = null;
+        (null != c && c.creative_type === a.p.QUEST_HOME_HERO && (u = V(c)),
             o.h.dispatch({
                 type: "QUESTS_FETCH_QUEST_HOME_HERO_SUCCESS",
-                questHomeHero: c,
+                questHomeHero: u,
                 adDecisionData: {
                     ad_id: d?.ad_identifiers?.ad_id,
                     ad_set_id: d?.ad_identifiers?.ad_set_id,
@@ -808,11 +808,11 @@ async function eL(e) {
             r = (await l.Bo.get({ url: `${M.Rsh.QUESTS_CREATIVE_PREVIEW}?${i.toString()}`, rejectWithError: !1 })).body,
             s = r.decisions?.[0] ?? null,
             d = s?.creative ?? null,
-            u = null;
-        (null != d && d.creative_type === a.p.QUEST_HOME_HERO && (u = V(d)),
+            c = null;
+        (null != d && d.creative_type === a.p.QUEST_HOME_HERO && (c = V(d)),
             o.h.dispatch({
                 type: "QUESTS_FETCH_QUEST_HOME_HERO_SUCCESS",
-                questHomeHero: u,
+                questHomeHero: c,
                 adDecisionData: {
                     ad_id: s?.ad_identifiers?.ad_id,
                     ad_set_id: s?.ad_identifiers?.ad_set_id,
@@ -897,20 +897,20 @@ async function eD(e, t, n, i) {
                                 },
                                 rejectWithError: !1,
                             }),
-                            u = (0, B.Dv)(d.body);
+                            c = (0, B.Dv)(d.body);
                         return (
-                            0 === u.errors.length
+                            0 === c.errors.length
                                 ? o.h.dispatch({
                                       type: "QUEST_SERIES_CLAIM_REWARD_SUCCESS",
                                       heroId: e,
-                                      entitlements: u,
+                                      entitlements: c,
                                   })
                                 : o.h.dispatch({
                                       type: "QUEST_SERIES_CLAIM_REWARD_FAILURE",
                                       heroId: e,
-                                      error: u.errors,
+                                      error: c.errors,
                                   }),
-                            u
+                            c
                         );
                     } catch (n) {
                         let t = new d.A(n);

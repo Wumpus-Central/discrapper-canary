@@ -5,8 +5,8 @@ n.d(t, {
     R4: () => p,
     Uz: () => A,
     _V: () => f,
-    d1: () => u,
-    pR: () => c,
+    d1: () => c,
+    pR: () => u,
     wC: () => E,
 });
 var i = n(149468),
@@ -16,14 +16,14 @@ var i = n(149468),
     l = n(486020),
     o = n(577718),
     d = n(652215);
-function u(e) {
+function c(e) {
     return !!(null != e && "object" == typeof e && "id" in e) && (e.type === o.yZ.BACKGROUND || (e.type, !1));
 }
-function c(e) {
+function u(e) {
     return "number" == typeof e && e in o.ZQ;
 }
 function _(e) {
-    return c(e) ? o.wJ.includes(e) : !!u(e) && ((0, l.VI)(e.asset) || (0, l.q6)(e.asset));
+    return u(e) ? o.wJ.includes(e) : !!c(e) && ((0, l.VI)(e.asset) || (0, l.q6)(e.asset));
 }
 function E(e) {
     return null != e ? "Video Background" : "None";
@@ -31,7 +31,7 @@ function E(e) {
 function f(e) {
     return null == e
         ? "None"
-        : u(e)
+        : c(e)
           ? "Custom"
           : "blur" === e
             ? "Blur"
@@ -59,18 +59,18 @@ function f(e) {
 function A(e, t, n) {
     let l = a.A.getGuildId(),
         o = a.A.getChannelId(),
-        u = r.A.getChannel(o),
-        c = (0, i.JK)(l, o, !0);
+        c = r.A.getChannel(o),
+        u = (0, i.JK)(l, o, !0);
     s.default.track(d.HAw.VIDEO_EFFECT_UPDATED, {
         location: t,
         effect_type: E(e),
         effect_detail: f(e),
         effect_state: n,
         channel_id: o,
-        channel_type: u?.type,
+        channel_type: c?.type,
         guild_id: l,
-        voice_state_count: c.voice_state_count,
-        video_stream_count: c.video_stream_count,
+        voice_state_count: u.voice_state_count,
+        video_stream_count: u.video_stream_count,
         media_session_id: a.A.getMediaSessionId(),
         rtc_connection_id: a.A.getRTCConnectionId(),
         is_animated: _(e),
@@ -85,7 +85,7 @@ function I(e) {
 function p(e) {
     return null == e
         ? { oneofKind: void 0 }
-        : u(e)
+        : c(e)
           ? { oneofKind: "customAsset", customAsset: { id: e.id, assetHash: e.asset } }
           : "blur" === e
             ? { oneofKind: "blur", blur: { useBlur: !0 } }

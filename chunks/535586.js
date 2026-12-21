@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(287809);
 let o = null,
     d = null,
-    u = null,
     c = null,
+    u = null,
     _ = {},
     E = {},
     f = {},
@@ -22,8 +22,8 @@ class h extends i.Ay.Store {
         return {
             approx_seconds_since_last_notification: e(o),
             approx_seconds_since_last_mention: e(d),
-            approx_seconds_since_last_role_mention: e(u),
-            approx_seconds_since_last_everyone_mention: e(c),
+            approx_seconds_since_last_role_mention: e(c),
+            approx_seconds_since_last_everyone_mention: e(u),
         };
     }
     getStats(e) {
@@ -33,8 +33,8 @@ class h extends i.Ay.Store {
         return {
             approx_seconds_since_last_notification: t(o),
             approx_seconds_since_last_mention: t(d),
-            approx_seconds_since_last_role_mention: t(u),
-            approx_seconds_since_last_everyone_mention: t(c),
+            approx_seconds_since_last_role_mention: t(c),
+            approx_seconds_since_last_everyone_mention: t(u),
             approx_seconds_since_last_guild_notification: null == e ? null : t(_[e]),
             approx_seconds_since_last_guild_mention: null == e ? null : t(E[e]),
             approx_seconds_since_last_guild_role_mention: null == e ? null : t(A[e]),
@@ -47,7 +47,7 @@ let I = new h(r.h, {
         function e(e) {
             return null != e && Date.now() - e < 6e4;
         }
-        for (let t in (e(o) || (o = null), e(d) || (d = null), e(u) || (u = null), e(c) || (c = null), _))
+        for (let t in (e(o) || (o = null), e(d) || (d = null), e(c) || (c = null), e(u) || (u = null), _))
             e(_[t]) || delete _[t];
         for (let t in E) e(E[t]) || delete E[t];
         for (let t in A) e(A[t]) || delete A[t];
@@ -59,8 +59,8 @@ let I = new h(r.h, {
         ((o = a),
             null != t && (_[t] = a),
             n && ((d = a), null != t && (E[t] = a)),
-            i && ((u = a), null != t && (A[t] = a)),
-            r && ((c = a), null != t && (f[t] = a)));
+            i && ((c = a), null != t && (A[t] = a)),
+            r && ((u = a), null != t && (f[t] = a)));
     },
 });
 n.d(
@@ -73,17 +73,17 @@ n.d(
                 i = s.Ay.isSuppressEveryoneEnabled(t),
                 o = s.Ay.isSuppressRolesEnabled(t),
                 d = null != e.mentions && e.mentions.some((e) => e.id === n),
-                u = null == t || null == n ? null : a.Ay.getMember(t, n),
-                c =
+                c = null == t || null == n ? null : a.Ay.getMember(t, n),
+                u =
                     null != e.mention_roles &&
-                    null != u &&
-                    null != u.roles &&
-                    e.mention_roles.some((e) => u.roles.includes(e));
+                    null != c &&
+                    null != c.roles &&
+                    e.mention_roles.some((e) => c.roles.includes(e));
             r.h.dispatch({
                 type: "MESSAGE_NOTIFICATION_SHOWN",
                 guildId: t,
                 mentioned: d,
-                roleMentioned: c && !o,
+                roleMentioned: u && !o,
                 everyoneMentioned: !0 === e.mention_everyone && !i,
             });
         },

@@ -5,13 +5,13 @@ var i = n(852015),
     l = n(330287),
     o = n(991023),
     d = n(308588),
-    u = n(453360);
-class c extends s.G {
+    c = n(453360);
+class u extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.BillingSettingsBanner", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "body", kind: "scalar", T: 9 },
-            { no: 3, name: "asset", kind: "message", T: () => u.i },
+            { no: 3, name: "asset", kind: "message", T: () => c.i },
             { no: 4, name: "button", kind: "message", T: () => d.$J },
             { no: 5, name: "header_localized", kind: "message", T: () => o.X },
             { no: 6, name: "body_localized", kind: "message", T: () => o.X },
@@ -39,7 +39,7 @@ class c extends s.G {
                     a.body = e.string();
                     break;
                 case 3:
-                    a.asset = u.i.internalBinaryRead(e, e.uint32(), n, a.asset);
+                    a.asset = c.i.internalBinaryRead(e, e.uint32(), n, a.asset);
                     break;
                 case 4:
                     a.button = d.$J.internalBinaryRead(e, e.uint32(), n, a.button);
@@ -57,8 +57,8 @@ class c extends s.G {
                     let s = n.readUnknownField;
                     if ("throw" === s)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${r}) for ${this.typeName}`);
-                    let c = e.skip(r);
-                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, c);
+                    let u = e.skip(r);
+                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, u);
             }
         }
         return a;
@@ -66,7 +66,7 @@ class c extends s.G {
     internalBinaryWrite(e, t, n) {
         ("" !== e.header && t.tag(1, i.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(2, i.O0.LengthDelimited).string(e.body),
-            e.asset && u.i.internalBinaryWrite(e.asset, t.tag(3, i.O0.LengthDelimited).fork(), n).join(),
+            e.asset && c.i.internalBinaryWrite(e.asset, t.tag(3, i.O0.LengthDelimited).fork(), n).join(),
             e.button && d.$J.internalBinaryWrite(e.button, t.tag(4, i.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
                 o.X.internalBinaryWrite(e.headerLocalized, t.tag(5, i.O0.LengthDelimited).fork(), n).join(),
@@ -77,5 +77,5 @@ class c extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let _ = new c();
+let _ = new u();
 n.d(t, {}, { h: _ });

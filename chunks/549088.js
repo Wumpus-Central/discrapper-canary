@@ -8,18 +8,18 @@ var i = n(477900),
     l = n(492462),
     o = n(806163),
     d = n(855986),
-    u = n(62617),
-    c = n(380832);
+    c = n(62617),
+    u = n(380832);
 function _(e) {
     let { alt: t, ariaLabel: n, ariaHidden: a, role: s, width: l, height: o, className: d, style: _ } = e,
         E = r.useMemo(
-            () => (0, u.H)({ width: l, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: _ }),
+            () => (0, c.H)({ width: l, height: o, intrinsicWidth: 288, intrinsicHeight: 162, style: _ }),
             [l, o, _],
         );
     return (0, i.jsx)("img", {
         style: E,
-        src: c.A,
-        className: (0, u.Z)(d),
+        src: u.A,
+        className: (0, c.Z)(d),
         alt: t,
         "aria-label": n,
         "aria-hidden": a,
@@ -86,10 +86,10 @@ function w(e) {
                 }));
         }, [s, n?.id, t?.id]),
         o = m.h.getField("entrypoint"),
-        u = r.useCallback(() => {
+        c = r.useCallback(() => {
             (s?.(), O.default.track(D.HAw.OAUTH2_AUTHORIZE_SUCCESS_CLOSE_CLICKED, { application_id: n?.id }));
         }, [s, n?.id]),
-        c = window.location.pathname.startsWith(D.BVt.APPLICATION_DIRECTORY),
+        u = window.location.pathname.startsWith(D.BVt.APPLICATION_DIRECTORY),
         _ = r.useCallback(() => {
             n?.id != null &&
                 (s?.(),
@@ -102,11 +102,11 @@ function w(e) {
         E = (0, d.bG)([C.Ay, S.A], () => S.A.getChannel(C.Ay.getChannelId())),
         f = (0, d.bG)([N.A], () => N.A.can(D.xBc.SEND_MESSAGES, E)),
         A = null != t,
-        h = null == t && f && (!c || null != o),
+        h = null == t && f && (!u || null != o),
         I = [];
     return (
         (null != t || null != s) &&
-            (null != s && I.push({ variant: "secondary", text: v.intl.string(v.t.cpT0Cq), onClick: u }),
+            (null != s && I.push({ variant: "secondary", text: v.intl.string(v.t.cpT0Cq), onClick: c }),
             A &&
                 I.push({
                     variant: "primary",

@@ -5,15 +5,15 @@ var i = n(582128),
 let l = new WeakSet(),
     o = new Set(),
     d = new Set(),
-    u = 0;
-function c(e) {
+    c = 0;
+function u(e) {
     return (d.add(e), () => d.delete(e));
 }
 function _() {
-    return u;
+    return c;
 }
 function E() {
-    for (let e of ((u += 1), d)) e();
+    for (let e of ((c += 1), d)) e();
 }
 function f(e) {
     let { iframeId: t, proxyTicketRefreshing: n } = e.data,
@@ -26,7 +26,7 @@ n.d(
     {
         Fh: function (e, t) {
             return (
-                i.useSyncExternalStore(c, _),
+                i.useSyncExternalStore(u, _),
                 e.every((e) => {
                     if (!(0, s.x1)(e)) return !1;
                     let { loaded: n, waitingOnUser: i } = f(e);
@@ -38,7 +38,7 @@ n.d(
             l.has(e) || (l.add(e), E());
         },
         X7: function (e) {
-            return (i.useSyncExternalStore(c, _), f(e));
+            return (i.useSyncExternalStore(u, _), f(e));
         },
         hY: function (e, t) {
             o.has(e) !== t && (t ? o.add(e) : o.delete(e), E());

@@ -8,13 +8,13 @@ n.d(
     {
         A: function (e, t, n) {
             let l = arguments.length > 3 && void 0 !== arguments[3] && arguments[3],
-                { id: o, target: d, node: u, playing: c, scrollerRef: _, layout: E, width: f, height: A } = e,
+                { id: o, target: d, node: c, playing: u, scrollerRef: _, layout: E, width: f, height: A } = e,
                 h = "embed" === e.source.kind && null != f && null != A,
                 [I, p] = i.useState(!0),
                 m = i.useRef(void 0);
             return (
                 i.useLayoutEffect(() => {
-                    let i = c || e.retained,
+                    let i = u || e.retained,
                         l = i ? (_?.current ?? null) : null;
                     if (i && null == l) {
                         for (let e = d?.parentElement; null != e; e = e.parentElement)
@@ -26,12 +26,12 @@ n.d(
                     let I = null,
                         g = !1;
                     function T() {
-                        if (g || ((I = null), s.BC.isFrozen(u.element))) return;
+                        if (g || ((I = null), s.BC.isFrozen(c.element))) return;
                         if (null == d || !d.isConnected) return void p(!i);
-                        if (null == E && u.element.parentElement === d && null != t) {
+                        if (null == E && c.element.parentElement === d && null != t) {
                             let e = (0, a.bf)(t);
                             if (e.width > 0 && e.height > 0)
-                                if (c) {
+                                if (u) {
                                     let t = m.current ?? e;
                                     (0, r.Ny)(o, { ...t, ...(h && { width: f, height: A }), keepAspectRatio: n });
                                     return;
@@ -67,7 +67,7 @@ n.d(
                                 null != I && cancelAnimationFrame(I));
                         }
                     );
-                }, [o, d, u, t, c, e.retained, E, n, _, l, h, f, A]),
+                }, [o, d, c, t, u, e.retained, E, n, _, l, h, f, A]),
                 I
             );
         },

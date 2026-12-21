@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(574381),
     d = n(972347),
-    u = n(611599),
-    c = n(935172),
+    c = n(611599),
+    u = n(935172),
     _ = n(651139),
     E = n(70909);
 n(321073);
@@ -395,7 +395,7 @@ class W extends N.A {
     constructor(e, t, n) {
         (super(e, t),
             (this.videoSupported = n),
-            (this.logger = new u.Vy(`Connection(${e})`)),
+            (this.logger = new c.Vy(`Connection(${e})`)),
             this.logger.enableNativeLogger(!0));
     }
     static create(e, t, n, i) {
@@ -409,7 +409,7 @@ class W extends N.A {
         let r = i.createReplayConnection(
             "default",
             (t, r) => {
-                (n.on(c.y.Stats, n.handleStats),
+                (n.on(u.y.Stats, n.handleStats),
                     n.conn.setOnVideoCallback(n.handleVideo),
                     i.getCodecCapabilities((t) => {
                         let i = L(n.experimentFlags);
@@ -468,7 +468,7 @@ class W extends N.A {
             i = (i, r) => {
                 if (this.destroyed) return;
                 if (null != i && "" !== i) {
-                    (this.setConnectionState(O.$I.NO_ROUTE), this.emit(c.y.Error, i));
+                    (this.setConnectionState(O.$I.NO_ROUTE), this.emit(u.y.Error, i));
                     return;
                 }
                 if (null == r) throw Error("Invalid transport info");
@@ -500,10 +500,10 @@ class W extends N.A {
                                   })
                                 : []),
                         ];
-                        let u = new Map(o.map((e) => [e.name, e.encode]));
+                        let c = new Map(o.map((e) => [e.name, e.encode]));
                         ((this.initialCodecs = this.codecs.map((e) => ({
                             ...e,
-                            encode: "video" === e.type ? (u.get(e.name) ?? e.encode) : e.encode,
+                            encode: "video" === e.type ? (c.get(e.name) ?? e.encode) : e.encode,
                         }))),
                             this.logger.info(
                                 `Audio codecs: ${this.codecs.filter((e) => "audio" === e.type).map((e) => e.name)}`,
@@ -548,13 +548,13 @@ class W extends N.A {
                                         t.setOnSoundshareFailed?.(this.handleSoundshareFailed)),
                                     t.setOnMLSFailureCallback?.(this.handleMLSFailure),
                                     this.setConnectionState(O.$I.CONNECTED),
-                                    this.emit(c.y.Connected, a, {
+                                    this.emit(u.y.Connected, a, {
                                         address: s,
                                         port: l,
                                         mode: this.chooseEncryptionMode(e.modes, i),
                                         codecs: this.codecs,
                                     }),
-                                    this.on(c.y.Stats, this.handleStats));
+                                    this.on(u.y.Stats, this.handleStats));
                                 let r = this.getUserOptions();
                                 for (let e of (r.forEach((e) =>
                                     this.logger.info(
@@ -562,7 +562,7 @@ class W extends N.A {
                                     ),
                                 ),
                                 this.mergeUsers(r),
-                                this.emit(c.y.RemoteStreamsReady, r.length),
+                                this.emit(u.y.RemoteStreamsReady, r.length),
                                 Object.keys(this.localSpeakingFlags)))
                                     e !== this.userId && this.setSpeakingFlags(e, this.localSpeakingFlags[e]);
                             }));
@@ -587,16 +587,16 @@ class W extends N.A {
             t.setOnConnectionFailedCallback?.(this.handleConnectionFailed),
             t.setSecureFramesStateUpdateCallback?.((e) => {
                 (this.logger.info(`DAVE protocol state update: ${JSON.stringify(e)}`),
-                    this.emit(c.y.SecureFramesUpdate, e));
+                    this.emit(u.y.SecureFramesUpdate, e));
             }),
             t.setDesktopSourceStatusCallback?.((e) => {
                 "videohook_start" === e.type
-                    ? this.emit(c.y.VideoHookStart)
+                    ? this.emit(u.y.VideoHookStart)
                     : "videohook_stop" === e.type
-                      ? this.emit(c.y.VideoHookStop)
+                      ? this.emit(u.y.VideoHookStop)
                       : "videohook_initialize" === e.type
                         ? this.emit(
-                              c.y.VideoHookInitialize,
+                              u.y.VideoHookInitialize,
                               e.backend,
                               e.format,
                               e.framebufferFormat,
@@ -606,7 +606,7 @@ class W extends N.A {
                           )
                         : "screenshare_finish" === e.type
                           ? this.emit(
-                                c.y.ScreenshareFinish,
+                                u.y.ScreenshareFinish,
                                 e.screenshareFrames,
                                 e.videohookFrames,
                                 e.hybridDxgiFrames,
@@ -635,8 +635,8 @@ class W extends N.A {
                                 e.videohookBackend,
                             )
                           : "video_state" === e.type
-                            ? this.emit(c.y.VideoState, e.state)
-                            : e.type.startsWith("soundshare_") && this.emit(c.y.SoundshareTrace, e);
+                            ? this.emit(u.y.VideoState, e.state)
+                            : e.type.startsWith("soundshare_") && this.emit(u.y.SoundshareTrace, e);
             }),
             this.on("newListener", this.handleNewListenerNative));
     }
@@ -645,7 +645,7 @@ class W extends N.A {
         (this.conn.destroy(e),
             Object.keys(this.localSpeakingFlags)
                 .filter((e) => e !== this.userId)
-                .forEach((e) => this.emit(c.y.Speaking, e, O.ME.NONE, this.remoteAudioSSRCs[e])),
+                .forEach((e) => this.emit(u.y.Speaking, e, O.ME.NONE, this.remoteAudioSSRCs[e])),
             this.setConnectionState(O.$I.DISCONNECTED),
             super.destroy());
     }
@@ -810,33 +810,33 @@ class W extends N.A {
                                             }
                                         }
                                     });
-                                let { transport: d, clips: u } = s,
-                                    c = {};
+                                let { transport: d, clips: c } = s,
+                                    u = {};
                                 (null != d &&
-                                    ((c.availableOutgoingBitrate = d.sendBandwidth),
-                                    (c.ping = d.rtt),
-                                    (c.decryptionFailures = d.decryptionFailures),
-                                    null != d.routingFailures && (c.routingFailures = d.routingFailures),
-                                    (c.localAddress = d.localAddress),
-                                    (c.pacerDelay = d.pacerDelay),
-                                    null != d.receiverReports && (c.receiverReports = d.receiverReports),
-                                    (c.receiverBitrateEstimate = d.receiverBitrateEstimate),
-                                    (c.outboundBitrateEstimate = d.outboundBitrateEstimate),
-                                    (c.inboundBitrateEstimate = d.inboundBitrateEstimate ?? 0),
-                                    (c.packetsReceived = d.packetsReceived),
-                                    (c.packetsSent = d.packetsSent),
+                                    ((u.availableOutgoingBitrate = d.sendBandwidth),
+                                    (u.ping = d.rtt),
+                                    (u.decryptionFailures = d.decryptionFailures),
+                                    null != d.routingFailures && (u.routingFailures = d.routingFailures),
+                                    (u.localAddress = d.localAddress),
+                                    (u.pacerDelay = d.pacerDelay),
+                                    null != d.receiverReports && (u.receiverReports = d.receiverReports),
+                                    (u.receiverBitrateEstimate = d.receiverBitrateEstimate),
+                                    (u.outboundBitrateEstimate = d.outboundBitrateEstimate),
+                                    (u.inboundBitrateEstimate = d.inboundBitrateEstimate ?? 0),
+                                    (u.packetsReceived = d.packetsReceived),
+                                    (u.packetsSent = d.packetsSent),
                                     null != d.secureFramesProtocolVersion &&
-                                        (c.secureFramesProtocolVersion = d.secureFramesProtocolVersion),
-                                    (c.transportDelayMs = d.transportDelayMs),
-                                    (c.transportPacketCount = d.transportPacketCount)),
+                                        (u.secureFramesProtocolVersion = d.secureFramesProtocolVersion),
+                                    (u.transportDelayMs = d.transportDelayMs),
+                                    (u.transportPacketCount = d.transportPacketCount)),
                                     (d?.bytesReceived == null && (null == r || Number.isNaN(r))) ||
-                                        (c.bytesReceived = d?.bytesReceived ?? r ?? void 0),
+                                        (u.bytesReceived = d?.bytesReceived ?? r ?? void 0),
                                     (d?.bytesSent == null && (null == a || Number.isNaN(a))) ||
-                                        (c.bytesSent = d?.bytesSent ?? a ?? void 0));
+                                        (u.bytesSent = d?.bytesSent ?? a ?? void 0));
                                 let { screenshare: _, camera: E, audioDevice: f } = s;
                                 return {
                                     mediaEngineConnectionId: e,
-                                    transport: c,
+                                    transport: u,
                                     screenshare: _,
                                     camera:
                                         null != E
@@ -847,7 +847,7 @@ class W extends N.A {
                                                   capturedFramesStdev: E.capturedFramesStdev,
                                               }
                                             : null,
-                                    clips: u,
+                                    clips: c,
                                     audioDevice: f,
                                     rtp: { inbound: o, outbound: l },
                                 };
@@ -901,7 +901,7 @@ class W extends N.A {
             (this.conn.destroyUser(e), delete this.remoteAudioSSRCs[e], delete this.remoteVideoSSRCs[e]);
     }
     setSelfMute(e) {
-        ((this.selfMute = e), this.conn.setSelfMute(e), this.emit(c.y.Mute, e));
+        ((this.selfMute = e), this.conn.setSelfMute(e), this.emit(u.y.Mute, e));
     }
     getSelfMute() {
         return this.selfMute;
@@ -910,7 +910,7 @@ class W extends N.A {
         return this.selfDeaf;
     }
     setSelfDeaf(e) {
-        ((this.selfDeaf = e), this.conn.setSelfDeafen(e), this.emit(c.y.Deafen, e));
+        ((this.selfDeaf = e), this.conn.setSelfDeafen(e), this.emit(u.y.Deafen, e));
     }
     setSoundshareSource(e, t) {
         if ((this.soundshareId === e && this.soundshareSentSpeakingEvent) || this.context !== O.x.STREAM) return;
@@ -920,7 +920,7 @@ class W extends N.A {
             this.conn.setTransportOptions({ soundsharePid: n, soundshareEventDriven: !0, soundshareLoopback: t }));
     }
     setLocalMute(e, t) {
-        ((this.localMutes[e] = t), this.conn.setLocalMute(e, t), this.emit(c.y.LocalMute, e, t));
+        ((this.localMutes[e] = t), this.conn.setLocalMute(e, t), this.emit(u.y.LocalMute, e, t));
     }
     setUserPosition(e, t) {
         this.conn.setUserPosition?.(e, t);
@@ -938,7 +938,7 @@ class W extends N.A {
         this.conn.wasRemoteDisconnected?.();
     }
     setLocalVideoDisabled(e, t) {
-        ((this.disabledLocalVideos[e] = t), this.emit(c.y.LocalVideoDisabled, e, t));
+        ((this.disabledLocalVideos[e] = t), this.emit(u.y.LocalVideoDisabled, e, t));
     }
     setMinimumJitterBufferLevel(e) {
         this.minimumJitterBufferLevel = e;
@@ -1151,7 +1151,7 @@ class W extends N.A {
                 a = [...i].some((e) => !r.has(e));
             ((this.codecs = n),
                 t && a && (this.overrideCodecResetAt = performance.now()),
-                this.emit(c.y.VideoEncoderFallback, this.codecs));
+                this.emit(u.y.VideoEncoderFallback, this.codecs));
         }
     }
     setVideoBroadcast(e) {
@@ -1183,8 +1183,8 @@ class W extends N.A {
                     useVideoHook: l,
                     useGraphicsCaptureApiLevel: o,
                     useCaptureDeviceForEncode: d,
-                    useGraphicsCapture: u,
-                    useQuartzCapturer: c,
+                    useGraphicsCapture: c,
+                    useQuartzCapturer: u,
                     allowScreenCaptureKit: _,
                     videoHookStaleFrameTimeoutMs: E,
                     graphicsCaptureStaleFrameTimeoutMs: f,
@@ -1199,7 +1199,7 @@ class W extends N.A {
                 let [T, S] = null != r ? r.split(":") : ["", ""];
                 (null != r
                     ? this.logger.info(
-                          `capturing desktop (type: ${T}, handle: ${S}, use-video-hook: ${l.toString()}, use-graphics-capture: ${u?.toString()}, use-graphics-capture-api-level: ${o?.toString()}, use-capture-device-for-encode: ${d?.toString()}).`,
+                          `capturing desktop (type: ${T}, handle: ${S}, use-video-hook: ${l.toString()}, use-graphics-capture: ${c?.toString()}, use-graphics-capture-api-level: ${o?.toString()}, use-capture-device-for-encode: ${d?.toString()}).`,
                       )
                     : this.logger.info("capturing desktop (type: <stop>)."),
                     null != this.conn.setDesktopSourceWithOptions
@@ -1209,10 +1209,10 @@ class W extends N.A {
                                   type: T,
                                   sourceId: S,
                                   useVideoHook: l,
-                                  useGraphicsCapture: u,
+                                  useGraphicsCapture: c,
                                   useGraphicsCaptureApiLevel: o,
                                   useCaptureDeviceForEncode: d,
-                                  useQuartzCapturer: c,
+                                  useQuartzCapturer: u,
                                   allowScreenCaptureKit: _,
                                   videoHookStaleFrameTimeoutMs: E,
                                   graphicsCaptureStaleFrameTimeoutMs: f,
@@ -1268,7 +1268,7 @@ class W extends N.A {
                     (this.videoStreamParameters[l].maxFrameRate = n),
                     (this.videoStreamParameters[l].maxBitrate = i)),
                 this.emit(
-                    c.y.Video,
+                    u.y.Video,
                     this.userId,
                     null,
                     this.audioSSRC,
@@ -1484,31 +1484,31 @@ class W extends N.A {
         ((i = "boolean" == typeof t ? (t ? O.ME.VOICE : O.ME.NONE) : t), this.handleSpeakingFlags(e, i, n));
     };
     handleNativeMuteChanged = (e) => {
-        this.emit(c.y.NativeMuteChanged, e);
+        this.emit(u.y.NativeMuteChanged, e);
     };
     handleSpeakingFlags = (e, t, n) => {
         let i = this.localSpeakingFlags[e] ?? O.ME.NONE;
         if (this.experimentFlags.has(O.fd.SWALLOW_VOLUME_ONLY_SPEAKING_EVENTS) && i === t) return;
         this.localSpeakingFlags[e] = t;
         let r = e === this.userId ? this.audioSSRC : this.remoteAudioSSRCs[e];
-        (this.emit(c.y.Speaking, e, t, r, n),
+        (this.emit(u.y.Speaking, e, t, r, n),
             (t & O.ME.SOUNDSHARE) != 0 &&
                 !1 === this.soundshareSentSpeakingEvent &&
-                (this.emit(c.y.SoundshareSpeaking), (this.soundshareSentSpeakingEvent = !0)));
+                (this.emit(u.y.SoundshareSpeaking), (this.soundshareSentSpeakingEvent = !0)));
     };
     handleSpeakingWhileMuted = () => {
-        this.emit(c.y.SpeakingWhileMuted);
+        this.emit(u.y.SpeakingWhileMuted);
     };
     handlePing = (e, t, n) => {
-        this.emit(c.y.Ping, e);
+        this.emit(u.y.Ping, e);
     };
     handlePingTimeout = (e, t, n, i) => {
-        this.emit(c.y.PingTimeout, n, i > 0 ? i : 4e3);
+        this.emit(u.y.PingTimeout, n, i > 0 ? i : 4e3);
     };
     handleConnectionFailed = (e) => {
         if (this.destroyed) return;
         let t = `UDP endpoint retarget failed: ${e}`;
-        (this.setConnectionState(O.$I.NO_ROUTE), this.emit(c.y.Error, t));
+        (this.setConnectionState(O.$I.NO_ROUTE), this.emit(u.y.Error, t));
     };
     handleVideoEncoderFallback = (e) => {
         if (!this.videoEncoderFallbackPending) {
@@ -1520,7 +1520,7 @@ class W extends N.A {
                 (this.codecs = this.codecs
                     .map((t) => ((e === t.name || ("AV1" === t.name && "AV1X" === e)) && (t.encode = !1), t))
                     .filter((e) => "video" !== e.type || !1 !== e.encode || !1 !== e.decode)),
-                this.emit(c.y.VideoEncoderFallback, this.codecs),
+                this.emit(u.y.VideoEncoderFallback, this.codecs),
                 (this.videoEncoderFallbackPending = !0));
         }
     };
@@ -1531,10 +1531,10 @@ class W extends N.A {
             (this.codecs = this.codecs
                 .map((t) => ((e === t.name || ("AV1" === t.name && "AV1X" === e)) && (t.decode = !1), t))
                 .filter((e) => "video" !== e.type || !1 !== e.encode || !1 !== e.decode)),
-            this.emit(c.y.VideoDecoderFallback, this.codecs));
+            this.emit(u.y.VideoDecoderFallback, this.codecs));
     };
     handleVideoCodecError = (e) => {
-        this.emit(c.y.VideoCodecError, e);
+        this.emit(u.y.VideoCodecError, e);
     };
     handleVideo = (e, t, n, i) => {
         let r = I()(this.videoStreamParameters);
@@ -1558,7 +1558,7 @@ class W extends N.A {
                   : (this.remoteVideoSSRCs[e] = [t])),
             (this.videoStreamParameters = r),
             this.emit(
-                c.y.Video,
+                u.y.Video,
                 e,
                 null != n && "" !== n ? n : null,
                 e === this.userId ? this.audioSSRC : this.remoteAudioSSRCs[e],
@@ -1568,38 +1568,38 @@ class W extends N.A {
             ));
     };
     handleFirstFrame = (e, t, n) => {
-        this.emit(c.y.FirstFrame, e, t, n);
+        this.emit(u.y.FirstFrame, e, t, n);
     };
     handleFirstFrameStats = (e) => {
-        this.emit(c.y.FirstFrameStats, e);
+        this.emit(u.y.FirstFrameStats, e);
     };
     handleFirstFrameEncryptedStats = (e) => {
-        this.emit(c.y.FirstFrameEncryptedStats, e);
+        this.emit(u.y.FirstFrameEncryptedStats, e);
     };
     handleNoInput = (e) => {
-        this.emit(c.y.Silence, !e);
+        this.emit(u.y.Silence, !e);
     };
     handleDesktopSourceEnded = (e, t) => {
-        this.emit(c.y.DesktopSourceEnd, e, t);
+        this.emit(u.y.DesktopSourceEnd, e, t);
     };
     handleSoundshare = (e) => {
         e &&
             ((this.soundshareActive = !0),
             this.conn.setTransportOptions({ encodingVoiceBitRate: Math.max(128e3, this.voiceBitrate) }),
-            this.emit(c.y.SoundshareAttached));
+            this.emit(u.y.SoundshareAttached));
     };
     handleSoundshareFailed = (e, t, n) => {
-        this.emit(c.y.SoundshareFailed, { failureCode: e, failureReason: t, willRetry: n });
+        this.emit(u.y.SoundshareFailed, { failureCode: e, failureReason: t, willRetry: n });
     };
     handleSoundshareEnded = () => {
         ((this.soundshareActive = !1),
             this.destroyed || this.conn.setTransportOptions({ encodingVoiceBitRate: this.voiceBitrate }));
     };
     handleNewListenerNative = (e) => {
-        e === c.y.ConnectionStateChange && this.emit(e, this.connectionState);
+        e === u.y.ConnectionStateChange && this.emit(e, this.connectionState);
     };
     handleStats = (e) => {
-        if (this.connectionState === O.$I.DISCONNECTED) return void this.off(c.y.Stats, this.handleStats);
+        if (this.connectionState === O.$I.DISCONNECTED) return void this.off(u.y.Stats, this.handleStats);
         if (null != e) {
             if (null != this.stats) {
                 let t = T()(
@@ -1614,10 +1614,10 @@ class W extends N.A {
                     ),
                     i = t.sent - n.sent,
                     r = t.lost - n.lost;
-                if (0 === i) this.emit(c.y.OutboundLossRate, 0);
+                if (0 === i) this.emit(u.y.OutboundLossRate, 0);
                 else if (i > 0 && r >= 0) {
                     let e = A()(r / (i + r), 0, 1);
-                    this.emit(c.y.OutboundLossRate, 100 * e);
+                    this.emit(u.y.OutboundLossRate, 100 * e);
                 }
                 let a = e.rtp.outbound.filter((e) => "audio" === e.type)[0],
                     s = this.stats.rtp.outbound.filter((e) => "audio" === e.type)[0];
@@ -1638,8 +1638,8 @@ class W extends N.A {
                         ) {
                             let e = a.noiseCancellerProcessTime - s.noiseCancellerProcessTime;
                             e / t > 8
-                                ? this.emit(c.y.NoiseCancellationError, O.CO.KRISP_CPU_OVERUSE)
-                                : 0 === e && this.emit(c.y.NoiseCancellationError, O.CO.KRISP_FAILED);
+                                ? this.emit(u.y.NoiseCancellationError, O.CO.KRISP_CPU_OVERUSE)
+                                : 0 === e && this.emit(u.y.NoiseCancellationError, O.CO.KRISP_FAILED);
                         }
                         this.inputMode === O.TB.VOICE_ACTIVITY &&
                             this.vadAutoThreshold &&
@@ -1648,7 +1648,7 @@ class W extends N.A {
                             null != a.voiceActivityDetectorProcessTime &&
                             null != s.voiceActivityDetectorProcessTime &&
                             (a.voiceActivityDetectorProcessTime - s.voiceActivityDetectorProcessTime) / e > 4 &&
-                            this.emit(c.y.VoiceActivityDetectorError, O.CO.KRISP_VAD_CPU_OVERUSE);
+                            this.emit(u.y.VoiceActivityDetectorError, O.CO.KRISP_VAD_CPU_OVERUSE);
                     }
                 }
             }
@@ -1714,10 +1714,10 @@ class W extends N.A {
         this.conn.presentDesktopSourcePicker?.(e);
     }
     handleMLSFailure = (e, t) => {
-        this.emit(c.y.MLSFailure, e, t);
+        this.emit(u.y.MLSFailure, e, t);
     };
     mergeUsers(e) {
-        (this.conn.mergeUsers(e), this.emit(c.y.UsersMerged, e));
+        (this.conn.mergeUsers(e), this.emit(u.y.UsersMerged, e));
     }
 }
 function Y(e, t) {
@@ -1730,8 +1730,8 @@ function Y(e, t) {
                 name: l,
                 index: o,
                 facing: d,
-                hardwareId: u,
-                containerId: c,
+                hardwareId: c,
+                containerId: u,
                 effects: _,
                 macosTransportType: E,
                 windowsEndpointFormFactor: f,
@@ -1752,8 +1752,8 @@ function Y(e, t) {
                     originalName: l,
                     originalId: a,
                     facing: d,
-                    hardwareId: u,
-                    containerId: c,
+                    hardwareId: c,
+                    containerId: u,
                     effects: _,
                     macosTransportType: E,
                     windowsEndpointFormFactor: f,
@@ -1788,7 +1788,7 @@ var z = n(477900),
     q = n(503698),
     Q = n.n(q),
     J = n(229209);
-let Z = new u.Vy("DirectVideo");
+let Z = new c.Vy("DirectVideo");
 function ee(e) {
     return (function (e, t) {
         let {
@@ -1801,17 +1801,17 @@ function ee(e) {
                 className: o,
                 ...d
             } = e,
-            u = X.useRef(null),
             c = X.useRef(null),
+            u = X.useRef(null),
             _ = X.useRef({ width: 0, height: 0 }),
             E = X.useRef({ streamId: n, paused: i, onReady: r, onResize: a, onContainerResized: t });
         return (
             X.useLayoutEffect(() => {
-                let { current: e } = u,
+                let { current: e } = c,
                     t = new (e?.ownerDocument?.defaultView ?? window).ResizeObserver((e) => {
                         if (s)
                             for (let t of e) {
-                                if (t.target !== c.current) continue;
+                                if (t.target !== u.current) continue;
                                 let e = window.devicePixelRatio * t.target.clientWidth,
                                     n = window.devicePixelRatio * t.target.clientHeight;
                                 E.current.onContainerResized?.(E.current.streamId, e, n);
@@ -1825,12 +1825,12 @@ function ee(e) {
                         (n.autoplay = !0),
                         (n.muted = !0),
                         n.addEventListener("pause", function () {
-                            E.current.paused || c.current?.play();
+                            E.current.paused || u.current?.play();
                         }),
                         n.addEventListener("resize", function () {
                             let { width: e, height: t } = _.current,
-                                n = c.current?.videoWidth ?? 0,
-                                i = c.current?.videoHeight ?? 0;
+                                n = u.current?.videoWidth ?? 0,
+                                i = u.current?.videoHeight ?? 0;
                             if (e !== n || t !== i) {
                                 let e = { width: n, height: i };
                                 (E.current.onResize?.(e), (_.current = e));
@@ -1848,15 +1848,15 @@ function ee(e) {
                         e.appendChild(n),
                         t.disconnect(),
                         t.observe(n),
-                        (c.current = n));
+                        (u.current = n));
                 }
             }, [s]),
-            X.useLayoutEffect(() => (l?.(c.current), () => l?.(null)), [l]),
+            X.useLayoutEffect(() => (l?.(u.current), () => l?.(null)), [l]),
             X.useEffect(() => {
                 ((E.current.streamId = n), (E.current.paused = i), (E.current.onReady = r), (E.current.onResize = a));
             }),
             X.useEffect(() => {
-                let e = c.current;
+                let e = u.current;
                 if (null != e)
                     if (i) null != e.srcObject && (e.srcObject = null);
                     else {
@@ -1870,7 +1870,7 @@ function ee(e) {
                         );
                     }
             }, [i, n]),
-            (0, z.jsx)("div", { className: Q()("media-engine-video", o), ref: u, ...d })
+            (0, z.jsx)("div", { className: Q()("media-engine-video", o), ref: c, ...d })
         );
     })(e, ee.onContainerResized);
 }
@@ -1902,7 +1902,7 @@ class er extends d.A {
     codecSurvey = null;
     clipsRecordingEventContext = { id: "", soundshareId: 0, applicationName: "" };
     clipsRecordingEventHandlerRegistered = !1;
-    logger = new u.Vy("MediaEngineNative");
+    logger = new c.Vy("MediaEngineNative");
     constructor() {
         var e;
         let t;
@@ -2083,14 +2083,14 @@ class er extends d.A {
         (0, P.$b)(B.EXPERIMENT_CONFIG) || (n.experiments = void 0);
         let i = W.create(e, t, n, (n.videoSupported ?? !0) && this.supports(O.O5.VIDEO));
         return (
-            i.on(c.y.Destroy, (e) => {
+            i.on(u.y.Destroy, (e) => {
                 (this.connections.delete(e),
                     this.connectionsEmpty() && ((0, P.i0)(O.E6.NORMAL), (0, P.lE)().setNativeThreadsPriority?.(0)));
             }),
-            i.on(c.y.Connected, () => {
+            i.on(u.y.Connected, () => {
                 i.setVideoBroadcast(this.shouldConnectionBroadcastVideo(i));
             }),
-            i.on(c.y.Silence, (e) => {
+            i.on(u.y.Silence, (e) => {
                 this.emit(_.b.Silence, e);
             }),
             this.connections.add(i),
@@ -2237,8 +2237,8 @@ class er extends d.A {
                 useVideoHook: l,
                 useGraphicsCapture: o,
                 useQuartzCapturer: d,
-                allowScreenCaptureKit: u,
-                hdrCaptureMode: c,
+                allowScreenCaptureKit: c,
+                hdrCaptureMode: u,
                 videoHookAllowDx12: _,
                 minCaptureWidth: E,
                 minCaptureHeight: f,
@@ -2249,8 +2249,8 @@ class er extends d.A {
                 useVideoHook: l,
                 useGraphicsCapture: o,
                 useQuartzCapturer: d,
-                allowScreenCaptureKit: u,
-                hdrCaptureMode: c,
+                allowScreenCaptureKit: c,
+                hdrCaptureMode: u,
                 videoHookAllowDx12: _,
                 soundshareLoopback: s,
                 frameRate: n,
@@ -2425,8 +2425,8 @@ class er extends d.A {
                     metadata: l,
                     thumbnailMs: o,
                     startMs: d,
-                    endMs: u,
-                    trimStartMs: c,
+                    endMs: c,
+                    trimStartMs: u,
                     trimEndMs: _,
                     userId: E,
                 } = e,
@@ -2445,12 +2445,12 @@ class er extends d.A {
             }
             f
                 ? null != t.saveClipForUserWithTime
-                    ? t.saveClipForUserWithTime(E, s, l, d ?? null, u ?? null, c ?? null, _ ?? null, h, a, o)
+                    ? t.saveClipForUserWithTime(E, s, l, d ?? null, c ?? null, u ?? null, _ ?? null, h, a, o)
                     : (0, P.$b)(B.CLIPS_THUMBNAIL)
                       ? t.saveClipForUser?.(E, s, l, A, a, o)
                       : t.saveClipForUser?.(E, s, l, A, a)
                 : null != t.saveClipWithTime
-                  ? t.saveClipWithTime(s, l, d ?? null, u ?? null, c ?? null, _ ?? null, h, a, o)
+                  ? t.saveClipWithTime(s, l, d ?? null, c ?? null, u ?? null, _ ?? null, h, a, o)
                   : (0, P.$b)(B.CLIPS_THUMBNAIL)
                     ? t.saveClip?.(s, l, A, a, o)
                     : t.saveClip?.(s, l, A, a);
@@ -2619,7 +2619,7 @@ class er extends d.A {
         let n = W.createReplay(e, t);
         return null == n
             ? null
-            : (n.on(c.y.Destroy, (e) => {
+            : (n.on(u.y.Destroy, (e) => {
                   (this.connections.delete(e), this.connectionsEmpty() && (0, P.i0)(O.E6.NORMAL));
               }),
               this.connections.add(n),

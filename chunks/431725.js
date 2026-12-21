@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => u, Ne: () => E, j0: () => c, Bs: () => _ });
+n.d(t, { Ay: () => c, Ne: () => E, j0: () => u, Bs: () => _ });
 var i = n(855986),
     r = n(181079),
     a = n(5180);
@@ -11,11 +11,11 @@ let s = (0, n(945810).mj)({
 var l = n(648787),
     o = n(967198),
     d = n(652215);
-function u(e) {
+function c(e) {
     let t = (0, i.bG)([o.A], () => o.A.getGuildId());
     return null != t ? t : e.getGuildId();
 }
-function c(e) {
+function u(e) {
     let t = (0, l.Qp)(o.A.getGuildId());
     return null != t && t.channels.containsChannel(e) ? t.identity.id : e.getGuildId();
 }
@@ -30,5 +30,5 @@ function _(e, t) {
     );
 }
 function E(e, t) {
-    return _(e, t) ? d.YYv : c(e);
+    return _(e, t) ? d.YYv : u(e);
 }

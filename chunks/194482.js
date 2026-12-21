@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(366811),
     o = n(309010),
     d = n(711014),
-    u = n(619921),
-    c = n(265422),
+    c = n(619921),
+    u = n(265422),
     _ = n(652215);
 let E = r().throttle(function () {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 1,
@@ -20,10 +20,10 @@ let E = r().throttle(function () {
             return -1 === n ? -2 : n;
         })(t);
     if ((-1 !== (n += e) || (0, s.J)() || (n += e), -3 === n && (n = t.length - 1), n >= t.length || -2 === n))
-        return void (0, c.a)(u.A.getHomeLink());
+        return void (0, u.a)(c.A.getHomeLink());
     let i = -1 === n ? _.YYv : t[n],
         r = o.Ay.getChannelId(i);
-    (0, c.i)(i, r === i ? null : r, !1);
+    (0, u.i)(i, r === i ? null : r, !1);
 }, 50);
 var f = n(114129),
     A = n(442325),

@@ -5,7 +5,7 @@ var i = n(439372),
     l = n(976910),
     o = n(652215);
 let d = !1;
-class u extends i.A {
+class c extends i.A {
     actions = {
         POST_CONNECTION_OPEN: this.handlePossibleCredentialFetch,
         LOGIN_RESET: this.handleLogout,
@@ -28,5 +28,5 @@ class u extends i.A {
         d = !1;
     }
 }
-let c = new u();
-n.d(t, {}, { A: c });
+let u = new c();
+n.d(t, {}, { A: u });

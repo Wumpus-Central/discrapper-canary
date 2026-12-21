@@ -6,15 +6,15 @@ var i = n(439372),
     l = n(415132),
     o = n(121862),
     d = n(507868),
-    u = n(419490),
-    c = n(458977),
+    c = n(419490),
+    u = n(458977),
     _ = n(696016),
     E = n(171251),
     f = n(826685),
     A = n(876474),
     h = n(190443);
 function I(e, t) {
-    return !!u.Ay.getEnableAutoclipping() && d.A.hasCapability(t ?? (0, o.av)()?.id, e);
+    return !!c.Ay.getEnableAutoclipping() && d.A.hasCapability(t ?? (0, o.av)()?.id, e);
 }
 class p extends i.A {
     registrations = new Map();
@@ -43,9 +43,9 @@ class p extends i.A {
                     type: "voiceChannel",
                     name: "distributed-clipping",
                     isEnabled: () =>
-                        !!u.Ay.getEnableAutoclipping() &&
+                        !!c.Ay.getEnableAutoclipping() &&
                         d.A.isGameAllowed(void 0 ?? (0, o.av)()?.id) &&
-                        c.A.getConfig({ location: "Clip signal handler registration" }).enableDistributedClips,
+                        u.A.getConfig({ location: "Clip signal handler registration" }).enableDistributedClips,
                     importHandler: () => n.e(878045).then(n.bind(n, 359788)),
                 },
                 {

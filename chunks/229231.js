@@ -19,7 +19,7 @@ let l = [
         [i.x.CLIPS_GALLERY]: () => a.intl.string(s.default.zY8Ghg),
     },
     d = [i.x.FAVORITE_GAMES],
-    u = [i.x.CURRENT_GAMES, i.x.FAVORITE_GAMES, i.x.CLIPS_GALLERY];
+    c = [i.x.CURRENT_GAMES, i.x.FAVORITE_GAMES, i.x.CLIPS_GALLERY];
 n.d(
     t,
     {},
@@ -27,7 +27,7 @@ n.d(
         Ok: o,
         Zc: l,
         mS: function (e) {
-            return u.includes(e);
+            return c.includes(e);
         },
         y9: function (e) {
             return d.includes(e);

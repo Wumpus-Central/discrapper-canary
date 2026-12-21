@@ -22,7 +22,7 @@ class o extends a.Component {
         null != this.animation && this.animation.destroy();
         let [o, { default: d }] = await Promise.all([e(), n.e(996382).then(n.t.bind(n, 883885, 23))]);
         if (null == this.animationRef.current) return;
-        let u =
+        let c =
             "object" == typeof o && null != o && "default" in o && "string" == typeof o.default
                 ? { path: o.default }
                 : { animationData: o };
@@ -32,7 +32,7 @@ class o extends a.Component {
             loop: t,
             autoplay: i && null == r && l,
             rendererSettings: s,
-            ...u,
+            ...c,
         })),
             null != r
                 ? this.delayTimeout.start(r, () => {

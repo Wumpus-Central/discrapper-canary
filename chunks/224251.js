@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(597798),
     o = n(401843),
     d = n(439372),
-    u = n(628983),
-    c = n(626584),
+    c = n(628983),
+    u = n(626584),
     _ = n(652896),
     E = n(616356),
     f = n(46653),
@@ -20,7 +20,7 @@ var i = n(855986),
     S = n(652215),
     N = n(731854);
 let C = "CallTransferManager",
-    O = new c.A(C);
+    O = new u.A(C);
 function R() {
     return m.p.getConfig({ location: C }, m.O).remoteControls;
 }
@@ -63,7 +63,7 @@ class L extends d.A {
                                 (t) => t.ownerId !== e && t.state !== S.XYD.ENDED && t.state !== S.XYD.FAILED,
                             );
                         if (0 === t.length) return null;
-                        let n = u.A.getSelectedParticipantId(t[0].channelId),
+                        let n = c.A.getSelectedParticipantId(t[0].channelId),
                             i = t.find((e) => (0, _._z)(e) === n);
                         return (0, _._z)(i ?? t[0]);
                     })(),

@@ -5,15 +5,15 @@ var i = n(477900),
     l = n(442433),
     o = n(485947),
     d = n(69282),
-    u = n(657048),
-    c = n(773669),
+    c = n(657048),
+    u = n(773669),
     _ = n(652215),
     E = n(146587),
     f = n(4577);
 let A = r.memo(function (e) {
     let { id: t, title: A, count: h, guildId: I, className: p } = e,
         m = (0, d.Xx)({ roleId: t, guildId: I, size: 16 }),
-        g = (0, a.bG)([c.default], () => (null == h ? null : new Intl.NumberFormat(c.default.locale).format(h)), [h]),
+        g = (0, a.bG)([u.default], () => (null == h ? null : new Intl.NumberFormat(u.default.locale).format(h)), [h]),
         T = r.useCallback(
             (e) => {
                 m?.src != null &&
@@ -37,7 +37,7 @@ let A = r.memo(function (e) {
                           null != m
                               ? (0, i.jsx)("span", {
                                     onContextMenu: T,
-                                    children: (0, i.jsx)(u.A, { className: f.UT, ...m }),
+                                    children: (0, i.jsx)(c.A, { className: f.UT, ...m }),
                                 })
                               : null,
                           (0, i.jsx)("span", { className: f.iy, children: A }),

@@ -10,18 +10,18 @@ n.d(
     {},
     {
         i: function (e, t, n) {
-            let u = l.A.getGuild(e);
-            if (null != e && null != u)
+            let c = l.A.getGuild(e);
+            if (null != e && null != c)
                 switch (t) {
                     case "home":
                     case "guide":
-                        c(d.VV.GUILD_HOME);
+                        u(d.VV.GUILD_HOME);
                         break;
                     case "browse":
-                        c(d.VV.CHANNEL_BROWSER);
+                        u(d.VV.CHANNEL_BROWSER);
                         break;
                     case "customize":
-                        c(d.VV.CUSTOMIZE_COMMUNITY);
+                        u(d.VV.CUSTOMIZE_COMMUNITY);
                         break;
                     case "linked-roles":
                         if (null != n) {
@@ -33,8 +33,8 @@ n.d(
                                 : i.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e, role: r });
                         } else i.h.dispatch({ type: "GUILD_ROLE_CONNECTIONS_MODAL_SHOW", guildId: e });
                 }
-            function c(t) {
-                null != e && null != u && u.features.has(o.GuildFeatures.COMMUNITY) && (0, r.pX)(o.BVt.CHANNEL(e, t));
+            function u(t) {
+                null != e && null != c && c.features.has(o.GuildFeatures.COMMUNITY) && (0, r.pX)(o.BVt.CHANNEL(e, t));
             }
         },
     },

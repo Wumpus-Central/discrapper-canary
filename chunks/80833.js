@@ -13,7 +13,7 @@ function o(e) {
     function d() {
         (0, l.I_)(n);
     }
-    function u() {
+    function c() {
         setTimeout(() => {
             (0, l.xz)(n);
         }, 0);
@@ -32,7 +32,7 @@ function o(e) {
         (0, i.t2)(e);
     }),
     l.NC))
-        (t.addEventListener(a, d, !0), t.addEventListener(a, u, !1));
+        (t.addEventListener(a, d, !0), t.addEventListener(a, c, !1));
     ((0, a.a3)(t, function () {
         (0, i._c)(e);
     }),

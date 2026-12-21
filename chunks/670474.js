@@ -5,8 +5,8 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(330287),
-    u = n(308588),
-    c =
+    c = n(308588),
+    u =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.EXPRESSIVE = 1)] = "EXPRESSIVE"),
         (i[(i.PRIMARY = 2)] = "PRIMARY"),
@@ -18,7 +18,7 @@ class _ extends l.G {
             { no: 2, name: "header", kind: "scalar", T: 9 },
             { no: 3, name: "body", kind: "scalar", T: 9 },
             { no: 4, name: "help_article_id", kind: "scalar", T: 9 },
-            { no: 5, name: "button", kind: "message", T: () => u.$J },
+            { no: 5, name: "button", kind: "message", T: () => c.$J },
             { no: 6, name: "help_article", kind: "message", T: () => d.O },
             { no: 7, name: "header_localized", kind: "message", T: () => o.X },
             { no: 8, name: "body_localized", kind: "message", T: () => o.X },
@@ -28,7 +28,7 @@ class _ extends l.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.premium_marketing.v1.MarketingPageBannerButtonVariant",
-                    c,
+                    u,
                     "MARKETING_PAGE_BANNER_BUTTON_VARIANT_",
                 ],
             },
@@ -61,7 +61,7 @@ class _ extends l.G {
                     a.helpArticleId = e.string();
                     break;
                 case 5:
-                    a.button = u.$J.internalBinaryRead(e, e.uint32(), n, a.button);
+                    a.button = c.$J.internalBinaryRead(e, e.uint32(), n, a.button);
                     break;
                 case 6:
                     a.helpArticle = d.O.internalBinaryRead(e, e.uint32(), n, a.helpArticle);
@@ -90,7 +90,7 @@ class _ extends l.G {
             "" !== e.header && t.tag(2, r.O0.LengthDelimited).string(e.header),
             "" !== e.body && t.tag(3, r.O0.LengthDelimited).string(e.body),
             "" !== e.helpArticleId && t.tag(4, r.O0.LengthDelimited).string(e.helpArticleId),
-            e.button && u.$J.internalBinaryWrite(e.button, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
+            e.button && c.$J.internalBinaryWrite(e.button, t.tag(5, r.O0.LengthDelimited).fork(), n).join(),
             e.helpArticle && d.O.internalBinaryWrite(e.helpArticle, t.tag(6, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
                 o.X.internalBinaryWrite(e.headerLocalized, t.tag(7, r.O0.LengthDelimited).fork(), n).join(),
@@ -102,4 +102,4 @@ class _ extends l.G {
     }
 }
 let E = new _();
-n.d(t, {}, { C: E, F: c });
+n.d(t, {}, { C: E, F: u });

@@ -5,8 +5,8 @@ var i = n(56562),
     l = n(253400),
     o = n(777334),
     d = n(41984);
-let u = new r.A("OverlayRenderUtils");
-function c(e) {
+let c = new r.A("OverlayRenderUtils");
+function u(e) {
     let [t] = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [a.Ay],
         n = t.getGameOrTransformedSubgameForPID(e);
     try {
@@ -15,7 +15,7 @@ function c(e) {
             : l.Ay.GetWindowFullscreenTypeByPid(n.pid, n.name, n.fullscreenType);
     } catch (t) {
         return (
-            u.error(`Error getting overlay fullscreen type for pid ${e}: ${t}`),
+            c.error(`Error getting overlay fullscreen type for pid ${e}: ${t}`),
             (0, o.pj)(t, d.Ue.OutOfProcess),
             n?.fullscreenType ?? i.aI.UNKNOWN
         );
@@ -25,7 +25,7 @@ let _ = {
         "1314682894106497096": (e, t, n) =>
             !(function (e, t) {
                 let { quns: n } = l.Ay.GetWindowFullscreenTypeExtraByPid(e, t.name);
-                return (u.info(`QUNS for ${t.name}: ${n}`), n === i.YL.QUNS_RUNNING_D3D_FULL_SCREEN);
+                return (c.info(`QUNS for ${t.name}: ${n}`), n === i.YL.QUNS_RUNNING_D3D_FULL_SCREEN);
             })(e, t)
                 ? n
                 : i.aI.FULLSCREEN,
@@ -47,7 +47,7 @@ n.d(
                         [n] = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [a.Ay];
                     return new Promise((i) => {
                         setTimeout(() => {
-                            i(c(e, [n]));
+                            i(u(e, [n]));
                         }, t);
                     });
                 })(e, t),
@@ -106,7 +106,7 @@ n.d(
                     return "Disabled";
             }
         },
-        ph: c,
+        ph: u,
         qJ: function (e) {
             let t = a.Ay.getGameOrTransformedSubgameForPID(e);
             return null != t && null != t.name && f(t);

@@ -13,10 +13,10 @@ n.d(
             (0, a.jQ)({ questId: n, fromContent: t });
             let d = new URLSearchParams((0, s.p)() && null == n ? (0, i.JK)().location.search : "");
             for (let [e, t] of Object.entries(o ?? {})) d.set(e, t);
-            let u = d.toString(),
-                c = "" !== u ? `?${u}` : "",
+            let c = d.toString(),
+                u = "" !== c ? `?${c}` : "",
                 _ = null != n ? `#${n}` : "";
-            ((0, r.default)(), (0, i.pX)(l.BVt.QUEST_HOME, { search: c, hash: _ }));
+            ((0, r.default)(), (0, i.pX)(l.BVt.QUEST_HOME, { search: u, hash: _ }));
         },
     },
 );

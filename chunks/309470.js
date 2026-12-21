@@ -139,17 +139,17 @@ n.d(
                 l,
                 o,
                 d = e.deathsByTeam[r(t)],
-                u = e.deathsByTeam[t],
-                c =
+                c = e.deathsByTeam[t],
+                u =
                     ((s = r(t)),
                     (l = e.participantsByTeam[t].size),
                     (o = e.participantsByTeam[s].size),
                     e.deathsByTeam[s] - e.deathsByTeam[t] + (o - l) * 0.5),
-                _ = d >= u && c >= 0,
-                E = _ ? c + 0.25 : c;
+                _ = d >= c && u >= 0,
+                E = _ ? u + 0.25 : u;
             return {
                 allyKills: d,
-                enemyKills: u,
+                enemyKills: c,
                 winning: _,
                 fightScore: E,
                 clipWindow: null != n && null != i ? { startMs: n - 5e3, endMs: i + 3e3 } : void 0,

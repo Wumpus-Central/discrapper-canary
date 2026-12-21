@@ -6,8 +6,8 @@ var i = n(73153),
     l = n(309010),
     o = n(977997),
     d = n(487329),
-    u = n(435558),
-    c = n.n(u),
+    c = n(435558),
+    u = n.n(c),
     _ = n(166929),
     E = n(590087),
     f = n(973522),
@@ -371,15 +371,15 @@ class ee extends r.A {
         if (!(a instanceof Map))
             return void J.error(`existingErrors is not a Map: ${a} type: ${Object.prototype.toString.call(a)}`);
         if (0 === r.size && 0 === a.size) return;
-        let u = new Set(r.keys()),
-            c = new Set(a.keys());
-        if (u.size > c.size)
-            for (let e of Z(u, c)) {
+        let c = new Set(r.keys()),
+            u = new Set(a.keys());
+        if (c.size > u.size)
+            for (let e of Z(c, u)) {
                 let t = r.get(e);
                 null != t && (0, d.QW)(t);
             }
-        if (c.size > u.size)
-            for (let e of Z(c, u)) {
+        if (u.size > c.size)
+            for (let e of Z(u, c)) {
                 let t = a.get(e);
                 if (null != t) {
                     let { type: e, ...n } = t;
@@ -398,7 +398,7 @@ class ee extends r.A {
                     a = ((i = l.Ay.getVoiceChannelId()), ("channelId" in t ? t.channelId : void 0) ?? i ?? null),
                     s = g.A.getChannel(a),
                     o = "streamKey" in t ? t.streamKey : void 0,
-                    u = "mediaContext" in t ? t.mediaContext : void 0,
+                    c = "mediaContext" in t ? t.mediaContext : void 0,
                     M = "underlyingError" in t ? t.underlyingError : void 0,
                     U = "errorMessage" in t ? t.errorMessage : void 0,
                     w = "mediaSessionId" in t ? t.mediaSessionId : void 0,
@@ -421,7 +421,7 @@ class ee extends r.A {
                     { resolution: J, fps: Z } = m.A.getState(),
                     { gameName: ee, gameId: et, exe: en, distributor: ei } = (0, f.wH)(Q),
                     er = r.isErrorOutbound,
-                    ea = u ?? b.x.DEFAULT,
+                    ea = c ?? b.x.DEFAULT,
                     es = null != z ? z.ownerId : K,
                     el = null != X ? X?.getVoiceParticipantType() : er ? "sender" : "receiver",
                     eo = q?.getMediaEngineConnectionId() ?? null;
@@ -431,7 +431,7 @@ class ee extends r.A {
                             ? q?.getOutboundStats()?.find((e) => 100 === e.quality)
                             : q?.getInboundStats(z.ownerId)
                         : er
-                          ? (c().maxBy(q?.getOutboundStats() ?? [], (e) => e.num_frames) ?? null)
+                          ? (u().maxBy(q?.getOutboundStats() ?? [], (e) => e.num_frames) ?? null)
                           : null != es
                             ? q?.getInboundStats(es)
                             : null),
@@ -451,7 +451,7 @@ class ee extends r.A {
                                 rtc_connection_id: G ?? null,
                                 media_session_id: w ?? S.A.getMediaSessionId() ?? null,
                                 parent_media_session_id: X?.parentMediaSessionId ?? null,
-                                context: u ?? null,
+                                context: c ?? null,
                                 voice_backend_version: S.A.getRTCConnection()?.getVoiceVersion() ?? null,
                                 rtc_worker_backend_version: S.A.getRTCConnection()?.getRtcWorkerVersion() ?? null,
                                 guild_region: N.A.getRegion(S.A.getHostname()) ?? null,

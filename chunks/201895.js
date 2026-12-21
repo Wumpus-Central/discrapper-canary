@@ -7,12 +7,12 @@ var s = n(536637),
     l = n.n(s),
     o = n(5377);
 let d = /^[0]+/,
-    u = /:00/,
-    c = /(AM|\u03a0\u039c|\u0938\u0941\u092c\u0939)/i,
+    c = /:00/,
+    u = /(AM|\u03a0\u039c|\u0938\u0941\u092c\u0939)/i,
     _ = /(PM|\u039c\u039c|\u0936\u093e\u092e)/i,
     E = /\s+/;
 function f(e) {
-    return e.replace(d, "").replace(u, "").replace(c, "").replace(E, "");
+    return e.replace(d, "").replace(c, "").replace(u, "").replace(E, "");
 }
 function A(e) {
     return e.replace(d, "").replace(_, "").replace(E, "");
@@ -119,10 +119,10 @@ function S(e) {
             disabled: l = !1,
             autoFocus: o,
             intervalInMinutes: d,
-            includeSeconds: u = !1,
-            ...c
+            includeSeconds: c = !1,
+            ...u
         } = e,
-        _ = u ? "LTS" : "LT",
+        _ = c ? "LTS" : "LT",
         E = i.useMemo(() => new m({ intervalInMinutes: d, labelFormat: _ }), [d, _]),
         f = E.uses12HourClock(),
         {
@@ -136,20 +136,20 @@ function S(e) {
             let { value: t, onChange: n, includeSeconds: r, hour12: a } = e,
                 [s, l] = i.useState(""),
                 o = i.useRef(""),
-                [d, u] = i.useReducer((e) => e + 1, 0);
-            function c(e) {
+                [d, c] = i.useReducer((e) => e + 1, 0);
+            function u(e) {
                 null == t || ((o.current = ""), l(""), n(r ? e : e.clone().second(0)));
             }
             function _() {
                 let e = o.current;
                 if (((o.current = ""), l(""), "" === e || null == t)) return;
                 let { preferred: n } = (0, g.yI)(t, e, r, a);
-                null != n && c(n);
+                null != n && u(n);
             }
             return {
                 query: s,
                 queryReset: d,
-                handleChange: c,
+                handleChange: u,
                 handleQueryChange: function (e) {
                     ((o.current = e.target.value), l(e.target.value));
                 },
@@ -159,12 +159,12 @@ function S(e) {
                             let { preferred: e } = (0, g.yI)(t, o.current, r, a);
                             if (null != e) return;
                         }
-                        (e.preventDefault(), e.stopPropagation(), _(), u());
+                        (e.preventDefault(), e.stopPropagation(), _(), c());
                     }
                 },
                 commitQuery: _,
             };
-        })({ value: t, onChange: n, includeSeconds: u, hour12: f }),
+        })({ value: t, onChange: n, includeSeconds: c, hour12: f }),
         {
             options: O,
             selectedValue: R,
@@ -182,17 +182,17 @@ function S(e) {
                     d = [...i.filter((e) => !e.value.isSame(t, "minute")), o];
                 if ((d.sort((e, t) => e.value.valueOf() - t.value.valueOf()), "" === n))
                     return { options: d, selectedValue: t, hasParsedQuery: !1 };
-                let u = (0, r.Ht)(d, n, { keys: ["label"] }),
-                    { times: c, preferred: _ } = (0, g.yI)(t, n, s, l);
-                if (null == _) return { options: u, selectedValue: t, hasParsedQuery: !1 };
-                let E = c.map((e) => ({ id: e.toISOString(), label: a.formatLabel(e.clone()), value: e })),
+                let c = (0, r.Ht)(d, n, { keys: ["label"] }),
+                    { times: u, preferred: _ } = (0, g.yI)(t, n, s, l);
+                if (null == _) return { options: c, selectedValue: t, hasParsedQuery: !1 };
+                let E = u.map((e) => ({ id: e.toISOString(), label: a.formatLabel(e.clone()), value: e })),
                     f = s ? "second" : "minute",
-                    A = u.filter((e) => !c.some((t) => e.value.isSame(t, f)));
+                    A = c.filter((e) => !u.some((t) => e.value.isSame(t, f)));
                 return { options: [...E, ...A], selectedValue: _, hasParsedQuery: !0 };
             }, [a, n, t, s, l]);
-        })({ value: t, query: A, selectOptions: E, includeSeconds: u, hour12: f });
+        })({ value: t, query: A, selectOptions: E, includeSeconds: c, hour12: f });
     return (0, i.createElement)(a.Z, {
-        ...c,
+        ...u,
         key: h,
         autoFocus: o || h > 0,
         selectionMode: "single",

@@ -6,8 +6,8 @@ var r = n(284009),
     l = n(192308),
     o = n(231723),
     d = n(768451),
-    u = n(241541),
-    c = n(298990),
+    c = n(241541),
+    u = n(298990),
     _ = n(688810),
     E = n(384059),
     f = n(267102),
@@ -24,12 +24,12 @@ function T(e) {
         streamUserId: a,
         applicationId: s,
         appContext: d,
-        exitFullScreen: u,
-        analyticsLocation: c,
+        exitFullScreen: c,
+        analyticsLocation: u,
         guildScheduledEvent: _,
         source: E,
     } = e;
-    (u?.(),
+    (c?.(),
         (0, l.mM)(
             async () => {
                 let { default: e } = await Promise.all([
@@ -54,7 +54,7 @@ function T(e) {
                         channel: r,
                         streamUserId: a,
                         applicationId: s,
-                        analyticsLocation: c,
+                        analyticsLocation: u,
                         source: E,
                         guildScheduledEvent: _,
                     });
@@ -89,14 +89,14 @@ n.d(
                 U = r?.getGuildId(),
                 w = (0, s.bG)([A.A], () => (null != U ? A.A.getGuild(U) : null), [U]),
                 G = (0, s.bG)([h.A], () => (null != t ? h.A.getApplicationActivity(t) : void 0)),
-                x = null == t || C ? u.GroupPlusIcon : d.ActivitiesPlusIcon,
+                x = null == t || C ? c.GroupPlusIcon : d.ActivitiesPlusIcon,
                 k = g.intl.string(g.t["6F9ivu"]);
             return (null != t && (k = g.intl.string(g.t["OzOM/q"])),
             null != n && (k = g.intl.string(g.t["6VQaqd"])),
             null != G && O)
                 ? (0, i.jsx)(p.A, {
                       onClick: function () {
-                          null != G && (null != M && (0, E.XJ)(M, E.OP.INVITE), c.qf(G, !1, P));
+                          null != G && (null != M && (0, E.XJ)(M, E.OP.INVITE), u.qf(G, !1, P));
                       },
                       iconComponent: x,
                       label: k,

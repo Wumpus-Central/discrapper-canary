@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(793574),
     o = n(688810),
     d = n(429913),
-    u = n(144399),
-    c = n(869146),
+    c = n(144399),
+    u = n(869146),
     _ = n(272812),
     E = n(461782),
     f = n(334463),
@@ -27,7 +27,7 @@ function C(e) {
 function O() {
     let e = (0, s.bG)([h.A], () => (0, m.ny)(h.A.getMainFrame())),
         t = (0, d.h)(e?.applicationId),
-        n = (0, s.bG)([c.A], () => c.A.getWindowOpen(g.MLl.ACTIVITY_POPOUT)),
+        n = (0, s.bG)([u.A], () => u.A.getWindowOpen(g.MLl.ACTIVITY_POPOUT)),
         r = (0, s.bG)([f.A], () => f.A.isFrameHidden());
     if (null == e || null == t || n) return null;
     let { layoutMode: l } = e.data,
@@ -57,7 +57,7 @@ function O() {
                                       onMouseLeave: l,
                                   }),
                               })
-                            : (0, i.jsx)(u.A, { frameId: e.id }),
+                            : (0, i.jsx)(c.A, { frameId: e.id }),
                     }),
                 ],
             });

@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(95701),
     o = n(924985),
     d = n(458294),
-    u = n(309010);
-function c(e, t) {
+    c = n(309010);
+function u(e, t) {
     let { currentVoiceChannelId: n, selectedChannelId: i } = t,
         { withVoiceChannels: r, withCurrentVoiceChannel: a } =
             arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
@@ -33,9 +33,9 @@ n.d(
                     : a.A.getGuildWithoutChangingGuildActionRows(e).guildChannels;
             return null == r
                 ? []
-                : c(
+                : u(
                       r,
-                      { currentVoiceChannelId: u.Ay.getVoiceChannelId(), selectedChannelId: u.Ay.getChannelId() },
+                      { currentVoiceChannelId: c.Ay.getVoiceChannelId(), selectedChannelId: c.Ay.getChannelId() },
                       { withVoiceChannels: t, withCurrentVoiceChannel: n },
                       i,
                   );
@@ -46,13 +46,13 @@ n.d(
                 l = arguments.length > 4 ? arguments[4] : void 0,
                 _ = (0, r.bG)([d.default], () => d.default.getGuildChangeSentinel(e)),
                 E = (0, r.bG)([o.A], () => o.A.version),
-                { currentVoiceChannelId: f, selectedChannelId: A } = (0, r.cf)([u.Ay], () => ({
-                    currentVoiceChannelId: u.Ay.getVoiceChannelId(),
-                    selectedChannelId: u.Ay.getChannelId(),
+                { currentVoiceChannelId: f, selectedChannelId: A } = (0, r.cf)([c.Ay], () => ({
+                    currentVoiceChannelId: c.Ay.getVoiceChannelId(),
+                    selectedChannelId: c.Ay.getChannelId(),
                 }));
             return (0, i.useMemo)(
                 () =>
-                    c(
+                    u(
                         t,
                         { currentVoiceChannelId: f, selectedChannelId: A },
                         { withVoiceChannels: a, withCurrentVoiceChannel: s },

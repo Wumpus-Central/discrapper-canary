@@ -1,4 +1,4 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -21,16 +21,16 @@ let o = function (e) {
     });
 };
 var d = n(719639);
-function u(e) {
-    let { children: t, size: n = 16, className: a, flowerStarClassName: l, ...u } = e,
-        c = r.Children.only(t),
+function c(e) {
+    let { children: t, size: n = 16, className: a, flowerStarClassName: l, ...c } = e,
+        u = r.Children.only(t),
         _ = !e.allowFullSizedIcon;
     return (0, i.jsxs)("div", {
         className: s()(d.jH, a),
         style: { width: n, height: n },
         children: [
-            (0, i.jsx)(o, { ...u, className: s()(l, d.mP) }),
-            (0, i.jsx)("div", { className: s()(d.sn, { [d.Qu]: _ }), children: c }),
+            (0, i.jsx)(o, { ...c, className: s()(l, d.mP) }),
+            (0, i.jsx)("div", { className: s()(d.sn, { [d.Qu]: _ }), children: u }),
         ],
     });
 }

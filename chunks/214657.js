@@ -7,7 +7,7 @@
     Bi: () => p,
     XU: () => T,
     I8: () => I,
-    IZ: () => u,
+    IZ: () => c,
     a9: () => N,
     IV: () => h,
 }),
@@ -19,11 +19,11 @@ var i,
     l,
     o,
     d,
-    u = (((i = {}).SPAN = "s"), (i.MARK = "m"), (i.INFO = "i"), i);
-let c = /^[a-z][a-z0-9_]*$/,
+    c = (((i = {}).SPAN = "s"), (i.MARK = "m"), (i.INFO = "i"), i);
+let u = /^[a-z][a-z0-9_]*$/,
     _ = /^[A-Za-z0-9._:-]+$/,
     E = /^-?\d+(?:\.\d+)?$/,
-    f = new Set(Object.values(u)),
+    f = new Set(Object.values(c)),
     A = "api.total";
 function h(e) {
     return (function (e, t, n) {
@@ -38,7 +38,7 @@ function h(e) {
                 let t = e.indexOf("="),
                     n = -1 === t ? e : e.slice(0, t),
                     s = -1 === t ? "" : e.slice(t + 1);
-                if (c.test(n) && _.test(s)) {
+                if (u.test(n) && _.test(s)) {
                     if ("start" === n) {
                         "i" !== i && null == a && E.test(s) && (a = Number(s));
                         continue;

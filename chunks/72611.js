@@ -13,20 +13,20 @@ let o = "" === r.Ay.releaseChannel ? "stable" : r.Ay.releaseChannel,
         deleteConfig: () => r.Ay.deleteDotaGsiConfig(o),
         debugLogPayload: (e) => r.Ay.debugLogDotaGsiPayload(e),
     }),
-    u = d.ensureGsiConfigInstalled,
-    c = d.registerGsiHandler,
+    c = d.ensureGsiConfigInstalled,
+    u = d.registerGsiHandler,
     _ = d.unregisterGsiHandler,
     E = d.handleGsiRequest;
 n.d(
     t,
     {},
     {
-        $D: c,
+        $D: u,
         J9: function (e) {
             return e === d.getGsiPath();
         },
         US: _,
         Xw: E,
-        eZ: u,
+        eZ: c,
     },
 );

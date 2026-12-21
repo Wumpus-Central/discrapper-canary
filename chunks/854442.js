@@ -12,9 +12,9 @@ async function d() {
     });
     return ((i = e), e);
 }
-let u = a.lazy(async () => ({ default: await d() }));
-function c(e) {
-    let t = i ?? u;
+let c = a.lazy(async () => ({ default: await d() }));
+function u(e) {
+    let t = i ?? c;
     return (0, r.jsx)(t, { ...e });
 }
 n.d(
@@ -30,7 +30,7 @@ n.d(
             return (0, o.R)() && (0, l.qQ)(e)
                 ? (0, r.jsx)(
                       a.Suspense,
-                      { fallback: t, children: (0, r.jsx)(c, { content: e, channelId: i, messageId: s, children: t }) },
+                      { fallback: t, children: (0, r.jsx)(u, { content: e, channelId: i, messageId: s, children: t }) },
                       n,
                   )
                 : t;
@@ -41,6 +41,6 @@ n.d(
                     await d();
                 } catch {}
         },
-        zw: c,
+        zw: u,
     },
 );

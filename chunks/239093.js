@@ -5,8 +5,8 @@ var i,
     l,
     o,
     d,
-    u,
-    c = n(613412),
+    c,
+    u = n(613412),
     _ = n(652215),
     E = (((i = {}).POLICY_VIOLATION_DETAIL = "policy_violation_detail"), (i.LEARN_MORE_LINK = "learn_more_link"), i),
     f =
@@ -37,7 +37,7 @@ var h =
     (s[(s.DONT_AGREE_PENALTY = 2)] = "DONT_AGREE_PENALTY"),
     (s[(s.SOMETHING_ELSE = 3)] = "SOMETHING_ELSE"),
     s);
-let I = { impression_group: c.ImpressionGroups.APPEAL_INGESTION };
+let I = { impression_group: u.ImpressionGroups.APPEAL_INGESTION };
 var p =
         (((l = {}).SPEED_BUMP = "speed-bump"),
         (l.COLLECT_SIGNAL = "collect-signal"),
@@ -58,16 +58,16 @@ var p =
         (d[(d.UNDERAGE_MANUAL_REVIEW = 5)] = "UNDERAGE_MANUAL_REVIEW"),
         d),
     T =
-        (((u = {}).LOADING = "loading"),
-        (u.ERROR = "error"),
-        (u.SUCCESS = "success"),
-        (u.FAILURE = "failure"),
-        (u.NONE = "none"),
-        (u.VERIFIED = "verified"),
-        (u.VERIFIED_OTHER_VIOLATIONS_REMAIN = "verified_other_violations_remain"),
-        (u.UNDERAGE = "underage"),
-        (u.UNDERAGE_MANUAL_REVIEW = "underage_manual_review"),
-        u);
+        (((c = {}).LOADING = "loading"),
+        (c.ERROR = "error"),
+        (c.SUCCESS = "success"),
+        (c.FAILURE = "failure"),
+        (c.NONE = "none"),
+        (c.VERIFIED = "verified"),
+        (c.VERIFIED_OTHER_VIOLATIONS_REMAIN = "verified_other_violations_remain"),
+        (c.UNDERAGE = "underage"),
+        (c.UNDERAGE_MANUAL_REVIEW = "underage_manual_review"),
+        c);
 n.d(
     t,
     {},

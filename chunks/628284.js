@@ -15,8 +15,8 @@ n.d(
                     height: l,
                     secondaryColor: o = "transparent",
                     secondaryColorClass: d = "",
-                    color: u = r.A.colors.INTERACTIVE_ICON_DEFAULT,
-                    colorClass: c = "",
+                    color: c = r.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    colorClass: u = "",
                     ..._
                 } = e,
                 E = (0, s.J)(t),
@@ -38,11 +38,11 @@ n.d(
                         className: d,
                     }),
                     (0, i.jsx)("path", {
-                        fill: "string" == typeof u ? u : u.css,
+                        fill: "string" == typeof c ? c : c.css,
                         fillRule: "evenodd",
                         d: "M12 23a11 11 0 1 0 0-22 11 11 0 0 0 0 22Zm5.7-13.3a1 1 0 0 0-1.4-1.4L10 14.58l-2.3-2.3a1 1 0 0 0-1.4 1.42l3 3a1 1 0 0 0 1.4 0l7-7Z",
                         clipRule: "evenodd",
-                        className: c,
+                        className: u,
                     }),
                 ],
             });

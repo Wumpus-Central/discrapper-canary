@@ -9,7 +9,7 @@ n.d(
     {
         A: function (e) {
             let { channelId: t, originalLink: o, messageId: d } = e,
-                u = (0, s.I)();
+                c = (0, s.I)();
             return r.useCallback(
                 (e) => {
                     if (null == t) return;
@@ -19,7 +19,7 @@ n.d(
                         return (n) =>
                             (0, i.jsx)(e, {
                                 ...n,
-                                composerChannelId: u,
+                                composerChannelId: c,
                                 channel: r,
                                 channelId: t,
                                 originalLink: o,
@@ -27,7 +27,7 @@ n.d(
                             });
                     });
                 },
-                [t, o, d, u],
+                [t, o, d, c],
             );
         },
     },

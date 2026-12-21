@@ -3,10 +3,10 @@ let i, r, a, s;
 var l = n(830845),
     o = n(626584),
     d = n(203982),
-    u = n(824865),
-    c = n(652215);
+    c = n(824865),
+    u = n(652215);
 let _ = new o.A("Routing/Utils"),
-    E = [c.dSh.DEVELOPER_PORTAL],
+    E = [u.dSh.DEVELOPER_PORTAL],
     f = new Set();
 __OVERLAY__
     ? (i = (0, l.sC)())
@@ -19,7 +19,7 @@ let A = !1,
         "REPLACE" !== t && ((A = !0), h());
     });
 function I() {
-    if (d._.hasSubscribers(c.jej.MODAL_CLOSE)) {
+    if (d._.hasSubscribers(u.jej.MODAL_CLOSE)) {
         let { doesTopModalAllowNavigation: e } = n(192308);
         if (!e()) return !1;
     }
@@ -44,24 +44,24 @@ function g(e, t) {
         o = { pathname: l.pathname, search: l.search, hash: l.hash, ...t };
     _.log(`transitionTo - Transitioning to ${e}`);
     let d = t?.source,
-        u = t?.sourceLocationStack,
-        c = s?.(o, i.location.pathname) ?? o;
-    ((n = i.location).pathname === c.pathname && n.search === m(c.search, "?") && n.hash === m(c.hash, "#")
-        ? i.replace(c)
-        : c !== o
-          ? i.push(c)
+        c = t?.sourceLocationStack,
+        u = s?.(o, i.location.pathname) ?? o;
+    ((n = i.location).pathname === u.pathname && n.search === m(u.search, "?") && n.hash === m(u.hash, "#")
+        ? i.replace(u)
+        : u !== o
+          ? i.push(u)
           : null == t
             ? i.push(e)
             : i.push(o),
         (r = d),
-        (a = u));
+        (a = c));
 }
 n.d(
     t,
     {},
     {
         EL: function () {
-            return null != r && u.n.has(r);
+            return null != r && c.n.has(r);
         },
         JK: function () {
             return i;
@@ -73,21 +73,21 @@ n.d(
             return r;
         },
         SB: function (e) {
-            if ((null == e && (e = i.location.pathname ?? ""), e.startsWith(c.BVt.LOGIN))) return c.S3d.LOGIN;
-            if (e.startsWith(c.BVt.REGISTER)) return c.S3d.REGISTER;
-            if (e.startsWith(c.BVt.INVITE(""))) return c.S3d.INVITE;
-            if (e.startsWith(c.BVt.VERIFY)) return c.S3d.VERIFY;
-            if (e.startsWith(c.BVt.DISABLE_EMAIL_NOTIFICATIONS)) return c.S3d.DISABLE_EMAIL_NOTIFICATIONS;
-            else if (e.startsWith(c.BVt.DISABLE_SERVER_HIGHLIGHT_NOTIFICATIONS))
-                return c.S3d.DISABLE_SERVER_HIGHLIGHT_NOTIFICATIONS;
-            else if (e.startsWith(c.BVt.REJECT_IP)) return c.S3d.REJECT_IP;
-            else if (e.startsWith(c.BVt.REJECT_MFA)) return c.S3d.REJECT_MFA;
-            else if (e.startsWith(c.BVt.AUTHORIZE_IP)) return c.S3d.AUTHORIZE_IP;
-            else if (e.startsWith(c.BVt.AUTHORIZE_PAYMENT)) return c.S3d.AUTHORIZE_PAYMENT;
-            else if (e.startsWith(c.BVt.RESET)) return c.S3d.RESET;
-            else if (e.startsWith(c.BVt.REPORT)) return c.S3d.REPORT;
-            else if (e.startsWith(c.BVt.REPORT_SECOND_LOOK)) return c.S3d.REPORT_SECOND_LOOK;
-            else if (e.startsWith(c.BVt.ACCOUNT_REVERT(""))) return c.S3d.ACCOUNT_REVERT;
+            if ((null == e && (e = i.location.pathname ?? ""), e.startsWith(u.BVt.LOGIN))) return u.S3d.LOGIN;
+            if (e.startsWith(u.BVt.REGISTER)) return u.S3d.REGISTER;
+            if (e.startsWith(u.BVt.INVITE(""))) return u.S3d.INVITE;
+            if (e.startsWith(u.BVt.VERIFY)) return u.S3d.VERIFY;
+            if (e.startsWith(u.BVt.DISABLE_EMAIL_NOTIFICATIONS)) return u.S3d.DISABLE_EMAIL_NOTIFICATIONS;
+            else if (e.startsWith(u.BVt.DISABLE_SERVER_HIGHLIGHT_NOTIFICATIONS))
+                return u.S3d.DISABLE_SERVER_HIGHLIGHT_NOTIFICATIONS;
+            else if (e.startsWith(u.BVt.REJECT_IP)) return u.S3d.REJECT_IP;
+            else if (e.startsWith(u.BVt.REJECT_MFA)) return u.S3d.REJECT_MFA;
+            else if (e.startsWith(u.BVt.AUTHORIZE_IP)) return u.S3d.AUTHORIZE_IP;
+            else if (e.startsWith(u.BVt.AUTHORIZE_PAYMENT)) return u.S3d.AUTHORIZE_PAYMENT;
+            else if (e.startsWith(u.BVt.RESET)) return u.S3d.RESET;
+            else if (e.startsWith(u.BVt.REPORT)) return u.S3d.REPORT;
+            else if (e.startsWith(u.BVt.REPORT_SECOND_LOOK)) return u.S3d.REPORT_SECOND_LOOK;
+            else if (e.startsWith(u.BVt.ACCOUNT_REVERT(""))) return u.S3d.ACCOUNT_REVERT;
             return e;
         },
         TX: I,
@@ -105,7 +105,7 @@ n.d(
             s = e;
         },
         m: function (e) {
-            return (null == e && (e = i.location.pathname ?? ""), !e.startsWith(c.BVt.HANDOFF));
+            return (null == e && (e = i.location.pathname ?? ""), !e.startsWith(u.BVt.HANDOFF));
         },
         pX: g,
         sY: function () {
@@ -115,7 +115,7 @@ n.d(
             (_.log(
                 `transitionToGuild - Transitioning to ${JSON.stringify({ guildId: e, channelId: t, messageId: n })}`,
             ),
-                g(c.BVt.CHANNEL(e, t, n), i));
+                g(u.BVt.CHANNEL(e, t, n), i));
         },
     },
 );

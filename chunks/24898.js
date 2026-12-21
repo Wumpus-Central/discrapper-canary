@@ -1,5 +1,5 @@
-let i, r, a, s, l, o, d, u, c, _, E, f;
-(n.d(t, { fc: () => e5, Ay: () => nk, hp: () => no }), n(323874), n(14289), n(35956), n(321073));
+let i, r, a, s, l, o, d, c, u, _, E, f;
+(n.d(t, { fc: () => e8, Ay: () => nk, hp: () => no }), n(323874), n(14289), n(35956), n(321073));
 var A,
     h = n(823598),
     I = n(626584),
@@ -188,13 +188,13 @@ var ed = n(140175);
     defaultConfig: { audioOutputPresent: !0, nonContextualStreamOutputPresent: !0, showTileVolumeIndicator: !1 },
     variations: { 1: { audioOutputPresent: !1, nonContextualStreamOutputPresent: !1, showTileVolumeIndicator: !0 } },
 });
-let eu = (0, Y.mj)({
+let ec = (0, Y.mj)({
         kind: "user",
         name: "2026-08-mute-aware-noise-cancellation",
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    ec = (0, J.Ay)({
+    eu = (0, J.Ay)({
         kind: "user",
         name: "2026-07-nvenc-reconstructed-frames",
         defaultConfig: { enabled: !1 },
@@ -304,14 +304,14 @@ let eq = new I.A("MediaEngineStore"),
     e2 = 30 * ew.A.Millis.SECOND,
     e3 = "https://ciscobinary.openh264.org/libopenh264-2.7.0-linux64.8.so.bz2",
     e6 = 0;
-var e5 =
+var e8 =
     (((A = {}).WEBCAM = "WEBCAM"),
     (A.INTEGRATED = "INTEGRATED"),
     (A.BLUETOOTH = "BLUETOOTH"),
     (A.AIRPLAY = "AIRPLAY"),
     (A.HEADSET = "HEADSET"),
     A);
-function e8() {
+function e5() {
     return {
         mode: eb.TBI.VOICE_ACTIVITY,
         modeOptions: {
@@ -401,8 +401,8 @@ let tt = {},
     tl = !1,
     to = performance.now(),
     td = null,
-    tu = { [ez.dx]: nh("No Input Devices", ez.oh.AUDIO_INPUT) },
-    tc = { [ez.dx]: nh("No Output Devices", ez.oh.AUDIO_OUTPUT) },
+    tc = { [ez.dx]: nh("No Input Devices", ez.oh.AUDIO_INPUT) },
+    tu = { [ez.dx]: nh("No Output Devices", ez.oh.AUDIO_OUTPUT) },
     t_ = { [ez.dx]: nh("No Video Devices", ez.oh.VIDEO_INPUT) },
     tE = new v.Ep(),
     tf = !1,
@@ -458,7 +458,7 @@ function t2(e) {
 function t3() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT,
         t = tt[e];
-    return (null == t && ((t = e8()), (tt[e] = t)), t);
+    return (null == t && ((t = e5()), (tt[e] = t)), t);
 }
 function t6() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : ez.x.DEFAULT,
@@ -473,7 +473,7 @@ function t6() {
         { ...t, ...n, ...i, modeOptions: r }
     );
 }
-function t5(e) {
+function t8(e) {
     let t = t6(e.context),
         n = t.mode;
     (e.context === ez.x.DEFAULT && (0, ed.N)(e9, !1, !1),
@@ -487,7 +487,7 @@ function t5(e) {
             pttReleaseDelay: Math.round(t.modeOptions.delay),
         }));
 }
-function t8(e) {
+function t5(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 100;
     return N().clamp(e, 0, t);
 }
@@ -507,7 +507,7 @@ function t4(e) {
     if ((e.setSelfMute(n), e.setSelfDeaf(t.deaf), e.context === ez.x.DEFAULT)) {
         let { enabled: t } = (function (e) {
             let { location: t } = e;
-            return eu.getConfig({ location: t });
+            return ec.getConfig({ location: t });
         })({ location: "updateConnectionMuteDeaf" });
         (e.setSkipNoiseCancellationIfMuted(t && n), w.A.updateNativeMute());
     }
@@ -544,7 +544,7 @@ function t7() {
                 l = !1;
             (0, p.uF)() && s >= 26100 && (l = !0 === t$ || eh.getConfig({ location: "updateVideo" }).enabled);
             let o = r && eA.getConfig({ location: "updateVideo" }).enabled,
-                { minCaptureWidth: d, minCaptureHeight: u } = e_.getConfig({ location: "updateVideo" });
+                { minCaptureWidth: d, minCaptureHeight: c } = e_.getConfig({ location: "updateVideo" });
             e9.setGoLiveSource(
                 {
                     desktopDescription: {
@@ -567,7 +567,7 @@ function t7() {
                         useGraphicsCaptureDirtyRegions: l,
                         videoHookAllowDx12: o,
                         minCaptureWidth: d,
-                        minCaptureHeight: u,
+                        minCaptureHeight: c,
                     },
                     quality: e,
                 },
@@ -713,7 +713,7 @@ function nl(e) {
         ns(),
         (0, p.uF)() && y().satisfies(M.A?.os.release, ">=10.0.15063") && e.context === ez.x.DEFAULT)
     ) {
-        let t = nm(tu[i.getInputDeviceId()]) || nm(tc[i.getOutputDeviceId()]);
+        let t = nm(tc[i.getInputDeviceId()]) || nm(tu[i.getOutputDeviceId()]);
         e.setEchoReferenceMode(t ? "mix" : "auto");
     }
     if ((0, p.HZ)()) {
@@ -727,14 +727,14 @@ function no() {
 function nd() {
     return (0, p.cX)() && e9.supports(ez.O5.SCREEN_CAPTURE_KIT) && y().satisfies(M.A?.os.release, er.e);
 }
-function nu() {
+function nc() {
     return (
         (0, p.uF)() &&
         e9.supports(ez.O5.AUTOMATIC_AUDIO_SUBSYSTEM) &&
         e9.supports(ez.O5.AUDIO_SUBSYSTEM_DEFERRED_SWITCH)
     );
 }
-function nc() {
+function nu() {
     return e9.supports(ez.O5.AUDIO_BYPASS_SYSTEM_INPUT_PROCESSING);
 }
 function n_(e) {
@@ -842,7 +842,7 @@ function nT(e, t) {
 }
 async function nS(e) {
     if (!(0, p.uF)() || !z.getConfig({ location: "MediaEngineStore.setInputDevice" }).probeAudioEffects) return;
-    let t = tu[e];
+    let t = tc[e];
     if (t?.guid != null)
         try {
             await (async function (e, t, n) {
@@ -880,7 +880,7 @@ function nC(e) {
         nS(e),
         (function (e) {
             if (!(0, p.uF)() && !(0, p.cX)() && !(0, p.j9)()) return;
-            let t = nN(tu[e]);
+            let t = nN(tc[e]);
             null != t && e9.watchDeviceHardwareMutedChange?.(t);
         })(e));
 }
@@ -958,8 +958,8 @@ function nD(e) {
     let t = t6(),
         n = e9.getAudioSubsystem(),
         r = e9.getAudioLayer(),
-        a = nT(tu, t.inputDeviceId),
-        s = tu[a],
+        a = nT(tc, t.inputDeviceId),
+        s = tc[a],
         l = (0, ey.A)(t.noiseCancellation, i.getSystemMicrophoneMode());
     eL.default.track(eb.HAw.VOICE_PROCESSING, {
         echo_cancellation: t.echoCancellation,
@@ -1017,7 +1017,7 @@ class nG extends L.Ay.Store {
             }),
             e9.on(b.bg.Connection, (e) => {
                 let t;
-                (nv(), t5(e), t4(e), nl(e));
+                (nv(), t8(e), t4(e), nl(e));
                 let n = t6();
                 (e.setAttenuation(n.attenuation, n.attenuateWhileSpeakingSelf, n.attenuateWhileSpeakingOthers),
                     e.setQoS(n.qos),
@@ -1066,7 +1066,7 @@ class nG extends L.Ay.Store {
                 if (
                     (r && e.setExperimentFlag(ez.fd.SWALLOW_VOLUME_ONLY_SPEAKING_EVENTS, !0), e.context === ez.x.STREAM)
                 ) {
-                    let t = nO(tc);
+                    let t = nO(tu);
                     e.setSoundshareDiscardRearChannels(t);
                 }
                 for (let i of ((0, p.uF)()
@@ -1231,7 +1231,7 @@ class nG extends L.Ay.Store {
                     device_name: e.description.name,
                     device_hardware_id: (0, eN.A)(
                         (e.description.guid?.trim() ?? "") !== ""
-                            ? Object.values(tu).find((t) => t.guid === e.description.guid)?.hardwareId
+                            ? Object.values(tc).find((t) => t.guid === e.description.guid)?.hardwareId
                             : null,
                     ),
                     time_to_initialized_ms: Math.round(e.timeToInitialized * ew.A.Millis.SECOND),
@@ -1336,7 +1336,7 @@ class nG extends L.Ay.Store {
             null != (e = D.w.get("audio")) && (D.w.set(eQ, { [ez.x.DEFAULT]: e }), D.w.remove("audio")),
             (tt = D.w.get(eQ) ?? {}),
             N().each(tt, (e) => {
-                (N().defaultsDeep(e, e8()),
+                (N().defaultsDeep(e, e5()),
                     null != e.modeOptions &&
                         "string" == typeof e.modeOptions.shortcut &&
                         (e.modeOptions.shortcut = (0, ex.OH)(e.modeOptions.shortcut)),
@@ -1364,7 +1364,7 @@ class nG extends L.Ay.Store {
                           await m.Ay.ensureModule("discord_krisp");
                           let e = m.Ay.requireModule("discord_krisp");
                           ((tD = !0),
-                              (c = e.getSdkVersion?.()),
+                              (u = e.getSdkVersion?.()),
                               (_ = e.getSuppressionLevel?.() ?? 100),
                               e.getNcModels?.().then((e) => {
                                   ((tP = e), i.emitChange());
@@ -1492,7 +1492,7 @@ class nG extends L.Ay.Store {
         return e9.supports(ez.O5.AUTOMATIC_GAIN_CONTROL);
     }
     shouldOfferManualSubsystemSelection() {
-        return !nc() && (e9.supports(ez.O5.LEGACY_AUDIO_SUBSYSTEM) || e9.supports(ez.O5.EXPERIMENTAL_AUDIO_SUBSYSTEM));
+        return !nu() && (e9.supports(ez.O5.LEGACY_AUDIO_SUBSYSTEM) || e9.supports(ez.O5.EXPERIMENTAL_AUDIO_SUBSYSTEM));
     }
     showBypassSystemInputProcessing() {
         return e9.supports(ez.O5.AUDIO_BYPASS_SYSTEM_INPUT_PROCESSING) && "experimental" === e9.getAudioSubsystem();
@@ -1670,19 +1670,19 @@ class nG extends L.Ay.Store {
         );
     }
     getInputDeviceId() {
-        return nT(tu, t6().inputDeviceId);
+        return nT(tc, t6().inputDeviceId);
     }
     getOutputDeviceId() {
-        return nT(tc, t6().outputDeviceId);
+        return nT(tu, t6().outputDeviceId);
     }
     getVideoDeviceId() {
         return nT(t_, t6().videoDeviceId);
     }
     getInputDevices() {
-        return tu;
+        return tc;
     }
     getOutputDevices() {
-        return tc;
+        return tu;
     }
     getVideoDevices() {
         return t_;
@@ -1748,7 +1748,7 @@ class nG extends L.Ay.Store {
         return t6().attenuateWhileSpeakingOthers;
     }
     getAudioSubsystem() {
-        return nu() && t6().automaticAudioSubsystem ? ez.rB.AUTOMATIC : e9.getAudioSubsystem();
+        return nc() && t6().automaticAudioSubsystem ? ez.rB.AUTOMATIC : e9.getAudioSubsystem();
     }
     getMLSSigningKey(e, t) {
         return e9.getMLSSigningKey(e, t);
@@ -1767,12 +1767,12 @@ class nG extends L.Ay.Store {
     getState() {
         return {
             settingsByContext: tt,
-            inputDevices: tu,
-            outputDevices: tc,
+            inputDevices: tc,
+            outputDevices: tu,
             appSupported: tY,
             krispModuleLoaded: tD,
             krispFatalError: tv,
-            krispVersion: c,
+            krispVersion: u,
             krispSuppressionLevel: _,
             goLiveSource: a,
             goLiveContext: ta,
@@ -1794,7 +1794,7 @@ class nG extends L.Ay.Store {
         return o;
     }
     getInputDeviceHardwareMuted() {
-        return u;
+        return c;
     }
     getInputDeviceOSVolume() {
         return d;
@@ -1847,7 +1847,7 @@ class nG extends L.Ay.Store {
             this.getUseVaapiEncoder() && n.push("vaapi"),
             (function (e) {
                 let { location: t, disable: n = !1 } = e;
-                return n ? ec.definition.defaultConfig : ec.getConfig({ location: t });
+                return n ? eu.definition.defaultConfig : eu.getConfig({ location: t });
             })({ location: "getVideoEncoderExperiments" }).enabled && n.push("nvReconFrames"),
             e === ez.x.STREAM && "streamer" === t && (0, p.uF)())
         ) {
@@ -1977,7 +1977,7 @@ let nk = (i = new nG(P.h, {
         ((r = e.sessionId), (tf = !1), (tI = !1));
         let t = t6();
         if (
-            (nu() && (nc() ? nM(ez.rB.AUTOMATIC) : t.automaticAudioSubsystem && nU()),
+            (nc() && (nu() ? nM(ez.rB.AUTOMATIC) : t.automaticAudioSubsystem && nU()),
             e9.supports(ez.O5.OFFLOAD_ADM_CONTROLS) && e9.setOffloadAdmControls(!0),
             (0, p.un)() &&
                 et.getConfig({ location: "handleConnectionOpen" }).enabled &&
@@ -2013,7 +2013,7 @@ let nk = (i = new nG(P.h, {
                 nA();
                 break;
             case eb.S7L.RTC_CONNECTING:
-                ((ty = !1), (o = void 0), (d = void 0), (u = void 0), (tR = !1), l.reset());
+                ((ty = !1), (o = void 0), (d = void 0), (c = void 0), (tR = !1), l.reset());
                 break;
             case eb.S7L.RTC_CONNECTED:
                 t7();
@@ -2068,19 +2068,19 @@ let nk = (i = new nG(P.h, {
             { disabledLocalVideos: l } = t6(t),
             o = l[n] ?? !1,
             d = tH.has(n),
-            u = i === eb.bb8.AUTO_ENABLED || i === eb.bb8.MANUAL_ENABLED;
-        (eq.info(`disableVideo=${s} currentlyDisabled=${o} currentlyAutoDisabled=${d}, isVideoShown=${u}`),
+            c = i === eb.bb8.AUTO_ENABLED || i === eb.bb8.MANUAL_ENABLED;
+        (eq.info(`disableVideo=${s} currentlyDisabled=${o} currentlyAutoDisabled=${d}, isVideoShown=${c}`),
             T()(!(d && !o), "If you are auto-disabled, then you are also disabled."));
-        let c = s !== o,
+        let u = s !== o,
             _ = t === ez.x.DEFAULT,
-            E = a && c && _,
-            f = r && c && _;
-        eq.info(`changed=${c} isDefaultContext=${_} isUpdateCausedByVideoHealthManager=${E} isManualToggleByUser=${f}`);
+            E = a && u && _,
+            f = r && u && _;
+        eq.info(`changed=${u} isDefaultContext=${_} isUpdateCausedByVideoHealthManager=${E} isManualToggleByUser=${f}`);
         let { videoToggleStateMap: A } = t6(t);
         if (
             (A[n] === eb.bb8.AUTO_PROBING &&
                 i === eb.bb8.AUTO_ENABLED &&
-                (0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, u),
+                (0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, c),
             (A[n] = i),
             n_({ videoToggleStateMap: A }, t, r),
             i === eb.bb8.AUTO_PROBING
@@ -2092,15 +2092,15 @@ let nk = (i = new nG(P.h, {
             E)
         ) {
             if ((!s && !d) || (s && !tj)) return;
-            ((0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, u), s ? tH.add(n) : tH.delete(n));
+            ((0, eC.A)(n, s ? ez.Al.AUTO_DISABLE : ez.Al.AUTO_ENABLE, c), s ? tH.add(n) : tH.delete(n));
         } else
             f &&
                 (d && !s
                     ? (eq.info("disallowing auto-disable for this session because of manual override by user"),
                       (tj = !1),
                       eH.A.getRTCConnection()?.getVideoHealthManager()?.disable(),
-                      (0, eC.A)(n, ez.Al.MANUAL_REENABLE, u))
-                    : (0, eC.A)(n, s ? ez.Al.MANUAL_DISABLE : ez.Al.MANUAL_ENABLE, u));
+                      (0, eC.A)(n, ez.Al.MANUAL_REENABLE, c))
+                    : (0, eC.A)(n, s ? ez.Al.MANUAL_DISABLE : ez.Al.MANUAL_ENABLE, c));
         (_ && !s && tH.delete(n),
             s ? (l[n] = !0) : delete l[n],
             n_({ disabledLocalVideos: l }, t, r),
@@ -2122,11 +2122,11 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_SET_MODE: function (e) {
         let { context: t, mode: n, options: i } = e;
-        (n_({ mode: n, modeOptions: { ...i, updatedAt: Date.now() } }, t), e9.eachConnection(t5));
+        (n_({ mode: n, modeOptions: { ...i, updatedAt: Date.now() } }, t), e9.eachConnection(t8));
     },
     AUDIO_SET_INPUT_VOLUME: function (e) {
         let { volume: t } = e;
-        (n_({ inputVolume: t8(t) }), e9.setInputVolume(t));
+        (n_({ inputVolume: t5(t) }), e9.setInputVolume(t));
     },
     AUDIO_SET_OUTPUT_VOLUME: function (e) {
         let { volume: t } = e;
@@ -2134,27 +2134,27 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_SET_INPUT_DEVICE: function (e) {
         let { id: t } = e;
-        ((t = nT(tu, t)),
+        ((t = nT(tc, t)),
             (to = performance.now()),
             n_({ inputDeviceId: t }),
             nC(t),
             e9.eachConnection(nl),
             (o = void 0),
             (d = void 0),
-            (u = void 0),
+            (c = void 0),
             (tR = !1),
             l.reset());
     },
     AUDIO_SET_OUTPUT_DEVICE: function (e) {
         let { id: t } = e;
-        (n_({ outputDeviceId: (t = nT(tc, t)) }), e9.setAudioOutputDevice(t), e9.eachConnection(nl));
+        (n_({ outputDeviceId: (t = nT(tu, t)) }), e9.setAudioOutputDevice(t), e9.eachConnection(nl));
     },
     AUDIO_SET_ACTIVE_INPUT_PROFILE: function (e) {
         let { inputProfile: t } = e;
         n_({ activeInputProfile: t });
         let n = t6();
         (e9.eachConnection((e) => {
-            (t5(e), nl(e));
+            (t8(e), nl(e));
         }),
             e9.setAudioInputBypassSystemProcessing(n.bypassSystemInputProcessing),
             nv());
@@ -2227,25 +2227,25 @@ let nk = (i = new nG(P.h, {
         (n_({ qos: t }), e9.eachConnection((e) => e.setQoS(t)));
     },
     MEDIA_ENGINE_DEVICES: function (e) {
-        let t = tu;
+        let t = tc;
         if (
-            ((tu = ng(e, { deviceType: ez.oh.AUDIO_INPUT, defaultName: eX.intl.string(eX.t["/QIjDA"]) })),
-            !N().isEqual(tu, t))
+            ((tc = ng(e, { deviceType: ez.oh.AUDIO_INPUT, defaultName: eX.intl.string(eX.t["/QIjDA"]) })),
+            !N().isEqual(tc, t))
         ) {
             let e = t6();
-            (nC(nT(tu, e.inputDeviceId)), e9.eachConnection(nl));
+            (nC(nT(tc, e.inputDeviceId)), e9.eachConnection(nl));
         }
         !(function (e) {
-            let t = tc;
+            let t = tu;
             if (
-                ((tc = ng(e, { deviceType: ez.oh.AUDIO_OUTPUT, defaultName: eX.intl.string(eX.t.xlUg0v) })),
-                !N().isEqual(tc, t))
+                ((tu = ng(e, { deviceType: ez.oh.AUDIO_OUTPUT, defaultName: eX.intl.string(eX.t.xlUg0v) })),
+                !N().isEqual(tu, t))
             ) {
                 let e = t6(),
-                    n = nT(tc, e.outputDeviceId);
+                    n = nT(tu, e.outputDeviceId);
                 (e9.setAudioOutputDevice(n), e9.eachConnection(nl));
                 let i = nO(t),
-                    r = nO(tc);
+                    r = nO(tu);
                 i !== r &&
                     e9.eachConnection((e) => {
                         e.context === ez.x.STREAM && e.setSoundshareDiscardRearChannels(r);
@@ -2266,7 +2266,7 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_VOLUME_CHANGE: function (e) {
         let { inputVolume: t, outputVolume: n } = e;
-        n_({ inputVolume: t8(t), outputVolume: n });
+        n_({ inputVolume: t5(t), outputVolume: n });
     },
     AUDIO_RESET: function () {
         (D.w.remove(eQ), location.reload());
@@ -2282,10 +2282,10 @@ let nk = (i = new nG(P.h, {
     },
     AUDIO_INPUT_DEVICE_HARDWARE_MUTED_CHANGED: function (e) {
         let { deviceGuid: t, hardwareMuted: n } = e,
-            i = nT(tu, t6().inputDeviceId),
-            r = tu[i];
+            i = nT(tc, t6().inputDeviceId),
+            r = tc[i];
         if (t !== nN(r)) return !1;
-        ((u = n),
+        ((c = n),
             eL.default.track(eb.HAw.HARDWARE_MUTE_DETECTED, {
                 input_device_name: r?.name,
                 input_device_hardware_id: (0, eN.A)(r?.hardwareId),
@@ -2367,12 +2367,12 @@ let nk = (i = new nG(P.h, {
     OVERLAY_INITIALIZE: function (e) {
         let { mediaEngineState: t } = e;
         ((tt = t.settingsByContext),
-            (tu = t.inputDevices),
-            (tc = t.outputDevices),
+            (tc = t.inputDevices),
+            (tu = t.outputDevices),
             (tY = t.appSupported),
             (tD = t.krispModuleLoaded),
             (tv = t.krispFatalError),
-            (c = t.krispVersion),
+            (u = t.krispVersion),
             (ta = t.goLiveContext));
     },
     APP_STATE_UPDATE: function (e) {
@@ -2424,7 +2424,7 @@ let nk = (i = new nG(P.h, {
         let { overrides: t } = e;
         if (__OVERLAY__) return !1;
         ((tt = Object.values(ez.x).reduce((e, n) => {
-            let i = e8();
+            let i = e5();
             return ((e[n] = N().merge(i, t[n])), e);
         }, {})),
             D.w.set(eQ, tt),
@@ -2445,7 +2445,7 @@ let nk = (i = new nG(P.h, {
     MEDIA_ENGINE_VOICE_ACTIVITY_DETECTION_ERROR: function (e) {
         return (
             e.code === ez.CO.KRISP_VAD_CPU_OVERUSE &&
-            ((t1.modeOptions = { vadUseKrisp: !1 }), e9.eachConnection((e) => t5(e)), !0)
+            ((t1.modeOptions = { vadUseKrisp: !1 }), e9.eachConnection((e) => t8(e)), !0)
         );
     },
     MEDIA_ENGINE_NOISE_CANCELLATION_ERROR_RESET: function () {
@@ -2485,14 +2485,14 @@ let nk = (i = new nG(P.h, {
             { soundshareId: l, soundshareSession: o } = ny(a, !0);
         s = { desktopSource: { id: t, sourcePid: a, soundshareId: l, soundshareSession: o }, quality: r };
         let d = t2("MediaEngineStore clips"),
-            u = t6().videoHook,
-            c = u && eA.getConfig({ location: "handleClipsInit" }).enabled,
+            c = t6().videoHook,
+            u = c && eA.getConfig({ location: "handleClipsInit" }).enabled,
             { minCaptureWidth: _, minCaptureHeight: E } = e_.getConfig({ location: "handleClipsInit" });
         e9.setClipsSource({
             desktopDescription: {
                 id: s.desktopSource.id,
                 soundshareId: s.desktopSource.soundshareId,
-                useVideoHook: u,
+                useVideoHook: c,
                 useGraphicsCapture: no(),
                 useCaptureDeviceForEncode: !1,
                 useLoopback: i.getExperimentalSoundshare(),
@@ -2501,7 +2501,7 @@ let nk = (i = new nG(P.h, {
                 videoHookStaleFrameTimeoutMs: 500,
                 graphicsCaptureStaleFrameTimeoutMs: e0,
                 hdrCaptureMode: d,
-                videoHookAllowDx12: c,
+                videoHookAllowDx12: u,
                 minCaptureWidth: _,
                 minCaptureHeight: E,
             },

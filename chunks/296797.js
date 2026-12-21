@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(110782),
     o = n(439372),
     d = n(627363),
-    u = n(587895),
-    c = n(454908),
+    c = n(587895),
+    u = n(454908),
     _ = n(760751),
     E = n(189081),
     f = n(927813),
@@ -38,7 +38,7 @@ class T extends o.A {
     updateSocialSdkGames() {
         let e = {};
         for (let t of p.Ay.getRunningGames()) {
-            let n = u.A.getApplication(m.A.getApplicationIdForPID(t.pid))?.getCanonicalGameId();
+            let n = c.A.getApplication(m.A.getApplicationIdForPID(t.pid))?.getCanonicalGameId();
             null != n && (e[t.pid] = n);
         }
         r().isEqual(e, this.canonicalGameIdByPid) ||
@@ -50,7 +50,7 @@ class T extends o.A {
             .flatMap((e) => (null != e.processGame ? [e, (0, g.Un)(e)] : [e]))
             .map((e) => e.id ?? _.A.findGame(e)?.id)
             .filter(A.Vq);
-        0 !== t.length && c.I.fetchMany(...t.map((e) => [e]));
+        0 !== t.length && u.I.fetchMany(...t.map((e) => [e]));
     }
     prefetchSdkApplications() {
         let e = new Set();

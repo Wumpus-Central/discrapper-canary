@@ -12,18 +12,18 @@ n.d(
         A: function (e) {
             let t = (0, o.VZ)(e),
                 n = null != e ? (0, r.Gg)(e) : void 0,
-                u = (0, i.bG)([s.A], () => s.A.getWindowOpen(d.MLl.CHANNEL_CALL_POPOUT));
+                c = (0, i.bG)([s.A], () => s.A.getWindowOpen(d.MLl.CHANNEL_CALL_POPOUT));
             return {
                 isShownInCall: (0, i.bG)(
                     [l.Ay, a.A],
                     () =>
                         null != t &&
                         null != n &&
-                        !u &&
+                        !c &&
                         l.Ay.getVoiceChannelId() === t &&
                         l.Ay.getChannelId() === t &&
                         null != a.A.getParticipant(t, n),
-                    [t, n, u],
+                    [t, n, c],
                 ),
                 isTileSelected: (0, i.bG)(
                     [a.A],

@@ -33,8 +33,8 @@ var i,
         (i[(i.TREATMENT_25 = 25)] = "TREATMENT_25"),
         i),
     d = (((r = {}).NONE_LEGACY = "none"), (r.GUILD = "guild"), (r.USER = "user"), r),
-    u = (((a = {}).MANUAL = "manual"), (a.AUTO = "auto"), (a.AUTO_FALLBACK = "auto_fallback"), a),
-    c =
+    c = (((a = {}).MANUAL = "manual"), (a.AUTO = "auto"), (a.AUTO_FALLBACK = "auto_fallback"), a),
+    u =
         (((s = {})[(s.NONE = 0)] = "NONE"),
         (s[(s.CONNECTION_OPEN = 1)] = "CONNECTION_OPEN"),
         (s[(s.VOICE_CALL = 2)] = "VOICE_CALL"),
@@ -48,4 +48,4 @@ var i,
         (s[(s.QUEST_BAR_RENDERED = 10)] = "QUEST_BAR_RENDERED"),
         s),
     _ = (((l = {})[(l.EXPERIMENT = 0)] = "EXPERIMENT"), (l[(l.EXPERIMENT_TREATMENT = 1)] = "EXPERIMENT_TREATMENT"), l);
-n.d(t, {}, { $G: c, Ps: _, RE: o, Vh: d, vf: u });
+n.d(t, {}, { $G: u, Ps: _, RE: o, Vh: d, vf: c });

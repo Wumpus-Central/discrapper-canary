@@ -6,8 +6,8 @@ var i = n(439372),
     l = n(690521),
     o = n(746080),
     d = n(732139);
-let u = new Worker(new URL("/assets/" + n.u(179908), n.b));
-class c extends i.A {
+let c = new Worker(new URL("/assets/" + n.u(179908), n.b));
+class u extends i.A {
     actions = { CHANNEL_PRELOAD: this.handleChannelPreload };
     handleChannelPreload(e) {
         let { channelId: t } = e;
@@ -35,17 +35,17 @@ class c extends i.A {
                 null != e &&
                     0 !== e.length &&
                     new Promise((t) => {
-                        (u?.addEventListener("message", function n(i) {
+                        (c?.addEventListener("message", function n(i) {
                             let {
                                 data: { url: r },
                             } = i;
-                            (u?.removeEventListener("message", n), e === r && t());
+                            (c?.removeEventListener("message", n), e === r && t());
                         }),
-                            u?.postMessage({ url: e }));
+                            c?.postMessage({ url: e }));
                     });
             });
         }
     }
 }
-let _ = new c();
+let _ = new u();
 n.d(t, {}, { A: _ });

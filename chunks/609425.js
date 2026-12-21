@@ -15,17 +15,17 @@ n.d(
                     pendingDisplayNameStyles: n,
                     ignoreDisabledStylesSetting: d = !1,
                 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
-                u = (0, o.W)({ location: "useDisplayNameStyles" }),
-                c = (0, r.bG)([l.default], () => (null != e ? l.default.getUser(e) : l.default.getCurrentUser())),
+                c = (0, o.W)({ location: "useDisplayNameStyles" }),
+                u = (0, r.bG)([l.default], () => (null != e ? l.default.getUser(e) : l.default.getCurrentUser())),
                 _ = (0, i.useContext)(a.A);
             null == t && (t = _);
-            let E = (0, r.bG)([s.Ay], () => (null != t && null != c ? s.Ay.getMember(t, c.id) : null));
-            return u || d
+            let E = (0, r.bG)([s.Ay], () => (null != t && null != u ? s.Ay.getMember(t, u.id) : null));
+            return c || d
                 ? void 0 !== n
                     ? null === n && null != t
-                        ? c?.displayNameStyles
+                        ? u?.displayNameStyles
                         : n
-                    : (E?.displayNameStyles ?? c?.displayNameStyles)
+                    : (E?.displayNameStyles ?? u?.displayNameStyles)
                 : null;
         },
     },

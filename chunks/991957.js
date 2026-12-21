@@ -14,7 +14,7 @@ n.d(
                 selectionMode: l,
                 selectedItems: o,
                 onSelectionChange: d,
-                listItems: u,
+                listItems: c,
             } = e;
             return null == t && (null == s || "off" === s)
                 ? null
@@ -29,9 +29,9 @@ n.d(
                           autoComplete: s,
                           onChange: function (e) {
                               let t = Array.from(e.target.selectedOptions).map((e) => e.dataset.id);
-                              d(u.filter((e) => t.includes(e.id)));
+                              d(c.filter((e) => t.includes(e.id)));
                           },
-                          children: u?.map((e) => {
+                          children: c?.map((e) => {
                               let t = "object" == typeof e.value ? JSON.stringify(e.value) : String(e.value);
                               return (0, i.jsx)(
                                   "option",

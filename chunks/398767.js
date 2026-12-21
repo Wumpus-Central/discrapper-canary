@@ -6,8 +6,8 @@ var i = n(115560),
     l = n(626584),
     o = n(206885),
     d = n(41984),
-    u = n(861862),
-    c = n(244055),
+    c = n(861862),
+    u = n(244055),
     _ = n(977556),
     E = n(495867),
     f = n(531685),
@@ -276,11 +276,11 @@ class M extends s.A {
             },
             T = (function (e) {
                 if (!o.O) return null;
-                let t = u.default.getTrackedGameByPid(e);
+                let t = c.default.getTrackedGameByPid(e);
                 return {
                     overlay_state: t?.state ?? null,
                     overlay_method: null != t ? d.Ue[t.overlayMethod] : null,
-                    overlay_version: c.A.getNativeModule()?.version() ?? 0,
+                    overlay_version: u.A.getNativeModule()?.version() ?? 0,
                 };
             })(s.pid),
             S = { discord_window_state: P() };

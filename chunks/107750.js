@@ -6,8 +6,8 @@ var i = n(232922),
     l = n(927813),
     o = n(292702),
     d = n(723702),
-    u = n(210528),
-    c = n(272984),
+    c = n(210528),
+    u = n(272984),
     _ = n(652215);
 function E(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : 1;
@@ -65,7 +65,7 @@ n.d(
     {
         E$: function (e, t) {
             return f
-                .get(e, t, { url: c.RQ.PROFILE })
+                .get(e, t, { url: u.RQ.PROFILE })
                 .then(
                     (t) => (
                         s.h.dispatch({
@@ -82,11 +82,11 @@ n.d(
         },
         ZH: function (e, t, n, i) {
             let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-                a = c.RQ.PLAYER_OPEN(i, n, !1),
-                { deviceId: l, position: o, contextUri: d, repeat: u } = r;
+                a = u.RQ.PLAYER_OPEN(i, n, !1),
+                { deviceId: l, position: o, contextUri: d, repeat: c } = r;
             return f
                 .put(e, t, {
-                    url: c.RQ.PLAYER_PLAY,
+                    url: u.RQ.PLAYER_PLAY,
                     query: { device_id: l },
                     body: {
                         context_uri: null != d ? d : void 0,
@@ -96,26 +96,26 @@ n.d(
                     },
                 })
                 .then((n) =>
-                    null == u
+                    null == c
                         ? n
                         : f.put(e, t, {
-                              url: c.RQ.PLAYER_REPEAT,
-                              query: { device_id: l, state: u ? "context" : "off" },
+                              url: u.RQ.PLAYER_REPEAT,
+                              query: { device_id: l, state: c ? "context" : "off" },
                           }),
                 )
                 .then((e) => (s.h.dispatch({ type: "SPOTIFY_PLAYER_PLAY", id: n, position: null != o ? o : 0 }), e));
         },
         f0: function () {
-            !u.A.isProtocolRegistered() &&
+            !c.A.isProtocolRegistered() &&
                 (0, d.xl)() &&
-                o.A.isProtocolRegistered(c.gY).then((e) => {
+                o.A.isProtocolRegistered(u.gY).then((e) => {
                     s.h.dispatch({ type: "SPOTIFY_SET_PROTOCOL_REGISTERED", isRegistered: e });
                 });
         },
         iD: A,
         oG: function (e, t) {
             return f
-                .get(e, t, { url: c.RQ.PLAYER_DEVICES })
+                .get(e, t, { url: u.RQ.PLAYER_DEVICES })
                 .then(
                     (t) => (
                         t.body && s.h.dispatch({ type: "SPOTIFY_SET_DEVICES", accountId: e, devices: t.body.devices }),
@@ -126,14 +126,14 @@ n.d(
         tB: f,
         tO: function (e, t, n) {
             let r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 2;
-            return (0, i.A)(() => f.put(e, t, { url: c.RQ.NOTIFICATIONS_PLAYER, query: { connection_id: n } }), {
+            return (0, i.A)(() => f.put(e, t, { url: u.RQ.NOTIFICATIONS_PLAYER, query: { connection_id: n } }), {
                 maxAttempts: Math.max(r, 0) + 1,
                 delayMs: () => 5e3,
             });
         },
         v7: function (e, t) {
             return f
-                .put(e, t, { url: c.RQ.PLAYER_PAUSE })
+                .put(e, t, { url: u.RQ.PLAYER_PAUSE })
                 .then((e) => (s.h.dispatch({ type: "SPOTIFY_PLAYER_PAUSE" }), e));
         },
     },

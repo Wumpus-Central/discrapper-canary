@@ -10,14 +10,14 @@ n.d(
     {
         A: function (e) {
             let { frameId: t, centerButton: n = !1, ...d } = e,
-                u = r.useCallback(() => {
+                c = r.useCallback(() => {
                     (0, l.r)(t);
                 }, [t]),
-                c = n ? s.l : s.A;
-            return (0, i.jsx)(c, {
+                u = n ? s.l : s.A;
+            return (0, i.jsx)(u, {
                 ...d,
                 isTrayButton: !1,
-                onClick: u,
+                onClick: c,
                 iconComponent: a.XSmallIcon,
                 label: o.intl.string(o.t.cpT0Cq),
             });

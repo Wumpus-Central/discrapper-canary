@@ -6,7 +6,7 @@ var r = n(503698),
     l = n(939249),
     o = n(866665),
     d = n(146587),
-    u = n(408968);
+    c = n(408968);
 n.d(
     t,
     {},
@@ -16,7 +16,7 @@ n.d(
                 {
                     className: n,
                     src: r,
-                    unicodeEmoji: c,
+                    unicodeEmoji: u,
                     name: _,
                     size: E = 20,
                     enableTooltip: f = !0,
@@ -24,7 +24,7 @@ n.d(
                     onClick: h,
                     ref: I,
                 } = e;
-            return null == r && null == c
+            return null == r && null == u
                 ? null
                 : (0, i.jsx)(o.m, {
                       asContainer: !0,
@@ -36,18 +36,18 @@ n.d(
                           ((t = (0, i.jsx)("img", {
                               ref: I,
                               alt: d.intl.formatToPlainString(d.t["9+YWrE"], { name: _ }),
-                              className: a()(u.U, n, { [u.v]: null != h }),
+                              className: a()(c.U, n, { [c.v]: null != h }),
                               height: A ? E : void 0,
                               src: r,
                               width: E,
                           })),
-                          (null != c &&
+                          (null != u &&
                               (t = (0, i.jsx)("img", {
                                   ref: I,
-                                  alt: c.allNamesString,
-                                  className: a()(u.U, n, { [u.v]: null != h }),
+                                  alt: u.allNamesString,
+                                  className: a()(c.U, n, { [c.v]: null != h }),
                                   height: A ? E : void 0,
-                                  src: c.url,
+                                  src: u.url,
                                   width: E,
                               })),
                           null == h)

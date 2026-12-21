@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(681154),
     o = n(855986),
     d = n(73153),
-    u = n(734057),
-    c = n(290863),
+    c = n(734057),
+    u = n(290863),
     _ = n(977997),
     E = n(99753),
     f = n(20805),
@@ -24,7 +24,7 @@ function T() {
         for (let { content: n } of t.entries)
             (function (e) {
                 if (!(0, f.yl)(e) || !(0, h.JM)(e) || e.author_type !== s.ContentInventoryAuthorType.USER) return !1;
-                let t = u.A.getChannel(e.channel_id);
+                let t = c.A.getChannel(e.channel_id);
                 return null != t && !!t.isGuildVocal() && null == _.A.getVoiceStateForChannel(t.id, e.author_id);
             })(n) && e.add(g(n));
     return !r().isEqual(e, m) && ((m = e), !0);
@@ -37,7 +37,7 @@ function S(e) {
             return (0, h.I5)(e)
                 ? null
                 : (0, h.JM)(e) && e.author_type === s.ContentInventoryAuthorType.USER
-                  ? c.A.getActivities(e.author_id).find((t) =>
+                  ? u.A.getActivities(e.author_id).find((t) =>
                         t.type === a.$.PLAYING && (0, f.P)(e)
                             ? (0, A.fp)(e, t)
                             : !!(t.type === a.$.LISTENING && (0, f.Tq)(e)) && (0, A.qb)(e, t),
@@ -70,7 +70,7 @@ function N() {
 class C extends o.Ay.Store {
     static displayName = "ContentInventoryActivityStore";
     initialize() {
-        (this.waitFor(u.A, E.A, c.A, _.A), this.syncWith([c.A], N), this.syncWith([u.A, _.A], T));
+        (this.waitFor(c.A, E.A, u.A, _.A), this.syncWith([u.A], N), this.syncWith([c.A, _.A], T));
     }
     canRenderContent = (e) => !(0, h.I5)(e) && (!I.has(e.content_type) || null != this.getMatchingActivity(e));
     isAuthorLeftVoice(e) {

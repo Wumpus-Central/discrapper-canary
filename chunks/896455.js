@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(465532),
     o = n(566908),
     d = n(388096),
-    u = n(146587);
-let c = "SCHEDULED_MESSAGE_CREATE_MODAL_KEY";
+    c = n(146587);
+let u = "SCHEDULED_MESSAGE_CREATE_MODAL_KEY";
 n.d(
     t,
     {},
@@ -18,26 +18,26 @@ n.d(
             return (0, i.jsx)(a.a, {
                 transitionState: n,
                 size: "md",
-                title: u.intl.string(u.t["3+ii4F"]),
+                title: c.intl.string(c.t["3+ii4F"]),
                 onClose: _,
                 actions: [
                     {
                         variant: "secondary",
-                        text: null != A ? u.intl.string(u.t.VkKicb) : u.intl.string(u.t["ETE/oC"]),
+                        text: null != A ? c.intl.string(c.t.VkKicb) : c.intl.string(c.t["ETE/oC"]),
                         onClick:
                             null != A
                                 ? function () {
-                                      (A?.(), (0, s.Oo)(c));
+                                      (A?.(), (0, s.Oo)(u));
                                   }
                                 : _,
                     },
                     {
                         variant: "primary",
-                        text: u.intl.string(u.t.iQ1SwX),
+                        text: c.intl.string(c.t.iQ1SwX),
                         onClick: function () {
                             let e = h.toISOString();
                             (null != f ? f(e) : l.A.changeScheduledMessage(t.id, { scheduledTimestamp: e }),
-                                (0, s.Oo)(c));
+                                (0, s.Oo)(u));
                         },
                         disabled: null != p,
                     },
@@ -45,6 +45,6 @@ n.d(
                 children: (0, i.jsx)(d.A, { defaultValue: E, onChange: I }),
             });
         },
-        t: c,
+        t: u,
     },
 );

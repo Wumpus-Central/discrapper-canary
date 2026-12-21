@@ -7,10 +7,10 @@ var i = n(855986),
 var l = n(99066),
     o = n(840251),
     d = n(688151);
-let u = [l.t4],
-    c = new o.E(u, d.$G.CONNECTION_OPEN, { location: "app open" });
+let c = [l.t4],
+    u = new o.E(c, d.$G.CONNECTION_OPEN, { location: "app open" });
 function _() {
-    c.trigger();
+    u.trigger();
 }
 class E extends i.Ay.Store {
     static displayName = "ExperimentTriggerPointStore";

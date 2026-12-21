@@ -6,8 +6,8 @@ var i = n(765178),
     l = n(264686),
     o = n(793574),
     d = n(486020),
-    u = n(652215),
-    c = n(146587);
+    c = n(652215),
+    u = n(146587);
 function _(e, t, n) {
     l.default.showNotification(
         d.Ay.getUserAvatarURL(e),
@@ -20,22 +20,22 @@ function _(e, t, n) {
 function E(e) {
     let { relationship: t } = e,
         r = t.userIgnored;
-    if (t.type === u.eA$.PENDING_INCOMING && !r) {
+    if (t.type === c.eA$.PENDING_INCOMING && !r) {
         var a;
-        (i.O.announce(c.intl.formatToPlainString(c.t.zH0kC7, { username: t.user.username })),
-            _((a = t.user), c.intl.string(c.t["t3+Af3"]), () => {
+        (i.O.announce(u.intl.formatToPlainString(u.t.zH0kC7, { username: t.user.username })),
+            _((a = t.user), u.intl.string(u.t["t3+Af3"]), () => {
                 {
                     let { openUserProfileModal: e } = n(100663);
                     e({ userId: a.id, sourceAnalyticsLocations: [o.A.FRIEND_REQUEST_NOTIFICATION] });
                 }
-                s.A.transitionToSection(u.m3P.PENDING, { explicit: !0 });
+                s.A.transitionToSection(c.m3P.PENDING, { explicit: !0 });
             }));
     }
 }
 function f(e) {
     let { user: t } = e;
-    (i.O.announce(c.intl.formatToPlainString(c.t["/+7xky"], { username: t.username })),
-        _(t, c.intl.string(c.t.MYr3Ka), () => {
+    (i.O.announce(u.intl.formatToPlainString(u.t["/+7xky"], { username: t.username })),
+        _(t, u.intl.string(u.t.MYr3Ka), () => {
             a.default.openPrivateChannel({ recipientIds: t.id });
         }));
 }

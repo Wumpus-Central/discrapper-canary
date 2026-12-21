@@ -11,14 +11,14 @@ n.d(
     {
         D: function (e) {
             let { variant: t, className: n, ref: r, ...d } = e,
-                u = (0, l.$)(),
-                c = `h${Math.min(u, 6)}`;
+                c = (0, l.$)(),
+                u = `h${Math.min(c, 6)}`;
             return (0, i.jsx)(s.E, {
                 ref: r,
                 variant: t,
-                tag: c,
+                tag: u,
                 className: a()(o.f, n),
-                ...(u > 6 ? { "data-excessive-heading-level": u } : {}),
+                ...(c > 6 ? { "data-excessive-heading-level": c } : {}),
                 ...d,
             });
         },

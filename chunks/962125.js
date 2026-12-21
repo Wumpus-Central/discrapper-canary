@@ -6,16 +6,16 @@ var i = n(477900),
     l = n(516521),
     o = n(964486),
     d = n(833503);
-function u(e) {
+function c(e) {
     let t = e.current?.getScrollerNode();
     return t?.ownerDocument.defaultView ?? window;
 }
-let c = r.memo((e) => {
+let u = r.memo((e) => {
     let {
             onScroll: t,
             onResize: n,
             listPadding: a = [0, 0, 0, 0],
-            renderRow: c,
+            renderRow: u,
             renderSection: _,
             renderSectionHeader: E,
             renderSectionFooter: f,
@@ -112,14 +112,14 @@ let c = r.memo((e) => {
     }, [P, $]),
         r.useEffect(() => {
             let e = U.current?.getScrollerNode(),
-                t = u(U);
+                t = c(U);
             if (null == e || null == t) return;
             let n = new t.ResizeObserver($);
             return (n.observe(e), () => n.disconnect());
         }, [$]));
     let z = r.useCallback(() => {
         let e = U.current?.getScrollerNode(),
-            n = u(U);
+            n = c(U);
         null != e &&
             null != n &&
             (n.cancelAnimationFrame(G.current),
@@ -138,7 +138,7 @@ let c = r.memo((e) => {
             },
             scrollToSync: (e) => {
                 let n = U.current?.getScrollerNode(),
-                    i = u(U);
+                    i = c(U);
                 if (null == n || null == i) return;
                 (i.cancelAnimationFrame(G.current), (n.scrollTop = e));
                 let { scrollTop: r } = n;
@@ -148,7 +148,7 @@ let c = r.memo((e) => {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1, offset: i = 0 } = t,
                     r = j.current[e],
-                    a = u(U);
+                    a = c(U);
                 null != r &&
                     null != a &&
                     a.requestAnimationFrame(() => {
@@ -173,7 +173,7 @@ let c = r.memo((e) => {
                 let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                     { animate: n = !1, offset: i = 0 } = t,
                     r = H.current[e],
-                    a = u(U);
+                    a = c(U);
                 null != r &&
                     null != a &&
                     a.requestAnimationFrame(() => {
@@ -204,7 +204,7 @@ let c = r.memo((e) => {
                     o = l - s;
                 if (0 === o) continue;
                 let d = F(r),
-                    u = B(r),
+                    c = B(r),
                     A = V(r);
                 if (l <= D) n = l;
                 else if (l > D && s < e) {
@@ -213,22 +213,22 @@ let c = r.memo((e) => {
                         h = 0,
                         I = 0,
                         p = s + d >= D && s <= e;
-                    for (null != E && (N || p) && l.push(E(r)), p || N || (n += d); h + d + u < o - A;) {
+                    for (null != E && (N || p) && l.push(E(r)), p || N || (n += d); h + d + c < o - A;) {
                         let i = k(r, I, t),
                             a = s + h + d,
                             o = a + i;
                         if (o <= D) n = o - (N ? d : 0);
-                        else if (o > D && a < e) l.push(c(t, { sectionIndex: r, sectionRowIndex: I }));
+                        else if (o > D && a < e) l.push(u(t, { sectionIndex: r, sectionRowIndex: I }));
                         else break;
                         ((h += i), I++, t++);
                     }
                     let m = s + d + h,
-                        g = m + u >= D && m <= e;
+                        g = m + c >= D && m <= e;
                     (null != f && g && l.push(f(r)), null != _ ? i.push(_(r, l)) : (i = [...i, ...l]));
                 } else break;
             }
             return { visibleItems: i, listOffset: n };
-        }, [k, B, F, V, a, c, _, f, E, D, K, N, A, x, P]),
+        }, [k, B, F, V, a, u, _, f, E, D, K, N, A, x, P]),
         Q = r.useMemo(() => ({ top: q, right: a?.[1] ?? 0, bottom: a?.[2] ?? 0, left: a?.[3] ?? 0 }), [q, a]),
         J = r.useMemo(() => ({ height: W }), [W]),
         Z = O ? l.zC : l.Ch;
@@ -243,4 +243,4 @@ let c = r.memo((e) => {
         ],
     });
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

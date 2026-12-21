@@ -5,30 +5,30 @@ var i = n(435558),
     l = n(46653),
     o = n(994500),
     d = n(894768),
-    u = n(652215);
-let c = {},
+    c = n(652215);
+let u = {},
     _ = new Map();
 function E(e, t) {
-    let n = (c[e] ?? {})[t];
+    let n = (u[e] ?? {})[t];
     if (null == n) return;
-    let i = c[e];
-    (delete i[t], r().isEmpty(i) && delete c[e]);
+    let i = u[e];
+    (delete i[t], r().isEmpty(i) && delete u[e]);
     let a = _.get(n);
     null != a && (a.delete(e), 0 === a.size && _.delete(n));
 }
 function f(e, t, n, i) {
     let r = n.find((e) => null != e.party && !!e.party.id),
         a = null != r && null != r.party ? r.party.id : null,
-        s = (c[t] ?? {})[e];
-    if (null == a || i === u.clD.OFFLINE) return null != s && (E(t, e), !0);
+        s = (u[t] ?? {})[e];
+    if (null == a || i === c.clD.OFFLINE) return null != s && (E(t, e), !0);
     if (null != s) {
         if (s === a) return !1;
         E(t, e);
     }
     return (
         !(function (e, t, n) {
-            let i = c[e];
-            if ((null == i && (i = c[e] = {}), (i[t] = n), o.A.isBlocked(e) || o.A.isIgnored(e))) return;
+            let i = u[e];
+            if ((null == i && (i = u[e] = {}), (i[t] = n), o.A.isBlocked(e) || o.A.isIgnored(e))) return;
             let r = _.get(n) ?? new Set();
             (_.set(n, r), r.add(e));
         })(t, e, a),
@@ -53,12 +53,12 @@ function h(e, t) {
 function I() {
     let e = l.default.getId(),
         t = d.A.getActivities();
-    return f(u.ME, e, t);
+    return f(c.ME, e, t);
 }
 function p(e) {
     let { relationship: t } = e;
     if (!o.A.isBlocked(t.id) && !o.A.isIgnored(t.id)) return !1;
-    let n = c[t.id];
+    let n = u[t.id];
     if (null == n) return !1;
     for (let e of r().values(n)) {
         let n = _.get(e);
@@ -74,7 +74,7 @@ class m extends a.Ay.Store {
         return null != e && _.has(e) ? _.get(e) : null;
     }
     getUserParties() {
-        return c;
+        return u;
     }
     getParties() {
         return _;
@@ -84,19 +84,19 @@ let g = new m(s.h, {
     CONNECTION_OPEN_SUPPLEMENTAL: function (e) {
         let { guilds: t, presences: n } = e,
             i = !1;
-        for (let { user: e, status: t, activities: r } of n) null != e && !1 !== f(u.ME, e.id, r, t) && (i = !0);
+        for (let { user: e, status: t, activities: r } of n) null != e && !1 !== f(c.ME, e.id, r, t) && (i = !0);
         for (let e of t) !1 !== A({ guild: e }) && (i = !0);
         return i;
     },
     OVERLAY_INITIALIZE: function (e) {
         let { parties: t, userParties: n } = e;
-        ((_ = new Map()), (c = { ...n }), Object.keys(t).forEach((e) => _.set(e, new Set(t[e]))));
+        ((_ = new Map()), (u = { ...n }), Object.keys(t).forEach((e) => _.set(e, new Set(t[e]))));
     },
     GUILD_CREATE: A,
     PRESENCES_REPLACE: function (e) {
         let { presences: t } = e,
             n = !1;
-        for (let { user: e, activities: i } of t) null != e && !1 !== f(u.ME, e.id, i) && (n = !0);
+        for (let { user: e, activities: i } of t) null != e && !1 !== f(c.ME, e.id, i) && (n = !0);
         return n;
     },
     PRESENCE_UPDATES: function (e) {
@@ -104,7 +104,7 @@ let g = new m(s.h, {
         return t
             .map((e) => {
                 let { guildId: t, user: n, status: i, activities: r } = e;
-                return f(t ?? u.ME, n.id, r, i);
+                return f(t ?? c.ME, n.id, r, i);
             })
             .some((e) => e);
     },
@@ -129,7 +129,7 @@ let g = new m(s.h, {
     RELATIONSHIP_UPDATE: p,
     RELATIONSHIP_REMOVE: function (e) {
         let { relationship: t } = e,
-            n = c[t.id];
+            n = u[t.id];
         if (null == n) return !1;
         for (let e of r().values(n)) {
             let n = _.get(e);

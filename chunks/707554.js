@@ -18,12 +18,12 @@ function l() {
                 let { component: t, children: n, forceLevel: l } = e,
                     o = r.useContext(s),
                     d = null != l ? l : o.level,
-                    u = d;
-                (null != t || (null == l && o.consumed.current)) && u++;
-                let c = r.useRef(!1),
+                    c = d;
+                (null != t || (null == l && o.consumed.current)) && c++;
+                let u = r.useRef(!1),
                     _ = r.useRef(!1),
-                    E = r.useMemo(() => a(d, c), [d]),
-                    f = r.useMemo(() => a(u, _), [u]);
+                    E = r.useMemo(() => a(d, u), [d]),
+                    f = r.useMemo(() => a(c, _), [c]);
                 return (0, i.jsxs)(i.Fragment, {
                     children: [
                         null != t ? (0, i.jsx)(s.Provider, { value: E, children: t }) : null,

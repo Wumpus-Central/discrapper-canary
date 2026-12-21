@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(403362),
     o = n(12115),
     d = n(264322),
-    u = n(210978),
-    c = n(392054),
+    c = n(210978),
+    u = n(392054),
     _ = n(168186),
     E = n(240591),
     f = n(46477),
@@ -26,7 +26,7 @@ function p(e) {
     return null != t || (!n.fetching && null != n.retryAfter);
 }
 let m = [a.kc.CHAT],
-    g = { id: "placeholder-section", type: c.Hf.APPLICATION, name: "" };
+    g = { id: "placeholder-section", type: u.Hf.APPLICATION, name: "" };
 function T(e, t) {
     let n = [];
     for (let r = 0; r < e; r++) {
@@ -35,7 +35,7 @@ function T(e, t) {
             ((i = r),
             {
                 type: t,
-                inputType: c.y$.PLACEHOLDER,
+                inputType: u.y$.PLACEHOLDER,
                 id: `placeholder-${i}`,
                 untranslatedName: "",
                 displayName: "",
@@ -89,9 +89,9 @@ n.d(
             let a,
                 s,
                 o,
-                u,
+                c,
                 {
-                    commands: c,
+                    commands: u,
                     application: A,
                     sectionDescriptor: h,
                     isGuildInstalled: I,
@@ -100,13 +100,13 @@ n.d(
                 (a = (0, d.A4)(!0, !0)),
                 (s = (0, d.SD)(r, !0, !0)),
                 (o = p(a)),
-                (u = p(s)),
+                (c = p(s)),
                 i.useMemo(() => {
                     let e = a.result?.sections?.[t] != null,
                         i = s.result?.sections?.[t] != null,
                         r = a.result?.sections?.[t] ?? s.result?.sections[t],
-                        d = null == r && (!o || !u),
-                        c = Object.values(r?.commands ?? {})
+                        d = null == r && (!o || !c),
+                        u = Object.values(r?.commands ?? {})
                             .map((e) =>
                                 null == e.rootCommand
                                     ? e
@@ -119,23 +119,23 @@ n.d(
                             .reduce((e, t) => ((e[t.id] = t), e), {});
                     return {
                         application: r?.descriptor?.application,
-                        commands: d ? void 0 : n.map((e) => c[e]).filter(l.Vq),
+                        commands: d ? void 0 : n.map((e) => u[e]).filter(l.Vq),
                         sectionDescriptor: r?.descriptor,
                         isGuildInstalled: i,
                         isUserInstalled: e,
                     };
-                }, [a?.result, s?.result, o, u, t, n])),
+                }, [a?.result, s?.result, o, c, t, n])),
                 T = (0, E.MW)(e, m);
             return {
                 application: A,
                 commands: i.useMemo(() => {
-                    if (null == c) return;
+                    if (null == u) return;
                     let t =
                             null != e.guild_id && h?.permissions != null
                                 ? f.we(h.permissions, e.guild_id, T.userId, T.roleIds, T.isImpersonating)
                                 : null,
                         n = null != e.guild_id && h?.permissions != null ? f._W(h.permissions, e, e.guild_id) : null;
-                    return c.filter(
+                    return u.filter(
                         (e) =>
                             f.zl(e, T, {
                                 applicationAllowedForUser: t,
@@ -145,19 +145,19 @@ n.d(
                                 commandBotId: h?.botId,
                             }) === f.CA.ALLOWED,
                     );
-                }, [c, T, h, I, g, e]),
+                }, [u, T, h, I, g, e]),
             };
         },
         cu: function (e) {
             let { context: t, filters: n, options: a, allowFetch: l } = e,
-                u = "channel" === t.type ? t.channel.guild_id : null,
-                c = (0, r.bG)([s.A], () => s.A.getGuild(u), [u]),
+                c = "channel" === t.type ? t.channel.guild_id : null,
+                u = (0, r.bG)([s.A], () => s.A.getGuild(c), [c]),
                 {
                     descriptors: _,
                     commands: E,
                     sectionedCommands: f,
                     loading: I,
-                } = (0, d.XC)(t, c, n, { ...a, allowFetch: l }),
+                } = (0, d.XC)(t, u, n, { ...a, allowFetch: l }),
                 [p, m] = i.useState(null),
                 g = i.useMemo(
                     () => T(a.placeholderCount ?? 0, n.commandTypes[0]),
@@ -217,7 +217,7 @@ n.d(
             let i = d.Ay.query(
                 e,
                 { commandTypes: [t], text: n },
-                { scoreMethod: u.M.COMMAND_OR_APPLICATION, allowFetch: !1 },
+                { scoreMethod: c.M.COMMAND_OR_APPLICATION, allowFetch: !1 },
             );
             return { commands: i.commands, sections: i.descriptors };
         },

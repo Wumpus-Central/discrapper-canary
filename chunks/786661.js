@@ -46,7 +46,7 @@ class d {
             r = (t - e) / 1e3 + 1;
         for (let t = 0; t < r; t++) {
             let r = e + 1e3 * t,
-                a = c(n, r),
+                a = u(n, r),
                 s = 1;
             (a.inGame ? a.bombPlanted && (s *= 2) : (s /= 4), i.push({ timestamp_ms: r, modifier: s }));
         }
@@ -59,10 +59,10 @@ class d {
         return (0, s.z)(e) ? (0, a.n)(e).score : void 0;
     }
     isInGame(e) {
-        return c(this.gameStateTimeline, e).inGame;
+        return u(this.gameStateTimeline, e).inGame;
     }
     isInMatch(e) {
-        return c(this.gameStateTimeline, e).inMatch;
+        return u(this.gameStateTimeline, e).inMatch;
     }
     canAnchorReaction(e) {
         let t = e.eventName;
@@ -71,9 +71,9 @@ class d {
         );
     }
 }
-let u = { applicationIds: o.l, create: (e) => new d(e) };
-function c(e, t) {
+let c = { applicationIds: o.l, create: (e) => new d(e) };
+function u(e, t) {
     let n = e.findLast((e) => e.timestamp_ms <= t);
     return (r()(null != n, "bad timeline!"), n);
 }
-n.d(t, {}, { E: u });
+n.d(t, {}, { E: c });

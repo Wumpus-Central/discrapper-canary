@@ -4,8 +4,8 @@ var s = n(435558),
     l = n.n(s),
     o = n(855986),
     d = n(73153),
-    u = n(824953),
-    c = n(863036),
+    c = n(824953),
+    u = n(863036),
     _ = n(71393),
     E = n(576705),
     f = n(718116),
@@ -19,7 +19,7 @@ let h = [],
     S = null;
 function N() {
     if (
-        ((i = null != (r = c.A.getChannel()) ? _.A.getGuild(r.guild_id) : null),
+        ((i = null != (r = u.A.getChannel()) ? _.A.getGuild(r.guild_id) : null),
         (h = null != r && null != i && E.A.can(A.xBc.MANAGE_WEBHOOKS, r) ? f.A.getWebhooksForChannel(i.id, r.id) : []),
         null != I)
     ) {
@@ -40,7 +40,7 @@ function O(e) {
 class R extends o.Ay.Store {
     static displayName = "ChannelSettingsIntegrationsStore";
     initialize() {
-        this.waitFor(c.A, _.A, f.A, E.A);
+        this.waitFor(u.A, _.A, f.A, E.A);
     }
     hasChanges() {
         return T;
@@ -84,9 +84,9 @@ let y = new R(
                   let { section: t } = e;
                   if (t !== A.p_A.INTEGRATIONS) return !1;
                   if (((a = A.wLn.OVERVIEW), null == i)) {
-                      let e = c.A.getChannel(),
+                      let e = u.A.getChannel(),
                           t = e?.getGuildId();
-                      (null != e && null != t && (u.A.fetchForChannel(t, e.id), (p = !0)), N());
+                      (null != e && null != t && (c.A.fetchForChannel(t, e.id), (p = !0)), N());
                   }
               },
               INTEGRATION_SETTINGS_SET_SECTION: function (e) {

@@ -35,7 +35,7 @@ class d {
         ((this.shouldCollectSignal = e), (this.consentRevokedIOS = t), (this.consentRevokedAndroid = n));
     }
 }
-class u {
+class c {
     regulation;
     constructor(e) {
         this.regulation = e;
@@ -44,7 +44,7 @@ class u {
         return this.regulation === e;
     }
 }
-class c {
+class u {
     settings;
     ageVerification;
     appStore;
@@ -75,7 +75,7 @@ class c {
     }
     static fromConnectionOpen(e) {
         let t = e.media_takedown_regulation;
-        return new c(
+        return new u(
             new l(e.teen_by_default_settings),
             new o(e.age_gated_features),
             new d(
@@ -83,7 +83,7 @@ class c {
                 !0 === e.app_store_consent_revoked_ios,
                 !0 === e.app_store_consent_revoked_android,
             ),
-            new u((0, s.c)(t) ? t : null),
+            new c((0, s.c)(t) ? t : null),
         );
     }
 }
@@ -126,7 +126,7 @@ class A extends i.Ay.Store {
 let h = new A(r.h, {
     CONNECTION_OPEN: function (e) {
         (f(e.countryCode),
-            (_ = null != e.regionalFeatureConfig ? c.fromConnectionOpen(e.regionalFeatureConfig) : null));
+            (_ = null != e.regionalFeatureConfig ? u.fromConnectionOpen(e.regionalFeatureConfig) : null));
     },
     SET_LOCATION_METADATA: function (e) {
         let { countryCode: t } = e;

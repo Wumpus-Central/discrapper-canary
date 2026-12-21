@@ -11,10 +11,10 @@ function o(e) {
 function d(e) {
     s.info(e);
 }
-function u(e) {
+function c(e) {
     s.verbose(e);
 }
-function c(e) {
+function u(e) {
     s.trace(e);
 }
 n.d(
@@ -27,7 +27,7 @@ n.d(
                     (a = (async () => {
                         await r.Bf();
                         let e = r.vZ();
-                        (e.installLogCallback(l, o, d, u, c),
+                        (e.installLogCallback(l, o, d, c, u),
                             await e.initLibdiscore(),
                             (window._libdiscoreInitialized = !0));
                     })()),

@@ -13,19 +13,19 @@ n.d(
                     let e = a.Ay.getVoiceChannelId();
                     return null != e ? l.A.getVoiceStateForChannel(e, t) : null;
                 }),
-                u = r && (d?.mute || d?.selfMute),
-                c = (0, i.bG)([s.A], () => s.A.isSpeaking(t, o) && !u),
+                c = r && (d?.mute || d?.selfMute),
+                u = (0, i.bG)([s.A], () => s.A.isSpeaking(t, o) && !c),
                 _ = (0, i.bG)([s.A], () => s.A.isSoundSharing(t) && n);
-            return c || _;
+            return u || _;
         },
         R: function (e) {
             let { userId: t, checkSoundSharing: n = !1, checkIsMuted: i = !1, context: o } = e,
-                [d, u, c] = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [l.A, a.Ay, s.A, r.A],
-                _ = u.getVoiceChannelId(),
+                [d, c, u] = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [l.A, a.Ay, s.A, r.A],
+                _ = c.getVoiceChannelId(),
                 E = null != _ ? d.getVoiceStateForChannel(_, t) : null,
                 f = i && (E?.mute || E?.selfMute),
-                A = c.isSpeaking(t, o) && !f,
-                h = c.isSoundSharing(t) && n;
+                A = u.isSpeaking(t, o) && !f,
+                h = u.isSoundSharing(t) && n;
             return A || h;
         },
     },

@@ -6,8 +6,8 @@ var i,
     l = n(929482),
     o = n(620632),
     d = n(856383),
-    u = n(652215);
-let c = { [r.AD_ATTRIBUTION_KIT]: { viewThroughSpec: { kind: r.AD_ATTRIBUTION_KIT } } },
+    c = n(652215);
+let u = { [r.AD_ATTRIBUTION_KIT]: { viewThroughSpec: { kind: r.AD_ATTRIBUTION_KIT } } },
     _ = new a.A("IosAttribution"),
     E = new Map();
 function f(e, t) {
@@ -25,7 +25,7 @@ function I(e) {
     (E.set(t, r),
         (r.registration = (async function (e) {
             let { impressionId: t, metadataSealed: n, framework: i, impression: r } = e,
-                a = c[i]?.viewThroughSpec;
+                a = u[i]?.viewThroughSpec;
             if (null == a) {
                 (_.warn(`No strategy for ${i}; impression ${t} is unattributed`),
                     (0, s.$8)(s.vI.NO_FRAMEWORK, i),
@@ -38,7 +38,7 @@ function I(e) {
                     return (
                         (
                             await o.Bo.post({
-                                url: u.Rsh.ADS_IOS_ATTRIBUTION_SIGN_PAYLOAD,
+                                url: c.Rsh.ADS_IOS_ATTRIBUTION_SIGN_PAYLOAD,
                                 body: { metadata_sealed: t, impression_id: n, specs: i },
                                 failImmediatelyWhenRateLimited: !0,
                                 rejectWithError: !0,
@@ -71,7 +71,7 @@ function I(e) {
 async function p(e) {
     let { impressionId: t } = e,
         n = (0, l.BU)();
-    if (null == n || null == c[n]) return;
+    if (null == n || null == u[n]) return;
     let i = await (async function (e) {
         let t = E.get(e);
         return null == t

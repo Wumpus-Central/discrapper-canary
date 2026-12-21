@@ -1,4 +1,4 @@
-n.d(t, { D: () => u });
+n.d(t, { D: () => c });
 var i = n(582128),
     r = n(66455),
     a = n(710778),
@@ -6,10 +6,10 @@ var i = n(582128),
     l = n(451988),
     o = n(844222);
 let d = i.createElement("span");
-function u(e) {
+function c(e) {
     var t, n;
-    let u,
-        c,
+    let c,
+        u,
         _,
         E,
         f,
@@ -29,15 +29,15 @@ function u(e) {
             ...y
         } = e,
         L =
-            ((u = i.useRef(null)),
+            ((c = i.useRef(null)),
             {
                 triggerRef: i.useCallback(
                     (e) => {
-                        ((u.current = e), null != N && (0, a.cZ)(N, e));
+                        ((c.current = e), null != N && (0, a.cZ)(N, e));
                     },
                     [N],
                 ),
-                targetElementRef: u,
+                targetElementRef: c,
             }),
         b = i.useId(),
         { isVisible: D, triggerProps: v } = (function (e) {
@@ -47,8 +47,8 @@ function u(e) {
                     delay: r,
                     onTooltipShow: a,
                     onTooltipHide: d,
-                    forceOpen: u = !1,
-                    overflowOnly: c = !1,
+                    forceOpen: c = !1,
+                    overflowOnly: u = !1,
                     hideOnClick: _ = !0,
                 } = e,
                 { keyboardModeEnabled: E } = i.useContext(o.C),
@@ -68,10 +68,10 @@ function u(e) {
                 [],
             );
             let g = null != A.current,
-                T = !1 !== n && (h || u) && g && !m.current,
+                T = !1 !== n && (h || c) && g && !m.current,
                 S = i.useCallback(() => {
-                    if (m.current || (c && null == A.current)) return;
-                    if (c && null != A.current) {
+                    if (m.current || (u && null == A.current)) return;
+                    if (u && null != A.current) {
                         let e = A.current;
                         if ((0, s.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth) return;
                     }
@@ -85,7 +85,7 @@ function u(e) {
                             },
                             !1,
                         );
-                }, [r, a, c, A]),
+                }, [r, a, u, A]),
                 N = i.useCallback(() => {
                     (p.current?.stop(), I(!1), d?.());
                 }, [d]),
@@ -145,7 +145,7 @@ function u(e) {
         M =
             ((t = i.isValidElement(S) ? S : d),
             (n = L.triggerRef),
-            (c = i.useCallback(
+            (u = i.useCallback(
                 (e) => {
                     null == e ? n(null) : "function" == typeof e.getBoundingClientRect && n(e);
                 },
@@ -155,9 +155,9 @@ function u(e) {
             (E = (0, r.A)(_)),
             (f = i.useCallback(
                 (e) => {
-                    ((0, a.cZ)(E.current, e), c(e));
+                    ((0, a.cZ)(E.current, e), u(e));
                 },
-                [E, c],
+                [E, u],
             )),
             (A = i.useRef(_)),
             i.useEffect(() => {

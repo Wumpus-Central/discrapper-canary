@@ -5,8 +5,8 @@ var i,
     l,
     o,
     d,
-    u,
     c,
+    u,
     _ = n(323125),
     E = n(927813),
     f = n(462792),
@@ -58,18 +58,18 @@ var g = (((i = {})[(i.PARENT = 1)] = "PARENT"), (i[(i.CHILD = 2)] = "CHILD"), i)
     O = (((o = {}).SIDENAV = "SIDENAV"), (o.SETTINGS = "SETTINGS"), o),
     R = (((d = {})[(d.SIDENAV = 0)] = "SIDENAV"), (d[(d.SETTINGS = 1)] = "SETTINGS"), d),
     y =
-        (((u = {})[(u.TabChange = 0)] = "TabChange"),
-        (u[(u.ShowQRCodeModal = 1)] = "ShowQRCodeModal"),
-        (u[(u.RevealQRCode = 2)] = "RevealQRCode"),
-        (u[(u.ScanQRCodeButton = 3)] = "ScanQRCodeButton"),
-        (u[(u.ScanQRCode = 4)] = "ScanQRCode"),
-        (u[(u.LoadMore = 5)] = "LoadMore"),
-        (u[(u.SelectTeen = 6)] = "SelectTeen"),
-        (u[(u.HideQRCode = 7)] = "HideQRCode"),
-        (u[(u.NufConsentGateLinkCodeError = 8)] = "NufConsentGateLinkCodeError"),
-        (u[(u.ShareLink = 9)] = "ShareLink"),
-        (u[(u.CopyLink = 10)] = "CopyLink"),
-        u);
+        (((c = {})[(c.TabChange = 0)] = "TabChange"),
+        (c[(c.ShowQRCodeModal = 1)] = "ShowQRCodeModal"),
+        (c[(c.RevealQRCode = 2)] = "RevealQRCode"),
+        (c[(c.ScanQRCodeButton = 3)] = "ScanQRCodeButton"),
+        (c[(c.ScanQRCode = 4)] = "ScanQRCode"),
+        (c[(c.LoadMore = 5)] = "LoadMore"),
+        (c[(c.SelectTeen = 6)] = "SelectTeen"),
+        (c[(c.HideQRCode = 7)] = "HideQRCode"),
+        (c[(c.NufConsentGateLinkCodeError = 8)] = "NufConsentGateLinkCodeError"),
+        (c[(c.ShareLink = 9)] = "ShareLink"),
+        (c[(c.CopyLink = 10)] = "CopyLink"),
+        c);
 function L(e, t) {
     return t
         ? e
@@ -180,12 +180,12 @@ let D = new Map([
     ],
 ]);
 var v =
-    (((c = {})[(c.GENERIC_ERROR = 0)] = "GENERIC_ERROR"),
-    (c[(c.INELIGIBLE_FOR_FAMILY_CENTER = 1)] = "INELIGIBLE_FOR_FAMILY_CENTER"),
-    (c[(c.PENDING_REQUEST_EXISTS = 2)] = "PENDING_REQUEST_EXISTS"),
-    (c[(c.MAX_CONNECTIONS_REACHED = 3)] = "MAX_CONNECTIONS_REACHED"),
-    (c[(c.ALREADY_CONNECTED = 4)] = "ALREADY_CONNECTED"),
-    c);
+    (((u = {})[(u.GENERIC_ERROR = 0)] = "GENERIC_ERROR"),
+    (u[(u.INELIGIBLE_FOR_FAMILY_CENTER = 1)] = "INELIGIBLE_FOR_FAMILY_CENTER"),
+    (u[(u.PENDING_REQUEST_EXISTS = 2)] = "PENDING_REQUEST_EXISTS"),
+    (u[(u.MAX_CONNECTIONS_REACHED = 3)] = "MAX_CONNECTIONS_REACHED"),
+    (u[(u.ALREADY_CONNECTED = 4)] = "ALREADY_CONNECTED"),
+    u);
 n.d(
     t,
     {},

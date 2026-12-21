@@ -6,7 +6,7 @@ var i = n(536637),
     l = n(587895),
     o = n(557009),
     d = n(652215);
-class u extends s.A {
+class c extends s.A {
     id;
     branchId;
     flags;
@@ -16,7 +16,7 @@ class u extends s.A {
     sku;
     isTestMode;
     static createFromServer(e) {
-        return new u({
+        return new c({
             id: e.application.id,
             branchId: e.branch_id,
             entitlements: null != e.entitlements ? e.entitlements.map((e) => o.A.createFromServer(e)) : [],
@@ -34,7 +34,7 @@ class u extends s.A {
         });
     }
     static createForTestMode(e) {
-        return new u({
+        return new c({
             id: e.id,
             entitlements: [],
             branchId: e.branch.id,
@@ -108,4 +108,4 @@ class u extends s.A {
         };
     }
 }
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

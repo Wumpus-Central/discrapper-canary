@@ -5,8 +5,8 @@ var i = n(401843),
     l = n(661191),
     o = n(628279),
     d = n(25528),
-    u = n(820672),
-    c = n(652215);
+    c = n(820672),
+    u = n(652215);
 class _ extends r.A {
     actions = { VOICE_STATE_UPDATES: this.handleVoiceStateUpdates };
     handleVoiceStateUpdates(e) {
@@ -16,7 +16,7 @@ class _ extends r.A {
             let t = o.A.getPendingRequestForUser(e.userId);
             if (null == t) continue;
             let n = s.A.getMessage(e.channelId, t);
-            if (n?.activity?.type !== c.xL.STREAM_REQUEST || l.default.extractTimestamp(t) < Date.now() - u.M) continue;
+            if (n?.activity?.type !== u.xL.STREAM_REQUEST || l.default.extractTimestamp(t) < Date.now() - c.M) continue;
             let r = n.application?.id;
             if (null != r && null == (0, d.nn)(e.userId, e.guildId).find((e) => e.application_id === r)) continue;
             let _ = a.A.getStreamForUser(e.userId, e.guildId);

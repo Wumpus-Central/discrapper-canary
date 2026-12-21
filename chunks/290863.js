@@ -6,8 +6,8 @@ var i = n(812729),
     l = n(350835),
     o = n(855986),
     d = n(73153),
-    u = n(682261),
-    c = n(499466),
+    c = n(682261),
+    u = n(499466),
     _ = n(189117),
     E = n(661191),
     f = n(46653),
@@ -43,7 +43,7 @@ function y(e, t) {
     var n, i;
     return (
         R(t) - R(e) ||
-        ((n = t), +!!(0, u.A)(n) - ((i = e), +!!(0, u.A)(i))) ||
+        ((n = t), +!!(0, c.A)(n) - ((i = e), +!!(0, c.A)(i))) ||
         (t.created_at ?? 0) - (e.created_at ?? 0)
     );
 }
@@ -58,7 +58,7 @@ function L(e) {
 }
 let b = new WeakMap();
 function D(e) {
-    if (!e.some(_.$_) || (0, c.zN)("PresenceStore")) return e;
+    if (!e.some(_.$_) || (0, u.zN)("PresenceStore")) return e;
     let t = b.get(e);
     return (null == t && ((t = e.filter((e) => !(0, _.$_)(e))), b.set(e, t)), t);
 }
@@ -115,18 +115,18 @@ function w(e) {
     } = e;
     if (n === f.default.getId()) return !1;
     let d = i === h.clD.OFFLINE && (null == l || 0 === l.length),
-        u = p[n];
-    if (null == u) {
+        c = p[n];
+    if (null == c) {
         if (d) return !1;
-        u = p[n] = {};
+        c = p[n] = {};
     }
-    if (d) u[t] = { status: i, clientStatus: a, activities: I, hiddenActivities: I, processedAtTimestamp: o };
+    if (d) c[t] = { status: i, clientStatus: a, activities: I, hiddenActivities: I, processedAtTimestamp: o };
     else {
         let e = s.length > 1 ? [...s].sort(y) : s,
             n = M(l ?? []),
-            d = u[t];
+            d = c[t];
         ((s = null != d && r()(d.activities, e) ? d.activities : e),
-            (u[t] = { status: i, clientStatus: a, activities: s, hiddenActivities: n, processedAtTimestamp: o }));
+            (c[t] = { status: i, clientStatus: a, activities: s, hiddenActivities: n, processedAtTimestamp: o }));
     }
     return (delete C[n], P(n), !0);
 }

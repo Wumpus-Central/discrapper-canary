@@ -5,8 +5,8 @@ var i = n(158390),
     l = n(927813),
     o = n(507868),
     d = n(652215);
-let u = 10 * l.A.Millis.SECOND,
-    c = 10 * l.A.Millis.MINUTE,
+let c = 10 * l.A.Millis.SECOND,
+    u = 10 * l.A.Millis.MINUTE,
     _ = 0;
 s.h.subscribe("LOGOUT", () => {
     _++;
@@ -24,7 +24,7 @@ let E = (0, r.UT)(o.A, {
                 capabilities: n.body.capabilities ?? 0,
             });
     },
-    retryConfig: { backoff: () => new i.A(u, c) },
+    retryConfig: { backoff: () => new i.A(c, u) },
     staleAfter: l.A.Seconds.HOUR,
 });
 n.d(t, {}, { b: E });

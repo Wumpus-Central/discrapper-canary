@@ -6,8 +6,8 @@ var r = n(635377),
     l = n(225004);
 let o = new Map(),
     d = new Map(),
-    u = new Set(),
-    c = Promise.resolve(),
+    c = new Set(),
+    u = Promise.resolve(),
     _ = 0;
 function E(e) {
     let t = o.get(e);
@@ -18,7 +18,7 @@ function E(e) {
     }
     let n = _;
     return (
-        (c = (t = c
+        (u = (t = u
             .then(async () => {
                 let t = await (null == i &&
                     (i = Promise.resolve()
@@ -31,7 +31,7 @@ function E(e) {
             .then((t) => {
                 if (n !== _) return null;
                 if (null == t) return (o.delete(e), d.delete(e), null);
-                for (let n of (d.set(e, t), u)) n(e);
+                for (let n of (d.set(e, t), c)) n(e);
                 return t;
             })
             .catch(() => (n !== _ || (o.delete(e), d.delete(e)), null))).then(
@@ -117,5 +117,5 @@ function g(e) {
     return null != t ? A(t) : null;
 }
 function T(e) {
-    return (u.add(e), () => u.delete(e));
+    return (c.add(e), () => c.delete(e));
 }

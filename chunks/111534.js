@@ -5,8 +5,8 @@ var i = n(397962),
     l = n(165610);
 let o = null,
     d = null,
-    u = !1,
-    c = !1;
+    c = !1,
+    u = !1;
 function _(e) {
     return (
         null != e &&
@@ -29,31 +29,31 @@ class E extends r.Ay.Store {
         return d;
     }
     isBuilderPreviewMobile() {
-        return u;
+        return c;
     }
     isBuilderPreviewLandscape() {
-        return c;
+        return u;
     }
 }
 let f = new E(a.h, {
     LOGOUT: function () {
-        if (null == o && null == d && !u && !c) return !1;
-        ((o = null), (d = null), (u = !1), (c = !1));
+        if (null == o && null == d && !c && !u) return !1;
+        ((o = null), (d = null), (c = !1), (u = !1));
     },
     CONJURE_BUILDER_PREVIEW_APPLICATION_SET: function (e) {
         let { applicationId: t } = e;
         if (o === t) return !1;
-        ((o = t), null != t && t !== d && ((d = t), (c = _(t))));
+        ((o = t), null != t && t !== d && ((d = t), (u = _(t))));
     },
     CONJURE_BUILDER_PREVIEW_MOBILE_SET: function (e) {
         let { enabled: t } = e;
-        if (u === t) return !1;
-        ((u = t), (c = _(d)));
+        if (c === t) return !1;
+        ((c = t), (u = _(d)));
     },
     CONJURE_BUILDER_PREVIEW_LANDSCAPE_SET: function (e) {
         let { landscape: t } = e;
-        if (c === t) return !1;
-        c = t;
+        if (u === t) return !1;
+        u = t;
     },
     FRAME_SET_ORIENTATION_LOCK_STATE: function (e) {
         let { frameId: t, lockState: n } = e;
@@ -61,8 +61,8 @@ let f = new E(a.h, {
         let r = s.A.getFrame(t);
         if (null == r || r.applicationId !== d) return !1;
         let a = n === i.o.LANDSCAPE;
-        if (c === a) return !1;
-        c = a;
+        if (u === a) return !1;
+        u = a;
     },
 });
 n.d(t, {}, { A: f });

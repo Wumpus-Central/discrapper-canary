@@ -6,15 +6,15 @@ var i = n(284009),
     l = n(379800),
     o = n(855986),
     d = n(73153),
-    u = n(626584),
-    c = n(777334),
+    c = n(626584),
+    u = n(777334),
     _ = n(41984),
     E = n(111162),
     f = n(723702),
     A = n(253400),
     h = n(475815),
     I = n(652215);
-let p = new u.A("PopoutWindowStore"),
+let p = new c.A("PopoutWindowStore"),
     m = {},
     g = {},
     T = {},
@@ -182,8 +182,8 @@ let w = new U(d.h, {
                 s = null != a && !a.closed;
             if (s && !r) return (f.isPlatformEmbedded ? A.Ay.focus(t) : null != a && a.focus(), !1);
             if (s && r) return (p.info("Already has open window, skipping focus"), !1);
-            let { defaultWidth: l, defaultHeight: o, defaultAlwaysOnTop: d = !1, ...u } = n,
-                E = { ...u, width: l ?? u.width, height: o ?? u.height },
+            let { defaultWidth: l, defaultHeight: o, defaultAlwaysOnTop: d = !1, ...c } = n,
+                E = { ...c, width: l ?? c.width, height: o ?? c.height },
                 h = d,
                 S = m[t];
             if (null != S) {
@@ -212,7 +212,7 @@ let w = new U(d.h, {
                 R.windowKey = t;
             } catch (e) {
                 throw (
-                    (0, c.pj)(e, r ? _.Ue.OutOfProcess : null, {
+                    (0, u.pj)(e, r ? _.Ue.OutOfProcess : null, {
                         extra: {
                             windowKey: t,
                             totalWindowCount: Object.keys(T).length,

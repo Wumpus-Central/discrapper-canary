@@ -15,8 +15,8 @@ n.d(
                     confirmText: l,
                     confirmVariant: o = "primary",
                     cancelText: d,
-                    onConfirm: u,
-                    onCancel: c,
+                    onConfirm: c,
+                    onCancel: u,
                     onCloseCallback: _,
                     contextKey: E,
                 } = e;
@@ -31,14 +31,14 @@ n.d(
                                     r.push({
                                         text: d,
                                         onClick: async () => {
-                                            (c?.(), await n.onClose());
+                                            (u?.(), await n.onClose());
                                         },
                                         variant: "secondary",
                                     }),
                                 r.push({
                                     text: null != l ? l : a.intl.string(a.t.BddRzS),
                                     onClick: async () => {
-                                        (u?.(), await n.onClose());
+                                        (c?.(), await n.onClose());
                                     },
                                     variant: o,
                                 }),

@@ -5,13 +5,13 @@ var i = n(439372),
     l = n(117600),
     o = n(5180),
     d = n(652215);
-function u(e) {
+function c(e) {
     let {
         channel: { id: t },
     } = e;
     (0, s.i_)(t, { trackAnalytics: !1 });
 }
-function c(e) {
+function u(e) {
     let { id: t } = e;
     (0, s._2)(!0, t);
 }
@@ -60,8 +60,8 @@ async function g(e) {
 }
 class T extends i.A {
     actions = {
-        CHANNEL_DELETE: u,
-        CATEGORY_COLLAPSE: c,
+        CHANNEL_DELETE: c,
+        CATEGORY_COLLAPSE: u,
         CATEGORY_EXPAND: _,
         CATEGORY_COLLAPSE_ALL: E,
         CATEGORY_EXPAND_ALL: f,

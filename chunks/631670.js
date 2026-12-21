@@ -6,14 +6,14 @@ var i = n(620632),
     o = n(870600),
     d = n(976860);
 n(624826);
-var u = n(830215);
+var c = n(830215);
 n(252452);
-var c = n(652215),
+var u = n(652215),
     _ = n(516780);
 async function E(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         n = await i.Bo.patch({
-            url: c.Rsh.ME,
+            url: u.Rsh.ME,
             oldFormErrors: !0,
             body: e,
             headers: t.headers,
@@ -34,7 +34,7 @@ n.d(
     {
         $I: function (e) {
             return i.Bo.post({
-                url: c.Rsh.USER_HARVEST,
+                url: u.Rsh.USER_HARVEST,
                 body: { backends: e },
                 oldFormErrors: !0,
                 rejectWithError: (0, i.fT)(),
@@ -51,10 +51,10 @@ n.d(
         },
         KD: E,
         U_: function (e, t) {
-            let n = t ? c.Rsh.DELETE_ACCOUNT : c.Rsh.DISABLE_ACCOUNT;
+            let n = t ? u.Rsh.DELETE_ACCOUNT : u.Rsh.DISABLE_ACCOUNT;
             return i.Bo.post({ url: n, body: { password: e }, oldFormErrors: !0, rejectWithError: (0, i.fT)() }).then(
                 () => {
-                    (u.A.logoutInternal(), (0, d.pX)(c.BVt.DEFAULT_LOGGED_OUT));
+                    (c.A.logoutInternal(), (0, d.pX)(u.BVt.DEFAULT_LOGGED_OUT));
                 },
             );
         },
@@ -67,7 +67,7 @@ n.d(
                 discriminator: n,
                 email: i,
                 emailToken: d,
-                password: u,
+                password: c,
                 avatar: f,
                 avatarDescription: A,
                 avatarId: h,
@@ -86,7 +86,7 @@ n.d(
                 username: t,
                 email: i,
                 email_token: d,
-                password: u,
+                password: c,
                 avatar: f,
                 avatar_description: A,
                 avatar_id: h,
@@ -107,11 +107,11 @@ n.d(
                       (R.display_name_effect_id = null),
                       (R.display_name_colors = null)),
                 void 0 !== C && (R.typing_indicator_style = null != C ? (0, o.El)(C) : null));
-            let y = r.w.get(c.Xlh),
+            let y = r.w.get(u.Xlh),
                 L = (0, _.oH)();
             return (
                 null != L && null != y && ((R.push_provider = L), (R.push_token = y)),
-                r.w.get(c.Ahp),
+                r.w.get(u.Ahp),
                 E(R, { headers: s.A.buildHeadersForMd5({ [l.f.USER_DEFAULT_PROFILE_AVATAR]: O }) }).then(
                     (e) => (
                         a.h.dispatch({ type: "USER_PROFILE_SETTINGS_SUBMIT_SUCCESS" }),

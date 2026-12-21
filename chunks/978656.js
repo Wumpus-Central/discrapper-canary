@@ -5,8 +5,8 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(414525),
-    u = n(453360),
-    c =
+    c = n(453360),
+    u =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.NORMAL = 1)] = "NORMAL"),
         (i[(i.LARGE_TILTED = 2)] = "LARGE_TILTED"),
@@ -17,15 +17,15 @@ class _ extends l.G {
             { no: 1, name: "header", kind: "scalar", T: 9 },
             { no: 2, name: "desktop_body", kind: "scalar", T: 9 },
             { no: 3, name: "mobile_body", kind: "scalar", T: 9 },
-            { no: 4, name: "avatar_asset", kind: "message", T: () => u.i },
+            { no: 4, name: "avatar_asset", kind: "message", T: () => c.i },
             { no: 5, name: "banner_asset_url", kind: "scalar", T: 9 },
             { no: 6, name: "background_asset_url", kind: "scalar", T: 9 },
             { no: 7, name: "card_asset_url", kind: "scalar", T: 9 },
             { no: 8, name: "gradient", kind: "message", T: () => d.H },
-            { no: 9, name: "banner_asset", kind: "message", T: () => u.i },
-            { no: 10, name: "background_asset", kind: "message", T: () => u.i },
-            { no: 11, name: "card_asset", kind: "message", T: () => u.i },
-            { no: 12, name: "mobile_banner_asset", kind: "message", T: () => u.i },
+            { no: 9, name: "banner_asset", kind: "message", T: () => c.i },
+            { no: 10, name: "background_asset", kind: "message", T: () => c.i },
+            { no: 11, name: "card_asset", kind: "message", T: () => c.i },
+            { no: 12, name: "mobile_banner_asset", kind: "message", T: () => c.i },
             { no: 13, name: "header_localized", kind: "message", T: () => o.X },
             { no: 14, name: "desktop_body_localized", kind: "message", T: () => o.X },
             { no: 15, name: "mobile_body_localized", kind: "message", T: () => o.X },
@@ -35,7 +35,7 @@ class _ extends l.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.premium_marketing.v1.GiftPlanSelectionCardBanner.AssetVariant",
-                    c,
+                    u,
                     "ASSET_VARIANT_",
                 ],
             },
@@ -73,7 +73,7 @@ class _ extends l.G {
                     a.mobileBody = e.string();
                     break;
                 case 4:
-                    a.avatarAsset = u.i.internalBinaryRead(e, e.uint32(), n, a.avatarAsset);
+                    a.avatarAsset = c.i.internalBinaryRead(e, e.uint32(), n, a.avatarAsset);
                     break;
                 case 5:
                     a.bannerAssetUrl = e.string();
@@ -88,16 +88,16 @@ class _ extends l.G {
                     a.gradient = d.H.internalBinaryRead(e, e.uint32(), n, a.gradient);
                     break;
                 case 9:
-                    a.bannerAsset = u.i.internalBinaryRead(e, e.uint32(), n, a.bannerAsset);
+                    a.bannerAsset = c.i.internalBinaryRead(e, e.uint32(), n, a.bannerAsset);
                     break;
                 case 10:
-                    a.backgroundAsset = u.i.internalBinaryRead(e, e.uint32(), n, a.backgroundAsset);
+                    a.backgroundAsset = c.i.internalBinaryRead(e, e.uint32(), n, a.backgroundAsset);
                     break;
                 case 11:
-                    a.cardAsset = u.i.internalBinaryRead(e, e.uint32(), n, a.cardAsset);
+                    a.cardAsset = c.i.internalBinaryRead(e, e.uint32(), n, a.cardAsset);
                     break;
                 case 12:
-                    a.mobileBannerAsset = u.i.internalBinaryRead(e, e.uint32(), n, a.mobileBannerAsset);
+                    a.mobileBannerAsset = c.i.internalBinaryRead(e, e.uint32(), n, a.mobileBannerAsset);
                     break;
                 case 13:
                     a.headerLocalized = o.X.internalBinaryRead(e, e.uint32(), n, a.headerLocalized);
@@ -125,17 +125,17 @@ class _ extends l.G {
         ("" !== e.header && t.tag(1, r.O0.LengthDelimited).string(e.header),
             "" !== e.desktopBody && t.tag(2, r.O0.LengthDelimited).string(e.desktopBody),
             "" !== e.mobileBody && t.tag(3, r.O0.LengthDelimited).string(e.mobileBody),
-            e.avatarAsset && u.i.internalBinaryWrite(e.avatarAsset, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
+            e.avatarAsset && c.i.internalBinaryWrite(e.avatarAsset, t.tag(4, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.bannerAssetUrl && t.tag(5, r.O0.LengthDelimited).string(e.bannerAssetUrl),
             "" !== e.backgroundAssetUrl && t.tag(6, r.O0.LengthDelimited).string(e.backgroundAssetUrl),
             "" !== e.cardAssetUrl && t.tag(7, r.O0.LengthDelimited).string(e.cardAssetUrl),
             e.gradient && d.H.internalBinaryWrite(e.gradient, t.tag(8, r.O0.LengthDelimited).fork(), n).join(),
-            e.bannerAsset && u.i.internalBinaryWrite(e.bannerAsset, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
+            e.bannerAsset && c.i.internalBinaryWrite(e.bannerAsset, t.tag(9, r.O0.LengthDelimited).fork(), n).join(),
             e.backgroundAsset &&
-                u.i.internalBinaryWrite(e.backgroundAsset, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
-            e.cardAsset && u.i.internalBinaryWrite(e.cardAsset, t.tag(11, r.O0.LengthDelimited).fork(), n).join(),
+                c.i.internalBinaryWrite(e.backgroundAsset, t.tag(10, r.O0.LengthDelimited).fork(), n).join(),
+            e.cardAsset && c.i.internalBinaryWrite(e.cardAsset, t.tag(11, r.O0.LengthDelimited).fork(), n).join(),
             e.mobileBannerAsset &&
-                u.i.internalBinaryWrite(e.mobileBannerAsset, t.tag(12, r.O0.LengthDelimited).fork(), n).join(),
+                c.i.internalBinaryWrite(e.mobileBannerAsset, t.tag(12, r.O0.LengthDelimited).fork(), n).join(),
             e.headerLocalized &&
                 o.X.internalBinaryWrite(e.headerLocalized, t.tag(13, r.O0.LengthDelimited).fork(), n).join(),
             e.desktopBodyLocalized &&
@@ -148,4 +148,4 @@ class _ extends l.G {
     }
 }
 let E = new _();
-n.d(t, {}, { Y: c, s: E });
+n.d(t, {}, { Y: u, s: E });

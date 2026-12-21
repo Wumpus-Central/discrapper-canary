@@ -7,30 +7,30 @@ let o = null;
 function d(e) {
     i.h.dispatch({ type: "CONTEXT_MENU_OPEN", contextMenu: e });
 }
-function u(e, t, n, i) {
+function c(e, t, n, i) {
     if ((e.stopPropagation(), null != e.currentTarget.contains && !e.currentTarget.contains(e.target))) return;
-    let u = 0,
-        c = 0;
-    if (("pageX" in e && ((u = e.pageX), (c = e.pageY)), 0 === u && 0 === c)) {
+    let c = 0,
+        u = 0;
+    if (("pageX" in e && ((c = e.pageX), (u = e.pageY)), 0 === c && 0 === u)) {
         let t = e.target,
             n = t?.ownerDocument.defaultView?.getSelection();
         if (null != n && n.rangeCount > 0 && null != t) {
             let e = n.getRangeAt(0);
             if (t.contains(e.commonAncestorContainer)) {
                 let t = e.getBoundingClientRect();
-                0 !== t.height && ((u = t.left), (c = t.bottom));
+                0 !== t.height && ((c = t.left), (u = t.bottom));
             }
         }
-        if (0 === u && 0 === c) {
+        if (0 === c && 0 === u) {
             let { left: e = 0, top: n = 0, width: i = 0, height: r = 0 } = t?.getBoundingClientRect() ?? {};
-            ((u = e + i / 2), (c = n + r / 2));
+            ((c = e + i / 2), (u = n + r / 2));
         }
     }
     let _ = {
             render: t,
             renderLazy: i,
             target: e.target ?? e.currentTarget,
-            rect: new DOMRect(u, c, 0, 0),
+            rect: new DOMRect(c, u, 0, 0),
             config: { context: __OVERLAY__ ? l.BRT.OVERLAY : ((0, r.zd)() ?? l.BRT.APP), ...n },
         },
         E = "nativeEvent" in e ? e.nativeEvent : e;
@@ -54,7 +54,7 @@ n.d(
     {},
     {
         L3: function (e, t, n) {
-            u(e, void 0, n, t);
+            c(e, void 0, n, t);
         },
         Z_: function (e) {
             o?.();
@@ -65,6 +65,6 @@ n.d(
                 });
             }
         },
-        jA: u,
+        jA: c,
     },
 );

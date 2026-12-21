@@ -1,7 +1,7 @@
 let i, r, a, s, l, o;
 var d = n(323889),
-    u = n(855986),
-    c = n(73153);
+    c = n(855986),
+    u = n(73153);
 function _() {
     ((i = !1), (r = []), (a = new Set()), (s = new Set()), (l = new Map()), (o = new Map()));
 }
@@ -12,7 +12,7 @@ function E(e) {
     ((a = t), (o = n));
 }
 _();
-class f extends u.Ay.Store {
+class f extends c.Ay.Store {
     static displayName = "BountyStore";
     get isFetchingQuestHomeBounties() {
         return i;
@@ -38,7 +38,7 @@ class f extends u.Ay.Store {
         return o.get(e) ?? null;
     }
 }
-let A = new f(c.h, {
+let A = new f(u.h, {
     LOGOUT: function () {
         _();
     },

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(862482),
     d = n(930861),
-    u = n(403581),
-    c = n(866665),
+    c = n(403581),
+    u = n(866665),
     _ = n(531685),
     E = n(783420),
     f = n(572079),
@@ -61,7 +61,7 @@ n.d(
                     pauseAnimation: !P || C,
                     ...v,
                     children: [
-                        N && (0, i.jsx)(u.NitroWheelIcon, { size: "md", color: D, className: s()(h.PC, m) }),
+                        N && (0, i.jsx)(c.NitroWheelIcon, { size: "md", color: D, className: s()(h.PC, m) }),
                         (0, i.jsx)("span", { className: s()(h._d, p?.textClassName), children: M.buttonText }),
                     ],
                 });
@@ -77,7 +77,7 @@ n.d(
                     let { onClick: t } = e,
                         n = r.cloneElement(w, { onClick: t });
                     return null != M.buttonTooltipText
-                        ? (0, i.jsx)(c.m, { text: M.buttonTooltipText, children: n })
+                        ? (0, i.jsx)(u.m, { text: M.buttonTooltipText, children: n })
                         : n;
                 },
             });

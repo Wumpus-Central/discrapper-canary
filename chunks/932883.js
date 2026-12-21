@@ -5,8 +5,8 @@ var i,
     l = n(819169),
     o = n(855986),
     d = n(964486),
-    u = n(129230),
-    c = n(398269),
+    c = n(129230),
+    u = n(398269),
     _ = n(394953),
     E = n(849077),
     f = n(652215);
@@ -28,7 +28,7 @@ function I(e) {
         loadingTrigger: s,
         viewId: l,
     } = e;
-    u.default.track(f.HAw.NOTIFICATIONS_INBOX_DATA_LOADED, {
+    c.default.track(f.HAw.NOTIFICATIONS_INBOX_DATA_LOADED, {
         time_to_load: t,
         messages_count: n,
         unread_messages_count: i,
@@ -58,14 +58,14 @@ n.d(
                 } = e,
                 h = a.useRef(null),
                 p = a.useRef(!1),
-                m = (0, o.bG)([c.A], () => c.A.isLoading),
+                m = (0, o.bG)([u.A], () => u.A.isLoading),
                 g = (0, l.A)(m),
-                T = (0, o.bG)([c.A], () => c.A.currentRequestAnalyticsPayload ?? null),
+                T = (0, o.bG)([u.A], () => u.A.currentRequestAnalyticsPayload ?? null),
                 { unreadRecentMentionsCount: S, unreadChannelIds: N } = (0, _.U4)();
             ((0, d.Ay)(() => {
                 (!(function (e) {
                     let { variant: t, viewId: n, entrypoint: i } = e;
-                    u.default.track(f.HAw.NOTIFICATIONS_INBOX_OPENED, {
+                    c.default.track(f.HAw.NOTIFICATIONS_INBOX_OPENED, {
                         inbox_variant: t,
                         inbox_entrypoint: i,
                         view_id: n,
@@ -88,7 +88,7 @@ n.d(
                                     unreadMessageItemsCount: l,
                                     unreadMentionsCount: o,
                                 } = e;
-                                u.default.track(f.HAw.NOTIFICATIONS_INBOX_READY, {
+                                c.default.track(f.HAw.NOTIFICATIONS_INBOX_READY, {
                                     time_to_load: t,
                                     unreads_count: n,
                                     total_messages_count: i,
@@ -136,7 +136,7 @@ n.d(
                             totalItemsCount: r,
                             viewId: a,
                         } = e;
-                        u.default.track(f.HAw.NOTIFICATIONS_INBOX_UNMOUNTED, {
+                        c.default.track(f.HAw.NOTIFICATIONS_INBOX_UNMOUNTED, {
                             unreads_count: t,
                             total_messages_count: n,
                             unread_items_count: i,
@@ -154,7 +154,7 @@ n.d(
         },
         Ml: function (e) {
             let { message: t, interactionType: n, viewId: i } = e;
-            u.default.track(f.HAw.NOTIFICATIONS_INBOX_ITEM_INTERACTED, {
+            c.default.track(f.HAw.NOTIFICATIONS_INBOX_ITEM_INTERACTED, {
                 interaction_type: n,
                 message_id: t.id,
                 channel_id: t.channel_id,
@@ -166,7 +166,7 @@ n.d(
         P3: I,
         Ut: function (e) {
             let { section: t, enabled: n, viewId: i } = e;
-            u.default.track(f.HAw.NOTIFICATIONS_INBOX_SECTION_INTERACTED, { section: t, enabled: n, view_id: i });
+            c.default.track(f.HAw.NOTIFICATIONS_INBOX_SECTION_INTERACTED, { section: t, enabled: n, view_id: i });
         },
         X8: h,
         op: function () {

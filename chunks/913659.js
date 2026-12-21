@@ -67,25 +67,25 @@ var i = n(284009),
     l = n(435558),
     o = n.n(l),
     d = n(855986);
-let u = {},
-    c = {};
+let c = {},
+    u = {};
 function _(e) {
     let { assets: t } = e,
-        n = { ...u };
+        n = { ...c };
     for (let e in t) {
         let i = t[e];
-        ((n[e] = 2), (c[e] = { assets: o().keyBy(i, "name") ?? {}, lastUpdated: Date.now() }));
+        ((n[e] = 2), (u[e] = { assets: o().keyBy(i, "name") ?? {}, lastUpdated: Date.now() }));
     }
-    u = n;
+    c = n;
 }
 class E extends d.Ay.Store {
     static displayName = "ApplicationAssetsStore";
     getApplicationAssetFetchState(e) {
-        return u[e] ?? 0;
+        return c[e] ?? 0;
     }
     getFetchingIds() {
         return [
-            ...Object.entries(u)
+            ...Object.entries(c)
                 .filter((e) => {
                     let [, t] = e;
                     return 1 === t;
@@ -97,21 +97,21 @@ class E extends d.Ay.Store {
         ];
     }
     getApplicationAssets(e) {
-        return c[e];
+        return u[e];
     }
 }
 let f = new E(s.h, {
     APPLICATION_ASSETS_FETCH: function (e) {
         let { applicationId: t } = e;
-        u = { ...u, [t]: 1 };
+        c = { ...c, [t]: 1 };
     },
     APPLICATION_ASSETS_FETCH_SUCCESS: function (e) {
         let { applicationId: t } = e;
-        u = { ...u, [t]: 2 };
+        c = { ...c, [t]: 2 };
     },
     APPLICATION_ASSETS_UPDATE: function (e) {
         let { applicationId: t, assets: n } = e;
-        null != n ? (c[t] = { assets: o().keyBy(n, "name") ?? {}, lastUpdated: Date.now() }) : delete c[t];
+        null != n ? (u[t] = { assets: o().keyBy(n, "name") ?? {}, lastUpdated: Date.now() }) : delete u[t];
     },
     EMBEDDED_ACTIVITY_FETCH_SHELF_SUCCESS: _,
     DEVELOPER_ACTIVITY_SHELF_FETCH_SUCCESS: _,

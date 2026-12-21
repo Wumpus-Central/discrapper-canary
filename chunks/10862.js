@@ -6,8 +6,8 @@ var r = n(855986),
     l = n(451394),
     o = n(512474),
     d = n(146151),
-    u = n(983851),
-    c = n(148719),
+    c = n(983851),
+    u = n(148719),
     _ = n(576705),
     E = n(818348);
 n.d(
@@ -19,7 +19,7 @@ n.d(
                 f = (0, r.bG)([_.A], () => t.isPrivate() || _.A.can(E.xB.CONNECT, t));
             if (t.isDM() || t.isGroupDM()) return (0, i.jsx)(a.PhoneCallIcon, { ...n });
             let A = t.isGuildStageVoice(),
-                h = !f || (0, c.A)(t);
+                h = !f || (0, u.A)(t);
             return A && h
                 ? (0, i.jsx)(s.StageLockIcon, { ...n })
                 : A
@@ -28,7 +28,7 @@ n.d(
                     ? (0, i.jsx)(o.VoiceWarningIcon, { ...n })
                     : h
                       ? (0, i.jsx)(d.VoiceLockIcon, { ...n })
-                      : (0, i.jsx)(u.VoiceNormalIcon, { ...n });
+                      : (0, i.jsx)(c.VoiceNormalIcon, { ...n });
         },
     },
 );

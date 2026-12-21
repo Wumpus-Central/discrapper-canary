@@ -5,12 +5,12 @@ var i = n(855986),
     l = n(734057),
     o = n(217366),
     d = n(309010),
-    u = n(645959);
-let c = [],
+    c = n(645959);
+let u = [],
     _ = new Set();
 function E() {
-    let e = u.A.getPrivateChannelIds().filter((e) => o.Ay.getMentionCount(e) > 0);
-    return (e.length > 20 && (e.length = 20), !(0, s.in)(e, c) && ((c = e), (_ = new Set(e)), !0));
+    let e = c.A.getPrivateChannelIds().filter((e) => o.Ay.getMentionCount(e) > 0);
+    return (e.length > 20 && (e.length = 20), !(0, s.in)(e, u) && ((u = e), (_ = new Set(e)), !0));
 }
 function f() {
     return E();
@@ -23,10 +23,10 @@ function A(e) {
 class h extends i.Ay.Store {
     static displayName = "PrivateChannelReadStateStore";
     initialize() {
-        this.waitFor(u.A, l.A, d.Ay, o.Ay);
+        this.waitFor(c.A, l.A, d.Ay, o.Ay);
     }
     getUnreadPrivateChannelIds() {
-        return c;
+        return u;
     }
 }
 let I = new h(r.h, {

@@ -6,13 +6,13 @@ var i = n(158390),
     l = n(506774),
     o = n(73153),
     d = n(926919),
-    u = n(927813),
-    c = n(856383),
+    c = n(927813),
+    u = n(856383),
     _ = n(652215);
 let E = (() => {
         let e = `${location.protocol}//${location.host}/__development/source_maps`,
             t = null,
-            n = new i.A(5 * u.A.Millis.SECOND, +u.A.Millis.MINUTE, !0);
+            n = new i.A(5 * c.A.Millis.SECOND, +c.A.Millis.MINUTE, !0);
         function a() {
             s.Bo.put({ url: e, headers: { Authorization: r.getToken() }, oldFormErrors: !0, rejectWithError: !0 }).then(
                 (e) => {
@@ -21,7 +21,7 @@ let E = (() => {
                         : 200 !== e.status
                           ? (t = setTimeout(a, n.fail()))
                           : (n.succeed(),
-                            (t = setTimeout(a, e.body.sourceMapCookieTTLSeconds * u.A.Millis.SECOND * 0.75)));
+                            (t = setTimeout(a, e.body.sourceMapCookieTTLSeconds * c.A.Millis.SECOND * 0.75)));
                 },
                 () => {
                     t = setTimeout(a, n.fail());
@@ -162,7 +162,7 @@ let S = new T(o.h, {
     CONNECTION_OPEN: function (e) {
         let t = ((e.user.flags ?? 0) & _.nhx.STAFF) === _.nhx.STAFF,
             n = t || null != e.user.personal_connection_id;
-        (t && E.set(h.sourceMapsEnabled), c.A.setTags({ isStaff: n.toString() }));
+        (t && E.set(h.sourceMapsEnabled), u.A.setTags({ isStaff: n.toString() }));
     },
     DEVELOPER_OPTIONS_UPDATE_SETTINGS: function (e) {
         let { settings: t } = e;

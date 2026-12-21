@@ -4,8 +4,8 @@ var a = n(435558),
     l = n(855986),
     o = n(73153),
     d = n(809733),
-    u = n(288737),
-    c = n(652215),
+    c = n(288737),
+    u = n(652215),
     _ = n(806931);
 let E = 0,
     f = 0,
@@ -21,9 +21,9 @@ function S(e, t) {
     return (null == n && ((n = {}), (e[t] = n)), n);
 }
 function N(e) {
-    let t = A[c.ME] ?? {};
+    let t = A[u.ME] ?? {};
     s().each(t, (t, n) => {
-        t.channelId === e && O(c.ME, n, () => null);
+        t.channelId === e && O(u.ME, n, () => null);
     });
 }
 function C(e) {
@@ -31,7 +31,7 @@ function C(e) {
 }
 function O(e, t, n) {
     var i, r;
-    let a = S(A, e ?? c.ME),
+    let a = S(A, e ?? u.ME),
         s = a[t],
         l = n(s);
     if (s === l) return [!1, l, s];
@@ -40,13 +40,13 @@ function O(e, t, n) {
         (delete a[t],
             null != s.channelId && (delete S(p, s.channelId)[t], delete S(m, s.channelId)[t]),
             null != s.sessionId && delete S(g, t)[s.sessionId],
-            (i = e ?? c.ME),
+            (i = e ?? u.ME),
             (n = C(i)).has(t) && ((n = new Set(n)).delete(t), 0 === n.size ? I.delete(i) : I.set(i, n)));
     }
     if (null != l) {
         if (((a[t] = l), null != l.channelId && ((S(p, l.channelId)[t] = l), l.selfVideo))) {
             let n;
-            ((S(m, l.channelId)[t] = l), (r = e ?? c.ME), (n = C(r)).has(t) || ((n = new Set(n)).add(t), I.set(r, n)));
+            ((S(m, l.channelId)[t] = l), (r = e ?? u.ME), (n = C(r)).has(t) || ((n = new Set(n)).add(t), I.set(r, n)));
         }
         null != l.sessionId && (S(g, t)[l.sessionId] = l);
     }
@@ -71,7 +71,7 @@ function R(e, t) {
                 discoverable: t.discoverable,
                 connectedAt: t.connectedAt,
             };
-            return null != e ? e.merge(n) : new u.A(n);
+            return null != e ? e.merge(n) : new c.A(n);
         }
     });
 }
@@ -91,7 +91,7 @@ class L extends l.Ay.Store {
         return f;
     }
     getVoiceStates(e) {
-        return S(A, e ?? c.ME);
+        return S(A, e ?? u.ME);
     }
     getVoiceStatesForChannel(e) {
         return S(p, e);
@@ -164,7 +164,7 @@ let b = new L(o.h, {
     OVERLAY_INITIALIZE: function (e) {
         let { voiceStates: t, user: n, sessionId: a } = e;
         for (let [e, n] of ((A = {}), (p = {}), (g = {}), (m = {}), Object.entries(t)))
-            for (let [t, i] of Object.entries(n)) O(e, t, () => new u.A(i));
+            for (let [t, i] of Object.entries(n)) O(e, t, () => new c.A(i));
         ((i = n.id), (r = a));
     },
     VOICE_CHANNEL_SELECT: function (e) {

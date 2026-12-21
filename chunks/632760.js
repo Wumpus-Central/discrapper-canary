@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(164636),
     o = n(939249),
     d = n(983851),
-    u = n(866665),
-    c = n(565645),
+    c = n(866665),
+    u = n(565645),
     _ = n(864145),
     E = n(704591),
     f = n(470020),
@@ -78,7 +78,7 @@ function v(e) {
               onClick: r,
               className: s()(L.Ls, L.oR, { [L.he]: !0 === a }, t),
               children: [
-                  l && (0, i.jsx)(c.A, { emojiId: n?.emojiId, emojiName: n?.emojiName, className: L.JS }),
+                  l && (0, i.jsx)(u.A, { emojiId: n?.emojiId, emojiName: n?.emojiName, className: L.JS }),
                   (0, i.jsx)("span", { children: ` ${n?.name} ` }),
               ],
           })
@@ -87,8 +87,8 @@ function v(e) {
 let P = function (e) {
     let { channelId: t, messageId: n, soundId: a, messageSounds: s, jumbo: o = !1 } = e,
         d = m.hH.useSetting(),
-        c = (0, l.bG)([N.A], () => N.A.getSoundById(a), [a]),
-        E = r.useMemo(() => (0, f.A)(t, n, a, s) ?? c, [t, n, a, s, c]),
+        u = (0, l.bG)([N.A], () => N.A.getSoundById(a), [a]),
+        E = r.useMemo(() => (0, f.A)(t, n, a, s) ?? u, [t, n, a, s, u]),
         h = (0, l.bG)([R.A], () => R.A.getChannel(t)),
         I = (0, _.X)({ location: "SoundboardMention" }),
         p = r.useRef(null),
@@ -118,7 +118,7 @@ let P = function (e) {
                     },
                     `${E.soundId}`,
                 )
-              : (0, i.jsx)(u.m, {
+              : (0, i.jsx)(c.m, {
                     "aria-label": E.name,
                     "data-pending-richtooltip-migration": !0,
                     __unsupportedReactNodeAsText: (0, i.jsx)(A.WE, { sound: E }),

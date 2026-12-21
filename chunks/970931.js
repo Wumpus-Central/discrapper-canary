@@ -5,8 +5,8 @@ var i = n(406935),
     l = n(594061),
     o = n(894768),
     d = n(129230),
-    u = n(406535),
-    c = n(652215),
+    c = n(406535),
+    u = n(652215),
     _ = n(146587);
 n.d(
     t,
@@ -22,12 +22,12 @@ n.d(
                 },
                 l.Sb.INFREQUENT_USER_ACTION,
             ),
-                d.default.track(c.HAw.NOTIFICATION_SETTINGS_UPDATED, {
-                    update_type: u.Y.ACCOUNT,
+                d.default.track(u.HAw.NOTIFICATION_SETTINGS_UPDATED, {
+                    update_type: c.Y.ACCOUNT,
                     quiet_mode_enabled: e,
                     quiet_mode_enabled_old: n,
                 }),
-                o.A.getStatus() === c.clD.DND &&
+                o.A.getStatus() === u.clD.DND &&
                     e &&
                     null == t &&
                     r.A.show({
@@ -36,7 +36,7 @@ n.d(
                         cancelText: _.intl.string(_.t.f3Pet9),
                         confirmText: _.intl.string(_.t.BddRzS),
                         onConfirm: () => {
-                            (0, a.A)({ nextStatus: c.clD.ONLINE });
+                            (0, a.A)({ nextStatus: u.clD.ONLINE });
                         },
                     }));
         },

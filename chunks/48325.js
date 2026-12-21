@@ -6,8 +6,8 @@ var r,
     l = n(158390),
     o = n(620632),
     d = n(724165),
-    u = n(626584),
-    c = n(865116),
+    c = n(626584),
+    u = n(865116),
     _ = n(860840),
     E = n(795129),
     f = n(274652);
@@ -35,7 +35,7 @@ var h = n(964404),
     y = n(452661),
     L = n(652215);
 let b = () => Promise.all([n.e(632467), n.e(392837)]).then(n.bind(n, 673060)),
-    D = new u.A("CloudUpload.tsx"),
+    D = new c.A("CloudUpload.tsx"),
     v = new Set([429]);
 class P extends Error {
     kind;
@@ -405,7 +405,7 @@ class w extends C.Ay {
         if (0 === this.currentSize) return void this.handleError(L.t02.ENTITY_EMPTY);
         let a = r.getMaxFileSize(this.channelId);
         if ((this.currentSize ?? 0) > a) return void this.handleError(L.t02.ENTITY_TOO_LARGE);
-        if (c.Ay.get("upload_fail_50") && 0.5 > Math.random())
+        if (u.Ay.get("upload_fail_50") && 0.5 > Math.random())
             return void setTimeout(() => {
                 this.handleError(500);
             }, 1e3);

@@ -6,7 +6,7 @@ var i = n(477900),
     l = n(231723);
 let o = r.createContext(null),
     d = (0, a.v)(() => ({}));
-function u(e, t, n) {
+function c(e, t, n) {
     d.setState((i) => {
         let r = { ...i[e] };
         for (let e of t) {
@@ -32,10 +32,10 @@ n.d(
         },
         b8: function (e, t) {
             if (0 === t.length) return () => {};
-            u(e, t, 1);
+            c(e, t, 1);
             let n = !1;
             return () => {
-                n || ((n = !0), u(e, t, -1));
+                n || ((n = !0), c(e, t, -1));
             };
         },
         bY: function (e) {

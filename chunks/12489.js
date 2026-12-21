@@ -6,8 +6,8 @@ var i = n(858899),
     l = n(439372),
     o = n(532178),
     d = n(378570),
-    u = n(734057),
-    c = n(287809),
+    c = n(734057),
+    u = n(287809),
     _ = n(274303),
     E = n(376463);
 class f extends l.A {
@@ -30,7 +30,7 @@ class f extends l.A {
     handleConnectionOpen = () => {
         let e = E.A.getSwitchResult();
         if (null == e) return;
-        let t = c.default.getCurrentUser();
+        let t = u.default.getCurrentUser();
         null != t &&
             (e.success ? this.onSwitchSuccess(t, e.navigateHome) : this.onSwitchError(t),
             (0, o.m)(null),
@@ -38,7 +38,7 @@ class f extends l.A {
     };
     transitionToLastChannel(e) {
         let t = _.A.getLastChannelId(e);
-        return null != t && null != u.A.getChannel(t) && ((0, d.iN)(t, { navigationReplace: !0 }), !0);
+        return null != t && null != c.A.getChannel(t) && ((0, d.iN)(t, { navigationReplace: !0 }), !0);
     }
 }
 var A = n(573879),

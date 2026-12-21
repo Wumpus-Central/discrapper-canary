@@ -11,7 +11,7 @@ let d = (0, r.mj)({
         defaultConfig: { enabled: !1 },
         variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
     }),
-    u = (0, r.mj)({
+    c = (0, r.mj)({
         name: "2026-11-stream-drawing-guild",
         kind: "guild",
         defaultConfig: { enabled: !1 },
@@ -21,7 +21,7 @@ n.d(
     t,
     {},
     {
-        Np: u,
+        Np: c,
         TC: function (e, t) {
             let { guildId: n, supported: r } = (0, i.cf)(
                     [a.A, s.A, l.A],
@@ -34,9 +34,9 @@ n.d(
                     },
                     [e],
                 ),
-                c = d.useConfig({ location: t }, { autoTrackExposure: r }),
-                _ = u.useConfig({ guildId: n ?? "", location: t }, { autoTrackExposure: r && null != n });
-            return r && (c.enabled || (null != n && _.enabled));
+                u = d.useConfig({ location: t }, { autoTrackExposure: r }),
+                _ = c.useConfig({ guildId: n ?? "", location: t }, { autoTrackExposure: r && null != n });
+            return r && (u.enabled || (null != n && _.enabled));
         },
         a5: d,
         qQ: function (e, t) {
@@ -45,8 +45,8 @@ n.d(
                 r = i?.guild_id;
             if (!(0, o.HB)(i, s.A.getGuild(r))) return !1;
             let l = d.getConfig({ location: t }, { autoTrackExposure: n }),
-                c = null == r ? void 0 : u.getConfig({ guildId: r, location: t }, { autoTrackExposure: n });
-            return l.enabled || c?.enabled === !0;
+                u = null == r ? void 0 : c.getConfig({ guildId: r, location: t }, { autoTrackExposure: n });
+            return l.enabled || u?.enabled === !0;
         },
     },
 );

@@ -7,7 +7,7 @@ var s = n(729901),
     l = n(611361),
     o = n(799226),
     d = n(752540);
-let u = {
+let c = {
         HoverDarkmode: { posy: "number", posx: "number" },
         ButtonFillDarkmode: {},
         BaseGlowRemapped: {},
@@ -15,7 +15,7 @@ let u = {
         HoverLightmode: { posy: "number", posx: "number" },
         ButtonFillLightmode: {},
     },
-    c = {
+    u = {
         HoverDarkmode: ["Instance"],
         ButtonFillDarkmode: [],
         BaseGlowRemapped: [],
@@ -58,8 +58,8 @@ function f(e) {
               buffer: h,
               artboard: t,
               stateMachine: n,
-              artboardProperties: u,
-              artboardViewModelInstances: c,
+              artboardProperties: c,
+              artboardViewModelInstances: u,
               artboardStateMachines: _,
               renderDataBinding: p,
               ...f,

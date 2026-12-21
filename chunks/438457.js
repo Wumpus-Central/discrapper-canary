@@ -7,8 +7,8 @@ var i = n(115560),
     o = n(590202);
 n(257280);
 var d = n(47167),
-    u = n(633965),
-    c = n(734057),
+    c = n(633965),
+    u = n(734057),
     _ = n(71393),
     E = n(994500),
     f = n(967198),
@@ -31,13 +31,13 @@ async function O(e) {
             impressionId: s,
             clickId: o,
             questContentPosition: d,
-            questContentRowIndex: u,
-            trackGuildAndChannelMetadata: c,
+            questContentRowIndex: c,
+            trackGuildAndChannelMetadata: u,
         } = e,
         _ = await (0, l.LW)({
             questContent: i,
             questContentPosition: d,
-            questContentRowIndex: u,
+            questContentRowIndex: c,
             questContentCTA: n,
             impressionId: s,
             clickId: o,
@@ -54,7 +54,7 @@ async function O(e) {
                 traffic_metadata_sealed: (0, I.Gp)(a, t) ?? null,
                 search_session_id: (0, p.tv)()?.uuid ?? null,
             },
-            trackGuildAndChannelMetadata: c,
+            trackGuildAndChannelMetadata: u,
             shouldExtendSession: (0, I.xn)(i),
             sourceQuestContent: a,
         });
@@ -66,7 +66,7 @@ async function O(e) {
         adCreativeType: t,
         event: C.HAw.QUEST_CONTENT_CLICKED,
         properties: { ..._, search_session_id: (0, p.tv)()?.uuid ?? null },
-        trackGuildAndChannelMetadata: c,
+        trackGuildAndChannelMetadata: u,
         shouldExtendSession: (0, I.xn)(i),
         sourceQuestContent: a,
     });
@@ -96,8 +96,8 @@ function R(e) {
             ...(function (e) {
                 let t = (0, I.xn)(e),
                     n = (0, I.vZ)(e),
-                    i = (0, u.pc)(),
-                    r = (0, u.Ld)();
+                    i = (0, c.pc)(),
+                    r = (0, c.Ld)();
                 if (!n?.is_campaign_ias_enabled || !t || void 0 === i || void 0 === r) return null;
                 let a = f.A.getGuildId(),
                     s = null != a ? _.A.getGuild(a) : null,
@@ -130,7 +130,7 @@ function R(e) {
                                 ? []
                                 : r()
                                       .map((e) => {
-                                          let t = c.A.getChannel(e);
+                                          let t = u.A.getChannel(e);
                                           if (void 0 === t) return null;
                                           let n = { id: t.id, name: (0, d.m1)(t, A.default, E.A) };
                                           return (t.topic.length > 0 && (n.channel_topic = t.topic), n);

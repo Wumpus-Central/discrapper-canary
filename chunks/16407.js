@@ -7,8 +7,8 @@ var r = n(404938),
     l = n(855986),
     o = n(964486),
     d = n(793574),
-    u = n(688810),
-    c = n(495867),
+    c = n(688810),
+    u = n(495867),
     _ = n(967198),
     E = n(129230),
     f = n(676279),
@@ -25,20 +25,20 @@ var r = n(404938),
 let O = function (e) {
     let { handleLearnMore: t, effectiveMaxSize: n, ...r } = e,
         a = (0, l.bG)([_.A], () => _.A.getGuildId()),
-        { analyticsLocations: s } = (0, u.Ay)(d.A.FILE_UPLOAD_POPOUT, d.A.PREMIUM_UPSELL_MODAL);
+        { analyticsLocations: s } = (0, c.Ay)(d.A.FILE_UPLOAD_POPOUT, d.A.PREMIUM_UPSELL_MODAL);
     (0, o.Ay)(() => {
         (E.default.track(T.HAw.PREMIUM_UPSELL_VIEWED, {
             type: g.e.LARGER_FILE_UPLOAD_UPSELL,
             location_section: T.JJy.FILE_UPLOAD_UPSELL_MODAL,
             location_stack: s,
             sku_id: (0, h.mH)(g.pe.TIER_2),
-            voice_guild_id: c.A.getGuildId() ?? null,
+            voice_guild_id: u.A.getGuildId() ?? null,
         }),
             (0, I.sq)(T.U7l.PREMIUM_UPSELL_VIEWED, s, () => (0, p.uq)(g.e.LARGER_FILE_UPLOAD_UPSELL)));
     });
     let O = (0, A.Iu)({ guildId: a, maxSize: n }),
         R = (0, f.TM)() ? N.A : C.A;
-    return (0, i.jsx)(u.f5, {
+    return (0, i.jsx)(c.f5, {
         value: s,
         children: (0, i.jsx)(m.A, {
             title: S.intl.string(S.t["9C+41g"]),

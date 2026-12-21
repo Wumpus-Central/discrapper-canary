@@ -7,8 +7,8 @@ var r = n(665260),
     l = n(164956),
     o = n(46653),
     d = n(734057),
-    u = n(696451),
-    c = n(967198),
+    c = n(696451),
+    u = n(967198),
     _ = n(225142),
     E = n(701785),
     f = n(374084),
@@ -27,7 +27,7 @@ class m extends s.A {
         THREAD_CREATE: (e) => this.handleThreadCreate(e),
     };
     handlePostConnectionOpen = () => {
-        let e = c.A.getGuildId();
+        let e = u.A.getGuildId();
         null != e && this._getOrLoadOnboardingMemberActions(e);
     };
     handleGuildMemberUpdate = (e) => {
@@ -81,7 +81,7 @@ class m extends s.A {
         let t = (0, h.K)(e),
             n = l.A.isFullServerPreview(e);
         if (!t && !n) return {};
-        let i = u.Ay.getSelfMember(e);
+        let i = c.Ay.getSelfMember(e);
         if (null == i || !(0, I.j)(e)) return {};
         let [r, a] = await Promise.all([this._getOrLoadOnboardingHomeSettings(e), this._getOrLoadMemberActions(e, i)]);
         return { memberActions: r, completedActions: a };

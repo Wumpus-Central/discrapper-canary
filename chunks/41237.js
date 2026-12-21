@@ -20,12 +20,12 @@ function d(e) {
         [i.L]: "GuildSticker",
     };
 }
-function u(e) {
+function c(e) {
     let t = {};
     for (let n of e) t[n.id] = d(n);
     return t;
 }
-class c extends s.yW {
+class u extends s.yW {
     static displayName = "GuildStickersStore";
     database = this.addKKVDatabase("guildStickers");
     stickerByIdIndex = this.database.addSecondaryKVIndex("id");
@@ -73,10 +73,10 @@ class c extends s.yW {
     }
 }
 function _(e, t, n) {
-    if ("full_sync" === t.op) n.setPartition(e, u(t.items));
+    if ("full_sync" === t.op) n.setPartition(e, c(t.items));
     else {
         let i = n.getNullablePartition(e);
-        if (null == i) n.setPartition(e, u(t.writes));
+        if (null == i) n.setPartition(e, c(t.writes));
         else if (t.writes.length > 0 || t.deletes.length > 0) {
             let r = { ...i };
             for (let e of t.deletes) delete r[e];
@@ -85,7 +85,7 @@ function _(e, t, n) {
         }
     }
 }
-let E = new c(
+let E = new u(
     {
         LOGOUT: (e, t) => t.clear(),
         BACKGROUND_SYNC: (e, t) => t.clear(),
@@ -112,7 +112,7 @@ let E = new c(
         },
         GUILD_STICKERS_UPDATE: (e, t) => {
             let n = t.getPartition(e.guildId),
-                i = u(e.stickers);
+                i = c(e.stickers);
             if (null != n)
                 for (let e in i) {
                     let t = i[e],
@@ -122,10 +122,10 @@ let E = new c(
             t.setPartition(e.guildId, i);
         },
         CACHED_STICKERS_LOADED: (e, t) => {
-            for (let [n, i] of e.stickers) t.setPartition(n, u(i));
+            for (let [n, i] of e.stickers) t.setPartition(n, c(i));
         },
         GUILD_STICKERS_FETCH_SUCCESS: (e, t) => {
-            t.setPartition(e.guildId, u(e.stickers));
+            t.setPartition(e.guildId, c(e.stickers));
         },
     },
     a.P4.getCachedBridgedStoreMode(),

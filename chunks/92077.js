@@ -20,8 +20,8 @@ var i = n(620632),
     l = n(976860),
     o = n(253932),
     d = n(775228),
-    u = n(129230),
-    c = n(645243),
+    c = n(129230),
+    u = n(645243),
     _ = n(292702),
     E = n(962052),
     f = n(356645),
@@ -32,7 +32,7 @@ function I(e, t) {
         userToken: e,
         userId: t,
         installPaths: d.A.installationPaths,
-        platform: (0, c.O)(),
+        platform: (0, u.O)(),
         stateCallback: (e) => {
             r.h.dispatch({ type: "DISPATCH_APPLICATION_STATE_UPDATE", state: e });
         },
@@ -56,7 +56,7 @@ function m(e) {
         installationPath: s,
     }),
         r.h.dispatch({ type: "DISPATCH_APPLICATION_INSTALL", applicationId: t.id, branchId: n, installationPath: s }),
-        u.default.track(A.HAw.LIBRARY_INSTALL_INITIATED, {
+        c.default.track(A.HAw.LIBRARY_INSTALL_INITIATED, {
             application_id: t.id,
             application_name: t.name,
             sku_id: t.primarySkuId,
@@ -67,7 +67,7 @@ function g(e, t, n) {
     ((0, f.n)(e.id, t).then(() => {
         r.h.dispatch({ type: "DISPATCH_APPLICATION_REPAIR", applicationId: e.id, branchId: t });
     }),
-        u.default.track(A.HAw.LIBRARY_REPAIR_INITIATED, {
+        c.default.track(A.HAw.LIBRARY_REPAIR_INITIATED, {
             application_id: e.id,
             application_name: e.name,
             sku_id: e.primarySkuId,
@@ -96,7 +96,7 @@ function S(e, t, n) {
     let i = a.A.getApplication(e);
     (null != i &&
         (_.A.removeShortcuts(i.name),
-        u.default.track(A.HAw.LIBRARY_UNINSTALL_INITIATED, {
+        c.default.track(A.HAw.LIBRARY_UNINSTALL_INITIATED, {
             application_id: i.id,
             application_name: i.name,
             sku_id: i.primarySkuId,

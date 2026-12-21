@@ -1,16 +1,16 @@
-var l = a(582128),
-    n = a(975571),
-    r = a(652215),
-    i = a(146587);
-a.d(
+var l = n(582128),
+    r = n(975571),
+    i = n(652215),
+    o = n(146587);
+n.d(
     t,
     {},
     {
         F: function () {
             return l.useMemo(
                 () =>
-                    i.intl.format(i.t.KXodvL, {
-                        helpdeskArticle: n.A.getArticleURL(r.MVz.BILLING).concat(r.bNI.INVALID_BILLING_ADDRESS),
+                    o.intl.format(o.t.KXodvL, {
+                        helpdeskArticle: r.A.getArticleURL(i.MVz.BILLING).concat(i.bNI.INVALID_BILLING_ADDRESS),
                     }),
                 [],
             );

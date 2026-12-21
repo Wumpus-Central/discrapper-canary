@@ -5,11 +5,11 @@ var i = n(812729),
 let l = {},
     o = 0,
     d = {},
-    u = {};
-class c extends a.Ay.Store {
+    c = {};
+class u extends a.Ay.Store {
     static displayName = "SocialSdkApplicationStore";
     getApplicationIdForPID(e) {
-        let t = u[e];
+        let t = c[e];
         for (let [n, [i, r]] of Object.entries(l))
             if (i === e) {
                 let e = d[n];
@@ -17,9 +17,9 @@ class c extends a.Ay.Store {
             }
     }
 }
-let _ = new c(s.h, {
+let _ = new u(s.h, {
     START_SESSION: function () {
-        ((l = {}), (o = 0), (d = {}), (u = {}));
+        ((l = {}), (o = 0), (d = {}), (c = {}));
     },
     LOCAL_ACTIVITY_UPDATE: function (e) {
         let { socketId: t, pid: n, applicationId: i } = e,
@@ -27,9 +27,9 @@ let _ = new c(s.h, {
         null == a && ((a = ++o), (d[t] = a));
         let s = !1;
         if (null != n) {
-            let e = u[n],
+            let e = c[n],
                 t = null != e && Object.keys(l).some((t) => d[t] === e);
-            (null == e || a >= e || !t) && ((s = a !== e), (u[n] = a));
+            (null == e || a >= e || !t) && ((s = a !== e), (c[n] = a));
         }
         if ((null == i || r()(l[t], [n, i])) && !s) return !1;
         null != i && (l[t] = [n, i]);

@@ -18,13 +18,13 @@ let d = {
             if (e?.aborted === !0) return n(o(e));
             if (i.isOnline()) return t();
             let d = () => {
-                    (e?.removeEventListener("abort", u), t());
+                    (e?.removeEventListener("abort", c), t());
                 },
-                u = () => {
+                c = () => {
                     let t = r.indexOf(d);
                     (-1 !== t && r.splice(t, 1), 0 === r.length && a && s(), n(o(e)));
                 };
-            (r.push(d), e?.addEventListener("abort", u, { once: !0 }), a || ((a = !0), i.addOnlineCallback(l)));
+            (r.push(d), e?.addEventListener("abort", c, { once: !0 }), a || ((a = !0), i.addOnlineCallback(l)));
         }),
 };
 n.d(t, {}, { A: d });

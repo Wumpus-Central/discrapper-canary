@@ -14,17 +14,17 @@ n.d(
         A: function (e) {
             let { userId: t, guildId: n } = e,
                 { voiceState: r, voiceChannel: d } = (0, a.Ay)({ userId: t, guildId: n }),
-                u = d?.id;
+                c = d?.id;
             return {
                 voiceState: r,
                 voiceChannel: d,
                 voiceActivity: (0, i.bG)([s.A, l.A], () => {
-                    if (null != t && null != u)
+                    if (null != t && null != c)
                         return (
                             s.A.findActivity(t, (e) =>
                                 o({
                                     activity: e,
-                                    voiceChannelId: u,
+                                    voiceChannelId: c,
                                     voiceStateForSession: l.A.getVoiceStateForSession(t, e.session_id),
                                 }),
                             ) ?? void 0

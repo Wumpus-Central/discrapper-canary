@@ -5,8 +5,8 @@ var r = n(620632),
     l = n(606076),
     o = n(46653),
     d = n(659096),
-    u = n(674378),
-    c = n(723702),
+    c = n(674378),
+    u = n(723702),
     _ = n(253400),
     E = n(652215);
 n.d(
@@ -22,8 +22,8 @@ n.d(
                 })(),
                 s = d.A.getState(e, t);
             if (null == s) throw Error(`No dispatch state for ${e}:${t}`);
-            let c = s.storage ?? {},
-                _ = (0, u.gW)(e, t),
+            let u = s.storage ?? {},
+                _ = (0, c.gW)(e, t),
                 f = o.default.getToken();
             if (null == f) throw Error("Cannot use cloud sync when not authenticated.");
             let A = null != s.installPath ? (0, l.A)(s.installPath) : null;
@@ -33,8 +33,8 @@ n.d(
                     forceHash: n,
                     manifestPath: E.gkb.STORAGE_MANIFEST(A, h),
                     roots:
-                        null != c.roots
-                            ? c.roots
+                        null != u.roots
+                            ? u.roots
                             : [
                                   {
                                       id: E.gkb.ROOT_ID,
@@ -52,7 +52,7 @@ n.d(
         },
         T: async function () {
             null != i ||
-                (c.isPlatformEmbedded && ((0, c.cX)() || ((0, c.uF)() && "arm64" !== _.Ay.architecture))
+                (u.isPlatformEmbedded && ((0, u.cX)() || ((0, u.uF)() && "arm64" !== _.Ay.architecture))
                     ? (await _.Ay.ensureModule("discord_cloudsync"),
                       (i = new (_.Ay.getCloudSync())()).on("state", (e) =>
                           a.h.dispatch({ type: "GAME_CLOUD_SYNC_UPDATE", state: e }),

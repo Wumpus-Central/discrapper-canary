@@ -5,8 +5,8 @@ var i,
     l = n(99753),
     o = n(129230),
     d = n(652215),
-    u = n(424994),
-    c =
+    c = n(424994),
+    u =
         (((i = {})[(i.FollowGame = 0)] = "FollowGame"),
         (i[(i.UnfollowGame = 1)] = "UnfollowGame"),
         (i[(i.ClickMessageUser = 2)] = "ClickMessageUser"),
@@ -137,8 +137,8 @@ n.d(
                 similarGameId: a,
                 viewId: s,
                 guildId: l,
-                isVerified: u,
-                source: c,
+                isVerified: c,
+                source: u,
             } = e;
             o.default.track(d.HAw.GAME_PROFILE_ACTION, {
                 game_name: t,
@@ -147,9 +147,9 @@ n.d(
                 recipient_user_id: r,
                 similar_game_id: a,
                 view_id: s,
-                official_guild_id: u ? l : void 0,
+                official_guild_id: c ? l : void 0,
                 guild_id: l,
-                source: c,
+                source: u,
             });
         },
         VO: function (e) {
@@ -166,7 +166,7 @@ n.d(
                 playedFriendIds: r,
                 playedFriendsData: a,
                 similarGames: s,
-                guildId: c,
+                guildId: u,
                 isVerified: _,
             } = e;
             o.default.track(d.HAw.GAME_PROFILE_CLOSE, {
@@ -176,12 +176,12 @@ n.d(
                 played_friend_ids: r,
                 played_friends_data: a,
                 similar_games: s,
-                request_id: l.A.getFeedRequestId(u.X1.GLOBAL_FEED),
-                official_guild_id: _ ? c : void 0,
-                guild_id: c,
+                request_id: l.A.getFeedRequestId(c.X1.GLOBAL_FEED),
+                official_guild_id: _ ? u : void 0,
+                guild_id: u,
             });
         },
-        Ws: c,
+        Ws: u,
         rw: function (e) {
             let { viewId: t, source: n, gameName: i, gameId: r, authorId: a, profileType: s } = e;
             return (
@@ -191,7 +191,7 @@ n.d(
                     game_name: i,
                     application_id: r,
                     author_id: a,
-                    request_id: l.A.getFeedRequestId(u.X1.GLOBAL_FEED),
+                    request_id: l.A.getFeedRequestId(c.X1.GLOBAL_FEED),
                     profile_type: s,
                 }),
                 t

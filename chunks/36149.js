@@ -6,14 +6,14 @@ var i = n(582128),
 n(454409);
 var o = n(207560),
     d = n(46653),
-    u = n(287809),
-    c = n(171576);
+    c = n(287809),
+    u = n(171576);
 (n(787301), n(96358));
 var _ = n(40449),
     E = n(204925),
     f = n(995608),
     A = n(146587);
-let h = new Set([c.q1.STAGE_CHANNEL_AGE_VERIFICATION_PROMPT, c.q1.START_STAGE_PROMPT, c.q1.STAGE_CHANNEL_RAISE_HAND]),
+let h = new Set([u.q1.STAGE_CHANNEL_AGE_VERIFICATION_PROMPT, u.q1.START_STAGE_PROMPT, u.q1.STAGE_CHANNEL_RAISE_HAND]),
     I = new Set([
         E.w_.NSFW_SERVER,
         E.w_.NSFW_SERVER_INVITE,
@@ -29,14 +29,14 @@ function m(e) {
     return e === s.Tk.VERIFIED_ADULT || e === s.Tk.INFERRED_ADULT;
 }
 function g() {
-    return m(u.default.getCurrentUser()?.ageVerificationStatus);
+    return m(c.default.getCurrentUser()?.ageVerificationStatus);
 }
 function T() {
-    let e = (0, a.bG)([u.default], () => u.default.getCurrentUser());
+    let e = (0, a.bG)([c.default], () => c.default.getCurrentUser());
     return m(e?.ageVerificationStatus);
 }
 function S() {
-    let e = (0, a.bG)([u.default], () => u.default.getCurrentUser());
+    let e = (0, a.bG)([c.default], () => c.default.getCurrentUser());
     return e?.ageVerificationStatus !== s.Tk.UNVERIFIED && e?.ageVerificationStatus !== s.Tk.CLIENT_ONLY_PENDING;
 }
 n.d(
@@ -46,14 +46,14 @@ n.d(
         $8: g,
         Lb: m,
         NI: function () {
-            return p(u.default.getCurrentUser()?.ageVerificationStatus);
+            return p(c.default.getCurrentUser()?.ageVerificationStatus);
         },
         Nl: function (e) {
             let t = S(),
                 n = T(),
                 r = (0, a.bG)(
-                    [u.default],
-                    () => u.default.getCurrentUser()?.ageVerificationStatus === s.Tk.CLIENT_ONLY_PENDING,
+                    [c.default],
+                    () => c.default.getCurrentUser()?.ageVerificationStatus === s.Tk.CLIENT_ONLY_PENDING,
                 ),
                 l = i.useRef(r ? null : { isAgeVerified: t, isVerifiedAdult: n }),
                 o = i.useRef(e);
@@ -68,7 +68,7 @@ n.d(
                 }, [r, t, n]));
         },
         Q9: function () {
-            let e = u.default.getCurrentUser();
+            let e = c.default.getCurrentUser();
             return (
                 e?.ageVerificationStatus !== s.Tk.UNVERIFIED && e?.ageVerificationStatus !== s.Tk.CLIENT_ONLY_PENDING
             );
@@ -85,10 +85,10 @@ n.d(
             return null != e && _.zn.has(e);
         },
         Y2: function () {
-            let e = (0, a.bG)([u.default], () => {
+            let e = (0, a.bG)([c.default], () => {
                 var e;
                 return (
-                    (e = u.default.getCurrentUser()?.ageVerificationStatus) === s.Tk.INFERRED_ADULT ||
+                    (e = c.default.getCurrentUser()?.ageVerificationStatus) === s.Tk.INFERRED_ADULT ||
                     e === s.Tk.INFERRED_TEEN
                 );
             });
@@ -96,15 +96,15 @@ n.d(
         },
         b8: S,
         dZ: function (e) {
-            let t = (0, a.bG)([u.default], () => u.default.getCurrentUser()?.ageVerificationStatus),
+            let t = (0, a.bG)([c.default], () => c.default.getCurrentUser()?.ageVerificationStatus),
                 n = (0, l.Ay)(t),
                 r = (0, a.bG)([d.default], () => null != d.default.getSuspendedUserToken()),
                 s = (0, a.bG)([d.default], () => d.default.isAuthenticated()),
                 o = null != n && null != t && n !== t,
-                c = !r && !s;
+                u = !r && !s;
             i.useEffect(() => {
-                (o || c) && e();
-            }, [e, o, c]);
+                (o || u) && e();
+            }, [e, o, u]);
         },
         lU: function (e) {
             return I.has(e);
@@ -133,7 +133,7 @@ n.d(
         },
         uE: T,
         yM: function () {
-            return (0, a.bG)([u.default], () => p(u.default.getCurrentUser()?.ageVerificationStatus));
+            return (0, a.bG)([c.default], () => p(c.default.getCurrentUser()?.ageVerificationStatus));
         },
     },
 );

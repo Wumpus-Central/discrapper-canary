@@ -17,8 +17,8 @@ var l = n(969043);
 n(134413);
 var o = n(203389),
     d = n(734057),
-    u = n(71393),
-    c = n(596344);
+    c = n(71393),
+    u = n(596344);
 (n(287809), n(488926));
 var _ = n(628691),
     E = n(272720),
@@ -28,7 +28,7 @@ function h(e) {
     if (!(0, _.UN)(e.author)) return !1;
     let t = d.A.getChannel(e.channel_id);
     if (null == t) return !1;
-    let n = u.A.getGuild(t.guild_id);
+    let n = c.A.getGuild(t.guild_id);
     if (null == n) return !1;
     let i = (0, f.A)(n),
         r = (0, E.A)(n);
@@ -60,7 +60,7 @@ function N(e) {
 function C(e, t) {
     let n = d.A.getChannel(e);
     if (null == n || !n.isModeratorReportChannel()) return !1;
-    let i = c.A.getMessages(e).first();
+    let i = u.A.getMessages(e).first();
     return i?.messageSnapshots?.[0]?.moderatorReport?.reported_user_id === t;
 }
 i.kg(A.xBc.ADMINISTRATOR, A.xBc.BAN_MEMBERS, A.xBc.KICK_MEMBERS, A.xBc.MODERATE_MEMBERS);

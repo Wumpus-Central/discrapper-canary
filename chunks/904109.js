@@ -67,8 +67,8 @@ var C = l(562073),
     S = l(77593),
     E = l(404938),
     k = l(192308),
-    T = l(6486),
-    w = l(338532),
+    w = l(6486),
+    T = l(338532),
     R = l(914618),
     D = l(146587),
     M = l(397462);
@@ -164,7 +164,7 @@ function G(e) {
     });
 }
 function U() {
-    return ((0, w.R)(b.b_), null);
+    return ((0, T.R)(b.b_), null);
 }
 function P(e) {
     let { title: t, boostPrice: l, powerupSkuId: i, LockedPreview: s, guildId: a } = e,
@@ -244,7 +244,7 @@ function O(e) {
             column: x,
             order: h,
         } = e,
-        f = T.m[l.type],
+        f = w.m[l.type],
         g = i.useRef(null),
         p = i.useCallback(() => {
             f?.Edit != null &&
@@ -273,7 +273,7 @@ function O(e) {
         }, [l, f, d, u, t]);
     if (null == f) return null;
     let { View: j, Edit: v, HeaderAccessory: _, HeaderActions: N, Title: y, TitleIcon: A, ViewHeaderTrailing: I } = f,
-        w = "edit" === s,
+        T = "edit" === s,
         R = null != v && null != d && null == u,
         D = null != _ ? (0, n.jsx)(_, { hydration: a, guildId: t }) : null,
         O = null != A ? (0, n.jsx)(A, { hydration: a }) : null,
@@ -288,7 +288,7 @@ function O(e) {
         className: M.kL,
         "data-guild-space-widget": "",
         children: [
-            w
+            T
                 ? (0, n.jsx)(L, {
                       title: z,
                       widgetName: F,
@@ -334,7 +334,7 @@ function O(e) {
                                   hydration: a,
                                   guildSpaceMode: s,
                                   guildId: t,
-                                  onEdit: w && R ? p : void 0,
+                                  onEdit: T && R ? p : void 0,
                                   disabled: c,
                               }),
                     ],

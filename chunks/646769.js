@@ -57,12 +57,12 @@ n.d(
             };
         },
         c$: function (e, t, n, r) {
-            let { delay: a = o.Sb.INFREQUENT_USER_ACTION, comparator: u = (e, t) => e === t } =
+            let { delay: a = o.Sb.INFREQUENT_USER_ACTION, comparator: c = (e, t) => e === t } =
                     arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {},
-                c = () => n(l.A.settings[e]?.[t]);
+                u = () => n(l.A.settings[e]?.[t]);
             return {
-                getSetting: c,
-                updateSetting: d(c, (n) =>
+                getSetting: u,
+                updateSetting: d(u, (n) =>
                     s.wc.updateAsync(
                         e,
                         (e) => {
@@ -71,7 +71,7 @@ n.d(
                         a,
                     ),
                 ),
-                useSetting: () => (0, i.bG)([l.A], c, void 0, u),
+                useSetting: () => (0, i.bG)([l.A], u, void 0, c),
             };
         },
         c6: function (e) {

@@ -6,12 +6,12 @@ var r = n(435558),
     l = n(626584),
     o = n(723702),
     d = n(253400);
-let u = [];
-function c(e) {
+let c = [];
+function u(e) {
     return ((e = e.toLowerCase()), (0, o.uF)() && (e = (e = e.replace(/^[a-z]:/, "")).replace(/\\/g, "/")), e);
 }
 function _(e) {
-    null != e && "" !== e && ((e = c(e)).endsWith("/") || (e += "/"), u.push(e), (0, o.j9)() && u.push("/var" + e));
+    null != e && "" !== e && ((e = u(e)).endsWith("/") || (e += "/"), c.push(e), (0, o.j9)() && c.push("/var" + e));
 }
 n.d(
     t,
@@ -42,15 +42,15 @@ n.d(
                 _(await e("desktop")),
                 _(await e("documents")),
                 _(await e("downloads")),
-                (u = a().uniq(u)).sort((e, t) => t.length - e.length),
+                (c = a().uniq(c)).sort((e, t) => t.length - e.length),
                 i
             );
         },
         v: function (e) {
-            e = c(e);
+            e = u(e);
             let t = !1;
             if (
-                (u.forEach((n) => {
+                (c.forEach((n) => {
                     !t && e.startsWith(n) && ((e = e.substr(n.length)), (t = !0));
                 }),
                 !t)

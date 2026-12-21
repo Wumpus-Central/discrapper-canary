@@ -26,19 +26,19 @@ let a = (0, r.mj)({
         variations: { 0: { legacyOverlayWorker: !1 }, 1: { legacyOverlayWorker: !0 } },
     });
 var d = n(287809),
-    u = n(723702),
-    c = n(384077),
+    c = n(723702),
+    u = n(384077),
     _ = n(444431);
 let E = [
     {
         settingKey: "DESKTOP_TTI_LEGACY_OVERLAY_WORKER",
         defaultValue: !1,
-        readValue: (e) => (0, u.uF)() && o.getConfig({ location: e }).legacyOverlayWorker,
+        readValue: (e) => (0, c.uF)() && o.getConfig({ location: e }).legacyOverlayWorker,
     },
     {
         settingKey: "DESKTOP_PROCESS_POLLING_PERF",
         defaultValue: !1,
-        readValue: (e) => (0, u.uF)() && (0, _.L)(e).processPollingPerf,
+        readValue: (e) => (0, c.uF)() && (0, _.L)(e).processPollingPerf,
     },
     {
         settingKey: "DESKTOP_TTI_HTTP_CDT",
@@ -62,7 +62,7 @@ let E = [
         settingKey: "DESKTOP_NATIVE_PREMAP",
         defaultValue: !1,
         readValue: (e) =>
-            (0, u.uF)() &&
+            (0, c.uF)() &&
             (function (e) {
                 let { location: t } = e;
                 return a.getConfig({ location: t });
@@ -84,7 +84,7 @@ let E = [
     {
         settingKey: "DESKTOP_FULLSCREEN_POPUP_OCCLUSION",
         defaultValue: !1,
-        readValue: (e) => (0, u.uF)() && (0, c.vf)(e).fullscreenPopupOcclusion,
+        readValue: (e) => (0, c.uF)() && (0, u.vf)(e).fullscreenPopupOcclusion,
         removeWhenDefault: !0,
     },
 ];
@@ -96,7 +96,7 @@ async function I(e) {
     t?.set == null || (null != (await t.get(e.settingKey, null)) && (await t.set(e.settingKey, null)));
 }
 async function p(e, t) {
-    if (!(0, u.xl)() || window.DiscordNative?.settings?.set == null) return;
+    if (!(0, c.xl)() || window.DiscordNative?.settings?.set == null) return;
     let n = e.readValue(t);
     (h.set(e.settingKey, n), !0 === e.removeWhenDefault && n === e.defaultValue)
         ? await I(e)
@@ -115,12 +115,12 @@ class m extends i.A {
         POST_CONNECTION_OPEN: async () => {
             A ||
                 window.DiscordNative?.settings?.set == null ||
-                ((0, u.xl)() && ((A = !0), await Promise.all(E.map((e) => p(e, "postConnectionOpen")))));
+                ((0, c.xl)() && ((A = !0), await Promise.all(E.map((e) => p(e, "postConnectionOpen")))));
         },
         LOGOUT: async () => {
             ((A = !1),
                 h.clear(),
-                (0, u.xl)() && (await Promise.all(E.filter((e) => !0 === e.removeWhenDefault).map((e) => I(e)))));
+                (0, c.xl)() && (await Promise.all(E.filter((e) => !0 === e.removeWhenDefault).map((e) => I(e)))));
         },
     };
 }

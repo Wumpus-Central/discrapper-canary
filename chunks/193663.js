@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(561028),
     o = n(559106),
     d = n(939249),
-    u = n(88686),
-    c = n(118555),
+    c = n(88686),
+    u = n(118555),
     _ = n(996205);
 n.d(
     t,
@@ -45,12 +45,12 @@ n.d(
                 D = (0, i.jsxs)("div", {
                     className: s()(_.sn, { [_.EY]: null != E }),
                     children: [
-                        (0, i.jsx)(c.A, {
+                        (0, i.jsx)(u.A, {
                             nameplate: E,
                             hovered: p,
                             selected: m,
                             content: b,
-                            placement: u.u.MEMBER_LIST,
+                            placement: c.u.MEMBER_LIST,
                         }),
                         (0, i.jsxs)("div", {
                             ref: b,

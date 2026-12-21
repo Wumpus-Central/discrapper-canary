@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(446080),
     o = n(456971),
     d = n(428689),
-    u = n(943812),
-    c = n(267102),
+    c = n(943812),
+    u = n(267102),
     _ = n(675991),
     E = n(693409),
     f = n(652215),
@@ -26,12 +26,12 @@ function I(e) {
             channelLimitReached: m = !1,
             join: g,
         } = e,
-        T = (0, c.Us)(),
+        T = (0, u.Us)(),
         S = s || E ? () => h() : () => A(!e.enabled, T),
         { Component: N, play: C, events: O } = (0, l.K)(g || a ? "disable" : "enable");
     return (
         r.useEffect(() => () => C(), [a, C]),
-        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === f.BRT.POPOUT ? (a ? d.VideoIcon : u.VideoSlashIcon) : N),
+        (t = E ? o.VideoDenyIcon : g ? d.VideoIcon : T === f.BRT.POPOUT ? (a ? d.VideoIcon : c.VideoSlashIcon) : N),
         (0, i.jsx)(i.Fragment, {
             children: p({
                 onClick: S,
@@ -60,8 +60,8 @@ n.d(
                     onCameraUnavailable: l,
                     cameraUnavailable: o,
                     videoBlocked: d = !1,
-                    hasPermission: u,
-                    className: c,
+                    hasPermission: c,
+                    className: u,
                     channelLimitReached: _,
                     channelLimit: f,
                     centerButton: p = !1,
@@ -77,13 +77,13 @@ n.d(
                 onCameraUnavailable: l,
                 cameraUnavailable: o,
                 videoBlocked: d,
-                hasPermission: u,
+                hasPermission: c,
                 channelLimitReached: _,
                 channelLimit: f,
                 children: (e) => {
-                    let { unavailable: r, onMouseEnter: a, onMouseLeave: l, isActive: o, ...u } = e;
+                    let { unavailable: r, onMouseEnter: a, onMouseLeave: l, isActive: o, ...c } = e;
                     return (0, i.jsx)(T, {
-                        ...u,
+                        ...c,
                         ...g,
                         color: n ? "join" : o ? "green" : g.color,
                         caretColor: n ? "join" : t ? "green" : "primaryDark",
@@ -95,7 +95,7 @@ n.d(
                         onMouseLeave: (e) => {
                             (g.onMouseLeave?.(e), l?.());
                         },
-                        className: s()(c, { [h.t]: r && !d }),
+                        className: s()(u, { [h.t]: r && !d }),
                         onPopoutClick: m,
                         isTrayButton: !n,
                     });

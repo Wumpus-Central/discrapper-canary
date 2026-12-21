@@ -11,14 +11,14 @@ n.d(
     {},
     {
         A: function (e) {
-            let { popoutOpen: t, onClosePopout: n, onOpenPopout: r, ...u } = e,
-                c = t ? o.intl.string(o.t["7Dwcnj"]) : o.intl.string(o.t.JzWezz);
+            let { popoutOpen: t, onClosePopout: n, onOpenPopout: r, ...c } = e,
+                u = t ? o.intl.string(o.t["7Dwcnj"]) : o.intl.string(o.t.JzWezz);
             return (0, i.jsx)(l.A, {
-                label: c,
+                label: u,
                 onClick: t ? n : r,
                 iconComponent: s.WindowLaunchIcon,
                 iconClassName: a()({ [d.r]: t }),
-                ...u,
+                ...c,
             });
         },
     },

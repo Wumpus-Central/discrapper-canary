@@ -5,8 +5,8 @@ var i = n(499979),
     l = n(927813),
     o = n(998979),
     d = n(276983),
-    u = n(947980),
-    c = n(165610);
+    c = n(947980),
+    u = n(165610);
 let _ = new Set(),
     E = l.A.Millis.SECOND;
 function f(e, t) {
@@ -37,7 +37,7 @@ n.d(
                 !(function (e) {
                     if (null == e) return !0;
                     let t = s.A.getFrameByIframeId(e);
-                    return null != t && s.A.isFrameVisible(t.id) && t.data.layoutMode !== c.y0.PIP;
+                    return null != t && s.A.isFrameVisible(t.id) && t.data.layoutMode !== u.y0.PIP;
                 })(l)
             )
                 return (async function () {
@@ -51,7 +51,7 @@ n.d(
                 })();
             _.add(t);
             try {
-                let e = await (0, u.A)({ appName: n, iframeId: l, modalContextKey: o, permissions: h });
+                let e = await (0, c.A)({ appName: n, iframeId: l, modalContextKey: o, permissions: h });
                 null != e &&
                     r.h.dispatch({
                         type: "CONJURE_DEVICE_PERMISSIONS_DECIDE",

@@ -5,8 +5,8 @@ var i,
     l = n(115560),
     o = n(274652),
     d = n(453771),
-    u = n(292348),
-    c =
+    c = n(292348),
+    u =
         (((i = {})[(i.FILE_ATTACHMENT = 0)] = "FILE_ATTACHMENT"),
         (i[(i.IMAGE_PICKER = 1)] = "IMAGE_PICKER"),
         (i[(i.IMAGE_EDITOR = 2)] = "IMAGE_EDITOR"),
@@ -33,7 +33,7 @@ class _ extends r.EventEmitter {
     constructor(e) {
         if ((super(), (this.item = e), e.platform === o.x.REACT_NATIVE)) {
             this.id = e.id ?? e.uri;
-            let t = (0, u.ly)({ uri: e.uri, overrideFilename: e.filename, overrideType: e.mimeType });
+            let t = (0, c.ly)({ uri: e.uri, overrideFilename: e.filename, overrideType: e.mimeType });
             ((this.filename = t.filename),
                 (this.isImage = t.isImage),
                 (this.isVideo = t.isVideo),
@@ -65,7 +65,7 @@ n.d(
     {},
     {
         Ay: _,
-        Cj: c,
+        Cj: u,
         Sm: function (e) {
             return void 0 !== e.isVideo && void 0 !== e.isImage;
         },

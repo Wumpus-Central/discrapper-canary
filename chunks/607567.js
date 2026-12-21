@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(713402),
     o = n(73153),
     d = n(181079),
-    u = n(5180),
-    c = n(619019),
+    c = n(5180),
+    u = n(619019),
     _ = n(46653),
     E = n(734057),
     f = n(696451),
@@ -37,7 +37,7 @@ function y(e, t, n, i) {
     var r;
     let a = A.default.getUser(n),
         s = null == a;
-    null == a && (a = new c.A({ id: n, username: "...", discriminator: n.slice(-5, -1) }));
+    null == a && (a = new u.A({ id: n, username: "...", discriminator: n.slice(-5, -1) }));
     let { member: l, comparator: o } = O(e, C(t, (r = a)), r),
         d = {
             voiceState: e,
@@ -160,7 +160,7 @@ class M extends a.Ay.Store {
             this.syncWith([E.A], v));
     }
     getVoiceStates(e) {
-        return (0, u.ai)(e)
+        return (0, c.ai)(e)
             ? (function () {
                   if (
                       null != S &&

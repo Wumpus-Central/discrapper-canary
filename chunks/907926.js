@@ -5,8 +5,8 @@ var i = n(611599),
     l = n(624694),
     o = n(929921),
     d = n(616356),
-    u = n(71393),
-    c = n(24898),
+    c = n(71393),
+    u = n(24898),
     _ = n(86596),
     E = n(287809),
     f = n(927813),
@@ -23,7 +23,7 @@ class T extends s.A {
         let e = d.A.getCurrentUserActiveStream();
         if (null == e) return;
         let t = _.A.getRTCConnection((0, h._z)(e)),
-            n = c.Ay.getGoLiveSource();
+            n = u.Ay.getGoLiveSource();
         if (null == t || null == n || !t.hasActiveRemoteWants()) return;
         let i = o.A.getState();
         if (i.preset !== p.jQ.PRESET_AUTO) return;
@@ -33,7 +33,7 @@ class T extends s.A {
             A = (t.analyticsContext.getDuration() ?? 30) >= 30 * f.A.Millis.SECOND ? 30 : 15;
         if (null == s || s.numDatapoints < A) return;
         let T = E.default.getCurrentUser(),
-            S = u.A.getGuild(e.guildId),
+            S = c.A.getGuild(e.guildId),
             [N, C] = (0, I.Ay)(p.jQ.PRESET_DOCUMENTS, T, S?.premiumTier) ?? [p.on.RESOLUTION_SOURCE, p.kn.FPS_5],
             [O, R] = (0, I.Ay)(p.jQ.PRESET_VIDEO, T, S?.premiumTier, e.guildId) ?? [p.on.RESOLUTION_720, p.kn.FPS_30],
             y = null;

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(646514),
     d = n(462887),
-    u = n(785007),
-    c = n(628284),
+    c = n(785007),
+    u = n(628284),
     _ = n(866665),
     E = n(939249),
     f = n(194261),
@@ -22,7 +22,7 @@ function N(e) {
     let { hideBorder: t = !1 } = e;
     return (0, i.jsx)("div", {
         className: s()(S.BO, { [S.rm]: !t }),
-        children: (0, i.jsx)(c.CircleCheckIcon, {
+        children: (0, i.jsx)(u.CircleCheckIcon, {
             size: "md",
             color: "currentColor",
             className: S.AU,
@@ -39,7 +39,7 @@ function C(e) {
             style: l,
             onSelect: o,
             isSelected: d = !1,
-            tabIndex: c,
+            tabIndex: u,
             children: A,
             showBadge: h,
             showLockedBadge: I,
@@ -48,7 +48,7 @@ function C(e) {
             disabled: C = !1,
             ariaDescribedBy: O,
         } = e,
-        R = (0, u.Gx)({ label: n, isSelected: d }),
+        R = (0, c.Gx)({ label: n, isSelected: d }),
         y = r.useMemo(() => ({ "--custom-theme-selection-size": `${t}px` }), [t]);
     return (0, i.jsx)(_.m, {
         __unsupportedReactNodeAsText: n,
@@ -60,7 +60,7 @@ function C(e) {
                     ...R,
                     "aria-disabled": C,
                     "aria-describedby": O,
-                    tabIndex: c ?? R.tabIndex,
+                    tabIndex: u ?? R.tabIndex,
                     className: s()(S.yM, { [S.wH]: d }, a),
                     style: l,
                     onClick: d ? g.tEg : o,
@@ -90,8 +90,8 @@ n.d(
                     disabled: a,
                     tabIndex: l,
                     onSelect: o,
-                    showBadge: u,
-                    showLockedBadge: c,
+                    showBadge: c,
+                    showLockedBadge: u,
                     ariaDescribedBy: _,
                     hideSelectionBorder: E,
                 } = e,
@@ -105,8 +105,8 @@ n.d(
                 className: s()([a ? S.r9 : null, (0, d.M)(h) ? S.Xu : S.VO]),
                 style: { background: `var(--background-gradient), ${I}` },
                 tabIndex: l,
-                showBadge: u,
-                showLockedBadge: c,
+                showBadge: c,
+                showLockedBadge: u,
                 disabled: a,
                 ariaDescribedBy: _,
                 hideSelectionBorder: E,
@@ -116,8 +116,8 @@ n.d(
         zy: function (e) {
             let { theme: t, isSelected: n, onSelect: r, size: a, tabIndex: o } = e,
                 d = (0, l.bG)([I.A], () => I.A.systemTheme),
-                u = I.A.themePreferenceForSystemTheme(d),
-                c = (function (e) {
+                c = I.A.themePreferenceForSystemTheme(d),
+                u = (function (e) {
                     switch (e) {
                         case g.NJ8.LIGHT:
                             return S.mT;
@@ -130,7 +130,7 @@ n.d(
                         default:
                             return S.ce;
                     }
-                })("system" === t ? u : t),
+                })("system" === t ? c : t),
                 _ = (function (e) {
                     switch (e) {
                         case g.NJ8.LIGHT:
@@ -153,13 +153,13 @@ n.d(
                 isSelected: n,
                 name: _,
                 tabIndex: o,
-                className: s()(S.r0, c),
+                className: s()(S.r0, u),
                 children:
                     "system" === t &&
                     (0, i.jsx)("div", {
                         className: S.P0,
                         children: (0, i.jsx)(A.N, {
-                            theme: u,
+                            theme: c,
                             children: (e) => (0, i.jsx)(h.RefreshIcon, { className: e }),
                         }),
                     }),

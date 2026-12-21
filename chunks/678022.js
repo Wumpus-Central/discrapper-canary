@@ -39,10 +39,10 @@ var i,
     l = n(626584),
     o = n(683760),
     d = n(948325),
-    u = n(682901);
-let c = new l.A("ProductCatalog.tsx"),
+    c = n(682901);
+let u = new l.A("ProductCatalog.tsx"),
     _ = {
-        [u.PremiumTypes.TIER_0]: new Set([
+        [c.PremiumTypes.TIER_0]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.STICKERS_EVERYWHERE,
@@ -52,7 +52,7 @@ let c = new l.A("ProductCatalog.tsx"),
             r.bb.INCREASED_FILE_UPLOAD_SIZE,
             r.bb.APP_ICONS,
         ]),
-        [u.PremiumTypes.TIER_1]: new Set([
+        [c.PremiumTypes.TIER_1]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.ANIMATED_AVATAR,
@@ -64,7 +64,7 @@ let c = new l.A("ProductCatalog.tsx"),
             r.bb.INCREASED_FILE_UPLOAD_SIZE,
             r.bb.APP_ICONS,
         ]),
-        [u.PremiumTypes.TIER_2]: new Set([
+        [c.PremiumTypes.TIER_2]: new Set([
             r.bb.ANIMATED_EMOJIS,
             r.bb.EMOJIS_EVERYWHERE,
             r.bb.STICKERS_EVERYWHERE,
@@ -96,7 +96,7 @@ let c = new l.A("ProductCatalog.tsx"),
 function f(e, t) {
     if (t?.premiumType == null) return !1;
     let n = _[t.premiumType];
-    return null == n ? (c.warn(`Cannot find the perks for the user's premium type ${t.premiumType}`), !1) : n.has(e);
+    return null == n ? (u.warn(`Cannot find the perks for the user's premium type ${t.premiumType}`), !1) : n.has(e);
 }
 function A(e, t) {
     return (
@@ -110,11 +110,11 @@ function p(e) {
     let { useSpace: t = !0, isEclairUploadLimitRaised: n = !1 } =
             arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
         i =
-            e === u.PremiumTypes.TIER_2
+            e === c.PremiumTypes.TIER_2
                 ? (0, h.ew)({ location: "getMaxFileSizeForPremiumType" })
-                : e === u.PremiumTypes.TIER_0 && n
-                  ? u.ks
-                  : u.f5[e].fileSize;
+                : e === c.PremiumTypes.TIER_0 && n
+                  ? c.ks
+                  : c.f5[e].fileSize;
     return (0, a.Xq)(i / 1024, { useKibibytes: !0, useSpace: t });
 }
 function m(e) {
@@ -157,7 +157,7 @@ function v(e) {
     return A(r.bb.INCREASED_GUILD_LIMIT, e);
 }
 function P(e) {
-    return (0, s.YE)(e, u.PremiumTypes.TIER_2);
+    return (0, s.YE)(e, c.PremiumTypes.TIER_2);
 }
 function M(e) {
     return A(r.bb.PROFILE_PREMIUM_FEATURES, e);
@@ -176,13 +176,13 @@ function x(e) {
 }
 function k(e, t) {
     return "high" === e
-        ? ((0, s.CC)(t?.premiumType, u.PremiumTypes.TIER_2) || t?.hasFreePremium() === !0) &&
+        ? ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_2) || t?.hasFreePremium() === !0) &&
               A(r.bb.STREAM_HIGH_QUALITY, t)
-        : ((0, s.CC)(t?.premiumType, u.PremiumTypes.TIER_1) || t?.hasFreePremium() === !0) &&
+        : ((0, s.CC)(t?.premiumType, c.PremiumTypes.TIER_1) || t?.hasFreePremium() === !0) &&
               A(r.bb.STREAM_MID_QUALITY, t);
 }
 function F(e) {
-    return null != e && !e.isFractionalPremiumWithNoStandardSub() && (0, s.YE)(e, u.PremiumTypes.TIER_2);
+    return null != e && !e.isFractionalPremiumWithNoStandardSub() && (0, s.YE)(e, c.PremiumTypes.TIER_2);
 }
 function B(e) {
     return A(r.bb.FREE_BOOSTS, e);

@@ -1,6 +1,6 @@
-let i, r, a, s, l, o, d, u;
+let i, r, a, s, l, o, d, c;
 n.d(t, { A: () => v });
-var c = n(439372),
+var u = n(439372),
     _ = n(626584),
     E = n(520524),
     f = n(976860),
@@ -58,7 +58,7 @@ function b() {
     let e = (0, h.L)() ? A.default.getCurrentUser()?.id : void 0;
     e !== a &&
         (y++,
-        u?.(),
+        c?.(),
         null != a &&
             ((0, I.mo)("model"),
             (0, I.mo)("storage"),
@@ -74,13 +74,13 @@ function b() {
         null != e &&
             (async function (e, t) {
                 ((o = performance.now()), (L = "loading model and navigation"), (d = void 0));
-                let c = setTimeout(() => {
+                let u = setTimeout(() => {
                     t === y && a === e && (0, I.vt)("model", `Cap is still ${L}. Reload if loading does not finish.`);
                 }, 15e3);
                 function _() {
-                    clearTimeout(c);
+                    clearTimeout(u);
                 }
-                u = _;
+                c = _;
                 try {
                     if (
                         (await Promise.all([
@@ -119,7 +119,7 @@ function b() {
                         })(e, t, h.L),
                     ),
                         (L = "loading runtime"));
-                    let { initializeCapRuntime: u, getCapRuntimeDiagnostics: c } = await Promise.all([
+                    let { initializeCapRuntime: c, getCapRuntimeDiagnostics: u } = await Promise.all([
                         n.e(494822),
                         n.e(978353),
                         n.e(830873),
@@ -139,8 +139,8 @@ function b() {
                     t === y &&
                         a === e &&
                         (0, h.L)() &&
-                        ((s = u()),
-                        (l = c),
+                        ((s = c()),
+                        (l = u),
                         (L = "ready"),
                         (d = performance.now()),
                         (0, I.mo)("model"),
@@ -154,11 +154,11 @@ function b() {
                             `Cap could not load its model: ${n instanceof Error ? n.message : "Feature unavailable"}. Reload to retry.`,
                         ) && R.error("Unable to prepare the Cap view", n));
                 } finally {
-                    (_(), u === _ && (u = void 0));
+                    (_(), c === _ && (c = void 0));
                 }
             })(e, y));
 }
-class D extends c.A {
+class D extends u.A {
     unregisterUI;
     stores = new Map([[A.default, b]]);
     _initialize() {
@@ -182,8 +182,8 @@ class D extends c.A {
     }
     _terminate() {
         (delete window.__capLoadDiagnostics,
-            u?.(),
-            (u = void 0),
+            c?.(),
+            (c = void 0),
             (L = "idle"),
             (l = void 0),
             (0, I.mo)("model"),

@@ -6,8 +6,8 @@ var r = n(812729),
     l = n.n(s),
     o = n(212455),
     d = n(263715),
-    u = n(857071),
-    c = n(617617),
+    c = n(857071),
+    u = n(617617),
     _ = n(583613),
     E = n(403362),
     f = n(383394),
@@ -47,7 +47,7 @@ function N(e, t) {
                 }
     for (let e of T.allNodes())
         e.type === d.PJ.GUILD &&
-            (u.A.isLurking(e.id) ||
+            (c.A.isLurking(e.id) ||
                 h.Ay.isCurrentUserGuest(e.id) ||
                 (null == I.A.getGuild(e.id) && !A.A.isUnavailable(e.id))) &&
             T.removeNode(e);
@@ -56,7 +56,7 @@ function N(e, t) {
         let t, n;
         ((t = e),
             null != T.nodes[t] ||
-                u.A.isLurking(e) ||
+                c.A.isLurking(e) ||
                 h.Ay.isCurrentUserGuest(e) ||
                 ((n = e), T.addNode((0, d.EL)(n), T.root, !1)));
     }
@@ -65,11 +65,11 @@ function N(e, t) {
     return (i ? (T = n) : (T.version = n.version + 1), !i);
 }
 function C() {
-    return N(c.A.getGuildFolders() ?? [], c.A.settings.guildFolders?.guildPositions ?? []);
+    return N(u.A.getGuildFolders() ?? [], u.A.settings.guildFolders?.guildPositions ?? []);
 }
 function O() {
-    let e = c.A.getGuildFolders();
-    return !(null != i && a()(i, e)) && N((i = e) ?? [], c.A.settings.guildFolders?.guildPositions ?? []);
+    let e = u.A.getGuildFolders();
+    return !(null != i && a()(i, e)) && N((i = e) ?? [], u.A.settings.guildFolders?.guildPositions ?? []);
 }
 function R(e) {
     let { sourceId: t, targetId: n, moveToBelow: i, combine: r } = e,
@@ -122,11 +122,11 @@ function L(e) {
     let s = T.getNode(t);
     if (null == s) return !1;
     let o = s.children.map((e) => e.id).filter(E.Vq),
-        u = new Set(o),
-        c = new Set(n),
-        _ = new Set([...o].filter((e) => !c.has(e)));
+        c = new Set(o),
+        u = new Set(n),
+        _ = new Set([...o].filter((e) => !u.has(e)));
     (n
-        .filter((e) => !u.has(e))
+        .filter((e) => !c.has(e))
         .forEach((e) => {
             let t = T.getNode(e);
             null != t && T.moveInto(t, s, !0);
@@ -217,7 +217,7 @@ class F extends p.A {
         });
     }
     initialize() {
-        this.waitFor(I.A, m.Ay, c.A, A.A, u.A, f.A, o.A);
+        this.waitFor(I.A, m.Ay, u.A, A.A, c.A, f.A, o.A);
     }
     getGuildsTree() {
         return T;

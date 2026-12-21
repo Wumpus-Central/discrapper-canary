@@ -5,14 +5,14 @@ var i = n(158390),
     l = n(913379),
     o = n(287809),
     d = n(927813),
-    u = n(856383),
-    c = n(652215);
+    c = n(856383),
+    u = n(652215);
 let _ = new Map(),
     E = new Map(),
     f = new Map(),
     A = new Map();
 function h(e) {
-    return e === o.default.getCurrentUser()?.id ? c.ME : e;
+    return e === o.default.getCurrentUser()?.id ? u.ME : e;
 }
 async function I(e, t) {
     let n = o.default.getCurrentUser()?.id,
@@ -22,7 +22,7 @@ async function I(e, t) {
         I = Date.now();
     s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_START", userId: e });
     try {
-        let t = (await a.Bo.get({ url: c.Rsh.USER_BADGES(h(e)), rejectWithError: !0 })).body,
+        let t = (await a.Bo.get({ url: u.Rsh.USER_BADGES(h(e)), rejectWithError: !0 })).body,
             n = [f, "result:success", `catalog_state:${0 === t.badges.length ? "empty" : "non_empty"}`, A];
         (l.A.distribution({ name: r.K.BADGE_DIRECTORY_CATALOG_FETCH, tags: n }, Date.now() - I),
             s.h.dispatch({ type: "BADGE_DIRECTORY_FETCH_SUCCESS", userId: e, badges: t.badges, requestedAt: I }),
@@ -39,7 +39,7 @@ async function I(e, t) {
             let t = E.get(e)?.backoff ?? new i.A(d.A.Millis.MINUTE, d.A.Millis.HOUR, !0);
             E.set(e, { backoff: t, gateUntil: Date.now() + t.fail() });
         }
-        u.A.captureException(n);
+        c.A.captureException(n);
     }
 }
 async function p(e, t) {
@@ -47,10 +47,10 @@ async function p(e, t) {
     if (null == n) return;
     let i = Date.now();
     try {
-        let t = await a.Bo.get({ url: c.Rsh.USER_BADGE(h(n), e), rejectWithError: !0 });
+        let t = await a.Bo.get({ url: u.Rsh.USER_BADGE(h(n), e), rejectWithError: !0 });
         s.h.dispatch({ type: "BADGE_FETCH_SUCCESS", userId: n, badge: t.body, requestedAt: i });
     } catch (e) {
-        u.A.captureException(e);
+        c.A.captureException(e);
     }
 }
 (s.h.subscribe("LOGOUT", () => {
@@ -72,7 +72,7 @@ async function p(e, t) {
                     let r = Date.now();
                     try {
                         let i = await a.Bo.get({
-                            url: c.Rsh.USER_BADGE(h(n), t),
+                            url: u.Rsh.USER_BADGE(h(n), t),
                             query: { with_progress: !1 },
                             rejectWithError: !0,
                         });
@@ -85,7 +85,7 @@ async function p(e, t) {
                             }));
                     } catch (n) {
                         let t = A.get(e)?.backoff ?? new i.A(d.A.Millis.MINUTE, d.A.Millis.HOUR, !0);
-                        (A.set(e, { backoff: t, gateUntil: Date.now() + t.fail() }), u.A.captureException(n));
+                        (A.set(e, { backoff: t, gateUntil: Date.now() + t.fail() }), c.A.captureException(n));
                     }
                 })(r, e, n).finally(() => {
                     f.get(r) === E && f.delete(r);
@@ -120,11 +120,11 @@ async function p(e, t) {
                 let t = o.default.getCurrentUser()?.id;
                 if (null != t)
                     try {
-                        (await a.Bo.post({ url: c.Rsh.USER_BADGE_ACK(e), rejectWithError: !0 }),
+                        (await a.Bo.post({ url: u.Rsh.USER_BADGE_ACK(e), rejectWithError: !0 }),
                             s.h.dispatch({ type: "BADGE_ACK_SUCCESS", userId: t, badgeId: e }),
                             p(e, t));
                     } catch (e) {
-                        u.A.captureException(e);
+                        c.A.captureException(e);
                     }
             },
         },

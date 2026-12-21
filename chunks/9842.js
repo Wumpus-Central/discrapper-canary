@@ -6,8 +6,8 @@ var i,
     l = n(73153),
     o = n(461207),
     d = n(519460),
-    u = n(432005),
-    c = n(734057),
+    c = n(432005),
+    u = n(734057),
     _ = n(596344),
     E = n(652215),
     f =
@@ -53,7 +53,7 @@ let p = new (class {
     }
     updateExistingMessageIfCached(e) {
         let t = this._channelCaches.get(e.channel_id);
-        return null != t && !!t.has(e.id) && (t.set(e.id, { state: 0, message: (0, u.rh)(e) }), !0);
+        return null != t && !!t.has(e.id) && (t.set(e.id, { state: 0, message: (0, c.rh)(e) }), !0);
     }
     deleteChannelCache(e) {
         return this._channelCaches.delete(e);
@@ -82,7 +82,7 @@ function m(e) {
         if ("referenced_message" in e) {
             let t = e.referenced_message;
             null != t
-                ? (p.set(t.channel_id, t.id, { state: 0, message: (0, u.rh)(t) }),
+                ? (p.set(t.channel_id, t.id, { state: 0, message: (0, c.rh)(t) }),
                   e.type === E.lAJ.THREAD_STARTER_MESSAGE && m(t))
                 : p.set(n.channel_id, i, { state: 2 });
         } else {
@@ -126,7 +126,7 @@ function R(e) {
 class y extends s.Ay.Store {
     static displayName = "ReferencedMessageStore";
     initialize() {
-        this.waitFor(_.A, c.A, o.A);
+        this.waitFor(_.A, u.A, o.A);
     }
     getMessageByReference(e) {
         let t;
@@ -192,7 +192,7 @@ let L = new y(l.h, {
         if (!p.has(i, n)) return !1;
         let r = p.get(i, n);
         if (null == r || 0 !== r.state) return !1;
-        p.set(i, n, { state: 0, message: (0, u.IU)(r.message, t) });
+        p.set(i, n, { state: 0, message: (0, c.IU)(r.message, t) });
     },
     MESSAGE_DELETE: function (e) {
         let { id: t, channelId: n } = e;
@@ -209,7 +209,7 @@ let L = new y(l.h, {
     CHANNEL_DELETE: N,
     THREAD_DELETE: N,
     GUILD_DELETE: function () {
-        if (0 === p.retainWhere((e) => null != c.A.getChannel(e))) return !1;
+        if (0 === p.retainWhere((e) => null != u.A.getChannel(e))) return !1;
     },
     CONNECTION_OPEN: O,
     LOGOUT: O,

@@ -5,9 +5,9 @@ var i = n(284009),
 let l = /\n{2,}$/,
     o = /(?:^|\n)( *)$/,
     d = "(?:[*-]|\\d+\\.)",
-    u = "(%INDENT_CAPTURE_PATTERN%)(" + d + ") +",
-    c = RegExp("^" + u.replace("%INDENT_CAPTURE_PATTERN%", " *")),
-    _ = u + "[^\\n]*(?:\\n(?!%INDENT_CAPTURE_PATTERN%" + d + " )[^\\n]*)*(\n|$)",
+    c = "(%INDENT_CAPTURE_PATTERN%)(" + d + ") +",
+    u = RegExp("^" + c.replace("%INDENT_CAPTURE_PATTERN%", " *")),
+    _ = c + "[^\\n]*(?:\\n(?!%INDENT_CAPTURE_PATTERN%" + d + " )[^\\n]*)*(\n|$)",
     E = / *\n$/,
     f = "^( *)(" + d + ") [\\s\\S]+?(?:\\n(?! )(?!\\1" + d + " )|$)",
     A = new RegExp(f),
@@ -34,9 +34,9 @@ let l = /\n{2,}$/,
                 s = a ? Math.min(1e9, Math.max(1, +i)) : void 0,
                 o = I.test(e[0]),
                 d = e[0].replace(I, "").replace(l, "\n"),
-                u = c.exec(d),
-                f = null != u ? u[0].length : 0,
-                A = null != u ? u[1].length : 0,
+                c = u.exec(d),
+                f = null != c ? c[0].length : 0,
+                A = null != c ? c[1].length : 0,
                 h = ` {${A},${A + 1}}`,
                 p = RegExp(_.replaceAll("%INDENT_CAPTURE_PATTERN%", h), "gm"),
                 m = RegExp("^ {1," + f + "}", "gm"),
@@ -48,15 +48,15 @@ let l = /\n{2,}$/,
                 start: s,
                 items: g.map((e, i) => {
                     let r,
-                        a = e.replace(c, "").replace(m, ""),
+                        a = e.replace(u, "").replace(m, ""),
                         s = i === g.length - 1,
                         l = -1 !== a.indexOf("\n\n") || (s && T);
                     T = l;
                     let o = n.inline,
                         d = n._list,
-                        u = n._listLevel;
+                        c = n._listLevel;
                     ((n._list = !0),
-                        (n._listLevel = (u ?? 0) + 1),
+                        (n._listLevel = (c ?? 0) + 1),
                         l ? ((n.inline = !1), (r = a.replace(E, "\n\n"))) : ((n.inline = !0), (r = a.replace(E, ""))));
                     let _ = t(r, { ...n, allowHeading: !1 }).map(
                         (e) => (
@@ -64,7 +64,7 @@ let l = /\n{2,}$/,
                             e
                         ),
                     );
-                    return ((n.inline = o), (n._list = d), (n._listLevel = u), _);
+                    return ((n.inline = o), (n._list = d), (n._listLevel = c), _);
                 }),
                 consumedLeadingNewline: o,
             };

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(359459),
     o = n(607399),
     d = n(707554),
-    u = n(534514),
-    c = n(939249),
+    c = n(534514),
+    u = n(939249),
     _ = n(866665),
     E = n(320448),
     f = n(921853),
@@ -27,7 +27,7 @@ function N(e) {
             disabled: l = !1,
             badge: o,
             color: d,
-            foreground: u,
+            foreground: c,
             background: E,
             icon: f,
             iconSize: A = 24,
@@ -56,7 +56,7 @@ function N(e) {
             height: A,
             size: "custom",
             className: s()(n, S.Kk),
-            colorClass: u ?? void 0,
+            colorClass: c ?? void 0,
             color: d ?? "currentColor",
             "aria-hidden": e,
             ...M,
@@ -80,7 +80,7 @@ function N(e) {
                           "aria-label": w,
                           children: U(y),
                       })
-                    : (0, i.jsxs)(c.D, {
+                    : (0, i.jsxs)(u.D, {
                           innerRef: P,
                           tag: "div",
                           onClick: l ? void 0 : h,
@@ -139,8 +139,8 @@ function R(e) {
             innerClassName: n,
             toolbarClassName: a,
             children: d,
-            childrenBottom: u,
-            toolbar: c,
+            childrenBottom: c,
+            toolbar: u,
             onDoubleClick: _,
             "aria-label": E,
             "aria-labelledby": f,
@@ -165,10 +165,10 @@ function R(e) {
                         onDoubleClick: _,
                         children: [o.Fr && null != L ? (0, i.jsx)(l._, { onClick: L, className: S.cz }) : null, d],
                     }),
-                    null != c ? (0, i.jsx)("div", { className: s()(S.KE, a), children: c }) : null,
+                    null != u ? (0, i.jsx)("div", { className: s()(S.KE, a), children: u }) : null,
                 ],
             }),
-            u,
+            c,
         ],
     });
     return (0, i.jsx)("section", {
@@ -210,7 +210,7 @@ function R(e) {
             } = e,
             y = (0, i.jsx)(d.F, {
                 forceLevel: p,
-                children: (0, i.jsx)(u.D, {
+                children: (0, i.jsx)(c.D, {
                     variant: "body-md/medium",
                     color: I ? "text-default" : void 0,
                     className: s()(t, S.DD, { [S.NP]: null != l }),
@@ -219,7 +219,7 @@ function R(e) {
                 }),
             });
         return null != l
-            ? (0, i.jsx)(c.D, {
+            ? (0, i.jsx)(u.D, {
                   innerRef: m,
                   onClick: l,
                   onContextMenu: a,

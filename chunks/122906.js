@@ -10,10 +10,10 @@ function d(e, t) {
         i = null != n ? { ...n } : { code: e, state: s.QB.RESOLVING };
     (t(i), (l = new Map(l)).set(e, i));
 }
-function u(e) {
-    c(e.guildTemplate);
-}
 function c(e) {
+    u(e.guildTemplate);
+}
+function u(e) {
     return d(e.code, (t) => {
         let n = (0, a.A)(e);
         for (let e in n) t[e] = n[e];
@@ -47,12 +47,12 @@ let f = new E(r.h, {
         let { code: t } = e;
         (l = new Map(l)).set(t, { code: t, state: s.QB.RESOLVING });
     },
-    GUILD_TEMPLATE_CREATE_SUCCESS: u,
-    GUILD_TEMPLATE_SYNC_SUCCESS: u,
-    GUILD_TEMPLATE_RESOLVE_SUCCESS: u,
+    GUILD_TEMPLATE_CREATE_SUCCESS: c,
+    GUILD_TEMPLATE_SYNC_SUCCESS: c,
+    GUILD_TEMPLATE_RESOLVE_SUCCESS: c,
     GUILD_TEMPLATE_LOAD_FOR_GUILD_SUCCESS: function (e) {
         let { guildTemplates: t } = e;
-        t.forEach((e) => c(e));
+        t.forEach((e) => u(e));
     },
     GUILD_TEMPLATE_RESOLVE_FAILURE: _,
     GUILD_TEMPLATE_DELETE_SUCCESS: _,

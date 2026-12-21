@@ -6,13 +6,13 @@ var r = n(855986),
 n(349828);
 var o = n(849077),
     d = n(901123);
-let u = {},
-    c = {},
+let c = {},
+    u = {},
     _ = {},
     E = { pendingGlobalName: "global_name", pendingNickname: "nick", pendingPronouns: "pronouns", pendingBio: "bio" },
     f = new Set([...d.Cr, "373", o.Hy]),
     A = {},
-    h = c,
+    h = u,
     I = l.XlH.CLOSED,
     p = {};
 function m() {
@@ -22,7 +22,7 @@ function g() {
     ((I = l.XlH.CLOSED), (p = {}));
 }
 function T() {
-    h = c;
+    h = u;
 }
 function S() {
     ((A = {}), (p = {}));
@@ -42,7 +42,7 @@ class C extends r.Ay.Store {
         return p[e ?? l.ME] ?? _;
     }
     getPendingChanges(e) {
-        return A[e ?? l.ME] ?? u;
+        return A[e ?? l.ME] ?? c;
     }
     getTryItOutChanges() {
         return h;

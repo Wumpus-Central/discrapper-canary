@@ -6,7 +6,7 @@ var i = n(852015),
     l = n(308588),
     o = n(330287),
     d = n(991023);
-class u extends s.G {
+class c extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.FeatureCard", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
@@ -88,7 +88,7 @@ class u extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let c = new u();
+let u = new c();
 class _ extends s.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.Variant1Storage", [
@@ -365,7 +365,7 @@ class p extends s.G {
             { no: 21, name: "modal_top_pill_localized", kind: "message", T: () => d.X },
             { no: 7, name: "dismiss_key", kind: "scalar", T: 9 },
             { no: 12, name: "body", kind: "scalar", T: 9 },
-            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => c },
+            { no: 5, name: "feature_cards", kind: "message", repeat: 1, T: () => u },
         ]);
     }
     create(e) {
@@ -450,14 +450,14 @@ class p extends s.G {
                     a.body = e.string();
                     break;
                 case 5:
-                    a.featureCards.push(c.internalBinaryRead(e, e.uint32(), n));
+                    a.featureCards.push(u.internalBinaryRead(e, e.uint32(), n));
                     break;
                 default:
                     let s = n.readUnknownField;
                     if ("throw" === s)
                         throw new globalThis.Error(`Unknown field ${t} (wire type ${r}) for ${this.typeName}`);
-                    let u = e.skip(r);
-                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, u);
+                    let c = e.skip(r);
+                    !1 !== s && (!0 === s ? i.f$.onRead : s)(this.typeName, a, t, r, c);
             }
         }
         return a;
@@ -486,7 +486,7 @@ class p extends s.G {
             "" !== e.dismissKey && t.tag(7, i.O0.LengthDelimited).string(e.dismissKey),
             "" !== e.body && t.tag(12, i.O0.LengthDelimited).string(e.body));
         for (let r = 0; r < e.featureCards.length; r++)
-            c.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
+            u.internalBinaryWrite(e.featureCards[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
         let r = n.writeUnknownFields;
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }

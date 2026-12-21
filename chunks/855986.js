@@ -20,8 +20,8 @@ var s = n(284009),
     o = n(61090);
 (n(423034), n.g.performance);
 var d = n(611599),
-    u = n(390225),
-    c = n(39304),
+    c = n(390225),
+    u = n(39304),
     _ = n(294997);
 let E = new Set([
         "APP_STATE_UPDATE",
@@ -89,11 +89,11 @@ class I {
     flushWaitQueue() {
         if (!this._processingWaitQueue)
             try {
-                ((this._processingWaitQueue = !0), (u.A.isDispatching = !0));
+                ((this._processingWaitQueue = !0), (c.A.isDispatching = !0));
                 let e = 0;
                 for (; this._waitQueue.length > 0;) {
                     if (++e > 100) {
-                        let e = c.lK();
+                        let e = u.lK();
                         throw (
                             f.error("LastFewActions", e),
                             this._sentryUtils?.addBreadcrumb({
@@ -104,10 +104,10 @@ class I {
                         );
                     }
                     for (; this._waitQueue.length > 0;) this._waitQueue.shift()();
-                    u.A.emit();
+                    c.A.emit();
                 }
             } finally {
-                ((this._processingWaitQueue = !1), (u.A.isDispatching = !1));
+                ((this._processingWaitQueue = !1), (c.A.isDispatching = !1));
             }
     }
     _dispatchWithDevtools(e) {
@@ -121,7 +121,7 @@ class I {
             l()(null != e.type && "" !== e.type, "Dispatch.dispatch(...) called without an action type"),
             E.has(e.type) && f.log(`Dispatching ${e.type}`),
             e.type,
-            c.WQ(e.type));
+            u.WQ(e.type));
         let t = this.actionLogger.log(e, (t) => {
             try {
                 ((this._currentDispatchActionType = e.type), this._dispatch(e, t));
@@ -305,7 +305,7 @@ class y {
     }
     static initialized = R;
     static destroy() {
-        ((C.length = 0), u.A.destroy());
+        ((C.length = 0), c.A.destroy());
     }
     static getAll() {
         return C;
@@ -323,8 +323,8 @@ class y {
     }
     doEmitChanges = (e) => {
         (this._changeCallbacks.hasAny() || this._reactChangeCallbacks.hasAny() || this._syncWiths.length > 0) &&
-            (u.A.markChanged(this),
-            u.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && u.A.resume(!1));
+            (c.A.markChanged(this),
+            c.A.getIsPaused() && null != this._mustEmitChanges && this._mustEmitChanges(e) && c.A.resume(!1));
     };
     getName() {
         return this.constructor.displayName ?? this.constructor.name;
@@ -344,7 +344,7 @@ class y {
             let a,
                 s = 0,
                 l = () => {
-                    s !== u.A.getChangeSentinel() && ((s = u.A.getChangeSentinel()), !1 !== t() && this.emitChange());
+                    s !== c.A.getChangeSentinel() && ((s = c.A.getChangeSentinel()), !1 !== t() && this.emitChange());
                 };
             ((i = n ?? 0),
                 (r = l),
@@ -385,7 +385,7 @@ class y {
         );
     }
     emitChange() {
-        u.A.markChanged(this);
+        c.A.markChanged(this);
     }
     addChangeListener = this._changeCallbacks.add;
     removeChangeListener = this._changeCallbacks.remove;
@@ -666,8 +666,8 @@ function q(e, t) {
             getIsLoading: a,
             getError: s,
             retryConfig: { maxRetries: l = 5, backoff: o = z, retryableErrors: d = $ } = {},
-            staleAfter: u,
-            failureStaleAfter: c,
+            staleAfter: c,
+            failureStaleAfter: u,
         } = t,
         _ = new Map();
     function E(e) {
@@ -700,7 +700,7 @@ function q(e, t) {
                             if (null == t) return !1;
                             let { lastSuccessAt: n } = e.getState();
                             return null == n || Date.now() - n > 1e3 * t;
-                        })(o, u))
+                        })(o, c))
                 )
                     return;
                 let { failureLockedUntil: t } = o.getState();
@@ -736,7 +736,7 @@ function q(e, t) {
                     let i;
                     (await _.failAsync(null == (i = Y(e.retryAfter)) ? 0 : 1e3 * i),
                         await f({ queryId: t, args: n, useStoreState: o, refetch: s }));
-                } else null != c && o.setState({ failureLockedUntil: Date.now() + 1e3 * c });
+                } else null != u && o.setState({ failureLockedUntil: Date.now() + 1e3 * u });
             }
         }
     }
@@ -747,24 +747,24 @@ function q(e, t) {
                 return (e === t || (0, x.v)(e, t) || n(e), t);
             })(r),
             d = Array.isArray(e) ? e : [e],
-            u = n(...o),
-            c = E(u),
+            c = n(...o),
+            u = E(c),
             _ = (0, H.bG)(d, () => a?.(...o), [o]),
-            A = c((e) => null == a && e.isLoading),
+            A = u((e) => null == a && e.isLoading),
             h = (0, H.bG)(d, () => s?.(...o), [o]),
-            I = c((e) => (null == s ? e.error : null)),
+            I = u((e) => (null == s ? e.error : null)),
             p = (0, H.bG)(d, () => i(...o), [o], K);
         return (
             (0, G.useEffect)(() => {
-                f({ queryId: u, args: o, useStoreState: c });
-            }, [u, o, c]),
+                f({ queryId: c, args: o, useStoreState: u });
+            }, [c, o, u]),
             {
                 data: p === j ? null : p,
                 error: h ?? I,
                 isLoading: _ ?? A,
                 refetch: (0, G.useCallback)(() => {
-                    f({ queryId: u, args: o, useStoreState: c, refetch: !0 });
-                }, [u, o, c]),
+                    f({ queryId: c, args: o, useStoreState: u, refetch: !0 });
+                }, [c, o, u]),
             }
         );
     }
@@ -804,7 +804,7 @@ function q(e, t) {
     );
 }
 let Q = {
-    Emitter: u.A,
+    Emitter: c.A,
     Store: y,
     PersistedStore: M,
     DeviceSettingsStore: class extends U {},

@@ -6,7 +6,7 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(414525);
-class u extends l.G {
+class c extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.ShopGiftIcon", [
             { no: 1, name: "trinket_animation", kind: "scalar", T: 9 },
@@ -61,7 +61,7 @@ class u extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let c = new u();
+let u = new c();
 var _ = n(453360);
 class E extends l.G {
     constructor() {
@@ -1456,7 +1456,7 @@ class eo extends l.G {
     }
 }
 let ed = new eo();
-class eu extends l.G {
+class ec extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PremiumTabPopover", [
             { no: 1, name: "header", kind: "scalar", T: 9 },
@@ -1532,7 +1532,7 @@ class eu extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let ec = new eu();
+let eu = new ec();
 class e_ extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.PremiumTabTooltip", [
@@ -1983,7 +1983,7 @@ class eP extends l.G {
             { no: 13, name: "gift_reminder_nagbar", kind: "message", oneof: "properties", T: () => eI },
             { no: 14, name: "gift_reminder_coachmark", kind: "message", oneof: "properties", T: () => eA },
             { no: 15, name: "premium_tab_tooltip", kind: "message", oneof: "properties", T: () => eE },
-            { no: 16, name: "premium_tab_popover", kind: "message", oneof: "properties", T: () => ec },
+            { no: 16, name: "premium_tab_popover", kind: "message", oneof: "properties", T: () => eu },
             { no: 17, name: "nagbar", kind: "message", oneof: "properties", T: () => ed },
             { no: 19, name: "plan_select_card_banner", kind: "message", oneof: "properties", T: () => el },
             { no: 20, name: "billing_settings_banner", kind: "message", oneof: "properties", T: () => ea.h },
@@ -2006,7 +2006,7 @@ class eP extends l.G {
             { no: 37, name: "announcement_modal_two_panel", kind: "message", oneof: "properties", T: () => p.J },
             { no: 38, name: "nitro_home_section_header", kind: "message", oneof: "properties", T: () => I },
             { no: 39, name: "orbs_confirmation_modal", kind: "message", oneof: "properties", T: () => f },
-            { no: 40, name: "shop_gift_icon", kind: "message", oneof: "properties", T: () => c },
+            { no: 40, name: "shop_gift_icon", kind: "message", oneof: "properties", T: () => u },
             { no: 3, name: "content_identifier", kind: "scalar", T: 9 },
             { no: 18, name: "is_default_base", kind: "scalar", T: 8 },
         ]);
@@ -2139,7 +2139,7 @@ class eP extends l.G {
                 case 16:
                     a.properties = {
                         oneofKind: "premiumTabPopover",
-                        premiumTabPopover: ec.internalBinaryRead(e, e.uint32(), n, a.properties.premiumTabPopover),
+                        premiumTabPopover: eu.internalBinaryRead(e, e.uint32(), n, a.properties.premiumTabPopover),
                     };
                     break;
                 case 17:
@@ -2347,7 +2347,7 @@ class eP extends l.G {
                 case 40:
                     a.properties = {
                         oneofKind: "shopGiftIcon",
-                        shopGiftIcon: c.internalBinaryRead(e, e.uint32(), n, a.properties.shopGiftIcon),
+                        shopGiftIcon: u.internalBinaryRead(e, e.uint32(), n, a.properties.shopGiftIcon),
                     };
                     break;
                 case 3:
@@ -2433,7 +2433,7 @@ class eP extends l.G {
                     .internalBinaryWrite(e.properties.premiumTabTooltip, t.tag(15, r.O0.LengthDelimited).fork(), n)
                     .join(),
             "premiumTabPopover" === e.properties.oneofKind &&
-                ec
+                eu
                     .internalBinaryWrite(e.properties.premiumTabPopover, t.tag(16, r.O0.LengthDelimited).fork(), n)
                     .join(),
             "nagbar" === e.properties.oneofKind &&
@@ -2537,7 +2537,7 @@ class eP extends l.G {
                     .internalBinaryWrite(e.properties.orbsConfirmationModal, t.tag(39, r.O0.LengthDelimited).fork(), n)
                     .join(),
             "shopGiftIcon" === e.properties.oneofKind &&
-                c.internalBinaryWrite(e.properties.shopGiftIcon, t.tag(40, r.O0.LengthDelimited).fork(), n).join(),
+                u.internalBinaryWrite(e.properties.shopGiftIcon, t.tag(40, r.O0.LengthDelimited).fork(), n).join(),
             "" !== e.contentIdentifier && t.tag(3, r.O0.LengthDelimited).string(e.contentIdentifier),
             !1 !== e.isDefaultBase && t.tag(18, r.O0.Varint).bool(e.isDefaultBase));
         let i = n.writeUnknownFields;

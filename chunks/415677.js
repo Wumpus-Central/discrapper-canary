@@ -1,4 +1,4 @@
-n.d(t, { U: () => T, _: () => g });
+n.d(t, { U: () => p, _: () => g });
 var i = n(477900),
     r = n(582128),
     l = n(858899),
@@ -10,8 +10,8 @@ var i = n(477900),
     d = n(834730),
     h = n(64585),
     C = n(906688),
-    _ = n(857015);
-function A(e) {
+    A = n(857015);
+function _(e) {
     let { color: t } = e;
     return (0, i.jsxs)("svg", {
         width: "48",
@@ -26,7 +26,7 @@ function A(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 10.1968 7)",
-                className: _.__invalid_toastBG,
+                className: A.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "27.3936",
@@ -34,7 +34,7 @@ function A(e) {
                 width: "23.4851",
                 height: "23.4851",
                 transform: "rotate(45 27.3936 0.59021)",
-                className: _.__invalid_toastBG,
+                className: A.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "44.5903",
@@ -42,7 +42,7 @@ function A(e) {
                 width: "14.4203",
                 height: "14.4203",
                 transform: "rotate(45 44.5903 7)",
-                className: _.__invalid_toastBG,
+                className: A.__invalid_toastBG,
             }),
             (0, i.jsx)("rect", {
                 x: "10.1968",
@@ -79,20 +79,20 @@ function E(e) {
             clearTimeout(e);
         };
     }, []);
-    let T = null != f && n,
-        p = T ? u.D : "div";
-    return (0, i.jsxs)(p, {
-        className: c()(_.kL, T && _.b),
+    let p = null != f && n,
+        T = p ? u.D : "div";
+    return (0, i.jsxs)(T, {
+        className: c()(A.kL, p && A.b),
         onClick: function () {
-            T && f();
+            p && f();
         },
         children: [
             (0, i.jsx)("div", {
-                className: _.zc,
+                className: A.zc,
                 children: (0, i.jsx)(C.A, { achievementId: t.id, size: C.A.Sizes.SIZE_40, unlocked: n }),
             }),
             (0, i.jsxs)("div", {
-                className: _.__invalid_nameContainer,
+                className: A.__invalid_nameContainer,
                 children: [
                     (0, i.jsx)(d.E, { variant: "body-md/semibold", color: "text-strong", children: l() }),
                     (0, i.jsx)(d.E, {
@@ -102,7 +102,7 @@ function E(e) {
                     }),
                 ],
             }),
-            (0, i.jsx)("div", { className: _.Db, children: (0, i.jsx)(A, { color: g }) }),
+            (0, i.jsx)("div", { className: A.Db, children: (0, i.jsx)(_, { color: g }) }),
         ],
     });
 }
@@ -110,7 +110,7 @@ var f = n(146587);
 function g(e) {
     s.h.dispatch({ type: "POGGERMODE_ACHIEVEMENT_UNLOCK", achievementId: e });
 }
-function T(e, t) {
+function p(e, t) {
     let n = (0, a.vM)(e);
     null != n &&
         (0, l.P0)({

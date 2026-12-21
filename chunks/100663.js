@@ -6,18 +6,18 @@ var i = n(778712),
     l = n(86070),
     o = n(517164);
 let d = s.A.Millis.MINUTE;
-var u = n(626584),
-    c = n(287809),
+var c = n(626584),
+    u = n(287809),
     _ = n(917445);
 let E = (0, i.FT)(i._3.SIZE_120),
-    f = new u.A("UserProfileModalActionCreators");
+    f = new c.A("UserProfileModalActionCreators");
 async function A(e) {
     let {
             userId: t,
             guildId: n,
             originGuildId: i,
             channelId: s,
-            messageId: u,
+            messageId: c,
             roleId: A,
             sessionId: h,
             joinRequestId: I,
@@ -32,7 +32,7 @@ async function A(e) {
             shouldOpen: R,
         } = e,
         y = Date.now(),
-        L = c.default.getUser(t);
+        L = u.default.getUser(t);
     if (
         (!(async function (e) {
             try {
@@ -82,7 +82,7 @@ async function A(e) {
               guildId: n ?? void 0,
               originGuildId: i ?? void 0,
               channelId: s ?? void 0,
-              messageId: u ?? void 0,
+              messageId: c ?? void 0,
               roleId: A ?? void 0,
               sessionId: h ?? void 0,
               openedAt: y,

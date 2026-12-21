@@ -1,7 +1,7 @@
 let i, r, a, s, l, o, d;
 n.d(t, { Ay: () => z, cX: () => F });
-var u = n(435558),
-    c = n.n(u),
+var c = n(435558),
+    u = n.n(c),
     _ = n(136722),
     E = n(855986),
     f = n(506774),
@@ -37,9 +37,9 @@ function G() {
             lastConnectedTime: o,
             selectedChannelIds: v,
             mostRecentSelectedTextChannelIds: M,
-            knownThreadIds: c()(v)
+            knownThreadIds: u()(v)
                 .values()
-                .concat(c().values(M))
+                .concat(u().values(M))
                 .filter(g.Vq)
                 .uniq()
                 .filter((e) => {
@@ -64,18 +64,18 @@ function k(e, t) {
 }
 function F(e) {
     let t = S.A.getMutableBasicGuildChannelsForGuild(e),
-        n = c().find(t, (e) => e.type === L.rbe.GUILD_VOICE);
+        n = u().find(t, (e) => e.type === L.rbe.GUILD_VOICE);
     return n?.id;
 }
 function B() {
     let e = !1,
         t = C.A.getGuildsArray();
     return (
-        c().each(v, (t, n) => {
+        u().each(v, (t, n) => {
             (null != t && (S.A.hasChannel(t) || t === a || U.has(t) || (0, b.mP)(t))) ||
                 (delete v[n], delete P[n], (e = !0));
         }),
-        c().each(M, (t, n) => {
+        u().each(M, (t, n) => {
             (null != t && (S.A.hasChannel(t) || U.has(t))) || (delete M[n], (e = !0));
         }),
         t.forEach((e) => {
@@ -98,10 +98,10 @@ function V(e, t, n) {
     r && l === e && ((l = null), (s = !0));
     let o = w(a),
         d = i && null != n ? n : x(o),
-        u = v[o] === e;
-    (u && ((v[o] = d), (s = !0)),
+        c = v[o] === e;
+    (c && ((v[o] = d), (s = !0)),
         null != a && M[a] === e && (delete M[a], (s = !0)),
-        y.A.getGuildId() === a && u && (0, p.bG)(L.BVt.CHANNEL(t, d)),
+        y.A.getGuildId() === a && c && (0, p.bG)(L.BVt.CHANNEL(t, d)),
         s && G());
 }
 function H(e) {

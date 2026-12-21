@@ -6,8 +6,8 @@ var r = n(43105),
     l = n(652215),
     o = n(840090),
     d = n(146587),
-    u = n(702727);
-let c = { align: "start" },
+    c = n(702727);
+let u = { align: "start" },
     _ = { align: "end" };
 function E(e) {
     ((0, a.Ly)(e), (0, s.Xu)(!1));
@@ -25,10 +25,10 @@ n.d(
                 shouldShow: f,
                 position: A ? "right" : "left",
                 alignmentStrategy: "trigger-center",
-                caretConfig: h ? c : _,
+                caretConfig: h ? u : _,
                 title: d.intl.string(o.default.cUcSSk),
                 body: d.intl.string(o.default.g61soK),
-                graphic: { type: "image", src: u.A },
+                graphic: { type: "image", src: c.A },
                 actions: [
                     { text: d.intl.string(o.default.gP0QCb), variant: "secondary", onClick: () => E(t) },
                     { text: d.intl.string(o.default["T5z+t0"]), variant: "primary", onClick: () => (0, s.Xu)(!0) },

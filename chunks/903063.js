@@ -6,8 +6,8 @@ var i = n(115560),
     l = n(73153),
     o = n(924762),
     d = n(626584),
-    u = n(448388);
-function c() {
+    c = n(448388);
+function u() {
     return performance.now();
 }
 var _ = n(46653),
@@ -70,9 +70,9 @@ async function Y() {
         s,
         l = Date.now(),
         d = await er(),
-        u = Date.now();
+        c = Date.now();
     if (null == d)
-        return void I.A.captureException(Error(`Null session when tracking session heartbeat. Waited ${u - l}ms`));
+        return void I.A.captureException(Error(`Null session when tracking session heartbeat. Waited ${c - l}ms`));
     I.A.addBreadcrumb({ category: M, message: "Tracking Heartbeat", data: { initialized: d.createdAtTimestamp } });
     let _ = {
         client_heartbeat_initialization_timestamp: d.createdAtTimestamp,
@@ -120,7 +120,7 @@ async function Y() {
             is_system_locked: E.A.getSystemLocked(),
         }),
     };
-    (A.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = c()), (0, o.p)());
+    (A.default.track(b.HAw.CLIENT_HEARTBEAT, _), (k = u()), (0, o.p)());
 }
 function K() {
     let e = [];
@@ -136,7 +136,7 @@ function z() {
     ($()
         ? (function () {
               if (null != w) return;
-              let e = 0 === k ? 0 : D - (c() - k);
+              let e = 0 === k ? 0 : D - (u() - k);
               (I.A.addBreadcrumb({
                   message: `Received Last Heartbeat Event Timestamp. Time Until Next Heartbeat: ${e / 1e3} seconds. Scheduling Heartbeat`,
               }),
@@ -154,7 +154,7 @@ function z() {
                   }));
           })()
         : W(),
-        u.A.getSocket()?.handleActiveStateChange(K()));
+        c.A.getSocket()?.handleActiveStateChange(K()));
 }
 function X(e) {
     return null == e
@@ -165,7 +165,7 @@ function X(e) {
 }
 async function q() {
     let e = await er(!1);
-    null != e && u.A.getSocket()?.handleUpdateTimeSpentSessionId(e.createdAtTimestamp, e.uuid, r.C);
+    null != e && c.A.getSocket()?.handleUpdateTimeSpentSessionId(e.createdAtTimestamp, e.uuid, r.C);
 }
 function Q() {
     let e = _.default.getToken();
@@ -205,7 +205,7 @@ function ei() {
                 id: setInterval(() => {
                     let e;
                     !(null != j && null != (e = L.default.getCurrentUser()) && (e.isStaff() || (0, y.r)(e.id, 0.02))) ||
-                        c() - k <= D ||
+                        u() - k <= D ||
                         A.default.track(b.HAw.CLIENT_HEARTBEAT_SKIPPED, { client_heartbeat_version: 32 });
                 }, D),
                 type: "interval",
@@ -227,7 +227,7 @@ async function er() {
             ((t = { uuid: (0, i.A)(), createdAtTimestamp: a, lastUsedTimestamp: a, version: 1 }), (x = 0)),
             (t.lastUsedTimestamp = a));
         var l = t;
-        let e = c();
+        let e = u();
         if (!(e - x < v))
             try {
                 (s.w.set(P, l), (x = e));
@@ -240,7 +240,7 @@ async function er() {
         null != t &&
             n !== t.uuid &&
             e &&
-            u.A.getSocket()?.handleUpdateTimeSpentSessionId(t.createdAtTimestamp, t.uuid, r.C),
+            c.A.getSocket()?.handleUpdateTimeSpentSessionId(t.createdAtTimestamp, t.uuid, r.C),
         t
     );
 }

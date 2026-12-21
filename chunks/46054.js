@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(605275),
     o = n(551965);
 let d = null,
-    u = a.aV,
-    c = (e) => u(e.link?.react != null ? e : { ...e, link: { ...e.link, react: (e, t, n) => t(e.content, n) } });
+    c = a.aV,
+    u = (e) => c(e.link?.react != null ? e : { ...e, link: { ...e.link, react: (e, t, n) => t(e.content, n) } });
 d = n(937767).A;
 let _ = ["url", "autolink", "link", "mailto", "tel"];
 function E(e, t) {
@@ -71,19 +71,19 @@ let m = r().once(() =>
         ),
     ),
     v = { text: l.Ay.RULES.text },
-    P = r().once(() => c(A())),
-    M = r().once(() => c(h())),
-    U = r().once(() => c(m())),
-    w = r().once(() => c(g())),
-    G = r().once(() => c(T())),
-    x = r().once(() => c(S())),
-    k = r().once(() => c(N())),
-    F = r().once(() => c(C())),
-    B = r().once(() => c(O())),
-    V = r().once(() => c(R())),
-    H = r().once(() => c(b())),
-    j = r().once(() => c(I())),
-    W = r().once(() => c(L())),
+    P = r().once(() => u(A())),
+    M = r().once(() => u(h())),
+    U = r().once(() => u(m())),
+    w = r().once(() => u(g())),
+    G = r().once(() => u(T())),
+    x = r().once(() => u(S())),
+    k = r().once(() => u(N())),
+    F = r().once(() => u(C())),
+    B = r().once(() => u(O())),
+    V = r().once(() => u(R())),
+    H = r().once(() => u(b())),
+    j = r().once(() => u(I())),
+    W = r().once(() => u(L())),
     Y = r().once(() => a.X(A())),
     K = r().once(() => a.X(m())),
     $ = r().once(() => a.X(S())),
@@ -112,7 +112,7 @@ let m = r().once(() =>
         },
         lockscreenWidgetMessageRules: v,
         astParserFor: a.X,
-        reactParserFor: c,
+        reactParserFor: u,
         parse: function () {
             for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
             return P()(...t);

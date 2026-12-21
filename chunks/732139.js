@@ -31,7 +31,7 @@ var i,
         (r.SUGGESTED = "suggested"),
         r),
     d = (((a = {}).NONE = ""), (a.TOP_GUILD_EMOJI = "top_server"), (a.NEWLY_ADDED_EMOJI = "newly_added"), a),
-    u = (((s = {})[(s.MEDIUM = 40)] = "MEDIUM"), (s[(s.LARGE = 48)] = "LARGE"), s);
+    c = (((s = {})[(s.MEDIUM = 40)] = "MEDIUM"), (s[(s.LARGE = 48)] = "LARGE"), s);
 n.d(
     t,
     {},
@@ -41,7 +41,7 @@ n.d(
         Ec: { reaction: 40, default: 44, jumbo: 96 },
         N6: "soundboard-picker-tab",
         R2: o,
-        as: u,
+        as: c,
         g9: "gif-picker-tab",
         k1: "emoji-picker-tab",
         lq: "emoji-picker-grid",

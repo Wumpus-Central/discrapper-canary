@@ -60,8 +60,8 @@ n.d(
             )
                 return;
             let n = a.A.getBookmarksCursor(),
-                u = ++d;
-            r.h.dispatch({ type: "BOOKMARKS_FETCH", requestId: u });
+                c = ++d;
+            r.h.dispatch({ type: "BOOKMARKS_FETCH", requestId: c });
             try {
                 e = await i.Bo.get({
                     url: l.Rsh.GET_BOOKMARKS,
@@ -70,17 +70,17 @@ n.d(
                     rejectWithError: (0, i.fT)(),
                 });
             } catch {
-                r.h.dispatch({ type: "BOOKMARKS_FETCH_FAILURE", requestId: u });
+                r.h.dispatch({ type: "BOOKMARKS_FETCH_FAILURE", requestId: c });
                 return;
             }
-            let c = e.body;
+            let u = e.body;
             r.h.dispatch({
                 type: "BOOKMARKS_FETCH_SUCCESS",
-                requestId: u,
-                nextBefore: c.results.at(-1)?.save_data.saved_at ?? n,
-                bookmarks: c.results.map(s.iz),
-                hasMore: c.has_more,
-                messages: (0, s.wX)(c.results),
+                requestId: c,
+                nextBefore: u.results.at(-1)?.save_data.saved_at ?? n,
+                bookmarks: u.results.map(s.iz),
+                hasMore: u.has_more,
+                messages: (0, s.wX)(u.results),
             });
         },
         cf: async function (e) {

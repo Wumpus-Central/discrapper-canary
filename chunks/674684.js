@@ -13,5 +13,5 @@ class d extends r.A {
         },
     };
 }
-let u = new d();
-n.d(t, {}, { A: u });
+let c = new d();
+n.d(t, {}, { A: c });

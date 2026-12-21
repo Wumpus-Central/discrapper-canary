@@ -37,12 +37,12 @@ class d {
         (n.forEach((e) => i.push(e.id)), (this.guildIds = i), (this.offset = i.length));
     }
 }
-function u(e) {
+function c(e) {
     let t = o(e),
         n = s.get(t) ?? new d({ query: e.query });
     return (s.set(t, n), n);
 }
-function c(e, t) {
+function u(e, t) {
     let n = o(e),
         i = s.get(n);
     return null != i ? t(i) : null;
@@ -53,28 +53,28 @@ class _ extends i.Ay.Store {
         return l.get(e);
     }
     getGuildIds(e) {
-        return c(e, (e) => e.guildIds);
+        return u(e, (e) => e.guildIds);
     }
     getIsFetching(e) {
-        return c(e, (e) => e.isFetching);
+        return u(e, (e) => e.isFetching);
     }
     getIsInitialFetchComplete(e) {
-        return c(e, (e) => e.isInitialFetchComplete);
+        return u(e, (e) => e.isInitialFetchComplete);
     }
     getOffset(e) {
-        return c(e, (e) => e.offset);
+        return u(e, (e) => e.offset);
     }
     getTotal(e) {
-        return c(e, (e) => e.total);
+        return u(e, (e) => e.total);
     }
     getLastFetchTimestamp(e) {
-        return c(e, (e) => e.lastFetchTimestamp);
+        return u(e, (e) => e.lastFetchTimestamp);
     }
     getError(e) {
-        return c(e, (e) => e.error);
+        return u(e, (e) => e.error);
     }
     getErrorMessage(e) {
-        return c(e, (e) => e.error?.getAnyErrorMessage());
+        return u(e, (e) => e.error?.getAnyErrorMessage());
     }
 }
 let E = new _(r.h, {
@@ -84,18 +84,18 @@ let E = new _(r.h, {
     GLOBAL_DISCOVERY_SERVERS_SEARCH_START: function (e) {
         let { query: t, categoryId: n, languageCode: i, reset: r } = e,
             a = o({ query: t, categoryId: n, languageCode: i });
-        (r && s.delete(a), u({ query: t, categoryId: n, languageCode: i }).handleSearchStart());
+        (r && s.delete(a), c({ query: t, categoryId: n, languageCode: i }).handleSearchStart());
     },
     GLOBAL_DISCOVERY_SERVERS_SEARCH_SUCCESS: function (e) {
         let { query: t, categoryId: n, languageCode: i, total: r, guilds: a } = e;
-        (u({ query: t, categoryId: n, languageCode: i }).handleSearchSuccess({ total: r, guilds: a }),
+        (c({ query: t, categoryId: n, languageCode: i }).handleSearchSuccess({ total: r, guilds: a }),
             a.forEach((e) => {
                 l.set(e.id, e);
             }));
     },
     GLOBAL_DISCOVERY_SERVERS_SEARCH_FAILURE: function (e) {
         let { query: t, categoryId: n, languageCode: i, error: r } = e;
-        u({ query: t, categoryId: n, languageCode: i }).handleSearchFailure(r);
+        c({ query: t, categoryId: n, languageCode: i }).handleSearchFailure(r);
     },
     GLOBAL_DISCOVERY_SERVERS_SEARCH_CLEAR: function (e) {
         let { ignoreQueries: t } = e,

@@ -5,13 +5,13 @@ let a = { enabled: !1 },
     l = {},
     o = new Set(),
     d = {};
-function u(e) {
+function c(e) {
     let t = l[e]?.newMemberActions;
     return null == t ? null : ((d[e] = t), d[e]);
 }
-function c(e) {
+function u(e) {
     let { homeSettings: t, guildId: n } = e;
-    null != n && (null == t && (l[n] = a), (l[n] = t), u(n), o.delete(n));
+    null != n && (null == t && (l[n] = a), (l[n] = t), c(n), o.delete(n));
 }
 class _ extends i.Ay.Store {
     static displayName = "GuildOnboardingHomeSettingsStore";
@@ -19,7 +19,7 @@ class _ extends i.Ay.Store {
         return null == e ? null : (l[e] ?? a);
     }
     getNewMemberActions(e) {
-        return null == e || this.getSettings(e)?.newMemberActions == null ? null : null == d[e] ? u(e) : d[e];
+        return null == e || this.getSettings(e)?.newMemberActions == null ? null : null == d[e] ? c(e) : d[e];
     }
     getActionForChannel(e, t) {
         let n = this.getSettings(e);
@@ -57,12 +57,12 @@ let E = new _(r.h, {
         let { guildId: t } = e;
         o.add(t);
     },
-    GUILD_HOME_SETTINGS_FETCH_SUCCESS: c,
+    GUILD_HOME_SETTINGS_FETCH_SUCCESS: u,
     GUILD_HOME_SETTINGS_FETCH_FAIL: function (e) {
         let { guildId: t } = e;
         o.delete(t);
     },
-    GUILD_HOME_SETTINGS_UPDATE_SUCCESS: c,
+    GUILD_HOME_SETTINGS_UPDATE_SUCCESS: u,
     GUILD_HOME_SETTINGS_TOGGLE_ENABLED: function (e) {
         let { guildId: t, enabled: n } = e,
             i = l[t];

@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(427930),
     o = n(734057),
     d = n(596344),
-    u = n(994500),
-    c = n(287809),
+    c = n(994500),
+    u = n(287809),
     _ = n(403362),
     E = n(930125),
     f = n(705833),
@@ -21,9 +21,9 @@ function p(e) {
     return null == t || null == e
         ? A.LO.NONE
         : (function (e, t) {
-              let n = c.default.getCurrentUser();
+              let n = u.default.getCurrentUser();
               if (null == n || t === n.id) return A.LO.NONE;
-              let i = y(e, t, [o.A, u.A]);
+              let i = y(e, t, [o.A, c.A]);
               return null == i ? A.LO.NONE : m(i);
           })(t, n);
 }
@@ -64,14 +64,14 @@ function S(e, t) {
 function N(e, t) {
     var n, i, r, a, l, o, d;
     if (t === A.LO.NONE || s.Ay.get("explicit_media_redaction_ignore_pending_scan")) return !1;
-    let u = R(t);
-    if (0 === u.length) return !1;
+    let c = R(t);
+    if (0 === c.length) return !1;
     switch (e.type) {
         case E.D.Embed:
             return (
                 (n = e.media),
                 !(
-                    0 === (i = u).length ||
+                    0 === (i = c).length ||
                     null == n ||
                     0 === i.filter((e) => !C(e, { type: E.D.Embed, media: n })).length ||
                     ("video" in n && null != n.video && n.video?.width === 0 && n.video?.height === 0) ||
@@ -94,14 +94,14 @@ function N(e, t) {
         case E.D.Attachment:
             return (
                 (a = e.media),
-                0 !== (l = u).length &&
+                0 !== (l = c).length &&
                     0 !== l.filter((e) => !C(e, { type: E.D.Attachment, media: a })).length &&
                     L(a.content_scan_version ?? a.contentScanVersion, l)
             );
         case E.D.GenericMedia:
             return (
                 (o = e.media),
-                0 !== (d = u).length &&
+                0 !== (d = c).length &&
                     0 !== d.filter((e) => !C(e, { type: E.D.GenericMedia, media: o })).length &&
                     L(o.contentScanMetadata?.version, d)
             );
@@ -146,10 +146,10 @@ function R(e) {
     return t;
 }
 function y(e, t) {
-    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [o.A, u.A],
+    let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [o.A, c.A],
         [i, r] = n,
         a = i.getChannel(e),
-        s = c.default.getCurrentUser();
+        s = u.default.getCurrentUser();
     return null == s || t === s.id || null == a
         ? null
         : a.isDM() || a.isGroupDM()

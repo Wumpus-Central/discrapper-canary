@@ -5,22 +5,22 @@ var i = n(855986),
     l = n(894768),
     o = n(652215);
 let d = {},
-    u = {};
-function c(e, t, n) {
-    null != u[e] && u[e].stop();
+    c = {};
+function u(e, t, n) {
+    null != c[e] && c[e].stop();
     let i = new r.Ep();
-    (i.start(n, () => a.h.dispatch({ type: "ACTIVITY_LAUNCH_FAIL", applicationId: e, activityType: t })), (u[e] = i));
+    (i.start(n, () => a.h.dispatch({ type: "ACTIVITY_LAUNCH_FAIL", applicationId: e, activityType: t })), (c[e] = i));
 }
 function _(e, t, n) {
     let { applicationId: i, remotePartyId: r } = n;
     if (e === o.eAD.COMPLETE) {
-        (delete d[i]?.[t], null != u[i] && (u[i].stop(), delete u[i]));
+        (delete d[i]?.[t], null != c[i] && (c[i].stop(), delete c[i]));
         return;
     }
     let a = d[i] ?? {};
     ((a[t] = { state: e, remotePartyId: r }),
         (d[i] = a),
-        __OVERLAY__ || e !== o.eAD.FAILED ? e === o.eAD.LOADING && c(i, t, null != r ? 15e3 : 12e4) : c(i, t, 12e4));
+        __OVERLAY__ || e !== o.eAD.FAILED ? e === o.eAD.LOADING && u(i, t, null != r ? 15e3 : 12e4) : u(i, t, 12e4));
 }
 function E(e) {
     return ("ACTIVITY_JOIN" !== e.type || null == e.parentApplicationId) && _(o.eAD.COMPLETE, o.xL.JOIN, e);

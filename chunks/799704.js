@@ -6,8 +6,8 @@ var i = n(607399),
     l = n(95701),
     o = n(734057),
     d = n(652215),
-    u = n(587895),
-    c = n(343446),
+    c = n(587895),
+    u = n(343446),
     _ = n(945810),
     E = n(925166),
     f = n(115504),
@@ -105,7 +105,7 @@ class K extends r.Ay.PersistedStore {
             (M = e.sidebars ?? {}),
             (U = e.guildSidebars ?? {})),
             this.syncWith([g.A], W),
-            this.waitFor(u.A, o.A, c.A, _.Bt, m.A, g.A, A.A, T.Ay, S.A, N.default));
+            this.waitFor(c.A, o.A, u.A, _.Bt, m.A, g.A, A.A, T.Ay, S.A, N.default));
     }
     getState() {
         return {

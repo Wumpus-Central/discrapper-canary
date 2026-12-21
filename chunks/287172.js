@@ -1,4 +1,4 @@
-n.d(t, { w: () => u });
+n.d(t, { w: () => c });
 var i = n(477900);
 n(582128);
 let r =
@@ -23,11 +23,11 @@ let l = {
         "RAW ILLO (Do not deploy)": ["State Machine 1"],
         "Gradient Horizontal": ["State Machine 1"],
     };
-function u(e) {
-    let { artboard: t = "Teen Screen Time Illo", stateMachine: n, ...u } = e,
-        { status: c, buffer: _ } = (0, s.CE)(r),
+function c(e) {
+    let { artboard: t = "Teen Screen Time Illo", stateMachine: n, ...c } = e,
+        { status: u, buffer: _ } = (0, s.CE)(r),
         E = (0, s.m2)(r);
-    return c === s.BW.Loading
+    return u === s.BW.Loading
         ? null
         : (0, i.jsx)(a.w, {
               ...(E ? { key: "override" } : {}),
@@ -37,7 +37,7 @@ function u(e) {
               artboardProperties: l,
               artboardViewModelInstances: o,
               artboardStateMachines: d,
-              ...u,
+              ...c,
           });
 }
-u.riveSrc = r;
+c.riveSrc = r;

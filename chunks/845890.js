@@ -8,9 +8,9 @@ var l = n(196979);
 n(107195);
 var o = n(881615),
     d = n(903063),
-    u = n(626584);
+    c = n(626584);
 n(544180);
-var c = n(927813),
+var u = n(927813),
     _ = n(265704),
     E = n(122760),
     f = n(506988),
@@ -19,8 +19,8 @@ var c = n(927813),
     I = n(710969),
     p = n(577090),
     m = n(652215);
-let g = 15 * c.A.Millis.SECOND,
-    T = new u.A("BountyActionCreators");
+let g = 15 * u.A.Millis.SECOND,
+    T = new c.A("BountyActionCreators");
 n.d(
     t,
     {},
@@ -60,7 +60,7 @@ n.d(
                 let e = (0, I.L4)(t, s),
                     a = (0, I.Gp)(t, void 0, s),
                     d = (0, I.HN)(t),
-                    u = {
+                    c = {
                         decision_metadata_sealed: null != e ? e : null,
                         traffic_metadata_sealed: null != a ? a : null,
                         placement: null != d ? d : null,
@@ -71,10 +71,10 @@ n.d(
                     let e = (0, I.Kc)(s, t);
                     ((n.decisionData = { ...e }),
                         e !== p.K3 &&
-                            ((n.metadataSealed = u.decision_metadata_sealed),
-                            (n.trafficMetadataSealed = u.traffic_metadata_sealed)));
+                            ((n.metadataSealed = c.decision_metadata_sealed),
+                            (n.trafficMetadataSealed = c.traffic_metadata_sealed)));
                 } catch {}
-                (await i.Bo.post({ url: m.Rsh.QUESTS_CREATIVES_DISMISS(s), body: u, rejectWithError: !1 }),
+                (await i.Bo.post({ url: m.Rsh.QUESTS_CREATIVES_DISMISS(s), body: c, rejectWithError: !1 }),
                     (o = !0),
                     r.h.dispatch({ type: "AD_CONTENT_DISMISS_SUCCESS", adCreativeId: s }));
             } catch (i) {
@@ -115,14 +115,14 @@ n.d(
                         rejectWithError: !1,
                     }),
                     d = s.body,
-                    u = d.decisions?.[0] ?? null,
-                    c = u?.creative ?? null,
-                    _ = (0, l.Y)(c);
+                    c = d.decisions?.[0] ?? null,
+                    u = c?.creative ?? null,
+                    _ = (0, l.Y)(u);
                 if (null == _)
                     return (
                         T.error("Creative preview returned no renderable creative", {
                             adCreativeId: e,
-                            creativeType: c?.creative_type,
+                            creativeType: u?.creative_type,
                         }),
                         r.h.dispatch({
                             type: "QUESTS_FETCH_QUEST_TO_DELIVER_FAILURE",
@@ -136,19 +136,19 @@ n.d(
                         type: "QUESTS_FETCH_QUEST_TO_DELIVER_SUCCESS",
                         creative: _,
                         adDecisionData: {
-                            ad_id: u?.ad_identifiers?.ad_id,
-                            adset_id: u?.ad_identifiers?.adset_id,
-                            ad_set_id: u?.ad_identifiers?.ad_set_id,
-                            campaign_id: u?.ad_identifiers?.campaign_id,
-                            creative_id: u?.ad_identifiers?.creative_id,
-                            creative_type: u?.ad_identifiers?.creative_type,
+                            ad_id: c?.ad_identifiers?.ad_id,
+                            adset_id: c?.ad_identifiers?.adset_id,
+                            ad_set_id: c?.ad_identifiers?.ad_set_id,
+                            campaign_id: c?.ad_identifiers?.campaign_id,
+                            creative_id: c?.ad_identifiers?.creative_id,
+                            creative_type: c?.ad_identifiers?.creative_type,
                             decision_id: d.request_id,
-                            is_targeted: u?.ad_identifiers != null,
+                            is_targeted: c?.ad_identifiers != null,
                         },
-                        adContext: u?.ad_context,
-                        metadataSealed: u?.metadata_sealed,
-                        trafficMetadataSealed: u?.traffic_metadata_sealed,
-                        provenanceMetadataSealed: u?.provenance_metadata_sealed,
+                        adContext: c?.ad_context,
+                        metadataSealed: c?.metadata_sealed,
+                        trafficMetadataSealed: c?.traffic_metadata_sealed,
+                        provenanceMetadataSealed: c?.provenance_metadata_sealed,
                         responseTtlSeconds: 300,
                         placement: t,
                         fetchedAt: o,

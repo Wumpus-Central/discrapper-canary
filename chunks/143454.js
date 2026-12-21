@@ -5,7 +5,7 @@ var i = n(51906),
     l = n(982844),
     o = n(197184),
     d = n(182025);
-let u = {
+let c = {
     [l.jv.SKIPPED]: d.xo.SKIPPED,
     [l.jv.CACHED]: d.xo.CACHED,
     [l.jv.IN_FLIGHT]: d.xo.IN_FLIGHT,
@@ -13,10 +13,10 @@ let u = {
     [l.jv.HOVER_PREFETCHED]: d.xo.HOVER_PREFETCHED,
     [l.jv.HOVER_IN_FLIGHT]: d.xo.HOVER_IN_FLIGHT,
 };
-function c(e, t, n) {
+function u(e, t, n) {
     return e.span(d.aY.CSP, async (e) => {
         let i = await (0, l.Ay)(t, n);
-        e.setStatus(u[i]);
+        e.setStatus(c[i]);
     });
 }
 n.d(
@@ -31,10 +31,10 @@ n.d(
             });
             (0, i.yO)(a);
         },
-        UR: c,
+        UR: u,
         _: function (e, t, n) {
             Promise.allSettled([
-                c(t, e, n),
+                u(t, e, n),
                 t.span(d.aY.APPLICATION, async (t) => {
                     (s.A.isHydrated(e) && t.setStatus(d.xo.CACHED), await a.YY.fetchMany([e]));
                 }),

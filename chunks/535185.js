@@ -40,7 +40,7 @@ function o(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : [],
         r = arguments.length > 3 ? arguments[3] : void 0,
         { enabled: s = !0, fireOnMount: o = !1, fireOnDepsChange: d = !1 } = r,
-        u = (0, i.useRef)(!1);
+        c = (0, i.useRef)(!1);
     ((0, a.u5)(() => {
         let n = e.current;
         s &&
@@ -48,12 +48,12 @@ function o(e, t) {
             null != n &&
             (t(l(n)),
             setImmediate(() => {
-                u.current = !0;
+                c.current = !0;
             }));
     }),
         (0, i.useLayoutEffect)(() => {
             let n = e.current;
-            s && d && u.current && null != n && t(l(n));
+            s && d && c.current && null != n && t(l(n));
         }, [t, e, ...n]));
 }
 n.d(
@@ -65,7 +65,7 @@ n.d(
                 a = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {},
                 l = (0, i.useId)(),
                 { enabled: d = !0 } = a,
-                u = (0, i.useRef)(null);
+                c = (0, i.useRef)(null);
             (s(l, e.current),
                 o(e, t, n, a),
                 (0, i.useEffect)(() => {
@@ -73,7 +73,7 @@ n.d(
                     let n = e.current;
                     if (null == n) return;
                     let i = (0, r.NQ)(l, n, t);
-                    if (((u.current = i), null != i)) return ((0, r.wB)(i, n), () => (0, r.$v)(i, n));
+                    if (((c.current = i), null != i)) return ((0, r.wB)(i, n), () => (0, r.$v)(i, n));
                 }, [d, l, t, e, ...n]));
         },
         w: function (e) {
@@ -82,8 +82,8 @@ n.d(
                 a,
                 l = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [],
                 d = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                { enabled: u = !0 } = d,
-                [c, _] =
+                { enabled: c = !0 } = d,
+                [u, _] =
                     ((t = (0, i.useId)()),
                     (n = (0, i.useRef)(null)),
                     (a = (0, i.useRef)(null)),
@@ -95,11 +95,11 @@ n.d(
             return (
                 o(_, e, l, d),
                 (0, i.useEffect)(() => {
-                    if (!u) return;
+                    if (!c) return;
                     let e = _.current,
-                        t = c.current;
+                        t = u.current;
                     if (null != e && null != t) return ((0, r.wB)(t, e), () => (0, r.$v)(t, e));
-                }, [u, _, c, ...l]),
+                }, [c, _, u, ...l]),
                 _
             );
         },

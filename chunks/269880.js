@@ -6,8 +6,8 @@ var r = n(855986),
     l = n(775602),
     o = n(688810),
     d = n(823459),
-    u = n(332132),
-    c = n(413599),
+    c = n(332132),
+    u = n(413599),
     _ = n(964404),
     E = n(185928),
     f = n(652215),
@@ -22,8 +22,8 @@ n.d(
                     theme: t,
                     useSystemTheme: n,
                     useForcedColors: h,
-                } = (0, r.cf)([c.A, _.Ay, l.Ay], () => ({
-                    theme: c.A.theme,
+                } = (0, r.cf)([u.A, _.Ay, l.Ay], () => ({
+                    theme: u.A.theme,
                     useSystemTheme: _.Ay.useSystemTheme,
                     useForcedColors: l.Ay.useForcedColors,
                 }));
@@ -36,7 +36,7 @@ n.d(
                     checked: n === E.Q_.ON ? "system" === r : r === t,
                     action: () => {
                         ((0, d.Py)(),
-                            (0, u.X8)({ isPersisted: !0, analyticsLocations: e, themeName: `default ${r}` }),
+                            (0, c.X8)({ isPersisted: !0, analyticsLocations: e, themeName: `default ${r}` }),
                             (0, s.u_)({ theme: r }));
                     },
                 });

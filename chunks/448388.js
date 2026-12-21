@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(597798),
     d = n(183636),
-    u = n(626584),
-    c = n(652896),
+    c = n(626584),
+    u = n(652896),
     _ = n(771011),
     E = n(308877),
     f = n(617617),
@@ -75,7 +75,7 @@ var w = n(665260),
     V = n(652215),
     H = n(55010),
     j = n(469177);
-let W = new u.A("ConnectionStore"),
+let W = new c.A("ConnectionStore"),
     Y = new v.A(),
     K = new (class extends U {
         socket;
@@ -136,7 +136,7 @@ let W = new u.A("ConnectionStore"),
                     V.Ajs.PASS_THE_CONTROLLER_HOST,
                     null != t &&
                         _.A.isSelfPassingController(
-                            (0, c._z)({
+                            (0, u._z)({
                                 streamType: null != e ? H.U4.GUILD : H.U4.CALL,
                                 guildId: e,
                                 channelId: t,
@@ -292,8 +292,8 @@ function ed(e) {
 }),
     n(499724),
     n(405018));
-var eu = n(159993),
-    ec = n(756377),
+var ec = n(159993),
+    eu = n(756377),
     e_ = n(736130),
     eE = n(935564),
     ef = n(843010),
@@ -470,7 +470,7 @@ function ek(e) {
     return t;
 }
 var eF = n(877166);
-let eB = new u.A("ConnectionStore");
+let eB = new c.A("ConnectionStore");
 function eV(e) {
     return e.map((e) => {
         let t = e.timestamps?.end,
@@ -565,8 +565,8 @@ function eQ(e, t, n) {
             avatar_decoration_data: l,
             flags: o,
             premium_since: d,
-            pending: u,
-            joined_at: c,
+            pending: c,
+            joined_at: u,
             communication_disabled_until: _,
             unusual_dm_activity_until: E,
             collectibles: f,
@@ -583,8 +583,8 @@ function eQ(e, t, n) {
         r().isEqual(I.roles, i) &&
         (0, ee.kn)(I.avatarDecoration ?? null, l ?? null) &&
         I.premiumSince === d &&
-        I.isPending === u &&
-        I.joinedAt === c &&
+        I.isPending === c &&
+        I.joinedAt === u &&
         I.communicationDisabledUntil === _ &&
         I.flags === o &&
         (I.unusualDMActivityUntil ?? null) === (E ?? null) &&
@@ -600,8 +600,8 @@ function eQ(e, t, n) {
             avatar: s,
             avatarDecoration: l,
             premiumSince: d,
-            isPending: u,
-            joinedAt: c,
+            isPending: c,
+            joinedAt: u,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
             flags: o,
@@ -638,7 +638,7 @@ function e1(e, t) {
     let n = (function (e, t) {
         let n = [],
             i = [];
-        for (let t of e) (0, eu.Q)(t.content_classification) ? i.push(t) : n.push(t);
+        for (let t of e) (0, ec.Q)(t.content_classification) ? i.push(t) : n.push(t);
         return 0 === i.length
             ? { activities: e, hiddenActivities: t }
             : { activities: n, hiddenActivities: [...t, ...i] };
@@ -812,9 +812,9 @@ function e2(e) {
                                               l?.map((e, t) =>
                                                   !0 === e.unavailable ? e : ((e.members = ew(eM, s?.[t])), eG(e)),
                                               ) ?? [],
-                                          u = eU(t, l, (e) => eG(e));
+                                          c = eU(t, l, (e) => eG(e));
                                       return (
-                                          null != u && d.push(u),
+                                          null != c && d.push(c),
                                           { ...o, users: i, presences: [], guilds: d, private_channels: a ?? [] }
                                       );
                                   })(e, Y.identifyStartTime, n),
@@ -825,7 +825,7 @@ function e2(e) {
                               l = e.guilds.filter((e) => !0 !== e.unavailable),
                               o = e.guilds.filter((e) => !0 === e.geo_restricted),
                               d = null == e.user_settings_proto ? void 0 : (0, eo.Gd)(e.user_settings_proto),
-                              u =
+                              c =
                                   e.notification_settings?.declarative_settings_proto == null
                                       ? void 0
                                       : ed(e.notification_settings.declarative_settings_proto);
@@ -863,7 +863,7 @@ function e2(e) {
                                   auth: e.auth,
                                   notificationSettings: {
                                       flags: e.notification_settings.flags,
-                                      declarativeSettings: u,
+                                      declarativeSettings: c,
                                   },
                                   geoRestrictedGuilds: o,
                                   explicitContentScanVersion: e.explicit_content_scan_version,
@@ -1433,10 +1433,10 @@ function e2(e) {
         eq({ type: "RECENT_MENTION_DELETE", id: e.message_id });
     }),
     e$(["SAVED_MESSAGE_CREATE"], (e) => {
-        eq({ type: "SAVED_MESSAGE_CREATE", savedMessage: (0, ec.iz)(e), messages: (0, ec.wX)([e]) });
+        eq({ type: "SAVED_MESSAGE_CREATE", savedMessage: (0, eu.iz)(e), messages: (0, eu.wX)([e]) });
     }),
     e$(["SAVED_MESSAGE_DELETE"], (e) => {
-        eq({ type: "SAVED_MESSAGE_DELETE", savedMessageData: (0, ec.x6)(e) });
+        eq({ type: "SAVED_MESSAGE_DELETE", savedMessageData: (0, eu.x6)(e) });
     }),
     e$(["FRIEND_SUGGESTION_CREATE"], (e) => {
         eq({ type: "FRIEND_SUGGESTION_CREATE", suggestion: e });
@@ -2071,11 +2071,11 @@ function e2(e) {
     }));
 var e3 = n(355097),
     e6 = n(731854);
-let e5 = window.DiscordNative;
+let e8 = window.DiscordNative;
 Y.dispatcher.getDispatchHandler = function (e) {
     return eK[e];
 };
-let e8 = new u.A("ConnectionStore"),
+let e5 = new c.A("ConnectionStore"),
     e4 = 0,
     e7 = null,
     e9 = !0,
@@ -2119,17 +2119,17 @@ class ts extends a.Ay.Store {
 let tl = new ts(l.h, {
     START_SESSION: function () {
         return Y.isClosed()
-            ? (e8.verbose("Socket is reconnecting because of starting new session"), Y.connect())
-            : (e8.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
+            ? (e5.verbose("Socket is reconnecting because of starting new session"), Y.connect())
+            : (e5.verbose("Socket is not reconnecting during a new session because it is not closed"), !1);
     },
     LOGIN_SUCCESS: function () {
         return (
-            e8.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
+            e5.verbose("session refresh dispatched", { isEstablished: Y.isSessionEstablished() }),
             !!Y.isSessionEstablished() && (Y.close(), Y.connect())
         );
     },
     LOGOUT: function (e) {
-        (e.isSwitchingAccount && K.handleAccountSwitch(), e8.verbose("Closing socket because of logout"), Y.close());
+        (e.isSwitchingAccount && K.handleAccountSwitch(), e5.verbose("Closing socket because of logout"), Y.close());
     },
     CLEAR_CACHES: function (e) {
         return (
@@ -2157,7 +2157,7 @@ let tl = new ts(l.h, {
                         window?.performance?.getEntriesByType?.("navigation")?.[0]?.type === "reload" ||
                         n ||
                         i ||
-                        (await e5?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
+                        (await e8?.processUtils?.getLastCrash?.())?.rendererCrashReason != null
                     ) &&
                         e9) ||
                         0)
@@ -2175,7 +2175,7 @@ let tl = new ts(l.h, {
         tt = null;
     },
     CONNECTION_CLOSED: function () {
-        (e8.verbose("connection closed dispatched"), (e4 = Date.now()));
+        (e5.verbose("connection closed dispatched"), (e4 = Date.now()));
     },
     RTC_CONNECTION_STATE: function (e) {
         if ((e.context === e6.x.DEFAULT && e.state === V.S7L.RTC_CONNECTED && tn(), e.state !== V.S7L.DISCONNECTED))
@@ -2198,7 +2198,7 @@ let tl = new ts(l.h, {
             if (h.default.getId() !== t.userId) return e;
             if (t.sessionId === e7) {
                 if (null != tt)
-                    return (e8.verbose("Ignoring voice state for own session due to VSU lock on channel:", tt), e);
+                    return (e5.verbose("Ignoring voice state for own session due to VSU lock on channel:", tt), e);
                 $.setState({ guildId: t.guildId, channelId: t.channelId });
             } else {
                 if (t.guildId !== $.guildId) return e;
@@ -2293,7 +2293,7 @@ let tl = new ts(l.h, {
             if (n);
             else {
                 let e;
-                ((e = C.A.getAllActiveStreamKeys().find((e) => (0, c.Iy)(e).ownerId === h.default.getId())),
+                ((e = C.A.getAllActiveStreamKeys().find((e) => (0, u.Iy)(e).ownerId === h.default.getId())),
                     C.A.getAllActiveStreamKeys()
                         .filter((t) => t !== e)
                         .forEach((e) => ta(e)));

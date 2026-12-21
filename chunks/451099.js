@@ -5,8 +5,8 @@ var i = n(439372),
     l = n(495867),
     o = n(723702),
     d = n(253400),
-    u = n(628983);
-let c = new a.A("CallDisplaySleepManager"),
+    c = n(628983);
+let u = new a.A("CallDisplaySleepManager"),
     _ = null,
     E = !1,
     f = Promise.resolve();
@@ -21,23 +21,23 @@ function A() {
             }
         })
         .catch((e) => {
-            c.error("Failed to update the display sleep blocker", e);
+            u.error("Failed to update the display sleep blocker", e);
         });
 }
 function h() {
     let e,
         t =
             null != (e = l.A.getChannelId()) &&
-            (u.A.getVideoParticipants(e).length > 0 ||
-                (u.A.getStreamParticipants(e).length > 0 && s.A.getAllActiveStreamsForChannel(e).length > 0) ||
-                (u.A.getActivityParticipants(e).length > 0 && null != r.Ay.getSelfEmbeddedActivityForChannel(e)));
+            (c.A.getVideoParticipants(e).length > 0 ||
+                (c.A.getStreamParticipants(e).length > 0 && s.A.getAllActiveStreamsForChannel(e).length > 0) ||
+                (c.A.getActivityParticipants(e).length > 0 && null != r.Ay.getSelfEmbeddedActivityForChannel(e)));
     t !== E && ((E = t), A());
 }
 class I extends i.A {
     _initialize() {
         !o.isPlatformEmbedded ||
             __OVERLAY__ ||
-            (this.stores = new Map().set(l.A, h).set(u.A, h).set(s.A, h).set(r.Ay, h));
+            (this.stores = new Map().set(l.A, h).set(c.A, h).set(s.A, h).set(r.Ay, h));
     }
     _terminate() {
         ((E = !1), A());

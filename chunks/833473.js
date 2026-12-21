@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(506774),
     o = n(73153),
     d = n(598476),
-    u = n(738566),
-    c = n(24898),
+    c = n(738566),
+    u = n(24898),
     _ = n(495867),
     E = n(856383),
     f = n(829997),
@@ -25,20 +25,20 @@ function N() {
     return (t?.audioMixerSettingsVersion ?? 0) < 3 ? {} : t?.audioMixerSettings?.enabled === !1 ? { enabled: !1 } : {};
 }
 function C() {
-    return u.A.getConfig({ location: "SpatialAudioStore" });
+    return c.A.getConfig({ location: "SpatialAudioStore" });
 }
 function O() {
     return h.enabled ?? S;
 }
 function R(e) {
-    return c.Ay.getMediaEngine().getSpatialAudioVersion() >= 1 ? e : "";
+    return u.Ay.getMediaEngine().getSpatialAudioVersion() >= 1 ? e : "";
 }
 function y() {
     return m.isSpatial && g === A.D1.ACTIVE;
 }
 function L() {
     let e = y();
-    (c.Ay.getMediaEngine().eachConnection((t) => t.setSpatialAudioActive(e), A.x.DEFAULT),
+    (u.Ay.getMediaEngine().eachConnection((t) => t.setSpatialAudioActive(e), A.x.DEFAULT),
         _.A.getRTCConnection()?.setSpatialAudioActive(e));
 }
 function b() {
@@ -46,11 +46,11 @@ function b() {
         t = (function () {
             let { enabled: e, positioningModel: t } = C(),
                 n = r().merge(r().cloneDeep(f.X), { positioning: { model: R(t) } }, r().cloneDeep(I));
-            return ((n.isSpatial = (I.isSpatial ?? (e && O())) && c.Ay.supports(A.O5.SPATIAL_AUDIO)), n);
+            return ((n.isSpatial = (I.isSpatial ?? (e && O())) && u.Ay.supports(A.O5.SPATIAL_AUDIO)), n);
         })();
     if (!e && r().isEqual(t, m)) return !1;
     let { isSpatial: n } = (m = t),
-        i = c.Ay.getMediaEngine();
+        i = u.Ay.getMediaEngine();
     return (
         i.setAudioMixerOptions(m),
         n || (g = A.D1.UNKNOWN),
@@ -72,8 +72,8 @@ class P extends a.Ay.DeviceSettingsStore {
     static persistKey = "SpatialAudioStore";
     static migrations = [N];
     initialize(e) {
-        ((h = { enabled: e?.enabled }), this.waitFor(d.A, c.Ay, _.A), this.syncWith([d.A], D));
-        let t = c.Ay.getMediaEngine();
+        ((h = { enabled: e?.enabled }), this.waitFor(d.A, u.Ay, _.A), this.syncWith([d.A], D));
+        let t = u.Ay.getMediaEngine();
         (t.on(s.bg.Connection, (e) => {
             (e.setSpatialAudioEnabled(m.isSpatial), e.setSpatialAudioActive(y()));
         }),
@@ -87,7 +87,7 @@ class P extends a.Ay.DeviceSettingsStore {
                             tags: { spatialAudioStatus: t },
                             fingerprint: ["spatial-audio-failed", t],
                             extra: {
-                                spatialAudioVersion: c.Ay.getMediaEngine().getSpatialAudioVersion(),
+                                spatialAudioVersion: u.Ay.getMediaEngine().getSpatialAudioVersion(),
                                 positioningModel: m.positioning.model,
                             },
                         });

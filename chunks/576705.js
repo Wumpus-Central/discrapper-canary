@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(73153),
     o = n(164956),
     d = n(857071),
-    u = n(446600),
-    c = n(152007),
+    c = n(446600),
+    u = n(152007),
     _ = n(882733),
     E = n(95701),
     f = n(260509),
@@ -112,7 +112,7 @@ function H(e, t, n, i) {
     if (e instanceof E.YB) {
         if (E.Le.has(e.type)) {
             let r = m.A.getChannel(e.parent_id);
-            return null == r ? p.x3 : p.TJ(e, H(r, t, n, i), c.A.hasJoined(e.id), g.Ay.isCurrentUserGuest(e.guild_id));
+            return null == r ? p.x3 : p.TJ(e, H(r, t, n, i), u.A.hasJoined(e.id), g.Ay.isCurrentUserGuest(e.guild_id));
         }
         r = v(e.id);
     } else (0, I.fh)(e) && (r = b(e.id));
@@ -130,7 +130,7 @@ function H(e, t, n, i) {
 class j extends s.Ay.Store {
     static displayName = "PermissionStore";
     initialize() {
-        this.waitFor(m.A, g.Ay, T.A, o.A, c.A, d.A, u.A, S.default);
+        this.waitFor(m.A, g.Ay, T.A, o.A, u.A, d.A, c.A, S.default);
     }
     getChannelPermissions(e) {
         return E.Le.has(e.type) ? D(e.id) : v(e.id);

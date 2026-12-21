@@ -26,7 +26,7 @@ function d() {
     for (var e = arguments.length, t = Array(e), n = 0; n < e; n++) t[n] = arguments[n];
     return new o(t);
 }
-class u {
+class c {
     items;
     limit;
     get length() {
@@ -84,11 +84,11 @@ class u {
         return this.items.keys().next().value;
     }
 }
-class c {
+class u {
     primary;
     extended;
     constructor(e, t) {
-        ((this.primary = new u(e)), (this.extended = new u(t)));
+        ((this.primary = new c(e)), (this.extended = new c(t)));
     }
     get totalLength() {
         return this.primary.length + this.extended.length;
@@ -160,8 +160,8 @@ function h(e, t) {
     return e;
 }
 let I = null,
-    p = new c(750, 500),
-    m = new u(15),
+    p = new u(750, 500),
+    m = new c(15),
     g = !1;
 class T extends a.A {
     static displayName = "SaveableChannelsStore";
@@ -210,8 +210,8 @@ class T extends a.A {
     static mergeSnapshot(e) {
         let t = p,
             n = m;
-        for (let n of ((p = new c(p.primaryCapacity, p.extendedCapacity)),
-        (m = new u(m.capacity)),
+        for (let n of ((p = new u(p.primaryCapacity, p.extendedCapacity)),
+        (m = new c(m.capacity)),
         (I = I ?? e.lastChannel),
         [e.channels, t.values()]))
             for (let e of n) e.fallback || p.put(e.channelId, e);
@@ -261,7 +261,7 @@ function N() {
         T.replaceLru(
             (function (e) {
                 if (e.totalLength >= 1250) return e;
-                let t = new c(e.primaryCapacity, e.extendedCapacity),
+                let t = new u(e.primaryCapacity, e.extendedCapacity),
                     n = 1250 - e.totalLength;
                 for (let o of A.Ay.getGuildFolders())
                     for (let d of o.guildIds)

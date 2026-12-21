@@ -7,11 +7,11 @@ var i = n(453970),
     o = n(723176);
 n(321073);
 var d = n(696451),
-    u = n(287809);
+    c = n(287809);
 n(652215);
-class c {
+class u {
     static fromMessage(e, t, n, i) {
-        let [r, a] = c.deriveMemberUsers(e, n);
+        let [r, a] = u.deriveMemberUsers(e, n);
         return { id: n.id, channelId: t, message: n, members: r, users: a, connectionId: i };
     }
     static deriveMemberUsers(e, t) {
@@ -20,7 +20,7 @@ class c {
             r = [];
         for (let t of n) {
             if (null == t) continue;
-            let n = u.default.getUser(t),
+            let n = c.default.getUser(t),
                 a = d.Ay.getTrueMember(e ?? "", t);
             (null != n && r.push(n), null != a && i.push(a));
         }
@@ -126,28 +126,28 @@ let I = new (class {
     insertStale(e, t, n, r) {
         let s = o.A.messagesTransaction(r),
             l = a.A.lastTimeConnectedChanged();
-        s.put(e, t, c.fromMessage(e, t, n, l), i.hh.Skip);
+        s.put(e, t, u.fromMessage(e, t, n, l), i.hh.Skip);
     }
     upsertOne(e, t, n, r) {
         let s = o.A.messagesTransaction(r),
             l = a.A.lastTimeConnectedChanged();
-        (s.put(e, t, c.fromMessage(e, t, n, l), i.hh.Replace), s.trimChannel(e, t, _.Ay.saveLimit(t)));
+        (s.put(e, t, u.fromMessage(e, t, n, l), i.hh.Replace), s.trimChannel(e, t, _.Ay.saveLimit(t)));
     }
     upsertMany(e, t, n, i) {
         let r = o.A.messagesTransaction(i),
             s = a.A.lastTimeConnectedChanged();
-        for (let i of n) r.put(e, t, c.fromMessage(e, t, i, s));
+        for (let i of n) r.put(e, t, u.fromMessage(e, t, i, s));
         r.trimChannel(e, t, _.Ay.saveLimit(t));
     }
     replaceChannel(e, t, n, i) {
         let r = o.A.messagesTransaction(i),
             s = a.A.lastTimeConnectedChanged(),
             d = _.Ay.saveLimit(t),
-            u = [...n]
+            c = [...n]
                 .sort((e, t) => l.default.compare(t.id, e.id))
                 .slice(0, d)
-                .map((n) => c.fromMessage(e, t, n, s));
-        (r.replaceChannel(e, t, u), r.trimChannel(e, t, _.Ay.saveLimit(t)));
+                .map((n) => u.fromMessage(e, t, n, s));
+        (r.replaceChannel(e, t, c), r.trimChannel(e, t, _.Ay.saveLimit(t)));
     }
     async updateOne(e, t, n, i) {
         if (null == n.id)
@@ -155,7 +155,7 @@ let I = new (class {
         let r = o.A.messages(i.database),
             s = await r.get(e, t, n.id),
             l = a.A.lastTimeConnectedChanged();
-        null != s && r.put(e, t, c.fromMessage(e, t, { ...s.message, ...n }, l));
+        null != s && r.put(e, t, u.fromMessage(e, t, { ...s.message, ...n }, l));
     }
     deleteOne(e, t, n, i) {
         o.A.messagesTransaction(i).deleteMessage(e, t, n);

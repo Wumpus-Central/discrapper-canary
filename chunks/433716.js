@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(834730),
     o = n(805251),
     d = n(43990),
-    u = n(565645),
-    c = n(311364),
+    c = n(565645),
+    u = n(311364),
     _ = n(178653),
     E = n(465794),
     f = n(186280),
@@ -48,7 +48,7 @@ n.d(
                             "aria-label": t.name,
                             children: t.previewEmojis.map((e) =>
                                 (0, i.jsx)(
-                                    u.A,
+                                    c.A,
                                     { className: p.Zg, emojiId: e.id, emojiName: e.name, animated: e.animated },
                                     e.id,
                                 ),
@@ -66,7 +66,7 @@ n.d(
                                               null != T && (g(), T(t.id));
                                           },
                                       })
-                                    : (0, i.jsx)(c.Y, {
+                                    : (0, i.jsx)(u.Y, {
                                           newLocations: [f.Vg[m].location],
                                           children: (0, i.jsx)(E.A, {
                                               subscriptionTier: A.pe.TIER_2,

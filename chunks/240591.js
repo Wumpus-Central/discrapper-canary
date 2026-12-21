@@ -5,8 +5,8 @@ var i = n(582128),
     l = n(164956),
     o = n(386171),
     d = n(95701),
-    u = n(260509),
-    c = n(46653),
+    c = n(260509),
+    u = n(46653),
     _ = n(734057),
     E = n(696451),
     f = n(71393),
@@ -45,7 +45,7 @@ n.d(
                         ? g(n)
                         : void 0,
                 r = (0, o.S9)(),
-                a = c.default.getId(),
+                a = u.default.getId(),
                 s = h.default.getCurrentUser()?.nsfwAllowed ?? !1,
                 A = null != i ? (E.Ay.getMember(i, a)?.roles ?? []) : [],
                 I = l.A.isViewingRoles(i),
@@ -63,14 +63,14 @@ n.d(
                 computedPermissions: T,
                 hasBaseAccessPermissions: S,
                 hasSendMessagesPermission: N,
-                allowNsfw: p(n, s, r, (0, u.wh)(f.A.getGuild(i))),
+                allowNsfw: p(n, s, r, (0, c.wh)(f.A.getGuild(i))),
             };
         },
         MW: function (e, t) {
             let n = i.useMemo(() => (e instanceof d.YB && e.isThread() ? (_.A.getChannel(e.parent_id) ?? e) : e), [e]),
                 r = null != n ? g(n) : void 0,
                 s = (0, o.hT)(),
-                A = (0, a.bG)([c.default], () => c.default.getId()),
+                A = (0, a.bG)([u.default], () => u.default.getId()),
                 I = (0, a.bG)([h.default], () => h.default.getCurrentUser()?.nsfwAllowed ?? !1),
                 T = (0, a.yK)([E.Ay], () => (null != r ? (E.Ay.getMember(r, A)?.roles ?? []) : [])),
                 S = (0, a.bG)([l.A], () => l.A.isViewingRoles(r)),
@@ -78,7 +78,7 @@ n.d(
                     n,
                     I,
                     s,
-                    (0, a.bG)([f.A], () => (0, u.wh)(f.A.getGuild(r)), [r]),
+                    (0, a.bG)([f.A], () => (0, c.wh)(f.A.getGuild(r)), [r]),
                 );
             return i.useMemo(() => {
                 let {

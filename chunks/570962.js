@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(408278),
     o = n(789645),
     d = n(87221),
-    u = n(834730),
-    c = n(191096),
+    c = n(834730),
+    u = n(191096),
     _ = n(146587),
     E = n(123502);
 n.d(
@@ -25,8 +25,8 @@ n.d(
                 onClose: I,
             } = e;
             return t
-                ? (0, i.jsx)(c.OB.Provider, {
-                      value: c.Wl,
+                ? (0, i.jsx)(u.OB.Provider, {
+                      value: u.Wl,
                       children: (0, i.jsxs)("div", {
                           className: a()(E.kL, r),
                           children: [
@@ -52,13 +52,13 @@ n.d(
                                   role: "status",
                                   children: [
                                       (0, i.jsx)(d.ImageWarningIcon, { size: "lg", color: s.A.colors.TEXT_DEFAULT }),
-                                      (0, i.jsx)(u.E, {
+                                      (0, i.jsx)(c.E, {
                                           tag: "div",
                                           variant: "heading-sm/semibold",
                                           color: "text-strong",
                                           children: A ?? _.intl.string(_.t.xC8Saf),
                                       }),
-                                      (0, i.jsx)(u.E, {
+                                      (0, i.jsx)(c.E, {
                                           variant: "body-sm/normal",
                                           color: "text-muted",
                                           children: h ?? _.intl.string(_.t["0fc/DG"]),

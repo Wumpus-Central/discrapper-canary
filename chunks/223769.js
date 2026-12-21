@@ -7,8 +7,8 @@ var r = n(284009),
     l = n.n(s),
     o = n(451988),
     d = n(129230),
-    u = n(927813),
-    c = n(636401),
+    c = n(927813),
+    u = n(636401),
     _ = n(112420),
     E = n(144189),
     f = n(639621),
@@ -61,12 +61,12 @@ let p = "RPC_STORE_WAIT",
         handleRequest(e, t) {
             new Promise((n) => {
                 if (null == t.nonce || "" === t.nonce)
-                    throw new c.A({ errorCode: I.Lw6.INVALID_PAYLOAD }, "Payload requires a nonce");
+                    throw new u.A({ errorCode: I.Lw6.INVALID_PAYLOAD }, "Payload requires a nonce");
                 let i = t.cmd,
                     r = this.commands[i];
-                if (null == r) throw new c.A({ errorCode: I.Lw6.INVALID_COMMAND }, `Invalid command: ${t.cmd}`);
+                if (null == r) throw new u.A({ errorCode: I.Lw6.INVALID_COMMAND }, `Invalid command: ${t.cmd}`);
                 if (!(0, A.A)(e.authorization.scopes, r.scope))
-                    throw new c.A({ errorCode: I.Lw6.INVALID_PERMISSIONS }, "Not authenticated or invalid scope");
+                    throw new u.A({ errorCode: I.Lw6.INVALID_PERMISSIONS }, "Not authenticated or invalid scope");
                 (d.default.track(I.HAw.RPC_COMMAND_SENT, {
                     command: i,
                     scope: "object" == typeof r.scope ? JSON.stringify(r.scope) : r.scope,
@@ -82,7 +82,7 @@ let p = "RPC_STORE_WAIT",
                         let i = e.validation(n);
                         await new Promise((e, r) => {
                             n.validate(t.args, i, { convert: !1 }, (t) => {
-                                null != t ? r(new c.A({ errorCode: I.Lw6.INVALID_PAYLOAD }, t.message)) : e();
+                                null != t ? r(new u.A({ errorCode: I.Lw6.INVALID_PAYLOAD }, t.message)) : e();
                             });
                         });
                     }
@@ -227,7 +227,7 @@ let p = "RPC_STORE_WAIT",
             return new Promise((i, s) => {
                 let l = setTimeout(() => {
                     (a(), s(Error("timeout")));
-                }, n * u.A.Millis.SECOND);
+                }, n * c.A.Millis.SECOND);
                 this.addSubscription(e, p, { uniqueId: r }, () => {
                     let e = t();
                     e && (clearTimeout(l), i(e));

@@ -5,17 +5,17 @@ var i = n(620632),
     l = n(596344),
     o = n(129230),
     d = n(856383),
-    u = n(682901),
-    c = n(652215);
+    c = n(682901),
+    u = n(652215);
 function _(e, t, n) {
-    (o.default.track(c.HAw.GIFT_INTENT_DISMISSED, {
+    (o.default.track(u.HAw.GIFT_INTENT_DISMISSED, {
         gift_intent_type: e,
         dismiss_type: n,
         affinity: a.A.getUserAffinity(t)?.dmProbability,
     }),
-        e !== u.np.UNSPECIFIED &&
+        e !== c.np.UNSPECIFIED &&
             i.Bo.post({
-                url: c.Rsh.GIFT_INTENTS_DISMISS,
+                url: u.Rsh.GIFT_INTENTS_DISMISS,
                 body: { intent_type: e, target_id: t },
                 oldFormErrors: !0,
                 rejectWithError: !0,
@@ -31,7 +31,7 @@ n.d(
             r.h.dispatch({ type: "FRIENDS_LIST_GIFT_INTENTS_SHOWN" });
         },
         Yd: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.np.FRIEND_ANNIVERSARY;
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.np.FRIEND_ANNIVERSARY;
             (r.h.dispatch({ type: "GIFT_INTENT_FLOW_PURCHASED_GIFT", recipientUserId: e }), _(t, e, "gift_sent"));
         },
         np: function (e, t) {
@@ -40,7 +40,7 @@ n.d(
         },
         qH: function (e) {
             let t = s.default.getId();
-            return i.Bo.get({ url: c.Rsh.GIFT_INTENT_DISMISSALS, oldFormErrors: !0, rejectWithError: !0 }).then(
+            return i.Bo.get({ url: u.Rsh.GIFT_INTENT_DISMISSALS, oldFormErrors: !0, rejectWithError: !0 }).then(
                 (n) => {
                     s.default.getId() !== t
                         ? r.h.dispatch({ type: "GIFT_INTENT_DISMISSALS_FETCH_FAILURE" })
@@ -60,7 +60,7 @@ n.d(
             );
         },
         xs: function (e) {
-            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : u.np.FRIEND_ANNIVERSARY;
+            let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : c.np.FRIEND_ANNIVERSARY;
             (r.h.dispatch({ type: "MESSAGE_GIFT_INTENT_SHOWN", recipientUserId: e }), _(t, e, "shown"));
         },
     },

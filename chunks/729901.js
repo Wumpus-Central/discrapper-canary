@@ -6,9 +6,9 @@ var i,
     l = n(735420),
     o = n(941861),
     d = n(844222),
-    u = n(116711),
-    c = n(439047),
-    _ = n.n(c);
+    c = n(116711),
+    u = n(439047),
+    _ = n.n(u);
 function E(e) {
     let t = {};
     for (let n of Object.keys(e)) t[_()(n)] = e[n];
@@ -47,7 +47,7 @@ function O(e) {
 }
 function R(e) {
     let t = (function () {
-            let e = (0, u.G9)().experiments?.enabledExperiments,
+            let e = (0, c.G9)().experiments?.enabledExperiments,
                 [t] = a.useState(() => e?.includes("rive-web-perf") ?? !1);
             return t;
         })(),
@@ -105,7 +105,7 @@ function R(e) {
 }
 function y(e) {
     var t, n, i, s;
-    let c,
+    let u,
         _,
         E,
         p,
@@ -136,7 +136,7 @@ function y(e) {
         } = e,
         H = a.useContext(d.C),
         j = (0, o.Rs)(),
-        W = (0, u.G9)().isWindowFocused?.() ?? j,
+        W = (0, c.G9)().isWindowFocused?.() ?? j,
         [Y, K] = (0, o.Xb)(3e4),
         [$, z] = a.useState(void 0),
         X = a.useMemo(() => {
@@ -234,12 +234,12 @@ function y(e) {
         el =
             ((t = en),
             (n = K),
-            (c = a.useRef(null)),
+            (u = a.useRef(null)),
             a.useEffect(
                 () => (
-                    (c.current = t),
+                    (u.current = t),
                     () => {
-                        c.current = null;
+                        u.current = null;
                     }
                 ),
                 [t],
@@ -251,7 +251,7 @@ function y(e) {
                     ((_.current = !0),
                     queueMicrotask(() => {
                         ((_.current = !1),
-                            c.current === t &&
+                            u.current === t &&
                                 (n(), t.wakeFromAutoSleep?.(), t.isPlaying || (t.artboard?.advance(0), t.drawFrame())));
                     }));
             }, [t, n]));
@@ -312,7 +312,7 @@ function y(e) {
         a.useEffect(() => {
             K();
         }, [K, L, C, O, v]));
-    let { playBriefly: eu } = (function (e) {
+    let { playBriefly: ec } = (function (e) {
             let {
                     rive: t,
                     autoplay: n,
@@ -320,8 +320,8 @@ function y(e) {
                     isFocused: r,
                     isUserIdle: s,
                     lastFrameRef: d,
-                    isPausedByCallerRef: u,
-                    canPlayBriefly: c,
+                    isPausedByCallerRef: c,
+                    canPlayBriefly: u,
                 } = e,
                 _ = i && null != t ? (0, I.b)(t) : null,
                 E = (0, o.Cz)(_),
@@ -332,7 +332,7 @@ function y(e) {
                 if (null == t) return;
                 t !== h.current && ((h.current = t), i && (A.current = n));
                 let e = null,
-                    r = u.current;
+                    r = c.current;
                 return (
                     ((!f && A.current && !0 !== t.isPlayingUntilSettled) || r) && t.isPlaying
                         ? d.current > 0
@@ -341,7 +341,7 @@ function y(e) {
                                   "number" != typeof n.data ||
                                       n.data <= 0 ||
                                       (null != e && t.off(l.EventType.Advance, e),
-                                      (!f || u.current) && t.isPlaying && t.pause());
+                                      (!f || c.current) && t.isPlaying && t.pause());
                               }),
                               t.on(l.EventType.Advance, e))
                         : f && !r && !t.isPlaying && A.current
@@ -352,8 +352,8 @@ function y(e) {
                             null != t && f && (A.current = null != t.frameRequestId || !0 === t.isAutoSleeping));
                     }
                 );
-            }, [t, f, d, n, i, u]);
-            let p = !f && (!r || s) && (!i || E) && c,
+            }, [t, f, d, n, i, c]);
+            let p = !f && (!r || s) && (!i || E) && u,
                 m = a.useRef(p);
             return (
                 a.useEffect(() => {
@@ -363,8 +363,8 @@ function y(e) {
                     playBriefly: a.useCallback(() => {
                         null == t ||
                             (t.isPlaying && !0 !== t.isPlayingUntilSettled) ||
-                            (m.current && A.current && !u.current && t.playUntilSettled?.());
-                    }, [t, u]),
+                            (m.current && A.current && !c.current && t.playUntilSettled?.());
+                    }, [t, c]),
                 }
             );
         })({
@@ -377,9 +377,9 @@ function y(e) {
             isPausedByCallerRef: et,
             canPlayBriefly: !H.reducedMotion.enabled || "play" === b,
         }),
-        ec =
+        eu =
             ((i = en),
-            (s = eu),
+            (s = ec),
             (E = a.useRef(null)),
             a.useEffect(
                 () => (
@@ -413,9 +413,9 @@ function y(e) {
                 rive: en,
                 reducedMotionEnabled: H.reducedMotion.enabled,
                 playIfNeeded: el,
-                showColorChange: ec,
+                showColorChange: eu,
             }),
-            [es, en, H.reducedMotion.enabled, el, ec],
+            [es, en, H.reducedMotion.enabled, el, eu],
         );
     return (0, r.jsxs)(r.Fragment, {
         children: [

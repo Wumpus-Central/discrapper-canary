@@ -28,8 +28,8 @@ function s(e) {
         {
             BA: function (e, t, n, i) {
                 let { width: r, height: l } = i,
-                    { fps: o, blendMs: d, audioTrackLabel: u } = n,
-                    c = { x: 0, y: 0, width: r, height: l },
+                    { fps: o, blendMs: d, audioTrackLabel: c } = n,
+                    u = { x: 0, y: 0, width: r, height: l },
                     _ = a(e, d),
                     E = [],
                     f = new Map(),
@@ -47,7 +47,7 @@ function s(e) {
                                 src_end_ms: e.srcEnd,
                                 dst_start_ms: e.dstStart,
                                 dst_end_ms: e.dstEnd,
-                                transform: c,
+                                transform: u,
                             };
                         (e.blendIn > 0 && (s.transition_in = { kind: "blend", duration_ms: e.blendIn }), A.push(s));
                         let l = {
@@ -65,7 +65,7 @@ function s(e) {
                         output: { width: r, height: l, fps: o, duration_ms: s(_) },
                         inputs: E,
                         video_tracks: [{ clips: A }],
-                        audio_tracks: [{ label: u, clips: h }],
+                        audio_tracks: [{ label: c, clips: h }],
                     }
                 );
             },
@@ -116,13 +116,13 @@ function s(e) {
                             l = null,
                             o = -1 / 0,
                             d = 1 / 0;
-                        for (let u of t) {
-                            let t = i(u),
-                                c = r(u);
-                            if (t > n || c < a) continue;
-                            let _ = Math.min(c, e.srcEndMs) - Math.max(t, e.srcStartMs),
-                                E = Math.abs((t + c) / 2 - s);
-                            (_ > o || (_ === o && E < d)) && ((o = _), (d = E), (l = u));
+                        for (let c of t) {
+                            let t = i(c),
+                                u = r(c);
+                            if (t > n || u < a) continue;
+                            let _ = Math.min(u, e.srcEndMs) - Math.max(t, e.srcStartMs),
+                                E = Math.abs((t + u) / 2 - s);
+                            (_ > o || (_ === o && E < d)) && ((o = _), (d = E), (l = c));
                         }
                         return l;
                     })(s, t);
@@ -133,12 +133,12 @@ function s(e) {
                     let l = i(e),
                         o = r(e),
                         d = Math.max(s.srcStartMs, l),
-                        u = Math.min(s.srcEndMs, o);
-                    if (u - d < 1e3) {
+                        c = Math.min(s.srcEndMs, o);
+                    if (c - d < 1e3) {
                         a.push(s);
                         continue;
                     }
-                    n.push({ clip: e, videoStartMs: d - l, videoEndMs: u - l, label: s.label });
+                    n.push({ clip: e, videoStartMs: d - l, videoEndMs: c - l, label: s.label });
                 }
                 return { resolved: n, skipped: a };
             },

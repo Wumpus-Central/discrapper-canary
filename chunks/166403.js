@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(389605),
     o = n(46653),
     d = n(652215);
-let u = null,
-    c = null,
+let c = null,
+    u = null,
     _ = null,
     E = null,
     f = null,
@@ -28,8 +28,8 @@ function S(e) {
     }
 }
 function N() {
-    ((u = null),
-        (c = null),
+    ((c = null),
+        (u = null),
         (_ = null),
         (E = null),
         (f = null),
@@ -46,7 +46,7 @@ function C(e) {
 function O(e, t) {
     let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
     if (e === d.rzx.PREMIUM && null === a.A.getPremiumTypeOverride()) return null;
-    let i = n ? c : u;
+    let i = n ? u : c;
     if (null == i) return null;
     for (let n in i) {
         let r = i[n];
@@ -61,7 +61,7 @@ class R extends i.Ay.Store {
     }
     static displayName = "SubscriptionStore";
     hasFetchedSubscriptions() {
-        return null != u;
+        return null != c;
     }
     hasFetchedMostRecentPremiumTypeSubscription() {
         return A;
@@ -79,10 +79,10 @@ class R extends i.Ay.Store {
     }
     getSubscriptions() {
         let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
-        return e ? c : u;
+        return e ? u : c;
     }
     getSubscriptionById(e) {
-        return u?.[e] ?? void 0;
+        return c?.[e] ?? void 0;
     }
     getActiveGuildSubscriptions() {
         return E;
@@ -93,7 +93,7 @@ class R extends i.Ay.Store {
     getSubscriptionForPlanIds(e) {
         let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
             n = new Set(e),
-            i = t ? c : u;
+            i = t ? u : c;
         return null == i ? null : (Object.values(i).find((e) => e.items.some((e) => n.has(e.planId))) ?? null);
     }
     getMostRecentPremiumTypeSubscription() {
@@ -131,7 +131,7 @@ let y = new R(r.h, {
             if (e.user_id !== _) return;
             let o =
                 ((t = l.h.createFromServer(e)),
-                (n = u?.[e.id]),
+                (n = c?.[e.id]),
                 void 0 !== t.pause || null == n ? t : t.set("pause", n.pause));
             ((i[o.id] = o),
                 C(o) &&
@@ -139,8 +139,8 @@ let y = new R(r.h, {
                     o.type === d.rzx.GUILD && o.status !== d.Dmq.ENDED && a.push(o),
                     o.type === d.rzx.APPLICATION && o.status !== d.Dmq.ENDED && s.push(o)));
         }),
-            (u = i),
-            (c = r),
+            (c = i),
+            (u = r),
             (E = a),
             (f = s),
             (T = n));
@@ -151,15 +151,15 @@ let y = new R(r.h, {
             { subscription: i } = e;
         if (i.user_id !== o.default.getId()) return;
         let r = l.h.createFromServer(i),
-            a = u?.[r.id],
+            a = c?.[r.id],
             s =
                 ((t = void 0 !== r.giftSubscription || null == a ? r : r.set("giftSubscription", a.giftSubscription)),
                 (n = a?.activeDiscount),
                 null != t.activeDiscount || null == n || n.id !== t.metadata?.active_discount_id
                     ? t
                     : t.set("activeDiscount", n));
-        ((u = { ...u, [s.id]: s }),
-            C(s) && (c = { ...c, [s.id]: s }),
+        ((c = { ...c, [s.id]: s }),
+            C(s) && (u = { ...u, [s.id]: s }),
             null != E && s.type === d.rzx.GUILD && (E = S({ activeSubscriptions: E, record: s })),
             null != f && s.type === d.rzx.APPLICATION && (E = S({ activeSubscriptions: f, record: s })));
     },

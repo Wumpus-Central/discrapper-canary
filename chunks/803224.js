@@ -17,7 +17,7 @@ function d(e) {
     let { desktopType: t } = e;
     o.desktopType = t;
 }
-class u extends i.Ay.DeviceSettingsStore {
+class c extends i.Ay.DeviceSettingsStore {
     static displayName = "NotificationSettingsStore";
     static persistKey = "notifications";
     static migrations = [
@@ -67,7 +67,7 @@ class u extends i.Ay.DeviceSettingsStore {
         return o.disableAllSounds || -1 !== o.disabledSounds.indexOf(e);
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     NOTIFICATIONS_SET_DESKTOP_TYPE: d,
     NOTIFICATIONS_SET_TTS_TYPE: function (e) {
         let { ttsType: t } = e;
@@ -101,4 +101,4 @@ let c = new u(r.h, {
         o.screenDowntimeReminder = t;
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

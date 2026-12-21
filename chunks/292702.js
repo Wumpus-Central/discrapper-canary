@@ -6,12 +6,12 @@ var i = n(485967),
     l = n(223769),
     o = n(46653),
     d = n(134861),
-    u = n(540999),
-    c = n(855986),
+    c = n(540999),
+    u = n(855986),
     _ = n(73153),
     E = n(652215);
 let f = 0;
-class A extends c.Ay.Store {
+class A extends u.Ay.Store {
     static displayName = "InstanceIdStore";
     getId() {
         return f;
@@ -55,7 +55,7 @@ async function O(e) {
     if (
         (Array.isArray(e) || (e = [e]),
         (e = e.filter((e) => /^\d+$/.test(e.id))),
-        u.A.isDeveloper ||
+        c.A.isDeveloper ||
             (e = e.filter(
                 (e) =>
                     null == e.thirdPartySkus ||
@@ -117,13 +117,13 @@ let L = {
         let {
             launchOptions: l,
             defaultLaunchOptionId: d,
-            installPath: u,
-            applicationId: c,
+            installPath: c,
+            applicationId: u,
             branchId: _,
             buildId: f,
             shouldPatch: A,
         } = e;
-        if (null == l || null == d || null == u) throw Error(`Couldn't construct launchable for ${e.applicationId}`);
+        if (null == l || null == d || null == c) throw Error(`Couldn't construct launchable for ${e.applicationId}`);
         null == a && (a = d);
         let p = l[a];
         if (null == p) throw Error(`Couldn't construct launchable for ${e.applicationId}. No launch option.`);
@@ -134,9 +134,9 @@ let L = {
                 let { liveBuildId: n } = t;
                 if (A && n !== f) return Promise.reject(Error("live build id changed"));
             })
-            .then(() => I.A.runLaunchSetup(c, _))
+            .then(() => I.A.runLaunchSetup(u, _))
             .then(() => {
-                let e = (0, s.A)(u),
+                let e = (0, s.A)(c),
                     i = {
                         DISCORD_INSTANCE_ID: h.getId().toString(),
                         DISCORD_ACCESS_TOKEN: t ?? "",
@@ -144,7 +144,7 @@ let L = {
                         DISCORD_CURRENT_BRANCH: r,
                         DISCORD_STORAGE_PATH: E.gkb.ROOT_STORAGE_PATH(e, o.default.getId()),
                     };
-                return I.A.launch(c, _, p.name, i);
+                return I.A.launch(u, _, p.name, i);
             });
     },
     removeShortcuts: (e) => ((0, p.uF)() ? N().then((t) => t.removeShortcuts?.(e) ?? !1) : Promise.resolve(!1)),

@@ -7,8 +7,8 @@ var i = n(439372),
     o = n(477900);
 n(582128);
 var d = n(192308),
-    u = n(892491),
-    c = n(544231),
+    c = n(892491),
+    u = n(544231),
     _ = n(665909);
 function E(e) {
     let { channelId: t, warningId: i, senderId: r, warningType: a } = e;
@@ -36,9 +36,9 @@ function E(e) {
                 return (n) => (0, o.jsx)(e, { channelId: t, warningId: i, senderId: r, warningType: a, modalProps: n });
             },
             {
-                backdropStyle: u.F.BLUR,
+                backdropStyle: c.F.BLUR,
                 onCloseCallback: function () {
-                    ((0, c.xi)(t, [i]),
+                    ((0, u.xi)(t, [i]),
                         (0, _._$)({
                             channelId: t,
                             senderId: r,

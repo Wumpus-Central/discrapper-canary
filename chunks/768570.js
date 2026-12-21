@@ -27,22 +27,22 @@ var i,
     l.I4_.GUILD,
     l.I4_.DMS,
     s.b.COZY);
-var u =
+var c =
     (((a = {}).SEARCH_TEXT_INPUT = "search_text_input"),
     (a.SEARCH_POPOUT = "search_popout"),
     (a.SEARCH_FILTERS_MODAL = "search_filters_modal"),
     (a.SEARCH_XDM_SETTINGS = "search_xdm_settings"),
     (a.SEARCH_RESULTS_HINT = "search_results_hint"),
     a);
-let c = new Set([l.Auw.IMAGE, l.Auw.VIDEO, l.Auw.GIFV]);
+let u = new Set([l.Auw.IMAGE, l.Auw.VIDEO, l.Auw.GIFV]);
 n.d(
     t,
     {},
     {
         $H: d,
         B7: { recent: 1, media: 1, pins: 4, messages: 0, links: 2, files: 3 },
-        Mg: c,
-        Q_: u,
+        Mg: u,
+        Q_: c,
         nC: "SearchStore",
         oi: o,
         su: { 1: { has: ["image", "video"] }, 3: { has: ["file"] }, 0: {}, 2: { has: ["link"] }, 4: { pinned: !0 } },

@@ -5,8 +5,8 @@ var i = n(192308),
     l = n(951001),
     o = n(287912),
     d = n(398590),
-    u = n(597798),
-    c = n(793574),
+    c = n(597798),
+    u = n(793574),
     _ = n(662090),
     E = n(329308),
     f = n(969935),
@@ -61,8 +61,8 @@ function Y(e, t) {
         l = U.A.getGuildId(),
         o = M.Ay.getChannelId(l),
         d = i[(0, _.Vv)(_.vB.DOWN, -1, i)],
-        u = G.A.isEmail(a),
-        c = G.A.isPhoneNumber(a),
+        c = G.A.isEmail(a),
+        u = G.A.isPhoneNumber(a),
         E = G.A.isUserTagLike(a),
         f = null != o && (0, F.jq)(o);
     function A(e) {
@@ -76,10 +76,10 @@ function Y(e, t) {
         query_mode: r ?? "GENERAL",
         query_length: a.length,
         max_query_length: s,
-        is_email_like: u,
-        is_phone_like: c,
+        is_email_like: c,
+        is_phone_like: u,
         is_username_like: E,
-        query: u || c || E ? null : a,
+        query: c || u || E ? null : a,
         top_result_type: A(d),
         top_result_score: null != d ? d.score : null,
         num_results_total: x.A.getResultTotals(),
@@ -165,7 +165,7 @@ function Q(e) {
             break;
         case _.rD.VOICE_CHANNEL:
             if (null == (t = v.A.getChannel(C.id))) break;
-            (i ? s.A.updateChatOpen(C.id, !0) : (u.default.selectVoiceChannel(C.id), (0, O.oZ)(C.id)),
+            (i ? s.A.updateChatOpen(C.id, !0) : (c.default.selectVoiceChannel(C.id), (0, O.oZ)(C.id)),
                 L(t.id, { state: { analyticsSource: y }, navigationReplace: !0 }));
             break;
         case _.rD.USER: {
@@ -219,8 +219,8 @@ function Q(e) {
                 e.record.type === E.t1.SHOP_ORBS_TAB
                     ? (0, f.Cz)({
                           tab: B.G2.ORBS,
-                          analyticsLocations: [c.A.QUICK_SWITCHER],
-                          analyticsSource: c.A.QUICK_SWITCHER,
+                          analyticsLocations: [u.A.QUICK_SWITCHER],
+                          analyticsSource: u.A.QUICK_SWITCHER,
                       })
                     : (0, p.A)(C.path, { navigationReplace: !0 });
     }

@@ -5,8 +5,8 @@ var r = n(855986),
     l = n(327891),
     o = n(927813),
     d = n(723702);
-let u = o.A.Millis.DAY,
-    c = new s.A(),
+let c = o.A.Millis.DAY,
+    u = new s.A(),
     _ = "",
     E = null,
     f = !1;
@@ -14,13 +14,13 @@ class A extends r.Ay.PersistedStore {
     static displayName = "NonGameStore";
     static persistKey = "NonGameStore";
     initialize(e) {
-        null != e && (null != e.etag && (_ = e.etag), e.nonGames?.forEach((e) => c.set(e.id, e)));
+        null != e && (null != e.etag && (_ = e.etag), e.nonGames?.forEach((e) => u.set(e.id, e)));
     }
     getState() {
-        return (0, d.xl)() ? { etag: _, nonGames: c.values() } : { etag: "", nonGames: [] };
+        return (0, d.xl)() ? { etag: _, nonGames: u.values() } : { etag: "", nonGames: [] };
     }
     get nonGames() {
-        return c.values();
+        return u.values();
     }
     get fetching() {
         return !0 === i;
@@ -35,13 +35,13 @@ class A extends r.Ay.PersistedStore {
         return f;
     }
     get ttl() {
-        return u;
+        return c;
     }
     getById(e) {
-        return c.get(e);
+        return u.get(e);
     }
     canFetch() {
-        return !i && (null == E || Date.now() >= E + u);
+        return !i && (null == E || Date.now() >= E + c);
     }
 }
 let h = new A(a.h, {
@@ -53,8 +53,8 @@ let h = new A(a.h, {
     },
     NON_GAMES_DATABASE_UPDATE: function (e) {
         let { nonGames: t, etag: n } = e;
-        for (let e of (null != n && _ !== n && (c.clear(), (_ = n)), t))
-            c.set(e.id, {
+        for (let e of (null != n && _ !== n && (u.clear(), (_ = n)), t))
+            u.set(e.id, {
                 id: e.id,
                 name: e.name,
                 executables: (e.executables ?? []).map(l.lg),

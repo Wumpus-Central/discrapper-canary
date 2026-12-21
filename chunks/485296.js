@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(734057),
     o = n(24898),
     d = n(495867),
-    u = n(309010),
-    c = n(652215),
+    c = n(309010),
+    u = n(652215),
     _ = n(731854);
 let E = new Map(),
     f = null,
@@ -38,7 +38,7 @@ class S extends i.Ay.Store {
     static displayName = "SpeakingStore";
     initialize() {
         (this.mustEmitChanges((e) => "CONNECTION_OPEN" !== e.type && "VOICE_STATE_UPDATES" !== e.type),
-            this.waitFor(l.A, o.Ay, d.A, u.Ay));
+            this.waitFor(l.A, o.Ay, d.A, c.Ay));
     }
     getSpeakingDuration(e, t) {
         let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : _.x.DEFAULT,
@@ -96,8 +96,8 @@ let N = new S(r.h, {
     SPEAKING: function (e) {
         let { context: t, userId: n, speakingFlags: i, voiceDb: r } = e;
         if ((i & _.ME.PRIORITY) === _.ME.PRIORITY) {
-            let e = l.A.getChannel(u.Ay.getVoiceChannelId());
-            null != e && s.$3({ permission: c.xBc.PRIORITY_SPEAKER, user: n, context: e })
+            let e = l.A.getChannel(c.Ay.getVoiceChannelId());
+            null != e && s.$3({ permission: u.xBc.PRIORITY_SPEAKER, user: n, context: e })
                 ? o.Ay.setCanHavePriority(n, !0)
                 : (o.Ay.setCanHavePriority(n, !1), (i &= ~_.ME.PRIORITY));
         }

@@ -22,9 +22,9 @@ async function s(e, t, s) {
     } = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : {};
     if (null != d && !Number.isFinite(o))
         throw Error("buildExportOverlayTracks: a watermark requires a finite trimEndSec");
-    let u = a(e, l, o);
-    if (0 === u.length && null == d) return [];
-    let { width: c, height: _ } = await (async function (e, t) {
+    let c = a(e, l, o);
+    if (0 === c.length && null == d) return [];
+    let { width: u, height: _ } = await (async function (e, t) {
         let { width: n, height: r } = await (0, i.N)(e);
         if (t?.width != null && t?.height != null)
             return { width: Math.round(n * t.width), height: Math.round(r * t.height) };
@@ -41,8 +41,8 @@ async function s(e, t, s) {
             n,
             i,
             s =
-                ((e = _ > c),
-                (t = Math.min(c, _)),
+                ((e = _ > u),
+                (t = Math.min(u, _)),
                 (n = (e ? r.Qh : r.Yj) * t),
                 (i = (e ? r.DX : r.b1) * t),
                 {
@@ -52,14 +52,14 @@ async function s(e, t, s) {
                     endSec: o,
                     data: {
                         ...d,
-                        position: { x: (i + n / 2) / c, y: 0.75 },
-                        widthFraction: n / c,
+                        position: { x: (i + n / 2) / u, y: 0.75 },
+                        widthFraction: n / u,
                         rotationDeg: 0,
                         shadow: "small",
                         shadowColor: r.xv,
                     },
                 });
-        u.push(...a([s], l, o));
+        c.push(...a([s], l, o));
     }
     let E = await (async function (e, t, i) {
         if (0 === e.length) return [];
@@ -85,25 +85,25 @@ async function s(e, t, s) {
             s.terminate();
         }
     })(
-        u.map((e) => {
+        c.map((e) => {
             let { track: t } = e;
             return t;
         }),
-        c,
+        u,
         _,
     );
     return [
         {
-            segments: u.map((e, t) => {
+            segments: c.map((e, t) => {
                 let { track: n, start_ms: i, end_ms: a } = e,
-                    { pngBase64: s, x: l, y: o, width: d, height: u } = E[t];
+                    { pngBase64: s, x: l, y: o, width: d, height: c } = E[t];
                 return {
                     start_ms: i,
                     end_ms: a,
                     x: l,
                     y: o,
                     width: d,
-                    height: u,
+                    height: c,
                     opacity: n.id === r.I4 ? 0.65 : 1,
                     kind: "bitmap",
                     png: s,

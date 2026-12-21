@@ -5,8 +5,8 @@ var r = n(940736),
     l = n.n(s),
     o = n(160125),
     d = n.n(o),
-    u = n(294630),
-    c = n(855986),
+    c = n(294630),
+    u = n(855986),
     _ = n(73153),
     E = n(671759);
 let f = {},
@@ -26,7 +26,7 @@ function N(e) {
     if (!T.has(n)) return !1;
     (T = new Map(T)).delete(n);
 }
-class C extends c.Ay.Store {
+class C extends u.Ay.Store {
     static displayName = "InstantInviteStore";
     getInvite(e) {
         let {
@@ -34,9 +34,9 @@ class C extends c.Ay.Store {
             targetUserId: n,
             targetApplicationId: i,
         } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
-        return t === u.y.STREAM && null != n
+        return t === c.y.STREAM && null != n
             ? A[e]?.[n]
-            : t === u.y.EMBEDDED_APPLICATION && null != i
+            : t === c.y.EMBEDDED_APPLICATION && null != i
               ? h[e]?.[i]
               : f[e];
     }
@@ -80,9 +80,9 @@ let O = new C(_.h, {
     INSTANT_INVITE_CREATE_SUCCESS: function (e) {
         let { channelId: t, invite: n } = e,
             i = E.A.createFromServer(n);
-        i.targetType === u.y.STREAM && null != i.targetUser
+        i.targetType === c.y.STREAM && null != i.targetUser
             ? (null == A[t] && (A[t] = {}), (A[t][String(i.targetUser.id)] = i))
-            : i.targetType === u.y.EMBEDDED_APPLICATION && null != i.targetApplication
+            : i.targetType === c.y.EMBEDDED_APPLICATION && null != i.targetApplication
               ? (null == h[t] && (h[t] = {}), (h[t][i.targetApplication.id] = i))
               : (f[t] = i);
     },

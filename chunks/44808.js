@@ -5,14 +5,14 @@ var i,
     l = n.n(s),
     o = n(844222),
     d = n(451988),
-    u = n(638120),
-    c = (((i = c || {})[(i.TRANSLATE = 1)] = "TRANSLATE"), (i[(i.SCALE = 2)] = "SCALE"), (i[(i.FADE = 3)] = "FADE"), i);
-let _ = Object.freeze({ 1: u.Tl, 2: u.hs, 3: u.Rv }),
-    E = Object.freeze({ top: u.ZR, bottom: u.XI, left: u.Hn, right: u.sS, center: u.pm, window_center: u.pm });
+    c = n(638120),
+    u = (((i = u || {})[(i.TRANSLATE = 1)] = "TRANSLATE"), (i[(i.SCALE = 2)] = "SCALE"), (i[(i.FADE = 3)] = "FADE"), i);
+let _ = Object.freeze({ 1: c.Tl, 2: c.hs, 3: c.Rv }),
+    E = Object.freeze({ top: c.ZR, bottom: c.XI, left: c.Hn, right: c.sS, center: c.pm, window_center: c.pm });
 function f(e) {
     let { position: t, type: n, children: i } = e,
         { reducedMotion: s } = a.useContext(o.C),
-        c = s.enabled ? 3 : n,
+        u = s.enabled ? 3 : n,
         [f, A] = a.useState(null != t),
         [h] = a.useState(() => new d.Ep()),
         [I, p] = a.useState(!0),
@@ -32,9 +32,9 @@ function f(e) {
         }, [t, h]),
         (0, r.jsx)("div", {
             "data-popout-animating": I,
-            className: l()(null != t ? E[t] : null, { [_[c]]: null != t, [u.Wr]: f }),
+            className: l()(null != t ? E[t] : null, { [_[u]]: null != t, [c.Wr]: f }),
             children: i,
         })
     );
 }
-((f.Types = c), n.d(t, {}, { m: f }));
+((f.Types = u), n.d(t, {}, { m: f }));

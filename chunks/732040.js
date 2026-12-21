@@ -1,4 +1,4 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var i = n(855986),
     r = n(453970),
     a = n(73153),
@@ -92,4 +92,4 @@ class d extends i.Ay.Store {
         }
     }
 }
-let u = new d();
+let c = new d();

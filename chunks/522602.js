@@ -6,9 +6,9 @@ var i = n(435558),
     l = n(157559),
     o = n(48325),
     d = n(972711),
-    u = n(31717);
+    c = n(31717);
 n(652215);
-var c = n(146587);
+var u = n(146587);
 let _ = new Map(),
     E = [];
 function f(e, t) {
@@ -46,16 +46,16 @@ class I extends a.Ay.Store {
 let p = new I(s.h, {
     UPLOAD_ATTACHMENT_POP_FILE: function (e) {
         let { channelId: t } = e,
-            n = [...f(t, u.C.ChannelMessage)];
-        (n.shift(), h(t, u.C.ChannelMessage, n));
+            n = [...f(t, c.C.ChannelMessage)];
+        (n.shift(), h(t, c.C.ChannelMessage, n));
     },
     UPLOAD_ATTACHMENT_ADD_FILES: function (e) {
         let { files: t, channelId: n, draftType: i, allowOptimization: a } = e,
             s = [...f(n, i)];
-        s.length + t.length > 10 && i !== u.C.SlashCommand && i !== u.C.ApplicationLauncherCommand
+        s.length + t.length > 10 && i !== c.C.SlashCommand && i !== c.C.ApplicationLauncherCommand
             ? l.A.show({
-                  title: c.intl.string(c.t.wOr6hB),
-                  body: c.intl.formatToPlainString(c.t["qqyp/e"], { limit: 10 }),
+                  title: u.intl.string(u.t.wOr6hB),
+                  body: u.intl.formatToPlainString(u.t["qqyp/e"], { limit: 10 }),
               })
             : (r().forEach(t, (e) => {
                   let t = new o.bK(e, n, s.length, a);

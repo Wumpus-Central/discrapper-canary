@@ -12,12 +12,12 @@ n.d(
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 { audioRef: n } = i.useContext(l.A),
                 d = i.useRef(null),
-                [u, c] = i.useState(
+                [c, u] = i.useState(
                     () => null != t.soundId && n.current?.dataset.soundId === t.soundId && !n.current.paused,
                 );
             (0, r.Ay)(() => {
                 let { current: e } = n;
-                null != e && null != t.soundId && u && e.addEventListener("pause", () => c(!1), { once: !0 });
+                null != e && null != t.soundId && c && e.addEventListener("pause", () => u(!1), { once: !0 });
             });
             let _ = i.useCallback(async () => {
                 if (null == e) {
@@ -33,7 +33,7 @@ n.d(
                     _();
                 }, [_]),
                 {
-                    isPlaying: u,
+                    isPlaying: c,
                     playSound: i.useCallback(
                         async function () {
                             let { volume: e, outputChannel: i = o.a.DEFAULT } =
@@ -48,9 +48,9 @@ n.d(
                                 (r.dataset.soundId = t.soundId),
                                 i === o.a.VOICE && r.setSinkId?.(a.B),
                                 r.play(),
-                                (r.onplay = () => c(!0)),
-                                (r.onpause = () => c(!1)),
-                                (r.onended = () => c(!1)),
+                                (r.onplay = () => u(!0)),
+                                (r.onpause = () => u(!1)),
+                                (r.onended = () => u(!1)),
                                 !0)
                             );
                         },
@@ -58,7 +58,7 @@ n.d(
                     ),
                     stopSound: i.useCallback(() => {
                         let { current: e } = n;
-                        null == e || ((null == t.soundId || e.dataset.soundId === t.soundId) && (e.pause(), c(!1)));
+                        null == e || ((null == t.soundId || e.dataset.soundId === t.soundId) && (e.pause(), u(!1)));
                     }, [n, t.soundId]),
                 }
             );

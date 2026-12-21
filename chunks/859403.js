@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(157559),
     o = n(793574),
     d = n(113367),
-    u = n(203982),
-    c = n(566908),
+    c = n(203982),
+    u = n(566908),
     _ = n(652215),
     E = n(146587);
 n.d(
@@ -38,7 +38,7 @@ n.d(
                 return void ((t = e.body?.message ?? e.message),
                 (0, a.P0)({ text: E.intl.formatToPlainString(E.t.PsJmUe, { error: t }), variant: "critical" }));
             }
-            let { limit: d, isUpgradable: f } = (0, c.ZG)();
+            let { limit: d, isUpgradable: f } = (0, u.ZG)();
             f
                 ? (0, s.mM)(async () => {
                       let { default: e } = await n.e(952582).then(n.bind(n, 853861));
@@ -49,7 +49,7 @@ n.d(
                       body: E.intl.formatToPlainString(E.t["3AMt7r"], { max: d }),
                       cancelText: E.intl.string(E.t.BddRzS),
                       confirmText: E.intl.string(E.t.lv6bDa),
-                      onConfirm: () => u._.dispatch(_.jej.TOGGLE_INBOX, r.Y2.SCHEDULED),
+                      onConfirm: () => c._.dispatch(_.jej.TOGGLE_INBOX, r.Y2.SCHEDULED),
                   });
         },
         xP: function (e) {

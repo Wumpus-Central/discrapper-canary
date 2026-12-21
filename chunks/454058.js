@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(940382),
     o = n(617617),
     d = n(46653),
-    u = n(734057),
-    c = n(808728),
+    c = n(734057),
+    u = n(808728),
     _ = n(696451),
     E = n(71393),
     f = n(217366),
@@ -31,7 +31,7 @@ function O(e, t) {
         null != t &&
         n.has(t) &&
         N(e) &&
-        !u.A.getChannel(t)?.isThread() &&
+        !c.A.getChannel(t)?.isThread() &&
         null == f.Ay.ackMessageId(t) &&
         0 === f.Ay.getMentionCount(t) &&
         (0, a.I_)(
@@ -44,7 +44,7 @@ function O(e, t) {
 }
 function R(e) {
     if (null != g[e]) return;
-    let t = c.A.getChannels(e)[c.I].map((e) => e.channel.id),
+    let t = u.A.getChannels(e)[u.I].map((e) => e.channel.id),
         n = _.Ay.getMember(e, d.default.getId())?.joinedAt;
     if (null == n) return;
     g[e] = new Set();
@@ -73,12 +73,12 @@ function y() {
 class L extends i.Ay.Store {
     static displayName = "NewChannelsStore";
     initialize() {
-        (this.waitFor(d.default, u.A, c.A, _.Ay, E.A, f.Ay, A.Ay, o.A), this.syncWith([A.Ay], y));
+        (this.waitFor(d.default, c.A, u.A, _.Ay, E.A, f.Ay, A.Ay, o.A), this.syncWith([A.Ay], y));
     }
     getNewChannelIds(e) {
         null != e && null == g[e] && R(e);
         let t = null != e ? (g[e] ?? m) : m;
-        return (0, s.EV)() ? t : new Set([...t].filter((e) => (0, s.G3)(u.A.getChannel(e))));
+        return (0, s.EV)() ? t : new Set([...t].filter((e) => (0, s.G3)(c.A.getChannel(e))));
     }
     shouldIndicateNewChannel(e, t) {
         if (null == e) return !1;
@@ -87,7 +87,7 @@ class L extends i.Ay.Store {
             null != n &&
             !!n.features.has(p.GuildFeatures.COMMUNITY) &&
             (null != e && null == g[e] && R(e),
-            !!g[e]?.has(t) && !!(0, s.G3)(u.A.getChannel(t)) && null == f.Ay.getTrackedAckMessageId(t))
+            !!g[e]?.has(t) && !!(0, s.G3)(c.A.getChannel(t)) && null == f.Ay.getTrackedAckMessageId(t))
         );
     }
 }

@@ -28,5 +28,5 @@ class d extends i.A {
             o(e).some((e) => "nitro" === e.flavor) && (0, s.ap)(e, { forceFetch: !0 });
     }
 }
-let u = new d();
-n.d(t, {}, { A: u });
+let c = new d();
+n.d(t, {}, { A: c });

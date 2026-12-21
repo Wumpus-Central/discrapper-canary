@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(646514),
     o = n(805251),
     d = n(815021),
-    u = n(315629),
-    c = n(566345),
+    c = n(315629),
+    u = n(566345),
     _ = n(978495),
     E = n(534514),
     f = n(911608),
@@ -48,7 +48,7 @@ function T(e) {
 function S(e) {
     let { leading: t, trailing: n, hasGradient: a, children: l } = e,
         [o, d] = r.useState(24),
-        [u, c] = r.useState(24),
+        [c, u] = r.useState(24),
         _ = r.useRef(null),
         E = r.useRef(null);
     return (
@@ -64,7 +64,7 @@ function S(e) {
                     let n = E.current.getBoundingClientRect();
                     ((e = Math.max(e, n.height)), (t = Math.max(t, n.width)));
                 }
-                (c(Math.ceil(t)), d(Math.ceil(e)));
+                (u(Math.ceil(t)), d(Math.ceil(e)));
             });
             return (
                 null != _.current && e.observe(_.current),
@@ -75,9 +75,9 @@ function S(e) {
         (0, i.jsxs)(i.Fragment, {
             children: [
                 (0, i.jsx)("div", { ref: _, className: s()(p.headerLeading, p.headerLeadingAbsolute), children: t }),
-                (0, i.jsx)("div", { className: p.headerLeadingSpacer, style: { height: o, width: u } }),
+                (0, i.jsx)("div", { className: p.headerLeadingSpacer, style: { height: o, width: c } }),
                 l,
-                (0, i.jsx)("div", { className: p.headerTrailingSpacer, style: { height: o, width: u } }),
+                (0, i.jsx)("div", { className: p.headerTrailingSpacer, style: { height: o, width: c } }),
                 (0, i.jsxs)("div", {
                     ref: E,
                     className: s()(p.headerTrailing, p.headerTrailingAbsolute),
@@ -110,7 +110,7 @@ function N(e) {
                 className: s()(p.headerGraphic, { [p.headerGraphicAnimated]: b }),
                 children: (0, i.jsx)("div", {
                     className: p.headerGraphicContainer,
-                    children: (0, i.jsx)(c.v, { ...n }),
+                    children: (0, i.jsx)(u.v, { ...n }),
                 }),
             }),
         v = (0, i.jsx)(E.D, {
@@ -158,7 +158,7 @@ function N(e) {
                 ],
             }),
         });
-    return L ? (0, i.jsx)(u.h, { color: t, className: p.headerGradient, children: M }) : M;
+    return L ? (0, i.jsx)(c.h, { color: t, className: p.headerGradient, children: M }) : M;
 }
 function C(e) {
     let { badge: t, position: n } = e;

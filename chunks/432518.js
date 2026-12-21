@@ -21,22 +21,22 @@ function s(e) {
     } catch (e) {}
     let o = l.split("/"),
         d = null,
-        u = 0;
+        c = 0;
     for (let e = o.length - 1; e >= 0; e--) {
         let t = o[e];
         if ("" !== t && "." !== t) {
             if (".." === t) {
-                u++;
+                c++;
                 continue;
             }
-            if (u > e) break;
-            d = o[e - u];
+            if (c > e) break;
+            d = o[e - c];
             break;
         }
     }
     if (null == d) return null;
-    let c = d.split(".");
-    if (c.length < 2) return null;
-    let _ = c.pop()?.toLowerCase();
+    let u = d.split(".");
+    if (u.length < 2) return null;
+    let _ = u.pop()?.toLowerCase();
     return null != _ && r.has(_) ? _ : null;
 }

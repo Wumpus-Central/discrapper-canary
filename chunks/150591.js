@@ -12,8 +12,8 @@ n.d(
         kS: function (e, t) {
             let n = e === s.i.ENTERING || e === s.i.ENTERED,
                 { reducedMotion: d } = i.useContext(a.C),
-                u = n || d.enabled || "subtle" === t ? "scale(1)" : "scale(0.9)";
-            return (0, r.z)({ opacity: +!!n, transform: u, config: n ? l : o, delay: 64 * !!n }, "animate-always");
+                c = n || d.enabled || "subtle" === t ? "scale(1)" : "scale(0.9)";
+            return (0, r.z)({ opacity: +!!n, transform: c, config: n ? l : o, delay: 64 * !!n }, "animate-always");
         },
     },
 );

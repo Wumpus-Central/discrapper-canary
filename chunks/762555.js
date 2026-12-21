@@ -6,15 +6,15 @@ var i,
     l = n(457538),
     o = n(696016),
     d = n(652215),
-    u = n(731854);
-function c(e) {
+    c = n(731854);
+function u(e) {
     let t = Math.max(0, Math.min(e.length, (e.editMetadata?.start ?? 0) * 1e3)),
         n = Math.max(t, Math.min(e.length, (e.editMetadata?.end ?? e.length / 1e3) * 1e3));
     return { start: t, end: n };
 }
 function _(e) {
     if (e.decision?.timestamp == null) return;
-    let { start: t, end: n } = c(e),
+    let { start: t, end: n } = u(e),
         i = e.decision.timestamp - e.length;
     return { absoluteStart: i + t, absoluteEnd: i + n };
 }
@@ -33,7 +33,7 @@ var f =
         (r[(r.SHOUTING = 2)] = "SHOUTING"),
         r);
 function h(e) {
-    return (e & u.ME.VOICE) === u.ME.VOICE;
+    return (e & c.ME.VOICE) === c.ME.VOICE;
 }
 function I(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
@@ -54,7 +54,7 @@ function I(e) {
         l.set(e.userId, h(e.speakingFlags));
     }
     for (let [e, i] of l)
-        (i || t) && n.push({ timestamp_ms: 0, speaking: { user_id: e, speaking_flags: i ? u.ME.VOICE : 0 } });
+        (i || t) && n.push({ timestamp_ms: 0, speaking: { user_id: e, speaking_flags: i ? c.ME.VOICE : 0 } });
     for (; d < s.length && s[d].timestamp <= a; d++) {
         let { timestamp: e, signal: t } = s[d],
             i = h(t.speakingFlags);
@@ -77,7 +77,7 @@ n.d(
             return new Date(e.syncTimestamp - (e.length - t)).toISOString();
         },
         B: A,
-        H5: c,
+        H5: u,
         HC: h,
         Kb: I,
         Q_: f,
@@ -119,7 +119,7 @@ n.d(
                             a.has(t) !== i.has(t) &&
                                 l.push({
                                     timestamp_ms: Math.round(e - n),
-                                    speaking: { user_id: t, speaking_flags: i.has(t) ? u.ME.VOICE : u.ME.NONE },
+                                    speaking: { user_id: t, speaking_flags: i.has(t) ? c.ME.VOICE : c.ME.NONE },
                                 });
                         a = i;
                     }
@@ -152,15 +152,15 @@ n.d(
                         emotion: { type: e.type === o.Gy.LAUGHTER ? 1 : 2 },
                     });
             l.sort((e, t) => e.timestamp_ms - t.timestamp_ms);
-            let c = l.slice(0, 1e3);
+            let u = l.slice(0, 1e3);
             return (
-                c.length !== l.length &&
+                u.length !== l.length &&
                     a.default.track(d.HAw.CLIP_TIMELINE_TRIMMED, {
                         clip_uuid: e.id,
                         clip_event_timeline_size: l.length,
                         clip_runtime: "v3",
                     }),
-                c.length > 0 ? c : void 0
+                u.length > 0 ? u : void 0
             );
         },
         oZ: _,

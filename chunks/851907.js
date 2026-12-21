@@ -5,8 +5,8 @@ var i = n(991690),
     l = n(293432),
     o = n(646865),
     d = n(933958),
-    u = n(969151),
-    c = n(108959),
+    c = n(969151),
+    u = n(108959),
     _ = n(5867),
     E = n(652215);
 function f(e) {
@@ -14,7 +14,7 @@ function f(e) {
     if (null != t && (0, s.W)(t, i.U.MAIN)) {
         if (l.A.getWindowOpen(E.MLl.ACTIVITY_POPOUT) && d.Ay.getActivityPanelMode() === _.Gd.ACTIVITY_POPOUT_WINDOW)
             return E.MLl.ACTIVITY_POPOUT;
-        if (l.A.getWindowOpen(E.MLl.CHANNEL_CALL_POPOUT) && (0, c.A)(n) && !(0, o.f)())
+        if (l.A.getWindowOpen(E.MLl.CHANNEL_CALL_POPOUT) && (0, u.A)(n) && !(0, o.f)())
             return E.MLl.CHANNEL_CALL_POPOUT;
     }
 }
@@ -28,7 +28,7 @@ n.d(
                 n = d.Ay.getCurrentEmbeddedActivity();
             if (null == n || n.applicationId !== t) return;
             let i = a.A.getApplication(t);
-            if (null != i) return f({ application: i, channelId: (0, u.H)(n.location) });
+            if (null != i) return f({ application: i, channelId: (0, c.H)(n.location) });
         },
         xi: function (e) {
             let { channelId: t } = e;

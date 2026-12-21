@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(334463),
     d = n(531685),
-    u = n(127334),
-    c = n(892414),
+    c = n(127334),
+    u = n(892414),
     _ = n(908744),
     E = n(446146),
     f = n(382296),
@@ -66,7 +66,7 @@ function y(e) {
                 K(e.videoWidth / e.videoHeight);
         }, []),
         J = r.useRef(null),
-        { start: Z, cancel: ee } = (0, N.A)(() => (0, u.Ly)(n)),
+        { start: Z, cancel: ee } = (0, N.A)(() => (0, c.Ly)(n)),
         et = r.useCallback(() => {
             (ee(), null != J.current ? J.current.pause() : _.A.getSession(n)?.media?.pause());
         }, [n, ee]),
@@ -84,13 +84,13 @@ function y(e) {
                     t && Q(e);
                     let i = _.A.getSession(n)?.playing,
                         r = t && !e.paused && !e.ended;
-                    ((0, u.iD)(n, e, r), r && !1 === i && Z());
+                    ((0, c.iD)(n, e, r), r && !1 === i && Z());
                 },
             }),
             [n, Q, x, Z],
         );
     r.useEffect(() => {
-        (0, u.jE)(n, et);
+        (0, c.jE)(n, et);
     }, [n, et]);
     let ei = !B && (y || !0 === t.retained);
     r.useEffect(() => {
@@ -108,7 +108,7 @@ function y(e) {
             [ei, F.active, z, X, es, k, el, Y],
         ),
         ed = r.useRef(!1);
-    function eu(e, t) {
+    function ec(e, t) {
         let i = e.target;
         !(0, s.vq)(i, HTMLMediaElement) ||
             (J.current?.reportsPlayback &&
@@ -120,7 +120,7 @@ function y(e) {
             (ed.current && !F.active && J.current?.onFullscreenExit?.(), (ed.current = F.active));
         }, [F.frozen, F.active]),
         r.useLayoutEffect(() => {
-            !F.frozen && (ei && !t.retained && (0, u.ob)(n), B && null != d && t.retained && (0, u.Z0)(n));
+            !F.frozen && (ei && !t.retained && (0, c.ob)(n), B && null != d && t.retained && (0, c.Z0)(n));
         }, [ei, B, n, t.retained, F.frozen, d]),
         (0, i.jsxs)(i.Fragment, {
             children: [
@@ -166,17 +166,17 @@ function y(e) {
                             onLoadedMetadataCapture: (e) => {
                                 !J.current?.reportsPlayback && (0, s.vq)(e.target, HTMLMediaElement) && Q(e.target);
                             },
-                            onPlayingCapture: (e) => eu(e, !0),
-                            onPauseCapture: (e) => eu(e, !1),
-                            onEndedCapture: (e) => eu(e, !1),
-                            onErrorCapture: (e) => eu(e, !1),
-                            children: (0, i.jsx)(c.zR.Provider, {
+                            onPlayingCapture: (e) => ec(e, !0),
+                            onPauseCapture: (e) => ec(e, !1),
+                            onEndedCapture: (e) => ec(e, !1),
+                            onErrorCapture: (e) => ec(e, !1),
+                            children: (0, i.jsx)(u.zR.Provider, {
                                 value: en,
-                                children: (0, i.jsx)(c.wH.Provider, {
+                                children: (0, i.jsx)(u.wH.Provider, {
                                     value: ei && !F.active,
-                                    children: (0, i.jsx)(c.oH.Provider, {
+                                    children: (0, i.jsx)(u.oH.Provider, {
                                         value: ei && !F.active,
-                                        children: (0, i.jsx)(c.nK.Provider, { value: eo, children: t.content }),
+                                        children: (0, i.jsx)(u.nK.Provider, { value: eo, children: t.content }),
                                     }),
                                 }),
                             }),
@@ -201,7 +201,7 @@ n.d(
             (r.useEffect(() => (e ? A.BC.connect() : void 0), [e]),
                 (0, l.bG)([d.A], () => d.A.windowSize()),
                 r.useEffect(() => {
-                    e || (0, u.JF)();
+                    e || (0, c.JF)();
                 }, [e]));
             let t = (0, l.yK)([_.A], () => _.A.getSessionIds());
             return e

@@ -5,8 +5,8 @@ var i,
     l = n(46653),
     o = n(734057),
     d = n(810412),
-    u = n(288641),
-    c = n(41984),
+    c = n(288641),
+    u = n(41984),
     _ = n(667419),
     E = n(652215),
     f = (((i = {}).CHANNEL = "CHANNEL"), (i.DM_USER = "DM_USER"), i);
@@ -40,16 +40,16 @@ n.d(
             if (null == f) return null;
             let A = "CHANNEL" === t.kind ? t.guildId : null,
                 h = t.messageId ?? null,
-                I = u.A.getSelectedChannelId();
+                I = c.A.getSelectedChannelId();
             return (
                 null != i &&
-                    n !== c.B9.AUTOMATIC_CHANNEL_SELECT &&
+                    n !== u.B9.AUTOMATIC_CHANNEL_SELECT &&
                     (null == I
                         ? (0, d.YX)(i, { type: d.Z5.TEXT_CHAT, value: d.IP.OPENED_TEXT_CHAT, secondaryValue: n })
                         : I !== f &&
                           (0, d.YX)(i, { type: d.Z5.TEXT_CHAT, value: d.IP.CHANNEL_SELECTED, secondaryValue: n })),
                 null != I && s.A.ackTextChatChannel(I),
-                n !== c.B9.AUTOMATIC_CHANNEL_SELECT && (0, _.JA)(E.uss.TEXT_CHAT_V3, !1),
+                n !== u.B9.AUTOMATIC_CHANNEL_SELECT && (0, _.JA)(E.uss.TEXT_CHAT_V3, !1),
                 await r.h.dispatch({
                     type: "OVERLAY_TEXT_CHAT_SELECT_CHANNEL",
                     channelId: f,

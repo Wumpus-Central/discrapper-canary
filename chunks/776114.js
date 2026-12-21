@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(439372),
     o = n(77729),
     d = n(608960),
-    u = n(787763),
-    c = n(209932),
+    c = n(787763),
+    u = n(209932),
     _ = n(46653),
     E = n(734057),
     f = n(24898),
@@ -164,7 +164,7 @@ class w extends l.A {
     }
     handleSoundboardPlayStart(e) {
         if (!(0, S.T)()) return;
-        let t = c.A.getSoundById(e.soundId);
+        let t = u.A.getSoundById(e.soundId);
         if (null == t) return;
         let n = d.A.getGuildEmojis(t.guildId)?.[t.emojiId ?? ""];
         this.process({
@@ -180,7 +180,7 @@ class w extends l.A {
     }
     handleSoundboardPlayEnd(e) {
         if (!(0, S.T)()) return;
-        let t = c.A.getSoundById(e.soundId);
+        let t = u.A.getSoundById(e.soundId);
         if (null == t) return;
         let n = d.A.getGuildEmojis(t.guildId)?.[t.emojiId ?? ""];
         this.process({
@@ -341,9 +341,9 @@ class w extends l.A {
                 trimEndMs: t?.trimEndMs != null ? t.trimEndMs : l,
             };
         M.GU.info(`decider: scheduleClip signal=${e.type}, request=${JSON.stringify(t)}`);
-        let u = { timeout: new s.Ep(), request: d, signal: e };
-        (this.scheduledClips.push(u),
-            u.timeout.start(l > a ? l - a : 0, async () => {
+        let c = { timeout: new s.Ep(), request: d, signal: e };
+        (this.scheduledClips.push(c),
+            c.timeout.start(l > a ? l - a : 0, async () => {
                 let t = n ? this.decisionSignals : void 0;
                 try {
                     let a = i ? this.adjustTrimForRms(d) : d,
@@ -364,7 +364,7 @@ class w extends l.A {
                             },
                         }));
                 } finally {
-                    let e = this.scheduledClips.indexOf(u);
+                    let e = this.scheduledClips.indexOf(c);
                     -1 !== e && this.scheduledClips.splice(e, 1);
                 }
             }));
@@ -373,7 +373,7 @@ class w extends l.A {
         await this.clear();
         let e = (0, P.av)();
         if (null == e) return;
-        this.currentSessionGameKey = (0, u.Es)(e);
+        this.currentSessionGameKey = (0, c.Es)(e);
         let t = (0, L.mN)(e.id ?? null);
         M.GU.info(
             `decider: handleVoiceChannelSelect \u{2014} new gaming session id: ${t.id}, for game: ${this.currentSessionGameKey}`,
@@ -381,7 +381,7 @@ class w extends l.A {
     }
     async handleRunningGamesChange() {
         let e = (0, P.av)(),
-            t = null != e ? (0, u.Es)(e) : null;
+            t = null != e ? (0, c.Es)(e) : null;
         if (
             (M.GU.info(
                 `decider: handleRunningGamesChange visibleGame=${e?.name ?? "null"} newPrimaryKey=${t} currentSessionGameKey=${this.currentSessionGameKey} currentSessionId=${m.Ay.getActiveClipsSession()?.id} pendingSessionGameKey=${this.pendingSessionGameKey}`,
@@ -447,7 +447,7 @@ class w extends l.A {
         }
         if (m.Ay.getActiveClipsSession() !== e || (await (0, L.YV)(), null != m.Ay.getActiveClipsSession())) return;
         let t = (0, P.av)();
-        if (((this.currentSessionGameKey = null != t ? (0, u.Es)(t) : null), null == t)) return;
+        if (((this.currentSessionGameKey = null != t ? (0, c.Es)(t) : null), null == t)) return;
         let n = (0, L.mN)(t.id ?? null);
         M.GU.info(`decider: restartActiveSession \u{2014} started session ${n.id} for ${this.currentSessionGameKey}`);
     }
@@ -492,12 +492,12 @@ class w extends l.A {
             `debugRunAutoMontage: montage built in ${l.toFixed(1)}ms \u{2014} type=${s.type} sections=${s.resolved.length} skipped=${s.skipped.length} durationMs=${s.durationMs}`,
         );
         let d = await (0, v.y)(s, (e) => e.filepath),
-            u = o.A.fileManager.dirname(d.inputs[0].path),
-            c = o.A.fileManager.join(u, `automontage_${s.type}_${Date.now()}.mp4`);
-        M.GU.info(`debugRunAutoMontage: rendering \u{2014} output=${c}`);
+            c = o.A.fileManager.dirname(d.inputs[0].path),
+            u = o.A.fileManager.join(c, `automontage_${s.type}_${Date.now()}.mp4`);
+        M.GU.info(`debugRunAutoMontage: rendering \u{2014} output=${u}`);
         let _ = performance.now();
-        (await n(JSON.stringify(d), c, ""),
-            M.GU.info(`debugRunAutoMontage: video rendered in ${(performance.now() - _).toFixed(1)}ms \u{2014} ${c}`));
+        (await n(JSON.stringify(d), u, ""),
+            M.GU.info(`debugRunAutoMontage: video rendered in ${(performance.now() - _).toFixed(1)}ms \u{2014} ${u}`));
     }
     debugCreateRankableLaughterClip() {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : _.default.getId(),

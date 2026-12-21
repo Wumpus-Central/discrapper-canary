@@ -1,5 +1,5 @@
 var i, r, a, s, l, o, d;
-(n.d(t, { fL: () => u, FO: () => _, u5: () => c }),
+(n.d(t, { fL: () => c, FO: () => _, u5: () => u }),
     n(321073),
     (i = n.g),
     (r = Date.now ? Date.now() : +new Date()),
@@ -78,24 +78,24 @@ var i, r, a, s, l, o, d;
 try {
     null == Date.now && (Date.now = () => new Date().valueOf());
 } catch (e) {}
-let u = (() => {
+let c = (() => {
         try {
             return n.g.performance.timing.navigationStart ?? n.g.performance.now();
         } catch (e) {}
         return Date.now();
     })(),
-    c = (() => {
+    u = (() => {
         try {
-            return n.g.performance.timeOrigin ?? u;
+            return n.g.performance.timeOrigin ?? c;
         } catch (e) {}
         return Date.now();
     })();
 if (null == n.g.performance.timing)
     try {
-        n.g.performance.timing = { navigationStart: u };
+        n.g.performance.timing = { navigationStart: c };
     } catch (e) {}
 if (null == n.g.performance.timeOrigin)
     try {
-        n.g.performance.timeOrigin = c;
+        n.g.performance.timeOrigin = u;
     } catch (e) {}
 let _ = n.g.performance;

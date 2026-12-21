@@ -5,8 +5,8 @@ var i = n(136722),
     l = n(576705),
     o = n(287809),
     d = n(488926),
-    u = n(633340),
-    c = n(402655),
+    c = n(633340),
+    u = n(402655),
     _ = n(652215);
 function E(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [s.A, o.default],
@@ -17,7 +17,7 @@ function E(e) {
 function f(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : [s.A, o.default],
         n = E(e, t);
-    return null != n && i.X8(d.cc({ user: n.user, context: n.guild, checkElevated: !1 }), c.M);
+    return null != n && i.X8(d.cc({ user: n.user, context: n.guild, checkElevated: !1 }), u.M);
 }
 function A(e) {
     return (0, r.bG)([s.A, o.default], () => f(e, [s.A, o.default]), [e]);
@@ -63,7 +63,7 @@ n.d(
                 n,
                 a,
                 d,
-                c,
+                u,
                 f,
                 h =
                     ((t = A(e)),
@@ -89,9 +89,9 @@ n.d(
                     canAccessBulkRole: I,
                     canAccessBulkKick: p,
                     canAccessBulkTimeout: m,
-                } = ((a = u.A.useConfig({ guildId: e, location: "Members page bulk actions" }).enabled),
+                } = ((a = c.A.useConfig({ guildId: e, location: "Members page bulk actions" }).enabled),
                 (d = A(e)),
-                (c = (0, r.cf)(
+                (u = (0, r.cf)(
                     [s.A, l.A, o.default],
                     () => {
                         let t = E(e, [s.A, o.default])?.guild;
@@ -104,9 +104,9 @@ n.d(
                     [e],
                 )),
                 {
-                    canAccessBulkRole: (f = a && d) && c.role,
-                    canAccessBulkKick: f && c.kick,
-                    canAccessBulkTimeout: f && c.timeout,
+                    canAccessBulkRole: (f = a && d) && u.role,
+                    canAccessBulkKick: f && u.kick,
+                    canAccessBulkTimeout: f && u.timeout,
                 }),
                 g = I || p || m;
             return {

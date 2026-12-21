@@ -7,7 +7,7 @@ var r = n(503698),
     l = n(825484),
     o = n(150934),
     d = n(116711),
-    u = n(592551);
+    c = n(592551);
 n.d(
     t,
     {},
@@ -16,16 +16,16 @@ n.d(
             let { leading: t, actions: n = [], actionsFullWidth: r = !1, leadingLayout: o = "default" } = e;
             if (null == t && n.length < 1) return null;
             let d = ["primary", "critical-primary", "expressive"],
-                c = n.findLastIndex((e) => null != e.variant && d.includes(e.variant));
+                u = n.findLastIndex((e) => null != e.variant && d.includes(e.variant));
             return (0, i.jsxs)("footer", {
-                className: a()(u.actionBar, u.section, { [u.actionBarLayoutChatInput]: "chat-input" === o }),
+                className: a()(c.actionBar, c.section, { [c.actionBarLayoutChatInput]: "chat-input" === o }),
                 children: [
-                    null != t && (0, i.jsx)("div", { className: u.actionBarLeading, children: t }),
+                    null != t && (0, i.jsx)("div", { className: c.actionBarLeading, children: t }),
                     (0, i.jsx)("div", {
-                        className: a()(u.actionBarTrailing, { [u.actionBarTrailingFullWidth]: r }),
+                        className: a()(c.actionBarTrailing, { [c.actionBarTrailingFullWidth]: r }),
                         children: (0, i.jsx)(l.e, {
                             fullWidth: r,
-                            children: n?.map((e, t) => (0, i.jsx)(s.$, { autoFocus: e.autoFocus ?? c === t, ...e }, t)),
+                            children: n?.map((e, t) => (0, i.jsx)(s.$, { autoFocus: e.autoFocus ?? u === t, ...e }, t)),
                         }),
                     }),
                 ],
@@ -35,7 +35,7 @@ n.d(
             let { label: t, ...n } = e,
                 { i18n: r } = (0, d.G9)();
             return (0, i.jsx)("div", {
-                className: u.actionBarCheckbox,
+                className: c.actionBarCheckbox,
                 children: (0, i.jsx)(o.S, { ...n, label: t ?? r.MODAL_DONT_SHOW_AGAIN, labelType: "secondary" }),
             });
         },

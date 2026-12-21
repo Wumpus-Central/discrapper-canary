@@ -6,11 +6,11 @@ var i = n(582128),
 let l = "data-jump-section",
     o = "global",
     d = i.createContext(o);
-function u() {
+function c() {
     let e = i.useContext(d);
     return i.useMemo(() => ({ [l]: e }), [e]);
 }
-async function c(e) {
+async function u(e) {
     if (e.key !== s.mi) return;
     let t = (0, a.BF)(e);
     if (null == t) return;
@@ -24,15 +24,15 @@ async function c(e) {
         }
         d = d.parentElement;
     }
-    let u = (0, r.C)({
+    let c = (0, r.C)({
         getFocusableElements: () => Array.from(t.querySelectorAll(`[${l}="${n ?? o}"]`)),
         getActiveElement: () => t.activeElement,
     });
     (0, a.BF)(e)?.activeElement == null || null == i
-        ? u.getFirstFocusableElement()?.focus()
+        ? c.getFirstFocusableElement()?.focus()
         : e.getModifierState("Shift")
-          ? (await u.getPreviousFocusableElement({ wrap: !0, from: i }))?.focus()
-          : (await u.getNextFocusableElement({ wrap: !0, from: i }))?.focus();
+          ? (await c.getPreviousFocusableElement({ wrap: !0, from: i }))?.focus()
+          : (await c.getNextFocusableElement({ wrap: !0, from: i }))?.focus();
 }
 n.d(
     t,
@@ -42,16 +42,16 @@ n.d(
             i.useEffect(() => {
                 if (e)
                     return (
-                        window.addEventListener("keydown", c),
+                        window.addEventListener("keydown", u),
                         () => {
-                            window.removeEventListener("keydown", c);
+                            window.removeEventListener("keydown", u);
                         }
                     );
             }, [e]);
         },
-        R7: u,
+        R7: c,
         sk: function (e) {
-            let t = u();
+            let t = c();
             return e.children(t);
         },
     },

@@ -29,8 +29,8 @@ function d() {
     let e = l.Ay.getCurrentEmbeddedActivity();
     null != e && (0, o.d)({ location: e.location, applicationId: e.applicationId, showFeedback: !1 });
 }
-var u = n(85982),
-    c = n(627363),
+var c = n(85982),
+    u = n(627363),
     _ = n(197184),
     E = n(91242),
     f = n(457827),
@@ -78,7 +78,7 @@ async function N(e) {
         launchRequestId: b,
     });
     try {
-        c.YY.fetchMany([t]);
+        u.YY.fetchMany([t]);
         let e = L.span(h.aY.PROXY_TICKET, async (e) => {
                 let r = (0, _.V)(n),
                     s =
@@ -107,7 +107,7 @@ async function N(e) {
     } catch (e) {
         if (T) {
             let n = await (0, s.f)(e, t);
-            (0, u.A)(n.message);
+            (0, c.A)(n.message);
         }
         throw (
             r.h.dispatch({
@@ -203,7 +203,7 @@ async function F(e) {
                     });
             } catch (t) {
                 let e = await (0, s.f)(t, i);
-                return ((0, u.A)(e.message), !1);
+                return ((0, c.A)(e.message), !1);
             } finally {
                 B(o, t) &&
                     r.h.dispatch({

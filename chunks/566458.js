@@ -6,8 +6,8 @@ var i = n(451988),
     l = n(933958),
     o = n(734057),
     d = n(977997),
-    u = n(607567);
-let c = (0, n(945810).mj)({
+    c = n(607567);
+let u = (0, n(945810).mj)({
     kind: "user",
     name: "2026-10-camp-in-dm",
     defaultConfig: { disableIdleDisconnect: !1 },
@@ -19,9 +19,9 @@ function E() {
     if (null == e) return !1;
     let t = o.A.getChannel(e);
     return (
-        !(null == t || !t.isPrivate() || t.recipients.length > 1 || u.Ay.countVoiceStatesForChannel(e) > 1) &&
+        !(null == t || !t.isPrivate() || t.recipients.length > 1 || c.Ay.countVoiceStatesForChannel(e) > 1) &&
         null == l.Ay.getSelfEmbeddedActivityForChannel(e) &&
-        !c.getConfig({ location: "CallIdleManager" }).disableIdleDisconnect
+        !u.getConfig({ location: "CallIdleManager" }).disableIdleDisconnect
     );
 }
 function f() {

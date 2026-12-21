@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(26909),
     o = n(630248),
     d = n(121681),
-    u = n(209932),
-    c = n(931959),
+    c = n(209932),
+    u = n(931959),
     _ = n(205761),
     E = n(927813),
     f = n(594061),
@@ -29,13 +29,13 @@ class S extends s.A {
             },
         }),
             f.bW.beforeSendCallbacks.push({
-                hasChanges: () => c.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+                hasChanges: () => u.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
-                    !c.A.hasPendingUsage() ||
+                    !u.A.hasPendingUsage() ||
                         (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.stickerFrecency = a.Do.create()),
                             (e.stickerFrecency.stickers = (0, h.Mr)(
-                                c.A.stickerFrecencyWithoutFetchingLatest.usageHistory,
+                                u.A.stickerFrecencyWithoutFetchingLatest.usageHistory,
                                 100,
                             ))));
                 },
@@ -58,13 +58,13 @@ class S extends s.A {
                 },
             }),
             f.bW.beforeSendCallbacks.push({
-                hasChanges: () => u.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
+                hasChanges: () => c.A.hasPendingUsage() && A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS),
                 processProto: (e) => {
-                    !u.A.hasPendingUsage() ||
+                    !c.A.hasPendingUsage() ||
                         (A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
                             ((e.playedSoundFrecency = a.kc.create()),
                             (e.playedSoundFrecency.playedSounds = (0, h.Mr)(
-                                u.A.playedSoundFrecencyWithoutFetchingLatest.usageHistory,
+                                c.A.playedSoundFrecencyWithoutFetchingLatest.usageHistory,
                                 100,
                             ))));
                 },
@@ -124,11 +124,11 @@ async function y(e) {
         if (
             (L(m, !1),
             !A.A.hasLoaded(I.oD.FRECENCY_AND_FAVORITES_SETTINGS) &&
-                (c.A.hasPendingUsage() ||
+                (u.A.hasPendingUsage() ||
                     d.Ay.hasPendingUsage() ||
                     l.Ay.hasPendingUsage() ||
                     o.A.hasPendingUsage() ||
-                    u.A.hasPendingUsage() ||
+                    c.A.hasPendingUsage() ||
                     (_.A.hasPendingUsage() && !e)))
         ) {
             (0, f.cE)();

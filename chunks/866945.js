@@ -9,26 +9,26 @@ if (221552 == n.j) var u = n(939249);
 if (221552 == n.j) var d = n(789645);
 var h = n(558001),
     C = n(835002),
-    _ = n(146587),
-    A = n(323747);
+    A = n(146587),
+    _ = n(323747);
 n.d(
     t,
     {},
     {
         e: function (e) {
             let { label: t, labelHook: n, count: l, dismissNotice: E, className: f, noticeType: g } = e,
-                T = null != E;
+                p = null != E;
             r.useEffect(() => {
                 (0, h.N)(g, C.YX.VIEWED);
             }, [g]);
-            let p = r.useCallback(() => {
+            let T = r.useCallback(() => {
                     null != E && (E(), (0, h.N)(g, C.YX.DISMISS));
                 }, [g, E]),
                 m = r.useCallback(() => {
                     (n(), (0, h.N)(g, C.YX.LEARN_MORE));
                 }, [g, n]);
             return (0, i.jsxs)("div", {
-                className: s()(A.I, f),
+                className: s()(_.I, f),
                 children: [
                     (0, i.jsx)(a.CircleInformationIcon, { size: "md" }),
                     (0, i.jsx)(o.E, {
@@ -36,15 +36,15 @@ n.d(
                         color: "interactive-text-active",
                         children:
                             null != l
-                                ? _.intl.format(t, {
+                                ? A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                       count: l,
                                   })
-                                : _.intl.format(t, {
+                                : A.intl.format(t, {
                                       hook: (e, t) => (0, i.jsx)(c.Anchor, { onClick: m, children: e }, t),
                                   }),
                     }),
-                    T && (0, i.jsx)(u.D, { className: A.b, onClick: p, children: (0, i.jsx)(d.XSmallIcon, {}) }),
+                    p && (0, i.jsx)(u.D, { className: _.b, onClick: T, children: (0, i.jsx)(d.XSmallIcon, {}) }),
                 ],
             });
         },

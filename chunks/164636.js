@@ -13,11 +13,11 @@ let l = new s.Vy("useStateFromStores"),
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 10;
         return e;
     })(),
-    u = (function () {
+    c = (function () {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 1e3;
         return e;
     })(),
-    c = (function () {
+    u = (function () {
         let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "";
         return e;
     })();
@@ -29,7 +29,7 @@ let l = new s.Vy("useStateFromStores"),
         for (let [e, t] of ((function () {
             for (let [e, t] of _) if (E(t)) return !0;
             return !1;
-        })() || "" !== c
+        })() || "" !== u
             ? (function () {
                   let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : 34,
                       t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 20,
@@ -43,7 +43,7 @@ let l = new s.Vy("useStateFromStores"),
                   ),
                   l.log("|".padEnd(i, "-") + "|"),
                   _))
-                      (("" !== c && r === c) || E(a)) &&
+                      (("" !== u && r === u) || E(a)) &&
                           l.log(
                               `| ${r.padEnd(e, " ")}| ${(a.execTime.toFixed(2) + "ms").padEnd(t, " ")}| ${a.execCount.toString().padEnd(n, " ")}|`,
                           );
@@ -55,7 +55,7 @@ let l = new s.Vy("useStateFromStores"),
     }, o);
 let _ = new Map();
 function E(e) {
-    return "anonymous" !== e.name && ("" === c || e.name === c) && (e.execCount > u || e.execTime > d);
+    return "anonymous" !== e.name && ("" === u || e.name === u) && (e.execCount > c || e.execTime > d);
 }
 function f(e, t) {
     return e === t;
@@ -77,12 +77,12 @@ function h(e, t, n) {
     (0, i.useInsertionEffect)(() => {
         ((o.getStateFromStores = t), (o.prevDeps = n), (o.state = d));
     });
-    let [, u] = (0, i.useState)(null);
+    let [, c] = (0, i.useState)(null);
     return (
         (0, i.useInsertionEffect)(() => {
             let t = new a.r(e, function () {
                 let e;
-                ((e = o.getStateFromStores()), s(o.state, e) || ((o.state = e), u({})));
+                ((e = o.getStateFromStores()), s(o.state, e) || ((o.state = e), c({})));
             });
             return (t.attach("useStateFromStores"), () => t.detach());
         }, []),

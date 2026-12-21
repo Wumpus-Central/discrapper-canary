@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(92077),
     d = n(787763),
-    u = n(46653),
-    c = n(568004),
+    c = n(46653),
+    u = n(568004),
     _ = n(674378),
     E = n(962052),
     f = n(723702),
@@ -39,8 +39,8 @@ function D() {
             (null == C || C.applicationId !== i || C.branchId !== r) &&
             1
         ) {
-            let e = u.default.getToken(),
-                t = u.default.getId();
+            let e = c.default.getToken(),
+                t = c.default.getId();
             if (null == e) throw Error("missing user token");
             y = !E.A.setCurrentTask(i, r, n, t, e);
         }
@@ -73,8 +73,8 @@ function U(e, t) {
     -1 !== i && T.splice(i, 1);
 }
 function w() {
-    let e = u.default.getToken(),
-        t = u.default.getId();
+    let e = c.default.getToken(),
+        t = c.default.getId();
     null != e && E.A.setCredentials(t, e);
 }
 function G() {
@@ -91,7 +91,7 @@ class x extends a.Ay.Store {
             null != e.userActions && (R = new Map(Array.from(e.userActions))),
             this.waitFor(A.A, d.Ay),
             this.syncWith([d.Ay], G),
-            this.waitFor(c.A, u.default, A.A));
+            this.waitFor(u.A, c.default, A.A));
     }
     get activeItems() {
         return g.map((e) => {
@@ -153,8 +153,8 @@ let k = new x(l.h, {
             let { comboId: t } = e,
                 { applicationId: n, branchId: a } = (0, _.r0)(t),
                 s = A.A.getState(n, a),
-                l = c.A.getTargetBuildId(n, a),
-                d = c.A.getTargetManifests(n, a);
+                l = u.A.getTargetBuildId(n, a),
+                d = u.A.getTargetManifests(n, a);
             if (
                 null != s &&
                 s.type === h.WTw.UP_TO_DATE &&

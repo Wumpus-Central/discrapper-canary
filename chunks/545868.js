@@ -5,7 +5,7 @@ var i = n(635377),
     l = n(778858),
     o = n(642133),
     d = n(652215);
-let u = new (r())({ maxAge: 1e4 });
+let c = new (r())({ maxAge: 1e4 });
 n.d(
     t,
     {},
@@ -25,9 +25,9 @@ n.d(
         a: function (e, t) {
             let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2],
                 i = `${e}-${t}`;
-            if (!n || null == u.get(i))
+            if (!n || null == c.get(i))
                 return (
-                    u.set(i, !0),
+                    c.set(i, !0),
                     a.Bo.get({ url: d.Rsh.GUILD_ROLE_MEMBER_IDS(e, t), rejectWithError: (0, a.fT)() }).then(
                         (t) => (l.A.requestMembersById(e, t.body, !1), t.body.length),
                     )

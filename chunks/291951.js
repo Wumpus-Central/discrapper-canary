@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(406318);
 let o = {},
     d = {},
-    u = null;
-async function c(e, t) {
+    c = null;
+async function u(e, t) {
     (null == o[e] && (o[e] = new Set()), o[e].add(t), null == d[e] && (d[e] = Date.now()), E(e) && (await _(e)));
 }
 function _(e) {
@@ -40,19 +40,19 @@ class A extends r.A {
         MEMBER_SAFETY_GUILD_MEMBER_SEARCH_SUCCESS: (e) => this.handleGuildMemberSearchSuccess(e),
     };
     handleInitialize() {
-        null == u &&
-            null == u &&
-            (u = setInterval(() => {
+        null == c &&
+            null == c &&
+            (c = setInterval(() => {
                 s.default.forEachKey(o, (e) => {
                     E(e) && _(e);
                 });
             }, 1e4));
     }
     handleGuildMemberUpdate(e, t) {
-        if (l.A.isInitialized(e)) return c(e, t);
+        if (l.A.isInitialized(e)) return u(e, t);
     }
     handleGuildMemberRemove(e, t) {
-        if (l.A.isInitialized(e)) return c(e, t);
+        if (l.A.isInitialized(e)) return u(e, t);
     }
     handleGuildDelete(e) {
         let t = e.guild.id;

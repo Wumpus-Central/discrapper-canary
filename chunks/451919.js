@@ -9,13 +9,13 @@ function s(e) {
         mentionUsers: l,
         mentionRoles: o,
         suppressEveryone: d = !1,
-        suppressRoles: u = !1,
+        suppressRoles: c = !1,
     } = e;
     if ((s && !d) || l.includes(t)) return !0;
-    if (u || null == o || 0 === o.length) return !1;
-    let c = i.A.getChannel(n);
-    if (null == c) return !1;
-    let _ = c.getGuildId();
+    if (c || null == o || 0 === o.length) return !1;
+    let u = i.A.getChannel(n);
+    if (null == u) return !1;
+    let _ = u.getGuildId();
     if (null == _ || null == a.A.getGuild(_)) return !1;
     let E = r.Ay.getMember(_, t);
     return null != E && o.some((e) => E.roles.includes(e));

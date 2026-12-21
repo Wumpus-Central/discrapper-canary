@@ -6,8 +6,8 @@ var i = n(284009),
     l = n(803805),
     o = n(873298),
     d = n(506774),
-    u = n(73153),
-    c = n(626584),
+    c = n(73153),
+    u = n(626584),
     _ = n(256787),
     E = n(129230),
     f = n(927813);
@@ -21,10 +21,10 @@ var A = n(460288),
     T = n(652215);
 let S = "UserSettingsProtoLastWriteTimes";
 (Date.now(),
-    u.h.subscribe("CONNECTION_OPEN", () => {
+    c.h.subscribe("CONNECTION_OPEN", () => {
         Date.now();
     }),
-    u.h.subscribe("CONNECTION_CLOSED", () => {
+    c.h.subscribe("CONNECTION_CLOSED", () => {
         Date.now();
     }),
     "u" > typeof document &&
@@ -36,7 +36,7 @@ class N {
     beforeSendCallbacks = [];
     lastSendTime = 0;
     constructor(e, t) {
-        ((this.ProtoClass = e), (this.type = t), (this.logger = new c.A(this.ProtoClass.typeName)));
+        ((this.ProtoClass = e), (this.type = t), (this.logger = new u.A(this.ProtoClass.typeName)));
     }
     getEditInfo() {
         return I.A.getFullState()[this.type];
@@ -51,7 +51,7 @@ class N {
             s = (0, p.a)(a, t, r, this.ProtoClass, e);
         null != s &&
             (__OVERLAY__
-                ? u.h.dispatch({
+                ? c.h.dispatch({
                       type: "USER_SETTINGS_PROTO_ENQUEUE_UPDATE",
                       settings: { type: this.type, proto: s },
                       delaySeconds: n,
@@ -76,7 +76,7 @@ class N {
                 "Cannot edit user settings proto because we have not yet loaded the stored version from the DB",
             );
         !1 !== t.dispatch &&
-            u.h.dispatch({
+            c.h.dispatch({
                 type: "USER_SETTINGS_PROTO_UPDATE",
                 settings: { type: this.type, proto: e },
                 partial: !0,
@@ -127,7 +127,7 @@ class N {
                 this.getEditInfo().editInfo.cleanupFuncs.forEach((e) => e()));
             let i = (0, m.ii)(this.ProtoClass, n.settings);
             if (null == i) return;
-            u.h.dispatch({
+            c.h.dispatch({
                 type: "USER_SETTINGS_PROTO_UPDATE",
                 settings: { proto: i, type: this.type },
                 resetEditInfo: !0,
@@ -157,7 +157,7 @@ class N {
         }
     };
     dispatchChanges(e) {
-        u.h.dispatch({ type: "USER_SETTINGS_PROTO_UPDATE_EDIT_INFO", settings: { changes: e, type: this.type } });
+        c.h.dispatch({ type: "USER_SETTINGS_PROTO_UPDATE_EDIT_INFO", settings: { changes: e, type: this.type } });
     }
     saveLastSendTime() {
         let e = d.w.get(S) ?? {};
@@ -168,7 +168,7 @@ class N {
     }
     async loadIfNecessary(e) {
         if (__OVERLAY__)
-            return void u.h.dispatch({ type: "USER_SETTINGS_PROTO_LOAD_IF_NECESSARY", settingsType: this.type });
+            return void c.h.dispatch({ type: "USER_SETTINGS_PROTO_LOAD_IF_NECESSARY", settingsType: this.type });
         let { editInfo: t } = this.getEditInfo();
         if (e || (!t.loaded && !t.loading)) {
             (this.logger.log("Loading proto"), this.dispatchChanges({ loading: !0 }));
@@ -181,7 +181,7 @@ class N {
                 let i = h.A[this.type],
                     { proto: r, isDirty: s, cleanupFuncs: l } = (0, m.vI)(n, i);
                 return (
-                    await u.h.dispatch({
+                    await c.h.dispatch({
                         type: "USER_SETTINGS_PROTO_UPDATE",
                         settings: { type: this.type, proto: n },
                         resetEditInfo: s || e,

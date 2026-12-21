@@ -1,33 +1,33 @@
-var l = a(855986),
-    n = a(963027),
-    r = a(262763),
-    i = a(976860),
-    s = a(734057),
-    o = a(977997),
-    u = a(499211),
-    c = a(652215);
-a.d(
+var l = n(855986),
+    r = n(963027),
+    i = n(262763),
+    o = n(976860),
+    a = n(734057),
+    s = n(977997),
+    u = n(499211),
+    c = n(652215);
+n.d(
     t,
     {},
     {
         A: function (e, t) {
-            let a = (0, l.bG)([s.A], () => s.A.getChannel(t)),
-                { needSubscriptionToAccess: d } = (0, u.A)(a?.id);
-            if (null == a || d || a.isObfuscated()) return null;
-            let h = a.isGuildVocal();
+            let n = (0, l.bG)([a.A], () => a.A.getChannel(t)),
+                { needSubscriptionToAccess: d } = (0, u.A)(n?.id);
+            if (null == n || d || n.isObfuscated()) return null;
+            let C = n.isGuildVocal();
             return {
                 navigateToChannel: function () {
-                    null != a &&
-                        (h
-                            ? r.A.handleVoiceConnect({
-                                  channel: a,
-                                  connected: o.A.isInChannel(a.id),
+                    null != n &&
+                        (C
+                            ? i.A.handleVoiceConnect({
+                                  channel: n,
+                                  connected: s.A.isInChannel(n.id),
                                   needSubscriptionToAccess: !1,
                                   routeDirectlyToChannel: !0,
                               })
-                            : (0, i.pX)(c.BVt.CHANNEL(e, a.id)));
+                            : (0, o.pX)(c.BVt.CHANNEL(e, n.id)));
                 },
-                ariaLabel: (0, n.Ay)({ channel: a }),
+                ariaLabel: (0, r.Ay)({ channel: n }),
             };
         },
     },

@@ -7,8 +7,8 @@ var s = n(698441),
     l = n(432005),
     o = n(95701),
     d = n(734057),
-    u = n(71393),
-    c = n(4106),
+    c = n(71393),
+    u = n(4106),
     _ = n(596720),
     E = n(449e3),
     f = n(522606),
@@ -62,7 +62,7 @@ n.d(
         kx: async function (e, t, n, i) {
             let r = e.slice(t, n);
             if (0 === r.length) return;
-            c.A.loadHydratedAttempt((0, f.V)(t, n));
+            u.A.loadHydratedAttempt((0, f.V)(t, n));
             let a = r.filter((e) => null == i[e.id]),
                 s = a
                     .filter((e) => e.type === _.Mm.MESSAGE)
@@ -97,7 +97,7 @@ n.d(
                 o = a
                     .filter((e) => e.type === _.Mm.ACTIVITY)
                     .map((e) => ({ user_id: e.data.user_id, content_id: e.data.content_id }));
-            await c.A.fetchHydrated(t, n, { messageItems: [...s, ...l], activityItems: o });
+            await u.A.fetchHydrated(t, n, { messageItems: [...s, ...l], activityItems: o });
         },
         n$: h,
         px: function (e) {
@@ -156,7 +156,7 @@ n.d(
             }
             let i = d.A.getChannel(t);
             if (i?.nsfw) return !0;
-            let r = null != (n = i?.guild_id ?? n) ? u.A.getGuild(n) : null;
+            let r = null != (n = i?.guild_id ?? n) ? c.A.getGuild(n) : null;
             return r?.nsfwLevel === A.ftr.EXPLICIT || r?.nsfwLevel === A.ftr.AGE_RESTRICTED;
         },
     },

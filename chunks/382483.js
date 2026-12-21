@@ -5,13 +5,13 @@ var i = n(158390),
     l = n(927813),
     o = n(856383),
     d = n(385113),
-    u = n(652215);
-let c = new r.Zy(),
+    c = n(652215);
+let u = new r.Zy(),
     _ = new i.A(l.A.Millis.SECOND, l.A.Millis.MINUTE, !0);
 async function E() {
     s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_START" });
     try {
-        let e = await a.Bo.get({ url: u.Rsh.WIDGET_CONFIGS_FEATURED, rejectWithError: !0 });
+        let e = await a.Bo.get({ url: c.Rsh.WIDGET_CONFIGS_FEATURED, rejectWithError: !0 });
         (s.h.dispatch({
             type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS",
             applications: e.body.applications,
@@ -23,7 +23,7 @@ async function E() {
             s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_FAILURE" }),
             _.pending ||
                 _.fail(() => {
-                    c.one(void 0, E).catch(() => {});
+                    u.one(void 0, E).catch(() => {});
                 }),
             o.A.captureException(e),
             e
@@ -33,7 +33,7 @@ async function E() {
 async function f() {
     s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_START" });
     try {
-        let e = await a.Bo.get({ url: u.Rsh.WIDGET_CONFIGS_DEVELOPER, rejectWithError: !0 });
+        let e = await a.Bo.get({ url: c.Rsh.WIDGET_CONFIGS_DEVELOPER, rejectWithError: !0 });
         s.h.dispatch({
             type: "APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS",
             applications: e.body.applications,
@@ -54,7 +54,7 @@ n.d(
             let { force: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
             if (e) _.succeed();
             else if (d.A.getFeaturedFetchState() === d.e.SUCCESS || _.pending) return Promise.resolve();
-            return c.one(void 0, E, { force: e });
+            return u.one(void 0, E, { force: e });
         },
         i$: function () {
             let { force: e = !1 } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
@@ -73,7 +73,7 @@ n.d(
                               s.h.dispatch({ type: "APPLICATION_WIDGET_CONFIG_FETCH_START", applicationId: e });
                               try {
                                   let t = (
-                                      await a.Bo.get({ url: u.Rsh.APPLICATION_WIDGET_CONFIGS(e), rejectWithError: !0 })
+                                      await a.Bo.get({ url: c.Rsh.APPLICATION_WIDGET_CONFIGS(e), rejectWithError: !0 })
                                   ).body;
                                   s.h.dispatch({
                                       type: "APPLICATION_WIDGET_CONFIG_FETCH_SUCCESS",

@@ -5,7 +5,7 @@ var i = n(931093),
     l = n(597758),
     o = n(412260),
     d = n(818348);
-class u extends r.A {
+class c extends r.A {
     actions = {
         POST_CONNECTION_OPEN: this.onPostConnectionOpen.bind(this),
         EXPERIMENTS_FETCH_SUCCESS: this.onPostConnectionOpen.bind(this),
@@ -85,5 +85,5 @@ class u extends r.A {
         }
     }
 }
-let c = new u();
-n.d(t, {}, { A: c });
+let u = new c();
+n.d(t, {}, { A: u });

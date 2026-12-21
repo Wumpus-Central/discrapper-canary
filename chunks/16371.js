@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(508425),
     o = n(559949),
     d = n(855986),
-    u = n(602853),
-    c = n(646514),
+    c = n(602853),
+    u = n(646514),
     _ = n(84571),
     E = n(36075),
     f = n(834730),
@@ -33,7 +33,7 @@ function L(e) {
                 r = 0,
                 o = [],
                 d = [];
-            function u() {
+            function c() {
                 if (0 === d.length) return;
                 let e = d;
                 ((d = []),
@@ -44,18 +44,18 @@ function L(e) {
             return (
                 (0, O.p)(t).forEach((t, s) => {
                     y.lastIndex = 0;
-                    let c = y.test(t);
+                    let u = y.test(t);
                     if (0 === t.trim().length) {
-                        (u(), o.push((0, i.jsx)("span", { children: t }, `space-${s}`)));
+                        (c(), o.push((0, i.jsx)("span", { children: t }, `space-${s}`)));
                         return;
                     }
-                    let _ = null != l && l.length > 0 && !c ? l[e % l.length] : void 0,
+                    let _ = null != l && l.length > 0 && !u ? l[e % l.length] : void 0,
                         E = null != _ ? { color: _ } : void 0;
-                    (null == a || c || (E = { ...E, "--custom-letter-index": r }),
-                        d.push((0, i.jsx)("span", { className: c ? n : a, style: E, children: t }, s)),
-                        !c && (e++, r++));
+                    (null == a || u || (E = { ...E, "--custom-letter-index": r }),
+                        d.push((0, i.jsx)("span", { className: u ? n : a, style: E, children: t }, s)),
+                        !u && (e++, r++));
                 }),
-                u(),
+                c(),
                 o
             );
         }, [t, l, n, a, s]);
@@ -86,7 +86,7 @@ let v = [o.x.CHERRY_BOMB, o.x.CHICLE],
             U = (0, b.a)({ displayNameStyles: n }),
             { useReducedMotion: w } = (0, d.cf)([A.Ay], () => ({ useReducedMotion: A.Ay.useReducedMotion })),
             G = (0, T.W)({ location: "UserNameWithEffects" }),
-            x = (0, u.r)(c.A.colors.BACKGROUND_BASE_LOW).hex(),
+            x = (0, c.r)(u.A.colors.BACKGROUND_BASE_LOW).hex(),
             k = n?.effectId ?? l.z.SOLID,
             F = (0, _.O)(t),
             B = (0, E.CR)(F, k === l.z.TOON ? D.Zg : void 0),

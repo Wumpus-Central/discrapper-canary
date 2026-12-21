@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(815807),
     o = n(46653),
     d = n(734057),
-    u = n(994500),
-    c = n(652215);
+    c = n(994500),
+    u = n(652215);
 class _ {
     isIndexing = !1;
     isHistoricalIndexing = !1;
@@ -90,18 +90,18 @@ function m(e) {
     let { type: t, messageId: n, userId: i, emoji: r, channelId: a } = e;
     if (!(0, l.vp)(e)) return !1;
     let s = o.default.getId() === i,
-        u = d.A.getBasicChannel(a)?.type === c.rbe.DM;
+        c = d.A.getBasicChannel(a)?.type === u.rbe.DM;
     return p(n, (n) => {
         let { reactionType: i } = e;
         return "MESSAGE_REACTION_ADD" === t
-            ? n.addReaction(r, s, { colors: e.colors, reactionType: i, isDMChannel: u })
+            ? n.addReaction(r, s, { colors: e.colors, reactionType: i, isDMChannel: c })
             : n.removeReaction(r, s, i);
     });
 }
 class g extends i.Ay.Store {
     static displayName = "SearchMessageStore";
     initialize() {
-        this.waitFor(o.default, d.A, u.A);
+        this.waitFor(o.default, d.A, c.A);
     }
     getMessage(e) {
         return f.get(e);

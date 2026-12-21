@@ -8,6 +8,6 @@ let a = new Set(["iPad", "Kindle", "Kindle Fire", "Nook", "PlayBook"]),
         window?.navigator?.maxTouchPoints > 1,
     o = a.has(r().product ?? "") || l,
     d = !o && s.has(r()?.os?.family ?? ""),
-    u = r()?.os?.family === "iOS",
-    c = r()?.os?.family === "Android";
-n.d(t, {}, { Ct: c, Fr: d, KY: u, v1: o });
+    c = r()?.os?.family === "iOS",
+    u = r()?.os?.family === "Android";
+n.d(t, {}, { Ct: u, Fr: d, KY: c, v1: o });

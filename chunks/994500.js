@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(287809),
     o = n(652215),
     d = n(235627);
-let u = new Map(),
-    c = {},
+let c = new Map(),
+    u = {},
     _ = {},
     E = {},
     f = new Set(),
@@ -43,15 +43,15 @@ function D(e) {
 }
 let v = new Map();
 function P(e, t) {
-    let n = u.get(e);
+    let n = c.get(e);
     if (n === t) return;
-    (null != n && v.get(n)?.delete(e), u.set(e, t));
+    (null != n && v.get(n)?.delete(e), c.set(e, t));
     let i = v.get(t);
     (null != i ? i.add(e) : v.set(t, new Set([e])), O(n), O(t));
 }
 function M(e) {
-    let t = u.get(e);
-    null != t && (u.delete(e), v.get(t)?.delete(e), O(t));
+    let t = c.get(e);
+    null != t && (c.delete(e), v.get(t)?.delete(e), O(t));
 }
 function U() {
     ((T = f.size), (S = h.size), (g = Math.max((v.get(o.eA$.PENDING_INCOMING)?.size ?? 0) - T - S, 0)), p++);
@@ -62,7 +62,7 @@ class w extends i.Ay.Store {
         this.waitFor(l.default);
     }
     isFriend(e) {
-        return null != e && u.get(e) === o.eA$.FRIEND;
+        return null != e && c.get(e) === o.eA$.FRIEND;
     }
     isBlockedOrIgnored(e) {
         return this.isBlocked(e) || this.isIgnored(e);
@@ -71,10 +71,10 @@ class w extends i.Ay.Store {
         return this.isBlockedForMessage(e) || this.isIgnoredForMessage(e);
     }
     isBlocked(e) {
-        return null != e && u.get(e) === o.eA$.BLOCKED;
+        return null != e && c.get(e) === o.eA$.BLOCKED;
     }
     isBlockedForMessage(e) {
-        if (null != e.author && u.get(e.author.id) === o.eA$.BLOCKED) return !0;
+        if (null != e.author && c.get(e.author.id) === o.eA$.BLOCKED) return !0;
         if (e instanceof s.Ay) {
             if (this.isBlocked(e.interactionMetadata?.user?.id)) return !0;
         } else if (this.isBlocked(e.interaction_metadata?.user?.id)) return !0;
@@ -82,7 +82,7 @@ class w extends i.Ay.Store {
         return null != t && (0, a.e7)(t).some((e) => this.isBlocked(e));
     }
     isIgnored(e) {
-        return null != e && u.get(e) !== o.eA$.BLOCKED && A.has(e);
+        return null != e && c.get(e) !== o.eA$.BLOCKED && A.has(e);
     }
     isIgnoredForMessage(e) {
         if (null != e.author && this.isIgnored(e.author.id)) return !0;
@@ -93,7 +93,7 @@ class w extends i.Ay.Store {
         return null != t && (0, a.e7)(t).some((e) => this.isIgnored(e));
     }
     isUnfilteredPendingIncoming(e) {
-        return u.get(e) === o.eA$.PENDING_INCOMING && !this.isSpam(e) && !this.isIgnored(e);
+        return c.get(e) === o.eA$.PENDING_INCOMING && !this.isSpam(e) && !this.isIgnored(e);
     }
     getPendingCount() {
         return g;
@@ -111,10 +111,10 @@ class w extends i.Ay.Store {
         return v.get(o.eA$.FRIEND)?.size ?? 0;
     }
     getRelationshipCount() {
-        return u.size;
+        return c.size;
     }
     getMutableRelationships() {
-        return u;
+        return c;
     }
     getVersion() {
         return p;
@@ -123,11 +123,11 @@ class w extends i.Ay.Store {
         return f.has(e);
     }
     getRelationshipType(e) {
-        let t = u.get(e);
+        let t = c.get(e);
         return null != t ? t : o.eA$.NONE;
     }
     getNickname(e) {
-        return c[e];
+        return u[e];
     }
     getSince(e) {
         return _[e];
@@ -165,9 +165,9 @@ class w extends i.Ay.Store {
 }
 let G = new w(r.h, {
     CONNECTION_OPEN: function (e) {
-        (u.clear(),
+        (c.clear(),
             v.clear(),
-            (c = {}),
+            (u = {}),
             (_ = {}),
             (E = {}),
             A.clear(),
@@ -178,7 +178,7 @@ let G = new w(r.h, {
             (m = {}),
             e.relationships.forEach((e) => {
                 (P(e.id, e.type),
-                    null != e.nickname && (c[e.id] = e.nickname),
+                    null != e.nickname && (u[e.id] = e.nickname),
                     null != e.since && (_[e.id] = e.since),
                     null != e.note && (E[e.id] = e.note),
                     e.is_spam_request && f.add(e.id),
@@ -189,13 +189,13 @@ let G = new w(r.h, {
             U());
     },
     OVERLAY_INITIALIZE: function (e) {
-        for (let [t, n] of (u.clear(), v.clear(), y(), e.relationships)) P(t, n);
+        for (let [t, n] of (c.clear(), v.clear(), y(), e.relationships)) P(t, n);
         (L(), U());
     },
     RELATIONSHIP_ADD: function (e) {
-        let t = u.get(e.relationship.id);
+        let t = c.get(e.relationship.id);
         (P(e.relationship.id, e.relationship.type),
-            null != e.relationship.nickname && (c = { ...c, [e.relationship.id]: e.relationship.nickname }),
+            null != e.relationship.nickname && (u = { ...u, [e.relationship.id]: e.relationship.nickname }),
             null != e.relationship.since && (_ = { ..._, [e.relationship.id]: e.relationship.since }),
             null != e.relationship.note && (E = { ...E, [e.relationship.id]: e.relationship.note }),
             null != e.relationship.originApplicationId &&
@@ -215,7 +215,7 @@ let G = new w(r.h, {
     },
     RELATIONSHIP_REMOVE: function (e) {
         (M(e.relationship.id),
-            null != c[e.relationship.id] && ((c = { ...c }), delete c[e.relationship.id]),
+            null != u[e.relationship.id] && ((u = { ...u }), delete u[e.relationship.id]),
             null != _[e.relationship.id] && ((_ = { ..._ }), delete _[e.relationship.id]),
             null != E[e.relationship.id] && ((E = { ...E }), delete E[e.relationship.id]),
             null != I[e.relationship.id] && ((I = { ...I }), delete I[e.relationship.id]),
@@ -229,7 +229,7 @@ let G = new w(r.h, {
         let { relationship: t } = e;
         (P(t.id, t.type),
             null == t.since ? delete _[t.id] : (_[t.id] = t.since),
-            null == t.nickname ? delete c[t.id] : (c[t.id] = t.nickname),
+            null == t.nickname ? delete u[t.id] : (u[t.id] = t.nickname),
             null == t.note ? delete E[t.id] : (E[t.id] = t.note),
             t.isSpamRequest ? f.add(t.id) : f.delete(t.id),
             null != m[t.id] && delete m[t.id],
@@ -241,8 +241,8 @@ let G = new w(r.h, {
     RELATIONSHIP_PENDING_INCOMING_REMOVED: function (e) {
         let { filters: t } = e,
             n = !1;
-        for (let e of u.keys())
-            u.get(e) === o.eA$.PENDING_INCOMING &&
+        for (let e of c.keys())
+            c.get(e) === o.eA$.PENDING_INCOMING &&
                 (null == t ||
                     0 === t.length ||
                     (t.includes(d.w.SPAM) && f.has(e)) ||
@@ -253,7 +253,7 @@ let G = new w(r.h, {
     },
     RELATIONSHIP_IGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;
-        (b(t), u.get(t) === o.eA$.PENDING_INCOMING && h.add(t), L(), U());
+        (b(t), c.get(t) === o.eA$.PENDING_INCOMING && h.add(t), L(), U());
     },
     RELATIONSHIP_UNIGNORE_USER_SUCCESS: function (e) {
         let { userId: t } = e;

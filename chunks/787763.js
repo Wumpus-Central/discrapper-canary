@@ -6,8 +6,8 @@ var r = n(435558),
     l = n.n(s),
     o = n(989441),
     d = n(167789),
-    u = n(855986),
-    c = n(506774),
+    c = n(855986),
+    u = n(506774),
     _ = n(73153),
     E = n(56562),
     f = n(306044),
@@ -114,8 +114,8 @@ let W = new A.A("RunningGameStore"),
     el = null,
     eo = [],
     ed = {},
-    eu = {},
-    ec = { gamesSeen: [], gameOverrides: {}, enableOverlay: {}, enableOverlayV3: {}, enableDetection: {} },
+    ec = {},
+    eu = { gamesSeen: [], gameOverrides: {}, enableOverlay: {}, enableOverlayV3: {}, enableDetection: {} },
     e_ = function () {},
     eE = null,
     ef = null,
@@ -234,18 +234,18 @@ function eF(e) {
     }
     let o = (0, k.T6)() && !n,
         d = ew("id" in (t = l ?? s) ? (t.id ?? null) : (b.A.findGame(t)?.id ?? null)),
-        u = g.x.legacyEnabled,
-        c = o && !d,
-        _ = ec.enableOverlay[eM(s)],
-        E = ec.enableOverlayV3[eM(s)];
+        c = g.x.legacyEnabled,
+        u = o && !d,
+        _ = eu.enableOverlay[eM(s)],
+        E = eu.enableOverlayV3[eM(s)];
     if (null != _ || null != E) {
-        let e = null != E ? E : c,
+        let e = null != E ? E : u,
             t = e ? S.Ue.OutOfProcess : S.Ue.Hook;
         return {
             source: e && !d ? S.yp.OOP_DEFAULT : S.yp.USER_OVERRIDE,
             enabledOOP: e,
-            enabledLegacy: null != _ ? _ : u,
-            overlayMethod: c ? t : S.Ue.Hook,
+            enabledLegacy: null != _ ? _ : c,
+            overlayMethod: u ? t : S.Ue.Hook,
             reason: "Enabled from persistent",
         };
     }
@@ -258,27 +258,27 @@ function eF(e) {
             source: e && !d ? S.yp.OOP_DEFAULT_DATABASE : S.yp.DATABASE,
             enabledOOP: e,
             enabledLegacy: t,
-            overlayMethod: c ? n : S.Ue.Hook,
+            overlayMethod: u ? n : S.Ue.Hook,
             reason: "Enabled from game record",
         };
     }
     return {
         source: S.yp.DEFAULT,
-        enabledOOP: c,
+        enabledOOP: u,
         enabledLegacy: !1,
-        overlayMethod: c ? S.Ue.OutOfProcess : S.Ue.Disabled,
+        overlayMethod: u ? S.Ue.OutOfProcess : S.Ue.Disabled,
         reason: "Default enablement",
     };
 }
 function eB(e) {
-    let t = ec.enableDetection[eM(e)] ?? (null != e.processGame ? ec.enableDetection[eM((0, H.Un)(e))] : void 0);
+    let t = eu.enableDetection[eM(e)] ?? (null != e.processGame ? eu.enableDetection[eM((0, H.Un)(e))] : void 0);
     return null == t || t;
 }
 function eV(e) {
     return !e.hidden && eB(e);
 }
 function eH() {
-    c.w.set(Y, ec);
+    u.w.set(Y, eu);
 }
 function ej(e, t, n, i) {
     let r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : p.A,
@@ -290,8 +290,8 @@ function ej(e, t, n, i) {
                     : " ",
             overlay: (function (e) {
                 let t = (0, H.Un)(e),
-                    n = ec.enableOverlay[eM(t)],
-                    i = ec.enableOverlayV3[eM(t)];
+                    n = eu.enableOverlay[eM(t)],
+                    i = eu.enableOverlayV3[eM(t)];
                 if (null != n || null != i) return n ?? i;
                 let r = eF(t);
                 return r.enabledLegacy || r.enabledOOP;
@@ -326,19 +326,19 @@ function eW() {
 }
 function eY() {
     if (!__OVERLAY__ && x.isPlatformEmbedded) {
-        let e = [...J, ...a().values(ec.gameOverrides)];
+        let e = [...J, ...a().values(eu.gameOverrides)];
         O.Ay.setGameCandidateOverrides(e);
     }
 }
 function eK(e, t) {
-    let n = ec.gameOverrides[e];
-    null != n && ((ec.gameOverrides[t] = n), delete ec.gameOverrides[e]);
-    let i = ec.enableOverlay[e];
-    null != i && ((ec.enableOverlay[t] = i), delete ec.enableOverlay[e]);
-    let r = ec.enableOverlayV3[e];
-    null != r && ((ec.enableOverlayV3[t] = r), delete ec.enableOverlayV3[e]);
-    let a = ec.enableDetection[e];
-    null != a && ((ec.enableDetection[t] = a), delete ec.enableDetection[e]);
+    let n = eu.gameOverrides[e];
+    null != n && ((eu.gameOverrides[t] = n), delete eu.gameOverrides[e]);
+    let i = eu.enableOverlay[e];
+    null != i && ((eu.enableOverlay[t] = i), delete eu.enableOverlay[e]);
+    let r = eu.enableOverlayV3[e];
+    null != r && ((eu.enableOverlayV3[t] = r), delete eu.enableOverlayV3[e]);
+    let a = eu.enableDetection[e];
+    null != a && ((eu.enableDetection[t] = a), delete eu.enableDetection[e]);
 }
 function e$(e) {
     null != e &&
@@ -350,25 +350,25 @@ function e$(e) {
                     let t = es.get(e.pid);
                     null != t &&
                         (es.delete(e.pid),
-                        (ec.gamesSeen = ec.gamesSeen.filter((e) => null != e.processGame || eM(e) !== t)));
+                        (eu.gamesSeen = eu.gamesSeen.filter((e) => null != e.processGame || eM(e) !== t)));
                 })(e),
                 !(function (e) {
                     if (
                         e.distributor !== o.D.STEAM ||
-                        ec.gamesSeen.some((t) => t.name === e.name || (null != t.id && t.id === e.id))
+                        eu.gamesSeen.some((t) => t.name === e.name || (null != t.id && t.id === e.id))
                     )
                         return;
-                    let t = ec.gamesSeen.find(
+                    let t = eu.gamesSeen.find(
                         (t) =>
                             null == t.id && null == t.distributor && null == t.processGame && t.exePath === e.exePath,
                     );
                     null != t && (eK(eM(t), eM(e)), (t.name = e.name), (t.id = e.id));
                 })(e),
-                ec.gamesSeen.some((t) => {
+                eu.gamesSeen.some((t) => {
                     if (t.name === e.name || (null != t.id && t.id === e.id)) {
                         if (e.lastFocused) {
                             t.lastFocused = e.lastFocused;
-                            let n = null == e.processGame ? ec.gameOverrides[eM(e)] : null;
+                            let n = null == e.processGame ? eu.gameOverrides[eM(e)] : null;
                             null != n && (n.lastFocused = e.lastFocused);
                         }
                         return (
@@ -386,7 +386,7 @@ function e$(e) {
             else {
                 let t;
                 if (e.hidden) return;
-                (ec.gamesSeen.unshift(
+                (eu.gamesSeen.unshift(
                     ((t = { exePath: e.exePath, cmdLine: e.cmdLine, lastFocused: e.lastFocused }),
                     null != e.id && (t.id = e.id),
                     null != e.nativeProcessObserverId && (t.nativeProcessObserverId = e.nativeProcessObserverId),
@@ -402,13 +402,13 @@ function e$(e) {
                     "number" == typeof e.pid && null == e.processGame && es.set(e.pid, eM(e)));
             }
         }),
-        ec.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
+        eu.gamesSeen.sort((e, t) => t.lastFocused - e.lastFocused),
         eH(),
         w.A.setRecentGames(ez().map((e) => ej(e, eJ, b.A, D.A))));
 }
 function ez() {
-    let e = a().values(ec.gameOverrides);
-    return ec.gamesSeen.filter((e) => void 0 === ec.gameOverrides[eM(e)]).concat(e);
+    let e = a().values(eu.gameOverrides);
+    return eu.gamesSeen.filter((e) => void 0 === eu.gameOverrides[eM(e)]).concat(e);
 }
 if (K) {
     let e,
@@ -445,22 +445,22 @@ if (K) {
                         for (let t of (o !== eA &&
                             ((eA = o), _.h.dispatch({ type: "RUNNING_STREAMER_TOOLS_CHANGE", count: eA })),
                         (ee = null != et ? [et, ...e] : e))) {
-                            let e = ec.gameOverrides[eM(t)];
-                            e?.add === !0 && t.hidden && ((eu[eM(t)] = !0), (t.hidden = !1));
+                            let e = eu.gameOverrides[eM(t)];
+                            e?.add === !0 && t.hidden && ((ec[eM(t)] = !0), (t.hidden = !1));
                         }
                         ((en = l), (eo = a), (i = s), eP(), (el = en.length > 0 ? en[0] : null));
                         let d = [];
                         for (let e of en) e.pid in em || ((em[e.pid] = e), d.push(e));
-                        let u = [];
+                        let c = [];
                         for (let e of Object.values(em))
-                            en.some((t) => t.pid === e.pid) || (u.push(e), delete em[e.pid]);
+                            en.some((t) => t.pid === e.pid) || (c.push(e), delete em[e.pid]);
                         (W.info("Running Non-Games Changed", {
                             runningNonGames: en,
                             added: d,
-                            removed: u,
+                            removed: c,
                             previousNonGames: em,
                         }),
-                            _.h.dispatch({ type: "RUNNING_NON_GAMES_CHANGE", nonGames: en, added: d, removed: u }));
+                            _.h.dispatch({ type: "RUNNING_NON_GAMES_CHANGE", nonGames: en, added: d, removed: c }));
                     },
                     v.default.getCurrentUser()?.id,
                 ),
@@ -497,28 +497,28 @@ function eX(e, t) {
 function eq() {
     h.A.hasLoadedExperiments && $.length > 0 && (e$($), ($ = []));
 }
-class eQ extends u.Ay.Store {
+class eQ extends c.Ay.Store {
     static displayName = "RunningGameStore";
     initialize() {
-        let e = c.w.get(Y) ?? {
+        let e = u.w.get(Y) ?? {
             gamesSeen: [],
             gameOverrides: {},
             enableOverlay: {},
             enableOverlayV3: {},
             enableDetection: {},
         };
-        ec.gameOverrides = {};
+        eu.gameOverrides = {};
         let t = !1;
         if (
             (a()
                 .values(e.gameOverrides ?? {})
                 .forEach((e) => {
                     let t = eM(e);
-                    (0, L.n1)(e) || (ec.gameOverrides[t] = e);
+                    (0, L.n1)(e) || (eu.gameOverrides[t] = e);
                 }),
-            (ec.enableOverlay = e.enableOverlay ?? {}),
-            (ec.enableOverlayV3 = e.enableOverlayV3 ?? {}),
-            (ec.enableDetection = e.enableDetection ?? {}),
+            (eu.enableOverlay = e.enableOverlay ?? {}),
+            (eu.enableOverlayV3 = e.enableOverlayV3 ?? {}),
+            (eu.enableDetection = e.enableDetection ?? {}),
             eY(),
             Array.isArray(e.gamesSeen))
         )
@@ -604,7 +604,7 @@ class eQ extends u.Ay.Store {
         return K;
     }
     getCandidateGames() {
-        return Z.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === ec.gameOverrides[eM(e)]);
+        return Z.filter((e) => e.hidden || null == e.id).filter((e) => void 0 === eu.gameOverrides[eM(e)]);
     }
     isGamesSeenLoaded() {
         return 0 === $.length;
@@ -625,16 +625,16 @@ class eQ extends u.Ay.Store {
         return (t && n.sort((e, t) => t.lastFocused - e.lastFocused), n);
     }
     getSeenGameByName(e) {
-        return ec.gamesSeen.find((t) => null != t.name && t.name.toLowerCase() === e.toLowerCase());
+        return eu.gamesSeen.find((t) => null != t.name && t.name.toLowerCase() === e.toLowerCase());
     }
     isObservedAppRunning(e) {
         return eo.some((t) => t.name === e);
     }
     getOverrides() {
-        return Object.values(ec.gameOverrides);
+        return Object.values(eu.gameOverrides);
     }
     getOverrideForGame(e) {
-        return null == e.processGame ? ec.gameOverrides[eM(e)] : void 0;
+        return null == e.processGame ? eu.gameOverrides[eM(e)] : void 0;
     }
     getOverlayEnabledForGame(e) {
         let t = (0, H.Un)(e);
@@ -699,10 +699,10 @@ let eJ = new eQ(_.h, {
             if (null == i) {
                 let e = Z.find((e) => e.pid === n);
                 if (null == e) return;
-                (((i = { ...e }).hidden = !1), ee.push(i), (eu[(t = eM(i))] = !0));
-            } else ((t = eM(i)), i.hidden && (eu[t] = !0), (i.hidden = !1));
+                (((i = { ...e }).hidden = !1), ee.push(i), (ec[(t = eM(i))] = !0));
+            } else ((t = eM(i)), i.hidden && (ec[t] = !0), (i.hidden = !1));
             ((null == i.lastFocused || 0 === i.lastFocused) && (i.lastFocused = Math.floor(Date.now() / 1e3)),
-                (ec.gameOverrides[t] = { ...i, add: !0 }),
+                (eu.gameOverrides[t] = { ...i, add: !0 }),
                 e$(ee),
                 eY(),
                 eH(),
@@ -711,10 +711,10 @@ let eJ = new eQ(_.h, {
         RUNNING_GAME_TOGGLE_OVERLAY: function (e) {
             let { game: t, newLegacyOverlayEnabledValue: n, newOverlayV3EnabledValue: i } = e,
                 r = (0, H.Un)(t),
-                a = n !== ec.enableOverlay[eM(r)],
-                s = i !== ec.enableOverlayV3[eM(r)];
-            (a && (ec.enableOverlay[eM(r)] = n),
-                s && null != i && (ec.enableOverlayV3[eM(r)] = i),
+                a = n !== eu.enableOverlay[eM(r)],
+                s = i !== eu.enableOverlayV3[eM(r)];
+            (a && (eu.enableOverlay[eM(r)] = n),
+                s && null != i && (eu.enableOverlayV3[eM(r)] = i),
                 eH(),
                 !__OVERLAY__ &&
                     null != (null != r.id ? b.A.getDetectableGame(r.id) : null) &&
@@ -724,7 +724,7 @@ let eJ = new eQ(_.h, {
         RUNNING_GAME_TOGGLE_DETECTION: function (e) {
             let { game: t } = e,
                 n = eB(t);
-            ((ec.enableDetection[eM(t)] = !n),
+            ((eu.enableDetection[eM(t)] = !n),
                 eH(),
                 eD(),
                 M.default.track(j.HAw.USER_SETTINGS_GAME_DETECTION_TOGGLE, { enabled: !n }));
@@ -732,7 +732,7 @@ let eJ = new eQ(_.h, {
         RUNNING_GAME_EDIT_NAME: function (e) {
             if (null != e.game.processGame) return !1;
             let t = eM(e.game),
-                n = ec.gameOverrides[t];
+                n = eu.gameOverrides[t];
             if (null == n) {
                 var i;
                 (n = {
@@ -744,12 +744,12 @@ let eJ = new eQ(_.h, {
             }
             n.name = e.newName;
             let r = eM(n);
-            (delete ec.gameOverrides[t],
-                (ec.gameOverrides[r] = n),
-                eR(ec.enableOverlay, t, r),
-                eR(ec.enableDetection, t, r),
-                eR(eu, t, r),
-                ec.gamesSeen.forEach((n) => {
+            (delete eu.gameOverrides[t],
+                (eu.gameOverrides[r] = n),
+                eR(eu.enableOverlay, t, r),
+                eR(eu.enableDetection, t, r),
+                eR(ec, t, r),
+                eu.gamesSeen.forEach((n) => {
                     eM(n) === t && (n.name = e.newName);
                 }));
             let a = !1;
@@ -762,15 +762,15 @@ let eJ = new eQ(_.h, {
         },
         RUNNING_GAME_DELETE_ENTRY: function (e) {
             let t = eM(e.game);
-            (delete ec.gameOverrides[t],
-                delete ec.enableOverlay[t],
-                delete ec.enableDetection[t],
-                (ec.gamesSeen = ec.gamesSeen.filter((e) => eM(e) !== t)),
-                eu[t] &&
+            (delete eu.gameOverrides[t],
+                delete eu.enableOverlay[t],
+                delete eu.enableDetection[t],
+                (eu.gamesSeen = eu.gamesSeen.filter((e) => eM(e) !== t)),
+                ec[t] &&
                     (ee.forEach((e) => {
                         t === eM(e) && (e.hidden = !0);
                     }),
-                    delete eu[t]),
+                    delete ec[t]),
                 ee.some((e) => eM(e) === t) && eP(),
                 eY(),
                 eH());

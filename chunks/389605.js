@@ -42,7 +42,7 @@ class l extends a.A {
 }
 var o = n(981088),
     d = n(367888);
-class u extends a.A {
+class c extends a.A {
     userId;
     subscriptionId;
     oldCurrency;
@@ -53,7 +53,7 @@ class u extends a.A {
     expectedChargeTime;
     priceChangeId;
     static createFromServer(e) {
-        return new u({
+        return new c({
             userId: e.user_id,
             subscriptionId: e.subscription_id,
             oldCurrency: e.old_currency,
@@ -90,7 +90,7 @@ class u extends a.A {
         return this.expectedChargeTime > new Date().toISOString();
     }
 }
-var c = n(723702),
+var u = n(723702),
     _ = n(474090),
     E = n(570221),
     f = n(652215),
@@ -165,7 +165,7 @@ class I extends a.A {
             userId: e.user_id,
             ...(null != e.latest_invoice ? { latestInvoice: E.A.createInvoiceFromServer(e.latest_invoice) } : {}),
             eligiblePaymentGateways: e.eligible_payment_gateways ?? null,
-            priceChange: null != e.price_change ? u.createFromServer(e.price_change) : null,
+            priceChange: null != e.price_change ? c.createFromServer(e.price_change) : null,
             giftSubscription:
                 null == (t = e.gift_subscription)
                     ? t
@@ -268,7 +268,7 @@ class I extends a.A {
         return this.isPurchasedViaApple || this.isPurchasedViaGoogle;
     }
     get isOnPlatformMatchingExternalPaymentGateway() {
-        return (this.isPurchasedViaApple && (0, c.un)()) || (this.isPurchasedViaGoogle && (0, o.xv)());
+        return (this.isPurchasedViaApple && (0, u.un)()) || (this.isPurchasedViaGoogle && (0, o.xv)());
     }
     get hasExternalPlanChange() {
         return (

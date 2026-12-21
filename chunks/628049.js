@@ -20,7 +20,7 @@ let l =
             : "staging" === window.GLOBAL_ENV.PROJECT_ENV
               ? "1458563423670501376"
               : "2";
-class u {
+class c {
     static FEATURED_PRODUCT_ID =
         "production" === window.GLOBAL_ENV.PROJECT_ENV ? "1497100850261131334" : "1497097140001046528";
     static FEATURED_GAME_ID =
@@ -29,7 +29,7 @@ class u {
     static SECOND_GAME_NAME = "Factorio";
     static THIRD_GAME_NAME = "V Rising";
 }
-let c = {
+let u = {
         [r.X.SHOCKBYTE]:
             window.GLOBAL_ENV.RELEASE_CHANNEL === a.B.STAGING
                 ? "https://purple-prod.shockbyte.dev/support"
@@ -43,7 +43,7 @@ n.d(
         FG: o,
         HS: s,
         LC: d,
-        Yh: u,
+        Yh: c,
         ZN: {
             steps: {
                 "select-game": { onBack: { type: "close" }, onNext: { type: "go-to-step", step: "server-settings" } },
@@ -52,6 +52,6 @@ n.d(
         },
         eh: _,
         q4: l,
-        qb: c,
+        qb: u,
     },
 );

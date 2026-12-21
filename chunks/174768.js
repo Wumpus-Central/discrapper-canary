@@ -6,8 +6,8 @@ var r = n(435558),
     l = n(506774),
     o = n(73153),
     d = n(662090),
-    u = n(280157),
-    c = n(243264),
+    c = n(280157),
+    u = n(243264),
     _ = n(455234),
     E = n(940382),
     f = n(863005),
@@ -59,7 +59,7 @@ function K() {
     ((x = S.A.getGuildCount() >= 3 || a().size(p.A.getMutablePrivateChannels()) >= 20), (H = []));
 }
 function $(e) {
-    let t = (0, u.A)(e);
+    let t = (0, c.A)(e);
     if (null == t) return null;
     if (M(k)) {
         if (t.type !== d.rD.USER) return null;
@@ -149,7 +149,7 @@ function q(e, t) {
                                       N.A.can(D.xBc.VIEW_CHANNEL, t.record)) &&
                                   (s.push(t), a.size < 3 && a.add(j[e]));
                           }
-                          let u =
+                          let c =
                               ((e = (e) => e === i || a.has(e)),
                               (t = []),
                               m.A.getRecentlyEditedDrafts(m.C.ChannelMessage).forEach((n) => {
@@ -166,13 +166,13 @@ function q(e, t) {
                                   }
                               }),
                               t);
-                          if (u.length > 0)
-                              for (let e of (r.push((0, d.jF)(v.intl.string(v.t["4B63jZ"]))), u))
+                          if (c.length > 0)
+                              for (let e of (r.push((0, d.jF)(v.intl.string(v.t["4B63jZ"]))), c))
                                   (a.add(e.channelId), r.push(e.record));
-                          let c = C.Ay.getMentionChannelIds().filter((e) => e !== i && !a.has(e)),
+                          let u = C.Ay.getMentionChannelIds().filter((e) => e !== i && !a.has(e)),
                               E = [];
-                          for (let e = c.length - 1; e >= 0; e--) {
-                              let t = c[e];
+                          for (let e = u.length - 1; e >= 0; e--) {
+                              let t = u[e];
                               if (null == t) continue;
                               let n = $(t);
                               null != n && E.push({ channelId: t, result: n });
@@ -272,7 +272,7 @@ class Z extends s.Ay.PersistedStore {
     static displayName = "QuickSwitcherStore";
     static persistKey = "QuickSwitcherStore";
     initialize(e) {
-        (this.waitFor(f.A, h.default, I.Ay, p.A, m.A, c.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, A.A, y.Ay),
+        (this.waitFor(f.A, h.default, I.Ay, p.A, m.A, u.A, g.A, T.Ay, S.A, N.A, C.Ay, O.Ay, R.A, A.A, y.Ay),
             this.syncWith([A.A], () => !0),
             (G = l.w.get(P) || !1),
             (j = e?.channelHistory ?? []));

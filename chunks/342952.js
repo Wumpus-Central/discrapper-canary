@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(435558),
     o = n.n(l),
     d = n(866665),
-    u = n(834730),
-    c = n(140735),
+    c = n(834730),
+    u = n(140735),
     _ = n(95362),
     E = n(939249),
     f = n(97808),
@@ -40,23 +40,23 @@ function O(e) {
             guildId: r,
             channelId: a,
             size: l = T._3.SIZE_24,
-            shouldShowOverflowCount: u,
-            disableUsernameTooltip: c,
+            shouldShowOverflowCount: c,
+            disableUsernameTooltip: u,
         } = e,
         _ = C(l),
-        E = u ? n - 1 : Math.min(t.length, n),
+        E = c ? n - 1 : Math.min(t.length, n),
         A = E - 1,
         h = o()(t)
             .take(E)
             .map((e, t) => {
                 let n = m.Ay.getNickname(r, a, e) ?? g.Ay.getName(e),
-                    o = s()(N.my, _, t === A && !u && N.NE),
+                    o = s()(N.my, _, t === A && !c && N.NE),
                     E = (0, i.jsx)(f.eu, { src: e.getAvatarURL(r, (0, T.FT)(l)), size: l, "aria-hidden": !0 });
                 return (0, i.jsx)(
                     "li",
                     {
                         className: o,
-                        children: c
+                        children: u
                             ? (0, i.jsx)("span", { role: "img", "aria-label": n, children: E })
                             : (0, i.jsx)(d.m, {
                                   text: n,
@@ -88,12 +88,12 @@ function R(e) {
                         return "body-xs/medium";
                 }
             })(a);
-    return (0, i.jsxs)(u.E, {
+    return (0, i.jsxs)(c.E, {
         variant: d,
         color: r,
         className: s()(N.ju, o, l),
         children: [
-            (0, i.jsx)(c.A, { children: S.intl.formatToPlainString(S.t.RGr9tj, { count: t }) }),
+            (0, i.jsx)(u.A, { children: S.intl.formatToPlainString(S.t.RGr9tj, { count: t }) }),
             (0, i.jsx)("span", { "aria-hidden": !0, children: t > 99 ? ">99" : `+${t}` }),
         ],
     });
@@ -109,8 +109,8 @@ function y(e) {
             overflowCountColor: o = "interactive-text-default",
             hideOverflowCount: d = !1,
         } = e,
-        u = t.length - n,
-        c = u > 0 && !d;
+        c = t.length - n,
+        u = c > 0 && !d;
     return t.length <= 0
         ? null
         : (0, i.jsxs)(i.Fragment, {
@@ -121,10 +121,10 @@ function y(e) {
                       guildId: r,
                       channelId: a,
                       size: s,
-                      shouldShowOverflowCount: c,
+                      shouldShowOverflowCount: u,
                       disableUsernameTooltip: !0,
                   }),
-                  c && (0, i.jsx)(R, { count: u + 1, color: o, size: s, className: l }),
+                  u && (0, i.jsx)(R, { count: c + 1, color: o, size: s, className: l }),
               ],
           });
 }
@@ -139,8 +139,8 @@ n.d(
                     maxUsers: l,
                     guildId: o,
                     channelId: d,
-                    className: u,
-                    size: c = T._3.SIZE_24,
+                    className: c,
+                    size: u = T._3.SIZE_24,
                     overflowCountVariant: f,
                     overflowCountColor: g = "interactive-text-default",
                     overflowCountClassName: C,
@@ -180,7 +180,7 @@ n.d(
                               role: "group",
                               "aria-label": G,
                               "aria-labelledby": x,
-                              className: s()(u, N.HD),
+                              className: s()(c, N.HD),
                               "aria-hidden": k,
                               children: [
                                   (0, i.jsx)(O, {
@@ -188,7 +188,7 @@ n.d(
                                       maxUsers: l,
                                       guildId: o,
                                       channelId: d,
-                                      size: c,
+                                      size: u,
                                       shouldShowOverflowCount: Y,
                                       disableUsernameTooltip: b,
                                   }),
@@ -206,7 +206,7 @@ n.d(
                                               count: W,
                                               textVariant: f,
                                               color: "interactive-text-default" === g ? "currentColor" : g,
-                                              size: c,
+                                              size: u,
                                               className: C,
                                           }),
                                       }),

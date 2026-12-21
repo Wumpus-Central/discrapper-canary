@@ -1,10 +1,10 @@
 (n.d(t, {
     v1: () => er,
     gU: () => el,
-    Ay: () => ec,
+    Ay: () => eu,
     lq: () => J,
     ok: () => Q,
-    WL: () => eu,
+    WL: () => ec,
     If: () => ed,
     Yd: () => W,
     sC: () => H,
@@ -20,8 +20,8 @@ var i,
     o = n(536637),
     d = n.n(o);
 n(988665);
-var u = n(662090),
-    c = n(47167),
+var c = n(662090),
+    u = n(47167),
     _ = n(734057),
     E = n(808728),
     f = n(994500),
@@ -160,7 +160,7 @@ function W(e, t) {
                     return t;
                 })
                 .concat(null != i ? _.A.getAllThreadsForGuild(i) : [])
-                .filter((e) => n === (s[e.id]?.name ?? (0, c.m1)(e, I.default, f.A)))
+                .filter((e) => n === (s[e.id]?.name ?? (0, u.m1)(e, I.default, f.A)))
                 .value()),
             o?.length > 0 &&
                 (e.setData(
@@ -175,7 +175,7 @@ function W(e, t) {
         return (
             (r = a),
             (t = Object.values(_.A.getMutablePrivateChannels()).filter((e) => {
-                if (e.isGroupDM() && r === (0, c.m1)(e, I.default, f.A)) return !0;
+                if (e.isGroupDM() && r === (0, u.m1)(e, I.default, f.A)) return !0;
                 if (e.isDM()) {
                     let t = e.getRecipientId(),
                         n = I.default.getUser(t);
@@ -256,7 +256,7 @@ function ee(e, t, n) {
 }
 function et(e) {
     let { query: t, searchContext: n, maxResults: i = 10, tokens: r } = e,
-        a = { query: (t = t.trim().split("#")[0]), limit: i, request: !1, boosters: (0, p.X3)(u.rD.USER) },
+        a = { query: (t = t.trim().split("#")[0]), limit: i, request: !1, boosters: (0, p.X3)(c.rD.USER) },
         s = [];
     switch (n.type) {
         case b.I4_.GUILD:
@@ -325,8 +325,8 @@ function et(e) {
             return [];
     }
     let d = I.default.getCurrentUser(),
-        c = t.toLowerCase().replace(/^@/, ""),
-        E = null != d && t.length > 0 && (D.intl.string(D.t.Qf3ptv).startsWith(c) || b.ME.substr(1).startsWith(c)),
+        u = t.toLowerCase().replace(/^@/, ""),
+        E = null != d && t.length > 0 && (D.intl.string(D.t.Qf3ptv).startsWith(u) || b.ME.substr(1).startsWith(u)),
         h = s
             .filter((e) => {
                 let { record: t } = e;
@@ -354,7 +354,7 @@ function en(e) {
                   allowEmptyQueries: !0,
                   allowSnowflake: !0,
                   includeAllThreads: !0,
-                  boosters: (0, p.X3)(u.rD.TEXT_CHANNEL),
+                  boosters: (0, p.X3)(c.rD.TEXT_CHANNEL),
               })
                   .concat(
                       p.Ay.queryChannels({
@@ -364,7 +364,7 @@ function en(e) {
                           limit: 1 / 0,
                           allowEmptyQueries: !0,
                           allowSnowflake: !0,
-                          boosters: (0, p.X3)(u.rD.VOICE_CHANNEL),
+                          boosters: (0, p.X3)(c.rD.VOICE_CHANNEL),
                       }),
                   )
                   .map((e) => {
@@ -379,16 +379,16 @@ function en(e) {
               let r = E.A.getTextChannelNameDisambiguations(t);
               return l()(i)
                   .take(n)
-                  .map((e) => ({ text: `${r[e.id]?.name ?? (0, c.m1)(e, I.default, f.A)}`, channel: e, key: e.id }))
+                  .map((e) => ({ text: `${r[e.id]?.name ?? (0, u.m1)(e, I.default, f.A)}`, channel: e, key: e.id }))
                   .value();
           })(t, n.guildId, i)
         : n.type !== b.I4_.DMS || h.A.hidePersonalInformation
           ? []
           : (function (e, t, n) {
-                let i = p.Ay.queryGroupDMs({ query: e, limit: t, fuzzy: !0, boosters: (0, p.X3)(u.rD.GROUP_DM) }),
-                    r = p.Ay.queryDMChannels({ query: e, limit: t, boosters: (0, p.X3)(u.rD.USER) }),
+                let i = p.Ay.queryGroupDMs({ query: e, limit: t, fuzzy: !0, boosters: (0, p.X3)(c.rD.GROUP_DM) }),
+                    r = p.Ay.queryDMChannels({ query: e, limit: t, boosters: (0, p.X3)(c.rD.USER) }),
                     a = l()(i.concat(r))
-                        .sort(u.vH)
+                        .sort(c.vH)
                         .map((e) => {
                             let { record: t, comparator: n } = e;
                             return { text: n, channel: t, key: t?.id };
@@ -407,7 +407,7 @@ function en(e) {
                             let e = a[n];
                             (a.splice(n, 1), a.unshift(e));
                         } else if (t.isGroupDM()) {
-                            let e = (0, c.m1)(t, I.default, f.A);
+                            let e = (0, u.m1)(t, I.default, f.A);
                             a.unshift({ text: e, channel: t, key: t.id });
                         } else if (t.isDM()) {
                             let e = t.getRecipientId(),
@@ -642,7 +642,7 @@ function eo() {
 function ed(e) {
     return b.l90.test(e);
 }
-function eu(e) {
+function ec(e) {
     if (0 === e.length) return !1;
     let t = e.toLowerCase().replace(/^@/, "");
     return D.intl.string(D.t.Qf3ptv).startsWith(t) || b.ME.substring(1).startsWith(t);
@@ -653,4 +653,4 @@ function eu(e) {
     b.LWr.ANSWER_AUTHOR_TYPE,
     b.LWr.FILTER_PINNED,
     b.LWr.ANSWER_PINNED);
-let ec = es;
+let eu = es;

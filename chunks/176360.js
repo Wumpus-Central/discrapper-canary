@@ -4,8 +4,8 @@ var a = n(435558),
     l = n(855986),
     o = n(506774),
     d = n(73153),
-    u = n(443063),
-    c = n(587895),
+    c = n(443063),
+    u = n(587895),
     _ = n(488926),
     E = n(863036),
     f = n(734057),
@@ -32,7 +32,7 @@ function L() {
     ((T = g = y(S)),
         null == g[C] && (C = e),
         (r = null != N),
-        (i = _.r(S, N, (0, u.GY)(S))),
+        (i = _.r(S, N, (0, c.GY)(S))),
         (O = null),
         (m = !1),
         (p = A.XlH.CLOSED),
@@ -41,7 +41,7 @@ function L() {
 class b extends l.Ay.Store {
     static displayName = "ChannelSettingsPermissionsStore";
     initialize() {
-        this.waitFor(E.A, f.A, c.A);
+        this.waitFor(E.A, f.A, u.A);
     }
     hasChanges() {
         return m;
@@ -96,7 +96,7 @@ let D = new b(d.h, {
             I.add(t),
             (p = A.XlH.OPEN),
             (m = !s().isEqual(g, T)),
-            (i = _.r(S, N, (0, u.GY)(S))));
+            (i = _.r(S, N, (0, c.GY)(S))));
     },
     CHANNEL_SETTINGS_PERMISSIONS_SELECT_PERMISSION: function (e) {
         let { id: t } = e;
@@ -141,7 +141,7 @@ let D = new b(d.h, {
                         null == (g = { ...S.permissionOverwrites, ...n })[C]
                             ? (C = t)
                             : null != O && null != g[O] && ((C = O), (O = null)),
-                        (i = _.r(S, N, (0, u.GY)(S))),
+                        (i = _.r(S, N, (0, c.GY)(S))),
                         !0
                     );
                 })(e.id) && (n = !0);
@@ -161,7 +161,7 @@ let D = new b(d.h, {
     APPLICATION_FETCH_SUCCESS: function () {
         if (null == S || S.type !== A.rbe.GUILD_APP) return !1;
         let e = i;
-        return (i = _.r(S, N, (0, u.GY)(S))) !== e;
+        return (i = _.r(S, N, (0, c.GY)(S))) !== e;
     },
 });
 n.d(t, {}, { A: D });

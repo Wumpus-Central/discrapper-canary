@@ -22,8 +22,8 @@ n.d(
             if (null == r) return null;
             d(r, t);
             let o = a.A.getClosestResults(r, t),
-                u = (o?.results ?? []).filter(s.qS);
-            return (null != o && i?.onResults(o.query, u), u);
+                c = (o?.results ?? []).filter(s.qS);
+            return (null != o && i?.onResults(o.query, c), c);
         },
     },
 );

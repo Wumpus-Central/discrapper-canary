@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(837381),
     o = n(855986),
     d = n(27232),
-    u = n(406810),
-    c = n(866665),
+    c = n(406810),
+    u = n(866665),
     _ = n(194261),
     E = n(782134),
     f = n(890856),
@@ -43,7 +43,7 @@ function y(e) {
                 case T.p.FREQUENTLY_USED:
                     return {
                         text: O.intl.string(O.t["+cGVV6"]),
-                        icon: (0, i.jsx)(u.ClockIcon, { size: "xs", color: "currentColor", className: R.zr }),
+                        icon: (0, i.jsx)(c.ClockIcon, { size: "xs", color: "currentColor", className: R.zr }),
                     };
                 default:
                     return { text: null, icon: null };
@@ -63,7 +63,7 @@ function y(e) {
         y = (0, i.jsx)("div", {
             onMouseEnter: null != m ? g : void 0,
             onMouseLeave: null != m ? S : void 0,
-            children: (0, i.jsx)(c.m, {
+            children: (0, i.jsx)(u.m, {
                 text: p,
                 position: "top",
                 children: (0, i.jsx)("div", { className: R.Wo, children: m }),
@@ -115,7 +115,7 @@ n.d(
                     channel: n,
                     containerClassName: a,
                     className: d,
-                    interactive: u,
+                    interactive: c,
                     onMouseEnter: _,
                     openUpsellForSound: E,
                     analyticsLocations: T,
@@ -152,7 +152,7 @@ n.d(
                 ref: L,
                 className: s()(R.H, a),
                 onMouseEnter: _,
-                children: (0, i.jsx)(c.m, {
+                children: (0, i.jsx)(u.m, {
                     text: v,
                     position: "top",
                     shouldShow: !H,
@@ -160,7 +160,7 @@ n.d(
                     children: (0, i.jsxs)(f.s, {
                         buttonProps: F,
                         "aria-label": O.intl.formatToPlainString(O.t.tuMUJ2, { emojiName: D, soundName: v }),
-                        className: s()(R.aG, R.CS, { [R.he]: w, [R.wT]: u, [R.fx]: !u }, d),
+                        className: s()(R.aG, R.CS, { [R.he]: w, [R.wT]: c, [R.fx]: !c }, d),
                         onClick: W,
                         children: [
                             (0, i.jsxs)("div", {
@@ -171,7 +171,7 @@ n.d(
                                     B && (0, i.jsx)(h.A, { emojiId: b, emojiName: D, className: R.Zg }),
                                     (0, i.jsx)(A.E, {
                                         variant: "body-xs/medium",
-                                        color: u ? "text-default" : "text-muted",
+                                        color: c ? "text-default" : "text-muted",
                                         className: s()(R.TW, { [R.hn]: B }),
                                         children: v,
                                     }),

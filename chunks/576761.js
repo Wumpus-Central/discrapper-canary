@@ -10,13 +10,13 @@ var i,
         (i.INELIGIBLE = "INELIGIBLE"),
         i),
     d = (((r = {}).NITRO = "nitro"), (r.XBOX_GAME_PASS = "xbox_game_pass"), r);
-let u = ["XBOX_GAME_PASS", "NITRO"];
+let c = ["XBOX_GAME_PASS", "NITRO"];
 n.d(
     t,
     {},
     {
         B9: function (e) {
-            return u.includes(e);
+            return c.includes(e);
         },
         Et: d,
         MA: o,

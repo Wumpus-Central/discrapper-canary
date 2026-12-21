@@ -13,7 +13,7 @@ let d = {
         [r.z.GUMMY]: l.default.x9Gtie,
         [r.z.PRISM]: l.default["/M7psm"],
     },
-    u = {
+    c = {
         [r.z.SOLID]: 3,
         [r.z.GRADIENT]: 2.5,
         [r.z.GLOW]: 2.5,
@@ -35,7 +35,7 @@ n.d(
                     name: o.intl.string(d[e] ?? l.default.OpWJ3f),
                     defaultColors: t,
                     previewStyles: { fontId: a.x.DEFAULT, effectId: e, colors: t },
-                    minContrastRatio: u[e] ?? 3,
+                    minContrastRatio: c[e] ?? 3,
                 }),
                 [e, t],
             );

@@ -13,10 +13,10 @@ n.d(
             (null != o && "" !== o && (l.Authorization = o), (0, r.D)());
             let d = s.getSuperPropertiesBase64();
             null != d && (l["X-Super-Properties"] = d);
-            let u = a.getFingerprint();
-            null != u && "" !== u && (l["X-Fingerprint"] = u);
-            let c = a.getInstallationForTracking();
-            null != c && "" !== c && (l["X-Installation-ID"] = c);
+            let c = a.getFingerprint();
+            null != c && "" !== c && (l["X-Fingerprint"] = c);
+            let u = a.getInstallationForTracking();
+            null != u && "" !== u && (l["X-Installation-ID"] = u);
             try {
                 return (
                     fetch((0, i.TP)() + e, { method: "POST", keepalive: !0, headers: l, body: t }).catch(() => {}), !0

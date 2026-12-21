@@ -5,8 +5,8 @@ var i = n(439372),
     l = n(617617),
     o = n(803224),
     d = n(309010),
-    u = n(967198),
-    c = n(894768),
+    c = n(967198),
+    u = n(894768),
     _ = n(735769),
     E = n(260498),
     f = n(189714),
@@ -38,14 +38,14 @@ function O(e, t, n, i, g) {
     }
     if (
         A.A.areTurnNotificationsDisabled() ||
-        c.A.getStatus() === p.clD.DND ||
+        u.A.getStatus() === p.clD.DND ||
         s.NO.getSetting() ||
         r.A.isCurrentUserInRestrictedHours() ||
         (0, f.j)(l.A.settings, e)
     )
         return;
     let T = !o.A.isSoundDisabled(y),
-        S = u.A.getGuildId();
+        S = c.A.getGuildId();
     if (
         (_.A.getShownProjectId() === e ||
             E.Ay.getGlobalSelectedProjectId() === e ||

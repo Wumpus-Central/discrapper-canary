@@ -5,13 +5,13 @@ var i = n(855986),
     l = n(967535),
     o = n(287809),
     d = n(129230),
-    u = n(927578),
-    c = n(350972),
+    c = n(927578),
+    u = n(350972),
     _ = n(652215),
     E = n(49999),
     f = n(211824),
     A = n(682901);
-let h = { client: { desktop: c.LW.DEFAULT, coachmarkImpressions: 0 } },
+let h = { client: { desktop: u.LW.DEFAULT, coachmarkImpressions: 0 } },
     I = !0;
 function p(e) {
     return (0, l.z9)(e) && !(0, s.$X)(f.vB.APP_ICON);
@@ -20,7 +20,7 @@ function m(e) {
     return (0, l.z9)(e) && (0, s.$X)(f.vB.APP_ICON);
 }
 function g() {
-    (I = !u.Ay.canUsePremiumAppIcons(o.default.getCurrentUser())) && !p(h.client.desktop) && T(S());
+    (I = !c.Ay.canUsePremiumAppIcons(o.default.getCurrentUser())) && !p(h.client.desktop) && T(S());
 }
 function T(e) {
     ((h.client.desktop = e),
@@ -29,12 +29,12 @@ function T(e) {
             d.default.track(_.HAw.APP_ICON_UPDATED, {
                 icon_id: e,
                 user_premium_tier: o.default.getCurrentUser()?.premiumType,
-                icon_premium_tier: e !== c.LW.DEFAULT ? A.PremiumTypes.TIER_2 : null,
+                icon_premium_tier: e !== u.LW.DEFAULT ? A.PremiumTypes.TIER_2 : null,
             }));
 }
 function S() {
     let e = h.client.committedDesktop ?? h.client.desktop;
-    return p(e) ? e : c.LW.DEFAULT;
+    return p(e) ? e : u.LW.DEFAULT;
 }
 function N() {
     if (!I) {
@@ -72,7 +72,7 @@ let O = new C(r.h, {
         if (null == t) return !1;
         (I || null != h.client.committedDesktop || (h.client.committedDesktop = h.client.desktop),
             T(t),
-            ((!I && !m(t)) || t === c.LW.DEFAULT || p(t)) && (h.client.committedDesktop = t));
+            ((!I && !m(t)) || t === u.LW.DEFAULT || p(t)) && (h.client.committedDesktop = t));
     },
     APP_ICON_EDITOR_RESET: N,
     APP_ICON_TRACK_IMPRESSION: function (e) {
@@ -82,7 +82,7 @@ let O = new C(r.h, {
     },
     LOGOUT: function () {
         if (!I) return !1;
-        h.client = { desktop: c.LW.DEFAULT, coachmarkImpressions: 2 };
+        h.client = { desktop: u.LW.DEFAULT, coachmarkImpressions: 2 };
     },
 });
 n.d(t, {}, { A: O });

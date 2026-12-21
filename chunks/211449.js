@@ -6,8 +6,8 @@ var i = n(587895),
     l = n(811024),
     o = n(646865),
     d = n(991898),
-    u = n(933958),
-    c = n(181855),
+    c = n(933958),
+    u = n(181855),
     _ = n(969151),
     E = n(817636),
     f = n(108959),
@@ -36,7 +36,7 @@ function p(e) {
                 b = s.default.getCurrentUser();
             if (null == b) return !1;
             if (null == R || (L && !R.isPrivate()) || null == o) return Promise.resolve(!1);
-            let D = u.Ay.getCurrentEmbeddedActivity();
+            let D = c.Ay.getCurrentEmbeddedActivity();
             if (
                 (D?.applicationId != null && (t = i.A.getApplication(D?.applicationId)),
                 a.Ay.getVoiceChannelId() === o &&
@@ -47,7 +47,7 @@ function p(e) {
                 return ((0, h.A)(y, D.location), Promise.resolve(!0));
             let v = await (0, E.A)(n, o);
             if (
-                !(await (0, c.O)({
+                !(await (0, u.O)({
                     applicationId: n,
                     application: v,
                     channel: R,

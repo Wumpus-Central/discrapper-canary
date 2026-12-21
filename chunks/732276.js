@@ -38,7 +38,7 @@ let o = {
         i.h.dispatch({ type: "UPLOAD_ATTACHMENT_CLEAR_ALL_FILES", channelId: e, draftType: t });
     },
     update(e, t, n, r) {
-        let { description: o, filename: d, spoiler: u, thumbnail: c, location: _ } = r;
+        let { description: o, filename: d, spoiler: c, thumbnail: u, location: _ } = r;
         for (let i of new Set(l.A.getUploads(e, n)))
             i.id === t &&
                 (function (e, t, n) {
@@ -53,15 +53,15 @@ let o = {
                     (null != r.spoilered || null != r.has_alt_text) &&
                         ((i = { ...r, mime_type: "" === e.mimeType ? void 0 : e.mimeType }),
                         a.default.track(s.HAw.MEDIA_DRAFT_EDITED, { ...i, location: n }));
-                })(i, { spoiler: u, description: o }, _);
+                })(i, { spoiler: c, description: o }, _);
         i.h.dispatch({
             type: "UPLOAD_ATTACHMENT_UPDATE_FILE",
             channelId: e,
             id: t,
             filename: d,
             description: o,
-            thumbnail: c,
-            spoiler: u,
+            thumbnail: u,
+            spoiler: c,
             draftType: n,
         });
     },

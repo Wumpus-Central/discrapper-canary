@@ -5,8 +5,8 @@ var i = n(196765),
     l = n(97260),
     o = n(439372),
     d = n(826673),
-    u = n(532624),
-    c = n(350535),
+    c = n(532624),
+    u = n(350535),
     _ = n(589051),
     E = n(652215);
 let f = "overlayKeybindExperimentPreviousKeybindSettings",
@@ -23,13 +23,13 @@ class m extends o.A {
     _isProcessing = !1;
     initializeKeybind = () => {
         if (null != I().previousKeybind) return;
-        let e = u.Ay.getOverlayKeybind();
-        p({ previousKeybind: (0, c.dI)(e.shortcut) });
+        let e = c.Ay.getOverlayKeybind();
+        p({ previousKeybind: (0, u.dI)(e.shortcut) });
     };
     dispatchSetKeybind = (e) => {
         if (null == e) return;
-        let t = u.Ay.getOverlayKeybind();
-        return l.A.setKeybind({ ...t, shortcut: (0, c.OH)(e) });
+        let t = c.Ay.getOverlayKeybind();
+        return l.A.setKeybind({ ...t, shortcut: (0, u.OH)(e) });
     };
     restoreKeybind = async () => {
         let e = I().previousKeybind;
@@ -76,10 +76,10 @@ class m extends o.A {
         (null == I().isUsingDefaultOverlayKeybind &&
             p({
                 isUsingDefaultOverlayKeybind: (function () {
-                    let e = u.Ay.getKeybindForAction(E.hCu.TOGGLE_OVERLAY_INPUT_LOCK, !0);
+                    let e = c.Ay.getKeybindForAction(E.hCu.TOGGLE_OVERLAY_INPUT_LOCK, !0);
                     if (null == e) return !0;
-                    let t = (0, u.aS)();
-                    return (0, c.Xt)(e.shortcut, t.shortcut);
+                    let t = (0, c.aS)();
+                    return (0, u.Xt)(e.shortcut, t.shortcut);
                 })(),
             }),
         null != I().overrideIsUsingDefaultOverlayKeybind)
@@ -105,7 +105,7 @@ class m extends o.A {
         __OVERLAY__ ||
             this._isProcessing ||
             (e.keybind.action === E.hCu.TOGGLE_OVERLAY_INPUT_LOCK &&
-                p({ previousKeybind: (0, c.dI)(e.keybind.shortcut) }));
+                p({ previousKeybind: (0, u.dI)(e.keybind.shortcut) }));
     };
     handleOverlayReady = () => {
         __OVERLAY__ || (this.isEligibleForExperiment() && (0, _.sq)("OverlayKeybindExperimentManager"));

@@ -6,11 +6,11 @@ var i = n(435558),
     l = n(544743),
     o = n(95701),
     d = n(46653);
-let u = {},
-    c = new l.Ay(),
+let c = {},
+    u = new l.Ay(),
     _ = new Set();
 function E(e) {
-    u = r()(u)
+    c = r()(c)
         .reject((t) => t.guildId === e)
         .keyBy("threadId")
         .value();
@@ -21,7 +21,7 @@ function f(e) {
 function A(e) {
     o.A_.has(e.type) &&
         null != e.member &&
-        ((u[e.id] = {
+        ((c[e.id] = {
             threadId: e.id,
             guildId: e.guild_id,
             flags: e.member.flags,
@@ -32,13 +32,13 @@ function A(e) {
         h(e.id));
 }
 function h(e) {
-    let t = u[e];
-    (c.clearTimer(e),
+    let t = c[e];
+    (u.clearTimer(e),
         !0 === t.muted
             ? ((_ = new Set(_)).add(e),
-              c.setTimer(e, t.muteConfig, () => {
-                  ((u[e].muted = !1), (_ = new Set(_)).delete(e), g.emitChange());
-              }) && ((u[e].muted = !1), (_ = new Set(_)).delete(e)))
+              u.setTimer(e, t.muteConfig, () => {
+                  ((c[e].muted = !1), (_ = new Set(_)).delete(e), g.emitChange());
+              }) && ((c[e].muted = !1), (_ = new Set(_)).delete(e)))
             : (_ = new Set(_)).delete(e));
 }
 function I(e) {
@@ -46,7 +46,7 @@ function I(e) {
     null != t &&
         null != n &&
         n.forEach((e) => {
-            ((u[e.id] = {
+            ((c[e.id] = {
                 threadId: e.id,
                 guildId: t,
                 flags: e.flags,
@@ -63,7 +63,7 @@ function p(e) {
         n.forEach((e) => {
             let { members: n } = e;
             n.forEach((e) => {
-                ((u[e.id] = {
+                ((c[e.id] = {
                     threadId: e.id,
                     guildId: t,
                     flags: e.flags,
@@ -81,19 +81,19 @@ class m extends a.Ay.Store {
     }
     static displayName = "JoinedThreadsStore";
     hasJoined(e) {
-        return e in u;
+        return e in c;
     }
     joinTimestamp(e) {
-        return u[e]?.joinTimestamp;
+        return c[e]?.joinTimestamp;
     }
     flags(e) {
-        return u[e]?.flags;
+        return c[e]?.flags;
     }
     getInitialOverlayState() {
-        return Object.values(u);
+        return Object.values(c);
     }
     getMuteConfig(e) {
-        return u[e]?.muteConfig;
+        return c[e]?.muteConfig;
     }
     getMutedThreads() {
         return _;
@@ -104,16 +104,16 @@ class m extends a.Ay.Store {
 }
 let g = new m(s.h, {
     CONNECTION_OPEN: function (e) {
-        (c.reset(),
+        (u.reset(),
             (_ = new Set()),
-            (u = {}),
+            (c = {}),
             e.guilds.forEach((e) => {
                 f(e);
             }));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { joinedThreads: t } = e;
-        u = r()(t)
+        c = r()(t)
             .map((e) => ({ ...e, joinTimestamp: new Date(e.joinTimestamp) }))
             .keyBy("threadId")
             .value();
@@ -137,12 +137,12 @@ let g = new m(s.h, {
     LOAD_ARCHIVED_THREADS_SUCCESS: I,
     THREAD_DELETE: function (e) {
         let { channel: t } = e;
-        if (!(t.id in u)) return !1;
-        ((u = { ...u }), delete u[t.id]);
+        if (!(t.id in c)) return !1;
+        ((c = { ...c }), delete c[t.id]);
     },
     THREAD_MEMBER_UPDATE: function (e) {
         if (d.default.getId() !== e.userId) return !1;
-        ((u[e.id] = {
+        ((c[e.id] = {
             threadId: e.id,
             guildId: e.guildId,
             flags: e.flags,
@@ -156,7 +156,7 @@ let g = new m(s.h, {
         let { id: t, userId: n, guildId: i, isJoining: r } = e;
         if (d.default.getId() !== n || null === i) return !1;
         r
-            ? (u[t] = {
+            ? (c[t] = {
                   threadId: t,
                   guildId: i,
                   flags: 0,
@@ -164,15 +164,15 @@ let g = new m(s.h, {
                   muteConfig: { end_time: void 0 },
                   joinTimestamp: new Date(),
               })
-            : delete u[t];
+            : delete c[t];
     },
     THREAD_MEMBERS_UPDATE: function (e) {
         let t = !1;
         return (
-            e.removedMemberIds?.includes(d.default.getId()) && e.id in u && ((u = { ...u }), delete u[e.id], (t = !0)),
+            e.removedMemberIds?.includes(d.default.getId()) && e.id in c && ((c = { ...c }), delete c[e.id], (t = !0)),
             e.addedMembers?.forEach((n) => {
                 n.userId === d.default.getId() &&
-                    (((u = { ...u })[e.id] = {
+                    (((c = { ...c })[e.id] = {
                         threadId: e.id,
                         guildId: e.guildId,
                         flags: n.flags,

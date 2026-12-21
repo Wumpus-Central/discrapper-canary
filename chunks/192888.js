@@ -18,12 +18,12 @@ n.d(
             if (null == l) return Promise.reject(Error("preview frame has no resolvable origin"));
             let o = (0, i.UL)(t),
                 d = a.sourceMatch ?? "window",
-                u = a.id ?? `${t}-${++r}-${Date.now()}`;
-            return new Promise((r, c) => {
+                c = a.id ?? `${t}-${++r}-${Date.now()}`;
+            return new Promise((r, u) => {
                 let _ = 0,
                     E = s,
                     f = window.setTimeout(() => {
-                        (I(), c(new i.fq(t, a.timeoutMs)));
+                        (I(), u(new i.fq(t, a.timeoutMs)));
                     }, a.timeoutMs),
                     A = null != a.retryMs ? window.setInterval(p, a.retryMs) : null;
                 function h() {
@@ -36,18 +36,18 @@ n.d(
                     for (let i of ((_ += 1) > 1 &&
                         console.debug("[conjure] re-offering call to the preview frame", {
                             call: a.label ?? t,
-                            id: u,
+                            id: c,
                             attempt: _,
                         }),
                     (E = e.contentWindow),
                     o.requests)) {
-                        let t = { type: i, id: u, ...n };
+                        let t = { type: i, id: c, ...n };
                         e.contentWindow?.postMessage(t, l);
                     }
                 }
                 function m(e) {
                     ("window" === d ? e.source !== E : e.origin !== l) ||
-                        ((0, i.YX)(e.data, o.acks, u) ? h() : (0, i.YX)(e.data, o.results, u) && (I(), r(e.data)));
+                        ((0, i.YX)(e.data, o.acks, c) ? h() : (0, i.YX)(e.data, o.results, c) && (I(), r(e.data)));
                 }
                 (window.addEventListener("message", m), p());
             });

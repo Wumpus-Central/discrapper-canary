@@ -1,5 +1,5 @@
 n.d(t, {
-    kv: () => c,
+    kv: () => u,
     cf: () => p,
     Fj: () => _,
     $0: () => f,
@@ -11,7 +11,7 @@ n.d(t, {
     eT: () => C,
     mT: () => S,
     nO: () => m,
-    A5: () => u,
+    A5: () => c,
     xo: () => A,
 });
 var i = n(310784),
@@ -23,12 +23,12 @@ function o(e, t) {
     return null != e && 0 !== e.length && !t.some((t) => t.length === e.length && t.every((t, n) => t === e[n]));
 }
 var d = n(750656);
-function u(e, t) {
+function c(e, t) {
     if (null == e) return null;
     let { fontId: n, effectId: i, colors: r } = e;
     return { fontId: n, effectId: i, colors: r.length > 0 ? r : t[i] };
 }
-function c(e, t) {
+function u(e, t) {
     return null == e || null == t
         ? null == e && null == t
         : e.fontId === t.fontId && e.effectId === t.effectId && (0, l.v)(e.colors, t.colors);

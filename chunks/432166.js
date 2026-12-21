@@ -5,14 +5,14 @@ var i = n(477900),
     l = n(451988),
     o = n(235986),
     d = n(697970);
-function u(e) {
+function c(e) {
     let { percentage: t, isSingleLine: n } = e;
     return (0, i.jsx)("div", {
         className: s()({ [d.M0]: n, [d.Sg]: !n }),
         children: (0, i.jsx)("div", { className: d.qT, style: { width: `${100 * Math.max(Math.min(t, 1), 0)}%` } }),
     });
 }
-function c(e) {
+function u(e) {
     return String(e).padStart(2, "0");
 }
 function _(e) {
@@ -20,7 +20,7 @@ function _(e) {
         i = Math.floor(t) % 60,
         r = Math.floor(t / 60) % 60,
         a = Math.floor(t / 3600);
-    return 0 === a ? (n ? `${c(r)}:${c(i)}` : `${r}:${c(i)}`) : n ? `${c(a)}:${c(r)}:${c(i)}` : `${a}:${c(r)}:${c(i)}`;
+    return 0 === a ? (n ? `${u(r)}:${u(i)}` : `${r}:${u(i)}`) : n ? `${u(a)}:${u(r)}:${u(i)}` : `${a}:${u(r)}:${u(i)}`;
 }
 class E extends r.PureComponent {
     static defaultProps = { themed: !1 };
@@ -37,8 +37,8 @@ class E extends r.PureComponent {
     render() {
         let { start: e, end: t, className: n, themed: r, singleLine: a = !1 } = this.props,
             { now: l } = this.state,
-            c = (t - e) / 1e3,
-            E = Math.max(Math.min((l - e) / 1e3, c), 0);
+            u = (t - e) / 1e3,
+            E = Math.max(Math.min((l - e) / 1e3, u), 0);
         return a
             ? (0, i.jsxs)("div", {
                   className: s()(n, { [d.Sp]: r }, d.Od),
@@ -46,15 +46,15 @@ class E extends r.PureComponent {
                       (0, i.jsx)("div", { className: d.Iq, children: _({ time: E, padLargestUnit: !0 }) }),
                       (0, i.jsx)("div", {
                           className: d.h7,
-                          children: (0, i.jsx)(u, { percentage: E / c, isSingleLine: !0 }),
+                          children: (0, i.jsx)(c, { percentage: E / u, isSingleLine: !0 }),
                       }),
-                      (0, i.jsx)("div", { className: d.EL, children: _({ time: c, padLargestUnit: !0 }) }),
+                      (0, i.jsx)("div", { className: d.EL, children: _({ time: u, padLargestUnit: !0 }) }),
                   ],
               })
             : (0, i.jsxs)("div", {
                   className: s()(n, { [d.Sp]: r }),
                   children: [
-                      (0, i.jsx)(u, { percentage: E / c, isSingleLine: !1 }),
+                      (0, i.jsx)(c, { percentage: E / u, isSingleLine: !1 }),
                       (0, i.jsxs)(o.A, {
                           children: [
                               (0, i.jsx)(o.A.Child, {
@@ -65,7 +65,7 @@ class E extends r.PureComponent {
                               (0, i.jsx)(o.A.Child, {
                                   grow: 0,
                                   className: d.EL,
-                                  children: _({ time: c, padLargestUnit: !1 }),
+                                  children: _({ time: u, padLargestUnit: !1 }),
                               }),
                           ],
                       }),

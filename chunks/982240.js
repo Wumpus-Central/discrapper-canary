@@ -5,8 +5,8 @@ var i = n(635377),
     l = n(73153),
     o = n(287809),
     d = n(927813),
-    u = n(682618),
-    c = n(731309);
+    c = n(682618),
+    u = n(731309);
 function _(e) {
     if (null != e) return (null != e.current_tier ? e.tier_obtained_at?.[e.current_tier] : void 0) ?? e.obtained_at;
 }
@@ -135,13 +135,13 @@ let p = new I(l.h, {
             i = f.get(n);
         if (null != i && i.catalogFetched)
             if (
-                (t.badges ?? []).filter((e) => null != (0, c.w0)(e.id)).length !==
+                (t.badges ?? []).filter((e) => null != (0, u.w0)(e.id)).length !==
                 Array.from(i.badges.values()).filter((e) => e.owned).length
             ) {
                 let e = i.driftFetchGateUntil ?? 0;
                 if (Date.now() >= e) {
                     let e = i.driftBackoff ?? new a.A(d.A.Millis.MINUTE, E, !0);
-                    ((i.driftBackoff = e), (i.driftFetchGateUntil = Date.now() + e.fail()), (0, u.RS)(n));
+                    ((i.driftBackoff = e), (i.driftFetchGateUntil = Date.now() + e.fail()), (0, c.RS)(n));
                 }
             } else (i.driftBackoff?.succeed(), (i.driftFetchGateUntil = null));
         return !1;

@@ -6,7 +6,7 @@ var i = n(439372),
     l = n(122760),
     o = n(945810);
 let d = { questFetchJitterMs: 5 * r.A.Millis.SECOND, questHomeHeroJitterMs: 5 * r.A.Millis.SECOND },
-    u = (0, o.mj)({
+    c = (0, o.mj)({
         name: "2026-06-quest-fetch-reconnect-jitter",
         kind: "user",
         defaultConfig: d,
@@ -14,7 +14,7 @@ let d = { questFetchJitterMs: 5 * r.A.Millis.SECOND, questHomeHeroJitterMs: 5 * 
             1: { questFetchJitterMs: 60 * r.A.Millis.SECOND, questHomeHeroJitterMs: 60 * r.A.Millis.SECOND },
         },
     });
-var c = n(971276);
+var u = n(971276);
 let _ = r.A.Millis.DAY,
     E = r.A.Millis.HOUR,
     f = 5 * r.A.Millis.MINUTE,
@@ -32,7 +32,7 @@ class m extends i.A {
     lastFetchedQuestForLocaleChangeAt = 0;
     hasHandledConnectionOpen = !1;
     _fetch(e) {
-        (0, c.s)() &&
+        (0, u.s)() &&
             !l.A.isFetchingCurrentQuests &&
             (a.A.addBreadcrumb({
                 category: "quests.fetch",
@@ -60,20 +60,20 @@ class m extends i.A {
             (this.recurringFetchTimerId = window.setInterval(async () => {
                 if (
                     (Date.now() - this.lastFetchAttemptedAt > _ && this._fetch("post_connect_recurring"),
-                    (0, c.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= E - f)
+                    (0, u.s)() && Date.now() - this.lastQuestHomeHeroFetchAttemptedAt >= E - f)
                 )
                     try {
                         await (0, s.Yf)();
                     } catch (e) {}
             }, A)));
-        let e = (0, c.s)(),
+        let e = (0, u.s)(),
             t = this.hasHandledConnectionOpen;
         this.hasHandledConnectionOpen = !0;
         let { questFetchJitterMs: n, questHomeHeroJitterMs: i } =
                 t && e
                     ? (function (e) {
                           let { location: t } = e;
-                          return u.getConfig({ location: t });
+                          return c.getConfig({ location: t });
                       })({ location: "QuestFetchManager" })
                     : d,
             r = Math.floor(Math.random() * n);

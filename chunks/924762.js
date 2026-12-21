@@ -11,19 +11,19 @@ let o = (0, n(945810).mj)({
         variations: { 1: { enabled: !0 } },
     }),
     d = new Map(),
-    u = -1,
-    c = !1;
+    c = -1,
+    u = !1;
 function _() {
     let e = !(arguments.length > 0) || void 0 === arguments[0] || arguments[0];
     if (e) {
         let e = s.default.extractTimestamp(i.default.getId());
-        (e !== u && (f(!1), (u = e)),
-            (c = (function () {
+        (e !== c && (f(!1), (c = e)),
+            (u = (function () {
                 let { enabled: e } = o.getConfig({ location: "clickstream" });
                 return e;
             })()));
     }
-    return c;
+    return u;
 }
 function E(e, t) {
     _() && (d.has(e) || d.set(e, []), d.get(e)?.push({ timestamp: new Date(), rtc_state: r.A.getState(), ...t }));

@@ -6,8 +6,8 @@ var i = n(582128),
     l = n.n(s),
     o = n(683588),
     d = n(855986),
-    u = n(73153),
-    c = n(778858),
+    c = n(73153),
+    u = n(778858),
     _ = n(155718),
     E = n(630248),
     f = n(626584),
@@ -121,14 +121,14 @@ function q(e) {
                     },
                     !1,
                 ),
-                permissions: null != e.permissions ? (0, A.UZ)(eu(e.permissions, r)) : void 0,
+                permissions: null != e.permissions ? (0, A.UZ)(ec(e.permissions, r)) : void 0,
                 botId: e.bot_id,
             },
             commands: {},
         };
         a[e.id] = t;
     }
-    for (let e of ("guild" === n.type && l.size > 0 && c.A.requestMembersById(n.guildId, [...l]),
+    for (let e of ("guild" === n.type && l.size > 0 && u.A.requestMembersById(n.guildId, [...l]),
     (0, D.Lz)(
         i.application_commands.map((e) => {
             var t, n;
@@ -142,7 +142,7 @@ function q(e) {
                     dm_permission: t.dm_permission,
                     name: t.name_default ?? t.name,
                     options: t.options?.map(eo) ?? [],
-                    permissions: null != t.permissions ? eu(t.permissions, n) : void 0,
+                    permissions: null != t.permissions ? ec(t.permissions, n) : void 0,
                 }),
                 t.description !== t.description_default && (i.description_localized = t.description),
                 t.name !== t.name_default && (i.name_localized = t.name),
@@ -222,10 +222,10 @@ class J extends d.Ay.Store {
             l = this.getApplicationStates(),
             o = (0, v.Bh)(i, t.commandTypes),
             d = null == i || o?.hasBaseAccessPermissions === !0,
-            u = !1 !== t.applicationCommands,
-            c = !1;
+            c = !1 !== t.applicationCommands,
+            u = !1;
         n.allowFetch &&
-            (u &&
+            (c &&
                 d &&
                 null != i &&
                 es(i) &&
@@ -238,15 +238,15 @@ class J extends d.Ay.Store {
                     (null != i.guild_id
                         ? (0, y.$)({ type: "guild", guildId: i.guild_id })
                         : (0, y.$)({ type: "channel", channelId: i.id }),
-                    (c = !0))),
-            el(a) && ((0, y.$)({ type: "user" }), (c = !0)),
+                    (u = !0))),
+            el(a) && ((0, y.$)({ type: "user" }), (u = !0)),
             el(s) &&
                 null != n.applicationId &&
-                ((0, y.$)({ type: "application", applicationId: n.applicationId }), (c = !0)));
+                ((0, y.$)({ type: "application", applicationId: n.applicationId }), (u = !0)));
         let _ = er({
             permissionContext: o,
             text: t.text,
-            allowApplicationCommands: u,
+            allowApplicationCommands: c,
             builtIns: t.builtIns,
             scoreMethod: n.scoreMethod,
             allowEmptySections: n.allowEmptySections,
@@ -258,7 +258,7 @@ class J extends d.Ay.Store {
             singleApplicationId: n.applicationId,
             installOnDemand: n.installOnDemand,
         });
-        return ((_.loading = _.loading || c), _);
+        return ((_.loading = _.loading || u), _);
     }
     queryInstallOnDemandApp(e, t) {
         let n = m.A.getChannel(t);
@@ -270,7 +270,7 @@ class J extends d.Ay.Store {
             );
     }
 }
-let Z = new J(u.h, {
+let Z = new J(c.h, {
     LOGOUT: z,
     CONNECTION_OPEN: function () {
         for (let e of Object.values(Z.indices)) e.serverVersion = x;
@@ -396,8 +396,8 @@ function ei(e, t, n) {
         s = !1 !== t.applicationCommands,
         l = ee(e, s, n.allowFetch),
         o = et(s, n.allowFetch),
-        u = (0, d.bG)([Z], () => Z.getApplicationStates()),
-        c = (0, d.bG)([Z], () => Z.applicationIndicesVersion);
+        c = (0, d.bG)([Z], () => Z.getApplicationStates()),
+        u = (0, d.bG)([Z], () => Z.applicationIndicesVersion);
     return (
         !(function (e, t) {
             let [n, r] = i.useState(!0),
@@ -419,7 +419,7 @@ function ei(e, t, n) {
                     contextState: l,
                     userState: o,
                     launcherContext: e,
-                    applicationStates: n.allowApplicationState ? u : new Map(),
+                    applicationStates: n.allowApplicationState ? c : new Map(),
                     sortOptions: n.sortOptions,
                     singleApplicationId: n.applicationId,
                     installOnDemand: n.installOnDemand,
@@ -439,8 +439,8 @@ function ei(e, t, n) {
                 l,
                 o,
                 e,
-                u,
                 c,
+                u,
             ],
         )
     );
@@ -455,8 +455,8 @@ function er(e) {
             builtIns: s = L.n.ALLOW,
             allowApplicationCommands: o = !0,
             singleApplicationId: d,
-            allowEmptySections: u = !1,
-            allowFetch: c = !1,
+            allowEmptySections: c = !1,
+            allowFetch: u = !1,
             scoreMethod: _ = L.M.NONE,
             sortOptions: f = en,
             installOnDemand: A = !1,
@@ -471,7 +471,7 @@ function er(e) {
             permissionContext: t,
             query: p,
             splitQuery: m,
-            allowEmptySections: u,
+            allowEmptySections: c,
             scoreMethod: _,
             installOnDemand: A,
         },
@@ -525,7 +525,7 @@ function er(e) {
         null != d && N.push(d);
     }
     if (
-        (c && f.applications.useFrecency && I.bW.loadIfNecessary(),
+        (u && f.applications.useFrecency && I.bW.loadIfNecessary(),
         N.sort((e, t) => {
             if (f.applications.useScore && _ === L.M.APPLICATION_ONLY) {
                 let n = e.data[0]?.score ?? Number.MAX_VALUE,
@@ -537,9 +537,9 @@ function er(e) {
                     i = E.A.getScoreWithoutLoadingLatest(t.section.id);
                 if (n !== i) return i - n;
             }
-            return ec(e.section.name, t.section.name);
+            return eu(e.section.name, t.section.name);
         }),
-        S.length > 0 || !0 === u)
+        S.length > 0 || !0 === c)
     ) {
         let e = ea(C.gZ[M.Ik.BUILT_IN], S, !0, !0, O);
         null != e && N.push(e);
@@ -549,7 +549,7 @@ function er(e) {
         let e = t.context,
             n = T.A.getGuild(t?.context?.guild_id),
             i = N.some((e) => e.section.id !== M.Ik.BUILT_IN && e.data.length > 0);
-        c && f.commands.useFrecency && i && I.bW.loadIfNecessary();
+        u && f.commands.useFrecency && i && I.bW.loadIfNecessary();
         let r = null != e ? { channel: e, guild: n } : void 0;
         P.sort((e, t) => {
             if (f.commands.useScore) {
@@ -562,7 +562,7 @@ function er(e) {
                     i = R.Ay.getScoreWithoutLoadingLatest(r, t);
                 if (n !== i) return i - n;
             }
-            return ec(e.displayName, t.displayName);
+            return eu(e.displayName, t.displayName);
         });
     }
     return {
@@ -581,16 +581,16 @@ function ea(e, t, n, i, r) {
             query: l,
             splitQuery: o,
             allowEmptySections: d,
-            scoreMethod: u,
-            permissionContext: c,
+            scoreMethod: c,
+            permissionContext: u,
             installOnDemand: _,
         } = r,
-        { context: E, userId: f, roleIds: A, isImpersonating: h } = c,
+        { context: E, userId: f, roleIds: A, isImpersonating: h } = u,
         I = E?.guild_id != null ? P.we(e.permissions, E.guild_id, f, A, h) : null,
         p = E?.guild_id != null ? P._W(e.permissions, E, E.guild_id) : null,
         m = [];
     for (let r of t)
-        P.zl(r, c, {
+        P.zl(r, u, {
             applicationAllowedForUser: I,
             applicationAllowedForChannel: p,
             commandBotId: e.botId,
@@ -599,7 +599,7 @@ function ea(e, t, n, i, r) {
         }) === P.CA.ALLOWED && m.push(r);
     return 0 !==
         (s =
-            u !== L.M.NONE && null != l && null != o
+            c !== L.M.NONE && null != l && null != o
                 ? (function (e, t, n, i, r) {
                       let s,
                           l = [];
@@ -654,9 +654,9 @@ function ea(e, t, n, i, r) {
                               void 0 !== n && l.push({ ...t, score: n }));
                       }
                       return l;
-                  })(l, o, m, e, u)
+                  })(l, o, m, e, c)
                 : m).length || d
-        ? ((u === L.M.NONE || u === L.M.APPLICATION_ONLY) && s.sort((e, t) => ec(e.displayName, t.displayName)),
+        ? ((c === L.M.NONE || c === L.M.APPLICATION_ONLY) && s.sort((e, t) => eu(e.displayName, t.displayName)),
           { section: e, data: s })
         : null;
 }
@@ -690,14 +690,14 @@ function ed(e) {
     let t = { ...e, name: e.name_default ?? e.name };
     return (e.name !== e.name_default && (t.name_localized = e.name), t);
 }
-function eu(e, t) {
+function ec(e, t) {
     let n = [];
     if ((null != e.user && n.push({ type: b.RA.USER, id: t, permission: e.user }), null != e.channels))
         for (let [t, i] of Object.entries(e.channels)) n.push({ type: b.RA.CHANNEL, id: t, permission: i });
     if (null != e.roles) for (let [t, i] of Object.entries(e.roles)) n.push({ type: b.RA.ROLE, id: t, permission: i });
     return n;
 }
-function ec(e, t) {
+function eu(e, t) {
     return Z.collator.compare(e, t);
 }
 n.d(
@@ -725,7 +725,7 @@ n.d(
             );
         },
         RF: function (e, t) {
-            return ec(e, t);
+            return eu(e, t);
         },
         SD: ee,
         Sx: function (e, t) {
@@ -743,7 +743,7 @@ n.d(
                 l = a.result?.sections ?? {},
                 o = s[t],
                 d = l[t],
-                u = Z.getApplicationState(t).result?.sections?.[t];
+                c = Z.getApplicationState(t).result?.sections?.[t];
             if (null != o && null != d) {
                 for (let e in ((n = d.descriptor), (i = []), d.commands)) {
                     let t = d.commands[e];
@@ -759,18 +759,18 @@ n.d(
                     ? ((n = o.descriptor), (i = Object.values(o.commands)))
                     : null != d
                       ? ((n = d.descriptor), (i = Object.values(d.commands)))
-                      : null != u && ((n = u.descriptor), (i = Object.values(u.commands)));
+                      : null != c && ((n = c.descriptor), (i = Object.values(c.commands)));
             return { descriptor: n, sectionCommands: i, isGuildInstalled: null != o, isUserInstalled: null != d };
         },
         XC: function (e, t, n, r) {
             let { descriptors: a, commands: s, sectionedCommands: l, loading: o } = ei(e, n, r),
                 d = i.useMemo(() => ("channel" === e.type ? { channel: e.channel, guild: t } : void 0), [e, t]),
-                u = (0, O.F)(d);
+                c = (0, O.F)(d);
             return i.useMemo(() => {
-                if (!r.includeFrecency || 0 === u.length)
+                if (!r.includeFrecency || 0 === c.length)
                     return { descriptors: a, commands: s, sectionedCommands: l, loading: o };
                 let e = s
-                    .filter((e) => u.includes(e.id))
+                    .filter((e) => c.includes(e.id))
                     .sort((e, t) => {
                         let n = R.Ay.getScoreWithoutLoadingLatest(d, e);
                         return R.Ay.getScoreWithoutLoadingLatest(d, t) - n;
@@ -784,7 +784,7 @@ n.d(
                           sectionedCommands: [{ section: C.gZ[M.Ik.FRECENCY], data: e }, ...l],
                           loading: o,
                       };
-            }, [o, r.includeFrecency, u, s, a, l, d]);
+            }, [o, r.includeFrecency, c, s, a, l, d]);
         },
         ZA: ei,
         Zn: async function (e) {

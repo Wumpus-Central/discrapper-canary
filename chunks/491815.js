@@ -11,8 +11,8 @@ let d = (0, n(945810).mj)({
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-var u = n(577517);
-let c = new a.Vy("ParentalConsentWarning"),
+var c = n(577517);
+let u = new a.Vy("ParentalConsentWarning"),
     _ = new i.A(5 * l.A.Millis.SECOND, 5 * l.A.Millis.MINUTE, !0),
     E = null,
     f = null,
@@ -39,7 +39,7 @@ function I() {
             (_.succeed(), h(), s.h.dispatch({ type: "PARENTAL_CONSENT_WARNING_FETCH_SUCCESS", warning: i }));
         } catch (t) {
             if (e !== A) return;
-            (c.error("Failed to fetch parental-consent warning", t),
+            (u.error("Failed to fetch parental-consent warning", t),
                 o.A.captureException(t, { tags: { source: "parental_consent_warning", step: "fetch_warning" } }),
                 null == f &&
                     (f = setTimeout(() => {
@@ -51,7 +51,7 @@ function I() {
     })());
 }
 async function p() {
-    null == E && null == f && u.A.shouldFetchToday() && (await I());
+    null == E && null == f && c.A.shouldFetchToday() && (await I());
 }
 async function m() {
     (h(), null != E && (A++, (E = null)), await I());

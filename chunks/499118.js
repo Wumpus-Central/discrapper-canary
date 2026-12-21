@@ -15,7 +15,7 @@ class d extends i.Ay.Store {
         return l;
     }
 }
-let u = new d(r.h, {
+let c = new d(r.h, {
     CONNECTION_OPEN: o,
     GLOBAL_DISCOVERY_SERVERS_SEARCH_LAYOUT_RESET: o,
     GLOBAL_DISCOVERY_SERVERS_SEARCH_COUNT_SUCCESS: function (e) {
@@ -25,4 +25,4 @@ let u = new d(r.h, {
         l = n;
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

@@ -6,35 +6,35 @@ var i = n(695497),
     l = n(649334),
     o = n(403362),
     d = n(723702),
-    u = n(316501),
-    c = n(650583);
-let _ = __OVERLAY__ ? c.Nu : (0, d.j9)() ? c.C8 : (0, d.cX)() ? c.V8 : (0, d.uF)() ? c.Nu : {},
-    E = s().invert(c.C8);
+    c = n(316501),
+    u = n(650583);
+let _ = __OVERLAY__ ? u.Nu : (0, d.j9)() ? u.C8 : (0, d.cX)() ? u.V8 : (0, d.uF)() ? u.Nu : {},
+    E = s().invert(u.C8);
 ((E["223"] = "`"), Object.freeze(E));
-let f = Object.freeze(s().invert(c.V8)),
-    A = s().invert(c.Nu);
+let f = Object.freeze(s().invert(u.V8)),
+    A = s().invert(u.Nu);
 ((A["223"] = "`"), Object.freeze(A));
 let h = s().invert(_ ?? {});
 function I(e) {
     return "+" === e ? "plus" : e;
 }
 function p(e, t, n) {
-    if ((null != n && n !== c.g$.WINDOWS) || !u.Kh.has(e)) return t;
-    let i = (0, u.Ze)().get("Backquote");
+    if ((null != n && n !== u.g$.WINDOWS) || !c.Kh.has(e)) return t;
+    let i = (0, c.Ze)().get("Backquote");
     if (t === i) return I(t);
-    let r = (0, u.sv)({ key: i, code: "Backquote", keyCode: e });
+    let r = (0, c.sv)({ key: i, code: "Backquote", keyCode: e });
     return ("\\" === t || ("'" === t && 192 !== e)) && "`" === i ? t : null == r ? I(i ?? t) : I(r.key);
 }
 function m() {
     return (0, d.j9)()
-        ? c.g$.LINUX
+        ? u.g$.LINUX
         : (0, d.cX)()
-          ? c.g$.MACOS
+          ? u.g$.MACOS
           : (0, d.uF)()
-            ? c.g$.WINDOWS
+            ? u.g$.WINDOWS
             : __OVERLAY__
-              ? c.g$.WINDOWS
-              : c.g$.BROWSER;
+              ? u.g$.WINDOWS
+              : u.g$.BROWSER;
 }
 function g(e) {
     let [, t, n] = e,
@@ -42,16 +42,16 @@ function g(e) {
             let t,
                 [, n, i] = e;
             switch (i) {
-                case c.g$.LINUX:
+                case u.g$.LINUX:
                     t = E["" + n];
                     break;
-                case c.g$.MACOS:
+                case u.g$.MACOS:
                     t = f["" + n];
                     break;
-                case c.g$.WINDOWS:
+                case u.g$.WINDOWS:
                     t = A["" + n];
                     break;
-                case c.g$.BROWSER: {
+                case u.g$.BROWSER: {
                     let e = r()(n);
                     if (null == e) return null;
                     t = S(e);
@@ -63,38 +63,38 @@ function g(e) {
             return null != t ? t : null;
         })(e);
     if (null != i) return p(t, i, n);
-    let a = (0, u.Pk)(t);
+    let a = (0, c.Pk)(t);
     return null != a ? p(a.keyCode, a.key, n) : null;
 }
 function T(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m(),
-        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.zY.KEYBOARD_KEY,
+        n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.zY.KEYBOARD_KEY,
         i = (function (e) {
             let t,
                 n = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m(),
-                i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.zY.KEYBOARD_KEY;
+                i = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.zY.KEYBOARD_KEY;
             if (null == e) return null;
-            let a = i === c.zY.KEYBOARD_KEY || i === c.zY.KEYBOARD_MODIFIER_KEY;
+            let a = i === u.zY.KEYBOARD_KEY || i === u.zY.KEYBOARD_MODIFIER_KEY;
             switch (!0) {
-                case a && n === c.g$.LINUX:
-                    t = c.C8[e];
+                case a && n === u.g$.LINUX:
+                    t = u.C8[e];
                     break;
-                case a && n === c.g$.MACOS:
-                    t = c.V8[e];
+                case a && n === u.g$.MACOS:
+                    t = u.V8[e];
                     break;
-                case a && n === c.g$.WINDOWS:
-                    t = "+" === e ? c.Nu.plus : c.Nu[e];
+                case a && n === u.g$.WINDOWS:
+                    t = "+" === e ? u.Nu.plus : u.Nu[e];
                     break;
-                case a && n === c.g$.BROWSER:
+                case a && n === u.g$.BROWSER:
                     t = r()(S(e));
                     break;
                 case a:
                     t = _[e];
                     break;
-                case i === c.zY.MOUSE_BUTTON:
+                case i === u.zY.MOUSE_BUTTON:
                     t = parseInt(e.replace("MOUSE", ""), 10);
                     break;
-                case i === c.zY.GAMEPAD_BUTTON:
+                case i === u.zY.GAMEPAD_BUTTON:
                     t = parseInt(e.replace("GAMEPAD", ""), 10);
                     break;
                 default:
@@ -103,7 +103,7 @@ function T(e) {
             return null != t ? t : null;
         })(e, t, n);
     if (null != i) return i;
-    let a = (0, u.Q_)(e);
+    let a = (0, c.Q_)(e);
     return null != a ? a.keyCode : null;
 }
 function S(e) {
@@ -148,12 +148,12 @@ function R(e) {
             let [t, n, i] = e,
                 r = "number" == typeof i ? i : m();
             switch (t) {
-                case c.zY.KEYBOARD_KEY:
-                case c.zY.KEYBOARD_MODIFIER_KEY:
+                case u.zY.KEYBOARD_KEY:
+                case u.zY.KEYBOARD_MODIFIER_KEY:
                     return g(null != r ? [t, n, r] : [t, n]) ?? `UNK${n}`;
-                case c.zY.MOUSE_BUTTON:
+                case u.zY.MOUSE_BUTTON:
                     return `mouse${n}`;
-                case c.zY.GAMEPAD_BUTTON:
+                case u.zY.GAMEPAD_BUTTON:
                     return `gamepad${n}`;
                 default:
                     return `dev${t},${n}`;
@@ -168,7 +168,7 @@ n.d(
         Cy: T,
         OH: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m(),
-                n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : c.zY.KEYBOARD_KEY;
+                n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : u.zY.KEYBOARD_KEY;
             return e
                 .replace(/numpad plus/i, "")
                 .replace(/NUMPAD \+/i, "numpad plus")
@@ -201,7 +201,7 @@ n.d(
         },
         Z0: function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : m();
-            return t === c.g$.BROWSER ? r()(e) : _[e];
+            return t === u.g$.BROWSER ? r()(e) : _[e];
         },
         _$: m,
         c9: function (e) {
@@ -210,8 +210,8 @@ n.d(
             for (let n = 0; n < e.length; n++) {
                 let i = e[n];
                 Array.isArray(i) &&
-                    i[0] === c.zY.KEYBOARD_MODIFIER_KEY &&
-                    (((t ??= e.slice())[n] = [...i]), (t[n][0] = c.zY.KEYBOARD_KEY));
+                    i[0] === u.zY.KEYBOARD_MODIFIER_KEY &&
+                    (((t ??= e.slice())[n] = [...i]), (t[n][0] = u.zY.KEYBOARD_KEY));
             }
             return t ?? e;
         },
@@ -233,7 +233,7 @@ n.d(
                       if (O.test(i) && ("meta" === i || "shift" === i || "alt" === i || "ctrl" === i))
                           return ((t[i + "Key"] = !0), e.map((e) => ((e[i + "Key"] = !0), e)));
                       {
-                          let t = T(i, c.g$.BROWSER);
+                          let t = T(i, u.g$.BROWSER);
                           return (null != t && (r.keyCode = t), e.push(r), e);
                       }
                   }, []);

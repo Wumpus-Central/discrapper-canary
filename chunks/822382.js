@@ -7,8 +7,8 @@ var a = n(73153),
     l = n(47167),
     o = n(734057),
     d = n(808728),
-    u = n(517019),
-    c = n(71393),
+    c = n(517019),
+    u = n(71393),
     _ = n(994500),
     E = n(309010),
     f = n(287809),
@@ -93,7 +93,7 @@ n.d(
             return e.type === m.I4_.DMS ? (t.getChannelId(m.ME) ?? null) : T(e);
         },
         L5: function (e, t) {
-            if (u.A.didAgree(t)) {
+            if (c.A.didAgree(t)) {
                 let t = f.default.getCurrentUser();
                 null != t && (e.include_nsfw = null == t.nsfwAllowed || t.nsfwAllowed);
             }
@@ -135,7 +135,7 @@ n.d(
         },
         TZ: N,
         VI: function (e, t) {
-            if (!(0, I._)(e) || !c.A.getGuild(e.guildId)?.features.has(m.GuildFeatures.DISCOVERABLE)) return null;
+            if (!(0, I._)(e) || !u.A.getGuild(e.guildId)?.features.has(m.GuildFeatures.DISCOVERABLE)) return null;
             let n = t.getSessionId(e),
                 i = t.getQueryId(e);
             return null == n || null == i ? null : { search_session_id: n, search_query_id: i };

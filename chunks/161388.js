@@ -6,8 +6,8 @@ var i = n(774603),
     l = n(795737),
     o = n(314519),
     d = n(793322);
-let u = { binds: ["mod+k", "mod+t"], comboKeysBindGlobal: !0, action: () => ((0, d.WU)("KEYBIND", ""), !1) };
-var c = n(806964),
+let c = { binds: ["mod+k", "mod+t"], comboKeysBindGlobal: !0, action: () => ((0, d.WU)("KEYBIND", ""), !1) };
+var u = n(806964),
     _ = n(552049),
     E = n(877991),
     f = n(194482),
@@ -52,12 +52,12 @@ let C = {
         [T.IWg.SEARCH_EMOJIS]: E.L,
         [T.IWg.TOGGLE_HOTKEYS]: m.z,
         [T.IWg.JUMP_TO_FIRST_UNREAD]: o.s,
-        [T.IWg.RETURN_TO_AUDIO_CHANNEL]: c.u,
+        [T.IWg.RETURN_TO_AUDIO_CHANNEL]: u.u,
         [T.IWg.CALL_ACCEPT]: i.Yo,
         [T.IWg.CALL_START]: i.OX,
-        [T.IWg.QUICKSWITCHER_SHOW]: u,
+        [T.IWg.QUICKSWITCHER_SHOW]: c,
     },
-    O = { [T.IWg.QUICKSWITCHER_SHOW]: u };
+    O = { [T.IWg.QUICKSWITCHER_SHOW]: c };
 function R() {
     return [
         { description: S.intl.string(S.t.bx4Uyz), binds: N(T.IWg.SERVER_PREV, T.IWg.SERVER_NEXT) },

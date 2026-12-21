@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(197184),
     o = n(998218),
     d = n(165610),
-    u = n(5867),
-    c = n(818348);
+    c = n(5867),
+    u = n(818348);
 let _ = new Map(),
     E = { audible: !1 },
     f = null,
@@ -20,7 +20,7 @@ function p(e, t) {
     return "hidden" === e || t || I;
 }
 function m(e, t) {
-    return g(e, c.YQ, t);
+    return g(e, u.YQ, t);
 }
 function g(e, t, n) {
     if (null == e) return !1;
@@ -109,27 +109,27 @@ let O = new C(r.h, {
     },
     FRAME_LAUNCH: function (e) {
         let { frameId: t, proxyTicket: n, launch: i, invite: r, hostWindowKey: s, launchRequestId: l } = e,
-            c = _.get(t);
-        if (null == c || T(c, l)) return !1;
-        let A = (0, a.Ay)(c.applicationId),
+            u = _.get(t);
+        if (null == u || T(u, l)) return !1;
+        let A = (0, a.Ay)(u.applicationId),
             p = null != A && null != i.path ? o.A.toURLSafe(i.path, A)?.toString() : A;
         if (null == p) {
             (_.delete(t), f === t && (f = null));
             return;
         }
-        let { id: m, applicationId: g, intent: S, surface: N } = c;
+        let { id: m, applicationId: g, intent: S, surface: N } = u;
         _.set(t, {
             id: m,
             applicationId: g,
             intent: S,
             surface: N,
-            launchRequestId: c.launchRequestId,
+            launchRequestId: u.launchRequestId,
             state: "launched",
             data: {
                 url: p,
                 connectedSince: Date.now(),
                 layoutMode: d.y0.FOCUSED,
-                activityPanelMode: u.Gd.PANEL,
+                activityPanelMode: c.Gd.PANEL,
                 proxyTicket: n,
                 proxyTicketRefreshing: !1,
                 proxyTicketRequestId: null,

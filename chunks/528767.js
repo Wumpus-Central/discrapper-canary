@@ -5,13 +5,13 @@ var i = n(435558),
     l = n(46653);
 let o = Object.freeze([]),
     d = {};
-function u(e) {
+function c(e) {
     ((d = {}),
         e.sessions.forEach((e) => {
             d[e.sessionId] = e;
         }));
 }
-class c extends a.Ay.Store {
+class u extends a.Ay.Store {
     static displayName = "SessionsStore";
     initialize() {
         this.waitFor(l.default);
@@ -51,5 +51,5 @@ class c extends a.Ay.Store {
         return null != i ? i : n.hiddenActivities?.find((t) => t.application_id === e);
     }
 }
-let _ = new c(s.h, { CONNECTION_OPEN: u, SESSIONS_REPLACE: u });
+let _ = new u(s.h, { CONNECTION_OPEN: c, SESSIONS_REPLACE: c });
 n.d(t, {}, { A: _ });

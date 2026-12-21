@@ -15,7 +15,7 @@ function d(e) {
         );
     }
 }
-class u extends i.Ay.PersistedStore {
+class c extends i.Ay.PersistedStore {
     static displayName = "SavedCustomThemeStore";
     static persistKey = "SavedCustomThemeStore";
     initialize(e) {
@@ -43,7 +43,7 @@ class u extends i.Ay.PersistedStore {
         return 3 === o;
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     SAVED_CUSTOM_THEMES_FETCH_START: function () {
         o = 1;
     },
@@ -65,4 +65,4 @@ let c = new u(r.h, {
         ((o = 3), a.A.captureException(t, { tags: { app_context: "SavedCustomThemeStore" } }));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

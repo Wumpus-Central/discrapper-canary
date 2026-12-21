@@ -5,7 +5,7 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(453360),
-    u =
+    c =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.NITRO_WHEEL = 1)] = "NITRO_WHEEL"),
         (i[(i.XBOX = 2)] = "XBOX"),
@@ -22,7 +22,7 @@ var i,
         (i[(i.SOUNDBOARD = 13)] = "SOUNDBOARD"),
         (i[(i.SPARKLES = 14)] = "SPARKLES"),
         i);
-class c extends l.G {
+class u extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.AnnouncementModalPerkCard", [
             { no: 1, name: "asset", kind: "message", T: () => d.i },
@@ -83,7 +83,7 @@ class c extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let _ = new c();
+let _ = new u();
 class E extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.AnnouncementModalIconPerkCard", [
@@ -93,7 +93,7 @@ class E extends l.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.premium_marketing.v1.AnnouncementModalPerkIcon",
-                    u,
+                    c,
                     "ANNOUNCEMENT_MODAL_PERK_ICON_",
                 ],
             },
@@ -155,4 +155,4 @@ class E extends l.G {
     }
 }
 let f = new E();
-n.d(t, {}, { M8: u, kx: f, pK: _ });
+n.d(t, {}, { M8: c, kx: f, pK: _ });

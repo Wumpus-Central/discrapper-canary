@@ -14,10 +14,10 @@ n.d(
                     refs: l,
                     floatingStyles: o,
                     getReferenceProps: d,
-                    getFloatingProps: u,
-                    context: c,
+                    getFloatingProps: c,
+                    context: u,
                 } = (0, r.u)({ placement: "bottom", matchReferenceWidth: !0, transform: e.enabled }),
-                { styles: _ } = (0, a.DL)(c, {
+                { styles: _ } = (0, a.DL)(u, {
                     common: { transformOrigin: "top center" },
                     initial: { opacity: 0.5, transform: "scaleY(0.96)" },
                     duration: 100,
@@ -28,7 +28,7 @@ n.d(
                 refs: l,
                 floatingStyles: o,
                 getReferenceProps: d,
-                getFloatingProps: u,
+                getFloatingProps: c,
                 transitionStyles: e.enabled ? {} : _,
             };
         },

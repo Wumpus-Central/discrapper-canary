@@ -11,14 +11,14 @@ let d = (0, n(400845).Ay)({
     defaultConfig: { showReminderPanel: !1 },
     variations: { 1: { showReminderPanel: !0 } },
 });
-var u = n(652215);
-let c = {},
+var c = n(652215);
+let u = {},
     _ = {},
     E = null,
     f = new Set(),
     A = null;
 function h() {
-    ((_ = {}), (c = {}), (A = null));
+    ((_ = {}), (u = {}), (A = null));
 }
 class I extends i.Ay.Store {
     initialize() {
@@ -65,9 +65,9 @@ let p = new I(r.h, {
         if (t !== o.A.getChannelId()) return !1;
         if (r) {
             let e = n?.activityAction?.targetUserId;
-            return null != e && ((c[i.id] = e), !1);
+            return null != e && ((u[i.id] = e), !1);
         }
-        if (i.activity?.type !== u.xL.STREAM_REQUEST) return !1;
+        if (i.activity?.type !== c.xL.STREAM_REQUEST) return !1;
         let a = l.default.getId();
         if (i.author?.id !== a)
             return (
@@ -79,13 +79,13 @@ let p = new I(r.h, {
                 void (A = (0, s.rh)(i))
             );
         if (null == i.nonce) return !1;
-        let E = c[i.nonce];
+        let E = u[i.nonce];
         if (null == E) return !1;
-        (delete c[i.nonce], (_ = { ..._, [E]: i.id }));
+        (delete u[i.nonce], (_ = { ..._, [E]: i.id }));
     },
     MESSAGE_DELETE: function (e) {
         let { id: t } = e;
-        for (let [e, n] of (delete c[t], A?.id === t && (A = null), Object.entries(_))) t === n && delete _[e];
+        for (let [e, n] of (delete u[t], A?.id === t && (A = null), Object.entries(_))) t === n && delete _[e];
     },
     VOICE_CHANNEL_SELECT: function (e) {
         let { channelId: t, currentVoiceChannelId: n } = e;

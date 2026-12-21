@@ -12,7 +12,7 @@ function d(e) {
         throw Error(`Invalid date given (${e})`);
     }
 }
-let u = new r.J(
+let c = new r.J(
         (e) => {
             let { saveData: t } = e;
             return [o.Yf.ALL, null != t.dueAt ? o.Yf.REMINDER : o.Yf.BOOKMARK];
@@ -22,7 +22,7 @@ let u = new r.J(
             return null != t.dueAt ? d(t.dueAt) : 1e13 - d(t.savedAt);
         },
     ),
-    c = !0,
+    u = !0,
     _ = 0,
     E = new Set(),
     f = new Set(),
@@ -42,7 +42,7 @@ function S(e) {
 }
 function N(e) {
     let t = S(e.saveData);
-    (null == u.get(t) && (_ = Date.now()), u.set(t, e));
+    (null == c.get(t) && (_ = Date.now()), c.set(t, e));
     let n = e.saveData.messageId;
     null == e.saveData.dueAt ? f.add(n) : f.delete(n);
     let i = e.saveData.channelId,
@@ -53,20 +53,20 @@ function N(e) {
         null != e.saveData.dueAt && new Date() > e.saveData.dueAt ? E.add(n) : E.delete(n));
 }
 function C(e) {
-    for (let t of (u.clear(), E.clear(), g.clear(), m.clear(), f.clear(), e)) f.add(t);
+    for (let t of (c.clear(), E.clear(), g.clear(), m.clear(), f.clear(), e)) f.add(t);
     ((A = null), (p = null), (I = !1), (h = f.size > 0 ? o.Z7.LOADED_HAS_MORE : o.Z7.LOADED_FINISHED));
 }
 function O(e) {
     let { messageId: t, channelId: n } = e,
         i = S({ messageId: t, channelId: n }),
-        r = u.get(i);
+        r = c.get(i);
     if (r?.message == null) return !1;
     let a = { ...r };
-    return ((a.message = null), u.set(i, a), !0);
+    return ((a.message = null), c.set(i, a), !0);
 }
 function R() {
-    if (0 === m.size || c) return !1;
-    c = !0;
+    if (0 === m.size || u) return !1;
+    u = !0;
 }
 class y extends i.Ay.Store {
     static displayName = "SavedMessagesStore";
@@ -74,16 +74,16 @@ class y extends i.Ay.Store {
         this.waitFor(l.default);
     }
     getSavedMessages() {
-        return u.values(o.Yf.ALL);
+        return c.values(o.Yf.ALL);
     }
     getSavedMessage(e, t) {
-        return u.get(S({ channelId: e, messageId: t }));
+        return c.get(S({ channelId: e, messageId: t }));
     }
     getMessageBookmarks() {
-        return u.values(o.Yf.BOOKMARK);
+        return c.values(o.Yf.BOOKMARK);
     }
     getMessageReminders() {
-        return u.values(o.Yf.REMINDER);
+        return c.values(o.Yf.REMINDER);
     }
     getOverdueMessageReminderCount() {
         return E.size;
@@ -94,7 +94,7 @@ class y extends i.Ay.Store {
     getMostRecentOverdueDueAt() {
         let e = Date.now(),
             t = 0;
-        for (let n of u.values(o.Yf.REMINDER)) {
+        for (let n of c.values(o.Yf.REMINDER)) {
             let i = d(n.saveData.dueAt);
             if (i > e) break;
             t = i;
@@ -102,7 +102,7 @@ class y extends i.Ay.Store {
         return t;
     }
     getSavedMessageCount() {
-        return u.values(o.Yf.REMINDER).length + f.size;
+        return c.values(o.Yf.REMINDER).length + f.size;
     }
     getBookmarkCount() {
         return f.size;
@@ -117,7 +117,7 @@ class y extends i.Ay.Store {
         return I;
     }
     getIsStale() {
-        return c;
+        return u;
     }
     getLastChanged() {
         return _;
@@ -126,20 +126,20 @@ class y extends i.Ay.Store {
         return f.has(t);
     }
     isMessageReminder(e, t) {
-        let n = u.get(S({ channelId: e, messageId: t }));
+        let n = c.get(S({ channelId: e, messageId: t }));
         return null != n && null != n.saveData.dueAt;
     }
 }
 let L = new y(a.h, {
     POST_CONNECTION_OPEN: function () {
-        c = !0;
+        u = !0;
     },
     LOGOUT: function () {
-        ((c = !0), C([]));
+        ((u = !0), C([]));
     },
     SAVED_MESSAGES_UPDATE: function (e) {
         let { reminders: t, bookmarkIds: n } = e;
-        for (let e of ((c = !1), C(n), t)) N(e);
+        for (let e of ((u = !1), C(n), t)) N(e);
     },
     SAVED_MESSAGE_CREATE: function (e) {
         let { savedMessage: t } = e;
@@ -153,9 +153,9 @@ let L = new y(a.h, {
         return (
             (t = S(r)),
             (n = r.messageId),
-            null == (i = u.get(t))
+            null == (i = c.get(t))
                 ? f.delete(n)
-                : (u.delete(t),
+                : (c.delete(t),
                   f.delete(n),
                   g.get(i.saveData.channelId)?.delete(n),
                   m.delete(n),
@@ -191,35 +191,35 @@ let L = new y(a.h, {
         let { message: t } = e;
         if (null == t.id || null == t.channel_id) return !1;
         let n = S({ messageId: t.id, channelId: t.channel_id }),
-            i = u.get(n);
+            i = c.get(n);
         if (i?.message == null) return !1;
         let r = { ...i };
-        ((r.message = (0, s.IU)(i.message, t)), u.set(n, r));
+        ((r.message = (0, s.IU)(i.message, t)), c.set(n, r));
     },
     GUILD_CREATE: R,
     GUILD_UPDATE: R,
     GUILD_DELETE: R,
     CHANNEL_CREATE: function (e) {
         let { channel: t } = e;
-        if (0 === m.size || c || !T(t.id)) return !1;
-        c = !0;
+        if (0 === m.size || u || !T(t.id)) return !1;
+        u = !0;
     },
     CHANNEL_UPDATES: function (e) {
         let { channels: t } = e;
-        if (0 === m.size || c) return !1;
+        if (0 === m.size || u) return !1;
         let n = !1;
-        for (let e of t) T(e.id) && ((c = !0), (n = !0));
+        for (let e of t) T(e.id) && ((u = !0), (n = !0));
         return n;
     },
     CHANNEL_DELETE: function (e) {
         let { channel: t } = e;
-        if (0 === m.size || c || !T(t.id)) return !1;
-        c = !0;
+        if (0 === m.size || u || !T(t.id)) return !1;
+        u = !0;
     },
     GUILD_MEMBER_UPDATE: function (e) {
         let { user: t } = e;
-        if (0 === m.size || c || t.id !== l.default.getCurrentUser()?.id) return !1;
-        c = !0;
+        if (0 === m.size || u || t.id !== l.default.getCurrentUser()?.id) return !1;
+        u = !0;
     },
     GUILD_ROLE_CREATE: R,
     GUILD_ROLE_UPDATE: R,

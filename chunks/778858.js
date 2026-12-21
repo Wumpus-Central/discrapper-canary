@@ -7,8 +7,8 @@ var i = n(613412),
     o = n(612200),
     d = n(323073);
 (n(323874), n(14289), n(35956));
-var u = n(376943),
-    c = n(569745),
+var c = n(376943),
+    u = n(569745),
     _ = n(288254),
     E = n(734057),
     f = n(71393),
@@ -60,20 +60,20 @@ let Y = {
     joinGuild: async function (e) {
         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
             { source: i, loadId: r, lurkLocation: l, autoNavigate: d = !0 } = t,
-            u = t.lurker ?? !1,
-            c = w.default.getCurrentUser();
-        if (c?.hasFlag(A.nhx.QUARANTINED)) throw ((0, y.default)(), new g.w());
-        s.h.dispatch({ type: "GUILD_JOIN", guildId: e, lurker: u, source: i, loadId: r });
+            c = t.lurker ?? !1,
+            u = w.default.getCurrentUser();
+        if (u?.hasFlag(A.nhx.QUARANTINED)) throw ((0, y.default)(), new g.w());
+        s.h.dispatch({ type: "GUILD_JOIN", guildId: e, lurker: c, source: i, loadId: r });
         try {
             let t = U.A.getGuildId(),
                 o = e === t && null != f.A.getGuild(e) ? M.Ay.getChannelId(e) : null,
-                c = await a.Bo.put({
+                u = await a.Bo.put({
                     url: A.Rsh.GUILD_JOIN(e),
                     query: {
-                        lurker: u,
-                        session_id: u ? D.default.getSessionId() : null,
+                        lurker: c,
+                        session_id: c ? D.default.getSessionId() : null,
                         recommendation_load_id: r,
-                        location: u && null != l ? l : null,
+                        location: c && null != l ? l : null,
                         from_directory: i === A.Q4z.DIRECTORY_ENTRY || null,
                     },
                     context: { source: i },
@@ -82,30 +82,30 @@ let Y = {
                     rejectWithError: (0, a.fT)(),
                 });
             if (
-                (null != c.body.join_request &&
-                    s.h.dispatch({ type: "USER_GUILD_JOIN_REQUEST_UPDATE", guildId: e, request: c.body.join_request }),
-                f.A.getGuild(e)?.joinedAt == null && c.body.show_verification_form && d)
+                (null != u.body.join_request &&
+                    s.h.dispatch({ type: "USER_GUILD_JOIN_REQUEST_UPDATE", guildId: e, request: u.body.join_request }),
+                f.A.getGuild(e)?.joinedAt == null && u.body.show_verification_form && d)
             )
-                return ((0, T.q)(e), c);
+                return ((0, T.q)(e), u);
             if (
-                (null != c.body.welcome_screen &&
+                (null != u.body.welcome_screen &&
                     s.h.dispatch({
                         type: "WELCOME_SCREEN_UPDATE",
-                        guildId: c.body.id,
-                        welcomeScreen: c.body.welcome_screen,
+                        guildId: u.body.id,
+                        welcomeScreen: u.body.welcome_screen,
                     }),
-                null != c.body.approximate_presence_count &&
+                null != u.body.approximate_presence_count &&
                     s.h.dispatch({
                         type: "ONLINE_GUILD_MEMBER_COUNT_UPDATE",
-                        guildId: c.body.id,
-                        count: c.body.approximate_presence_count,
+                        guildId: u.body.id,
+                        count: u.body.approximate_presence_count,
                     }),
-                !u && d)
+                !c && d)
             ) {
                 let { default: t } = await Promise.resolve().then(n.bind(n, 197463));
                 await t({ guildId: e, returnChannelId: o });
             }
-            return c;
+            return u;
         } catch (t) {
             if (t.body?.code === A.t02.USER_GUILD_JOIN_LARGE_GUILD_UNDERAGE_DISALLOWED)
                 throw ((0, o.yO)(B.w_.JOIN_LARGE_GUILD_UNDERAGE), new g.w({ cause: t }));
@@ -117,10 +117,10 @@ let Y = {
                     new g.w({ cause: t })
                 );
             if (
-                (u && t.body?.code === A.t02.UNKNOWN_GUILD && j(e),
+                (c && t.body?.code === A.t02.UNKNOWN_GUILD && j(e),
                 t.body?.code === A.t02.USER_GUILD_JOIN_AGE_RESTRICTED_IOS_DISALLOWED)
             )
-                throw (u && j(e), (0, m.e)(e), new g.w({ cause: t }));
+                throw (c && j(e), (0, m.e)(e), new g.w({ cause: t }));
             throw t;
         }
     },
@@ -364,8 +364,8 @@ let Y = {
                 let t = n[e].url;
                 if (null == t) continue;
                 let { pathname: i, search: r, hash: a } = new URL(t);
-                if (!(0, c.Q)(i) || i === A.BVt.APP || i.startsWith(`${A.BVt.APP}/`)) continue;
-                let s = (0, u.vu)(i),
+                if (!(0, u.Q)(i) || i === A.BVt.APP || i.startsWith(`${A.BVt.APP}/`)) continue;
+                let s = (0, c.vu)(i),
                     l = s?.channelId;
                 if (null == l || (0, h.jq)(l)) {
                     if (null != s && s.guildId !== A.ME) {

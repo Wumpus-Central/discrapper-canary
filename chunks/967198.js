@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(463347),
     o = n(334465),
     d = n(976860),
-    u = n(46653),
-    c = n(650048),
+    c = n(46653),
+    u = n(650048),
     _ = n(71393),
     E = n(652215);
 let f = null,
@@ -32,12 +32,12 @@ class T extends i.Ay.PersistedStore {
     static persistKey = "SelectedGuildStore";
     initialize(e) {
         (this.mustEmitChanges((e) => "CONNECTION_OPEN" !== e.type),
-            this.waitFor(u.default, c.A, _.A, a.A),
+            this.waitFor(c.default, u.A, _.A, a.A),
             (h = e?.selectedGuildTimestampMillis ?? {}),
             (f = e?.selectedGuildId ?? null),
             (A = e?.lastSelectedGuildId ?? null),
             (0, s.yU)(A)?.navigation.remembersSelection === !1 && (A = null));
-        let t = c.A.lastNonVoiceRoute,
+        let t = u.A.lastNonVoiceRoute,
             n = (0, o.B)(t, { path: E.BVt.CHANNEL(l.pv.guildId()) });
         (n?.params?.guildId, E.ME);
     }
@@ -66,7 +66,7 @@ let S = new T(r.h, {
     },
     GUILD_MEMBER_REMOVE: function (e) {
         let { guildId: t, user: n } = e;
-        return n.id === u.default.getId() && g(t);
+        return n.id === c.default.getId() && g(t);
     },
     GUILD_DELETE: function (e) {
         let {

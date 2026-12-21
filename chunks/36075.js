@@ -6,23 +6,23 @@ var i = n(477900),
     l = n(308050),
     o = n(855986),
     d = n(775602),
-    u = n(652215),
-    c = n(420667);
+    c = n(652215),
+    u = n(420667);
 function _(e) {
     let { colorStrings: t, useReducedMotion: n, roleStyle: i, includeConvenienceGlow: r, animateGradient: a } = e,
         l = "username" === i,
         o = l && r,
-        d = t?.primaryColor ?? u.TpD,
+        d = t?.primaryColor ?? c.TpD,
         _ = {
             "--custom-gradient-color-1": d,
             "--custom-gradient-color-2": t?.secondaryColor ?? d,
             "--custom-gradient-color-3": t?.tertiaryColor ?? d,
         },
-        E = t?.tertiaryColor != null ? c.a7 : c.oD;
+        E = t?.tertiaryColor != null ? u.a7 : u.oD;
     return {
         gradientStyle: _,
-        gradientClassname: s()(E, { [c.lC]: l, [c.FQ]: o, [c.Xy]: o && a, [c.yJ]: !n && "dot" === i, [c.q]: a && l }),
-        gradientGlowClassname: s()(E, c.uk, { [c.lC]: l, [c.q]: a && l, [c.yb]: l && a }),
+        gradientClassname: s()(E, { [u.lC]: l, [u.FQ]: o, [u.Xy]: o && a, [u.yJ]: !n && "dot" === i, [u.q]: a && l }),
+        gradientGlowClassname: s()(E, u.uk, { [u.lC]: l, [u.q]: a && l, [u.yb]: l && a }),
     };
 }
 n.d(
@@ -38,7 +38,7 @@ n.d(
                     o = 0;
                 for (; null !== (n = r.exec(e));)
                     (n.index > o && a.push(e.slice(o, n.index)),
-                        a.push((0, i.jsx)("span", { className: s()(c.Zg, t), children: n[0] }, `emoji${n.index}`)),
+                        a.push((0, i.jsx)("span", { className: s()(u.Zg, t), children: n[0] }, `emoji${n.index}`)),
                         (o = r.lastIndex));
                 return (o < e.length && a.push(e.slice(o)), a);
             }, [e, t]);

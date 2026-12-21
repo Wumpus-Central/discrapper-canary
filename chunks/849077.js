@@ -5,11 +5,11 @@ var i,
     l,
     o,
     d,
-    u = n(927813),
-    c = n(537975),
+    c = n(927813),
+    u = n(537975),
     _ = n(652215),
     E = n(146587);
-let f = u.A.Millis.WEEK;
+let f = c.A.Millis.WEEK;
 var A = (((i = {}).UNREAD = "UNREAD"), (i.TODAY = "TODAY"), (i.YESTERDAY = "YESTERDAY"), (i.OLDER = "OLDER"), i),
     h = (((r = {}).ALL = "all"), (r.MENTIONS = "mentions"), (r.BOOKMARKS = "bookmarks"), r),
     I =
@@ -55,7 +55,7 @@ n.d(
                         : "mentions" === e
                           ? E.intl.string(E.t.jbV6MM)
                           : E.intl.string(E.t.HcoRu0)),
-                (0, c.yF)({ id: _.gNP, name: t, description: "", icon: void 0, features: [] })
+                (0, u.yF)({ id: _.gNP, name: t, description: "", icon: void 0, features: [] })
             );
         },
         j5: "notifications-inbox",

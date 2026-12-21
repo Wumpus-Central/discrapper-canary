@@ -7,7 +7,7 @@ var i = n(855986),
 function d(e, t) {
     s.default.track(o.HAw.STREAMER_MODE_TOGGLE, { enabled: e, automatic: t });
 }
-let u = {
+let c = {
         enabled: !1,
         autoToggle: !0,
         hideInstantInvites: !0,
@@ -17,8 +17,8 @@ let u = {
         disabledOverlayWidgets: [],
         enableContentProtection: !1,
     },
-    c = {},
-    _ = { ...u };
+    u = {},
+    _ = { ...c };
 class E extends i.Ay.PersistedStore {
     static displayName = "StreamerModeStore";
     static persistKey = "StreamerModeStore";
@@ -29,15 +29,15 @@ class E extends i.Ay.PersistedStore {
         },
     ];
     initialize(e) {
-        (Object.assign(c, e),
+        (Object.assign(u, e),
             this.syncWith([l.default], () => {
                 let e,
                     t = l.default.getId();
-                _ = null != t ? (null == (e = c[t]) && (e = c[t] = { ...u }), e) : { ...u };
+                _ = null != t ? (null == (e = u[t]) && (e = u[t] = { ...c }), e) : { ...c };
             }));
     }
     getState() {
-        return c;
+        return u;
     }
     getSettings() {
         return _;
@@ -69,10 +69,10 @@ class E extends i.Ay.PersistedStore {
 }
 let f = new E(r.h, {
     LOGOUT: function (e) {
-        e.isSwitchingAccount || (c = {});
+        e.isSwitchingAccount || (u = {});
     },
     MULTI_ACCOUNT_REMOVE_ACCOUNT: function (e) {
-        e.userId in c && delete c[e.userId];
+        e.userId in u && delete u[e.userId];
     },
     STREAMER_MODE_UPDATE: function (e) {
         let t = { ..._ };

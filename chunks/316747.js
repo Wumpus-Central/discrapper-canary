@@ -20,8 +20,8 @@ var r = n(164636),
     l = n(149468),
     o = n(693806),
     d = n(253932),
-    u = n(594061),
-    c = n(617617),
+    c = n(594061),
+    u = n(617617),
     _ = n(173660),
     E = n(435558),
     f = n(517846),
@@ -46,7 +46,7 @@ function b(e, t, n, i, r) {
         l = S.A.getMediaSessionId(),
         o = S.A.getRTCConnectionId(),
         d = g.Ay.getCurrentGameForAnalytics()?.name,
-        u =
+        c =
             null != n.soundPack
                 ? (0, O.M8)(n.soundPack)
                 : "0" === n.guildId &&
@@ -54,9 +54,9 @@ function b(e, t, n, i, r) {
                       let { soundId: t } = e;
                       return t === n.soundId;
                   }),
-        c = s !== n.guildId && "0" !== n.guildId,
-        _ = "0" === n.guildId ? "default" : c ? "custom-external" : "custom",
-        E = c && i !== m.ib.ECHO;
+        u = s !== n.guildId && "0" !== n.guildId,
+        _ = "0" === n.guildId ? "default" : u ? "custom-external" : "custom",
+        E = u && i !== m.ib.ECHO;
     C.default.track(y.HAw.PREMIUM_FEATURE_USAGE, {
         feature_name: L.Ae.SOUNDBOARD_PLAY,
         feature_tier: E ? L.tz.PREMIUM_STANDARD : L.tz.FREE,
@@ -72,7 +72,7 @@ function b(e, t, n, i, r) {
         feature_selection_id: n.soundId,
         sound_type: i,
         sequence_number: null != r ? r + 1 : null,
-        is_premium_default: u,
+        is_premium_default: c,
     });
 }
 var D = n(977997),
@@ -222,23 +222,23 @@ function ei(e) {
     let { isSoundboardButtonDisabled: t = !1 } = e,
         n = (0, r.bG)([V.default], () => V.default.getCurrentUser()),
         i = [];
-    if (!t && !Object.values(c.A.settings.guilds?.guilds ?? {}).some((e) => null != e.joinSound)) {
+    if (!t && !Object.values(u.A.settings.guilds?.guilds ?? {}).some((e) => null != e.joinSound)) {
         let e = (0, j.G2)(n);
         (H.Ay.canUseCustomCallSounds(n) || e) && i.push(a.M.CUSTOM_CALL_SOUNDS_PICKER_UPSELL);
     }
     return i;
 }
 function er(e, t) {
-    (0, u.TG)(
+    (0, c.TG)(
         e,
         (n) => {
             ((n.joinSound = void 0), es({ guildId: e, changeType: m.Vr.REMOVED, soundType: m.ib.ENTRY, location: t }));
         },
-        u.Sb.INFREQUENT_USER_ACTION,
+        c.Sb.INFREQUENT_USER_ACTION,
     );
 }
 function ea(e, t, n) {
-    (0, u.TG)(
+    (0, c.TG)(
         e,
         (i) => {
             let r = "0" === t.guildId,
@@ -247,7 +247,7 @@ function ea(e, t, n) {
             ((i.joinSound = { soundId: t.soundId, guildId: r ? "0" : t.guildId }),
                 es({ guildId: e, changeType: s, soundSource: a, soundType: m.ib.ENTRY, location: n }));
         },
-        u.Sb.INFREQUENT_USER_ACTION,
+        c.Sb.INFREQUENT_USER_ACTION,
     );
 }
 function es(e) {

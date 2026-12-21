@@ -6,7 +6,7 @@ var i = n(71393),
     l = n(753070);
 let o = { maxBitrate: null, maxResolution: null, maxFPS: null, maskReportedQuality: !1 },
     d = { ...o, maxResolution: l.on.RESOLUTION_1080, maxFPS: l.kn.FPS_30 },
-    u = (0, s.Ay)({
+    c = (0, s.Ay)({
         name: "2026-05-frontier-tuning",
         kind: "guild",
         defaultConfig: o,
@@ -17,15 +17,15 @@ let o = { maxBitrate: null, maxResolution: null, maxFPS: null, maskReportedQuali
             4: { ...d, maxBitrate: 5e6 },
         },
     });
-var c = n(652215);
+var u = n(652215);
 function _(e, t, n) {
     if (
         null == n ||
-        i.A.getGuild(n)?.premiumTier !== c.TVA.NONE ||
+        i.A.getGuild(n)?.premiumTier !== u.TVA.NONE ||
         (0, r.ki)(t) ||
         a.Ay.canStreamQuality(a.Ay.StreamQuality.MID, t)
     )
         return null;
-    let s = u.getConfig({ location: e, guildId: n });
+    let s = c.getConfig({ location: e, guildId: n });
     return null != s.maxBitrate ? s : null;
 }

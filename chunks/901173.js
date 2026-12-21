@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(183011),
     o = n(932111),
     d = n(503275),
-    u = n(334414),
-    c = n(146587);
+    c = n(334414),
+    u = n(146587);
 let _ = /<@!?(\d+)>|<file:(\d{16}-[a-z0-9]{6})>/g,
     E = /```[\s\S]*?```|`[^`\n]*`|(^|[\s(])@/g;
 n.d(
@@ -20,7 +20,7 @@ n.d(
                 (t = (e) => a.default.getUser(e)),
                 (n = (e) => l.A.getAttachment(e)),
                 e.replace(_, (e, i, r) => {
-                    if (null == i) return `@${n(r ?? "")?.name ?? c.intl.string(u.default.ff9Q4C)}`;
+                    if (null == i) return `@${n(r ?? "")?.name ?? u.intl.string(c.default.ff9Q4C)}`;
                     let a = t(i);
                     return null == a ? e : `@${(0, s.mG)(a)}`;
                 })

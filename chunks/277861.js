@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(46653),
     o = n(927813),
     d = n(478835),
-    u = n(652215),
-    c = n(835002);
+    c = n(652215),
+    u = n(835002);
 let _ = o.A.Millis.MINUTE,
     E = !1,
     f = null,
@@ -34,7 +34,7 @@ n.d(
                                           let e = l.default.getSuspendedUserToken();
                                           return (
                                               await i.Bo.post({
-                                                  url: u.Rsh.AGE_VERIFICATION_SUSPENDED_MANUAL_REVIEW,
+                                                  url: c.Rsh.AGE_VERIFICATION_SUSPENDED_MANUAL_REVIEW,
                                                   body: { token: e },
                                                   rejectWithError: !0,
                                                   failImmediatelyWhenRateLimited: !0,
@@ -44,7 +44,7 @@ n.d(
                                     : (async function () {
                                           return (
                                               await i.Bo.post({
-                                                  url: u.Rsh.AGE_VERIFICATION_MANUAL_REVIEW,
+                                                  url: c.Rsh.AGE_VERIFICATION_MANUAL_REVIEW,
                                                   rejectWithError: !0,
                                                   failImmediatelyWhenRateLimited: !0,
                                               })
@@ -63,7 +63,7 @@ n.d(
                         (0, s.qn)() && I();
                     });
                 } catch {
-                    a.A.showFailedToast(c.OB.AGE_VERIFICATION_ERROR);
+                    a.A.showFailedToast(u.OB.AGE_VERIFICATION_ERROR);
                 } finally {
                     E = !1;
                 }

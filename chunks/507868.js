@@ -6,7 +6,7 @@ function d() {
     ((i = new Map()), (r = !1), (a = !1));
 }
 d();
-class u extends s.Ay.Store {
+class c extends s.Ay.Store {
     static displayName = "ClipsAutoclipsCapabilitiesStore";
     initialize() {
         this.waitFor(o.default);
@@ -35,7 +35,7 @@ class u extends s.Ay.Store {
         return !!this.isStaffBypassActive() || (this.getCapabilities(e) & t) != 0;
     }
 }
-let c = new u(l.h, {
+let u = new c(l.h, {
     CLIPS_AUTOCLIPS_CAPABILITIES_UPDATE: function (e) {
         let { gameId: t, capabilities: n } = e;
         ((i = new Map(i).set(t, n)), (r = !0));
@@ -48,4 +48,4 @@ let c = new u(l.h, {
         d();
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

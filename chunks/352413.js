@@ -10,39 +10,39 @@ n.d(
     {},
     {
         A: function (e) {
-            let { isTryItOut: t, analyticsLocations: n, guildId: u } = e,
-                c = (0, a.A)(n),
+            let { isTryItOut: t, analyticsLocations: n, guildId: c } = e,
+                u = (0, a.A)(n),
                 {
                     pendingAvatar: _,
                     pendingAvatarDecoration: E,
                     pendingErrors: f,
                 } = (0, r.cf)([d.A], () => {
-                    let e = d.A.getPendingChanges(u);
+                    let e = d.A.getPendingChanges(c);
                     if (t) {
                         let t = d.A.getTryItOutChanges();
                         return {
                             pendingAvatar: t.tryItOutAvatar,
                             pendingAvatarDecoration: t.tryItOutAvatarDecoration ?? e.pendingAvatarDecoration,
-                            pendingErrors: d.A.getErrors(u).avatarDecoration,
+                            pendingErrors: d.A.getErrors(c).avatarDecoration,
                         };
                     }
                     return {
                         pendingAvatar: e.pendingAvatar,
                         pendingAvatarDecoration: e.pendingAvatarDecoration,
-                        pendingErrors: d.A.getErrors(u).avatarDecoration,
+                        pendingErrors: d.A.getErrors(c).avatarDecoration,
                     };
                 }),
                 A = (0, i.useCallback)(
                     (e) => {
-                        ((0, o.p)({ guildId: u, avatar: e }), (0, s.WU)(null == e ? "remove" : "set"));
+                        ((0, o.p)({ guildId: c, avatar: e }), (0, s.WU)(null == e ? "remove" : "set"));
                     },
-                    [u],
+                    [c],
                 ),
                 h = (0, i.useCallback)(
                     (e) => {
-                        ((0, o.p)({ guildId: u, avatarDecoration: e }), null != e && c(e));
+                        ((0, o.p)({ guildId: c, avatarDecoration: e }), null != e && u(e));
                     },
-                    [c, u],
+                    [u, c],
                 );
             return {
                 pendingAvatar: _,

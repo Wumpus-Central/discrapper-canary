@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(736653),
     o = n(953727),
     d = n(682901),
-    u = n(466756);
-let c = "premium_new_tier_2_gradient",
+    c = n(466756);
+let u = "premium_new_tier_2_gradient",
     _ = "premium_old_tier_2_gradient";
 function E(e) {
     let { width: t = 14, height: n = 13, color: r = "white", foreground: a, ...s } = e;
@@ -23,7 +23,7 @@ function E(e) {
             (0, i.jsxs)("defs", {
                 children: [
                     (0, i.jsxs)("linearGradient", {
-                        id: c,
+                        id: u,
                         x1: "0%",
                         y1: "0%",
                         x2: "100%",
@@ -58,7 +58,7 @@ n.d(
     t,
     {},
     {
-        Bp: c,
+        Bp: u,
         G5: _,
         Wy: function (e) {
             let { tier: t = d.PremiumTypes.TIER_2 } = e,
@@ -70,18 +70,18 @@ n.d(
                         (0, i.jsxs)(i.Fragment, {
                             children: [
                                 (0, i.jsx)("div", {
-                                    className: a()(u.WU, {
-                                        [u.W4]: t === d.PremiumTypes.TIER_0,
-                                        [u.WJ]: t === d.PremiumTypes.TIER_2,
+                                    className: a()(c.WU, {
+                                        [c.W4]: t === d.PremiumTypes.TIER_0,
+                                        [c.WJ]: t === d.PremiumTypes.TIER_2,
                                     }),
                                 }),
-                                (0, i.jsx)(E, { foreground: u.iM }),
+                                (0, i.jsx)(E, { foreground: c.iM }),
                             ],
                         }),
-                    (0, i.jsx)(E, { foreground: u.bP }),
-                    (0, i.jsx)(E, { foreground: u.ir }),
-                    (0, i.jsx)(E, { foreground: u.b4 }),
-                    (0, i.jsx)(E, { foreground: u.iG }),
+                    (0, i.jsx)(E, { foreground: c.bP }),
+                    (0, i.jsx)(E, { foreground: c.ir }),
+                    (0, i.jsx)(E, { foreground: c.b4 }),
+                    (0, i.jsx)(E, { foreground: c.iG }),
                 ],
             });
         },

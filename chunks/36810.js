@@ -6,8 +6,8 @@ var s = n(333807),
     l = n(957959),
     o = n(636401),
     d = n(90924),
-    u = n(216132),
-    c = n(901092),
+    c = n(216132),
+    u = n(901092),
     _ = n(652215);
 function E(e) {
     return f(e, { anySurface: !1, allowConjureMain: !1 });
@@ -17,13 +17,13 @@ function f(e, t) {
         { anySurface: E, allowConjureMain: f } = t;
     if (((0, d.lG)(e.transport), (0, d.D2)(e.application), !(0, r.D)(e.application)))
         throw new o.A({ errorCode: _.Lw6.UNAUTHORIZED_FOR_APPLICATION }, "This application cannot access this API");
-    if (!(0, c.A)(e)) throw new o.A({ errorCode: _.Lw6.INVALID_COMMAND }, "command requires an embedded app frame");
+    if (!(0, u.A)(e)) throw new o.A({ errorCode: _.Lw6.INVALID_COMMAND }, "command requires an embedded app frame");
     let A = E
-        ? null != (n = (0, u.A)(e)) && n.applicationId === e.application.id
+        ? null != (n = (0, c.A)(e)) && n.applicationId === e.application.id
             ? n
             : null
         : (function (e, t) {
-              let n = (0, u.A)(e);
+              let n = (0, c.A)(e);
               if (null == n || n.applicationId !== e.application.id) return null;
               let r = n.applicationId === a.A.getBuilderPreviewApplicationId() || n.data.runsInBackground;
               switch (n.surface.type) {

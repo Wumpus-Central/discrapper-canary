@@ -11,10 +11,10 @@ n.d(
             let n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : "respect-motion-settings",
                 o = arguments.length > 3 ? arguments[3] : void 0,
                 d = i.useContext(a.C).reducedMotion.enabled,
-                u = (0, s.Uj)(t),
-                c = u;
-            "animate-always" !== n && ("respect-motion-settings" !== n || d) && (c = { ...u, ...l.W });
-            let [_, E, f] = (0, r.useTransition)(e, c, o);
+                c = (0, s.Uj)(t),
+                u = c;
+            "animate-always" !== n && ("respect-motion-settings" !== n || d) && (u = { ...c, ...l.W });
+            let [_, E, f] = (0, r.useTransition)(e, u, o);
             return 4 == arguments.length ? [_, E, f] : _;
         },
     },

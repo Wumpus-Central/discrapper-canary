@@ -5,15 +5,15 @@ var i = n(582128),
     l = n(121894),
     o = n(855986),
     d = n(775602),
-    u = n(998304),
-    c = n(515718);
+    c = n(998304),
+    u = n(515718);
 let _ = (0, s.v)(() => ({ palette: {}, fetching: {} }));
 async function E(e) {
     if (!_.getState().fetching[e]) {
         (0, l.r)(() => _.setState((t) => ({ fetching: { ...t.fetching, [e]: !0 } })));
         try {
-            let t = await (0, c.S4)(e),
-                n = (0, u.Q7)(t[0]);
+            let t = await (0, u.S4)(e),
+                n = (0, c.Q7)(t[0]);
             (0, l.r)(() => {
                 _.setState((i) => ({
                     fetching: { ...i.fetching, [e]: !1 },

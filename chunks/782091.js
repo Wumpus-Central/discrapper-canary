@@ -5,8 +5,8 @@ var i,
     l = n(71393),
     o = n(576705),
     d = n(977997),
-    u = n(170148),
-    c = n(487887),
+    c = n(170148),
+    u = n(487887),
     _ = n(652215),
     E = n(146587),
     f =
@@ -24,8 +24,8 @@ function A(e) {
     let { channelId: t, isContentGated: n, ChannelStore: i, GuildStore: r, PermissionStore: a, VoiceStateStore: s } = e,
         l = i.getChannel(t);
     if (null == l) return 3;
-    if (!c.H5.includes(l.type)) return 7;
-    if (!(0, u.A)()) return 6;
+    if (!u.H5.includes(l.type)) return 7;
+    if (!(0, c.A)()) return 6;
     if (null != l && !l.isPrivate()) {
         let e = l.getGuildId();
         if (null == e) return 4;

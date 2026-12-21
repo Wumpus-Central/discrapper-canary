@@ -5,8 +5,8 @@ var i,
     l = n(73153),
     o = n(157559),
     d = n(149468),
-    u = n(505527),
-    c = n(669700),
+    c = n(505527),
+    u = n(669700),
     _ = n(7909),
     E = n(46653),
     f = n(734057),
@@ -61,11 +61,11 @@ function O(e, t, n, i, r) {
         emoji: i,
         optimistic: !0,
         colors: r?.colors ?? [],
-        reactionType: r?.burst ? u.v6.BURST : u.v6.NORMAL,
+        reactionType: r?.burst ? c.v6.BURST : c.v6.NORMAL,
     });
 }
 function R(e) {
-    let { channelId: t, messageId: n, emoji: i, userId: r, useTypeEndpoint: a = !1, type: s = u.v6.NORMAL } = e,
+    let { channelId: t, messageId: n, emoji: i, userId: r, useTypeEndpoint: a = !1, type: s = c.v6.NORMAL } = e,
         l = null != i.id ? `${i.name}:${i.id}` : i.name;
     return null == r
         ? T.Rsh.REACTIONS(t, n, l)
@@ -113,12 +113,12 @@ n.d(
                 await _.A.unarchiveThreadIfNecessary(t),
                 a.Bo.put({
                     url: R({ channelId: t, messageId: n, emoji: i, userId: "@me" }),
-                    query: { location: N, type: b ? u.v6.BURST : u.v6.NORMAL },
+                    query: { location: N, type: b ? c.v6.BURST : c.v6.NORMAL },
                     oldFormErrors: !0,
                     rejectWithError: (0, a.fT)(),
                 })
                     .then(() => {
-                        if ((P && (0, c.hs)(r.w.REACTION_ADDED), "Message Shortcut" === N)) {
+                        if ((P && (0, u.hs)(r.w.REACTION_ADDED), "Message Shortcut" === N)) {
                             let e = f.A.getChannel(t);
                             h.default.track(T.HAw.MESSAGE_SHORTCUT_ACTION_SENT, {
                                 channel_id: t,
@@ -172,17 +172,17 @@ n.d(
         ao: async function (e) {
             let t,
                 { channelId: n, messageId: i, emoji: r, limit: s, after: o, type: d } = e,
-                c =
-                    d === u.v6.VOTE
+                u =
+                    d === c.v6.VOTE
                         ? ((t = r.id ?? r.name), T.Rsh.POLL_ANSWER_VOTERS(n, i, t))
                         : R({ channelId: n, messageId: i, emoji: r }),
                 _ = await a.Bo.get({
-                    url: c,
+                    url: u,
                     query: { limit: s, after: o, type: d },
                     oldFormErrors: !0,
                     rejectWithError: (0, a.fT)(),
                 }),
-                E = d === u.v6.VOTE ? _.body.users : _.body;
+                E = d === c.v6.VOTE ? _.body.users : _.body;
             return (
                 l.h.dispatch({
                     type: "MESSAGE_REACTION_ADD_USERS",
@@ -197,9 +197,9 @@ n.d(
         },
         et: async function e(t) {
             let { channelId: n, messageId: i, emoji: r, location: l = "Message", userId: o, options: d } = t,
-                c = null != d && !!d.burst,
+                u = null != d && !!d.burst,
                 E = null != d && !!d.isRetry;
-            (O("MESSAGE_REACTION_REMOVE", n, i, r, { userId: o, burst: c }),
+            (O("MESSAGE_REACTION_REMOVE", n, i, r, { userId: o, burst: u }),
                 await _.A.unarchiveThreadIfNecessary(n),
                 a.Bo.del({
                     url: R({
@@ -207,10 +207,10 @@ n.d(
                         messageId: i,
                         emoji: r,
                         userId: o ?? "@me",
-                        type: c ? u.v6.BURST : u.v6.NORMAL,
+                        type: u ? c.v6.BURST : c.v6.NORMAL,
                         useTypeEndpoint: !0,
                     }),
-                    query: { location: l, burst: c },
+                    query: { location: l, burst: u },
                     oldFormErrors: !0,
                     rejectWithError: (0, a.fT)(),
                 })
@@ -230,13 +230,13 @@ n.d(
                                         emoji: r,
                                         location: l,
                                         userId: o,
-                                        options: { burst: c, isRetry: !0 },
+                                        options: { burst: u, isRetry: !0 },
                                     }),
                                 { isRetry: E },
                             )
                         ) {
-                            let e = await y(r, c);
-                            (O("MESSAGE_REACTION_ADD", n, i, r, { userId: o, burst: c, colors: e }),
+                            let e = await y(r, u);
+                            (O("MESSAGE_REACTION_ADD", n, i, r, { userId: o, burst: u, colors: e }),
                                 d?.burst
                                     ? s.O.announce(S.intl.formatToPlainString(S.t.OamVbV, { name: r.name }))
                                     : s.O.announce(S.intl.formatToPlainString(S.t["tD9+b+"], { name: r.name })));

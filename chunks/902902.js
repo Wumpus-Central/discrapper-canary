@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(994500),
     o = n(925166),
     d = n(652215);
-let u = [d.eA$.PENDING_INCOMING, d.eA$.PENDING_OUTGOING],
-    c = new Map(),
+let c = [d.eA$.PENDING_INCOMING, d.eA$.PENDING_OUTGOING],
+    u = new Map(),
     _ = new Map(),
     E = [],
     f = [],
@@ -56,13 +56,13 @@ function g(e) {
                 i = n.map((e) => e.key);
             for (let n of _.get(e) ?? []) {
                 if (i.includes(n)) continue;
-                let e = c.get(n);
-                null != e && (c.delete(n), p(t, e.type));
+                let e = u.get(n);
+                null != e && (u.delete(n), p(t, e.type));
             }
             for (let e of n) {
-                let n = c.get(e.key);
+                let n = u.get(e.key);
                 (null == n || n.type !== e.type || n.since !== e.since || n.applicationId !== e.applicationId) &&
-                    (c.set(e.key, e), p(t, e.type), null != n && p(t, n.type));
+                    (u.set(e.key, e), p(t, e.type), null != n && p(t, n.type));
             }
             i.length > 0 ? _.set(e, i) : _.delete(e);
         })(n, t);
@@ -71,13 +71,13 @@ function g(e) {
         if (!t && !n) return !1;
         let i = [],
             r = [];
-        for (let e of c.values()) e.type === d.eA$.PENDING_INCOMING ? t && i.push(e) : n && r.push(e);
+        for (let e of u.values()) e.type === d.eA$.PENDING_INCOMING ? t && i.push(e) : n && r.push(e);
         return (t && (E = i.sort(h)), n && (f = r.sort(h)), !0);
     })(t);
 }
 function T() {
-    let e = c.size > 0;
-    return (c.clear(), _.clear(), (E = []), (f = []), e);
+    let e = u.size > 0;
+    return (u.clear(), _.clear(), (E = []), (f = []), e);
 }
 function S() {
     let e = T();
@@ -86,7 +86,7 @@ function S() {
     for (let e of (l.A.getMutableRelationships().forEach((e, n) => {
         (e === d.eA$.PENDING_INCOMING || e === d.eA$.PENDING_OUTGOING) && t.add(n);
     }),
-    u))
+    c))
         for (let { id: n } of s.A.getGameRelationshipsByType(e)) t.add(n);
     return g(t) || e;
 }
@@ -129,7 +129,7 @@ let R = new O(r.h, {
         let n = new Set(t),
             i = new Set();
         return (
-            c.forEach((e) => {
+            u.forEach((e) => {
                 let { userId: t, applicationId: r, isGameRelationship: a } = e;
                 !a || (null != r && n.has(r) && i.add(t));
             }),

@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(994500),
     o = n(287809),
     d = n(129230),
-    u = n(157559),
-    c = n(492366),
+    c = n(157559),
+    u = n(492366),
     _ = n(597798),
     E = n(652215),
     f = n(146587);
@@ -28,13 +28,13 @@ n.d(
                         },
                         () => {
                             (d.default.track(E.HAw.OPEN_POPOUT, { type: "Not Friend", source: "Call" }),
-                                u.A.show({
+                                c.A.show({
                                     title: f.intl.string(f.t.My50nf),
                                     body: f.intl.format(f.t.IdKo2z, { username: null != t ? t.username : "" }),
                                     confirmText: f.intl.string(f.t["PMsq/b"]),
                                     cancelText: f.intl.string(f.t.BddRzS),
                                     onConfirm() {
-                                        c.A.addRelationship({ userId: r, context: { location: "Call" } });
+                                        u.A.addRelationship({ userId: r, context: { location: "Call" } });
                                     },
                                 }));
                         },

@@ -6,18 +6,18 @@ var i = n(205693),
     l = n(24898),
     o = n(723702),
     d = n(400845);
-let u = { enableStats: !1 },
-    c = (0, d.Ay)({
+let c = { enableStats: !1 },
+    u = (0, d.Ay)({
         kind: "user",
         name: "2026-03-krisp-stats-collection",
-        defaultConfig: u,
-        variations: { 1: { ...u, enableStats: !0 } },
+        defaultConfig: c,
+        variations: { 1: { ...c, enableStats: !0 } },
     });
 var _ = n(652215);
 class E extends a.A {
     handleExperimentChange = () => {
         if ((0, o.HZ)()) return;
-        let { enableStats: e } = c.getConfig({ location: "KrispExperimentManager handleExperimentChange" });
+        let { enableStats: e } = u.getConfig({ location: "KrispExperimentManager handleExperimentChange" });
         r.default.setNoiseCancellationEnableStats(e);
     };
     handleRtcConnectionState = (e) => {

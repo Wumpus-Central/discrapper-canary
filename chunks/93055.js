@@ -8,8 +8,8 @@ n(661191);
 var o = n(181079),
     d = n(5180);
 n(349828);
-var u = n(682901);
-function c(e) {
+var c = n(682901);
+function u(e) {
     return { favoriteLimit: e ? 200 : 3, canUpsellFavoriteLimit: !e };
 }
 function _() {
@@ -30,7 +30,7 @@ n.d(
             let e,
                 { canUpsellFavoriteLimit: t, favoriteLimit: n } =
                     ((e = (0, i.bG)([s.default], () => s.default.getCurrentUser())),
-                    c(l.Ay.isPremiumExactly(e, u.PremiumTypes.TIER_2))),
+                    u(l.Ay.isPremiumExactly(e, c.PremiumTypes.TIER_2))),
                 r = (0, i.bG)([o.A], () => o.A.getFavoritesCountAgainstLimit());
             return { shouldShowUpsell: t && !__OVERLAY__, favoriteCount: r, favoriteLimit: n, isAtLimit: r >= n };
         },
@@ -44,7 +44,7 @@ n.d(
             return (t.sort((t, n) => (e[t.id]?.order ?? 0) - (e[n.id]?.order ?? 0)), t);
         },
         o9: function () {
-            return c(l.Ay.isPremiumExactly(s.default.getCurrentUser(), u.PremiumTypes.TIER_2));
+            return u(l.Ay.isPremiumExactly(s.default.getCurrentUser(), c.PremiumTypes.TIER_2));
         },
     },
 );

@@ -33,7 +33,7 @@ function o(e) {
 function d(e) {
     return o(Object.values(e.configs).flat());
 }
-class u extends r.Ay.Store {
+class c extends r.Ay.Store {
     static displayName = "ApplicationAssetsV2Store";
     initialize() {
         (this.waitFor(s.A), o(Object.values(s.A.getAllConfigsByApplication()).flat()));
@@ -42,7 +42,7 @@ class u extends r.Ay.Store {
         return l.get(e);
     }
 }
-let c = new u(a.h, {
+let u = new c(a.h, {
     LOGOUT: function () {
         l.clear();
     },
@@ -52,4 +52,4 @@ let c = new u(a.h, {
     APPLICATION_WIDGET_CONFIG_FEATURED_FETCH_SUCCESS: d,
     APPLICATION_WIDGET_CONFIG_DEVELOPER_FETCH_SUCCESS: d,
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

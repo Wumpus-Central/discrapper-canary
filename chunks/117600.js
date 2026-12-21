@@ -5,25 +5,25 @@ var i = n(582128),
     l = n(263775),
     o = n(652215),
     d = n(49999);
-let u = [],
-    c = (0, r.v)(() => ({ suggestions: u, dismiss: o.tEg }));
+let c = [],
+    u = (0, r.v)(() => ({ suggestions: c, dismiss: o.tEg }));
 function _(e) {
-    c.setState({ suggestions: e });
+    u.setState({ suggestions: e });
 }
 n.d(
     t,
     {},
     {
         CU: _,
-        E9: u,
+        E9: c,
         Z0: function () {
-            return c((e) => e.suggestions);
+            return u((e) => e.suggestions);
         },
         aj: function () {
-            return c((e) => e.dismiss);
+            return u((e) => e.dismiss);
         },
         fj: function () {
-            return c((e) => e.suggestions.length > 0);
+            return u((e) => e.suggestions.length > 0);
         },
         lK: function () {
             let e = (0, s.Ay)((e) => e.postConnectionOpen),
@@ -31,13 +31,13 @@ n.d(
                 r = t === a.M.FAVORITES_GUILD_SUGGESTIONS;
             return (
                 i.useLayoutEffect(() => {
-                    c.setState({
+                    u.setState({
                         dismiss: () => {
-                            (n(d.i.USER_DISMISS), _(u));
+                            (n(d.i.USER_DISMISS), _(c));
                         },
                     });
                 }, [n]),
-                i.useLayoutEffect(() => () => c.setState({ dismiss: o.tEg }), []),
+                i.useLayoutEffect(() => () => u.setState({ dismiss: o.tEg }), []),
                 { isEligible: e, isSelected: r }
             );
         },

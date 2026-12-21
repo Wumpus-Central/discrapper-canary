@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(283047),
     o = n(617617),
     d = n(734057),
-    u = n(71393),
-    c = n(309010),
+    c = n(71393),
+    u = n(309010),
     _ = n(967198),
     E = n(652215),
     f = n(355097);
@@ -28,7 +28,7 @@ let A = new l.A({
                 t
             );
         },
-        lookupKey: (e) => u.A.getGuild(e) ?? d.A.getChannel(e) ?? d.A.getChannel(d.A.getDMFromUserId(e)),
+        lookupKey: (e) => c.A.getGuild(e) ?? d.A.getChannel(e) ?? d.A.getChannel(d.A.getDMFromUserId(e)),
         afterCompute: () => {},
         numFrequentlyItems: 100,
         maxSamples: 10,
@@ -65,7 +65,7 @@ class T extends a.Ay.PersistedStore {
     static displayName = "FrecencyStore";
     static persistKey = "FrecencyStore";
     initialize(e) {
-        (this.waitFor(d.A, u.A, c.Ay, _.A, o.A),
+        (this.waitFor(d.A, c.A, u.Ay, _.A, o.A),
             null != e && ((e.pendingUsages = e.pendingUsages.filter((e) => null != e && E.Ut1.test(e.key))), (g = e)),
             this.syncWith([o.A], m));
     }

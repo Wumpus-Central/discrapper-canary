@@ -1,4 +1,4 @@
-n.d(t, { A: () => c });
+n.d(t, { A: () => u });
 var i = n(477900),
     r = n(582128),
     a = n(826059),
@@ -6,15 +6,15 @@ var i = n(477900),
     l = n(380610),
     o = n(115313),
     d = n(421682);
-function u(e) {
+function c(e) {
     return null != e.target && (0, d.m)(e.target, null != e.title && "" !== e.title ? e.title : (0, a.$)(e.content));
 }
-function c(e) {
+function u(e) {
     return {
-        react(t, n, c) {
+        react(t, n, u) {
             if (e.enableBuildOverrides && (0, l.vS)(t.target))
-                return (0, i.jsx)(r.Fragment, { children: (0, i.jsx)(o.default, { url: t.target }, t.target) }, c.key);
-            let _ = n(t.content, c),
+                return (0, i.jsx)(r.Fragment, { children: (0, i.jsx)(o.default, { url: t.target }, t.target) }, u.key);
+            let _ = n(t.content, u),
                 E = "string" == typeof t.title && 0 !== t.title.length ? t.title : (0, a.$)(t.content),
                 f = e?.mustConfirmExternalLink
                     ? (e) => (
@@ -23,35 +23,35 @@ function c(e) {
                           (0, d.h)({
                               href: t.target,
                               shouldConfirm: !0,
-                              messageId: c.messageId,
-                              channelId: c.channelId,
+                              messageId: u.messageId,
+                              channelId: u.channelId,
                           }),
                           !0
                       )
                     : void 0;
-            if (c.previewLinkTarget && !u(t)) {
+            if (u.previewLinkTarget && !c(t)) {
                 let e = `
 
 (${t.target})`;
                 (E.length + e.length > 1024 && ((e = "..." + e), (E = (E = E.substr(0, 1024 - e.length)).trimEnd())),
                     (E += e));
             }
-            return c.noStyleAndInteraction
-                ? (0, i.jsx)("span", { title: E, children: _ }, c.key)
+            return u.noStyleAndInteraction
+                ? (0, i.jsx)("span", { title: E, children: _ }, u.key)
                 : (0, i.jsx)(
                       s.A,
                       {
                           title: E,
                           href: t.target,
                           trusted: function () {
-                              return u(t);
+                              return c(t);
                           },
                           onClick: f,
-                          messageId: c.messageId,
-                          channelId: c.channelId,
+                          messageId: u.messageId,
+                          channelId: u.channelId,
                           children: _,
                       },
-                      c.key,
+                      u.key,
                   );
         },
     };

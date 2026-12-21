@@ -8,33 +8,33 @@ var l = i(503698),
     o = i(492366),
     u = i(994500),
     c = i(946356),
-    g = i(652215),
-    A = i(146587),
-    f = i(342528);
+    A = i(652215),
+    g = i(146587),
+    m = i(342528);
 i.d(
-    t,
+    e,
     {},
     {
-        A: function (e) {
-            let { user: t, className: i } = e,
+        A: function (t) {
+            let { user: e, className: i } = t,
                 {
                     isPendingIncoming: l,
-                    isBlocked: m,
+                    isBlocked: f,
                     isIgnored: h,
                 } = (0, a.cf)([u.A], () => ({
-                    isPendingIncoming: u.A.getRelationshipType(t.id) === g.eA$.PENDING_INCOMING,
-                    isBlocked: u.A.isBlocked(t.id),
-                    isIgnored: u.A.isIgnored(t.id),
+                    isPendingIncoming: u.A.getRelationshipType(e.id) === A.eA$.PENDING_INCOMING,
+                    isBlocked: u.A.isBlocked(e.id),
+                    isIgnored: u.A.isIgnored(e.id),
                 }));
-            return m || (h && !l)
+            return f || (h && !l)
                 ? (0, n.jsxs)(c.A.Overlay, {
-                      className: s()(f.k, i),
+                      className: s()(m.k, i),
                       children: [
-                          m &&
+                          f &&
                               (0, n.jsx)(r.E, {
                                   variant: "body-sm/semibold",
                                   color: "text-default",
-                                  children: A.intl.string(A.t["oC/fU6"]),
+                                  children: g.intl.string(g.t["oC/fU6"]),
                               }),
                           h &&
                               (0, n.jsxs)(n.Fragment, {
@@ -42,7 +42,7 @@ i.d(
                                       (0, n.jsx)(r.E, {
                                           variant: "body-sm/semibold",
                                           color: "text-default",
-                                          children: A.intl.string(A.t.HXz5An),
+                                          children: g.intl.string(g.t.HXz5An),
                                       }),
                                       (0, n.jsxs)(n.Fragment, {
                                           children: [
@@ -54,17 +54,17 @@ i.d(
                                               (0, n.jsx)(r.E, {
                                                   variant: "body-sm/semibold",
                                                   color: "text-default",
-                                                  children: A.intl.format(A.t.PrtAqy, {
-                                                      unignoreHook: (e, i) =>
+                                                  children: g.intl.format(g.t.PrtAqy, {
+                                                      unignoreHook: (t, i) =>
                                                           (0, n.jsx)(
                                                               d.Anchor,
                                                               {
                                                                   onClick: () =>
                                                                       o.A.unignoreUser(
-                                                                          t.id,
+                                                                          e.id,
                                                                           "UserProfileRemediatedNotice",
                                                                       ),
-                                                                  children: e,
+                                                                  children: t,
                                                               },
                                                               i,
                                                           ),

@@ -6,8 +6,8 @@ var i,
     l = n(499979),
     o = n(687658),
     d = n(23845);
-let u = [0, 5e5, 1e6, 15e5, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6],
-    c = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
+let c = [0, 5e5, 1e6, 15e5, 2e6, 3e6, 4e6, 5e6, 6e6, 7e6, 8e6],
+    u = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60],
     _ = [720, 480, 360],
     E = [
         "framesCodec",
@@ -419,10 +419,10 @@ class R {
     constructor(e) {
         ((this.startTime = e.now()),
             (this.videoStoppedWatch = new l.W0(e)),
-            u.forEach((e) => {
+            c.forEach((e) => {
                 this.bitrateBuckets[e] = 0;
             }),
-            c.forEach((e) => {
+            u.forEach((e) => {
                 this.fpsBuckets[e] = 0;
             }),
             _.forEach((e) => {
@@ -523,10 +523,10 @@ class R {
         let T = (a - g) / 1e3,
             S = ((i - p) * 8) / T,
             N = (r - m) / T;
-        (u.forEach((e) => {
+        (c.forEach((e) => {
             S <= e && (this.bitrateBuckets[e] += I);
         }),
-            c.forEach((e) => {
+            u.forEach((e) => {
                 N <= e && (this.fpsBuckets[e] += I);
             }),
             this.resolutionHistogram.addSample(s),

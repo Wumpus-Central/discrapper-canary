@@ -4,8 +4,8 @@ var s = n(435558),
     l = n.n(s),
     o = n(158390),
     d = n(855986),
-    u = n(52133),
-    c = n(451988),
+    c = n(52133),
+    u = n(451988),
     _ = n(73153),
     E = n(717558),
     f = n(573648),
@@ -35,11 +35,11 @@ let v = f.A.get(D.fg2.SPOTIFY),
     k = +R.A.Millis.MINUTE,
     F = 3 * R.A.Millis.SECOND,
     B = new h.A("Spotify"),
-    V = new c.Ep(),
-    H = new c.Ep(),
-    j = new c.Ep(),
-    W = new c.Ep(),
-    Y = new c.Ep(),
+    V = new u.Ep(),
+    H = new u.Ep(),
+    j = new u.Ep(),
+    W = new u.Ep(),
+    Y = new u.Ep(),
     K = {},
     $ = {},
     z = {},
@@ -82,7 +82,7 @@ class et {
     constructor(e, t) {
         ((this.accountId = e),
             (this.accessToken = t),
-            (this.pingInterval = new c.IX()),
+            (this.pingInterval = new u.IX()),
             (this.backoff = new o.A(void 0, k)),
             this.connect());
     }
@@ -95,7 +95,7 @@ class et {
             (B.info("WS Connecting"),
             (this._requestedDisconnect = !1),
             (this._requestedConnect = !0),
-            ec(this.accountId, this.accessToken)
+            eu(this.accountId, this.accessToken)
                 .then(() => {
                     ((this._requestedConnect = !1),
                         (this.socket = new WebSocket(`wss://dealer.spotify.com/?access_token=${this.accessToken}`)),
@@ -149,14 +149,14 @@ class et {
         let { type: t, event: n } = e;
         switch (t) {
             case "PLAYER_STATE_CHANGED":
-                null != n && null != n.state && eu(this.accountId, this.accessToken, n.state);
+                null != n && null != n.state && ec(this.accountId, this.accessToken, n.state);
                 break;
             case "DEVICE_STATE_CHANGED":
                 this.handleDeviceStateChange();
         }
     }
     handleDeviceStateChange = l().throttle(() => {
-        ((0, L.oG)(this.accountId, this.accessToken), ec(this.accountId, this.accessToken));
+        ((0, L.oG)(this.accountId, this.accessToken), eu(this.accountId, this.accessToken));
     }, F);
 }
 function en(e, t) {
@@ -179,15 +179,15 @@ function ea(e, t, n) {
     let { socket: a, device: s } = i,
         { sync_id: l, party: o, timestamps: d } = t;
     if (null == l || null == o || null == o.id || !(0, b.pH)(o.id)) return !1;
-    let u = null != d && null != d.start ? d.start : Date.now(),
-        c = Math.max(0, Date.now() - u),
+    let c = null != d && null != d.start ? d.start : Date.now(),
+        u = Math.max(0, Date.now() - c),
         _ = !1,
         E = z[a.accountId];
     null != E && !1 === E.repeat && (_ = null);
     let f = (0, b.NJ)(t.metadata?.type ?? b.M0.TRACK);
     if (null == f) return;
-    ((0, L.ZH)(a.accountId, a.accessToken, l, f, { position: +c, deviceId: s.id, repeat: _ }),
-        (r = { userId: e, partyId: o.id, trackId: l, startTime: u }));
+    ((0, L.ZH)(a.accountId, a.accessToken, l, f, { position: +u, deviceId: s.id, repeat: _ }),
+        (r = { userId: e, partyId: o.id, trackId: l, startTime: c }));
     let A = "presence change";
     (n && ((A = "started"), C.default.track(D.HAw.SPOTIFY_LISTEN_ALONG_STARTED, { party_id: o.id, other_user_id: e })),
         B.info(`Listen along ${A}: ${a.accountId} to ${e} playing ${l} on ${s.name}`));
@@ -246,10 +246,10 @@ function ed(e) {
     }
     return !1;
 }
-function eu(e, t, n) {
+function ec(e, t, n) {
     let i,
         r,
-        { device: a, progress_ms: s, is_playing: l, repeat_state: o, item: d, context: u } = n;
+        { device: a, progress_ms: s, is_playing: l, repeat_state: o, item: d, context: c } = n;
     if (null != d && d.type === b.M0.TRACK) {
         let e = d.id;
         (null != d.linked_from && null != d.linked_from.id && (e = d.linked_from.id),
@@ -286,16 +286,16 @@ function eu(e, t, n) {
             });
     if (
         (null != a && !0 !== a.is_active && (a = { ...a, is_active: !0 }),
-        null != u && [b.M0.PLAYLIST, b.M0.ALBUM].includes(u.type))
+        null != c && [b.M0.PLAYLIST, b.M0.ALBUM].includes(c.type))
     ) {
         let n = eE.getPlayerState(e);
         r =
-            null != n && null != n.context && n.context.uri === u.uri
+            null != n && null != n.context && n.context.uri === c.uri
                 ? Promise.resolve(n.context)
-                : u.type === b.M0.ALBUM
-                  ? Promise.resolve(u)
+                : c.type === b.M0.ALBUM
+                  ? Promise.resolve(c)
                   : L.tB
-                        .get(e, t, { url: u.href })
+                        .get(e, t, { url: c.href })
                         .then((e) => {
                             let { body: t } = e;
                             return t;
@@ -320,7 +320,7 @@ function eu(e, t, n) {
             }));
     });
 }
-function ec(e, t) {
+function eu(e, t) {
     return L.tB
         .get(e, t, {
             url: b.RQ.PLAYER,
@@ -329,7 +329,7 @@ function ec(e, t) {
         })
         .then((n) => {
             let i = n.body;
-            null != i ? eu(e, t, i).then(() => n) : J(e);
+            null != i ? ec(e, t, i).then(() => n) : J(e);
         })
         .catch(() => J(e));
 }
@@ -400,7 +400,7 @@ class e_ extends d.Ay.Store {
         let e, t, n;
         if (null == i) return null != r ? Z(r.userId) : null;
         let {
-                track: { artists: a, album: s, name: l, id: o, duration: d, isLocal: u, type: c },
+                track: { artists: a, album: s, name: l, id: o, duration: d, isLocal: c, type: u },
                 startTime: _,
                 context: E,
             } = i,
@@ -426,7 +426,7 @@ class e_ extends d.Ay.Store {
                     let { id: t } = e;
                     return t;
                 }),
-                type: c,
+                type: u,
                 button_urls: [],
             },
             g = {
@@ -437,7 +437,7 @@ class e_ extends d.Ay.Store {
                 timestamps: { start: _, end: _ + d },
                 party: { id: n },
             };
-        return (u || ((g.sync_id = o), (g.flags = D.jUm.PLAY | D.jUm.SYNC), (g.metadata = m)), g);
+        return (c || ((g.sync_id = o), (g.flags = D.jUm.PLAY | D.jUm.SYNC), (g.metadata = m)), g);
     }
 }
 let eE = new e_(_.h, {
@@ -461,7 +461,7 @@ let eE = new e_(_.h, {
         let t,
             n,
             a,
-            { accountId: s, isPlaying: o, repeat: d, track: c, position: E, device: f, context: h } = e,
+            { accountId: s, isPlaying: o, repeat: d, track: u, position: E, device: f, context: h } = e,
             I = !1;
         if (null != f)
             if (null != $[s]) {
@@ -469,17 +469,17 @@ let eE = new e_(_.h, {
                     let { id: t } = e;
                     return t === f.id;
                 });
-                (null == e ? ($[s].push(f), (I = !0)) : (0, u.A)(e, f) || (Object.assign(e, f), (I = !0)), er(s, f.id));
+                (null == e ? ($[s].push(f), (I = !0)) : (0, c.A)(e, f) || (Object.assign(e, f), (I = !0)), er(s, f.id));
             } else (($[s] = [f]), (I = !0));
-        o ? q?.start(U, eo) : ((c = null), q?.stop());
+        o ? q?.start(U, eo) : ((u = null), q?.stop());
         let g = m.A.getAccount(s, D.fg2.SPOTIFY);
         if (null == g) return I;
         let T = z[s],
             S =
-                null != c
+                null != u
                     ? {
                           account: g,
-                          track: c,
+                          track: u,
                           startTime:
                               ((t = Date.now()),
                               (n = null != T ? T.startTime : 0),
@@ -496,7 +496,7 @@ let eE = new e_(_.h, {
                 .values(z)
                 .find((e) => null != e)),
             ed(p.default.getId()),
-            null == c || N ? W.stop() : W.start(c.duration - E + G, () => J(g.id)),
+            null == u || N ? W.stop() : W.start(u.duration - E + G, () => J(g.id)),
             null != r && ((!o && E > 0) || null == f || (null != S && r.trackId !== S.track.id))
                 ? (B.info(`Listen along active but playback stopped or track changed. Stopping listen along in ${G}ms`),
                   Y.start(G, () => {
@@ -508,17 +508,17 @@ let eE = new e_(_.h, {
                 (null != T && null != S && T.track.id === S.track.id && T.startTime === S.startTime))
         )
             return I;
-        null != c &&
-            (_.h.dispatch({ type: "SPOTIFY_NEW_TRACK", track: c, connectionId: s }),
+        null != u &&
+            (_.h.dispatch({ type: "SPOTIFY_NEW_TRACK", track: u, connectionId: s }),
             C.default.track(D.HAw.ACTIVITY_UPDATED, {
                 party_platform: D.fg2.SPOTIFY,
-                track_id: c.id,
+                track_id: u.id,
                 has_images: !0,
-                details: c.album.name,
-                state: c.name,
-                album_id: c.album.id,
-                author_ids: c.artists.map((e) => e.id),
-                author_names: c.artists.map((e) => e.name),
+                details: u.album.name,
+                state: u.name,
+                album_id: u.album.id,
+                author_ids: u.artists.map((e) => e.id),
+                author_names: u.artists.map((e) => e.name),
             }));
     },
     SPOTIFY_PLAYER_PLAY: function (e) {
@@ -574,7 +574,7 @@ let eE = new e_(_.h, {
             q?.stop();
             let { sourceId: e, sound: n } = t?.desktopSettings;
             null != e && I.Ay.getObservedAppNameForWindow(e) === v.name && n
-                ? (q = new c.IX()).start(U, eo)
+                ? (q = new u.IX()).start(U, eo)
                 : (q?.stop(), (q = null));
         } else null == t && (q?.stop(), (q = null));
     },

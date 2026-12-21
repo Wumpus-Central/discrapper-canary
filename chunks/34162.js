@@ -5,8 +5,8 @@ var a = n(478437),
     l = n(52133),
     o = n(73153),
     d = n(811024),
-    u = n(933958),
-    c = n(969151),
+    c = n(933958),
+    u = n(969151),
     _ = n(297334),
     E = n(890615),
     f = n(698441),
@@ -76,8 +76,8 @@ class j extends s.Ay.Store {
     initialize() {
         ((i = C.Ay.getVoiceChannelId()),
             (r = N.A.getBlockedOrIgnoredIDs()),
-            this.waitFor(p.A, m.default, g.A, u.Ay, f.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
-            this.syncWith([p.A, g.A, u.Ay, f.Ay, T.A, S.A, h.A, O.Ay], x),
+            this.waitFor(p.A, m.default, g.A, c.Ay, f.Ay, T.A, S.A, N.A, C.Ay, h.A, O.Ay, R.A),
+            this.syncWith([p.A, g.A, c.Ay, f.Ay, T.A, S.A, h.A, O.Ay], x),
             this.syncWith([N.A], V),
             this.syncWith([C.Ay], H));
     }
@@ -116,8 +116,8 @@ class j extends s.Ay.Store {
                     n = O.Ay.isMuted(e),
                     i = t.selectedVoiceGuildId === e;
                 if (!i && n) return b;
-                let r = u.Ay.getEmbeddedActivitiesForGuild(e).filter((e) => {
-                    let n = g.A.getBasicChannel((0, c.H)(e.location));
+                let r = c.Ay.getEmbeddedActivitiesForGuild(e).filter((e) => {
+                    let n = g.A.getBasicChannel((0, u.H)(e.location));
                     return (
                         n?.type !== a.r.GUILD_SPACE &&
                         (0 === t.blockedOrIgnoredUserIds.size || !(0, _.PH)([...e.userIds], t.blockedOrIgnoredUserIds))
@@ -155,11 +155,11 @@ class j extends s.Ay.Store {
                         let t = g.A.getBasicChannel(e);
                         return null != t && (0, E.A)(t, S.A);
                     }),
-                    k = (0, c.H)(r[0]?.location),
+                    k = (0, u.H)(r[0]?.location),
                     F = (0, d.pE)(g.A.getChannel(k))
                         ? r.length > 0
                         : r.some((e) => {
-                              let t = g.A.getChannel((0, c.H)(e.location));
+                              let t = g.A.getChannel((0, u.H)(e.location));
                               return null != t && (0, I.gV)(t.type);
                           });
                 return {

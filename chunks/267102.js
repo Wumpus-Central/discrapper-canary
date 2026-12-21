@@ -5,9 +5,9 @@ var i = n(477900),
     l = n(203982),
     o = n(365971),
     d = n(158368),
-    u = n(652215);
-let c = new l.H(),
-    _ = r.createContext({ appContext: u.BRT.APP, renderWindow: window, windowDispatch: c, windowId: (0, o.Xg)() }),
+    c = n(652215);
+let u = new l.H(),
+    _ = r.createContext({ appContext: c.BRT.APP, renderWindow: window, windowDispatch: u, windowId: (0, o.Xg)() }),
     E = new Map();
 function f(e) {
     let t = e.ownerDocument.defaultView;
@@ -30,7 +30,7 @@ n.d(
         Us: function () {
             return r.useContext(_).appContext;
         },
-        Uw: c,
+        Uw: u,
         Wr: function (e) {
             let { appContext: t, renderWindow: n, children: a } = e,
                 s = (function (e, t) {

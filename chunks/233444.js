@@ -16,8 +16,8 @@ var i,
     l,
     o,
     d,
-    u = n(582128),
-    c = (((i = {}).NICKNAME_UPDATE = "nickname_update"), (i.NICKNAME_RESET = "nickname_reset"), i),
+    c = n(582128),
+    u = (((i = {}).NICKNAME_UPDATE = "nickname_update"), (i.NICKNAME_RESET = "nickname_reset"), i),
     _ =
         (((r = {}).BLOCKED = "blocked"),
         (r.FLAGGED = "flagged"),
@@ -110,7 +110,7 @@ function P(e, t) {
             let t = v(e, f.QUARANTINE_EVENT);
             if (null != t) return t;
         })(e),
-        u = (function (e) {
+        c = (function (e) {
             let t = v(e, f.QUARANTINE_USER);
             if (null != t) return t;
         })(e),
@@ -120,15 +120,15 @@ function P(e, t) {
         })(e),
         p = v(e, f.INTERACTION_CALLBACK_TYPE),
         m = v(e, f.APPLICATION_NAME);
-    if (null != u) {
+    if (null != c) {
         let e = (function (e, t, n) {
             switch (t) {
                 case I.BLOCK_PROFILE_UPDATE:
                     var i = e;
                     switch (i) {
-                        case c.NICKNAME_UPDATE:
+                        case u.NICKNAME_UPDATE:
                             return L.intl.string(L.t.t98DPb);
-                        case c.NICKNAME_RESET:
+                        case u.NICKNAME_RESET:
                             return L.intl.string(L.t["7u/rlU"]);
                         default:
                             return;
@@ -257,7 +257,7 @@ function w(e) {
     };
 }
 function G(e) {
-    let t = u.useMemo(() => w(e), [e]),
+    let t = c.useMemo(() => w(e), [e]),
         n = (0, m.bG)([T.A], () => T.A.getChannel(t.embedChannelId), [t.embedChannelId]);
     return { ...t, embedChannel: n };
 }

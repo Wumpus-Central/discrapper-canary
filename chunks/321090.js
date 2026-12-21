@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(253400),
     o = n(206885),
     d = n(41984),
-    u = n(244055);
-let c = new s.A("OverlayV3NativeGPUBoostManager"),
+    c = n(244055);
+let u = new s.A("OverlayV3NativeGPUBoostManager"),
     _ = new Set(),
     E = !1,
     f = !1;
@@ -25,13 +25,13 @@ async function I() {
         (l.Ay.SetGPUBoostEnabledByPid(t, e) && (E = e), m.emitChange());
     } catch (e) {
         (e.message?.includes("IPC method called after context was released") && h(),
-            c.error("Error during GPU boost request flush:", e));
+            u.error("Error during GPU boost request flush:", e));
     }
 }
 class p extends i.Ay.Store {
     static displayName = "Overlay-v3-Native-GPU-Boost-Store";
     initialize() {
-        this.waitFor(u.A);
+        this.waitFor(c.A);
     }
     getGPUBoostRequests() {
         return _;

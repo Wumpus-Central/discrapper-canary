@@ -6,17 +6,17 @@ var i,
     l = n(878014),
     o = n(486020),
     d = n(661191);
-class u extends s.A {
+class c extends s.A {
     id;
     name;
     static createFromServer(e) {
-        return new u(e);
+        return new c(e);
     }
     constructor(e) {
         (super(), (this.id = e.id), (this.name = e.name));
     }
 }
-var c = n(619019),
+var u = n(619019),
     _ = n(487887),
     E = n(705751);
 let f = { [_.I4]: 7, [_.qA]: 12 };
@@ -48,7 +48,7 @@ class h extends s.A {
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new c.A(e.bot) : null,
+            bot: null != e.bot ? new u.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             parentId: e.parent_id,
             _connectionEntrypointUrl: e.connection_entrypoint_url,
@@ -138,7 +138,7 @@ class I extends h {
             ...e,
             coverImage: e.cover_image,
             primarySkuId: e.primary_sku_id,
-            bot: null != e.bot ? new c.A(e.bot) : null,
+            bot: null != e.bot ? new u.A(e.bot) : null,
             roleConnectionsVerificationUrl: e.role_connections_verification_url,
             overlayWarn: e.overlay_warn,
             overlayCompatibilityHook: e.overlay_compatibility_hook,
@@ -147,8 +147,8 @@ class I extends h {
             storeListingSkuId: e.store_listing_sku_id,
             guildId: e.guild_id,
             guild: e.guild,
-            publishers: null != e.publishers ? e.publishers.map(u.createFromServer) : [],
-            developers: null != e.developers ? e.developers.map(u.createFromServer) : [],
+            publishers: null != e.publishers ? e.publishers.map(c.createFromServer) : [],
+            developers: null != e.developers ? e.developers.map(c.createFromServer) : [],
             eulaId: e.eula_id,
             slug: e.slug,
             flags: a.iu(e.flags_new ?? e.flags ?? 0),

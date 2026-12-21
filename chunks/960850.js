@@ -5,7 +5,7 @@ var i = n(536637),
     l = n(927813),
     o = n(652215),
     d = n(146587);
-function u(e, t) {
+function c(e, t) {
     return t.can(o.xBc.BYPASS_SLOWMODE, e);
 }
 n.d(
@@ -13,7 +13,7 @@ n.d(
     {},
     {
         F3: function (e) {
-            return u(e, s.A);
+            return c(e, s.A);
         },
         VI: function (e) {
             let t,
@@ -35,9 +35,9 @@ n.d(
                   : d.intl.formatToPlainString(r ? d.t["9yE8Ga"] : d.t.IWntYg, { seconds: e });
         },
         _i: function (e) {
-            return (0, a.bG)([s.A], () => u(e, s.A));
+            return (0, a.bG)([s.A], () => c(e, s.A));
         },
-        js: u,
+        js: c,
         pS: function (e, t) {
             if (t) return d.intl.string(d.t["8+NidX"]);
             if (e >= l.A.Millis.HOUR) {

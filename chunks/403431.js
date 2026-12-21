@@ -13,20 +13,20 @@ n.d(
             (0, i.useLayoutEffect)(() => {
                 l > 0 && s();
             }, [l, s]);
-            let u = (0, i.useRef)(a);
-            u.current = r(o, d, t);
-            let [c, _] = u.current;
+            let c = (0, i.useRef)(a);
+            c.current = r(o, d, t);
+            let [u, _] = c.current;
             return {
                 forceUpdateOnChunkChange: (0, i.useCallback)(
                     (e) => {
                         let { dirty: i, scrollTop: a, offsetHeight: l } = n();
                         if (i > 0) return;
                         let [o, d] = r(a, l, t);
-                        o !== u.current[0] ? s() : 2 === e && d !== u.current[1] && s();
+                        o !== c.current[0] ? s() : 2 === e && d !== c.current[1] && s();
                     },
                     [s, t, n],
                 ),
-                chunkStart: c,
+                chunkStart: u,
                 chunkEnd: _,
                 dirty: l,
             };

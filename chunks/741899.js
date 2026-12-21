@@ -23,12 +23,12 @@ n.d(
         N: function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
                 n = (0, r.bG)([s.default], () => s.default.getId()),
-                [d, u] = (0, r.yK)([a.Bt], () => a.Bt.getEvaluationAndAssignment("user", n, l.definition.name), [n]),
-                c = l.getConfig({ location: e }, { autoTrackExposure: !1 });
+                [d, c] = (0, r.yK)([a.Bt], () => a.Bt.getEvaluationAndAssignment("user", n, l.definition.name), [n]),
+                u = l.getConfig({ location: e }, { autoTrackExposure: !1 });
             i.useEffect(() => {
                 t && o(e);
-            }, [e, t, d, u, n]);
-            let { discountPercent: _, offerSkuId: E } = c;
+            }, [e, t, d, c, n]);
+            let { discountPercent: _, offerSkuId: E } = u;
             return null == _ || null == E ? null : { discountPercent: _, offerSkuId: E };
         },
         s: o,

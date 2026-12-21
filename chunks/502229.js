@@ -6,8 +6,8 @@ var r = n(192308),
     l = n(287809),
     o = n(129230),
     d = n(723702),
-    u = n(955572),
-    c = n(775602),
+    c = n(955572),
+    u = n(775602),
     _ = n(652215),
     E = n(185928);
 let f = window.matchMedia("(prefers-reduced-motion: reduce)"),
@@ -39,7 +39,7 @@ n.d(
             init() {
                 (this.initBasic(),
                     a.h.subscribe("ACCESSIBILITY_COLORBLIND_TOGGLE", () => {
-                        o.default.track(_.HAw.LOCAL_SETTINGS_UPDATED, { colorblind_enabled: c.Ay.colorblindMode });
+                        o.default.track(_.HAw.LOCAL_SETTINGS_UPDATED, { colorblind_enabled: u.Ay.colorblindMode });
                     }),
                     a.h.subscribe("ACCESSIBILITY_SET_SATURATION", (e) => {
                         o.default.track(_.HAw.LOCAL_SETTINGS_UPDATED, { saturation_level: e.saturation });
@@ -50,7 +50,7 @@ n.d(
                 ((g = Math.max(g - 1, 0)),
                     null == (e = l.default.getCurrentUser()) ||
                         Date.now() - e.createdAt < 864e5 ||
-                        c.Ay.keyboardNavigationExplainerModalSeen ||
+                        u.Ay.keyboardNavigationExplainerModalSeen ||
                         0 !== g ||
                         (0, r.mM)(
                             async () => {
@@ -63,17 +63,17 @@ n.d(
                         ));
             },
             handleSystemPrefersReducedMotionChanged(e) {
-                u.RJ(e.matches ? "reduce" : "no-preference");
+                c.RJ(e.matches ? "reduce" : "no-preference");
             },
             handleSystemColorPreferencesChanged() {
                 let e = E.Fc.NO_PREFERENCE;
                 I.matches ? (e = E.Fc.DARK) : p.matches && (e = E.Fc.LIGHT);
                 let t = (!d.isPlatformEmbedded || T()) && m.matches ? "active" : "none";
-                (s.LA(e), u.RI(t));
+                (s.LA(e), c.RI(t));
             },
             handleSystemPrefersContrastChanged() {
                 let e = "no-preference";
-                (A.matches ? (e = "more") : h.matches && (e = "less"), u.Jb(e));
+                (A.matches ? (e = "more") : h.matches && (e = "less"), c.Jb(e));
             },
         },
         D: T,

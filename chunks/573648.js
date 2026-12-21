@@ -535,11 +535,11 @@ let d = [
             enabled: !1,
         },
     ],
-    u = r().keyBy(d, "type"),
-    c = {};
+    c = r().keyBy(d, "type"),
+    u = {};
 (d.forEach((e) => {
     e.domains?.forEach((t) => {
-        c[t] = e;
+        u[t] = e;
     });
 }),
     n.d(
@@ -547,14 +547,14 @@ let d = [
         {},
         {
             A: {
-                get: (e) => u[e] ?? null,
+                get: (e) => c[e] ?? null,
                 getByUrl(e) {
                     let t = s.A.toURLSafe(e);
                     if (null == t) return;
                     let n = t.hostname;
-                    return c[n.startsWith("www.") ? n.slice(4) : n];
+                    return u[n.startsWith("www.") ? n.slice(4) : n];
                 },
-                isSupported: (e) => Object.prototype.hasOwnProperty.call(u, e),
+                isSupported: (e) => Object.prototype.hasOwnProperty.call(c, e),
                 map: (e) => d.map(e),
                 filter(e) {
                     let t = d.filter(e);

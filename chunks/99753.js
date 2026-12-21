@@ -5,8 +5,8 @@ var r = n(855986),
 let l = new Map(),
     o = new Map(),
     d = new Map(),
-    u = !1;
-function c(e) {
+    c = !1;
+function u(e) {
     (e(l), (l = new Map(l)));
 }
 class _ extends r.Ay.Store {
@@ -30,7 +30,7 @@ class _ extends r.Ay.Store {
         return this.getFeed(e)?.request_id;
     }
     getDebugImpressionCappingDisabled() {
-        return u;
+        return c;
     }
     getMatchingInboxEntry(e) {
         let { activity: t, userId: n, feedId: i } = e,
@@ -46,7 +46,7 @@ let E = new _(a.h, {
     },
     CONTENT_INVENTORY_SET_FEED: function (e) {
         let { feedId: t, feed: n } = e;
-        (c((e) => e.set(t, n)), d.set(t, new Date()));
+        (u((e) => e.set(t, n)), d.set(t, new Date()));
     },
     CONTENT_INVENTORY_SET_FEED_STATE: function (e) {
         let { feedId: t, state: n } = e;
@@ -59,10 +59,10 @@ let E = new _(a.h, {
     CONTENT_INVENTORY_CLEAR_FEED: function (e) {
         let { feedId: t } = e;
         if (!l.has(t)) return !1;
-        c((e) => e.delete(t));
+        u((e) => e.delete(t));
     },
     CONTENT_INVENTORY_DEBUG_TOGGLE_IMPRESSION_CAPPING: function () {
-        u = !u;
+        c = !c;
     },
 });
 n.d(t, {}, { A: E });

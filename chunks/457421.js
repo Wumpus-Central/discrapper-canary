@@ -26,7 +26,7 @@ class d extends i.Ay.PersistedStore {
         return i < 0 || i >= e ? null : t;
     }
 }
-let u = new d(r.h, {
+let c = new d(r.h, {
     COLLECTIBLES_MARKETING_FETCH: function () {
         l = "FETCHING";
     },
@@ -42,4 +42,4 @@ let u = new d(r.h, {
         ((s = {}), (l = "NOT_FETCHED"), (o = a));
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

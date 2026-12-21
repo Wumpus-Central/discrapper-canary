@@ -12,16 +12,16 @@ n.d(
             let { scheduledMessageId: t, scheduledTimestamp: n, content: o, flags: d } = e;
             a.h.dispatch({ type: "SCHEDULED_MESSAGES_UPDATE_START", scheduledMessageId: t });
             try {
-                let [e, u] =
+                let [e, c] =
                         null == o
                             ? [o, d]
                             : (0, s.UF)({ content: o, flags: (0, i.VL)(d ?? 0, l.pr7.SUPPRESS_NOTIFICATIONS) }),
-                    c = await r.Bo.patch({
+                    u = await r.Bo.patch({
                         url: l.Rsh.SCHEDULED_MESSAGE(t),
-                        body: { scheduled_timestamp: n, content: e, flags: u },
+                        body: { scheduled_timestamp: n, content: e, flags: c },
                         rejectWithError: !0,
                     });
-                a.h.dispatch({ type: "SCHEDULED_MESSAGES_UPDATE_SUCCESS", scheduledMessageSend: (0, s.Lg)(c.body) });
+                a.h.dispatch({ type: "SCHEDULED_MESSAGES_UPDATE_SUCCESS", scheduledMessageSend: (0, s.Lg)(u.body) });
             } catch (n) {
                 s.dx.error("Failed to update scheduled message", n);
                 let e = n.body?.message ?? n.message;

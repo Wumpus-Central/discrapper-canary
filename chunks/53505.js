@@ -10,7 +10,7 @@ function d(e) {
         i = null != n ? `&format=${n}` : "";
     return `${l.AMi.DESKTOP}${t ? "/ptb" : ""}?platform=${e}${i}`;
 }
-function u() {
+function c() {
     let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : r().os?.family;
     return null == e
         ? "win"
@@ -30,11 +30,11 @@ n.d(
     {},
     {
         SU: function () {
-            let e = u();
+            let e = c();
             return d(e, !1, e === o ? "tar.gz" : null);
         },
         Vf: function (e) {
-            return { win: "Windows", osx: "Mac", [o]: "Linux" }[u(e)];
+            return { win: "Windows", osx: "Mac", [o]: "Linux" }[c(e)];
         },
         b$: function (e, t, n) {
             let i = null != n ? n.toString() : null;

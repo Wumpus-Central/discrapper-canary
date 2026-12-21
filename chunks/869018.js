@@ -5,8 +5,8 @@ var i = n(182025),
     l = n(260498),
     o = n(722701),
     d = n(373677),
-    u = n(754027),
-    c = n(165610);
+    c = n(754027),
+    u = n(165610);
 n.d(
     t,
     {},
@@ -15,7 +15,7 @@ n.d(
             let { known: t = !1 } = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {},
                 n = l.Ay.getProject(e),
                 _ = n?.preview_application_id;
-            if (null == _ || (0, c.x1)((0, u.Rc)(_))) return;
+            if (null == _ || (0, u.x1)((0, c.Rc)(_))) return;
             let E = l.Ay.getIntegrationStatus(e) ?? s.A.getIntegrationStatus(e);
             if (!t && (E?.preview_ready !== !0 || !0 !== E.has_activity)) return;
             let f = o.A.getPublishStatus(e),
@@ -30,7 +30,7 @@ n.d(
                     f?.previewAppChannels ?? E?.preview_app_channels ?? [],
                     A,
                 ),
-                m = (0, u.Op)((0, u.jS)(n), h, I?.id ?? p);
+                m = (0, c.Op)((0, c.jS)(n), h, I?.id ?? p);
             (0, r.a)(i.cu.CONJURE_PREVIEW_PREFETCH, _, m);
         },
     },

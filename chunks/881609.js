@@ -5,8 +5,8 @@ var i = n(323889),
     l = n(69114),
     o = n(129230),
     d = n(710969),
-    u = n(590202),
-    c = n(652215);
+    c = n(590202),
+    u = n(652215);
 let _ = new s.A("QuestDismissal");
 n.d(
     t,
@@ -20,7 +20,7 @@ n.d(
                     creative_type: E.creative_type ?? t,
                     quest_id: t === i.p.QUEST ? e : null,
                     content_id: n,
-                    content_name: (0, u.jO)(n),
+                    content_name: (0, c.jO)(n),
                     placement: (0, d.HN)(n) ?? null,
                 };
             return (e) => {
@@ -44,7 +44,7 @@ n.d(
                         _.error("Failed to dismiss ad content", e, i);
                     } catch {}
                     let s = (0, r.pT)()?.uuid ?? null,
-                        u = i.error_type,
+                        c = i.error_type,
                         E = (function (e) {
                             let t = e.cause;
                             if (null == t || "object" != typeof t || !("body" in t)) return null;
@@ -58,7 +58,7 @@ n.d(
                                 : null;
                         })(e);
                     o.default.track(
-                        c.HAw.AD_CLIENT_ACTION_FAILED,
+                        u.HAw.AD_CLIENT_ACTION_FAILED,
                         {
                             ...(0, l.A)(),
                             client_ad_session_id: s,
@@ -69,8 +69,8 @@ n.d(
                             traffic_metadata_sealed: A,
                             action: "DISMISS",
                             api_error_code: E,
-                            error_type: null != E ? "api" : "http" === u ? "http" : "network",
-                            reason: u,
+                            error_type: null != E ? "api" : "http" === c ? "http" : "network",
+                            reason: c,
                         },
                         { flush: !0 },
                     );

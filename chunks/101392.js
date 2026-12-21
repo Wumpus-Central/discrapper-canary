@@ -5,8 +5,8 @@ var i,
     l = n(960850),
     o = n(927813),
     d = n(734057),
-    u = n(576705),
-    c = (((i = {})[(i.SendMessage = 0)] = "SendMessage"), (i[(i.CreateThread = 1)] = "CreateThread"), i);
+    c = n(576705),
+    u = (((i = {})[(i.SendMessage = 0)] = "SendMessage"), (i[(i.CreateThread = 1)] = "CreateThread"), i);
 let _ = { 0: {}, 1: {} };
 function E(e, t, n) {
     var i, r;
@@ -40,7 +40,7 @@ function A(e) {
 class h extends r.Ay.Store {
     static displayName = "SlowmodeStore";
     initialize() {
-        this.waitFor(d.A, u.A);
+        this.waitFor(d.A, c.A);
     }
     getSlowmodeCooldownGuess(e, t) {
         let n = _[t ?? 0][e];
@@ -83,4 +83,4 @@ let I = new h(s.h, {
         });
     },
 });
-n.d(t, {}, { A: I, R: c });
+n.d(t, {}, { A: I, R: u });

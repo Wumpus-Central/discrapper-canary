@@ -32,8 +32,8 @@ var i,
         (r[(r.PREMIUM_PERMANENT = 3)] = "PREMIUM_PERMANENT"),
         r),
     d = n(440703),
-    u = n(506988),
-    c = n(646917),
+    c = n(506988),
+    u = n(646917),
     _ = n(5377),
     E = n(927813),
     f = n(927578),
@@ -119,7 +119,7 @@ function w(e, t) {
     let n = e.rewardsConfig.rewards.find((e) => e.type === d.l.VIRTUAL_CURRENCY);
     if (null == n) return null;
     if (null == t) return n.orbQuantity;
-    let i = (0, c.m)(t);
+    let i = (0, u.m)(t);
     return O(e) && (0, p.B9)(i) ? (n.premiumOrbQuantity ?? n.orbQuantity) : n.orbQuantity;
 }
 function G(e, t, n) {
@@ -162,5 +162,5 @@ function B(e) {
 }
 function V(e) {
     let t = e.rewardsConfig.platforms;
-    return t.length > 0 ? t[0] : u.pY.CROSS_PLATFORM;
+    return t.length > 0 ? t[0] : c.pY.CROSS_PLATFORM;
 }

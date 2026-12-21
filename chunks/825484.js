@@ -13,8 +13,8 @@ n.d(
                     justify: l,
                     align: o,
                     padding: d,
-                    className: u,
-                    children: c,
+                    className: c,
+                    children: u,
                     wrap: _ = !0,
                     fullWidth: E = !1,
                     fullWidthContainer: f = !1,
@@ -55,10 +55,10 @@ n.d(
                     align: o,
                     wrap: _,
                     padding: d,
-                    className: u,
+                    className: c,
                     fullWidth: !!f || E,
                     ref: h,
-                    children: (0, i.jsx)(s.Z.Provider, { value: A, children: c }),
+                    children: (0, i.jsx)(s.Z.Provider, { value: A, children: u }),
                 })
             );
         },

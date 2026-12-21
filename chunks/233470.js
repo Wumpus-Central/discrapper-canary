@@ -2,7 +2,7 @@
     Ni: () => x,
     A5: () => eE,
     rj: () => ey,
-    gA: () => ec,
+    gA: () => eu,
     iR: () => e_,
     gg: () => H,
     xx: () => eT,
@@ -41,8 +41,8 @@ var i = n(158390),
     l = n(611599),
     o = n(499979),
     d = n(73153),
-    u = n(803306),
-    c = n(382483),
+    c = n(803306),
+    u = n(382483),
     _ = n(385113),
     E = n(627363),
     f = n(201718),
@@ -92,13 +92,13 @@ function x(e, t) {
     d.h.dispatch({ type: "CONJURE_PROJECT_UPDATE_SUCCESS", project: l });
     let o = el.get(e);
     (null != o && (o.applied = eo(e)), eC(s, l));
-    let u = D.Ay.getIntegrationStatus(e) ?? b.A.getIntegrationStatus(e);
+    let c = D.Ay.getIntegrationStatus(e) ?? b.A.getIntegrationStatus(e);
     G(
         e,
         {
-            ...u,
-            owner_authorization_revoked: u?.owner_authorization_revoked ?? !1,
-            test_app_authorization_missing: u?.test_app_authorization_missing ?? !1,
+            ...c,
+            owner_authorization_revoked: c?.owner_authorization_revoked ?? !1,
+            test_app_authorization_missing: c?.test_app_authorization_missing ?? !1,
             preview_ready: !0,
             has_activity: i,
             integration_installed: r,
@@ -295,10 +295,10 @@ function ed(e, t, n, i) {
             preview_cover_image: t.preview_cover_image,
         }));
 }
-function eu(e, t) {
+function ec(e, t) {
     ed(e, t, eo(e), { saved: !0 });
 }
-async function ec(e) {
+async function eu(e) {
     let { ws_ticket: t, remix_preview: n, ...i } = await ef(e);
     return (d.h.dispatch({ type: "CONJURE_PROJECT_CREATE_SUCCESS", project: i }), i.id);
 }
@@ -345,7 +345,7 @@ async function eh(e) {
     if (null == _.A.getConfig(e)) return;
     let t = I.default.getCurrentUser()?.id;
     await Promise.allSettled([
-        (0, c.un)(e, { force: !0 }),
+        (0, u.un)(e, { force: !0 }),
         ...(null != t ? [f.A.fetchUserApplicationIdentitiesWithProfiles(t)] : []),
     ]);
 }
@@ -405,7 +405,7 @@ function eS(e, t) {
 }
 async function eN(e) {
     let { body: t } = await s.Bo.del({ url: `${M.Rsh.CONJURE_PROJECT(e)}/server`, rejectWithError: !0 });
-    eu(e, t);
+    ec(e, t);
 }
 function eC(e, t) {
     if (null == e || null == t) return;
@@ -420,11 +420,11 @@ function eC(e, t) {
 }
 async function eO(e) {
     let { body: t } = await s.Bo.put({ url: `${M.Rsh.CONJURE_PROJECT(e)}/discord-mcp-access`, rejectWithError: !0 });
-    eu(e, t);
+    ec(e, t);
 }
 async function eR(e) {
     let { body: t } = await s.Bo.put({ url: `${M.Rsh.CONJURE_PROJECT(e)}/collaborator-install`, rejectWithError: !0 });
-    eu(e, t);
+    ec(e, t);
 }
 function ey(e, t) {
     let n = D.Ay.getProject(e),
@@ -451,7 +451,7 @@ function eb(e) {
     let t = D.Ay.getProject(e);
     null != t &&
         (es(e).catch((t) => w.warn("project refresh failed", { projectId: e, err: t })),
-        (0, u.eO)((0, P.Du)(t), { withMutualGuilds: !0 }).catch((t) =>
+        (0, c.eO)((0, P.Du)(t), { withMutualGuilds: !0 }).catch((t) =>
             w.warn("bot server list refresh failed", { projectId: e, err: t }),
         ));
 }

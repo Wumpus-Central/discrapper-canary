@@ -6,20 +6,20 @@ var i,
     l = n(626584),
     o = n(384077),
     d = n(6494),
-    u = n(927813),
-    c = n(869146),
+    c = n(927813),
+    u = n(869146),
     _ = n(531685),
     E = n(652215),
     f = n(392164);
 function A() {
     return (
         _.A.isVisible() ||
-        c.A.getWindowVisible(E.MLl.CHANNEL_CALL_POPOUT) ||
-        c.A.getWindowVisible(E.MLl.ACTIVITY_POPOUT) ||
-        c.A.getWindowVisible(f.f) ||
+        u.A.getWindowVisible(E.MLl.CHANNEL_CALL_POPOUT) ||
+        u.A.getWindowVisible(E.MLl.ACTIVITY_POPOUT) ||
+        u.A.getWindowVisible(f.f) ||
         (function () {
-            for (let e of c.A.getWindowKeys())
-                if (e.startsWith(E.MLl.CALL_TILE_POPOUT) && c.A.getWindowVisible(e)) return !0;
+            for (let e of u.A.getWindowKeys())
+                if (e.startsWith(E.MLl.CALL_TILE_POPOUT) && u.A.getWindowVisible(e)) return !0;
             return !1;
         })()
     );
@@ -34,7 +34,7 @@ class I extends r.A {
     incomingVideoEnabled = !0;
     lastEnabledChange = performance.now();
     logger = new l.A("WindowVisibilityVideoManager");
-    HIDDEN_WINDOW_DISABLE_VIDEO_DURATION_MS = 30 * u.A.Millis.SECOND;
+    HIDDEN_WINDOW_DISABLE_VIDEO_DURATION_MS = 30 * c.A.Millis.SECOND;
     constructor() {
         (super(),
             s.h.subscribe("WINDOW_VISIBILITY_CHANGE", this.update),

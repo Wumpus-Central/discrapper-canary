@@ -6,13 +6,13 @@ var i = n(435558),
     l = n(511963),
     o = n(945810),
     d = n(851746);
-let u = (0, o.mj)({
+let c = (0, o.mj)({
         kind: "user",
         name: "2026-12-clear-fetching-offer-cache",
         defaultConfig: !1,
         variations: { 0: !1, 1: !0 },
     }),
-    c = (0, o.mj)({
+    u = (0, o.mj)({
         name: "2026-02-premium-offer-reminder-xp",
         kind: "user",
         defaultConfig: { enabled: !1 },
@@ -20,7 +20,7 @@ let u = (0, o.mj)({
     });
 function _(e) {
     let { location: t } = e;
-    return c.getConfig({ location: t }).enabled;
+    return u.getConfig({ location: t }).enabled;
 }
 var E = n(742299);
 function f() {
@@ -55,7 +55,7 @@ let C = performance.now(),
     R = O,
     y = !1;
 function L() {
-    return u.getConfig({ location: "UserOfferStore.isFetching" }) ? y : (R.isFetching ?? !1);
+    return c.getConfig({ location: "UserOfferStore.isFetching" }) ? y : (R.isFetching ?? !1);
 }
 function b(e) {
     ((R.isFetching = e), (y = e));

@@ -33,7 +33,7 @@ function o(e, t) {
 function d(e, t) {
     ((location.href = e), a.nextTick(() => t(!0)));
 }
-let u = {
+let c = {
     launch:
         r().os?.family === "Android" || r().os?.family === "iOS"
             ? d
@@ -43,4 +43,4 @@ let u = {
                 ? o
                 : l,
 };
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

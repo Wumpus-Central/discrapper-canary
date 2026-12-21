@@ -5,7 +5,7 @@ var i = n(7584),
     l = n(652215);
 let o = `${location.protocol}//${window.GLOBAL_ENV.CDN_HOST}/role-icons`,
     d = `${location.protocol}${window.GLOBAL_ENV.API_ENDPOINT}`,
-    u = (0, s.m0)();
+    c = (0, s.m0)();
 n.d(
     t,
     {},
@@ -23,12 +23,12 @@ n.d(
                     if (null == i) return;
                     if (i.startsWith("data:")) return i;
                     let s = a.QB ? "webp" : "png",
-                        c = "",
+                        u = "",
                         _ = "quality=lossless";
-                    return (null != t && ((c = "size=" + (0, r.kr)(t * (0, r.mZ)())), (_ = u ? "" : "&" + _)),
+                    return (null != t && ((u = "size=" + (0, r.kr)(t * (0, r.mZ)())), (_ = c ? "" : "&" + _)),
                     null != window.GLOBAL_ENV.CDN_HOST)
-                        ? `${o}/${n}/${i}.${s}?${c}${_}`
-                        : `${d}${l.Rsh.ROLE_ICON(n, i)}?${c}`;
+                        ? `${o}/${n}/${i}.${s}?${u}${_}`
+                        : `${d}${l.Rsh.ROLE_ICON(n, i)}?${u}`;
                 })(e, t),
                 s = null != e.unicodeEmoji ? i.Ay.getByName(i.Ay.convertSurrogateToName(e.unicodeEmoji, !1)) : void 0;
             return null == n && null == s ? null : { customIconSrc: n, unicodeEmoji: s ?? void 0 };

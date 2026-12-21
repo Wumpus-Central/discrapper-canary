@@ -7,8 +7,8 @@ var r = n(435558),
     l = n(310953),
     o = n(749884),
     d = n(366811),
-    u = n(808728),
-    c = n(967198),
+    c = n(808728),
+    u = n(967198),
     _ = n(711014),
     E = n(645959),
     f = n(203982),
@@ -54,7 +54,7 @@ let m = a().throttle(function (e, t) {
                     if (I(N, E)) return (0, A.i)(N, E, !1, T(N, E));
                 } else if ("object" == typeof E && g(E.resourceId, E.type))
                     return (
-                        N !== c.A.getGuildId() && (0, A.i)(N, u.A.getDefaultChannel(N)?.id),
+                        N !== u.A.getGuildId() && (0, A.i)(N, c.A.getDefaultChannel(N)?.id),
                         (0, s.mM)(async () => {
                             let { default: e } = await Promise.all([
                                 n.e(670870),

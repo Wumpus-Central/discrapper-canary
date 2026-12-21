@@ -6,13 +6,13 @@ var i = n(812729),
     l = n(73153),
     o = n(77468),
     d = n(573648),
-    u = n(913659),
-    c = n(927813),
+    c = n(913659),
+    u = n(927813),
     _ = n(417869),
     E = n(351906),
     f = n(652215);
-let A = +c.A.Millis.MINUTE,
-    h = 5 * c.A.Millis.MINUTE,
+let A = +u.A.Millis.MINUTE,
+    h = 5 * u.A.Millis.MINUTE,
     I = /live_user_(.*)-\{width\}/,
     p = null,
     m = 0,
@@ -53,7 +53,7 @@ let C = new (class {
                 i = n[0];
             if (null == i || "live" !== i.type) throw Error("no stream");
             let { thumbnail_url: r, game_id: a, title: s } = i,
-                l = { large_image: null != r ? ((0, u.Di)(f.fg2.TWITCH, r) ?? void 0) : void 0 },
+                l = { large_image: null != r ? ((0, c.Di)(f.fg2.TWITCH, r) ?? void 0) : void 0 },
                 o = await (async function (e, t) {
                     let n = S[e];
                     if (null != n) return n;
@@ -63,13 +63,13 @@ let C = new (class {
                         r = i[0]?.name;
                     return ((S[e] = r), r);
                 })(a, t),
-                c = d.A.get(f.fg2.TWITCH),
+                u = d.A.get(f.fg2.TWITCH),
                 _ = I.exec(r)?.[1] ?? e.name,
                 E = null != s && "" !== s ? s.slice(0, 128) : void 0,
                 A = null != o && "" !== o ? o.slice(0, 128) : void 0;
             return {
-                url: c.getPlatformUserUrl?.({ id: e.id, name: _ }),
-                name: c.name,
+                url: u.getPlatformUserUrl?.({ id: e.id, name: _ }),
+                name: u.name,
                 assets: l,
                 details: E,
                 state: A,
@@ -100,7 +100,7 @@ let C = new (class {
                     id: i,
                     snippet: { title: r, thumbnails: a },
                 } = n[0],
-                l = { large_image: (0, u.Di)(f.fg2.YOUTUBE, a.high.url) ?? void 0 },
+                l = { large_image: (0, c.Di)(f.fg2.YOUTUBE, a.high.url) ?? void 0 },
                 o = null != r && "" !== r ? r.slice(0, 128) : void 0;
             return (g = {
                 url: `https://youtube.com/watch?v=${i}`,

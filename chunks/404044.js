@@ -14,5 +14,5 @@ class d extends i.A {
         this.isEnabled() && t === o.TBI.PUSH_TO_TALK && s.A.requestPermission(l.iL.INPUT_MONITORING);
     }
 }
-let u = new d();
-n.d(t, {}, { A: u });
+let c = new d();
+n.d(t, {}, { A: c });

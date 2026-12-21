@@ -8,7 +8,7 @@ n.d(
             let { active: t, options: n, renderOption: a } = e,
                 s = "function" == typeof n,
                 [l, o] = i.useState({ options: s ? [] : n, query: "", debouncedQuery: "", loading: !1 }),
-                { options: d, loading: u, query: c, debouncedQuery: _ } = l,
+                { options: d, loading: c, query: u, debouncedQuery: _ } = l,
                 E = i.useCallback((e) => o((t) => ({ ...t, loading: s, query: e, debouncedQuery: e })), [s]);
             (i.useEffect(() => {
                 t && E("");
@@ -19,14 +19,14 @@ n.d(
                         s
                             ? (o((e) => ({ ...e, loading: !0, debouncedQuery: null })),
                               (e = setTimeout(() => {
-                                  E(c);
+                                  E(u);
                               }, 500)))
-                            : E(c),
+                            : E(u),
                         () => {
                             clearTimeout(e);
                         }
                     );
-                }, [s, c, E]),
+                }, [s, u, E]),
                 i.useEffect(() => {
                     let e = !1;
                     return (
@@ -44,7 +44,7 @@ n.d(
                     o((t) => ({ ...t, query: e }));
                 }, []),
                 { flatOptions: A, groups: h } = i.useMemo(() => (0, r.yG)(d), [d]);
-            return { options: A, groups: h, loading: u, onQueryChange: f };
+            return { options: A, groups: h, loading: c, onQueryChange: f };
         },
     },
 );

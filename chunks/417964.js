@@ -160,7 +160,7 @@ let d = [
     1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,
     1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0,
 ];
-function u(e) {
+function c(e) {
     let t = i.A.safeDecodeURIComponent(e);
     if (null == t) return e;
     let n = "",
@@ -288,7 +288,7 @@ n.d(
                 let n = "//" === e.href.substr(e.protocol.length, 2);
                 return `${e.protocol}${n ? "//" : ""}${t}${e.host}`;
             })(e);
-            return ((t += u(e.pathname)), (t += u(e.search)), (t += u(e.hash)));
+            return ((t += c(e.pathname)), (t += c(e.search)), (t += c(e.hash)));
         },
         sJ: function (e) {
             return e.replace(s, "");

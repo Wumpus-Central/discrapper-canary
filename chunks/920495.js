@@ -5,7 +5,7 @@ var i = n(435558),
     l = n(73153),
     o = n(311043),
     d = n(652215);
-async function u(e) {
+async function c(e) {
     try {
         let t = (await a.Bo.get({ url: d.Rsh.GAMES, query: { game_ids: e }, rejectWithError: !0 })).body;
         l.h.dispatch({ type: "GAME_FETCH_SUCCESS", gameIds: e, games: t });
@@ -13,9 +13,9 @@ async function u(e) {
         l.h.dispatch({ type: "GAME_FETCH_FAILURE", gameIds: e });
     }
 }
-let c = new s.OC(
+let u = new s.OC(
     async (e) => {
-        await Promise.all(r().chunk(e, 20).map(u));
+        await Promise.all(r().chunk(e, 20).map(c));
     },
     {
         predicate: (e) => !o.A.hasNoData(e),
@@ -29,7 +29,7 @@ n.d(
     {
         E: async function (e) {
             let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1];
-            0 !== e.length && (t && l.h.dispatch({ type: "GAME_FETCH", gameIds: e, force: t }), await c.queue(e));
+            0 !== e.length && (t && l.h.dispatch({ type: "GAME_FETCH", gameIds: e, force: t }), await u.queue(e));
         },
     },
 );

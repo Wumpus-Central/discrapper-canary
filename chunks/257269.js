@@ -32,11 +32,11 @@ async function o(e, t, n) {
     }
 }
 let d = /^\d{1,20}$/,
-    u = new Map(),
-    c = 0,
+    c = new Map(),
+    u = 0,
     _ = new AbortController();
 (a.h.subscribe("LOGOUT", () => {
-    (c++, _.abort(), (_ = new AbortController()), u.clear());
+    (u++, _.abort(), (_ = new AbortController()), c.clear());
 }),
     n.d(
         t,
@@ -47,19 +47,19 @@ let d = /^\d{1,20}$/,
                 let n = (0, i.t)(t);
                 if (null == n || !d.test(n.decodedLinkId)) return Promise.reject(Error("Invalid activity link"));
                 let r = `${e}:${n.type}:${n.decodedLinkId}`,
-                    l = u.get(r);
+                    l = c.get(r);
                 if (null != l) return l;
-                if (u.size >= 100) return Promise.reject(Error("Automatic activity link lookup limit reached"));
-                let E = c,
+                if (c.size >= 100) return Promise.reject(Error("Automatic activity link lookup limit reached"));
+                let E = u,
                     { signal: f } = _,
                     A = (0, s.fZ)(async () => {
                         let n = await o(e, t, { signal: f });
-                        if (E === c) {
+                        if (E === u) {
                             if (null == n) throw Error("Activity link unavailable");
                             a.h.dispatch({ type: "CUSTOM_ACTIVITY_LINK_FETCH_SUCCESS", applicationId: e, link: n });
                         }
                     }, f);
-                return (u.set(r, A), A);
+                return (c.set(r, A), A);
             },
             d9: async function (e, t, n) {
                 let i = n ?? void 0;
@@ -73,7 +73,7 @@ let d = /^\d{1,20}$/,
                 }
             },
             pv: function () {
-                return c;
+                return u;
             },
         },
     ));

@@ -6,8 +6,8 @@ var i = n(812729),
     l = n(855986),
     o = n(713402),
     d = n(73153),
-    u = n(652896),
-    c = n(616356),
+    c = n(652896),
+    u = n(616356),
     _ = n(46653),
     E = n(734057),
     f = n(71393),
@@ -101,14 +101,14 @@ function B(e) {
 }
 function V(e) {
     let { streamKey: t } = e,
-        { channelId: n, guildId: i, ownerId: r } = (0, u.Iy)(t);
+        { channelId: n, guildId: i, ownerId: r } = (0, c.Iy)(t);
     return null != i && !!R.has(i) && U(r, [n]);
 }
 let H = [];
 class j extends l.Ay.Store {
     static displayName = "StageChannelParticipantStore";
     initialize() {
-        this.waitFor(_.default, p.default, E.A, I.A, m.A, A.A, g.Ay, f.A, S.Ay, h.A, N.A, c.A);
+        this.waitFor(_.default, p.default, E.A, I.A, m.A, A.A, g.Ay, f.A, S.Ay, h.A, N.A, u.A);
     }
     getParticipantsVersion(e) {
         return null == e ? -1 : (D(e)?.version ?? -1);

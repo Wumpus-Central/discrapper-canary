@@ -15,7 +15,7 @@ class d extends i.Ay.Store {
         return null == t ? null : (0, s.fL)(a.Ay.getProject(t)) === e ? t : null;
     }
 }
-let u = new d(r.h, {
+let c = new d(r.h, {
     CHANNEL_SELECT: function (e) {
         let { guildId: t, channelId: n, messageId: i } = e;
         return (
@@ -26,7 +26,7 @@ let u = new d(r.h, {
         o = new Map();
     },
 });
-var c = n(246338),
+var u = n(246338),
     _ = n(713125),
     E = n(473529),
     f = n(313627),
@@ -53,9 +53,9 @@ function N(e) {
     if (n === l.VV.CONJURE || n === l.VV.CONJURE_PROJECT) {
         var r;
         let t;
-        if (((r = e), !(null != (t = m.A.getGuild(r)) && (0, c.N)(t, "getChannelIdForGuildTransition"))))
+        if (((r = e), !(null != (t = m.A.getGuild(r)) && (0, u.N)(t, "getChannelIdForGuildTransition"))))
             return [i, null];
-        let a = n === l.VV.CONJURE_PROJECT ? u.getReturnProjectId(e) : null;
+        let a = n === l.VV.CONJURE_PROJECT ? c.getReturnProjectId(e) : null;
         return null != a ? [l.VV.CONJURE_PROJECT, a] : [S, null];
     }
     let a = I.A.getChannel(n);

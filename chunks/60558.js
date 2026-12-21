@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(661191),
     o = n(682901);
 let d = new Set([s.z.USER_GIFT, s.z.DEVELOPER_GIFT]);
-var u = n(733196);
-let c = null,
+var c = n(733196);
+let u = null,
     _ = null;
 function E(e, t) {
     return `${e}:${t}`;
@@ -20,8 +20,8 @@ class f extends i.Ay.Store {
     getContext(e) {
         return null == e ||
             null == _ ||
-            !(0, u.vY)(e) ||
-            E(e.id, e.currentPeriodEnd.getTime()) !== c ||
+            !(0, c.vY)(e) ||
+            E(e.id, e.currentPeriodEnd.getTime()) !== u ||
             (function (e, t) {
                 let n = a.A.getForSku(o.pe.TIER_2);
                 if (null == n) return !1;
@@ -47,20 +47,20 @@ class f extends i.Ay.Store {
             : _;
     }
     hasRequested(e, t) {
-        return E(e, t) === c;
+        return E(e, t) === u;
     }
 }
 let A = new f(r.h, {
     GIFT_EXPIRATION_CONTEXT_FETCH_START: function (e) {
         let { subscriptionId: t, currentPeriodEnd: n } = e;
-        ((c = E(t, n)), (_ = null));
+        ((u = E(t, n)), (_ = null));
     },
     GIFT_EXPIRATION_CONTEXT_FETCH_SUCCESS: function (e) {
         let { subscriptionId: t, currentPeriodEnd: n, context: i } = e;
-        if (E(t, n) !== c) return !1;
+        if (E(t, n) !== u) return !1;
         _ = i?.expiresAt === n ? i : null;
     },
     LOGOUT: function () {
-        ((c = null), (_ = null));
+        ((u = null), (_ = null));
     },
 });

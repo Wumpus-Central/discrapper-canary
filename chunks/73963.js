@@ -6,20 +6,20 @@ var i = n(582128),
     l = n(49381),
     o = n(778591),
     d = n(853022),
-    u = n(146587);
-let c = {
+    c = n(146587);
+let u = {
         [a.D.XBOX_GAME_PASS]: {
             distributor: a.D.XBOX_GAME_PASS,
-            getLabel: () => u.intl.string(u.t["s7+3um"]),
-            getStoreName: () => u.intl.string(u.t["QpN/Iz"]),
+            getLabel: () => c.intl.string(c.t["s7+3um"]),
+            getStoreName: () => c.intl.string(c.t["QpN/Iz"]),
             icon: s.XboxNeutralIcon,
             getStoreUrl: d.jA,
             analyticsAction: "PRESS_PLAY_WITH_XBOX_GAME_PASS_BUTTON",
         },
         [a.D.STEAM]: {
             distributor: a.D.STEAM,
-            getLabel: () => u.intl.string(u.t.L1N2gh),
-            getStoreName: () => u.intl.string(u.t.FsANs4),
+            getLabel: () => c.intl.string(c.t.L1N2gh),
+            getStoreName: () => c.intl.string(c.t.FsANs4),
             icon: l.SteamNeutralIcon,
             getStoreUrl: o.Z,
             analyticsAction: "PRESS_PLAY_ON_STEAM_BUTTON",
@@ -39,7 +39,7 @@ function f(e) {
         }
         return _.flatMap((e) => {
             let t = n.get(e),
-                i = c[e];
+                i = u[e];
             return null == t || null == i ? [] : [{ ctaConfig: i, skuId: t }];
         });
     }, [t]);

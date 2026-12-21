@@ -6,8 +6,8 @@ var i = n(536637),
     l = n(149468),
     o = n(332456),
     d = n(217366),
-    u = n(543465),
-    c = n(129230),
+    c = n(543465),
+    u = n(129230),
     _ = n(477427),
     E = n(661191),
     f = n(152007),
@@ -31,7 +31,7 @@ var i = n(536637),
                 return n ?? a ?? E.default.extractTimestamp(e.id);
             },
             TE: function () {
-                c.default.track(I.HAw.OPEN_POPOUT, { type: "Active Threads Popout" });
+                u.default.track(I.HAw.OPEN_POPOUT, { type: "Active Threads Popout" });
             },
             hs: function (e, t) {
                 let n = (0, o.C)(e);
@@ -60,7 +60,7 @@ var i = n(536637),
                         parent_id: r,
                         channel_type: e.type,
                         has_interacted_with_thread: (d & h.CP.HAS_INTERACTED) != 0,
-                        parent_is_muted: u.Ay.isGuildOrCategoryOrChannelMuted(i, r),
+                        parent_is_muted: c.Ay.isGuildOrCategoryOrChannelMuted(i, r),
                         old_thread_notification_setting: E,
                         new_thread_notification_setting: null != t.flags ? l(t.flags) : E,
                         parent_notification_setting: s.channel_message_notification_settings,
@@ -69,7 +69,7 @@ var i = n(536637),
                         old_thread_muted_until: p,
                         new_thread_muted_until: null != t.mute_config ? (0, _.DZ)(t.mute_config) : p,
                     };
-                c.default.track(I.HAw.THREAD_NOTIFICATION_SETTINGS_UPDATED, S);
+                u.default.track(I.HAw.THREAD_NOTIFICATION_SETTINGS_UPDATED, S);
             },
             ju: function () {
                 (0, l.zV)(I.HAw.THREAD_BROWSER_TAB_CHANGED);

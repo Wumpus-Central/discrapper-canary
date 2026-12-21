@@ -6,8 +6,8 @@ var i = n(51906),
     l = n(734057),
     o = n(71393),
     d = n(576705),
-    u = n(994500),
-    c = n(287809),
+    c = n(994500),
+    u = n(287809),
     _ = n(722701),
     E = n(991690),
     f = n(366430),
@@ -60,11 +60,11 @@ function O(e, t, n) {
     let i = C(e, t, n),
         s = i?.channelId ?? null,
         o = (0, r.bG)(
-            [l.A, c.default, u.A],
+            [l.A, u.default, c.A],
             () => {
                 if (null == s) return null;
                 let e = l.A.getChannel(s);
-                return null == e ? null : (0, a.m1)(e, c.default, u.A);
+                return null == e ? null : (0, a.m1)(e, u.default, c.A);
             },
             [s],
         );

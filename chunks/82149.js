@@ -5,7 +5,7 @@ var i = n(46653),
     l = n(516607),
     o = n(652215);
 let d = "stage:";
-function u(e) {
+function c(e) {
     if (null == e || null == e.party) return;
     let { id: t, size: n } = e.party;
     try {
@@ -33,12 +33,12 @@ n.d(
             return e?.application_id === l.SS;
         },
         IS: function (e) {
-            let t = u(e);
+            let t = c(e);
             if (null == t) return !1;
             let { channelId: n } = t;
             return null != r.A.getChannel(n);
         },
-        UW: u,
+        UW: c,
         eL: function (e, t) {
             let n = 0,
                 r = i.default.getId();
@@ -47,8 +47,8 @@ n.d(
             null != l &&
                 (l.features.has(o.GuildFeatures.PARTNERED) && (n |= 2),
                 l.features.has(o.GuildFeatures.VERIFIED) && (n |= 4));
-            let u = n.toString(16);
-            return `${d}${e.guild_id}:${e.id}:${u}:${t.id}`;
+            let c = n.toString(16);
+            return `${d}${e.guild_id}:${e.id}:${c}:${t.id}`;
         },
     },
 );

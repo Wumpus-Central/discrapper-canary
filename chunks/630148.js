@@ -6,8 +6,8 @@ var i = n(451988),
     l = n(77729),
     o = n(887287),
     d = n(222506),
-    u = n(293432),
-    c = n(397438),
+    c = n(293432),
+    u = n(397438),
     _ = n(531685),
     E = n(188321),
     f = n(25202);
@@ -50,7 +50,7 @@ function P(e) {
     N !== e && ((N = e), l.A?.window?.setFrameRate?.(null, e));
 }
 function M(e) {
-    let t = u.A.isWindowFullyInitialized(A.f) ? (u.A.getWindow(A.f) ?? null) : null;
+    let t = c.A.isWindowFullyInitialized(A.f) ? (c.A.getWindow(A.f) ?? null) : null;
     (t !== O && ((O = t), (C = 0)), null != t && C !== e && ((C = e), l.A?.window?.setFrameRate?.(A.f, e)));
 }
 function U() {
@@ -68,7 +68,7 @@ function U() {
         n = {},
         i = [];
     for (let e of m) {
-        let r = c.A.getOverride(e);
+        let r = u.A.getOverride(e);
         t ? null == r && (n[e] = p[e]) : r?.reasonKey === I._A.GAME_MODE && i.push(e);
     }
     (Object.keys(n).length > 0 && a.Ay.applySettingsOverride(n), i.length > 0 && a.Ay.clearSettingsOverride(...i));
@@ -91,7 +91,7 @@ class x extends s.A {
         },
         LOGOUT: () => G(),
     };
-    stores = new Map().set(E.A, w).set(o.A, w).set(d.A, w).set(u.A, w).set(c.A, w);
+    stores = new Map().set(E.A, w).set(o.A, w).set(d.A, w).set(c.A, w).set(u.A, w);
     _terminate() {
         G();
     }

@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(506774),
     o = n(439372),
     d = n(433061),
-    u = n(643501),
-    c = n(209932),
+    c = n(643501),
+    u = n(209932),
     _ = n(46653),
     E = n(24898),
     f = n(661191),
@@ -103,7 +103,7 @@ function C() {
 function O(e) {
     let { context: t, userId: n, volume: i } = e;
     if (n === _.default.getId()) return;
-    let r = u.default.getRemoteSessionId();
+    let r = c.default.getRemoteSessionId();
     (null != r && N(r, n, t, { muted: E.Ay.isLocalMute(n, t), volume: i }), (0, h.gq)(t, n, { volume: i }), S());
 }
 function R(e) {
@@ -117,7 +117,7 @@ function y(e) {
     let { context: t, userId: n } = e;
     if (n !== _.default.getId()) {
         var i;
-        ((i = c.A.isLocalSoundboardMuted(n)), (0, h.gq)(t, n, { soundboardMuted: i }), S.cancel(), C());
+        ((i = u.A.isLocalSoundboardMuted(n)), (0, h.gq)(t, n, { soundboardMuted: i }), S.cancel(), C());
     }
 }
 function L(e) {

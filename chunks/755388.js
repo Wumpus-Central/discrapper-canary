@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(435558),
     o = n(350835),
     d = n(855986),
-    u = n(834730),
-    c = n(866665),
+    c = n(834730),
+    u = n(866665),
     _ = n(672979),
     E = n(87664),
     f = n(84804),
@@ -48,7 +48,7 @@ function T(e) {
     let R = C ? (null != O ? ` ${N}` : N) : null;
     return null == n
         ? null
-        : (0, i.jsx)(u.E, {
+        : (0, i.jsx)(c.E, {
               variant: `body-${_}/medium`,
               color: "none",
               className: s()(g.ps, l),
@@ -57,7 +57,7 @@ function T(e) {
                   A || t
                       ? (0, i.jsxs)(i.Fragment, { children: [O, R] })
                       : null != S.presence
-                        ? (0, i.jsx)(c.m, { delay: 150, children: (0, i.jsxs)("span", { children: [O, R] }) })
+                        ? (0, i.jsx)(u.m, { delay: 150, children: (0, i.jsxs)("span", { children: [O, R] }) })
                         : (0, i.jsxs)("span", { children: [O, R] })),
           });
 }
@@ -133,8 +133,8 @@ function F(e) {
             iconClassName: s,
             hideIcon: l = !1,
             hideText: o = !1,
-            hideTooltip: u = !1,
-            canTruncate: c = !0,
+            hideTooltip: c = !1,
+            canTruncate: u = !0,
             showChannelName: _ = !1,
         } = e,
         E = (0, d.bG)([G.A], () => G.A.getChannel(t.channelId)),
@@ -146,11 +146,11 @@ function F(e) {
     return (0, i.jsx)(k.A, {
         icon: l ? void 0 : (0, i.jsx)(x.A, { icon: U.TvIcon, className: s }),
         text: p,
-        tooltipText: u ? void 0 : o ? I : _ ? void 0 : (f ?? void 0),
+        tooltipText: c ? void 0 : o ? I : _ ? void 0 : (f ?? void 0),
         textVariant: r,
         className: a,
-        canTruncate: c,
-        hideTooltip: u,
+        canTruncate: u,
+        hideTooltip: c,
         "aria-label": I,
         hideText: o,
     });
@@ -166,25 +166,25 @@ function H(e) {
             textSize: l = "xs",
             animateEmoji: o = !0,
             hideEmoji: d = !1,
-            hideTooltip: c = !1,
+            hideTooltip: u = !1,
         } = e,
         _ = (0, V.G)(t?.state);
     if (null == t) return null;
     let E = t?.emoji,
         f = null != _ && "" !== _,
         A = null;
-    null == E || d || (A = (0, i.jsx)(I.A, { emoji: E, animate: o, className: r, hideTooltip: c || f }));
+    null == E || d || (A = (0, i.jsx)(I.A, { emoji: E, animate: o, className: r, hideTooltip: u || f }));
     let h = f && (null != A ? ` ${_}` : _);
-    return (0, i.jsx)(u.E, {
+    return (0, i.jsx)(c.E, {
         variant: `body-${l}/medium`,
         color: "none",
-        className: s()(g.ps, c && g.$9, n),
+        className: s()(g.ps, u && g.$9, n),
         children: (function () {
-            if (null != E && !d && !f && !c) return A;
+            if (null != E && !d && !f && !u) return A;
             let e = (0, i.jsxs)(i.Fragment, {
                 children: [A, !1 !== h && (0, i.jsx)("span", { className: g.ps, children: h })],
             });
-            return c
+            return u
                 ? (0, i.jsx)("span", { className: g.Nu, children: e })
                 : (0, i.jsx)(B.A, { delay: 150, tooltipClassName: a, className: g.Nu, children: e });
         })(),
@@ -204,14 +204,14 @@ function z(e) {
             hideText: l = !1,
             hideTooltip: o = !1,
             canTruncate: d = !0,
-            showChannelName: u = !1,
-            showPopout: c = !1,
+            showChannelName: c = !1,
+            showPopout: u = !1,
             isStreaming: _ = !1,
         } = e,
         E = (0, W.S3)(Y.clD.ONLINE),
         f = (0, w.Ay)(t),
         A = t.isDM() || t.isGroupDM(),
-        h = c && !o && t.isGuildVocal(),
+        h = u && !o && t.isGuildVocal(),
         I = _
             ? L.intl.string(L.t.eXan7B)
             : A
@@ -220,13 +220,13 @@ function z(e) {
                 ? L.intl.string(L.t.QygGCN)
                 : L.intl.string(L.t.msxteM),
         p = null != f ? `${I} (${f})` : I,
-        m = u ? p : I,
+        m = c ? p : I,
         T = (0, i.jsx)(k.A, {
             icon: _
                 ? (0, i.jsx)(x.A, { icon: U.TvIcon, className: a })
                 : (0, i.jsx)($.A, { size: "custom", color: E, channel: t, className: s()(g.Kk, a) }),
             text: m,
-            tooltipText: o ? void 0 : l ? p : A || u ? void 0 : (f ?? void 0),
+            tooltipText: o ? void 0 : l ? p : A || c ? void 0 : (f ?? void 0),
             textVariant: n,
             textClassName: r,
             hideTooltip: o || h,
@@ -238,7 +238,7 @@ function z(e) {
 }
 function X(e) {
     let { textVariant: t, className: n, hasCustomStatusText: r, totalActivityCount: a } = e;
-    return (0, i.jsxs)(u.E, {
+    return (0, i.jsxs)(c.E, {
         variant: t,
         className: s()(n, g.qi),
         color: r ? "status-positive" : "none",
@@ -247,14 +247,14 @@ function X(e) {
 }
 function q(e) {
     let { textVariant: t, className: n } = e;
-    return (0, i.jsx)(u.E, { variant: t, className: s()(g.Om, n), "aria-hidden": !0, children: "\u2022" });
+    return (0, i.jsx)(c.E, { variant: t, className: s()(g.Om, n), "aria-hidden": !0, children: "\u2022" });
 }
 function Q(e) {
     let {
         user: t,
         activities: n,
         applicationStream: a,
-        voiceChannel: u,
+        voiceChannel: c,
         textClassName: I,
         iconClassName: p,
         textSize: m = "xs",
@@ -268,9 +268,9 @@ function Q(e) {
     let b = a?.discoverable !== !1 ? a : null,
         { enabled: v } = N.useConfig(
             { location: "ActivityStatus" },
-            { autoTrackExposure: null != u || null != b || (n?.length ?? 0) > 0 },
+            { autoTrackExposure: null != c || null != b || (n?.length ?? 0) > 0 },
         ),
-        P = v && null != u,
+        P = v && null != c,
         U = P ? null : b,
         w = (0, A.AO)(U),
         G = r.useMemo(() => {
@@ -304,7 +304,7 @@ function Q(e) {
         Y = (0, d.bG)([S.A], () => S.A.isBlockedOrIgnored(t?.id)),
         K = G?.state != null,
         $ = null != U,
-        Q = !P && !$ && null != u,
+        Q = !P && !$ && null != c,
         J = B.length + ($ || Q ? 1 : 0),
         Z = J > 1,
         ee = G?.state != null && "xs" === m,
@@ -313,10 +313,10 @@ function Q(e) {
         ei = v && !L && !W && null != t && B.length > 0 && null == U;
     if (Y) return null;
     function er(e) {
-        return null == u
+        return null == c
             ? null
             : (0, i.jsx)(z, {
-                  channel: u,
+                  channel: c,
                   textVariant: `body-${m}/medium`,
                   textClassName: I,
                   iconClassName: p,
@@ -370,7 +370,7 @@ function Q(e) {
                 let e, t;
                 return L || ei
                     ? (0, i.jsxs)("div", { className: s()(g.ht, ee && g.e7), children: [ea(), es()] })
-                    : (0, i.jsx)(c.m, {
+                    : (0, i.jsx)(u.m, {
                           delay: 150,
                           __unsupportedReactNodeAsText:
                               ((e = []),
@@ -392,7 +392,7 @@ function Q(e) {
                               B.forEach((n, r) => {
                                   e.push((0, i.jsx)(j.A, { activity: n, ...t }, `activity-${r}`));
                               }),
-                              Q && e.push((0, i.jsx)(z, { channel: u, ...t, showChannelName: !0 }, "voice")),
+                              Q && e.push((0, i.jsx)(z, { channel: c, ...t, showChannelName: !0 }, "voice")),
                               e),
                           children: (0, i.jsxs)("div", { className: s()(g.ht, ee && g.e7), children: [ea(!0), es()] }),
                       });
@@ -406,7 +406,7 @@ function Q(e) {
                 ei && null != t
                     ? (0, i.jsx)(f.A, {
                           childWrapperClassName: s()(g.dU, Z && g.dr),
-                          renderPopout: () => (0, i.jsx)(D, { user: t, activities: B, guildId: u?.guild_id }),
+                          renderPopout: () => (0, i.jsx)(D, { user: t, activities: B, guildId: c?.guild_id }),
                           children: r,
                       })
                     : r,

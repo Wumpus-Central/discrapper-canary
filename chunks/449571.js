@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(289873),
     d = n(73153),
-    u = n(367513),
-    c = n(951001),
+    c = n(367513),
+    u = n(951001),
     _ = n(398590),
     E = n(793574),
     f = n(688810),
@@ -76,12 +76,12 @@ function H(e) {
     function ea() {
         if (null != t) {
             null != f &&
-                u.A.selectParticipant(
+                c.A.selectParticipant(
                     t.id,
                     (0, h.Qt)({ applicationId: f.applicationId, instanceId: f.compositeInstanceId }),
                 );
             let e = t.getGuildId() ?? G.ME;
-            (c.A.channelListScrollTo(e, t.id), (0, m.uh)(e, t.id));
+            (u.A.channelListScrollTo(e, t.id), (0, m.uh)(e, t.id));
         }
         null == X && (0, _.bz)();
     }

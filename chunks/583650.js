@@ -12,8 +12,8 @@ n.d(
                 {
                     query: o,
                     onChange: d,
-                    disabled: u = !1,
-                    placeholder: c = l.intl.string(l.t["5h0QOP"]),
+                    disabled: c = !1,
+                    placeholder: u = l.intl.string(l.t["5h0QOP"]),
                     "aria-label": _,
                     onInteraction: E,
                     onKeyDown: f,
@@ -27,7 +27,7 @@ n.d(
                 ),
                 (0, i.jsx)(a.I, {
                     size: "sm",
-                    disabled: u,
+                    disabled: c,
                     onChange: function (e) {
                         (d(e), E?.(s.Q.SEARCH));
                     },
@@ -36,7 +36,7 @@ n.d(
                     },
                     onKeyDown: f,
                     query: o,
-                    placeholder: c,
+                    placeholder: u,
                     autoFocus: !1,
                     "aria-label": _,
                     ref: A,

@@ -15,10 +15,10 @@ function o(e) {
 function d(e) {
     return "type" in e && "lottie" === e.type && "function" == typeof e.lottie;
 }
-function u(e) {
+function c(e) {
     return "type" in e && "rive" === e.type && "function" == typeof e.rive;
 }
-function c(e) {
+function u(e) {
     return "type" in e && "animated-asset" === e.type;
 }
 function _(e) {
@@ -28,15 +28,15 @@ n.d(
     t,
     {},
     {
-        $P: u,
+        $P: c,
         Kh: function (e) {
             return "type" in e && "dynamic" === e.type && "component" in e;
         },
         OZ: function (e) {
-            return c(e) ? (0, i.pu)(e.animation) : _(e) ? (0, i.kT)(e.illustration) : void 0;
+            return u(e) ? (0, i.pu)(e.animation) : _(e) ? (0, i.kT)(e.illustration) : void 0;
         },
         Oy: function (e) {
-            return null != e && ((!!s(e) && null != e.src && l(e.src)) || o(e) || d(e) || u(e) || c(e));
+            return null != e && ((!!s(e) && null != e.src && l(e.src)) || o(e) || d(e) || c(e) || u(e));
         },
         RJ: l,
         al: d,
@@ -45,7 +45,7 @@ n.d(
             let t = e.toLowerCase().split(".").pop();
             return null != t && a.includes(t);
         },
-        qY: c,
+        qY: u,
         rm: _,
         wu: s,
     },

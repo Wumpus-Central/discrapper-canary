@@ -15,7 +15,7 @@ function d(e) {
         t
     );
 }
-function u(e) {
+function c(e) {
     (a.clear(),
         s.clear(),
         Object.values(i.A.getMutablePrivateChannels()).forEach((e) => {
@@ -23,7 +23,7 @@ function u(e) {
         }),
         (l = !0));
 }
-function c(e) {
+function u(e) {
     let { channelId: t } = e;
     s.add(t);
 }
@@ -48,14 +48,14 @@ class h extends r.A {
     static LATEST_SNAPSHOT_VERSION = 1;
     constructor() {
         super({
-            CONNECTION_OPEN: u,
-            CONNECTION_OPEN_SUPPLEMENTAL: u,
+            CONNECTION_OPEN: c,
+            CONNECTION_OPEN_SUPPLEMENTAL: c,
             CACHE_LOADED_LAZY: () => this.loadCache(),
             OVERLAY_INITIALIZE: A,
             CHANNEL_CREATE: _,
             CHANNEL_UPDATES: E,
             CHANNEL_DELETE: f,
-            MESSAGE_REQUEST_ACCEPT_OPTIMISTIC: c,
+            MESSAGE_REQUEST_ACCEPT_OPTIMISTIC: u,
         });
     }
     initialize() {

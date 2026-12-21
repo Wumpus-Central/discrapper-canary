@@ -5,19 +5,19 @@ var i = n(855986),
     l = n(287809),
     o = n(403362),
     d = n(661191);
-let u = {};
-function c(e) {
+let c = {};
+function u(e) {
     let t = s.A.getChannel(e?.channel_id);
     if (null == t || !t.isForumPost()) return !1;
-    let n = u[t.id];
+    let n = c[t.id];
     return d.default.compare(e?.id, n?.message?.id) > -1;
 }
 function _(e, t) {
     let n = null == t ? null : (0, a.rh)(t);
-    return ((u[e] = { loaded: !0, message: n }), !0);
+    return ((c[e] = { loaded: !0, message: n }), !0);
 }
 function E(e) {
-    return u[e]?.message;
+    return c[e]?.message;
 }
 function f(e) {
     let { threads: t, mostRecentMessages: n } = e;
@@ -32,15 +32,15 @@ class A extends i.Ay.Store {
         this.waitFor(s.A, l.default);
     }
     getMessageState(e) {
-        return (e in u || (u[e] = { loaded: !1, message: null }), u[e]);
+        return (e in c || (c[e] = { loaded: !1, message: null }), c[e]);
     }
 }
 new A(r.h, {
     CONNECTION_OPEN: function () {
-        u = {};
+        c = {};
     },
     MESSAGE_CREATE: function (e) {
-        if (e.isPushNotification || !c(e.message)) return !1;
+        if (e.isPushNotification || !u(e.message)) return !1;
         e.message.channel_id === d.default.castMessageIdAsChannelId(e.message.id)
             ? _(e.message.channel_id, null)
             : _(e.message.channel_id, e.message);
@@ -48,17 +48,17 @@ new A(r.h, {
     MESSAGE_UPDATE: function (e) {
         var t, n;
         let i, r;
-        if (!c(e.message) || e.message.channel_id === e.message.id) return !1;
+        if (!u(e.message) || e.message.channel_id === e.message.id) return !1;
         ((t = e.message.channel_id),
             (n = e.message),
-            (i = u[t]),
+            (i = c[t]),
             (r = E(t)),
-            null == i || null == r || (u[t] = { ...i, message: (0, a.IU)(r, n) }));
+            null == i || null == r || (c[t] = { ...i, message: (0, a.IU)(r, n) }));
     },
     MESSAGE_DELETE: function (e) {
         var t, n;
         let i;
-        return ((t = e.channelId), (n = e.id), (i = E(t)), i?.id === n && (delete u[t], !0));
+        return ((t = e.channelId), (n = e.id), (i = E(t)), i?.id === n && (delete c[t], !0));
     },
     LOAD_FORUM_POSTS: function (e) {
         let { threads: t } = e;

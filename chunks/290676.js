@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(651188),
     o = n(167189),
     d = n(780788),
-    u = n(439864),
-    c = n(219065),
+    c = n(439864),
+    u = n(219065),
     _ = n(594061),
     E = n(315069),
     f = n(652215);
@@ -267,7 +267,7 @@ class y {
             s = R(C.rD.USER, this.options);
         if (a?.thread != null) {
             (i.clearQuery(), (this._pendingUserQuery = null));
-            let t = c.A.getMemberListSections(a.thread),
+            let t = u.A.getMemberListSections(a.thread),
                 l = [];
             for (let e in t) {
                 let n = t[e];
@@ -295,7 +295,7 @@ class y {
     }
     queryGameProfiles(e, t) {
         if (!this._include(C.rD.GAME_PROFILE)) return [];
-        let n = (0, u.q)(e, l.m.DEFAULT) ?? [],
+        let n = (0, c.q)(e, l.m.DEFAULT) ?? [],
             i = e.toLocaleLowerCase();
         return n
             .slice(0, t)
@@ -324,9 +324,9 @@ class y {
         } catch (e) {
             return [];
         }
-        let { pathname: a, hostname: l = "", host: u } = n,
-            c = T.A.isDiscordHostname(l) || window.location.host === u;
-        return null !== a && c && T.A.isAppRoute(a)
+        let { pathname: a, hostname: l = "", host: c } = n,
+            u = T.A.isDiscordHostname(l) || window.location.host === c;
+        return null !== a && u && T.A.isAppRoute(a)
             ? [{ type: C.rD.LINK, record: A.fromPath(a), score: (0, p.zy)(11) }]
             : [];
     }

@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(821956),
     o = n(628856),
     d = n(870600),
-    u = n(501803),
-    c = n(47537),
+    c = n(501803),
+    u = n(47537),
     _ = n(244284),
     E = n(683760),
     f = n(392737),
@@ -32,9 +32,9 @@ function C(e, t, n) {
 function O(e, t) {
     let n = T[e];
     return (
-        !(null == n || (0, c.D)(n.primaryGuild, t.primary_guild)) &&
+        !(null == n || (0, u.D)(n.primaryGuild, t.primary_guild)) &&
         (null == n.primaryGuild || null != t.primary_guild) &&
-        ((n.primaryGuild = (0, c.j)(t.primary_guild)), (T[n.id] = n), S++, !0)
+        ((n.primaryGuild = (0, u.j)(t.primary_guild)), (T[n.id] = n), S++, !0)
     );
 }
 function R(e) {
@@ -60,9 +60,9 @@ function R(e) {
     let p = e.global_name;
     void 0 !== p && ((e.globalName = p), delete e.global_name);
     let m = e.primary_guild;
-    void 0 !== m && (e.primary_guild = (0, c.j)(m));
+    void 0 !== m && (e.primary_guild = (0, u.j)(m));
     let g = e.display_name_styles;
-    void 0 !== g && ((e.displayNameStyles = (0, u.mT)(g)), delete e.display_name_styles);
+    void 0 !== g && ((e.displayNameStyles = (0, c.mT)(g)), delete e.display_name_styles);
     let T = e.typing_indicator_style;
     void 0 !== T && ((e.typingIndicatorStyle = (0, d.cE)(T)), delete e.typing_indicator_style);
     let S = e.premium_state;
@@ -103,11 +103,11 @@ function L(e) {
                     case null == e.primaryGuild && null == t.primary_guild:
                         break;
                     case null != e.primaryGuild && null == t.primary_guild:
-                    case (0, c.D)(e.primaryGuild, t.primary_guild):
+                    case (0, u.D)(e.primaryGuild, t.primary_guild):
                         t.primary_guild = e.primaryGuild;
                         break;
                     default:
-                        t.primary_guild = (0, c.j)(t.primary_guild);
+                        t.primary_guild = (0, u.j)(t.primary_guild);
                 }
                 return t;
             })(i, l)),
@@ -364,10 +364,10 @@ function eo(e) {
 function ed(e) {
     return L(e.user);
 }
-function eu(e) {
+function ec(e) {
     return !!e.isMember && L(e.user);
 }
-function ec(e) {
+function eu(e) {
     let t = L(e.user);
     return C(e.user.id, e.guildId, e.avatar) || t;
 }
@@ -568,13 +568,13 @@ class eB extends m.A {
             GUILD_CREATE: ep,
             GUILD_BAN_ADD: ed,
             GUILD_BAN_REMOVE: ed,
-            CHANNEL_RECIPIENT_ADD: eu,
-            CHANNEL_RECIPIENT_REMOVE: eu,
+            CHANNEL_RECIPIENT_ADD: ec,
+            CHANNEL_RECIPIENT_REMOVE: ec,
             GUILD_STICKERS_FETCH_SUCCESS: eF,
             GUILD_JOIN_REQUEST_CREATE: ey,
             GUILD_JOIN_REQUEST_UPDATE: ey,
-            GUILD_MEMBER_ADD: ec,
-            GUILD_MEMBER_UPDATE: ec,
+            GUILD_MEMBER_ADD: eu,
+            GUILD_MEMBER_UPDATE: eu,
             GUILD_MEMBERS_CHUNK_BATCH: eE,
             GUILD_MEMBER_LIST_UPDATE: e_,
             THREAD_MEMBER_LIST_UPDATE: eh,

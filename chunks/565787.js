@@ -13,14 +13,14 @@ n.d(
                 null != a && (l = "string" != typeof a && "css" in a ? a.css : a);
                 let o = s.size ?? "md",
                     d = (0, r.J)(o),
-                    u = {
+                    c = {
                         color: l,
                         width: d?.width ?? s.width ?? 24,
                         height: d?.height ?? s.height ?? 24,
                         foreground: s.colorClass,
                     };
-                for (let [e, n] of Object.entries(t)) null != s[e] && (u[n] = s[e]);
-                return (0, i.jsx)(e, { ...s, ...u });
+                for (let [e, n] of Object.entries(t)) null != s[e] && (c[n] = s[e]);
+                return (0, i.jsx)(e, { ...s, ...c });
             };
         },
     },

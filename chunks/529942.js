@@ -5,8 +5,8 @@ var i = n(73153),
     l = n(808728),
     o = n(696451),
     d = n(317525),
-    u = n(576705),
-    c = n(309010),
+    c = n(576705),
+    u = n(309010),
     _ = n(543465),
     E = n(129230),
     f = n(164956),
@@ -26,9 +26,9 @@ function p(e, t) {
         m(e));
 }
 function m(e) {
-    let t = c.Ay.getChannelId(e),
+    let t = u.Ay.getChannelId(e),
         n = s.A.getChannel(t);
-    if (!(null != t && (0, I.jq)(t)) && !u.A.can(h.xBc.VIEW_CHANNEL, n)) {
+    if (!(null != t && (0, I.jq)(t)) && !c.A.can(h.xBc.VIEW_CHANNEL, n)) {
         let t = l.A.getDefaultChannel(e);
         null != t && (0, a.pX)(h.BVt.CHANNEL(e, t.id));
     }

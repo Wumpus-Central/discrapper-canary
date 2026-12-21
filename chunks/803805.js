@@ -6,7 +6,7 @@ var i,
     l = n(505816),
     o = n(813827),
     d = (((i = {})[(i.NONE = 0)] = "NONE"), (i[(i.IMAGE = 1)] = "IMAGE"), (i[(i.VIDEO = 2)] = "VIDEO"), i);
-class u extends l.G {
+class c extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FrecencyUserSettings", [
             { no: 1, name: "versions", kind: "message", T: () => o.u },
@@ -121,7 +121,7 @@ class u extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let c = new u();
+let u = new c();
 class _ extends l.G {
     constructor() {
         super("discord_protos.discord_users.v1.FavoriteGIFs", [
@@ -997,4 +997,4 @@ class B extends l.G {
     }
 }
 let V = new B();
-n.d(t, {}, { Do: T, F1: V, Q8: y, Qn: M, TL: d, Zc: b, aw: c, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });
+n.d(t, {}, { Do: T, F1: V, Q8: y, Qn: M, TL: d, Zc: b, aw: u, cC: F, gW: N, kc: x, tC: I, tQ: m, uz: E, zT: v });

@@ -14,9 +14,9 @@ n.d(
             let { hovered: e, isAppFocused: t = !0 } =
                     arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                 [n, d] = i.useState(() => o(Date.now())),
-                u = (0, r.bG)([s.Ay], () => s.Ay.useReducedMotion),
-                c = !t || (u && !e),
-                _ = c ? 15 * l.A.Millis.SECOND : l.A.Millis.SECOND;
+                c = (0, r.bG)([s.Ay], () => s.Ay.useReducedMotion),
+                u = !t || (c && !e),
+                _ = u ? 15 * l.A.Millis.SECOND : l.A.Millis.SECOND;
             return (
                 i.useEffect(() => {
                     let e = new a.IX();
@@ -27,7 +27,7 @@ n.d(
                         () => e.stop()
                     );
                 }, [_]),
-                { now: n, slowTickMode: c }
+                { now: n, slowTickMode: u }
             );
         },
     },

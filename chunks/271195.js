@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(628274),
     o = n(939249),
     d = n(477155),
-    u = n(534514),
-    c = n(235986),
+    c = n(534514),
+    u = n(235986),
     _ = n(282413),
     E = n(495867),
     f = n(6155),
@@ -17,7 +17,7 @@ var r = n(503698),
 function p(e) {
     let { title: t, onJumpToChannel: n, idle: r, preventIdleComponent: a } = e,
         l = (0, s.bG)([E.A], () => E.A.getChannelId()),
-        c = null != l ? (0, i.jsx)(f.A, { voiceChannelId: l, idle: r }) : null;
+        u = null != l ? (0, i.jsx)(f.A, { voiceChannelId: l, idle: r }) : null;
     return (0, i.jsxs)(a, {
         className: I.Nc,
         children: [
@@ -33,7 +33,7 @@ function p(e) {
                         width: 20,
                         height: 20,
                     }),
-                    (0, i.jsx)(u.D, {
+                    (0, i.jsx)(c.D, {
                         variant: "heading-sm/medium",
                         className: I.TK,
                         color: "text-overlay-light",
@@ -41,7 +41,7 @@ function p(e) {
                     }),
                 ],
             }),
-            c,
+            u,
         ],
     });
 }
@@ -57,7 +57,7 @@ n.d(
                 backgroundKey: s,
                 onActive: o,
                 onForceIdle: d,
-                renderBottomLeftControls: u,
+                renderBottomLeftControls: c,
                 renderBottomRightControls: E,
                 screenMessage: f,
                 hideControls: h = !1,
@@ -86,20 +86,20 @@ n.d(
                                 (0, i.jsxs)("div", {
                                     className: I.q6,
                                     children: [
-                                        (0, i.jsx)(c.A, {
+                                        (0, i.jsx)(u.A, {
                                             grow: 0,
                                             shrink: 1,
                                             basis: "50%",
-                                            align: c.A.Align.CENTER,
+                                            align: u.A.Align.CENTER,
                                             className: I.Px,
-                                            children: u?.(),
+                                            children: c?.(),
                                         }),
-                                        (0, i.jsx)(c.A, {
+                                        (0, i.jsx)(u.A, {
                                             grow: 0,
                                             shrink: 1,
-                                            justify: c.A.Justify.END,
+                                            justify: u.A.Justify.END,
                                             basis: "50%",
-                                            align: c.A.Align.CENTER,
+                                            align: u.A.Align.CENTER,
                                             children: E?.(),
                                         }),
                                     ],

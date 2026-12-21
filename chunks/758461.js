@@ -1,15 +1,15 @@
-var s = a(288106),
-    u = a(223311);
-a(276385);
-var p = a(518865),
-    c = a(652215);
-a.d(
+var l = n(288106),
+    r = n(223311);
+n(276385);
+var i = n(518865),
+    o = n(652215);
+n.d(
     t,
     {},
     {
         HH: function () {
-            let r = (0, u.A)(c.FYj);
-            return r?.rewardStatus === s.GM.EARNED && (0, p.Dj)(r) ? r : null;
+            let e = (0, r.A)(o.FYj);
+            return e?.rewardStatus === l.GM.EARNED && (0, i.Dj)(e) ? e : null;
         },
     },
 );

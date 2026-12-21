@@ -15,10 +15,10 @@ function o(e) {
 function d(e) {
     return e?.content_type === i.ContentInventoryEntryType.LISTENED_SESSION;
 }
-function u(e) {
+function c(e) {
     return e?.content_type === i.ContentInventoryEntryType.TOP_ARTIST;
 }
-function c(e) {
+function u(e) {
     return e?.content_type === i.ContentInventoryEntryType.WATCHED_MEDIA;
 }
 n.d(
@@ -26,9 +26,9 @@ n.d(
     {},
     {
         $R: function (e) {
-            return l(e) || d(e) || c(e) || o(e);
+            return l(e) || d(e) || u(e) || o(e);
         },
-        Lf: c,
+        Lf: u,
         P: o,
         Tq: d,
         UQ: s,
@@ -36,9 +36,9 @@ n.d(
             return (!!l(e) && e.extra.platform === r.Y.XBOX) || (!!l(e) && e.extra.platform === r.Y.PLAYSTATION);
         },
         fe: function (e) {
-            return d(e) || u(e);
+            return d(e) || c(e);
         },
-        p6: u,
+        p6: c,
         qQ: a,
         yl: function (e) {
             return e?.content_type === i.ContentInventoryEntryType.LAUNCHED_ACTIVITY;

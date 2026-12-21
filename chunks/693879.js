@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(855986),
     o = n(834730),
     d = n(140735),
-    u = n(773669),
-    c = n(574520),
+    c = n(773669),
+    u = n(574520),
     _ = n(583846),
     E = n(809854),
     f = n(358509);
@@ -16,10 +16,10 @@ function A(e) {
             inline: n = !1,
             textColor: a,
             textTabularNumbers: l = !0,
-            hovered: u = !1,
-            scaleFontToUserSetting: c = !1,
+            hovered: c = !1,
+            scaleFontToUserSetting: u = !1,
         } = e,
-        { now: A } = (0, E.e)(u),
+        { now: A } = (0, E.e)(c),
         { timestamp: h, a11yTimeStamp: I } = r.useMemo(
             () => ({ timestamp: (0, _.W6)(t, A), a11yTimeStamp: (0, _.U3)(t, A) }),
             [t, A],
@@ -29,7 +29,7 @@ function A(e) {
         variant: "body-xs/normal",
         tabularNumbers: l,
         color: a,
-        scaleFontToUserSetting: c,
+        scaleFontToUserSetting: u,
         children: [
             (0, i.jsx)(d.A, { tag: "span", role: "timer", children: I }),
             (0, i.jsx)("span", { "aria-hidden": "true", children: h }),
@@ -43,8 +43,8 @@ n.d(
         A: function (e) {
             let { entry: t, textColor: n, hovered: r = !1, scaleFontToUserSetting: a = !1 } = e,
                 s = (0, _.Hd)(t),
-                E = (0, l.bG)([u.default], () => u.default.locale),
-                f = (0, l.bG)([c.A], () => c.A.getMatchingActivity(t)),
+                E = (0, l.bG)([c.default], () => c.default.locale),
+                f = (0, l.bG)([u.A], () => u.A.getMatchingActivity(t)),
                 h = f?.timestamps?.start ?? f?.created_at;
             if (null != h)
                 return (0, i.jsx)(A, { entry: { start: h }, textColor: n, hovered: r, scaleFontToUserSetting: a });

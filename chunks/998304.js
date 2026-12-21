@@ -53,7 +53,7 @@ function d(e, t, n) {
     }
     return new a.A(Math.round(255 * i), Math.round(255 * r), Math.round(255 * s), 1);
 }
-function u(e, t) {
+function c(e, t) {
     let n = e.hsv,
         i = t.hsv;
     return i.s + i.v - (n.s + n.v);
@@ -73,13 +73,13 @@ function u(e, t) {
                     d = Math.round(i + (s - i) * n)
                         .toString(16)
                         .padStart(2, "0"),
-                    u = Math.round(r + (l - r) * n)
+                    c = Math.round(r + (l - r) * n)
                         .toString(16)
                         .padStart(2, "0"),
-                    c = Math.round(a + (o - a) * n)
+                    u = Math.round(a + (o - a) * n)
                         .toString(16)
                         .padStart(2, "0");
-                return `#${d}${u}${c}`;
+                return `#${d}${c}${u}`;
             },
             E2: s,
             IB: o,
@@ -97,8 +97,8 @@ function u(e, t) {
                     l,
                     o,
                     d,
-                    u = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 3,
-                    c = [],
+                    c = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 3,
+                    u = [],
                     {
                         h: _,
                         s: E,
@@ -129,8 +129,8 @@ function u(e, t) {
                     h = E,
                     I = f;
                 (h < 30 && (h += 30), I > 80 && (I -= 40), I < 20 && (I += 15));
-                let p = 360 / (u + 1);
-                for (; c.length < u;) {
+                let p = 360 / (c + 1);
+                for (; u.length < c;) {
                     (A -= p) < 0 && (A += 360);
                     let {
                         r: e,
@@ -148,9 +148,9 @@ function u(e, t) {
                             return `#${r(0)}${r(8)}${r(4)}`;
                         })(A, h, I),
                     );
-                    c.push([e, t, n]);
+                    u.push([e, t, n]);
                 }
-                return c;
+                return u;
             },
             WN: function (e) {
                 let { colorRGB: t, saturationFactor: n = 1 } = e;
@@ -188,11 +188,11 @@ function u(e, t) {
                             var l = parseInt(s[1], 16),
                                 o = parseInt(s[2], 16),
                                 d = parseInt(s[3], 16);
-                            let u = l / 255,
-                                c = o / 255,
+                            let c = l / 255,
+                                u = o / 255,
                                 _ = d / 255,
-                                E = Math.max(u, c, _),
-                                f = E - Math.min(u, c, _);
+                                E = Math.max(c, u, _),
+                                f = E - Math.min(c, u, _);
                             function A(e) {
                                 return (E - e) / 6 / f + 0.5;
                             }
@@ -203,17 +203,17 @@ function u(e, t) {
                                 0 === f
                                     ? (r = a = 0)
                                     : ((a = f / E),
-                                      (t = A(u)),
-                                      (n = A(c)),
+                                      (t = A(c)),
+                                      (n = A(u)),
                                       (i = A(_)),
-                                      (r = u === E ? i - n : c === E ? 1 / 3 + t - i : _ === E ? 2 / 3 + n - t : 0) < 0
+                                      (r = c === E ? i - n : u === E ? 1 / 3 + t - i : _ === E ? 2 / 3 + n - t : 0) < 0
                                           ? (r += 1)
                                           : r > 1 && (r -= 1)),
                                 { h: Math.round(360 * r), s: h(100 * a), v: h(100 * E) }
                             );
                         })(e) ?? { h: 0, s: 0, v: 0 },
                     }))
-                    .sort(u)[0].hex;
+                    .sort(c)[0].hex;
             },
             j5: l,
             lZ: function (e) {

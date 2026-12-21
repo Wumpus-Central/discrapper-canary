@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(847374),
     o = n(789645),
     d = n(408278),
-    u = n(477782),
-    c = n(165862),
+    c = n(477782),
+    u = n(165862),
     _ = n(265872),
     E = n(858899),
     f = n(862328),
@@ -291,11 +291,11 @@ function $(e) {
         s = t.useDefaultOverrides?.() ?? null,
         l = r.useMemo(() => JSON.stringify(s), [s]),
         [o, d] = r.useState(() => `${t.id}:${l}`),
-        [u, c] = r.useState(() => Y(t, a, s)),
+        [c, u] = r.useState(() => Y(t, a, s)),
         _ = `${t.id}:${l}`;
-    (o !== _ && (d(_), c(Y(t, a, s))),
+    (o !== _ && (d(_), u(Y(t, a, s))),
         r.useLayoutEffect(() => {
-            R.x.setState({ currentProps: u, currentDefaults: s, controlOverrides: null });
+            R.x.setState({ currentProps: c, currentDefaults: s, controlOverrides: null });
         }, [_]));
     let E = t.component,
         f = n !== R.G.HIDDEN && (null != t.controls || null != t.ControlsExtension);
@@ -304,7 +304,7 @@ function $(e) {
         children: [
             (0, i.jsx)("div", {
                 className: B.Ji,
-                children: (0, i.jsx)("div", { className: B.Dw, children: (0, i.jsx)(E, { ...u }, t.id) }),
+                children: (0, i.jsx)("div", { className: B.Dw, children: (0, i.jsx)(E, { ...c }, t.id) }),
             }),
             f &&
                 (0, i.jsxs)("div", {
@@ -314,9 +314,9 @@ function $(e) {
                         null != t.controls &&
                             (0, i.jsx)(H, {
                                 controls: t.controls,
-                                props: u,
+                                props: c,
                                 onPropsChange: function (e) {
-                                    (c(e), R.x.setState({ currentProps: e }));
+                                    (u(e), R.x.setState({ currentProps: e }));
                                 },
                             }),
                     ],
@@ -334,25 +334,25 @@ function q() {
         s = r.useMemo(
             () =>
                 (0, i.jsxs)(
-                    u.rX,
+                    c.rX,
                     {
                         label: "Controls",
                         children: [
-                            (0, i.jsx)(u.iD, {
+                            (0, i.jsx)(c.iD, {
                                 id: "controls-right",
                                 group: "controls-layout",
                                 label: "Right Side",
                                 action: () => R.x.setState({ controlsLayout: R.G.RIGHT }),
                                 checked: a === R.G.RIGHT,
                             }),
-                            (0, i.jsx)(u.iD, {
+                            (0, i.jsx)(c.iD, {
                                 id: "controls-bottom",
                                 group: "controls-layout",
                                 label: "Bottom",
                                 action: () => R.x.setState({ controlsLayout: R.G.BOTTOM }),
                                 checked: a === R.G.BOTTOM,
                             }),
-                            (0, i.jsx)(u.iD, {
+                            (0, i.jsx)(c.iD, {
                                 id: "controls-hidden",
                                 group: "controls-layout",
                                 label: "Hidden",
@@ -365,24 +365,24 @@ function q() {
                 ),
             [a],
         );
-    return (0, i.jsxs)(c.W, {
+    return (0, i.jsxs)(u.W, {
         "data-menu-migrated": !0,
         onSelect: z.tE,
         navId: "playground-settings-menu",
         onClose: z.tE,
         "aria-label": "Playground Settings",
         children: [
-            (0, i.jsx)(u.Dr, {
+            (0, i.jsx)(c.Dr, {
                 id: "appearance",
                 label: X.intl.string(X.t["iHH+ky"]),
                 children: [...e.filter((e) => null != e), s],
             }),
-            (0, i.jsx)(u.Dr, {
+            (0, i.jsx)(c.Dr, {
                 id: "accessibility",
                 label: X.intl.string(X.t.G0neg7),
                 children: t.filter((e) => null != e),
             }),
-            (0, i.jsx)(u.Dr, { id: "experiments", label: "Experiments", children: n.filter((e) => null != e) }),
+            (0, i.jsx)(c.Dr, { id: "experiments", label: "Experiments", children: n.filter((e) => null != e) }),
         ],
     });
 }
@@ -444,21 +444,21 @@ function ee(e) {
                       targetElementRef: E,
                       renderPopout: (e) => {
                           let { closePopout: t } = e;
-                          return (0, i.jsxs)(c.W, {
+                          return (0, i.jsxs)(u.W, {
                               "data-menu-migrated": !0,
                               onSelect: z.tE,
                               navId: "playground-copy-link-menu",
                               onClose: t,
                               "aria-label": "Copy link options",
                               children: [
-                                  (0, i.jsx)(u.Dr, {
+                                  (0, i.jsx)(c.Dr, {
                                       id: "copy-link-with-config",
                                       label: "Copy link with configuration",
                                       action: () => {
                                           (t(), A());
                                       },
                                   }),
-                                  (0, i.jsx)(u.Dr, {
+                                  (0, i.jsx)(c.Dr, {
                                       id: "copy-link-clean",
                                       label: "Copy clean link",
                                       action: () => {
@@ -500,8 +500,8 @@ function et(e) {
         s = R.x.useField("controlsLayout"),
         l = r.useMemo(() => t.flatMap((e) => e.collections), [t]),
         {
-            collection: u,
-            group: c,
+            collection: c,
+            group: u,
             story: _,
         } = r.useMemo(() => {
             let e = null != n ? l.find((e) => e.id === n) : l[0];
@@ -510,10 +510,10 @@ function et(e) {
                 i = t?.stories.find((e) => e.id === a) ?? null;
             return { collection: e, group: t, story: i };
         }, [n, a, l]),
-        E = u?.name ?? "Design System",
+        E = c?.name ?? "Design System",
         S = _?.name,
-        N = null != _ && null != c ? (0, i.jsx)($, { story: _, groupTitle: c.title, controlsLayout: s }, _.id) : null,
-        C = u?.Provider;
+        N = null != _ && null != u ? (0, i.jsx)($, { story: _, groupTitle: u.title, controlsLayout: s }, _.id) : null,
+        C = c?.Provider;
     return (0, i.jsxs)("div", {
         className: B.zr,
         "data-testid": "component-playground",
@@ -574,11 +574,11 @@ function et(e) {
                                       ],
                                   })
                                 : null,
-                            null != u ? (0, i.jsx)(ee, { collection: u, story: _ }) : null,
+                            null != c ? (0, i.jsx)(ee, { collection: c, story: _ }) : null,
                             (0, i.jsxs)("div", {
                                 className: B.IE,
                                 children: [
-                                    u?.HeaderControl != null ? (0, i.jsx)(u.HeaderControl, {}) : null,
+                                    c?.HeaderControl != null ? (0, i.jsx)(c.HeaderControl, {}) : null,
                                     (0, i.jsx)(Q, {}),
                                     (0, i.jsx)(d.K, {
                                         size: "sm",
@@ -591,8 +591,8 @@ function et(e) {
                             }),
                         ],
                     }),
-                    u?.deprecationNotice != null &&
-                        (0, i.jsx)(p.$T, { color: p.Hv.WARNING, className: B.B0, children: u.deprecationNotice }),
+                    c?.deprecationNotice != null &&
+                        (0, i.jsx)(p.$T, { color: p.Hv.WARNING, className: B.B0, children: c.deprecationNotice }),
                     (0, i.jsxs)("div", {
                         className: B.MY,
                         children: [
@@ -600,9 +600,9 @@ function et(e) {
                                 fade: !0,
                                 className: B.pz,
                                 children:
-                                    null != u
+                                    null != c
                                         ? (0, i.jsx)(v, {
-                                              groups: u.groups,
+                                              groups: c.groups,
                                               selectedStory: a,
                                               onStorySelect: function (e) {
                                                   R.x.setState({

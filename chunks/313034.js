@@ -25,8 +25,8 @@ class l {
 }
 var o = n(409481),
     d = n(734057),
-    u = n(453771);
-class c {
+    c = n(453771);
+class u {
     getCreateAttachmentURL(e) {
         return s.Rsh.MESSAGE_CREATE_ATTACHMENT_UPLOAD(e);
     }
@@ -35,7 +35,7 @@ class c {
     }
     getMaxFileSize(e) {
         let t = d.A.getBasicChannel(e);
-        return (0, o.C)(u.o2(t?.guild_id));
+        return (0, o.C)(c.o2(t?.guild_id));
     }
     getMaxAttachmentsCount() {
         return 10;
@@ -59,6 +59,6 @@ function E(e) {
         case 2:
             return new l();
         default:
-            return new c();
+            return new u();
     }
 }

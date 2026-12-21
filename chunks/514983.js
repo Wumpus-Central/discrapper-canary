@@ -6,7 +6,7 @@ var i = n(810531),
 let l = !1,
     o = null,
     d = a.A.Millis.HOUR;
-function u(e) {
+function c(e) {
     return {
         id: e.id,
         tags: e.tags,
@@ -18,7 +18,7 @@ function u(e) {
         [i.L]: "PackSticker",
     };
 }
-class c extends r.yW {
+class u extends r.yW {
     static displayName = "StickersPackStore";
     packsDatabase = this.addKVDatabase("stickerPacks");
     packStickersDatabase = this.addKKVDatabase("packStickers");
@@ -81,12 +81,12 @@ function _(e, t, n, i, r) {
             e.id,
             (function (e) {
                 let t = {};
-                for (let n of e) t[n.id] = u(n);
+                for (let n of e) t[n.id] = c(n);
                 return t;
             })(e.stickers),
         ));
 }
-let E = new c({
+let E = new u({
     LOGOUT: (e, t) => {
         let { clearAllDBs: n } = t;
         n();
@@ -108,7 +108,7 @@ let E = new c({
     PACK_STICKER_FETCH_SUCCESS: (e, t) => {
         let { sticker: n } = e,
             { packStickersDatabase: i } = t;
-        i.setRecord(n.pack_id, n.id, u(n));
+        i.setRecord(n.pack_id, n.id, c(n));
     },
 });
 n.d(t, {}, { A: E });

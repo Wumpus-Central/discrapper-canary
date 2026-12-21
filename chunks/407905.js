@@ -6,8 +6,8 @@ var i = n(619019),
     l = n(146587);
 let o = { hour: "numeric", minute: "2-digit", numberingSystem: "latn" },
     d = /^[A-Za-z.\s]+$/,
-    u = /\s/g;
-function c(e) {
+    c = /\s/g;
+function u(e) {
     return e?.sidekick != null;
 }
 function _(e) {
@@ -24,10 +24,10 @@ n.d(
     {},
     {
         $p: function (e) {
-            return c(e) && (e?.users?.length ?? 0) > 0;
+            return u(e) && (e?.users?.length ?? 0) > 0;
         },
         BF: function (e) {
-            let { voice: t, messages: n, guilds: a, emojis: s, games: l, sidekick: o, users: d, power: u } = e;
+            let { voice: t, messages: n, guilds: a, emojis: s, games: l, sidekick: o, users: d, power: c } = e;
             return {
                 voice: {
                     totalVoiceMinutes: t.total_voice_minutes,
@@ -73,7 +73,7 @@ n.d(
                     let { user: t } = e;
                     return new i.A(t);
                 }),
-                power: { powerLevel: u.power_level, powerLevelPercentile: u.power_level_percentile },
+                power: { powerLevel: c.power_level, powerLevelPercentile: c.power_level_percentile },
             };
         },
         IH: function (e) {
@@ -91,7 +91,7 @@ n.d(
                     .find((e) => "dayPeriod" === e.type)?.value,
                 i = null == n || d.test(n) ? o : { ...o, hourCycle: "h23" },
                 r = new Intl.DateTimeFormat(l.intl.currentLocale, i).format(t);
-            return { value: r.replace(u, ""), label: r };
+            return { value: r.replace(c, ""), label: r };
         },
         _R: function (e) {
             let { voice: t, messages: n, guilds: i, emojis: a, games: s } = e;
@@ -142,7 +142,7 @@ n.d(
         nb: function (e) {
             return Math.round(e?.messages?.numMessagesSent ?? 0) > 0;
         },
-        oL: c,
+        oL: u,
         oW: function (e) {
             return Array.from((0, s.oN)(e))
                 .at(0)

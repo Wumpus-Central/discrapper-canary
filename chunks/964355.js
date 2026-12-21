@@ -5,7 +5,7 @@ var i = n(477900),
     l = n(310592),
     o = n(900283),
     d = n(889553);
-function u(e) {
+function c(e) {
     return `${e.toFixed(0)}%`;
 }
 n.d(
@@ -16,12 +16,12 @@ n.d(
             let { ref: t, ...n } = e,
                 {
                     value: a,
-                    minValue: c = 0,
+                    minValue: u = 0,
                     maxValue: _ = 100,
                     tabIndex: E,
                     onChange: f,
                     onInteraction: A,
-                    renderValue: h = u,
+                    renderValue: h = c,
                     "aria-label": I,
                 } = n,
                 p = r.useRef(null),
@@ -37,7 +37,7 @@ n.d(
                     children: (0, i.jsx)(l.j, {
                         inputRef: p,
                         defaultValue: a,
-                        minValue: c,
+                        minValue: u,
                         maxValue: _,
                         tabIndex: E,
                         onChange: f,

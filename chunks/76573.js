@@ -18,8 +18,8 @@ var i,
     l,
     o,
     d,
-    u,
     c,
+    u,
     _,
     E,
     f,
@@ -1484,27 +1484,27 @@ var j =
         (d[(d.WAVE = 3)] = "WAVE"),
         d),
     $ =
-        (((u = {})[(u.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (u[(u.YAPPING = 1)] = "YAPPING"),
-        (u[(u.VENTING = 2)] = "VENTING"),
-        (u[(u.OVERSHARING = 3)] = "OVERSHARING"),
-        (u[(u.BARKING = 4)] = "BARKING"),
-        (u[(u.BABBLING = 5)] = "BABBLING"),
-        (u[(u.DAYDREAMING = 6)] = "DAYDREAMING"),
-        (u[(u.MEOWING = 7)] = "MEOWING"),
-        (u[(u.PURRING = 8)] = "PURRING"),
-        (u[(u.CHIRPING = 9)] = "CHIRPING"),
-        (u[(u.KEYSMASHING = 10)] = "KEYSMASHING"),
-        (u[(u.THINKING = 11)] = "THINKING"),
-        (u[(u.SQUEAKING = 12)] = "SQUEAKING"),
-        u),
-    z =
         (((c = {})[(c.UNSPECIFIED = 0)] = "UNSPECIFIED"),
-        (c[(c.TO_BE_ANONYMIZED_USER = 1)] = "TO_BE_ANONYMIZED_USER"),
-        (c[(c.INACCESSIBLE_ANONYMIZED_USER = 2)] = "INACCESSIBLE_ANONYMIZED_USER"),
-        (c[(c.ANONYMOUS_USER = 3)] = "ANONYMOUS_USER"),
-        (c[(c.ABANDONED_ZOMBIE = 4)] = "ABANDONED_ZOMBIE"),
+        (c[(c.YAPPING = 1)] = "YAPPING"),
+        (c[(c.VENTING = 2)] = "VENTING"),
+        (c[(c.OVERSHARING = 3)] = "OVERSHARING"),
+        (c[(c.BARKING = 4)] = "BARKING"),
+        (c[(c.BABBLING = 5)] = "BABBLING"),
+        (c[(c.DAYDREAMING = 6)] = "DAYDREAMING"),
+        (c[(c.MEOWING = 7)] = "MEOWING"),
+        (c[(c.PURRING = 8)] = "PURRING"),
+        (c[(c.CHIRPING = 9)] = "CHIRPING"),
+        (c[(c.KEYSMASHING = 10)] = "KEYSMASHING"),
+        (c[(c.THINKING = 11)] = "THINKING"),
+        (c[(c.SQUEAKING = 12)] = "SQUEAKING"),
         c),
+    z =
+        (((u = {})[(u.UNSPECIFIED = 0)] = "UNSPECIFIED"),
+        (u[(u.TO_BE_ANONYMIZED_USER = 1)] = "TO_BE_ANONYMIZED_USER"),
+        (u[(u.INACCESSIBLE_ANONYMIZED_USER = 2)] = "INACCESSIBLE_ANONYMIZED_USER"),
+        (u[(u.ANONYMOUS_USER = 3)] = "ANONYMOUS_USER"),
+        (u[(u.ABANDONED_ZOMBIE = 4)] = "ABANDONED_ZOMBIE"),
+        u),
     X =
         (((_ = {})[(_.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (_[(_.ID_SELFIE_MATCH = 1)] = "ID_SELFIE_MATCH"),
@@ -1687,7 +1687,7 @@ class el extends O.G {
             { no: 5, name: "bot", kind: "scalar", T: 8 },
             { no: 6, name: "public_flags", kind: "scalar", T: 4 },
             { no: 8, name: "global_name", kind: "message", T: () => R.hU },
-            { no: 9, name: "avatar_decoration_data", kind: "message", T: () => eu },
+            { no: 9, name: "avatar_decoration_data", kind: "message", T: () => ec },
             { no: 10, name: "primary_guild", kind: "message", T: () => eS },
             { no: 11, name: "collectibles", kind: "message", T: () => eg },
             { no: 12, name: "safety_state", kind: "message", T: () => H },
@@ -1731,7 +1731,7 @@ class el extends O.G {
                     r.globalName = R.hU.internalBinaryRead(e, e.uint32(), n, r.globalName);
                     break;
                 case 9:
-                    r.avatarDecorationData = eu.internalBinaryRead(e, e.uint32(), n, r.avatarDecorationData);
+                    r.avatarDecorationData = ec.internalBinaryRead(e, e.uint32(), n, r.avatarDecorationData);
                     break;
                 case 10:
                     r.primaryGuild = eS.internalBinaryRead(e, e.uint32(), n, r.primaryGuild);
@@ -1767,7 +1767,7 @@ class el extends O.G {
             "0" !== e.publicFlags && t.tag(6, S.O0.Varint).uint64(e.publicFlags),
             e.globalName && R.hU.internalBinaryWrite(e.globalName, t.tag(8, S.O0.LengthDelimited).fork(), n).join(),
             e.avatarDecorationData &&
-                eu.internalBinaryWrite(e.avatarDecorationData, t.tag(9, S.O0.LengthDelimited).fork(), n).join(),
+                ec.internalBinaryWrite(e.avatarDecorationData, t.tag(9, S.O0.LengthDelimited).fork(), n).join(),
             e.primaryGuild && eS.internalBinaryWrite(e.primaryGuild, t.tag(10, S.O0.LengthDelimited).fork(), n).join(),
             e.collectibles && eg.internalBinaryWrite(e.collectibles, t.tag(11, S.O0.LengthDelimited).fork(), n).join(),
             e.safetyState && H.internalBinaryWrite(e.safetyState, t.tag(12, S.O0.LengthDelimited).fork(), n).join(),
@@ -1903,8 +1903,8 @@ class ed extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let eu = new ed();
-class ec extends O.G {
+let ec = new ed();
+class eu extends O.G {
     constructor() {
         super("discord_protos.users.v1.UserNameplate", [
             { no: 1, name: "asset", kind: "scalar", T: 9 },
@@ -1963,7 +1963,7 @@ class ec extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e_ = new ec();
+let e_ = new eu();
 class eE extends O.G {
     constructor() {
         super("discord_protos.users.v1.DisplayNameStyles", [
@@ -2639,7 +2639,7 @@ class eF extends O.G {
             { no: 11, name: "store_country", kind: "message", T: () => e6 },
             { no: 12, name: "restricted_schedule", kind: "message", T: () => eR },
             { no: 13, name: "age_assurance_data", kind: "message", T: () => eV },
-            { no: 14, name: "perks", kind: "message", T: () => tu },
+            { no: 14, name: "perks", kind: "message", T: () => tc },
             { no: 15, name: "badges", kind: "message", T: () => eG },
             { no: 16, name: "country_data", kind: "message", T: () => t_ },
             { no: 17, name: "is_pending_required_action", kind: "scalar", T: 8 },
@@ -2715,7 +2715,7 @@ class eF extends O.G {
                     r.ageAssuranceData = eV.internalBinaryRead(e, e.uint32(), n, r.ageAssuranceData);
                     break;
                 case 14:
-                    r.perks = tu.internalBinaryRead(e, e.uint32(), n, r.perks);
+                    r.perks = tc.internalBinaryRead(e, e.uint32(), n, r.perks);
                     break;
                 case 15:
                     r.badges = eG.internalBinaryRead(e, e.uint32(), n, r.badges);
@@ -2875,7 +2875,7 @@ class eF extends O.G {
                 eR.internalBinaryWrite(e.restrictedSchedule, t.tag(12, S.O0.LengthDelimited).fork(), n).join(),
             e.ageAssuranceData &&
                 eV.internalBinaryWrite(e.ageAssuranceData, t.tag(13, S.O0.LengthDelimited).fork(), n).join(),
-            e.perks && tu.internalBinaryWrite(e.perks, t.tag(14, S.O0.LengthDelimited).fork(), n).join(),
+            e.perks && tc.internalBinaryWrite(e.perks, t.tag(14, S.O0.LengthDelimited).fork(), n).join(),
             e.badges && eG.internalBinaryWrite(e.badges, t.tag(15, S.O0.LengthDelimited).fork(), n).join(),
             e.countryData && t_.internalBinaryWrite(e.countryData, t.tag(16, S.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.isPendingRequiredAction && t.tag(17, S.O0.Varint).bool(e.isPendingRequiredAction),
@@ -3437,7 +3437,7 @@ class e3 extends O.G {
     }
 }
 let e6 = new e3();
-class e5 extends O.G {
+class e8 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfig", [
             { no: 1, name: "source", kind: "enum", repeat: 1, T: () => ["discord_protos.users.v1.PerkSource", er] },
@@ -3541,7 +3541,7 @@ class e5 extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let e8 = new e5();
+let e5 = new e8();
 class e4 extends O.G {
     constructor() {
         super("discord_protos.users.v1.PerkConfigIncreasedFileUploadSize", [
@@ -3799,7 +3799,7 @@ class td extends O.G {
     constructor() {
         super("discord_protos.users.v1.Perks", [
             { no: 1, name: "active_perks_bitmask", kind: "scalar", repeat: 1, T: 4 },
-            { no: 2, name: "config_by_perk", kind: "map", K: 13, V: { kind: "message", T: () => e8 } },
+            { no: 2, name: "config_by_perk", kind: "map", K: 13, V: { kind: "message", T: () => e5 } },
             { no: 3, name: "rules_version", kind: "scalar", T: 13 },
             { no: 4, name: "updated_at", kind: "message", T: () => y.D },
         ]);
@@ -3854,7 +3854,7 @@ class td extends O.G {
                     a = t.uint32();
                     break;
                 case 2:
-                    s = e8.internalBinaryRead(t, t.uint32(), n);
+                    s = e5.internalBinaryRead(t, t.uint32(), n);
                     break;
                 default:
                     throw new globalThis.Error(
@@ -3862,7 +3862,7 @@ class td extends O.G {
                     );
             }
         }
-        e[a ?? 0] = s ?? e8.create();
+        e[a ?? 0] = s ?? e5.create();
     }
     internalBinaryWrite(e, t, n) {
         if (e.activePerksBitmask.length) {
@@ -3873,7 +3873,7 @@ class td extends O.G {
         for (let i of Object.keys(e.configByPerk))
             (t.tag(2, S.O0.LengthDelimited).fork().tag(1, S.O0.Varint).uint32(parseInt(i)),
                 t.tag(2, S.O0.LengthDelimited).fork(),
-                e8.internalBinaryWrite(e.configByPerk[i], t, n),
+                e5.internalBinaryWrite(e.configByPerk[i], t, n),
                 t.join().join());
         (0 !== e.rulesVersion && t.tag(3, S.O0.Varint).uint32(e.rulesVersion),
             e.updatedAt && y.D.internalBinaryWrite(e.updatedAt, t.tag(4, S.O0.LengthDelimited).fork(), n).join());
@@ -3881,8 +3881,8 @@ class td extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let tu = new td();
-class tc extends O.G {
+let tc = new td();
+class tu extends O.G {
     constructor() {
         super("discord_protos.users.v1.UserCountryData", [
             { no: 1, name: "calculated_country", kind: "scalar", T: 9 },
@@ -4022,7 +4022,7 @@ class tc extends O.G {
         return (!1 !== i && (!0 == i ? S.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let t_ = new tc();
+let t_ = new tu();
 class tE extends O.G {
     constructor() {
         super("discord_protos.users.v1.VadColors", [{ no: 1, name: "colors", kind: "scalar", repeat: 1, T: 13 }]);

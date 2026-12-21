@@ -1,4 +1,4 @@
-i.d(t, { A: () => C });
+i.d(e, { A: () => C });
 var n = i(477900),
     l = i(582128),
     s = i(503698),
@@ -8,18 +8,18 @@ var n = i(477900),
     o = i(688810),
     u = i(429913),
     c = i(769015),
-    g = i(390848),
-    A = i(39623),
-    f = i(420825),
-    m = i(22212),
+    A = i(390848),
+    g = i(39623),
+    m = i(420825),
+    f = i(22212),
     h = i(146587),
     I = i(266600);
-function x(e) {
-    let { userId: t, analyticsLocation: i } = e,
-        s = (0, f.z)(t),
+function x(t) {
+    let { userId: e, analyticsLocation: i } = t,
+        s = (0, m.z)(e),
         [a, o] = l.useState(!1),
         u = l.useCallback(() => {
-            (o(!0), (0, m.Yq)({ analyticsLocation: i, noteLength: s?.length ?? 0 }));
+            (o(!0), (0, f.Yq)({ analyticsLocation: i, noteLength: s?.length ?? 0 }));
         }, [i, s]);
     return null == s
         ? null
@@ -31,7 +31,7 @@ function x(e) {
                       : (0, n.jsx)("div", {
                             className: I.p6,
                             children: (0, n.jsx)(d.$, {
-                                icon: A.EyeIcon,
+                                icon: g.EyeIcon,
                                 variant: "secondary",
                                 size: "sm",
                                 onClick: u,
@@ -50,57 +50,57 @@ function x(e) {
 }
 var E = i(562153),
     v = i(183555),
-    b = i(939496),
-    y = i(996988),
-    j = i(216057);
-function C(e) {
-    let { user: t, guildId: i, channelId: s, applicationId: A, isGameRelationship: f = !1, className: m } = e,
-        { themeType: I } = (0, b.E)(),
-        C = I === y.d.MODAL_V2,
-        p = E.Ay.getName(i, s, t),
-        { trackUserProfileAction: N } = (0, v.NJ)(),
-        { newestAnalyticsLocation: k } = (0, o.Ay)(),
-        { acceptFriendRequest: R, cancelFriendRequest: L } = (0, g.I)({
-            userId: t.id,
-            applicationId: A,
-            isGameRelationship: f,
-            location: k,
+    y = i(939496),
+    j = i(996988),
+    b = i(216057);
+function C(t) {
+    let { user: e, guildId: i, channelId: s, applicationId: g, isGameRelationship: m = !1, className: f } = t,
+        { themeType: I } = (0, y.E)(),
+        C = I === j.d.MODAL_V2,
+        N = E.Ay.getName(i, s, e),
+        { trackUserProfileAction: p } = (0, v.NJ)(),
+        { newestAnalyticsLocation: R } = (0, o.Ay)(),
+        { acceptFriendRequest: k, cancelFriendRequest: S } = (0, A.I)({
+            userId: e.id,
+            applicationId: g,
+            isGameRelationship: m,
+            location: R,
         }),
-        S = l.useCallback(() => {
-            (R(), N({ action: f ? "ACCEPT_GAME_FRIEND_REQUEST" : "ACCEPT_FRIEND_REQUEST" }));
-        }, [R, f, N]),
+        L = l.useCallback(() => {
+            (k(), p({ action: m ? "ACCEPT_GAME_FRIEND_REQUEST" : "ACCEPT_FRIEND_REQUEST" }));
+        }, [k, m, p]),
         P = l.useCallback(() => {
-            (L(), N({ action: f ? "IGNORE_GAME_FRIEND_REQUEST" : "IGNORE_FRIEND_REQUEST" }));
-        }, [L, f, N]),
-        W = null != A,
-        U = (0, u.h)(A);
+            (S(), p({ action: m ? "IGNORE_GAME_FRIEND_REQUEST" : "IGNORE_FRIEND_REQUEST" }));
+        }, [S, m, p]),
+        W = null != g,
+        U = (0, u.h)(g);
     return W && null == U
         ? null
         : (0, n.jsxs)("div", {
-              className: a()(j.kL, m),
+              className: a()(b.kL, f),
               children: [
                   W
                       ? (0, n.jsx)(r.E, {
                             variant: "body-sm/normal",
-                            children: h.intl.format(f ? h.t.syHjLL : h.t.V15uUI, {
-                                username: p,
+                            children: h.intl.format(m ? h.t.syHjLL : h.t.V15uUI, {
+                                username: N,
                                 applicationIcon: () =>
-                                    (0, n.jsx)(c.A, { className: j.Gt, game: U, size: c.M.XXSMALL }, U?.id),
+                                    (0, n.jsx)(c.A, { className: b.Gt, game: U, size: c.M.XXSMALL }, U?.id),
                                 applicationName: U?.name,
                             }),
                         })
                       : (0, n.jsx)(r.E, {
                             variant: "body-sm/normal",
-                            children: h.intl.format(h.t.uIomXw, { username: p }),
+                            children: h.intl.format(h.t.uIomXw, { username: N }),
                         }),
-                  (0, n.jsx)(x, { userId: t.id, analyticsLocation: "User Profile" }),
+                  (0, n.jsx)(x, { userId: e.id, analyticsLocation: "User Profile" }),
                   (0, n.jsxs)("div", {
-                      className: j.UD,
+                      className: b.UD,
                       children: [
                           (0, n.jsx)(d.$, {
                               variant: C ? "secondary" : "primary",
                               size: "sm",
-                              onClick: S,
+                              onClick: L,
                               text: h.intl.string(h.t.Zcibdf),
                           }),
                           (0, n.jsx)(d.$, {

@@ -6,7 +6,7 @@ var i = n(477900),
     o = n(834730),
     d = n(683063);
 n(851883);
-var u = n(607013);
+var c = n(607013);
 n.d(
     t,
     {},
@@ -16,7 +16,7 @@ n.d(
                     text: t,
                     tooltipText: n,
                     textVariant: a = "body-xs/medium",
-                    textClassName: c,
+                    textClassName: u,
                     "aria-label": _,
                     icon: E,
                     canTruncate: f = !0,
@@ -25,11 +25,11 @@ n.d(
                 } = e,
                 I = r.useRef(null),
                 [p, m] = r.useState(!1),
-                g = { variant: a, color: "none", className: s()(f && u.ps, c) },
+                g = { variant: a, color: "none", className: s()(f && c.ps, u) },
                 T = null != t && null == n && f,
                 S = !A && (null != n || T || h),
                 N = n ?? t ?? "",
-                C = a?.startsWith("body-sm") ? u.WV : u.Dk,
+                C = a?.startsWith("body-sm") ? c.WV : c.Dk,
                 O = r.useCallback(() => {
                     if (T) {
                         let { current: e } = I;
@@ -49,7 +49,7 @@ n.d(
                         delay: 150,
                         shouldShow: p,
                         children: (0, i.jsxs)("div", {
-                            className: s()(u.kL, u.O1, C),
+                            className: s()(c.kL, c.O1, C),
                             "aria-label": _,
                             onMouseEnter: O,
                             onMouseLeave: R,
@@ -57,7 +57,7 @@ n.d(
                         }),
                     })
                   : (0, i.jsxs)("div", {
-                        className: s()(u.kL, u.O1, C),
+                        className: s()(c.kL, c.O1, C),
                         children: [E, h ? (0, i.jsx)(l.A, { children: _ }) : (0, i.jsx)(o.E, { ...g, children: t })],
                     });
         },

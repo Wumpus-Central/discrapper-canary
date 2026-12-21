@@ -7,10 +7,10 @@ var i = n(855986),
 function d(e) {
     return null != e && a.A.can(o.xBc.MANAGE_GUILD, e);
 }
-function u(e) {
+function c(e) {
     return (0, i.bG)([a.A], () => null != e && a.A.can(o.xBc.MANAGE_GUILD, e), [e]);
 }
-function c(e, t) {
+function u(e, t) {
     let n;
     return (
         e.guildSpaceSettings?.enabled !== !1 &&
@@ -25,13 +25,13 @@ n.d(
         Uq: function (e, t) {
             let n = (0, s.fX)(e ?? void 0, t),
                 a = (0, i.bG)([r.A], () => r.A.getGuild(e), [e]),
-                l = u(a);
-            return null != a && !!n && c(a, l);
+                l = c(a);
+            return null != a && !!n && u(a, l);
         },
-        W8: c,
-        mN: u,
+        W8: u,
+        mN: c,
         tT: function (e, t) {
-            return null != e && !!(0, s.aA)(e.id, t) && c(e, d(e));
+            return null != e && !!(0, s.aA)(e.id, t) && u(e, d(e));
         },
     },
 );

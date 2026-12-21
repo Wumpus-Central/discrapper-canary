@@ -5,18 +5,18 @@ var i = n(855986),
     l = n(723702),
     o = n(57757),
     d = n(974477);
-let u = { ...d.Y },
-    c = !1,
+let c = { ...d.Y },
+    u = !1,
     _ = !1,
     E = !1;
 function f() {
     let e = s.Ay.getVisibleRunningGames().some((e) => !0 !== e.isLauncher);
     return (
-        e !== c && ((c = e) && ((u = { ...u, hasDetectedGame: !0 }), (0, o.v)({ location: "GameModeRunningGame" })), !0)
+        e !== u && ((u = e) && ((c = { ...c, hasDetectedGame: !0 }), (0, o.v)({ location: "GameModeRunningGame" })), !0)
     );
 }
 function A() {
-    return (c && (0, o.v)({ location: "GameModeExperimentAssignment" }), !1);
+    return (u && (0, o.v)({ location: "GameModeExperimentAssignment" }), !1);
 }
 class h extends i.Ay.DeviceSettingsStore {
     static displayName = "GameModeStore";
@@ -34,35 +34,35 @@ class h extends i.Ay.DeviceSettingsStore {
     ];
     initialize(e) {
         return (
-            (u = { enabled: e?.enabled, hasDetectedGame: e?.hasDetectedGame ?? d.Y.hasDetectedGame }),
+            (c = { enabled: e?.enabled, hasDetectedGame: e?.hasDetectedGame ?? d.Y.hasDetectedGame }),
             this.syncWith([s.Ay], f),
             this.syncWith([a.A], A),
             f()
         );
     }
     getUserAgnosticState() {
-        return u;
+        return c;
     }
     get enabled() {
-        return u.enabled ?? this.isActive;
+        return c.enabled ?? this.isActive;
     }
     getStoredEnabledChoice() {
-        return u.enabled;
+        return c.enabled;
     }
     isEnabledFor(e) {
-        return u.enabled ?? e;
+        return c.enabled ?? e;
     }
     get hasRunningGame() {
-        return c;
+        return u;
     }
     get runningGameId() {
         return s.Ay.getVisibleRunningGames().find((e) => !0 !== e.isLauncher)?.id ?? null;
     }
     get hasDetectedGame() {
-        return u.hasDetectedGame;
+        return c.hasDetectedGame;
     }
     get isActive() {
-        return !1 !== u.enabled && !!c && !!l.isPlatformEmbedded && (0, o.v)({ location: "GameModeStore" }).enabled;
+        return !1 !== c.enabled && !!u && !!l.isPlatformEmbedded && (0, o.v)({ location: "GameModeStore" }).enabled;
     }
     get isThrottling() {
         return this.isActive && !_ && !E;
@@ -76,7 +76,7 @@ class h extends i.Ay.DeviceSettingsStore {
 }
 let I = new h(r.h, {
     GAME_MODE_SET_ENABLED: function (e) {
-        return u.enabled !== e.enabled && ((u = { ...u, enabled: e.enabled }), !0);
+        return c.enabled !== e.enabled && ((c = { ...c, enabled: e.enabled }), !0);
     },
     GAME_MODE_DISCORD_FOCUS_CHANGE: function (e) {
         return _ !== e.focused && ((_ = e.focused), !0);

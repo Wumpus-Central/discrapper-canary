@@ -5,8 +5,8 @@ var i,
     l = n(316898),
     o = n(146587);
 let d = a.A.getArticleURL(s.MVz.PREMIUM_GROUP_ABOUT),
-    u = [s.Dmq.PAUSED, s.Dmq.PAST_DUE, s.Dmq.ACCOUNT_HOLD, s.Dmq.BILLING_RETRY];
-var c =
+    c = [s.Dmq.PAUSED, s.Dmq.PAST_DUE, s.Dmq.ACCOUNT_HOLD, s.Dmq.BILLING_RETRY];
+var u =
         (((i = {}).UNKNOWN = "UNKNOWN"),
         (i.FETCHING = "FETCHING"),
         (i.PENDING = "PENDING"),
@@ -45,7 +45,7 @@ n.d(
     t,
     {},
     {
-        BE: u,
+        BE: c,
         DP: function () {
             return o.intl.string(l.default.aFBQ3d);
         },
@@ -54,6 +54,6 @@ n.d(
         mU: function () {
             return o.intl.string(o.t.jI66M4);
         },
-        xI: c,
+        xI: u,
     },
 );

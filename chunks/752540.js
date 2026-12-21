@@ -23,15 +23,15 @@ var i = n(477900),
     l = n(116711),
     o = n(611361),
     d = n(306327);
-let u = /^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/;
-function c(e) {
+let c = /^rgba?\(\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\s*\)$/;
+function u(e) {
     return Math.round(255 * Math.min(1, Math.max(0, Number.isNaN(e) ? 0 : e)));
 }
 function _(e, t, n, i) {
-    return ((c(i) << 24) | (c(e) << 16) | (c(t) << 8) | c(n)) >>> 0;
+    return ((u(i) << 24) | (u(e) << 16) | (u(t) << 8) | u(n)) >>> 0;
 }
 function E(e) {
-    let t = u.exec(e);
+    let t = c.exec(e);
     if (null != t)
         return _(Number(t[1]) / 255, Number(t[2]) / 255, Number(t[3]) / 255, null == t[4] ? 1 : Number(t[4]));
     try {
@@ -136,8 +136,8 @@ function M(e, t, n, i, a) {
         b(t, e, O, D, i));
 }
 function U(e, t, n, i, a) {
-    let { theme: d, saturation: u } = (0, l.G9)(),
-        { highContrastModeEnabled: c } = r.useContext(s.C),
+    let { theme: d, saturation: c } = (0, l.G9)(),
+        { highContrastModeEnabled: u } = r.useContext(s.C),
         { rive: _, showColorChange: E } = (0, o.o)(),
         h = E ?? a,
         N = "currentColor" === n;
@@ -147,12 +147,12 @@ function U(e, t, n, i, a) {
         if (null != i) {
             if ("number" == typeof n) i.value = n;
             else if ("resolve" in n) {
-                let [e, t, r, a] = n.resolve({ theme: d, saturation: u, highContrastModeEnabled: c }).rgba();
+                let [e, t, r, a] = n.resolve({ theme: d, saturation: c, highContrastModeEnabled: u }).rgba();
                 i.rgba(e, t, r, 255 * a);
             } else i.rgba(n.r, n.g, n.b, (n.a ?? 1) * 255);
             h?.();
         }
-    }, [n, d, u, c, h, e, t]),
+    }, [n, d, c, u, h, e, t]),
         r.useEffect(() => {
             if (!N || null == t || null == _) return;
             let n = (0, S.b)(_),
@@ -263,8 +263,8 @@ function w(e, t, n, i, a) {
 }
 function G(e, t, n, i, a) {
     var s, l, o, d;
-    let u,
-        c,
+    let c,
+        u,
         _ = r.useRef(null);
     (r.useEffect(() => {
         if (null == t) return;
@@ -277,17 +277,17 @@ function G(e, t, n, i, a) {
         (l = e),
         (o = L),
         (d = r.useMemo(() => (null == i ? void 0 : () => i()), [i])),
-        (u = r.useRef(d)),
+        (c = r.useRef(d)),
         r.useEffect(() => {
-            u.current = d;
+            c.current = d;
         }, [d]),
-        (c = null != d),
+        (u = null != d),
         r.useEffect(() => {
-            let e = null != s && c ? o(s, l) : null;
+            let e = null != s && u ? o(s, l) : null;
             if (null == e) return;
-            let t = () => u.current?.();
+            let t = () => c.current?.();
             return (e.on(t), () => e.off(t));
-        }, [s, l, o, c]));
+        }, [s, l, o, u]));
 }
 function x(e, t, n, i, s) {
     let l = r.useRef({}),
@@ -320,8 +320,8 @@ function x(e, t, n, i, s) {
                     })(n);
                     if (r.aborted) return;
                     let s = "failed",
-                        u = t.image(e);
-                    (null != i && null != u && ((u.value = i), d.current?.(), (s = "loaded")), o.current?.(n, s));
+                        c = t.image(e);
+                    (null != i && null != c && ((c.value = i), d.current?.(), (s = "loaded")), o.current?.(n, s));
                 })(t, n),
                 () => i.abort("New image value applied.")
             );

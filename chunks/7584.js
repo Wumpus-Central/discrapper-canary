@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(770335);
 let o = null,
     d = new WeakMap(),
-    u = ["\uD83C\uDFFB", "\uD83C\uDFFC", "\uD83C\uDFFD", "\uD83C\uDFFE", "\uD83C\uDFFF"],
-    c = /^:([^\s:]+?(?:::skin-tone-\d)?):/,
+    c = ["\uD83C\uDFFB", "\uD83C\uDFFC", "\uD83C\uDFFD", "\uD83C\uDFFE", "\uD83C\uDFFF"],
+    u = /^:([^\s:]+?(?:::skin-tone-\d)?):/,
     _ = n(132565),
     E =
         /[\u200d\ud800-\udfff\u0300-\u036f\ufe20-\ufe2f\u20d0-\u20ff\ufe0e\ufe0f\u270b\u2b50\u2728\u26a1\u26c5\u26c4\u2614\u2615\u26bd\u26be\u26f3\u26f5\u2693\u26fd\u26f2\u26fa\u26ea\u231a\u23f0\u231b\u23f3\u26ce\u2648\u2649\u264a\u264b\u264c\u264d\u264e\u264f\u2650\u2651\u2652\u2653\u270a\u274c\u2b55\u26d4\u2757\u2755\u2753\u2754\u2705\u274e\u267f\u23e9\u23ea\u23eb\u23ec\u2795\u2796\u2797\u27b0\u27bf\u26aa\u26ab\u25fe\u25fd\u2b1b\u2b1c\u26a7]/,
@@ -197,7 +197,7 @@ n.d(
             },
             contentHasUnicodeOrEmoji: y,
             translateInlineEmojiToSurrogates: function (e) {
-                return e.replace(c, (e, t) => M(t, e));
+                return e.replace(u, (e, t) => M(t, e));
             },
             maybeTranslateSurrogatesToInlineEmoji: function (e) {
                 if (!y(e)) return null;
@@ -223,7 +223,7 @@ n.d(
             convertSurrogateToBase: function (e) {
                 return O(
                     U(
-                        u.reduce((e, t) => e.replace(t, ""), e),
+                        c.reduce((e, t) => e.replace(t, ""), e),
                         !1,
                     ),
                 );
@@ -234,7 +234,7 @@ n.d(
             numDiversitySprites: m,
             numNonDiversitySprites: g,
             EMOJI_NAME_RE: /^:([^\s:]+?(?:::skin-tone-\d)?):/,
-            EMOJI_NAME_AND_DIVERSITY_RE: c,
+            EMOJI_NAME_AND_DIVERSITY_RE: u,
             EMOJI_SHORTCUT_RE:
                 /^(>:\(|>:\-\(|>=\(|>=\-\(|:"\)|:\-"\)|="\)|=\-"\)|<\/3|<\\3|:\-\\|:\-\/|=\-\\|=\-\/|:'\(|:'\-\(|:,\(|:,\-\(|='\(|='\-\(|=,\(|=,\-\(|:\(|:\-\(|=\(|=\-\(|<3|\u2661|\]:\(|\]:\-\(|\]=\(|\]=\-\(|o:\)|O:\)|o:\-\)|O:\-\)|0:\)|0:\-\)|o=\)|O=\)|o=\-\)|O=\-\)|0=\)|0=\-\)|:'D|:'\-D|:,D|:,\-D|='D|='\-D|=,D|=,\-D|:\*|:\-\*|=\*|=\-\*|x\-\)|X\-\)|:\||:\-\||=\||=\-\||:o|:\-o|:O|:\-O|=o|=\-o|=O|=\-O|:@|:\-@|=@|=\-@|:D|:\-D|=D|=\-D|:'\)|:'\-\)|:,\)|:,\-\)|='\)|='\-\)|=,\)|=,\-\)|:\)|:\-\)|=\)|=\-\)|\]:\)|\]:\-\)|\]=\)|\]=\-\)|:,'\(|:,'\-\(|;\(|;\-\(|=,'\(|=,'\-\(|:P|:\-P|=P|=\-P|8\-\)|B\-\)|,:\(|,:\-\(|,=\(|,=\-\(|,:\)|,:\-\)|,=\)|,=\-\)|:s|:\-S|:z|:\-Z|:\$|:\-\$|=s|=\-S|=z|=\-Z|=\$|=\-\$|;\)|;\-\))/,
             hasSurrogates: function (e) {
@@ -243,7 +243,7 @@ n.d(
                     .some((e) => null != p[e]);
             },
         },
-        W$: u,
+        W$: c,
         zT: N,
     },
 );

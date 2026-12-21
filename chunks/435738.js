@@ -8,12 +8,12 @@ function s() {
 let l = s(),
     o = new Set(),
     d = new Set(),
-    u = 0,
-    c = !1,
+    c = 0,
+    u = !1,
     _ = !1;
 function E() {
     let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-    if (!e && Date.now() < u) return;
+    if (!e && Date.now() < c) return;
     let t = 0,
         n = Date.now() - 2592e6;
     for (let e = 0; e < l.itemImpressions.length; e++) {
@@ -29,7 +29,7 @@ function E() {
         E = Date.now() - i,
         f = null;
     for (let [e, t] of l.itemImpressions) (t < E ? r.add(e) : null == f && (f = t + i), s.add(e));
-    ((o = r), (d = s), (u = f ?? 1 / 0), (c = !0));
+    ((o = r), (d = s), (c = f ?? 1 / 0), (u = !0));
 }
 class f extends i.Ay.PersistedStore {
     static displayName = "ContentInventoryPersistedStore";
@@ -56,7 +56,7 @@ class f extends i.Ay.PersistedStore {
 let A = new f(r.h, {
     CONTENT_INVENTORY_TRACK_ITEM_IMPRESSIONS: function (e) {
         let { itemIds: t } = e;
-        c || E();
+        u || E();
         let n = Date.now(),
             i = !1;
         for (let e of t) d.has(e) || (l.itemImpressions.push([e, n]), (i = !0));

@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(933958),
     o = n(969151),
     d = n(717125),
-    u = n(698441),
-    c = n(863005),
+    c = n(698441),
+    u = n(863005),
     _ = n(152007),
     E = n(617617),
     f = n(46653),
@@ -92,7 +92,7 @@ function B(e) {
 class V extends a.Ay.Store {
     static displayName = "ChannelListStore";
     initialize() {
-        this.waitFor(c.A, f.default, A.A, h.A, I.A, l.Ay, d.A, u.Ay, _.A, p.A, m.Ay, g.Ay, T.Ay, E.A);
+        this.waitFor(u.A, f.default, A.A, h.A, I.A, l.Ay, d.A, c.Ay, _.A, p.A, m.Ay, g.Ay, T.Ay, E.A);
     }
     getGuild(e, t) {
         let n = L.getGuild(e, t?.guildActionRows ?? [], t?.channelNoticeRows ?? []);

@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(157559),
     o = n(724165),
     d = n(448388),
-    u = n(773669),
-    c = n(594061),
+    c = n(773669),
+    u = n(594061),
     _ = n(919638),
     E = n(287809),
     f = n(371794),
@@ -36,7 +36,7 @@ n.d(
             return (await a.Bo.patch({ url: I.Rsh.GUILD_STICKER(e, t), body: n, rejectWithError: (0, a.fT)() })).body;
         },
         YB: async function () {
-            let { locale: e = u.default.locale } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
+            let { locale: e = c.default.locale } = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {};
             if (A.A.isFetchingStickerPacks || A.A.hasLoadedStickerPacks) return;
             s.h.dispatch({ type: "STICKER_PACKS_FETCH_START" });
             let {
@@ -89,7 +89,7 @@ n.d(
             await a.Bo.del({ url: I.Rsh.GUILD_STICKER(e.guild_id, e.id), rejectWithError: (0, a.fT)() });
         },
         uK: function (e) {
-            c.bW.updateAsync(
+            u.bW.updateAsync(
                 "favoriteStickers",
                 (t) =>
                     ((t.stickerIds = g(t.stickerIds)), r().size(t.stickerIds) >= 250)
@@ -103,7 +103,7 @@ n.d(
             );
         },
         vr: function (e) {
-            c.bW.updateAsync(
+            u.bW.updateAsync(
                 "favoriteStickers",
                 (t) => {
                     ((t.stickerIds = t.stickerIds.filter((t) => t !== e)), (t.stickerIds = g(t.stickerIds)));

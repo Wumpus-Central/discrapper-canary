@@ -9,7 +9,7 @@ let s = new Set([i.$.GAME_VARIETY, i.$.GAME_TIME, i.$.STREAMING]),
     l = new Set([i.$.ACCOUNT_AGE, i.$.STREAMING, i.$.GAME_TIME, i.$.GAME_VARIETY]),
     o = new Set(),
     d = new Set([i.$.STAFF, i.$.PREMIUM_TENURE]);
-function u(e, t) {
+function c(e, t) {
     return null != t ? e.tiers.find((e) => e.key === t) : void 0;
 }
 n.d(
@@ -39,7 +39,7 @@ n.d(
             let { tier: t, isUnlocked: n, isViewingOtherUser: i, isViewerOnUpgradeableNitro: a } = e;
             return n || !a || i ? (t.milestone_text ?? "") : r.intl.string(r.t.VPu695);
         },
-        YU: u,
+        YU: c,
         hK: function (e) {
             return a(e) ? r.t.t3udZb : r.t.nPQVxb;
         },
@@ -50,7 +50,7 @@ n.d(
             return { earnable: t, owned: n };
         },
         kD: function (e, t) {
-            return r.intl.string(null != u(e, t) ? r.t.K3TdAp : r.t["4oIsxf"]);
+            return r.intl.string(null != c(e, t) ? r.t.K3TdAp : r.t["4oIsxf"]);
         },
         sC: l,
     },

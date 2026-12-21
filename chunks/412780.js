@@ -1,4 +1,4 @@
-(n.d(t, { Ay: () => L, Bz: () => N, EM: () => c, Xi: () => S, iA: () => A }), n(134528), n(947204), n(321073));
+(n.d(t, { Ay: () => L, Bz: () => N, EM: () => u, Xi: () => S, iA: () => A }), n(134528), n(947204), n(321073));
 var i = n(855986),
     r = n(205693),
     a = n(73153),
@@ -6,9 +6,9 @@ var i = n(855986),
     l = n(24898),
     o = n(287809),
     d = n(652215),
-    u = n(731854);
-let c = S(u.x.DEFAULT, d.zWA.TRANSPORT, 0),
-    _ = c,
+    c = n(731854);
+let u = S(c.x.DEFAULT, d.zWA.TRANSPORT, 0),
+    _ = u,
     E = {},
     f = new Map(),
     A = {
@@ -78,7 +78,7 @@ function C(e) {
     return Array.isArray(e) ? e.at(-1)?.value : e;
 }
 function O() {
-    Object.values(u.x).forEach((e) => {
+    Object.values(c.x).forEach((e) => {
         E[e] = {};
     });
 }
@@ -113,7 +113,7 @@ class y extends i.Ay.Store {
         };
     }
     getAllStats() {
-        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : u.x.DEFAULT;
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : c.x.DEFAULT;
         return Object.values(E[e]);
     }
     getVideoStreams() {
@@ -124,12 +124,12 @@ class y extends i.Ay.Store {
     }
     getSimulcastDebugOverride(e, t) {
         let n = I(e, t);
-        return f.has(n) ? f.get(n) : u.r8.NO_OVERRIDE;
+        return f.has(n) ? f.get(n) : c.r8.NO_OVERRIDE;
     }
 }
 let L = new y(a.h, {
     RTC_DEBUG_MODAL_OPEN: function (e) {
-        _ = e.section ?? c;
+        _ = e.section ?? u;
     },
     RTC_DEBUG_MODAL_CLOSE: function () {
         R();
@@ -143,8 +143,8 @@ let L = new y(a.h, {
     RTC_DEBUG_MODAL_OPEN_REPLAY_AT_PATH: function (e) {
         let { path: t } = e,
             n = l.Ay.getMediaEngine();
-        if ((R(), !n.supports(u.O5.CONNECTION_REPLAY) || 0 === t.length)) return;
-        let i = n.createReplayConnection(u.x.DEFAULT, t);
+        if ((R(), !n.supports(c.O5.CONNECTION_REPLAY) || 0 === t.length)) return;
+        let i = n.createReplayConnection(c.x.DEFAULT, t);
         null != i &&
             ((g = i),
             i.on(r.yq.Video, (e, t, n, r, s) => {
@@ -175,13 +175,13 @@ let L = new y(a.h, {
     RTC_CONNECTION_VIDEO: function (e) {
         if (null === e.streamId) {
             let t = I(e.userId, e.context);
-            f.set(t, u.r8.NO_OVERRIDE);
+            f.set(t, c.r8.NO_OVERRIDE);
         }
     },
     MEDIA_ENGINE_CONNECTION_STATS: function (e) {
         let { connectionStats: t } = e;
         if (0 === t.length) return !1;
-        Object.values(u.x).forEach((e) => {
+        Object.values(c.x).forEach((e) => {
             t.filter((t) => {
                 let { context: n } = t;
                 return n === e;
@@ -195,10 +195,10 @@ let L = new y(a.h, {
                             let {
                                 rtp: { inbound: e },
                             } = n;
-                            Object.keys(e).includes(s) || (_ = c);
+                            Object.keys(e).includes(s) || (_ = u);
                         }
                         let d = Date.now(),
-                            u = n;
+                            c = n;
                         if (null != n.screenshare) {
                             let e = `${t}:${i}`,
                                 s = T.get(e),
@@ -209,7 +209,7 @@ let L = new y(a.h, {
                                     t,
                                     i = (d - s) / 1e3;
                                 i > 0 &&
-                                    (u = {
+                                    (c = {
                                         ...n,
                                         screenshare: {
                                             ...n.screenshare,
@@ -280,7 +280,7 @@ let L = new y(a.h, {
                                 } else r[a] = s;
                             }
                             return r;
-                        })(u, r[i], d);
+                        })(c, r[i], d);
                     } else delete r[i];
                 })({ context: e, stats: t.stats, index: n });
             });

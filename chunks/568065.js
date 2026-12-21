@@ -6,15 +6,15 @@ var i,
     l,
     o,
     d,
-    u = n(512750),
-    c = n(554146),
+    c = n(512750),
+    u = n(554146),
     _ = n(831617),
     E = n(682901),
     f = n(652215);
 n(628049);
 var A = n(146587),
     h = (((i = {}).PERK = "perk"), (i.LEVEL = "level"), i);
-let I = new Set([u.ec, u.RV, u.YG, u.SL, u.aN, u.OJ, u.jF, u.Ht, u.tv]),
+let I = new Set([c.ec, c.RV, c.YG, c.SL, c.aN, c.OJ, c.jF, c.Ht, c.tv]),
     p = new Set([
         f.GuildFeatures.GUILD_TAGS,
         f.GuildFeatures.ENHANCED_ROLE_COLORS,
@@ -23,18 +23,18 @@ let I = new Set([u.ec, u.RV, u.YG, u.SL, u.aN, u.OJ, u.jF, u.Ht, u.tv]),
         f.GuildFeatures.GUILD_TAGS_BADGE_PACK_PLANT,
         f.GuildFeatures.GUILD_TAGS_BADGE_PACK_CREEPY_CRAWLIES,
     ]),
-    m = { [f.TVA.TIER_1]: u.ec, [f.TVA.TIER_2]: u.RV, [f.TVA.TIER_3]: u.YG, [f.TVA.NONE]: void 0 },
-    g = { [u.ec]: f.TVA.TIER_1, [u.RV]: f.TVA.TIER_2, [u.YG]: f.TVA.TIER_3 },
+    m = { [f.TVA.TIER_1]: c.ec, [f.TVA.TIER_2]: c.RV, [f.TVA.TIER_3]: c.YG, [f.TVA.NONE]: void 0 },
+    g = { [c.ec]: f.TVA.TIER_1, [c.RV]: f.TVA.TIER_2, [c.YG]: f.TVA.TIER_3 },
     T = {
-        [f.TVA.TIER_1]: c.V.GUILD_POWERUP_LEVEL_1_COACHMARK,
-        [f.TVA.TIER_2]: c.V.GUILD_POWERUP_LEVEL_2_COACHMARK,
-        [f.TVA.TIER_3]: c.V.GUILD_POWERUP_LEVEL_3_COACHMARK,
+        [f.TVA.TIER_1]: u.V.GUILD_POWERUP_LEVEL_1_COACHMARK,
+        [f.TVA.TIER_2]: u.V.GUILD_POWERUP_LEVEL_2_COACHMARK,
+        [f.TVA.TIER_3]: u.V.GUILD_POWERUP_LEVEL_3_COACHMARK,
         [f.TVA.NONE]: void 0,
     },
-    S = [[u.SL], [u.aN], [u.FB], [u.OJ, u.jF], [u.Ht, u.tv], [u.zY], [u.d0]],
-    N = { 0: "beta", [u.zY]: "beta", [u.d0]: "beta" },
-    C = new Set([u.SL, u.aN, u.FB, u.OJ, u.jF, u.Ht, u.tv, u.d0]);
-(u.aN, u.SL);
+    S = [[c.SL], [c.aN], [c.FB], [c.OJ, c.jF], [c.Ht, c.tv], [c.zY], [c.d0]],
+    N = { 0: "beta", [c.zY]: "beta", [c.d0]: "beta" },
+    C = new Set([c.SL, c.aN, c.FB, c.OJ, c.jF, c.Ht, c.tv, c.d0]);
+(c.aN, c.SL);
 let O = {
         [f.GuildFeatures.VANITY_URL]: { boostPrice: 5, includedInLevel: f.TVA.TIER_3 },
         [f.GuildFeatures.GUILD_TAGS]: { boostPrice: 3 },
@@ -46,7 +46,7 @@ let O = {
         [f.GuildFeatures.GUILD_THEME]: { boostPrice: 3, isEnabled: () => !1 },
     },
     R = { [f.GuildFeatures.GAME_SERVERS]: { boostPrice: 3, isEnabled: (e) => (0, _.TS)(e, "GuildPowerupsConstants") } },
-    y = { [u.FB]: f.TVA.TIER_3 };
+    y = { [c.FB]: f.TVA.TIER_3 };
 var L =
         (((r = {}).INACTIVE = "inactive"),
         (r.POWERUP_ACTIVATED = "powerup_activated"),
@@ -62,9 +62,9 @@ var L =
         (a[(a.GUILD_THEME = 6)] = "GUILD_THEME"),
         (a[(a.GUILD_TAG = 7)] = "GUILD_TAG"),
         a);
-let D = new Set([u.OJ, u.jF]),
-    v = new Set([u.Ht, u.tv]),
-    P = { 1: new Set([u.FB]), 2: D, 3: new Set(), 4: v, 5: new Set([u.zY]), 6: new Set([u.d0]), 7: new Set([u.SL]) };
+let D = new Set([c.OJ, c.jF]),
+    v = new Set([c.Ht, c.tv]),
+    P = { 1: new Set([c.FB]), 2: D, 3: new Set(), 4: v, 5: new Set([c.zY]), 6: new Set([c.d0]), 7: new Set([c.SL]) };
 var M = (((s = {})[(s.AVAILABLE = 0)] = "AVAILABLE"), (s[(s.SPENT = 1)] = "SPENT"), (s[(s.TOTAL = 2)] = "TOTAL"), s),
     U = (((l = {})[(l.LEVEL = 0)] = "LEVEL"), (l[(l.PERK = 1)] = "PERK"), l),
     w = (((o = {}).START = "start"), (o.MIDDLE = "middle"), (o.END = "end"), o),

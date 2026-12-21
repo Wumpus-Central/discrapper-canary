@@ -7,9 +7,9 @@ var a = n(398251),
     l = n(598748),
     o = n(894279),
     d = n(500620);
-let u = s.Ikc({ value_type: s.k5n(d.o), presentation_type: s.k5n(o.P), value: s.YjP() }),
-    c = s.Ikc({ value_type: s.k5n(d.o), presentation_type: s.k5n(o.P), value: s.YjP(), fallback: u.nullish() }),
-    _ = s.Ikc({ fields: s.jgl(s.YjP(), c) }),
+let c = s.Ikc({ value_type: s.k5n(d.o), presentation_type: s.k5n(o.P), value: s.YjP() }),
+    u = s.Ikc({ value_type: s.k5n(d.o), presentation_type: s.k5n(o.P), value: s.YjP(), fallback: c.nullish() }),
+    _ = s.Ikc({ fields: s.jgl(s.YjP(), u) }),
     E = s.Ikc({ layout: s.YjP(), components: s.jgl(s.YjP(), _) }),
     f = s.jgl(s.k5n(l.m), E);
 var A = (((i = {})[(i.STRING = 1)] = "STRING"), (i[(i.NUMBER = 2)] = "NUMBER"), (i[(i.MEDIA = 3)] = "MEDIA"), i);

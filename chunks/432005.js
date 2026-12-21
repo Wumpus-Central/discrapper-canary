@@ -8,15 +8,15 @@ function l(e) {
 }
 var o = n(378058),
     d = n(315069),
-    u = n(619019);
-class c extends d.A {
+    c = n(619019);
+class u extends d.A {
     id;
     name;
     type;
     user;
     displayName;
     static createFromServer(e) {
-        return new c({ ...e, user: new u.A(e.user) });
+        return new u({ ...e, user: new c.A(e.user) });
     }
     constructor(e) {
         (super(),
@@ -37,9 +37,9 @@ var _ = n(383233),
     m = n(451919);
 n(763754);
 var g = n(652215);
-let T = new u.A({ id: "???", username: "???" });
+let T = new c.A({ id: "???", username: "???" });
 function S(e) {
-    return A.default.getUser(e.id) ?? new u.A(e);
+    return A.default.getUser(e.id) ?? new c.A(e);
 }
 function N(e) {
     return new _.go({
@@ -61,10 +61,10 @@ function C(e) {
         o = e.mention_roles ?? [],
         d = e.mention_channels ?? [],
         A = e.message_reference,
-        h = null == e.author ? T : null != e.webhook_id ? new u.A(e.author) : S(e.author),
+        h = null == e.author ? T : null != e.webhook_id ? new c.A(e.author) : S(e.author),
         C = e?.gift_info,
         O = e.gifting_prompt,
-        R = null != e.interaction ? c.createFromServer(e.interaction) : null,
+        R = null != e.interaction ? u.createFromServer(e.interaction) : null,
         L = e.type === g.lAJ.THREAD_STARTER_MESSAGE ? e.referenced_message?.author?.id : void 0,
         b = e.content;
     return (
@@ -131,7 +131,7 @@ function R(e, t) {
         null != t.embeds && (n = n.set("embeds", L(t))),
         null != t.message_snapshots && (n = n.set("messageSnapshots", v(t))),
         t.pinned !== n.pinned && (n = n.set("pinned", t.pinned)),
-        null != n.webhookId && null != t.author && (n = n.set("author", new u.A(t.author))),
+        null != n.webhookId && null != t.author && (n = n.set("author", new c.A(t.author))),
         null != t.flags && t.flags !== n.flags && (n = n.set("flags", t.flags)),
         null != t.components && (n = n.set("components", (0, s.ZV)(t.components))),
         null != t.role_subscription_data && (n = n.set("roleSubscriptionData", t.role_subscription_data)),

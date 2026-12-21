@@ -14,11 +14,11 @@ class d extends a.Ay.Store {
         return l;
     }
 }
-let u = new d(s.h, {
+let c = new d(s.h, {
     SEARCH_AUTOCOMPLETE_INITIALIZE: o,
     SEARCH_AUTOCOMPLETE_QUERY_UPDATE: o,
     SEARCH_QUERY_TEXT_CLEAR: function () {
         l = null;
     },
 });
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

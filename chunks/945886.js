@@ -9,7 +9,7 @@ function d() {
         null == s.A.getChannel(e) && delete o[e];
     });
 }
-class u extends i.Ay.PersistedStore {
+class c extends i.Ay.PersistedStore {
     static displayName = "CollapsedVoiceChannelStore";
     static persistKey = "collapsedChannels";
     initialize(e) {
@@ -25,7 +25,7 @@ class u extends i.Ay.PersistedStore {
         return o[e] || !1;
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     CONNECTION_OPEN: d,
     OVERLAY_INITIALIZE: d,
     CHANNEL_COLLAPSE: function (e) {
@@ -33,4 +33,4 @@ let c = new u(r.h, {
         (o[t] ? delete o[t] : (o[t] = !0), (o = { ...o }));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

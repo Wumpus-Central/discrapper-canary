@@ -5,8 +5,8 @@ var r = n(855986),
     l = n(46653);
 let o = {},
     d = {},
-    u = {},
     c = {},
+    u = {},
     _ = {},
     E = {},
     f = {},
@@ -30,11 +30,11 @@ function L(e) {
     };
 }
 function b(e, t, n) {
-    (null != e && (d[e] = { ...d[e], ...n }), null != t && (u[t] = { ...u[t], ...n }), (d = { ...d }), (u = { ...u }));
+    (null != e && (d[e] = { ...d[e], ...n }), null != t && (c[t] = { ...c[t], ...n }), (d = { ...d }), (c = { ...c }));
 }
 function D() {
     if (i === s.default.locale) return !1;
-    ((i = s.default.locale), (o = {}), (d = {}), (u = {}), (c = {}), (_ = {}), (E = {}), (f = {}), (A = {}));
+    ((i = s.default.locale), (o = {}), (d = {}), (c = {}), (u = {}), (_ = {}), (E = {}), (f = {}), (A = {}));
 }
 class v extends r.Ay.Store {
     static displayName = "SocialLayerStorefrontStore";
@@ -45,14 +45,14 @@ class v extends r.Ay.Store {
         return d[e];
     }
     getStorefrontDataForApplicationId(e) {
-        return u[e];
+        return c[e];
     }
     getLoadedStorefrontApplicationIds() {
-        return Object.keys(u);
+        return Object.keys(c);
     }
     getStorefrontFetchState(e) {
         let { guildId: t, applicationId: n } = L(e);
-        return null != t ? d[t] : null != n ? u[n] : void 0;
+        return null != t ? d[t] : null != n ? c[n] : void 0;
     }
     getSkuAssets() {
         return f;
@@ -61,7 +61,7 @@ class v extends r.Ay.Store {
         return A[e];
     }
     getStorefrontEntries(e) {
-        return c[e];
+        return u[e];
     }
     getStorefrontById(e) {
         return _[e];
@@ -127,9 +127,9 @@ let P = new v(a.h, {
             (A = {}),
             (I = {}),
             (p = {}),
-            (u = {}),
-            (d = {}),
             (c = {}),
+            (d = {}),
+            (u = {}),
             (_ = {}),
             (E = {}),
             (m = new Set()),
@@ -143,7 +143,7 @@ let P = new v(a.h, {
             (y = null));
     },
     STOREFRONT_PROMOTION_ID_OVERRIDE_SET: function () {
-        ((u = {}), (d = {}));
+        ((c = {}), (d = {}));
     },
     POST_CONNECTION_OPEN: function () {
         ((I = {}), (p = {}), (m = new Set()));
@@ -201,11 +201,11 @@ let P = new v(a.h, {
     SOCIAL_LAYER_STOREFRONT_LOAD_FAILURE: function (e) {
         let { guildOrApplicationId: t, eager: n } = e,
             { guildId: i, applicationId: r } = L(t),
-            a = null != i ? d[i] : null != r ? u[r] : void 0;
+            a = null != i ? d[i] : null != r ? c[r] : void 0;
         if (null == a) return !1;
         if (n)
             if ("loading" === a.state && null != a.storefront) b(i, r, { state: "fetched" });
-            else (null != i && delete d[i], null != r && delete u[r], (d = { ...d }), (u = { ...u }));
+            else (null != i && delete d[i], null != r && delete c[r], (d = { ...d }), (c = { ...c }));
         else b(i, r, { state: "error", fetchedAt: Date.now(), storefront: void 0 });
     },
     SET_SOCIAL_LAYER_STOREFRONT_STATE: function (e) {
@@ -272,15 +272,15 @@ let P = new v(a.h, {
     },
     SOCIAL_LAYER_STOREFRONT_ENTRIES_LOAD: function (e) {
         let { applicationId: t } = e;
-        c = { ...c, [t]: { state: "loading" } };
+        u = { ...u, [t]: { state: "loading" } };
     },
     SOCIAL_LAYER_STOREFRONT_ENTRIES_LOAD_SUCCESS: function (e) {
         let { applicationId: t, entries: n } = e;
-        c = { ...c, [t]: { state: "fetched", entries: n, fetchedAt: Date.now() } };
+        u = { ...u, [t]: { state: "fetched", entries: n, fetchedAt: Date.now() } };
     },
     SOCIAL_LAYER_STOREFRONT_ENTRIES_LOAD_FAILURE: function (e) {
         let { applicationId: t } = e;
-        c = { ...c, [t]: { state: "error", fetchedAt: Date.now() } };
+        u = { ...u, [t]: { state: "error", fetchedAt: Date.now() } };
     },
     SOCIAL_LAYER_STOREFRONT_BY_ID_LOAD: function (e) {
         let { storefrontId: t } = e;

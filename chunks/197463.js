@@ -6,9 +6,9 @@ var i = n(284009),
     l = n(976860),
     o = n(669953),
     d = n(817818),
-    u = n(713125);
+    c = n(713125);
 n(938796);
-var c = n(665260),
+var u = n(665260),
     _ = n(696451),
     E = n(340837),
     f = n(652215),
@@ -28,7 +28,7 @@ async function p(e) {
             if (!I.features.has(f.GuildFeatures.GUILD_ONBOARDING)) return;
             await (0, d.h9)(t);
         }
-        u.Ay.shouldShowOnboarding(t) &&
+        c.Ay.shouldShowOnboarding(t) &&
             (await ((p = t),
             new Promise((e) => {
                 ((h[p] = e),
@@ -36,7 +36,7 @@ async function p(e) {
                         _.Ay.addConditionalChangeListener(() => {
                             let t = _.Ay.getSelfMember(p);
                             return (
-                                !(0, c.Lt)(t?.flags ?? 0, E.D.COMPLETED_ONBOARDING) ||
+                                !(0, u.Lt)(t?.flags ?? 0, E.D.COMPLETED_ONBOARDING) ||
                                 (o.A.finishOnboarding(p), e(), !1)
                             );
                         });

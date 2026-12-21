@@ -5,7 +5,7 @@ var i,
     l = n(514983),
     o = n(378058),
     d = n(652215),
-    u =
+    c =
         (((i = {})[(i.SENDABLE = 0)] = "SENDABLE"),
         (i[(i.SENDABLE_WITH_PREMIUM = 1)] = "SENDABLE_WITH_PREMIUM"),
         (i[(i.NONSENDABLE = 2)] = "NONSENDABLE"),
@@ -15,7 +15,7 @@ n.d(
     t,
     {},
     {
-        Ux: u,
+        Ux: c,
         W$: function (e, t, n) {
             if (null == t) return 2;
             let i = s.Ay.canUseCustomStickersEverywhere(t);

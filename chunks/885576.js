@@ -5,8 +5,8 @@ var r = n(732787),
     l = n(73153),
     o = n(597798),
     d = n(77729),
-    u = n(253932),
-    c = n(927813),
+    c = n(253932),
+    u = n(927813),
     _ = n(723702),
     E = n(46653),
     f = n(652215),
@@ -25,7 +25,7 @@ function N() {
     (Date.now() - h > 6e5 || S()
         ? I || l.h.dispatch({ type: "IDLE", idle: !0, idleSince: h })
         : I && l.h.dispatch({ type: "IDLE", idle: !1 }),
-        0 === (e = u.cU.getSetting()) || null != i || Date.now() - h > Math.min(e * c.A.Millis.SECOND, 6e5) || S()
+        0 === (e = c.cU.getSetting()) || null != i || Date.now() - h > Math.min(e * u.A.Millis.SECOND, 6e5) || S()
             ? p || l.h.dispatch({ type: "AFK", afk: !0 })
             : p && l.h.dispatch({ type: "AFK", afk: !1 }));
 }
@@ -39,7 +39,7 @@ if (!__OVERLAY__) {
                   let n = Date.now() - t;
                   ((null == i || n > i) && ((h = Math.max(n, h)), (i = null)),
                       N(),
-                      setTimeout(e, 10 * c.A.Millis.SECOND));
+                      setTimeout(e, 10 * u.A.Millis.SECOND));
               }
               if (d.A?.powerMonitor?.getSystemIdleTimeMs != null) {
                   let e = d.A.powerMonitor.getSystemIdleTimeMs();
@@ -58,7 +58,7 @@ if (!__OVERLAY__) {
           d.A.powerMonitor.on("unlock-screen", () => {
               ((g = !1), C(!1));
           }))
-        : setInterval(N, 30 * c.A.Millis.SECOND);
+        : setInterval(N, 30 * u.A.Millis.SECOND);
     let e = a()(() => {
         O({});
     }, 500);

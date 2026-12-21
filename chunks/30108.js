@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(24898),
     o = n(309010),
     d = n(977997),
-    u = n(63995),
-    c = n(113783),
+    c = n(63995),
+    u = n(113783),
     _ = n(597886),
     E = n(446600),
     f = n(39938);
@@ -85,13 +85,13 @@ n.d(
         Ay: m,
         Zl: function (e) {
             let t = o.Ay.getVoiceChannelId() === e,
-                n = null != u.A.getMutableParticipants(e, _.ip.SPEAKER).find((e) => !e.voiceState.isVoiceMuted()),
+                n = null != c.A.getMutableParticipants(e, _.ip.SPEAKER).find((e) => !e.voiceState.isVoiceMuted()),
                 i = E.A.getStageInstanceByChannel(e);
             return t && null == i && !n;
         },
         bF: function (e) {
             let t = (0, i.bG)([o.Ay], () => o.Ay.getVoiceChannelId() === e),
-                n = null != (0, c.E5)(e, _.ip.SPEAKER).find((e) => !e.voiceState.isVoiceMuted()),
+                n = null != (0, u.E5)(e, _.ip.SPEAKER).find((e) => !e.voiceState.isVoiceMuted()),
                 r = (0, i.bG)([E.A], () => E.A.getStageInstanceByChannel(e));
             return t && null == r && !n;
         },

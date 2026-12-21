@@ -20,8 +20,8 @@ var i,
         (r.GAME_LINK = "game_link"),
         (r.EMBED = "embed"),
         r);
-let u = new Set(["hubs"]),
-    c = 10 * s.A.Millis.MINUTE;
+let c = new Set(["hubs"]),
+    u = 10 * s.A.Millis.MINUTE;
 var _ =
     (((a = {})[(a.Clans = -3)] = "Clans"),
     (a[(a.Hub = -2)] = "Hub"),
@@ -39,9 +39,9 @@ n.d(
     {
         FZ: [1, 2, 3, 5, 6],
         J8: d,
-        R0: u,
+        R0: c,
         VX: [],
-        WV: c,
+        WV: u,
         o: o,
         tO: function () {
             return (0, l.getLanguages)()

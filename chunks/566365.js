@@ -5,8 +5,8 @@ var i = n(517352),
     l = n(454908),
     o = n(597758),
     d = n(412260),
-    u = n(316511),
-    c = n(795992),
+    c = n(316511),
+    u = n(795992),
     _ = n(760751),
     E = n(287809),
     f = n(875112),
@@ -28,7 +28,7 @@ n.d(
                 n = arguments.length > 2 ? arguments[2] : void 0,
                 r = E.default.getCurrentUser(),
                 s = d.A.getMarketingComponentsBySurfaceAcrossPromotions(i.oW.GAME_EXIT_PANEL);
-            return (0, c.A)(
+            return (0, u.A)(
                 s.filter((t) => {
                     let { surface: i } = t;
                     if (
@@ -42,7 +42,7 @@ n.d(
                     )
                         return !1;
                     let r = d.A.getMarketingPromotionForEligibility(t.promotionId);
-                    return (0, u.A)(r, f.A);
+                    return (0, c.A)(r, f.A);
                 }),
                 t,
                 (e) => null != r && e.isIncludedInRollout(r.id, t),

@@ -6,8 +6,8 @@ var i = n(582128),
     l = n(597798),
     o = n(212245),
     d = n(933958),
-    u = n(211449),
-    c = n(969151),
+    c = n(211449),
+    u = n(969151),
     _ = n(95701),
     E = n(734057),
     f = n(977997),
@@ -61,13 +61,13 @@ function B(e) {
                     ? t
                     : f.A.getVoiceStateForSession(n, i?.session_id)?.channelId) ?? void 0
             );
-        })({ channelId: (0, c.H)(B?.location), userId: V.id, activity: n }),
+        })({ channelId: (0, u.H)(B?.location), userId: V.id, activity: n }),
         ee = (0, G.au)(X),
         et = q || (0, I.A)(n, x.jUm.SUPPORTS_JOIN_URL) || null != ee,
         en = (0, r.bG)([d.Ay], () =>
             Array.from(d.Ay.getSelfEmbeddedActivities().values()).some((e) => {
                 let { applicationId: t, location: i } = e;
-                return (t === n?.application_id || t === B?.applicationId) && (0, c.H)(i) === Z;
+                return (t === n?.application_id || t === B?.applicationId) && (0, u.H)(i) === Z;
             }),
         ),
         ei = (0, r.bG)(
@@ -104,18 +104,18 @@ function B(e) {
                       EmbeddedActivitiesStore: d.Ay,
                   }),
         ),
-        eu = (0, r.bG)(
+        ec = (0, r.bG)(
             [d.Ay],
             () =>
                 !!Array.from(d.Ay.getSelfEmbeddedActivities().values()).some(
                     (e) => e.applicationId === B?.applicationId && e.location.id === B?.location.id,
                 ),
         ),
-        ec = (0, o.p)();
+        eu = (0, o.p)();
     if ((!q && !(0, p.Ay)(n)) || (q && null == B && (null == n || !(0, I.A)(n, x.jUm.CONTEXTLESS)))) return null;
     let e_ = !w.isPlatformEmbedded;
     if (!((0, I.A)(n, x.jUm.JOIN) || q) || null == X) return null;
-    let eE = (!q && ed === A.o.JOINED) || (q && eu),
+    let eE = (!q && ed === A.o.JOINED) || (q && ec),
         ef = !J || q,
         eA = ef && !eE && (e_ || et) && !$ && !en;
     eE
@@ -150,10 +150,10 @@ function B(e) {
                     if (null == X) return;
                     if (ed !== A.o.CAN_JOIN) return t();
                     if (
-                        (e = await (0, u.A)({
+                        (e = await (0, c.A)({
                             applicationId: X,
                             activityChannelId: Z,
-                            locationObject: ec.location,
+                            locationObject: eu.location,
                             analyticsLocations: K,
                         }))
                     )
@@ -175,7 +175,7 @@ function B(e) {
                                     messageId: null,
                                     intent: k.W.PLAY,
                                     embedded: n,
-                                    locationObject: ec.location,
+                                    locationObject: eu.location,
                                     analyticsLocations: K,
                                 }),
                                     n ||
@@ -187,7 +187,7 @@ function B(e) {
                                             channelType: r?.type,
                                             applicationId: X,
                                             partyId: null != t ? t?.party?.id : "",
-                                            locationObject: ec.location,
+                                            locationObject: eu.location,
                                             analyticsLocations: K,
                                         }));
                             })(V, n),

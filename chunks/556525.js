@@ -5,8 +5,8 @@ var i,
     l = n(384077),
     o = n(267102),
     d = n(531685),
-    u = n(652215),
-    c = n(778712);
+    c = n(652215),
+    u = n(778712);
 function _(e, t) {
     return 0.5 + (t - 0.5) / (1 + Math.exp(-0.03 * (e - -45)));
 }
@@ -26,7 +26,7 @@ n.d(
                     hideIfVolumeMissing: h = !1,
                 } = e,
                 I = n(228342).default,
-                p = (0, o.Us)() === u.BRT.OVERLAY,
+                p = (0, o.Us)() === c.BRT.OVERLAY,
                 {
                     shouldReduceMotion: m,
                     useForcedColors: g,
@@ -55,7 +55,7 @@ n.d(
                         (r = "OUTSET_ONLY" === E ? 0 : _(i, A)),
                         (a = "OUTSET_ONLY" === E ? 0 : r + 1));
                     let s = "var(--status-speaking)";
-                    (g ? (s = "Highlight") : t === c.T2.PLAYING_SOUNDBOARD && (s = "var(--brand-500)"),
+                    (g ? (s = "Highlight") : t === u.T2.PLAYING_SOUNDBOARD && (s = "var(--brand-500)"),
                         (e.boxShadow = `0 0 0 ${n}px ${s}, inset 0 0 0 ${r}px ${s}, inset 0 0 0 ${a}px var(--background-base-lower)`));
                 }
                 return (T && (e.transition = "box-shadow 50ms ease-out"), e);

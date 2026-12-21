@@ -1,4 +1,4 @@
-n.d(t, { Jc: () => c, bS: () => C, $2: () => _, ZK: () => h });
+n.d(t, { Jc: () => c, bS: () => C, $2: () => A, ZK: () => h });
 var i = n(287809),
     r = n(357878),
     l = n(945810),
@@ -51,6 +51,6 @@ function h(e) {
     return !!u.has(e) && (!d.has(e) || (i.default.getCurrentUser()?.isStaff() ?? !1));
 }
 let C = new Set();
-function _(e) {
+function A(e) {
     return c.find((t) => t.labId === e)?.feedbackPrompt ?? r.j2;
 }

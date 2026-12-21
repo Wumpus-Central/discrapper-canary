@@ -21,8 +21,8 @@ n(989238);
 var l = n(146587),
     o = n(819648),
     d = n(626584),
-    u = n(337591),
-    c = n(911929),
+    c = n(337591),
+    u = n(911929),
     _ = n(731068),
     E = n(486020),
     f = n(403362),
@@ -37,7 +37,7 @@ let p = new d.A("InteractionComponentUtils"),
         src: t && null != e.id ? E.Ay.getEmojiURL({ id: e.id, animated: e.animated || !1, size: 48 }) : void 0,
     });
 function g(e, t, n) {
-    let i = e?.data.interactionType === r.G.MESSAGE_COMPONENT && e?.state === u.m.FAILED ? e.data.componentId : null;
+    let i = e?.data.interactionType === r.G.MESSAGE_COMPONENT && e?.state === c.m.FAILED ? e.data.componentId : null;
     if (
         null !=
         (null != i
@@ -56,7 +56,7 @@ function g(e, t, n) {
             (function (e) {
                 if (e?.errorCode === 429) return l.intl.string(l.t.fitPBS);
                 if (e?.reasonCode != null) {
-                    let t = (0, c.s)(e.reasonCode, e.data.applicationId);
+                    let t = (0, u.s)(e.reasonCode, e.data.applicationId);
                     if (null != t) return t;
                 }
                 return l.intl.string(l.t.VCsUJu);

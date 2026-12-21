@@ -1,8 +1,8 @@
 n.d(t, {
-    NL: () => u,
+    NL: () => c,
     Z2: () => h,
     y3: () => _,
-    TG: () => c,
+    TG: () => u,
     op: () => A,
     cG: () => I,
     D6: () => p,
@@ -16,8 +16,8 @@ var i,
     l,
     o,
     d,
-    u = (((i = {})[(i.STANDARD = 1)] = "STANDARD"), (i[(i.GUILD = 2)] = "GUILD"), i),
-    c =
+    c = (((i = {})[(i.STANDARD = 1)] = "STANDARD"), (i[(i.GUILD = 2)] = "GUILD"), i),
+    u =
         (((r = {})[(r.PNG = 1)] = "PNG"),
         (r[(r.APNG = 2)] = "APNG"),
         (r[(r.LOTTIE = 3)] = "LOTTIE"),
@@ -25,10 +25,10 @@ var i,
         r),
     _ = (((a = {}).PNG = "png"), (a.APNG = "png"), (a.LOTTIE = "json"), (a.WEBP = "webp"), (a.GIF = "gif"), a);
 function E(e) {
-    return e !== c.PNG;
+    return e !== u.PNG;
 }
 function f(e) {
-    return e !== u.STANDARD;
+    return e !== c.STANDARD;
 }
 var A = (((s = {})[(s.STICKER = 0)] = "STICKER"), (s[(s.CREATE_STICKER = 1)] = "CREATE_STICKER"), s),
     h =

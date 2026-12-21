@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(820081),
     o = n(646514),
     d = n(705751),
-    u = n(146587),
-    c = n(73638);
+    c = n(146587),
+    u = n(73638);
 function _(e) {
     let {
             invertColor: t = !1,
@@ -19,28 +19,28 @@ function _(e) {
             children: A = [],
         } = e,
         h = null,
-        I = u.intl.string(u.t.g76OcH),
-        p = t ? c.i$ : c.GD;
+        I = c.intl.string(c.t.g76OcH),
+        p = t ? u.i$ : u.GD;
     switch (n) {
         case d.nu.SYSTEM_DM:
         case d.nu.OFFICIAL:
-            ((_ = !0), (I = u.intl.string(u.t["7s687k"])), (h = u.intl.string(u.t.lKQ7Wt)));
+            ((_ = !0), (I = c.intl.string(c.t["7s687k"])), (h = c.intl.string(c.t.lKQ7Wt)));
             break;
         case d.nu.SERVER:
-            h = u.intl.string(u.t.PuJGuM);
+            h = c.intl.string(c.t.PuJGuM);
             break;
         case d.nu.ORIGINAL_POSTER:
-            h = u.intl.string(u.t.fyE8sH);
+            h = c.intl.string(c.t.fyE8sH);
             break;
         case d.nu.STAFF_ONLY_DM:
-            h = u.intl.string(u.t.oMx98L);
+            h = c.intl.string(c.t.oMx98L);
             break;
         case d.nu.NOT_STAFF_WARNING:
-            ((h = u.intl.string(u.t.UWhXbK)), (p = c.Zi));
+            ((h = c.intl.string(c.t.UWhXbK)), (p = u.Zi));
             break;
         case d.nu.BOT:
         default:
-            h = u.intl.string(u.t["9RNkeF"]);
+            h = c.intl.string(c.t["9RNkeF"]);
     }
     let m = n === d.nu.ORIGINAL_POSTER,
         g = null;
@@ -49,17 +49,17 @@ function _(e) {
             text: I,
             align: "center",
             position: "top",
-            children: (0, i.jsx)(l.CheckmarkSmallBoldIcon, { className: c.go, color: o.A.colors.WHITE }),
+            children: (0, i.jsx)(l.CheckmarkSmallBoldIcon, { className: u.go, color: o.A.colors.WHITE }),
         }));
     let T = null;
     if (_) T = I;
     else if ("string" == typeof h)
         switch (n) {
             case d.nu.BOT:
-                T = u.intl.string(u.t.qwJHjo);
+                T = c.intl.string(c.t.qwJHjo);
                 break;
             case d.nu.SERVER:
-                T = u.intl.string(u.t["39trQT"]);
+                T = c.intl.string(c.t["39trQT"]);
                 break;
             default:
                 T = h;
@@ -68,12 +68,12 @@ function _(e) {
         return (0, i.jsxs)("span", {
             role: "img",
             "aria-label": T ?? void 0,
-            className: a()(r, p, f ? c.D0 : c.px, { [c.rV]: m }),
-            children: [E ? null : g, A, (0, i.jsx)("span", { className: c.lc, children: h })],
+            className: a()(r, p, f ? u.D0 : u.px, { [u.rV]: m }),
+            children: [E ? null : g, A, (0, i.jsx)("span", { className: u.lc, children: h })],
         });
     }
     return n === d.nu.ORIGINAL_POSTER
-        ? (0, i.jsx)(s.m, { text: u.intl.string(u.t.uN6Emt), position: "top", asContainer: !0, children: S() })
+        ? (0, i.jsx)(s.m, { text: c.intl.string(c.t.uN6Emt), position: "top", asContainer: !0, children: S() })
         : S();
 }
 ((_.Types = d.nu), n.d(t, {}, { A: _ }));

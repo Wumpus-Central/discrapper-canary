@@ -1,4 +1,4 @@
-n.d(t, { Ay: () => u });
+n.d(t, { Ay: () => c });
 var i = n(582128),
     r = n(52724),
     a = n(461771),
@@ -28,12 +28,12 @@ var o = n(741918);
 function d(e, t) {
     return Array.from((t.current ?? document).querySelectorAll(`[${s.eM}^="${e}"]`));
 }
-function u(e) {
+function c(e) {
     let {
             id: t,
             defaultFocused: n,
-            isEnabled: u,
-            scrollToStart: c,
+            isEnabled: c,
+            scrollToStart: u,
             scrollToEnd: _,
             onNavigatePreviousAtStart: E,
             onNavigateNextAtEnd: f,
@@ -51,7 +51,7 @@ function u(e) {
     i.useEffect(() => {
         null == S.current && null != n && (S.current = (0, s.t$)(t, n));
     }, [n, t]);
-    let O = i.useRef(u);
+    let O = i.useRef(c);
     function R(e) {
         return (C.current ?? document).querySelector(e);
     }
@@ -59,8 +59,8 @@ function u(e) {
         R(e)?.focus();
     }
     i.useLayoutEffect(() => {
-        O.current = u;
-    }, [u]);
+        O.current = c;
+    }, [c]);
     let L = i.useCallback(
             (e, t) => {
                 O.current && (A ?? y)(e, t);
@@ -87,10 +87,10 @@ function u(e) {
                 (0, r.C)({
                     getFocusableElements: () => d(t, C),
                     getActiveElement: () => C.current?.ownerDocument.activeElement,
-                    scrollToStart: c,
+                    scrollToStart: u,
                     scrollToEnd: _,
                 }),
-            [t, c, _],
+            [t, u, _],
         ),
         [P, M] = i.useState(!1),
         U = i.useRef(P);
@@ -99,7 +99,7 @@ function u(e) {
     }, [P]),
         i.useLayoutEffect(() => {
             let e = C.current;
-            if (null != e && u)
+            if (null != e && c)
                 return (
                     e.addEventListener("focusin", n),
                     e.addEventListener("focusout", i),
@@ -157,7 +157,7 @@ function u(e) {
             function a() {
                 N.current = !0;
             }
-        }, [u, t, I, L, h, b, D]));
+        }, [c, t, I, L, h, b, D]));
     let w = i.useMemo(
             () => ({
                 wrap: m,
@@ -194,7 +194,7 @@ function u(e) {
                     case o.D$.HOME:
                         (e.stopPropagation(),
                             e.preventDefault(),
-                            c().then(() => {
+                            u().then(() => {
                                 let e = d(t, C),
                                     n = e[0]?.getAttribute(s.eM);
                                 null != n && D(n);
@@ -222,7 +222,7 @@ function u(e) {
                     }
                 }
             },
-            [G, x, t, g, _, c, D, p],
+            [G, x, t, g, _, u, D, p],
         ),
         F = i.useCallback(
             (e) => {

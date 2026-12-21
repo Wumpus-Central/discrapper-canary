@@ -15,8 +15,8 @@ var i,
         (r.SETTING = "SETTING"),
         (r.SHARE_MESSAGE = "SHARE_MESSAGE"),
         r),
-    u = (((a = {}).GUILD_SETTINGS = "GUILD_SETTINGS"), (a.PERK_MODAL = "PERK_MODAL"), a);
-let c = (0, s.v)(() => ({ activePanel: null, metadata: null }));
+    c = (((a = {}).GUILD_SETTINGS = "GUILD_SETTINGS"), (a.PERK_MODAL = "PERK_MODAL"), a);
+let u = (0, s.v)(() => ({ activePanel: null, metadata: null }));
 n.d(
     t,
     {},
@@ -24,14 +24,14 @@ n.d(
         HP: o,
         Jp: function () {
             (0, l.r)(() => {
-                c.setState({ activePanel: null, metadata: null });
+                u.setState({ activePanel: null, metadata: null });
             });
         },
-        dJ: u,
-        fy: c,
+        dJ: c,
+        fy: u,
         nf: function (e, t) {
             (0, l.r)(() => {
-                c.setState({ activePanel: e, metadata: t ?? null });
+                u.setState({ activePanel: e, metadata: t ?? null });
             });
         },
         xv: d,

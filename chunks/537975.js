@@ -12,7 +12,7 @@ n.d(t, {
     $O: () => C,
     Wj: () => E,
     Yh: () => g,
-    fh: () => c,
+    fh: () => u,
     yN: () => N,
 });
 var i = n(284009),
@@ -30,12 +30,12 @@ function l(e) {
 }
 var o = n(679787),
     d = n(260509),
-    u = n(652215);
-function c(e) {
+    c = n(652215);
+function u(e) {
     return (0, s.Wj)("Guild", e);
 }
 function _(e, t, n) {
-    var i, r, u, c, _;
+    var i, r, c, u, _;
     return (0, s.e)("Guild", n, {
         id: e.id,
         joinedAt: t.joinedAt,
@@ -88,17 +88,17 @@ function _(e, t, n) {
         premiumFeatures:
             null != e.premium_features
                 ? {
-                      features: (u = e.premium_features).features,
-                      additionalEmojiSlots: u.additional_emoji_slots,
-                      additionalStickerSlots: u.additional_sticker_slots,
-                      additionalSoundSlots: u.additional_sound_slots,
+                      features: (c = e.premium_features).features,
+                      additionalEmojiSlots: c.additional_emoji_slots,
+                      additionalStickerSlots: c.additional_sticker_slots,
+                      additionalSoundSlots: c.additional_sound_slots,
                   }
                 : null,
         moderatorReporting:
             null != e.moderator_reporting
                 ? {
-                      moderatorReportingEnabled: (c = e.moderator_reporting).moderator_reporting_enabled,
-                      moderatorReportChannelId: c.moderator_report_channel_id,
+                      moderatorReportingEnabled: (u = e.moderator_reporting).moderator_reporting_enabled,
+                      moderatorReportChannelId: u.moderator_report_channel_id,
                   }
                 : null,
         guildSpaceSettings: e.guild_space_settings ?? null,
@@ -323,7 +323,7 @@ function N(e) {
         max_video_channel_users: e.maxVideoChannelUsers,
         max_members: e.maxMembers,
         nsfw_level: e.nsfwLevel,
-        nsfw: [u.ftr.AGE_RESTRICTED, u.ftr.EXPLICIT].includes(e.nsfwLevel),
+        nsfw: [c.ftr.AGE_RESTRICTED, c.ftr.EXPLICIT].includes(e.nsfwLevel),
         owner_configured_content_level: e.ownerConfiguredContentLevel,
         hub_type: e.hubType,
         latest_onboarding_question_id: e.latestOnboardingQuestionId,

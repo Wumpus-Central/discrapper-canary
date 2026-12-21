@@ -25,12 +25,12 @@ let l = [
         [r.K.NITRO]: a.default["0ModIv"],
     };
 (r.K.ULTRA, r.K.EPIC, r.K.RARE, r.K.COMMON, r.K.DEFAULT, r.K.NITRO);
-let u = [r.K.DEFAULT, r.K.COMMON, r.K.RARE, r.K.EPIC, r.K.ULTRA, r.K.NITRO];
+let c = [r.K.DEFAULT, r.K.COMMON, r.K.RARE, r.K.EPIC, r.K.ULTRA, r.K.NITRO];
 n.d(
     t,
     {},
     {
-        FG: u,
+        FG: c,
         Jb: l,
         Kr: "#34E2F1",
         LM: "#04363ABF",

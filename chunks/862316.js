@@ -1,4 +1,4 @@
-n.d(t, { r3: () => ei, Ay: () => eE, xS: () => eu });
+n.d(t, { r3: () => ei, Ay: () => eE, xS: () => ec });
 var i = n(477900),
     r = n(582128),
     a = n(503698),
@@ -6,8 +6,8 @@ var i = n(477900),
     l = n(478676),
     o = n(939249),
     d = n(933832),
-    u = n(624479),
-    c = n(140735),
+    c = n(624479),
+    u = n(140735),
     _ = n(9578),
     E = n(304072),
     f = n(854442),
@@ -82,13 +82,13 @@ let eo = { display: "inline" };
 function ed(e) {
     return e.stopPropagation();
 }
-function eu(e) {
+function ec(e) {
     return {
         ...e,
         react: (t, n, r) => (0, i.jsx)("span", { style: eo, onClick: ed, children: e.react(t, n, r) }, r.key),
     };
 }
-function ec(e) {
+function eu(e) {
     let { text: t } = e,
         [n, r] = (0, E.A)(!1, 2e3);
     return (0, i.jsx)(o.D, {
@@ -101,7 +101,7 @@ function ec(e) {
         },
         children: n
             ? (0, i.jsx)(d.CheckmarkLargeIcon, { size: "xs", color: "currentColor" })
-            : (0, i.jsx)(u.CopyIcon, { size: "xs", color: "currentColor" }),
+            : (0, i.jsx)(c.CopyIcon, { size: "xs", color: "currentColor" }),
     });
 }
 let e_ = {
@@ -138,7 +138,7 @@ let e_ = {
                                 b.p5
                                     ? (0, i.jsx)("div", {
                                           className: es.lB,
-                                          children: (0, i.jsx)(ec, { text: e.content }),
+                                          children: (0, i.jsx)(eu, { text: e.content }),
                                       })
                                     : null,
                                 (0, i.jsx)(y.E, {
@@ -219,7 +219,7 @@ let e_ = {
                 children: e.items.map((e, r) => {
                     let a = (0, l.reactElement)("span", `${n.key}-${r}-innerSpan`, { children: t(e, n) });
                     return (0, l.reactElement)("li", `${n.key}-${r}` + r, {
-                        children: [a, (0, i.jsx)(c.A, { children: "," }, "screen-reader-pause")],
+                        children: [a, (0, i.jsx)(u.A, { children: "," }, "screen-reader-pause")],
                     });
                 }),
             });
@@ -229,7 +229,7 @@ let e_ = {
         react: (e, t, n) => {
             let r = (0, l.reactElement)("span", `${n.key}-innerSpan`, { children: t(e.content, n) });
             return (0, l.reactElement)("h" + e.level, n?.key != null ? `${n.key}` : null, {
-                children: [r, (0, i.jsx)(c.A, { children: "," }, "screen-reader-pause")],
+                children: [r, (0, i.jsx)(u.A, { children: "," }, "screen-reader-pause")],
                 className: n.formatInline ? es.tZ : null,
             });
         },
@@ -261,7 +261,7 @@ let e_ = {
 function eE(e) {
     let { shouldStopPropagation: t } = e;
     function a(e) {
-        return !0 === t ? eu(e) : e;
+        return !0 === t ? ec(e) : e;
     }
     return {
         ...e_,
@@ -343,15 +343,15 @@ function eE(e) {
                 let { emojiTooltipPosition: t = "top", enableEmojiClick: n = !0, emojiFocusable: r = !0 } = e;
                 return {
                     react(e, a, s) {
-                        let { key: l, guildId: o, channelId: d, messageId: u } = s,
-                            c = A.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
-                        if (null != c) {
-                            let t = c.require_colons;
-                            e = { ...e, name: t ? `:${c.name}:` : c.name };
+                        let { key: l, guildId: o, channelId: d, messageId: c } = s,
+                            u = A.Ay.getDisambiguatedEmojiContext(o).getById(e.emojiId);
+                        if (null != u) {
+                            let t = u.require_colons;
+                            e = { ...e, name: t ? `:${u.name}:` : u.name };
                         }
                         return (0, i.jsx)(
                             O.X,
-                            { node: e, tooltipPosition: t, enableClick: n, focusable: r, channelId: d, messageId: u },
+                            { node: e, tooltipPosition: t, enableClick: n, focusable: r, channelId: d, messageId: c },
                             l,
                         );
                     },

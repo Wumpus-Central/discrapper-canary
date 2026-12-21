@@ -6,10 +6,10 @@ var i = n(665260),
     l = n(323073),
     o = n(551639),
     d = n(799704),
-    u = n(309010),
-    c = n(967198);
+    c = n(309010),
+    u = n(967198);
 function _(e) {
-    let t = u.Ay.getChannelId(c.A.getGuildId());
+    let t = c.Ay.getChannelId(u.A.getGuildId());
     return t === e || d.Ay.getCurrentSidebarChannelId(t) === e;
 }
 var E = n(47167),
@@ -218,7 +218,7 @@ function $(e, t) {
     }
 }
 function z(e, t) {
-    if (u.Ay.getChannelId(c.A.getGuildId()) !== t) return !1;
+    if (c.Ay.getChannelId(u.A.getGuildId()) !== t) return !1;
     let n = L.A.getChannel(t);
     e.type === j.lAJ.THREAD_STARTER_MESSAGE && (n = L.A.getChannel(n?.parent_id));
     let i = U.default.getCurrentUser(),
@@ -323,8 +323,8 @@ function Z(e, t, n) {
             }),
             Error("failed to stringify system message")
         );
-    let u = "sticker_items" in t ? t.sticker_items : "stickerItems" in t ? t.stickerItems : t.stickers,
-        c = [];
+    let c = "sticker_items" in t ? t.sticker_items : "stickerItems" in t ? t.stickerItems : t.stickers,
+        u = [];
     if ("message_reference" in t ? (0, A.m)(t) : (0, A.A)(t)) r = Y.intl.string(Y.t["9ddYKt"]);
     else if (null != t.activity && null != t.application)
         r =
@@ -342,7 +342,7 @@ function Z(e, t, n) {
     else if (null != t.activity && t.activity.type === j.xL.LISTEN) {
         let t = J(e, Y.t.SaDdmN, Y.t.qsODhp, Y.t.WeiMTW);
         r = Y.intl.formatToPlainString(t, { user: s });
-    } else if (null != u && u.length > 0) r = Y.intl.formatToPlainString(Y.t.zY4v1B, { stickerName: u[0].name });
+    } else if (null != c && c.length > 0) r = Y.intl.formatToPlainString(Y.t.zY4v1B, { stickerName: c[0].name });
     else if (t.type === j.lAJ.PREMIUM_REFERRAL)
         r = Y.intl.formatToPlainString(Y.t.lieTqU, { username: x.Ay.getName(n) });
     else if (null != t.poll) r = Y.intl.formatToPlainString(Y.t.ImizdM, { question: t.poll.question.text });
@@ -353,10 +353,10 @@ function Z(e, t, n) {
     } else if (null != t.components && t.components.length > 0 && t.components[0].type === a.I5.CHECKPOINT_CARD)
         r = Y.intl.string(Y.t.HWnMTQ);
     else if (
-        (({ content: r, emoji: c } = p.Ay.unparseWithMeta(d, e.id, !0)),
+        (({ content: r, emoji: u } = p.Ay.unparseWithMeta(d, e.id, !0)),
         0 !== d.length && e.type === j.rbe.DM && !n.bot && d.startsWith("> -# *"))
     )
-        for (let e of ((r = r.substring(0, 1) + r.substring(4)), c)) e.position -= 2;
+        for (let e of ((r = r.substring(0, 1) + r.substring(4)), u)) e.position -= 2;
     return (
         0 === r.length &&
             (r = (function (e) {
@@ -380,6 +380,6 @@ function Z(e, t, n) {
                 }
                 return "";
             })(t)),
-        { icon: n.getAvatarURL(e.guild_id, 128), title: l, body: r, emoji: c }
+        { icon: n.getAvatarURL(e.guild_id, 128), title: l, body: r, emoji: u }
     );
 }

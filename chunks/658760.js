@@ -11,18 +11,18 @@ n.d(
                 l,
                 o,
                 d,
-                u,
-                c = i.A.toURLSafe(e);
-            return null == c
+                c,
+                u = i.A.toURLSafe(e);
+            return null == u
                 ? ((n = e),
                   (r = t),
                   (s = -1 === (a = n.indexOf("#")) ? "" : n.slice(a)),
                   (d = -1 === (o = (l = -1 === a ? n : n.slice(0, a)).indexOf("?")) ? l : l.slice(0, o)),
-                  (u = (-1 === o ? "" : l.slice(o + 1))
+                  (c = (-1 === o ? "" : l.slice(o + 1))
                       .split("&")
                       .filter((e) => "" !== e && "format" !== e.split("=")[0])).push(`format=${r}`),
-                  `${d}?${u.join("&")}${s}`)
-                : (c.searchParams.set("format", t), c.toString());
+                  `${d}?${c.join("&")}${s}`)
+                : (u.searchParams.set("format", t), u.toString());
         },
     },
 );

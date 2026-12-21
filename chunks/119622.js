@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(731738),
     o = n(77729),
     d = n(47167),
-    u = n(626584),
-    c = n(362280),
+    c = n(626584),
+    u = n(362280),
     _ = n(913379);
 let E = (0, n(400845).Ay)({
     kind: "user",
@@ -43,7 +43,7 @@ if (D && !v) {
     let [e, , t] = o.A.os.release.split(".");
     P = parseInt(e) > 10 || parseInt(t) >= 15063;
 }
-let M = new u.A("NotificationUtils"),
+let M = new c.A("NotificationUtils"),
     U = null;
 function w(e, t, n) {
     let i = [`result:${e}`, `reason:${t}`];
@@ -160,7 +160,7 @@ if (o.A?.features.supports("notifications")) {
                         } catch (e) {}
                         return null;
                     })(r);
-                    null != e && (0, c.Q)(e);
+                    null != e && (0, u.Q)(e);
                 }
             }
         }),
@@ -219,11 +219,11 @@ let z = {
         var a, s;
         let l,
             o,
-            u = await x(),
-            c = u?.authorizationStatus === "authorized" || u?.authorizationStatus === "provisional",
-            _ = null != u ? c : await K(),
+            c = await x(),
+            u = c?.authorizationStatus === "authorized" || c?.authorizationStatus === "provisional",
+            _ = null != c ? u : await K(),
             h = S.A.disableNotifications && null == r.overrideStreamerMode,
-            I = !y.isPlatformEmbedded || ((0, y.cX)() && c) || L.Ay.shouldDisplayNotifications(),
+            I = !y.isPlatformEmbedded || ((0, y.cX)() && u) || L.Ay.shouldDisplayNotifications(),
             p = { ...i, action: void 0, ping: void 0, banner: void 0, badge: void 0 };
         if (((i.banner = await Y()), !(!h && _ && I))) {
             (w("suppressed", h ? "streamer_mode" : _ ? "os_disabled" : "permission_denied"),
@@ -238,7 +238,7 @@ let z = {
             n.includes("\0") &&
                 (M.warn("Notification body contains null character, setting to empty string"), (n = "")));
         let v = r?.tag ?? null,
-            k = c && u?.sound === !0 && u?.authorizationStatus === "authorized";
+            k = u && c?.sound === !0 && c?.authorizationStatus === "authorized";
         function B(e, t) {
             (r.onShown?.(),
                 r.omitViewTracking ||
@@ -280,7 +280,7 @@ let z = {
                 }))),
             D && g.A.taskbarFlash && L.Ay.flashFrame(!0));
         let V = null;
-        if (c) {
+        if (u) {
             let a = { title: t, body: n };
             if (
                 (null != e && (a.icon = e),
@@ -337,7 +337,7 @@ let z = {
                       ? "native_settings_unreadable"
                       : "native_module_unavailable";
         }
-        null != r.sound && c && ($(r.sound, r.volume ?? 1, r.soundpack), (i.ping = !0));
+        null != r.sound && u && ($(r.sound, r.volume ?? 1, r.soundpack), (i.ping = !0));
         let H = { icon: e, body: n, tag: v, silent: !0 },
             z = y.isPlatformEmbedded && (0, y.cX)();
         if (z) {

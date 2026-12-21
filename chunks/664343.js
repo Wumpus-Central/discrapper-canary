@@ -6,8 +6,8 @@ var i,
     l = n.n(s),
     o = n(333007),
     d = n(534798),
-    u = n(607399),
-    c = n(621466),
+    c = n(607399),
+    u = n(621466),
     _ = n(844222),
     E = n(866323),
     f = n(451988);
@@ -55,8 +55,8 @@ let N = (e) => {
                 color: a,
                 children: s,
                 onNonAccessibleClick: o,
-                tooltipClassName: u,
-                tooltipStyle: c,
+                tooltipClassName: c,
+                tooltipStyle: u,
                 tooltipContentClassName: _,
                 spacing: E = 8,
                 animationStyle: f,
@@ -80,8 +80,8 @@ let N = (e) => {
                 let { position: t, nudge: E } = e;
                 return (0, r.jsxs)(d.animated.div, {
                     onClick: o,
-                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: A }, u),
-                    style: { ...f, ...c },
+                    className: l()(p.YL, T[null != t ? t : i], T[a], { [p.Cy]: A }, c),
+                    style: { ...f, ...u },
                     "data-mtctest-ignore": N,
                     children: [
                         (0, r.jsx)("div", { className: l()(p.xQ, p.yH, m), style: S(t ?? i, n, E) }),
@@ -145,7 +145,7 @@ class L extends a.Component {
         if (null != this.props.text) {
             if (null != this.props.targetElementRef) {
                 if (null == (e = this.props.targetElementRef.current)) return;
-            } else if (((e = this.siblingDomRef.current?.previousElementSibling), !(0, c.vq)(e)))
+            } else if (((e = this.siblingDomRef.current?.previousElementSibling), !(0, u.vq)(e)))
                 throw Error("VoidTooltip cannot find DOM node");
             ((this.domElementRef.current = e), (this.hasDomElement = !0), this.forceUpdate());
         }
@@ -193,14 +193,14 @@ class L extends a.Component {
                 tooltipStyle: l,
                 tooltipContentClassName: o,
                 disableTooltipPointerEvents: d,
-                onAnimationRest: c,
+                onAnimationRest: u,
                 allowOverflow: _,
                 clickableOnMobile: E,
                 hideOnClick: f,
                 tooltipPointerClassName: A,
                 dataMeticulousIgnore: h,
             } = this.props,
-            I = (u.Fr || u.v1) && !0 === E && f,
+            I = (c.Fr || c.v1) && !0 === E && f,
             p = this.shouldShowTooltip(this.props, this.state) && this.hasDomElement,
             m = null;
         return (
@@ -217,7 +217,7 @@ class L extends a.Component {
                 color: i,
                 spacing: a,
                 isVisible: p,
-                onAnimationRest: c,
+                onAnimationRest: u,
                 onNonAccessibleClick: I ? this.handleClick : void 0,
                 allowOverflow: _,
                 positionKeyStemOverride: this.props.positionKeyStemOverride,
@@ -230,7 +230,7 @@ class L extends a.Component {
         let { delay: e, overflowOnly: t } = this.props;
         if (t) {
             let e = this.domElementRef.current;
-            if (null == e || ((0, c.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth)) return;
+            if (null == e || ((0, u.vq)(e, HTMLElement) && e.offsetWidth >= e.scrollWidth)) return;
         }
         null != e ? this.showTimeout.start(e, () => this.toggleShow(!0), !1) : this.toggleShow(!0);
     }
@@ -245,10 +245,10 @@ class L extends a.Component {
             }));
     }
     handleMouseEnter = () => {
-        ((u.Fr || u.v1) && !0 === this.props.clickableOnMobile) || this.show();
+        ((c.Fr || c.v1) && !0 === this.props.clickableOnMobile) || this.show();
     };
     handleMouseLeave = () => {
-        ((u.Fr || u.v1) && !0 === this.props.clickableOnMobile) || this.hide();
+        ((c.Fr || c.v1) && !0 === this.props.clickableOnMobile) || this.hide();
     };
     handleFocus = () => {
         h.Ay.keyboardModeEnabled && this.show();
@@ -260,7 +260,7 @@ class L extends a.Component {
         let e = this.hasDomElement;
         e && this.props.hideOnClick
             ? this.hide()
-            : !e && (u.Fr || u.v1) && !0 === this.props.clickableOnMobile && this.show();
+            : !e && (c.Fr || c.v1) && !0 === this.props.clickableOnMobile && this.show();
     };
     handleContextMenu = () => {
         this.hide();

@@ -5,8 +5,8 @@ let s = null,
     l = null,
     o = null,
     d = null,
-    u = !1;
-function c(e) {
+    c = !1;
+function u(e) {
     let { error: t } = e;
     s = t;
 }
@@ -22,12 +22,12 @@ class E extends i.Ay.Store {
         return e === o ? l : null;
     }
     isGiftCodeDeliveryReady(e) {
-        return null != e && e === d && u;
+        return null != e && e === d && c;
     }
 }
 let f = new E(r.h, {
-    PREMIUM_PAYMENT_SUBSCRIBE_FAIL: c,
-    PREMIUM_PAYMENT_UPDATE_FAIL: c,
+    PREMIUM_PAYMENT_SUBSCRIBE_FAIL: u,
+    PREMIUM_PAYMENT_UPDATE_FAIL: u,
     PREMIUM_PAYMENT_SUBSCRIBE_SUCCESS: function () {
         _();
     },
@@ -42,10 +42,10 @@ let f = new E(r.h, {
         s = new a.Ey(t);
     },
     SKU_PURCHASE_START: function (e) {
-        ((d = !0 === e.isGift ? (e.loadId ?? null) : null), (u = !1));
+        ((d = !0 === e.isGift ? (e.loadId ?? null) : null), (c = !1));
     },
     SKU_PURCHASE_SUCCESS: function (e) {
-        ((l = e.giftCode), (o = e.skuId), null != e.loadId && e.loadId === d && (u = !0));
+        ((l = e.giftCode), (o = e.skuId), null != e.loadId && e.loadId === d && (c = !0));
     },
     SKU_PURCHASE_FAIL: function (e) {
         s = e.error;
@@ -60,7 +60,7 @@ let f = new E(r.h, {
     },
     USER_PAYMENT_BROWSER_CHECKOUT_DONE: function (e) {
         if (e.loadId !== d) return !1;
-        u = !0;
+        c = !0;
     },
 });
 n.d(t, {}, { A: f });

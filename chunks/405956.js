@@ -8,8 +8,8 @@ function o(e) {
     return null != e.eventName && l.has(e.eventName);
 }
 var d = n(861343),
-    u = n(190443);
-let c = new Set([s.d.Goal, s.d.Save, s.d.EpicSave, s.d.Demolition, s.d.Demolished, s.d.BicycleHit, s.d.FlipReset]);
+    c = n(190443);
+let u = new Set([s.d.Goal, s.d.Save, s.d.EpicSave, s.d.Demolition, s.d.Demolished, s.d.BicycleHit, s.d.FlipReset]);
 class _ {
     gameAxisScoreThreshold = 0.25;
     gameStateTimeline = [];
@@ -54,10 +54,10 @@ class _ {
         return f(this.gameStateTimeline, e).inMatch;
     }
     canAnchorReaction(e) {
-        return null != e.eventName && c.has(e.eventName);
+        return null != e.eventName && u.has(e.eventName);
     }
 }
-let E = { applicationIds: [u.e], create: (e) => new _(e) };
+let E = { applicationIds: [c.e], create: (e) => new _(e) };
 function f(e, t) {
     let n = e.findLast((e) => e.timestamp_ms <= t);
     return (r()(null != n, "bad timeline!"), n);

@@ -12,13 +12,13 @@ n.d(
                 n = arguments.length > 2 ? arguments[2] : void 0,
                 o = i.useContext(a.C).reducedMotion.enabled,
                 d = "function" == typeof e ? () => (0, s.Vj)(e()) : (0, s.Vj)(e),
-                u = d;
+                c = d;
             "animate-always" !== t &&
                 ("respect-motion-settings" !== t || o) &&
-                (u = "function" == typeof d ? () => ({ ...d(), ...l.W }) : { ...d, ...l.W });
-            let c = "function" == typeof u,
-                [_, E, f] = (0, r.useSpring)(u, n);
-            return c || 3 == arguments.length ? [_, E, f] : _;
+                (c = "function" == typeof d ? () => ({ ...d(), ...l.W }) : { ...d, ...l.W });
+            let u = "function" == typeof c,
+                [_, E, f] = (0, r.useSpring)(c, n);
+            return u || 3 == arguments.length ? [_, E, f] : _;
         },
     },
 );

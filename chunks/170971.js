@@ -17,8 +17,8 @@ var i = n(333007),
     l = n(203982),
     o = n(652215),
     d = n(793322),
-    u = n(174768),
-    c = n(186111),
+    c = n(174768),
+    u = n(186111),
     _ = n(114129),
     E = n(442325),
     f = n(716099),
@@ -35,10 +35,10 @@ let C = {
     binds: ["mod+t"],
     comboKeysBindGlobal: !0,
     action: () =>
-        (!u.A.isOpen() || !!u.A.isTabPicker()) &&
+        (!c.A.isOpen() || !!c.A.isTabPicker()) &&
         ((0, A.Z6)("OPEN_CHANNEL_TAB")
             ? !(0, f.k)("keyboard_shortcut") && void 0
-            : (c.A.hasLayers() || (0, d.WU)(), !1)),
+            : (u.A.hasLayers() || (0, d.WU)(), !1)),
 };
 function O(e) {
     (0, A.Z6)("openNewChannelTab") && (0, f.k)(e);

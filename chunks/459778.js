@@ -6,8 +6,8 @@ var i,
     l = (((i = {})[(i.GAME_DISABLED = 1)] = "GAME_DISABLED"), i),
     o = n(665260),
     d = n(501592),
-    u = n(311043),
-    c = n(980822),
+    c = n(311043),
+    u = n(980822),
     _ = n(129230),
     E = n(652215);
 function f(e) {
@@ -22,18 +22,18 @@ function h(e) {
     return 0 === A(e).length;
 }
 function I(e) {
-    return h(u.A.getGame(e));
+    return h(c.A.getGame(e));
 }
 let p = function (e) {
     let { applicationId: t = "", gameId: n, source: i, trackEntryPointImpression: a = !0 } = e,
         l = r.useRef(!1),
-        { gameId: o, gameRecord: d, isLoading: u } = (0, c.A)({ applicationId: t, gameId: n }),
+        { gameId: o, gameRecord: d, isLoading: c } = (0, u.A)({ applicationId: t, gameId: n }),
         h = null != d && !f(d);
     return (
         r.useEffect(() => {
             l.current ||
                 !a ||
-                u ||
+                c ||
                 null == d ||
                 (s()(null != i, "Cannot track a Game Profile Entry Point Impressions without a source."),
                 (function (e, t) {
@@ -47,7 +47,7 @@ let p = function (e) {
                     });
                 })(h, d.id, A(d), i),
                 (l.current = !0));
-        }, [d, h, u, i, a]),
+        }, [d, h, c, i, a]),
         { shouldOpenGameProfile: h, gameId: o }
     );
 };

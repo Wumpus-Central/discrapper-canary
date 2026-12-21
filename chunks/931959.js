@@ -6,18 +6,18 @@ var i = n(435558),
     l = n(283047),
     o = n(617617),
     d = n(927813),
-    u = n(898578),
-    c = n(355097);
+    c = n(898578),
+    u = n(355097);
 let _ = { pendingUsages: [] };
 d.A.Millis.DAY;
 let E = new l.A({
     computeBonus: () => 100,
-    lookupKey: (e) => u.A.getStickerById(e),
+    lookupKey: (e) => c.A.getStickerById(e),
     afterCompute: () => {},
     numFrequentlyItems: 20,
 });
 function f() {
-    u.A.isLoaded && E.compute();
+    c.A.isLoaded && E.compute();
 }
 function A() {
     f();
@@ -34,7 +34,7 @@ class I extends a.Ay.PersistedStore {
     static displayName = "StickersPersistedStore";
     static persistKey = "StickersPersistedStoreV2";
     initialize(e) {
-        (this.waitFor(u.A, o.A), null != e && (_ = e), this.syncWith([u.A], A), this.syncWith([o.A], h));
+        (this.waitFor(c.A, o.A), null != e && (_ = e), this.syncWith([c.A], A), this.syncWith([o.A], h));
     }
     getState() {
         return _;
@@ -59,7 +59,7 @@ let p = new I(s.h, {
             settings: { type: t },
             wasSaved: n,
         } = e;
-        if (t !== c.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n) return !1;
+        if (t !== u.oD.FRECENCY_AND_FAVORITES_SETTINGS || !n) return !1;
         _.pendingUsages = [];
     },
 });

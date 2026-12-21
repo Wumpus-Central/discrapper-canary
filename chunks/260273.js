@@ -1,4 +1,4 @@
-n.d(t, { rc: () => d, iz: () => o, p5: () => u });
+n.d(t, { rc: () => d, iz: () => o, p5: () => c });
 var i = n(120700),
     r = n(652215);
 let a = {
@@ -26,7 +26,7 @@ let o = {},
         unifiedCheckoutFlow: void 0,
         tenantParamsMap: {},
     };
-function u(e, t, n) {
+function c(e, t, n) {
     return {
         ...n,
         getTenantParams: (e) => t().tenantParamsMap[e],

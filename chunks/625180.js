@@ -5,7 +5,7 @@ var i = n(991690),
     l = n(574172),
     o = n(456006),
     d = n(652215);
-let u = {
+let c = {
     ...o,
     launchFrame: async function (e) {
         let t = (0, a.zd)();
@@ -16,4 +16,4 @@ let u = {
         return (t === d.BRT.POPOUT && null == e.hostWindowKey && (0, r.A)(), n);
     },
 };
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

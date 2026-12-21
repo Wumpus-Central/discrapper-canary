@@ -35,7 +35,7 @@ class d {
     static fromMinutes = (e) => new d(0, e);
     static fromHours = (e) => new d(e);
 }
-class u {
+class c {
     timestampProducer;
     startTime = void 0;
     timePassed = 0;
@@ -73,11 +73,11 @@ class u {
         return null != this.startTime;
     }
     static startNew() {
-        let e = new u();
+        let e = new c();
         return (e.start(), e);
     }
 }
-var c =
+var u =
     (((i = {}).NONE = "NONE"),
     (i.SECONDS = "SECONDS"),
     (i.MINUTES = "MINUTES"),
@@ -149,15 +149,15 @@ n.d(
         },
         TF: o,
         Ul: f,
-        W0: u,
+        W0: c,
         eZ: _,
-        pJ: c,
+        pJ: u,
         tB: l,
         w6: class {
             stopwatch;
             state;
             constructor(e, t = o) {
-                ((this.stopwatch = new u(t)), (this.state = e), this.stopwatch.toggle(e));
+                ((this.stopwatch = new c(t)), (this.state = e), this.stopwatch.toggle(e));
             }
             set value(e) {
                 (this.stopwatch.toggle(e), (this.state = e));

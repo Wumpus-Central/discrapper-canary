@@ -6,8 +6,8 @@ var i = n(855986),
     l = n(311043),
     o = n(1087);
 let d = null,
-    u = 0,
-    c = new Set(),
+    c = 0,
+    u = new Set(),
     _ = [];
 function E(e) {
     let { session: t, status: n, startedAt: i, endedAt: r } = e,
@@ -26,10 +26,10 @@ function E(e) {
 }
 function f(e, t) {
     if (!(0, o.w4)(e) || null == t || t !== d?.session) return !1;
-    (c.add(e.id), A());
+    (u.add(e.id), A());
 }
 function A() {
-    (u++, _.push(null == d ? null : E(d)));
+    (c++, _.push(null == d ? null : E(d)));
 }
 class h extends i.Ay.Store {
     initialize() {
@@ -39,7 +39,7 @@ class h extends i.Ay.Store {
         return null == d ? null : E(d);
     }
     getSessionVersion() {
-        return u;
+        return c;
     }
     takeSessionUpdates() {
         let e = _;
@@ -54,7 +54,7 @@ let I = new h(r.h, {
         let { session: t } = e,
             n = (0, s.l)();
         (d?.status === "active" && ((d = { ...d, status: "ended", endedAt: n }), A()),
-            (c = new Set(E((d = { session: t, status: "active", startedAt: n })).clip_ids)),
+            (u = new Set(E((d = { session: t, status: "active", startedAt: n })).clip_ids)),
             A());
     },
     CLIPS_SESSION_STOP: function () {
@@ -67,7 +67,7 @@ let I = new h(r.h, {
     },
     CLIPS_DELETE_CLIP: function (e) {
         let { id: t } = e;
-        if (!c.delete(t)) return !1;
+        if (!u.delete(t)) return !1;
         A();
     },
     CLIPS_PROMOTE_CLIP_CANDIDATE: function (e) {
@@ -79,7 +79,7 @@ let I = new h(r.h, {
         return f(t, n);
     },
     LOGOUT: function () {
-        ((d = null), c.clear(), (_ = []), A());
+        ((d = null), u.clear(), (_ = []), A());
     },
 });
 n.d(t, {}, { A: I });

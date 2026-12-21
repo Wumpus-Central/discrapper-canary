@@ -18,8 +18,8 @@ var i,
     l = n(856793),
     o = n(792673),
     d = n(554146),
-    u = n(741384),
-    c = n(822571),
+    c = n(741384),
+    u = n(822571),
     _ = n(92551),
     E = n(256787),
     f = n(852218),
@@ -69,13 +69,13 @@ function y(e) {
 function L(e, t, n, i, r) {
     let s = a.j.DESKTOP,
         d = e.filter((e) => e.platform === s && !v(e)),
-        u = new Map();
+        c = new Map();
     for (let e of d) {
         let t = e.component_type,
-            n = u.get(t) ?? [];
-        (n.push(e), u.set(t, n));
+            n = c.get(t) ?? [];
+        (n.push(e), c.set(t, n));
     }
-    return Array.from(u.values()).flatMap((e) => {
+    return Array.from(c.values()).flatMap((e) => {
         let a = e.filter((e) =>
             (function (e, t, n) {
                 if (null == e.premium_type) return !1;
@@ -112,15 +112,15 @@ function b(e, t, n) {
     return e.filter((e) => e.platform === i && !v(e)).map((e) => P(e, t, n));
 }
 function D(e) {
-    return (0, p.ii)(u.m, e.properties);
+    return (0, p.ii)(c.m, e.properties);
 }
 function v(e) {
     return D(e).isDefaultBase;
 }
 function P(e, t, n) {
-    let i = (0, A.v)((0, p.ii)(u.m, e.properties), t),
+    let i = (0, A.v)((0, p.ii)(c.m, e.properties), t),
         r = C(n);
-    return new c.A({
+    return new u.A({
         id: e.id,
         componentType: e.component_type,
         properties: i,

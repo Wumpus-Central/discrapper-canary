@@ -5,11 +5,11 @@ var i,
     l = n(964486),
     o = n(453903),
     d = n(44808),
-    u = n(38568),
-    c = (((i = c || {}).NONE = "1"), (i.TRANSLATE = "2"), (i.SCALE = "3"), (i.FADE = "4"), i);
+    c = n(38568),
+    u = (((i = u || {}).NONE = "1"), (i.TRANSLATE = "2"), (i.SCALE = "3"), (i.FADE = "4"), i);
 let _ = Object.freeze({ 2: d.m.Types.TRANSLATE, 3: d.m.Types.SCALE, 4: d.m.Types.FADE });
 class E extends a.Component {
-    static Animation = c;
+    static Animation = u;
     ref = a.createRef();
     render() {
         let {
@@ -21,8 +21,8 @@ class E extends a.Component {
             fixed: s,
             useRawTargetDimensions: l,
             onShiftClick: d,
-            positionKey: u,
-            popoutKey: c,
+            positionKey: c,
+            popoutKey: u,
             preload: _,
             loadingComponent: E,
             disablePointerEvents: f,
@@ -72,8 +72,8 @@ class E extends a.Component {
             onRequestOpen: n,
             onRequestClose: i,
             onShiftClick: d,
-            positionKey: u,
-            popoutKey: c,
+            positionKey: c,
+            popoutKey: u,
             disablePointerEvents: f,
             ignoreModalClicks: A,
             scrollBehavior: h,
@@ -100,7 +100,7 @@ function f(e) {
     let { renderPopout: t, ...n } = e,
         i = a.useRef(null),
         [o, d] = a.useState(0);
-    function c() {
+    function u() {
         return (
             (async function () {
                 if (!_.current) {
@@ -126,13 +126,13 @@ function f(e) {
     function f() {
         let e = i.current?.ref?.current?.domElementRef?.current,
             t = Math.max(100, null == e ? 100 : e.offsetWidth - 20);
-        return (0, r.jsx)("div", { className: u.w, style: { width: t }, children: (0, r.jsx)(s.y, {}) });
+        return (0, r.jsx)("div", { className: c.w, style: { width: t }, children: (0, r.jsx)(s.y, {}) });
     }
-    let [A, h] = a.useState(() => c),
-        I = a.useRef(c);
+    let [A, h] = a.useState(() => u),
+        I = a.useRef(u);
     return (
         a.useEffect(() => {
-            I.current = c;
+            I.current = u;
         }),
         a.useEffect(() => {
             _.current
@@ -144,4 +144,4 @@ function f(e) {
         (0, r.jsx)(E, { ref: i, ...n, renderPopout: A })
     );
 }
-((f.Animation = c), n.d(t, {}, { Q: f, Y: E }));
+((f.Animation = u), n.d(t, {}, { Q: f, Y: E }));

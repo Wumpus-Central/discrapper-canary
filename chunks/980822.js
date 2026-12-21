@@ -10,8 +10,8 @@ n.d(
                 s = (0, r.h)(null == n ? t : void 0),
                 l = null == n && null != t && null == s,
                 o = i.useMemo(() => (null != n ? n : null == s ? null : s.getCanonicalGameId()), [n, s]),
-                { data: d, isLoading: u } = (0, a.I)(o);
-            return { gameId: o, gameRecord: d ?? null, isLoading: l || u };
+                { data: d, isLoading: c } = (0, a.I)(o);
+            return { gameId: o, gameRecord: d ?? null, isLoading: l || c };
         },
     },
 );

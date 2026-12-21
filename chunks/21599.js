@@ -7,14 +7,14 @@ let s = "event",
 function d(e) {
     return "string" == typeof e && a.default.isProbablyAValidSnowflake(e) ? e : void 0;
 }
-function u(e) {
+function c(e) {
     let { baseCode: t, guildScheduledEventId: n, targetChannelId: r, targetMessageId: a } = e,
         d = {};
     (null != n && (d[s] = n), null != r && ((d[l] = r), null != a && (d[o] = a)));
-    let u = i.As(d);
-    return "" === u ? t : `${t}?${u}`;
+    let c = i.As(d);
+    return "" === c ? t : `${t}?${c}`;
 }
-function c(e) {
+function u(e) {
     let [t] = e.split("?");
     return t;
 }
@@ -23,10 +23,10 @@ n.d(
     {},
     {
         LO: d,
-        WU: u,
+        WU: c,
         _U: function (e, t) {
             if (null == t) return;
-            let n = c(e);
+            let n = u(e);
             return `${t}:${n}`;
         },
         fB: function (e, t) {
@@ -38,20 +38,20 @@ n.d(
             } catch (t) {
                 return e;
             }
-            let c = (0, r.p)(n[s]),
+            let u = (0, r.p)(n[s]),
                 _ = d((0, r.p)(n[l])),
                 E = null != _ ? d((0, r.p)(n[o])) : void 0;
-            return u({ baseCode: e, guildScheduledEventId: c, targetChannelId: _, targetMessageId: E });
+            return c({ baseCode: e, guildScheduledEventId: u, targetChannelId: _, targetMessageId: E });
         },
-        m0: c,
+        m0: u,
         y$: function (e) {
             let [t, n] = e.split("?");
             if (null == n) return { baseCode: t };
             let a = i.qg(n),
-                u = (0, r.p)(a[s]),
-                c = d((0, r.p)(a[l])),
-                _ = null != c ? d((0, r.p)(a[o])) : void 0;
-            return { baseCode: t, guildScheduledEventId: u, targetChannelId: c, targetMessageId: _ };
+                c = (0, r.p)(a[s]),
+                u = d((0, r.p)(a[l])),
+                _ = null != u ? d((0, r.p)(a[o])) : void 0;
+            return { baseCode: t, guildScheduledEventId: c, targetChannelId: u, targetMessageId: _ };
         },
         ys: function (e) {
             let t = e.indexOf("?");

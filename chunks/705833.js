@@ -11,19 +11,19 @@ let o = (0, n(945810).mj)({
         variations: { 1: { enabled: !0 } },
     }),
     d = 14 * s.A.Millis.DAY,
-    u = Object.freeze([]),
-    c = {},
+    c = Object.freeze([]),
+    u = {},
     _ = {};
 class E extends r.Ay.Store {
     static displayName = "FalsePositiveStore";
     getFpMessageInfo(e) {
-        return c[e];
+        return u[e];
     }
     getChannelFpInfo(e) {
-        return _[e] ?? u;
+        return _[e] ?? c;
     }
     canSubmitFpReport(e) {
-        let t = c[e];
+        let t = u[e];
         return null != t && !t.reportSubmit && l.default.age(t.messageId) < d;
     }
     get validContentScanVersion() {
@@ -34,23 +34,23 @@ class E extends r.Ay.Store {
 }
 let f = new E(a.h, {
     LOGOUT: function () {
-        ((c = {}), (_ = {}));
+        ((u = {}), (_ = {}));
     },
     CONNECTION_OPEN: function (e) {
         let { explicitContentScanVersion: t } = e;
-        ((i = t), (c = {}), (_ = {}));
+        ((i = t), (u = {}), (_ = {}));
     },
     MESSAGE_EXPLICIT_CONTENT_FP_CREATE: function (e) {
         let { messageId: t, channelId: n, attachments: i } = e,
             r = { messageId: t, channelId: n, attachments: i, reportSubmit: !1 },
-            a = _[n] ?? u;
-        ((_[n] = [...a, r]), (c[t] = r));
+            a = _[n] ?? c;
+        ((_[n] = [...a, r]), (u[t] = r));
     },
     MESSAGE_EXPLICIT_CONTENT_FP_SUBMIT: function (e) {
         let { messageId: t, channelId: n } = e,
             i = _[n];
         null != i &&
             ((_[n] = i.map((e) => (e.messageId === t ? { ...e, reportSubmit: !0 } : e))),
-            (c[t] = { ...c[t], reportSubmit: !0 }));
+            (u[t] = { ...u[t], reportSubmit: !0 }));
     },
 });

@@ -6,12 +6,12 @@ var i = n(923457),
     o = n(287809);
 n(975214);
 var d = n(750714);
-let u = {
+let c = {
         [d.Je.DISABLED.valueOf()]: r.TO.SHOW,
         [d.Je.NON_FRIENDS.valueOf()]: r.TO.SHOW,
         [d.Je.FRIENDS_AND_NON_FRIENDS.valueOf()]: r.TO.BLOCK,
     },
-    c = {
+    u = {
         [d.Je.DISABLED.valueOf()]: r.TO.SHOW,
         [d.Je.NON_FRIENDS.valueOf()]: r.TO.BLOCK,
         [d.Je.FRIENDS_AND_NON_FRIENDS.valueOf()]: r.TO.BLOCK,
@@ -46,7 +46,7 @@ function f(e) {
                 let { isDm: t = !1, isFriend: n = !1 } = e;
                 if (!t) return r.TO.SHOW;
                 let i = l.cj.getSetting();
-                return n ? u[i] : c[i];
+                return n ? c[i] : u[i];
             })({ isDm: n, isFriend: d });
 }
 function A(e) {

@@ -8,12 +8,12 @@ n.d(t, {
     gB: () => eo,
     IV: () => eh,
     h$: () => em,
-    RE: () => eu,
+    RE: () => ec,
     Cz: () => ei,
     RD: () => ea,
     FH: () => ep,
     cb: () => eI,
-    rh: () => ec,
+    rh: () => eu,
     Or: () => eg,
     ue: () => eT,
     JJ: () => eE,
@@ -26,8 +26,8 @@ var i,
     o = n(73153);
 n(398590);
 var d = n(627784),
-    u = n(865116),
-    c = n(39418);
+    c = n(865116),
+    u = n(39418);
 n(250953);
 var _ = n(976860),
     E = n(38145),
@@ -298,8 +298,8 @@ class k {
             bundled_products: l,
             variants: o,
             base_variant_name: d,
-            base_variant_sku_id: u,
-            variant_label: c,
+            base_variant_sku_id: c,
+            variant_label: u,
             variant_value: _,
             purchased_at: E,
             purchase_type: f,
@@ -323,8 +323,8 @@ class k {
             googleSkuIds: h.google_sku_ids,
             eligibleOffers: h.eligible_offers,
             baseVariantName: d,
-            baseVariantSkuId: u,
-            variantLabel: c,
+            baseVariantSkuId: c,
+            variantLabel: u,
             variantValue: _,
             purchaseType: f,
             purchasedAt: null != E ? new Date(E) : E,
@@ -661,7 +661,7 @@ function es(e, t) {
 async function el(e, t, n) {
     o.h.dispatch({ type: "COLLECTIBLES_CATEGORIES_FETCH", options: e ?? {} });
     let i = (0, ee.ao)(e),
-        r = u.Ay.get("shop_show_debug_overlay");
+        r = c.Ay.get("shop_show_debug_overlay");
     (e?.logPerf &&
         (0, Z.z)({
             sessionId: n?.sessionId,
@@ -685,7 +685,7 @@ async function el(e, t, n) {
             o.h.dispatch({ type: "COLLECTIBLES_CATEGORIES_FETCH_SUCCESS", categories: O.fromServer(a.body), noOp: t }));
     } catch (t) {
         let e = new d.LG(t);
-        ((0, c.o)(e),
+        ((0, u.o)(e),
             o.h.dispatch({ type: "COLLECTIBLES_CATEGORIES_FETCH_FAILURE", error: e }),
             r && m(`fetchCollectiblesCategories failed: ${e.message}`));
     }
@@ -693,7 +693,7 @@ async function el(e, t, n) {
 async function eo() {
     if (T.A.isFetching) return;
     o.h.dispatch({ type: "COLLECTIBLES_PURCHASES_FETCH" });
-    let e = u.Ay.get("shop_show_debug_overlay");
+    let e = c.Ay.get("shop_show_debug_overlay");
     e && m("fetchCollectiblesPurchases started");
     try {
         let t = {
@@ -708,7 +708,7 @@ async function eo() {
     } catch (n) {
         let t = new d.LG(n);
         throw (
-            (0, c.o)(t),
+            (0, u.o)(t),
             e && m(`fetchCollectiblesPurchases failed: ${t.message}`),
             o.h.dispatch({ type: "COLLECTIBLES_PURCHASES_FETCH_FAILURE", error: t }),
             t
@@ -730,14 +730,14 @@ async function ed(e, t) {
         });
     } catch (n) {
         let t = new d.LG(n);
-        ((0, c.o)(t),
+        ((0, u.o)(t),
             o.h.dispatch({ type: "COLLECTIBLES_PRODUCT_FETCH_FAILURE", skuId: e, error: t, endedAt: Date.now() }));
     }
 }
-async function eu(e, t) {
+async function ec(e, t) {
     I.A.isFetchingProduct(e) || I.A.isProductFetchBackedOff(e) || (await ed(e, t));
 }
-function ec(e) {
+function eu(e) {
     let t = Date.now();
     for (let n of (0, S.XS)([e]))
         null == I.A.getProduct(n.skuId) &&
@@ -763,7 +763,7 @@ async function eE(e, t) {
             })
         ).body.valid;
     } catch (e) {
-        return ((0, c.o)(new d.LG(e)), !1);
+        return ((0, u.o)(new d.LG(e)), !1);
     }
 }
 async function ef(e) {
@@ -775,7 +775,7 @@ async function ef(e) {
         let e = await l.Bo.get({ url: x.Rsh.COLLECTIBLES_MARKETING, query: n, rejectWithError: !0 });
         o.h.dispatch({ type: "COLLECTIBLES_MARKETING_FETCH_SUCCESS", marketings: v.fromServer(e.body) });
     } catch (e) {
-        ((0, c.o)(new d.LG(e)), o.h.dispatch({ type: "COLLECTIBLES_MARKETING_FETCH_FAILURE" }));
+        ((0, u.o)(new d.LG(e)), o.h.dispatch({ type: "COLLECTIBLES_MARKETING_FETCH_FAILURE" }));
     }
 }
 let eA = 10 * h.A.Millis.SECOND;
@@ -799,7 +799,7 @@ async function eh() {
             },
         });
     } catch (e) {
-        ((0, c.o)(new d.LG(e)), o.h.dispatch({ type: "COLLECTIBLES_SEQUENCED_OFFERS_FETCH_FAILURE" }));
+        ((0, u.o)(new d.LG(e)), o.h.dispatch({ type: "COLLECTIBLES_SEQUENCED_OFFERS_FETCH_FAILURE" }));
     }
 }
 function eI(e, t) {
@@ -860,7 +860,7 @@ async function em(e, t, n) {
             o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_SUCCESS", tab: e, shopHome: J.fromServer(r.body) }));
     } catch (n) {
         let t = new d.LG(n);
-        ((0, c.o)(t), o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_FAILURE", tab: e, error: t }));
+        ((0, u.o)(t), o.h.dispatch({ type: "COLLECTIBLES_SHOP_HOME_FETCH_FAILURE", tab: e, error: t }));
     }
 }
 function eg(e) {

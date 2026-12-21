@@ -5,19 +5,19 @@ var i = n(855986),
     l = n(71393),
     o = n(287809),
     d = n(652215);
-let u = [],
-    c = {},
+let c = [],
+    u = {},
     _ = {};
 function E(e) {
-    let t = u.indexOf(e);
+    let t = c.indexOf(e);
     if (t > -1) {
-        let n = [...u];
-        return (n.splice(t, 1), (u = n), delete c[e], delete _[e], !0);
+        let n = [...c];
+        return (n.splice(t, 1), (c = n), delete u[e], delete _[e], !0);
     }
     return !1;
 }
 function f(e) {
-    return !(e === d.ME || u.includes(e)) && ((u = [...u, e]), !0);
+    return !(e === d.ME || c.includes(e)) && ((c = [...c, e]), !0);
 }
 function A(e, t) {
     null == t ? delete _[e] : (_[e] = t);
@@ -28,10 +28,10 @@ class h extends i.Ay.Store {
         this.waitFor(s.Ay, l.A, o.default);
     }
     lurkingGuildIds() {
-        return u;
+        return c;
     }
     mostRecentLurkedGuildId() {
-        return 0 === u.length ? null : u[u.length - 1];
+        return 0 === c.length ? null : c[c.length - 1];
     }
     isLurking(e) {
         let t = l.A.getGuild(e);
@@ -44,12 +44,12 @@ class h extends i.Ay.Store {
         return null == e ? null : (_[e] ?? null);
     }
     getLoadId(e) {
-        return null != e ? c[e] : null;
+        return null != e ? u[e] : null;
     }
 }
 let I = new h(r.h, {
     CONNECTION_OPEN: function () {
-        ((u = l.A.getGuildsArray()
+        ((c = l.A.getGuildsArray()
             .filter((e) => (0, a.DG)(e))
             .map((e) => e.id)),
             (_ = {}));
@@ -57,7 +57,7 @@ let I = new h(r.h, {
     GUILD_JOIN: function (e) {
         let { guildId: t, lurker: n, source: i, directoryChannelId: r, loadId: a } = e;
         if (n) {
-            switch ((f(t), null != a && (c[t] = a), i)) {
+            switch ((f(t), null != a && (u[t] = a), i)) {
                 case d.Q4z.MOBILE_GUILD_DISCOVERY:
                     A(t, { type: d.Q4z.MOBILE_GUILD_DISCOVERY });
                     break;
@@ -77,7 +77,7 @@ let I = new h(r.h, {
     GUILD_STOP_LURKING: function (e) {
         let t,
             { ignoredGuildIds: n } = e;
-        return ((t = new Set([...(n ?? [])])), [...u].reduce((e, n) => (t.has(n) ? e : E(n) || e), !1));
+        return ((t = new Set([...(n ?? [])])), [...c].reduce((e, n) => (t.has(n) ? e : E(n) || e), !1));
     },
     GUILD_STOP_LURKING_FAILURE: function (e) {
         let { lurkingGuildId: t, lurkingSource: n } = e;
@@ -85,15 +85,15 @@ let I = new h(r.h, {
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        return !!(null != t.joined_at && u.includes(t.id)) && (E(t.id), !0);
+        return !!(null != t.joined_at && c.includes(t.id)) && (E(t.id), !0);
     },
     GUILD_DELETE: function (e) {
         let { guild: t } = e;
-        return !!u.includes(t.id) && (E(t.id), !0);
+        return !!c.includes(t.id) && (E(t.id), !0);
     },
     GUILD_MEMBER_ADD: function (e) {
         let { guildId: t, joinedAt: n, user: i } = e;
-        return i.id === o.default.getCurrentUser()?.id && null != n && !!u.includes(t) && (E(t), !0);
+        return i.id === o.default.getCurrentUser()?.id && null != n && !!c.includes(t) && (E(t), !0);
     },
 });
 n.d(t, {}, { A: I });

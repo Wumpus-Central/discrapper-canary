@@ -50,8 +50,8 @@ class d extends s.G {
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);
     }
 }
-let u = new d();
-var c = n(813827);
+let c = new d();
+var u = n(813827);
 class _ extends s.G {
     constructor() {
         super("discord_protos.discord_notifications.v1.UserNotificationSettings", [
@@ -287,7 +287,7 @@ let h = new A();
 class I extends s.G {
     constructor() {
         super("discord_protos.discord_notifications.v1.DeclarativeSettings", [
-            { no: 1, name: "versions", kind: "message", T: () => c.u },
+            { no: 1, name: "versions", kind: "message", T: () => u.u },
             { no: 2, name: "values", kind: "map", K: 13, V: { kind: "message", T: () => g } },
         ]);
     }
@@ -306,7 +306,7 @@ class I extends s.G {
             let [t, r] = e.tag();
             switch (t) {
                 case 1:
-                    a.versions = c.u.internalBinaryRead(e, e.uint32(), n, a.versions);
+                    a.versions = u.u.internalBinaryRead(e, e.uint32(), n, a.versions);
                     break;
                 case 2:
                     this.binaryReadMap2(a.values, e, n);
@@ -345,7 +345,7 @@ class I extends s.G {
     }
     internalBinaryWrite(e, t, n) {
         for (let r of (e.versions &&
-            c.u.internalBinaryWrite(e.versions, t.tag(1, i.O0.LengthDelimited).fork(), n).join(),
+            u.u.internalBinaryWrite(e.versions, t.tag(1, i.O0.LengthDelimited).fork(), n).join(),
         Object.keys(e.values)))
             (t.tag(2, i.O0.LengthDelimited).fork().tag(1, i.O0.Varint).uint32(parseInt(r)),
                 t.tag(2, i.O0.LengthDelimited).fork(),
@@ -407,7 +407,7 @@ class T extends s.G {
             { no: 1, name: "suppress_everyone", kind: "scalar", T: 8 },
             { no: 2, name: "message_notifications", kind: "scalar", T: 13 },
             { no: 3, name: "mobile_push", kind: "scalar", T: 8 },
-            { no: 4, name: "mute", kind: "message", T: () => u },
+            { no: 4, name: "mute", kind: "message", T: () => c },
             { no: 5, name: "channel_overrides", kind: "message", repeat: 1, T: () => C },
             { no: 6, name: "suppress_roles", kind: "scalar", T: 8 },
             { no: 7, name: "version", kind: "scalar", T: 13 },
@@ -450,7 +450,7 @@ class T extends s.G {
                     a.mobilePush = e.bool();
                     break;
                 case 4:
-                    a.mute = u.internalBinaryRead(e, e.uint32(), n, a.mute);
+                    a.mute = c.internalBinaryRead(e, e.uint32(), n, a.mute);
                     break;
                 case 5:
                     a.channelOverrides.push(C.internalBinaryRead(e, e.uint32(), n));
@@ -484,7 +484,7 @@ class T extends s.G {
         (!1 !== e.suppressEveryone && t.tag(1, i.O0.Varint).bool(e.suppressEveryone),
             0 !== e.messageNotifications && t.tag(2, i.O0.Varint).uint32(e.messageNotifications),
             !1 !== e.mobilePush && t.tag(3, i.O0.Varint).bool(e.mobilePush),
-            e.mute && u.internalBinaryWrite(e.mute, t.tag(4, i.O0.LengthDelimited).fork(), n).join());
+            e.mute && c.internalBinaryWrite(e.mute, t.tag(4, i.O0.LengthDelimited).fork(), n).join());
         for (let r = 0; r < e.channelOverrides.length; r++)
             C.internalBinaryWrite(e.channelOverrides[r], t.tag(5, i.O0.LengthDelimited).fork(), n).join();
         (!1 !== e.suppressRoles && t.tag(6, i.O0.Varint).bool(e.suppressRoles),
@@ -502,7 +502,7 @@ class N extends s.G {
         super("discord_protos.discord_notifications.v1.ChannelNotificationSettings", [
             { no: 1, name: "channel_id", kind: "scalar", T: 6 },
             { no: 7, name: "message_notifications", kind: "scalar", T: 13 },
-            { no: 3, name: "mute", kind: "message", T: () => u },
+            { no: 3, name: "mute", kind: "message", T: () => c },
             { no: 4, name: "collapsed", kind: "scalar", T: 8 },
         ]);
     }
@@ -527,7 +527,7 @@ class N extends s.G {
                     a.messageNotifications = e.uint32();
                     break;
                 case 3:
-                    a.mute = u.internalBinaryRead(e, e.uint32(), n, a.mute);
+                    a.mute = c.internalBinaryRead(e, e.uint32(), n, a.mute);
                     break;
                 case 4:
                     a.collapsed = e.bool();
@@ -545,7 +545,7 @@ class N extends s.G {
     internalBinaryWrite(e, t, n) {
         ("0" !== e.channelId && t.tag(1, i.O0.Bit64).fixed64(e.channelId),
             0 !== e.messageNotifications && t.tag(7, i.O0.Varint).uint32(e.messageNotifications),
-            e.mute && u.internalBinaryWrite(e.mute, t.tag(3, i.O0.LengthDelimited).fork(), n).join(),
+            e.mute && c.internalBinaryWrite(e.mute, t.tag(3, i.O0.LengthDelimited).fork(), n).join(),
             !1 !== e.collapsed && t.tag(4, i.O0.Varint).bool(e.collapsed));
         let r = n.writeUnknownFields;
         return (!1 !== r && (!0 == r ? i.f$.onWrite : r)(this.typeName, e, t), t);

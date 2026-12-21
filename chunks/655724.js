@@ -10,7 +10,7 @@ n.d(
     {},
     {
         B: function (e) {
-            let { userId: t, channel: n, onAction: u, variant: c = "primary" } = e,
+            let { userId: t, channel: n, onAction: c, variant: u = "primary" } = e,
                 _ = (0, s.u)(t, n),
                 [E, f] = (0, l.A)(t, n.id);
             return null == _
@@ -22,10 +22,10 @@ n.d(
                       asContainer: !0,
                       children: (0, i.jsx)(a.$, {
                           text: d.intl.string(o.default.DKHhec),
-                          variant: c,
+                          variant: u,
                           size: "sm",
                           onClick: () => {
-                              (_.handleRequestToStream({ analyticsLocation: "request to stream button" }), u?.());
+                              (_.handleRequestToStream({ analyticsLocation: "request to stream button" }), c?.());
                           },
                           fullWidth: !0,
                           disabled: E,

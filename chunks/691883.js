@@ -10,7 +10,7 @@ var s = n(855986),
     l = n(765682),
     o = n(652215);
 let d = { permissionStates: {} };
-class u extends s.Ay.DeviceSettingsStore {
+class c extends s.Ay.DeviceSettingsStore {
     static displayName = "NativePermissionStore";
     static persistKey = "NativePermissionsStore";
     constructor() {
@@ -35,9 +35,9 @@ class u extends s.Ay.DeviceSettingsStore {
                 i.default.track(o.HAw.PERMISSIONS_ACKED, { type: n, action: t, previous_action: a ?? l.hL.NONE }));
     }
 }
-var c = n(146587);
+var u = n(146587);
 class _ {
-    storage = new u();
+    storage = new c();
     async requestAuthorization(e, t, n) {
         if ("function" != typeof t) throw Error(`requestAuthorization: Was provided with not a function for ${e}.`);
         i.default.track(o.HAw.PERMISSIONS_REQUESTED, { type: e });
@@ -55,22 +55,22 @@ class _ {
         return this.hasPermissionCore(e, n);
     }
     showAlert(e) {
-        let t = `${c.intl.string(c.t["68G7fD"])}. ${c.intl.string(c.t["5Jvu1R"])}`,
+        let t = `${u.intl.string(u.t["68G7fD"])}. ${u.intl.string(u.t["5Jvu1R"])}`,
             n = {
                 [l.iL.CAMERA]: t,
                 [l.iL.HEADSET_CAMERA]: t,
-                [l.iL.AUDIO]: `${c.intl.string(c.t.xisTfe)}. ${c.intl.string(c.t["5Jvu1R"])}`,
-                [l.iL.PHOTOS]: `${c.intl.string(c.t.jQHU4M)}. ${c.intl.string(c.t["5Jvu1R"])}`,
-                [l.iL.INPUT_MONITORING]: `${c.intl.string(c.t.UIBqsS)}. ${c.intl.string(c.t["5Jvu1R"])}`,
-                [l.iL.CONTACTS]: `${c.intl.string(c.t.kTtf7o)}. ${c.intl.string(c.t["5Jvu1R"])}`,
+                [l.iL.AUDIO]: `${u.intl.string(u.t.xisTfe)}. ${u.intl.string(u.t["5Jvu1R"])}`,
+                [l.iL.PHOTOS]: `${u.intl.string(u.t.jQHU4M)}. ${u.intl.string(u.t["5Jvu1R"])}`,
+                [l.iL.INPUT_MONITORING]: `${u.intl.string(u.t.UIBqsS)}. ${u.intl.string(u.t["5Jvu1R"])}`,
+                [l.iL.CONTACTS]: `${u.intl.string(u.t.kTtf7o)}. ${u.intl.string(u.t["5Jvu1R"])}`,
             }[e];
         null != n &&
             this.openAlertModal({
-                title: c.intl.string(c.t.u1Gxpu),
+                title: u.intl.string(u.t.u1Gxpu),
                 body: n,
                 onConfirm: () => this.openSettings(e),
-                cancelText: c.intl.string(c.t["ETE/oC"]),
-                confirmText: c.intl.string(c.t["XgZk+u"]),
+                cancelText: u.intl.string(u.t["ETE/oC"]),
+                confirmText: u.intl.string(u.t["XgZk+u"]),
             });
     }
     static defaultNativePermissionsRequestOptions(e) {

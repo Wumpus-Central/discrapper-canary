@@ -3,8 +3,8 @@ var r = n(477900);
 n(582128);
 var i = n(298072),
     l = n(623373),
-    s = n(844477),
-    a = n(561769),
+    a = n(844477),
+    s = n(561769),
     u = n(953546),
     o = n(758836);
 function c(e) {
@@ -13,10 +13,10 @@ function c(e) {
             selectedProduct: n,
             badgeOverride: i,
             className: l,
-            prioritizedCurrency: a,
+            prioritizedCurrency: s,
             tabIndex: c,
         } = e,
-        d = (0, u.$6)({ productRecord: t, selectedProduct: n, prioritizedCurrency: a, skipGenericPromoBadge: !0 }),
+        d = (0, u.$6)({ productRecord: t, selectedProduct: n, prioritizedCurrency: s, skipGenericPromoBadge: !0 }),
         p =
             null != i
                 ? (function (e, t) {
@@ -33,15 +33,15 @@ function c(e) {
                       }
                   })(i, d)
                 : d.at(0);
-    return null == p ? null : (0, r.jsx)(s.A, { badge: p, className: l, tabIndex: c });
+    return null == p ? null : (0, r.jsx)(a.A, { badge: p, className: l, tabIndex: c });
 }
 n.d(
     t,
     {},
     {
         A: function (e) {
-            let { skuId: t, badgeOverride: n, className: s, prioritizedCurrency: u, tabIndex: o } = e,
-                d = (0, a.Vm)(t),
+            let { skuId: t, badgeOverride: n, className: a, prioritizedCurrency: u, tabIndex: o } = e,
+                d = (0, s.Vm)(t),
                 p = (0, i.Q)(d);
             if (null == d || d.hideBadge) return null;
             let f = (0, l.rb)(d, p);
@@ -49,7 +49,7 @@ n.d(
                 productRecord: d,
                 selectedProduct: f,
                 badgeOverride: n,
-                className: s,
+                className: a,
                 prioritizedCurrency: u,
                 tabIndex: o,
             });

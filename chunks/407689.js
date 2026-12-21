@@ -6,12 +6,12 @@ var i,
     l = n(499979),
     o = n(73153),
     d = (((i = {}).FORUM_CHANNEL = "forum_channel"), i),
-    u =
+    c =
         (((r = {})[(r.IMMEDIATE = 0)] = "IMMEDIATE"),
         (r[(r.IMMEDIATE_WITH_COOLDOWN = 1)] = "IMMEDIATE_WITH_COOLDOWN"),
         (r[(r.IMMEDIATE_WITH_DELAY = 2)] = "IMMEDIATE_WITH_DELAY"),
         r);
-class c {
+class u {
     seenIntervals;
     constructor() {
         this.seenIntervals = [];
@@ -52,7 +52,7 @@ n.d(
     t,
     {},
     {
-        Ao: u,
+        Ao: c,
         id: class {
             trackedFeedItems;
             _lastFlushTimeMillis;
@@ -126,7 +126,7 @@ n.d(
                 (this.onFeedItemUnseen?.(i, r), this.maybeFlushSeenItems());
             };
             getTrackedFeedItem = (e) => (
-                null == this.trackedFeedItems[e] && (this.trackedFeedItems[e] = new c()),
+                null == this.trackedFeedItems[e] && (this.trackedFeedItems[e] = new u()),
                 this.trackedFeedItems[e]
             );
             getVisibleFeedItemIds = () =>

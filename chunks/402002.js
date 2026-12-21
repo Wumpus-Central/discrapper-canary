@@ -1,4 +1,4 @@
-n.d(t, { A: () => u });
+n.d(t, { A: () => c });
 var i = n(574381),
     r = n(626584),
     a = n(464477);
@@ -26,7 +26,7 @@ async function d(e, t, n) {
     let r = await PublicKeyCredential.getClientCapabilities?.();
     return void 0 !== r && r[e] ? n : null;
 }
-let u = class {
+let c = class {
     static async signalAllAcceptedCredentials(e, t) {
         let n = await d(
             "signalAllAcceptedCredentials",

@@ -5,8 +5,8 @@ var i = n(517846),
     l = n(883600),
     o = n(343328),
     d = n(377480),
-    u = n(568185),
-    c = n(250953),
+    c = n(568185),
+    u = n(250953),
     _ = n(669700),
     E = n(700241),
     f = n(976860),
@@ -31,19 +31,19 @@ let O = {
                 navigateToChannel: o = !0,
                 navigationReplace: d = !0,
             } = e,
-            u = this._getRecipients(t);
-        function c(e) {
+            c = this._getRecipients(t);
+        function u(e) {
             n && T.A.call(e.id, a, !0, e.isDM() ? e.getRecipientId() : null);
         }
-        if (1 === u.length) {
-            let [e] = u,
+        if (1 === c.length) {
+            let [e] = c,
                 t = this._openCachedDMChannel(e, l, o, d);
-            if (null != t) return (c(t), Promise.resolve(t.id));
+            if (null != t) return (u(t), Promise.resolve(t.id));
         }
         try {
             let e = await r.Bo.post({
                 url: N.Rsh.USER_CHANNELS,
-                body: { recipients: u },
+                body: { recipients: c },
                 context: { location: s },
                 oldFormErrors: !0,
                 retries: 3,
@@ -52,7 +52,7 @@ let O = {
             if ((e.body.type === N.rbe.GROUP_DM && _.Ay.fireSurveyAction(i.w.GROUP_DM_CREATED), o)) {
                 l?.();
                 let t = this._openPrivateChannel(e.body, d);
-                c(t);
+                u(t);
             }
             return e.body.id;
         } catch (e) {
@@ -88,7 +88,7 @@ let O = {
             ? null
             : (n &&
                   (t?.(),
-                  null != (0, c.Y)()
+                  null != (0, u.Y)()
                       ? (0, A.iN)(a.id, { navigationReplace: i })
                       : S.default.selectPrivateChannel(a.id)),
               a);
@@ -120,7 +120,7 @@ let O = {
             n = (0, h.UE)(e);
         return (
             s.h.dispatch({ type: "CHANNEL_CREATE", channel: n }),
-            null != (0, c.Y)() ? (0, A.iN)(n.id, { navigationReplace: t }) : S.default.selectPrivateChannel(n.id),
+            null != (0, u.Y)() ? (0, A.iN)(n.id, { navigationReplace: t }) : S.default.selectPrivateChannel(n.id),
             n
         );
     },
@@ -201,7 +201,7 @@ let O = {
         let n = I.A.getChannel(e),
             i = await r.Bo.patch({ url: N.Rsh.CHANNEL(e), body: { name: t }, oldFormErrors: !0, rejectWithError: !0 }),
             a = n?.getGuildId();
-        return (null == a || n?.isThread() || u.A.checkGuildTemplateDirty(a), i);
+        return (null == a || n?.isThread() || c.A.checkGuildTemplateDirty(a), i);
     },
     async setIcon(e, t, n) {
         let i = I.A.getChannel(e),
@@ -223,7 +223,7 @@ let O = {
             });
             m.default.track(N.HAw.CHANNEL_ICON_EDIT_PROGRESSED, { ...a, status: "success" });
             let s = i?.getGuildId();
-            return (null == s || i?.isThread() || u.A.checkGuildTemplateDirty(s), n);
+            return (null == s || i?.isThread() || c.A.checkGuildTemplateDirty(s), n);
         } catch (e) {
             throw (
                 m.default.track(N.HAw.CHANNEL_ICON_EDIT_PROGRESSED, {
@@ -258,7 +258,7 @@ let O = {
                 }),
                 o = a?.getGuildId();
             return (
-                null == o || a?.isThread() || u.A.checkGuildTemplateDirty(o),
+                null == o || a?.isThread() || c.A.checkGuildTemplateDirty(o),
                 i && m.default.track(N.HAw.CHANNEL_ICON_EDIT_PROGRESSED, { ...l, status: "success" }),
                 s
             );
@@ -292,7 +292,7 @@ let O = {
             oldFormErrors: !0,
             rejectWithError: (0, r.fT)(),
         });
-        return (u.A.checkGuildTemplateDirty(e), s);
+        return (c.A.checkGuildTemplateDirty(e), s);
     },
     fetchChannel: async (e) => (await r.Bo.get({ url: N.Rsh.CHANNEL(e), rejectWithError: !0 })).body,
     async openChannel(e) {

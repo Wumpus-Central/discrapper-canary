@@ -14,7 +14,7 @@ function d(e) {
     let { gameOrganization: t, applicationConfig: n } = e;
     return o(t.applicationId, n);
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     static displayName = "GameOrganizationApplicationConfigStore";
     getConfigs() {
         return l;
@@ -23,7 +23,7 @@ class u extends i.Ay.Store {
         return (null == e ? void 0 : l.get(e)) ?? s;
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     GAME_ORGANIZATION_LINK_SUCCESS: d,
     GAME_ORGANIZATION_FETCH_SUCCESS: d,
     LINKABLE_GAME_ORGANIZATIONS_FETCH_SUCCESS: function (e) {
@@ -41,4 +41,4 @@ let c = new u(r.h, {
         return n;
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

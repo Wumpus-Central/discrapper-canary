@@ -6,26 +6,26 @@ var r = n(621466),
     l = n(734057),
     o = n(309010),
     d = n(967198),
-    u = n(499466),
-    c = n(260498),
+    c = n(499466),
+    u = n(260498),
     _ = n(142050),
     E = n(32999);
 let f = "openConjureProjectAbout",
     A = null,
     h = null;
 function I(e, t) {
-    if (!(0, u.zN)(f)) return !1;
+    if (!(0, c.zN)(f)) return !1;
     let n = _.A.getStatus(e, t);
     return null == n || "loading" === n.type || "ready" === n.type;
 }
 function p(e, t, r) {
     let o = _.A.getStatus(e, t),
-        u = o?.type === "ready" ? c.Ay.getProject(o.projectId) : null;
-    if (null == u) return !1;
+        c = o?.type === "ready" ? u.Ay.getProject(o.projectId) : null;
+    if (null == c) return !1;
     let f = null != r ? (l.A.getChannel(r)?.guild_id ?? null) : (d.A.getGuildId() ?? null),
         A = s.A.getApplication(e);
     return (
-        !!(null != A && (0, E.q8)(u, A, { guildId: f, channelId: r ?? null })) ||
+        !!(null != A && (0, E.q8)(c, A, { guildId: f, channelId: r ?? null })) ||
         ((0, a.mM)(async () => {
             let { default: a } = await Promise.all([
                 n.e(593932),
@@ -58,7 +58,7 @@ n.d(
             let s = (0, r.vq)(e, HTMLElement) ? e : null;
             return (
                 (null == s || (s.ownerDocument === document && s !== h)) &&
-                !!(0, u.zN)(f) &&
+                !!(0, c.zN)(f) &&
                 (p(t, i, a)
                     ? ((A = null), !0)
                     : !!I(t, i) &&

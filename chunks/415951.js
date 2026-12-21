@@ -6,7 +6,7 @@ var r = n(192308),
     l = n(890620),
     o = n(260197),
     d = n(652215);
-function u() {
+function c() {
     a.default.track(d.HAw.MODAL_DISMISSED, { type: o.mk });
 }
 n.d(
@@ -14,7 +14,7 @@ n.d(
     {},
     {
         A: {
-            openMemberVerificationModal(e, t, c) {
+            openMemberVerificationModal(e, t, u) {
                 !__OVERLAY__ &&
                     (a.default.track(d.HAw.OPEN_MODAL, { type: o.mk, guild_id: e }),
                     (0, r.mM)(
@@ -96,13 +96,13 @@ n.d(
                                 (0, i.jsx)(t, {
                                     ...n,
                                     guildId: e,
-                                    inviteKey: c,
+                                    inviteKey: u,
                                     onComplete: _,
                                     onClose: async function () {
                                         let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
                                         if (!e)
                                             if (l.YN.getState().hasUnsubmittedChanges) return void (0, l.C7)(!0);
-                                            else u();
+                                            else c();
                                         await n.onClose();
                                     },
                                 });
@@ -110,7 +110,7 @@ n.d(
                         {
                             modalKey: o.LC,
                             onCloseRequest: () => {
-                                (u(), l.YN.getState().hasUnsubmittedChanges ? (0, l.C7)(!0) : (0, r.Oo)(o.LC));
+                                (c(), l.YN.getState().hasUnsubmittedChanges ? (0, l.C7)(!0) : (0, r.Oo)(o.LC));
                             },
                             onCloseCallback: t,
                         },
@@ -121,7 +121,7 @@ n.d(
             },
             closeMemberVerificationModal() {
                 let e = arguments.length > 0 && void 0 !== arguments[0] && arguments[0];
-                (e || u(), (0, r.Oo)(o.LC));
+                (e || c(), (0, r.Oo)(o.LC));
             },
             openMemberVerificationPreviewModal(e) {
                 (0, r.mM)(async () => {

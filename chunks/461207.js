@@ -7,8 +7,8 @@ var i = n(855986),
     o = n(994500),
     d = n(287809);
 n(321073);
-var u = n(815807);
-function c(e) {
+var c = n(815807);
+function u(e) {
     let t = o.A.isBlockedForMessage(e),
         n = o.A.isIgnoredForMessage(e);
     return e.blocked === t && e.ignored === n ? null : e.set("blocked", t).set("ignored", n);
@@ -166,7 +166,7 @@ function N(e, t) {
 function C(e) {
     return N(e.messageId, (t) =>
         (function (e, t) {
-            if (!(0, u.vp)(e)) return null;
+            if (!(0, c.vp)(e)) return null;
             let n = s.default.getId() === e.userId;
             return "MESSAGE_REACTION_ADD" === e.type
                 ? t.addReaction(e.emoji, n, { colors: e.colors, reactionType: e.reactionType })
@@ -176,7 +176,7 @@ function C(e) {
 }
 function O() {
     let e = !1;
-    for (let t of f.keys()) N(t, c) && (e = !0);
+    for (let t of f.keys()) N(t, u) && (e = !0);
     return e;
 }
 function R(e) {

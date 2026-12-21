@@ -5,34 +5,34 @@ var i = n(209932),
     l = n(470020),
     o = n(937862),
     d = n(69945),
-    u = n(652215);
+    c = n(652215);
 n.d(
     t,
     {},
     {
         Ay: function (e, t) {
             let n = e[1],
-                c = e[2],
+                u = e[2],
                 { guildId: _, channelId: E, messageId: f } = t,
                 A = (function (e, t, n, a, o) {
                     if (!(0, s.K)({ location: "getSoundmojiASTFromString" })) return;
-                    let c = i.A.getSoundById(a),
-                        _ = (0, d.A)(c, e, t);
+                    let u = i.A.getSoundById(a),
+                        _ = (0, d.A)(u, e, t);
                     if (null != n && null != t) {
                         let e = (0, l.A)(t, n, a, o);
                         if (_ && null == e) {
                             let e = r.A.getMessage(t, n);
-                            if (e?.state !== u.cmJ.SENT) return c;
+                            if (e?.state !== c.cmJ.SENT) return u;
                         }
                         return e;
                     }
-                    if (_ && null != c) return c;
-                })(_, E, f, c, t.soundboardSounds);
-            if (null == A) return { type: "text", content: (0, o.A)(n, c) };
-            let h = A?.name ?? c;
+                    if (_ && null != u) return u;
+                })(_, E, f, u, t.soundboardSounds);
+            if (null == A) return { type: "text", content: (0, o.A)(n, u) };
+            let h = A?.name ?? u;
             return {
                 type: "soundboard",
-                soundId: c,
+                soundId: u,
                 guildId: n,
                 messageId: t.messageId,
                 channelId: t.channelId,

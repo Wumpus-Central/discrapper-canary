@@ -6,8 +6,8 @@ var i,
     l = n(730602),
     o = n(964167),
     d = n(41234),
-    u = n(587895),
-    c = n(982844),
+    c = n(587895),
+    u = n(982844),
     _ = n(976860),
     E = n(91242),
     f = n(218583);
@@ -309,11 +309,11 @@ class D {
             i,
             r,
             a,
-            { applicationId: s, surface: l, trigger: o, detailCollected: d, traceGrant: u } = this.options;
+            { applicationId: s, surface: l, trigger: o, detailCollected: d, traceGrant: c } = this.options;
         r = null != this.readyAt ? p.nW.READY : L[e.type];
-        let c = null;
+        let u = null;
         e.type === p.Vj.FAILED &&
-            (c = (function (e) {
+            (u = (function (e) {
                 let t;
                 if (e instanceof h.A) {
                     let n = h.A.Reasons[e.reason] ?? e.reason;
@@ -389,12 +389,12 @@ class D {
                 visibleSource: y,
                 outcome: r,
                 closedBy: e.type,
-                error: c,
+                error: u,
                 sdkVersion: this.sdkVersion,
                 detailCollected: d,
                 frameReport: a,
                 frame: this.frameReport,
-                traceGrant: u,
+                traceGrant: c,
                 backgrounded: this.wasBackgrounded,
                 steps: T,
                 iframeIds: this.iframeIds,
@@ -613,7 +613,7 @@ function H(e, t, n, i) {
                 null != e && t.push({ kind: p.tP.PREWARM, key: e });
             }
             let a = [],
-                s = (0, c.pl)(e);
+                s = (0, u.pl)(e);
             if (null != s) {
                 let e = C(s);
                 null != e && a.push({ kind: p.tP.CSP, key: e });
@@ -691,9 +691,9 @@ function z(e) {
 }
 function X(e, t) {
     let { applicationId: n } = e;
-    u.A.isHydrated(n)
+    c.A.isHydrated(n)
         ? t(p.xo.CACHED)
-        : u.A.addConditionalChangeListener(() => e.phase !== b.CLOSED && (!u.A.isHydrated(n) || (t(p.xo.OK), !1)), !1);
+        : c.A.addConditionalChangeListener(() => e.phase !== b.CLOSED && (!c.A.isHydrated(n) || (t(p.xo.OK), !1)), !1);
 }
 function q(e) {
     let { frameId: t, launchRequestId: n } = e;

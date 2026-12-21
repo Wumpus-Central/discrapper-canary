@@ -5,8 +5,8 @@ var i = n(350835),
     l = n(765379),
     o = n(90644),
     d = n(189117),
-    u = n(82149),
-    c = n(146587);
+    c = n(82149),
+    u = n(146587);
 n.d(
     t,
     {},
@@ -29,23 +29,23 @@ n.d(
                 return { text: e, tooltip: e };
             }
             if (e?.type === i.$.PLAYING && null != f)
-                return { text: f, tooltip: c.intl.formatToPlainString(c.t.lFApmz, { game: f }) };
+                return { text: f, tooltip: u.intl.formatToPlainString(u.t.lFApmz, { game: f }) };
             if ((0, o.A)(e) && t && null != E) {
                 let e = E.split("; ")?.join(", ");
-                return { text: e, tooltip: c.intl.formatToPlainString(c.t.Vnuxue, { name: e }) };
+                return { text: e, tooltip: u.intl.formatToPlainString(u.t.Vnuxue, { name: e }) };
             }
-            return (0, u.Cy)(e) && null != n
-                ? { text: n, tooltip: c.intl.formatToPlainString(c.t.pW3Ip3, { name: n }) }
+            return (0, c.Cy)(e) && null != n
+                ? { text: n, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: n }) }
                 : e?.type === i.$.LISTENING && null != f
-                  ? { text: f, tooltip: c.intl.formatToPlainString(c.t.Vnuxue, { name: f }) }
+                  ? { text: f, tooltip: u.intl.formatToPlainString(u.t.Vnuxue, { name: f }) }
                   : (0, s.A)(e) && t && null != _
-                    ? { text: _, tooltip: c.intl.formatToPlainString(c.t.pW3Ip3, { name: _ }) }
+                    ? { text: _, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: _ }) }
                     : e?.type === i.$.WATCHING && null != f
-                      ? { text: f, tooltip: c.intl.formatToPlainString(c.t.pW3Ip3, { name: f }) }
+                      ? { text: f, tooltip: u.intl.formatToPlainString(u.t.pW3Ip3, { name: f }) }
                       : e?.type === i.$.COMPETING && null != f
-                        ? { text: f, tooltip: c.intl.formatToPlainString(c.t.QQ2wVE, { name: f }) }
+                        ? { text: f, tooltip: u.intl.formatToPlainString(u.t.QQ2wVE, { name: f }) }
                         : e?.type === i.$.STREAMING && null != f
-                          ? { text: f, tooltip: c.intl.formatToPlainString(c.t["0wJXSh"], { name: f }) }
+                          ? { text: f, tooltip: u.intl.formatToPlainString(u.t["0wJXSh"], { name: f }) }
                           : {};
         },
     },

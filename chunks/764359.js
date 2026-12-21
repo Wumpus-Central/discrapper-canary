@@ -6,15 +6,15 @@ var i,
     l = n(499979),
     o = n(451988),
     d = n(146587),
-    u =
-        (((i = u || {}).ACTIVITY_FEED = "ACTIVITY_FEED"),
+    c =
+        (((i = c || {}).ACTIVITY_FEED = "ACTIVITY_FEED"),
         (i.ACTIVITY_FEED_NEW = "ACTIVITY_FEED_NEW"),
         (i.USER_ACTIVITY = "USER_ACTIVITY"),
         (i.GAME_LIBRARY_TIME_PLAYED = "GAME_LIBRARY_TIME_PLAYED"),
         (i.GAME_LIBRARY_LAST_PLAYED = "GAME_LIBRARY_LAST_PLAYED"),
         (i.VOICE_CHANNEL_HISTORY = "VOICE_CHANNEL_HISTORY"),
         i),
-    c = (((r = c || {}).START = "START"), (r.END = "END"), (r.TIME = "TIME"), r);
+    u = (((r = u || {}).START = "START"), (r.END = "END"), (r.TIME = "TIME"), r);
 function _(e) {
     return (t, n) => (null == n ? "" : d.intl.format(e(), { time: t, ...n }));
 }
@@ -108,8 +108,8 @@ let E = {
     },
     f = (function (e) {
         return class extends s.PureComponent {
-            static Locations = u;
-            static Types = c;
+            static Locations = c;
+            static Types = u;
             timer = new o.IX();
             state = { time: this.getDiff() };
             componentDidMount() {
@@ -159,11 +159,11 @@ let E = {
                     o = this.getType();
                 if (null == o) return null;
                 let d = this.getTimeUnit(s, t, o),
-                    u = E[t][o];
-                if (null == u) return null;
-                let c = u[d],
+                    c = E[t][o];
+                if (null == c) return null;
+                let u = c[d],
                     _ = Math.floor((0, l.eZ)(s, d));
-                return (0, a.jsx)(e, { ...r, children: c?.(_, n, i) });
+                return (0, a.jsx)(e, { ...r, children: u?.(_, n, i) });
             }
         };
     })(function (e) {

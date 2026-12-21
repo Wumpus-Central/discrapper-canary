@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(646514),
     o = n(84571),
     d = n(765178),
-    u = n(43990),
-    c = n(815021),
+    c = n(43990),
+    u = n(815021),
     _ = n(140735),
     E = n(628284),
     f = n(695366),
@@ -116,7 +116,7 @@ n.d(
                                         ? null
                                         : (0, i.jsx)("div", {
                                               className: g.actionContainer,
-                                              children: (0, i.jsx)(u.$, {
+                                              children: (0, i.jsx)(c.$, {
                                                   variant: "secondary",
                                                   size: "sm",
                                                   text: R.text,
@@ -131,7 +131,7 @@ n.d(
                                       variant: null != n ? N : C,
                                       color: "none",
                                       className: g.iconContainer,
-                                      children: (0, i.jsx)(c.J, {
+                                      children: (0, i.jsx)(u.J, {
                                           "aria-label": b.DISMISS_BUTTON_LABEL,
                                           "aria-describedby": `${D} ${v}`,
                                           size: "sm",

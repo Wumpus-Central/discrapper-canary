@@ -9,29 +9,29 @@ n.d(
     {},
     {
         A: function (e) {
-            let { children: t, "aria-label": n, className: a, position: d, delay: u, lineClamp: c = 1, ..._ } = e,
+            let { children: t, "aria-label": n, className: a, position: d, delay: c, lineClamp: u = 1, ..._ } = e,
                 E = r.useRef(null),
                 f = n ?? ("string" == typeof t && t),
                 A = {};
             return (
-                null != c && c > 1 && (A = { lineClamp: c, WebkitLineClamp: c }),
+                null != u && u > 1 && (A = { lineClamp: u, WebkitLineClamp: u }),
                 (0, i.jsx)(l.ST, {
                     ..._,
                     position: d ?? "top",
-                    delay: u ?? 500,
+                    delay: c ?? 500,
                     text: t,
                     "aria-label": f,
                     children: (n) => {
                         let { onMouseEnter: r, onMouseLeave: l } = n;
                         return (0, i.jsx)("div", {
-                            className: s()(a, { [o.j]: 1 === c, [o.E]: c > 1 }),
+                            className: s()(a, { [o.j]: 1 === u, [o.E]: u > 1 }),
                             ref: E,
                             "aria-hidden": e["aria-hidden"],
                             onMouseEnter: () => {
                                 let { current: e } = E;
                                 null == e ||
-                                    (c > 1 && e.offsetHeight + 1 >= e.scrollHeight) ||
-                                    (1 === c && e.offsetWidth >= e.scrollWidth) ||
+                                    (u > 1 && e.offsetHeight + 1 >= e.scrollHeight) ||
+                                    (1 === u && e.offsetWidth >= e.scrollWidth) ||
                                     r?.();
                             },
                             onMouseLeave: l,

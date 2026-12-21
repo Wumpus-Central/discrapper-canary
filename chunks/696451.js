@@ -6,8 +6,8 @@ var i = n(435558),
     l = n(73153),
     o = n(807605),
     d = n(969151),
-    u = n(821956),
-    c = n(628856),
+    c = n(821956),
+    u = n(628856),
     _ = n(626584),
     E = n(501803),
     f = n(316031),
@@ -99,8 +99,8 @@ function K(e) {
             guildRoles: l,
             roles: o,
             premiumSince: d,
-            isPending: u,
-            joinedAt: c,
+            isPending: c,
+            joinedAt: u,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
             fullProfileLoadedTimestamp: f,
@@ -124,8 +124,8 @@ function K(e) {
             hoistRoleId: L,
             highestRoleId: D,
             premiumSince: d,
-            isPending: u,
-            joinedAt: c,
+            isPending: c,
+            joinedAt: u,
             communicationDisabledUntil: _,
             unusualDMActivityUntil: E,
             fullProfileLoadedTimestamp: f,
@@ -168,7 +168,7 @@ function z(e) {
             premiumSince: l,
             isPending: o,
             joinedAt: d,
-            communicationDisabledUntil: c,
+            communicationDisabledUntil: u,
             unusualDMActivityUntil: _,
             flags: E,
             collectibles: f,
@@ -184,13 +184,13 @@ function z(e) {
         nick: i,
         guildId: t,
         avatar: r,
-        avatarDecoration: (0, u.Xq)(a),
+        avatarDecoration: (0, c.Xq)(a),
         guildRoles: N.A.getUnsafeMutableRoles(p.id),
         roles: s,
         premiumSince: l,
         isPending: o,
         joinedAt: d,
-        communicationDisabledUntil: c,
+        communicationDisabledUntil: u,
         unusualDMActivityUntil: _,
         fullProfileLoadedTimestamp: I[n.id]?.fullProfileLoadedTimestamp,
         flags: E,
@@ -223,7 +223,7 @@ function X(e, t) {
                   flags: t.flags,
                   fullProfileLoadedTimestamp: r?.fullProfileLoadedTimestamp,
                   unusualDMActivityUntil: t.unusual_dm_activity_until ?? r?.unusualDMActivityUntil,
-                  collectibles: (0, c.t)(t.collectibles),
+                  collectibles: (0, u.t)(t.collectibles),
                   displayNameStyles: (0, E.mT)(t.display_name_styles),
                   gamingLeaderboardData: (0, h.Rt)(t.member_gaming_leaderboard_data),
               })),
@@ -233,7 +233,7 @@ function X(e, t) {
           !0);
 }
 function q(e) {
-    return (0, u.Xq)(e.avatar_decoration_data);
+    return (0, c.Xq)(e.avatar_decoration_data);
 }
 function Q(e, t) {
     let n = y[e];
@@ -267,7 +267,7 @@ function Z(e) {
                 fullProfileLoadedTimestamp: s?.fullProfileLoadedTimestamp,
                 flags: r.flags,
                 unusualDMActivityUntil: r.unusual_dm_activity_until ?? s?.unusualDMActivityUntil,
-                collectibles: (0, c.t)(r.collectibles),
+                collectibles: (0, u.t)(r.collectibles),
                 displayNameStyles: (0, E.mT)(r.display_name_styles),
                 gamingLeaderboardData: (0, h.Rt)(r.member_gaming_leaderboard_data),
             });
@@ -537,12 +537,12 @@ let ed = new eo(l.h, {
             o = y[t],
             d = null != o ? o[l] : null;
         if (null == d) return !1;
-        let u = C.A.getGuild(t);
-        if (null == u) return !1;
-        let c = G[t] ?? {};
+        let c = C.A.getGuild(t);
+        if (null == c) return !1;
+        let u = G[t] ?? {};
         ((G[t] = {
-            added: r().difference(r().union(c.added ?? [], i), a ?? []),
-            removed: r().difference(r().union(c.removed ?? [], a), i ?? []),
+            added: r().difference(r().union(u.added ?? [], i), a ?? []),
+            removed: r().difference(r().union(u.removed ?? [], a), i ?? []),
         }),
             (o[l] = K({
                 userId: l,
@@ -550,7 +550,7 @@ let ed = new eo(l.h, {
                 nick: d.nick,
                 avatar: d.avatar,
                 avatarDecoration: d.avatarDecoration,
-                guildRoles: N.A.getUnsafeMutableRoles(u.id),
+                guildRoles: N.A.getUnsafeMutableRoles(c.id),
                 roles: n ?? d.roles,
                 premiumSince: d.premiumSince,
                 isPending: d.isPending,
@@ -648,7 +648,7 @@ let ed = new eo(l.h, {
             unusualDMActivityUntil: t.unusual_dm_activity_until,
             flags: t.flags,
             fullProfileLoadedTimestamp: Date.now(),
-            collectibles: (0, c.t)(t.collectibles),
+            collectibles: (0, u.t)(t.collectibles),
             displayNameStyles: (0, E.mT)(t.display_name_styles),
             gamingLeaderboardData: (0, h.Rt)(t.member_gaming_leaderboard_data),
         })),

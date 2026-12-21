@@ -4,9 +4,9 @@ var s = n(536637),
     l = n.n(s),
     o = n(855986),
     d = n(713402),
-    u = n(73153);
+    c = n(73153);
 n(695870);
-var c = n(380335),
+var u = n(380335),
     _ = n(157550),
     E = n(95701),
     f = n(734057),
@@ -44,7 +44,7 @@ function S(e) {
         channelId: e.id,
         lastMessageId: t,
         isFavorite: I.Ay.isMessagesFavorite(e.id),
-        isRequest: c.A.isMessageRequest(e.id) || _.A.isSpam(e.id),
+        isRequest: u.A.isMessageRequest(e.id) || _.A.isSpam(e.id),
     };
 }
 function N() {
@@ -83,7 +83,7 @@ let O =
 class R extends o.Ay.Store {
     static displayName = "PrivateChannelSortStore";
     initialize() {
-        (this.waitFor(f.A, A.A, c.A, h.Ay, _.A, I.Ay, p.default), this.syncWith([I.Ay, c.A], N));
+        (this.waitFor(f.A, A.A, u.A, h.Ay, _.A, I.Ay, p.default), this.syncWith([I.Ay, u.A], N));
     }
     getPrivateChannelIds() {
         return O();
@@ -102,7 +102,7 @@ class R extends o.Ay.Store {
         );
     }
 }
-let y = new R(u.h, {
+let y = new R(c.h, {
     CONNECTION_OPEN: N,
     CONNECTION_OPEN_SUPPLEMENTAL: N,
     OVERLAY_INITIALIZE: N,

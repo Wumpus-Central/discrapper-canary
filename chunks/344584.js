@@ -5,8 +5,8 @@ var i = n(339048),
     l = n(615405),
     o = n(166403),
     d = n(469778),
-    u = n(474090),
-    c = n(682901);
+    c = n(474090),
+    u = n(682901);
 class _ extends r.A {
     actions = {
         POST_CONNECTION_OPEN: () => {
@@ -16,21 +16,21 @@ class _ extends r.A {
     maybeFetchSubscriptions = async () => {
         let e = s.default.getCurrentUser(),
             t = l.A.isSubscriptionFetching;
-        if ((0, u.ki)(e)) {
+        if ((0, c.ki)(e)) {
             o.A.hasFetchedSubscriptions() || t || (await (0, a.hP)());
             let e = o.A.getPremiumSubscription();
-            e?.paymentSourceId != null || d.A.applicationIdsFetched.has(c.tv) || (await (0, i.LM)(c.tv));
+            e?.paymentSourceId != null || d.A.applicationIdsFetched.has(u.tv) || (await (0, i.LM)(u.tv));
         }
     };
     maybeFetchMostRecentSubscription = () => {
         let e = s.default.getCurrentUser(),
-            t = (0, u.cr)(e?.premiumType ?? null, c.PremiumTypes.TIER_1),
+            t = (0, c.cr)(e?.premiumType ?? null, u.PremiumTypes.TIER_1),
             n = o.A.getIsFetchingMostRecentSubscription();
         null != e && t && e.hasHadPremium() && !n && (0, a.I8)();
     };
     maybeFetchCountryCode = async () => {
         let e = s.default.getCurrentUser();
-        (0, u.ki)(e) && !l.A.ipCountryCodeLoaded && (await this.fetchCountryCode());
+        (0, c.ki)(e) && !l.A.ipCountryCodeLoaded && (await this.fetchCountryCode());
     };
     fetchCountryCode = async () => {
         (await (0, a.xe)(), null != l.A.ipCountryCode && (await (0, a.$o)()));

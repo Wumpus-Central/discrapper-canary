@@ -5,7 +5,7 @@ var i = n(867051),
     l = n(240248),
     o = n(652215);
 let d = new Set([o.ftr.EXPLICIT, o.ftr.AGE_RESTRICTED]),
-    u = Object.freeze({
+    c = Object.freeze({
         mfaLevel: o.EkJ.NONE,
         preferredLocale: "en-US",
         afkTimeout: 0,
@@ -51,7 +51,7 @@ let d = new Set([o.ftr.EXPLICIT, o.ftr.AGE_RESTRICTED]),
         incidentsData: null,
         linkedGameOrganization: null,
     });
-function c(e, t) {
+function u(e, t) {
     let n = "string" == typeof t ? t : null != t ? t.id : null;
     return e.ownerId === n;
 }
@@ -84,13 +84,13 @@ n.d(
         af: function (e) {
             return s.default.castGuildIdAsEveryoneGuildRoleId(e.id);
         },
-        bM: c,
-        do: u,
+        bM: u,
+        do: c,
         kn: function (e, t) {
             return (0, i.hZ)(e, "joinedAt", "string" == typeof t ? new Date(t) : t);
         },
         ok: function (e, t) {
-            return (!!t.mfaEnabled || e.mfaLevel !== o.EkJ.ELEVATED) && c(e, t);
+            return (!!t.mfaEnabled || e.mfaLevel !== o.EkJ.ELEVATED) && u(e, t);
         },
         uA: d,
         wh: function (e) {

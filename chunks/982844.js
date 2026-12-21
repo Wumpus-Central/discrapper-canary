@@ -12,8 +12,8 @@ var i,
         (i.HOVER_PREFETCHED = "hover_prefetched"),
         (i.HOVER_IN_FLIGHT = "hover_in_flight"),
         i);
-let u = new Set(),
-    c = new Set(),
+let c = new Set(),
+    u = new Set(),
     _ = new Set();
 async function E(e) {
     try {
@@ -34,10 +34,10 @@ n.d(
             if (!(0, o.ac)("loadEmbeddedAppCSPForLaunch", t)) return "skipped";
             let n = f(e);
             if (null == n) return "skipped";
-            let i = u.delete(n);
+            let i = c.delete(n);
             if (null != l.A.getPolicy(n)) return i ? "hover_prefetched" : "cached";
             let r = (0, s.h2)(n),
-                a = c.has(n);
+                a = u.has(n);
             try {
                 await E(n);
             } catch (t) {
@@ -55,15 +55,15 @@ n.d(
                 null != l.A.getPolicy(t) ||
                 (0, s.h2)(t) ||
                 (_.add(t),
-                u.add(t),
+                c.add(t),
                 (async function (e) {
-                    c.add(e);
+                    u.add(e);
                     try {
                         await (0, s.yr)(e);
                     } catch {
-                        u.delete(e);
-                    } finally {
                         c.delete(e);
+                    } finally {
+                        u.delete(e);
                     }
                 })(t));
         },

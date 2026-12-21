@@ -5,8 +5,8 @@ var i = n(205693),
     l = n(713355),
     o = n(31048),
     d = n(997649),
-    u = n(223769),
-    c = n(734057),
+    c = n(223769),
+    u = n(734057),
     _ = n(495867),
     E = n(304910),
     f = n(796169),
@@ -24,7 +24,7 @@ function g(e) {
 function T(e) {
     let t = _.A.getChannelId();
     if (null != t) {
-        let e = c.A.getChannel(t);
+        let e = u.A.getChannel(t);
         if (null == e || e.isGuildStageVoice()) return !1;
     }
     return (0, l.S)(e);
@@ -33,7 +33,7 @@ function S() {
     let e = E.A.takeSessionUpdates(),
         t = E.A.getSessionVersion();
     for (let n of e)
-        u.A.dispatchToSubscriptions(
+        c.A.dispatchToSubscriptions(
             h.ZE4.LOCAL_CLIPS_SESSION_UPDATE,
             m,
             (e) => ((e.prevState = { version: t }), { session: n }),
@@ -51,7 +51,7 @@ function O(e) {
     null == i ||
         t.type !== I.Gy.GAME_EVENT ||
         (a.Ay.getSettings().clipSignals.enableGameSignals &&
-            u.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_GAME_EVENT, m, {
+            c.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_GAME_EVENT, m, {
                 session_id: i,
                 timestamp_ms: g(n ?? (0, o.l)()),
                 type: t.eventType,
@@ -80,7 +80,7 @@ function R(e) {
                 t[i.label] = [...t[i.label].slice(-1), { timestamp_ms: i.timestamp_ms, value: i.confidence }];
                 let r = "laughter" === i.label ? 0.5 : 0.35;
                 (0, d.Ll)(t[i.label], r) &&
-                    u.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_AUDIO_EVENT, m, {
+                    c.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_AUDIO_EVENT, m, {
                         session_id: n,
                         timestamp_ms: g(i.timestamp_ms),
                         type: i.label,
@@ -96,7 +96,7 @@ function y(e) {
     null == a ||
         t !== i.x.DEFAULT ||
         (T(n) &&
-            u.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_AUDIO_EVENT, m, {
+            c.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_AUDIO_EVENT, m, {
                 session_id: a,
                 timestamp_ms: g((0, o.l)()),
                 type: "speaking",
@@ -114,7 +114,7 @@ function L(e) {
         } catch {
             return;
         }
-        u.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_LIBRARY_UPDATE, m, { clip: t });
+        c.A.dispatchToSubscriptions(h.ZE4.LOCAL_CLIPS_LIBRARY_UPDATE, m, { clip: t });
     }
 }
 function b(e) {

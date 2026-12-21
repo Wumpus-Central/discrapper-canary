@@ -33,7 +33,7 @@ let l = {
 Object.setPrototypeOf(l, null);
 let o = Object.keys(l).join("|"),
     d = RegExp(`^<t:(-?\\d{1,17})(?::(${o}))?>`);
-function u(e) {
+function c(e) {
     let { timestamp: t, format: n } = e,
         i = r()(Number(t) * s.A.Millis.SECOND);
     if (!i.isValid()) return null;
@@ -45,9 +45,9 @@ n.d(
     {},
     {
         EH: function (e, t) {
-            return u({ timestamp: e, format: t });
+            return c({ timestamp: e, format: t });
         },
-        WA: u,
+        WA: c,
         kx: l,
         l9: d,
         tf: function (e, t) {

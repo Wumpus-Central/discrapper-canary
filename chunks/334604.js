@@ -17,8 +17,8 @@ var r = n(87955),
     l = n(621466),
     o = n(626584),
     d = n(773669),
-    u = n(403362),
-    c = n(253400);
+    c = n(403362),
+    u = n(253400);
 class _ {
     _language;
     _onChange;
@@ -48,8 +48,8 @@ class _ {
                     : (e.length > 256 && (e = e.slice(0, 256)),
                       ((n = e),
                       (i = this._languageHint),
-                      c.Ay.ensureModule("discord_spellcheck").then(() => {
-                          let { cld: e } = c.Ay.requireModule("discord_spellcheck");
+                      u.Ay.ensureModule("discord_spellcheck").then(() => {
+                          let { cld: e } = u.Ay.requireModule("discord_spellcheck");
                           return new Promise((t, r) => {
                               e.detect(n, { httpHint: i, encodingHint: "UTF8" }, (e, n) => {
                                   null != e
@@ -319,7 +319,7 @@ class p {
                             let [n] = e.replace(/_/g, "-").split("-");
                             return this.availableLanguagesByLanguage[n.toLowerCase()] ?? null;
                         })
-                        .filter(u.Vq),
+                        .filter(c.Vq),
                 ),
             );
         if (0 === n.length) return void A.info(`No spellcheck languages resolved from candidates: ${t.join(", ")}`);

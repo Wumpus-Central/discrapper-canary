@@ -5,11 +5,11 @@ var i = n(477900),
     l = n(707554),
     o = n(235986),
     d = n(634236);
-class u extends r.PureComponent {
+class c extends r.PureComponent {
     render() {
-        let { note: e, title: t, action: n, className: r, illustration: a, hideBackground: u = !1 } = this.props;
+        let { note: e, title: t, action: n, className: r, illustration: a, hideBackground: c = !1 } = this.props;
         return (0, i.jsx)("div", {
-            className: s()(d.iE, r, { [d._$]: u }),
+            className: s()(d.iE, r, { [d._$]: c }),
             children: (0, i.jsxs)(o.A, {
                 className: d.Bo,
                 direction: o.A.Direction.VERTICAL,
@@ -31,4 +31,4 @@ class u extends r.PureComponent {
         });
     }
 }
-n.d(t, {}, { A: u });
+n.d(t, {}, { A: c });

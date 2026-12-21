@@ -107,10 +107,10 @@ var d =
     (r.VideoBackgroundUnsupported = "VideoBackgroundError.UNSUPPORTED"),
     (r.VideoBackgroundInitFailed = "VideoBackgroundError.INIT_FAILED"),
     r);
-let u = Object.values(o).map((e) => e.errorCode),
-    c = new Set(u);
-if (u.length !== c.size) {
-    let e = u.filter((e, t) => u.indexOf(e) !== t),
+let c = Object.values(o).map((e) => e.errorCode),
+    u = new Set(c);
+if (c.length !== u.size) {
+    let e = c.filter((e, t) => c.indexOf(e) !== t),
         t = Object.entries(o)
             .filter((t) => {
                 let [n, i] = t;

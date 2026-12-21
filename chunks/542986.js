@@ -9,7 +9,7 @@ function o(e) {
 function d() {
     s = {};
 }
-class u extends i.Ay.Store {
+class c extends i.Ay.Store {
     isFetchingFriendsForGuild(e) {
         return 1 === o(e);
     }
@@ -20,7 +20,7 @@ class u extends i.Ay.Store {
             a.A.requestMembersById(e, t, !1));
     }
 }
-let c = new u(r.h, {
+let u = new c(r.h, {
     CONNECTION_OPEN: d,
     LOGOUT: d,
     RELATIONSHIP_ADD: d,
@@ -34,4 +34,4 @@ let c = new u(r.h, {
             s[n].foundMembers + s[n].notFoundMembers >= l && (s[n].fetchState = 2));
     },
 });
-n.d(t, {}, { A: c });
+n.d(t, {}, { A: u });

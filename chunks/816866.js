@@ -6,11 +6,11 @@ var r = n(582128),
     l = n(121894),
     o = n(506774),
     d = n(858899),
-    u = n(87558);
-let c = "__DEBUG_PROFILE_EFFECTS_STORE",
+    c = n(87558);
+let u = "__DEBUG_PROFILE_EFFECTS_STORE",
     _ = {
         profileEffects:
-            null == (i = o.w.get(c)) || "object" != typeof i || Array.isArray(i)
+            null == (i = o.w.get(u)) || "object" != typeof i || Array.isArray(i)
                 ? {}
                 : Object.fromEntries(
                       Object.entries(i).map((e) => {
@@ -21,7 +21,7 @@ let c = "__DEBUG_PROFILE_EFFECTS_STORE",
     },
     E = (e) => {
         try {
-            o.w.set(c, e.profileEffects);
+            o.w.set(u, e.profileEffects);
         } catch (e) {
             (console.error(e),
                 (0, d.P0)({
@@ -48,7 +48,7 @@ let c = "__DEBUG_PROFILE_EFFECTS_STORE",
             }),
         clearAll: () =>
             (0, l.r)(() => {
-                e(() => (o.w.remove(c), { profileEffects: {} }));
+                e(() => (o.w.remove(u), { profileEffects: {} }));
             }),
     }));
 n.d(
@@ -78,7 +78,7 @@ n.d(
                             (i[e] = {
                                 ...t,
                                 src: (function (e) {
-                                    let t = (0, u.fB)(e);
+                                    let t = (0, c.fB)(e);
                                     return (n.current.push(t), t);
                                 })(t.base64),
                             });

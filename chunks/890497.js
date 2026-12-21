@@ -9,8 +9,8 @@ n.d(
     {},
     {
         Z: function (e) {
-            let { hideTags: t, wrapTags: n, maxOptionsVisible: d = 5, ...u } = e,
-                { fieldProps: c } = (0, r.n)(u),
+            let { hideTags: t, wrapTags: n, maxOptionsVisible: d = 5, ...c } = e,
+                { fieldProps: u } = (0, r.n)(c),
                 {
                     autoFocus: _,
                     disabled: E,
@@ -23,7 +23,7 @@ n.d(
                     closeOnSelect: g,
                     selectionMode: T,
                     selectOnBlur: S,
-                } = u,
+                } = c,
                 {
                     isOpen: N,
                     setIsOpen: C,
@@ -34,7 +34,7 @@ n.d(
                     transitionStyles: b,
                 } = (0, l.G)();
             return (0, i.jsxs)(a.iS, {
-                ...u,
+                ...c,
                 isCollapsible: !0,
                 isOpen: N,
                 setIsOpen: C,
@@ -49,7 +49,7 @@ n.d(
                         showChevronButton: !0,
                         ref: O.setReference,
                         placeholder: m,
-                        ...c,
+                        ...u,
                         ...L(),
                         onKeyDown: h,
                         onBlur: p,

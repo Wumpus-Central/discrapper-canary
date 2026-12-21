@@ -1,4 +1,4 @@
-n.d(t, { E: () => u, U: () => d });
+n.d(t, { E: () => c, U: () => d });
 var i = n(477900),
     r = n(503698),
     a = n.n(r),
@@ -8,10 +8,10 @@ var i = n(477900),
 function d(e) {
     return "string" == typeof e || e.hasOwnProperty("text") ? { type: e, variant: "primary" } : e;
 }
-function u(e) {
+function c(e) {
     let { type: t, variant: n = "secondary", icon: r } = e,
         { i18n: d } = (0, s.G9)(),
-        u = (function (e, t) {
+        c = (function (e, t) {
             switch (e) {
                 case "new":
                     return t.NEW;
@@ -30,7 +30,7 @@ function u(e) {
         className: a()(o.badge, o[n]),
         children: [
             null != r && (0, i.jsx)(r, { size: "xxs", color: "currentColor" }),
-            (0, i.jsx)("span", { className: o.label, children: u }),
+            (0, i.jsx)("span", { className: o.label, children: c }),
         ],
     });
 }

@@ -5,8 +5,8 @@ var i = n(435558),
     l = n(927813);
 let o = { preferredRegions: null, lastTestTimestamp: null, lastGeoRankedOrder: null },
     d = o,
-    u = +l.A.Millis.HOUR;
-class c extends a.Ay.DeviceSettingsStore {
+    c = +l.A.Millis.HOUR;
+class u extends a.Ay.DeviceSettingsStore {
     static displayName = "RTCRegionStore";
     static persistKey = "RTCRegionStore";
     static migrations = [
@@ -38,11 +38,11 @@ class c extends a.Ay.DeviceSettingsStore {
         return (
             null === d.preferredRegions ||
             !r().isEqual(e, d.lastGeoRankedOrder ?? []) ||
-            Date.now() - (d.lastTestTimestamp ?? 0) >= u
+            Date.now() - (d.lastTestTimestamp ?? 0) >= c
         );
     }
 }
-let _ = new c(s.h, {
+let _ = new u(s.h, {
     RTC_LATENCY_TEST_COMPLETE: function (e) {
         (e.latencyRankedRegions.length > 0 &&
             ((d.lastGeoRankedOrder = e.geoRankedRegions), (d.preferredRegions = e.latencyRankedRegions)),

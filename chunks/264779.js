@@ -6,8 +6,8 @@ var i = n(134559),
     l = n(462887),
     o = n(543862),
     d = n(617617),
-    u = n(835095),
-    c = n(129230),
+    c = n(835095),
+    u = n(129230),
     _ = n(723702),
     E = n(661191),
     f = n(412260),
@@ -15,7 +15,7 @@ var i = n(134559),
     h = n(682901),
     I = n(652215);
 function p(e) {
-    return { code: e.code, userId: e.user_id, claimedAt: e.claimed_at, promotion: u.A.createFromServer(e.promotion) };
+    return { code: e.code, userId: e.user_id, claimedAt: e.claimed_at, promotion: c.A.createFromServer(e.promotion) };
 }
 function m() {
     let e = f.A.outboundPromotions,
@@ -93,7 +93,7 @@ n.d(
                 d = o.body;
             return (
                 (t = i.v.DESKTOP),
-                c.default.track(I.HAw.OUTBOUND_PROMOTION_CLAIMED, {
+                u.default.track(I.HAw.OUTBOUND_PROMOTION_CLAIMED, {
                     platform: t,
                     status: o.status,
                     location_stack: l,

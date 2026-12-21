@@ -14,27 +14,27 @@ function l(e) {
 }
 let o = !1,
     d = null;
-async function u() {
+async function c() {
     if (!(0, a.xl)() || window.DiscordNative?.settings?.set == null) return;
     let { enabled: e } = l({ location: "updateSwitch" }),
         t = "DESKTOP_TTI_REMOVE_V8_CACHE_CLEAR";
     (e !== (await window.DiscordNative.settings.get(t, !1)) && (await window.DiscordNative.settings.set(t, e)),
         (d = e));
 }
-class c extends i.A {
+class u extends i.A {
     stores = new Map().set(r.A, () => {
         if (o) {
             let { enabled: e } = l({ location: "experimentStoreUpdate" });
-            d !== e && u();
+            d !== e && c();
         }
     });
     actions = {
         POST_CONNECTION_OPEN: async () => {
-            o || window.DiscordNative?.settings?.set == null || ((0, a.xl)() && ((o = !0), await u()));
+            o || window.DiscordNative?.settings?.set == null || ((0, a.xl)() && ((o = !0), await c()));
         },
         LOGOUT: () => {
             ((o = !1), (d = null));
         },
     };
 }
-let _ = new c();
+let _ = new u();

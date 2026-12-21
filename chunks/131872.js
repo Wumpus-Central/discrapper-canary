@@ -14,8 +14,8 @@ n.d(
                     actions: n,
                     className: a,
                     shown: d,
-                    snapping: u,
-                    fitControls: c = !1,
+                    snapping: c,
+                    fitControls: u = !1,
                     toolbarElementRef: _,
                 } = e,
                 E = r.useRef(null),
@@ -25,7 +25,7 @@ n.d(
                     let e = f.current,
                         t = e?.parentElement,
                         n = e?.ownerDocument.defaultView;
-                    if (!c || null == e || null == t || null == n) return;
+                    if (!u || null == e || null == t || null == n) return;
                     let i = null,
                         r = new MutationObserver(() => a()),
                         a = () => {
@@ -36,9 +36,9 @@ n.d(
                             let s = t.getBoundingClientRect(),
                                 o = e.getBoundingClientRect().width,
                                 d = Math.max(-s.left, Math.min(0, n.innerWidth - s.left - o)),
-                                u = `${d}px`;
-                            e.style.getPropertyValue("--custom-pip-toolbar-offset") !== u &&
-                                e.style.setProperty("--custom-pip-toolbar-offset", u);
+                                c = `${d}px`;
+                            e.style.getPropertyValue("--custom-pip-toolbar-offset") !== c &&
+                                e.style.setProperty("--custom-pip-toolbar-offset", c);
                         },
                         s = new ResizeObserver(a);
                     return (
@@ -50,15 +50,15 @@ n.d(
                             (n.removeEventListener("resize", a), s.disconnect(), r.disconnect());
                         }
                     );
-                }, [f, c]),
+                }, [f, u]),
                 (0, i.jsx)("div", {
                     ref: f,
                     className: o.$Q,
-                    "data-fit-controls": c,
+                    "data-fit-controls": u,
                     children: (0, i.jsxs)("div", {
                         className: s()(o.KE, a),
                         "data-shown": d,
-                        "data-snapping": u,
+                        "data-snapping": c,
                         children: [t, (0, i.jsx)("div", { className: o.Uo, children: n })],
                     }),
                 })

@@ -6,20 +6,20 @@ var i = n(477900),
     l = n(607470),
     o = n(855986),
     d = n(775602),
-    u = n(531685),
-    c = n(253292),
+    c = n(531685),
+    u = n(253292),
     _ = n(351952),
     E = n(88686),
     f = n(431939);
 function A(e) {
     let t,
         n,
-        { nameplate: a, hovered: l, selected: c, content: A, placement: I } = e,
-        p = (0, _._)(A, a, l, c, I),
+        { nameplate: a, hovered: l, selected: u, content: A, placement: I } = e,
+        p = (0, _._)(A, a, l, u, I),
         m =
-            ((t = (0, o.bG)([u.A], () => u.A.isFocused())),
+            ((t = (0, o.bG)([c.A], () => c.A.isFocused())),
             (n = (0, o.bG)([d.Ay], () => d.Ay.useReducedMotion)),
-            !!t && !n && ((l || c) ?? !1)),
+            !!t && !n && ((l || u) ?? !1)),
         g = r.useRef(null == a);
     return (r.useEffect(() => {
         g.current || null != a || (g.current = !0);
@@ -34,7 +34,7 @@ function A(e) {
                   nameplate: a,
                   className: s()(f._8, {
                       [f.PT]: l,
-                      [f.wH]: c,
+                      [f.wH]: u,
                       [f.ct]: I === E.u.ACCOUNT,
                       [f.VH]: I === E.u.PREVIEW,
                       [f.Hh]: I === E.u.MINI_PREVIEW,
@@ -48,24 +48,24 @@ function A(e) {
 }
 function h(e) {
     let { nameplate: t, className: n, style: r, animate: a, loop: s } = e,
-        { staticImageUrl: l, animatedImageUrl: o, videoUrl: d } = (0, c.K)(t);
+        { staticImageUrl: l, animatedImageUrl: o, videoUrl: d } = (0, u.K)(t);
     if (null == l) return null;
     if (null != d)
         return (0, i.jsx)(I, { animatedAsset: d, staticAsset: l, animate: a, loop: s, style: r, className: n });
-    let u = a && null != o ? o : l;
-    return (0, i.jsx)(p, { asset: u, className: n, style: r });
+    let c = a && null != o ? o : l;
+    return (0, i.jsx)(p, { asset: c, className: n, style: r });
 }
 function I(e) {
     let { staticAsset: t, animatedAsset: n, animate: a, loop: s, className: o, style: d } = e,
-        u = r.useRef(null);
+        c = r.useRef(null);
     return (
         r.useEffect(() => {
-            null != u.current &&
+            null != c.current &&
                 (a || s
-                    ? u.current.play()?.catch((e) => {
+                    ? c.current.play()?.catch((e) => {
                           if (!(e instanceof DOMException && "AbortError" === e.name)) throw e;
                       })
-                    : u.current.pause());
+                    : c.current.pause());
         }, [a, s]),
         (0, i.jsx)("div", {
             className: f.j,
@@ -74,7 +74,7 @@ function I(e) {
                 src: n,
                 poster: t,
                 preload: "none",
-                ref: u,
+                ref: c,
                 playsInline: !0,
                 loop: s,
                 controls: !1,

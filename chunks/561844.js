@@ -5,8 +5,8 @@ var i = n(115560),
     l = n(903063),
     o = n(149468),
     d = n(69114),
-    u = n(265059),
-    c = n(111162),
+    c = n(265059),
+    u = n(111162),
     _ = n(129230),
     E = n(723702),
     f = n(122760);
@@ -34,8 +34,8 @@ function O(e, t) {
     let n = arguments.length > 2 && void 0 !== arguments[2] && arguments[2],
         i = arguments.length > 3 ? arguments[3] : void 0;
     if (
-        (u.A.displayTools && "quest_preview" === u.A.lastOpenTabId) ||
-        (c.default.isLoggingAnalyticsEvents && console.info("[Quest] AnalyticsUtils.track", e, t), i)
+        (c.A.displayTools && "quest_preview" === c.A.lastOpenTabId) ||
+        (u.default.isLoggingAnalyticsEvents && console.info("[Quest] AnalyticsUtils.track", e, t), i)
     )
         return;
     let r = T.has(e);
@@ -132,16 +132,16 @@ async function L(e) {
             impressionId: l,
             clickId: o,
         } = e,
-        u = Date.now(),
-        c = await (0, a.N)((0, p.jO)(t));
+        c = Date.now(),
+        u = await (0, a.N)((0, p.jO)(t));
     return {
-        client_track_timestamp: u,
+        client_track_timestamp: c,
         ...(0, p.fF)(t, n, r),
         ...(0, d.A)(),
         cta_name: s,
         impression_id: l,
-        apple_advertising_id: null != c && (0, E.un)() ? c.advertisingId : null,
-        android_advertising_id: null != c && (0, E.m0)() ? c.advertisingId : null,
+        apple_advertising_id: null != u && (0, E.un)() ? u.advertisingId : null,
+        android_advertising_id: null != u && (0, E.m0)() ? u.advertisingId : null,
         click_id: o ?? (0, i.A)(),
     };
 }
@@ -207,7 +207,7 @@ n.d(
                     trackGuildAndChannelMetadata: o,
                     sourceQuestContent: d,
                 } = e,
-                u = (0, A.Gp)(d, t);
+                c = (0, A.Gp)(d, t);
             R({
                 questId: t,
                 event: g.HAw.QUEST_CONTENT_CLICKED,
@@ -221,7 +221,7 @@ n.d(
                         clickId: l,
                     })),
                     metadata_sealed: (0, A.L4)(d) ?? null,
-                    traffic_metadata_sealed: u ?? null,
+                    traffic_metadata_sealed: c ?? null,
                     search_session_id: (0, m.tv)()?.uuid ?? null,
                 },
                 trackGuildAndChannelMetadata: o,

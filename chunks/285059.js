@@ -5,15 +5,15 @@ var i = n(439372),
     l = n(955817),
     o = n(444092);
 let d = {},
-    u = new Set(),
     c = new Set(),
+    u = new Set(),
     _ = new Map();
 async function E(e) {
-    if (!(0 === a.Ay.getGuildScheduledEventsForGuild(e).length || u.has(e)) && !c.has(e))
+    if (!(0 === a.Ay.getGuildScheduledEventsForGuild(e).length || c.has(e)) && !u.has(e))
         try {
-            (u.add(e), await s.default.getGuildEventsForCurrentUser(e), c.add(e));
+            (c.add(e), await s.default.getGuildEventsForCurrentUser(e), u.add(e));
         } catch (t) {
-            u.delete(e);
+            c.delete(e);
         }
 }
 class f extends i.A {
@@ -42,13 +42,13 @@ class f extends i.A {
     }
     async fetchGuildEventUserCounts(e, t, n, i) {
         let r = `${e}-${t}`;
-        function u() {
+        function c() {
             return n.filter((e) => null == d[`${r}-${e}`] || Date.now() - d[`${r}-${e}`] >= 18e5);
         }
         try {
-            for (; null == d[r] || Date.now() - d[r] >= 18e5 || u().length > 0;)
+            for (; null == d[r] || Date.now() - d[r] >= 18e5 || c().length > 0;)
                 await (0, o.FU)(e, t, async () => {
-                    let n = u();
+                    let n = c();
                     async function o() {
                         if (i && null == a.Ay.getGuildScheduledEvent(t)) throw Error("guild event not found");
                         for (let i of (await s.default.fetchGuildEventUserCounts(e, t, n), (d[r] = Date.now()), n))
@@ -65,16 +65,16 @@ class f extends i.A {
         return E(e);
     }
     async handleConnectionOpen() {
-        (u.clear(), c.clear(), (d = {}), _.clear(), (0, o.G9)(), r.A.getLastSelectedGuildId());
+        (c.clear(), u.clear(), (d = {}), _.clear(), (0, o.G9)(), r.A.getLastSelectedGuildId());
     }
     handleGuildUnavailable(e) {
         let { guildId: t } = e;
-        (u.delete(t), c.delete(t), delete d[t]);
+        (c.delete(t), u.delete(t), delete d[t]);
     }
     handleGuildDelete(e) {
         let { guild: t } = e,
             n = t.id;
-        (u.delete(n), c.delete(n), delete d[n]);
+        (c.delete(n), u.delete(n), delete d[n]);
     }
     handleInviteResolveSuccess(e) {
         let { invite: t } = e,

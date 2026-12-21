@@ -10,19 +10,19 @@ n.d(
     {
         y: async function e(t, n) {
             let d = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : {},
-                u = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0;
-            if (u > 3) throw Error("Unable to search guild members after max retries");
-            let { autoRetry: c = !0, signal: _ } = d;
+                c = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0;
+            if (c > 3) throw Error("Unable to search guild members after max retries");
+            let { autoRetry: u = !0, signal: _ } = d;
             try {
                 var E;
                 let a = await i.Bo.post({ url: o.Rsh.GUILD_MEMBER_SEARCH(t), body: n, signal: _, rejectWithError: !1 });
                 if (202 === a.status) {
                     if (null == a.body.retry_after) throw Error("Indexing response did not include retry_after");
-                    if (!c) throw Error("Indexing response received but autoRetry is disabled");
+                    if (!u) throw Error("Indexing response received but autoRetry is disabled");
                     return (
                         await r.h.dispatch({ type: "MEMBER_SAFETY_GUILD_MEMBER_SEARCH_STILL_INDEXING", guildId: t }),
                         await new Promise((e) => setTimeout(e, a.body.retry_after * s.A.Millis.SECOND)),
-                        e(t, n, d, u + 1)
+                        e(t, n, d, c + 1)
                     );
                 }
                 return {

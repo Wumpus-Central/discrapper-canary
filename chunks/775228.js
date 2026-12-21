@@ -6,14 +6,14 @@ var r = n(855986),
     l = n(723702),
     o = n(659096),
     d = n(146587);
-let u = {},
-    c = (0, l.uF)()
+let c = {},
+    u = (0, l.uF)()
         ? `${s.A.process.env.LOCALAPPDATA}\\DiscordGames`
         : (0, l.cX)()
           ? "/Applications/DiscordGames"
           : "/tmp";
 function _(e, t) {
-    u = { ...u, [e]: { ...(u[e] ?? {}), ...t } };
+    c = { ...c, [e]: { ...(c[e] ?? {}), ...t } };
 }
 function E(e) {
     let { applicationId: t, branchId: n, installationPath: r } = e;
@@ -38,7 +38,7 @@ class h extends r.Ay.PersistedStore {
     initialize(e) {
         let t = { ...e };
         (null == t.installations && (t.installations = {}),
-            null == t.defaultInstallationPath && (t.defaultInstallationPath = c),
+            null == t.defaultInstallationPath && (t.defaultInstallationPath = u),
             null == t.installationPaths
                 ? (t.installationPaths = new Set([t.defaultInstallationPath]))
                 : (t.installationPaths = new Set(Array.from(t.installationPaths))),
@@ -55,7 +55,7 @@ class h extends r.Ay.PersistedStore {
         return Array.from(i.installationPaths).map((e) => ({ path: e, label: i.pathLabels[e] }));
     }
     get installationPathsMetadata() {
-        return u;
+        return c;
     }
     hasGamesInstalledInPath(e) {
         let { installations: t } = i;
@@ -71,7 +71,7 @@ class h extends r.Ay.PersistedStore {
             : i.installations[e][t].installationPath;
     }
     getLabelFromPath(e) {
-        return e === c
+        return e === u
             ? d.intl.string(d.t.VdDrjm)
             : (s.A.fileManager.basename(e) ??
                   e
@@ -97,8 +97,8 @@ let I = new h(a.h, {
         let r = new Set(i.installationPaths);
         (r.delete(n),
             (i.installationPaths = r),
-            (u = { ...u }),
-            delete u[n],
+            (c = { ...c }),
+            delete c[n],
             (t = n),
             null == i.pathLabels[t] || ((i.pathLabels = { ...i.pathLabels }), delete i.pathLabels[t]));
     },

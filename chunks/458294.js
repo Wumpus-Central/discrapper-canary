@@ -7,8 +7,8 @@ var r = n(435558),
 n(252431);
 var o = n(395504),
     d = n(648787),
-    u = n(863005),
-    c = n(152007),
+    c = n(863005),
+    u = n(152007),
     _ = n(882733),
     E = n(95701),
     f = n(260509),
@@ -62,7 +62,7 @@ function w(e) {
             e.hasFlag(O.lx.IS_GUILD_RESOURCE_CHANNEL) ||
             ((0 === t || n) &&
                 (e.isThread()
-                    ? c.A.isMuted(e.id) || N.Ay.isGuildOrCategoryOrChannelMuted(e.guild_id, e.parent_id)
+                    ? u.A.isMuted(e.id) || N.Ay.isGuildOrCategoryOrChannelMuted(e.guild_id, e.parent_id)
                     : N.Ay.isGuildOrCategoryOrChannelMuted(e.guild_id, e.id))) ||
             (!e.isPrivate() && (U(e, t, (0, o.WW)(e.guild_id)) || !g.A.can(e.accessPermissions, e)))
         ) &&
@@ -165,31 +165,31 @@ function W(e, t) {
                 s = e || d.has(t) || (null != n.parent_id && d.has(n.parent_id)),
                 o = i.unreadByType[R.P.CHANNEL],
                 {
-                    mentionCount: u,
-                    unread: c,
+                    mentionCount: c,
+                    unread: u,
                     isMentionLowImportance: f,
                 } = T.Ay.getGuildChannelUnreadState(n, A, _, s, o, m),
-                h = u > 0;
+                h = c > 0;
             if (!h && s) continue;
-            let I = !o && (!s || h) && c;
+            let I = !o && (!s || h) && u;
             (I || h) &&
                 ((r = n),
-                (a = u),
+                (a = c),
                 (l = A),
                 !(((0, E.ay)(r.type) && 0 === a) || !g.A.canBasicChannel((0, E.pd)(r.type), r) || U(r, a, l)) &&
                     !("flags" in r && r.hasFlag(O.lx.IS_GUILD_RESOURCE_CHANNEL)) &&
                     (a > 0 || N.Ay.resolveUnreadSetting(r) === R.e.ALL_MESSAGES)) &&
                 (I && ((i.unreadByType[R.P.CHANNEL] = !0), (i.unreadChannelId = t)),
                 h &&
-                    (f ? (i.lowImportanceMentionCount += u) : (i.highImportanceMentionCount += u),
-                    (i.mentionCounts[n.id] = { count: u, isMentionLowImportance: f })));
+                    (f ? (i.lowImportanceMentionCount += c) : (i.highImportanceMentionCount += c),
+                    (i.mentionCounts[n.id] = { count: c, isMentionLowImportance: f })));
         }
-        let C = u.A.getActiveJoinedThreadsForGuild(n);
+        let C = c.A.getActiveJoinedThreadsForGuild(n);
         for (let t in C)
             for (let n in C[t]) {
                 !i.unreadByType[R.P.CHANNEL] &&
                     T.Ay.hasUnread(n) &&
-                    !c.A.isMuted(n) &&
+                    !u.A.isMuted(n) &&
                     !e &&
                     ((i.unreadByType[R.P.CHANNEL] = !0), (i.unreadChannelId = n));
                 let t = T.Ay.getMentionCount(n),
@@ -273,7 +273,7 @@ function ee(e) {
         let e = P(n.guild_id);
         if (
             ((n.isThread()
-                ? !c.A.hasJoined(n.id) || c.A.isMuted(n.id)
+                ? !u.A.hasJoined(n.id) || u.A.isMuted(n.id)
                 : N.Ay.isGuildOrCategoryOrChannelMuted(n.guild_id, n.id)) ||
                 e.unreadByType[R.P.CHANNEL]) &&
             0 === T.Ay.getMentionCount(t)
@@ -334,14 +334,14 @@ function ed(e) {
     let { id: t, guildId: n } = e;
     return H(n, [t]);
 }
-function eu(e) {
+function ec(e) {
     return (0, _.k)(e) && H(e.guildId, [e.id]);
 }
-function ec(e) {
+function eu(e) {
     let { threads: t, guildId: n } = e;
     return H(
         n,
-        t.filter((e) => c.A.hasJoined(e.id)).map((e) => e.id),
+        t.filter((e) => u.A.hasJoined(e.id)).map((e) => e.id),
     );
 }
 function e_(e) {
@@ -416,9 +416,9 @@ class eT extends m.A {
             THREAD_CREATE: ea,
             THREAD_UPDATE: ea,
             THREAD_DELETE: ea,
-            THREAD_LIST_SYNC: ec,
+            THREAD_LIST_SYNC: eu,
             THREAD_MEMBER_UPDATE: ed,
-            THREAD_MEMBERS_UPDATE: eu,
+            THREAD_MEMBERS_UPDATE: ec,
             PASSIVE_UPDATE_V2: e_,
             GUILD_MEMBER_UPDATE: J,
             USER_GUILD_SETTINGS_FULL_UPDATE: eI,
@@ -445,7 +445,7 @@ class eT extends m.A {
         });
     }
     initialize() {
-        this.waitFor(I.A, p.A, S.Ay, T.Ay, g.A, h.default, C.default, N.Ay, u.A, c.A, l.Ay);
+        this.waitFor(I.A, p.A, S.Ay, T.Ay, g.A, h.default, C.default, N.Ay, c.A, u.A, l.Ay);
     }
     loadCache() {
         let e = this.readSnapshot(eT.LATEST_SNAPSHOT_VERSION);
@@ -492,7 +492,7 @@ class eT extends m.A {
             )
                 return !0;
         }
-        let n = u.A.getActiveJoinedThreadsForGuild(e);
+        let n = c.A.getActiveJoinedThreadsForGuild(e);
         for (let e in n)
             if (null != I.A.getChannel(e)) {
                 for (let t in n[e]) if (T.Ay.hasUnreadOrMentions(t)) return !0;

@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(939249),
     o = n(97808),
     d = n(778712),
-    u = n(834730),
-    c = n(297413),
+    c = n(834730),
+    u = n(297413),
     _ = n(342296),
     E = n(475977);
 n.d(
@@ -56,10 +56,10 @@ n.d(
                                 "aria-label": t.username,
                                 size: d._3.SIZE_24,
                             }),
-                            (0, i.jsx)(u.E, {
+                            (0, i.jsx)(c.E, {
                                 className: s()(E.Ft, h),
                                 variant: "body-sm/normal",
-                                children: (0, i.jsx)(c.A, {
+                                children: (0, i.jsx)(u.A, {
                                     user: t,
                                     nick: f,
                                     usernameClass: E.Xh,

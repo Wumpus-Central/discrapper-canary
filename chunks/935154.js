@@ -6,24 +6,24 @@ var r = n(503698),
     l = n(646514),
     o = n(462887),
     d = n(749401),
-    u = n(573435),
-    c = n(652215),
+    c = n(573435),
+    u = n(652215),
     _ = n(778712),
     E = n(791966);
 function f(e, t) {
     let n = (function (e) {
         switch (e) {
-            case c.clD.ONLINE:
+            case u.clD.ONLINE:
                 return l.A.unsafe_rawColors.GREEN_NEW_38;
-            case c.clD.IDLE:
+            case u.clD.IDLE:
                 return l.A.unsafe_rawColors.YELLOW_NEW_30;
-            case c.clD.DND:
+            case u.clD.DND:
                 return l.A.unsafe_rawColors.RED_NEW_46;
-            case c.clD.STREAMING:
+            case u.clD.STREAMING:
                 return l.A.unsafe_rawColors.PLATFORM_TWITCH;
-            case c.clD.INVISIBLE:
-            case c.clD.UNKNOWN:
-            case c.clD.OFFLINE:
+            case u.clD.INVISIBLE:
+            case u.clD.UNKNOWN:
+            case u.clD.OFFLINE:
             default:
                 return l.A.unsafe_rawColors.NEUTRAL_34;
         }
@@ -40,33 +40,33 @@ function h(e, t, n) {
 }
 function I(e, t) {
     let { isMobile: n, isTyping: i, isVR: r } = t;
-    if (i) return u.Ay.Masks.STATUS_TYPING;
+    if (i) return c.Ay.Masks.STATUS_TYPING;
     switch (e) {
-        case c.clD.IDLE:
-            return u.Ay.Masks.STATUS_IDLE;
-        case c.clD.DND:
-            return u.Ay.Masks.STATUS_DND;
-        case c.clD.STREAMING:
-            return u.Ay.Masks.STATUS_STREAMING;
-        case c.clD.INVISIBLE:
-        case c.clD.UNKNOWN:
-        case c.clD.OFFLINE:
-            return u.Ay.Masks.STATUS_OFFLINE;
-        case c.clD.ONLINE:
+        case u.clD.IDLE:
+            return c.Ay.Masks.STATUS_IDLE;
+        case u.clD.DND:
+            return c.Ay.Masks.STATUS_DND;
+        case u.clD.STREAMING:
+            return c.Ay.Masks.STATUS_STREAMING;
+        case u.clD.INVISIBLE:
+        case u.clD.UNKNOWN:
+        case u.clD.OFFLINE:
+            return c.Ay.Masks.STATUS_OFFLINE;
+        case u.clD.ONLINE:
         default:
-            if (r) return u.Ay.Masks.STATUS_ONLINE_VR;
-            if (n) return u.Ay.Masks.STATUS_ONLINE_MOBILE;
-            return u.Ay.Masks.STATUS_ONLINE;
+            if (r) return c.Ay.Masks.STATUS_ONLINE_VR;
+            if (n) return c.Ay.Masks.STATUS_ONLINE_MOBILE;
+            return c.Ay.Masks.STATUS_ONLINE;
     }
 }
 function p(e, t, n) {
     let { isMobile: i, isTyping: r, isVR: a } = n;
     if (r) return { width: 2.5 * e, height: e };
-    if (t === c.clD.ONLINE && a) {
+    if (t === u.clD.ONLINE && a) {
         let t = +e;
         return { width: 1.5 * t, height: t };
     }
-    return t === c.clD.ONLINE && i && !a ? { width: e, height: 1.5 * e } : { width: e, height: e };
+    return t === u.clD.ONLINE && i && !a ? { width: e, height: 1.5 * e } : { width: e, height: e };
 }
 n.d(
     t,
@@ -79,10 +79,10 @@ n.d(
         i0: p,
         nW: function (e) {
             let { status: t, isMobile: n = !1, isVR: r = !1, size: s = 8, className: l, style: o, color: d } = e,
-                _ = t === c.clD.ONLINE && n,
-                A = t === c.clD.ONLINE && r,
+                _ = t === u.clD.ONLINE && n,
+                A = t === u.clD.ONLINE && r,
                 h = f(t, d);
-            return (0, i.jsx)(u.Ay, {
+            return (0, i.jsx)(c.Ay, {
                 mask: I(t, { isMobile: _, isTyping: !1, isVR: A }),
                 className: a()(E.d, l),
                 style: o,
@@ -98,8 +98,8 @@ n.d(
                 bgX: l,
                 bgHeight: o,
                 bgWidth: d,
-                cutoutX: u,
-                cutoutY: c,
+                cutoutX: c,
+                cutoutY: u,
                 cutoutWidth: _,
                 cutoutHeight: E,
                 cutoutRadius: f,
@@ -113,7 +113,7 @@ n.d(
                 id: n,
                 children: [
                     (0, i.jsx)(s.animated.rect, { x: l, y: a, width: d, height: o, rx: r, ry: r, fill: "white" }),
-                    (0, i.jsx)(s.animated.rect, { x: u, y: c, width: _, height: E, rx: f, ry: f, fill: "black" }),
+                    (0, i.jsx)(s.animated.rect, { x: c, y: u, width: _, height: E, rx: f, ry: f, fill: "black" }),
                     (0, i.jsx)(s.animated.polygon, {
                         points: `-${0.216506 * t},-${0.25 * t} ${0.216506 * t},0 -${0.216506 * t},${0.25 * t}`,
                         fill: "black",
@@ -147,7 +147,7 @@ n.d(
                     dotRadius: 0,
                 };
             switch (n) {
-                case c.clD.ONLINE:
+                case u.clD.ONLINE:
                     if (i)
                         return {
                             bgRadius: 1.5 * t * 0.125,
@@ -183,7 +183,7 @@ n.d(
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case c.clD.IDLE:
+                case u.clD.IDLE:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -201,7 +201,7 @@ n.d(
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case c.clD.DND:
+                case u.clD.DND:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -219,7 +219,7 @@ n.d(
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case c.clD.STREAMING:
+                case u.clD.STREAMING:
                     return {
                         bgRadius: 0.5 * t,
                         bgY: 0.25 * t + l,
@@ -237,9 +237,9 @@ n.d(
                         dotX: 0.5 * t + o,
                         dotRadius: 0,
                     };
-                case c.clD.INVISIBLE:
-                case c.clD.UNKNOWN:
-                case c.clD.OFFLINE:
+                case u.clD.INVISIBLE:
+                case u.clD.UNKNOWN:
+                case u.clD.OFFLINE:
                 default:
                     return {
                         bgRadius: 0.5 * t,
@@ -261,7 +261,7 @@ n.d(
             }
         },
         yi: function (e, t) {
-            return t === _.F_.WHITE && e === c.clD.IDLE ? _.Iq.HIGH : _.Iq.LOW;
+            return t === _.F_.WHITE && e === u.clD.IDLE ? _.Iq.HIGH : _.Iq.LOW;
         },
     },
 );

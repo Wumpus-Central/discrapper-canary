@@ -5,10 +5,10 @@ var i = n(435558),
     l = n(95701),
     o = n(734057);
 let d = {};
-function u(e) {
-    e.threads?.forEach(c);
-}
 function c(e) {
+    e.threads?.forEach(u);
+}
+function u(e) {
     if (!l.A_.has(e.type)) return !1;
     let t =
         (e.id in d ||
@@ -24,7 +24,7 @@ function c(e) {
 }
 function _(e) {
     let { channel: t } = e;
-    return c(t);
+    return u(t);
 }
 function E(e) {
     let { threads: t } = e;
@@ -51,7 +51,7 @@ function f(e) {
 function A(e) {
     if (null != e && !(e.id in d)) {
         let t = o.A.getChannel(e.id);
-        if (null != t) return (c(t), !0);
+        if (null != t) return (u(t), !0);
     }
     return !1;
 }
@@ -72,7 +72,7 @@ class h extends a.Ay.Store {
 }
 let I = new h(s.h, {
     CONNECTION_OPEN: function (e) {
-        ((d = {}), e.guilds.forEach(u));
+        ((d = {}), e.guilds.forEach(c));
     },
     OVERLAY_INITIALIZE: function (e) {
         let { threadMembers: t } = e;
@@ -80,7 +80,7 @@ let I = new h(s.h, {
     },
     GUILD_CREATE: function (e) {
         let { guild: t } = e;
-        u(t);
+        c(t);
     },
     GUILD_DELETE: function (e) {
         var t;
@@ -96,7 +96,7 @@ let I = new h(s.h, {
     THREAD_UPDATE: _,
     THREAD_LIST_SYNC: function (e) {
         let { threads: t } = e;
-        t.forEach(c);
+        t.forEach(u);
     },
     THREAD_MEMBERS_UPDATE: function (e) {
         let t = d[e.id];

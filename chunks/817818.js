@@ -6,8 +6,8 @@ var i = n(665260),
     l = n(46653),
     o = n(696451),
     d = n(71393),
-    u = n(129230),
-    c = n(591552),
+    c = n(129230),
+    u = n(591552),
     _ = n(539916),
     E = n(652215),
     f = n(340837);
@@ -30,8 +30,8 @@ function h(e) {
     a.h.dispatch({ type: "GUILD_ONBOARDING_START", guildId: e });
 }
 function I(e) {
-    (u.default.track(E.HAw.GUILD_ONBOARDING_STEP_VIEWED, { ...(0, s.H$)(e), step: -2, required: !0 }),
-        u.default.track(E.HAw.GUILD_ONBOARDING_STEP_COMPLETED, {
+    (c.default.track(E.HAw.GUILD_ONBOARDING_STEP_VIEWED, { ...(0, s.H$)(e), step: -2, required: !0 }),
+        c.default.track(E.HAw.GUILD_ONBOARDING_STEP_COMPLETED, {
             ...(0, s.H$)(e),
             step: -2,
             skipped: !1,
@@ -44,7 +44,7 @@ n.d(
     {},
     {
         Tg: function (e) {
-            u.default.track(E.HAw.GUILD_ONBOARDING_LOADED, {
+            c.default.track(E.HAw.GUILD_ONBOARDING_LOADED, {
                 ...(0, s.H$)(e),
                 has_new_prompts: !1,
                 number_of_prompts: 0,
@@ -55,11 +55,11 @@ n.d(
                 n = (0, i.Lt)(o.Ay.getMember(e, t)?.flags ?? 0, f.D.COMPLETED_ONBOARDING),
                 r = d.A.getGuild(e);
             if (null == r || !r.features.has(E.GuildFeatures.GUILD_ONBOARDING)) return Promise.resolve();
-            let a = c.A.shouldFetchPrompts(e),
-                s = c.A.getOnboardingPrompts(e);
+            let a = u.A.shouldFetchPrompts(e),
+                s = u.A.getOnboardingPrompts(e);
             if (!a && s.length > 0) return (s.every((e) => !e.inOnboarding) ? I(e) : n || h(e), Promise.resolve());
-            let u = await A(e);
-            return Array.isArray(u) && u.every((e) => !e.inOnboarding) ? (I(e), Promise.resolve()) : (n || h(e), u);
+            let c = await A(e);
+            return Array.isArray(c) && c.every((e) => !e.inOnboarding) ? (I(e), Promise.resolve()) : (n || h(e), c);
         },
         jx: A,
         sy: h,

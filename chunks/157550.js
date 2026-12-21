@@ -20,11 +20,11 @@ function d() {
         }),
         (l = !0));
 }
-function u(e) {
+function c(e) {
     let { channelId: t } = e;
     s.add(t);
 }
-function c(e) {
+function u(e) {
     let { channel: t } = e;
     return o(t);
 }
@@ -45,10 +45,10 @@ class f extends r.A {
             CONNECTION_OPEN: d,
             CONNECTION_OPEN_SUPPLEMENTAL: d,
             CACHE_LOADED_LAZY: () => this.loadCache(),
-            CHANNEL_CREATE: c,
+            CHANNEL_CREATE: u,
             CHANNEL_UPDATES: _,
             CHANNEL_DELETE: E,
-            MESSAGE_REQUEST_ACCEPT_OPTIMISTIC: u,
+            MESSAGE_REQUEST_ACCEPT_OPTIMISTIC: c,
         });
     }
     initialize() {

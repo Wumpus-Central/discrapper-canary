@@ -5,8 +5,8 @@ var i = n(638724),
     l = n(739010),
     o = n(239093);
 let d = {},
-    u = {},
-    c = { state: l.PN.ALL_GOOD },
+    c = {},
+    u = { state: l.PN.ALL_GOOD },
     _ = !1,
     E = !1,
     f = null,
@@ -42,7 +42,7 @@ let U = {
 function w() {
     ((_ = !1),
         (d = {}),
-        (c = { state: l.PN.ALL_GOOD }),
+        (u = { state: l.PN.ALL_GOOD }),
         (A = null),
         (C = o.Iv.DIDNT_VIOLATE_POLICY),
         (O = ""),
@@ -65,7 +65,7 @@ class G extends a.Ay.Store {
         return d[e];
     }
     getAccountStanding() {
-        return c;
+        return u;
     }
     getFetchError() {
         return f;
@@ -74,7 +74,7 @@ class G extends a.Ay.Store {
         return E;
     }
     getClassificationRequestState(e) {
-        return u[e];
+        return c[e];
     }
     getAppealClassificationId() {
         return A;
@@ -144,11 +144,11 @@ let x = new G(s.h, {
             username: s,
             appealEligibility: l,
             showExpressiveModalSubtitleAlt: o,
-            manualReviewFallbackEnabled: u,
+            manualReviewFallbackEnabled: c,
             manualReviewDecidedUnderage: A,
         } = e;
         ((d = r()(t, "id")),
-            (c = n),
+            (u = n),
             (h = i),
             (I = a),
             (_ = !1),
@@ -157,7 +157,7 @@ let x = new G(s.h, {
             (R = s),
             (p = l),
             (m = o),
-            (g = u),
+            (g = c),
             (T = A));
     },
     SAFETY_HUB_FETCH_FAILURE: function (e) {
@@ -165,15 +165,15 @@ let x = new G(s.h, {
         ((_ = !1), (E = !1), (f = t));
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_START: function (e) {
-        ((u[e.classificationId] = l.nU.PENDING), (_ = !0));
+        ((c[e.classificationId] = l.nU.PENDING), (_ = !0));
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_SUCCESS: function (e) {
         let { classification: t, accountStanding: n, isDsaEligible: i, username: r, isAppealEligible: a } = e;
-        ((d[t.id] = t), (u[t.id] = l.nU.SUCCESS), (c = n), (_ = !1), (f = null), (h = i), (I = a), (E = !0), (R = r));
+        ((d[t.id] = t), (c[t.id] = l.nU.SUCCESS), (u = n), (_ = !1), (f = null), (h = i), (I = a), (E = !0), (R = r));
     },
     SAFETY_HUB_FETCH_CLASSIFICATION_FAILURE: function (e) {
         let { error: t, classificationId: n } = e;
-        ((_ = !1), (f = t), (u[n] = l.nU.FAILED), (E = !1));
+        ((_ = !1), (f = t), (c[n] = l.nU.FAILED), (E = !1));
     },
     SAFETY_HUB_APPEAL_OPEN: function (e) {
         let { classificationId: t } = e;

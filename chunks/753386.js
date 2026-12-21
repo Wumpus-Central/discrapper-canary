@@ -5,8 +5,8 @@ var i = n(544180),
     l = n(561844),
     o = n(500180),
     d = n(977416),
-    u = n(792620),
-    c = n(652215);
+    c = n(792620),
+    u = n(652215);
 function _(e, t) {
     (0, d.Ic)(e) || e.userStatus?.enrolledAt == null || e.userStatus?.completedAt != null || (0, r.uI)(e.id, t);
 }
@@ -22,7 +22,7 @@ n.d(
     { WM: () => o.WM },
     {
         J$: function (e) {
-            return !!(0, u.vv)(e) && (0, n(192308).kB)(f(e.id));
+            return !!(0, c.vv)(e) && (0, n(192308).kB)(f(e.id));
         },
         cZ: f,
         di: function (e) {
@@ -44,18 +44,18 @@ n.d(
                 d.userStatus?.enrolledAt != null &&
                 d.userStatus?.completedAt == null &&
                 _(d, o.maxTimestampSec);
-            let u = E(o.maxTimestampSec, o.duration);
+            let c = E(o.maxTimestampSec, o.duration);
             ((0, l.av)({
                 questId: t,
-                event: c.HAw.QUEST_VIDEO_PROGRESSED,
-                properties: { progress: u, video_timestamp_seconds: o.maxTimestampSec, video_session_id: r },
+                event: u.HAw.QUEST_VIDEO_PROGRESSED,
+                properties: { progress: c, video_timestamp_seconds: o.maxTimestampSec, video_session_id: r },
                 sourceQuestContent: n,
             }),
                 (0, l.av)({
                     questId: t,
-                    event: c.HAw.QUEST_VIDEO_MODAL_CLOSED,
+                    event: u.HAw.QUEST_VIDEO_MODAL_CLOSED,
                     properties: {
-                        video_progress: u,
+                        video_progress: c,
                         video_session_id: r,
                         network_connection_speed: i.A.getEffectiveConnectionSpeed(),
                     },

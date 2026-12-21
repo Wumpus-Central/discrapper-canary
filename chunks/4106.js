@@ -6,8 +6,8 @@ var i = n(158390),
     l = n(841643),
     o = n(202512),
     d = n(238002),
-    u = n(562815),
-    c = n(113384),
+    c = n(562815),
+    u = n(113384),
     _ = n(46653),
     E = n(287809),
     f = n(856383),
@@ -126,7 +126,7 @@ function H() {
                             null != w &&
                             (N?.abort(),
                             (M = {}),
-                            (U = { picks: c.A.getPicks() }),
+                            (U = { picks: u.A.getPicks() }),
                             p.C2.observeGate((0, l.SL)("fetchDehydrated")),
                             p.C2.commitPicker(),
                             !(async function (e, t) {
@@ -187,7 +187,7 @@ function H() {
                                 let X = (async function () {
                                     try {
                                         await (async function () {
-                                            if ((await z, !K() || (!s && G !== M) || (g && c.A.isPickerOpen()))) return;
+                                            if ((await z, !K() || (!s && G !== M) || (g && u.A.isPickerOpen()))) return;
                                             let e = w ?? U,
                                                 l = y;
                                             if (
@@ -208,10 +208,10 @@ function H() {
                                                             (W = "rate_limited_local"),
                                                             (t = Error("Discover is rate limited"))
                                                         );
-                                                    let E = (0, u.GG)("fetchDehydrated"),
+                                                    let E = (0, c.GG)("fetchDehydrated"),
                                                         f = new URLSearchParams();
                                                     for (let e of o.FM) f.append("supported_item_types", e);
-                                                    for (let t of e?.picks ?? c.A.getPicks()) f.append("game_ids", t);
+                                                    for (let t of e?.picks ?? u.A.getPicks()) f.append("game_ids", t);
                                                     (m || (g && l !== L)) && f.append("refresh", "true");
                                                     let h = Date.now();
                                                     ((O = h), (N = j = new AbortController()));
@@ -250,7 +250,7 @@ function H() {
                                                         throw ((t = e), (W = "parse"), e);
                                                     }
                                                     if (_) throw ((W = "empty"), (t = Error("Discover feed failed")));
-                                                    let C = (0, u.GG)("fetchDehydrated"),
+                                                    let C = (0, c.GG)("fetchDehydrated"),
                                                         y = E && C ? (0, d.m)(s.body.announcement) : null,
                                                         P =
                                                             !0 === s.body.announcement_eligible &&

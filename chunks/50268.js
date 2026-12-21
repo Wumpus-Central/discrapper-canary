@@ -11,7 +11,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let { id: t, label: n, onSuccess: r, shiftId: u, showIconFirst: c, showWithoutDeveloperMode: _ } = e,
+            let { id: t, label: n, onSuccess: r, shiftId: c, showIconFirst: u, showWithoutDeveloperMode: _ } = e,
                 E = o.Q_.useSetting();
             if (__OVERLAY__ || !(_ || E) || !d.p5 || null == t) return null;
             let f = `devmode-copy-id-${t}`;
@@ -21,11 +21,11 @@ n.d(
                     id: f,
                     label: n,
                     action: function (e) {
-                        let n = null != u && e.shiftKey ? u : t;
+                        let n = null != c && e.shiftKey ? c : t;
                         (a()(null != n, "cannot copy null text"), (0, d.C)(n, r));
                     },
-                    icon: c ? void 0 : l.IdIcon,
-                    iconLeft: c ? l.IdIcon : void 0,
+                    icon: u ? void 0 : l.IdIcon,
+                    iconLeft: u ? l.IdIcon : void 0,
                     leadingAccessory: { type: "icon", icon: l.IdIcon },
                 },
                 f,

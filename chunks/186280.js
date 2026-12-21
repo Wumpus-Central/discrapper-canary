@@ -5,16 +5,16 @@ var i = n(582128),
     l = n(139286),
     o = n(129230),
     d = n(927578),
-    u = n(652215),
-    c = n(682901);
+    c = n(652215),
+    u = n(682901);
 let _ = {
-    emoji_picker: { upsellType: c.e.DEFAULT_EMOJI_PICKER, location: a.A.DEFAULT_EMOJI_PICKER_UPSELL },
+    emoji_picker: { upsellType: u.e.DEFAULT_EMOJI_PICKER, location: a.A.DEFAULT_EMOJI_PICKER_UPSELL },
     message_emoji_popout: {
-        upsellType: c.e.DEFAULT_EMOJI_MESSAGE_POPOUT,
+        upsellType: u.e.DEFAULT_EMOJI_MESSAGE_POPOUT,
         location: a.A.DEFAULT_EMOJI_MESSAGE_POPOUT_UPSELL,
     },
     reaction_emoji_popout: {
-        upsellType: c.e.DEFAULT_EMOJI_REACTION_POPOUT,
+        upsellType: u.e.DEFAULT_EMOJI_REACTION_POPOUT,
         location: a.A.DEFAULT_EMOJI_REACTION_POPOUT_UPSELL,
     },
 };
@@ -27,15 +27,15 @@ n.d(
                 { analyticsLocations: a } = (0, s.Ay)(r);
             i.useEffect(() => {
                 t ||
-                    o.default.track(u.HAw.PREMIUM_UPSELL_VIEWED, {
+                    o.default.track(c.HAw.PREMIUM_UPSELL_VIEWED, {
                         type: n,
                         location_stack: a,
-                        sku_id: (0, d.mH)(d.Ay.getSkuIdForPremiumType(c.PremiumTypes.TIER_2)),
+                        sku_id: (0, d.mH)(d.Ay.getSkuIdForPremiumType(u.PremiumTypes.TIER_2)),
                     });
             }, [a, t, n]);
         },
         $q: function (e) {
-            o.default.track(u.HAw.DEFAULT_EMOJI_PACK_UPDATE, { pack_id: e, action: "add" });
+            o.default.track(c.HAw.DEFAULT_EMOJI_PACK_UPDATE, { pack_id: e, action: "add" });
         },
         Vg: _,
         i3: function (e) {
@@ -49,7 +49,7 @@ n.d(
             );
         },
         nj: function (e) {
-            o.default.track(u.HAw.DEFAULT_EMOJI_PACK_UPDATE, { pack_id: e, action: "remove" });
+            o.default.track(c.HAw.DEFAULT_EMOJI_PACK_UPDATE, { pack_id: e, action: "remove" });
         },
     },
 );

@@ -15,12 +15,12 @@ n.d(
                 variant: t = "default",
                 animationVariant: n = "default",
                 onClick: r,
-                isVisible: u,
-                disabled: c = !1,
+                isVisible: c,
+                disabled: u = !1,
                 disablePointerEvents: _ = !1,
             } = e;
             return (0, l.p)(
-                u,
+                c,
                 {
                     keys: (e) => (e ? "scrim" : "empty"),
                     config: o.hP,
@@ -39,7 +39,7 @@ n.d(
                               [d.RS]: _,
                           }),
                           style: e,
-                          onClick: c ? void 0 : r,
+                          onClick: u ? void 0 : r,
                       })
                     : null,
             );

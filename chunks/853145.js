@@ -5,8 +5,8 @@ var i = n(855986),
     l = n(661191);
 let o = {},
     d = {},
-    u = {};
-function c(e) {
+    c = {};
+function u(e) {
     if (null == e) return !1;
     let t = d[e];
     if (null == t) return !1;
@@ -38,7 +38,7 @@ class _ extends i.Ay.PersistedStore {
         return o[e];
     }
     getPendingReplyActionSource(e) {
-        return u[e];
+        return c[e];
     }
 }
 let E = new _(r.h, {
@@ -52,7 +52,7 @@ let E = new _(r.h, {
             mediaMention: s,
         } = e;
         ((o[t.id] = { channel: t, message: n, shouldMention: i, showMentionToggle: r, mediaMention: s }),
-            (u[t.id] = a));
+            (c[t.id] = a));
     },
     CREATE_SHALLOW_PENDING_REPLY: function (e) {
         let { channel: t, messageId: n, shouldMention: i = !0, showMentionToggle: r = !0 } = e;
@@ -72,23 +72,23 @@ let E = new _(r.h, {
         });
     },
     LOGOUT: function () {
-        ((o = {}), (d = {}), (u = {}));
+        ((o = {}), (d = {}), (c = {}));
     },
     MESSAGE_DELETE: function (e) {
         let { id: t, channelId: n } = e;
-        if (o[n]?.message?.id === t) (delete o[n], delete u[n]);
+        if (o[n]?.message?.id === t) (delete o[n], delete c[n]);
         else {
             if (d[n]?.messageId !== t) return !1;
-            (delete d[n], delete u[n]);
+            (delete d[n], delete c[n]);
         }
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
-        c(t);
+        u(t);
     },
     LOAD_MESSAGES_SUCCESS: function (e) {
         let { channelId: t } = e;
-        c(t);
+        u(t);
     },
 });
 n.d(t, {}, { A: E });

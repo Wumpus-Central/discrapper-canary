@@ -9,12 +9,12 @@ n.d(
     {
         A: function (e) {
             let { isSelfStream: t, centerButton: n = !1, onMouseEnter: l, onMouseLeave: o, ...d } = e,
-                u = n ? a.l : a.A,
-                { Component: c, events: _ } = (0, r.c)("disable");
-            return (0, i.jsx)(u, {
+                c = n ? a.l : a.A,
+                { Component: u, events: _ } = (0, r.c)("disable");
+            return (0, i.jsx)(c, {
                 label: t ? s.intl.string(s.t.S5anIc) : s.intl.string(s.t.q3O3J8),
                 isTrayButton: !1,
-                iconComponent: c,
+                iconComponent: u,
                 onMouseEnter: (e) => {
                     (l?.(e), _.onMouseEnter());
                 },

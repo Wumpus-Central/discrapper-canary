@@ -5,8 +5,8 @@ var i = n(796873),
     l = n(71393),
     o = n(287809),
     d = n(255438),
-    u = n(927578),
-    c = n(292348),
+    c = n(927578),
+    u = n(292348),
     _ = n(652215),
     E = n(682901),
     f = n(146587);
@@ -45,7 +45,7 @@ let p = [
 ];
 function m(e) {
     let t = o.default.getCurrentUser(),
-        n = u.Ay.getUserMaxFileSize(t);
+        n = c.Ay.getUserMaxFileSize(t);
     if (null == e) return n;
     let i = l.A.getGuild(e);
     return Math.max(
@@ -68,7 +68,7 @@ n.d(
                     let t = 0;
                     for (let n of e) t += n.size;
                     return t;
-                })(e) > (0, c.jS)({ location: "uploadSumTooLarge" })
+                })(e) > (0, u.jS)({ location: "uploadSumTooLarge" })
             );
         },
         GD: I,
@@ -78,7 +78,7 @@ n.d(
         Iu: function (e) {
             let { guildId: t, maxSize: n, message: i = f.t["+R2TzS"] } = e,
                 r = (0, d.Xq)((n ?? m(t)) / 1024, { useKibibytes: !0 }),
-                a = (0, u.EJ)(E.PremiumTypes.TIER_2, { useSpace: !1 });
+                a = (0, c.EJ)(E.PremiumTypes.TIER_2, { useSpace: !1 });
             return f.intl.format(i, { maxSize: r, premiumMaxSize: a });
         },
         TX: function (e) {

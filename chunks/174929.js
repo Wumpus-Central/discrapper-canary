@@ -5,14 +5,14 @@ var i,
     l = n(505816),
     o = n(991023),
     d = n(453360),
-    u =
+    c =
         (((i = {})[(i.UNSPECIFIED = 0)] = "UNSPECIFIED"),
         (i[(i.SM_TILE = 1)] = "SM_TILE"),
         (i[(i.MD_TILE = 2)] = "MD_TILE"),
         (i[(i.LG_TILE = 3)] = "LG_TILE"),
         (i[(i.VIDEO_TILE = 4)] = "VIDEO_TILE"),
         i);
-class c extends l.G {
+class u extends l.G {
     constructor() {
         super("discord_protos.premium_marketing.v1.ShopCoachmark", [
             { no: 1, name: "asset", kind: "message", T: () => d.i },
@@ -25,7 +25,7 @@ class c extends l.G {
                 kind: "enum",
                 T: () => [
                     "discord_protos.premium_marketing.v1.ShopCoachmarkDisplayType",
-                    u,
+                    c,
                     "SHOP_COACHMARK_DISPLAY_TYPE_",
                 ],
             },
@@ -145,5 +145,5 @@ class c extends l.G {
         return (!1 !== i && (!0 == i ? r.f$.onWrite : i)(this.typeName, e, t), t);
     }
 }
-let _ = new c();
-n.d(t, {}, { I: _, s: u });
+let _ = new u();
+n.d(t, {}, { I: _, s: c });

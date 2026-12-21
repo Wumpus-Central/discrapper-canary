@@ -5,8 +5,8 @@ var i,
     l = n(652215);
 let o = "spotify",
     d = "spotify:",
-    u = a.A.get(l.fg2.SPOTIFY).name;
-var c =
+    c = a.A.get(l.fg2.SPOTIFY).name;
+var u =
         (((i = {}).TRACK = "track"),
         (i.ARTIST = "artist"),
         (i.ALBUM = "album"),
@@ -57,9 +57,9 @@ n.d(
     t,
     {},
     {
-        HD: u,
+        HD: c,
         HS: d,
-        M0: c,
+        M0: u,
         NJ: function (e) {
             if ("string" != typeof e) return null;
             switch (e) {

@@ -10,8 +10,8 @@ n.d(
             let {
                 featureEnabled: o,
                 windowLength: d,
-                allowedPoorFpsRatio: u,
-                fpsThreshold: c,
+                allowedPoorFpsRatio: c,
+                fpsThreshold: u,
                 backoffTimeSec: _,
             } = a.V.defaultConfig;
             s.default.track(l.HAw.VIDEO_TOGGLED, {
@@ -20,8 +20,8 @@ n.d(
                 rtc_connection_id: i?.(),
                 media_session_id: r?.(),
                 video_health_manager_window_length: o ? d : null,
-                video_health_manager_poor_fps_ratio: o ? u : null,
-                video_health_manager_fps_threshold: o ? c : null,
+                video_health_manager_poor_fps_ratio: o ? c : null,
+                video_health_manager_fps_threshold: o ? u : null,
                 is_video_shown: n,
                 video_health_manager_backoff_time_seconds: o ? _ : null,
             });

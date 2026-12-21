@@ -74,7 +74,7 @@ var i,
         (r.DARK_GRAY = "#222222"),
         (r.LIGHT_GRAY = "#cccccc"),
         r);
-let u = [
+let c = [
     { primary: "#ff1c90", secondary: "#ff7fc0" },
     { primary: "#ff8f1c", secondary: "#ffae77" },
     { primary: "#eebe1a", secondary: "#fffc7f" },
@@ -89,8 +89,8 @@ let u = [
     { primary: "#5d1d47", secondary: "#c58fbb" },
     { primary: "#222222", secondary: "#cccccc" },
 ];
-(u[0].primary, u[0].secondary);
-var c =
+(c[0].primary, c[0].secondary);
+var u =
     (((a = {})[(a.SIZE_12 = 12)] = "SIZE_12"),
     (a[(a.SIZE_14 = 14)] = "SIZE_14"),
     (a[(a.SIZE_16 = 16)] = "SIZE_16"),
@@ -157,9 +157,9 @@ n.d(
             31: 1,
             34: 1,
         },
-        Sl: c,
+        Sl: u,
         Tf: _,
-        Ub: u,
+        Ub: c,
         bl: o,
         hc: [6, 0, 7, 8, 1, 2, 4, 5, 9, 3],
         kO: E,

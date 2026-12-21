@@ -5,7 +5,7 @@ var i = n(855986),
     l = n(178368),
     o = n(474090),
     d = n(682901);
-function u(e, t, n) {
+function c(e, t, n) {
     return (
         !(null == e || e.isPremiumGroupMember()) &&
         (!!((0, o.ki)(e, d.PremiumTypes.TIER_2) || t.some((e) => null != e.premiumGuildSubscription)) ||
@@ -20,14 +20,14 @@ n.d(
     {},
     {
         A: function () {
-            return u(
+            return c(
                 (0, i.bG)([s.default], () => s.default.getCurrentUser()),
                 (0, i.yK)([l.A], () => (l.A.hasFetched ? Object.values(l.A.boostSlots) : [])),
                 (0, i.bG)([a.Ay], () => a.Ay.getFlattenedGuildIds()),
             );
         },
         X: function () {
-            return u(
+            return c(
                 s.default.getCurrentUser(),
                 l.A.hasFetched ? Object.values(l.A.boostSlots) : [],
                 a.Ay.getFlattenedGuildIds(),

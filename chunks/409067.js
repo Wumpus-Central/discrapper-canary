@@ -6,11 +6,11 @@ var i = n(582128),
     l = n(287809),
     o = n(419490),
     d = n(111994),
-    u = n(792852),
-    c = n(696016);
+    c = n(792852),
+    u = n(696016);
 let _ = new Set();
 function E(e) {
-    return e.decision?.signal?.type === c.Gy.DISTRIBUTED;
+    return e.decision?.signal?.type === u.Gy.DISTRIBUTED;
 }
 function f(e, t) {
     return t === d.mu.OLDEST
@@ -25,7 +25,7 @@ n.d(
             let t = (0, s.yK)([o.Ay], () => Object.values(o.Ay.getClips())),
                 n = (0, s.yK)([o.Ay], () => o.Ay.getPendingMontageClips()),
                 r = (0, s.yK)([o.Ay], () => o.Ay.getNewClipIds()),
-                A = (0, u.P)(),
+                A = (0, c.P)(),
                 h = (0, s.bG)([o.Ay], () => o.Ay.getSettings().showPovClipsInGallery),
                 I = (0, s.bG)([l.default], () => l.default.getCurrentUser()?.id);
             return i.useMemo(() => {
@@ -33,7 +33,7 @@ n.d(
                     s = null != e ? i.filter(e) : i,
                     l = new Set(r),
                     o = [],
-                    u = new Map(),
+                    c = new Map(),
                     p = new Map(),
                     m = new Map(),
                     g = { allClips: 0, autoClips: 0, favorites: 0 },
@@ -52,7 +52,7 @@ n.d(
                                 return !1;
                             if (!n.has(2) && null != t.clippedWithFacet) {
                                 let n = e.decision?.signal;
-                                if (n?.type !== c.Gy.DISTRIBUTED || n.remoteTriggerUserId !== t.clippedWithFacet)
+                                if (n?.type !== u.Gy.DISTRIBUTED || n.remoteTriggerUserId !== t.clippedWithFacet)
                                     return !1;
                             }
                             if (
@@ -105,11 +105,11 @@ n.d(
                             null != e.applicationId && T.set(e.applicationId, (T.get(e.applicationId) ?? 0) + 1)),
                         null != e.applicationId)
                     ) {
-                        let t = u.get(e.applicationId);
-                        null == t ? u.set(e.applicationId, { name: e.applicationName, count: 1 }) : (t.count += 1);
+                        let t = c.get(e.applicationId);
+                        null == t ? c.set(e.applicationId, { name: e.applicationName, count: 1 }) : (t.count += 1);
                     }
                     for (let t of e.users) t !== I && p.set(t, (p.get(t) ?? 0) + 1);
-                    let t = e.decision?.signal?.type === c.Gy.DISTRIBUTED ? e.decision.signal : null;
+                    let t = e.decision?.signal?.type === u.Gy.DISTRIBUTED ? e.decision.signal : null;
                     if (null != t && t.remoteTriggerUserId !== I) {
                         let e = t.remoteTriggerUserId;
                         m.set(e, (m.get(e) ?? 0) + 1);
@@ -119,7 +119,7 @@ n.d(
                     C = N.length,
                     O = null != A.gameFacet,
                     R = null != A.clippedWithFacet,
-                    y = Array.from(u.entries())
+                    y = Array.from(c.entries())
                         .map((e) => {
                             let [t, { name: n, count: i }] = e,
                                 r = A.gameFacet === t;

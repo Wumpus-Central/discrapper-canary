@@ -6,18 +6,18 @@ var i = n(665260),
     l = n(152007),
     o = n(37411),
     d = n(652215);
-function u(e) {
+function c(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : l.A,
         n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : s.Ay,
         r = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : a.A,
-        u = t.flags(e.id);
-    if (null == u) return o.CP.NO_MESSAGES;
-    if ((0, i.Lt)(u, o.CP.ALL_MESSAGES)) return o.CP.ALL_MESSAGES;
-    if ((0, i.Lt)(u, o.CP.ONLY_MENTIONS)) return o.CP.ONLY_MENTIONS;
-    if ((0, i.Lt)(u, o.CP.NO_MESSAGES)) return o.CP.NO_MESSAGES;
-    let c = r.getChannel(e.parent_id);
-    if (null == c || n.isGuildOrCategoryOrChannelMuted(c.guild_id, c.id)) return o.CP.NO_MESSAGES;
-    let _ = n.resolvedMessageNotifications(c);
+        c = t.flags(e.id);
+    if (null == c) return o.CP.NO_MESSAGES;
+    if ((0, i.Lt)(c, o.CP.ALL_MESSAGES)) return o.CP.ALL_MESSAGES;
+    if ((0, i.Lt)(c, o.CP.ONLY_MENTIONS)) return o.CP.ONLY_MENTIONS;
+    if ((0, i.Lt)(c, o.CP.NO_MESSAGES)) return o.CP.NO_MESSAGES;
+    let u = r.getChannel(e.parent_id);
+    if (null == u || n.isGuildOrCategoryOrChannelMuted(u.guild_id, u.id)) return o.CP.NO_MESSAGES;
+    let _ = n.resolvedMessageNotifications(u);
     return _ === d.orn.NO_MESSAGES
         ? o.CP.NO_MESSAGES
         : _ === d.orn.ONLY_MENTIONS
@@ -29,8 +29,8 @@ n.d(
     {},
     {
         X: function (e) {
-            return (0, r.bG)([l.A, s.Ay, a.A], () => u(e), [e]);
+            return (0, r.bG)([l.A, s.Ay, a.A], () => c(e), [e]);
         },
-        l: u,
+        l: c,
     },
 );

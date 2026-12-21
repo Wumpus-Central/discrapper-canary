@@ -5,15 +5,15 @@ var i = n(582128),
     l = n(875112),
     o = n(927578),
     d = n(682901),
-    u = n(652215);
+    c = n(652215);
 n.d(
     t,
     {},
     {
         A: function (e, t) {
             let n = (0, r.bG)([l.A], () => l.A.getUserDiscountOffer(e)),
-                [c, _] = i.useState(n?.hasExpired() === !0 ? e : null),
-                E = null != e && c === e,
+                [u, _] = i.useState(n?.hasExpired() === !0 ? e : null),
+                E = null != e && u === e,
                 f = (0, r.bG)([s.default], () => (0, o.TW)(s.default.getCurrentUser())),
                 A = null != e && d.i_.includes(e);
             return (
@@ -24,7 +24,7 @@ n.d(
                         !(function t() {
                             if (!n?.hasAcknowledged()) return;
                             let i = null != n.expiresAt ? n.expiresAt.getTime() - Date.now() : 0;
-                            e?.start(Math.min(i, u.mnr), () => {
+                            e?.start(Math.min(i, c.mnr), () => {
                                 n.hasExpired() ? _(n.discountId) : t();
                             });
                         })(),
