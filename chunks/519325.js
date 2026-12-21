@@ -7,8 +7,8 @@ var i = n(264686),
     o = n(119622),
     d = n(381991);
 n(884868);
-var c = n(573083);
-function u(e, t) {
+var u = n(573083);
+function c(e, t) {
     try {
         t();
     } catch (t) {
@@ -183,9 +183,9 @@ async function W(e, t) {
         }
         let o = l.width > 0 && l.height > 0,
             d = null != i && H(i.viewport, l),
-            c = d && null != i && H(i.box, t),
-            u = !d && null != r && H(r, l) && j(l, t, 32);
-        if (c || (o && (j(l, t, 2) || u))) {
+            u = d && null != i && H(i.box, t),
+            c = !d && null != r && H(r, l) && j(l, t, 32);
+        if (u || (o && (j(l, t, 2) || c))) {
             B.set(n, { box: t, viewport: l });
             break;
         }
@@ -199,23 +199,23 @@ let $ = (function (e) {
     let t = new Map();
     function n(e) {
         let n = t.get(e);
-        (null != n && (t.delete(e), u("closing the operation session", () => n.end())), (0, c.YN)(e));
+        (null != n && (t.delete(e), c("closing the operation session", () => n.end())), (0, u.YN)(e));
     }
     return {
         begin: function (i) {
-            (0, c.oJ)(i);
+            (0, u.oJ)(i);
             let r = e(i);
             if (null == r) return;
             let a = t.get(i);
             if (null != a) {
                 if (null != a.iframeId && a.iframeId === r.identity) return;
-                (t.delete(i), u("replacing a stale operation session", () => a.end()));
+                (t.delete(i), c("replacing a stale operation session", () => a.end()));
             }
-            (u("dismissing what was left standing", () => r.dismiss()),
-                u("opening the operation session", () => {
+            (c("dismissing what was left standing", () => r.dismiss()),
+                c("opening the operation session", () => {
                     let e = r.open(),
-                        a = (0, c.W3)(() => {
-                            (0, c.wK)(i) || n(i);
+                        a = (0, u.W3)(() => {
+                            (0, u.wK)(i) || n(i);
                         });
                     t.set(i, {
                         iframeId: e.iframeId,
@@ -235,7 +235,7 @@ let $ = (function (e) {
         ? null
         : { identity: (0, U.B0)(t), dismiss: () => (0, U.op)(t), open: () => (0, U._q)(t, { beneathBatches: !0 }) };
 });
-(0, c.h2)((e) => {
+(0, u.h2)((e) => {
     (M(e), g());
     let t = (0, T.UJ)(e);
     null != t &&
@@ -273,7 +273,7 @@ let z = {
         return s.A.getDesktopType() === Y.nRU.NEVER;
     },
     presentTurnNotification: function (e) {
-        let { projectId: t, title: r, body: a, route: s, sound: l, volume: c } = e;
+        let { projectId: t, title: r, body: a, route: s, sound: l, volume: u } = e;
         i.default.showNotification(
             n(608598),
             r,
@@ -281,7 +281,7 @@ let z = {
             { notif_type: "CONJURE_ASSISTANT_FINISHED" },
             {
                 sound: l,
-                volume: c,
+                volume: u,
                 fallbackDeepLink: null == s ? void 0 : (0, o.Id)(s),
                 onClick: () => (0, d.A)(t, "deep_link"),
                 isUserAvatar: !1,
@@ -335,7 +335,7 @@ let z = {
                 n.e(908081),
                 n.e(829260),
                 n.e(555732),
-                n.e(996077),
+                n.e(321243),
                 n.e(469709),
                 n.e(441602),
                 n.e(228590),
@@ -350,7 +350,7 @@ let z = {
             ]).then(n.bind(n, 621884));
             return await i(e, { captureId: t, build: s, onAccepted: l, resolveUploadUrl: o });
         }
-        let d = (0, c.Wg)(e);
+        let d = (0, u.Wg)(e);
         try {
             let n = await (0, T.o$)(e, 6e3);
             if (null == n) return { status: "unavailable" };
@@ -358,7 +358,7 @@ let z = {
             if (null == i) return { status: "unavailable" };
             let r = await W(e, n),
                 d = new AbortController(),
-                c = { uploadStarted: !1 },
+                u = { uploadStarted: !1 },
                 f = (0, _.WI)(r, {
                     captureId: t,
                     spec: a,
@@ -367,10 +367,10 @@ let z = {
                     resolveUploadUrl: o,
                     signal: d.signal,
                     onUploadStart: () => {
-                        c.uploadStarted = !0;
+                        u.uploadStarted = !0;
                     },
                 });
-            async function u(e) {
+            async function c(e) {
                 let t;
                 try {
                     return await Promise.race([
@@ -383,19 +383,19 @@ let z = {
                     void 0 !== t && clearTimeout(t);
                 }
             }
-            let A = await u(3e3);
+            let A = await c(3e3);
             if (null != A) return A;
-            c.uploadStarted || d.abort();
+            u.uploadStarted || d.abort();
             let h = await (0, E.iU)(r, t, a, i.uploadToken);
-            if ("accepted" === h.status || !c.uploadStarted) return h;
-            return (await u(3e3)) ?? h;
+            if ("accepted" === h.status || !u.uploadStarted) return h;
+            return (await c(3e3)) ?? h;
         } finally {
             d();
         }
     },
     relayPreviewControl: async function (e, t, n, i) {
         if (!(0, T.rQ)(e)) return { status: "unavailable" };
-        let r = (0, c.Wg)(e);
+        let r = (0, u.Wg)(e);
         try {
             let r = await (0, T.o$)(e, 6e3);
             if (null == r) return { status: "unavailable" };
@@ -493,11 +493,11 @@ let z = {
                                     )
                                         ? (0, C.t)(t)
                                         : null,
-                                    c = new Promise((e) => {
+                                    u = new Promise((e) => {
                                         i = setTimeout(() => e("timeout"), 1e4);
                                     });
                                 try {
-                                    let t = await Promise.race([r.runBatch(a), c]),
+                                    let t = await Promise.race([r.runBatch(a), u]),
                                         n = Date.now() - l;
                                     if ("timeout" === t)
                                         return (
@@ -592,7 +592,7 @@ let z = {
         ($.end(e), M(e), g());
     },
     releasePreviewControl: function (e) {
-        (0, c.GU)(e);
+        (0, u.GU)(e);
     },
     reloadAppFrames: function (e, t) {
         if (null != e)

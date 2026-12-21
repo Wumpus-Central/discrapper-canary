@@ -39,8 +39,8 @@ var a = t(477900),
     V = t(42119),
     H = t(818348),
     J = t(146587),
-    O = t(545580),
-    X = t(741981),
+    O = t(667978),
+    X = t(704951),
     $ = t(438221);
 function F(e) {
     return L.A.getGuild(e)?.features.has(S.GuildFeatures.GUILD_THEME) === !0;

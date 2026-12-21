@@ -1,22 +1,3 @@
-e.exports = {
-    DA: "composer_CQ1SDL",
-    VA: "composerRow_CQ1SDL",
-    wg: "composerGlow_CQ1SDL",
-    EB: "composerGlowVisible_CQ1SDL",
-    bp: "composerHighlight_CQ1SDL",
-    LP: "composerGlowTop_CQ1SDL",
-    L3: "composerGlowBottom_CQ1SDL",
-    ar: "composerHintOverlay_CQ1SDL",
-    xM: "composerHintText_CQ1SDL",
-    s2: "composerHintTyped_CQ1SDL",
-    Sz: "composerActions_CQ1SDL",
-    lN: "composerAttachments_CQ1SDL",
-    $E: "composerTrailingSlotButton_CQ1SDL",
-    nu: "composerPlusButton_CQ1SDL",
-    Qu: "composerPlusIcon_CQ1SDL",
-    Y0: "composerAttachButton_CQ1SDL",
-    PG: "composerStopButton_CQ1SDL",
-    sq: "composerEditor_CQ1SDL",
-    jp: "composerInput_CQ1SDL",
-    fF: "composerSend_CQ1SDL",
-};
+a.exports = JSON.parse(
+    '{"codVim":["Bonk, uff och ",[1,"count"]," nya ljud till att reagera med."],"ZDndBD":["F\xf6rhandsgranska Nitroljud"],"gi5HMy":[[1,"soundName"],", ",[1,"position"]," av ",[1,"total"]],"fUfSsZ":["karusell"],"2ChYpV":["Kolla in det"],"JeEvFm":["Kolla in det"],"sScunQ":[[1,"count"]," nya Nitroljud"],"0QAXTx":[[1,"count"]," Nya Nitroljud"],"XtNqyy":["Skaffa Nitro"],"DNhduu":[[1,"count"]," nya ljud, v\xe4lj sj\xe4lv"],"LC5GUk":["Bonk, Knock, Oof och fler nya ljud att reagera med. Endast med Nitro."],"Nws1CD":["Bara med Nitro"],"ZcGBYv":["Bonk"],"CTvFso":["Ding dong"],"hVFFDL":["Dun dun dun"],"fj9udC":["Svisch"],"ZdFqTs":["Hehehe"],"zo9GWH":["Hajp"],"w45wat":["Knack"],"08v3re":["Level up"],"ANfV46":["Mjau"],"rbbMa5":["Uff"],"McCIhN":["Piiiiip"],"e26TM3":["Wow"],"zzXrvT":["Nitroljud"],"t6lONM":["Testa"],"sMaBDv":["Testa det"]}',
+);

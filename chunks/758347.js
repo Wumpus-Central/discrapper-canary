@@ -15,7 +15,7 @@ var t = n(477900),
     f = n(533835),
     j = n(43990),
     x = n(95264),
-    h = n(334414),
+    h = n(215380),
     A = n(146587);
 function C(e) {
     let { project: l, guildId: n, ticket: r, onClose: o } = e;

@@ -7,14 +7,14 @@ var r = n(892491),
     l = n(80556),
     o = n(287809),
     d = n(171576);
-let c = (0, n(945810).mj)({
+let u = (0, n(945810).mj)({
     kind: "user",
     name: "2026-06-age-verification-incode",
     defaultConfig: { enabled: !1 },
     variations: { 1: { enabled: !0 } },
 });
-function u(e) {
-    return c.getConfig({ location: e }).enabled;
+function c(e) {
+    return u.getConfig({ location: e }).enabled;
 }
 var _ = n(36149),
     E = n(895595),
@@ -24,15 +24,15 @@ function A(e) {
 }
 function h(e) {
     var t;
-    let { entryPoint: r, onClose: s, onComplete: o, onCancel: d, incodeParameters: c } = e,
-        u = (t = c?.method) === f.VF.FACIAL_AGE_ESTIMATION || t === f.VF.ID_VERIFICATION ? c.method : null,
+    let { entryPoint: r, onClose: s, onComplete: o, onCancel: d, incodeParameters: u } = e,
+        c = (t = u?.method) === f.VF.FACIAL_AGE_ESTIMATION || t === f.VF.ID_VERIFICATION ? u.method : null,
         _ =
-            null != c && null != u
+            null != u && null != c
                 ? {
-                      apiUrl: c.api_url,
-                      sessionToken: c.session_token,
-                      consentId: c.consent_id,
-                      interviewId: c.interview_id,
+                      apiUrl: u.api_url,
+                      sessionToken: u.session_token,
+                      consentId: u.consent_id,
+                      interviewId: u.interview_id,
                   }
                 : null;
     (0, a.mM)(
@@ -52,10 +52,10 @@ function h(e) {
                 n.e(88470),
             ]).then(n.bind(n, 311360));
             return (t) =>
-                null != _ && null != u
+                null != _ && null != c
                     ? (0, i.jsx)(e, {
                           initialSession: _,
-                          initialMethod: u,
+                          initialMethod: c,
                           entryPoint: r,
                           onComplete: o,
                           onCancel: d,
@@ -67,8 +67,8 @@ function h(e) {
     );
 }
 function I(e) {
-    let { onClose: t, entryPoint: r, webviewUrl: s, verificationVendorName: o, incodeParameters: d, ...c } = e;
-    if (o === f.XM.INCODE && u(r))
+    let { onClose: t, entryPoint: r, webviewUrl: s, verificationVendorName: o, incodeParameters: d, ...u } = e;
+    if (o === f.XM.INCODE && c(r))
         return (
             !!(
                 null != d &&
@@ -76,14 +76,14 @@ function I(e) {
                     (e) => "string" == typeof d[e] && d[e].length > 0,
                 )
             ) &&
-            (h({ entryPoint: r, onClose: t, onComplete: c.onComplete, onCancel: c.onCancel, incodeParameters: d }), !0)
+            (h({ entryPoint: r, onClose: t, onComplete: u.onComplete, onCancel: u.onCancel, incodeParameters: d }), !0)
         );
     return (
         null != s &&
         ((0, a.mM)(
             async () => {
                 let { default: e } = await Promise.all([n.e(300559), n.e(918024), n.e(324947)]).then(n.bind(n, 662558));
-                return (t) => (0, i.jsx)(e, { webviewUrl: s, entryPoint: r, ...c, ...t });
+                return (t) => (0, i.jsx)(e, { webviewUrl: s, entryPoint: r, ...u, ...t });
             },
             { modalKey: f.SW, onCloseCallback: t, backdropStyle: A(r), Layer: l.Ay, dismissable: !1 },
         ),
@@ -93,7 +93,7 @@ function I(e) {
 function p(e, t) {
     (0, a.mM)(
         async () => {
-            let { default: e } = await Promise.all([n.e(382619), n.e(409609)]).then(n.bind(n, 475376));
+            let { default: e } = await Promise.all([n.e(644193), n.e(409609)]).then(n.bind(n, 475376));
             return (t) => (0, i.jsx)(e, { ...t });
         },
         { modalKey: f.NC, backdropStyle: A(e), Layer: l.Ay, onCloseCallback: t },
@@ -103,7 +103,7 @@ let m = {
     showAgeVerification: I,
     showAgeVerificationGetStartedModal: function (e) {
         let { onClose: t, entryPoint: r } = e;
-        if (u(r)) {
+        if (c(r)) {
             let e = o.default.getCurrentUser()?.ageVerificationStatus;
             function d() {
                 s.h.dispatch({ type: "CLOSE_AGE_VERIFICATION_MODAL", status: e });
@@ -153,7 +153,7 @@ let m = {
         let { teenAgeRange: t, decidedPassed: r } = e;
         (0, a.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(382619), n.e(272647)]).then(n.bind(n, 986362));
+                let { default: e } = await Promise.all([n.e(644193), n.e(272647)]).then(n.bind(n, 986362));
                 return (n) => (0, i.jsx)(e, { ...n, teenAgeRange: t, decidedPassed: r });
             },
             { modalKey: f.xO },
@@ -162,7 +162,7 @@ let m = {
     showManualReviewPendingModal: function () {
         (0, a.mM)(
             async () => {
-                let { default: e } = await Promise.all([n.e(382619), n.e(492758)]).then(n.bind(n, 174453));
+                let { default: e } = await Promise.all([n.e(644193), n.e(492758)]).then(n.bind(n, 174453));
                 return (t) => (0, i.jsx)(e, { ...t });
             },
             { modalKey: f.v7 },

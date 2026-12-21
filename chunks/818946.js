@@ -28,9 +28,9 @@ var i = n(477900),
     j = n(192308),
     O = n(682901),
     D = n(652215),
-    P = n(896314),
+    P = n(240964),
     R = n(146587),
-    L = n(549652),
+    L = n(330446),
     U = n(808532);
 let G = new T.A("GiftedSubscriptionsSection");
 function M(e) {

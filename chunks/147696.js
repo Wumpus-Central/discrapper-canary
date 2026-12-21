@@ -19,7 +19,7 @@ var s = a(477900),
     N = a(7584),
     k = a(808728),
     p = a(146587),
-    f = a(630448),
+    f = a(664490),
     E = a(944304);
 function A(e) {
     let { onClose: t, handleReviewPermissions: a, transitionState: l } = e;

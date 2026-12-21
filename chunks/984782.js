@@ -1,6 +1,6 @@
 var l = t(951178),
     s = t(811587),
-    u = t(334414),
+    u = t(215380),
     r = t(146587);
 let a = [
     [l.q7.BOT, u.default.UnoAgo],

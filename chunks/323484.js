@@ -5,10 +5,10 @@ var i = n(143133),
     l = n(427262),
     o = n(835002),
     d = n(146587),
-    c = n(995608),
-    u = n(630448),
-    _ = n(462792),
-    E = n(528969);
+    u = n(110322),
+    c = n(664490),
+    _ = n(378450),
+    E = n(177451);
 n.d(
     t,
     {},
@@ -33,13 +33,13 @@ n.d(
                 case o.OB.REPORT_SUCCESS:
                     return d.intl.formatToPlainString(d.t.FOptFU, { username: h });
                 case o.OB.AGE_VERIFICATION_ERROR:
-                    return d.intl.string((0, i.dU)(d.t.c6kn6F, u.default.IK9rxE));
+                    return d.intl.string((0, i.dU)(d.t.c6kn6F, c.default.IK9rxE));
                 case o.OB.AGE_VERIFICATION_FAE_FAILED:
-                    return d.intl.string(c.default["9F2y52"]);
+                    return d.intl.string(u.default["9F2y52"]);
                 case o.OB.AGE_VERIFICATION_ID_FAILED:
-                    return d.intl.string(c.default["40UKek"]);
+                    return d.intl.string(u.default["40UKek"]);
                 case o.OB.AGE_VERIFICATION_UNDERAGE:
-                    return d.intl.string(c.default.XBGt7g);
+                    return d.intl.string(u.default.XBGt7g);
                 case o.OB.AGE_VERIFICATION_VERIFIED:
                     return d.intl.string(d.t["7nKAXx"]);
                 case o.OB.GENERIC_ERROR:
@@ -51,7 +51,7 @@ n.d(
                 case o.OB.EXISTING_USER_AGE_GATE_SUCCESS:
                     return d.intl.string(d.t["susqq/"]);
                 case o.OB.AGE_VERIFICATION_METHOD_UNAVAILABLE:
-                    return d.intl.string(c.default.vVwFCK);
+                    return d.intl.string(u.default.vVwFCK);
                 case o.OB.FAMILY_CENTER_TEEN_SETTINGS_SAVE_ERROR:
                     return d.intl.string(_.default.fZG8IY);
                 case o.OB.FAMILY_CENTER_TEEN_SETTINGS_LOAD_ERROR:

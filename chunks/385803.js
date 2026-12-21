@@ -4,9 +4,9 @@ var i,
     s = n(195255),
     l = n(818348),
     o = n(146587),
-    d = n(150532);
-let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
-    u = [
+    d = n(879390);
+let u = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
+    c = [
         {
             type: s.F.BACKGROUND_GRADIENT_PRESET,
             id: a.ju.MINT_APPLE,
@@ -324,8 +324,8 @@ let c = [l.NJ.ASH, l.NJ.DARK, l.NJ.ONYX],
         midpointPercentage: 35,
         unsupported_overlayOpacityMultiplier: 0.8,
     },
-    I = [...u, ...E, f, A];
-([...E, ...u],
+    I = [...c, ...E, f, A];
+([...E, ...c],
     s.F.STANDARD_BACKGROUND_THEME,
     s.F.STANDARD_BACKGROUND_THEME,
     l.NJ.LIGHT,
@@ -347,14 +347,14 @@ n.d(
     t,
     {},
     {
-        G$: u,
+        G$: c,
         Jm: I,
         Qm: function (e) {
             return e.id !== a.ju.EASTER_EGG;
         },
         ag: p,
         eJ: h,
-        f5: c,
+        f5: u,
         iA: E,
         ni: m,
     },

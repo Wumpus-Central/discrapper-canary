@@ -41,7 +41,7 @@ var n = l(477900),
     z = l(464132),
     V = l(270607),
     K = l(49999),
-    $ = l(467597),
+    $ = l(984951),
     B = l(146587),
     q = l(829766);
 let Y = [
@@ -420,8 +420,8 @@ var e3 = l(549685),
     e9 = l(403362),
     e6 = l(53677);
 l(457538);
-var e7 = l(609174),
-    e4 = l(151184),
+var e4 = l(609174),
+    e7 = l(151184),
     e5 = l(82716),
     e8 = l(449397),
     te = l(226870),
@@ -506,14 +506,14 @@ var tu = l(718812),
     tf = l(175764);
 function tx(e) {
     let { clip: t, actionsDisabled: l, isNew: a, onClick: i, onEdit: s, gridItemProps: r } = e;
-    return (0, n.jsx)(e7.Cl, {
+    return (0, n.jsx)(e4.Cl, {
         clip: t,
         children: (0, n.jsx)(tg, { actionsDisabled: l, isNew: a, onClick: i, onEdit: s, gridItemProps: r }),
     });
 }
 function tg(e) {
     let { actionsDisabled: t, isNew: i, onClick: r, onEdit: o, gridItemProps: d } = e,
-        u = (0, e7.Y_)(),
+        u = (0, e4.Y_)(),
         m = !0 === u.pending,
         h = (0, c.bG)([_.Ay], () => _.Ay.isClipExporting(u.id)),
         f = t || m || h,
@@ -732,7 +732,7 @@ function tj(e) {
             onMenu: o,
             onBeforeDelete: c,
         } = e,
-        d = (0, e7.Y_)(),
+        d = (0, e4.Y_)(),
         u = !0 === d.pending;
     return (0, n.jsxs)("div", {
         className: tf.wx,
@@ -782,7 +782,7 @@ function tj(e) {
                                         size: "sm",
                                     }),
                                 }),
-                                (0, n.jsx)(e4.k, { onBeforeDelete: c }),
+                                (0, n.jsx)(e7.k, { onBeforeDelete: c }),
                             ],
                         }),
                 ],
@@ -792,7 +792,7 @@ function tj(e) {
 }
 function ty(e) {
     let { showHoverState: t, playbackProgress: l, editDisabled: i, onEdit: r, onSeek: o } = e,
-        d = (0, e7.Y_)(),
+        d = (0, e4.Y_)(),
         u = d.type === eE.nQ.SCREENSHOT,
         m = a.useRef(null),
         h = a.useRef(!1),
@@ -933,7 +933,7 @@ function ty(e) {
     });
 }
 function tv() {
-    let e = (0, e7.Y_)(),
+    let e = (0, e4.Y_)(),
         t = 0 === e.length,
         l = !0 === e.pending,
         i = (function (e) {
@@ -979,7 +979,7 @@ function tv() {
           });
 }
 function tb() {
-    let e = (0, e7.Y_)(),
+    let e = (0, e4.Y_)(),
         t = (0, tu.h)(e),
         l = "" !== t;
     return (0, n.jsx)(g.E, {
@@ -990,7 +990,7 @@ function tb() {
     });
 }
 function tC() {
-    let e = (0, e7.Y_)(),
+    let e = (0, e4.Y_)(),
         t = (0, c.bG)([eZ.A], () => (null != e.applicationId ? eZ.A.getApplication(e.applicationId) : null)),
         l = t?.getIconURL(32);
     return (0, n.jsx)("div", {
@@ -1660,8 +1660,8 @@ function t6(e) {
         }),
     });
 }
-var t7 = l(91871),
-    t4 = l.n(t7),
+var t4 = l(91871),
+    t7 = l.n(t4),
     t5 = l(190199),
     t8 = l(914427),
     le = l(724141);
@@ -1680,7 +1680,7 @@ function lt(e) {
         m = a.useCallback(
             (e) => {
                 let t;
-                return ("" === (t = e.trim().toLowerCase()) ? l : l.filter((e) => t4()(t, e.label.toLowerCase()))).map(
+                return ("" === (t = e.trim().toLowerCase()) ? l : l.filter((e) => t7()(t, e.label.toLowerCase()))).map(
                     (e) =>
                         (0, n.jsxs)(
                             t5.x4,
@@ -2980,8 +2980,8 @@ function l6(e) {
               })
             : (0, n.jsx)(eO, { isEmptyBecauseQuery: l > 0 });
 }
-var l7 = l(837381),
-    l4 = l(741918),
+var l4 = l(837381),
+    l7 = l(741918),
     l5 = l(812993),
     l8 = l(332837),
     ne = l(95362),
@@ -2991,7 +2991,7 @@ var l7 = l(837381),
 function na(e) {
     let { itemId: t, icon: l, label: a, onClick: i, isSelected: r = !1, isDisabled: o = !1, badgeCount: c = 0 } = e,
         d = o && !r,
-        u = (0, l7.rm)(t);
+        u = (0, l4.rm)(t);
     return (0, n.jsx)(p.m, {
         text: a,
         position: "right",
@@ -3051,10 +3051,10 @@ function ni(e) {
     a.useEffect(() => {
         w(_);
     }, [w, _]);
-    let { ref: P, onKeyDown: M, ...D } = (0, l7.LT)(L),
+    let { ref: P, onKeyDown: M, ...D } = (0, l4.LT)(L),
         T = a.useCallback(
             (e) => {
-                j.current = e.key === l4.D$.ENTER || e.key === l4.D$.SPACE;
+                j.current = e.key === l7.D$.ENTER || e.key === l7.D$.SPACE;
                 try {
                     M(e);
                 } finally {
@@ -3063,7 +3063,7 @@ function ni(e) {
             },
             [M],
         );
-    return (0, n.jsx)(l7.hD, {
+    return (0, n.jsx)(l4.hD, {
         navigator: L,
         children: (0, n.jsxs)("div", {
             className: nn.H$,
@@ -3369,12 +3369,12 @@ function nu(e) {
         e6 = a.useCallback(() => {
             ((e9.current = !1), A.Ay.useReducedMotion && ek(null), eA("gallery"));
         }, []),
-        e7 = a.useCallback(() => {
+        e4 = a.useCallback(() => {
             e9.current ? G() : e6();
         }, [e6, G]);
     (a.useEffect(() => {
-        "editing" === eC && null == eI && e7();
-    }, [eC, eI, e7]),
+        "editing" === eC && null == eI && e4();
+    }, [eC, eI, e4]),
         (D = "editing" === eC && eS),
         a.useEffect(() => {
             if (D) return (document.addEventListener("keydown", e), () => document.removeEventListener("keydown", e));
@@ -3382,9 +3382,9 @@ function nu(e) {
                 "Escape" !== e.key ||
                     no._.hasSubscribers(eM.jej.CALL_DECLINE) ||
                     nr.A.isOpen() ||
-                    ((0, ns.wp)(e)?.hasSubscribers(eM.jej.POPOUT_CLOSE) !== !0 && (e.stopPropagation(), e7()));
+                    ((0, ns.wp)(e)?.hasSubscribers(eM.jej.POPOUT_CLOSE) !== !0 && (e.stopPropagation(), e4()));
             }
-        }, [D, e7]),
+        }, [D, e4]),
         a.useEffect(() => {
             function e(e) {
                 if (
@@ -3412,7 +3412,7 @@ function nu(e) {
                       }),
             [eC, eN],
         ));
-    let e4 = a.useCallback(() => {
+    let e7 = a.useCallback(() => {
             er(new Set());
         }, []),
         e5 = es.size > 0,
@@ -3426,22 +3426,22 @@ function nu(e) {
                             ...l,
                             clips: e,
                             onAfterDelete: () => {
-                                (e4(), l.onClose());
+                                (e7(), l.onClose());
                             },
                         });
                 },
                 { stackingBehavior: "stack" },
             );
-        }, [ex, es, e4]),
+        }, [ex, es, e7]),
         te = a.useCallback(async () => {
             let e = ex.filter((e) => es.has(e.id));
-            await ey({ clips: e, onShared: e4 });
-        }, [ex, es, ey, e4]),
+            await ey({ clips: e, onShared: e7 });
+        }, [ex, es, ey, e7]),
         tt = a.useCallback(
             async (e) => {
-                0 !== e.length && (er(new Set(e.map((e) => e.id))), await ey({ clips: e }), e4());
+                0 !== e.length && (er(new Set(e.map((e) => e.id))), await ey({ clips: e }), e7());
             },
-            [ey, e4],
+            [ey, e7],
         ),
         tl = a.useCallback(() => {
             let e = eP.P.getState();
@@ -3458,8 +3458,8 @@ function nu(e) {
             let e = ex.filter((e) => es.has(e.id)),
                 t = !tn;
             (await Promise.all(e.filter((e) => e.isFavorite !== t).map((e) => (0, M.Yy)(e.id, { isFavorite: t }, !0))),
-                e4());
-        }, [ex, es, tn, e4]),
+                e7());
+        }, [ex, es, tn, e7]),
         ti = a.useMemo(() => {
             let e = 0,
                 t = 0,
@@ -3498,12 +3498,12 @@ function nu(e) {
         () => ({
             selectedClipIds: es,
             toggleClipSelection: e3,
-            clearSelection: e4,
+            clearSelection: e7,
             isMultiSelectMode: e5,
             picker: F,
             onShareSession: ei ? tt : void 0,
         }),
-        [es, e3, e4, e5, F, ei, tt],
+        [es, e3, e7, e5, F, ei, tt],
     );
     return (0, n.jsx)(E.f5, {
         value: Y,
@@ -3660,7 +3660,7 @@ function nu(e) {
                                                   (0, n.jsx)(tP, {
                                                       selectedCount: es.size,
                                                       allSelectedFavorited: tn,
-                                                      onClear: e4,
+                                                      onClear: e7,
                                                       onFavorite: ta,
                                                       onDelete: e8,
                                                       onShare: te,
@@ -3694,10 +3694,10 @@ function nu(e) {
                                                   children: [
                                                       (0, n.jsx)(ee.A, {
                                                           transitionState: eD,
-                                                          onClose: e7,
+                                                          onClose: e4,
                                                           onBack: e6,
                                                       }),
-                                                      (0, n.jsx)(J.A, { channelId: H, onClose: e7, onExit: G }),
+                                                      (0, n.jsx)(J.A, { channelId: H, onClose: e4, onExit: G }),
                                                   ],
                                               },
                                               eI.id,

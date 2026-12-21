@@ -1,4 +1,4 @@
-(n.r(t), n.d(t, { default: () => e8 }));
+(n.r(t), n.d(t, { default: () => e9 }));
 var l,
     i = n(477900),
     s = n(582128),
@@ -57,7 +57,7 @@ function W(e) {
         l = (0, C.bG)([S.A], () => S.A.inTestModeForApplication(e), [e]);
     return t || n || l;
 }
-var w = n(89203),
+var w = n(307053),
     G = n(753114);
 function F(e) {
     let { application: t, tools: n, onOpenTool: l, returnFocusToolId: s } = e,
@@ -179,7 +179,7 @@ var el =
     l);
 let ei = "embed-builder";
 var es = n(652215),
-    ea = n(803550),
+    ea = n(756700),
     er = n(645429);
 function eo() {
     let { config: e, selectedIds: t, actions: l } = (0, j.qZ)((e) => e),
@@ -260,7 +260,7 @@ function eo() {
                                                         n.e(405714),
                                                         n.e(191931),
                                                         n.e(953032),
-                                                        n.e(415366),
+                                                        n.e(192985),
                                                         n.e(483246),
                                                         n.e(595044),
                                                         n.e(325619),
@@ -351,7 +351,7 @@ function eo() {
                                                         n.e(718573),
                                                         n.e(784103),
                                                         n.e(444376),
-                                                        n.e(636355),
+                                                        n.e(256001),
                                                         n.e(499941),
                                                         n.e(545587),
                                                         n.e(310612),
@@ -373,7 +373,7 @@ function eo() {
                                                         n.e(73500),
                                                         n.e(472627),
                                                         n.e(727606),
-                                                        n.e(718421),
+                                                        n.e(9991),
                                                         n.e(693832),
                                                         n.e(488990),
                                                         n.e(525750),
@@ -401,7 +401,7 @@ function eo() {
                                                         n.e(729012),
                                                         n.e(366931),
                                                         n.e(446693),
-                                                        n.e(693891),
+                                                        n.e(382661),
                                                         n.e(952577),
                                                         n.e(90373),
                                                         n.e(807771),
@@ -410,7 +410,7 @@ function eo() {
                                                         n.e(257197),
                                                         n.e(115754),
                                                         n.e(357462),
-                                                        n.e(154172),
+                                                        n.e(190790),
                                                         n.e(744385),
                                                         n.e(797618),
                                                         n.e(29664),
@@ -898,7 +898,7 @@ function e6(e) {
         });
     return (0, i.jsx)("div", { onMouseDown: s, className: e$.Di, "aria-hidden": !0 });
 }
-function e8() {
+function e9() {
     let e = (0, x.fy)().metadata,
         t = (0, f.h)(e?.applicationId),
         n = s.useRef(!1),
@@ -948,14 +948,14 @@ function e8() {
                     className: e$.rf,
                     children:
                         null != t
-                            ? (0, i.jsx)(e4, { application: t }, t.id)
+                            ? (0, i.jsx)(e8, { application: t }, t.id)
                             : (0, i.jsx)("div", { className: e$.TG, children: (0, i.jsx)(u.y, { className: e$.u1 }) }),
                 }),
             }),
         ],
     });
 }
-function e4(e) {
+function e8(e) {
     let { application: t } = e,
         n = (function (e) {
             let t = e.id,

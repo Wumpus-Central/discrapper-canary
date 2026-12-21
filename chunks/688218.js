@@ -474,7 +474,7 @@ function eD(e) {
                                   t.e(901992),
                                   t.e(405714),
                                   t.e(595044),
-                                  t.e(415366),
+                                  t.e(192985),
                                   t.e(953032),
                                   t.e(325619),
                                   t.e(669287),
@@ -531,7 +531,7 @@ function eD(e) {
                                   t.e(963829),
                                   t.e(472627),
                                   t.e(727606),
-                                  t.e(718421),
+                                  t.e(9991),
                                   t.e(488990),
                                   t.e(525750),
                                   t.e(662355),
@@ -547,10 +547,10 @@ function eD(e) {
                                   t.e(208018),
                                   t.e(589916),
                                   t.e(2329),
-                                  t.e(868162),
+                                  t.e(739840),
                                   t.e(60086),
                                   t.e(851359),
-                                  t.e(563822),
+                                  t.e(581292),
                                   t.e(562168),
                                   t.e(298107),
                                   t.e(258709),
@@ -946,10 +946,10 @@ var e0 = t(789645),
     e8 = t(21599),
     e7 = t(279208),
     e2 = t(312556),
-    e6 = t(489673),
+    e9 = t(489673),
     e5 = t(958590),
-    e4 = t(129230),
-    e9 = t(957565),
+    e6 = t(129230),
+    e4 = t(957565),
     e3 = t(673707);
 let { INVITE_OPTIONS_7_DAYS: ne, INVITE_OPTIONS_UNLIMITED: nn } = I.Ay;
 function nt(e) {
@@ -982,7 +982,7 @@ function nt(e) {
                 "aria-label": eu.intl.string(eu.t.cpT0Cq),
                 children: (0, i.jsx)(e0.XSmallIcon, { size: "md", color: "currentColor" }),
             }),
-            (0, i.jsx)(e6.A, {
+            (0, i.jsx)(e9.A, {
                 children: (0, i.jsx)("div", {
                     className: e3.zc,
                     children: (0, i.jsx)(e1.CalendarIcon, {
@@ -1014,9 +1014,9 @@ function nt(e) {
                         autoFocus: !1,
                         onCopy: function (e) {
                             if (null == t || h) return;
-                            (0, e9.C)(e);
+                            (0, e4.C)(e);
                             let n = (0, M.dy)(t.entity_type);
-                            e4.default.track(eo.HAw.COPY_INSTANT_INVITE, {
+                            e6.default.track(eo.HAw.COPY_INSTANT_INVITE, {
                                 server: t.guild_id,
                                 channel: d,
                                 channel_type: n,

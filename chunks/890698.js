@@ -72,7 +72,7 @@ let P = new m(i.h, {
 });
 var E = e(991238),
     I = e(722268),
-    w = e(334414),
+    w = e(215380),
     v = e(146587);
 function y(t) {
     return h.n_.some((n) => null != t.getGuild(n));

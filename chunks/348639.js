@@ -104,7 +104,7 @@ var to = i(387755),
     tb = i(485045),
     tL = i(609145),
     tx = i(46282),
-    tD = i(167421);
+    tD = i(230991);
 function tR(t, e, i, n, l) {
     if (P.A.isNotificationDisabled(H.KS.RequestToStream) || null != I.A.getCurrentUserActiveStream()) return null;
     let a = i.username,
@@ -241,22 +241,22 @@ function t0(t) {
     });
 }
 var t1 = i(119191),
-    t8 = i(813101);
+    t8 = i(887995);
 function t2(t) {
     t && (0, tw.Ak)(k.c, 0.4, void 0, void 0, { trackNotificationFailure: !0 });
 }
-let t3 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
-function t4(t) {
+let t9 = { noStyleAndInteraction: !0, formatInline: !0, hideSimpleEmbedContent: !1 };
+function t3(t) {
     let { message: e } = t,
-        i = (0, tj.p3)(t3),
+        i = (0, tj.p3)(t9),
         n = (0, tM.I2)({ location: "textChatNotification" }).enabled,
         l = (0, tU.j)({ excluded: tU.Z }),
         a = (0, tV.N)(e.content, { enabled: n, syntax: l });
     return (0, z.jsx)(tj.Ay, { message: e, options: i, parsed: a });
 }
-var t9 = i(554146),
-    t5 = i(298990),
-    t7 = i(429913),
+var t5 = i(554146),
+    t7 = i(298990),
+    t4 = i(429913),
     t6 = i(263577),
     et = i(826673),
     ee = i(24898),
@@ -267,7 +267,7 @@ var t9 = i(554146),
     er = i(302933);
 function es(t) {
     let { game: e } = t,
-        i = (0, t7.h)(e.id);
+        i = (0, t4.h)(e.id);
     return null == i ? null : (0, z.jsx)(t6.V, { src: i.getIconURL(en.iu.LARGE), size: 40 });
 }
 let eo = 5 * U.A.Millis.SECOND,
@@ -670,7 +670,7 @@ let ex = new eL(o.h, {
                                 (l("unlock"),
                                     u.A.updateNotificationStatus(i),
                                     u.A.setInputLocked(!1, w.A.getTargetPID()),
-                                    (0, t5.qf)(e, !1, $.BRT.POPOUT));
+                                    (0, t7.qf)(e, !1, $.BRT.POPOUT));
                             }));
                         break;
                     }
@@ -709,7 +709,7 @@ let ex = new eL(o.h, {
                                     className: er.kL,
                                 })));
                 }
-            let r = (0, et.k8)(t9.M.OVERLAY_OOP_WELCOME_NUX),
+            let r = (0, et.k8)(t5.M.OVERLAY_OOP_WELCOME_NUX),
                 s = J.intl.string(J.t.KWDIrh);
             return {
                 icon:
@@ -722,16 +722,16 @@ let ex = new eL(o.h, {
                 },
                 ...a,
                 onNotificationShow: (t) => {
-                    (n(), r || (0, et.Dr)(t9.M.OVERLAY_OOP_WELCOME_NUX), a.onNotificationShow?.(t));
+                    (n(), r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX), a.onNotificationShow?.(t));
                 },
                 onNotificationClick: (t, e) => {
                     (l("unlock"),
                         u.A.setInputLocked(!1, w.A.getTargetPID()),
-                        r || (0, et.Dr)(t9.M.OVERLAY_OOP_WELCOME_NUX),
+                        r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX),
                         a.onNotificationClick?.(t, e));
                 },
                 onDismissClick: (t, e) => {
-                    (l("dismiss"), r || (0, et.Dr)(t9.M.OVERLAY_OOP_WELCOME_NUX), a.onDismissClick?.(t, e));
+                    (l("dismiss"), r || (0, et.Dr)(t5.M.OVERLAY_OOP_WELCOME_NUX), a.onDismissClick?.(t, e));
                 },
             };
         })((0, G.qv)(), e);
@@ -918,7 +918,7 @@ let ex = new eL(o.h, {
                 return {
                     icon: a,
                     title: r,
-                    body: e.content.length > 0 ? (0, z.jsx)(t4, { message: e }) : s,
+                    body: e.content.length > 0 ? (0, z.jsx)(t3, { message: e }) : s,
                     unreadAccessory: (t) => (l ? (0, z.jsx)(tk.A, { unread: !0, hovered: t }) : null),
                     hint: (t, e) =>
                         t || !e || (!l && (0, tY.$)())

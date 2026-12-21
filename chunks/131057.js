@@ -967,7 +967,7 @@ function e4(e) {
 }
 var e8 = n(696451),
     e6 = n(427262);
-let e3 = {
+let e5 = {
     sentinel: "@",
     stores: [e8.Ay],
     matches: (e, t, n, l, i) =>
@@ -1133,7 +1133,7 @@ let e3 = {
         return -1 === r ? null : t.length + r;
     },
 };
-var e5 = n(307731);
+var e3 = n(307731);
 let e7 = { results: { command: null, stickers: [] } };
 function e9(e, t) {
     return (0, c.jsx)(O.A, { sticker: e, isInteracting: t, size: 40 });
@@ -1362,7 +1362,7 @@ function ta(e) {
     return s;
 }
 var tc = n(30488),
-    td = n(611383),
+    td = n(765925),
     tm = n(430014);
 let tp = [
         a.DB.CHOICES,
@@ -1470,7 +1470,7 @@ let tp = [
         [a.DB.STICKERS]: te,
         [a.DB.GIFS]: eX,
         [a.DB.LEGACY_COMMANDS]: e2,
-        [a.DB.MENTIONS]: e3,
+        [a.DB.MENTIONS]: e5,
         [a.DB.REACTIONS]: {
             sentinel: "+:",
             matches: (e, t, n, l, i) =>
@@ -1481,7 +1481,7 @@ let tp = [
                 let { emojis: r } = W.Ay.queryEmojiResults({
                     query: n,
                     channel: e,
-                    intention: e5.EmojiIntention.REACTION,
+                    intention: e3.EmojiIntention.REACTION,
                     maxCount: 50,
                 });
                 return { results: { emojis: r.unlocked } };
@@ -1758,7 +1758,7 @@ function tA(e) {
                 }
             } else if (e === a.DB.EMOJIS_AND_STICKERS) {
                 if (
-                    (null != r && r.length > 0 && (0, u.K)(e5.Vl.AutocompleteTyped),
+                    (null != r && r.length > 0 && (0, u.K)(e3.Vl.AutocompleteTyped),
                     null != r && tg({ type: e, channel: t, guild: n, query: r, isAtStart: s, options: l }))
                 ) {
                     p = { type: e, typeInfo: y, query: r.substring(y.sentinel?.length ?? 0) };

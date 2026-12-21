@@ -31,7 +31,7 @@ var s = l(477900),
     L = l(189714),
     M = l(722701),
     D = l(811587),
-    P = l(334414);
+    P = l(215380);
 function G() {
     return { ...(0, w._e)(), weeks: P.default["ArVv/D"] };
 }

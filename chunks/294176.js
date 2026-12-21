@@ -27,9 +27,9 @@ function d(e) {
     let n = t.toLowerCase().replace(/\./g, "").replace(/\s+/g, " ");
     return o.has(n) ? null : t;
 }
-var c = n(528767),
-    u = n(191601),
-    _ = n(910470),
+var u = n(528767),
+    c = n(191601),
+    _ = n(923040),
     E = n(146587);
 let f = /^(DESKTOP|LAPTOP)-[A-Z0-9]{7}$/i,
     A = { ios: "ios", android: "android", macos: "mac", windows: "windows", linux: "linux" };
@@ -124,7 +124,7 @@ let p = {
         desktop: _.default.oRVh5u,
         browser: _.default["s4p+ge"],
     },
-    m = [c.A, u.A];
+    m = [u.A, c.A];
 function g(e) {
     let {
         name: t,
@@ -134,9 +134,9 @@ function g(e) {
         var t;
         let n = (function (e) {
             let t,
-                n = null != e ? u.A.getDeviceInfo(e) : void 0;
+                n = null != e ? c.A.getDeviceInfo(e) : void 0;
             if (null != n) return n;
-            let i = null != e ? c.A.getSessionById(e)?.clientInfo : null;
+            let i = null != e ? u.A.getSessionById(e)?.clientInfo : null;
             return {
                 platform: I(i),
                 formFactor:

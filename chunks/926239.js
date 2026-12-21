@@ -125,7 +125,7 @@ var Z = n(214947),
     $ = n(927578),
     ee = n(682901);
 n(88001);
-var et = n(316898);
+var et = n(82740);
 let en = [
         { Icon: Z.FriendsIcon, getText: () => B.intl.formatToPlainString(et.default.eP3Ar7, { totalSeats: 6 }) },
         { Icon: W.NitroWheelIcon, getText: () => B.intl.string(et.default.woz1Kg) },

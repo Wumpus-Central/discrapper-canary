@@ -363,7 +363,7 @@ function eK(e) {
 }
 var eH = t(143133),
     ez = t(216623),
-    eB = t(630448),
+    eB = t(664490),
     eX = t(294002),
     eV = t(414676);
 let eJ = "Bookmarks",

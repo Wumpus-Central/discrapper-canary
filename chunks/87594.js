@@ -20,7 +20,7 @@ var u = n(582128),
     _ = n(536593),
     m = n(721927),
     L = n(277085),
-    A = n(334414),
+    A = n(215380),
     w = n(146587);
 let y = { mask: 0, value: 0 };
 function R(l, e, n, u) {
@@ -143,7 +143,7 @@ function I(l, e) {
             },
             [lL],
         ),
-        l3 = u.useCallback(
+        l8 = u.useCallback(
             (l) => {
                 (q((e) => R(e, f.Zh.PUBLIC, "public" === l, lL)), H(l === lR ? null : l), lc(null));
             },
@@ -155,7 +155,7 @@ function I(l, e) {
             },
             [lH],
         ),
-        l8 = u.useCallback(async () => {
+        l3 = u.useCallback(async () => {
             if (
                 null == O ||
                 null == e ||
@@ -180,13 +180,13 @@ function I(l, e) {
             async (l) => {
                 if (l.length > 25) return (ls(w.intl.formatToPlainString(A.default["dH7+/Z"], { max: 25 })), !1);
                 try {
-                    if (l.some((l) => !Q.includes(l)) && !(await l8())) return !1;
+                    if (l.some((l) => !Q.includes(l)) && !(await l3())) return !1;
                 } catch {
                     return !1;
                 }
                 return (V(l), ls(null), lc(null), !0);
             },
-            [l8, Q],
+            [l3, Q],
         ),
         l4 = u.useCallback(() => {
             (q(y), V([...lZ]), ls(null));
@@ -285,13 +285,13 @@ function I(l, e) {
         handleNameChange: l1,
         handleDescriptionChange: l0,
         handleFlagChange: l2,
-        handleSharingModeChange: l3,
+        handleSharingModeChange: l8,
         handleLiveReloadChange: l7,
         handleRoleSelectionChange: l5,
         flagsChanged: lF,
         rolesChanged: lN,
         revertCollaboration: l4,
-        ensureAppInGuild: l8,
+        ensureAppInGuild: l3,
         handleRequireHostApprovalChange: l6,
         submit: l9,
     };

@@ -26,7 +26,7 @@ function v(e, t) {
 }
 var x = l(635793),
     g = l(696016),
-    b = l(467597),
+    b = l(984951),
     j = l(146587);
 let y = (e, t, l, n) => (n([]), () => {}),
     C = a.createContext(null);
@@ -205,7 +205,7 @@ function k(e) {
     ((t = L.filepath),
         a.useEffect(() => {
             let e = new Worker(new URL("/assets/" + l.u(166608), l.b)),
-                n = new Worker(new URL("/assets/" + l.u(813505), l.b)),
+                n = new Worker(new URL("/assets/" + l.u(35886), l.b)),
                 a = new Map(),
                 i = 0,
                 r = null,
@@ -532,7 +532,7 @@ function k(e) {
         e2 = a.useCallback((e) => {
             H((t) => ({ ...t, soundboardVolume: (0, c.pX)(e) }));
         }, []),
-        e6 = a.useMemo(
+        e8 = a.useMemo(
             () =>
                 function () {
                     let [e, t] = a.useState(er.current);
@@ -555,9 +555,9 @@ function k(e) {
                 },
             [er, ef],
         ),
-        e7 = a.useMemo(
+        e6 = a.useMemo(
             () => ({
-                useCurrentTime: e6,
+                useCurrentTime: e8,
                 duration: es,
                 isPlaying: ec,
                 isLoaded: ed,
@@ -614,7 +614,7 @@ function k(e) {
             }),
             [
                 T,
-                e6,
+                e8,
                 es,
                 ec,
                 ed,
@@ -668,7 +668,7 @@ function k(e) {
                 eI,
             ],
         );
-    return (0, n.jsx)(C.Provider, { value: e7, children: R });
+    return (0, n.jsx)(C.Provider, { value: e6, children: R });
 }
 function N() {
     let e = a.useContext(C);

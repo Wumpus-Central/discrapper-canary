@@ -5,8 +5,8 @@ var i = n(477900),
     l = n(834730),
     o = n(805251),
     d = n(331322),
-    c = n(123292),
-    u = n(320448),
+    u = n(123292),
+    c = n(320448),
     _ = n(793574),
     E = n(915089),
     f = n(895220),
@@ -15,7 +15,7 @@ var i = n(477900),
     I = n(232212),
     p = n(980504),
     m = n(146587),
-    g = n(760754),
+    g = n(588484),
     T = n(575055);
 n.d(
     t,
@@ -65,14 +65,14 @@ n.d(
                                       gap: 4,
                                       fullWidth: !1,
                                       children: [
-                                          (0, i.jsx)(c.Q, {
+                                          (0, i.jsx)(u.Q, {
                                               text: m.intl.string(m.t["HO/oXl"]),
                                               onClick: N,
                                               size: "sm",
                                               variant: "primary",
                                               textVariant: "body-sm/medium",
                                           }),
-                                          (0, i.jsx)(u.ChevronSmallRightIcon, {
+                                          (0, i.jsx)(c.ChevronSmallRightIcon, {
                                               size: "xs",
                                               color: s.A.colors.TEXT_BRAND,
                                               "aria-hidden": !0,

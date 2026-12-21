@@ -1,4 +1,4 @@
-let i, r, a, s, l, o, d, c, u;
+let i, r, a, s, l, o, d, u, c;
 (n.r(t),
     n.d(t, {
         AnalyticsActionHandlers: () => $,
@@ -86,8 +86,8 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
             TRACKING_URL: l,
             drainTimeoutOverride: o,
             waitFor: d,
-            scheduleWhenIdle: c = Y,
-            getLaunchSignature: u = () => null,
+            scheduleWhenIdle: u = Y,
+            getLaunchSignature: c = () => null,
             submitEvents: _,
             sendUnloadRequest: E,
         } = e;
@@ -96,7 +96,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
         }
         function A(e) {
             let { shouldFlushOnNextTick: t = !1 } = e;
-            null == X && f() && (X = t ? setTimeout(h, 0) : c(h, { timeout: b }));
+            null == X && f() && (X = t ? setTimeout(h, 0) : u(h, { timeout: b }));
         }
         function h() {
             if (((X = null), !f())) return Promise.resolve();
@@ -166,7 +166,7 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                     event_queue_batch_avg_size: G > 0 ? F / G : 0,
                     science_request_id: j,
                     science_response: H,
-                    launch_signature: u(),
+                    launch_signature: c(),
                 },
             };
             return (
@@ -265,12 +265,12 @@ let Y = window.requestIdleCallback ?? ((e) => setImmediate(() => e())),
                                 },
                                 resolve: o,
                             },
-                            c = (function (e) {
+                            u = (function (e) {
                                 if (null != r) return r;
                                 let t = e.fingerprint ?? a();
                                 return null != t ? (0, g.d)(t) : null;
                             })(d);
-                        if ((null != c && (d.properties.client_uuid = K.generate(c)), z.push(d), z.length > 1e4)) {
+                        if ((null != u && (d.properties.client_uuid = K.generate(u)), z.push(d), z.length > 1e4)) {
                             let e = z.length - 1e4;
                             ((v = W(v, e)), (z = z.slice(-1e4)));
                         }
@@ -310,8 +310,8 @@ var ei = n(70298),
     el = n(362474),
     eo = n(71931);
 let ed = "deviceProperties",
-    ec = "devicePropertiesVersion",
-    eu = "referralProperties";
+    eu = "devicePropertiesVersion",
+    ec = "referralProperties";
 function e_() {}
 let eE = window.DiscordNative;
 if (null != eE) {
@@ -477,7 +477,7 @@ if (null == a)
     try {
         a = (function () {
             let e = es.w.get(ed);
-            if (null == e || 1 !== es.w.get(ec)) {
+            if (null == e || 1 !== es.w.get(eu)) {
                 let t;
                 (((t = {}).os = ef()),
                     (t.browser = eh()),
@@ -487,15 +487,15 @@ if (null == a)
                     (t.has_client_mods = (0, ei.b)()),
                     (e = t),
                     es.w.set(ed, e),
-                    es.w.set(ec, 1));
+                    es.w.set(eu, 1));
             }
-            let t = es.w.get(eu);
-            null == t && ((t = eg()), es.w.set(eu, t));
-            let n = el.u.get(eu);
+            let t = es.w.get(ec);
+            null == t && ((t = eg()), es.w.set(ec, t));
+            let n = el.u.get(ec);
             if (null == n) {
                 var i;
                 let e;
-                ((i = eg()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (n = e), el.u.set(eu, n));
+                ((i = eg()), (e = {}), Object.keys(i).map((t) => (e[`${t}_current`] = i[t])), (n = e), el.u.set(ec, n));
             }
             return {
                 ...e,
@@ -539,8 +539,8 @@ eT(
     (o = window.GLOBAL_ENV.RELEASE_CHANNEL) &&
         (null == l.release_channel || "" === l.release_channel) &&
         (l.release_channel = o.split("-")[0]),
-    isNaN((d = parseInt("699946", 10))) || (l.client_build_number = d),
-    null == (c = eE?.app.getBuildNumber()) || isNaN(c) || (l.native_build_number = c),
+    isNaN((d = parseInt("699949", 10))) || (l.client_build_number = d),
+    null == (u = eE?.app.getBuildNumber()) || isNaN(u) || (l.native_build_number = u),
     (l.client_event_source = (function () {
         try {
             if (__OVERLAY__) return "OVERLAY";
@@ -549,7 +549,7 @@ eT(
     })()),
     (l.has_client_mods = (0, ei.b)()),
     (l.client_launch_id = eo.C),
-    null != (u = e_()?.installSource) && (l.install_source = u),
+    null != (c = e_()?.installSource) && (l.install_source = c),
     l),
 );
 let eC = {},

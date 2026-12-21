@@ -58,7 +58,7 @@ var t,
     ei = l(278416),
     ea = l(263911),
     eo = l(652215),
-    es = l(803550),
+    es = l(756700),
     ec = l(146587),
     eu = l(434078);
 function ed(e) {
@@ -290,10 +290,10 @@ function eA(e) {
         } = (0, Z.SS)(t, es?.applicationId, { disabled: en }),
         {
             priceComponent: e3,
-            discountPrice: e8,
-            extendedHeight: e2,
-            purchaseButtonText: e9,
-            shownPriceDetails: e7,
+            discountPrice: e2,
+            extendedHeight: e8,
+            purchaseButtonText: e7,
+            shownPriceDetails: e9,
         } = (function (e) {
             let { sku: n, orbsGate: l, orbPriceAmount: t, promotion: a, reward: o, showOrbsOnly: s = !1 } = e,
                 c = (0, S.ou)({ sku: n }),
@@ -415,7 +415,7 @@ function eA(e) {
                       };
             }, [n, a, d, u, s, t, l, b, c, _]);
         })({ sku: es, orbsGate: eQ, orbPriceAmount: e$, promotion: ez, reward: eY, showOrbsOnly: x }),
-        e4 = 2 !== a && eG ? e7 : eN,
+        e4 = 2 !== a && eG ? e9 : eN,
         e5 = i.useCallback((e) => {
             eB(e);
         }, []),
@@ -744,12 +744,12 @@ function eA(e) {
                             variant: "primary",
                             onMouseDown: ns,
                             onClick: nf,
-                            text: e9,
+                            text: e7,
                             minWidth: 0,
                             fullWidth: !0,
                             tabIndex: er,
                         }),
-            [eA, nh, eQ, nb, nf, ns, e$, e9, er],
+            [eA, nh, eQ, nb, nf, ns, e$, e7, er],
         );
     if (null == es) return null;
     let nv = e3;
@@ -772,7 +772,7 @@ function eA(e) {
                 children: [
                     (0, r.jsx)(ed, {
                         sku: es,
-                        discountPrice: e8,
+                        discountPrice: e2,
                         isEmbedded: 2 === a,
                         isUnavailable: null != eA,
                         isSelectionActive: eq,
@@ -825,7 +825,7 @@ function eA(e) {
                                                   (0, r.jsxs)("div", {
                                                       className: c()(eu.gn, {
                                                           [eu.ov]: null == eA && !(0, w.mC)(es),
-                                                          [eu.w4]: null == eA && e2,
+                                                          [eu.w4]: null == eA && e8,
                                                       }),
                                                       children: [
                                                           eG &&

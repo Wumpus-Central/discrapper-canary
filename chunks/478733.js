@@ -116,7 +116,7 @@ let F = { skuId: "None" },
             }, [i, s, e]);
         return (0, W.A)(t, "preview");
     };
-var Z = s(630448),
+var Z = s(664490),
     q = s(710590);
 function ee(e) {
     let { currentUser: i, nameplate: s, section: t, canUsePremiumCollectibles: r, isSelected: a, onClick: c } = e,

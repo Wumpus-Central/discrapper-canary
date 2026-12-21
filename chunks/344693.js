@@ -2,7 +2,7 @@ n.d(t, { Jc: () => c, bS: () => C, $2: () => A, ZK: () => h });
 var i = n(287809),
     r = n(357878),
     l = n(945810),
-    s = n(63951);
+    s = n(475577);
 function a(e, t) {
     return {
         labId: e,

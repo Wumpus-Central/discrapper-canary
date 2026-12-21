@@ -2,7 +2,7 @@ var i = n(582128),
     r = n(508425),
     a = n(559949),
     s = n(430571),
-    l = n(518403),
+    l = n(963545),
     o = n(146587);
 let d = {
         [r.z.SOLID]: l.default.OpWJ3f,
@@ -13,7 +13,7 @@ let d = {
         [r.z.GUMMY]: l.default.x9Gtie,
         [r.z.PRISM]: l.default["/M7psm"],
     },
-    c = {
+    u = {
         [r.z.SOLID]: 3,
         [r.z.GRADIENT]: 2.5,
         [r.z.GLOW]: 2.5,
@@ -35,7 +35,7 @@ n.d(
                     name: o.intl.string(d[e] ?? l.default.OpWJ3f),
                     defaultColors: t,
                     previewStyles: { fontId: a.x.DEFAULT, effectId: e, colors: t },
-                    minContrastRatio: c[e] ?? 3,
+                    minContrastRatio: u[e] ?? 3,
                 }),
                 [e, t],
             );

@@ -2005,12 +2005,12 @@ function e9(e) {
         ],
     });
 }
-function e4(e) {
+function e5(e) {
     let { animatedSrc: t, staticSrc: a, className: r } = e,
         n = (0, g.bG)([B.Ay], () => B.Ay.useReducedMotion);
     return (0, i.jsx)("img", { src: n ? a : t, alt: "", className: r });
 }
-var e5 = a(740281),
+var e4 = a(740281),
     te = a(766089),
     tt = a(767988);
 let ta = { animatedSrc: te.A, staticSrc: tt.A };
@@ -2031,7 +2031,7 @@ function tr(e) {
             },
             [t],
         );
-    return (0, i.jsx)(e4, { animatedSrc: a, staticSrc: r, className: e5.w });
+    return (0, i.jsx)(e5, { animatedSrc: a, staticSrc: r, className: e4.w });
 }
 var ti = a(756408);
 function tn() {
@@ -2061,7 +2061,7 @@ function th(e) {
     let { children: t, className: a, style: r } = e;
     return (0, i.jsx)(tl, { tag: "span", variant: "mono-md/bold", className: m()(tu.T, a), style: r, children: t });
 }
-var tf = a(241409),
+var tf = a(276375),
     tb = a(146587),
     tp = a(383931);
 function t_(e) {
@@ -2522,7 +2522,7 @@ function t9(e) {
         }),
     });
 }
-function t4() {
+function t5() {
     return (0, i.jsx)(tX, {
         children: (0, i.jsx)(tz, {
             title: tb.intl.string(tf.default.zsYYN1),
@@ -2530,7 +2530,7 @@ function t4() {
         }),
     });
 }
-function t5(e) {
+function t4(e) {
     let { lastColorwayIdByOutfitId: t, disabled: a } = e,
         { traitOptions: r, selectedOption: n, onSelectOption: s } = t0({ customizationOption: j.v7.OUTFIT }),
         c = p.useMemo(() => (0, j.G5)(r, t), [t, r]);
@@ -2565,7 +2565,7 @@ function at(e) {
     let { customizationOption: t, lastColorwayIdByOutfitId: a, disabled: r } = e;
     switch (t) {
         case j.v7.OUTFIT:
-            return (0, i.jsx)(t5, { lastColorwayIdByOutfitId: a, disabled: r });
+            return (0, i.jsx)(t4, { lastColorwayIdByOutfitId: a, disabled: r });
         case j.v7.OUTFIT_COLOR:
             return (0, i.jsx)(t9, { disabled: r });
         default:
@@ -2596,7 +2596,7 @@ function aa(e) {
         tabIndex: s ? 0 : void 0,
         className: t7.n,
         children: s
-            ? (0, i.jsx)(t4, {})
+            ? (0, i.jsx)(t5, {})
             : (0, i.jsx)(at, { customizationOption: a, lastColorwayIdByOutfitId: n, disabled: r }),
     });
 }
@@ -2994,7 +2994,7 @@ function aI() {
     });
 }
 var aE = a(534890),
-    aj = a(194823);
+    aj = a(742097);
 function aS() {
     let e = (0, g.bG)([u.A], () => u.A.stats?.messages);
     return (0, i.jsxs)(t3, {
@@ -3365,7 +3365,7 @@ function a9(e) {
         disabled: s || a || r,
     });
 }
-function a4(e) {
+function a5(e) {
     let { onSaved: t, navigate: a, isRouteBlocked: r, isCharacterExiting: s, blockedTraitDescriptionId: c } = e,
         d = (0, g.bG)([u.A], () => u.A.isSaving),
         l = d || r || s;
@@ -3418,7 +3418,7 @@ function a4(e) {
         })
     );
 }
-function a5(e) {
+function a4(e) {
     let {
             activeRoute: t,
             blockedTrait: a,
@@ -3447,7 +3447,7 @@ function a5(e) {
                         isCharacterExiting: n,
                         blockedTraitDescriptionId: r,
                     }),
-                    (0, i.jsx)(a4, {
+                    (0, i.jsx)(a5, {
                         onSaved: l,
                         navigate: f,
                         isRouteBlocked: u,
@@ -3483,12 +3483,12 @@ function re(e) {
         enter: V.I7,
         exit: V.T5,
         keepMounted: !0,
-        children: (0, i.jsx)(a5, { ...e }),
+        children: (0, i.jsx)(a4, { ...e }),
     });
 }
 function rt(e) {
     let { className: t } = e;
-    return (0, i.jsx)(e4, {
+    return (0, i.jsx)(e5, {
         animatedSrc:
             "https://cdn.discordapp.com/assets/content/02e9ae4cdbec0b2adef22c9a5659f5c7340e399cc8932e8af6d41e62a37644ae.png",
         staticSrc:
@@ -4045,8 +4045,8 @@ var r8 = a(445199),
     r7 = a(205524),
     r6 = a(690521),
     r9 = a(152321);
-let r4 = [0, 0, 2],
-    r5 = [0, 1, 0],
+let r5 = [0, 0, 2],
+    r4 = [0, 1, 0],
     ie = [0, 0, 0],
     it = `
 attribute vec4 a_position;
@@ -4204,7 +4204,7 @@ function ic(e) {
                         i.vertexAttribPointer(o, 2, i.FLOAT, !1, 0, 0));
                     let f = r.clientWidth / r.clientHeight,
                         p = r7.fN(r7.vt(), A, f, 1, 2e3),
-                        v = r7.t5(r7.vt(), r4, ie, r5),
+                        v = r7.t5(r7.vt(), r5, ie, r4),
                         w = r7.lw(r7.vt(), p, v),
                         I = r7.vt();
                     (r7.eL(I, I, s), r7.Z8(I, I, c));
@@ -4777,7 +4777,7 @@ function iU() {
         children: (0, i.jsxs)("div", {
             className: ik.kL,
             children: [
-                (0, i.jsx)(e4, {
+                (0, i.jsx)(e5, {
                     animatedSrc:
                         "https://cdn.discordapp.com/assets/content/e3289e9a0a7faf4db23c3fefa390126fc64a09120fdb701f9dea833dddf671ef.png",
                     staticSrc:
@@ -4957,12 +4957,12 @@ function i9(e) {
         r = Math.round(t);
     return (0, i.jsx)(i7, { ...a, label: r, frame: i1, style: ao, accessibilityLabel: i6(a.game, a.rank, r) });
 }
-function i4(e) {
+function i5(e) {
     let { numSessions: t, ...a } = e,
         r = Math.round(t);
     return (0, i.jsx)(i7, { ...a, rank: 1, label: r, frame: i2, style: au, accessibilityLabel: i6(a.game, 1, r) });
 }
-function i5(e) {
+function i4(e) {
     return (0, i.jsx)(i8, { ...e, frame: i1, style: ao, className: i3.Ku });
 }
 var ne = a(842807);
@@ -5010,7 +5010,7 @@ function na(e) {
                 children: n.map((e, t) => {
                     let { game: a, numSessions: r } = e;
                     return 0 === t
-                        ? (0, i.jsx)(i4, { game: a, numSessions: r }, a.id)
+                        ? (0, i.jsx)(i5, { game: a, numSessions: r }, a.id)
                         : (0, i.jsx)(i9, { game: a, rank: t + 1, numSessions: r }, a.id);
                 }),
             }),
@@ -5043,7 +5043,7 @@ function nr(e) {
                 children: Q.Jb.map((e) => {
                     let { list: a, label: r } = e,
                         n = t[a][0];
-                    return null != n ? (0, i.jsx)(i5, { game: n, label: tb.intl.string(r) }, a) : null;
+                    return null != n ? (0, i.jsx)(i4, { game: n, label: tb.intl.string(r) }, a) : null;
                 }),
             }),
         ],
@@ -5116,7 +5116,7 @@ function nd() {
         children: (0, i.jsxs)("div", {
             className: nn.kL,
             children: [
-                (0, i.jsx)(e4, {
+                (0, i.jsx)(e5, {
                     animatedSrc:
                         "https://cdn.discordapp.com/assets/content/d2d8036bb6a32967893421f9956b9e8ed30abde474f68c1a34e824205549c5a1.png",
                     staticSrc:
@@ -5620,7 +5620,7 @@ function nz() {
         n = !t && null != r;
     return (0, i.jsxs)(ri, {
         children: [
-            (0, i.jsx)(e4, {
+            (0, i.jsx)(e5, {
                 animatedSrc:
                     "https://cdn.discordapp.com/assets/content/04746dc04eab575d0168935af2b1b3f97e2e00439f84bd0f0474276e0c5a81dc.png",
                 staticSrc:

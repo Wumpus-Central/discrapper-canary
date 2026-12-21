@@ -8,8 +8,8 @@ function s(e) {
 var l = n(187308),
     o = n(891784),
     d = n(886540),
-    c = n(149987),
-    u = n(334414),
+    u = n(149987),
+    c = n(215380),
     _ = n(146587);
 let E = new Map(),
     f = new Map(),
@@ -66,8 +66,8 @@ function v(e, t, n) {
         E.set(e, (0, d._D)(t, a, n(l)));
         return;
     }
-    let c = n(l);
-    c !== s && E.set(e, (0, d._D)(i, r, c));
+    let u = n(l);
+    u !== s && E.set(e, (0, d._D)(i, r, u));
 }
 function P(e) {
     return (0, d.q2)(E.get(e));
@@ -93,7 +93,7 @@ function M(e) {
             null != t.proposal ||
             null != t.clarification ||
             null != t.intake ||
-            t.steps.some((e) => c.Wq.has(e.kind) && "terminal_error" !== e.kind))
+            t.steps.some((e) => u.Wq.has(e.kind) && "terminal_error" !== e.kind))
             ? f.set(e, Date.now())
             : f.delete(e),
             !(function (e) {
@@ -120,14 +120,14 @@ function U(e) {
         l = p.delete(e),
         o = m.delete(e),
         d = g.delete(e),
-        c = T.delete(e),
-        u = S.delete(e),
+        u = T.delete(e),
+        c = S.delete(e),
         _ = N.delete(e);
     C.delete(e);
     let y = O.delete(e);
     R.delete(e);
     let L = h.indexOf(e);
-    return (-1 !== L && h.splice(L, 1), t || y || n || i || r || a || s || l || o || d || c || u || _ || -1 !== L);
+    return (-1 !== L && h.splice(L, 1), t || y || n || i || r || a || s || l || o || d || u || c || _ || -1 !== L);
 }
 class w extends i.Ay.Store {
     initialize() {
@@ -283,10 +283,10 @@ let Y = new w(r.h, {
             R.delete(t));
         let l = new Set(),
             d = n.filter((e) => null == e.id || (!l.has(e.id) && (l.add(e.id), !0))),
-            c = (0, o.Bd)(d),
-            u = null != i && !0 !== r ? c.findIndex((e) => null != e.id) : -1,
-            _ = -1 === u ? -1 : s.findIndex((e) => e.id === c[u].id);
-        (-1 !== _ && G.set(t, a ?? null), E.set(t, F(-1 === _ ? c : [...s.slice(0, _), ...c.slice(u)])), M(t));
+            u = (0, o.Bd)(d),
+            c = null != i && !0 !== r ? u.findIndex((e) => null != e.id) : -1,
+            _ = -1 === c ? -1 : s.findIndex((e) => e.id === u[c].id);
+        (-1 !== _ && G.set(t, a ?? null), E.set(t, F(-1 === _ ? u : [...s.slice(0, _), ...u.slice(c)])), M(t));
     },
     CONJURE_CHAT_HISTORY_PREPEND: function (e) {
         let { projectId: t, entries: n, cursor: i } = e;
@@ -305,8 +305,8 @@ let Y = new w(r.h, {
                 optimisticId: r,
                 userId: a,
                 timestamp: l,
-                inReplyTo: c,
-                attachments: u,
+                inReplyTo: u,
+                attachments: c,
             } = e,
             _ = E.get(t) ?? [];
         if (_.some((e) => e.id === i) || O.get(t)?.some((e) => e.id === i) === !0) {
@@ -326,7 +326,7 @@ let Y = new w(r.h, {
                 void M(t)
             );
         }
-        let f = (0, o.iW)("user", n, { ts: l, id: i, userId: a, inReplyTo: c, attachments: u }),
+        let f = (0, o.iW)("user", n, { ts: l, id: i, userId: a, inReplyTo: u, attachments: c }),
             A = null == r ? -1 : _.findIndex((e) => e.id === r);
         if (-1 !== A) {
             ((f.render_id = _[A].render_id), E.set(t, [..._.slice(0, A), f, ..._.slice(A + 1)]), M(t));
@@ -346,39 +346,39 @@ let Y = new w(r.h, {
         }
         let l = E.get(t);
         if (null == l) return !1;
-        let c = l.findIndex((e) => e.id === n);
-        if (-1 === c) return !1;
+        let u = l.findIndex((e) => e.id === n);
+        if (-1 === u) return !1;
         if ("queued" === r) {
             let e, n, a;
-            if (-1 !== (e = (0, d.gi)(l, i)) && (0, d.BL)(l[e]) && -1 !== H(l, c)) return !1;
-            if (((n = H(l, c)), (null != (a = (0, d.Ji)(l)) && a !== l[n]) || (-1 === n && D(t)))) {
-                let e = l[c];
-                (E.set(t, [...l.slice(0, c), ...l.slice(c + 1)]),
+            if (-1 !== (e = (0, d.gi)(l, i)) && (0, d.BL)(l[e]) && -1 !== H(l, u)) return !1;
+            if (((n = H(l, u)), (null != (a = (0, d.Ji)(l)) && a !== l[n]) || (-1 === n && D(t)))) {
+                let e = l[u];
+                (E.set(t, [...l.slice(0, u), ...l.slice(u + 1)]),
                     O.set(t, [...(O.get(t) ?? []), { ...e, disposition: r }]),
                     R.set(t, i));
                 return;
             }
         }
-        let u = "steered" === r ? l.filter((e, t) => t <= c || e.in_reply_to !== n || "queued" !== e.acknowledges) : l,
-            _ = u[c].disposition === r ? u : [...u.slice(0, c), { ...u[c], disposition: r }, ...u.slice(c + 1)],
+        let c = "steered" === r ? l.filter((e, t) => t <= u || e.in_reply_to !== n || "queued" !== e.acknowledges) : l,
+            _ = c[u].disposition === r ? c : [...c.slice(0, u), { ...c[u], disposition: r }, ...c.slice(u + 1)],
             f = "steered" === r ? (0, d.gi)(_, i) : -1;
         if ("steered" === r && -1 === f && null != i) {
             let e = (0, d.Si)(_, i);
-            if (-1 !== e && e < c) {
+            if (-1 !== e && e < u) {
                 let n = { ..._[e], turn_id: i };
                 if (0 === n.steps.length) {
-                    (E.set(t, [..._.slice(0, e), ..._.slice(e + 1, c + 1), n, ..._.slice(c + 1)]), M(t));
+                    (E.set(t, [..._.slice(0, e), ..._.slice(e + 1, u + 1), n, ..._.slice(u + 1)]), M(t));
                     return;
                 }
                 ((_ = [..._.slice(0, e), n, ..._.slice(e + 1)]), (f = e));
             }
         }
-        if (-1 === f || f > c) return _ !== l && void E.set(t, _);
-        let A = V(_[c + 1]) ? c + 2 : c + 1;
+        if (-1 === f || f > u) return _ !== l && void E.set(t, _);
+        let A = V(_[u + 1]) ? u + 2 : u + 1;
         (E.set(t, [
             ..._.slice(0, f),
             { ..._[f], continued: !0, finished_at: _[f].finished_at ?? Date.now() },
-            ..._.slice(f + 1, c + 1),
+            ..._.slice(f + 1, u + 1),
             (0, o.iW)("assistant", "", { turnId: i }),
             ..._.slice(A),
         ]),
@@ -405,26 +405,26 @@ let Y = new w(r.h, {
                 null != o && "assistant" === o.role && "" === o.content && null == o.turn_id && 0 === o.steps.length
                     ? o.id
                     : null,
-            c = l.filter((e) => e.id !== n && e.in_reply_to !== n && e.id !== d);
-        if (c.length === l.length) return !!s && void 0;
-        (E.set(t, c), null != d && M(t));
+            u = l.filter((e) => e.id !== n && e.in_reply_to !== n && e.id !== d);
+        if (u.length === l.length) return !!s && void 0;
+        (E.set(t, u), null != d && M(t));
     },
     CONJURE_CHAT_SIDE_REPLY: function (e) {
         let { projectId: t, id: n, inReplyTo: i, content: r, timestamp: a, attachments: s } = e,
             l = E.get(t);
         if (null == l || l.some((e) => e.id === n) || O.get(t)?.some((e) => e.id === i) === !0) return !1;
-        let c = (0, o.iW)("assistant", r, { ts: a, id: n, attachments: s });
-        ((c.kind = "side_reply"), (c.in_reply_to = i));
-        let u = l.findIndex((e) => e.id === i);
-        if (-1 === u) return void E.set(t, [...l, c]);
-        let { disposition: _ } = l[u];
-        null != _ && (c.acknowledges = _);
-        let f = "answered" === _ && V(l[u + 1]),
-            A = [...l.slice(0, u + 1), c, ...l.slice(f ? u + 2 : u + 1)],
+        let u = (0, o.iW)("assistant", r, { ts: a, id: n, attachments: s });
+        ((u.kind = "side_reply"), (u.in_reply_to = i));
+        let c = l.findIndex((e) => e.id === i);
+        if (-1 === c) return void E.set(t, [...l, u]);
+        let { disposition: _ } = l[c];
+        null != _ && (u.acknowledges = _);
+        let f = "answered" === _ && V(l[c + 1]),
+            A = [...l.slice(0, c + 1), u, ...l.slice(f ? c + 2 : c + 1)],
             h = A.findLastIndex((e) => "assistant" === e.role && !(0, d.B5)(e));
-        if ("answered" === _ && -1 !== h && h < u && !(0, d.BL)(A[h])) {
+        if ("answered" === _ && -1 !== h && h < c && !(0, d.BL)(A[h])) {
             let [e] = A.splice(h, 1);
-            A.splice(u + 1, 0, e);
+            A.splice(c + 1, 0, e);
         }
         (E.set(t, A), f && M(t));
     },
@@ -434,18 +434,18 @@ let Y = new w(r.h, {
         if (null == s || s.some((e) => e.id === n)) return !1;
         let l = (0, o.iW)("assistant", i, { ts: r, id: n });
         ((l.kind = "publish_notice"), (l.publishNotice = a), (l.finished = !0));
-        let c = s.findLastIndex((e) => "assistant" === e.role && !(0, d.B5)(e)),
-            u = -1 === c || (0, d.BL)(s[c]) ? null : s[c];
-        null == u
+        let u = s.findLastIndex((e) => "assistant" === e.role && !(0, d.B5)(e)),
+            c = -1 === u || (0, d.BL)(s[u]) ? null : s[u];
+        null == c
             ? E.set(t, [...s, l])
-            : 0 === u.steps.length
-              ? E.set(t, [...s.slice(0, c), ...s.slice(c + 1), l, u])
+            : 0 === c.steps.length
+              ? E.set(t, [...s.slice(0, u), ...s.slice(u + 1), l, c])
               : E.set(t, [
-                    ...s.slice(0, c),
-                    { ...u, continued: !0, finished_at: u.finished_at ?? Date.now() },
-                    ...s.slice(c + 1),
+                    ...s.slice(0, u),
+                    { ...c, continued: !0, finished_at: c.finished_at ?? Date.now() },
+                    ...s.slice(u + 1),
                     l,
-                    (0, o.iW)("assistant", "", null != u.turn_id ? { turnId: u.turn_id } : {}),
+                    (0, o.iW)("assistant", "", null != c.turn_id ? { turnId: c.turn_id } : {}),
                 ]);
     },
     CONJURE_CHAT_PROJECT_EVENT: function (e) {
@@ -461,7 +461,7 @@ let Y = new w(r.h, {
         return (
             ("preview_ready" !== n.kind || null != i || (null != r && -1 !== (0, d.Si)(r, void 0))) &&
             (v(t, i, (e) => {
-                let t = (0, c.IC)(e.steps, n);
+                let t = (0, u.IC)(e.steps, n);
                 return t === e.steps ? e : { ...e, steps: t };
             }),
             E.get(t) !== r && void M(t))
@@ -649,12 +649,12 @@ let Y = new w(r.h, {
             s = S.delete(t),
             l = N.delete(t),
             o = p.delete(t),
-            c = E.get(t);
-        if (null == c || !c.some((e) => "assistant" === e.role && !(0, d.BL)(e)))
+            u = E.get(t);
+        if (null == u || !u.some((e) => "assistant" === e.role && !(0, d.BL)(e)))
             return (!!o || !!r || !!a || !!s || !!l || !!i) && void 0;
         (E.set(
             t,
-            c.map((e) => {
+            u.map((e) => {
                 if (null != e.disposition) {
                     let { disposition: t, ...n } = e;
                     return n;
@@ -666,7 +666,7 @@ let Y = new w(r.h, {
                           provisionalTodo: void 0,
                           steps: [
                               ...e.steps,
-                              { type: "step", kind: "terminal_error", message: _.intl.string(u.default.lmiuFX) },
+                              { type: "step", kind: "terminal_error", message: _.intl.string(c.default.lmiuFX) },
                           ],
                       };
             }),

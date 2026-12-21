@@ -26,8 +26,8 @@ var r = a(477900),
     N = a(486020),
     T = a(48763),
     R = a(146587),
-    O = a(194823),
-    M = a(241409),
+    O = a(742097),
+    M = a(276375),
     y = a(241802);
 let L = {
     "--custom-checkpoint-card-logo-size": "44px",

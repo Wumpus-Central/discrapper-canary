@@ -9,7 +9,7 @@ var i = n(477900),
     u = n(919577),
     h = n(376310),
     m = n(734057),
-    g = n(248701),
+    g = n(307687),
     p = n(146587),
     x = n(312448);
 let C = ["Chill", "Experienced", "Beginner Friendly", "18+", "Women Only", "LGBTQ+ Friendly"].map((e) => ({

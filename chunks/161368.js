@@ -18,21 +18,21 @@ var r = n(855986),
     S = n(830543),
     x = n(332560),
     N = n(145359),
-    v = n(967535),
-    f = n(336044),
+    f = n(967535),
+    v = n(336044),
     j = n(262560),
     I = n(455207),
     _ = n(471865),
     C = n(211824),
     P = n(236814),
-    y = n(150532),
+    y = n(879390),
     b = n(146587);
 function T(e) {
     let { type: t, iconSize: n = P.N8.SIZE_48, className: T } = e,
         { analyticsLocations: O } = (0, d.Ay)(c.A.APP_ICON_SELECTOR),
         R = (0, N.Lz)(C.vB.APP_ICON, "HexagonCampaignAppIconSection"),
-        D = (0, r.bG)([A.A], () => (0, v.z9)(A.A.getCurrentDesktopIcon())),
-        k = (0, f.i)(),
+        D = (0, r.bG)([A.A], () => (0, f.z9)(A.A.getCurrentDesktopIcon())),
+        k = (0, v.i)(),
         w = R === C.S9.HIDDEN,
         G = R === C.S9.LOCKED,
         L = "settings" === t,
@@ -79,10 +79,10 @@ function T(e) {
                                   : (async function () {
                                         !1 ===
                                             (await (async function () {
-                                                if ((0, f.rs)()) return null;
+                                                if ((0, v.rs)()) return null;
                                                 let e = A.A.getCommittedDesktopIcon(),
-                                                    t = (0, v.z9)(e);
-                                                (0, f.Rj)(!0);
+                                                    t = (0, f.z9)(e);
+                                                (0, v.Rj)(!0);
                                                 try {
                                                     if (!(await (0, _.Br)(C.vB.APP_ICON))) return !1;
                                                     return (
@@ -98,7 +98,7 @@ function T(e) {
                                                         !0
                                                     );
                                                 } finally {
-                                                    (0, f.Rj)(!1);
+                                                    (0, v.Rj)(!1);
                                                 }
                                             })()) &&
                                             (0, a.P0)({ text: b.intl.string(b.t.F8FvUy), variant: "critical" });

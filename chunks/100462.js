@@ -215,7 +215,7 @@ let e6 = s.memo(function (e) {
                     }),
                     (0, i.jsx)(es.M, {
                         enabled: !R,
-                        children: (0, i.jsx)(e7, { channel: c, firstMessage: f, facepileRef: E }),
+                        children: (0, i.jsx)(e5, { channel: c, firstMessage: f, facepileRef: E }),
                     }),
                 ],
             }),
@@ -231,7 +231,7 @@ function e3(e) {
             (0, i.jsx)(eI.Ay, { channel: t }),
             (0, i.jsx)("div", {
                 className: (e2.iU, e1.iU),
-                children: (0, i.jsx)(e5, {
+                children: (0, i.jsx)(e7, {
                     channel: t,
                     message: n,
                     content: l,
@@ -243,7 +243,7 @@ function e3(e) {
         ],
     });
 }
-let e5 = s.memo(function (e) {
+let e7 = s.memo(function (e) {
     let { message: t, channel: n, content: l, hasMediaAttachment: s, hasUnreads: a, originalAuthor: o } = e,
         c = (0, x.bG)([ey.A], () => ey.A.isLoading(n.id)),
         d = (0, x.bG)([eW.A], () => eW.A.can(eZ.xBc.MANAGE_MESSAGES, n)),
@@ -292,7 +292,7 @@ let e5 = s.memo(function (e) {
         ],
     });
 });
-function e7(e) {
+function e5(e) {
     let { channel: t, facepileRef: n, firstMessage: l } = e,
         { isNew: s } = (0, eb.X5)(t),
         a = (0, G.Ay)(t),
@@ -546,7 +546,7 @@ var tN = n(534798),
     tV = n(688810),
     tW = n(359800),
     tq = n(660298),
-    t$ = n(248701),
+    t$ = n(307687),
     tK = n(296853),
     tY = n(922396);
 function tQ(e) {
@@ -648,8 +648,8 @@ var t0 = n(462887),
     t4 = n(303136),
     t6 = n(892110),
     t3 = n(29385),
-    t5 = n(727419),
-    t7 = n(71393),
+    t7 = n(727419),
+    t5 = n(71393),
     t8 = n(975571);
 let t9 = { mass: 1, tension: 250, friction: 18, clamp: !0 };
 var ne = n(340990);
@@ -732,7 +732,7 @@ let nl = (e) => {
     let { channel: t } = e,
         n = (0, t2.Ay)(),
         l = (0, t0.M)(n),
-        a = (0, x.bG)([t7.A], () => t7.A.getGuild(t.guild_id)),
+        a = (0, x.bG)([t5.A], () => t5.A.getGuild(t.guild_id)),
         o = (0, x.bG)([tf.A], () => tf.A.hasHidden(t.id)),
         c = (0, t3.e)({ guildId: t.guild_id, channelId: t.id }),
         { transitions: d, setVisible: u } = (function () {
@@ -774,7 +774,7 @@ let nl = (e) => {
             [],
         );
     function f() {
-        t5.A.open(t.guild_id, eZ.BEX.ROLE_SUBSCRIPTIONS);
+        t7.A.open(t.guild_id, eZ.BEX.ROLE_SUBSCRIPTIONS);
     }
     let v = a?.features.has(eZ.GuildFeatures.ROLE_SUBSCRIPTIONS_AVAILABLE_FOR_PURCHASE)
             ? e0.intl.string(e0.t.n0q7sI)
@@ -996,7 +996,7 @@ var ni = n(331322),
     na = n(517461),
     nr = n(284951),
     no = n(95035),
-    nc = n(528969),
+    nc = n(177451),
     nd = n(587240),
     nu = n(253898);
 let nm = { mass: 1, tension: 250, friction: 18, clamp: !0 };
@@ -1161,7 +1161,7 @@ function nh(e) {
                                         optOutHook: (e) =>
                                             (0, i.jsx)(no.A, {
                                                 onClick: () =>
-                                                    t5.A.open(t.id, eZ.BEX.MODERATION, null, eZ.nd0.SAFETY_OVERVIEW),
+                                                    t7.A.open(t.id, eZ.BEX.MODERATION, null, eZ.nd0.SAFETY_OVERVIEW),
                                                 children: e,
                                             }),
                                     }),
@@ -1443,7 +1443,7 @@ function nD(e) {
     });
 }
 var nO = n(253913),
-    nG = n(986359);
+    nG = n(208740);
 let nF = { width: 28, height: 28 },
     nU = { width: 20, height: 20, borderRadius: 10 };
 function nz(e) {
@@ -1503,7 +1503,7 @@ let n$ = (e) => {
             return { onboardingExpanded: t };
         }, d.x),
         { tagFilter: m } = (0, eC.R)(o.id),
-        h = (0, x.bG)([t7.A], () => t7.A.getGuild(o.getGuildId())),
+        h = (0, x.bG)([t5.A], () => t5.A.getGuild(o.getGuildId())),
         g = (0, eb.S4)(o),
         { transitions: f, setVisible: p } = (function () {
             let [e, t] = s.useState(!0);
@@ -2047,8 +2047,8 @@ var n0 = n(621466),
     n4 = n(281595),
     n6 = n(408278),
     n3 = n(952270),
-    n5 = n(39623),
-    n7 = n(278416),
+    n7 = n(39623),
+    n5 = n(278416),
     n8 = n(465532),
     n9 = n(732276),
     le = n(355622),
@@ -2665,14 +2665,14 @@ function l6(e, t) {
 function l3(e, t) {
     return l6(1, (0, l4.cw)(e, t?.id));
 }
-function l5(e, t) {
+function l7(e, t) {
     return null == e ||
         (0 === e.type && null != t.content && t.content.trim().length > 0) ||
         (2 === e.type && null != t.tags && t.tags.length > 0)
         ? null
         : (e.message ?? null);
 }
-var l7 = n(774812),
+var l5 = n(774812),
     l8 = n(691060),
     l9 = n(91871),
     ie = n.n(l9),
@@ -2700,7 +2700,7 @@ function ia(e) {
                                   emojiName: a,
                                   animated: !!r?.animated,
                               })
-                            : (0, i.jsx)(n7.TagIcon, {
+                            : (0, i.jsx)(n5.TagIcon, {
                                   size: "md",
                                   color: "currentColor",
                                   className: is.__invalid_emoji,
@@ -2728,7 +2728,7 @@ function ir(e) {
     });
 }
 var io = n(376310),
-    ic = n(452778),
+    ic = n(230397),
     id = n(770178),
     iu = n(765548);
 let im = function () {
@@ -2844,7 +2844,7 @@ function ij(e) {
                             setFormOpenFromUserAction: f,
                             setGuidelinesOpen: j,
                         } = n.getState(),
-                        v = l7.A.hasSeen(e.id);
+                        v = l5.A.hasSeen(e.id);
                     if (!h)
                         return (
                             e.isGameInvitesChannel() ||
@@ -2878,7 +2878,7 @@ function ij(e) {
                             m(),
                             g(!1),
                             x(!1),
-                            l7.A.markAsSeen(e.id),
+                            l5.A.markAsSeen(e.id),
                             j(!1),
                             { shouldClear: !0, shouldRefocus: !1 }
                         );
@@ -3042,7 +3042,7 @@ let iv = s.memo(function (e) {
             }, d.x),
             f = (0, eS.ST)(),
             v = null != t.topic && 0 !== t.topic.length,
-            p = l7.A.hasSeen(t.id),
+            p = l5.A.hasSeen(t.id),
             C = (0, eb.Hv)(t),
             b = (0, x.bG)([e$.default], () => e$.default.getCurrentUser());
         (en()(null != b, "current user cannot be null"),
@@ -3067,7 +3067,7 @@ let iv = s.memo(function (e) {
                 },
                 [t, f],
             ),
-            N = l5(u, { content: m });
+            N = l7(u, { content: m });
         return (0, i.jsxs)("div", {
             className: ig.gn,
             onPaste: A,
@@ -3231,7 +3231,7 @@ let ib = s.memo(function (e) {
             );
         ((0, tx.Vo)({ event: eZ.jej.TEXTAREA_FOCUS, handler: v }),
             (0, tx.Vo)({ event: eZ.jej.TEXTAREA_BLUR, handler: p }));
-        let A = l5(u, { content: h.textValue });
+        let A = l7(u, { content: h.textValue });
         return (0, i.jsx)("div", {
             className: ig.IP,
             children: (0, i.jsxs)("div", {
@@ -3322,7 +3322,7 @@ function iS() {
             variant: "secondary",
             size: "sm",
             onClick: n,
-            icon: e ? n3.EyeSlashIcon : n5.EyeIcon,
+            icon: e ? n3.EyeSlashIcon : n7.EyeIcon,
             "aria-label": l,
         }),
     });
@@ -3469,7 +3469,7 @@ function iM(e) {
               className: ig.Pc,
               ref: g,
               children: [
-                  (0, i.jsx)(n7.TagIcon, { size: "xs", color: "currentColor", className: ig.HZ }),
+                  (0, i.jsx)(n5.TagIcon, { size: "xs", color: "currentColor", className: ig.HZ }),
                   (0, i.jsx)("div", {
                       className: ig.Tw,
                       ref: f,
@@ -3675,15 +3675,15 @@ function i6(e) {
     return (0, i.jsx)(i2.Provider, { value: d, children: (0, i.jsx)(i1.Provider, { value: c, children: t }) });
 }
 var i3 = n(795435),
-    i5 = n(74096),
-    i7 = n(608253),
+    i7 = n(74096),
+    i5 = n(608253),
     i8 = n(959161),
     i9 = n(227483);
 function se(e) {
     let { message: t, channel: n, containerWidth: l } = e,
         s = iW({ message: t, channel: n, containerWidth: l - 32, hideTags: !0 }),
         { content: a } = (0, i3.A)({ firstMessage: t, formatInline: !1, noStyleAndInteraction: !0 });
-    return null != s ? s : (0, i.jsx)(i5.Ay, { message: t, content: a, className: i9.BK, compact: !1 });
+    return null != s ? s : (0, i.jsx)(i7.Ay, { message: t, content: a, className: i9.BK, compact: !1 });
 }
 function st(e) {
     let {
@@ -3751,7 +3751,7 @@ function st(e) {
                     T ? (0, i.jsx)(eI.Ay, { channel: n, className: i9.GA }) : null,
                     (0, i.jsx)("div", {
                         className: i9.oO,
-                        children: (0, i.jsx)(i7.A, { channel: n, firstMessage: f }),
+                        children: (0, i.jsx)(i5.A, { channel: n, firstMessage: f }),
                     }),
                 ],
             }),
@@ -4121,7 +4121,7 @@ function sh(e) {
                             color: c ? "text-default" : "text-muted",
                             children: e0.intl.string(e0.t.mE3KJN),
                         }),
-                    l && null != n && (0, i.jsx)(i5.Ay, { message: n, content: h, className: f, compact: d }),
+                    l && null != n && (0, i.jsx)(i7.Ay, { message: n, content: h, className: f, compact: d }),
                 ],
             }),
             (0, i.jsx)("div", {

@@ -6,10 +6,10 @@ var i = n(830845),
     o = n(746080);
 n(901123);
 var d = n(146587),
-    c = n(334414),
-    u = n(950250),
-    _ = n(462792),
-    E = n(170920);
+    u = n(215380),
+    c = n(428012),
+    _ = n(378450),
+    E = n(990506);
 let f = l.BVt.CHANNEL(a.pv.guildId(), a.pv.channelId(), ":messageId?"),
     A = l.BVt.CHANNEL(a.pv.guildId()),
     h = l.BVt.CHANNEL(a.pv.guildId(), ":page"),
@@ -37,10 +37,10 @@ let f = l.BVt.CHANNEL(a.pv.guildId(), a.pv.channelId(), ":messageId?"),
         icymi: () => d.intl.string(d.t["jnXV/V"]),
         library: () => d.intl.string(d.t.cw57ar),
         family_center: () => d.intl.string(_.default.RZqaJn),
-        my_projects: () => d.intl.string(c.default.uk6jhJ),
+        my_projects: () => d.intl.string(u.default.uk6jhJ),
         notifications: () => d.intl.string(d.t.HcoRu0),
-        [o.VV.CONJURE]: () => d.intl.string(c.default.uk6jhJ),
-        [o.VV.CONJURE_PROJECT]: () => d.intl.string(c.default.uk6jhJ),
+        [o.VV.CONJURE]: () => d.intl.string(u.default.uk6jhJ),
+        [o.VV.CONJURE_PROJECT]: () => d.intl.string(u.default.uk6jhJ),
         [o.VV.ROLE_SUBSCRIPTIONS]: () => d.intl.string(d.t["KzCF/6"]),
         [o.VV.GAME_SHOP]: () => d.intl.string(d.t.vyaWs7),
         [o.VV.GUILD_SHOP]: () => d.intl.string(d.t.al5EXL),
@@ -50,7 +50,7 @@ let f = l.BVt.CHANNEL(a.pv.guildId(), a.pv.channelId(), ":messageId?"),
         [o.VV.CHANNEL_BROWSER]: () => d.intl.string(d.t.et6wav),
         [o.VV.CUSTOMIZE_COMMUNITY]: () => d.intl.string(d.t.h9mGOP),
         [o.VV.GUILD_BOOSTS]: () => d.intl.string(E.default.yv3DJJ),
-        [o.VV.GAME_SERVERS]: () => d.intl.string(u.default.vCzwM7),
+        [o.VV.GAME_SERVERS]: () => d.intl.string(c.default.vCzwM7),
         [o.VV.GUILD_OFFICIAL_MESSAGES]: () => d.intl.string(d.t.xHEzFh),
         [o.VV.GUILD_SPACE]: () => d.intl.string(d.t["04IVMq"]),
     };
@@ -97,8 +97,8 @@ n.d(
             if (null != a) return a;
             let d = (0, s.B)(t, { path: f, exact: !0 });
             if (null == d || (0, o.jq)(d.params.channelId)) return null;
-            let { guildId: c, channelId: u } = d.params;
-            return { kind: "channel", channelId: u, guildId: c === l.ME ? null : c };
+            let { guildId: u, channelId: c } = d.params;
+            return { kind: "channel", channelId: c, guildId: u === l.ME ? null : u };
         },
         nd: function (e) {
             let { page: t } = m(e);

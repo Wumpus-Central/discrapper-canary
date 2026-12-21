@@ -74,7 +74,7 @@ var X = l(858899),
     Z = l(696016);
 l(600253);
 var ee = l(146587),
-    et = l(467597);
+    et = l(984951);
 function el(e, t) {
     let { trackUserProfileEditAction: l } = (0, k.NJ)();
     return d.useCallback(() => {
@@ -495,7 +495,7 @@ var eP = l(113494),
     eM = l(983851),
     eF = l(729475),
     eU = l(853390),
-    eX = l(528462),
+    eX = l(807960),
     eH = l(575943);
 let eV = ["timeupdate", "seeked", "durationchange"];
 function eK(e) {
@@ -831,13 +831,13 @@ function e3(e) {
             },
             [e3, ex?.key, eI],
         ),
-        e4 = d.useMemo(() => (!0 === f ? [] : eo.map(eZ.s).filter(T.Vq)), [eo, f]),
-        e9 = null != ex ? e4.findIndex((e) => e.key === ex.key) : -1,
+        e9 = d.useMemo(() => (!0 === f ? [] : eo.map(eZ.s).filter(T.Vq)), [eo, f]),
+        e4 = null != ex ? e9.findIndex((e) => e.key === ex.key) : -1,
         te = d.useCallback(() => {
-            e9 < 0 ||
+            e4 < 0 ||
                 (eI({ action: "PRESS_PLAY_CLIP", widgetType: m.x.CLIPS_GALLERY }),
-                (0, e$.A)({ clips: e4, startingIndex: e9 }));
-        }, [e4, e9, eI]),
+                (0, e$.A)({ clips: e9, startingIndex: e4 }));
+        }, [e9, e4, eI]),
         tt = d.useCallback(
             (e) => {
                 e !== M &&
@@ -854,10 +854,10 @@ function e3(e) {
             (e?.style.removeProperty("transform"), (tl.current = e));
         }, []),
         ta = d.useCallback(() => {
-            if (e9 < 0) return;
-            let e = e4[(e9 + 1) % e4.length];
+            if (e4 < 0) return;
+            let e = e9[(e4 + 1) % e9.length];
             null != e && (e.key !== ex?.key && e3(), eg(e.key));
-        }, [e3, e4, e9, ex?.key]),
+        }, [e3, e9, e4, ex?.key]),
         ts = ex?.status === "saved" || ex?.status === "pending",
         tr = ts ? ex.gameId : null,
         td = eB?.status === "saved" || eB?.status === "pending" ? eB : null,
@@ -866,8 +866,8 @@ function e3(e) {
         tg = (0, g.bG)([A.A], () => null != tr && A.A.isFetchingApplication(tr), [tr]),
         tx = ts && null != ex.title && "" !== ex.title.trim(),
         tf = ts && (ej || tx || null != tu || (null != to ? tm : tg)),
-        th = e9 >= 0,
-        tI = e9 >= 0 && !U && L,
+        th = e4 >= 0,
+        tI = e4 >= 0 && !U && L,
         tp = (tI || p) && !en && !er,
         tj = d.useCallback(() => el.current?.querySelector("video"), [el]),
         tE = d.useCallback(() => {
@@ -911,7 +911,7 @@ function e3(e) {
     let tU = d.useCallback(() => {
             (tv(!0), tC(!1), tM());
         }, [tM]),
-        tX = tb && e9 >= 0 && !tI;
+        tX = tb && e4 >= 0 && !tI;
     d.useEffect(() => {
         if (tX)
             return (
@@ -1133,7 +1133,7 @@ function e3(e) {
                                               isPlaying: tp,
                                               isMuted: M,
                                               modalKey: (0, D.n1)(r.id, h.guildId),
-                                              onEnded: e4.length > 1 && !tb ? ta : void 0,
+                                              onEnded: e9.length > 1 && !tb ? ta : void 0,
                                               onProgress: tn,
                                               className: e1.VH,
                                           }),
@@ -1155,7 +1155,7 @@ function e3(e) {
                                                     )),
                                       ],
                                   }),
-                                  e9 >= 0 &&
+                                  e4 >= 0 &&
                                       !en &&
                                       (0, n.jsx)(j.D, {
                                           className: e1.Hf,
@@ -1263,7 +1263,7 @@ function e3(e) {
                                   onSelect: e7,
                                   allowEditing: ej,
                                   progressBarRef: ti,
-                                  isSelectedProgressFull: e9 < 0,
+                                  isSelectedProgressFull: e4 < 0,
                                   animatesEntrance: ew && !U,
                               }),
                       ],
@@ -1272,8 +1272,8 @@ function e3(e) {
     });
 }
 var e7 = l(896170),
-    e4 = l(265872),
-    e9 = l(305866),
+    e9 = l(265872),
+    e4 = l(305866),
     te = l(873200),
     tt = l(663341),
     tl = l(778747),
@@ -1375,7 +1375,7 @@ function tc(e) {
             },
             [o, c, t, T],
         );
-    return (0, n.jsx)(e4.Y, {
+    return (0, n.jsx)(e9.Y, {
         ...s,
         onRequestOpen: () => {
             (c({ action: "PRESS_ADD_GAME", widgetEdited: t }), u(""), (m.current = ""));
@@ -1391,7 +1391,7 @@ function tc(e) {
         },
         renderPopout: (e) => {
             let { closePopout: t } = e;
-            return (0, n.jsx)(e9.l, {
+            return (0, n.jsx)(e4.l, {
                 className: td.C2,
                 "aria-label": ee.intl.string(ee.t.uqw8wK),
                 children: (0, n.jsxs)(te.iS, {

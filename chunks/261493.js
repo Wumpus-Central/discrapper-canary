@@ -5,7 +5,7 @@ var t = n(477900),
     a = n.n(o),
     i = n(191348),
     s = n(939249),
-    u = n(334414),
+    u = n(215380),
     d = n(146587);
 function c(e) {
     let { preview: l, children: n, decorative: r = !1, className: o } = e;

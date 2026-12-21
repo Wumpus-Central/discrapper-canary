@@ -29,7 +29,7 @@ var i = {
     "./CompassIcon.web.tsx": ["836480", []],
     "./StaffBadgeIcon.web.tsx": ["306471", []],
     "./AppsSpoilerIcon.web.tsx": ["91166", []],
-    "./EmojiTiredFaceIcon.web.tsx": ["136143", [399863]],
+    "./EmojiTiredFaceIcon.web.tsx": ["136143", [622244]],
     "./EmojiGrinningFaceIcon.web.tsx": ["559013", [218438]],
     "./ClipsAutoIcon.web.tsx": ["650684", []],
     "./SignPostIcon.web.tsx": ["855473", []],

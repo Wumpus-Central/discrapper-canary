@@ -85,7 +85,7 @@ function ex(e) {
     });
 }
 var eh = n(652215),
-    ef = n(4277),
+    ef = n(68311),
     em = n(146587),
     eg = n(788868);
 let ep = "Friends Sidebar Add Friend Popout";
@@ -462,7 +462,7 @@ function eP() {
 function ew(e) {
     return (0, l.jsx)(eD, { ...e, renderPopout: () => (0, l.jsx)(eP, {}) });
 }
-var eT = n(630448),
+var eT = n(664490),
     e_ = n(669850);
 function eG() {
     let { incoming: e } = U(),

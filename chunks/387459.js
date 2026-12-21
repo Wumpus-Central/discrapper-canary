@@ -107,7 +107,7 @@ function $() {
 }
 var B = a(628049),
     w = a(652215),
-    O = a(950250),
+    O = a(428012),
     Y = a(146587);
 function q(e) {
     let { guildId: s } = e,

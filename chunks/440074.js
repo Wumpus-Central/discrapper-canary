@@ -41,11 +41,11 @@ function R(e) {
     }, [t?.entitlements]);
 }
 var k = n(146587),
-    L = n(170920),
+    L = n(990506),
     D = n(144977);
 n(628049);
 var P = n(568065),
-    O = n(950250),
+    O = n(428012),
     U = n(929729),
     B = n(517826);
 function V(e) {
@@ -765,7 +765,7 @@ function e5(e) {
         : null;
 }
 var e4 = n(652242);
-function e3(e) {
+function e8(e) {
     let { guildId: t, powerup: n, badge: i } = e,
         [r, o] = s.useState(void 0);
     (0, ey.A)(r);
@@ -793,9 +793,9 @@ function e3(e) {
         ],
     });
 }
-var e8 = n(862482),
-    e7 = n(721923),
-    e2 = n(975571),
+var e3 = n(862482),
+    e2 = n(721923),
+    e7 = n(975571),
     te = n(380572);
 function tt(e) {
     let { count: t, type: n } = e,
@@ -858,7 +858,7 @@ function tl(e) {
                             className: tn.C2,
                             variant: "body-sm/medium",
                             children: k.intl.format(L.default.fXE30d, {
-                                helpDeskArticle: e2.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
+                                helpDeskArticle: e7.A.getArticleURL(eu.MVz.GUILD_BOOSTING_FAQ),
                             }),
                         }),
                     ],
@@ -871,15 +871,15 @@ function tl(e) {
                         (0, l.jsx)(tt, { count: o, type: P.yG.TOTAL }),
                     ],
                 }),
-                (0, l.jsx)(e7.A, {
+                (0, l.jsx)(e2.A, {
                     className: tn.S6,
                     guild: n,
                     analyticsLocation: {
                         page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                         section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                     },
-                    color: e8.XD.CUSTOM,
-                    size: e8.lO.LARGE,
+                    color: e3.XD.CUSTOM,
+                    size: e3.lO.LARGE,
                     icon: (0, l.jsx)(A.BoostGemIcon, {
                         className: tn.Ng,
                         size: "sm",
@@ -971,15 +971,15 @@ function tx(e) {
                               className: th.$J,
                           }),
                       }),
-                  (0, l.jsx)(e7.A, {
+                  (0, l.jsx)(e2.A, {
                       guild: n,
                       className: th.Qs,
                       analyticsLocation: {
                           page: eu.liQ.GUILD_POWERUPS_OVERVIEW,
                           section: eu.JJy.GUILD_POWERUPS_OVERVIEW_SIDEBAR,
                       },
-                      color: e8.XD.BRAND,
-                      size: e8.lO.MEDIUM,
+                      color: e3.XD.BRAND,
+                      size: e3.lO.MEDIUM,
                       fullWidth: !0,
                       icon: (0, l.jsx)(A.BoostGemIcon, { className: th.Ng, color: "currentColor", size: "sm" }),
                   }),
@@ -1470,7 +1470,7 @@ function tL(e) {
                                                   );
                                               case "singlePerk":
                                                   return (0, l.jsx)(
-                                                      e3,
+                                                      e8,
                                                       { guildId: N, powerup: e.powerup, badge: e.badge },
                                                       `powerup-${e.powerup.skuId}`,
                                                   );

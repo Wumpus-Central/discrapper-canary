@@ -6,8 +6,8 @@ var r = n(503698),
     l = n(577473),
     o = n(849516),
     d = n(177953),
-    c = n(687966),
-    u = n(836480),
+    u = n(687966),
+    c = n(836480),
     _ = n(332837),
     E = n(34188),
     f = n(231483),
@@ -20,7 +20,7 @@ var r = n(503698),
     T = n(846930),
     S = n(860996),
     N = n(146587),
-    C = n(462792),
+    C = n(378450),
     O = n(727276),
     R = n(113164),
     y = n(211550),
@@ -280,7 +280,7 @@ function K() {
         role: "status",
         "aria-label": N.intl.string(N.t.cw57ar),
         children: [
-            (0, i.jsx)(x, { icon: c.GameControllerIcon, title: N.intl.string(N.t.cw57ar) }),
+            (0, i.jsx)(x, { icon: u.GameControllerIcon, title: N.intl.string(N.t.cw57ar) }),
             (0, i.jsx)(j, { cardCount: 9 }),
         ],
     });
@@ -291,7 +291,7 @@ function $() {
         className: O.MY,
         role: "status",
         "aria-label": e,
-        children: [(0, i.jsx)(x, { icon: u.CompassIcon, title: e }), (0, i.jsx)(W, { tileCount: 9 })],
+        children: [(0, i.jsx)(x, { icon: c.CompassIcon, title: e }), (0, i.jsx)(W, { tileCount: 9 })],
     });
 }
 function z() {
@@ -364,7 +364,7 @@ function Z() {
         role: "status",
         "aria-label": "Game Server",
         children: [
-            (0, i.jsx)(x, { icon: c.GameControllerIcon, title: "Game Server" }),
+            (0, i.jsx)(x, { icon: u.GameControllerIcon, title: "Game Server" }),
             (0, i.jsx)("div", {
                 className: M.MJ,
                 children: (0, i.jsxs)("div", {

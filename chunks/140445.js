@@ -76,7 +76,7 @@ async function P(t, e) {
 }
 var N = l(314116),
     R = l(691885),
-    w = l(334414);
+    w = l(215380);
 function T(t) {
     let { shareLink: e, isOwner: l } = t,
         { maxAge: a, setMaxAge: s, pending: u, disabled: c, revokeLinks: o } = e,
