@@ -17585,6 +17585,14 @@ screen and (max-width:485px) {
     position: relative
 }
 
+.gradientBackground_HXbzaB {
+    --control-primary-background-default: transparent;
+    --control-primary-background-hover: transparent;
+    --control-primary-background-active: transparent;
+    background: var(--custom-shop-gift-icon-gradient);
+    border-radius: var(--radius-sm)
+}
+
 .trinketAnimation_HXbzaB {
     height: 56px;
     inset: calc(var(--space-8)*-1);
@@ -34195,4 +34203,4 @@ div.modalHeader_1FzWi5 {
     text-decoration: underline
 }
 
-/*# sourceMappingURL=a09a9847ebf16f5e.css.map*/
+/*# sourceMappingURL=84c93203a0b607b1.css.map*/

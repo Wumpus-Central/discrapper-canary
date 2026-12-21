@@ -1,125 +1,137 @@
-n.d(t, { A: () => L });
+n.d(t, { A: () => S });
 var r = n(477900),
     i = n(582128),
-    l = n(575593),
-    a = n(855986),
-    s = n(43990),
-    u = n(597770),
-    o = n(866665),
-    c = n(408278),
-    d = n(775602),
-    p = n(688810),
-    f = n(44120),
-    I = n(129230),
-    m = n(857512),
-    g = n(238184),
-    h = n(517352),
-    v = n(641436),
-    x = n(240248),
-    C = n(536572),
-    A = n(135996),
-    _ = n(766172),
-    E = n(758836),
-    b = n(652215),
-    y = n(682901),
-    R = n(146587),
-    k = n(151408);
-let L = function (e) {
+    l = n(503698),
+    s = n.n(l),
+    a = n(575593),
+    u = n(855986),
+    o = n(43990),
+    c = n(597770),
+    d = n(866665),
+    p = n(408278),
+    f = n(775602),
+    I = n(688810),
+    m = n(44120),
+    g = n(810498),
+    h = n(129230),
+    v = n(857512),
+    x = n(238184),
+    C = n(517352),
+    A = n(641436),
+    _ = n(240248),
+    E = n(536572),
+    b = n(135996),
+    y = n(766172),
+    R = n(758836),
+    k = n(652215),
+    L = n(682901),
+    O = n(146587),
+    T = n(151408);
+let S = function (e) {
     let t,
         n,
-        L,
-        O,
+        l,
+        S,
         {
-            product: T,
-            primary: S,
-            selectedVariantIndex: j,
-            returnRef: P,
-            onSuccess: N,
-            tooltipDelay: V,
-            fullWidth: M = !1,
-            fullWidthLabel: w,
-            giftRecipient: D,
-            giftingOrigin: G = y.vQ.SHOP_PAGE,
-            onTrackClick: B,
-            tabIndex: H,
-            isTrinketAnimationEnabled: F = !0,
+            product: j,
+            primary: P,
+            selectedVariantIndex: N,
+            returnRef: V,
+            onSuccess: M,
+            tooltipDelay: w,
+            fullWidth: D = !1,
+            fullWidthLabel: G,
+            giftRecipient: B,
+            giftingOrigin: H = L.vQ.SHOP_PAGE,
+            onTrackClick: F,
+            tabIndex: U,
+            isTrinketAnimationEnabled: K = !0,
         } = e,
-        { analyticsLocations: U } = (0, p.Ay)(),
-        K = i.useRef(null),
-        z = (0, m.uM)(),
-        Q = (0, g.A)(),
-        $ = (0, a.bG)([d.Ay], () => d.Ay.useReducedMotion),
-        { trinketAnimationUrl: X, tooltipText: W } =
-            ((t = (0, v.uF)(h.oW.SHOP_GIFT_ICON)?.surface),
-            (n = t?.trinketAnimation),
-            (L = t?.gradient),
-            (O = t?.tooltipText),
-            {
-                trinketAnimationUrl: (0, x.uJ)(n) ? null : n,
-                gradient: null != L && L.colors.length >= 2 ? L : null,
-                tooltipText: (0, x.uJ)(O) ? null : O,
-            });
-    function Y(e) {
+        { analyticsLocations: z } = (0, I.Ay)(),
+        $ = i.useRef(null),
+        Q = (0, v.uM)(),
+        X = (0, x.A)(),
+        W = (0, u.bG)([f.Ay], () => f.Ay.useReducedMotion),
+        {
+            trinketAnimationUrl: Y,
+            gradient: q,
+            tooltipText: J,
+        } = ((t = (0, A.uF)(C.oW.SHOP_GIFT_ICON)?.surface),
+        (n = t?.trinketAnimation),
+        (l = t?.gradient),
+        (S = t?.tooltipText),
+        {
+            trinketAnimationUrl: (0, _.uJ)(n) ? null : n,
+            gradient: null != l && l.colors.length >= 2 ? l : null,
+            tooltipText: (0, _.uJ)(S) ? null : S,
+        }),
+        Z = i.useMemo(() => {
+            if (!K || !P || null == q) return;
+            let { colors: e, angle: t } = q;
+            return { "--custom-shop-gift-icon-gradient": (0, g.K5)({ gradient: e, angle: t })?.background };
+        }, [K, P, q]);
+    function ee(e) {
         (e.stopPropagation(),
-            I.default.track(b.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
-                collectibles_shop_session_id: z?.sessionId,
-                sku_id: T.skuId,
-                page_section: z?.pageSection,
-                page_category: z?.pageCategory,
-                tile_type: l.R[T.type],
-                tile_position: String(z?.tilePosition),
+            h.default.track(k.HAw.COLLECTIBLES_SHOP_ELEMENT_CLICKED, {
+                collectibles_shop_session_id: Q?.sessionId,
+                sku_id: j.skuId,
+                page_section: Q?.pageSection,
+                page_category: Q?.pageCategory,
+                tile_type: a.R[j.type],
+                tile_position: String(Q?.tilePosition),
                 cta_name: "gift button",
-                page_type: Q ?? "home",
+                page_type: X ?? "home",
             }),
-            B?.(E.sH.SEND_AS_GIFT),
-            (0, f.A)({
-                skuId: (0, _.Y)({ product: T, selectedVariantIndex: j }),
+            F?.(R.sH.SEND_AS_GIFT),
+            (0, m.A)({
+                skuId: (0, y.Y)({ product: j, selectedVariantIndex: N }),
                 isGift: !0,
-                giftRecipient: D,
-                giftingOrigin: G,
-                analyticsLocations: U,
-                discoverySessionId: z?.sessionId,
-                returnRef: P,
+                giftRecipient: B,
+                giftingOrigin: H,
+                analyticsLocations: z,
+                discoverySessionId: Q?.sessionId,
+                returnRef: V,
                 onClose:
-                    null != N
+                    null != M
                         ? (e) => {
-                              e && N();
+                              e && M();
                           }
                         : void 0,
             }));
     }
-    if (M)
-        return (0, r.jsx)(s.$, {
-            variant: S ? "primary" : "secondary",
-            icon: u.GiftIcon,
-            onClick: Y,
-            text: w ?? R.intl.string(R.t.gmnzqM),
+    if (D)
+        return (0, r.jsx)(o.$, {
+            variant: P ? "primary" : "secondary",
+            icon: c.GiftIcon,
+            onClick: ee,
+            text: G ?? O.intl.string(O.t.gmnzqM),
             fullWidth: !0,
-            tabIndex: H,
+            tabIndex: U,
         });
-    let q = R.intl.string(R.t["JCFN/y"]),
-        J = (0, r.jsx)(o.m, {
-            text: W ?? q,
-            delay: V,
-            children: (0, r.jsx)(c.K, {
-                "aria-label": R.intl.formatToPlainString(R.t["5UYoSr"], { ctaLabel: q, productLabel: (0, C.s7)(T) }),
-                buttonRef: K,
-                variant: S ? "primary" : "secondary",
-                icon: u.GiftIcon,
+    let et = O.intl.string(O.t["JCFN/y"]),
+        en = (0, r.jsx)(d.m, {
+            text: J ?? et,
+            delay: w,
+            children: (0, r.jsx)(p.K, {
+                "aria-label": O.intl.formatToPlainString(O.t["5UYoSr"], { ctaLabel: et, productLabel: (0, E.s7)(j) }),
+                buttonRef: $,
+                variant: P ? "primary" : "secondary",
+                icon: c.GiftIcon,
                 size: "md",
-                onClick: Y,
-                tabIndex: H,
+                onClick: ee,
+                tabIndex: U,
             }),
         });
     return (0, r.jsxs)("div", {
-        className: k.b,
+        className: s()(T.bL, { [T.pm]: null != Z }),
+        style: Z,
         children: [
-            J,
-            F &&
-                null != X &&
-                ($
-                    ? (0, r.jsx)(A.A, { src: X, className: k.y })
-                    : (0, r.jsx)("img", { className: k.y, src: X, alt: "" })),
+            en,
+            K &&
+                null != Y &&
+                (W
+                    ? (0, r.jsx)(b.A, { src: Y, className: T.y$ })
+                    : (0, r.jsx)("img", { className: T.y$, src: Y, alt: "" })),
         ],
     });
 };
