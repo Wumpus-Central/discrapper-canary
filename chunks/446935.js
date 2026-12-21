@@ -12,6 +12,7 @@ class s extends i.A {
     acknowledgedAt;
     offerExpiresAt;
     isGeneric;
+    paymentGatewayOfferNames;
     static createFromServer(e) {
         return new s({
             id: e.id,
@@ -24,6 +25,7 @@ class s extends i.A {
             acknowledgedAt: (0, a._)(e.acknowledged_at),
             offerExpiresAt: (0, a._)(e.offer_expires_at),
             isGeneric: e.is_generic ?? !1,
+            paymentGatewayOfferNames: e.payment_gateway_offer_names ?? {},
         });
     }
     constructor(e) {
@@ -37,7 +39,8 @@ class s extends i.A {
             (this.expiresAt = e.expiresAt ?? null),
             (this.acknowledgedAt = e.acknowledgedAt),
             (this.offerExpiresAt = e.offerExpiresAt),
-            (this.isGeneric = e.isGeneric ?? !1));
+            (this.isGeneric = e.isGeneric ?? !1),
+            (this.paymentGatewayOfferNames = e.paymentGatewayOfferNames ?? {}));
     }
     hasExpired() {
         return null != this.expiresAt && Date.now() > this.expiresAt.getTime();

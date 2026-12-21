@@ -5,8 +5,8 @@ var i = n(620632),
     l = n(446935),
     o = n(959165),
     d = n(594061),
-    c = n(875112),
-    u = n(129230),
+    u = n(875112),
+    c = n(129230),
     _ = n(723702),
     E = n(856383),
     f = n(682901),
@@ -34,12 +34,12 @@ n.d(
         _D: async function (e) {
             let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
                 n = arguments.length > 2 && void 0 !== arguments[2] ? arguments[2] : { offerId: void 0 },
-                c = arguments.length > 3 ? arguments[3] : void 0,
+                u = arguments.length > 3 ? arguments[3] : void 0,
                 _ = arguments.length > 4 ? arguments[4] : void 0;
             if (t) {
                 a.h.dispatch({ type: "BILLING_USER_OFFER_FETCH_START" });
                 try {
-                    null != e && u.default.track(A.HAw.FETCH_USER_OFFER_STARTED, { call_location: e });
+                    null != e && c.default.track(A.HAw.FETCH_USER_OFFER_STARTED, { call_location: e });
                     let { offerId: t } = n,
                         I = h(),
                         p =
@@ -51,7 +51,7 @@ n.d(
                                             ? { payment_gateway: I, offer_id: t, allow_triggers: !0 }
                                             : { allow_triggers: !0 },
                                     rejectWithError: !0,
-                                    retries: null != c ? c.retries : void 0,
+                                    retries: null != u ? u.retries : void 0,
                                 })
                             ).body ?? {},
                         m = p.user_trial_offer ?? null,
@@ -92,7 +92,7 @@ n.d(
             return e;
         },
         sq: function (e, t, n) {
-            if (!c.A.canTriggerUserOffer(e)) return;
+            if (!u.A.canTriggerUserOffer(e)) return;
             a.h.dispatch({ type: "BILLING_USER_OFFER_TRIGGER_ATTEMPT", triggerType: e });
             let r = n?.(),
                 s = {
@@ -100,7 +100,7 @@ n.d(
                     trigger_type: e,
                     trigger_location_stack: t,
                     trigger_metadata: JSON.stringify(r),
-                    trigger_uptime_app: c.A.getUptimeForTrigger(),
+                    trigger_uptime_app: u.A.getUptimeForTrigger(),
                 };
             i.Bo.post({ url: A.Rsh.USER_OFFER_TRIGGER, body: s, rejectWithError: !0 }).then((t) => {
                 let n = t.body,
@@ -123,7 +123,7 @@ n.d(
             if (void 0 !== n || void 0 !== r)
                 return i.Bo.post({
                     url: A.Rsh.USER_OFFER_ACKNOWLEDGED,
-                    body: { user_trial_offer_id: n, user_discount_offer_id: r },
+                    body: { user_trial_offer_id: n, user_discount_offer_id: r, payment_gateway: h() },
                     oldFormErrors: !0,
                     rejectWithError: !1,
                 })

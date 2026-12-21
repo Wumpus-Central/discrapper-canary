@@ -14,6 +14,7 @@ class l extends i.A {
     subscriptionTrial;
     redeemedAt;
     isGeneric;
+    paymentGatewayOfferNames;
     static createFromServer(e) {
         return new l({
             id: e.id,
@@ -27,6 +28,7 @@ class l extends i.A {
             subscriptionTrial: null != e.subscription_trial ? r.A.createFromServer(e.subscription_trial) : null,
             redeemedAt: null != e.redeemed_at ? new Date(e.redeemed_at) : null,
             isGeneric: e.is_generic ?? !1,
+            paymentGatewayOfferNames: e.payment_gateway_offer_names ?? {},
         });
     }
     constructor(e) {
@@ -41,7 +43,8 @@ class l extends i.A {
             (this.referrer = e.referrer ?? null),
             (this.subscriptionTrial = e.subscriptionTrial ?? null),
             (this.redeemedAt = e.redeemedAt ?? null),
-            (this.isGeneric = e.isGeneric ?? !1));
+            (this.isGeneric = e.isGeneric ?? !1),
+            (this.paymentGatewayOfferNames = e.paymentGatewayOfferNames ?? {}));
     }
     get hasExpired() {
         return null != this.expiresAt && Date.now() > this.expiresAt.getTime();
