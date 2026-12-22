@@ -17,14 +17,14 @@ class a extends Map {
 let u = new a(196606),
     o = 0,
     r = new a(196606),
-    c = new a(196606);
-function s(t, e, n) {
+    s = new a(196606);
+function c(t, e, n) {
     let l = u.get(t) ?? new Map();
     (l.set(e, n), u.set(t, l), o++);
 }
 function d(t) {
     let e = r.get(t);
-    (null != e && c.delete(e), r.delete(t), u.delete(t), o++);
+    (null != e && s.delete(e), r.delete(t), u.delete(t), o++);
 }
 class I extends l.Ay.Store {
     static displayName = "LocalInteractionComponentStateStore";
@@ -41,15 +41,15 @@ class I extends l.Ay.Store {
 }
 let p = new I(i.h, {
     LOGOUT: function () {
-        (u.clear(), r.clear(), c.clear(), o++);
+        (u.clear(), r.clear(), s.clear(), o++);
     },
     QUEUE_INTERACTION_COMPONENT_STATE: function (t) {
         let { messageId: e, nonce: n, componentId: l, state: i } = t;
-        (r.set(e, n), c.set(n, { messageId: e, componentId: l }), s(e, l, i));
+        (r.set(e, n), s.set(n, { messageId: e, componentId: l }), c(e, l, i));
     },
     SET_INTERACTION_COMPONENT_STATE: function (t) {
         let { rootContainerId: e, componentId: n, state: l } = t;
-        s(e, n, l);
+        c(e, n, l);
     },
     MESSAGE_DELETE: function (t) {
         let { id: e } = t;
@@ -64,20 +64,24 @@ let p = new I(i.h, {
     INTERACTION_SUCCESS: function (t) {
         let { nonce: e } = t;
         if (null == e) return !1;
-        let n = c.get(e);
-        if (null == n) return !1;
-        (r.delete(n.messageId), c.delete(e), o++);
+        let n = s.get(e);
+        return null != n && (s.delete(e), r.get(n.messageId) === e && void (r.delete(n.messageId), o++));
     },
     INTERACTION_FAILURE: function (t) {
         let { nonce: e } = t;
         if (null == e) return !1;
-        let n = c.get(e);
-        if (null == n) return !1;
-        !(function (t) {
-            let { componentId: e, messageId: n } = t,
-                l = u.get(n);
-            null == l || !l.has(e) || (l.delete(e), 0 === l.size && u.delete(n), o++);
-        })(n);
+        let n = s.get(e);
+        return (
+            null != n &&
+            (s.delete(e),
+            r.get(n.messageId) === e &&
+                void (r.delete(n.messageId),
+                (function (t) {
+                    let { componentId: e, messageId: n } = t,
+                        l = u.get(n);
+                    null == l || !l.has(e) || (l.delete(e), 0 === l.size && u.delete(n), o++);
+                })(n)))
+        );
     },
     CLEAR_INTERACTION_MODAL_STATE: function (t) {
         let { customId: e } = t;

@@ -287,6 +287,11 @@ let a = {
         neverLoadBeforeConnectionOpen: !0,
     },
     GuildVerificationManager: { actions: ["INVITE_ACCEPT_SUCCESS"], inlineRequire: () => n(474343).A },
+    InteractionTimeoutManager: {
+        actions: ["INTERACTION_QUEUE", "LOGOUT", "APP_STATE_UPDATE", "CONNECTION_RESUMED", "POST_CONNECTION_OPEN"],
+        hasStoreChangeListeners: !0,
+        inlineRequire: () => n(900704).A,
+    },
     InteractionModalManager: {
         actions: [
             "INTERACTION_MODAL_CREATE",

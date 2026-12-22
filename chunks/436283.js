@@ -14,21 +14,26 @@ let _ = 5 * u.A.Millis.MINUTE,
     h = {},
     I = {};
 function p(e) {
+    return e.data.interactionType === r.G.MESSAGE_COMPONENT && e.state === c.m.FAILED;
+}
+function m(e) {
     if (null == e) return !1;
     let t = f[e];
     if (null == t) return !1;
-    (t.onSuccess?.(), m(e));
+    let n = h[e];
+    if (p(t) && (null == n || A[n] !== e)) return !1;
+    (t.onSuccess?.(), g(e));
 }
-function m(e) {
+function g(e) {
     if (null != I[e]) return void delete I[e];
     let t = f[e];
     delete f[e];
     let n = h[e];
-    (null != n && delete A[n],
+    (null != n && A[n] === e && delete A[n],
         delete h[e],
         (I[e] = { insertedAt: Date.now(), nonce: e, messageId: n, interaction: t }));
 }
-class g extends a.Ay.Store {
+class T extends a.Ay.Store {
     initialize() {
         this.waitFor(o.default, d.A);
     }
@@ -45,6 +50,12 @@ class g extends a.Ay.Store {
         }
         return e;
     }
+    getPendingMessageComponentInteraction(e) {
+        let t = f[e],
+            n = h[e];
+        if (t?.data.interactionType === r.G.MESSAGE_COMPONENT && t.state !== c.m.FAILED && null != n && A[n] === e)
+            return t;
+    }
     canQueueInteraction(e, t) {
         let n = A[e];
         return (null == n || null == f[n] || f[n].state === c.m.FAILED) && (null == f[t] || f[t].state === c.m.FAILED);
@@ -53,7 +64,7 @@ class g extends a.Ay.Store {
         return i;
     }
 }
-let T = new g(s.h, {
+let S = new T(s.h, {
     LOGOUT: function () {
         ((f = {}),
             (A = {}),
@@ -78,35 +89,30 @@ let T = new g(s.h, {
     },
     INTERACTION_SUCCESS: function (e) {
         let { nonce: t } = e;
-        p(t);
+        m(t);
     },
     INTERACTION_FAILURE: function (e) {
         let { nonce: t, errorCode: n, errorMessage: i, status: a, reasonCode: s } = e;
         if (null == t) return !1;
         let l = f[t];
-        if (null == l) return !1;
+        if (null == l || p(l)) return !1;
         (l.onFailure?.(n, i, a, s),
             l.data.interactionType === r.G.APPLICATION_COMMAND
-                ? m(t)
+                ? g(t)
                 : (f[t] = { ...l, state: c.m.FAILED, errorCode: n, errorMessage: i, reasonCode: s }));
     },
     MESSAGE_CREATE: function (e) {
         let { message: t } = e;
-        if (null == t.nonce) return !1;
-        {
-            let e = f[t.nonce];
-            if (null == e) return !1;
-            (e.onSuccess?.(), m(t.nonce));
-        }
+        return m(t.nonce);
     },
     CHANNEL_SELECT: function (e) {
         let { channelId: t } = e;
         if (null == d.A.getChannel(t)) return !1;
-        for (let [e, t] of Object.entries(f)) t.state === c.m.FAILED && m(e);
+        for (let [e, t] of Object.entries(f)) t.state === c.m.FAILED && g(e);
     },
     INTERACTION_IFRAME_MODAL_CREATE: function (e) {
         let { application: t, nonce: n, id: r, customId: a, channelId: s } = e;
-        ((i = { applicationId: t.id, interactionId: r, customId: a, channelId: s, modalKey: void 0 }), p(n));
+        ((i = { applicationId: t.id, interactionId: r, customId: a, channelId: s, modalKey: void 0 }), m(n));
     },
     INTERACTION_IFRAME_MODAL_CLOSE: function () {
         i = void 0;
@@ -118,7 +124,7 @@ let T = new g(s.h, {
     },
     INTERACTION_MODAL_CREATE: function (e) {
         let { nonce: t } = e;
-        p(t);
+        m(t);
     },
     EMBEDDED_ACTIVITY_UPDATE_V2: function (e) {
         let t,
@@ -133,7 +139,7 @@ let T = new g(s.h, {
         (null == u ? ((t = h[d.nonce]), (n = f[d.nonce])) : ((t = u.messageId), (n = u.interaction)),
             null != n &&
                 null != t &&
-                (m(d.nonce), null != t && "channelId" in n.data && l.A.deleteMessage(n.data.channelId, t, !0)));
+                (g(d.nonce), null != t && "channelId" in n.data && l.A.deleteMessage(n.data.channelId, t, !0)));
     },
 });
-n.d(t, {}, { Ay: T });
+n.d(t, {}, { Ay: S });
