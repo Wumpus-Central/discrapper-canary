@@ -13,8 +13,8 @@ var i = n(477900),
     f = n(97808),
     A = n(778712),
     I = n(834730),
-    p = n(765178),
-    m = n(43990),
+    m = n(765178),
+    p = n(43990),
     E = n(95477),
     S = n(559106),
     C = n(289873),
@@ -152,21 +152,21 @@ var ec = n(503698),
     eA = n(568602);
 n(46121);
 var eI = n(222358);
-let ep = { mass: 1, tension: 320, friction: 30, clamp: !0 },
-    em = function (e) {
+let em = { mass: 1, tension: 320, friction: 30, clamp: !0 },
+    ep = function (e) {
         let { location: t, memberCount: n, recipientLimit: r, ref: s } = e,
             a = (0, ee.qH)(),
             { enabled: u } = J.useConfig({ location: t }),
             d = (0, o.bG)([k.Ay], () => k.Ay.useReducedMotion),
             [c, h] = l.useState(!1),
             [g, f] = l.useState(!1),
-            [A, p] = l.useState(1.4),
+            [A, m] = l.useState(1.4),
             E = l.useRef(1.4),
             S = l.useRef(null),
             C = l.useRef(null),
             _ = (0, ee.yh)(a) && n >= r && u,
             N = l.useCallback(() => {
-                (p(E.current),
+                (m(E.current),
                     (E.current = Math.min(E.current + 2, 15)),
                     h(!0),
                     f(!0),
@@ -196,7 +196,7 @@ let ep = { mass: 1, tension: 320, friction: 30, clamp: !0 },
             from: { transform: "translateY(16px)", opacity: 0.4 },
             enter: { transform: "translateY(0)", opacity: 1 },
             leave: { transform: "translateY(16px)", opacity: 0 },
-            config: ep,
+            config: em,
         })(
             (e, t) =>
                 t &&
@@ -229,7 +229,7 @@ let ep = { mass: 1, tension: 320, friction: 30, clamp: !0 },
                                     subscriptionTier: eu.pe.TIER_2,
                                     children: (e) => {
                                         let { onClick: t } = e;
-                                        return (0, i.jsx)(m.$, {
+                                        return (0, i.jsx)(p.$, {
                                             variant: "expressive",
                                             size: "sm",
                                             text: en.intl.string((0, ee.o9)(a)),
@@ -410,42 +410,45 @@ function e2(e) {
     let {
             user: t,
             row: n,
-            ariaRowIndex: l,
-            hideDiscriminator: r,
-            comparator: s,
-            mutualGuilds: a,
-            selected: u,
-            checked: d,
-            disabled: c = !1,
-            onClick: h,
-            onMouseEnter: f,
+            ariaRowIndex: r,
+            hideDiscriminator: s,
+            comparator: a,
+            mutualGuilds: u,
+            selected: d,
+            activeCellRef: c,
+            checked: h,
+            disabled: f = !1,
+            onClick: A,
+            onMouseEnter: m,
         } = e,
-        A = (0, o.bG)([e1.A], () => e1.A.getStatus(t.id)),
-        p = (0, eK.rm)(String(t.id));
+        p = (0, o.bG)([e1.A], () => e1.A.getStatus(t.id)),
+        E = (0, eK.rm)(String(t.id)),
+        S = l.useId();
     return (0, i.jsx)("div", {
         role: "row",
-        "aria-rowindex": l,
+        "aria-rowindex": r,
         children: (0, i.jsx)("div", {
             role: "gridcell",
-            id: `user-row-${n}`,
-            "aria-selected": !0 === d,
+            id: S,
+            ref: d ? c : void 0,
+            "aria-selected": !0 === h,
             children: (0, i.jsx)(g.D, {
-                className: eh()(e9.Se, { [e9.r9]: c }),
+                className: eh()(e9.Se, { [e9.r9]: f }),
                 onClick: function () {
-                    h?.(t.id, n);
+                    A?.(t.id, n);
                 },
                 onMouseEnter: function () {
-                    f?.(n);
+                    m?.(n);
                 },
-                ...p,
+                ...E,
                 role: "checkbox",
-                "aria-checked": !0 === d,
-                "aria-disabled": c,
+                "aria-checked": !0 === h,
+                "aria-disabled": f,
                 children: (0, i.jsxs)(eX.A, {
                     align: eX.A.Align.CENTER,
-                    className: eh()(e9.Bc, { [e9.oz]: u }),
+                    className: eh()(e9.Bc, { [e9.oz]: d }),
                     children: [
-                        (0, i.jsx)(eZ.A, { user: t, status: A, className: e9.my }),
+                        (0, i.jsx)(eZ.A, { user: t, status: p, className: e9.my }),
                         (0, i.jsxs)("div", {
                             className: e9.YW,
                             children: [
@@ -455,24 +458,24 @@ function e2(e) {
                                     "aria-hidden": !0,
                                     variant: "body-md/medium",
                                     children:
-                                        null != s && s === t.tag
+                                        null != a && a === t.tag
                                             ? ey.Ay.getName(t)
-                                            : null != s && "" !== s
-                                              ? s
+                                            : null != a && "" !== a
+                                              ? a
                                               : ey.Ay.getName(t),
                                 }),
                                 (0, i.jsxs)(I.E, {
                                     variant: "body-xs/normal",
                                     color: "text-muted",
-                                    className: null != a && a.length > 0 ? e9.dj : void 0,
+                                    className: null != u && u.length > 0 ? e9.dj : void 0,
                                     children: [
                                         (0, i.jsx)(eq.A, {
                                             user: t,
-                                            hideDiscriminator: r,
+                                            hideDiscriminator: s,
                                             className: e9.xK,
                                             forceUsername: !0,
                                         }),
-                                        null != a && a.length > 0
+                                        null != u && u.length > 0
                                             ? (0, i.jsxs)(i.Fragment, {
                                                   children: [
                                                       (0, i.jsx)(e0.A, {
@@ -483,16 +486,16 @@ function e2(e) {
                                                       }),
                                                       (0, i.jsx)(e$.A, {
                                                           className: e9.gP,
-                                                          guilds: a,
+                                                          guilds: u,
                                                           maxGuilds: 3,
                                                           size: eQ.Ay.Sizes.SMOL,
                                                       }),
                                                       (0, i.jsx)("span", {
                                                           className: e9.tz,
                                                           children:
-                                                              1 === a.length
-                                                                  ? a[0].name
-                                                                  : en.intl.format(en.t.E215W7, { count: a.length }),
+                                                              1 === u.length
+                                                                  ? u[0].name
+                                                                  : en.intl.format(en.t.E215W7, { count: u.length }),
                                                       }),
                                                   ],
                                               })
@@ -501,7 +504,7 @@ function e2(e) {
                                 }),
                             ],
                         }),
-                        (0, i.jsx)(eJ.P, { checked: d, disabled: c }),
+                        (0, i.jsx)(eJ.P, { checked: h, disabled: f }),
                     ],
                 }),
             }),
@@ -660,7 +663,7 @@ class ta extends l.PureComponent {
                 : this.hasAnnouncedNoResults || this.announceNoResults());
     }
     announceNoResults = (0, r.debounce)(() => {
-        ((this.hasAnnouncedNoResults = !0), p.O.announce(en.intl.string(en.t.z3yXsY), "polite"));
+        ((this.hasAnnouncedNoResults = !0), m.O.announce(en.intl.string(en.t.z3yXsY), "polite"));
     }, 350);
     syncGridRowCount() {
         let e = this.scrollerRef.current?.getScrollerNode()?.querySelector('[role="grid"]');
@@ -782,7 +785,7 @@ class ta extends l.PureComponent {
         if (null == e || e.isDM()) return;
         let n = this.getRemaining(),
             l = 0 === t.size || n < 0;
-        return (0, i.jsx)(m.$, {
+        return (0, i.jsx)(p.$, {
             variant: "primary",
             text: en.intl.string(en.t.OYkgVk),
             disabled: l,
@@ -848,23 +851,25 @@ class ta extends l.PureComponent {
                 (e.preventDefault(), e.stopPropagation(), r.length > s && this.handleSelect(s));
         }
     }
+    handleActiveCell = (e) => {
+        null == e
+            ? this.searchBarRef.current?.removeAttribute("aria-activedescendant")
+            : this.searchBarRef.current?.setAttribute("aria-activedescendant", e.id);
+    };
     renderSearchBar() {
-        let { query: e, hasFriends: t, selectedUsers: n } = this.props;
-        if (((!t || this.isNotFriends()) && !this.allowNonFriendRecipientPicker()) || this.isPartyFull()) return null;
-        let l = [];
-        n.forEach((e) => {
+        let { query: e, selectedUsers: t } = this.props,
+            n = [];
+        t.forEach((e) => {
             let t = eT.default.getUser(e);
             null != t &&
-                l.push({ id: e, label: ey.Ay.getName(t), icon: { type: "avatar", src: t.getAvatarURL(void 0, 32) } });
+                n.push({ id: e, label: ey.Ay.getName(t), icon: { type: "avatar", src: t.getAvatarURL(void 0, 32) } });
         });
-        let { results: r, selectedRow: s, isLoading: a } = this.props,
-            o = r.length > 0 || a,
-            u = !1;
-        for (let e of n) {
+        let l = !1;
+        for (let e of t) {
             if (ej.A.isFriend(e)) continue;
             let t = eT.default.getUser(e);
             if (null != t && !t.bot) {
-                u = !0;
+                l = !0;
                 break;
             }
         }
@@ -874,15 +879,15 @@ class ta extends l.PureComponent {
                 (0, i.jsx)(E.k, {
                     inputRef: this.searchBarRef,
                     fullWidth: !0,
-                    helperText: en.intl.string(u ? en.t.xHuK72 : en.t.FIHggl),
-                    placeholder: 0 === n.size ? en.intl.string(en.t["5h0QOP"]) : "",
+                    helperText: en.intl.string(l ? en.t.xHuK72 : en.t.FIHggl),
+                    placeholder: 0 === t.size ? en.intl.string(en.t["5h0QOP"]) : "",
                     "aria-label": en.intl.string(en.t["5h0QOP"]),
                     disabled: this.isPartyFull(),
                     value: e,
                     leading: {
                         type: "tags",
                         label: en.intl.string(en.t.kHyiXs),
-                        items: l,
+                        items: n,
                         onRemove: this.handleRemoveUser,
                     },
                     onChange: this.handleQueryChange,
@@ -891,8 +896,7 @@ class ta extends l.PureComponent {
                     "aria-autocomplete": "list",
                     "aria-haspopup": "grid",
                     "aria-controls": e3,
-                    "aria-expanded": o,
-                    "aria-activedescendant": o ? `user-row-${s}` : void 0,
+                    "aria-expanded": !0,
                 }),
                 this.renderAddUsersButton(),
                 (0, i.jsx)(ts, { targetElementRef: this.searchBarRef }),
@@ -904,7 +908,7 @@ class ta extends l.PureComponent {
         return e && (0, ee.yh)(t)
             ? (0, i.jsx)("div", {
                   className: e8.qu,
-                  children: (0, i.jsx)(em, {
+                  children: (0, i.jsx)(ep, {
                       ref: this.nitroUpsellBannerRef,
                       location: e4,
                       memberCount: this.getTotalSelectedMemberCount(),
@@ -913,15 +917,15 @@ class ta extends l.PureComponent {
               })
             : null;
     }
-    renderModalInput() {
-        let e = this.shouldShowPersonLimitCounter(),
-            t = this.renderSearchBar();
-        if (e || null != t)
+    renderModalInput(e) {
+        let t = this.shouldShowPersonLimitCounter(),
+            n = e ? this.renderSearchBar() : null;
+        if (t || null != n)
             return (0, i.jsxs)(i.Fragment, {
                 children: [
-                    e &&
+                    t &&
                         (0, i.jsx)(eC, { memberCount: this.getTotalSelectedMemberCount(), recipientLimit: (0, q.A)() }),
-                    t,
+                    n,
                 ],
             });
     }
@@ -1124,6 +1128,7 @@ class ta extends l.PureComponent {
                 checked: c,
                 disabled: h,
                 selected: t === r,
+                activeCellRef: this.handleActiveCell,
                 onClick: this.handleClick,
                 onMouseEnter: this.focusResult,
             },
@@ -1237,16 +1242,17 @@ class ta extends l.PureComponent {
     render() {
         let { transitionState: e, onClose: t } = this.props;
         if (this.isPartyFull() && this.props.isInNitroCapTreatment) return this.renderNitroCapFullState();
-        let { actionBarInput: n, actions: l } = this.getFooterProps();
+        let { actionBarInput: n, actions: l } = this.getFooterProps(),
+            r = this.getListProps();
         return (0, i.jsx)(d.a, {
             transitionState: e ?? M.ip.ENTERED,
             onClose: async () => await t(),
             title: this.getTitle(),
             subtitle: this.shouldShowPersonLimitCounter() ? void 0 : this.getSubtitle(),
-            input: this.renderModalInput(),
+            input: this.renderModalInput(null != r),
             preview: this.renderNitroUpsellBannerOverlay(),
             actionBarInput: n,
-            listProps: this.getListProps(),
+            listProps: r,
             actions: l ?? [],
             children: this.renderBody(),
         });
@@ -1308,7 +1314,7 @@ class ta extends l.PureComponent {
         (e.forEach((e) => {
             let t = eT.default.getUser(e);
             (null != t &&
-                p.O.announce(en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(t) }), "polite"),
+                m.O.announce(en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(t) }), "polite"),
                 b.removeUser(e));
         }),
             this.forceFocus());
@@ -1339,7 +1345,7 @@ class ta extends l.PureComponent {
             if (s) {
                 if (0 >= e.getRemaining()) {
                     e.shouldShowNitroCapRoadblock() &&
-                        (e.nitroUpsellBannerRef.current?.shake(), p.O.announce(en.intl.string(en.t.KCD0Hp), "polite"));
+                        (e.nitroUpsellBannerRef.current?.shake(), m.O.announce(en.intl.string(en.t.KCD0Hp), "polite"));
                     return;
                 }
                 e.getRemaining() > 0 &&
@@ -1352,7 +1358,7 @@ class ta extends l.PureComponent {
                     }),
                     b.addUser(t),
                     null != d &&
-                        p.O.announce(
+                        m.O.announce(
                             en.intl.formatToPlainString(en.t.iyKU50, { username: ey.Ay.getName(d) }),
                             "polite",
                         ),
@@ -1367,7 +1373,7 @@ class ta extends l.PureComponent {
                 }),
                     b.removeUser(t),
                     null != d &&
-                        p.O.announce(
+                        m.O.announce(
                             en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(d) }),
                             "polite",
                         ));
@@ -1688,15 +1694,15 @@ function tg(e) {
         { showModal: g } = td({ channel: t, subscribeToGlobalHotkey: a, entryPointType: d }),
         f = l.useMemo(() => (o ? [u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK] : []), [o]),
         [A, I] = (0, K.kn)(f),
-        p = l.useCallback(() => {
+        m = l.useCallback(() => {
             (A === u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK && I(et.i.TAKE_ACTION), g());
         }, [g, A, I]);
     return (0, i.jsxs)(i.Fragment, {
         children: [
-            (0, i.jsx)(m.$, {
+            (0, i.jsx)(p.$, {
                 variant: "primary",
                 ...c,
-                onClick: p,
+                onClick: m,
                 buttonRef: h,
                 text: r,
                 "aria-label": r,
