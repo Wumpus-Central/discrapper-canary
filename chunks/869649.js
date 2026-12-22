@@ -8,8 +8,9 @@ n.d(
     t,
     {},
     {
-        q: function (e) {
-            return a.useConfig({ location: e }).enabled;
+        q: function (e, t) {
+            let { enabled: n } = a.useConfig({ location: e }, { autoTrackExposure: t });
+            return t && n;
         },
     },
 );
