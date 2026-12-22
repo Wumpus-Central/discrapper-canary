@@ -20,8 +20,8 @@ n.d(
                     renderIcon: h,
                     text: m,
                     selected: g,
-                    trailing: A,
-                    background: p,
+                    trailing: p,
+                    background: A,
                     showUnread: C = !1,
                     ref: f,
                     "aria-label": E,
@@ -47,7 +47,7 @@ n.d(
                               },
                     className: s()(c.fx, u.iE, { [u.J1]: g }, n),
                     children: [
-                        p,
+                        A,
                         C ? (0, i.jsx)("div", { className: s()(u.gy, u.WS) }) : null,
                         (0, i.jsxs)("div", {
                             className: s()([u.nf, u.ae, l]),
@@ -60,7 +60,7 @@ n.d(
                                     "aria-hidden": !0,
                                     children: m,
                                 }),
-                                A,
+                                p,
                             ],
                         }),
                     ],

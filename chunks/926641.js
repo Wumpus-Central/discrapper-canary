@@ -1,4 +1,4 @@
-n.d(t, { A: () => Z });
+n.d(t, { A: () => q });
 var i = n(477900),
     l = n(582128),
     r = n(855986),
@@ -14,8 +14,8 @@ var i = n(477900),
     A = n(92446),
     I = n(628284),
     m = n(95635),
-    E = n(993077),
-    p = n(194261),
+    p = n(993077),
+    E = n(194261),
     S = n(646514),
     C = n(233545),
     _ = n(497029),
@@ -163,11 +163,11 @@ let w = function (e) {
                         }),
                     ],
                 }),
-            (0, i.jsxs)(E.Z, {
-                type: E.Z.Types.SUCCESS,
+            (0, i.jsxs)(p.Z, {
+                type: p.Z.Types.SUCCESS,
                 className: U.g4,
                 children: [
-                    (0, i.jsx)(p.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
+                    (0, i.jsx)(E.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
                     (0, i.jsx)(g.E, { variant: "body-xs/medium", color: "text-feedback-positive", children: h }),
                 ],
             }),
@@ -237,11 +237,11 @@ function W(e) {
                 }),
             (0, i.jsx)("hr", { className: U.me }),
             (0, i.jsx)(g.E, { variant: "body-xs/normal", color: "text-subtle", children: x.intl.string(x.t.B9JNsl) }),
-            (0, i.jsxs)(E.Z, {
-                type: E.Z.Types.SUCCESS,
+            (0, i.jsxs)(p.Z, {
+                type: p.Z.Types.SUCCESS,
                 className: U.g4,
                 children: [
-                    (0, i.jsx)(p.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
+                    (0, i.jsx)(E.LockIcon, { size: "xxs", color: S.A.colors.TEXT_FEEDBACK_POSITIVE.css }),
                     (0, i.jsx)(g.E, {
                         variant: "body-xs/medium",
                         color: "text-feedback-positive",
@@ -340,7 +340,7 @@ function J(e) {
         })
     );
 }
-function Z(e) {
+function q(e) {
     return (0, h.k)({ channelId: e.channelId })
         ? (0, i.jsx)(J, { ...e })
         : (0, i.jsx)("div", { className: Y.L3, children: (0, i.jsx)($, { ...e }) });

@@ -30,8 +30,8 @@ let i = n(r(911789)),
     c = n(r(292511)),
     d = r(550550),
     f = n(r(542599)),
-    h = n(r(64526)),
-    p = n(r(333840)),
+    p = n(r(64526)),
+    h = n(r(333840)),
     m = n(r(732469)),
     g = r(329454);
 Object.defineProperty(t, "Chrono", {
@@ -79,7 +79,7 @@ function E() {
     let e = x(!1);
     return (
         e.parsers.unshift(new f.default()),
-        e.parsers.unshift(new h.default()),
+        e.parsers.unshift(new p.default()),
         e.parsers.unshift(new o.default()),
         e.parsers.unshift(new m.default()),
         e.parsers.unshift(new _.default()),
@@ -94,7 +94,7 @@ function x(e) {
                 new b.default(!0),
                 new i.default(),
                 new a.default(),
-                new p.default(),
+                new h.default(),
                 new s.default(e),
                 new l.default(),
             ],

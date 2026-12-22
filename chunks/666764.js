@@ -11,8 +11,8 @@ var i = r(209801),
     c = n(r(973280)),
     d = n(r(269274)),
     f = r(472090),
-    h = r(672722),
-    p = r(727522),
+    p = r(672722),
+    h = r(727522),
     m = n(r(252446)),
     g = r(134539),
     y = n(r(901012)),
@@ -66,7 +66,7 @@ function T(e, t) {
     } else e.duration = void 0;
 }
 var C = [],
-    P = function () {
+    S = function () {
         ((this.changed = !1),
             (this.values = C),
             (this.toValues = null),
@@ -79,28 +79,28 @@ var C = [],
             (this.onChange = void 0),
             (this.onRest = []));
     };
-function S(e, t) {
+function P(e, t) {
     (null == t || t > e.length) && (t = e.length);
     for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
     return n;
 }
 var k = function (e, t) {
-    return p.useMemoOne(e, t || [{}]);
+    return h.useMemoOne(e, t || [{}]);
 };
-function A(e) {
+function M(e) {
     for (var t = arguments.length, r = Array(t > 1 ? t - 1 : 0), n = 1; n < t; n++) r[n - 1] = arguments[n];
     return a.is.fun(e) ? e.apply(void 0, r) : e;
 }
-var M = function (e, t) {
+var A = function (e, t) {
         return !0 === e || !!(t && e && (a.is.fun(e) ? e(t) : a.toArray(e).includes(t)));
     },
     R = function (e, t, r) {
         return e && (a.is.fun(e) ? e(t, r) : a.is.arr(e) ? e[t] : o({}, e));
     },
-    O = function (e, t) {
+    I = function (e, t) {
         return !0 === e.default ? e[t] : e.default ? e.default[t] : void 0;
     },
-    I = function (e, t, r) {
+    O = function (e, t, r) {
         (void 0 === t && (t = []), void 0 === r && (r = {}));
         var n = D;
         e.default && !0 !== e.default && (n = Object.keys((e = e.default)));
@@ -113,7 +113,7 @@ var M = function (e, t) {
                             Array.isArray(e) ||
                             (e = (function (e) {
                                 if (e) {
-                                    if ("string" == typeof e) return S(e, void 0);
+                                    if ("string" == typeof e) return P(e, void 0);
                                     var t = Object.prototype.toString.call(e).slice(8, -1);
                                     if (
                                         ("Object" === t && e.constructor && (t = e.constructor.name),
@@ -121,7 +121,7 @@ var M = function (e, t) {
                                     )
                                         return Array.from(e);
                                     if ("Arguments" === t || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(t))
-                                        return S(e, void 0);
+                                        return P(e, void 0);
                                 }
                             })(e))
                         )
@@ -205,7 +205,7 @@ function F(e) {
         : a.is.arr(e)
           ? e.map(F)
           : a.isAnimatedString(e)
-            ? h.createStringInterpolator({ range: [0, 1], output: [e, e] })(1)
+            ? p.createStringInterpolator({ range: [0, 1], output: [e, e] })(1)
             : e;
 }
 function j(e, t) {
@@ -217,15 +217,15 @@ function j(e, t) {
         var u,
             c,
             d = !1,
-            f = M(n.cancel, r);
-        function h() {
-            (i.resumeQueue.add(p), c.cancel(), (u = c.time - a.Globals.now()));
-        }
+            f = A(n.cancel, r);
         function p() {
-            u > 0 ? (i.pauseQueue.add(h), (c = a.Globals.frameLoop.setTimeout(m, u))) : m();
+            (i.resumeQueue.add(h), c.cancel(), (u = c.time - a.Globals.now()));
+        }
+        function h() {
+            u > 0 ? (i.pauseQueue.add(p), (c = a.Globals.frameLoop.setTimeout(m, u))) : m();
         }
         function m() {
-            (i.pauseQueue.delete(h), e <= (i.cancelId || 0) && (f = !0));
+            (i.pauseQueue.delete(p), e <= (i.cancelId || 0) && (f = !0));
             try {
                 s.start(o(o({}, n), {}, { callId: e, delay: u, cancel: f, pause: d }), t);
             } catch (e) {
@@ -234,7 +234,7 @@ function j(e, t) {
         }
         f
             ? m()
-            : ((u = A(n.delay || 0, r)), (d = M(n.pause, r)) ? (i.resumeQueue.add(p), s.pause()) : (s.resume(), p()));
+            : ((u = M(n.delay || 0, r)), (d = A(n.pause, r)) ? (i.resumeQueue.add(h), s.pause()) : (s.resume(), h()));
     });
 }
 var V = function (e, t) {
@@ -243,7 +243,7 @@ var V = function (e, t) {
             : t.some(function (e) {
                     return e.cancelled;
                 })
-              ? $(e)
+              ? W(e)
               : t.every(function (e) {
                       return e.noop;
                   })
@@ -261,21 +261,21 @@ var V = function (e, t) {
     U = function (e, t, r) {
         return (void 0 === r && (r = e.get()), { value: r, finished: t, target: e });
     },
-    $ = function (e, t) {
+    W = function (e, t) {
         return (void 0 === t && (t = e.get()), { value: t, cancelled: !0, target: e });
     };
-function W(e, t) {
+function $(e, t) {
     (null == t || t > e.length) && (t = e.length);
     for (var r = 0, n = Array(t); r < t; r++) n[r] = e[r];
     return n;
 }
 function H(e, t, r, n) {
-    return z.apply(this, arguments);
+    return K.apply(this, arguments);
 }
-function z() {
-    return (z = u(
+function K() {
+    return (K = u(
         l.mark(function e(t, r, n, i) {
-            var s, c, d, f, p;
+            var s, c, d, f, h;
             return l.wrap(function (e) {
                 for (;;)
                     switch ((e.prev = e.next)) {
@@ -296,13 +296,13 @@ function z() {
                                 (c = r.parentId),
                                 (d = r.onRest),
                                 (f = n.asyncTo),
-                                (p = n.promise),
+                                (h = n.promise),
                                 !(!c && t === f && !r.reset))
                             ) {
                                 e.next = 7;
                                 break;
                             }
-                            return e.abrupt("return", p);
+                            return e.abrupt("return", h);
                         case 7:
                             return e.abrupt(
                                 "return",
@@ -317,14 +317,14 @@ function z() {
                                                             return (
                                                                 (n.asyncId = s),
                                                                 (n.asyncTo = t),
-                                                                (m = I(r, ["onRest"])),
+                                                                (m = O(r, ["onRest"])),
                                                                 (v = new Promise(function (e, t) {
                                                                     return ((g = e), (y = t));
                                                                 })),
                                                                 (b = function (e) {
                                                                     return function () {
                                                                         var t = function (e) {
-                                                                            throw (e instanceof G && y(e), e);
+                                                                            throw (e instanceof Y && y(e), e);
                                                                         };
                                                                         try {
                                                                             return e.apply(void 0, arguments).catch(t);
@@ -335,12 +335,12 @@ function z() {
                                                                 }),
                                                                 (_ = function (e) {
                                                                     var t =
-                                                                        (s <= (n.cancelId || 0) && $(i)) ||
+                                                                        (s <= (n.cancelId || 0) && W(i)) ||
                                                                         (s !== n.asyncId && U(i, !1));
                                                                     if (t) throw ((e.result = t), e);
                                                                 }),
                                                                 (w = b(function (e, t) {
-                                                                    var r = new G();
+                                                                    var r = new Y();
                                                                     _(r);
                                                                     var c = a.is.obj(e)
                                                                         ? o({}, e)
@@ -436,7 +436,7 @@ function z() {
                                                                                                                               "string" ==
                                                                                                                               typeof e
                                                                                                                           )
-                                                                                                                              return W(
+                                                                                                                              return $(
                                                                                                                                   e,
                                                                                                                                   void 0,
                                                                                                                               );
@@ -472,7 +472,7 @@ function z() {
                                                                                                                                   t,
                                                                                                                               )
                                                                                                                           )
-                                                                                                                              return W(
+                                                                                                                              return $(
                                                                                                                                   e,
                                                                                                                                   void 0,
                                                                                                                               );
@@ -540,7 +540,7 @@ function z() {
                                                             if (
                                                                 ((e.prev = 14),
                                                                 (e.t0 = e.catch(7)),
-                                                                !(e.t0 instanceof G))
+                                                                !(e.t0 instanceof Y))
                                                             ) {
                                                                 e.next = 20;
                                                                 break;
@@ -555,13 +555,13 @@ function z() {
                                                                 s == n.asyncId &&
                                                                     ((n.asyncId = c),
                                                                     (n.asyncTo = c ? f : void 0),
-                                                                    (n.promise = c ? p : void 0)),
+                                                                    (n.promise = c ? h : void 0)),
                                                                 e.finish(21)
                                                             );
                                                         case 24:
                                                             return (
                                                                 a.is.fun(d) &&
-                                                                    h.batchedUpdates(function () {
+                                                                    p.batchedUpdates(function () {
                                                                         d(E);
                                                                     }),
                                                                 e.abrupt("return", E)
@@ -586,10 +586,10 @@ function z() {
         }),
     )).apply(this, arguments);
 }
-function K(e, t) {
+function z(e, t) {
     ((e.cancelId = t), (e.asyncId = e.asyncTo = e.promise = void 0));
 }
-var G = (function (e) {
+var Y = (function (e) {
         function t() {
             var t;
             return (
@@ -603,7 +603,7 @@ var G = (function (e) {
         }
         return (d(t, e), t);
     })(m(Error)),
-    Y = function (e) {
+    G = function (e) {
         return e instanceof X;
     },
     q = 1,
@@ -627,12 +627,12 @@ var G = (function (e) {
             }),
             (r.to = function () {
                 for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                return h.to(this, t);
+                return p.to(this, t);
             }),
             (r.interpolate = function () {
                 g.deprecateInterpolate();
                 for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
-                return h.to(this, t);
+                return p.to(this, t);
             }),
             (r.addChild = function (e) {
                 (this._children.size || this._attach(), this._children.add(e));
@@ -656,7 +656,7 @@ var G = (function (e) {
                 (void 0 === t && (t = !1), this._emit({ type: "change", parent: this, value: e, idle: t }));
             }),
             (r._onPriorityChange = function (e) {
-                (this.idle || h.frameLoop.start(this), this._emit({ type: "priority", parent: this, priority: e }));
+                (this.idle || p.frameLoop.start(this), this._emit({ type: "priority", parent: this, priority: e }));
             }),
             (r._emit = function (e) {
                 a.each(Array.from(this._children), function (t) {
@@ -687,7 +687,7 @@ var G = (function (e) {
             var n;
             if (
                 (((n = e.call(this) || this).key = void 0),
-                (n.animation = new P()),
+                (n.animation = new S()),
                 (n.queue = void 0),
                 (n._phase = J),
                 (n._state = { pauseQueue: new Set(), resumeQueue: new Set() }),
@@ -722,13 +722,13 @@ var G = (function (e) {
                         if (!u.done) {
                             var d = l ? l[c].lastPosition : s[c],
                                 f = i.immediate,
-                                h = d;
+                                p = d;
                             if (!f) {
-                                if (((h = u.lastPosition), o.tension <= 0)) {
+                                if (((p = u.lastPosition), o.tension <= 0)) {
                                     u.done = !0;
                                     return;
                                 }
-                                var p = (u.elapsedTime += e),
+                                var h = (u.elapsedTime += e),
                                     m = i.fromValues[c],
                                     g =
                                         null != u.v0
@@ -737,9 +737,9 @@ var G = (function (e) {
                                 if (a.is.und(o.duration))
                                     if (o.decay) {
                                         var y = !0 === o.decay ? 0.998 : o.decay,
-                                            v = Math.exp(-(1 - y) * p);
-                                        ((h = m + (g / (1 - y)) * (1 - v)),
-                                            (f = 0.1 > Math.abs(u.lastPosition - h)),
+                                            v = Math.exp(-(1 - y) * h);
+                                        ((p = m + (g / (1 - y)) * (1 - v)),
+                                            (f = 0.1 > Math.abs(u.lastPosition - p)),
                                             (b = g * v));
                                     } else
                                         for (
@@ -752,28 +752,28 @@ var G = (function (e) {
                                                 x = !a.is.und(E),
                                                 T = m == d ? u.v0 > 0 : m < d,
                                                 C = !1,
-                                                P = Math.ceil(e / 1),
-                                                S = 0;
-                                            S < P && !(!(Math.abs(b) > w) && (f = Math.abs(d - h) <= _));
-                                            ++S
+                                                S = Math.ceil(e / 1),
+                                                P = 0;
+                                            P < S && !(!(Math.abs(b) > w) && (f = Math.abs(d - p) <= _));
+                                            ++P
                                         ) {
-                                            x && (h == d || h > d == T) && ((b = -b * E), (h = d));
+                                            x && (p == d || p > d == T) && ((b = -b * E), (p = d));
                                             var k =
-                                                (-(1e-6 * o.tension) * (h - d) + -(0.001 * o.friction) * b) / o.mass;
-                                            ((b += +k), (h += +b));
+                                                (-(1e-6 * o.tension) * (p - d) + -(0.001 * o.friction) * b) / o.mass;
+                                            ((b += +k), (p += +b));
                                         }
                                 else {
-                                    var A = o.progress || 0;
-                                    (o.duration <= 0 ? (A = 1) : (A += (1 - A) * Math.min(1, p / o.duration)),
-                                        (b = ((h = m + o.easing(A) * (d - m)) - u.lastPosition) / e),
-                                        (f = 1 == A));
+                                    var M = o.progress || 0;
+                                    (o.duration <= 0 ? (M = 1) : (M += (1 - M) * Math.min(1, h / o.duration)),
+                                        (b = ((p = m + o.easing(M) * (d - m)) - u.lastPosition) / e),
+                                        (f = 1 == M));
                                 }
                                 ((u.lastVelocity = b),
-                                    Number.isNaN(h) && (console.warn("Got NaN while animating:", t), (f = !0)));
+                                    Number.isNaN(p) && (console.warn("Got NaN while animating:", t), (f = !0)));
                             }
                             (l && !l[c].done && (f = !1),
                                 f ? (u.done = !0) : (r = !1),
-                                u.setValue(h, o.round) && (n = !0));
+                                u.setValue(p, o.round) && (n = !0));
                         }
                     }),
                     r ? this.finish() : n && this._onChange(this.get()),
@@ -786,7 +786,7 @@ var G = (function (e) {
             (n.set = function (e) {
                 var t = this;
                 return (
-                    h.batchedUpdates(function () {
+                    p.batchedUpdates(function () {
                         if ((t._focus(e), t._set(e) && !t.is(Q))) return t._onChange(t.get(), !0);
                         t._stop();
                     }),
@@ -815,7 +815,7 @@ var G = (function (e) {
                     var r = this.animation;
                     (!r.config.decay && a.is.und(e) && (e = r.to),
                         a.is.und(e) || this._set(e),
-                        h.batchedUpdates(function () {
+                        p.batchedUpdates(function () {
                             (!r.changed && ((r.changed = !0), r.onStart && r.onStart(t)), t._stop());
                         }));
                 }
@@ -865,9 +865,9 @@ var G = (function (e) {
                 var t = this;
                 return (
                     this.is(et) ||
-                        (K(this._state, this._lastCallId),
+                        (z(this._state, this._lastCallId),
                         this._focus(this.get()),
-                        h.batchedUpdates(function () {
+                        p.batchedUpdates(function () {
                             return t._stop(e);
                         })),
                     this
@@ -927,7 +927,7 @@ var G = (function (e) {
                 var r = this,
                     n = this._defaultProps,
                     i = function (t) {
-                        var r = O(e, t);
+                        var r = I(e, t);
                         (a.is.und(r) || (n[t] = r), n[t] && (e[t] = n[t]));
                     };
                 (i("cancel"), i("pause"));
@@ -950,24 +950,24 @@ var G = (function (e) {
                 });
             }),
             (n._merge = function (e, t, r) {
-                if (t.cancel) return (this.stop(!0), r($(this)));
+                if (t.cancel) return (this.stop(!0), r(W(this)));
                 var n = this.key,
                     i = this.animation,
                     s = this._defaultProps,
                     l = !a.is.und(e.to),
                     u = !a.is.und(e.from);
                 if (l || u)
-                    if (!(t.callId > this._lastToId)) return r($(this));
+                    if (!(t.callId > this._lastToId)) return r(W(this));
                     else this._lastToId = t.callId;
                 var c = function (e) {
                         return a.is.und(t[e]) ? s[e] : t[e];
                     },
                     d = ei(c("onDelayEnd"), n);
-                (d && d(t, this), t.default && I(t, ["pause", "cancel"], s));
-                var p = i.to,
+                (d && d(t, this), t.default && O(t, ["pause", "cancel"], s));
+                var h = i.to,
                     m = i.from,
                     g = e.to,
-                    y = void 0 === g ? p : g,
+                    y = void 0 === g ? h : g,
                     v = e.from,
                     b = void 0 === v ? m : v;
                 if ((u && !l && (y = b), t.reverse)) {
@@ -976,17 +976,17 @@ var G = (function (e) {
                 }
                 var w = !a.isEqual(b, m);
                 w && (i.from = b);
-                var x = !a.isEqual(y, p);
+                var x = !a.isEqual(y, h);
                 x && this._focus(y);
                 var C = a.getFluidConfig(y),
-                    P = a.getFluidConfig(b);
-                P && (b = P.get());
-                var S = a.is.arr(t.to) || a.is.fun(t.to),
+                    S = a.getFluidConfig(b);
+                S && (b = S.get());
+                var P = a.is.arr(t.to) || a.is.fun(t.to),
                     k = i.config,
                     R = k.decay,
-                    O = k.velocity;
+                    I = k.velocity;
                 t.config &&
-                    !S &&
+                    !P &&
                     (function (e, t, r) {
                         for (var n in (r && (T((r = o({}, r)), t), (t = o(o({}, r), t))),
                         T(e, t),
@@ -1001,56 +1001,56 @@ var G = (function (e) {
                             l < 0 && (l = 0),
                             (e.tension = Math.pow((2 * Math.PI) / s, 2) * i),
                             (e.friction = (4 * Math.PI * l * i) / s));
-                    })(k, A(t.config, n), t.config !== s.config ? A(s.config, n) : void 0);
+                    })(k, M(t.config, n), t.config !== s.config ? M(s.config, n) : void 0);
                 var D = f.getAnimated(this);
                 if (!D || a.is.und(y)) return r(U(this, !0));
-                var L = a.is.und(t.reset) ? u && !t.default : !a.is.und(b) && M(t.reset, n),
+                var L = a.is.und(t.reset) ? u && !t.default : !a.is.und(b) && A(t.reset, n),
                     N = L ? b : this.get(),
                     j = F(y),
                     V = a.is.num(j) || a.is.arr(j) || a.isAnimatedString(j),
-                    W = !S && (!V || M(s.immediate || t.immediate, n));
+                    $ = !P && (!V || A(s.immediate || t.immediate, n));
                 if (x)
-                    if (W) D = this._updateNode(j);
+                    if ($) D = this._updateNode(j);
                     else {
-                        var z = this._getNodeType(y);
-                        if (z !== D.constructor)
+                        var K = this._getNodeType(y);
+                        if (K !== D.constructor)
                             throw Error(
                                 "Cannot animate between " +
                                     D.constructor.name +
                                     " and " +
-                                    z.name +
+                                    K.name +
                                     ', as the "to" prop suggests',
                             );
                     }
-                var K = D.constructor,
-                    G = !!C,
-                    Y = !1;
-                if (!G) {
+                var z = D.constructor,
+                    Y = !!C,
+                    G = !1;
+                if (!Y) {
                     var q = L || (this.is(J) && w);
-                    ((x || q) && (G = !(Y = a.isEqual(F(N), j))),
-                        (a.isEqual(k.decay, R) && a.isEqual(k.velocity, O)) || (G = !0));
+                    ((x || q) && (Y = !(G = a.isEqual(F(N), j))),
+                        (a.isEqual(k.decay, R) && a.isEqual(k.velocity, I)) || (Y = !0));
                 }
-                if ((Y && this.is(Q) && (i.changed && !L ? (G = !0) : G || this._stop()), !S)) {
-                    ((G || a.getFluidConfig(p)) &&
+                if ((G && this.is(Q) && (i.changed && !L ? (Y = !0) : Y || this._stop()), !P)) {
+                    ((Y || a.getFluidConfig(h)) &&
                         ((i.values = D.getPayload()),
-                        (i.toValues = C ? null : K == f.AnimatedString ? [1] : a.toArray(j))),
-                        (i.immediate = W),
+                        (i.toValues = C ? null : z == f.AnimatedString ? [1] : a.toArray(j))),
+                        (i.immediate = $),
                         (i.onStart = ei(c("onStart"), n)),
                         (i.onChange = ei(c("onChange"), n)));
                     var X = i.onRest,
                         ee = L && !t.onRest ? X[0] || a.noop : ea(ei(c("onRest"), n), this);
-                    if (G) {
+                    if (Y) {
                         i.onRest = [ee, ea(r, this)];
                         var et = +!L;
                         et < X.length &&
-                            h.batchedUpdates(function () {
+                            p.batchedUpdates(function () {
                                 for (; et < X.length; et++) X[et]();
                             });
                     } else (L || t.onRest) && (i.onRest[0] = ee);
                 }
                 var er = ei(c("onProps"), n);
-                if ((er && er(t, this), L && D.setValue(N), S)) r(H(t.to, t, this._state, this));
-                else if (G) (L && (this._phase = Z), this._reset(), this._start());
+                if ((er && er(t, this), L && D.setValue(N), P)) r(H(t.to, t, this._state, this));
+                else if (Y) (L && (this._phase = Z), this._reset(), this._start());
                 else if (this.is(Q) && !x) i.onRest.push(ea(r, this));
                 else {
                     let e = B(this, N),
@@ -1064,7 +1064,7 @@ var G = (function (e) {
                     var r = a.getFluidConfig(t.to);
                     (r && r.removeChild(this), (t.to = e));
                     var n = 0;
-                    ((r = a.getFluidConfig(e)) && (r.addChild(this), Y(e) && (n = (e.priority || 0) + 1)),
+                    ((r = a.getFluidConfig(e)) && (r.addChild(this), G(e) && (n = (e.priority || 0) + 1)),
                         (this.priority = n));
                 }
             }),
@@ -1096,7 +1096,7 @@ var G = (function (e) {
                 this.is(Q) ||
                     ((this._phase = Q),
                     e.prototype._start.call(this),
-                    h.skipAnimation ? this.finish() : h.frameLoop.start(this));
+                    p.skipAnimation ? this.finish() : p.frameLoop.start(this));
             }),
             (n._stop = function (e) {
                 if ((this.resume(), this.is(Q))) {
@@ -1152,7 +1152,7 @@ var ea = function (e, t) {
     var r = t.animation.to;
     return e
         ? function (n) {
-              if (n) e($(t));
+              if (n) e(W(t));
               else {
                   var i = F(r),
                       o = F(t.get());
@@ -1163,7 +1163,7 @@ var ea = function (e, t) {
 };
 function eo(e, t, r) {
     (void 0 === t && (t = e.loop), void 0 === r && (r = e.to));
-    var n = A(t);
+    var n = M(t);
     if (n) {
         var i = !0 !== n && N(n),
             s = (i || e).reverse,
@@ -1245,7 +1245,7 @@ var eu = ["onStart", "onChange", "onRest"],
                     (this.each(function (e) {
                         return e.stop();
                     }),
-                        K(this._state, this._lastAsyncId));
+                        z(this._state, this._lastAsyncId));
                 else {
                     var t = this.springs;
                     a.each(a.toArray(e), function (e) {
@@ -1325,7 +1325,7 @@ var eu = ["onStart", "onChange", "onRest"],
             }),
             (t.onParentChange = function (e) {
                 "change" == e.type &&
-                    (this._active[e.idle ? "delete" : "add"](e.parent), h.frameLoop.onFrame(this._onFrame));
+                    (this._active[e.idle ? "delete" : "add"](e.parent), p.frameLoop.onFrame(this._onFrame));
             }),
             c(e, [
                 {
@@ -1386,13 +1386,13 @@ function ef(e, t) {
                                       pause: a.noop,
                                       resume: a.noop,
                                       start: function (e, r) {
-                                          if (((e.onRest = s), e.cancel)) a.is.und(O(e, "cancel")) || K(c, e.callId);
+                                          if (((e.onRest = s), e.cancel)) a.is.und(I(e, "cancel")) || z(c, e.callId);
                                           else r(H(l, e, c, t));
                                       },
                                   },
                               }),
                           )
-                        : r.keys || !0 !== r.cancel || K(c, t._lastAsyncId),
+                        : r.keys || !0 !== r.cancel || z(c, t._lastAsyncId),
                     Promise.all(u).then(function (a) {
                         var s = V(t, a);
                         if (o && s.finished && !(n && s.noop)) {
@@ -1408,7 +1408,7 @@ function ef(e, t) {
         return V(e, t);
     });
 }
-function eh(e, t) {
+function ep(e, t) {
     var r = o({}, e.springs);
     return (
         t &&
@@ -1422,7 +1422,7 @@ function eh(e, t) {
         r
     );
 }
-function ep(e, t) {
+function eh(e, t) {
     a.each(t, function (t, r) {
         e.springs[r] || ((e.springs[r] = t), t.addChild(e));
     });
@@ -1541,14 +1541,14 @@ function eE(e, t, r) {
                 ctrls: [],
                 queue: [],
                 flush: function (e, t) {
-                    var r = eh(e, t);
+                    var r = ep(e, t);
                     return !(l.current > 0) ||
                         c.queue.length ||
                         Object.keys(r).some(function (t) {
                             return !e.springs[t];
                         })
                         ? new Promise(function (n) {
-                              (ep(e, r),
+                              (eh(e, r),
                                   c.queue.push(function () {
                                       n(ef(e, t));
                                   }),
@@ -1560,30 +1560,30 @@ function eE(e, t, r) {
         })[0],
         d = s.useRef(),
         f = [].concat(c.ctrls),
-        h = [],
-        p = a.usePrev(e) || 0,
-        m = f.slice(e, p);
+        p = [],
+        h = a.usePrev(e) || 0,
+        m = f.slice(e, h);
     function g(e, r) {
         for (var i = e; i < r; i++) {
             var o = f[i] || (f[i] = new ed(null, c.flush)),
                 s = n ? n(i, o) : t[i];
             s &&
-                ((s = h[i] =
+                ((s = p[i] =
                     (function (e) {
                         var t = es(e);
-                        return (a.is.und(t.default) && (t.default = I(t, [!0 === t.immediate && "immediate"])), t);
+                        return (a.is.und(t.default) && (t.default = O(t, [!0 === t.immediate && "immediate"])), t);
                     })(s)),
                 0 == i && ((d.current = s.ref), (s.ref = void 0)));
         }
     }
     (k(
         function () {
-            ((f.length = e), g(p, e));
+            ((f.length = e), g(h, e));
         },
         [e],
     ),
         k(function () {
-            g(0, Math.min(p, e));
+            g(0, Math.min(h, e));
         }, r));
     var y = s.useMemo(function () {
             return ew.create(function () {
@@ -1591,7 +1591,7 @@ function eE(e, t, r) {
             });
         }, []),
         v = f.map(function (e, t) {
-            return eh(e, h[t]);
+            return ep(e, p[t]);
         }),
         b = e_();
     (i.useLayoutEffect(function () {
@@ -1606,8 +1606,8 @@ function eE(e, t, r) {
                 return e.dispose();
             }),
             a.each(f, function (e, t) {
-                (ep(e, v[t]), e.start({ default: b }));
-                var r = h[t];
+                (eh(e, v[t]), e.start({ default: b }));
+                var r = p[t];
                 r && (d.current ? e.queue.push(r) : e.start(r));
             }));
     }),
@@ -1653,7 +1653,7 @@ function eT(e, t, r) {
     ) {
         var l = s[1];
         return (
-            (s[1] = p.useCallbackOne(function (e) {
+            (s[1] = h.useCallbackOne(function (e) {
                 var t = a.is.obj(e) && e.reverse;
                 return l(function (r, n) {
                     var i = R(e, r, n),
@@ -1667,18 +1667,18 @@ function eT(e, t, r) {
     return s[0];
 }
 var eC = "mount",
-    eP = "enter",
-    eS = "update",
+    eS = "enter",
+    eP = "update",
     ek = "leave";
-function eA(e, t, r) {
+function eM(e, t, r) {
     var n,
         l,
         u,
         c,
         d,
         f = t.ref,
-        h = t.reset,
-        p = t.sort,
+        p = t.reset,
+        h = t.sort,
         m = t.trail,
         g = void 0 === m ? 0 : m,
         y = t.expires,
@@ -1691,7 +1691,7 @@ function eA(e, t, r) {
             (d = void 0 === (c = l.keys) ? u : c),
             a.is.und(d) ? n : a.is.fun(d) ? n.map(d) : a.toArray(d)),
         E = s.useRef(null),
-        x = h ? null : E.current;
+        x = p ? null : E.current;
     (i.useLayoutEffect(function () {
         E.current = _;
     }),
@@ -1719,39 +1719,39 @@ function eA(e, t, r) {
             ~e ? ((C = _.indexOf(n)), (_[C] = o(o({}, n), {}, { item: b[e] }))) : t.leave && _.splice(++C, 0, n);
         });
     }
-    a.is.fun(p) &&
+    a.is.fun(h) &&
         _.sort(function (e, t) {
-            return p(e.item, t.item);
+            return h(e.item, t.item);
         });
-    var P = -g,
-        S = a.useForceUpdate(),
-        k = I(t),
-        M = new Map();
+    var S = -g,
+        P = a.useForceUpdate(),
+        k = O(t),
+        A = new Map();
     a.each(_, function (e, r) {
         var n,
             i,
             s = e.key,
             l = e.phase;
-        if (l == eC) ((n = t.enter), (i = eP));
+        if (l == eC) ((n = t.enter), (i = eS));
         else {
             var u = 0 > w.indexOf(s);
             if (l != ek)
                 if (u) ((n = t.leave), (i = ek));
                 else {
                     if (!(n = t.update)) return;
-                    i = eS;
+                    i = eP;
                 }
             else {
                 if (u) return;
-                ((n = t.enter), (i = eP));
+                ((n = t.enter), (i = eS));
             }
         }
-        if (((n = A(n, e.item, r)), !(n = a.is.obj(n) ? N(n) : { to: n }).config)) {
+        if (((n = M(n, e.item, r)), !(n = a.is.obj(n) ? N(n) : { to: n }).config)) {
             var c = t.config || k.config;
-            n.config = A(c, e.item, r);
+            n.config = M(c, e.item, r);
         }
-        var d = o(o({}, k), {}, { delay: (P += g), reset: !1 }, n);
-        i == eP && a.is.und(d.from) && (d.from = A(a.is.und(t.initial) || x ? t.from : t.initial, e.item, r));
+        var d = o(o({}, k), {}, { delay: (S += g), reset: !1 }, n);
+        i == eS && a.is.und(d.from) && (d.from = M(a.is.und(t.initial) || x ? t.from : t.initial, e.item, r));
         var f = d.onRest;
         d.onRest = d.onNoopRest = function (e) {
             var t = E.current,
@@ -1759,7 +1759,7 @@ function eA(e, t, r) {
                     return e.key === s;
                 });
             if (r) {
-                if ((a.is.fun(f) && !0 !== e.noop && f(e, r), e.cancelled && r.phase != eS)) {
+                if ((a.is.fun(f) && !0 !== e.noop && f(e, r), e.cancelled && r.phase != eP)) {
                     r.phase = l;
                     return;
                 }
@@ -1768,11 +1768,11 @@ function eA(e, t, r) {
                         return e.ctrl.idle;
                     });
                     if (r.phase == ek) {
-                        var i = A(v, r.item);
+                        var i = M(v, r.item);
                         if (!1 !== i) {
                             var o = !0 === i ? 0 : i;
                             if (((r.expired = !0), !n && o > 0)) {
-                                o <= 0x7fffffff && (r.expirationId = setTimeout(S, o));
+                                o <= 0x7fffffff && (r.expirationId = setTimeout(P, o));
                                 return;
                             }
                         }
@@ -1781,12 +1781,12 @@ function eA(e, t, r) {
                         t.some(function (e) {
                             return e.expired;
                         }) &&
-                        S();
+                        P();
                 }
             }
         };
-        var h = eh(e.ctrl, d);
-        M.set(e, { phase: i, springs: h, payload: d });
+        var p = ep(e.ctrl, d);
+        A.set(e, { phase: i, springs: p, payload: d });
     });
     var R = e_();
     i.useLayoutEffect(
@@ -1797,7 +1797,7 @@ function eA(e, t, r) {
         },
         [R],
     );
-    var O = s.useMemo(function () {
+    var I = s.useMemo(function () {
         return ew.create(function () {
             return E.current.map(function (e) {
                 return e.ctrl;
@@ -1805,29 +1805,29 @@ function eA(e, t, r) {
         });
     }, []);
     (s.useImperativeHandle(f, function () {
-        return O;
+        return I;
     }),
         i.useLayoutEffect(
             function () {
-                a.each(M, function (e, t) {
+                a.each(A, function (e, t) {
                     var r = e.phase,
                         n = e.springs,
                         i = e.payload;
-                    (ep(t.ctrl, n),
+                    (eh(t.ctrl, n),
                         R.cancel ||
                             ((t.phase = r),
-                            r == eP && t.ctrl.start({ default: R }),
+                            r == eS && t.ctrl.start({ default: R }),
                             t.ctrl[f ? "update" : "start"](i)));
                 });
             },
-            h ? void 0 : r,
+            p ? void 0 : r,
         ));
     var D = function (e) {
         return s.createElement(
             s.Fragment,
             null,
             _.map(function (t, r) {
-                var n = e(o({}, (M.get(t) || t.ctrl).springs), t.item, t, r);
+                var n = e(o({}, (A.get(t) || t.ctrl).springs), t.item, t, r);
                 return n && n.type
                     ? s.createElement(
                           n.type,
@@ -1837,9 +1837,9 @@ function eA(e, t, r) {
             }),
         );
     };
-    return 3 == arguments.length ? [D, O.start, O.stop] : D;
+    return 3 == arguments.length ? [D, I.start, I.stop] : D;
 }
-var eM = (function (e) {
+var eA = (function (e) {
     function t(t, r) {
         (((n = e.call(this) || this).source = t),
             (n.key = void 0),
@@ -1876,14 +1876,14 @@ var eM = (function (e) {
         (r._start = function () {
             ((this.idle = !1),
                 e.prototype._start.call(this),
-                h.skipAnimation ? ((this.idle = !0), this.advance()) : h.frameLoop.start(this));
+                p.skipAnimation ? ((this.idle = !0), this.advance()) : p.frameLoop.start(this));
         }),
         (r._attach = function () {
             var e = this,
                 t = !0,
                 r = 1;
             (a.each(a.toArray(this.source), function (n) {
-                (Y(n) && (n.idle || (t = !1), (r = Math.max(r, n.priority + 1))), n.addChild(e));
+                (G(n) && (n.idle || (t = !1), (r = Math.max(r, n.priority + 1))), n.addChild(e));
             }),
                 (this.priority = r),
                 t || (this._reset(), this._start()));
@@ -1922,7 +1922,7 @@ var eM = (function (e) {
 (a.Globals.assign({
     createStringInterpolator: b.createStringInterpolator,
     to: function (e, t) {
-        return new eM(e, t);
+        return new eA(e, t);
     },
 }),
     Object.keys(_).forEach(function (e) {
@@ -1952,10 +1952,10 @@ var eM = (function (e) {
             return a.createInterpolator;
         },
     }),
-    (t.BailSignal = G),
+    (t.BailSignal = Y),
     (t.Controller = ed),
     (t.FrameValue = X),
-    (t.Interpolation = eM),
+    (t.Interpolation = eA),
     (t.Spring = function (e) {
         return (0, e.children)(ex(y(e, ["children"])));
     }),
@@ -1976,17 +1976,17 @@ var eM = (function (e) {
         var t = e.items,
             r = e.children,
             n = y(e, ["items", "children"]);
-        return s.createElement(s.Fragment, null, eA(t, n)(r));
+        return s.createElement(s.Fragment, null, eM(t, n)(r));
     }),
     (t.config = w),
     (t.inferTo = N),
     (t.interpolate = function (e) {
         for (var t = arguments.length, r = Array(t > 1 ? t - 1 : 0), n = 1; n < t; n++) r[n - 1] = arguments[n];
-        return (g.deprecateInterpolate(), new eM(e, r));
+        return (g.deprecateInterpolate(), new eA(e, r));
     }),
     (t.to = function (e) {
         for (var t = arguments.length, r = Array(t > 1 ? t - 1 : 0), n = 1; n < t; n++) r[n - 1] = arguments[n];
-        return new eM(e, r);
+        return new eA(e, r);
     }),
     (t.update = function () {
         return a.Globals.frameLoop.advance();
@@ -2039,4 +2039,4 @@ var eM = (function (e) {
     (t.useSpring = ex),
     (t.useSprings = eE),
     (t.useTrail = eT),
-    (t.useTransition = eA));
+    (t.useTransition = eM));

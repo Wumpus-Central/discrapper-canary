@@ -1,8 +1,8 @@
 i.r(t);
 var s = i(477900);
 i(582128);
-var n = i(646514),
-    r = i(996682),
+var l = i(646514),
+    n = i(996682),
     a = i(27989);
 i.d(
     t,
@@ -12,21 +12,21 @@ i.d(
             let {
                     size: t = "md",
                     width: i,
-                    height: l,
-                    secondaryColor: o = "transparent",
-                    secondaryColorClass: c = "",
-                    color: d = n.A.colors.INTERACTIVE_ICON_DEFAULT,
+                    height: r,
+                    secondaryColor: c = "transparent",
+                    secondaryColorClass: o = "",
+                    color: d = l.A.colors.INTERACTIVE_ICON_DEFAULT,
                     colorClass: u = "",
                     ...m
                 } = e,
                 g = (0, a.J)(t),
                 T = g?.width ?? i,
-                E = g?.height ?? l;
+                x = g?.height ?? r;
             return (0, s.jsxs)("svg", {
-                ...(0, r.A)(m),
+                ...(0, n.A)(m),
                 xmlns: "http://www.w3.org/2000/svg",
                 width: T,
-                height: E,
+                height: x,
                 fill: "none",
                 viewBox: "0 0 24 24",
                 children: [
@@ -34,8 +34,8 @@ i.d(
                         cx: "12",
                         cy: "12",
                         r: "10",
-                        fill: "string" == typeof o ? o : o.css,
-                        className: c,
+                        fill: "string" == typeof c ? c : c.css,
+                        className: o,
                     }),
                     (0, s.jsx)("path", {
                         fill: "string" == typeof d ? d : d.css,

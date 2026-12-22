@@ -1,8 +1,8 @@
 var l = n(536637),
     r = n.n(l),
     a = n(315069),
-    i = n(856383),
-    s = n(661191),
+    s = n(856383),
+    i = n(661191),
     E = n(652215);
 function u(e) {
     if (e === E.F_X.ALL) return E.GaG.ALL;
@@ -39,7 +39,7 @@ function u(e) {
     else if (e <= E.F_X.GUILD_MEMBER_VERIFICATION_UPDATE) return E.GaG.GUILD_MEMBER_VERIFICATION;
     else if (e <= E.F_X.GUILD_PROFILE_UPDATE) return E.GaG.GUILD_PROFILE;
     else if (e <= E.F_X.GUILD_MIGRATE_BYPASS_SLOWMODE_PERMISSION) return E.GaG.GUILD;
-    return (i.A.captureMessage(`Unknown target type for: ${e}`), E.GaG.UNKNOWN);
+    return (s.A.captureMessage(`Unknown target type for: ${e}`), E.GaG.UNKNOWN);
 }
 function o(e) {
     switch (e) {
@@ -148,7 +148,7 @@ class c extends a.A {
             (this.action = e.action),
             (this.actionType = o(this.action)),
             (this.targetId = e.targetId),
-            (this.timestampStart = e.timestampStart ?? r()(s.default.extractTimestamp(this.id))),
+            (this.timestampStart = e.timestampStart ?? r()(i.default.extractTimestamp(this.id))),
             (this.timestampEnd = e.timestampEnd ?? this.timestampStart),
             (this.userId = e.userId),
             (this.changes = e.changes ?? []),

@@ -1,12 +1,12 @@
 i.d(t, { s: () => g, A: () => T });
 var s = i(477900);
 i(582128);
-var n = i(503698),
-    r = i.n(n),
+var l = i(503698),
+    n = i.n(l),
     a = i(104510),
-    l = i(179866),
-    o = i(926268),
-    c = i(534514),
+    r = i(179866),
+    c = i(926268),
+    o = i(534514),
     d = i(834730),
     u = i(146587),
     m = i(778072);
@@ -15,19 +15,19 @@ let g = [
     {
         icon: function (e) {
             let { className: t } = e;
-            return (0, s.jsx)("img", { className: r()(t, m.Dp), src: "/assets/185ece790f20d870.svg", alt: "" });
+            return (0, s.jsx)("img", { className: n()(t, m.Dp), src: "/assets/185ece790f20d870.svg", alt: "" });
         },
         getText: () => u.intl.string(u.t.hjQuV2),
     },
-    { icon: l.ShieldUserIcon, getText: () => u.intl.string(u.t["2RUcaM"]) },
-    { icon: o.HeartIcon, getText: () => u.intl.string(u.t.bJoZKV) },
+    { icon: r.ShieldUserIcon, getText: () => u.intl.string(u.t["2RUcaM"]) },
+    { icon: c.HeartIcon, getText: () => u.intl.string(u.t.bJoZKV) },
 ];
 function T(e) {
     let { className: t } = e;
     return (0, s.jsxs)("div", {
-        className: r()(m.iE, t),
+        className: n()(m.iE, t),
         children: [
-            (0, s.jsx)(c.D, { className: m.R_, variant: "heading-xxl/semibold", children: u.intl.string(u.t.IzKs3o) }),
+            (0, s.jsx)(o.D, { className: m.R_, variant: "heading-xxl/semibold", children: u.intl.string(u.t.IzKs3o) }),
             (0, s.jsx)("div", {
                 className: m.kR,
                 children: g.map((e, t) => {

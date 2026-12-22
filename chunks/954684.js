@@ -1,4 +1,4 @@
-e.exports = {
+g.exports = {
     kL: "container_gvfMl6",
     Su: "gameImage_gvfMl6",
     w1: "imageDecoration_gvfMl6",

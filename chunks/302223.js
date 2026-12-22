@@ -25,7 +25,7 @@ n.d(
                 I = (0, a.G)(t?.state);
             if (null == t) return null;
             let { emoji: m } = t,
-                E = null != I && "" !== I ? I : d;
+                p = null != I && "" !== I ? I : d;
             return (0, i.jsxs)("div", {
                 className: r()(o.__invalid_container, n),
                 children: [
@@ -33,11 +33,11 @@ n.d(
                         ? null
                         : (0, i.jsx)(s.A, {
                               emoji: m,
-                              className: r()(o.Z, l, null != c ? { [c]: null == E || "" === E } : null),
+                              className: r()(o.Z, l, null != c ? { [c]: null == p || "" === p } : null),
                               animate: h,
                               hideTooltip: g,
                           }),
-                    null != E && E.length > 0 ? (0, i.jsx)("span", { className: u, children: E }) : null,
+                    null != p && p.length > 0 ? (0, i.jsx)("span", { className: u, children: p }) : null,
                     A,
                 ],
             });

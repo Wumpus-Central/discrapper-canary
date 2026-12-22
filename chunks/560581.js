@@ -29,20 +29,20 @@ r.d(
                     ((0, i.wt)(e) === r || s) && e.stopImmediatePropagation();
                 },
                 u = (t) => {
-                    ((0, i.wt)(t) === r || s) && (t.stopImmediatePropagation(), e || s || ((s = !0), (0, n.e)(r), h()));
+                    ((0, i.wt)(t) === r || s) && (t.stopImmediatePropagation(), e || s || ((s = !0), (0, n.e)(r), p()));
                 },
                 d = (t) => {
                     ((0, i.wt)(t) === e || s) && t.stopImmediatePropagation();
                 },
                 f = (t) => {
-                    ((0, i.wt)(t) === e || s) && (t.stopImmediatePropagation(), s || ((s = !0), (0, n.e)(r), h()));
+                    ((0, i.wt)(t) === e || s) && (t.stopImmediatePropagation(), s || ((s = !0), (0, n.e)(r), p()));
                 };
             (t.addEventListener("blur", l, !0),
                 t.addEventListener("focusout", u, !0),
                 t.addEventListener("focusin", f, !0),
                 t.addEventListener("focus", d, !0));
-            let h = () => {
-                    (cancelAnimationFrame(p),
+            let p = () => {
+                    (cancelAnimationFrame(h),
                         t.removeEventListener("blur", l, !0),
                         t.removeEventListener("focusout", u, !0),
                         t.removeEventListener("focusin", f, !0),
@@ -50,8 +50,8 @@ r.d(
                         (c = !1),
                         (s = !1));
                 },
-                p = requestAnimationFrame(h);
-            return h;
+                h = requestAnimationFrame(p);
+            return p;
         },
         eg: u,
         o1: function (e, t) {

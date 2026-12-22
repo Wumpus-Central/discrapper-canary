@@ -64,14 +64,14 @@ r.d(
                     name: i,
                     value: l,
                     builtinValidation: f,
-                    validate: h,
-                    validationBehavior: p = "aria",
+                    validate: p,
+                    validationBehavior: h = "aria",
                 } = e;
                 r && (t ||= "invalid" === r);
                 let m = void 0 !== t ? { isInvalid: t, validationErrors: [], validationDetails: a } : null,
                     g = (0, n.useMemo)(
                         () =>
-                            h && null != l
+                            p && null != l
                                 ? c(
                                       (function (e, t) {
                                           if ("function" == typeof e) {
@@ -79,10 +79,10 @@ r.d(
                                               if (r && "boolean" != typeof r) return u(r);
                                           }
                                           return [];
-                                      })(h, l),
+                                      })(p, l),
                                   )
                                 : null,
-                        [h, l],
+                        [p, l],
                     );
                 f?.validationDetails.valid && (f = void 0);
                 let y = (0, n.useContext)(s),
@@ -95,27 +95,27 @@ r.d(
                 y !== b && (_(y), E(!1));
                 let x = (0, n.useMemo)(() => c(w ? [] : v), [w, v]),
                     T = (0, n.useRef)(o),
-                    [C, P] = (0, n.useState)(o),
-                    S = (0, n.useRef)(o),
-                    [k, A] = (0, n.useState)(!1);
+                    [C, S] = (0, n.useState)(o),
+                    P = (0, n.useRef)(o),
+                    [k, M] = (0, n.useState)(!1);
                 return (
                     (0, n.useEffect)(() => {
                         if (!k) return;
-                        A(!1);
+                        M(!1);
                         let e = g || f || T.current;
-                        d(e, S.current) || ((S.current = e), P(e));
+                        d(e, P.current) || ((P.current = e), S(e));
                     }),
                     {
                         realtimeValidation: m || x || g || f || o,
-                        displayValidation: "native" === p ? m || x || C : m || x || g || f || C,
+                        displayValidation: "native" === h ? m || x || C : m || x || g || f || C,
                         updateValidation(e) {
-                            "aria" !== p || d(C, e) ? (T.current = e) : P(e);
+                            "aria" !== h || d(C, e) ? (T.current = e) : S(e);
                         },
                         resetValidation() {
-                            (d(o, S.current) || ((S.current = o), P(o)), "native" === p && A(!1), E(!0));
+                            (d(o, P.current) || ((P.current = o), S(o)), "native" === h && M(!1), E(!0));
                         },
                         commitValidation() {
-                            ("native" === p && A(!0), E(!0));
+                            ("native" === h && M(!0), E(!0));
                         },
                     }
                 );

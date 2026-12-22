@@ -13,8 +13,8 @@ var l = n(855986),
     m = n(519480);
 n(370876);
 var g = n(217366),
-    A = n(661191),
-    p = n(652215),
+    p = n(661191),
+    A = n(652215),
     C = n(146587);
 let f = [
         {
@@ -67,7 +67,7 @@ let f = [
                         n.e(447864),
                         n.e(794704),
                     ]).then(n.bind(n, 137811));
-                    return (n) => (0, i.jsx)(l, { ...n, guild: e, channel: t, source: p.PE1.HUB_SIDEBAR });
+                    return (n) => (0, i.jsx)(l, { ...n, guild: e, channel: t, source: A.PE1.HUB_SIDEBAR });
                 }),
         },
     ],
@@ -84,7 +84,7 @@ let f = [
                         : Math.min(
                               5,
                               Object.values(m.A.getDirectoryEntries(n.id) ?? {}).filter(
-                                  (t) => new Date(t.createdAt).getTime() > A.default.extractTimestamp(e),
+                                  (t) => new Date(t.createdAt).getTime() > p.default.extractTimestamp(e),
                               ).length,
                           );
                 },

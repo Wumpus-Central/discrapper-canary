@@ -18,8 +18,8 @@ function o(e, t) {
         c = window.getComputedStyle(t),
         d = window.getComputedStyle(e),
         f = document.scrollingElement || document.documentElement,
-        h = e === f,
-        p = e === f ? 0 : u.top,
+        p = e === f,
+        h = e === f ? 0 : u.top,
         m = e === f ? e.clientHeight : u.bottom,
         g = e === f ? 0 : u.left,
         y = e === f ? e.clientWidth : u.right,
@@ -31,39 +31,39 @@ function o(e, t) {
         x = parseFloat(d.scrollPaddingBottom) || 0,
         T = parseFloat(d.scrollPaddingLeft) || 0,
         C = parseFloat(d.scrollPaddingRight) || 0,
-        P = parseFloat(d.borderTopWidth) || 0,
-        S = parseFloat(d.borderBottomWidth) || 0,
+        S = parseFloat(d.borderTopWidth) || 0,
+        P = parseFloat(d.borderBottomWidth) || 0,
         k = parseFloat(d.borderLeftWidth) || 0,
-        A = parseFloat(d.borderRightWidth) || 0,
-        M = l.top - v,
+        M = parseFloat(d.borderRightWidth) || 0,
+        A = l.top - v,
         R = l.bottom + b,
-        O = l.left - _,
-        I = l.right + w,
-        D = e === f ? 0 : k + A,
-        L = e === f ? 0 : P + S,
+        I = l.left - _,
+        O = l.right + w,
+        D = e === f ? 0 : k + M,
+        L = e === f ? 0 : S + P,
         N = e === f ? 0 : e.offsetWidth - e.clientWidth - D,
         F = e === f ? 0 : e.offsetHeight - e.clientHeight - L,
-        j = p + (h ? 0 : P) + E,
-        V = m - (h ? 0 : S) - x - F,
-        B = g + (h ? 0 : k) + T,
-        U = y - (h ? 0 : A) - C;
+        j = h + (p ? 0 : S) + E,
+        V = m - (p ? 0 : P) - x - F,
+        B = g + (p ? 0 : k) + T,
+        U = y - (p ? 0 : M) - C;
     ((0, a.un)() && (0, a.Tc)()) || "ltr" === d.direction ? (U -= N) : "rtl" === d.direction && (B += N);
-    let $ = M < j || R > V,
-        W = O < B || I > U;
-    if ($ && "start" === n) o += M - j;
-    else if ($ && "center" === n) o += (M + R) / 2 - (j + V) / 2;
-    else if ($ && "end" === n) o += R - V;
-    else if ($ && "nearest" === n) {
-        let e = M - j,
+    let W = A < j || R > V,
+        $ = I < B || O > U;
+    if (W && "start" === n) o += A - j;
+    else if (W && "center" === n) o += (A + R) / 2 - (j + V) / 2;
+    else if (W && "end" === n) o += R - V;
+    else if (W && "nearest" === n) {
+        let e = A - j,
             t = R - V;
         o += Math.abs(e) <= Math.abs(t) ? e : t;
     }
-    if (W && "start" === i) s += O - B;
-    else if (W && "center" === i) s += (O + I) / 2 - (B + U) / 2;
-    else if (W && "end" === i) s += I - U;
-    else if (W && "nearest" === i) {
-        let e = O - B,
-            t = I - U;
+    if ($ && "start" === i) s += I - B;
+    else if ($ && "center" === i) s += (I + O) / 2 - (B + U) / 2;
+    else if ($ && "end" === i) s += O - U;
+    else if ($ && "nearest" === i) {
+        let e = I - B,
+            t = O - U;
         s += Math.abs(e) <= Math.abs(t) ? e : t;
     }
     e.scrollTo({ left: s, top: o });

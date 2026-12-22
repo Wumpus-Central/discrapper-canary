@@ -96,8 +96,8 @@ r.d(
                 d = t.attachTo;
             void 0 === d && (d = document);
             var f = t.disable,
-                h = d instanceof HTMLElement ? d.ownerDocument : d,
-                p =
+                p = d instanceof HTMLElement ? d.ownerDocument : d,
+                h =
                     ((r = (0, n.useState)(function () {
                         return "lock-" + s++;
                     })[0]),
@@ -118,41 +118,41 @@ r.d(
                     i);
             ((0, n.useEffect)(
                 function () {
-                    f && (p.current = !1);
+                    f && (h.current = !1);
                 },
-                [f, p],
+                [f, h],
             ),
                 (0, n.useLayoutEffect)(
                     function () {
                         var t = e.current;
                         function r(t) {
                             requestAnimationFrame(function () {
-                                if (p.current) {
+                                if (h.current) {
                                     var r = e.current;
                                     if (null != r) {
-                                        var n = t.target || h.body;
+                                        var n = t.target || p.body;
                                         r.contains(n) || (t.preventDefault(), t.stopImmediatePropagation(), a(r, n));
                                     }
                                 }
                             });
                         }
                         function n(t) {
-                            if (p.current) {
+                            if (h.current) {
                                 var r = e.current;
                                 if (null != r) {
-                                    (null != t.relatedTarget && t.relatedTarget !== h.body) ||
+                                    (null != t.relatedTarget && t.relatedTarget !== p.body) ||
                                         (t.preventDefault(), r.focus());
-                                    var n = t.target || h.body;
+                                    var n = t.target || p.body;
                                     r.contains(n) || a(r, n);
                                 }
                             }
                         }
                         return (
                             null == t ||
-                                null == h.activeElement ||
-                                t.contains(h.activeElement) ||
+                                null == p.activeElement ||
+                                t.contains(p.activeElement) ||
                                 null != t.querySelector("[autofocus]") ||
-                                a(t, h.activeElement, !0),
+                                a(t, p.activeElement, !0),
                             d.addEventListener("focusin", r, { capture: !0 }),
                             d.addEventListener("focusout", n, { capture: !0 }),
                             function () {
@@ -161,7 +161,7 @@ r.d(
                             }
                         );
                     },
-                    [d, h, e, p],
+                    [d, p, e, h],
                 ),
                 (l = (0, n.useRef)(document.activeElement)),
                 (0, n.useLayoutEffect)(function () {

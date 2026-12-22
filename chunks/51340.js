@@ -8,10 +8,10 @@ var n = r(980807),
     c = r(582128),
     d = r(736570),
     f = r(599291),
-    h = r(802649);
-let p = (0, c.createContext)({}),
+    p = r(802649);
+let h = (0, c.createContext)({}),
     m = (0, s.U7)(function (e, t) {
-        [e, t] = (0, n.JT)(e, t, p);
+        [e, t] = (0, n.JT)(e, t, h);
         let r = e,
             { isPending: s } = r,
             { buttonProps: m, isPressed: y } = (0, o.s)(e, t);
@@ -33,27 +33,27 @@ let p = (0, c.createContext)({}),
                 isPending: s ?? !1,
             },
             T = (0, n.Sl)({ ...e, values: x, defaultClassName: "react-aria-Button" }),
-            C = (0, h.Bi)(m.id),
-            P = (0, h.Bi)(),
-            S = m["aria-labelledby"];
-        s && (S ? (S = `${S} ${P}`) : m["aria-label"] && (S = `${C} ${P}`));
+            C = (0, p.Bi)(m.id),
+            S = (0, p.Bi)(),
+            P = m["aria-labelledby"];
+        s && (P ? (P = `${P} ${S}`) : m["aria-label"] && (P = `${C} ${S}`));
         let k = (0, c.useRef)(s);
         (0, c.useEffect)(() => {
-            let e = { "aria-labelledby": S || C };
+            let e = { "aria-labelledby": P || C };
             (!k.current && b && s ? (0, a.iP)(e, "assertive") : k.current && b && !s && (0, a.iP)(e, "assertive"),
                 (k.current = s));
-        }, [s, b, S, C]);
-        let A = (0, l.$)(e, { global: !0 });
+        }, [s, b, P, C]);
+        let M = (0, l.$)(e, { global: !0 });
         return (
-            delete A.onClick,
+            delete M.onClick,
             c.createElement(
                 n.tT.button,
                 {
-                    ...(0, u.v)(A, T, m, v, w),
+                    ...(0, u.v)(M, T, m, v, w),
                     type: "submit" === m.type && s ? "button" : m.type,
                     id: C,
                     ref: t,
-                    "aria-labelledby": S,
+                    "aria-labelledby": P,
                     slot: e.slot || void 0,
                     "aria-disabled": s ? "true" : m["aria-disabled"],
                     "data-disabled": e.isDisabled || void 0,
@@ -63,9 +63,9 @@ let p = (0, c.createContext)({}),
                     "data-pending": s || void 0,
                     "data-focus-visible": _ || void 0,
                 },
-                c.createElement(i.K.Provider, { value: { id: P } }, T.children),
+                c.createElement(i.K.Provider, { value: { id: S } }, T.children),
             )
         );
     }),
     g = /Focus|Blur|Hover|Pointer(Enter|Leave|Over|Out)|Mouse(Enter|Leave|Over|Out)/;
-r.d(t, {}, { $: m, k: p });
+r.d(t, {}, { $: m, k: h });

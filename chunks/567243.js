@@ -21,8 +21,8 @@ var a = /^([a-z0-9.+-]+:)/i,
     c = ["/", "?", "#"],
     d = /^[+a-z0-9A-Z_-]{0,63}$/,
     f = /^([+a-z0-9A-Z_-]{0,63})(.*)$/,
-    h = { javascript: !0, "javascript:": !0 },
     p = { javascript: !0, "javascript:": !0 },
+    h = { javascript: !0, "javascript:": !0 },
     m = {
         http: !0,
         https: !0,
@@ -69,19 +69,19 @@ function y(e, t, r) {
     }
     if (r || _ || v.match(/^\/\/[^@/]+@[^@/]+/)) {
         var E = "//" === v.substr(0, 2);
-        E && !(_ && p[_]) && ((v = v.substr(2)), (this.slashes = !0));
+        E && !(_ && h[_]) && ((v = v.substr(2)), (this.slashes = !0));
     }
-    if (!p[_] && (E || (_ && !m[_]))) {
-        for (var x, T, C = -1, P = 0; P < c.length; P++) {
-            var S = v.indexOf(c[P]);
-            -1 !== S && (-1 === C || S < C) && (C = S);
+    if (!h[_] && (E || (_ && !m[_]))) {
+        for (var x, T, C = -1, S = 0; S < c.length; S++) {
+            var P = v.indexOf(c[S]);
+            -1 !== P && (-1 === C || P < C) && (C = P);
         }
         (-1 !== (T = -1 === C ? v.lastIndexOf("@") : v.lastIndexOf("@", C)) &&
             ((x = v.slice(0, T)), (v = v.slice(T + 1)), (this.auth = decodeURIComponent(x))),
             (C = -1));
-        for (var P = 0; P < u.length; P++) {
-            var S = v.indexOf(u[P]);
-            -1 !== S && (-1 === C || S < C) && (C = S);
+        for (var S = 0; S < u.length; S++) {
+            var P = v.indexOf(u[S]);
+            -1 !== P && (-1 === C || P < C) && (C = P);
         }
         (-1 === C && (C = v.length),
             (this.host = v.slice(0, C)),
@@ -90,13 +90,13 @@ function y(e, t, r) {
             (this.hostname = this.hostname || ""));
         var k = "[" === this.hostname[0] && "]" === this.hostname[this.hostname.length - 1];
         if (!k)
-            for (var A = this.hostname.split(/\./), P = 0, M = A.length; P < M; P++) {
-                var R = A[P];
+            for (var M = this.hostname.split(/\./), S = 0, A = M.length; S < A; S++) {
+                var R = M[S];
                 if (R && !R.match(d)) {
-                    for (var O = "", I = 0, D = R.length; I < D; I++) R.charCodeAt(I) > 127 ? (O += "x") : (O += R[I]);
-                    if (!O.match(d)) {
-                        var L = A.slice(0, P),
-                            N = A.slice(P + 1),
+                    for (var I = "", O = 0, D = R.length; O < D; O++) R.charCodeAt(O) > 127 ? (I += "x") : (I += R[O]);
+                    if (!I.match(d)) {
+                        var L = M.slice(0, S),
+                            N = M.slice(S + 1),
                             F = R.match(f);
                         (F && (L.push(F[1]), N.unshift(F[2])),
                             N.length && (v = "/" + N.join(".") + v),
@@ -113,23 +113,23 @@ function y(e, t, r) {
             (this.href += this.host),
             k && ((this.hostname = this.hostname.substr(1, this.hostname.length - 2)), "/" !== v[0] && (v = "/" + v)));
     }
-    if (!h[w])
-        for (var P = 0, M = l.length; P < M; P++) {
-            var B = l[P];
+    if (!p[w])
+        for (var S = 0, A = l.length; S < A; S++) {
+            var B = l[S];
             if (-1 !== v.indexOf(B)) {
                 var U = encodeURIComponent(B);
                 (U === B && (U = escape(B)), (v = v.split(B).join(U)));
             }
         }
-    var $ = v.indexOf("#");
-    -1 !== $ && ((this.hash = v.substr($)), (v = v.slice(0, $)));
-    var W = v.indexOf("?");
+    var W = v.indexOf("#");
+    -1 !== W && ((this.hash = v.substr(W)), (v = v.slice(0, W)));
+    var $ = v.indexOf("?");
     if (
-        (-1 !== W
-            ? ((this.search = v.substr(W)),
-              (this.query = v.substr(W + 1)),
+        (-1 !== $
+            ? ((this.search = v.substr($)),
+              (this.query = v.substr($ + 1)),
               t && (this.query = g.parse(this.query)),
-              (v = v.slice(0, W)))
+              (v = v.slice(0, $)))
             : t && ((this.search = ""), (this.query = {})),
         v && (this.pathname = v),
         m[w] && this.hostname && !this.pathname && (this.pathname = "/"),
@@ -207,14 +207,14 @@ function y(e, t, r) {
                 }
                 return ((r.href = r.format()), r);
             }
-            if (((r.protocol = e.protocol), e.host || p[e.protocol])) r.pathname = e.pathname;
+            if (((r.protocol = e.protocol), e.host || h[e.protocol])) r.pathname = e.pathname;
             else {
-                for (var h = (e.pathname || "").split("/"); h.length && !(e.host = h.shift()););
+                for (var p = (e.pathname || "").split("/"); p.length && !(e.host = p.shift()););
                 (e.host || (e.host = ""),
                     e.hostname || (e.hostname = ""),
-                    "" !== h[0] && h.unshift(""),
-                    h.length < 2 && h.unshift(""),
-                    (r.pathname = h.join("/")));
+                    "" !== p[0] && p.unshift(""),
+                    p.length < 2 && p.unshift(""),
+                    (r.pathname = p.join("/")));
             }
             if (
                 ((r.search = e.search),
@@ -236,7 +236,7 @@ function y(e, t, r) {
             _ = b || v || (r.host && e.pathname),
             w = _,
             E = (r.pathname && r.pathname.split("/")) || [],
-            h = (e.pathname && e.pathname.split("/")) || [],
+            p = (e.pathname && e.pathname.split("/")) || [],
             x = r.protocol && !m[r.protocol];
         if (
             (x &&
@@ -247,17 +247,17 @@ function y(e, t, r) {
                 e.protocol &&
                     ((e.hostname = null),
                     (e.port = null),
-                    e.host && ("" === h[0] ? (h[0] = e.host) : h.unshift(e.host)),
+                    e.host && ("" === p[0] ? (p[0] = e.host) : p.unshift(e.host)),
                     (e.host = null)),
-                (_ = _ && ("" === h[0] || "" === E[0]))),
+                (_ = _ && ("" === p[0] || "" === E[0]))),
             b)
         )
             ((r.host = e.host || "" === e.host ? e.host : r.host),
                 (r.hostname = e.hostname || "" === e.hostname ? e.hostname : r.hostname),
                 (r.search = e.search),
                 (r.query = e.query),
-                (E = h));
-        else if (h.length) (E || (E = []), E.pop(), (E = E.concat(h)), (r.search = e.search), (r.query = e.query));
+                (E = p));
+        else if (p.length) (E || (E = []), E.pop(), (E = E.concat(p)), (r.search = e.search), (r.query = e.query));
         else if (null != e.search) {
             if (x) {
                 ((r.host = E.shift()), (r.hostname = r.host));
@@ -279,24 +279,24 @@ function y(e, t, r) {
             );
         for (
             var C = E.slice(-1)[0],
-                P = ((r.host || e.host || E.length > 1) && ("." === C || ".." === C)) || "" === C,
-                S = 0,
+                S = ((r.host || e.host || E.length > 1) && ("." === C || ".." === C)) || "" === C,
+                P = 0,
                 k = E.length;
             k >= 0;
             k--
         )
-            "." === (C = E[k]) ? E.splice(k, 1) : ".." === C ? (E.splice(k, 1), S++) : S && (E.splice(k, 1), S--);
-        if (!_ && !w) for (; S--;) E.unshift("..");
+            "." === (C = E[k]) ? E.splice(k, 1) : ".." === C ? (E.splice(k, 1), P++) : P && (E.splice(k, 1), P--);
+        if (!_ && !w) for (; P--;) E.unshift("..");
         (_ && "" !== E[0] && (!E[0] || "/" !== E[0].charAt(0)) && E.unshift(""),
-            P && "/" !== E.join("/").substr(-1) && E.push(""));
-        var A = "" === E[0] || (E[0] && "/" === E[0].charAt(0));
+            S && "/" !== E.join("/").substr(-1) && E.push(""));
+        var M = "" === E[0] || (E[0] && "/" === E[0].charAt(0));
         if (x) {
-            ((r.hostname = A ? "" : E.length ? E.shift() : ""), (r.host = r.hostname));
+            ((r.hostname = M ? "" : E.length ? E.shift() : ""), (r.host = r.hostname));
             var T = !!(r.host && r.host.indexOf("@") > 0) && r.host.split("@");
             T && ((r.auth = T.shift()), (r.hostname = T.shift()), (r.host = r.hostname));
         }
         return (
-            (_ = _ || (r.host && E.length)) && !A && E.unshift(""),
+            (_ = _ || (r.host && E.length)) && !M && E.unshift(""),
             E.length > 0 ? (r.pathname = E.join("/")) : ((r.pathname = null), (r.path = null)),
             (null !== r.pathname || null !== r.search) &&
                 (r.path = (r.pathname ? r.pathname : "") + (r.search ? r.search : "")),

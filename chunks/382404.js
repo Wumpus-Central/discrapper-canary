@@ -14,17 +14,17 @@ var i = n(477900),
     A = n(384059),
     I = n(917592),
     m = n(926641),
-    E = n(834730),
-    p = n(29160),
+    p = n(834730),
+    E = n(29160),
     S = n(146587),
     C = n(177129);
 let _ = function (e) {
     let { className: t, hasVideo: n, text: l, hasConnectedChannel: r, textVariant: a = "body-md/medium" } = e,
         o = n ? S.intl.string(S.t.IlHdW8) : S.intl.string(S.t.WsOisp);
-    return (0, i.jsx)(p.A, {
+    return (0, i.jsx)(E.A, {
         className: s()(t, C.H),
-        hoverText: r ? (0, i.jsx)(E.E, { variant: a, color: "currentColor", className: C.Q, children: o }) : null,
-        children: (0, i.jsx)(E.E, { variant: a, color: "currentColor", className: C.Q, children: l }),
+        hoverText: r ? (0, i.jsx)(p.E, { variant: a, color: "currentColor", className: C.Q, children: o }) : null,
+        children: (0, i.jsx)(p.E, { variant: a, color: "currentColor", className: C.Q, children: l }),
     });
 };
 var N = n(652215),
@@ -55,14 +55,14 @@ function O(e) {
             children: o,
             channelId: u,
             childrenAsSubtitle: d,
-            connectionStatusTextVariant: E,
-            hasVideo: p,
+            connectionStatusTextVariant: p,
+            hasVideo: E,
             statusAccessory: S,
         } = e,
         C = l.useRef(null),
         M = r === N.S7L.RTC_CONNECTED,
         O = l.useCallback((e) => (0, i.jsx)(m.A, { ...e, channelId: u }), [u]),
-        { connectionStatus: x, connectionStatusText: L } = I.A.getStatus(r, p);
+        { connectionStatus: x, connectionStatusText: L } = I.A.getStatus(r, E);
     return (0, i.jsxs)("div", {
         className: T.pe,
         children: [
@@ -99,8 +99,8 @@ function O(e) {
                                                 },
                                                 children: (0, i.jsx)(_, {
                                                     text: L,
-                                                    textVariant: E,
-                                                    hasVideo: p,
+                                                    textVariant: p,
+                                                    hasVideo: E,
                                                     className: y[x],
                                                     hasConnectedChannel: null != u,
                                                 }),

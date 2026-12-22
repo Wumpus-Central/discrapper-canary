@@ -142,7 +142,7 @@ n.d(
                     );
                 }, [n, h]));
             let m = { width: e.width, height: e.height },
-                { onHoverTime: E, onHoverClick: p } = e;
+                { onHoverTime: p, onHoverClick: E } = e;
             function S(e) {
                 if (null == A) return null;
                 let t = e.currentTarget.getBoundingClientRect();
@@ -151,17 +151,17 @@ n.d(
                 return Date.now() - (1 - n) * A;
             }
             let C =
-                    null != E && null != A
-                        ? (e) => {
-                              let t = S(e);
-                              null != t && E(t);
-                          }
-                        : void 0,
-                _ =
                     null != p && null != A
                         ? (e) => {
                               let t = S(e);
                               null != t && p(t);
+                          }
+                        : void 0,
+                _ =
+                    null != E && null != A
+                        ? (e) => {
+                              let t = S(e);
+                              null != t && E(t);
                           }
                         : void 0;
             return (0, i.jsx)(
@@ -172,7 +172,7 @@ n.d(
                     height: e.height,
                     ref: t,
                     onPointerMove: C,
-                    onPointerLeave: null != E ? () => E(null) : void 0,
+                    onPointerLeave: null != p ? () => p(null) : void 0,
                     onPointerDown: _,
                 },
                 "canvas",

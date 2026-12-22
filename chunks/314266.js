@@ -2,7 +2,7 @@ let n;
 function i(e) {
     return Intl.getCanonicalLocales(e);
 }
-r.d(t, { Y: () => W });
+r.d(t, { Y: () => $ });
 var a = r(162929);
 new a.W(10);
 let o = new a.W(0);
@@ -51,7 +51,7 @@ let f = {
             return new d();
         },
     },
-    h = {
+    p = {
         variadic: function (e, t) {
             var r, n;
             return ((r = t.cache.create()), (n = t.serializer), u.bind(this, e, r, n));
@@ -61,13 +61,13 @@ let f = {
             return ((r = t.cache.create()), (n = t.serializer), l.bind(this, e, r, n));
         },
     };
-function p(e, t, r = Error) {
+function h(e, t, r = Error) {
     if (!e) throw new r(t);
 }
-let m = s((...e) => new Intl.NumberFormat(...e), { strategy: h.variadic });
-(s((...e) => new Intl.PluralRules(...e), { strategy: h.variadic }),
-    s((...e) => new Intl.Locale(...e), { strategy: h.variadic }));
-let g = s((...e) => new Intl.ListFormat(...e), { strategy: h.variadic });
+let m = s((...e) => new Intl.NumberFormat(...e), { strategy: p.variadic });
+(s((...e) => new Intl.PluralRules(...e), { strategy: p.variadic }),
+    s((...e) => new Intl.Locale(...e), { strategy: p.variadic }));
+let g = s((...e) => new Intl.ListFormat(...e), { strategy: p.variadic });
 function y(e) {
     if (null == e) throw TypeError("undefined/null cannot be converted to object");
     return Object(e);
@@ -1654,7 +1654,7 @@ let E = {
 function C(e, t, r = Error) {
     if (!e) throw new r(t);
 }
-function P(e, t, r) {
+function S(e, t, r) {
     let [n, i, a] = t.split("-"),
         o = !0;
     if (a && "$" === a[0]) {
@@ -1664,21 +1664,21 @@ function P(e, t, r) {
     } else o &&= !e.region || "*" === a || a === e.region;
     return ((o &&= !e.script || "*" === i || i === e.script), (o &&= !e.language || "*" === n || n === e.language));
 }
-function S(e) {
+function P(e) {
     return [e.language, e.script, e.region].filter(Boolean).join("-");
 }
 function k(e, t, r) {
     for (let n of r.matches) {
-        let i = P(e, n.desired, r.matchVariables) && P(t, n.supported, r.matchVariables);
-        if ((n.oneway || i || (i = P(e, n.supported, r.matchVariables) && P(t, n.desired, r.matchVariables)), i)) {
+        let i = S(e, n.desired, r.matchVariables) && S(t, n.supported, r.matchVariables);
+        if ((n.oneway || i || (i = S(e, n.supported, r.matchVariables) && S(t, n.desired, r.matchVariables)), i)) {
             let i = 10 * n.distance;
-            if (r.paradigmLocales.indexOf(S(e)) > -1 != r.paradigmLocales.indexOf(S(t)) > -1) return i - 1;
+            if (r.paradigmLocales.indexOf(P(e)) > -1 != r.paradigmLocales.indexOf(P(t)) > -1) return i - 1;
             return i;
         }
     }
     throw Error("No matching distance found");
 }
-let A = s(
+let M = s(
         function (e, t) {
             let r = new Intl.Locale(e).maximize(),
                 i = new Intl.Locale(t).maximize(),
@@ -1732,11 +1732,11 @@ let A = s(
         },
         { serializer: (e) => `${e[0]}|${e[1]}` },
     ),
-    M = new WeakMap();
+    A = new WeakMap();
 function R(e) {
     return Intl.getCanonicalLocales(e)[0];
 }
-let O = [
+let I = [
         "years",
         "months",
         "weeks",
@@ -1748,7 +1748,7 @@ let O = [
         "microseconds",
         "nanoseconds",
     ],
-    I = [
+    O = [
         {
             valueField: "years",
             styleSlot: "years",
@@ -1825,17 +1825,17 @@ function N(e, t) {
         i = !1,
         a = L(e),
         o = a.dataLocale,
-        s = W.localeData[o];
+        s = $.localeData[o];
     if (!s) throw TypeError("Invalid locale");
     let l = a.numberingSystem,
         u = s.digitalFormat[l];
-    for (let e = 0; e < I.length && !n; e++) {
-        let o = I[e],
+    for (let e = 0; e < O.length && !n; e++) {
+        let o = O[e],
             s = t[o.valueField],
             l = a[o.styleSlot],
             c = a[o.displaySlot],
             { unit: d, numberFormatUnit: f } = o,
-            h = Object.create(null);
+            p = Object.create(null);
         ("seconds" === d || "milliseconds" === d || "microseconds" === d) &&
             "numeric" === ("seconds" === d ? a.milliseconds : "milliseconds" === d ? a.microseconds : a.nanoseconds) &&
             ("seconds" === d
@@ -1844,16 +1844,16 @@ function N(e, t) {
                   ? (s += t.microseconds / 1e3 + t.nanoseconds / 1e6)
                   : (s += t.nanoseconds / 1e3),
             void 0 === a.fractionalDigits
-                ? ((h.maximumFractionDigits = 9), (h.minimumFractionDigits = 0))
-                : ((h.maximumFractionDigits = a.fractionalDigits), (h.minimumFractionDigits = a.fractionalDigits)),
-            (h.roundingMode = "trunc"),
+                ? ((p.maximumFractionDigits = 9), (p.minimumFractionDigits = 0))
+                : ((p.maximumFractionDigits = a.fractionalDigits), (p.minimumFractionDigits = a.fractionalDigits)),
+            (p.roundingMode = "trunc"),
             (n = !0));
         if (0 !== s || "auto" !== c) {
             let e;
-            ((h.numberingSystem = a.numberingSystem),
-                "2-digit" === l && (h.minimumIntegerDigits = 2),
-                "2-digit" !== l && "numeric" !== l && ((h.style = "unit"), (h.unit = f), (h.unitDisplay = l)));
-            let t = m(a.locale, h);
+            ((p.numberingSystem = a.numberingSystem),
+                "2-digit" === l && (p.minimumIntegerDigits = 2),
+                "2-digit" !== l && "numeric" !== l && ((p.style = "unit"), (p.unit = f), (p.unitDisplay = l)));
+            let t = m(a.locale, p);
             (i ? (e = r[r.length - 1]).push({ type: "literal", value: u }) : (e = []),
                 t.formatToParts(s).forEach(({ type: t, value: r }) => {
                     e.push({ type: t, value: r, unit: f });
@@ -1866,28 +1866,28 @@ function N(e, t) {
     let d = a.style;
     ("digital" === d && (d = "short"), (c.style = d));
     let f = g(a.locale, c),
-        h = [];
+        p = [];
     for (let e of r) {
         let t = "";
         for (let { value: r } of e) t += r;
-        h.push(t);
+        p.push(t);
     }
-    let y = f.formatToParts(h),
+    let y = f.formatToParts(p),
         v = 0,
         b = r.length,
         _ = [];
     for (let { type: e, value: t } of y)
         if ("element" === e) {
-            for (let e of (p(v < b, "Index out of bounds"), r[v])) _.push(e);
+            for (let e of (h(v < b, "Index out of bounds"), r[v])) _.push(e);
             v++;
-        } else (p("literal" === e, "Type must be literal"), _.push({ type: "literal", value: t }));
+        } else (h("literal" === e, "Type must be literal"), _.push({ type: "literal", value: t }));
     return _;
 }
 function F(e) {
     let t = (function e(t) {
         if ("number" == typeof t) return new a.W(t);
         if ("bigint" == typeof t) return new a.W(t.toString());
-        if ((p("symbol" != typeof t, "Symbol is not supported", TypeError), void 0 === t)) return new a.W(0 / 0);
+        if ((h("symbol" != typeof t, "Symbol is not supported", TypeError), void 0 === t)) return new a.W(0 / 0);
         if (null === t || 0 === t) return o;
         if (!0 === t) return new a.W(1);
         if ("string" == typeof t)
@@ -1896,7 +1896,7 @@ function F(e) {
             } catch {
                 return new a.W(0 / 0);
             }
-        p("object" == typeof t, "object expected", TypeError);
+        h("object" == typeof t, "object expected", TypeError);
         let r = (function (e, t) {
             if ("object" == typeof e && null != e) {
                 let r,
@@ -1906,7 +1906,7 @@ function F(e) {
                         ? (r = "default")
                         : "string" === t
                           ? (r = "string")
-                          : (p("number" === t, 'preferredType must be "string" or "number"'), (r = "number"));
+                          : (h("number" === t, 'preferredType must be "string" or "number"'), (r = "number"));
                     let i = n.call(e, r);
                     if ("object" != typeof i) return i;
                     throw TypeError("Cannot convert exotic object to primitive.");
@@ -1923,9 +1923,9 @@ function F(e) {
             }
             return e;
         })(t, "number");
-        return (p("object" != typeof r, "object expected", TypeError), e(r));
+        return (h("object" != typeof r, "object expected", TypeError), e(r));
     })(e);
-    return (p(t.isInteger(), `${e} is not an integer`), t.toNumber());
+    return (h(t.isInteger(), `${e} is not an integer`), t.toNumber());
 }
 function j(e) {
     if ("object" != typeof e) {
@@ -1970,15 +1970,15 @@ function j(e) {
     if (
         !(function (e) {
             let t = (function (e) {
-                for (let t of O) {
+                for (let t of I) {
                     if (e[t] < 0) return -1;
                     if (e[t] > 0) return 1;
                 }
                 return 0;
             })(e);
-            for (let r of O) {
+            for (let r of I) {
                 let n = e[r];
-                if ((p(isFinite(Number(n)), `${r} is not finite`), (n < 0 && t > 0) || (n > 0 && t < 0))) return !1;
+                if ((h(isFinite(Number(n)), `${r} is not finite`), (n < 0 && t > 0) || (n > 0 && t < 0))) return !1;
             }
             return !0;
         })(t)
@@ -2879,7 +2879,7 @@ let V = [
         "numberingSystem",
         "fractionalDigits",
     ],
-    $ = [
+    W = [
         {
             styleSlot: "years",
             displaySlot: "yearsDisplay",
@@ -2951,9 +2951,9 @@ let V = [
             digitalDefault: "numeric",
         },
     ];
-class W {
+class $ {
     constructor(e, t) {
-        if (!(this && this instanceof W ? this.constructor : void 0))
+        if (!(this && this instanceof $ ? this.constructor : void 0))
             throw TypeError("Intl.DurationFormat must be called with 'new'");
         let r = i(e),
             n = Object.create(null),
@@ -2962,7 +2962,7 @@ class W {
             s = b(a, "numberingSystem", "string", void 0, void 0);
         if (void 0 !== s && 0 > V.indexOf(s)) throw RangeError(`Invalid numberingSystems: ${s}`);
         ((n.nu = s), (n.localeMatcher = o));
-        let { localeData: l, availableLocales: u } = W,
+        let { localeData: l, availableLocales: u } = $,
             c = (function (e, t, r, n, i, a) {
                 let o, s;
                 if ("lookup" === r.localeMatcher)
@@ -2987,7 +2987,7 @@ class W {
                         (u = (function (e, t, r = 838) {
                             let n = 1 / 0,
                                 i = { matchedDesiredLocale: "", distances: {} },
-                                a = M.get(t);
+                                a = A.get(t);
                             a ||
                                 ((a = t.map((e) => {
                                     try {
@@ -2996,7 +2996,7 @@ class W {
                                         return e;
                                     }
                                 })),
-                                M.set(t, a));
+                                A.set(t, a));
                             let o = new Set(a);
                             for (let t = 0; t < e.length; t++) {
                                 let r = e[t];
@@ -3057,7 +3057,7 @@ class W {
                                         (i.distances[e] || (i.distances[e] = {}),
                                             a.forEach((a, o) => {
                                                 let s = t[o],
-                                                    l = A(e, a) + 0 + 40 * r;
+                                                    l = M(e, a) + 0 + 40 * r;
                                                 ((i.distances[e][s] = l),
                                                     l < n &&
                                                         ((n = l),
@@ -3150,14 +3150,14 @@ class W {
                     (d.locale = u),
                     d
                 );
-            })(u, r, n, ["nu"], l, W.getDefaultLocale),
+            })(u, r, n, ["nu"], l, $.getDefaultLocale),
             d = c.locale,
             f = L(this);
         ((f.initializedDurationFormat = !0), (f.locale = d), (f.numberingSystem = c.nu));
-        let h = b(a, "style", "string", ["long", "short", "narrow", "digital"], "short");
-        ((f.style = h), (f.dataLocale = c.dataLocale));
-        let p = "";
-        ($.forEach((e) => {
+        let p = b(a, "style", "string", ["long", "short", "narrow", "digital"], "short");
+        ((f.style = p), (f.dataLocale = c.dataLocale));
+        let h = "";
+        (W.forEach((e) => {
             let { styleSlot: t, displaySlot: r, unit: n, values: i, digitalDefault: o } = e,
                 s = (function (e, t, r, n, i, a) {
                     let o = b(t, e, "string", n, void 0),
@@ -3181,11 +3181,11 @@ class W {
                             );
                     }
                     return { style: o, display: l };
-                })(n, a, h, i, o, p);
+                })(n, a, p, i, o, h);
             ((f[t] = s.style),
                 (f[r] = s.display),
                 ("hours" === n || "minutes" === n || "seconds" === n || "milliseconds" === n || "microseconds" === n) &&
-                    (p = s.style));
+                    (h = s.style));
         }),
             (f.fractionalDigits = (function (e, t, r) {
                 var n = e[t];
@@ -3205,14 +3205,14 @@ class W {
                 if ("object" != typeof r)
                     throw TypeError("OrdinaryHasInstance called on an object with an invalid prototype property.");
                 return Object.prototype.isPrototypeOf.call(r, t);
-            })(W, this)
+            })($, this)
         )
             throw TypeError("Method Intl.DurationFormat.prototype.resolvedOptions called on incompatible receiver");
         let e = L(this),
             t = {};
         for (let r of U) {
             let n = e[r];
-            ("fractionalDigits" === r ? void 0 !== n && (n = Number(n)) : p(void 0 !== n, `Missing internal slot ${r}`),
+            ("fractionalDigits" === r ? void 0 !== n && (n = Number(n)) : h(void 0 !== n, `Missing internal slot ${r}`),
                 (t[r] = n));
         }
         return t;
@@ -3244,15 +3244,15 @@ class W {
                 t && i.push(t);
             }
             return i;
-        })(W.availableLocales, i(e), t);
+        })($.availableLocales, i(e), t);
     }
     static __defaultLocale = "en";
     static availableLocales = new Set();
     static localeData = Object.keys(B).reduce((e, t) => {
-        W.availableLocales.add(t);
+        $.availableLocales.add(t);
         let r = B[t].nu;
         return ((e[t] = { nu: r, digitalFormat: B[t].separator || r.reduce((e, t) => ((e[t] = ":"), e), {}) }), e);
     }, {});
-    static getDefaultLocale = () => W.__defaultLocale;
+    static getDefaultLocale = () => $.__defaultLocale;
     static polyfilled = !0;
 }

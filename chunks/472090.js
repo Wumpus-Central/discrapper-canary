@@ -13,15 +13,15 @@ var i = r(675106),
     f = function (e) {
         return !!e && e[d] === e;
     },
-    h = function (e, t) {
+    p = function (e, t) {
         return i.defineHidden(e, d, t);
     },
-    p = function (e) {
+    h = function (e) {
         return e && e[d] && e[d].getPayload();
     },
     m = (function () {
         function e() {
-            ((this.payload = void 0), h(this, this));
+            ((this.payload = void 0), p(this, this));
         }
         return (
             (e.prototype.getPayload = function () {
@@ -154,7 +154,7 @@ var i = r(675106),
             (r._addToPayload = function (e) {
                 var t = this;
                 i.getFluidConfig(e) && v.current && v.current.dependencies.add(e);
-                var r = p(e);
+                var r = h(e);
                 r &&
                     i.each(r, function (e) {
                         return t.add(e);
@@ -324,6 +324,6 @@ var i = r(675106),
     (t.getAnimated = function (e) {
         return e && e[d];
     }),
-    (t.getPayload = p),
+    (t.getPayload = h),
     (t.isAnimated = f),
-    (t.setAnimated = h));
+    (t.setAnimated = p));

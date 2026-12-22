@@ -21,7 +21,7 @@ var n = r(788409),
     },
     d = Date.prototype.toISOString,
     f = a.default,
-    h = {
+    p = {
         addQueryPrefix: !1,
         allowDots: !1,
         allowEmptyArrays: !1,
@@ -44,69 +44,69 @@ var n = r(788409),
         skipNulls: !1,
         strictNullHandling: !1,
     },
-    p = {},
+    h = {},
     m = function e(t, r, a, o, s, u, d, f, m, g, y, v, b, _, w, E, x, T) {
-        for (var C, P, S = t, k = T, A = 0, M = !1; void 0 !== (k = k.get(p)) && !M;) {
+        for (var C, S, P = t, k = T, M = 0, A = !1; void 0 !== (k = k.get(h)) && !A;) {
             var R = k.get(t);
-            if (((A += 1), void 0 !== R))
-                if (R === A) throw RangeError("Cyclic object value");
-                else M = !0;
-            void 0 === k.get(p) && (A = 0);
+            if (((M += 1), void 0 !== R))
+                if (R === M) throw RangeError("Cyclic object value");
+                else A = !0;
+            void 0 === k.get(h) && (M = 0);
         }
         if (
             ("function" == typeof g
-                ? (S = g(r, S))
-                : S instanceof Date
-                  ? (S = b(S))
+                ? (P = g(r, P))
+                : P instanceof Date
+                  ? (P = b(P))
                   : "comma" === a &&
-                    l(S) &&
-                    (S = i.maybeMap(S, function (e) {
+                    l(P) &&
+                    (P = i.maybeMap(P, function (e) {
                         return e instanceof Date ? b(e) : e;
                     })),
-            null === S)
+            null === P)
         ) {
-            if (u) return m && !E ? m(r, h.encoder, x, "key", _) : r;
-            S = "";
+            if (u) return m && !E ? m(r, p.encoder, x, "key", _) : r;
+            P = "";
         }
         if (
-            "string" == typeof (C = S) ||
+            "string" == typeof (C = P) ||
             "number" == typeof C ||
             "boolean" == typeof C ||
             "symbol" == typeof C ||
             "bigint" == typeof C ||
-            i.isBuffer(S)
+            i.isBuffer(P)
         )
             return m
-                ? [w(E ? r : m(r, h.encoder, x, "key", _)) + "=" + w(m(S, h.encoder, x, "value", _))]
-                : [w(r) + "=" + w(String(S))];
-        var O = [];
-        if (void 0 === S) return O;
-        if ("comma" === a && l(S))
-            (E && m && (S = i.maybeMap(S, m)), (P = [{ value: S.length > 0 ? S.join(",") || null : void 0 }]));
-        else if (l(g)) P = g;
+                ? [w(E ? r : m(r, p.encoder, x, "key", _)) + "=" + w(m(P, p.encoder, x, "value", _))]
+                : [w(r) + "=" + w(String(P))];
+        var I = [];
+        if (void 0 === P) return I;
+        if ("comma" === a && l(P))
+            (E && m && (P = i.maybeMap(P, m)), (S = [{ value: P.length > 0 ? P.join(",") || null : void 0 }]));
+        else if (l(g)) S = g;
         else {
-            var I = Object.keys(S);
-            P = y ? I.sort(y) : I;
+            var O = Object.keys(P);
+            S = y ? O.sort(y) : O;
         }
         var D = f ? String(r).replace(/\./g, "%2E") : String(r),
-            L = o && l(S) && 1 === S.length ? D + "[]" : D;
-        if (s && l(S) && 0 === S.length) return L + "[]";
-        for (var N = 0; N < P.length; ++N) {
-            var F = P[N],
-                j = "object" == typeof F && F && void 0 !== F.value ? F.value : S[F];
+            L = o && l(P) && 1 === P.length ? D + "[]" : D;
+        if (s && l(P) && 0 === P.length) return L + "[]";
+        for (var N = 0; N < S.length; ++N) {
+            var F = S[N],
+                j = "object" == typeof F && F && void 0 !== F.value ? F.value : P[F];
             if (!d || null !== j) {
                 var V = v && f ? String(F).replace(/\./g, "%2E") : String(F),
-                    B = l(S) ? ("function" == typeof a ? a(L, V) : L) : L + (v ? "." + V : "[" + V + "]");
-                T.set(t, A);
+                    B = l(P) ? ("function" == typeof a ? a(L, V) : L) : L + (v ? "." + V : "[" + V + "]");
+                T.set(t, M);
                 var U = n();
-                (U.set(p, T),
-                    c(O, e(j, B, a, o, s, u, d, f, "comma" === a && E && l(S) ? null : m, g, y, v, b, _, w, E, x, U)));
+                (U.set(h, T),
+                    c(I, e(j, B, a, o, s, u, d, f, "comma" === a && E && l(P) ? null : m, g, y, v, b, _, w, E, x, U)));
             }
         }
-        return O;
+        return I;
     },
     g = function (e) {
-        if (!e) return h;
+        if (!e) return p;
         if (void 0 !== e.allowEmptyArrays && "boolean" != typeof e.allowEmptyArrays)
             throw TypeError("`allowEmptyArrays` option can only be `true` or `false`, when provided");
         if (void 0 !== e.encodeDotInKeys && "boolean" != typeof e.encodeDotInKeys)
@@ -114,7 +114,7 @@ var n = r(788409),
         if (null !== e.encoder && void 0 !== e.encoder && "function" != typeof e.encoder)
             throw TypeError("Encoder has to be a function.");
         var t,
-            r = e.charset || h.charset;
+            r = e.charset || p.charset;
         if (void 0 !== e.charset && "utf-8" !== e.charset && "iso-8859-1" !== e.charset)
             throw TypeError("The charset option must be either utf-8, iso-8859-1, or undefined");
         var n = a.default;
@@ -123,7 +123,7 @@ var n = r(788409),
             n = e.format;
         }
         var i = a.formatters[n],
-            u = h.filter;
+            u = p.filter;
         if (
             (("function" == typeof e.filter || l(e.filter)) && (u = e.filter),
             (t =
@@ -133,31 +133,31 @@ var n = r(788409),
                       ? e.indices
                           ? "indices"
                           : "repeat"
-                      : h.arrayFormat),
+                      : p.arrayFormat),
             "commaRoundTrip" in e && "boolean" != typeof e.commaRoundTrip)
         )
             throw TypeError("`commaRoundTrip` must be a boolean, or absent");
-        var c = void 0 === e.allowDots ? !0 === e.encodeDotInKeys || h.allowDots : !!e.allowDots;
+        var c = void 0 === e.allowDots ? !0 === e.encodeDotInKeys || p.allowDots : !!e.allowDots;
         return {
-            addQueryPrefix: "boolean" == typeof e.addQueryPrefix ? e.addQueryPrefix : h.addQueryPrefix,
+            addQueryPrefix: "boolean" == typeof e.addQueryPrefix ? e.addQueryPrefix : p.addQueryPrefix,
             allowDots: c,
-            allowEmptyArrays: "boolean" == typeof e.allowEmptyArrays ? !!e.allowEmptyArrays : h.allowEmptyArrays,
+            allowEmptyArrays: "boolean" == typeof e.allowEmptyArrays ? !!e.allowEmptyArrays : p.allowEmptyArrays,
             arrayFormat: t,
             charset: r,
-            charsetSentinel: "boolean" == typeof e.charsetSentinel ? e.charsetSentinel : h.charsetSentinel,
+            charsetSentinel: "boolean" == typeof e.charsetSentinel ? e.charsetSentinel : p.charsetSentinel,
             commaRoundTrip: !!e.commaRoundTrip,
-            delimiter: void 0 === e.delimiter ? h.delimiter : e.delimiter,
-            encode: "boolean" == typeof e.encode ? e.encode : h.encode,
-            encodeDotInKeys: "boolean" == typeof e.encodeDotInKeys ? e.encodeDotInKeys : h.encodeDotInKeys,
-            encoder: "function" == typeof e.encoder ? e.encoder : h.encoder,
-            encodeValuesOnly: "boolean" == typeof e.encodeValuesOnly ? e.encodeValuesOnly : h.encodeValuesOnly,
+            delimiter: void 0 === e.delimiter ? p.delimiter : e.delimiter,
+            encode: "boolean" == typeof e.encode ? e.encode : p.encode,
+            encodeDotInKeys: "boolean" == typeof e.encodeDotInKeys ? e.encodeDotInKeys : p.encodeDotInKeys,
+            encoder: "function" == typeof e.encoder ? e.encoder : p.encoder,
+            encodeValuesOnly: "boolean" == typeof e.encodeValuesOnly ? e.encodeValuesOnly : p.encodeValuesOnly,
             filter: u,
             format: n,
             formatter: i,
-            serializeDate: "function" == typeof e.serializeDate ? e.serializeDate : h.serializeDate,
-            skipNulls: "boolean" == typeof e.skipNulls ? e.skipNulls : h.skipNulls,
+            serializeDate: "function" == typeof e.serializeDate ? e.serializeDate : p.serializeDate,
+            skipNulls: "boolean" == typeof e.skipNulls ? e.skipNulls : p.skipNulls,
             sort: "function" == typeof e.sort ? e.sort : null,
-            strictNullHandling: "boolean" == typeof e.strictNullHandling ? e.strictNullHandling : h.strictNullHandling,
+            strictNullHandling: "boolean" == typeof e.strictNullHandling ? e.strictNullHandling : p.strictNullHandling,
         };
     };
 e.exports = function (e, t) {
@@ -170,15 +170,15 @@ e.exports = function (e, t) {
     var u = s[a.arrayFormat],
         d = "comma" === u && a.commaRoundTrip;
     (r || (r = Object.keys(i)), a.sort && r.sort(a.sort));
-    for (var f = n(), h = 0; h < r.length; ++h) {
-        var p = r[h],
-            y = i[p];
+    for (var f = n(), p = 0; p < r.length; ++p) {
+        var h = r[p],
+            y = i[h];
         (a.skipNulls && null === y) ||
             c(
                 o,
                 m(
                     y,
-                    p,
+                    h,
                     u,
                     d,
                     a.allowEmptyArrays,

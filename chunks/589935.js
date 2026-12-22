@@ -1,8 +1,8 @@
 var l = n(477900),
     r = n(582128),
     a = n(503698),
-    i = n.n(a),
-    s = n(855986),
+    s = n.n(a),
+    i = n(855986),
     E = n(866665),
     u = n(834730),
     o = n(430392),
@@ -20,8 +20,8 @@ var l = n(477900),
     m = n(47167),
     D = n(769015),
     R = n(967144),
-    L = n(917445),
-    h = n(734057),
+    h = n(917445),
+    L = n(734057),
     C = n(696451),
     M = n(351906),
     U = n(287809),
@@ -29,42 +29,42 @@ var l = n(477900),
     x = n(562153),
     p = n(406318),
     k = n(221950),
-    P = n(11541),
-    F = n(146587),
+    F = n(11541),
+    P = n(146587),
     b = n(113525);
 let j = r.memo(function () {
         return (0, l.jsx)(E.m, {
             "data-pending-richtooltip-migration": !0,
-            text: F.intl.string(F.t["vu/MiQ"]),
+            text: P.intl.string(P.t["vu/MiQ"]),
             children: (0, l.jsx)(u.E, {
                 variant: "body-sm/medium",
                 color: "text-muted",
                 className: b.IV,
-                children: F.intl.string(F.t.yobFdm),
+                children: P.intl.string(P.t.yobFdm),
             }),
         });
     }),
     y = r.memo(function () {
         return (0, l.jsx)(E.m, {
-            text: F.intl.string(F.t.OrCp9h),
+            text: P.intl.string(P.t.OrCp9h),
             children: (0, l.jsx)(u.E, {
                 variant: "body-sm/medium",
                 color: "text-muted",
                 className: b.IV,
-                children: F.intl.string(F.t["4upToT"]),
+                children: P.intl.string(P.t["4upToT"]),
             }),
         });
     }),
     v = {
-        [P.UP.UNSPECIFIED]: {
-            type: P.UP.UNSPECIFIED,
-            getJoinTypeLabel: () => F.intl.string(F.t.DvMBkS),
+        [F.UP.UNSPECIFIED]: {
+            type: F.UP.UNSPECIFIED,
+            getJoinTypeLabel: () => P.intl.string(P.t.DvMBkS),
             icon: null,
             hasTooltip: !1,
         },
-        [P.UP.BOT]: {
-            type: P.UP.BOT,
-            getJoinTypeLabel: () => F.intl.string(F.t.HumZAi),
+        [F.UP.BOT]: {
+            type: F.UP.BOT,
+            getJoinTypeLabel: () => P.intl.string(P.t.HumZAi),
             icon: (0, l.jsx)(o.RobotIcon, {
                 size: "custom",
                 color: "currentColor",
@@ -74,53 +74,53 @@ let j = r.memo(function () {
             }),
             hasTooltip: !0,
         },
-        [P.UP.INTEGRATION]: {
-            type: P.UP.INTEGRATION,
-            getJoinTypeLabel: () => F.intl.string(F.t.gmCUFw),
+        [F.UP.INTEGRATION]: {
+            type: F.UP.INTEGRATION,
+            getJoinTypeLabel: () => P.intl.string(P.t.gmCUFw),
             icon: (0, l.jsx)(c.WebhookIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !1,
         },
-        [P.UP.DISCOVERY]: {
-            type: P.UP.DISCOVERY,
-            getJoinTypeLabel: () => F.intl.string(F.t["Ql/e9Y"]),
+        [F.UP.DISCOVERY]: {
+            type: F.UP.DISCOVERY,
+            getJoinTypeLabel: () => P.intl.string(P.t["Ql/e9Y"]),
             icon: (0, l.jsx)(_.CompassIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !1,
         },
-        [P.UP.HUB]: {
-            type: P.UP.HUB,
-            getJoinTypeLabel: () => F.intl.string(F.t.Op8B3O),
+        [F.UP.HUB]: {
+            type: F.UP.HUB,
+            getJoinTypeLabel: () => P.intl.string(P.t.Op8B3O),
             icon: (0, l.jsx)(d.HubIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !1,
         },
-        [P.UP.INVITE]: {
-            type: P.UP.INVITE,
+        [F.UP.INVITE]: {
+            type: F.UP.INVITE,
             getJoinTypeLabel: (e) => e,
             icon: (0, l.jsx)(A.LinkIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !0,
         },
-        [P.UP.VANITY_URL]: {
-            type: P.UP.VANITY_URL,
+        [F.UP.VANITY_URL]: {
+            type: F.UP.VANITY_URL,
             getJoinTypeLabel: (e) => e,
             icon: (0, l.jsx)(A.LinkIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !1,
         },
-        [P.UP.MANUAL_MEMBER_VERIFICATION]: {
-            type: P.UP.MANUAL_MEMBER_VERIFICATION,
+        [F.UP.MANUAL_MEMBER_VERIFICATION]: {
+            type: F.UP.MANUAL_MEMBER_VERIFICATION,
             getJoinTypeLabel: (e) =>
-                null != e ? F.intl.formatToPlainString(F.t["VHLp+u"], { code: e }) : F.intl.string(F.t.vdu7oS),
+                null != e ? P.intl.formatToPlainString(P.t["VHLp+u"], { code: e }) : P.intl.string(P.t.vdu7oS),
             icon: (0, l.jsx)(f.A, { height: 12, width: 12 }),
             hasTooltip: !0,
         },
-        [P.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL]: {
-            type: P.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL,
-            getJoinTypeLabel: () => F.intl.string(F.t["9/ZreX"]),
+        [F.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL]: {
+            type: F.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL,
+            getJoinTypeLabel: () => P.intl.string(P.t["9/ZreX"]),
             icon: (0, l.jsx)(g.GameControllerIcon, { size: "custom", color: "currentColor", height: 12, width: 12 }),
             hasTooltip: !0,
         },
     };
 function X(e) {
     let { guildId: t, inviterUser: n, joinSourceType: a, className: E, onClickInviter: o } = e,
-        c = (0, s.bG)([C.Ay], () => (null == n ? null : C.Ay.getMember(t, n.id)), [n, t]),
+        c = (0, i.bG)([C.Ay], () => (null == n ? null : C.Ay.getMember(t, n.id)), [n, t]),
         _ = (0, R.gn)(c?.guildId, c?.userId, c?.colorStrings ?? null),
         d = r.useCallback(
             (e) => {
@@ -131,14 +131,14 @@ function X(e) {
     return null == n
         ? null
         : (0, l.jsxs)("div", {
-              className: i()(b.u6, E),
+              className: s()(b.u6, E),
               children: [
                   (0, l.jsx)(u.E, {
                       variant: "body-xs/medium",
-                      children: a !== P.UP.BOT ? F.intl.string(F.t.azhY2u) : F.intl.string(F.t["2ByN2n"]),
+                      children: a !== F.UP.BOT ? P.intl.string(P.t.azhY2u) : P.intl.string(P.t["2ByN2n"]),
                   }),
                   (0, l.jsxs)(I.D, {
-                      className: i()(b.kp, null != o && b.vk),
+                      className: s()(b.kp, null != o && b.vk),
                       onClick: d,
                       tabIndex: null != o ? 0 : -1,
                       children: [
@@ -160,29 +160,29 @@ function B(e) {
     let { channel: t, className: n } = e,
         r = (0, m.Ay)(t, !0);
     return (0, l.jsx)("div", {
-        className: i()(b.kp, n),
+        className: s()(b.kp, n),
         children: (0, l.jsx)(u.E, {
             variant: "body-xs/medium",
-            children: F.intl.format(F.t["2VQq2p"], { channelName: r ?? F.intl.string(F.t.zLZPmk) }),
+            children: P.intl.format(P.t["2VQq2p"], { channelName: r ?? P.intl.string(P.t.zLZPmk) }),
         }),
     });
 }
 function V(e) {
-    let { children: t, hasTooltip: n, guildId: a, inviterUser: i, joinSourceType: u, joinSourceChannelId: o } = e,
-        c = (0, s.bG)([h.A], () => h.A.getChannel(o)),
-        _ = !!n && (u === P.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL || null != i),
+    let { children: t, hasTooltip: n, guildId: a, inviterUser: s, joinSourceType: u, joinSourceChannelId: o } = e,
+        c = (0, i.bG)([L.A], () => L.A.getChannel(o)),
+        _ = !!n && (u === F.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL || null != s),
         d = r.useMemo(
             () =>
-                u === P.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL
+                u === F.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL
                     ? (0, l.jsx)(B, { channel: c })
-                    : (0, l.jsx)(X, { guildId: a, inviterUser: i, joinSourceType: u }),
-            [u, a, i, c],
+                    : (0, l.jsx)(X, { guildId: a, inviterUser: s, joinSourceType: u }),
+            [u, a, s, c],
         );
     return _ ? (0, l.jsx)(E.m, { __unsupportedReactNodeAsText: d, children: t }) : t;
 }
 function H(e) {
     let { type: t } = e,
-        n = (0, P.eN)(t);
+        n = (0, F.eN)(t);
     return null == n
         ? null
         : (0, l.jsx)("div", { className: b.c5, style: { width: 12, height: 12, backgroundImage: n } });
@@ -201,16 +201,16 @@ function w(e) {
             ...g
         } = e,
         T = null != n ? v[n] : null,
-        N = n === P.UP.INTEGRATION && null != E,
+        N = n === F.UP.INTEGRATION && null != E,
         G = (0, S.h)(a),
-        O = (0, s.bG)([h.A], () => h.A.getChannel(o)),
+        O = (0, i.bG)([L.A], () => L.A.getChannel(o)),
         m = r.useCallback(
             (e) => {
                 switch ((e.stopPropagation(), e.preventDefault(), !0)) {
                     case null == t && null == n:
                     case null == n:
                         return;
-                    case n === P.UP.INVITE && null != t:
+                    case n === F.UP.INVITE && null != t:
                         return void (0, k.Ld)(_, {
                             selectedSourceInviteCode: t?.trim() ?? void 0,
                             selectedJoinSourceType: n,
@@ -227,24 +227,24 @@ function w(e) {
     switch (!0) {
         case null == T:
         case null == n:
-        case n === P.UP.UNSPECIFIED:
+        case n === F.UP.UNSPECIFIED:
             return (0, l.jsx)(j, { ...g });
         case null != E && N:
             return (0, l.jsxs)(I.D, {
                 className: b.B$,
                 ...g,
-                "aria-label": (0, P.v8)(E),
+                "aria-label": (0, F.v8)(E),
                 role: "button",
                 tabIndex: 0,
                 onClick: m,
                 children: [
                     (0, l.jsx)(H, { type: E }),
-                    (0, l.jsx)(u.E, { variant: "body-sm/medium", children: (0, P.v8)(E) }),
+                    (0, l.jsx)(u.E, { variant: "body-sm/medium", children: (0, F.v8)(E) }),
                 ],
             });
-        case n === P.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL && null != G:
+        case n === F.UP.SOCIAL_LAYER_INTEGRATION_LINKED_CHANNEL && null != G:
             return (0, l.jsxs)("div", {
-                className: i()(c && b.TS),
+                className: s()(c && b.TS),
                 children: [
                     (0, l.jsxs)(I.D, {
                         className: b.SH,
@@ -263,7 +263,7 @@ function w(e) {
             });
         case null != T:
             return (0, l.jsxs)("div", {
-                className: i()(c && b.TS),
+                className: s()(c && b.TS),
                 children: [
                     (0, l.jsxs)(I.D, {
                         className: b.B$,
@@ -292,14 +292,14 @@ function w(e) {
     }
 }
 let W = r.memo(function (e) {
-    let { userId: t, guildId: n, showJoinMethodContextAsFooter: a, onClickInviter: i } = e,
-        E = (0, s.bG)([p.A], () => p.A.getEnhancedMember(n, t), [n, t]),
+    let { userId: t, guildId: n, showJoinMethodContextAsFooter: a, onClickInviter: s } = e,
+        E = (0, i.bG)([p.A], () => p.A.getEnhancedMember(n, t), [n, t]),
         u = E?.inviterId ?? null,
-        o = (0, s.bG)([U.default], () => U.default.getUser(u), [u]);
+        o = (0, i.bG)([U.default], () => U.default.getUser(u), [u]);
     r.useEffect(() => {
-        null != u && (G.A.requestMembersById(n, [u]), (0, L.A)(u, void 0, { guildId: n }));
+        null != u && (G.A.requestMembersById(n, [u]), (0, h.A)(u, void 0, { guildId: n }));
     }, [n, u]);
-    let c = (0, s.bG)([M.A], () => M.A.hideInstantInvites, []);
+    let c = (0, i.bG)([M.A], () => M.A.hideInstantInvites, []);
     if (null == E) return (0, l.jsx)(j, {});
     let {
             sourceInviteCode: _,
@@ -310,7 +310,7 @@ let W = r.memo(function (e) {
         } = E,
         T = null != d ? v[d] : null,
         N = T?.hasTooltip ?? !1;
-    return (d === P.UP.INVITE || d === P.UP.VANITY_URL || (d === P.UP.MANUAL_MEMBER_VERIFICATION && null != _)) && c
+    return (d === F.UP.INVITE || d === F.UP.VANITY_URL || (d === F.UP.MANUAL_MEMBER_VERIFICATION && null != _)) && c
         ? (0, l.jsx)(y, {})
         : (0, l.jsx)(V, {
               hasTooltip: N && !a,
@@ -327,7 +327,7 @@ let W = r.memo(function (e) {
                   showJoinMethodContextAsFooter: a,
                   inviterUser: o ?? null,
                   guildId: n,
-                  onClickInviter: i,
+                  onClickInviter: s,
               }),
           });
 });

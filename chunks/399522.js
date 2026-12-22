@@ -25,11 +25,11 @@ r.d(
                     step: d = 1,
                     orientation: f = "horizontal",
                 } = e,
-                h = (0, a.useMemo)(() => {
+                p = (0, a.useMemo)(() => {
                     let e = (u - r) / 10;
                     return Math.max((e = (0, n.BU)(e, 0, e + d, d)), d);
                 }, [d, u, r]),
-                p = (0, a.useCallback)(
+                h = (0, a.useCallback)(
                     (e) =>
                         e?.map((t, i) => {
                             let a = 0 === i ? r : e[i - 1],
@@ -38,36 +38,36 @@ r.d(
                         }),
                     [r, u, d],
                 ),
-                m = (0, a.useMemo)(() => p(s(e.value)), [e.value, p]),
-                g = (0, a.useMemo)(() => p(s(e.defaultValue) ?? [r]), [e.defaultValue, r, p]),
+                m = (0, a.useMemo)(() => h(s(e.value)), [e.value, h]),
+                g = (0, a.useMemo)(() => h(s(e.defaultValue) ?? [r]), [e.defaultValue, r, h]),
                 y = l(e.value, e.defaultValue, e.onChange),
                 v = l(e.value, e.defaultValue, e.onChangeEnd),
                 [b, _] = (0, i.P)(m, g, y),
                 [w] = (0, a.useState)(b),
                 [E, x] = (0, a.useState)(Array(b.length).fill(!1)),
                 T = (0, a.useRef)(Array(b.length).fill(!0)),
-                [C, P] = (0, a.useState)(void 0),
-                S = (0, a.useRef)(b),
+                [C, S] = (0, a.useState)(void 0),
+                P = (0, a.useRef)(b),
                 k = (0, a.useRef)(E);
-            function A(e) {
+            function M(e) {
                 return (e - r) / (u - r);
             }
-            function M(e) {
+            function A(e) {
                 return 0 === e ? r : b[e - 1];
             }
             function R(e) {
                 return e === b.length - 1 ? u : b[e + 1];
             }
-            function O(e) {
+            function I(e) {
                 return T.current[e];
             }
-            function I(e, r) {
-                if (t || !O(e)) return;
-                let i = M(e),
+            function O(e, r) {
+                if (t || !I(e)) return;
+                let i = A(e),
                     a = R(e);
                 r = (0, n.BU)(r, i, a, d);
-                let s = o(S.current, e, r);
-                ((S.current = s), _(s));
+                let s = o(P.current, e, r);
+                ((P.current = s), _(s));
             }
             let D = (0, a.useRef)(null);
             function L() {
@@ -98,47 +98,47 @@ r.d(
                 values: b,
                 defaultValues: void 0 !== e.defaultValue ? g : w,
                 getThumbValue: (e) => b[e],
-                setThumbValue: I,
+                setThumbValue: O,
                 setThumbPercent: function (e, t) {
-                    I(e, N(t));
+                    O(e, N(t));
                 },
                 isThumbDragging: (e) => E[e],
                 setThumbDragging: function (e, r) {
                     var n;
-                    if (t || !O(e)) return;
-                    r && (S.current = b);
+                    if (t || !I(e)) return;
+                    r && (P.current = b);
                     let i = k.current[e];
                     ((k.current = o(k.current, e, r)),
                         (n = k.current),
                         (k.current = n),
                         x(n),
-                        v && i && !k.current.some(Boolean) && v(S.current));
+                        v && i && !k.current.some(Boolean) && v(P.current));
                 },
                 focusedThumb: C,
-                setFocusedThumb: P,
-                getThumbPercent: (e) => A(b[e]),
-                getValuePercent: A,
+                setFocusedThumb: S,
+                getThumbPercent: (e) => M(b[e]),
+                getValuePercent: M,
                 getThumbValueLabel: (e) => L(b[e]),
                 getFormattedValue: L,
-                getThumbMinValue: M,
+                getThumbMinValue: A,
                 getThumbMaxValue: R,
                 getPercentValue: N,
-                isThumbEditable: O,
+                isThumbEditable: I,
                 setThumbEditable: function (e, t) {
                     T.current[e] = t;
                 },
                 incrementThumb: function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                         i = Math.max(t, d);
-                    I(e, (0, n.BU)(b[e] + i, r, u, d));
+                    O(e, (0, n.BU)(b[e] + i, r, u, d));
                 },
                 decrementThumb: function (e) {
                     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : 1,
                         i = Math.max(t, d);
-                    I(e, (0, n.BU)(b[e] - i, r, u, d));
+                    O(e, (0, n.BU)(b[e] - i, r, u, d));
                 },
                 step: d,
-                pageSize: h,
+                pageSize: p,
                 orientation: f,
                 isDisabled: t,
             };

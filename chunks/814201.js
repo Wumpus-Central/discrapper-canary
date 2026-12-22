@@ -1,44 +1,44 @@
-var s = i(855986),
-    n = i(73153);
-i(628049);
-let r = [],
+var i = r(855986),
+    n = r(73153);
+r(628049);
+let E = [],
     a = 5;
-function l(e, t) {
+function o(e, t) {
     return null != e.subscription_id || t?.subscription_id == null ? e : { ...e, subscription_id: t.subscription_id };
 }
-function o(e) {
-    let { guildId: t, gameServer: i } = e;
+function _(e) {
+    let { guildId: t, gameServer: r } = e;
     null != t ||
-        (r = -1 === r.findIndex((e) => e.id === i.id) ? [...r, i] : r.map((e) => (e.id === i.id ? l(i, e) : e)));
+        (E = -1 === E.findIndex((e) => e.id === r.id) ? [...E, r] : E.map((e) => (e.id === r.id ? o(r, e) : e)));
 }
-class c extends s.Ay.Store {
+class d extends i.Ay.Store {
     static displayName = "OwnedGameServersStore";
     getGameServers() {
-        return r;
+        return E;
     }
     getMaxServers() {
         return a;
     }
 }
-let d = new c(n.h, {
+let s = new d(n.h, {
     LOGOUT: function () {
-        ((r = []), (a = 5));
+        ((E = []), (a = 5));
     },
     GAME_SERVER_FETCH_MY_SERVERS_SUCCESS: function (e) {
-        let { gameServers: t, maxServers: i } = e;
-        ((r = t.map((e) =>
-            l(
+        let { gameServers: t, maxServers: r } = e;
+        ((E = t.map((e) =>
+            o(
                 e,
-                r.find((t) => t.id === e.id),
+                E.find((t) => t.id === e.id),
             ),
         )),
-            (a = i ?? 5));
+            (a = r ?? 5));
     },
-    GAME_SERVER_CREATE: o,
-    GAME_SERVER_UPDATE: o,
+    GAME_SERVER_CREATE: _,
+    GAME_SERVER_UPDATE: _,
     GAME_SERVER_DELETE: function (e) {
-        let { guildId: t, gameServerId: i } = e;
-        null == t && (r = r.filter((e) => e.id !== i));
+        let { guildId: t, gameServerId: r } = e;
+        null == t && (E = E.filter((e) => e.id !== r));
     },
 });
-i.d(t, {}, { A: d });
+r.d(t, {}, { A: s });

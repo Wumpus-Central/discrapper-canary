@@ -17,8 +17,8 @@ let a = r(882630),
     c = u.isObject,
     d = u.mixin,
     f = u.hasOwn,
-    h = r(531679),
-    p = r(427879);
+    p = r(531679),
+    h = r(427879);
 function m() {}
 e.exports = function (e, r) {
     return "function" == typeof r
@@ -217,7 +217,7 @@ function E(e, t) {
     }),
     (g.serialize = { "application/x-www-form-urlencoded": s.stringify, "application/json": o }),
     (g.parse = { "application/x-www-form-urlencoded": b, "application/json": JSON.parse }),
-    d(w.prototype, h.prototype),
+    d(w.prototype, p.prototype),
     (w.prototype._parseBody = function (e) {
         let t = g.parse[this.type];
         return this.req._parser
@@ -372,10 +372,10 @@ function E(e, t) {
             this.emit("request", this),
             t.send(void 0 === r ? null : r));
     }),
-    (g.agent = () => new p()));
+    (g.agent = () => new h()));
 for (var x = 0, T = ["GET", "POST", "OPTIONS", "PATCH", "PUT", "DELETE"]; x < T.length; x++) {
     let e = T[x];
-    p.prototype[e.toLowerCase()] = function (t, r) {
+    h.prototype[e.toLowerCase()] = function (t, r) {
         let n = new g.Request(e, t);
         return (this._setDefaults(n), r && n.end(r), n);
     };
@@ -384,7 +384,7 @@ function C(e, t, r) {
     let n = g("DELETE", e);
     return ("function" == typeof t && ((r = t), (t = null)), t && n.send(t), r && n.end(r), n);
 }
-((p.prototype.del = p.prototype.delete),
+((h.prototype.del = h.prototype.delete),
     (g.get = (e, t, r) => {
         let n = g("GET", e);
         return ("function" == typeof t && ((r = t), (t = null)), t && n.query(t), r && n.end(r), n);

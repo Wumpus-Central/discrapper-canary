@@ -749,12 +749,12 @@ class f {
             })(await this.host.loadWebAssemblyModule(t, { loadAsync: !0 }), e.languageExport)();
         if (!u) throw new n("grammar-registration-failed", "grammar tree_sitter_* export returned null");
         let [c, d] = i(this.host, e.languageId),
-            [f, p] = i(this.host, r),
+            [f, h] = i(this.host, r),
             [m, g] = i(this.host, s),
             [y, v] = i(this.host, l),
             b = 0;
         try {
-            b = this.abi.arborium_rt_register_grammar(u, c, d, f, p, m, g, y, v);
+            b = this.abi.arborium_rt_register_grammar(u, c, d, f, h, m, g, y, v);
         } finally {
             (c && this.host._free(c), f && this.host._free(f), m && this.host._free(m), y && this.host._free(y));
         }
@@ -763,10 +763,10 @@ class f {
                 "grammar-registration-failed",
                 "arborium_rt_register_grammar returned 0 (query compile failure, bad language ptr, or empty name?)",
             );
-        return new h(this, b, u, e.languageId);
+        return new p(this, b, u, e.languageId);
     }
 }
-class h {
+class p {
     runtime;
     id;
     languagePtr;
@@ -779,7 +779,7 @@ class h {
         this.#t();
         let e = this.runtime.abi.arborium_rt_create_session(this.id);
         if (0 === e) throw new n("session-creation-failed", `arborium_rt_create_session(${this.id}) returned 0`);
-        return new p(this, e);
+        return new h(this, e);
     }
     unregister() {
         this.#e || (this.runtime.abi.arborium_rt_unregister_grammar(this.id), (this.#e = !0));
@@ -788,7 +788,7 @@ class h {
         if (this.#e) throw new n("grammar-registration-failed", `grammar ${this.id} has been unregistered`);
     }
 }
-class p {
+class h {
     grammar;
     id;
     #r = !1;

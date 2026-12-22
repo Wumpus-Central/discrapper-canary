@@ -23,10 +23,10 @@ function f(e, t) {
 }
 async function A() {
     let e = performance.now(),
-        t = await E();
+        t = await p();
     if (a && e > o && t?.encodeFailed === !0) {
         let e = d;
-        (p(), null != e && f(e.appId, "encode_failed"));
+        (E(), null != e && f(e.appId, "encode_failed"));
     }
 }
 function I() {
@@ -35,12 +35,12 @@ function I() {
 function m() {
     return l.Ay.getMediaEngine().supports(s.O5.CONJURE_SNAPSHOT);
 }
-function E() {
+function p() {
     return l.Ay.getMediaEngine()
         .getSnapshotStats()
         .catch(() => null);
 }
-function p() {
+function E() {
     if (!a) return;
     for (let e of ((a = !1), null != u && clearInterval(u), (u = null), r.g)) e.removeChangeListener(I);
     let e = l.Ay.getMediaEngine();
@@ -50,12 +50,12 @@ n.d(
     t,
     {},
     {
-        Az: E,
+        Az: p,
         DD: f,
         aG: function () {
             return null != h();
         },
-        ik: p,
+        ik: E,
         it: function (e, t, n) {
             for (let t of ["appId", "appName"]) {
                 let n = e?.[t];

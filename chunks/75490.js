@@ -19,8 +19,8 @@ r.d(
                 c = (0, a.useRef)(!1),
                 [, d] = (0, a.useState)(!1),
                 f = (0, a.useRef)(null),
-                h = (0, a.useRef)(null),
-                [, p] = (0, a.useState)(null),
+                p = (0, a.useRef)(null),
+                [, h] = (0, a.useState)(null),
                 m = (0, a.useMemo)(() => o(e.selectedKeys), [e.selectedKeys]),
                 g = (0, a.useMemo)(() => o(e.defaultSelectedKeys, new (0, n.L)()), [e.defaultSelectedKeys]),
                 [y, v] = (0, i.P)(m, g, e.onSelectionChange),
@@ -47,11 +47,11 @@ r.d(
                         return f.current;
                     },
                     get childFocusStrategy() {
-                        return h.current;
+                        return p.current;
                     },
                     setFocusedKey(e) {
                         let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "first";
-                        ((f.current = e), (h.current = t), p(e));
+                        ((f.current = e), (p.current = t), h(e));
                     },
                     selectedKeys: y,
                     setSelectedKeys(e) {

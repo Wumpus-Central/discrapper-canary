@@ -40,10 +40,10 @@ var n =
                 } else {
                     a.call(u, n) && i.filter(u) && (r || !t.includes(u)) && o.push(u);
                     var f = u.shadowRoot || ("function" == typeof i.getShadowRoot && i.getShadowRoot(u)),
-                        h = !s(f, !1) && (!i.shadowRootFilter || i.shadowRootFilter(u));
-                    if (f && h) {
-                        var p = e(!0 === f ? u.children : f.children, !0, i);
-                        i.flatten ? o.push.apply(o, p) : o.push({ scopeParent: u, candidates: p });
+                        p = !s(f, !1) && (!i.shadowRootFilter || i.shadowRootFilter(u));
+                    if (f && p) {
+                        var h = e(!0 === f ? u.children : f.children, !0, i);
+                        i.flatten ? o.push.apply(o, h) : o.push({ scopeParent: u, candidates: h });
                     } else l.unshift.apply(l, u.children);
                 }
         }
@@ -56,11 +56,11 @@ var n =
         if (!e) throw Error("No node provided");
         return e.tabIndex < 0 && (/^(AUDIO|VIDEO|DETAILS)$/.test(e.tagName) || l(e)) && !d(e) ? 0 : e.tabIndex;
     },
-    h = function (e, t) {
+    p = function (e, t) {
         var r = f(e);
         return r < 0 && t && !d(e) ? 0 : r;
     },
-    p = function (e, t) {
+    h = function (e, t) {
         return e.tabIndex === t.tabIndex ? e.documentOrder - t.documentOrder : e.tabIndex - t.tabIndex;
     },
     m = function (e) {
@@ -185,14 +185,14 @@ var n =
         var t = parseInt(e.getAttribute("tabindex"), 10);
         return !!isNaN(t) || !!(t >= 0);
     },
-    P = function e(t) {
+    S = function e(t) {
         var r = [],
             n = [];
         return (
             t.forEach(function (t, i) {
                 var a = !!t.scopeParent,
                     o = a ? t.scopeParent : t,
-                    s = h(o, a),
+                    s = p(o, a),
                     l = a ? e(t.candidates) : o;
                 0 === s
                     ? a
@@ -201,7 +201,7 @@ var n =
                     : n.push({ documentOrder: i, tabIndex: s, item: t, isScope: a, content: l });
             }),
             n
-                .sort(p)
+                .sort(h)
                 .reduce(function (e, t) {
                     return (t.isScope ? e.push.apply(e, t.content) : e.push(t.content), e);
                 }, [])
@@ -217,7 +217,7 @@ r.d(
             return !1 !== a.call(e, n) && T(t, e);
         },
         Kr: function (e, t) {
-            return P(
+            return S(
                 (t = t || {}).getShadowRoot
                     ? c([e], t.includeContainer, {
                           filter: T.bind(null, t),

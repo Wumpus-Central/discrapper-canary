@@ -71,17 +71,17 @@ function f(e) {
         );
     }
 }
-function h(e) {
+function p(e) {
     return e[e.length - 1];
 }
-function p(e, t, r) {
+function h(e, t, r) {
     return isNaN(e) ? t : isNaN(t) ? e : e + (t - e) * r;
 }
 function m(e, t, r) {
     return (r - e) / (t - e);
 }
 function g(e, t, r) {
-    return p(t[0], t[1], m(e[0], e[1], r));
+    return h(t[0], t[1], m(e[0], e[1], r));
 }
 function y(e) {
     return e.map((e) =>
@@ -119,11 +119,11 @@ var x = Object.freeze({
     bisectLeft: E,
     clamp: v,
     copySign: b,
-    interpolate: p,
+    interpolate: h,
     interpolateInv: m,
     isNone: l,
     isString: a,
-    last: h,
+    last: p,
     mapRange: g,
     multiplyMatrices: i,
     parseCoordGrammar: y,
@@ -161,26 +161,26 @@ var C = {
         this.verbose && globalThis?.console?.warn?.(e);
     },
 };
-let P = { D50: [0.3457 / 0.3585, 1, 0.2958 / 0.3585], D65: [0.3127 / 0.329, 1, 0.3583 / 0.329] };
-function S(e) {
-    return Array.isArray(e) ? e : P[e];
+let S = { D50: [0.3457 / 0.3585, 1, 0.2958 / 0.3585], D65: [0.3127 / 0.329, 1, 0.3583 / 0.329] };
+function P(e) {
+    return Array.isArray(e) ? e : S[e];
 }
 function k(e, t, r, n = {}) {
-    if (((e = S(e)), (t = S(t)), !e || !t))
+    if (((e = P(e)), (t = P(t)), !e || !t))
         throw TypeError(`Missing white point to convert ${!e ? "from" : ""}${!e && !t ? "/" : ""}${!t ? "to" : ""}`);
     if (e === t) return r;
     let a = { W1: e, W2: t, XYZ: r, options: n };
     if (
         (T.run("chromatic-adaptation-start", a),
         a.M ||
-            (a.W1 === P.D65 && a.W2 === P.D50
+            (a.W1 === S.D65 && a.W2 === S.D50
                 ? (a.M = [
                       [1.0479297925449969, 0.022946870601609652, -0.05019226628920524],
                       [0.02962780877005599, 0.9904344267538799, -0.017073799063418826],
                       [-0.009243040646204504, 0.015055191490298152, 0.7518742814281371],
                   ])
-                : a.W1 === P.D50 &&
-                  a.W2 === P.D65 &&
+                : a.W1 === S.D50 &&
+                  a.W2 === S.D65 &&
                   (a.M = [
                       [0.955473421488075, -0.02309845494876471, 0.06325924320057072],
                       [-0.0283697093338637, 1.0099953980813041, 0.021041441191917323],
@@ -192,14 +192,14 @@ function k(e, t, r, n = {}) {
         return i(a.M, a.XYZ);
     throw TypeError("Only Bradford CAT with white points D50 and D65 supported for now.");
 }
-let A = new Set(["<number>", "<percentage>", "<angle>"]);
-function M(e, t, r, n) {
+let M = new Set(["<number>", "<percentage>", "<angle>"]);
+function A(e, t, r, n) {
     return Object.entries(e.coords).map(([e, i], a) => {
         let o,
             s = t.coordGrammar[a],
             l = n[a],
             u = l?.type;
-        if (!(o = l.none ? s.find((e) => A.has(e)) : s.find((e) => e == u))) {
+        if (!(o = l.none ? s.find((e) => M.has(e)) : s.find((e) => e == u))) {
             let t = i.name || e;
             throw TypeError(`${u ?? l.raw} not allowed for ${t} in ${r}()`);
         }
@@ -219,13 +219,13 @@ function R(e, { meta: t } = {}) {
                 n = e.startsWith("--") ? e.substring(2) : `--${e}`,
                 i = [e, n],
                 a = r.parsed.rawArgs.indexOf("/") > 0 ? r.parsed.args.pop() : 1;
-            for (let n of I.all) {
+            for (let n of O.all) {
                 let o = n.getFormat("color");
                 if (o && (i.includes(o.id) || o.ids?.filter((e) => i.includes(e)).length)) {
                     let i,
                         s = Object.keys(n.coords).map((e, t) => r.parsed.args[t] || 0);
                     return (
-                        o.coordGrammar && (i = M(n, o, "color", s)),
+                        o.coordGrammar && (i = A(n, o, "color", s)),
                         t && Object.assign(t, { formatId: "color", types: i }),
                         o.id.startsWith("--") &&
                             !e.startsWith("--") &&
@@ -242,29 +242,29 @@ function R(e, { meta: t } = {}) {
                 }
             }
             let o = "",
-                s = e in I.registry ? e : n;
-            if (s in I.registry) {
-                let e = I.registry[s].formats?.color?.id;
+                s = e in O.registry ? e : n;
+            if (s in O.registry) {
+                let e = O.registry[s].formats?.color?.id;
                 e && (o = `Did you mean color(${e})?`);
             }
             throw TypeError(`Cannot parse color(${e}). ` + (o || "Missing a plugin?"));
         }
-        for (let n of I.all) {
+        for (let n of O.all) {
             let i = n.getFormat(e);
             if (i && "function" === i.type) {
                 let a,
                     o = 1;
-                (i.lastAlpha || h(r.parsed.args).alpha) && (o = r.parsed.args.pop());
+                (i.lastAlpha || p(r.parsed.args).alpha) && (o = r.parsed.args.pop());
                 let s = r.parsed.args;
                 return (
-                    i.coordGrammar && (a = M(n, i, e, s)),
+                    i.coordGrammar && (a = A(n, i, e, s)),
                     t && Object.assign(t, { formatId: i.name, types: a }),
                     { spaceId: n.id, coords: s, alpha: o }
                 );
             }
         }
     } else
-        for (let e of I.all)
+        for (let e of O.all)
             for (let n in e.formats) {
                 let i = e.formats[n];
                 if ("custom" !== i.type || (i.test && !i.test(r.str))) continue;
@@ -273,31 +273,31 @@ function R(e, { meta: t } = {}) {
             }
     throw TypeError(`Could not parse ${e} as a color. Missing a plugin?`);
 }
-function O(e) {
-    if (Array.isArray(e)) return e.map(O);
+function I(e) {
+    if (Array.isArray(e)) return e.map(I);
     if (!e) throw TypeError("Empty color reference");
     a(e) && (e = R(e));
     let t = e.space || e.spaceId;
-    return (t instanceof I || (e.space = I.get(t)), void 0 === e.alpha && (e.alpha = 1), e);
+    return (t instanceof O || (e.space = O.get(t)), void 0 === e.alpha && (e.alpha = 1), e);
 }
-class I {
+class O {
     constructor(e) {
         ((this.id = e.id),
             (this.name = e.name),
-            (this.base = e.base ? I.get(e.base) : null),
+            (this.base = e.base ? O.get(e.base) : null),
             (this.aliases = e.aliases),
             this.base && ((this.fromBase = e.fromBase), (this.toBase = e.toBase)));
         let t = e.coords ?? this.base.coords;
         for (let e in t) "name" in t[e] || (t[e].name = e);
         this.coords = t;
         let r = e.white ?? this.base.white ?? "D65";
-        for (let t in ((this.white = S(r)), (this.formats = e.formats ?? {}), this.formats)) {
+        for (let t in ((this.white = P(r)), (this.formats = e.formats ?? {}), this.formats)) {
             let e = this.formats[t];
             ((e.type ||= "function"), (e.name ||= t));
         }
         (this.formats.color?.id || (this.formats.color = { ...(this.formats.color ?? {}), id: e.cssId || this.id }),
             e.gamutSpace
-                ? (this.gamutSpace = "self" === e.gamutSpace ? this : I.get(e.gamutSpace))
+                ? (this.gamutSpace = "self" === e.gamutSpace ? this : O.get(e.gamutSpace))
                 : this.isPolar
                   ? (this.gamutSpace = this.base)
                   : (this.gamutSpace = this),
@@ -353,10 +353,10 @@ class I {
     to(e, t) {
         let r, n;
         if (1 == arguments.length) {
-            let r = O(e);
+            let r = I(e);
             [e, t] = [r.space, r.coords];
         }
-        if (((e = I.get(e)), this.equals(e))) return t;
+        if (((e = O.get(e)), this.equals(e))) return t;
         t = t.map((e) => (Number.isNaN(e) ? 0 : e));
         let i = this.path,
             a = e.path;
@@ -370,10 +370,10 @@ class I {
     }
     from(e, t) {
         if (1 == arguments.length) {
-            let r = O(e);
+            let r = I(e);
             [e, t] = [r.space, r.coords];
         }
-        return (e = I.get(e)).to(this, t);
+        return (e = O.get(e)).to(this, t);
     }
     toString() {
         return `${this.name} (${this.id})`;
@@ -389,7 +389,7 @@ class I {
     }
     static registry = {};
     static get all() {
-        return [...new Set(Object.values(I.registry))];
+        return [...new Set(Object.values(O.registry))];
     }
     static register(e, t) {
         if (
@@ -402,13 +402,13 @@ class I {
         return t;
     }
     static get(e, ...t) {
-        if (!e || e instanceof I) return e;
+        if (!e || e instanceof O) return e;
         if ("string" === o(e)) {
-            let t = I.registry[e.toLowerCase()];
+            let t = O.registry[e.toLowerCase()];
             if (!t) throw TypeError(`No color space found with id = "${e}"`);
             return t;
         }
-        if (t.length) return I.get(...t);
+        if (t.length) return O.get(...t);
         throw TypeError(`${e} is not a valid color space`);
     }
     static resolveCoord(e, t) {
@@ -423,7 +423,7 @@ class I {
                 : Array.isArray(e)
                   ? ([r, n] = e)
                   : ((r = e.space), (n = e.coordId)),
-            (r = I.get(r)) || (r = t),
+            (r = O.get(r)) || (r = t),
             !r)
         )
             throw TypeError(
@@ -433,7 +433,7 @@ class I {
             let e = Object.entries(r.coords)[n];
             if (e) return { space: r, id: e[0], index: n, ...e[1] };
         }
-        r = I.get(r);
+        r = O.get(r);
         let a = n.toLowerCase(),
             s = 0;
         for (let e in r.coords) {
@@ -468,7 +468,7 @@ function D(e, { coords: t } = {}) {
     }
     return e;
 }
-var L = new I({
+var L = new O({
     id: "xyz-d65",
     name: "XYZ D65",
     coords: { x: { name: "X" }, y: { name: "Y" }, z: { name: "Z" } },
@@ -476,7 +476,7 @@ var L = new I({
     formats: { color: { ids: ["xyz-d65", "xyz"] } },
     aliases: ["xyz"],
 });
-class N extends I {
+class N extends O {
     constructor(e) {
         (e.coords ||
             (e.coords = {
@@ -497,30 +497,30 @@ class N extends I {
     }
 }
 function F(e, t) {
-    return ((e = O(e)), !t || e.space.equals(t)) ? e.coords.slice() : (t = I.get(t)).from(e);
+    return ((e = I(e)), !t || e.space.equals(t)) ? e.coords.slice() : (t = O.get(t)).from(e);
 }
 function j(e, t) {
-    e = O(e);
-    let { space: r, index: n } = I.resolveCoord(t, e.space);
+    e = I(e);
+    let { space: r, index: n } = O.resolveCoord(t, e.space);
     return F(e, r)[n];
 }
 function V(e, t, r) {
-    return ((e = O(e)), (t = I.get(t)), (e.coords = t.to(e.space, r)), e);
+    return ((e = I(e)), (t = O.get(t)), (e.coords = t.to(e.space, r)), e);
 }
 function B(e, t, r) {
-    if (((e = O(e)), 2 == arguments.length && "object" === o(arguments[1]))) {
+    if (((e = I(e)), 2 == arguments.length && "object" === o(arguments[1]))) {
         let t = arguments[1];
         for (let r in t) B(e, r, t[r]);
     } else {
         "function" == typeof r && (r = r(j(e, t)));
-        let { space: n, index: i } = I.resolveCoord(t, e.space),
+        let { space: n, index: i } = O.resolveCoord(t, e.space),
             a = F(e, n);
         ((a[i] = r), V(e, n, a));
     }
     return e;
 }
 ((V.returns = "color"), (B.returns = "color"));
-var U = new I({
+var U = new O({
     id: "xyz-d50",
     name: "XYZ D50",
     white: "D50",
@@ -528,11 +528,11 @@ var U = new I({
     fromBase: (e) => k(L.white, "D50", e),
     toBase: (e) => k("D50", L.white, e),
 });
-let $ = 216 / 24389,
-    W = 24 / 116,
+let W = 216 / 24389,
+    $ = 24 / 116,
     H = 24389 / 27,
-    z = P.D50;
-var K = new I({
+    K = S.D50;
+var z = new O({
     id: "lab",
     name: "Lab",
     coords: {
@@ -540,10 +540,10 @@ var K = new I({
         a: { refRange: [-125, 125] },
         b: { refRange: [-125, 125] },
     },
-    white: z,
+    white: K,
     base: U,
     fromBase(e) {
-        let t = e.map((e, t) => e / z[t]).map((e) => (e > $ ? Math.cbrt(e) : (H * e + 16) / 116));
+        let t = e.map((e, t) => e / K[t]).map((e) => (e > W ? Math.cbrt(e) : (H * e + 16) / 116));
         return [116 * t[1] - 16, 500 * (t[0] - t[1]), 200 * (t[1] - t[2])];
     },
     toBase(e) {
@@ -553,20 +553,20 @@ var K = new I({
             (t[0] = e[1] / 500 + t[1]),
             (t[2] = t[1] - e[2] / 200),
             [
-                t[0] > W ? Math.pow(t[0], 3) : (116 * t[0] - 16) / H,
+                t[0] > $ ? Math.pow(t[0], 3) : (116 * t[0] - 16) / H,
                 e[0] > 8 ? Math.pow((e[0] + 16) / 116, 3) : e[0] / H,
-                t[2] > W ? Math.pow(t[2], 3) : (116 * t[2] - 16) / H,
-            ].map((e, t) => e * z[t])
+                t[2] > $ ? Math.pow(t[2], 3) : (116 * t[2] - 16) / H,
+            ].map((e, t) => e * K[t])
         );
     },
     formats: {
         lab: { coords: ["<number> | <percentage>", "<number> | <percentage>[-1,1]", "<number> | <percentage>[-1,1]"] },
     },
 });
-function G(e) {
+function Y(e) {
     return ((e % 360) + 360) % 360;
 }
-var Y = new I({
+var G = new O({
     id: "lch",
     name: "LCH",
     coords: {
@@ -574,13 +574,13 @@ var Y = new I({
         c: { refRange: [0, 150], name: "Chroma" },
         h: { refRange: [0, 360], type: "angle", name: "Hue" },
     },
-    base: K,
+    base: z,
     fromBase(e) {
         let t,
             [r, n, i] = e;
         return (
             (t = 0.02 > Math.abs(n) && 0.02 > Math.abs(i) ? 0 / 0 : (180 * Math.atan2(i, n)) / Math.PI),
-            [r, Math.sqrt(n ** 2 + i ** 2), G(t)]
+            [r, Math.sqrt(n ** 2 + i ** 2), Y(t)]
         );
     },
     toBase(e) {
@@ -602,40 +602,40 @@ function Z(e) {
 }
 function Q(e, t, { kL: r = 1, kC: n = 1, kH: i = 1 } = {}) {
     let a, o;
-    [e, t] = O([e, t]);
-    let [s, l, u] = K.from(e),
-        c = Y.from(K, [s, l, u])[1],
-        [d, f, h] = K.from(t),
-        p = Y.from(K, [d, f, h])[1];
-    (c < 0 && (c = 0), p < 0 && (p = 0));
-    let m = Z((c + p) / 2),
+    [e, t] = I([e, t]);
+    let [s, l, u] = z.from(e),
+        c = G.from(z, [s, l, u])[1],
+        [d, f, p] = z.from(t),
+        h = G.from(z, [d, f, p])[1];
+    (c < 0 && (c = 0), h < 0 && (h = 0));
+    let m = Z((c + h) / 2),
         g = 0.5 * (1 - Math.sqrt(m / (m + 0x16bcc41e9))),
         y = (1 + g) * l,
         v = (1 + g) * f,
         b = Math.sqrt(y ** 2 + u ** 2),
-        _ = Math.sqrt(v ** 2 + h ** 2),
+        _ = Math.sqrt(v ** 2 + p ** 2),
         w = 0 === y && 0 === u ? 0 : Math.atan2(u, y),
-        E = 0 === v && 0 === h ? 0 : Math.atan2(h, v);
+        E = 0 === v && 0 === p ? 0 : Math.atan2(p, v);
     (w < 0 && (w += 2 * q), E < 0 && (E += 2 * q), (w *= X));
     let x = d - s,
         T = _ - b,
-        P = (E *= X) - w,
-        S = w + E,
-        k = Math.abs(P);
+        S = (E *= X) - w,
+        P = w + E,
+        k = Math.abs(S);
     b * _ == 0
         ? (a = 0)
         : k <= 180
-          ? (a = P)
-          : P > 180
-            ? (a = P - 360)
-            : P < -180
-              ? (a = P + 360)
+          ? (a = S)
+          : S > 180
+            ? (a = S - 360)
+            : S < -180
+              ? (a = S + 360)
               : C.warn("the unthinkable has happened");
-    let A = 2 * Math.sqrt(_ * b) * Math.sin((a * J) / 2),
-        M = (s + d) / 2,
+    let M = 2 * Math.sqrt(_ * b) * Math.sin((a * J) / 2),
+        A = (s + d) / 2,
         R = (b + _) / 2,
-        I = Z(R),
-        D = (M - 50) ** 2,
+        O = Z(R),
+        D = (A - 50) ** 2,
         L = 1 + (0.015 * D) / Math.sqrt(20 + D),
         N = 1 + 0.045 * R,
         F =
@@ -645,7 +645,7 @@ function Q(e, t, { kL: r = 1, kC: n = 1, kH: i = 1 } = {}) {
                 (1 -
                     0.17 *
                         Math.cos(
-                            ((o = b * _ == 0 ? S : k <= 180 ? S / 2 : S < 360 ? (S + 360) / 2 : (S - 360) / 2) - 30) *
+                            ((o = b * _ == 0 ? P : k <= 180 ? P / 2 : P < 360 ? (P + 360) / 2 : (P - 360) / 2) - 30) *
                                 J,
                         ) +
                     0.24 * Math.cos(2 * o * J) +
@@ -655,12 +655,12 @@ function Q(e, t, { kL: r = 1, kC: n = 1, kH: i = 1 } = {}) {
     return Math.sqrt(
         (j +=
             (T / (n * N)) ** 2 +
-            (A / (i * F)) ** 2 +
+            (M / (i * F)) ** 2 +
             (T / (n * N)) *
                 (-1 *
                     Math.sin(2 * (30 * Math.exp(-1 * ((o - 275) / 25) ** 2)) * J) *
-                    (2 * Math.sqrt(I / (I + 0x16bcc41e9)))) *
-                (A / (i * F))),
+                    (2 * Math.sqrt(O / (O + 0x16bcc41e9)))) *
+                (M / (i * F))),
     );
 }
 let ee = [
@@ -683,7 +683,7 @@ let ee = [
         [1, -0.1055613458156586, -0.0638541728258133],
         [1, -0.0894841775298119, -1.2914855480194092],
     ];
-var ei = new I({
+var ei = new O({
     id: "oklab",
     name: "Oklab",
     coords: { l: { refRange: [0, 1], name: "Lightness" }, a: { refRange: [-0.4, 0.4] }, b: { refRange: [-0.4, 0.4] } },
@@ -704,13 +704,13 @@ var ei = new I({
     },
 });
 function ea(e, t) {
-    [e, t] = O([e, t]);
+    [e, t] = I([e, t]);
     let [r, n, i] = ei.from(e),
         [a, o, s] = ei.from(t);
     return Math.sqrt((r - a) ** 2 + (n - o) ** 2 + (i - s) ** 2);
 }
 function eo(e, t, { epsilon: r = 75e-6 } = {}) {
-    ((e = O(e)), t || (t = e.space), (t = I.get(t)));
+    ((e = I(e)), t || (t = e.space), (t = O.get(t)));
     let n = e.coords;
     return (t !== e.space && (n = t.from(e)), t.inGamut(n, { epsilon: r }));
 }
@@ -718,7 +718,7 @@ function es(e) {
     return { space: e.space, coords: e.coords.slice(), alpha: e.alpha };
 }
 function el(e, t, r = "lab") {
-    let n = (r = I.get(r)).from(e),
+    let n = (r = O.get(r)).from(e),
         i = r.from(t);
     return Math.sqrt(
         n.reduce((e, t, r) => {
@@ -728,7 +728,7 @@ function el(e, t, r = "lab") {
     );
 }
 let eu = Math.PI / 180;
-var ec = new I({
+var ec = new O({
     id: "xyz-abs-d65",
     cssId: "--xyz-abs-d65",
     name: "Absolute XYZ D65",
@@ -743,8 +743,8 @@ var ec = new I({
 });
 let ed = 2610 / 16384,
     ef = 16384 / 2610,
-    eh = 2413 / 128,
-    ep = (1.7 * 2523) / 32,
+    ep = 2413 / 128,
+    eh = (1.7 * 2523) / 32,
     em = 32 / (1.7 * 2523),
     eg = [
         [0.41478972, 0.579999, 0.014648],
@@ -766,7 +766,7 @@ let ed = 2610 / 16384,
         [0.9999999999999999, -0.1386050432715393, -0.05804731615611886],
         [0.9999999999999998, -0.09601924202631895, -0.8118918960560388],
     ];
-var e_ = new I({
+var e_ = new O({
         id: "jzazbz",
         name: "Jzazbz",
         coords: { jz: { refRange: [0, 1], name: "Jz" }, az: { refRange: [-0.5, 0.5] }, bz: { refRange: [-0.5, 0.5] } },
@@ -774,7 +774,7 @@ var e_ = new I({
         fromBase(e) {
             let [t, r, n] = e,
                 a = i(eg, [1.15 * t - (1.15 - 1) * n, 0.66 * r - (0.66 - 1) * t, n]).map(function (e) {
-                    return ((0.8359375 + eh * (e / 1e4) ** ed) / (1 + 18.6875 * (e / 1e4) ** ed)) ** ep;
+                    return ((0.8359375 + ep * (e / 1e4) ** ed) / (1 + 18.6875 * (e / 1e4) ** ed)) ** eh;
                 }),
                 [o, s, l] = i(ev, a);
             return [((1 + -0.56) * o) / (1 + -0.56 * o) - 16295499532821565e-27, s, l];
@@ -783,7 +783,7 @@ var e_ = new I({
             let [t, r, n] = e,
                 a = i(eb, [(t + 16295499532821565e-27) / (1 + -0.56 - -0.56 * (t + 16295499532821565e-27)), r, n]).map(
                     function (e) {
-                        return 1e4 * ((0.8359375 - e ** em) / (18.6875 * e ** em - eh)) ** ef;
+                        return 1e4 * ((0.8359375 - e ** em) / (18.6875 * e ** em - ep)) ** ef;
                     },
                 ),
                 [o, s, l] = i(ey, a),
@@ -796,7 +796,7 @@ var e_ = new I({
             },
         },
     }),
-    ew = new I({
+    ew = new O({
         id: "jzczhz",
         name: "JzCzHz",
         coords: {
@@ -810,7 +810,7 @@ var e_ = new I({
                 [r, n, i] = e;
             return (
                 (t = 2e-4 > Math.abs(n) && 2e-4 > Math.abs(i) ? 0 / 0 : (180 * Math.atan2(i, n)) / Math.PI),
-                [r, Math.sqrt(n ** 2 + i ** 2), G(t)]
+                [r, Math.sqrt(n ** 2 + i ** 2), Y(t)]
             );
         },
         toBase: (e) => [e[0], e[1] * Math.cos((e[2] * Math.PI) / 180), e[1] * Math.sin((e[2] * Math.PI) / 180)],
@@ -819,8 +819,8 @@ let eE = 2413 / 128,
     ex = 2610 / 16384,
     eT = 2523 / 32,
     eC = 16384 / 2610,
-    eP = 32 / 2523,
-    eS = [
+    eS = 32 / 2523,
+    eP = [
         [0.3592832590121217, 0.6976051147779502, -0.035891593232029],
         [-0.1920808463704993, 1.100476797037432, 0.0753748658519118],
         [0.0070797844607479, 0.0748396662186362, 0.8433265453898765],
@@ -830,17 +830,17 @@ let eE = 2413 / 128,
         [6610 / 4096, -13613 / 4096, 7003 / 4096],
         [17933 / 4096, -17390 / 4096, -543 / 4096],
     ],
-    eA = [
+    eM = [
         [0.9999999999999998, 0.0086090370379328, 0.111029625003026],
         [0.9999999999999998, -0.0086090370379328, -0.1110296250030259],
         [0.9999999999999998, 0.5600313357106791, -0.3206271749873188],
     ],
-    eM = [
+    eA = [
         [2.0701522183894223, -1.3263473389671563, 0.2066510476294053],
         [0.3647385209748072, 0.6805660249472273, -0.0453045459220347],
         [-0.0497472075358123, -0.0492609666966131, 1.1880659249923042],
     ];
-var eR = new I({
+var eR = new O({
     id: "ictcp",
     name: "ICTCP",
     coords: {
@@ -852,7 +852,7 @@ var eR = new I({
     fromBase: (e) => {
         var t;
         return (
-            (t = i(eS, e)),
+            (t = i(eP, e)),
             i(
                 ek,
                 t.map(function (e) {
@@ -863,15 +863,15 @@ var eR = new I({
     },
     toBase: (e) =>
         i(
-            eM,
-            i(eA, e).map(function (e) {
-                let t = Math.max(e ** eP - 0.8359375, 0);
-                return 1e4 * (t / (eE - 18.6875 * e ** eP)) ** eC;
+            eA,
+            i(eM, e).map(function (e) {
+                let t = Math.max(e ** eS - 0.8359375, 0);
+                return 1e4 * (t / (eE - 18.6875 * e ** eS)) ** eC;
             }),
         ),
 });
-let eO = P.D65,
-    eI = 1 / 0.42,
+let eI = S.D65,
+    eO = 1 / 0.42,
     eD = 2 * Math.PI,
     eL = [
         [0.401288, 0.650173, -0.051461],
@@ -892,15 +892,15 @@ let eO = P.D65,
     eV = [20.14, 90, 164.25, 237.53, 380.14],
     eB = [0.8, 0.7, 1, 1.2, 0.8],
     eU = [0, 100, 200, 300, 400],
-    e$ = 180 / Math.PI,
-    eW = Math.PI / 180;
+    eW = 180 / Math.PI,
+    e$ = Math.PI / 180;
 function eH(e, t) {
     return e.map((e) => {
         let r = _(t * Math.abs(e) * 0.01, 0.42);
         return (400 * b(r, e)) / (r + 27.13);
     });
 }
-function ez(e, t, r, n, a) {
+function eK(e, t, r, n, a) {
     let o = {};
     ((o.discounting = a), (o.refWhite = e), (o.surround = n));
     let s = e.map((e) => 100 * e);
@@ -917,15 +917,15 @@ function ez(e, t, r, n, a) {
         (o.nbb = 0.725 * o.n ** -0.2),
         (o.ncb = o.nbb));
     let f = a ? 1 : Math.max(Math.min(c * (1 - (1 / 3.6) * Math.exp((-o.la - 42) / 92)), 1), 0);
-    ((o.dRgb = u.map((e) => p(1, l / e, f))), (o.dRgbInv = o.dRgb.map((e) => 1 / e)));
-    let h = eH(
+    ((o.dRgb = u.map((e) => h(1, l / e, f))), (o.dRgbInv = o.dRgb.map((e) => 1 / e)));
+    let p = eH(
         u.map((e, t) => e * o.dRgb[t]),
         o.fl,
     );
-    return ((o.aW = o.nbb * (2 * h[0] + h[1] + 0.05 * h[2])), o);
+    return ((o.aW = o.nbb * (2 * p[0] + p[1] + 0.05 * p[2])), o);
 }
-let eK = ez(eO, (64 / Math.PI) * 0.2, 20, "average", !1);
-function eG(e, t) {
+let ez = eK(eI, (64 / Math.PI) * 0.2, 20, "average", !1);
+function eY(e, t) {
     var r;
     let n;
     if (!((void 0 !== e.J) ^ (void 0 !== e.Q))) throw Error("Conversion requires one and only one: 'J' or 'Q'");
@@ -937,15 +937,15 @@ function eG(e, t) {
         o = Math.cos(
             (a =
                 void 0 !== e.h
-                    ? G(e.h) * eW
+                    ? Y(e.h) * e$
                     : (function (e) {
                           let t = ((e % 400) + 400) % 400,
                               r = Math.floor(0.01 * t);
                           t %= 100;
                           let [n, i] = eV.slice(r, r + 2),
                               [a, o] = eB.slice(r, r + 2);
-                          return G((t * (o * n - a * i) - 100 * n * o) / (t * (o - a) - 100 * o));
-                      })(e.H) * eW),
+                          return Y((t * (o * n - a * i) - 100 * n * o) / (t * (o - a) - 100 * o));
+                      })(e.H) * e$),
         ),
         s = Math.sin(a),
         l = 0;
@@ -959,22 +959,22 @@ function eG(e, t) {
     let c = _(u * Math.pow(1.64 - Math.pow(0.29, t.n), -0.73), 10 / 9),
         d = 0.25 * (Math.cos(a + 2) + 3.8),
         f = t.aW * _(l, 2 / t.c / t.z),
-        h = (5e4 / 13) * t.nc * t.ncb * d,
-        p = f / t.nbb,
-        m = 23 * (p + 0.305) * w(c, 23 * h + c * (11 * o + 108 * s)),
+        p = (5e4 / 13) * t.nc * t.ncb * d,
+        h = f / t.nbb,
+        m = 23 * (h + 0.305) * w(c, 23 * p + c * (11 * o + 108 * s)),
         g =
-            ((r = i(eF, [p, m * o, m * s]).map((e) => e / 1403)),
-            (n = (100 / t.fl) * 27.13 ** eI),
+            ((r = i(eF, [h, m * o, m * s]).map((e) => e / 1403)),
+            (n = (100 / t.fl) * 27.13 ** eO),
             r.map((e) => {
                 let t = Math.abs(e);
-                return b(n * _(t / (400 - t), eI), e);
+                return b(n * _(t / (400 - t), eO), e);
             }));
     return i(
         eN,
         g.map((e, r) => e * t.dRgbInv[r]),
     ).map((e) => e / 100);
 }
-function eY(e, t) {
+function eG(e, t) {
     let r = eH(
             i(
                 eL,
@@ -993,10 +993,10 @@ function eY(e, t) {
         c = 100 * _(u, 2),
         d = (4 / t.c) * u * (t.aW + 4) * t.flRoot,
         f = l * u,
-        h = f * t.flRoot,
-        p = G(o * e$),
+        p = f * t.flRoot,
+        h = Y(o * eW),
         m = (function (e) {
-            let t = G(e);
+            let t = Y(e);
             t <= eV[0] && (t += 360);
             let r = E(eV, t) - 1,
                 [n, i] = eV.slice(r, r + 2),
@@ -1004,10 +1004,10 @@ function eY(e, t) {
                 s = eU[r],
                 l = (t - n) / a;
             return s + (100 * l) / (l + (i - t) / o);
-        })(p);
-    return { J: c, C: f, h: p, s: 50 * _((t.c * l) / (t.aW + 4), 0.5), Q: d, M: h, H: m };
+        })(h);
+    return { J: c, C: f, h: h, s: 50 * _((t.c * l) / (t.aW + 4), 0.5), Q: d, M: p, H: m };
 }
-var eq = new I({
+var eq = new O({
     id: "cam16-jmh",
     cssId: "--cam16-jmh",
     name: "CAM16-JMh",
@@ -1018,19 +1018,19 @@ var eq = new I({
     },
     base: L,
     fromBase(e) {
-        let t = eY(e, eK);
+        let t = eG(e, ez);
         return [t.J, t.M, t.h];
     },
-    toBase: (e) => eG({ J: e[0], M: e[1], h: e[2] }, eK),
+    toBase: (e) => eY({ J: e[0], M: e[1], h: e[2] }, ez),
 });
-let eX = P.D65,
+let eX = S.D65,
     eJ = 216 / 24389,
     eZ = 24389 / 27;
 function eQ(e) {
     return e > 8 ? Math.pow((e + 16) / 116, 3) : e / eZ;
 }
-let e0 = ez(eX, (200 / Math.PI) * eQ(50), 100 * eQ(50), "average", !1);
-var e1 = new I({
+let e0 = eK(eX, (200 / Math.PI) * eQ(50), 100 * eQ(50), "average", !1);
+var e1 = new O({
     id: "hct",
     name: "HCT",
     coords: {
@@ -1044,8 +1044,8 @@ var e1 = new I({
             var t;
             let r = 116 * ((t = e[1]) > eJ ? Math.cbrt(t) : (eZ * t + 16) / 116) - 16;
             if (0 === r) return [0, 0, 0];
-            let n = eY(e, e0);
-            return [G(n.h), n.C, r];
+            let n = eG(e, e0);
+            return [Y(n.h), n.C, r];
         })(e),
     toBase: (e) =>
         (function (e, t) {
@@ -1061,14 +1061,14 @@ var e1 = new I({
             let l = 0,
                 u = 1 / 0;
             for (; l <= 15;) {
-                let e = Math.abs((a = eG({ J: o, C: n, h: r }, t))[1] - s);
+                let e = Math.abs((a = eY({ J: o, C: n, h: r }, t))[1] - s);
                 if (e < u) {
                     if (e <= 2e-12) return a;
                     u = e;
                 }
                 ((o -= ((a[1] - s) * o) / (2 * a[1])), (l += 1));
             }
-            return eG({ J: o, C: n, h: r }, t);
+            return eY({ J: o, C: n, h: r }, t);
         })(e, e0),
     formats: {
         color: { id: "--hct", coords: ["<number> | <angle>", "<percentage> | <number>", "<percentage> | <number>"] },
@@ -1088,14 +1088,14 @@ var e3 = {
         return el(e, t, "lab");
     },
     deltaECMC: function (e, t, { l: r = 2, c: n = 1 } = {}) {
-        [e, t] = O([e, t]);
-        let [i, a, o] = K.from(e),
-            [, s, l] = Y.from(K, [i, a, o]),
-            [u, c, d] = K.from(t),
-            f = Y.from(K, [u, c, d])[1];
+        [e, t] = I([e, t]);
+        let [i, a, o] = z.from(e),
+            [, s, l] = G.from(z, [i, a, o]),
+            [u, c, d] = z.from(t),
+            f = G.from(z, [u, c, d])[1];
         (s < 0 && (s = 0), f < 0 && (f = 0));
-        let h = i - u,
-            p = s - f,
+        let p = i - u,
+            h = s - f,
             m = a - c,
             g = o - d,
             y = 0.511;
@@ -1112,12 +1112,12 @@ var e3 = {
                         : 0.36 + Math.abs(0.4 * Math.cos((l + 35) * eu))) +
                     1 -
                     _),
-            E = (h / (r * y)) ** 2;
-        return Math.sqrt((E += (p / (n * v)) ** 2 + (m ** 2 + g ** 2 - p ** 2) / w ** 2));
+            E = (p / (r * y)) ** 2;
+        return Math.sqrt((E += (h / (n * v)) ** 2 + (m ** 2 + g ** 2 - h ** 2) / w ** 2));
     },
     deltaE2000: Q,
     deltaEJz: function (e, t) {
-        [e, t] = O([e, t]);
+        [e, t] = I([e, t]);
         let [r, n, i] = ew.from(e),
             [a, o, s] = ew.from(t);
         Number.isNaN(i) && Number.isNaN(s)
@@ -1129,14 +1129,14 @@ var e3 = {
         return Math.sqrt((r - a) ** 2 + (n - o) ** 2 + l ** 2);
     },
     deltaEITP: function (e, t) {
-        [e, t] = O([e, t]);
+        [e, t] = I([e, t]);
         let [r, n, i] = eR.from(e),
             [a, o, s] = eR.from(t);
         return 720 * Math.sqrt((r - a) ** 2 + 0.25 * (n - o) ** 2 + (i - s) ** 2);
     },
     deltaEOK: ea,
     deltaEHCT: function (e, t) {
-        [e, t] = O([e, t]);
+        [e, t] = I([e, t]);
         let [r, n, i] = e5(e1.from(e)),
             [a, o, s] = e5(e1.from(t));
         return Math.sqrt((r - a) ** 2 + (n - o) ** 2 + (i - s) ** 2);
@@ -1156,12 +1156,12 @@ function e4(
     { method: t = C.gamut_mapping, space: r, deltaEMethod: n = "", jnd: i = 2, blackWhiteClamp: o = {} } = {},
 ) {
     let s;
-    if (((e = O(e)), a(arguments[1]) ? (r = arguments[1]) : r || (r = e.space), eo(e, (r = I.get(r)), { epsilon: 0 })))
+    if (((e = I(e)), a(arguments[1]) ? (r = arguments[1]) : r || (r = e.space), eo(e, (r = O.get(r)), { epsilon: 0 })))
         return e;
     if ("css" === t)
         s = (function (e, { space: t } = {}) {
-            ((e = O(e)), t || (t = e.space), (t = I.get(t)));
-            let r = I.get("oklch");
+            ((e = I(e)), t || (t = e.space), (t = O.get(t)));
+            let r = O.get("oklch");
             if (t.isUnbounded) return e7(e, t);
             let n = e7(e, r),
                 i = n.coords[0];
@@ -1223,30 +1223,30 @@ function e4(
                 var u;
                 let n;
                 if (3 === Object.keys(o).length) {
-                    let t = I.resolveCoord(o.channel),
+                    let t = O.resolveCoord(o.channel),
                         r = j(e7(e, t.space), t.id);
-                    if ((l(r) && (r = 0), r >= o.max)) return e7({ space: "xyz-d65", coords: P.D65 }, e.space);
+                    if ((l(r) && (r = 0), r >= o.max)) return e7({ space: "xyz-d65", coords: S.D65 }, e.space);
                     if (r <= o.min) return e7({ space: "xyz-d65", coords: [0, 0, 0] }, e.space);
                 }
-                let c = I.resolveCoord(t),
+                let c = O.resolveCoord(t),
                     d = c.space,
                     f = c.id,
-                    h = e7(e, d);
-                h.coords.forEach((e, t) => {
-                    l(e) && (h.coords[t] = 0);
+                    p = e7(e, d);
+                p.coords.forEach((e, t) => {
+                    l(e) && (p.coords[t] = 0);
                 });
-                let p = (c.range || c.refRange)[0],
+                let h = (c.range || c.refRange)[0],
                     m =
                         ((n = (u = i) ? Math.floor(Math.log10(Math.abs(u))) : 0),
                         Math.max(parseFloat(`1e${n - 2}`), 1e-6)),
-                    g = p,
-                    y = j(h, f);
+                    g = h,
+                    y = j(p, f);
                 for (; y - g > m;) {
-                    let e = es(h);
-                    (a(h, (e = e4(e, { space: r, method: "clip" }))) - i < m ? (g = j(h, f)) : (y = j(h, f)),
-                        B(h, f, (g + y) / 2));
+                    let e = es(p);
+                    (a(p, (e = e4(e, { space: r, method: "clip" }))) - i < m ? (g = j(p, f)) : (y = j(p, f)),
+                        B(p, f, (g + y) / 2));
                 }
-                s = e7(h, r);
+                s = e7(p, r);
             } else s = c;
         }
         if ("clip" === t || !eo(s, r, { epsilon: 0 })) {
@@ -1263,16 +1263,16 @@ e4.returns = "color";
 let e8 = { space: ei, coords: [1, 0, 0] },
     e9 = { space: ei, coords: [0, 0, 0] };
 function e7(e, t, { inGamut: r } = {}) {
-    e = O(e);
-    let n = (t = I.get(t)).from(e),
+    e = I(e);
+    let n = (t = O.get(t)).from(e),
         i = { space: t, coords: n, alpha: e.alpha };
     return (r && (i = e4(i, !0 === r ? void 0 : r)), i);
 }
 function te(e, { precision: t = C.precision, format: r = "default", inGamut: n = !0, ...i } = {}) {
     let a;
-    e = O(e);
+    e = I(e);
     let o = r;
-    r = e.space.getFormat(r) ?? e.space.getFormat("default") ?? I.DEFAULT_FORMAT;
+    r = e.space.getFormat(r) ?? e.space.getFormat("default") ?? O.DEFAULT_FORMAT;
     let l = e.coords.slice();
     if (((n ||= r.toGamut) && !eo(e) && (l = e4(es(e), !0 === n ? void 0 : n).coords), "custom" === r.type))
         if (((i.precision = t), r.serialize)) a = r.serialize(l, e.alpha, i);
@@ -1564,7 +1564,7 @@ var tu = new N({
     }),
     tc = new N({ id: "p3", cssId: "display-p3", name: "P3", base: tn, fromBase: tu.fromBase, toBase: tu.toBase });
 if (((C.display_space = tu), "u" > typeof CSS && CSS.supports))
-    for (let e of [K, tr, tc]) {
+    for (let e of [z, tr, tc]) {
         let t = e.getMinCoords(),
             r = te({ space: e, coords: t, alpha: 1 });
         if (CSS.supports("color", r)) {
@@ -1578,7 +1578,7 @@ function td(e) {
 function tf(e, t) {
     B(e, [L, "y"], t);
 }
-var th = Object.freeze({
+var tp = Object.freeze({
     __proto__: null,
     getLuminance: td,
     register: function (e) {
@@ -1593,7 +1593,7 @@ var th = Object.freeze({
     },
     setLuminance: tf,
 });
-function tp(e) {
+function th(e) {
     return e >= 0.022 ? e : e + (0.022 - e) ** 1.414;
 }
 function tm(e) {
@@ -1603,8 +1603,8 @@ function tm(e) {
 let tg = 216 / 24389,
     ty = 24 / 116,
     tv = 24389 / 27,
-    tb = P.D65;
-var t_ = new I({
+    tb = S.D65;
+var t_ = new O({
         id: "lab-d65",
         name: "Lab D65",
         coords: {
@@ -1641,12 +1641,12 @@ var t_ = new I({
         __proto__: null,
         contrastAPCA: function (e, t) {
             let r, n, i, a;
-            ((t = O(t)), (e = O(e)), (t = e7(t, "srgb")), ([n, i, a] = t.coords));
+            ((t = I(t)), (e = I(e)), (t = e7(t, "srgb")), ([n, i, a] = t.coords));
             let o = 0.2126729 * tm(n) + 0.7151522 * tm(i) + 0.072175 * tm(a);
             ((e = e7(e, "srgb")), ([n, i, a] = e.coords));
             let s = 0.2126729 * tm(n) + 0.7151522 * tm(i) + 0.072175 * tm(a),
-                l = tp(o),
-                u = tp(s);
+                l = th(o),
+                u = th(s);
             return (
                 100 *
                 (0.1 >
@@ -1665,7 +1665,7 @@ var t_ = new I({
             );
         },
         contrastDeltaPhi: function (e, t) {
-            ((e = O(e)), (t = O(t)));
+            ((e = I(e)), (t = I(t)));
             let r =
                 Math.pow(
                     Math.abs(
@@ -1678,10 +1678,10 @@ var t_ = new I({
             return r < 7.5 ? 0 : r;
         },
         contrastLstar: function (e, t) {
-            return ((e = O(e)), (t = O(t)), Math.abs(j(e, [K, "l"]) - j(t, [K, "l"])));
+            return ((e = I(e)), (t = I(t)), Math.abs(j(e, [z, "l"]) - j(t, [z, "l"])));
         },
         contrastMichelson: function (e, t) {
-            ((e = O(e)), (t = O(t)));
+            ((e = I(e)), (t = I(t)));
             let r = Math.max(td(e), 0),
                 n = Math.max(td(t), 0);
             n > r && ([r, n] = [n, r]);
@@ -1689,13 +1689,13 @@ var t_ = new I({
             return 0 === i ? 0 : (r - n) / i;
         },
         contrastWCAG21: function (e, t) {
-            ((e = O(e)), (t = O(t)));
+            ((e = I(e)), (t = I(t)));
             let r = Math.max(td(e), 0),
                 n = Math.max(td(t), 0);
             return (n > r && ([r, n] = [n, r]), (r + 0.05) / (n + 0.05));
         },
         contrastWeber: function (e, t) {
-            ((e = O(e)), (t = O(t)));
+            ((e = I(e)), (t = I(t)));
             let r = Math.max(td(e), 0),
                 n = Math.max(td(t), 0);
             return (n > r && ([r, n] = [n, r]), 0 === n ? 5e4 : (r - n) / n);
@@ -1734,23 +1734,23 @@ function tC(e, t, r = {}) {
     for (let r in e3) if ("deltae" + n.toLowerCase() === r.toLowerCase()) return e3[r](e, t, i);
     throw TypeError(`Unknown deltaE method: ${n}`);
 }
-var tP = Object.freeze({
+var tS = Object.freeze({
     __proto__: null,
     darken: function (e, t = 0.25) {
-        return B(e, [I.get("oklch", "lch"), "l"], (e) => e * (1 - t));
+        return B(e, [O.get("oklch", "lch"), "l"], (e) => e * (1 - t));
     },
     lighten: function (e, t = 0.25) {
-        return B(e, [I.get("oklch", "lch"), "l"], (e) => e * (1 + t));
+        return B(e, [O.get("oklch", "lch"), "l"], (e) => e * (1 + t));
     },
 });
-function tS(e, t, r = 0.5, n = {}) {
-    return (([e, t] = [O(e), O(t)]), "object" === o(r) && ([r, n] = [0.5, r]), tA(e, t, n)(r));
+function tP(e, t, r = 0.5, n = {}) {
+    return (([e, t] = [I(e), I(t)]), "object" === o(r) && ([r, n] = [0.5, r]), tM(e, t, n)(r));
 }
 function tk(e, t, r = {}) {
     let n;
-    tM(e) && (([n, r] = [e, t]), ([e, t] = n.rangeArgs.colors));
+    tA(e) && (([n, r] = [e, t]), ([e, t] = n.rangeArgs.colors));
     let { maxDeltaE: i, deltaEMethod: a, steps: o = 2, maxSteps: s = 1e3, ...l } = r;
-    n || (([e, t] = [O(e), O(t)]), (n = tA(e, t, l)));
+    n || (([e, t] = [I(e), I(t)]), (n = tM(e, t, l)));
     let u = tC(e, t),
         c = i > 0 ? Math.max(o, Math.ceil(u / i) + 1) : o,
         d = [];
@@ -1777,17 +1777,17 @@ function tk(e, t, r = {}) {
     }
     return (d = d.map((e) => e.color));
 }
-function tA(e, t, r = {}) {
-    if (tM(e)) {
+function tM(e, t, r = {}) {
+    if (tA(e)) {
         let [r, n] = [e, t];
-        return tA(...r.rangeArgs.colors, { ...r.rangeArgs.options, ...n });
+        return tM(...r.rangeArgs.colors, { ...r.rangeArgs.options, ...n });
     }
     let { space: n, outputSpace: i, progression: a, premultiplied: o } = r;
-    ((e = O(e)), (t = O(t)), (e = es(e)), (t = es(t)));
+    ((e = I(e)), (t = I(t)), (e = es(e)), (t = es(t)));
     let s = { colors: [e, t], options: r };
     if (
-        ((n = n ? I.get(n) : I.registry[C.interpolationSpace] || e.space),
-        (i = i ? I.get(i) : n),
+        ((n = n ? O.get(n) : O.registry[C.interpolationSpace] || e.space),
+        (i = i ? O.get(i) : n),
         (e = e7(e, n)),
         (t = e7(t, n)),
         (e = e4(e)),
@@ -1800,7 +1800,7 @@ function tA(e, t, r = {}) {
         (isNaN(o) && !isNaN(s) ? (o = s) : isNaN(s) && !isNaN(o) && (s = o),
             ([o, s] = (function (e, t) {
                 if ("raw" === e) return t;
-                let [r, n] = t.map(G),
+                let [r, n] = t.map(Y),
                     i = n - r;
                 return (
                     "increasing" === e
@@ -1821,8 +1821,8 @@ function tA(e, t, r = {}) {
         Object.assign(
             (r) => {
                 r = a ? a(r) : r;
-                let s = e.coords.map((e, n) => p(e, t.coords[n], r)),
-                    l = p(e.alpha, t.alpha, r),
+                let s = e.coords.map((e, n) => h(e, t.coords[n], r)),
+                    l = h(e.alpha, t.alpha, r),
                     u = { space: n, coords: s, alpha: l };
                 return (o && (u.coords = u.coords.map((e) => e / l)), i !== n && (u = e7(u, i)), u);
             },
@@ -1830,23 +1830,23 @@ function tA(e, t, r = {}) {
         )
     );
 }
-function tM(e) {
+function tA(e) {
     return "function" === o(e) && !!e.rangeArgs;
 }
 C.interpolationSpace = "lab";
 var tR = Object.freeze({
         __proto__: null,
-        isRange: tM,
-        mix: tS,
-        range: tA,
+        isRange: tA,
+        mix: tP,
+        range: tM,
         register: function (e) {
-            (e.defineFunction("mix", tS, { returns: "color" }),
-                e.defineFunction("range", tA, { returns: "function<color>" }),
+            (e.defineFunction("mix", tP, { returns: "color" }),
+                e.defineFunction("range", tM, { returns: "function<color>" }),
                 e.defineFunction("steps", tk, { returns: "array<color>" }));
         },
         steps: tk,
     }),
-    tO = new I({
+    tI = new O({
         id: "hsl",
         name: "HSL",
         coords: {
@@ -1890,7 +1890,7 @@ var tR = Object.freeze({
             hsla: { coords: ["<number> | <angle>", "<percentage>", "<percentage>"], commas: !0, lastAlpha: !0 },
         },
     }),
-    tI = new I({
+    tO = new O({
         id: "hsv",
         name: "HSV",
         coords: {
@@ -1898,7 +1898,7 @@ var tR = Object.freeze({
             s: { range: [0, 100], name: "Saturation" },
             v: { range: [0, 100], name: "Value" },
         },
-        base: tO,
+        base: tI,
         fromBase(e) {
             let [t, r, n] = e,
                 i = (n /= 100) + (r /= 100) * Math.min(n, 1 - n);
@@ -1916,7 +1916,7 @@ var tR = Object.freeze({
             },
         },
     }),
-    tD = new I({
+    tD = new O({
         id: "hwb",
         name: "HWB",
         coords: {
@@ -1924,7 +1924,7 @@ var tR = Object.freeze({
             w: { range: [0, 100], name: "Whiteness" },
             b: { range: [0, 100], name: "Blackness" },
         },
-        base: tI,
+        base: tO,
         fromBase(e) {
             let [t, r, n] = e;
             return [t, (n * (100 - r)) / 100, 100 - n];
@@ -1988,7 +1988,7 @@ var tV = new N({
         toBase: (e) => e.map((e) => (e < 0.03125 ? e / 16 : e ** 1.8)),
         fromBase: (e) => e.map((e) => (e >= tj ? e ** (1 / 1.8) : 16 * e)),
     }),
-    tB = new I({
+    tB = new O({
         id: "oklch",
         name: "Oklch",
         coords: {
@@ -2003,7 +2003,7 @@ var tV = new N({
                 [r, n, i] = e;
             return (
                 (t = 2e-4 > Math.abs(n) && 2e-4 > Math.abs(i) ? 0 / 0 : (180 * Math.atan2(i, n)) / Math.PI),
-                [r, Math.sqrt(n ** 2 + i ** 2), G(t)]
+                [r, Math.sqrt(n ** 2 + i ** 2), Y(t)]
             );
         },
         toBase(e) {
@@ -2021,11 +2021,11 @@ var tV = new N({
             oklch: { coords: ["<percentage> | <number>", "<number> | <percentage>[0,1]", "<number> | <angle>"] },
         },
     });
-let tU = P.D65,
-    t$ = 216 / 24389,
-    tW = 24389 / 27,
-    [tH, tz] = tE({ space: L, coords: tU });
-var tK = new I({
+let tU = S.D65,
+    tW = 216 / 24389,
+    t$ = 24389 / 27,
+    [tH, tK] = tE({ space: L, coords: tU });
+var tz = new O({
         id: "luv",
         name: "Luv",
         coords: {
@@ -2040,16 +2040,16 @@ var tK = new I({
                 r = t[1],
                 [n, i] = tE({ space: L, coords: t });
             if (!Number.isFinite(n) || !Number.isFinite(i)) return [0, 0, 0];
-            let a = r <= t$ ? tW * r : 116 * Math.cbrt(r) - 16;
-            return [a, 13 * a * (n - tH), 13 * a * (i - tz)];
+            let a = r <= tW ? t$ * r : 116 * Math.cbrt(r) - 16;
+            return [a, 13 * a * (n - tH), 13 * a * (i - tK)];
         },
         toBase(e) {
             let [t, r, n] = e;
             if (0 === t || l(t)) return [0, 0, 0];
             ((r = u(r)), (n = u(n)));
             let i = r / (13 * t) + tH,
-                a = n / (13 * t) + tz,
-                o = t <= 8 ? t / tW : Math.pow((t + 16) / 116, 3);
+                a = n / (13 * t) + tK,
+                o = t <= 8 ? t / t$ : Math.pow((t + 16) / 116, 3);
             return [((9 * i) / (4 * a)) * o, o, ((12 - 3 * i - 20 * a) / (4 * a)) * o];
         },
         formats: {
@@ -2059,7 +2059,7 @@ var tK = new I({
             },
         },
     }),
-    tG = new I({
+    tY = new O({
         id: "lchuv",
         name: "LChuv",
         coords: {
@@ -2067,13 +2067,13 @@ var tK = new I({
             c: { refRange: [0, 220], name: "Chroma" },
             h: { refRange: [0, 360], type: "angle", name: "Hue" },
         },
-        base: tK,
+        base: tz,
         fromBase(e) {
             let t,
                 [r, n, i] = e;
             return (
                 (t = 0.02 > Math.abs(n) && 0.02 > Math.abs(i) ? 0 / 0 : (180 * Math.atan2(i, n)) / Math.PI),
-                [r, Math.sqrt(n ** 2 + i ** 2), G(t)]
+                [r, Math.sqrt(n ** 2 + i ** 2), Y(t)]
             );
         },
         toBase(e) {
@@ -2091,7 +2091,7 @@ var tK = new I({
             },
         },
     });
-let tY = 216 / 24389,
+let tG = 216 / 24389,
     tq = 24389 / 27,
     tX = ti[0][0],
     tJ = ti[0][1],
@@ -2108,7 +2108,7 @@ function t6(e, t, r) {
 }
 function t4(e) {
     let t = Math.pow(e + 16, 3) / 1560896,
-        r = t > tY ? t : e / tq,
+        r = t > tG ? t : e / tq,
         n = r * (284517 * tX - 94839 * tZ),
         i = r * (838422 * tZ + 769860 * tJ + 731718 * tX),
         a = r * (632260 * tZ - 126452 * tJ),
@@ -2144,7 +2144,7 @@ function t8(e, t) {
         t6(e.b1s, e.b1i, r),
     );
 }
-var t9 = new I({
+var t9 = new O({
     id: "hsluv",
     name: "HSLuv",
     coords: {
@@ -2152,7 +2152,7 @@ var t9 = new I({
         s: { range: [0, 100], name: "Saturation" },
         l: { range: [0, 100], name: "Lightness" },
     },
-    base: tG,
+    base: tY,
     gamutSpace: tu,
     fromBase(e) {
         let t,
@@ -2188,7 +2188,7 @@ function re(e) {
     );
 }
 (ti[0][0], ti[0][1], ti[0][2], ti[1][0], ti[1][1], ti[1][2], ti[2][0], ti[2][1], ti[2][2]);
-var rt = new I({
+var rt = new O({
     id: "hpluv",
     name: "HPLuv",
     coords: {
@@ -2196,7 +2196,7 @@ var rt = new I({
         s: { range: [0, 100], name: "Saturation" },
         l: { range: [0, 100], name: "Lightness" },
     },
-    base: tG,
+    base: tY,
     gamutSpace: "self",
     fromBase(e) {
         let t,
@@ -2333,7 +2333,7 @@ function rd(e, t, r = "Bradford") {
             [-0.01584149884933386, -0.03412293802851557, 1.0499644368778496],
         ],
     }),
-    Object.assign(P, {
+    Object.assign(S, {
         A: [1.0985, 1, 0.35585],
         C: [0.98074, 1, 1.18232],
         D55: [0.95682, 1, 0.92149],
@@ -2343,7 +2343,7 @@ function rd(e, t, r = "Bradford") {
         F7: [0.95041, 1, 1.08747],
         F11: [1.00962, 1, 0.6435],
     }),
-    (P.ACES = [0.32168 / 0.33767, 1, 0.34065 / 0.33767]));
+    (S.ACES = [0.32168 / 0.33767, 1, 0.34065 / 0.33767]));
 var rf = new N({
     id: "acescg",
     cssId: "--acescg",
@@ -2354,7 +2354,7 @@ var rf = new N({
         b: { range: [0, 65504], name: "Blue" },
     },
     referred: "scene",
-    white: P.ACES,
+    white: S.ACES,
     toXYZ_M: [
         [0.6624541811085053, 0.13400420645643313, 0.1561876870049078],
         [0.27222871678091454, 0.6740817658111484, 0.05368951740793705],
@@ -2366,8 +2366,8 @@ var rf = new N({
         [0.011721894328375376, -0.008284441996237409, 0.9883948585390215],
     ],
 });
-let rh = (Math.log2(65504) + 9.72) / 17.52;
-var rp = Object.freeze({
+let rp = (Math.log2(65504) + 9.72) / 17.52;
+var rh = Object.freeze({
     __proto__: null,
     A98RGB: tN,
     A98RGB_Linear: tL,
@@ -2376,9 +2376,9 @@ var rp = Object.freeze({
         cssId: "--acescc",
         name: "ACEScc",
         coords: {
-            r: { range: [-0.35828683, rh], name: "Red" },
-            g: { range: [-0.35828683, rh], name: "Green" },
-            b: { range: [-0.35828683, rh], name: "Blue" },
+            r: { range: [-0.35828683, rp], name: "Red" },
+            g: { range: [-0.35828683, rp], name: "Green" },
+            b: { range: [-0.35828683, rp], name: "Blue" },
         },
         referred: "scene",
         base: rf,
@@ -2387,7 +2387,7 @@ var rp = Object.freeze({
             return e.map(function (e) {
                 return e <= t
                     ? (2 ** (17.52 * e - 9.72) - 152587890625e-16) * 2
-                    : e < rh
+                    : e < rp
                       ? 2 ** (17.52 * e - 9.72)
                       : 65504;
             });
@@ -2405,18 +2405,18 @@ var rp = Object.freeze({
     CAM16_JMh: eq,
     HCT: e1,
     HPLuv: rt,
-    HSL: tO,
+    HSL: tI,
     HSLuv: t9,
-    HSV: tI,
+    HSV: tO,
     HWB: tD,
     ICTCP: eR,
     JzCzHz: ew,
     Jzazbz: e_,
-    LCH: Y,
-    LCHuv: tG,
-    Lab: K,
+    LCH: G,
+    LCHuv: tY,
+    Lab: z,
     Lab_D65: t_,
-    Luv: tK,
+    Luv: tz,
     OKLCH: tB,
     OKLab: ei,
     P3: tc,
@@ -2436,9 +2436,9 @@ var rp = Object.freeze({
 class rm {
     constructor(...e) {
         let t, r, n, i;
-        (1 === e.length && (t = O(e[0])),
+        (1 === e.length && (t = I(e[0])),
             t ? ((r = t.space || t.spaceId), (n = t.coords), (i = t.alpha)) : ([r, n, i] = e),
-            Object.defineProperty(this, "space", { value: I.get(r), writable: !1, enumerable: !0, configurable: !0 }),
+            Object.defineProperty(this, "space", { value: O.get(r), writable: !1, enumerable: !0, configurable: !0 }),
             (this.coords = n ? n.slice() : [0, 0, 0]),
             (this.alpha = i > 1 || void 0 === i ? 1 : i < 0 ? 0 : i));
         for (let e = 0; e < this.coords.length; e++) "NaN" === this.coords[e] && (this.coords[e] = 0 / 0);
@@ -2517,8 +2517,8 @@ for (let e of (rm.defineFunctions({
     to: e7,
     equals: function (e, t) {
         return (
-            (e = O(e)),
-            (t = O(t)),
+            (e = I(e)),
+            (t = I(t)),
             e.space === t.space && e.alpha === t.alpha && e.coords.every((e, r) => e === t.coords[r])
         );
     },
@@ -2527,10 +2527,10 @@ for (let e of (rm.defineFunctions({
     distance: el,
     toString: te,
 }),
-Object.assign(rm, { util: x, hooks: T, WHITES: P, Space: I, spaces: I.registry, parse: R, defaults: C }),
-Object.keys(rp)))
-    I.register(rp[e]);
-for (let e in I.registry) rg(e, I.registry[e]);
+Object.assign(rm, { util: x, hooks: T, WHITES: S, Space: O, spaces: O.registry, parse: R, defaults: C }),
+Object.keys(rh)))
+    O.register(rh[e]);
+for (let e in O.registry) rg(e, O.registry[e]);
 function rg(e, t) {
     let r = e.replace(/-/g, "_");
     Object.defineProperty(rm.prototype, r, {
@@ -2541,20 +2541,20 @@ function rg(e, t) {
                 : new Proxy(r, {
                       has: (e, r) => {
                           try {
-                              return (I.resolveCoord([t, r]), !0);
+                              return (O.resolveCoord([t, r]), !0);
                           } catch (e) {}
                           return Reflect.has(e, r);
                       },
                       get: (e, r, n) => {
                           if (r && "symbol" != typeof r && !(r in e)) {
-                              let { index: n } = I.resolveCoord([t, r]);
+                              let { index: n } = O.resolveCoord([t, r]);
                               if (n >= 0) return e[n];
                           }
                           return Reflect.get(e, r, n);
                       },
                       set: (r, n, i, a) => {
                           if ((n && "symbol" != typeof n && !(n in r)) || n >= 0) {
-                              let { index: a } = I.resolveCoord([t, n]);
+                              let { index: a } = O.resolveCoord([t, n]);
                               if (a >= 0) return ((r[a] = i), this.setAll(e, r), !0);
                           }
                           return Reflect.set(r, n, i, a);
@@ -2577,7 +2577,7 @@ function rg(e, t) {
     rm.extend(e3),
     rm.extend({ deltaE: tC }),
     Object.assign(rm, { deltaEMethods: e3 }),
-    rm.extend(tP),
+    rm.extend(tS),
     rm.extend({
         contrast: function (e, t, r = {}) {
             a(r) && (r = { algorithm: r });
@@ -2588,13 +2588,13 @@ function rg(e, t) {
                     .join(", ");
                 throw TypeError(`contrast() function needs a contrast algorithm. Please specify one of: ${e}`);
             }
-            for (let r in ((e = O(e)), (t = O(t)), tw))
+            for (let r in ((e = I(e)), (t = I(t)), tw))
                 if ("contrast" + n.toLowerCase() === r.toLowerCase()) return tw[r](e, t, i);
             throw TypeError(`Unknown contrast algorithm: ${n}`);
         },
     }),
     rm.extend(tT),
-    rm.extend(th),
+    rm.extend(tp),
     rm.extend(tR),
     rm.extend(tw),
     r.d(t, {}, { A: rm }));

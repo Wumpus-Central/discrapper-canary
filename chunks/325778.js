@@ -37,21 +37,21 @@ var u = function () {
         }),
     d = {},
     f = {},
-    h = ["touchstart", "touchmove"],
-    p = "ignore-react-onclickoutside";
+    p = ["touchstart", "touchmove"],
+    h = "ignore-react-onclickoutside";
 function m(e, t) {
     var r = {};
-    return (-1 !== h.indexOf(t) && i && (r.passive = !e.props.preventDefault), r);
+    return (-1 !== p.indexOf(t) && i && (r.passive = !e.props.preventDefault), r);
 }
 r.d(
     t,
     {},
     {
-        IGNORE_CLASS_NAME: p,
+        IGNORE_CLASS_NAME: h,
         default: function (e, t) {
             var r,
                 n,
-                h = e.displayName || e.name || "Component";
+                p = e.displayName || e.name || "Component";
             return (
                 (n = r =
                     (function (r) {
@@ -67,7 +67,7 @@ r.d(
                                     if ("function" == typeof t.handleClickOutside) return void t.handleClickOutside(e);
                                     throw Error(
                                         "WrappedComponent: " +
-                                            h +
+                                            p +
                                             " lacks a handleClickOutside(event) function for processing outside click events.",
                                     );
                                 }),
@@ -145,14 +145,14 @@ r.d(
                             );
                         }
                         ((n.prototype = Object.create(r.prototype)), (n.prototype.constructor = n), s(n, r));
-                        var p = n.prototype;
+                        var h = n.prototype;
                         return (
-                            (p.getInstance = function () {
+                            (h.getInstance = function () {
                                 if (e.prototype && !e.prototype.isReactComponent) return this;
                                 var t = this.instanceRef;
                                 return t.getInstance ? t.getInstance() : t;
                             }),
-                            (p.componentDidMount = function () {
+                            (h.componentDidMount = function () {
                                 if (!("u" < typeof document) && document.createElement) {
                                     var e = this.getInstance();
                                     if (
@@ -163,20 +163,20 @@ r.d(
                                     )
                                         throw Error(
                                             "WrappedComponent: " +
-                                                h +
+                                                p +
                                                 " lacks a function for processing outside click events specified by the handleClickOutside config option.",
                                         );
                                     ((this.componentNode = this.__getComponentNode()),
                                         this.props.disableOnClickOutside || this.enableOnClickOutside());
                                 }
                             }),
-                            (p.componentDidUpdate = function () {
+                            (h.componentDidUpdate = function () {
                                 this.componentNode = this.__getComponentNode();
                             }),
-                            (p.componentWillUnmount = function () {
+                            (h.componentWillUnmount = function () {
                                 this.disableOnClickOutside();
                             }),
-                            (p.render = function () {
+                            (h.render = function () {
                                 var t = this.props;
                                 t.excludeScrollbar;
                                 var r = (function (e, t) {
@@ -200,11 +200,11 @@ r.d(
                             n
                         );
                     })(a.Component)),
-                (r.displayName = "OnClickOutside(" + h + ")"),
+                (r.displayName = "OnClickOutside(" + p + ")"),
                 (r.defaultProps = {
                     eventTypes: ["mousedown", "touchstart"],
                     excludeScrollbar: (t && t.excludeScrollbar) || !1,
-                    outsideClickIgnoreClass: p,
+                    outsideClickIgnoreClass: h,
                     preventDefault: !1,
                     stopPropagation: !1,
                 }),

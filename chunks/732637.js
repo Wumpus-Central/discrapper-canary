@@ -18,9 +18,9 @@ n.d(
             let t,
                 { embedId: n, className: A, style: I } = e,
                 m = (0, r.bG)([a.A], () => a.A.getWindow(f.MLl.CHANNEL_CALL_POPOUT)),
-                E = (0, h.A)(),
-                p = (0, r.bG)([u.Ay], () => u.Ay.getActivityPanelMode());
-            t = null == E || (0, c.A)((0, d.H)(E.location)) || p !== g.Gd.PANEL ? (m?.window ?? window) : window;
+                p = (0, h.A)(),
+                E = (0, r.bG)([u.Ay], () => u.Ay.getActivityPanelMode());
+            t = null == p || (0, c.A)((0, d.H)(p.location)) || E !== g.Gd.PANEL ? (m?.window ?? window) : window;
             let S = l.useRef(null),
                 C = l.useMemo(() => {
                     let e = null;

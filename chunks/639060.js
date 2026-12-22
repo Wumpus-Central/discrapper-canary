@@ -3,9 +3,9 @@ var n = l(512750),
     r = l(554146),
     i = l(645619),
     o = l(162362),
-    A = l(456124),
-    s = l(990506),
-    E = l(146587);
+    s = l(456124),
+    A = l(990506),
+    a = l(146587);
 l.d(
     t,
     {},
@@ -13,15 +13,15 @@ l.d(
         A: function (e, t) {
             let l = (0, u.bG)([i.A], () => i.A.getStateForGuild(e)),
                 _ = l?.allPowerups[n.d0];
-            return (0, A.E)(e, t)
+            return (0, s.E)(e, t)
                 ? (function (e) {
                       let t = e?.storeRemovalDate;
                       if (null == e || null == t) return null;
                       let l = (0, o.A)(t);
                       return {
                           dismissibleContent: r.M.GUILD_THEME_POWERUP_ROLLBACK_NOTIFICATION,
-                          title: E.intl.formatToPlainString(s.default["6e2ry1"], { dateString: l }),
-                          description: E.intl.formatToPlainString(s.default.jd8fki, {
+                          title: a.intl.formatToPlainString(A.default["6e2ry1"], { dateString: l }),
+                          description: a.intl.formatToPlainString(A.default.jd8fki, {
                               startDate: l,
                               endDate: l,
                               perkName: e.title,

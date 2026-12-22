@@ -20,7 +20,7 @@ var n =
         return t.casual.parseDate(e, r, n);
     }),
     (t.createCasualConfiguration = C),
-    (t.createConfiguration = P));
+    (t.createConfiguration = S));
 let i = r(550550),
     a = r(329454);
 Object.defineProperty(t, "Chrono", {
@@ -66,8 +66,8 @@ let l = n(r(463791)),
     c = n(r(617139)),
     d = n(r(913866)),
     f = n(r(629929)),
-    h = n(r(116729)),
-    p = n(r(64236)),
+    p = n(r(116729)),
+    h = n(r(64236)),
     m = n(r(48393)),
     g = n(r(537371)),
     y = n(r(309084)),
@@ -79,7 +79,7 @@ let l = n(r(463791)),
     x = n(r(224137)),
     T = n(r(318106));
 function C(e = !0) {
-    let t = P(!1, e);
+    let t = S(!1, e);
     return (
         t.parsers.unshift(new c.default()),
         t.parsers.unshift(new d.default()),
@@ -90,15 +90,15 @@ function C(e = !0) {
         t
     );
 }
-function P(e = !0, t = !0) {
+function S(e = !0, t = !0) {
     return (0, i.includeCommonConfiguration)(
         {
             parsers: [
                 new f.default(t),
-                new h.default(),
+                new p.default(),
                 new m.default(),
                 new g.default(),
-                new p.default(),
+                new h.default(),
                 new b.default(),
                 new y.default(),
                 new v.default(e),
@@ -110,4 +110,4 @@ function P(e = !0, t = !0) {
         e,
     );
 }
-((t.casual = new a.Chrono(C())), (t.strict = new a.Chrono(P(!0))));
+((t.casual = new a.Chrono(C())), (t.strict = new a.Chrono(S(!0))));

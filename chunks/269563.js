@@ -1,4 +1,4 @@
-r.d(t, { qg: () => z });
+r.d(t, { qg: () => K });
 var n,
     i,
     a,
@@ -46,9 +46,9 @@ var n,
     ((a = l || (l = {}))[(a.number = 0)] = "number"),
     (a[(a.dateTime = 1)] = "dateTime"));
 var f = /[ \xA0\u1680\u2000-\u200A\u202F\u205F\u3000]/,
-    h =
+    p =
         /(?:[Eec]{1,6}|G{1,5}|[Qq]{1,5}|(?:[yYur]+|U{1,5})|[ML]{1,5}|d{1,2}|D{1,3}|F{1}|[abB]{1,5}|[hkHK]{1,2}|w{1,2}|W{1}|m{1,2}|s{1,2}|[zZOvVxX]{1,4})(?=([^']*'[^']*')*[^']*$)/g,
-    p = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i,
+    h = /[\t-\r \x85\u200E\u200F\u2028\u2029]/i,
     m = /^\.(?:(0+)(\*)?|(#+)|(0+)(#+))$/g,
     g = /^(@+)?(\+|#+)?[rs]?$/g,
     y = /(\*)(0+)|(#+)(0+)|(0+)/g,
@@ -384,31 +384,31 @@ var E = {
 function C(e, t) {
     return { start: e, end: t };
 }
-var P = !!String.prototype.startsWith && "_a".startsWith("a", 1),
-    S = !!String.fromCodePoint,
+var S = !!String.prototype.startsWith && "_a".startsWith("a", 1),
+    P = !!String.fromCodePoint,
     k = !!Object.fromEntries,
-    A = !!String.prototype.codePointAt,
-    M = !!String.prototype.trimStart,
+    M = !!String.prototype.codePointAt,
+    A = !!String.prototype.trimStart,
     R = !!String.prototype.trimEnd,
-    O = Number.isSafeInteger
+    I = Number.isSafeInteger
         ? Number.isSafeInteger
         : function (e) {
               return "number" == typeof e && isFinite(e) && Math.floor(e) === e && 0x1fffffffffffff >= Math.abs(e);
           },
-    I = !0;
+    O = !0;
 try {
-    I = (null == (u = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
+    O = (null == (u = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu").exec("a")) ? void 0 : u[0]) === "a";
 } catch (e) {
-    I = !1;
+    O = !1;
 }
-var D = P
+var D = S
         ? function (e, t, r) {
               return e.startsWith(t, r);
           }
         : function (e, t, r) {
               return e.slice(r, r + t.length) === t;
           },
-    L = S
+    L = P
         ? String.fromCodePoint
         : function () {
               for (var e, t = [], r = 0; r < arguments.length; r++) t[r] = arguments[r];
@@ -432,7 +432,7 @@ var D = P
               }
               return t;
           },
-    F = A
+    F = M
         ? function (e, t) {
               return e.codePointAt(t);
           }
@@ -446,7 +446,7 @@ var D = P
                       : ((i - 55296) << 10) + (r - 56320) + 65536;
               }
           },
-    j = M
+    j = A
         ? function (e) {
               return e.trimStart();
           }
@@ -463,7 +463,7 @@ var D = P
 function B(e, t) {
     return new RegExp(e, t);
 }
-if (I) {
+if (O) {
     var U = B("([^\\p{White_Space}\\p{Pattern_Syntax}]*)", "yu");
     c = function (e, t) {
         var r;
@@ -731,7 +731,7 @@ if (I) {
         }
         return L.apply(void 0, r);
     };
-var $ = (function () {
+var W = (function () {
     function e(e, t) {
         (void 0 === t && (t = {}),
             (this.message = e),
@@ -758,7 +758,7 @@ var $ = (function () {
                     var l = this.clonePosition();
                     (this.bump(), n.push({ type: s.pound, location: C(l, this.clonePosition()) }));
                 } else if (60 !== i || this.ignoreTag || 47 !== this.peek())
-                    if (60 === i && !this.ignoreTag && W(this.peek() || 0)) {
+                    if (60 === i && !this.ignoreTag && $(this.peek() || 0)) {
                         var a = this.parseTag(e, t);
                         if (a.err) return a;
                         n.push(a.val);
@@ -787,7 +787,7 @@ var $ = (function () {
             var a = i.val,
                 l = this.clonePosition();
             if (!this.bumpIf("</")) return this.error(o.UNCLOSED_TAG, C(r, this.clonePosition()));
-            if (this.isEOF() || !W(this.char())) return this.error(o.INVALID_TAG, C(l, this.clonePosition()));
+            if (this.isEOF() || !$(this.char())) return this.error(o.INVALID_TAG, C(l, this.clonePosition()));
             var u = this.clonePosition();
             return n !== this.parseTagName()
                 ? this.error(o.UNMATCHED_CLOSING_TAG, C(u, this.clonePosition()))
@@ -848,7 +848,7 @@ var $ = (function () {
         }),
         (e.prototype.tryParseLeftAngleBracket = function () {
             var e;
-            return this.isEOF() || 60 !== this.char() || (!this.ignoreTag && (W((e = this.peek() || 0)) || 47 === e))
+            return this.isEOF() || 60 !== this.char() || (!this.ignoreTag && ($((e = this.peek() || 0)) || 47 === e))
                 ? null
                 : (this.bump(), "<");
         }),
@@ -938,13 +938,13 @@ var $ = (function () {
                     var f = null;
                     if (this.bumpIf(",")) {
                         this.bumpSpace();
-                        var p = this.clonePosition(),
+                        var h = this.clonePosition(),
                             m = this.parseSimpleArgStyleIfPossible();
                         if (m.err) return m;
                         var g = V(m.val);
                         if (0 === g.length)
                             return this.error(o.EXPECT_ARGUMENT_STYLE, C(this.clonePosition(), this.clonePosition()));
-                        f = { style: g, styleLocation: C(p, this.clonePosition()) };
+                        f = { style: g, styleLocation: C(h, this.clonePosition()) };
                     }
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;
@@ -1007,7 +1007,7 @@ var $ = (function () {
                             location: f.styleLocation,
                             parsedOptions: this.shouldParseSkeletons
                                 ? ((_ = {}),
-                                  w.replace(h, function (e) {
+                                  w.replace(p, function (e) {
                                       var t = e.length;
                                       switch (e[0]) {
                                           case "G":
@@ -1132,7 +1132,7 @@ var $ = (function () {
                         return this.error(o.EXPECT_SELECT_ARGUMENT_OPTIONS, C(x, (0, d.Cl)({}, x)));
                     this.bumpSpace();
                     var T = this.parseIdentifierIfPossible(),
-                        P = 0;
+                        S = 0;
                     if ("select" !== u && "offset" === T.value) {
                         if (!this.bumpIf(":"))
                             return this.error(
@@ -1145,21 +1145,21 @@ var $ = (function () {
                             o.INVALID_PLURAL_ARGUMENT_OFFSET_VALUE,
                         );
                         if (m.err) return m;
-                        (this.bumpSpace(), (T = this.parseIdentifierIfPossible()), (P = m.val));
+                        (this.bumpSpace(), (T = this.parseIdentifierIfPossible()), (S = m.val));
                     }
-                    var S = this.tryParsePluralOrSelectOptions(e, u, t, T);
-                    if (S.err) return S;
+                    var P = this.tryParsePluralOrSelectOptions(e, u, t, T);
+                    if (P.err) return P;
                     var y = this.tryParseArgumentClose(n);
                     if (y.err) return y;
                     var k = C(n, this.clonePosition());
                     if ("select" === u)
-                        return { val: { type: s.select, value: r, options: N(S.val), location: k }, err: null };
+                        return { val: { type: s.select, value: r, options: N(P.val), location: k }, err: null };
                     return {
                         val: {
                             type: s.plural,
                             value: r,
-                            options: N(S.val),
-                            offset: P,
+                            options: N(P.val),
+                            offset: S,
                             pluralType: "plural" === u ? "cardinal" : "ordinal",
                             location: k,
                         },
@@ -1202,7 +1202,7 @@ var $ = (function () {
                 r = (function (e) {
                     if (0 === e.length) throw Error("Number skeleton cannot be empty");
                     for (
-                        var t = e.split(p).filter(function (e) {
+                        var t = e.split(h).filter(function (e) {
                                 return e.length > 0;
                             }),
                             r = [],
@@ -1414,7 +1414,7 @@ var $ = (function () {
                         c,
                     );
                 ("other" === u && (a = !0), this.bumpSpace());
-                var h = this.clonePosition();
+                var p = this.clonePosition();
                 if (!this.bumpIf("{"))
                     return this.error(
                         "select" === t
@@ -1422,11 +1422,11 @@ var $ = (function () {
                             : o.EXPECT_PLURAL_ARGUMENT_SELECTOR_FRAGMENT,
                         C(this.clonePosition(), this.clonePosition()),
                     );
-                var p = this.parseMessage(e + 1, t, r);
-                if (p.err) return p;
-                var m = this.tryParseArgumentClose(h);
+                var h = this.parseMessage(e + 1, t, r);
+                if (h.err) return h;
+                var m = this.tryParseArgumentClose(p);
                 if (m.err) return m;
-                (s.push([u, { value: p.val, location: C(h, this.clonePosition()) }]),
+                (s.push([u, { value: h.val, location: C(p, this.clonePosition()) }]),
                     l.add(u),
                     this.bumpSpace(),
                     (u = (i = this.parseIdentifierIfPossible()).value),
@@ -1451,7 +1451,7 @@ var $ = (function () {
                 else break;
             }
             var s = C(n, this.clonePosition());
-            return i ? (O((a *= r)) ? { val: a, err: null } : this.error(t, s)) : this.error(e, s);
+            return i ? (I((a *= r)) ? { val: a, err: null } : this.error(t, s)) : this.error(e, s);
         }),
         (e.prototype.offset = function () {
             return this.position.offset;
@@ -1519,15 +1519,15 @@ var $ = (function () {
         e
     );
 })();
-function W(e) {
+function $(e) {
     return (e >= 97 && e <= 122) || (e >= 65 && e <= 90);
 }
 function H(e) {
     return (e >= 9 && e <= 13) || 32 === e || 133 === e || (e >= 8206 && e <= 8207) || 8232 === e || 8233 === e;
 }
-function z(e, t) {
+function K(e, t) {
     void 0 === t && (t = {});
-    var r = new $(e, (t = (0, d.Cl)({ shouldParseSkeletons: !0, requiresOtherClause: !0 }, t))).parse();
+    var r = new W(e, (t = (0, d.Cl)({ shouldParseSkeletons: !0, requiresOtherClause: !0 }, t))).parse();
     if (r.err) {
         var n = SyntaxError(o[r.err.kind]);
         throw ((n.location = r.err.location), (n.originalMessage = r.err.message), n);

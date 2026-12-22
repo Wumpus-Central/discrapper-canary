@@ -125,7 +125,7 @@ function f(e, r, n) {
     })(e, r);
     if (d) return d;
     var E = Object.keys(r),
-        P =
+        S =
             ((l = {}),
             E.forEach(function (e, t) {
                 l[e] = !0;
@@ -135,26 +135,26 @@ function f(e, r, n) {
         (e.showHidden && (E = Object.getOwnPropertyNames(r)),
         T(r) && (E.indexOf("message") >= 0 || E.indexOf("description") >= 0))
     )
-        return h(r);
+        return p(r);
     if (0 === E.length) {
         if (C(r)) {
-            var S = r.name ? ": " + r.name : "";
-            return e.stylize("[Function" + S + "]", "special");
+            var P = r.name ? ": " + r.name : "";
+            return e.stylize("[Function" + P + "]", "special");
         }
         if (w(r)) return e.stylize(RegExp.prototype.toString.call(r), "regexp");
         if (x(r)) return e.stylize(Date.prototype.toString.call(r), "date");
-        if (T(r)) return h(r);
+        if (T(r)) return p(r);
     }
     var k = "",
-        M = !1,
+        A = !1,
         R = ["{", "}"];
     if (
-        (m(r) && ((M = !0), (R = ["[", "]"])),
+        (m(r) && ((A = !0), (R = ["[", "]"])),
         C(r) && (k = " [Function" + (r.name ? ": " + r.name : "") + "]"),
         w(r) && (k = " " + RegExp.prototype.toString.call(r)),
         x(r) && (k = " " + Date.prototype.toUTCString.call(r)),
-        T(r) && (k = " " + h(r)),
-        0 === E.length && (!M || 0 == r.length))
+        T(r) && (k = " " + p(r)),
+        0 === E.length && (!A || 0 == r.length))
     )
         return R[0] + k + R[1];
     if (n < 0)
@@ -162,19 +162,19 @@ function f(e, r, n) {
         else return e.stylize("[Object]", "special");
     return (
         e.seen.push(r),
-        (u = M
+        (u = A
             ? (function (e, t, r, n, i) {
                   for (var a = [], o = 0, s = t.length; o < s; ++o)
-                      A(t, String(o)) ? a.push(p(e, t, r, n, String(o), !0)) : a.push("");
+                      M(t, String(o)) ? a.push(h(e, t, r, n, String(o), !0)) : a.push("");
                   return (
                       i.forEach(function (i) {
-                          i.match(/^\d+$/) || a.push(p(e, t, r, n, i, !0));
+                          i.match(/^\d+$/) || a.push(h(e, t, r, n, i, !0));
                       }),
                       a
                   );
-              })(e, r, n, P, E)
+              })(e, r, n, S, E)
             : E.map(function (t) {
-                  return p(e, r, n, P, t, M);
+                  return h(e, r, n, S, t, A);
               })),
         e.seen.pop(),
         (i = u),
@@ -188,16 +188,16 @@ function f(e, r, n) {
             : o[0] + a + " " + i.join(", ") + " " + o[1]
     );
 }
-function h(e) {
+function p(e) {
     return "[" + Error.prototype.toString.call(e) + "]";
 }
-function p(e, t, r, n, i, a) {
+function h(e, t, r, n, i, a) {
     var o, s, l;
     if (
         ((l = Object.getOwnPropertyDescriptor(t, i) || { value: t[i] }).get
             ? (s = l.set ? e.stylize("[Getter/Setter]", "special") : e.stylize("[Getter]", "special"))
             : l.set && (s = e.stylize("[Setter]", "special")),
-        A(n, i) || (o = "[" + i + "]"),
+        M(n, i) || (o = "[" + i + "]"),
         !s &&
             (0 > e.seen.indexOf(l.value)
                 ? (s = y(r) ? f(e, l.value, null) : f(e, l.value, r - 1)).indexOf("\n") > -1 &&
@@ -249,24 +249,24 @@ function _(e) {
     return void 0 === e;
 }
 function w(e) {
-    return E(e) && "[object RegExp]" === P(e);
+    return E(e) && "[object RegExp]" === S(e);
 }
 function E(e) {
     return "object" == typeof e && null !== e;
 }
 function x(e) {
-    return E(e) && "[object Date]" === P(e);
+    return E(e) && "[object Date]" === S(e);
 }
 function T(e) {
-    return E(e) && ("[object Error]" === P(e) || e instanceof Error);
+    return E(e) && ("[object Error]" === S(e) || e instanceof Error);
 }
 function C(e) {
     return "function" == typeof e;
 }
-function P(e) {
+function S(e) {
     return Object.prototype.toString.call(e);
 }
-function S(e) {
+function P(e) {
     return e < 10 ? "0" + e.toString(10) : e.toString(10);
 }
 ((t.debuglog = function (e) {
@@ -339,14 +339,14 @@ function S(e) {
     }),
     (t.isBuffer = r(308505)));
 var k = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function A(e, t) {
+function M(e, t) {
     return Object.prototype.hasOwnProperty.call(e, t);
 }
 ((t.log = function () {
     var e, r;
     console.log(
         "%s - %s",
-        ((r = [S((e = new Date()).getHours()), S(e.getMinutes()), S(e.getSeconds())].join(":")),
+        ((r = [P((e = new Date()).getHours()), P(e.getMinutes()), P(e.getSeconds())].join(":")),
         [e.getDate(), k[e.getMonth()], r].join(" ")),
         t.format.apply(t, arguments),
     );
@@ -357,7 +357,7 @@ function A(e, t) {
         for (var r = Object.keys(t), n = r.length; n--;) e[r[n]] = t[r[n]];
         return e;
     }));
-var M = "u" > typeof Symbol ? Symbol("util.promisify.custom") : void 0;
+var A = "u" > typeof Symbol ? Symbol("util.promisify.custom") : void 0;
 function R(e, t) {
     if (!e) {
         var r = Error("Promise was rejected with a falsy value");
@@ -367,10 +367,10 @@ function R(e, t) {
 }
 ((t.promisify = function (e) {
     if ("function" != typeof e) throw TypeError('The "original" argument must be of type Function');
-    if (M && e[M]) {
-        var t = e[M];
+    if (A && e[A]) {
+        var t = e[A];
         if ("function" != typeof t) throw TypeError('The "util.promisify.custom" argument must be of type Function');
-        return (Object.defineProperty(t, M, { value: t, enumerable: !1, writable: !1, configurable: !0 }), t);
+        return (Object.defineProperty(t, A, { value: t, enumerable: !1, writable: !1, configurable: !0 }), t);
     }
     function t() {
         for (
@@ -397,11 +397,11 @@ function R(e, t) {
     }
     return (
         Object.setPrototypeOf(t, Object.getPrototypeOf(e)),
-        M && Object.defineProperty(t, M, { value: t, enumerable: !1, writable: !1, configurable: !0 }),
+        A && Object.defineProperty(t, A, { value: t, enumerable: !1, writable: !1, configurable: !0 }),
         Object.defineProperties(t, i(e))
     );
 }),
-    (t.promisify.custom = M),
+    (t.promisify.custom = A),
     (t.callbackify = function (e) {
         if ("function" != typeof e) throw TypeError('The "original" argument must be of type Function');
         function t() {

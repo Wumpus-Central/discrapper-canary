@@ -1,4 +1,4 @@
-(r.r(t), r.d(t, { createStringInterpolator: () => A }));
+(r.r(t), r.d(t, { createStringInterpolator: () => M }));
 var n,
     i = function () {
         return (i =
@@ -20,8 +20,8 @@ function u() {
 var c = RegExp("rgb" + u(s, s, s)),
     d = RegExp("rgba" + u(s, s, s, s)),
     f = RegExp("hsl" + u(s, l, l)),
-    h = RegExp("hsla" + u(s, l, l, s)),
-    p = /^#([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
+    p = RegExp("hsla" + u(s, l, l, s)),
+    h = /^#([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
     m = /^#([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})([0-9a-fA-F]{1})$/,
     g = /^#([0-9a-fA-F]{6})$/,
     y = /^#([0-9a-fA-F]{8})$/,
@@ -78,7 +78,7 @@ function T(e) {
                       ? ((_(t[1]) << 24) | (_(t[2]) << 16) | (_(t[3]) << 8) | 255) >>> 0
                       : (t = d.exec(e))
                         ? ((_(t[1]) << 24) | (_(t[2]) << 16) | (_(t[3]) << 8) | E(t[4])) >>> 0
-                        : (t = p.exec(e))
+                        : (t = h.exec(e))
                           ? parseInt(t[1] + t[1] + t[2] + t[2] + t[3] + t[3] + "ff", 16) >>> 0
                           : (t = y.exec(e))
                             ? parseInt(t[1], 16) >>> 0
@@ -86,7 +86,7 @@ function T(e) {
                               ? parseInt(t[1] + t[1] + t[2] + t[2] + t[3] + t[3] + t[4] + t[4], 16) >>> 0
                               : (t = f.exec(e))
                                 ? (255 | b(w(t[1]), x(t[2]), x(t[3]))) >>> 0
-                                : (t = h.exec(e))
+                                : (t = p.exec(e))
                                   ? (b(w(t[1]), x(t[2]), x(t[3])) | E(t[4])) >>> 0
                                   : null;
     return null === r
@@ -102,15 +102,15 @@ function T(e) {
               ")";
 }
 var C = /[+\-]?(?:0|[1-9]\d*)(?:\.\d*)?(?:[eE][+\-]?\d+)?/g,
-    P = /(#(?:[0-9a-f]{2}){2,4}|(#[0-9a-f]{3})|(rgb|hsl)a?\((-?\d+%?[,\s]+){2,3}\s*[\d\.]+%?\))/gi,
-    S = /rgba\(([0-9\.-]+), ([0-9\.-]+), ([0-9\.-]+), ([0-9\.-]+)\)/gi,
+    S = /(#(?:[0-9a-f]{2}){2,4}|(#[0-9a-f]{3})|(rgb|hsl)a?\((-?\d+%?[,\s]+){2,3}\s*[\d\.]+%?\))/gi,
+    P = /rgba\(([0-9\.-]+), ([0-9\.-]+), ([0-9\.-]+), ([0-9\.-]+)\)/gi,
     k = function (e, t, r, n, i) {
         return "rgba(" + Math.round(t) + ", " + Math.round(r) + ", " + Math.round(n) + ", " + i + ")";
     },
-    A = function (e) {
+    M = function (e) {
         n || (n = v.colorNames ? RegExp("(" + Object.keys(v.colorNames).join("|") + ")", "g") : /^\b$/);
         var t = e.output.map(function (e) {
-                return (0, a.oq)(e).replace(P, T).replace(n, T);
+                return (0, a.oq)(e).replace(S, T).replace(n, T);
             }),
             r = t.map(function (e) {
                 return e.match(C).map(Number);
@@ -131,6 +131,6 @@ var C = /[+\-]?(?:0|[1-9]\d*)(?:\.\d*)?(?:[eE][+\-]?\d+)?/g,
                 .replace(C, function () {
                     return String(s[r++](e));
                 })
-                .replace(S, k);
+                .replace(P, k);
         };
     };

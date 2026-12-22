@@ -14,8 +14,8 @@ var l,
     A = n(894768),
     I = n(287809),
     m = n(977997),
-    E = n(562153),
-    p = n(914853),
+    p = n(562153),
+    E = n(914853),
     S = n(956753),
     C = n(406595),
     _ = n(70191),
@@ -129,14 +129,14 @@ function U(e) {
                                       : { category: "OFFLINE", displayActivities: o }),
                         O = "IN_GAME" === v ? (M[0]?.name ?? null) : null,
                         x = D.get(g) ?? [],
-                        [U] = C.A.isFavorite(p.x.FRIENDS, g),
+                        [U] = C.A.isFavorite(E.x.FRIENDS, g),
                         w = f.Ay.getVoiceChannelId() ?? f.Ay.getChannelId(),
                         P = null != w ? c.A.getChannel(w)?.guild_id : null,
                         b = h.A.getStatus(g),
                         G = b === T.clD.ONLINE,
                         F = M.some(L),
                         j = b === T.clD.DND || b === T.clD.IDLE,
-                        k = E.Ay.getName(P, w, I);
+                        k = p.Ay.getName(P, w, I);
                     return {
                         id: g,
                         userId: g,
@@ -186,7 +186,7 @@ function U(e) {
                         a = s?.channelId,
                         o = null != a ? c.A.getChannel(a)?.guild_id : null,
                         u = i.length > 0 || null != a,
-                        d = E.Ay.getName(o, a, n);
+                        d = p.Ay.getName(o, a, n);
                     return {
                         id: t,
                         userId: t,
@@ -237,7 +237,7 @@ let G = new P(
               CACHE_LOADED_LAZY: b(w),
               FRIENDS_LIST_POPOUT_MOUNTED: b(w),
               OVERLAY_FRIENDS_WIDGET_SET_FAVORITE: b(function (e) {
-                  return e.tab === p.x.FRIENDS && U(e.targetId);
+                  return e.tab === E.x.FRIENDS && U(e.targetId);
               }),
               PRESENCE_UPDATES: b(function (e) {
                   let t = !1;

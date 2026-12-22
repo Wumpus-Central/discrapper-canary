@@ -1,4 +1,4 @@
-r.d(t, { n1: () => g, C7: () => k, N$: () => S });
+r.d(t, { n1: () => g, C7: () => k, N$: () => P });
 var n = r(518206),
     i = r(842836);
 class a {
@@ -134,46 +134,46 @@ var o = r(494112),
     c = r(503372),
     d = r(811390),
     f = r(582128);
-let h = f.createContext(null),
-    p = "react-aria-focus-scope-restore",
+let p = f.createContext(null),
+    h = "react-aria-focus-scope-restore",
     m = null;
 function g(e) {
-    var t, r, i, a, o, c, g, k, A, O;
-    let I,
+    var t, r, i, a, o, c, g, k, M, I;
+    let O,
         D,
         L,
         N,
         { children: F, contain: j, restoreFocus: V, autoFocus: B } = e,
         U = (0, f.useRef)(null),
-        $ = (0, f.useRef)(null),
-        W = (0, f.useRef)([]),
-        { parentNode: H } = (0, f.useContext)(h) || {},
-        z = (0, f.useMemo)(() => new M({ scopeRef: W }), [W]);
+        W = (0, f.useRef)(null),
+        $ = (0, f.useRef)([]),
+        { parentNode: H } = (0, f.useContext)(p) || {},
+        K = (0, f.useMemo)(() => new A({ scopeRef: $ }), [$]);
     ((0, d.N)(() => {
         let e = H || R.root;
         if (R.getTreeNode(e.scopeRef) && m && !w(m, e.scopeRef)) {
             let t = R.getTreeNode(m);
             t && (e = t);
         }
-        (e.addChild(z), R.addNode(z));
-    }, [z, H]),
+        (e.addChild(K), R.addNode(K));
+    }, [K, H]),
         (0, d.N)(() => {
-            let e = R.getTreeNode(W);
+            let e = R.getTreeNode($);
             e && (e.contain = !!j);
         }, [j]),
         (0, d.N)(() => {
             let e = U.current?.nextSibling,
                 t = [],
                 r = (e) => e.stopPropagation();
-            for (; e && e !== $.current;) (t.push(e), e.addEventListener(p, r), (e = e.nextSibling));
+            for (; e && e !== W.current;) (t.push(e), e.addEventListener(h, r), (e = e.nextSibling));
             return (
-                (W.current = t),
+                ($.current = t),
                 () => {
-                    for (let e of t) e.removeEventListener(p, r);
+                    for (let e of t) e.removeEventListener(h, r);
                 }
             );
         }, [F]),
-        (t = W),
+        (t = $),
         (r = V),
         (i = j),
         (0, d.N)(() => {
@@ -193,9 +193,9 @@ function g(e) {
                 }
             );
         }, [t, r, i]),
-        (a = W),
+        (a = $),
         (o = j),
-        (I = (0, f.useRef)(void 0)),
+        (O = (0, f.useRef)(void 0)),
         (D = (0, f.useRef)(void 0)),
         (0, d.N)(() => {
             let e = a.current;
@@ -209,7 +209,7 @@ function g(e) {
                     let r = (0, n.bq)(t),
                         i = a.current;
                     if (!i || !b(r, i)) return;
-                    let o = S(y(i), { tabbable: !0 }, i);
+                    let o = P(y(i), { tabbable: !0 }, i);
                     if (!r) return;
                     o.currentNode = r;
                     let s = e.shiftKey ? o.previousNode() : o.nextNode();
@@ -223,12 +223,12 @@ function g(e) {
                 },
                 i = (e) => {
                     (!m || w(m, a)) && b((0, n.wt)(e), a.current)
-                        ? ((m = a), (I.current = (0, n.wt)(e)))
+                        ? ((m = a), (O.current = (0, n.wt)(e)))
                         : v(a) && !_((0, n.wt)(e), a)
-                          ? I.current
-                              ? E(I.current)
+                          ? O.current
+                              ? E(O.current)
                               : m && m.current && T(m.current)
-                          : v(a) && (I.current = (0, n.wt)(e));
+                          : v(a) && (O.current = (0, n.wt)(e));
                 },
                 c = (e) => {
                     (D.current && cancelAnimationFrame(D.current),
@@ -239,7 +239,7 @@ function g(e) {
                             if (!i && o && v(a) && !_(o, a)) {
                                 m = a;
                                 let t = (0, n.wt)(e);
-                                t && t.isConnected ? ((I.current = t), E(I.current)) : m.current && T(m.current);
+                                t && t.isConnected ? ((O.current = t), E(O.current)) : m.current && T(m.current);
                             }
                         })));
                 };
@@ -262,7 +262,7 @@ function g(e) {
             },
             [D],
         ),
-        (c = W),
+        (c = $),
         (g = V),
         (k = j),
         (L = (0, f.useRef)("u" > typeof document ? (0, n.bq)((0, l.TW)(c.current ? c.current[0] : void 0)) : null)),
@@ -292,7 +292,7 @@ function g(e) {
                 let n = R.getTreeNode(c);
                 if (!n) return;
                 let i = n.nodeToRestore,
-                    a = S(e.body, { tabbable: !0 });
+                    a = P(e.body, { tabbable: !0 });
                 a.currentNode = r;
                 let o = t.shiftKey ? a.previousNode() : a.nextNode();
                 if (
@@ -331,12 +331,12 @@ function g(e) {
                                     let e = t.getTreeNode(c);
                                     for (; e;) {
                                         if (e.nodeToRestore && e.nodeToRestore.isConnected)
-                                            return void P(e.nodeToRestore);
+                                            return void S(e.nodeToRestore);
                                         e = e.parent;
                                     }
                                     for (e = t.getTreeNode(c); e;) {
                                         if (e.scopeRef && e.scopeRef.current && R.getTreeNode(e.scopeRef))
-                                            return void P(x(e.scopeRef.current, !0));
+                                            return void S(x(e.scopeRef.current, !0));
                                         e = e.parent;
                                     }
                                 }
@@ -345,36 +345,36 @@ function g(e) {
                     }
                 );
         }, [c, g]),
-        (A = W),
-        (O = B),
-        (N = f.useRef(O)),
+        (M = $),
+        (I = B),
+        (N = f.useRef(I)),
         (0, f.useEffect)(() => {
             if (N.current) {
-                m = A;
-                let e = (0, l.TW)(A.current ? A.current[0] : void 0);
-                !b((0, n.bq)(e), m.current) && A.current && T(A.current);
+                m = M;
+                let e = (0, l.TW)(M.current ? M.current[0] : void 0);
+                !b((0, n.bq)(e), m.current) && M.current && T(M.current);
             }
             N.current = !1;
-        }, [A]),
+        }, [M]),
         (0, f.useEffect)(() => {
-            let e = (0, n.bq)((0, l.TW)(W.current ? W.current[0] : void 0)),
+            let e = (0, n.bq)((0, l.TW)($.current ? $.current[0] : void 0)),
                 t = null;
-            if (b(e, W.current)) {
+            if (b(e, $.current)) {
                 for (let r of R.traverse()) r.scopeRef && b(e, r.scopeRef.current) && (t = r);
-                t === R.getTreeNode(W) && (m = t.scopeRef);
+                t === R.getTreeNode($) && (m = t.scopeRef);
             }
-        }, [W]),
+        }, [$]),
         (0, d.N)(
             () => () => {
-                let e = R.getTreeNode(W)?.parent?.scopeRef ?? null;
-                ((W === m || w(W, m)) && (!e || R.getTreeNode(e)) && (m = e), R.removeTreeNode(W));
+                let e = R.getTreeNode($)?.parent?.scopeRef ?? null;
+                (($ === m || w($, m)) && (!e || R.getTreeNode(e)) && (m = e), R.removeTreeNode($));
             },
-            [W],
+            [$],
         ));
-    let K = (0, f.useMemo)(() => {
+    let z = (0, f.useMemo)(() => {
             var e;
             return (
-                (e = W),
+                (e = $),
                 {
                     focusNext() {
                         let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
@@ -382,7 +382,7 @@ function g(e) {
                             { from: i, tabbable: a, wrap: o, accept: s } = t,
                             u = i || (0, n.bq)((0, l.TW)(r[0] ?? void 0)),
                             c = r[0].previousElementSibling,
-                            d = S(y(r), { tabbable: a, accept: s }, r);
+                            d = P(y(r), { tabbable: a, accept: s }, r);
                         d.currentNode = b(u, r) ? u : c;
                         let f = d.nextNode();
                         return (!f && o && ((d.currentNode = c), (f = d.nextNode())), f && E(f, !0), f);
@@ -393,7 +393,7 @@ function g(e) {
                             { from: i, tabbable: a, wrap: o, accept: s } = t,
                             u = i || (0, n.bq)((0, l.TW)(r[0] ?? void 0)),
                             c = r[r.length - 1].nextElementSibling,
-                            d = S(y(r), { tabbable: a, accept: s }, r);
+                            d = P(y(r), { tabbable: a, accept: s }, r);
                         d.currentNode = b(u, r) ? u : c;
                         let f = d.previousNode();
                         return (!f && o && ((d.currentNode = c), (f = d.previousNode())), f && E(f, !0), f);
@@ -402,7 +402,7 @@ function g(e) {
                         let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                             r = e.current,
                             { tabbable: n, accept: i } = t,
-                            a = S(y(r), { tabbable: n, accept: i }, r);
+                            a = P(y(r), { tabbable: n, accept: i }, r);
                         a.currentNode = r[0].previousElementSibling;
                         let o = a.nextNode();
                         return (o && E(o, !0), o);
@@ -411,7 +411,7 @@ function g(e) {
                         let t = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : {},
                             r = e.current,
                             { tabbable: n, accept: i } = t,
-                            a = S(y(r), { tabbable: n, accept: i }, r);
+                            a = P(y(r), { tabbable: n, accept: i }, r);
                         a.currentNode = r[r.length - 1].nextElementSibling;
                         let o = a.previousNode();
                         return (o && E(o, !0), o);
@@ -419,13 +419,13 @@ function g(e) {
                 }
             );
         }, []),
-        G = (0, f.useMemo)(() => ({ focusManager: K, parentNode: z }), [z, K]);
+        Y = (0, f.useMemo)(() => ({ focusManager: z, parentNode: K }), [K, z]);
     return f.createElement(
-        h.Provider,
-        { value: G },
+        p.Provider,
+        { value: Y },
         f.createElement("span", { "data-focus-scope-start": !0, hidden: !0, ref: U }),
         F,
-        f.createElement("span", { "data-focus-scope-end": !0, hidden: !0, ref: $ }),
+        f.createElement("span", { "data-focus-scope-end": !0, hidden: !0, ref: W }),
     );
 }
 function y(e) {
@@ -472,10 +472,10 @@ function x(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1],
         r = e[0].previousElementSibling,
         n = y(e),
-        i = S(n, { tabbable: t }, e);
+        i = P(n, { tabbable: t }, e);
     i.currentNode = r;
     let a = i.nextNode();
-    return (t && !a && (((i = S((n = y(e)), { tabbable: !1 }, e)).currentNode = r), (a = i.nextNode())), a);
+    return (t && !a && (((i = P((n = y(e)), { tabbable: !1 }, e)).currentNode = r), (a = i.nextNode())), a);
 }
 function T(e) {
     let t = !(arguments.length > 1) || void 0 === arguments[1] || arguments[1];
@@ -489,16 +489,16 @@ function C(e) {
     }
     return t?.scopeRef === e;
 }
-function P(e) {
-    e.dispatchEvent(new CustomEvent(p, { bubbles: !0, cancelable: !0 })) && E(e);
+function S(e) {
+    e.dispatchEvent(new CustomEvent(h, { bubbles: !0, cancelable: !0 })) && E(e);
 }
-function S(e, t, r) {
+function P(e, t, r) {
     var o, s, u;
     let d = t?.tabbable ? c.A : c.t,
         f = e?.nodeType === Node.ELEMENT_NODE ? e : null,
-        h = (0, l.TW)(f),
-        p =
-            ((o = e || h),
+        p = (0, l.TW)(f),
+        h =
+            ((o = e || p),
             (s = NodeFilter.SHOW_ELEMENT),
             (u = {
                 acceptNode: (e) =>
@@ -525,16 +525,16 @@ function S(e, t, r) {
                             })(e);
                             return t.length > 0 && !t.some((e) => e.checked);
                         })(e) ||
-                            ("INPUT" === p.currentNode.tagName &&
-                                "radio" === p.currentNode.type &&
-                                p.currentNode.name === e.name)))
+                            ("INPUT" === h.currentNode.tagName &&
+                                "radio" === h.currentNode.type &&
+                                h.currentNode.name === e.name)))
                         ? NodeFilter.FILTER_REJECT
                         : d(e) && (!r || b(e, r)) && (!t?.accept || t.accept(e))
                           ? NodeFilter.FILTER_ACCEPT
                           : NodeFilter.FILTER_SKIP,
             }),
-            (0, i.Nf)() ? new a(h, o, s, u) : h.createTreeWalker(o, s, u));
-    return (t?.from && (p.currentNode = t.from), p);
+            (0, i.Nf)() ? new a(p, o, s, u) : p.createTreeWalker(o, s, u));
+    return (t?.from && (h.currentNode = t.from), h);
 }
 function k(e) {
     let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : {};
@@ -545,7 +545,7 @@ function k(e) {
             if (!i) return null;
             let { from: a, tabbable: o = t.tabbable, wrap: s = t.wrap, accept: u = t.accept } = r,
                 c = a || (0, n.bq)((0, l.TW)(i)),
-                d = S(i, { tabbable: o, accept: u });
+                d = P(i, { tabbable: o, accept: u });
             (0, n.sD)(i, c) && (d.currentNode = c);
             let f = d.nextNode();
             return (!f && s && ((d.currentNode = i), (f = d.nextNode())), f && E(f, !0), f);
@@ -556,16 +556,16 @@ function k(e) {
             if (!i) return null;
             let { from: a, tabbable: o = t.tabbable, wrap: s = t.wrap, accept: u = t.accept } = r,
                 c = a || (0, n.bq)((0, l.TW)(i)),
-                d = S(i, { tabbable: o, accept: u });
+                d = P(i, { tabbable: o, accept: u });
             if ((0, n.sD)(i, c)) d.currentNode = c;
             else {
-                let e = A(d);
+                let e = M(d);
                 return (e && E(e, !0), e ?? null);
             }
             let f = d.previousNode();
             if (!f && s) {
                 d.currentNode = i;
-                let e = A(d);
+                let e = M(d);
                 if (!e) return null;
                 f = e;
             }
@@ -576,7 +576,7 @@ function k(e) {
                 n = e.current;
             if (!n) return null;
             let { tabbable: i = t.tabbable, accept: a = t.accept } = r,
-                o = S(n, { tabbable: i, accept: a }).nextNode();
+                o = P(n, { tabbable: i, accept: a }).nextNode();
             return (o && E(o, !0), o);
         },
         focusLast() {
@@ -584,18 +584,18 @@ function k(e) {
                 n = e.current;
             if (!n) return null;
             let { tabbable: i = t.tabbable, accept: a = t.accept } = r,
-                o = A(S(n, { tabbable: i, accept: a }));
+                o = M(P(n, { tabbable: i, accept: a }));
             return (o && E(o, !0), o ?? null);
         },
     };
 }
-function A(e) {
+function M(e) {
     let t, r;
     do (t = e.lastChild()) && (r = t);
     while (t);
     return r;
 }
-class M {
+class A {
     constructor(e) {
         ((this.children = new Set()), (this.contain = !1), (this.scopeRef = e.scopeRef));
     }
@@ -608,7 +608,7 @@ class M {
 }
 let R = new (class e {
     constructor() {
-        ((this.fastMap = new Map()), (this.root = new M({ scopeRef: null })), this.fastMap.set(null, this.root));
+        ((this.fastMap = new Map()), (this.root = new A({ scopeRef: null })), this.fastMap.set(null, this.root));
     }
     get size() {
         return this.fastMap.size;
@@ -619,7 +619,7 @@ let R = new (class e {
     addTreeNode(e, t, r) {
         let n = this.fastMap.get(t ?? null);
         if (!n) return;
-        let i = new M({ scopeRef: e });
+        let i = new A({ scopeRef: e });
         (n.addChild(i), (i.parent = n), this.fastMap.set(e, i), r && (i.nodeToRestore = r));
     }
     addNode(e) {

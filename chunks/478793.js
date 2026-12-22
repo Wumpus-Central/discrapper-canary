@@ -8,13 +8,13 @@ var i = r(518206),
     c = r(922446),
     d = r(582128);
 let f = null,
-    h = new Set(),
-    p = new Map(),
+    p = new Set(),
+    h = new Map(),
     m = !1,
     g = !1,
     y = { Tab: !0, Escape: !0 };
 function v(e, t) {
-    for (let r of h) r(e, t);
+    for (let r of p) r(e, t);
 }
 function b(e) {
     ((m = !0),
@@ -51,7 +51,7 @@ function T(e) {
     if ("u" < typeof window || "u" < typeof document) return;
     let t = (0, a.mD)(e),
         r = (0, a.TW)(e);
-    if (p.get(t)) return;
+    if (h.get(t)) return;
     let n = t.HTMLElement.prototype.focus;
     (Reflect.defineProperty(t.HTMLElement.prototype, "focus", {
         configurable: !0,
@@ -76,17 +76,17 @@ function T(e) {
             },
             { once: !0 },
         ),
-        p.set(t, { focus: n }));
+        h.set(t, { focus: n }));
 }
 let C = (e, t) => {
     let r = (0, a.mD)(e),
         n = (0, a.TW)(e);
     (t && n.removeEventListener("DOMContentLoaded", t),
-        p.has(r) &&
+        h.has(r) &&
             (Reflect.defineProperty(r.HTMLElement.prototype, "focus", {
                 configurable: !0,
                 writable: !0,
-                value: p.get(r).focus,
+                value: h.get(r).focus,
             }),
             n.removeEventListener("keydown", b, !0),
             n.removeEventListener("keyup", b, !0),
@@ -97,9 +97,9 @@ let C = (e, t) => {
                 (n.removeEventListener("pointerdown", _, !0),
                 n.removeEventListener("pointermove", _, !0),
                 n.removeEventListener("pointerup", _, !0)),
-            p.delete(r)));
+            h.delete(r)));
 };
-function P() {
+function S() {
     return "pointer" !== f;
 }
 "u" > typeof document &&
@@ -108,7 +108,7 @@ function P() {
         : n.addEventListener("DOMContentLoaded", () => {
               T(void 0);
           }));
-let S = new Set(["checkbox", "radio", "range", "color", "file", "image", "button", "submit", "reset"]);
+let P = new Set(["checkbox", "radio", "range", "color", "file", "image", "button", "submit", "reset"]);
 r.d(
     t,
     {},
@@ -122,29 +122,29 @@ r.d(
                     if (r?.enabled === !1) return;
                     let t = (t, n) => {
                         var o;
-                        let s, l, u, c, d, f, h, p;
+                        let s, l, u, c, d, f, p, h;
                         ((o = !!r?.isTextInput),
                             (s = n ? (0, i.wt)(n) : void 0),
                             (l = (0, a.TW)(s)),
                             (c = void 0 !== (u = (0, a.mD)(s)) ? u.HTMLInputElement : HTMLInputElement),
                             (d = void 0 !== u ? u.HTMLTextAreaElement : HTMLTextAreaElement),
                             (f = void 0 !== u ? u.HTMLElement : HTMLElement),
-                            (h = void 0 !== u ? u.KeyboardEvent : KeyboardEvent),
-                            (p = (0, i.bq)(l)),
+                            (p = void 0 !== u ? u.KeyboardEvent : KeyboardEvent),
+                            (h = (0, i.bq)(l)),
                             ((o =
                                 o ||
-                                (p instanceof c && !S.has(p.type)) ||
-                                p instanceof d ||
-                                (p instanceof f && p.isContentEditable)) &&
+                                (h instanceof c && !P.has(h.type)) ||
+                                h instanceof d ||
+                                (h instanceof f && h.isContentEditable)) &&
                                 "keyboard" === t &&
-                                n instanceof h &&
+                                n instanceof p &&
                                 !y[n.key]) ||
-                                e(P()));
+                                e(S()));
                     };
                     return (
-                        h.add(t),
+                        p.add(t),
                         () => {
-                            h.delete(t);
+                            p.delete(t);
                         }
                     );
                 }, t));
@@ -161,15 +161,15 @@ r.d(
                         t(f);
                     };
                     return (
-                        h.add(e),
+                        p.add(e),
                         () => {
-                            h.delete(e);
+                            p.delete(e);
                         }
                     );
                 }, []),
                 (0, c.wR)() ? null : e
             );
         },
-        pP: P,
+        pP: S,
     },
 );

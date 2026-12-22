@@ -40,9 +40,9 @@ var s = function (e) {
     },
     d = "u" > typeof window && window.document && window.document.createElement ? n.useLayoutEffect : n.useEffect,
     f = r(333007),
-    h = r(720620),
-    p = r(412700),
-    m = r.n(p),
+    p = r(720620),
+    h = r(412700),
+    m = r.n(h),
     g = [],
     y = function (e, t, r) {
         void 0 === r && (r = {});
@@ -85,7 +85,7 @@ var s = function (e) {
                     requires: ["computeStyles"],
                 };
             }, []),
-            p = n.useMemo(
+            h = n.useMemo(
                 function () {
                     var e = {
                         onFirstUpdate: a.onFirstUpdate,
@@ -101,14 +101,14 @@ var s = function (e) {
         return (
             d(
                 function () {
-                    y.current && y.current.setOptions(p);
+                    y.current && y.current.setOptions(h);
                 },
-                [p],
+                [h],
             ),
             d(
                 function () {
                     if (null != e && null != t) {
-                        var n = (r.createPopper || h.n)(e, t, p);
+                        var n = (r.createPopper || p.n)(e, t, h);
                         return (
                             (y.current = n),
                             function () {
@@ -142,8 +142,8 @@ function w(e) {
         c = void 0 === l ? _ : l,
         d = e.referenceElement,
         f = e.onFirstUpdate,
-        h = e.innerRef,
-        p = e.children,
+        p = e.innerRef,
+        h = e.children,
         m = n.useContext(i),
         g = n.useState(null),
         w = g[0],
@@ -153,11 +153,11 @@ function w(e) {
         C = x[1];
     n.useEffect(
         function () {
-            u(h, w);
+            u(p, w);
         },
-        [h, w],
+        [p, w],
     );
-    var P = y(
+    var S = y(
             d || m,
             w,
             n.useMemo(
@@ -172,26 +172,26 @@ function w(e) {
                 [r, o, f, c, T],
             ),
         ),
-        S = P.state,
-        k = P.styles,
-        A = P.forceUpdate,
-        M = P.update,
+        P = S.state,
+        k = S.styles,
+        M = S.forceUpdate,
+        A = S.update,
         R = n.useMemo(
             function () {
                 return {
                     ref: E,
                     style: k.popper,
-                    placement: S ? S.placement : r,
-                    hasPopperEscaped: S && S.modifiersData.hide ? S.modifiersData.hide.hasPopperEscaped : null,
-                    isReferenceHidden: S && S.modifiersData.hide ? S.modifiersData.hide.isReferenceHidden : null,
+                    placement: P ? P.placement : r,
+                    hasPopperEscaped: P && P.modifiersData.hide ? P.modifiersData.hide.hasPopperEscaped : null,
+                    isReferenceHidden: P && P.modifiersData.hide ? P.modifiersData.hide.isReferenceHidden : null,
                     arrowProps: { style: k.arrow, ref: C },
-                    forceUpdate: A || v,
-                    update: M || b,
+                    forceUpdate: M || v,
+                    update: A || b,
                 };
             },
-            [E, C, r, S, k, M, A],
+            [E, C, r, P, k, A, M],
         );
-    return s(p)(R);
+    return s(h)(R);
 }
 var E = r(916822),
     x = r.n(E);

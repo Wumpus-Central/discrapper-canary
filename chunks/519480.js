@@ -33,7 +33,7 @@ class g extends i.Ay.Store {
         return m[e];
     }
 }
-let A = new g(l.h, {
+let p = new g(l.h, {
     GUILD_DIRECTORY_FETCH_START: function () {
         o = !0;
     },
@@ -111,4 +111,4 @@ let A = new g(l.h, {
             (m[t] = i));
     },
 });
-n.d(t, {}, { A: A });
+n.d(t, {}, { A: p });

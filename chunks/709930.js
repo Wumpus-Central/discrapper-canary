@@ -10,8 +10,8 @@ var l = "u" > typeof BigInt,
     c = s(Object.prototype.toString),
     d = s(Number.prototype.valueOf),
     f = s(String.prototype.valueOf),
-    h = s(Boolean.prototype.valueOf);
-if (l) var p = s(BigInt.prototype.valueOf);
+    p = s(Boolean.prototype.valueOf);
+if (l) var h = s(BigInt.prototype.valueOf);
 if (u) var m = s(Symbol.prototype.valueOf);
 function g(e, t) {
     if ("object" != typeof e) return !1;
@@ -111,28 +111,28 @@ function T(e) {
     (x.working = "u" > typeof ArrayBuffer && "u" > typeof DataView && x(new DataView(new ArrayBuffer(1), 0, 1))),
     (t.isDataView = T));
 var C = "u" > typeof SharedArrayBuffer ? SharedArrayBuffer : void 0;
-function P(e) {
+function S(e) {
     return "[object SharedArrayBuffer]" === c(e);
 }
-function S(e) {
-    return void 0 !== C && (void 0 === P.working && (P.working = P(new C())), P.working ? P(e) : e instanceof C);
+function P(e) {
+    return void 0 !== C && (void 0 === S.working && (S.working = S(new C())), S.working ? S(e) : e instanceof C);
 }
 function k(e) {
     return g(e, d);
 }
-function A(e) {
+function M(e) {
     return g(e, f);
 }
-function M(e) {
-    return g(e, h);
+function A(e) {
+    return g(e, p);
 }
 function R(e) {
-    return l && g(e, p);
+    return l && g(e, h);
 }
-function O(e) {
+function I(e) {
     return u && g(e, m);
 }
-((t.isSharedArrayBuffer = S),
+((t.isSharedArrayBuffer = P),
     (t.isAsyncFunction = function (e) {
         return "[object AsyncFunction]" === c(e);
     }),
@@ -149,15 +149,15 @@ function O(e) {
         return "[object WebAssembly.Module]" === c(e);
     }),
     (t.isNumberObject = k),
-    (t.isStringObject = A),
-    (t.isBooleanObject = M),
+    (t.isStringObject = M),
+    (t.isBooleanObject = A),
     (t.isBigIntObject = R),
-    (t.isSymbolObject = O),
+    (t.isSymbolObject = I),
     (t.isBoxedPrimitive = function (e) {
-        return k(e) || A(e) || M(e) || R(e) || O(e);
+        return k(e) || M(e) || A(e) || R(e) || I(e);
     }),
     (t.isAnyArrayBuffer = function (e) {
-        return "u" > typeof Uint8Array && (E(e) || S(e));
+        return "u" > typeof Uint8Array && (E(e) || P(e));
     }),
     ["isProxy", "isExternal", "isModuleNamespaceObject"].forEach(function (e) {
         Object.defineProperty(t, e, {

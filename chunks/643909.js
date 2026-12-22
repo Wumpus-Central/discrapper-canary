@@ -1,4 +1,5 @@
 !(function (e, t) {
+    "use strict";
     function r(e, t) {
         var r = Object.keys(e);
         if (Object.getOwnPropertySymbols) {
@@ -122,11 +123,11 @@
         c,
         d,
         f,
-        h,
-        p = { exports: {} };
-    p.exports = (function () {
-        if (h) return f;
-        h = 1;
+        p,
+        h = { exports: {} };
+    h.exports = (function () {
+        if (p) return f;
+        p = 1;
         var e = d ? c : ((d = 1), (c = "SECRET_DO_NOT_PASS_THIS_OR_YOU_WILL_BE_FIRED"));
         function t() {}
         function r() {}
@@ -171,7 +172,7 @@
             })
         );
     })()();
-    var m = (u = p.exports) && u.__esModule && Object.prototype.hasOwnProperty.call(u, "default") ? u.default : u,
+    var m = (u = h.exports) && u.__esModule && Object.prototype.hasOwnProperty.call(u, "default") ? u.default : u,
         g = function (e, r, n) {
             var i = !!n,
                 a = t.useRef(n);
@@ -287,9 +288,9 @@
                     url: "https://stripe.com/docs/stripe-js/react",
                 }));
         },
-        P = t.createContext(null);
-    P.displayName = "ElementsContext";
-    var S = function (e, t) {
+        S = t.createContext(null);
+    S.displayName = "ElementsContext";
+    var P = function (e, t) {
             if (!e)
                 throw Error(
                     "Could not find Elements context; You need to wrap the part of your app that ".concat(
@@ -369,21 +370,21 @@
                     },
                     [l.stripe],
                 ),
-                t.createElement(P.Provider, { value: l }, i)
+                t.createElement(S.Provider, { value: l }, i)
             );
         };
     k.propTypes = { stripe: m.any, options: m.object };
-    var A = function (e) {
-            return S(t.useContext(P), e);
+    var M = function (e) {
+            return P(t.useContext(S), e);
         },
-        M = function (e) {
-            return (0, e.children)(A("mounts <ElementsConsumer>"));
+        A = function (e) {
+            return (0, e.children)(M("mounts <ElementsConsumer>"));
         };
-    M.propTypes = { children: m.func.isRequired };
+    A.propTypes = { children: m.func.isRequired };
     var R = ["on", "session"],
-        O = t.createContext(null);
-    O.displayName = "CheckoutSdkContext";
-    var I = function (e, t) {
+        I = t.createContext(null);
+    I.displayName = "CheckoutSdkContext";
+    var O = function (e, t) {
             if (!e)
                 throw Error(
                     "Could not find CheckoutProvider context; You need to wrap the part of your app that ".concat(
@@ -425,12 +426,12 @@
                 ),
                 d = c[0],
                 f = c[1],
-                h = function (e, t) {
+                p = function (e, t) {
                     f(function (r) {
                         return r.stripe && r.checkoutSdk ? r : { stripe: e, checkoutSdk: t };
                     });
                 },
-                p = t.useRef(!1);
+                h = t.useRef(!1);
             t.useEffect(
                 function () {
                     var e = !0;
@@ -438,18 +439,18 @@
                         "async" !== a.tag || d.stripe
                             ? "sync" === a.tag &&
                               a.stripe &&
-                              !p.current &&
-                              ((p.current = !0),
+                              !h.current &&
+                              ((h.current = !0),
                               a.stripe.initCheckout(n).then(function (e) {
-                                  e && (h(a.stripe, e), e.on("change", u));
+                                  e && (p(a.stripe, e), e.on("change", u));
                               }))
                             : a.stripePromise.then(function (t) {
                                   t &&
                                       e &&
-                                      !p.current &&
-                                      ((p.current = !0),
+                                      !h.current &&
+                                      ((h.current = !0),
                                       t.initCheckout(n).then(function (e) {
-                                          e && (h(t, e), e.on("change", u));
+                                          e && (p(t, e), e.on("change", u));
                                       }));
                               }),
                         function () {
@@ -499,7 +500,7 @@
                 [d.checkoutSdk, l],
             );
             return d.checkoutSdk
-                ? t.createElement(O.Provider, { value: d }, t.createElement(D.Provider, { value: b }, i))
+                ? t.createElement(I.Provider, { value: d }, t.createElement(D.Provider, { value: b }, i))
                 : null;
         };
     N.propTypes = {
@@ -507,8 +508,8 @@
         options: m.shape({ fetchClientSecret: m.func.isRequired, elementsOptions: m.object }).isRequired,
     };
     var F = function (e) {
-            var r = t.useContext(O),
-                n = t.useContext(P);
+            var r = t.useContext(I),
+                n = t.useContext(S);
             if (r && n)
                 throw Error(
                     "You cannot wrap the part of your app that ".concat(
@@ -516,7 +517,7 @@
                         " in both <CheckoutProvider> and <Elements> providers.",
                     ),
                 );
-            return r ? I(r, e) : S(n, e);
+            return r ? O(r, e) : P(n, e);
         },
         j = ["mode"],
         V = function (e, r) {
@@ -536,8 +537,8 @@
                               c = void 0 === u ? {} : u,
                               d = r.onBlur,
                               f = r.onFocus,
-                              h = r.onReady,
-                              p = r.onChange,
+                              p = r.onReady,
+                              h = r.onChange,
                               m = r.onEscape,
                               v = r.onClick,
                               b = r.onLoadError,
@@ -546,14 +547,14 @@
                               x = r.onConfirm,
                               T = r.onCancel,
                               C = r.onShippingAddressChange,
-                              P = r.onShippingRateChange,
-                              S = F("mounts <".concat(n, ">")),
-                              k = "elements" in S ? S.elements : null,
-                              A = "checkoutSdk" in S ? S.checkoutSdk : null,
-                              M = s(t.useState(null), 2),
-                              R = M[0],
-                              O = M[1],
-                              I = t.useRef(null),
+                              S = r.onShippingRateChange,
+                              P = F("mounts <".concat(n, ">")),
+                              k = "elements" in P ? P.elements : null,
+                              M = "checkoutSdk" in P ? P.checkoutSdk : null,
+                              A = s(t.useState(null), 2),
+                              R = A[0],
+                              I = A[1],
+                              O = t.useRef(null),
                               D = t.useRef(null);
                           (g(R, "blur", d),
                               g(R, "focus", f),
@@ -565,32 +566,32 @@
                               g(R, "confirm", x),
                               g(R, "cancel", T),
                               g(R, "shippingaddresschange", C),
-                              g(R, "shippingratechange", P),
-                              g(R, "change", p),
-                              h &&
+                              g(R, "shippingratechange", S),
+                              g(R, "change", h),
+                              p &&
                                   (i =
                                       "expressCheckout" === e
-                                          ? h
+                                          ? p
                                           : function () {
-                                                h(R);
+                                                p(R);
                                             }),
                               g(R, "ready", i),
                               t.useLayoutEffect(
                                   function () {
-                                      if (null === I.current && null !== D.current && (k || A)) {
+                                      if (null === O.current && null !== D.current && (k || M)) {
                                           var t = null;
-                                          if (A)
+                                          if (M)
                                               switch (e) {
                                                   case "payment":
-                                                      t = A.createPaymentElement(c);
+                                                      t = M.createPaymentElement(c);
                                                       break;
                                                   case "address":
                                                       if ("mode" in c) {
                                                           var r = c.mode,
                                                               i = o(c, j);
-                                                          if ("shipping" === r) t = A.createShippingAddressElement(i);
+                                                          if ("shipping" === r) t = M.createShippingAddressElement(i);
                                                           else if ("billing" === r)
-                                                              t = A.createBillingAddressElement(i);
+                                                              t = M.createBillingAddressElement(i);
                                                           else
                                                               throw Error(
                                                                   "Invalid options.mode. mode must be 'billing' or 'shipping'.",
@@ -601,10 +602,10 @@
                                                           );
                                                       break;
                                                   case "expressCheckout":
-                                                      t = A.createExpressCheckoutElement(c);
+                                                      t = M.createExpressCheckoutElement(c);
                                                       break;
                                                   case "currencySelector":
-                                                      t = A.createCurrencySelectorElement();
+                                                      t = M.createCurrencySelectorElement();
                                                       break;
                                                   default:
                                                       throw Error(
@@ -615,27 +616,27 @@
                                                       );
                                               }
                                           else k && (t = k.create(e, c));
-                                          ((I.current = t), O(t), t && t.mount(D.current));
+                                          ((O.current = t), I(t), t && t.mount(D.current));
                                       }
                                   },
-                                  [k, A, c],
+                                  [k, M, c],
                               ));
                           var L = y(c);
                           return (
                               t.useEffect(
                                   function () {
-                                      if (I.current) {
+                                      if (O.current) {
                                           var e = w(c, L, ["paymentRequest"]);
-                                          e && "update" in I.current && I.current.update(e);
+                                          e && "update" in O.current && O.current.update(e);
                                       }
                                   },
                                   [c, L],
                               ),
                               t.useLayoutEffect(function () {
                                   return function () {
-                                      if (I.current && "function" == typeof I.current.destroy)
+                                      if (O.current && "function" == typeof O.current.destroy)
                                           try {
-                                              (I.current.destroy(), (I.current = null));
+                                              (O.current.destroy(), (O.current = null));
                                           } catch (e) {}
                                   };
                               }, []),
@@ -669,21 +670,21 @@
         B = "u" < typeof window,
         U = t.createContext(null);
     U.displayName = "EmbeddedCheckoutProviderContext";
-    var $ = function () {
+    var W = function () {
             var e = t.useContext(U);
             if (!e) throw Error("<EmbeddedCheckout> must be used within <EmbeddedCheckoutProvider>");
             return e;
         },
-        W = B
+        $ = B
             ? function (e) {
                   var r = e.id,
                       n = e.className;
-                  return ($(), t.createElement("div", { id: r, className: n }));
+                  return (W(), t.createElement("div", { id: r, className: n }));
               }
             : function (e) {
                   var r = e.id,
                       n = e.className,
-                      i = $().embeddedCheckout,
+                      i = W().embeddedCheckout,
                       a = t.useRef(!1),
                       o = t.useRef(null);
                   return (
@@ -705,10 +706,10 @@
                   );
               },
         H = V("auBankAccount", B),
-        z = V("card", B),
-        K = V("cardNumber", B),
-        G = V("cardExpiry", B),
-        Y = V("cardCvc", B),
+        K = V("card", B),
+        z = V("cardNumber", B),
+        Y = V("cardExpiry", B),
+        G = V("cardCvc", B),
         q = V("fpxBank", B),
         X = V("iban", B),
         J = V("idealBank", B),
@@ -728,15 +729,15 @@
         (e.AffirmMessageElement = el),
         (e.AfterpayClearpayMessageElement = eu),
         (e.AuBankAccountElement = H),
-        (e.CardCvcElement = Y),
-        (e.CardElement = z),
-        (e.CardExpiryElement = G),
-        (e.CardNumberElement = K),
+        (e.CardCvcElement = G),
+        (e.CardElement = K),
+        (e.CardExpiryElement = Y),
+        (e.CardNumberElement = z),
         (e.CheckoutProvider = N),
         (e.CurrencySelectorElement = er),
         (e.Elements = k),
-        (e.ElementsConsumer = M),
-        (e.EmbeddedCheckout = W),
+        (e.ElementsConsumer = A),
+        (e.EmbeddedCheckout = $),
         (e.EmbeddedCheckoutProvider = function (e) {
             var r = e.stripe,
                 n = e.options,
@@ -805,11 +806,11 @@
                 },
                 [f, r],
             );
-            var h = y(n);
+            var p = y(n);
             return (
                 t.useEffect(
                     function () {
-                        if (null != h) {
+                        if (null != p) {
                             if (null == n)
                                 return void console.warn(
                                     "Unsupported prop change on EmbeddedCheckoutProvider: You cannot unset options after setting them.",
@@ -819,34 +820,34 @@
                                 console.warn(
                                     "Invalid props passed to EmbeddedCheckoutProvider: You must provide one of either `options.fetchClientSecret` or `options.clientSecret`.",
                                 ),
-                                null != h.clientSecret &&
-                                    n.clientSecret !== h.clientSecret &&
+                                null != p.clientSecret &&
+                                    n.clientSecret !== p.clientSecret &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the client secret after setting it. Unmount and create a new instance of EmbeddedCheckoutProvider instead.",
                                     ),
-                                null != h.fetchClientSecret &&
-                                    n.fetchClientSecret !== h.fetchClientSecret &&
+                                null != p.fetchClientSecret &&
+                                    n.fetchClientSecret !== p.fetchClientSecret &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change fetchClientSecret after setting it. Unmount and create a new instance of EmbeddedCheckoutProvider instead.",
                                     ),
-                                null != h.onComplete &&
-                                    n.onComplete !== h.onComplete &&
+                                null != p.onComplete &&
+                                    n.onComplete !== p.onComplete &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onComplete option after setting it.",
                                     ),
-                                null != h.onShippingDetailsChange &&
-                                    n.onShippingDetailsChange !== h.onShippingDetailsChange &&
+                                null != p.onShippingDetailsChange &&
+                                    n.onShippingDetailsChange !== p.onShippingDetailsChange &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onShippingDetailsChange option after setting it.",
                                     ),
-                                null != h.onLineItemsChange &&
-                                    n.onLineItemsChange !== h.onLineItemsChange &&
+                                null != p.onLineItemsChange &&
+                                    n.onLineItemsChange !== p.onLineItemsChange &&
                                     console.warn(
                                         "Unsupported prop change on EmbeddedCheckoutProvider: You cannot change the onLineItemsChange option after setting it.",
                                     ));
                         }
                     },
-                    [h, n],
+                    [p, n],
                 ),
                 t.createElement(U.Provider, { value: c }, i)
             );
@@ -863,7 +864,7 @@
         (e.PaymentRequestButtonElement = en),
         (e.ShippingAddressElement = eo),
         (e.useCheckout = function () {
-            I(t.useContext(O), "calls useCheckout()");
+            O(t.useContext(I), "calls useCheckout()");
             var e = t.useContext(D);
             if (!e)
                 throw Error(
@@ -872,7 +873,7 @@
             return e;
         }),
         (e.useElements = function () {
-            return A("calls useElements()").elements;
+            return M("calls useElements()").elements;
         }),
         (e.useStripe = function () {
             return F("calls useStripe()").stripe;

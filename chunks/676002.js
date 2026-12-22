@@ -10,8 +10,8 @@ var i = n(477900),
     h = n(79843),
     m = n(466152),
     g = n(5180),
-    A = n(770376),
-    p = n(924985),
+    p = n(770376),
+    A = n(924985),
     C = n(734057),
     f = n(769765),
     E = n(71393),
@@ -37,8 +37,8 @@ n.d(
     {
         a: function (e) {
             return l.memo(function (t) {
-                let { channel: l, position: G } = t,
-                    [y, T] = (0, s.H)(
+                let { channel: l, position: y } = t,
+                    [G, T] = (0, s.H)(
                         () => ({
                             accept: N,
                             drop: (e) =>
@@ -52,7 +52,7 @@ n.d(
                                     let a = f.A.getCategories(l),
                                         o = (0, d.RL)(r, (0, u.A)(l, s.referenceId), s.parentId, a);
                                     (0, m.A)(l, r, s.parentId, o);
-                                })({ channel: l, position: G }, e),
+                                })({ channel: l, position: y }, e),
                             canDrop: (e) =>
                                 (function (e, t) {
                                     let { channel: n, position: i } = e,
@@ -68,12 +68,12 @@ n.d(
                                         o = (0, c.Ay)((0, c.Fd)(l), r),
                                         u = (0, c.Ay)(a, r);
                                     return o && u;
-                                })({ channel: l, position: G }, e),
+                                })({ channel: l, position: y }, e),
                             collect: b,
                         }),
-                        [l, G],
+                        [l, y],
                     ),
-                    [, j, L] = (0, r.i)(
+                    [, j, v] = (0, r.i)(
                         () => ({
                             type: N,
                             canDrag: () =>
@@ -87,7 +87,7 @@ n.d(
                                             return !1;
                                         case "opt-in-channels":
                                             return (
-                                                (0, A.A)() &&
+                                                (0, p.A)() &&
                                                     (0, a.mM)(async () => {
                                                         let { default: e } = await Promise.all([
                                                             n.e(57729),
@@ -127,20 +127,20 @@ n.d(
                                                 ? !!(0, g.ai)(r) ||
                                                       (_.A.can(S.xBc.MANAGE_CHANNELS, t) &&
                                                           _.A.can(S.xBc.VIEW_CHANNEL, t))
-                                                : !p.A.isCollapsed(t.parent_id);
+                                                : !A.A.isCollapsed(t.parent_id);
                                         }),
                                         guildId: l,
                                     };
-                                })(l, G),
+                                })(l, y),
                         }),
-                        [l, G],
+                        [l, y],
                     );
                 return (0, i.jsx)(e, {
                     ...t,
-                    ...y,
+                    ...G,
                     connectChannelDropTarget: T,
                     connectChannelDragSource: j,
-                    connectDragPreview: L,
+                    connectDragPreview: v,
                 });
             });
         },

@@ -1,8 +1,8 @@
 var l,
     r = n(582128),
     a = n(164636),
-    i = n(688810),
-    s = n(100663),
+    s = n(688810),
+    i = n(100663),
     E = n(317525),
     u = n(71393),
     o = n(287809),
@@ -18,15 +18,15 @@ n.d(
     {},
     {
         Cy: function (e, t, n, l) {
-            let { analyticsLocations: a } = (0, i.Ay)();
+            let { analyticsLocations: a } = (0, s.Ay)();
             return r.useCallback(
                 (r) => {
                     if (null == e) return;
-                    let i = o.default.getUser(e.userId);
-                    null != i &&
+                    let s = o.default.getUser(e.userId);
+                    null != s &&
                         (r.stopPropagation(),
                         (0, c.Mg)(r, {
-                            user: i,
+                            user: s,
                             guildId: e.guildId,
                             analyticsLocations: null != n ? [n] : a,
                             onCloseContextMenu: l,
@@ -39,10 +39,10 @@ n.d(
         IY: _,
         Ko: function (e, t) {
             let { guildId: n, userId: l, colorRoleId: r } = e;
-            (0, s.openUserProfileModal)({ userId: l, guildId: n, sourceAnalyticsLocations: t, roleId: r });
+            (0, i.openUserProfileModal)({ userId: l, guildId: n, sourceAnalyticsLocations: t, roleId: r });
         },
         UY: function (e, t, n) {
-            let { analyticsLocations: l } = (0, i.Ay)();
+            let { analyticsLocations: l } = (0, s.Ay)();
             return r.useCallback(
                 (r) => {
                     if (null == e) return;

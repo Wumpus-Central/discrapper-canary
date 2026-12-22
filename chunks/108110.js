@@ -436,15 +436,15 @@ e.exports = (function () {
                                               };
                                     var f = 1;
                                     i > r && (f = Math.SQRT1_2);
-                                    for (var h = 0; h < i; h++) {
-                                        var p = h;
-                                        h >= r && (p = 0);
-                                        var m = e[p],
+                                    for (var p = 0; p < i; p++) {
+                                        var h = p;
+                                        p >= r && (h = 0);
+                                        var m = e[h],
                                             g = new Float32Array(c);
                                         (a(
                                             m,
                                             g,
-                                            this._resampleLastSampleData ? this._resampleLastSampleData[p] : void 0,
+                                            this._resampleLastSampleData ? this._resampleLastSampleData[h] : void 0,
                                             f,
                                         ),
                                             o.push(g));
@@ -729,13 +729,13 @@ e.exports = (function () {
                                                             var c = n.float_array(s + u + 5),
                                                                 d = n.float_array(s + u + 5),
                                                                 f = u,
-                                                                h = u,
-                                                                p = n.float_array(s),
+                                                                p = u,
+                                                                h = n.float_array(s),
                                                                 m = 0;
                                                             m < s;
                                                             m++
                                                         )
-                                                            p[m] = 0.5 * (1 - Math.cos((2 * Math.PI * m) / s));
+                                                            h[m] = 0.5 * (1 - Math.cos((2 * Math.PI * m) / s));
                                                         var g = 1 + (s >> 1),
                                                             y = n.float_array(g),
                                                             v = n.float_array(g),
@@ -746,19 +746,19 @@ e.exports = (function () {
                                                             x = 1 + (g >> 1),
                                                             T = [0, 0],
                                                             C = [],
-                                                            P = [],
                                                             S = [],
+                                                            P = [],
                                                             k = [];
                                                         for (m = 0; m < 2; m++)
                                                             (C.push(n.float_array(x)),
-                                                                P.push(n.float_array(x)),
                                                                 S.push(n.float_array(x)),
+                                                                P.push(n.float_array(x)),
                                                                 k.push(n.float_array(g)));
-                                                        var A = n.float_array(x),
-                                                            M = n.float_array(x),
+                                                        var M = n.float_array(x),
+                                                            A = n.float_array(x),
                                                             R = 0,
-                                                            O = 0,
-                                                            I = [{ in_time: 0, out_time: 0, tempo: a }],
+                                                            I = 0,
+                                                            O = [{ in_time: 0, out_time: 0, tempo: a }],
                                                             D = 0,
                                                             L = 0,
                                                             N = 1,
@@ -769,11 +769,11 @@ e.exports = (function () {
                                                             U = {
                                                                 mapOutputToInputTime: function (e) {
                                                                     for (
-                                                                        var t = I.length - 1;
-                                                                        e < I[t].out_time && t > 0;
+                                                                        var t = O.length - 1;
+                                                                        e < O[t].out_time && t > 0;
                                                                     )
                                                                         t--;
-                                                                    var r = I[t];
+                                                                    var r = O[t];
                                                                     return r.in_time + r.tempo * (e - r.out_time);
                                                                 },
                                                                 flush: function (e) {
@@ -783,25 +783,25 @@ e.exports = (function () {
                                                                     for (t = 0; t < c.length; t++) c[t] = 0;
                                                                     for (t = 0; t < d.length; t++) d[t] = 0;
                                                                     if (e) {
-                                                                        ((O = Math.max(0, O - e)),
-                                                                            (R = U.mapOutputToInputTime(O)));
+                                                                        ((I = Math.max(0, I - e)),
+                                                                            (R = U.mapOutputToInputTime(I)));
                                                                         for (
-                                                                            var n = I.length - 1;
-                                                                            O <= I[n].out_time && n >= 0;
+                                                                            var n = O.length - 1;
+                                                                            I <= O[n].out_time && n >= 0;
                                                                         )
-                                                                            (I.pop(), n--);
-                                                                        I.push({ in_time: R, out_time: O, tempo: a });
+                                                                            (O.pop(), n--);
+                                                                        O.push({ in_time: R, out_time: I, tempo: a });
                                                                     }
                                                                 },
                                                                 getTempo: function () {
                                                                     return a;
                                                                 },
                                                                 setTempo: function (e) {
-                                                                    ((f = h = u),
+                                                                    ((f = p = u),
                                                                         e >= 1
-                                                                            ? (h = Math.round(f / e))
-                                                                            : (f = Math.round(h * e)),
-                                                                        (j = (1 / e - h / f) * f),
+                                                                            ? (p = Math.round(f / e))
+                                                                            : (f = Math.round(p * e)),
+                                                                        (j = (1 / e - p / f) * f),
                                                                         (N = (function (e, t) {
                                                                             for (
                                                                                 var r = (e.length / t) | 0,
@@ -812,16 +812,16 @@ e.exports = (function () {
                                                                             )
                                                                                 n += e[i * t];
                                                                             return 0.9 / n;
-                                                                        })(p, h)),
+                                                                        })(h, p)),
                                                                         (a = e));
-                                                                    var t = I[I.length - 1];
-                                                                    t.out_time == O
+                                                                    var t = O[O.length - 1];
+                                                                    t.out_time == I
                                                                         ? (t.tempo = e)
-                                                                        : I.push({ in_time: R, out_time: O, tempo: e });
+                                                                        : O.push({ in_time: R, out_time: I, tempo: e });
                                                                 },
                                                             };
                                                         (U.flush(0), U.setTempo(a));
-                                                        var $ = function (e, t, r) {
+                                                        var W = function (e, t, r) {
                                                                 var n = Math.floor(r),
                                                                     i = n % 2 == 1 ? -1 : 1;
                                                                 return Math.atan2(
@@ -829,7 +829,7 @@ e.exports = (function () {
                                                                     i * (e[n] - e[n + 1]),
                                                                 );
                                                             },
-                                                            W = function (e, t, r, n, i) {
+                                                            $ = function (e, t, r, n, i) {
                                                                 var a,
                                                                     o = ((2 * Math.PI) / s) * 0.5 * (n + t) * f;
                                                                 return (
@@ -846,8 +846,8 @@ e.exports = (function () {
                                                                         c = k[u],
                                                                         d = T[u],
                                                                         f = C[u],
-                                                                        h = P[u],
                                                                         p = S[u],
+                                                                        h = P[u],
                                                                         m = k[l],
                                                                         g = 1;
                                                                     g < m.length;
@@ -883,8 +883,8 @@ e.exports = (function () {
                                                                         }
                                                                         return a;
                                                                     })(m, y)),
-                                                                    b = P[l],
-                                                                    _ = S[l];
+                                                                    b = S[l],
+                                                                    _ = P[l];
                                                                 if (0 != e && 0 != v) {
                                                                     var w = 0;
                                                                     for (V = 0; V < v; V++) {
@@ -896,34 +896,34 @@ e.exports = (function () {
                                                                             Math.abs(f[E] - B) < x &&
                                                                             c[Math.round(f[E])] > 0.1 * m[Math.round(B)]
                                                                         ) {
-                                                                            var R = $(t, r, B),
-                                                                                O =
-                                                                                    h[E] +
+                                                                            var R = W(t, r, B),
+                                                                                I =
                                                                                     p[E] +
-                                                                                    W(R, B, h[E], f[E], a) -
+                                                                                    h[E] +
+                                                                                    $(R, B, p[E], f[E], a) -
                                                                                     R;
                                                                             ((b[V] = R),
-                                                                                (_[V] = O),
-                                                                                (A[V] = Math.cos(O)),
-                                                                                (M[V] = Math.sin(O)));
+                                                                                (_[V] = I),
+                                                                                (M[V] = Math.cos(I)),
+                                                                                (A[V] = Math.sin(I)));
                                                                         } else
-                                                                            ((b[V] = $(t, r, B)),
+                                                                            ((b[V] = W(t, r, B)),
                                                                                 (_[V] = 0),
-                                                                                (A[V] = 1),
-                                                                                (M[V] = 0));
+                                                                                (M[V] = 1),
+                                                                                (A[V] = 0));
                                                                     }
                                                                     y[v] = 2 * s;
-                                                                    var I = y[(E = 0)],
+                                                                    var O = y[(E = 0)],
                                                                         D = y[E + 1],
-                                                                        L = A[E],
-                                                                        N = M[E];
+                                                                        L = M[E],
+                                                                        N = A[E];
                                                                     for (g = 1; g < t.length - 1; g++) {
-                                                                        g >= I &&
-                                                                            g - I > D - g &&
-                                                                            ((I = y[++E]),
+                                                                        g >= O &&
+                                                                            g - O > D - g &&
+                                                                            ((O = y[++E]),
                                                                             (D = y[E + 1]),
-                                                                            (L = A[E]),
-                                                                            (N = M[E]));
+                                                                            (L = M[E]),
+                                                                            (N = A[E]));
                                                                         var F = t[g] * L - r[g] * N,
                                                                             j = t[g] * N + r[g] * L;
                                                                         ((t[g] = F), (r[g] = j));
@@ -931,20 +931,20 @@ e.exports = (function () {
                                                                 } else
                                                                     for (var V = 0; V < v; V++) {
                                                                         var B = y[V];
-                                                                        h[V] = p[V] = $(t, r, B);
+                                                                        p[V] = h[V] = W(t, r, B);
                                                                     }
                                                             },
-                                                            z = function () {
+                                                            K = function () {
                                                                 var e = 0 | (F += 2 * j);
                                                                 F -= e;
                                                                 for (var t = 0; t < s; t++)
-                                                                    ((l.m_re[t] = p[t] * c[t]),
-                                                                        (l.m_im[t] = p[t] * c[f + t]));
+                                                                    ((l.m_re[t] = h[t] * c[t]),
+                                                                        (l.m_im[t] = h[t] * c[f + t]));
                                                                 (n.blit(c, 2 * f, c, 0, s - f),
                                                                     l.inplace(!1),
                                                                     l.unpack(y, v, b, _),
-                                                                    H(D, y, v, 0, 0, h / f),
-                                                                    H(D + 1, b, _, 0, 0, (h + e) / f),
+                                                                    H(D, y, v, 0, 0, p / f),
+                                                                    H(D + 1, b, _, 0, 0, (p + e) / f),
                                                                     n.blit(b, 0, w, 0, g),
                                                                     n.blit(_, 0, E, 0, g),
                                                                     l.repack(y, v, b, _),
@@ -954,20 +954,20 @@ e.exports = (function () {
                                                                     d[t] = 0;
                                                                 var i = 0,
                                                                     a = N;
-                                                                for (t = 0; t < h; t++)
+                                                                for (t = 0; t < p; t++)
                                                                     Math.abs(2 * l.m_re[t]) > i &&
                                                                         (i = Math.abs(2 * l.m_re[t]));
-                                                                for (t = 0; t < s - h; t++)
-                                                                    Math.abs(l.m_re[t + h + e] + l.m_im[t]) > i &&
-                                                                        (i = Math.abs(l.m_re[t + h + e] + l.m_im[t]));
-                                                                for (t = s - h; t < s; t++)
+                                                                for (t = 0; t < s - p; t++)
+                                                                    Math.abs(l.m_re[t + p + e] + l.m_im[t]) > i &&
+                                                                        (i = Math.abs(l.m_re[t + p + e] + l.m_im[t]));
+                                                                for (t = s - p; t < s; t++)
                                                                     Math.abs(2 * l.m_im[t]) > i &&
                                                                         (i = Math.abs(2 * l.m_im[t]));
-                                                                var o = 1 / Math.floor(s / (2 * h));
+                                                                var o = 1 / Math.floor(s / (2 * p));
                                                                 for (a * i > o && (a = o / i), t = 0; t < s; t++)
                                                                     ((d[t] += a * l.m_re[t]),
-                                                                        (d[t + h + e] += a * l.m_im[t]));
-                                                                return ((D += 2), (L = 2 * h + e));
+                                                                        (d[t + p + e] += a * l.m_im[t]));
+                                                                return ((D += 2), (L = 2 * p + e));
                                                             };
                                                         return (
                                                             (U.process = function (e) {
@@ -980,25 +980,25 @@ e.exports = (function () {
                                                                 }
                                                                 if (1 == a) {
                                                                     if (B + V > 0) {
-                                                                        var p = B + V + r,
+                                                                        var h = B + V + r,
                                                                             m = [];
                                                                         for (l = 0; l < e.length; l++) {
-                                                                            var g = n.float_array(p);
+                                                                            var g = n.float_array(h);
                                                                             (n.blit(d, 0, g, 0, B),
                                                                                 n.blit(c, 0, g, B, V),
                                                                                 n.blit(e[l], 0, g, B + V, r),
                                                                                 m.push(g));
                                                                         }
-                                                                        (U.flush(0), (r = p), (e = m));
+                                                                        (U.flush(0), (r = h), (e = m));
                                                                     }
-                                                                    return ((R += r / t), (O += r / t), e);
+                                                                    return ((R += r / t), (I += r / t), e);
                                                                 }
                                                                 var y =
                                                                         2 *
                                                                         Math.floor(
                                                                             Math.max(0, V + r - (s - f)) / (2 * f),
                                                                         ),
-                                                                    v = B + h * y + Math.floor(F + j * y);
+                                                                    v = B + p * y + Math.floor(F + j * y);
                                                                 B > v && (v = B);
                                                                 var b = n.float_array(v);
                                                                 n.blit(d, 0, b, 0, B);
@@ -1015,9 +1015,9 @@ e.exports = (function () {
                                                                         : (n.blit(i, _, c, V, T),
                                                                           (_ += T),
                                                                           (V = s - f)),
-                                                                        (x = z()),
+                                                                        (x = K()),
                                                                         (R += (2 * f) / t),
-                                                                        (O += x / t),
+                                                                        (I += x / t),
                                                                         (E = w + x - v) < 0 && (E = 0),
                                                                         n.blit(d, 0, b, w, x - E),
                                                                         (w += x));
@@ -1032,6 +1032,7 @@ e.exports = (function () {
                                                     }));
                                             },
                                             function (e, t, r) {
+                                                "use strict";
                                                 var n = r(0);
                                                 e.exports = function (e) {
                                                     for (
@@ -1073,11 +1074,11 @@ e.exports = (function () {
                                                                 ((t[c] *= u), (n[c] *= u));
                                                         for (var d = 0; d < a; d++) {
                                                             var f = r.twiddleRe[d],
-                                                                h = r.twiddleIm[d];
-                                                            e || (h *= -1);
-                                                            for (var p = 0; p < i;) {
+                                                                p = r.twiddleIm[d];
+                                                            e || (p *= -1);
+                                                            for (var h = 0; h < i;) {
                                                                 for (
-                                                                    var m = p, g = p + s, y = 1, v = 0, b = 0;
+                                                                    var m = h, g = h + s, y = 1, v = 0, b = 0;
                                                                     b < o;
                                                                     b++
                                                                 ) {
@@ -1094,20 +1095,20 @@ e.exports = (function () {
                                                                         m++,
                                                                         g++);
                                                                     var T = y;
-                                                                    ((y = y * f - v * h), (v = T * h + v * f));
+                                                                    ((y = y * f - v * p), (v = T * p + v * f));
                                                                 }
-                                                                p += l;
+                                                                h += l;
                                                             }
                                                             ((o >>= 1), (s >>= 1), (l >>= 1));
                                                         }
-                                                        for (var C, P, S = r.m_revTgt, k = 0; k < i; k++)
-                                                            S[k] > k &&
-                                                                ((P = t[(C = S[k])]),
+                                                        for (var C, S, P = r.m_revTgt, k = 0; k < i; k++)
+                                                            P[k] > k &&
+                                                                ((S = t[(C = P[k])]),
                                                                 (t[C] = t[k]),
-                                                                (t[k] = P),
-                                                                (P = n[C]),
+                                                                (t[k] = S),
+                                                                (S = n[C]),
                                                                 (n[C] = n[k]),
-                                                                (n[k] = P));
+                                                                (n[k] = S));
                                                     };
                                                     var d = t >> 1;
                                                     return (
@@ -1202,6 +1203,7 @@ e.exports = (function () {
                     ])));
             },
             893: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1251,6 +1253,7 @@ e.exports = (function () {
                 })();
             },
             523: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1323,6 +1326,7 @@ e.exports = (function () {
                 })())();
             },
             408: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1391,6 +1395,7 @@ e.exports = (function () {
                 })((0, n(r(580)).default)({ loadedMetadata: !1, audioFormat: null, audioBuffer: null, cpuTime: 0 }));
             },
             319: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1475,6 +1480,7 @@ e.exports = (function () {
                 })((0, n(r(580)).default)({ loadedMetadata: !1, videoFormat: null, frameBuffer: null, cpuTime: 0 }));
             },
             445: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1568,6 +1574,7 @@ e.exports = (function () {
                 })();
             },
             964: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -1579,11 +1586,11 @@ e.exports = (function () {
                     c = n(r(408)),
                     d = n(r(319)),
                     f = n(r(445)),
-                    h = {
+                    p = {
                         audio: { proxy: c.default, worker: "ogv-worker-audio.js" },
                         video: { proxy: d.default, worker: "ogv-worker-video.js" },
                     },
-                    p = {
+                    h = {
                         OGVDecoderAudioOpusW: "audio",
                         OGVDecoderAudioVorbisW: "audio",
                         OGVDecoderVideoTheoraW: "video",
@@ -1693,7 +1700,7 @@ e.exports = (function () {
                                 {
                                     key: "workerProxy",
                                     value: function (e, t) {
-                                        var r = h[p[e]];
+                                        var r = p[h[e]];
                                         if (!r) throw Error("Requested worker for class with no proxy: " + e);
                                         var n,
                                             i = r.proxy,
@@ -1763,6 +1770,7 @@ e.exports = (function () {
                 t.default = m;
             },
             759: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(913)),
@@ -1780,6 +1788,7 @@ e.exports = (function () {
                 ((0, o.default)(l, s), (0, o.default)(l.prototype, s), (t.default = l));
             },
             278: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(913)),
@@ -1815,6 +1824,7 @@ e.exports = (function () {
                 });
             },
             869: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i,
@@ -1826,8 +1836,8 @@ e.exports = (function () {
                     c = n(r(754)),
                     d = n(r(8)),
                     f = n(r(731)),
-                    h = n(r(936)),
-                    p = n(r(848)),
+                    p = n(r(936)),
+                    h = n(r(848)),
                     m = n(r(964)),
                     g = n(r(893)),
                     y = n(r(309)),
@@ -1861,14 +1871,14 @@ e.exports = (function () {
                         HAVE_ENOUGH_DATA: 4,
                     },
                     C = "INITIAL",
-                    P = "SEEKING_END",
-                    S = "LOADED",
+                    S = "SEEKING_END",
+                    P = "LOADED",
                     k = "PRELOAD",
-                    A = "READY",
-                    M = "PLAYING",
+                    M = "READY",
+                    A = "PLAYING",
                     R = "SEEKING",
-                    O = "ERROR",
-                    I = "NOT_SEEKING",
+                    I = "ERROR",
+                    O = "NOT_SEEKING",
                     D = "BISECT_TO_TARGET",
                     L = "BISECT_TO_KEYPOINT",
                     N = "LINEAR_TO_TARGET",
@@ -1929,7 +1939,7 @@ e.exports = (function () {
                             (t._enableThreading = !!e.threading),
                             (t._enableSIMD = !!e.simd),
                             (t._state = C),
-                            (t._seekState = I),
+                            (t._seekState = O),
                             (t._detectedType = null),
                             (t._canvas = document.createElement("canvas")),
                             (t._frameSink = null),
@@ -2073,7 +2083,7 @@ e.exports = (function () {
                                         return this._state == R
                                             ? this._seekTargetTime
                                             : this._codec
-                                              ? this._state != M || this._paused
+                                              ? this._state != A || this._paused
                                                   ? this._initialPlaybackOffset
                                                   : this._getPlaybackTime()
                                               : this._initialSeekTime;
@@ -2255,7 +2265,7 @@ e.exports = (function () {
                                 },
                                 error: {
                                     get: function () {
-                                        return this._state === O
+                                        return this._state === I
                                             ? this._mediaError
                                                 ? this._mediaError
                                                 : new v.default("unknown error occurred in media procesing")
@@ -2406,7 +2416,7 @@ e.exports = (function () {
                                         (t.audioContext && (r.audioContext = t.audioContext),
                                             t.audioDestination && (r.output = t.audioDestination),
                                             t.audioBackendFactory && (r.backendFactory = t.audioBackendFactory));
-                                        var n = (this._audioFeeder = new p.default(r));
+                                        var n = (this._audioFeeder = new h.default(r));
                                         (n.init(this._audioInfo.channels, this._audioInfo.rate),
                                             this.onaudiofeedercreated && this.onaudiofeedercreated(this._audioFeeder),
                                             (n.bufferThreshold = 1),
@@ -2472,7 +2482,7 @@ e.exports = (function () {
                                     value: function () {
                                         (this._log("STOPPING"),
                                             (this._state = C),
-                                            (this._seekState = I),
+                                            (this._seekState = O),
                                             (this._started = !1),
                                             (this._ended = !1),
                                             (this._frameEndTimestamp = 0),
@@ -2611,7 +2621,7 @@ e.exports = (function () {
                                                   v.default.MEDIA_ERR_NETWORK,
                                                   String(e),
                                               )),
-                                              (this._state = O),
+                                              (this._state = I),
                                               this._stopPlayback());
                                     },
                                 },
@@ -2710,8 +2720,8 @@ e.exports = (function () {
                                     key: "_continueSeekedPlayback",
                                     value: function () {
                                         var e = this;
-                                        ((this._seekState = I),
-                                            (this._state = A),
+                                        ((this._seekState = O),
+                                            (this._state = M),
                                             (this._frameEndTimestamp = this._codec.frameTimestamp),
                                             (this._audioEndTimestamp = this._codec.audioTimestamp),
                                             this._codec.hasAudio
@@ -2912,14 +2922,14 @@ e.exports = (function () {
                                     value: function () {
                                         if (this._actionQueue.length) this._actionQueue.shift()();
                                         else if (this._state == C) this._doProcessInitial();
-                                        else if (this._state == P) this._doProcessSeekingEnd();
-                                        else if (this._state == S) this._doProcessLoaded();
+                                        else if (this._state == S) this._doProcessSeekingEnd();
+                                        else if (this._state == P) this._doProcessLoaded();
                                         else if (this._state == k) this._doProcessPreload();
-                                        else if (this._state == A) this._doProcessReady();
+                                        else if (this._state == M) this._doProcessReady();
                                         else if (this._state == R) this._doProcessSeeking();
-                                        else if (this._state == M) this._doProcessPlay();
+                                        else if (this._state == A) this._doProcessPlay();
                                         else {
-                                            if (this._state != O)
+                                            if (this._state != I)
                                                 throw Error("Unexpected OGVPlayer state " + this._state);
                                             this._doProcessError();
                                         }
@@ -2939,12 +2949,12 @@ e.exports = (function () {
                                                 null === this._duration &&
                                                 this._stream.seekable &&
                                                 "video/ogg" == this._detectedType
-                                                    ? ((this._state = P),
+                                                    ? ((this._state = S),
                                                       (this._lastSeenTimestamp = -1),
                                                       this._codec.flush(function () {
                                                           e._seekStream(Math.max(0, e._stream.length - 131072));
                                                       }))
-                                                    : ((this._state = S), this._pingProcessing()));
+                                                    : ((this._state = P), this._pingProcessing()));
                                         } else
                                             this._codec.process(function (t) {
                                                 if (t) e._pingProcessing();
@@ -2988,7 +2998,7 @@ e.exports = (function () {
                                                             ),
                                                             e._lastSeenTimestamp > 0 &&
                                                                 (e._duration = e._lastSeenTimestamp),
-                                                            (e._state = S),
+                                                            (e._state = P),
                                                             e._codec.flush(function () {
                                                                 ((e._streamEnded = !1),
                                                                     (e._dataEnded = !1),
@@ -3021,7 +3031,7 @@ e.exports = (function () {
                                                         ? (e._ended = !0)
                                                         : e._readBytesAndWait();
                                               })
-                                            : ((this._state = A),
+                                            : ((this._state = M),
                                               this._fireEventAsync("loadeddata"),
                                               this._pingProcessing());
                                     },
@@ -3042,7 +3052,7 @@ e.exports = (function () {
                                         else {
                                             var r = function () {
                                                 (e._log("finishStartPlaying"),
-                                                    (e._state = M),
+                                                    (e._state = A),
                                                     (e._lastFrameTimestamp = i()),
                                                     e._codec.hasAudio && e._audioFeeder
                                                         ? (e._prebufferingAudio = !0)
@@ -3060,7 +3070,7 @@ e.exports = (function () {
                                 {
                                     key: "_doProcessSeeking",
                                     value: function () {
-                                        if (this._seekState == I)
+                                        if (this._seekState == O)
                                             throw Error("seeking in invalid state (not seeking?)");
                                         if (this._seekState == D) this._doProcessBisectionSeek();
                                         else if (this._seekState == L) this._doProcessBisectionSeek();
@@ -3164,19 +3174,19 @@ e.exports = (function () {
                                                                 (f.dropped = !0),
                                                                 this._doFrameComplete(f));
                                                         }
-                                                    var h = this._codec.nextKeyframeTimestamp,
-                                                        p =
-                                                            h -
+                                                    var p = this._codec.nextKeyframeTimestamp,
+                                                        h =
+                                                            p -
                                                             (this._targetPerFrameTime / 1e3) *
                                                                 (this._framePipelineDepth + this._pendingFrame);
-                                                    if (h >= 0 && h != this._codec.frameTimestamp && o >= p) {
+                                                    if (p >= 0 && p != this._codec.frameTimestamp && o >= h) {
                                                         this._log(
                                                             "skipping late frame at " +
                                                                 this._decodedFrames[0].frameEndTimestamp +
                                                                 " vs " +
                                                                 o +
                                                                 ", expect to see keyframe at " +
-                                                                h,
+                                                                p,
                                                         );
                                                         for (var m = 0; m < this._decodedFrames.length; m++) {
                                                             var g = this._decodedFrames[m];
@@ -3203,7 +3213,7 @@ e.exports = (function () {
                                                         }
                                                         for (
                                                             this._pendingFrames = [], this._pendingFrame = 0;
-                                                            this._codec.frameReady && this._codec.frameTimestamp < h;
+                                                            this._codec.frameReady && this._codec.frameTimestamp < p;
                                                         ) {
                                                             var b = {
                                                                 frameEndTimestamp: this._codec.frameTimestamp,
@@ -3305,13 +3315,13 @@ e.exports = (function () {
                                                         (this._nextFrameTimer = null)),
                                                     this._thumbnail &&
                                                         (this.removeChild(this._thumbnail), (this._thumbnail = null)));
-                                                var P = this._decodedFrames.shift();
-                                                ((this._currentVideoCpuTime = P.videoCpuTime),
+                                                var S = this._decodedFrames.shift();
+                                                ((this._currentVideoCpuTime = S.videoCpuTime),
                                                     (this._drawingTime += this._time(function () {
-                                                        e._drawFrame(P.yCbCrBuffer);
+                                                        e._drawFrame(S.yCbCrBuffer);
                                                     })),
                                                     this._framesProcessed++,
-                                                    this._doFrameComplete(P),
+                                                    this._doFrameComplete(S),
                                                     this._pingProcessing());
                                             } else if (
                                                 !this._decodedFrames.length ||
@@ -3334,13 +3344,13 @@ e.exports = (function () {
                                                                 this._decodedFrames.length,
                                                             ],
                                                     );
-                                                    var S = 0;
+                                                    var P = 0;
                                                     (this._codec.hasAudio &&
                                                         this._audioFeeder &&
-                                                        (S = 1e3 * this._audioFeeder.durationBuffered),
-                                                        S > 0
-                                                            ? (this._log("play loop: ending pending " + S + " ms"),
-                                                              this._pingProcessing(Math.max(0, S)))
+                                                        (P = 1e3 * this._audioFeeder.durationBuffered),
+                                                        P > 0
+                                                            ? (this._log("play loop: ending pending " + P + " ms"),
+                                                              this._pingProcessing(Math.max(0, P)))
                                                             : (this._log(
                                                                   "play loop: ENDING NOW: playback time " +
                                                                       this._getPlaybackTime() +
@@ -3519,7 +3529,7 @@ e.exports = (function () {
                                                     ? (t._loading = !1)
                                                     : (t._options.stream
                                                           ? (t._stream = t._options.stream)
-                                                          : (t._stream = new h.default({
+                                                          : (t._stream = new p.default({
                                                                 url: t.src,
                                                                 cacheSize: 0x1000000,
                                                                 progressive: !1,
@@ -3589,7 +3599,7 @@ e.exports = (function () {
                                                               ? (this._log(".play() starting over after end"),
                                                                 this._seek(0))
                                                               : this._log(".play() while already started"),
-                                                          (this._state = A),
+                                                          (this._state = M),
                                                           this._isProcessing() || this._pingProcessing())
                                                         : this._loading
                                                           ? this._log(".play() while loading")
@@ -3693,7 +3703,7 @@ e.exports = (function () {
                                     key: "initSharedAudioContext",
                                     value: function () {
                                         var e = document.createElement("audio");
-                                        ((e.src = E.default), e.play(), p.default.initSharedAudioContext());
+                                        ((e.src = E.default), e.play(), h.default.initSharedAudioContext());
                                     },
                                 },
                             ],
@@ -3720,6 +3730,7 @@ e.exports = (function () {
                     (t.default = V));
             },
             580: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -3800,6 +3811,7 @@ e.exports = (function () {
                 };
             },
             168: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -3830,6 +3842,7 @@ e.exports = (function () {
                 })();
             },
             625: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(575)),
@@ -4314,6 +4327,7 @@ e.exports = (function () {
                 })();
             },
             539: (e, t, r) => {
+                "use strict";
                 var n = r(318);
                 (Object.defineProperty(t, "__esModule", { value: !0 }), (t.default = void 0));
                 var i = n(r(8)),
@@ -4357,6 +4371,7 @@ e.exports = (function () {
                 })())();
             },
             309: (e, t) => {
+                "use strict";
                 (Object.defineProperty(t, "__esModule", { value: !0 }),
                     (t.default = void 0),
                     (t.default = function (e, t) {
@@ -4364,6 +4379,7 @@ e.exports = (function () {
                     }));
             },
             431: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                         function e(e, t) {
                             for (var r = 0; r < t.length; r++) {
@@ -4458,6 +4474,7 @@ e.exports = (function () {
                     (e.exports = s));
             },
             306: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                     function e(e, t) {
                         for (var r = 0; r < t.length; r++) {
@@ -4628,6 +4645,7 @@ e.exports = (function () {
                 })(r(566));
             },
             810: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                         function e(e, t) {
                             for (var r = 0; r < t.length; r++) {
@@ -4724,6 +4742,7 @@ e.exports = (function () {
                     (e.exports = a));
             },
             828: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                         function e(e, t) {
                             for (var r = 0; r < t.length; r++) {
@@ -4857,6 +4876,7 @@ e.exports = (function () {
                 })(r(306));
             },
             761: (e, t, r) => {
+                "use strict";
                 var n = r(855),
                     i = r(810),
                     a = r(431),
@@ -4869,6 +4889,7 @@ e.exports = (function () {
                 };
             },
             855: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                         function e(e, t) {
                             for (var r = 0; r < t.length; r++) {
@@ -4956,6 +4977,7 @@ e.exports = (function () {
                     (e.exports = s));
             },
             503: (e) => {
+                "use strict";
                 var t = (function () {
                     function e(e, t) {
                         for (var r = 0; r < t.length; r++) {
@@ -4984,8 +5006,8 @@ e.exports = (function () {
                             c = t.prev,
                             d = t.next,
                             f = t.eof,
-                            h = t.empty,
-                            p = void 0 === h ? !(n || a) : h,
+                            p = t.empty,
+                            h = void 0 === p ? !(n || a) : p,
                             m = t.timestamp,
                             g = void 0 === m ? Date.now() : m;
                         ((function (e, t) {
@@ -4996,7 +5018,7 @@ e.exports = (function () {
                             (this.prev = void 0 === c ? null : c),
                             (this.next = void 0 === d ? null : d),
                             (this.eof = void 0 !== f && f),
-                            (this.empty = p),
+                            (this.empty = h),
                             (this.timestamp = g),
                             (this.buffer = n),
                             (this.string = a),
@@ -5058,6 +5080,7 @@ e.exports = (function () {
                 })();
             },
             91: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                         function e(e, t) {
                             for (var r = 0; r < t.length; r++) {
@@ -5287,9 +5310,11 @@ e.exports = (function () {
                 })();
             },
             814: (e, t, r) => {
+                "use strict";
                 e.exports = r(91);
             },
             566: (e) => {
+                "use strict";
                 var t = (function () {
                     function e(e, t) {
                         for (var r = 0; r < t.length; r++) {
@@ -5341,6 +5366,7 @@ e.exports = (function () {
                 })();
             },
             936: (e, t, r) => {
+                "use strict";
                 var n = (function () {
                     function e(e, t) {
                         for (var r = 0; r < t.length; r++) {
@@ -5604,6 +5630,7 @@ e.exports = (function () {
                 })();
             },
             302: (e, t, r) => {
+                "use strict";
                 (r.r(t), r.d(t, { default: () => n }));
                 let n =
                     "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjU5LjE2LjEwMAAAAAAAAAAAAAAA//tQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASW5mbwAAAA8AAAACAAAEEwCZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZmZ//////////////////////////////////////////////////////////////////8AAAAATGF2YzU5LjE4AAAAAAAAAAAAAAAAJAZAAAAAAAAABBMIw3vfAAAAAAAAAAAAAAAAAAAAAP/7kGQAD/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/7kmRAj/AAAGkAAAAIAAANIAAAAQAAAaQAAAAgAAA0gAAABFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVU=";
@@ -5621,6 +5648,7 @@ e.exports = (function () {
             },
             487: (e) => {
                 !(function () {
+                    "use strict";
                     function t(e, t) {
                         throw Error("abstract");
                     }
@@ -5635,6 +5663,7 @@ e.exports = (function () {
             },
             926: (e, t, r) => {
                 !(function () {
+                    "use strict";
                     var t = r(487),
                         n = r(627);
                     function i(e) {
@@ -5692,6 +5721,7 @@ e.exports = (function () {
             },
             895: (e, t, r) => {
                 !(function () {
+                    "use strict";
                     var t = r(487),
                         n = r(826);
                     function i(e) {
@@ -5715,8 +5745,8 @@ e.exports = (function () {
                             c,
                             d,
                             f,
-                            h,
                             p,
+                            h,
                             m,
                             g,
                             y,
@@ -5804,8 +5834,8 @@ e.exports = (function () {
                                 (s = _[e] = o.createFramebuffer())),
                                 o.bindFramebuffer(o.FRAMEBUFFER, s),
                                 o.framebufferTexture2D(o.FRAMEBUFFER, o.COLOR_ATTACHMENT0, o.TEXTURE_2D, a, 0));
-                            var p = b[e + "_temp"];
-                            (o.activeTexture(o.TEXTURE1), o.bindTexture(o.TEXTURE_2D, p), o.uniform1i(h, 1));
+                            var h = b[e + "_temp"];
+                            (o.activeTexture(o.TEXTURE1), o.bindTexture(o.TEXTURE_2D, h), o.uniform1i(p, 1));
                             var m = b[e + "_stripe"];
                             (o.activeTexture(o.TEXTURE2),
                                 o.bindTexture(o.TEXTURE_2D, m),
@@ -5829,7 +5859,7 @@ e.exports = (function () {
                                 o.texParameteri(o.TEXTURE_2D, o.TEXTURE_MAG_FILTER, o.LINEAR),
                                 o.uniform1i(o.getUniformLocation(t, e), n));
                         }
-                        function P(e, t) {
+                        function S(e, t) {
                             var r = s(o.VERTEX_SHADER, e),
                                 n = s(o.FRAGMENT_SHADER, t),
                                 i = o.createProgram();
@@ -5853,7 +5883,7 @@ e.exports = (function () {
                                     t ||
                                         (function () {
                                             if (i.stripe) {
-                                                ((r = P(n.vertexStripe, n.fragmentStripe)),
+                                                ((r = S(n.vertexStripe, n.fragmentStripe)),
                                                     o.getAttribLocation(r, "aPosition"),
                                                     (c = o.createBuffer()));
                                                 var e = new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]);
@@ -5861,14 +5891,14 @@ e.exports = (function () {
                                                     o.bufferData(o.ARRAY_BUFFER, e, o.STATIC_DRAW),
                                                     (d = o.getAttribLocation(r, "aTexturePosition")),
                                                     (f = o.getUniformLocation(r, "uStripe")),
-                                                    (h = o.getUniformLocation(r, "uTexture")));
+                                                    (p = o.getUniformLocation(r, "uTexture")));
                                             }
-                                            ((t = P(n.vertex, n.fragment)),
+                                            ((t = S(n.vertex, n.fragment)),
                                                 (l = o.createBuffer()),
                                                 o.bindBuffer(o.ARRAY_BUFFER, l),
                                                 o.bufferData(o.ARRAY_BUFFER, v, o.STATIC_DRAW),
                                                 (u = o.getAttribLocation(t, "aPosition")),
-                                                (p = o.createBuffer()),
+                                                (h = o.createBuffer()),
                                                 (m = o.getAttribLocation(t, "aLumaPosition")),
                                                 (g = o.createBuffer()),
                                                 (y = o.getAttribLocation(t, "aChromaPosition")));
@@ -5884,7 +5914,7 @@ e.exports = (function () {
                                         (o.bindBuffer(o.ARRAY_BUFFER, e),
                                             o.bufferData(o.ARRAY_BUFFER, l, o.STATIC_DRAW));
                                     };
-                                    (w(p, 0, s.y.stride), w(g, 0, (s.u.stride * b.width) / b.chromaWidth));
+                                    (w(h, 0, s.y.stride), w(g, 0, (s.u.stride * b.width) / b.chromaWidth));
                                 }
                                 (x("uTextureY", _, s.y.stride, b.height, s.y.bytes),
                                     x("uTextureCb", _, s.u.stride, b.chromaHeight, s.u.bytes),
@@ -5901,7 +5931,7 @@ e.exports = (function () {
                                     o.bindBuffer(o.ARRAY_BUFFER, l),
                                     o.enableVertexAttribArray(u),
                                     o.vertexAttribPointer(u, 2, o.FLOAT, !1, 0, 0),
-                                    o.bindBuffer(o.ARRAY_BUFFER, p),
+                                    o.bindBuffer(o.ARRAY_BUFFER, h),
                                     o.enableVertexAttribArray(m),
                                     o.vertexAttribPointer(m, 2, o.FLOAT, !1, 0, 0),
                                     o.bindBuffer(o.ARRAY_BUFFER, g),
@@ -5963,6 +5993,7 @@ e.exports = (function () {
             },
             627: (e, t, r) => {
                 !(function () {
+                    "use strict";
                     var t = r(877);
                     e.exports = {
                         convertYCbCr: function (e, r) {
@@ -5976,8 +6007,8 @@ e.exports = (function () {
                                 c = 0 | e.y.stride,
                                 d = 0 | e.u.stride,
                                 f = 0 | e.v.stride,
-                                h = n << 2,
-                                p = 0,
+                                p = n << 2,
+                                h = 0,
                                 m = 0,
                                 g = 0,
                                 y = 0,
@@ -5989,60 +6020,60 @@ e.exports = (function () {
                                 x = 0,
                                 T = 0,
                                 C = 0,
-                                P = 0,
                                 S = 0,
+                                P = 0,
                                 k = 0,
-                                A = 0,
                                 M = 0,
+                                A = 0,
                                 R = 0;
                             if (1 == a && 1 == o)
-                                for (_ = 0, w = h, R = 0, A = 0; A < i; A += 2) {
+                                for (_ = 0, w = p, R = 0, M = 0; M < i; M += 2) {
                                     for (
-                                        g = ((m = (A * c) | 0) + c) | 0, y = (R * d) | 0, v = (R * f) | 0, k = 0;
+                                        g = ((m = (M * c) | 0) + c) | 0, y = (R * d) | 0, v = (R * f) | 0, k = 0;
                                         k < n;
                                         k += 2
                                     )
                                         ((E = 0 | l[y++]),
                                             (C = (((409 * (x = 0 | u[v++])) | 0) - 57088) | 0),
-                                            (P = (((100 * E) | 0) + ((208 * x) | 0) - 34816) | 0),
-                                            (S = (((516 * E) | 0) - 70912) | 0),
+                                            (S = (((100 * E) | 0) + ((208 * x) | 0) - 34816) | 0),
+                                            (P = (((516 * E) | 0) - 70912) | 0),
                                             (T = (298 * s[m++]) | 0),
                                             (r[_] = (T + C) >> 8),
-                                            (r[_ + 1] = (T - P) >> 8),
-                                            (r[_ + 2] = (T + S) >> 8),
+                                            (r[_ + 1] = (T - S) >> 8),
+                                            (r[_ + 2] = (T + P) >> 8),
                                             (_ += 4),
                                             (T = (298 * s[m++]) | 0),
                                             (r[_] = (T + C) >> 8),
-                                            (r[_ + 1] = (T - P) >> 8),
-                                            (r[_ + 2] = (T + S) >> 8),
+                                            (r[_ + 1] = (T - S) >> 8),
+                                            (r[_ + 2] = (T + P) >> 8),
                                             (_ += 4),
                                             (T = (298 * s[g++]) | 0),
                                             (r[w] = (T + C) >> 8),
-                                            (r[w + 1] = (T - P) >> 8),
-                                            (r[w + 2] = (T + S) >> 8),
+                                            (r[w + 1] = (T - S) >> 8),
+                                            (r[w + 2] = (T + P) >> 8),
                                             (w += 4),
                                             (T = (298 * s[g++]) | 0),
                                             (r[w] = (T + C) >> 8),
-                                            (r[w + 1] = (T - P) >> 8),
-                                            (r[w + 2] = (T + S) >> 8),
+                                            (r[w + 1] = (T - S) >> 8),
+                                            (r[w + 2] = (T + P) >> 8),
                                             (w += 4));
-                                    ((_ += h), (w += h), R++);
+                                    ((_ += p), (w += p), R++);
                                 }
                             else
-                                for (b = 0, A = 0; A < i; A++)
+                                for (b = 0, M = 0; M < i; M++)
                                     for (
-                                        M = 0, p = (A * c) | 0, y = ((R = A >> o) * d) | 0, v = (R * f) | 0, k = 0;
+                                        A = 0, h = (M * c) | 0, y = ((R = M >> o) * d) | 0, v = (R * f) | 0, k = 0;
                                         k < n;
                                         k++
                                     )
-                                        ((E = 0 | l[y + (M = k >> a)]),
-                                            (C = (((409 * (x = 0 | u[v + M])) | 0) - 57088) | 0),
-                                            (P = (((100 * E) | 0) + ((208 * x) | 0) - 34816) | 0),
-                                            (S = (((516 * E) | 0) - 70912) | 0),
-                                            (T = (298 * s[p++]) | 0),
+                                        ((E = 0 | l[y + (A = k >> a)]),
+                                            (C = (((409 * (x = 0 | u[v + A])) | 0) - 57088) | 0),
+                                            (S = (((100 * E) | 0) + ((208 * x) | 0) - 34816) | 0),
+                                            (P = (((516 * E) | 0) - 70912) | 0),
+                                            (T = (298 * s[h++]) | 0),
                                             (r[b] = (T + C) >> 8),
-                                            (r[b + 1] = (T - P) >> 8),
-                                            (r[b + 2] = (T + S) >> 8),
+                                            (r[b + 1] = (T - S) >> 8),
+                                            (r[b + 2] = (T + P) >> 8),
                                             (b += 4));
                         },
                     };
@@ -6050,6 +6081,7 @@ e.exports = (function () {
             },
             877: (e) => {
                 !(function () {
+                    "use strict";
                     e.exports = function (e) {
                         for (var t = 0, r = e >> 1; 0 != r;) ((r >>= 1), t++);
                         if (e !== 1 << t)
@@ -6060,6 +6092,7 @@ e.exports = (function () {
             },
             731: (e, t, r) => {
                 !(function () {
+                    "use strict";
                     var t = r(487),
                         n = r(926),
                         i = r(895);
@@ -6094,6 +6127,7 @@ e.exports = (function () {
     var n = {};
     return (
         (() => {
+            "use strict";
             var e = r(318);
             (Object.defineProperty(n, "__esModule", { value: !0 }),
                 Object.defineProperty(n, "OGVCompat", {

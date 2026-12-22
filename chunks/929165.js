@@ -66,7 +66,7 @@ var u = (function () {
             r = null == (t = null == e ? void 0 : e.ownerDocument) ? void 0 : t.defaultView;
         return !!(r && e instanceof r.Element);
     },
-    h = function (e) {
+    p = function (e) {
         switch (e.tagName) {
             case "INPUT":
                 if ("image" !== e.type) break;
@@ -81,11 +81,11 @@ var u = (function () {
         }
         return !1;
     },
-    p = "u" > typeof window ? window : {},
+    h = "u" > typeof window ? window : {},
     m = new WeakMap(),
     g = /auto|scroll/,
     y = /^tb|vertical/,
-    v = /msie|trident/i.test(p.navigator && p.navigator.userAgent),
+    v = /msie|trident/i.test(h.navigator && h.navigator.userAgent),
     b = function (e) {
         return parseFloat(e || "0");
     },
@@ -114,27 +114,27 @@ var u = (function () {
             s = !n && g.test(r.overflowX || ""),
             l = n ? 0 : b(r.paddingTop),
             f = n ? 0 : b(r.paddingRight),
-            h = n ? 0 : b(r.paddingBottom),
-            p = n ? 0 : b(r.paddingLeft),
+            p = n ? 0 : b(r.paddingBottom),
+            h = n ? 0 : b(r.paddingLeft),
             E = n ? 0 : b(r.borderTopWidth),
             x = n ? 0 : b(r.borderRightWidth),
             T = n ? 0 : b(r.borderBottomWidth),
             C = n ? 0 : b(r.borderLeftWidth),
-            P = p + f,
-            S = l + h,
+            S = h + f,
+            P = l + p,
             k = C + x,
-            A = E + T,
-            M = s ? e.offsetHeight - A - e.clientHeight : 0,
+            M = E + T,
+            A = s ? e.offsetHeight - M - e.clientHeight : 0,
             R = o ? e.offsetWidth - k - e.clientWidth : 0,
-            O = n ? n.width : b(r.width) - (i ? P + k : 0) - R,
-            I = n ? n.height : b(r.height) - (i ? S + A : 0) - M,
-            D = O + P + R + k,
-            L = I + S + M + A,
+            I = n ? n.width : b(r.width) - (i ? S + k : 0) - R,
+            O = n ? n.height : b(r.height) - (i ? P + M : 0) - A,
+            D = I + S + R + k,
+            L = O + P + A + M,
             N = Object.freeze({
-                devicePixelContentBoxSize: _(Math.round(O * devicePixelRatio), Math.round(I * devicePixelRatio), a),
+                devicePixelContentBoxSize: _(Math.round(I * devicePixelRatio), Math.round(O * devicePixelRatio), a),
                 borderBoxSize: _(D, L, a),
-                contentBoxSize: _(O, I, a),
-                contentRect: new u(p, l, O, I),
+                contentBoxSize: _(I, O, a),
+                contentRect: new u(h, l, I, O),
             });
         return (m.set(e, N), N);
     },
@@ -165,7 +165,7 @@ var u = (function () {
         for (var t = 0, r = e.parentNode; r;) ((t += 1), (r = r.parentNode));
         return t;
     },
-    P = function () {
+    S = function () {
         var e = 1 / 0,
             t = [];
         o.forEach(function (r) {
@@ -185,7 +185,7 @@ var u = (function () {
         for (var r = 0; r < t.length; r++) (0, t[r])();
         return e;
     },
-    S = function (e) {
+    P = function (e) {
         o.forEach(function (t) {
             (t.activeTargets.splice(0, t.activeTargets.length),
                 t.skippedTargets.splice(0, t.skippedTargets.length),
@@ -197,12 +197,12 @@ var u = (function () {
     k = function () {
         var e = 0;
         for (
-            S(0);
+            P(0);
             o.some(function (e) {
                 return e.activeTargets.length > 0;
             });
         )
-            S((e = P()));
+            P((e = S()));
         return (
             o.some(function (e) {
                 return e.skippedTargets.length > 0;
@@ -210,13 +210,13 @@ var u = (function () {
             e > 0
         );
     },
-    A = [],
-    M = function (e) {
+    M = [],
+    A = function (e) {
         if (!a) {
             var t = 0,
                 r = document.createTextNode("");
             (new MutationObserver(function () {
-                return A.splice(0).forEach(function (e) {
+                return M.splice(0).forEach(function (e) {
                     return e();
                 });
             }).observe(r, { characterData: !0 }),
@@ -224,15 +224,15 @@ var u = (function () {
                     r.textContent = "" + (t ? t-- : t++);
                 }));
         }
-        (A.push(e), a());
+        (M.push(e), a());
     },
     R = function (e) {
-        M(function () {
+        A(function () {
             requestAnimationFrame(e);
         });
     },
-    O = 0,
-    I = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
+    I = 0,
+    O = { attributes: !0, characterData: !0, childList: !0, subtree: !0 },
     D = [
         "resize",
         "load",
@@ -272,7 +272,7 @@ var u = (function () {
                         try {
                             n = k();
                         } finally {
-                            if (((N = !1), (e = r - L()), !O)) return;
+                            if (((N = !1), (e = r - L()), !I)) return;
                             n ? t.run(1e3) : e > 0 ? t.run(e) : t.start();
                         }
                     });
@@ -284,9 +284,9 @@ var u = (function () {
             (e.prototype.observe = function () {
                 var e = this,
                     t = function () {
-                        return e.observer && e.observer.observe(document.body, I);
+                        return e.observer && e.observer.observe(document.body, O);
                     };
-                document.body ? t() : p.addEventListener("DOMContentLoaded", t);
+                document.body ? t() : h.addEventListener("DOMContentLoaded", t);
             }),
             (e.prototype.start = function () {
                 var e = this;
@@ -295,7 +295,7 @@ var u = (function () {
                     (this.observer = new MutationObserver(this.listener)),
                     this.observe(),
                     D.forEach(function (t) {
-                        return p.addEventListener(t, e.listener, !0);
+                        return h.addEventListener(t, e.listener, !0);
                     }));
             }),
             (e.prototype.stop = function () {
@@ -303,7 +303,7 @@ var u = (function () {
                 this.stopped ||
                     (this.observer && this.observer.disconnect(),
                     D.forEach(function (t) {
-                        return p.removeEventListener(t, e.listener, !0);
+                        return h.removeEventListener(t, e.listener, !0);
                     }),
                     (this.stopped = !0));
             }),
@@ -311,7 +311,7 @@ var u = (function () {
         );
     })())(),
     j = function (e) {
-        (!O && e > 0 && F.start(), (O += e) || F.stop());
+        (!I && e > 0 && F.start(), (I += e) || F.stop());
     },
     V = (function () {
         function e(e, t) {
@@ -325,7 +325,7 @@ var u = (function () {
                     t = x(this.target, this.observedBox, !0);
                 return (
                     c((e = this.target)) ||
-                        h(e) ||
+                        p(e) ||
                         "inline" !== getComputedStyle(e).display ||
                         (this.lastReportedSize = t),
                     this.lastReportedSize.inlineSize !== t.inlineSize || this.lastReportedSize.blockSize !== t.blockSize
@@ -342,11 +342,11 @@ var u = (function () {
             (this.callback = t));
     },
     U = new WeakMap(),
-    $ = function (e, t) {
+    W = function (e, t) {
         for (var r = 0; r < e.length; r += 1) if (e[r].target === t) return r;
         return -1;
     },
-    W = (function () {
+    $ = (function () {
         function e() {}
         return (
             (e.connect = function (e, t) {
@@ -356,12 +356,12 @@ var u = (function () {
             (e.observe = function (e, t, r) {
                 var n = U.get(e),
                     i = 0 === n.observationTargets.length;
-                0 > $(n.observationTargets, t) &&
+                0 > W(n.observationTargets, t) &&
                     (i && o.push(n), n.observationTargets.push(new V(t, r && r.box)), j(1), F.schedule());
             }),
             (e.unobserve = function (e, t) {
                 var r = U.get(e),
-                    n = $(r.observationTargets, t),
+                    n = W(r.observationTargets, t),
                     i = 1 === r.observationTargets.length;
                 n >= 0 && (i && o.splice(o.indexOf(r), 1), r.observationTargets.splice(n, 1), j(-1));
             }),
@@ -384,7 +384,7 @@ var u = (function () {
                 throw TypeError(
                     "Failed to construct 'ResizeObserver': The callback provided as parameter 1 is not a function.",
                 );
-            W.connect(this, e);
+            $.connect(this, e);
         }
         return (
             (e.prototype.observe = function (e, t) {
@@ -396,7 +396,7 @@ var u = (function () {
                     throw TypeError(
                         "Failed to execute 'observe' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                W.observe(this, e, t);
+                $.observe(this, e, t);
             }),
             (e.prototype.unobserve = function (e) {
                 if (0 == arguments.length)
@@ -407,10 +407,10 @@ var u = (function () {
                     throw TypeError(
                         "Failed to execute 'unobserve' on 'ResizeObserver': parameter 1 is not of type 'Element",
                     );
-                W.unobserve(this, e);
+                $.unobserve(this, e);
             }),
             (e.prototype.disconnect = function () {
-                W.disconnect(this);
+                $.disconnect(this);
             }),
             (e.toString = function () {
                 return "function ResizeObserver () { [polyfill code] }";

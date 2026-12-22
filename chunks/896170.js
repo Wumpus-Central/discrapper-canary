@@ -22,17 +22,17 @@ function l(e, t, r) {
         l = i.threshold,
         c = void 0 === l ? o.MATCHES : l,
         f = i.baseSort,
-        h = void 0 === f ? s : f,
-        p = i.sorter;
+        p = void 0 === f ? s : f,
+        h = i.sorter;
     return (
-        void 0 === p
+        void 0 === h
             ? function (e) {
                   return e.sort(function (e, t) {
                       var r, n, i, a, o, s, l;
                       return (
                           (r = e),
                           (n = t),
-                          (i = h),
+                          (i = p),
                           (a = r.rank),
                           (o = r.keyIndex),
                           (s = n.rank),
@@ -41,18 +41,18 @@ function l(e, t, r) {
                       );
                   });
               }
-            : p
+            : h
     )(
         e.reduce(function (e, i, s) {
             var l,
                 f,
-                h,
                 p,
+                h,
                 m =
                     ((l = i),
                     (f = a),
-                    (h = t),
-                    (p = r),
+                    (p = t),
+                    (h = r),
                     f
                         ? (function (e, t) {
                               for (var r = [], i = 0, a = t.length; i < a; i++) {
@@ -114,7 +114,7 @@ function l(e, t, r) {
                                       s = e.keyThreshold,
                                       l = t.itemValue,
                                       c = t.attributes,
-                                      d = u(l, h, p),
+                                      d = u(l, p, h),
                                       f = i,
                                       m = c.minRanking,
                                       g = c.maxRanking,
@@ -125,9 +125,9 @@ function l(e, t, r) {
                                       { rankedValue: f, rank: n, keyIndex: a, keyThreshold: s }
                                   );
                               },
-                              { rankedValue: l, rank: o.NO_MATCH, keyIndex: -1, keyThreshold: p.threshold },
+                              { rankedValue: l, rank: o.NO_MATCH, keyIndex: -1, keyThreshold: h.threshold },
                           )
-                        : { rankedValue: l, rank: u(l, h, p), keyIndex: -1, keyThreshold: p.threshold }),
+                        : { rankedValue: l, rank: u(l, p, h), keyIndex: -1, keyThreshold: h.threshold }),
                 g = m.rank,
                 y = m.keyThreshold;
             return (g >= (void 0 === y ? c : y) && e.push((0, n.A)({}, m, { item: i, index: s })), e);

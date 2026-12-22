@@ -59,8 +59,8 @@ let n = Symbol.for("@ts-pattern/matcher"),
 function d(e) {
     return Object.assign(e, {
         optional: () => f(e),
-        and: (t) => h(e, t),
-        or: (t) => p(e, t),
+        and: (t) => p(e, t),
+        or: (t) => h(e, t),
         select: (t) => (void 0 === t ? g(e) : g(t, e)),
     });
 }
@@ -81,7 +81,7 @@ function f(e) {
         }),
     });
 }
-function h(...e) {
+function p(...e) {
     return d({
         [n]: () => ({
             match: (t) => {
@@ -96,7 +96,7 @@ function h(...e) {
         }),
     });
 }
-function p(...e) {
+function h(...e) {
     return d({
         [n]: () => ({
             match: (t) => {
@@ -152,42 +152,42 @@ let _ = d(
         Object.assign(d(e), {
             startsWith: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && e.startsWith(t)),
                     ),
                 ),
             endsWith: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && e.endsWith(t)),
                     ),
                 ),
             minLength: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && e.length >= t),
                     ),
                 ),
             maxLength: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && e.length <= t),
                     ),
                 ),
             includes: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && e.includes(t)),
                     ),
                 ),
             regex: (t) =>
                 w(
-                    h(
+                    p(
                         e,
                         m((e) => v(e) && !!e.match(t)),
                     ),
@@ -197,25 +197,25 @@ let _ = d(
     x = (e, t) => m((r) => y(r) && e <= r && t >= r),
     T = (e) => m((t) => y(t) && t < e),
     C = (e) => m((t) => y(t) && t > e),
-    P = (e) => m((t) => y(t) && t <= e),
-    S = (e) => m((t) => y(t) && t >= e),
+    S = (e) => m((t) => y(t) && t <= e),
+    P = (e) => m((t) => y(t) && t >= e),
     k = () => m((e) => y(e) && Number.isInteger(e)),
-    A = () => m((e) => y(e) && Number.isFinite(e)),
-    M = () => m((e) => y(e) && e > 0),
+    M = () => m((e) => y(e) && Number.isFinite(e)),
+    A = () => m((e) => y(e) && e > 0),
     R = () => m((e) => y(e) && e < 0),
-    O = (e) =>
+    I = (e) =>
         Object.assign(d(e), {
-            between: (t, r) => O(h(e, x(t, r))),
-            lt: (t) => O(h(e, T(t))),
-            gt: (t) => O(h(e, C(t))),
-            lte: (t) => O(h(e, P(t))),
-            gte: (t) => O(h(e, S(t))),
-            int: () => O(h(e, k())),
-            finite: () => O(h(e, A())),
-            positive: () => O(h(e, M())),
-            negative: () => O(h(e, R())),
+            between: (t, r) => I(p(e, x(t, r))),
+            lt: (t) => I(p(e, T(t))),
+            gt: (t) => I(p(e, C(t))),
+            lte: (t) => I(p(e, S(t))),
+            gte: (t) => I(p(e, P(t))),
+            int: () => I(p(e, k())),
+            finite: () => I(p(e, M())),
+            positive: () => I(p(e, A())),
+            negative: () => I(p(e, R())),
         }),
-    I = O(m(y)),
+    O = I(m(y)),
     D = (e, t) => m((r) => b(r) && e <= r && t >= r),
     L = (e) => m((t) => b(t) && t < e),
     N = (e) => m((t) => b(t) && t > e),
@@ -225,16 +225,16 @@ let _ = d(
     B = () => m((e) => b(e) && e < 0),
     U = (e) =>
         Object.assign(d(e), {
-            between: (t, r) => U(h(e, D(t, r))),
-            lt: (t) => U(h(e, L(t))),
-            gt: (t) => U(h(e, N(t))),
-            lte: (t) => U(h(e, F(t))),
-            gte: (t) => U(h(e, j(t))),
-            positive: () => U(h(e, V())),
-            negative: () => U(h(e, B())),
+            between: (t, r) => U(p(e, D(t, r))),
+            lt: (t) => U(p(e, L(t))),
+            gt: (t) => U(p(e, N(t))),
+            lte: (t) => U(p(e, F(t))),
+            gte: (t) => U(p(e, j(t))),
+            positive: () => U(p(e, V())),
+            negative: () => U(p(e, B())),
         }),
-    $ = U(m(b)),
-    W = d(
+    W = U(m(b)),
+    $ = d(
         m(function (e) {
             return "boolean" == typeof e;
         }),
@@ -244,13 +244,13 @@ let _ = d(
             return "symbol" == typeof e;
         }),
     ),
-    z = d(
+    K = d(
         m(function (e) {
             return null == e;
         }),
     ),
-    K = { matched: !1, value: void 0 };
-class G {
+    z = { matched: !1, value: void 0 };
+class Y {
     constructor(e, t) {
         ((this.input = void 0), (this.state = void 0), (this.input = e), (this.state = t));
     }
@@ -270,13 +270,13 @@ class G {
             u =
                 n.some((e) => l(e, this.input, s)) && (!t || t(this.input))
                     ? { matched: !0, value: r(i ? (a in o ? o[a] : o) : this.input, this.input) }
-                    : K;
-        return new G(this.input, u);
+                    : z;
+        return new Y(this.input, u);
     }
     when(e, t) {
         if (this.state.matched) return this;
         let r = !!e(this.input);
-        return new G(this.input, r ? { matched: !0, value: t(this.input, this.input) } : K);
+        return new Y(this.input, r ? { matched: !0, value: t(this.input, this.input) } : z);
     }
     otherwise(e) {
         return this.state.matched ? this.state.value : e(this.input);
@@ -396,8 +396,8 @@ r.d(
                     }),
                 });
             },
-            intersection: h,
-            union: p,
+            intersection: p,
+            union: h,
             not: function (e) {
                 return d({
                     [n]: () => ({
@@ -415,13 +415,13 @@ r.d(
             between: x,
             lt: T,
             gt: C,
-            lte: P,
-            gte: S,
+            lte: S,
+            gte: P,
             int: k,
-            finite: A,
-            positive: M,
+            finite: M,
+            positive: A,
             negative: R,
-            number: I,
+            number: O,
             betweenBigInt: D,
             ltBigInt: L,
             gtBigInt: N,
@@ -429,10 +429,10 @@ r.d(
             gteBigInt: j,
             positiveBigInt: V,
             negativeBigInt: B,
-            bigint: $,
-            boolean: W,
+            bigint: W,
+            boolean: $,
             symbol: H,
-            nullish: z,
+            nullish: K,
             instanceOf: function (e) {
                 return d(m((t) => t instanceof e));
             },
@@ -457,7 +457,7 @@ r.d(
             },
         },
         YW: function (e) {
-            return new G(e, K);
+            return new Y(e, z);
         },
     },
 );

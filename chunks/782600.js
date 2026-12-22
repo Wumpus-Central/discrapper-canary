@@ -14,8 +14,8 @@ var i,
     A = n(43990),
     I = n(866665),
     m = n(827343),
-    E = n(765671),
-    p = n(646514),
+    p = n(765671),
+    E = n(646514),
     S = n(953727);
 function C(e) {
     let { width: t = 80, height: n = 28, color: i = "currentColor", foreground: s, ...a } = e,
@@ -55,14 +55,14 @@ function M(e) {
             notchBackground: t,
             progress: n,
             size: i = "md",
-            gradientStart: s = p.A.unsafe_rawColors.YELLOW_260.css,
-            gradientEnd: o = p.A.unsafe_rawColors.GREEN_360.css,
+            gradientStart: s = E.A.unsafe_rawColors.YELLOW_260.css,
+            gradientEnd: o = E.A.unsafe_rawColors.GREEN_360.css,
             className: u,
             notchClassName: d,
             children: c,
         } = e,
         h = y[i],
-        { ref: g, width: f } = (0, E.Ay)(),
+        { ref: g, width: f } = (0, p.Ay)(),
         A = r.useMemo(() => (null != f ? v(f) : 0), [f]),
         I = r.useMemo(() => {
             let e = Math.abs(v((A * (100 - Math.max(0, Math.min(100, n)))) / 100) - A);
@@ -205,15 +205,15 @@ class P extends r.PureComponent {
                 buttonMinWidth: c,
                 measureButtonRef: h,
                 meterOnly: m = !1,
-                containerClassName: E,
-                helpText: p,
+                containerClassName: p,
+                helpText: E,
             } = this.props,
             { isMicTesting: S, volume: C, isDetectingInput: _ } = this.state,
             N = e && !S ? U.intl.string(U.t["9viE2A"]) : null;
         S && e && !d && this._micTestStop();
         let T = s.length >= r.length ? s : r;
         return (0, l.jsxs)("div", {
-            className: a()(w.kL, E),
+            className: a()(w.kL, p),
             children: [
                 (0, l.jsx)(f.D, {
                     label: t ?? void 0,
@@ -261,12 +261,12 @@ class P extends r.PureComponent {
                         ],
                     }),
                 }),
-                null != p &&
+                null != E &&
                     (0, l.jsx)(g.E, {
                         variant: "body-sm/normal",
                         color: "text-subtle",
                         style: { visibility: S && !_ ? "hidden" : "visible" },
-                        children: p,
+                        children: E,
                     }),
             ],
         });
@@ -310,7 +310,7 @@ function b(e) {
             };
         }),
         h = (0, d.bG)([O.A], () => O.A.isConnected()),
-        { ref: g, width: f } = (0, E.Ay)();
+        { ref: g, width: f } = (0, p.Ay)();
     return (0, l.jsx)(P, {
         isVoiceConnected: h,
         inputVolume: s,

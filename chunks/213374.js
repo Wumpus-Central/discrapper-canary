@@ -1,11 +1,11 @@
-var n = e(858899),
-    a = e(146587);
-e.d(
-    i,
+var a = i(858899),
+    n = i(146587);
+i.d(
+    e,
     {},
     {
         A: function () {
-            (0, n.P0)({ text: a.intl.string(a.t.fEptJP), variant: "critical" });
+            (0, a.P0)({ text: n.intl.string(n.t.fEptJP), variant: "critical" });
         },
     },
 );

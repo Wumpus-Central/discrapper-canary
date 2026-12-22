@@ -16,9 +16,9 @@ var n =
     c = r(779288),
     d = r(841532),
     f = r(872511),
-    h = r(933786);
+    p = r(933786);
 r(150433);
-var p = r(452767),
+var h = r(452767),
     m = r(527851),
     g = r(222574),
     y = function (e, t, r) {
@@ -40,7 +40,7 @@ var p = r(452767),
             y(t, r, e) || {
                 start: function (e) {
                     (t.stopTracking(),
-                        r.toValue instanceof a ? t.track(new f(t, r.toValue, p, r, e)) : t.animate(new p(r), e));
+                        r.toValue instanceof a ? t.track(new f(t, r.toValue, h, r, e)) : t.animate(new h(r), e));
                 },
                 stop: function () {
                     t.stopAnimation();
@@ -174,7 +174,7 @@ e.exports = {
                 t && t.listener && t.listener.apply(null, n));
         };
     },
-    isAnimated: h,
+    isAnimated: p,
     createAnimatedComponent: r(626919),
     inject: {
         ApplyAnimatedValues: r(848822).inject,

@@ -292,8 +292,8 @@ var s = r(230240),
     c = r(922446),
     d = r(333007),
     f = r(582128),
-    h = r(937787);
-let p = (0, f.createContext)(!1),
+    p = r(937787);
+let h = (0, f.createContext)(!1),
     m = (0, f.createContext)(null);
 function g(e) {
     if ((0, f.useContext)(m)) return e.content;
@@ -330,7 +330,7 @@ let v =
                       i = (0, f.useRef)(n);
                   i.current = n;
                   let a = (0, f.useCallback)(() => (i.current ? r() : t()), [t, r]);
-                  return (0, h.useSyncExternalStore)(e, a);
+                  return (0, p.useSyncExternalStore)(e, a);
               },
     b = (0, f.createContext)(null);
 function _(e, t, r, i, a, o) {
@@ -367,7 +367,7 @@ function w(e, t) {
         },
         n = (0, f.forwardRef)((n, i) => {
             let a = (0, f.useContext)(l.gY);
-            if (!(0, f.useContext)(p)) {
+            if (!(0, f.useContext)(h)) {
                 if (t.length >= 3) throw Error(t.name + " cannot be rendered outside a collection.");
                 return t(n, i);
             }
@@ -399,16 +399,16 @@ function C(e) {
         n = e.idScope ?? t?.idScope,
         i = x({ ...e, idScope: n, dependencies: r });
     return (
-        (0, f.useContext)(m) && (i = f.createElement(P, null, i)),
+        (0, f.useContext)(m) && (i = f.createElement(S, null, i)),
         (t = (0, f.useMemo)(() => ({ dependencies: r, idScope: n }), [n, ...r])),
         f.createElement(T.Provider, { value: t }, i)
     );
 }
-function P(e) {
+function S(e) {
     let { children: t } = e,
         r = (0, f.useContext)(m),
         n = (0, f.useMemo)(
-            () => f.createElement(m.Provider, { value: null }, f.createElement(p.Provider, { value: !0 }, t)),
+            () => f.createElement(m.Provider, { value: null }, f.createElement(h.Provider, { value: !0 }, t)),
             [t],
         );
     return (0, c.wR)() ? f.createElement(b.Provider, { value: r }, n) : (0, d.createPortal)(n, r);

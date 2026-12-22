@@ -12,10 +12,10 @@ r.d(
     {},
     {
         P: function (e, t, r) {
-            let { labelProps: f, fieldProps: h } = (0, s.M)(e),
-                p = "vertical" === e.orientation;
+            let { labelProps: f, fieldProps: p } = (0, s.M)(e),
+                h = "vertical" === e.orientation;
             n.S.set(t, {
-                id: f.id ?? h.id,
+                id: f.id ?? p.id,
                 "aria-describedby": e["aria-describedby"],
                 "aria-details": e["aria-details"],
             });
@@ -32,10 +32,10 @@ r.d(
                         let { deltaX: n, deltaY: i } = e;
                         if (!r.current) return;
                         let { height: a, width: o } = r.current.getBoundingClientRect(),
-                            s = p ? a : o;
+                            s = h ? a : o;
                         null == _.current && null != v.current && (_.current = t.getThumbPercent(v.current) * s);
-                        let l = p ? i : n;
-                        if (((p || b) && (l = -l), (_.current += l), null != v.current && r.current)) {
+                        let l = h ? i : n;
+                        if (((h || b) && (l = -l), (_.current += l), null != v.current && r.current)) {
                             let e = (0, c.qE)(_.current / s, 0, 1);
                             t.setThumbPercent(v.current, e);
                         }
@@ -49,18 +49,18 @@ r.d(
                     if (r.current && !e.isDisabled && t.values.every((e, r) => !t.isThumbDragging(r))) {
                         let e,
                             { height: s, width: l, top: u, left: c } = r.current.getBoundingClientRect(),
-                            d = ((p ? o : a) - (p ? u : c)) / (p ? s : l);
-                        ("rtl" === m || p) && (d = 1 - d);
+                            d = ((h ? o : a) - (h ? u : c)) / (h ? s : l);
+                        ("rtl" === m || h) && (d = 1 - d);
                         let f = t.getPercentValue(d),
-                            h = t.values.findIndex((e) => f - e < 0);
+                            p = t.values.findIndex((e) => f - e < 0);
                         (e =
-                            0 === h
-                                ? h
-                                : -1 === h
+                            0 === p
+                                ? p
+                                : -1 === p
                                   ? t.values.length - 1
-                                  : Math.abs(t.values[h - 1] - f) < Math.abs(t.values[h] - f)
-                                    ? h - 1
-                                    : h) >= 0 && t.isThumbEditable(e)
+                                  : Math.abs(t.values[p - 1] - f) < Math.abs(t.values[p] - f)
+                                    ? p - 1
+                                    : p) >= 0 && t.isThumbEditable(e)
                             ? (n.preventDefault(),
                               (v.current = e),
                               t.setFocusedThumb(e),
@@ -89,7 +89,7 @@ r.d(
                     })),
                 {
                     labelProps: f,
-                    groupProps: { role: "group", ...h },
+                    groupProps: { role: "group", ...p },
                     trackProps: (0, i.v)(
                         {
                             onMouseDown(e) {

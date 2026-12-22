@@ -8,8 +8,8 @@ var n = r(862615),
     c = r(376541),
     d = r(514912),
     f = r(677654),
-    h = r(363948),
-    p = r(594946),
+    p = r(363948),
+    h = r(594946),
     m = r(582128);
 r.d(
     t,
@@ -29,23 +29,23 @@ r.d(
                 } = e,
                 T = e.isDisabled || t.isDisabled,
                 C = "vertical" === w,
-                { direction: P } = (0, f.Y)(),
-                { addGlobalListener: S, removeGlobalListener: k } = (0, u.A)(),
-                A = a.S.get(t),
-                { labelProps: M, fieldProps: R } = (0, d.M)({
+                { direction: S } = (0, f.Y)(),
+                { addGlobalListener: P, removeGlobalListener: k } = (0, u.A)(),
+                M = a.S.get(t),
+                { labelProps: A, fieldProps: R } = (0, d.M)({
                     ...e,
                     id: (0, a.h)(t, r),
-                    "aria-labelledby": `${A.id} ${e["aria-labelledby"] ?? ""}`.trim(),
+                    "aria-labelledby": `${M.id} ${e["aria-labelledby"] ?? ""}`.trim(),
                 }),
-                O = t.values[r],
-                I = (0, m.useCallback)(() => {
+                I = t.values[r],
+                O = (0, m.useCallback)(() => {
                     _.current && (0, n.e)(_.current);
                 }, [_]),
                 D = t.focusedThumb === r;
             (0, m.useEffect)(() => {
-                D && I();
-            }, [D, I]);
-            let L = "rtl" === P,
+                D && O();
+            }, [D, O]);
+            let L = "rtl" === S,
                 N = (0, m.useRef)(null),
                 F = (e) => {
                     (t.setThumbDragging(r, !0), e(), t.setThumbDragging(r, !1));
@@ -71,7 +71,7 @@ r.d(
                     },
                     allowRepeats: !0,
                 }),
-                { moveProps: V } = (0, h.f)({
+                { moveProps: V } = (0, p.f)({
                     onMoveStart() {
                         ((N.current = null), t.setThumbDragging(r, !0));
                     },
@@ -86,13 +86,13 @@ r.d(
                                 pageSize: f,
                             } = t;
                         if (!b.current) return;
-                        let { width: h, height: m } = b.current.getBoundingClientRect(),
-                            g = C ? m : h;
+                        let { width: p, height: m } = b.current.getBoundingClientRect(),
+                            g = C ? m : p;
                         if ((null == N.current && (N.current = s(r) * g), "keyboard" === a))
                             (n > 0 && L) || (n < 0 && !L) || i > 0 ? u(r, o ? f : d) : c(r, o ? f : d);
                         else {
                             let e = C ? i : n;
-                            ((C || L) && (e = -e), (N.current += e), l(r, (0, p.qE)(N.current / g, 0, 1)));
+                            ((C || L) && (e = -e), (N.current += e), l(r, (0, h.qE)(N.current / g, 0, 1)));
                         }
                     },
                     onMoveEnd() {
@@ -105,35 +105,35 @@ r.d(
                     _,
                 ),
                 U = (0, m.useRef)(void 0),
-                $ = (e) => {
-                    (I(),
+                W = (e) => {
+                    (O(),
                         (U.current = e),
                         t.setThumbDragging(r, !0),
-                        S(window, "mouseup", W, !1),
-                        S(window, "touchend", W, !1),
-                        S(window, "pointerup", W, !1));
+                        P(window, "mouseup", $, !1),
+                        P(window, "touchend", $, !1),
+                        P(window, "pointerup", $, !1));
                 },
-                W = (e) => {
+                $ = (e) => {
                     (e.pointerId ?? e.changedTouches?.[0].identifier) === U.current &&
-                        (I(),
+                        (O(),
                         t.setThumbDragging(r, !1),
-                        k(window, "mouseup", W, !1),
-                        k(window, "touchend", W, !1),
-                        k(window, "pointerup", W, !1));
+                        k(window, "mouseup", $, !1),
+                        k(window, "touchend", $, !1),
+                        k(window, "pointerup", $, !1));
                 },
                 H = t.getThumbPercent(r);
-            (C || "rtl" === P) && (H = 1 - H);
-            let z = T
+            (C || "rtl" === S) && (H = 1 - H);
+            let K = T
                 ? {}
                 : (0, o.v)(j, V, {
                       onMouseDown: (e) => {
-                          0 !== e.button || e.altKey || e.ctrlKey || e.metaKey || $();
+                          0 !== e.button || e.altKey || e.ctrlKey || e.metaKey || W();
                       },
                       onPointerDown: (e) => {
-                          0 !== e.button || e.altKey || e.ctrlKey || e.metaKey || $(e.pointerId);
+                          0 !== e.button || e.altKey || e.ctrlKey || e.metaKey || W(e.pointerId);
                       },
                       onTouchStart: (e) => {
-                          $(e.changedTouches[0].identifier);
+                          W(e.changedTouches[0].identifier);
                       },
                   });
             return (
@@ -147,7 +147,7 @@ r.d(
                         min: t.getThumbMinValue(r),
                         max: t.getThumbMaxValue(r),
                         step: t.step,
-                        value: O,
+                        value: I,
                         name: E,
                         form: x,
                         disabled: T,
@@ -156,14 +156,14 @@ r.d(
                         "aria-required": g || void 0,
                         "aria-invalid": v || "invalid" === y || void 0,
                         "aria-errormessage": e["aria-errormessage"],
-                        "aria-describedby": [A["aria-describedby"], e["aria-describedby"]].filter(Boolean).join(" "),
-                        "aria-details": [A["aria-details"], e["aria-details"]].filter(Boolean).join(" "),
+                        "aria-describedby": [M["aria-describedby"], e["aria-describedby"]].filter(Boolean).join(" "),
+                        "aria-details": [M["aria-details"], e["aria-details"]].filter(Boolean).join(" "),
                         onChange: (e) => {
                             t.setThumbValue(r, parseFloat((0, i.wt)(e).value));
                         },
                     }),
                     thumbProps: {
-                        ...z,
+                        ...K,
                         style: {
                             position: "absolute",
                             [C ? "top" : "left"]: `${100 * H}%`,
@@ -171,7 +171,7 @@ r.d(
                             touchAction: "none",
                         },
                     },
-                    labelProps: M,
+                    labelProps: A,
                     isDragging: t.isThumbDragging(r),
                     isDisabled: T,
                     isFocused: D,

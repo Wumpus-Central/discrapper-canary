@@ -1,6 +1,6 @@
 var l = n(582128),
-    s = n(568065),
-    i = n(990506),
+    i = n(568065),
+    s = n(990506),
     r = n(146587);
 n.d(
     t,
@@ -13,15 +13,15 @@ n.d(
                         ? { type: "expiring", expiringAt: t.sourceEntitlement.ends_at }
                         : n && null != e.storeRemovalDate
                           ? { type: "removing", removingAt: e.storeRemovalDate }
-                          : t.type === s.b_.LEVEL_ACTIVATED
+                          : t.type === i.b_.LEVEL_ACTIVATED
                             ? {
                                   type: "active",
-                                  statusText: r.intl.formatToPlainString(i.default.WRRYUT, {
+                                  statusText: r.intl.formatToPlainString(s.default.WRRYUT, {
                                       perkName: t.sourcePowerup?.title ?? r.intl.string(r.t.BfF6ED),
                                   }),
                               }
-                            : t.type !== s.b_.INACTIVE
-                              ? { type: "active", statusText: r.intl.string(i.default.FFLkmx) }
+                            : t.type !== i.b_.INACTIVE
+                              ? { type: "active", statusText: r.intl.string(s.default.FFLkmx) }
                               : void 0,
                 [t, n, e],
             );

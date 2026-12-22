@@ -11,8 +11,8 @@ var i = n(r(901012)),
     c = r(675106),
     d = n(r(269274)),
     f = /^--/,
-    h = {},
-    p = {
+    p = {},
+    h = {
         animationIterationCount: !0,
         borderImageOutset: !0,
         borderImageSlice: !0,
@@ -56,14 +56,14 @@ var i = n(r(901012)),
         strokeWidth: !0,
     },
     m = ["Webkit", "Ms", "Moz", "O"];
-p = Object.keys(p).reduce(function (e, t) {
+h = Object.keys(h).reduce(function (e, t) {
     return (
         m.forEach(function (r) {
             return (e[r + t.charAt(0).toUpperCase() + t.substring(1)] = e[t]);
         }),
         e
     );
-}, p);
+}, h);
 var g = /^(matrix|translate|scale|rotate|skew)/,
     y = /^(translate)/,
     v = /^(rotate|skew)/,
@@ -360,8 +360,8 @@ var x = u.createHost(
                 d = Object.keys(l).map(function (t) {
                     return r || e.hasAttribute(t)
                         ? t
-                        : h[t] ||
-                              (h[t] = t.replace(/([A-Z])/g, function (e) {
+                        : p[t] ||
+                              (p[t] = t.replace(/([A-Z])/g, function (e) {
                                   return "-" + e.toLowerCase();
                               }));
                 });
@@ -374,7 +374,7 @@ var x = u.createHost(
                                 ((r = t),
                                 null == (i = n[t]) || "boolean" == typeof i || "" === i
                                     ? ""
-                                    : "number" != typeof i || 0 === i || f.test(r) || (p.hasOwnProperty(r) && p[r])
+                                    : "number" != typeof i || 0 === i || f.test(r) || (h.hasOwnProperty(r) && h[r])
                                       ? ("" + i).trim()
                                       : i + "px");
                         "float" === t ? (t = "cssFloat") : f.test(t) ? e.style.setProperty(t, l) : (e.style[t] = l);

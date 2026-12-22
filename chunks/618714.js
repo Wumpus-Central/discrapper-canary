@@ -1,5 +1,6 @@
 var n;
 ((n = function () {
+    "use strict";
     var e,
         t,
         n,
@@ -12,8 +13,8 @@ var n;
         c = (u.cancelRequestAnimationFrame && u.requestAnimationFrame) || setTimeout,
         d = u.cancelRequestAnimationFrame || clearTimeout,
         f = [],
-        h = 0,
-        p = !1,
+        p = 0,
+        h = !1,
         m = 7,
         g = 35,
         y = 125,
@@ -41,35 +42,35 @@ var n;
                 ((n = Date.now()), t || (t = setTimeout(i, 99)));
             });
     function x() {
-        (125 != y && ((m = 7), (y = 125), (g = 35), p && (p && (l && d(l), s && clearTimeout(s), (p = !1)), P())), E());
+        (125 != y && ((m = 7), (y = 125), (g = 35), h && (h && (l && d(l), s && clearTimeout(s), (h = !1)), S())), E());
     }
     function T() {
-        ((l = null), (s = setTimeout(S, 0)));
+        ((l = null), (s = setTimeout(P, 0)));
     }
     function C() {
         ((s = null), c(T));
     }
-    function P() {
-        p ||
+    function S() {
+        h ||
             ((o = y - (Date.now() - b)),
             (a = Date.now()),
-            (p = !0),
+            (h = !0),
             g && o < g && (o = g),
             o > 9 ? (s = setTimeout(C, o)) : ((o = 0), C()));
     }
-    function S() {
+    function P() {
         var e,
             t,
             r,
             n = m > 9 ? 9 : 1;
-        if (((b = Date.now()), (p = !1), (s = null), h > 2 || b - o - 50 < a))
+        if (((b = Date.now()), (h = !1), (s = null), p > 2 || b - o - 50 < a))
             for (t = 0, r = f.length; t < r && w.timeRemaining() > n; t++) ((e = f.shift()), _++, e && e(w));
-        f.length ? P() : (h = 0);
+        f.length ? S() : (p = 0);
     }
     function k(e) {
-        return (v++, f.push(e), P(), v);
+        return (v++, f.push(e), S(), v);
     }
-    function A(e) {
+    function M(e) {
         var t = e - 1 - _;
         f[t] && (f[t] = null);
     }
@@ -98,7 +99,7 @@ var n;
         }
     else
         ((u.requestIdleCallback = k),
-            (u.cancelIdleCallback = A),
+            (u.cancelIdleCallback = M),
             u.document &&
                 document.addEventListener &&
                 (u.addEventListener("scroll", x, !0),
@@ -114,7 +115,7 @@ var n;
                         subtree: !0,
                         attributes: !0,
                     })));
-    return { request: k, cancel: A };
+    return { request: k, cancel: M };
 }),
     "function" == typeof define && define.amd
         ? define([], n)

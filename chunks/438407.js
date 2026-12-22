@@ -2,9 +2,9 @@ n(321073);
 var l = n(477900),
     r = n(582128),
     a = n(503698),
-    i = n.n(a),
-    s = n(435558),
-    E = n.n(s),
+    s = n.n(a),
+    i = n(435558),
+    E = n.n(i),
     u = n(536637),
     o = n.n(u),
     c = n(317097),
@@ -21,11 +21,11 @@ var l = n(477900),
     m = n(403362),
     D = n(240248),
     R = n(427262),
-    L = n(898472),
-    h = n(652215),
+    h = n(898472),
+    L = n(652215),
     C = n(146587),
     M = n(165259);
-let U = { [h.RWi.CREATE]: M.typeCreate, [h.RWi.UPDATE]: M.typeUpdate, [h.RWi.DELETE]: M.typeDelete };
+let U = { [L.RWi.CREATE]: M.typeCreate, [L.RWi.UPDATE]: M.typeUpdate, [L.RWi.DELETE]: M.typeDelete };
 function f(e) {
     let { applicationId: t } = e,
         n = (0, g.h)(t);
@@ -43,46 +43,46 @@ class k extends r.PureComponent {
     render() {
         let { actionType: e, targetType: t, action: n, themeOverride: r } = this.props,
             a = null != r ? M[`themeOverride${(0, D.$G)(r)}`] : null,
-            s = i()(
+            i = s()(
                 M.icon,
                 U[e],
-                n === h.F_X.MESSAGE_DELETE
+                n === L.F_X.MESSAGE_DELETE
                     ? M.targetMessage
-                    : n === h.F_X.AUTO_MODERATION_BLOCK_MESSAGE ||
-                        n === h.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL ||
-                        n === h.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED ||
-                        n === h.F_X.AUTO_MODERATION_QUARANTINE_USER
+                    : n === L.F_X.AUTO_MODERATION_BLOCK_MESSAGE ||
+                        n === L.F_X.AUTO_MODERATION_FLAG_TO_CHANNEL ||
+                        n === L.F_X.AUTO_MODERATION_USER_COMMUNICATION_DISABLED ||
+                        n === L.F_X.AUTO_MODERATION_QUARANTINE_USER
                       ? M.autoModerationBlockMessage
                       : {
-                            [h.GaG.ALL]: M.targetAll,
-                            [h.GaG.GUILD]: M.targetGuild,
-                            [h.GaG.CHANNEL]: M.targetChannel,
-                            [h.GaG.CHANNEL_OVERWRITE]: M.targetChannel,
-                            [h.GaG.USER]: M.targetMember,
-                            [h.GaG.ROLE]: M.targetRole,
-                            [h.GaG.ONBOARDING_PROMPT]: M.targetOnboarding,
-                            [h.GaG.GUILD_ONBOARDING]: M.targetOnboarding,
-                            [h.GaG.HOME_SETTINGS]: M.targetOnboarding,
-                            [h.GaG.INTEGRATION]: M.targetIntegration,
-                            [h.GaG.INVITE]: M.targetInvite,
-                            [h.GaG.WEBHOOK]: M.targetWebhook,
-                            [h.GaG.EMOJI]: M.targetEmoji,
-                            [h.GaG.STICKER]: M.targetSticker,
-                            [h.GaG.STAGE_INSTANCE]: M.targetStageInstance,
-                            [h.GaG.GUILD_SCHEDULED_EVENT]: M.targetGuildScheduledEvent,
-                            [h.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION]: M.targetGuildScheduledEvent,
-                            [h.GaG.THREAD]: M.thread,
-                            [h.GaG.APPLICATION_COMMAND]: M.applicationCommand,
-                            [h.GaG.AUTO_MODERATION_RULE]: M.autoModerationRule,
-                            [h.GaG.GUILD_HOME]: M.targetGuildHome,
-                            [h.GaG.GUILD_SOUNDBOARD]: M.targetGuildSoundboard,
-                            [h.GaG.VOICE_CHANNEL_STATUS]: M.targetChannel,
-                            [h.GaG.GUILD_MEMBER_VERIFICATION]: M.targetMember,
-                            [h.GaG.GUILD_PROFILE]: M.targetGuild,
+                            [L.GaG.ALL]: M.targetAll,
+                            [L.GaG.GUILD]: M.targetGuild,
+                            [L.GaG.CHANNEL]: M.targetChannel,
+                            [L.GaG.CHANNEL_OVERWRITE]: M.targetChannel,
+                            [L.GaG.USER]: M.targetMember,
+                            [L.GaG.ROLE]: M.targetRole,
+                            [L.GaG.ONBOARDING_PROMPT]: M.targetOnboarding,
+                            [L.GaG.GUILD_ONBOARDING]: M.targetOnboarding,
+                            [L.GaG.HOME_SETTINGS]: M.targetOnboarding,
+                            [L.GaG.INTEGRATION]: M.targetIntegration,
+                            [L.GaG.INVITE]: M.targetInvite,
+                            [L.GaG.WEBHOOK]: M.targetWebhook,
+                            [L.GaG.EMOJI]: M.targetEmoji,
+                            [L.GaG.STICKER]: M.targetSticker,
+                            [L.GaG.STAGE_INSTANCE]: M.targetStageInstance,
+                            [L.GaG.GUILD_SCHEDULED_EVENT]: M.targetGuildScheduledEvent,
+                            [L.GaG.GUILD_SCHEDULED_EVENT_EXCEPTION]: M.targetGuildScheduledEvent,
+                            [L.GaG.THREAD]: M.thread,
+                            [L.GaG.APPLICATION_COMMAND]: M.applicationCommand,
+                            [L.GaG.AUTO_MODERATION_RULE]: M.autoModerationRule,
+                            [L.GaG.GUILD_HOME]: M.targetGuildHome,
+                            [L.GaG.GUILD_SOUNDBOARD]: M.targetGuildSoundboard,
+                            [L.GaG.VOICE_CHANNEL_STATUS]: M.targetChannel,
+                            [L.GaG.GUILD_MEMBER_VERIFICATION]: M.targetMember,
+                            [L.GaG.GUILD_PROFILE]: M.targetGuild,
                         }[t],
                 a,
             );
-        return (0, l.jsx)("div", { className: s });
+        return (0, l.jsx)("div", { className: i });
     }
 }
 n.d(
@@ -91,27 +91,27 @@ n.d(
     {
         H: k,
         r: function (e) {
-            let { log: t, guild: n, onContentClick: a, className: s } = e,
+            let { log: t, guild: n, onContentClick: a, className: i } = e,
                 u = r.useCallback(
                     (e) => {
                         if (null == t.changes) return null;
                         let u = 0,
                             A = t.changes
                                 .flatMap((a) => {
-                                    if (L.shouldNotRenderChangeDetail(t, a)) return null;
-                                    let { oldValue: i, newValue: s } = (() => {
+                                    if (h.shouldNotRenderChangeDetail(t, a)) return null;
+                                    let { oldValue: s, newValue: i } = (() => {
                                             if (
-                                                (t.action === h.F_X.CHANNEL_UPDATE ||
-                                                    t.action === h.F_X.CHANNEL_CREATE) &&
-                                                a.key === h.gGk.TYPE
+                                                (t.action === L.F_X.CHANNEL_UPDATE ||
+                                                    t.action === L.F_X.CHANNEL_CREATE) &&
+                                                a.key === L.gGk.TYPE
                                             )
                                                 return {
                                                     oldValue: a.oldValue ?? (0, S.Jg)({ type: a.oldValue }),
                                                     newValue: a.newValue ?? (0, S.Jg)({ type: a.newValue }),
                                                 };
                                             if (
-                                                t.action === h.F_X.MEMBER_UPDATE &&
-                                                a.key === h.gGk.COMMUNICATION_DISABLED_UNTIL
+                                                t.action === L.F_X.MEMBER_UPDATE &&
+                                                a.key === L.gGk.COMMUNICATION_DISABLED_UNTIL
                                             ) {
                                                 let e = o()(a.newValue);
                                                 return {
@@ -119,7 +119,7 @@ n.d(
                                                     newValue: e.isValid() ? e.calendar() : a.newValue,
                                                 };
                                             }
-                                            return t.action === h.F_X.GUILD_UPDATE && a.key === h.gGk.OWNER_ID
+                                            return t.action === L.F_X.GUILD_UPDATE && a.key === L.gGk.OWNER_ID
                                                 ? {
                                                       oldValue: R.Ay.getUserTag(a.oldValue, { mode: "username" }),
                                                       newValue: R.Ay.getUserTag(a.newValue, { mode: "username" }),
@@ -128,8 +128,8 @@ n.d(
                                         })(),
                                         d = (() => {
                                             if (
-                                                t.action === h.F_X.MEMBER_ROLE_UPDATE ||
-                                                (t.action === h.F_X.INVITE_CREATE && a.key === h.gGk.ROLE_IDS)
+                                                t.action === L.F_X.MEMBER_ROLE_UPDATE ||
+                                                (t.action === L.F_X.INVITE_CREATE && a.key === L.gGk.ROLE_IDS)
                                             )
                                                 return (function (e) {
                                                     let { newValue: t } = e;
@@ -144,9 +144,9 @@ n.d(
                                                         : null;
                                                 })(a);
                                             if (
-                                                t.targetType === h.GaG.ROLE ||
-                                                t.action === h.F_X.CHANNEL_OVERWRITE_CREATE ||
-                                                t.action === h.F_X.CHANNEL_OVERWRITE_UPDATE
+                                                t.targetType === L.GaG.ROLE ||
+                                                t.action === L.F_X.CHANNEL_OVERWRITE_CREATE ||
+                                                t.action === L.F_X.CHANNEL_OVERWRITE_UPDATE
                                             )
                                                 return (function (e, t) {
                                                     let { newValue: n } = e;
@@ -156,7 +156,7 @@ n.d(
                                                                   "div",
                                                                   {
                                                                       className: M.subListItem,
-                                                                      children: L.getStringForPermission(e, t),
+                                                                      children: h.getStringForPermission(e, t),
                                                                   },
                                                                   n,
                                                               ),
@@ -164,9 +164,9 @@ n.d(
                                                         : null;
                                                 })(a, t);
                                             if (
-                                                (t.action === h.F_X.CHANNEL_UPDATE ||
-                                                    t.action === h.F_X.THREAD_UPDATE) &&
-                                                a.key === h.gGk.FLAGS
+                                                (t.action === L.F_X.CHANNEL_UPDATE ||
+                                                    t.action === L.F_X.THREAD_UPDATE) &&
+                                                a.key === L.gGk.FLAGS
                                             )
                                                 return (function (e) {
                                                     let { newValue: t, oldValue: n } = e,
@@ -178,7 +178,7 @@ n.d(
                                                                     "div",
                                                                     {
                                                                         className: M.subListItem,
-                                                                        children: L.getStringForRemovedChannelFlag(e),
+                                                                        children: h.getStringForRemovedChannelFlag(e),
                                                                     },
                                                                     e,
                                                                 ),
@@ -191,7 +191,7 @@ n.d(
                                                                     "div",
                                                                     {
                                                                         className: M.subListItem,
-                                                                        children: L.getStringForAddedChannelFlag(e),
+                                                                        children: h.getStringForAddedChannelFlag(e),
                                                                     },
                                                                     e,
                                                                 ),
@@ -202,17 +202,17 @@ n.d(
                                                         : null;
                                                 })(a);
                                             if (
-                                                (t.action === h.F_X.ONBOARDING_PROMPT_UPDATE ||
-                                                    t.action === h.F_X.ONBOARDING_PROMPT_CREATE) &&
-                                                a.key === h.gGk.OPTIONS
+                                                (t.action === L.F_X.ONBOARDING_PROMPT_UPDATE ||
+                                                    t.action === L.F_X.ONBOARDING_PROMPT_CREATE) &&
+                                                a.key === L.gGk.OPTIONS
                                             )
                                                 return (function (e, t, n) {
                                                     let { newValue: r, oldValue: a } = e;
-                                                    function i(e) {
+                                                    function s(e) {
                                                         let t = null != n ? G.A.getRole(n.id, e)?.name : void 0;
                                                         return null == t ? null : `@${t}`;
                                                     }
-                                                    function s(e) {
+                                                    function i(e) {
                                                         let t = N.A.getChannel(e)?.name;
                                                         return null == t ? null : `#${t}`;
                                                     }
@@ -237,8 +237,8 @@ n.d(
                                                                             title: a,
                                                                             id: E,
                                                                         } = e,
-                                                                        u = (n ?? []).map(i).filter(m.Vq),
-                                                                        o = (r ?? []).map(s).filter(m.Vq);
+                                                                        u = (n ?? []).map(s).filter(m.Vq),
+                                                                        o = (r ?? []).map(i).filter(m.Vq);
                                                                     return (0, l.jsxs)(
                                                                         "li",
                                                                         {
@@ -248,7 +248,7 @@ n.d(
                                                                                         M.onboardingChangeLogItemTitle,
                                                                                     children: [
                                                                                         (0, l.jsx)(k, {
-                                                                                            actionType: h.RWi.CREATE,
+                                                                                            actionType: L.RWi.CREATE,
                                                                                             targetType: t.targetType,
                                                                                             action: t.action,
                                                                                         }),
@@ -308,7 +308,7 @@ n.d(
                                                                                     M.onboardingChangeLogItemTitle,
                                                                                 children: [
                                                                                     (0, l.jsx)(k, {
-                                                                                        actionType: h.RWi.DELETE,
+                                                                                        actionType: L.RWi.DELETE,
                                                                                         targetType: t.targetType,
                                                                                         action: t.action,
                                                                                     }),
@@ -328,10 +328,10 @@ n.d(
                                                                 A.map((e) =>
                                                                     (function (e, n) {
                                                                         let { title: r, id: a } = n,
-                                                                            u = e.role_ids.map(i).filter(m.Vq),
-                                                                            o = e.channel_ids.map(s).filter(m.Vq),
-                                                                            c = n.role_ids.map(i).filter(m.Vq),
-                                                                            d = n.channel_ids.map(s).filter(m.Vq),
+                                                                            u = e.role_ids.map(s).filter(m.Vq),
+                                                                            o = e.channel_ids.map(i).filter(m.Vq),
+                                                                            c = n.role_ids.map(s).filter(m.Vq),
+                                                                            d = n.channel_ids.map(i).filter(m.Vq),
                                                                             A = E().difference(c, u),
                                                                             g = E().difference(u, c),
                                                                             I = E().difference(d, o),
@@ -357,7 +357,7 @@ n.d(
                                                                                               children: [
                                                                                                   (0, l.jsx)(k, {
                                                                                                       actionType:
-                                                                                                          h.RWi.UPDATE,
+                                                                                                          L.RWi.UPDATE,
                                                                                                       targetType:
                                                                                                           t.targetType,
                                                                                                       action: t.action,
@@ -486,19 +486,19 @@ n.d(
                                                     );
                                                 })(a, t, n);
                                             if (
-                                                t.action === h.F_X.HOME_SETTINGS_CREATE ||
-                                                t.action === h.F_X.HOME_SETTINGS_UPDATE
+                                                t.action === L.F_X.HOME_SETTINGS_CREATE ||
+                                                t.action === L.F_X.HOME_SETTINGS_UPDATE
                                             )
                                                 return (function (e, t) {
                                                     var n, r;
-                                                    let { oldValue: a, newValue: i, key: s } = e,
+                                                    let { oldValue: a, newValue: s, key: i } = e,
                                                         { targetType: u, action: o } = t;
-                                                    switch (s) {
-                                                        case h.gGk.WELCOME_MESSAGE:
+                                                    switch (i) {
+                                                        case L.gGk.WELCOME_MESSAGE:
                                                             let c, d, A, g;
                                                             return (
                                                                 (c = O.default.getUser(a?.author_ids?.[0])),
-                                                                (d = O.default.getUser(i.author_ids?.[0])),
+                                                                (d = O.default.getUser(s.author_ids?.[0])),
                                                                 (A =
                                                                     c?.id !== d?.id
                                                                         ? (0, l.jsx)("li", {
@@ -527,7 +527,7 @@ n.d(
                                                                           })
                                                                         : null),
                                                                 (g =
-                                                                    a?.message !== i.message
+                                                                    a?.message !== s.message
                                                                         ? (0, l.jsx)("li", {
                                                                               children: (0, l.jsx)("div", {
                                                                                   className:
@@ -542,7 +542,7 @@ n.d(
                                                                                                   C.intl.string(
                                                                                                       C.t.PoWNfe,
                                                                                                   ),
-                                                                                              newMessage: i.message,
+                                                                                              newMessage: s.message,
                                                                                           },
                                                                                       ),
                                                                                   }),
@@ -551,14 +551,14 @@ n.d(
                                                                         : null),
                                                                 (0, l.jsxs)("ul", { children: [A, g] })
                                                             );
-                                                        case h.gGk.NEW_MEMBER_ACTIONS:
+                                                        case L.gGk.NEW_MEMBER_ACTIONS:
                                                             let I, T, N, G, S, m;
                                                             return (
                                                                 (I = (n = a ?? []).map((e) => e.channel_id)),
-                                                                (T = i.map((e) => e.channel_id)),
+                                                                (T = s.map((e) => e.channel_id)),
                                                                 (N = E().difference(T, I)),
                                                                 (G = E().difference(I, T)),
-                                                                (S = i.filter((e) => N.includes(e.channel_id))),
+                                                                (S = s.filter((e) => N.includes(e.channel_id))),
                                                                 (m = n.filter((e) => G.includes(e.channel_id))),
                                                                 (0, l.jsxs)("ul", {
                                                                     children: [
@@ -572,7 +572,7 @@ n.d(
                                                                                         children: [
                                                                                             (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    h.RWi.CREATE,
+                                                                                                    L.RWi.CREATE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
@@ -600,7 +600,7 @@ n.d(
                                                                                         children: [
                                                                                             (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    h.RWi.DELETE,
+                                                                                                    L.RWi.DELETE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
@@ -621,14 +621,14 @@ n.d(
                                                                     ],
                                                                 })
                                                             );
-                                                        case h.gGk.RESOURCE_CHANNELS:
-                                                            let D, R, L, U, f, x;
+                                                        case L.gGk.RESOURCE_CHANNELS:
+                                                            let D, R, h, U, f, x;
                                                             return (
                                                                 (D = (r = a ?? []).map((e) => e.channel_id)),
-                                                                (R = i.map((e) => e.channel_id)),
-                                                                (L = E().difference(R, D)),
+                                                                (R = s.map((e) => e.channel_id)),
+                                                                (h = E().difference(R, D)),
                                                                 (U = E().difference(D, R)),
-                                                                (f = i.filter((e) => L.includes(e.channel_id))),
+                                                                (f = s.filter((e) => h.includes(e.channel_id))),
                                                                 (x = r.filter((e) => U.includes(e.channel_id))),
                                                                 (0, l.jsxs)("ul", {
                                                                     children: [
@@ -642,7 +642,7 @@ n.d(
                                                                                         children: [
                                                                                             (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    h.RWi.CREATE,
+                                                                                                    L.RWi.CREATE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
@@ -670,7 +670,7 @@ n.d(
                                                                                         children: [
                                                                                             (0, l.jsx)(k, {
                                                                                                 actionType:
-                                                                                                    h.RWi.DELETE,
+                                                                                                    L.RWi.DELETE,
                                                                                                 targetType: u,
                                                                                                 action: o,
                                                                                             }),
@@ -703,24 +703,24 @@ n.d(
                                             changeItem: t,
                                             subChanges: n,
                                             changeNumber: a,
-                                            log: i,
-                                            oldValue: s,
+                                            log: s,
+                                            oldValue: i,
                                             newValue: E,
                                             change: u,
                                         } = e;
                                         if (null == t) return (console.warn("No change string for", u), null);
                                         let o = C.intl.format(t, {
-                                            oldValue: s,
+                                            oldValue: i,
                                             newValue: E,
                                             count: Array.isArray(E) ? E.length : 0,
-                                            subtarget: i.options.subtarget ?? u.subtarget ?? "",
+                                            subtarget: s.options.subtarget ?? u.subtarget ?? "",
                                             newColorHook: (e, t) => p(t, u.newValue),
                                             newColorsHook: (e, t) => {
-                                                let { primary_color: n, secondary_color: a, tertiary_color: i } = E;
+                                                let { primary_color: n, secondary_color: a, tertiary_color: s } = E;
                                                 return (0, l.jsx)(
                                                     "span",
                                                     {
-                                                        children: [n, a, i]
+                                                        children: [n, a, s]
                                                             .filter(m.Vq)
                                                             .map((e, n) =>
                                                                 (0, l.jsxs)(
@@ -743,18 +743,18 @@ n.d(
                                             },
                                             oldColorHook: (e, t) => p(t, u.oldValue),
                                             oldTagHook: (e, t) =>
-                                                (0, l.jsx)(T.Ay, { tag: s, size: T.Ay.Sizes.SMALL }, t),
+                                                (0, l.jsx)(T.Ay, { tag: i, size: T.Ay.Sizes.SMALL }, t),
                                             newTagHook: (e, t) =>
                                                 (0, l.jsx)(T.Ay, { tag: E, size: T.Ay.Sizes.SMALL }, t),
-                                            oldEmojiHook: (e, t) => (0, l.jsx)(x, { emojiId: s }, t),
+                                            oldEmojiHook: (e, t) => (0, l.jsx)(x, { emojiId: i }, t),
                                             newEmojiHook: (e, t) => (0, l.jsx)(x, { emojiId: E }, t),
                                             applicationHook: (e, t) =>
                                                 (0, l.jsx)(
                                                     f,
-                                                    { applicationId: s?.application_id ?? E?.application_id },
+                                                    { applicationId: i?.application_id ?? E?.application_id },
                                                     t,
                                                 ),
-                                            oldApplicationHook: (e, t) => (0, l.jsx)(f, { applicationId: s }, t),
+                                            oldApplicationHook: (e, t) => (0, l.jsx)(f, { applicationId: i }, t),
                                             newApplicationHook: (e, t) => (0, l.jsx)(f, { applicationId: E }, t),
                                         });
                                         return null == o
@@ -770,14 +770,14 @@ n.d(
                                                               variant: "mono-md/bold",
                                                               color: (function (e) {
                                                                   switch (e) {
-                                                                      case h.RWi.CREATE:
+                                                                      case L.RWi.CREATE:
                                                                           return "text-feedback-positive";
-                                                                      case h.RWi.DELETE:
+                                                                      case L.RWi.DELETE:
                                                                           return "text-feedback-critical";
                                                                       default:
                                                                           return "text-feedback-warning";
                                                                   }
-                                                              })(i.actionType),
+                                                              })(s.actionType),
                                                               children: [
                                                                   a < 10 ? `0${a}` : a,
                                                                   (0, l.jsx)("span", {
@@ -805,17 +805,17 @@ n.d(
                                         subChanges: d,
                                         changeNumber: ++u,
                                         log: t,
-                                        oldValue: i,
-                                        newValue: s,
+                                        oldValue: s,
+                                        newValue: i,
                                         change: a,
                                     });
                                 })
                                 .filter(m.Vq);
-                        return (0, l.jsx)(d.D, { onClick: a, className: i()(M.changeDetails, s), children: A });
+                        return (0, l.jsx)(d.D, { onClick: a, className: s()(M.changeDetails, i), children: A });
                     },
-                    [t, n, a, s],
+                    [t, n, a, i],
                 );
-            return r.useMemo(() => u(L.getChangeStrings(t)), [u, t]);
+            return r.useMemo(() => u(h.getChangeStrings(t)), [u, t]);
         },
     },
 );

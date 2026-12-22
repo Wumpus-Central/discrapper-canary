@@ -7,7 +7,7 @@ n.d(
     {},
     {
         A: function (e) {
-            let { onCloseCallback: t, analyticsLocations: l, ...u } = e;
+            let { onCloseCallback: t, analyticsLocations: l, ...r } = e;
             (0, s.mM)(
                 async () => {
                     let { default: e } = await Promise.all([
@@ -23,7 +23,7 @@ n.d(
                     return (t) =>
                         (0, i.jsx)(e, {
                             ...t,
-                            ...u,
+                            ...r,
                             analyticsLocations: l,
                             guildCount: o.A.getGuildCount(),
                             "aria-labelledby": "nitro-guild-cap-upsell",

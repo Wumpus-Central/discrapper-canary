@@ -45,14 +45,14 @@ var u = (function () {
     c = globalThis.ResizeObserver || u,
     d = void 0 !== globalThis.ResizeObserver,
     f = !d,
-    h = {
+    p = {
         useDevicePixelRatio: !0,
         fitCanvasToArtboardHeight: !1,
         useOffscreenRenderer: !0,
         shouldResizeCanvasToContainer: !0,
     };
-function p(e) {
-    return Object.assign({}, h, e);
+function h(e) {
+    return Object.assign({}, p, e);
 }
 function m(e) {
     var t,
@@ -62,27 +62,27 @@ function m(e) {
         o,
         l,
         u,
-        h = e.riveLoaded,
-        m = void 0 !== h && h,
+        p = e.riveLoaded,
+        m = void 0 !== p && p,
         g = e.canvasElem,
         y = e.containerRef,
         v = e.options,
         b = e.onCanvasHasResized,
         _ = e.artboardBounds,
-        w = p(void 0 === v ? {} : v),
+        w = h(void 0 === v ? {} : v),
         E = i.useState({ height: 0, width: 0 }),
         x = E[0],
         T = x.height,
         C = x.width,
-        P = E[1],
-        S = i.useState({ height: 0, width: 0 }),
-        k = S[0],
-        A = k.height,
-        M = k.width,
-        R = S[1],
-        O = i.useState(!0),
-        I = O[0],
-        D = O[1],
+        S = E[1],
+        P = i.useState({ height: 0, width: 0 }),
+        k = P[0],
+        M = k.height,
+        A = k.width,
+        R = P[1],
+        I = i.useState(!0),
+        O = I[0],
+        D = I[1],
         L = w.fitCanvasToArtboardHeight,
         N = w.shouldResizeCanvasToContainer,
         F = w.useDevicePixelRatio,
@@ -137,8 +137,8 @@ function m(e) {
             n),
         B = s(j),
         U = null != _ ? _ : {},
-        $ = U.maxX,
-        W = U.maxY,
+        W = U.maxX,
+        $ = U.maxY,
         H = i.useCallback(
             function () {
                 var e,
@@ -149,7 +149,7 @@ function m(e) {
                     a = null != (t = null == (n = y.current) ? void 0 : n.clientHeight) ? t : 0;
                 return L && _ ? { width: i, height: (_.maxY / _.maxX) * i } : { width: i, height: a };
             },
-            [y, L, $, W],
+            [y, L, W, $],
         );
     (i.useEffect(
         function () {
@@ -164,7 +164,7 @@ function m(e) {
                         (w.fitCanvasToArtboardHeight && i && ((y.current.style.height = r + "px"), (n = !0)),
                         w.useDevicePixelRatio)
                     ) {
-                        var a = t * B !== M || r * B !== A;
+                        var a = t * B !== A || r * B !== M;
                         if (i || a) {
                             var o = B * t,
                                 s = B * r;
@@ -176,12 +176,12 @@ function m(e) {
                                 (n = !0));
                         }
                     } else i && ((g.width = t), (g.height = r), R({ width: t, height: r }), (n = !0));
-                    P({ width: t, height: r });
+                    S({ width: t, height: r });
                 }
-                (b && (I || n) && b && b(), I && D(!1));
+                (b && (O || n) && b && b(), O && D(!1));
             }
         },
-        [g, y, V, B, H, I, D, A, M, T, C, b, N, L, F, m],
+        [g, y, V, B, H, O, D, M, A, T, C, b, N, L, F, m],
     ),
         i.useEffect(
             function () {
@@ -267,9 +267,9 @@ function x(e, t) {
         c = i.useRef(null),
         d = i.useState(null),
         f = d[0],
-        h = d[1],
+        p = d[1],
         g = !!e,
-        y = p(t),
+        y = h(t),
         v = s(),
         x = i.useCallback(
             function () {
@@ -309,7 +309,7 @@ function x(e, t) {
                         null != c.current && c.current.cleanup(),
                         (c.current = t),
                         t.on(a.EventType.Load, function () {
-                            ((r = !0), o && o(t), n ? h(t) : t.cleanup());
+                            ((r = !0), o && o(t), n ? p(t) : t.cleanup());
                         }));
                 }
                 return function () {
@@ -322,7 +322,7 @@ function x(e, t) {
     var C = i.useCallback(function (e) {
             u.current = e;
         }, []),
-        P = {
+        S = {
             observe: i.useCallback(function (e, t) {
                 b().registerCallback(e, t);
             }, []),
@@ -330,8 +330,8 @@ function x(e, t) {
                 b().removeCallback(e);
             }, []),
         },
-        S = P.observe,
-        k = P.unobserve;
+        P = S.observe,
+        k = S.unobserve;
     (i.useEffect(
         function () {
             var e,
@@ -351,7 +351,7 @@ function x(e, t) {
             return (
                 n &&
                     !1 !== y.shouldUseIntersectionObserver &&
-                    S(n, function (n) {
+                    P(n, function (n) {
                         (n.isIntersecting ? f && f.startRendering() : f && f.stopRendering(),
                             (t = !n.isIntersecting),
                             clearTimeout(e),
@@ -362,12 +362,12 @@ function x(e, t) {
                 }
             );
         },
-        [S, k, f, n, y.shouldUseIntersectionObserver],
+        [P, k, f, n, y.shouldUseIntersectionObserver],
     ),
         i.useEffect(
             function () {
                 return function () {
-                    f && (f.cleanup(), h(null));
+                    f && (f.cleanup(), p(null));
                 };
             },
             [f, n],
@@ -377,24 +377,24 @@ function x(e, t) {
                 null != c.current && c.current.cleanup();
             };
         }, []));
-    var A = null == e ? void 0 : e.animations;
+    var M = null == e ? void 0 : e.animations;
     i.useEffect(
         function () {
             f &&
-                A &&
+                M &&
                 (f.isPlaying
-                    ? (f.stop(f.animationNames), f.play(A))
-                    : f.isPaused && (f.stop(f.animationNames), f.pause(A)));
+                    ? (f.stop(f.animationNames), f.play(M))
+                    : f.isPaused && (f.stop(f.animationNames), f.pause(M)));
         },
-        [A, f],
+        [M, f],
     );
-    var M = i.useCallback(
+    var A = i.useCallback(
         function (e) {
             return o.default.createElement(E, _({ setContainerRef: C, setCanvasRef: T }, e));
         },
         [T, C],
     );
-    return { canvas: n, container: u.current, setCanvasRef: T, setContainerRef: C, rive: f, RiveComponent: M };
+    return { canvas: n, container: u.current, setCanvasRef: T, setContainerRef: C, rive: f, RiveComponent: A };
 }
 var T = new WeakSet();
 function C(e) {
@@ -404,7 +404,7 @@ function C(e) {
             (T.delete(e), e.bind());
         }));
 }
-function P(e, t) {
+function S(e, t) {
     var r = t.name,
         n = t.useNew,
         i = t.instance;
@@ -418,8 +418,8 @@ function P(e, t) {
                 : (null == e.defaultInstance ? void 0 : e.defaultInstance.call(e)) || null
           : null;
 }
-function S() {
-    return (S =
+function P() {
+    return (P =
         Object.assign ||
         function (e) {
             for (var t = 1; t < arguments.length; t++) {
@@ -439,8 +439,8 @@ function k(e, t, r) {
         c = i.useState(null),
         d = c[0],
         f = c[1],
-        h = i.useRef(null),
-        p = i.useRef(e),
+        p = i.useRef(null),
+        h = i.useRef(e),
         m = i.useRef(r);
     i.useEffect(
         function () {
@@ -449,8 +449,8 @@ function k(e, t, r) {
         [r],
     );
     var g = i.useCallback(function () {
-        var e = h.current,
-            t = p.current,
+        var e = p.current,
+            t = h.current,
             r = m.current;
         if (!e || !t) return (o(null), u(r.defaultValue), f(null), function () {});
         var n = r.getProperty(e, t);
@@ -472,20 +472,20 @@ function k(e, t, r) {
     }, []);
     i.useEffect(
         function () {
-            return ((h.current = t), (p.current = e), g());
+            return ((p.current = t), (h.current = e), g());
         },
         [t, e, g],
     );
     var y = i.useCallback(
             function (e) {
-                if (a && h.current === t)
+                if (a && p.current === t)
                     try {
                         (e(a), m.current.getExtendedData && f(m.current.getExtendedData(a)));
                         return;
                     } catch (e) {}
-                if (h.current)
+                if (p.current)
                     try {
-                        var r = m.current.getProperty(h.current, p.current);
+                        var r = m.current.getProperty(p.current, h.current);
                         r && (o(r), e(r), m.current.getExtendedData && f(m.current.getExtendedData(r)));
                     } catch (e) {}
             },
@@ -497,10 +497,10 @@ function k(e, t, r) {
             },
             [y],
         ),
-        b = S({ value: l }, v);
+        b = P({ value: l }, v);
     return (r.getExtendedData && (b.extendedData = d), b);
 }
-function A(e, t, r, n, i, a, o) {
+function M(e, t, r, n, i, a, o) {
     try {
         var s = e[a](o),
             l = s.value;
@@ -542,7 +542,7 @@ function A(e, t, r, n, i, a, o) {
             "automaticallyHandleEvents",
             "children",
         ]),
-        h = x(
+        p = x(
             {
                 src: t,
                 artboard: r,
@@ -555,7 +555,7 @@ function A(e, t, r, n, i, a, o) {
             },
             { useOffscreenRenderer: void 0 === s || s, shouldResizeCanvasToContainer: void 0 === u || u },
         ).RiveComponent;
-    return o.default.createElement(h, f, d);
+    return o.default.createElement(p, f, d);
 }),
     (t.useGlobalViewModelInstance = function (e, t, r) {
         var n = null != r ? r : {},
@@ -570,7 +570,7 @@ function A(e, t, r, n, i, a, o) {
         return (
             i.useEffect(
                 function () {
-                    var r = P(e, { name: a, useNew: s, instance: l });
+                    var r = S(e, { name: a, useNew: s, instance: l });
                     (f(r), u && t && r && u.setGlobalViewModelInstance(t, r) && C(u));
                 },
                 [e, t, a, s, l, u],
@@ -708,10 +708,10 @@ function A(e, t, r, n, i, a, o) {
                             return new Promise(function (n, i) {
                                 var a = t.apply(e, r);
                                 function o(e) {
-                                    A(a, n, i, o, s, "next", e);
+                                    M(a, n, i, o, s, "next", e);
                                 }
                                 function s(e) {
-                                    A(a, n, i, o, s, "throw", e);
+                                    M(a, n, i, o, s, "throw", e);
                                 }
                                 o(void 0);
                             });
@@ -801,7 +801,7 @@ function A(e, t, r, n, i, a, o) {
             i.useEffect(
                 function () {
                     if (!e) return void d(null);
-                    var t = P(e, { name: n, useNew: s });
+                    var t = S(e, { name: n, useNew: s });
                     (d(t), l && t && l.viewModelInstance !== t && (l.setViewModelInstance(t), C(l)));
                 },
                 [e, n, void 0 !== a && a, s, l],

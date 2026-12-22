@@ -1,10 +1,10 @@
 var s = i(460905),
-    n = i(7807),
-    r = i(391242),
+    l = i(7807),
+    n = i(391242),
     a = i(597601),
-    l = i(183623),
-    o = i(95635),
-    c = i(179866),
+    r = i(183623),
+    c = i(95635),
+    o = i(179866),
     d = i(477262),
     u = i(27232),
     m = i(451394),
@@ -19,17 +19,17 @@ i.d(
                 case T.TP.EMOJI:
                     return s.ReactionIcon;
                 case T.TP.SOUNDBOARD:
-                    return n.SoundboardIcon;
+                    return l.SoundboardIcon;
                 case T.TP.ANIMATED:
-                    return r.GifIcon;
+                    return n.GifIcon;
                 case T.TP.AUDIO:
                     return a.HeadphonesIcon;
                 case T.TP.STREAM:
-                    return l.ScreenArrowIcon;
+                    return r.ScreenArrowIcon;
                 case T.TP.UPLOAD:
-                    return o.UploadIcon;
+                    return c.UploadIcon;
                 case T.TP.CUSTOM_ROLE_ICON:
-                    return c.ShieldUserIcon;
+                    return o.ShieldUserIcon;
                 case T.TP.CUSTOMIZATION:
                     return d.ImagesIcon;
                 case T.TP.VANITY:

@@ -14,8 +14,8 @@ var i,
     A = n(956753),
     I = n(648427),
     m = n(502088),
-    E = n(652215),
-    p = (((i = {}).ACTIVE_NOW = "ACTIVE_NOW"), (i.DMS = "DMS"), (i.RECENT_TEXT = "RECENT_TEXT"), i);
+    p = n(652215),
+    E = (((i = {}).ACTIVE_NOW = "ACTIVE_NOW"), (i.DMS = "DMS"), (i.RECENT_TEXT = "RECENT_TEXT"), i);
 let S = new r.J(
         function (e) {
             let t = [];
@@ -46,7 +46,7 @@ function T(e) {
             let e = t.getRecipientId?.();
             if (
                 null != e &&
-                c.A.getRelationshipType(e) === E.eA$.PENDING_INCOMING &&
+                c.A.getRelationshipType(e) === p.eA$.PENDING_INCOMING &&
                 (c.A.isIgnored(e) || c.A.isSpam(e))
             )
                 return null;
@@ -189,4 +189,4 @@ let O = new R(
               }),
           },
 );
-n.d(t, {}, { A: O, Y: p });
+n.d(t, {}, { A: O, Y: E });

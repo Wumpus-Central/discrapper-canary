@@ -1,5 +1,6 @@
 ((e = r.nmd(e)),
     function () {
+        "use strict";
         var n = { function: !0, object: !0 },
             i = (n[typeof window] && window) || this,
             a = n[typeof t] && t,
@@ -13,10 +14,10 @@
         function f(e) {
             return (e = String(e)).charAt(0).toUpperCase() + e.slice(1);
         }
-        function h(e) {
+        function p(e) {
             return ((e = v(e)), /^(?:webOS|i(?:OS|P))/.test(e) ? e : f(e));
         }
-        function p(e, t) {
+        function h(e, t) {
             for (var r in e) c.call(e, r) && t(e[r], r, e);
         }
         function m(e) {
@@ -33,7 +34,7 @@
                 i = -1,
                 a = e ? e.length : 0;
             if ("number" == typeof a && a > -1 && a <= 0x1fffffffffffff) for (; ++i < a;) n(e[i], i);
-            else p(e, n);
+            else h(e, n);
             return r;
         }
         function v(e) {
@@ -57,15 +58,15 @@
                 x = /\bJava/.test(E) && s.java,
                 T = x && m(s.environment) == (u ? w : "Environment"),
                 C = x ? "a" : "\u03B1",
-                P = x ? "b" : "\u03B2",
-                S = s.document || {},
+                S = x ? "b" : "\u03B2",
+                P = s.document || {},
                 k = s.operamini || s.opera,
-                A = l.test((A = u && k ? k["[[Class]]"] : m(k))) ? A : (k = null),
-                M = e,
+                M = l.test((M = u && k ? k["[[Class]]"] : m(k))) ? M : (k = null),
+                A = e,
                 R = [],
-                O = null,
-                I = e == f,
-                D = I && k && "function" == typeof k.version && k.version(),
+                I = null,
+                O = e == f,
+                D = O && k && "function" == typeof k.version && k.version(),
                 L = y(
                     [
                         { label: "EdgeHTML", pattern: "Edge" },
@@ -261,7 +262,7 @@
                                 (n = String(n)),
                                 o && i && (n = n.replace(RegExp(o, "i"), i)),
                                 (t = n =
-                                    h(
+                                    p(
                                         n
                                             .replace(/ ce$/i, " CE")
                                             .replace(/\bhpw/i, "web")
@@ -294,7 +295,7 @@
                                 !/[\d.]+/.test(t[0]) &&
                                 (t[0] += " " + t[1]),
                             (r = r.label || r),
-                            (t = h(
+                            (t = p(
                                 t[0]
                                     .replace(RegExp(n, "i"), r)
                                     .replace(RegExp("; *(?:" + r + "[_-])?", "i"), " ")
@@ -373,7 +374,7 @@
                         "Trident" == L &&
                         (a = /\brv:([\d.]+)/.exec(e)) &&
                         (N && R.push("identifying as " + N + (D ? " " + D : "")), (N = "IE"), (D = a[1])),
-                I)
+                O)
             ) {
                 if (
                     ((r = "global"),
@@ -385,11 +386,11 @@
                         : m((a = s.phantom)) == (u ? w : "RuntimeObject")
                           ? ((N = "PhantomJS"),
                             (D = (a = a.version || null) && a.major + "." + a.minor + "." + a.patch))
-                          : "number" == typeof S.documentMode && (a = /\bTrident\/(\d+)/i.exec(e))
-                            ? ((D = [D, S.documentMode]),
+                          : "number" == typeof P.documentMode && (a = /\bTrident\/(\d+)/i.exec(e))
+                            ? ((D = [D, P.documentMode]),
                               (a = +a[1] + 4) != D[1] && (R.push("IE " + D[1] + " mode"), L && (L[1] = ""), (D[1] = a)),
                               (D = "IE" == N ? String(D[1].toFixed(1)) : D[0]))
-                            : "number" == typeof S.documentMode &&
+                            : "number" == typeof P.documentMode &&
                               /^(?:Chrome|Firefox)\b/.test(N) &&
                               (R.push("masking as " + N + " " + D),
                               (N = "IE"),
@@ -398,7 +399,7 @@
                               (V = "Windows"));
                 else if (
                     (x &&
-                        ((M = (a = x.lang.System).getProperty("os.arch")),
+                        ((A = (a = x.lang.System).getProperty("os.arch")),
                         (V = V || a.getProperty("os.name") + " " + a.getProperty("os.version"))),
                     T)
                 ) {
@@ -421,19 +422,19 @@
                                   (D = a.versions.nw))),
                         N ||
                             ((N = "Node.js"),
-                            (M = a.arch),
+                            (A = a.arch),
                             (V = a.platform),
                             (D = (D = /[\d.]+/.exec(a.version)) ? D[0] : null)));
-                V = V && h(V);
+                V = V && p(V);
             }
             if (
                 (D &&
                     (a =
                         /(?:[ab]|dp|pre|[ab]\d+pre)(?:\d+\+?)?$/i.exec(D) ||
-                        /(?:alpha|beta)(?: ?\d)?/i.exec(e + ";" + (I && c.appMinorVersion)) ||
+                        /(?:alpha|beta)(?: ?\d)?/i.exec(e + ";" + (O && c.appMinorVersion)) ||
                         (/\bMinefield\b/i.test(e) && "a")) &&
-                    ((O = /b/i.test(a) ? "beta" : "alpha"),
-                    (D = D.replace(RegExp(a + "\\+?$"), "") + ("beta" == O ? P : C) + (/\d+\+?/.exec(a) || ""))),
+                    ((I = /b/i.test(a) ? "beta" : "alpha"),
+                    (D = D.replace(RegExp(a + "\\+?$"), "") + ("beta" == I ? S : C) + (/\d+\+?/.exec(a) || ""))),
                 "Fennec" == N || ("Firefox" == N && /\b(?:Android|Firefox OS)\b/.test(V)))
             )
                 N = "Firefox Mobile";
@@ -445,7 +446,7 @@
                 ("Windows CE" == V || /Mobi/i.test(e))
             )
                 N += " Mobile";
-            else if ("IE" == N && I)
+            else if ("IE" == N && O)
                 try {
                     null === s.external && R.unshift("platform preview");
                 } catch (e) {
@@ -459,34 +460,34 @@
                           " " +
                           a[0]),
                       (D = null))
-                    : this != p &&
+                    : this != h &&
                       "Wii" != F &&
-                      ((I && k) ||
+                      ((O && k) ||
                           (/Opera/.test(N) && /\b(?:MSIE|Firefox)\b/i.test(e)) ||
                           ("Firefox" == N && /\bOS X (?:\d+\.){2,}/.test(V)) ||
                           ("IE" == N &&
                               ((V && !/^Win/.test(V) && D > 5.5) ||
                                   (/\bWindows XP\b/.test(V) && D > 8) ||
                                   (8 == D && !/\bTrident\b/.test(e))))) &&
-                      !l.test((a = b.call(p, e.replace(l, "") + ";"))) &&
+                      !l.test((a = b.call(h, e.replace(l, "") + ";"))) &&
                       a.name &&
                       ((a = "ing as " + a.name + ((a = a.version) ? " " + a : "")),
                       l.test(N)
                           ? (/\bIE\b/.test(a) && "Mac OS" == V && (V = null), (a = "identify" + a))
                           : ((a = "mask" + a),
-                            (N = A ? h(A.replace(/([a-z])([A-Z])/g, "$1 $2")) : "Opera"),
+                            (N = M ? p(M.replace(/([a-z])([A-Z])/g, "$1 $2")) : "Opera"),
                             /\bIE\b/.test(a) && (V = null),
-                            I || (D = null)),
+                            O || (D = null)),
                       (L = ["Presto"]),
                       R.push(a));
             ((a = (/\bAppleWebKit\/([\d.]+\+?)/i.exec(e) || 0)[1]) &&
                 ((a = [parseFloat(a.replace(/\.(\d)$/, ".0$1")), a]),
                 "Safari" == N && "+" == a[1].slice(-1)
-                    ? ((N = "WebKit Nightly"), (O = "alpha"), (D = a[1].slice(0, -1)))
+                    ? ((N = "WebKit Nightly"), (I = "alpha"), (D = a[1].slice(0, -1)))
                     : (D == a[1] || D == (a[2] = (/\bSafari\/([\d.]+\+?)/i.exec(e) || 0)[1])) && (D = null),
                 (a[1] = (/\bChrome\/([\d.]+)/i.exec(e) || 0)[1]),
                 537.36 == a[0] && 537.36 == a[2] && parseFloat(a[1]) >= 28 && "WebKit" == L && (L = ["Blink"]),
-                I && (_ || a[1])
+                O && (_ || a[1])
                     ? (L && (L[1] = "like Chrome"),
                       (a =
                           a[1] ||
@@ -603,11 +604,11 @@
                             return this.family + (e && !o ? " " + e : "") + (64 == this.architecture ? " 64-bit" : "");
                         },
                     })),
-                (a = /\b(?:AMD|IA|Win|WOW|x86_|x)64\b/i.exec(M)) && !/\bi686\b/i.test(M)
+                (a = /\b(?:AMD|IA|Win|WOW|x86_|x)64\b/i.exec(A)) && !/\bi686\b/i.test(A)
                     ? (V && ((V.architecture = 64), (V.family = V.family.replace(RegExp(" *" + a), ""))),
                       N &&
                           (/\bWOW64\b/i.test(e) ||
-                              (I && /\w(?:86|32)$/.test(c.cpuClass || c.platform) && !/\bWin64; x64\b/i.test(e))) &&
+                              (O && /\w(?:86|32)$/.test(c.cpuClass || c.platform) && !/\bWin64; x64\b/i.test(e))) &&
                           R.unshift("32-bit"))
                     : V && /^OS X/.test(V.family) && "Chrome" == N && parseFloat(D) >= 39 && (V.architecture = 64),
                 e || (e = null));
@@ -617,7 +618,7 @@
                 (U.layout = L && L[0]),
                 (U.manufacturer = j),
                 (U.name = N),
-                (U.prerelease = O),
+                (U.prerelease = I),
                 (U.product = F),
                 (U.ua = e),
                 (U.version = N && D),
@@ -650,7 +651,7 @@
                   return _;
               }))
             : a && o
-              ? p(_, function (e, t) {
+              ? h(_, function (e, t) {
                     a[t] = e;
                 })
               : (i.platform = _);

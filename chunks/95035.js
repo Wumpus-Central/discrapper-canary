@@ -2,7 +2,7 @@ var i = n(477900),
     s = n(582128),
     o = n(559106),
     l = n(976860),
-    u = n(650583);
+    r = n(650583);
 n.d(
     t,
     {},
@@ -11,7 +11,7 @@ n.d(
             let {
                     href: t,
                     children: n,
-                    onClick: r,
+                    onClick: u,
                     onKeyPress: a,
                     focusProps: c,
                     transitionExtras: d,
@@ -21,20 +21,20 @@ n.d(
                 C = s.useCallback(
                     (e) => {
                         e.repeat ||
-                            ((e.key === u.dh.SPACE || e.key === u.dh.ENTER) &&
-                                (e.preventDefault(), null != t && (0, l.pX)(t, d), r?.()),
+                            ((e.key === r.dh.SPACE || e.key === r.dh.ENTER) &&
+                                (e.preventDefault(), null != t && (0, l.pX)(t, d), u?.()),
                             a?.(e));
                     },
-                    [t, a, r, d],
+                    [t, a, u, d],
                 ),
                 p = s.useCallback(
                     (e) => {
                         e.metaKey ||
                             e.shiftKey ||
                             0 !== e.button ||
-                            (e.preventDefault(), e.stopPropagation(), null != t && (0, l.pX)(t, d), r?.());
+                            (e.preventDefault(), e.stopPropagation(), null != t && (0, l.pX)(t, d), u?.());
                     },
-                    [t, r, d],
+                    [t, u, d],
                 ),
                 f = (0, i.jsx)("a", { ref: E, href: t, onClick: p, onKeyPress: C, ..._, children: n });
             return (0, i.jsx)(o.vN, { ...c, children: f });

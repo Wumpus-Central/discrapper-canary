@@ -58,7 +58,7 @@ r.d(
                         (u ? u() : r.current?.focus(), (0, i.Cl)("keyboard")),
                         e.preventDefault());
                 }),
-                h = (0, a.J)(() => {
+                p = (0, a.J)(() => {
                     t.commitValidation();
                 });
             (0, s.useEffect)(() => {
@@ -76,11 +76,11 @@ r.d(
                                 (c.current = !1));
                         }),
                     e.addEventListener("invalid", f),
-                    e.addEventListener("change", h),
+                    e.addEventListener("change", p),
                     t?.addEventListener("reset", d),
                     () => {
                         (e.removeEventListener("invalid", f),
-                            e.removeEventListener("change", h),
+                            e.removeEventListener("change", p),
                             t?.removeEventListener("reset", d),
                             t && (t.reset = i));
                     }

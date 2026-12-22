@@ -13,8 +13,8 @@ var l = n(855986),
     f = n(734057),
     A = n(153488),
     I = n(205761),
-    p = n(696451),
-    m = n(71393),
+    m = n(696451),
+    p = n(71393),
     E = n(994500),
     S = n(287809),
     C = n(652215);
@@ -51,7 +51,7 @@ function w() {
                 }
                 let i = null;
                 {
-                    i = new Set(m.A.getGuildIds());
+                    i = new Set(p.A.getGuildIds());
                     let e = o.A.getUserAffinities()
                         .map((e) => e.otherUserId)
                         .filter((e) => e !== t?.id)
@@ -132,8 +132,8 @@ function G(e, t) {
     let n = u.$s.getSetting(),
         i = [];
     for (let l of t) {
-        if (n.includes(l) || !p.Ay.isMember(l, e)) continue;
-        let t = m.A.getGuild(l);
+        if (n.includes(l) || !m.Ay.isMember(l, e)) continue;
+        let t = p.A.getGuild(l);
         null != t && i.push(t);
     }
     return i;
@@ -142,7 +142,7 @@ function F(e) {
     let { query: t, results: n } = e;
     if (!_ || "" === N) return;
     let l = S.default.getCurrentUser(),
-        r = new Set(m.A.getGuildIds()),
+        r = new Set(p.A.getGuildIds()),
         s = [];
     for (let { id: e, comparator: t } of n) {
         if (null != l && e === l.id) continue;
@@ -178,7 +178,7 @@ function B() {
 class W extends l.Ay.Store {
     static displayName = "PrivateChannelRecipientsInviteStore";
     initialize() {
-        (this.waitFor(f.A, A.A, a.A, I.A, p.Ay, m.A, E.A, o.A, S.default),
+        (this.waitFor(f.A, A.A, a.A, I.A, m.Ay, p.A, E.A, o.A, S.default),
             this.syncWith([S.default, f.A], w),
             this.syncWith([o.A], B),
             this.syncWith([E.A], P));

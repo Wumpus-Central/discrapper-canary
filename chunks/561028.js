@@ -26,12 +26,12 @@ var d = function (e, t) {
     f = function (e, t) {
         return "string" == typeof e ? (0, o.yJ)(e, null, null, t) : e;
     },
-    h = function (e) {
+    p = function (e) {
         return e;
     },
-    p = a.forwardRef;
-void 0 === p && (p = h);
-var m = p(function (e, t) {
+    h = a.forwardRef;
+void 0 === h && (h = p);
+var m = h(function (e, t) {
         var r = e.innerRef,
             n = e.navigate,
             i = e.onClick,
@@ -54,9 +54,9 @@ var m = p(function (e, t) {
                         (e.preventDefault(), n());
                 },
             });
-        return (h !== p ? (c.ref = t || r) : (c.ref = r), a.createElement("a", c));
+        return (p !== h ? (c.ref = t || r) : (c.ref = r), a.createElement("a", c));
     }),
-    g = p(function (e, t) {
+    g = h(function (e, t) {
         var r = e.component,
             i = void 0 === r ? m : r,
             c = e.replace,
@@ -76,7 +76,7 @@ var m = p(function (e, t) {
                         (c || n ? r.replace : r.push)(t);
                     },
                 });
-            return (h !== p ? (m.ref = t || y) : (m.innerRef = y), a.createElement(i, m));
+            return (p !== h ? (m.ref = t || y) : (m.innerRef = y), a.createElement(i, m));
         });
     }),
     y = function (e) {
@@ -89,8 +89,8 @@ var m = p(function (e, t) {
             i = void 0 === r ? "page" : r,
             o = e.activeClassName,
             c = void 0 === o ? "active" : o,
-            h = e.activeStyle,
-            p = e.className,
+            p = e.activeStyle,
+            h = e.className,
             m = e.exact,
             b = e.isActive,
             _ = e.location,
@@ -99,7 +99,7 @@ var m = p(function (e, t) {
             x = e.style,
             T = e.to,
             C = e.innerRef,
-            P = (0, l.A)(e, [
+            S = (0, l.A)(e, [
                 "aria-current",
                 "activeClassName",
                 "activeStyle",
@@ -118,23 +118,23 @@ var m = p(function (e, t) {
             var r = _ || e.location,
                 o = f(d(T, r), r),
                 l = o.pathname,
-                S = l && l.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1"),
-                k = S ? (0, n.B6)(r.pathname, { path: S, exact: m, sensitive: w, strict: E }) : null,
-                A = !!(b ? b(k, r) : k),
-                M = "function" == typeof p ? p(A) : p,
-                R = "function" == typeof x ? x(A) : x;
-            A &&
-                ((M = (function () {
+                P = l && l.replace(/([.+*?=^!:${}()[\]|/\\])/g, "\\$1"),
+                k = P ? (0, n.B6)(r.pathname, { path: P, exact: m, sensitive: w, strict: E }) : null,
+                M = !!(b ? b(k, r) : k),
+                A = "function" == typeof h ? h(M) : h,
+                R = "function" == typeof x ? x(M) : x;
+            M &&
+                ((A = (function () {
                     for (var e = arguments.length, t = Array(e), r = 0; r < e; r++) t[r] = arguments[r];
                     return t
                         .filter(function (e) {
                             return e;
                         })
                         .join(" ");
-                })(M, c)),
-                (R = (0, s.A)({}, R, h)));
-            var O = (0, s.A)({ "aria-current": (A && i) || null, className: M, style: R, to: o }, P);
-            return (y !== v ? (O.ref = t || C) : (O.innerRef = C), a.createElement(g, O));
+                })(A, c)),
+                (R = (0, s.A)({}, R, p)));
+            var I = (0, s.A)({ "aria-current": (M && i) || null, className: A, style: R, to: o }, S);
+            return (y !== v ? (I.ref = t || C) : (I.innerRef = C), a.createElement(g, I));
         });
     }),
     r.d(t, {}, { Kd: c, N_: g }));

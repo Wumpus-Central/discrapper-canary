@@ -49,40 +49,40 @@ var t = (function () {
             d = i.depth,
             f = e.readUshort;
         if ((Date.now(), 6 == c)) {
-            var h = o << 2;
+            var p = o << 2;
             if (8 == d)
-                for (var p = 0; p < h; p += 4)
-                    ((l[p] = t[p]), (l[p + 1] = t[p + 1]), (l[p + 2] = t[p + 2]), (l[p + 3] = t[p + 3]));
-            if (16 == d) for (var p = 0; p < h; p++) l[p] = t[p << 1];
+                for (var h = 0; h < p; h += 4)
+                    ((l[h] = t[h]), (l[h + 1] = t[h + 1]), (l[h + 2] = t[h + 2]), (l[h + 3] = t[h + 3]));
+            if (16 == d) for (var h = 0; h < p; h++) l[h] = t[h << 1];
         } else if (2 == c) {
             var m = i.tabs.tRNS;
             if (null == m) {
                 if (8 == d)
-                    for (var p = 0; p < o; p++) {
-                        var g = 3 * p;
-                        u[p] = -0x1000000 | (t[g + 2] << 16) | (t[g + 1] << 8) | t[g];
+                    for (var h = 0; h < o; h++) {
+                        var g = 3 * h;
+                        u[h] = -0x1000000 | (t[g + 2] << 16) | (t[g + 1] << 8) | t[g];
                     }
                 if (16 == d)
-                    for (var p = 0; p < o; p++) {
-                        var g = 6 * p;
-                        u[p] = -0x1000000 | (t[g + 4] << 16) | (t[g + 2] << 8) | t[g];
+                    for (var h = 0; h < o; h++) {
+                        var g = 6 * h;
+                        u[h] = -0x1000000 | (t[g + 4] << 16) | (t[g + 2] << 8) | t[g];
                     }
             } else {
                 var y = m[0],
                     v = m[1],
                     b = m[2];
                 if (8 == d)
-                    for (var p = 0; p < o; p++) {
-                        var _ = p << 2,
-                            g = 3 * p;
-                        ((u[p] = -0x1000000 | (t[g + 2] << 16) | (t[g + 1] << 8) | t[g]),
+                    for (var h = 0; h < o; h++) {
+                        var _ = h << 2,
+                            g = 3 * h;
+                        ((u[h] = -0x1000000 | (t[g + 2] << 16) | (t[g + 1] << 8) | t[g]),
                             t[g] == y && t[g + 1] == v && t[g + 2] == b && (l[_ + 3] = 0));
                     }
                 if (16 == d)
-                    for (var p = 0; p < o; p++) {
-                        var _ = p << 2,
-                            g = 6 * p;
-                        ((u[p] = -0x1000000 | (t[g + 4] << 16) | (t[g + 2] << 8) | t[g]),
+                    for (var h = 0; h < o; h++) {
+                        var _ = h << 2,
+                            g = 6 * h;
+                        ((u[h] = -0x1000000 | (t[g + 4] << 16) | (t[g + 2] << 8) | t[g]),
                             f(t, g) == y && f(t, g + 2) == v && f(t, g + 4) == b && (l[_ + 3] = 0));
                     }
             }
@@ -92,83 +92,83 @@ var t = (function () {
                 x = E ? E.length : 0;
             if (1 == d)
                 for (var T = 0; T < n; T++)
-                    for (var C = T * s, P = T * r, p = 0; p < r; p++) {
-                        var _ = (P + p) << 2,
-                            S = (t[C + (p >> 3)] >> (7 - (7 & p))) & 1,
-                            k = 3 * S;
-                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = S < x ? E[S] : 255));
+                    for (var C = T * s, S = T * r, h = 0; h < r; h++) {
+                        var _ = (S + h) << 2,
+                            P = (t[C + (h >> 3)] >> (7 - (7 & h))) & 1,
+                            k = 3 * P;
+                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = P < x ? E[P] : 255));
                     }
             if (2 == d)
                 for (var T = 0; T < n; T++)
-                    for (var C = T * s, P = T * r, p = 0; p < r; p++) {
-                        var _ = (P + p) << 2,
-                            S = (t[C + (p >> 2)] >> (6 - ((3 & p) << 1))) & 3,
-                            k = 3 * S;
-                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = S < x ? E[S] : 255));
+                    for (var C = T * s, S = T * r, h = 0; h < r; h++) {
+                        var _ = (S + h) << 2,
+                            P = (t[C + (h >> 2)] >> (6 - ((3 & h) << 1))) & 3,
+                            k = 3 * P;
+                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = P < x ? E[P] : 255));
                     }
             if (4 == d)
                 for (var T = 0; T < n; T++)
-                    for (var C = T * s, P = T * r, p = 0; p < r; p++) {
-                        var _ = (P + p) << 2,
-                            S = (t[C + (p >> 1)] >> (4 - ((1 & p) << 2))) & 15,
-                            k = 3 * S;
-                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = S < x ? E[S] : 255));
+                    for (var C = T * s, S = T * r, h = 0; h < r; h++) {
+                        var _ = (S + h) << 2,
+                            P = (t[C + (h >> 1)] >> (4 - ((1 & h) << 2))) & 15,
+                            k = 3 * P;
+                        ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = P < x ? E[P] : 255));
                     }
             if (8 == d)
-                for (var p = 0; p < o; p++) {
-                    var _ = p << 2,
-                        S = t[p],
-                        k = 3 * S;
-                    ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = S < x ? E[S] : 255));
+                for (var h = 0; h < o; h++) {
+                    var _ = h << 2,
+                        P = t[h],
+                        k = 3 * P;
+                    ((l[_] = w[k]), (l[_ + 1] = w[k + 1]), (l[_ + 2] = w[k + 2]), (l[_ + 3] = P < x ? E[P] : 255));
                 }
         } else if (4 == c) {
             if (8 == d)
-                for (var p = 0; p < o; p++) {
-                    var _ = p << 2,
-                        A = p << 1,
-                        M = t[A];
-                    ((l[_] = M), (l[_ + 1] = M), (l[_ + 2] = M), (l[_ + 3] = t[A + 1]));
+                for (var h = 0; h < o; h++) {
+                    var _ = h << 2,
+                        M = h << 1,
+                        A = t[M];
+                    ((l[_] = A), (l[_ + 1] = A), (l[_ + 2] = A), (l[_ + 3] = t[M + 1]));
                 }
             if (16 == d)
-                for (var p = 0; p < o; p++) {
-                    var _ = p << 2,
-                        A = p << 2,
-                        M = t[A];
-                    ((l[_] = M), (l[_ + 1] = M), (l[_ + 2] = M), (l[_ + 3] = t[A + 2]));
+                for (var h = 0; h < o; h++) {
+                    var _ = h << 2,
+                        M = h << 2,
+                        A = t[M];
+                    ((l[_] = A), (l[_ + 1] = A), (l[_ + 2] = A), (l[_ + 3] = t[M + 2]));
                 }
         } else if (0 == c)
             for (var y = i.tabs.tRNS ? i.tabs.tRNS : -1, T = 0; T < n; T++) {
                 var R = T * s,
-                    O = T * r;
+                    I = T * r;
                 if (1 == d)
-                    for (var I = 0; I < r; I++) {
-                        var M = 255 * ((t[R + (I >>> 3)] >>> (7 - (7 & I))) & 1),
-                            D = 255 * (M != 255 * y);
-                        u[O + I] = (D << 24) | (M << 16) | (M << 8) | M;
+                    for (var O = 0; O < r; O++) {
+                        var A = 255 * ((t[R + (O >>> 3)] >>> (7 - (7 & O))) & 1),
+                            D = 255 * (A != 255 * y);
+                        u[I + O] = (D << 24) | (A << 16) | (A << 8) | A;
                     }
                 else if (2 == d)
-                    for (var I = 0; I < r; I++) {
-                        var M = 85 * ((t[R + (I >>> 2)] >>> (6 - ((3 & I) << 1))) & 3),
-                            D = 255 * (M != 85 * y);
-                        u[O + I] = (D << 24) | (M << 16) | (M << 8) | M;
+                    for (var O = 0; O < r; O++) {
+                        var A = 85 * ((t[R + (O >>> 2)] >>> (6 - ((3 & O) << 1))) & 3),
+                            D = 255 * (A != 85 * y);
+                        u[I + O] = (D << 24) | (A << 16) | (A << 8) | A;
                     }
                 else if (4 == d)
-                    for (var I = 0; I < r; I++) {
-                        var M = 17 * ((t[R + (I >>> 1)] >>> (4 - ((1 & I) << 2))) & 15),
-                            D = 255 * (M != 17 * y);
-                        u[O + I] = (D << 24) | (M << 16) | (M << 8) | M;
+                    for (var O = 0; O < r; O++) {
+                        var A = 17 * ((t[R + (O >>> 1)] >>> (4 - ((1 & O) << 2))) & 15),
+                            D = 255 * (A != 17 * y);
+                        u[I + O] = (D << 24) | (A << 16) | (A << 8) | A;
                     }
                 else if (8 == d)
-                    for (var I = 0; I < r; I++) {
-                        var M = t[R + I],
-                            D = 255 * (M != y);
-                        u[O + I] = (D << 24) | (M << 16) | (M << 8) | M;
+                    for (var O = 0; O < r; O++) {
+                        var A = t[R + O],
+                            D = 255 * (A != y);
+                        u[I + O] = (D << 24) | (A << 16) | (A << 8) | A;
                     }
                 else if (16 == d)
-                    for (var I = 0; I < r; I++) {
-                        var M = t[R + (I << 1)],
-                            D = 255 * (f(t, R + (I << 1)) != y);
-                        u[O + I] = (D << 24) | (M << 16) | (M << 8) | M;
+                    for (var O = 0; O < r; O++) {
+                        var A = t[R + (O << 1)],
+                            D = 255 * (f(t, R + (O << 1)) != y);
+                        u[I + O] = (D << 24) | (A << 16) | (A << 8) | A;
                     }
             }
         return l;
@@ -193,33 +193,33 @@ var t = (function () {
                               c = 0,
                               d = [0, 0, 4, 0, 2, 0, 1],
                               f = [0, 4, 0, 2, 0, 1, 0],
-                              h = [8, 8, 8, 4, 4, 2, 2],
-                              p = [8, 8, 4, 4, 2, 2, 1],
+                              p = [8, 8, 8, 4, 4, 2, 2],
+                              h = [8, 8, 4, 4, 2, 2, 1],
                               m = 0;
                           m < 7;
                       ) {
-                          for (var g = h[m], y = p[m], v = 0, b = 0, _ = d[m]; _ < n;) ((_ += g), b++);
+                          for (var g = p[m], y = h[m], v = 0, b = 0, _ = d[m]; _ < n;) ((_ += g), b++);
                           for (var w = f[m]; w < r;) ((w += y), v++);
                           var E = Math.ceil((v * i) / 8);
                           o(e, t, c, v, b);
                           for (var x = 0, T = d[m]; T < n;) {
-                              for (var C = f[m], P = (c + x * E) << 3; C < r;) {
+                              for (var C = f[m], S = (c + x * E) << 3; C < r;) {
                                   if (1 == i) {
-                                      var S = e[P >> 3];
-                                      ((S = (S >> (7 - (7 & P))) & 1), (u[T * l + (C >> 3)] |= S << (7 - (7 & C))));
+                                      var P = e[S >> 3];
+                                      ((P = (P >> (7 - (7 & S))) & 1), (u[T * l + (C >> 3)] |= P << (7 - (7 & C))));
                                   }
                                   if (2 == i) {
-                                      var S = e[P >> 3];
-                                      ((S = (S >> (6 - (7 & P))) & 3),
-                                          (u[T * l + (C >> 2)] |= S << (6 - ((3 & C) << 1))));
+                                      var P = e[S >> 3];
+                                      ((P = (P >> (6 - (7 & S))) & 3),
+                                          (u[T * l + (C >> 2)] |= P << (6 - ((3 & C) << 1))));
                                   }
                                   if (4 == i) {
-                                      var S = e[P >> 3];
-                                      ((S = (S >> (4 - (7 & P))) & 15),
-                                          (u[T * l + (C >> 1)] |= S << (4 - ((1 & C) << 2))));
+                                      var P = e[S >> 3];
+                                      ((P = (P >> (4 - (7 & S))) & 15),
+                                          (u[T * l + (C >> 1)] |= P << (4 - ((1 & C) << 2))));
                                   }
-                                  if (i >= 8) for (var k = T * l + C * s, A = 0; A < s; A++) u[k + A] = e[(P >> 3) + A];
-                                  ((P += i), (C += y));
+                                  if (i >= 8) for (var k = T * l + C * s, M = 0; M < s; M++) u[k + M] = e[(S >> 3) + M];
+                                  ((S += i), (C += y));
                               }
                               (x++, (T += g));
                           }
@@ -333,7 +333,7 @@ var t = (function () {
             var n = new Uint8Array(Math.max(r << 1, t));
             return (n.set(e, 0), n);
         }
-        function h(e, t, r, n) {
+        function p(e, t, r, n) {
             for (var i = 0, a = 0, o = n.length >>> 1; a < r;) {
                 var s = e[a + t];
                 ((n[a << 1] = 0), (n[(a << 1) + 1] = s), s > i && (i = s), a++);
@@ -362,7 +362,7 @@ var t = (function () {
                     o,
                     s = Uint8Array,
                     l = 0,
-                    p = 0,
+                    h = 0,
                     m = 0,
                     g = 0,
                     y = 0,
@@ -373,7 +373,7 @@ var t = (function () {
                 if (3 == e[0] && 0 == e[1]) return t || new s(0);
                 var E = null == t;
                 for (E && (t = new s((e.length >>> 2) << 3)); 0 == l;) {
-                    if (((l = c(e, w, 1)), (p = c(e, w + 1, 2)), (w += 3), 0 == p)) {
+                    if (((l = c(e, w, 1)), (h = c(e, w + 1, 2)), (w += 3), 0 == h)) {
                         (7 & w) != 0 && (w += 8 - (7 & w));
                         var x = (w >>> 3) + 4,
                             T = e[x - 4] | (e[x - 3] << 8);
@@ -383,12 +383,12 @@ var t = (function () {
                             (_ += T));
                         continue;
                     }
-                    if ((E && (t = f(t, _ + 131072)), 1 == p && ((a = r.g), (o = r.A), (v = 511), (b = 31)), 2 == p)) {
+                    if ((E && (t = f(t, _ + 131072)), 1 == h && ((a = r.g), (o = r.A), (v = 511), (b = 31)), 2 == h)) {
                         ((m = u(e, w, 5) + 257), (g = u(e, w + 5, 5) + 1), (y = u(e, w + 10, 4) + 4), (w += 14));
-                        for (var C = 1, P = 0; P < 38; P += 2) ((r.b[P] = 0), (r.b[P + 1] = 0));
-                        for (var P = 0; P < y; P++) {
-                            var S = u(e, w + 3 * P, 3);
-                            ((r.b[(r.d[P] << 1) + 1] = S), S > C && (C = S));
+                        for (var C = 1, S = 0; S < 38; S += 2) ((r.b[S] = 0), (r.b[S + 1] = 0));
+                        for (var S = 0; S < y; S++) {
+                            var P = u(e, w + 3 * S, 3);
+                            ((r.b[(r.d[S] << 1) + 1] = P), P > C && (C = P));
                         }
                         ((w += 3 * y),
                             n(r.b, C),
@@ -409,36 +409,36 @@ var t = (function () {
                                             : 17 == l
                                               ? ((f = 3 + u(n, i, 3)), (i += 3))
                                               : 18 == l && ((f = 11 + u(n, i, 7)), (i += 7));
-                                        for (var h = o + f; o < h;) ((a[o] = c), o++);
+                                        for (var p = o + f; o < p;) ((a[o] = c), o++);
                                     }
                                 }
                                 return i;
                             })(r.C, (1 << C) - 1, m + g, e, w, r.a)));
-                        var k = h(r.a, 0, m, r.c);
+                        var k = p(r.a, 0, m, r.c);
                         v = (1 << k) - 1;
-                        var A = h(r.a, m, g, r.e);
-                        ((b = (1 << A) - 1), n(r.c, k), i(r.c, k, a), n(r.e, A), i(r.e, A, o));
+                        var M = p(r.a, m, g, r.e);
+                        ((b = (1 << M) - 1), n(r.c, k), i(r.c, k, a), n(r.e, M), i(r.e, M, o));
                     }
                     for (;;) {
-                        var M = a[d(e, w) & v];
-                        w += 15 & M;
-                        var R = M >>> 4;
+                        var A = a[d(e, w) & v];
+                        w += 15 & A;
+                        var R = A >>> 4;
                         if (R >>> 8 == 0) t[_++] = R;
                         else if (256 == R) break;
                         else {
-                            var O = _ + R - 254;
+                            var I = _ + R - 254;
                             if (R > 264) {
-                                var I = r.B[R - 257];
-                                ((O = _ + (I >>> 3) + u(e, w, 7 & I)), (w += 7 & I));
+                                var O = r.B[R - 257];
+                                ((I = _ + (O >>> 3) + u(e, w, 7 & O)), (w += 7 & O));
                             }
                             var D = o[d(e, w) & b];
                             w += 15 & D;
                             var L = D >>> 4,
                                 N = r.h[L],
                                 F = (N >>> 4) + c(e, w, 15 & N);
-                            for (w += 15 & N, E && (t = f(t, _ + 131072)); _ < O;)
+                            for (w += 15 & N, E && (t = f(t, _ + 131072)); _ < I;)
                                 ((t[_] = t[_++ - F]), (t[_] = t[_++ - F]), (t[_] = t[_++ - F]), (t[_] = t[_++ - F]));
-                            _ = O;
+                            _ = I;
                         }
                     }
                 }
@@ -459,8 +459,8 @@ var t = (function () {
             f = 0;
         if ((d > 1 && (e[r] = [0, 0, 1][d - 2]), 3 == d))
             for (f = o; f < l; f++) e[f + 1] = (e[f + 1] + (e[f + 1 - o] >>> 1)) & 255;
-        for (var h = 0; h < i; h++)
-            if (((d = e[(c = (u = r + h * l) + h + 1) - 1]), (f = 0), 0 == d)) for (; f < l; f++) e[u + f] = e[c + f];
+        for (var p = 0; p < i; p++)
+            if (((d = e[(c = (u = r + p * l) + p + 1) - 1]), (f = 0), 0 == d)) for (; f < l; f++) e[u + f] = e[c + f];
             else if (1 == d) {
                 for (; f < o; f++) e[u + f] = e[c + f];
                 for (; f < l; f++) e[u + f] = e[c + f] + e[u + f - o];
@@ -482,12 +482,12 @@ var t = (function () {
         return i * i <= a * a && i * i <= o * o ? e : a * a <= o * o ? t : r;
     }
     function l(e, t, r, n, i, a, o, s, l) {
-        for (var u = Math.min(t, i), c = Math.min(r, a), d = 0, f = 0, h = 0; h < c; h++)
-            for (var p = 0; p < u; p++)
+        for (var u = Math.min(t, i), c = Math.min(r, a), d = 0, f = 0, p = 0; p < c; p++)
+            for (var h = 0; h < u; h++)
                 if (
                     (o >= 0 && s >= 0
-                        ? ((d = (h * t + p) << 2), (f = ((s + h) * i + o + p) << 2))
-                        : ((d = ((-s + h) * t - o + p) << 2), (f = (h * i + p) << 2)),
+                        ? ((d = (p * t + h) << 2), (f = ((s + p) * i + o + h) << 2))
+                        : ((d = ((-s + p) * t - o + h) << 2), (f = (p * i + h) << 2)),
                     0 == l)
                 )
                     ((n[f] = e[d]), (n[f + 1] = e[d + 1]), (n[f + 2] = e[d + 2]), (n[f + 3] = e[d + 3]));
@@ -544,29 +544,29 @@ var t = (function () {
                     c = { tabs: {}, frames: [] },
                     d = new Uint8Array(o.length),
                     f = 0,
-                    h = 0,
-                    p = [137, 80, 78, 71, 13, 10, 26, 10],
+                    p = 0,
+                    h = [137, 80, 78, 71, 13, 10, 26, 10],
                     m = 0;
                 m < 8;
                 m++
             )
-                if (o[m] != p[m]) throw "The input is not a PNG file!";
+                if (o[m] != h[m]) throw "The input is not a PNG file!";
             for (; s < o.length;) {
                 var g = e.readUint(o, s);
                 s += 4;
                 var y = e.readASCII(o, s, 4);
                 if (((s += 4), "IHDR" == y)) {
                     ((C = o),
-                        (P = s),
-                        ((S = c).width = e.readUint(C, P)),
-                        (P += 4),
-                        (S.height = e.readUint(C, P)),
-                        (S.depth = C[(P += 4)]),
-                        (S.ctype = C[++P]),
-                        (S.compress = C[++P]),
-                        (S.filter = C[++P]),
-                        (S.interlace = C[++P]),
-                        P++);
+                        (S = s),
+                        ((P = c).width = e.readUint(C, S)),
+                        (S += 4),
+                        (P.height = e.readUint(C, S)),
+                        (P.depth = C[(S += 4)]),
+                        (P.ctype = C[++S]),
+                        (P.compress = C[++S]),
+                        (P.filter = C[++S]),
+                        (P.interlace = C[++S]),
+                        S++);
                 } else if ("iCCP" == y) {
                     for (var v = s; 0 != o[v];) v++;
                     (e.readASCII(o, s, v - s), o[v + 1]);
@@ -585,9 +585,9 @@ var t = (function () {
                 } else if ("acTL" == y)
                     ((c.tabs[y] = { num_frames: u(o, s), num_plays: u(o, s + 4) }), (a = new Uint8Array(o.length)));
                 else if ("fcTL" == y) {
-                    if (0 != h) {
+                    if (0 != p) {
                         var w = c.frames[c.frames.length - 1];
-                        ((w.data = r(c, a.slice(0, h), w.rect.width, w.rect.height)), (h = 0));
+                        ((w.data = r(c, a.slice(0, p), w.rect.width, w.rect.height)), (p = 0));
                     }
                     var E = { x: u(o, s + 12), y: u(o, s + 16), width: u(o, s + 4), height: u(o, s + 8) },
                         x = l(o, s + 22),
@@ -599,8 +599,8 @@ var t = (function () {
                         };
                     c.frames.push(T);
                 } else if ("fdAT" == y) {
-                    for (var m = 0; m < g - 4; m++) a[h + m] = o[s + m + 4];
-                    h += g - 4;
+                    for (var m = 0; m < g - 4; m++) a[p + m] = o[s + m + 4];
+                    p += g - 4;
                 } else if ("pHYs" == y) c.tabs[y] = [e.readUint(o, s), e.readUint(o, s + 4), o[s + 8]];
                 else if ("cHRM" == y) {
                     c.tabs[y] = [];
@@ -608,40 +608,40 @@ var t = (function () {
                 } else if ("tEXt" == y || "zTXt" == y) {
                     null == c.tabs[y] && (c.tabs[y] = {});
                     var C,
-                        P,
                         S,
+                        P,
                         k,
-                        A = e.nextZero(o, s),
-                        M = e.readASCII(o, s, A - s),
-                        R = s + g - A - 1;
-                    if ("tEXt" == y) k = e.readASCII(o, A + 1, R);
+                        M = e.nextZero(o, s),
+                        A = e.readASCII(o, s, M - s),
+                        R = s + g - M - 1;
+                    if ("tEXt" == y) k = e.readASCII(o, M + 1, R);
                     else {
-                        var O = n(o.slice(A + 2, A + 2 + R));
-                        k = e.readUTF8(O, 0, O.length);
+                        var I = n(o.slice(M + 2, M + 2 + R));
+                        k = e.readUTF8(I, 0, I.length);
                     }
-                    c.tabs[y][M] = k;
+                    c.tabs[y][A] = k;
                 } else if ("iTXt" == y) {
                     null == c.tabs[y] && (c.tabs[y] = {});
-                    var A = 0,
+                    var M = 0,
                         v = s;
-                    A = e.nextZero(o, v);
-                    var M = e.readASCII(o, v, A - v),
-                        I = o[(v = A + 1)];
+                    M = e.nextZero(o, v);
+                    var A = e.readASCII(o, v, M - v),
+                        O = o[(v = M + 1)];
                     (o[v + 1],
                         (v += 2),
-                        (A = e.nextZero(o, v)),
-                        e.readASCII(o, v, A - v),
-                        (v = A + 1),
-                        (A = e.nextZero(o, v)),
-                        e.readUTF8(o, v, A - v));
+                        (M = e.nextZero(o, v)),
+                        e.readASCII(o, v, M - v),
+                        (v = M + 1),
+                        (M = e.nextZero(o, v)),
+                        e.readUTF8(o, v, M - v));
                     var k,
-                        R = g - ((v = A + 1) - s);
-                    if (0 == I) k = e.readUTF8(o, v, R);
+                        R = g - ((v = M + 1) - s);
+                    if (0 == O) k = e.readUTF8(o, v, R);
                     else {
-                        var O = n(o.slice(v, v + R));
-                        k = e.readUTF8(O, 0, O.length);
+                        var I = n(o.slice(v, v + R));
+                        k = e.readUTF8(I, 0, I.length);
                     }
-                    c.tabs[y][M] = k;
+                    c.tabs[y][A] = k;
                 } else if ("PLTE" == y) c.tabs[y] = e.readBytes(o, s, g);
                 else if ("hIST" == y) {
                     var D = c.tabs.PLTE.length / 3;
@@ -664,9 +664,9 @@ var t = (function () {
                 else if ("IEND" == y) break;
                 ((s += g), e.readUint(o, s), (s += 4));
             }
-            if (0 != h) {
+            if (0 != p) {
                 var w = c.frames[c.frames.length - 1];
-                w.data = r(c, a.slice(0, h), w.rect.width, w.rect.height);
+                w.data = r(c, a.slice(0, p), w.rect.width, w.rect.height);
             }
             return ((c.data = r(c, d, c.width, c.height)), delete c.compress, delete c.interlace, delete c.filter, c);
         },
@@ -683,17 +683,17 @@ var t = (function () {
             ) {
                 var d = e.frames[c],
                     f = d.rect.x,
-                    h = d.rect.y,
-                    p = d.rect.width,
+                    p = d.rect.y,
+                    h = d.rect.width,
                     m = d.rect.height,
-                    g = t(d.data, p, m, e);
+                    g = t(d.data, h, m, e);
                 if (0 != c) for (var y = 0; y < a; y++) u[y] = o[y];
                 if (
-                    (0 == d.blend ? l(g, p, m, o, r, n, f, h, 0) : 1 == d.blend && l(g, p, m, o, r, n, f, h, 1),
+                    (0 == d.blend ? l(g, h, m, o, r, n, f, p, 0) : 1 == d.blend && l(g, h, m, o, r, n, f, p, 1),
                     i.push(o.buffer.slice(0)),
                     0 == d.dispose)
                 );
-                else if (1 == d.dispose) l(s, p, m, o, r, n, f, h, 0);
+                else if (1 == d.dispose) l(s, h, m, o, r, n, f, p, 0);
                 else if (2 == d.dispose) for (var y = 0; y < a; y++) o[y] = u[y];
             }
             return i;
@@ -741,51 +741,51 @@ var t = (function () {
     }
     function l(e, t, r, n, i, l, u) {
         null == u && (u = 1);
-        for (var c = n.length, d = [], f = [], h = 0; h < c; h++) {
-            var p = n[h];
-            d.push([(p >>> 0) & 255, (p >>> 8) & 255, (p >>> 16) & 255, (p >>> 24) & 255]);
+        for (var c = n.length, d = [], f = [], p = 0; p < c; p++) {
+            var h = n[p];
+            d.push([(h >>> 0) & 255, (h >>> 8) & 255, (h >>> 16) & 255, (h >>> 24) & 255]);
         }
-        for (var h = 0; h < c; h++) {
+        for (var p = 0; p < c; p++) {
             for (var m = 0xffffffff, g = 0, y = 0; y < c; y++) {
-                var v = s(d[h], d[y]);
-                y != h && v < m && ((m = v), (g = y));
+                var v = s(d[p], d[y]);
+                y != p && v < m && ((m = v), (g = y));
             }
             var b = Math.sqrt(m) / 2;
-            f[h] = ~~(b * b);
+            f[p] = ~~(b * b);
         }
         for (
             var _ = new Uint32Array(i.buffer),
                 w = new Int16Array(t * r * 4),
                 E = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5],
-                h = 0;
-            h < E.length;
-            h++
+                p = 0;
+            p < E.length;
+            p++
         )
-            E[h] = 255 * (-0.5 + (E[h] + 0.5) / 16);
+            E[p] = 255 * (-0.5 + (E[p] + 0.5) / 16);
         for (var x = 0; x < r; x++)
             for (var T = 0; T < t; T++) {
                 var C,
-                    h = (x * t + T) * 4;
+                    p = (x * t + T) * 4;
                 if (2 != u)
-                    C = [o(e[h] + w[h]), o(e[h + 1] + w[h + 1]), o(e[h + 2] + w[h + 2]), o(e[h + 3] + w[h + 3])];
+                    C = [o(e[p] + w[p]), o(e[p + 1] + w[p + 1]), o(e[p + 2] + w[p + 2]), o(e[p + 3] + w[p + 3])];
                 else {
                     var v = E[(3 & x) * 4 + (3 & T)];
-                    C = [o(e[h] + v), o(e[h + 1] + v), o(e[h + 2] + v), o(e[h + 3] + v)];
+                    C = [o(e[p] + v), o(e[p + 1] + v), o(e[p + 2] + v), o(e[p + 3] + v)];
                 }
-                for (var g = 0, P = 0xffffff, y = 0; y < c; y++) {
-                    var S = s(C, d[y]);
-                    S < P && ((P = S), (g = y));
+                for (var g = 0, S = 0xffffff, y = 0; y < c; y++) {
+                    var P = s(C, d[y]);
+                    P < S && ((S = P), (g = y));
                 }
                 var k = d[g],
-                    A = [C[0] - k[0], C[1] - k[1], C[2] - k[2], C[3] - k[3]];
+                    M = [C[0] - k[0], C[1] - k[1], C[2] - k[2], C[3] - k[3]];
                 (1 == u &&
-                    (T != t - 1 && a(A, w, h + 4, 7),
+                    (T != t - 1 && a(M, w, p + 4, 7),
                     x != r - 1 &&
-                        (0 != T && a(A, w, h + 4 * t - 4, 3),
-                        a(A, w, h + 4 * t, 5),
-                        T != t - 1 && a(A, w, h + 4 * t + 4, 1))),
-                    (l[h >> 2] = g),
-                    (_[h >> 2] = n[g]));
+                        (0 != T && a(M, w, p + 4 * t - 4, 3),
+                        a(M, w, p + 4 * t, 5),
+                        T != t - 1 && a(M, w, p + 4 * t + 4, 1))),
+                    (l[p >> 2] = g),
+                    (_[p >> 2] = n[g]));
             }
     }
     function u(e, t, n, a, o) {
@@ -796,21 +796,21 @@ var t = (function () {
             c = r.writeUshort,
             d = r.writeASCII,
             f = 8,
-            h = e.frames.length > 1,
-            p = !1,
-            m = 33 + 20 * !!h;
+            p = e.frames.length > 1,
+            h = !1,
+            m = 33 + 20 * !!p;
         if (
             (null != o.sRGB && (m += 13),
             null != o.pHYs && (m += 21),
             null != o.iCCP && (m += 21 + (s = pako.deflate(o.iCCP)).length + 4),
             3 == e.ctype)
         ) {
-            for (var g = e.plte.length, y = 0; y < g; y++) e.plte[y] >>> 24 != 255 && (p = !0);
-            m += 8 + 3 * g + 4 + (p ? 8 + +g + 4 : 0);
+            for (var g = e.plte.length, y = 0; y < g; y++) e.plte[y] >>> 24 != 255 && (h = !0);
+            m += 8 + 3 * g + 4 + (h ? 8 + +g + 4 : 0);
         }
         for (var v = 0; v < e.frames.length; v++) {
             var b = e.frames[v];
-            (h && (m += 38), (m += b.cimg.length + 12), 0 != v && (m += 4));
+            (p && (m += 38), (m += b.cimg.length + 12), 0 != v && (m += 4));
         }
         for (var _ = new Uint8Array((m += 12)), w = [137, 80, 78, 71, 13, 10, 26, 10], y = 0; y < 8; y++) _[y] = w[y];
         if (
@@ -848,7 +848,7 @@ var t = (function () {
                 (_[(f += 4)] = o.pHYs[2]),
                 u(_, ++f, l(_, f - 13, 13)),
                 (f += 4)),
-            h &&
+            p &&
                 (u(_, f, 8),
                 d(_, (f += 4), "acTL"),
                 u(_, (f += 4), e.frames.length),
@@ -863,11 +863,11 @@ var t = (function () {
                 var x = 3 * y,
                     T = e.plte[y],
                     C = 255 & T,
-                    P = (T >>> 8) & 255,
-                    S = (T >>> 16) & 255;
-                ((_[f + x + 0] = C), (_[f + x + 1] = P), (_[f + x + 2] = S));
+                    S = (T >>> 8) & 255,
+                    P = (T >>> 16) & 255;
+                ((_[f + x + 0] = C), (_[f + x + 1] = S), (_[f + x + 2] = P));
             }
-            if ((u(_, (f += 3 * g), l(_, f - 3 * g - 4, 3 * g + 4)), (f += 4), p)) {
+            if ((u(_, (f += 3 * g), l(_, f - 3 * g - 4, 3 * g + 4)), (f += 4), h)) {
                 (u(_, f, g), d(_, (f += 4), "tRNS"), (f += 4));
                 for (var y = 0; y < g; y++) _[f + y] = (e.plte[y] >>> 24) & 255;
                 (u(_, (f += g), l(_, f - g - 4, g + 4)), (f += 4));
@@ -875,7 +875,7 @@ var t = (function () {
         }
         for (var k = 0, v = 0; v < e.frames.length; v++) {
             var b = e.frames[v];
-            h &&
+            p &&
                 (u(_, f, 26),
                 d(_, (f += 4), "fcTL"),
                 u(_, (f += 4), k++),
@@ -889,15 +889,15 @@ var t = (function () {
                 (_[++f] = b.blend),
                 u(_, ++f, l(_, f - 30, 30)),
                 (f += 4));
-            var A = b.cimg,
-                g = A.length;
+            var M = b.cimg,
+                g = M.length;
             u(_, f, g + 4 * (0 != v));
-            var M = (f += 4);
+            var A = (f += 4);
             (d(_, f, 0 == v ? "IDAT" : "fdAT"),
                 (f += 4),
                 0 != v && (u(_, f, k++), (f += 4)),
-                _.set(A, f),
-                u(_, (f += g), l(_, M, f - M)),
+                _.set(M, f),
+                u(_, (f += g), l(_, A, f - A)),
                 (f += 4));
         }
         return (u(_, f, 0), d(_, (f += 4), "IEND"), u(_, (f += 4), l(_, f - 4, 4)), (f += 4), _.buffer);
@@ -910,7 +910,7 @@ var t = (function () {
             a.cimg = (function (e, t, r, i, a, o, s) {
                 var l = [],
                     u = [0, 1, 2, 3, 4];
-                (-1 != o ? (u = [o]) : (t * i > 5e5 || 1 == r) && (u = [0]), s && (h = { level: 0 }));
+                (-1 != o ? (u = [o]) : (t * i > 5e5 || 1 == r) && (u = [0]), s && (p = { level: 0 }));
                 var c = a.length > 1e7 && null != window.UZIP ? window.UZIP : pako;
                 Date.now();
                 for (var d = 0; d < u.length; d++) {
@@ -949,10 +949,10 @@ var t = (function () {
                                 }
                             }
                         })(a, e, f, i, r, u[d]);
-                    l.push(c.deflate(a, h));
+                    l.push(c.deflate(a, p));
                 }
-                for (var h, p, m = 1e9, d = 0; d < l.length; d++) l[d].length < m && ((p = d), (m = l[d].length));
-                return l[p];
+                for (var p, h, m = 1e9, d = 0; d < l.length; d++) l[d].length < m && ((h = d), (m = l[d].length));
+                return l[h];
             })(a.img, o, a.bpp, a.bpl, s, t, r);
         }
     }
@@ -969,7 +969,7 @@ var t = (function () {
                     var u,
                         c = new Uint8Array(t[l]),
                         d = new Uint32Array(c.buffer),
-                        p = 0,
+                        h = 0,
                         m = 0,
                         g = r,
                         y = n,
@@ -984,36 +984,36 @@ var t = (function () {
                                 var x = new Uint8Array(t[l - 1 - E]),
                                     T = new Uint32Array(t[l - 1 - E]),
                                     C = r,
-                                    P = n,
-                                    S = -1,
+                                    S = n,
+                                    P = -1,
                                     k = -1,
-                                    A = 0;
-                                A < n;
-                                A++
+                                    M = 0;
+                                M < n;
+                                M++
                             )
-                                for (var M = 0; M < r; M++) {
-                                    var R = A * r + M;
+                                for (var A = 0; A < r; A++) {
+                                    var R = M * r + A;
                                     d[R] != T[R] &&
-                                        (M < C && (C = M), M > S && (S = M), A < P && (P = A), A > k && (k = A));
+                                        (A < C && (C = A), A > P && (P = A), M < S && (S = M), M > k && (k = M));
                                 }
-                            (-1 == S && (C = P = S = k = 0), a && ((1 & C) == 1 && C--, (1 & P) == 1 && P--));
-                            var O = (S - C + 1) * (k - P + 1);
-                            O < w && ((w = O), (_ = E), (p = C), (m = P), (g = S - C + 1), (y = k - P + 1));
+                            (-1 == P && (C = S = P = k = 0), a && ((1 & C) == 1 && C--, (1 & S) == 1 && S--));
+                            var I = (P - C + 1) * (k - S + 1);
+                            I < w && ((w = I), (_ = E), (h = C), (m = S), (g = P - C + 1), (y = k - S + 1));
                         }
                         var x = new Uint8Array(t[l - 1 - _]);
                         (1 == _ && (s[l - 1].dispose = 2),
-                            e(x, r, n, (u = new Uint8Array(g * y * 4)), g, y, -p, -m, 0),
-                            1 == (v = +!!e(c, r, n, u, g, y, -p, -m, 3))
-                                ? h(c, r, n, u, { x: p, y: m, width: g, height: y })
-                                : e(c, r, n, u, g, y, -p, -m, 0));
+                            e(x, r, n, (u = new Uint8Array(g * y * 4)), g, y, -h, -m, 0),
+                            1 == (v = +!!e(c, r, n, u, g, y, -h, -m, 3))
+                                ? p(c, r, n, u, { x: h, y: m, width: g, height: y })
+                                : e(c, r, n, u, g, y, -h, -m, 0));
                     } else u = c.slice(0);
-                    s.push({ rect: { x: p, y: m, width: g, height: y }, img: u, blend: v, dispose: 0 });
+                    s.push({ rect: { x: h, y: m, width: g, height: y }, img: u, blend: v, dispose: 0 });
                 }
                 if (i)
                     for (var l = 0; l < s.length; l++) {
-                        var I = s[l];
-                        if (1 != I.blend) {
-                            var D = I.rect,
+                        var O = s[l];
+                        if (1 != O.blend) {
+                            var D = O.rect,
                                 L = s[l - 1].rect,
                                 N = Math.min(D.x, L.x),
                                 F = Math.min(D.y, L.y),
@@ -1028,18 +1028,18 @@ var t = (function () {
                     }
                 if (1 != t.length)
                     for (var R = 0; R < s.length; R++) {
-                        var I = s[R];
-                        (I.rect.width, I.rect.height);
+                        var O = s[R];
+                        (O.rect.width, O.rect.height);
                     }
                 return s;
             })(t, r, n, o, s, u),
             C = {},
-            P = [],
-            S = [];
+            S = [],
+            P = [];
         if (0 != i) {
             for (var k = [], E = 0; E < T.length; E++) k.push(T[E].img.buffer);
             for (
-                var A = p(
+                var M = h(
                         (function (e) {
                             for (var t = 0, r = 0; r < e.length; r++) t += e[r].byteLength;
                             for (var n = new Uint8Array(t), i = 0, r = 0; r < e.length; r++) {
@@ -1061,17 +1061,17 @@ var t = (function () {
                         i,
                     ),
                     E = 0;
-                E < A.plte.length;
+                E < M.plte.length;
                 E++
             )
-                P.push(A.plte[E].est.rgba);
-            for (var M = 0, E = 0; E < T.length; E++) {
+                S.push(M.plte[E].est.rgba);
+            for (var A = 0, E = 0; E < T.length; E++) {
                 var R = T[E],
-                    O = R.img.length,
-                    I = new Uint8Array(A.inds.buffer, M >> 2, O >> 2);
-                S.push(I);
-                var D = new Uint8Array(A.abuf, M, O);
-                (m && l(R.img, R.rect.width, R.rect.height, P, D, I), R.img.set(D), (M += O));
+                    I = R.img.length,
+                    O = new Uint8Array(M.inds.buffer, A >> 2, I >> 2);
+                P.push(O);
+                var D = new Uint8Array(M.abuf, A, I);
+                (m && l(R.img, R.rect.width, R.rect.height, S, D, O), R.img.set(D), (A += I));
             }
         } else
             for (var b = 0; b < T.length; b++) {
@@ -1079,20 +1079,20 @@ var t = (function () {
                     L = new Uint32Array(R.img.buffer),
                     N = R.rect.width,
                     w = L.length,
-                    I = new Uint8Array(w);
-                S.push(I);
+                    O = new Uint8Array(w);
+                P.push(O);
                 for (var E = 0; E < w; E++) {
                     var F = L[E];
-                    if (0 != E && F == L[E - 1]) I[E] = I[E - 1];
-                    else if (E > N && F == L[E - N]) I[E] = I[E - N];
+                    if (0 != E && F == L[E - 1]) O[E] = O[E - 1];
+                    else if (E > N && F == L[E - N]) O[E] = O[E - N];
                     else {
                         var j = C[F];
-                        if (null == j && ((C[F] = j = P.length), P.push(F), P.length >= 300)) break;
-                        I[E] = j;
+                        if (null == j && ((C[F] = j = S.length), S.push(F), S.length >= 300)) break;
+                        O[E] = j;
                     }
                 }
             }
-        var V = P.length;
+        var V = S.length;
         V <= 256 && !1 == d && (y = Math.max((y = V <= 2 ? 1 : V <= 4 ? 2 : V <= 16 ? 4 : 8), c));
         for (var b = 0; b < T.length; b++) {
             var R = T[b],
@@ -1100,29 +1100,29 @@ var t = (function () {
                 B = R.rect.height,
                 U = R.img;
             new Uint32Array(U.buffer);
-            var $ = 4 * N,
-                W = 4;
+            var W = 4 * N,
+                $ = 4;
             if (V <= 256 && !1 == d) {
-                for (var H = new Uint8Array(($ = Math.ceil((y * N) / 8)) * B), z = S[b], K = 0; K < B; K++) {
-                    var E = K * $,
-                        G = K * N;
-                    if (8 == y) for (var Y = 0; Y < N; Y++) H[E + Y] = z[G + Y];
-                    else if (4 == y) for (var Y = 0; Y < N; Y++) H[E + (Y >> 1)] |= z[G + Y] << (4 - (1 & Y) * 4);
-                    else if (2 == y) for (var Y = 0; Y < N; Y++) H[E + (Y >> 2)] |= z[G + Y] << (6 - (3 & Y) * 2);
-                    else if (1 == y) for (var Y = 0; Y < N; Y++) H[E + (Y >> 3)] |= z[G + Y] << (7 - (7 & Y) * 1);
+                for (var H = new Uint8Array((W = Math.ceil((y * N) / 8)) * B), K = P[b], z = 0; z < B; z++) {
+                    var E = z * W,
+                        Y = z * N;
+                    if (8 == y) for (var G = 0; G < N; G++) H[E + G] = K[Y + G];
+                    else if (4 == y) for (var G = 0; G < N; G++) H[E + (G >> 1)] |= K[Y + G] << (4 - (1 & G) * 4);
+                    else if (2 == y) for (var G = 0; G < N; G++) H[E + (G >> 2)] |= K[Y + G] << (6 - (3 & G) * 2);
+                    else if (1 == y) for (var G = 0; G < N; G++) H[E + (G >> 3)] |= K[Y + G] << (7 - (7 & G) * 1);
                 }
-                ((U = H), (g = 3), (W = 1));
+                ((U = H), (g = 3), ($ = 1));
             } else if (!1 == x && 1 == T.length) {
                 for (var H = new Uint8Array(N * B * 3), q = N * B, E = 0; E < q; E++) {
                     var X = 3 * E,
                         J = 4 * E;
                     ((H[X] = U[J]), (H[X + 1] = U[J + 1]), (H[X + 2] = U[J + 2]));
                 }
-                ((U = H), (g = 2), (W = 3), ($ = 3 * N));
+                ((U = H), (g = 2), ($ = 3), (W = 3 * N));
             }
-            ((R.img = U), (R.bpl = $), (R.bpp = W));
+            ((R.img = U), (R.bpl = W), (R.bpp = $));
         }
-        return { ctype: g, depth: y, plte: P, frames: T };
+        return { ctype: g, depth: y, plte: S, frames: T };
     }
     function f(t, r, n, i, a, o, s) {
         for (
@@ -1131,8 +1131,8 @@ var t = (function () {
                 c = new l(t[a - 1]),
                 d = new u(t[a - 1]),
                 f = a + 1 < t.length ? new l(t[a + 1]) : null,
-                p = new l(t[a]),
-                m = new u(p.buffer),
+                h = new l(t[a]),
+                m = new u(h.buffer),
                 g = r,
                 y = n,
                 v = -1,
@@ -1153,18 +1153,18 @@ var t = (function () {
         (-1 == v && (g = y = v = b = 0),
             s && ((1 & g) == 1 && g--, (1 & y) == 1 && y--),
             (o = { x: g, y: y, width: v - g + 1, height: b - y + 1 }));
-        var P = i[a];
-        ((P.rect = o),
-            (P.blend = 1),
-            (P.img = new Uint8Array(o.width * o.height * 4)),
+        var S = i[a];
+        ((S.rect = o),
+            (S.blend = 1),
+            (S.img = new Uint8Array(o.width * o.height * 4)),
             0 == i[a - 1].dispose
-                ? (e(c, r, n, P.img, o.width, o.height, -o.x, -o.y, 0), h(p, r, n, P.img, o))
-                : e(p, r, n, P.img, o.width, o.height, -o.x, -o.y, 0));
+                ? (e(c, r, n, S.img, o.width, o.height, -o.x, -o.y, 0), p(h, r, n, S.img, o))
+                : e(h, r, n, S.img, o.width, o.height, -o.x, -o.y, 0));
     }
-    function h(t, r, n, i, a) {
+    function p(t, r, n, i, a) {
         e(t, r, n, i, a.width, a.height, -a.x, -a.y, 2);
     }
-    function p(e, t, r) {
+    function h(e, t, r) {
         Date.now();
         for (
             var n = new Uint8Array(e),
@@ -1181,33 +1181,33 @@ var t = (function () {
             f++
         )
             c[f] = l[f].est.rgba;
-        var h,
-            p = n.length,
-            _ = new Uint8Array(p >> 2);
+        var p,
+            h = n.length,
+            _ = new Uint8Array(h >> 2);
         if (u <= 60) (g(n, _, d), m(_, a, c));
         else if (n.length < 32e6)
-            for (var f = 0; f < p; f += 4) {
+            for (var f = 0; f < h; f += 4) {
                 var w = n[f] * (1 / 255),
                     E = n[f + 1] * (1 / 255),
                     x = n[f + 2] * (1 / 255),
                     T = n[f + 3] * (1 / 255);
-                ((h = v(s, w, E, x, T)), (_[f >> 2] = h.ind), (a[f >> 2] = h.est.rgba));
+                ((p = v(s, w, E, x, T)), (_[f >> 2] = p.ind), (a[f >> 2] = p.est.rgba));
             }
         else
-            for (var f = 0; f < p; f += 4) {
+            for (var f = 0; f < h; f += 4) {
                 var w = n[f] * (1 / 255),
                     E = n[f + 1] * (1 / 255),
                     x = n[f + 2] * (1 / 255),
                     T = n[f + 3] * (1 / 255);
-                for (h = s; h.left;) h = 0 >= b(h.est, w, E, x, T) ? h.left : h.right;
-                ((_[f >> 2] = h.ind), (a[f >> 2] = h.est.rgba));
+                for (p = s; p.left;) p = 0 >= b(p.est, w, E, x, T) ? p.left : p.right;
+                ((_[f >> 2] = p.ind), (a[f >> 2] = p.est.rgba));
             }
         if (r || n.length * u < 4e7) {
             for (var C = 1e9, f = 0; f < 10; f++) {
-                var P,
-                    S,
+                var S,
+                    P,
                     k,
-                    A =
+                    M =
                         ((function (e, t, r) {
                             for (
                                 var n = r.length >>> 2, i = new Uint32Array(4 * n), a = new Uint32Array(n), o = 0;
@@ -1223,10 +1223,10 @@ var t = (function () {
                                     (i[l + 3] += e[o + 3]));
                             }
                             for (var o = 0; o < r.length; o++) r[o] = Math.round(i[o] / a[o >>> 2]);
-                        })((P = n), (S = _), (k = d)),
-                        g(P, S, k));
-                if (A / C > 0.997) break;
-                C = A;
+                        })((S = n), (P = _), (k = d)),
+                        g(S, P, k));
+                if (M / C > 0.997) break;
+                C = M;
             }
             for (var f = 0; f < u; f++) l[f].est.rgba = c[f];
             m(_, a, c);
@@ -1238,17 +1238,17 @@ var t = (function () {
     }
     function g(e, t, r) {
         for (var n = 0, i = r.length >>> 2, a = [], o = 0; o < i; o++) {
-            for (var s = 4 * o, l = r[s], u = r[s + 1], c = r[s + 2], d = r[s + 3], f = 0, h = 1e9, p = 0; p < i; p++)
-                if (o != p) {
-                    var m = 4 * p,
+            for (var s = 4 * o, l = r[s], u = r[s + 1], c = r[s + 2], d = r[s + 3], f = 0, p = 1e9, h = 0; h < i; h++)
+                if (o != h) {
+                    var m = 4 * h,
                         g = l - r[m],
                         y = u - r[m + 1],
                         v = c - r[m + 2],
                         b = d - r[m + 3],
                         _ = g * g + y * y + v * v + b * b;
-                    _ < h && ((h = _), (f = p));
+                    _ < p && ((p = _), (f = h));
                 }
-            ((a[o] = 0.5 * Math.sqrt(h)), (a[o] = a[o] * a[o]));
+            ((a[o] = 0.5 * Math.sqrt(p)), (a[o] = a[o] * a[o]));
         }
         for (var o = 0; o < e.length; o += 4) {
             var l = e[o],
@@ -1261,14 +1261,14 @@ var t = (function () {
                 y = u - r[s + 1],
                 v = c - r[s + 2],
                 b = d - r[s + 3],
-                h = g * g + y * y + v * v + b * b;
-            if (h > a[f])
-                for (var p = 0; p < i; p++) {
-                    ((g = l - r[(s = 4 * p)]), (y = u - r[s + 1]));
+                p = g * g + y * y + v * v + b * b;
+            if (p > a[f])
+                for (var h = 0; h < i; h++) {
+                    ((g = l - r[(s = 4 * h)]), (y = u - r[s + 1]));
                     var _ = g * g + y * y + (v = c - r[s + 2]) * v + (b = d - r[s + 3]) * b;
-                    if (_ < h && ((h = _), (f = p), h < a[p])) break;
+                    if (_ < p && ((p = _), (f = h), p < a[h])) break;
                 }
-            ((t[o >>> 2] = f), (n += h));
+            ((t[o >>> 2] = f), (n += p));
         }
         return n / (e.length >>> 2);
     }
@@ -1312,7 +1312,7 @@ var t = (function () {
     }
     function v(e, t, r, n, i) {
         if (null == e.left) {
-            var a, o, s, l, u, c, d, f, h;
+            var a, o, s, l, u, c, d, f, p;
             return (
                 (a = e.est.q),
                 (o = t),
@@ -1321,16 +1321,16 @@ var t = (function () {
                 (u = i),
                 (c = o - a[0]),
                 (d = s - a[1]),
-                (e.tdst = c * c + d * d + (f = l - a[2]) * f + (h = u - a[3]) * h),
+                (e.tdst = c * c + d * d + (f = l - a[2]) * f + (p = u - a[3]) * p),
                 e
             );
         }
-        var p = b(e.est, t, r, n, i),
+        var h = b(e.est, t, r, n, i),
             m = e.left,
             g = e.right;
-        p > 0 && ((m = e.right), (g = e.left));
+        h > 0 && ((m = e.right), (g = e.left));
         var y = v(m, t, r, n, i);
-        if (y.tdst <= p * p) return y;
+        if (y.tdst <= h * h) return y;
         var _ = v(g, t, r, n, i);
         return _.tdst < y.tdst ? _ : y;
     }
@@ -1404,29 +1404,29 @@ var t = (function () {
             f = 0;
         if (0 != n)
             for (
-                var h = 0;
-                h < 16 &&
+                var p = 0;
+                p < 16 &&
                 ((c = x.multVec(u, c)),
                 (f = Math.sqrt(x.dot(c, c))),
                 (c = x.sml(1 / f, c)),
-                !(0 != h && 1e-9 > Math.abs(f - d)));
-                h++
+                !(0 != p && 1e-9 > Math.abs(f - d)));
+                p++
             )
                 d = f;
-        var p = [i * l, a * l, o * l, s * l],
-            m = x.dot(x.sml(255, p), c);
+        var h = [i * l, a * l, o * l, s * l],
+            m = x.dot(x.sml(255, h), c);
         return {
             Cov: u,
-            q: p,
+            q: h,
             e: c,
             L: d,
             eMq255: m,
-            eMq: x.dot(c, p),
+            eMq: x.dot(c, h),
             rgba:
-                ((Math.round(255 * p[3]) << 24) |
-                    (Math.round(255 * p[2]) << 16) |
-                    (Math.round(255 * p[1]) << 8) |
-                    (0 | Math.round(255 * p[0]))) >>>
+                ((Math.round(255 * h[3]) << 24) |
+                    (Math.round(255 * h[2]) << 16) |
+                    (Math.round(255 * h[1]) << 8) |
+                    (0 | Math.round(255 * h[0]))) >>>
                 0,
         };
     }
@@ -1454,10 +1454,10 @@ var t = (function () {
         (t.encodeLL = function (e, t, r, n, i, a, o, s) {
             var l = { ctype: 0 + 2 * (1 != n) + 4 * (0 != i), depth: a, frames: [] };
             Date.now();
-            for (var d = (n + i) * a, f = d * t, h = 0; h < e.length; h++)
+            for (var d = (n + i) * a, f = d * t, p = 0; p < e.length; p++)
                 l.frames.push({
                     rect: { x: 0, y: 0, width: t, height: r },
-                    img: new Uint8Array(e[h]),
+                    img: new Uint8Array(e[p]),
                     blend: 0,
                     dispose: 1,
                     bpp: Math.ceil(d / 8),
@@ -1467,7 +1467,7 @@ var t = (function () {
         }),
         (t.encode.compress = d),
         (t.encode.dither = l),
-        (t.quantize = p),
+        (t.quantize = h),
         (t.quantize.findNearest = g),
         (t.quantize.getKDtree = y),
         (t.quantize.getNearest = v));
