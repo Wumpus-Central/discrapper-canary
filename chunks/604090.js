@@ -360,51 +360,241 @@ function eo() {
 class ed {
     timestampProducer;
     keyHolders = el;
-    inCall = el;
+    voiceStateUsers = el;
     everInCall = new Set();
     open = new Map();
-    summary = { beforeJoin: eo(), afterLeave: eo() };
+    gateway = el;
+    installed = el;
+    newest = el;
+    hasNewestGroup = !0;
+    pending = el;
+    gatewayLost = new Map();
+    voiceLost = new Map();
+    timer;
+    longestDuration = 0;
+    endedByWsDrop = !1;
+    removals = new Map();
+    summary = {
+        beforeJoin: eo(),
+        afterLeave: eo(),
+        classes: { group_stall: eo(), client_execute: eo(), presence: eo(), unknown: eo() },
+    };
     constructor(e = R.TF) {
         this.timestampProducer = e;
     }
-    keyHoldersChanged(e) {
-        ((this.keyHolders = e), this.update());
+    rosterChanged(e, t, n) {
+        let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : el,
+            r = arguments.length > 4 && void 0 !== arguments[4] ? arguments[4] : {};
+        ((this.hasNewestGroup = r.hasNewestGroup ?? !0),
+            (this.pending = i),
+            (this.newest = n),
+            this.open.forEach((e, t) => {
+                ((e.installed = this.installed.has(t)),
+                    (e.detail.in_newest_group_at_end = n.has(t)),
+                    n.has(t) &&
+                        null != e.removalTransition &&
+                        ((e.removalTransition = void 0),
+                        (e.readdedAfterRemoval = !0),
+                        Object.assign(e.detail, {
+                            commit_ms: void 0,
+                            commit_callback_ms: void 0,
+                            ready_ms: void 0,
+                            execute_received_ms: void 0,
+                            execute_answered_ms: void 0,
+                        })));
+            }),
+            (this.installed = t),
+            this.keyHoldersChanged(e, r.keyLossReason ?? "reset"),
+            this.open.forEach((e, n) => {
+                e.installed = t.has(n);
+            }),
+            this.removals.forEach((t, i) => {
+                (!e.has(i) || n.has(i)) && this.removals.delete(i);
+            }));
     }
-    inCallUsersChanged(e) {
-        ((this.inCall = new Set(e)), this.inCall.forEach((e) => this.everInCall.add(e)), this.update());
+    proposalsReceived() {
+        let e = this.timestampProducer.now();
+        this.open.forEach((t) => {
+            ((t.detail.proposal_ms ??= e - t.start), t.detail.proposal_batches++);
+        });
+    }
+    removalObserved(e, t, n) {
+        this.removals.set(e, { transitionId: t, steps: { ...n } });
+        let i = this.open.get(e);
+        null != i && null == i.removalTransition && ((i.removalTransition = t), this.setSteps(i, n));
+    }
+    transitionStep(e, t) {
+        (this.removals.forEach((n) => {
+            n.transitionId === e && Object.assign(n.steps, t);
+        }),
+            this.open.forEach((n) => {
+                n.removalTransition === e && this.setSteps(n, t);
+            }));
+    }
+    setSteps(e, t) {
+        for (let n of Object.keys(t)) {
+            let i = t[n];
+            null != i && (e.detail[n] = i - e.start);
+        }
+    }
+    transitionApplied() {
+        this.open.forEach((e) => e.detail.transitions_applied++);
+    }
+    heartbeat(e) {
+        this.open.forEach((t) => {
+            t.detail.max_heartbeat_rtt_ms = Math.max(t.detail.max_heartbeat_rtt_ms, e);
+        });
+    }
+    socketDisconnected() {
+        this.endedByWsDrop = !0;
+    }
+    reset() {
+        let e = this.timestampProducer.now();
+        this.open.forEach((t, n) => this.close(n, t, e, "reset"));
+    }
+    gatewayUsersChanged(e) {
+        let t = new Set(e),
+            n = this.timestampProducer.now();
+        (this.gateway.forEach((e) => {
+            t.has(e) || this.gatewayLost.set(e, n);
+        }),
+            this.open.forEach((e, n) => {
+                t.has(n) && !this.gateway.has(n) && (e.detail.presence_returned = !0);
+            }),
+            t.forEach((e) => {
+                (this.gatewayLost.delete(e), this.everInCall.add(e));
+            }),
+            (this.gateway = t),
+            this.update());
+    }
+    keyHoldersChanged(e) {
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "reset";
+        ((this.keyHolders = e), this.update(t));
+    }
+    voiceStateUsersChanged(e) {
+        let t = new Set(e),
+            n = this.timestampProducer.now();
+        (this.voiceStateUsers.forEach((e) => {
+            t.has(e) || this.voiceLost.set(e, n);
+        }),
+            t.forEach((e) => this.voiceLost.delete(e)),
+            (this.voiceStateUsers = t),
+            this.voiceStateUsers.forEach((e) => this.everInCall.add(e)),
+            this.update());
     }
     finish() {
         let e = this.timestampProducer.now();
-        return (this.open.forEach((t, n) => this.close(n, t, e)), this.summary);
+        return (this.open.forEach((t, n) => this.close(n, t, e, "session_end")), this.summary);
+    }
+    isPresent(e) {
+        return this.voiceStateUsers.has(e) || this.gateway.has(e);
     }
     update() {
-        let e = this.timestampProducer.now();
-        (this.open.forEach((t, n) => {
-            (!this.keyHolders.has(n) || this.inCall.has(n)) && this.close(n, t, e);
-        }),
-            this.keyHolders.forEach((t) => {
-                this.inCall.has(t) ||
-                    this.open.has(t) ||
-                    this.open.set(t, { start: e, afterLeave: this.everInCall.has(t) });
-            }));
+        let e = arguments.length > 0 && void 0 !== arguments[0] ? arguments[0] : "reset",
+            t = this.timestampProducer.now();
+        if (
+            (this.open.forEach((n, i) => {
+                (!this.keyHolders.has(i) || this.isPresent(i)) &&
+                    this.close(i, n, t, this.isPresent(i) ? "presence_returned" : e);
+            }),
+            this.keyHolders.forEach((e) => {
+                if (!this.isPresent(e) && !this.open.has(e)) {
+                    let n = this.everInCall.has(e),
+                        i = this.gatewayLost.get(e),
+                        r = this.voiceLost.get(e);
+                    this.open.set(e, {
+                        start: t,
+                        afterLeave: n,
+                        installed: this.installed.has(e),
+                        detail: {
+                            class: "unknown",
+                            direction: n ? "after_leave" : "before_join",
+                            proposal_batches: 0,
+                            key_source: this.installed.has(e)
+                                ? "installed"
+                                : this.pending.has(e)
+                                  ? "pending_execute"
+                                  : "newest_group",
+                            presence_first_lost:
+                                null == r || null == i ? void 0 : r === i ? "both" : r < i ? "voice_state" : "gateway",
+                            presence_lost_gap_ms: null != r && null != i ? Math.abs(r - i) : void 0,
+                            presence_returned: !1,
+                            in_newest_group_at_end: this.newest.has(e),
+                            transitions_applied: 0,
+                            ended_by_ws_drop: !1,
+                            max_heartbeat_rtt_ms: 0,
+                            max_event_loop_lag_ms: 0,
+                            end_reason: "session_end",
+                        },
+                    });
+                    let a = this.removals.get(e),
+                        s = this.open.get(e);
+                    null != a && ((s.removalTransition = a.transitionId), this.setSteps(s, a.steps));
+                }
+            }),
+            this.open.size > 0 && null == this.timer)
+        ) {
+            let e = t + 1e3;
+            this.timer = setInterval(() => {
+                let t = this.timestampProducer.now();
+                (this.open.forEach((n) => {
+                    n.detail.max_event_loop_lag_ms = Math.max(n.detail.max_event_loop_lag_ms, t - e);
+                }),
+                    (e = t + 1e3));
+            }, 1e3);
+        }
     }
-    close(e, t, n) {
-        this.open.delete(e);
-        let i = t.afterLeave ? this.summary.afterLeave : this.summary.beforeJoin,
-            r = n - t.start;
-        (i.count++, (i.totalDuration += r), (i.maxDuration = Math.max(i.maxDuration, r)));
+    close(e, t, n, i) {
+        ((t.detail.class = this.hasNewestGroup
+            ? (function (e, t, n) {
+                  let i = arguments.length > 3 && void 0 !== arguments[3] ? arguments[3] : 0,
+                      r = arguments.length > 4 ? arguments[4] : void 0;
+                  if (e && n) return "unknown";
+                  if (!e && n && r?.commitMs != null && (r.commitMs >= 0 || t)) {
+                      let e = Math.max(0, r.commitMs),
+                          t = Math.max(0, (r.executeAnsweredMs ?? r.endMs) - e);
+                      return e > t ? (i > 0 ? "group_stall" : "presence") : "client_execute";
+                  }
+                  return e && i > 0 ? "group_stall" : e ? "presence" : "unknown";
+              })(
+                  this.newest.has(e),
+                  t.installed,
+                  null != t.removalTransition || !0 === t.readdedAfterRemoval,
+                  t.detail.proposal_batches,
+                  { commitMs: t.detail.commit_ms, executeAnsweredMs: t.detail.execute_answered_ms, endMs: n - t.start },
+              )
+            : "unknown"),
+            this.open.delete(e));
+        let r = t.afterLeave ? this.summary.afterLeave : this.summary.beforeJoin,
+            a = n - t.start;
+        if (
+            (r.count++,
+            (r.totalDuration += a),
+            (r.maxDuration = Math.max(r.maxDuration, a)),
+            (t.detail.end_reason = i),
+            (t.detail.ended_by_ws_drop = "session_end" === i && this.endedByWsDrop),
+            (t.detail.presence_returned ||= "presence_returned" === i),
+            a > 5e3)
+        ) {
+            let e = this.summary.classes[t.detail.class];
+            (e.count++,
+                (e.totalDuration += a),
+                (e.maxDuration = Math.max(e.maxDuration, a)),
+                a > this.longestDuration && ((this.longestDuration = a), (this.summary.longest = { ...t.detail })));
+        }
+        0 === this.open.size && null != this.timer && (clearInterval(this.timer), (this.timer = void 0));
     }
 }
 n(775443);
 let eu = new Set();
 class ec {
     lastSeq = 0;
-    groups = [{ seq: 0, members: eu }];
+    groups = [{ seq: 0, members: eu, hasGroup: !1 }];
     pendingExecutes = new Set();
     installedSeq = 0;
     keyHolders = eu;
     mlsReset() {
-        return (this.addGroup(++this.lastSeq, eu), this.recomputeKeyHolders());
+        return (this.addGroup(++this.lastSeq, eu, !1), this.recomputeKeyHolders());
     }
     mlsMessageSubmitted() {
         return { seq: ++this.lastSeq };
@@ -430,11 +620,21 @@ class ec {
     }
     reset() {
         return (
-            this.addGroup(++this.lastSeq, eu),
+            this.addGroup(++this.lastSeq, eu, !1),
             this.install(this.lastSeq),
             this.pendingExecutes.clear(),
             this.recomputeKeyHolders()
         );
+    }
+    getPendingExecuteUsers() {
+        let e = new Set();
+        return (this.upcomingExecutes().forEach((t) => this.keyAt(t.seq).forEach((t) => e.add(t))), e);
+    }
+    hasNewestGroup() {
+        return this.groups[this.groups.length - 1].hasGroup;
+    }
+    getNewestGroupUsers() {
+        return this.keyAt(this.lastSeq);
     }
     getInstalledUsers() {
         return this.keyAt(this.installedSeq);
@@ -443,11 +643,12 @@ class ec {
         return this.keyHolders;
     }
     addGroup(e, t) {
+        let n = !(arguments.length > 2) || void 0 === arguments[2] || arguments[2];
         if (e < this.groups[0].seq) return;
-        let n = this.groups.findIndex((t) => t.seq >= e);
-        -1 === n
-            ? this.groups.push({ seq: e, members: t })
-            : this.groups.splice(n, +(this.groups[n].seq === e), { seq: e, members: t });
+        let i = this.groups.findIndex((t) => t.seq >= e);
+        -1 === i
+            ? this.groups.push({ seq: e, members: t, hasGroup: n })
+            : this.groups.splice(i, +(this.groups[i].seq === e), { seq: e, members: t, hasGroup: n });
     }
     install(e) {
         ((this.installedSeq = Math.max(this.installedSeq, e)), this.prune());
@@ -4375,7 +4576,10 @@ class nE extends C.A {
             }));
     }
     _handleDisconnect(e, t, n, i) {
-        (this.logger.info(`Disconnected from RTC server, clean: ${t}, code: ${n}, reason: ${i}, state: ${this.state}`),
+        (null != e && "Force Close" !== i && this._daveKeyHolderLingerTracker.socketDisconnected(),
+            this.logger.info(
+                `Disconnected from RTC server, clean: ${t}, code: ${n}, reason: ${i}, state: ${this.state}`,
+            ),
             t ||
                 !this._connecting ||
                 this._encountered_socket_failure ||
@@ -4470,6 +4674,7 @@ class nE extends C.A {
             (this._secureFramesLastExecutedTransitionId = void 0),
             this._daveJoinTimer.socketLost(),
             (this._daveRecipientTracker = new eI()),
+            this._daveKeyHolderLingerTracker.finish(),
             (this._daveKeyHolderLingerTracker = new ed()),
             (this._davePassthroughInit = !1),
             (this._daveRecipientsActive = !1),
@@ -5174,6 +5379,7 @@ class nE extends C.A {
             }),
             c.on(O.yq.MLSFailure, this._handleMLSFailure.bind(this)),
             c.setRemoteVideoSinkWants(this._remoteVideoSinkWants),
+            this._daveKeyHolderLingerTracker.reset(),
             this._updateDaveKeyHolders(this._daveKeyHolderRoster.reset()),
             (this._connection = c),
             (this._hasCodecs = !1),
@@ -5378,7 +5584,7 @@ class nE extends C.A {
         }
     }
     _handleControlPing(e) {
-        eO.Ay.supports(Q.O5.NATIVE_PING) || this._handlePing(e);
+        (this._daveKeyHolderLingerTracker.heartbeat(e), eO.Ay.supports(Q.O5.NATIVE_PING) || this._handlePing(e));
     }
     _handlePing(e) {
         if (void 0 !== e) {
@@ -5601,55 +5807,72 @@ class nE extends C.A {
         null !== t && 0 !== t.length && this._connection?.setBandwidthEstimationExperiments(t);
     }
     _trackSecureFrameTransition(e) {
-        let t = this._secureFramesTransitionStates.get(e);
-        if (null == t) return;
-        let n = this._secureFramesTransitionStates.size;
-        function i(e, t) {
+        let t = arguments.length > 1 && void 0 !== arguments[1] && arguments[1],
+            n = this._secureFramesTransitionStates.get(e);
+        if (
+            null == n ||
+            (!t &&
+                0 !== e &&
+                (null == n.executeFinishedTime ||
+                    !0 === n.executeAnswerPending ||
+                    (null != n.commitReceivedTime && null == n.commitFinishedTime) ||
+                    (null != n.welcomeReceivedTime && null == n.welcomeFinishedTime) ||
+                    (null != n.prepareReceivedTime &&
+                        null == n.prepareFinishedTime &&
+                        !0 !== n.prepareError &&
+                        null == n.commitFinishedTime &&
+                        null == n.welcomeFinishedTime)))
+        )
+            return;
+        let i = this._secureFramesTransitionStates.size;
+        function r(e, t) {
             return null != e && null != t ? e - t : void 0;
         }
         this._secureFramesTransitionStates.delete(e);
-        let r = this._daveJoinTimer.report(e);
+        let a = this._daveJoinTimer.report(e);
         ez.default.track(e8.HAw.SECURE_FRAMES_TRANSITION, {
             ...this._getAnalyticsProperties(),
             media_session_id: this.getMediaSessionId(),
             parent_media_session_id: this.parentMediaSessionId,
             sender_user_id: this.userId,
             transition_id: e,
-            protocol_version: t.protocolVersion,
-            start_to_init_duration: i(t.initReceivedTime, this._connectStartTime),
-            init_duration: i(t.initFinishedTime, t.initReceivedTime),
-            first_proposals_duration: i(t.firstProposalsFinishedTime, t.firstProposalsReceivedTime),
-            last_proposals_duration: i(t.lastProposalsFinishedTime, t.lastProposalsReceivedTime),
-            duration_between_proposals: i(t.lastProposalsReceivedTime, t.firstProposalsReceivedTime),
-            total_proposals_size: t.totalProposalsSize,
-            total_commit_welcome_size: t.totalCommitWelcomeSize,
-            welcome_wait_duration: i(t.welcomeReceivedTime, t.initFinishedTime),
-            welcome_duration: i(t.welcomeFinishedTime, t.welcomeReceivedTime),
-            welcome_size: t.welcomeSize,
-            welcome_error: t.welcomeError,
-            commit_wait_duration: i(t.commitReceivedTime, t.lastProposalsFinishedTime),
-            commit_duration: i(t.commitFinishedTime, t.commitReceivedTime),
-            commit_size: t.commitSize,
-            commit_error: t.commitError,
-            prepare_wait_duration: i(t.prepareReceivedTime, this._secureFramesLastBecameAloneTime),
-            prepare_duration: i(t.prepareFinishedTime, t.prepareReceivedTime),
-            execute_wait_duration: i(t.executeReceivedTime, t.readyTime),
-            execute_duration: i(t.executeFinishedTime, t.executeReceivedTime),
-            execute_error: t.executeError,
-            incomplete: t.incomplete,
-            active_transition_count: n,
-            time_since_creation: (0, R.tB)() - t.creationTime,
-            users_added_count: t.usersAdded,
-            users_removed_count: t.usersRemoved,
-            roster_size_after: t.rosterSizeAfter,
-            init_to_finish_duration: i(t.executeFinishedTime, t.initReceivedTime),
-            alone_wait_duration: r.aloneWaitDuration,
-            time_to_dave_group_excluding_wait: r.timeToDaveGroup,
+            protocol_version: n.protocolVersion,
+            start_to_init_duration: r(n.initReceivedTime, this._connectStartTime),
+            init_duration: r(n.initFinishedTime, n.initReceivedTime),
+            first_proposals_duration: r(n.firstProposalsFinishedTime, n.firstProposalsReceivedTime),
+            last_proposals_duration: r(n.lastProposalsFinishedTime, n.lastProposalsReceivedTime),
+            duration_between_proposals: r(n.lastProposalsReceivedTime, n.firstProposalsReceivedTime),
+            total_proposals_size: n.totalProposalsSize,
+            total_commit_welcome_size: n.totalCommitWelcomeSize,
+            welcome_wait_duration: r(n.welcomeReceivedTime, n.initFinishedTime),
+            welcome_duration: r(n.welcomeFinishedTime, n.welcomeReceivedTime),
+            welcome_size: n.welcomeSize,
+            welcome_error: n.welcomeError,
+            commit_wait_duration: r(n.commitReceivedTime, n.lastProposalsFinishedTime),
+            commit_duration: r(n.commitFinishedTime, n.commitReceivedTime),
+            commit_size: n.commitSize,
+            commit_error: n.commitError,
+            prepare_wait_duration: r(n.prepareReceivedTime, this._secureFramesLastBecameAloneTime),
+            prepare_duration: r(n.prepareFinishedTime, n.prepareReceivedTime),
+            execute_wait_duration: r(n.executeReceivedTime, n.readyTime),
+            execute_duration: r(n.executeFinishedTime, n.executeReceivedTime),
+            execute_error: n.executeError,
+            execute_before_commit: null != n.commitReceivedTime ? n.executeBeforeCommit : void 0,
+            execute_answer_duration: n.executeAnswerDuration,
+            incomplete: n.incomplete,
+            active_transition_count: i,
+            time_since_creation: (0, R.tB)() - n.creationTime,
+            users_added_count: n.usersAdded,
+            users_removed_count: n.usersRemoved,
+            roster_size_after: n.rosterSizeAfter,
+            init_to_finish_duration: r(n.executeFinishedTime, n.initReceivedTime),
+            alone_wait_duration: a.aloneWaitDuration,
+            time_to_dave_group_excluding_wait: a.timeToDaveGroup,
         });
     }
     _trackRemainingSecureFrameTransitions() {
         this._secureFramesTransitionStates.forEach((e, t) => {
-            ((e.incomplete = !0), this._trackSecureFrameTransition(t));
+            ((e.incomplete = !0), this._trackSecureFrameTransition(t, !0));
         });
     }
     _storeSecureFrameNextTransitionData(e) {
@@ -5717,11 +5940,18 @@ class nE extends C.A {
             a = 0,
             s = 0;
         (Object.entries(i).forEach((e) => {
-            let [t, n] = e;
-            (r.push(nl(t)),
-                null == n || 0 === n.byteLength
-                    ? (s++, this._secureFramesRosterMap.delete(nl(t)))
-                    : (a++, this._secureFramesRosterMap.set(nl(t), n)));
+            let [n, i] = e;
+            if ((r.push(nl(n)), null == i || 0 === i.byteLength)) {
+                s++;
+                let e = this._secureFramesTransitionStates.get(t);
+                (this._daveKeyHolderLingerTracker.removalObserved(nl(n), t, {
+                    commit_ms: e?.commitReceivedTime,
+                    commit_callback_ms: e?.commitFinishedTime,
+                    execute_received_ms: e?.executeReceivedTime,
+                    execute_answered_ms: e?.executeAnsweredTime,
+                }),
+                    this._secureFramesRosterMap.delete(nl(n)));
+            } else (a++, this._secureFramesRosterMap.set(nl(n), i));
         }),
             this._storeSecureFrameTransitionData(t, {
                 usersAdded: a,
@@ -5731,12 +5961,19 @@ class nE extends C.A {
             this.emit(e5.q.RosterMapUpdate, r),
             this._updateDaveKeyHolders(
                 this._daveKeyHolderRoster.mlsMessageProcessed(t, this._getSecureFramesGroupMembers(e), n),
+                0 === t ? "execute" : "reset",
             ));
     }
     _updateDaveKeyHolders(e) {
-        e &&
-            this._measuresDaveKeyHolderDisplay() &&
-            this._daveKeyHolderLingerTracker.keyHoldersChanged(this._daveKeyHolderRoster.getKeyHolders());
+        let t = arguments.length > 1 && void 0 !== arguments[1] ? arguments[1] : "reset";
+        this._measuresDaveKeyHolderDisplay() &&
+            this._daveKeyHolderLingerTracker.rosterChanged(
+                this._daveKeyHolderRoster.getKeyHolders(),
+                this._daveKeyHolderRoster.getInstalledUsers(),
+                this._daveKeyHolderRoster.getNewestGroupUsers(),
+                this._daveKeyHolderRoster.getPendingExecuteUsers(),
+                { hasNewestGroup: this._daveKeyHolderRoster.hasNewestGroup(), keyLossReason: t },
+            );
     }
     _latchIsStageChannel() {
         if (null == this._isStageChannel) {
@@ -5776,17 +6013,36 @@ class nE extends C.A {
             this._secureFramesTransitionPrepareCount++);
         let n = (0, R.tB)();
         if (!this._ensureDaveProtocolVersionAllowed(e_.TRANSITION, t, e)) return;
-        let i = this._daveKeyHolderRoster.transitionPrepareSubmitted();
-        this._connection?.prepareSecureFramesTransition(e, t, () => {
-            (this._daveRecipientTracker.transitionPrepared(e, t),
-                this._updateDaveKeyHolders(this._daveKeyHolderRoster.transitionPrepared(e, i)),
-                this._maybeSendSecureFramesTransitionReady(e),
-                this._storeSecureFrameTransitionData(e, {
-                    protocolVersion: t,
-                    prepareReceivedTime: n,
-                    prepareFinishedTime: (0, R.tB)(),
-                }));
-        });
+        this._storeSecureFrameTransitionData(e, { prepareReceivedTime: n });
+        let i = this._daveKeyHolderRoster.transitionPrepareSubmitted(),
+            r = this._connection;
+        try {
+            r?.prepareSecureFramesTransition(e, t, () => {
+                r !== this._connection ||
+                    (this._daveRecipientTracker.transitionPrepared(e, t),
+                    this._updateDaveKeyHolders(
+                        this._daveKeyHolderRoster.transitionPrepared(e, i),
+                        0 === e ? "execute" : "reset",
+                    ),
+                    this._maybeSendSecureFramesTransitionReady(e),
+                    this._secureFramesTransitionStates.has(e) &&
+                        (this._storeSecureFrameTransitionData(e, {
+                            protocolVersion: t,
+                            prepareReceivedTime: n,
+                            prepareFinishedTime: (0, R.tB)(),
+                        }),
+                        this._secureFramesTransitionStates.get(e)?.executeReceivedTime != null &&
+                            this._trackSecureFrameTransition(e)));
+            });
+        } catch (t) {
+            throw (
+                this._secureFramesTransitionStates.has(e) &&
+                    (this._storeSecureFrameTransitionData(e, { prepareError: !0 }),
+                    this._secureFramesTransitionStates.get(e)?.executeReceivedTime != null &&
+                        this._trackSecureFrameTransition(e)),
+                t
+            );
+        }
     }
     _handleSecureFramesPrepareEpoch(e, t) {
         this.logger.info(`Preparing DAVE protocol epoch: ${e}, protocol version: ${t}`);
@@ -5807,30 +6063,54 @@ class nE extends C.A {
         });
     }
     _maybeSendSecureFramesTransitionReady(e) {
-        0 !== e &&
+        if (0 !== e) {
             (this.logger.info(`Sending DAVE protocol ready for transition ID ${e}`),
-            this._socket?.secureFramesReadyForTransition(e),
-            this._storeSecureFrameTransitionData(e, { readyTime: (0, R.tB)() }));
+                this._socket?.secureFramesReadyForTransition(e));
+            let t = (0, R.tB)();
+            (this._secureFramesTransitionStates.has(e) && this._storeSecureFrameTransitionData(e, { readyTime: t }),
+                this._daveKeyHolderLingerTracker.transitionStep(e, { ready_ms: t }));
+        }
     }
     _maybeTrackPreparedTransition(e) {
-        e === this._secureFramesLastExecutedTransitionId
+        this._secureFramesTransitionStates.get(e)?.executeReceivedTime != null
             ? (this._daveJoinTimer.executed(e, !1), this._trackSecureFrameTransition(e))
             : 0 === e && this._trackSecureFrameTransition(e);
     }
     _handleSecureFramesExecuteTransition(e) {
         (this.logger.info(`Executing DAVE protocol transition: ${e}`), this._secureFramesTransitionExecuteCount++);
-        let t = (0, R.tB)(),
-            n = this._connection,
+        let t = (0, R.tB)();
+        (this._storeSecureFrameTransitionData(e, {
+            executeReceivedTime: t,
+            executeAnswerPending: !0,
+            executeBeforeCommit: this._secureFramesTransitionStates.get(e)?.commitFinishedTime == null,
+        }),
+            this._daveKeyHolderLingerTracker.transitionStep(e, { execute_received_ms: t }));
+        let n = this._connection,
             i = this._daveKeyHolderRoster.executeSubmitted(),
             r = !1;
         try {
-            n?.executeSecureFramesTransition(e, (t) => {
-                this._updateDaveKeyHolders(this._daveKeyHolderRoster.executeAnswered(e, t, i));
+            n?.executeSecureFramesTransition(e, (r) => {
+                if (n !== this._connection) return;
+                let a = (0, R.tB)();
+                (this._storeSecureFrameTransitionData(e, {
+                    executeAnswerPending: !1,
+                    executeAnsweredTime: "ignored" !== r ? a : void 0,
+                    executeAnswerDuration: "unreported" === r ? void 0 : a - t,
+                }),
+                    "applied" === r && this._daveKeyHolderLingerTracker.transitionApplied(),
+                    "ignored" !== r && this._daveKeyHolderLingerTracker.transitionStep(e, { execute_answered_ms: a }),
+                    this._updateDaveKeyHolders(
+                        this._daveKeyHolderRoster.executeAnswered(e, r, i),
+                        "ignored" !== r ? "execute" : "reset",
+                    ),
+                    this._trackSecureFrameTransition(e));
             });
         } catch (e) {
             ((r = !0), eZ.A.captureException(e));
         }
-        (null == n && this._updateDaveKeyHolders(this._daveKeyHolderRoster.executeAnswered(e, "ignored", i)),
+        (null == n &&
+            (this._storeSecureFrameTransitionData(e, { executeAnswerPending: !1 }),
+            this._updateDaveKeyHolders(this._daveKeyHolderRoster.executeAnswered(e, "ignored", i))),
             (this._secureFramesLastExecutedTransitionId = e),
             this._daveJoinTimer.executed(e, r),
             r || this._daveRecipientTracker.transitionExecuted(e),
@@ -5848,6 +6128,7 @@ class nE extends C.A {
         let n = (0, R.tB)();
         (this.logger.info("Received MLS proposals"),
             this._daveJoinTimer.proposalsReceived(this._userIds.size),
+            this._daveKeyHolderLingerTracker.proposalsReceived(),
             this._connection?.processMLSProposals(t, (i) => {
                 let r = (0, R.tB)();
                 (this.logger.info("Sending MLS commit welcome message"), e.sendMLSCommitWelcome(i));
@@ -5865,8 +6146,9 @@ class nE extends C.A {
     }
     _handleMLSPrepareCommitTransition(e, t) {
         this.logger.info(`Received MLS commit for transition ID ${e}`);
-        let n = (0, R.tB)(),
-            i = this._connection;
+        let n = (0, R.tB)();
+        this._storeSecureFrameTransitionData(e, { commitReceivedTime: n });
+        let i = this._connection;
         null != i && this._daveRecipientTracker.mlsMessageSubmitted(e);
         let r = this._daveKeyHolderRoster.mlsMessageSubmitted();
         i?.prepareMLSCommitTransition(e, t, (a, s, l) => {
@@ -5887,14 +6169,17 @@ class nE extends C.A {
                       this._maybeTrackPreparedTransition(e))
                     : (this.logger.warn(`Failed to process MLS commit for transition ID ${e}`),
                       this._daveRecipientTracker.mlsMessageProcessed(e, !1, s, []),
+                      this._secureFramesTransitionStates.get(e)?.executeReceivedTime != null &&
+                          this._trackSecureFrameTransition(e),
                       (this._mlsSessionResetStartTime = (0, R.tB)()),
                       this._flagMLSInvalidCommitWelcome(e) && this._handleSecureFramesInit(s)));
         });
     }
     _handleMLSWelcome(e, t) {
         this.logger.info(`Received MLS welcome for transition ID ${e}`);
-        let n = (0, R.tB)(),
-            i = this._connection;
+        let n = (0, R.tB)();
+        this._storeSecureFrameTransitionData(e, { welcomeReceivedTime: n });
+        let i = this._connection;
         null != i && this._daveRecipientTracker.mlsMessageSubmitted(e);
         let r = this._daveKeyHolderRoster.mlsMessageSubmitted();
         i?.processMLSWelcome(e, t, (a, s, l) => {
@@ -5914,6 +6199,8 @@ class nE extends C.A {
                       this._daveJoinTimer.joinSucceeded(e, 0 === e),
                       this._maybeTrackPreparedTransition(e))
                     : (this._daveRecipientTracker.mlsMessageProcessed(e, !1, s, []),
+                      this._secureFramesTransitionStates.get(e)?.executeReceivedTime != null &&
+                          this._trackSecureFrameTransition(e),
                       (this._mlsSessionResetStartTime = (0, R.tB)()),
                       this._flagMLSInvalidCommitWelcome(e) && this._sendMLSKeyPackage()));
         });
@@ -5928,13 +6215,15 @@ class nE extends C.A {
         this._daveRecipientsActive &&
             (this._daveRecipientTracker.voiceStateUsersChanged(this._getDaveVoiceStateUserIds()),
             this._measuresDaveKeyHolderDisplay() &&
-                this._daveKeyHolderLingerTracker.inCallUsersChanged([
+                this._daveKeyHolderLingerTracker.voiceStateUsersChanged([
                     this.userId,
                     ...Object.keys(e$.A.getVoiceStatesForChannel(this.channelId)).map(nl),
                 ]));
     };
     _updateDaveRtcMembers() {
-        this._daveRecipientsActive && this._daveRecipientTracker.connectedUsersChanged(this._userIds);
+        this._daveRecipientsActive &&
+            (this._daveRecipientTracker.connectedUsersChanged(this._userIds),
+            this._daveKeyHolderLingerTracker.gatewayUsersChanged(this._userIds));
     }
     _startDaveRecipientTracking() {
         this._daveRecipientsActive ||
@@ -5952,6 +6241,34 @@ class nE extends C.A {
                 parent_media_session_id: this.parentMediaSessionId,
                 connection_serial: this._connectionSerial,
                 stream_owner: this._isDaveStreamOwner(),
+                dave_wasm_abort_count: this._connection?.daveWasmAbortCount,
+                dave_linger_group_stall_count: t?.classes.group_stall.count,
+                dave_linger_group_stall_total_duration: t?.classes.group_stall.totalDuration,
+                dave_linger_client_execute_count: t?.classes.client_execute.count,
+                dave_linger_client_execute_total_duration: t?.classes.client_execute.totalDuration,
+                dave_linger_presence_count: t?.classes.presence.count,
+                dave_linger_presence_total_duration: t?.classes.presence.totalDuration,
+                dave_linger_unknown_count: t?.classes.unknown.count,
+                dave_linger_unknown_total_duration: t?.classes.unknown.totalDuration,
+                dave_longest_linger_proposal_ms: t?.longest?.proposal_ms,
+                dave_longest_linger_proposal_batches: t?.longest?.proposal_batches,
+                dave_longest_linger_class: t?.longest?.class,
+                dave_longest_linger_direction: t?.longest?.direction,
+                dave_longest_linger_key_source: t?.longest?.key_source,
+                dave_longest_linger_presence_first_lost: t?.longest?.presence_first_lost,
+                dave_longest_linger_presence_lost_gap_ms: t?.longest?.presence_lost_gap_ms,
+                dave_longest_linger_presence_returned: t?.longest?.presence_returned,
+                dave_longest_linger_in_newest_group_at_end: t?.longest?.in_newest_group_at_end,
+                dave_longest_linger_transitions_applied: t?.longest?.transitions_applied,
+                dave_longest_linger_commit_ms: t?.longest?.commit_ms,
+                dave_longest_linger_commit_callback_ms: t?.longest?.commit_callback_ms,
+                dave_longest_linger_ready_ms: t?.longest?.ready_ms,
+                dave_longest_linger_execute_received_ms: t?.longest?.execute_received_ms,
+                dave_longest_linger_execute_answered_ms: t?.longest?.execute_answered_ms,
+                dave_longest_linger_ended_by_ws_drop: t?.longest?.ended_by_ws_drop,
+                dave_longest_linger_max_heartbeat_rtt_ms: t?.longest?.max_heartbeat_rtt_ms,
+                dave_longest_linger_max_event_loop_lag_ms: t?.longest?.max_event_loop_lag_ms,
+                dave_longest_linger_end_reason: t?.longest?.end_reason,
                 encrypted_duration: e?.encryptedDuration,
                 mirror_uncertain_count: e?.mirrorUncertainCount,
                 linger_count: e?.lingerCount,

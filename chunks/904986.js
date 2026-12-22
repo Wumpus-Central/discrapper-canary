@@ -8,6 +8,7 @@ var i = n(464701),
     u = n(731854);
 let c = 0;
 class _ extends l.A {
+    get daveWasmAbortCount() {}
     mediaEngineConnectionId = `WebRTC-${c++}`;
     context;
     userId;

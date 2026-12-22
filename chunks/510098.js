@@ -1882,6 +1882,30 @@ class eH extends p.A {
     mlsSession;
     encryptionWorker;
     destroyed = !1;
+    wasmAbortCount = 0;
+    countedAborts = new WeakSet();
+    countWasmAbort(e) {
+        e instanceof WebAssembly.RuntimeError &&
+            !this.countedAborts.has(e) &&
+            (this.countedAborts.add(e), this.wasmAbortCount++);
+    }
+    static observe(e) {
+        return new Proxy(e, {
+            get(t, n, i) {
+                let r = Reflect.get(t, n, i);
+                return "function" != typeof r
+                    ? r
+                    : function () {
+                          for (var t = arguments.length, n = Array(t), a = 0; a < t; a++) n[a] = arguments[a];
+                          try {
+                              return Reflect.apply(r, i, n);
+                          } catch (t) {
+                              throw (e.countWasmAbort(t), t);
+                          }
+                      };
+            },
+        });
+    }
     userId;
     currentEncryptorProtocolVersion = 0;
     remoteUserIds = new Set();
@@ -1966,7 +1990,7 @@ class eH extends p.A {
             try {
                 this.mlsSession.Reset();
             } catch (e) {
-                throw (t?.(!1), e);
+                throw (this.countWasmAbort(e), t?.(!1), e);
             }
         (this.setupKeyRatchetForUser(this.userId, n, ek.ENCRYPT, t), this.onSecureFramesStateChanged());
     }
@@ -2052,7 +2076,7 @@ class eH extends p.A {
                 a instanceof ArrayBuffer ? [a] : [],
             );
         } catch (e) {
-            throw (null != r && this.answerKeyRatchet(r, !1), e);
+            throw (this.countWasmAbort(e), null != r && this.answerKeyRatchet(r, !1), e);
         }
     }
     answerKeyRatchet(e, t) {
@@ -2062,7 +2086,7 @@ class eH extends p.A {
             try {
                 n(t);
             } catch (e) {
-                this.logger.error("DAVE key ratchet callback failed", e);
+                (this.countWasmAbort(e), this.logger.error("DAVE key ratchet callback failed", e));
             }
         }
     }
@@ -2132,6 +2156,9 @@ class eZ extends e_ {
     enableAudioNack = !1;
     extensions = [];
     codecs = [];
+    get daveWasmAbortCount() {
+        return this.daveSessionManager?.wasmAbortCount ?? 0;
+    }
     daveSessionManager = null;
     streamVideoTrack = null;
     streamBudgetHealthy = !1;
@@ -2154,7 +2181,7 @@ class eZ extends e_ {
             ez() ||
             (this.logger.warn("DAVE is initialized but encoded transforms are not supported"), (t = null)),
             null != t &&
-                ((this.daveSessionManager = new eH(t, e.transientKeys, this.userId)),
+                ((this.daveSessionManager = eH.observe(new eH(t, e.transientKeys, this.userId))),
                 this.daveSessionManager.on(W.y.MLSFailure, (e, t) => {
                     this.emit(W.y.MLSFailure, e, t);
                 }),
