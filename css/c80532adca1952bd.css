@@ -51,14 +51,14 @@
 }
 
 .chat_0RN3aF {
-    gap: var(--space-4);
     min-width: 0
 }
 
 .typingIndicator_0RN3aF {
+    border-inline: 1px solid transparent;
     min-height: var(--space-24);
     min-width: 0;
-    padding-inline: var(--space-16);
+    padding-inline: calc(var(--space-12) + var(--space-6));
     -webkit-user-select: none;
     -moz-user-select: none;
     user-select: none
@@ -176,4 +176,4 @@
     margin-inline-start: var(--space-4)
 }
 
-/*# sourceMappingURL=7f6d5c6070710235.css.map*/
+/*# sourceMappingURL=c80532adca1952bd.css.map*/
