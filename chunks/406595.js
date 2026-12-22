@@ -12,9 +12,9 @@ var i = n(855986),
     f = n(287809),
     A = n(914853),
     I = n(956753),
-    m = n(652215);
-let E = Number.MAX_SAFE_INTEGER,
-    p = new l.J(
+    p = n(652215);
+let m = Number.MAX_SAFE_INTEGER,
+    E = new l.J(
         function (e) {
             return [e.tab];
         },
@@ -32,7 +32,7 @@ function T(e, t) {
     return String(e).padStart(t, "0");
 }
 function y(e) {
-    return Number.isFinite(e) ? Math.floor(N(e, 0, E)) : Date.now();
+    return Number.isFinite(e) ? Math.floor(N(e, 0, m)) : Date.now();
 }
 function v(e) {
     return e ? "0" : "1";
@@ -66,10 +66,10 @@ function L(e, t) {
         case A.x.MESSAGES:
             if (n.isDM() || n.isMultiUserDM() || n.isPrivate()) return !0;
             if (!(0, a.ke)(n.type)) return !1;
-            return d.A.can(m.xBc.READ_MESSAGE_HISTORY, n);
+            return d.A.can(p.xBc.READ_MESSAGE_HISTORY, n);
         case A.x.VOICE:
             if (!(0, a.ay)(n.type)) return !1;
-            return d.A.can(m.xBc.VIEW_CHANNEL, n);
+            return d.A.can(p.xBc.VIEW_CHANNEL, n);
         case A.x.FRIENDS:
             return !1;
         default:
@@ -98,7 +98,7 @@ function U(e) {
             T(Math.round((1 - N(t.affinityScore, 0, 1)) * 1e6), 7),
             v(t.hasMention),
             v(t.hasUnread),
-            ((n = N(t.addedTimestampMs, 0, E)), T(E - n, 16)),
+            ((n = N(t.addedTimestampMs, 0, m)), T(m - n, 16)),
             t.rowId,
         ].join("\0")),
         d
@@ -112,7 +112,7 @@ function w(e) {
         let e = (function (e, t, n) {
             var i;
             if (e !== A.x.FRIENDS || null == f.default.getUser(t) || !g.A.isFriend(t)) return null;
-            let l = (i = c.A.getStatus(t)) === m.clD.ONLINE || i === m.clD.IDLE || i === m.clD.DND,
+            let l = (i = c.A.getStatus(t)) === p.clD.ONLINE || i === p.clD.IDLE || i === p.clD.DND,
                 r = s.A.getUserAffinity(t)?.communicationProbability ?? 0,
                 a = o.A.getDMFromUserId(t),
                 { hasMention: u, hasUnread: d } = null != a ? x(a) : { hasMention: !1, hasUnread: !1 };
@@ -167,7 +167,7 @@ function P(e, t) {
 }
 function b(e) {
     let { pruneInvalid: t } = e,
-        n = new Set(p.values().map((e) => e.rowId)),
+        n = new Set(E.values().map((e) => e.rowId)),
         i = O(),
         l = !1;
     for (let e of S) {
@@ -184,27 +184,27 @@ function b(e) {
             switch ((n.delete(o), u.kind)) {
                 case "BUILT": {
                     let e = u.row,
-                        t = p.get(e.rowId);
-                    (null == t || P(t, e)) && (l = p.set(e.rowId, e) || l);
+                        t = E.get(e.rowId);
+                    (null == t || P(t, e)) && (l = E.set(e.rowId, e) || l);
                     break;
                 }
                 case "NOT_READY_YET":
-                    l = p.delete(o) || l;
+                    l = E.delete(o) || l;
                     break;
                 case "INVALID":
-                    (r.delete(s), (l = !0), (l = p.delete(o) || l));
+                    (r.delete(s), (l = !0), (l = E.delete(o) || l));
                     break;
                 default:
                     return u;
             }
         }
     }
-    for (let e of n) l = p.delete(e) || l;
+    for (let e of n) l = E.delete(e) || l;
     return l;
 }
 function G(e, t) {
     let n = R(e).delete(t),
-        i = p.delete(M(e, t));
+        i = E.delete(M(e, t));
     return n || i;
 }
 function F(e) {
@@ -212,7 +212,7 @@ function F(e) {
         r = R(t),
         s = r.get(n),
         a = M(t, n);
-    if (null == s) return p.delete(a);
+    if (null == s) return E.delete(a);
     let o = w({
         tab: t,
         targetId: n,
@@ -223,13 +223,13 @@ function F(e) {
     switch (o.kind) {
         case "BUILT": {
             let e = o.row,
-                t = p.get(e.rowId);
-            return !!(null == t || P(t, e)) && p.set(e.rowId, e);
+                t = E.get(e.rowId);
+            return !!(null == t || P(t, e)) && E.set(e.rowId, e);
         }
         case "NOT_READY_YET":
-            return p.delete(a);
+            return E.delete(a);
         case "INVALID":
-            return (i && r.delete(n), p.delete(a));
+            return (i && r.delete(n), E.delete(a));
         default:
             return o;
     }
@@ -237,13 +237,13 @@ function F(e) {
 function j(e, t) {
     let { pruneInvalid: n } = t,
         i = R(e);
-    if (0 === i.size && 0 === p.values(e).length) return !1;
+    if (0 === i.size && 0 === E.values(e).length) return !1;
     let l = O(),
         r = !1,
         s = new Set();
     for (let t of i.keys())
         (s.add(M(e, t)), (r = F({ tab: e, targetId: t, pruneInvalid: n, guildAffinityNormalizationMax: l }) || r));
-    for (let t of p.values(e)) s.has(t.rowId) || (r = p.delete(t.rowId) || r);
+    for (let t of E.values(e)) s.has(t.rowId) || (r = E.delete(t.rowId) || r);
     return r;
 }
 function k(e, t) {
@@ -276,7 +276,7 @@ class B extends i.Ay.PersistedStore {
     initialize(e) {
         (this.waitFor(o.A, u.A, d.A, c.A, h.Ay, g.A, s.A, f.default),
             (function (e) {
-                ((C = new Map()), p.clear());
+                ((C = new Map()), E.clear());
                 for (let t of S)
                     (function (e, t) {
                         let n = (function (e, t) {
@@ -313,10 +313,10 @@ class B extends i.Ay.PersistedStore {
         };
     }
     getFavoriteTargetIdsForTab(e) {
-        return [p.values(e).map((e) => e.targetId), p.version];
+        return [E.values(e).map((e) => e.targetId), E.version];
     }
     isFavorite(e, t) {
-        return [R(e).has(t), p.version];
+        return [R(e).has(t), E.version];
     }
 }
 function W(e) {
@@ -331,7 +331,7 @@ let Y = new B(
                   let t = M(e.tab, e.targetId);
                   if (!e.isFavorite) {
                       let n = R(e.tab).delete(e.targetId),
-                          i = p.delete(t);
+                          i = E.delete(t);
                       return n || i;
                   }
                   let n = y(e.addedTimestampMs ?? R(e.tab).get(e.targetId)?.addedTimestampMs ?? Date.now()),
@@ -348,15 +348,15 @@ let Y = new B(
                   switch (r.kind) {
                       case "BUILT": {
                           let e = r.row,
-                              t = p.get(e.rowId);
-                          (null == t || P(t, e)) && p.set(e.rowId, e);
+                              t = E.get(e.rowId);
+                          (null == t || P(t, e)) && E.set(e.rowId, e);
                           break;
                       }
                       case "NOT_READY_YET":
-                          p.delete(t);
+                          E.delete(t);
                           break;
                       case "INVALID":
-                          (i.delete(e.targetId), p.delete(t));
+                          (i.delete(e.targetId), E.delete(t));
                           break;
                       default:
                           return r;
@@ -456,8 +456,8 @@ let Y = new B(
                   return null != t && G(A.x.FRIENDS, t);
               }),
               LOGOUT: W(function () {
-                  let e = p.size() > 0 || C.size > 0;
-                  return (p.clear(), (C = new Map()), (_ = !1), e);
+                  let e = E.size() > 0 || C.size > 0;
+                  return (E.clear(), (C = new Map()), (_ = !1), e);
               }),
           },
 );

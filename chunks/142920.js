@@ -13,17 +13,17 @@ var i = n(477900),
     f = n(97808),
     A = n(778712),
     I = n(834730),
+    p = n(765178),
     m = n(43990),
     E = n(95477),
-    p = n(559106),
-    S = n(289873),
-    C = n(320448),
-    _ = n(847374),
-    N = n(534514),
-    T = n(452027),
-    y = n(109802),
-    v = n(231723),
-    M = n(765178),
+    S = n(559106),
+    C = n(289873),
+    _ = n(320448),
+    N = n(847374),
+    T = n(534514),
+    y = n(452027),
+    v = n(109802),
+    M = n(231723),
     R = n(192308);
 if (221552 == n.j) var D = n(888366);
 if (221552 == n.j) var O = n(241541);
@@ -71,8 +71,8 @@ let J = (0, $.Ay)({
     defaultConfig: { enabled: !1 },
     variations: { 0: { enabled: !1 }, 1: { enabled: !0 } },
 });
-var Z = n(247676),
-    q = n(66442);
+var q = n(247676),
+    Z = n(66442);
 if (221552 == n.j) var X = n(43105);
 var Q = n(799704),
     ee = n(695526);
@@ -126,7 +126,7 @@ function ed(e) {
         children: (e) => {
             let { onClick: t } = e;
             return (0, i.jsx)(d.a, {
-                transitionState: r ?? v.ip.ENTERED,
+                transitionState: r ?? M.ip.ENTERED,
                 onClose: async () => await s(),
                 title: en.intl.formatToPlainString(en.t.IyBYPN, { number: 10 }),
                 subtitle: en.intl.formatToPlainString(en.t["Ae97n/"], { number: 25 }),
@@ -152,22 +152,22 @@ var ec = n(503698),
     eA = n(568602);
 n(46121);
 var eI = n(222358);
-let em = { mass: 1, tension: 320, friction: 30, clamp: !0 },
-    eE = function (e) {
+let ep = { mass: 1, tension: 320, friction: 30, clamp: !0 },
+    em = function (e) {
         let { location: t, memberCount: n, recipientLimit: r, ref: s } = e,
             a = (0, ee.qH)(),
             { enabled: u } = J.useConfig({ location: t }),
             d = (0, o.bG)([k.Ay], () => k.Ay.useReducedMotion),
             [c, h] = l.useState(!1),
             [g, f] = l.useState(!1),
-            [A, E] = l.useState(1.4),
-            p = l.useRef(1.4),
+            [A, p] = l.useState(1.4),
+            E = l.useRef(1.4),
             S = l.useRef(null),
             C = l.useRef(null),
             _ = (0, ee.yh)(a) && n >= r && u,
             N = l.useCallback(() => {
-                (E(p.current),
-                    (p.current = Math.min(p.current + 2, 15)),
+                (p(E.current),
+                    (E.current = Math.min(E.current + 2, 15)),
                     h(!0),
                     f(!0),
                     null != S.current && clearTimeout(S.current),
@@ -181,7 +181,7 @@ let em = { mass: 1, tension: 320, friction: 30, clamp: !0 },
             }, []);
         (l.useImperativeHandle(s, () => ({ shake: N }), [N]),
             l.useEffect(() => {
-                _ || (p.current = 1.4);
+                _ || (E.current = 1.4);
             }, [_]),
             l.useEffect(
                 () => () => {
@@ -196,7 +196,7 @@ let em = { mass: 1, tension: 320, friction: 30, clamp: !0 },
             from: { transform: "translateY(16px)", opacity: 0.4 },
             enter: { transform: "translateY(0)", opacity: 1 },
             leave: { transform: "translateY(16px)", opacity: 0 },
-            config: em,
+            config: ep,
         })(
             (e, t) =>
                 t &&
@@ -246,7 +246,7 @@ let em = { mass: 1, tension: 320, friction: 30, clamp: !0 },
                 }),
         );
     };
-var ep = n(683063),
+var eE = n(683063),
     eS = n(84327);
 function eC(e) {
     let { memberCount: t, recipientLimit: n } = e,
@@ -282,7 +282,7 @@ function eC(e) {
     return (0, i.jsx)("div", {
         className: eS.VA,
         children: s
-            ? (0, i.jsx)(ep.u, {
+            ? (0, i.jsx)(eE.u, {
                   title: en.intl.string(en.t.u1ilug),
                   body: en.intl.format(en.t["mr27w/"], { number: 25 }),
                   position: "bottom",
@@ -399,8 +399,8 @@ var eM = n(279208),
     eK = n(837381),
     e$ = n(692617),
     eJ = n(658675),
-    eZ = n(297413),
-    eq = n(966327),
+    eq = n(297413),
+    eZ = n(966327),
     eX = n(235986),
     eQ = n(682163),
     e0 = n(640708),
@@ -421,7 +421,7 @@ function e2(e) {
             onMouseEnter: f,
         } = e,
         A = (0, o.bG)([e1.A], () => e1.A.getStatus(t.id)),
-        m = (0, eK.rm)(String(t.id));
+        p = (0, eK.rm)(String(t.id));
     return (0, i.jsx)("div", {
         role: "row",
         "aria-rowindex": l,
@@ -437,7 +437,7 @@ function e2(e) {
                 onMouseEnter: function () {
                     f?.(n);
                 },
-                ...m,
+                ...p,
                 role: "checkbox",
                 "aria-checked": !0 === d,
                 "aria-disabled": c,
@@ -445,7 +445,7 @@ function e2(e) {
                     align: eX.A.Align.CENTER,
                     className: eh()(e9.Bc, { [e9.oz]: u }),
                     children: [
-                        (0, i.jsx)(eq.A, { user: t, status: A, className: e9.my }),
+                        (0, i.jsx)(eZ.A, { user: t, status: A, className: e9.my }),
                         (0, i.jsxs)("div", {
                             className: e9.YW,
                             children: [
@@ -466,7 +466,7 @@ function e2(e) {
                                     color: "text-muted",
                                     className: null != a && a.length > 0 ? e9.dj : void 0,
                                     children: [
-                                        (0, i.jsx)(eZ.A, {
+                                        (0, i.jsx)(eq.A, {
                                             user: t,
                                             hideDiscriminator: r,
                                             className: e9.xK,
@@ -617,7 +617,7 @@ class ta extends l.PureComponent {
     copyTimeout;
     nitroUpsellBannerRef = l.createRef();
     scrollerRef = l.createRef();
-    rowCountElement = null;
+    hasAnnouncedNoResults = !1;
     searchBarRef = l.createRef();
     _mobileCloseRef = l.createRef();
     _searchCounter = 0;
@@ -651,14 +651,22 @@ class ta extends l.PureComponent {
             this.forceFocus(),
             this.syncGridRowCount());
     }
-    componentDidUpdate() {
+    componentDidUpdate(e) {
         this.syncGridRowCount();
+        let { query: t, results: n, isLoading: i, isUserSearchPending: l } = this.props;
+        ((e.query !== t || n.length > 0) && (this.hasAnnouncedNoResults = !1),
+            i || l || n.length > 0 || "" === t.trim()
+                ? this.announceNoResults.cancel()
+                : this.hasAnnouncedNoResults || this.announceNoResults());
     }
+    announceNoResults = (0, r.debounce)(() => {
+        ((this.hasAnnouncedNoResults = !0), p.O.announce(en.intl.string(en.t.z3yXsY), "polite"));
+    }, 350);
     syncGridRowCount() {
-        let e = this.scrollerRef.current?.getScrollerNode()?.querySelector('[role="grid"]') ?? null;
-        (this.rowCountElement !== e &&
-            (this.rowCountElement?.removeAttribute("aria-rowcount"), (this.rowCountElement = e)),
-            e?.setAttribute("aria-rowcount", String(this.getGridRowCount())));
+        let e = this.scrollerRef.current?.getScrollerNode()?.querySelector('[role="grid"]');
+        if (null == e) return;
+        let t = this.getGridRowCount();
+        0 === t ? e.removeAttribute("aria-rowcount") : e.setAttribute("aria-rowcount", String(t));
     }
     trackModalOpened = () => {
         let { channel: e } = this.props,
@@ -675,7 +683,8 @@ class ta extends l.PureComponent {
         });
     };
     componentWillUnmount() {
-        (eH._.unsubscribe(eo.jej.SCROLL_PAGE_UP, this.scrollPageUp),
+        (this.announceNoResults.cancel(),
+            eH._.unsubscribe(eo.jej.SCROLL_PAGE_UP, this.scrollPageUp),
             eH._.unsubscribe(eo.jej.SCROLL_PAGE_DOWN, this.scrollPageDown),
             null != this.copyTimeout && clearTimeout(this.copyTimeout),
             b.close());
@@ -737,12 +746,12 @@ class ta extends l.PureComponent {
     }
     isPartyFull() {
         let { channel: e } = this.props;
-        return null != e && e.recipients.length + 1 >= (0, Z.A)();
+        return null != e && e.recipients.length + 1 >= (0, q.A)();
     }
     getRemaining() {
         let { channel: e, selectedUsers: t } = this.props,
             n = (null == e ? 0 : e.recipients.length) + 1;
-        return (0, Z.A)() - t.size - n;
+        return (0, q.A)() - t.size - n;
     }
     getTotalSelectedMemberCount() {
         let { channel: e, selectedUsers: t } = this.props;
@@ -752,7 +761,7 @@ class ta extends l.PureComponent {
         return this.props.isInNitroCapTreatment && (0, ee.yh)(this.props.nitroAudience);
     }
     getListBottomPadding() {
-        return this.shouldShowNitroCapRoadblock() && this.getTotalSelectedMemberCount() >= (0, Z.A)() ? 104 : 14;
+        return this.shouldShowNitroCapRoadblock() && this.getTotalSelectedMemberCount() >= (0, q.A)() ? 104 : 14;
     }
     shouldShowPersonLimitCounter() {
         let { hasFriends: e } = this.props;
@@ -811,10 +820,10 @@ class ta extends l.PureComponent {
                 i = null != n ? n.username : "";
             return en.intl.format(en.t["eg+R9x"], { username: i });
         }
-        if (null == e) return en.intl.format(en.t.t9mhPt, { number: (0, Z.A)() });
+        if (null == e) return en.intl.format(en.t.t9mhPt, { number: (0, q.A)() });
         let n = this.getRemaining();
         return n <= 0
-            ? en.intl.formatToPlainString(en.t.xYr004, { number: (0, Z.A)() })
+            ? en.intl.formatToPlainString(en.t.xYr004, { number: (0, q.A)() })
             : en.intl.formatToPlainString(en.t.barkEr, { number: n });
     }
     handleKeyDown(e) {
@@ -895,11 +904,11 @@ class ta extends l.PureComponent {
         return e && (0, ee.yh)(t)
             ? (0, i.jsx)("div", {
                   className: e8.qu,
-                  children: (0, i.jsx)(eE, {
+                  children: (0, i.jsx)(em, {
                       ref: this.nitroUpsellBannerRef,
                       location: e4,
                       memberCount: this.getTotalSelectedMemberCount(),
-                      recipientLimit: (0, Z.A)(),
+                      recipientLimit: (0, q.A)(),
                   }),
               })
             : null;
@@ -911,7 +920,7 @@ class ta extends l.PureComponent {
             return (0, i.jsxs)(i.Fragment, {
                 children: [
                     e &&
-                        (0, i.jsx)(eC, { memberCount: this.getTotalSelectedMemberCount(), recipientLimit: (0, Z.A)() }),
+                        (0, i.jsx)(eC, { memberCount: this.getTotalSelectedMemberCount(), recipientLimit: (0, q.A)() }),
                     t,
                 ],
             });
@@ -920,7 +929,7 @@ class ta extends l.PureComponent {
         (0, i.jsx)("div", {
             className: e8.Lh,
             ref: this._mobileCloseRef,
-            children: (0, i.jsx)(p.xp, {
+            children: (0, i.jsx)(S.xp, {
                 containerRef: this._mobileCloseRef,
                 children: (0, i.jsx)("div", {
                     children: (0, i.jsx)(F.A, { className: e8.RR, closeAction: this.props.onClose, keybind: "ESC" }),
@@ -932,8 +941,17 @@ class ta extends l.PureComponent {
         return (!e || this.isNotFriends()) && !this.allowNonFriendRecipientPicker()
             ? null
             : this.isPartyFull()
-              ? (0, i.jsx)("div", { children: en.intl.format(en.t.xYr004, { number: (0, Z.A)() }) })
+              ? (0, i.jsx)("div", { children: en.intl.format(en.t.xYr004, { number: (0, q.A)() }) })
               : null;
+    }
+    getGridProps() {
+        return {
+            ref: this.scrollerRef,
+            role: void 0,
+            innerRole: "grid",
+            innerId: e3,
+            innerAriaLabel: en.intl.string(en.t.sRobK0),
+        };
     }
     getListProps() {
         let { hasFriends: e, results: t } = this.props;
@@ -946,7 +964,7 @@ class ta extends l.PureComponent {
             : 0 === t.length
               ? this.getEmptyStateListProps()
               : {
-                    ref: this.scrollerRef,
+                    ...this.getGridProps(),
                     sections: [t.length],
                     className: e8.XG,
                     innerClassName: e8.bv,
@@ -958,38 +976,39 @@ class ta extends l.PureComponent {
                     paddingTop: 0,
                     paddingBottom: this.getListBottomPadding(),
                     fade: !0,
-                    role: void 0,
-                    innerRole: "grid",
-                    innerId: e3,
-                    innerAriaLabel: en.intl.string(en.t.sRobK0),
                     innerAriaMultiselectable: !0,
                 };
     }
     getEmptyStateListProps() {
         let { channel: e } = this.props;
         return {
+            ...this.getGridProps(),
             sections: [1],
             sectionHeight: 0,
             rowHeight: 32,
             paddingBottom: this.getListBottomPadding(),
             renderRow: () => {
                 let t = null != e && e.isMultiUserDM();
-                return (0, i.jsxs)(
+                return (0, i.jsx)(
                     "div",
                     {
-                        className: e8.wV,
-                        children: [
-                            (0, i.jsx)(I.E, {
-                                variant: "body-md/normal",
-                                color: "text-default",
-                                children: en.intl.string(en.t.z3yXsY),
-                            }),
-                            (0, i.jsx)(I.E, {
-                                variant: "body-sm/normal",
-                                color: "text-subtle",
-                                children: en.intl.string(t ? en.t["l6Rj+t"] : en.t["7w2iq7"]),
-                            }),
-                        ],
+                        role: "row",
+                        children: (0, i.jsxs)("div", {
+                            role: "gridcell",
+                            className: e8.wV,
+                            children: [
+                                (0, i.jsx)(I.E, {
+                                    variant: "body-md/normal",
+                                    color: "text-default",
+                                    children: en.intl.string(en.t.z3yXsY),
+                                }),
+                                (0, i.jsx)(I.E, {
+                                    variant: "body-sm/normal",
+                                    color: "text-subtle",
+                                    children: en.intl.string(t ? en.t["l6Rj+t"] : en.t["7w2iq7"]),
+                                }),
+                            ],
+                        }),
                     },
                     "empty-state",
                 );
@@ -1003,7 +1022,7 @@ class ta extends l.PureComponent {
         for (let i = 0; i < e.length; i++) t.has(e[i].type) || ((n[i] = l), (l += e[i].results.length));
         let { headerRowIndices: r } = this.getSectionRowLayout(e);
         return {
-            ref: this.scrollerRef,
+            ...this.getGridProps(),
             sections: e.map((e) => e.results.length + +!!e.showSpinner),
             className: e8.XG,
             innerClassName: e8.bv,
@@ -1020,7 +1039,7 @@ class ta extends l.PureComponent {
                             children: (0, i.jsx)("div", {
                                 role: "gridcell",
                                 className: e8.Q_,
-                                children: (0, i.jsx)(S.y, { type: S.t.SPINNING_CIRCLE, className: e8.u1 }),
+                                children: (0, i.jsx)(C.y, { type: C.t.SPINNING_CIRCLE, className: e8.u1 }),
                             }),
                         },
                         `spinner-${o.type}`,
@@ -1040,7 +1059,7 @@ class ta extends l.PureComponent {
                 if (null == s) return null;
                 let a = t.has(s.type),
                     o = "friends" === s.type ? en.intl.string(en.t.TdEu5X) : en.intl.string(en.t.y29JXs),
-                    u = a ? C.ChevronSmallRightIcon : _.ChevronSmallDownIcon;
+                    u = a ? _.ChevronSmallRightIcon : N.ChevronSmallDownIcon;
                 return (0, i.jsx)(
                     "div",
                     {
@@ -1054,7 +1073,7 @@ class ta extends l.PureComponent {
                                 "aria-expanded": !a,
                                 "aria-label": o,
                                 children: [
-                                    (0, i.jsx)(N.D, {
+                                    (0, i.jsx)(T.D, {
                                         variant: "heading-xs/semibold",
                                         color: "text-muted",
                                         children: o,
@@ -1072,10 +1091,6 @@ class ta extends l.PureComponent {
             paddingTop: 0,
             paddingBottom: this.getListBottomPadding(),
             fade: !0,
-            role: void 0,
-            innerRole: "grid",
-            innerId: e3,
-            innerAriaLabel: en.intl.string(en.t.sRobK0),
             innerAriaMultiselectable: !0,
         };
     }
@@ -1138,20 +1153,20 @@ class ta extends l.PureComponent {
         if (null == n || !n.isMultiUserDM() || this.isPartyFull()) return null;
         let a = null != l ? (0, eM.A)(l.code) : "",
             o = a.length > 0;
-        return (0, i.jsx)(T.D, {
+        return (0, i.jsx)(y.D, {
             label: en.intl.string(en.t.dTqtcN),
             helperText: o
                 ? (t = Math.floor((e = this.props.inviteMaxAgeSeconds) / eB.A.Seconds.DAY)) <= 1
                     ? en.intl.formatToPlainString(en.t.ZVdJMy, { numHours: Math.round(e / eB.A.Seconds.HOUR) })
                     : en.intl.formatToPlainString(en.t.T96qss, { numDays: t })
                 : void 0,
-            children: (0, i.jsx)(y.e, {
+            children: (0, i.jsx)(v.e, {
                 supportsCopy: eV.p5,
                 placeholder: (0, eM.A)(en.intl.string(en.t.lPVBqP)),
                 value: o ? (r ? en.intl.string(en.t["6HzNgZ"]) : a) : "",
                 buttonColor: c.$n.Colors.BRAND,
                 text: o ? (s ? en.intl.string(en.t.q30c5i) : en.intl.string(en.t.OpuAlK)) : en.intl.string(en.t.qzxqUf),
-                mode: s ? y.q.SUCCESS : y.q.DEFAULT,
+                mode: s ? v.q.SUCCESS : v.q.DEFAULT,
                 onCopy: () => {
                     o ? this.handleCopyInvite(a) : this.createInvite();
                 },
@@ -1210,9 +1225,9 @@ class ta extends l.PureComponent {
     renderNitroCapFullState() {
         let { transitionState: e, onClose: t, nitroAudience: n } = this.props;
         if ((0, ee.yh)(n)) return (0, i.jsx)(ed, { transitionState: e, onClose: t, location: e4, nitroAudience: n });
-        let l = (0, Z.A)();
+        let l = (0, q.A)();
         return (0, i.jsx)(d.a, {
-            transitionState: e ?? v.ip.ENTERED,
+            transitionState: e ?? M.ip.ENTERED,
             onClose: async () => await t(),
             title: en.intl.formatToPlainString(en.t.IyBYPN, { number: l }),
             subtitle: en.intl.formatToPlainString(en.t.xYr004, { number: l }),
@@ -1224,7 +1239,7 @@ class ta extends l.PureComponent {
         if (this.isPartyFull() && this.props.isInNitroCapTreatment) return this.renderNitroCapFullState();
         let { actionBarInput: n, actions: l } = this.getFooterProps();
         return (0, i.jsx)(d.a, {
-            transitionState: e ?? v.ip.ENTERED,
+            transitionState: e ?? M.ip.ENTERED,
             onClose: async () => await t(),
             title: this.getTitle(),
             subtitle: this.shouldShowPersonLimitCounter() ? void 0 : this.getSubtitle(),
@@ -1293,7 +1308,7 @@ class ta extends l.PureComponent {
         (e.forEach((e) => {
             let t = eT.default.getUser(e);
             (null != t &&
-                M.O.announce(en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(t) }), "polite"),
+                p.O.announce(en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(t) }), "polite"),
                 b.removeUser(e));
         }),
             this.forceFocus());
@@ -1324,7 +1339,7 @@ class ta extends l.PureComponent {
             if (s) {
                 if (0 >= e.getRemaining()) {
                     e.shouldShowNitroCapRoadblock() &&
-                        (e.nitroUpsellBannerRef.current?.shake(), M.O.announce(en.intl.string(en.t.KCD0Hp), "polite"));
+                        (e.nitroUpsellBannerRef.current?.shake(), p.O.announce(en.intl.string(en.t.KCD0Hp), "polite"));
                     return;
                 }
                 e.getRemaining() > 0 &&
@@ -1337,7 +1352,7 @@ class ta extends l.PureComponent {
                     }),
                     b.addUser(t),
                     null != d &&
-                        M.O.announce(
+                        p.O.announce(
                             en.intl.formatToPlainString(en.t.iyKU50, { username: ey.Ay.getName(d) }),
                             "polite",
                         ),
@@ -1352,7 +1367,7 @@ class ta extends l.PureComponent {
                 }),
                     b.removeUser(t),
                     null != d &&
-                        M.O.announce(
+                        p.O.announce(
                             en.intl.formatToPlainString(en.t.JL1QSg, { username: ey.Ay.getName(d) }),
                             "polite",
                         ));
@@ -1522,7 +1537,7 @@ function to(e) {
     return (0, i.jsxs)("div", {
         className: e8.zj,
         children: [
-            (0, i.jsx)(q.X, {
+            (0, i.jsx)(Z.X, {
                 className: e8.r9,
                 channel: null,
                 previewIcon: l,
@@ -1673,7 +1688,7 @@ function tg(e) {
         { showModal: g } = td({ channel: t, subscribeToGlobalHotkey: a, entryPointType: d }),
         f = l.useMemo(() => (o ? [u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK] : []), [o]),
         [A, I] = (0, K.kn)(f),
-        E = l.useCallback(() => {
+        p = l.useCallback(() => {
             (A === u.M.INVITE_NONFRIENDS_TO_GDM_COACHMARK && I(et.i.TAKE_ACTION), g());
         }, [g, A, I]);
     return (0, i.jsxs)(i.Fragment, {
@@ -1681,7 +1696,7 @@ function tg(e) {
             (0, i.jsx)(m.$, {
                 variant: "primary",
                 ...c,
-                onClick: E,
+                onClick: p,
                 buttonRef: h,
                 text: r,
                 "aria-label": r,
