@@ -15,10 +15,10 @@ var i = n(477900),
     m = n(152056),
     p = n(780964),
     S = n(697228),
-    x = n(503698),
-    N = n.n(x),
-    v = n(165862),
-    f = n(477782),
+    f = n(503698),
+    x = n.n(f),
+    N = n(165862),
+    v = n(477782),
     j = n(28863),
     I = n(954040),
     _ = n(975807),
@@ -26,8 +26,8 @@ var i = n(477900),
     P = n(975571);
 n(321073);
 var y = n(481613),
-    T = n.n(y),
-    b = n(939249),
+    b = n.n(y),
+    T = n(939249),
     O = n(140735),
     R = n(77729),
     D = n(521502),
@@ -40,16 +40,16 @@ var y = n(481613),
 function M() {
     let e = (0, k.GV)(),
         t = window.GLOBAL_ENV.RELEASE_CHANNEL,
-        n = "700281",
-        r = "8bd2f00e442c31159d85a5949d26389fe812568d".substring(0, 7),
+        n = "700284",
+        r = "3b1f49cfffb82a877ae206b10e142ff1098f3bcd".substring(0, 7),
         s = R.A?.app.getVersion(),
         a = R.A?.app.getBuildNumber(),
         o = R.A?.app.getAppArch(),
         c = D.A.getCurrentBuildOverride().overrides?.discord_web,
-        d = null != c ? (0, L.A)("1797932153735", !1) : null,
+        d = null != c ? (0, L.A)("1797936409853", !1) : null,
         u = null != d ? ` (built ${d})` : "",
         h = (function () {
-            let e = T()?.os?.toString();
+            let e = b()?.os?.toString();
             if (null == e || null == R.A) return null;
             let t = R.A.os.release,
                 [n, i, r] = G.Ay.parsedOSRelease;
@@ -72,10 +72,10 @@ function M() {
                     "aria-label": !1,
                     dataMeticulousIgnore: "true",
                     children: (d) =>
-                        (0, i.jsxs)(b.D, {
+                        (0, i.jsxs)(T.D, {
                             ...d,
                             "aria-describedby": e,
-                            className: N()(U.vk, U.oE),
+                            className: x()(U.vk, U.oE),
                             children: [
                                 (0, i.jsxs)("div", {
                                     className: U.Cr,
@@ -132,21 +132,21 @@ var F = n(652215),
     z = n(370658);
 function H(e) {
     let { onClose: t } = e;
-    return (0, i.jsx)(v.W, {
+    return (0, i.jsx)(N.W, {
         "data-menu-migrated-auto": !0,
         navId: "settings-footer-more-menu",
         onClose: t,
         onSelect: () => {},
         "aria-label": B.intl.string(B.t["6Ic4Ev"]),
-        children: (0, i.jsxs)(f.rX, {
+        children: (0, i.jsxs)(v.rX, {
             children: [
-                (0, i.jsx)(f.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
-                (0, i.jsx)(f.Dr, {
+                (0, i.jsx)(v.Dr, { id: "changelog", label: B.intl.string(B.t.LRmNAl), action: () => (0, C.j)(!0) }),
+                (0, i.jsx)(v.Dr, {
                     id: "acknowledgements",
                     label: B.intl.string(B.t["0nUKy3"]),
                     action: () => (0, _.A)(F.X7G.ACKNOWLEDGEMENTS),
                 }),
-                (0, i.jsx)(f.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
+                (0, i.jsx)(v.Dr, { id: "support", label: B.intl.string(B.t["Yl/Riu"]), action: () => (0, _.A)(P.C) }),
             ],
         }),
     });
@@ -194,7 +194,7 @@ function V() {
                                 ...t,
                                 ref: e,
                                 useDefaultUnderlineStyles: !1,
-                                className: N()(z.Mj, { [z.vu]: n.isShown }),
+                                className: x()(z.Mj, { [z.vu]: n.isShown }),
                                 children: (0, i.jsx)(l.E, {
                                     tag: "span",
                                     variant: "footnote/normal",
@@ -225,10 +225,10 @@ function Q(e) {
         l = r.useCallback(() => {
             (m.A.setState({ query: "" }), h.A.terminate());
         }, []),
-        [x, N] = r.useState(!1);
+        [f, x] = r.useState(!1);
     return (r.useLayoutEffect(() => {
         function e() {
-            null == E.default.getCurrentUser() && (N(!0), (0, Y.default)());
+            null == E.default.getCurrentUser() && (x(!0), (0, Y.default)());
         }
         return (
             g.default.addChangeListener(e),
@@ -237,7 +237,7 @@ function Q(e) {
             }
         );
     }, []),
-    x)
+    f)
         ? null
         : (0, i.jsx)(A.A, {
               partialRoot: S.D,

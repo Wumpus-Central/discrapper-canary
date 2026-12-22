@@ -194,7 +194,7 @@ let P = {
                     n?.();
                 })
                 .catch(() => {
-                    (s.O.announce(E.intl.string(E.t.n6Jo3E)), i?.());
+                    (s.O.announce(E.intl.string(E.t.n6Jo3E)), null != i ? i() : h.A.showFailedToast());
                 }),
         updateRelationship: (e, t) =>
             a.Bo.patch({ url: u.Rsh.USER_RELATIONSHIP(e), body: { nickname: t }, rejectWithError: (0, a.fT)() }),
