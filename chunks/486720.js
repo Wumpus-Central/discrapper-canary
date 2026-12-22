@@ -1,5 +1,4 @@
 t.exports = {
-    ZK: "hero_thjc4W",
     wU: "eclipse_thjc4W",
     iX: "discordMark_thjc4W",
     PI: "steamMask_thjc4W",
